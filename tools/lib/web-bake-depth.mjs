@@ -11,6 +11,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { register } from 'tsx/esm/api';
 import { parseMounts } from './web-mounts.mjs';
+import { fallbackImg } from './web-img.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
@@ -50,9 +51,6 @@ export function depthPng(fx, d) {
   return fx.marketingPng(r);
 }
 
-const srcOf = (inner) => /<img\b[^>]*\ssrc\s*=\s*("([^"]*)"|'([^']*)')/i
-  .exec(inner);
-
 /** Bakes the depth of every depth-relight mount that holds a picture of
  * the order. Returns { html, faults, baked } like the other bakes; a
  * `data-mf-depth` the model wrote itself is always dropped. */
@@ -66,8 +64,7 @@ export async function bakeDepth(html, ctx) {
   let out = html;
   for (const m of mounts.reverse()) {
     let open = m.open.replace(MINE, '');
-    const img = srcOf(m.inner);
-    const rel = img && (img[2] ?? img[3]).replace(/^\//, '');
+    const rel = fallbackImg(m.inner)?.src.replace(/^\//, '');
     if (dr && rel && (ctx.files ?? []).includes(rel)) {
       const src = path.join(ctx.dir, rel);
       let got;
