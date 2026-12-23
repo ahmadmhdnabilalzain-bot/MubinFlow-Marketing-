@@ -47,20 +47,26 @@ nobody touching; the sentence holds still.
 **Home, by scroll** (A, desktop, about 15 screens):
 
 1. Hero sentence.
-2. A dimmed town film rises from below and covers it (about 2 s of
-   scroll): chip "01 Urban", three-line claim, "see products", a
-   catalogue card sliding in bottom right. People and cars move in it.
-3. Four more chapters wipe up over one another (grass field,
-   boardwalk, golf club, spa sign); the card changes colour and name
-   (Urban, rePlastic, Golf, Details) in about 0.5 s; a small counter
-   "0N made to last" on the left.
-4. Cream band: a statement, two news cards, two large renders.
-5. Collection names with counts, each sliding in a small tile (Urban
-   51, Nature 47, RePlastic 73, Golf 63, Details).
-6. Deep green band: yellow blocks wipe off a portrait and a cliff
-   photograph (0.8 s), a quote, a link to Sustainability.
+2. A dimmed town film rises from below and covers it (A 3 to 6): chip
+   "01 Urban", three-line claim, "see products", a catalogue card
+   sliding in bottom right. People and cars move in it.
+3. Four more chapters wipe up over one another: grass field (A 13.5),
+   boardwalk (A 25), golf clubhouse (A 38), spa sign (A 52). Each holds
+   while its film plays. The card fades out and returns under the new
+   name and colour in about 0.5 s (RePlastic A 28.3, Golf 40.8, Details
+   54.6); a small counter "0N made to last" sits on the left.
+4. Cream band (A 68 to 74): the signage claim, "Floema est. 2007", a
+   dark block wiping down into a photograph, a statement, two news
+   cards, then "recent products": two large renders (a lounger, a
+   recycling bin) with colour dots and sizes.
+5. Collection names with counts on leaf shadows, each with a small tile
+   sliding in (A 74 to 77): Urban 51, Nature 47, RePlastic 73, Golf 63,
+   Details, which reads (00).
+6. Deep green band (A 78): yellow blocks wipe off the manager's
+   portrait and a cliff photograph (0.7 s), then a quote and a link to
+   Sustainability.
 
-Scrolling back up gives the same chapters in reverse.
+Scrolling back up (A 97 to 113) gives the same chapters in reverse.
 
 **Sobre** (C 28 to 195). First frame: a giant wordmark behind a carved
 rock shaped like the logo's F, with grass, moss and snow, on cream,
