@@ -27,8 +27,8 @@
    "rules": 18,
    "kinds": "all",
    "words": [
-    "Tool joined: tools/site-visit.mjs (refuses sites that bar ",
-    "visitors). ⏎ - RunPod credit: he adds it later; do not ",
+    "tools/site-study-pass.mjs refuses a mark while a point is ",
+    "open or a ⏎ - RunPod credit: he adds it later; do not ",
     "raise it again."
    ],
    "check": "review",

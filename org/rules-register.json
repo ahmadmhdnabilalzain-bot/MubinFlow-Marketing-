@@ -29425,6 +29425,9 @@
     "recordings kept in a private store, and a second look at ",
     "every study."
    ],
+   "also": [
+    "tools/site-study-pass.test.mjs"
+   ],
    "kinds": "all"
   },
   {

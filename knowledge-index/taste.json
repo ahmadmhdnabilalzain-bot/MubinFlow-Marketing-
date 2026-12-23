@@ -3462,7 +3462,7 @@
   ]},
   {"file":
    "igloo-inc.md",
-   "hash":"bca2db1a78",
+   "hash":"7328aa9cff",
    "tags":[
    "change","crystals","page","light","blocks","camera","first","igloo"
   ],"sections":[
@@ -3488,7 +3488,8 @@
    [242,2,"19. The owner's words"],
    [251,2,"20. Why it feels expensive"],
    [261,2,"21. For our agents"],
-   [281,2,"Second look"]
+   [281,2,"Second look"],
+   [302,2,"Where this stands"]
   ]},
   {"file":
    "index.md",
@@ -3656,9 +3657,9 @@
   ]},
   {"file":
    "m2-clinic.md",
-   "hash":"0ab77873ce",
+   "hash":"d1703f8539",
    "tags":[
-   "page","tooth","line","words","models","dark","phone","list"
+   "page","tooth","line","words","models","phone","dark","scroll"
   ],"sections":[
    [1,1,"M2 Clinic"],
    [20,2,"1. Page list"],
@@ -3679,10 +3680,11 @@
    [169,2,"16. How it sells"],
    [178,2,"17. Phone"],
    [189,2,"18. Speed"],
-   [194,2,"19. The owner's words"],
-   [203,2,"20. Why it feels expensive"],
-   [215,2,"21. For our agents"],
-   [235,2,"Second look"]
+   [198,2,"19. The owner's words"],
+   [207,2,"20. Why it feels expensive"],
+   [219,2,"21. For our agents"],
+   [239,2,"Second look"],
+   [252,2,"Where this stands"]
   ]},
   {"file":
    "made-good.md",
@@ -3948,7 +3950,7 @@
   ]},
   {"file":
    "seed.md",
-   "hash":"ce58cdddb2",
+   "hash":"468ee77081",
    "tags":[
    "product","page","capsule","science","cart","picture","body","card"
   ],"sections":[
@@ -3974,7 +3976,8 @@
    [193,2,"19. The owner's words"],
    [201,2,"20. Why it feels expensive"],
    [215,2,"21. For our agents"],
-   [231,2,"Second look"]
+   [231,2,"Second look"],
+   [252,2,"Where this stands"]
   ]},
   {"file":
    "shaky.md",
@@ -4095,9 +4098,9 @@
   ]},
   {"file":
    "vibrant-wellness.md",
-   "hash":"069808f353",
+   "hash":"1922577239",
    "tags":[
-   "organs","sound","body","phone","blue","hover","right","start"
+   "sound","organs","body","phone","blue","hover","labels","right"
   ],"sections":[
    [1,1,"Vibrant Wellness (interactive body)"],
    [19,2,"1. Page list"],
@@ -4121,7 +4124,8 @@
    [217,2,"19. The owner's words"],
    [225,2,"20. Why it feels expensive"],
    [238,2,"21. For our agents"],
-   [255,2,"Second look"]
+   [255,2,"Second look"],
+   [276,2,"Where this stands"]
   ]},
   {"file":
    "weflash-studio.md",

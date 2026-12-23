@@ -41911,11 +41911,9 @@
     "client's\","
    ],
    "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/site-study-pass.test.mjs"
    ]
   },
   {
@@ -53722,6 +53720,22 @@
    ]
   },
   {
+   "id": "skills/taste/library/websites/igloo-inc.md:304",
+   "file": "skills/taste/library/websites/igloo-inc.md",
+   "line": 304,
+   "words": [
+    "A count here takes a sheet only when it was opened with at ",
+    "most eight"
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
    "id": "skills/taste/library/websites/index.md:122",
    "file": "skills/taste/library/websites/index.md",
    "line": 122,
@@ -53944,9 +53958,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/m2-clinic.md:218",
+   "id": "skills/taste/library/websites/m2-clinic.md:222",
    "file": "skills/taste/library/websites/m2-clinic.md",
-   "line": 218,
+   "line": 222,
    "words": [
     "- Principle: show the explanation by itself on a slow ",
     "loop; do not wait to"
@@ -53960,11 +53974,27 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/m2-clinic.md:230",
+   "id": "skills/taste/library/websites/m2-clinic.md:234",
    "file": "skills/taste/library/websites/m2-clinic.md",
-   "line": 230,
+   "line": 234,
    "words": [
     "- Use it as an idea to adapt, never a scene to copy."
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/websites/m2-clinic.md:254",
+   "file": "skills/taste/library/websites/m2-clinic.md",
+   "line": 254,
+   "words": [
+    "A count here takes a sheet only when it was opened with at ",
+    "most eight"
    ],
    "kinds": "website",
    "check": "review",
@@ -54119,6 +54149,22 @@
    ]
   },
   {
+   "id": "skills/taste/library/websites/seed.md:254",
+   "file": "skills/taste/library/websites/seed.md",
+   "line": 254,
+   "words": [
+    "A count here takes a sheet only when it was opened with at ",
+    "most eight"
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
    "id": "skills/taste/library/websites/simetra-bio.md:40",
    "file": "skills/taste/library/websites/simetra-bio.md",
    "line": 40,
@@ -54251,6 +54297,22 @@
    "line": 253,
    "words": [
     "- Use it as an idea to adapt, never a scene to copy."
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/websites/vibrant-wellness.md:278",
+   "file": "skills/taste/library/websites/vibrant-wellness.md",
+   "line": 278,
+   "words": [
+    "A count here takes a sheet only when it was opened with at ",
+    "most eight"
    ],
    "kinds": "website",
    "check": "review",
