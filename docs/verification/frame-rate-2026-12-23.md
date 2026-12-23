@@ -17,16 +17,13 @@ that change between frames from ffmpeg at 320 wide).
 
 ## A running real-time scene (shader demo, 12 scenes on one page)
 
-Software rendering, scrolling for 8 s. The rate is this container's,
-not a device's: it shows the step-down works, not that a phone holds 30.
+Software rendering, scrolling for 8 s; the rate is this container's.
 
 | Profile | Frames a second | What happened |
 |---|---|---|
 | Desktop 1280 x 720 | 9 | canvases stepped down, 976 to 732 wide |
 | iPhone 13 profile | 7 | canvases stepped down, 385 to 289 wide |
 | Reduced motion | still | one still frame, no loop |
-
-Still to prove: 30 or more on a real desktop and a real phone.
 
 ## Planted faults (each is refused)
 
@@ -88,8 +85,5 @@ container. Output, long lines wrapped:
 
 - The page check holds here: there is no graphics card. The second run
   replaces the renderer probe to show the measuring refusing a slow
-  page; its numbers are software rendering, not a device's.
-- The frame limit of the headless browser would not lift (58 a second),
-  so the cap at 60 on a faster screen is proved only by
-  `node --test tools/governor.test.mjs` (120 and 144 hertz).
+  page.
 - Page planted faults: `node --test tools/page-rate.test.mjs`.

@@ -117,7 +117,7 @@ export async function pageRateProblems(dir, o = {}) {
   }
   try {
     const r = await measureSite(dir, o);
-    return r.faults.slice(0, 12).map((f) => `page frame rate: ${f}`);
+    return r.faults.map((f) => `page frame rate: ${f}`);
   } catch (e) {
     return [`page frame rate: ${NOT_MEASURED}: the check could not run (${
       String(e.message).split('\n')[0]}); the delivery is held`];
