@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2779,
-   "bytes": 14770750
+   "files": 2780,
+   "bytes": 14786212
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -736,8 +736,8 @@
    "bytes": 203416
   },
   "website/taste": {
-   "files": 94,
-   "bytes": 307645
+   "files": 93,
+   "bytes": 292948
   },
   "logo-and-identity/taste": {
    "files": 141,
@@ -42590,9 +42590,9 @@
       "index.md": [
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
-       "9a42d1cd0cad01a9",
-       "taste",
-       14697
+       "05c776aa7eb921d9",
+       "studies",
+       15462
       ],
       "into-the-storm.md": [
        "Into the Storm",
