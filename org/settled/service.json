@@ -11,6 +11,10 @@
       ],
       "authority": "LEDGER.md 4qr",
       "date": "2026-12-20",
+      "status": [
+        "open: the lead is settling it; 4ry says 'one free revision' for",
+        "a social post, 4qr says '2 rounds of revisions'"
+      ],
       "places": [
         ["org/services.json", [314,374,433,455,478,501],
          "rounds 1 on logo, website, profile, content, UGC, scheduling", "2"],
@@ -80,6 +84,10 @@
       ],
       "authority": "LEDGER.md 4ry; org/packages.json approval.social",
       "date": "2026-12-20",
+      "status": [
+        "open: the lead is settling it; 4ry says 'one free revision' for",
+        "a social post, 4qr says '2 rounds of revisions'"
+      ],
       "places": [
         ["skills/account-manager/playbooks/preview-clock.md", [16,18],
          "final answer 24 hours; second preview is final, no second round",
