@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { marketingAdsFormFields } from "@payroll/contract";
 import { kit } from "../../../server/host";
 import { loadServer } from "../../../server/load";
+import { signWords } from "../../../server/signed-words";
 import { requireSeat } from "../../../server/seat";
 import { moneyOf } from "../../../server/data/mine-money";
 
@@ -51,6 +52,8 @@ export async function saveAdsForm(form: FormData) {
     now: () => string): Store }>(ADS_FORM);
   const r = await m.adsFormStore(prod.db, prod.time.iso).save(seat.client,
     order, marketingAdsFormFields(form));
-  if (!r.ok) return back({ error: r.code, why: r.why }, true);
+  if (!r.ok) {
+    return back({ error: r.code, why: r.why, sig: signWords(r.why) }, true);
+  }
   return back({ saved: "1" });
 }
