@@ -23,8 +23,10 @@ const bans = (css) => scan(`${BASE}\n${oneScale(css)}`)
   .filter((f) => !OWN.has(f));
 
 const BANNED = [
-  [/url\s*\(|@import|@font-face|expression\s*\(|<\//i, 'it may not load '
-    + 'or embed anything'],
+  [/url\s*\(|@import|@font-face|image-set\s*\(|expression\s*\(|<\//i,
+    'it may not load or embed anything'],
+  // an escape spells any banned word in letters the rules below cannot see
+  [/\\/, 'write it without backslash escapes'],
   [/(^|[\s;{])content\s*:/i, 'content: would add words'],
   [new RegExp(['(^|[\\s;{])((margin|padding|border)-)?(left|right)\\s*:',
     '(^|[\\s;{])float\\s*:', 'text-align\\s*:\\s*(left|right)'].join('|'), 'i'),
