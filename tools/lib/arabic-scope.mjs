@@ -58,6 +58,11 @@ export const RULES = [
   M('tools/lib/legal-text.mjs',
     'letters and marks that show a legal text is Arabic and whole'),
   S('tools/lib/site-testkit.mjs', 'fixture builder'),
+  M('tools/lib/concept-rivals.mjs',
+    'Arabic joining words and commas cut from a search; never shown'),
+  M('tools/lib/web-runtime/section/claims.mjs',
+    'Arabic digits and currency words a claim is read by; never shown'),
+  S('tools/lib/social-receipt-cases.mjs', 'stand-in seats of a test'),
   S('tools/lib/social-layout-cases.mjs', 'layout cases of the tests'),
   I('tools/lib/social-loop.mjs',
     'an instruction to the writer that quotes Arabic forms; never shown'),
@@ -76,6 +81,11 @@ export const RULES = [
     'tools/lib/site-legal-offer.mjs'],
   'verb forms, headings and claim words the site text checks look for; '
     + 'never shown'),
+  M(['tools/lib/concept-rivals.mjs', 'tools/lib/web-facts.mjs',
+    'tools/lib/web-runtime/section/claims.mjs',
+    'tools/lib/web-claims.mjs'],
+  'joining words, currency words, agreement words and result words the '
+    + 'code matches in a client\'s text; never shown'),
   G('tools/lib/site-copy-fixed.mjs', 'the names of the two languages on '
     + 'the switch, each in its own script'),
   G('tools/lib/site-filed.mjs', 'the check that a filed line ends as a '

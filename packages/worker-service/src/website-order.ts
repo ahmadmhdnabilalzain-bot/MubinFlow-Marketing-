@@ -144,8 +144,20 @@ async function one(e: JobEnv, row: JobRow, k: OrderKind, client: string,
     }
     await noteStepTime(e, client, order, st.step,
       ((k.now ?? Date.now)() - t0) / 60_000, at);
+    // done, yet the order stands where it was: never run again on its
+    // own, so it is raised rather than left to stand in silence
+    if (stoodStill(st, await p.state(client, order))) {
+      out.push({ job: `${k.record}:${order}`, slot: st.step, state:
+        "gave-up", why: `${st.step} reported done and the order did not `
+        + "move on" });
+      return;
+    }
   }
 }
+
+const stoodStill = (was: OrderState, now: OrderState) => !now.done
+  && now.step === was.step && now.round === was.round
+  && now.until === undefined && now.documents === undefined;
 
 const websiteKind = (e: JobEnv): OrderKind | null => e.ports.websiteOrders
   ? { record: "website-order", ports: e.ports.websiteOrders,

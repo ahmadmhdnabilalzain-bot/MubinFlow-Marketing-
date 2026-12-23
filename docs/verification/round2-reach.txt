@@ -55,3 +55,20 @@ width,height,frames: 540,960,240
  ✓ tests/connect-signins.test.ts > an address that names no account > tikt
  ✓ tests/connect-signins.test.ts > an address that names no account > link
       Tests  18 passed (18)
+
+5. TikTok advertising's own page, with a stand-in for TikTok. First the
+   web driver over the production host's real connector:
+
+ ✓ has its own return address and needs an account number
+ ✓ is refused in another session and keeps nothing
+ ✓ keeps no link when the client said no
+ ✓ keeps no link for an account the sign-in does not reach
+ ✓ links for reading: spend is read, then it can be ended
+      Tests  5 passed (5)
+
+   Then the page itself on the scripted host, in a phone-sized browser:
+   connect list, a wrong number, the right one, sign-in, linked, ended,
+   a bad return, and the Arabic page:
+
+ ✓ tests/e2e/ads-account.test.ts > tiktok advertising from the connect lis
+      Tests  1 passed (1)

@@ -100,6 +100,7 @@ it("4rx: live scenario: the delivery zip of a no-host order holds the "
   check(ar, "arabic written");
   const rtl = walk(ar).filter((f) => f.startsWith("guide/ar/")
     && readFileSync(path.join(ar, f), "utf8").includes('dir="rtl"'));
+  expect(rtl.length).toBeGreaterThan(0);
   say(`right-to-left Arabic pages: ${rtl.length} of ${walk(ar).filter(
     (f) => f.startsWith("guide/ar/")).length}`);
   say(`READY_DIRS ${dir} ${ar}`);

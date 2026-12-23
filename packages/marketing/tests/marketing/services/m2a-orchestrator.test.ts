@@ -79,7 +79,7 @@ describe("orchestrator: one at a time", () => {
     const one = (await stateOf(solo)).filter((x) => both.some((y) =>
       y.split(" ")[0] === x.split(" ")[0]));
     expect(both.length).toBeGreaterThan(3);
-    expect(one.length).toBe(both.length);
+    expect(one).toEqual(both);
   }, 120_000);
 });
 
@@ -258,11 +258,18 @@ describe("orchestrator: Arabic", () => {
     const r = await m2aRig();
     await walkAll(r);
     const l = await r.ports.store.list(CLIENT, "task", (t) =>
-      t.agent === "arabic-editor");
-    return l.ok ? l.records.length : -1;
+      t.agent === "arabic-editor" && t.step === "review");
+    if (!l.ok) throw new Error(l.message);
+    return { r, tasks: l.records.map((x) => x.record) };
   };
   it("asks the Arabic editor to review only what carries Arabic",
     async () => {
-      expect(await arabicReviews()).toBeGreaterThan(0);
+      const { r, tasks } = await arabicReviews();
+      expect(tasks.length).toBeGreaterThan(0);
+      for (const t of tasks) {
+        const d = await getDoc(r, t.artifact, t.version);
+        expect(JSON.stringify(d.ok && d.record.body), t.artifact)
+          .toMatch(/[\u0600-\u06FF]/);
+      }
     }, 120_000);
 });

@@ -107,31 +107,47 @@ describe("a card number is refused wherever text or a key is taken", () => {
     const post = fx("post", client, { id: uid(50) });
     const conv = "conv-1";
     host.test.connector.addConversation(client, "instagram", conv, "Hi");
-    for (const f of FORMS) {
-      const rs = await Promise.all([
-        c.publish(w, client, { idempotencyKey: "idem-key-1",
-          post: { ...post, words: `Call ${f} today` } }),
-        c.reply(w, client, { idempotencyKey: "idem-key-2",
-          platform: "instagram", conversationId: conv, words: f }),
-        c.createAudience(w, client, { idempotencyKey: "idem-key-3",
-          audience: { ...fx("audience-spec", client), name: f } }),
+    const card = ((await p.saveCard(client,
+      { providerRef: "pm_demo_a1" })) as any).cardRef as string;
+    // Each call with `text`, `key` and `ref` in the places a card could go.
+    const calls = (text: string, key: (i: number) => string, ref: string) =>
+      Promise.all([
+        c.publish(w, client, { idempotencyKey: key(1),
+          post: { ...post, words: `Call ${text} today` } }),
+        c.reply(w, client, { idempotencyKey: key(2),
+          platform: "instagram", conversationId: conv, words: text }),
+        c.createAudience(w, client, { idempotencyKey: key(3),
+          audience: { ...fx("audience-spec", client), name: text } }),
         c.link(l, "demo-cafe", { platform: "instagram",
           wayIn: "operator-app", credential: "demo-credential-12345",
-          accountLabelData: `acct ${f}`, consents: [] }),
-        p.saveCard(client, { providerRef: f }),
-        c.setAccountLimit(w, client, { idempotencyKey: f,
+          accountLabelData: `acct ${text}`, consents: [] }),
+        p.saveCard(client, { providerRef: ref }),
+        c.setAccountLimit(w, client, { idempotencyKey: key(4),
           platform: "meta-ads", amount: "9.00" }),
-        c.publish(w, client, { idempotencyKey: f, post }),
-        p.charge(b, client, { idempotencyKey: f, cardRef: "card_1",
+        p.charge(b, client, { idempotencyKey: key(5), cardRef: card,
           amount: "1.00" }),
-        p.charge(b, client, { idempotencyKey: "bill-0001", cardRef: f,
+        p.charge(b, client, { idempotencyKey: key(6), cardRef: ref,
           amount: "1.00" }),
-        p.readCharge(client, f),
       ]);
-      rs.forEach((r, i) => {
-        expect(r, `${f} #${i}`).toMatchObject({ ok: false });
-      });
-      expect(rs[4]).toMatchObject({ code: "card-number-refused" });
+    // The control: without a card number these very calls are taken, so
+    // a refusal below is for the card number and nothing else.
+    const clean = await calls("us", (i) => `clean-key-${i}`, "pm_demo_a2");
+    clean.slice(0, 7).forEach((r, i) => {
+      expect(r, `control #${i}`).toMatchObject({ ok: true });
+    });
+    for (const [n, f] of FORMS.entries()) {
+      const inText = await calls(f, (i) => `text-${n}-key-${i}`, f);
+      const asKey = await calls("us", () => f, "pm_demo_a2");
+      // Text places, then the card reference places.
+      for (const i of [0, 1, 2, 3, 4, 7]) {
+        expect(inText[i], `${f} text #${i}`).toMatchObject({ ok: false });
+      }
+      // Key places.
+      for (const i of [0, 1, 2, 5, 6]) {
+        expect(asKey[i], `${f} key #${i}`).toMatchObject({ ok: false });
+      }
+      expect(await p.readCharge(client, f)).toMatchObject({ ok: false });
+      expect(inText[4]).toMatchObject({ code: "card-number-refused" });
     }
   });
 });

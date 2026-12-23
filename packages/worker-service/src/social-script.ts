@@ -7,6 +7,8 @@
 // client text reaches a prompt. A video is made only from its approved
 // script, never before. Statics and carousels have no script step.
 import { plainProblems } from "./client-messages";
+import { hoursSince } from "./social-order-rules";
+import { ALERT_HOURS, MAKE_HOURS } from "./social-window";
 import { runSlot } from "./jobs";
 import { formOf, gulfDay, gulfInstant, HOUR } from "./social-calendar";
 import {
@@ -16,7 +18,6 @@ import { socialLine } from "./social-order-lines";
 import type {
   ClientAct, PieceState, SocialPiece,
 } from "./social-order-types";
-import { ALERT_HOURS, MAKE_HOURS } from "./social-window";
 import { addWorkingDays } from "./social-work-days";
 
 /** The client's window on a script, in UAE working days. */
@@ -79,6 +80,11 @@ export async function announceScripts(c: Ctx) {
   const w = c.rec.scripts;
   const n = open(c).length;
   if (!w || n === 0) return;
+  // a regulated client's silence approves nothing, so never says so
+  if (c.regulated) {
+    for (const p of open(c)) await tellScript(c, p);
+    return;
+  }
   await tell(c, "scripts/open", "stage", socialLine("scripts-open",
     { count: n, by: stamp(w.deadline) }), `/client/month/${c.order}`);
 }
@@ -166,14 +172,25 @@ export async function takeScriptAct(c: Ctx, a: ClientAct) {
   await save(c);
 }
 
+/** A regulated client's script waits for their own word: a day after
+ * the month's deadline it is asked for once more. */
+async function askAgain(c: Ctx, left: PieceState[]) {
+  for (const p of left.filter((x) => hoursSince(x.scripting!.openedAt,
+    c.at) >= 24)) {
+    await tell(c, `${p.id}/script-reminder`, "reminder",
+      socialLine("script-ready", slots(p)), `/client/month/${c.order}`);
+  }
+}
+
 /** At the deadline every script still open counts as approved as
- * written, and the client is told so. */
+ * written, and the client is told so; never for a regulated client. */
 export async function watchScripts(c: Ctx) {
   const w = c.rec.scripts;
   if (!w || w.closedTold || Date.parse(c.at) < Date.parse(w.deadline)) {
     return;
   }
   const left = open(c);
+  if (c.regulated) return askAgain(c, left);
   for (const p of left) approve(c, p, "silence");
   w.closedTold = c.at;
   if (left.length > 0) await tell(c, "scripts/closed", "stage",

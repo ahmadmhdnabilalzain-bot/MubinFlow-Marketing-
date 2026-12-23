@@ -17,8 +17,9 @@ export function createBreakpoints(target: SceneTarget,
   function resize(width: number): void {
     const on = rules.filter(r => width >= r.minWidth);
     const k = on.map(r => r.name).join("|");
-    if (k === key && key !== "") return;
-    key = k === "" ? "-" : k;
+    const next = k === "" ? "-" : k;
+    if (next === key) return;
+    key = next;
     active = on.length ? on[on.length - 1]!.name : null;
     const merged: Record<string, number> = { ...spec.base };
     for (const r of on) Object.assign(merged, r.params);

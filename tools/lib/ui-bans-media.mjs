@@ -63,6 +63,14 @@ const DPR_CAP = new RegExp([
 const PROBE = new RegExp('!!\\(\\s*[\\w.$]+\\.getContext\\(\\s*["\'`]'
   + 'webgl2["\'`]\\s*\\)\\s*\\|\\|\\s*[\\w.$]+\\.getContext\\('
   + '\\s*["\'`]webgl["\'`]\\s*\\)\\s*\\)', 'g');
+// The shared runtime's own support check: a context is got, let go at
+// once and only its truth is returned. Nothing else may stand between.
+const Q = '["\'`]';
+const GET = (v) => `[\\w.$]+\\.getContext\\(\\s*${Q}${v}${Q}\\s*\\)`;
+const RELEASED = new RegExp(`([\\w$]+)\\s*=\\s*${GET('webgl2')}\\s*\\|\\|\\s*`
+  + `${GET('webgl')}\\s*;\\s*(?:return\\s+)?\\1\\?\\.getExtension\\?\\.`
+  + `\\(\\s*${Q}WEBGL_lose_context${Q}\\s*\\)\\?\\.loseContext\\(\\)`
+  + '\\s*[,;]\\s*(?:return\\s+)?!!\\1(?=\\s*[;}])', 'g');
 const blank = (m) => m.replace(/[^\n]/g, ' ');
 const REDUCED = new RegExp('prefers-reduced-motion|useReducedMotion'
   + '|reducedMotion|webgl-budget');
@@ -70,7 +78,8 @@ const REDUCED = new RegExp('prefers-reduced-motion|useReducedMotion'
 // 4sh 67 and the 4sh ruling: pause off screen, DPR cap 2, reduced-motion
 // fallback. A shared `webgl-budget` helper counts as all three.
 export function webglBudget({ text }) {
-  const m = GL_USE.exec(text.replace(PROBE, blank));
+  const m = GL_USE.exec(text.replace(PROBE, blank)
+    .replace(RELEASED, blank));
   if (!m) return [];
   const at = lineIndex(text)(m.index);
   const out = [];

@@ -107,7 +107,7 @@ describe("service order: its job", () => {
 
 describe("service order: pay in full first", () => {
   it("takes the estimate once, with one invoice, order paid", async () => {
-    const { est, pay, order, r, billing } = await setup();
+    const { est, pay, order, r } = await setup();
     const e: any = await est();
     const a: any = await pay({ expectedPrice: e.order.estimate.price });
     expect(a).toMatchObject({ ok: true, already: false });
@@ -120,7 +120,9 @@ describe("service order: pay in full first", () => {
     const b: any = await pay({ expectedPrice: e.order.estimate.price });
     expect(b).toMatchObject({ ok: true, already: true });
     expect(r.host.test.payments.effects()).toBe(1);
-    expect(billing).toBeTruthy();
+    const all: any = await r.host.ports.store.list(r.client, "charge");
+    expect(all.records.map((x: any) => x.record.invoice?.gross))
+      .toEqual([e.order.estimate.price]);
   });
   it("no estimate: nothing is charged", async () => {
     const { pay, r } = await setup();

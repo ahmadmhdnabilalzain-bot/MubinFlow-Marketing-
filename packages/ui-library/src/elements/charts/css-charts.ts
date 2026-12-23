@@ -54,6 +54,7 @@ border-radius:99px;background:var(--mf-rule);}
 inline-size:calc(var(--f)*100%);background:var(--mfc-1);
 transform-origin:0 50%;animation:mfc-fillx .8s var(--mf-ease)
 backwards;animation-delay:calc(var(--k)*100ms);}
+[dir="rtl"] .mfc-gauge .mfc-svg{transform:scaleX(-1);}
 [dir="rtl"] .mfc-track i,[dir="rtl"] .mfc-whole i{transform-origin:100% 50%;}
 .mfc-rank li[data-first="true"] .mfc-track i{background:var(--mfc-0);}
 .mfc-track b{position:absolute;inset-block:-4px;

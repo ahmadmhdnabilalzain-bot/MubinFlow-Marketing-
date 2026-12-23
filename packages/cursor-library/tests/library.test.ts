@@ -31,7 +31,10 @@ describe("the library", () => {
       expect(c.about.length).toBeGreaterThan(30);
     }
   });
-  it("gives every pointer a hotspot", () => {
+  it("gives every pointer a hotspot, except the three followers", () => {
+    const without = MARKETING_CURSORS.filter((c) => c.kind === "pointer"
+      && !c.hotspot).map((c) => c.id);
+    expect(without).toEqual(["figma", "butterfly", "eyes"]);
     for (const c of MARKETING_CURSORS.filter((x) => x.hotspot))
       expect(c.hotspot).toHaveLength(2);
     expect(marketingCursorById("aero-arrow").hotspot).toEqual([0, 0]);

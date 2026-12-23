@@ -1,48 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { marketingMemorySecrets } from "@payroll/marketing/marketing";
-import { marketingMintCapabilities } from
-  "../../marketing/src/marketing/ports/capability";
-import type { SessionRequest } from "@payroll/marketing-runner";
 import {
   chooseSession, meteredSession, priceTable, API_URL, API_VERSION,
   type MeteredHttp,
 } from "../src";
-
-const SECRET = "sk-test-NOT-A-REAL-KEY";
-
-async function rig(sealed = true) {
-  const secrets = marketingMemorySecrets();
-  const minted = marketingMintCapabilities({}, ["model-key"]);
-  if (!minted.ok) throw new Error("mint");
-  const cap = minted.capabilities.adapter;
-  let ref: string | undefined;
-  if (sealed) {
-    const sealed1 = await secrets.seal("operator", { purpose:
-      "model-key", value: SECRET });
-    if (sealed1.ok) ref = sealed1.ref;
-  }
-  return { secrets, cap, key: { name: "model-key",
-    ...(ref ? { ref } : {}) } };
-}
-
-function request(over: Partial<SessionRequest> = {}) {
-  const events: unknown[] = [];
-  const calls: string[] = [];
-  const r: SessionRequest = { system: "sys", first: "go",
-    model: "claude-fable-5-2", tools: [{ name: "look", description: "d",
-      inputSchema: { properties: {} } }], native: ["web_search"],
-    limits: { maxTurns: 5, maxSeconds: 60, maxCostMicros: 9e9 },
-    signal: new AbortController().signal,
-    dispatch: async (n) => { calls.push(n); return { text: "seen",
-      images: [] }; },
-    emit: (e) => { events.push(e); }, ...over };
-  return { r, events, calls };
-}
-
-const reply = (j: object, status = 200, headers = {}) => ({ status,
-  headers, body: JSON.stringify(j) });
-const usage = { input_tokens: 1000, output_tokens: 200,
-  cache_creation_input_tokens: 500, cache_read_input_tokens: 4000 };
+import { SECRET, rig, request, reply, usage } from "./metered-kit";
 
 describe("the metered session", () => {
   it("runs turns, sends the key in a header, caches, and costs",

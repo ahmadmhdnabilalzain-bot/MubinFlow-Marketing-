@@ -27,7 +27,8 @@ let spent = 0;
 export const proofPort = (relay: string): TexturePort => async (r) => {
   const url = `${relay}/generativelanguage.googleapis.com/v1beta/models/`
     + `${MODEL}:generateContent`;
-  const res = await withUsage({ spend: NO_CAP }, () => gatedFetch(url, {
+  const caller = { spend: NO_CAP, service: process.env.MF_USAGE_SERVICE };
+  const res = await withUsage(caller, () => gatedFetch(url, {
     method: "POST", headers: { "content-type": "application/json" },
     body: JSON.stringify({ contents: [{ parts: [{ text: r.prompt }] }],
       generationConfig: { responseModalities: ["IMAGE"] } }) }));

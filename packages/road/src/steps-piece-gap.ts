@@ -3,6 +3,7 @@ import { marketingPlanSlots } from "@payroll/engine/marketing";
 import { marketingReadView } from "@payroll/marketing/marketing";
 import { marketingStepsOf }
   from "../../marketing/src/marketing/services/orchestrator-steps";
+import { storeApprovedPosts } from "@payroll/marketing-worker-service";
 import { expect } from "vitest";
 import { answerOwner, walk } from "./steps-study";
 import type { Road } from "./road";
@@ -46,14 +47,24 @@ export async function pieceChain(r: Road) {
     .toEqual(["send-client-update", "send-client-update"]);
   expect(made).toMatchObject({ pieces: 3, mediaJobs: 3, posts: 0,
     actions: 2 });
+  // the service's own step: each released piece with a rendered file
+  // becomes a post at its slot and an action that waits for the client
+  const posted = await storeApprovedPosts(r.w.ports.store, r.client,
+    r.w.time.iso());
+  expect(posted.filter((x) => x.state === "stored").map((x) => x.piece)
+    .sort()).toEqual(["rim-202612-002", "rim-202612-004",
+    "rim-202612-006"]);
+  expect(posted.filter((x) => x.state === "left")).toHaveLength(4);
+  Object.assign(made, { posts: await n("post"),
+    actions: await n("action") });
+  expect(made).toMatchObject({ posts: 3, actions: 5 });
   r.acct.add("The piece chain", "Creative direction starts by itself; the "
     + "seven pieces' briefs, copy, plans, cuts, grades and sounds were "
     + "made by the agents through the queue; 3 films were rendered "
     + "(final, by the film's maker through media_render) and cited by "
     + "hash; 4 designs and 3 films were released. Nothing is left for "
-    + "the walk to do.", { documents: count, ...made },
-  "the tools and the Store (release_request names a post that must "
-    + "already be stored, and no service or tool stores one: only the "
-    + "worker and `changes` replace posts), so the agents' pieces never "
-    + "become posts or actions; the road enters those");
+    + "the walk to do. The three films became posts held for the "
+    + "client.", { documents: count, ...made },
+  "the rules (a picture that was not generated has no rendered file "
+    + "to post, so the four designs stay documents)");
 }

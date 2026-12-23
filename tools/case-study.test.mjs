@@ -3,6 +3,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import path from 'node:path';
+import os from 'node:os';
 import { checkCaseStudy } from './lib/case-study.mjs';
 import { checkProofWall } from './lib/proof-wall.mjs';
 import { main as caseMain } from './case-study.mjs';
@@ -88,7 +90,8 @@ test('the command lines exit 0, 1 and 2', () => {
     assert.equal(caseMain([f]), 0);
     assert.equal(caseMain([]), 2);
     assert.equal(wallMain([]), 2);
-    const j = f.replace('case-study-good.md', 'proof-bad.json');
+    const j = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'proof-')),
+      'proof-bad.json');
     fs.writeFileSync(j, JSON.stringify([{ kind: 'review' }]));
     assert.equal(wallMain([j]), 1);
     fs.rmSync(j);

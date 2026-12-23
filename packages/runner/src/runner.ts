@@ -211,8 +211,11 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   const startedAt = await stamp();
   const t0 = Date.now();
   let chain: Promise<unknown> = Promise.resolve();
+  let lost = false;
   const record = (e: RunEvent) => {
-    chain = chain.then(() => cfg.sink.event(scrub(e))).catch(() => {});
+    chain = chain.then(() => cfg.sink.event(scrub(e))).catch(() => {
+      lost = true;
+    });
   };
   const packs = new PackAccess(agent.packs, agent.body);
   const know = new Knowledge(cfg.root, agent.packs, agent.body,
@@ -263,7 +266,7 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
       system, first, model: agent.model,
       tools, native, limits: cfg.limits, signal: ctl.signal, dispatch,
       ...(marketingBatchable(t.artifact, tools.length, native.length)
-        ? { batch: true as const } : {}),
+        ? { batch: true as const, runKey: t.id } : {}),
       emit: (e) => {
         if (e.kind === "message") {
           record({ kind: "message", at: new Date().toISOString(),
@@ -315,6 +318,7 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     ...(know.dense ? { knowledgeDense: know.dense } : {}),
     seconds: secs });
   await chain;
+  if (!lost) await end.recorded?.().catch(() => {});
   return MarketingAgentRun.parse({ id: cfg.ids(), client: t.client,
     task: t.id, agent: t.agent, model: agent.model.slice(0, 80),
     state: reason ? "failed" : "done", usage: { inputTokens:

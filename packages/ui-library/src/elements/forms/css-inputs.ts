@@ -23,7 +23,7 @@ background:var(--mf-card-bg);box-shadow:0 0 0 1.5px var(--mfe-hover),
 var(--mf-shadow-2),var(--mf-hl);}
 .mfe-box:is(:focus-within,[data-force="focus"]){transform:none;
 box-shadow:0 0 0 2px var(--mf-focus),0 0 0 6px var(--mf-glow),
-var(--mf-shadow-2);}
+var(--mf-shadow-2);outline:3px solid transparent;}
 .mfe-box[data-state="error"]{box-shadow:0 0 0 2px var(--mfe-bad),
 var(--mf-shadow-1);}
 .mfe-box[data-state="ok"]{box-shadow:0 0 0 2px var(--mf-fg),
@@ -61,7 +61,8 @@ transition:box-shadow var(--mf-fast) var(--mf-ease),
 transform var(--mf-fast) var(--mf-ease);}
 .mfe-otp-cell:is(:hover,[data-force="hover"]){transform:translateY(-1px);
 box-shadow:0 0 0 1.5px var(--mfe-hover),var(--mf-shadow-2),var(--mf-hl);}
-.mfe-otp-cell:is(:focus,[data-force="focus"]){outline:0;
+.mfe-otp-cell:is(:focus,[data-force="focus"]){
+outline:3px solid transparent;
 transform:translateY(-2px);box-shadow:0 0 0 2px var(--mf-focus),
 0 0 0 6px var(--mf-glow),var(--mf-shadow-2);}
 .mfe-otp-cell:not(:placeholder-shown){animation:mfe-pop .22s var(--mf-ease);

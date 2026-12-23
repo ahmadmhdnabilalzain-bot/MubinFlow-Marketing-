@@ -248,13 +248,16 @@ test('planted: only tests open the gate in code (4tr)', () => {
       if (e.isDirectory()) { walk(p); continue; }
       if (!/\.(mjs|ts|js)$/.test(e.name)) continue;
       if (/\.test\.|gate-testkit|make-testkit|pre-make\./.test(p)) continue;
-      if (/\/tests?\//.test(p) || /fixtures/.test(p)) continue;
+      const rel = path.relative(path.join(import.meta.dirname, '..'), p);
+      if (/(^|\/)tests?\//.test(rel) || /fixtures/.test(rel)) continue;
       const t = fs.readFileSync(p, 'utf8');
       if (/injectGate|openGate|gate-testkit/.test(t)) bad.push(p);
     }
   };
+  const root = path.join(import.meta.dirname, '..');
   for (const d of ['tools', 'packages', 'apps', 'scripts', 'lab']) {
-    if (fs.existsSync(d)) walk(d);
+    const at = path.join(root, d);
+    if (fs.existsSync(at)) walk(at);
   }
   assert.deepEqual(bad, []);
 });

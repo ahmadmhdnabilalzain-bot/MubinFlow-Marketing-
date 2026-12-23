@@ -100,6 +100,11 @@ describe("the classifier is down or unsure", () => {
       "Love the new latte!") }) as any;
     expect(r).toMatchObject({ replyClass: "routine", replyTask: true,
       flags: [] });
+    const loose = await flaggerKit({ minSure: "medium" });
+    await setReplies(loose, "agents");
+    expect(await loose.flagger.flagText({ event: comment(loose.client,
+      uid(71), "quite sure it is fine") })).toMatchObject({
+      replyTask: true, flags: [] });
   });
   it("puts a medical question to the client", async () => {
     const k = await flaggerKit();

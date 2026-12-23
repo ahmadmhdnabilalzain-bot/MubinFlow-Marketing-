@@ -226,6 +226,29 @@
      ]
     },
     {
+     "id": "testimonials",
+     "field": "testimonials",
+     "required": false,
+     "source": "client-onboarding/library/discovery/index.md",
+     "en": [
+       "Has a customer said something we may show? Send their exact",
+       "words in quotation marks, then their name, then (agreed) if they",
+       "agreed to it being shown, like this: \"words\" - Name (agreed).",
+       "Separate several with a semicolon. Say none if none."
+     ]
+    },
+    {
+     "id": "prices",
+     "field": "prices",
+     "required": false,
+     "source": "client-onboarding/library/discovery/index.md",
+     "en": [
+       "Should the site show any prices? Write each as the item, a",
+       "colon, then the price in AED, like this: Item: AED 100.",
+       "Separate several with a semicolon. Say none if you want none."
+     ]
+    },
+    {
      "id": "deliverables",
      "records": "deliverables",
      "required": true,

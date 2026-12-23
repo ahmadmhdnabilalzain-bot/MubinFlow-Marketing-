@@ -255,3 +255,23 @@ two approval lines, lines listed by w-comments and w-positioning.
 - A cap of three times the estimate still stops the preview render (4qh);
   4xx and 4ys say no cap stops a run, and they are later: it becomes a
   notice to the team. Goes to a worker.
+
+## 23 December, 08:55Z
+
+- Check a finding against the code of today before it goes in the plan:
+  a third of the old lists was mended already.
+- A branch comparison with several merge bases shows work already joined.
+  Merge first, then read the difference against the commit before.
+- When two branches both add the same rule to org/ledger-debt.json, keep
+  one entry.
+- Work filed "for a person" needs a screen where that person sees it:
+  check for the reader, not only the writer.
+
+## 23 December, 09:30Z
+
+- A test that needs a program (espeak-ng, OpenCV, pysubs2) is red here
+  and green in CI, which installs it: read the error before chasing it.
+- A nested `node --test` inherits NODE_TEST_CONTEXT, runs nothing and
+  exits 0. Take the variable out of the child's environment.
+- Files shared by two units of a wave are named with their owner in the
+  session message, so neither waits for the other.

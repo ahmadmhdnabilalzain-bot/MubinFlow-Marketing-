@@ -15,7 +15,7 @@ describe.skipIf(!has)("templates in a browser", () => {
     for (const lang of ["en", "ar"] as const) {
       it(`${t.id} ${lang}`, async () => {
         const html = marketingTemplateRender(t.id,
-          { settings: { lang } }).html;
+          { preview: true, settings: { lang } }).html;
         for (const w of [1280, 390]) {
           const f = await inspect(b, html, w);
           expect(f.errors).toEqual([]);

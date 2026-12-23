@@ -102,6 +102,7 @@ describe("the judge's task carries the same block", () => {
       await marketingFloorJudge(d, { job: "INT-judge-loop",
         kind: "pictures", subject: "c1", round: 1, sector: "software",
         ours: files("ours") });
+      expect(tasks.length).toBeGreaterThan(0);
       for (const t of tasks) {
         expect(marketingStandardsProblems(t, "concept", undefined, true,
           "software")).toEqual([]);

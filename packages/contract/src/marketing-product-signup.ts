@@ -68,6 +68,9 @@ const SignupOrderBase = z.strictObject({
    * a page made before a price change, or a second payment (due 0). */
   differs: z.array(z.strictObject({ session: text(1, 200),
     dueFils: Fils, paidFils: Fils })).optional(),
+  /** Payment pages closed with the provider when the client changed the
+   * plan: money that lands on one opens nothing. */
+  closedPages: z.array(text(1, 200)).optional(),
   invoice: text(1, 60).optional(),
   /** The payment provider's invoice, kept after a paid event so the
    * client page and the operator can open it. */

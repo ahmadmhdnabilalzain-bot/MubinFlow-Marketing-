@@ -39,4 +39,8 @@ test('the summary may not call Marketing next or send Start to Contact', () => {
     + 'Legal, MubinFlow - F&B.');
   const bad = summaryProblems({ en, ar }, facts);
   assert.ok(bad.some((b) => /marketing-not-live/.test(b)), bad.join());
+  const sent = page('MubinFlow - Marketing: Start opens Contact. Coming '
+    + 'soon: MubinFlow - Legal, MubinFlow - F&B.');
+  const to = summaryProblems({ en: sent, ar }, facts);
+  assert.ok(to.some((b) => /marketing-start-contact/.test(b)), to.join());
 });

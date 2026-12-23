@@ -67,12 +67,21 @@ describe("the release gate", () => {
   });
   it("gives the writer the findings once more, then passes", async () => {
     let calls = 0;
-    const s = session({ bad: true });
-    const r = await marketingGate(base, { session: s,
+    const bad = session({ bad: true }), good = session();
+    const r = await marketingGate(base, {
+      session: { run: (q) => (calls ? good : bad).run(q) },
       rewrite: async (p) => { calls++; return p.lines; } });
-    expect(calls).toBeGreaterThan(0);
-    expect(r.status).toBe("left-out");
+    expect(calls).toBe(1);
+    expect(r.status).toBe("released");
   });
+  it("leaves out text the readers still fail after the rewrite",
+    async () => {
+      let calls = 0;
+      const r = await marketingGate(base, { session: session({ bad: true }),
+        rewrite: async (p) => { calls++; return p.lines; } });
+      expect(calls).toBeGreaterThan(0);
+      expect(r.status).toBe("left-out");
+    });
   it("holds a rendered piece whose machine read-back is unsure",
     async () => {
       const r = await marketingGate({ ...base, kind: "image" }, {

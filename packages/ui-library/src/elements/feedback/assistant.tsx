@@ -13,19 +13,24 @@ export function ElAssistant(p: { label: string; placeholder: string;
   const { state, send, reset } = useMarketingSend(p.onSend);
   const go = (e: FormEvent) => { e.preventDefault();
     if (v.trim()) void send(v.trim()); };
-  const edit = (next: string) => { setV(next); reset(); };
+  // the words stay as sent until the answer is in
+  const busy = state === "busy";
+  const edit = (next: string) => {
+    if (busy) return;
+    setV(next); reset();
+  };
   return (
     <form className="mfe-ask" onSubmit={go}>
       <div className="mfe-ask-box">
         <input type="text" value={v} aria-label={p.label}
-          placeholder={p.placeholder}
+          placeholder={p.placeholder} readOnly={busy}
           onChange={(e) => edit(e.target.value)} />
-        <button type="submit" aria-busy={state === "busy"}>
+        <button type="submit" aria-busy={busy}>
           {p.send}</button>
       </div>
       <div className="mfe-ask-chips" role="group" aria-label={p.label}>
         {p.chips.map((c) => (
-          <button key={c} type="button"
+          <button key={c} type="button" disabled={busy}
             onClick={() => edit(c)}>{c}</button>
         ))}
       </div>

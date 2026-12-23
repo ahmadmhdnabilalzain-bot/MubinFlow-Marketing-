@@ -55,14 +55,17 @@ Props (JSON):
 
 ## compare-table
 
-Comparison table.
+Options set against each other row by row; the first column stays in
+view when a phone scrolls the table sideways. Use it when the buyer
+chooses between two or more packages or ways of doing something.
 
 **Package:** `tools/web-runtime`, `compareTable` (mount)
 **Needs:** none
 **Budget:** 900 bytes gzip
-**Reduced motion:** No motion.
-**Right to left:** yes; Mirrors.
-**No-script fallback:** The table.
+**Reduced motion:** It adds no motion.
+**Right to left:** yes; The first column is on the right and the table
+scrolls from there.
+**No-script fallback:** The table as written.
 
 Props (JSON):
 
@@ -85,42 +88,52 @@ Props (JSON):
 
 ## contact-location
 
-Address and contact links.
+Where the business is, beside the ways to reach it. Use it when
+visitors come to a shop, clinic or office, or need the address to
+trust it.
 
 **Package:** `tools/web-runtime`, `contactLocation` (mount)
 **Needs:** none
 **Budget:** 900 bytes gzip
-**Reduced motion:** No motion.
-**Right to left:** yes; Mirrors.
-**No-script fallback:** As written.
+**Reduced motion:** It adds no motion.
+**Right to left:** yes; The address is on the right and the links on
+the left.
+**No-script fallback:** The address and links as written.
 
 Props (JSON):
 
 
 ## faq
 
-Questions that open.
+Questions that open to their answers. Use it for what buyers ask
+before they decide: price basis, time, place, what to bring.
 
 **Package:** `tools/web-runtime`, `faqList` (mount)
 **Needs:** none
 **Budget:** 900 bytes gzip
-**Reduced motion:** No motion.
-**Right to left:** yes; Mirrors.
-**No-script fallback:** Works without script.
+**Reduced motion:** It adds no motion.
+**Right to left:** yes; The questions read from the right and the
+marker sits at the left end of each line.
+**No-script fallback:** The questions open and close without script.
 
 Props (JSON):
 
 
 ## hero
 
-Page opening: headline, actions, picture.
+The opening of a page: the headline, one line of support, the actions,
+and a picture of the order beside them when there is one. Use it once,
+at the very top of the page, to say what the business does and what to
+do next.
 
 **Package:** `tools/web-runtime`, `heroSection` (mount)
 **Needs:** none
 **Budget:** 900 bytes gzip
-**Reduced motion:** No motion.
-**Right to left:** yes; Mirrors.
-**No-script fallback:** The words and links.
+**Reduced motion:** It adds no motion.
+**Right to left:** yes; The words start on the right and the picture
+moves to the left.
+**No-script fallback:** The headline, the words, the links and the
+picture, in order.
 
 Props (JSON):
 
@@ -142,42 +155,47 @@ Props (JSON):
 
 ## price-table
 
-The client's filed prices as plans.
+The client's own prices as plans side by side. Use it only when the
+client gave the prices to be shown; with none on file it is refused,
+so leave it off the page.
 
 **Package:** `tools/web-runtime`, `priceTable` (mount)
 **Needs:** client-prices
 **Budget:** 900 bytes gzip
-**Reduced motion:** No motion.
-**Right to left:** yes; Mirrors.
-**No-script fallback:** A list.
+**Reduced motion:** It adds no motion.
+**Right to left:** yes; The first plan is on the right.
+**No-script fallback:** The plans as a list, each with its name and
+price.
 
 Props (JSON):
 
 
 ## process-steps
 
-Numbered steps.
+How the work runs, as numbered steps, side by side when wide. Use it
+when the buyer needs to know what happens after they get in touch.
 
 **Package:** `tools/web-runtime`, `processSteps` (mount)
 **Needs:** none
 **Budget:** 900 bytes gzip
-**Reduced motion:** No motion.
-**Right to left:** yes; Mirrors.
-**No-script fallback:** A list.
+**Reduced motion:** It adds no motion.
+**Right to left:** yes; Step one is on the right.
+**No-script fallback:** A numbered list.
 
 Props (JSON):
 
 
 ## site-footer
 
-Footer columns.
+The foot of the page: a note about the business, its links and the
+legal line, in columns when wide. Use it once, last on the page.
 
 **Package:** `tools/web-runtime`, `siteFooter` (mount)
 **Needs:** none
 **Budget:** 800 bytes gzip
-**Reduced motion:** No motion.
-**Right to left:** yes; Mirrors.
-**No-script fallback:** Stacked.
+**Reduced motion:** It adds no motion.
+**Right to left:** yes; The first column is on the right.
+**No-script fallback:** The same content stacked.
 
 Props (JSON):
 
@@ -199,13 +217,15 @@ Props (JSON):
 
 ## testimonials
 
-The client's filed quotes.
+What the client's own customers said, as cards with their names. Use
+it only when the client filed testimonials and the person agreed; with
+none on file it is refused, so leave it off the page.
 
 **Package:** `tools/web-runtime`, `testimonialCards` (mount)
 **Needs:** client-testimonials
 **Budget:** 900 bytes gzip
-**Reduced motion:** No motion.
-**Right to left:** yes; Mirrors.
-**No-script fallback:** The quotes.
+**Reduced motion:** It adds no motion.
+**Right to left:** yes; The first card is on the right.
+**No-script fallback:** The quotes and names in order.
 
 Props (JSON):

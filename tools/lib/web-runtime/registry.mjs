@@ -200,14 +200,42 @@ export const HINTS = {
     + 'https://wa.me/, mailto: or a map link; short link words; place it '
     + 'once, high in the page',
   'card-rail': 'two or more children, each one card',
-  hero: 'h2, line, <a>s, maybe one order <img>',
-  'price-table': 'filed only: <li data-plan><h3>item</h3><p data-price>',
-  testimonials: 'filed only: <figure><blockquote><figcaption>',
-  'process-steps': '<ol><li><h3><p>',
-  faq: '2+ <details><summary>',
-  'site-footer': 'on <footer>: note, <nav>, legal line',
-  'contact-location': '<div><address></div><div> call or map <a></div>',
-  'compare-table': '<table> with <caption> <thead> <tbody>',
+  hero:
+    'one h1 or h2 (h2 when the page already has its h1), a short line in '
+    + '<p>, one to three <a> actions the client gave, and if wanted one '
+    + '<img alt width height> of a file of the order; place it first; no '
+    + 'claim or figure the client did not give',
+  'price-table':
+    'only the client\'s filed prices, word for word: a heading, then <ul> '
+    + 'of <li data-plan> with <h3>item as filed</h3> and <p '
+    + 'data-price>price as filed</p>, and if wanted one <a> action; no '
+    + 'other amount anywhere in it',
+  testimonials:
+    'only the client\'s filed testimonials, word for word: a heading with '
+    + 'no figure in it, then one <figure> each with <blockquote><p>the '
+    + 'words</p></blockquote> and <figcaption><cite>the name as '
+    + 'filed</cite></figcaption>; nothing else in the mount',
+  'process-steps':
+    'a heading, then <ol> of two or more <li>, each with a short <h3> and '
+    + 'one <p>; only steps the business really takes; no promised time the '
+    + 'client did not give',
+  faq:
+    'a heading, then two or more <details>, each <summary>the '
+    + 'question</summary> and <p>the answer</p>; answers only from what the '
+    + 'client told us',
+  'site-footer':
+    'place it on a <footer>, once and last: a <div> with a short note, a '
+    + '<nav> of <a> links that exist on the site, and the legal line; a '
+    + 'licence number only as the client gave it',
+  'contact-location':
+    'a <div> with a heading and <address> as the client gave it, then a '
+    + '<div> of tel:, mailto:, https://wa.me/ or map <a> links; never a '
+    + 'made-up address or number',
+  'compare-table':
+    'a <table> with a <caption> naming what is compared, a <thead> of the '
+    + 'options and <tbody> rows that start with <th>; any amount in it must '
+    + 'be a filed price; compare the client\'s own options, never a named '
+    + 'rival',
 };
 
 // Blocks of the web-b group that no page can place, and why. The

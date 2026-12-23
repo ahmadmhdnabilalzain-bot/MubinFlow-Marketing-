@@ -1,14 +1,14 @@
 import type { MarketingCopy } from "./types";
 
 export const SHOP_EN: MarketingCopy = {
-  brand: "Dar Oud", city: "Sharjah",
+  brand: "Example Oud", city: "Sharjah",
   nav: ["Oud", "Bakhoor", "Gifts", "Stores"],
   eyebrow: "Fragrance house, Sharjah",
   title: "Oud blended slowly, delivered the same day",
   lead: "Small-batch oud and bakhoor, gift wrapped and delivered "
     + "across the UAE by tomorrow evening.",
   cta: "Shop the collection", cta2: "Gift finder",
-  proof: "Free delivery over AED 250",
+  proof: "Example line: free delivery over AED 250",
   features: [
     { title: "Same-day Dubai", text: "Order before noon, at your door "
       + "by evening." },
@@ -18,15 +18,18 @@ export const SHOP_EN: MarketingCopy = {
       + "delivery." },
     { title: "Easy returns", text: "Seven days, unopened, no "
       + "questions." }],
-  stats: [{ value: "36", label: "blends" },
-    { value: "AED 250", label: "free delivery from" },
-    { value: "7 days", label: "returns" },
-    { value: "4.8", label: "average rating" }],
-  quotes: [
-    { text: "The wrapping alone made it a proper gift.",
-      name: "Noura H.", role: "Verified buyer" },
-    { text: "Arrived the same evening. The scent lasts for days.",
-      name: "Yousef B.", role: "Verified buyer" }],
+  stats: [{ value: "36",
+      label: "Example: blends" },
+    { value: "AED 250",
+      label: "Example: free delivery from" },
+    { value: "7 days",
+      label: "Example: returns" },
+    { value: "7",
+      label: "Example: emirates served" }],
+  quotes: [{ text: "Your client's own words go here, with their permission.",
+      name: "Client name", role: "Example quote" },
+    { text: "A second client's words go here, with their permission.",
+      name: "Client name", role: "Example quote" }],
   faq: [
     { q: "Do you ship outside the UAE?", a: "Not yet. We deliver "
       + "across the seven emirates." },
@@ -56,14 +59,14 @@ export const SHOP_EN: MarketingCopy = {
 };
 
 export const SHOP_AR: MarketingCopy = {
-  brand: "دار العود", city: "الشارقة",
+  brand: "عود المثال", city: "الشارقة",
   nav: ["العود", "البخور", "الهدايا", "المتاجر"],
   eyebrow: "دار عطور في الشارقة",
   title: "عود يُمزج على مهل ويصلك في اليوم نفسه",
   lead: "عود وبخور بكميات صغيرة، بتغليف هدايا وتوصيل في أنحاء "
     + "الإمارات حتى مساء الغد.",
   cta: "تسوّق المجموعة", cta2: "دليل الهدايا",
-  proof: "توصيل مجاني فوق ٢٥٠ د.إ",
+  proof: "سطر مثال: توصيل مجاني فوق ٢٥٠ د.إ",
   features: [
     { title: "توصيل في اليوم نفسه بدبي", text: "اطلب قبل الظهر "
       + "ويصلك مساءً." },
@@ -73,15 +76,18 @@ export const SHOP_AR: MarketingCopy = {
       + "الدفع عند الاستلام." },
     { title: "إرجاع سهل", text: "سبعة أيام للمنتج غير المفتوح "
       + "دون أسئلة." }],
-  stats: [{ value: "٣٦", label: "مزيجاً" },
-    { value: "٢٥٠ د.إ", label: "توصيل مجاني من" },
-    { value: "٧ أيام", label: "للإرجاع" },
-    { value: "٤٫٨", label: "متوسط التقييم" }],
-  quotes: [
-    { text: "التغليف وحده جعلها هدية حقيقية.",
-      name: "نورة ح.", role: "مشترية موثقة" },
-    { text: "وصلت مساء اليوم نفسه، والرائحة تدوم أياماً.",
-      name: "يوسف ب.", role: "مشتري موثق" }],
+  stats: [{ value: "٣٦",
+      label: "مثال: مزيجاً" },
+    { value: "٢٥٠ د.إ",
+      label: "مثال: توصيل مجاني من" },
+    { value: "٧ أيام",
+      label: "مثال: للإرجاع" },
+    { value: "٧",
+      label: "مثال: إمارات نخدمها" }],
+  quotes: [{ text: "هنا تُكتب كلمات عميلك بإذنه.",
+      name: "اسم العميل", role: "رأي توضيحي" },
+    { text: "هنا كلمات عميل ثانٍ بإذنه.",
+      name: "اسم العميل", role: "رأي توضيحي" }],
   faq: [
     { q: "هل تشحنون خارج الإمارات؟", a: "ليس بعد، نوصل إلى "
       + "الإمارات السبع." },

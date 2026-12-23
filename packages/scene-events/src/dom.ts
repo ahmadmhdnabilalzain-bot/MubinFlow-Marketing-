@@ -9,6 +9,8 @@ import type { Hover, MouseMove } from "./pointer";
 import type { ScrollInView, WhileScrolling } from "./scroll";
 import type { Breakpoints } from "./breakpoints";
 import type { Scrub } from "./scrub";
+import type { Stages } from "./stages";
+import { playsLong, wirePause } from "./pause";
 import { wireAppear, wireHover, wireMouseMove, wireScrollInView,
   wireScrub, wireWhileScrolling, type On } from "./wire";
 
@@ -110,7 +112,14 @@ function attach(el: HTMLElement, hub: Hub, s: EventSpec, win: Window,
     case "scrub": {
       const b: Scrub = hub.add(s); wireScrub(el, b, on, kick); return b;
     }
-    case "stages": return hub.add(s);
+    case "stages": {
+      const b = hub.add(s) as Stages;
+      // still playing at mount: less motion has already settled it
+      if (playsLong(s) && b.playing) {
+        wirePause(el, b, s, win, kick, cleanups);
+      }
+      return b;
+    }
     case "breakpoints": { const b: Breakpoints = hub.add(s); return b; }
   }
 }
