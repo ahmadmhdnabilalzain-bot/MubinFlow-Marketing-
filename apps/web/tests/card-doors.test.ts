@@ -28,6 +28,8 @@ const BOXES: Record<string, [number, string[]]> = {
   "app/support/form.tsx": [1, [SVC + "support-entry.ts"]],
   "app/client/job/[job]/concepts/page.tsx": [2,
     [WEB + "server/data/mine-concepts.ts"]],
+  "app/client/logo/[order]/parts.tsx": [1,
+    [WEB + "server/logo-view.ts"]],
   "app/client/job/[job]/concepts/chat.tsx": [1,
     [SVC + "concept-chat.ts", SVC + "combo-chat.ts"]],
   "app/client/connect/google-ads-account/page.tsx": [1,
@@ -35,6 +37,8 @@ const BOXES: Record<string, [number, string[]]> = {
   "app/client/chat/page.tsx": [2,
     [SVC + "intake-chat.ts", SVC + "adjust-chat.ts"]],
   "app/ads-preview/[order]/[plan]/page.tsx": [1,
+    [WEB + "app/ads-preview/[order]/[plan]/actions.ts"]],
+  "app/ads-preview/[order]/[plan]/cause-form.tsx": [1,
     [WEB + "app/ads-preview/[order]/[plan]/actions.ts"]],
 };
 /** Not a client's words: the team's, the owner's, a shared part, a
