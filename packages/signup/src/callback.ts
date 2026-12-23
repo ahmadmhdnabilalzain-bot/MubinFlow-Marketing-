@@ -43,7 +43,10 @@ export async function handleCallback(d: CallbackDeps, body: string,
       supplier: d.supplier, order: now, at });
     if (inv) await d.book.saveOrder({ ...now, invoice: inv.number });
   }
-  if (first && now.state === "paid" && d.onPaid) await d.onPaid(now);
+  // only the event that opened the order starts its work
+  if (first && o.state !== "paid" && now.state === "paid" && d.onPaid) {
+    await d.onPaid(now);
+  }
   return { ok: true, applied: first };
 }
 

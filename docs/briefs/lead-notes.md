@@ -218,5 +218,25 @@ two approval lines, lines listed by w-comments and w-positioning.
 - A website rebuild from saved answers is free (tools/lead/replay.mjs).
   The order itself would ask for its system unit again, because the task
   text changed.
-- Never ask the owner again: founder and founding date (asked 06:21Z),
-  prices on the site (none), social accounts (on file).
+- Never ask the owner again: founder and founding date (answered, 4zw),
+  prices on the site (none), social accounts (on file), whether his
+  licence covers the work (settled earlier), whether the repository goes
+  private (no: 4af, 4zy).
+
+## 23 December, 06:30Z
+
+- Did every website step use the pool? No, and he was told so. 228 calls
+  of 18 to 20 December carry no pool record; of 470 since then 390 had
+  rules and passages, 58 council calls rules only, 22 were picture
+  makers; none opened its own guide. Read it from the usage files of the
+  order, never from memory.
+- Before saying that something was followed, read the record of the call.
+- A rehearsal had filed three stand-in lines as his approvals in the
+  client profile: taken out; the rehearsal now works on a copy.
+- Fast mode is the owner's own switch (/fast); workers never use it.
+- The audit is done only when every file is read, no serious fault is
+  open and all checks are green (told to the owner at 06:36Z). Open
+  points of the host and tools-core-b reports still need a worker each.
+- A push of notes alone carries [skip ci] in its message: a newer push
+  cancels the running checks, and one every 30 minutes would never let
+  them end. Every push with code runs them in full.

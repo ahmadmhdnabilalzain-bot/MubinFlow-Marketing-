@@ -19,3 +19,4 @@ export * from "./tiers";
 export * from "./settings";
 export * from "./progress";
 export { supplierOf } from "./issuer";
+export { uaeDay } from "./period";
