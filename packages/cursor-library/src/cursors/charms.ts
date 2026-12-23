@@ -2,7 +2,7 @@
 // and two small mascots (a cat and a grab hand with eyes). All drawn
 // in code; the pixel heart turns to blocks for an instant now and then.
 import { marketingPointer, rimOf, type Art } from "../pointer";
-import { dot, heartPath, rimmed, star4, type G } from "../draw";
+import { box, dot, heartPath, rimmed, star4, type G } from "../draw";
 import { COOL, GREEN, ON_DARK, WARM, INK, PAPER } from "../colours";
 import { TAU, rgba } from "../math";
 
@@ -125,10 +125,10 @@ export const PEEPERS = marketingPointer({ id: "peepers",
     g.translate(-9, -8 + a.press);
     g.fillStyle = a.c[0]; g.strokeStyle = rimOf(a.c[0]); g.lineWidth = 1.6;
     for (let i = 0; i < 4; i++) {
-      g.beginPath(); g.roundRect(i * 5 + 1, 2 + (i === 0 || i === 3 ? 3 : 0),
+      g.beginPath(); box(g, i * 5 + 1, 2 + (i === 0 || i === 3 ? 3 : 0),
         4.4, 11 * f + 4, 2.2); g.fill(); g.stroke();
     }
-    g.beginPath(); g.roundRect(0, 11 * f + 5, 21, 11, 5);
+    g.beginPath(); box(g, 0, 11 * f + 5, 21, 11, 5);
     g.fill(); g.stroke();
     dot(g, 7, 17 * f + 5, 2.4, PAPER); dot(g, 14, 17 * f + 5, 2.4, PAPER);
     dot(g, 7.4, 17.4 * f + 5, 1.2, INK); dot(g, 14.4, 17.4 * f + 5, 1.2,

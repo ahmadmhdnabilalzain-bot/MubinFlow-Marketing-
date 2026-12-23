@@ -71,12 +71,17 @@ export async function marketingEndLogin(d: LoginDeps, client: string,
   job: string, _why: EndWhy): Promise<Done> {
   const g = await loadGrant(d.env, client, loginGrantId(job));
   if (!g) return { ok: true };
+  // ended first, so a login that cannot be deleted is not used again
+  const ended = marketingRevoke(g, d.now);
   if (g.secretRef) {
     const gone = await d.secrets.forget(client, g.secretRef, d.adapter);
     // the handle is kept until the login is destroyed, to try again
-    if (!gone.ok) return no("forget-failed", "the login was not deleted");
+    if (!gone.ok) {
+      await saveGrant(d.env, ended);
+      return no("forget-failed", "the login was not deleted");
+    }
   }
-  const { secretRef: _gone, ...rest } = marketingRevoke(g, d.now);
+  const { secretRef: _gone, ...rest } = ended;
   const saved = await saveGrant(d.env, rest as MarketingHostGrant);
   return saved.ok ? { ok: true } : no(saved.code, saved.message);
 }
@@ -107,8 +112,8 @@ Promise<string[]> {
   const ended: string[] = [];
   for (const { record: g } of all.records) {
     if (marketingGrantState(g, d.now) === "active") continue;
-    await marketingEndLogin(d, client, g.jobNumber, "expired");
-    ended.push(g.jobNumber);
+    const end = await marketingEndLogin(d, client, g.jobNumber, "expired");
+    if (end.ok) ended.push(g.jobNumber);
   }
   return ended;
 }

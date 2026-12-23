@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { assemble } from '../../lib/web-assemble.mjs';
+import { pathToFileURL } from 'node:url';
 
 const root = path.resolve(import.meta.dirname, '..', '..', '..');
 const sharp = createRequire(path.join(root,
@@ -72,7 +73,7 @@ export async function buildOrder(dir, compression) {
   return { dir, runtime: r.runtime, blocks: r.blocks };
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const out = path.resolve(process.argv[2] ?? 'lab/reach/web-b-reach/build');
   const b = await buildOrder(out, process.argv[3]);
   console.log(JSON.stringify({ build: out, blocks: b.blocks,

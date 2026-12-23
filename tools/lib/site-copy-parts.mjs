@@ -8,15 +8,7 @@ import { homeDraft } from './site-home.mjs';
 import { faqDraft } from './site-faq.mjs';
 import { gateGroups } from './site-gate-lines.mjs';
 import { slugOf } from './site-facts.mjs';
-
-/** Every draft, waiting for all so no paid answer is lost. */
-async function all(drafts) {
-  const done = await Promise.allSettled(drafts);
-  const bad = done.filter((d) => d.status === 'rejected');
-  if (bad.length > 0) throw new Error(bad.map((b) => b.reason.message)
-    .join(' | '));
-  return done.map((d) => d.value);
-}
+import { all } from './site-all.mjs';
 
 export async function lineParts(ctx, f, concept, h1) {
   const [screen, turns, form, home, ...faqs] = await all([

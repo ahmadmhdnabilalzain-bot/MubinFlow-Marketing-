@@ -1,5 +1,7 @@
 import { writeFileSync } from "node:fs";
-import { createBooking, recordedCalendar, toIso, UAE_WEEK } from "../src";
+import {
+  createBooking, memoryBookings, recordedCalendar, toIso, UAE_WEEK,
+} from "../src";
 import type { Result } from "../src";
 import { dayStart, MIN_MS } from "../src/uaetime";
 
@@ -9,7 +11,7 @@ const day = dayStart("2026-12-21") ?? 0;
 const at = (h: number, m = 0) => day + (h * 60 + m) * MIN_MS;
 const cal = recordedCalendar();
 let k = 0;
-const svc = createBooking({
+const svc = createBooking({ store: memoryBookings(),
   calendar: cal.port, hours: UAE_WEEK, baseUrl: "https://clinic.example",
   now: () => at(-24 + 8), token: () => `tok${++k}`,
 });

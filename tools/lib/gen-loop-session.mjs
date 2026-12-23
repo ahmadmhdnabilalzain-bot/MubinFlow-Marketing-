@@ -78,6 +78,26 @@ function port(inner, r, o, ctx, st) {
   };
 }
 
+/** Why a host answer refused the call, or null. */
+function refusalOf(text) {
+  const m = /^\{"refused":true,.*\}$/m.exec(text ?? "");
+  if (!m) return null;
+  const { code, message } = JSON.parse(m[0]);
+  return `${code}: ${message}`;
+}
+
+/** Replays the held calls to the host; the refusals that no later call
+ * of the same tool made good. */
+async function file(r, calls) {
+  const refused = new Map();
+  for (const c of calls) {
+    const why = refusalOf((await r.dispatch(c.name, c.input))?.text);
+    if (why) refused.set(c.name, why);
+    else refused.delete(c.name);
+  }
+  return [...refused].map(([name, why]) => `${name}: ${why}`);
+}
+
 const failed = (r, why, cost, record) => ({ reason: "error", turns: 0,
   usage: { inputTokens: 0, outputTokens: 0, cachedTokens: 0 },
   costMicros: cost.micros + Math.round(cost.usd * 1e6), error: why,
@@ -107,10 +127,14 @@ async function runLoop(inner, r, o) {
     return failed(r, "review held (4ts): the draft is not filed",
       st.cost, made.record);
   }
-  for (const c of st.final.calls) await r.dispatch(c.name, c.input);
+  const refused = await file(r, st.final.calls);
   for (const m of st.final.messages) r.emit({ kind: "message", text: m });
-  return { ...st.end, costMicros: st.cost.micros + Math.round(
-    st.cost.usd * 1e6), loop: made.record };
+  const costMicros = st.cost.micros + Math.round(st.cost.usd * 1e6);
+  if (refused.length) {
+    return { ...st.end, reason: "error", costMicros,
+      error: `not filed: ${refused.join("; ")}`, loop: made.record };
+  }
+  return { ...st.end, costMicros, loop: made.record };
 }
 
 let injected = {};

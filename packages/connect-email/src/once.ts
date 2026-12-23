@@ -13,17 +13,15 @@ import type { Code } from "./mailgun";
 
 export type Steps = {
   get(name: string): string | undefined;
+  /** Claims a recipient: `false` if another run holds or did it. */
+  claim(name: string): Promise<boolean>;
   set(name: string, value: string): Promise<void>;
   clear(name: string): Promise<void>;
+  /** Reads what every run of this key has done by now. */
+  refresh(): Promise<void>;
 };
 type Result = MarketingAnswer<Record<string, unknown>, Code>;
 type Done = Result & { replayed?: boolean };
-
-/** Refusals that sent nothing further and may be tried again with the
- * key: our own waits and a lapsed key. */
-const repeatable = (r: { code: Code }) =>
-  ["rate-limited", "token-lapsed", "not-connected", "outside-hours"]
-    .includes(r.code);
 
 /** The shape each running call was started with. */
 const shapes = new WeakMap<Promise<unknown>, string>();
@@ -66,22 +64,33 @@ async function run(ctx: EmailCtx, client: string, key: string, op: string,
     "that key was used for something else");
   const seen = await replay(ctx, client, key, op, input);
   if (seen) return seen;
+  const l = ctx.ledger;
   const steps: Steps = { get: (n) => e.steps[n],
+    claim: async (n) => {
+      const mine = await l.claimStep(client, key, n);
+      if (mine) e.steps[n] = "pending";
+      else await steps.refresh();
+      return mine;
+    },
     set: async (n, v) => {
-      e.steps[n] = v; await ctx.ledger.put(client, key, e);
+      await l.setStep(client, key, n, v); e.steps[n] = v;
     },
     clear: async (n) => {
-      delete e.steps[n]; await ctx.ledger.put(client, key, e);
+      await l.releaseStep(client, key, n); delete e.steps[n];
+    },
+    refresh: async () => {
+      e.steps = (await l.get(client, key))?.steps ?? e.steps;
     } };
   const r = await act(steps);
-  if (r.ok) {
+  if (!r.ok) return r;
+  // A stop is never final, and nor is an answer while a recipient is
+  // still `pending`: another run may yet send, or let them go.
+  await steps.refresh();
+  if (!Object.values(e.steps).includes("pending")) {
     const { ok: _o, ...value } = r;
-    e.outcome = { ok: true, value };
-  } else if (!repeatable(r)) {
-    e.outcome = { ok: false, code: r.code, message: r.message };
+    await l.close(client, key, { ok: true, value });
   }
-  await ctx.ledger.put(client, key, e);
-  return r.ok ? { ...r, replayed: false } : r;
+  return { ...r, replayed: false };
 }
 
 export type { Entry };

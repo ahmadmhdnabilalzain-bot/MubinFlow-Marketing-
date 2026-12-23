@@ -5,7 +5,9 @@
 import { createStore } from '@rt/consent';
 import { mountExit, mountHide, mountProgress, mountShare, mountShortcuts,
   mountSquircle } from '@rt/fx/site-utils';
+import { clientLine } from '../../../../org/client-arabic/lines';
 import type { Adapter } from '../core';
+import { langOf } from '../lang';
 import { takeover, textOf } from './util';
 
 /** The mount's own words, kept out of sight until the pointer heads for
@@ -18,7 +20,8 @@ function exitPrompt(host: HTMLElement) {
     ?? Object.assign(doc.createElement('button'),
       { type: 'button', textContent: '\u00d7' });
   if (!close.isConnected) {
-    close.setAttribute('aria-label', 'Close'); host.append(close);
+    close.setAttribute('aria-label',
+      clientLine('ui-words.close')[langOf(host)]); host.append(close);
   }
   const shut = () => {
     host.hidden = true; host.style.cssText = kept; host.tabIndex = -1;

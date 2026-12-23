@@ -4,7 +4,7 @@
     "WEB_BLOCKS of each package. Do not edit. Text fields are",
     "lists of lines: join them with a space."
   ],
-  "count": 92,
+  "count": 98,
   "blocks": [
     {
       "id": "alpha-loop",
@@ -311,6 +311,41 @@
       ]
     },
     {
+      "id": "bento-grid",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "bentoGrid",
+      "what": [
+        "A feature grid of unequal cards: the first is large, the",
+        "last row is always full; one column on a phone, two on a",
+        "tablet, four on a desktop."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 1400
+      },
+      "reducedMotion": [
+        "Cards do not lift and no light follows the pointer."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The grid starts on the right."
+        ]
+      },
+      "fallback": [
+        "The cards stacked, in order."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
       "id": "bg-liquid",
       "package": "@payroll/marketing-site-runtime",
       "family": "background",
@@ -477,6 +512,40 @@
       ],
       "needs": [
         "picture"
+      ]
+    },
+    {
+      "id": "card-rail",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "cardRail",
+      "what": [
+        "Cards in a row that swipes and snaps, with previous and",
+        "next buttons named in the page's language."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 1400
+      },
+      "reducedMotion": [
+        "The arrows jump to the next card without sliding."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The row starts on the right and the arrows swap sides."
+        ]
+      },
+      "fallback": [
+        "The cards stacked, in order."
+      ],
+      "needs": [
+        "none"
       ]
     },
     {
@@ -664,6 +733,75 @@
       ],
       "needs": [
         "picture"
+      ]
+    },
+    {
+      "id": "compare-slider",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "compareSlider",
+      "what": [
+        "Before and after: two pictures of the order under one",
+        "handle, moved by pointer, touch or keys."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 1200
+      },
+      "reducedMotion": [
+        "Nothing moves by itself; the handle is the visitor's."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Before sits on the right and the handle mirrors."
+        ]
+      },
+      "fallback": [
+        "Both pictures, one above the other, with their",
+        "descriptions."
+      ],
+      "needs": [
+        "picture"
+      ]
+    },
+    {
+      "id": "contact-bar",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "contactBar",
+      "what": [
+        "The call, WhatsApp and directions links in a bar at the",
+        "foot of a phone; in place on wider screens."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 900
+      },
+      "reducedMotion": [
+        "It adds no motion."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Logical spacing; the links keep the page's order."
+        ]
+      },
+      "fallback": [
+        "The links where they are written."
+      ],
+      "needs": [
+        "none"
       ]
     },
     {
@@ -2902,6 +3040,41 @@
       },
       "fallback": [
         "The nav's own links."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "open-hours",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "openHours",
+      "what": [
+        "Says whether the business is open now, by the clock in",
+        "Dubai, and marks today in the client's own table of",
+        "hours."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 900
+      },
+      "reducedMotion": [
+        "It adds no motion."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "The words are the page's own."
+        ]
+      },
+      "fallback": [
+        "The table of hours as written."
       ],
       "needs": [
         "none"
@@ -5464,6 +5637,40 @@
       },
       "fallback": [
         "The mount's own words, shown as written."
+      ],
+      "needs": [
+        "none"
+      ]
+    },
+    {
+      "id": "stat-count",
+      "package": "tools/web-runtime",
+      "family": "section",
+      "kind": "mount",
+      "mount": "statCount",
+      "what": [
+        "Numbers count up once when seen and end exactly as",
+        "written, in Latin or Arabic digits."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 1000
+      },
+      "reducedMotion": [
+        "The numbers are shown as written, at once."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "Digits and signs keep their own order."
+        ]
+      },
+      "fallback": [
+        "The numbers as written."
       ],
       "needs": [
         "none"

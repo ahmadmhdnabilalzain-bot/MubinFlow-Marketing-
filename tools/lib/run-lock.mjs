@@ -20,16 +20,35 @@ function take(file) {
   }
 }
 
+// a takeover is a few file calls: a note of one this old was left behind
+const STOPPED_MS = 60_000;
+
+const holder = (file) => {
+  try { return Number(fs.readFileSync(file, 'utf8')); } catch { return NaN; }
+};
+const dead = (pid) => Number.isInteger(pid) && pid > 0 && !alive(pid);
+
+/** Replaces the lock of a run that died. One run at a time may try, and
+ * it looks again once it may: another may have taken over meanwhile. */
+function takeOver(file) {
+  const note = `${file}.take`;
+  if (!take(note)) {
+    const at = fs.statSync(note, { throwIfNoEntry: false })?.mtimeMs;
+    if (at < Date.now() - STOPPED_MS) fs.rmSync(note, { force: true });
+    return false;
+  }
+  try {
+    if (!dead(holder(file))) return false;
+    fs.rmSync(file, { force: true });
+    return take(file);
+  } finally { fs.rmSync(note, { force: true }); }
+}
+
 /** Takes the lock at `file` until this process ends. False while a live
  * run holds it, or when it does not say who does. */
 export function lockRun(file) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
-  if (!take(file)) {
-    const pid = Number(fs.readFileSync(file, 'utf8'));
-    if (!Number.isInteger(pid) || pid <= 0 || alive(pid)) return false;
-    fs.rmSync(file, { force: true });
-    if (!take(file)) return false;
-  }
+  if (!take(file) && !(dead(holder(file)) && takeOver(file))) return false;
   process.on('exit', () => fs.rmSync(file, { force: true }));
   return true;
 }

@@ -2,7 +2,7 @@
 // order's own picture, printed on one of the 46 recipes, comes out as
 // a PNG and an <img> with the client's alt text. Each refusal and
 // each difference below fails when the block is not wired in.
-import test from 'node:test';
+import test from './lib/web-browser-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';

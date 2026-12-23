@@ -8,9 +8,11 @@ import { test } from 'node:test';
 const root = new URL('..', import.meta.url).pathname;
 
 function passes(file) {
+  // set, even to '', it makes the child exit 0 whatever its cases do
+  const env = { ...process.env };
+  delete env.NODE_TEST_CONTEXT;
   const r = spawnSync(process.execPath, ['--import', 'tsx', '--test', file],
-    { cwd: root, encoding: 'utf8',
-      env: { ...process.env, NODE_TEST_CONTEXT: '' } });
+    { cwd: root, encoding: 'utf8', env });
   assert.equal(r.status, 0, `${r.stdout}\n${r.stderr}`);
 }
 

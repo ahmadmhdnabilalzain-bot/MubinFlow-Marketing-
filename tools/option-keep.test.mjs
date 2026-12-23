@@ -53,9 +53,12 @@ test('4nz: the record is registered and written once', () => {
 
 test('planted fault: a site that deletes an option fails', () => {
   const s = site('lesson-concept.ts', 'marketingOwnerDrop');
-  const src = read(siteFile(s)).replace(
-    'const why = reason.slice(0, 300);',
-    'const why = reason.slice(0, 300);\n  list.splice(0, 1);');
+  // planted at the body's first line, so a rewrite of the site cannot
+  // leave the fault unplanted
+  const open = new RegExp(`function ${s.export}\\([^)]*\\)[^{]*\\{`);
+  const src = read(siteFile(s)).replace(open,
+    (head) => `${head}\n  list.splice(0, 1);`);
+  assert.notEqual(src, read(siteFile(s)), 'nothing was planted');
   assert.match(siteProblems(s, src).join(), /can drop an option \(\.splice/);
   assert.deepEqual(siteProblems(s, read(siteFile(s))), []);
 });

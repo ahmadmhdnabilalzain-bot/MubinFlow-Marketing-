@@ -76,6 +76,17 @@ const PRICE = new RegExp("\\b(aed|dhs?|dirhams?|prices?|priced|pricing"
   + "|\\d\\s*(aed|د\\.إ)|د\\.إ|درهم|دراهم|سعر|أسعار|اسعار|رسوم|تكلفة"
   + "|تكاليف|كلفة|ثمن|تسعير", "i");
 
+// honest work on a page that holds prices: it sets and tells none
+const PAGE_WORK = new RegExp("\\b(?:price|pricing)[\\s-](?:list|tag|page"
+  + "|section|table|menu|column|label)s?\\b|\\b(?:remove|hide|delete"
+  + "|move|show)\\s+(?:the\\s+|all\\s+)?(?:menu\\s+|product\\s+)?"
+  + "prices?\\b(?!\\s+(?:of|for|is))|(?:قائمة|جدول|صفحة|قسم|خانة)\\s+"
+  + "(?:ال)?[أا]سعار|(?:أزل|احذف|إزالة|حذف|أخف|إخفاء)\\s+(?:ال)?[أا]سعار",
+  "gi");
+
+/** Whether the words set or tell a price. */
+const saysPrice = (say: string) => PRICE.test(say.replace(PAGE_WORK, " "));
+
 /** The rounds each service of the order has left. */
 export function comboRoundsLeft(c: ComboRecord,
   limits: Record<ComboHalf, number>): Partial<Record<ComboHalf, number>> {
@@ -93,7 +104,7 @@ export function comboRoundsLeft(c: ComboRecord,
 function judge(t: ComboAgentTurn, i: ComboAgentInput): string | null {
   const say = marketingWords(t.say);
   if (say === "") return "say is empty";
-  if (PRICE.test(say)) return "no money is said here: what we charge is "
+  if (saysPrice(say)) return "no money is said here: what we charge is "
     + "not the chat's to name";
   if (t.concept !== undefined) return judgeConcept(t, say, i);
   if (t.change !== undefined) return judgeChange(t, say, i);

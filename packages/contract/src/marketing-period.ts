@@ -46,10 +46,17 @@ export function marketingPeriodOf(key: string): MarketingPlanPeriod | null {
   return marketingPeriodFrom(key.slice(0, 10), Number(key.slice(11, -1)));
 }
 
+/** The day in Dubai (UTC+4, no summer time) of a time; a day given
+ * as a day, or what is no time, stays as written. */
+export function marketingDubaiDay(t: string): string {
+  const ms = t.length > 10 ? Date.parse(t) : Number.NaN;
+  return Number.isNaN(ms) ? t.slice(0, 10) : iso(ms + 4 * 3_600_000);
+}
+
 /** Is this day (YYYY-MM-DD, or a longer ISO time) inside the period? */
 export function marketingPeriodHas(key: string, day: string): boolean {
   const p = marketingPeriodOf(key);
-  const d = day.slice(0, 10);
+  const d = marketingDubaiDay(day);
   return p !== null && IsoDate.safeParse(d).success
     && d >= p.start && d <= p.end;
 }

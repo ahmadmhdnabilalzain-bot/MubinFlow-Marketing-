@@ -14,6 +14,7 @@ import { CRAFT_FILES, REVIEW_BAR, craftLines, soundText, unknownCites }
   from './lib/social-genfilm-sound.mjs';
 import { retrieve } from './lib/pool-retrieve.mjs';
 import { QUESTIONS } from './lib/sound-craft-questions.mjs';
+import { pathToFileURL } from 'node:url';
 
 export const BRIEFS = [
   { name: 'Cafe in Jumeirah, Dubai: cardamom latte reel, 15 s, no voice',
@@ -77,7 +78,7 @@ function retrieval() {
   }
 }
 
-const main = process.argv[1] === new URL(import.meta.url).pathname;
+const main = import.meta.url === pathToFileURL(process.argv[1] ?? '').href;
 if (main) {
   await run();
   retrieval();

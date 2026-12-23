@@ -14,7 +14,7 @@ export const RUNTIME_SOURCE = `function mfEmbed(box, sc, opt) {
   for (k in r) if (!(o[k] >= r[k][0] && o[k] <= r[k][1])) o[k] = d[k];
   var cv, gl, pr, raf = 0, vis = false, built = false, last = -1e9;
   var n = 0, mx = .5, my = .5, io, stopped = false;
-  var rm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var mq = matchMedia("(prefers-reduced-motion: reduce)"), rm = mq.matches;
   var set = function (m) { box.dataset.mfMode = m; };
   var u = function (s) { return gl.getUniformLocation(pr, s); };
   box.style.background = sc.fallback;
@@ -68,10 +68,17 @@ export const RUNTIME_SOURCE = `function mfEmbed(box, sc, opt) {
     if (cv && !rm && vis && !document.hidden && !stopped)
       raf = requestAnimationFrame(tick);
   }
+  function calm() {
+    rm = mq.matches;
+    if (!cv) return;
+    if (rm) { draw(sc.still); set("still"); } else set("shader");
+    sync();
+  }
   function init() {
     if (built) return;
     built = true;
     cv = document.createElement("canvas");
+    cv.setAttribute("aria-hidden", "true");
     cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%";
     gl = cv.getContext("webgl2");
     if (!gl) return fail("no WebGL2");
@@ -91,6 +98,7 @@ export const RUNTIME_SOURCE = `function mfEmbed(box, sc, opt) {
   }
   box.addEventListener("pointermove", move);
   document.addEventListener("visibilitychange", sync);
+  if (mq.addEventListener) mq.addEventListener("change", calm);
   if (window.IntersectionObserver) {
     io = new IntersectionObserver(look); io.observe(box);
     if (!o.lazyLoad) init();
@@ -99,6 +107,7 @@ export const RUNTIME_SOURCE = `function mfEmbed(box, sc, opt) {
     stopped = true; sync(); if (io) io.disconnect();
     box.removeEventListener("pointermove", move);
     document.removeEventListener("visibilitychange", sync);
+    if (mq.removeEventListener) mq.removeEventListener("change", calm);
     if (cv) { cv.remove(); lose(); }
   };
 }`;

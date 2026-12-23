@@ -4,7 +4,7 @@
 // draws, and a model with KTX2 textures (which needs 'unsafe-eval' for
 // the Basis transcoder, never allowed) falls back to its plain copy.
 // Skipped (said so) when there is no toktx encoder or no Chromium.
-import test from 'node:test';
+import test, { keep, launch } from './lib/web-browser-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -59,8 +59,8 @@ async function drawn(url) {
   assert.equal(r.ok, true, JSON.stringify(r.faults));
   assert.match(r.html, /script-src 'sha256-[^']+' 'wasm-unsafe-eval'/);
   fs.writeFileSync(path.join(dir, 'index.html'), r.html);
-  const srv = await serve(dir);
-  const browser = await rt('playwright-core').chromium.launch({
+  const srv = keep(await serve(dir));
+  const browser = await launch(rt('playwright-core').chromium, {
     executablePath: chromium, args: ['--use-gl=angle',
       '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
       '--ignore-gpu-blocklist'] });

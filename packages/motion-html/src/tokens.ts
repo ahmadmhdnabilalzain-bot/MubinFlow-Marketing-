@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { svgFault } from "./svg-guard";
 
 const hex = z.string().regex(/^#[0-9a-fA-F]{6}$/, "six-digit hex colour");
 
@@ -9,14 +10,10 @@ const family = z.string().min(1).regex(/^[^"'<>{};\\\r\n]+$/,
 /** The logo is written into the page as it is, and the page is rendered
  * in a browser: a drawing only, that runs nothing and fetches nothing
  * from outside itself. */
-const ACTIVE = new RegExp(["<script", "<foreignObject", "<iframe", "<img",
-  "<object", "<embed", "<!ENTITY", "[\\s/\"']on\\w+\\s*=", "javascript:",
-  "@import", "(?:href|src)\\s*=(?!\\s*[\"']?(?:#|data:image/))",
-  "url\\((?!\\s*[\"']?(?:#|data:))"].join("|"), "i");
 const drawing = z.string()
   .regex(/^\s*(?:<\?xml[^>]*>\s*|<!--[\s\S]*?-->\s*|<!DOCTYPE[^>]*>\s*)*<svg/i,
     "the logo is an SVG drawing")
-  .refine((s) => !ACTIVE.test(s),
+  .refine((s) => svgFault(s) === null,
     "the logo SVG holds script, a handler or an outside address");
 export const fontFile = z.object({
   family,

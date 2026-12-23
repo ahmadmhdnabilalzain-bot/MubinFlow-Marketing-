@@ -6,7 +6,9 @@
 // close. Pure: it reads, it never sends.
 import type { MarketingPlatform } from "@payroll/contract";
 import { marketingSilenceVerdict } from "@payroll/engine/marketing";
-import { MARKETING_LABEL_RULES } from "./prepublish-rules";
+import {
+  MARKETING_LABEL_RULES, marketingLabelRequired,
+} from "./prepublish-rules";
 
 export type ScheduleApproval = { how: "client-signed-in" | "silence";
   at: string; fingerprint: string };
@@ -81,10 +83,13 @@ function timeFindings(p: SchedulePiece, c: ScheduleContext,
 }
 
 function labelFindings(p: SchedulePiece): ScheduleFinding[] {
-  const rule = MARKETING_LABEL_RULES[p.platform];
-  return p.aiMade && rule.asks !== false && !p.aiLabelSet
-    && rule.how === "field" ? [{ code: "label", message:
-      `${p.id}: the AI label (${rule.field}) is not set` }] : [];
+  if (!p.aiMade || p.aiLabelSet || !marketingLabelRequired(p.platform)) {
+    return [];
+  }
+  const r = MARKETING_LABEL_RULES[p.platform];
+  return [{ code: "label", message: `${p.id}: ${r.how === "field"
+    ? `the AI label (${r.field}) is not set`
+    : "no AI label is recorded: set it in the app and record it"}` }];
 }
 
 function mediaFindings(p: SchedulePiece): ScheduleFinding[] {

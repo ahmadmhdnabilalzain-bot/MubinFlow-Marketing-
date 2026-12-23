@@ -179,6 +179,13 @@ async function audienceRaises(
 
 const PEOPLE = ["public", "paid", "sent-to-people"];
 
+/** What a send to people raises before it goes: it has no stored
+ * action, so what its client is comes from the profile. */
+export async function marketingSendRaises(store: Store, client: string):
+  Promise<MarketingRaise[]> {
+  return advertRaises(store, client);
+}
+
 /** Every raise the facts of a stored action call for. Spend is judged
  * by what the action carries, not by the class an agent chose. */
 export async function marketingActionRaises(

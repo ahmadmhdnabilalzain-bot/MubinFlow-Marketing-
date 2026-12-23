@@ -32,6 +32,7 @@ import {
   MarketingLinkedAccount, MarketingProfileReading, marketingAddressKey,
   MarketingStandingRelease,
   MarketingStandingUsage, MarketingSwitch, MarketingTask,
+  MarketingShopOrder, MarketingSiteBooking,
   MarketingTermsAcceptance, MarketingTopUp, MarketingClientId,
   MarketingClassification, MarketingConversation, MarketingStoredPayload,
   MarketingClientRequest, MarketingClientChange,
@@ -269,6 +270,9 @@ export const MARKETING_COLLECTIONS = {
   // The client's grant over their DNS and every change made under it
   // (LEDGER 4mb); the change log is only ever added to.
   "job-grant": def(MarketingHostGrant, (r) => r.id),
+  // A client's shop orders and bookings (site-shop, site-booking).
+  "shop-order": def(MarketingShopOrder, (r) => r.id),
+  "site-booking": def(MarketingSiteBooking, (r) => r.id),
   // The client's host access for the launch (a pointer, never the
   // token) and where their domain stands: one of each for a job.
   "job-host-access": def(MarketingHostAccess, (r) => r.jobNumber),

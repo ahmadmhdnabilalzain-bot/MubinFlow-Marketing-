@@ -9,7 +9,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { catalogue, parseMounts, placeFiles, plainOf, schemaTools }
+import { catalogue, parseMounts, placeFiles, plainOf, schemaTools, langAt }
   from './web-mounts.mjs';
 import { webBFaults } from './web-keys-check.mjs';
 import { PROP_SETS, propsText, withEnumRef } from './web-enums.mjs';
@@ -167,14 +167,24 @@ const INNER = /<[a-z][^>]*\sdata-mf-block\s*=/i;
 const PROPS_ATTR = /\sdata-mf-props\s*=\s*("[^"]*"|'[^']*')/i;
 const AT_ATTR = /\sdata-mf-at\s*=\s*("[^"]*"|'[^']*')/i;
 
+/** A block's words follow the page unless the maker named a `lang`. */
+function inPageLang(props, d, m, html) {
+  // a baked clip's mount has no catalogue entry of its own
+  if (!d?.props?.properties?.lang) return props;
+  let given = {};
+  try { given = JSON.parse(m.propsText || '{}'); } catch { /* checked */ }
+  return given.lang ? props : { ...props, lang: langAt(html, m.start) };
+}
+
 /** Rewrites every mount (last first, so the offsets hold). The model's
  * own attributes (style, class, id) stay on the mount. */
 async function place(html, mounts, rows, ctx) {
   const faults = [], entries = new Set(), shapes = {};
   let out = html;
   for (let i = mounts.length - 1; i >= 0; i -= 1) {
-    const { d, props } = rows[i];
+    const { d } = rows[i];
     const m = mounts[i];
+    const props = inPageLang(rows[i].props, d, m, html);
     entries.add(d.id);
     if (d.id === 'particle-form') {
       try { shapes[i] = await shapeOf(props, ctx.shape); } catch (e) {

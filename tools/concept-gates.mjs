@@ -17,6 +17,7 @@ import { staleReadProblems } from './lib/read-brief.mjs';
 import { brandHeader, conceptsOf } from './lib/make-concept.mjs';
 import { councilOf } from './lib/make-concept-council.mjs';
 import { applyDirections } from './lib/concept-wire-ctx.mjs';
+import { pathToFileURL } from 'node:url';
 
 const ART = 'website-concept';
 
@@ -67,8 +68,7 @@ export async function conceptFaults(orderFile, opts = {}) {
     order, body, kept)];
 }
 
-const self = process.argv[1] && path.resolve(process.argv[1])
-  === path.resolve(new URL(import.meta.url).pathname);
+const self = import.meta.url === pathToFileURL(process.argv[1] ?? '').href;
 if (self) {
   register();
   const args = process.argv.slice(2);

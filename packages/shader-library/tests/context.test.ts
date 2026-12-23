@@ -119,7 +119,7 @@ describe.skipIf(!has)("an exported look that loses its context", () => {
       await p.waitForTimeout(300);
       const after = await p.evaluate(() => ({
         canvases: document.querySelectorAll("canvas").length,
-        bg: getComputedStyle(document.getElementById("mf-look")!)
+        bg: getComputedStyle(document.querySelector("body > div")!)
           .backgroundImage }));
       await p.close();
       expect(after.canvases).toBe(0);

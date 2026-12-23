@@ -30,7 +30,16 @@ export type AskOther = {
   why: string;
 };
 
-export type Ask = AskDoc | AskPiece | AskOther;
+/** A message to the client's customers, held for their word. */
+export type AskSend = {
+  type: "send"; action: string; hash: string; why: string;
+  channel: "email" | "whatsapp"; subject?: string; words: string;
+  people: number;
+  /** Why it did not go, once released: nothing left to press. */
+  failed?: string;
+};
+
+export type Ask = AskDoc | AskPiece | AskOther | AskSend;
 
 /** One kind of content and how many of it a tier buys each week. */
 export type Tier = {

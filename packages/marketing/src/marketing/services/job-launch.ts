@@ -21,10 +21,22 @@ import { marketingToldCut } from "./told-cut";
 type A = Promise<MarketingAnswer<object, string>>;
 type Env = MarketingJobEnv;
 
+/** One transaction on a job of this client: the service checks that
+ * the client given owns the job before it writes anything. */
+function onJob<T extends object>(env: Env, client: string, job: string,
+  work: (tx: MarketingStoreOps) => Promise<MarketingAnswer<T, string>>):
+  Promise<MarketingAnswer<T, string>> {
+  return env.store.transaction(client, async (tx) => {
+    const own = await tx.get(client, "job", job);
+    return own.ok ? work(tx)
+      : marketingRefuse("no-job", "this client has no such job");
+  });
+}
+
 /** Records where the site is hosted, who the registrar is, and who
  * holds the DNS. The client may correct it: the newest stands. */
 export function marketingRecordHosting(env: Env, h: MarketingJobHosting): A {
-  return env.store.transaction(h.client, async (tx) => {
+  return onJob(env, h.client, h.jobNumber, async (tx) => {
     const had = await tx.get(h.client, "job-hosting", h.jobNumber);
     const put = had.ok
       ? await tx.replace(h.client, "job-hosting", h, had.version)
@@ -59,7 +71,7 @@ type Ask = Pick<MarketingAdjustmentRound, "client" | "jobNumber"
 /** A client asks for a change: the next round, not yet done. */
 export function marketingAskAdjustment(env: Env, by: MarketingJobBy,
   a: Ask): Promise<MarketingAnswer<{ round: number }, string>> {
-  return env.store.transaction(a.client, async (tx) => {
+  return onJob(env, a.client, a.jobNumber, async (tx) => {
     const all = await tx.list(a.client, "job-adjustment",
       (x) => x.jobNumber === a.jobNumber);
     if (!all.ok) return all;
@@ -85,7 +97,7 @@ export function marketingAskAdjustment(env: Env, by: MarketingJobBy,
 export function marketingDoneAdjustment(env: Env, by: MarketingJobBy,
   k: { client: string; jobNumber: string; round: number },
   change: string): A {
-  return env.store.transaction(k.client, async (tx) => {
+  return onJob(env, k.client, k.jobNumber, async (tx) => {
     const key = marketingRoundKey(k);
     const got = await tx.get(k.client, "job-adjustment", key);
     if (!got.ok) return marketingRefuse("no-round", "no such round");
@@ -115,7 +127,7 @@ export function marketingFinalApproval(env: Env, by: MarketingJobBy,
       "only the client approves the final version"));
   }
   marketingEnsureReferences({ evidence: true });
-  return env.store.transaction(a.client, async (tx) => {
+  return onJob(env, a.client, a.jobNumber, async (tx) => {
     const floor = await marketingVisualProblems(tx, a.client,
       { kind: "page", subject: a.jobNumber, version: `v${a.version}` },
       env.evidence, "put to the client for approval");
@@ -144,7 +156,7 @@ export function marketingFinalApproval(env: Env, by: MarketingJobBy,
 /** Files the result of the live check of the deployed site. */
 export function marketingFileLiveCheck(env: Env, by: MarketingJobBy,
   c: MarketingLiveCheck): A {
-  return env.store.transaction(c.client, async (tx) => {
+  return onJob(env, c.client, c.jobNumber, async (tx) => {
     const put = await tx.create(c.client, "job-live-check", c);
     if (!put.ok) return put;
     const ev = await marketingLogIn(tx, env.now, { client: c.client,
@@ -158,7 +170,7 @@ export function marketingFileLiveCheck(env: Env, by: MarketingJobBy,
 /** Files the site bar result of a build version (LEDGER 4el, 4iq). */
 export function marketingFileSiteBar(env: Env, by: MarketingJobBy,
   b: MarketingSiteBar): A {
-  return env.store.transaction(b.client, async (tx) => {
+  return onJob(env, b.client, b.jobNumber, async (tx) => {
     const put = await tx.create(b.client, "job-site-bar", b);
     if (!put.ok) return put;
     const fails = b.results.filter((r) => r.status === "FAIL").length;

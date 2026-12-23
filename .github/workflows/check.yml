@@ -42,10 +42,14 @@ jobs:
           echo "MARKETING_SITE_CHROMIUM=$(node -e "console.log(require('playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
       - run: npm run check:a
       - run: npm run check:b
+        if: ${{ !cancelled() }}
       - run: npm run gen:check
+        if: ${{ !cancelled() }}
       - run: npm run typecheck
+        if: ${{ !cancelled() }}
       # types alone do not show what the bundler cannot follow
       - run: pnpm --filter @payroll/marketing-web build
+        if: ${{ !cancelled() }}
   package-tests:
     runs-on: ubuntu-latest
     timeout-minutes: 30

@@ -40,6 +40,7 @@ function save(o: FetchOptions, rel: string, data: Buffer,
 export async function fetchPolyHavenHdri(id: string, res: string,
   o: FetchOptions): Promise<LicenceRecord> {
   checkId(id);
+  checkId(res);
   const f = o.fetcher ?? defaultFetch;
   const files = JSON.parse((await bytes(f,
     `https://api.polyhaven.com/files/${id}`)).toString("utf8")) as {

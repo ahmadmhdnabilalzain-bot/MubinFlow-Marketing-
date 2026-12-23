@@ -7,7 +7,7 @@ process.env.MF_USAGE_SERVICE ??= 'website';
 //     [--kit route|picture|render|film|sound|web]
 //     [--business read.md] [--frameworks a.md,b.md] [--media f1 f2 ...]
 //     [--refs r1 r2 r3 ...] --out review.md
-// Kit picture also needs --refs: 3 to 5 reference hero shots of
+// Kit picture also needs --refs: at least 3 reference hero shots of
 // high-end software products. Each picture in --media is judged side
 // by side with them and gets "premium" or "not premium"; "not
 // premium", or no verdict, returns the work (exit code 3).
@@ -134,17 +134,17 @@ export function systemText(role, frameworks, extra = {}) {
 }
 
 export const PREMIUM_MIN = 3;
-export const PREMIUM_MAX = 5;
 
-/** Kit picture needs 3 to 5 reference hero shots; others need none. */
+/** Kit picture needs reference hero shots, three at least to compare
+ * with; no number above breaks anything (4za). Others need none. */
 export function checkPremium(kit, refs = []) {
   if (kit !== "picture") {
     if (refs.length) throw new Error("--refs belongs to kit picture");
     return false;
   }
-  if (refs.length < PREMIUM_MIN || refs.length > PREMIUM_MAX) {
-    throw new Error(`kit picture needs ${PREMIUM_MIN} to ${PREMIUM_MAX} `
-      + `reference hero shots (--refs), got ${refs.length}`);
+  if (refs.length < PREMIUM_MIN) {
+    throw new Error(`kit picture needs at least ${PREMIUM_MIN} reference `
+      + `hero shots (--refs), got ${refs.length}`);
   }
   return true;
 }

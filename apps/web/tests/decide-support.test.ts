@@ -28,9 +28,11 @@ afterAll(async () => { await w?.kit.close(); });
 async function newDecision(message: string) {
   const store = w.kit.ports.store;
   const env = { store, fallbackClient: "operator-own",
+    limit: { hit: async () => 0 },
     now: () => new Date().toISOString() };
   const f = await marketingFileSupport(env, { client: CLIENT,
     topic: "payment", email: "owner@kestrel.example", message,
+    visitor: "v-1",
     lang: "en" });
   await marketingAnswerSupport(env, unsettled);
   return { id: f.ok ? f.entry.id : "", decision: `od-${f.ok ? f.entry.id

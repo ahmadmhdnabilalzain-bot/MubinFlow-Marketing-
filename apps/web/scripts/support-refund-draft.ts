@@ -22,8 +22,9 @@ const now = () => new Date().toISOString();
 await store.create("operator-own", "client-number", { client:
   "operator-own", n: 1, owner: "operator-own", at: now() });
 const f = await marketingFileSupport({ store, now,
+  limit: { hit: async () => 0 },
   fallbackClient: "operator-own" }, { client: null, topic: "payment",
-  email: "client@placeholder.example", lang: "en",
+  email: "client@placeholder.example", lang: "en", visitor: "v-1",
   message: "I changed my mind about the website. Please refund me." });
 if (!f.ok) throw new Error(f.message);
 say(`entry ${f.entry.id}: payment, seat ${f.entry.seat}, `

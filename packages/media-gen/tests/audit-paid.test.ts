@@ -45,7 +45,7 @@ describe("a dub job", () => {
     const put: any = await h.files.put(CLIENT, { purpose: "media",
       extension: "mp4", bytes: MP4 });
     const r: any = await elevenTools(h.opts).dub(CLIENT, { ref: put.ref,
-      seconds: 8, languages: ["ar", "ar"] });
+      seconds: 8, languages: ["ar", "ar"], planId: "plan-call-1" });
     expect(r.ok).toBe(true);
     expect(s.seen.filter((q) => q.url.endsWith("/p1/language")))
       .toHaveLength(1);

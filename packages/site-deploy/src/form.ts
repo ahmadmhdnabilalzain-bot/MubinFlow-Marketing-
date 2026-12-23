@@ -21,7 +21,9 @@ const HEX32 = /^[0-9a-f]{32}$/i;
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const IDS: Record<string, RegExp> = { accountId: HEX32, zoneId: HEX32,
   siteId: UUID };
-const NAME = /^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i;
+// the last label may be written in punycode, as .امارات is
+const NAME = new RegExp("^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\\.)+"
+  + "([a-z]{2,63}|xn--[a-z0-9-]{2,59})$", "i");
 const LOCAL = /\.(local|localhost|internal|lan|home|arpa)$/i;
 const PRIVATE = new RegExp("^(0|10|127|169\\.254|192\\.168"
   + "|172\\.(1[6-9]|2\\d|3[01])|100\\.(6[4-9]|[7-9]\\d|1[01]\\d|12[0-7])"

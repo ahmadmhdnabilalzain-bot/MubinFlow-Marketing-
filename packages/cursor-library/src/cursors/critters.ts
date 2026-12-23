@@ -1,7 +1,7 @@
 // Cursors that behave like small creatures: a paper plane that glides
 // after the pointer, and a button that trails it with a mascot peeking
 // over the top.
-import { dot } from "../draw";
+import { box, dot } from "../draw";
 import { damp, num, rgba, TAU } from "../math";
 import { COOL, WARM, INK, PAPER } from "../colours";
 import type { MarketingCursorDef } from "../types";
@@ -90,7 +90,7 @@ export const EYES: MarketingCursorDef = { id: "eyes", name: "Peeking button",
             g.lineTo(s * 5.5 + 2.5, -peek - 1); g.stroke(); continue; }
           dot(g, s * 5.5 + ex * 1.4, -peek - 1 + ey * 1.4, 2.4, INK);
         }
-        g.beginPath(); g.roundRect(-w / 2, -2, w, h, h / 2);
+        g.beginPath(); box(g, -w / 2, -2, w, h, h / 2);
         g.fillStyle = String(m.s["colour1"]); g.fill();
         g.stroke();
         g.fillStyle = INK; g.font = "600 12px system-ui,sans-serif";

@@ -153,7 +153,7 @@ export const orphans = (site) => {
 
 export const noLoginWall = (site) => indexable(site)
   .filter((pg) => pg.p.password
-    || /\/(login|signin|sign-in|log-in|app)(\/|$)/.test(pg.path))
+    || /\/(login|signin|sign-in|log-in|app)(\.html|\/|$)/.test(pg.path))
   .map((pg) => msg(pg.url, 'a login wall or app page is in the public '
     + 'index: educational pages must be readable without sign-in'));
 

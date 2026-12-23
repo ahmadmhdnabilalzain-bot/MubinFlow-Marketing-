@@ -109,7 +109,8 @@ describe("client", () => {
     const z = createZernio({ apiKey: "k", http });
     expect(await z.connect(IN)).toBe("https://x.test/auth");
     const out = await z.post({ content: "a", idempotencyKey: "k",
-      publishNow: true, mediaItems: [{ type: "image", url:
+      publishNow: true, approval: { at: "2026-12-20T09:00:00Z" },
+      mediaItems: [{ type: "image", url:
         "https://cdn.test/a.jpg" }],
       platforms: [{ platform: "instagram", accountId: "a" }] });
     expect(out.outcome).toBe("partial");

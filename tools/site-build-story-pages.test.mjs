@@ -84,11 +84,20 @@ test('every story stylesheet closes each block it opens', () => {
   }
 });
 
-test('a stacked wall on a phone is not faded by the row rule', () => {
-  const css = fs.readFileSync(new URL('./lib/site-build/story/'
-    + 'story-parts.css', import.meta.url), 'utf8');
-  const unmask = css.lastIndexOf('html[dir] .sty-wall:not(.sty-collage,');
-  assert.ok(unmask > css.lastIndexOf('linear-gradient('));
+const CSS = fs.readFileSync(new URL('./lib/site-build/story/'
+  + 'story-parts.css', import.meta.url), 'utf8');
+
+test('no fade lies over a screen, in a row or alone', () => {
+  assert.doesNotMatch(CSS, /linear-gradient/);
+  assert.ok(CSS.includes('.sty-shot picture:has(>source[media]) '
+    + 'img{mask-image:none'));
+});
+
+test('a row rests on whole phones with a clear part of the next', () => {
+  assert.match(CSS, /steps\(calc\(var\(--steps\) - 1\),jump-none\)/);
+  assert.match(CSS, /calc\(2\.35\*var\(--one\) \+ 4rem\)/);
+  assert.ok(CSS.includes('.sty-run li{inline-size:calc('
+    + '(100cqi - 1.25rem)/1.35)'));
 });
 
 test('a long row is shown whole or from where it is read', () => {

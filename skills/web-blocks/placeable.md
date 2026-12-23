@@ -126,6 +126,10 @@ toggle; the build makes the files. props.cues: [{id, voice: tick|chime|low|rise
 (or src: a sound file of the order), on: click|hover with selector, or
 enter|leave with chapter}], props.chapters: [{id, from, to}] as 0..1 of the
 scroll, props.bed: "pad" for an ambient bed. Budget: 6.0 KB gzip. RTL: yes.
+- bento-grid: A feature grid of unequal cards: the first is large, the last row
+is always full; one column on a phone, two on a tablet, four on a desktop.
+props: three or more children, each one card; the first is the large one; give
+the cards no width of their own. Budget: 1.4 KB gzip. RTL: yes.
 - bg-liquid: A slow liquid background behind the words: metaballs, a ferrofluid,
 or metal paint that fills the mount's own words. props:
 kind:metaballs|ferro|metal="metaballs", seed:integer=7 draws behind the words;
@@ -139,6 +143,9 @@ behind the words; give the mount a min-height. Budget: 5.5 KB gzip. RTL: yes.
 carry. props: <2 props in skills/web-blocks/enums.md#blur-lens-effects> the
 mount holds <img src=(a file of the order) alt=...>: that is its picture.
 Budget: 6.0 KB gzip. RTL: yes.
+- card-rail: Cards in a row that swipes and snaps, with previous and next
+buttons named in the page's language. props: two or more children, each one
+card. Budget: 1.4 KB gzip. RTL: yes.
 - clip-reveal: Clip reveal. props: kind:up|start|circle="up". Budget: 1.5 KB
 gzip. RTL: yes.
 - clip-scrub: A glTF animation clip scrubbed by scroll or played by click.
@@ -148,6 +155,14 @@ RTL: yes.
 the wind and folds under the pointer. props: <6 props in
 skills/web-blocks/enums.md#cloth-layer> the mount holds <img src=(a file of the
 order) alt=...>: that is its picture. Budget: 6.0 KB gzip. RTL: yes.
+- compare-slider: Before and after: two pictures of the order under one handle,
+moved by pointer, touch or keys. props: exactly two <img src alt width height>
+of the order, before then after, taken from the same view. Budget: 1.2 KB gzip.
+RTL: yes.
+- contact-bar: The call, WhatsApp and directions links in a bar at the foot of a
+phone; in place on wider screens. props: one to three <a> links the client gave:
+tel:, https://wa.me/, mailto: or a map link; short link words; place it once,
+high in the page. Budget: 0.9 KB gzip. RTL: yes.
 - cursor-image: The mount's own pictures follow the pointer as a trail, or one
 picture is burnt through to colour where the pointer passes. props: <7 props in
 skills/web-blocks/enums.md#cursor-image> the mount's own <img> files are the
@@ -280,6 +295,12 @@ order; give the mount a height. Budget: 5.0 KB gzip. RTL: yes.
 pointer, rows that flow, or a gooey pill. props: mode:dock|flowing|gooey="dock",
 max:number=1.7, radius:number=140, repeat:integer=4, blur:number=9 the mount is
 the <nav>; its <a> links are the items. Budget: 3.5 KB gzip. RTL: yes.
+- open-hours: Says whether the business is open now, by the clock in Dubai, and
+marks today in the client's own table of hours. props: one element a day with
+data-day="sun".."sat", data-open and data-close as HH:MM (or data-closed), and
+one <p data-state data-open-word="Open now until {time}"
+data-closed-word="Closed now"> in the page's language; hours as the client gave
+them. Budget: 0.9 KB gzip. RTL: yes.
 - paper-fx: A card that flips between two faces, a card with a perforated stub
 that tears off, or a sticker whose corner peels. props: <6 props in
 skills/web-blocks/enums.md#paper-fx> flip: two children, data-face=front and
@@ -368,6 +389,9 @@ consent. props: <4 props in skills/web-blocks/enums.md#site-utils> progress,
 squircle: the mount's text is the label; hide: the mount is the <header>; share:
 its text is the label; keys: its text names the shortcuts (J down, K up, /
 search). Budget: 2.5 KB gzip. RTL: yes.
+- stat-count: Numbers count up once when seen and end exactly as written, in
+Latin or Arabic digits. props: put data-count on the element that holds each
+number; only numbers the client gave. Budget: 1.0 KB gzip. RTL: yes.
 - strands-hair: Hair or fur strands on a dome or plane that sway with wind and
 bend away from the pointer. props: <7 props in
 skills/web-blocks/enums.md#strands-hair>. Budget: 9.0 KB gzip. RTL: yes.

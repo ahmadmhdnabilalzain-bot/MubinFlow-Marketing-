@@ -55,6 +55,10 @@ export const periodOfChoice = (c: PeriodChoice | undefined):
   : "month" in c ? monthPeriod(c.start)
     : marketingPeriodFrom(c.start, c.days);
 
+/** The UAE's date of an instant: UTC+4, with no summer time. */
+export const uaeDay = (at: Date) =>
+  new Date(at.getTime() + 4 * 3_600_000).toISOString().slice(0, 10);
+
 /** A one-day period, for a sale made on a day (the study fee). */
 export const dayPeriod = (day: string): MarketingPlanPeriod =>
   marketingPeriodFrom(day, 1)!;
