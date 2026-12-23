@@ -264,9 +264,13 @@ photographs, drawings, material samples and specifications.
 
 Second look by check-12, 2026-12-23. Not marked `studied`.
 
-Sheets seen of made: main walk desktop 97 of 97 and phone 6 of 6 (ten a
-second); return desktop 30 of 30, phone 4 of 4, tablet 1 of 1 (one a
-second). Close-ups at thirty a second: 5 of 9 opened.
+Sheets seen of made, counted by `tools/sheets-seen.mjs` (which takes
+no sheet opened with more than eight others): main walk desktop 88
+of 97 (089 to 097 to be opened again) and phone 6 of 6, ten a second
+(the two sound pictures not opened); return desktop 0 of 30, phone
+0 of 4, tablet 0 of 1. They were opened more than eight at once, so
+what this text takes from them (Sobre, Sustentabilidade, Jornal, the
+404, the cube) is to be checked against them again. Close-ups: 5 of 9.
 
 Corrected: About, Sustainability, Journal, not-found and the material
 cube were missing from the first text; page changes and pill hover.

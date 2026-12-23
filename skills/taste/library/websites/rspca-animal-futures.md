@@ -317,9 +317,12 @@ the action. No scene here is to be copied.
 
 Second look by check-12, 2026-12-23. Not marked `studied`.
 
-Sheets seen of made: main walk desktop 130 of 130 and phone 21 of 21
-(ten a second); return desktop 14 of 14 and tablet 2 of 2 (one a
-second). Close-ups at thirty a second: only part of them opened.
+Sheets seen of made, counted by `tools/sheets-seen.mjs` (which takes
+no sheet opened with more than eight others): main walk desktop 130
+of 130 and phone 21 of 21, ten a second (the two sound pictures not
+opened); return desktop 7 of 14 and tablet 0 of 2, one a second.
+Sheets 8 to 14 and the tablet's two must be opened again. Close-ups:
+only part of them opened.
 
 Corrected: the healing does change one island (the earlier text said no
 morph was seen); hover, flip, hold, panels, settings, dashboard, share,
