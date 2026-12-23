@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 18,
+   "rules": 17,
    "kinds": "all",
    "words": [
     "list (words first, refused words never reused, one held ",
-    "piece never ⏎ lists are in the session messages, never in ",
-    "a file."
+    "piece never ⏎ never filed here (public); it is in the ",
+    "lead's scratchpad and the chat."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -28354,14 +28354,15 @@
   },
   {
    "id": "packages/marketing/src/marketing/ports/common.ts",
-   "rules": 2,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "* names the paths, never the values. */ ⏎ * becomes a ",
-    "refusal with `code`, never a throw. Keys are unchanged. */"
+    "* names the paths, never the values. */ ⏎ * thrown. Never ",
+    "its message, which can carry a secret or a client's"
    ],
    "check": "code",
    "evidence": [
+    "packages/marketing/tests/marketing/port-cause.test.ts",
     "packages/marketing/tests/marketing/services/w1-piece.test.ts"
    ]
   },
@@ -28844,6 +28845,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/marketing/tests/marketing/port-cause.test.ts",
     "packages/marketing/tests/marketing/services/w1-piece.test.ts"
    ]
   },

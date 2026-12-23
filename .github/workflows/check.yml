@@ -27,6 +27,17 @@ jobs:
         if: ${{ !cancelled() }}
       - run: npm run gen:check
         if: ${{ !cancelled() }}
+      # what hangs on a pack's text is committed as the command makes it
+      - name: Generated text is committed
+        if: ${{ !cancelled() }}
+        run: |
+          npm run gen:text
+          changed=$(git status --porcelain)
+          if [ -n "$changed" ]; then
+            echo "$changed"
+            echo "Run npm run gen:text and commit what it changes."
+            exit 1
+          fi
   types:
     runs-on: ubuntu-latest
     timeout-minutes: 20
