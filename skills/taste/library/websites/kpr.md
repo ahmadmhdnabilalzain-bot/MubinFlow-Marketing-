@@ -63,9 +63,14 @@ Kinds seen:
 - 33.4 s: "Keep. Protect. Reimagine." lands in three stepped lines. The
   paragraph types itself at the top left with random letters settling,
   about 2 s. Ready at about 31 s after the page opens; phone about 3 s.
-- About 30 s in the first walk. On the return visit the hero was
-  already there at the first still, about 12 s after opening: the long
-  wait is not every visit. Neither figure is a model to copy.
+- The wait differs by visit. Times are from the first white loader frame to
+  the three-word line, read on one-a-second frames: first walk about 31 s
+  (desktop-walk.mp4, 2.4 to 33.4 s); a later visit about 10 s
+  (rec-20261223-185258-check-16-001-desktop1080.mp4, 5 to 15 s). Neither is
+  a model to copy.
+- The return visit's rec-20261223-205305-r9-001-desktop1080.mp4 gives no
+  such time: recording began after the page had opened, with the loader
+  already running; the line stands 5 s into the recording.
 
 ## 3. Shot list
 
@@ -268,9 +273,9 @@ top; mail, social links and a brand book at the foot. No price was seen.
 
 ## 18. Speed
 
-- First walk, desktop: about 31 s to the hero, with 22 s held at 0% (RTX
-  4090, data centre line); About page 1.6 s. A later fresh load on the same kind
-  of machine showed the hero by the first still, about 25 s after opening.
+- Desktop, loader to three-word line (clock and recordings in section 2):
+  about 31 s in the first walk, 22 s of it held at 0% (RTX 4090, data centre
+  line), and about 10 s on a later visit. About page 1.6 s.
 - Browser figures on the home page, desktop: first picture 2.3 s, load 3.0 s,
   network quiet 8.0 s, 595 requests, about 48 MB (49,537 KB), 55 frames a
   second. Phone: 2.1 s, 2.2 s, 7.5 s, 395 requests, about 23 MB, 60.
