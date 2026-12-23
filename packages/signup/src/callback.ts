@@ -36,6 +36,7 @@ Promise<R<{ applied: boolean }, CallbackCode>> {
   const found = await orderOf(d.book, e);
   if (!found) return refuse("unknown-session", "No order for this event.");
   const { order: o, current } = found;
+  if (found.closed) return onClosedPage(d, o, e);
   const due = o.grossFils - o.creditFils;
   if (e.currency !== "AED" || (current && e.amount !== due)) {
     return refuse("amount-mismatch", "The sum is not the one asked.");
@@ -52,13 +53,33 @@ Promise<R<{ applied: boolean }, CallbackCode>> {
 
 /** The order of an event: by its page, else (a page made before the
  * order was priced again) by the signed order id, for money only. */
-async function orderOf(book: Book, e: PayEvent) {
+async function orderOf(book: Book, e: PayEvent):
+Promise<{ order: Order; current: boolean; closed?: boolean } | null> {
   const all = await book.orders(e.client);
   const onPage = all.find((x) => x.session === e.session);
   if (onPage) return { order: onPage, current: true };
   const named = all.find((x) => x.id === e.period);
+  if (named?.closedPages?.includes(e.session)) {
+    return { order: named, current: false, closed: true };
+  }
   return named && e.kind === "paid"
     ? { order: named, current: false } : null;
+}
+
+/** A page we closed: its expiry is expected; money that lands on it all
+ * the same is recorded for our team and pays for no work. */
+async function onClosedPage(d: CallbackDeps, o: Order, e: PayEvent):
+Promise<R<{ applied: boolean }, CallbackCode>> {
+  if (e.currency !== "AED") {
+    return refuse("amount-mismatch", "The sum is not the one asked.");
+  }
+  if (e.kind !== "paid" || taken(o, e.session)) {
+    return { ok: true, applied: false };
+  }
+  await d.book.amend(o.client, o.id, (now) => taken(now, e.session) ? {}
+    : { differs: [...(now.differs ?? []), { session: e.session,
+      dueFils: now.grossFils - now.creditFils, paidFils: e.amount }] });
+  return { ok: true, applied: true };
 }
 
 /** Whether this page's payment is on the order already. */

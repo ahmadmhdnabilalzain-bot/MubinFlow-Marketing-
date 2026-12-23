@@ -1,0 +1,35 @@
+// An order the study credit covers whole has nothing to pay: it opens
+// at once, the only path to paid besides the verified event (LEDGER
+// 4qx); no person can reach it. The money was taken with the study
+// fee, so the credit is its payment on record.
+import { finishPaid } from "./callback";
+import type { Order } from "./book";
+import type { FlowDeps } from "./flow";
+import { ensureInvoice } from "./invoice";
+import { refuse, type R } from "./result";
+
+export const creditSettler = (d: FlowDeps) =>
+  async (client: string, id: string): Promise<R<{ invoice: string }>> => {
+    const o = await d.book.order(client, id);
+    if (!o) return refuse("no-order", "No such order.");
+    const at = d.now().toISOString();
+    const paid: Order = { ...o, state: "paid", paidAt: at };
+    if (o.creditFils > 0) {
+      await d.book.settle({ id: `credit-${id}`, client, order: id,
+        kind: "paid", amountFils: o.creditFils, at }, paid);
+    } else await d.book.saveOrder(paid);
+    const inv = await ensureInvoice({ book: d.book,
+      supplier: d.supplier, order: paid, at });
+    if (!inv) return refuse("no-invoice", "No invoice number yet.");
+    await d.book.amend(client, id, { invoice: inv.number });
+    return { ok: true, invoice: inv.number };
+  };
+
+/** The hand-over of an order paid by credit. */
+export async function startPaid(d: FlowDeps, client: string,
+  id: string): Promise<void> {
+  if (!d.onPaid) return;
+  await finishPaid(d, client, id).catch((e) => {
+    console.error("paid work not handed over yet", id, e);
+  });
+}

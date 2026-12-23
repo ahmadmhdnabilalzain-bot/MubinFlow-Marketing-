@@ -2,6 +2,7 @@
 // our orders, so a call-back that never came loses no payment; a paid
 // order whose work was not handed over is handed over; and every sum
 // that differs from what was asked is put before our team, once.
+import type { Order } from "@payroll/marketing-signup";
 import type { ProdHost } from "./build";
 import { tellOnce } from "./build-record";
 import { eachClient } from "./each-client";
@@ -43,18 +44,25 @@ async function fromProvider(h: ProdHost, w: SignupWorld) {
 
 async function overOrders(h: ProdHost, w: SignupWorld, client: string) {
   for (const o of await w.book.orders(client)) {
-    if (o.state !== "paid") continue;
-    if (o.service !== undefined && !o.startedAt) {
+    if (o.state === "paid" && o.service !== undefined && !o.startedAt) {
       await w.finishPaid(client, o.id);
     }
     for (const d of o.differs ?? []) {
-      await tell(h, client, o.id, d.session, d.dueFils === 0
-        ? `paid twice: client ${client}, order ${o.id}, a second `
-          + `${d.paidFils} fils on page ${d.session}`
-        : `price differs: client ${client}, order ${o.id} asked `
-          + `${d.dueFils} fils, ${d.paidFils} paid on an older page`);
+      await tell(h, client, o.id, d.session, lineOf(o, d));
     }
   }
+}
+
+function lineOf(o: Order, d: NonNullable<Order["differs"]>[number]) {
+  const who = `client ${o.client}, order ${o.id}`;
+  if (o.closedPages?.includes(d.session)) {
+    return `money on a closed payment page: ${who}, ${d.paidFils} fils `
+      + `on page ${d.session}; nothing was opened for it`;
+  }
+  return d.dueFils === 0
+    ? `paid twice: ${who}, a second ${d.paidFils} fils on page ${d.session}`
+    : `price differs: ${who} asked ${d.dueFils} fils, ${d.paidFils} paid `
+      + "on an older page";
 }
 
 export function paymentsStep(h: ProdHost, o: SignupOptions = {}):

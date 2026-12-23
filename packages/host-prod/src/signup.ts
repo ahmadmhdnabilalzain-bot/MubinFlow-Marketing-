@@ -47,6 +47,7 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
     briefConfirmed: storeBriefConfirmed(h.ports.store),
     ...adsFormGate(h),
     paymentsOn: o.paymentsOn ?? (() => paymentsOn()),
+    onPaid: (order) => onPaid(order),
     tiers: storeTiers(h.ports.store, now) });
   // LEDGER 4rp: the verified payment puts a unit that starts the order
   // at once, so the concept run waits for no tick and no person
