@@ -6,6 +6,7 @@ import type { Env } from "../capabilities";
 import { isRtl } from "../capabilities";
 import { frameLoop, makeBudget } from "./budget";
 import { damp, magnetPull, type Vec } from "./math";
+import { watchMotion } from "./motion";
 
 export interface CursorOptions {
   magnetSelector?: string;
@@ -38,7 +39,7 @@ export function mountCursor(env: Env, o: CursorOptions = {},
   const rtl = isRtl(doc.documentElement);
   const target: Vec = { x: 0, y: 0 }, pos: Vec = { x: 0, y: 0 };
   const pulled = new Set<HTMLElement>();
-  let seen = false, slow = false;
+  let seen = false, slow = false, calm = false;
   const loop = frameLoop((_, dt) => {
     pos.x = damp(pos.x, target.x, dt, 40);
     pos.y = damp(pos.y, target.y, dt, 40);
@@ -54,7 +55,7 @@ export function mountCursor(env: Env, o: CursorOptions = {},
     });
   };
   const move = (e: PointerEvent) => {
-    if (e.pointerType === "touch") return;
+    if (calm || e.pointerType === "touch") return;
     target.x = e.clientX; target.y = e.clientY;
     if (!seen) { pos.x = target.x; pos.y = target.y; seen = true; }
     ring.style.opacity = "1";
@@ -66,10 +67,17 @@ export function mountCursor(env: Env, o: CursorOptions = {},
   doc.addEventListener("pointermove", move, { passive: true });
   doc.documentElement.addEventListener("pointerleave", leave);
   ring.dataset.dir = rtl ? "rtl" : "ltr";
+  const unwatch = watchMotion(doc.defaultView, (on) => {
+    calm = on;
+    if (!on) return;
+    ring.style.opacity = "0"; seen = false;
+    pulled.forEach((el) => { el.style.transform = ""; });
+    pulled.clear();
+  });
   return {
     slow: () => slow,
     dispose() {
-      loop();
+      loop(); unwatch();
       doc.removeEventListener("pointermove", move);
       doc.documentElement.removeEventListener("pointerleave", leave);
       pulled.forEach((el) => { el.style.transform = ""; });

@@ -4,6 +4,7 @@
 // aria-hidden canvas draws over them. With reduced motion, no WebGL,
 // a failed build, or a slow frame budget, the plain text shows.
 import type { Env } from "../../capabilities";
+import { watchMotion } from "../../interact/motion";
 import { frameLoop, makeBudget } from "../../interact/budget";
 import { damp } from "../../interact/math";
 import { drawAscii, asciiRows, density, RAMP } from "./ascii";
@@ -188,15 +189,21 @@ function run(el: HTMLElement, canvas: HTMLCanvasElement, painter: Painter,
       if (`${el.offsetWidth}x${el.offsetHeight}` !== size) stop();
     }) : null;
   ro?.observe(el);
+  // less motion asked for later: the plain words again
+  let unwatch = () => {};
   function stop(): void {
     if (dead) return;
-    dead = true; loop(); ro?.disconnect();
+    dead = true; loop(); ro?.disconnect(); unwatch();
     canvas.removeEventListener("webglcontextlost", stop);
     el.removeEventListener("pointermove", move);
     el.removeEventListener("pointerleave", leave);
     MOUNTED.delete(el);
     painter.dispose(); restore();
   }
+  unwatch = watchMotion(el.ownerDocument?.defaultView, (on) => {
+    if (on) stop();
+  });
+  if (dead) unwatch();
   return { mode, canvas, slow: () => slow, dispose: stop };
 }
 

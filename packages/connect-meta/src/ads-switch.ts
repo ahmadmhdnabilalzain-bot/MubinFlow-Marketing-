@@ -74,5 +74,5 @@ export async function stopAll(ctx: MetaCtx, client: string,
       else failed.push({ id: c.id, why: r.message });
     }
     return marketingOk({ paused, failed });
-  });
+  }, (r) => (r.failed as unknown[]).length === 0);
 }

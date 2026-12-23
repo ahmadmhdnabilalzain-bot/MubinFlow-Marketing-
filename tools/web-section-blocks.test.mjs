@@ -2,6 +2,7 @@
 // own markup, at 390, 768 and 1440 px, left to right and right to left,
 // and the page is whole without script.
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { build, IDS } from './live/web-sections/kit.mjs';
@@ -9,6 +10,7 @@ import { serve } from './live/parity-scroll/kit.mjs';
 import test, { keep, launch } from './lib/web-browser-testkit.mjs';
 import { catalogue, schemaTools } from './lib/web-mounts.mjs';
 import { placeable } from './lib/web-assemble.mjs';
+import { scanText } from './check-ui-bans.mjs';
 import { SECTION_BLOCKS } from './lib/web-sections.mjs';
 
 const { findChromium } = await import(
@@ -41,7 +43,8 @@ const boxes = (pg, sel) => pg.locator(sel).evaluateAll((l) => l.map((e) => {
   return { x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width) };
 }));
 
-test('the six are listed, placeable and valid descriptors', async () => {
+test('every section block is listed, placeable and validly described',
+  async () => {
   const { checkDescriptor } = await schemaTools();
   assert.deepEqual(SECTION_BLOCKS.flatMap(checkDescriptor), []);
   const ids = placeable(catalogue()).map((d) => d.id);
@@ -72,7 +75,7 @@ test('without script every word of each section is on the page',
       const pg = await open(id, 'en', 390, { javaScriptEnabled: false });
       const seen = await pg.locator('#blk').evaluate((e) => e.innerText
         + [...e.querySelectorAll('img')].map((i) => i.alt).join(' '));
-      assert.match(seen, /Service|Teeth|years|thu|Call us/, id);
+      assert.match(seen, /Service|Teeth|years|thu|Call us|Marsa/, id);
       await pg.context().close();
     }
   });
@@ -230,5 +233,79 @@ test('compare: pressing and dragging on the picture moves the cut',
       const v = Number(await pg.locator('#blk input[type=range]')
         .inputValue());
       assert.ok(Math.abs(v - want) <= 3, `${lang} ${v}`);
+    }
+  });
+
+test('the hero sits beside its picture when wide and above it on a phone',
+  { skip }, async () => {
+    for (const [lang, side] of [['en', 'right'], ['ar', 'left']]) {
+      const pg = await open('hero', lang, 1440);
+      const [h] = await boxes(pg, '#blk h2');
+      const [i] = await boxes(pg, '#blk img');
+      assert.ok(side === 'right' ? i.x > h.x : i.x < h.x, `${lang} ${side}`);
+      await pg.context().close();
+      const phone = await open('hero', lang, 390);
+      const [ph] = await boxes(phone, '#blk h2');
+      const [pi] = await boxes(phone, '#blk img');
+      assert.ok(pi.y > ph.y, `${lang} phone`);
+      await phone.context().close();
+    }
+  });
+
+test('faq opens by keyboard; the table scrolls on a phone and keeps its '
+  + 'first column', { skip }, async () => {
+  const pg = await open('faq', 'ar', 390);
+  await pg.focus('#blk summary');
+  await pg.keyboard.press('Enter');
+  assert.equal(await pg.locator('#blk details').first()
+    .getAttribute('open'), '');
+  await pg.context().close();
+  const t = await open('compare-table', 'en', 390);
+  const box = t.locator('#blk [data-mf-table]');
+  assert.equal(await box.getAttribute('aria-label'), 'Service');
+  const before = (await boxes(t, '#blk tbody th'))[0].x;
+  await box.evaluate((e) => { e.scrollLeft = 300; });
+  assert.equal((await boxes(t, '#blk tbody th'))[0].x, before);
+  await t.context().close();
+});
+
+// the shared runtime's own WebGL probe is already flagged on every block;
+// a new section may add nothing to that
+const bans = async (id) => scanText('mf-runtime.js', fs.readFileSync(
+  path.join((await build(id, 'en')).dir, 'mf-runtime.js'), 'utf8'))
+  .map((f) => `${f.rule}: ${f.why}`);
+
+test('targets are 44px or more and the runtime adds no page-ban finding',
+  { skip }, async () => {
+    const base = await bans('bento-grid');
+    for (const id of IDS.slice(6)) {
+      const pg = await open(id, 'en', 390);
+      const small = await pg.locator('#blk a, #blk summary').evaluateAll(
+        (l) => l.filter((e) => e.getBoundingClientRect().height < 44).length);
+      assert.equal(small, 0, id);
+      await pg.context().close();
+      assert.deepEqual(await bans(id), base, id);
+    }
+  });
+
+
+test('a phone number in a link reads left to right on an Arabic page',
+  { skip }, async () => {
+    const tel = '<a href="tel:+97140000000">+971 4 000 0000</a>';
+    const inner = { hero: `<h2>عيادة</h2>${tel}`,
+      'contact-bar': tel, 'site-footer': `<nav>${tel}</nav>`,
+      'contact-location': `<div><address>ديرة</address></div><div>${tel}`
+        + '</div>' };
+    for (const [id, html] of Object.entries(inner)) {
+      const pg = await open(id, 'ar', 390, { inner: html });
+      const plusFirst = await pg.locator('#blk a').evaluate((a) => {
+        const node = document.createTreeWalker(a, 4).nextNode();
+        const x = (i) => { const r = document.createRange();
+          r.setStart(node, i); r.setEnd(node, i + 1);
+          return r.getBoundingClientRect().x; };
+        return x(0) < x(node.length - 1);
+      });
+      assert.ok(plusFirst, `${id}: the number is reversed`);
+      await pg.context().close();
     }
   });

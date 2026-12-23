@@ -22,8 +22,14 @@ describe("a risk word with something attached", () => {
   it.each([
     "تصميم حديث وحديثنا عن الأثاث", "منتج وطني من مصنعنا",
     "للوطن العربي", "وبإذن الله نفتتح", "علامة تجارية", "اللهم",
-    "معلومات عن المحل", "سكر وقهوة",
+    "معلومات عن المحل", "سكر وقهوة", "موعدا للحديث", "وللحديث معنا",
   ])("is not seen in an ordinary line: %s", (line) => {
     expect(riskHits([line])).toEqual([]);
+  });
+});
+
+describe("talk about the Prophet's sayings", () => {
+  it.each(["الشريف", "النبوي", "القدسي"])("is still found: %s", (w) => {
+    expect(risk(`مجلس للحديث ${w}`)).toBe("religious");
   });
 });

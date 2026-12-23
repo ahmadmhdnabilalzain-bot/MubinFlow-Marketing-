@@ -99,6 +99,10 @@ export async function runBatch(o: BatchOptions): Promise<BatchResult> {
       ? await one(o, tpl, row, i, n, render)
       : { index: i, id: `row-${i + 1}`, file: '', status: 'refused',
         error: n.message });
+    // Written as each row ends: a batch that stops has its record.
+    writeManifest(o.outDir, { ...buildManifest(
+      path.basename(o.templateFile), placeholdersOf(tpl), rows),
+    total: o.rows.length });
   }
   const manifest = buildManifest(path.basename(o.templateFile),
     placeholdersOf(tpl), rows);

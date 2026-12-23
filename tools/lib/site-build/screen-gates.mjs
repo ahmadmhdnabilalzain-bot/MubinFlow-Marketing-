@@ -36,12 +36,15 @@ export function readScreens() {
     return Math.max(right - left, 0) * Math.max(bottom - top, 0) / whole;
   };
   const framed = (img) => {
+    // a phone's capture is tall, however short its frame was left
+    const tall = img.naturalHeight > img.naturalWidth * 1.4;
     for (let e = img.parentElement, i = 0; e && i < 3;
       e = e.parentElement, i += 1) {
       const b = e.getBoundingClientRect();
       const s = getComputedStyle(e);
       if (parseFloat(s.borderTopLeftRadius) >= 24
-        && parseFloat(s.borderTopWidth) >= 4 && b.height > b.width) {
+        && parseFloat(s.borderTopWidth) >= 4
+        && (tall || b.height > b.width)) {
         return true;
       }
     }

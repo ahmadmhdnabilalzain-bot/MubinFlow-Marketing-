@@ -1,0 +1,17 @@
+Unit round2-site-b: live run of the real code, 23 December 2026.
+Real browser, real generation loop, stand-in seats. No paid call,
+nothing sent, nothing made live.
+
+design seat, run 1: stopped: the review seat did not answer
+design seat, run 2: finished; drafts bought over both runs: 1
+website-copy seat, run 1: stopped: the review seat did not answer
+website-copy seat, run 2: finished; drafts bought over both runs: 1
+two pages, two whole screens: passed
+the same screen on both: refused
+  en/two.html: screen a-home is already on en/one.html
+a thumbnail: refused
+  en/two.html: 390 px: screen a-claims is too small to read: 100 px wide
+  en/two.html: 1440 px: screen a-claims is too small to read: 100 px wide
+a phone cut through its screen: refused
+  en/two.html: 390 px: the phone frame of screen a-claims is cut: 48% of it sh
+  en/two.html: 1440 px: the phone frame of screen a-claims is cut: 48% of it s

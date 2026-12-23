@@ -30,6 +30,11 @@ export function storesIn(dir, out = []) {
   return out;
 }
 
+/** The clients of a store's log files: a long log goes on in numbered
+ * segments (<client>.0002.jsonl) that are the same client's. */
+export const clientsOf = (files) => [...new Set(files
+  .map((f) => f.replace(/(\.\d{4})?\.jsonl$/, '')))];
+
 /** Opens a copy of a store (opening may write) and reads every kept
  * document of every client; the refusals found, [] when it replays. */
 async function replayProblems(store) {
@@ -42,8 +47,7 @@ async function replayProblems(store) {
   if (!r.ok) return [`${r.code}: ${r.message}`];
   try {
     const out = [];
-    const clients = fs.readdirSync(path.join(copy, 'store'))
-      .map((f) => f.replace(/\.jsonl$/, ''));
+    const clients = clientsOf(fs.readdirSync(path.join(copy, 'store')));
     for (const c of clients) {
       const l = await r.host.ports.store.list(c, 'document', () => true);
       if (!l.ok) out.push(`${c}: ${l.code}: ${l.message}`);
@@ -60,6 +64,11 @@ const EDITED = new Map([['lab/w-flow-make/order.json.store',
   /fails its checksum/]]);
 
 const stores = storesIn(root).map((s) => path.relative(root, s)).sort();
+
+test('a log in segments is one client', () => {
+  assert.deepEqual(clientsOf(['a.jsonl', 'a.0002.jsonl', 'b-1.jsonl']),
+    ['a', 'b-1']);
+});
 
 test('schema change: there are committed stores to guard', () => {
   assert.ok(stores.length >= 3, `found ${stores.length} stores`);

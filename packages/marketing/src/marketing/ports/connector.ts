@@ -121,10 +121,13 @@ export interface MarketingConnector {
   R<{ answer: MarketingReadAnswer }>;
   /** Results for a span of days. */
   readResults(client: string, input: Span): R<{ answer: MarketingReadAnswer }>;
-  /** The platform's reported spend, a row for each campaign and day. */
-  readSpend(client: string, input: Span):
+  /** The platform's reported spend, a row for each campaign and day.
+   * `account` names the ad account where the connector holds none;
+   * `notRead` and `unmapped` say what is missing from the rows. */
+  readSpend(client: string, input: Span & { account?: string }):
   R<{ spend: Pick<MarketingSpendEntry,
-    "platform" | "campaign" | "day" | "reported">[] }>;
+    "platform" | "campaign" | "day" | "reported">[];
+    notRead?: { what: string; why: string }[]; unmapped?: unknown[] }>;
   /** Invoices the platform issued in a span. */
   readInvoices(client: string, input: Span):
   R<{ answer: MarketingReadAnswer }>;

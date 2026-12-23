@@ -76,7 +76,7 @@ test('4xe: the owner answer passes a pick, holds a reject with reasons '
   const s = seams();
   const row = await run(OWNER, s);
   const doc = { body: { previews: [row] } };
-  assert.equal(summaryOf([row], 0.1, { estimateUsd: 1, hardStopUsd: 3 })
+  assert.equal(summaryOf([row], 0.1, { estimateUsd: 1, noticeAtUsd: 3 })
     .outcome, 'awaiting owner');
   assert.match(previewLines(doc).join('\n'), /Awaiting the owner/);
   assert.match(signoffPreviewProblems({}, null, () => null).join(' '),

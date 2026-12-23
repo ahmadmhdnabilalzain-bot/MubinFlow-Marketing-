@@ -158,6 +158,9 @@ Sign-up and payments:
   Do not set `scripted` to hide it: nobody would receive a code.
 - `MARKETING_PAYMENTS`: `1` opens checkout, invoices and the pay
   call-back; off (404) in production unless `1` (LEDGER 4qq). **ready**
+  With `1`, `MARKETING_SIGNUP=scripted` and no payment keys (for the
+  production host: `vendors.stripe.on` false), the production web server
+  says so and exits at start.
 - `MARKETING_PRICES_FILE`: the owner's price table (default
   `packages/signup/texts/prices.json`). **missing** until the owner
   sets prices (4qq, 4qs).

@@ -1,5 +1,7 @@
 // What the connector holds: the ports it works through, the seam, and
 // the memory of when a platform said to come back.
+import { MARKETING_META_GRAPH_VERSION } from
+  "@payroll/contract/meta-graph-version";
 import type {
   MarketingAdapterCapability, MarketingClock, MarketingFiles,
   MarketingSecrets, MarketingStore,
@@ -81,8 +83,8 @@ export const SLOW_GAP_MS = 2000;
 /** Key that holds every call of the application. */
 export const APP_KEY = "*";
 
-/** The version the pages read on 2026-12-06 call the latest. */
-export const GRAPH_VERSION = "v27.0";
+/** The product's one Meta Graph API version. */
+export const GRAPH_VERSION = MARKETING_META_GRAPH_VERSION;
 export const GRAPH_HOST = "https://graph.facebook.com";
 /** The purpose the application's id and secret are sealed under. */
 export const APP_PURPOSE = "platform-app";

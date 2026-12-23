@@ -1,7 +1,7 @@
 // The server's half of the sign-in: the address, the state, the
 // exchange, the link, and renewal.
 import { describe, expect, it } from "vitest";
-import { at, CLIENT, consents, json, KEY, OPEN_ID, REDIRECT, rig, SECRET,
+import { at, CLIENT, consents, json, KEY, OPEN_ID, REDIRECT, SEAT, rig, SECRET,
   signedIn, tokens, user } from "./kit";
 
 describe("sign-in address", () => {
@@ -10,7 +10,7 @@ describe("sign-in address", () => {
       const t = tokens();
       const r = await rig([t.h, user()]);
       const a: any = await r.signIn.address(CLIENT,
-        { redirectUri: REDIRECT });
+        { redirectUri: REDIRECT, seat: SEAT });
       expect(a.ok).toBe(true);
       const u = new URL(a.url);
       expect(u.origin + u.pathname).toBe(
@@ -25,7 +25,7 @@ describe("sign-in address", () => {
   it("with no application given it names what is missing", async () => {
     const r = await rig([], { app: false });
     const a: any = await r.signIn.address(CLIENT,
-      { redirectUri: REDIRECT });
+      { redirectUri: REDIRECT, seat: SEAT });
     expect(a).toMatchObject({ ok: false, code: "not-linked" });
     expect(a.message).toContain("platform-app");
   });
@@ -34,7 +34,7 @@ describe("sign-in address", () => {
       const r = await rig([]);
       for (const u of ["http://x.example/cb", REDIRECT + "?id=1",
         REDIRECT + "#x"]) {
-        expect(await r.signIn.address(CLIENT, { redirectUri: u }))
+        expect(await r.signIn.address(CLIENT, { redirectUri: u, seat: SEAT }))
           .toMatchObject({ ok: false, code: "invalid-input" });
       }
     });
@@ -71,10 +71,11 @@ describe("sign-in return", () => {
   });
   it("refuses a wrong state, and sends nothing", async () => {
     const r = await rig([tokens().h, user()]);
-    await r.signIn.address(CLIENT, { redirectUri: REDIRECT });
+    await r.signIn.address(CLIENT, { redirectUri: REDIRECT, seat: SEAT });
     const before = r.seen.length;
     const out: any = await r.signIn.complete(r.host.capabilities.link,
-      CLIENT, { state: "not-the-state", code: "CODE-123456",
+      CLIENT, { state: "not-the-state", code: "CODE-123456", seat: SEAT,
+        expectedHandle: "demobakery",
         accountLabelData: "Bakery", consents });
     expect(out).toMatchObject({ ok: false, code: "invalid-input" });
     expect(r.seen.length).toBe(before);
@@ -82,9 +83,10 @@ describe("sign-in return", () => {
   it("a state works once", async () => {
     const r = await rig([tokens().h, user()]);
     const a: any = await r.signIn.address(CLIENT,
-      { redirectUri: REDIRECT });
+      { redirectUri: REDIRECT, seat: SEAT });
     const go = () => r.signIn.complete(r.host.capabilities.link, CLIENT,
       { state: a.state, code: "CODE-123456", accountLabelData: "B",
+        seat: SEAT, expectedHandle: "demobakery",
         consents });
     expect((await go() as any).ok).toBe(true);
     expect(await go()).toMatchObject({ ok: false, code: "invalid-input" });
@@ -92,16 +94,18 @@ describe("sign-in return", () => {
   it("a state lapses after ten minutes", async () => {
     const r = await rig([tokens().h, user()]);
     const a: any = await r.signIn.address(CLIENT,
-      { redirectUri: REDIRECT });
+      { redirectUri: REDIRECT, seat: SEAT });
     r.host.test.clock.advance(11 * 60_000);
     expect(await r.signIn.complete(r.host.capabilities.link, CLIENT,
       { state: a.state, code: "CODE-123456", accountLabelData: "B",
+        seat: SEAT, expectedHandle: "demobakery",
         consents })).toMatchObject({ ok: false });
   });
   it("needs the linking capability", async () => {
     const r = await rig([]);
     expect(await r.signIn.complete({} as never, CLIENT, { state: "x",
-      code: "c", accountLabelData: "B", consents }))
+      code: "c", accountLabelData: "B", consents,
+      seat: SEAT, expectedHandle: "demobakery" }))
       .toMatchObject({ ok: false, code: "not-permitted" });
   });
   it("a refusal from TikTok never repeats the secret or the code",
@@ -118,9 +122,10 @@ describe("sign-in return", () => {
     const t = tokens();
     const r = await rig([t.h, user()]);
     const a: any = await r.signIn.address(CLIENT,
-      { redirectUri: REDIRECT });
+      { redirectUri: REDIRECT, seat: SEAT });
     const out: any = await r.signIn.complete(r.host.capabilities.link,
-      CLIENT, { state: a.state, error: "access_denied",
+      CLIENT, { state: a.state, error: "access_denied", seat: SEAT,
+        expectedHandle: "demobakery",
         accountLabelData: "B", consents });
     expect(out).toMatchObject({ ok: false, code: "invalid-input" });
     expect(t.log.n).toBe(0);

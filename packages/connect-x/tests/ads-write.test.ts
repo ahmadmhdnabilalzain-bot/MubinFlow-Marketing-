@@ -120,6 +120,30 @@ describe("the OAuth 1.0a signature", () => {
   });
 });
 
+describe("an ad write whose answer cannot be read", () => {
+  it("is not sent a second time", async () => {
+    let sent = 0;
+    const h = adsApi();
+    const unread: Handler = (q, u) => {
+      if (q.method !== "POST" || !u.pathname.endsWith("/campaigns")) {
+        return undefined;
+      }
+      sent += 1;
+      return { status: 200, headers: {},
+        body: new TextEncoder().encode("<html>") };
+    };
+    const r = rig([unread, ...h.handlers], () => ({ ads: { phase: 4,
+      credentials: async () => CREDS } }) as never);
+    await r.host.ports.store.create(CLIENT, "audience-spec", aud());
+    const make = () => (r.connector as any).createCampaign(
+      r.host.capabilities.worker, CLIENT, { idempotencyKey: KEY(90),
+        spec: spec() });
+    expect((await make()).ok).toBe(false);
+    expect((await make()).message).toContain("outcome unknown");
+    expect(sent).toBe(1);
+  });
+});
+
 describe("a campaign from a plan", () => {
   it("is made paused: campaign, line item, places, Posts", async () => {
     const { r, h, make } = await ready();

@@ -163,12 +163,13 @@ describe("every endpoint, with a bearer token", () => {
       body.accessToken, body: { answers: { "a b": "x" } } })).status)
       .toBe(400);
   });
-  it("sends a message through the chat, or says it cannot", async () => {
+  it("says so where no chat can take a message", async () => {
     const { body } = await login(OWNER, "10.0.1.4");
-    for (const p of ["/messages", "/brief/confirm"]) {
+    for (const [p, why] of [["/messages", "not-open"],
+      ["/brief/confirm", "no-chat"]] as const) {
       const o = await call("POST", p, { token: body.accessToken,
         body: { text: "hello" } });
-      expect([200, 409]).toContain(o.status);
+      expect([o.status, o.body.error?.code], p).toEqual([409, why]);
       expect((await call("POST", p, { token: body.accessToken,
         body: { text: "" } })).status).toBe(400);
     }

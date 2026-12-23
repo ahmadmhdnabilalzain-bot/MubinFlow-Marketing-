@@ -1,7 +1,7 @@
 // Checks on what is handed on: fonts, Arabic shaping, colours, fit,
 // links, secrets. Each returns a brand-kit Check. A kit is written
 // only when every check passes; a failure names what to fix.
-import { plain } from "./plain";
+import { carries, readable } from "./held";
 import { type Check, type Identity, shape, loadRegistry }
   from "@payroll/marketing-brand-kit";
 import { type Tokens, tokensOf } from "./design";
@@ -120,8 +120,8 @@ export function heldValues(s: DataSheet): string[] {
 
 export function secretCheck(file: string, text: string,
   held: string[]): Check {
-  const read = plain(text);
-  const bad = held.filter((h) => h && (text.includes(h) || read.includes(h)))
+  const read = readable(text);
+  const bad = held.filter((h) => h && carries(read, h))
     .map((h) => `${file} carries "${h}", not confirmed by the client`);
   return done(`gate:${file}`, bad, ["no held value"]);
 }

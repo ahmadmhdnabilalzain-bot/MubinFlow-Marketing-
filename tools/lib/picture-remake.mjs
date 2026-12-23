@@ -11,6 +11,7 @@ import { refusedBy } from './flow-step.mjs';
 import { writeOrderFile } from './hand-edit.mjs';
 import { guidelinesOf } from './plan-guidelines.mjs';
 import { config as premakeConfig } from './pre-make.mjs';
+import { openCall } from './paid-job.mjs';
 import { composeStep } from './picture-composed.mjs';
 import { excused, isOutage } from './picture-outage.mjs';
 import { otherModels } from './picture-models.mjs';
@@ -63,12 +64,15 @@ async function fileRemade(file, step, rec, flow, round = 2) {
 /** The gateway refused the call (cap, hold): nothing was sent, so it says
  * nothing about the model; nor does a provider that is out. */
 const notSent = (why) => /usage refused/.test(String(why?.message ?? why));
-const notYet = (step, { refused, outage }) => ({ ok: false,
+const notYet = (step, { refused, outage, open }) => ({ ok: false,
   code: 'not-connected', message: `${step}: ${outage
-    ? 'the provider was out' : 'the picture call was not sent'}: ${
+    ? 'the provider was out' : open ? 'a paid picture is not settled'
+      : 'the picture call was not sent'}: ${
     String(refused?.message ?? refused)}` });
+// a paid call still open tries no model: nothing is bought beside it
 const heldBack = (why) => (notSent(why) ? { refused: why }
-  : isOutage(why) ? { refused: why, outage: true } : null);
+  : openCall(why) ? { refused: why, open: true }
+    : isOutage(why) ? { refused: why, outage: true } : null);
 
 /** `deps.make`, with a refusal or an outage returned as `{ refused }`. */
 async function makeOne(deps, ask) {

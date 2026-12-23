@@ -81,7 +81,9 @@ export function mountPanels(root: HTMLElement, env: { reducedMotion: boolean },
       panels.forEach((p, i) => {   // the page as it is without script
         bodies[i]!.hidden = false; bodies[i]!.style.display = "";
         p.style.flexGrow = ""; delete p.dataset.open;
+        p.style.minWidth = ""; p.style.transition = "";
       });
+      root.style.display = "";
       root.removeEventListener("keydown", onKey);
       heads.forEach((h, i) => h.removeEventListener("click", clicks[i]!));
     } };

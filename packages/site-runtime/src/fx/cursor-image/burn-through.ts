@@ -5,6 +5,7 @@
 // frame budget; the budget steps the work down when a phone is slow.
 import type { Env } from "../../capabilities";
 import { frameLoop, makeBudget } from "../../interact/budget";
+import { watchMotion } from "../../interact/motion";
 import { blendBurn, makeBurnMask } from "./burn-mask";
 import { checkClientImages } from "./client-images";
 import { renderVeil, type Raster, type VeilMode } from "./veil";
@@ -98,7 +99,9 @@ BurnThrough {
     box = box ? { x0: Math.min(box.x0, nb.x0), y0: Math.min(box.y0, nb.y0),
       x1: Math.max(box.x1, nb.x1), y1: Math.max(box.y1, nb.y1) } : nb;
   };
+  let calm = false;
   const move = (e: PointerEvent) => {
+    if (calm) return;
     if (slow && !stepDown(slowAt, performance.now())) {
       slow = false; slowAt = null; // fast again: the mouse burns too
     }
@@ -119,6 +122,7 @@ BurnThrough {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const lift = (e: PointerEvent) => {
     clearTimeout(timer);
+    if (calm) return;
     if (e.pointerType === "touch") timer = setTimeout(leave, 900);
     else leave();
   };
@@ -129,10 +133,17 @@ BurnThrough {
   canvas.addEventListener("pointerdown", down);
   canvas.addEventListener("pointerleave", lift);
   canvas.addEventListener("pointerup", lift);
+  // less motion asked for later: the colour picture, still
+  const unwatch = watchMotion(host.ownerDocument?.defaultView, (on) => {
+    calm = on; clearTimeout(timer);
+    if (!on) return leave();
+    mask.clear(); last = null; box = null;
+    ctx.putImageData(colour, 0, 0);
+  });
   return {
     state: "veil", coverage: () => mask.coverage(), slow: () => slow,
     dispose() {
-      loop();
+      loop(); unwatch();
       clearTimeout(timer);
       canvas.removeEventListener("pointermove", move);
       canvas.removeEventListener("pointerdown", down);

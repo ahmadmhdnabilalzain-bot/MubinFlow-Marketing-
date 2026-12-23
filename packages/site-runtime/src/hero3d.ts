@@ -37,7 +37,22 @@ function showVideo(el: HTMLElement, url: string): void {
   v.setAttribute("aria-hidden", "true");
   v.className = "hero-video";
   el.append(v);
-  void v.play().catch(() => v.remove());
+  // our own pause() cuts a pending play short: keep the video then
+  void v.play().catch((e: { name?: string }) => {
+    if (e?.name !== "AbortError") v.remove();
+  });
+}
+
+const videoIn = (el: HTMLElement) =>
+  el.querySelector<HTMLVideoElement>("video.hero-video");
+
+// Scene and fallback video alike run only while they are seen.
+function run(el: HTMLElement, st: State, on: boolean): void {
+  if (on) st.scene?.start(); else st.scene?.pause();
+  const v = videoIn(el);
+  if (!v) return;
+  if (on) void v.play().catch(() => undefined);
+  else v.pause();
 }
 
 // Step down from `from`; the poster is always the floor.
@@ -72,6 +87,7 @@ function makeLoad(el: HTMLElement, env: Env, o: HeroOptions, st: State) {
     st.scene?.dispose();
     st.scene = null;
     st.tier = stepDown(el, o, "scene", why);
+    if (!st.visible) run(el, st, false);
   };
   return async () => {
     st.started = true;
@@ -93,20 +109,27 @@ function makeLoad(el: HTMLElement, env: Env, o: HeroOptions, st: State) {
 // Near view starts loading; being on screen starts and stops drawing.
 function observe(el: HTMLElement, o: HeroOptions, st: State,
   load: () => Promise<void>): () => void {
+  const doc = el.ownerDocument;
   const near = new IntersectionObserver((es) => {
     if (!es.some((e) => e.isIntersecting) || st.started) return;
     near.disconnect();
     if (st.tier === "scene") void load();
-    else if (st.tier === "video" && o.videoUrl) showVideo(el, o.videoUrl);
+    else if (st.tier === "video" && o.videoUrl) {
+      showVideo(el, o.videoUrl);
+      // near is not yet seen: it waits until it is
+      const r = el.getBoundingClientRect();
+      if (r.top >= doc.documentElement.clientHeight || r.bottom <= 0) {
+        videoIn(el)?.pause();
+      }
+    }
   }, { rootMargin: o.nearMargin ?? "200px" });
   const vis = new IntersectionObserver((es) => {
     st.visible = es.some((e) => e.isIntersecting);
-    if (st.visible) st.scene?.start(); else st.scene?.pause();
+    run(el, st, st.visible);
   });
-  const doc = el.ownerDocument;
   const onHidden = () => {
-    if (doc.hidden) st.scene?.pause();
-    else if (st.visible) st.scene?.start();
+    if (doc.hidden) run(el, st, false);
+    else if (st.visible) run(el, st, true);
   };
   doc.addEventListener("visibilitychange", onHidden);
   near.observe(el);
@@ -133,6 +156,9 @@ export function mountHero(el: HTMLElement, env: Env,
       st.gone = true;
       unobserve();
       st.scene?.dispose();
+      const v = videoIn(el);
+      v?.pause(); v?.removeAttribute("src"); v?.load(); v?.remove();
+      el.querySelector("canvas.hero-canvas")?.remove();
     },
   };
 }

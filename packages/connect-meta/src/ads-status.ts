@@ -14,7 +14,8 @@ import type { Opened } from "./ads-account";
 export async function setStatus(ctx: MetaCtx, client: string, o: Opened,
   st: Steps, id: string, status: "ACTIVE" | "PAUSED"): Ans<object> {
   const step = `${status}:${id}`;
-  if (st.get(step)) return marketingOk();
+  // A pause already sent is sent again: it may be on once more.
+  if (status === "ACTIVE" && st.get(step)) return marketingOk();
   const go = () => send(ctx, { client, platform: "meta-ads" }, o.token,
     { method: "POST", path: id, form: { status } });
   // Switching on can spend, so a lost answer is never sent again;

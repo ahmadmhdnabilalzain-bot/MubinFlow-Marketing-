@@ -71,6 +71,22 @@ const none = (x: Awaited<ReturnType<typeof ready>>) =>
   expect(x.s.posts).toHaveLength(0);
 
 describe("a campaign from a plan", () => {
+  it("an answer it cannot read is not asked for twice", async () => {
+    let sent = 0;
+    const x = await ready();
+    const s = snap();
+    const r = rig([at("POST", /\/adaccounts\/[^/]+\/campaigns$/, () => {
+      sent += 1;
+      return { status: 200, headers: {},
+        body: new TextEncoder().encode("<html>") };
+    }), ...s.hs]);
+    await link(r);
+    await r.host.ports.store.create(CLIENT, "audience-spec", aud() as never);
+    const make = () => run({ ...x, r, w: r.host.capabilities.worker }, 90);
+    expect((await make()).ok).toBe(false);
+    expect((await make()).message).toContain("outcome unknown");
+    expect(sent).toBe(1);
+  });
   it("is made paused: a campaign, then a squad each", async () => {
     const x = await ready();
     const a = await run(x, 1);

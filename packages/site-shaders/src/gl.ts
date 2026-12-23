@@ -13,19 +13,36 @@ function compile(gl: WebGLRenderingContext, type: number,
   if (!s) throw new Error("no shader");
   gl.shaderSource(s, src);
   gl.compileShader(s);
-  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS))
-    throw new Error(gl.getShaderInfoLog(s) ?? "shader failed");
+  if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) {
+    const why = gl.getShaderInfoLog(s);
+    gl.deleteShader(s);
+    throw new Error(why ?? "shader failed");
+  }
   return s;
 }
 
+/** The linked program. Its shaders are deleted whether or not it
+ * builds; the program keeps what it needs of them. */
 function link(gl: WebGLRenderingContext, p: Preset): WebGLProgram {
   const prog = gl.createProgram();
   if (!prog) throw new Error("no program");
-  gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VERTEX));
-  gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, p.fragment));
-  gl.linkProgram(prog);
-  if (!gl.getProgramParameter(prog, gl.LINK_STATUS))
-    throw new Error(gl.getProgramInfoLog(prog) ?? "link failed");
+  const made: WebGLShader[] = [];
+  try {
+    for (const [type, src] of [[gl.VERTEX_SHADER, VERTEX],
+      [gl.FRAGMENT_SHADER, p.fragment]] as const) {
+      const s = compile(gl, type, src);
+      made.push(s);
+      gl.attachShader(prog, s);
+    }
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS))
+      throw new Error(gl.getProgramInfoLog(prog) ?? "link failed");
+  } catch (e) {
+    gl.deleteProgram(prog);
+    throw e;
+  } finally {
+    for (const s of made) gl.deleteShader(s);
+  }
   return prog;
 }
 

@@ -9,7 +9,7 @@ import { marketingIsPlainText, marketingOk, marketingRefuse } from
   "@payroll/marketing/marketing";
 import { send, isBookmark, isId, type Ans } from "./call";
 import type { PinCtx } from "./ctx";
-import { once } from "./ledger";
+import { once, sendOnce } from "./ledger";
 import { openSession } from "./session";
 
 const bad = (m: string) => marketingRefuse("invalid-input", m);
@@ -71,11 +71,12 @@ export async function createBoard(ctx: PinCtx, client: string, i: {
   }
   const o = await openSession(ctx, client);
   if (!o.ok) return o;
-  return once(ctx, client, i.idempotencyKey, "createBoard", i, async () => {
-    const r = await send(ctx, { client }, o.session.user, { method:
-      "POST", path: "boards", json: { name: b.name,
-        ...(b.description ? { description: b.description } : {}),
-        ...(b.privacy ? { privacy: b.privacy } : {}) } });
+  return once(ctx, client, i.idempotencyKey, "createBoard", i, async (st) => {
+    const r = await sendOnce(st, "board", "Pinterest said:", () => send(ctx,
+      { client }, o.session.user, { method: "POST", path: "boards",
+        json: { name: b.name,
+          ...(b.description ? { description: b.description } : {}),
+          ...(b.privacy ? { privacy: b.privacy } : {}) } }));
     if (!r.ok) return r;
     return isId(r.json.id) ? marketingOk({ boardId: r.json.id })
       : marketingRefuse("platform-error", "Pinterest's answer carried "
