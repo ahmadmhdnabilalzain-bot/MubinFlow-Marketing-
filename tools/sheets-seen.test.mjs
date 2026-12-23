@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { addOpened, seen } from './lib/visit/seen.mjs';
+import { addOpened, linesOf, seen } from './lib/visit/seen.mjs';
 
 const ask = (turn, files) => files.map((f) => JSON.stringify({ message: {
   id: turn, content: [{ type: 'tool_use', name: 'Read', id: `${turn}${f}`,
@@ -36,6 +36,19 @@ test('an opening that brought no picture does not count', () => {
     ...give('a', many(1), 'This call has not run')].join('\n');
   assert.equal(seen(many(1), addOpened(log)).seen, 0);
   assert.equal(seen(many(1), addOpened(`{broken\n`)).seen, 0);
+});
+
+test('a record is read in pieces, whatever its size', () => {
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'seen-')),
+    'a.jsonl');
+  const log = [...turn('a', many(2, '/é')), ...turn('b', many(9))];
+  fs.writeFileSync(file, log.join('\n'));
+  for (const piece of [1, 7, 1 << 20]) {
+    assert.deepEqual([...linesOf(file, piece)], log);
+  }
+  const opened = addOpened(linesOf(file, 64));
+  assert.equal(seen(many(2, '/é'), opened).seen, 2);
+  assert.equal(seen(many(9), opened).seen, 0);
 });
 
 test('the command reads the session records and names what is left', () => {

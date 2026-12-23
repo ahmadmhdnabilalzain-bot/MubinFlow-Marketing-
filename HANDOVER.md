@@ -7,25 +7,36 @@
 > Connections: GitHub, RunPod, the store, the Gemini relay, ElevenLabs
 > answer. Render has no key here. Zernio's key is not in this account.
 > `rest.runpod.io` answers 502: use `api.runpod.io` (our tool does).
-> Sessions (20:37Z), named "MF ...", all on Sonnet: running are lanes
-> r1, r2, r3, r8 to r12, r14, r17, r18, r19, r21 and the launch mends.
-> Created but refused for the account's session limit (send each one
-> message when a place is free, never create it again): r7, r20, the ads
-> mends. Not created: r4, r5, r6, r13, r15, r16, r22, r23, frame rate, no
-> drawn objects. CONFIRMED BY THE LEAD: 1 of 53,
-> Lando Norris (file on claude/w-study-close-r3; joined with the study).
+> Sessions (21:15Z), named "MF ...", all on Sonnet: every lane r1 to r22,
+> the launch mends and the ads mends. Woken at 21:12Z and waiting for a
+> place (send one message, never create again; ids in lead-notes): r23,
+> frame rate, no drawn objects. About 24 workers fit at once; RunPod
+> gives 8 graphics machines at once, so return visits queue and each lane
+> retries by itself. CONFIRMED BY THE LEAD: 36 of 53.
+> Visited (29): Lando Norris, Messenger, Siena film (r3), Autopilot
+> (r12), Everswap, Oryzo (r10), Igloo, KPR (r9), Good Meat, Kombu (r18),
+> Sea Shepherd (r22), Penderecki's Garden, Benno's Light (r19), Hubtown,
+> BBF, Casa Momo (r2), Kriss, Terminal Industries (r11), Vibrant
+> Wellness, M2 Clinic (r13), Forge, Rivian (r1), Seed, Anima (r14),
+> Floema, RSPCA (r21), Star Atlas, Tracing Art (r4), ESA eclipse (r20).
+> From films only (7): Navigate (r12), Google Cloud healthcare (r14),
+> Springs, Rouge Dior, Dioriviera, Gucci Dive, Moncler Mondogenius
+> (r23, closed; Rouge Dior
+> stands in for the Dior perfume project and Mondogenius for Grenoble,
+> neither of which was found). Each on its lane's
+> branch `claude/w-study-close-rN`, joined with the study.
 > Pull request 68 replaces 67.
 
 ## START HERE
 
-Updated: 2026-12-23T20:47Z (lead)
+Updated: 2026-12-23T22:15Z (lead)
 
 The owner must never repeat himself (4zr). Everything he said and decided
 is in this repository. Read, in this order, before the first word to him:
 1. CLAUDE.md (your role: lead), then this file.
 2. docs/handover/2026-12-23-decisions.md: what he said and decided, how
    he wants to be told things, what waits for him.
-3. docs/handover/2026-12-23-study.md: the 54 websites one by one, how a
+3. docs/handover/2026-12-23-study.md: the 53 websites one by one, how a
    site passes, how to carry on. THIS IS THE WORK NOW.
 4. docs/handover/2026-12-23-code.md: unfinished code units, packed work,
    the pull request, order of joining.
@@ -60,7 +71,7 @@ is in this repository. Read, in this order, before the first word to him:
 
 - THE ORDER (5ag): the study of his 53 websites first. No social work, no
   new design; only mends already begun go on beside it.
-- Confirmed by the lead: 1 of 53 (Lando Norris). The owner dropped Into
+- Confirmed by the lead: 36 of 53 (named at the top). The owner dropped Into
   the Storm (5ao). Most sites owe one return visit, some owe sheets.
 - After it, his four steps (5am): study done and proved useful to agents;
   the conflicts report; weaker lines replaced; mubinflow.ae upgraded.
@@ -120,7 +131,7 @@ manager with our app in place of a full team.
 - Keys are injected by the environment of the former account for:
   api.render.com, api.runpod.io, rest.runpod.io, api.zernio.com (reads
   only, 4xc), queue.fal.run, mf-gemini-relay.mubinflow.workers.dev.
-- RunPod volumes: mf-site-study (80 GB, our recordings),
+- RunPod volumes: mf-site-study (140 GB, our recordings),
   mubinflow-gpu-studio and jewelry-agent (never touch).
 - No Anthropic API until go-live (4us).
 
