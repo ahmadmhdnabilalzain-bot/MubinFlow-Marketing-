@@ -236,7 +236,6 @@ no clear change, and the film of it is still to be opened.
 
 ## Where this stands
 
-Interim, not ready: lane r24 has read all 181 desktop and 44 phone sheets.
-Return take 1 is read to sheet 104 of 160 (to 213 s). Still to
-read: its sheets 105-160 and takes 2-4 (23, 32, 34). The rewrite of
-sections 9 to 18 is still to come.
+Interim, not ready: lane r24 has read all 181 desktop and 44 phone sheets
+and all 160 sheets of return take 1. Still to read: takes 2-4 (23, 32, 34).
+The rewrite of sections 9 to 18 is still to come.
