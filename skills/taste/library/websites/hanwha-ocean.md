@@ -249,7 +249,9 @@ brochure pages (outside the 3D story); a contact or enquiry form (none was
 found); the FAQ answers (no row was opened); the type face's name (the
 server reset the stylesheet fetch twice, and it was left alone); the
 tablet layout past the loaders; hover states marked with a dash in point
-11.
+11. A later visit to finish these met a connection time-out from the visit
+machine on the investor page and again on the home page, so the site was
+left alone.
 
 ## Second look
 
@@ -263,5 +265,7 @@ include the sound picture.
 - desktop-naval: 3 of 3 sheets
 - desktop-showroom: 3 of 3 sheets
 - r16 desktop visit: 2 of 2 sheets
+- r16 second desktop visit: 25 of 25 sheets (the previous site's footer,
+  then only the browser's connection time-out screen)
 
 No tablet recording is kept.

@@ -15,7 +15,8 @@ technology (what sets it apart, research library, 20 years of results),
 path to commercialisation (LM26, partners), clean energy opportunity,
 news and media, about, team, careers, legal. robots.txt allows all with
 a crawl delay of 10 s. Filmed: home, fusion technology, what sets it
-apart, LM26 and the not-found page.
+apart, LM26, research library, 20 years of results, partners, news, team,
+careers and the not-found page.
 
 ## 2. Arrival
 
@@ -70,6 +71,32 @@ View" switch and white hotspot dots sit on the machine:
 5. "Magnetized Target Fusion": the wall settles again.
 6. "Power Plant": the machine becomes a plant seen from above, with
    three cards (create steam, spin the turbines, power on the grid).
+
+Behaviour on a later visit: the page first showed a flat pink frame for
+about 2 s, and the title over the rod field held for about 14 s. Scrolling
+back runs the machine in reverse: the liquid wall, pistons and rods close
+again. Step 6 is an isometric plant with three cards and red arrows.
+White plus marks open small dark cards while pointed at or pressed: the
+mark turns red and the card closes after a few seconds. Cards met: fusion
+fuel, rotating chamber of pistons, liquid metal cavity, and (in blueprint
+view) plasma injector. The Blueprint View switch flashes inverted, then
+draws the machine as red hidden lines on black with new card text and a
+concept footnote; the label becomes Rendered View, and the switch back
+returns the render.
+
+Research library: title and short line, one featured paper with a chart in
+a white card over a dark band, search field and topic filter, three
+columns of dated cards with figures and expand marks, pages 1 to 4, then
+a red band. 20 years of results: dark page, a vertical timeline of year
+dots from 2002 with a photograph or graph and text each. Partners: white
+fade to a red building photograph, a photograph beside two columns, grey
+logo tiles over a gradient from white to cyan, a dark world map with cyan
+dots, a city photograph. News: featured story with corner brackets that
+draw in, search and three filter chips, red press-release cards, pages to
+7, dark resource rows. Team: dark title, black and white portraits with
+name plates and expand marks, chips that mark the group in view. Careers:
+photo hero with a glass title bar and an open-roles card, red band with
+two lists, grey rows with icons, a co-op block.
 
 LM26 page: title over a photograph of the machine with staff in red,
 giant outlined letters, "What is LM26?" with milestones, a cyan slab
@@ -141,8 +168,8 @@ A plain load: a grey or blank frame, the title bar, then the picture.
 | Header link | small text | red underline, list | opens page |
 | Bracket button | text in corners | none seen | opens page |
 | Red slider | red handle | hand pointer | drag swaps scene |
-| Plus hotspot | white disc | none seen | not pressed |
-| Blueprint View | switch, off | none seen | not pressed |
+| Plus hotspot | white disc | red, card | card, closes itself |
+| Blueprint View | switch, off | none seen | red line drawing |
 | News card | red art, title | none seen | not pressed |
 | Cookie buttons | red | none seen | box closes |
 
@@ -215,11 +242,10 @@ by scroll rather than live 3D.
 - Keep the accent colour for controls and headings only.
 - Put a frosted band where text must sit over busy film.
 
-Unseen: the plus hotspots and the switch on the machine story (found
-only when the recording was read, after the machine had stopped); the
-research library, results, partners, news, team, careers and legal pages
-(the visit's time went to the three main pages); the newsletter and
-contact forms (nothing is sent).
+Unseen: the clean energy opportunity, about, contact and legal pages (the
+short visit's time went to the machine story and six inner pages); single
+paper, article and profile pages; inner pages on phone and tablet; the
+newsletter and contact forms (nothing is sent).
 
 ## Second look
 
@@ -230,5 +256,6 @@ include the sound picture.
 - desktop-walk (home walk): 22 of 22 sheets
 - r16 phone visit: 13 of 13 sheets
 - r16 desktop visit: 10 of 10 sheets, where the machine story was found
+- r16 second desktop visit: 16 of 16 sheets (cards, switch, inner pages)
 
 No tablet recording is kept.

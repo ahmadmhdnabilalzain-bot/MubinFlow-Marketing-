@@ -89,7 +89,20 @@ type, rows grouped by team with a count per group; a black bar wipes in
 under the pointed row; a lime "Top" square.
 
 Not-found page: black, the same dot terrain rolling slowly, "Page not
-found" on the left, a huge "404" on the right, then the footer.
+found" on the left, a huge "404" on the right, then the footer. Behind
+the footer the dot waves keep swelling and fading while the page rests.
+
+Leadership (from the Company menu): pale olive-grey ground, small brand
+label and title, a down arrow, three portraits across with name, role and
+a round grey plus, black footer; the header returns as a translucent bar
+on scrolling up. Typing the address by hand ended on the not-found page.
+
+Lattice Mesh: a black frame, then pale ground with a lavender strip and a
+drifting dot wave behind "Mesh"; two text columns; four black feature
+cards with moving arrow grids and lime marks; a giant headline; an
+isometric black workflow drawing beside four numbered rows that light in
+turn by a white wipe; an olive resources band; news with one large lead
+and thumbnails, lines wiping in; black footer.
 
 ## 4. Models and scenes
 
@@ -137,8 +150,9 @@ description and a list of sub-pages; the page behind goes blurred and dim.
 The lists differ by word: Sea one link, Land three, Air six, Lattice five.
 Company is three link columns: mission, newsroom, leadership, gear store;
 careers, early, veteran, open roles; Armory, BlueChip; contact e-mail and
-social links. Search opens a full-width field "Search Anduril". Long plain
-scroll, no snapping.
+social links. Search opens a full-width black field "Search Anduril" with
+a magnifier; the page behind blurs and dims while its film keeps playing.
+Long plain scroll, no snapping.
 
 ## 10. Page changes
 
@@ -249,10 +263,10 @@ not-found pages draw a live dot terrain; no tactical map showed.
 - Show scale as four large figures in ruled rows.
 
 Unseen: the gear store, job applications and contact forms (nothing is
-bought or sent); search results (no query was typed); the other Lattice
-pages, leadership and legal pages (guessed addresses for two answered
-"not found", and the visit's time went to the viewer); product and
-article pages beyond the samples named above.
+bought or sent); search results (nothing is typed into a form); what the
+leadership plus buttons open (not pressed); the Mission Autonomy, SDK and
+Partner Program pages and the legal pages (the short visit took one more
+Lattice page); product and article pages beyond the samples named above.
 
 ## Second look
 
@@ -267,5 +281,6 @@ include the sound picture.
 - study-h2-008 desktop: 18 of 18 sheets
 - study-h2-016 desktop: 15 of 15 sheets
 - r16 desktop visit: 9 of 9 sheets
+- r16 second desktop visit: 11 of 11 sheets (search, leadership, Mesh)
 
 No tablet recording is kept.
