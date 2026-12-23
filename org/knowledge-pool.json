@@ -736,8 +736,8 @@
    "bytes": 203416
   },
   "website/taste": {
-   "files": 99,
-   "bytes": 353069
+   "files": 100,
+   "bytes": 359767
   },
   "logo-and-identity/taste": {
    "files": 141,
@@ -42576,9 +42576,9 @@
       "index.md": [
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
-       "7e67e818b593b3d7",
+       "8cb62cdfe7574694",
        "taste",
-       15043
+       15102
       ],
       "ironflow.md": [
        "Ironflow",
@@ -42698,6 +42698,13 @@
        "99ca84886fde6feb",
        "taste",
        2731
+      ],
+      "springs.md": [
+       "Springs",
+       "automated visitors, so it was left alone)",
+       "631b96b28eab03b7",
+       "taste",
+       6639
       ],
       "stanza27.md": [
        "Stanza27: A Developer's Odyssey",

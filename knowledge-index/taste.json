@@ -3324,17 +3324,17 @@
   ]},
   {"file":
    "index.md",
-   "hash":"ea7e115824",
+   "hash":"60d0aaa9c2",
    "tags":[
    "seen","pages","sites","arabic","round","tool","contrast","english"
   ],"sections":[
    [1,1,"Websites: studied library"],
    [18,2,"Pieces"],
-   [80,2,"Ten patterns that separate the top from the average"],
-   [132,2,"Gulf and Arabic pieces"],
-   [187,2,"Gulf government services"],
-   [220,2,"Not studied"],
-   [269,2,"Choosing"]
+   [81,2,"Ten patterns that separate the top from the average"],
+   [133,2,"Gulf and Arabic pieces"],
+   [188,2,"Gulf government services"],
+   [221,2,"Not studied"],
+   [270,2,"Choosing"]
   ]},
   {"file":
    "ironflow.md",
@@ -3591,6 +3591,35 @@
    [47,2,"What a weak version does instead"],
    [52,2,"Lessons for our agent"],
    [60,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "springs.md",
+   "hash":"d4e9d5e193",
+   "tags":[
+   "seen","could","flat","pages","screens","floors","plans","studio"
+  ],"sections":[
+   [1,1,"Springs"],
+   [17,2,"1. Page list"],
+   [24,2,"2. Arrival"],
+   [31,2,"3. Shot list"],
+   [38,2,"4. Models and scenes"],
+   [44,2,"5. Materials, light, effects"],
+   [51,2,"6. Colour and theme"],
+   [58,2,"7. Type"],
+   [65,2,"8. Layout"],
+   [72,2,"9. Menu and moving about"],
+   [77,2,"10. Page changes"],
+   [82,2,"11. Buttons, links, cursor"],
+   [89,2,"12. Play"],
+   [96,2,"13. Pictures and film"],
+   [102,2,"14. Sound"],
+   [106,2,"15. Words"],
+   [113,2,"16. How it sells"],
+   [123,2,"17. Phone"],
+   [130,2,"18. Speed"],
+   [135,2,"19. The owner's words"],
+   [143,2,"20. Why it feels expensive"],
+   [153,2,"21. For our agents"]
   ]},
   {"file":
    "stanza27.md",
