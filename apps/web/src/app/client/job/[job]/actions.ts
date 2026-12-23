@@ -5,12 +5,19 @@
 import { redirect } from "next/navigation";
 import { jobAct } from "../../../../server/data/mine-job";
 import { chooseMotion } from "../../../../server/data/mine-motion";
+import { noteTyped } from "../../../../server/job-typed";
 import { requireClientPerson } from "../../../../server/seat";
 
 async function act(job: string, what: Parameters<typeof jobAct>[3],
   f: FormData) {
   const seat = await requireClientPerson();
-  const r = await jobAct(seat, seat.client, job, what, f);
+  // a failure of the act itself is a refusal too: the words are kept
+  const r = await jobAct(seat, seat.client, job, what, f)
+    .catch((e: unknown) => {
+      console.error("job act failed", what, e);
+      return { ok: false as const, code: "other", message: "" };
+    });
+  await noteTyped(seat, job, f, !r.ok);
   if (r.ok && r.url) redirect(r.url);
   const u = new URLSearchParams(r.ok ? { r: "ok" } : { e: r.code ?? "other",
     m: String(r.message ?? "").slice(0, 200) });

@@ -9,8 +9,10 @@ import { Card, CardHeader, Field, Textarea } from "../app";
 import { Submit } from "./submit";
 import { WordGuard } from "./word-guard";
 import { sceneSay } from "../../app/client/job/[job]/actions";
+import type { Typed } from "../../server/job-typed";
 
-export function JobScene({ job, card, lang }: { job: string;
+export function JobScene({ job, card, lang, typed }: { job: string;
+  typed?: Typed | undefined;
   card: SceneCard; lang: Locale }) {
   if (!card.open) return null;
   const w = sceneWords(lang);
@@ -30,11 +32,12 @@ export function JobScene({ job, card, lang }: { job: string;
       data-testid="scene-waiting">{w.waiting}</p> : null}
     <p className="app-t-small mt-3">{w.round}</p>
     {card.canSay && card.left > 0 ? <form action={sceneSay}
-      className="mt-3 grid gap-3">
+      key={typed?.words ?? ""} className="mt-3 grid gap-3">
       <input type="hidden" name="job" value={job} />
       <WordGuard kind="chat">
         <Field id="scene-words" label={w.label}>
-          <Textarea name="words" required /></Field>
+          <Textarea name="words" required
+            defaultValue={typed?.words ?? ""} /></Field>
       </WordGuard>
       <Submit className="w-full sm:w-auto sm:justify-self-start">
         {w.send}</Submit>
