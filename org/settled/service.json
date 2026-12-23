@@ -93,7 +93,9 @@
          [59,77], "a regulated client's month a person releases",
          "say the person is the client"],
         ["packages/contract/src/marketing-product-client.ts", [227],
-         "comment: window absent means 24", "absent means 48"]
+         "comment: window absent means 24", "absent means 48"],
+        ["skills/project-manager/playbooks/scope-and-acceptance.md", [70],
+         "final preview: 24 hours", "48 hours each time"]
       ]
     },
     {
@@ -118,7 +120,11 @@
         ["skills/client-onboarding/frameworks/scope-and-rounds.md", [41],
          "feedback within 3 working days", "the preview clock of S03"],
         ["skills/client-onboarding/frameworks/scope-and-rounds.md", [74,75],
-         "a reminder, a call and an escalation", "email reminders only"]
+         "a reminder, a call and an escalation", "email reminders only"],
+        ["skills/project-manager/playbooks/client-input-chasing.md",
+         [22,31,37],
+         "2 working days; day 2 call or WhatsApp; date moves after 5 days",
+         "client orders: 24-hour email reminders, no call"]
       ]
     },
     {
@@ -230,7 +236,9 @@
          "awaiting-quote, quoted, price set by a person", "states removed"],
         ["apps/web/src/messages/en.json", [178,182,940],
          "Waiting for your price; Set the price; Pay it and it starts",
-         "strings removed"]
+         "strings removed"],
+        ["skills/project-manager/playbooks/scope-and-acceptance.md", [84],
+         "out of baseline: size in days and AED, give options", "apply S09"]
       ]
     },
     {
@@ -355,6 +363,40 @@
     "skills/film-producer/library/money-development/talent-and-buyout-terms.md",
          [57,62], "take a deposit on signing the estimate",
          "no client deposit"]
+      ]
+    },
+    {
+      "id": "S16",
+      "question": "When does the client pay, and what waits for it?",
+      "answer": [
+        "Full price once the intake is complete, before any concept. No",
+        "quote to accept first; access and onboarding follow payment."
+      ],
+      "condition": "Every service sold through an order.",
+      "authority": "LEDGER.md 4re, 4qs, 4rp",
+      "date": "2026-12-20",
+      "places": [
+        ["skills/client-onboarding/SKILL.md", [25,121],
+         ["access and onboarding follow acceptance of a quote; start after",
+         "terms are accepted and plan approved"], "they follow payment"],
+        ["skills/account-manager/playbooks/recommend-after-assessment.md",
+         [23,30], "a quote the client accepts before generation",
+         "payment on the order page"]
+      ]
+    },
+    {
+      "id": "S17",
+      "question": "Do we send campaign or bulk email, or WhatsApp marketing?",
+      "answer": "No, for anyone. Only the order's own service mail.",
+      "condition": "Knowledge may stay for advice if marked not offered.",
+      "authority": "LEDGER.md 4uf, 4ho",
+      "date": "2026-12-20",
+      "places": [
+        ["skills/crm-email-specialist/SKILL.md", [4,126],
+         "describes sending campaigns and WhatsApp flows, with no limit",
+         "say not offered"],
+        ["skills/crm-email-specialist/playbooks/email-campaign.md", [3],
+         "not offered for now (4hq)", "cite 4uf: none for anyone"]
       ]
     }
   ],
