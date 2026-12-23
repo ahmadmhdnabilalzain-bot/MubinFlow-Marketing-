@@ -82,7 +82,8 @@ export async function sealed(d: CloudflareDeps, i: CloudflareInput,
   return s.ok ? { ref: s.ref } : null;
 }
 
-export async function opened(d: CloudflareDeps, i: CloudflareInput, ref: string) {
+export async function opened(d: CloudflareDeps, i: CloudflareInput,
+  ref: string) {
   const o = await d.secrets.open(i.client, ref, d.adapter);
   return o.ok ? o.value : null;
 }

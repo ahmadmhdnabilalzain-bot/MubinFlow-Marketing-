@@ -37,10 +37,15 @@ async function walk(ops: FileOps, dir: string, out: string[], cap: number,
   }
 }
 
-/** A file that was never written is already gone. */
-async function removeIfThere(ops: FileOps, path: string): Promise<void> {
+/** A file that was never written is already gone, but only a host
+ * that still answers can say so. */
+async function removeIfThere(ops: FileOps, root: string, path: string):
+Promise<void> {
   try { await ops.remove(path); } catch (e) {
-    try { await ops.read(path); } catch { return; }
+    try { await ops.read(path); } catch {
+      await ops.list(root);
+      return;
+    }
     throw e;
   }
 }
@@ -99,7 +104,7 @@ export function fileHost(o: FileHostOptions): HostAdapter {
         const old = r.deployed.target === "live" ? had.get(p) : undefined;
         const path = pathOf(r.deployed.target, p);
         if (old) await o.ops.write(path, old);
-        else await removeIfThere(o.ops, path);
+        else await removeIfThere(o.ops, o.root, path);
       }
     },
   };

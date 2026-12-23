@@ -102,7 +102,8 @@ export async function marketingCfOne(cf: Cf, zone: string, type: string,
 }
 
 export const marketingCfBefore = (r: CfRecord | null): CfBefore | null =>
-  r && { content: r.content, ttl: r.ttl ?? TTL, proxied: r.proxied ?? false };
+  r && { content: r.content, ttl: r.ttl ?? TTL,
+    proxied: r.proxied ?? false };
 
 /** Writes one authorised record over the one read before, or creates
  * it. Not exported from the package: the gate is the only way in. */
