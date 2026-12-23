@@ -14,8 +14,9 @@ export async function keyboard(page, steps = 120) {
     await page.keyboard.press('Tab');
     const at = await page.evaluate(() => {
       const el = document.activeElement;
+      // a frame shows focus inside its own page, out of our reach
       if (!el || el === document.body || el.closest('nextjs-portal')
-        || el.tagName === 'NEXTJS-PORTAL') return null;
+        || /^(NEXTJS-PORTAL|IFRAME)$/.test(el.tagName)) return null;
       const look = (n) => (n ? ['outlineStyle', 'outlineWidth',
         'outlineColor', 'boxShadow', 'borderColor', 'backgroundColor',
         'textDecorationLine'].map((k) => getComputedStyle(n)[k]).join()

@@ -118,3 +118,11 @@ test('a new fault goes back to its own part; an old one does not', () => {
   assert.equal(returnsOf(probed).shell.length, 3);
   assert.ok(weightKb('a{}') <= 1);
 });
+
+test('a focus fault the app has today is told, not sent back', () => {
+  const rows = [{ screen: 'home', findings: [], probe: {
+    unseen: ['a "Go"', 'a "New"'] } }];
+  const faults = faultsOf(rows, new Set(), { home: { unseen: ['a "Go"'] } });
+  assert.deepEqual(faults.map((f) => f.old), [true, false]);
+  assert.equal(returnsOf(faults).shell.length, 1);
+});

@@ -32,7 +32,7 @@ export const baselineOf = (read) => new Set(read.screens.flatMap((r) => r
 /** Slower than 55 frames a second and than the app is today on the same
  * machine (one with no graphics card draws every page slower). */
 const slow = (r, today) => !!r.probe?.fps && r.probe.fps < Math.min(
-  LIMITS.fps, (today[r.screen] ?? LIMITS.fps + 5) - 5);
+  LIMITS.fps, (today[r.screen]?.fps ?? LIMITS.fps + 5) - 5);
 
 /** [{ screen, fault, old }] of the judged rows. */
 export function faultsOf(rows, base, today = {}) {
@@ -42,6 +42,7 @@ export function faultsOf(rows, base, today = {}) {
         + `${f.id} ${f.where}: ${f.note}`
         + (f.id === 'overflow' ? more(r) : '') })),
     ...(r.probe?.unseen ?? []).map((w) => ({ screen: r.screen,
+      old: !!today[r.screen]?.unseen?.includes(w),
       fault: `keyboard: no visible focus on ${w}` })),
     ...(r.probe?.moving ? [{ screen: r.screen, fault: `${r.probe.moving} `
       + 'animations still run under reduced motion' }] : []),
@@ -63,7 +64,8 @@ export async function measure(ctx, { screens, log } = {}) {
   const phone = { ...only, langs: ['en'], themes: ['light'], widths: [390] };
   const today = await captureShots({ ...shared, css: '',
     shots: shotsOf(spec, phone), outDir: workOf(ctx.file, 'today'),
-    probe: async (page) => ({ fps: await framesPerSecond(page) }) });
+    probe: async (page) => ({ fps: await framesPerSecond(page),
+      unseen: (await keyboard(page)).unseen }) });
   const probed = await captureShots({ ...shared, shots: shotsOf(spec, phone),
     outDir: workOf(ctx.file, 'probe'), probe: async (page) => ({
       fps: await framesPerSecond(page),
@@ -72,7 +74,7 @@ export async function measure(ctx, { screens, log } = {}) {
     outDir: workOf(ctx.file, 'still'), reduced: true,
     probe: async (page) => ({ moving: await moving(page) }) });
   return { rows, probed: [...probed, ...still], today: Object.fromEntries(
-    today.map((r) => [r.screen, r.probe.fps])) };
+    today.map((r) => [r.screen, r.probe])) };
 }
 
 const groupOf = (screen) => Object.keys(GROUPS)
@@ -124,7 +126,8 @@ export async function runChecks(ctx) {
   const result = { shots: measured.rows.length, returned: [...returned],
     faultsAsBefore: faults.filter((f) => f.old).length,
     weightKb: weightKb(cssOf(ctx.file)), slowestFps: Math.min(...fps),
-    slowestFpsToday: Math.min(...Object.values(measured.today)) };
+    slowestFpsToday: Math.min(...Object.values(measured.today)
+      .map((t) => t.fps)) };
   fs.writeFileSync(path.join(dirOf(ctx.file), 'docs', 'app-checks.json'),
     `${JSON.stringify(result, null, 1)}\n`);
   fileRecord(ctx.file, { artifact: 'app-checks', role: 'code', kind: 'check',
