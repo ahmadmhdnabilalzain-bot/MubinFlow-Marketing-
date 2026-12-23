@@ -12,9 +12,13 @@ import { note, put, read, type Step } from "./write";
 type A = { from: string; to: string; code: number };
 
 async function field(ctx: Ctx, client: string, setId: string,
-  c: Change): Ans<object> {
+  c: Change, begun: boolean): Ans<object> {
   const cur = await read(ctx, client, c);
   if (!cur.ok) return cur;
+  if (begun && cur.value === c.after) {
+    await note(ctx, client, setId, c, "applied");
+    return marketingOk();
+  }
   if (cur.value !== c.before) return marketingRefuse("changed-since",
     `${c.field} on ${c.target.type} ${c.target.id} is not what the `
     + "client approved a change to; propose again");
@@ -26,12 +30,17 @@ async function field(ctx: Ctx, client: string, setId: string,
 }
 
 async function redirect(ctx: Ctx, client: string, setId: string,
-  c: Change): Ans<object> {
+  c: Change, begun: boolean): Ans<object> {
   const a = c.after as A;
   if (!(await hasPlugin(ctx, client))) return marketingRefuse(
     "no-plugin", "the site no longer lists the Redirection plugin");
   const f = await find(ctx, client, a.from);
   if (!f.ok) return f;
+  if (begun && f.found?.to === a.to && f.found.code === a.code) {
+    await note(ctx, client, setId, c, "applied",
+      { redirectId: f.found.id });
+    return marketingOk();
+  }
   if (f.found) return marketingRefuse("changed-since",
     `a redirect from ${a.from} already exists`);
   await note(ctx, client, setId, c, "writing");
@@ -53,12 +62,18 @@ export async function apply(ctx: Ctx, client: string,
     || !isApproved(set)) return marketingRefuse("not-approved",
     "this change set is not approved by the client as it stands: "
     + "propose it, show the diff, and record their yes (approveSet)");
+  const rows = await ctx.journal.list(client, set.id);
+  const was = new Map(rows.map((e) => [e.changeId, e.status]));
   const steps: Step[] = [];
   let stopped = false;
   for (const c of set.changes) {
     if (stopped) { steps.push({ id: c.id, status: "skipped" }); continue; }
+    const state = was.get(c.id);
+    if (state === "applied") {
+      steps.push({ id: c.id, status: "applied" }); continue;
+    }
     const r = await (c.kind === "redirect" ? redirect : field)(
-      ctx, client, set.id, c);
+      ctx, client, set.id, c, state === "writing");
     steps.push(r.ok ? { id: c.id, status: "applied" } : { id: c.id,
       status: "refused", code: r.code, message: r.message });
     stopped = !r.ok;

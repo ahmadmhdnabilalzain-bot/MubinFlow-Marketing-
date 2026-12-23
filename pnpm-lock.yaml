@@ -700,6 +700,9 @@ importers:
 
   packages/connect-wordpress:
     dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../marketing
