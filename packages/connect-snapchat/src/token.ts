@@ -39,7 +39,9 @@ export async function tokenCall(ctx: SnapCtx, client: string,
     method: "POST", url: `${ACCOUNTS}/login/oauth2/access_token`,
     form: { ...fields, client_id: app.id, client_secret: app.secret } },
   [app.secret, ...secrets]);
-  if (!r.ok) return r;
+  if (!r.ok) return fields.grant_type === "refresh_token"
+    && /^Snapchat said: HTTP 400\b/.test(r.message)
+    ? marketingRefuse("token-lapsed", r.message) : r;
   const { access_token: a, refresh_token: f, expires_in: s } = r.json;
   if (!ok(a, 8)) return marketingRefuse("platform-error",
     "Snapchat gave no usable token");
