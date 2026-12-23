@@ -33,6 +33,8 @@ import {
   appHasRoute, isHeldLine, LANGS, signedPaid, Trail, wired, type Lang,
 } from "./kit";
 import { payAndStart, signUp, world } from "./world";
+import { whyNotShown } from "./why-shown";
+import { sendMail } from "./mail";
 import {
   briefByChat, fileForm, studyByStep, useBookBrief,
 } from "./social-wire";
@@ -99,7 +101,8 @@ describe.each(LANGS)("social content journey (%s)", (lang: Lang) => {
     const previews = (await queuedMessages(rec, client))
       .filter((m) => m.kind === "preview");
     // the month is shown whole (4wm): one email for both pieces
-    expect(previews.length).toBe(1);
+    expect(previews.length, await whyNotShown(rec,
+      `${client}/${order.id}`)).toBe(1);
     for (const m of previews) {
       expect(m.link).toContain(`/client/month/${order.id}`);
       expect(appHasRoute(app, m.link!)).toBe(true);
@@ -183,7 +186,11 @@ describe.each(LANGS)("social content after sign-up (%s)", (lang: Lang) => {
       regulated: false, count: 3, business: "Demo Bakery" };
     const acts: ClientAct[] = [];
     const log: string[] = [];
-    const records = memoryRecords();
+    // a signed-up client over the host's records, so that the runner's
+    // own steps send the mail and silence reads a real send
+    const w = await world();
+    const { client } = await signUp(w, "organic-social");
+    const records = pgRecords(w.db, w.h.time.iso);
     const e = { records, settings: SERVICE_DEFAULTS, owner: "t",
       ports: { socialOrders: ports(facts, acts, log) },
       host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
@@ -192,10 +199,15 @@ describe.each(LANGS)("social content after sign-up (%s)", (lang: Lang) => {
           releaseRunLease: async () => ({ ok: true }) } } } };
     const row = JOBS.find((j) => j.id === "social-order")!;
     let t = now0;
-    const tick = () => socialOrderJobs(e as never, row, "c",
-      new Date(t).toISOString(), "Asia/Dubai");
+    const tick = async () => {
+      w.clock.set(t);
+      await socialOrderJobs(e as never, row, client,
+        new Date(t).toISOString(), "Asia/Dubai");
+      await sendMail(w);
+    };
     const state = () => records.get<{ pieces: { id: string; status: string;
-      approvedBy?: string }[]; done?: boolean }>("social-order", "c/o1");
+      approvedBy?: string }[]; done?: boolean }>("social-order",
+      `${client}/o1`);
     // before payment nothing is made
     await tick();
     expect(log).toEqual([]);
@@ -203,7 +215,7 @@ describe.each(LANGS)("social content after sign-up (%s)", (lang: Lang) => {
     t += HOUR; await tick();
     // the first set is made and judged by the senior seat at once
     expect(log.filter((l) => l.startsWith("senior")).length).toBe(3);
-    const msgs = await queuedMessages(records, "c");
+    const msgs = await queuedMessages(records, client);
     const previews = msgs.filter((m) => m.kind === "preview");
     // the month is shown whole (4wm): one email, three pieces waiting
     expect(previews).toHaveLength(1);
@@ -230,7 +242,7 @@ describe.each(LANGS)("social content after sign-up (%s)", (lang: Lang) => {
       .toBe("client");
     expect(s?.pieces.find((x) => x.id === "p3")?.approvedBy)
       .toBe("silence");
-    const kinds = (await queuedMessages(records, "c")).map((m) => m.kind);
+    const kinds = (await queuedMessages(records, client)).map((m) => m.kind);
     expect(kinds.filter((k) => k === "reminder").length).toBeGreaterThan(0);
     expect(log.some((l) => l.startsWith("zip"))).toBe(true);
   });
@@ -311,7 +323,8 @@ describe("social content: one paid order from the form to the first set, "
     const kept = JSON.stringify([chat.answers, st.record]);
     say(`no price in the form answers or the study: ${
       !/price|fils|aed/i.test(kept)}`);
-    expect(previews).toHaveLength(1);
+    expect(previews, await whyNotShown(rec, `${client}/${order.id}`))
+      .toHaveLength(1);
     const made = await rec.get<{ pieces: unknown[] }>("social-order",
       `${client}/${order.id}`);
     expect(made!.pieces).toHaveLength(piecesForPackage(1, 31));

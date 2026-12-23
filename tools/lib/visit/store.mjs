@@ -1,11 +1,11 @@
 // The study store: one private network volume of our own and, while a
 // lane needs it, a cheap CPU machine that holds it. No other volume and
 // no other machine is ever touched.
-import { API, bundle, capAt, clear, graphql, laneName, pods, sure,
+import { API, bundle, capAt, clear, graphql, laneName, lookAgain, pods,
   Unsure } from './rent.mjs';
 
 export const VOLUME = 'mf-site-study';
-export const VOLUME_GB = 40;
+export const VOLUME_GB = 80;
 export const DATA_CENTRE = 'EU-RO-1';
 export const KEEPER = 'mf-site-study-keep-';
 /** Cheapest first: 2 or 4 cores are plenty to move files. */
@@ -50,7 +50,7 @@ export function keeperInput({ size, name, token, vol, idleMs, now }) {
 }
 
 export async function rentKeeper({ lane, token, idleMs, gql = graphql,
-  now = Date.now(), cap = capAt, replaceId, replace = false }) {
+  now = Date.now(), cap = capAt, replaceId, replace = false, wait }) {
   const name = KEEPER + laneName(lane).replace(/^mf-site-visit-/, '');
   const me = await pods(gql);
   cap(me.clientBalance);
@@ -63,14 +63,14 @@ export async function rentKeeper({ lane, token, idleMs, gql = graphql,
         + 'deployCpuPod(input:$i){id costPerHr}}', { i: keeperInput(
         { size, name, token, vol, idleMs, now }) })
         .catch(async (e) => {
-          const p = await sure(name, gql, me.pods);
+          const p = await lookAgain(name, gql, me.pods, e, wait);
           return p ? { deployCpuPod: p } : Promise.reject(e);
         });
       if (d.deployCpuPod?.id) return { id: d.deployCpuPod.id, card: size,
         usdPerHour: d.deployCpuPod.costPerHr, at: now };
     } catch (e) {
       if (e instanceof Unsure) throw e;
-      why.push(`${size}: ${e.message.slice(0, 120)}`);
+      why.push(`${size}: ${e.message}`);
     }
   }
   throw new Error(`no store machine rented:\n  ${why.join('\n  ')}`);

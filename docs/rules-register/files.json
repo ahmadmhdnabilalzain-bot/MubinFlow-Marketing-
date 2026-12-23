@@ -27,9 +27,9 @@
    "rules": 18,
    "kinds": "all",
    "words": [
-    "accepts it before anything more is made. Never say ",
-    "\"applied\" without ⏎ - The READING is finished (3,826 of ",
-    "3,826). The audit closes only when"
+    "- RunPod credit: he adds it later; do not raise it again. ",
+    "⏎ - The READING is finished (3,826 files). The audit ",
+    "closes only when every"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -41881,8 +41881,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-decisions-replies.test.ts",
-    "packages/worker-service/tests/ads-forecast.test.ts"
+    "packages/worker-service/tests/ads-changed-mail.test.ts",
+    "packages/worker-service/tests/ads-decisions-replies.test.ts"
    ]
   },
   {
@@ -42054,8 +42054,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/worker-service/tests/ads-decisions-replies.test.ts",
-    "packages/worker-service/tests/ads-decisions-run.test.ts"
+    "packages/worker-service/tests/ads-changed-mail.test.ts",
+    "packages/worker-service/tests/ads-decisions-replies.test.ts"
    ]
   },
   {

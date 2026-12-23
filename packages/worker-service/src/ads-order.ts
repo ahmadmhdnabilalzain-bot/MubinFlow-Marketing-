@@ -16,9 +16,11 @@ import {
   addDays, COLL, fresh, gulfDate, HOLDS, HOUR, makePlan, markDone,
   MAX_TRIES, NO_FORM, ORDERS, replanned, tell, type AdsOrderRecord,
   type AdsRun, type AdsState,
-  type AdsStep,
+  type AdsStep, type CreativeState,
 } from "./ads-core";
+import { changedReady } from "./ads-changed";
 import * as say from "./ads-order-texts";
+import { adsShownKey } from "./ads-preview";
 import { chosenHours } from "./answer-window";
 import { clientTold } from "./client-told";
 import type {
@@ -157,8 +159,8 @@ async function acts(r: AdsRun): Promise<void> {
     } else if (a.kind === "revise" && c) {
       const v = await r.p.preview.revise(r.client, r.order, a.creative,
         a.note, a.id);
-      if (v.ok) { Object.assign(c, { rounds: v.round, status: "shown",
-        shownAt: a.at }); r.s.lastRoundAt = a.at;
+      if (v.ok) { delete c.told; Object.assign(c, { rounds: v.round,
+        status: "shown", shownAt: a.at }); r.s.lastRoundAt = a.at;
       (r.s.changes ??= []).push({ creative: a.creative, at: a.at }); }
       else r.s.held[a.creative] = [v.why];
     } else if (a.kind === "approve-money") money(r, a);
@@ -199,20 +201,19 @@ async function creatives(r: AdsRun): Promise<Go> {
     r.s.shownAt ??= Object.values(r.s.creatives)
       .map((c) => c.shownAt).filter(Boolean).sort()[0] ?? r.at;
     for (const c of shown.creatives) r.s.creatives[c.id] ??= { creative: c,
-      shownAt: r.at, status: "shown", rounds: 0 };
+      shownAt: r.at, status: "shown", rounds: 0,
+      told: adsShownKey(r.order, r.s.plan!.id) };
   }
   await acts(r);
   const open = Object.values(r.s.creatives).filter((c) =>
     c.status === "shown");
   for (const c of open) {
     // silence counts only from the send of the message that says so
-    const key = `preview/${Date.parse(c.shownAt)}`;
-    await tell(r, key, say.previewReady());
+    const hours = chosenHours(r.cfg.silenceHours);
+    const key = c.told ?? await sayChanged(r, c, hours);
     if (r.cfg.regulated) continue;
     const heard = await clientTold(r.e.host.ports, r.e.records, r.client, {
-      base: `ads/${r.order}/${key}`, keys: [`ads/${r.order}/${key}`],
-      shownAt: c.shownAt, now: r.at,
-      hours: chosenHours(r.cfg.silenceHours) });
+      base: key, keys: [key], shownAt: c.shownAt, now: r.at, hours });
     const v = marketingSilenceVerdict({ artifact: "copy-deliverable",
       step: "client-approve", shownAt: heard?.since ?? r.at, now: r.at,
       window: heard?.window ?? "never", regulated: false });
@@ -227,6 +228,16 @@ async function creatives(r: AdsRun): Promise<Go> {
     }
   }
   return open.every((c) => c.status === "approved") ? "next" : "wait";
+}
+/** A changed ad is shown again: its own mail, whose key is returned.
+ * The line that promises approval is said only where silence does. */
+async function sayChanged(r: AdsRun, c: CreativeState,
+  hours: number | null): Promise<string> {
+  const key = `preview/${Date.parse(c.shownAt)}`;
+  const words = changedReady(r.cfg.regulated ? null : hours);
+  await queueClientMessage(r.e, { client: r.client, kind: "stage",
+    key: `ads/${r.order}/${key}`, at: r.at, ...words, link: r.s.link! });
+  return `ads/${r.order}/${key}`;
 }
 const stamp = (d: Date) => new Date(d.getTime() + 4 * HOUR).toISOString()
   .slice(0, 16).replace("T", " ");

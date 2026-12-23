@@ -29481,6 +29481,29 @@
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5am",
+   "source": {
+    "ledger": "5am",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"update me once the study is done in a way that is really ",
+    "useful for the agents fully\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Finish and check the study, prove agents use it in every ",
+    "sector, list the conflicts, replace the weaker lines, ",
+    "upgrade mubinflow.ae."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

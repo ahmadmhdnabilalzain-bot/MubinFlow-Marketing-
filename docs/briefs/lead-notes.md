@@ -338,3 +338,20 @@ two approval lines, lines listed by w-comments and w-positioning.
   place of five. Never merge into that copy while its run goes on.
 - A limit in a test that comes from one machine's render is measured in
   the test itself from the source film, not written as a number.
+
+## 23 December, 16:12Z
+
+- When lanes are redrawn while sessions run, interrupt (priority now) and
+  check their next summary: two kept recording sectors handed to others.
+- Ask the store what it holds, never a report: `site-visit.mjs kept`.
+- A video model samples pictures; it does not watch. For a fast effect
+  look at thirty pictures a second yourself.
+- A check that clips a page judges only its top: look at the whole.
+
+## 23 December, 16:50Z
+
+- A study session is spent after about five sites (700,000 tokens): end it
+  with everything pushed and stored, start a fresh one for the rest.
+- A lane that waits for others is idle: give the checker its own sites.
+- When a test passes here and fails online, copy the online conditions one
+  at a time; if none shows it, make the test say why and run it there.
