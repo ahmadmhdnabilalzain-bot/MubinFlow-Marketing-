@@ -98,13 +98,24 @@ export async function markSocialPaid(r: ServiceRecords, client: string,
 let seq = 0;
 /** The client's act on a piece, written by the screen. */
 export async function recordSocialAct(r: ServiceRecords, client: string,
-  order: string, a: { piece: string; kind: "approve" | "script-approve" }
+  order: string, a: { piece: string; kind: "approve" | "script-approve";
+    edits?: number }
     | { piece: string; kind: "comment" | "script-edit" | "direction";
-      text: string },
+      text: string; edits?: number },
   at: string): Promise<string> {
   const id = `${Date.parse(at)}-${String(++seq).padStart(4, "0")}`;
   await r.put("social-acts", `${key(client, order)}/${id}`,
     { ...a, id, at } satisfies ActRow);
+  return id;
+}
+
+/** The team's recorded act on a piece held by the buyer check: it is
+ * taken up again and goes on, with who said so on its record. */
+export async function recordTeamRelease(r: ServiceRecords, client: string,
+  order: string, piece: string, by: string, at: string): Promise<string> {
+  const id = `${Date.parse(at)}-${String(++seq).padStart(4, "0")}`;
+  await r.put("social-acts", `${key(client, order)}/${id}`,
+    { id, at, piece, kind: "team-release", by } satisfies ActRow);
   return id;
 }
 

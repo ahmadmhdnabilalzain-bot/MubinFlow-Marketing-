@@ -3,7 +3,8 @@
 import { commentSorter, resumer } from './social-order-sorted.mjs';
 import { safe } from './social-safe.mjs';
 import { HeldPiece } from './social-held.mjs';
-import { refusedWords } from './social-refused-sets.mjs';
+import { refusedIdeaLines, refusedWords, stillWanted }
+  from './social-refused-sets.mjs';
 import fs from 'node:fs';
 import { filesOf } from './social-film.mjs';
 import { arabicPass } from './social-arabic.mjs';
@@ -72,6 +73,7 @@ export function keepingDoors(k) {
       if (stray.length) throw new Error(`${id}: ${stray.join('; ')}`);
       await arabic(w, { dir: dir(c, o), id, c, o });
     }
+    stillWanted();
     fs.mkdirSync(dir(c, o), { recursive: true });
     fs.writeFileSync(sidecar(c, o, id), JSON.stringify(w));
   };
@@ -96,7 +98,8 @@ export function keepingDoors(k) {
     ? fs.readdirSync(dir(c, o)).filter((f) => /^p\d+\.json$/.test(f)) : [])
     .map((f) => ({ id: f.slice(0, -5),
       ...written(c, o, f.slice(0, -5)).campaign }));
-  const refusedIdeas = (c, o) => refusedOf(campaigns(c, o));
+  const refusedIdeas = (c, o) => [...refusedOf(campaigns(c, o)),
+    ...refusedIdeaLines(base, c)];
   const setOfPiece = async (c, o, id, asked, more = {}) => ({
     opening: id === 'p1',
     used: [...more.used ?? [], ...campaigns(c, o)

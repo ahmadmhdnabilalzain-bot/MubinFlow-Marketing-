@@ -42,3 +42,12 @@ describe("a script edit", () => {
       expect(acts).toEqual([]);
     });
 });
+
+describe("which writing the client read", () => {
+  it("goes with an approval and with an edit", async () => {
+    await actOn(seat, "c", "o1", "p9", { kind: "script-approve", edits: 2 });
+    await actOn(seat, "c", "o1", "p9",
+      { kind: "script-edit", text: "Caption (en): ours", edits: 2 });
+    expect(acts.map((a) => a["edits"])).toEqual([2, 2]);
+  });
+});

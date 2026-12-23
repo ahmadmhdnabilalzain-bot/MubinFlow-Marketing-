@@ -24,15 +24,18 @@ const post = (n, text) => ({ kind: 'post', platform: 'instagram',
 const WRITTEN = [post(6, 'We collect on Monday.'),
   post(7, 'Open 9 hours a day.'), post(8, 'We return it pressed.')];
 
-async function rig(brief, written = WRITTEN, maker) {
+export async function rig(brief, written = WRITTEN, maker,
+  { store, revise } = {}) {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'walk-'));
   process.env.MARKETING_ZIPS_DIR = path.join(work, 'zips');
-  const records = memoryRecords(), fakes = standIns(), told = [];
+  const records = store?.(path.join(work, 'records')) ?? memoryRecords();
+  const fakes = standIns(), told = [];
   const agents = { ...fakes.agents,
     write: async () => { fakes.log.push({ call: 'write' });
       return structuredClone(written); },
     repair: async (_b, p) => { fakes.log.push({ call: 'repair' });
-      return p; } };
+      return p; },
+    ...(revise ? { revise } : {}) };
   const wiring = await socialOrderWiring({ records, model: 'stand-in',
     agents, base: path.join(work, 'base'),
     jobsRoot: path.join(work, 'jobs'),
@@ -47,7 +50,7 @@ async function rig(brief, written = WRITTEN, maker) {
       acquireRunLease: async () => ({ ok: true }),
       renewRunLease: async () => ({ ok: true }),
       releaseRunLease: async () => ({ ok: true }) } } } };
-  return { records, fakes, env };
+  return { records, fakes, env, work, wiring };
 }
 
 // pays for an order of these written posts and runs it to its first stop

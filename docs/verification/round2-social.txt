@@ -91,3 +91,68 @@ p2: waiting, check passed, files p2.png
 p3: waiting, check passed, files p3.png
 writer calls 1, rounds back 2, pictures 3; team tasks 1 (released)
 messages: buyer-ask, month/late, month/making, month/preview, month/reminder, p2/hold, p2/preview/first
+
+
+A post order read words first: an edit and a comment on the words,
+a lost picture, a refusal part-way and new orders after it. Every
+model and picture is a stand-in; records on disk.
+
+-- words made, no picture
+p1: held, check script, words open (writing 0), files none; caption: We collect
+  your washing every Monday morning.
+p2: held, check script, words open (writing 0), files none; caption: We return
+  every shirt pressed and on a hanger.
+pictures 0; delivered false; closed false
+-- the client edits the words of p1
+p1: waiting, check passed, words approved (writing 1), files p1.png; caption: We
+  collect your washing each Sunday evening.
+p2: held, check script, words open (writing 0), files none; caption: We return
+  every shirt pressed and on a hanger.
+pictures 1; delivered false; closed false
+-- a comment on the words of p2
+p1: waiting, check passed, words approved (writing 1), files p1.png; caption: We
+  collect your washing each Sunday evening.
+p2: held, check script, words open (writing 1), files none; caption: We collect
+  your washing on Monday, before nine.
+pictures 1; delivered false; closed false
+-- p2 approved from the old screen
+p1: waiting, check passed, words approved (writing 1), files p1.png; caption: We
+  collect your washing each Sunday evening.
+p2: held, check script, words open (writing 1), files none; caption: We collect
+  your washing on Monday, before nine.
+pictures 1; delivered false; closed false
+-- p2 approved as it reads now
+p1: waiting, check passed, words approved (writing 1), files p1.png; caption: We
+  collect your washing each Sunday evening.
+p2: waiting, check passed, words approved (writing 1), files p2.png; caption: We
+  collect your washing on Monday, before nine.
+pictures 2; delivered false; closed false
+-- the picture of p1 is lost
+p1: held, check returned, words approved (writing 1), files p1.png; caption: We
+  collect your washing each Sunday evening.
+p2: waiting, check passed, words approved (writing 1), files p2.png; caption: We
+  collect your washing on Monday, before nine.
+pictures 2; delivered false; closed false
+-- a day later: p1 drawn again, p2 approved
+p1: waiting, check passed, words approved (writing 1), files p1.png; caption: We
+  collect your washing each Sunday evening.
+p2: approved, check passed, words approved (writing 1), files p2.png; caption:
+  We collect your washing on Monday, before nine.
+pictures 3; delivered false; closed false
+refused: palm-laundry/o-held
+-- a week after the refusal
+p1: waiting, check passed, words approved (writing 1), files p1.png; caption: We
+  collect your washing each Sunday evening.
+p2: approved, check passed, words approved (writing 1), files p2.png; caption:
+  We collect your washing on Monday, before nine.
+pictures 3; delivered false; closed true
+-- a new order, the writer sends the same words
+p1: held, check returned, words none (writing 0), files none; caption: 
+p2: held, check returned, words none (writing 0), files none; caption: 
+pictures 3; delivered false; closed false
+-- a new order, new words
+p1: held, check script, words open (writing 0), files none; caption: Towels come
+  home soft, folded and counted.
+p2: held, check script, words open (writing 0), files none; caption: Book one collection
+  and see how we work.
+pictures 3; delivered false; closed false

@@ -173,7 +173,11 @@ export type SocialFacts = {
 /** An act of the client on a piece, written by the app. */
 export type ClientAct = { id: string; piece: string; at: string } & (
   | { kind: "approve" } | { kind: "comment"; text: string }
-  | { kind: "script-approve" } | { kind: "script-edit"; text: string }
+  // `edits`: which writing of the words the client's screen showed
+  | { kind: "script-approve"; edits?: number }
+  | { kind: "script-edit"; text: string; edits?: number }
+  // the team lets a piece the buyer check held go on, under their name
+  | { kind: "team-release"; by: string }
   | { kind: "direction"; text: string });
 
 /** The seat's answer: passed (with the piece as it was made good, when
@@ -204,8 +208,8 @@ export interface SocialOrderPorts {
   Promise<string[]>;
   /** A blocked piece taken up again, alone; nothing while its words
    * still cannot go. */
-  retake?(client: string, order: string, piece: SocialPiece):
-  Promise<SocialPiece | undefined>;
+  retake?(client: string, order: string, piece: SocialPiece,
+    release?: string): Promise<SocialPiece | undefined>;
   /** Writes the first set: all text in both languages, the pictures. */
   makeSet(client: string, order: string, count: number, at: string,
     firstDay?: string, mix?: Mix):
@@ -232,7 +236,8 @@ export interface SocialOrderPorts {
   /** The writer's own checks on a script the client edited, before it
    * is approved; no unchecked client text reaches a prompt (4xa). */
   checkScript?(client: string, order: string, p: SocialPiece,
-    text: string): Promise<{ ok: true; script: Words }
+    text: string, edit?: boolean): Promise<{ ok: true; script: Words;
+      caption?: Caption; hashtags?: string[]; hook?: Caption }
     | { ok: false; reasons: string[] }>;
   /** The senior seat's decision on a piece before the client sees it. */
   senior(client: string, order: string, p: SocialPiece):

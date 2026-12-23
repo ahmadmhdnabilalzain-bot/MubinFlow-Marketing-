@@ -4,12 +4,14 @@ import { jobFailed, runSlot, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import { rulesOf } from "./silence";
 import { isSocialClosed } from "./social-order-close";
+import { oneAtATime } from "./social-order-turn";
 import {
   keepStory, previewOf, save, show, slots, storyOf, tell, WINDOW,
   type Ctx, type Kept,
 } from "./social-order-ctx";
-import { carry, makeFirstSet, plain, releaseHeld, vetted }
-  from "./social-order-make";
+import {
+  carry, checkFiles, makeFirstSet, plain, releaseHeld, takeUp, vetted,
+} from "./social-order-make";
 import { buyerSettled } from "./social-order-buyer";
 import { directionSettled } from "./social-direction";
 import { noted, readLeftOver } from "./social-order-comments";
@@ -46,6 +48,11 @@ async function busy(c: Ctx, a: ClientAct) {
 }
 
 async function takeAct(c: Ctx, a: ClientAct) {
+  if (a.kind === "team-release") {
+    const held = c.rec.pieces.find((x) => x.id === a.piece && x.blocked);
+    if (held) await takeUp(c, held, a.by);
+    return taken(c, a);
+  }
   if (a.kind === "script-approve" || a.kind === "script-edit") {
     await takeScriptAct(c, a);
     return taken(c, a);
@@ -213,17 +220,21 @@ async function one(c: Ctx) {
     if (ran) c.out.push(ran);
     if (!c.rec.made) return;
   }
+  // the client's word is read first: no piece's fault can hold it back
+  for (const a of await c.p.acts(c.client, c.order)) await takeAct(c, a);
+  await checkFiles(c);
   await releaseHeld(c);
   // a piece made whose check never ended is checked again
   await checkMade(c, carry);
   await watchWindow(c);
   await showMonth(c);
-  for (const a of await c.p.acts(c.client, c.order)) await takeAct(c, a);
   // a script nobody answered counts as approved at its deadline; a
   // video is made from its approved script, never before (4xa)
   await watchScripts(c);
   await makeApproved(c, carry);
   await watchVideos(c);
+  // closed while this tick worked: nothing more is shown or sent
+  if (await isSocialClosed(c.e.records, c.client, c.order)) return save(c);
   await showMonth(c);
   await reviseDue(c);
   await watchSilence(c);
@@ -234,9 +245,10 @@ async function one(c: Ctx) {
 /** The owner's test order (4wr): one piece, then the owner's word.
  * No month window, no silence, no slot moves. */
 async function oneByOne(c: Ctx, f: SocialFacts, was: boolean) {
+  for (const a of await c.p.acts(c.client, c.order)) await takeAct(c, a);
+  await checkFiles(c);
   await releaseHeld(c);
   await checkMade(c);
-  for (const a of await c.p.acts(c.client, c.order)) await takeAct(c, a);
   await makeScripted(c);
   await reviseDue(c);
   await makeNextPiece(c, f);
@@ -248,7 +260,7 @@ async function oneByOne(c: Ctx, f: SocialFacts, was: boolean) {
 async function finish(c: Ctx, was: boolean, complete: boolean) {
   if (!was && complete) c.rec.allApprovedAt ??= c.at;
   await save(c);
-  if (complete && !c.rec.delivered) {
+  if (complete && !c.rec.delivered && !c.rec.closed) {
     const ran = await runSlot(c.e, c.row, c.client, `${c.order}:deliver`,
       `social-order:${c.order}`, c.at, c.zone, () => deliverAll(c), true);
     if (ran) c.out.push(ran);
@@ -262,12 +274,13 @@ export async function socialOrderJobs(e: JobEnv, row: JobRow,
   if (!p) return [];
   const out: JobRan[] = [];
   await readLeftOver(e, p, client, at);
-  for (const order of await p.orders(client)) {
+  for (const order of await p.orders(client)) await oneAtATime(e,
+    `${client}/${order}`, async () => {
     const rec = await e.records.get<Kept>(COLLECTION,
       `${client}/${order}`) ?? { step: "start", since: at, pieces: [] };
     await one({ e, p, row, client, order, at, zone, rec, out,
       regulated: true, window: "never" }).catch((x) => out.push(
       jobFailed(`social-order:${order}`, client, at, x)));
-  }
+  });
   return out;
 }

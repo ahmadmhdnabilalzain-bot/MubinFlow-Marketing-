@@ -22,12 +22,16 @@ async function act(f: FormData, a: Parameters<typeof actOn>[4]) {
     + `#piece-${encodeURIComponent(piece)}`);
 }
 
+// which writing of the words the page showed
+const read = (f: FormData) => Number(text(f, "edits")) || 0;
+
 export const approveMonthPiece = async (f: FormData) =>
   act(f, { kind: "approve" });
 export const approveScript = async (f: FormData) =>
-  act(f, { kind: "script-approve" });
+  act(f, { kind: "script-approve", edits: read(f) });
 export const editScript = async (f: FormData) =>
-  act(f, { kind: "script-edit", text: text(f, "text") });
+  act(f, { kind: "script-edit", text: text(f, "text"),
+    edits: read(f) });
 export const commentMonthPiece = async (f: FormData) =>
   act(f, { kind: "comment", text: text(f, "text") });
 

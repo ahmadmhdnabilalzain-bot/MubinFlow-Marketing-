@@ -118,7 +118,11 @@ if (verb === 'redraw') {
   console.log((await run.redraw(piece)).files.join(' '));
 }
 if (ACTS.includes(verb)) {
-  await run.act({ piece, kind: verb, ...(text ? { text } : {}) });
+  // the act names the writing of the words that `status` last printed
+  const edits = (await run.state())?.pieces.find((p) => p.id === piece)
+    ?.scripting?.edits;
+  await run.act({ piece, kind: verb, ...(text ? { text } : {}),
+    ...(verb.startsWith('script-') ? { edits: edits ?? 0 } : {}) });
 }
 if (verb === 'next') {
   await clearWait(records);

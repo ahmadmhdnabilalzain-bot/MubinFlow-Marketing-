@@ -154,7 +154,8 @@ export async function chooseDirection(seat: Seat, client: string,
 }
 
 type Act = { kind: "approve" } | { kind: "comment"; text: string }
-  | { kind: "script-approve" } | { kind: "script-edit"; text: string };
+  | { kind: "script-approve"; edits?: number }
+  | { kind: "script-edit"; text: string; edits?: number };
 
 /** The client's answer on a waiting piece: approve, or one comment;
  * on a video's open script (4xa): approve it, or edit it. */
@@ -183,8 +184,11 @@ export async function actOn(seat: Seat, client: string, order: string,
   const text = !("text" in a) ? ""
     : a.kind === "script-edit" ? a.text.trim()
       : a.text.trim();
+  // which writing of the words was on the screen goes with the act
+  const read = "edits" in a ? { edits: a.edits ?? 0 } : {};
   await (await node()).fileAct(client, order, "text" in a
-    ? { piece, kind: a.kind, text } : { piece, kind: a.kind },
+    ? { piece, kind: a.kind, text, ...read }
+    : { piece, kind: a.kind, ...read },
   new Date().toISOString());
   return yes(true);
 }

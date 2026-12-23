@@ -98,11 +98,15 @@ function videoRig() {
   r.ports.makeNext = async () => ({ ok: true,
     piece: { ...planPieces(MIX1)[8]!, id: "p1" } });
   const piece = async () => (await r.state())!.pieces[0]!;
+  // the screen sends which writing of the words it showed, as ours does
+  let n = 0, edits = 0;
+  const tick = async () => { await r.tick();
+    edits = (await piece())?.scripting?.edits ?? 0; };
   const act = (kind: "script-approve" | "script-edit" | "comment"
     | "approve", text?: string) => r.acts.push({ piece: "p1", kind,
-    id: `v${r.acts.length}`, at: r.now(),
+    id: `v${n++}`, at: r.now(), edits,
     ...(text ? { text } : {}) } as never);
-  return { ...r, piece, act };
+  return { ...r, piece, act, tick };
 }
 
 describe("one piece at a time, a video", () => {

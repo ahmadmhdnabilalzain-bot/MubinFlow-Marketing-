@@ -1,5 +1,6 @@
 // The doors every part of the social order's seams goes through: the
 // metered model call under the order's job, the kept files and the brief.
+import { stillWanted } from './social-refused-sets.mjs';
 import { withScreens } from './social-layout-screens.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -38,6 +39,8 @@ export function contextDoors(k) {
     return more ? `${catalogue ?? ''}${more}` : catalogue;
   };
   const door = async (step, role, c, o, fn) => {
+    // nothing more is paid for once the set is refused
+    stillWanted();
     if (ORDER_ID.test(o)) {
       writeOrderId(jobDir(jobsRoot, jobOf(o)), keyNow(o),
         'social-content');

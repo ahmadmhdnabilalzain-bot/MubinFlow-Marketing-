@@ -6,6 +6,8 @@
 // so the same writer, vetting, pictures and film maker are used, and the
 // plan trace of the made film is held against the same plan the client
 // approved. With these present the worker service never calls makeSet.
+import fs from 'node:fs';
+import path from 'node:path';
 import { isFilm, motionReasons } from './social-film.mjs';
 import { gateCopy } from './social-order-text.mjs';
 import { filmLanguageFaults, languagesOf, strayArabic }
@@ -17,7 +19,7 @@ import { inParallel } from './parallel.mjs';
 import { formOfWritten, PARALLEL } from './social-order-form.mjs';
 import { filesText } from './social-motion-files.mjs';
 import { motionWords, takes } from './social-script-words.mjs';
-import { fileApproval } from './social-script-approval.mjs';
+import { approvedAs, fileApproval } from './social-script-approval.mjs';
 import { assertFiles, HeldPiece, heldWords, missingFiles, release,
   setAside } from './social-held.mjs';
 import { claimFaults } from './social-positioning.mjs';
@@ -101,6 +103,15 @@ export function scriptFaults(text, w) {
   return why;
 }
 
+/** The lines the client typed that the post's words do not carry. */
+function typedFaults(text, w) {
+  const made = new Set(scriptOf(w).en.split('\n').map((x) => x.trim()));
+  const gone = text.split('\n').map((x) => x.trim())
+    .filter((x) => x && !made.has(x));
+  return gone.map((x) => `the post does not carry your line word for `
+    + `word: ${x}`);
+}
+
 /** A video as its plan only: the script the client approves; nothing
  * is rendered and no picture is paid for. */
 export async function scriptPiece(c, o, id, w, keep) {
@@ -113,9 +124,10 @@ export async function scriptPiece(c, o, id, w, keep) {
 
 // one piece of the plan: a video as its script only
 async function planned(k, c, o, w, id, person) {
-  if (isFilm(w) || (await k.briefOf(c, o)).wordsFirst) {
-    return scriptPiece(c, o, id, w, k.keep);
-  }
+  // approved words that lost their picture are drawn, not asked again
+  const first = isFilm(w) || ((await k.briefOf(c, o)).wordsFirst
+    && !approvedAs(k.dir(c, o), id, w));
+  if (first) return scriptPiece(c, o, id, w, k.keep);
   await k.keep(c, o, id, w);
   const r = await k.picture(c, o, id, w, person);
   const made = assertFiles(k.dir(c, o), id, w, k.asPiece(id, w, r,
@@ -130,6 +142,26 @@ export async function orSetAside(dir, make) {
     if (!(e instanceof HeldPiece)) throw e;
     return setAside(dir, e);
   }
+}
+
+// the maker's "nothing real" is a held piece, not a fault of the order
+async function pictureFor(k, c, o, id, w) {
+  try { return await k.pictured(c, o, id, w); } catch (e) {
+    if (!/^no real picture was made/.test(e.message)) throw e;
+    throw Object.assign(new HeldPiece(id, w, [e.message]), { noFile: true });
+  }
+}
+
+async function drawn(k, c, o, p, w, script) {
+  const r = await pictureFor(k, c, o, p.id, w);
+  await k.samePicture(c, o, p.id);
+  const m = await k.madeFilm(c, o, p.id, w, r.bytes);
+  // a render that needed the plan changed is not the approved video
+  if (m.changed || scriptOf(m.w).en !== script.en) throw new Error(
+    `${p.id}: the render needed a change to the approved script`);
+  const made = assertFiles(k.dir(c, o), p.id, m.w,
+    k.asPiece(p.id, m.w, r, m.film), r.why);
+  return { ...made, day: p.day };
 }
 
 // the month as planned: statics and carousels made whole
@@ -160,20 +192,35 @@ export function scriptSeams(k) {
       } catch (e) { return { ok: false, message: String(e.message) }; }
     },
     /** The piece's files that are not on disk: asked before the client
-     * is shown anything. */
-    missing: async (c, o, p) => missingFiles(k.dir(c, o), p.id, p.files),
+     * is shown anything. Its words are set aside with it. */
+    async missing(c, o, p) {
+      const dir = k.dir(c, o);
+      const gone = missingFiles(dir, p.id, p.files);
+      if (gone.length && fs.existsSync(path.join(dir, `${p.id}.json`))) {
+        setAside(dir, new HeldPiece(p.id, k.written(c, o, p.id),
+          [`no file on disk: ${gone.join(', ')}`]));
+      }
+      return gone;
+    },
     /** A held piece taken up again, alone: nothing when its words still
      * claim what nothing on file holds. */
-    async retake(c, o, p) {
+    async retake(c, o, p, releasedBy) {
       const dir = k.dir(c, o);
+      if (!fs.existsSync(path.join(dir, `${p.id}.held.json`))) return;
       const { left: _l, ...w } = heldWords(dir, p.id);
+      // a person of our team answers for the buyer check, by name
+      if (releasedBy && w.buyerHeld) {
+        delete w.buyerHeld;
+        w.releasedBy = releasedBy;
+      }
       const got = await orSetAside(dir, () => k.forPiece(o, p.id,
         () => planned(k, c, o, { ...w, left: _l }, p.id)));
       if (got.blocked) return undefined;
       release(dir, p.id);
       return got;
     },
-    /** One video, from its approved script and no other. */
+    /** One video, from its approved script and no other. A step that
+     * gives no picture holds the piece, with its reason, for the team. */
     makeVideo: (c, o, p, script) => k.forPiece(o, p.id, async () => {
       const w = k.written(c, o, p.id);
       const read = isFilm(w) || (await k.briefOf(c, o)).wordsFirst;
@@ -181,27 +228,24 @@ export function scriptSeams(k) {
         `${p.id}: the video is asked for from a script that is not the `
         + 'approved plan');
       fileApproval(k.dir(c, o), p.id, w);
-      const r = await k.pictured(c, o, p.id, w);
-      await k.samePicture(c, o, p.id);
-      const m = await k.madeFilm(c, o, p.id, w, r.bytes);
-      // a render that needed the plan changed is not the approved video
-      if (m.changed || scriptOf(m.w).en !== script.en) throw new Error(
-        `${p.id}: the render needed a change to the approved script`);
-      return { ...k.asPiece(p.id, m.w, r, m.film), day: p.day };
+      return orSetAside(k.dir(c, o), () => drawn(k, c, o, p, w, script));
     }),
     /** The writer's own checks on the client's edit: the text through
      * the client-text gate, the writer revising the plan to it, then the
      * gate, the motion and script rules, and the plan against the text.
      * Nothing is kept unless every one passes. */
-    async checkScript(c, o, p, text) {
+    async checkScript(c, o, p, text, edit = false) {
       try {
         gateClientText(text, 'post-copy');
         const old = k.written(c, o, p.id);
         const b = await k.briefOf(c, o);
+        // a post the client typed out stands as they typed it
+        const typed = edit && b.wordsFirst && !isFilm(old);
         const w = gateCopy(await k.door('social-revise', 'copywriter', c,
           o, async () => k.agents.revise(b,
-            { ...old, caption: p.caption }, 'The client edited the video '
-            + `script. Make the plan say exactly this, and change nothing `
+            { ...old, caption: p.caption }, 'The client edited the '
+            + `${isFilm(old) ? 'video script' : "post's words"}. Make the `
+            + 'plan say exactly this, and change nothing '
             + `else:\n${text}`, `${k.catalogue ?? ''}${filesText(
               await k.clientFiles(c, o))}` || undefined)), languagesOf(b));
         const why = [...(await motionReasons(w, k.motion,
@@ -211,10 +255,19 @@ export function scriptSeams(k) {
         // an edit that claims what nothing holds is said, never cut away
         ...claimFaults(w, b.positioning, b),
         ...requiredScriptReasons(w.shape, w.adScript)
-          .map((x) => `script: ${x}`), ...scriptFaults(text, w)];
+          .map((x) => `script: ${x}`), ...scriptFaults(text, w),
+        ...(typed ? typedFaults(text, w) : [])];
         if (why.length) return { ok: false, reasons: why };
         await k.keep(c, o, p.id, w);
-        return { ok: true, script: scriptOf(w) };
+        // nothing of ours may rewrite it on the way to being kept
+        const lost = typed ? typedFaults(text, w) : [];
+        if (lost.length) {
+          fs.writeFileSync(path.join(k.dir(c, o), `${p.id}.json`),
+            JSON.stringify(old));
+          return { ok: false, reasons: lost };
+        }
+        return { ok: true, script: scriptOf(w), caption: w.caption,
+          hashtags: w.hashtags ?? [], hook: hookOf(w) };
       } catch (e) { return { ok: false, reasons: [String(e.message)] }; }
     },
   };

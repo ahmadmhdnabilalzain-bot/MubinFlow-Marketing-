@@ -45,10 +45,12 @@ const newVoice = (text) => text.replace(/^Voice: .*$/m,
 function answer(pieces, said) {
   for (const p of pieces) {
     if (p.scripting?.status === 'open') {
+      // as the screen does: which writing of the words was read
+      const { edits } = p.scripting;
       return p.form === 'cinematic'
         ? { piece: p.id, kind: 'script-edit',
-          text: newVoice(p.scripting.text.en) }
-        : { piece: p.id, kind: 'script-approve' };
+          text: newVoice(p.scripting.text.en), edits }
+        : { piece: p.id, kind: 'script-approve', edits };
     }
     if (p.status !== 'waiting') continue;
     if (p.id === 'p1' && !said.comment) {

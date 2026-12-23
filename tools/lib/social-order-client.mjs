@@ -38,6 +38,8 @@ export function clientSeams(k) {
     },
     async repair(c, o, p, reasons) {
       const old = written(c, o, p.id);
+      // words the client reads first are not rewritten behind their back
+      if (!isFilm(old) && (await briefOf(c, o)).wordsFirst) return p;
       const w = await tagged(c, o, await designed(c, o, await vetted(c, o,
         await gated(c, o, await door('social-repair', 'copywriter', c, o,
           async () => agents.repair(await briefOf(c, o),

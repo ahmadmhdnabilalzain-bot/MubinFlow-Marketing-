@@ -62,6 +62,7 @@ export const previewOf = (c: Ctx, p: PieceState) =>
 /** Shows a piece to the client: the preview mail, at once (4ry). */
 export async function show(c: Ctx, p: PieceState,
   line: "preview" | "revised") {
+  if (await isSocialClosed(c.e.records, c.client, c.order)) return;
   p.status = "waiting"; p.shownAt = c.at; p.reminded = false;
   const n = roundsOf(p.revised);
   await tell(c, `${p.id}/${line}${n > 1 ? `-${n}` : ""}/${p.stage}`,

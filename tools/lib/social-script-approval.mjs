@@ -16,15 +16,19 @@ export function fileApproval(dir, id, w) {
     JSON.stringify({ script: scriptOf(w).en }));
 }
 
+/** Whether the words of `w`, as they stand, are the approved ones. */
+export function approvedAs(dir, id, w) {
+  try {
+    return JSON.parse(fs.readFileSync(fileOf(dir, id), 'utf8')).script
+      === scriptOf(w).en;
+  } catch { return false; }
+}
+
 /** Throws for a video whose script, as it stands, was not approved; in
  * an order that reads its words first, for any piece. */
 export function assertApproved(dir, id, w, wordsFirst = false) {
   if (!isFilm(w) && !wordsFirst) return;
-  let held;
-  try {
-    held = JSON.parse(fs.readFileSync(fileOf(dir, id), 'utf8')).script;
-  } catch { held = undefined; }
-  if (held !== scriptOf(w).en) throw new Error(`${id}: nothing is paid `
+  if (!approvedAs(dir, id, w)) throw new Error(`${id}: nothing is paid `
     + 'for a video before its script is approved on the order');
 }
 

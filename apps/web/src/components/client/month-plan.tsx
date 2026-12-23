@@ -20,7 +20,8 @@ function Script({ p, order, l, approve, edit }: { p: PieceState;
   order: string; l: L; approve: Send; edit: Send }) {
   const s = p.scripting!;
   const hidden = <><input type="hidden" name="order" value={order} />
-    <input type="hidden" name="piece" value={p.id} /></>;
+    <input type="hidden" name="piece" value={p.id} />
+    <input type="hidden" name="edits" value={s.edits} /></>;
   return <div className="grid gap-2 border-t border-app-line pt-3"
     data-testid="script">
     <p className="app-t-label">{w(l, "script.label")}</p>

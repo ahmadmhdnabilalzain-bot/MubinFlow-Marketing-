@@ -11,7 +11,7 @@ import {
 import { makingLine, socialLine } from "./social-order-lines";
 import { calendarize } from "./social-month";
 import {
-  announceScripts, planned, scripted, scriptWindow, tellScript,
+  announceScripts, isVideo, planned, scripted, scriptWindow, tellScript,
 } from "./social-script";
 import type { PicturePipe } from "./social-look";
 import type { PieceState, SocialFacts, SocialPiece }
@@ -37,9 +37,11 @@ type Verdict = { piece: SocialPiece } | { reasons: string[] };
 
 /** The senior seat judges a piece before the client sees it; a piece
  * it returns is made again once with its reasons, then held. */
-export async function vetted(c: Ctx, piece: SocialPiece): Promise<Verdict> {
+export async function vetted(c: Ctx, piece: SocialPiece,
+  mayRewrite = true): Promise<Verdict> {
   let cur = piece;
-  for (let tries = 0; tries < 2; tries++) {
+  // words the client approved are not sent back to the writer
+  for (let tries = 0; mayRewrite && tries < 2; tries++) {
     const a = await c.p.senior(c.client, c.order, cur);
     if (a.ok) return { piece: a.piece ?? cur };
     cur = await c.p.repair(c.client, c.order, cur, a.reasons);
@@ -88,10 +90,19 @@ async function filesThere(c: Ctx, p: PieceState) {
   return false;
 }
 
+/** A shown or approved piece whose picture is gone is set aside too:
+ * it is drawn again, and nothing is sent without it. */
+export async function checkFiles(c: Ctx) {
+  if (c.rec.delivered) return;
+  for (const p of c.rec.pieces) {
+    if (p.check === "passed" && p.status !== "held") await filesThere(c, p);
+  }
+}
+
 /** One piece, as far as it goes; each step is kept before the next. */
 export async function carry(c: Ctx, p: PieceState) {
   if (p.check === "todo" && await filesThere(c, p)) {
-    const v = await vetted(c, plain(p));
+    const v = await vetted(c, plain(p), !(p.scripting && !isVideo(p)));
     if ("piece" in v) Object.assign(p, v.piece, { check: "passed" });
     else Object.assign(p, { check: "returned", reasons: v.reasons,
       checkedAt: c.at });
@@ -160,9 +171,9 @@ export async function makeFirstSet(c: Ctx, f: SocialFacts):
 }
 
 /** A blocked piece is tried again, alone: nothing else is made. */
-async function takeUp(c: Ctx, p: PieceState) {
+export async function takeUp(c: Ctx, p: PieceState, release?: string) {
   p.checkedAt = c.at;
-  const got = await c.p.retake?.(c.client, c.order, plain(p));
+  const got = await c.p.retake?.(c.client, c.order, plain(p), release);
   if (!got && p.noFile) {
     p.misses = (p.misses ?? 1) + 1;
     await tellHold(c, p);
@@ -172,7 +183,9 @@ async function takeUp(c: Ctx, p: PieceState) {
     delete p.reasons;
     delete p.noFile;
     delete p.misses;
-    Object.assign(p, got, planned(got, c.at, c.at));
+    // the slot the client was given stays
+    const { day } = p;
+    Object.assign(p, got, planned(got, c.at, c.at), { day });
     const q = await c.e.records.get<object>(QUEUE, queueKey(c, p));
     if (q) await c.e.records.put(QUEUE, queueKey(c, p), { ...q,
       status: "released", releasedAt: c.at });
@@ -193,7 +206,13 @@ export async function releaseHeld(c: Ctx) {
     if (!held || (!soon && p.checkedAt !== undefined
       && hoursSince(p.checkedAt, c.at) < RECHECK_HOURS)) continue;
     if (p.blocked) {
-      await takeUp(c, p);
+      // one piece's fault stops no other: it waits for the next day
+      await takeUp(c, p).catch(async (x) => {
+        p.checkedAt = c.at;
+        p.reasons = [...p.blocked ?? [], String((x as Error).message)];
+        await tellHold(c, p);
+        await save(c);
+      });
       continue;
     }
     const a = await c.p.senior(c.client, c.order, plain(p));

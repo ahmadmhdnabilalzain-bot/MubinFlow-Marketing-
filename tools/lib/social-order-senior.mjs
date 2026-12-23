@@ -68,6 +68,8 @@ export function seniorSeam(k) {
       // a returned post goes back to the writer before the seat reads it
       // again: the matrix's own rework step, not the same text twice
       const rework = async (_artifact, why) => {
+        // words the client reads first: theirs to change, not ours
+        if (b.wordsFirst && !isFilm(cur)) return;
         const w = await door('social-repair', 'copywriter', c, o,
           () => agents.repair(b, cur, why, catalogue));
         const was = cur;

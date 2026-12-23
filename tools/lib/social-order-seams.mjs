@@ -25,6 +25,7 @@ import { makingDoors } from './social-order-making.mjs';
 import { changeDoors } from './social-order-changes.mjs';
 import { seniorSeam } from './social-order-senior.mjs';
 import { clientSeams } from './social-order-client.mjs';
+import { unlessRefused } from './social-refused-sets.mjs';
 import { asClient, claimJob, keyNow } from './social-folder-owner.mjs';
 import { jobDir } from './social-pictures.mjs';
 
@@ -82,9 +83,14 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   const asJob = (seams) => Object.fromEntries(Object.entries(seams)
     .map(([name, f]) => [name, async (c, o, ...a) => asClient(jobsRoot, c,
       o, () => {
-        claimJob(jobDir(jobsRoot, jobOf(o)), c);
-        return withUsage({ job: jobOf(o), order: keyNow(o), spend,
-          service: 'social-content', root: jobsRoot }, () => f(c, o, ...a));
+        const jobFolder = jobDir(jobsRoot, jobOf(o));
+        claimJob(jobFolder, c);
+        const run = () => withUsage({ job: jobOf(o), order: keyNow(o),
+          spend, service: 'social-content', root: jobsRoot },
+        () => f(c, o, ...a));
+        // the refusal itself is the one call that may outlive the set
+        return name === 'refuseSet' ? run()
+          : unlessRefused({ base, client: c, order: o, jobFolder }, run);
       })]));
   return asJob(ofItsPiece({
     ...script,

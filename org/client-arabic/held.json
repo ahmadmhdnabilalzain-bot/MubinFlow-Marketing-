@@ -323,6 +323,11 @@
     "schedule.csv: every post with its day, network, folder ",
     "and caption, to load into any scheduling tool you use."
    ],
+   "lines.script-old": [
+    "The words for {day} on {platform} changed after your page ",
+    "was opened, so nothing was approved. Open your month, read ",
+    "them as they are now and approve again."
+   ],
    "lines.words-ready": [
     "The words of your post for {day} on {platform} are ready. ",
     "Approve them or tell us what to change. Nothing is drawn ",

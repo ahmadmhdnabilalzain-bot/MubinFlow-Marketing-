@@ -16,7 +16,7 @@ import {
 } from "./social-order-ctx";
 import { socialLine } from "./social-order-lines";
 import type {
-  ClientAct, PieceState, SocialPiece,
+  Caption, ClientAct, PieceState, SocialPiece,
 } from "./social-order-types";
 import { addWorkingDays } from "./social-work-days";
 
@@ -105,12 +105,22 @@ export async function tellScript(c: Ctx, p: PieceState) {
     `/client/month/${c.order}`);
 }
 
-/** The writer's checks on the client's words; never throws. */
-async function checked(c: Ctx, p: PieceState, text: string) {
+/** The writer's checks on the client's words; never throws. `edit`: the
+ * client typed the whole script, so it must stand as typed. */
+async function checked(c: Ctx, p: PieceState, text: string, edit = false) {
   const unrun = { ok: false as const,
     reasons: ["the writer's checks could not be run"] };
-  return (c.p.checkScript?.(c.client, c.order, p, text)
+  return (c.p.checkScript?.(c.client, c.order, p, text, edit)
     ?? Promise.resolve(unrun)).catch(() => unrun);
+}
+
+/** The record keeps the words as they are kept now: what is delivered
+ * and what our seat judges are the words the client read. */
+export function takeWords(p: PieceState, w: { caption?: Caption;
+  hashtags?: string[]; hook?: Caption }) {
+  if (w.caption && Object.keys(w.caption).length) p.caption = w.caption;
+  if (w.hashtags) p.hashtags = w.hashtags;
+  if (w.hook) p.hook = w.hook;
 }
 
 /** An edit that failed the checks is returned in words and not used.
@@ -142,6 +152,8 @@ export async function takeScriptComment(c: Ctx,
   const r = await checked(c, p, a.text);
   if (r.ok) {
     s.text = r.script; s.edits += 1; delete s.returned;
+    takeWords(p, r);
+    p.script = r.script;
     p.request = a.text;
     await tellScript(c, p);
   } else await returnEdit(c, p, a.id, r.reasons);
@@ -156,7 +168,12 @@ export async function takeScriptAct(c: Ctx, a: ClientAct) {
   const p = c.rec.pieces.find((x) => x.id === a.piece);
   const s = p?.scripting;
   if (!p || !s) return;
-  if (s.status !== "open") {
+  const read = "edits" in a ? a.edits ?? 0 : 0;
+  if (s.status === "open" && read !== s.edits) {
+    // an old screen: nobody has read the words as they stand
+    await tell(c, `${p.id}/script-old/${a.id}`, "stage",
+      socialLine("script-old", slots(p)), `/client/month/${c.order}`);
+  } else if (s.status !== "open") {
     await tell(c, `${p.id}/script-settled/${a.id}`, "stage",
       socialLine("script-settled", slots(p)));
   } else if (a.kind === "script-approve") {
@@ -164,9 +181,11 @@ export async function takeScriptAct(c: Ctx, a: ClientAct) {
     await tell(c, `${p.id}/script-approved`, "stage",
       socialLine("script-approved", slots(p)));
   } else if (a.kind === "script-edit") {
-    const r = await checked(c, p, a.text);
+    const r = await checked(c, p, a.text, true);
     if (r.ok) {
       s.text = r.script; s.edits += 1; approve(c, p, "edited");
+      takeWords(p, r);
+      p.script = r.script;
       await tell(c, `${p.id}/script-approved`, "stage",
         socialLine("script-approved", slots(p)));
     } else await returnEdit(c, p, a.id, r.reasons);
@@ -249,6 +268,17 @@ export async function makeApproved(c: Ctx, after: Made) {
           const s = p.scripting!;
           const m = await c.p.makeVideo!(c.client, c.order,
             { ...p, script: s.text }, s.text);
+          if (m.blocked) {
+            // nothing to show: set aside, and the team is told at once
+            s.made = true;
+            Object.assign(p, { blocked: m.blocked, noFile: m.noFile,
+              misses: 2, reasons: [...m.blocked], check: "returned",
+              checkedAt: c.at });
+            await save(c);
+            await after(c, p);
+            return { ok: true };
+          }
+          takeWords(p, m);
           Object.assign(p, { files: m.files, standIn: m.standIn,
             ...(m.film ? { film: m.film } : {}),
             ...(m.design ? { design: m.design } : {}),
