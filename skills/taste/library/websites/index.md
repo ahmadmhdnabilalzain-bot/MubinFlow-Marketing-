@@ -22,6 +22,9 @@ Round 58 added three UAE government sites; round 59 added two more.
 | [Igloo Inc.](igloo-inc.md) | holding company world | D P V, live |
 | [Cartier watches](cartier-watches-and-wonders.md) | rooms | D P V, live |
 | [Cartier stones](cartier-le-choeur-des-pierres.md) | jewels | D P V, live |
+| [Gucci Dive](gucci-dive.md) | game | D |
+| [Moncler worlds](moncler-mondogenius.md) | show worlds | V |
+| [Dioriviera](dior-dioriviera.md) | collection world | V |
 | [The Great Harvest](the-great-harvest.md) | exhibition site | D P V, door |
 | [Woodbase](woodbase.md) | trade supplier | V |
 | [100 Years Without Monet](monet-100.md) | tribute scene | D P V, door |

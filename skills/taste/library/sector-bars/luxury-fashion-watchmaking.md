@@ -1,12 +1,12 @@
 # Sector bar: luxury, fashion and watchmaking
 
-The level of the references, not of a tidy shop. Taken from studies of two
-campaign worlds of one house, Cartier Watches and Wonders ("W") and Le Choeur
-des Pierres ("C") (`../websites/`). Gucci Dive, Moncler Grenoble and Dior
-Sauvage were not studied; points marked "owner" rest on the owner's words
-about them, not on anything seen. The lessons therefore lean towards
-jewellery and watches. A reviewer answers each point yes or no by looking,
-desktop and phone. It is a bar to meet, never a scene to copy.
+The level of the references, not of a tidy shop. Taken from two Cartier
+worlds seen live, Watches and Wonders ("W") and Le Choeur des Pierres ("C");
+and from films or stills only of Gucci Dive ("G"), Moncler Mondogenius ("M",
+not the Grenoble project named) and Dioriviera ("D", not Sauvage), all in
+`../websites/`. Points marked "owner" rest on the owner's words. A reviewer
+answers each point yes or no by looking, desktop and phone. It is a bar to
+meet, never a scene to copy.
 
 ## Points a site must meet
 
@@ -25,22 +25,25 @@ desktop and phone. It is a bar to meet, never a scene to copy.
 5. Journey: at least 5 distinct places or chapters, each with its own light
    and ground, not one page of stacked blocks (W hall and six rooms; C 7
    steps). Owner (Moncler): the collection is travelled through.
-6. Act to find: the visitor reaches at least one product by doing something
-   in the scene, choosing, turning, driving or opening (C the stones; W the
-   dots and drag). Owner (Gucci): driving a figure through a world.
+6. Act to find: the visitor reaches at least one product or place by doing
+   something in the scene, choosing, turning, driving or opening (C the
+   stones; W the dots and drag; G a steered submarine; M drag between
+   worlds). Owner (Gucci): driving a figure through a world.
 7. Spatial scene: at least one full-screen scene with one warm or directed
    light in which the product is turned or revealed (W item turntable; C
    reveal under the pointer). Owner (Dior): golden-hour light, bottle turned.
 8. Loader and page change: the brand's own shape or colour, with progress; no
    spinner; the visitor can act within 5 s of the first picture (W outline
-   morphing through case shapes with a counter; C stone-shaped counter).
+   morphing through case shapes with a counter; C stone-shaped counter; M a
+   slanted wipe of about 0.5 s between worlds).
 9. Fixed furniture: name, controls and progress stay in one place on every
    scene (W six dots; C chapter I and II, sound, menu).
 10. Buttons and cursor: at least 3 controls have a state of their own, and a
     hover answers within 0.3 s with something that belongs to the object (C
     colour halo in about 0.2 s; W ring grows, X turns black).
 11. Colour: at least 3 grounds drawn from the products and their light, one
-    for each chapter or material, with no stray accent (W six; C four).
+    for each chapter or material, with no stray accent (W six; C four; M one
+    ruling colour a city; D three at a time).
 12. Type: two families at most, one distinct for names, the scene headline at
     least 40 px high at 1920 wide (W about 58; C about 130).
 13. Words: a scene screen holds a name and one short line, under about 20

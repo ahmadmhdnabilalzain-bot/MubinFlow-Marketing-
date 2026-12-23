@@ -705,7 +705,7 @@
   },
   "website/review-bar": {
    "files": 244,
-   "bytes": 1325623
+   "bytes": 1325755
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -736,28 +736,28 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 97,
-   "bytes": 339595
+   "files": 100,
+   "bytes": 353294
   },
   "logo-and-identity/taste": {
    "files": 143,
-   "bytes": 407000
+   "bytes": 407132
   },
   "social-content/taste": {
    "files": 79,
-   "bytes": 240255
+   "bytes": 240387
   },
   "seo-geo/taste": {
    "files": 43,
-   "bytes": 138610
+   "bytes": 138742
   },
   "social-campaigns/taste": {
    "files": 79,
-   "bytes": 240255
+   "bytes": 240387
   },
   "ugc-photo-video/taste": {
    "files": 43,
-   "bytes": 138610
+   "bytes": 138742
   }
  },
  "tree": {
@@ -42133,9 +42133,9 @@
       "luxury-fashion-watchmaking.md": [
        "Sector bar: luxury, fashion and watchmaking",
        "The level of the references, not of a tidy shop...",
-       "a3a4c1fca7eb2cf8",
+       "0793079e36616572",
        "review-bar",
-       5374
+       5506
       ]
      },
      "social": {
@@ -42470,6 +42470,13 @@
        "taste",
        2793
       ],
+      "dior-dioriviera.md": [
+       "Dioriviera (nearest project found for Dior Sauv...",
+       "SEEN FROM THE MAKER'S FILMS ONLY. This is NOT a...",
+       "4a423995575c6fd1",
+       "taste",
+       4372
+      ],
       "estheet.md": [
        "Estheet",
        "the museum\" feature); art lovers",
@@ -42483,6 +42490,13 @@
        "a732d8bfa12749c6",
        "taste",
        3276
+      ],
+      "gucci-dive.md": [
+       "Gucci Dive",
+       "SEEN FROM THREE STILL PICTURES ONLY, never live...",
+       "f71af14c2cc41ee4",
+       "taste",
+       4288
       ],
       "gulf-aldar.md": [
        "Aldar (an average one, for contrast)",
@@ -42578,9 +42592,9 @@
       "index.md": [
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
-       "600129825170aca5",
+       "02e5d1ad952c95ab",
        "taste",
-       14920
+       15086
       ],
       "ironflow.md": [
        "Ironflow",
@@ -42630,6 +42644,13 @@
        "a334edc6c521b59a",
        "taste",
        3040
+      ],
+      "moncler-mondogenius.md": [
+       "Moncler Mondogenius (nearest project found for...",
+       "SEEN FROM THE MAKER'S FILMS ONLY. This is NOT a...",
+       "1692d0fe208e2738",
+       "taste",
+       4873
       ],
       "monet-100.md": [
        "100 Years Without Monet",

@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-26 commits touched the pool's map, scope, cards or door in the last day:
+27 commits touched the pool's map, scope, cards or door in the last day:
+- Luxury sector bar set at the references' level (study-i)
 - Sector bar: luxury, fashion and watchmaking (study-i), two studies
 - The owner's four steps after the study (5am) [skip ci]
 - The website study is looked at in frequent pictures, no Google model (5al)
@@ -20,7 +21,6 @@ measured.
   [skip ci]
 - Regenerate the pool reports and rule register; wrap long lines
 - All motion runs at 30 to 60 frames a second (LEDGER 5ai) [skip ci]
-- The study wins over the pool (LEDGER 5ah) [skip ci]
 
 Ingest journal: 352 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
