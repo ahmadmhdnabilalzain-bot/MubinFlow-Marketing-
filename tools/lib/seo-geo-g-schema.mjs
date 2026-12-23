@@ -49,7 +49,12 @@ export const faqSchema = (site) => indexable(site)
   });
 
 const OFFERED = ['Service', 'Product', 'SoftwareApplication'];
+const PRICE = /(AED|درهم|د\.إ)\s?\d|\d\s?(AED|درهم|د\.إ)/;
+
+/** An offer is owed only where a price is released: while no page of the
+ * site shows one, none is written and none is invented. */
 export const offerSchema = (site) => {
+  const priced = site.pages.some((pg) => PRICE.test(pg.p.text ?? ''));
   const hits = allNodes(site).filter(({ n }) => isType(n, ...OFFERED));
   if (hits.length === 0) return [msg('site', 'no Service, Product or '
     + 'SoftwareApplication JSON-LD')];
@@ -57,7 +62,8 @@ export const offerSchema = (site) => {
     const e = [];
     if (!n.description) e.push(msg(pg.url, `${T(n)[0]} has no description`));
     const o = list(n.offers);
-    if (o.length === 0) e.push(msg(pg.url, `${T(n)[0]} has no offers`));
+    if (o.length === 0 && priced) e.push(msg(pg.url,
+      `${T(n)[0]} has no offers, and the site shows a price`));
     for (const x of o) {
       if (!/^[A-Z]{3}$/.test(x.priceCurrency ?? '')) e.push(msg(pg.url,
         'an offer has no priceCurrency'));

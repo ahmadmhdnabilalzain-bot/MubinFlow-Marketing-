@@ -23,7 +23,7 @@ function company(f) {
   const founder = f.founder && { '@type': 'Person', '@id': `${base}#founder`,
     name: f.founder, ...some('alternateName', f['founder-ar']),
     ...some('jobTitle', f['founder-title']),
-    sameAs: [`${base}company/`] };
+    ...some('sameAs', f['founder-page'] && [f['founder-page']]) };
   return { '@id': `${base}#organization`, name: f.name, legalName: f.name,
     url: base, ...some('logo', f.logo), ...some('founder', founder),
     ...some('foundingDate', f['founding-date']),

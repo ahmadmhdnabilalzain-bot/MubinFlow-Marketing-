@@ -6,7 +6,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { jobBuilds, main, ratchet, readGaps } from './check-seo-geo-all.mjs';
+import { jobBuilds, judged, main, ratchet, readGaps }
+  from './check-seo-geo-all.mjs';
 import { goodFiles, today, writeSite } from './lib/seo-geo-fixture.mjs';
 import { checkSeoGeoDir } from './lib/seo-geo-gates.mjs';
 
@@ -40,6 +41,14 @@ test('gaps may be a string or lines; the shipped file reads', () => {
   assert.ok(Object.keys(readGaps()).length > 0);
 });
 
+test('a job build may fail only the gates named beside it', () => {
+  const report = { problems: [{ gate: 'glossary', items: [39], where: 'x',
+    message: 'none' }] };
+  assert.equal(judged('job', report, { glossary: 'copy round' }).bad, 0);
+  assert.equal(judged('job', report, {}).bad, 1);
+  assert.equal(judged('job', { problems: [] }, { glossary: 'w' }).bad, 1);
+});
+
 test('the repository check passes with its named gaps only', async () => {
   const log = console.log;
   const out = [];
@@ -47,4 +56,5 @@ test('the repository check passes with its named gaps only', async () => {
   try { assert.equal(await main([]), 0); } finally { console.log = log; }
   assert.match(out.join('\n'), /mubinflow\.ae build: \d+ problems/);
   assert.match(out.join('\n'), /OPEN GAP org-complete/);
+  assert.match(out.join('\n'), /OPEN GAP glossary: item 39/);
 });

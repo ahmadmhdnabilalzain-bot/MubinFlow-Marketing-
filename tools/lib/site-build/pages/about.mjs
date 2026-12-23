@@ -1,6 +1,7 @@
 // About: what the company is, its two products standing together, then
-// the Vision, start-aligned, its first sentence large. The Vision is an
-// aim: a sentence that states it as fact is refused.
+// the Vision, start-aligned, its first sentence large, and whatever
+// follows it (who leads) at reading size. The Vision is an aim: a
+// sentence that states it as fact is refused.
 import { esc, tagOf } from '../html.mjs';
 import { panel, screenIn, whole } from './panel.mjs';
 import { leadScreens, scenePair } from './product-facts.mjs';
@@ -74,16 +75,28 @@ function aim(nodes) {
   }).join('\n');
 }
 
+/** Where the Vision stands: the last section that states an aim, told by
+ * the English, which the Arabic follows section for section. */
+function aimAt(page) {
+  const all = page.doc.en.sections;
+  const at = all.findLastIndex((s) => s.some((n) => n.k === 'p'
+    && /\baim/i.test(n.t)));
+  return at < 0 ? all.length - 1 : at;
+}
+
 export function aboutBody(page, lang, ctx, linkOf) {
   const doc = page.doc[lang];
+  const at = aimAt({ doc: { en: page.doc.en ?? doc } });
+  const after = doc.sections.slice(at + 1).map((s) => `<div class=`
+    + `"ab-note">\n${s.map((n) => tagOf(n)).join('\n')}\n</div>\n`).join('');
   const names = leadScreens(ctx).map((p) => (lang === 'en' ? p.name
     : ctx.first.groups.find((g) => g.product.en === p.name).product[lang]));
   const acts = [...new Set(page.copy.callsToAction.map((c) => `<a class=`
     + `"btn" href="${esc(linkOf(c.destination) ?? '')}">${
       esc(c.label[lang])}</a>`))].join('');
   return [opening(doc.lead, lang, ctx),
-    `<section class="pl ab-spread">\n${doc.sections.slice(0, -1)
+    `<section class="pl ab-spread">\n${doc.sections.slice(0, at)
       .map((s) => column(s, names)).join('\n')}\n</section>`,
-    `<section class="pl ab-aim">\n${aim(doc.sections.at(-1))}\n`
+    `<section class="pl ab-aim">\n${aim(doc.sections[at])}\n${after}`
       + `<div class="acts">${acts}</div>\n</section>`].join('\n');
 }

@@ -293,7 +293,8 @@ font-weight:500;margin-inline-start:.6rem;letter-spacing:0}
 .sty-set>.sty-desk{aspect-ratio:16/10.4}
 .sty-set>.sty-desk img{block-size:100%;object-fit:contain;
 object-position:50% 0}
-.sty-phone{position:absolute;inset-block-end:0;inline-size:34%;
+.sty-phone{position:absolute;inset-block-end:0;
+inline-size:max(34%,13.5rem);
 max-inline-size:17rem;inset-inline-start:-.25rem}
 .sty-b .sty-phone{inset-inline-start:auto;inset-inline-end:-.25rem}
 .sty-b .sty-set>.sty-phone .sty-shot{aspect-ratio:390/780}
@@ -305,18 +306,24 @@ box-shadow:var(--lift)}
 .sty-turn .sty-shot+.sty-shot{position:absolute;inset:0}
 @media(max-width:39.99rem){
 .sty-say .acts{flex-direction:column;align-items:stretch}
+/* a phone screen stays large enough to read: under the desk, lapping it */
+.sty-set,.sty-b .sty-set{padding-block-end:0}
+.sty-phone,.sty-b .sty-phone{position:relative;z-index:1;
+inline-size:15rem;margin-block-start:-3rem;margin-inline:auto 0}
 }
 @media(min-width:64rem){
 .sty-stage{grid-template-columns:1fr 1fr;gap:3.5rem;
 inline-size:min(100%,96rem);margin-inline:auto}
 .sty-set{perspective:1800px;padding-block-end:4rem}
+/* as tall as the phone beside it, which would else cover the name */
+.sty-set:has(.sty-phone){min-block-size:28rem}
 .sty-a .sty-desk{transform:rotateY(7deg);transform-origin:100% 50%}
 .sty-b .sty-desk{transform:rotateY(-7deg);transform-origin:0 50%}
 html[dir=rtl] .sty-a .sty-desk{transform:rotateY(-7deg);
 transform-origin:0 50%}
 html[dir=rtl] .sty-b .sty-desk{transform:rotateY(7deg);
 transform-origin:100% 50%}
-.sty-phone{inline-size:29%}
+.sty-phone{inline-size:max(29%,13.5rem)}
 }
 @media(prefers-reduced-motion:no-preference){
 .sty-say>*{animation:sty-up .8s cubic-bezier(.16,.8,.14,1) both}
@@ -397,11 +404,6 @@ box-shadow:0 0 0 1px var(--line)}
 margin-inline-start:-4px;border-block-end:3px solid var(--accent);
 background:color-mix(in srgb,var(--accent) 24%,transparent);
 mix-blend-mode:multiply;border-radius:8px}
-@media(max-width:39.99rem){
-.sty-wide .sty-glass{aspect-ratio:1}
-.sty-wide .sty-shot{inline-size:var(--zw,240%);max-inline-size:none;
-margin-inline-start:var(--zx);margin-block-start:var(--zy)}
-}
 @media(min-width:64rem){
 .sty-panel{grid-template-columns:minmax(0,1fr) 19rem;column-gap:3.5rem;
 align-items:center}
@@ -455,15 +457,19 @@ inline-size:calc(2.35*var(--one) + 4rem)}
 /* it walks a whole phone at a time, so it rests on whole phones */
 .sty-flow .sty-run ol{animation:sty-walk
 steps(calc(var(--steps) - 1),jump-none) both;
-animation-timeline:--flow;animation-range:contain 4% contain 96%}
-html[dir=rtl] .sty-flow .sty-run ol{animation-name:sty-walk-back}
+animation-timeline:--flow;animation-range:contain 4% contain 96%;
+/* at the end the row closes: two whole phones and a peek of the one
+   before, never empty space beside the last */
+transform:translateX(
+max(var(--walk),min(0px,100cqi - 100%)))}
+html[dir=rtl] .sty-flow .sty-run ol{transform:translateX(
+min(calc(-1*var(--walk)),max(0px,100% - 100cqi)))}
 .sty-flow .sty-note{grid-column:1}
 }
 }
-@keyframes sty-walk{to{transform:translateX(
-calc((2 - var(--steps))*(var(--one) + 2rem)))}}
-@keyframes sty-walk-back{to{transform:translateX(
-calc((var(--steps) - 2)*(var(--one) + 2rem)))}}
+@property --walk{syntax:'<length>';inherits:false;initial-value:0px}
+@keyframes sty-walk{to{--walk:
+calc((2 - var(--steps))*(var(--one) + 2rem))}}
 /* one screen, part by part */
 .sty-lit{max-inline-size:80rem;margin:0 auto 1.5rem}
 .sty-on-phone{display:none}
@@ -633,6 +639,12 @@ list-style:none;margin:0;padding:0;overflow:visible;mask-image:none}
 .sty-collage li{min-inline-size:0;align-self:center}
 .sty-collage li:first-child,
 .sty-collage li:nth-child(2):last-child{grid-row:span 2}
+/* one under another on a phone, each large enough to read */
+@media(max-width:39.99rem){
+.sty-collage{grid-template-columns:minmax(0,18rem);justify-content:center}
+.sty-collage li,.sty-collage li:first-child,
+.sty-collage li:nth-child(2):last-child{grid-row:auto}
+}
 @media(min-width:64rem){
 .sty-collage{perspective:1800px}
 .sty-collage li:first-child{transform:rotateY(8deg) translateZ(40px)}
@@ -934,7 +946,7 @@ up around your lines of business.">
 <meta name="twitter:image"
 content="https://mubinflow.ae/assets/share-en-insurance-brokers.jpg">
 <script
-type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://quotesdone-technologies.ae/#organization","name":"QuotesDone\u0020Technologies","url":"https://quotesdone-technologies.ae/","logo":"https://quotesdone-technologies.ae/apple-touch-icon.png","legalName":"QuotesDone\u0020Technologies","areaServed":"AE","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"identifier":{"@type":"PropertyValue","name":"DET\u0020Dubai\u0020Trader\u0020Licence","value":"1633275"},"sameAs":["https://www.instagram.com/quotesdone.technologies","https://www.linkedin.com/company/quotesdone/","https://www.tiktok.com/@quotesdone.technologies","https://youtube.com/@quotesdone.technologies","https://www.facebook.com/share/1Bm84ttJGy/"],"foundingDate":"2026-06-25","founder":{"@type":"Person","@id":"https://quotesdone-technologies.ae/#founder","name":"Ahmad\u0020Alzain","alternateName":"أحمد\u0020الزين","jobTitle":"Founder,\u0020QuotesDone\u0020Technologies","sameAs":["https://quotesdone-technologies.ae/company/"]},"contactPoint":{"@type":"ContactPoint","contactType":"customer\u0020service","availableLanguage":["en","ar"],"url":"https://mubinflow.ae/en/contact.html"},"brand":{"@id":"https://mubinflow.ae/#brand"}},{"@type":"Brand","@id":"https://mubinflow.ae/#brand","name":"MubinFlow","logo":"https://mubinflow.ae/icon-512.png"},{"@type":"WebSite","@id":"https://mubinflow.ae/#website","name":"MubinFlow","url":"https://mubinflow.ae/","inLanguage":["en","ar"],"publisher":{"@id":"https://quotesdone-technologies.ae/#organization"}},{"@type":"WebPage","@id":"https://mubinflow.ae/en/insurance-brokers.html#webpage","url":"https://mubinflow.ae/en/insurance-brokers.html","name":"MubinFlow\u0020-\u0020Insurance\u0020Brokers:\u0020Broker\u0020Software\u0020in\u0020the\u0020UAE","description":"Client\u0020records,\u0020renewal\u0020reminders,\u0020quotations\u0020from\u0020several\u0020insurers,\u0020premiums,\u0020commissions\u0020and\u0020claims,\u0020in\u0020one\u0020system\u0020for\u0020UAE\u0020insurance\u0020brokers.\u0020Sales,\u0020service,\u0020claims,\u0020finance\u0020and\u0020payroll\u0020work\u0020from\u0020the\u0020same\u0020live\u0020data,\u0020with\u0020a\u0020personal\u0020app\u0020for\u0020individual\u0020customers\u0020and\u0020a\u0020portal\u0020for\u0020corporate\u0020clients.\u0020Book\u0020a\u0020demo\u0020of\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers,\u0020set\u0020up\u0020around\u0020your\u0020lines\u0020of\u0020business.","inLanguage":"en","isPartOf":{"@id":"https://mubinflow.ae/#website"},"publisher":{"@id":"https://quotesdone-technologies.ae/#organization"}},{"@type":"FAQPage","@id":"https://mubinflow.ae/en/insurance-brokers.html#faq","inLanguage":"en","isPartOf":{"@id":"https://mubinflow.ae/#website"},"mainEntity":[{"@type":"Question","name":"What\u0020does\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020cover\u0020for\u0020a\u0020UAE\u0020insurance\u0020brokerage?","acceptedAnswer":{"@type":"Answer","text":"MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020is\u0020a\u0020complete\u0020system\u0020for\u0020UAE\u0020insurance\u0020brokers.\u0020The\u0020brokerage\u0020team\u0020works\u0020with\u0020leads,\u0020quotations\u0020from\u0020several\u0020insurers,\u0020client\u0020records,\u0020renewals,\u0020claims,\u0020premiums,\u0020commissions,\u0020finance\u0020and\u0020payroll\u0020in\u0020one\u0020place.\u0020A\u0020client\u0020app,\u0020a\u0020company\u0020portal\u0020and\u0020online\u0020quotes\u0020are\u0020built\u0020in."}},{"@type":"Question","name":"How\u0020does\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020handle\u0020renewals\u0020and\u0020claims?","acceptedAnswer":{"@type":"Answer","text":"MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020flags\u0020upcoming\u0020renewals\u0020early\u0020and\u0020prepares\u0020quotations\u0020for\u0020them.\u0020The\u0020claims\u0020desk\u0020sends\u0020claims\u0020to\u0020insurers,\u0020follows\u0020the\u0020time\u0020limit\u0020set\u0020for\u0020each\u0020service\u0020and\u0020shows\u0020each\u0020claim's\u0020live\u0020status.\u0020Individual\u0020customers\u0020can\u0020start\u0020and\u0020follow\u0020a\u0020claim\u0020in\u0020their\u0020own\u0020insurance\u0020app,\u0020using\u0020the\u0020same\u0020live\u0020data\u0020as\u0020the\u0020brokerage\u0020team."}},{"@type":"Question","name":"What\u0020can\u0020a\u0020broker's\u0020clients\u0020do\u0020for\u0020themselves?","acceptedAnswer":{"@type":"Answer","text":"Individual\u0020customers\u0020use\u0020a\u0020personal\u0020insurance\u0020app\u0020to\u0020pay\u0020premiums\u0020or\u0020instalments,\u0020start\u0020and\u0020follow\u0020claims,\u0020accept\u0020quotes\u0020and\u0020download\u0020documents.\u0020Corporate\u0020clients\u0020use\u0020a\u0020portal\u0020for\u0020HR\u0020and\u0020fleet,\u0020covering\u0020group\u0020medical\u0020members\u0020and\u0020e-cards,\u0020joiner,\u0020leaver\u0020and\u0020newborn\u0020requests,\u0020fleet\u0020changes,\u0020invoices\u0020and\u0020statements."}},{"@type":"Question","name":"How\u0020can\u0020a\u0020prospect\u0020buy\u0020a\u0020policy\u0020online\u0020through\u0020a\u0020broker?","acceptedAnswer":{"@type":"Answer","text":"A\u0020salesperson\u0020sends\u0020each\u0020prospect\u0020a\u0020personal\u0020quote\u0020link\u0020by\u0020WhatsApp,\u0020SMS\u0020or\u0020email.\u0020The\u0020prospect\u0020compares\u0020quotations\u0020from\u0020several\u0020insurers,\u0020chooses\u0020one,\u0020pays\u0020by\u0020card\u0020or\u0020payment\u0020link\u0020and\u0020receives\u0020the\u0020policy\u0020online.\u0020Companies\u0020start\u0020from\u0020a\u0020vehicle\u0020list,\u0020member\u0020census\u0020or\u0020site\u0020schedule,\u0020with\u0020surveys."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MubinFlow","item":"https://mubinflow.ae/en/"},{"@type":"ListItem","position":2,"name":"Insurance\u0020Brokers","item":"https://mubinflow.ae/en/insurance-brokers.html"}]}]}</script>
+type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://quotesdone-technologies.ae/#organization","name":"QuotesDone\u0020Technologies","url":"https://quotesdone-technologies.ae/","logo":"https://quotesdone-technologies.ae/apple-touch-icon.png","legalName":"QuotesDone\u0020Technologies","areaServed":"AE","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"identifier":{"@type":"PropertyValue","name":"DET\u0020Dubai\u0020Trader\u0020Licence","value":"1633275"},"sameAs":["https://www.instagram.com/quotesdone.technologies","https://www.linkedin.com/company/quotesdone/","https://www.tiktok.com/@quotesdone.technologies","https://youtube.com/@quotesdone.technologies","https://www.facebook.com/share/1Bm84ttJGy/"],"foundingDate":"2026-06-25","founder":{"@type":"Person","@id":"https://quotesdone-technologies.ae/#founder","name":"Ahmad\u0020Alzain","alternateName":"أحمد\u0020الزين","jobTitle":"Founder,\u0020QuotesDone\u0020Technologies","sameAs":["https://quotesdone-technologies.ae/company/"]},"contactPoint":{"@type":"ContactPoint","contactType":"customer\u0020service","availableLanguage":["en","ar"],"url":"https://mubinflow.ae/en/contact.html"},"brand":{"@id":"https://mubinflow.ae/#brand"}},{"@type":"Brand","@id":"https://mubinflow.ae/#brand","name":"MubinFlow","logo":"https://mubinflow.ae/icon-512.png"},{"@type":"WebSite","@id":"https://mubinflow.ae/#website","name":"MubinFlow","url":"https://mubinflow.ae/","inLanguage":["en","ar"],"publisher":{"@id":"https://quotesdone-technologies.ae/#organization"}},{"@type":"WebPage","@id":"https://mubinflow.ae/en/insurance-brokers.html#webpage","url":"https://mubinflow.ae/en/insurance-brokers.html","name":"MubinFlow\u0020-\u0020Insurance\u0020Brokers:\u0020Broker\u0020Software\u0020in\u0020the\u0020UAE","description":"Client\u0020records,\u0020renewal\u0020reminders,\u0020quotations\u0020from\u0020several\u0020insurers,\u0020premiums,\u0020commissions\u0020and\u0020claims,\u0020in\u0020one\u0020system\u0020for\u0020UAE\u0020insurance\u0020brokers.\u0020Sales,\u0020service,\u0020claims,\u0020finance\u0020and\u0020payroll\u0020work\u0020from\u0020the\u0020same\u0020live\u0020data,\u0020with\u0020a\u0020personal\u0020app\u0020for\u0020individual\u0020customers\u0020and\u0020a\u0020portal\u0020for\u0020corporate\u0020clients.\u0020Book\u0020a\u0020demo\u0020of\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers,\u0020set\u0020up\u0020around\u0020your\u0020lines\u0020of\u0020business.","inLanguage":"en","isPartOf":{"@id":"https://mubinflow.ae/#website"},"publisher":{"@id":"https://quotesdone-technologies.ae/#organization"}},{"@type":"FAQPage","@id":"https://mubinflow.ae/en/insurance-brokers.html#faq","inLanguage":"en","isPartOf":{"@id":"https://mubinflow.ae/#website"},"mainEntity":[{"@type":"Question","name":"What\u0020does\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020cover\u0020for\u0020a\u0020UAE\u0020insurance\u0020brokerage?","acceptedAnswer":{"@type":"Answer","text":"MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020is\u0020a\u0020complete\u0020system\u0020for\u0020UAE\u0020insurance\u0020brokers.\u0020The\u0020brokerage\u0020team\u0020works\u0020with\u0020leads,\u0020quotations\u0020from\u0020several\u0020insurers,\u0020client\u0020records,\u0020renewals,\u0020claims,\u0020premiums,\u0020commissions,\u0020finance\u0020and\u0020payroll\u0020in\u0020one\u0020place.\u0020A\u0020client\u0020app,\u0020a\u0020company\u0020portal\u0020and\u0020online\u0020quotes\u0020are\u0020built\u0020in."}},{"@type":"Question","name":"How\u0020does\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020handle\u0020renewals\u0020and\u0020claims?","acceptedAnswer":{"@type":"Answer","text":"MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020flags\u0020upcoming\u0020renewals\u0020early\u0020and\u0020prepares\u0020quotations\u0020for\u0020them.\u0020The\u0020claims\u0020desk\u0020sends\u0020claims\u0020to\u0020insurers,\u0020follows\u0020the\u0020time\u0020limit\u0020set\u0020for\u0020each\u0020service\u0020and\u0020shows\u0020each\u0020claim's\u0020live\u0020status.\u0020Individual\u0020customers\u0020can\u0020start\u0020and\u0020follow\u0020a\u0020claim\u0020in\u0020their\u0020own\u0020insurance\u0020app,\u0020using\u0020the\u0020same\u0020live\u0020data\u0020as\u0020the\u0020brokerage\u0020team."}},{"@type":"Question","name":"What\u0020can\u0020a\u0020broker's\u0020clients\u0020do\u0020for\u0020themselves?","acceptedAnswer":{"@type":"Answer","text":"Individual\u0020customers\u0020use\u0020a\u0020personal\u0020insurance\u0020app\u0020to\u0020pay\u0020premiums\u0020or\u0020instalments,\u0020start\u0020and\u0020follow\u0020claims,\u0020accept\u0020quotes\u0020and\u0020download\u0020documents.\u0020Corporate\u0020clients\u0020use\u0020a\u0020portal\u0020for\u0020HR\u0020and\u0020fleet,\u0020covering\u0020group\u0020medical\u0020members\u0020and\u0020e-cards,\u0020joiner,\u0020leaver\u0020and\u0020newborn\u0020requests,\u0020fleet\u0020changes,\u0020invoices\u0020and\u0020statements."}},{"@type":"Question","name":"How\u0020can\u0020a\u0020prospect\u0020buy\u0020a\u0020policy\u0020online\u0020through\u0020a\u0020broker?","acceptedAnswer":{"@type":"Answer","text":"A\u0020salesperson\u0020sends\u0020each\u0020prospect\u0020a\u0020personal\u0020quote\u0020link\u0020by\u0020WhatsApp,\u0020SMS\u0020or\u0020email.\u0020The\u0020prospect\u0020compares\u0020quotations\u0020from\u0020several\u0020insurers,\u0020chooses\u0020one,\u0020pays\u0020by\u0020card\u0020or\u0020payment\u0020link\u0020and\u0020receives\u0020the\u0020policy\u0020online.\u0020Companies\u0020start\u0020from\u0020a\u0020vehicle\u0020list,\u0020member\u0020census\u0020or\u0020site\u0020schedule,\u0020with\u0020surveys."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MubinFlow","item":"https://mubinflow.ae/en/"},{"@type":"ListItem","position":2,"name":"Insurance\u0020Brokers","item":"https://mubinflow.ae/en/insurance-brokers.html"}]},{"@type":"SoftwareApplication","@id":"https://mubinflow.ae/en/insurance-brokers.html#service","url":"https://mubinflow.ae/en/insurance-brokers.html","inLanguage":"en","provider":{"@id":"https://quotesdone-technologies.ae/#organization"},"description":"Client\u0020records,\u0020renewal\u0020reminders,\u0020quotations\u0020from\u0020several\u0020insurers,\u0020premiums,\u0020commissions\u0020and\u0020claims,\u0020in\u0020one\u0020system\u0020for\u0020UAE\u0020insurance\u0020brokers.\u0020Sales,\u0020service,\u0020claims,\u0020finance\u0020and\u0020payroll\u0020work\u0020from\u0020the\u0020same\u0020live\u0020data,\u0020with\u0020a\u0020personal\u0020app\u0020for\u0020individual\u0020customers\u0020and\u0020a\u0020portal\u0020for\u0020corporate\u0020clients.\u0020Book\u0020a\u0020demo\u0020of\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers,\u0020set\u0020up\u0020around\u0020your\u0020lines\u0020of\u0020business.","name":"MubinFlow\u0020-\u0020Insurance\u0020Brokers","applicationCategory":"BusinessApplication"}]}</script>
 <!-- mf-harden:start -->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">

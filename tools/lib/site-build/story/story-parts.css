@@ -64,11 +64,6 @@ box-shadow:0 0 0 1px var(--line)}
 margin-inline-start:-4px;border-block-end:3px solid var(--accent);
 background:color-mix(in srgb,var(--accent) 24%,transparent);
 mix-blend-mode:multiply;border-radius:8px}
-@media(max-width:39.99rem){
-.sty-wide .sty-glass{aspect-ratio:1}
-.sty-wide .sty-shot{inline-size:var(--zw,240%);max-inline-size:none;
-margin-inline-start:var(--zx);margin-block-start:var(--zy)}
-}
 @media(min-width:64rem){
 .sty-panel{grid-template-columns:minmax(0,1fr) 19rem;column-gap:3.5rem;
 align-items:center}
@@ -122,15 +117,19 @@ inline-size:calc(2.35*var(--one) + 4rem)}
 /* it walks a whole phone at a time, so it rests on whole phones */
 .sty-flow .sty-run ol{animation:sty-walk
 steps(calc(var(--steps) - 1),jump-none) both;
-animation-timeline:--flow;animation-range:contain 4% contain 96%}
-html[dir=rtl] .sty-flow .sty-run ol{animation-name:sty-walk-back}
+animation-timeline:--flow;animation-range:contain 4% contain 96%;
+/* at the end the row closes: two whole phones and a peek of the one
+   before, never empty space beside the last */
+transform:translateX(
+max(var(--walk),min(0px,100cqi - 100%)))}
+html[dir=rtl] .sty-flow .sty-run ol{transform:translateX(
+min(calc(-1*var(--walk)),max(0px,100% - 100cqi)))}
 .sty-flow .sty-note{grid-column:1}
 }
 }
-@keyframes sty-walk{to{transform:translateX(
-calc((2 - var(--steps))*(var(--one) + 2rem)))}}
-@keyframes sty-walk-back{to{transform:translateX(
-calc((var(--steps) - 2)*(var(--one) + 2rem)))}}
+@property --walk{syntax:'<length>';inherits:false;initial-value:0px}
+@keyframes sty-walk{to{--walk:
+calc((2 - var(--steps))*(var(--one) + 2rem))}}
 /* one screen, part by part */
 .sty-lit{max-inline-size:80rem;margin:0 auto 1.5rem}
 .sty-on-phone{display:none}

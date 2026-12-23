@@ -290,7 +290,8 @@ font-weight:500;margin-inline-start:.6rem;letter-spacing:0}
 .sty-set>.sty-desk{aspect-ratio:16/10.4}
 .sty-set>.sty-desk img{block-size:100%;object-fit:contain;
 object-position:50% 0}
-.sty-phone{position:absolute;inset-block-end:0;inline-size:34%;
+.sty-phone{position:absolute;inset-block-end:0;
+inline-size:max(34%,13.5rem);
 max-inline-size:17rem;inset-inline-start:-.25rem}
 .sty-b .sty-phone{inset-inline-start:auto;inset-inline-end:-.25rem}
 .sty-b .sty-set>.sty-phone .sty-shot{aspect-ratio:390/780}
@@ -302,18 +303,24 @@ box-shadow:var(--lift)}
 .sty-turn .sty-shot+.sty-shot{position:absolute;inset:0}
 @media(max-width:39.99rem){
 .sty-say .acts{flex-direction:column;align-items:stretch}
+/* a phone screen stays large enough to read: under the desk, lapping it */
+.sty-set,.sty-b .sty-set{padding-block-end:0}
+.sty-phone,.sty-b .sty-phone{position:relative;z-index:1;
+inline-size:15rem;margin-block-start:-3rem;margin-inline:auto 0}
 }
 @media(min-width:64rem){
 .sty-stage{grid-template-columns:1fr 1fr;gap:3.5rem;
 inline-size:min(100%,96rem);margin-inline:auto}
 .sty-set{perspective:1800px;padding-block-end:4rem}
+/* as tall as the phone beside it, which would else cover the name */
+.sty-set:has(.sty-phone){min-block-size:28rem}
 .sty-a .sty-desk{transform:rotateY(7deg);transform-origin:100% 50%}
 .sty-b .sty-desk{transform:rotateY(-7deg);transform-origin:0 50%}
 html[dir=rtl] .sty-a .sty-desk{transform:rotateY(-7deg);
 transform-origin:0 50%}
 html[dir=rtl] .sty-b .sty-desk{transform:rotateY(7deg);
 transform-origin:100% 50%}
-.sty-phone{inline-size:29%}
+.sty-phone{inline-size:max(29%,13.5rem)}
 }
 @media(prefers-reduced-motion:no-preference){
 .sty-say>*{animation:sty-up .8s cubic-bezier(.16,.8,.14,1) both}
@@ -394,11 +401,6 @@ box-shadow:0 0 0 1px var(--line)}
 margin-inline-start:-4px;border-block-end:3px solid var(--accent);
 background:color-mix(in srgb,var(--accent) 24%,transparent);
 mix-blend-mode:multiply;border-radius:8px}
-@media(max-width:39.99rem){
-.sty-wide .sty-glass{aspect-ratio:1}
-.sty-wide .sty-shot{inline-size:var(--zw,240%);max-inline-size:none;
-margin-inline-start:var(--zx);margin-block-start:var(--zy)}
-}
 @media(min-width:64rem){
 .sty-panel{grid-template-columns:minmax(0,1fr) 19rem;column-gap:3.5rem;
 align-items:center}
@@ -452,15 +454,19 @@ inline-size:calc(2.35*var(--one) + 4rem)}
 /* it walks a whole phone at a time, so it rests on whole phones */
 .sty-flow .sty-run ol{animation:sty-walk
 steps(calc(var(--steps) - 1),jump-none) both;
-animation-timeline:--flow;animation-range:contain 4% contain 96%}
-html[dir=rtl] .sty-flow .sty-run ol{animation-name:sty-walk-back}
+animation-timeline:--flow;animation-range:contain 4% contain 96%;
+/* at the end the row closes: two whole phones and a peek of the one
+   before, never empty space beside the last */
+transform:translateX(
+max(var(--walk),min(0px,100cqi - 100%)))}
+html[dir=rtl] .sty-flow .sty-run ol{transform:translateX(
+min(calc(-1*var(--walk)),max(0px,100% - 100cqi)))}
 .sty-flow .sty-note{grid-column:1}
 }
 }
-@keyframes sty-walk{to{transform:translateX(
-calc((2 - var(--steps))*(var(--one) + 2rem)))}}
-@keyframes sty-walk-back{to{transform:translateX(
-calc((var(--steps) - 2)*(var(--one) + 2rem)))}}
+@property --walk{syntax:'<length>';inherits:false;initial-value:0px}
+@keyframes sty-walk{to{--walk:
+calc((2 - var(--steps))*(var(--one) + 2rem))}}
 /* one screen, part by part */
 .sty-lit{max-inline-size:80rem;margin:0 auto 1.5rem}
 .sty-on-phone{display:none}
@@ -812,12 +818,11 @@ checked><span>A claim</span></label><label><input type="radio" name="sty-rec"
 id="rec-person"><span>A client</span></label><label><input type="radio"
 name="sty-rec" id="rec-company"><span>A company</span></label></div>
 <div class="sty-panels">
-<div class="sty-panel p-claim"><figure class="sty-view sty-wide"
-style="--zw:240%;--zx:-4.2%;--zy:0.0%"><div class="sty-glass"><div
-class="sty-shot " dir="ltr"><picture><source type="image/webp"
-srcset="/assets/sty-view-claim-broker-half.webp 1280w,
+<div class="sty-panel p-claim"><figure class="sty-view sty-wide"><div
+class="sty-glass"><div class="sty-shot " dir="ltr"><picture><source
+type="image/webp" srcset="/assets/sty-view-claim-broker-half.webp 1280w,
 /assets/sty-view-claim-broker.webp 2560w" sizes="(min-width: 64rem) 62vw,
-240vw"></source><img src="/assets/sty-view-claim-broker.webp" width="2560"
+100vw"></source><img src="/assets/sty-view-claim-broker.webp" width="2560"
 height="1640" alt="Gives your brokerage team a shared home for sales, service,
 claims and finance work." loading="lazy"></picture><i class="sty-ring"
 aria-hidden="true"
@@ -839,12 +844,11 @@ class="sty-ring" aria-hidden="true"
 style="inset-inline-start:29.23%;inset-block-start:90.43%;inline-size:16.68%;block-size:4.36%;--n:1"></i></div></div><figcaption>Lets
 your customers start an insurance claim and follow its progress from their own
 app.</figcaption></figure></div>
-<div class="sty-panel p-person"><figure class="sty-view sty-wide"
-style="--zw:240%;--zx:-13.2%;--zy:-6.9%"><div class="sty-glass"><div
-class="sty-shot " dir="ltr"><picture><source type="image/webp"
-srcset="/assets/sty-view-person-broker-half.webp 1280w,
+<div class="sty-panel p-person"><figure class="sty-view sty-wide"><div
+class="sty-glass"><div class="sty-shot " dir="ltr"><picture><source
+type="image/webp" srcset="/assets/sty-view-person-broker-half.webp 1280w,
 /assets/sty-view-person-broker.webp 2560w" sizes="(min-width: 64rem) 62vw,
-240vw"></source><img src="/assets/sty-view-person-broker.webp" width="2560"
+100vw"></source><img src="/assets/sty-view-person-broker.webp" width="2560"
 height="1640" alt="Gives your brokerage team a shared home for sales, service,
 claims and finance work." loading="lazy"></picture><i class="sty-ring"
 aria-hidden="true"
@@ -864,12 +868,11 @@ class="sty-ring" aria-hidden="true"
 style="inset-inline-start:8.46%;inset-block-start:31.03%;inline-size:83.08%;block-size:3.27%;--n:1"></i></div></div><figcaption>Lets
 your customers start an insurance claim and follow its progress from their own
 app.</figcaption></figure></div>
-<div class="sty-panel p-company"><figure class="sty-view sty-wide"
-style="--zw:156%;--zx:-30.2%;--zy:0.0%"><div class="sty-glass"><div
-class="sty-shot " dir="ltr"><picture><source type="image/webp"
-srcset="/assets/sty-view-company-broker-half.webp 1280w,
+<div class="sty-panel p-company"><figure class="sty-view sty-wide"><div
+class="sty-glass"><div class="sty-shot " dir="ltr"><picture><source
+type="image/webp" srcset="/assets/sty-view-company-broker-half.webp 1280w,
 /assets/sty-view-company-broker.webp 2560w" sizes="(min-width: 64rem) 62vw,
-240vw"></source><img src="/assets/sty-view-company-broker.webp" width="2560"
+100vw"></source><img src="/assets/sty-view-company-broker.webp" width="2560"
 height="1640" alt="Gives your brokerage team a shared home for sales, service,
 claims and finance work." loading="lazy"></picture><i class="sty-ring"
 aria-hidden="true"
