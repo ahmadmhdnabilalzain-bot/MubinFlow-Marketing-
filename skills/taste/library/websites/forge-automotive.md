@@ -88,7 +88,8 @@ Lighting, Exhaust, Protection. Words left (a small "SERVICE" label, the
 name, two or three lines, a button), photo right, half the screen each.
 The words scroll as a page does; the next photo rises from below and
 covers the last with a hard edge. Each name fills letter by letter as it
-arrives (f-bodystyling, f-wheels).
+arrives (f-bodystyling, f-wheels). Nothing snaps: stop mid-change and the
+two photos stay split across the right half until the scroll moves again.
 
 **7. Ordinary / Ends Here (12 percent).** "Ordinary" fills; then a red
 sports car seen from straight above rises between two black four-wheel
