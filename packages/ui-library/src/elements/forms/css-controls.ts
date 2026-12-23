@@ -91,7 +91,7 @@ var(--mf-shadow-3);transition:transform .15s cubic-bezier(.34,1.56,.64,1);}
 transform:scale(1.12);}
 .mfe-range input:active::-webkit-slider-thumb{box-shadow:0 0 0 6px
 var(--mf-glow),var(--mf-shadow-3);}
-.mfe-range input:focus-visible{outline:0;}
+.mfe-range input:focus-visible{outline:3px solid transparent;}
 .mfe-range input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px
 var(--mf-focus),var(--mf-shadow-3);}
 [dir="rtl"] .mfe-range{--mfe-dir:to left;}

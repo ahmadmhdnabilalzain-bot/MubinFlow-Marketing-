@@ -16,6 +16,17 @@ function norm(s: string): string {
   return s.toLowerCase().replace(/\s+/g, " ");
 }
 
+/** Latin words start a word ("spa" is not in "spare"); a short one is
+ *  also the whole word, plural allowed. Arabic words join their
+ *  prefixes, so they match anywhere. */
+function carries(text: string, word: string): boolean {
+  const w = norm(word);
+  if (!/^[a-z]/.test(w)) return text.includes(w);
+  const safe = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const end = w.length <= 4 ? "(?:e?s)?(?![a-z])" : "";
+  return new RegExp(`(?<![a-z])${safe}${end}`).test(text);
+}
+
 const GENERIC = ["clinic", "restaurant", "centre", "center", "services",
   "trading", "company", "studio", "shop", "store"];
 
@@ -25,7 +36,7 @@ function weight(word: string): number {
 }
 
 function leafScore(leaf: Leaf, text: string): [number, string[]] {
-  const hits = leaf.activities.filter((w) => text.includes(norm(w)));
+  const hits = leaf.activities.filter((w) => carries(text, w));
   const score = hits.reduce((n, w) => n + weight(w), 0);
   return [score, hits];
 }
@@ -33,7 +44,7 @@ function leafScore(leaf: Leaf, text: string): [number, string[]] {
 function findCity(place: string): [CityId | null, string[]] {
   const text = norm(place);
   for (const c of CITIES) {
-    const word = CITY_WORDS[c.id].find((w) => text.includes(norm(w)));
+    const word = CITY_WORDS[c.id].find((w) => carries(text, w));
     if (word) return [c.id, [`place text carries "${word}"`]];
   }
   return [null, ["no city found in the place text"]];

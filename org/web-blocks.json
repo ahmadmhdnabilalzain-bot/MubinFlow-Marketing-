@@ -3811,7 +3811,8 @@
       "rtl": {
         "supported": true,
         "how": [
-          "Pointer x is mirrored in RTL pages."
+          "Pointer x is read as it is, so the effect follows the",
+          "cursor in RTL pages too."
         ]
       },
       "fallback": [
