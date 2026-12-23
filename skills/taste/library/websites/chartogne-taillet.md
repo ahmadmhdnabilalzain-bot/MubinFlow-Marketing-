@@ -227,3 +227,12 @@ to buy.
 Owed before this is complete: tablet past the gate (no further rental: the
 credit was below what the tool requires). Not seen, and why: the other
 plots' pages (same layout), phone plot reading page, hover on links.
+
+## Where this stands
+
+Second look, 2026-12-23: not begun. No recording was fetched or cut, so no
+sheet was made or opened and nothing above is checked. `studied` stays unset.
+
+- Still open: everything, and the study's own debt (tablet past the gate).
+- Next step: `kept fetch` for chartogne-taillet (desktop 819 MB, phone 43 MB
+  and three return files), cut with tools/visit-shots.mjs, read every sheet.

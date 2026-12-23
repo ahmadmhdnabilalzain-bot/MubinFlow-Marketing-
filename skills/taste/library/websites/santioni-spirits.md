@@ -43,28 +43,34 @@ First screen after entering, nobody touching: 38 to 54 s desktop (16 s),
 phone 33 to 47 s. The white liquid keeps boiling in a cel-animation loop,
 drops leaving and rejoining; the dark streaks drift; the title is still.
 
-The comic, by scroll (desktop seconds):
+The comic, by scroll (desktop seconds). Items 1 to 11 were re-read from the
+sheets by the second look up to 238 s; 12 on is the first study's account.
 
-1. 54 to 60: the liquid spreads to full width and becomes paper; a hooded
-   figure rises into the panel.
-2. 60 to 76: it walks in white mist; two inset panels slide in from the
-   sides; caption boxes type in.
-3. 76 to 86: a long-haired profile; an engraved moon drifts up past it.
-4. 90 to 110: the figure on stone steps under a red moon; the steps split
-   into depth layers; an inset shows bare feet walking.
-5. 110 to 126: it walks toward a huge red-brown disc with a turning brush
-   swirl.
-6. 126 to 147: a full-width dark red panel and a grey hand reaching in.
-7. 147 to 160: a black figure against a red disc inside a round doorway of
-   columns.
-8. 160 to 174: reed-like hatching floods the screen from white to black.
-9. 174 to 200: a red colonnade; three small bottles far off are the only
-   other colour; close eyes slide across; the figure walks in.
-10. 200 to 242: a white page with a red wall: the figure at a plinth with
-    three bottles (blue, green, yellow); the bottles come forward; a hand
-    tips the blue one and fills a cocktail glass.
-11. 244 to 260: it sits by a column and drinks; the robe turns blue from
-    the bottom up (about 1 s).
+1. 54 to 60: the liquid spreads to full width and becomes paper; an inked
+   panel tilts in and a hooded figure rises into it.
+2. 60 to 76: it walks in boiling mist; from 66 two inset panels slide in from
+   the sides; caption boxes type in from 67.
+3. 76 to 90: a long-haired profile; an engraved moon drifts up past it.
+4. 89 to 105: the figure on stone steps before a dark red disc; at about 100
+   the steps part into depth layers and an inset shows bare feet walking.
+5. 105 to 125: it nears a huge red-brown disc with a turning brush swirl,
+   while the hatched floor ripples.
+6. 126 to 142: a full-width dark red hatched panel and a grey hand reaching
+   in ("his hand draws forward"); the red then fills most of the screen.
+7. 142 to 158: a black figure with flying hair on a bright red disc inside a
+   round white doorway of columns.
+8. 158 to 171: upright reed-like strokes rise from below and flood the screen
+   from white to black.
+9. 172 to 199: a red colonnade rises out of the black, three tiny bottles far
+   off the only other colour; an inset of close eyes slides up (177 to 189);
+   from 188 the figure walks in from the bottom edge.
+10. 199 to 224: an inset of bare feet, then a white page with a red wall: the
+    figure by a plinth with three bottles (blue, green, yellow). The bottles
+    then rise large on a white table; the blue one floats, ringed by drops.
+11. 224 to 238 and on: a hand tips the blue bottle and fills a cocktail
+    glass; a round "HOLD & POUR" prompt then follows the pointer (from 234).
+    Then, not re-read: it sits by a column and drinks; the robe turns blue
+    from the bottom up (about 1 s).
 12. 260 to 285: its eyes turn from brown to blue (0.5 s), it falls through a
     white torrent, two columns crack and shed pieces.
 13. 286 to 305: the title draws again on red among floating stones.
@@ -222,3 +228,18 @@ small on desktop.
 Owed before this is complete: tablet past the gate, a second try of the
 middle item and of Legal (no further rental: the credit was below what the
 tool requires). Not seen, and why: what each "hold" prompt changes.
+
+## Where this stands
+
+Second look, 2026-12-23, not finished. `studied` stays unset.
+
+- Sheets opened of made: desktop main walk 112 of 175; phone walk 0 of 78;
+  the three return recordings (study-c 070, 073, 078) not opened. No
+  close-ups cut. Sections other than 3 are the first study's, not checked.
+- The flat colour screens at 0 to 1 s and 18 to 28 s of the desktop walk are
+  the recorder's blank page between clips, not the site.
+- Still open: desktop sheets 113 to 175, all phone sheets, the return files,
+  close-ups; then a visit for the tablet past the gate, the middle menu
+  item, Legal, the hold prompts (hold against scroll), keys and drag, sound.
+- Next step: cut santioni-spirits-desktop.mp4 again with
+  tools/visit-shots.mjs and go on from sheet 113 (about 238 s).

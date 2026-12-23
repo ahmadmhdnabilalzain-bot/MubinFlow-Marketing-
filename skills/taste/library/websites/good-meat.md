@@ -259,3 +259,16 @@ A cheap version would be a three-column feature grid with stock food.
 Owed before this is complete: one story page (no second rental: the credit
 was below what the tool requires). Not seen, and why: legal texts (the link
 did not open), Process and Purpose on the phone.
+
+## Where this stands
+
+Second look, 2026-12-23. `studied` stays unset until the return visit.
+
+- Sheets opened of made: desktop walk 81 of 81, phone walk 6 of 6. Return
+  files 038, 046, 053 (desktop) and 063 (phone) read at one picture a
+  second; close-ups cut at thirty for menu, page change, arrow, words, play.
+- Still open (visit): one story page; the legal texts; Process and Purpose
+  scrolled on the phone; the phone submenu; the tablet; hover of text and
+  footer links and Subscribe; an FAQ question opened; the Contact choices;
+  the Careers carousel arrows; the Eat play button; keys and drag.
+- Next step: that visit, then the table and the mark.

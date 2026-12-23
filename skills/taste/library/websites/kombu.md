@@ -238,3 +238,15 @@ Faults a visitor meets: the cart does not load and the blog link is broken.
 
 Not seen, and why: two of the four flavour pages (same layout), the inner
 pages on the phone and tablet, sound (the site has none to switch).
+
+## Where this stands
+
+Second look, 2026-12-23. `studied` stays unset until the return visit.
+
+- Sheets opened of made: desktop walk 61 of 61, phone walk 13 of 13. Return
+  files 005, 012, 019, 026, 030 read at one picture a second; close-ups cut
+  at thirty for change, page change, add to cart, menu, footer, cart, swipe.
+- Still open (visit): inner pages on phone and tablet; the other two flavour
+  pages; flavour tile and mixed case hover and press; dots and arrows;
+  keys and drag; the French switch; the tablet beyond the first screen.
+- Next step: that visit, then the table and the mark.
