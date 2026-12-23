@@ -54,7 +54,7 @@ describe("a sample testimonial", () => {
     for (const t of quoting) {
       const r = marketingTemplateRender(t.id, { site: formData(),
         settings: { lang } });
-      expect(r.body, t.id).toContain("<section");
+      expect(r.body, t.id).toContain('<div class="mt');
       expect(figures(r.body), t.id).toEqual([]);
       expect(r.body, t.id).not.toMatch(LABEL);
     }
