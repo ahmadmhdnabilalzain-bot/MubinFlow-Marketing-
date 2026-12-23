@@ -47,11 +47,12 @@ function store(orderFile, step) {
 
 /** The draft step of `ask` replayed when already answered. Review and
  * adjust are asked afresh: an unreadable one must not be replayed. */
-const askOnce = (kept, seen) => (ask) => async (c) => {
+const askOnce = (kept, seen) => (ask, { same } = {}) => async (c) => {
   if (c.step !== 'draft') return seam(() => ask(c));
   const asked = sha(['ask', c.model, c.system, c.task]);
   // the same words asked twice in one run are two answers, not one
-  seen.set(asked, (seen.get(asked) ?? 0) + 1);
+  // (`same`: an answer to be kept for the run, such as a page's shader)
+  seen.set(asked, same ? 1 : (seen.get(asked) ?? 0) + 1);
   const key = `${asked}-${seen.get(asked)}`;
   const have = kept.read(key);
   if (have) return have;

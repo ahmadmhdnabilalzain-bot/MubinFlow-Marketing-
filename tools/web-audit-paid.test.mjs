@@ -81,3 +81,17 @@ test('a held page draft is paid for once', async () => {
   assert.match(b.message, /held/);
   assert.equal(count(log, 'ask'), 1);
 });
+
+test('an answer kept for the run is asked once, however often', async () => {
+  const { paidOnce } = await import('./lib/website-paid.mjs');
+  const f = put();
+  let asked = 0;
+  const ask = async () => { asked += 1; return { text: 'shader' }; };
+  await paidOnce(f, 'website-build', async (paid) => {
+    const q = { step: 'draft', model: 'm', system: 's', task: 't' };
+    await paid.ask(ask, { same: true })(q);
+    await paid.ask(ask, { same: true })(q);
+    return { records: [] };
+  });
+  assert.equal(asked, 1);
+});

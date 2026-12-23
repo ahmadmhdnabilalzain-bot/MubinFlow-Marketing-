@@ -282,8 +282,9 @@ export function buildMaker(deps = {}) {
       job:
       ctx.jobNumber, step: 'website-build-shader-author', role: ROLE,
     service: 'website', root: deps.jobsRoot, spend: ctx.order.spend },
-    () => (deps.shaderAsk ?? claudeAsk)({ step: 'draft', model:
-      deps.shaderModel ?? 'claude-sonnet-5-6', task: req.prompt,
+    () => paid.ask(deps.shaderAsk ?? claudeAsk, { same: true })({
+      step: 'draft', model: deps.shaderModel ?? 'claude-sonnet-5-6',
+      task: req.prompt,
     system: 'You write GLSL ES 3.00 fragment shaders for a UAE web page.',
     }))).text;
     const qa = (f) => (deps.qa ?? siteQaFaults)(f,
