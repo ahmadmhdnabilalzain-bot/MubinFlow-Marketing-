@@ -11,6 +11,7 @@ import {
 } from "./schedule-core";
 import type { JobEnv } from "./jobs";
 import { attach, tiktokReady } from "./schedule-media";
+import { postHolds } from "./schedule-post-release";
 import * as say from "./schedule-order-texts";
 
 /** What the queue's post handler found, taken into the order's state.
@@ -60,6 +61,10 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
     gateCtx({ ...r, s: { ...s, sent: Object.fromEntries(Object.entries(
       s.sent).filter(([id]) => id !== body.piece)) } }))[0]!;
   if (!gate.clear) return refuse(gate.findings.map((f) => f.code));
+  const holds = await postHolds(e, { client, order, piece: body.piece,
+    platform: body.platform, words: x.caption, fingerprint: x.fingerprint,
+    how: s.approvals[body.piece]!.how, at });
+  if (holds.length) return refuse(holds);
   const m = await attach(e.records, p.zernio, client, x.media ?? []);
   const base = { content: x.caption, idempotencyKey:
     `${client}:${body.piece}:${body.accountId}`, platforms: [{ platform:
