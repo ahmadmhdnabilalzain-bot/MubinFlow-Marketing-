@@ -15,9 +15,9 @@ first. Nothing else moves but mends already begun; no social work at all.
   a hover or page change). The owner stopped Gemini here (5al); accounts
   it wrote are kept as a help only. Brief docs/briefs/w-sector-bar.md;
   list org/sector-bar.json; what a study holds: docs/briefs/attachments/
-  site-study-list.md. 1 of 54 has passed its second look (Lando
-  Norris; Igloo went back). tools/site-study-pass.mjs refuses early marks. A site passes only
-  when every sheet of its main and phone walks was opened.
+  site-study-list.md. 1 of 54 has passed (Lando Norris; Igloo went back):
+  tools/site-study-pass.mjs refuses a mark while a point is open or a
+  sheet of its main or phone walk was not opened.
 - Lanes claude/w-sector-bar-*. Writing: study-a2 Tracing Art, -b2
   Terminal, -b3 Navigate and Autopilot, -f climate, -h ZettaJoule, -h2
   Anduril, General Fusion, Hanwha, -j finance. Checking (they set
