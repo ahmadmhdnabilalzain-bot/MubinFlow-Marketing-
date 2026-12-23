@@ -1,0 +1,14 @@
+W-AUDIT-LINE, scope tools-site: live run through the real order port,
+makers and generation loop; model, picture and filing stand-ins.
+No paid call, no deploy, no message.
+
+held, tick 1: website-concept-pictures: review held (4ts): the draft is not 
+final; draft calls 1, pictures made 1
+held, tick 2, a new port: website-concept-pictures: review held (4ts): the 
+draft is not final; draft calls 1, pictures made 1
+review opened: filed; draft calls 1, pictures made 2
+order now stands at ready-to-judge (website-concept-pictures)
+
+Tests run and passed with this change: the site, web and website test
+files up to web-scroll-block (880), then the shader pointer, website,
+generation loop and pre-make files (121).
