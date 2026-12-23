@@ -79,6 +79,13 @@ export type Order = {
   buyer: Buyer;
   merchantRef: string;
   state: OrderState;
+  /** Paid in cash or by card at the door; no online page. */
+  payment?: "on-delivery";
+  confirmedAt?: string;
+  confirmKey?: string;
+  /** A hash of the connection it came from, to cap open orders. */
+  from?: string;
+  cancelledBy?: "shop" | "lapsed";
   /** The payment door's own reference; never card data. */
   payRef?: string;
   /** The door's hosted page for that reference. */

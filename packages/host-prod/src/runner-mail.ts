@@ -87,7 +87,8 @@ export async function mailCounts(db: SqlRunner) {
 async function one(h: ProdHost, t: MailTransport, id: string, row: Row,
   out: DrainOut): Promise<void> {
   const now = h.time.ms(), at = h.time.iso(), db = h.db;
-  const urgent = row.reason === "site-live" || row.reason === "team-alert";
+  const urgent = row.reason === "site-live" || row.reason === "team-alert"
+    || row.reason === "visitor-reply";
   if (quietAt(new Date(now)) && !urgent) {
     out.held += 1; return;
   }
