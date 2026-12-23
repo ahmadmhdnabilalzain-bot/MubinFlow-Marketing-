@@ -4,12 +4,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { shotFiles } from './brief.mjs';
-import { GROUPS, lookShas, makePart, PARTS } from './build.mjs';
+import { GROUPS, cssOf, lookShas, makePart, PARTS } from './build.mjs';
+import { captureShots, screenList, shotsOf } from './capture.mjs';
+import { clearCarried, heldFaults } from './carried.mjs';
 import { baselineOf, faultsOf, measure, returnsOf } from './checks.mjs';
 import { directionsOf } from './directions.mjs';
 import { dirOf, fileRecord, guideFaults, lastOf, load } from './order.mjs';
-import { readOf, workOf } from './read.mjs';
+import { readOf, workOf, worldsOf } from './read.mjs';
 import { directorReview, pointsOf, ROUNDS } from './review.mjs';
+import { forget } from './seat.mjs';
 
 const seen = (rows) => ({ screens: rows.map((r) => ({ ...r,
   file: r.file })) });
@@ -50,6 +53,40 @@ async function approved(ctx, rows) {
   return pointsOf(returned, left);
 }
 
+/** Every screen at phone width, English, light and dark, as it is now. */
+async function nowShots(ctx) {
+  const rows = await captureShots({ worlds: worldsOf(ctx.file),
+    css: cssOf(ctx.file), outDir: workOf(ctx.file, 'held'), log: ctx.log,
+    shots: shotsOf(screenList(), { ...ctx.only, langs: ['en'],
+      widths: [390] }) });
+  return rows.map((r) => ({ name: `${r.name}.jpg`,
+    bytes: fs.readFileSync(r.file) }));
+}
+
+/** The faults held on the direction, mended in the screens or no pass. */
+async function mended(ctx) {
+  let round = 0;
+  const look = async (held) => {
+    round += 1;
+    const ids = held.map((_, i) => `f${i + 1}`);
+    const said = await directorReview(ctx, {
+      step: `app-judging-held-${round}`, ids, files: await nowShots(ctx),
+      what: 'Finished screens of our client app. Earlier faults of the '
+        + `direction they follow:\n${held.map((f, i) => `f${i + 1}: ${f}`)
+          .join('\n')}`,
+      ask: 'For each earlier fault, list what of it still stands in these '
+        + 'screens; an empty list means it is mended.' });
+    return held.filter((_, i) => said[`f${i + 1}`].length);
+  };
+  try {
+    return await clearCarried(heldFaults(ctx.file), { look,
+      remake: (list) => makePart(ctx, 'system', list) });
+  } catch (e) {
+    for (let n = 1; n <= round; n += 1) forget(ctx, `app-judging-held-${n}`);
+    throw e;
+  }
+}
+
 function keepShown(ctx, rows) {
   const dir = path.join(dirOf(ctx.file), 'shown');
   fs.mkdirSync(dir, { recursive: true });
@@ -65,7 +102,7 @@ function keepShown(ctx, rows) {
 
 export async function judgeScreens(ctx) {
   const first = await measure(ctx, { log: ctx.log });
-  const points = await approved(ctx, first.rows);
+  const points = [...await approved(ctx, first.rows), ...await mended(ctx)];
   // a stylesheet made again is checked again over the whole app
   const last = points.length ? await measure(ctx, { log: ctx.log }) : first;
   const open = returnsOf(faultsOf([...last.rows, ...last.probed],

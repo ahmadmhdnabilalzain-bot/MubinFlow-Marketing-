@@ -2,6 +2,7 @@
 // screens, group by group, as stylesheets over the app's real screens.
 import fs from 'node:fs';
 import path from 'node:path';
+import { heldFaults } from './carried.mjs';
 import { data, OWNER_BAR, screenText, shotFiles }
   from './brief.mjs';
 import { ROOT } from './capture.mjs';
@@ -62,11 +63,15 @@ const offered = async () => `${data('our library of web blocks, 3D, motion '
   + 'and shaders', await pieceLines())}\nA stylesheet cannot mount one: take `
   + 'the ideas, build them in CSS, and name in a comment the ids you drew on.';
 
+const mend = (held) => (held.length ? `\n\n${data('faults the creative '
+  + 'director still holds on this direction: mend every one', held.join('\n'))}`
+  : '');
+
 async function taskOf(ctx, part, faults) {
   const d = picked(ctx.file);
   const head = `The owner's words:\n${OWNER_BAR}\n\nThe direction he picked: `
     + `${d.name}. ${d.idea}\n\n${data('the approved design page', d.html)}`
-    + `\n\n${await offered()}`;
+    + `\n\n${await offered()}${mend(heldFaults(ctx.file))}`;
   const again = faults.length ? `\n\nYour stylesheet was returned. Fix `
     + `these:\n${faults.map((f) => `- ${f}`).join('\n')}\n\n${data(
       'your stylesheet', fs.readFileSync(partFile(ctx.file, part), 'utf8'))}`

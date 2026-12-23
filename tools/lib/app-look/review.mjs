@@ -13,15 +13,17 @@ const SYSTEM = 'You are the creative director. You look at the pictures '
   + 'with one JSON object only.';
 
 /** { id: [fault] } for the parts named; an empty list passes. */
-export async function directorReview(ctx, { step, what, ids, files, ask }) {
+export async function directorReview(ctx, { step, what, ids, files, ask,
+  describe }) {
   const out = await askJson(ctx, { step, role: DIRECTOR, judging: true,
     system: SYSTEM, files, task: `${what}\n\n${ask}\n\nThe owner's bar, in `
     + `his words:\n${OWNER_BAR}\n\nName only faults that must be fixed `
     + 'before the owner sees it: each one concrete, with its place. Answer '
-    + `{"faults": {${ids.map((i) => `"${i}": ["..."]`).join(', ')}}}; an `
-    + 'empty list passes that part.' });
-  return Object.fromEntries(ids.map((id) => [id,
+    + `{"faults": {${ids.map((i) => `"${i}": ["..."]`).join(', ')}}${describe
+      ? ', "shows": {"id": "..."}' : ''}}; an empty list passes that part.` });
+  const faults = Object.fromEntries(ids.map((id) => [id,
     (out.faults?.[id] ?? []).map(String)]));
+  return describe ? { faults, shows: out.shows ?? {} } : faults;
 }
 
 /** The record's points: what was returned, with no words of it. A part

@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { arabicSample, brandLines, data, OWNER_BAR, screenText, shotFiles }
   from './brief.mjs';
+import { keepHeld } from './carried.mjs';
 import { checkComp } from './comp-checks.mjs';
 import { shaderLines } from './library.mjs';
 import { dirOf, fileRecord, guideFaults, load, sha } from './order.mjs';
@@ -69,7 +70,9 @@ const PAGE_RULES = 'Answer with ONE whole HTML document and nothing else. '
 async function pageOf(ctx, d, others, faults, last) {
   const read = readOf(ctx.file);
   const again = faults.length ? `\n\nYour page was returned. Fix these and `
-    + `change nothing else:\n${faults.map((f) => `- ${f}`).join('\n')}\n\n`
+    + `change nothing else:\n${faults.map((f) => `- ${f}`).join('\n')}\n`
+    + 'Mend them within your own stated idea; borrow nothing of the other '
+    + 'two directions.\n\n'
     + `${data('your page', last)}` : '';
   const text = await askSeat(ctx, { step: `app-directions-${d.id}${
     faults.length ? '-repair' : ''}`, role: MAKER, system: SYSTEM,
@@ -96,29 +99,50 @@ const pictures = (work) => IDS.flatMap((id) => ['light', 'dark'].map((t) => (
   { name: `direction-${id}-${t}.jpg`, bytes: work[id].shots[t] })))
   .filter((f) => f.bytes);
 
-const review = (ctx, work, round) => directorReview(ctx, {
+/** Each direction is judged against its own idea, not the others'. */
+export const reviewAsk = (briefs) => 'Judge each direction against its own '
+  + 'stated idea, never by the material or movement of another:\n'
+  + `${briefs.map((d) => `"${d.id}": ${d.idea}`).join('\n')}\nFor each: `
+  + 'does the picture show that idea, would a top product company release '
+  + 'it, is it unlike the other two, is anything cut off, unreadable or '
+  + 'generic? Under "shows" give each one plain sentence for the owner '
+  + 'saying only what its picture shows.';
+
+const review = (ctx, briefs, work, round) => directorReview(ctx, {
   step: `app-directions-review-${round}`, ids: IDS, files: pictures(work),
   what: 'Three directions for the look of our client app, each shown in '
-    + 'light and dark at phone width.',
-  ask: 'For each: is it clearly unlike the other two, would a top product '
-    + 'company release it, is anything cut off, unreadable or generic?' });
+    + 'light and dark at phone width.', ask: reviewAsk(briefs),
+  describe: true });
 
 /** The creative director's rounds over the three. */
 async function judged(ctx, briefs, work) {
   const returned = new Set();
   let left = [];
+  let said;
   for (let round = 1; round <= ROUNDS + 1; round += 1) {
-    const faults = await review(ctx, work, round);
-    left = IDS.filter((id) => faults[id].length);
+    said = await review(ctx, briefs, work, round);
+    left = IDS.filter((id) => said.faults[id].length);
     if (!left.length || round > ROUNDS) break;
     for (const id of left) {
       returned.add(id);
       const d = briefs.find((b) => b.id === id);
-      work[id] = await made(ctx, d, othersOf(briefs, id), faults[id],
+      work[id] = await made(ctx, d, othersOf(briefs, id), said.faults[id],
         work[id].html);
     }
   }
-  return pointsOf([...returned], left);
+  keepHeld(ctx.file, said.faults);
+  return { points: pointsOf([...returned], left),
+    shown: published(briefs, [...returned], said.shows) };
+}
+
+/** A direction made again is described by what its picture now shows. */
+export function published(briefs, returned, shows) {
+  return briefs.map((d) => {
+    if (!returned.includes(d.id)) return d;
+    const idea = String(shows[d.id] ?? '').trim();
+    if (!idea) throw new Error(`the director says nothing of ${d.id}`);
+    return { ...d, idea };
+  });
 }
 
 const othersOf = (briefs, id) => briefs.filter((b) => b.id !== id)
@@ -142,8 +166,8 @@ export async function makeDirections(ctx) {
     work[d.id] = await made(ctx, d, othersOf(briefs, d.id));
     ctx.log(`direction ${d.id}: ${work[d.id].faults.length} check faults`);
   }
-  const points = await judged(ctx, briefs, work);
-  const kept = keep(ctx.file, briefs, work);
+  const { points, shown } = await judged(ctx, briefs, work);
+  const kept = keep(ctx.file, shown, work);
   fs.writeFileSync(path.join(dirOf(ctx.file), 'docs', 'app-directions.json'),
     `${JSON.stringify({ directions: kept }, null, 1)}\n`);
   const bare = guideFaults(ctx.file, load(ctx.file), 'app-directions');
