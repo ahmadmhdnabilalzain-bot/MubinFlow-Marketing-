@@ -35,7 +35,8 @@ Not on this site: home/list/item pages, about, contact, buying, legal.
 
 - A soft blue disc on white with the molecule mark, rings pulsing outward.
   In rec-001 a small white square with a ring of thin arcs sits on it
-  (3.1 to 9.0 s); the main walk and both phone takes do not show it.
+  (3.1 to 9.0 s); the main walk and both phone takes do not show it. A
+  grey block also sits behind the Start button in rec-001.
 - The loader leaves by a cut to the sky (main walk 5.9 s); after a reload it
   opens as a circle from the centre (227.2 to 228.5 s, about 1.3 s).
 - Loading took about 7 s in rec-001 and about 5 s in the main and phone
@@ -80,7 +81,9 @@ text inside a panel, so scroll share does not apply.
 
 The tests on the labels: Gut has two (Food Sensitivity, Gut Zoomer),
 Cardiovascular one (Cardio Zoomer), Hormones one (Hormone Zoomer),
-Longevity three.
+Neurology two (Neural Zoomer, Neurotransmitters), Toxins one (Toxins
+Panel), Genetics one (Genetics Testing Suite), Longevity three (Oxidative
+Stress, Nutrition, Autoimmunity).
 
 ## 4. Models and scenes
 
@@ -213,6 +216,8 @@ they reported, biomarkers with values and up or down badges, what the
 pattern means, and a supplement plan with doses; then who should consider
 the test and what it measures (a marker count in the headline). Written for
 practitioners, not patients. Order: who, body, system, test, case, facts.
+A copy slip on the heart case: its supplement heading reads
+"Neuroprotective Support Protocol".
 
 ## 16. How it sells
 
@@ -287,8 +292,15 @@ the tests in a table.
 ## Second look
 
 2026-12-23, lane r13. Sheets opened, at most eight at once: desktop 119 of
-119 sheets, phone 10 of 10 sheets. One return visit (RTX 6000 Ada), looked
-at in overview sheets and in windows around each action, not frame by frame.
+119 sheets, phone 10 of 10 sheets. One return visit (RTX 6000 Ada).
+
+Every kept recording then opened whole at one picture a second (standing
+pictures dropped):
+
+- rec-001-desktop: 22 of 22 sheets;
+- rec-040-phone: 5 of 5 sheets;
+- r13-001-desktop: 9 of 9 sheets;
+- r13-015-tablet: 4 of 4 sheets.
 
 | What | Result |
 |---|---|
@@ -301,6 +313,4 @@ at in overview sheets and in windows around each action, not frame by frame.
 
 Unseen: the sound itself (no one on this work can listen); whether the card
 films are video files or live; the sample report behind the QR code (not
-scanned); the other four areas' panels; the older long recording rec-001
-beyond the windows 0 to 12, 96 to 104, 259 to 265 and 276 to 284 s, and
-about half of rec-040.
+scanned); the test panels of Neurology, Toxins, Genetics and Longevity.

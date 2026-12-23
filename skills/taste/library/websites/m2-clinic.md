@@ -52,8 +52,9 @@ other service pages, first visit, tax deduction, FAQ.
 2. Area tabs. Therapy, Surgery, Orthodontics, Prosthodontics swap model,
    headline and facts (about 0.5 s): the words fade while a flat light plate
    wipes the old model away and uncovers the new. Each model has the same
-   sweep: the jaw opens a window on roots and an implant; braces turn into
-   clear aligners; the crown lifts off a prepared tooth.
+   sweep and its own two-ended slider: the jaw opens a window on roots and
+   an implant; braces turn into clear aligners; the crown lifts off a
+   prepared tooth.
 3. "Our approach". On scroll the chosen model moves to the centre and grows
    (about 2 s). A thin light line runs down the page, brightening the two
    text blocks and turning one word of each gold, then changes the model
@@ -77,8 +78,18 @@ stages (examination to restoration) on a timeline.
 
 Tooth decay page: a wet molar photograph with an instrument over it, a
 large quote, then photographs of the two tools (microscope, rubber dam).
-Implant page: a copper and titanium implant over a bone drawing. Each opens
-with a two-line headline, gold second line, one sentence and a book button.
+Implant page: a copper and titanium implant over a bone drawing, then one
+large sentence whose words sharpen from a blur, then numbered stages. Each
+opens with a two-line headline, gold second line, one sentence and a book
+button.
+Doctors: a chair photograph, "Meet the team", then a wide card per doctor.
+For patients: a drawn folder, three rows on what happens before treatment,
+then three numbered guide cards.
+About: a treatment room photograph, opening year and address, three planning
+steps, then why the clinic was founded. The third step's heading reads
+"After — pending approval.", which looks like an editing note left live.
+Contacts: phone, email and address cards beside a form, with Telegram and
+WhatsApp buttons.
 Doctor profile: name in gold and ivory, portrait, one quoted line, then a
 cream timeline of education and courses by year.
 
@@ -212,7 +223,8 @@ step from anywhere. Nothing was sent.
 - Tablet (768 wide, seen moving): phone header with call and menu; words left,
   whole tooth right, inside the screen, darker than on desktop; slider and
   tabs under it; cookie bar across the foot; a drag turns it and scrolling
-  cuts it with the lit line. An earlier visit measured 59 frames a second.
+  cuts it with the lit line, between two short text blocks. An earlier visit
+  measured 59 frames a second.
 
 ## 18. Speed
 
@@ -268,8 +280,16 @@ when the tooth happens to face the right way.
 ## Second look
 
 2026-12-23, lane r13. Sheets opened, at most eight at once: desktop 65 of 65
-sheets, phone 10 of 10 sheets. One return visit (RTX 6000 Ada), looked at in
-overview sheets and in windows around each action, not frame by frame.
+sheets, phone 10 of 10 sheets. One return visit (RTX 6000 Ada).
+
+Every kept recording then opened whole at one picture a second (standing
+pictures dropped):
+
+- rec-198-desktop: 18 of 18 sheets;
+- rec-238-desktop: 3 of 3 sheets;
+- rec-243-phone: 3 of 3 sheets;
+- r13-020-desktop: 11 of 11 sheets;
+- r13-039-tablet: 2 of 2 sheets.
 
 | Item | Result |
 | --- | --- |
@@ -281,5 +301,5 @@ overview sheets and in windows around each action, not frame by frame.
 | Sound | both walks are silent (-91 dB) |
 
 Unseen: Ctrl and scroll zoom; whether the tooth follows a resting pointer;
-the Russian pages (not opened); the older recordings rec-198, rec-238 and
-rec-243 beyond one picture every 2 to 3 s.
+the Russian pages (not opened); the implant page's stages below the first
+heading.
