@@ -31,3 +31,13 @@ export function useMarketingSeen<T extends Element>():
   }, []);
   return [ref, seen];
 }
+
+/** The one switch behind every moving strip's pause button: it runs
+ * unless less motion is asked for, and the visitor's press outweighs
+ * that setting either way. */
+export function useMarketingRun() {
+  const reduced = useMarketingReducedMotion();
+  const [want, setWant] = useState<boolean | null>(null);
+  const run = want ?? !reduced;
+  return { run, want, toggle: () => setWant(!run) };
+}

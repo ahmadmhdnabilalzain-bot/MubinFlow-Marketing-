@@ -122,6 +122,8 @@ export const RULES = [
   M(['tools/own-demo-story.mjs', 'tools/lib/demo-capture.mjs'],
     'words the story capture looks for on the product demo; never shown'),
   S('packages/site-runtime/scripts/', 'demo pages for our own checks'),
+  S('packages/site-shaders/demo/', 'generated demo pages for our own '
+    + 'checks; the pause button\'s two words are the gated store\'s'),
   // FIX-FOLLOWUPS-7: invented demo sites no client page reads (the
   // sample list is SAMPLE_FILES in tools/arabic-site-samples.test.mjs)
   M('packages/proof-clinic/src/validate.ts',

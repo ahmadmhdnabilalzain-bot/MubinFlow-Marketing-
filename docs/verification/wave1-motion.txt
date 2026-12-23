@@ -1,0 +1,38 @@
+W-WAVE1, unit motion: live run of the real code (2026-12-23).
+Real Chromium; no paid call, nothing sent or published.
+
+1. a built page whose only movement is a rotating line
+  en computer: button "Pause" -> "Play"; text held 3.2 s: true
+  ar phone: button "إيقاف مؤقت" -> "تشغيل"; text held 3.2 s: true
+2+5. the exported background, and its still
+  en no-preference: state live, buttons 1 "Pause"
+  ar reduce: state still, buttons 0 
+  still for #101820 #ff2d2d #2dff5a #2d6bff #ffee2d:
+  white text on the strongest spot: 5.0 to 1
+2. an embed target (as built for the client developer)
+  button "Pause" -> "Play", state still
+3. the site cookie notice (built demo page)
+  en: five Tabs: notice, notice, notice, browser, prefs; after choosing, focus on: prefs
+  ar: five Tabs: notice, notice, notice, browser, prefs; after choosing, focus on: prefs
+4. the command palette count
+  1: en "1 result", ar "1" (form oneResult)
+  2: en "2 results", ar "2" (form twoResults)
+  3: en "3 results", ar "3" (form fewResults)
+  11: en "11 results", ar "11" (form manyResults)
+6. cursor canvas at pixel ratio 3, then a resize at rest
+  600 px box: canvas 900 px (ceiling 1.5)
+  400 px box: canvas 600 px
+7. a cut-up headline as a screen reader has it
+  - heading "Made to be read" [level=2]
+  - heading "نص يقرأ كاملا" [level=2]
+8. the shared access check over the element units and components
+  actions: 0 blocks with a problem
+  bank-control: 0 blocks with a problem
+  bank-motion: 0 blocks with a problem
+  bank-press: 0 blocks with a problem
+  bank-surface: 0 blocks with a problem
+  charts: 0 blocks with a problem
+  feedback: 0 blocks with a problem
+  forms: 0 blocks with a problem
+  layout: 0 blocks with a problem
+  components: 0 blocks with a problem

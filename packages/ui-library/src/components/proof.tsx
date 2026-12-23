@@ -3,7 +3,7 @@ import { MarketingArt } from "../art";
 import { MarketingIcon } from "../icons";
 import { useMarketing } from "../context";
 import { MarketingSection } from "../primitives";
-import { useMarketingReducedMotion } from "../motion";
+import { useMarketingRun } from "../motion";
 import type { IconName } from "../types";
 
 export type MarketingQuote = { quote: string; name: string; role: string };
@@ -103,9 +103,7 @@ export function MarketingLogoWall(p: { title: string; names: string[] }) {
 export function MarketingLogoMarquee(p: { title: string;
   names: string[] }) {
   const { t } = useMarketing();
-  const reduced = useMarketingReducedMotion();
-  const [want, setWant] = useState<boolean | null>(null);
-  const run = want ?? !reduced;
+  const { run, want, toggle } = useMarketingRun();
   return (
     <section className="mf-section mf-marquee" aria-label={p.title}>
       <div className="mf-marquee-view" data-still={!run}
@@ -116,7 +114,7 @@ export function MarketingLogoMarquee(p: { title: string;
         </ul>
       </div>
       <button type="button" className="mf-icon-btn"
-        onClick={() => setWant(!run)}>
+        onClick={toggle}>
         <MarketingIcon name={run ? "minus" : "play"} />
         <span className="mf-sr">{run ? t.pause : t.play}</span></button>
     </section>

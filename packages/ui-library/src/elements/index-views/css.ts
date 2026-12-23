@@ -2,10 +2,11 @@
  * needs no second sheet. Motion stops under reduced motion. Arabic text
  * keeps 1rem and a 1.6 line, with no letter-spacing. */
 export const CSS_INDEX_VIEWS = `
-.mfv{display:grid;gap:1.25rem;color:var(--mf-fg);}
+.mfv{display:grid;gap:1.25rem;color:var(--mf-fg);
+grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere;}
 .mfv :where(*){box-sizing:border-box;}
 .mfv:lang(ar){line-height:1.7;}
-.mfv-switch{display:inline-flex;gap:.25rem;padding:.25rem;
+.mfv-switch{display:inline-flex;flex-wrap:wrap;gap:.25rem;padding:.25rem;
 justify-self:start;border-radius:99px;background:var(--mf-card-bg);
 box-shadow:0 0 0 1px var(--mf-rule);}
 .mfv-switch button{min-block-size:var(--mf-target);padding-inline:1.1rem;
@@ -32,7 +33,8 @@ outline-offset:3px;border-radius:6px;}
 outline-offset:2px;}
 .mfv[data-view="vertical"] .mfv-list li{border-block-end:1px solid
 var(--mf-rule);}
-.mfv[data-view="vertical"] .mfv-item{grid-template-columns:3rem 1fr;
+.mfv[data-view="vertical"] .mfv-item{
+grid-template-columns:3rem minmax(0,1fr);
 align-items:baseline;}
 .mfv[data-view="vertical"] .mfv-note{grid-column:2;}
 .mfv[data-view="horizontal"] .mfv-list{grid-auto-flow:column;
