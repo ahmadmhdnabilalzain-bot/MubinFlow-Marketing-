@@ -72,6 +72,10 @@ Round 58 added three UAE government sites; round 59 added two more.
 | [RTA Dubai](gulf-rta.md) | transport authority | D P, EN AR |
 | [MOHRE](gulf-mohre.md) | UAE ministry | D P, EN AR |
 | [DMCC](gulf-dmcc.md) | Dubai free zone | D P, EN AR |
+| [Montfort](montfort.md) | commodity group | D V, live |
+| [Zentry](zentry.md) | Web3 and AI brand | D P V, live |
+| [KPR](kpr.md) | Web3 story world | D P V, live |
+| [EverSwap](everswap.md) | DeFi protocol | D P V, live |
 
 ## Ten patterns that separate the top from the average
 

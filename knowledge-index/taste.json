@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"fe97f29eb2",
+   "hash":"15ddbe5b2c",
    "tags":[
    "read","work","judges","making","arabic","slop","idea","design"
   ],"sections":[
@@ -12,7 +12,7 @@
    [57,2,"Definition of done"],
    [66,2,"Router"],
    [97,2,"Studied library"],
-   [115,2,"Routing from agents"]
+   [117,2,"Routing from agents"]
   ]},
   {"file":
    "ai-tells.md",
@@ -2274,6 +2274,30 @@
    [59,2,"Suits and does not suit"]
   ]}
  ]},
+ {"dir":"library/sector-bars","files":[
+  {"file":
+   "finance-commodities-web3.md",
+   "hash":"735afc59c7",
+   "tags":[
+   "screen","text","client","contact","websites","words","action","every"
+  ],"sections":[
+   [1,1,"Finance, commodities and Web3: the minimum website"],
+   [10,2,"Yes or no, from looking"],
+   [40,2,"Principles for a scene"],
+   [50,2,"How it still sells"],
+   [58,2,"Weak versions"],
+   [68,2,"What the references do, and where they fall short"]
+  ]},
+  {"file":
+   "index.md",
+   "hash":"7bf798ab2f",
+   "tags":[
+   "sector","client's","commodities","finance","finance-commodities-web3",
+   "floors","guide","judging"
+  ],"sections":[
+   [1,1,"Sector floors for websites"]
+  ]}
+ ]},
  {"dir":"library/social","files":[
   {"file":
    "apple-airpods-pro.md",
@@ -2980,6 +3004,35 @@
    [60,2,"Suits and does not suit"]
   ]},
   {"file":
+   "everswap.md",
+   "hash":"8c83cd1912",
+   "tags":[
+   "diamond","page","camera","chapters","launch","light","words","foot"
+  ],"sections":[
+   [1,1,"EverSwap"],
+   [19,2,"1. Page list"],
+   [25,2,"2. Arrival"],
+   [35,2,"3. Shot list"],
+   [74,2,"4. Models and scenes"],
+   [80,2,"5. Materials, light, effects"],
+   [88,2,"6. Colour and theme"],
+   [101,2,"7. Type"],
+   [110,2,"8. Layout"],
+   [116,2,"9. Menu and moving about"],
+   [121,2,"10. Page changes"],
+   [125,2,"11. Buttons, links, cursor"],
+   [135,2,"12. Play"],
+   [139,2,"13. Pictures and film"],
+   [143,2,"14. Sound"],
+   [148,2,"15. Words"],
+   [154,2,"16. How it sells"],
+   [160,2,"17. Phone"],
+   [167,2,"18. Speed"],
+   [172,2,"19. The owner's words"],
+   [180,2,"20. Why it feels expensive"],
+   [191,2,"21. For our agents"]
+  ]},
+  {"file":
    "factura.md",
    "hash":"284b2d3372",
    "tags":[
@@ -3208,17 +3261,17 @@
   ]},
   {"file":
    "index.md",
-   "hash":"491787704b",
+   "hash":"a291a0c303",
    "tags":[
    "seen","pages","sites","arabic","round","tool","contrast","english"
   ],"sections":[
    [1,1,"Websites: studied library"],
    [18,2,"Pieces"],
-   [76,2,"Ten patterns that separate the top from the average"],
-   [128,2,"Gulf and Arabic pieces"],
-   [183,2,"Gulf government services"],
-   [216,2,"Not studied"],
-   [265,2,"Choosing"]
+   [80,2,"Ten patterns that separate the top from the average"],
+   [132,2,"Gulf and Arabic pieces"],
+   [187,2,"Gulf government services"],
+   [220,2,"Not studied"],
+   [269,2,"Choosing"]
   ]},
   {"file":
    "ironflow.md",
@@ -3249,6 +3302,35 @@
    [53,2,"What a weak version does instead"],
    [58,2,"Lessons for our agent"],
    [68,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "kpr.md",
+   "hash":"664de0a4d3",
+   "tags":[
+   "white","card","chapter","page","painted","black","checked","left"
+  ],"sections":[
+   [1,1,"KPR"],
+   [19,2,"1. Page list"],
+   [27,2,"2. Arrival"],
+   [45,2,"3. Shot list"],
+   [86,2,"4. Models and scenes"],
+   [92,2,"5. Materials, light, effects"],
+   [101,2,"6. Colour and theme"],
+   [114,2,"7. Type"],
+   [123,2,"8. Layout"],
+   [130,2,"9. Menu and moving about"],
+   [138,2,"10. Page changes"],
+   [143,2,"11. Buttons, links, cursor"],
+   [154,2,"12. Play"],
+   [159,2,"13. Pictures and film"],
+   [165,2,"14. Sound"],
+   [172,2,"15. Words"],
+   [178,2,"16. How it sells"],
+   [184,2,"17. Phone"],
+   [191,2,"18. Speed"],
+   [197,2,"19. The owner's words"],
+   [206,2,"20. Why it feels expensive"],
+   [217,2,"21. For our agents"]
   ]},
   {"file":
    "kvart-cafe.md",
@@ -3340,6 +3422,36 @@
    [53,2,"What a weak version does instead"],
    [58,2,"Lessons for our agent"],
    [67,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "montfort.md",
+   "hash":"66f5eb9f7b",
+   "tags":[
+   "white","line","page","cloud","menu","left","fades","trading"
+  ],"sections":[
+   [1,1,"Montfort"],
+   [19,2,"1. Page list"],
+   [28,2,"2. Arrival"],
+   [36,2,"3. Shot list"],
+   [109,2,"4. Models and scenes"],
+   [121,2,"5. Materials, light, effects"],
+   [132,2,"6. Colour and theme"],
+   [150,2,"7. Type"],
+   [162,2,"8. Layout"],
+   [170,2,"9. Menu and moving about"],
+   [185,2,"10. Page changes"],
+   [191,2,"11. Buttons, links, cursor"],
+   [206,2,"12. Play"],
+   [213,2,"13. Pictures and film"],
+   [220,2,"14. Sound"],
+   [227,2,"15. Words"],
+   [235,2,"16. How it sells"],
+   [242,2,"17. Phone"],
+   [246,2,"18. Speed"],
+   [251,2,"19. The owner's words"],
+   [260,2,"20. Why it feels expensive"],
+   [272,2,"21. For our agents"],
+   [291,2,"Only a visit can answer"]
   ]},
   {"file":
    "motive-one.md",
@@ -3657,6 +3769,36 @@
    [53,2,"What a weak version does instead"],
    [58,2,"Lessons for our agent"],
    [66,2,"Suits and does not suit"]
+  ]},
+  {"file":
+   "zentry.md",
+   "hash":"a108b30263",
+   "tags":[
+   "word","page","black","card","hero","pale","violet","products"
+  ],"sections":[
+   [1,1,"Zentry"],
+   [21,2,"1. Page list"],
+   [29,2,"2. Arrival"],
+   [42,2,"3. Shot list"],
+   [108,2,"4. Models and scenes"],
+   [118,2,"5. Materials, light, effects"],
+   [125,2,"6. Colour and theme"],
+   [140,2,"7. Type"],
+   [150,2,"8. Layout"],
+   [157,2,"9. Menu and moving about"],
+   [166,2,"10. Page changes"],
+   [183,2,"11. Buttons, links, cursor"],
+   [196,2,"12. Play"],
+   [201,2,"13. Pictures and film"],
+   [206,2,"14. Sound"],
+   [210,2,"15. Words"],
+   [217,2,"16. How it sells"],
+   [224,2,"17. Phone"],
+   [237,2,"18. Speed"],
+   [243,2,"19. The owner's words"],
+   [251,2,"20. Why it feels expensive"],
+   [267,2,"21. For our agents"],
+   [284,2,"Only a visit can answer"]
   ]}
  ]}
 ]}
