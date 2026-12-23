@@ -12,6 +12,8 @@ import { passFloor } from
   "../../../packages/marketing/tests/marketing/floor-kit";
 import { formRequest, receiveSite } from
   "../../../packages/host-prod/src/form-receiver";
+import { sealedBackups } from
+  "../../../packages/host-prod/src/sealed-backups";
 import { build, STAGING_ENV, tools } from
   "../../../packages/site-deploy/tests/launch-site";
 import { fakeCloudflare } from
@@ -143,8 +145,15 @@ async function main() {
   const picks = { ...stored, acts: async (c: string, j: string) => ({
     ...await (stored as unknown as { acts(c: string,
       j: string): Promise<object> }).acts(c, j), approval }) };
+  const rows = new Map<string, string>();
+  const sealed = sealedBackups({ get: async (k) => rows.get(k),
+    put: async (k, v) => { rows.set(k, v); },
+    keys: async (x) => [...rows.keys()].filter((k) => k.startsWith(x)),
+    drop: async (k) => { rows.delete(k); } }, Buffer.alloc(32, 3),
+  () => new Date().toISOString());
   const told: string[] = [];
   const deps = { env: process.env, tools: tools(), sleep: async () => {},
+    backups: (j: string) => sealed.for(j),
     tell: async (_c: string, _j: string, m: string) => told.push(m),
     hostBackups: (h: never) => hostBackups(w.kit.ports.store, h),
     receive: (i: never) => receiveSite(receiving, { ...i as object,
@@ -252,6 +261,14 @@ async function main() {
     w.job);
   say(`key in the access record: ${JSON.stringify(rec).includes(TOKEN)}`);
   say(`team told: ${told.length}`);
+  say(`kept copies: ${rows.size}, readable without the key: ${[
+    ...rows.values()].join("").includes("their old")}`);
+  const asked = read();
+  fs.writeFileSync(file, JSON.stringify({ ...asked, siteLaunch: {
+    ...asked.siteLaunch, rollbackAsked: 1 } }));
+  say(await tick());
+  say(`front page after the way back: ${String(cp.disk.get(
+    `${ROOT}/index.html`)).slice(0, 14)}`);
   await browser.close();
   stop();
   cp.close();

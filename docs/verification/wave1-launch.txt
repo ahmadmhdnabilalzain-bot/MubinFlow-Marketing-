@@ -69,3 +69,9 @@ Run 3: the three hosts and the way back
   asked; a site that does not serve the domain is not written to; the
   client's own .htaccess is kept; a confirmation counts only for the
   files as they stand; enquiries go to the approved inbox.
+
+Run 4: restores, the way back and the kept copies
+  packages/site-deploy/tests/launch-review.test.ts (stand-ins that refuse
+  by cPanel version) and the live launch run again with the sealed store:
+  the copy of the old site is kept sealed, is not readable without the
+  key, and the way back asked on the order restored the old front page.

@@ -70,7 +70,7 @@ export const MarketingHostBackupConfirm = z.strictObject({
   /** The publish it was given for. */
   attempt: text(1, 100).optional(),
   /** Each file's size and date at the host when it was confirmed. */
-  stamps: z.record(text(1, 500), z.string().max(100)).optional(),
+  stamps: z.record(text(1, 500), z.string()).optional(),
 });
 export type MarketingHostBackupConfirm =
   z.infer<typeof MarketingHostBackupConfirm>;
