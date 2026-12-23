@@ -56,8 +56,9 @@ export async function enquiryServer() {
   const answers: SubmitAnswer[] = [];
   let tries = 0;
   const handler = createFormHandler(formData().form, { cap: w.crm.cap,
-    clock: { now: async () => ({ ok: true as const,
-      instant: new Date().toISOString() }) },
+    clock: { localDate: () => w.doors.clock.localDate(),
+      now: async () => ({ ok: true as const,
+        instant: new Date().toISOString() }) },
     inbox: { deliver: async (_c, _client, note) => {
       if (++tries === 1) return { ok: false, code: "down", message: "" };
       notes.push(note);
