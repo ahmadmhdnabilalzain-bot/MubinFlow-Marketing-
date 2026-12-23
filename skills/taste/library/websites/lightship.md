@@ -4,15 +4,16 @@
 - Kind: an electric travel trailer maker: product story and builder
 - Business and audience: buyers of premium trailers
 - Source: the owner's reference list (rule 5af); Locomotive with Manual
-  (award pages, not checked against the maker)
+  (award pages; the maker does not say)
 - Seen: 2026-12-23, live, RTX 4090: desktop (page drawn 2560 x 1440),
   phone, tablet. No sound
 - Store: kept lightship: rec-20261223-171137-study-g-032-desktop (main
   walk, 591 s), rec-107-desktop (earlier walk, 273 s), rec-129-phone,
   three check-5 recordings (Technology 247 s, menu 56 s, phone menu),
-  rec-20261223-172138-study-g-058-tablet; stills in lightship-frames.txt
-  (f- chapters, p- page kinds). Times below are from the main walk
-  unless a name says otherwise.
+  rec-20261223-172138-study-g-058-tablet, and the return visit
+  (rec-20261223-215222-r5-020-desktop, 422 s; -220053-r5-041-phone,
+  90 s); stills in lightship-frames.txt (f- chapters, p- page kinds).
+  Times below are from the main walk unless a name says otherwise.
 - Sector: automotive and mobility
 
 ## 1. Page list
@@ -30,9 +31,11 @@
 | Contact | call booking and a short form |
 | FAQs | grouped questions |
 | Not found | "You ventured too far." and "Go back" |
+| Careers | photographs, team picture, open positions with filters |
+| Press and Media | three rows (video, photos, brand assets), journal |
+| Privacy, terms | long plain text under a large centred title |
 
-All opened. In the footer and not opened: Careers, Press and Media,
-privacy policy, terms (to open on the return visit).
+All opened.
 
 ## 2. Arrival
 
@@ -144,6 +147,12 @@ longer than one screen; motion follows the wheel.
   white, date, author, read time; the title rises line by line.
 - Build: a render of a pale green trailer at a forest camp fills the
   left two thirds, the panel right (point 12).
+- Careers: "Join us in building the future..." centred, "Open
+  Positions", photographs that drift at different speeds around the two
+  stars, a team picture, "All positions (2)" with filter chips and
+  "Apply" rows.
+- Press and Media: a large title and the count "3", a dated table with
+  "View" pills, then the company block and Journal cards.
 - Contact: an aerial road film left; "We're here to help. Every step of
   the way.", "Schedule Your Call", the form.
 - FAQs: a category list left, grouped rows right.
@@ -151,9 +160,9 @@ longer than one screen; motion follows the wheel.
 
 ## 4. Models and scenes
 
-No 3D files were seen loading (to be confirmed by the figures on the
-return visit). The product is film, photographs and pre-rendered
-pictures. The stage holds one render per state: camp or road, three
+No 3D model or texture loaded on the product page (the visit tool's
+figures, desktop and phone). The product is film, photographs and
+pre-rendered pictures. The stage holds one render per state: camp or road, three
 paints, and a turn that shows real side, rear and front views with
 parallax in the rocks. Light: one low warm sun from the side outdoors,
 soft even studio light on the technical pictures. The model is detailed
@@ -174,11 +183,13 @@ White (#ffffff), cream bands (#f2eee8), loader #f6f6f6, black type, one
 red-orange (#f95c3f, read off the frames) for "Inquire now", "Build and
 inquire", hovers, hotspots and the test arc. Pale grey secondary type.
 A deep teal frame flashes for under 0.1 s before the floor plan. Outdoor
-colour carries the rest. No theme switch.
+colour carries the rest. Selected text is coral on pale grey. No theme
+switch.
 
 ## 7. Type
 
-One grotesque (F37 Bolton per the earlier study; not verified). On the
+One grotesque (F37 Bolton, per the earlier study; the page does not
+name it). On the
 frames: "This is the AE.1" capitals about 11% of the screen height;
 page headings about 6%; the hero split words about 3%; body about 1.3%.
 Headings tight and medium weight, sentence case. Words rise from behind
@@ -230,9 +241,11 @@ while the grey over it clears: about 1.8 s. Some returns use a plain
 | Add upgrade | pale, plus | dark teal pill | |
 | 360 view "Close" | black pill | red-orange | under 0.1 s |
 | Header "Inquire Now" | plain | underline drawn | about 0.2 s |
+| Pinned "Inquire now" | coral | a shade darker | about 0.25 s |
 
-The system cursor; a hand over controls and the 360 view. Pressed states
-and the pinned "Inquire now" hover: to be checked on the return visit.
+The system cursor; a hand over controls and the 360 view. A held press
+on the pinned button adds nothing to the darker shade; the release
+leaves through the star transition.
 
 ## 12. Play
 
@@ -258,11 +271,21 @@ The product stage, tabs Exterior | Interior | Floor Plan.
 - **Floor Plan**: after about 0.7 s a teal frame flashes and settles to
   cream in 0.3 s; a top view with six dots, the same panel behind each.
 
+Keys: Escape closes neither the feature panel nor the 360 view, and the
+arrows do nothing in the 360 view; each closes by its own button. The
+panel ends in a small picture link to the next feature.
+
 The builder: three exterior and two interior choices, TrekDrive, Solar+
-and Summit Sleeper with "View details" and "+ Add", a service package,
-"Copy configuration link", a pinned "AE.1 starting at" bar with
-"Review". Elsewhere: card arrows, film buttons, the FAQ accordion (row
-opens in under 0.5 s, plus turns to a cross).
+and Summit Sleeper with "View details" and "+ Add", a service package, a
+pinned "AE.1 starting at" bar with "Review". A paint or interior choice
+swaps the render; Exterior | Interior switches the picture. "View
+details" opens the text and a photograph in place and reads "Hide";
+"+ Add" turns into a dark teal tick and outlines the card. "Review" fades
+the page to white and shows the render, the choices, an enquiry form
+(name, email, phone, zip, message, "Send inquiry"; nothing was sent),
+"Copy configuration link" and "Edit my build". Elsewhere: card arrows,
+film buttons, the FAQ accordion (row opens in under 0.5 s, plus turns to
+a cross).
 
 ## 13. Pictures and film
 
@@ -298,14 +321,20 @@ product page: film, price bar with "Inquire now" pinned, swipe cards
 with arrows and dots. The stage keeps "360 view", Camp and Road and
 three paint dots; no Exterior, Interior or Floor Plan tabs and no
 hotspots were on screen. "Features" cards replace them; the floor plan
-and "See full specs" stay. Tablet: header as on desktop, the hero lines
+and "See full specs" stay. A tap on Camp, Road or a paint greys the
+controls under a coral spinner, then swaps the render. "360 view" opens
+"Drag to explore" and Close, and a swipe turns the trailer through real
+views. A tap on a feature card does nothing; the arrows step the cards
+and move the dots. Tablet: header as on desktop, the hero lines
 stacked left, "This is the AE.1" full width, photo cards in one column;
 the 404 wraps to two lines.
 
 ## 18. Speed
 
 Our container: first paint 0.6 s, load 1.1 s; first load 16.9 MB desktop
-and 9.4 MB phone. Frame rate: return visit.
+and 9.4 MB phone. On the card: 60 frames a second; product page first
+picture 0.7 s, loaded 1.5 s; at load 45 requests and 2.9 MB (desktop),
+72 and 7.8 MB (phone).
 
 ## 19. The owner's words
 
@@ -341,31 +370,34 @@ mask; one accent; a price bar. The client supplies the product, its
 states and real photographs. A small client can do it with photographs,
 a two-state switch and pinned dots, and no 3D.
 
-## Where this stands
+## Second look
 
-Not passed; `studied` stays null. No "Second look" table yet.
+2026-12-23, the return visit and a full re-read by one checker.
 
 | Recording | Sheets made | Sheets opened |
 |---|---|---|
-| main walk (study-g-032 desktop) | 133 | 133 |
-| phone (study-a rec-129) | 8 | 8 |
-| tablet (study-g-058) | 8 | 4; the rest at 1 picture a second |
-| earlier desktop (study-a rec-107) | 97 | 0; all at 1 a second |
+| main walk (study-g-032 desktop), and its sound picture | 134 | 134 |
+| phone walk (study-a rec-129), half sheets | 16 | 16 |
+| tablet (study-g-058) | 2 | 2 |
+| return visit, desktop (r5-020) | 6 | 6 |
+| return visit, phone (r5-041) | 2 | 2 |
 
-- The notes for main-walk sheets 7 to 24 were made from a second pass
-  at one picture a second (37 to 123 s), not from the sheets themselves.
-- Close-ups at 30 a second done: page change, pill hover, feature panel
-  open and close, camp to road, paint, 360 view opening, floor plan,
-  menu opening, FAQ row. Not done: header link hover, plus button,
-  interior change, hero words, Company text, the 360 drag.
-- No return visit was made. Still to film: hovers not yet seen and all
-  pressed states; keys (Escape, arrows, tab) on the panel, menu and 360
-  view; menu closing and item hovers; interior swatches; the builder's
-  add and review; phone menu, touches on Camp and Road, paints and 360
-  drag, and whether tabs and hotspots exist there; frame rate on the
-  card; the figures (3D files, weights); whether the canopy card moves
-  with the scroll or plays by itself (hold still on it); solar arrays
-  unfolding on any page; Careers, Press, privacy and terms.
-- Next step: that one visit, then correct points 3, 4, 9, 11, 12, 17,
-  18 and 19, add the Second look table and run
-  `tools/site-study-pass.mjs`.
+Sheets: desktop 134 of 134 sheets, phone 16 of 16 half sheets, tablet 2
+of 2 sheets, return visit 8 of 8 sheets.
+
+Corrected: the test ring fills by time, not by the wheel; hovers on
+header links, menu words and the pinned button; menu on desktop and
+phone; phone stage taps; builder choices and Review; keys; figures; the
+footer pages.
+
+Unseen: the earlier desktop walk (study-a rec-107) only at one picture a
+second, the main walk having replaced it; the films behind "Watch video",
+"Watch this story" and the video cards, and the Tours side of Videos |
+Tours, because none was pressed; any form being sent, which the rules
+forbid; solar arrays unfolding, which no page walked shows; a second
+browser or a slower phone, which this visit did not have.
+
+## Where this stands
+
+The points are filled from the sheets and the return visit. `studied` is
+for the lead to set.
