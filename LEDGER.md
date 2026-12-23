@@ -4755,3 +4755,8 @@ The owner's words are in
   is closed; no lead asks it again. What keeps it safe is the check:
   no client names, figures, secrets or personal contact details in the
   current files.
+- **4zz** (2026-12-23) Owner, on the two USD 1 stops left in the image
+  source run and the texture proof: "Remove the spend stops". Done the
+  same day: neither script stops on money, each call is still logged
+  and the total printed. The judging hold and the pre-make checklist
+  are not money limits and stay (4ys, 4xx).
