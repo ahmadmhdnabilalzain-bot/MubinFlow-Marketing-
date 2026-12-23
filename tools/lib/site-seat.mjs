@@ -22,16 +22,30 @@ export const keyOf = (s) => crypto.createHash('sha256').update(s)
   .digest('hex').slice(0, 16);
 
 /** The default call: one seat through the loop and the usage gateway. */
-async function live(ctx, { step, role, system, message: task }) {
+async function live(ctx, { step, role, system, message: task }, held) {
   const meter = (fn, as) => withUsage({ job: ctx.jobNumber, step: as,
     role, service: 'website', root: ctx.jobsRoot,
     spend: ctx.order.spend }, fn);
-  const ask = ctx.ask ?? claudeAsk;
+  const paid = ctx.ask ?? claudeAsk;
+  // the draft is kept until the loop answers, so that a review which
+  // fails never buys the same draft again
+  const ask = async (c) => {
+    if (c.step !== 'draft') return paid(c);
+    if (fs.existsSync(held)) {
+      return { text: fs.readFileSync(held, 'utf8'), costUsd: 0,
+        model: c.model };
+    }
+    const said = await paid(c);
+    fs.mkdirSync(path.dirname(held), { recursive: true });
+    if (said.text) writeAtomic(held, said.text);
+    return said;
+  };
   const r = await generateWith({ actions: ACTIONS,
     id: `${ctx.jobNumber}:${step}`,
     kind: 'text', service: 'website', madeBy: 'gateway', task },
   (q) => meter(() => ask({ ...q, system: `${system}\n\n${q.system}` }),
     `${step}-${q.step}`), { config: ctx.loop });
+  fs.rmSync(held, { force: true });
   return r.content ?? r.draft;
 }
 
@@ -45,7 +59,8 @@ export async function seatJson(ctx, spec, used = []) {
   if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
   // the key leaves the context out: it grows as documents are filed
   const sent = { ...spec, message: sharedTask(ctx, spec) };
-  const text = await (ctx.seat ?? ((s) => live(ctx, s)))(sent);
+  const held = file.replace(/json$/, 'draft');
+  const text = await (ctx.seat ?? ((s) => live(ctx, s, held)))(sent);
   const out = jsonOf(text, `the answer of ${spec.step}`);
   fs.mkdirSync(ctx.cacheDir, { recursive: true });
   writeAtomic(file, `${JSON.stringify(out, null, 2)}\n`);
