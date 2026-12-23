@@ -124,10 +124,25 @@ function observe(s: Switch, seen: AdsSeen, at: string) {
   else delete s.starting;
 }
 
+/** What is wanted is written by `want`, at any time: another run's
+ * hold, a lost approval or our disconnect's mark, set while this one
+ * waited on a platform, is taken up and never written over. */
+async function caughtUp(e: JobEnv, s: Switch) {
+  const now = await e.records.get<Switch>(SWITCH,
+    switchKey(s.client, s.order, s.built.campaignId));
+  if (!now) return;
+  s.holds = now.holds;
+  if (now.approval) s.approval = now.approval;
+  else delete s.approval;
+  if (now.unlinked && s.observed !== "live") s.unlinked = now.unlinked;
+}
+
 /** One start or pause, and the reading after it. */
 async function call(e: JobEnv, p: Doors, s: Switch,
   to: "live" | "paused", at: string) {
   if (s.intent?.do !== to) s.intent = { do: to, id: randomUUID() };
+  await caughtUp(e, s);
+  if (to === "live" && wanted(s) !== "live") return;
   if (to === "live") s.starting ??= at;
   else s.paused ??= at;
   await keep(e, s);
@@ -153,6 +168,7 @@ async function call(e: JobEnv, p: Doors, s: Switch,
   const seen = await read(p, s);
   // a platform with no live read: its own "done" is the answer
   observe(s, seen === "unknown" && done ? to : seen, at);
+  await caughtUp(e, s);
   // a new key after a definite answer: the platform remembers the old
   // one, and would answer it with the same failure for a day
   if (seen !== "unknown" || done || !lost) delete s.intent;
@@ -166,7 +182,8 @@ Promise<Switch | undefined> {
     switchKey(client, order, campaignId));
   if (!s) return undefined;
   observe(s, await read(p, s), at);
-  const goal = wanted(s);
+  await caughtUp(e, s);
+  let goal = wanted(s);
   if (s.unlinked && goal === "live" && s.observed !== "live") {
     delete s.off;
     await keep(e, s);
@@ -182,6 +199,11 @@ Promise<Switch | undefined> {
       const may = await p.maySpend(client, order, "launch");
       if (!may.ok || !p.writers[s.platform]) { await keep(e, s); return s; }
       await call(e, p, s, "live", at);
+      // a pause asked while the start was on its way is made now
+      goal = wanted(s);
+      if (goal !== "live" && countsLive(s)) {
+        await call(e, p, s, "paused", at);
+      }
     }
   } else if (countsLive(s)) await call(e, p, s, "paused", at);
   await said(e, s, goal, at);

@@ -141,13 +141,17 @@ const post = (d: ZernioPortDeps, path: string, key: string,
 const UNKNOWN = "outcome unknown: the create got no clear answer";
 type Sent = { hash: string; sent?: object; first?: number };
 
-/** A 4xx that says it was not done; 408 and 409 say nothing of it. */
-const refusal = (status: number) => status >= 400 && status < 500
-  && status !== 408 && status !== 409;
+/** A 4xx that says it was not done; 408, 409 and a key still being
+ * processed (409 or 422, docs.zernio.com/v2/errors) say nothing of it. */
+const refusal = (status: number, body: unknown) => status >= 400
+  && status < 500 && status !== 408 && status !== 409
+  && (body as { error?: { code?: unknown } } | null)?.error?.code
+    !== "idempotency_conflict";
 
 /** No clear answer to a change: it may or may not have been made. */
-const lost = (status: number, j: Job | null) => j
-  ? j.status === "queued" || j.status === "running" : !refusal(status);
+const lost = (status: number, body: unknown, j: Job | null) => j
+  ? j.status === "queued" || j.status === "running"
+  : !refusal(status, body);
 
 /** Sends once per body. A clean refusal frees the next, corrected, body;
  * an unclear answer keeps the order locked to the same one: the account
@@ -190,7 +194,9 @@ Promise<{ id: string } | { why: string; mend?: AdsMend; retry?: true }> {
     if (!held?.hash) await d.records.put(SENT, at, { hash: "" });
     return { why: "the platform asked us to wait", retry: true };
   }
-  if (refusal(r.status)) {
+  if (refusal(r.status, r.body)) {
+    // refused now says nothing of an earlier send that got no answer
+    if (held?.hash) return { why: UNKNOWN, mend: "unknown" };
     await d.records.put(SENT, at, { hash: "" });
     return { why: `the platform refused the ad (${r.status})`,
       mend: "refused" };
@@ -236,7 +242,9 @@ Promise<AdsBuildAnswer> {
     name: `MubinFlow - Marketing ${order} ${x} ${createHash("sha256")
       .update(`${p.accountRef}/${p.startDate}/${p.dailyAed}/${p.days}`)
       .digest("hex").substring(0, 8)}`,
-    budgetAmount: p.dailyAed, budgetType: "daily", status: "PAUSED",
+    budgetAmount: p.dailyAed, budgetType: "daily",
+    // off at the campaign alone: a resume writes only that switch
+    campaignStatus: "PAUSED", adSetStatus: "ACTIVE", adStatus: "ACTIVE",
     countries: ["AE"], startDate: `${p.startDate}T00:00:00+04:00`,
     endDate: `${endDate}T23:59:59+04:00` }, made.file ?? "", async () => {
     if (!made.file) return {};
@@ -249,7 +257,8 @@ Promise<AdsBuildAnswer> {
   await d.records.put(BUILT, `${client}/${sent.id}`,
     { order, platform: x, endDate } satisfies Record_);
   return { ok: true, built: { platform: x, campaignId: sent.id,
-    status: "paused", dailyAed: p.dailyAed, totalAed: p.totalAed } };
+    status: "paused", dailyAed: p.dailyAed, totalAed: p.totalAed,
+    dailyOnly: true } };
 }
 
 async function start(d: ZernioPortDeps, x: AdsPlatform, client: string,
@@ -271,7 +280,7 @@ async function start(d: ZernioPortDeps, x: AdsPlatform, client: string,
   const j = await follow(d, r).catch(() => null);
   if (!j || !pausedOk(j)) {
     const why = `${x}: the campaign was not started`;
-    throw lost(r.status, j) ? new AnswerLost(why) : new Error(why);
+    throw lost(r.status, r.body, j) ? new AnswerLost(why) : new Error(why);
   }
   await d.records.put(BUILT, at, { ...made, running: true });
 }

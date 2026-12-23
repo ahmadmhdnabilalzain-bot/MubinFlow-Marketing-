@@ -67,7 +67,8 @@ describe.each([["meta", image], ["tiktok", film], ["x", undefined],
       campaignId: "camp-9" } });
     const body = JSON.parse(w.sent[0]!.body!);
     expect(w.sent[0]!.url).toContain("/ad-accounts/zad-1/ads");
-    expect(body).toMatchObject({ accountId: "conn-1", status: "PAUSED",
+    expect(body).toMatchObject({ accountId: "conn-1", campaignStatus: "PAUSED",
+      adSetStatus: "ACTIVE", adStatus: "ACTIVE",
       budgetAmount: 100, countries: ["AE"],
       endDate: "2027-01-06T23:59:59+04:00" });
     expect(body.body).toContain("Fresh bread daily");

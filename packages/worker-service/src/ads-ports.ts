@@ -143,7 +143,9 @@ export type AdsMoneyApproval = { plan: string; totalAed: number;
   by: string; at: string; how: "client-signed-in" };
 /** A campaign as built: always paused; the limit it was built under. */
 export type AdsBuilt = { platform: AdsPlatform; campaignId: string;
-  status: "paused"; dailyAed: number; totalAed: number };
+  status: "paused"; dailyAed: number; totalAed: number;
+  /** The platform was given no total: only the daily run holds it. */
+  dailyOnly?: true };
 export type AdsBuildAnswer = { ok: true; built: AdsBuilt }
   /** `retry`: nothing was sent, and the next pass may try again. */
   | { ok: false; why: string; mend?: AdsMend; retry?: boolean };

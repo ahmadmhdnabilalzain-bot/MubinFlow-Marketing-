@@ -85,7 +85,11 @@ function specOf(client: string, order: string, p: AdsPlatformPlan,
   i: Extract<MetaInputs, { ok: true }>, ids: string[], key: string):
 MarketingCampaignSpec {
   const start = new Date(i.start);
-  const end = new Date(start.getTime() + p.days * DAY).toISOString();
+  // the last Gulf day's last second, whatever hour the first day began
+  const day = new Date(start.getTime() + 4 * 36e5).toISOString()
+    .slice(0, 10);
+  const end = new Date(Date.parse(`${day}T00:00:00+04:00`)
+    + p.days * DAY - 1000).toISOString();
   return { id: uuidOf("spec", key), client,
     period: `${i.start.slice(0, 10)}-${p.days}d`,
     statusAtCreation: "paused", common: { objective: i.objective,

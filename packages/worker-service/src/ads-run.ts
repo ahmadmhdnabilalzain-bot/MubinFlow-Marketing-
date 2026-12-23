@@ -25,7 +25,9 @@ import {
 export const RUN = "ads-run";
 /** Platforms that cannot hold a total themselves; we stop them early.
  * Google's daily budgets can overspend about twice a day, so the run
- * watches its spend against the approved total itself. */
+ * watches its spend against the approved total itself. A campaign its
+ * writer made with a daily budget only (`dailyOnly`) is stopped early
+ * too: a day may spend above it (Meta up to 25%). */
 export const NO_TOTAL: readonly AdsPlatform[] = ["pinterest", "google"];
 /** The spend is read at most this often within one Gulf day. */
 export const READ_EVERY_HOURS = 6;
@@ -128,7 +130,8 @@ function reason(c: Ctx, x: AdsPlatform, pp: AdsPlatformPlan): Why | null {
   if (c.today > addDays(first, pp.days - 1)) return "days";
   // One more day may spend as much as the biggest day so far.
   const day = Math.max(pp.dailyAed, ...Object.values(c.rs.days[x] ?? {}));
-  if (NO_TOTAL.includes(x) && pp.totalAed - spent < day) return "next-day";
+  const early = NO_TOTAL.includes(x) || c.s.built[x]!.dailyOnly === true;
+  if (early && pp.totalAed - spent < day) return "next-day";
   return costWhy(c, x) ? "cost" : null;
 }
 

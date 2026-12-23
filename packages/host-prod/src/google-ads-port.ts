@@ -137,7 +137,9 @@ async function createOnce(d: GadsPortDeps, client: string,
     written: f.written };
   if (f.kind === "unclear") return r;
   await writer.reopen(key);
-  return writer.create(plan, limit, key);
+  const second = await writer.create(plan, limit, key);
+  // the first send is still unanswered: the next call looks again
+  return second.ok ? second : r;
 }
 
 /** Sets the status of a campaign this order made. */
