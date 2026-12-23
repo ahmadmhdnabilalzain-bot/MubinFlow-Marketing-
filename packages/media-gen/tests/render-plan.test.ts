@@ -25,22 +25,25 @@ describe("a render names its plan call", () => {
   it("the fal adapter with no plan id sends nothing", async () => {
     const s = falQueue("image");
     const r = await rig({ http: s.http });
-    const sh = await sheet(r, { prompt: "a loaf" });
+    const sh = await sheet(r, { kind: "image", prompt: "a loaf" });
     const q: any = { ...request("image", { requestSheet: sh as any }),
       planId: undefined };
     const g: any = await r.media.generate(CLIENT, q);
     expect(g.ok).toBe(false);
+    expect(g.message).toMatch(/plan call/);
     expect(s.seen).toHaveLength(0);
   });
 
   it("the eleven adapter with no plan id sends nothing", async () => {
     const s = scripted(() => audio(MP3));
     const r = await rig({ http: s.http });
-    const sh = await sheet(r, { text: "hello" });
+    const sh = await sheet(r, { kind: "voice", prompt: "hello",
+      voice: { id: "standinVoice01", language: "en" } });
     const q: any = { ...request("voice", { requestSheet: sh as any }),
       planId: undefined };
     const g: any = await r.media.generate(CLIENT, q);
     expect(g.ok).toBe(false);
+    expect(g.message).toMatch(/plan call/);
     expect(s.seen).toHaveLength(0);
   });
 });
