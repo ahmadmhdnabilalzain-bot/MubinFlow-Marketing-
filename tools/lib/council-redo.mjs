@@ -37,6 +37,13 @@ export function withoutCouncil(order, at = new Date().toISOString()) {
   return { order: out, gone };
 }
 
+// the first name free, so one kept document never replaces another
+function free(base, ext) {
+  let to = `${base}${ext}`;
+  for (let n = 2; fs.existsSync(to); n++) to = `${base}.${n}${ext}`;
+  return to;
+}
+
 /** Keeps the removed records, and the documents they filed, in the
  * order's superseded folder (`dir`); returns the stem written. */
 export function keepSuperseded(dir, gone, at = new Date().toISOString()) {
@@ -47,7 +54,7 @@ export function keepSuperseded(dir, gone, at = new Date().toISOString()) {
   for (const r of gone) {
     for (const f of list(r.files)) {
       if (fs.existsSync(f)) {
-        fs.copyFileSync(f, `${stem}.${r.artifact}${path.extname(f)}`);
+        fs.copyFileSync(f, free(`${stem}.${r.artifact}`, path.extname(f)));
       }
     }
   }
