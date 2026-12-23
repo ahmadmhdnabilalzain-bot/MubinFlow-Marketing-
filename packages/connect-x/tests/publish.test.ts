@@ -1,7 +1,7 @@
 // Publishing: each kind of piece once, a repeat touching nothing, a
 // file off its profile refused before any request, alt text, resume.
 import { describe, expect, it } from "vitest";
-import { BYTES, CLIENT, link, mkPost, passing, rig, store, writer,
+import { BYTES, CLIENT, json, link, mkPost, passing, rig, store, writer,
   at } from "./kit";
 
 const FILES = { "a.jpg": BYTES, "b.png": BYTES, "c.gif": BYTES,
@@ -146,13 +146,15 @@ describe("a call that stopped part-way", () => {
   it("resumes from its steps: the upload is not repeated", async () => {
     const w = writer();
     let down = true;
-    const r = rig([at("POST", "2/tweets", (_u, req) => {
+    // The drop comes before the post is sent: a lost answer to the post
+    // itself is never sent again (audit-once.test.ts).
+    const r = rig([at("POST", "2/media/metadata", () => {
       if (down) throw new Error("connection reset");
-      return w.handlers.at(-1)!(req, new URL(req.url));
+      return json(200, { data: { id: "x" } });
     }), ...w.handlers], () => ({ files: store(FILES), check: passing }));
     await link(r);
     const cap = r.host.capabilities.worker;
-    const p = mkPost("image", ["a.jpg"], "Rye");
+    const p = mkPost("image", ["a.jpg"], "Rye", { altText: "Rye" });
     const a: any = await r.connector.publish(cap, CLIENT,
       { idempotencyKey: "key-part-0001", post: p as never });
     expect(a).toMatchObject({ ok: false, code: "platform-error" });

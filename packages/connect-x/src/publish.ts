@@ -7,7 +7,7 @@ import type { MarketingPost } from "@payroll/contract";
 import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
 import { send, isId, type Ans } from "./call";
 import type { XCtx } from "./ctx";
-import type { Steps } from "./ledger";
+import { sendOnce, type Steps } from "./ledger";
 import { kindOfFile, upload, type FileKind } from "./media";
 import type { Session } from "./session";
 
@@ -100,8 +100,8 @@ export async function xPublish(ctx: XCtx, client: string, s: Session,
     ...(p.platformFields.generatedContentLabel !== undefined
       ? { made_with_ai: p.platformFields.generatedContentLabel } : {}),
     ...(x.paid !== undefined ? { paid_partnership: x.paid } : {}) };
-  const r = await send(ctx, { client }, s.user, { method: "POST",
-    path: "2/tweets", json: body });
+  const r = await sendOnce(steps, "post", "X said:", () => send(ctx,
+    { client }, s.user, { method: "POST", path: "2/tweets", json: body }));
   if (!r.ok) return r;
   const id = r.json.data?.id;
   if (!isId(id)) return marketingRefuse("platform-error", "X's answer "
