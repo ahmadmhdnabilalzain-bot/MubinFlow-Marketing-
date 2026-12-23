@@ -333,9 +333,9 @@ a map block; swiping on the phone; download weight.
 
 ## Where this stands
 
-Sheets opened of made: main desktop walk 127 of 127, phone walk 43 of 43 (checked with
-the lead's tools/sheets-seen.mjs; an earlier count of 127 was 15 short until
-those were opened again; nothing in them changed the study). Still
+Sheets opened of made: main desktop walk 127 of 127, phone walk 43 of 43
+(checked with the lead's tools/sheets-seen.mjs; an earlier count of 127 was 15
+short until those were opened again; nothing in them changed the study). Still
 open: the points listed as unseen above, by one return visit (phone chapters
 three to six and the content pages, sound button hover, legal and login pages,
 a map block click, a swipe, download weight). Next step: that visit, then
