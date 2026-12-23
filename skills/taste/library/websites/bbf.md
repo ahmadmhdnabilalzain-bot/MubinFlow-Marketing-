@@ -13,7 +13,8 @@
 - Store: kept bbf (bbf-desktop.mp4, bbf-phone.mp4, bbf-frames.tar).
   Times "t" are on the desktop recording's clock. Two more desktop
   walks, ...rec-041 ("w") and ...rec-052 ("w2"), rec-067 (phone), and the
-  return walk rec-20261223-212645-r2-031 (desktop)
+  return walk rec-20261223-212645-r2-031 (desktop); also an earlier
+  return, check-4-bbf-return.mp4
 
 ## 1. Page list
 
@@ -280,6 +281,17 @@ several button colours, and hide prices behind a form.
 
 23 December 2026. Every sheet of both walks was opened and read: desktop
 180 of 180 sheets, phone 22 of 22 sheets.
+
+Each other kept recording was then opened whole at one picture a
+second, standing pictures dropped:
+
+- rec-041: 5 of 5 sheets
+- rec-052: 6 of 6 sheets
+- rec-067: 3 of 3 sheets
+- check-4 return: 6 of 6 sheets
+- r2-031: 5 of 5 sheets
+
+These added nothing that changes a point above.
 
 | Point | Corrected or added |
 |---|---|

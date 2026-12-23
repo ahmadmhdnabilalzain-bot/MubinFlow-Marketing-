@@ -12,7 +12,8 @@
   844; tablet 768 x 1024 (one picture). Sizes are page pixels at 1920 wide
 - Store: kept casa-momo (casa-momo-desktop.mp4, casa-momo-phone.mp4,
   casa-momo-frames.tar), and the return
-  walk rec-20261223-213033-r2-043 (desktop). Times
+  walk rec-20261223-213033-r2-043 (desktop); also an earlier return,
+  check-4-casa-momo-return.mp4. Times
   "t" are on the desktop recording's clock
 
 ## 1. Page list
@@ -237,6 +238,14 @@ wide-angle pictures, star icons and many buttons.
 
 23 December 2026. Both walks opened again in full: desktop 161 of 161
 sheets, phone 22 of 22.
+
+Each other kept recording was then opened whole at one picture a
+second, standing pictures dropped:
+
+- check-4 return: 7 of 7 sheets
+- r2-043: 4 of 4 sheets
+
+These added nothing that changes a point above.
 
 | Point | Corrected or added |
 |---|---|

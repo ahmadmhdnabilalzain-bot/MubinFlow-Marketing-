@@ -352,8 +352,18 @@ the phone, download weight and frame rate.
 | Phone | hubtown-phone.mp4, 122.85 s | 51 | 51 |
 
 Sheets are ten pictures a second, standing pictures dropped to one a second.
-The word, row, button and sound switch hovers were read at 30 a second. The
-other recordings were read at one picture a second or slower.
+The word, row, button and sound switch hovers were read at 30 a second.
+
+Each other kept recording was then opened whole at one picture a
+second, standing pictures dropped:
+
+- hubtown-desktop.mp4: 32 of 32 sheets
+- rec-029: 3 of 3 sheets
+- rec-034: 4 of 4 sheets
+- r2-002: 13 of 13 sheets
+- r2-020: 9 of 9 sheets
+
+These added nothing that changes a point above.
 
 Unseen: anything behind the four logins and "register now" (accounts, not
 followed by rule); the WhatsApp chat (it would contact a real business); what
