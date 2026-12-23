@@ -450,3 +450,11 @@ two approval lines, lines listed by w-comments and w-positioning.
   session_013JoX2fbNCdqSX52JB7jLqh.
 - A file about writing packs is ingested as `craft`, never `rules`:
   `rules` is carried whole in every call and breaks the door sizes.
+
+## 23 December, 21:15Z
+
+- r1, r8, r17, r21 have read every sheet and wait only for a graphics
+  machine (8 at once for the account); each asks again by itself.
+- Pull request 68: failures found so far are mended (pool filing, door
+  sizes, order service default, logo picture size); whole run going on
+  6cfde715.
