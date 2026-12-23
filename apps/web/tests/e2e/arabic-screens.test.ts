@@ -4,7 +4,9 @@
 import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { jobWorld } from "../job-world";
+import { CLIENT, jobWorld } from "../job-world";
+import { loadFixture } from
+  "../../../../packages/contract/tests/marketing-fixture";
 import { payOrder, seedConceptDoc, seedPreviews } from "../concept-seed";
 import { chromium, mainText, signInAs, startApp, type Server }
   from "./kit";
@@ -40,6 +42,11 @@ beforeAll(async () => {
   await seedPreviews(w.kit, w.job);
   await seedConceptDoc(w.kit, w.job);
   await payOrder(w.kit, w.orderId);
+  // a built site, so the job page shows its approval card
+  const build = loadFixture("website-build");
+  await w.kit.ports.store.create(CLIENT, "document", { client: CLIENT,
+    jobNumber: w.job, envelope: { ...(build["envelope"] as object),
+      client: CLIENT, version: 60 }, body: build["body"] } as never);
   ids = { "[job]": w.job, "[order]": w.orderId, "[id]": "instagram" };
   const folder = process.env["MARKETING_RUN_FOLDER"]!;
   await w.kit.close();

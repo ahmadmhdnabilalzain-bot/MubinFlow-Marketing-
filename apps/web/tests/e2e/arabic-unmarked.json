@@ -13,8 +13,11 @@
   "This period against the one before"
  ],
  "/client/job/[job]": [
+  "Approve this version",
   "Ask for this change",
+  "Final approval",
   "The build can start",
+  "The live site has not been checked yet",
   "This order is paid",
   "What should change",
   "Where is the site hosted"
