@@ -13179,6 +13179,11 @@
    "match": "skills/film-editor/playbooks/read-a-films-style.md",
    "services": "all",
    "segment": "craft"
+  },
+  {
+   "match": "skills/sound-designer/SKILL.md",
+   "services": "all",
+   "segment": "craft"
   }
  ]
 }

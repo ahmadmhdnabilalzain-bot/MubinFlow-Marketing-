@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"c43f4c51f7",
+   "hash":"fa18b67fbd",
    "tags":[
-   "reads","sound","voice","music","frameworks","playbook","film",
+   "reads","sound","voice","frameworks","music","playbook","film",
    "arabic"
   ],"sections":[
    [15,1,"Sound Designer and Mixer"],
@@ -1392,16 +1392,17 @@
   ]},
   {"file":
    "tie-sound-to-picture.md",
-   "hash":"9dc40d21c9",
+   "hash":"db042e2af8",
    "tags":[
-   "s50002","sound","approved","event","version","judgment","music",
-   "never"
+   "s50002","sound","approved","versions","event","music","clips",
+   "judgment"
   ],"sections":[
    [1,1,"Tie sound to picture and keep approved music"],
-   [9,2,"Tie each effect to a named event"],
-   [22,2,"Freeze what is approved"],
-   [31,2,"Compare versions at equal loudness"],
-   [37,2,"Report"]
+   [9,2,"Choosing"],
+   [15,2,"Tie each effect to a named event"],
+   [28,2,"Freeze what is approved"],
+   [37,2,"Compare versions at equal loudness"],
+   [43,2,"Report"]
   ]},
   {"file":
    "trending-sound-request.md",

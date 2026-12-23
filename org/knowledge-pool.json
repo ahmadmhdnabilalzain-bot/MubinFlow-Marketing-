@@ -633,27 +633,27 @@
   },
   "website/craft": {
    "files": 1744,
-   "bytes": 11330317
+   "bytes": 11330417
   },
   "logo-and-identity/craft": {
-   "files": 918,
-   "bytes": 6218846
+   "files": 919,
+   "bytes": 6232795
   },
   "social-content/craft": {
    "files": 1615,
-   "bytes": 10578940
+   "bytes": 10579040
   },
   "seo-geo/craft": {
-   "files": 963,
-   "bytes": 6657953
+   "files": 964,
+   "bytes": 6671902
   },
   "social-campaigns/craft": {
    "files": 1701,
-   "bytes": 11177793
+   "bytes": 11177893
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10217941
+   "bytes": 10218041
   },
   "website/order-steps": {
    "files": 61,
@@ -32829,9 +32829,9 @@
     "SKILL.md": [
      "Motion design",
      "Used by the motion designer, the graphic design...",
-     "7137c023e4a9a87a",
+     "36414cfb850a3299",
      "craft",
-     12674
+     12618
     ],
     "animated-data.md": [
      "Animated data",
@@ -40331,9 +40331,9 @@
     "SKILL.md": [
      "Sound Designer and Mixer",
      "You make the sound of every film the agency shi...",
-     "fe93c2df431e2b86",
+     "b886330a715b2ce3",
      "craft",
-     13793
+     13743
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -40932,9 +40932,9 @@
      "tie-sound-to-picture.md": [
       "Tie sound to picture and keep approved music",
       "Read when a late cut moves a shot, or a client...",
-      "e8de9c79f863d9d6",
+      "67cf870297450ac0",
       "craft",
-      2018
+      2224
      ],
      "trending-sound-request.md": [
       "A trending sound",

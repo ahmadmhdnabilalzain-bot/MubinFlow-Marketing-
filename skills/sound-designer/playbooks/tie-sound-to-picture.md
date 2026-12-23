@@ -6,6 +6,12 @@ approved, change only that".
 **Inputs:** the composition or cut list, the approved stems.
 **Output:** a new mix in which only the asked sound moved.
 
+## Choosing
+
+- The cut moved and the sounds are effects: tie them to clips below.
+- The music was approved: freeze it, then change only what was asked.
+- Two versions are being compared: level them first.
+
 ## Tie each effect to a named event
 
 1. Name the picture event, not the time: the clip that lands, the card

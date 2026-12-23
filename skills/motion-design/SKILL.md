@@ -136,8 +136,7 @@ Judgement (read these first, in this order on a new job):
 - [More worked decisions](worked-decisions-2.md): read for senior
   calls seven to twelve.
 - [Sample patterns](sample-patterns.md): read for the bar set by
-  public animation and motion-graphics samples.
-- [Which style](library/styles/index.md): read when asked for a new look.
+  public samples; [a new look](library/styles/index.md) by trade.
 
 Craft, once an idea is chosen:
 - [Method](method.md) for the five layers and their order.
