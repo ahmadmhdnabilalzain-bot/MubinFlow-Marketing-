@@ -131,8 +131,9 @@ export async function assemble(html, ctx) {
     if (!m.broken && INNER.test(m.inner)) faults.push(`${m.id}: a block is `
       + 'placed inside its fallback; place blocks side by side');
   }
-  // markup blocks hold no GPU context: only their bytes are counted
-  const live = rows.filter((r) => r.d?.kind !== 'markup').length;
+  // markup and section blocks hold no GPU context: only bytes are counted
+  const live = rows.filter((r) => r.d?.kind !== 'markup'
+    && r.d?.family !== 'section').length;
   if (live > lim.mounts) faults.push(`the page places ${live} blocks `
     + `that draw; ${lim.mounts} is the most`);
   if (!faults.length && declared(rows) > lim.declared) faults.push(

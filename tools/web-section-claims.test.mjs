@@ -6,7 +6,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { build, INNER, ON_FILE, WORDS } from './live/web-sections/kit.mjs';
+import { build, FILES, INNER, ON_FILE, pageOf, WORDS }
+  from './live/web-sections/kit.mjs';
+import { assemble } from './lib/web-assemble.mjs';
 import { onFileOf } from './lib/web-facts.mjs';
 
 const said = async (id, inner, onFile = ON_FILE, lang = 'en') => {
@@ -98,3 +100,18 @@ test('the order\'s file is read from a recorded or a chat intake', () => {
     { testimonials: 'people love us' }) } }).testimonials, []);
   assert.deepEqual(onFileOf({}), { testimonials: [], prices: [] });
 });
+
+test('a whole page of sections is not refused as too many blocks that draw',
+  async () => {
+    const ids = ['bento-grid', 'card-rail', 'hero', 'price-table',
+      'testimonials', 'process-steps', 'faq', 'site-footer',
+      'contact-location', 'compare-table'];
+    const html = pageOf('faq', 'en', '').replace(
+      /<div data-mf-block="faq"[^>]*><\/div>/, ids.map((id) =>
+        `<div data-mf-block="${id}">${INNER[id](WORDS.en)}</div>`).join(''));
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'whole-'));
+    fs.mkdirSync(path.join(dir, 'assets'));
+    for (const f of FILES) fs.writeFileSync(path.join(dir, f), 'x');
+    const r = await assemble(html, { dir, files: FILES, onFile: ON_FILE });
+    assert.equal(r.ok, true, JSON.stringify(r.faults));
+  });
