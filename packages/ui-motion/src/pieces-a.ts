@@ -56,7 +56,7 @@ cursor:pointer}
 .mfu-pill u{position:relative;width:1.5em;height:1.5em;border-radius:50%;
 background:var(--mfu-accent);text-decoration:none}
 .mfu-pill u::after{content:"";position:absolute;inset:0;border-radius:50%;
-background:var(--mfu-accent);opacity:0;animation:mfu-ping 2s ease-out infinite}
+background:var(--mfu-accent);opacity:0;animation:mfu-ping 2s ease-out 2}
 @keyframes mfu-ping{from{transform:scale(1);opacity:.6}
 to{transform:scale(2.2);opacity:0}}`;
 

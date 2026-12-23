@@ -17,3 +17,19 @@ describe("the pieces and assistive technology", () => {
     expect(h).toMatch(/aria-label="Enquiries[^"]*: Sat 40, Sun 65"/i);
   });
 });
+
+describe("decoration beside other content", () => {
+  it.each(["glow-card", "assistant-pill"] as const)(
+    "%s stops by itself within five seconds", (id) => {
+      const { css } = uiMotionPiece(id);
+      const runs = [...css.matchAll(/animation:([^;}]+)/g)].map((m) =>
+        /^\S+ ([\d.]+)s/.exec(m[1]!) && m[1]!).filter(Boolean) as string[];
+      expect(runs.length).toBeGreaterThan(0);
+      expect(css).not.toContain("infinite");
+      for (const run of runs) {
+        const s = /^\S+ ([\d.]+)s/.exec(run)![1];
+        const n = / (\d+)(?= |$)/.exec(run)?.[1] ?? "1";
+        expect(Number(s) * Number(n), run).toBeLessThanOrEqual(5);
+      }
+    });
+});
