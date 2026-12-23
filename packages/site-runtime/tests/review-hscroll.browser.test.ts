@@ -10,7 +10,8 @@ afterAll(async () => { await l.close(); });
 describe("review-hscroll: a link already in view", () => {
   it("does not move the page when a mouse presses it", async () => {
     const card = (i: number) => `<div style="flex:0 0 700px">
-      <a href="javascript:void 0" id=a${i} style="display:inline-block;padding:20px">
+      <a href="javascript:void 0" id=a${i}
+      style="display:inline-block;padding:20px">
       card ${i}</a></div>`;
     const p = await l.open(`<section id=s><div>
       <div id=t style="display:flex">${[0, 1, 2].map(card).join("")}
