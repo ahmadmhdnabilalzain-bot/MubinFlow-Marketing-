@@ -117,8 +117,8 @@ own mountain or place under its own light, with a crest and the name:
   long statement on shipping emissions.
 - Fort Energy: night; a peak drawn as streaks of blue light with rising
   sparks over a black plain. Scrolling gives blue hologram tanks, a
-  refinery and ships over a grid floor, four advantage blocks and a link to
-  the division's own domain.
+  refinery and ships over a grid floor, five advantage blocks, each with a
+  round plus button, and a link to the division's own domain.
 Every division footer is the same white sheet; scrolling up brings the white
 header bar and reverses the camera.
 
@@ -188,7 +188,9 @@ and dark switch.
   Lower left: tick marks and section name; lower right: up arrow and sound.
 - Each block holds one side; the other side is left to the picture. A great
   deal of empty sky. Text keeps off the peaks; it crosses the ship briefly
-  on desktop and all through the division blocks on the phone.
+  on desktop (the Maritime statement on emissions lies right across the red
+  hull, 267 to 285 s of the second visit) and all through the division blocks
+  on the phone.
 - In the forest the grid is three columns, first column larger type.
 
 ## 9. Menu and moving about
@@ -218,6 +220,10 @@ From a division name: see section 9 (the preview is the transition, no white
 screen). From the menu or a footer link: a white curtain. Footer to Contact
 (second visit, 717 s): the page washes to white in 0.5 s, then the blue
 page fades up in 0.3 s.
+Division to division by the header (second visit, 228 to 236 s and 362 to
+371 s): the crest and name fade, the division names slide past in one wide
+row, cloud covers the place and the next one rises through it, about 8 s with
+the pointer resting on the name.
 Home to Trading (menu 31.0 s): fade to white in 0.3 s; white held 0.5 s; the
 mountain fades up through a grey veil (31.8 to 32.3 s); the title types in
 (32.2 to 33.0 s). About 2 s from click to words. Only the header carries over.
