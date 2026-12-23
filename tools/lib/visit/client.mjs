@@ -75,6 +75,7 @@ async function checkSum(s, name, file, fetchFn) {
   const mine = createHash('sha256').update(fs.readFileSync(file))
     .digest('hex');
   if (sha256 !== mine) throw new Error(`${name} came different`);
+  return mine;
 }
 
 /** Fetches a file of the machine, taking up where a broken one stopped. */
@@ -98,7 +99,10 @@ export async function fetchFile(s, name, dir, fetchFn = fetch) {
     } catch { /* cut off: asked again from here */ }
   }
   if (have < whole) throw new Error(`${name} came only in part`);
-  await checkSum(s, path.basename(name), file, fetchFn);
+  const sha256 = await checkSum(s, path.basename(name), file, fetchFn);
   fs.renameSync(file, kept);
+  // only now does the machine hear that we hold it
+  await call(s, 'taken', { name: path.basename(name), sha256 }, fetchFn)
+    .catch(() => {});
   return kept;
 }

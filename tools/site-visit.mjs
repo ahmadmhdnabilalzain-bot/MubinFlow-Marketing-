@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { call, dropState, fetchFile, health, loadState, outDir,
   saveState } from './lib/visit/client.mjs';
 import { end, laneName, pods, rent } from './lib/visit/rent.mjs';
-import { keepCommand } from './lib/visit/keep-cli.mjs';
+import { keepCommand, store } from './lib/visit/keep-cli.mjs';
 
 export const HELP = `node tools/site-visit.mjs <command> [--lane name]
   start [--replace]      rent a machine and wait until it draws (~4 min)
@@ -52,16 +52,18 @@ export function parse(argv) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 export async function start(lane, args, d = { rent, health, sleep,
-  terminate: end, clock: Date.now }) {
+  terminate: end, clock: Date.now, link }) {
   const token = randomBytes(32).toString('hex');
   const got = await d.rent({ lane, token, replace: Boolean(args.replace),
+    may: (pod) => mayReplace(lane, pod, args),
     idleMs: args.idle && Number(args.idle) * 60_000 });
   const state = { ...got, token };
   saveState(lane, state);
   const end = d.clock() + 12 * 60_000;
   while (d.clock() < end) {
     const h = await d.health(state);
-    if (h.ready) return { card: got.card, usdPerHour: got.usdPerHour,
+    if (h.ready) return { ...await d.link?.(lane, state), card: got.card,
+      usdPerHour: got.usdPerHour,
       cores: got.cores, balance: got.balance,
       bootSeconds: Math.round((d.clock() - got.at) / 1000) };
     if (h.failed) await end_(lane, state, d, `boot failed:\n${h.failed}`);
@@ -76,28 +78,54 @@ async function end_(lane, state, d, why) {
   throw new Error(why);
 }
 
-/** Recordings still only on the machine; none if it cannot be asked. */
+/** What is only on the machine; throws when it cannot be asked. */
 async function left(state, ask) {
+  const s = await ask(state, 'status');
+  return [...(s.unfetched ?? []), ...(s.recording ? [s.recording] : [])];
+}
+
+/** Whether `--replace` may end this machine: only one that says it holds
+ * nothing, or when takes are given up by name (`--discard`). */
+export async function mayReplace(lane, pod, args, ask = call) {
+  if (args.discard) return true;
   try {
-    const s = await ask(state, 'status');
-    return [...(s.unfetched ?? []), ...(s.recording ? [s.recording] : [])];
-  } catch { return []; }
+    const state = loadState(lane);
+    return state.id === pod.id && (await left(state, ask)).length === 0;
+  } catch { return false; }
 }
 
 export async function stop(lane, d = { pods, end, ask: call }, args = {}) {
   const state = loadState(lane);
-  const only = await left(state, d.ask);
-  if (only.length && !args.discard) {
-    throw new Error(`not stopped: these are only on the machine: `
-      + `${only.join(', ')}. Fetch them, or stop --discard`);
-  }
   const hours = (Date.now() - state.at) / 3600_000;
   const me = await d.pods();
   if (me.pods.some((p) => p.id === state.id
-    && p.name === laneName(lane))) await d.end(state.id);
+    && p.name === laneName(lane))) {
+    if (!args.discard) {
+      const only = await left(state, d.ask).catch((e) => {
+        throw new Error(`not stopped: the machine did not say what it holds `
+          + `(${e.message}). Try again, or stop --discard`);
+      });
+      if (only.length) {
+        throw new Error('not stopped: these are only on the machine: '
+          + `${only.join(', ')}. Fetch them, or stop --discard`);
+      }
+    }
+    await d.end(state.id);
+  }
   dropState(lane);
   return { ended: state.card, minutes: Math.round(hours * 60),
     aboutUsd: Number((hours * state.usdPerHour).toFixed(2)) };
+}
+
+/** Gives the new machine the lane's store, so takes copy themselves. */
+export async function link(lane, state, d = { store, call }) {
+  try {
+    const s = await d.store(lane, undefined, { fresh: true });
+    await d.call(state, 'store', { id: s.id, token: s.token });
+    return { copies: `takes-${lane}` };
+  } catch (e) {
+    return { copies: `NOT copied by themselves: ${e.message}` };
+  }
 }
 
 export async function main(argv) {

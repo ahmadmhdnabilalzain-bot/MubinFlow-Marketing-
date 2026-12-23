@@ -94,11 +94,18 @@ export async function end(id, gql = graphql, cap = capAt,
 }
 
 /** A machine of this name already there is ended only when asked. */
-export async function clear(name, me, { replace, replaceId, gql }) {
+export async function clear(name, me, { replace, replaceId, gql,
+  may = async () => false }) {
   for (const p of me.pods.filter((q) => q.name === name)) {
-    if (!replace && p.id !== replaceId) {
-      throw new Error(`${name} is already running (another session, or `
-        + 'a lost state): use another --lane, or add --replace');
+    if (p.id !== replaceId) {
+      if (!replace) {
+        throw new Error(`${name} is already running (another session, or `
+          + 'a lost state): use another --lane, or add --replace');
+      }
+      if (!await may(p)) {
+        throw new Error(`${name} may hold recordings that are nowhere else: `
+          + 'fetch them first, or add --discard');
+      }
     }
     await terminate(p.id, gql);
   }
@@ -119,11 +126,11 @@ export const spare = (me) => me.clientBalance - MIN_HOURS
 /** Ends a forgotten machine of this lane, then rents the first card of
  * the list that is free and that the credit covers for two hours. */
 export async function rent({ lane, token, idleMs, gql = graphql,
-  now = Date.now(), cards = CARDS, cap = capAt, replace = false }) {
+  now = Date.now(), cards = CARDS, cap = capAt, replace = false, may }) {
   const name = laneName(lane);
   const me = await pods(gql);
   cap(me.clientBalance);
-  await clear(name, me, { replace, gql });
+  await clear(name, me, { replace, gql, may });
   const usd = await price(gql);
   const why = [];
   for (const card of cards) {
