@@ -3,6 +3,9 @@
 // the adapters' catalogues and price tables, and the names of the
 // tools the agents call. A name matches only as a whole name, in any
 // case; "Google" alone is a platform a client knows and is not here.
+import {
+  MARKETING_AGENT_SOURCES, MARKETING_ARABIC_MARKS,
+} from "./marketing-agent-words";
 import { MARKETING_TOOLS } from "./marketing-tools";
 
 /** Providers and models of the adapters (see the media-gen package). */
@@ -52,11 +55,9 @@ const NUM = "(?:\\d+|one|two|three|four|five|six|seven|eight|nine|ten"
   + "|eleven|twelve|several|many|dozens of)";
 const MADE = "(?:worked|ran|made|produced|were used|spent)";
 const SOURCES: readonly string[] = [
-  "\\bai\\s+agents?\\b",
-  "\\b(?:our|the agency'?s|specialist)\\s+agents\\b",
+  ...MARKETING_AGENT_SOURCES,
   "\\b(?:how many|number of|count of)\\s+(?:ai\\s+)?(?:agents|runs)\\b",
   `\\b${NUM}\\s+(?:agents?|runs?)\\s+${MADE}\\b`,
-  `\\bagents?\\s+${MADE}\\b`,
   "\\bagent[- ]?(?:count|hours|time|runs?)\\b",
   "\\b(?:machine|compute|gpu|model|processing|rendering)[- ]"
     + "(?:time|hours|minutes|seconds)\\b",
@@ -66,13 +67,6 @@ const SOURCES: readonly string[] = [
     + "\\s+costs?\\b",
   "\\bcosts?\\s+(?:of|per)\\s+(?:generation|generating|a run|each run)\\b",
   "\\btokens?\\s+(?:used|spent|count)\\b",
-  // agents said to be machines; a business's own agents are its own
-  "(?:وكلاء|وكلاؤ\\p{L}*|وكيل)\\s+(?:ال)?"
-    + "(?:ذكاء|ذكي\\p{L}*|آلي\\p{L}*|أتمتة|افتراضي\\p{L}*)",
-  // agents said to have done the work, before or after the verb
-  "وكلاء\\s+(?:الذين\\s+)?(?:عملوا|أنجزوا|نفذوا|كتبوا|أنتجوا)",
-  "(?:عمل|أنجز\\p{L}{0,3}|نفذ\\p{L}{0,3}|كتب\\p{L}{0,3})\\s+"
-    + "(?:ال)?وكلاء(?!\\s+(?:ال)?(?:عقار|سفر|توزيع|تأمين))",
   "وقت (?:الآلة|المعالجة|الحوسبة)|تكلفة (?:التوليد|التشغيل)",
 ];
 /** How the work was made, which is the agency's own: how many agents
@@ -87,8 +81,9 @@ export const MARKETING_MAKING_WORDS: readonly RegExp[] =
 export function marketingClientWordIn(text: string): string | null {
   const n = marketingHiddenNameIn(text);
   if (n !== null) return n;
+  const plain = text.replace(MARKETING_ARABIC_MARKS, "");
   for (const re of MARKETING_MAKING_WORDS) {
-    const m = re.exec(text);
+    const m = re.exec(plain);
     if (m) return m[0];
   }
   return null;
