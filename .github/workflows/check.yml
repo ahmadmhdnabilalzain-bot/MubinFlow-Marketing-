@@ -56,18 +56,18 @@ jobs:
   # `npm run check:b`, cut into legs that run side by side
   tools-tests:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 50
     strategy:
       fail-fast: false
       matrix:
-        leg: [1, 2, 3, 4, 5]
+        leg: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - uses: ./.github/actions/checks-setup
       - run: npm run pool
-      - run: node tools/test-leg.mjs ${{ matrix.leg }}/5
+      - run: node tools/test-leg.mjs ${{ matrix.leg }}/8
         if: ${{ !cancelled() }}
   check-parts:
     runs-on: ubuntu-latest
