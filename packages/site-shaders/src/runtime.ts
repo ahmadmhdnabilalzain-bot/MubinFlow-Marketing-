@@ -57,24 +57,54 @@ function loop(el: HTMLElement, canvas: HTMLCanvasElement,
     img.src = o.atlas;
   }
   const budget = new FrameBudget(o.budget);
-  let raf = 0, dead = false;
+  let raf = 0, dead = false, seen = true;
   const tick = (ms: number): void => {
-    canvas.width = el.clientWidth; canvas.height = el.clientHeight;
+    size(el, canvas);
     drawer.draw(ms / 1000);
     if (budget.frame(ms) === "tripped") { give(); return; }
     if (budget.state === "running") raf = requestAnimationFrame(tick);
   };
+  const vis = (): void => {
+    const hidden = document.hidden || !seen;
+    budget.setHidden(hidden);
+    cancelAnimationFrame(raf);
+    if (!hidden && !dead) raf = requestAnimationFrame(tick);
+  };
+  const unwatch = watch(el, canvas, {
+    seen: (on) => { seen = on; vis(); }, give: () => give() });
   const end = (): void => {
-    dead = true; cancelAnimationFrame(raf); canvas.remove(); lose();
-    document.removeEventListener("visibilitychange", vis);
+    dead = true; cancelAnimationFrame(raf); unwatch(); canvas.remove();
+    lose(); document.removeEventListener("visibilitychange", vis);
   };
   const give = (): void => { end(); still(el, o); };
-  const vis = (): void => {
-    budget.setHidden(document.hidden);
-    cancelAnimationFrame(raf);
-    if (!document.hidden && !dead) raf = requestAnimationFrame(tick);
-  };
   document.addEventListener("visibilitychange", vis);
   vis();
   return end;
+}
+
+/** A new width or height drops the drawing buffer, so set it only when
+ * the box has changed. */
+function size(el: HTMLElement, c: HTMLCanvasElement): void {
+  if (c.width !== el.clientWidth) c.width = el.clientWidth;
+  if (c.height !== el.clientHeight) c.height = el.clientHeight;
+}
+
+/** Off screen, a lost context and a new reduced-motion request. */
+function watch(el: HTMLElement, canvas: HTMLCanvasElement,
+  on: { seen: (inView: boolean) => void; give: () => void }): () => void {
+  const lost = (e: Event): void => { e.preventDefault(); on.give(); };
+  canvas.addEventListener("webglcontextlost", lost);
+  const calm = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+  const turned = (): void => { if (calm?.matches) on.give(); };
+  calm?.addEventListener?.("change", turned);
+  const io = typeof IntersectionObserver === "function"
+    ? new IntersectionObserver((es) => {
+      on.seen(es[es.length - 1]?.isIntersecting ?? true);
+    }) : null;
+  io?.observe(el);
+  return () => {
+    canvas.removeEventListener("webglcontextlost", lost);
+    calm?.removeEventListener?.("change", turned);
+    io?.disconnect();
+  };
 }

@@ -1,6 +1,7 @@
 // Individuals (XmR) chart for agency measures: limits from a baseline,
 // two Western Electric signals, and Cpk against a limit. See library/l5/.
 import fs from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;
 
@@ -44,7 +45,7 @@ export function check({ baseline, values, specUpper }) {
   return out;
 }
 
-if (process.argv[1] && import.meta.url.endsWith(process.argv[1])) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const r = check(JSON.parse(fs.readFileSync(process.argv[2], 'utf8')));
   const f = (x) => x.toFixed(2);
   console.log(`centre ${f(r.limits.centre)} UCL ${f(r.limits.ucl)} `

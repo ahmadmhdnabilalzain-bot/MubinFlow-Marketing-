@@ -3,7 +3,7 @@
 // outside the choice is refused in words, and in headless Chromium a
 // pointer move sends the pointer to the shader (the u_p uniform) while
 // reduced motion sends none.
-import test from 'node:test';
+import test, { keep, launch } from './lib/web-browser-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -80,12 +80,12 @@ async function run(pointer, reduced) {
     { shader: 'curtain-aurora', pointer, speed: 0 })), { dir, files: [] });
   assert.equal(r.ok, true, JSON.stringify(r.faults));
   fs.writeFileSync(path.join(dir, 'index.html'), r.html);
-  const srv = await serve(dir);
+  const srv = keep(await serve(dir));
   const req = createRequire(path.resolve('packages/site-runtime/package.json'));
   const { chromium } = req('playwright-core');
   const { findChromium } = await import(
     '../packages/site-look/src/chromium.ts');
-  const browser = await chromium.launch({ executablePath:
+  const browser = await launch(chromium, { executablePath:
     await findChromium(), args: ['--use-gl=angle', '--use-angle=swiftshader',
     '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   try {

@@ -39,8 +39,8 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
   graphics on the outro.
 
 **motion_graphics_and_onscreen_type**: Intro title 'Pros & Cons of Arbitration'
-  with yellow underline; lower-third 'Ibrahim Hanifeh Partner, Litigation';
-  outro contact info and 'ABDULLA ALAWADI & ASSOCIATES' logo.
+  with yellow underline; lower-third '[Lawyer C] Partner, Litigation';
+  outro contact info and '[Lawyer A] & ASSOCIATES' logo.
 
 **captions_or_subtitles_on_screen**: Word-by-word dynamic captions in white and
   blue at the bottom center of the screen.

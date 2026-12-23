@@ -44,7 +44,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: not visible
 
-**ending_and_call_to_action**: Call +971 56 166 6558 or visit
+**ending_and_call_to_action**: Call [phone] or visit
   www.abdullaalawadi.com.
 
 **what_it_does**: Promotes construction legal services for developers,

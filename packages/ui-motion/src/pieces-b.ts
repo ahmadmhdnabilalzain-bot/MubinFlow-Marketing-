@@ -56,11 +56,15 @@ export const B: Partial<Record<PieceId, Raw>> = {
       const vals = (o.values ?? [40, 65, 50, 85, 70]).map((v) =>
         Math.min(100, Math.max(0, Math.round(v))));
       const names = o.names ?? NAMES(l);
+      // An image hides what is in it, so the figures are in its name.
+      const said = vals.map((v, i) => `${names[i] ?? ""} ${
+        num(v, l === "ar")}`.trim()).join(l === "ar" ? "، " : ", ");
       const bars = vals.map((v, i) => `<div style="--n:${i}"><i style="`
         + `height:${v}%"></i><span>${esc(names[i] ?? "")} `
         + `${num(v, l === "ar")}</span></div>`).join("");
       return `<div class="mfu mfu-chart" role="img" aria-label="`
-        + `${esc(o.label ?? clientLine("motion.enquiries")[l])}">`
+        + `${esc(o.label ?? clientLine("motion.enquiries")[l])}: `
+        + `${esc(said)}">`
         + `${bars}</div>`;
     } },
 };

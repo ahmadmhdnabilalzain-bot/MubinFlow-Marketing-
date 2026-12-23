@@ -13,7 +13,7 @@ Model gemini-4-hydrogen, run 2026-12-10.
   practical lamps behind",
  "grade_and_texture": "natural clean colour grade, medium contrast, smooth
   digital finish",
- "product_or_subject": "New Year greeting message from Abdulla Alawadi &
+ "product_or_subject": "New Year greeting message from [Lawyer A] &
   Associates",
  "people": "real person, a man in traditional Emirati attire sitting at an
   office desk",

@@ -2,6 +2,7 @@
 // until its turn, then settles on the true one. The last frame is the
 // exact final string. Cursive words never cycle letters: an unsettled
 // word is hidden whole and then shown whole.
+import { nameAs } from "../../name";
 import { cut, finiteOr, seeded, type Cut } from "./units";
 import { run, type Clock, type Run, type RunEnv } from "./clock";
 import { splitGraphemes } from "../../split-text";
@@ -82,9 +83,8 @@ export function runScramble(text: string, sink: ScrambleSink,
 // DOM sink: glyph text is one text node; cursive text is one span a
 // word, hidden until its word settles so the layout never moves.
 export function domSink(el: HTMLElement, text: string): ScrambleSink {
-  const had = el.getAttribute("aria-label");
-  const saved = Array.from(el.childNodes); // the client's own markup
-  el.setAttribute("aria-label", text);
+    const saved = Array.from(el.childNodes); // the client's own markup
+  const unname = nameAs(el, text);
   let spans: HTMLElement[] = [];
   const build = (f: Frame): void => {
     el.textContent = "";
@@ -109,8 +109,7 @@ export function domSink(el: HTMLElement, text: string): ScrambleSink {
     },
     finish() {
       el.replaceChildren(...saved);
-      if (had === null) el.removeAttribute("aria-label");
-      else el.setAttribute("aria-label", had);
+      unname();
     },
   };
 }

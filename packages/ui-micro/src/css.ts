@@ -134,10 +134,11 @@ const CHOICES = [
     + "min-block-size:44px;min-inline-size:44px;padding:0 16px;"
     + "border-radius:11px;cursor:pointer;transition:background-color "
     + "var(--mu-ms)}",
-  ".mu-opt:has(input:checked){background:var(--mu-fill);"
+  ".mu-opt[data-checked]{background:var(--mu-fill);"
     + "color:var(--mu-mark);font-weight:650}",
-  ".mu-opt:has(input:focus-visible){outline:3px solid var(--mu-focus);"
-    + "outline-offset:2px}",
+  // on the words too, for a browser without :has
+  ".mu-opt input:focus-visible+span{outline:3px solid var(--mu-focus);"
+    + "outline-offset:6px;border-radius:6px}",
   ".mu-pages{display:flex;flex-wrap:wrap;gap:4px;margin:0;padding:0;"
     + "list-style:none;align-items:center}",
   ".mu-pages button{min-block-size:44px;min-inline-size:44px;padding:0 8px;"

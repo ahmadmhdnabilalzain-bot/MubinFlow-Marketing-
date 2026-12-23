@@ -27,6 +27,7 @@ function reopened(order, gone) {
       ...order.records.filter(old)],
     signed: (order.signed ?? []).filter((a) => !gone.includes(a)),
     modelsTried: without(order.modelsTried, gone),
+    outages: without(order.outages, gone),
     remakeTried: (order.remakeTried ?? []).filter((a) => !gone.includes(a)),
     waits: without(order.waits, gone) };
 }

@@ -1,6 +1,6 @@
 "use client";
 // A small, clear opt-in to notifications on this device (LEDGER 4qu).
-// The account page's owner places it; it asks only when pressed,
+// It sits on the account page and asks only when pressed,
 // never on load. It subscribes this browser to the app's own worker
 // and tells the client API, which keeps it for the signed-in client.
 import { useEffect, useState } from "react";

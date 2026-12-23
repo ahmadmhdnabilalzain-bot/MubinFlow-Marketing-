@@ -48,8 +48,9 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **ending_and_call_to_action**: Red button: 'GET A CONFIDENTIAL LEGAL
   CONSULTATION'; phone, website, Dubai location.
 
-**what_it_does**: Promotes criminal defense legal services in the UAE by Ibrahim
-  Al Banna.
+**what_it_does**: Promotes criminal defense legal services in the UAE by [Lawyer
+B]
+  .
 
 **real_product_or_venue_needed**: No; uses stock or composite visuals of Dubai,
   gavel, and bars.

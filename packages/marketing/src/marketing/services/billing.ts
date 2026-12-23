@@ -195,7 +195,10 @@ async function plan(e: Env, i: PlanIn, w: Who,
     cardRef: i.cardRef, id: i.id, amount,
     keyParts: [i.client, "plan", i.period],
     part: { kind: "plan", planApproval: i.id,
-      contentCreatingBudget: amount },
+      contentCreatingBudget: amount,
+      approval: { period: i.period, approvedBy: w.signer,
+        approvedAt: w.now, budgets, documents: i.documents,
+        standingReleases: i.standingReleases } },
     bind: async (tx, chargeId) => {
       // an approval left on a charge that failed moves to the paid one
       const cur = await tx.get(i.client, "plan-approval", i.id);

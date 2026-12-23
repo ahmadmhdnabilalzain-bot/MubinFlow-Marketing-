@@ -155,3 +155,7 @@ test('4hl: every stored entry holds five accounts and a study', () => {
       `${at} does not say how it was read`);
   }
 });
+
+test('a reading date that is no real date is refused, never fresh', () => {
+  has(file(read({ readOn: '2026-99-99' })), 'is not a date');
+});

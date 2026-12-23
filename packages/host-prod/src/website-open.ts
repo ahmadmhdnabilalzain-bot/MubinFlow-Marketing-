@@ -47,8 +47,18 @@ Promise<string | undefined> {
   return row?.number;
 }
 
-/** Runs one flow command; the flow sets `process.exitCode` to refuse. */
-async function through(flow: Flow, argv: string[]) {
+let turn: Promise<unknown> = Promise.resolve();
+
+/** Runs one flow command; the flow sets `process.exitCode` to refuse.
+ * The exit code and the log belong to the process, so commands take
+ * turns. */
+export function through(flow: Flow, argv: string[]) {
+  const run = turn.then(() => alone(flow, argv));
+  turn = run.catch(() => undefined);
+  return run;
+}
+
+async function alone(flow: Flow, argv: string[]) {
   process.exitCode = 0;
   const lines: string[] = [];
   const log = console.log;

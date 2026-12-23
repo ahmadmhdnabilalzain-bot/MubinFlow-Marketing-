@@ -27,7 +27,7 @@ import { boundedText } from "./marketing-bounds";
 export const MarketingActionPayloadType = z.enum([
   "post", "campaign", "audience", "boost", "reply", "pause",
   "activate", "account-limit", "charge", "report", "remove-post",
-  "moderate", "update-campaign", "raise-campaign-total",
+  "moderate", "update-campaign", "raise-campaign-total", "send",
 ]);
 export type MarketingActionPayloadType =
   z.infer<typeof MarketingActionPayloadType>;
@@ -112,6 +112,7 @@ function checkAllowed(classId: string, by: Allowed, ctx: Ctx) {
 type Target = {
   classId: string; platform?: string | undefined;
   carriesArabic?: boolean | undefined; amount?: string | undefined;
+  payload?: { type: string } | undefined;
 };
 
 /** The platform, the Arabic flag and the amount a class's kind needs. */
@@ -119,7 +120,9 @@ function checkTarget(a: Target, ctx: Ctx) {
   const kind = MARKETING_ACTION_CLASSES.find((k) => k.id === a.classId)
     ?.kind as string | undefined;
   if (kind === undefined) return;
-  if (NEEDS_PLATFORM.includes(kind) && !a.platform) {
+  // an email or a WhatsApp message goes to people, on no platform
+  if (NEEDS_PLATFORM.includes(kind) && !a.platform
+    && a.payload?.type !== "send") {
     fail(ctx, ["platform"], `a ${kind} action names its platform`);
   }
   if ((kind === "public" || kind === "paid")

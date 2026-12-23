@@ -41,7 +41,7 @@ Caption line: "This year marks the 7th celebration of our Employee of the Y"
 - Voice-over: None.
 - Sound effects, mix: Music only, no audible dialogue or sound effects.
 - Edit pace: Approximately 3 cuts per 10 seconds.
-- Ending, CTA: Blue end card with company logo and name: 'ABDULLA ALAWADI &
+- Ending, CTA: Blue end card with company logo and name: '[Lawyer A] &
   ASSOCIATES'.
 - What it does: Highlights an employee award ceremony and team celebration for a
   law firm.
@@ -83,7 +83,7 @@ Caption line: "Wishing everyone a prosperous and joyful New Year from Mr. A"
 - Sound effects, mix: Voiceover mixed clearly over background music; no distinct
   sound effects.
 - Edit pace: Slow pace, 1 cut in 19 seconds (approx. 0.5 cuts per 10s).
-- Ending, CTA: Animated logo card for Abdulla Alawadi & Associates; no explicit
+- Ending, CTA: Animated logo card for [Lawyer A] & Associates; no explicit
   call to action.
 - What it does: Delivers a New Year's greeting from a law firm.
 - Real product or venue: No real product; a standard executive office setting is
@@ -96,7 +96,7 @@ Counts: likes 3, comments 0, plays 757
 Audio: {"audio_type": "original_sounds", "original_sound": {"title": "Original
   audio", "artist": "advocatesabdullaalawadi"}}
 Caption: 168 chars, English, 0 emoji, 2 hashtags
-Caption line: "Wishing you Happy Holidays from all of us at Abdulla Alawadi"
+Caption line: "Wishing you Happy Holidays from all of us at [Lawyer A]"
 - Format, length: Vertical video, 9:16, 10 seconds.
 - Hook, first 2 s: 00:00–00:02: Man in traditional Emirati attire speaks
   directly to camera.
@@ -113,8 +113,9 @@ Caption line: "Wishing you Happy Holidays from all of us at Abdulla Alawadi"
   and framed photos.
 - Transitions: 00:04: Blue wave wipe up. 00:06: Quick horizontal zoom/blur.
 - Effects: Confetti particles and swaying 3D ornaments on blue background.
-- Motion graphics, type: 00:04–00:06: 'Happy Holidays from all of us at Abdulla
-  Alawadi & Associates!' 00:07–00:10: Logo.
+- Motion graphics, type: 00:04–00:06: 'Happy Holidays from all of us at [Lawyer
+  A]
+   & Associates!' 00:07–00:10: Logo.
 - On-screen captions: not visible
 - Music: Upbeat, festive instrumental music, moderate tempo, no strict
   beat-sync.
@@ -122,7 +123,7 @@ Caption line: "Wishing you Happy Holidays from all of us at Abdulla Alawadi"
 - Sound effects, mix: Music plays under voice-over, then swells slightly during
   end cards.
 - Edit pace: Slow pace, 2 main cuts in 10 seconds.
-- Ending, CTA: 00:07–00:10: 'Abdulla Alawadi & Associates' logo in Arabic and
+- Ending, CTA: 00:07–00:10: '[Lawyer A] & Associates' logo in Arabic and
   English.
 - What it does: A corporate holiday greeting video from a law firm.
 - Real product or venue: Office location and branded logo.
@@ -162,7 +163,7 @@ Caption line: "Protecting your interests in business agreements starts with"
 - Sound effects, mix: Clear voice-over mixed prominently over low-volume music;
   subtle graphic whooshes.
 - Edit pace: Approximately 0.6 cuts per 10 seconds.
-- Ending, CTA: Speaker invites viewers to contact Abdulla Alawadi & Associates,
+- Ending, CTA: Speaker invites viewers to contact [Lawyer A] & Associates,
   followed by logo card.
 - What it does: Shares legal tips for UAE business agreements and promotes the
   law firm.
@@ -214,7 +215,7 @@ Caption line: "Think removing someone from a WhatsApp group is harmless? In"
 - Sound effects, mix: Voiceover is clear and prominent over low-volume
   background music; no distinct sound effects.
 - Edit pace: Approximately 1.7 cuts per 10 seconds.
-- Ending, CTA: Ends with company logo 'ABDULLA ALAWADI & ASSOCIATES' and website
+- Ending, CTA: Ends with company logo '[Lawyer A] & ASSOCIATES' and website
   'WWW.ABDULLAALAWADI.COM'.
 - What it does: Informs viewers about the legal consequences of removing someone
   from a WhatsApp group in the UAE under cyberbullying laws.
@@ -253,8 +254,8 @@ Caption line: "Is arbitration right for you?   While it’s quicker and more "
 - Effects: Blue color overlay on the intro; subtle animated burst/confetti
   graphics on the outro.
 - Motion graphics, type: Intro title 'Pros & Cons of Arbitration' with yellow
-  underline; lower-third 'Ibrahim Hanifeh Partner, Litigation'; outro contact
-  info and 'ABDULLA ALAWADI & ASSOCIATES' logo.
+  underline; lower-third '[Lawyer C] Partner, Litigation'; outro contact
+  info and '[Lawyer A] & ASSOCIATES' logo.
 - On-screen captions: Word-by-word dynamic captions in white and blue at the
   bottom center of the screen.
 - Music: Upbeat corporate/ambient electronic track, medium tempo, plays

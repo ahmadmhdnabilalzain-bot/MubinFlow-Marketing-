@@ -51,7 +51,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **edit_pace_cuts_per_10s**: Slow pace, 1 cut in 19 seconds (approx. 0.5 cuts per
   10s).
 
-**ending_and_call_to_action**: Animated logo card for Abdulla Alawadi &
+**ending_and_call_to_action**: Animated logo card for [Lawyer A] &
   Associates; no explicit call to action.
 
 **what_it_does**: Delivers a New Year's greeting from a law firm.

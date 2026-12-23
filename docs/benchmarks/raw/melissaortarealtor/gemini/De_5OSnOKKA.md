@@ -5,7 +5,7 @@ Model: gemini-4-hydrogen; status completed; id None
 Usage: 4485 in, 1158 out, 938 thought tokens
 
 - summary: A 30-second vertical real estate and local news reel hosted by
-  Melissa Orta announcing three new food and coffee developments in Lehigh: an
+  [Realtor] announcing three new food and coffee developments in Lehigh: an
   open Chick-fil-A, an upcoming 7 Brew, and a planned Chili's.
 - format_and_length: 9:16 vertical, 30 seconds (00:00-00:30).
 - hook_first_2s: 00:00-00:02: A woman in a black polka-dot romper walks toward
@@ -26,7 +26,7 @@ Usage: 4485 in, 1158 out, 938 thought tokens
   whites, and warm skin tones.
 - texture: Sharp, clean digital 4K-like real footage and drone video; no
   visible film grain, no CGI environments.
-- people_as_ai_characters: One host (Melissa Orta): young woman with long dark
+- people_as_ai_characters: One host ([Realtor]): young woman with long dark
   hair, wearing a black romper with white polka dots and black heels. Speaking
   directly to camera in four shots; AI would need to maintain her facial
   identity, dress pattern, hand gestures, walking gait, and exact lip-sync
@@ -42,7 +42,7 @@ Usage: 4485 in, 1158 out, 938 thought tokens
 - effects: Speed ramps on aerial drone footage (00:15-00:20) and radial
   motion-blur transitions.
 - motion_graphics_and_onscreen_type: 00:03-00:04: Glowing pink-backed Chick-
-  fil-A logo pop-up. 00:27-00:30: Gold 'MO MELISSA ORTA' logo with house
+  fil-A logo pop-up. 00:27-00:30: Gold 'MO [Realtor]' logo with house
   outline above white 'MARZUCCO REAL ESTATE' wordmark. No maps or floor plans.
 - captions_on_screen: Burned-in English word-by-word animated captions in bold
   white and black sans-serif font, centered at upper-mid frame (00:00-00:27).
@@ -55,7 +55,7 @@ Usage: 4485 in, 1158 out, 938 thought tokens
   clean mix balancing clear foreground voice over ducked music.
 - cuts_per_10_seconds: 2.7
 - ending_and_call_to_action: 00:25-00:27: Host asks viewers 'Which one are you
-  most excited about?' followed by 00:27-00:30 branding card for Melissa Orta
+  most excited about?' followed by 00:27-00:30 branding card for [Realtor]
   / Marzucco Real Estate.
 - real_filming_or_real_product_needed: Actual aerial drone footage and ground-
   level shots of the specific Lehigh streets, Chick-fil-A, Bealls plaza, and

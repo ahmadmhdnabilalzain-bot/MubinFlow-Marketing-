@@ -11,7 +11,8 @@ export const attrs = (tag) => {
   for (const m of tag.matchAll(/([\w:-]+)\s*=\s*("([^"]*)"|'([^']*)')/g)) {
     o[m[1].toLowerCase()] = decode(m[3] ?? m[4]);
   }
-  for (const m of tag.matchAll(/\s([\w:-]+)(?=[\s>/])(?!\s*=)/g)) {
+  const bare = tag.replace(/"[^"]*"|'[^']*'/g, '""');
+  for (const m of bare.matchAll(/\s([\w:-]+)(?=[\s>/])(?!\s*=)/g)) {
     o[m[1].toLowerCase()] ??= '';
   }
   return o;

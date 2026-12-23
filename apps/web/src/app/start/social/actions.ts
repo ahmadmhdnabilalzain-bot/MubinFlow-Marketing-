@@ -49,9 +49,6 @@ export async function sendSocialForm(f: FormData) {
   const keep = new URLSearchParams({ e: r.code, goal: input.goal,
     package: String(input.package) });
   if (r.field) keep.set("p", r.field);
-  if (r.code === "bad-first-day" || r.code === "bad-split") {
-    keep.set("m", r.message);
-  }
   if (input.firstDay) keep.set("fd", input.firstDay);
   keep.set("l", text(f, "languages"));
   for (const p of input.platforms) keep.set(`h-${p.platform}`, p.handle);
@@ -68,8 +65,7 @@ export async function sendFirstDay(f: FormData) {
     10 * MIN)) redirect(`${here}&e=too-many`);
   const r = await chooseFirstDay(seat, seat.client, order, text(f, "day"));
   if (r?.ok) redirect(`${here}&fd=${encodeURIComponent(r.day)}`);
-  const why = r && !r.ok ? r.message : "";
-  redirect(`${here}&e=first-day&m=${encodeURIComponent(why)}`);
+  redirect(`${here}&e=first-day`);
 }
 
 /** Package 2's 16 videos: how many are motion reels (LEDGER 4wn); the
@@ -83,6 +79,5 @@ export async function sendVideoSplit(f: FormData) {
   const r = await chooseSplit(seat, seat.client, order, motion,
     Number(text(f, "cinematic")));
   if (r?.ok) redirect(`${here}&sp=${r.split.motion}`);
-  redirect(`${here}&e=split&m=${encodeURIComponent(
-    r && !r.ok ? r.message : "")}`);
+  redirect(`${here}&e=split`);
 }

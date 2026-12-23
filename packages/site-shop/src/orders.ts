@@ -9,22 +9,24 @@ import {
 } from "./types";
 
 export type OrderStore = {
-  get(id: string): Order | undefined;
-  put(order: Order): void;
-  all(): Order[];
+  get(id: string): Promise<Order | undefined>;
+  /** Creates or replaces; rejects when the order was not saved. */
+  put(order: Order): Promise<void>;
+  all(): Promise<Order[]>;
 };
 
 export function memoryStore(): OrderStore {
   const m = new Map<string, Order>();
   return {
-    get: (id) => m.get(id),
-    put: (o) => { m.set(o.id, structuredClone(o)); },
-    all: () => [...m.values()].map((o) => structuredClone(o)),
+    get: async (id) => structuredClone(m.get(id)),
+    put: async (o) => { m.set(o.id, structuredClone(o)); },
+    all: async () => [...m.values()].map((o) => structuredClone(o)),
   };
 }
 
-function need(store: OrderStore, id: string): Result<Order> {
-  const o = store.get(id);
+async function need(store: OrderStore, id: string):
+Promise<Result<Order>> {
+  const o = await store.get(id);
   return o ? ok(o) : fail("no-order", `order ${id} does not exist`);
 }
 
@@ -51,7 +53,7 @@ async function openOnce(
   store: OrderStore, door: PayDoor, merchant: Merchant, id: string,
   returnUrl: string,
 ): Promise<Result<{ url: string }>> {
-  const o = need(store, id);
+  const o = await need(store, id);
   if (!o.ok) return o;
   if (o.value.merchantRef !== merchant.accountRef) {
     return fail("not-client-account", "order and merchant do not match");
@@ -69,7 +71,7 @@ async function openOnce(
   }
   const s = await openPayment(door, merchant, o.value, returnUrl);
   if (!s.ok) return s;
-  store.put({ ...o.value, payRef: s.value.ref, payUrl: s.value.url });
+  await store.put({ ...o.value, payRef: s.value.ref, payUrl: s.value.url });
   return ok({ url: s.value.url });
 }
 
@@ -77,7 +79,7 @@ async function openOnce(
 export async function confirmPayment(
   store: OrderStore, door: PayDoor, id: string, now: string,
 ): Promise<Result<Order>> {
-  const o = need(store, id);
+  const o = await need(store, id);
   if (!o.ok) return o;
   const order = o.value;
   if (!order.payRef) return fail("not-started", "no payment was opened");
@@ -90,36 +92,44 @@ export async function confirmPayment(
   const next: Order = status === "paid"
     ? { ...order, state: "paid", paidAt: now }
     : { ...order, state: "cancelled" };
-  store.put(next);
+  await store.put(next);
   return ok(next);
 }
 
-const released = new WeakMap<Catalog, Set<string>>();
+const releasing = new WeakMap<OrderStore, Set<string>>();
 
 /** Puts the stock back when an order is cancelled before payment,
- * once for each order. */
-export function releaseStock(catalog: Catalog, order: Order): void {
-  if (order.state !== "cancelled") return;
-  const done = released.get(catalog) ?? new Set<string>();
-  released.set(catalog, done);
-  if (done.has(order.id)) return;
-  done.add(order.id);
-  for (const l of order.lines) {
-    const p = catalog.products.get(l.productId);
-    if (p) catalog.products.set(p.id, { ...p, stock: p.stock + l.qty });
-  }
+ * once for each order: the order itself records that it was done. */
+export async function releaseStock(
+  store: OrderStore, catalog: Catalog, id: string,
+): Promise<void> {
+  const busy = releasing.get(store) ?? new Set<string>();
+  releasing.set(store, busy);
+  if (busy.has(id)) return;
+  busy.add(id);
+  try {
+    const order = await store.get(id);
+    if (order?.state !== "cancelled" || order.stockReleased) return;
+    await store.put({ ...order, stockReleased: true });
+    for (const l of order.lines) {
+      const p = catalog.products.get(l.productId);
+      if (p) {
+        catalog.products.set(p.id, { ...p, stock: p.stock + l.qty });
+      }
+    }
+  } finally { busy.delete(id); }
 }
 
 /** The client marks the goods delivered; refunds count from here. */
-export function markDelivered(
+export async function markDelivered(
   store: OrderStore, id: string, now: string,
-): Result<Order> {
-  const o = need(store, id);
+): Promise<Result<Order>> {
+  const o = await need(store, id);
   if (!o.ok) return o;
   if (o.value.state !== "paid") {
     return fail("not-paid", `order is ${o.value.state}`);
   }
   const next: Order = { ...o.value, state: "fulfilled", deliveredAt: now };
-  store.put(next);
+  await store.put(next);
   return ok(next);
 }

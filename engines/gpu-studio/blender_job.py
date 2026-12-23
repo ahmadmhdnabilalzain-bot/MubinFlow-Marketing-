@@ -49,11 +49,12 @@ def _texture_fix(work, files):
             data = json.loads(p.read_text())
         except ValueError:
             continue
-        if not isinstance(data, dict):
-            continue
-        if _unsafe({k: v for k, v in data.items() if k != "textureDir"}):
+        named = data
+        if isinstance(data, dict):
+            named = {k: v for k, v in data.items() if k != "textureDir"}
+        if _unsafe(named):
             raise ValueError("a name in the job climbs out of its folder")
-        if "textureDir" in data:
+        if isinstance(data, dict) and "textureDir" in data:
             data["textureDir"] = tex
             p.write_text(json.dumps(data))
 

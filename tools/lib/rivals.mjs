@@ -58,7 +58,7 @@ function emirateProblems(at, e, root) {
 }
 
 function freshProblems(at, e, root, now) {
-  if (!DATE.test(e.readOn ?? '')) {
+  if (!DATE.test(e.readOn ?? '') || Number.isNaN(Date.parse(e.readOn))) {
     return [`${at}: readOn "${e.readOn}" is not a date`];
   }
   const age = (now - Date.parse(e.readOn)) / DAY;

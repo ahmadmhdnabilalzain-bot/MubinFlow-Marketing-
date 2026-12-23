@@ -15,12 +15,16 @@ const alt = (parts, flags = 'i') => new RegExp(parts.join('|'), flags);
 const NEG_EN = alt(['\\b(not|never|no|cannot|can\'t|won\'t|don\'t',
   'doesn\'t|without)\\b']);
 const NEG_AR = /(^|\s)(و?لا|و?لن|دون|بدون|غير)(\s|$)/;
-// the pattern matches, and no negation stands just before the match
+// some match of the pattern has no negation just before it; the words
+// that negated an earlier match do not count again
 function plain(l, re) {
-  const m = re.exec(l);
-  if (!m) return false;
-  const before = l.slice(Math.max(0, m.index - 45), m.index) + m[0];
-  return !(NEG_EN.test(before) || NEG_AR.test(before));
+  let from = 0;
+  for (const m of l.matchAll(new RegExp(re.source, `${re.flags}g`))) {
+    const before = l.slice(Math.max(from, m.index - 45), m.index) + m[0];
+    if (!(NEG_EN.test(before) || NEG_AR.test(before))) return true;
+    from = m.index + m[0].length;
+  }
+  return false;
 }
 
 const POST = alt([

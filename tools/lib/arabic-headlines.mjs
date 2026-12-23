@@ -101,7 +101,7 @@ export function liveGate({ root, jobNumber, jobsRoot }) {
     const rt = g.marketingRuntimeSeats(JSON.parse(fs.readFileSync(
       `${root}/org/runtime.json`, 'utf8')));
     const o = { repo: root, role: 'arabic-editor', job,
-      jobsRoot, step: 'arabic-headlines' };
+      jobsRoot, step: 'arabic-headlines', service: 'website' };
     const seat = (n, role, m) => g.marketingClaudeSeat(n, { ...o, role }, m);
     const r = await g.marketingArabicApproved({ subject: 'headlines',
       lines, known: [], keptBrand: { name: 'MubinFlow' } }, {

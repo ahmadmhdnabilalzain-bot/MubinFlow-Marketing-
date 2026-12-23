@@ -12,9 +12,10 @@ const ID = /^[A-Za-z0-9_.:-]+$/;
 
 /** The words of a stored body: a post's, a reply's, or none. */
 export function wordsOf(body: unknown): string[] {
-  const w = (body as { words?: unknown } | null)?.words;
-  return typeof w === "string" && w.trim() !== ""
-    ? w.split(/\r?\n/).filter((l) => l.trim() !== "") : [];
+  const b = body as { words?: unknown; subject?: unknown } | null;
+  // a send's subject line is read with its words
+  return [b?.subject, b?.words].flatMap((w) => typeof w === "string"
+    ? w.split(/\r?\n/).filter((l) => l.trim() !== "") : []);
 }
 
 async function bodyOf(s: Pick<MarketingStore, "get">,

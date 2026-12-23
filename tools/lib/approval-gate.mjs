@@ -8,12 +8,36 @@ import path from 'node:path';
 import { approve } from './approval-run.mjs';
 import { PERSON_WORDS, chainOf, loadApprovals, matterOf, seatFor }
   from './approvals.mjs';
+import { markOf } from './make-util.mjs';
 
 const ROOT = new URL('../../', import.meta.url).pathname;
 
 export function agentsOf(root = ROOT) {
   return JSON.parse(fs.readFileSync(path.join(root, 'org', 'org.json'),
     'utf8')).agents.map((a) => a.id);
+}
+
+/** The record that holds the document of `artifact`: the newest one
+ * made with a file on disk (a sign-off's file only when no other). */
+export function documentOf(order, artifact) {
+  const recs = [...(order.records ?? [])].reverse().filter((r) =>
+    r.artifact === artifact && r.files?.[0] && fs.existsSync(r.files[0]));
+  return recs.find((r) => r.kind !== 'sign-off') ?? recs[0];
+}
+
+/** The version of that document, as an approval keeps it. */
+export function documentMark(order, artifact) {
+  const rec = documentOf(order, artifact);
+  return rec ? markOf(fs.readFileSync(rec.files[0], 'utf8')) : undefined;
+}
+
+/** The approvals of `seat` filed since the last return of `artifact`. */
+export function standing(order, artifact, seat) {
+  const trail = order.approvals ?? [];
+  const back = trail.findLastIndex((a) => a.kind === 'return'
+    && a.artifact === artifact);
+  return trail.slice(back + 1).filter((a) => a.kind === 'approval'
+    && a.artifact === artifact && a.seat === seat);
 }
 
 /** Why a sign-off record has no approval of a seat behind it. A client's
@@ -24,16 +48,23 @@ export function trailProblems(order, rec, matrix = loadApprovals(ROOT)) {
   if (!chainOf(matrix, seatFor(matrix, rec.artifact)).includes(rec.role)) {
     return [];
   }
-  const ok = (order.approvals ?? []).some((a) => a.kind === 'approval'
+  const held = standing(order, rec.artifact, rec.role);
+  const now = documentMark(order, rec.artifact);
+  if (held.some((a) => !a.docMark || !now || a.docMark === now)) return [];
+  const any = (order.approvals ?? []).some((a) => a.kind === 'approval'
     && a.artifact === rec.artifact && a.seat === rec.role);
-  return ok ? [] : [`${rec.artifact}: no approval by ${rec.role} is filed `
-    + 'on the order (org/approvals.json, LEDGER 4rd); a sign-off is made '
-    + 'by the seat, not written by hand'];
+  const why = held.length > 0 ? 'is for another version of the document'
+    : any ? 'was filed before the document was sent back' : '';
+  return [`${rec.artifact}: ${why ? `the approval by ${rec.role} ${why}`
+    : `no approval by ${rec.role} is filed on the order`} `
+    + '(org/approvals.json, LEDGER 4rd); a sign-off is made by the seat, '
+    + 'not written by hand'];
 }
 
 /** The trail entry of an approval a make loop filed. */
-export const trailOf = (artifact, seat, at) => ({ kind: 'approval',
-  artifact, seat, decidedBy: seat, via: 'make', at });
+export const trailOf = (artifact, seat, at, docMark) => ({ kind: 'approval',
+  artifact, seat, decidedBy: seat, via: 'make', at,
+  ...(docMark ? { docMark } : {}) });
 
 /** Runs the approval of `subject` (an artefact id or a decision) and
  * files every decision on `order.approvals`. { status, by, records }. */
@@ -43,7 +74,10 @@ export async function decideOnOrder(order, subject, opts) {
     rework: opts.rework, now: opts.now, stopOnReturn: opts.stopOnReturn,
     prior: opts.prior,
     agents: opts.agents ?? agentsOf(opts.root ?? ROOT) });
-  order.approvals = [...(order.approvals ?? []), ...r.records];
+  // the version decided on, taken by the caller before the run
+  const kept = r.records.map((x) => (x.kind === 'approval' && opts.docMark
+    ? { ...x, docMark: opts.docMark } : x));
+  order.approvals = [...(order.approvals ?? []), ...kept];
   if (r.status === 'signed-off' && matterOf(matrix, subject)) {
     order.signed = [...new Set([...(order.signed ?? []), subject])];
   }

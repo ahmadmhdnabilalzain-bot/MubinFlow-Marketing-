@@ -19,6 +19,7 @@ import { repoFaults } from "./lib/pool-checks.mjs";
 import { seedServices, STEPS, SCOPED, RETRIEVE, BY_NAME }
   from "./lib/pool-map-seed.mjs";
 import { writeCopies, copyFaults } from "./lib/pool-copies.mjs";
+import { pathToFileURL } from 'node:url';
 
 export const render = (o) => `${JSON.stringify(splitMatches(o), null,
   1)}\n`;
@@ -130,4 +131,4 @@ async function main() {
   console.log(`wrote the map, the index and ${p.entries.reduce((n, e) =>
     n + e.copies.length, 0)} copies`);
 }
-if (import.meta.url === `file://${process.argv[1]}`) await main();
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) await main();

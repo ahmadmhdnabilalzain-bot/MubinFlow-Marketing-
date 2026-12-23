@@ -25,17 +25,22 @@ for (const [k, ws] of Object.entries(CANON)) {
 const stem = (w: string) => w.replace(/(es|s)$/u, (m, _g, i, s) =>
   s.length - m.length >= 3 ? "" : m);
 
+/** The words of a category phrase that say something. */
+const words = (phrase: string): string[] => phrase.toLowerCase()
+  .split(/[^a-z\u0600-\u06ff]+/u).filter((w) => w && !STOP.has(w));
+
+/** The listed line of a word, whichever way its plural is written. */
+const lineOf = (w: string): string | undefined => LOOKUP.get(w)
+  ?? LOOKUP.get(w.replace(/s$/u, "")) ?? LOOKUP.get(stem(w));
+
 /** Canonical line words of one category phrase. */
 export function lines(phrase: string): string[] {
-  const out: string[] = [];
-  for (const raw of phrase.toLowerCase().split(/[^a-z؀-ۿ]+/u)) {
-    if (!raw || STOP.has(raw)) continue;
-    const w = stem(raw);
-    const k = LOOKUP.get(w) ?? LOOKUP.get(raw);
-    if (k) out.push(k);
-  }
-  return [...new Set(out)];
+  return [...new Set(words(phrase).flatMap((w) => lineOf(w) ?? []))];
 }
+
+/** The same phrase for a trade none of the listed lines covers. */
+const own = (phrase: string): string[] => words(phrase).map((w) =>
+  w.replace(/s$/u, "").replace(/e$/u, ""));
 
 export interface Niche {
   score: number;
@@ -45,8 +50,9 @@ export interface Niche {
 /** Share of the client's lines the candidate also sells, less a
  * penalty when the candidate mostly sells other lines (a toy shop). */
 export function nicheScore(client: string[], cand: string[]): Niche {
-  const mine = new Set(client.flatMap(lines));
-  const theirs = new Set(cand.flatMap(lines));
+  const read = client.some((c) => lines(c).length > 0) ? lines : own;
+  const mine = new Set(client.flatMap(read));
+  const theirs = new Set(cand.flatMap(read));
   if (mine.size === 0 || theirs.size === 0) return { score: 0,
     evidence: ["no product lines could be read"] };
   const shared = [...mine].filter((l) => theirs.has(l));

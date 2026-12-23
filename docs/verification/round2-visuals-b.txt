@@ -1,0 +1,12 @@
+Round 2, unit visuals-b: live run of the real code
+Headless Chromium with software WebGL, 2026-12-23. No paid call.
+
+page runtime, frames drawn (in view, away, back): {"inView":31,"away":0,"back":3
+0,"afterContextLost":0,"canvasesLeft":0,"stillShown":true}
+html export with the same effect twice, canvases per box: [1,1,1]
+extra shader, frames (in view, away, after reduced motion): {"inView":30,"away":
+0,"calm":0,"mode":"still"}
+mockup studio, textures after 1 and 40 paints, then put away: {"first":5,"later"
+:5,"contextLost":true}
+cloth of 720 by 900 running 12 s: {"before":"live","after":"still","framesDrawn"
+:25,"canvas":[864,1080]}

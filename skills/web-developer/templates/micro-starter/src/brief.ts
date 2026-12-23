@@ -1,7 +1,7 @@
 // The brief form: validation, toggles, tabs and the send button.
 import { statefulButton } from './button';
 import { field, toggle, tabs } from './inputs';
-import { wait } from './motion';
+import { choices, submit } from './submit';
 
 // Set to the real endpoint when the form is wired to a CRM or mailbox.
 const SUBMIT_URL = '';
@@ -22,10 +22,8 @@ export function brief(form: HTMLFormElement): void {
   });
   statefulButton(form.querySelector('#send') as HTMLElement, async () => {
     const email = (form.querySelector('#email') as HTMLInputElement).value;
-    if (!/^\S+@\S+\.\S+$/.test(email)) throw new Error('Add an email');
-    if (!SUBMIT_URL) { await wait(900); return; }
-    const res = await fetch(SUBMIT_URL, {
-      method: 'POST', body: new FormData(form) });
-    if (!res.ok) throw new Error('Could not send. Retry');
+    const data = new FormData(form);
+    choices(data, form.querySelectorAll('[role=switch]'));
+    await submit(SUBMIT_URL, email, data);
   });
 }

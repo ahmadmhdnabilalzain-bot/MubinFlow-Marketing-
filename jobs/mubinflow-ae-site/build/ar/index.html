@@ -444,18 +444,23 @@ align-items:center;align-content:center}
 .sty-flow .sty-words{display:block;margin:0}
 .sty-flow .sty-words h2{margin-block-end:1.5rem}
 .sty-flow .sty-run{overflow-x:clip;overflow-y:visible;grid-column:2;
-grid-row:1/span 2}
-.sty-flow .sty-run ol{inline-size:max-content}
-.sty-flow .sty-run li{flex:none;inline-size:min(24rem,calc((100dvh - 14rem)/2))}
-.sty-flow .sty-run ol{animation:sty-walk linear both;
+grid-row:1/span 2;justify-self:center;padding-inline:0;
+--one:min(20rem,calc((100dvh - 14rem)/2),17vw);
+inline-size:calc(2.35*var(--one) + 4rem)}
+.sty-flow .sty-run ol{inline-size:max-content;padding:0}
+.sty-flow .sty-run li{flex:none;inline-size:var(--one)}
+/* it walks a whole phone at a time, so it rests on whole phones */
+.sty-flow .sty-run ol{animation:sty-walk
+steps(calc(var(--steps) - 1),jump-none) both;
 animation-timeline:--flow;animation-range:contain 4% contain 96%}
 html[dir=rtl] .sty-flow .sty-run ol{animation-name:sty-walk-back}
 .sty-flow .sty-note{grid-column:1}
 }
 }
-@keyframes sty-walk{to{transform:translateX(min(0px,calc(100cqi - 100%)))}}
-@keyframes sty-walk-back{to{transform:translateX(max(0px,
-calc(100% - 100cqi)))}}
+@keyframes sty-walk{to{transform:translateX(
+calc((2 - var(--steps))*(var(--one) + 2rem)))}}
+@keyframes sty-walk-back{to{transform:translateX(
+calc((var(--steps) - 2)*(var(--one) + 2rem)))}}
 /* one screen, part by part */
 .sty-lit{max-inline-size:80rem;margin:0 auto 1.5rem}
 .sty-on-phone{display:none}
@@ -536,21 +541,28 @@ gap:1.5rem}
 .sty-sheet .sty-month li:nth-child(odd):not(:first-child){
 margin-block-start:2rem}
 }
-/* a row that runs on fades at its far edge, and keeps a bar */
+/* a row that runs on shows whole pieces and a clear part of the next,
+   its frame in sight; nothing lies over it */
+.sty-shot picture:has(>source[media]) img{mask-image:none}
 @media(max-width:63.99rem){
 .sty-run,.sty-wall:not(.sty-collage,.sty-month),.sty-stack ul{
-scrollbar-width:thin;scrollbar-color:var(--accent) transparent;
-mask-image:linear-gradient(90deg,#000 0 84%,#0006 94%,#000 100%)}
-html[dir=rtl] :is(.sty-run,.sty-wall:not(.sty-collage,.sty-month),
-.sty-stack ul){
-mask-image:linear-gradient(270deg,#000 0 84%,#0006 94%,#000 100%)}
-/* one piece alone takes the width, with nothing to fade */
+scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+.sty-stack{inline-size:auto}
+.sty-run ol,.sty-stack ul{gap:1.25rem}
+.sty-run li{inline-size:calc((100cqi - 1.25rem)/1.35)}
+.sty-stack li{flex:0 0 calc((100% - 1.25rem)/1.35);
+scroll-snap-align:start}
+/* one piece alone takes the width */
 .sty-wall li:only-child{flex-basis:100%}
-html .sty-wall:has(li:only-child){mask-image:none}
 }
-/* stacked on a phone, no row runs on: no fade lies over a piece */
-@media(max-width:39.99rem){
-html[dir] .sty-wall:not(.sty-collage,.sty-month){mask-image:none}
+@media(min-width:40rem) and (max-width:63.99rem){
+.sty-run li{inline-size:calc((100cqi - 2.5rem)/2.4)}
+.sty-stack li{flex-basis:calc((100% - 2.5rem)/2.4)}
+.sty-wall:not(.sty-collage,.sty-month) li{
+flex-basis:calc((100% - 3rem)/2.4)}
+.sty-wall:not(.sty-collage,.sty-month) li:first-child:nth-last-child(2),
+.sty-wall:not(.sty-collage,.sty-month) li:nth-child(2):last-child{
+flex-basis:calc((100% - 1.5rem)/2)}
 }
 @media(prefers-reduced-motion:no-preference){
 @supports (animation-timeline:view()){
@@ -671,7 +683,7 @@ content="https://mubinflow.ae/assets/share-ar-home.jpg">
 <meta name="twitter:image"
 content="https://mubinflow.ae/assets/share-ar-home.jpg">
 <script
-type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mubinflow.ae/#organization","name":"MubinFlow","url":"https://mubinflow.ae","logo":"https://mubinflow.ae/icon-512.png","areaServed":"AE","sameAs":["https://www.instagram.com/quotesdone.technologies","https://www.linkedin.com/company/quotesdone/","https://www.tiktok.com/@quotesdone.technologies","https://youtube.com/@quotesdone.technologies","https://www.facebook.com/share/1Bm84ttJGy/"],"contactPoint":{"@type":"ContactPoint","contactType":"customer\u0020service","availableLanguage":["en","ar"],"url":"https://mubinflow.ae/en/contact.html"},"brand":{"@id":"https://mubinflow.ae/#brand"}},{"@type":"Brand","@id":"https://mubinflow.ae/#brand","name":"MubinFlow","logo":"https://mubinflow.ae/icon-512.png"},{"@type":"WebSite","@id":"https://mubinflow.ae/#website","name":"MubinFlow","url":"https://mubinflow.ae/","inLanguage":["en","ar"],"publisher":{"@id":"https://mubinflow.ae/#organization"}},{"@type":"WebPage","@id":"https://mubinflow.ae/ar/#webpage","url":"https://mubinflow.ae/ar/","name":"نظاما\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020وMubinFlow\u0020-\u0020Marketing","description":"يجمع\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020جميع\u0020جوانب\u0020أعمال\u0020وساطة\u0020التأمين\u0020في\u0020صورة\u0020واحدة.\u0020ويغطي\u0020MubinFlow\u0020-\u0020Marketing\u0020احتياجات\u0020التسويق\u0020في\u0020شركتكم\u0020من\u0020مكان\u0020واحد.\u0020وكل\u0020منتج\u0020نظام\u0020متكامل\u0020لقطاع\u0020واحد،\u0020يشمل\u0020كل\u0020ما\u0020تحتاج\u0020إليه\u0020أي\u0020منشأة\u0020فيه.\u0020وقد\u0020بُني\u0020للشركات\u0020في\u0020دولة\u0020الإمارات\u0020بمختلف\u0020أحجامها،\u0020باللغتين\u0020العربية\u0020والإنجليزية.","inLanguage":"ar","isPartOf":{"@id":"https://mubinflow.ae/#website"},"publisher":{"@id":"https://mubinflow.ae/#organization"}}]}</script>
+type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://quotesdone-technologies.ae/#organization","name":"QuotesDone\u0020Technologies","url":"https://quotesdone-technologies.ae/","logo":"https://quotesdone-technologies.ae/apple-touch-icon.png","legalName":"QuotesDone\u0020Technologies","areaServed":"AE","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"identifier":{"@type":"PropertyValue","name":"DET\u0020Dubai\u0020Trader\u0020Licence","value":"1633275"},"sameAs":["https://www.instagram.com/quotesdone.technologies","https://www.linkedin.com/company/quotesdone/","https://www.tiktok.com/@quotesdone.technologies","https://youtube.com/@quotesdone.technologies","https://www.facebook.com/share/1Bm84ttJGy/"],"foundingDate":"2026-06-25","founder":{"@type":"Person","@id":"https://quotesdone-technologies.ae/#founder","name":"Ahmad\u0020Alzain","alternateName":"أحمد\u0020الزين","jobTitle":"Founder,\u0020QuotesDone\u0020Technologies","sameAs":["https://quotesdone-technologies.ae/company/"]},"contactPoint":{"@type":"ContactPoint","contactType":"customer\u0020service","availableLanguage":["en","ar"],"url":"https://mubinflow.ae/en/contact.html"},"brand":{"@id":"https://mubinflow.ae/#brand"}},{"@type":"Brand","@id":"https://mubinflow.ae/#brand","name":"MubinFlow","logo":"https://mubinflow.ae/icon-512.png"},{"@type":"WebSite","@id":"https://mubinflow.ae/#website","name":"MubinFlow","url":"https://mubinflow.ae/","inLanguage":["en","ar"],"publisher":{"@id":"https://quotesdone-technologies.ae/#organization"}},{"@type":"WebPage","@id":"https://mubinflow.ae/ar/#webpage","url":"https://mubinflow.ae/ar/","name":"نظاما\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020وMubinFlow\u0020-\u0020Marketing","description":"يجمع\u0020MubinFlow\u0020-\u0020Insurance\u0020Brokers\u0020جميع\u0020جوانب\u0020أعمال\u0020وساطة\u0020التأمين\u0020في\u0020صورة\u0020واحدة.\u0020ويغطي\u0020MubinFlow\u0020-\u0020Marketing\u0020احتياجات\u0020التسويق\u0020في\u0020شركتكم\u0020من\u0020مكان\u0020واحد.\u0020وكل\u0020منتج\u0020نظام\u0020متكامل\u0020لقطاع\u0020واحد،\u0020يشمل\u0020كل\u0020ما\u0020تحتاج\u0020إليه\u0020أي\u0020منشأة\u0020فيه.\u0020وقد\u0020بُني\u0020للشركات\u0020في\u0020دولة\u0020الإمارات\u0020بمختلف\u0020أحجامها،\u0020باللغتين\u0020العربية\u0020والإنجليزية.","inLanguage":"ar","isPartOf":{"@id":"https://mubinflow.ae/#website"},"publisher":{"@id":"https://quotesdone-technologies.ae/#organization"}}]}</script>
 <!-- mf-harden:start -->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -699,13 +711,10 @@ format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+
 html > body:nth-child(2) > main:nth-child(3) > section:nth-child(2) >
 div:nth-child(1) > div:nth-child(2) > p:nth-child(1){color:#6b6f74 !important}
 html > body:nth-child(2) > main:nth-child(3) > section:nth-child(2) >
-div:nth-child(2) > div:nth-child(1) > figure:nth-child(1) >
+div:nth-child(3) > div:nth-child(1) > figure:nth-child(1) >
 figcaption:nth-child(2){color:#6b6f74 !important}
 html > body:nth-child(2) > main:nth-child(3) > section:nth-child(2) >
-div:nth-child(2) > div:nth-child(1) > figure:nth-child(2) >
-figcaption:nth-child(2){color:#6b6f74 !important}
-html > body:nth-child(2) > main:nth-child(3) > section:nth-child(2) >
-div:nth-child(2) > div:nth-child(3) > figure:nth-child(2) >
+div:nth-child(3) > div:nth-child(1) > figure:nth-child(2) >
 figcaption:nth-child(2){color:#6b6f74 !important}
 </style>
 <!-- mf-harden:end -->
@@ -756,17 +765,17 @@ type="image/webp" srcset="/assets/sty-broker-home-half.webp 1440w,
 height="1800" alt="MubinFlow - Insurance Brokers, مثال: عرض توضيحي ببيانات
 تجريبية" fetchpriority="high"></picture></div><div class="sty-phone
 sty-turn"><div class="sty-shot " dir="ltr"><picture><source type="image/webp"
-srcset="/assets/sty-flow-3-half.webp 585w, /assets/sty-flow-3.webp 1170w"
-sizes="(min-width: 64rem) 13vw, 40vw"></source><img
-src="/assets/sty-flow-3.webp" width="1170" height="2340" alt="MubinFlow -
+srcset="/assets/sty-home-pay-ar-half.webp 585w, /assets/sty-home-pay-ar.webp
+1170w" sizes="(min-width: 64rem) 13vw, 40vw"></source><img
+src="/assets/sty-home-pay-ar.webp" width="1170" height="2340" alt="MubinFlow -
 Insurance Brokers, مثال: عرض توضيحي ببيانات تجريبية"
 fetchpriority="high"></picture></div><div class="sty-shot "
 dir="ltr"><picture><source type="image/webp"
-srcset="/assets/sty-flow-5-half.webp 585w, /assets/sty-flow-5.webp 1170w"
-sizes="(min-width: 64rem) 13vw, 40vw"></source><img
-src="/assets/sty-flow-5.webp" width="1170" height="2340" alt="MubinFlow -
-Insurance Brokers, مثال: عرض توضيحي ببيانات تجريبية"
-fetchpriority="high"></picture></div></div></div>
+srcset="/assets/sty-home-company-pay-ar-half.webp 585w,
+/assets/sty-home-company-pay-ar.webp 1170w" sizes="(min-width: 64rem) 13vw,
+40vw"></source><img src="/assets/sty-home-company-pay-ar.webp" width="1170"
+height="2340" alt="MubinFlow - Insurance Brokers, مثال: عرض توضيحي ببيانات
+تجريبية" fetchpriority="high"></picture></div></div></div>
 </div>
 <div class="sty-stand sty-b">
 <div class="sty-name"><a href="/ar/marketing.html"><span class="st-name"><span
@@ -781,10 +790,10 @@ type="image/webp" srcset="/assets/sty-marketing-concepts-ar-half.webp 800w,
 height="842" alt="MubinFlow - Marketing, مثال: عرض توضيحي ببيانات تجريبية"
 fetchpriority="high"></picture></div><div class="sty-phone"><div class="sty-shot
 " dir="ltr"><picture><source type="image/webp"
-srcset="/assets/sty-marketing-approvals-phone-half.webp 537w,
-/assets/sty-marketing-approvals-phone.webp 1074w" sizes="(min-width: 64rem)
-13vw, 40vw"></source><img src="/assets/sty-marketing-approvals-phone.webp"
-width="1074" height="2720" alt="MubinFlow - Marketing, مثال: عرض توضيحي ببيانات
+srcset="/assets/sty-marketing-concepts-phone-ar-half.webp 537w,
+/assets/sty-marketing-concepts-phone-ar.webp 1074w" sizes="(min-width: 64rem)
+13vw, 40vw"></source><img src="/assets/sty-marketing-concepts-phone-ar.webp"
+width="1074" height="1498" alt="MubinFlow - Marketing, مثال: عرض توضيحي ببيانات
 تجريبية" fetchpriority="high"></picture></div></div></div>
 </div>
 </div>
@@ -797,7 +806,11 @@ width="1074" height="2720" alt="MubinFlow - Marketing, مثال: عرض توضي
 أعمال المنشأة العاملة في قطاعه، ويجمع سير العمل وإعداد التقارير في نظام ذكي
 واحد، مع تقليل المعاملات الورقية والعمل اليدوي.</p></div>
 </div>
-<div class="sty-panels sty-all">
+<div class="sty-switch"><label><input type="radio" name="sty-rec" id="rec-claim"
+checked><span>مطالبة</span></label><label><input type="radio" name="sty-rec"
+id="rec-person"><span>عميل</span></label><label><input type="radio"
+name="sty-rec" id="rec-company"><span>شركة</span></label></div>
+<div class="sty-panels">
 <div class="sty-panel p-claim"><figure class="sty-view sty-wide"
 style="--zw:240%;--zx:-135.8%;--zy:0.0%"><div class="sty-glass"><div
 class="sty-shot " dir="ltr"><picture><source type="image/webp"
@@ -833,7 +846,9 @@ srcset="/assets/sty-view-person-broker-ar-half.webp 1280w,
 height="1640" alt="تمنح فريق الوساطة لديكم مساحة مشتركة لأعمال المبيعات وخدمة
 العملاء والمطالبات والمالية." loading="lazy"></picture><i class="sty-ring"
 aria-hidden="true"
-style="inset-inline-start:73.31%;inset-block-start:37.95%;inline-size:5.37%;block-size:3.11%;--n:0"></i></div></div></figure>
+style="inset-inline-start:73.31%;inset-block-start:37.95%;inline-size:5.37%;block-size:3.11%;--n:0"></i></div></div><figcaption>تمنح
+فريق الوساطة لديكم مساحة مشتركة لأعمال المبيعات وخدمة العملاء والمطالبات
+والمالية.</figcaption></figure>
 <figure class="sty-view sty-mine"><div class="sty-glass"><div class="sty-shot "
 dir="ltr"><picture><source type="image/webp"
 srcset="/assets/sty-view-person-client-ar-half.webp 585w,
@@ -843,7 +858,9 @@ height="2340" alt="تتيح لعملائكم بدء مطالبة تأمين وم
 الخاص." loading="lazy"></picture><i class="sty-ring" aria-hidden="true"
 style="inset-inline-start:18.55%;inset-block-start:15.23%;inline-size:24.53%;block-size:4.79%;--n:0"></i><i
 class="sty-ring" aria-hidden="true"
-style="inset-inline-start:8.46%;inset-block-start:33.49%;inline-size:83.08%;block-size:3.70%;--n:1"></i></div></div></figure></div>
+style="inset-inline-start:8.46%;inset-block-start:33.49%;inline-size:83.08%;block-size:3.70%;--n:1"></i></div></div><figcaption>تتيح
+لعملائكم بدء مطالبة تأمين ومتابعة سيرها من تطبيقهم
+الخاص.</figcaption></figure></div>
 <div class="sty-panel p-company"><figure class="sty-view sty-wide"
 style="--zw:156%;--zx:-25.9%;--zy:0.0%"><div class="sty-glass"><div
 class="sty-shot " dir="ltr"><picture><source type="image/webp"
@@ -855,7 +872,9 @@ height="1640" alt="تمنح فريق الوساطة لديكم مساحة مشت
 aria-hidden="true"
 style="inset-inline-start:10.24%;inset-block-start:45.58%;inline-size:68.43%;block-size:6.05%;--n:0"></i><i
 class="sty-ring" aria-hidden="true"
-style="inset-inline-start:14.06%;inset-block-start:54.55%;inline-size:64.62%;block-size:6.05%;--n:1"></i></div></div></figure>
+style="inset-inline-start:14.06%;inset-block-start:54.55%;inline-size:64.62%;block-size:6.05%;--n:1"></i></div></div><figcaption>تمنح
+فريق الوساطة لديكم مساحة مشتركة لأعمال المبيعات وخدمة العملاء والمطالبات
+والمالية.</figcaption></figure>
 <figure class="sty-view sty-mine"><div class="sty-glass"><div class="sty-shot "
 dir="ltr"><picture><source type="image/webp"
 srcset="/assets/sty-view-company-portal-ar-half.webp 585w,
@@ -885,16 +904,16 @@ class="nm" dir="ltr"><span>MubinFlow -</span>
 </div>
 <ul class="sty-wall" tabindex="0" aria-label="MubinFlow - Marketing, مثال: عرض
 توضيحي ببيانات تجريبية">
-<li style="--r:0.494"><div class="sty-shot sty-card" dir="ltr"><picture><source
-type="image/webp" srcset="/assets/sty-post-14-half.webp 346w,
-/assets/sty-post-14.webp 692w" sizes="(min-width: 64rem) 30vw,
-72vw"></source><img src="/assets/sty-post-14.webp" width="692" height="1401"
+<li style="--r:0.941"><div class="sty-shot sty-card" dir="ltr"><picture><source
+type="image/webp" srcset="/assets/sty-idea-4-ar-half.webp 249w,
+/assets/sty-idea-4-ar.webp 498w" sizes="(min-width: 64rem) 30vw,
+72vw"></source><img src="/assets/sty-idea-4-ar.webp" width="498" height="529"
 alt="MubinFlow - Marketing, مثال: عرض توضيحي ببيانات تجريبية"
 loading="lazy"></picture></div></li>
-<li style="--r:0.494"><div class="sty-shot sty-card" dir="ltr"><picture><source
-type="image/webp" srcset="/assets/sty-post-16-half.webp 346w,
-/assets/sty-post-16.webp 692w" sizes="(min-width: 64rem) 30vw,
-72vw"></source><img src="/assets/sty-post-16.webp" width="692" height="1401"
+<li style="--r:0.892"><div class="sty-shot sty-card" dir="ltr"><picture><source
+type="image/webp" srcset="/assets/sty-idea-5-ar-half.webp 249w,
+/assets/sty-idea-5-ar.webp 498w" sizes="(min-width: 64rem) 30vw,
+72vw"></source><img src="/assets/sty-idea-5-ar.webp" width="498" height="558"
 alt="MubinFlow - Marketing, مثال: عرض توضيحي ببيانات تجريبية"
 loading="lazy"></picture></div></li>
 </ul>

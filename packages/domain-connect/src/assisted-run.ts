@@ -88,18 +88,22 @@ async function signIn(s: State): Promise<RunResult | null> {
 
 const ADDRESS = new Set(["A", "AAAA", "CNAME"]);
 
-/** A record already there that ours would sit beside: a person looks,
- * as the guide tells a client to. */
+/** An address record already there that ours would sit beside: a
+ * person looks, as the guide tells a client to. */
 function taken(rows: readonly PageRow[], want: readonly GuideRecord[],
   domain: string): string | null {
+  const bare = (n: string) => n.trim().toLowerCase().replace(/\.$/, "");
   const at = (n: string) => {
-    const x = n.trim().toLowerCase().replace(/\.$/, "");
+    const x = bare(n);
     return x === domain || x === "@" ? "@"
       : x.endsWith(`.${domain}`) ? x.slice(0, -domain.length - 1) : x;
   };
-  const hit = want.find((w) => rows.some((r) => at(r.name) === at(w.name)
-    && ADDRESS.has(r.type.toUpperCase()) && r.value !== w.value));
-  return hit ? `an address record named ${hit.name} is already there; `
+  // several records of ours may share a name; any of them is ours
+  const mine = (r: PageRow) => want.some((w) =>
+    at(w.name) === at(r.name) && bare(w.value) === bare(r.value));
+  const hit = rows.find((r) => ADDRESS.has(r.type.toUpperCase()) && !mine(r)
+    && want.some((w) => at(w.name) === at(r.name)));
+  return hit ? `an address record named ${at(hit.name)} is already there; `
     + "nothing was added" : null;
 }
 

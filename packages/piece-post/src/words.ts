@@ -1,5 +1,6 @@
 import { checkCopyFor, getCopyLimit } from
   "@payroll/marketing-delivery-profiles";
+import { cityById } from "@payroll/marketing-field-library";
 import { marketingVisibleOf as seen } from
   "@payroll/marketing-social-templates";
 import type { PieceSpec } from "@payroll/marketing-package-plan";
@@ -13,11 +14,24 @@ export interface Words {
 const tag = (t: string) => "#" + t.replace(/^#+/, "")
   .replace(/[^\p{L}\p{N}_]/gu, "");
 
-/** Brand tags, then the kind's own, no repeats, up to the network's
- * hashtag limit (a limit the profiles hold as data). */
+/** The client's emirate, in the piece's first language. */
+function placeOf(p: Piece): string {
+  const city = p.emirate ? cityById(p.emirate) : undefined;
+  if (!city) return "";
+  return p.spec.languages[0] === "ar" ? city.ar.replace(/ /g, "_") : city.en;
+}
+
+/** A subject longer than a few words makes no hashtag. */
+function subjectOf(p: Piece): string {
+  const s = p.subject?.trim() ?? "";
+  return s.split(/\s+/).length > 3 || s.length > 30 ? "" : s;
+}
+
+/** Brand tags, the client's emirate and subject, then the kind, no
+ * repeats, up to the network's hashtag limit (the profiles' data). */
 function tagsOf(p: Piece): string[] {
-  const own = [...p.brandTags, p.spec.kind, "Dubai"].map(tag)
-    .filter((t) => t.length > 1);
+  const own = [...p.brandTags, placeOf(p), subjectOf(p), p.spec.kind]
+    .map(tag).filter((t) => t.length > 1);
   const max = getCopyLimit(LIMIT[p.network])?.hashtagsMax ?? 30;
   return [...new Set(own)].slice(0, max);
 }

@@ -39,6 +39,9 @@ export function parseArgs(argv) {
     else if (a === '--list') o.list = true;
     else throw new Error(`unknown option ${a}`);
   }
+  if (!Number.isInteger(o.jobs) || o.jobs < 1) {
+    throw new Error('--jobs must be a whole number, 1 or more');
+  }
   for (const s of o.sizes) {
     if (!Number.isInteger(s) || s < 64 || (s & (s - 1)) !== 0) {
       throw new Error(`size ${s} must be a power of two, 64 or more`);

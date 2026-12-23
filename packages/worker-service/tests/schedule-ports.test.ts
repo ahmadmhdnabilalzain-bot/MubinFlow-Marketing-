@@ -111,7 +111,8 @@ describe("the real doors, over fakes", () => {
       await expect(p.zernio.post({ content: "x", idempotencyKey: "k",
         platforms: [{ platform: "instagram", accountId: "ig1" }],
         mediaItems: [{ type: "image", url: "https://cdn.test/a" }],
-        scheduledFor: "2026-12-22T15:30:00Z" })).rejects.toThrow(/live/);
+        scheduledFor: "2026-12-22T15:30:00Z",
+        approval: { at: "2026-12-21T09:00:00Z" } })).rejects.toThrow(/live/);
       await expect(p.zernio.pauseCampaign("c", "facebook"))
         .rejects.toThrow(/live/);
       expect(t.seen.some((x) => x.method === "POST")).toBe(false);

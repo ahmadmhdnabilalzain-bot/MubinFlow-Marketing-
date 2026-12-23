@@ -12,8 +12,8 @@ Model gemini-4-hydrogen, run 2026-12-10.
  "light": "soft diffused office and screen lighting in embedded photos",
  "grade_and_texture": "corporate blue and off-white palette with subtle
   background texture",
- "product_or_subject": "legal remedies for crypto fraud in the UAE by Abdulla
-  Alawadi & Associates",
+ "product_or_subject": "legal remedies for crypto fraud in the UAE by [Lawyer A]
+   & Associates",
  "people": "stock-style professionals shown from behind at laptops and
   monitoring screens",
  "motion_graphics": "not present",

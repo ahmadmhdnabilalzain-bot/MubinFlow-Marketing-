@@ -1,6 +1,7 @@
 // Typewriter with a caret. Cadence is characters a second, with a
 // little jitter and a pause after punctuation. Cursive text is typed a
 // word at a time so a joined word never appears in a broken shape.
+import { nameAs } from "../../name";
 import { cut, finiteOr, glyphCount, seeded } from "./units";
 import { run, type Clock, type Run, type RunEnv } from "./clock";
 
@@ -82,8 +83,7 @@ function node(doc: Document, tag: string, cls: string): HTMLElement {
 export function domTypeSink(el: HTMLElement, text: string): TypeSink {
   const doc = el.ownerDocument;
   ensureCaretStyle(doc);
-  const had = el.getAttribute("aria-label");
-  el.setAttribute("aria-label", text);
+    const unname = nameAs(el, text);
   const typed = node(doc, "span", "tc-typed");
   const caret = node(doc, "span", "tc-caret");
   const rest = node(doc, "span", "tc-rest");
@@ -100,8 +100,7 @@ export function domTypeSink(el: HTMLElement, text: string): TypeSink {
     finish(final, hold) {
       el.replaceChildren(...saved);
       if (hold) el.append(node(doc, "span", "tc-caret"));
-      if (had === null) el.removeAttribute("aria-label");
-      else el.setAttribute("aria-label", had);
+      unname();
     },
   };
 }

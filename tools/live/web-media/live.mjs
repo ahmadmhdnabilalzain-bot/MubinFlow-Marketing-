@@ -3,6 +3,7 @@
 // clip and picture. The draft is a real
 // Sonnet call on the session (4us); the review is held (4ts).
 //   node --import tsx tools/live/web-media/live.mjs <out-dir>
+import { emptyDir } from '../empty-dir.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from '../../lib/claude-ask.mjs';
@@ -16,8 +17,7 @@ import { putFiles } from './order.mjs';
 import { INTAKE, CONCEPT, STAND_IN } from './stand-in.mjs';
 
 const out = path.resolve(process.argv[2] ?? 'lab/reach/web-media/run');
-fs.rmSync(out, { recursive: true, force: true });
-fs.mkdirSync(out, { recursive: true });
+emptyDir(out);
 process.env.SEO_GEO_VITALS = process.env.SEO_GEO_VITALS ?? 'off';
 const say = (s) => process.stdout.write(`${s}\n`);
 

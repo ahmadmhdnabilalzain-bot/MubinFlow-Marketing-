@@ -38,7 +38,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
   speaker.
 
 **motion_graphics_and_onscreen_type**: 00:00-00:06: 'Introduction to
-  Arbitration', 'What is Arbitration?'. 00:10-00:15: 'Ibrahim Hanifeh, Partner,
+  Arbitration', 'What is Arbitration?'. 00:10-00:15: '[Lawyer C], Partner,
   Litigation'. 00:35-00:37: 'Stay tuned for the next video...'. 00:38-00:40:
   Company logo and name.
 

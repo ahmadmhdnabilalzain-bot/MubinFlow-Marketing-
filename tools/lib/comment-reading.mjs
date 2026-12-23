@@ -11,7 +11,7 @@ export const JUDGES = ['senior-seat', 'stranger', 'idea-check',
   'writer-guide', 'designer', 'client-onboarding', 'none'];
 export const LANGS = ['en', 'ar'];
 
-const MAX = { list: 8, say: 200, fact: 200, q: 200, a: 400, note: 200,
+const MAX = { say: 200, fact: 200, q: 200, a: 400, note: 200,
   word: 40, name: 60, rule: 300 };
 
 /** Words that ask the app to act or to drop a check: never a wish, a
@@ -75,7 +75,8 @@ Plain words only. No claim of compliance or certification.`;
 
 const str = (v, n) => (typeof v === 'string'
   ? v.replace(/\s+/g, ' ').trim().slice(0, n) : '');
-const list = (v) => (Array.isArray(v) ? v.slice(0, MAX.list) : []);
+// every entry read is kept: a long comment loses none of its wishes
+const list = (v) => (Array.isArray(v) ? v : []);
 const strings = (v, n) => list(v).map((x) => str(x, n)).filter(Boolean);
 
 /** Client-facing words that keep the owner terms, else ''. */

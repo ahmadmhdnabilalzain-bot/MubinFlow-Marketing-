@@ -2,7 +2,7 @@
 // the runtime follows the media query's change event, so every block
 // is mounted again with the new setting. Real Chromium; skipped (said
 // so) when there is none.
-import test from 'node:test';
+import test, { keep, launch } from './lib/web-browser-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -41,10 +41,10 @@ test('a reduced-motion change after mount mounts the blocks again',
     const r = await assemble(PAGE, { dir, files: [] });
     assert.equal(r.ok, true, JSON.stringify(r.faults));
     fs.writeFileSync(path.join(dir, 'index.html'), r.html);
-    const srv = await serve(dir);
+    const srv = keep(await serve(dir));
     const rt = createRequire(path.resolve('packages/site-runtime/'
       + 'package.json'));
-    const browser = await rt('playwright-core').chromium.launch({
+    const browser = await launch(rt('playwright-core').chromium, {
       executablePath: chromium, args: ['--use-gl=angle',
         '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
     try {

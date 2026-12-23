@@ -35,7 +35,7 @@ Usage: 5221 in, 849 out, 1099 thought tokens
   blur/zoom pulses.
 - motion_graphics_and_onscreen_type: Latin script only; mixed sans-serif and
   italic serif dynamic captions; end card (00:34-00:37) featuring gold 'MO'
-  house-icon logo, 'MELISSA ORTA', and 'MARZUCCO REAL ESTATE'.
+  house-icon logo, '[Realtor]', and 'MARZUCCO REAL ESTATE'.
 - captions_on_screen: Burned-in English subtitles, centered, 1-3 words per
   beat, synced to speech (00:00-00:34).
 - music: Upbeat, mid-tempo pop-electronic instrumental; visual flashes and
@@ -46,8 +46,8 @@ Usage: 5221 in, 849 out, 1099 thought tokens
 - sound_effects_and_mix: Subtle whoosh/hit SFX on transitions; clear vocal mix
   over lowered background music.
 - cuts_per_10_seconds: 1.6
-- ending_and_call_to_action: 00:34-00:37: Black screen displaying 'MO MELISSA
-  ORTA' and 'MARZUCCO REAL ESTATE' logos; no explicit verbal CTA.
+- ending_and_call_to_action: 00:34-00:37: Black screen displaying 'MO [Realtor]
+  [Realtor]' and 'MARZUCCO REAL ESTATE' logos; no explicit verbal CTA.
 - real_filming_or_real_product_needed: The real estate agent's authentic
   likeness, voice, and official brand logos.
 - why_it_works: Opens with a specific, relatable rent pain point

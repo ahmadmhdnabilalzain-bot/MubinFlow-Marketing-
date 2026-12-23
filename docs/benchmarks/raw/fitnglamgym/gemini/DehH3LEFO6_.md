@@ -7,18 +7,18 @@ Response id -Qoba4-ALISfz7IPoMKaiQ0.
 
 {
   "format_length": "Static 7-slide carousel graphics post.",
-  "hook_first_2s": "Slide 1 introduces 'WOMAN TO woman' with Dr. Maria
-Khan, Family Medicine Consultant.",
-  "shots": "Slide 1: Medium portrait shot of Dr. Maria Khan. Slides
+  "hook_first_2s": "Slide 1 introduces 'WOMAN TO woman' with Dr. [Doctor]
+, Family Medicine Consultant.",
+  "shots": "Slide 1: Medium portrait shot of [Doctor]. Slides
 2-6: Static graphic text cards. Slide 7: Close-up shot of Eleiko
 kettlebells on a gym rack.",
-  "light": "Soft studio portrait lighting for Dr. Khan; warm, ambient
+  "light": "Soft studio portrait lighting for [Doctor]; warm, ambient
 gym lighting on kettlebells.",
   "grade": "Muted, polished look with dominant dusty pink and deep
 violet gradient backgrounds.",
   "texture": "Smooth digital graphics with a faint blurred backlight
 glow effect.",
-  "people": "Dr. Maria Khan: South Asian female, dark shoulder-length
+  "people": "[Doctor]: South Asian female, dark shoulder-length
 hair, wearing a white medical coat over dark blue scrubs, smiling
 gently.",
   "product": "FitnGlam women's fitness community and medical advice

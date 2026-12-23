@@ -12,6 +12,7 @@
   "scripts": {
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
     "test": "vitest run --passWithNoTests",
+    "test:py": "python3 -I -B -m pytest -q -p no:cacheprovider py",
     "check": "tsx src/cli.ts"
   },
   "dependencies": {

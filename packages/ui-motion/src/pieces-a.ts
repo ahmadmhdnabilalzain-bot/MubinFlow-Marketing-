@@ -51,7 +51,8 @@ background:var(--mfu-accent);animation:mfu-bob 1.2s ease-in-out infinite both}
 .mfu-think i:nth-of-type(3){animation-delay:.3s}`;
 const pill = `
 .mfu-pill{padding:.45em 1.1em .45em .6em;border-radius:2em;
-background:var(--mfu-ink);color:#fff;padding-inline:.6em 1.1em}
+background:var(--mfu-ink);color:#fff;padding-inline:.6em 1.1em;border:0;
+cursor:pointer}
 .mfu-pill u{position:relative;width:1.5em;height:1.5em;border-radius:50%;
 background:var(--mfu-accent);text-decoration:none}
 .mfu-pill u::after{content:"";position:absolute;inset:0;border-radius:50%;
@@ -74,6 +75,6 @@ export const A: Partial<Record<PieceId, Raw>> = {
     html: (o, l) => `<div class="mfu mfu-think" role="status"><i></i><i></i>`
       + `<i></i><span>${word("thinking", l, o.label)}…</span></div>` },
   "assistant-pill": { css: pill, animates: ["transform", "opacity"],
-    html: (o, l) => `<div class="mfu mfu-pill" role="button" tabindex="0">`
-      + `<u></u><span>${word("ask", l, o.label)}</span></div>` },
+    html: (o, l) => `<button class="mfu mfu-pill" type="button">`
+      + `<u></u><span>${word("ask", l, o.label)}</span></button>` },
 };

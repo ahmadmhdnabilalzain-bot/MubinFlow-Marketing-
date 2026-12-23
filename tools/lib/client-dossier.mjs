@@ -65,7 +65,9 @@ export async function changeDossier(records, client, fn) {
 function filled(dossier, older, rows, at) {
   const ids = new Set(dossier.facts.map((f) => f.id));
   let d = { ...dossier, facts: [...dossier.facts,
-    ...rows.filter((r) => !ids.has(r.id))] };
+    // an old row that kept no date is dated now, never refused
+    ...rows.filter((r) => !ids.has(r.id))
+      .map((r) => ({ ...r, at: r.at ?? at }))] };
   for (const f of older) {
     if (d.facts.some((x) => f.key && x.key === f.key && x.area === f.area
       && x.product === f.product)) continue;

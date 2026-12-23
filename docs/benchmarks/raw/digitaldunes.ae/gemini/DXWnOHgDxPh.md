@@ -46,7 +46,7 @@ Answer, unedited apart from line wrapping:
 - edit_pace_cuts_per_10s: not visible
 - ending_and_call_to_action: Slide 4 ends with the 'Digital Dunes' logo, 'Ready
   to Make Mouths Water ?', and a 'Book Your Shoot' CTA with phone number '+971
-  56 111 6651'.
+  [phone]'.
 - aspect_ratio: 4:5
 - language_spoken_and_written: Written English; spoken: not visible.
 - cut_count_estimate: 4

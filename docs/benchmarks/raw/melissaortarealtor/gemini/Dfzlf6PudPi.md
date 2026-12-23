@@ -5,7 +5,7 @@ Model: gemini-4-hydrogen; status completed; id None
 Usage: 7217 in, 1239 out, 1006 thought tokens
 
 - summary: A 56-second vertical real estate tour showcasing a modern $450,000
-  home in Lehigh Acres, Florida, hosted by realtor Melissa Orta.
+  home in Lehigh Acres, Florida, hosted by realtor [Realtor].
 - format_and_length: 9:16 vertical, 56 seconds (00:00-00:56).
 - hook_first_2s: 00:00-00:02: A realtor walks down a paved driveway toward the
   camera in front of a modern house while 3D metallic '$2,000,000' text floats
@@ -27,7 +27,7 @@ Usage: 7217 in, 1239 out, 1006 thought tokens
   and deep blacks; moderate-to-high contrast.
 - texture: Sharp, clean digital real footage with glossy floor reflections and
   smooth CGI text overlays; no visible film grain.
-- people_as_ai_characters: One female realtor (Melissa Orta): long dark hair,
+- people_as_ai_characters: One female realtor ([Realtor]): long dark hair,
   black romper, black heels. Speaks on-camera (00:00-00:04, 00:21-00:23,
   00:41-00:44, 00:49-00:53) and walks through spaces. AI would need to
   maintain her facial identity, outfit continuity, natural walking gait in
@@ -46,7 +46,7 @@ Usage: 7217 in, 1239 out, 1006 thought tokens
 - motion_graphics_and_onscreen_type: Bold 3D metallic '$2,000,000' and
   white/black sans-serif Latin text ('WHY SPEND in MIAMI', 'for under $450k in
   Lehigh ACRES', 'SOUGHT-AFTER NEIGHBORHOODS'); pink-red gradient bar (00:43);
-  gold/white 'MO MELISSA ORTA' and 'MARZUCCO REAL ESTATE' logos (00:54-00:56).
+  gold/white 'MO [Realtor]' and 'MARZUCCO REAL ESTATE' logos (00:54-00:56).
 - captions_on_screen: Burned-in centered white/black sans-serif word-by-word
   English subtitles throughout (00:09-00:53).
 - music: Upbeat commercial pop/indie-pop track with female vocals; cuts and
@@ -59,9 +59,9 @@ Usage: 7217 in, 1239 out, 1006 thought tokens
 - cuts_per_10_seconds: 6
 - ending_and_call_to_action: 00:49-00:56: Realtor says 'Contact me for more
   information' in the kitchen, followed by the darkened exterior shot
-  displaying 'MO MELISSA ORTA / MARZUCCO REAL ESTATE'.
+  displaying 'MO [Realtor] / MARZUCCO REAL ESTATE'.
 - real_filming_or_real_product_needed: Real footage of the specific property
-  at 4007 and the actual licensed realtor Melissa Orta are required for
+  at 4007 and the actual licensed realtor [Realtor] are required for
   authentic real estate representation.
 - why_it_works: Opens with a strong price-comparison hook ($2M vs. $450k),
   uses rhythmic speed-ramped transitions to keep pace high, and pairs

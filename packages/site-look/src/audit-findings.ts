@@ -121,7 +121,8 @@ function linksOf(files: Files, c: Crawl): PageLinks[] {
   const pages = c.pages.filter((p) => p.refused === null
     && p.hreflang.length > 0).map((p): PageLinks => ({
     address: p.finalAddress, canonical: p.canonical === null ? null
-      : new URL(p.canonical, p.finalAddress).href,
+      : URL.canParse(p.canonical, p.finalAddress)
+        ? new URL(p.canonical, p.finalAddress).href : p.canonical,
     links: p.hreflang.map((h) => ({ lang: h.lang, href: h.href })) }));
   return [...maps.values(), ...pages];
 }
