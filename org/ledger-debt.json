@@ -713,20 +713,6 @@
   "added": "2026-12-22"
  },
  {
-  "id": "4ze",
-  "grade": "partial",
-  "unit": "w-positioning",
-  "plan": [
-   "Onboarding asks who buys and why them; a research step adds the",
-   "market, with sources; every writer receives it."
-  ],
-  "files": [
-   "org/intake-fields.json"
-  ],
-  "due": "2026-12-24",
-  "added": "2026-12-22"
- },
- {
   "id": "4zf",
   "grade": "partial",
   "unit": "w-positioning",
