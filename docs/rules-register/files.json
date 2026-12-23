@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 18,
+   "rules": 17,
    "kinds": "all",
    "words": [
     "list (words first, refused words never reused, one held ",
-    "piece never ⏎ lists are in the session messages, never in ",
-    "a file."
+    "piece never ⏎ never filed here (public); it is in the ",
+    "lead's scratchpad and the chat."
    ],
    "check": "review",
    "reasonKey": "guidance",
