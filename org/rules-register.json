@@ -21693,8 +21693,7 @@
    "check": "code",
    "evidence": [
     "tools/rules-u11.test.mjs",
-    "packages/queue/tests/batch.test.ts",
-    "packages/runner/tests/batchable.test.ts",
+    "packages/queue/tests/round2-queue.test.ts",
     "tools/leftovers.test.mjs"
    ],
    "kinds": "seo-geo"
