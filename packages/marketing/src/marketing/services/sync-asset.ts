@@ -46,7 +46,7 @@ function publish(a: Asset, f: MarketingAssetFacts): MarketingAssetStep {
   const live = a.state === "scheduled" ? livePosts(a, f) : null;
   if (!live) return { asset: a, changed: false, removeRefs: [] };
   const destinations = a.destinations.map((d) => {
-    const post = live.find((p) => p.platform === d.platform
+    const post = live.find((p) => p?.platform === d.platform
       && p.state === "public");
     return d.platformPostId ? d : { ...d,
       platformPostId: post?.platformPostId ?? "",

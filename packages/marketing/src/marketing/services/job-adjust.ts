@@ -6,15 +6,15 @@
 // changed build back with the client.
 import {
   MARKETING_ARTIFACTS, MARKETING_REVISION_ROUNDS,
-  MARKETING_ROUNDS_USED_MESSAGE,
+  MARKETING_ROUNDS_USED_MESSAGE, marketingStepRecordKey,
   type MarketingJobBy,
 } from "@payroll/contract";
 import { marketingOk, marketingRefuse, type MarketingAnswer }
   from "../ports/common";
 import type { MarketingStoreOps } from "../ports/store";
 import {
-  marketingCloseStep, marketingStartJobStep, type MarketingJobEnv,
-  type MarketingStepKey,
+  marketingCloseStep, marketingReopenStep, marketingStartJobStep,
+  type MarketingJobEnv, type MarketingStepKey,
 } from "./job";
 import { marketingDoneAdjustment } from "./job-launch";
 
@@ -97,10 +97,20 @@ export async function marketingAdjustmentMade(env: MarketingJobEnv,
   const made = await marketingCloseStep(env,
     key(k, "make", MARKETING_BUILD_MAKER), by, "approved");
   if (!made.ok) return made;
-  const rev = await marketingStartJobStep(env,
-    key(k, "review", MARKETING_BUILD_REVIEWER),
-    { kind: "agent", id: MARKETING_BUILD_REVIEWER }, "sonnet", 1);
-  return rev.ok ? marketingOk() : rev;
+  return reviewOpens(env, k);
+}
+
+/** The reviewer's step of a round: started, or opened again after a
+ * change was asked for. */
+async function reviewOpens(env: MarketingJobEnv, k: K): A {
+  const rk = key(k, "review", MARKETING_BUILD_REVIEWER);
+  const by = { kind: "agent", id: MARKETING_BUILD_REVIEWER } as const;
+  const had = await env.store.get(k.client, "step-record",
+    marketingStepRecordKey({ jobNumber: k.job, ...rk }));
+  const r = !had.ok
+    ? await marketingStartJobStep(env, rk, by, "sonnet", 1)
+    : had.record.done ? await marketingReopenStep(env, rk, by) : had;
+  return r.ok ? marketingOk() : r;
 }
 
 /** The reviewer's verdict on the change. Approved: the round is done

@@ -6,7 +6,7 @@ import type { MarketingMeeting, MarketingTask } from "@payroll/contract";
 import { marketingKeyedId } from "./common";
 import type { MarketingWalk } from "./orchestrator";
 import {
-  countRuns, marketingExecuteStep, type MarketingReady,
+  countRuns, marketingAll, marketingExecuteStep, type MarketingReady,
 } from "./orchestrator-run";
 import { marketingSetTask } from "./orchestrator-tasks";
 import type { MarketingWalkEnv } from "./orchestrator-walk";
@@ -93,7 +93,7 @@ export async function marketingMeetingTurn(e: MarketingWalkEnv,
     batchOf.push(ready(t));
   }
   if (bound) { w.boundReached = true; await tellBound(e, client, period); }
-  await Promise.all(batchOf.map((r) => marketingExecuteStep(e.ports,
+  await marketingAll(batchOf.map((r) => marketingExecuteStep(e.ports,
     e.deps, r, w, batch)));
   return batchOf.length > 0 && !bound ? "went" : bound ? "bound" : "none";
 }

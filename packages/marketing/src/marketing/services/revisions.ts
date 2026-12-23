@@ -13,6 +13,7 @@ import {
 } from "@payroll/engine/marketing";
 import type { MarketingStore } from "../ports";
 import type { MarketingChanges } from "./changes";
+import { marketingGulfDay } from "./period-at";
 import { marketingToldCut } from "./told-cut";
 
 /** The period's revisions as kept: pieces in the package (the size on
@@ -21,10 +22,10 @@ import { marketingToldCut } from "./told-cut";
 export async function marketingRevisionState(store: MarketingStore,
   client: string, period: string): Promise<RevisionState | null> {
   const posts = await store.list(client, "post",
-    (p) => marketingPeriodHas(period, p.dueAt)
+    (p) => marketingPeriodHas(period, marketingGulfDay(p.dueAt))
       && p.state !== "removed");
   const changes = await store.list(client, "client-change",
-    (c) => marketingPeriodHas(period, c.at)
+    (c) => marketingPeriodHas(period, marketingGulfDay(c.at))
       && c.about.type === "piece");
   const plans = await store.list(client, "plan-approval",
     (a) => a.period === period);
@@ -74,6 +75,13 @@ export async function marketingRequestRevision(
   if (a.words.length > CHANGE_HELD) {
     return { ok: false, code: "refused", message: `a change is `
       + `${CHANGE_HELD} characters or less; nothing was recorded` };
+  }
+  // the same request sent again is answered as it was, not counted anew
+  const had = await d.store.get(a.client, "client-change", a.id);
+  if (had.ok && had.record.revision !== undefined
+    && had.record.wordsData === a.words && had.record.about.type === "piece"
+    && had.record.about.action === a.action) {
+    return { ok: true, kind: had.record.revision };
   }
   const c = a.chosen ? { kind: a.chosen }
     : await classifyRequest(a.words, d.classifier);

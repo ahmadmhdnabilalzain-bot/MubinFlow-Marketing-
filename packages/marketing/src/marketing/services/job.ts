@@ -229,6 +229,20 @@ export function marketingStartJobStep(env: Env, k: Key, by: By,
   });
 }
 
+/** Opens a closed step again for the same round: a change the reviewer
+ * sent back is made again and reviewed again. An open step, or one that
+ * was approved, is left as it is. */
+export function marketingReopenStep(env: Env, k: Key, by: By) {
+  return editStep(env, k, by, (r) => {
+    if (!r.done || r.verdict === "approved") {
+      return { refuse: "that step is not waiting to be done again" };
+    }
+    const { verdict: _v, finished: _f, ...rest } = r;
+    return { next: { ...rest, done: false, returns: r.returns + 1 },
+      kind: "step-started", what: `${r.role} began ${r.kind} again` };
+  });
+}
+
 function editStep(env: Env, k: Key, by: By,
   change: (r: MarketingStepRecord, tx: MarketingStoreOps) =>
     Change | Promise<Change>):

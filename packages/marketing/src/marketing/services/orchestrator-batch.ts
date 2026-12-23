@@ -6,7 +6,8 @@ import type { MarketingWalkEnv } from "./orchestrator-walk";
 import type { MarketingWalk } from "./orchestrator";
 import type { MarketingView } from "./orchestrator-facts";
 import {
-  marketingExecuteStep, marketingPrepareStep, type MarketingReady,
+  marketingAll, marketingExecuteStep, marketingPrepareStep,
+  type MarketingReady,
 } from "./orchestrator-run";
 
 /** Side by side when no option says: four. */
@@ -50,7 +51,7 @@ export async function marketingTakeBatch(e: MarketingWalkEnv,
     ready.push(r);
   }
   if (bound) w.boundReached = true;
-  const ended = await Promise.all(ready.map((r) => marketingExecuteStep(
+  const ended = await marketingAll(ready.map((r) => marketingExecuteStep(
     e.ports, e.deps, r, w, batch)));
   // runs only placed, none ended: nothing changed for another batch
   if (ready.length > 0 && !bound) {

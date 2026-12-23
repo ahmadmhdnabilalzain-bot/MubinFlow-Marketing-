@@ -10,7 +10,7 @@ import {
   type MarketingRelease, type MarketingStoredDocument,
 } from "@payroll/contract";
 import type { MarketingStore } from "../ports";
-import { marketingPeriodAt } from "./period-at";
+import { marketingGulfDay, marketingPeriodAt } from "./period-at";
 
 type Doc = MarketingStoredDocument;
 type Row = Record<string, unknown>;
@@ -93,22 +93,30 @@ export async function marketingPublishingLog(
   const rel = new Map(rs.records.map((r) => [r.record.id, r.record]));
   const acts = as.records.map((r) => r.record)
     .filter((a) => a.payload.type === "post");
-  const rows: ReturnType<typeof rowsOf>[] = [];
-  const posts: MarketingPost[] = [];
+  const periods = new Map<string, Group>();
   for (const { record: p } of ps.records) {
     const a = acts.find((x) => x.payload.type === "post"
       && x.payload.ref === p.id);
     const al = a ? allowance(a, rel) : undefined;
     if (p.state !== "public" || !FORMAT[p.kind] || !a || !al) continue;
-    rows.push(rowsOf(p, a, al.release, at, `pub-${p.id}`.slice(0, 60)));
-    posts.push(p);
+    const day = marketingGulfDay(p.publishedAt ?? p.dueAt);
+    const period = await marketingPeriodAt(store, client, day)
+      ?? marketingDayPeriodKey(day);
+    const g = periods.get(period) ?? { rows: [], posts: [] };
+    g.rows.push(rowsOf(p, a, al.release, at, `pub-${p.id}`.slice(0, 60)));
+    g.posts.push(p);
+    periods.set(period, g);
   }
-  const period = await marketingPeriodAt(store, client, at)
-    ?? marketingDayPeriodKey(at);
-  return rows.length
-    ? write(store, client, at, period, ds.records, rows, posts)
-    : undefined;
+  let version: number | undefined;
+  for (const [period, g] of [...periods].sort(([x], [y]) =>
+    x.localeCompare(y))) {
+    version = await write(store, client, at, period, ds.records, g.rows,
+      g.posts) ?? version;
+  }
+  return version;
 }
+
+type Group = { rows: ReturnType<typeof rowsOf>[]; posts: MarketingPost[] };
 
 async function write(store: Pick<MarketingStore, "create">, client: string,
   at: string, period: string, docs: { record: Doc }[],
