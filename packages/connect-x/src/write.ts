@@ -76,8 +76,8 @@ async function talk(ctx: XCtx, client: string, op: string, i: {
   }
   const o = await openSession(ctx, client);
   if (!o.ok) return o;
-  return once(ctx, client, i.idempotencyKey, op, i, () =>
-    answer(ctx, client, o.session, i));
+  return once(ctx, client, i.idempotencyKey, op, i, (steps) =>
+    answer(ctx, client, o.session, i, steps));
 }
 
 /** The writing operations offered. */

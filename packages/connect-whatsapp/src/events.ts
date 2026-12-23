@@ -47,8 +47,8 @@ export function verifyChallenge(ctx: Ctx, q: Record<string, string>):
 function signed(body: string, key: string, signature: string): boolean {
   const want = createHmac("sha256", key).update(body).digest("hex");
   const got = signature.replace(/^sha256=/, "");
-  return got.length === want.length
-    && timingSafeEqual(Buffer.from(got), Buffer.from(want));
+  const a = Buffer.from(got), b = Buffer.from(want);
+  return a.length === b.length && timingSafeEqual(a, b);
 }
 
 type Sink = Read & { client: string; ctx: Ctx; stops: Set<string> };
@@ -124,24 +124,27 @@ function accountLevel(s: Sink, field: string, v: Json): void {
 export async function readCallback(ctx: Ctx, client: string,
   body: string, signature: string | undefined): Ans<Read & {
     duplicate?: boolean }> {
-  const key = await secret(ctx);
-  if (!key) return marketingRefuse("not-connected", "no app secret "
+  const app = await secret(ctx);
+  if (!app) return marketingRefuse("not-connected", "no app secret "
     + "is configured to check call-backs");
-  if (!signature || !signed(body, key, signature)) {
+  if (!signature || !signed(body, app, signature)) {
     return marketingRefuse("bad-signature",
       "the call-back is not signed with the app secret");
   }
-  const first = await ctx.ledger.open(client, `cb:${
-    whoOf(client, body)}`, "callback");
-  if (!first.fresh) return marketingOk({ events: [], withdrawals: [],
-    duplicate: true });
-  const s: Sink = { client, ctx, events: [], withdrawals: [],
-    stops: new Set() };
   let j: Json;
   try { j = JSON.parse(body) as Json; } catch {
     return marketingRefuse("invalid-input", "the call-back is not JSON");
   }
+  // Marked as read only once it has been read through, so that Meta's
+  // repeat of a call-back we failed on still gives its withdrawals.
+  const key = `cb:${whoOf(client, body)}`;
+  await ctx.ledger.open(client, key, "callback");
+  if ((await ctx.ledger.items(client, key))["*"]) return marketingOk({
+    events: [], withdrawals: [], duplicate: true });
+  const s: Sink = { client, ctx, events: [], withdrawals: [],
+    stops: new Set() };
   await dispatch(s, j);
+  await ctx.ledger.claimItem(client, key, "*");
   return marketingOk({ events: s.events, withdrawals: s.withdrawals });
 }
 

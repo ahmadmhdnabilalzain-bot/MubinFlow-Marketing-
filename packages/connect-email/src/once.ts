@@ -22,7 +22,8 @@ type Done = Result & { replayed?: boolean };
 /** Refusals that sent nothing further and may be tried again with the
  * key: our own waits and a lapsed key. */
 const repeatable = (r: { code: Code }) =>
-  ["rate-limited", "token-lapsed", "not-connected"].includes(r.code);
+  ["rate-limited", "token-lapsed", "not-connected", "outside-hours"]
+    .includes(r.code);
 
 /** The shape each running call was started with. */
 const shapes = new WeakMap<Promise<unknown>, string>();

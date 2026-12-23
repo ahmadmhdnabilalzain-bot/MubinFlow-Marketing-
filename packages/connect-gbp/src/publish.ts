@@ -8,8 +8,9 @@ import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
 import { asClient, under } from "./api";
 import { nowMs, type Ans } from "./call";
 import { HOSTS, type GbpCtx } from "./ctx";
-import type { Steps } from "./ledger";
+import { sendOnce, type Steps } from "./ledger";
 import { addressOf } from "./media";
+import { accessFor } from "./oauth";
 import type { Plan } from "./plan";
 import { locName, type Session } from "./session";
 
@@ -45,10 +46,15 @@ async function postItem(ctx: GbpCtx, client: string, s: Session,
     media = [{ mediaFormat: "PHOTO", sourceUrl: a.url }];
   }
   const at = await ahead(ctx, post.dueAt);
-  const r = await asClient(ctx, client, s, { method: "POST",
-    url: under(HOSTS.v4, s, "localPosts"), json: { topicType: p.topic,
-      ...p.fields, ...(post.words ? { summary: post.words } : {}),
-      ...(media ? { media } : {}), ...(at ? { scheduledTime: at } : {}) } });
+  // The token first: only the post itself is marked as sent.
+  const t = await accessFor(ctx, client, s.refresh);
+  if (!t.ok) return t;
+  const r = await sendOnce(steps, "post", "Google said:", () => asClient(ctx,
+    client, s, { method: "POST", url: under(HOSTS.v4, s, "localPosts"),
+      json: { topicType: p.topic, ...p.fields,
+        ...(post.words ? { summary: post.words } : {}),
+        ...(media ? { media } : {}),
+        ...(at ? { scheduledTime: at } : {}) } }));
   if (!r.ok) return r;
   if (!ownName(s, r.json.name, "localPosts")) return marketingRefuse(
     "platform-error", "Google gave no usable id for the post");
@@ -66,10 +72,13 @@ async function galleryItem(ctx: GbpCtx, client: string, s: Session,
   const a = await addressOf(ctx, client, p.format === "VIDEO" ? "video"
     : "image", p.file);
   if (!a.ok) return a;
-  const r = await asClient(ctx, client, s, { method: "POST",
-    url: under(HOSTS.v4, s, "media"), json: { mediaFormat: p.format,
-      locationAssociation: { category: p.category }, sourceUrl: a.url,
-      ...(p.words ? { description: p.words } : {}) } });
+  const t = await accessFor(ctx, client, s.refresh);
+  if (!t.ok) return t;
+  const r = await sendOnce(steps, "item", "Google said:", () => asClient(ctx,
+    client, s, { method: "POST", url: under(HOSTS.v4, s, "media"),
+      json: { mediaFormat: p.format, sourceUrl: a.url,
+        locationAssociation: { category: p.category },
+        ...(p.words ? { description: p.words } : {}) } }));
   if (!r.ok) return r;
   if (!ownName(s, r.json.name, "media")) return marketingRefuse(
     "platform-error", "Google gave no usable id for the item");

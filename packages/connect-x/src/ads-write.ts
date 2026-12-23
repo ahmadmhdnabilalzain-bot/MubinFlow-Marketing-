@@ -77,10 +77,12 @@ async function make(ctx: XCtx, client: string, o: Open, st: Steps,
   if (!id) return marketingRefuse("platform-error", "X's answer did "
     + "not name what it made");
   if (p.entity_status && !MADE.has(String(r.json.data.entity_status))) {
-    await call(ctx, client, o, "PUT", `${path}/${id}`,
+    const u = await call(ctx, client, o, "PUT", `${path}/${id}`,
       { entity_status: "PAUSED" });
     return marketingRefuse("platform-error", "X made a thing that was "
-      + "not paused; it was paused again");
+      + "not paused; " + (u.ok && MADE.has(String(
+      u.json.data?.entity_status)) ? "it was paused again"
+      : "pausing it failed: look at the account now"));
   }
   await st.set(step, id);
   return marketingOk({ id });

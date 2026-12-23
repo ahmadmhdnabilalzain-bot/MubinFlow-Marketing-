@@ -26,13 +26,16 @@ const iso = (v: unknown): string | undefined => {
   return Number.isNaN(t) ? undefined : new Date(t).toISOString();
 };
 
-/** Follows `paging.next` on Mailgun's own host, at most `maxPages`. */
+/** A send needs the lists whole, so they are followed far further than
+ * events: 500 pages of 1,000 unless the host says otherwise. */
+const LIST_PAGES = 500;
+/** Follows `paging.next` on Mailgun's own host, at most `max` pages. */
 export async function pages(ctx: EmailCtx, client: string, key: string,
   first: { path: string; query: Record<string, string | number> },
-  under: string): Ans<{ items: Json[]; more: boolean }> {
+  under: string, max = ctx.o.maxPages ?? 20):
+  Ans<{ items: Json[]; more: boolean }> {
   const items: Json[] = [];
   let url: string | undefined;
-  const max = ctx.o.maxPages ?? 20;
   for (let n = 0; n < max; n++) {
     const r = await call(ctx, client, key, url
       ? { method: "GET", url } : { method: "GET", ...first });
@@ -58,10 +61,12 @@ export async function listsOf(ctx: EmailCtx, client: string, key: string,
   for (const [name, cause] of LISTS) {
     const r = await pages(ctx, client, key, { path:
       `/v3/${encodeURIComponent(domain)}/${name}`,
-    query: { limit: 1000 } }, `/v3/${domain}/${name}`);
+    query: { limit: 1000 } }, `/v3/${domain}/${name}`,
+    ctx.o.maxPages ?? LIST_PAGES);
     if (!r.ok) return r;
     if (r.more) return marketingRefuse("platform-error",
-      `the ${name} list is longer than ${ctx.o.maxPages ?? 20} pages`);
+      `the ${name} list is longer than ${
+        ctx.o.maxPages ?? LIST_PAGES} pages`);
     for (const it of r.items) {
       const address = tidy(it.address, 254).toLowerCase();
       if (!address.includes("@")) continue;

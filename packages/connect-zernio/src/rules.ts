@@ -140,7 +140,8 @@ export function postRequest(key: string, i: PostIn): Req {
       ? { customMedia: [items[0]!] } : {}) }, true);
   };
   const body = { ...rest, platforms: i.platforms.flatMap((p) =>
-    alsoStory && items.length > 0 && takesStory(p.platform)
+    alsoStory && p.contentType !== "story" && items.length > 0
+      && takesStory(p.platform)
       ? [dest(p, p.contentType === "story"), story(p)]
       : [dest(p, p.contentType === "story")]) };
   return { method: "POST", url: `${ZERNIO_API}/posts${dryRun

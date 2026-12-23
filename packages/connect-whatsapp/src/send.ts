@@ -108,21 +108,33 @@ async function run(ctx: Ctx, client: string, a: WaAccount, i: SendInput,
     return marketingRefuse("rate-limited", `${who.ok.length} people `
       + `is more than the messaging limit last read (${limit})`);
   }
-  let stopped = false;
+  let stopped = false, raced = false;
   for (const w of who.ok) {
-    if (stopped) { out.notAttempted.push({ phone: w.phone }); continue; }
-    const r = await one(ctx, client, a, i, p, w, now);
+    const at = stopped ? undefined : await openAt(ctx, i, p);
+    const r = at === undefined ? "stop"
+      : await one(ctx, client, a, i, p, w, at);
     if (r === "stop") { stopped = true;
       out.notAttempted.push({ phone: w.phone }); continue; }
+    if (r === "raced") { raced = true;
+      out.unknown.push({ phone: w.phone }); continue; }
     r.into(out);
   }
   await settle(ctx, client, i, items, out);
-  if (out.notAttempted.length === 0) {
+  // A run that met another on this key does not hold the whole answer.
+  if (out.notAttempted.length === 0 && !raced) {
     await finish(ctx, client, i.idempotencyKey, out);
   }
   return marketingOk(out);
 }
 
+/** The time of the next message, or nothing when a marketing send has
+ * run past the allowed hours. */
+async function openAt(ctx: Ctx, i: SendInput, p: Plan):
+  Promise<number | undefined> {
+  const now = await nowMs(ctx);
+  return now === undefined || (p.marketing
+    && inHours(now, i.rules ?? {}) !== true) ? undefined : now;
+}
 /** Reports what an earlier run of this key left behind. */
 async function settle(ctx: Ctx, client: string, i: SendInput,
   items: Record<string, import("./ledger").Item>, out: SendAnswer):
@@ -141,7 +153,7 @@ async function settle(ctx: Ctx, client: string, i: SendInput,
 type Who = { phone: string; digits: string;
   r: SendInput["recipients"][number] };
 
-type Step = "stop" | { into: (o: SendAnswer) => void };
+type Step = "stop" | "raced" | { into: (o: SendAnswer) => void };
 
 const payload = (i: SendInput, to: string, comp: Json[]) => ({
   messaging_product: "whatsapp", recipient_type: "individual", to,
@@ -156,7 +168,7 @@ async function one(ctx: Ctx, client: string, a: WaAccount, i: SendInput,
   if (typeof comp === "string") return { into: (o) => o.refused.push({
     phone: w.phone, code: "invalid-input", message: comp }) };
   if (!await ctx.ledger.claimItem(client, i.idempotencyKey, id)) {
-    return { into: () => undefined };
+    return "raced";
   }
   const r = await call(ctx, client, a, { method: "POST",
     path: `${a.phoneNumberId}/messages`,
@@ -169,6 +181,8 @@ async function one(ctx: Ctx, client: string, a: WaAccount, i: SendInput,
     return { into: (o) => o.sent.push({ phone: w.phone, wamid }) };
   }
   if (r.code === "outcome-unknown") {
+    // It may have gone, so it counts towards the weekly cap.
+    await ctx.ledger.note(client, id, "sent", now);
     return { into: (o) => o.unknown.push({ phone: w.phone }) };
   }
   if (["rate-limited", "token-lapsed", "not-connected"].includes(r.code)) {
