@@ -85,6 +85,23 @@ describe("film_finish", () => {
         { pass: "rough-cut", engine: "draft", machineMs: 1000,
           outcome: "done" }]);
     });
+  it("hands the film's class to the engine and keeps it on the act",
+    async () => {
+      const got: unknown[] = [];
+      const r = await rig((q) => { got.push(q.rateClass); return ok(q); });
+      await storeDoc(r, "production-plan", 1, "signed-off", signed);
+      await storeDoc(r, "rough-cut", 1, "signed-off", signed);
+      await storeDoc(r, "grade-pass", 1, "draft");
+      await storeDoc(r, "sound-pass", 1, "draft");
+      const h = await r.run("film-editor", "video-deliverable");
+      const a = await call(h, act(r.tl, "export", "key-export-1",
+        { profile: "instagram.reel", rateClass: "cinematic" }));
+      await call(h, waitOn(a.output.job));
+      expect(got).toEqual(["cinematic"]);
+      const l = await r.ports.store.list(CLIENT, "finishing-act", () => true);
+      expect(l.ok && l.records.map((x) => x.record.rateClass))
+        .toEqual(["cinematic"]);
+    });
   it("keeps a refusal of the engine, with its words and no file",
     async () => {
       const no: FinishRunner = async () => ({ ok: false, code: "refused",

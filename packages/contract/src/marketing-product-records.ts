@@ -145,6 +145,9 @@ export const MarketingFinishingAct = z.strictObject({
   /** The delivery profile an export passed, e.g. `instagram.feed-image`:
    * what tells which platform a file was made for. */
   profile: boundedText(1, 60, "id").optional(),
+  /** The frame-rate class an export named (rule 5ai); the post made
+   * from the file carries it. */
+  rateClass: z.enum(["animation", "cinematic", "film"]).optional(),
   outcome: z.enum(["done", "refused", "failed"]),
   reason: text(1, 300).optional(),
   /** The key of the job that made the act: an act that ran again after

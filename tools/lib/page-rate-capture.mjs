@@ -2,7 +2,6 @@
 // of screens of a page, and the frames the browser draws on each.
 const DWELL_MS = 1500;
 const WIDTH = 320;
-const MAX_SCREENS = 40;
 
 /** The name of the graphics renderer; '' when there is none. */
 export async function gpuName(browser) {
@@ -16,11 +15,15 @@ export async function gpuName(browser) {
   } finally { await page.close(); }
 }
 
-/** Each screenful held still, then one scroll through the whole page. */
+export const heightOf = (page) =>
+  page.evaluate(() => document.documentElement.scrollHeight);
+
+/** Each screenful held still, then one scroll through the whole page:
+ * every screen, however long the page is. */
 export async function screens(page) {
-  const { height, view } = await page.evaluate(() => ({ view: innerHeight,
-    height: document.documentElement.scrollHeight }));
-  const n = Math.min(MAX_SCREENS, Math.max(1, Math.ceil(height / view)));
+  const view = await page.evaluate(() => innerHeight);
+  const height = await heightOf(page);
+  const n = Math.max(1, Math.ceil(height / view));
   const held = Array.from({ length: n }, (_, i) => ({ kind: 'held',
     y: i * view, name: `screen ${i + 1} of ${n}` }));
   return height > view ? [...held, { kind: 'scroll', y: 0,
@@ -32,16 +35,16 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 async function move(page, s, ms) {
   if (s.kind === 'scroll') {
     // one viewport's height a second, driven frame by frame
-    await page.evaluate(([travel, most]) => new Promise((done) => {
+    await page.evaluate((travel) => new Promise((done) => {
       const t0 = performance.now();
       const step = (now) => {
         const y = (now - t0) / 1000 * innerHeight;
         window.scrollTo({ top: y, behavior: 'instant' });
-        if (y < travel && now - t0 < most) requestAnimationFrame(step);
+        if (y < travel) requestAnimationFrame(step);
         else done();
       };
       requestAnimationFrame(step);
-    }), [s.travel, 30_000]);
+    }), s.travel);
     return;
   }
   // a pointer crossing the screen wakes cursor and hover effects

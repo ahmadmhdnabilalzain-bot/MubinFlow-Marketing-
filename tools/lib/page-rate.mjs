@@ -9,11 +9,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { differences } from './frame-measure.mjs';
 import { judgePage } from './frame-rate.mjs';
-import { capture, screens, gpuName } from './page-rate-capture.mjs';
+import { capture, screens, heightOf, gpuName } from './page-rate-capture.mjs';
 
 export const NOT_MEASURED = 'not measured on a graphics card';
 const SOFTWARE = /swiftshader|llvmpipe|softpipe|software|basic render/i;
-const MAX_PAGES = 30;
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript',
   '.css': 'text/css', '.json': 'application/json', '.svg':
   'image/svg+xml', '.png': 'image/png', '.jpg': 'image/jpeg',
@@ -62,9 +61,14 @@ async function onePage(browser, profile, url, o) {
   try {
     const page = await context.newPage();
     await page.goto(url, { waitUntil: 'load' });
-    for (const s of await screens(page, o)) {
+    const tall = await heightOf(page);
+    for (const s of await screens(page)) {
       const v = await judgeFrames(await capture(page, s, o));
       rows.push({ where: s.name, ...v });
+    }
+    if (await heightOf(page) > tall) {
+      rows.push({ where: 'the end', ok: false, faults: ['the page grew '
+        + 'while it was measured, so part of it was not measured'] });
     }
   } finally { await context.close(); }
   return rows;
@@ -87,9 +91,9 @@ export async function measureSite(dir, o = {}) {
         + `(renderer: ${gpu || 'none'}); the delivery is held`] };
     }
     const pages = pagesOf(dir);
-    if (!pages.length || pages.length > MAX_PAGES) {
-      return { ok: false, held: true, rows: [], faults: [`${pages.length} `
-        + `pages to measure; the check takes 1 to ${MAX_PAGES}`] };
+    if (!pages.length) {
+      return { ok: false, held: true, rows: [], faults: [`${NOT_MEASURED}: `
+        + 'the built folder holds no page'] };
     }
     site = await serve(dir);
     const profiles = [{ name: 'desktop', options: { viewport: { width:

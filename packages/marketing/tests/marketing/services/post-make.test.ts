@@ -20,11 +20,13 @@ const calendar = (r: R) => put(r, "content-calendar",
   { status: "released", clientApproval: { name: "Sam Owner", role:
     "founder", date: "2026-12-05", proof: "signed in" }, release: { by:
     "Sam Owner", date: "2026-12-05", level: 1 } }, undefined);
-const exported = (r: R, n: number, profile: string, file: string) =>
+const exported = (r: R, n: number, profile: string, file: string,
+  rateClass?: string) =>
   marketingRecordAct(S(r), { client: r.client, piece:
     marketingPieceIdOf(r.client, KEY, "slot"), pass: "video-deliverable", n,
   act: "export", engine: "resolve", device: "test", machineMs: 1, file,
-  profile, outcome: "done", at: "2026-12-06T09:00:00Z" });
+  profile, outcome: "done", at: "2026-12-06T09:00:00Z",
+  ...(rateClass ? { rateClass } : {}) });
 const posts = async (r: R) => ((await S(r).list(r.client, "post")) as any)
   .records.map((x: any) => x.record);
 const actions = async (r: R) => ((await S(r).list(r.client, "action")) as any)
@@ -85,6 +87,30 @@ describe("a signed piece becomes a post", () => {
     expect((await posts(r)).filter((x: any) => x.id === p.id)).toHaveLength(1);
     expect((await actions(r)).filter((x: any) => x.payload.ref === p.id))
       .toHaveLength(1);
+  });
+  it("gives the post the class its film was exported as, and none "
+    + "where none was named", async () => {
+    for (const [cls, want] of [["cinematic", "cinematic"],
+      [undefined, undefined]] as const) {
+      const r = await rigged();
+      await put(r, "design-deliverable", {}, KEY);
+      await put(r, "copy-deliverable", SIGNED, KEY);
+      await exported(r, 1, "instagram.reel", `${r.client}/media/f.mp4`, cls);
+      await marketingMakePosts(S(r) as any, r.client);
+      expect((await posts(r))[0].rateClass).toBe(want);
+    }
+  });
+  it("is not made from films of two classes, and says why", async () => {
+    const r = await rigged();
+    await put(r, "design-deliverable", {}, KEY);
+    await put(r, "copy-deliverable", SIGNED, KEY);
+    await exported(r, 1, "instagram.carousel-item", `${r.client}/media/a.mp4`,
+      "film");
+    await exported(r, 2, "instagram.carousel-item", `${r.client}/media/b.mp4`,
+      "cinematic");
+    const out = await marketingMakePosts(S(r) as any, r.client);
+    expect(out.find((x) => x.slot === SLOT)!.why).toMatch(/two classes|class/);
+    expect(await posts(r)).toEqual([]);
   });
   it("replaces the content of a returned piece and asks again",
     async () => {

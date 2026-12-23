@@ -8,6 +8,7 @@ import path from 'node:path';
 import { after, test } from 'node:test';
 import { judgePage } from './lib/frame-rate.mjs';
 import { measureSite, pageRateProblems } from './lib/page-rate.mjs';
+import { capture, screens } from './lib/page-rate-capture.mjs';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'page-rate-'));
 after(() => fs.rmSync(root, { recursive: true, force: true }));
@@ -72,4 +73,27 @@ test('planted: over 60 frames a second', () => {
   const times = Array.from({ length: 240 }, (_, i) => i / 120);
   const r = judgePage(times, times.map(() => 500));
   assert.match(r.faults.join(), /at most 60/);
+});
+
+test('a page of 45 screens is held and scrolled to its end', async () => {
+  const { chromium } = await import('playwright');
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 200,
+      height: 100 } });
+    await page.setContent('<body style="margin:0"><div '
+      + 'style="height:4500px"></div>');
+    const list = await screens(page);
+    assert.equal(list.filter((s) => s.kind === 'held').length, 45);
+    await capture(page, list.at(-1), {});
+    assert.equal(await page.evaluate(() => scrollY), 4400);
+  } finally { await browser.close(); }
+});
+
+test('planted: a page that grows while measured is refused', async () => {
+  const r = await run(site('grows', 'addEventListener("scroll",()=>{const '
+    + 'd=document.createElement("div");d.style.height="100vh";'
+    + 'document.body.append(d)})', '<div style="height:150vh"></div>'));
+  assert.equal(r.ok, false);
+  assert.match(r.faults.join(), /grew while it was measured/);
 });
