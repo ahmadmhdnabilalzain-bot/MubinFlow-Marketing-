@@ -9,7 +9,7 @@ import { memoryRecords } from "@payroll/marketing-worker-service";
 import type { MarketingStore } from "@payroll/marketing/marketing";
 import {
   backupWait, confirmBackup, filesNamed,
-} from "../src/server/host-backup";
+} from "../src/server/host-backup-node";
 
 const host = { client: "cafe", ref: "r1", type: "cpanel" as const,
   facts: { host: "r1" } };
