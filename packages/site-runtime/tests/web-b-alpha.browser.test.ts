@@ -31,6 +31,16 @@ function planes(args: string[]): Uint8Array[] {
   return Array.from({ length: n }, (_, k) => Uint8Array.from(
     { length: 320 * 180 }, (_v, i) => b[(k * 320 * 180 + i) * 4 + 3]!));
 }
+/** The darkest red the wall has in any source frame: the ring turns, so
+ * the frame on screen may be a shaded one. */
+function darkestWall(dir: string): number {
+  const b = execFileSync("ffmpeg", ["-v", "error", "-framerate", "24", "-i",
+    join(dir, "%04d.png"), "-vf", "format=rgba", "-f", "rawvideo", "-"],
+  { maxBuffer: 1 << 28 });
+  const size = 320 * 180 * 4, at = (44 * 320 + 160) * 4;
+  return Math.min(...Array.from({ length: Math.floor(b.length / size) },
+    (_, k) => b[k * size + at]!));
+}
 const diff = (a: ArrayLike<number>, b: ArrayLike<number>) => {
   let s = 0;
   for (let i = 0; i < a.length; i++) s += Math.abs(a[i]! - b[i]!);
@@ -128,7 +138,9 @@ describe("a cut-out product loop in Chromium", () => {
         px[k]!.slice(0, 3).forEach((v, i) =>
           expect(Math.abs(v - BG[i]!)).toBeLessThanOrEqual(2));
       }
-      expect(px[2]![0]).toBeGreaterThan(130);
+      const darkest = darkestWall(join(root, "frames"));
+      expect(darkest).toBeGreaterThan(BG[0]! + 30);
+      expect(px[2]![0]).toBeGreaterThan(darkest - 12);
       expect(px[2]![0]! - px[2]![2]!).toBeGreaterThan(60);
       proof["webm"] = { rung: "webm", alphaCorner: at(2, 2),
         alphaHole: at(160, 90), alphaWall: at(160, 44),
