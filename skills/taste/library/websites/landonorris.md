@@ -18,8 +18,9 @@ Home (the story), On Track (results, helmet, figures), Off Track
 (another site, opened from the yellow button), Partnerships, Privacy
 and Terms, a not-found page. Contact is a mail link, "business
 enquiries". Home, On Track, Off Track, Calendar, Privacy and not-found
-were visited. I did not see Partnerships or the store (the visitor session filmed the
-store: a top bar, a turning gift card, a product grid priced in pounds).
+were visited. I did not see Partnerships or the store (the visitor
+session filmed the store: a top bar, a turning gift card, a product grid
+priced in pounds).
 
 ## 2. Arrival
 
