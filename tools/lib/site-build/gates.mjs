@@ -81,11 +81,12 @@ async function readPage(browser, url, known) {
 export async function layoutFaults(dir, files, known, { repeats = true }
   = {}) {
   const site = await serve(dir);
-  const browser = await launchQa();
+  let browser;
   const faults = new Map();
   const lab = new Map();
   const screens = new Map();
   try {
+    browser = await launchQa();
     for (const f of files) {
       const r = await readPage(browser, `${site.origin}/${f}`,
         known);
@@ -96,7 +97,7 @@ export async function layoutFaults(dir, files, known, { repeats = true }
     for (const [f, again] of repeats ? repeatFaults(screens) : []) {
       faults.set(f, [...faults.get(f), ...again]);
     }
-  } finally { await browser.close(); await site.close(); }
+  } finally { await browser?.close(); await site.close(); }
   return { faults, lab };
 }
 
