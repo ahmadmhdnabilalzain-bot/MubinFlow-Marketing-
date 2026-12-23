@@ -1236,5 +1236,14 @@
    "org/sector-bar.json"
   ],
   "why": "visits, study, binding and the accepted proof are open"
+ },
+ {
+  "id": "5ah",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-sector-bar.md"
+  ],
+  "why": "the comparison runs when the study is finished; precedence in code is being built"
  }
 ]

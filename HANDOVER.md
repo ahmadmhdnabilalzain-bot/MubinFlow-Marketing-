@@ -15,6 +15,8 @@ first. Nothing else moves but mends already begun; no social work at all.
   claude/w-sector-bar-study-a, -b, -c; binding in code:
   claude/w-sector-bar-wire. Brief docs/briefs/w-sector-bar.md; the list
   and his own words on each site are in org/sector-bar.json.
+- Then the conflict lane (5ah): the study wins over the pool; every
+  conflict is corrected in the pool and listed for him.
 - Then ONE finished opening for mubinflow.ae (docs/briefs/w-site-3d.md):
   brief, study, concept, media generated for the brief, build. He
   accepts it before anything more is made. Never say "applied" without
@@ -26,7 +28,7 @@ first. Nothing else moves but mends already begun; no social work at all.
 - PAUSED, pushed, not ready to join: claude/w-wave2-shop-pay,
   -booking-calendar, -site-data, -batch; claude/w-app-screens;
   claude/w-round2-social. The app-look run was stopped: its design step
-  writes a stylesheet only and cannot reach direction B.
+  writes a stylesheet only and cannot reach direction B (5ac), his choice.
 
 ## 23 December, 12:50Z (before that order)
 
@@ -40,7 +42,6 @@ whole app ready for customers, worked on without a break (5ae).
   in the lead's scratchpad (plan/plan.md, out/).
 - Launch settings: MARKETING_PAID_JOBS on a lasting disk; the file
   gateway engine must be deployed anew before real deletion works.
-- App look (5ac): direction B; he approves screens before `apply`.
 - Library (5ad): lanes refused, claude/w-library-* never joined; a design
   enters only through tools/lib/library-door.mjs.
 - No date presses any unit (5ae): never ask him about one again.
@@ -65,7 +66,6 @@ whole app ready for customers, worked on without a break (5ae).
 - This file, the lead's notes and the chat record are refreshed every 30
   minutes by two hourly scheduled tasks (minutes 07 and 37). A new
   session must create its own: they wake the old one.
-- The repository stays public (4af, said again as 4zy). Never ask again.
 
 ## START HERE (the lead on any account of the owner)
 

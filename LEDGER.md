@@ -4832,3 +4832,13 @@ The owner's words are in
   for that brief, then the build. Nothing else but mends already begun
   goes on, no social work at all, until this is proven on a finished
   opening of a real site that he accepts.
+- **5ah** (2026-12-23) Owner, on the study of 5ag: "once the study is
+  done. i need you to tell me if it conflicts with anything in the pool,
+  if it does, the study always win over the pool". Rule: when the study
+  is finished it is compared with every pack, card, template, checker
+  and limit that reaches a website call. Each conflict is listed for him
+  in plain words, and the pool side is corrected or taken out, never the
+  study. Until that is done the code puts the study above any passage it
+  contradicts. A speed or size limit the references themselves would
+  fail is such a conflict. His own earlier decisions are not pool: where
+  the study meets one of them, he is told and decides.
