@@ -56,9 +56,14 @@ export async function releaseLead(ctx: CrmCtx, cap: unknown,
   if (!h) return marketingRefuse("not-found",
     "no held lead with that id");
   if (h.write === undefined) return marketingOk({ id, lead: h.lead });
-  const p = marketingParse(LeadInput, h.write, "invalid-input");
-  if (!p.ok) return p;
-  const a = await send(ctx, client, p.value, h.write);
-  if (!a.ok) await ctx.held.add(h);
-  return a.ok ? marketingOk({ ...a, heldId: id, released: true }) : a;
+  let written = false;
+  try {
+    const p = marketingParse(LeadInput, h.write, "invalid-input");
+    if (!p.ok) return p;
+    const a = await send(ctx, client, p.value, h.write);
+    written = a.ok;
+    return a.ok ? marketingOk({ ...a, heldId: id, released: true }) : a;
+  } finally {
+    if (!written) await ctx.held.add(h); // held until really written
+  }
 }
