@@ -8,10 +8,8 @@
   our bar file: Resn (not checked on an award page yet)
 - Seen: 2026-12-23, live, desktop drawn at 2560 x 1440 and recorded at 60
   frames a second; phone walk 390 wide
-- Status: full depth from the two recordings; not ready for the second
-  look, because no return visit has been made. All 16 phone sheets were
-  opened. 28 of 158 desktop sheets were not: still stretches (idle hero,
-  standing card, standing footer) between sheets that were.
+- Status: second look under way: all 158 desktop and 16 phone sheets
+  opened; open points listed at the end.
 - Store: zentry/ (desktop-walk.mp4, phone-walk.mp4, frames in
   *-study-j-zentry-frames.tar with its list frames.md)
 
@@ -158,14 +156,19 @@ ch 7). The header turns dark or light to match. No user switch.
 
 - Desktop: logo, "Products" and "Whitepaper" pills left; zTerminal, About,
   Contact right, each with an arrow. No full-screen menu.
-- Scrolling down hides the header. A nudge up drops a black rounded bar with
-  it in under 0.2 s; scrolling down again takes it away.
+- Scrolling down hides the header. A nudge up slides a black rounded bar
+  with the whole header down in about 0.3 s; scrolling down again takes it
+  away in the same time.
+- Under the pointer the logo gets a thin outlined box and a hand.
 - The current page's link is ringed.
 - Phone: logo, "Products" pill, a two-line burger (not opened).
 
 ## 10. Page changes
 
-Home to About, the click at about 7:25.55:
+Home to About. No click on the About link was filmed: the pointer was
+resting on the logo, top left, when the screen cut at about 7:25.55, so this
+is most likely the address being opened, which replays the loader. What a
+click on the header link does is still to be seen.
 
 | Time | What happens |
 |---|---|
@@ -184,7 +187,8 @@ with scroll, then "Our project: human-agentic operating system" swings in.
 
 | Control | At rest | Hover | Press or done |
 |---|---|---|---|
-| Header link | white capitals, arrow | not shown | wipe, then ring |
+| Header link | white capitals, arrow | not shown | ringed on its page |
+| Logo | wordmark | thin box, hand | not shown |
 | Products, Whitepaper | pale pills | not shown | not shown |
 | Enter vault | black pill | not shown | not shown |
 | Partner name | pale | lime by scroll | not shown |
@@ -195,8 +199,9 @@ left just before the About click; what it is was not shown.
 
 ## 12. Play
 
-No drag or game seen. Whether the net answers the pointer was not shown: the
-pointer barely moved over it.
+No drag or game seen. The pointer rested mid screen over the net and the
+glass ball through long stretches and nothing changed near it; it was not
+swept across them, so an answer to movement is still to be tried.
 
 ## 13. Pictures and film
 
@@ -283,7 +288,8 @@ a card grid.
 
 ## Only a visit can answer
 
-1. Contact page, Products drop-down, burger menu, privacy, not-found.
+1. Contact page, Products drop-down, burger menu, privacy, not-found, and a
+   real click on About.
 2. About below its second heading.
 3. Hover and press on header links, pills, "Enter vault", "Contact us",
    partner names, footer links.
