@@ -5,6 +5,7 @@
 // hover path, so a tap throws a short fan of pictures instead. Reduced
 // motion shows no trail at all.
 import type { Env } from "../../capabilities";
+import { watchMotion } from "../../interact/motion";
 import { checkClientImages } from "./client-images";
 import { makePool, type Pool } from "./pool";
 
@@ -93,13 +94,15 @@ export function mountImageTrail(host: HTMLElement, urls: readonly string[],
       { opacity: 0, transform: `rotate(${s.tilt}deg) scale(0.9)` },
     ], { duration: life, easing: "ease-out", fill: "both" });
   };
+  let calm = false;
   const move = (e: PointerEvent) => {
+    if (calm) return;
     if (trailMode(env, e.pointerType) !== "path") return;
     const s = trail.move(e.clientX, e.clientY);
     if (s) place(s);
   };
   const down = (e: PointerEvent) => {
-    if (trailMode(env, e.pointerType) === "tap") {
+    if (!calm && trailMode(env, e.pointerType) === "tap") {
       trail.tap(e.clientX, e.clientY).forEach(place);
     }
   };
@@ -107,9 +110,15 @@ export function mountImageTrail(host: HTMLElement, urls: readonly string[],
   host.addEventListener("pointermove", move);
   host.addEventListener("pointerdown", down);
   host.addEventListener("pointerleave", leave);
+  const unwatch = watchMotion(host.ownerDocument?.defaultView, (on) => {
+    calm = on; trail.reset();
+    if (on) pool.all().forEach((el) =>
+      el.getAnimations().forEach((a) => a.cancel()));
+  });
   return {
     mode, made: () => pool.made(),
     dispose() {
+      unwatch();
       host.removeEventListener("pointermove", move);
       host.removeEventListener("pointerdown", down);
       host.removeEventListener("pointerleave", leave);

@@ -83,7 +83,7 @@ export function runScramble(text: string, sink: ScrambleSink,
 // DOM sink: glyph text is one text node; cursive text is one span a
 // word, hidden until its word settles so the layout never moves.
 export function domSink(el: HTMLElement, text: string): ScrambleSink {
-    const saved = Array.from(el.childNodes); // the client's own markup
+  const saved = Array.from(el.childNodes); // the client's own markup
   const unname = nameAs(el, text);
   let spans: HTMLElement[] = [];
   const build = (f: Frame): void => {

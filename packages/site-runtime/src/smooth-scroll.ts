@@ -9,9 +9,11 @@ export async function startSmoothScroll(
   env: Env, win: Window = window,
 ): Promise<Smooth> {
   let lenis: { destroy: () => void } | null = null;
+  let gone = false;
   const start = async () => {
     if (lenis || !smoothScrollAllowed(env)) return;
     const { default: Lenis } = await import("lenis");
+    if (lenis || gone || !smoothScrollAllowed(env)) return;
     lenis = new Lenis({ autoRaf: true, lerp: 0.1 });
     win.document.documentElement.dataset.smooth = "on";
   };
@@ -29,6 +31,7 @@ export async function startSmoothScroll(
   await start();
   return {
     get active() { return lenis !== null; },
-    stop: () => { mq.removeEventListener("change", onChange); stop(); },
+    stop: () => { gone = true;
+      mq.removeEventListener("change", onChange); stop(); },
   };
 }
