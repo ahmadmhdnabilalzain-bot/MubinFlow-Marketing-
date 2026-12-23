@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2773,
-   "bytes": 14749237
+   "files": 2774,
+   "bytes": 14752928
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42684,6 +42684,13 @@
        "65d31a88607d73c3",
        "taste",
        2711
+      ],
+      "pendereckis-garden.md": [
+       "Penderecki's Garden",
+       "Entry, seven rooms (Maestro's Manor, The Park,...",
+       "c2920adf96bf6385",
+       "studies",
+       3691
       ],
       "rasa-mantle.md": [
        "Rasa Orchestrator",
