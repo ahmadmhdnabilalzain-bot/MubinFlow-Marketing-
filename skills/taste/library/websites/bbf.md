@@ -12,7 +12,8 @@
   844; tablet 768 x 1024 (one picture). Sizes are page pixels at 1920 wide
 - Store: kept bbf (bbf-desktop.mp4, bbf-phone.mp4, bbf-frames.tar).
   Times "t" are on the desktop recording's clock. Two more desktop
-  walks, ...rec-041 ("w") and ...rec-052 ("w2"), and rec-067 (phone)
+  walks, ...rec-041 ("w") and ...rec-052 ("w2"), rec-067 (phone), and the
+  return walk rec-20261223-212645-r2-031 (desktop)
 
 ## 1. Page list
 
@@ -20,8 +21,10 @@
   opened); services; about us; magazine (grid with year filter at the
   left and page numbers 1 to 12 at the foot); careers; contacts; a
   designed not-found page. All visited.
-- An article page: cards were clicked on two visits; a magazine pointer
-  shows over a card but the list stays.
+- An article page (opened on the return visit by clicking a card's
+  picture): the colon and a centred title, a full-width black and white
+  photograph, the date at the left, then a narrow body column with
+  subheadings and a bulleted list of buying steps.
 - Terms and privacy, opened from the footer. Each opens with the colon
   and its title; the terms page carries privacy wording (a fault seen)
   and the privacy page names a sister company, "BBF GLOBAL LTD".
@@ -132,6 +135,8 @@ Text blocks sit off-centre against one large picture.
 - From a project card or "discover" (t 554.0 to 555.6, about 1.7 s):
   fade to white 0.35 s, colon in over 0.25 s and held about 0.4 s, the
   new photograph slides up from below in 0.55 s and the header returns.
+- From a magazine card: the grid fades to white in about 0.3 s while a
+  large colon comes in at the centre; the article follows under 1 s on.
 - Back: fade, colon, then home at the same scroll position, grey card
   blocks first, pictures fading in within about a second.
 
@@ -139,7 +144,9 @@ Text blocks sit off-centre against one large picture.
 
 | Control | At rest | Hover | After press |
 |---|---|---|---|
-| Contact us | white pill, arrow | not seen | contact page |
+| Contact us | white pill, arrow | arrow slides out, a pale | contact page |
+| | | disc with a new arrow | |
+| | | grows, about 0.2 s | |
 | Menu item | small black text | colon grows, 0.2 s | white, colon |
 | Ghost button | thin pill, arrow | arrow leaves right, comes | page |
 | | | in from the left, label | |
@@ -160,8 +167,8 @@ every 10 s (two takes), the new picture wiping in from the right in
 about 0.4 s. A card's two dots switch between a still and a film (the
 tower card turns into feet walking in surf, cross-faded in under 1 s).
 The filter words swap the grid (all to commercial shows other projects,
-with prices). Search opens a bar; nothing was submitted. Nothing to drag
-or turn.
+with prices). Search opens a bar while the slider keeps running behind;
+nothing was submitted. Nothing to drag or turn.
 
 ## 13. Pictures and film
 
@@ -224,9 +231,9 @@ long description, interiors.
 
 ## 18. Speed
 
-First scene about 3 s after the page answers. 60 frames a second in the
-phone walk; desktop rate not sampled on this site. Download size: not
-measured. No stall seen.
+First scene about 3 s after the page answers. Cold load of home: desktop
+1.0 MB in 45 requests, 60 frames a second; phone 1.3 MB in 50 requests,
+61 frames a second (films stream on after that). No stall seen.
 
 ## 19. The owner's words
 
@@ -282,14 +289,16 @@ several button colours, and hide prices behind a form.
 | 11, 12 | hovers, filters, card media switch |
 | 14 | confirmed silent |
 | 16, 17 | prices corrected; phone arrival, cards and menu added |
+| 1, 10, 11, 18 | article page, "contact us" hover, load and frame rate |
 
-Unseen: an article page (the cards did not open), the search result.
+Unseen: the search result (the visit tool types into no form, so nothing
+was searched); what the contact form does when sent (nothing is sent).
 
 ## Where this stands
 
 Desktop 180 of 180 sheets and phone 22 of 22 sheets seen.
 
-Open: desktop frame rate, download size and the "contact us" hover, for
-the return visit.
+The return walk (desktop) measured the cold load, opened an article and
+filmed the "contact us" hover. Nothing else is open.
 
 `studied` stays null.

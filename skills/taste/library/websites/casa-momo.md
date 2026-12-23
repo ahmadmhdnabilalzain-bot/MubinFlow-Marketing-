@@ -11,7 +11,9 @@
   drawn at 2560 x 1440 and recorded at 60 frames a second; phone 390 x
   844; tablet 768 x 1024 (one picture). Sizes are page pixels at 1920 wide
 - Store: kept casa-momo (casa-momo-desktop.mp4, casa-momo-phone.mp4,
-  casa-momo-frames.tar). Times "t" are on the desktop recording's clock
+  casa-momo-frames.tar), and the return
+  walk rec-20261223-213033-r2-043 (desktop). Times
+  "t" are on the desktop recording's clock
 
 ## 1. Page list
 
@@ -120,8 +122,9 @@ Between pages there is a plain dark ground with no header for about 1 s
 (longer for the apartment page, about 1.5 s), then the heading and the
 text rise line by line over 0.4 to 0.6 s and the header fades in last
 (about 0.4 s). No shared element carries across. From a card (seen on
-the return visit) the grid dims, the dark ground arrives and the name
-rises, about 1 s in all.
+the return visit, about 1.5 s in all) the grid slides up and dims in
+0.5 s, the dark ground holds about 0.3 s, the name rises out of a line in
+0.4 s and the button fades in.
 
 ## 11. Buttons, links, cursor
 
@@ -190,9 +193,10 @@ sentence with email and phone inside it.
 
 ## 18. Speed
 
-About 5.4 s of intro by design. 60 frames a second at phone size. Every
-page change shows about a second of empty dark. Download size: not
-measured.
+About 5.4 s of intro by design. Cold load of home: desktop 4.9 MB in 56
+requests (4.3 MB of it images), 61 frames a second; phone 8.1 MB in 58
+requests (4.2 MB images, 3.4 MB media), 60 frames a second. Every page
+change shows about a second of empty dark.
 
 ## 19. The owner's words
 
@@ -243,13 +247,16 @@ sheets, phone 22 of 22.
 | 11 | the availability button pulses without a pointer |
 | 12, 16, 17 | apartment page, sizes, phone faults, tablet |
 | 14 | both walks' tracks are silent |
+| 10, 18 | card-to-page change timed; download size and frame rate |
 
-Unseen: the booking step (not followed by rule).
+Unseen: the booking step behind "Book Now" and "Check Availability" (not
+followed by rule).
 
 ## Where this stands
 
 Desktop 161 of 161 sheets and phone 22 of 22 sheets seen.
 
-Open: download size and desktop frame rate, for the return visit.
+The return walk (desktop) measured the cold load and filmed the
+card-to-page change. Nothing else is open.
 
 `studied` stays null.
