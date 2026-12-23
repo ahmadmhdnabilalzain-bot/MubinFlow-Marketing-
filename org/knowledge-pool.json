@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2771,
-   "bytes": 14754081
+   "bytes": 14759345
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42724,10 +42724,10 @@
       ],
       "terminal-industries.md": [
        "Terminal Industries",
-       "manufacturers",
-       "193f6308c7398d95",
+       "plain sales page",
+       "be93296e7194eab0",
        "studies",
-       4529
+       9793
       ],
       "the-great-harvest.md": [
        "The Great Harvest (La Grande Récolte)",
