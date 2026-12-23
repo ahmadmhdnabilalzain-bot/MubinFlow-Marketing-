@@ -41,7 +41,9 @@ function cpanelOps(o: CpanelOptions): FileOps {
     file: p.slice(p.lastIndexOf("/") + 1) });
   return {
     async list(dir) {
-      const rows = arr(await data(q("Fileman/list_files", { dir })));
+      // hidden files too: one we do not see is one we would take as ours
+      const rows = arr(await data(q("Fileman/list_files",
+        { dir, show_hidden: "1" })));
       return rows.map((x) => obj(x)).map((x) =>
         str(x["file"]) + (str(x["type"]) === "dir" ? "/" : ""));
     },

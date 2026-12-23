@@ -109,6 +109,7 @@ describe("the scene chat on the job page", () => {
     script([]);
     const r = await say("change the whole concept to something new");
     expect(r.ok).toBe(false);
-    expect(r.code).not.toBe("no-scene");
+    // the guard's own answer: the scripted seat was never asked
+    expect(["use-pick-screen", "locked"]).toContain(r.code);
   });
 });

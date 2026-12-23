@@ -99,10 +99,10 @@ async function views(browser, lang) {
 
 // the client side's own screens, for the product's page
 const SHELF = [
-  { id: 'side-cover', door: 'client', hash: '#/client/cover' },
-  { id: 'side-cards', door: 'client', hash: '#/client/documents',
+  { id: 'shelf-cover', door: 'client', hash: '#/client/cover' },
+  { id: 'shelf-cards', door: 'client', hash: '#/client/documents',
     from: { en: 'Insurance cards', ar: 'بطاقات التأمين' } },
-  { id: 'side-members', door: 'company', hash: '#/client/members' },
+  { id: 'shelf-members', door: 'company', hash: '#/client/members' },
 ];
 
 async function shelf(browser, lang) {

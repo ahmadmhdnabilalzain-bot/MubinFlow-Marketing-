@@ -60,6 +60,20 @@ run("the hero forms", () => {
     expect(c).not.toBe(a);
     await p.context().close();
   });
+  it("reduced motion asked for later: the pointer lets the light be",
+    async () => {
+      const p = await open("/");
+      await p.waitForSelector("[data-stage][data-ready]", { timeout: 30000 });
+      const box = (await stage(p).boundingBox())!;
+      await p.mouse.move(box.x + 20, box.y + 20, { steps: 4 });
+      const a = await stage(p).getAttribute("data-light");
+      expect(a).not.toBeNull();
+      await p.emulateMedia({ reducedMotion: "reduce" });
+      await p.mouse.move(box.x + box.width - 20, box.y + box.height - 20,
+        { steps: 4 });
+      expect(await stage(p).getAttribute("data-light")).toBe(a);
+      await p.context().close();
+    });
   it("still: reduced motion draws one calm frame, no loop", async () => {
     const p = await open("/", { reduced: true });
     await p.waitForSelector("[data-stage][data-ready]", { timeout: 30000 });

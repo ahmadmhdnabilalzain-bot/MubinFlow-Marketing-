@@ -76,3 +76,22 @@ test('a refused picture or a bad request is not an outage', () => {
     assert.equal(isOutage(why), false, why);
   }
 });
+
+test('a paid picture not settled: no try counted, no other model asked',
+  async () => {
+    for (const rounds of [[1], [1, 2]]) {
+      const { file, o } = order(rounds);
+      let asked = 0;
+      const r = await pass(file, o, async () => {
+        asked += 1;
+        throw new Error('hero-draft: a paid call got no answer and is '
+          + 'filed for a person; no answer came');
+      });
+      assert.equal(r.code, 'not-connected');
+      assert.match(r.message, /not settled/);
+      assert.equal(asked, 1);
+      assert.deepEqual(read(file).remakeTried ?? [], []);
+      assert.deepEqual(read(file).modelsTried?.[STEP] ?? [], []);
+      assert.equal(read(file).outages, undefined);
+    }
+  });

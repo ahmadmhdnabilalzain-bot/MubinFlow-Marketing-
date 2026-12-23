@@ -11,6 +11,7 @@ import { spawnSync } from 'node:child_process';
 import { register } from 'tsx/esm/api';
 import { plainOf } from './web-mounts.mjs';
 import { exportName, formatsOf } from './web-exports.mjs';
+import { keptShader } from './web-shader-kept.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname),
   '..', '..');
@@ -97,20 +98,22 @@ export async function bakeSequence({ props, m, dir, exports }) {
 
 /** The shader-author-loop bake. `model` is the build's own model port
  * (metered under the order); without it the block cannot be baked. */
-export async function bakeShaderLoop({ props, m, dir, model }) {
+export async function bakeShaderLoop({ props, m, dir, model, keep }) {
   const words = plainOf(m.inner);
   if (!words) return { faults: ['shader-author-loop: the fallback needs '
     + 'the client\'s own caption'] };
-  if (!model) return { faults: ['shader-author-loop: this build holds no '
-    + 'model to write the shader'] };
   const bake = await load('packages/shader-author/live/bake.ts');
   const id = `page-${hash(props.brief, props.colours.join())}`;
   const name = `baked/shader-${hash(props.brief, props.colours.join())}`;
-  fs.mkdirSync(path.join(dir, 'baked'), { recursive: true });
   const brief = { id, text: props.brief, controls: bake.PAGE_CONTROLS,
     ...(props.colours.length === 5 ? { colours: props.colours } : {}) };
-  const r = await bake.bakeShader(brief, model, path.join(dir,
+  const kept = keptShader(keep, brief, model);
+  if (!kept.model) return { faults: ['shader-author-loop: this build holds '
+    + 'no model to write the shader'] };
+  fs.mkdirSync(path.join(dir, 'baked'), { recursive: true });
+  const r = await bake.bakeShader(brief, kept.model, path.join(dir,
     `${name}.mp4`));
+  if (r.ok) kept.keep(r.authored.attempts.at(-1).reply);
   if (!r.ok) return { faults: [`shader-author-loop: the shader was not `
     + `accepted: ${r.authored.attempts.at(-1)?.refusals.map((x) =>
       x.message).join('; ').slice(0, 200)}`] };

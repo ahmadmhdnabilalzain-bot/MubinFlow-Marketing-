@@ -91,6 +91,7 @@ describe("the concept chat for the client", () => {
       r.record.change])).toEqual([["bean-path", CHANGE]]);
   });
   it("shows the agent only the concepts the client saw", () => {
+    expect(seen.flat().length).toBeGreaterThan(0);
     expect(seen.flat().every((id) => ["ember-pour", "bean-path", "drum-glow",
       "quoz-map", "cup-layers", "sack-skyline"].includes(id))).toBe(true);
   });

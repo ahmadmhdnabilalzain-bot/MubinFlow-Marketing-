@@ -10,6 +10,7 @@ import {
 } from './alpha-encode';
 import { type Loudness, measureLoudness, run } from './media';
 import { prepare } from './prepare';
+import { captureMissing, framesDir, release } from './resume';
 import { expandSoundEvents } from './sound/compose';
 import { openRenderer, type MarketingStudioRenderer } from './renderer';
 import { measureComposition, type MeasureOptions } from './measure';
@@ -24,9 +25,10 @@ export interface RenderReport {
   loudness: Loudness | null;
 }
 
-export function readComposition(file: string,
-  finished = false): Composition {
-  const raw = expandSoundEvents(JSON.parse(fs.readFileSync(file, 'utf8')));
+export function readComposition(file: string, finished = false,
+  soundDir?: string): Composition {
+  const raw = expandSoundEvents(JSON.parse(fs.readFileSync(file, 'utf8')),
+    soundDir);
   const v = validateComposition(raw, { finished });
   if (!v.ok) {
     throw new Error(`composition refused:\n${v.refusals.map(format)
@@ -58,27 +60,34 @@ function encoder(fps: number, out: string, draft: number | null,
  * encoder then sees every frame at once, whatever the load, so the
  * same frames make the same file. Disk: the PNGs of every frame until
  * the encode ends (a 30 s film at 1080x1920 and 30 fps is about 900
- * frames, a few MB each: several GB at most); they are deleted after. */
+ * frames, a few MB each: several GB at most); they are deleted once the
+ * film is made, and kept when the run dies so the next goes on. */
 async function encodeFromDisk(
   c: Composition, r: MarketingStudioRenderer, out: string,
-  draft: number | null, alpha: AlphaKind | null = null,
+  draft: number | null, dir: string, alpha: AlphaKind | null = null,
 ): Promise<void> {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-frames-'));
-  try {
-    let n = 0;
-    const frames = Array.from({ length: c.canvas.frames }, (_, i) => i);
-    await r.stream(frames, async (png) => {
-      fs.writeFileSync(path.join(dir, `${String(n++).padStart(6, '0')}.png`),
-        png);
-    });
-    const pattern = path.join(dir, '%06d.png');
-    if (alpha) return await encodeAlpha(alpha, c.canvas.fps, pattern, out);
+  await captureMissing(dir, c.canvas.frames,
+    (frames, take) => r.stream(frames, take));
+  const pattern = path.join(dir, '%06d.png');
+  if (alpha) await encodeAlpha(alpha, c.canvas.fps, pattern, out);
+  else {
     const enc = encoder(c.canvas.fps, out, draft, pattern);
     await new Promise<void>((res, rej) => enc.on('close', (code) => (
       code === 0 ? res() : rej(new Error('ffmpeg encode failed')))));
-  } finally {
-    fs.rmSync(dir, { recursive: true, force: true });
   }
+  fs.rmSync(dir, { recursive: true, force: true });
+}
+
+/** Where this render's frames are kept. */
+function framesOf(c: Composition, file: string, out: string,
+  o: RenderOptions, stage: string): string {
+  const base = path.dirname(path.resolve(file));
+  return framesDir([fs.readFileSync(file, 'utf8'), path.resolve(out),
+    String(o.draft ?? ''), o.transparent ?? ''],
+  [...c.fonts.map((f) => path.resolve(base, f.file)),
+    // Made sounds sit in the stage, new each run; the text names them.
+    ...c.sources.map((s) => path.resolve(base, (s as { path: string }).path))
+      .filter((p) => !p.startsWith(stage))]);
 }
 
 export interface RenderOptions {
@@ -98,13 +107,6 @@ export interface RenderOptions {
   transparent?: AlphaKind;
   /** Writes the time of each step, in ms, when given. */
   timings?: Record<string, number>;
-}
-
-async function encodeVideo(
-  c: Composition, r: MarketingStudioRenderer, out: string,
-  draft: number | null, alpha: AlphaKind | null = null,
-): Promise<void> {
-  return encodeFromDisk(c, r, out, draft, alpha);
 }
 
 /** What transparent delivery cannot do, refused before any work. */
@@ -147,10 +149,17 @@ export async function renderFile(
   const lap = (name: string, from: number) => {
     if (o.timings) o.timings[name] = Date.now() - from;
   };
-  const c = readComposition(compositionFile, o.finished === true);
-  checkTransparent(c, o, out);
   const base = path.dirname(path.resolve(compositionFile));
   const stage = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-'));
+  let c: Composition;
+  try {
+    c = readComposition(compositionFile, o.finished === true,
+      path.join(stage, 'sounds'));
+    checkTransparent(c, o, out);
+  } catch (e) {
+    fs.rmSync(stage, { recursive: true, force: true });
+    throw e;
+  }
   const silent = `${out}.video${o.transparent
     ? alphaExtension(o.transparent) : '.mp4'}`;
   // a failed render leaves neither the stage folder nor a half-made
@@ -170,7 +179,11 @@ export async function renderFile(
       await checked(r, c, o);
       lap('measure', t);
       t = Date.now();
-      await encodeVideo(c, r, silent, draft, o.transparent ?? null);
+      const frames = framesOf(c, compositionFile, out, o, stage);
+      try {
+        await encodeFromDisk(c, r, silent, draft, frames,
+          o.transparent ?? null);
+      } finally { release(frames); }
       lap('captureAndEncode', t);
     } finally {
       await r.close();

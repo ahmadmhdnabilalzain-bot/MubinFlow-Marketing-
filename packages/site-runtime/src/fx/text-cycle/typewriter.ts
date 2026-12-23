@@ -83,7 +83,7 @@ function node(doc: Document, tag: string, cls: string): HTMLElement {
 export function domTypeSink(el: HTMLElement, text: string): TypeSink {
   const doc = el.ownerDocument;
   ensureCaretStyle(doc);
-    const unname = nameAs(el, text);
+  const unname = nameAs(el, text);
   const typed = node(doc, "span", "tc-typed");
   const caret = node(doc, "span", "tc-caret");
   const rest = node(doc, "span", "tc-rest");

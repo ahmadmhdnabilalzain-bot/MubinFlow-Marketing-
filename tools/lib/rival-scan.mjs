@@ -122,7 +122,8 @@ export async function scanAtIntake(order, ports, now = new Date()) {
   const was = fs.existsSync(file) ? filedAt(file) : undefined;
   if (was && scanFits(order, was)) return `rival scan already filed: ${file}`;
   if (!serviceWords(order)) {
-    return 'rival scan skipped: the order names no kind of service (4yj)';
+    return 'rival scan skipped: the order names no kind of service in '
+      + 'words; file them as sectorWords (4yj)';
   }
   if (!ports) return 'rival scan NOT RUN: no research key is stored (4yj)';
   try {

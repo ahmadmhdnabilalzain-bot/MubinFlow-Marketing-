@@ -45,3 +45,18 @@ export const MarketingLaunchDomain = z.strictObject({
   checkedAt: Timestamp,
 });
 export type MarketingLaunchDomain = z.infer<typeof MarketingLaunchDomain>;
+
+/** A person's word that the host's own backup is made, given before a
+ * publish may overwrite files our route cannot copy. Written once. */
+export const MarketingHostBackupConfirm = z.strictObject({
+  client: MarketingClientId,
+  /** The host it was made on: its type and address. */
+  host: text(3, 300),
+  by: z.strictObject({ kind: z.enum(["person", "client"]),
+    id: text(1, 80) }),
+  at: Timestamp,
+  /** The files it covers, as they are named under the site's root. */
+  files: z.array(text(1, 500)).min(1),
+});
+export type MarketingHostBackupConfirm =
+  z.infer<typeof MarketingHostBackupConfirm>;

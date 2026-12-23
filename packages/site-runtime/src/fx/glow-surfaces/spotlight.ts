@@ -4,6 +4,7 @@
 // one still light at a fixed spot, with no listeners.
 import type { Env } from "../../capabilities";
 import { clamp, type Box } from "../../interact/math";
+import { watchMotion } from "../../interact/motion";
 
 export interface GlowPoint { x: number; y: number }
 export const STILL_SPOT: GlowPoint = { x: 30, y: 20 };
@@ -49,16 +50,21 @@ export function mountSpotlight(el: HTMLElement, env: Env,
   }
   const idle = spotlightVars(STILL_SPOT, false);
   write(el, idle);
+  let calm = false;
   const move = (e: PointerEvent) => {
-    if (e.pointerType === "touch") return;
+    if (calm || e.pointerType === "touch") return;
     const pt = spotlightPoint({ x: e.clientX, y: e.clientY },
       el.getBoundingClientRect());
     write(el, spotlightVars(pt, true));
   };
-  const leave = () => write(el, { ...idle });
+  const leave = () => write(el, { ...(calm ? still : idle) });
   el.addEventListener("pointermove", move);
   el.addEventListener("pointerleave", leave);
+  const unwatch = watchMotion(el.ownerDocument?.defaultView, (on) => {
+    calm = on; leave();
+  });
   return { live: true, dispose() {
+    unwatch();
     el.removeEventListener("pointermove", move);
     el.removeEventListener("pointerleave", leave);
     clearVars(el, idle); el.style.removeProperty("--spot-r");

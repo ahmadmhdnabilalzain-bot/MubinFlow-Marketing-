@@ -41,7 +41,8 @@ export {
   voiceProvider, FAL_VOICE_MODEL,
 } from "./fal-speech";
 export { planFal } from "./fal-plan";
-export { planFalEndpoint, planFalOp, runFalOp } from "./fal-run";
+export { planFalEndpoint, planFalOp, resumeFalJob, runFalOp }
+  from "./fal-run";
 export type { FalInputs } from "./fal-run";
 export type { FalOp } from "./fal-run";
 export { pickNb3Size } from "./fal-sizes";
@@ -335,3 +336,4 @@ export type {
 } from "./dialogue-shot";
 export { checkDialogue } from "./dialogue-check";
 export type { DialogueCheckIn, DialogueReport } from "./dialogue-check";
+export type { PaidJob } from "./types";

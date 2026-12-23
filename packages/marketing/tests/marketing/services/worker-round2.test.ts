@@ -110,6 +110,9 @@ describe("a platform's answer never ends the run", () => {
     await marketingSeedClient(h.host, { client: "demo-cafe" });
     const a = await postAction(h, 1);
     await release(h, 901, [a]);
+    const cafe = { ...h, client: "demo-cafe" };
+    const b = await postAction(cafe, 2);
+    await release(cafe, 902, [b]);
     const real = h.host.ports.store;
     const bad = { ...real, list: (c: string, ...x: [any]) => c === "demo-bakery"
       ? Promise.reject(new Error("store down")) : real.list(c, ...x) };
@@ -117,6 +120,8 @@ describe("a platform's answer never ends the run", () => {
       h.host.capabilities.worker);
     const r = await w.runDue({}) as any;
     expect(r.ok).toBe(true);
+    // the other client's own due action was judged and ended
+    expect((await stored(cafe, b.id)).state).not.toBe("stored");
   });
 });
 

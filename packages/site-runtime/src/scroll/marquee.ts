@@ -3,6 +3,7 @@
 // off screen, on hover and on focus, and stands still (as a plain
 // scrollable row) under reduced motion.
 import { isRtl, type Env } from "../capabilities";
+import { watchSize } from "../interact/resize";
 import { chooseForm, type Block } from "./form";
 import {
   cloneCount, marqueeDuration, marqueeKeyframes,
@@ -12,6 +13,17 @@ export interface MarqueeOptions {
   speed?: number; reverse?: boolean;
   /** True while the reader has stopped it: nothing resumes it. */
   held?: () => boolean;
+}
+
+function copy(strip: HTMLElement, base: HTMLElement[]): HTMLElement[] {
+  return base.map((c) => {
+    const d = c.cloneNode(true) as HTMLElement;
+    d.setAttribute("aria-hidden", "true");
+    d.querySelectorAll("a,button").forEach((x) =>
+      x.setAttribute("tabindex", "-1"));
+    strip.append(d);
+    return d;
+  });
 }
 
 export function mountMarquee(strip: HTMLElement, env: Env,
@@ -26,17 +38,13 @@ export function mountMarquee(strip: HTMLElement, env: Env,
   const base = [...strip.children] as HTMLElement[];
   const width = strip.scrollWidth;
   const clones: HTMLElement[] = [];
-  const n = cloneCount(width, view.clientWidth) + 1;
-  for (let k = 0; k < n; k++) {
-    base.forEach((c) => {
-      const d = c.cloneNode(true) as HTMLElement;
-      d.setAttribute("aria-hidden", "true");
-      d.querySelectorAll("a,button").forEach((x) =>
-        x.setAttribute("tabindex", "-1"));
-      strip.append(d);
-      clones.push(d);
-    });
-  }
+  // copies are only ever added, so the running loop never jumps
+  const fill = () => {
+    const n = cloneCount(width, view.clientWidth) + 1;
+    while (clones.length < n * base.length) clones.push(...copy(strip, base));
+  };
+  fill();
+  const unwatch = watchSize(view, fill);
   const speed = (o.speed ?? 60) * (form === "phone" ? 0.7 : 1);
   const anim = strip.animate(
     marqueeKeyframes(width, rtl, o.reverse === true),
@@ -51,7 +59,8 @@ export function mountMarquee(strip: HTMLElement, env: Env,
   view.addEventListener("focusin", pause);
   view.addEventListener("focusout", play);
   return { form, dispose: () => {
-    io.disconnect(); anim.cancel(); clones.forEach((c) => c.remove());
+    io.disconnect(); unwatch(); anim.cancel();
+    clones.forEach((c) => c.remove());
     view.removeEventListener("pointerenter", pause);
     view.removeEventListener("pointerleave", play);
     view.removeEventListener("focusin", pause);

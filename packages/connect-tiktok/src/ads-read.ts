@@ -23,7 +23,8 @@ import {
 import { memoryLedger } from "./ledger";
 import { AD_METRICS, tiktokAdRows, type NotRead } from "./ads-read-rows";
 import { isDay, daysBetween } from "./days";
-import { nowMs, openSession } from "./session";
+import { notTheirs, openAds } from "./ads-link";
+import { nowMs } from "./session";
 
 export const ADS_API = "https://business-api.tiktok.com/open_api/v2.0";
 const MAX_SPAN = 90, CHUNK = 30, PAGE_SIZE = 1000;
@@ -111,8 +112,10 @@ async function read(ctx: TtCtx, client: string, i: AdSpendInput):
     || i.from > i.to) return bad("advertiser or days");
   if (daysBetween(i.from, i.to).length > MAX_SPAN) return bad(
     `at most ${MAX_SPAN} days in one read`);
-  const o = await openSession(ctx, client);
+  const o = await openAds(ctx, client);
   if (!o.ok) return o;
+  const other = notTheirs(o.session.advertisers, i.advertiserId);
+  if (other) return other;
   const rows: AdSpendRow[] = [], notRead: NotRead[] = [];
   for (const s of adSpendSpans(i.from, i.to, CHUNK)) {
     const r = await span(ctx, o.session.access,

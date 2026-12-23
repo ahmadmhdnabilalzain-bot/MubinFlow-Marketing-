@@ -49,6 +49,9 @@ export function nowUae(d?: Date): string;
 export function readUsage(dir: string): UsageLine[];
 export function recordCap(dir: string): number | null;
 export function readCap(dir: string): number | null;
+/** Why the gateway would refuse a call of up to `nextUsd`, or null. */
+export function capRefusal(ctx: UsageCaller, provider: string,
+  nextUsd?: number): string | null;
 export const ORDER_FILE: string;
 export function readOrderId(dir: string): string | null;
 export function writeOrderId(dir: string, orderId: string): void;

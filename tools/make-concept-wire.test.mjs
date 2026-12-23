@@ -52,10 +52,15 @@ test('4qo: the order runs create, edit, the bar test, and records it',
 
 test('4qo: a losing five goes back to the create pass once, with the '
   + 'judge\'s reasons', async () => {
-  const { a, r, order } = await made('wire-lose', { lose: 1 });
+  // the retried five differ, as a second making would
+  let n = 0;
+  const five = () => { n += 1; return wireFive().map((d) => (n > 1
+    ? { ...d, proof: `${d.proof} Seen on screen.` } : d)); };
+  const { a, r, order } = await made('wire-lose', { lose: 1, five });
   assert.equal(r.code, 0, r.out);
-  assert.equal(head(a.wire.calls, 8),
-    'create,edit,fresh,judge,create,edit,fresh,judge');
+  // the fresh set of the same site and words is not bought again
+  assert.equal(head(a.wire.calls, 7),
+    'create,edit,fresh,judge,create,edit,judge');
   assert.doesNotMatch(a.wire.created[0], /THE BLIND JUDGE/);
   assert.match(a.wire.created[1], /THE BLIND JUDGE'S REASONS[\s\S]*ours reads/);
   assert.equal(order.barTest.rounds, 2);

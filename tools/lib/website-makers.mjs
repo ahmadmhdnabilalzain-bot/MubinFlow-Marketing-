@@ -20,6 +20,7 @@ import { claudeAsk } from './claude-ask.mjs';
 import { orderContext } from './order-context.mjs';
 import { conceptText, promptOf, WRITER }
   from './preview-prompt.mjs';
+import { inSlot } from './paid-job.mjs';
 import { imageSeam } from './preview-run.mjs';
 import { wordmarkFile, wordmarkPng } from './preview-image.mjs';
 import { withUsage } from './usage.mjs';
@@ -124,8 +125,9 @@ function pictureMaker(step, deps) {
       // the gateway refuses a render that names no plan call (4tz)
       const prompt = promptOf(plan);
       const pic = await paid.render([id, stage, prompt, ctx.model,
-        refsKey(refs)], () => meter(() => image({ prompt, refs, planId,
-        model: ctx.model }), `${id}-render-${stage}`));
+        refsKey(refs)], () => inSlot(ctx.file, `${id}-${stage}`, () => meter(
+        () => image({ prompt, refs, planId, model: ctx.model }),
+        `${id}-render-${stage}`)));
       pics += pic.costUsd ?? 0;
       return { content: pic.png, files: [{ name: 'picture.png',
         bytes: pic.png }], note: `${stage} render`, costUsd: pic.costUsd,

@@ -122,10 +122,12 @@ const inFlight = (ctx: MetaCtx) => ctx.flying;
 /** Runs `act` once for `key`. A repeat returns the first outcome and
  * touches nothing; the same key for another call is refused, even
  * while the first runs; a repeat of a call that stopped part-way
- * resumes from its steps; calls with one key at the same moment, in
+ * resumes from its steps (as does one whose success `settled` says is
+ * only part of the work); calls with one key at the same moment, in
  * this process or another sharing the ledger, run once. */
 export async function once(ctx: MetaCtx, client: string, key: string,
-  op: string, input: unknown, act: (s: Steps) => Promise<Result>):
+  op: string, input: unknown, act: (s: Steps) => Promise<Result>,
+  settled: (r: Record<string, unknown>) => boolean = () => true):
   Promise<Result & { replayed?: boolean }> {
   const id = `${client}\n${key}`;
   const shape = shapeOf(op, input);
@@ -135,7 +137,7 @@ export async function once(ctx: MetaCtx, client: string, key: string,
     const r = await running.job as Result;
     return r.ok ? { ...r, replayed: true } : r;
   }
-  const job = run(ctx, client, key, op, shape, act);
+  const job = run(ctx, client, key, op, shape, act, settled);
   inFlight(ctx).set(id, { shape, job });
   try { return await job; } finally { inFlight(ctx).delete(id); }
 }
@@ -150,7 +152,8 @@ async function now(ctx: MetaCtx): Promise<number | undefined> {
 }
 
 async function run(ctx: MetaCtx, client: string, key: string, op: string,
-  shape: string, act: (s: Steps) => Promise<Result>):
+  shape: string, act: (s: Steps) => Promise<Result>,
+  settled: (r: Record<string, unknown>) => boolean):
   Promise<Result & { replayed?: boolean }> {
   const at = await now(ctx);
   if (at === undefined) return marketingRefuse("platform-error",
@@ -177,7 +180,8 @@ async function run(ctx: MetaCtx, client: string, key: string, op: string,
   const r = await act(steps);
   if (r.ok) {
     const { ok: _o, ...value } = r;
-    e.outcome = { ok: true, value };
+    // Part done is not an outcome: a repeat does what is left.
+    if (settled(value)) e.outcome = { ok: true, value };
   } else if (!repeatable(r)) {
     e.outcome = { ok: false, code: r.code, message: r.message };
   }

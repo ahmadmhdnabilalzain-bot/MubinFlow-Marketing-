@@ -25,6 +25,8 @@ export interface AttributionReport {
   journeys: number;
   conversions: number;
   totalValue: number;
+  /** How the Shapley figures were worked out. */
+  shapleyMethod: string;
   /** Always present: what this output does and does not show. */
   note: string;
 }

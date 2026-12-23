@@ -11,6 +11,12 @@ const AGENT = "(?:ال)?(?:وكلا[ءئؤ]|وكيل)\\p{L}*(?!\\p{L})"
 // done, finished, prepared, wrote, designed, carried out, worked
 const DID = "(?<!\\p{L})[وف]?(?:(?:[أا](?:نجز|نهى|نهو|تم|كمل|نتج)"
   + "|كتب|صمم|نفذ|عمل|قام)\\p{L}*|[أا]عد(?:[وت]\\p{L}*)?(?!\\p{L}))";
+// a count before the agents: digits, number words and their forms, or
+// "a team of", "several of"
+const UNIT = "(?:واحد|[إا]حدى|[أا]حد|[إا]ثنت?[اي]|(?:ثلاث|[أا]ربع|خمس|ست"
+  + "|سبع|ثماني?|تسع|عشر)(?:[ةه]|ون|ين)?|عشرون|عشرين|مائة|مئة)";
+const MANY = "(?:عدة|بضعة?|فريق|مجموعة|عدد|كثير|العديد|[0-9٠-٩]+)";
+const COUNT = `(?:(?:${UNIT}|${MANY})(?:\\s+و?${UNIT})*\\s+(?:من\\s+)?)?`;
 const BY = "(?:بواسطة|من قبل|من (?:[إا]عداد|[إا]نجاز|تنفيذ|كتابة"
   + "|تصميم|[إا]نتاج|عمل))";
 
@@ -23,9 +29,9 @@ const WORK = "(?:finished|completed|wrote|written|prepared|created|built"
 export const MARKETING_AGENT_SOURCES: readonly string[] = [
   "(?:وكلاء|وكلاؤ\\p{L}*|وكيل)\\s+(?:ال)?"
     + "(?:ذكاء|ذكي\\p{L}*|آلي\\p{L}*|أتمتة|افتراضي\\p{L}*)",
-  `${DID}\\s+${AGENT}`,
+  `${DID}\\s+${COUNT}${AGENT}`,
   `${AGENT}\\s+(?:الذين\\s+)?${DID}`,
-  `${BY}\\s+${AGENT}`,
+  `${BY}\\s+${COUNT}${AGENT}`,
   "\\bai\\s+agents?\\b",
   "\\b(?:our|the agency'?s|specialist)\\s+agents\\b",
   `${HONEST}\\bagents?\\s+(?:worked|ran|made|produced|were used|spent)\\b`,

@@ -1,6 +1,8 @@
 import { firstTouch, lastTouch, linear, timeDecay } from "./heuristic";
 import { markov } from "./markov";
-import { shapley } from "./shapley";
+import {
+  MAX_SHAPLEY_CHANNELS, shapley, SHAPLEY_SPLIT, SHAPLEY_SUMMED,
+} from "./shapley";
 import {
   NOT_CAUSE_NOTE,
   valueOf,
@@ -25,6 +27,8 @@ export function attribute(
     journeys: js.length,
     conversions: won.length,
     totalValue: won.reduce((s, j) => s + valueOf(j), 0),
+    shapleyMethod: new Set(js.flatMap((j) => j.path)).size
+      > MAX_SHAPLEY_CHANNELS ? SHAPLEY_SPLIT : SHAPLEY_SUMMED,
     note: NOT_CAUSE_NOTE,
   };
 }
