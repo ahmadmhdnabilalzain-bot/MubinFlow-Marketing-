@@ -74,6 +74,7 @@ export async function asksOf(seat: Seat, client: string):
         subject?: string; words: string; audience: string[] };
       out.push({ type: "send", action: e.id, hash: p.payload.hash,
         why: e.why.message, channel: m.channel, words: m.words,
+        ...(p.state === "failed" ? { failed: e.why.message } : {}),
         ...(m.subject ? { subject: m.subject } : {}),
         people: m.audience.length, sort: String(p.dueAt ?? "") });
       continue;

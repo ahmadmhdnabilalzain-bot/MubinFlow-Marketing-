@@ -108,6 +108,9 @@ export const MarketingActivatePayload = z.strictObject({
  * and what they would read. Consent is read when it goes, not here. */
 export const MarketingSendPayload = z.strictObject({
   type: z.literal("send"),
+  /** The sender's one-time claim: the same key, one send. */
+  key: boundedText(1, 120, "id"),
+  standingRelease: boundedText(1, 80, "id").optional(),
   channel: z.enum(["email", "whatsapp"]),
   campaign: boundedText(1, 120, "id"),
   audience: z.array(boundedText(1, 120, "id")).min(1),

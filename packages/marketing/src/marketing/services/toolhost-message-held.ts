@@ -19,7 +19,9 @@ const HOURS_OPEN = 168;
 
 /** The send as it would be read, and the ids that stand for it. */
 export function marketingSendOf(i: Input) {
-  const body = { type: "send" as const, channel: i.channel,
+  const body = { type: "send" as const, key: i.key, channel: i.channel,
+    ...(i.standingRelease === undefined ? {}
+      : { standingRelease: i.standingRelease }),
     campaign: `${i.campaign.artifact}-${i.campaign.version}`,
     audience: [...new Set(i.audience)].sort(), words: i.body,
     ...(i.subject === undefined ? {} : { subject: i.subject }),
@@ -55,7 +57,8 @@ export async function marketingHoldSend(env: MarketingToolEnv, i: Input,
         + HOURS_OPEN * 3_600_000).toISOString(),
       idempotencyKey: `send-${s.id}`,
       allowedBy: heldBasis(marketingSendClass(i)), state: "held",
-      attempts: 0 } as MarketingAction);
+      attempts: 0, answerData: { period: env.run.task.period } } as
+      MarketingAction);
     return made.ok ? marketingOk() : made;
   });
 }

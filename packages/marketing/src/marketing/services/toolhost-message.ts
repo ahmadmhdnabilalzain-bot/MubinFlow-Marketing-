@@ -72,8 +72,14 @@ async function decide(env: MarketingToolEnv, i: Input): Promise<
 /** `message_send`. */
 export async function marketingToolMessage(env: MarketingToolEnv,
   i: Input): Promise<MarketingToolAnswer> {
-  const early = partsDoor(env, "message_send", i.client);
-  if (early) return early;
+  return partsDoor(env, "message_send", i.client)
+    ?? marketingCarrySend(env, i);
+}
+
+/** Every rule of a send, from the signed plan to the sender: the one
+ * path of the tool and of the pass that carries a released send. */
+export async function marketingCarrySend(env: MarketingToolEnv,
+  i: Input): Promise<MarketingToolAnswer> {
   const g = await signedDoc(env, i.campaign);
   if ("no" in g) return g.no;
   const text = JSON.stringify(g.doc.body);

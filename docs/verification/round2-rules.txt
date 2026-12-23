@@ -17,12 +17,14 @@ the operator releases it: true
 the document is now: "released"
 a regulated client's send: ["held",["regulated-advert-without-approval"]]
 the client owner releases it: true
-sent after release: true
-messages handed to the sender after three calls: 1
+the worker's pass, no agent: {"sent":1,"ended":0,"kept":0}
+a second pass: {"sent":0,"ended":0,"kept":0}
+the tool asked later: [true,true]
+messages handed to the sender: 1
 seven filings from one address, counted in Postgres: 
 ["filed","filed","filed","filed","filed","too-many","too-many"]
 a public name: {"status":200}
 a name resolving to a private address: "page.goto: 
 net::ERR_HTTP_RESPONSE_CODE_FAILURE at http://inside.example/"
 a redirect to the metadata address: "page.goto: net::ERR_BLOCKED_BY_CLIENT at 
-http://shop.example:43861/go"
+http://shop.example:40805/go"

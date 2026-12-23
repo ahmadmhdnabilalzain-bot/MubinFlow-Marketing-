@@ -4,7 +4,7 @@
 import { describe, expect, it } from "vitest";
 import {
   marketingFixture, marketingFlagger, marketingMessagesScripted,
-  marketingOk, marketingQueue, marketingRefuse,
+  marketingOk, marketingQueue, marketingRefuse, marketingSendPass,
 } from "../../../src/marketing";
 import {
   marketingToolMessage,
@@ -81,7 +81,29 @@ async function world(regulated = true) {
     return queue.release({ session, client: CLIENT,
       shown: [{ action: id, hash: a.record.payload.hash }] });
   };
-  return { send, queue, owner, operator, waiting, release, m, gone, down };
+  const pass = (messages: unknown = m) => marketingSendPass({ ports,
+    flagger, messages: messages as never }).runClient(CLIENT);
+  const action = async (id: string) => {
+    const a = await r.ports.store.get(CLIENT, "action", id);
+    if (!a.ok) throw new Error(a.message);
+    return a.record;
+  };
+  const told = async (who: "operator" | "owner") => {
+    const l = await r.ports.notify.list(CLIENT, who === "operator"
+      ? { kind: "operator" } : { kind: "user", userId: "u-owner-1",
+        role: "client-owner" });
+    return l.ok ? l.items.filter((x) => x.kind === "failure-notice"
+      || x.kind === "operator-advice").filter((x) =>
+      x.refersTo.includes("send-not-sent")).length : -1;
+  };
+  const released = async () => {
+    const a = await send();
+    await release(owner, a.output.action);
+    return a.output.action as string;
+  };
+  const clock = r.host.test.clock;
+  return { send, queue, owner, operator, waiting, release, m, gone, down,
+    pass, action, told, released, clock };
 }
 
 describe("a flagged send", () => {
@@ -160,4 +182,100 @@ describe("a send whose flags could not be read", () => {
       expect(w.m.log).toHaveLength(1);
       expect(await w.waiting(w.operator)).toHaveLength(0);
     });
+});
+
+describe("a released send and the worker's pass", () => {
+  it("goes exactly once with no agent, and the tool then says so",
+    async () => {
+      const w = await world();
+      const id = await w.released();
+      await w.pass();
+      await w.pass();
+      expect(w.m.log).toHaveLength(1);
+      expect((await w.action(id)).state).toBe("done");
+      expect((await w.send()).output).toMatchObject({ sent: true,
+        replayed: true });
+      expect(w.m.log).toHaveLength(1);
+    });
+  it("goes once when two passes run at the same moment", async () => {
+    const w = await world();
+    await w.released();
+    let calls = 0;
+    const slow = { send: async (c: string, i: never) => {
+      calls += 1;
+      await new Promise((ok) => setTimeout(ok, 20));
+      return w.m.send(c, i);
+    } };
+    await Promise.all([w.pass(slow), w.pass(slow)]);
+    expect(calls).toBe(1);
+  });
+  it("reads consent when it goes", async () => {
+    const w = await world();
+    await w.released();
+    w.gone.add("ben-2");
+    await w.pass();
+    expect(w.m.log[0]!.audience).toEqual(["ana-1"]);
+  });
+  it("does not go when the release was withdrawn", async () => {
+    const w = await world();
+    const id = await w.released();
+    const a = await w.action(id);
+    const by = a.allowedBy as { release: string };
+    w.clock.advance(60_000);
+    expect(await w.queue.withdraw({ session: w.owner, client: CLIENT,
+      release: by.release, action: id })).toMatchObject({ ok: true });
+    await w.pass();
+    expect(w.m.log).toHaveLength(0);
+  });
+  const ends = async (w: Awaited<ReturnType<typeof world>>, id: string,
+    why: RegExp) => {
+    expect((await w.action(id)).state).toBe("failed");
+    expect(w.m.log).toHaveLength(0);
+    const [e] = await w.waiting(w.owner);
+    expect(e).toMatchObject({ canAct: false, why: { code: "not-sent" } });
+    expect((e as unknown as { why: { message: string } }).why.message)
+      .toMatch(why);
+    expect(await w.told("operator")).toBe(1);
+  };
+  it("does not go after its time, and tells both once", async () => {
+    const w = await world();
+    const id = await w.released();
+    w.clock.advance(8 * 24 * 3_600_000);
+    await w.pass();
+    await w.pass();
+    await ends(w, id, /time/);
+    expect(await w.told("owner")).toBe(1);
+  });
+  it("ends so with the part off, refused, or nobody consenting",
+    async () => {
+      for (const [sender, consent, why] of [
+        [{ send: async () => marketingRefuse("not-connected", "off") },
+          true, /not connected/],
+        [{ send: async () => marketingRefuse("send-refused", "bad list") },
+          true, /bad list/],
+        [undefined, false, /consent/]] as const) {
+        const w = await world();
+        const id = await w.released();
+        if (!consent) { w.gone.add("ana-1"); w.gone.add("ben-2"); }
+        await w.pass(sender ?? w.m);
+        await w.pass(sender ?? w.m);
+        await ends(w, id, why);
+      }
+    });
+  it("never sends twice when the outcome is unknown", async () => {
+    const w = await world();
+    const id = await w.released();
+    let first = true;
+    const lost = { send: async (c: string, i: never) => {
+      const got = await w.m.send(c, i);
+      if (first) { first = false; throw new Error("timed out"); }
+      return got;
+    } };
+    await w.pass(lost);
+    expect((await w.action(id)).state).toBe("held");
+    w.clock.advance(10 * 60_000);
+    await w.pass(lost);
+    expect(w.m.log).toHaveLength(1);
+    expect((await w.action(id)).state).toBe("done");
+  });
 });

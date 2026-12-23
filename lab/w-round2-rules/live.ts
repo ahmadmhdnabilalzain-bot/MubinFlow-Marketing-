@@ -14,7 +14,7 @@ import { createRead } from "../../packages/site-look/src/read";
 import {
   marketingFileSupport, marketingFixture, marketingFlagger,
   marketingMemoryStore, marketingMessagesScripted, marketingQueue,
-  marketingToolHost,
+  marketingSendPass, marketingToolHost,
 } from "../../packages/marketing/src/marketing";
 import { MarketingOperatorSettings } from
   "../../packages/contract/src/index";
@@ -158,9 +158,13 @@ async function heldSend() {
   const got: any = await queue.release({ session, client: CLIENT,
     shown: [{ action: first.action, hash: a.record.payload.hash }] });
   say("the client owner releases it", got.ok);
-  say("sent after release", (await send()).sent);
-  await send();
-  say("messages handed to the sender after three calls", m.log.length);
+  const pass = marketingSendPass({ ports, messages: m,
+    flagger: marketingFlagger(ports as never) });
+  say("the worker's pass, no agent", await pass.runClient(CLIENT));
+  say("a second pass", await pass.runClient(CLIENT));
+  const later = await send();
+  say("the tool asked later", [later.sent, later.replayed]);
+  say("messages handed to the sender", m.log.length);
 }
 
 async function words() {

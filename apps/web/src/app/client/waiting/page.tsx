@@ -58,9 +58,11 @@ export default async function Waiting({ searchParams }: {
         {a.subject}</p> : null}
       <p className="mt-2 whitespace-pre-wrap text-sm" dir="auto">
         {a.words}</p>
-      <div className="mt-3"><ApprovePiece action={a.action} hash={a.hash}
-        to="/client/waiting" />
-        <DeclineSend action={a.action} to="/client/waiting" /></div>
+      {a.failed ? <p className="mt-3 text-sm font-medium" dir="auto">
+        {t("sendFailed", { why: a.failed })}</p>
+        : <div className="mt-3"><ApprovePiece action={a.action}
+          hash={a.hash} to="/client/waiting" />
+          <DeclineSend action={a.action} to="/client/waiting" /></div>}
     </Card>;
     if (a.type === "other") return <Card key={a.action}>
       <Badge>{t("action")}</Badge>
