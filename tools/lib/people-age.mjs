@@ -27,7 +27,9 @@ const THING = 'bakery|counter|shop|store|business|company|firm|building|'
 const SOMEONE = 'boy|girl|child|kid|man|woman|person|son|daughter|'
   + 'customer|worker|owner|seller|baker|cashier|visitor|guest';
 const thingAfter = (rest) => {
-  const next = /^(?:[- ]+[a-z]+){0,3}/i.exec(rest)[0];
+  // "a 12-year-old at the counter" is a person: a preposition ends it
+  const next = /^(?:[- ]+(?!(?:at|in|on|by|near|with|beside|behind)\b)[a-z]+){0,3}/i
+    .exec(rest)[0];
   return new RegExp(`\\b(${THING})\\b`, 'i').test(next)
     && !new RegExp(`\\b(${SOMEONE})s?\\b`, 'i').test(next);
 };

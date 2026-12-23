@@ -4,6 +4,7 @@
 import {
   marketingOk, marketingRefuse, type MarketingMediaRequest,
 } from "@payroll/marketing/marketing";
+import { refuseYoung } from "./adults";
 import { refuseCopied } from "./copy-guard";
 import { priceAgeDays } from "./prices";
 import { readSheet } from "./sheet";
@@ -72,6 +73,8 @@ export async function prepare(o: GeneratingMediaOptions, client: string,
   if (r0.kind === "image" || r0.kind === "video") {
     const bad = refuseCopied([s.sheet.prompt], await o.noteCheck(client));
     if (bad) return refuse(bad.message);
+    const young = refuseYoung([s.sheet.prompt]);
+    if (young) return refuse(young.message);
   }
   const purpose: Purpose = s.sheet.purpose ?? "finished";
   const set = o.models?.[r0.kind as Kind]?.[purpose];
