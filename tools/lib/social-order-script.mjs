@@ -138,8 +138,8 @@ export function scriptSeams(k) {
       await k.samePicture(c, o, p.id);
       const m = await k.madeFilm(c, o, p.id, w, r.bytes);
       // a render that needed the plan changed is not the approved video
-      if (scriptOf(m.w).en !== script.en) throw new Error(`${p.id}: the `
-        + 'render needed a change to the approved script');
+      if (m.changed || scriptOf(m.w).en !== script.en) throw new Error(
+        `${p.id}: the render needed a change to the approved script`);
       return { ...k.asPiece(p.id, m.w, r, m.film), day: p.day };
     }),
     /** The writer's own checks on the client's edit: the text through
@@ -156,8 +156,9 @@ export function scriptSeams(k) {
             { ...old, caption: p.caption }, 'The client edited the video '
             + `script. Make the plan say exactly this, and change nothing `
             + `else:\n${text}`, k.catalogue)), languagesOf(b));
-        const why = [...(await motionReasons(w, k.motion)).map((x) =>
-          `motion: ${x}`), ...filmLanguageFaults(w, languagesOf(b)),
+        const why = [...(await motionReasons(w, k.motion,
+          await k.clientFiles(c, o))).map((x) => `motion: ${x}`),
+        ...filmLanguageFaults(w, languagesOf(b)),
         ...strayArabic(w, languagesOf(b)),
         // an edit that claims what nothing holds is said, never cut away
         ...claimFaults(w, b.positioning, b),

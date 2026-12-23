@@ -204,9 +204,8 @@ function wrap(v) {
 export const render = (m) => `${JSON.stringify(wrap(m), null, 2)}\n`;
 
 /** Every problem of the map now and of the file on disk. */
-export function flowMapProblems(root = HERE) {
+export function flowMapProblems(root = HERE, f = path.join(root, OUT)) {
   const map = buildFlowMap(root);
-  const f = path.join(root, OUT);
   const disk = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
   return [...staleProblems(render(map), disk), ...mapProblems(map)];
 }

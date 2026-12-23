@@ -60,6 +60,7 @@ export const MarketingStockLedger = z.strictObject({
   id: z.literal("stock"),
   stated: z.record(z.string(), z.number().int().min(0)),
   taken: z.array(z.strictObject({ order: Id, productId: Words,
-    qty: z.number().int().min(1), gone: z.boolean().optional() })),
+    qty: z.number().int().min(1), gone: z.boolean().optional(),
+    by: Words.optional() })),
 });
 export type MarketingStockLedger = z.infer<typeof MarketingStockLedger>;

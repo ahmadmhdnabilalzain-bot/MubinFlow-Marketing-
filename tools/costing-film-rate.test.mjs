@@ -32,21 +32,27 @@ test('the rate card names Happy Wan 1080p and Muse', () => {
 
 test('a "generated, x rate" film line uses a card rate', () => {
   const bad = [];
+  let seen = 0;
   for (const [f, t] of FILES) {
     for (const m of t.matchAll(/\d+ s generated,? x (\d+(?:\.\d+)?)/g)) {
+      seen += 1;
       if (!ALLOWED.has(Number(m[1]).toFixed(2))) bad.push(`${f}: ${m[0]}`);
     }
   }
+  assert.ok(seen > 0, 'no line was read');
   assert.deepEqual(bad, []);
 });
 
 test('a USD rate a second in the costing pack is on the card', () => {
   const bad = [];
+  let seen = 0;
   for (const [f, t] of FILES) {
     for (const m of t.matchAll(/(\d+\.\d+) (?:a|per) second/g)) {
+      seen += 1;
       if (!ALLOWED.has(Number(m[1]).toFixed(2))) bad.push(`${f}: ${m[0]}`);
     }
   }
+  assert.ok(seen > 0, 'no line was read');
   assert.deepEqual(bad, []);
 });
 

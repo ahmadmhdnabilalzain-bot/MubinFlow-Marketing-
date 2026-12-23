@@ -218,7 +218,15 @@ test('4mf: invoices and checkout carry the one legal name', () => {
     .join(), /more than once/);
   const other = files(['packages', 'apps'], ['.ts', '.tsx']).filter((f) =>
     /checkout\/sessions|v1\/invoices/.test(rd(f)));
-  assert.deepEqual(other, ['packages/pay-stripe/src/index.ts']);
+  // paid-sessions.ts reads what was paid and closes an unpaid page: its
+  // one post is to that page's own expire address, never a bill
+  assert.deepEqual(other, ['packages/pay-stripe/src/index.ts',
+    'packages/pay-stripe/src/paid-sessions.ts']);
+  const reader = rd('packages/pay-stripe/src/paid-sessions.ts');
+  assert.match(reader, /method: "GET"/);
+  assert.doesNotMatch(reader, /invoices/);
+  assert.deepEqual(reader.match(/"POST",[^,]*/g),
+    ['"POST", url: `${url}/expire`']);
 });
 
 // 4lh: Zernio and Meta spend waits for phase 4. In this repository the
@@ -245,8 +253,11 @@ test('4lh: no tool, price row or lifecycle reaches Zernio or Meta spend',
     ['tools/a.mjs']);
     const prices = Object.keys(JSON.parse(rd('tools/lib/usage-prices.json'))
       .rows);
-    assert.deepEqual(prices.filter((k) => /zernio|meta|facebook/i.test(k)),
-      []);
+    // a picture model Meta makes, bought from fal, is not ad spend
+    const adRow = (k) => !k.startsWith('fal/')
+      && /zernio|meta|facebook/i.test(k);
+    assert.deepEqual(prices.filter(adRow), []);
+    assert.ok(adRow('meta/ads:spend') && adRow('zernio/post:unit'));
   });
 
 // 4ma (cache half): the system prompt of a run is the role card plus

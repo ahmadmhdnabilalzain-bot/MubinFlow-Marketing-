@@ -15,7 +15,8 @@ const DAY = 86_400_000;
  * `at`, every second day, starting two days on. */
 export function postingDays(at, n) {
   const out = [];
-  let t = Date.parse(at) + 2 * DAY;
+  // the day in Dubai (UTC+4, no summer time), whatever the hour in UTC
+  let t = Date.parse(at) + 4 * 3_600_000 + 2 * DAY;
   while (out.length < n) {
     const wd = new Date(t).getUTCDay();
     if (wd !== 0 && wd !== 6) { out.push(new Date(t).toISOString()

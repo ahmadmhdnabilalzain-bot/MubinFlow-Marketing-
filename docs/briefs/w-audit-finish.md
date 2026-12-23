@@ -68,7 +68,7 @@ The tests of every file you touched, `tsc --noEmit` in each package you
 touched, `node tools/check-lines.mjs`. A timed-out test is run again
 alone before it is called red.
 
-Push to `claude/w-audit-finish-<unit>` only, based on
+Push to your branch, `claude/w-audit-finish-<unit>`, only, based on
 `claude/dazzling-meitner-68qe52`; no pull request. Time limit 100
 minutes. Your last message is the report, at most 60 lines:
 

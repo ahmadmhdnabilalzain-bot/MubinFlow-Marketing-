@@ -67,7 +67,9 @@ export async function callRead(
   http: Http, r: HttpRequest, o: RetryOptions,
 ): Promise<Outcome> {
   let last: Fault | undefined;
+  let tries = 0;
   for (let i = 0; i < o.attempts; i++) {
+    tries = i + 1;
     const a = await attempt(http, r, "read", o.now());
     if (!a.fault) {
       return { ok: true, response: a.res as HttpResponse, tries: i + 1 };
@@ -76,7 +78,7 @@ export async function callRead(
     if (!readable(last) || i === o.attempts - 1) break;
     await o.sleep(backoffMs(i, o, last.waitMs ?? 0));
   }
-  return { ok: false, fault: last as Fault, tries: o.attempts };
+  return { ok: false, fault: last as Fault, tries };
 }
 
 /** Whether a failed read is worth another go. */
