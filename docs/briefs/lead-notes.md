@@ -22,6 +22,10 @@ it true at every handover (LEDGER 4zr).
   nobody defines), `node tools/check-lines.mjs`, the ledger-map test.
 - A changed file under skills/ is recorded with `node tools/pool.mjs
   ingest <file> --service <id|common> --segment <segment>`.
+- Merge conflicts in org/client-arabic/held.json and held-list.json are
+  joined by a three-way union of keys, never by taking one side.
+- No paid Arabic gate run before the launch (4wa): new client lines are
+  held in English; the weekly upgrade writes their Arabic.
 - Tests on a loaded machine: `--test-concurrency=1`; browser tests one
   file at a time; a timeout is run again alone before it is called red.
 
