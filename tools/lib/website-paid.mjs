@@ -1,8 +1,9 @@
 // What a maker has paid for and not yet filed, kept beside the order: a
 // draft answer and a rendered picture, each under the hash of what was
 // asked (the way the whole-site build keeps its seat answers). A held
-// review, a restart or a passing fault replays them; a finished make, or
-// an answer our own code refuses, clears them.
+// review, a restart or a passing fault replays them. A finished make
+// keeps them until the order holds its record (a stop while filing
+// never buys it twice); an answer our own code refuses clears them.
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -77,15 +78,37 @@ const renderOnce = (kept) => async (of, render) => {
 export const refsKey = (refs) => refs.map((r) => sha(
   Buffer.from(r.bytes).toString('base64')));
 
+const MADE = 'made';
+const recordKey = (r) => JSON.stringify([r.artifact, r.started,
+  r.finished]);
+
+/** True when the order file holds a record of the last finished make. */
+function onOrder(orderFile, made) {
+  if (!made?.length || !fs.existsSync(orderFile)) return false;
+  const held = new Set((JSON.parse(fs.readFileSync(orderFile, 'utf8'))
+    .records ?? []).map(recordKey));
+  return made.some((k) => held.has(k));
+}
+
+/** Drops what was kept for a step, as when the flow refuses its record. */
+export const dropPaid = (orderFile, step) => store(orderFile, step).clear();
+
 /** Runs one maker over what it paid for before. `make({ ask, render })`
  * returns the maker's result. */
 export async function paidOnce(orderFile, step, make) {
   const kept = store(orderFile, step);
   const tools = { ask: askOnce(kept, new Map()), render: renderOnce(kept) };
+  // filed since: a new make of this step is asked afresh
+  if (orderFile && onOrder(orderFile, kept.read(MADE))) kept.clear();
   try {
     const r = await make(tools);
     // held: the drafts wait for the review; anything else is finished
-    if (!(r?.ok === false && r.code === 'not-connected')) kept.clear();
+    if (r?.ok !== false && r?.records?.length && orderFile
+      && fs.existsSync(orderFile)) {
+      kept.write(MADE, r.records.map(recordKey));
+    } else if (!(r?.ok === false && r.code === 'not-connected')) {
+      kept.clear();
+    }
     return r;
   } catch (e) {
     // our own refusal of an answer: the next run asks for a new one

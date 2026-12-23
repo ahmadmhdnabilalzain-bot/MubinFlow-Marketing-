@@ -11,6 +11,7 @@ import { siteStep } from './lib/site-build/step.mjs';
 import { setup } from './lib/site-build-setup.mjs';
 import { buildMaker } from './lib/website-build-maker.mjs';
 import { openGate } from './lib/pre-make.mjs';
+import { paidOnce } from './lib/website-paid.mjs';
 import { config, stepAsk } from './lib/gen-loop-testkit.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'wave1-'));
@@ -106,4 +107,25 @@ test('a refused one-page rebuild keeps the recorded page', async () => {
     file: path.join(dir, 'order.json') });
   assert.equal(r.ok, false);
   assert.equal(read(page), 'good');
+});
+
+test('paid drafts are kept until the order holds the record', async () => {
+  const dir = tmp();
+  const file = path.join(dir, 'order.json');
+  fs.writeFileSync(file, '{"records":[]}');
+  let drafts = 0;
+  const record = { artifact: 'website-visuals', started: 'a',
+    finished: 'b' };
+  const run = () => paidOnce(file, 'website-visuals', async ({ ask }) => {
+    await ask(async () => ({ text: `d${drafts += 1}`, costUsd: 1 }))({
+      step: 'draft', model: 'm', system: 's', task: 't' });
+    return { records: [record], cost: 1 };
+  });
+  await run();
+  // the runner stopped before filing: the same answer, not a new one
+  await run();
+  assert.equal(drafts, 1);
+  fs.writeFileSync(file, JSON.stringify({ records: [record] }));
+  await run();
+  assert.equal(drafts, 2);
 });
