@@ -393,8 +393,8 @@ and a spinning model that explains nothing.
 ## Second look
 
 The desktop main walk (kept on-energy, desktop-walk.mp4): 41 of 41 sheets
-opened. The phone walk (phone-walk.mp4): 72 of 72 sheets opened. The text
-above is corrected from them. The tablet film (tablet-look.mp4): 4 of 4 sheets
-opened. The openings film (openings-all-energy.mp4): 12 of 12 sheets opened;
-this site is its stretch from 1.7 to 16 s. A short return recording shows the "Get in
-touch" hover (rec-20261223-215534-r15-010-desktop.mp4).
+opened. The phone walk (phone-walk.mp4): 72 of 72 sheets opened. The tablet
+film (tablet-look.mp4): 4 of 4 sheets opened. The openings film
+(openings-all-energy.mp4): 12 of 12 sheets opened; this site is its stretch
+from 1.7 to 16 s. A short return recording shows the "Get in touch" hover
+(rec-20261223-215534-r15-010-desktop.mp4).
