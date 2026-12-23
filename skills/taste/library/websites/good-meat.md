@@ -11,14 +11,18 @@ Times below are seconds in the desktop recording (273 s) unless "phone"
 (51 s) is named. Sheets were read at ten pictures a second; menu, hover and
 page change at thirty.
 
+Recordings in the store: main walk good-meat-desktop.mp4 and phone walk
+good-meat-phone.mp4; the return visit is the study-c 038, 046, 053 desktop
+and 063 phone files.
+
 ## 1. Page list
 
 Menu: Eat (United States, Singapore), Learn (Purpose, Process, FAQ),
 Stories, About (About us, Contact, Newsroom, Careers); legal links.
-
-- Seen: home, Process ("How we make meat"), Purpose ("Why we make meat").
-- Not visited: Eat pages, FAQ, Stories and a story, all About pages, legal,
-  not-found.
+Seen: home, both Eat pages, Process, Purpose, FAQ, Stories, the four About
+pages, an own not-found page. Not seen: a single story (our click went to
+another page), and the legal texts (the privacy link did nothing in two
+tries and the typed address gave the not-found page).
 
 ## 2. Arrival
 
@@ -70,6 +74,21 @@ Purpose page:
    The loop is about 8 s. Lines under it: "We only have this planet.", "Any
    choice we make...", "It's time we nurture both."
 
+Other pages, from the return visit:
+
+- Eat, United States: a full photograph of skewers over smoke, "Tastes like
+  chicken.", the restaurant story, film clips, "This is GOOD Meat.", a
+  nutrition block, "How we make it", questions, stories, mailing form.
+- Eat, Singapore: the retail pack photographed with groceries, "Bring GOOD
+  Meat home with you", the butcher's story, shop photographs.
+- FAQ: a black page with large category names. Choosing one dims the others
+  (about 0.1 s) and a cream panel slides in from the right with questions,
+  each with a down arrow, and a cross to close.
+- Stories: a family table full screen. About us and Careers: one food
+  photograph, then text. Newsroom: skewers, announcements, news, awards,
+  media. Contact: a long form (nothing filled), email and office.
+- Not-found: black page, "Error 404...", one link back home.
+
 ## 4. Models and scenes
 
 No 3D model file and no canvas on the home page. Two videos. The hen reads
@@ -107,7 +126,8 @@ edge for half a second, then crosses the screen in 0.3 s. Eat, Learn,
 Stories, About arrive with a short slide, a down arrow on the right of each.
 Learn opens in place: Purpose, Process, FAQ fade in one after another, the
 words below slide down, the arrow turns from down to up (about 0.3 s).
-Closing the menu without choosing: not filmed.
+
+The menu icon pressed again closes it without choosing, and so does Escape.
 
 ## 10. Page changes
 
@@ -135,6 +155,8 @@ then fades in word by word (0.3 s).
 
 The pointer is the system one. A round orange bulge showed for 0.15 s on the
 hero split edge (171.7 s); what made it could not be told.
+
+On the Eat pages a large round orange play button follows the pointer.
 
 ## 12. Play
 
@@ -168,10 +190,13 @@ at the table...") and legal line. One step to the retail link. No price.
 
 Same order, re-stacked: photograph on top, orange block below, each half a
 screen; claims break to three or four lines at the bottom of the picture.
-Menu icon moves to top right; the phone menu was not opened. Page changes
+Menu icon moves to top right; its menu is below. Page changes
 run as on desktop. Scrolled by swipe.
 
-Tablet: not looked at.
+
+Phone menu: a cream page (black on desktop) with the four words, down arrows
+and a cross. Tablet: photograph above the orange block, menu top right; the
+footer folds into Eat, Learn and About rows.
 
 ## 18. Speed
 
@@ -187,10 +212,10 @@ load at both sizes. 60 frames a second on the test machine.
 ## 19. The owner's words
 
 "Surreal, hyper-tactile WebGL shaders and interactive 3D organic visuals."
-Partly. Organic motion does exist, on the two Learn pages: dividing cell
-rings and a planet that splits like a drop. It is flat line animation and
-film, not tactile shaders or 3D, and no response to the pointer was seen. The
-home page has none of it. The footer year is 2022.
+Partly. Organic motion exists on Process and Purpose: dividing cell rings
+and a planet that splits like a drop. It is flat line animation and film,
+not tactile shaders or 3D, and no response to the pointer was seen. No other
+page visited has it. The footer year is 2022.
 
 ## 20. Why it feels expensive
 
@@ -213,5 +238,6 @@ A cheap version would be a three-column feature grid with stock food.
 - Small client: colour-block hero, three claims, where to buy.
 - Recipe: photography, two short videos, CSS wipes and SVG lines; no 3D.
 
-Missing before this is complete: the Eat, FAQ, Stories and About pages,
-tablet, not-found, hover on links and footer, menu close, phone menu.
+Owed before this is complete: one story page (no second rental: the credit
+was below what the tool requires). Not seen, and why: legal texts (the link
+did not open), Process and Purpose on the phone.

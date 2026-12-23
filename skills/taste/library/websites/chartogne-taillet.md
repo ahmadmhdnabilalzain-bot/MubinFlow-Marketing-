@@ -14,12 +14,16 @@ Times below are seconds in the desktop recording (512 s) unless "phone"
 (48 s) is named. All sheets were read at ten pictures a second; the pointer
 and a menu press at thirty.
 
+Recordings in the store: main walk chartogne-taillet-desktop.mp4 and phone
+walk chartogne-taillet-phone.mp4; the return visit is the study-c 085 and
+090 desktop and 100 phone files.
+
 ## 1. Page list
 
-Age gate, title, village view, parcel map, a plot view (Les Barres), its
-reading page, main menu (Plots, Wines, History, Contact), wines, history,
-contact. Languages FR, EN, JP. Seen: all these. Not visited: legal, the
-other plots' pages, not-found.
+Age gate, title, village view, parcel map, plot views, a plot reading page,
+main menu (Plots, Wines, History, Contact), wines, history, contact, legal
+information, an own not-found page. Languages FR, EN, JP. Seen: all these;
+plot views for Les Barres and Les Oriseaux.
 
 ## 2. Arrival
 
@@ -59,6 +63,14 @@ The engraved tiles behind the age sentence keep shifting; the text is still.
    specificities"; the bottle rising into view; a large pull quote; "Aging"
    with a barrel photograph; "Maturation"; a technical sheet download;
    "Discover plots".
+
+From the return visit:
+
+- Les Oriseaux plays the same sequence as Les Barres: engraved rows, blank
+  paper, painted vineyard. About 35 s in, the title letters scatter and
+  reform.
+- Legal information: a long plain reading page ending in "Discover plots".
+- Not-found: an engraved farmhouse scene with "404, page not found".
 
 ## 4. Models and scenes
 
@@ -119,13 +131,15 @@ About 1.5 to 2.5 s. No hard cut and no sliding panel.
 ## 12. Play
 
 Move and click the map, pick plots, pick wines, scroll the reading pages,
-download a technical sheet, switch language. Dragging the landscape was not
-filmed.
+download a technical sheet, switch language. The village can be dragged.
 
 Wines (225 to 260 s): the old bottle fades out upward (0.4 s), the next fades
 in and its name assembles; grape, planting and exposure sit beside it.
 Sainte-Anne, Le Rosé, Orizeaux, Les Barres, Chemin de Reims, Les Couarres
 and Heurtebise were all shown.
+
+Dragging the village moves the camera over the engraving. A marker under the
+pointer lights its parcel in red lines and shows the plot's name.
 
 ## 13. Pictures and film
 
@@ -155,10 +169,18 @@ name and address in huge red letters, with email, Facebook and Instagram.
 Same gate (engraving moving, language switch at the foot), same title and
 village, taller. A red square stays near the top. Menu fills the screen with
 the four words, legal and social links, credit and languages. No sideways
-scroll was seen. 60 frames a second on the test machine. Reading pages and
-wines were not opened on the phone.
+scroll was seen. 60 frames a second on the test machine.
+Wines and history on the phone are
+below.
 
-Tablet: not looked at.
+
+Phone, second visit: the village drags; the menu closes by its upright
+"Close" without a choice; Wines shows one bottle with grape, planting,
+exposure, a technical sheet link and arrows; History and Contact read in one
+column, and Contact ends with distributors and agents by country. Fault: the
+fixed "Menu" and "Map" labels sit on top of the text while it scrolls.
+Tablet: the gate only, same composition. The cookie notice was never
+accepted in our visits.
 
 ## 18. Speed
 
@@ -173,10 +195,11 @@ in a software browser. 60 frames a second on the RTX 4090.
 
 ## 19. The owner's words
 
-- A 3D vineyard you explore: found (village and plot views).
+- A 3D vineyard you explore: found (village and plot views; it can be
+  dragged).
 - Soil layers: found, named layers with depths.
 - Terroir map: found.
-- Harvest chapters: not found on the pages opened.
+- Harvest chapters: not found, on the second visit either.
 
 ## 20. Why it feels expensive
 
@@ -201,6 +224,6 @@ to buy.
 - Recipe: flat line-art landscape, a dot reveal, SVG letter assembly, plain
   reading pages. The client supplies plot facts, photographs and a map.
 
-Missing before this is complete: legal and not-found, other plot pages,
-dragging the landscape, hover on links, phone reading pages and wines,
-tablet.
+Owed before this is complete: tablet past the gate (no further rental: the
+credit was below what the tool requires). Not seen, and why: the other
+plots' pages (same layout), phone plot reading page, hover on links.

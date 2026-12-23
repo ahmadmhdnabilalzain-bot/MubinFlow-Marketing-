@@ -4,8 +4,8 @@ The owner's floor for this sector. No site of ours may be weaker. It is a
 list of what to check and how to think, never a design to copy.
 
 Built from four sites visited and recorded, and one offline project known
-only from its award entry. No second look has been done yet, and no tablet
-was looked at. [judgment]
+only from its award entry. No second look has been done yet, and tablet
+was only glanced at. [judgment]
 
 ## Yes or no, from looking
 
@@ -64,6 +64,7 @@ back. All points here are our own bar. [judgment]
 - A beautiful world with no way to buy or visit.
 - Small spaced capitals that cannot be read.
 - A basket or button that opens and never loads.
+- A menu or footer link that leads to a bare server error.
 - Flavour change that swaps a label and nothing else.
 
 ## What the references do, and where they fall short
@@ -75,7 +76,8 @@ back. All points here are our own bar. [judgment]
 - [Chartogne-Taillet](../websites/chartogne-taillet.md): an engraved map that
   blooms into paint, deep plot facts. Slow changes, small text, no buying.
 - [Kombu](../websites/kombu.md): the whole screen changes with the flavour,
-  price and basket on the first screen. The basket did not load.
+  price and basket on the first screen. The basket did not load and
+  the blog link is broken.
 - [Umami Land](../websites/umami-land.md): not seen; not a measure.
 
 None meets every point above. A new site must meet all of them, not the

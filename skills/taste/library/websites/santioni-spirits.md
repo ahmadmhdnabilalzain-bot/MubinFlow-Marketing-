@@ -11,13 +11,18 @@ Times below are seconds in the desktop recording (371 s) unless "phone"
 (181 s) is named. All sheets were read at ten pictures a second; the gate
 hover and the flavour change at thirty.
 
+Recordings in the store: main walk santioni-spirits-desktop.mp4 and phone
+walk santioni-spirits-phone.mp4; the return visit is the study-c 070, 073
+and 078 desktop files.
+
 ## 1. Page list
 
 One scrolling experience behind an age gate: the gate, a title screen, the
-comic, the Collection (flavour screen), a stockists line and a footer. A
-three-part box (Experience, a middle item, Collection) sits top right. Footer
-has Instagram, an email address, credits and Legal. Not visited: Legal, the
-middle item, not-found.
+comic, a slogan screen and a verse card, the Collection, a stockists line
+and a footer. A three-part box (Experience, a middle item, Collection) sits
+top right. The footer has Instagram, email, credits and Legal. An unknown
+address loads the site again from the age gate. Pressing Legal and the
+middle item showed no new page in our visit (one try each).
 
 ## 2. Arrival
 
@@ -67,6 +72,10 @@ The comic, by scroll (desktop seconds):
     bottle rises into the Collection.
 15. 329 on: "Select houses forthcoming", then a black footer.
 
+Between the story's end and the Collection, on a second pass: "INDULGE NOW /
+ATONE LATER" full screen on red, then a white card with a short verse ending
+"What happens next is up to you."
+
 ## 4. Models and scenes
 
 Drawn characters and architecture with layered depth and ink-engraving
@@ -101,8 +110,11 @@ top right, sound bars bottom right, thin red marks at the side edges.
 
 ## 9. Menu and moving about
 
-No overlay menu. The top-right box is the only navigation; its pressing was
-not filmed. Moving on is by scrolling; a tiny chevron sits bottom right.
+No overlay menu. The top-right box is the only navigation (see
+below). Moving on is by scrolling; a tiny chevron sits bottom right.
+
+Pressing Collection runs a short cut of the comic (eyes, a flying glass)
+into the bottle screen; Experience returns to the title.
 
 ## 10. Page changes
 
@@ -119,8 +131,8 @@ acts.
 | Round prompt | | "Hold", "Hold & move" follows | |
 | Prompt leaving | full disc | shrinks to a dot | 0.3 s |
 | Flavour arrow | white disc | follows the pointer's side | |
-| Sound bars | moving | press not filmed | |
-| Switch box | three words | current one bold; press not filmed | |
+| Sound bars | moving | turn into still dots | at once |
+| Switch box | three words | current one bold; press below | |
 
 ## 12. Play
 
@@ -137,8 +149,9 @@ Everything is drawn or rendered. No photograph. Inset panels give close-ups
 
 ## 14. Sound
 
-A sound control bottom right. The desktop track is silent except 33 to 56 s;
-the phone track runs from 4 s on. What it sounds like was not judged.
+A sound control bottom right: pressing it turns its moving bars into still
+dots. The tracks carry sound on parts of the story; it was not heard by the
+viewer and is not judged.
 
 ## 15. Words
 
@@ -161,7 +174,9 @@ the screen and the red reading highlight. Flavours change with two round
 arrow buttons; glass and labels stack above the bottle. Menu box stays at the
 top. 60 frames a second on the test machine.
 
-Tablet: not looked at.
+
+Pressing "No" at the gate shows "Access denied. You need to be of legal age
+to access." Tablet: the gate only, same composition.
 
 ## 18. Speed
 
@@ -204,5 +219,6 @@ small on desktop.
 - Recipe: layered line illustrations, sprite loops, scroll timeline, SVG
   letter drawing. The client supplies the story.
 
-Missing before this is complete: Legal and the middle menu item, menu
-presses, tablet, not-found, weight after entering, what each hold does.
+Owed before this is complete: tablet past the gate, a second try of the
+middle item and of Legal (no further rental: the credit was below what the
+tool requires). Not seen, and why: what each "hold" prompt changes.
