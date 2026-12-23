@@ -1,0 +1,98 @@
+// What was left open in the studio: the canvas limit before worker
+// pages, sound folders, a render that goes on, the batch record, and
+// the sound engine on the scene command line.
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import { runBatch } from '../src/batch/run';
+import { captureMissing } from '../src/resume';
+import { limitsOf } from '../src/scenes/limits';
+import { openSession } from '../src/scenes/session';
+import { expandSoundEvents } from '../src/sound/compose';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const sample = path.join(here, 'scenes', 'sample');
+const tmp = (p: string) => fs.mkdtempSync(path.join(os.tmpdir(), p));
+
+describe('a canvas over the limit', () => {
+  it('is refused before any page is opened at its size', async () => {
+    const opened = openSession({ folder: sample, scale: 1, workers: 2,
+      limits: limitsOf({ maxSide: 1000 }) });
+    await expect(opened.then(async (s) => {
+      await s.close();
+      return 'opened';
+    })).rejects.toMatchObject({ refusal: { code: 'limit-side' } });
+  }, 60000);
+});
+
+describe('made sounds', () => {
+  it('are written where the caller will clear them', () => {
+    const dir = tmp('left-');
+    expandSoundEvents({ canvas: { fps: 30, frames: 60 },
+      soundEvents: [{ event: 'hit', at: 1 }] }, dir);
+    expect(fs.readdirSync(dir).some((f) => f.endsWith('.wav'))).toBe(true);
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+});
+
+describe('a render that died', () => {
+  it('goes on from the frames on disk', async () => {
+    const dir = tmp('left-frames-');
+    const asked: number[][] = [];
+    const stream = (dieAt: number) => async (frames: number[],
+      take: (b: Buffer) => Promise<void>) => {
+      asked.push(frames);
+      for (const f of frames) {
+        if (f === dieAt) throw new Error('died');
+        await take(Buffer.from(`frame ${f}`));
+      }
+    };
+    await expect(captureMissing(dir, 6, stream(4))).rejects
+      .toThrow('died');
+    await captureMissing(dir, 6, stream(-1));
+    expect(asked[1]).toEqual([4, 5]);
+    expect(fs.readFileSync(path.join(dir, '000005.png'), 'utf8'))
+      .toBe('frame 5');
+    expect(fs.readdirSync(dir)).toHaveLength(6);
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+});
+
+describe('a batch', () => {
+  it('records each row as it finishes', async () => {
+    const d = tmp('left-batch-');
+    const templateFile = path.join(d, 't.json');
+    fs.writeFileSync(templateFile, '{"title":"{{title}}"}');
+    const seen: number[] = [];
+    const outDir = path.join(d, 'out');
+    await runBatch({ templateFile, outDir, rows: [{ id: 'a', title: '1' },
+      { id: 'b', title: '2' }], render: async () => {
+      const f = path.join(outDir, 'manifest.json');
+      seen.push(fs.existsSync(f)
+        ? JSON.parse(fs.readFileSync(f, 'utf8')).rows.length : 0);
+      return { frames: 1, bytes: 1 };
+    } });
+    expect(seen).toEqual([0, 1]);
+    fs.rmSync(d, { recursive: true, force: true });
+  });
+});
+
+describe('the scene command line', () => {
+  it('has the sound engine', () => {
+    const d = tmp('left-cli-');
+    fs.cpSync(sample, d, { recursive: true });
+    fs.writeFileSync(path.join(d, 'cues.json'), JSON.stringify({ cues: [
+      { id: 'boom', event: 'hit', at: 1 }] }));
+    const out = execFileSync(process.execPath, ['--import', 'tsx',
+      path.join(here, '..', 'src', 'scenes', 'cli.ts'), d, '--mode',
+      'draft', '--out', path.join(d, 'out')], { encoding: 'utf8',
+      cwd: path.join(here, '..') });
+    const r = JSON.parse(out);
+    expect(r.unsounded).toEqual([]);
+    expect(r.measures.loudness).not.toBeNull();
+    fs.rmSync(d, { recursive: true, force: true });
+  }, 240000);
+});
