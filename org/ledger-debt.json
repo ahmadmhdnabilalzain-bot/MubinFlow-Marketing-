@@ -1000,5 +1000,19 @@
   ],
   "due": "2026-12-25",
   "added": "2026-12-23"
+ },
+ {
+  "id": "5at",
+  "grade": "partial",
+  "unit": "w-film-method",
+  "plan": [
+   "One method guide in the film agents' calls, and a paid shot refused",
+   "while any prepared part of the film is missing."
+  ],
+  "files": [
+   "tools/lib/social-genfilm-refs.mjs"
+  ],
+  "due": "2026-12-25",
+  "added": "2026-12-23"
  }
 ]

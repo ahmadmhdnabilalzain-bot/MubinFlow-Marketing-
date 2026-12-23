@@ -4940,3 +4940,10 @@ The owner's words are in
   test of a person in our films is an ordinary viewer who does not notice
   it is AI: face, skin, eyes, hands, movement, acting and voice, the same
   person in every shot. Size is not the answer to this.
+- **5at** (2026-12-23) Owner: "yea so you need to figure out how to
+  generate realistic stuff. search and find the exact steps"; "pro
+  cinematic videos are never generated with a prompt only. there are many
+  things to consider and our agents need to know". So a film is prepared
+  before any request is written: story, look, storyboard, cast, clothes,
+  places, props and a small test; the agents get that method in their
+  calls, and a paid shot is refused while a part is missing.

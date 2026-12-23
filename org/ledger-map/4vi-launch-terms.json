@@ -1348,5 +1348,14 @@
    "tools/lib/social-genfilm-people.mjs"
   ],
   "why": "shots with people are judged; the film upgrade raises the bar"
+ },
+ {
+  "id": "5at",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/social-genfilm-refs.mjs"
+  ],
+  "why": "shots take reference pictures; the full preparation is being built"
  }
 ]
