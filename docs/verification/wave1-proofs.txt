@@ -48,3 +48,7 @@ tools/lib/regen-record.mjs
 command: npx vitest run tests/e2e-launch.test.ts tests/e2e/client.test.ts tests/e2e/google-ads.test.ts (apps/web)
 launcher: 3 passed (stopped app, silent app, port already served)
 client browser test: 10 passed; google-ads browser test: 4 passed
+
+6. Every client screen in Arabic at 390 px (25 screens, live app)
+command: npx vitest run tests/e2e/arabic-screens.test.ts (apps/web)
+26 passed: all right to left, Arabic shown, nothing cut; unmarked English is filed in arabic-unmarked.json and may only shrink
