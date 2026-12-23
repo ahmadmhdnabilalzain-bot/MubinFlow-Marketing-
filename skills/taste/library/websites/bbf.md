@@ -260,8 +260,8 @@ several button colours, and hide prices behind a form.
 
 ## Second look
 
-23 December 2026. All sheets opened: main walk 180 of 180, phone walk 22
-of 22; the other takes at one picture a second; one return visit.
+23 December 2026. Sheets made: main walk 180, phone 22. Not all were seen;
+see below.
 
 | Point | Corrected or added |
 |---|---|
@@ -276,8 +276,9 @@ Unseen: an article page (the cards did not open), the search result.
 
 ## Where this stands
 
-Sheets: main walk 180 of 180, phone walk 22 of 22; return take seen at
-one picture a second.
+Sheets: asked for in batches of up to about forty; pictures over the limit
+came back removed and were never seen, so the counts of sheets made (main
+walk 180, phone 22) are not counts of sheets seen. Seen count: not verified.
 
 Open (tools/site-study-pass.mjs): desktop frame rate and download size
 not measured; "contact us" hover not seen. Also an article page (cards
@@ -286,5 +287,5 @@ did not open) and close-ups of the search bar.
 Next: one short visit for the frame rate, weight and that hover, then
 run the pass tool and mark.
 
-The sheets-seen tool could not run (session record too large); counts
-are the checker's own. `studied` stays null.
+The sheets-seen tool could not run (session record too large).
+`studied` stays null.

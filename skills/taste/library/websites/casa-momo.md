@@ -229,8 +229,8 @@ wide-angle pictures, star icons and many buttons.
 
 ## Second look
 
-23 December 2026. All sheets opened: main walk 161 of 161, phone walk 22
-of 22; one return visit.
+23 December 2026. Sheets made: main walk 161, phone 22. Not all were seen;
+see below.
 
 | Point | Corrected or added |
 |---|---|
@@ -244,8 +244,9 @@ Unseen: the booking step (not followed by rule).
 
 ## Where this stands
 
-Sheets: main walk 161 of 161, phone walk 22 of 22; return take seen at
-one picture a second.
+Sheets: asked for in batches of up to about forty; pictures over the limit
+came back removed and were never seen, so the counts of sheets made (main
+walk 161, phone 22) are not counts of sheets seen. Seen count: not verified.
 
 Open (tools/site-study-pass.mjs): download size not measured. Desktop
 frame rate is not stated either. Card to page and header hover were seen
@@ -253,5 +254,5 @@ once, at one picture a second.
 
 Next: one short visit for weight and frame rate, then pass and mark.
 
-The sheets-seen tool could not run (session record too large); counts
-are the checker's own. `studied` stays null.
+The sheets-seen tool could not run (session record too large).
+`studied` stays null.

@@ -213,8 +213,8 @@ boxes over the plan, and a brochure download.
 ## Second look
 
 23 December 2026. The first study was of the sales site, so this one was
-written new from our own films of the reference. All sheets opened:
-desktop 181 of 181, phone 44 of 44; earlier takes at one a second.
+written new from our own films of the reference. Sheets made: desktop 181,
+phone 44. Not all were seen; see below.
 
 | Point | Corrected or added |
 |---|---|
@@ -227,8 +227,11 @@ tablet beyond the first screen, sound by ear.
 
 ## Where this stands
 
-Sheets: desktop 181 of 181, phone 44 of 44; phone sheets were shown at
-about half size.
+Sheets: asked for in batches of up to about forty; pictures over the limit
+came back removed and were never seen, so the counts of sheets made (desktop
+181, phone 44) are not counts of sheets seen. Seen count: not verified. In
+the desktop film at least sheets 132-135, 137-141, 143-147, 149-153 and
+155-158 were not seen.
 
 Open (tools/site-study-pass.mjs): place bar hover, gallery expand
 hover, phone frame rate, the light button's effect. Also no close-ups
@@ -240,5 +243,5 @@ Next: another checker does that look; then a short visit for the open
 points. The sector guide still rests on the wrong (sales) site for
 Primland and must be redone from this study.
 
-The sheets-seen tool could not run (session record too large); counts
-are the checker's own. `studied` stays null.
+The sheets-seen tool could not run (session record too large).
+`studied` stays null.
