@@ -100,7 +100,7 @@ describe("web push, end to end over TLS to a local endpoint", () => {
     const store = notifyStore();
     await store.addSub(ua.sub);
     status = 201; got.length = 0;
-    const out = await notify({ store, port: webPushPort(vapid, { agent }),
+    const out = await notify({ store, port: webPushPort(vapid, { agent, allowLocal: true }),
       base: "/marketing", now: () => new Date("2026-12-20T08:00:00Z") },
     { client: "a", kind: "concepts-ready", ref: "C-0001-J001" });
     expect(out.pushed).toBe(1);
@@ -124,7 +124,7 @@ describe("web push, end to end over TLS to a local endpoint", () => {
     got.length = 0; status = 201;
     const ua = browser(2);
     await webPushPort({ ...other, subject: "https://example.invalid" },
-      { agent }).send(ua.sub, { title: "t", body: "b", url: "/", tag: "x",
+      { agent, allowLocal: true }).send(ua.sub, { title: "t", body: "b", url: "/", tag: "x",
       kind: "reminder", lang: "en" });
     expect(vapidOk(String(got[0]!.headers["authorization"]),
       mine.publicKey, base)).not.toBe("ok");
@@ -132,7 +132,7 @@ describe("web push, end to end over TLS to a local endpoint", () => {
   it("answers 'gone' for 404/410 and drops the device; 'failed' for 500",
     async () => {
       const vapid = { ...fresh(), subject: "https://example.invalid" };
-      const port = webPushPort(vapid, { agent });
+      const port = webPushPort(vapid, { agent, allowLocal: true });
       const msg = { title: "t", body: "b", url: "/", tag: "x",
         kind: "reminder" as const, lang: "en" as const };
       const ua = browser(3);
@@ -155,7 +155,7 @@ describe("web push, end to end over TLS to a local endpoint", () => {
       const store = notifyStore(); await store.addSub(ua.sub);
       got.length = 0; status = 201;
       let at = new Date("2026-12-20T23:00:00Z"); // 03:00 in the Gulf
-      const d = { store, port: webPushPort(vapid, { agent }),
+      const d = { store, port: webPushPort(vapid, { agent, allowLocal: true }),
         now: () => at };
       const { releaseHeld } = await import("../src");
       expect((await notify(d, { client: "a", kind: "reminder" })).held)
