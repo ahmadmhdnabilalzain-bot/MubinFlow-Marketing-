@@ -15,6 +15,7 @@
      "name": "Lando Norris",
      "url": "https://landonorris.com/",
      "studied": "2026-12-23",
+     "study": "skills/taste/library/websites/landonorris.md",
      "madeBy": [
       "Built by OFF+BRAND — Awwwards Site of the Year"
      ],
@@ -27,7 +28,7 @@
     {
      "name": "Messenger by Abeto",
      "url": "https://messenger.abeto.co/",
-     "studied": "2026-12-23",
+     "studied": null,
      "madeBy": [
       "Awwwards Developer Site of the Year"
      ],
