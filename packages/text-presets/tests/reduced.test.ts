@@ -20,6 +20,13 @@ describe("reduced motion shows the headline", () => {
     }
   });
 
+  it("leaves a finished line for an in and an out alike", () => {
+    for (const id of ["rise-in", "rise-out"]) {
+      const plan = makePlan("Dubai", id, { reducedMotion: true });
+      expect(stateAt(plan, 0, 0)).toEqual(REST);
+    }
+  });
+
   it("draws a clip piece with no travel from the first frame", () => {
     const plan = makePlan("Dubai", "spin-in", { reducedMotion: true });
     for (const a of toAnims(plan, 100)) {
