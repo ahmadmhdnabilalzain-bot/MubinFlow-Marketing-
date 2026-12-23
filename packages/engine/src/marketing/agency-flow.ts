@@ -92,7 +92,8 @@ export function marketingFlowFigures(input: {
     : marketingRound1(done.length / (days.length / 5));
   const rest = review(live, input.from, input.to);
   const queue = live.filter((i) => i.signedOff !== undefined
-    && i.done === undefined && date(i.signedOff) <= input.to);
+    && (i.done === undefined || date(i.done) > input.to)
+    && date(i.signedOff) <= input.to);
   const ages = queue.map((i) => marketingWorkingDaysBetween(
     date(i.signedOff!), input.to, cal)!);
   return { ok: true, workingDays: days.length, finished: done.length,

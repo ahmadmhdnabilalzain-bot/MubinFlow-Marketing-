@@ -28,6 +28,8 @@ const toSet = (s: string, to: "western" | "arabic-indic") =>
  * is part of a name, not a figure. */
 function isName(text: string, from: number, to: number): boolean {
   const before = text.slice(0, from);
+  // A currency code before a number makes it a price, not a name.
+  if (/(?<![A-Za-z])(?:AED|Dhs?)\.?\s?$/i.test(before)) return false;
   return /[A-Za-z][-_.]?$/.test(before) || /^[A-Za-z]/.test(text.slice(to))
     || /[A-Za-z][A-Za-z0-9-]*\s$/.test(before)
     || SKIP.test(before + text.slice(from, to));

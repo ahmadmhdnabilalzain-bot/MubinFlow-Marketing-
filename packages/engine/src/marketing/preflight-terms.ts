@@ -104,7 +104,7 @@ const quote = (s: string) => `"${s}"`;
 const num = (s: string | undefined) => (s === undefined ? undefined
   : Number(s));
 
-const DAYS = "(\\d+)(?:\\s*(?:to)?\\s*(\\d+))?\\s+"
+const DAYS = "(\\d+)(?:\\s*(?:to|~)?\\s*(\\d+))?\\s+"
   + "(?:business |working )?days?";
 const D_A = new RegExp(`(?:deliver\\w*|shipp?\\w*|arriv\\w*)\\s+`
   + `(?:within|in)\\s+${DAYS}`);

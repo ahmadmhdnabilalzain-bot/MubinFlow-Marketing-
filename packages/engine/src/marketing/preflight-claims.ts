@@ -53,9 +53,12 @@ const NEEDS: Record<string, string> = {
     + "supports the exact wording, with its date",
 };
 
+// Arabic units as the comparable text writes them (ta marbuta as ha).
+const AR_UNITS = "(?:عميل|عملاء|زبون|زبائن|مستخدم|مستخدمين|طلب|طلبات|"
+  + "تقييم|تقييمات|سنه|سنوات|سنين|عام|عاما|اعوام|مره|مرات)(?!\\p{L})";
 const NUM = "(\\d[\\d.]*)\\s*(%|percent|x|times|customers|clients|"
-  + "users|orders|reviews|years)";
-const NUMBER_RE = new RegExp(NUM, "g");
+  + `users|orders|reviews|years|${AR_UNITS})`;
+const NUMBER_RE = new RegExp(NUM, "gu");
 const OFF_NEAR = /\b(off|discount|sale|save)\b|خصم|تخفيض/;
 
 /** Figures in the text that are not a price cut: each is a claim. */
