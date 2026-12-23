@@ -222,14 +222,7 @@ async function build(file, recFile) {
 export const makeDeps = () => ({ read, write, needsOf, agents, root,
   refusals });
 
-/** Every website call of one command carries the order's sector bar
- * (5af): the order is the file the command names. */
 export async function main(argv) {
-  return argv[1] ? withOrderFile(argv[1], () => command(argv))
-    : command(argv);
-}
-
-async function command(argv) {
   const [cmd, file, rec, ...rest] = argv;
   if ((cmd === 'make' || cmd === 'signoff') && !(file && rec)) {
     console.log(`usage: node tools/visual-flow.mjs ${cmd} <order.json> `
@@ -268,7 +261,10 @@ async function command(argv) {
     await run(file, opts);
     await intakeRivalStep(file); // LEDGER 4yj
   } else {
-    await runCommand(cmd, file, rec, opts, { ...makeDeps(), step, build });
+    // every website call of the command carries the order's sector
+    // bar (5af): the order is the file the command names
+    await withOrderFile(file, () => runCommand(cmd, file, rec, opts,
+      { ...makeDeps(), step, build }));
   }
 }
 

@@ -5,6 +5,7 @@
 // not ready: the caller refuses, never passes. Pure reading.
 import fs from 'node:fs';
 import path from 'node:path';
+import { FALLBACK, ROW_OF } from './sector-bar-map.mjs';
 
 const REPO = path.resolve(import.meta.dirname, '..', '..');
 const DIR = 'skills/taste/library/sector-bars';
@@ -22,7 +23,6 @@ const list = (v) => (Array.isArray(v) ? v : []);
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 export const barData = (root = rootNow) =>
   readJson(path.join(root, 'org/sector-bar.json'));
-const barMap = () => readJson(path.join(REPO, 'org/sector-bar-map.json'));
 
 const words = (s) => String(s ?? '').toLowerCase().match(/[a-z]{4,}/g)
   ?? [];
@@ -46,14 +46,13 @@ export function rowFor(order, root = rootNow) {
   const own = rows.find((r) => r.id === sector
     || list(r.sectors).includes(sector));
   if (own) return { id: own.id, how: 'exact', from: sector };
-  const map = barMap();
-  const listed = list(map.sectors[sector]);
+  const listed = list(ROW_OF[sector]);
   const hit = listed.map(by).find(Boolean);
   if (hit) {
     return { id: hit.id, how: hit.id === listed[0] ? 'exact' : 'nearest',
       from: sector };
   }
-  const near = nearestByWords(rows, text) ?? by(map.fallback);
+  const near = nearestByWords(rows, text) ?? by(FALLBACK);
   return near ? { id: near.id, how: 'nearest', from: sector || text }
     : null;
 }

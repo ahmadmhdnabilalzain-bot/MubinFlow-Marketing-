@@ -2,6 +2,7 @@
 // preview, the command captures the built page itself and compares, and
 // the final approval is refused until that very build matches.
 import './lib/open-hold-for-tests.mjs';
+import { barPassed } from './lib/sector-bar-testkit.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -42,8 +43,10 @@ const shot = (_dir, to) => {
 };
 const compare = (order, opts, deps) =>
   compareBuild(order, orderFile, opts, { capture: shot, ...deps });
-const problems = (order, v = 2) => buildMatchProblems(order, v, orderFile)
-  .join();
+// the sector comparison (5af) is on file: these tests are of the match
+const passed = (order, v = 2) => barPassed(order, v, orderFile);
+const problems = (order, v = 2) => buildMatchProblems(passed(order, v), v,
+  orderFile).join();
 
 const run = (args) => {
   const r = spawnSync(process.execPath, ['--import', 'tsx', tool, ...args],
@@ -182,8 +185,8 @@ test('4qh: a delivered copy that differs from the compared build is '
   const copy = fs.mkdtempSync(path.join(tmp, 'copy-'));
   fs.copyFileSync(path.join(tmp, 'build', 'index.html'),
     path.join(copy, 'index.html'));
-  const held = () => buildMatchProblems(order, 2, orderFile, { copy })
-    .join();
+  const held = () => buildMatchProblems(passed(order), 2, orderFile,
+    { copy }).join();
   assert.equal(held(), '');
   fs.writeFileSync(path.join(copy, 'index.html'), '<h1>Other page</h1>');
   assert.match(held(), /delivered copy .* differs/);
@@ -226,9 +229,10 @@ test('4qh: a release is refused once the folder is not the approved one',
     const order = recorded();
     order.buildMatch = [await compare(order, ok)];
     order.approved = { version: 2 };
-    assert.deepEqual(releaseProblems(order, orderFile), []);
+    assert.deepEqual(releaseProblems(passed(order), orderFile), []);
     put('build/extra.css', 'x');
-    assert.match(releaseProblems(order, orderFile).join(), /changed/);
+    assert.match(releaseProblems(passed(order), orderFile).join(),
+      /changed/);
     fs.rmSync(path.join(tmp, 'build', 'extra.css'));
     assert.match(releaseProblems({ ...order, approved: undefined },
       orderFile).join(), /no approved version/);

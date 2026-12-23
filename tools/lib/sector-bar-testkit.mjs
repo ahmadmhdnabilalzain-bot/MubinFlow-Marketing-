@@ -4,6 +4,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { barFor, useBarRoot } from './sector-bar.mjs';
 
 const REPO = path.resolve(import.meta.dirname, '..', '..');
@@ -48,6 +49,15 @@ export function barLines(order) {
 
 /** The same order, with a sector when it names none. */
 export const withSector = (order) => ({ sector: 'software', ...order });
+
+/** The order with a passing sector comparison of its build as it now
+ * stands, for tests that are about another gate. */
+export function barPassed(order, version, orderFile) {
+  const sector = order.sector ?? 'software';
+  return { ...order, sector, barCompare: [{ version, weaker: false,
+    record: buildRecordOf(order)?.stamp, row: barFor({ sector }).row.id,
+    build: { sha256: buildOf(order, orderFile)?.sha256 } }] };
+}
 
 /** The block a scripted seat adds for every point the door carried. */
 export const barAnswer = (k) => (k?.bar ? `\n<bar>\n${k.bar.points
