@@ -48,7 +48,9 @@ rooms; scrolling back replays it. It eases behind the hand and settles in
 about a second (estimate). Words are pinned over the scene and fade between
 chapters. Frame names frame-052-desktop-00NN.
 The walk loops: from the testimonial a press on "Read more" cross-fades
-back to the hero in about half a second.
+back to the hero in about half a second. The End key jumps to the closing
+scene: "Ready to begin?", one headline, "Book session", and a footer line
+with the year, three social icons and "Privacy Policy".
 
 1. Hero (-0002 to -0017): white plaster bust and framed mirror right, arch
    with a hanging key behind. Camera drifts forward through the arch.
@@ -134,13 +136,17 @@ No page changes; chapters flow by camera movement only.
 | Header link | small capitals | brightens, small mark | see below |
 | Learn more | ghost outline pill | fill brightens | no change |
 | Read more | ghost outline pill | fill brightens | back to hero |
-| Sound | waveform ring | hand | bars move |
+| Sound | waveform ring | hand | off, then on again |
+| Scroll cue | text and arrow | hand or text bar | nothing moves |
+| Social icon | small grey mark | hand | network front page |
+| Privacy Policy | small grey text | hand | back to the top |
 | Method cards | frosted | no change seen | not links |
 
 Presses on "About" and "Blog" changed nothing on the page; "Services" went
-to the top. System cursor. Phone menu: a pale sheet drops from the top over
-about 0.3 s with four links, a black button, privacy, three social icons and
-a cross.
+to the top. Tab draws no focus ring (eight presses before any click), so a
+keyboard visitor cannot tell where they are. System cursor. Phone menu: a
+pale sheet drops from the top over about 0.3 s with four links, a black
+button, privacy, three social icons and a cross.
 
 ## 12. Play
 
@@ -156,7 +162,9 @@ No photographs or film; all 3D. No photo of a person or of the practice.
 
 A soft looping track starts by itself on the first press or touch anywhere
 (three takes: silent until the first click or touch, then sound; max about
--21 dB). The button bottom left shows moving bars while it plays. Not
+-21 dB); a Tab press counts too. The button bottom left shows moving bars
+while it plays; a press stops the track and flattens the bars to a line, the
+next press brings it back (both confirmed on the sound track). Not
 listened to, so no effects are told apart. Same button on the phone.
 
 ## 15. Words
@@ -234,17 +242,19 @@ every 2 s, closer at the "Read more" press. Frame rate and weight measured
 on desktop and phone. Tablet: the same rooms composed tall, words centred,
 cards three across, header links all shown, no menu button.
 
+Second short visit, same day: Tab before any press, the sound button off, on
+and off, both parts of the scroll cue, the closing scene, the Instagram icon
+(opens instagram.com in the same tab, a template stub) and the privacy link.
+These takes were looked through at one picture every 3 s, with the sound track
+measured.
+
 ## Where this stands
 
 Studied except what stands under "Unseen". Not marked studied by this lane.
 
 Unseen:
 
-- Keyboard focus on the practice page: the Tab presses of the one take
-  landed after "Book session" had already left for the booking tool.
-- Switching the sound off again: that press landed on the booking tool too.
-- The "scroll to discover" press: same take, same reason.
 - The sound by ear, and any short effects: recordings only were measured.
 - Which drawing code lights the scene: the visit tool lists files, not the
   page's code, and no code of a site is copied.
-- Footer social and privacy links: template stubs, not pressed.
+- The other two social icons: the same stub kind; one was opened.
