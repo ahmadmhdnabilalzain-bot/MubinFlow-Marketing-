@@ -19,6 +19,7 @@ import { OFFERED } from './logo-routes.mjs';
 import { buildLogoZip } from './logo-zip.mjs';
 import { drawRoute } from './logo-routes.mjs';
 import { briefWithProfile } from './client-dossier.mjs';
+import { arabicFaults, kitFileFaults } from './logo-open.mjs';
 import { colourRows, lowerSpec, markColours, pantoneProblems,
   SUGGESTED } from './logo-pantone.mjs';
 
@@ -138,12 +139,21 @@ export function makers({ st, ask, seatAsk, readBack, profile }) {
     approve: async () => approveKit(st, seatAsk),
     async deliver() {
       const files = listKit(st.dir);
+      // every file is opened and looked at before the client gets it
+      const faults = await openFaults(st.get('sheet.json'), files);
+      if (faults.length) return fail(faults.slice(0, 10).join('; '));
       const z = buildLogoZip(st.get('sheet.json').tradeName.en, files);
       st.save('delivery/logo-kit.zip', z.bytes);
       st.put('delivery/listing.json', { sha256: z.sha256, files: z.listing });
       return ok;
     },
   };
+}
+
+async function openFaults(sheet, files) {
+  const ar = sheet.tradeName.ar;
+  return [...await kitFileFaults(files), ...ar ? await arabicFaults(files,
+    slugOf(sheet.tradeName.en), ar) : []];
 }
 
 function listKit(dir) {
