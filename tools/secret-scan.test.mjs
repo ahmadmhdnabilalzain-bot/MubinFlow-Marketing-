@@ -3,7 +3,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
 const PATTERNS = [
   ['google key', /AIza[0-9A-Za-z_-]{30,}/],
@@ -78,14 +80,18 @@ export function scanText(text) {
   return out;
 }
 
+// the whole repository, from wherever the test is started
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const at = (f) => path.join(ROOT, f);
 const tracked = () => execFileSync('git', ['ls-files', '-z'],
-  { encoding: 'utf8', maxBuffer: 1 << 28 }).split('\0').filter(Boolean);
+  { cwd: ROOT, encoding: 'utf8', maxBuffer: 1 << 28 }).split('\0')
+  .filter(Boolean);
 
 test('4dl: no tracked file carries a key pattern', () => {
   const hits = [];
   for (const f of tracked()) {
-    if (!fs.existsSync(f)) continue;
-    const buf = fs.readFileSync(f);
+    if (!fs.existsSync(at(f))) continue;
+    const buf = fs.readFileSync(at(f));
     if (buf.includes(0)) continue;
     for (const [name, at] of scanText(buf.toString('utf8'))) {
       hits.push(`${f}: ${name} (${at})`);
@@ -115,8 +121,8 @@ test('4dl: the scan catches each key shape and spares fixtures', () => {
 test('public repository: no personal detail or token is tracked', () => {
   const hits = [];
   for (const f of tracked()) {
-    if (!fs.existsSync(f)) continue;
-    const buf = fs.readFileSync(f);
+    if (!fs.existsSync(at(f))) continue;
+    const buf = fs.readFileSync(at(f));
     if (buf.includes(0)) continue;
     for (const [name, at] of scanPersonal(buf.toString('utf8'))) {
       hits.push(`${f}: ${name} (${at})`);
