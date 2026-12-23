@@ -1,0 +1,20 @@
+Live run of the real code, 2026-12-23
+node --import tsx lab/w-round2-rules/live.ts
+Stand-in providers; in-process Postgres; real Chromium.
+The two refused addresses show the browser's own words for a
+request the guard stopped.
+
+client words "Our agents finished it": "Our agents"
+client words "أنجزه وكلاؤنا": "أنجزه وكلاؤنا"
+client words "Our estate agents finished the viewing": null
+first approval, the provider times out: "timeout"
+another approval settles the claim: "period-already-charged"
+the plan in force: {"ok":true,"inForce":true,"approval":"00000000-0000-4000-8000-000000a00001"}
+cards charged: 1
+flags unreadable: the action: "held"
+the operator releases it: true
+the document is now: "released"
+seven filings from one address, counted in Postgres: ["filed","filed","filed","filed","filed","too-many","too-many"]
+a public name: {"status":200}
+a name resolving to a private address: "page.goto: net::ERR_HTTP_RESPONSE_CODE_FAILURE at http://inside.example/"
+a redirect to the metadata address: "page.goto: net::ERR_BLOCKED_BY_CLIENT at http://shop.example:39599/go"

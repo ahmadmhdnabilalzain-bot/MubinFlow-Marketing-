@@ -9,7 +9,7 @@ describe("a provider call that throws", () => {
     const r = await mkRig({ plan: "none" });
     await storeDoc(r, "generation-plan", 1, "signed-off",
       { signOff: { by: "creative-director", date: "2026-12-06" } },
-      CLIENT, false, (b: never) => planBody(b));
+      CLIENT, false, planBody);
     let calls = 0;
     r.media.media.generate = async () => {
       calls += 1;
