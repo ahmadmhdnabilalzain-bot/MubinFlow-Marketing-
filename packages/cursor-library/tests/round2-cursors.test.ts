@@ -131,3 +131,15 @@ describe("a cursor with nothing left to show", () => {
     expect(inst.alive!()).toBe(false);
   });
 });
+
+describe("every cursor on a browser without roundRect", () => {
+  it("draws without it", () => {
+    vi.stubGlobal("Path2D", class { rect() {} });
+    const inst = marketingCursorById("peepers").create({ s: {
+      ...marketingCursorDefaults(marketingCursorSchema("peepers")) },
+    w: 400, h: 200, seed: 1 });
+    inst.step!(frame());
+    expect(() => inst.draw(painter([], ["roundRect"]) as never, frame()))
+      .not.toThrow();
+  });
+});
