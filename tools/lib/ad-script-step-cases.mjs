@@ -7,7 +7,7 @@ import { standInArabic } from './social-arabic.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { socialSeams } from './social-order-seams.mjs';
+import { socialSeams } from './social-approved-seams.mjs';
 import { standInPng } from './social-pictures.mjs';
 import { REAL } from './social-film.mjs';
 import { BAD, BAD_SHAPES, GOOD } from './ad-script-fixtures.mjs';

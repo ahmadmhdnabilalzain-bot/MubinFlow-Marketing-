@@ -8,6 +8,7 @@ import {
   requiredScriptReasons
 } from '../../packages/engine/src/marketing/ad-script.ts';
 import { filmLanguageFaults, strayArabic } from './social-languages.mjs';
+import { assertApproved } from './social-script-approval.mjs';
 
 export function vettingDoors(k) {
   const {
@@ -47,9 +48,13 @@ export function vettingDoors(k) {
     './social-genfilm-ports.mjs')).genFilmPorts({ job: jobOf(o), jobsRoot,
     dir: d, via: 'loop',
     brief: { ...await briefOf(c, o), order: o } });
-  const filmOf = async (c, o, id, w, plate) => makeFilm({ w, id,
-    mp: motion, plate: plate ?? platePng(c, o, id), dir: dir(c, o),
-    gen: gen(c, o), files: await clientFiles(c, o) });
+  // the one door to a video's voice and film
+  const filmOf = async (c, o, id, w, plate) => {
+    assertApproved(dir(c, o), id, w);
+    return makeFilm({ w, id, mp: motion, plate: plate
+      ?? platePng(c, o, id), dir: dir(c, o), gen: gen(c, o),
+    files: await clientFiles(c, o) });
+  };
   // a render the studio refuses (a contrast the page cannot show) goes
   // back to the writer with the refusal in words, twice at most, like a
   // motion refused before the render: the writer changes the colours

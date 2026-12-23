@@ -16,6 +16,7 @@ import { requiredScriptReasons }
 import { inParallel } from './parallel.mjs';
 import { formOfWritten, PARALLEL } from './social-order-form.mjs';
 import { motionWords, takes } from './social-script-words.mjs';
+import { fileApproval } from './social-script-approval.mjs';
 import { claimFaults } from './social-positioning.mjs';
 
 const none = (x) => x === undefined || x === '' ? 'none' : x;
@@ -92,23 +93,38 @@ export async function scriptPiece(c, o, id, w, keep) {
     hook: hookOf(w), files: [], standIn: false, script: scriptOf(w) };
 }
 
+// the month as planned: statics and carousels made whole, a video as
+// its script only
+async function month(k, c, o, n, at, firstDay, mix) {
+  const { made, people, win } = await k.writeMonth(c, o, n, at, firstDay,
+    mix);
+  const pieces = await inParallel(made, PARALLEL, async (w, i) => {
+    const id = `p${i + 1}`;
+    if (isFilm(w)) return scriptPiece(c, o, id, w, k.keep);
+    await k.keep(c, o, id, w);
+    const r = await k.picture(c, o, id, w, people[i]);
+    await k.samePicture(c, o, id);
+    return { ...k.asPiece(id, w, r, undefined), hook: hookOf(w) };
+  });
+  return { pieces, win };
+}
+
 export function scriptSeams(k) {
   return {
     /** The month plan: statics and carousels made whole; a video as its
      * script only, nothing rendered and no picture paid for. */
     async makePlan(c, o, n, at, firstDay, mix) {
       try {
-        const { made, people } = await k.writeMonth(c, o, n, at,
-          firstDay, mix);
-        const pieces = await inParallel(made, PARALLEL, async (w, i) => {
-          const id = `p${i + 1}`;
-          if (isFilm(w)) return scriptPiece(c, o, id, w, k.keep);
-          await k.keep(c, o, id, w);
-          const r = await k.picture(c, o, id, w, people[i]);
-          await k.samePicture(c, o, id);
-          return { ...k.asPiece(id, w, r, undefined), hook: hookOf(w) };
-        });
+        const { pieces } = await month(k, c, o, n, at, firstDay, mix);
         return { ok: true, pieces };
+      } catch (e) { return { ok: false, message: String(e.message) }; }
+    },
+    /** The set asked for whole is planned the same way: no door of the
+     * order makes a video before its script is approved. */
+    async makeSet(c, o, n, at, firstDay, mix) {
+      try {
+        const { pieces, win } = await month(k, c, o, n, at, firstDay, mix);
+        return { ok: true, pieces, ...(win ? { winners: win } : {}) };
       } catch (e) { return { ok: false, message: String(e.message) }; }
     },
     /** One video, from its approved script and no other. */
@@ -117,6 +133,7 @@ export function scriptSeams(k) {
       if (!isFilm(w) || scriptOf(w).en !== script.en) throw new Error(
         `${p.id}: the video is asked for from a script that is not the `
         + 'approved plan');
+      fileApproval(k.dir(c, o), p.id, w);
       const r = await k.pictured(c, o, p.id, w);
       await k.samePicture(c, o, p.id);
       const m = await k.madeFilm(c, o, p.id, w, r.bytes);
