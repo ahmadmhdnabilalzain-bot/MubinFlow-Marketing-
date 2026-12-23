@@ -551,7 +551,8 @@
       "Turns a champagne house into an interactive 3D vineyard",
       "exploration where you navigate soil layers, terroir maps, and",
       "harvest chapters."
-     ]
+     ],
+     "note": "site credits Immersive Garden"
     },
     {
      "name": "Umami Land",
@@ -626,7 +627,7 @@
     },
     {
      "name": "ESA Solar Eclipses",
-     "url": "https://www.trioeclipses.es/en",
+     "url": "https://divulgacion.trioeclipses.es/",
      "studied": null,
      "madeBy": [
       "Built by Morpheon"

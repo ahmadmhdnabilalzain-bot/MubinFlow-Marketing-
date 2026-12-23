@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2769,
-   "bytes": 14734526
+   "files": 2771,
+   "bytes": 14742652
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42461,6 +42461,13 @@
        "taste",
        2793
       ],
+      "esa-eclipse-trio.md": [
+       "Eclipse Trio 2026-2028 (the ESA-backed outreach...",
+       "support; the public, schools, teachers",
+       "55711dc1a0b7777e",
+       "studies",
+       4017
+      ],
       "estheet.md": [
        "Estheet",
        "the museum\" feature); art lovers",
@@ -42474,6 +42481,13 @@
        "a732d8bfa12749c6",
        "taste",
        3276
+      ],
+      "floema.md": [
+       "Floema",
+       "golf and resort buyers",
+       "4899e04194e7c603",
+       "studies",
+       4109
       ],
       "gulf-aldar.md": [
        "Aldar (an average one, for contrast)",
