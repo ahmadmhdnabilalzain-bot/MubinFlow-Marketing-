@@ -4,7 +4,7 @@ Piece: https://www.instagram.com/reel/Df4m4fquZoI/
 Model: gemini-4-hydrogen; status completed; id None
 Usage: 4589 in, 1182 out, 842 thought tokens
 
-- summary: Real estate update video by Melissa Orta announcing a planned
+- summary: Real estate update video by [Realtor] announcing a planned
   Walmart Supercenter and retail lineup on State Road 82 in Lehigh, combining
   on-camera presenter segments with aerial drone footage and brand logo
   overlays.
@@ -26,7 +26,7 @@ Usage: 4589 in, 1182 out, 842 thought tokens
   greens and blues boosted in drone shots.
 - texture: Sharp digital camera and drone footage; real-world textures with
   slight motion blur during rapid whip transitions.
-- people_as_ai_characters: One presenter (Melissa Orta): young woman with long
+- people_as_ai_characters: One presenter ([Realtor]): young woman with long
   dark wavy hair, black sleeveless top, black wide-leg pants/skirt, gold
   necklace, hoop earrings, black sandals. Speaking throughout. AI would need
   consistent face, hair, outfit, natural hand gestures, walking gait, and
@@ -45,8 +45,8 @@ Usage: 4589 in, 1182 out, 842 thought tokens
   light leak/ray overlay (00:02-00:03), and 3D-style pop-up brand logos.
 - motion_graphics_and_onscreen_type: Bold sans-serif Latin text ('Lehigh',
   'big news', 'Comment below'); brand logos for Walmart, Panda Express, 7
-  Brew, Wendy's, McDonald's, Taco Bell, AutoZone; closing gold 'MO MELISSA
-  ORTA' and white 'MARZUCCO REAL ESTATE' logos (00:28-00:31).
+  Brew, Wendy's, McDonald's, Taco Bell, AutoZone; closing gold 'MO [Realtor]
+  [Realtor]' and white 'MARZUCCO REAL ESTATE' logos (00:28-00:31).
 - captions_on_screen: Burned-in dynamic English subtitles in white sans-serif
   with subtle drop shadow, centered/lower-middle, synced word-by-word to
   speech (00:00-00:28).
@@ -60,7 +60,7 @@ Usage: 4589 in, 1182 out, 842 thought tokens
 - cuts_per_10_seconds: 4
 - ending_and_call_to_action: 00:25-00:31: Presenter asks 'Which businesses are
   you most excited about? Comment below' while pointing down, followed by
-  closing 'MO Melissa Orta / Marzucco Real Estate' branding over highway drone
+  closing 'MO [Realtor] / Marzucco Real Estate' branding over highway drone
   shot.
 - real_filming_or_real_product_needed: Actual aerial drone footage of the
   specific Lehigh / State Road 82 land parcels and real presenter

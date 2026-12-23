@@ -40,7 +40,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: not visible
 
-**ending_and_call_to_action**: Brand sign-off: 'ABDULLA ALAWADI & ASSOCIATES'
+**ending_and_call_to_action**: Brand sign-off: '[Lawyer A] & ASSOCIATES'
   logo at bottom.
 
 **what_it_does**: Corporate Eid Mubarak greeting card.

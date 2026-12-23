@@ -44,7 +44,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
   property investors...'. Slide 3: 'In Dubai, for example, foreigners can buy
   property in freehold areas...'. Slide 4: 'All property purchases must be
   registered with the Dubai Land Department...'. Slide 5: 'In such transactions,
-  legal support is highly recommended...'. Slide 6: 'At Abdulla Al Awadi &
+  legal support is highly recommended...'. Slide 6: 'At [Lawyer A] &
   Associates, we're here to support you...'.
 
 **music_genre_tempo_beat_sync**: not visible
@@ -55,7 +55,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: not visible (static carousel)
 
-**ending_and_call_to_action**: Slide 6: 'Call to find our more +971 56 166 6558'
+**ending_and_call_to_action**: Slide 6: 'Call to find our more [phone]'
   and 'WWW.ABDULLAALAWADI.COM'.
 
 **what_it_does**: Educates foreign investors on UAE property buying rules and

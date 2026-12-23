@@ -248,7 +248,7 @@ https://www.instagram.com/p/DeHk7LsDzL3/
 - Sound effects and mix: not visible
 - Edit pace: not visible
 - Ending and CTA: Slide 4 ends with the 'Digital Dunes' logo, 'HAVE AN EVENT
-  WORTH TALKING ABOUT?', and a phone number '+971 58 545 6651'.
+  WORTH TALKING ABOUT?', and a phone number '[phone]'.
 - Aspect: 4:5 vertical
 - Language: English written; spoken not visible.
 - Cuts: about 4.

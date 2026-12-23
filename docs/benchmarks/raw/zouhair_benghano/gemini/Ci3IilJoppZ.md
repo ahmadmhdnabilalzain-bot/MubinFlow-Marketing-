@@ -4,7 +4,7 @@ Piece: https://www.instagram.com/reel/Ci3IilJoppZ/
 Model: gemini-4-hydrogen; status completed; id None
 Usage: 3395 in, 1135 out, 989 thought tokens
 
-- summary: A 20-second square music video promo for Ali Ssamid's 'El
+- summary: A 20-second square music video promo for [Singer]'s 'El
   Marocchino', cutting between coastal road shots with a black Lamborghini
   Urus and beachside scenes with Moroccan flags and jerseys.
 - format_and_length: 1:1 square, 20 seconds (00:00-00:20).
@@ -44,8 +44,8 @@ Usage: 3395 in, 1135 out, 989 thought tokens
   at 00:19.
 - effects: Slow motion on sand pouring (00:00, 00:07) and flag waving (00:08).
 - motion_graphics_and_onscreen_type: Static Latin overlay throughout: red 'EL
-  MAROCCHINO' with a green Moroccan star in the 'O', white 'ALI SSAMID' at
-  top; white 'OUT NOW', 'DIRECTED BY ZOUHAIR BENGHANO', and red/white
+  MAROCCHINO' with a green Moroccan star in the 'O', white '[Singer]' at
+  top; white 'OUT NOW', 'DIRECTED BY [Filmmaker]', and red/white
   production logos ('AK', 'DL', 'YALL') at bottom.
 - captions_on_screen: Not visible (no burned-in lyric subtitles).
 - music: Upbeat Moroccan-Spanish hip-hop/trap track with rhythmic percussion

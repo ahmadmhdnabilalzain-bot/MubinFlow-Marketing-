@@ -50,7 +50,7 @@ not be told. Links point to the public post; nothing is copied.
   00:16 and 00:20.
 - motion graphics and onscreen type: Latin sans-serif bold white typography,
   animated pop-in/blur-in word by word. End card (00:23-00:26) features a
-  glowing gold 'MO' monogram with a house roof, 'MELISSA ORTA', and white
+  glowing gold 'MO' monogram with a house roof, '[Realtor]', and white
   'MARZUCCO REAL ESTATE' logo.
 - captions on screen: Burned-in English subtitles, bold white sans-serif with
   black drop shadow, centered on screen, timed dynamically to speech
@@ -65,8 +65,8 @@ not be told. Links point to the public post; nothing is copied.
   mixed clearly above the music bed.
 - cuts per 10 seconds: 2.7
 - ending and call to action: 00:21-00:23: Presenter asks 'What would you want
-  to see here?' followed by 00:23-00:26 black end card displaying 'MO MELISSA
-  ORTA' and 'MARZUCCO REAL ESTATE' logos.
+  to see here?' followed by 00:23-00:26 black end card displaying 'MO [Realtor]
+  [Realtor]' and 'MARZUCCO REAL ESTATE' logos.
 - real filming or real product needed: Real aerial drone footage of the actual
   Lehigh property and surrounding roads to ground the local real estate pitch.
 - why it works: Pairs a strong local hook and energetic presenter with a
@@ -100,7 +100,7 @@ not be told. Links point to the public post; nothing is copied.
 - texture: Low-res handheld smartphone footage (00:00-00:03) followed by
   sharp, clean digital camera footage (00:03-00:35).
 - people as ai characters: 00:00-00:03: Woman in maroon top and jeans, hit by
-  chair (non-speaking). 00:03-00:32: Latina realtor (Melissa Orta) in a black-
+  chair (non-speaking). 00:03-00:32: Latina realtor ([Realtor]) in a black-
   and-white polka-dot romper and heels, speaking to camera. AI must maintain
   her facial likeness, long dark hair, polka-dot pattern continuity, natural
   hand gestures, and lip-sync across driveway, kitchen, and sofa shots.
@@ -119,21 +119,21 @@ not be told. Links point to the public post; nothing is copied.
 - motion graphics and onscreen type: Bold white sans-serif kinetic text (Latin
   only, no Arabic); 00:21-00:23 3x3 model grid ('Model D $260,000', 'Model
   Pery $275,000', 'Model A $300,000'); 00:32-00:35 gold 'MO' house-roof logo
-  with 'MELISSA ORTA / MARZUCCO REAL ESTATE'.
+  with '[Realtor] / MARZUCCO REAL ESTATE'.
 - captions on screen: Burned-in white bold sans-serif pop-up captions with
   subtle drop shadows, timed word-by-word to speech from 00:07 to 00:32, in
   English.
 - music: Soft piano intro (00:00-00:03) cutting on the beat at 00:04 to upbeat
   pop-rock ('All Star' by Smash Mouth, ~104 BPM); interior cuts align loosely
   with rhythmic accents.
-- voice over: Human female speaker (Melissa Orta), warm, upbeat,
+- voice over: Human female speaker ([Realtor]), warm, upbeat,
   conversational American English tone; pitches $260K-$300K Envision Homes in
   Lehigh and urges viewers to call.
 - sound effects and mix: Loud impact thud at 00:03, subtle whooshes on
   transitions, music ducked cleanly under clear vocal track.
 - cuts per 10 seconds: 3.4
 - ending and call to action: 00:30-00:35: Realtor says 'Call me today'
-  followed by dimmed living room end card displaying 'MO MELISSA ORTA /
+  followed by dimmed living room end card displaying 'MO [Realtor] /
   MARZUCCO REAL ESTATE'.
 - real filming or real product needed: Actual Envision Homes interior/exterior
   property footage and accurate model pricing/floorplan photos for legal real
@@ -179,7 +179,7 @@ not be told. Links point to the public post; nothing is copied.
   blur/zoom pulses.
 - motion graphics and onscreen type: Latin script only; mixed sans-serif and
   italic serif dynamic captions; end card (00:34-00:37) featuring gold 'MO'
-  house-icon logo, 'MELISSA ORTA', and 'MARZUCCO REAL ESTATE'.
+  house-icon logo, '[Realtor]', and 'MARZUCCO REAL ESTATE'.
 - captions on screen: Burned-in English subtitles, centered, 1-3 words per
   beat, synced to speech (00:00-00:34).
 - music: Upbeat, mid-tempo pop-electronic instrumental; visual flashes and
@@ -190,8 +190,8 @@ not be told. Links point to the public post; nothing is copied.
 - sound effects and mix: Subtle whoosh/hit SFX on transitions; clear vocal mix
   over lowered background music.
 - cuts per 10 seconds: 1.6
-- ending and call to action: 00:34-00:37: Black screen displaying 'MO MELISSA
-  ORTA' and 'MARZUCCO REAL ESTATE' logos; no explicit verbal CTA.
+- ending and call to action: 00:34-00:37: Black screen displaying 'MO [Realtor]
+  [Realtor]' and 'MARZUCCO REAL ESTATE' logos; no explicit verbal CTA.
 - real filming or real product needed: The real estate agent's authentic
   likeness, voice, and official brand logos.
 - why it works: Opens with a specific, relatable rent pain point
@@ -243,7 +243,7 @@ not be told. Links point to the public post; nothing is copied.
   whip transitions, and a dark dimming effect at 00:29-00:33.
 - motion graphics and onscreen type: Bold white and black sans-serif Latin
   text (no Arabic) popping on screen; 00:30-00:33 features a glowing gold 'MO
-  MELISSA ORTA' house-icon logo and white 'MARZUCCO REAL ESTATE' logo.
+  [Realtor]' house-icon logo and white 'MARZUCCO REAL ESTATE' logo.
 - captions on screen: Burned-in English subtitles (00:00-00:29) in bold
   white/black sans-serif, centered, word-by-word pop-in synced to speech and
   key specs ('4 Bedrooms', 'Under $300,000').
@@ -259,7 +259,7 @@ not be told. Links point to the public post; nothing is copied.
 - cuts per 10 seconds: 7.4
 - ending and call to action: 00:25-00:29: Agent at kitchen island says
   'Comment HOME for more details and please, no fighting.' 00:30-00:33:
-  Glowing Melissa Orta and Marzucco Real Estate logos over porch.
+  Glowing [Realtor] and Marzucco Real Estate logos over porch.
 - real filming or real product needed: Real footage of the specific Lehigh
   Acres property (interior, exterior, aerial lot) and the agent's real
   likeness and brokerage branding for authentic representation.

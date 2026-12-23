@@ -51,7 +51,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **edit_pace_cuts_per_10s**: Approximately 3 cuts per 10 seconds.
 
 **ending_and_call_to_action**: Blue end card with company logo and name:
-  'ABDULLA ALAWADI & ASSOCIATES'.
+  '[Lawyer A] & ASSOCIATES'.
 
 **what_it_does**: Highlights an employee award ceremony and team celebration for
   a law firm.

@@ -15,13 +15,13 @@ Model gemini-4-hydrogen, run 2026-12-10.
   contrast, and sharp digital finish",
  "product_or_subject": "Legal services and information regarding the DIFC Courts
   in the UAE",
- "people": "One real man (lawyer Ibrahim Hanifeh) in a dark suit and tie, seated
+ "people": "One real man (lawyer [Lawyer C]) in a dark suit and tie, seated
   at a desk",
  "motion_graphics": "Word-by-word animated captions and a final firm logo
   overlay",
  "type_latin_arabic": "Sans-serif Latin for captions; both Arabic and sans-serif
   Latin on the closing logo",
- "onscreen_text_quote": "Hello everyone I am Ibrahim Hanifeh",
+ "onscreen_text_quote": "Hello everyone I am [Lawyer C]",
  "sound_music_voice": "Soft ambient corporate background music with clear
   direct-to-camera male speech",
  "spoken_language": "English",
@@ -30,7 +30,7 @@ Model gemini-4-hydrogen, run 2026-12-10.
   executive desk",
  "aspect_ratio": "9:16",
  "what_it_does": "Explains the role and global enforceability of DIFC Courts
-  while promoting Abdulla Alawadi & Associates.",
+  while promoting [Lawyer A] & Associates.",
  "why_it_works": "Builds professional authority and trust through a polished
   office setting, clear delivery, and dynamic captions.",
  "needs_real_filming": "The real lawyer, the authentic executive office setting,

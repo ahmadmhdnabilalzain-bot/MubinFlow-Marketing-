@@ -38,9 +38,9 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **motion_graphics_and_onscreen_type**: 00:00-00:05: Animated white text 'Key
   Features of Arbitration' with a yellow underline. 00:08-00:14: Lower third
-  'Ibrahim Hanifeh, Partner, Litigation' with a yellow line. 00:31-00:35:
+  '[Lawyer C], Partner, Litigation' with a yellow line. 00:31-00:35:
   Animated white text 'Tune in for our next reel...' with confetti-like
-  particles. 00:35-00:37: White logo 'ABDULLA ALAWADI & ASSOCIATES'.
+  particles. 00:35-00:37: White logo '[Lawyer A] & ASSOCIATES'.
 
 **captions_or_subtitles_on_screen**: Word-by-word dynamic captions in white and
   blue, centered in the lower-middle third of the screen.
