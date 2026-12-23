@@ -1,4 +1,5 @@
 // Phone screens (one frame each) and the design-system sheet.
+import { isSampleQuote } from "./sample-quotes";
 import type { MarketingBlock, MarketingBlockCtx } from "./types";
 import { esc, icon } from "./html";
 
@@ -43,11 +44,17 @@ const chat = (c: MarketingBlockCtx): string => frame(c, c.t.brand,
   + `aria-label="${esc(c.t.form.message)}" placeholder="${
     esc(c.t.form.message)}"></div>`, 1);
 
-const profile = (c: MarketingBlockCtx): string => frame(c, c.t.nav[3]
-  ?? "", `<div class="mt-card" style="text-align:center"><h2>`
-  + `${esc(c.t.quotes[0]?.name ?? "")}</h2><p class="mt-muted">`
-  + `${esc(c.t.quotes[0]?.role ?? "")}</p></div>${c.t.stats.map((s) =>
-    card(s.value, s.label)).join("")}`, 3);
+// a published page names a client only from a real quote
+const profile = (c: MarketingBlockCtx): string => {
+  const who = c.preview ? c.t.quotes[0]
+    : c.t.quotes.find((q) => !isSampleQuote(q.text));
+  const head = who === undefined ? ""
+    : `<div class="mt-card" style="text-align:center"><h2>`
+      + `${esc(who.name)}</h2><p class="mt-muted">${esc(who.role)}</p>`
+      + `</div>`;
+  return frame(c, c.t.nav[3] ?? "", head
+    + c.t.stats.map((s) => card(s.value, s.label)).join(""), 3);
+};
 
 const system = (c: MarketingBlockCtx): string =>
   `<section class="mt-sec"><div class="mt-wrap"><h2>${esc(c.t.brand)}`

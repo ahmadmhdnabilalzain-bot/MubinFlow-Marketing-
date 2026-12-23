@@ -22,8 +22,9 @@ import { pgRecords } from "../../packages/host-prod/src/kv";
 import {
   piecesForPackage, writeSocialForm,
 } from "../../packages/host-prod/src/social-form";
+import { whyNotShown } from "./why-shown";
 import { LANGS, Trail, appHasRoute, type Lang } from "./kit";
-import { payAndStart, signUp, world } from "./world";
+import { openAsApp, payAndStart, signUp, world } from "./world";
 import { FORM, briefByChat, useBookBrief } from "./social-wire";
 
 const HOUR = 3_600_000;
@@ -56,6 +57,7 @@ const walk = (lang: Lang, pkg: 1 | 2) => async () => {
   say(`sign-up by e-mail code ok; organic-social chosen; order ${order.id}, `
     + `period ${order.period.start} for ${days} days`);
   t.did("sign-up");
+  await openAsApp(w, client);
   // 2. the social form, filed once
   const form = { ...FORM, package: pkg };
   const f1 = await writeSocialForm(rec, client, order.id, form);
@@ -85,7 +87,8 @@ const walk = (lang: Lang, pkg: 1 | 2) => async () => {
   const sets = () => queuedMessages(rec, client);
   const previews = (await sets()).filter((m) => m.kind === "preview");
   // the month is shown whole (4wm): one email, every piece waiting
-  expect(previews).toHaveLength(1);
+  expect(previews, await whyNotShown(rec, `${client}/${order.id}`))
+    .toHaveLength(1);
   const first = await rec.get<{ pieces: { status: string }[] }>(
     "social-order", `${client}/${order.id}`);
   expect(first!.pieces.filter((x) => x.status === "waiting"))
@@ -208,6 +211,6 @@ const walk = (lang: Lang, pkg: 1 | 2) => async () => {
 };
 
 describe.each(LANGS)("social launch journey (%s)", (lang: Lang) => {
-  it("package 1: sign-up to scheduled posts", walk(lang, 1), 240_000);
-  it("package 2: sign-up to scheduled posts", walk(lang, 2), 240_000);
+  it("package 1: sign-up to scheduled posts", walk(lang, 1), 400_000);
+  it("package 2: sign-up to scheduled posts", walk(lang, 2), 400_000);
 });

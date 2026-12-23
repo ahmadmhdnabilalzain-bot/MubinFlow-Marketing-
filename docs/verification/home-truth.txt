@@ -1,0 +1,1173 @@
+W-HOME-TRUTH: walks of an order's states on the real app over a
+made-up test client, 2026-12-23. Records are filed by the app's own
+services (payment, delivery as a zip, close for silence). Screens:
+home, orders, job, waiting, plan; English and Arabic. Each screen is
+cut at 900 letters. Made by HOME_TRUTH_WALK and
+HOME_TRUTH_WALK_CLOSED with apps/web/tests/e2e/home-truth*.
+
+== unpaid / en / home
+Welcome, Noor
+Your work
+Where your order is
+Lean · 23 Dec 2026 → 5 Feb 2027
+Waiting for payment
+In progress
+Delivered
+Closed
+Go to payment
+Waiting for payment
+Nothing after payment starts until it is paid.
+Go to payment
+Jump to
+What waits for me
+1
+Questions for me
+0
+Set-up steps done
+0 / 6
+My figures
+My plan and prices
+Orders and invoices
+Your order so far
+Now and next
+Pay in full, so the design work can start
+Now
+(Now)
+Go to payment
+Your website concepts
+The concept previews
+Choose the website concept you like best
+Your site visuals
+Your site design
+Choose how much movement the site has
+The movement on your site
+Your website
+Check the site and give your final approval
+Tell us where the site should go, so we can hand it over
+Confirm the date you want the site to go live
+Done
+You approved your brief
+(Done)
+1 Jul 2027
+Open
+Your pictures were made
+(Done)
+14 Jun 2027
+Order placed
+(Done)
+23 D
+== unpaid / en / orders
+Orders and invoices
+Your own orders, what is paid, and the invoice for each.
+Bookings and orders
+Lean
+Period:
+23 Dec 2026 → 5 Feb 2027
+Waiting for payment
+Lines
+Go to payment
+See progress
+Invoices
+No invoice yet.
+An invoice is made for every order you pay.
+== unpaid / en / job
+Back to your orders
+Your website
+Where your site is
+Waiting for your payment
+0 of 6 steps done
+Waiting for payment
+Your website is built once this order is paid. Pay this order
+Designing
+Building
+Checking
+Ready for you
+Live
+Payment
+Your website is built once this order is paid.
+Pay this order
+The build starts when this order is paid.
+Changes
+Write what should change, in your own words.
+Rounds left: 2 of 2
+Two change rounds included. Fixing a fact is free.
+You have not asked for a change yet.
+What should change?
+Ask for this change
+Where is the site hosted?
+Only tailors your guide. We never sell domains or host.
+Guidance only
+Host
+Cloudflare
+A UAE registrar
+GoDaddy
+Other
+None yet
+Registrar
+Domain
+Save
+== unpaid / en / waiting
+What waits for me
+Newest first. Approve with one touch, or say no with a comment.
+Waiting for payment
+Nothing after payment starts until it is paid.
+Go to payment
+== unpaid / en / plan
+Your plan
+What each tier buys, line by line, and what you have chosen.
+Lean
+Waiting for payment
+Chosen for 23 Dec 2026 → 5 Feb 2027
+Your website, full price
+AED 2,500.00
+Total
+AED 2,500.00
+Go to payment
+The tiers on offer
+No recommendation has reached you yet.
+== unpaid / ar / home
+أهلاً Noor
+عملك
+أين وصل طلبك
+أساسية · ⁧⁨23 ديسمبر 2026⁩ ← ⁨5 فبراير 2027⁩⁩
+بانتظار الدفع
+قيد التنفيذ
+تم التسليم
+مغلق
+اذهب إلى الدفع
+بانتظار الدفع
+لا يبدأ أي عمل بعد الدفع إلا بعد إتمامه.
+اذهب إلى الدفع
+اذهب إلى
+ما ينتظرني
+1
+أسئلة لي
+0
+خطوات الإعداد المنجزة
+0 / 6
+أرقامي
+خطتي وأسعارها
+الطلبات والفواتير
+Your order so far
+Now and next
+أكمل الدفع كاملًا ليبدأ العمل على التصميم
+Now
+(Now)
+اذهب إلى الدفع
+تصاميم موقعك
+معاينات التصاميم
+اختر تصميم الموقع الذي يعجبك أكثر
+عناصر موقعك المرئية
+تصميم موقعك
+اختر مقدار الحركة في الموقع
+الحركة في موقعك
+موقعك
+يُرجى مراجعة الموقع واعتماده نهائيًا
+أخبرنا أين يجب أن يوضع الموقع لنسلّمه إليك
+يُرجى تأكيد موعد إطلاق الموقع
+Done
+You approved your brief
+(Done)
+⁨1 يوليو 2027⁩
+Open
+Your pictures were made
+(Done)
+⁨14 يونيو 2027⁩
+Order placed
+(Done)
+⁨23 ديسمبر 2026 في 7:28 م⁩
+== unpaid / ar / orders
+الطلبات والفواتير
+طلباتك أنت، وما دُفع منها، وفاتورة كل طلب.
+Bookings and orders
+أساسية
+المدة:
+⁧⁨23 ديسمبر 2026⁩ ← ⁨5 فبراير 2027⁩⁩
+بانتظار الدفع
+البنود
+اذهب إلى الدفع
+تابع التقدّم
+الفواتير
+لا فاتورة بعد.
+تُصدر فاتورة لكل طلب تدفعه.
+== unpaid / ar / job
+العودة إلى طلباتك
+موقعك الإلكتروني
+أين وصل موقعك
+بانتظار الدفع
+0 من 6 خطوات مكتملة
+بانتظار الدفع
+Your website is built once this order is paid. Pay this order
+التصميم
+البناء
+الفحص
+جاهز لك
+منشور
+Payment
+Your website is built once this order is paid.
+Pay this order
+The build starts when this order is paid.
+Changes
+اكتب ما الذي يجب أن يتغيّر بكلماتك.
+الجولات المتبقية: 2 من 2
+تشمل خدمتك جولتي تعديل. وتصحيح المعلومة مجاني.
+لم تطلب أي تعديل بعد.
+What should change?
+Ask for this change
+Where is the site hosted?
+هذا لتخصيص دليلك فقط. لا نبيع النطاقات ولا نستضيف.
+للإرشاد فقط
+Host
+Cloudflare
+A UAE registrar
+GoDaddy
+Other
+None yet
+Registrar
+Domain
+Save
+== unpaid / ar / waiting
+ما ينتظرني
+الأحدث أولاً. وافق بلمسة واحدة، أو قل لا مع تعليق.
+بانتظار الدفع
+لا يبدأ أي عمل بعد الدفع إلا بعد إتمامه.
+اذهب إلى الدفع
+== unpaid / ar / plan
+خطتك
+ما تشتريه كل باقة، بنداً بنداً، وما اخترته.
+أساسية
+بانتظار الدفع
+المختارة للفترة ⁧⁨23 ديسمبر 2026⁩ ← ⁨5 فبراير 2027⁩⁩
+Your website, full price
+AED 2,500.00
+المجموع
+AED 2,500.00
+اذهب إلى الدفع
+الباقات المعروضة
+لم تصلك توصية بعد.
+== paid / en / home
+Welcome, Noor
+Your work
+Where your order is
+Lean · 23 Dec 2026 → 5 Feb 2027
+Received
+In progress
+Delivered
+Closed
+See progress
+You are all caught up
+Nothing needs you now. We will tell you when it does.
+Jump to
+What waits for me
+0
+Questions for me
+0
+Set-up steps done
+0 / 6
+My figures
+My plan and prices
+Orders and invoices
+Your order so far
+Now and next
+Your website
+Now
+(Now)
+Check the site and give your final approval
+Tell us where the site should go, so we can hand it over
+Confirm the date you want the site to go live
+Done
+You approved your brief
+(Done)
+1 Jul 2027
+Open
+Your pictures were made
+(Done)
+14 Jun 2027
+Payment received
+(Done)
+23 Dec 2026, 19:29
+Open
+Order placed
+(Done)
+23 Dec 2026, 19:28
+== paid / en / orders
+Orders and invoices
+Your own orders, what is paid, and the invoice for each.
+Bookings and orders
+Lean
+Period:
+23 Dec 2026 → 5 Feb 2027
+In progress
+Paid
+Lines
+See progress
+Invoices
+No invoice yet.
+An invoice is made for every order you pay.
+== paid / en / job
+Back to your orders
+Your website
+Where your site is
+Building your site
+2 of 6 steps done
+About 43 minutes left
+Paid
+done
+Designing
+done
+Building
+We are building your site now.
+Checking
+Ready for you
+Live
+Payment
+This order is paid.
+The build can start.
+Changes
+Write what should change, in your own words.
+Rounds left: 2 of 2
+Two change rounds included. Fixing a fact is free.
+You have not asked for a change yet.
+What should change?
+Ask for this change
+Where is the site hosted?
+Only tailors your guide. We never sell domains or host.
+Guidance only
+Host
+Cloudflare
+A UAE registrar
+GoDaddy
+Other
+None yet
+Registrar
+Domain
+Save
+== paid / en / waiting
+What waits for me
+Newest first. Approve with one touch, or say no with a comment.
+Nothing waits for you.
+Anything that needs your word shows here first.
+== paid / en / plan
+Your plan
+What each tier buys, line by line, and what you have chosen.
+Lean
+Paid
+Chosen for 23 Dec 2026 → 5 Feb 2027
+Your website, full price
+AED 2,500.00
+Total
+AED 2,500.00
+The tiers on offer
+No recommendation has reached you yet.
+== paid / ar / home
+أهلاً Noor
+عملك
+أين وصل طلبك
+أساسية · ⁧⁨23 ديسمبر 2026⁩ ← ⁨5 فبراير 2027⁩⁩
+تم الاستلام
+قيد التنفيذ
+تم التسليم
+مغلق
+تابع التقدّم
+لا شيء متأخر عندك
+لا شيء يحتاج إليك الآن. سنخبرك حين يحتاج شيء إليك.
+اذهب إلى
+ما ينتظرني
+0
+أسئلة لي
+0
+خطوات الإعداد المنجزة
+0 / 6
+أرقامي
+خطتي وأسعارها
+الطلبات والفواتير
+Your order so far
+Now and next
+موقعك
+Now
+(Now)
+يُرجى مراجعة الموقع واعتماده نهائيًا
+أخبرنا أين يجب أن يوضع الموقع لنسلّمه إليك
+يُرجى تأكيد موعد إطلاق الموقع
+Done
+You approved your brief
+(Done)
+⁨1 يوليو 2027⁩
+Open
+Your pictures were made
+(Done)
+⁨14 يونيو 2027⁩
+Payment received
+(Done)
+⁨23 ديسمبر 2026 في 7:29 م⁩
+Open
+Order placed
+(Done)
+⁨23 ديسمبر 2026 في 7:28 م⁩
+== paid / ar / orders
+الطلبات والفواتير
+طلباتك أنت، وما دُفع منها، وفاتورة كل طلب.
+Bookings and orders
+أساسية
+المدة:
+⁧⁨23 ديسمبر 2026⁩ ← ⁨5 فبراير 2027⁩⁩
+قيد التنفيذ
+مدفوع
+البنود
+تابع التقدّم
+الفواتير
+لا فاتورة بعد.
+تُصدر فاتورة لكل طلب تدفعه.
+== paid / ar / job
+العودة إلى طلباتك
+موقعك الإلكتروني
+أين وصل موقعك
+نبني موقعك
+2 من 6 خطوات مكتملة
+الوقت المتبقي بالدقائق: نحو 43
+تم الدفع
+تم
+التصميم
+تم
+البناء
+نبني موقعك الآن.
+الفحص
+جاهز لك
+منشور
+Payment
+This order is paid.
+The build can start.
+Changes
+اكتب ما الذي يجب أن يتغيّر بكلماتك.
+الجولات المتبقية: 2 من 2
+تشمل خدمتك جولتي تعديل. وتصحيح المعلومة مجاني.
+لم تطلب أي تعديل بعد.
+What should change?
+Ask for this change
+Where is the site hosted?
+هذا لتخصيص دليلك فقط. لا نبيع النطاقات ولا نستضيف.
+للإرشاد فقط
+Host
+Cloudflare
+A UAE registrar
+GoDaddy
+Other
+None yet
+Registrar
+Domain
+Save
+== paid / ar / waiting
+ما ينتظرني
+الأحدث أولاً. وافق بلمسة واحدة، أو قل لا مع تعليق.
+لا شيء ينتظرك.
+كل ما يحتاج إلى كلمتك يظهر هنا أولاً.
+== paid / ar / plan
+خطتك
+ما تشتريه كل باقة، بنداً بنداً، وما اخترته.
+أساسية
+مدفوع
+المختارة للفترة ⁧⁨23 ديسمبر 2026⁩ ← ⁨5 فبراير 2027⁩⁩
+Your website, full price
+AED 2,500.00
+المجموع
+AED 2,500.00
+الباقات المعروضة
+لم تصلك توصية بعد.
+== delivered / en / home
+Welcome, Noor
+Your work
+Where your order is
+Lean · 23 Dec 2026 → 5 Feb 2027
+Received
+In progress
+Delivered
+Closed
+See progress
+You are all caught up
+Nothing needs you now. We will tell you when it does.
+Jump to
+What waits for me
+0
+Questions for me
+0
+Set-up steps done
+0 / 6
+My figures
+My plan and prices
+Orders and invoices
+Your order so far
+Done
+You approved your brief
+(Done)
+1 Jul 2027
+Open
+Your pictures were made
+(Done)
+14 Jun 2027
+Your website files were delivered
+(Done)
+23 Dec 2026, 19:29
+Open
+You approved your website
+(Done)
+23 Dec 2026, 19:29
+Open
+Payment received
+(Done)
+23 Dec 2026, 19:29
+Open
+Show all
+== delivered / en / orders
+Orders and invoices
+Your own orders, what is paid, and the invoice for each.
+Bookings and orders
+Lean
+Period:
+23 Dec 2026 → 5 Feb 2027
+Delivered
+Paid
+Lines
+See progress
+Invoices
+No invoice yet.
+An invoice is made for every order you pay.
+== delivered / en / job
+Back to your orders
+Your website
+Where your site is
+Paid
+done
+Designing
+done
+Building
+done
+Checking
+Delivered
+Ready for you
+Live
+Your site on a private link
+Only you can open this copy. It is not your live site.
+Open your site in a new tab
+Phone
+Computer
+English
+Arabic
+You may be asked for the review login. Or open the link.
+Preview blank? Open it in a new tab.
+Payment
+This order is paid.
+The build can start.
+Changes
+Write what should change, in your own words.
+Rounds left: 2 of 2
+Two change rounds included. Fixing a fact is free.
+You have not asked for a change yet.
+Final approval
+You approved version 10.
+The live site has not been checked yet.
+Where is the site hosted?
+Only tailors your guide. We never sell domains or host.
+Guidance only
+Your step-by-step guide is in your site's zip: C-0012-J001-v10.zip.
+Recorded: None yet.
+We deliver your finished website as a zip file, with a note in
+== delivered / en / waiting
+What waits for me
+Newest first. Approve with one touch, or say no with a comment.
+Nothing waits for you.
+Anything that needs your word shows here first.
+== delivered / en / plan
+Your plan
+What each tier buys, line by line, and what you have chosen.
+Lean
+Paid
+Chosen for 23 Dec 2026 → 5 Feb 2027
+Your website, full price
+AED 2,500.00
+Total
+AED 2,500.00
+The tiers on offer
+No recommendation has reached you yet.
+== delivered / ar / home
+أهلاً Noor
+عملك
+أين وصل طلبك
+أساسية · ⁧⁨23 ديسمبر 2026⁩ ← ⁨5 فبراير 2027⁩⁩
+تم الاستلام
+قيد التنفيذ
+تم التسليم
+مغلق
+تابع التقدّم
+لا شيء متأخر عندك
+لا شيء يحتاج إليك الآن. سنخبرك حين يحتاج شيء إليك.
+اذهب إلى
+ما ينتظرني
+0
+أسئلة لي
+0
+خطوات الإعداد المنجزة
+0 / 6
+أرقامي
+خطتي وأسعارها
+الطلبات والفواتير
+Your order so far
+Done
+You approved your brief
+(Done)
+⁨1 يوليو 2027⁩
+Open
+Your pictures were made
+(Done)
+⁨14 يونيو 2027⁩
+Your website files were delivered
+(Done)
+⁨23 ديسمبر 2026 في 7:29 م⁩
+Open
+You approved your website
+(Done)
+⁨23 ديسمبر 2026 في 7:29 م⁩
+Open
+Payment received
+(Done)
+⁨23 ديسمبر 2026 في 7:29 م⁩
+Open
+Show all
+== delivered / ar / orders
+الطلبات والفواتير
+طلباتك أنت، وما دُفع منها، وفاتورة كل طلب.
+Bookings and orders
+أساسية
+المدة:
+⁧⁨23 ديسمبر 2026⁩ ← ⁨5 فبراير 2027⁩⁩
+تم التسليم
+مدفوع
+البنود
+تابع التقدّم
+الفواتير
+لا فاتورة بعد.
+تُصدر فاتورة لكل طلب تدفعه.
+== delivered / ar / job
+العودة إلى طلباتك
+موقعك الإلكتروني
+أين وصل موقعك
+تم الدفع
+تم
+التصميم
+تم
+البناء
+تم
+الفحص
+تم التسليم
+جاهز لك
+منشور
+موقعك على رابط خاص
+أنت وحدك تفتح هذه النسخة. ليست موقعك المنشور.
+افتح موقعك في تبويب جديد
+الهاتف
+الحاسوب
+الإنجليزية
+العربية
+قد يُطلب منك دخول المعاينة. أو افتح الرابط.
+المعاينة فارغة؟ افتحها في تبويب جديد.
+Payment
+This order is paid.
+The build can start.
+Changes
+اكتب ما الذي يجب أن يتغيّر بكلماتك.
+الجولات المتبقية: 2 من 2
+تشمل خدمتك جولتي تعديل. وتصحيح المعلومة مجاني.
+لم تطلب أي تعديل بعد.
+Final approval
+You approved version 10.
+The live site has not been checked yet.
+Where is the site hosted?
+هذا لتخصيص دليلك فقط. لا نبيع النطاقات ولا نستضيف.
+للإرشاد فقط
+دليلك خطوة بخطوة في ملف الموقع المضغوط: C-0012-J001-v10.zip.
+Recorded: None yet.
+نسلّم موقعك الجاهز في ملف مضغوط (zip) مع ملاحظة بالعربية والإنجليزية.
+(C-0012-J001-v10.zip)
+يضم الملف المضغوط مجلد الدليل: افتح guide/index.html
+== delivered / ar / waiting
+ما ينتظرني
+الأحدث أولاً. وافق بلمسة واحدة، أو قل لا مع تعليق.
+لا شيء ينتظرك.
+كل ما يحتاج إلى كلمتك يظهر هنا أولاً.
+== delivered / ar / plan
+خطتك
+ما تشتريه كل باقة، بنداً بنداً، وما اخترته.
+أساسية
+مدفوع
+المختارة للفترة ⁧⁨23 ديسمبر 2026⁩ ← ⁨5 فبراير 2027⁩⁩
+Your website, full price
+AED 2,500.00
+المجموع
+AED 2,500.00
+الباقات المعروضة
+لم تصلك توصية بعد.
+== closed / en / home
+Welcome, Noor
+Your work
+Where your order is
+Lean · 23 Dec 2026 → 5 Feb 2027
+Received
+In progress
+Delivered
+Closed
+See progress
+You are all caught up
+Nothing needs you now. We will tell you when it does.
+Jump to
+What waits for me
+0
+Questions for me
+0
+Set-up steps done
+0 / 6
+My figures
+My plan and prices
+Orders and invoices
+Your order so far
+Done
+You approved your brief
+(Done)
+1 Jul 2027
+Open
+Your pictures were made
+(Done)
+14 Jun 2027
+Payment received
+(Done)
+23 Dec 2026, 19:26
+Open
+Order placed
+(Done)
+23 Dec 2026, 19:26
+== closed / en / orders
+Orders and invoices
+Your own orders, what is paid, and the invoice for each.
+Bookings and orders
+Lean
+Period:
+23 Dec 2026 → 5 Feb 2027
+Closed
+Closed: no reply for 30 days. Please place a new order.
+Paid
+Lines
+See progress
+Invoices
+No invoice yet.
+An invoice is made for every order you pay.
+== closed / en / job
+Back to your orders
+Your website
+Where your site is
+Paid
+done
+Designing
+done
+Building
+Closed: no reply for 30 days. Please place a new order.
+Checking
+Ready for you
+Live
+Payment
+This order is paid.
+The build can start.
+Changes
+Write what should change, in your own words.
+Rounds left: 2 of 2
+Two change rounds included. Fixing a fact is free.
+You have not asked for a change yet.
+Where is the site hosted?
+Only tailors your guide. We never sell domains or host.
+Guidance only
+Host
+Cloudflare
+A UAE registrar
+GoDaddy
+Other
+None yet
+Registrar
+Domain
+Save
+== closed / en / waiting
+What waits for me
+Newest first. Approve with one touch, or say no with a comment.
+Nothing waits for you.
+Anything that needs your word shows here first.
+== closed / en / plan
+Your plan
+What each tier buys, line by line, and what you have chosen.
+Lean
+Paid
+Chosen for 23 Dec 2026 → 5 Feb 2027
+Your website, full price
+AED 2,500.00
+Total
+AED 2,500.00
+The tiers on offer
+No recommendation has reached you yet.
+== closed / ar / home
+أهلاً Noor
+عملك
+أين وصل طلبك
+أساسية · ⁧⁨23 ديسمبر 2026⁩ ← ⁨5 فبراير 2027⁩⁩
+تم الاستلام
+قيد التنفيذ
+تم التسليم
+مغلق
+تابع التقدّم
+لا شيء متأخر عندك
+لا شيء يحتاج إليك الآن. سنخبرك حين يحتاج شيء إليك.
+اذهب إلى
+ما ينتظرني
+0
+أسئلة لي
+0
+خطوات الإعداد المنجزة
+0 / 6
+أرقامي
+خطتي وأسعارها
+الطلبات والفواتير
+Your order so far
+Done
+You approved your brief
+(Done)
+⁨1 يوليو 2027⁩
+Open
+Your pictures were made
+(Done)
+⁨14 يونيو 2027⁩
+Payment received
+(Done)
+⁨23 ديسمبر 2026 في 7:26 م⁩
+Open
+Order placed
+(Done)
+⁨23 ديسمبر 2026 في 7:26 م⁩
+== closed / ar / orders
+الطلبات والفواتير
+طلباتك أنت، وما دُفع منها، وفاتورة كل طلب.
+Bookings and orders
+أساسية
+المدة:
+⁧⁨23 ديسمبر 2026⁩ ← ⁨5 فبراير 2027⁩⁩
+مغلق
+أُغلق لعدم الرد 30 يومًا. يرجى تقديم طلب جديد.
+مدفوع
+البنود
+تابع التقدّم
+الفواتير
+لا فاتورة بعد.
+تُصدر فاتورة لكل طلب تدفعه.
+== closed / ar / job
+العودة إلى طلباتك
+موقعك الإلكتروني
+أين وصل موقعك
+تم الدفع
+تم
+التصميم
+تم
+البناء
+أُغلق لعدم الرد 30 يومًا. يرجى تقديم طلب جديد.
+الفحص
+جاهز لك
+منشور
+Payment
+This order is paid.
+The build can start.
+Changes
+اكتب ما الذي يجب أن يتغيّر بكلماتك.
+الجولات المتبقية: 2 من 2
+تشمل خدمتك جولتي تعديل. وتصحيح المعلومة مجاني.
+لم تطلب أي تعديل بعد.
+Where is the site hosted?
+هذا لتخصيص دليلك فقط. لا نبيع النطاقات ولا نستضيف.
+للإرشاد فقط
+Host
+Cloudflare
+A UAE registrar
+GoDaddy
+Other
+None yet
+Registrar
+Domain
+Save
+== closed / ar / waiting
+ما ينتظرني
+الأحدث أولاً. وافق بلمسة واحدة، أو قل لا مع تعليق.
+لا شيء ينتظرك.
+كل ما يحتاج إلى كلمتك يظهر هنا أولاً.
+== closed / ar / plan
+خطتك
+ما تشتريه كل باقة، بنداً بنداً، وما اخترته.
+أساسية
+مدفوع
+المختارة للفترة ⁧⁨23 ديسمبر 2026⁩ ← ⁨5 فبراير 2027⁩⁩
+Your website, full price
+AED 2,500.00
+المجموع
+AED 2,500.00
+الباقات المعروضة
+لم تصلك توصية بعد.
+
+
+
+SEVERAL ORDERS AT ONCE, 2026-12-23
+One made-up client on the real app: the oldest order closed for
+silence, one logo order delivered, one waiting for approval and the
+newest unpaid with its brief not confirmed. Made by HOME_ORDERS_WALK
+with apps/web/tests/e2e/home-every-order.test.ts. Pictures of home,
+waiting, orders and job pages in both languages were looked at; they
+are not committed.
+
+== several orders / en / home
+Welcome, Noor
+Your work
+Where your order is
+Lean · 21 Jul 2027 → 19 Aug 2027
+Received
+In progress
+Delivered
+Closed
+See progress
+Something waits for you
+2 things wait for you. Each moves on once you pay, approve or answer it.
+See what waits
+Jump to
+What waits for me
+2
+Questions for me
+0
+Set-up steps done
+0 / 6
+My figures
+My plan and prices
+Orders and invoices
+Your order so far
+Now and next
+Confirm your brief
+Now
+(Now)
+Open
+Pay for your order, so work can start
+We make your logo ideas
+Pick your logo idea
+We make your logo files
+Check and accept your logo
+Your logo files
+Done
+Order placed
+(Done)
+23 Dec 2026, 21:15
+== several orders / en / waiting
+What waits for me
+Newest first. Approve with one touch, or say no with a comment.
+Confirm your brief
+Open
+Check and accept your logo
+Open
+== several orders / en / orders
+Orders and invoices
+Your own orders, what is paid, and the invoice for each.
+Bookings and orders
+Lean
+Period:
+21 Jul 2027 → 19 Aug 2027
+Received
+Lines
+Confirm your brief
+See progress
+Lean
+Period:
+22 May 2027 → 20 Jun 2027
+In progress
+Paid
+Lines
+Check and accept your logo
+See progress
+Lean
+Period:
+23 Mar 2027 → 21 Apr 2027
+Delivered
+Paid
+Lines
+See progress
+Lean
+Period:
+23 Dec 2026 → 5 Feb 2027
+Closed
+Closed: no reply for 30 days. Please place a new order.
+Paid
+Lines
+See progress
+Invoices
+No invoice yet.
+An invoice is made for every order you pay.
+== several orders / en / job
+Back to your orders
+Your website
+Where your site is
+Paid
+done
+Designing
+done
+Building
+Closed: no reply for 30 days. Please place a new order.
+Checking
+Ready for you
+Live
+Payment
+This order is paid.
+Changes
+Write what should change, in your own words.
+Rounds left: 2 of 2
+Two change rounds included. Fixing a fact is free.
+You have not asked for a change yet.
+Where is the site hosted?
+Only tailors your guide. We never sell domains or host.
+Guidance only
+Host
+Cloudflare
+A UAE registrar
+GoDaddy
+Other
+None yet
+Registrar
+Domain
+Save
+== several orders / ar / home
+أهلاً Noor
+عملك
+أين وصل طلبك
+أساسية · ⁧⁨21 يوليو 2027⁩ ← ⁨19 أغسطس 2027⁩⁩
+تم الاستلام
+قيد التنفيذ
+تم التسليم
+مغلق
+تابع التقدّم
+هناك ما ينتظرك
+2 things wait for you. Each moves on once you pay, approve or answer it.
+اطّلع على ما ينتظرك
+اذهب إلى
+ما ينتظرني
+2
+أسئلة لي
+0
+خطوات الإعداد المنجزة
+0 / 6
+أرقامي
+خطتي وأسعارها
+الطلبات والفواتير
+Your order so far
+Now and next
+Confirm your brief
+Now
+(Now)
+Open
+Pay for your order, so work can start
+We make your logo ideas
+Pick your logo idea
+We make your logo files
+Check and accept your logo
+Your logo files
+Done
+Order placed
+(Done)
+⁨23 ديسمبر 2026 في 9:15 م⁩
+== several orders / ar / waiting
+ما ينتظرني
+الأحدث أولاً. وافق بلمسة واحدة، أو قل لا مع
+تعليق.
+Confirm your brief
+Open
+Check and accept your logo
+Open
+== several orders / ar / orders
+الطلبات والفواتير
+طلباتك أنت، وما دُفع منها، وفاتورة كل طلب.
+Bookings and orders
+أساسية
+المدة:
+⁧⁨21 يوليو 2027⁩ ← ⁨19 أغسطس 2027⁩⁩
+تم الاستلام
+البنود
+Confirm your brief
+تابع التقدّم
+أساسية
+المدة:
+⁧⁨22 مايو 2027⁩ ← ⁨20 يونيو 2027⁩⁩
+قيد التنفيذ
+مدفوع
+البنود
+Check and accept your logo
+تابع التقدّم
+أساسية
+المدة:
+⁧⁨23 مارس 2027⁩ ← ⁨21 أبريل 2027⁩⁩
+تم التسليم
+مدفوع
+البنود
+تابع التقدّم
+أساسية
+المدة:
+⁧⁨23 ديسمبر 2026⁩ ← ⁨5 فبراير 2027⁩⁩
+مغلق
+أُغلق لعدم الرد 30 يومًا. يرجى تقديم طلب جديد.
+مدفوع
+البنود
+تابع التقدّم
+الفواتير
+لا فاتورة بعد.
+تُصدر فاتورة لكل طلب تدفعه.
+== several orders / ar / job
+العودة إلى طلباتك
+موقعك الإلكتروني
+أين وصل موقعك
+تم الدفع
+تم
+التصميم
+تم
+البناء
+أُغلق لعدم الرد 30 يومًا. يرجى تقديم طلب جديد.
+الفحص
+جاهز لك
+منشور
+Payment
+This order is paid.
+Changes
+اكتب ما الذي يجب أن يتغيّر بكلماتك.
+الجولات المتبقية: 2 من 2
+تشمل خدمتك جولتي تعديل. وتصحيح المعلومة
+مجاني.
+لم تطلب أي تعديل بعد.
+Where is the site hosted?
+هذا لتخصيص دليلك فقط. لا نبيع النطاقات ولا
+نستضيف.
+للإرشاد فقط
+Host
+Cloudflare
+A UAE registrar
+GoDaddy
+Other
+None yet
+Registrar
+Domain
+Save
+
+The closed order as the newest one (HOME_TRUTH_WALK_CLOSED):
+== closed / en / home
+Welcome, Noor
+Your work
+Where your order is
+Lean · 23 Dec 2026 → 5 Feb 2027
+Received
+In progress
+Delivered
+Closed
+See progress
+Closed: no reply for 30 days. Please place a new order.
+See my plan
+Jump to
+What waits for me

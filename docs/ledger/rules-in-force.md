@@ -2090,3 +2090,9 @@ LEDGER.md (`node tools/pool.mjs read LEDGER.md`).
 - 5ak: "our pool need to match the brain and knowledge of all top marketing
   agencies in UAE. there should be a single thing or technique or rule or guide
   or such thing they have and we dont.
+- 5al: "stop gemini and let sonnet do the browser screen shots but they have to
+  be really frequent"; "i dont wanna pay that much for google api"; "save what
+  it recorded so far and let sonnet agent carry...
+- 5am: "update me once the study is done in a way that is really useful for the
+  agents fully"; "then give me the conflicts report"; "then confirm that weaker
+  stuff has been replaced"; "then we test it by...

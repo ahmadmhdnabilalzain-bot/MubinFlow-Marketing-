@@ -17,7 +17,11 @@ export type Res<T> =
 type Rd<T> = Promise<Res<T>>;
 
 export type OrderRow = { id: string; tier: string; state: string;
-  period: { start: string; end: string } };
+  period: { start: string; end: string };
+  /** What the app knows: payments on, the checkout's own answer, and
+   * how the order ended, from the service's records. */
+  paymentsOn?: boolean; payable?: boolean | undefined;
+  ended?: "delivered" | "closed" | undefined };
 export type JobRow = { number: string; order?: string | undefined;
   title: string; openedAt: string };
 export type HistoryRow = { at: string; kind: string };
@@ -50,6 +54,7 @@ export type ClientApiPorts = {
     targets: { key: string; platform: string; measure: string;
       unit: string; standing: string; actual: number | null;
       pathLow: number | null; pathHigh: number | null; reason: string;
+      since?: string | undefined;
       series: { day: string; low: number | null; high: number | null;
         actual: number | null }[] }[];
     posts: { post: string; title: string; platform: string;

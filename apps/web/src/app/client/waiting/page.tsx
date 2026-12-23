@@ -10,7 +10,11 @@ import { Notice } from "../../../components/client/notice";
 import { Versions } from "../../../components/client/versions";
 import { PieceFrame } from "../../../components/client/piece-frame";
 import { Tiers } from "../../../components/client/tiers";
+import { moreWaiting, OwedCards }
+  from "../../../components/client/owed-cards";
 import { Refusal } from "../../../components/refusal";
+import { OrdersUnread } from
+  "../../../components/client/orders-unread";
 import { Badge } from "../../../components/ui/badge";
 import { Empty } from "../../../components/states/empty";
 import { Card } from "../../../components/ui/card";
@@ -33,6 +37,9 @@ export default async function Waiting({ searchParams }: {
   const locale = isLocale(raw) ? raw : "en";
   const r = await asksOf(seat, seat.client);
   if (!r.ok) return <Refusal code={r.code} message={r.message} />;
+  const more = await moreWaiting(seat);
+  const clear = !more.unread && !more.docs
+    && r.value.length + more.owed.length + more.steps.length === 0;
   const card = async (a: Ask) => {
     if (a.type === "piece") return <Card key={a.action}>
       <Badge tone="warn">{t("piece")}</Badge>
@@ -94,7 +101,9 @@ export default async function Waiting({ searchParams }: {
     </h1>
     <p className="mt-1 text-ink-2">{t("lead")}</p>
     <div className="mt-4"><Notice q={q} /></div>
-    {r.value.length === 0 ? <Empty Icon={PartyPopper} testId="nothing-waits"
+    {more.unread ? <OrdersUnread again="/client/waiting" /> : null}
+    <OwedCards more={more} client={seat.client} />
+    {clear ? <Empty Icon={PartyPopper} testId="nothing-waits"
       title={t("nothing")} lead={t("nothingLead")} /> : null}
     <div className="grid gap-4">{await Promise.all(r.value.map(card))}
     </div>

@@ -106,6 +106,42 @@ test('the page is seen at 390 and 1440, fold and full', async () => {
   assert.ok(s[1].bytes.length !== s[0].bytes.length);
 });
 
+test('a long page is seen to its last pixel, in pieces', async () => {
+  const d = tmp();
+  fs.writeFileSync(path.join(d, 'p.html'), '<body style="margin:0">'
+    + '<div style="height:12900px;background:#c78"></div>'
+    + '<div style="height:100px;background:#00f"></div>');
+  const s = await pageShots(path.join(d, 'p.html'), d);
+  assert.deepEqual(s.slice(0, 4).map((f) => f.name), ['page-390-fold.png',
+    'page-390-full.png', 'page-390-full-2.png', 'page-390-full-3.png']);
+  const high = (f) => f.bytes.readUInt32BE(20);
+  assert.deepEqual(s.slice(1, 4).map(high), [6000, 6000, 1000]);
+  assert.deepEqual(eyes.piecesOf(0), [{ y: 0, height: 0 }]);
+});
+
+test('a picture the browser would not give is taken once more', async () => {
+  const d = tmp();
+  let n = 0;
+  const browser = (why) => async () => {
+    n += 1;
+    const bad = n === 1 || why !== 'Unable to capture screenshot';
+    return { close: async () => {}, newPage: async () => ({
+      goto: async () => {}, evaluate: async () => 500,
+      close: async () => {}, screenshot: async ({ path: f }) => {
+        if (bad) throw new Error(why);
+        fs.copyFileSync(EYE, f);
+      } }) };
+  };
+  const s = await pageShots('p.html', d,
+    browser('Unable to capture screenshot'));
+  assert.equal(s.length, 4);
+  assert.equal(n, 3);
+  n = 0;
+  await assert.rejects(pageShots('p.html', d, browser('page crashed')),
+    /page crashed/);
+  assert.equal(n, 1);
+});
+
 const FILM = (d) => {
   const f = path.join(d, 'p1.mp4');
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i',

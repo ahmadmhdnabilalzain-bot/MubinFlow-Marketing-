@@ -45,6 +45,9 @@ describe("the table of jobs", () => {
   });
 });
 
+// longer than any old ceiling: the team reads it whole
+const LONG = `the reader refused ${"because ".repeat(60)}of-the-end`;
+
 describe("the jobs, run by the service", () => {
   it("a daily read happens at its hour, once, for the day before",
     async () => {
@@ -97,7 +100,7 @@ describe("the jobs, run by the service", () => {
       const p = await open({ clock: c.clock });
       await addClient(p, "demo-bakery");
       const j = fakeJobs((w) => w === "trend" ? { ok: false, code: "failed",
-        message: "the reader refused" } : { ok: true });
+        message: LONG } : { ok: true });
       const rec = memoryRecords();
       const s = createService({ host: jobsOnly(p), jobs: j.ports,
         records: rec });
@@ -121,6 +124,9 @@ describe("the jobs, run by the service", () => {
       const last = await state();
       expect(last?.state).toBe("gave-up");
       expect(last?.lastError).toContain("refused");
+      const filed = await rec.get<{ reasons: string[] }>("senior-queue",
+        `demo-bakery/triage/trend-watch/${last?.slot}`);
+      expect(filed?.reasons[0]).toContain(LONG);
       expect(await operatorItems(p)).toBe(0);
       const t = await rec.get<{ seat: string }>("triage",
         `demo-bakery/trend-watch/${last?.slot}`);

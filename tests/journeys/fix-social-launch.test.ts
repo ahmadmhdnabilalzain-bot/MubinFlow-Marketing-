@@ -17,8 +17,9 @@ import {
 import { pgRecords } from "../../packages/host-prod/src/kv";
 import { writeSocialForm } from "../../packages/host-prod/src/social-form";
 import { runJobs } from "../../packages/worker-service/src";
+import { whyNotShown } from "./why-shown";
 import { Trail } from "./kit";
-import { payAndStart, signUp, world, type World } from "./world";
+import { payAndStart, openAsApp, signUp, world, type World } from "./world";
 import { FORM, briefByChat, useBookBrief } from "./social-wire";
 
 const HOUR = 3_600_000;
@@ -28,11 +29,16 @@ const ACCOUNTS = [
   { accountId: "tt1", platform: "tiktok", username: "demobakery",
     profileId: "prof-1", ads: false }];
 
+/** A paid order draws its month of stand-in pieces for real: minutes,
+ * not seconds. */
+const DRAWN = 400_000;
+
 /** A client signs up, files the form, briefs, and is ready to pay. */
 async function ready(w: World, t: Trail) {
   const up = await signUp(w, "organic-social");
   if (!up.order) throw new Error(`${up.refused?.code}`);
   const { client, order, job } = up as Required<typeof up>;
+  await openAsApp(w, client);
   const rec = pgRecords(w.db, w.h.time.iso);
   await writeSocialForm(rec, client, order.id, { ...FORM, package: 1 });
   await briefByChat(w, client, order.id);
@@ -87,7 +93,7 @@ describe("SOC-L3: a verified payment writes the plan approval", () => {
       // the other client, never paid, still has none
       const still = await store.list(unpaid.client, "plan-approval");
       expect(still.ok && still.records.length).toBe(0);
-    }, 120_000);
+    }, DRAWN);
 });
 
 describe("SOC-L2: scheduling takes the order's own period", () => {
@@ -104,7 +110,7 @@ describe("SOC-L2: scheduling takes the order's own period", () => {
       expect(cfg!.periodStart).toBe(up.order.period.start);
       expect(cfg!.periodDays).toBe(up.order.period.days);
       expect(up.order.period.start).toBe("2026-12-20");
-    }, 120_000);
+    }, DRAWN);
 });
 
 describe("SOC-L4: a send writes the post record the figures read", () => {
@@ -130,7 +136,8 @@ describe("SOC-L4: a send writes the post record the figures read", () => {
       for (let i = 0; i < 12 && fake.posts.size === 0; i++) {
         await run(24); await w.round();
       }
-      expect(fake.posts.size).toBeGreaterThan(0);
+      expect(fake.posts.size, await whyNotShown(up.rec,
+        `${up.client}/${up.order.id}`)).toBeGreaterThan(0);
       const l = await w.h.ports.store.list(up.client, "post");
       const posts = l.ok ? l.records.map((r) => r.record) : [];
       expect(posts).toHaveLength(fake.posts.size);
@@ -146,7 +153,7 @@ describe("SOC-L4: a send writes the post record the figures read", () => {
       const read = jobsEnv(w.h, w.wiring, "journey").ports.posts;
       expect(read).toBeDefined();
       expect((await read!(up.client)).length).toBe(posts.length);
-    }, 180_000);
+    }, DRAWN);
 });
 
 describe("SOC-L5: the renewal notice goes 7 days before the end", () => {
@@ -183,5 +190,5 @@ describe("SOC-L5: the renewal notice goes 7 days before the end", () => {
       expect(await inbox()).toHaveLength(1);
       // the billing door agrees nothing more is owed
       expect(hostServices(w.h)).toBeDefined();
-    }, 120_000);
+    }, DRAWN);
 });

@@ -942,5 +942,35 @@
   "due": "2027-01-31",
   "added": "2026-12-23",
   "redatedBy": "5ae"
+ },
+ {
+  "id": "5al",
+  "grade": "partial",
+  "unit": "w-site-visitor",
+  "plan": [
+   "Take the Gemini watch step out of the visitor tool and add a",
+   "test that no file of the visitor tool calls a Google model."
+  ],
+  "files": [
+   "docs/briefs/w-site-visitor.md"
+  ],
+  "due": "2027-01-31",
+  "added": "2026-12-23",
+  "redatedBy": "5ae"
+ },
+ {
+  "id": "5am",
+  "grade": "partial",
+  "unit": "w-sector-bar",
+  "plan": [
+   "Finish and check the study, prove agents use it in every sector,",
+   "list the conflicts, replace the weaker lines, upgrade mubinflow.ae."
+  ],
+  "files": [
+   "docs/briefs/w-sector-bar.md"
+  ],
+  "due": "2027-01-31",
+  "added": "2026-12-23",
+  "redatedBy": "5ae"
  }
 ]

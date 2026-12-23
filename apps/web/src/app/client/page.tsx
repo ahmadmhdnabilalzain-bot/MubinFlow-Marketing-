@@ -5,13 +5,20 @@ import { Refusal } from "../../components/refusal";
 import { Badge, Status, type Tone } from "../../components/app";
 import { Tile } from "../../components/client/tile";
 import { marketingFigureOfMeasure } from "@payroll/engine/marketing";
-import { home as homeOf, orders as ordersRoute, type Home,
-  type Orders } from "@payroll/marketing-client-api";
+import { home as homeOf, orderNow, type Home }
+  from "@payroll/marketing-client-api";
+import { FigureLine, figureRow } from
+  "../../components/client/figure-line";
+import { isPayStep } from "../../lib/step-action";
+import { StepWords } from "../../components/client/step-words";
+import { moreWaiting } from "../../components/client/owed-cards";
+import { OrdersUnread } from "../../components/client/orders-unread";
+import { oneThing } from "../../components/client/one-thing";
 import { HomeHero } from "../../components/client/home-hero";
 import { HomeStatus } from "../../components/client/home-status";
 import { OrderTimeline } from "../../components/client/order-timeline";
 import { timelineOfClient } from "../../server/data/mine-timeline";
-import { day } from "../../lib/format";
+import { range } from "../../lib/format";
 import { answerable } from "../../server/answerable";
 import { readApi } from "../../server/api-call";
 import { requireClientPerson } from "../../server/seat";
@@ -19,7 +26,6 @@ import { paymentsOn } from "../../server/flags";
 import { count } from "../../lib/format";
 import { isLocale } from "../../i18n/config";
 import { adsShownFor } from "../../server/ads-figures";
-import { siteDocsOf } from "../../server/client-docs";
 import { docLine } from "../../components/client/doc-words";
 
 const TONE: Record<string, Tone> = { ahead: "ok", "on-the-path": "ok",
@@ -43,33 +49,66 @@ export default async function ClientHome() {
   const n = (x: number) => count(locale, x);
   const first = r.value.firstName;
   const lang = locale === "ar" ? "ar" : "en";
-  const docs = (await siteDocsOf(seat, seat.client))?.canApprove === true
+  const more = await moreWaiting(seat);
+  const docs = more.docs
     ? { title: docLine("banner", lang).text,
       action: docLine("banner-action", lang).text } : null;
   const adsShown = await adsShownFor(seat, seat.client);
   const timeline = await timelineOfClient(seat, seat.client);
-  const os = await readApi<Orders>(ordersRoute, seat);
-  const latest = os.ok ? os.value.orders[os.value.orders.length - 1] : null;
+  // the API lists the newest order first
+  const { rows, truth, owed, steps, unread } = more;
+  const latest = rows[0];
+  const payable = (id: string) => truth.get(id)?.payable ?? false;
+  const mine = latest ? truth.get(latest.id) : undefined;
+  // a step with no page yet is only named, for the newest order
+  const named = mine?.step && !mine.step.href
+    && !isPayStep(mine.step.id) ? mine.step : null;
+  const at = steps[0] ?? named;
+  const step = at ? { href: at.href, title: <StepWords id={at.id}
+    line={at.line} lang={lang} /> } : null;
+  const shut = !!latest && (mine?.ended ?? latest.stage) === "closed";
+  const waitingUs = !!latest && latest.state !== "paid" && !mine?.ended
+    && !payable(latest.id);
+  const onTiles = waiting + owed.length + steps.length + (docs ? 1 : 0);
+  const one = onTiles === 1 && waiting === 1 ? await oneThing(seat) : null;
+  const ps = await getTranslations("me.plan.orderState");
+  const now = latest ? orderNow({ payment: latest.state, job: latest.job,
+    kinds: [latest.stage], paymentsOn: pay,
+    payable: payable(latest.id) }) : null;
   const ao = await getTranslations("app.orders");
   const ord = await getTranslations("me.tier.name");
+  const closed = shut ? { title: ao("closedNew"),
+    go: { href: "/client/plan", label: tOrders("seePlan") } } : null;
   const stages = Object.fromEntries(["received", "in-progress",
     "delivered", "closed"].map((k) => [k, ao(`stage.${k}` as never)]));
-  const order = latest ? { tier: ord.has(latest.tier as never)
-    ? ord(latest.tier as never) : latest.tier, stage: latest.stage,
-  job: latest.job, period: `${day(locale, latest.period.start)} → `
-    + day(locale, latest.period.end) } : null;
+  if (now?.next === "pay") {
+    stages[now.stage] = ps(now.code === "payment-failed"
+      ? "payment-failed" : "awaiting-payment");
+  }
+  const order = latest && now ? { tier: ord.has(latest.tier as never)
+    ? ord(latest.tier as never) : latest.tier, stage: now.stage,
+  job: latest.job, action: now.next === "pay" ? { label: tOrders("pay"),
+    href: `/checkout/${seat.client}?order=${latest.id}` } : null,
+  period: range(locale, latest.period.start, latest.period.end) } : null;
   return <div className="app-rise">
-    <HomeHero order={order} w={{ hello: t("hello", { name: first }),
-      title: t("title"), lead: a("heroLead"), orderTitle: a("orderTitle"),
-      stages, open: ao("openJob"), emptyTitle: a("noOrderTitle"),
-      emptyLead: a("noOrderLead"), emptyAction: tOrders("seePlan") }} />
-    <HomeStatus waiting={waiting} openQuestions={open} docs={docs} />
+    {unread ? <><h1 className="app-t-h1">{t("title")}</h1>
+      <OrdersUnread again="/client" /></>
+      : <HomeHero order={order} w={{ hello: t("hello", { name: first }),
+        title: t("title"), lead: a("heroLead"),
+        orderTitle: a("orderTitle"), stages, open: ao("openJob"),
+        emptyTitle: a("noOrderTitle"), emptyLead: a("noOrderLead"),
+        emptyAction: tOrders("seePlan") }} />}
+    {unread && waiting === 0 && !docs ? null
+      : <HomeStatus waiting={waiting} openQuestions={open} docs={docs}
+        owed={owed} one={one} client={seat.client} step={step}
+        steps={steps.length} closed={closed} waitingUs={waitingUs} />}
     <h2 className="app-t-h2 mb-3 mt-8">{a("places")}</h2>
     <div className="grid items-start gap-3 md:grid-cols-2">
       <Tile href="/client/waiting" Icon={Bell} title={t("waiting")}
-        tone={waiting > 0 ? "alert" : "quiet"}
-        badge={<Badge tone={waiting > 0 ? "warn" : "neutral"}
-          className="figure">{n(waiting)}</Badge>} />
+        tone={onTiles > 0 ? "alert" : "quiet"}
+        {...(unread ? {} : { badge: <Badge
+          tone={onTiles > 0 ? "warn" : "neutral"}
+          className="figure">{n(onTiles)}</Badge> })} />
       <Tile href="/client/chat" Icon={CircleHelp}
         title={t("questions")} tone={open > 0 ? "alert" : "quiet"}
         badge={<Badge tone={open > 0 ? "warn" : "neutral"}
@@ -84,12 +123,16 @@ export default async function ClientHome() {
             shadow-[0_-1px_0_var(--app-line)]">
             {targets.map((c) => {
               const m = marketingFigureOfMeasure(c.measure);
-              return <li key={c.key}
-                className="flex items-center justify-between gap-2">
-                <span className="app-t-small">{m && f.has(`measure.${m}`)
-                  ? f(`measure.${m}`) : c.measure}</span>
-                <Status tone={TONE[c.standing] ?? "neutral"}>
-                  {f(`standing.${c.standing}` as never)}</Status></li>;
+              const read = figureRow(c, locale).read;
+              return <li key={c.key}>
+                <span className="flex items-center justify-between gap-2">
+                  <span className="app-t-small">{m
+                    && f.has(`measure.${m}`) ? f(`measure.${m}`)
+                    : c.measure}</span>
+                  {read ? <Status tone={TONE[c.standing] ?? "neutral"}>
+                    {f(`standing.${c.standing}` as never)}</Status>
+                    : null}</span>
+                <FigureLine facts={c} locale={locale} /></li>;
             })}</ul> : null}
       </Tile>
       {adsShown ? <Tile href="/client/ads-figures" Icon={BarChart3}
@@ -100,8 +143,10 @@ export default async function ClientHome() {
         title={t(pay ? "orders" : "ordersFree")} />
     </div>
     {timeline.ok ? [timeline.value, ...timeline.value.also ? [
-      timeline.value.also] : []].map(({ also: _, ...one }) =>
-      <OrderTimeline key={one.half ?? "one"} {...one} locale={locale} />)
+      timeline.value.also] : []].map(({ also: _, order: id, job: _j,
+      ended: _e, ...one }) => <OrderTimeline key={one.half ?? "one"}
+        {...one} locale={locale} offer={truth.get(id ?? "")?.step
+          ?? undefined} payWord={tOrders("pay")} />)
       : <Refusal code={timeline.code} message={timeline.message} />}
   </div>;
 }

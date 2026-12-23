@@ -93,7 +93,8 @@ function setMark(rec, k, edited) {
   if (!rec.handEdited.length) delete rec.handEdited;
   if (!edited) return;
   rec.handEdits = [...(rec.handEdits ?? []), k];
-  console.log(`HAND EDIT ${rec.artifact}: ${k}`);
+  // a warning: a command's own answer is all that goes to its output
+  console.warn(`HAND EDIT ${rec.artifact}: ${k}`);
 }
 
 function refuseSignOff(order, rec) {
