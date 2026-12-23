@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2767,
-   "bytes": 14733603
+   "files": 2768,
+   "bytes": 14744318
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -736,8 +736,8 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 96,
-   "bytes": 324303
+   "files": 95,
+   "bytes": 315259
   },
   "logo-and-identity/taste": {
    "files": 141,
@@ -42401,9 +42401,9 @@
       "bbf.md": [
        "BBF",
        "space, with live WebGL not evident",
-       "1b012e2126d820c1",
-       "taste",
-       9044
+       "4c44b4498bd131fc",
+       "studies",
+       10715
       ],
       "breakpoint-club.md": [
        "Break Point tennis club",
