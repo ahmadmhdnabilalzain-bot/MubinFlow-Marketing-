@@ -7,7 +7,7 @@ import { createRequire } from "node:module";
 import { marketingClientWordIn } from
   "../../packages/contract/src/marketing-hidden-names";
 import { marketingPgTries } from
-  "../../packages/host-prod/src/try-counter";
+  "../../packages/host-pg/src/try-counter";
 import { pgliteRunner } from "../../packages/host-pg/src/runner-pglite";
 import { migrateAll } from "../../packages/host-prod/src/migrate";
 import { createRead } from "../../packages/site-look/src/read";

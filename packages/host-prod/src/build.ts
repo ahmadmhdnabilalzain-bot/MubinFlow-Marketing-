@@ -13,7 +13,7 @@ import { pgSessionStore } from "./sessions";
 import { createStudioMedia } from "@payroll/marketing-media-studio";
 import { buildKitFull, writeKit } from "@payroll/marketing-brand-kit";
 import { createSiteLook } from "@payroll/marketing-site-look";
-import { marketingPgTries } from "./try-counter";
+import { marketingPgTries } from "@payroll/marketing-host-pg/try-counter";
 import { chooseSession } from "@payroll/marketing-queue";
 import {
   doorSession, sdkSession, type ModelSession,

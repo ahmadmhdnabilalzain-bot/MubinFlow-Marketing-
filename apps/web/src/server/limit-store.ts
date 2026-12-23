@@ -4,7 +4,7 @@
 // answer from both: 0 when the try is counted, else the seconds to
 // wait.
 import type { SqlRunner } from "@payroll/marketing-host-pg";
-import { marketingPgTries } from "@payroll/marketing-host-prod";
+import { marketingPgTries } from "@payroll/marketing-host-pg/try-counter";
 import { forgetTries, wait } from "./rate-limit";
 
 export interface LimitStore {

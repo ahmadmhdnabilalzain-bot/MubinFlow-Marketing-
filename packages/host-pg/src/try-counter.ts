@@ -1,14 +1,15 @@
-// The counts of tries in the host's database (`host_kv`, area
-// "limits"), so every process shares them: one row for a key, locked
-// while it is read and written, so two cannot both take the last try.
-import type { SqlRunner } from "@payroll/marketing-host-pg";
-import type { MarketingTryCounter } from "@payroll/marketing/marketing";
+// The one counter of tries, imported by its own path so that a bundled
+// file takes nothing else with it. The counts are in the host's
+// database (`host_kv`, area "limits"), so every process shares them:
+// one row for a key, locked while it is read and written, so two cannot
+// both take the last try.
+import type { SqlRunner } from "./sql";
 
 const AREA = "limits";
 const KEEP_MS = 2 * 3600_000;
 
 /** 0 when the try is counted, else the seconds to wait. */
-export function marketingPgTries(db: SqlRunner): MarketingTryCounter & {
+export function marketingPgTries(db: SqlRunner): {
   hit(key: string, max: number, ms: number, now?: number): Promise<number>;
 } {
   return {
