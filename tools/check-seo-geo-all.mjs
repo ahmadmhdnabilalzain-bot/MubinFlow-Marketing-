@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // usage: node tools/check-seo-geo-all.mjs [--json]
 // Runs the SEO and GEO gates (LEDGER 4tc) over every built site: each
-// jobs/<job>/build folder and the mubinflow.ae build (site-v2). A job
-// site must pass every gate. mubinflow.ae may fail only the gates its
-// open-gaps file names, each with its reason: a gate not named there
-// fails the check, and so does a named gate that now passes (remove it).
+// jobs/<job>/build folder and the mubinflow.ae build (site-v2). A site
+// may fail only the gates its open-gaps file names (a job's beside its
+// build folder), each with its reason: a gate not named there fails the
+// check, and so does a named gate that now passes (remove it).
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -42,32 +42,34 @@ export function ratchet(report, gaps) {
     stale: [...named].filter((g) => !failing.has(g)) };
 }
 
+/** The lines of one built site against its named gaps; `bad` counts
+ * the gates that fail unnamed and the names that are stale. */
+export function judged(name, report, gaps) {
+  const k = ratchet(report, gaps);
+  const out = [`${name}: ${report.problems.length} problems in `
+    + `${k.open.length + k.fresh.length} gates; ${k.open.length} named `
+    + 'open gaps'];
+  for (const g of k.open) out.push(`  OPEN GAP ${g}: ${gaps[g]}`);
+  for (const p of report.problems.filter((x) => k.fresh.includes(x.gate))) {
+    out.push(`  FAIL [${p.items} ${p.gate}] ${p.where}: ${p.message}`);
+  }
+  for (const g of k.stale) out.push(`  STALE ${g}: now passes, remove it `
+    + 'from seo-geo-open-gaps.json');
+  return { out, bad: k.fresh.length + k.stale.length };
+}
+
 export async function main(argv = []) {
   const out = [];
   let bad = 0;
+  const add = (r) => { out.push(...r.out); bad += r.bad; };
   for (const dir of jobBuilds()) {
-    const r = checkSeoGeoDir(dir);
-    out.push(`job build ${path.relative(root, dir)}: ${r.ok ? 'pass'
-      : `${r.problems.length} problems`}`);
-    for (const p of r.problems.slice(0, 20)) out.push(`  FAIL [${p.items}`
-      + ` ${p.gate}] ${p.where}: ${p.message}`);
-    bad += r.ok ? 0 : 1;
+    add(judged(`job build ${path.relative(root, dir)}`, checkSeoGeoDir(dir),
+      readGaps(path.join(dir, '..', 'seo-geo-open-gaps.json'))));
   }
   const stage = await stageSiteV2();
   try {
-    const gaps = readGaps();
-    const r = checkSeoGeoDir(stage, OWN);
-    const k = ratchet(r, gaps);
-    out.push(`mubinflow.ae build: ${r.problems.length} problems in `
-      + `${k.open.length + k.fresh.length} gates; ${k.open.length} named `
-      + 'open gaps');
-    for (const g of k.open) out.push(`  OPEN GAP ${g}: ${gaps[g]}`);
-    for (const p of r.problems.filter((x) => k.fresh.includes(x.gate))) {
-      out.push(`  FAIL [${p.items} ${p.gate}] ${p.where}: ${p.message}`);
-    }
-    for (const g of k.stale) out.push(`  STALE ${g}: now passes, remove it `
-      + 'from seo-geo-open-gaps.json');
-    bad += k.fresh.length + k.stale.length;
+    add(judged('mubinflow.ae build', checkSeoGeoDir(stage, OWN),
+      readGaps()));
   } finally { fs.rmSync(stage, { recursive: true, force: true }); }
   out.push('GAP item 9: no lab run inside npm run check (it needs Lighthouse '
     + 'and Chrome): run tools/site-vitals.mjs, then check-seo-geo.mjs '

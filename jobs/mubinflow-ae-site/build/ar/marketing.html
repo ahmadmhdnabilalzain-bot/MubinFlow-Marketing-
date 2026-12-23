@@ -293,7 +293,8 @@ font-weight:500;margin-inline-start:.6rem;letter-spacing:0}
 .sty-set>.sty-desk{aspect-ratio:16/10.4}
 .sty-set>.sty-desk img{block-size:100%;object-fit:contain;
 object-position:50% 0}
-.sty-phone{position:absolute;inset-block-end:0;inline-size:34%;
+.sty-phone{position:absolute;inset-block-end:0;
+inline-size:max(34%,13.5rem);
 max-inline-size:17rem;inset-inline-start:-.25rem}
 .sty-b .sty-phone{inset-inline-start:auto;inset-inline-end:-.25rem}
 .sty-b .sty-set>.sty-phone .sty-shot{aspect-ratio:390/780}
@@ -305,18 +306,24 @@ box-shadow:var(--lift)}
 .sty-turn .sty-shot+.sty-shot{position:absolute;inset:0}
 @media(max-width:39.99rem){
 .sty-say .acts{flex-direction:column;align-items:stretch}
+/* a phone screen stays large enough to read: under the desk, lapping it */
+.sty-set,.sty-b .sty-set{padding-block-end:0}
+.sty-phone,.sty-b .sty-phone{position:relative;z-index:1;
+inline-size:15rem;margin-block-start:-3rem;margin-inline:auto 0}
 }
 @media(min-width:64rem){
 .sty-stage{grid-template-columns:1fr 1fr;gap:3.5rem;
 inline-size:min(100%,96rem);margin-inline:auto}
 .sty-set{perspective:1800px;padding-block-end:4rem}
+/* as tall as the phone beside it, which would else cover the name */
+.sty-set:has(.sty-phone){min-block-size:28rem}
 .sty-a .sty-desk{transform:rotateY(7deg);transform-origin:100% 50%}
 .sty-b .sty-desk{transform:rotateY(-7deg);transform-origin:0 50%}
 html[dir=rtl] .sty-a .sty-desk{transform:rotateY(-7deg);
 transform-origin:0 50%}
 html[dir=rtl] .sty-b .sty-desk{transform:rotateY(7deg);
 transform-origin:100% 50%}
-.sty-phone{inline-size:29%}
+.sty-phone{inline-size:max(29%,13.5rem)}
 }
 @media(prefers-reduced-motion:no-preference){
 .sty-say>*{animation:sty-up .8s cubic-bezier(.16,.8,.14,1) both}
@@ -397,11 +404,6 @@ box-shadow:0 0 0 1px var(--line)}
 margin-inline-start:-4px;border-block-end:3px solid var(--accent);
 background:color-mix(in srgb,var(--accent) 24%,transparent);
 mix-blend-mode:multiply;border-radius:8px}
-@media(max-width:39.99rem){
-.sty-wide .sty-glass{aspect-ratio:1}
-.sty-wide .sty-shot{inline-size:var(--zw,240%);max-inline-size:none;
-margin-inline-start:var(--zx);margin-block-start:var(--zy)}
-}
 @media(min-width:64rem){
 .sty-panel{grid-template-columns:minmax(0,1fr) 19rem;column-gap:3.5rem;
 align-items:center}
@@ -455,15 +457,19 @@ inline-size:calc(2.35*var(--one) + 4rem)}
 /* it walks a whole phone at a time, so it rests on whole phones */
 .sty-flow .sty-run ol{animation:sty-walk
 steps(calc(var(--steps) - 1),jump-none) both;
-animation-timeline:--flow;animation-range:contain 4% contain 96%}
-html[dir=rtl] .sty-flow .sty-run ol{animation-name:sty-walk-back}
+animation-timeline:--flow;animation-range:contain 4% contain 96%;
+/* at the end the row closes: two whole phones and a peek of the one
+   before, never empty space beside the last */
+transform:translateX(
+max(var(--walk),min(0px,100cqi - 100%)))}
+html[dir=rtl] .sty-flow .sty-run ol{transform:translateX(
+min(calc(-1*var(--walk)),max(0px,100% - 100cqi)))}
 .sty-flow .sty-note{grid-column:1}
 }
 }
-@keyframes sty-walk{to{transform:translateX(
-calc((2 - var(--steps))*(var(--one) + 2rem)))}}
-@keyframes sty-walk-back{to{transform:translateX(
-calc((var(--steps) - 2)*(var(--one) + 2rem)))}}
+@property --walk{syntax:'<length>';inherits:false;initial-value:0px}
+@keyframes sty-walk{to{--walk:
+calc((2 - var(--steps))*(var(--one) + 2rem))}}
 /* one screen, part by part */
 .sty-lit{max-inline-size:80rem;margin:0 auto 1.5rem}
 .sty-on-phone{display:none}
@@ -633,6 +639,12 @@ list-style:none;margin:0;padding:0;overflow:visible;mask-image:none}
 .sty-collage li{min-inline-size:0;align-self:center}
 .sty-collage li:first-child,
 .sty-collage li:nth-child(2):last-child{grid-row:span 2}
+/* one under another on a phone, each large enough to read */
+@media(max-width:39.99rem){
+.sty-collage{grid-template-columns:minmax(0,18rem);justify-content:center}
+.sty-collage li,.sty-collage li:first-child,
+.sty-collage li:nth-child(2):last-child{grid-row:auto}
+}
 @media(min-width:64rem){
 .sty-collage{perspective:1800px}
 .sty-collage li:first-child{transform:rotateY(8deg) translateZ(40px)}
@@ -940,7 +952,7 @@ content="https://mubinflow.ae/assets/share-ar-marketing.jpg">
 <meta name="twitter:image"
 content="https://mubinflow.ae/assets/share-ar-marketing.jpg">
 <script
-type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://quotesdone-technologies.ae/#organization","name":"QuotesDone\u0020Technologies","url":"https://quotesdone-technologies.ae/","logo":"https://quotesdone-technologies.ae/apple-touch-icon.png","legalName":"QuotesDone\u0020Technologies","areaServed":"AE","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"identifier":{"@type":"PropertyValue","name":"DET\u0020Dubai\u0020Trader\u0020Licence","value":"1633275"},"sameAs":["https://www.instagram.com/quotesdone.technologies","https://www.linkedin.com/company/quotesdone/","https://www.tiktok.com/@quotesdone.technologies","https://youtube.com/@quotesdone.technologies","https://www.facebook.com/share/1Bm84ttJGy/"],"foundingDate":"2026-06-25","founder":{"@type":"Person","@id":"https://quotesdone-technologies.ae/#founder","name":"Ahmad\u0020Alzain","alternateName":"أحمد\u0020الزين","jobTitle":"Founder,\u0020QuotesDone\u0020Technologies","sameAs":["https://quotesdone-technologies.ae/company/"]},"contactPoint":{"@type":"ContactPoint","contactType":"customer\u0020service","availableLanguage":["en","ar"],"url":"https://mubinflow.ae/en/contact.html"},"brand":{"@id":"https://mubinflow.ae/#brand"}},{"@type":"Brand","@id":"https://mubinflow.ae/#brand","name":"MubinFlow","logo":"https://mubinflow.ae/icon-512.png"},{"@type":"WebSite","@id":"https://mubinflow.ae/#website","name":"MubinFlow","url":"https://mubinflow.ae/","inLanguage":["en","ar"],"publisher":{"@id":"https://quotesdone-technologies.ae/#organization"}},{"@type":"WebPage","@id":"https://mubinflow.ae/ar/marketing.html#webpage","url":"https://mubinflow.ae/ar/marketing.html","name":"نظام\u0020MubinFlow\u0020-\u0020Marketing\u0020للتسويق\u0020المتكامل\u0020في\u0020الإمارات","description":"يُعد\u0020MubinFlow\u0020-\u0020Marketing\u0020نظامًا\u0020متكاملًا\u0020لأعمال\u0020التسويق\u0020في\u0020الشركات،\u0020من\u0020منشورات\u0020التواصل\u0020الاجتماعي\u0020والإعلانات\u0020إلى\u0020الشعارات\u0020والمواقع\u0020الإلكترونية\u0020ومحتوى\u0020محركات\u0020البحث.\u0020صُمّم\u0020النظام\u0020لمنشآت\u0020الأعمال\u0020في\u0020دولة\u0020الإمارات\u0020العربية\u0020المتحدة\u0020بمختلف\u0020أحجامها،\u0020الصغيرة\u0020والمتوسطة\u0020والكبيرة،\u0020ويعمل\u0020بالعربية\u0020والإنجليزية.\u0020ويكفي\u0020مدير\u0020تسويق\u0020واحد\u0020لإدارته،\u0020دون\u0020الحاجة\u0020إلى\u0020فريق\u0020كامل.","inLanguage":"ar","isPartOf":{"@id":"https://mubinflow.ae/#website"},"publisher":{"@id":"https://quotesdone-technologies.ae/#organization"}},{"@type":"FAQPage","@id":"https://mubinflow.ae/ar/marketing.html#faq","inLanguage":"ar","isPartOf":{"@id":"https://mubinflow.ae/#website"},"mainEntity":[{"@type":"Question","name":"ماذا\u0020يغطي\u0020MubinFlow\u0020-\u0020Marketing\u0020للشركة؟","acceptedAnswer":{"@type":"Answer","text":"يغطي\u0020MubinFlow\u0020-\u0020Marketing\u0020احتياجات\u0020الشركة\u0020التسويقية\u0020في\u0020نظام\u0020واحد:\u0020منشورات\u0020التواصل\u0020الاجتماعي،\u0020والإعلانات،\u0020والشعارات،\u0020والمواقع\u0020الإلكترونية،\u0020ومحتوى\u0020SEO\u0020و\u0020GEO.\u0020يُكتب\u0020محتوى\u0020SEO\u0020لبحث\u0020Google\u0020،\u0020أما\u0020محتوى\u0020GEO\u0020فيُكتب\u0020للإجابات\u0020التي\u0020تقدمها\u0020المساعدات\u0020الذكية.\u0020وقد\u0020بُني\u0020MubinFlow\u0020-\u0020Marketing\u0020للشركات\u0020في\u0020دولة\u0020الإمارات\u0020بجميع\u0020أحجامها،\u0020بالعربية\u0020والإنجليزية."}},{"@type":"Question","name":"هل\u0020توافق\u0020شركتنا\u0020على\u0020العمل\u0020التسويقي\u0020قبل\u0020استخدامه؟","acceptedAnswer":{"@type":"Answer","text":"نعم.\u0020تعتمدون\u0020كل\u0020عمل\u0020قبل\u0020استخدامه،\u0020سواء\u0020أكان\u0020منشورًا\u0020أم\u0020إعلانًا\u0020أم\u0020شعارًا\u0020أم\u0020موقعًا\u0020إلكترونيًا\u0020أم\u0020محتوى\u0020للبحث.\u0020وتطّلعون\u0020كذلك\u0020على\u0020ما\u0020أُنجز\u0020وعلى\u0020تكلفته،\u0020فيتمكن\u0020المالكون\u0020والمديرون\u0020من\u0020متابعة\u0020أعمال\u0020التسويق\u0020في\u0020شركتهم\u0020من\u0020داخل\u0020نظام\u0020MubinFlow\u0020-\u0020Marketing."}},{"@type":"Question","name":"كيف\u0020نبدأ\u0020مع\u0020MubinFlow\u0020-\u0020Marketing\u0020؟","acceptedAnswer":{"@type":"Answer","text":"اختاروا\u0020«ابدؤوا\u0020استخدام\u0020MubinFlow\u0020-\u0020Marketing\u0020»\u0020لفتح\u0020تطبيق\u0020العملاء،\u0020حيث\u0020تسجل\u0020شركتكم\u0020الدخول\u0020إليه\u0020وتبدأ\u0020من\u0020هناك.\u0020ينقلكم\u0020هذا\u0020الزر\u0020مباشرة\u0020إلى\u0020التطبيق،\u0020وليس\u0020إلى\u0020نموذج\u0020تواصل\u0020أو\u0020إلى\u0020حجز\u0020عرض\u0020توضيحي.\u0020وقد\u0020بُني\u0020MubinFlow\u0020-\u0020Marketing\u0020للشركات\u0020في\u0020دولة\u0020الإمارات،\u0020باللغتين\u0020العربية\u0020والإنجليزية."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MubinFlow","item":"https://mubinflow.ae/ar/"},{"@type":"ListItem","position":2,"name":"نظام\u0020MubinFlow\u0020-\u0020Marketing\u0020للتسويق\u0020المتكامل\u0020في\u0020الإمارات","item":"https://mubinflow.ae/ar/marketing.html"}]}]}</script>
+type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://quotesdone-technologies.ae/#organization","name":"QuotesDone\u0020Technologies","url":"https://quotesdone-technologies.ae/","logo":"https://quotesdone-technologies.ae/apple-touch-icon.png","legalName":"QuotesDone\u0020Technologies","areaServed":"AE","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"identifier":{"@type":"PropertyValue","name":"DET\u0020Dubai\u0020Trader\u0020Licence","value":"1633275"},"sameAs":["https://www.instagram.com/quotesdone.technologies","https://www.linkedin.com/company/quotesdone/","https://www.tiktok.com/@quotesdone.technologies","https://youtube.com/@quotesdone.technologies","https://www.facebook.com/share/1Bm84ttJGy/"],"foundingDate":"2026-06-25","founder":{"@type":"Person","@id":"https://quotesdone-technologies.ae/#founder","name":"Ahmad\u0020Alzain","alternateName":"أحمد\u0020الزين","jobTitle":"Founder,\u0020QuotesDone\u0020Technologies","sameAs":["https://quotesdone-technologies.ae/company/"]},"contactPoint":{"@type":"ContactPoint","contactType":"customer\u0020service","availableLanguage":["en","ar"],"url":"https://mubinflow.ae/en/contact.html"},"brand":{"@id":"https://mubinflow.ae/#brand"}},{"@type":"Brand","@id":"https://mubinflow.ae/#brand","name":"MubinFlow","logo":"https://mubinflow.ae/icon-512.png"},{"@type":"WebSite","@id":"https://mubinflow.ae/#website","name":"MubinFlow","url":"https://mubinflow.ae/","inLanguage":["en","ar"],"publisher":{"@id":"https://quotesdone-technologies.ae/#organization"}},{"@type":"WebPage","@id":"https://mubinflow.ae/ar/marketing.html#webpage","url":"https://mubinflow.ae/ar/marketing.html","name":"نظام\u0020MubinFlow\u0020-\u0020Marketing\u0020للتسويق\u0020المتكامل\u0020في\u0020الإمارات","description":"يُعد\u0020MubinFlow\u0020-\u0020Marketing\u0020نظامًا\u0020متكاملًا\u0020لأعمال\u0020التسويق\u0020في\u0020الشركات،\u0020من\u0020منشورات\u0020التواصل\u0020الاجتماعي\u0020والإعلانات\u0020إلى\u0020الشعارات\u0020والمواقع\u0020الإلكترونية\u0020ومحتوى\u0020محركات\u0020البحث.\u0020صُمّم\u0020النظام\u0020لمنشآت\u0020الأعمال\u0020في\u0020دولة\u0020الإمارات\u0020العربية\u0020المتحدة\u0020بمختلف\u0020أحجامها،\u0020الصغيرة\u0020والمتوسطة\u0020والكبيرة،\u0020ويعمل\u0020بالعربية\u0020والإنجليزية.\u0020ويكفي\u0020مدير\u0020تسويق\u0020واحد\u0020لإدارته،\u0020دون\u0020الحاجة\u0020إلى\u0020فريق\u0020كامل.","inLanguage":"ar","isPartOf":{"@id":"https://mubinflow.ae/#website"},"publisher":{"@id":"https://quotesdone-technologies.ae/#organization"}},{"@type":"FAQPage","@id":"https://mubinflow.ae/ar/marketing.html#faq","inLanguage":"ar","isPartOf":{"@id":"https://mubinflow.ae/#website"},"mainEntity":[{"@type":"Question","name":"ماذا\u0020يغطي\u0020MubinFlow\u0020-\u0020Marketing\u0020للشركة؟","acceptedAnswer":{"@type":"Answer","text":"يغطي\u0020MubinFlow\u0020-\u0020Marketing\u0020احتياجات\u0020الشركة\u0020التسويقية\u0020في\u0020نظام\u0020واحد:\u0020منشورات\u0020التواصل\u0020الاجتماعي،\u0020والإعلانات،\u0020والشعارات،\u0020والمواقع\u0020الإلكترونية،\u0020ومحتوى\u0020SEO\u0020و\u0020GEO.\u0020يُكتب\u0020محتوى\u0020SEO\u0020لبحث\u0020Google\u0020،\u0020أما\u0020محتوى\u0020GEO\u0020فيُكتب\u0020للإجابات\u0020التي\u0020تقدمها\u0020المساعدات\u0020الذكية.\u0020وقد\u0020بُني\u0020MubinFlow\u0020-\u0020Marketing\u0020للشركات\u0020في\u0020دولة\u0020الإمارات\u0020بجميع\u0020أحجامها،\u0020بالعربية\u0020والإنجليزية."}},{"@type":"Question","name":"هل\u0020توافق\u0020شركتنا\u0020على\u0020العمل\u0020التسويقي\u0020قبل\u0020استخدامه؟","acceptedAnswer":{"@type":"Answer","text":"نعم.\u0020تعتمدون\u0020كل\u0020عمل\u0020قبل\u0020استخدامه،\u0020سواء\u0020أكان\u0020منشورًا\u0020أم\u0020إعلانًا\u0020أم\u0020شعارًا\u0020أم\u0020موقعًا\u0020إلكترونيًا\u0020أم\u0020محتوى\u0020للبحث.\u0020وتطّلعون\u0020كذلك\u0020على\u0020ما\u0020أُنجز\u0020وعلى\u0020تكلفته،\u0020فيتمكن\u0020المالكون\u0020والمديرون\u0020من\u0020متابعة\u0020أعمال\u0020التسويق\u0020في\u0020شركتهم\u0020من\u0020داخل\u0020نظام\u0020MubinFlow\u0020-\u0020Marketing."}},{"@type":"Question","name":"كيف\u0020نبدأ\u0020مع\u0020MubinFlow\u0020-\u0020Marketing\u0020؟","acceptedAnswer":{"@type":"Answer","text":"اختاروا\u0020«ابدؤوا\u0020استخدام\u0020MubinFlow\u0020-\u0020Marketing\u0020»\u0020لفتح\u0020تطبيق\u0020العملاء،\u0020حيث\u0020تسجل\u0020شركتكم\u0020الدخول\u0020إليه\u0020وتبدأ\u0020من\u0020هناك.\u0020ينقلكم\u0020هذا\u0020الزر\u0020مباشرة\u0020إلى\u0020التطبيق،\u0020وليس\u0020إلى\u0020نموذج\u0020تواصل\u0020أو\u0020إلى\u0020حجز\u0020عرض\u0020توضيحي.\u0020وقد\u0020بُني\u0020MubinFlow\u0020-\u0020Marketing\u0020للشركات\u0020في\u0020دولة\u0020الإمارات،\u0020باللغتين\u0020العربية\u0020والإنجليزية."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MubinFlow","item":"https://mubinflow.ae/ar/"},{"@type":"ListItem","position":2,"name":"نظام\u0020MubinFlow\u0020-\u0020Marketing\u0020للتسويق\u0020المتكامل\u0020في\u0020الإمارات","item":"https://mubinflow.ae/ar/marketing.html"}]},{"@type":"SoftwareApplication","@id":"https://mubinflow.ae/ar/marketing.html#service","url":"https://mubinflow.ae/ar/marketing.html","inLanguage":"ar","provider":{"@id":"https://quotesdone-technologies.ae/#organization"},"description":"يُعد\u0020MubinFlow\u0020-\u0020Marketing\u0020نظامًا\u0020متكاملًا\u0020لأعمال\u0020التسويق\u0020في\u0020الشركات،\u0020من\u0020منشورات\u0020التواصل\u0020الاجتماعي\u0020والإعلانات\u0020إلى\u0020الشعارات\u0020والمواقع\u0020الإلكترونية\u0020ومحتوى\u0020محركات\u0020البحث.\u0020صُمّم\u0020النظام\u0020لمنشآت\u0020الأعمال\u0020في\u0020دولة\u0020الإمارات\u0020العربية\u0020المتحدة\u0020بمختلف\u0020أحجامها،\u0020الصغيرة\u0020والمتوسطة\u0020والكبيرة،\u0020ويعمل\u0020بالعربية\u0020والإنجليزية.\u0020ويكفي\u0020مدير\u0020تسويق\u0020واحد\u0020لإدارته،\u0020دون\u0020الحاجة\u0020إلى\u0020فريق\u0020كامل.","name":"MubinFlow\u0020-\u0020Marketing","applicationCategory":"BusinessApplication"}]}</script>
 <!-- mf-harden:start -->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">

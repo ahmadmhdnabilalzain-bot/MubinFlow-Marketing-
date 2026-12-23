@@ -65,3 +65,12 @@ test('a founder missing from the company still fails the gate', () => {
   assert.match(said, /founder/);
   assert.match(said, /foundingDate/);
 });
+
+test('the founder\'s page is the filed one, none when none is filed', () => {
+  const filed = { name: 'Owner Co', url: 'https://owner.example/',
+    founder: 'A Person', 'founder-page': 'https://owner.example/people/a' };
+  assert.deepEqual(orgOf({ ...ctx, org: filed }).founder.sameAs,
+    ['https://owner.example/people/a']);
+  const { 'founder-page': _no, ...without } = filed;
+  assert.equal(orgOf({ ...ctx, org: without }).founder.sameAs, undefined);
+});

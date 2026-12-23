@@ -1237,6 +1237,17 @@
     "ref": "the owner, 23 December 2026"
    },
    "key": "org.brand-of"
+  },
+  {
+   "id": "f108-mxzs95s0",
+   "area": "business",
+   "say": "https://quotesdone-technologies.ae/company/",
+   "at": "2026-12-23T07:00:00.000Z",
+   "source": {
+    "kind": "link",
+    "ref": "https://quotesdone-technologies.ae/company/"
+   },
+   "key": "org.founder-page"
   }
  ],
  "documents": [

@@ -1,8 +1,9 @@
 {
   "org-complete": [
     "item 47: Organization lacks foundingDate, founder and",
-    "contactPoint. The owner has not given these facts; none is",
-    "invented (ruling 5)."
+    "contactPoint. The owner gave the founder and founding date (4zw)",
+    "and they are on file; this hand-made build does not carry them.",
+    "The website build does."
   ],
   "offer-schema": [
     "item 49: no Service or SoftwareApplication offer. No pricing model",

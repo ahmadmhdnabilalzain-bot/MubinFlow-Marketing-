@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { framed, rings, shot } from './lib/site-build/story/shot.mjs';
 import { partFor } from './lib/site-build/story/parts.mjs';
-import { records, zoom } from './lib/site-build/story/records.mjs';
+import { records } from './lib/site-build/story/records.mjs';
 import { toldHome } from './lib/site-build/story/styles.mjs';
 
 const pic = (w, h) => ({ src: 's.webp', small: 'h.webp', half: w / 2, w, h,
@@ -100,10 +100,21 @@ test('a row rests on whole phones with a clear part of the next', () => {
     + '(100cqi - 1.25rem)/1.35)'));
 });
 
-test('a long row is shown whole or from where it is read', () => {
-  const screen = pic(1600, 1000);
-  assert.match(zoom([0.2, 0.4, 0.05, 0.03], screen), /--zw:240%/);
-  const wide = [0.2, 0.4, 0.68, 0.05];
-  assert.match(zoom(wide, screen), /--zw:160%;--zx:-28\.8%/);
-  assert.match(zoom(wide, screen, true), /--zx:-44\.0%/);
+test('a desk screen on a record is whole on a phone too', () => {
+  assert.doesNotMatch(CSS, /--z[wxy]|\.sty-wide \.sty-glass\{aspect-ratio/);
+});
+
+test('the walked row closes at its end with no empty space', () => {
+  assert.ok(CSS.includes('max(var(--walk),min(0px,100cqi - 100%))'));
+  assert.ok(CSS.includes('min(calc(-1*var(--walk)),max(0px,100% - 100cqi))'));
+});
+
+test('a phone screen in a set or a collage is never drawn small', () => {
+  const read = (f) => fs.readFileSync(new URL(`./lib/site-build/story/${f}`,
+    import.meta.url), 'utf8');
+  assert.match(read('story.css'), /inline-size:max\(34%,13\.5rem\)/);
+  assert.match(read('story.css'), /inline-size:max\(29%,13\.5rem\)/);
+  assert.match(read('story.css'), /:has\(\.sty-phone\)\{min-block-size:28rem/);
+  assert.match(read('story-product.css'),
+    /\.sty-collage\{grid-template-columns:minmax\(0,18rem\)/);
 });

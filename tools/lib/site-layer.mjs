@@ -111,7 +111,7 @@ function pageNodes(spec, pg) {
     itemListElement: pg.crumbs.map(([name, item], i) => ({
       '@type': 'ListItem', position: i + 1, name, item: abs(spec, item) })) });
   if (pg.service) out.push({ '@type': 'Service', '@id': `${url}#service`,
-    inLanguage: pg.lang, provider: { '@id': id.org }, ...pg.service });
+    url, inLanguage: pg.lang, provider: { '@id': id.org }, ...pg.service });
   return out;
 }
 

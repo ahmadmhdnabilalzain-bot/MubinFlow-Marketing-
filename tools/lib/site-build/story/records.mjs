@@ -13,26 +13,6 @@ const KEY = { claim: 'recordClaim', person: 'recordClient',
  * that has passed the language's gate. */
 const label = (id, lang, words) => said(words, lang, KEY[id] ?? id);
 
-// on a phone a desk screen is read close, round its shared value
-const ZOOM = 2.4;
-const TALL = 1;
-const FITS = 0.92;
-/** The style that brings `box` into a square window. A short value is
- * read close; a long row is shown smaller and, where it still does not
- * fit, from the side the language is read from. */
-export function zoom(box = [0.4, 0.2, 0, 0], pic, rtl = false) {
-  const [x, y, w, h] = box;
-  // never so far out that the window is left empty below the screen
-  const z = Math.max(Math.min(ZOOM, FITS / w), TALL * pic.w / pic.h, 1);
-  const high = z * pic.h / pic.w;
-  const at = (v, most) => Math.min(Math.max(v, 0), Math.max(most, 0));
-  const start = rtl ? (x + w + 0.02) * z - 1 : (x - 0.02) * z;
-  const left = at(w * z > FITS ? start : (x + w / 2) * z - 0.5, z - 1);
-  const top = at((y + h / 2) * high - TALL / 2, high - TALL);
-  return `--zw:${(z * 100).toFixed(0)}%;--zx:${(-left * 100).toFixed(1)
-  }%;--zy:${(-top * 100).toFixed(1)}%`;
-}
-
 /** `quiet` holds the lines already under an earlier screen, when every
  * record is on show at once: the same sentence is not printed again. */
 function view(v, story, p, quiet) {
@@ -40,13 +20,13 @@ function view(v, story, p, quiet) {
   const marks = (v.marks?.[p.lang] ?? []).map((b) => within(b, pic.box));
   const line = story.lines?.[v.line]?.[p.lang] ?? '';
   const desk = v.device === 'desk';
+  // a desk screen is shown whole at every width, never cut at an edge
   const picture = shot(pic, { alt: line, over: rings(marks),
-    sizes: desk ? '(min-width: 64rem) 62vw, 240vw'
+    sizes: desk ? '(min-width: 64rem) 62vw, 100vw'
       : '(min-width: 64rem) 20vw, 80vw' });
-  return `<figure class="sty-view sty-${desk ? 'wide' : 'mine'}"${desk
-    ? ` style="${zoom(marks[0], pic,
-      p.lang === 'ar')}"` : ''}><div class="sty-glass">${
-    picture}</div>${caption(line, quiet)}</figure>`;
+  return `<figure class="sty-view sty-${desk ? 'wide' : 'mine'}">`
+    + `<div class="sty-glass">${picture}</div>${caption(line, quiet)
+    }</figure>`;
 }
 
 function caption(line, quiet) {

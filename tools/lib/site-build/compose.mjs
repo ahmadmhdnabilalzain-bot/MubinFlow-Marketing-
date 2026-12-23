@@ -15,6 +15,7 @@ import { toldHome } from './story/styles.mjs';
 import { scriptOf, withScript } from './pages/script.mjs';
 import { NEEDS_FILE } from './pages/needs.mjs';
 import { kindOf } from './pages/kind.mjs';
+import { productOf } from './pages/product-facts.mjs';
 import { serverFile } from './pages/server.mjs';
 import { urlOf } from './inputs.mjs';
 import { orgOf } from './org.mjs';
@@ -85,19 +86,29 @@ function faqIn(ctx, file) {
   return faq.length ? { faq } : {};
 }
 
+/** What a product page tells search engines: the product by its name and
+ * the page's own words, with no price and no offer. */
+function productIn(page, ctx, description) {
+  if (kindOf(page, ctx) !== 'product') return {};
+  return { service: { '@type': 'SoftwareApplication', description,
+    name: productOf(page, ctx).name,
+    applicationCategory: 'BusinessApplication' } };
+}
+
 /** The technical layer spec of the whole site. */
 export function siteSpec(ctx, list) {
   const pages = list.map(({ page, lang, file }) => {
     const seo = page.copy.seo;
     const ar = lang === 'ar';
     // privacy and terms are not what an assistant is asked to read
+    // markup may only say what the page shows (SEO gate 51): its own
+    // first paragraph, not the separate meta description
+    const description = page.doc[lang].lead.find((n) => n.k === 'p')?.t
+      ?? (ar ? seo.descriptionAr : seo.descriptionEn);
     return { path: urlOf(file), lang, core: kindOf(page, ctx) !== 'legal',
       ...faqIn(ctx, file),
       title: ar ? seo.titleAr : seo.titleEn,
-      // markup may only say what the page shows (SEO gate 51): its own
-      // first paragraph, not the separate meta description
-      description: page.doc[lang].lead.find((n) => n.k === 'p')?.t
-        ?? (ar ? seo.descriptionAr : seo.descriptionEn),
+      description, ...productIn(page, ctx, description),
       ...(page.key === 'home' ? { home: true, homeLabel: ctx.brand }
         : { crumbs: [[ctx.brand, urlOf(ctx.pages[0].files[lang])],
           [ar ? seo.titleAr : page.name, urlOf(file)]] }),

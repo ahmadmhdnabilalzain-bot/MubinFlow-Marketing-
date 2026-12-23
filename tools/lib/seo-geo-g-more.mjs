@@ -74,8 +74,14 @@ export const brandHub = (site) => {
 };
 
 const SERVICE = /\/(services?|products?|solutions?)\/[^/]+\/?$/;
+// the builder names its pages per order (/en/marketing.html), so a
+// product page is also known by the markup it carries for itself
+const PRODUCT = /^(Service|Product|SoftwareApplication)$/;
+const offers = (pg) => SERVICE.test(pg.path) || (pg.p.ldAll ?? [])
+  .some((n) => String(n['@id'] ?? '').endsWith(`${pg.path}#service`)
+    && [n['@type']].flat().some((t) => PRODUCT.test(t)));
 export const faqPresent = (site) => indexable(site)
-  .filter((pg) => SERVICE.test(pg.path)).filter((pg) => !pg.p.faq?.length)
+  .filter(offers).filter((pg) => !pg.p.faq?.length)
   .map((pg) => msg(pg.url, 'a service or product page has no FAQ: Q and '
     + 'A pairs mirror the way people ask an AI'));
 
