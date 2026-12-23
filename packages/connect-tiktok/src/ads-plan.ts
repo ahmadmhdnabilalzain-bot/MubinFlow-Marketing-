@@ -105,8 +105,13 @@ Ans<{ made: Made }> {
   return marketingOk({ made: { spec, s: s.value, targets, ...why } });
 }
 
-const daysOf = (s: { start: string; end: string }) => Math.max(1,
-  Math.ceil((Date.parse(s.end) - Date.parse(s.start)) / 86_400_000));
+const DAY_MS = 86_400_000, DUBAI_MS = 4 * 3_600_000;
+/** The calendar days in Dubai a schedule touches: a daily budget may
+ * be spent in full on each, a part day included. */
+const daysOf = (s: { start: string; end: string }) => {
+  const day = (ms: number) => Math.floor((ms + DUBAI_MS) / DAY_MS);
+  return day(Date.parse(s.end) - 1) - day(Date.parse(s.start)) + 1;
+};
 
 function judge(spec: Spec, s: Settings) {
   const c = spec.common, goal = GOALS[c.objective];

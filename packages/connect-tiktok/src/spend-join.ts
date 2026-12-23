@@ -25,7 +25,8 @@ export const ADS_GRANT = ADS_GRANTS[0];
 export const NO_ADS = "this link does not include ad reporting; "
   + "reconnect with ad access";
 
-type Ans = Promise<MarketingAnswer<{ spend: SpendEntry[] },
+type Ans = Promise<MarketingAnswer<{ spend: SpendEntry[];
+  notRead: { what: string; why: string }[] },
   MarketingConnectorCode>>;
 type Asked = { platform?: string; from?: string; to?: string;
   advertiserId?: string; account?: string };
@@ -47,7 +48,9 @@ export function tiktokReadSpend(ctx: TtCtx,
       AdSpendInput);
     if (!r.ok) return r;
     const e = entriesOf(r.read.rows);
-    return e.ok ? marketingOk({ spend: e.spend })
+    // What the reader could not read goes with the figures.
+    return e.ok ? marketingOk({ spend: e.spend,
+      notRead: r.read.notRead })
       : marketingRefuse("platform-error", e.why);
   };
 }
