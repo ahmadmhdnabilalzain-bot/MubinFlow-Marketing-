@@ -16,9 +16,9 @@ import { exchangeBusinessCode } from "./signin-business";
 import { makeState, takeState } from "./signin-state";
 
 export const ADS_PLATFORM = "tiktok-ads";
-/** Source: "Marketing API Authentication", advertiser authorisation
- * address (business-api.tiktok.com/portal/docs/
- * marketing-api-authentication/v1.3), read 2026-12-11. */
+/** The advertiser authorisation address. Not confirmed against
+ * TikTok's page: check it against the address the app's own settings
+ * give before the first client signs in. */
 const AUTHORIZE = "https://business-api.tiktok.com/portal/auth";
 type Link = Parameters<MarketingConnector["link"]>;
 const bad = (m: string) => marketingRefuse("invalid-input", m);
