@@ -55,3 +55,17 @@ describe("round 2: a spike needs enough comments and people", () => {
     }
   });
 });
+
+describe("round 2: either window can carry a volume signal", () => {
+  const hour = (h: number, n: number, from: number): SpikeComment[] =>
+    Array.from({ length: n }, (_, i) => ({ id: `c${from + i}`,
+      platform: "instagram", subject: "p", text: "nice",
+      at: new Date(Date.parse(NOW) - (h * 60 + 10) * 60_000).toISOString(),
+      author: `u${(from + i) % 5}` }));
+  it("keeps a three-hour rise when the last hour is thin", () => {
+    // two in the last hour, nine from five people over three hours
+    const cs = [...hour(2, 4, 0), ...hour(1, 3, 4), ...hour(0, 2, 7)];
+    expect(find(cs)[0]!.signals).toEqual(["volume"]);
+    expect(find(cs)[0]!.level).toBe(1);
+  });
+});

@@ -108,12 +108,12 @@ function quorum(cs: readonly SpikeComment[], now: number, hours: number):
 const tail = (a: readonly number[], n: number) => a.slice(a.length - n);
 
 function volumeLevel(counts: readonly number[], b: SpikeBaseline):
-  { tripped: boolean; sustained: boolean; lastHour: boolean } {
+  { lastHour: boolean; threeHours: boolean; sustained: boolean } {
   const over3 = (n: number) => n > b.hourlyMean * SPIKE_VOLUME_FACTOR;
   const p95 = (n: number) => n > b.hourlyP95;
   const last = counts[counts.length - 1]!;
-  const tripped = over3(last) || tail(counts, 3).every(p95);
-  return { tripped, lastHour: over3(last), sustained: counts.length >= 6
+  return { lastHour: over3(last), threeHours: tail(counts, 3).every(p95),
+    sustained: counts.length >= 6
     && tail(counts, 6).every((n) => over3(n) || p95(n)) };
 }
 
@@ -136,9 +136,9 @@ function judgeSubject(subject: string, cs: readonly SpikeComment[],
   const topics = [...new Set(hits.map((h) => h.topic))];
   const voices = [...new Set(cs.flatMap((c) => c.voice ?? []))];
   const signals: SpikeSignal[] = [];
-  // the hour that tripped alone, or the three that tripped together
-  const enough = vol.lastHour ? quorum(cs, now, 1) : quorum(cs, now, 3);
-  if (vol.tripped && enough) signals.push("volume");
+  // the last hour or the three hours, each with its own quorum
+  if ((vol.lastHour && quorum(cs, now, 1))
+    || (vol.threeHours && quorum(cs, now, 3))) signals.push("volume");
   if (negativity(cs, now, o.baseline) && quorum(cs, now, 3)) {
     signals.push("negativity");
   }
