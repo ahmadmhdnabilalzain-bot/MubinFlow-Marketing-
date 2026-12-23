@@ -38,3 +38,13 @@ export const COMPONENT_SHOWS = {
 export const DRAWN_CURSORS = ['y2k-bunny', 'y2k-cherry', 'kitty', 'peepers',
   'butterfly', 'eyes', 'bit-pencil', 'spring-chain', 'y2k-arrow',
   'bit-heart', 'y2k-heart-arrow', 'y2k-star'];
+
+/** Blender templates, by what each may show. The gems and tower ones
+ * refuse to build a stone or a tower of their own. */
+export const TEMPLATE_SHOWS = {
+  'tpl_turntable.py': 'the order\'s own model file, turning',
+  'tpl_gems.py': 'a supplied stone model in close-up, or nothing',
+  'tpl_tower.py': 'refused: it builds a tower from shapes',
+  'tpl_title.py': 'a title shaped from a font file',
+  'tpl_util.py': 'light, camera and render settings; no piece',
+};

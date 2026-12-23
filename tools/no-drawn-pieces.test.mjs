@@ -1,0 +1,44 @@
+// One list also covers the Blender templates, the environment worlds and
+// the effect names: a new one that is not listed fails here (5ad).
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { tsImport } from 'tsx/esm/api';
+import { DRAWN_VALUES } from './lib/drawn-objects.mjs';
+
+const ROOT = new URL('..', import.meta.url).pathname;
+const ts = (p) => tsImport(path.join(ROOT, p), import.meta.url);
+const refused = (block) => Object.keys(DRAWN_VALUES[block].values);
+const unlisted = (names, ...lists) => names.filter((n) =>
+  !lists.some((l) => l.includes(n)));
+
+test('every Blender template is on the list', async () => {
+  const { TEMPLATE_SHOWS } = await import('./lib/own-pieces.mjs');
+  const found = fs.readdirSync(path.join(ROOT, 'packages/edit/engines/'
+    + 'blender')).filter((f) => /^tpl_.*\.py$/.test(f));
+  assert.ok(found.length >= 4);
+  assert.deepEqual(unlisted(found, Object.keys(TEMPLATE_SHOWS)), []);
+  assert.deepEqual(unlisted(['tpl_new.py'], Object.keys(TEMPLATE_SHOWS)),
+    ['tpl_new.py']);
+});
+
+test('every environment world is listed or refused', async () => {
+  const { WORLD_SHOWS } = await import('./lib/own-pieces-web.mjs');
+  const { FAMILY_IDS } = await ts('packages/env-scenes/src/types.ts');
+  const { PAGE_WORLDS } = await ts('packages/env-scenes/src/web-blocks.ts');
+  assert.deepEqual(unlisted([...FAMILY_IDS], Object.keys(WORLD_SHOWS),
+    refused('env-scene')), []);
+  assert.deepEqual(unlisted([...PAGE_WORLDS], Object.keys(WORLD_SHOWS)),
+    []);
+});
+
+test('every effect name is listed or refused', async () => {
+  const { EFFECT_SHOWS } = await import('./lib/own-pieces-web.mjs');
+  const fx = await ts('packages/site-shaders/src/index.ts');
+  const names = [...fx.PRESET_NAMES, ...fx.MARKETING_EFFECT_NAMES];
+  assert.deepEqual(unlisted(names, Object.keys(EFFECT_SHOWS),
+    refused('fx-piece')), []);
+  assert.deepEqual(unlisted([...fx.FX_PIECE_NAMES],
+    Object.keys(EFFECT_SHOWS)), []);
+});

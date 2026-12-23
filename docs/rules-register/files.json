@@ -39296,7 +39296,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/site-workspace/tests/look.test.ts"
+    "packages/site-workspace/tests/look.test.ts",
+    "packages/site-workspace/tests/starter-look.test.ts"
    ]
   },
   {
@@ -39306,11 +39307,9 @@
    "words": [
     "// never shown."
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/site-workspace/tests/starter-look.test.ts"
    ]
   },
   {
@@ -39339,7 +39338,7 @@
    "check": "code",
    "evidence": [
     "packages/site-workspace/tests/look.test.ts",
-    "packages/site-workspace/tests/starters.test.ts"
+    "packages/site-workspace/tests/starter-look.test.ts"
    ]
   },
   {

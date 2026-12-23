@@ -67,6 +67,21 @@ describe("an unchanged starter at the build", () => {
   });
 });
 
+describe("a starter's modelling scripts", () => {
+  it("copies no script that imports one left behind", () => {
+    const got = seed(tree, packs,
+      "web-developer/templates/blender-products-starter");
+    const have = new Set(got.copied.map((f) => path.basename(f, ".py")));
+    const gone = got.skipped.filter((f) => f.endsWith(".py"))
+      .map((f) => path.basename(f, ".py"));
+    const broken = got.copied.filter((f) => f.endsWith(".py"))
+      .filter((f) => gone.some((m) => !have.has(m) && new RegExp(
+        `^(from|import) ${m}\\b`, "m").test(
+        readFileSync(path.join(tree.root, f), "utf8"))));
+    expect(broken).toEqual([]);
+  });
+});
+
 describe("a starter's drawings", () => {
   it("its only SVG files are film grain", async () => {
     const { globSync } = await import("node:fs");

@@ -50,6 +50,19 @@ export const STARTER_SHOWS = {
     + 'domgl-starter hero-glass-starter kinetic-starter micro-starter'),
 };
 
+/** Environment worlds a page may place; the rest are in the drawn
+ * values and refused. */
+export const WORLD_SHOWS = all('sky, water and land', 'sky coast dunes '
+  + 'terrain');
+
+/** Effect names by what each may show; the drawn ones are refused. */
+export const EFFECT_SHOWS = {
+  ...all('the order\'s own pictures as cards', 'gallery tunnel tilt '
+    + 'marquee carousel helix'),
+  ...all('light, colour and texture', 'grain mesh noise chroma film '
+    + 'beams wobble glow'),
+};
+
 /** Style sheets are layout, type and colour only; by folder. */
 export const SHEET_FOLDERS = [
   'tools/lib/site-build', 'tools/lib/site-build/blocks',

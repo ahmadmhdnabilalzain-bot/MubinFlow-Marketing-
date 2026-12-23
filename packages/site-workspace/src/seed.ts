@@ -13,11 +13,11 @@ const FROM = /^[a-z0-9][a-z0-9-]*(\/[A-Za-z0-9._@()[\]-]+)+$/;
 export type Seeded = { copied: string[]; skipped: string[] };
 
 /** Files of a starter that draw an object in code (5ad, 4sf, 4tn):
- * modelling scripts, built models and renders of them. The starter's
+ * modelling scripts, built models and renders of them, and the bake and
+ * still scripts that only work on what those build. The starter's
  * camera, loading, lighting and physics code is still copied. */
 export const DRAWN_FILES: Record<string, RegExp> = {
-  "blender-products-starter": new RegExp("^(blender/(bottle|lantern|phone|"
-    + "build|textures)\\.py|public/(models|posters)/)"),
+  "blender-products-starter": /^(blender\/|public\/(models|posters)\/)/,
   "cap-physics-starter": /^src\/(pile-example\.js|lib\/items\.js)$/,
   "cap-perf-starter": /^public\/poster-\w+\.webp$/,
   "cap-depth-starter": /^public\/art\//,
