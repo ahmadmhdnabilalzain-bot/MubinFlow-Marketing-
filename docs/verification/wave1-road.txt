@@ -58,3 +58,16 @@ Item 3. The hourly alarm pass is queued for clients only: the
 operator's own books (settings, invoice numbers) are holders of
 records, not clients. On the real host: a client, those books,
 putPasses; one alarm-pass unit, the client's (1 passed).
+
+Item 4. Each test below was run, then the code it guards was
+broken once and the test failed:
+- e2e-agency: every recorded stage named and reached.
+- host call-back: a signed one pays the order; an unsigned one
+  does not (failed when a bad signature was taken as done).
+- pilot drive: nothing real without the file (failed: instagram).
+- pilot decisions: entered as that person (failed: another name).
+- outside tools: one real order of each type on the host (4 of 4
+  failed with the holds removed).
+- vendor gate: the bound the host gives (failed: 100 for 450).
+- picture: a forced failed assert still stopped the worker.
+- stale lock: its temporary folders are removed (0 left).

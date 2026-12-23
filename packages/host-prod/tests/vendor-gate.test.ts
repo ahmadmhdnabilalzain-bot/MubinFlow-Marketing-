@@ -1,4 +1,3 @@
-import fs from "node:fs";
 import { describe, expect, it } from "vitest";
 import { hostTakes, inflightOf, videoGate, VIDEO_INFLIGHT_DEFAULT }
   from "../src/vendor-gate";
@@ -51,12 +50,5 @@ describe("the host's vendor gate (W-CAPACITY round 2)", () => {
     await Promise.all(Array.from({ length: 40 }, () =>
       m.generate(req, "/tmp")));
     expect(seen.peak).toBeLessThanOrEqual(10);
-  });
-
-  it("the orchestrator's bound is the month's, not 100", () => {
-    const src = fs.readFileSync(new URL("../src/services.ts",
-      import.meta.url), "utf8");
-    expect(src).toContain("maxRuns: MONTH_MAX_RUNS");
-    expect(src).not.toMatch(/maxRuns: 100/);
   });
 });
