@@ -2,6 +2,7 @@
 // and the proof that the card really draws what a person would see.
 import { MODES, rect, SCREEN } from './screen.mjs';
 import { drawRefusal } from './guards.mjs';
+import { stamp } from './names.mjs';
 
 const grab = (size, x = 0, y = 0) => ['-f', 'x11grab', '-video_size',
   size, '-i', `:99+${x},${y}`];
@@ -47,7 +48,8 @@ export function recorder(m) {
   let now = null;
   async function start() {
     if (now) throw new Error(`already recording ${now.name}`);
-    const name = `rec-${String(m.count += 1).padStart(3, '0')}-${m.mode}`;
+    const n = String(m.count += 1).padStart(3, '0');
+    const name = `rec-${stamp(m.clock())}-${m.lane}-${n}-${m.mode}`;
     const file = `${m.dir}/${name}.mp4`;
     const child = m.x.spawn('ffmpeg', recordArgs(m.mode, file));
     now = { name: `${name}.mp4`, child, at: m.clock() };

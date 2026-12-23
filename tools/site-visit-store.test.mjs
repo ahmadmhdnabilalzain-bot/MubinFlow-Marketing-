@@ -5,7 +5,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { keeper, list, place } from './lib/visit/agent/keeper.mjs';
+import { keeper } from './lib/visit/agent/keeper.mjs';
+import { list, place } from './lib/visit/agent/shelf.mjs';
 import { fetchKept, listKept, sum, upload } from './lib/visit/kept.mjs';
 import { rentKeeper, volume, VOLUME } from './lib/visit/store.mjs';
 import { keep, store } from './lib/visit/keep-cli.mjs';
@@ -60,7 +61,7 @@ test('the store machine: CPU, our volume, idle end, own name', async () => {
 test('a store that never answers is ended', async () => {
   const ended = [];
   let now = 0;
-  await assert.rejects(store('z', { health: async () => ({ waiting: 1 }),
+  await assert.rejects(store('z', { health: async () => ({ waiting: 1 }), 
     rentKeeper: async () => ({ id: 'p' }), sleep: async () => {},
     clock: () => (now += 60_000),
     terminate: async (id) => ended.push(id) }), /not ready/);
@@ -82,10 +83,11 @@ test('a file goes in by parts, is checked, listed and fetched', () =>
     const file = path.join(tmp, 'rec.mp4');
     fs.writeFileSync(file, Buffer.from('0123456789'.repeat(100)));
     const s = { id: 'x', token: 'k' };
-    const got = await upload(s, 'site-a', file, via, 64);
+    const got = await upload(s, 'site-a', file, 'l', via, 64);
     assert.equal(got.sha256, await sum(file));
     assert.deepEqual(await listKept(s, 'site-a', via), [{ site: 'site-a',
-      name: 'rec.mp4', bytes: 1000, sha256: got.sha256 }]);
+      name: 'rec.mp4', bytes: 1000, sha256: got.sha256,
+      at: (await listKept(s, 'site-a', via))[0].at }]);
     assert.equal(list(root).length, 1);
     const out = fs.mkdtempSync(path.join(tmp, 'out-'));
     const back = await fetchKept(s, 'site-a/rec.mp4', out, via);

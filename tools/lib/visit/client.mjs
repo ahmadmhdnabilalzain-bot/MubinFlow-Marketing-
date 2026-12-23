@@ -68,8 +68,10 @@ export async function call(s, cmd, args = {}, fetchFn = fetch) {
 
 /** Fetches a file of the machine, taking up where a broken one stopped. */
 export async function fetchFile(s, name, dir, fetchFn = fetch) {
-  const file = path.join(dir, path.basename(name));
+  const kept = path.join(dir, path.basename(name));
+  const file = `${kept}.part`;
   fs.rmSync(file, { force: true });
+  fs.writeFileSync(file, '');
   let whole = Infinity;
   let have = 0;
   for (let go = 0; go < 8 && have < whole; go++) {
@@ -85,5 +87,6 @@ export async function fetchFile(s, name, dir, fetchFn = fetch) {
     } catch { /* cut off: asked again from here */ }
   }
   if (have < whole) throw new Error(`${name} came only in part`);
-  return file;
+  fs.renameSync(file, kept);
+  return kept;
 }

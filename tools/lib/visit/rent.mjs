@@ -48,7 +48,8 @@ export const bundle = () => execFileSync('tar', ['czf', '-', '-C', AGENT,
   '.'], { maxBuffer: 1e7 }).toString('base64');
 
 export function deployInput({ card, name, token, idleMs, now }) {
-  const env = { VISIT_TOKEN: token, VISIT_BOOT: bundle(), VISIT_API: API,
+  const env = { VISIT_LANE: name.replace(PREFIX, ''),
+    VISIT_TOKEN: token, VISIT_BOOT: bundle(), VISIT_API: API,
     NVIDIA_DRIVER_CAPABILITIES: 'all',
     ...(idleMs ? { VISIT_IDLE_MS: String(idleMs) } : {}) };
   return { cloudType: 'SECURE', gpuCount: 1, gpuTypeId: card, name,

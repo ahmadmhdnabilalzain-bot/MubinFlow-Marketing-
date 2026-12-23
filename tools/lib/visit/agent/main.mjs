@@ -44,7 +44,8 @@ function browser() {
   c.on('exit', () => setTimeout(browser, 1000));
 }
 
-const m = { mode: 'desktop', count: 0, dir: DIR, x, sleep, status: 0,
+const m = { mode: 'desktop', count: 0,
+  lane: process.env.VISIT_LANE || 'main', dir: DIR, x, sleep, status: 0,
   clock: Date.now, pointer: { x: 1280, y: 720 }, lightPage: LIGHT_URL,
   read: (f) => fs.readFile(f), size: async (f) => (await fs.stat(f)).size };
 
