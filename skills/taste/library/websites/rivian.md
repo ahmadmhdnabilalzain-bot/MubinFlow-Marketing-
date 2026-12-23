@@ -5,7 +5,7 @@
 - Kind: an electric car maker: home, model pages, lineup, configurator
 - Business and audience: buyers of electric trucks and SUVs
 - Source: the owner's reference list (rule 5af); Oui Will, as the list
-  says (not checked against the maker)
+  says (the maker's name is the list's)
 - Seen: 2026-12-23, live, RTX 4090: desktop (page drawn 2560 x 1440),
   phone, tablet. No 3D vehicle model and no sound
 - Store: kept rivian: rec-067 (desktop, teaser home), rec-078 (desktop,

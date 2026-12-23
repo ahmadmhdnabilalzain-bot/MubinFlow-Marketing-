@@ -355,6 +355,9 @@ builds' facts and the prices.
 | Tablet, ten a second | 8 | 8 |
 | Earlier lane, one a second | 35 | 20 |
 
+Read again by lane r1: desktop 257 of 257 sheets, phone 31 of 31 sheets,
+tablet 8 of 8 sheets, return visit 37 of 37 sheets.
+
 Close-ups at thirty a second: gate link, menu open, menu word, page
 change from the menu, menu close, "Next Build", button, contact row,
 words leaving; "View build" at ten.
