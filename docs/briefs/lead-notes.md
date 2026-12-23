@@ -355,3 +355,5 @@ two approval lines, lines listed by w-comments and w-positioning.
 - A lane that waits for others is idle: give the checker its own sites.
 - When a test passes here and fails online, copy the online conditions one
   at a time; if none shows it, make the test say why and run it there.
+- A test that is green only where Claude is signed in is asking a real
+  model. The guard in tests/journeys/no-live-model.ts names it.

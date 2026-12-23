@@ -20,11 +20,11 @@ token is counted as four characters unless a line says it was measured.
 - No date presses the work (LEDGER 5ae); second wave and whole-order briefs
 - Regenerate the pool, register and gap index after the joins
 
-Ingest journal: 725 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 726 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-4962 sources, 27915 KB.
+4962 sources, 27916 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -45,7 +45,7 @@ Ingest journal: 725 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 ## Common knowledge copied into it
 
 1786 sources (10621 KB) are common to every service and copied into this one;
-2386 (12463 KB) are shared with some services; 790 (4831 KB) are this
+2386 (12463 KB) are shared with some services; 790 (4832 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
