@@ -86,7 +86,10 @@ async function onPod(t: Timeline, ro: RenderOptions, o: RemoteOptions,
   const gw = o.gateway;
   const jobs = o.jobs ?? (o.http ? undefined : paidJobsDir());
   await reapPods({ ...o, jobs });
-  const work = claim(jobs, jobs ? workKey(t, o, ctx, x) : "");
+  const key = jobs ? workKey(t, o, ctx, x) : "";
+  let work = claim(jobs, key);
+  // the same edit running twice at once: the second pod is recorded too
+  if (jobs && !work.held) work = claim(jobs, `${key}-${randomUUID()}`);
   try {
     const had = await collect(o, ro, work, x.stills);
     if (had) return had;
@@ -136,13 +139,15 @@ async function buy(t: Timeline, ro: RenderOptions, o: RemoteOptions,
   let done: Done;
   const note = (more: object) => work.put({ kind: KIND, id,
     name: `mf-${id}`, media, ...more });
+  // recorded from the first upload on, and again as it goes
+  media.save = () => note({});
   try {
     const url = await stageJob(t, ro, o, ctx, x, id, media);
     if (typeof url !== "string") {
       await unstage(gw, media.in);
+      work.drop();
       return url;
     }
-    note({});
     done = await runPod(o, ro, id, url, x.stills, note);
   } catch (e) {
     // a pod that may be running still reads its inputs

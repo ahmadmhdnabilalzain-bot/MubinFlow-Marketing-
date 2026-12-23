@@ -168,11 +168,15 @@ async function send(d: RunpodDeps, j: FilmJob, bytes: Uint8Array,
   const input = { video_url: shared,
     result_put_url: slot.put, ...(j.fps ? { fps: j.fps } : {}),
     ...(j.longSide ? { long_side: j.longSide } : {}) };
+  // noted before it is sent: a run killed now does not buy it again
+  open.put({ unknown: true });
   const sub = await call(d, "POST", `${BASE}/${d.endpointId}/run`, {
     input, policy: { executionTimeout: 1_200_000, ttl: 3_600_000 } });
   if (!sub.ok) {
-    if (sub.chargeUnknown) open.put({ unknown: true });
-    else await discard(d, [shared, slot.get]);
+    if (!sub.chargeUnknown) {
+      open.drop();
+      await discard(d, [shared, slot.get]);
+    }
     return sub;
   }
   const sent = { id: String(sub.j.id), get: slot.get, shared };

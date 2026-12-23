@@ -45,7 +45,7 @@ function read(file) {
 }
 
 const busy = new Set();
-const NONE = { rec: null, put() {}, drop() {}, done() {} };
+const NONE = { rec: null, held: false, put() {}, drop() {}, done() {} };
 
 /** Takes the record of one piece of work. While this process or another
  * live one is on it, a second identical call gets an empty claim (two
@@ -59,6 +59,7 @@ export function claim(dir, key) {
   busy.add(file);
   return {
     rec,
+    held: true,
     put: (next) => saveWhole(file, JSON.stringify(
       { at: Date.now(), ...next, pid: process.pid })),
     drop: () => fs.rmSync(file, { force: true }),

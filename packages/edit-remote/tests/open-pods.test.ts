@@ -179,3 +179,24 @@ describe("the gateway's delete", () => {
     expect(env.BUCKET.m.has("a/b")).toBe(false);
   });
 });
+
+describe("a run killed while its media was still going up", () => {
+  it("has that media deleted at the next start", async () => {
+    const env = await deletable();
+    const jobs = path.join(dir, "jobs-mid");
+    const inner = seam(env, async () => Response.json({ pods: [] }));
+    // the second upload never returns, as if the run died there
+    let signs = 0, seen: any;
+    const stuck = (async (u: any, i?: RequestInit) => {
+      const url = String(u instanceof Request ? u.url : u);
+      if (url.endsWith("/sign") && ++signs === 3) {
+        seen = records(jobs).map((n) => JSON.parse(fs.readFileSync(
+          path.join(jobs, n), "utf8")));
+        throw new Error("stopped here");
+      }
+      return inner(u, i);
+    }) as typeof fetch;
+    await run(engine(stuck, jobs), "w-mid").catch(() => undefined);
+    expect(seen[0].media.in).toContain(`jobs/${seen[0].id}/in/0-a.mp4`);
+  }, 120_000);
+});

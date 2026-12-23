@@ -153,21 +153,25 @@ function answerOf(s: any, id: string, key: string): FilmAnswer {
 async function submit(deps: FilmDeps, key: string, base: string,
   input: object, open: Claim): Promise<{ id: string } | FilmAnswer> {
   let sub;
+  // noted before it is sent: a run killed now does not buy it again
+  open.put({ unknown: true });
   try {
     sub = await deps.http({ method: "POST", url: `${base}/run`,
       headers: head(key), body: JSON.stringify({ input,
         policy: { executionTimeout: 600_000, ttl: 1_800_000 } }) });
   } catch (e) {
-    if (mayHaveBeenTaken(e)) open.put({ unknown: true });
+    if (!mayHaveBeenTaken(e)) open.drop();
     return no("failed", scrub("runpod film: the submit went out and no "
       + `answer came; it may have been accepted (${
         (e as Error)?.message ?? e})`, key));
   }
-  if (sub.status === 401 || sub.status === 403) return no("refused",
-    "runpod did not accept the key");
+  if (sub.status === 401 || sub.status === 403) {
+    open.drop();
+    return no("refused", "runpod did not accept the key");
+  }
   const j = json(sub.body);
   if (sub.status > 299 || !j?.id) {
-    if (sub.status >= 500) open.put({ unknown: true });
+    if (sub.status >= 300 && sub.status < 500) open.drop();
     return no("failed",
       `runpod film: the submit answered HTTP ${sub.status}`);
   }

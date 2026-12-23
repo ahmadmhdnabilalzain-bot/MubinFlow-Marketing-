@@ -2,7 +2,7 @@
 // each (tools/lib/paid-jobs.mjs). A run that is killed leaves its
 // record: the next one finds the pod, ends it, and keeps what it made
 // for collection.
-import { claim, openJobs, alive } from "../../../tools/lib/paid-jobs.mjs";
+import { claim, openJobs } from "../../../tools/lib/paid-jobs.mjs";
 import { findPod, terminatePod, type PodSpec } from "./runpod";
 import { unstage, type Media } from "./stage";
 import type { Gateway, Http } from "./gateway";
@@ -18,7 +18,8 @@ export type ReapOptions = { gateway: Gateway; jobs?: string | undefined;
 export async function reapPods(o: ReapOptions): Promise<string[]> {
   const ended: string[] = [];
   for (const r of openJobs(o.jobs, KIND)) {
-    if (!r.orphan && alive(r.pid)) continue;
+    // the claim refuses a record that a live run is working on; a pid
+    // used again after a restart does not hide one
     const c = claim(o.jobs, r.key);
     if (!c.rec) continue;
     try {

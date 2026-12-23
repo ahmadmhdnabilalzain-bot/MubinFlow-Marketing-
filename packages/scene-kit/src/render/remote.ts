@@ -106,12 +106,14 @@ Promise<{ id: string; s: Status }> {
     }
   }
   let sub;
+  // noted before it is sent: a run killed now does not buy it again
+  open.put({ unknown: true });
   try {
     sub = await call(d, "POST", `${BASE}/${d.endpointId}/run`, { input,
       policy: { executionTimeout: d.maxWaitMs ?? 900_000,
         ttl: 1_800_000 } });
   } catch (e) {
-    if (mayHaveBeenTaken(e)) open.put({ unknown: true });
+    if (!mayHaveBeenTaken(e)) open.drop();
     throw e;
   }
   const id = String(sub.id);

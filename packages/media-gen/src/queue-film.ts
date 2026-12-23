@@ -8,7 +8,7 @@ import {
   errorWords, keyRefused, providerWords, scrub, unknownCharge,
 } from "./answer";
 import {
-  claim, heldUnknown, jobKey, mayHaveBeenTaken, unknownWords,
+  claim, heldUnknown, jobKey, mayHaveBeenTaken, unknownWords, type Claim,
 } from "../../../tools/lib/paid-jobs.mjs";
 import { bookEnd } from "../../../tools/lib/usage.mjs";
 import type { Fault } from "./fault-types";
@@ -72,8 +72,7 @@ export async function runQueued(c: CallContext, s: QueueSpec, name: string,
     const auth = { authorization: `Key ${c.key}` };
     const had = open.rec?.job as PaidJob | undefined;
     const got = had ? await resumeQueued(c, s, name, had, join)
-      : await submit(c, s, name, join, auth, (a) =>
-        open.put({ job: a }), () => open.put({ unknown: true }));
+      : await submit(c, s, name, join, auth, open);
     // collected, or ended at the provider: nothing is left to look up
     if (got.ok || !got.chargeUnknown) open.drop();
     return got;
@@ -84,7 +83,9 @@ export async function runQueued(c: CallContext, s: QueueSpec, name: string,
 
 async function submit(c: CallContext, s: QueueSpec, name: string,
   join: QueueJoin | undefined, auth: Record<string, string>,
-  accepted: (a: PaidJob) => void, unknown: () => void): Promise<Done> {
+  open: Claim): Promise<Done> {
+  // noted before it is sent: a run killed now does not buy it again
+  open.put({ unknown: true });
   const put = await submitOnce(c, { method: "POST", url: s.submitUrl,
     headers: { ...s.headers, ...auth }, body: JSON.stringify(s.body),
     ...(s.meter ? { meter: s.meter } : {}) },
@@ -93,10 +94,11 @@ async function submit(c: CallContext, s: QueueSpec, name: string,
     const f = submitFailed(name, c.key, put.fault);
     const taken = put.fault.status === undefined
       ? mayHaveBeenTaken(put.fault.message) : put.fault.status >= 500;
-    if (f.chargeUnknown && taken) unknown();
+    if (!(f.chargeUnknown && taken)) open.drop();
     return f;
   }
   const sub = put.response;
+  if (sub.status < 500 && sub.status >= 300) open.drop();
   if (sub.status === 401 || sub.status === 403) {
     return keyRefused(name, "");
   }
@@ -105,7 +107,7 @@ async function submit(c: CallContext, s: QueueSpec, name: string,
   if (!a || ![a.status, a.result, a.cancel].every((u) =>
     onHost(u, s.hosts))) return providerWords(
     `${name} ${errorWords(sub, c.key)}`);
-  accepted(a);
+  open.put({ job: a });
   return waitFor(c, s, name, auth, a, join);
 }
 

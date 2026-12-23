@@ -1,7 +1,7 @@
 export const UNKNOWN_HOLD_MS: number;
 export type PaidRecord = { at: number; pid: number; kind?: string;
   id?: string; unknown?: boolean; [more: string]: any };
-export type Claim = { rec: PaidRecord | null;
+export type Claim = { rec: PaidRecord | null; held: boolean;
   put(next: Record<string, unknown>): void; drop(): void; done(): void };
 export function paidJobsDir(env?: Record<string, string | undefined>):
   string;

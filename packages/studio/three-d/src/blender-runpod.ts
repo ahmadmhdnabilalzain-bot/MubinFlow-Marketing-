@@ -130,6 +130,8 @@ export function modelJob(job: object) {
 
 /** Sends a job once and records it. */
 async function send(d: RunpodShotDeps, input: object, open: Claim) {
+  // noted before it is sent: a run killed now does not buy it again
+  open.put({ unknown: true });
   try {
     const sub = await runpodCall(d, "POST",
       `${BASE}/${d.endpointId}/run`, { input, policy: {
@@ -137,7 +139,7 @@ async function send(d: RunpodShotDeps, input: object, open: Claim) {
     open.put({ id: String(sub.id) });
     return String(sub.id);
   } catch (e) {
-    if (mayHaveBeenTaken(e)) open.put({ unknown: true });
+    if (!mayHaveBeenTaken(e)) open.drop();
     throw e;
   }
 }
