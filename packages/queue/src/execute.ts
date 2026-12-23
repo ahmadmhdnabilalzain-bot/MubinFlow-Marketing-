@@ -165,7 +165,8 @@ async function finish(d: ExecDeps, u: Unit, h: Handler, plan: Plan,
  * handler could not take stays untold, and a later claim tells it. */
 export async function stopped(d: ExecDeps, u: Unit, cause: string) {
   const h = d.handlers[u.kind];
-  const took = h && await Promise.resolve(h.gaveUp?.(u, cause))
+  // a kind with no handler here has nothing to write
+  const took = !h || await Promise.resolve(h.gaveUp?.(u, cause))
     .then(() => true, () => false);
   if (took) await taken(d.db, u.id).catch(() => undefined);
   await d.onStopped?.(u, cause).catch(() => undefined);

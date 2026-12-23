@@ -6,7 +6,9 @@ import {
   TIKTOK_LEVELS, tiktokChoiceFault, type TiktokChoice,
 } from "@payroll/marketing-connect-zernio";
 import type { ServiceRecords } from "./records";
-import { tell, type ContentPiece, type Run } from "./schedule-core";
+import {
+  POSTS, tell, type ContentPiece, type PostResult, type Run,
+} from "./schedule-core";
 import * as say from "./schedule-order-texts";
 
 export const ASKS = "tiktok-post-ask";
@@ -26,14 +28,21 @@ export const choiceOf = (records: ServiceRecords, client: string,
   order: string, piece: string) => records.get<SavedChoice>(CHOICES,
   keyOf(client, order, piece));
 
-/** The client's posts put to them, soonest first, each with its choice
- * once saved. */
-export async function waitingPosts(records: ServiceRecords, client: string):
-  Promise<(TiktokAsk & { choice?: SavedChoice })[]> {
-  const all = (await records.list<TiktokAsk>(ASKS))
-    .map((x) => x.value).filter((a) => a.client === client)
+const sent = async (records: ServiceRecords, a: TiktokAsk) =>
+  (await records.get<PostResult>(POSTS, keyOf(a.client, a.order, a.piece)))
+    ?.state === "posted";
+
+/** The client's posts still to go out, soonest first, each with its
+ * choice once saved. */
+export async function waitingPosts(records: ServiceRecords, client: string,
+  now: string): Promise<(TiktokAsk & { choice?: SavedChoice })[]> {
+  const ahead = (await records.list<TiktokAsk>(ASKS))
+    .map((x) => x.value).filter((a) => a.client === client
+      && a.publishAt > now)
     .sort((a, b) => a.publishAt.localeCompare(b.publishAt));
-  return Promise.all(all.map(async (a) => {
+  const open: TiktokAsk[] = [];
+  for (const a of ahead) if (!await sent(records, a)) open.push(a);
+  return Promise.all(open.map(async (a) => {
     const choice = await choiceOf(records, client, a.order, a.piece);
     return { ...a, ...(choice ? { choice } : {}) };
   }));
@@ -73,10 +82,13 @@ async function ask(r: Run, x: ContentPiece) {
   const video = x.media?.[0]?.contentType.startsWith("video/") ?? false;
   const username = r.s.linked.find((a) => a.accountId === accountId)
     ?.username ?? "TikTok";
-  await r.e.records.put(ASKS, keyOf(r.client, r.order, x.id), {
+  const key = keyOf(r.client, r.order, x.id);
+  const had = await r.e.records.get<TiktokAsk>(ASKS, key);
+  await r.e.records.put(ASKS, key, {
     client: r.client, order: r.order, piece: x.id, accountId, username,
     caption: x.caption, video, publishAt,
-    allowed: await allowedOf(r, accountId, video) } satisfies TiktokAsk);
+    allowed: had?.accountId === accountId ? had.allowed
+      : await allowedOf(r, accountId, video) } satisfies TiktokAsk);
   await tell(r, `tiktok-ask/${accountId}`, say.tiktokChoices(username));
 }
 

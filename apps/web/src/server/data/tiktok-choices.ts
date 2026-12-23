@@ -36,7 +36,8 @@ export async function tiktokPosts(seat: Seat):
   const m = await mine(seat);
   if (!m.ok) return m;
   const { worker, records, client } = m.value;
-  return yes(await worker.waitingPosts(records, client));
+  return yes(await worker.waitingPosts(records, client,
+    new Date().toISOString()));
 }
 
 /** Saves one post's choices under the person's own name; the answer is

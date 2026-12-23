@@ -45,7 +45,7 @@ describe("a TikTok post with no choice yet", () => {
     await r.tick("2026-12-21T06:20:00.000Z");
     expect(r.queue).toEqual([]);
     expect(await asks(r)).toHaveLength(1);
-    const w = await waitingPosts(r.records, C);
+    const w = await waitingPosts(r.records, C, AT);
     expect(w.map((x) => x.piece)).toEqual(["s1", "s2"]);
     expect(w[0]!.allowed.levels).toContain("PUBLIC_TO_EVERYONE");
   });
@@ -72,6 +72,27 @@ describe("a TikTok post with no choice yet", () => {
     expect((await r.records.get<PostResult>(POSTS, `${C}/o1/s1`))?.state)
       .toBe("failed");
     expect(sent(r)).toEqual([]);
+  });
+});
+
+describe("the client's list", () => {
+  it("drops a post once sent or past its time", async () => {
+    const r = await asked();
+    await save(r, "s1");
+    await r.tick("2026-12-21T06:20:00.000Z");
+    await r.drain(AT);
+    const left = async (at: string) =>
+      (await waitingPosts(r.records, C, at)).map((x) => x.piece);
+    expect(await left(AT)).toEqual(["s2"]);
+    expect(await left("2027-02-01T00:00:00.000Z")).toEqual([]);
+  });
+  it("is not read from Zernio again at every tick", async () => {
+    const r = await asked();
+    const reads = () => r.fake.calls.filter((c) =>
+      c.url.includes("publishing-limits")).length;
+    const before = reads();
+    await r.tick("2026-12-21T06:20:00.000Z");
+    expect(reads()).toBe(before);
   });
 });
 
