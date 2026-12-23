@@ -633,7 +633,7 @@
   },
   "website/craft": {
    "files": 1737,
-   "bytes": 11305184
+   "bytes": 11305046
   },
   "logo-and-identity/craft": {
    "files": 911,
@@ -649,7 +649,7 @@
   },
   "social-campaigns/craft": {
    "files": 1694,
-   "bytes": 11152532
+   "bytes": 11152522
   },
   "ugc-photo-video/craft": {
    "files": 1504,
@@ -21467,9 +21467,9 @@
      "crm-bulk-and-flows.md": [
       "CRM bulk loads, list-triggered flows, windows a...",
       "Verified: 2026-12-14 against the vendor pages i...",
-      "c7812ba1821a66a3",
+      "cd15912b448aadb7",
       "craft",
-      7386
+      7376
      ],
      "crm-data-model.md": [
       "Framework: the CRM data model",
@@ -37029,9 +37029,9 @@
      "project-plan.md": [
       "Template: project-plan",
       "Artifact id `project-plan`. Producer: Project M...",
-      "dc2272837e79d1f0",
+      "e37f7c9e020ca64a",
       "craft",
-      5748
+      5610
      ],
      "service-plan.md": [
       "Template: service-plan",

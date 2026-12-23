@@ -114,8 +114,8 @@ Use with [tools](../tools.md) (platform settings),
 
 ## Address normalisation
 
-- Gmail ignores dots in the local part: `johnsmith@gmail.com` and
-  `john.smith@gmail.com` are one mailbox. The rule is for personal
+- Gmail ignores dots in the local part: `jdoe@gmail.com` and
+  `j.doe@gmail.com` are one mailbox. The rule is for personal
   Gmail addresses only; on a company domain hosted at Google, or on
   school accounts, dots do change the address [S31219].
 - So for matching and de-duplication, strip dots from the local part

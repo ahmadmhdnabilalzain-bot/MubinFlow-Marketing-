@@ -35049,6 +35049,78 @@
     "12": 0
    },
    "prefixChanged": []
+  },
+  {
+   "file": "skills/project-manager/templates/project-plan.md",
+   "sha": "e37f7c9e020ca64a",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-23",
+   "before": {
+    "1": 1,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 1,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/crm-email-specialist/frameworks/crm-bulk-and-flows.md",
+   "sha": "cd15912b448aadb7",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-23",
+   "before": {
+    "1": 1,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 1,
+    "2": 0,
+    "3": 5,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
   }
  ]
 }
