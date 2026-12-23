@@ -48,7 +48,8 @@ function guardrailProblems(s, set) {
     out.push('no reference sites and no style direction picked');
   }
   for (const b of s.benchmarks ?? []) {
-    const site = typeof b.url === 'string' && !b.handle;
+    const site = typeof b.url === 'string' && b.url.trim() !== ''
+      && !b.handle;
     const acct = /^@[\w.]{1,60}$/.test(b.handle ?? '') && b.platform
       && !b.url;
     if (!(site || acct) || !b.like) out.push('a reference is a web '
