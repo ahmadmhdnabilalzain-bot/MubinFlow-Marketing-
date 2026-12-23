@@ -22,13 +22,13 @@ One campaign address. Visited:
 
 - Chooser, Chapter I (five stones) and Chapter II (three stones). Names on
   hover: II Stellara, Panthere Tunya, Etnara; I Panthere Kertia
-  (sapphire), Tesselia (ruby), Olorra (emerald), Haryma (yellow). The
-  blue diamond was not hovered.
+  (sapphire), Tesselia (ruby), Olorra (emerald), Haryma (yellow), Kinko
+  (blue diamond: a soft grey halo, C 0:16 to 0:22).
 - Necklace pages: Stellara and Etnara (A), Panthere Tunya (B whole, P),
-  Haryma (B: opening, drawing, first sentence, then closed).
+  Haryma (B 6:58 to 7:25: opening, drawing, first sentence, then X).
 - A necklace page holds more than its own piece: under Tunya come two
   further pieces, Tutti Chaya and Fibria, and a braided ruby, emerald and
-  turquoise necklace, each with words and photographs (B 2:40 to 5:35).
+  turquoise necklace, each with words and photographs (B 2:40 to 5:39).
 - "Menu": the shop's own header slides down over the chooser.
 - Not-found: the shop's page ("Sorry, something went wrong", a red ribbon
   picture, a link home), seen at a wrong address. No campaign one seen.
@@ -44,16 +44,16 @@ One campaign address. Visited:
 
 - A and B: a cookie box and then a country box cover a dimmed chooser; the
   stones and title are already drawn behind them.
-- P (0 to 3.5 s, and again on a reload at 53.5): white screen under the
+- P (1.6 to 3.3 s, and again from 54.4 to 56.3 s): white screen under the
   shop header; in the middle a filled stone-shaped blob with a percent
   counter that changes shape and colour (blue oval, red cushion 73, green
   cushion 94, grey square 99, a tall yellow one at 100), and at the foot
   "Click anywhere to enable sound" with a speaker mark. A panther's head
   plays beside the logo as it leaves.
-- P 3.7 to 5.4 s: "Cartier presents" over drifting window shadows, then
+- P 3.7 to 4.9 s: "Cartier presents" over drifting window shadows, then
   the title. By itself the five Chapter I stones pass across and the three
-  Chapter II stones arrive as a column (5.5 to 7.5 s); "Choose a stone" at
-  7.5 and the chapter buttons at 8.3.
+  Chapter II stones arrive as a column (5.5 to 7.1 s); "Choose a stone" at
+  7.3 and the chapter buttons at 8.3.
 - Once the boxes are closed the visitor can act at once; no start button.
 
 ## 3. Shot list
@@ -66,14 +66,14 @@ Chooser
 - By itself: soft window shadows and light bands drift across the paper.
 - Chapter II: sapphire, emerald, rubellite in a row (a column on phone and
   tablet). Chapter I: sapphire, ruby, emerald, yellow stone, blue diamond.
-- Chapter change: the old row leaves diagonally down and right, the new
-  one drops in from the upper left, about 1.8 s (B 6:24.2 to 6:26); on the
-  phone the columns slide sideways, about 1.6 s (P 1:08.4 to 1:10).
+- Chapter change: the old row leaves down and to the right, the new one
+  drops in from the upper left, about 1.9 s (B 6:24 to 6:26); on the phone
+  the columns slide sideways, about 2 s from the tap (P 67.9 to 70).
 
-Dive (click to the whole necklace 3 to 3.5 s; name by about 4 s)
-- Titles fade out in 0.4 s.
+Dive (click to the whole necklace about 2.5 s; name by 3.7 s; A 1:15.5)
+- The label blurs, then the titles fade out in about 0.45 s.
 - The camera rushes into the chosen stone; neighbours leave the sides.
-- About 1.3 s inside the stone: soft bright facets and dark folds in its
+- About 1.2 s inside the stone: soft bright facets and dark folds in its
   colour.
 - The necklace resolves out of the colour on water-light ground; the
   name, "Scroll to discover" and the white X fade in last.
@@ -86,18 +86,22 @@ Necklace page, in order (from B's full walk of Tunya and A's of Etnara)
 2. Drawing: ragged white patches spread with the scroll until the screen
    is the drawing: necklace on grey paper with ruled lines, the loose
    centre stone beside it, an embossed round seal at the top right. About
-   3 s on a quick scroll, 10 s at a reader's (B 1:13 to 1:23).
+   3 s on a quick scroll, 10 s at a reader's (B 1:13 to 1:23). On the
+   phone one swipe covers the screen in about 0.65 s (P 34.5 to 35.15).
 3. Sentence: one serif sentence, centred, on the pale paper.
-4. Photographs: a full-width one narrowing into margins, then a tall one
-   beside a small caption.
+4. Photographs: a full-width one that rises and widens to the edges,
+   then a tall one beside a small caption.
 5. Colour turn: a cloud of the stone's colour rises from the foot and
-   floods the screen over about 4 to 10 s of reading scroll.
+   floods the screen over about 4 to 10 s of reading scroll (B 2:40 to
+   2:51; A 2:09 to 2:20).
 6. On the colour: Tunya's page opens the next piece (Tutti Chaya, serif
-   statement, workshop photographs, a tray photograph on wood); Stellara's
-   and Etnara's instead show the necklace again from above, lowering into
-   its full shape as you scroll, with words beside it.
-7. Macro: the centre stone very close (A 4:01), then the chooser rises
-   from below while the photograph narrows away.
+   statement, workshop photographs, a tray photograph on wood), then
+   Fibria and the braid (B 2:48 to 5:39). Etnara's and Stellara's say a
+   sentence on the colour, then the necklace comes up from the foot, seen
+   from above, and opens into its full shape.
+7. End: after Tunya a wide photograph of a designer drawing (a still, B
+   5:32 to 5:34 at ten a second) and after Etnara a pink-paper photograph
+   slide away as the chooser rises.
 
 Scroll eases and settles about 1 s after the hand stops.
 
@@ -116,7 +120,7 @@ top-down objects with their own shadows and coloured light.
 - Stones: glossy domes and facets, a hard white highlight, deep colour, and
   a pool of the stone's colour thrown onto the paper (caustic glow).
 - Hover: a ragged ink halo of the stone's colour grows from it in 0.2 to
-  0.4 s (A 1:15.3; 4:43.9) and fades when the pointer leaves.
+  0.4 s (A 4:43.6 to 4:44.2) and fades when the pointer leaves.
 - Water-like light moving over the coloured backgrounds; bright bokeh.
 - Metal and pave diamonds in the necklaces are sharp against blurred ground.
 
@@ -127,7 +131,7 @@ Tunya: #163920 to #88b294 green, then #d8d8d8 paper, then #38583b. Etnara:
 pink and deep burgundy. Stellara: mid and navy blue. Haryma: gold yellow.
 White text on colour, near-black on paper. Tutti Chaya sits on a flat
 #3a5a3c. Small captions in thin grey or dim tone on colour are hard to
-read on the frames (A 3:36; B 2:30).
+read on the frames (A 3:36; B 2:30, 3:23).
 
 ## 7. Type
 
@@ -150,8 +154,8 @@ placed off-grid at different sizes, wide empty paper between.
 ## 9. Menu and moving about
 
 - "Menu" top left drops the shop header (eight items, search, account,
-  location, wishlist, bag) in about 0.4 s; a panther's head then plays
-  beside the logo for some seconds.
+  location, wishlist, bag) in about 0.25 s (A 5:42.65 to 5:42.9); a
+  panther's head then plays beside the logo for some seconds.
 - Chapter I and II buttons: the active one ringed, the other faint;
   "Choose another stone" rides with the cursor over the other.
 - On a necklace page a white X sits top right; scrolling to the end also
@@ -160,12 +164,12 @@ placed off-grid at different sizes, wide empty paper between.
 
 ## 10. Page changes
 
-- Chooser to necklace: the dive above, 3 to 3.5 s; the stone's colour
+- Chooser to necklace: the dive above, about 2.5 s; the stone's colour
   carries it.
-- Necklace back by X: the page fades to white in 0.6 s, the chooser fades
-  in over 0.5 s (B-side timing A 5:36.9 to 5:38).
+- Necklace back by X: the page fades to white in 0.5 s, the chooser fades
+  in over 0.5 s (A 5:37 to 5:38).
 - Necklace back by scrolling: the chooser slides up from below.
-- Chapter to chapter: the stones move across, under 2 s.
+- Chapter to chapter: the stones move across, about 2 s.
 
 ## 11. Buttons, links, cursor
 
@@ -175,7 +179,7 @@ placed off-grid at different sizes, wide empty paper between.
 | Chapter I / II | thin circle | not seen changing | stones slide |
 | Sound | caps | hand | struck through when off |
 | Menu | two lines and word | not seen | shop header drops |
-| X | white square | black square, 0.3 s | fade to white |
+| X | white square | black square, 0.35 s | fade to white |
 | Down arrow | thin ring | not tried | scrolls |
 
 Cursor on the chooser: a thin ring trailing the pointer with "Choose a stone"
@@ -194,14 +198,14 @@ Flat lay photography on coloured sand and paper with a hard soft-edged
 light; a necklace and earrings on a black tray on wood; a bust with a
 craftsman's hands; hands holding a carved emerald and a diamond mesh; a
 loose stone row on fingers; a designer drawing the gouache; extreme macro
-of the centre stone. Film was not seen on the pages walked.
+of the centre stone. No film on the pages walked: the pictures there are
+stills that move only with the scroll.
 
 ## 14. Sound
 
 "Sound" bottom right; a loader line asks for one click to enable it.
 Measured on the tracks, not heard: A has sound from 33 s (the boxes
-closed) to 71 s, then silence; P from 27 to 52 s. Character of the music or
-effects not verified.
+closed) until "Sound" was pressed off at 71 s; P from 27 to 52 s.
 
 ## 15. Words
 
@@ -276,17 +280,15 @@ A cheaper version would show a product grid with prices, a zoom and a fade.
   "book a visit" button on each page, and stay under 6 MB [judgment].
 - Use it as an idea to adapt, never a scene to copy.
 
-## Where this stands
+## Second look
 
-Second look, check-5, 2026-12-23. Not finished; `studied` stays unset.
+W-STUDY-CLOSE, lane r7, 2026-12-23; `studied` stays unset.
 
-- Sheets counted by tools/sheets-seen.mjs: desktop 8 of 97, phone 0 of 24.
-  The counts claimed earlier by check-5 were wrong. Many sheets were
-  opened in lots over eight and do not count as seen. Treat every
-  correction by check-5 above as unverified until the sheets have
-  been opened again, at most eight at once.
-- Corrected: page order and sister pieces, shot list, timings, page
-  changes, buttons, phone opening, words, pictures.
-- Still unseen: the three other Chapter I pages; a tablet walk of a page;
-  the menu's hover; the down arrow; C's foot of page was not reached.
-- Next step: C at ten a second, the missing pages, then the table.
+| Recording | Sheets seen |
+|---|---|
+| Main walks | desktop 97 of 97 sheets, phone 20 of 20 sheets |
+| B and C (one a second) | 36 of 36 sheets |
+
+Still to close on the return visit: the pages of Kertia, Tesselia and Olorra,
+a tablet walk of a page, the menu's hover, the down arrow, the foot of the
+Kinko page, and why the phone page went to white at P 53.5.
