@@ -123,13 +123,15 @@ test('a requirement with no probe is a gap with the ledger wording', () => {
   assert.equal(r.gap, '4lm 9: nothing does it');
 });
 
+// the edit is made on a copy: flow-map.test.mjs reads the real file
+// while this runs
 test('planted: flow.json edited by hand is stale', () => {
-  const f = path.resolve('docs/flow-map/flow.json');
-  const before = fs.readFileSync(f, 'utf8');
-  try {
-    fs.writeFileSync(f, before.replace('"intake"', '"in-take"'));
-    assert.match(flowMapProblems().join('\n'), /differs/);
-  } finally { fs.writeFileSync(f, before); }
+  const real = fs.readFileSync('docs/flow-map/flow.json', 'utf8');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'flow-'));
+  const copy = path.join(dir, 'flow.json');
+  fs.writeFileSync(copy, real.replace('"intake"', '"in-take"'));
+  assert.match(flowMapProblems(undefined, copy).join('\n'), /differs/);
+  fs.rmSync(dir, { recursive: true, force: true });
   assert.deepEqual(flowMapProblems(), []);
 });
 
