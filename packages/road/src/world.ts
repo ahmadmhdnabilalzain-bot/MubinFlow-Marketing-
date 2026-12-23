@@ -38,6 +38,8 @@ export const ROAD_CONFIG: HostConfigInput = {
   vendors: { stripe: { on: true, keySecret: "stripe-key",
     webhookSecret: "stripe-hook" } },
   notifier: { kind: "scripted" },
+  // the origin each connector's return address is made from
+  app: { origin: "https://app.example.test" },
   queue: { leaseMs: 120_000, dailyBudgetMicros: 200_000_000, slots: 6,
     idleMs: 50 },
 };
