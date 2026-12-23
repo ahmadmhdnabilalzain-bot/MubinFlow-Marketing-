@@ -1,9 +1,13 @@
 // Lane shader-b: its looks in one list, their techniques and their rows.
 import type { MarketingLookRow, MarketingTechnique } from "../types";
 import { techniqueOf, type OwnLook } from "./kit";
+import { FABRIC_1 } from "./fabric-1";
+import { GLASS_1 } from "./glass-1";
 import { LIGHT_1 } from "./light-1";
+import { WATER_1 } from "./water-1";
 
-export const SHADER_B: readonly OwnLook[] = [...LIGHT_1];
+export const SHADER_B: readonly OwnLook[] = [...LIGHT_1,
+  ...GLASS_1, ...FABRIC_1, ...WATER_1];
 
 export const SHADER_B_TECHNIQUES: readonly MarketingTechnique[] =
   SHADER_B.map(techniqueOf);
