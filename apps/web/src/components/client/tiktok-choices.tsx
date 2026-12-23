@@ -67,7 +67,7 @@ function Post({ p, l, save, answer }: { p: WaitingPost; l: L; save: Send;
       <Who p={p} l={l} /><Viewers p={p} l={l} /><Commercial p={p} l={l} />
       <label className="flex items-start gap-3 app-t-small">
         <input type="checkbox" name="consent" required className="mt-1" />
-        {w(l, "consent")}</label>
+        <span dir="auto">{w(l, "consent")}</span></label>
       <Button type="submit">{w(l, "save")}</Button>
     </form></Card>;
 }
@@ -81,7 +81,7 @@ export function TiktokChoices({ posts, l, save, answer, about }: {
   return <div data-testid="tiktok-choices" className={"app-scope mx-auto "
     + "grid max-w-3xl gap-4 px-4 pb-24 pt-6 md:px-8"}>
     <h1 className="app-t-h1">{w(l, "title")}</h1>
-    <p className="app-t-lead">{w(l, "lead")}</p>
+    <p dir="auto" className="app-t-lead">{w(l, "lead")}</p>
     {posts.length === 0 ? <p data-testid="empty">{w(l, "empty")}</p> : null}
     {posts.map((p) => <Post key={`${p.order}/${p.piece}`} p={p} l={l}
       save={save} answer={p.piece === about ? said : undefined} />)}
