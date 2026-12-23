@@ -1,0 +1,38 @@
+W-WAVE1 road: live runs of the real code
+
+Item 1. The road from sign-up to the next month's invoice.
+Scripted agents and vendors; no paid call.
+Step 7b stopped with 'expected undefined to be 3' where the
+studio's fetched test media was absent: media_render answered
+'no file .../assets/standin/scene.webm'. CI fetches it first.
+After: pnpm --filter @payroll/marketing-studio assets
+
+✓ tests/meta.test.ts > Meta on the production host > cannot be signed in: th
+✓ tests/road.test.ts > the road > 1 signs up 22ms
+✓ tests/road.test.ts > the road > 2 sets the business up 56ms
+✓ tests/road.test.ts > the road > 3 links X and TikTok through their sign-in
+✓ tests/footage.test.ts > the road's test media > says what to run when the 
+✓ tests/footage.test.ts > the road's test media > is satisfied by a file tha
+✓ tests/leaders.test.ts > the study with Meta on from the start > asks the d
+✓ tests/road.test.ts > the road > 4 is opened and studied 12612ms
+✓ tests/road.test.ts > the road > 5 chooses a tier 75ms
+✓ tests/road.test.ts > the road > 6 pays 37ms
+✓ tests/road.test.ts > the road > 7 plan and calendar 42792ms
+✓ tests/road.test.ts > the road > 7b the piece chain walks 82ms
+✓ tests/road.test.ts > the road > 8 makes a picture and a film 12231ms
+✓ tests/road.test.ts > the road > 9 turns Meta on 172ms
+✓ tests/road.test.ts > the road > 9b a picture is finished 9406ms
+✓ tests/road.test.ts > the road > 9c a film is not finished 23ms
+✓ tests/road.test.ts > the road > 10 four pieces wait 92ms
+✓ tests/road.test.ts > the road > 11 the client answers 65ms
+✓ tests/road.test.ts > the road > 12 publishes at the hours 324ms
+✓ tests/road.test.ts > the road > 13 silence releases 421ms
+✓ tests/road.test.ts > the road > 13b silence is refused 270ms
+✓ tests/road.test.ts > the road > 14 thirty days 11432ms
+✓ tests/road.test.ts > the road > 15 judged and alarmed 3ms
+✓ tests/road.test.ts > the road > 16 alarms are answered 4ms
+✓ tests/road.test.ts > the road > 17 a learning note 5ms
+✓ tests/road.test.ts > the road > 18 the next calendar 11646ms
+✓ tests/road.test.ts > the road > 19 the month is invoiced 37ms
+Test Files  4 passed (4)
+Tests  27 passed (27)
