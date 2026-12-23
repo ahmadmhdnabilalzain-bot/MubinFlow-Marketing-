@@ -162,6 +162,11 @@ export async function replayPatch(fixture = FIXTURE) {
   });
 }
 
+/** Whether the replay showed what it claims: a recording with no reason
+ * in it shows nothing. */
+export const replayPasses = (res, pa) => res.reasons > 0
+  && res.caught === res.reasons && res.stored === 0 && pa.clean;
+
 /** The replay as the text of its report. */
 export function replayText(res) {
   const out = [];
@@ -199,7 +204,8 @@ if (self) {
       ? 'clean' : `NOT clean: ${pa.faults.join(' | ')}`}\n`;
   if (out) fs.writeFileSync(out, text);
   process.stdout.write(text);
-  if (res.caught !== res.reasons || res.stored !== 0 || !pa.clean) {
+  if (res.reasons === 0) console.error('no refusal reason is recorded');
+  if (!replayPasses(res, pa)) {
     process.exitCode = 1;
   }
 }
