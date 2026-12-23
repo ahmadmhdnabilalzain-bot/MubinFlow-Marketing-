@@ -18,8 +18,8 @@ import { formOfWritten, PARALLEL } from './social-order-form.mjs';
 import { filesText } from './social-motion-files.mjs';
 import { motionWords, takes } from './social-script-words.mjs';
 import { fileApproval } from './social-script-approval.mjs';
-import { HeldPiece, heldWords, release, setAside }
-  from './social-held.mjs';
+import { assertFiles, HeldPiece, heldWords, missingFiles, release,
+  setAside } from './social-held.mjs';
 import { claimFaults } from './social-positioning.mjs';
 
 const none = (x) => x === undefined || x === '' ? 'none' : x;
@@ -118,8 +118,10 @@ async function planned(k, c, o, w, id, person) {
   }
   await k.keep(c, o, id, w);
   const r = await k.picture(c, o, id, w, person);
+  const made = assertFiles(k.dir(c, o), id, w, k.asPiece(id, w, r,
+    undefined), r.why);
   await k.samePicture(c, o, id);
-  return { ...k.asPiece(id, w, r, undefined), hook: hookOf(w) };
+  return { ...made, hook: hookOf(w) };
 }
 
 /** A piece that cannot go on is set aside alone; the rest go on. */
@@ -157,6 +159,9 @@ export function scriptSeams(k) {
         return { ok: true, pieces, ...(win ? { winners: win } : {}) };
       } catch (e) { return { ok: false, message: String(e.message) }; }
     },
+    /** The piece's files that are not on disk: asked before the client
+     * is shown anything. */
+    missing: async (c, o, p) => missingFiles(k.dir(c, o), p.id, p.files),
     /** A held piece taken up again, alone: nothing when its words still
      * claim what nothing on file holds. */
     async retake(c, o, p) {

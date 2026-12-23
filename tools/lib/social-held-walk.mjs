@@ -24,7 +24,7 @@ const post = (n, text) => ({ kind: 'post', platform: 'instagram',
 const WRITTEN = [post(6, 'We collect on Monday.'),
   post(7, 'Open 9 hours a day.'), post(8, 'We return it pressed.')];
 
-async function rig(brief, written = WRITTEN) {
+async function rig(brief, written = WRITTEN, maker) {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'walk-'));
   process.env.MARKETING_ZIPS_DIR = path.join(work, 'zips');
   const records = memoryRecords(), fakes = standIns(), told = [];
@@ -35,7 +35,8 @@ async function rig(brief, written = WRITTEN) {
       return p; } };
   const wiring = await socialOrderWiring({ records, model: 'stand-in',
     agents, base: path.join(work, 'base'),
-    jobsRoot: path.join(work, 'jobs'), pictures: fakes.pictures,
+    jobsRoot: path.join(work, 'jobs'),
+    pictures: maker ? maker(fakes.pictures) : fakes.pictures,
     motion: fakes.motion, genPorts: async () => fakes.film,
     describe: fakes.describe, arabicGate: standInArabic,
     catalogue: 'CATALOGUE', briefOf: async () => structuredClone(brief) });
@@ -50,10 +51,10 @@ async function rig(brief, written = WRITTEN) {
 }
 
 // pays for an order of these written posts and runs it to its first stop
-async function started(written, more = {}) {
+async function started(written, more = {}, maker, runs = [1, 25, 1]) {
   const brief = { business: 'Palm Laundry', sector: 'laundry in Ajman',
     goals: 'weekly pick-ups', tone: 'plain', days: [] };
-  const { records, fakes, env } = await rig(brief, written);
+  const { records, fakes, env } = await rig(brief, written, maker);
   const row = JOBS.find((j) => j.id === 'social-order');
   let now = Date.parse('2026-12-23T06:00:00Z');
   const tick = async (hours) => { now += hours * 3_600_000;
@@ -76,9 +77,7 @@ async function started(written, more = {}) {
   await S.confirmSocialBrief(records, C, O, brief);
   await S.markSocialPaid(records, C, O, testPayment({ client: C, order: O,
     amount: 30000, id: 'walk', nowMs: now }));
-  await tick(1);
-  await tick(25);
-  await tick(1);
+  for (const hours of runs) await tick(hours);
   return { brief, records, tick, seen };
 }
 
@@ -106,6 +105,29 @@ export async function walkWordsFirst() {
       kind: 'script-approve' });
     await tick(1);
     out.now = await seen();
+  };
+  return out;
+}
+
+// the maker gives no file for the first view until `mend` is set
+export async function walkNoFile() {
+  const state = { asked: 0, mend: false };
+  const maker = (real) => async (a) => {
+    if (a.prompt.includes('view 6') && !state.mend) { state.asked += 1;
+      return { standIn: true, why: 'the maker did not answer' }; }
+    return real(a);
+  };
+  // stopped right after the month is made: one miss so far
+  const { tick, seen } = await started([WRITTEN[0], WRITTEN[2]], {},
+    maker, [1, 25]);
+  const look = async () => ({ ...await seen(), asked: state.asked });
+  const out = { first: await look() };
+  await tick(1);
+  out.later = await look();
+  out.pass = async (hours, mend = false) => {
+    state.mend ||= mend;
+    await tick(hours);
+    out.now = await look();
   };
   return out;
 }

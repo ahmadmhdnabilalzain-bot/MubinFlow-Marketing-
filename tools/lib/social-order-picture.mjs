@@ -77,7 +77,8 @@ export function pictureSteps({ make, finish, dir, standIns, cover,
     // a cover of the client's own screens is drawn free, never bought
     const r = pre ?? await cover?.(c, o, w) ?? await shot();
     // no cover, no piece: nothing more is made or laid out on a stand-in
-    if (!pre && r.standIn && !standIns) return r;
+    // (and none on a maker that gave no picture at all)
+    if (!pre && (!r.bytes || (r.standIn && !standIns))) return r;
     // a slide's scene is made from the real cover as it was shot, its
     // screens still blank, never from a stand-in
     const keep = (name, what, mk) => paidFor(fileOf(name, what), mk);

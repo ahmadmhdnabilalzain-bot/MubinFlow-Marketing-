@@ -5,6 +5,7 @@ import { isFilm } from './social-film.mjs';
 import { monthWriter } from './social-order-next.mjs';
 import { inPiece } from './generation-lift.mjs';
 import { withActions } from './actions.mjs';
+import { assertFiles } from './social-held.mjs';
 import { orSetAside, scriptPiece, scriptSeams }
   from './social-order-script.mjs';
 
@@ -30,7 +31,7 @@ export function makingDoors(k) {
     const r = await take(c, o, id, w, person);
     await samePicture(c, o, id);
     const m = await madeFilm(c, o, id, w, r.bytes);
-    return asPiece(id, m.w, r, m.film);
+    return assertFiles(dir(c, o), id, w, asPiece(id, m.w, r, m.film), r.why);
   };
   const script = scriptSeams({ writeMonth, picture, pictured, madeFilm,
     keep, forPiece,

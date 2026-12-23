@@ -53,6 +53,8 @@ export type SocialPiece = {
    * on file holds. It has no caption and no file, and the client reads
    * only that it is still being worked on. */
   blocked?: string[];
+  /** Blocked because the maker gave no file, and how often it has. */
+  noFile?: boolean; misses?: number;
   /** A video only: the writer's script, shown to the client before
    * the video is made (4xa). A static or a carousel has none. */
   script?: Words;
@@ -197,6 +199,9 @@ export interface SocialOrderPorts {
   facts(client: string, order: string): Promise<SocialFacts>;
   /** The parts of who buys that nobody has said yet. */
   buyerGaps?(client: string, order: string): Promise<string[]>;
+  /** The piece's files that are not on disk and readable. */
+  missing?(client: string, order: string, piece: SocialPiece):
+  Promise<string[]>;
   /** A blocked piece taken up again, alone; nothing while its words
    * still cannot go. */
   retake?(client: string, order: string, piece: SocialPiece):

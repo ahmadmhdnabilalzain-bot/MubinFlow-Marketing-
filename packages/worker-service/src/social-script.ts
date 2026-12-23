@@ -62,10 +62,11 @@ export const scripted = (set: readonly SocialPiece[]): SocialPiece[] =>
 /** What a planned piece carries into the record: a video with a
  * script waits for it (`check: "script"`), the rest are checked now. */
 export function planned(p: SocialPiece, at: string, deadline: string):
-  Pick<PieceState, "check" | "scripting" | "reasons" | "checkedAt"> {
+  Pick<PieceState,
+  "check" | "scripting" | "reasons" | "checkedAt" | "misses"> {
   // a blocked piece is filed for our team by the check, once
   if (p.blocked) return { check: "returned", reasons: [...p.blocked],
-    checkedAt: at };
+    checkedAt: at, ...(p.noFile ? { misses: 1 } : {}) };
   return p.script
     ? { check: "script", scripting: { text: { ...p.script },
       status: "open", openedAt: at, deadline, edits: 0 } }

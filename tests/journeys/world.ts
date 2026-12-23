@@ -189,7 +189,8 @@ export async function payAndStart(w: World, t: {
 const AR_LINE = "خبز طازج كل صباح";
 const wrote = { kind: "post" as const, platform: "instagram",
   day: "2026-12-28", picture: "Loaves on marble in morning light",
-  caption: { en: "Fresh bread, ready by 8 am.", ar: AR_LINE },
+  // no time or figure: the order has none on file, so none is claimed
+  caption: { en: "Fresh bread, ready each morning.", ar: AR_LINE },
   hashtags: ["#UAE", "#Dubai"] };
 
 /** The production seams, records and matrix over the host's database;
@@ -206,7 +207,13 @@ async function socialWiring(h: Awaited<ReturnType<typeof host>>,
       p: object) => p, revise: async (_b: unknown, p: { caption: {
       en: string; ar: string } }, req: string) => ({ ...p, caption: {
       en: `${p.caption.en} (${req})`, ar: p.caption.ar } }) };
-  return (await socialOrderWiring({ arabicGate: standInArabic,
+  const { standInPng } = await import(
+    "../../tools/lib/social-pictures.mjs") as { standInPng:
+    (size?: number) => Buffer };
+  // a small real file for each picture, marked a stand-in: no maker is
+  // reached from a test
+  const pictures = async () => ({ bytes: standInPng(64), standIn: true });
+  return (await socialOrderWiring({ arabicGate: standInArabic, pictures,
   records: pgRecords(h.db, h.time.iso),
     model: "sonnet", base: path.join(dir, "social"),
     jobsRoot: path.join(dir, "jobs"), agents })).ports;

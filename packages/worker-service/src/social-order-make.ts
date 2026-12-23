@@ -55,6 +55,8 @@ const queueKey = (c: Ctx, p: PieceState) =>
 /** The client is told once; the agency's queue holds the reasons. */
 async function tellHold(c: Ctx, p: PieceState) {
   await tell(c, `${p.id}/hold`, "stage", socialLine("hold", slots(p)));
+  // one missed picture is asked for again before anyone is troubled
+  if (p.noFile && (p.misses ?? 1) < 2) return;
   if (await c.e.records.get(QUEUE, queueKey(c, p)) !== undefined) return;
   await c.e.records.put(QUEUE, queueKey(c, p), { client: c.client,
     order: c.order, piece: p.id, seat: SEAT, kind: "piece-held",
@@ -73,9 +75,22 @@ async function tellLeft(c: Ctx, p: PieceState) {
     by: { kind: "system", id: "social-order" } });
 }
 
+/** A piece whose files are not there is never presented: it is held
+ * alone and its maker asked again. */
+async function filesThere(c: Ctx, p: PieceState) {
+  const gone = await c.p.missing?.(c.client, c.order, plain(p)) ?? [];
+  if (!gone.length) return true;
+  const reasons = [`no file on disk: ${gone.join(", ")}`];
+  Object.assign(p, { status: "held", check: "returned", reasons,
+    blocked: reasons, noFile: true, misses: (p.misses ?? 0) + 1,
+    checkedAt: c.at });
+  await save(c);
+  return false;
+}
+
 /** One piece, as far as it goes; each step is kept before the next. */
 export async function carry(c: Ctx, p: PieceState) {
-  if (p.check === "todo") {
+  if (p.check === "todo" && await filesThere(c, p)) {
     const v = await vetted(c, plain(p));
     if ("piece" in v) Object.assign(p, v.piece, { check: "passed" });
     else Object.assign(p, { check: "returned", reasons: v.reasons,
@@ -148,9 +163,15 @@ export async function makeFirstSet(c: Ctx, f: SocialFacts):
 async function takeUp(c: Ctx, p: PieceState) {
   p.checkedAt = c.at;
   const got = await c.p.retake?.(c.client, c.order, plain(p));
+  if (!got && p.noFile) {
+    p.misses = (p.misses ?? 1) + 1;
+    await tellHold(c, p);
+  }
   if (got) {
     delete p.blocked;
     delete p.reasons;
+    delete p.noFile;
+    delete p.misses;
     Object.assign(p, got, planned(got, c.at, c.at));
     const q = await c.e.records.get<object>(QUEUE, queueKey(c, p));
     if (q) await c.e.records.put(QUEUE, queueKey(c, p), { ...q,
@@ -167,7 +188,9 @@ export async function releaseHeld(c: Ctx) {
   for (const p of c.rec.pieces) {
     const held = p.status === "held" && p.check !== "todo"
       && p.check !== "passed" && p.check !== "script";
-    if (!held || (p.checkedAt !== undefined
+    // a first missed picture is asked again on the next run
+    const soon = p.noFile && (p.misses ?? 1) < 2 && p.checkedAt !== c.at;
+    if (!held || (!soon && p.checkedAt !== undefined
       && hoursSince(p.checkedAt, c.at) < RECHECK_HOURS)) continue;
     if (p.blocked) {
       await takeUp(c, p);

@@ -105,7 +105,8 @@ export async function studyByStep(w: World, client: string,
 
 const wrote = { kind: "post" as const, platform: "instagram",
   day: "2026-12-28", picture: "Loaves on marble in morning light",
-  caption: { en: "Fresh bread, ready by 8 am.",
+  // no time or figure: the order has none on file, so none is claimed
+  caption: { en: "Fresh bread, ready each morning.",
     ar: "خبز طازج كل صباح" },
   // the writer is told to add them (4wm); the order refuses a piece
   // without them
@@ -123,7 +124,13 @@ export async function useBookBrief(w: World) {
     days.map((day) => ({ ...wrote, day })),
   seat: async () => ({ ok: true }), repair: async (_b: unknown,
     p: object) => p, revise: async (_b: unknown, p: object) => p };
+  const { standInPng } = await import(
+    "../../tools/lib/social-pictures.mjs") as { standInPng:
+    (size?: number) => Buffer };
+  // a small real file for each picture, marked a stand-in
+  const pictures = async () => ({ bytes: standInPng(64), standIn: true });
   w.wiring.social = (await socialOrderWiring({ arabicGate: standInArabic,
+  pictures,
   records: pgRecords(w.db,
     w.h.time.iso), model: "sonnet", base: `${w.ordersDir}/social`,
   jobsRoot: `${w.ordersDir}/jobs`, agents, briefOf: briefOfBook(w.h) }))
