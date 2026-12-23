@@ -8,7 +8,54 @@
   "store: group, then key. English only, never Arabic letters."
  ],
  "lines": {
+  "signup-change": {
+   "title": [
+    "You have an unpaid order"
+   ],
+   "own": [
+    "Change its dates"
+   ],
+   "more": [
+    "Keep it, and add another"
+   ]
+  },
+  "testimonial": {
+   "filed": [
+    "Filed from your answer, word for word: {",
+    "list}"
+   ],
+   "none": [
+    "We filed no testimonial from that answer",
+    "."
+   ],
+   "quote": [
+    "Not filed, put the exact words in quotat",
+    "ion marks: {text}"
+   ],
+   "name": [
+    "Not filed, who said it? Add the name: {t",
+    "ext}"
+   ],
+   "agreed": [
+    "Not filed, did they agree to it being sh",
+    "own? Add (agreed): {text}"
+   ],
+   "form": [
+    "Send it like this: \"words\" - Name (agree",
+    "d)."
+   ]
+  },
+  "signup-error": {
+   "order-replaced": [
+    "Dates changed: old page closed. Pay this o",
+    "rder."
+   ]
+  },
   "site-forms": {
+   "full": [
+    "This form cannot take more messages today. Please try ",
+    "again tomorrow or contact the business another way."
+   ],
    "digest": [
     "{count} more enquiries from your website form"
    ],
@@ -357,9 +404,9 @@
     "Your month"
    ],
    "month.lead": [
-    "Every post of your month is made and has its date and ",
-    "time. Approve a post or tell us what to change. A post with no ",
-    "answer in 48 hours is approved for you."
+    "Every post of your month is made and has its date and time. ",
+    "Approve a post or tell us what to change. A post with no ",
+    "answer in {hours} hours is approved for you."
    ],
    "month.calendar": [
     "Calendar"
@@ -533,6 +580,50 @@
    ],
    "month.script.returned": [
     "Your last edit did not pass our checks and was not used: {why}."
+   ],
+   "lines.preview-wait": [
+    "Your post for {day} on {platform} is ready. Sign in to approve ",
+    "it or tell us what to change. Nothing is approved without your ",
+    "answer."
+   ],
+   "lines.revised-wait": [
+    "Your changed post for {day} on {platform} is ready. Sign in to ",
+    "approve it. Nothing is approved without your answer."
+   ],
+   "lines.reminder-wait": [
+    "A reminder: your post for {day} on {platform} is waiting for ",
+    "you. It stays waiting until you answer."
+   ],
+   "lines.month-ready-wait": [
+    "Your month is ready: {count} posts, each with its caption, ",
+    "hashtags, date and time. Sign in to approve them or tell us ",
+    "what to change. Nothing is approved without your answer."
+   ],
+   "lines.month-reminder-wait": [
+    "A reminder: {count} of your posts are still waiting for you. ",
+    "They stay waiting until you answer."
+   ],
+   "lines.direction-choose-wait": [
+    "Before we design anything, pick the idea for this campaign. ",
+    "{list} We would pick number {pick}. Tap one, or tell us what ",
+    "you would rather. We start when you answer."
+   ],
+   "lines.direction-reminder-wait": [
+    "Your campaign idea is waiting for you. We start your posts ",
+    "when you answer."
+   ],
+   "month.lead-wait": [
+    "Every post of your month is made and has its date and time. ",
+    "Approve a post or tell us what to change. Nothing is approved ",
+    "without your answer."
+   ],
+   "lines.window-changed": [
+    "Your answer time has changed. Nothing waiting for you is ",
+    "approved before {by}."
+   ],
+   "lines.window-changed-wait": [
+    "Your answer time has changed. Nothing waiting for you is ",
+    "approved without your answer."
    ]
   },
   "ads-order": {
@@ -546,6 +637,10 @@
    ],
    "retired": [
     "Stopped, replaced by the new plan."
+   ],
+   "previewReady": [
+    "Your ads are ready for you to see. Sign in to approve them ",
+    "or tell us what to change."
    ]
   },
   "ads-run": {
@@ -1272,6 +1367,73 @@
     "Your current period starts on {start} and runs for {days} days."
    ]
   },
+  "ads-crisis": {
+   "causeTitle": [
+    "Something people may be commenting about"
+   ],
+   "causeLead": [
+    "If something happened, such as a late delivery or a price ",
+    "change, tell us. We count it for seven days when we watch your ",
+    "comments. When comments turn, we pause your ads and replies ",
+    "until you lift the pause here."
+   ],
+   "alertSeen": [
+    "We have seen comments on {name} that complain or make serious ",
+    "claims. Your ads there are paused and no automatic reply goes ",
+    "out. Please read the comments and tell us the line you want. ",
+    "Nothing restarts by itself: when it is calm, lift the pause on ",
+    "your ads page. Silence never restarts it."
+   ],
+   "askCause": [
+    "Has something happened that people on {name} are commenting ",
+    "about? Tell us on your ads page."
+   ],
+   "liftTitle": [
+    "Your ads are paused"
+   ],
+   "liftSince": [
+    "Paused since"
+   ],
+   "liftWhere": [
+    "Paused"
+   ],
+   "liftWhy": [
+    "Why: comments that complain or make serious claims. Automatic ",
+    "replies are held too."
+   ],
+   "liftButton": [
+    "It is calm: start my ads again"
+   ],
+   "liftNote": [
+    "Ads start again at our next check, only within the budget you ",
+    "approved."
+   ],
+   "liftOther": [
+    "Another alarm also holds your ads: they start again when each ",
+    "one is lifted."
+   ],
+   "liftSaved": [
+    "Thank you. We have recorded that you lifted the pause."
+   ],
+   "causeAbout": [
+    "Where do the comments appear?"
+   ],
+   "causeAll": [
+    "Everywhere"
+   ],
+   "causeNote": [
+    "What happened?"
+   ],
+   "causeSend": [
+    "Tell us"
+   ],
+   "causeSaved": [
+    "Thank you. We have noted it."
+   ],
+   "causeFiled": [
+    "You told us"
+   ]
+  },
   "connection": {
    "lapsed": [
     "Your {platform} connection has ended. Please open ",
@@ -1316,6 +1478,22 @@
    ],
    "failed": [
     "Your confirmation was not kept. Try again."
+   ]
+  },
+  "piece": {
+   "preview-wait": [
+    "A new piece is ready. Sign in to see it, then approve it or ",
+    "send your comments. You have two revision rounds on each ",
+    "piece. Nothing is approved without your answer."
+   ],
+   "reminder-wait": [
+    "A reminder: a piece is waiting for you. Sign in to approve it ",
+    "or send your comments. It stays waiting until you answer."
+   ]
+  },
+  "commerce-owner": {
+   "pageTitle": [
+    "Bookings and orders"
    ]
   }
  }

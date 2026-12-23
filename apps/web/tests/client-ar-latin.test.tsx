@@ -222,8 +222,15 @@ const PERIOD = /<section data-testid="budget-period"[\s\S]*?<\/section>/g;
 const PERIOD_HELD = Object.values(held.lines["app-setup"])
   .map((v) => v.join(""));
 
+// The link to the client's bookings and orders is a held line too: it is
+// let through inside its own paragraph only.
+const COMMERCE = /<p[^>]*data-testid="commerce-link"[\s\S]*?<\/p>/g;
+const COMMERCE_HELD =
+  held.lines["commerce-owner"].pageTitle.join("");
+
 const strip = (html: string) => {
-  let t = html.replace(PERIOD, (s) =>
+  let t = html.replace(COMMERCE, (s) => s.split(COMMERCE_HELD).join(" "))
+    .replace(PERIOD, (s) =>
     PERIOD_HELD.reduce((x, h) => x.split(h).join(" "), s))
     .replace(TIMELINE, dropHeld)
     .replace(/<(script|style)[\s\S]*?<\/\1>/g, " ")

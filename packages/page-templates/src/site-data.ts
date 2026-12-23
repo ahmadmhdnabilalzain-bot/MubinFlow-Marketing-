@@ -16,6 +16,8 @@ export interface SiteBookingData {
 }
 
 export interface SiteShopData {
+  /** The hosted shop page where the order is made. */
+  action: string;
   products: Product[];
   policy: Policy;
 }

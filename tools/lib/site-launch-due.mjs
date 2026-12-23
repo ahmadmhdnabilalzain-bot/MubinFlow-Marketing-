@@ -21,8 +21,11 @@ export function launchDue(order, env = process.env) {
   if (!build || (!order.approved && matchDue(order))) return null;
   const at = order.siteLaunch ?? {};
   if (at.staging?.stamp !== build.stamp) return STAGING;
+  // the host the client gave access to; without one, their Cloudflare
+  const chosen = order.hostAccess?.hostType;
   const due = order.approved?.stamp === build.stamp
-    && order.hosting?.host === 'cloudflare'
+    && (order.hosting?.host === 'cloudflare'
+      || Boolean(order.hosting && chosen && chosen !== 'cloudflare'))
     && at.live?.stamp !== build.stamp && at.rolledBack !== build.stamp;
   return due ? LIVE : null;
 }

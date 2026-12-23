@@ -95,6 +95,19 @@ export function readStatus(status: number) {
   return "unreachable-all-disallowed" as const;
 }
 
+/** What a reader says when it may not read for want of robots.txt. */
+export const UNREACHABLE = "robots.txt could not be read, so nothing "
+  + "is read";
+
+/** The rules to obey for what asking for robots.txt brought back: the
+ * one rule every reader of ours takes. Status 0 is no answer. */
+export function robotsFor(status: number, text: string): Robots {
+  const said = readStatus(status);
+  if (said === "rules") return parseRobots(text);
+  return parseRobots(said === "none-all-allowed" ? ""
+    : "User-agent: *\nDisallow: /");
+}
+
 /** A crawler we name. */
 export type Crawler = { token: string; owner: string;
   use: "search" | "training" | "user-request" | "ads" | "other";

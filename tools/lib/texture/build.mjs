@@ -1,5 +1,6 @@
 // Build one material: maps at each size, seam scores, zips, and the
 // preview picture and 12 second loop. Writes files, returns a row.
+import { rgbTo709 } from '../rec709.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -71,7 +72,8 @@ function encodeLoop(frames, S, outFile) {
   const { seconds, fps } = LOOP;
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'rawvideo',
     '-pix_fmt', 'rgb24', '-s', `${2 * S}x${S}`, '-r', String(fps), '-i',
-    '-', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '30', '-preset',
+    '-', '-vf', rgbTo709(), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf',
+      '30', '-preset',
     'slow', '-movflags', '+faststart', outFile], { stdio: ['pipe', 'ignore',
     'inherit'] });
   const done = new Promise((res, rej) => {

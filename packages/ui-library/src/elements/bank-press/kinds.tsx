@@ -13,7 +13,8 @@ export const BUTTON: Kind = {
   motion: "the look changes on hover and focus; still when motion is "
     + "reduced",
   render: (cls, l) => (
-    <button type="button" className={`mfb-btn ${cls}`}>
+    <button type="button" className={`mfb-btn ${cls}`}
+      {...(cls.endsWith("btn-busy") ? { "aria-busy": true } : {})}>
       <span data-t={BW[l]!.book}>{BW[l]!.book}</span>
       <i aria-hidden="true" />
     </button>),

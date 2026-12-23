@@ -5,7 +5,7 @@
 import { redirect, unstable_rethrow } from "next/navigation";
 import { jobAct } from "../../../../server/data/mine-job";
 import { chooseMotion } from "../../../../server/data/mine-motion";
-import { noteTyped } from "../../../../server/job-typed";
+import { forgetTyped, noteTyped } from "../../../../server/job-typed";
 import { requireClientPerson } from "../../../../server/seat";
 
 async function act(job: string, what: Parameters<typeof jobAct>[3],
@@ -18,9 +18,13 @@ async function act(job: string, what: Parameters<typeof jobAct>[3],
       console.error("job act failed", what, e);
       return { ok: false as const, code: "other", message: "" };
     });
-  await noteTyped(seat, job, f, !r.ok);
+  // after a card refusal nothing is kept, not even from before
+  const card = !r.ok && r.code === "card-number-refused";
+  if (card) await forgetTyped(seat, job);
+  const lost = card ? false : await noteTyped(seat, job, f, !r.ok);
   if (r.ok && r.url) redirect(r.url);
-  const u = new URLSearchParams(r.ok ? { r: "ok" } : { e: r.code ?? "other",
+  const u = new URLSearchParams(r.ok ? { r: "ok" } : {
+    e: lost ? "too-long" : r.code ?? "other",
     m: String(r.message ?? "").slice(0, 200) });
   redirect(`/client/job/${encodeURIComponent(job)}?${u}`);
 }

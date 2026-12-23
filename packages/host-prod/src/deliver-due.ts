@@ -13,6 +13,7 @@ import { releaseHeld, tellHeld } from "./release-hold";
 import { websiteOrders, type OrderDeps } from "./runner-orders";
 import { fileSiteAssets } from "./site-assets";
 import { publishSite } from "./site-publish";
+import { linkCommerce } from "./commerce-site";
 import { receiveSite } from "./form-receiver";
 
 export type Deliver = (i: { client: string; job: string; version: number;
@@ -76,7 +77,9 @@ async function deliverOne(h: ProdHost, d: Due, c: string, id: string,
   await fileHeroAsset(h, c, job, file, built);
   await fileSiteAssets(h, c, job, path.dirname(file), built);
   // the client hosts the zip: its forms post to our receiver
-  const sent = await receiveSite(h, { client: c, job, files: built,
+  // and link to their booking page and shop, from what they saved
+  const sent = await receiveSite(h, { client: c, job,
+    files: await linkCommerce(h, c, built),
     orderDir: path.dirname(file),
     email: async () => {
       const a = await h.ports.store.get(c, "signup-account", c);

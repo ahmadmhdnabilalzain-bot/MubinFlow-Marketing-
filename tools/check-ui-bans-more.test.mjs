@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { scanText } from './check-ui-bans.mjs';
 import { GATES } from './lib/ui-bans.mjs';
 import { ACTIVE_GATES } from './lib/rules-gates-ui.mjs';
+import { nonEmpty } from './lib/non-empty.mjs';
 
 // gate id -> [file, a breach, a clean sample]
 const CASES = {
@@ -97,7 +98,7 @@ test('no app source imports a run script (they never ship)', async () => {
     .flatMap((e) => e.name === 'node_modules' || e.name.startsWith('.')
       ? [] : e.isDirectory() ? walk(path.join(d, e.name))
         : /\.(ts|tsx)$/.test(e.name) ? [path.join(d, e.name)] : []);
-  for (const app of fs.readdirSync(root)) {
+  for (const app of nonEmpty(fs.readdirSync(root))) {
     const src = path.join(root, app, 'src');
     if (!fs.existsSync(src)) continue;
     for (const f of walk(src)) {

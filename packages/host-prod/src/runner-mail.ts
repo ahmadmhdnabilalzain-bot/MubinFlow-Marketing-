@@ -16,6 +16,7 @@ import { quietAt } from "@payroll/marketing-notify";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import type { MailTransport } from "./mail-transport";
 import type { ProdHost } from "./build";
+import { pgRecords } from "./kv";
 
 export const MAX_TRIES = 5;
 const MIN = 60_000, STALE_MS = 30 * MIN;
@@ -57,9 +58,18 @@ async function triesOf(db: SqlRunner, id: string): Promise<Try[]> {
     .sort((a, b) => a.attempt - b.attempt);
 }
 
-const mark = (db: SqlRunner, id: string, v: string, at: string) =>
-  db.query("insert into host_kv values ('mail-done', $1, $2, $3) on "
-    + "conflict (area, key) do nothing", [id, v, at]);
+const NOTE = "note/";
+
+/** Closes an id. A worker note that has gone is recorded as sent first:
+ * only then does the client's answer time run. */
+async function mark(db: SqlRunner, id: string, v: string, at: string) {
+  if (v === "sent" && id.startsWith(NOTE)) {
+    await pgRecords(db, () => at).put("client-message-sent",
+      id.slice(NOTE.length), { at });
+  }
+  await db.query("insert into host_kv values ('mail-done', $1, $2, $3) "
+    + "on conflict (area, key) do nothing", [id, v, at]);
+}
 
 /** How many are queued, sent and failed (for the report). */
 export async function mailCounts(db: SqlRunner) {
@@ -77,7 +87,8 @@ export async function mailCounts(db: SqlRunner) {
 async function one(h: ProdHost, t: MailTransport, id: string, row: Row,
   out: DrainOut): Promise<void> {
   const now = h.time.ms(), at = h.time.iso(), db = h.db;
-  const urgent = row.reason === "site-live" || row.reason === "team-alert";
+  const urgent = row.reason === "site-live" || row.reason === "team-alert"
+    || row.reason === "visitor-reply";
   if (quietAt(new Date(now)) && !urgent) {
     out.held += 1; return;
   }

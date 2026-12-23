@@ -87,7 +87,7 @@ export async function carry(c: Ctx, p: PieceState) {
     keepStory(c.rec, p);
     // the month is shown whole (4wm); a piece passing after that is
     // shown by itself
-    if (c.rec.making?.shownAt) await show(c, p, "preview");
+    if (c.rec.making?.shownAt) await show(c, p);
     await save(c);
   } else if (p.check === "returned") await tellHold(c, p);
 }
@@ -123,7 +123,7 @@ export async function makeFirstSet(c: Ctx, f: SocialFacts):
       () => undefined);
     if (best) c.rec.best = best;
     if (scripted(set).length > 0) c.rec.scripts = {
-      ...scriptWindow(c.at) };
+      ...scriptWindow(c.at, c.hours) };
     const cal = c.rec.firstDay ? calendarize(c, set) : [];
     c.rec.pieces = set.map((m, i): PieceState => ({ ...m,
       ...(cal[i] ? { day: cal[i].day, time: cal[i].time,
@@ -154,7 +154,7 @@ export async function releaseHeld(c: Ctx) {
     else {
       Object.assign(p, a.piece ?? {}, { check: "passed" });
       keepStory(c.rec, p);
-      if (c.rec.making?.shownAt) await show(c, p, "preview");
+      if (c.rec.making?.shownAt) await show(c, p);
       const q = await c.e.records.get<object>(QUEUE, queueKey(c, p));
       if (q) await c.e.records.put(QUEUE, queueKey(c, p), { ...q,
         status: "released", releasedAt: c.at });

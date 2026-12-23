@@ -13,6 +13,11 @@ export interface BookingStore {
    * Holds that ended before `now` are let go. */
   claim(id: string, s: Span, bufferMin: number, now: number):
     Promise<boolean>;
+  /** Writes `b` only if the booking still stands as `seen`: false when
+   * another server changed it first. */
+  swap(b: Booking, seen: Booking): Promise<boolean>;
+  /** Lets go of the time the booking holds from `start`. */
+  drop(id: string, start: number): Promise<void>;
   /** Lets go of every time the booking holds, except `s`. */
   keep(id: string, s: Span | null): Promise<void>;
 }
@@ -31,6 +36,12 @@ function claimed(all: Held[], id: string, s: Span, bufferMin: number,
 const kept = (all: Held[], id: string, s: Span | null): Held[] =>
   all.filter((h) => h.id !== id || h.start === s?.start);
 
+const same = (a: Booking, b: Booking) => a.start === b.start
+  && a.status === b.status && a.calendarId === b.calendarId;
+
+const without = (all: Held[], id: string, start: number): Held[] =>
+  all.filter((h) => h.id !== id || h.start !== start);
+
 export function memoryBookings(): BookingStore {
   const m = new Map<string, Booking>();
   let holds: Held[] = [];
@@ -41,6 +52,13 @@ export function memoryBookings(): BookingStore {
       return !!next;
     },
     keep: async (id, s) => { holds = kept(holds, id, s); },
+    drop: async (id, start) => { holds = without(holds, id, start); },
+    async swap(b, seen) {
+      const had = m.get(b.id);
+      if (!had || !same(had, seen)) return false;
+      m.set(b.id, { ...b });
+      return true;
+    },
     all: async () => [...m.values()].map((b) => ({ ...b })),
     put: async (b) => { m.set(b.id, { ...b }); },
   };
@@ -51,7 +69,7 @@ export function storedBookings(store: MarketingStore, client: string):
 BookingStore {
   /** Writes the holds only over the version read; asks again if
    * another writer came first. */
-  async function swap(change: (all: Held[]) => Held[] | null):
+  async function write(change: (all: Held[]) => Held[] | null):
   Promise<boolean> {
     for (let tries = 0; tries < 50; tries++) {
       const had = await store.get(client, "booking-holds", "holds");
@@ -70,8 +88,19 @@ BookingStore {
   }
   return {
     claim: (id, s, bufferMin, now) =>
-      swap((all) => claimed(all, id, s, bufferMin, now)),
-    async keep(id, s) { await swap((all) => kept(all, id, s)); },
+      write((all) => claimed(all, id, s, bufferMin, now)),
+    async keep(id, s) { await write((all) => kept(all, id, s)); },
+    async drop(id, start) {
+      await write((all) => without(all, id, start));
+    },
+    async swap(b, seen) {
+      const had = await store.get(client, "site-booking", b.id);
+      if (!had.ok) return false;
+      const { client: _c, ...was } = had.record;
+      if (!same(was as Booking, seen)) return false;
+      return (await store.replace(client, "site-booking",
+        { ...b, client }, had.version)).ok;
+    },
     async all() {
       const r = await store.list(client, "site-booking");
       if (!r.ok) throw new Error(`bookings were not read: ${r.code}`);

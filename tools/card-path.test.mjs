@@ -44,6 +44,7 @@ test('a marked order goes cards, pictures, pick, concept, visuals', () => {
 test('payment comes before any card call', () => {
   const unpaid = base({ payments: [], intake: {}, readBack: {
     status: 'confirmed' } });
+  assert.equal(stateOf(unpaid).step, 'brief-confirm');
   assert.notEqual(stateOf(unpaid).step, 'concept-cards');
 });
 

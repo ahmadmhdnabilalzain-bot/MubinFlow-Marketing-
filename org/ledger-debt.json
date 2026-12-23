@@ -121,7 +121,8 @@
    "test: 4kl: footer links lead to built pages",
    "test: 4kl: after the build, every internal link has a built file"
   ],
-  "due": "2026-12-26"
+  "due": "2027-01-31",
+  "redatedBy": "5ae"
  },
  {
   "id": "4mh",
@@ -258,8 +259,8 @@
    "packages/worker-service/src/jobs.ts",
    "org/lifecycle"
   ],
-  "due": "2026-12-31",
-  "redatedBy": "4zv",
+  "due": "2027-01-31",
+  "redatedBy": "5ae",
   "added": "2026-12-20"
  },
  {
@@ -270,8 +271,8 @@
   "files": [
    "docs/standards/app-design.md"
   ],
-  "due": "2026-12-31",
-  "redatedBy": "4zv",
+  "due": "2027-01-31",
+  "redatedBy": "5ae",
   "added": "2026-12-20"
  },
  {
@@ -388,8 +389,8 @@
   "files": [
    "CLAUDE.md"
   ],
-  "due": "2026-12-31",
-  "redatedBy": "4zv",
+  "due": "2027-01-31",
+  "redatedBy": "5ae",
   "added": "2026-12-20"
  },
  {
@@ -398,8 +399,8 @@
   "unit": "app-directions",
   "plan": "design tokens and a judge test for the app look",
   "files": [],
-  "due": "2026-12-31",
-  "redatedBy": "4zv",
+  "due": "2027-01-31",
+  "redatedBy": "5ae",
   "added": "2026-12-20"
  },
  {
@@ -408,8 +409,8 @@
   "unit": "app-directions",
   "plan": "judge shots against the owner's two mock-ups",
   "files": [],
-  "due": "2026-12-31",
-  "redatedBy": "4zv",
+  "due": "2027-01-31",
+  "redatedBy": "5ae",
   "added": "2026-12-20"
  },
  {
@@ -421,8 +422,8 @@
    "org/workflow-gaps.json",
    "tools/workflow-gaps.mjs"
   ],
-  "due": "2026-12-31",
-  "redatedBy": "4zv",
+  "due": "2027-01-31",
+  "redatedBy": "5ae",
   "added": "2026-12-20"
  },
  {
@@ -433,8 +434,8 @@
   "files": [
    "jobs/mubinflow-ae-site/order.json"
   ],
-  "due": "2026-12-31",
-  "redatedBy": "4zv",
+  "due": "2027-01-31",
+  "redatedBy": "5ae",
   "added": "2026-12-20"
  },
  {
@@ -454,8 +455,8 @@
    "tools/effects-void.test.mjs",
    "org/effects-verdicts.json"
   ],
-  "due": "2026-12-31",
-  "redatedBy": "4zv",
+  "due": "2027-01-31",
+  "redatedBy": "5ae",
   "added": "2026-12-20"
  },
  {
@@ -466,8 +467,8 @@
   "files": [
    "tools/lib/pre-make.mjs"
   ],
-  "due": "2026-12-31",
-  "redatedBy": "4zv",
+  "due": "2027-01-31",
+  "redatedBy": "5ae",
   "added": "2026-12-20"
  },
  {
@@ -478,8 +479,8 @@
   "files": [
    "docs/plan/social-chat-workflow.md"
   ],
-  "due": "2026-12-31",
-  "redatedBy": "4zv",
+  "due": "2027-01-31",
+  "redatedBy": "5ae",
   "added": "2026-12-20"
  },
  {
@@ -490,8 +491,8 @@
   "files": [
    "packages/marketing/src/marketing/social-order.ts"
   ],
-  "due": "2026-12-31",
-  "redatedBy": "4zv",
+  "due": "2027-01-31",
+  "redatedBy": "5ae",
   "added": "2026-12-20"
  },
  {
@@ -502,8 +503,8 @@
   "files": [
    "packages/marketing/src/marketing/social-order.ts"
   ],
-  "due": "2026-12-31",
-  "redatedBy": "4zv",
+  "due": "2027-01-31",
+  "redatedBy": "5ae",
   "added": "2026-12-20"
  },
  {
@@ -514,8 +515,8 @@
   "files": [
    "docs/plan/phases.md"
   ],
-  "due": "2026-12-31",
-  "redatedBy": "4zv",
+  "due": "2027-01-31",
+  "redatedBy": "5ae",
   "added": "2026-12-20"
  },
  {
@@ -526,8 +527,8 @@
   "files": [
    "docs/plan/phases.md"
   ],
-  "due": "2026-12-31",
-  "redatedBy": "4zv",
+  "due": "2027-01-31",
+  "redatedBy": "5ae",
   "added": "2026-12-20"
  },
  {
@@ -538,8 +539,8 @@
   "files": [
    "LEDGER.md"
   ],
-  "due": "2026-12-31",
-  "redatedBy": "4zv",
+  "due": "2027-01-31",
+  "redatedBy": "5ae",
   "added": "2026-12-20"
  },
  {
@@ -550,8 +551,8 @@
   "files": [
    "packages/signup/src/pdf.ts"
   ],
-  "due": "2026-12-31",
-  "redatedBy": "4zv",
+  "due": "2027-01-31",
+  "redatedBy": "5ae",
   "added": "2026-12-20"
  },
  {
@@ -562,8 +563,8 @@
   "files": [
    "tools/lib/make-concept.mjs"
   ],
-  "due": "2026-12-31",
-  "redatedBy": "4zv",
+  "due": "2027-01-31",
+  "redatedBy": "5ae",
   "added": "2026-12-20"
  },
  {
@@ -574,8 +575,8 @@
   "files": [
    "docs/plan/rival-units.md"
   ],
-  "due": "2026-12-31",
-  "redatedBy": "4zv",
+  "due": "2027-01-31",
+  "redatedBy": "5ae",
   "added": "2026-12-20"
  },
  {
@@ -586,8 +587,8 @@
   "files": [
    "org/judging-hold.json"
   ],
-  "due": "2026-12-31",
-  "redatedBy": "4zv",
+  "due": "2027-01-31",
+  "redatedBy": "5ae",
   "added": "2026-12-20"
  },
  {
@@ -630,8 +631,8 @@
   "files": [
    "tools/retrieval.test.mjs"
   ],
-  "due": "2026-12-31",
-  "redatedBy": "4zv",
+  "due": "2027-01-31",
+  "redatedBy": "5ae",
   "added": "2026-12-21"
  },
  {
@@ -645,8 +646,8 @@
   "files": [
    "docs/briefs/w-staging.md"
   ],
-  "due": "2026-12-31",
-  "redatedBy": "4zv",
+  "due": "2027-01-31",
+  "redatedBy": "5ae",
   "added": "2026-12-21"
  },
  {
@@ -660,8 +661,9 @@
   "files": [
    "tools/app-visuals.test.mjs"
   ],
-  "due": "2026-12-23",
-  "added": "2026-12-21"
+  "due": "2027-01-31",
+  "added": "2026-12-21",
+  "redatedBy": "5ae"
  },
  {
   "id": "4xc",
@@ -674,8 +676,8 @@
   "files": [
    "docs/briefs/w-staging.md"
   ],
-  "due": "2026-12-31",
-  "redatedBy": "4zv",
+  "due": "2027-01-31",
+  "redatedBy": "5ae",
   "added": "2026-12-21"
  },
  {
@@ -689,8 +691,8 @@
   "files": [
    "docs/briefs/w-own-site-3.md"
   ],
-  "due": "2026-12-31",
-  "redatedBy": "4zv",
+  "due": "2027-01-31",
+  "redatedBy": "5ae",
   "added": "2026-12-21"
  },
  {
@@ -705,8 +707,9 @@
    "tools/library-parity.test.mjs",
    "org/library-parity.json"
   ],
-  "due": "2026-12-23",
-  "added": "2026-12-21"
+  "due": "2027-01-31",
+  "added": "2026-12-21",
+  "redatedBy": "5ae"
  },
  {
   "id": "4zs",
@@ -719,8 +722,9 @@
   "files": [
    "tools/social-film-board.mjs"
   ],
-  "due": "2026-12-25",
-  "added": "2026-12-23"
+  "due": "2027-01-31",
+  "added": "2026-12-23",
+  "redatedBy": "5ae"
  },
  {
   "id": "4zt",
@@ -734,8 +738,9 @@
    "tools/lib/usage.mjs",
    "tools/lib/model-door.mjs"
   ],
-  "due": "2026-12-24",
-  "added": "2026-12-23"
+  "due": "2027-01-31",
+  "added": "2026-12-23",
+  "redatedBy": "5ae"
  },
  {
   "id": "4zu",
@@ -748,8 +753,9 @@
   "files": [
    "tools/lib/social-order-seams.mjs"
   ],
-  "due": "2026-12-25",
-  "added": "2026-12-23"
+  "due": "2027-01-31",
+  "added": "2026-12-23",
+  "redatedBy": "5ae"
  },
  {
   "id": "4zw",
@@ -762,8 +768,9 @@
   "files": [
    "tools/lib/site-build/compose.mjs"
   ],
-  "due": "2026-12-25",
-  "added": "2026-12-23"
+  "due": "2027-01-31",
+  "added": "2026-12-23",
+  "redatedBy": "5ae"
  },
  {
   "id": "4zx",
@@ -776,8 +783,9 @@
   "files": [
    "org/action-steps.json"
   ],
-  "due": "2026-12-25",
-  "added": "2026-12-23"
+  "due": "2027-01-31",
+  "added": "2026-12-23",
+  "redatedBy": "5ae"
  },
  {
   "id": "5aa",
@@ -790,8 +798,9 @@
   "files": [
    "docs/plan/deploy-runbook.md"
   ],
-  "due": "2026-12-24",
-  "added": "2026-12-23"
+  "due": "2027-01-31",
+  "added": "2026-12-23",
+  "redatedBy": "5ae"
  },
  {
   "id": "5ab",
@@ -805,8 +814,9 @@
    "docs/briefs/w-audit-finish.md",
    "tools/audit-read.mjs"
   ],
-  "due": "2026-12-24",
-  "added": "2026-12-23"
+  "due": "2027-01-31",
+  "added": "2026-12-23",
+  "redatedBy": "5ae"
  },
  {
   "id": "4ma",
@@ -821,7 +831,23 @@
    "packages/queue/src",
    "packages/runner/src"
   ],
-  "due": "2026-12-25",
-  "added": "2026-12-23"
+  "due": "2027-01-31",
+  "added": "2026-12-23",
+  "redatedBy": "5ae"
+ },
+ {
+  "id": "5ac",
+  "grade": "partial",
+  "unit": "w-app-visuals",
+  "plan": [
+   "The order's seats make the screens in direction B; he says yes;",
+   "they are applied to the app."
+  ],
+  "files": [
+   "tools/app-look.mjs"
+  ],
+  "due": "2027-01-31",
+  "added": "2026-12-23",
+  "redatedBy": "5ae"
  }
 ]

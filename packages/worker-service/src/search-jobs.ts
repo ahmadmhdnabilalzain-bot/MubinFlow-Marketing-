@@ -9,6 +9,7 @@ import {
 import { timePhrase } from "./step-times";
 import { marketingClientLine } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
+import { clientTold } from "./client-told";
 import { lessonsNote } from "./result-lessons-job";
 import { withOrderLock } from "./order-lock";
 import {
@@ -68,6 +69,10 @@ const outbox = (e: JobEnv): NonNullable<SearchPorts["tell"]> => async (
   await queueClientMessage(e, { client: o.client, key, kind, at, ...line,
     ...(link ? { link } : {}) });
 };
+
+const heard = (e: JobEnv): NonNullable<SearchPorts["heard"]> => (
+  o, key, shownAt, now) => clientTold(e.host.ports, e.records, o.client,
+  { base: key, keys: [key], shownAt, now });
 
 /** Client memory for a search order: the hand-over joins the record, and
  * the month's report states the bar (its figures come from the
@@ -135,7 +140,8 @@ async function say(e: JobEnv, o: SearchOrder, id: string, at: string) {
 async function one(e: JobEnv, p: SearchJobPorts, o: SearchOrder,
   at: string, out: JobRan[]) {
   const was = o.done.length;
-  const r = await tick(o, { ...p, tell: outbox(e), ...memory(e) }, at,
+  const r = await tick(o, { ...p, tell: outbox(e), heard: heard(e),
+    ...memory(e) }, at,
     p.rules);
   const rec = (state: JobRan["state"], slot: string) =>
     out.push({ job: `search-order:${o.id}`, slot, state });

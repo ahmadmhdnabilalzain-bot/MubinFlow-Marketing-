@@ -3,6 +3,8 @@
 // first, live only when it may run) and cleans up when it unmounts.
 // The engine, MARKETING_MOUNT, is shared with the Svelte export.
 
+import { pauseButtonSource } from "./pause-button";
+
 /** What both component exports bake in for one preset. */
 export type MarketingComponentModel = {
   name: string;
@@ -23,13 +25,15 @@ export type MarketingComponentModel = {
 /** The engine as plain JS text: mfMount(el, C) draws into el and
  * returns the cleanup. Same rules as the HTML snippet's script. */
 export const MARKETING_MOUNT = `function mfMount(el: any, C: any): () => void {
-  var off: Array<() => void> = [], dead = false;
+  var off: Array<() => void> = [], dead = false, held = false;
+  var unpress: any = null;
   function still(why: string) {
     dead = true;
     el.setAttribute("data-fx", "still");
     el.setAttribute("data-why", why);
     var c = el.querySelector("canvas");
     if (c) c.remove();
+    if (unpress) unpress();
     var x = gl && gl.getExtension("WEBGL_lose_context");
     if (x) x.loseContext();
   }
@@ -88,6 +92,9 @@ export const MARKETING_MOUNT = `function mfMount(el: any, C: any): () => void {
   cv.style.cssText = "position:absolute;inset:0;width:100%;height:100%";
   el.appendChild(cv); el.setAttribute("data-fx", "live");
   el.removeAttribute("data-why");
+  unpress = mfStop(el, function (on: boolean) {
+    held = on; last = 0; if (on) stop(); else go();
+  });
   var sc = 1, mx = .5, my = .5, tx = .5, ty = .5, raf = 0, seen = true,
     last = 0, slow: number[] = [], frames = 0, t0 = performance.now();
   function move(e: PointerEvent) {
@@ -109,7 +116,7 @@ export const MARKETING_MOUNT = `function mfMount(el: any, C: any): () => void {
   }
   cv.addEventListener("webglcontextlost", lost);
   function go() {
-    if (dead || raf || !seen || document.hidden) return;
+    if (dead || held || raf || !seen || document.hidden) return;
     raf = requestAnimationFrame(tick);
   }
   function tick(now: number) {
@@ -153,9 +160,10 @@ export const MARKETING_MOUNT = `function mfMount(el: any, C: any): () => void {
     var x = gl.getExtension("WEBGL_lose_context");
     if (x) x.loseContext();
     cv.remove();
+    unpress();
   });
   return done;
-}`;
+}` + "\n\n" + pauseButtonSource(true);
 
 /** Text as a TS array of short strings, one a line. */
 export const marketingPiecesTs = (text: string, n = 56): string => "[\n"

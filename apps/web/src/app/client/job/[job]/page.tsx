@@ -56,10 +56,13 @@ export default async function JobPage({ params, searchParams }: {
   const motion = await motionCard(seat, seat.client, job);
   const scene = await sceneCard(seat, seat.client, job);
   const backup = await backupCard(seat, seat.client, job);
-  const onCloudflare = launchOn() && v.hosting?.host === "cloudflare"
+  const canLaunch = launchOn() && v.hosting !== null
+    && v.hosting !== undefined && v.hosting.host !== "none-yet"
     && Boolean(v.hosting.domain);
-  const launch = onCloudflare
-    ? await launchOf(seat, seat.client, job) : null;
+  const launch = canLaunch ? await launchOf(seat, seat.client, job) : null;
+  const onCloudflare = canLaunch && v.hosting?.host === "cloudflare"
+    && (!launch?.ok || (launch.value.hostType ?? "cloudflare")
+      === "cloudflare");
   return <div className="app-rise grid gap-5">
     <Button asChild variant="quiet" size="sm" className="-ms-3 w-fit">
       <Link href="/client/orders"><ArrowLeft size={16} aria-hidden
@@ -85,8 +88,12 @@ export default async function JobPage({ params, searchParams }: {
     <JobHosting v={v} job={job} launched={onCloudflare} typed={typed} />
     {launch?.ok ? <><HostAccess job={job} access={launch.value.access}
       owner={seat.signer.role === "client-owner"} outcome={q.la}
-      rights={q.rights} typed={typed} />
-    <DomainSteps view={launch.value} approved={v.approval !== null}
-      registrar={v.hosting?.registrar ?? ""} /></> : null}
+      rights={q.rights} typed={typed} picked={q.on} kept={
+        launch.value.hostType} named={v.hosting?.host ?? ""}
+      liveAt={!onCloudflare && launch.value.domain?.state === "live"
+        ? launch.value.domain.host : undefined} />
+    {onCloudflare ? <DomainSteps view={launch.value}
+      approved={v.approval !== null}
+      registrar={v.hosting?.registrar ?? ""} /> : null}</> : null}
   </div>;
 }

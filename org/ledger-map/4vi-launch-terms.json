@@ -1190,5 +1190,33 @@
    "tools/audit-read.test.mjs"
   ],
   "why": "code keeps the reading record; the lists are not at zero yet"
+ },
+ {
+  "id": "5ac",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/app-look.test.mjs",
+   "tools/app-look-carried.test.mjs"
+  ],
+  "why": "the order holds his pick; the screens are still to be made"
+ },
+ {
+  "id": "5ad",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/library-door.test.mjs"
+  ],
+  "why": "a design with no record of all four steps fails the check"
+ },
+ {
+  "id": "5ae",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "dates moved on his word; the check still names each open rule"
  }
 ]

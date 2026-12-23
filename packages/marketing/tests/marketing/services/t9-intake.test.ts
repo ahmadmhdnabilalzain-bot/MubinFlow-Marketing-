@@ -83,7 +83,8 @@ describe("intake_read", () => {
       "other-bakery", files: [], socialLinks: [], notesData: "SECRET-B",
     submittedAt: "2026-12-06T09:00:00Z" });
     const { host } = await r.run("account-manager", "client-brief", null);
-    expect(JSON.stringify(ask(await host.call("intake_read", {}))))
-      .not.toMatch(/SECRET-B/);
+    const read = JSON.stringify(ask(await host.call("intake_read", {})));
+    expect(read).toMatch(/Keep the tone warm/);
+    expect(read).not.toMatch(/SECRET-B/);
   });
 });

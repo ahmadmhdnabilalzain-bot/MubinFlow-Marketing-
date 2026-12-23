@@ -44,11 +44,22 @@ function takeOver(file) {
   } finally { fs.rmSync(note, { force: true }); }
 }
 
+const atExit = new Map();
+
+/** Gives back a lock this process holds, for a host that stays up. */
+export function unlockRun(file) {
+  process.removeListener('exit', atExit.get(file) ?? (() => {}));
+  atExit.delete(file);
+  fs.rmSync(file, { force: true });
+}
+
 /** Takes the lock at `file` until this process ends. False while a live
  * run holds it, or when it does not say who does. */
 export function lockRun(file) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   if (!take(file) && !(dead(holder(file)) && takeOver(file))) return false;
-  process.on('exit', () => fs.rmSync(file, { force: true }));
+  const drop = () => fs.rmSync(file, { force: true });
+  atExit.set(file, drop);
+  process.on('exit', drop);
   return true;
 }

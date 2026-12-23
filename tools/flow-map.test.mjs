@@ -9,6 +9,7 @@ import path from 'node:path';
 import { buildFlowMap, flowMapProblems, render } from './flow-map.mjs';
 import { mapProblems, staleProblems } from './lib/flow-map-check.mjs';
 import { probeProblems } from './lib/flow-map-probe.mjs';
+import { nonEmpty } from './lib/non-empty.mjs';
 
 const clone = (m) => JSON.parse(JSON.stringify(m));
 const map = buildFlowMap();
@@ -153,8 +154,8 @@ test('the graph has the split, loops and approvals of 4lx', () => {
 });
 
 test('every agent has a model; none read from code is red', () => {
-  for (const n of map.graph.nodes.filter((x) => x.kind === 'step'
-    || x.kind === 'decision')) {
+  for (const n of nonEmpty(map.graph.nodes.filter((x) => x.kind === 'step'
+    || x.kind === 'decision'))) {
     for (const a of n.agents) assert.ok(a.model, `${n.id} ${a.role}`);
     if (n.agents.length === 0) assert.notEqual(n.state, 'proven', n.id);
   }

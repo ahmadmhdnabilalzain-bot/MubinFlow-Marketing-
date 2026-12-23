@@ -66,8 +66,11 @@ test('a picture model that failed once does not cost the draft twice',
 test('a finished picture is not replayed to a later make', async () => {
   const log = [];
   const f = put();
-  await call(seams(log, false), 'website-concept-pictures', f);
+  const made = await call(seams(log, false), 'website-concept-pictures', f);
   const before = count(log, 'image');
+  // finished means filed: until the order holds the record it is kept
+  fs.writeFileSync(f, JSON.stringify({ ...order,
+    records: [...order.records, ...made.records] }));
   await call(seams(log, false), 'website-concept-pictures', f);
   assert.equal(count(log, 'image'), before * 2);
 });

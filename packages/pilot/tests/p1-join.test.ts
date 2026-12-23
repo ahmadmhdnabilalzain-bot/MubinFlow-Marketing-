@@ -13,7 +13,8 @@ import { drive } from "../src/driver";
 import { linkReal } from "../src/link-real";
 import { openPilot, type PilotOptions } from "../src/host";
 import { seedClient } from "../src/seed";
-import { CLIENT, ROOT, decisionsOf, tempRun } from "./kit";
+import { sourcesOf } from "../src/decisions";
+import { CLIENT, ROOT, decisionsOf, scripted, tempRun } from "./kit";
 import {
   LEADERS, NOW, clientMeta, discovery, json, places, provider, seam,
   secrets, toolsFor,
@@ -308,9 +309,26 @@ describe("every refusal route, once", () => {
     if (ok.ok) await ok.pilot.close();
   });
   it("drive links nothing real unless the file names it", async () => {
-    const p = await open(undefined);
-    expect(p.real).toEqual([]);
-    expect(p.mapsSource).toBeUndefined();
-    expect(typeof drive).toBe("function");
-  });
+    // the tokens and the doors are all there; only the file says what
+    // may use them
+    const t = secrets();
+    const meta = seam(clientMeta, discovery("leader.1"));
+    const doors = { env: { CLIENT_META: t.META }, now: () => NOW,
+      http: { meta: meta.http as never } };
+    const d = decisions();
+    const o = await openPilot({ folder: tempRun(), root: ROOT,
+      clock: clockAt(NOW), session: scripted(),
+      sources: { ...doors, ...sourcesOf(d) } });
+    if (!o.ok) throw new Error(o.message);
+    const asked = meta.seen.length;
+    const said: string[] = [];
+    await drive(o.pilot, d, { rounds: 1, log: (l) => said.push(l) });
+    expect(o.pilot.real).toEqual([]);
+    expect(said.filter((l) => l.includes("for real"))).toEqual([]);
+    expect(meta.seen).toHaveLength(asked);
+    await o.pilot.close();
+    // and what the file does name is taken
+    const link = { instagram: { env: "CLIENT_META" } };
+    expect(sourcesOf(decisions({ link }))).toEqual({ link });
+  }, 120_000);
 });

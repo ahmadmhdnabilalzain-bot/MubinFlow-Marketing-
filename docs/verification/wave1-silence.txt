@@ -1,0 +1,99 @@
+Approval by silence: live run of the real code, stand-in makers,
+scripted answers, a moved clock. Nothing sent, nothing paid.
+
+A held post, by the client's choice (hours after it was shown)
+  default: 25 h not-yet, 49 h released, 73 h released
+  72: 25 h not-yet, 49 h not-yet, 73 h released
+  never: 25 h window-never, 49 h window-never, 73 h window-never
+
+Setting unreadable for 200 hours, then read again (choice 72)
+  approved by silence: 0 ; team item: open
+  read again, team item: closed ; approved on that tick: 0
+  80 hours later, approved by silence: 8
+
+Scheduling only reads the content order
+  unapproved after 10 days, queued: 0
+  revised then approved, queued: 0 ; posts sent: 1
+
+One client of each choice through a whole month
+
+  default 48: 16 of 16 approved by silence, waited 51 to 51 h
+  direction: silence; scripts closed: 8; videos made: 8
+    [direction/choose] Before we design anything, pick the idea for this
+campaign. 1. Warm mornings 2. The baker 3. The loaf We would pick number 1. Tap
+one, or tell us what you would rather. With no answer in 48 hours we use number
+1.
+    [month/preview] Your month is ready: 16 posts, each with its caption,
+hashtags, date and time. Sign in to approve them or tell us what to change.
+Posts with no answer in 48 hours are approved for you.
+    [month/silence] You did not answer in 48 hours, so 16 of your posts were
+approved as agreed.
+    [scripts/closed] The time for your video scripts has closed. 8 scripts with
+no answer were approved as written, and those videos are now being made.
+    [scripts/open] Your month plan is ready. It shows every post with its day,
+time, hook, caption and hashtags. 8 video scripts wait for you: approve or edit
+each one by Friday 25 Dec at 12:00. A script with no answer by then is approved
+as written. No video is made before its script is approved.
+
+  72: 16 of 16 approved by silence, waited 75 to 75 h
+  direction: silence; scripts closed: 8; videos made: 8
+    [direction/choose] Before we design anything, pick the idea for this
+campaign. 1. Warm mornings 2. The baker 3. The loaf We would pick number 1. Tap
+one, or tell us what you would rather. With no answer in 72 hours we use number
+1.
+    [month/preview] Your month is ready: 16 posts, each with its caption,
+hashtags, date and time. Sign in to approve them or tell us what to change.
+Posts with no answer in 72 hours are approved for you.
+    [month/silence] You did not answer in 72 hours, so 16 of your posts were
+approved as agreed.
+    [scripts/closed] The time for your video scripts has closed. 8 scripts with
+no answer were approved as written, and those videos are now being made.
+    [scripts/open] Your month plan is ready. It shows every post with its day,
+time, hook, caption and hashtags. 8 video scripts wait for you: approve or edit
+each one by Tuesday 29 Dec at 12:00. A script with no answer by then is
+approved as written. No video is made before its script is approved.
+
+  never: 0 of 16 approved by silence
+  direction: client; scripts closed: 0; videos made: 0
+    [direction/choose] Before we design anything, pick the idea for this
+campaign. 1. Warm mornings 2. The baker 3. The loaf We would pick number 1. Tap
+one, or tell us what you would rather. We start when you answer.
+    [month/preview] Your month is ready: 8 posts, each with its caption,
+hashtags, date and time. Sign in to approve them or tell us what to change.
+Nothing is approved without your answer.
+    [p*/script-ready] The script of your video for 21 Jan 2027 on Instagram is
+ready. Approve it or tell us what to change. Nothing is made until you approve
+it.
+
+  regulated: 0 of 16 approved by silence
+  direction: silence; scripts closed: 0; videos made: 0
+    [direction/choose] Before we design anything, pick the idea for this
+campaign. 1. Warm mornings 2. The baker 3. The loaf We would pick number 1. Tap
+one, or tell us what you would rather. With no answer in 48 hours we use number
+1.
+    [month/preview] Your month is ready: 8 posts, each with its caption,
+hashtags, date and time. Sign in to approve them or tell us what to change.
+Nothing is approved without your answer.
+    [p*/script-ready] The script of your video for 21 Jan 2027 on Instagram is
+ready. Approve it or tell us what to change. Nothing is made until you approve
+it.
+
+The mail sender down, then back (default choice)
+  5 days with every message queued only, approved: 0 ; team item: open
+  45 hours after the real send, approved: 0 ; team item: closed
+  54 hours after the real send, approved: 16
+
+The choice changes after the client was told a date
+  72 then 48: approved 75 h after shown
+  48 then 72: approved 75 h after shown
+    Your answer time has changed. Nothing waiting for you is approved before
+Thursday 24 Dec at 12:00.
+  never then 48: approved 63 h after shown
+    Your answer time has changed. Nothing waiting for you is approved before
+Thursday 24 Dec at 00:00.
+  never, no idea picked after 51 h, team item: open
+
+The logo kit, its mail queued but not sent
+  after 5 days queued, kit accepted: false
+  47 h after the send, accepted: false
+  49 h after the send, accepted: true

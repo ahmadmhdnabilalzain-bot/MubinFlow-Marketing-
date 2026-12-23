@@ -50,6 +50,19 @@ OrderStore {
         : await store.create(client, "shop-order", record);
       if (!r.ok) throw new Error(`the order was not saved: ${r.code}`);
     },
+    async update(id, change) {
+      for (let tries = 0; tries < 50; tries++) {
+        const had = await store.get(client, "shop-order", id);
+        if (!had.ok && had.code === "not-found") return undefined;
+        if (!had.ok) throw new Error(`the order was not read: ${had.code}`);
+        const next = change(orderOf(had.record));
+        if (!next) return undefined;
+        const r = await store.replace(client, "shop-order",
+          { ...next, client }, had.version);
+        if (r.ok) return next;
+      }
+      throw new Error("the order was not saved");
+    },
     async all() {
       const r = await store.list(client, "shop-order");
       if (!r.ok) throw new Error(`orders were not read: ${r.code}`);

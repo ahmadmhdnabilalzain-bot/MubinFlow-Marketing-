@@ -98,8 +98,11 @@ const newer = (a, was) => !was || a.version > was.version
 function joinAccess(next, access) {
   if (!access) return;
   if (access.secretRef) {
+    // a record with no host type is a Cloudflare one
     next.hostAccess = { ref: access.secretRef,
-      accountId: access.accountId };
+      ...(access.accountId ? { accountId: access.accountId } : {}),
+      ...(access.hostType ? { hostType: access.hostType,
+        facts: access.facts } : {}) };
   } else delete next.hostAccess;
 }
 

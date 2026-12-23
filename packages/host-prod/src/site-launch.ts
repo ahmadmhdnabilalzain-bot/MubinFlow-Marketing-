@@ -1,11 +1,21 @@
 // The launch steps' doors on the production host (W-GO-LIVE): the sealed
 // host access (`site-host`) and our team's notice. The staging account
 // and the owner's sending switch are settings read by the step itself.
+import { hostBackups, type HostRef, type SiteFile }
+  from "@payroll/marketing-site-deploy";
 import type { ProdHost } from "./build";
+import { receiveSite } from "./form-receiver";
 
 export const siteLaunchDoors = (h: ProdHost,
   env: Record<string, string | undefined>) => ({ "site-launch": {
   env, options: h.site.deploy,
+  hostBackups: (host: HostRef) => hostBackups(h.ports.store, host),
+  receive: (i: { client: string; job: string; orderDir: string;
+    files: SiteFile[] }) => receiveSite(h, { ...i, email: async () => {
+    const a = await h.ports.store.get(i.client, "signup-account",
+      i.client);
+    return a.ok ? a.record.email : null;
+  } }, env),
   async tell(client: string, job: string, message: string) {
     console.warn(`${job}: ${message}`);
     await h.ports.notify.put(client, { to: { kind: "operator" },

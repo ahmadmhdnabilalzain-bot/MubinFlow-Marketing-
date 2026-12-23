@@ -2,6 +2,7 @@
 // the picture (black adds nothing), on a darkened band so the words
 // read on any picture. Arabic keeps its joined letter forms because
 // motion-html splits by word, never by letter.
+import { rgbTo709 } from "../../../tools/lib/rec709.mjs";
 import { brandTokens, captions, kineticType, renderPiece, type Cue,
   type Format } from "@payroll/marketing-motion-html";
 import type { BrandInput } from "@payroll/marketing-motion-html";
@@ -54,7 +55,7 @@ export async function screen(base: string, over: string, out: string,
   const f = `[0:v]drawbox=x=0:y=${y}:w=iw:h=${h}:color=black@${band.alpha}`
     + `:t=fill,format=gbrp[b];[1:v]${fit(c)},tpad=stop_mode=clone:`
     + `stop_duration=2,format=gbrp[t];`
-    + `[b][t]blend=all_mode=screen:shortest=1,format=yuv420p[o]`;
+    + `[b][t]blend=all_mode=screen:shortest=1,${rgbTo709()}[o]`;
   await ffmpeg(["-i", base, "-i", over, "-filter_complex", f, "-map",
     "[o]", "-t", String(seconds), "-an", "-c:v", "libx264", "-preset",
     "veryfast", "-crf", "14", "-pix_fmt", "yuv420p", out]);

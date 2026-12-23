@@ -3,8 +3,8 @@ ROLE: WORKER
 # W-WHOLE-ORDER: one order, start to finish, by the real agents
 
 Read `docs/briefs/attachments/lean-rules.md` first and follow it. Your
-service is in the message that started you: `website`, `social`,
-`search`, `ads` or `logo`. Do the work yourself, start no sub-sessions,
+service is in the message that started you: `search`, `ads` or
+`social`. Do the work yourself, start no sub-sessions,
 skip any plugin set-up prompt. Never read `HANDOVER.md` or `LEDGER.md`.
 
 ## Goal
@@ -20,11 +20,14 @@ with no hand on it.
 
 ## The order
 
-- An invented UAE small business with an invented name, a trade no
-  other lane has (website: a dental clinic; social: a home bakery;
-  search: a car workshop; ads: a furniture shop; logo: a pilates
-  studio). Say in the order's file that it is a stand-in. Use no real
-  company, person, phone, address or domain.
+- The client is MubinFlow itself, on facts already filed in
+  `jobs/mubinflow-ae-site/client-profile.json`. No invented business:
+  the owner does not want tests on random clients.
+- Words before pictures. The order runs until every written part is
+  made (ideas, words, scripts, keywords, plan) and stops there. The lead
+  shows them to the owner; no picture, film, 3D or preview is paid for
+  before he has said yes to the words.
+- You write no line and draw nothing yourself: our agents make it all.
 - Real: the web app and the live host's code, the database (a local
   PostgreSQL or the in-process one the tests use), the queue, the
   lifecycle, the step loop, the model door, the agents (Sonnet or Haiku

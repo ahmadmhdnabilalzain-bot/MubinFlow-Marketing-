@@ -1,0 +1,1537 @@
+{
+ "apps/web/tests/ads-preview-page.test.ts": [
+  "source-search:0720884ce5"
+ ],
+ "apps/web/tests/audit-landmarks.test.ts": [
+  "source-search:39daf9ec6f"
+ ],
+ "apps/web/tests/body-limit.test.ts": [
+  "source-search:3cfbc6442a"
+ ],
+ "apps/web/tests/chat-people-limits.test.ts": [
+  "source-search:cce7af2d8a"
+ ],
+ "apps/web/tests/client-api.test.ts": [
+  "loop-only:e6ab286b34"
+ ],
+ "apps/web/tests/client-words.test.ts": [
+  "loop-only:f0aefad8d3"
+ ],
+ "apps/web/tests/job-progress.test.tsx": [
+  "every:ec1c1dd3d1"
+ ],
+ "apps/web/tests/message-keys.test.ts": [
+  "loop-only:75550a9ec6"
+ ],
+ "apps/web/tests/order-timeline.test.tsx": [
+  "loop-only:fed24f72eb"
+ ],
+ "apps/web/tests/pay-step.test.tsx": [
+  "source-search:d8b0608cd6"
+ ],
+ "apps/web/tests/plain-words.test.ts": [
+  "loop-only:9c2e064c4c"
+ ],
+ "apps/web/tests/preview-tile-route.test.ts": [
+  "source-search:bd98fda6dd"
+ ],
+ "apps/web/tests/review-ads-why.test.tsx": [
+  "source-search:cca8ad0ace"
+ ],
+ "apps/web/tests/scene-card.test.ts": [
+  "every:886dff6ed2"
+ ],
+ "apps/web/tests/service-chats.test.ts": [
+  "loop-only:251add2d1f"
+ ],
+ "apps/web/tests/service-flow.test.ts": [
+  "every:5fca859c65"
+ ],
+ "apps/web/tests/setup-screen.test.ts": [
+  "every:7b7c63a608"
+ ],
+ "apps/web/tests/stripe-only.test.ts": [
+  "source-search:2197f60498"
+ ],
+ "apps/web/tests/visual-evidence.test.ts": [
+  "loop-only:0e9cf8c191",
+  "loop-only:ec4bed1228"
+ ],
+ "packages/ad-report/tests/winners.test.ts": [
+  "every:77ec8b963a"
+ ],
+ "packages/arabic-gate/tests/client-arabic.test.ts": [
+  "loop-only:649a03ef75",
+  "loop-only:9488122893",
+  "loop-only:eb481904c1",
+  "loop-only:5d72f20035"
+ ],
+ "packages/arabic-gate/tests/record.test.ts": [
+  "every:c6bd0dfba5"
+ ],
+ "packages/arabic-gate/tests/tools.test.ts": [
+  "every:d311210fe6"
+ ],
+ "packages/asset-pipe/src/fracture.test.ts": [
+  "loop-only:d396bfc3ad"
+ ],
+ "packages/asset-pipe/tests/msdf-atlas.test.ts": [
+  "every:b564c5296b"
+ ],
+ "packages/asset-pipe/tests/seams.test.ts": [
+  "every:0a06fee33e"
+ ],
+ "packages/attribution/tests/review-shapley.test.ts": [
+  "loop-only:99c17d4be2"
+ ],
+ "packages/beat-gate/tests/judge.test.ts": [
+  "every:4fbf4110b6",
+  "every:1f58da3a12"
+ ],
+ "packages/brand-kit/tests/bk2.test.ts": [
+  "every:a8bdcbd2dc"
+ ],
+ "packages/brand-kit/tests/colour-oklch.test.ts": [
+  "loop-only:8bdb22d1c5"
+ ],
+ "packages/brand-kit/tests/drawn-masters.test.ts": [
+  "every:f1a494eb79"
+ ],
+ "packages/brand-kit/tests/print.test.ts": [
+  "every:64fb827b37"
+ ],
+ "packages/business-kit/tests/idml.test.ts": [
+  "loop-only:fc8235db34",
+  "loop-only:9591c95a62"
+ ],
+ "packages/business-kit/tests/kit-fallback.test.ts": [
+  "every:0d0ca73adc"
+ ],
+ "packages/business-kit/tests/kit-writers.test.ts": [
+  "every:813472aade"
+ ],
+ "packages/business-kit/tests/kit.test.ts": [
+  "every:bc8ac43982"
+ ],
+ "packages/business-kit/tests/outputs.test.ts": [
+  "loop-only:64e56ecf0e",
+  "every:c889f76533"
+ ],
+ "packages/client-sdk/tests/auth.test.ts": [
+  "every:2766b90074",
+  "every:c0730d1ca3"
+ ],
+ "packages/client-sdk/tests/drift.test.ts": [
+  "loop-only:4bbcf7e9d6"
+ ],
+ "packages/connect-crm/tests/klaviyo.test.ts": [
+  "every:a76cec02af"
+ ],
+ "packages/connect-pinterest/tests/ads-write.test.ts": [
+  "every:78f7fb0bcc"
+ ],
+ "packages/connect-snapchat/tests/link.test.ts": [
+  "every:7b5645d6f9"
+ ],
+ "packages/connect-snapchat/tests/publish.test.ts": [
+  "every:2f390d25e1"
+ ],
+ "packages/connect-tiktok/tests/ads-write.test.ts": [
+  "loop-only:62b0d341c2"
+ ],
+ "packages/connect-whatsapp/tests/proof.test.ts": [
+  "every:9ae223a666"
+ ],
+ "packages/connect-wordpress/tests/rollback.test.ts": [
+  "every:a48f5d5918"
+ ],
+ "packages/connect-x/tests/ads-write.test.ts": [
+  "every:ef388346db"
+ ],
+ "packages/connect-youtube/tests/read.test.ts": [
+  "loop-only:a244effe1e"
+ ],
+ "packages/connect-zernio/tests/own-accounts.test.ts": [
+  "every:6a85d7dda9"
+ ],
+ "packages/connect-zernio/tests/zernio.test.ts": [
+  "every:172dc21655"
+ ],
+ "packages/contract/tests/marketing-client-arabic.test.ts": [
+  "loop-only:2b336a8162",
+  "loop-only:3cb798c14f"
+ ],
+ "packages/contract/tests/marketing-client-w5.test.ts": [
+  "loop-only:426e521643",
+  "every:f3fb3b5197"
+ ],
+ "packages/contract/tests/marketing-envelope.test.ts": [
+  "loop-only:d6d9ad7c35",
+  "loop-only:9190bff4cb"
+ ],
+ "packages/contract/tests/marketing-floor-all.test.ts": [
+  "loop-only:9548901c6b"
+ ],
+ "packages/contract/tests/marketing-product-ids-walk.test.ts": [
+  "loop-only:6e5c4fd4df"
+ ],
+ "packages/contract/tests/marketing-product-platforms.test.ts": [
+  "loop-only:4846f7d217",
+  "loop-only:fd8f683319",
+  "loop-only:a62a8997fb",
+  "loop-only:92f5d4d925"
+ ],
+ "packages/contract/tests/marketing-product-services.test.ts": [
+  "loop-only:f932b7dda9",
+  "every:832c8d604a"
+ ],
+ "packages/contract/tests/marketing-product.test.ts": [
+  "loop-only:c3f53a65dd",
+  "loop-only:3451ff3960"
+ ],
+ "packages/contract/tests/marketing-registry.test.ts": [
+  "loop-only:1d6a65ec5d"
+ ],
+ "packages/conversions/tests/conversions.test.ts": [
+  "every:594e77c7c9"
+ ],
+ "packages/cursor-library/tests/sim.test.ts": [
+  "loop-only:1a73036db6"
+ ],
+ "packages/delivery-profiles/tests/captions.test.ts": [
+  "every:9870ecb22a"
+ ],
+ "packages/delivery-profiles/tests/data.test.ts": [
+  "loop-only:76f0c05c7b"
+ ],
+ "packages/domain-connect/tests/arabic-gate.test.ts": [
+  "every:a342dad86c"
+ ],
+ "packages/domain-connect/tests/assisted-run.test.ts": [
+  "every:f5f75715f5"
+ ],
+ "packages/domain-connect/tests/connect-cloudflare.test.ts": [
+  "every:b3dc0fd9a0",
+  "every:028554fbf7"
+ ],
+ "packages/domain-connect/tests/discover.test.ts": [
+  "every:da72adf415"
+ ],
+ "packages/domain-connect/tests/guide-private.test.ts": [
+  "loop-only:71df1b45ca"
+ ],
+ "packages/domain-connect/tests/sign-draft.test.ts": [
+  "every:2cd763e0cf"
+ ],
+ "packages/domain-connect/tests/structure.test.ts": [
+  "loop-only:77ca05e2c6"
+ ],
+ "packages/e2e-agency/tests/agency.test.ts": [
+  "every:ae20c3dec1"
+ ],
+ "packages/edit/tests/hls-pack.test.ts": [
+  "every:d232167d7c",
+  "every:11c06eeb19",
+  "every:18ec62b808"
+ ],
+ "packages/effects-stylise/tests/mondrian.test.ts": [
+  "loop-only:e97083268c"
+ ],
+ "packages/engine/tests/marketing/arabic-copy.test.ts": [
+  "every:e750aec07d"
+ ],
+ "packages/engine/tests/marketing/arabic-review.test.ts": [
+  "loop-only:411909efa1"
+ ],
+ "packages/engine/tests/marketing/arabic-text.test.ts": [
+  "every:30e4e31dea"
+ ],
+ "packages/engine/tests/marketing/chain.test.ts": [
+  "loop-only:ae9eebc536"
+ ],
+ "packages/engine/tests/marketing/conditions.test.ts": [
+  "loop-only:4a37303773",
+  "loop-only:26c2b99b92",
+  "loop-only:555c095002",
+  "loop-only:8f1b03deaf",
+  "loop-only:faced718b0"
+ ],
+ "packages/engine/tests/marketing/e6-constants.test.ts": [
+  "source-search:dbe0740ff6"
+ ],
+ "packages/engine/tests/marketing/flags.test.ts": [
+  "every:2942a48f71"
+ ],
+ "packages/engine/tests/marketing/gates-e4.test.ts": [
+  "loop-only:15af0107e0"
+ ],
+ "packages/engine/tests/marketing/no-plan.test.ts": [
+  "loop-only:8873315dfc",
+  "loop-only:6580047cb3",
+  "loop-only:7af258236e"
+ ],
+ "packages/engine/tests/marketing/preflight.test.ts": [
+  "every:a34620b038"
+ ],
+ "packages/engine/tests/marketing/release.test.ts": [
+  "loop-only:6f17d0d653"
+ ],
+ "packages/engine/tests/marketing/round2-days.test.ts": [
+  "loop-only:92d8a406f5"
+ ],
+ "packages/engine/tests/marketing/round3-more.test.ts": [
+  "loop-only:dbe9963a57"
+ ],
+ "packages/engine/tests/marketing/round3.test.ts": [
+  "loop-only:ba42bf3505"
+ ],
+ "packages/engine/tests/marketing/standing-cover.test.ts": [
+  "loop-only:781a8897e7"
+ ],
+ "packages/engine/tests/marketing/standing-plan.test.ts": [
+  "every:d4bedc8b98",
+  "every:2ac8b8f8cc",
+  "every:5fff99bcfd"
+ ],
+ "packages/engine/tests/marketing/triggers.test.ts": [
+  "loop-only:07d904f3ce"
+ ],
+ "packages/engine/tests/marketing/walkthrough.test.ts": [
+  "loop-only:2d7dd48bac",
+  "every:e2c83d03fc"
+ ],
+ "packages/eval-run/tests/eval.test.ts": [
+  "every:627b7e6eed"
+ ],
+ "packages/finish-editor/tests/controls.test.ts": [
+  "loop-only:5fb7477b17"
+ ],
+ "packages/finish-editor/tests/export.test.ts": [
+  "every:3dbb86d95e",
+  "every:db7d8e7bee"
+ ],
+ "packages/host-file/tests/parallel.test.ts": [
+  "every:1fed59bc94"
+ ],
+ "packages/host-pg/tests/review-many-ids.test.ts": [
+  "every:4e18cf12a4"
+ ],
+ "packages/host-prod/tests/ads-accounts.test.ts": [
+  "every:6b8c6d9b1d"
+ ],
+ "packages/host-prod/tests/ads-ports-meta.test.ts": [
+  "every:226b5af1bf"
+ ],
+ "packages/host-prod/tests/client-profile.test.ts": [
+  "source-search:69256380ce"
+ ],
+ "packages/ig-study/tests/dossier.test.ts": [
+  "loop-only:ef9c564706",
+  "every:ef7fcc4e5c"
+ ],
+ "packages/ig-study/tests/profile-report.test.ts": [
+  "loop-only:e99235184a"
+ ],
+ "packages/image-effects/tests/catalogue.test.ts": [
+  "loop-only:4c6304a562"
+ ],
+ "packages/image-effects/tests/looks.test.ts": [
+  "loop-only:345f595164"
+ ],
+ "packages/image-effects/tests/render.test.ts": [
+  "every:b29b42c4ad"
+ ],
+ "packages/image-score/tests/aesthetic.test.ts": [
+  "every:da9d86fd17"
+ ],
+ "packages/layer-stack/tests/plan.test.ts": [
+  "loop-only:78315e4474"
+ ],
+ "packages/library-mcp/tests/registry.test.ts": [
+  "every:da8f0dec65"
+ ],
+ "packages/library-mcp/tests/score.test.ts": [
+  "every:ef40742867",
+  "every:ed8ca1f690"
+ ],
+ "packages/listening/tests/listening.test.ts": [
+  "every:aa13e7b519"
+ ],
+ "packages/logo-library/tests/judge.test.ts": [
+  "loop-only:96c6fa161e"
+ ],
+ "packages/logo-library/tests/library.test.ts": [
+  "loop-only:3d394f0316"
+ ],
+ "packages/lottie-kit/tests/keep.test.ts": [
+  "loop-only:f769a4a472"
+ ],
+ "packages/marketing/tests/marketing/capabilities.test.ts": [
+  "source-search:2bb9a53757"
+ ],
+ "packages/marketing/tests/marketing/card.test.ts": [
+  "loop-only:30434704ab",
+  "loop-only:4eecc09f9b"
+ ],
+ "packages/marketing/tests/marketing/concept-pick.test.ts": [
+  "every:34cc39e72c"
+ ],
+ "packages/marketing/tests/marketing/coordination.test.ts": [
+  "every:85b542c6f1"
+ ],
+ "packages/marketing/tests/marketing/council-arabic.test.ts": [
+  "loop-only:15b94f5637",
+  "loop-only:8682c5edfa"
+ ],
+ "packages/marketing/tests/marketing/council-family.test.ts": [
+  "every:5cfe10284c",
+  "every:5a0ee21974"
+ ],
+ "packages/marketing/tests/marketing/council-refill.test.ts": [
+  "every:92451e93a4",
+  "every:fe380393e2",
+  "every:2d545928d8",
+  "every:6e6d1b46cc"
+ ],
+ "packages/marketing/tests/marketing/council.test.ts": [
+  "every:d9c036e6be",
+  "loop-only:4c5462a3e8"
+ ],
+ "packages/marketing/tests/marketing/floor-guide-pre.test.ts": [
+  "loop-only:eb6f83ce91",
+  "loop-only:98648cf0fe"
+ ],
+ "packages/marketing/tests/marketing/floor-guide-read.test.ts": [
+  "loop-only:0bc62a7e0b"
+ ],
+ "packages/marketing/tests/marketing/floor-guide-use.test.ts": [
+  "every:c24afc3476"
+ ],
+ "packages/marketing/tests/marketing/floor-guide.test.ts": [
+  "loop-only:b1e07d6a7e"
+ ],
+ "packages/marketing/tests/marketing/floor-judge.test.ts": [
+  "every:51d89cc521"
+ ],
+ "packages/marketing/tests/marketing/hardening.test.ts": [
+  "every:f47a0fcb27"
+ ],
+ "packages/marketing/tests/marketing/run-lease.test.ts": [
+  "every:8cc9265ec3"
+ ],
+ "packages/marketing/tests/marketing/services/arabic-more.test.ts": [
+  "every:d6bed8948d",
+  "every:381a4aa85c"
+ ],
+ "packages/marketing/tests/marketing/services/as1-recommendation.test.ts": [
+  "every:3fb17a484a"
+ ],
+ "packages/marketing/tests/marketing/services/billing-claim.test.ts": [
+  "every:4f0f37b258"
+ ],
+ "packages/marketing/tests/marketing/services/billing-more.test.ts": [
+  "loop-only:8e8f216f86"
+ ],
+ "packages/marketing/tests/marketing/services/billing.test.ts": [
+  "every:f8b15468c1",
+  "every:239be85151",
+  "every:1670c064b0"
+ ],
+ "packages/marketing/tests/marketing/services/effects-beat.test.ts": [
+  "loop-only:750f43ff2b",
+  "loop-only:10f5d5e4c6",
+  "loop-only:70be7204b7",
+  "loop-only:ef38b5d796",
+  "loop-only:a289afe704",
+  "loop-only:a3c5738c8d",
+  "loop-only:e8c1e4abaa"
+ ],
+ "packages/marketing/tests/marketing/services/figures-wire.test.ts": [
+  "every:9c47f3f158"
+ ],
+ "packages/marketing/tests/marketing/services/flagger-routes.test.ts": [
+  "loop-only:e40bb619cf",
+  "loop-only:5bde988cb4"
+ ],
+ "packages/marketing/tests/marketing/services/flagger.test.ts": [
+  "loop-only:6bc3a6a976"
+ ],
+ "packages/marketing/tests/marketing/services/floor-pair.test.ts": [
+  "every:1a2f2a4ef7"
+ ],
+ "packages/marketing/tests/marketing/services/intake-licence.test.ts": [
+  "every:6b9004cb2d"
+ ],
+ "packages/marketing/tests/marketing/services/intake-sort.test.ts": [
+  "every:be03d07e69",
+  "every:99dc4a82fc"
+ ],
+ "packages/marketing/tests/marketing/services/intake.test.ts": [
+  "every:e833df4295"
+ ],
+ "packages/marketing/tests/marketing/services/lo1-order.test.ts": [
+  "loop-only:9226ded677",
+  "every:751fe5596c"
+ ],
+ "packages/marketing/tests/marketing/services/m2a-orchestrator.test.ts": [
+  "every:c1f9d18a97"
+ ],
+ "packages/marketing/tests/marketing/services/m2a-review-focus.test.ts": [
+  "every:e995ca4210"
+ ],
+ "packages/marketing/tests/marketing/services/meter-more.test.ts": [
+  "every:fa23fe4c0e"
+ ],
+ "packages/marketing/tests/marketing/services/mk-proof.test.ts": [
+  "every:0556f4fde0"
+ ],
+ "packages/marketing/tests/marketing/services/mt1-meeting.test.ts": [
+  "every:1b3aff08ff"
+ ],
+ "packages/marketing/tests/marketing/services/p2-reviews.test.ts": [
+  "every:0356aade86"
+ ],
+ "packages/marketing/tests/marketing/services/par-walk.test.ts": [
+  "every:aea207ba25"
+ ],
+ "packages/marketing/tests/marketing/services/plan.test.ts": [
+  "every:bbbecc126f"
+ ],
+ "packages/marketing/tests/marketing/services/prepublish-schedule.test.ts": [
+  "every:6b49e2501e"
+ ],
+ "packages/marketing/tests/marketing/services/prepublish.test.ts": [
+  "every:c2b16e0258"
+ ],
+ "packages/marketing/tests/marketing/services/proof-m2b.test.ts": [
+  "every:246a7fcd46",
+  "every:b13a929323"
+ ],
+ "packages/marketing/tests/marketing/services/queue-batch.test.ts": [
+  "every:97effbaf57"
+ ],
+ "packages/marketing/tests/marketing/services/queue-release.test.ts": [
+  "every:ce28e7b1d1",
+  "every:9dc09ec38e"
+ ],
+ "packages/marketing/tests/marketing/services/result-lessons.test.ts": [
+  "every:fd1d792043"
+ ],
+ "packages/marketing/tests/marketing/services/round3.test.ts": [
+  "every:a07f9e1658"
+ ],
+ "packages/marketing/tests/marketing/services/round4.test.ts": [
+  "every:b0a7417b80"
+ ],
+ "packages/marketing/tests/marketing/services/round5.test.ts": [
+  "every:e93a7cd131"
+ ],
+ "packages/marketing/tests/marketing/services/survey.test.ts": [
+  "every:d40a63ba14"
+ ],
+ "packages/marketing/tests/marketing/services/switches.test.ts": [
+  "every:163007ac7b"
+ ],
+ "packages/marketing/tests/marketing/services/sync-account.test.ts": [
+  "every:a861af341c"
+ ],
+ "packages/marketing/tests/marketing/services/sync-tokens.test.ts": [
+  "every:2debeca1e6"
+ ],
+ "packages/marketing/tests/marketing/services/w1-piece.test.ts": [
+  "every:7a315fa0d8"
+ ],
+ "packages/marketing/tests/marketing/zip-guide.test.ts": [
+  "loop-only:3290b17c58",
+  "loop-only:53a5b002e8"
+ ],
+ "packages/media-gen/tests/cost-parts.test.ts": [
+  "loop-only:00d0aef5c2"
+ ],
+ "packages/media-gen/tests/eleven-gaps.test.ts": [
+  "every:bc61107df3",
+  "every:50c3fdbf56"
+ ],
+ "packages/media-gen/tests/film-chain.test.ts": [
+  "every:66f155f307",
+  "every:dc196c2e0d"
+ ],
+ "packages/media-gen/tests/first-shot.test.ts": [
+  "loop-only:f95827a6aa"
+ ],
+ "packages/media-gen/tests/prompt-dialect.test.ts": [
+  "loop-only:7b694c5964"
+ ],
+ "packages/media-gen/tests/route-table.test.ts": [
+  "loop-only:8a6b1bedf5"
+ ],
+ "packages/media-gen/tests/storyboard.test.ts": [
+  "every:27cff9181a",
+  "every:de3cc89691",
+  "every:c955760c07"
+ ],
+ "packages/media-gen/tests/stt.test.ts": [
+  "every:f2e1d947da",
+  "every:084b209d6f"
+ ],
+ "packages/mockup-studio/tests/models.test.ts": [
+  "loop-only:79306ca854"
+ ],
+ "packages/motion-html/tests/premium.test.ts": [
+  "every:552d29878b",
+  "loop-only:8118a2d087"
+ ],
+ "packages/motion-html/tests/walkthrough.test.ts": [
+  "loop-only:fd8cd19ccd",
+  "loop-only:1ff8853036"
+ ],
+ "packages/notify/tests/words-browser-safe.test.ts": [
+  "source-search:92071d6bc8"
+ ],
+ "packages/package-plan/tests/plan.test.ts": [
+  "loop-only:709fc5b1aa"
+ ],
+ "packages/particle-form/tests/form.test.ts": [
+  "loop-only:d4e6e522d1"
+ ],
+ "packages/particle-form/tests/sim.test.ts": [
+  "loop-only:a9b7c1062e"
+ ],
+ "packages/piece-post/tests/spread.test.ts": [
+  "every:d3812320f7"
+ ],
+ "packages/pilot/tests/p1-join.test.ts": [
+  "every:0d17daa9f8",
+  "every:26188b2026"
+ ],
+ "packages/proof-cafe/tests/bag-model.test.ts": [
+  "loop-only:53f5df875c"
+ ],
+ "packages/proof-cafe/tests/build.test.ts": [
+  "loop-only:82ca6b1ac7"
+ ],
+ "packages/proof-cafe/tests/pages.test.ts": [
+  "loop-only:89296520e2"
+ ],
+ "packages/proof-gpu/tests/digits.test.ts": [
+  "loop-only:4ebad4e2f2"
+ ],
+ "packages/proof-law/tests/css.test.ts": [
+  "loop-only:9ec266fd8d"
+ ],
+ "packages/reader-panel/tests/panel.test.ts": [
+  "every:cab6768d73",
+  "every:48c0aeaf9a"
+ ],
+ "packages/rival-find/tests/find.test.ts": [
+  "every:7b7e4fb1ca"
+ ],
+ "packages/road/tests/road.test.ts": [
+  "no-assertion:cb763c0833"
+ ],
+ "packages/runner/tests/council-floor.test.ts": [
+  "loop-only:ed79b7bb4c"
+ ],
+ "packages/runner/tests/council-members.test.ts": [
+  "every:adb9071a9a",
+  "loop-only:115c0cbe8f"
+ ],
+ "packages/runner/tests/social-agents.test.ts": [
+  "every:7f765f973a"
+ ],
+ "packages/runner/tests/sorter.test.ts": [
+  "every:6ef2f8fb99"
+ ],
+ "packages/runner/tests/tool-subsets.test.ts": [
+  "loop-only:d26617dd3e",
+  "loop-only:d75ba111c8"
+ ],
+ "packages/scene-kit/src/terrain/drone.test.ts": [
+  "loop-only:10343cc936"
+ ],
+ "packages/scene-kit/tests/proc.test.ts": [
+  "loop-only:83a98cfaa1"
+ ],
+ "packages/shader-library/tests/looks.test.ts": [
+  "loop-only:db6595be8d",
+  "loop-only:048e039aa8",
+  "loop-only:f6d24efb87"
+ ],
+ "packages/shader-library/tests/named-looks.test.ts": [
+  "loop-only:53a2126e37"
+ ],
+ "packages/shop-read/tests/shop.test.ts": [
+  "every:578e2ef8d0"
+ ],
+ "packages/site-audit/tests/audit.test.ts": [
+  "every:59b0bf5da5"
+ ],
+ "packages/site-audit/tests/browser.test.ts": [
+  "every:eba35c6b51"
+ ],
+ "packages/site-audit/tests/seo-checks.test.ts": [
+  "loop-only:381841fb5e"
+ ],
+ "packages/site-booking/tests/hours.test.ts": [
+  "every:12b72c4a34"
+ ],
+ "packages/site-check/tests/never.test.ts": [
+  "loop-only:140c72f977"
+ ],
+ "packages/site-deploy/tests/adapters.test.ts": [
+  "every:4eae955758"
+ ],
+ "packages/site-deploy/tests/connect.test.ts": [
+  "every:6f9d6849fc"
+ ],
+ "packages/site-deploy/tests/credential.test.ts": [
+  "loop-only:656ba62a78"
+ ],
+ "packages/site-deploy/tests/dns.test.ts": [
+  "every:0cd800a144"
+ ],
+ "packages/site-deploy/tests/golive.test.ts": [
+  "every:bb11fd6c0f"
+ ],
+ "packages/site-deploy/tests/launch-worker.test.ts": [
+  "every:46f9608a03"
+ ],
+ "packages/site-deploy/tests/scheduler.test.ts": [
+  "every:01d35917df"
+ ],
+ "packages/site-forms/tests/keeps-nothing.test.ts": [
+  "loop-only:534fe1e333"
+ ],
+ "packages/site-judge/tests/a11y.test.ts": [
+  "every:df4766a019",
+  "every:7a1269385b",
+  "every:81c4567589"
+ ],
+ "packages/site-judge/tests/judge.test.ts": [
+  "every:3c28ed4800"
+ ],
+ "packages/site-look/tests/look.test.ts": [
+  "every:b5827bd809"
+ ],
+ "packages/site-runtime/src/fx/bg-liquid/lifecycle.test.ts": [
+  "every:24700bdd6e"
+ ],
+ "packages/site-runtime/src/fx/bg-liquid/sim.test.ts": [
+  "loop-only:559645e2d4"
+ ],
+ "packages/site-runtime/src/fx/bg-retro/radar.test.ts": [
+  "every:6af480f468"
+ ],
+ "packages/site-runtime/src/fx/cursor-image/image-trail.test.ts": [
+  "source-search:a3545f7d55",
+  "loop-only:b41594a94d"
+ ],
+ "packages/site-runtime/src/fx/electric/bolt.test.ts": [
+  "loop-only:5beea41d54"
+ ],
+ "packages/site-runtime/src/fx/electric/electric.test.ts": [
+  "every:7663661a65"
+ ],
+ "packages/site-runtime/src/fx/electric/shapes.test.ts": [
+  "loop-only:9951c70570",
+  "loop-only:03b0d3abb2"
+ ],
+ "packages/site-runtime/src/fx/gallery-fx/gallery-fx.browser.test.ts": [
+  "every:40509bb74e"
+ ],
+ "packages/site-runtime/src/fx/nav-fx/nav-fx.browser.test.ts": [
+  "every:4c85e43948",
+  "every:38e14e84a8",
+  "every:f2c9806e08"
+ ],
+ "packages/site-runtime/src/fx/site-utils/site-utils.test.ts": [
+  "every:f755038db4"
+ ],
+ "packages/site-runtime/src/fx/text-cycle/scramble.test.ts": [
+  "loop-only:bcf6e29000"
+ ],
+ "packages/site-runtime/src/fx/text-cycle/typewriter.test.ts": [
+  "loop-only:dd049f561a",
+  "loop-only:176db83dc1"
+ ],
+ "packages/site-runtime/src/fx/webcam-grid/grid.test.ts": [
+  "every:a56082477c"
+ ],
+ "packages/site-runtime/src/fx/webcam-grid/source.test.ts": [
+  "loop-only:79f6cc3a44"
+ ],
+ "packages/site-runtime/tests/no-preloader.test.ts": [
+  "source-search:e0b3c2bf6b"
+ ],
+ "packages/site-runtime/tests/scenes.test.ts": [
+  "every:98c4c57cd7"
+ ],
+ "packages/site-runtime/tests/web-b-audio.test.ts": [
+  "every:0a49840163"
+ ],
+ "packages/site-runtime/tests/web-b-explode-hover.test.ts": [
+  "every:81e2cc2849"
+ ],
+ "packages/site-runtime/tests/web-b-explode.browser.test.ts": [
+  "every:e90ba8e988",
+  "every:ace5929dc5"
+ ],
+ "packages/site-runtime/tests/web-b-explode.test.ts": [
+  "every:61860118ef",
+  "every:96b9c0fdd7"
+ ],
+ "packages/site-runtime/tests/web-b-keys.browser.test.ts": [
+  "every:0938353770"
+ ],
+ "packages/site-runtime/tests/web-b-loader.test.ts": [
+  "every:d9244e9c08"
+ ],
+ "packages/site-shaders/tests/fix4.test.ts": [
+  "loop-only:b37bbd2dc5"
+ ],
+ "packages/site-shaders/tests/pause.browser.test.ts": [
+  "loop-only:7bbdbbaec1"
+ ],
+ "packages/social-chain/tests/chain.test.ts": [
+  "every:2188b3adc9",
+  "loop-only:468bd0c854",
+  "every:1a246413c7"
+ ],
+ "packages/social-chain/tests/stops.test.ts": [
+  "every:05e4bb06d0"
+ ],
+ "packages/social-chain/tests/variants.test.ts": [
+  "every:03d5897edf"
+ ],
+ "packages/social-templates/tests/held.test.ts": [
+  "loop-only:10a4f93077"
+ ],
+ "packages/studio/tests/core/curves.test.ts": [
+  "loop-only:4c89dcc1c8"
+ ],
+ "packages/studio/tests/core/settle.test.ts": [
+  "loop-only:81edd45aff",
+  "loop-only:38ce0e2195"
+ ],
+ "packages/studio/tests/core/timeline.test.ts": [
+  "every:34b6d33441"
+ ],
+ "packages/studio/tests/families/finish/grade.test.ts": [
+  "loop-only:b3592a7985"
+ ],
+ "packages/studio/tests/families/geo/geo.test.ts": [
+  "every:d3f5911034",
+  "every:4efc992b1a"
+ ],
+ "packages/studio/tests/families/graphics/callout.test.ts": [
+  "loop-only:16907bf382"
+ ],
+ "packages/studio/tests/families/joins-fx/joins-fx.test.ts": [
+  "loop-only:31126149a1"
+ ],
+ "packages/studio/tests/families/particles/emitter.test.ts": [
+  "loop-only:699b6d94fb"
+ ],
+ "packages/studio/tests/families/physics2d/bake.test.ts": [
+  "every:88784ebd75"
+ ],
+ "packages/studio/tests/families/picture/grid.test.ts": [
+  "loop-only:113b147202"
+ ],
+ "packages/studio/tests/families/picture/matte.test.ts": [
+  "every:bf80e82779"
+ ],
+ "packages/studio/tests/families/recipes/recipes.test.ts": [
+  "loop-only:e27790c53c"
+ ],
+ "packages/studio/tests/families/text-warp/rendered.test.ts": [
+  "loop-only:a33df3bf9c"
+ ],
+ "packages/studio/tests/families/type-in-motion/effects.test.ts": [
+  "loop-only:6c7c0b58ce"
+ ],
+ "packages/studio/tests/render-speed.test.ts": [
+  "loop-only:a7b2fcd96d",
+  "loop-only:4164064f68"
+ ],
+ "packages/studio/tests/review-fonts.test.ts": [
+  "loop-only:7fc2d0f170"
+ ],
+ "packages/studio/tests/rive/render-rive.test.ts": [
+  "loop-only:2ece52da37"
+ ],
+ "packages/studio/tests/scene-kinds.test.ts": [
+  "every:76c2e33dd7"
+ ],
+ "packages/studio/tests/sound/cues.test.ts": [
+  "every:9b48a9a7cd"
+ ],
+ "packages/studio/tests/sound/packs.test.ts": [
+  "loop-only:2049ce1718"
+ ],
+ "packages/studio/tests/validate.test.ts": [
+  "loop-only:6e0f8fe0de"
+ ],
+ "packages/studio/three-d/tests/heap.test.ts": [
+  "loop-only:7d233b785c"
+ ],
+ "packages/studio/three-d/tests/sets.test.ts": [
+  "loop-only:269dd20d4e"
+ ],
+ "packages/text-presets/tests/arabic.test.ts": [
+  "every:c179181649"
+ ],
+ "packages/text-presets/tests/presets.test.ts": [
+  "loop-only:178959a374"
+ ],
+ "packages/text-presets/tests/reduced.test.ts": [
+  "loop-only:23f43260f9"
+ ],
+ "packages/ui-library/src/elements/bank/bank.test.ts": [
+  "loop-only:d14dcde773"
+ ],
+ "packages/ui-library/tests/families.test.ts": [
+  "loop-only:d774828ad3",
+  "loop-only:7128d00780"
+ ],
+ "packages/ui-library/tests/review-samples.test.ts": [
+  "loop-only:980c48be7a"
+ ],
+ "packages/ui-library/tests/round2-rtl.test.ts": [
+  "loop-only:c51bc36c2f"
+ ],
+ "packages/ui-library/tests/style-systems.test.ts": [
+  "loop-only:d9023e1900",
+  "loop-only:9b9e8b5ee8",
+  "loop-only:c9d162bb5b",
+  "loop-only:4f7d29bb43",
+  "loop-only:50b1002a62",
+  "loop-only:eb5c601301",
+  "every:5c6ebf16c0"
+ ],
+ "packages/video-tools/tests/sheet.test.ts": [
+  "every:2ffa64e7c2"
+ ],
+ "packages/video-tools/tests/track.test.ts": [
+  "every:8e8b2d5941"
+ ],
+ "packages/viewer-av/tests/notes.test.ts": [
+  "source-search:416bdf4bdc"
+ ],
+ "packages/viewer-frames/tests/early-and-still.test.ts": [
+  "every:c3835d3444"
+ ],
+ "packages/watch/tests/log.test.ts": [
+  "loop-only:6cd9751d0f"
+ ],
+ "packages/watch/tests/watch.test.ts": [
+  "every:ed2bf4b5ef"
+ ],
+ "packages/web-capture/tests/capture.test.ts": [
+  "every:a6143fbff5"
+ ],
+ "packages/worker-service/tests/ads-preflight.test.ts": [
+  "every:94ada3d841"
+ ],
+ "packages/worker-service/tests/ads-roi-proof.test.ts": [
+  "every:9a4d710e0d",
+  "every:9401f79dc5"
+ ],
+ "packages/worker-service/tests/ads-roi-return.test.ts": [
+  "every:b33f10777c",
+  "every:04e2346550"
+ ],
+ "packages/worker-service/tests/ads-run.test.ts": [
+  "every:7392bef9ef"
+ ],
+ "packages/worker-service/tests/arabic-moved.test.ts": [
+  "loop-only:c40ba3e1b1"
+ ],
+ "packages/worker-service/tests/logo-standin.test.ts": [
+  "every:4523994f4e",
+  "every:f5f70ef332"
+ ],
+ "packages/worker-service/tests/no-days-promised.test.ts": [
+  "loop-only:81654f8cf9"
+ ],
+ "packages/worker-service/tests/platform-names.test.ts": [
+  "loop-only:6266511904"
+ ],
+ "packages/worker-service/tests/schedule-order.test.ts": [
+  "every:026ec1972b"
+ ],
+ "packages/worker-service/tests/schedule-ports.test.ts": [
+  "every:85d9548eda"
+ ],
+ "packages/worker-service/tests/search-fixes.test.ts": [
+  "every:fdb8eb73bd"
+ ],
+ "packages/worker-service/tests/search-jobs.test.ts": [
+  "every:91e0a26cc3"
+ ],
+ "packages/worker-service/tests/search-pack-geo.test.ts": [
+  "every:4ea7e468e9"
+ ],
+ "packages/worker-service/tests/search-placements.test.ts": [
+  "every:9765a3868c"
+ ],
+ "packages/worker-service/tests/social-month.test.ts": [
+  "every:5858c90632",
+  "every:dcca8d1b7b"
+ ],
+ "packages/worker-service/tests/social-order.test.ts": [
+  "every:81b4fe3563",
+  "loop-only:c1a82b806d"
+ ],
+ "packages/worker-service/tests/social-picture-pipe.test.ts": [
+  "every:9ba316bd94"
+ ],
+ "packages/worker-service/tests/social-script.test.ts": [
+  "every:962d96932d",
+  "loop-only:25bd2d3ad6",
+  "every:d77b5e517c"
+ ],
+ "skills/blender/scripts/build-tower-block.test.mjs": [
+  "loop-only:9f36b0053d"
+ ],
+ "skills/blender/scripts/turntable-loop.test.mjs": [
+  "loop-only:241e84b608"
+ ],
+ "skills/blender/scripts/vehicle-path-rig.test.mjs": [
+  "loop-only:55fd16d286"
+ ],
+ "skills/film-editor/scripts/safe-names.test.mjs": [
+  "every:734a5c5afe"
+ ],
+ "skills/ppc-specialist/scripts/check-meta-build.test.mjs": [
+  "loop-only:9b4aa46855"
+ ],
+ "skills/web-developer/scripts/review-starter-form.test.mjs": [
+  "source-search:355d184cff"
+ ],
+ "tests/journeys/front-walk.test.ts": [
+  "every:d1ed021c8b",
+  "every:b834df0187",
+  "every:f8f9942f2f"
+ ],
+ "tests/journeys/logo.test.ts": [
+  "no-assertion:33a0c717e6",
+  "every:cf9ee2b8cf"
+ ],
+ "tests/journeys/site.test.ts": [
+  "loop-only:cda8151dbf"
+ ],
+ "tests/journeys/website-support-steps.test.ts": [
+  "no-assertion:d7645d3b05"
+ ],
+ "tools/action-steps.test.mjs": [
+  "source-search:144cd35d10",
+  "source-search:c9c3e0ae8b"
+ ],
+ "tools/actions-sites.test.mjs": [
+  "loop-only:7fa27cbfbf"
+ ],
+ "tools/app-look-apply.test.mjs": [
+  "every:aab3363cf9"
+ ],
+ "tools/app-look.test.mjs": [
+  "source-search:bef079a894"
+ ],
+ "tools/arabic-gate-scope.test.mjs": [
+  "source-search:daafb6d5eb",
+  "source-search:f6d0a3579d"
+ ],
+ "tools/arabic-site-samples.test.mjs": [
+  "source-search:497c7a1f6d"
+ ],
+ "tools/asset-3d.test.mjs": [
+  "loop-only:a2e217c70f",
+  "loop-only:c7726ea5a5"
+ ],
+ "tools/brand-positioning.test.mjs": [
+  "loop-only:87d688ac89"
+ ],
+ "tools/broker-screens.test.mjs": [
+  "loop-only:e43a359caf",
+  "loop-only:15fbc79d3a"
+ ],
+ "tools/build-agents.test.mjs": [
+  "every:2ce945ef3d",
+  "every:a1549b370f",
+  "loop-only:ff46e4a4d2",
+  "loop-only:ad209d6fc4",
+  "every:01af6ac4ec"
+ ],
+ "tools/build-notes.test.mjs": [
+  "loop-only:d1ed44645a"
+ ],
+ "tools/build-rehearsal.test.mjs": [
+  "every:2aa8c86102"
+ ],
+ "tools/capacity.test.mjs": [
+  "loop-only:461ded1083"
+ ],
+ "tools/card-bans-surface.test.mjs": [
+  "every:14d6b9bc8c"
+ ],
+ "tools/cards-run.test.mjs": [
+  "every:cc7360ab6b"
+ ],
+ "tools/chat-record.test.mjs": [
+  "loop-only:828b6cd7c2",
+  "every:228da2f7c2"
+ ],
+ "tools/check-external-skills.test.mjs": [
+  "every:ce6a130215"
+ ],
+ "tools/check-large-files.test.mjs": [
+  "loop-only:370a77f84e"
+ ],
+ "tools/check-product-names.test.mjs": [
+  "loop-only:e9f10a3f08"
+ ],
+ "tools/claude-ask-isolation.test.mjs": [
+  "source-search:547f5ae02e"
+ ],
+ "tools/claude-only.test.mjs": [
+  "source-search:37c8ff650f",
+  "source-search:32560aecff"
+ ],
+ "tools/claude-uncapped.test.mjs": [
+  "no-assertion:8dbce14b76"
+ ],
+ "tools/client-memory-wiring.test.mjs": [
+  "source-search:56e96f5513"
+ ],
+ "tools/client-memory.test.mjs": [
+  "every:5ccebc6d1b"
+ ],
+ "tools/concept-card-lines.test.mjs": [
+  "every:8b47f05e4a"
+ ],
+ "tools/concept-cards.test.mjs": [
+  "loop-only:ffe3e89fa3"
+ ],
+ "tools/concept-preview.test.mjs": [
+  "source-search:e43ae73c97"
+ ],
+ "tools/contra-pool.test.mjs": [
+  "source-search:6852aa053d"
+ ],
+ "tools/cost-report.test.mjs": [
+  "loop-only:484fad0993"
+ ],
+ "tools/council-flow.test.mjs": [
+  "every:6c96b77983"
+ ],
+ "tools/cursor-library.test.mjs": [
+  "loop-only:9e5c98841f"
+ ],
+ "tools/device-profiles.test.mjs": [
+  "source-search:dedbc01526"
+ ],
+ "tools/domain-connect.test.mjs": [
+  "source-search:871c73a10a"
+ ],
+ "tools/door-split.test.mjs": [
+  "loop-only:9ebee640af"
+ ],
+ "tools/element-library.test.mjs": [
+  "loop-only:ce51ab1576"
+ ],
+ "tools/env-scene-library.test.mjs": [
+  "source-search:f0707eb94e"
+ ],
+ "tools/floor-added.test.mjs": [
+  "loop-only:f96981bb6b"
+ ],
+ "tools/flow-map.test.mjs": [
+  "loop-only:a57f4bdd28",
+  "loop-only:7b2841059a",
+  "every:8da51c7ae8"
+ ],
+ "tools/hand-edit.test.mjs": [
+  "no-assertion:84efd14f3c"
+ ],
+ "tools/horizonx-study-d3.test.mjs": [
+  "loop-only:1cbf2217b1",
+  "loop-only:9975fee81e",
+  "loop-only:aad62fb9d2"
+ ],
+ "tools/host-deploy.test.mjs": [
+  "source-search:76aaf6163e"
+ ],
+ "tools/intake-rival-scan.test.mjs": [
+  "loop-only:6bd37c722f"
+ ],
+ "tools/intake-stages.test.mjs": [
+  "loop-only:99e5145311",
+  "loop-only:c131803cab"
+ ],
+ "tools/interface-beat.test.mjs": [
+  "loop-only:302b094b94",
+  "loop-only:5e93fb3735",
+  "loop-only:b39abc058c",
+  "loop-only:bb51fb851f"
+ ],
+ "tools/judged-runs.test.mjs": [
+  "source-search:3692e03471"
+ ],
+ "tools/judging-service.test.mjs": [
+  "loop-only:9078a04fcb",
+  "source-search:156051166e"
+ ],
+ "tools/knowledge-pool.test.mjs": [
+  "every:00bafc2a66",
+  "loop-only:b9c5ecb907",
+  "every:b9c5ecb907",
+  "loop-only:80818de716"
+ ],
+ "tools/landed-arabic-editor.test.mjs": [
+  "loop-only:a33c3cc9ef"
+ ],
+ "tools/landed-community-manager.test.mjs": [
+  "loop-only:4d9be779e4"
+ ],
+ "tools/landed-copywriter.test.mjs": [
+  "loop-only:44a44ce741"
+ ],
+ "tools/landed-film-producer.test.mjs": [
+  "loop-only:a33c3cc9ef",
+  "source-search:c58e355c0d"
+ ],
+ "tools/landed-g1.test.mjs": [
+  "loop-only:48c53cbfb7"
+ ],
+ "tools/landed-g10.test.mjs": [
+  "source-search:9fe7c5e3f6"
+ ],
+ "tools/landed-g8.test.mjs": [
+  "source-search:71b3d5ac5b"
+ ],
+ "tools/landed-generation-specialist.test.mjs": [
+  "loop-only:0800e17a08"
+ ],
+ "tools/landed-h7.test.mjs": [
+  "loop-only:c2bc9ae483"
+ ],
+ "tools/landed-j10.test.mjs": [
+  "loop-only:1621638717",
+  "loop-only:2670a35f9f"
+ ],
+ "tools/landed-m14.test.mjs": [
+  "loop-only:b6b5fd39bb",
+  "loop-only:bb75f0585b"
+ ],
+ "tools/landed-m4.test.mjs": [
+  "every:cee9119997"
+ ],
+ "tools/landed-m9.test.mjs": [
+  "loop-only:7efb18a8e9",
+  "loop-only:249c9663bc"
+ ],
+ "tools/landed-managing-director.test.mjs": [
+  "loop-only:fe232a36b0"
+ ],
+ "tools/landed-measured-qc.test.mjs": [
+  "loop-only:fa3c8574a2"
+ ],
+ "tools/landed-operations-manager.test.mjs": [
+  "loop-only:f9253e201c"
+ ],
+ "tools/landed-org-7.test.mjs": [
+  "source-search:4e1000fab9",
+  "loop-only:0dadb97adc"
+ ],
+ "tools/landed-project-manager.test.mjs": [
+  "loop-only:f9253e201c"
+ ],
+ "tools/landed-quality-reviewer.test.mjs": [
+  "loop-only:ee19c35867",
+  "loop-only:26e3c55aed"
+ ],
+ "tools/landed-review-method.test.mjs": [
+  "loop-only:fa3c8574a2"
+ ],
+ "tools/landed-t4.test.mjs": [
+  "loop-only:e4f50264f8"
+ ],
+ "tools/landed-web-w3.test.mjs": [
+  "loop-only:61600b7938",
+  "every:f74b453bd0"
+ ],
+ "tools/landed-web-w6.test.mjs": [
+  "loop-only:1d95f5e3ed"
+ ],
+ "tools/launch-services.test.mjs": [
+  "source-search:3b02d8dfc8",
+  "source-search:b100a3d0c5"
+ ],
+ "tools/layout-fingerprint.test.mjs": [
+  "loop-only:54e40146cb",
+  "loop-only:7e75d0086a"
+ ],
+ "tools/leaders.test.mjs": [
+  "every:09523bf7a6"
+ ],
+ "tools/ledger-scope.test.mjs": [
+  "every:a32dea5bb9"
+ ],
+ "tools/lifecycle-order.test.mjs": [
+  "loop-only:f59db5cf7d",
+  "loop-only:f161a0c737"
+ ],
+ "tools/logo-bans-b.test.mjs": [
+  "loop-only:ceb46993e1"
+ ],
+ "tools/logo-kit.test.mjs": [
+  "every:f503f25d72"
+ ],
+ "tools/model-door.test.mjs": [
+  "loop-only:63cbd230c9"
+ ],
+ "tools/motion-notes-path.test.mjs": [
+  "source-search:f7ca1e64e2"
+ ],
+ "tools/motion-notes.test.mjs": [
+  "every:6e5a540575"
+ ],
+ "tools/note-overlap-wiring.test.mjs": [
+  "source-search:c3bb87dbd4"
+ ],
+ "tools/note-overlap.test.mjs": [
+  "loop-only:f6fa4c7d33"
+ ],
+ "tools/option-keep.test.mjs": [
+  "loop-only:be854970ae",
+  "loop-only:1ab8df3546"
+ ],
+ "tools/owner-terms-gate.test.mjs": [
+  "every:b090408bc5"
+ ],
+ "tools/pack-services.test.mjs": [
+  "loop-only:98c33a28c1"
+ ],
+ "tools/pool-audit-full.test.mjs": [
+  "loop-only:b3d64b9864"
+ ],
+ "tools/pool-ingest.test.mjs": [
+  "every:793acb5702"
+ ],
+ "tools/pool-map-3b.test.mjs": [
+  "every:80e026fa05"
+ ],
+ "tools/pool-reach.test.mjs": [
+  "loop-only:14efbd9814"
+ ],
+ "tools/pool-report.test.mjs": [
+  "every:8a1f545371"
+ ],
+ "tools/pool-retrieve.test.mjs": [
+  "every:36fb83d7bb"
+ ],
+ "tools/practical-tests.test.mjs": [
+  "loop-only:35f4d35c54"
+ ],
+ "tools/prices.test.mjs": [
+  "loop-only:b438706a35"
+ ],
+ "tools/reference-consumers.test.mjs": [
+  "loop-only:5830e7f03f"
+ ],
+ "tools/retrieval-loop.test.mjs": [
+  "source-search:452238d451"
+ ],
+ "tools/retrieval-rerank.test.mjs": [
+  "loop-only:36f05e8252"
+ ],
+ "tools/retrieval.test.mjs": [
+  "loop-only:df119c9c30"
+ ],
+ "tools/review-arabic-gate.test.mjs": [
+  "loop-only:bd96b5a82b"
+ ],
+ "tools/review-blocks.test.mjs": [
+  "source-search:c2c6570fdc",
+  "loop-only:c6694c8424"
+ ],
+ "tools/review-expand.test.mjs": [
+  "every:7cefad943f"
+ ],
+ "tools/review-fixes.test.mjs": [
+  "every:b8e4a787a0",
+  "every:f6796ed17b",
+  "every:19d5371dbe"
+ ],
+ "tools/review-image-branches.test.mjs": [
+  "loop-only:3352b253c9"
+ ],
+ "tools/review-picture-models.test.mjs": [
+  "loop-only:6f08db7dac"
+ ],
+ "tools/review-site-docs.test.mjs": [
+  "every:017939c958"
+ ],
+ "tools/review-social-design.test.mjs": [
+  "loop-only:e831698dc8",
+  "loop-only:edc00abfba",
+  "loop-only:a7b47a8ee5"
+ ],
+ "tools/rivals.test.mjs": [
+  "every:80690e7e08"
+ ],
+ "tools/rules-4rb.test.mjs": [
+  "source-search:b7f6335241"
+ ],
+ "tools/rules-debt2-seo.test.mjs": [
+  "source-search:ab4536a313"
+ ],
+ "tools/rules-u03.test.mjs": [
+  "source-search:4e777a50f3"
+ ],
+ "tools/rules-u03b.test.mjs": [
+  "source-search:73cf2b83c1"
+ ],
+ "tools/rules-u03c.test.mjs": [
+  "source-search:942e4aae56"
+ ],
+ "tools/rules-u06.test.mjs": [
+  "source-search:c14e4b9954"
+ ],
+ "tools/rules-u07.test.mjs": [
+  "every:8554ad8c06"
+ ],
+ "tools/rules-u08.test.mjs": [
+  "loop-only:9b7c83a3b3"
+ ],
+ "tools/run-lease-whole.test.mjs": [
+  "source-search:2597c823b5"
+ ],
+ "tools/runtime-models.test.mjs": [
+  "loop-only:7c658b6459"
+ ],
+ "tools/scope-rules.test.mjs": [
+  "source-search:ab9bf93643"
+ ],
+ "tools/seat-sees.test.mjs": [
+  "every:dedfb93463"
+ ],
+ "tools/seo-evidence.test.mjs": [
+  "loop-only:8cad23d506"
+ ],
+ "tools/signed-screen.test.mjs": [
+  "every:6f4a454612"
+ ],
+ "tools/site-bar-check.test.mjs": [
+  "every:aeb8402261"
+ ],
+ "tools/site-brief-faults.test.mjs": [
+  "every:df038d3801"
+ ],
+ "tools/site-build-story-pages.test.mjs": [
+  "loop-only:a39a7c75f9"
+ ],
+ "tools/site-build-type-size.test.mjs": [
+  "loop-only:09f451aafa"
+ ],
+ "tools/site-build.test.mjs": [
+  "loop-only:1d6656e798"
+ ],
+ "tools/site-layer.test.mjs": [
+  "every:1e0961211f"
+ ],
+ "tools/site-owner-rules.test.mjs": [
+  "source-search:d5829b0135"
+ ],
+ "tools/site-plan-cases.test.mjs": [
+  "every:07d7c7ab64"
+ ],
+ "tools/site-plan-review.test.mjs": [
+  "every:4ccbf87831",
+  "no-assertion:89664c9d75"
+ ],
+ "tools/skill-matrix.test.mjs": [
+  "loop-only:003e989570",
+  "loop-only:532e966903"
+ ],
+ "tools/social-briefing.test.mjs": [
+  "every:8b1cdbce80"
+ ],
+ "tools/social-cover.test.mjs": [
+  "every:edda86ba88"
+ ],
+ "tools/sound-craft-plan.test.mjs": [
+  "loop-only:cabd4f0e4e"
+ ],
+ "tools/sound-library.test.mjs": [
+  "loop-only:0996a58cbe",
+  "loop-only:a649f1c7d5",
+  "loop-only:d151cffbe7",
+  "loop-only:937c8e9dae",
+  "loop-only:6d0c696514"
+ ],
+ "tools/ui-component-evidence.test.mjs": [
+  "loop-only:4bc5cb02d9",
+  "loop-only:555900bd69",
+  "loop-only:bb77fadc2a"
+ ],
+ "tools/usage-truth.test.mjs": [
+  "loop-only:587c30a633"
+ ],
+ "tools/video-floor.test.mjs": [
+  "loop-only:54faab840f"
+ ],
+ "tools/video-paths.test.mjs": [
+  "loop-only:6cdf6a49a2",
+  "source-search:f9d874110f",
+  "source-search:5df5d2010b"
+ ],
+ "tools/visual-floor.test.mjs": [
+  "loop-only:bb4bb48cd0"
+ ],
+ "tools/visual-flow-screens.test.mjs": [
+  "loop-only:a4da8edf20"
+ ],
+ "tools/vitest-config.test.mjs": [
+  "source-search:68f934b819"
+ ],
+ "tools/w-door-batch.test.mjs": [
+  "loop-only:47477e6863"
+ ],
+ "tools/web-assemble-fx.test.mjs": [
+  "every:bd0088e859"
+ ],
+ "tools/web-claims.test.mjs": [
+  "source-search:c19ee78843"
+ ],
+ "tools/web-corner-controls.test.mjs": [
+  "source-search:7863856249"
+ ],
+ "tools/web-guide.test.mjs": [
+  "source-search:ad6049bef6"
+ ],
+ "tools/web-orders.test.mjs": [
+  "loop-only:d5326f69df"
+ ],
+ "tools/web-parity-enums.test.mjs": [
+  "loop-only:d51f07d645"
+ ],
+ "tools/web-review-reach-mm.test.mjs": [
+  "every:5de2d30008"
+ ],
+ "tools/web-scroll-block.test.mjs": [
+  "every:ffeac7413f"
+ ],
+ "tools/web-section-blocks.test.mjs": [
+  "loop-only:028ee6b7f4"
+ ],
+ "tools/website-flow.test.mjs": [
+  "loop-only:2999aa0655"
+ ],
+ "tools/website-no-templates.test.mjs": [
+  "loop-only:bba60a438c"
+ ],
+ "tools/workflow-gaps.test.mjs": [
+  "loop-only:d4ba40c50c"
+ ]
+}

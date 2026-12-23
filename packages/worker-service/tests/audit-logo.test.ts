@@ -5,6 +5,7 @@ import { logoJobs, logoOrderPorts, type LogoMakers, type LogoEvents }
 import { logoState, type LogoEvent } from "../src/logo-order";
 import { SERVICE_DEFAULTS } from "../src/settings";
 import { memoryRecords } from "../src/records";
+import { sending } from "./sender-kit";
 import type { JobPorts } from "../src/types";
 
 const T0 = Date.parse("2026-12-20T06:00:00Z");
@@ -26,7 +27,7 @@ function rig(start: LogoEvent[]) {
     revise: ok("revise"), fix: ok("fix"), kit: ok("kit"),
     gates: ok("kit-gates"), approve: ok("approval"),
     deliver: ok("delivery"), maySpend: async () => ({ ok: true }) };
-  const records = memoryRecords();
+  const records = sending(memoryRecords());
   const e = { records, settings: SERVICE_DEFAULTS, owner: "t",
     ports: { logoOrders: logoOrderPorts(ev, m, () => iso(now)),
       logoClient: { events: ev } } as JobPorts,
@@ -62,6 +63,9 @@ describe("each new review of the logo kit has its own window", () => {
         at: iso(T0 - 3_600_000) }]);
       await r.records.put("logo-order-file", "cafe/L1", { client: "cafe",
         order: "L1", opened: r.now(), regulated: false });
+      // what the kit maker keeps: the cards are mailed from it
+      await r.records.put("logo-work", "cafe/L1", { sets: [], adjusted: 0,
+        kit: {} });
       await r.tick();
       const change = async () => {
         r.ask({ kind: "revision-asked", matter: "taste", at: r.now() });

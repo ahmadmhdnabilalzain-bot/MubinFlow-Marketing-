@@ -28,6 +28,13 @@ on one store cannot sell the same item (`stock.ts`). `inStock` gives
 the catalogue with what is left, for the cart and the pages. When the
 client states a new count, what was already delivered drops out.
 
+## Unpaid orders
+
+An online order not paid in 30 minutes lets its stock go
+(`expireOrders`, `expiry.ts`); money that arrives afterwards is given
+back. With no payment account of the client's own, an order is paid on
+delivery and is not released.
+
 ## Card data
 
 None is asked for, kept or logged. The checkout page has no card field;

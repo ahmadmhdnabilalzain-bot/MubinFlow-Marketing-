@@ -1,7 +1,8 @@
 // `map`: a site's addresses, from the sitemaps robots.txt names,
 // /sitemap.xml (indexes followed, a few files only) and the links of
 // the start page. Same host only; a search word filters; capped.
-import { parseSitemap } from "@payroll/marketing-site-look";
+import { parseSitemap, UNREACHABLE }
+  from "@payroll/marketing-site-look";
 import { sameSite } from "./deny";
 import { read } from "./read";
 import { robotsOf } from "./robots";
@@ -37,7 +38,8 @@ export async function map(url: string, o: MapOptions = {}):
   const so: SafeOptions = { ...(o.allowLocal ? { allowLocal: true } : {}),
     ...(o.gapMs !== undefined ? { gapMs: o.gapMs } : {}) };
   const notes: string[] = [];
-  const robots = await robotsOf(u.origin, so);
+  const { robots, unreachable } = await robotsOf(u.origin, so);
+  if (unreachable) return { url, urls: [], notes: [UNREACHABLE] };
   const starts = robots.sitemaps.length > 0 ? robots.sitemaps
     : [`${u.origin}/sitemap.xml`];
   const found = new Set<string>([u.href]);

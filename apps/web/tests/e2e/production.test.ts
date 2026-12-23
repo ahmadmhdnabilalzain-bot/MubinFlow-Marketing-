@@ -1,29 +1,25 @@
 // A production run: `next build`, then `next start`, with the
 // development form off (and once with it asked for, which production
 // refuses).
-import { spawn, spawnSync, type ChildProcess } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { makeRun } from "./kit";
+import { launch, type Server } from "./launch";
 
 const WEB = path.resolve(import.meta.dirname, "../..");
 const DIST = ".next-prod-test";
 let folder: string;
-const kids: ChildProcess[] = [];
+const apps: Server[] = [];
 
-async function start(port: number, env: Record<string, string>) {
-  const c = spawn("npx", ["next", "start", "-p", String(port)], {
-    cwd: WEB, stdio: "ignore", detached: true, env: {
-      ...process.env, NEXT_DIST_DIR: DIST, NODE_ENV: "production",
-      NODE_OPTIONS: "--import tsx", MARKETING_RUN_FOLDER: folder,
-      MARKETING_BASE_PATH: "", ...env } });
-  kids.push(c);
-  for (let i = 0; i < 80; i++) {
-    try { if ((await fetch(`http://localhost:${port}/robots.txt`)).ok) break; }
-    catch { /* not up yet */ }
-    await new Promise((r) => setTimeout(r, 500));
-  }
-  return `http://localhost:${port}`;
+async function start(env: Record<string, string>) {
+  const app = await launch({ command: "npx", cwd: WEB, ready: "/robots.txt",
+    args: (p) => ["next", "start", "-p", String(p)],
+    env: () => ({ ...process.env, NEXT_DIST_DIR: DIST,
+      NODE_ENV: "production", NODE_OPTIONS: "--import tsx",
+      MARKETING_RUN_FOLDER: folder, MARKETING_BASE_PATH: "", ...env }) });
+  apps.push(app);
+  return app.url;
 }
 
 beforeAll(() => {
@@ -35,16 +31,14 @@ beforeAll(() => {
   if (b.status !== 0) throw new Error(b.stdout + b.stderr);
 }, 300_000);
 afterAll(() => {
-  for (const k of kids) {
-    try { process.kill(-(k.pid as number), "SIGTERM"); } catch { /* gone */ }
-  }
+  for (const a of apps) a.stop();
   spawnSync("rm", ["-rf", path.join(WEB, DIST)]);
 });
 
 describe("a production run", () => {
   it("says sign-in is not yet connected when the dev form is off",
     async () => {
-      const url = await start(3131, {});
+      const url = await start({});
       const html = await (await fetch(`${url}/sign-in`)).text();
       expect(html).toContain("Sign-in is not yet connected");
       expect(html).not.toContain('name="person"');
@@ -62,7 +56,7 @@ describe("a production run", () => {
 
   it("refuses the development form even when it is asked for",
     async () => {
-      const url = await start(3132, { MARKETING_DEV_SIGNIN: "1" });
+      const url = await start({ MARKETING_DEV_SIGNIN: "1" });
       const html = await (await fetch(`${url}/sign-in`)).text();
       expect(html).toContain("refused in production");
       expect(html).not.toContain('name="person"');

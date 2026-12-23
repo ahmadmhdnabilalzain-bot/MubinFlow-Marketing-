@@ -19,6 +19,7 @@ export default async function GoogleAdsAccount({ searchParams }:
   { searchParams: Promise<{ r?: string; e?: string }> }) {
   const seat = await requireClientPerson();
   const q = await searchParams;
+  const refusal = await getTranslations("refusal");
   const t = await getTranslations("me.googleAds");
   const view = await (await kit()).connect.gads?.view(seat.client);
   const back = <Link href="/client/connect/google-ads" className={
@@ -41,7 +42,8 @@ export default async function GoogleAdsAccount({ searchParams }:
       className="mt-3 text-sm">{t("saved")}</p> : null}
     {q.e ? <p role="alert" data-testid="gads-error"
       className="mt-3 rounded-2xl bg-warn-wash p-3 text-sm text-warn">
-      {t("error")}</p> : null}
+      {q.e === "card" ? refusal("card-number-refused") : t("error")}</p>
+      : null}
     <Card className="mt-4"><form action={saveGoogleAds}
       className="grid gap-4">
       <fieldset className="grid gap-2">

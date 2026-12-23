@@ -3745,11 +3745,12 @@ The owner's words are in
   DET Dubai Trader Licence No. 1633275. Only a contact e-mail for the
   invoice is still the owner's to give. No licence document is in the
   repository or in the connected Dropbox.
-- **4vl** (2026-12-20) Owner sent the trade licence and: "Email is.
-  Management@quotesdone.com". Licence: DET Dubai Trader Licence
-  1633275, trade name QuotesDone Technologies / كوتس دن للتكنولوجيا,
-  expires 2027-06-24. The document holds personal data, so it stays in
-  git-ignored lab/private/owner, never in the public repo; the repo
+- **4vl** (2026-12-20) Owner sent the trade licence and the invoice
+  e-mail address (kept on the host only, never here). Licence: DET
+  Dubai Trader Licence 1633275, trade name QuotesDone Technologies /
+  كوتس دن للتكنولوجيا, expires 2027-06-24. The document holds
+  personal data, so it stays in git-ignored lab/private/owner, never
+  in the public repo; the repo
   keeps the facts invoices need. The invoice contact is that e-mail,
   set as MARKETING_INVOICE_CONTACT on the host, not in pushed files.
   Flagged to the owner, not decided: the licensed activities are
@@ -4771,3 +4772,29 @@ The owner's words are in
   before new design work. It is finished when every hand-written code
   file has been read whole, with a record of the version read
   (tools/audit-read.mjs), and its findings stand in one plan.
+- **5ac** (2026-12-23) Owner, shown the three directions for the app's
+  look: "option B is good." Rule: the client app is built in direction B,
+  Daylight Gallery (large type, a lot of space, one clear thing to do
+  first). The seats of the app-look order make the screens; the faults
+  the creative director still held on it are mended before he sees them,
+  and no hand-made screen takes their place (4wx). He says yes to the
+  finished screens before they go in.
+- **5ad** (2026-12-23) Owner, on page designs that worker sessions had
+  drawn in code for the library (4yk): "what are these? didnt i say all
+  pictures have to be generated and we dont use such cheap quality",
+  "omg what are these??" and "how are these visuals even being generated
+  after all the rules we set". Rule: that batch is refused and none of
+  it is joined. No worker session makes a visual: a design enters the
+  library only when our own seats made it with their guides opened, its
+  pictures were generated, the creative director passed it and he said
+  yes. A count is never a reason to add one; one finished design is
+  shown to him before a second is started. This limits 4yk's count and
+  keeps 4lc, 4sf, 4tj and 4tn.
+- **5ae** (2026-12-23) Owner, asked to move the library's date: "stop
+  worrying about the date deadline. we will work contiuously till you
+  give me the app i want". Rule: no date closes or rushes a unit and he
+  is not asked about one again. The work goes on without a break, in
+  order of what a paying client needs, until he says the app is what he
+  wants; quality decides when a unit is done. Open rules that had a
+  date up to 31 December carry a later one for the check alone. It does
+  not lower 4yk or any other rule.

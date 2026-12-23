@@ -662,6 +662,7 @@ export function bookEnd(requestId, end) {
     ...(end.reason ? { reason: String(end.reason) } : {}) };
   fs.appendFileSync(path.join(dir, USAGE_FILE),
     `${JSON.stringify(next)}\n`);
+  recordSpend(next, usageContext());
   return true;
 }
 

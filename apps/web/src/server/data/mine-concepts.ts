@@ -5,6 +5,7 @@
 // order shows none. "None of these" asks for one more set, once for an
 // order, never a revision round (4rf). The Identity port decides who
 // may read (the client's owner or member) and who may act (the owner).
+import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import { tooLong } from "@payroll/marketing-client-api/limits";
 import { randomUUID } from "node:crypto";
 import {
@@ -172,6 +173,8 @@ Promise<Result<true>> {
   const bad = pickProblem(i.concept, shown);
   if (bad) return no(bad.code, bad.message);
   if (tooLong(i.comments, "concept")) return no("too-long", TOO_LONG);
+  const seen = marketingCardRefusal(i.comments);
+  if (seen) return no(seen.code, seen.message);
   const held = await readPickV(s, client, job);
   const rec = pickRecord(held?.record ?? null, { client, job, at,
     seat, shown, i });
@@ -270,6 +273,8 @@ export async function moreConcepts(seat: Seat, client: string,
   }
   const words = why.trim();
   if (tooLong(words, "concept")) return no("too-long", TOO_LONG);
+  const card = marketingCardRefusal(words);
+  if (card) return no(card.code, card.message);
   if (await turnOf(g.value, client, seen.version, "more") !== "more") {
     return no("already-picked", LOCKED);
   }

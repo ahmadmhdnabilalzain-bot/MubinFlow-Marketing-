@@ -1,5 +1,6 @@
 // Helpers that make a profile row short to write, and the encoder
 // settings that follow from a row.
+import { END_709 } from "../../../tools/lib/rec709.mjs";
 import { pub } from "./facts";
 import type { DeliveryProfile, Fact } from "./types";
 
@@ -27,7 +28,6 @@ function videoArgs(p: DeliveryProfile): string[] {
     "-bufsize", k(cap * 2), "-r", String(fps), "-bf", "2"];
   if (p.video?.closedGop) a.push("-g", String(Math.round(fps * gop)),
     "-flags", "+cgop", "-sc_threshold", "0");
-  if (p.video?.progressive) a.push("-vf", "format=yuv420p");
   if (p.video?.bt709) a.push("-colorspace", "bt709", "-color_primaries",
     "bt709", "-color_trc", "bt709", "-color_range", "tv");
   return a;
@@ -46,6 +46,8 @@ function filtersOf(p: DeliveryProfile): string[] {
   const d = p.pixels?.deliver;
   const out: string[] = [];
   if (d) out.push(`scale=${d.w}:${d.h}:flags=lanczos`, "setsar=1");
+  // a film's chain ends by marking its colour
+  if (p.kind === "video") out.push(END_709);
   return out;
 }
 

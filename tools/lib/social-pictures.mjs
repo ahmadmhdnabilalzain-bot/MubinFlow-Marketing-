@@ -7,6 +7,8 @@
 // piece says so (`standIn`), the zip names the file `-standin`, and
 // the refusal is returned so the run can file it. `--pictures` of
 // tools/social-order-scenario.mjs runs this step again on its own.
+import { keptThenLetGo, paidJobsDir }
+  from './paid-jobs.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -85,7 +87,7 @@ async function render({ prompt, ratio, job, dir, planId, people,
   const files = guidelinesOf().files;
   const c = { client: 'agency', key: 'x', http: gatedHttp,
     timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
-    checklist: files,
+    checklist: files, jobs: paidJobsDir(),
     sleep: (ms) => new Promise((r) => setTimeout(r, ms)), references: [] };
   const got = await withUsage({ actions: ACTIONS,
     job, step: 'social-picture',
@@ -93,6 +95,7 @@ async function render({ prompt, ratio, job, dir, planId, people,
     () => m.runFalOp({ ...c, planId }, op));
   if (got.ok === false) throw new Error(got.message);
   if (!got.files?.[0]) throw new Error('no picture came back');
+  keptThenLetGo(dir, got);
   const made = Buffer.from(got.files[0]);
   const bytes = stage !== 'draft' && at.enlarge
     ? enlarge(made, at.enlarge) : made;

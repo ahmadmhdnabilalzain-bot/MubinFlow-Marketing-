@@ -2,20 +2,20 @@
 // and per model, the cache hit share per service, and how many lines
 // name no service (old lines, never rewritten).
 import { calls, costOf, unknownNote } from "./spend-report.mjs";
-import { utcDay } from "./spend.mjs";
+import { dubaiDay } from "./spend.mjs";
 
 const NONE = "(no service)";
 const keyOf = (s) => (Array.isArray(s) ? s.join("+") : s) ?? NONE;
 
-/** Sums the Claude calls of `rows` from `since` to `to` (UTC days). Cache
+/** Sums the Claude calls of `rows` from `since` to `to` (Dubai days). Cache
  * share = read / (read + write + uncached input); tokensIn already
  * counts the cached tokens, so uncached = tokensIn - read - write. */
 export function costTruth(rows, { since, to } = {}) {
   const t = { service: {}, order: {}, model: {}, noService: 0,
     calls: 0, cost: 0, held: 0, unknown: 0 };
   const claude = calls(rows).filter((r) => r.provider === "anthropic"
-    && (!since || utcDay(r.at) >= since)
-    && (!to || utcDay(r.at) <= to));
+    && (!since || dubaiDay(r.at) >= since)
+    && (!to || dubaiDay(r.at) <= to));
   for (const r of claude) {
     const { cost, held, unknown } = costOf(r);
     const u = r.units ?? {};

@@ -1,0 +1,42 @@
+// A job that gave up, ran slow or cannot read its order is on the team's
+// queue, and the team is told once for each matter.
+import { describe, expect, it } from "vitest";
+import { memoryRecords } from "../src";
+import type { JobEnv } from "../src/jobs";
+import { noteStepTime } from "../src/order-timing";
+import { clearMatter, fileMatter } from "../src/team-matter";
+import { triage } from "../src/triage";
+
+const AT = "2026-12-23T08:00:00.000Z";
+function env() {
+  const e = { records: memoryRecords(), settings: {},
+    host: { ports: { clock: { now: () => AT } } }, ports: {} };
+  return { e: e as unknown as JobEnv };
+}
+const queue = async (e: JobEnv) => (await e.records.list<{ kind: string;
+  status: string; at: string }>("senior-queue")).map((x) => x.value);
+
+describe("the team's matters", () => {
+  it("files one matter, whatever repeats", async () => {
+    const { e } = env();
+    const m = { client: "cafe", kind: "schedule-config-fault", at: AT,
+      reasons: ["bad file"] };
+    await fileMatter(e, "cafe/o1/config", m);
+    await fileMatter(e, "cafe/o1/config", { ...m, at: "later" });
+    expect(await queue(e)).toMatchObject([{ status: "open", at: AT }]);
+    await clearMatter(e, "cafe/o1/config");
+    expect(await queue(e)).toMatchObject([{ status: "cleared" }]);
+    await fileMatter(e, "cafe/o1/config", m);
+    expect(await queue(e)).toMatchObject([{ status: "open" }]);
+  });
+  it("puts a slow step and a job that gave up on it", async () => {
+    const { e } = env();
+    // the client's own delay message is queued already
+    await e.records.put("client-message", "cafe/delay/read-day/d1", {});
+    await noteStepTime(e, "cafe", "o1", "website-build", 100_000, AT);
+    await triage(e, "cafe", { job: "read-day", slot: "d1",
+      lastError: "no answer" } as never, AT);
+    expect((await queue(e)).map((m) => m.kind))
+      .toEqual(["triage", "triage"]);
+  });
+});

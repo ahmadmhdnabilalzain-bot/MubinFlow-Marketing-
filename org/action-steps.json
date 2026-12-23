@@ -33,6 +33,34 @@
   "web-developer": ["page-layout"],
   "*": ["headline-hook"]},
  "steps": {
+  "app-directions": {
+   "does": "make",
+   "artefact": "words",
+   "add": true,
+   "actions": ["app-direction"]},
+  "app-directions-brief": {
+   "does": "make",
+   "artefact": "words",
+   "add": true,
+   "actions": ["app-direction", "colour-type"]},
+  "app-directions-review": {
+   "does": "judge",
+   "add": true,
+   "actions": ["app-direction"]},
+  "app-system": {
+   "does": "make",
+   "artefact": "words",
+   "add": true,
+   "actions": ["app-system"]},
+  "app-screens": {
+   "does": "make",
+   "artefact": "words",
+   "add": true,
+   "actions": ["app-restyle"]},
+  "app-judging": {
+   "does": "judge",
+   "add": true,
+   "actions": ["app-restyle"]},
   "website-copy": {
    "does": "call",
    "artefact": "words",
@@ -310,6 +338,12 @@
    "artefact": "message",
    "actions": ["client-message", "client-question"]}},
  "patterns": [
+  ["^app-directions-brief(-|$)", "app-directions-brief"],
+  ["^app-directions-review(-|$)", "app-directions-review"],
+  ["^app-directions-[abc](-|$)", "app-directions"],
+  ["^app-system(-|$)", "app-system"],
+  ["^app-screens(-|$)", "app-screens"],
+  ["^app-judging(-|$)", "app-judging"],
   ["^website-copy(-|$)", "website-copy"],
   ["^field-", "website-copy"],
   ["^website-build-system", "website-build-system"],

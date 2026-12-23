@@ -205,3 +205,23 @@ describe("site_check film", () => {
     expect(asks).toHaveLength(20);
   });
 });
+
+describe("a film is let go only once it is kept", () => {
+  const film = (stored: () => void): Partial<MarketingFilmPort> => ({
+    film: async (a) => ({ ok: true as const, video: BYTES, frames: [],
+      seconds: a.seconds, gpu: true, renderer: "L4", stored }) });
+
+  it("after the store succeeds, and not when it fails", async () => {
+    for (const [fails, want] of [[false, 2], [true, 0]] as const) {
+      let released = 0;
+      const { env } = await rig(port(undefined,
+        film(() => { released++; })).p);
+      if (fails) {
+        env.ports.files.put = async () => ({ ok: false,
+          code: "not-found", message: "full" }) as never;
+      }
+      await marketingToolCheck(env, { preview: "pv_abc1", film: {} });
+      expect(released).toBe(want);
+    }
+  });
+});

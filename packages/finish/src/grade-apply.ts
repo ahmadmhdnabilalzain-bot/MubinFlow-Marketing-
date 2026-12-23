@@ -3,6 +3,7 @@
 // strength below full. The answer carries the clip measured before
 // and after, and says whether the grade is proved: it changed the
 // colour by a measurable amount and kept the edges.
+import { chain, END_709 } from "../../../tools/lib/rec709.mjs";
 import { ENCODE, ff, rawFrames, type Refusal } from "./grade-frames";
 import { readLook, type Look } from "./grade-look";
 import { colourMeans, sharpness } from "./grade-measure";
@@ -83,7 +84,8 @@ export async function gradeClip(r: GradeRequest): Promise<GradeAnswer> {
   // blend's opacity is the share of its first input: the graded one.
   const graph = strength === 1 ? lut : `split[a][b];[b]${lut}[c];`
     + `[c][a]blend=all_mode=normal:all_opacity=${strength}`;
-  const err = await ff(["-i", r.input, "-vf", graph, ...ENCODE, r.out]);
+  const err = await ff(["-i", r.input, "-vf", chain(graph, END_709),
+    ...ENCODE, r.out]);
   if (err) return { ok: false, why: `ffmpeg could not grade: ${err}` };
   const after = await figures(r.out);
   if (!after) return { ok: false, why: "the graded clip cannot be read" };

@@ -84,6 +84,9 @@ export function mountRotator(el: HTMLElement, phrases: string[], env: Env,
   const after = (fn: () => void, ms: number) => {
     cancel = clock.after(fn, ms);
   };
+  const rest = (ms: number) => {
+    cancel = (clock.rest ?? clock.after).call(clock, run, ms);
+  };
   const swap = () => {
     face.textContent = phrases[idx]!;
     announce(live, phrases[idx]!);
@@ -91,11 +94,11 @@ export function mountRotator(el: HTMLElement, phrases: string[], env: Env,
   function run() {
     if (dead) return;
     idx = nextIndex(idx, phrases.length);
-    if (flip === 0) { swap(); after(run, dwell); return; }
+    if (flip === 0) { swap(); rest(dwell); return; }
     f.out();
-    after(() => { swap(); f.back(); after(run, half + dwell); }, half);
+    after(() => { swap(); f.back(); rest(half + dwell); }, half);
   }
-  if (phrases.length > 1) after(run, dwell);
+  if (phrases.length > 1) rest(dwell);
   return {
     index: () => idx,
     next() { cancel(); run(); },

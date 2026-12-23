@@ -110,6 +110,8 @@
  "byStep": {
   "their calls take the action of their step (org/action-steps.json)": [
    "tools/lib/social-order-wiring.mjs",
+   "tools/lib/app-look/seat.mjs",
+   "tools/lib/app-look/standin.mjs",
    "tools/lib/social-direct.mjs",
    "tools/social-film-board.mjs"
   ]

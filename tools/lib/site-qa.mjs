@@ -78,6 +78,10 @@ async function linkFaults(ctx, base, controls, hrefs) {
   for (const c of controls) {
     const raw = c.href;
     if (!raw || /^(#|mailto:|tel:|javascript:)/i.test(raw)) continue;
+    if (!URL.canParse(raw, `${base}/`)) {
+      out.push(`dead link: ${c.what} goes to ${raw}, which is no address`);
+      continue;
+    }
     const url = new URL(raw, `${base}/`);
     if (url.origin !== base) continue;
     url.hash = '';
@@ -175,13 +179,14 @@ export function launchQa() {
 export async function siteQaFaults(file, d = {}) {
   const site = await serve(d.root
     ?? path.dirname(path.resolve(file)), { posts: d.posts });
-  const browser = await launchQa();
+  let browser;
   const faults = [];
   const hrefs = new Map();
   try {
+    browser = await launchQa();
     for (const width of d.widths ?? QA_WIDTHS)
       faults.push(...await checkWidth(browser, site.origin, file, width, d,
         hrefs));
-  } finally { await browser.close(); await site.close(); }
+  } finally { await browser?.close(); await site.close(); }
   return [...new Set(faults)];
 }

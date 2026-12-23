@@ -66,6 +66,9 @@ describe("the client home and the ads figures", () => {
     });
   it("shows no link to a client without the ads service", async () => {
     hoisted.ads.value = false;
-    expect(await render()).not.toContain("/client/ads-figures");
+    const h = await render();
+    expect(h).toContain("Noor"); // the home page itself was drawn
+    expect(h).toContain('href="/client/');
+    expect(h).not.toContain("/client/ads-figures");
   });
 });

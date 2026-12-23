@@ -12,6 +12,7 @@ import {
 import { bodySchema, jsonText } from './lib/build-shapes.mjs';
 import { scalarLines } from './lib/build-yaml.mjs';
 import { fileLineCaps, LINES_CAP } from './lib/line-caps.mjs';
+import { nonEmpty } from './lib/non-empty.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SCRIPT = path.join(ROOT, 'tools/build-agents.mjs');
@@ -468,7 +469,7 @@ test('the real shape files cover every artifact and name its keys', () => {
 });
 
 test('every agent file attaches the shapes skill', () => {
-  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+  for (const id of nonEmpty(fs.readdirSync(path.join(ROOT, 'agents')))) {
     const text = fs.readFileSync(
       path.join(ROOT, 'agents', id, 'agent.md'), 'utf8');
     assert.match(text, /\n {2}- "\.\.\/\.\.\/skills\/document-shapes"\n/);
@@ -514,7 +515,7 @@ test('an agent that holds motion-design also gets studio-catalogue', () => {
 });
 
 test('the real agents that hold motion-design get studio-catalogue', () => {
-  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+  for (const id of nonEmpty(fs.readdirSync(path.join(ROOT, 'agents')))) {
     const text = fs.readFileSync(
       path.join(ROOT, 'agents', id, 'agent.md'), 'utf8');
     const motion = text.includes('  - "../../skills/motion-design"\n');
@@ -550,7 +551,7 @@ test('the real agents that hold motion-design hold the shared skills', () => {
   const held = ['_bridge', 'explainer-default', 'explainer-engaging',
     'explainer-high-energy', 'lottiefiles-motion-design',
     'product-launch-motion', 'sound-effects'];
-  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+  for (const id of nonEmpty(fs.readdirSync(path.join(ROOT, 'agents')))) {
     const text = fs.readFileSync(
       path.join(ROOT, 'agents', id, 'agent.md'), 'utf8');
     const motion = text.includes('  - "../../skills/motion-design"\n');
@@ -577,7 +578,7 @@ function realFile(id) {
 // 125: the judge-standards pack (LEDGER 4ok) and the craft packs of the
 // makers (the reviewers hold them all) wrap the director's router list.
 test('real files: the role is in the first 125 lines of the body', () => {
-  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+  for (const id of nonEmpty(fs.readdirSync(path.join(ROOT, 'agents')))) {
     const head = realFile(id).body.slice(0, 125).join('\n');
     assert.match(head, /## Your role/, id);
     assert.match(head, /You report to:|a person is above you/, id);
@@ -587,7 +588,7 @@ test('real files: the role is in the first 125 lines of the body', () => {
 });
 
 test('real files: no body over 600 lines, none repeats the protocol', () => {
-  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+  for (const id of nonEmpty(fs.readdirSync(path.join(ROOT, 'agents')))) {
     const { text, body } = realFile(id);
     assert.ok(body.length <= 600, `${id} body is ${body.length} lines`);
     assert.ok(!text.includes('## 6. Release'), id);
@@ -774,7 +775,7 @@ test('every front matter parses to the object the generator builds', () => {
 });
 
 test('line 3 names the line where the instructions start', () => {
-  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+  for (const id of nonEmpty(fs.readdirSync(path.join(ROOT, 'agents')))) {
     const lines = fs.readFileSync(
       path.join(ROOT, `agents/${id}/agent.md`), 'utf8').split('\n');
     const n = Number(/AT LINE (\d+):/.exec(lines[2])[1]);
@@ -819,7 +820,7 @@ test('agent file lines are monitored, never a stop', (t) => {
 test('every agent file lists every never item id', () => {
   const never = JSON.parse(fs.readFileSync(
     path.join(ROOT, 'org/release-policy/never.json'), 'utf8')).never;
-  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+  for (const id of nonEmpty(fs.readdirSync(path.join(ROOT, 'agents')))) {
     const text = fs.readFileSync(path.join(ROOT, `agents/${id}/agent.md`),
       'utf8');
     for (const n of never) {

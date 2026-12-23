@@ -3,6 +3,7 @@ import {
   fakeZernio, type Http,
 } from "@payroll/marketing-connect-zernio";
 import { memoryRecords } from "../src/records";
+import { clientRecords } from "./client-records";
 import { SERVICE_DEFAULTS } from "../src/settings";
 import { queuedMessages } from "../src/client-messages";
 import {
@@ -45,8 +46,7 @@ function rig(o: { post?: "refuse" | "down" } = {}) {
     enqueue: async (u) => { if (units.some((x) => x.uniqueKey
       === u.uniqueKey)) return; units.push(u); await onEnqueue?.(u); } };
   const e = { records, settings: SERVICE_DEFAULTS, owner: "t", ports: {},
-    host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
-      store: { get: async () => ({ ok: false }) } } } } as never;
+    host: { run: {}, ports: clientRecords().ports } } as never;
   const social = (closed = false) => records.put("social-order",
     "demo-bakery/s1", { step: "x", since: NOW, pieces: [piece],
       ...(closed ? { closed: true } : {}) });

@@ -60,3 +60,22 @@ test('what stands is read from the last round of the record', () => {
   assert.deepEqual(standingOf({ rounds: [{ reviews: [] }] }),
     { faults: [], bothRead: false });
 });
+
+test('a stop before the second gate never buys the first again',
+  async () => {
+    let held = null;
+    const kept = { read: () => held, write: (v) => { held = v; },
+      drop: () => { held = null; } };
+    let down = true;
+    const g = gate(true, (lines) => {
+      if (down) throw new Error('the gate did not answer');
+      return passes(lines);
+    });
+    await assert.rejects(gatedAgain(g.ask, LINES, 's', {}, kept), /not/);
+    down = false;
+    const r = await gatedAgain(g.ask, LINES, 's', {}, kept);
+    assert.equal(r.approved, true);
+    // the whole text once, then the standing line twice
+    assert.deepEqual(g.calls.map((c) => c.length), [3, 1, 1]);
+    assert.equal(held, null);
+  });
