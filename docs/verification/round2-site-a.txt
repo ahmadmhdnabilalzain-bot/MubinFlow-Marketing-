@@ -101,3 +101,15 @@ ar: assembled 6 blocks, runtime 7188 gzip bytes
 
 5. All test files of the unit's paths, with the rival and pool tests:
    600 tests, 597 pass, 2 skipped (no toktx encoder here).
+
+6. Added after the whole-file read
+- Every proof script that takes an output folder now takes a new or empty
+  one. Run: web-ban-fit-live twice on one folder; the second run refused
+  and the first run's files were still there. web-gap-ban-fit-b and
+  web-adapters-proof ran to the end in fresh folders.
+- Bake and site-gate test files that need a browser take the time limit
+  from the testkit: 42 of 42 tests passed across the six files.
+- A rival record with an impossible reading date is refused.
+- Last full run of the site-tool, pool and order-context tests: 843 tests,
+  838 passed, 2 skipped (no toktx encoder here), 3 failed. The 3 are in
+  files this unit did not change.
