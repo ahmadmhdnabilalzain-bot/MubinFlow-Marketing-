@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2777,
-   "bytes": 14784172
+   "bytes": 14791691
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42597,9 +42597,9 @@
       "lightship.md": [
        "Lightship",
        "(award pages)",
-       "7c632b06a03c8cf2",
+       "bf164b0a88aa71b0",
        "studies",
-       4209
+       4192
       ],
       "likuid-studio.md": [
        "Likuid Studio",
@@ -42667,9 +42667,9 @@
       "pebble.md": [
        "Pebble",
        "pebble/rec-135, rec-158.",
-       "99c285afd19b5023",
+       "3d1d48d923bb0745",
        "studies",
-       3904
+       3901
       ],
       "polestar.md": [
        "Polestar",
@@ -42687,10 +42687,10 @@
       ],
       "rivian.md": [
        "Rivian",
-       "rivian/rec-067, rec-078, rec-099, rec-101.",
-       "fd3f81a4ed9d948d",
+       "says (not checked against the maker)",
+       "7bb792d16d875bbd",
        "studies",
-       4583
+       12122
       ],
       "sail-racing.md": [
        "Sail Racing",

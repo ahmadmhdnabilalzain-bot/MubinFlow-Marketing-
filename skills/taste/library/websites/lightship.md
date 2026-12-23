@@ -93,7 +93,7 @@ body text in pale grey (weak contrast).
 
 ## 16. How it sells
 
-Price in a fixed bar ("starting at $295,000") with "Inquire now"; a
+A from-figure in a fixed bar with "Inquire now"; a
 builder ends in "Review" and a contact; newsletter with ZIP and mail.
 
 ## 17. Phone

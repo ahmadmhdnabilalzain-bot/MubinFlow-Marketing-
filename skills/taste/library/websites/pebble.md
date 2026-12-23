@@ -91,7 +91,7 @@ before specs; an owner quote with name.
 
 ## 16. How it sells
 
-Monthly and full price early ("from $1,064/mo"), "Order" and "Book a
+Monthly and full price early (a from-figure), "Order" and "Book a
 tour" always in the header, delivery time on each trim, a real order
 flow that ends at a summary (not used to send).
 
