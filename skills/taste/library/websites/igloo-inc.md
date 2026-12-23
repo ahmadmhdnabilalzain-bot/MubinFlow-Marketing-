@@ -39,9 +39,11 @@ Scroll does not move the page: a push with enough speed starts a timed
 change that runs on by itself for 3 to 9 s after the hand stops. One push
 of 900 wheel units in 0.6 s passed a chapter (once, after a reload, it did
 not; 1650 did); 300 sprang back; 500 passed from the second crystal. Some
-recordings also hold a half-way state for 1 to 6 s (first change on
-desktop 6.1 to 8.6 s, ring passage on phone 176.3 to 179.4 s), and a short
-push can hold 3 s and spring back.
+recordings also hold a half-way state for 1 to 9 s (first change on
+desktop 6.1 to 8.6 s, ring passage on phone 176.3 to 179.4 s, one of about
+9 s in rec-004-desktop), and a short push can hold 3 s and spring back.
+From the room a half-way state shows rainbow rings on the floor, a ghost
+of the mountains and loose blocks, held up to 8 s.
 Seconds below are from rec-walk-desktop.mp4; frame names are in the store.
 
 Ch 1, igloo (ch1-igloo-first/last.jpg)
@@ -178,7 +180,9 @@ smeared, then shrinks into place.
 
 A scramble lasts 0.3 s (Close) to 0.5 s (link rows). The crystal mesh is a
 triangle net that lights under the pointer within 0.2 s and trails it.
-Over the name or right arrow the beads also flashed white. System cursor
+Over the name or right arrow the beads also flashed white, and in the
+contact recording they shed bright points where the pointer crossed the
+figure. System cursor
 only: arrow, then hand.
 
 ## 12. Play
@@ -323,9 +327,26 @@ Unseen: the sound as a listener hears it: recordings have no listener.
 Unseen: whether a fresh phone browser starts with sound off: the visit
 read this on desktop and tablet only.
 
+Every kept recording, each opened whole at one picture a second or finer
+(rec-contact-desktop is byte for byte rec-slow-scroll-desktop):
+
+- rec-walk-desktop: 42 of 42 sheets
+- rec-072-phone: 95 of 95 sheets
+- rec-20261223-210345-r9-031-tablet: 1 of 1 sheets
+- rec-20261223-210546-r9-036-desktop1080: 11 of 11 sheets
+- rec-004-desktop: 28 of 28 sheets
+- rec-068-desktop: 2 of 2 sheets
+- rec-20261223-155313-room-001-desktop: 3 of 3 sheets
+- rec-20261223-155949-contact-001-desktop: 8 of 8 sheets
+- rec-slow-scroll-desktop: 8 of 8 sheets
+- rec2-crystal-hover-open: 1 of 1 sheets
+- rec2-detail-link-hover: 1 of 1 sheets
+- rec2-reload-crystal: 3 of 3 sheets
+- rec2-scroll-carousel-hovers: 11 of 11 sheets
+
 ## Where this stands
 
 The main walk and the phone walk were opened in full, at most eight at
-once: desktop 42 of 42 sheets, phone 95 of 95 sheets. The return visit's
-tablet and desktop recordings were cut at one picture a second and every
-sheet opened. What nobody may see is listed above under "Unseen:".
+once: desktop 42 of 42 sheets, phone 95 of 95 sheets. Every other kept
+recording was then opened whole, counted above. What nobody
+may see is listed above under "Unseen:".

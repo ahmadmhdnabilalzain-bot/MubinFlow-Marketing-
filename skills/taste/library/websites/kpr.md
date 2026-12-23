@@ -350,6 +350,16 @@ grid.
 | 17 Tablet | unseen | the site refuses 1024 x 1366 |
 | 18 Weight | unknown | about 48 MB desktop, 23 MB phone |
 
+Every kept recording, each opened whole at one picture a second or finer:
+
+- desktop-walk: 110 of 110 sheets
+- phone-walk: 15 of 15 sheets
+- rec-20261223-205305-r9-001-desktop1080: 9 of 9 sheets
+- rec-20261223-205956-r9-016-phone: 4 of 4 sheets
+- rec-20261223-210232-r9-027-tablet: 1 of 1 sheets
+- rec-20261223-185258-check-16-001-desktop1080: 8 of 8 sheets
+- rec-20261223-183818-study-j-041-desktop: 7 of 7 sheets
+
 ## Where this stands
 
 Sheets opened of made: desktop walk 110 of 110, phone walk 15 of 15.
