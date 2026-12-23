@@ -3,6 +3,7 @@
 // and what they use today says which would stop them. Only that one is
 // written out, so no paid word or picture goes to the first thought. A
 // buyer who takes none sends the writer back for new ones with the reason.
+import { withActions } from './actions.mjs';
 import { parseDoc } from './social-layout.mjs';
 import { loopConfig, loopModels } from './gen-loop-config.mjs';
 import { IDEA } from './social-idea.mjs';
@@ -131,10 +132,12 @@ export const ideaChooser = (ask, { config } = {}) => async (
     const ideas = await gathered((why) => door('social-ideas', 'copywriter',
       () => call(`${task}${why}`)), set, p, none);
     if (!ideas.length) return '';
+    // choosing is its own action, under the reading's step
     const a = await choice(() => door('social-buyer', 'creative-director',
-      () => call(`${CHOOSE}\n\n<buyer>${whoIs(p)}</buyer>\n${passed
-        ? `<refused>${passed}</refused>\n` : ''}\n<ideas>${
-        listed(ideas)}</ideas>`)), ideas.length);
+      () => withActions({ stepAs: 'social-idea-choice' }, () => call(
+        `${CHOOSE}\n\n<buyer>${whoIs(p)}</buyer>\n${passed
+          ? `<refused>${passed}</refused>\n` : ''}\n<ideas>${
+          listed(ideas)}</ideas>`))), ideas.length);
     const pick = pickOf(a, ideas.length);
     if (pick || round === ROUNDS - 1) {
       // after the last round the first goes on, marked by the reading of

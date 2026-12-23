@@ -34,27 +34,24 @@ const { withUsage } = await import('./lib/usage.mjs');
 const { inPiece } = await import('./lib/generation-lift.mjs');
 const piecewise = (fn) => inPiece({ order, piece,
   runsDir: path.join(home, 'lifts') }, fn);
-const metered = (step, fn) => withUsage({ job, step: `p3-${step}`, order,
-  role: 'media-generation', service: 'social-content' }, fn);
+// each call under its own step and role: a script is the copywriter's
+// work, its reading the creative director's, a frame the media maker's
+const { seatsOf } = await import('./lib/social-film-seats.mjs');
+const { door, metered, write: draftOf } = seatsOf({ job, order, piece,
+  withUsage, piecewise });
 
 async function writeScript(how) {
   const { claudeAsk } = await import('./lib/claude-ask.mjs');
-  const { generateWith } = await import('./lib/gen-loop-ports.mjs');
-  const ask = (c) => metered(c.step ?? 'ask', () => claudeAsk(c));
-  const write = (task) => piecewise(async () => {
-    const r = await generateWith({ id: `${job}:p3-script`, kind: 'text',
-      service: 'social', madeBy: 'gateway', task }, ask);
-    if (r.held) throw new Error('review held: the script is not final');
-    return String(r.content);
-  });
+  const ask = claudeAsk;
+  const write = draftOf(ask);
   const file = path.join(dir, 'script.json');
   const onFile = path.join(home, 'ideas-on-file.json');
-  const again = { ask, write, brief: facts() };
+  const again = { ask, write, door, brief: facts() };
   const got = how === 'mend'
     ? await mendScript({ ...again, got: json(file) })
     : how === 'revise' ? await reviseScript({ ...again, got: json(file),
       notes: fs.readFileSync(rest[0], 'utf8') })
-    : await writeFilmScript({ ask, write, brief: facts(),
+    : await writeFilmScript({ ask, write, door, brief: facts(),
       onFile: fs.existsSync(onFile) ? json(onFile)[0]?.line : '' });
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(file, `${JSON.stringify(got, null, 1)}\n`);
@@ -107,7 +104,8 @@ async function rewrite(still, why) {
   const { claudeAsk } = await import('./lib/claude-ask.mjs');
   const { loopConfig, loopModels } = await import(
     './lib/gen-loop-config.mjs');
-  return (await metered('rescene', () => claudeAsk({ step: 'adjust',
+  return (await metered('rescene', 'media-generation', () => claudeAsk({
+    step: 'adjust',
     model: loopModels(loopConfig()).draft, system: '', files: [],
     task: `This first frame was refused: ${why}. Write it again without `
       + `that, the same moment. Answer with the prompt only.\n${still}` })))

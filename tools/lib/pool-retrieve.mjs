@@ -165,6 +165,12 @@ function ownedPacks(root, role) {
   return new Set(Object.keys(owners).filter((p) => owners[p].includes(role)));
 }
 
+/** A list of links teaches a maker or a judge nothing; with `packs`
+ * (the role's and those the actions open) another craft's page is out. */
+const wanted = (file, kind, packs) => (kind === "study"
+  || !/(^|\/)sources\.md$/.test(file))
+  && (!packs || !packOf(file) || packs.has(packOf(file)));
+
 /** The top passages for a task in the segments the step kind reads.
  * { services, role, kind, query, limit, maxChars, root }. A passage
  * must carry at least two of the task's words (one for a short task)
@@ -181,7 +187,8 @@ export function retrieve(o) {
     excluded: [...new Set(q0.excluded.map(stem))] };
   const own = ownedPacks(root, o.role);
   const files = [].concat(o.services).flatMap((s) => segs.flatMap((g) =>
-    open(s, g, { root }).files.map((f) => ({ ...f, seg: `${s}/${g}` }))));
+    open(s, g, { root }).files.map((f) => ({ ...f, seg: `${s}/${g}` }))))
+    .filter((f) => wanted(f.path, kind, o.packs));
   const wt = weights(files, q, root);
   const ranked = files.map((f) => ({ f,
     s: fileScore(f, q, own, kind, wt, root) }))

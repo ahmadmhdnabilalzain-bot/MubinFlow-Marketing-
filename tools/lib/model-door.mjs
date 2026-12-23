@@ -295,7 +295,10 @@ export function assemble(role, root = REPO, opts = {}) {
   // an addition, and never repeats a file the guides already carry
   const had = new Set((act.record.opened ?? []).map((x) => x.file));
   const passages = opts.query && !lean ? retrieve({ services, role: agent,
-    kind: opts.stepKind, query: opts.query, root })
+    kind: opts.stepKind, query: opts.query, root,
+    // other crafts' pages only when the call's actions open them
+    ...(had.size ? { packs: new Set([...ids, ...[...had].map(packOfFile)]) }
+      : {}) })
     .filter((p) => !had.has(p.path)) : [];
   pool.guides = { ...act.record, ...(lean ? { lean: true } : {}) };
   if (passages.length) pool.passages = passages.map((p) => ({ id: p.id,
@@ -317,15 +320,21 @@ export function assemble(role, root = REPO, opts = {}) {
         || x.m.checkRoles.includes(agent))).map((x) => x.m.check) };
 }
 
+const packOfFile = (f) => /^skills\/([\w-]+)\//.exec(f)?.[1];
+
 function actionsOf(opts, root) {
   // a planted test repository with no action list declares nothing
   if (opts.filling || (!opts.actions?.length
     && !fs.existsSync(path.join(root, "org", "actions.json")))) {
     return { ids: [], block: "", gaps: [], record: {} };
   }
-  return forCall({ declared: opts.actions, kind: opts.kind,
+  const s = opts.byStep;
+  const got = forCall({ declared: opts.actions, kind: opts.kind,
     text: opts.actionText ?? opts.query ?? "", model: opts.renderModel,
-    review: opts.stepKind === "review", step: opts.step, root });
+    review: opts.stepKind === "review", root,
+    // a step row has already said whether it judges
+    ...(s ? { only: ["arabic-wording"] } : { step: opts.step }) });
+  return s?.gap ? { ...got, gaps: [s.gap, ...got.gaps] } : got;
 }
 
 /** What the usage line records of a call's knowledge. */

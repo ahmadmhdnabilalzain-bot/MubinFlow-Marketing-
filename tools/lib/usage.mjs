@@ -23,7 +23,9 @@ import path from "node:path";
 import { geminiRefusal } from "./gemini-role.mjs";
 import { actionContext, shaped, stripAnswer, takeFollowed }
   from "./actions.mjs";
-import { fillGaps, gapDir, isFilling, keepResults } from "./action-gaps.mjs";
+import { fillGaps, gapDir, isFilling, keep as keepGap, keepResults }
+  from "./action-gaps.mjs";
+import { forStep } from "./action-steps.mjs";
 import { kindOf } from "./usage-kind.mjs";
 import { assertPremake } from "./pre-make.mjs";
 import { isRender, planProblem } from "./render-plan.mjs";
@@ -342,17 +344,26 @@ function toLine(c, r, e, o) {
  * carries, or a refusal that is logged and thrown. */
 function doorOf(c, dir) {
   const a = actionContext();
+  const declared = [...new Set([...(a.actions ?? []), ...(c.actions ?? [])])];
+  const order = c.order ?? readOrderId(dir) ?? undefined;
+  // a call that names no action is given its step's (4zt)
+  const byStep = declared.length || isFilling() ? null : forStep({
+    step: c.step, askStep: c.askStep, role: c.role, order,
+    stepKind: c.stepKind });
   try {
     const k = assemble(c.role, undefined, { jobsRoot: c.root, step: c.step,
       service: c.services ?? c.service ?? readService(dir),
-      query: c.query, stepKind: c.stepKind, gate: c.gate,
-      order: c.order ?? readOrderId(dir) ?? undefined,
+      query: c.query, gate: c.gate, order, byStep,
+      stepKind: byStep ? (byStep.judge ? "review" : "make") : c.stepKind,
       preBrief: c.preBrief, kind: c.kind ?? a.kind,
       actionText: c.actionText ?? c.query,
       renderModel: c.renderModel ?? a.model, filling: isFilling(),
-      actions: [...new Set([...(a.actions ?? []), ...(c.actions ?? [])])] });
+      actions: byStep?.actions ?? declared });
     if (!k.pool?.segments?.length) throw new DoorRefusal("the call has "
       + "no pool record");
+    // the receipt of a piece reads this off the line (social-receipt)
+    if (a.pieceId && k.pool.guides) k.pool.guides = { ...k.pool.guides,
+      piece: a.pieceId };
     return k;
   } catch (err) {
     if (err instanceof DoorRefusal) {
@@ -370,9 +381,18 @@ function doorOf(c, dir) {
  * kept for the audit step. */
 async function withGapsFilled(k, c) {
   if (!k.gaps?.length || isFilling()) return k;
-  const got = await fillGaps(k.gaps, { task: c.actionText ?? c.query ?? "",
-    dir: gapDir(process.env, c.root), ask: seatAsk });
-  k.pool.guides = { ...k.pool.guides, gaps: got.record };
+  const dir = gapDir(process.env, c.root);
+  // a step in no row has its guides already: recorded, never researched
+  const unlisted = k.gaps.filter((g) => g.undeclared).map((g) => ({
+    action: g.action, why: g.why, used: "nearest" }));
+  for (const g of unlisted) {
+    keepGap(dir, { action: g.action, missing: g.why, used: g.used });
+  }
+  const lacking = k.gaps.filter((g) => !g.undeclared);
+  const got = lacking.length ? await fillGaps(lacking, {
+    task: c.actionText ?? c.query ?? "", dir, ask: seatAsk })
+    : { block: "", record: [] };
+  k.pool.guides = { ...k.pool.guides, gaps: [...unlisted, ...got.record] };
   return { ...k, guides: [k.guides, got.block].filter(Boolean)
     .join("\n\n") };
 }
@@ -643,7 +663,7 @@ async function asked(run, k) {
 export async function gatedCommand(spec, run) {
   // `query` is the task's words: the door retrieves passages for them
   const c = { ...usageContext(), ...defined({ query: spec.query,
-    stepKind: spec.stepKind, answers: spec.answers,
+    stepKind: spec.stepKind, askStep: spec.askStep, answers: spec.answers,
     actions: spec.actions && [...(usageContext().actions ?? []),
       ...spec.actions], actionText: spec.actionText }) };
   if (spec.plan) assertPremake(spec.plan, { config: c.premake });

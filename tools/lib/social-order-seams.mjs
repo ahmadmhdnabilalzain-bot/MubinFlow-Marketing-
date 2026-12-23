@@ -67,6 +67,9 @@ import { layoutReasons, layoutStep, leftToDesigner, piecePictures,
   usesLayout } from './social-layout-seam.mjs';
 import { bareCarousel, dropsSlides, pictureSteps }
   from './social-order-picture.mjs';
+import { withActions } from './actions.mjs';
+import { byPieceAgents, kindsOf, withPiece } from './action-steps.mjs';
+import { receiptFaults } from './social-receipt.mjs';
 import { directStep, mendOf, monitorsOf, reworded }
   from './social-direct.mjs';
 import { lockStep, lockedShot } from './social-lock.mjs';
@@ -149,7 +152,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   sorter,
   // may the maker's labelled stand-in pass as a piece? Only a test's
   standIns = pictures !== pictureOrStandIn }) {
-  const agents = inTerms(carryRetrieved(given));
+  const agents = byPieceAgents(inTerms(carryRetrieved(given)));
   const jobOf = typeof job === 'function' ? job : () => job;
   // the client's own files (a 3D model, a Lottie, a Rive file, a clip),
   // attached on the order form: the writer is told their ids, the
@@ -247,7 +250,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       dir: dir(c, o), draw, brand: await brandFor(c, o), proof,
       business: (await briefOf(c, o)).business,
       languages: await langsOf(c, o), ...(lay ? { layout:
-        (a) => lay({ c, o, ...a }) } : {}) }) });
+        (a) => withPiece(w, () => lay({ c, o, ...a })) } : {}) }) });
   const artOf = (c, o, id, p) => {
     const art = path.join(dir(c, o), `${id}-art.png`);
     return { bytes: fs.readFileSync(fs.existsSync(art) ? art
@@ -309,7 +312,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
   // a post's design is vetted before any picture is paid for: faults go
   // back to the writer twice, then the post stays a plain picture
   const look = (c, o, w, files) => door('social-stranger',
-    'creative-director', c, o, () => stranger({ w, files }));
+    'creative-director', c, o, () => withPiece(w,
+      () => stranger({ w, files })));
   const coldLook = async (c, o, w) => (stranger && lay
     && DESIGNED.has(w.kind) ? strangerFaults(await look(c, o, w)) : []);
   // every script is read, a reel's and a story's too, and a reading
@@ -321,7 +325,7 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     let lost;
     const a = await resume(c, o, 'read', told, async () => {
       const got = await door('social-buyer', 'creative-director', c, o,
-        () => buyer(told));
+        () => withPiece(w, () => buyer(told)));
       if (got?.unread !== undefined) throw (lost = got);
       return got;
     }).catch((e) => { if (e !== lost) throw e; return lost; });
@@ -503,10 +507,11 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     const input = { brief: b, ...set, ...more, passed };
     const make = async () => {
       let idea;
-      const line = await ideas({ ...input, onChoice: (x) => {
-        idea = { line: x.idea?.line, difference: x.idea?.difference };
-        filed(c, o, x);
-      }, door: (step, role, fn) => door(step, role, c, o, fn) });
+      const line = await withPiece(kindsOf(more.kind ?? ''),
+        () => ideas({ ...input, onChoice: (x) => {
+          idea = { line: x.idea?.line, difference: x.idea?.difference };
+          filed(c, o, x);
+        }, door: (step, role, fn) => door(step, role, c, o, fn) }));
       return { line, idea };
     };
     // words asked anew are never the filed ones
@@ -522,7 +527,8 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
     jobOf, jobsRoot, peopleDoor });
   // the piece being made, named for the owner's one-use lifts (4yv)
   const forPiece = (o, id, fn) => inPiece({ order: o, piece: id,
-    runsDir: path.join(jobDir(jobsRoot, jobOf(o)), 'lifts') }, fn);
+    runsDir: path.join(jobDir(jobsRoot, jobOf(o)), 'lifts') },
+  () => withActions({ pieceId: id }, fn));
   // a written piece made whole: kept, pictured, filmed
   const whole = async (c, o, w, id, person, take = picture) => {
     await keep(c, o, id, w);
@@ -697,6 +703,11 @@ export function socialSeams({ agents: given, briefOf: plainBrief, base,
       };
       const r = await approve({ artifact: 'copy-deliverable', matrix,
         agents: names, ask, rework });
+      // a piece whose calls opened no guide is not shown (4zt): it goes
+      // back to be made again through the flow
+      const bare = receiptFaults({ dir: jobDir(jobsRoot, jobOf(o)),
+        keepIn: dir(c, o), piece: p.id });
+      if (bare.length) return { ok: false, reasons: bare };
       return r.status === 'signed-off' ? { ok: true, piece: { ...now,
         caption: cur.caption, ...(cur.left ? { left: cur.left } : {}),
           files: film ? filesOf(p.id, film)
