@@ -275,3 +275,16 @@ heaviest 3D scenes under-represented; phones show layout, not touch.
 Each study's "Suits and does not suit" section says what the
 reference fits. They are ideas, not standards; check weight and
 contrast on a phone before borrowing.
+
+## Sector bar studies, 23 December
+
+Studied moving on a graphics machine, for the owner's sector bar. They say
+more than the pieces above: shot list, figures, phone and lessons.
+
+Tech, AI and SaaS:
+
+- [Oryzo AI](oryzo.md)
+- [Kriss.ai](kriss-ai.md)
+- [Terminal Industries](terminal-industries.md)
+- [Autopilot](autopilot.md)
+- [Navigate](navigate.md), site down, seen through the studio's film
