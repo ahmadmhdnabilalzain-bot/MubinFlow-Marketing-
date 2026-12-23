@@ -198,6 +198,12 @@ to 1.5 percent of width at the edges, very tight.
   button's two lines loop through one another into a cross.
 - Open: portraits two by two on the left, names on the right, the current
   page struck through by a lime line, badge, "Business enquiries", socials.
+- The two columns follow the pointer's height, in opposite directions
+  (pointer low: left column up, right down). Between HOME and CALENDAR, a
+  quarter of the screen apart, each moves 4.7 percent of screen height,
+  about a fifth of the pointer's travel; 9.4 percent each was the most
+  seen. It starts at once, is half way in 0.35 s, nine tenths in 1.2 s and
+  at rest in 1.9 s (r3-003, 2 to 34 s).
 - Item hover, each held 2 s (30 a second): letters slice and roll upward
   in turn and turn lime, set in about 0.3 s. Within about 0.1 s every
   portrait that is not the item's goes or stays duotone.
