@@ -149,8 +149,6 @@ own (its value); the part that uses it is "not connected" without it.
 - `MARKETING_OWNER_JOBS`: the owner's job list file. Without it: the run
   folder.
 - `MARKETING_PAYMENTS`: switches payments on. Without it: no payment is taken.
-  In production, with it on, sign-up `scripted` and no payment keys set, the
-  web server says so and exits at start.
 - `MARKETING_PAY_HOLDER`: name the payments are taken in. Without it: no
   checkout.
 - `MARKETING_STRIPE_KEY_REF`: name of the Stripe key's secret. Without it: no
