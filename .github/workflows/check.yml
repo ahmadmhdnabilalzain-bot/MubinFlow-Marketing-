@@ -7,6 +7,11 @@ on:
     branches: [main]
 permissions:
   contents: read
+concurrency:
+  # a newer push to a pull request replaces the run of the older one;
+  # every push to main is checked to its end
+  group: check-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   quick:
     runs-on: ubuntu-latest

@@ -1085,5 +1085,37 @@
    "tools/chat-record.test.mjs"
   ],
   "why": "the chat record tool and its test"
+ },
+ {
+  "id": "4zs",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "the film's work is refused; a new one starts from its script"
+ },
+ {
+  "id": "4zt",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/actions-sites.test.mjs"
+  ],
+  "why": "a call takes its step's action; no guide opened, not shown"
+ },
+ {
+  "id": "4zu",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [],
+  "why": "the social set starts again from its ideas, words read first"
+ },
+ {
+  "id": "4zv",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/ledger-map.test.mjs"
+  ],
+  "why": "new dates of the late rules; the test holds them to the day"
  }
 ]
