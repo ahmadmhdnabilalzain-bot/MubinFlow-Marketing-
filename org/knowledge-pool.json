@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2771,
-   "bytes": 14777237
+   "bytes": 14778601
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -705,7 +705,7 @@
   },
   "website/review-bar": {
    "files": 244,
-   "bytes": 1324274
+   "bytes": 1324576
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -741,23 +741,23 @@
   },
   "logo-and-identity/taste": {
    "files": 143,
-   "bytes": 405646
+   "bytes": 405948
   },
   "social-content/taste": {
    "files": 79,
-   "bytes": 238901
+   "bytes": 239203
   },
   "seo-geo/taste": {
    "files": 43,
-   "bytes": 137256
+   "bytes": 137558
   },
   "social-campaigns/taste": {
    "files": 79,
-   "bytes": 238901
+   "bytes": 239203
   },
   "ugc-photo-video/taste": {
    "files": 43,
-   "bytes": 137256
+   "bytes": 137558
   }
  },
  "tree": {
@@ -42126,9 +42126,9 @@
       "finance-commodities-web3.md": [
        "Finance, commodities and Web3: the minimum website",
        "The owner's floor for this sector. No site of o...",
-       "f17f3e4f33c120ef",
+       "200ef3467c191ee7",
        "review-bar",
-       4101
+       4403
       ],
       "index.md": [
        "Sector floors for websites",
@@ -42466,9 +42466,9 @@
       "everswap.md": [
        "EverSwap",
        "pools; liquidity providers, traders and borrowers",
-       "41828679ca278250",
+       "a602a493488986ed",
        "studies",
-       8290
+       9029
       ],
       "factura.md": [
        "Factura",
@@ -42592,9 +42592,9 @@
       "kpr.md": [
        "KPR",
        "fiction; collectors, fans, partners and recruits",
-       "653342991eb707aa",
+       "84cb78d99329df61",
        "studies",
-       10008
+       10718
       ],
       "kvart-cafe.md": [
        "Kvart café",
@@ -42641,9 +42641,9 @@
       "montfort.md": [
        "Montfort",
        "counterparties, banks, partners and recruits",
-       "9de62b5e476e3707",
+       "d2e86270525160c3",
        "studies",
-       14678
+       14665
       ],
       "motive-one.md": [
        "Motive",
@@ -42795,9 +42795,9 @@
       "zentry.md": [
        "Zentry",
        "token holders, investors and partners",
-       "bede1ad5c2018f80",
+       "652966eedb544fd9",
        "studies",
-       12603
+       12531
       ]
      }
     },

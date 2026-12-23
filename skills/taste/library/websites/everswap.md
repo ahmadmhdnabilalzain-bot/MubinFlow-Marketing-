@@ -202,3 +202,19 @@ cards.
   screen, risk and licence text, contact, and a still image where 3D cannot
   run.
 - An idea to adapt, never a scene to copy.
+
+## Where this stands
+
+Sheets: walk 7 of 99, phone 0 of 14 as full sheets (an index was seen): the
+text above is a first draft. Seen on the visit (stills):
+- "Launch App" changes to "Coming soon" under the pointer.
+- The end holds a diamond window of the peak, "Climb with EverSwap" and one
+  lime pill with Telegram and X.
+- A bad address gets the browser's own error page: none is designed.
+- Tablet and phone keep the peak and the large serif name; the diamonds move
+  to the foot on phone.
+- Figures: one request, 180 KB as the tool counted it (likely too low for the
+  art shown [judgment]), 61 frames a second.
+
+Open: all sheets, motion timing, sound. Next: read every sheet and rewrite to
+full depth. Not ready for the second look.

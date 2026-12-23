@@ -80,3 +80,11 @@ back. All points here are our own bar. [judgment]
 
 None meets every point above. A new site must meet all of them, not the
 average of these. [judgment]
+
+## Where this stands
+
+Written from first readings. Not yet revised to "How high the points are set",
+and claude/dazzling-meitner-68qe52 not merged since. Montfort and Zentry are
+read in full; KPR and EverSwap are first drafts. Next: finish those two, then
+revise the points against all five studies.
+

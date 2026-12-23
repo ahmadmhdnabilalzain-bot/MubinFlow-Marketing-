@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-30 commits touched the pool's map, scope, cards or door in the last day:
+31 commits touched the pool's map, scope, cards or door in the last day:
+- Montfort study with its return visit: ready for the second look: montfort
 - Zentry study at full depth from its recordings, no return visit yet
 - Montfort study rewritten at full desktop depth, visit-only list at end
 - Montfort study: every desktop sheet read; visit-only questions listed
@@ -19,19 +20,18 @@ measured.
 - Igloo study in full (21 points), linked from the library index
 - One Lando Norris study in the pool: study-a's full one
 - Studies of igloo.inc and landonorris.com, filed in the pool
-- The pool must hold all a top UAE agency knows (LEDGER 5ak) [skip ci]
 
-Ingest journal: 351 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 352 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-4535 sources, 25062 KB.
+4535 sources, 25063 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 33 | 256 KB |
 | craft | 1608 | 10306 KB |
-| taste | 79 | 233 KB |
+| taste | 79 | 234 KB |
 | studies | 2528 | 12640 KB |
 | review-bar | 237 | 1277 KB |
 | order-steps | 50 | 349 KB |
@@ -46,7 +46,7 @@ Ingest journal: 351 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 ## Common knowledge copied into it
 
 1787 sources (10627 KB) are common to every service and copied into this one;
-2430 (12781 KB) are shared with some services; 318 (1665 KB) are this
+2430 (12782 KB) are shared with some services; 318 (1665 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)

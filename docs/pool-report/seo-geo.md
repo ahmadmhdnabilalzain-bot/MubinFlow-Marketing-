@@ -5,7 +5,8 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-30 commits touched the pool's map, scope, cards or door in the last day:
+31 commits touched the pool's map, scope, cards or door in the last day:
+- Montfort study with its return visit: ready for the second look: montfort
 - Zentry study at full depth from its recordings, no return visit yet
 - Montfort study rewritten at full desktop depth, visit-only list at end
 - Montfort study: every desktop sheet read; visit-only questions listed
@@ -18,7 +19,6 @@ token is counted as four characters unless a line says it was measured.
 - Igloo study in full (21 points), linked from the library index
 - One Lando Norris study in the pool: study-a's full one
 - Studies of igloo.inc and landonorris.com, filed in the pool
-- The pool must hold all a top UAE agency knows (LEDGER 5ak) [skip ci]
 
 Ingest journal: 47 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
@@ -45,7 +45,7 @@ Ingest journal: 47 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 ## Common knowledge copied into it
 
 1787 sources (10627 KB) are common to every service and copied into this one;
-214 (1337 KB) are shared with some services; 95 (704 KB) are this service's
+214 (1338 KB) are shared with some services; 95 (704 KB) are this service's
 own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)

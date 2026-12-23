@@ -8,12 +8,9 @@
   our bar file: Resn (not checked on an award page yet)
 - Seen: 2026-12-23, live, desktop drawn at 2560 x 1440 and recorded at 60
   frames a second; phone walk 390 wide
-- Status: full depth from the two recordings; not ready for the second
-  look, because no return visit has been made. All 16 phone sheets were
-  opened. 28 of 158 desktop sheets were not: still stretches (idle hero,
-  standing card, standing footer) between sheets that were.
-- Store: zentry/ (desktop-walk.mp4, phone-walk.mp4, frames in
-  *-study-j-zentry-frames.tar with its list frames.md)
+- Status: not ready for the second look: visit findings are only in "Where
+  this stands". Sheets: desktop 158 of 158, phone 16 of 16.
+- Store: zentry/ (walks, two visit takes, frames tar with frames.md)
 
 Times are minutes and seconds on desktop-walk.mp4 (475 s); "phone" times
 are on phone-walk.mp4 (50 s). The first 0.9 s is the previous page.
@@ -281,16 +278,16 @@ a card grid.
   [judgment]), and a still picture when 3D cannot run.
 - An idea to adapt, never a scene to copy.
 
-## Only a visit can answer
+## Where this stands
 
-1. Contact page, Products drop-down, burger menu, privacy, not-found.
-2. About below its second heading.
-3. Hover and press on header links, pills, "Enter vault", "Contact us",
-   partner names, footer links.
-4. Whether the net, ball or call box answer the pointer, and whether a move
-   of the pointer uncovers the call heading.
-5. Whether the product panels ever show a picture or film.
-6. Phone: the card again (to rule out a one-off), and everything below zAI.
-7. Tablet width.
-8. Frame rate, weight, and the start time on a second load.
-9. Whether any control starts sound.
+Sheets: walk 158 of 158, phone 16 of 16. Seen on the visit (stills):
+- Products opens a full-screen dark layer: huge product names to scroll, 3D
+  cards at the right, a short line and "Launch site" per product.
+- Header link hover: a pale pill; the current page's link is outlined.
+- Contact: huge "Contact us", a violet dotted card, then four numbered mail
+  blocks; no form. About goes on to a "stack" chapter with three layers.
+- Phone again: the card is still an empty outline, then blank pale screen.
+
+Open: burger menu, privacy, not-found, other hovers and presses, tablet, frame
+rate and weight, sound. Next: fold these into the sections above and time the
+new transitions from the visit takes.

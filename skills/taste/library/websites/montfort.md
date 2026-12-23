@@ -268,12 +268,10 @@ page from the menu or footer. No form.
 ## 20. Why it feels expensive
 
 1. Cloud joins five unlike subjects into one journey.
-2. Patience: long glides, one idea a screen, a great deal of empty sky.
-3. One restrained palette and one typeface from first screen to last.
-4. A real object for each claim: ship for trading, globe for reach, leaves
-   for sustainability.
-5. Quiet craft: trailing cursor ring, sliding underline, numbered diamonds
-   drawing themselves, words fading line by line.
+2. Long glides, one idea a screen, much empty sky.
+3. One restrained palette and typeface throughout.
+4. A real object for each claim: ship, globe, leaves.
+5. Quiet craft: cursor ring, sliding underline, diamonds drawing themselves.
 
 Cheaper: a stock mountain photo, gradient cards, four icons.
 
@@ -295,6 +293,8 @@ Cheaper: a stock mountain photo, gradient cards, four icons.
   stands without WebGL, fewer chapters and a designed not-found page.
 - An idea to adapt, never a scene to copy.
 
-## Not seen
+## Where this stands
 
-News, ESG, Privacy, Terms, Trading's foot, timed hovers, scroll frame rate.
+Sheets: walk 111 of 111, menu and Trading 23 of 23; visit takes not cut into
+sheets. Open: News, ESG, Privacy, Terms, Trading's foot, timed hovers, scroll
+frame rate. Next: second look.

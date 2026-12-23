@@ -2277,16 +2277,17 @@
  {"dir":"library/sector-bars","files":[
   {"file":
    "finance-commodities-web3.md",
-   "hash":"735afc59c7",
+   "hash":"f39b4ce301",
    "tags":[
-   "screen","text","client","contact","websites","words","action","every"
+   "screen","text","client","contact","first","websites","words","action"
   ],"sections":[
    [1,1,"Finance, commodities and Web3: the minimum website"],
    [10,2,"Yes or no, from looking"],
    [40,2,"Principles for a scene"],
    [50,2,"How it still sells"],
    [58,2,"Weak versions"],
-   [68,2,"What the references do, and where they fall short"]
+   [68,2,"What the references do, and where they fall short"],
+   [84,2,"Where this stands"]
   ]},
   {"file":
    "index.md",
@@ -3005,9 +3006,9 @@
   ]},
   {"file":
    "everswap.md",
-   "hash":"8c83cd1912",
+   "hash":"bfbd5b9f35",
    "tags":[
-   "diamond","page","camera","chapters","launch","light","words","foot"
+   "diamond","page","launch","camera","chapters","foot","light","name"
   ],"sections":[
    [1,1,"EverSwap"],
    [19,2,"1. Page list"],
@@ -3030,7 +3031,8 @@
    [167,2,"18. Speed"],
    [172,2,"19. The owner's words"],
    [180,2,"20. Why it feels expensive"],
-   [191,2,"21. For our agents"]
+   [191,2,"21. For our agents"],
+   [206,2,"Where this stands"]
   ]},
   {"file":
    "factura.md",
@@ -3305,9 +3307,9 @@
   ]},
   {"file":
    "kpr.md",
-   "hash":"664de0a4d3",
+   "hash":"803d932a3b",
    "tags":[
-   "white","card","chapter","page","painted","black","checked","left"
+   "white","card","chapter","page","painted","black","left","checked"
   ],"sections":[
    [1,1,"KPR"],
    [19,2,"1. Page list"],
@@ -3330,7 +3332,8 @@
    [191,2,"18. Speed"],
    [197,2,"19. The owner's words"],
    [206,2,"20. Why it feels expensive"],
-   [217,2,"21. For our agents"]
+   [217,2,"21. For our agents"],
+   [232,2,"Where this stands"]
   ]},
   {"file":
    "kvart-cafe.md",
@@ -3425,9 +3428,9 @@
   ]},
   {"file":
    "montfort.md",
-   "hash":"9a0ae1e7ca",
+   "hash":"0f244c8394",
    "tags":[
-   "line","white","cloud","page","left","menu","peaks","scroll"
+   "white","cloud","line","menu","page","left","peaks","scroll"
   ],"sections":[
    [1,1,"Montfort"],
    [19,2,"1. Page list"],
@@ -3450,8 +3453,8 @@
    [251,2,"18. Speed"],
    [260,2,"19. The owner's words"],
    [268,2,"20. Why it feels expensive"],
-   [280,2,"21. For our agents"],
-   [298,2,"Not seen"]
+   [278,2,"21. For our agents"],
+   [296,2,"Where this stands"]
   ]},
   {"file":
    "motive-one.md",
@@ -3772,33 +3775,33 @@
   ]},
   {"file":
    "zentry.md",
-   "hash":"a108b30263",
+   "hash":"103c3e633e",
    "tags":[
-   "word","page","black","card","hero","pale","violet","products"
+   "word","card","page","pale","black","violet","products","scroll"
   ],"sections":[
    [1,1,"Zentry"],
-   [21,2,"1. Page list"],
-   [29,2,"2. Arrival"],
-   [42,2,"3. Shot list"],
-   [108,2,"4. Models and scenes"],
-   [118,2,"5. Materials, light, effects"],
-   [125,2,"6. Colour and theme"],
-   [140,2,"7. Type"],
-   [150,2,"8. Layout"],
-   [157,2,"9. Menu and moving about"],
-   [166,2,"10. Page changes"],
-   [183,2,"11. Buttons, links, cursor"],
-   [196,2,"12. Play"],
-   [201,2,"13. Pictures and film"],
-   [206,2,"14. Sound"],
-   [210,2,"15. Words"],
-   [217,2,"16. How it sells"],
-   [224,2,"17. Phone"],
-   [237,2,"18. Speed"],
-   [243,2,"19. The owner's words"],
-   [251,2,"20. Why it feels expensive"],
-   [267,2,"21. For our agents"],
-   [284,2,"Only a visit can answer"]
+   [18,2,"1. Page list"],
+   [26,2,"2. Arrival"],
+   [39,2,"3. Shot list"],
+   [105,2,"4. Models and scenes"],
+   [115,2,"5. Materials, light, effects"],
+   [122,2,"6. Colour and theme"],
+   [137,2,"7. Type"],
+   [147,2,"8. Layout"],
+   [154,2,"9. Menu and moving about"],
+   [163,2,"10. Page changes"],
+   [180,2,"11. Buttons, links, cursor"],
+   [193,2,"12. Play"],
+   [198,2,"13. Pictures and film"],
+   [203,2,"14. Sound"],
+   [207,2,"15. Words"],
+   [214,2,"16. How it sells"],
+   [221,2,"17. Phone"],
+   [234,2,"18. Speed"],
+   [240,2,"19. The owner's words"],
+   [248,2,"20. Why it feels expensive"],
+   [264,2,"21. For our agents"],
+   [281,2,"Where this stands"]
   ]}
  ]}
 ]}

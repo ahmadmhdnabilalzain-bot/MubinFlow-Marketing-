@@ -228,3 +228,17 @@ card grid.
 - A small business would keep: a loader under 2 s or none, labels of 12 px
   or more, and a buy or contact step in view.
 - An idea to adapt, never a scene to copy.
+
+## Where this stands
+
+Sheets: walk 10 of 110, phone 0 of 16 as full sheets (an index was seen): the
+text above is a first draft. Seen on the visit (stills):
+- The two-line mark opens a black left panel: Story, Protocol, Journal, Media,
+  Gallery, About, social links, a marketplace link; the page washes pale.
+- Gallery: the collection as a grid with trait filters and search by number.
+- Journal: huge heading over painted art, with category tabs.
+- Figures: 269 requests, 5.0 MB, no 3D files, picture at 1.9 s on a second
+  load, 60 frames a second at rest.
+
+Open: all sheets, hovers and presses, sound, phone detail, tablet. Next: read
+every sheet and rewrite to full depth. Not ready for the second look.
