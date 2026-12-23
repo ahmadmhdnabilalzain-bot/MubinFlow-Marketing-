@@ -7,12 +7,23 @@
 > Connections: GitHub, RunPod, the store, the Gemini relay, ElevenLabs
 > answer. Render has no key here. Zernio's key is not in this account.
 > `rest.runpod.io` answers 502: use `api.runpod.io` (our tool does).
-> Sessions (21:15Z), named "MF ...", all on Sonnet: every lane r1 to r22,
-> the launch mends and the ads mends. Woken at 21:12Z and waiting for a
-> place (send one message, never create again; ids in lead-notes): r23,
-> frame rate, no drawn objects. About 24 workers fit at once; RunPod
-> gives 8 graphics machines at once, so return visits queue and each lane
-> retries by itself. CONFIRMED BY THE LEAD: 43 of 53.
+> STUDY: ALL 53 ACCEPTED (23 Dec 23:46Z; Umami Land last, from films).
+> Final version of each: `docs/briefs/attachments/study-sources.txt`,
+> and `claude/w-study-close-r17` for landonorris and umami-land.
+> RUNNING (23:47Z, branch = `claude/` + name): w-bar-join and
+> w-bar-guides-1, -2, -3 (studies reach the agents, brief
+> w-bar-guides); w-maker-guides (5aw, Happy Wan first: read it against
+> the maker's page before the other models start); w-film-method (5at,
+> 5av, 5ax); w-title-kit (5ax); w-ads-ci (two faults the online check
+> found); w-launch-mends (last round after its review);
+> w-review-video-sources; w-review-no-drawn; frame rate. Ids:
+> list_sessions with children.
+> NEXT: read each report, re-run its checks, independent review, join,
+> pull request 69 to green, merge. Then the conflicts list to the owner,
+> weaker lines replaced, mubinflow.ae through the flow. After the film
+> method: Blender blocking of shots.
+> WAITS FOR HIM: one shot-by-shot audit of ATELIER (2 dollars at most);
+> 4K on or off (off until he answers, 4vz). Nothing paid before a yes.
 > Visited (36): Lando Norris, Messenger, Siena film (r3), Autopilot
 > (r12), Everswap, Oryzo (r10), Igloo, KPR (r9), Good Meat, Kombu (r18),
 > Sea Shepherd (r22), Penderecki's Garden, Benno's Light (r19), Hubtown,
@@ -31,7 +42,7 @@
 
 ## START HERE
 
-Updated: 2026-12-23T22:15Z (lead)
+Updated: 2026-12-23T23:47Z (lead)
 
 The owner must never repeat himself (4zr). Everything he said and decided
 is in this repository. Read, in this order, before the first word to him:
