@@ -9,6 +9,7 @@ import {
 import { ConfigError } from "../../server/host";
 import { signupWorld } from "../../server/signup";
 import { checkCode, finish, sendCode } from "./actions";
+import { typed } from "./typed";
 import { pageTitle } from "../../lib/page-title";
 import { signUpLanding } from "../../lib/start-route";
 import { Honeypot } from "../../components/signup/honeypot";
@@ -27,8 +28,9 @@ export default async function SignUp({ searchParams }:
     // a start-up fault says what to set; it is never a bare 500
     return <Frame title={t("email.title")} lead={t("email.lead")}
       step={{ n: 1, total: 3 }}>
-      <p role="alert" className={sheet}>{e instanceof ConfigError
-        ? e.message : String(e)}</p></Frame>;
+      {e instanceof ConfigError
+        ? <p role="alert" className={sheet}>{e.message}</p>
+        : <Problem code="other" />}</Frame>;
   }
   const a = await getTranslations("app.auth");
   const step = q.step === "code" && q.proof ? "code"
@@ -40,6 +42,7 @@ export default async function SignUp({ searchParams }:
   // the scripted code is shown in development only, never live
   const scripted = process.env.NODE_ENV === "production" ? undefined
     : w.proof.sent.find((s) => s.proof === q.proof);
+  const was = step === "business" && q.error ? await typed() : null;
   const n = step === "email" ? 1 : step === "code" ? 2 : 3;
   return <Frame title={t("email.title")} lead={t("email.lead")}
     step={{ n, total: 3 }}>
@@ -80,10 +83,11 @@ export default async function SignUp({ searchParams }:
         <input type="hidden" name="proof" value={q.proof} />
         <input type="hidden" name="terms" value={terms.version} />
         <input type="hidden" name="privacy" value={privacy.version} />
-        <Field id="business" label={t("business.field")} required />
+        <Field id="business" label={t("business.field")} required
+          defaultValue={was?.business} />
         <Field id="mobile" label={t("business.mobile")} type="tel"
           required autoComplete="tel" inputMode="tel" dir="ltr"
-          placeholder="05x xxx xxxx" />
+          placeholder="05x xxx xxxx" defaultValue={was?.mobile} />
         <section aria-label={t("terms.title")} data-testid="plain-terms"
           className={sheet}>
           <h2 className="app-t-h3">{t("terms.title")}</h2>

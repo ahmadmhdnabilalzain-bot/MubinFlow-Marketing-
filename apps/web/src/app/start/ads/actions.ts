@@ -11,6 +11,15 @@ type Store = { save(client: string, order: string, fields: unknown):
   Promise<Saved> };
 const ADS_FORM = "../../../../packages/host-prod/src/ads-form.ts";
 
+/** What the client typed, carried back so a refused form is not
+ * emptied; each value is kept short. */
+function keepTyped(u: URLSearchParams, f: FormData) {
+  for (const [k, v] of f) {
+    if (k !== "order" && !k.startsWith("$") && typeof v === "string"
+      && v !== "") u.append(k, v.slice(0, 200));
+  }
+}
+
 /** Keeps the ads order form as the order's one record, through the
  * production host. A client keeps its own order only (one its sign-up
  * opened, checked first, then claimed in one insert); a form that is
@@ -18,9 +27,11 @@ const ADS_FORM = "../../../../packages/host-prod/src/ads-form.ts";
 export async function saveAdsForm(form: FormData) {
   const seat = await requireSeat();
   const order = String(form.get("order") ?? "").trim();
-  const back = (q: Record<string, string>) =>
-    redirect(`/start/ads?${new URLSearchParams({ ...(order ? { order } : {}),
-      ...q })}`);
+  const back = (q: Record<string, string>, typed = false) => {
+    const u = new URLSearchParams({ ...(order ? { order } : {}), ...q });
+    if (typed) keepTyped(u, form);
+    return redirect(`/start/ads?${u}`);
+  };
   if (!seat.client || !order) return back({ error: "no-order" });
   // the order must be one of this client's own: an order id typed by
   // hand never claims another client's (nor a made-up one)
@@ -40,6 +51,6 @@ export async function saveAdsForm(form: FormData) {
     now: () => string): Store }>(ADS_FORM);
   const r = await m.adsFormStore(prod.db, prod.time.iso).save(seat.client,
     order, marketingAdsFormFields(form));
-  if (!r.ok) return back({ error: r.code, why: r.why });
+  if (!r.ok) return back({ error: r.code, why: r.why }, true);
   return back({ saved: "1" });
 }

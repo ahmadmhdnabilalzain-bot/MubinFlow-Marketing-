@@ -10,6 +10,7 @@ import { guardForm } from "../../server/spam-guard";
 import { SESSION_COOKIE } from "../../server/seat";
 import { signupWorld } from "../../server/signup";
 import { signUpLanding } from "../../lib/start-route";
+import { dropTyped, keepTyped } from "./typed";
 
 const text = (f: FormData, k: string) => String(f.get(k) ?? "");
 const back = (q: Record<string, string>) =>
@@ -57,6 +58,8 @@ export async function checkCode(form: FormData) {
  * in the Store; its owner is signed in by the host's own Identity. */
 export async function finish(form: FormData) {
   const email = text(form, "email");
+  await keepTyped({ business: text(form, "business"),
+    mobile: text(form, "mobile") });
   const g = await guardForm(form, clientIp(await headers()), "sign-up");
   if (!g.ok) return back({ step: "business", email,
     proof: text(form, "proof"),
@@ -69,6 +72,7 @@ export async function finish(form: FormData) {
     privacy: ok ? text(form, "privacy") : "" });
   if (!r.ok) return back({ step: "business", email,
     proof: text(form, "proof"), error: r.code, ...keep(form) });
+  await dropTyped();
   await w.flow.startStudy(r.client);
   const owner = { ...r.owner, role: "client-owner" as const };
   // a client is opened for the walk once it has a profile; this is
