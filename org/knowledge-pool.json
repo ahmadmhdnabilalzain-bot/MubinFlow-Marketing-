@@ -737,27 +737,27 @@
   },
   "website/taste": {
    "files": 98,
-   "bytes": 345780
+   "bytes": 345768
   },
   "logo-and-identity/taste": {
    "files": 144,
-   "bytes": 431845
+   "bytes": 431833
   },
   "social-content/taste": {
    "files": 80,
-   "bytes": 265100
+   "bytes": 265088
   },
   "seo-geo/taste": {
    "files": 44,
-   "bytes": 163455
+   "bytes": 163443
   },
   "social-campaigns/taste": {
    "files": 80,
-   "bytes": 265100
+   "bytes": 265088
   },
   "ugc-photo-video/taste": {
    "files": 44,
-   "bytes": 163455
+   "bytes": 163443
   }
  },
  "tree": {
@@ -42133,9 +42133,9 @@
       "finance-commodities-web3.md": [
        "Finance, commodities and Web3: the minimum website",
        "The owner's floor for this sector. No site of o...",
-       "422144c09ed148de",
+       "097d9ff84e2afe52",
        "taste",
-       11073
+       11061
       ],
       "tech-ai-saas.md": [
        "Tech, AI and SaaS: the minimum website",

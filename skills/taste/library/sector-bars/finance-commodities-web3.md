@@ -39,11 +39,12 @@ back. All thresholds are our own bar. [judgment]
    objects the wheel turns; I: ice blocks pull out under the pointer;
    K: click and hold darkens the painting and opens detail windows;
    E: a chapter diamond flies the camera there in about 4 s.)
-6. Changes: between pages (or between chapters where there is one page),
-   is it a designed move inside the world, not a plain cut or blink? (M: cloud thickens, darkens and clears; I: a 3 to
-   9 s fall through fog, or a dive through a ring; K: notched sheets slide
-   over; E: a bar becomes words, a diamond wipes; Z: the mark folds, swells
-   and opens a five-sided window, about 4 to 5 s.)
+6. Changes: between pages, or chapters on a one-page site, is the move
+   designed inside the world, not a plain cut or blink? (M: cloud
+   thickens, darkens and clears; I: a 3 to 9 s fall through fog, or a dive
+   through a ring; K: notched sheets slide over; E: a bar becomes words, a
+   diamond wipes; Z: the mark folds, swells and opens a five-sided window,
+   about 4 to 5 s.)
 7. Moving about: is getting round the site designed, by an overlay, a
    preview, chapter marks or a timed flight? (M: menu washes in over
    0.3 s, names 0.1 s apart; Z: full-screen product layer; K: a panel 44%
