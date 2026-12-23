@@ -38,6 +38,8 @@ export async function openSocialOrder(r: ServiceRecords, o: {
   regulated: boolean; oneByOne?: boolean;
   /** Our own order: see SocialFacts.ownOrder. */
   ownOrder?: boolean;
+  /** No picture of any kind before its words are approved. */
+  wordsFirst?: boolean;
   /** The package's per-month mix (org/packages.json, 4wm). */
   perPeriod?: NonNullable<SocialFacts["perPeriod"]> }) {
   const was = await r.get<FactsRecord>("social-facts", key(o.client,

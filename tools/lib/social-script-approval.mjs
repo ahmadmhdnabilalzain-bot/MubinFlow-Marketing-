@@ -16,9 +16,10 @@ export function fileApproval(dir, id, w) {
     JSON.stringify({ script: scriptOf(w).en }));
 }
 
-/** Throws for a video whose script, as it stands, was not approved. */
-export function assertApproved(dir, id, w) {
-  if (!isFilm(w)) return;
+/** Throws for a video whose script, as it stands, was not approved; in
+ * an order that reads its words first, for any piece. */
+export function assertApproved(dir, id, w, wordsFirst = false) {
+  if (!isFilm(w) && !wordsFirst) return;
   let held;
   try {
     held = JSON.parse(fs.readFileSync(fileOf(dir, id), 'utf8')).script;

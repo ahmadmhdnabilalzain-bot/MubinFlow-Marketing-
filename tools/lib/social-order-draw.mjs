@@ -81,7 +81,7 @@ export function drawingDoors(k) {
   // a video's picture is paid for only once its script is approved
   const asked = (make) => async (c, o, id, w, ...rest) => {
     assertWritten(id, w);
-    assertApproved(dir(c, o), id, w);
+    assertApproved(dir(c, o), id, w, (await briefOf(c, o)).wordsFirst);
     return make(c, o, id, w, ...rest);
   };
   const picture = asked(steps.picture);

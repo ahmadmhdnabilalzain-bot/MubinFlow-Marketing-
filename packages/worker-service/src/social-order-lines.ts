@@ -9,7 +9,7 @@ import { marketingClientLine } from "@payroll/contract";
 export type Words = { en: string; ar: string };
 
 const IDS = ["intake", "payment", "making",
-  "making-one", "preview", "reminder",
+  "making-one", "words-ready", "preview", "reminder",
   "silence", "revising", "revised", "revision-used", "delivery", "done",
   "hold", "busy-revising", "busy-approved", "month-making", "month-ready",
   "month-reminder", "month-silence", "month-late", "slot-moved",

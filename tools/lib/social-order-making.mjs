@@ -37,8 +37,9 @@ export function makingDoors(k) {
     written, asPiece, door, agents, briefOf, catalogue, motion,
     samePicture, dir, clientFiles, catFor });
   // one at a time, a video is its script until that is approved (4xa)
-  const next = (c, o, w, id, person) => orSetAside(dir(c, o), () => (isFilm(w)
-    ? scriptPiece(c, o, id, w, keep)
-    : whole(c, o, w, id, person, pictured)));
+  const next = (c, o, w, id, person) => orSetAside(dir(c, o), async () => (
+    isFilm(w) || (await briefOf(c, o)).wordsFirst
+      ? scriptPiece(c, o, id, w, keep)
+      : whole(c, o, w, id, person, pictured)));
   return { writeMonth, forPiece, whole, script, next };
 }

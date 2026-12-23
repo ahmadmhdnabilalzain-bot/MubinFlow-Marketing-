@@ -1,5 +1,6 @@
-// The walk of tools/social-order-held-walk.test.mjs: the real order job,
-// records, wiring and seams; every model and picture a stand-in.
+// The walks of tools/social-order-held-walk.test.mjs and
+// social-words-first.test.mjs: the real order job, records, wiring and
+// seams; every model and picture a stand-in.
 import './ts-load.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -23,13 +24,13 @@ const post = (n, text) => ({ kind: 'post', platform: 'instagram',
 const WRITTEN = [post(6, 'We collect on Monday.'),
   post(7, 'Open 9 hours a day.'), post(8, 'We return it pressed.')];
 
-async function rig(brief) {
+async function rig(brief, written = WRITTEN) {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'walk-'));
   process.env.MARKETING_ZIPS_DIR = path.join(work, 'zips');
   const records = memoryRecords(), fakes = standIns(), told = [];
   const agents = { ...fakes.agents,
     write: async () => { fakes.log.push({ call: 'write' });
-      return structuredClone(WRITTEN); },
+      return structuredClone(written); },
     repair: async (_b, p) => { fakes.log.push({ call: 'repair' });
       return p; } };
   const wiring = await socialOrderWiring({ records, model: 'stand-in',
@@ -48,10 +49,11 @@ async function rig(brief) {
   return { records, fakes, env };
 }
 
-export async function walkHeld() {
+// pays for an order of these written posts and runs it to its first stop
+async function started(written, more = {}) {
   const brief = { business: 'Palm Laundry', sector: 'laundry in Ajman',
     goals: 'weekly pick-ups', tone: 'plain', days: [] };
-  const { records, fakes, env } = await rig(brief);
+  const { records, fakes, env } = await rig(brief, written);
   const row = JOBS.find((j) => j.id === 'social-order');
   let now = Date.parse('2026-12-23T06:00:00Z');
   const tick = async (hours) => { now += hours * 3_600_000;
@@ -69,19 +71,40 @@ export async function walkHeld() {
       lines: (await records.list('client-message')).map((x) => x.value) };
   };
   await S.openSocialOrder(records, { client: C, order: O,
-    business: brief.business, count: 3, regulated: false });
+    business: brief.business, count: written.length, regulated: false,
+    ...more });
   await S.confirmSocialBrief(records, C, O, brief);
   await S.markSocialPaid(records, C, O, testPayment({ client: C, order: O,
     amount: 30000, id: 'walk', nowMs: now }));
   await tick(1);
   await tick(25);
   await tick(1);
+  return { brief, records, tick, seen };
+}
+
+export async function walkHeld() {
+  const { brief, tick, seen } = await started(WRITTEN);
   const out = { first: await seen() };
   await tick(2);
   out.later = await seen();
   out.fileFact = async (say) => {
     brief.facts = { hours: [{ say, source: 'brief' }] };
     await tick(25);
+    out.now = await seen();
+  };
+  return out;
+}
+
+export async function walkWordsFirst() {
+  const { records, tick, seen } = await started(
+    [WRITTEN[0], WRITTEN[2]], { wordsFirst: true });
+  const out = { first: await seen() };
+  await tick(96);
+  out.later = await seen();
+  out.approve = async (piece) => {
+    await S.recordSocialAct(records, C, O, { piece,
+      kind: 'script-approve' });
+    await tick(1);
     out.now = await seen();
   };
   return out;

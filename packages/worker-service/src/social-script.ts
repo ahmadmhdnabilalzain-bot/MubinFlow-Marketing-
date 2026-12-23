@@ -57,7 +57,7 @@ export const isVideo = (p: SocialPiece): boolean =>
 
 /** The pieces of a plan that wait on a script. */
 export const scripted = (set: readonly SocialPiece[]): SocialPiece[] =>
-  set.filter((p) => isVideo(p) && p.script !== undefined);
+  set.filter((p) => p.script !== undefined);
 
 /** What a planned piece carries into the record: a video with a
  * script waits for it (`check: "script"`), the rest are checked now. */
@@ -66,7 +66,7 @@ export function planned(p: SocialPiece, at: string, deadline: string):
   // a blocked piece is filed for our team by the check, once
   if (p.blocked) return { check: "returned", reasons: [...p.blocked],
     checkedAt: at };
-  return isVideo(p) && p.script
+  return p.script
     ? { check: "script", scripting: { text: { ...p.script },
       status: "open", openedAt: at, deadline, edits: 0 } }
     : { check: "todo" };
@@ -100,7 +100,8 @@ function approve(c: Ctx, p: PieceState,
 export async function tellScript(c: Ctx, p: PieceState) {
   const n = p.scripting?.edits ?? 0;
   await tell(c, `${p.id}/script-ready${n > 0 ? `-${n}` : ""}`, "stage",
-    socialLine("script-ready", slots(p)), `/client/month/${c.order}`);
+    socialLine(isVideo(p) ? "script-ready" : "words-ready", slots(p)),
+    `/client/month/${c.order}`);
 }
 
 /** The writer's checks on the client's words; never throws. */

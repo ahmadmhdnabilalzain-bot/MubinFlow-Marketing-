@@ -98,9 +98,13 @@ export async function socialOrderWiring({ records, profile = records, model,
         .filter((k) => f.brief[k]).map((k) => [k, f.brief[k]])) };
   });
   // every seat of a piece reads the client's one profile (4zq)
-  const all = briefForAll(records, async (c, o) => briefWithProfile(
-    profile, c, await briefWithBrand(records, c, o, await signed(c, o))),
-  profile);
+  // an order may ask to read its words before any picture is drawn
+  const all = briefForAll(records, async (c, o) => {
+    const f = await records.get('social-facts', `${c}/${o}`);
+    return { ...await briefWithProfile(profile, c, await briefWithBrand(
+      records, c, o, await signed(c, o))),
+    ...(f?.wordsFirst ? { wordsFirst: true } : {}) };
+  }, profile);
   const jobName = (o) => `INT-social-${String(keyNow(o)).toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')}`;
   const research = async (i) => runnerPositioningResearch({ root, model,

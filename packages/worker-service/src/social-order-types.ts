@@ -156,6 +156,10 @@ export type SocialFacts = {
   firstDay?: string;
   /** The owner's test order (4wr): one piece at a time. */
   oneByOne?: boolean;
+  /** No picture of any kind, posts and carousels included, is drawn
+   * before the person who ordered approved its words. Off unless the
+   * order asks. */
+  wordsFirst?: boolean;
   /** The client is known to be away: nothing waits on an answer. */
   away?: boolean;
   /** When the verified payment arrived. */

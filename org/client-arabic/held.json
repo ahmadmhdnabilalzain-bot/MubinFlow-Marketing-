@@ -314,6 +314,11 @@
     "schedule.csv: every post with its day, network, folder ",
     "and caption, to load into any scheduling tool you use."
    ],
+   "lines.words-ready": [
+    "The words of your post for {day} on {platform} are ready. ",
+    "Approve them or tell us what to change. Nothing is drawn ",
+    "until you approve them."
+   ],
    "lines.making-one": [
     "Payment received. We are writing and designing your ",
     "first {count} posts now."

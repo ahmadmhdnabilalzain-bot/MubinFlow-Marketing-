@@ -122,7 +122,8 @@ export async function makeFirstSet(c: Ctx, f: SocialFacts):
     const best = await c.p.bestHours?.(c.client, c.order).catch(
       () => undefined);
     if (best) c.rec.best = best;
-    if (scripted(set).length > 0) c.rec.scripts = {
+    // words read first have no window: silence never approves them
+    if (!f.wordsFirst && scripted(set).length > 0) c.rec.scripts = {
       ...scriptWindow(c.at) };
     const cal = c.rec.firstDay ? calendarize(c, set) : [];
     c.rec.pieces = set.map((m, i): PieceState => ({ ...m,
@@ -133,6 +134,9 @@ export async function makeFirstSet(c: Ctx, f: SocialFacts):
       ...planned(m, c.at, c.rec.scripts?.deadline ?? c.at) }));
     await save(c);
     await announceScripts(c);
+    if (f.wordsFirst) for (const x of c.rec.pieces) {
+      if (x.scripting) await tellScript(c, x);
+    }
   }
   for (const p of c.rec.pieces) await carry(c, p);
   c.rec.made = true;

@@ -42,9 +42,24 @@ function motionLines(m) {
       (w) => `On-screen text: ${w}`)];
 }
 
+// a post's or carousel's words, for an order that reads them first
+function wordsScript(w) {
+  const frames = [['Cover', w.design?.copy],
+    ...(w.design?.slides ?? []).map((s, i) => [`Slide ${i + 2}`, s])];
+  const lines = [w.campaign?.idea ? `Idea: ${w.campaign.idea}` : null,
+    ...['en', 'ar'].flatMap((l) => [...frames.map(([at, f]) => {
+      const said = ['kicker', 'headline', 'body', 'cta']
+        .map((k) => f?.[l]?.[k]).filter(Boolean).join(' / ');
+      return said ? `${at} (${l}): ${said}` : null;
+    }), w.caption?.[l] ? `Caption (${l}): ${w.caption[l]}` : null])];
+  const text = lines.filter(Boolean).join('\n');
+  return { en: text, ar: text };
+}
+
 /** The script a client reads and may edit, from a written video: the
  * length, then each scene, voice line and on-screen text. */
 export function scriptOf(w) {
+  if (!isFilm(w)) return wordsScript(w);
   const lines = w.film ? filmLines(w.film) : motionLines(w.motion ?? {});
   if (w.shape) lines.push(`Shape: ${w.shape}`);
   const text = lines.join('\n');
@@ -97,7 +112,9 @@ export async function scriptPiece(c, o, id, w, keep) {
 
 // one piece of the plan: a video as its script only
 async function planned(k, c, o, w, id, person) {
-  if (isFilm(w)) return scriptPiece(c, o, id, w, k.keep);
+  if (isFilm(w) || (await k.briefOf(c, o)).wordsFirst) {
+    return scriptPiece(c, o, id, w, k.keep);
+  }
   await k.keep(c, o, id, w);
   const r = await k.picture(c, o, id, w, person);
   await k.samePicture(c, o, id);
@@ -153,7 +170,8 @@ export function scriptSeams(k) {
     /** One video, from its approved script and no other. */
     makeVideo: (c, o, p, script) => k.forPiece(o, p.id, async () => {
       const w = k.written(c, o, p.id);
-      if (!isFilm(w) || scriptOf(w).en !== script.en) throw new Error(
+      const read = isFilm(w) || (await k.briefOf(c, o)).wordsFirst;
+      if (!read || scriptOf(w).en !== script.en) throw new Error(
         `${p.id}: the video is asked for from a script that is not the `
         + 'approved plan');
       fileApproval(k.dir(c, o), p.id, w);

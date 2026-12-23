@@ -133,7 +133,8 @@ export async function openOwnOrder(records, languages) {
   const { order, body } = signedSource();
   const { client, order: id, business, goals, count, perPeriod } = OWN;
   await ws.openSocialOrder(records, { client, order: id, business, count,
-    perPeriod, oneByOne: true, ownOrder: true, regulated: false });
+    perPeriod, oneByOne: true, ownOrder: true, regulated: false,
+    wordsFirst: true });
   const read = oneProduct(briefOfBody(body, client));
   const { positioning } = setOf(OWN.product);
   const from = { ...read, ...offerOf(body), positioning,
