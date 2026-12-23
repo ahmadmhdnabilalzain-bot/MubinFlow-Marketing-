@@ -269,13 +269,14 @@ walls of claims.
 ## Where this stands
 
 - Sheets (tools/sheets-seen.mjs): desktop 126 of 126 sheets, phone 8 of 17
-  sheets. Phone sheets 9 to 17 were opened nine at once and do not count,
-  so section 17 is not fully checked. Other files at one picture a second, partly sampled for the
-  mixed desktop-walk.mp4 (first seconds are another site).
-- Open (return visit): quiz steps, pressed and hover states of primary,
-  text link, pause, sound and accordion, drag on capsule, body and tiles,
-  keyboard, member film with sound, whether WebGL, speed and weight, the
-  white-block capture fault over the hero, a tablet recording.
+  sheets. Phone sheets 9 to 17 were opened nine at once and do not count, so
+  section 17 is not fully checked. Other files at one picture a second, partly
+  sampled for the mixed desktop-walk.mp4 (first seconds are another site).
+- Open (return visit): quiz steps, pressed and hover states of primary, text
+  link, pause, sound and accordion, drag on capsule, body and tiles, keyboard,
+  member film with sound, whether WebGL, speed and weight, the white-block
+  capture fault over the hero, a tablet recording.
 - Lane second-look pushed its own Seed version (1fe5a85dfd on
   claude/w-sector-bar-second-look): not compared with this one.
-- Next: cut rec-171 again and open sheets 9 to 17, then that visit, then the "Second look" table. Not marked studied.
+- Next: cut rec-171 again and open sheets 9 to 17, then that visit, then the
+  "Second look" table. Not marked studied.
