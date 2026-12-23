@@ -74,6 +74,8 @@ export type ScheduleState = { step: Step; since: string;
    * client was shown, to be the file that is sent. */
   shown: Record<string, string>;
   reminded: string[]; campaign?: { plan: CampaignPlan; id?: string;
+    /** When a start was sent whose answer is not on record yet. */
+    starting?: string;
     /** The platform it runs on, kept at the launch: it is paused there. */
     platform?: string;
     warned?: boolean; stopped?: boolean }; reports: string[] };

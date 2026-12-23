@@ -37,6 +37,18 @@ from its start. Each job holds a lease of its own (`job-<id>`), so one
 process runs a job at a time. The lease is the client's, not each
 step's: the orchestrator's lease is per client.
 
+A search order has one holder at a time (`src/order-lock.ts`), so the
+tick and a client's act never write over each other. A campaign start is
+on record before it is sent; one with no answer is not sent again and is
+filed for the account manager to look up.
+
+## Approved pieces become posts (`src/approved-posts.ts`)
+
+Each released design or video deliverable with a rendered file becomes a
+post at its calendar slot, with an action held for the client. A slot
+just past moves to the next day at the same hour; one over a week old is
+left. Nothing is sent from this step.
+
 ## Silence approves a piece
 
 The rule is the engine's, `marketingSilenceVerdict`: a piece whose

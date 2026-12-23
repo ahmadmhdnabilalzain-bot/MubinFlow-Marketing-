@@ -1,10 +1,8 @@
-// WHERE THE ROAD ENTERS WHAT A PART WOULD HAVE LEFT. The piece chain
-// of documents cannot start by the product's own rules (nothing
-// starts `creative-direction`), so no agent's `release_request`
-// stores a post. The road enters the records that call would store:
-// a post that is ready, and an action that waits for the client. Every
-// later step (the client's release, the worker, the platform, the
-// figures) is the product's own.
+// WHERE THE ROAD ENTERS PIECES FOR ITS OWN TIMING. The agents' released
+// films become posts by the service's step (approved-posts). The later
+// steps need pieces due within hours, a picture and two X posts, which
+// the month's calendar does not hold: the road enters those, a post
+// that is ready and an action that waits for the client.
 import { marketingPayloadHash } from "@payroll/contract";
 import type { World } from "./world";
 

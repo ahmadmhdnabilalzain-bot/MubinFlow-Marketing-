@@ -79,6 +79,8 @@ export type SessionRequest = {
   /** A step with no live answer to wait for, and a single request:
    * the session may send it through the batch endpoint (LEDGER 4ma). */
   batch?: true;
+  /** The run, the same after a restart: a sent batch is kept by it. */
+  runKey?: string;
   dispatch(name: string, input: unknown): Promise<ToolReply>;
   emit(e: SessionEvent): void;
 };
@@ -91,6 +93,9 @@ export type SessionEnd = {
   cacheWriteTokens?: number;
   /** The session sent the run through the batch endpoint. */
   batch?: true;
+  /** Called once this end is recorded: what was kept for a restart is
+   * forgotten. */
+  recorded?: () => Promise<void>;
 };
 
 /** The model session, behind one small interface. */

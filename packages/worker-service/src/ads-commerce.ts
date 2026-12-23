@@ -9,6 +9,7 @@
 // the client's budget is paid to the platforms alone, and the shop's
 // own prices are checked here, never stored.
 import { queueClientMessage } from "./client-messages";
+import { changeMark } from "./stops";
 import { adsLine } from "./ads-lines";
 import {
   COLL, ORDERS, type AdsOrderRecord, type AdsState,
@@ -72,7 +73,9 @@ export type CatalogueRecord = { planId: string;
   built: Partial<Record<AdsPlatform, { campaignId: string; dailyAed: number;
     totalAed: number; items: number; rowLeft: { dailyAed: number;
       totalAed: number } }>>;
-  left: Left[]; held: Record<string, string>; failures: number };
+  left: Left[]; held: Record<string, string>; failures: number;
+  /** What stood when it stopped: a change of it tries again. */
+  mark?: string };
 
 const GOOD = /^\d{1,9}(\.\d{1,3})?$/;
 const priced = (m: ShopMoney | null | undefined): m is ShopMoney =>
@@ -152,9 +155,9 @@ async function buildRow(d: CommerceDeps, client: string,
   items: CatalogueItem[], rec: CatalogueRecord) {
   const cp = cataloguePlan(plan, row, items, d.bp);
   if (!cp) { rec.held[row.platform] = "no room or no account for it";
-    return; }
+    return false; }
   const a = await d.door.build(client, order, cp);
-  if (!a.ok) { rec.held[row.platform] = a.why.slice(0, 200); return; }
+  if (!a.ok) { rec.held[row.platform] = a.why.slice(0, 200); return true; }
   if (a.status !== "paused" || a.totalAed > cp.totalAed
     || a.dailyAed > cp.dailyAed) throw new Error(`the ${row.platform} `
     + "catalogue was not built paused within its share");
@@ -163,6 +166,7 @@ async function buildRow(d: CommerceDeps, client: string,
     a.dailyAed, totalAed: a.totalAed, items: items.length,
     rowLeft: { dailyAed: row.dailyAed - a.dailyAed,
       totalAed: row.totalAed - a.totalAed } };
+  return false;
 }
 
 async function told(e: JobEnv, client: string, order: string,
@@ -180,9 +184,7 @@ async function told(e: JobEnv, client: string, order: string,
 async function commerce(e: JobEnv, d: CommerceDeps, client: string,
   order: string, plan: AdsPlan, at: string): Promise<CatalogueRecord> {
   const key = `${client}/${order}`;
-  const was = await e.records.get<CatalogueRecord>(CATALOGUES, key);
-  const rec: CatalogueRecord = was?.planId === plan.id ? was : {
-    planId: plan.id, built: {}, left: [], held: {}, failures: 0 };
+  const rec = await recordOf(e, key, plan);
   const shop = await d.feed.products(client, order);
   if (shop === null) { rec.held.shop = "no shop is linked"; return rec; }
   delete rec.held.shop;
@@ -192,12 +194,32 @@ async function commerce(e: JobEnv, d: CommerceDeps, client: string,
   else delete rec.held.products;
   const rows = plan.platforms.filter((r) => !rec.built[r.platform]
     && CATALOGUE_PLATFORMS.includes(r.platform));
+  let refused = false;
   for (const row of items.length === 0 ? [] : rows) {
-    await buildRow(d, client, order, plan, row, items, rec);
+    refused = await buildRow(d, client, order, plan, row, items, rec)
+      || refused;
     await e.records.put(CATALOGUES, key, rec);
   }
+  delete rec.held.error;
+  rec.failures = refused ? rec.failures + 1 : 0;
   await told(e, client, order, plan, rec, at);
   return rec;
+}
+
+async function recordOf(e: JobEnv, key: string,
+  plan: AdsPlan): Promise<CatalogueRecord> {
+  const was = await e.records.get<CatalogueRecord>(CATALOGUES, key);
+  return was?.planId === plan.id ? was : { planId: plan.id, built: {},
+    left: [], held: {}, failures: 0 };
+}
+
+/** After the last fair try the client is told in plain words. */
+async function stop(e: JobEnv, client: string, order: string,
+  rec: CatalogueRecord, at: string) {
+  rec.mark = await changeMark(e, client);
+  await queueClientMessage(e, { client, key: `ads/${order}/commerce/`
+    + `${rec.planId}/stopped`, kind: "delay", at,
+  ...adsLine("ads-order.held") });
 }
 
 const jobOf = (order: string, slot: string, state: JobRan["state"]):
@@ -216,26 +238,33 @@ async function one(e: JobEnv, d: CommerceDeps, client: string,
   }
   const plan = approved(await e.records.get<AdsState>(COLL, key));
   if (typeof plan === "string") return jobOf(order, plan, "held");
+  const was = await recordOf(e, key, plan);
+  if (was.failures >= MAX_TRIES && await changeMark(e, client)
+    === was.mark) return gaveUp(order, was);
+  if (was.failures >= MAX_TRIES) {
+    await e.records.put(CATALOGUES, key, { ...was, failures: 0 });
+  }
   let out: CatalogueRecord;
   try { out = await commerce(e, d, client, order, plan, at); }
-  catch (x) { return failed(e, key, order, plan, x); }
+  catch (x) {
+    out = await recordOf(e, key, plan);
+    out.failures += 1;
+    out.held.error = String((x as Error).message).slice(0, 200);
+  }
+  if (out.failures >= MAX_TRIES) await stop(e, client, order, out, at);
   await e.records.put(CATALOGUES, key, out);
+  if (out.failures >= MAX_TRIES) return gaveUp(order, out);
+  if (out.held.error) {
+    return { ...jobOf(order, "error", "retrying"), why: out.held.error };
+  }
   const open = Object.keys(out.held);
   return jobOf(order, open.length ? open.join(",") : "catalogue",
     open.length ? "held" : "done");
 }
 
-async function failed(e: JobEnv, key: string, order: string, plan: AdsPlan,
-  x: unknown): Promise<JobRan> {
-  const was = await e.records.get<CatalogueRecord>(CATALOGUES, key);
-  const rec: CatalogueRecord = was?.planId === plan.id ? was : {
-    planId: plan.id, built: {}, left: [], held: {}, failures: 0 };
-  rec.failures += 1;
-  rec.held.error = String((x as Error).message).slice(0, 200);
-  await e.records.put(CATALOGUES, key, rec);
-  return { ...jobOf(order, "error", rec.failures >= MAX_TRIES ? "gave-up"
-    : "retrying"), why: rec.held.error! };
-}
+const gaveUp = (order: string, rec: CatalogueRecord): JobRan => ({
+  ...jobOf(order, "error", "gave-up"),
+  why: Object.values(rec.held).join("; ").slice(0, 200) });
 
 /** Takes each paid ads order of a client through its catalogue step. */
 export async function adsCommerceJobs(e: JobEnv, d: CommerceDeps,

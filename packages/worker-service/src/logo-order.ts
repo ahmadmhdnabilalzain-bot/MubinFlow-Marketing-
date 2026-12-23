@@ -23,7 +23,8 @@ export type LogoEvent =
   | { kind: "picked"; concept: string; at: string }
   | { kind: "feedback"; at: string } | { kind: "adjusted"; at: string }
   | { kind: "fixed"; at: string } | { kind: "accepted"; at: string }
-  | { kind: "revision-asked"; matter: "taste" | "fact"; at: string }
+  | { kind: "revision-asked"; matter: "taste" | "fact"; at: string;
+    piece?: string }
   | { kind: "revision-made"; at: string }
   | ({ kind: "kit"; languages: readonly string[] } & Dated)
   | ({ kind: "kit-gates" | "approved" | "delivered" } & Dated);
@@ -45,10 +46,12 @@ const all = <K extends LogoEvent["kind"]>(ev: LogoEvent[], k: K) =>
 export const setsMade = (ev: LogoEvent[]) =>
   all(ev, "routes").filter((r) => r.routes === SET_SIZE).length;
 
-/** Revision rounds used: only taste changes count; a correction of the
- * client's own facts never does (4rl). */
-export const roundsUsed = (ev: LogoEvent[]) =>
-  all(ev, "revision-asked").filter((r) => r.matter === "taste").length;
+/** Revision rounds used, of one piece or of all: only taste changes
+ * count; a correction of the client's own facts never does (4rl). An
+ * ask filed without its piece counts against every piece. */
+export const roundsUsed = (ev: LogoEvent[], piece?: string) =>
+  all(ev, "revision-asked").filter((r) => r.matter === "taste"
+    && (piece === undefined || (r.piece ?? piece) === piece)).length;
 
 /** The last pick, and whether the client may still change it: for five
  * minutes only (4rn). */
@@ -67,7 +70,8 @@ const no = (code: string, message: string): Refusal =>
 /** May the client take this action now? */
 export function mayAsk(ev: LogoEvent[], now: string,
   what: "more" | "pick" | "revision-taste" | "revision-fact",
-  library: { enough: boolean } = { enough: true }): { ok: true } | Refusal {
+  library: { enough: boolean } = { enough: true },
+  piece?: string): { ok: true } | Refusal {
   if (!has(ev, "paid")) return no("unpaid", "pay first (4rp)");
   if (what === "revision-fact") return { ok: true };
   if (what === "more") {
@@ -83,7 +87,7 @@ export function mayAsk(ev: LogoEvent[], now: string,
     return p.picked && !p.open ? no("pick-locked",
       "the pick is locked after 5 minutes (4rn)") : { ok: true };
   }
-  return roundsUsed(ev) >= MAX_ROUNDS ? no("no-more-rounds",
+  return roundsUsed(ev, piece) >= MAX_ROUNDS ? no("no-more-rounds",
     "two revision rounds are used (4rl)") : { ok: true };
 }
 
