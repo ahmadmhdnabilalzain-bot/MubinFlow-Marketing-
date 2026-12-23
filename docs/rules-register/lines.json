@@ -38013,9 +38013,9 @@
    ]
   },
   {
-   "id": "org/craft-handover.json:387",
+   "id": "org/craft-handover.json:389",
    "file": "org/craft-handover.json",
-   "line": 387,
+   "line": 389,
    "words": [
     "\"skills/media-generation/never-in-a-request.md\","
    ],
@@ -41055,6 +41055,20 @@
    "check": "code",
    "evidence": [
     "tools/pool-audit-full.test.mjs"
+   ]
+  },
+  {
+   "id": "org/library-parity.json:6",
+   "file": "org/library-parity.json",
+   "line": 6,
+   "words": [
+    "\"shrinks and a count never falls: ",
+    "tools/library-parity.test.mjs.\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/library-parity.test.mjs"
    ]
   },
   {
