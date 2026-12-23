@@ -227,6 +227,8 @@ scroll speed ("momentum") is not yet checked.
 | five study-b3 takes | 0 | 0 |
 
 - Sheets 31 to 108 of the desktop walk were noted only briefly.
+- `tools/sheets-seen.mjs` counts 140 of 140 and 21 of 21 seen
+  (the one file it lists as unseen is the sound picture).
 - Stored (all under `autopilot/`, prefix `20261223-18…-study-b3-ap-b3-`):
   `hover-menu-scroll`, `inner-pages`, `legal-signin`,
   `phone-menu-footer`, `tablet-rotate-wall`.
