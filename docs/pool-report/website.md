@@ -5,37 +5,34 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-42 commits touched the pool's map, scope, cards or door in the last day:
-- Block list back under its size cap; pool report current
-- Payments: production takes Stripe or nothing; web dates follow the UAE day
-- Shorter section lines in the maker's block list
-- Eight page sections; testimonials and prices only from the client's file
-- Six section blocks for business sites, on the client's own markup
-- Host joined; invoices in the UAE new year; typed words come back whole
-- Films' people meet the realism judge; map records and debt for the rules
-  closed
-- Rules 4zw and 4zx: the founder and company, and guides on every website step
-- Patched undici, ws and domutils; social set refused, late rules redated
-- Owner: film refused, seats must work from the pool; brief w-guides-bind
-- Adults read on every prompt; the cast is written fields; takes filed
-- Review findings mended, each with a test: guides never in a tool turn or an
-  answer; judges never lean; document steps open guides; seats declare their
-  own; research is async, bounded and remembered; bookkeeping never stops a
-  call
+37 commits touched the pool's map, scope, cards or door in the last day:
+- Igloo study to the deeper level: shot by shot, figures, controls
+- Igloo study in full (21 points), linked from the library index
+- One Lando Norris study in the pool: study-a's full one
+- Studies of igloo.inc and landonorris.com, filed in the pool
+- The pool must hold all a top UAE agency knows (LEDGER 5ak) [skip ci]
+- Every study answers the full list, is kept and checked twice (LEDGER 5aj)
+  [skip ci]
+- All motion runs at 30 to 60 frames a second (LEDGER 5ai) [skip ci]
+- The study wins over the pool (LEDGER 5ah) [skip ci]
+- The study of the owner's references comes first (LEDGER 5ag)
+- The owner's minimum bar per sector (LEDGER 5af), study and 3D scene briefs
+- No date presses the work (LEDGER 5ae); second wave and whole-order briefs
+- Regenerate the pool, register and gap index after the joins
 
-Ingest journal: 647 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 678 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-4935 sources, 27717 KB.
+4947 sources, 27796 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 283 KB |
 | craft | 1737 | 11040 KB |
-| taste | 97 | 333 KB |
-| studies | 2766 | 14372 KB |
-| review-bar | 242 | 1289 KB |
+| taste | 95 | 315 KB |
+| studies | 2777 | 14459 KB |
+| review-bar | 245 | 1299 KB |
 | order-steps | 61 | 400 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -47,8 +44,8 @@ Ingest journal: 647 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## Common knowledge copied into it
 
-1787 sources (10627 KB) are common to every service and copied into this one;
-2386 (12463 KB) are shared with some services; 762 (4627 KB) are this
+1786 sources (10621 KB) are common to every service and copied into this one;
+2386 (12463 KB) are shared with some services; 775 (4712 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
@@ -68,10 +65,10 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 472 KB | 120875 |
-| review | 292 KB | 74763 |
+| make | 472 KB | 120824 |
+| review | 292 KB | 74806 |
 | plan | 256 KB | 65611 |
-| study | 610 KB | 156113 |
+| study | 611 KB | 156368 |
 | all | 249 KB | 63694 |
 
 - make opens: rules, craft, taste
