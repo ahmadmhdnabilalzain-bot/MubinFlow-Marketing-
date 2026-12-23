@@ -3103,6 +3103,9 @@ importers:
       '@payroll/marketing-conversions':
         specifier: workspace:*
         version: link:../conversions
+      '@payroll/marketing-delivery-profiles':
+        specifier: workspace:*
+        version: link:../delivery-profiles
       '@payroll/marketing-listening':
         specifier: workspace:*
         version: link:../listening

@@ -3,6 +3,7 @@
 import { describe, expect, it } from "vitest";
 import { MarketingAction, MarketingPost } from "@payroll/contract";
 import { storeApprovedPosts } from "../src/approved-posts";
+import { AT, store } from "./posts-kit";
 
 const HASH = "ab".repeat(32);
 const doc = (artifact: string, key: string | undefined, body: object,
@@ -21,25 +22,6 @@ const copy = doc("copy-deliverable", "rim-202612-001", { assets: [
   { language: "en", body: [{ words: "Fresh today." }] },
   { language: "ar", body: [{ words: "طازج اليوم." }] }] });
 
-function store(documents: object[]) {
-  const all: Record<string, Map<string, any>> = {
-    post: new Map(), action: new Map() };
-  const rows = (xs: any[]) => ({ ok: true,
-    records: xs.map((record) => ({ record, version: 1 })) });
-  return { all, s: {
-    list: async (_c: string, col: string) => col === "document"
-      ? rows(documents) : rows([{ result: `acme/media/${
-        HASH.slice(0, 24)}.mp4` }]),
-    get: async (_c: string, col: string, id: string) =>
-      all[col]!.has(id) ? { ok: true, record: all[col]!.get(id) }
-        : { ok: false },
-    create: async (_c: string, col: string, r: any) => {
-      if (all[col]!.has(r.id)) return { ok: false, code: "exists" };
-      all[col]!.set(r.id, r);
-      return { ok: true };
-    } } as never };
-}
-const AT = "2026-12-21T06:00:00.000Z";
 
 describe("an approved piece", () => {
   it("becomes a post at its slot, held for the client", async () => {
