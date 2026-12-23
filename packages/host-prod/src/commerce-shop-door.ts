@@ -45,7 +45,8 @@ export async function orderPage(h: ProdHost, c: Ctx,
     ? `<a class="act" href="${esc(pay)}">${say(c, "payNow")}</a>` : "";
   const lines = o.lines.map((l) => {
     const p = s.shop!.products.find((x) => x.id === l.productId);
-    return `<li><bdi>${l.qty} × ${esc(p?.name[c.lang] ?? l.productId)}</bdi>`
+    const what = esc(p?.name[c.lang] ?? l.productId);
+    return `<li><bdi>${l.qty} × ${what}</bdi>`
       + ` — <bdi>${money(l.unitFils * l.qty, c.lang)}</bdi></li>`;
   }).join("");
   const placed = esc(say(c, "placed", { id: o.id }))
