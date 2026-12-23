@@ -10,7 +10,9 @@ import { applyMode, BROWSER_SCALE, SCREEN } from './screen.mjs';
 import { proof, recorder } from './recorder.mjs';
 import { FPS, go, RENDERER } from './pageops.mjs';
 import { runner } from './commands.mjs';
-import { agent, CLOSE_MS, live, MAX_MS } from './serve.mjs';
+import { agent, CLOSE_MS, COPY_MS, live, MAX_MS } from './serve.mjs';
+import { copier } from './copier.mjs';
+import { sha256 } from './shelf.mjs';
 import { terminate } from './end.mjs';
 import { LIGHT } from './light.mjs';
 
@@ -73,6 +75,16 @@ Object.assign(m, page, { go: (url) => go(m, url),
   fps: () => page.evaluate(FPS),
   renderer: () => page.evaluate(RENDERER) });
 m.rec = recorder(m);
+m.hash = (name) => sha256(`${DIR}/${String(name).replaceAll('/', '')}`);
+m.copy = copier({ dir: DIR, lane: m.lane, unfetched: m.unfetched });
+
+/** Closes a take and lets its copy finish before the machine goes. */
+async function endAll(why) {
+  if (m.rec.on()) await m.rec.stop().catch((e) => console.log(e.message));
+  m.copy.retry();
+  await m.copy.wait(COPY_MS);
+  await terminate(why);
+}
 
 createServer((q, r) => r.writeHead(200, { 'content-type': 'text/html' })
   .end(LIGHT)).listen(9001, '127.0.0.1');
@@ -82,10 +94,9 @@ m.proof = await proof(m, LIGHT_URL).catch((e) => ({ refusal: e.message }));
 console.log('proof', JSON.stringify(m.proof));
 const born = Date.now();
 m.closing = () => Date.now() - born >= MAX_MS - CLOSE_MS;
-const life = live({ clock: Date.now, terminate,
+const life = live({ clock: Date.now, terminate: endAll,
   idleMs: Number(process.env.VISIT_IDLE_MS) || undefined,
-  recording: () => Boolean(m.rec.on()),
+  recording: () => Boolean(m.rec.on()) || m.copy.busy(),
   close: () => m.rec.stop().catch((e) => console.log(e.message)) });
-agent({ token: process.env.VISIT_TOKEN, run: runner(m), life, dir: DIR,
-  taken: (name) => m.unfetched.delete(name) })
+agent({ token: process.env.VISIT_TOKEN, run: runner(m), life, dir: DIR })
   .listen(8080, () => writeFileSync('/visit-up', ''));

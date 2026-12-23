@@ -118,6 +118,7 @@ test('the runner: unknown commands refused, one at a time', async () => {
   await assert.rejects(go('toString'), /no command/);
   assert.deepEqual(Object.keys(COMMANDS).sort(), ['back', 'click',
     'desktop', 'drag', 'figures', 'fps', 'gpu', 'hover', 'key', 'look', 'move',
-    'open', 'phone', 'press', 'proof', 'record', 'status', 'tablet', 'type',
+    'open', 'phone', 'press', 'proof', 'record', 'status', 'store', 'tablet',
+    'taken', 'type',
     'wheel']);
 });

@@ -36,8 +36,9 @@ function cloud({ volumes = [...OTHERS], pods = [] } = {}) {
 
 test('our volume is made once and no other is touched', async () => {
   const c = cloud();
-  assert.equal((await volume(c.gql, async () => {})).name, VOLUME);
-  await volume(c.gql, async () => {});
+  const yes = { SITE_STORE_CREATE: '1' };
+  assert.equal((await volume(c.gql, yes)).name, VOLUME);
+  await volume(c.gql, yes);
   assert.deepEqual(c.log.map((l) => l[0]), ['createNetworkVolume']);
   assert.equal(c.log[0][1].size, 40);
 });
@@ -45,9 +46,10 @@ test('our volume is made once and no other is touched', async () => {
 test('the store machine: CPU, our volume, idle end, own name', async () => {
   const pods = [{ id: 'old', name: 'mf-site-study-keep-a' },
     { id: 'x', name: 'mf-site-study-keep-b' }, { id: 'y', name: 'gpu' }];
-  const c = cloud({ pods });
+  const c = cloud({ pods, volumes: [...OTHERS,
+    { id: 'new', name: VOLUME, size: 40 }] });
   const r = await rentKeeper({ lane: 'a', token: 't', gql: c.gql,
-    cap: () => {}, replaceId: 'old', wait: async () => {} });
+    cap: () => {}, replaceId: 'old' });
   assert.equal(r.id, 'k');
   assert.deepEqual(c.log[0], ['podTerminate', { podId: 'old' }]);
   const i = c.log.at(-1)[1];
@@ -109,9 +111,15 @@ test('only plain names inside the store', () => {
 
 test('keep reads one file back', async () => {
   const read = [];
-  const r = await keep({}, 's', ['big', 'small'], 'lane', {
-    upload: async (_s, _site, f) => ({ name: f, bytes: f.length }),
+  const two = ['big', 'small'].map((n) => {
+    const f = path.join(tmp, n);
+    fs.writeFileSync(f, n);
+    return f;
+  });
+  const r = await keep({}, 's', two, 'lane', {
+    upload: async (_s, _site, f) => ({ name: path.basename(f),
+      bytes: fs.statSync(f).size }),
     fetchKept: async (_s, which) => read.push(which) });
-  assert.deepEqual(read, ['s/big']);
+  assert.equal(read.length, 1);
   assert.equal(r.readBack, 's/big');
 });

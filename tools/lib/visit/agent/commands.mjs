@@ -176,8 +176,18 @@ export const COMMANDS = {
     m.proof = await proof(m, m.lightPage);
     return m.proof;
   },
+  taken: async (m, a) => {
+    if (await m.hash(a.name) === a.sha256) m.unfetched.delete(a.name);
+    return { unfetched: [...m.unfetched] };
+  },
+  store: async (m, a) => {
+    m.copy.use({ id: String(a.id), token: String(a.token) });
+    return { copies: true };
+  },
   status: async (m) => ({ mode: m.mode, recording: m.rec.on(),
     unfetched: [...(m.unfetched ?? [])],
+    stored: m.copy?.stored() ?? [], copying: m.copy?.busy() ?? false,
+    copyError: m.copy?.error() ?? null,
     url: await m.evaluate('location.href') }),
 };
 

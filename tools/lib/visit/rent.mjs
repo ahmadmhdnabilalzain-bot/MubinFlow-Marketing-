@@ -4,7 +4,8 @@ import { execFileSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { gatedFetch, jobDir, withUsage, writeCap } from '../usage.mjs';
+import { gatedFetch, jobDir, readUsage, spentUsd, withUsage,
+  writeCap } from '../usage.mjs';
 
 export const API = 'https://api.runpod.io/graphql';
 export const PREFIX = 'mf-site-visit-';
@@ -19,10 +20,12 @@ const AGENT = path.join(path.dirname(fileURLToPath(import.meta.url)),
 const ROOT = () => process.env.MF_JOBS_ROOT
   ?? path.join(os.homedir(), '.site-visit', 'jobs');
 
-/** The gate wants a cap on the job: all the credit there is, no more. */
+/** The gate wants a cap on the job: the credit there is, on top of what
+ * it already holds, so that old calls never stay in the way. */
 export function capAt(usd) {
   const dir = jobDir(ROOT(), 'INT-site-visit');
-  writeCap(dir, Math.max(0, Math.round(usd * 100) / 100));
+  const held = spentUsd(readUsage(dir));
+  writeCap(dir, Math.max(0, Math.round((held + usd) * 100) / 100));
 }
 
 export function graphql(query, variables) {
@@ -94,11 +97,18 @@ export async function end(id, gql = graphql, cap = capAt,
 }
 
 /** A machine of this name already there is ended only when asked. */
-export async function clear(name, me, { replace, replaceId, gql }) {
+export async function clear(name, me, { replace, replaceId, gql,
+  may = async () => false }) {
   for (const p of me.pods.filter((q) => q.name === name)) {
-    if (!replace && p.id !== replaceId) {
-      throw new Error(`${name} is already running (another session, or `
-        + 'a lost state): use another --lane, or add --replace');
+    if (p.id !== replaceId) {
+      if (!replace) {
+        throw new Error(`${name} is already running (another session, or `
+          + 'a lost state): use another --lane, or add --replace');
+      }
+      if (!await may(p)) {
+        throw new Error(`${name} may hold recordings that are nowhere else: `
+          + 'fetch them first, or add --discard');
+      }
     }
     await terminate(p.id, gql);
   }
@@ -112,6 +122,17 @@ export async function found(name, gql, before) {
   return p ? { id: p.id, costPerHr: p.costPerHr } : null;
 }
 
+export class Unsure extends Error {}
+
+/** As `found`, but not knowing is an error: a second machine must never
+ * be rented on a doubt. */
+export async function sure(name, gql, before) {
+  try { return await found(name, gql, before); } catch (e) {
+    throw new Unsure(`cannot tell whether a machine started (${e.message}):`
+      + ' look on runpod.io before trying again');
+  }
+}
+
 /** Credit left once the machines already running have their two hours. */
 export const spare = (me) => me.clientBalance - MIN_HOURS
   * me.pods.reduce((a, p) => a + (p.costPerHr ?? 0), 0);
@@ -119,11 +140,11 @@ export const spare = (me) => me.clientBalance - MIN_HOURS
 /** Ends a forgotten machine of this lane, then rents the first card of
  * the list that is free and that the credit covers for two hours. */
 export async function rent({ lane, token, idleMs, gql = graphql,
-  now = Date.now(), cards = CARDS, cap = capAt, replace = false }) {
+  now = Date.now(), cards = CARDS, cap = capAt, replace = false, may }) {
   const name = laneName(lane);
   const me = await pods(gql);
   cap(me.clientBalance);
-  await clear(name, me, { replace, gql });
+  await clear(name, me, { replace, gql, may });
   const usd = await price(gql);
   const why = [];
   for (const card of cards) {
@@ -135,12 +156,13 @@ export async function rent({ lane, token, idleMs, gql = graphql,
     try {
       const p = await deploy(gql,
         deployInput({ card, name, token, idleMs, now }))
-        .catch(async (e) => await found(name, gql, me.pods)
+        .catch(async (e) => await sure(name, gql, me.pods)
           ?? Promise.reject(e));
       if (p?.id) return { id: p.id, card, usdPerHour: p.costPerHr,
         cores: p.vcpuCount, balance: me.clientBalance, at: now };
       why.push(`${card}: none given`);
     } catch (e) {
+      if (e instanceof Unsure) throw e;
       why.push(`${card}: ${e.message.slice(0, 90)}`);
     }
   }

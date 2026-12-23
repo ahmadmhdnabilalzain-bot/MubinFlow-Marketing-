@@ -28,6 +28,27 @@ export function loadState(lane) {
 export const dropState = (lane) => fs.rmSync(stateFile(lane),
   { force: true });
 
+const alive = (pid) => {
+  try { process.kill(pid, 0); return true; } catch { return false; }
+};
+
+/** One start at a time on a lane; returns the way to let go. */
+export function lock(lane) {
+  fs.mkdirSync(home(), { recursive: true, mode: 0o700 });
+  const file = path.join(home(), `${lane}.lock`);
+  for (let go = 0; go < 2; go++) {
+    try {
+      fs.writeFileSync(file, String(process.pid), { flag: 'wx' });
+      return () => fs.rmSync(file, { force: true });
+    } catch (e) {
+      if (e.code !== 'EEXIST') throw e;
+      if (alive(Number(fs.readFileSync(file, 'utf8')))) break;
+      fs.rmSync(file, { force: true });
+    }
+  }
+  throw new Error(`lane ${lane} is already starting`);
+}
+
 /** A folder for pictures and recordings: never inside the repository. */
 export function outDir(lane, asked) {
   const dir = path.resolve(asked ?? path.join(home(), lane));
@@ -75,6 +96,7 @@ async function checkSum(s, name, file, fetchFn) {
   const mine = createHash('sha256').update(fs.readFileSync(file))
     .digest('hex');
   if (sha256 !== mine) throw new Error(`${name} came different`);
+  return mine;
 }
 
 /** Fetches a file of the machine, taking up where a broken one stopped. */
@@ -98,7 +120,10 @@ export async function fetchFile(s, name, dir, fetchFn = fetch) {
     } catch { /* cut off: asked again from here */ }
   }
   if (have < whole) throw new Error(`${name} came only in part`);
-  await checkSum(s, path.basename(name), file, fetchFn);
+  const sha256 = await checkSum(s, path.basename(name), file, fetchFn);
   fs.renameSync(file, kept);
+  // only now does the machine hear that we hold it
+  await call(s, 'taken', { name: path.basename(name), sha256 }, fetchFn)
+    .catch(() => {});
   return kept;
 }
