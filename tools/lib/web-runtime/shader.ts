@@ -20,6 +20,8 @@ const make = (mount: any): Adapter => (host, props, env) => {
   (host as any).__mfShader = { patch: (s: Record<string, unknown>) => {
     now = { ...now, ...s }; m.update(now); } };
   document.dispatchEvent(new Event("mf:shader-ready"));
+  // put away (a changed motion setting): the loop and the handle go
+  return { dispose: () => { m.dispose?.(); delete (host as any).__mfShader; } };
 };
 export const shaderLib = make(marketingMountShader);
 export const shaderExtra = make(extraMountShader);
