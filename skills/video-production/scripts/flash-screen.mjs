@@ -39,7 +39,11 @@ export function screen(yavgSeries, fps = 25) {
 export function readYavg(file) {
   const r = spawnSync('ffmpeg', ['-v', 'error', '-i', file, '-vf',
     'scale=320:-1,signalstats,metadata=print:key=lavfi.signalstats.YAVG:'
-    + 'file=-', '-an', '-f', 'null', '-'], { encoding: 'utf8' });
+    + 'file=-', '-an', '-f', 'null', '-'],
+  { encoding: 'utf8', maxBuffer: 512 * 1024 * 1024 });
+  if (r.error || r.status !== 0) {
+    throw new Error('ffmpeg did not finish the film: no verdict');
+  }
   const m = [...r.stdout.matchAll(/YAVG=([0-9.]+)/g)];
   if (!m.length) throw new Error('ffmpeg returned no luma values');
   return m.map((x) => Number(x[1]));
