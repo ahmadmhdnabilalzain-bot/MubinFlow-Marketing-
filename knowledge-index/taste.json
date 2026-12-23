@@ -3772,32 +3772,33 @@
   ]},
   {"file":
    "zentry.md",
-   "hash":"0f0d190dbe",
+   "hash":"a108b30263",
    "tags":[
-   "page","words","black","hero","scroll","violet","list","card"
+   "word","page","black","card","hero","pale","violet","products"
   ],"sections":[
    [1,1,"Zentry"],
-   [19,2,"1. Page list"],
-   [27,2,"2. Arrival"],
-   [39,2,"3. Shot list"],
-   [93,2,"4. Models and scenes"],
-   [102,2,"5. Materials, light, effects"],
-   [110,2,"6. Colour and theme"],
-   [125,2,"7. Type"],
-   [136,2,"8. Layout"],
-   [143,2,"9. Menu and moving about"],
-   [152,2,"10. Page changes"],
-   [158,2,"11. Buttons, links, cursor"],
-   [169,2,"12. Play"],
-   [174,2,"13. Pictures and film"],
-   [179,2,"14. Sound"],
-   [184,2,"15. Words"],
-   [191,2,"16. How it sells"],
-   [197,2,"17. Phone"],
-   [206,2,"18. Speed"],
-   [212,2,"19. The owner's words"],
-   [220,2,"20. Why it feels expensive"],
-   [233,2,"21. For our agents"]
+   [21,2,"1. Page list"],
+   [29,2,"2. Arrival"],
+   [42,2,"3. Shot list"],
+   [108,2,"4. Models and scenes"],
+   [118,2,"5. Materials, light, effects"],
+   [125,2,"6. Colour and theme"],
+   [140,2,"7. Type"],
+   [150,2,"8. Layout"],
+   [157,2,"9. Menu and moving about"],
+   [166,2,"10. Page changes"],
+   [183,2,"11. Buttons, links, cursor"],
+   [196,2,"12. Play"],
+   [201,2,"13. Pictures and film"],
+   [206,2,"14. Sound"],
+   [210,2,"15. Words"],
+   [217,2,"16. How it sells"],
+   [224,2,"17. Phone"],
+   [237,2,"18. Speed"],
+   [243,2,"19. The owner's words"],
+   [251,2,"20. Why it feels expensive"],
+   [267,2,"21. For our agents"],
+   [284,2,"Only a visit can answer"]
   ]}
  ]}
 ]}

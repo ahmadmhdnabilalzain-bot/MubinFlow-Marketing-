@@ -8,241 +8,289 @@
   our bar file: Resn (not checked on an award page yet)
 - Seen: 2026-12-23, live, desktop drawn at 2560 x 1440 and recorded at 60
   frames a second; phone walk 390 wide
-- Status: first draft, not ready for the second look. Read from an
-  index of each walk and selected sheets, not every sheet; no
-  return visit yet.
+- Status: full depth from the two recordings; not ready for the second
+  look, because no return visit has been made. All 16 phone sheets were
+  opened. 28 of 158 desktop sheets were not: still stretches (idle hero,
+  standing card, standing footer) between sheets that were.
 - Store: zentry/ (desktop-walk.mp4, phone-walk.mp4, frames in
   *-study-j-zentry-frames.tar with its list frames.md)
 
-Times are on desktop-walk.mp4. The first 0.9 s is the previous page.
+Times are minutes and seconds on desktop-walk.mp4 (475 s); "phone" times
+are on phone-walk.mp4 (50 s). The first 0.9 s is the previous page.
 
 ## 1. Page list
 
 Home, About and Contact in the header; zTerminal, Radiant and Zigma lead to
 other sites (arrow marks). "Products" opens a drop-down; "Whitepaper" is a
-document link. Footer: Home, About, Contact, the products, Discord, X,
-YouTube, Medium, Media Kit, Privacy Policy. Visited: home, About. Not yet:
-Contact, the drop-down, privacy, not-found.
+document link. Footer: Home, About, Contact, the five products (one greyed),
+Discord, X, YouTube, Medium, Media Kit, Privacy Policy. Visited: home, the
+top of About. Not yet: Contact, the drop-down, privacy, not-found.
 
 ## 2. Arrival
 
-- 0.9 to 2.2 s: black, nothing.
-- 2.3 s: a full violet flash (#5729fe) folds itself down into the brand's Z
-  mark in 0.9 s (2.3 to 3.2 s).
-- 3.2 to 8.3 s: the mark holds still on black. No percentage, no bar.
-- 8.4 to 8.6 s: the mark swells to fill the screen violet, then a
-  five-sided window opens in it from the middle and shows the hero moving.
-- 9.4 to 9.8 s: "Redefine" and "Reality" swing in tilted and straighten; the
-  header arrives. About 9 s from blank to ready. No gate or button.
-- Phone: the same, window open by 3 s (probably cached).
+- 0:00.9 to 2.2: black.
+- 2.3 to 3.2: a full violet screen folds itself down into the brand's Z.
+- 3.2 to 8.3: the mark holds still for 5 s. No count, no bar, no word.
+- 8.33 to 8.45: the mark swells past the screen edges and turns it violet.
+- 8.47 to 9.4: a five-sided window opens from the middle onto the hero,
+  already moving.
+- 9.4 to 9.75: "Redefine" and "Reality" swing in tilted and straighten; the
+  grey body text and header links fade up with them.
+- About 9 s from blank to ready. No gate, no button.
+- Phone: the same pieces, window open by 2.9 s, words settled by 3.3 s.
 
 ## 3. Shot list
 
-Normal page scroll (about 18 screens). Each push of the wheel glides for
-3 to 8 s with a long soft end. No camera in the usual sense: each chapter is
-a flat page with 3D pieces inside it that answer the scroll.
+Plain page scroll, about 18 screens; each push of the wheel glides on for
+seconds with a long soft end. No camera: each chapter is a flat page with 3D
+or type pieces that answer the scroll.
 
-Ch 1, hero (0 to 36 s; ch1-hero, ch1-hero-morph)
-- A net of glowing threads shaped like a flower or shell hangs in the
-  middle, two thirds of the height. It never stops: folds open and close and
-  it slowly turns; every second looks different.
-- Words are fixed in two corners; the sculpture passes behind them.
+Ch 1, hero (0:09 to 0:36)
+- A net of glowing threads, flower or shell shaped, hangs centre right,
+  about two thirds of the height. It folds, opens and slowly turns without
+  repeating over 27 s of idling.
+- Words are fixed in two opposite corners; the body text crosses the net's
+  left edge.
 
-Ch 2, the statement (36 to 58 s; ch2-statement)
-- The black hero leaves by the top over a pale page. "Human life powers AI
-  and AI expands human potential" in huge black capitals on white bars.
-- Below, a dark tilted card rises with a glass ball in violet light; a
-  ribbed chrome hand rises from the card's foot under it.
+Ch 2, the statement (0:36 to 0:58)
+- The black hero leaves by the top over a pale page. A tiny "welcome to
+  Zentry" types in, then "Human life powers AI and AI expands human
+  potential" arrives word by word (0:38.1 to 38.65, about 0.1 s a word),
+  each tilted and settling.
+- A dark slanted card rises with a glass ball in violet light; a ribbed
+  chrome hand rises into the card from its foot.
+- Under it: one bold line and three grey ones.
 
-Ch 3, the card opens (58 to 90 s; ch3-card, ch3-hand-full)
-- The card turns toward the viewer, stands upright and grows from about a
-  third to almost the full width. Hand and ball keep moving alone: the ball
-  wobbles, the fingers hold. A short bold line and grey text sit under it,
-  and the card covers them as it grows.
+Ch 3, the card opens (0:58 to 1:28)
+- With scroll the card turns to face the viewer and widens to the full
+  screen (about 1:04 to 1:15), covering the caption. Hand and ball move by
+  themselves: the ball wobbles like liquid, the fingers flex a little.
+- 1:18: the pale page slides up over the card with "Explore Zentry's native
+  products".
 
-Ch 4, products (90 to 115 s; ch4-products, ch4-apps)
-- Large rounded panels a shade darker than the page: zData wide, zAI and
-  zTerminal side by side, then Radiant and Zigma. Panels slide up at
-  different speeds. No picture appeared inside any panel in this recording;
-  to check on the return visit.
+Ch 4, products (1:28 to 1:50)
+- Large rounded panels one shade darker than the page: a full-width zData,
+  zAI and zTerminal side by side, sliding at different speeds.
+- "Integrated apps" text fades in (1:41.7, about 0.4 s); Radiant and Zigma
+  panels carry white text on pale grey that cannot be read.
+- No picture showed in any panel.
 
-Ch 5, "The symbiotic world powered by ZENT" (115 to 147 s; ch5-*)
-- Headline and a black "Enter vault" pill at the top left, held; below, a
-  numbered list of three; the one in reach opens to a title and paragraph
-  as the scroll goes on.
+Ch 5, "The symbiotic world powered by ZENT" (1:52 to 2:26)
+- The headline swings up from small and tilted (1:52.1 to 1:52.9), pins top
+  left with a black "Enter vault" pill. Below it a list 01 to 03 types in;
+  the item in reach grows, gains a rail and a paragraph, and hands over to
+  the next in about 0.35 s as the scroll goes on.
 
-Ch 6, "We're building a new reality..." (147 to 160 s; ch6-building)
-- Centred stack of huge words, each line arriving tilted and straightening.
-  Small black squares sit in the gaps where a picture should be (not loaded
-  or by design; to check).
+Ch 6, mission (2:28 to 2:38)
+- "We're building a new reality that rewards user and empowers humans and AI
+  to thrive": seven centred lines of huge capitals. Small black squares sit
+  inside three lines and slowly swell and shrink.
 
-Ch 7, black (160 to 195 s; ch7-stats, ch7-partners)
-- "Zentry at a glance": figures (500K+ users, 24B+, 970GB+, 100M+, $20M+)
-  in tiles of different colours and depths that slide at different speeds.
-- "Our partners": eleven names in huge condensed capitals; the highlight
-  (#eafd69) walks down the list as you scroll, and that partner's logo
-  shows at the right.
+Ch 7, the figures (2:38.6 to 3:00)
+- The ground fades from pale to black in 0.25 s, the only soft change of
+  ground seen. "Zentry at a glance" swings in; figure tiles of different
+  colours and heights slide at different speeds; big numbers arrive skewed
+  and straighten (500K+, 24B+, 970GB+, 100M+, $20M+), with a tile that lists
+  the backers in tiny type.
 
-Ch 8, call and foot (195 to 210 s; ch8-cta, footer)
-- A black box with a stepped pale shape carrying "Build the foundation for
-  tomorrow's generation" (part of it cut by the shape) and "Contact us";
-  violet fragments float round it. Then a violet gradient footer.
+Ch 8, partners (3:04 to 3:15)
+- Nine investor names stacked in huge condensed capitals. One at a time
+  turns lime as you scroll, and its logo shows at the right.
 
-Back to top (288 to 299 s): two hard scrolls run the whole page back fast.
+Ch 9, call and foot (3:17 to 3:28)
+- A black box with violet striped slabs and a stepped pale shape that covers
+  the middle of "Build the foundation for tomorrow's generation". It stayed
+  covered for over a minute of standing still. "Contact us" pill under it,
+  then a violet gradient footer.
+
+Return (4:49 to 4:59): the whole page runs back up in under 10 s.
 
 ## 4. Models and scenes
 
-- Hero sculpture: a thin triangle net, tens of thousands of lines, additive
-  light, deforming like cloth under water.
-- Glass ball with a glowing violet core; a ribbed dark chrome hand.
-- About page: a flat violet slab carrying the Z mark, and a translucent orb
-  over a star-speckled tilted card.
-- All lit from within or by soft studio light; no ground, no shadows.
+- Hero: a fine triangle net, very many lines, added light, deforming like
+  cloth under water. No solid surface, no ground, no shadow.
+- A glass ball with a soft violet core; a dark ribbed chrome hand with a
+  thin blue rim; both inside a flat card that acts as a window.
+- About: a flat violet slab with the Z mark that tilts flat, and a
+  translucent orb over a star-speckled slanted card.
+- Call box: flat striped slabs and a dot on a dim wedge.
 
 ## 5. Materials, light, effects
 
-- Additive glow and bright edges on the net; soft bloom; colours shift from
-  violet to cyan to pink along the folds.
-- Glass: soft inner glow, one dull highlight at the top left.
-- Chrome: dark body with thin blue-white rim light.
-- No grain, fog, depth blur or lens effects seen.
+- Bright edges and overlap glow on the net, colours running violet to cyan
+  to pink along the folds.
+- Glass: inner glow and one dull highlight; chrome: rim light only.
+- Flat hard-edged polygons for every wipe. No grain, fog or depth blur seen.
 
 ## 6. Colour and theme
 
 | Use | Value |
 |---|---|
-| Hero and stats ground | #000000 |
-| Pale page and text on black | #dedff1 |
+| Hero and figures ground | #000000 |
+| Pale page, and text on black | #dedff1 |
 | Brand violet (loader) | #5729fe |
 | Card ground | #090714 |
 | About slab | #856af7 |
 | Footer, top to foot | #5a41fd to #a382f3 |
 | List highlight | #eafd69 |
 
-Themes alternate black and pale by section with a hard straight edge; the
-header turns dark or light with them. No user switch.
+Sections alternate black and pale with a straight hard edge (one cross-fade,
+ch 7). The header turns dark or light to match. No user switch.
 
 ## 7. Type
 
-- Headings: a very heavy condensed grotesque, capitals, tight line spacing
-  (lines nearly touch).
-- Body and labels: a monospaced face; small capitals for tags.
-- At 1920 wide (scaled, estimates): hero words about 180 px tall, spanning
-  two thirds of the width; section heads 60 to 90 px; body 20 px on the
-  hero, 14 to 16 px below; partner names 30 px.
-- Small grey text on pale panels is very faint; Radiant and Zigma panel text
-  is white on pale grey and barely readable.
+- Headings: a very heavy condensed grotesque, capitals, lines nearly
+  touching.
+- Body and labels: a monospaced face; tiny capitals for tags.
+- Read off a 1920-wide reduction (estimates): each hero word about 36% of
+  the width and 180 px tall; section heads 60 to 90 px; hero body about
+  20 px; other body 12 to 16 px; some labels under 10 px.
+- Grey text on pale panels is faint.
 
 ## 8. Layout
 
-- Narrow margins (about 2.5%). Hero words pinned to opposite corners, body
-  under the first; the middle belongs to the sculpture.
-- Pale sections use a single centred column or a left column with much empty
-  space; the stats use a loose staggered grid.
+- Margins about 2.5%. Hero words pinned to opposite corners, body under the
+  first; the middle belongs to the net.
+- Pale sections: one centred column, or a left column with a great deal of
+  empty space. Figures: a loose staggered two-and-a-bit column stack.
 
 ## 9. Menu and moving about
 
 - Desktop: logo, "Products" and "Whitepaper" pills left; zTerminal, About,
   Contact right, each with an arrow. No full-screen menu.
-- Scrolling down hides the header; scrolling up slides down a black rounded
-  bar with it.
-- The current page's link is ringed (About).
-- Phone: logo, "Products" pill, a two-line burger.
+- Scrolling down hides the header. A nudge up drops a black rounded bar with
+  it in under 0.2 s; scrolling down again takes it away.
+- The current page's link is ringed.
+- Phone: logo, "Products" pill, a two-line burger (not opened).
 
 ## 10. Page changes
 
-Home to About (about 449 s): the screen fills violet through a five-sided
-shape, as in the loader, then About appears with its title straightening.
-Timing to be measured close up on the return visit.
+Home to About, the click at about 7:25.55:
+
+| Time | What happens |
+|---|---|
+| 7:25.55 to 26.35 | hard cut to black, held |
+| 26.4 to 26.65 | full violet |
+| 26.65 to 27.4 | violet folds into the Z |
+| 27.4 to 28.5 | mark holds |
+| 28.5 to 28.75 | mark swells to fill the screen |
+| 28.75 to 29.6 | pale five-sided window opens |
+| 29.7 to 30.6 | "About Zentry" swings in, huge and black |
+
+About 5 s: the loader used again. On About, the violet slab tilts and grows
+with scroll, then "Our project: human-agentic operating system" swings in.
 
 ## 11. Buttons, links, cursor
 
 | Control | At rest | Hover | Press or done |
 |---|---|---|---|
-| Header link | white caps and arrow | to check | page change |
-| Pill | pale with dark text | to check | open or leave |
-| Partner name | pale | turns lime by scroll | to check |
-| Contact us | outlined pill | to check | to check |
+| Header link | white capitals, arrow | not shown | wipe, then ring |
+| Products, Whitepaper | pale pills | not shown | not shown |
+| Enter vault | black pill | not shown | not shown |
+| Partner name | pale | lime by scroll | not shown |
+| Contact us | outlined pill | not shown | not shown |
 
-System pointer only; no custom cursor.
+System pointer only; no custom cursor. A thin outlined box showed at the top
+left just before the About click; what it is was not shown.
 
 ## 12. Play
 
-No drag or game seen. Whether the hero answers the pointer was not shown:
-the pointer hardly moved over it. To check.
+No drag or game seen. Whether the net answers the pointer was not shown: the
+pointer barely moved over it.
 
 ## 13. Pictures and film
 
-None seen: everything is type, shapes and live-drawn 3D. The product panels
-may hold film that did not show.
+No photograph or film seen: all is type, flat shapes, partner logos and
+live-drawn 3D. The empty product panels may be meant to hold film.
 
 ## 14. Sound
 
-None in the walk (the track is silent until its last second, 474.9 s). No
-sound switch seen.
+None: the track is silent but for its last second. No sound switch seen.
 
 ## 15. Words
 
-Big futurist claims in few words ("Redefine reality", "Human life powers
-AI"), then dense abstract paragraphs ("substrate", "compounding"), then
-hard figures and backer names. Headlines 2 to 12 words. A lay visitor would
-struggle to say what is sold.
+Big futurist claims in few words ("Redefine reality"), then dense abstract
+paragraphs ("substrate", "compounding intelligence"), then figures and
+backer names. Headlines 2 to 17 words. A lay visitor would struggle to say
+what can be bought.
 
 ## 16. How it sells
 
-Sells belonging to a token and ecosystem: "Enter vault", product links,
-numbers, well known backers, then "Contact us" near the foot and in the
-header. No price, no form on the home page. Contact page not yet seen.
+Sells belonging to a token and ecosystem: product names, "Enter vault" at
+about a quarter of the way, figures, well-known backers, then "Contact us"
+near the foot and in the header. No price and no form on the home page. The
+Contact page was not seen.
 
 ## 17. Phone
 
-- Same order. The hero sculpture fills the screen behind the words; words
-  keep their corners.
-- The statement and panels stack in one column.
-- The tilted card showed only as a thin outline, with no ball or hand, in
-  this walk; to be tried twice on the return visit.
-- Frame rate and tablet: not measured yet.
+- Same order. The hero net fills the whole screen behind the words, which
+  keep their corners; the body text sits on bright threads and is harder to
+  read.
+- The statement breaks into three lines and slides in from the left.
+- The card stayed a thin empty outline: no dark fill, ball or hand. It grows
+  to full screen (phone 28.5 to 28.9 s), leaving about 5 s of blank pale
+  screen with only the caption.
+- Panels stack, one column, fading up in about 0.5 s, empty.
+- The walk ends at the zAI panel (50 s): nothing below it was filmed.
+- Frame rate and tablet: not measured.
 
 ## 18. Speed
 
-- Picture at 3.2 s (mark), hero at 8.5 to 9.8 s on an RTX 4090 and data
-  centre line.
-- Frame rate and weight: to be read on the return visit.
+- On the recording machine (RTX 4090, data centre line): mark at 3.2 s, hero
+  at 8.5 to 9.75 s.
+- Frame rate and weight: not read.
 
 ## 19. The owner's words
 
 - "Glowing, organic 3D wireframe sculpture": found, the hero.
-- "In front of and behind massive hero typography": the sculpture was seen
-  behind the words; in front of them was not seen.
-- "Real-time distortion shaders": the net deforms continuously; what drives
-  it (pointer or time) was not shown.
+- "In front of and behind massive hero typography": seen behind the words;
+  in front of them not seen.
+- "Real-time distortion shaders": the net deforms continuously; whether the
+  pointer drives it was not shown.
 
 ## 20. Why it feels expensive
 
-1. One startling, always-changing object against pure black.
-2. Type as large as architecture, in two weights of voice (condensed and
-   monospaced).
-3. A tight palette of black, lavender and violet, with one lime accent.
-4. The loader, the window reveal and the page change are one idea.
-5. Nothing is a stock layout: tiles, lists and the call box are each cut
+1. One startling object that never holds still, against pure black.
+2. Type as large as architecture, in two voices (condensed and monospaced).
+3. A tight palette of black, lavender and violet with one lime accent.
+4. One shape does the loader, the window reveal and the page change.
+5. No stock layout: list, tiles, partner stack and call box are each cut
    differently.
 
-A cheaper version would use a gradient blob picture, a bold sans at modest
-size and a card grid.
+What lets it down, and a build of ours should not repeat: a 9 s start, empty
+panels, unreadable white-on-grey cards, a call heading covered by its own
+shape, and a phone view that loses the centrepiece of chapter 2.
+
+A cheaper version would use a gradient blob picture, a modest bold sans and
+a card grid.
 
 ## 21. For our agents
 
-- Principle: put one living object behind two or three enormous words, with
-  the words never losing contrast. Fits a tech or launch brand.
+- Principle: put one living object behind two or three enormous words, and
+  keep the words at full contrast. Fits a tech or launch brand.
 - Principle: reuse the logo's shape as loader, window and page change.
-- Principle: let a list walk its highlight with the scroll instead of showing
+- Principle: walk a highlight down a list with the scroll instead of showing
   logos in a grid.
-- Recipe: a subdivided surface drawn as lines with additive blending and
-  noise displacement, colour by normal; a video or glass shader card that
-  turns and grows with scroll; condensed display type with tilt-in
-  animation; eased scroll. The client supplies the mark, figures that are
-  true, backer permissions and short copy.
-- A small business would keep: plain words on what it sells above the first
-  scroll, a visible contact button, body text of 16 px with real contrast,
-  and a still picture when 3D cannot run.
+- Recipe: a subdivided surface drawn as lines with added blending and noise
+  displacement, coloured by normal; a window card with its own 3D inside
+  that turns and widens with scroll; condensed display type with a tilt-in
+  per word; eased scroll. The client supplies the mark, true figures, backer
+  permissions and short copy.
+- A small business would keep: plain words on what it sells on the first
+  screen, a visible contact button, readable body text (16 px or more,
+  [judgment]), and a still picture when 3D cannot run.
 - An idea to adapt, never a scene to copy.
+
+## Only a visit can answer
+
+1. Contact page, Products drop-down, burger menu, privacy, not-found.
+2. About below its second heading.
+3. Hover and press on header links, pills, "Enter vault", "Contact us",
+   partner names, footer links.
+4. Whether the net, ball or call box answer the pointer, and whether a move
+   of the pointer uncovers the call heading.
+5. Whether the product panels ever show a picture or film.
+6. Phone: the card again (to rule out a one-off), and everything below zAI.
+7. Tablet width.
+8. Frame rate, weight, and the start time on a second load.
+9. Whether any control starts sound.

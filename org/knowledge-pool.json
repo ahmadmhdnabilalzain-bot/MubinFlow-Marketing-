@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2771,
-   "bytes": 14774935
+   "bytes": 14777180
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42795,9 +42795,9 @@
       "zentry.md": [
        "Zentry",
        "token holders, investors and partners",
-       "9da6792cb7158f3b",
+       "bede1ad5c2018f80",
        "studies",
-       10358
+       12603
       ]
      }
     },
