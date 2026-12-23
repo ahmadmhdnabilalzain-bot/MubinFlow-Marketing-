@@ -67,7 +67,7 @@ export default async function ClientHome() {
         tone={waiting > 0 ? "alert" : "quiet"}
         badge={<Badge tone={waiting > 0 ? "warn" : "neutral"}
           className="figure">{n(waiting)}</Badge>} />
-      <Tile href="/client/questions" Icon={CircleHelp}
+      <Tile href="/client/chat" Icon={CircleHelp}
         title={t("questions")} tone={open > 0 ? "alert" : "quiet"}
         badge={<Badge tone={open > 0 ? "warn" : "neutral"}
           data-testid="questions-count" className="figure">{n(open)}</Badge>}

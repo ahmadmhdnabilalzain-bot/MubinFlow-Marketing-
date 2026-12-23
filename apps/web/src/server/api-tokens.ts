@@ -10,12 +10,14 @@ import type { MarketingSigner } from "@payroll/contract";
 import type { Tokens, Devices } from "@payroll/marketing-client-api";
 import { kit } from "./host";
 import { sharedKv } from "./shared-kv";
+import { personOf } from "./sign-in-core";
 import type { Seat } from "./seat";
 
 export const ACCESS_SECONDS = 15 * 60;
 export const REFRESH_SECONDS = 30 * 24 * 3600;
 
 type Device = { id: string; name: string; owner: string;
+  email: string;
   signer: MarketingSigner; client: string | null; session: string;
   createdAt: string; lastUsedAt: string; refresh: string;
   access: string; refreshUntil: number };
@@ -32,6 +34,15 @@ const load = async (id: string): Promise<Device | undefined> => {
 };
 const save = async (d: Device) =>
   (await sharedKv()).put(DEV, d.id, JSON.stringify(d));
+
+/** The directory still knows the person, for the same client. */
+async function stillThere(d: Device): Promise<boolean> {
+  const found = d.email ? await personOf(d.email) : null;
+  if (!found || found.client !== d.client
+    || found.signer.userId !== d.signer.userId) return false;
+  d.signer = found.signer;
+  return true;
+}
 
 async function open(d: Device): Promise<boolean> {
   const k = await kit();
@@ -74,12 +85,13 @@ async function mint(d: Device, now: number): Promise<Tokens | null> {
 
 /** A new device for a person already proved by the e-mailed code. */
 export async function issue(o: { signer: MarketingSigner;
-  client: string | null; session: string; device?: string | undefined },
+  email: string; client: string | null; session: string;
+  device?: string | undefined },
 now = Date.now()): Promise<Tokens> {
   const at = new Date(now).toISOString();
   const d: Device = { id: `dev_${randomBytes(6).toString("hex")}`,
     name: o.device ?? "mobile", owner: ownerOf(o.signer, o.client),
-    signer: o.signer, client: o.client, session: o.session,
+    email: o.email, signer: o.signer, client: o.client, session: o.session,
     createdAt: at, lastUsedAt: at, refresh: "", access: "",
     refreshUntil: 0 };
   return (await mint(d, now))!;
@@ -103,6 +115,11 @@ export async function refresh(token: string, now = Date.now()):
 Promise<Tokens | null> {
   const kv = await sharedKv();
   const h = sha(token);
+  // the directory is read before the token is spent: a read that fails
+  // leaves the token good for another try
+  const held = await kv.get(RT, h);
+  const seen = held ? await load(held) : undefined;
+  const known = seen ? await stillThere(seen) : false;
   const id = await kv.take(RT, h, SPENT);
   if (!id) {
     const old = await kv.get(SPENT, h);
@@ -111,7 +128,8 @@ Promise<Tokens | null> {
   }
   const d = await load(id);
   if (!d) return null;
-  if (d.refreshUntil < now || !(await open(d))) {
+  if (seen) d.signer = seen.signer;
+  if (d.refreshUntil < now || !known || !(await open(d))) {
     await end(d.id);
     return null;
   }

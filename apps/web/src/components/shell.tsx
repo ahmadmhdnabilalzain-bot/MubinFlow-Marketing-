@@ -13,15 +13,15 @@ import { Avatar, Button, LanguageSwitch } from "./app";
 export async function Shell(p: {
   seat: Seat; home: string; children: React.ReactNode; wide?: boolean;
   nav?: React.ReactNode; account?: string; kit?: boolean;
-  obsidian?: boolean }) {
+  obsidian?: boolean; bell?: React.ReactNode }) {
   return p.kit ? <KitShell {...p} /> : <PlainShell {...p} />;
 }
 
 async function KitShell({ seat, home, children, nav, account, wide,
-  obsidian }: {
+  obsidian, bell }: {
   seat: Seat; home: string; children: React.ReactNode;
   nav?: React.ReactNode; account?: string; wide?: boolean;
-  obsidian?: boolean }) {
+  obsidian?: boolean; bell?: React.ReactNode }) {
   const t = await getTranslations("shell");
   const a = await getTranslations("app");
   const locale = (await getLocale()) === "ar" ? "ar" as const : "en" as const;
@@ -50,6 +50,7 @@ async function KitShell({ seat, home, children, nav, account, wide,
         {nav ? <div className="ms-2 flex-1">{nav}</div>
           : <span className="flex-1" />}
         <LanguageSwitch locale={locale} label={t("language")} />
+        {bell}
         {account ? <Link href={account} aria-label={t("account")}
           title={t("account")} className={
             "app-focus grid size-11 shrink-0 place-items-center "
