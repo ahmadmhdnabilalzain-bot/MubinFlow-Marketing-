@@ -125,7 +125,7 @@ export async function runBrowserChecks(entry: string): Promise<
 }
 
 /** Plants a bad element on the page (no name, a 20 px target, a wide
- * box) and says what the checks find: proof that they can fail. */
+ * box, faint text) and says what the checks find: proof that they can fail. */
 export async function plantedFaults(entry: string): Promise<string[]> {
   const file = await buildPage(entry);
   const b = await chromium.launch({ executablePath: chromePath(),
@@ -136,7 +136,7 @@ export async function plantedFaults(entry: string): Promise<string[]> {
     d.setAttribute("data-spec", "bad");
     d.innerHTML = '<div data-sample><button style="inline-size:20px;'
       + 'block-size:20px"></button><div style="inline-size:900px">x'
-      + "</div></div>";
+      + '</div><p style="color:#bbb;background:#fff">faint</p></div>';
     document.body.appendChild(d);
   });
   const out = (await p.evaluate(inPage))["bad"] ?? [];
