@@ -1180,7 +1180,7 @@
   "evidence": [
    "tools/ledger-map.test.mjs"
   ],
-  "why": "a late rule turns the check red; the launch list for the owner is open"
+  "why": "a late rule turns the check red; the owner's launch list is open"
  },
  {
   "id": "5ab",
@@ -1189,6 +1189,6 @@
   "evidence": [
    "tools/audit-read.test.mjs"
   ],
-  "why": "the reading record is kept by code; the lists are not at zero yet"
+  "why": "code keeps the reading record; the lists are not at zero yet"
  }
 ]
