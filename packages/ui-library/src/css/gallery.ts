@@ -21,7 +21,7 @@ background:var(--mf-card-bg);transform:translateX(-50%);
 pointer-events:none;box-shadow:0 0 0 1px oklch(var(--mf-shade) / .25),
 0 0 20px oklch(var(--mf-shade) / .4);}
 .mf-ba-line::after{content:"";position:absolute;inset-block-start:50%;
-inset-inline-start:50%;inline-size:44px;block-size:44px;border-radius:50%;
+left:50%;inline-size:44px;block-size:44px;border-radius:50%;
 transform:translate(-50%,-50%);background:var(--mf-accent);
 border:3px solid var(--mf-card-bg);
 box-shadow:var(--mf-shadow-2),0 0 0 1px var(--mf-hair);}
