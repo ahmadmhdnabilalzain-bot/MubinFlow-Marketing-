@@ -1049,7 +1049,7 @@
    "product": "Insurance Brokers",
    "service": "social content",
    "order": "mubinflow-social-1",
-   "say": "Piece A: one team, one place. Warmer light.",
+   "say": "Piece 1: one team, one place. Warmer light.",
    "kind": "approved",
    "at": "2026-12-23T06:03:00.000Z"
   },
@@ -1058,7 +1058,7 @@
    "product": "Insurance Brokers",
    "service": "social content",
    "order": "mubinflow-social-1",
-   "say": "Piece B: one team, one place.",
+   "say": "Piece 2: one team, one place.",
    "kind": "approved",
    "at": "2026-12-23T06:05:00.000Z"
   },
@@ -1067,7 +1067,7 @@
    "product": "Insurance Brokers",
    "service": "social content",
    "order": "mubinflow-social-1",
-   "say": "Piece C: one team, one place.",
+   "say": "Piece 3: one team, one place.",
    "kind": "approved",
    "at": "2026-12-23T06:07:00.000Z"
   }
