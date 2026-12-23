@@ -13298,6 +13298,25 @@
    }
   },
   {
+   "match": [
+    "skills/taste/library/sector-bars/climate-sustainab",
+    "ility-non-profit.md"
+   ],
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
+  },
+  {
    "match": "skills/taste/library/sector-bars/index.md",
    "services": [
     "website",
@@ -13309,7 +13328,7 @@
    ],
    "in": {
     "website": {
-     "segment": "review-bar"
+     "segment": "studies"
     }
    }
   }
