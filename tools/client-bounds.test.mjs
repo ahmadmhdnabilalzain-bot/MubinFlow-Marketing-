@@ -45,9 +45,18 @@ test('signoff refuses a name over the bound, records nothing', async () => {
   let wrote = false;
   const deps = { read: () => ({}), write: () => { wrote = true; } };
   const was = process.exitCode;
-  await signoffCommand('o.json', 'website-copy', { typed: 'ok', by: NAME },
-    deps);
-  process.exitCode = was;
+  const said = [];
+  const log = console.log;
+  console.log = (line) => said.push(line);
+  try {
+    await signoffCommand('o.json', 'website-copy',
+      { typed: 'ok', by: NAME }, deps);
+  } finally {
+    console.log = log;
+    process.exitCode = was;
+  }
+  // refused for the length, not for the empty order behind it
+  assert.match(said.join('\n'), /signoff-long: /);
   assert.equal(wrote, false);
 });
 

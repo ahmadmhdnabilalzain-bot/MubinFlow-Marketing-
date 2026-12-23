@@ -2,6 +2,7 @@
 // (W-SITE-DOCS), from the measurement pack's rules. Nothing is collected
 // beyond what the form sends and an unnamed count on the site's server.
 import { GIVEN } from './host-settings.mjs';
+import { uaeToday } from './uae-today.mjs';
 
 const DAY = 86_400_000;
 
@@ -52,14 +53,13 @@ export function utmRules(f) {
   registerLocation: 'The order record' };
 }
 
-const dayOf = (ms) => new Date(ms).toISOString().slice(0, 10);
 /** Two weeks from now, or the day before a launch date that is sooner. */
 function due(launch) {
-  const usual = dayOf(Date.now() + 14 * DAY);
+  const usual = uaeToday(Date.now() + 14 * DAY);
   const said = /^\d{4}-\d{2}-\d{2}$/.test(launch ?? '')
-    ? dayOf(Date.parse(launch) - DAY) : null;
+    ? uaeToday(Date.parse(launch) - DAY) : null;
   if (!said || said >= usual) return usual;
-  return said > dayOf(Date.now()) ? said : dayOf(Date.now());
+  return said > uaeToday(Date.now()) ? said : uaeToday(Date.now());
 }
 
 /** The site's languages, the client's first one first. */

@@ -266,3 +266,12 @@ two approval lines, lines listed by w-comments and w-positioning.
   one entry.
 - Work filed "for a person" needs a screen where that person sees it:
   check for the reader, not only the writer.
+
+## 23 December, 09:30Z
+
+- A test that needs a program (espeak-ng, OpenCV, pysubs2) is red here
+  and green in CI, which installs it: read the error before chasing it.
+- A nested `node --test` inherits NODE_TEST_CONTEXT, runs nothing and
+  exits 0. Take the variable out of the child's environment.
+- Files shared by two units of a wave are named with their owner in the
+  session message, so neither waits for the other.

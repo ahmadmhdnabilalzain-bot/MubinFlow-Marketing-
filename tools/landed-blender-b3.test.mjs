@@ -113,10 +113,14 @@ test('5. the script plans cues and writes a bpy job', () => {
   const bad = spawnSync('node', [s, '--cues', cues, '--fps', '0',
     '--dry-run'], { encoding: 'utf8' });
   assert.notEqual(bad.status, 0);
+  // with it set the child skips every file and exits 0
+  const env = { ...process.env };
+  delete env.NODE_TEST_CONTEXT;
   for (const name of ['viseme-keys', 'alignment-cues']) {
     const file = `${PACK}/scripts/${name}.test.mjs`;
     assert.ok(fs.existsSync(file), file);
-    const t = spawnSync('node', ['--test', file], { encoding: 'utf8' });
+    const t = spawnSync('node', ['--test', file],
+      { encoding: 'utf8', env });
     assert.equal(t.status, 0, t.stdout);
   }
 });

@@ -218,7 +218,12 @@ test('4mf: invoices and checkout carry the one legal name', () => {
     .join(), /more than once/);
   const other = files(['packages', 'apps'], ['.ts', '.tsx']).filter((f) =>
     /checkout\/sessions|v1\/invoices/.test(rd(f)));
-  assert.deepEqual(other, ['packages/pay-stripe/src/index.ts']);
+  // paid-sessions.ts only reads what was paid: it must never post
+  assert.deepEqual(other, ['packages/pay-stripe/src/index.ts',
+    'packages/pay-stripe/src/paid-sessions.ts']);
+  const reader = rd('packages/pay-stripe/src/paid-sessions.ts');
+  assert.match(reader, /method: "GET"/);
+  assert.doesNotMatch(reader, /POST|invoices/);
 });
 
 // 4lh: Zernio and Meta spend waits for phase 4. In this repository the
