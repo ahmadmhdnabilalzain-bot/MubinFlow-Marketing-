@@ -68,3 +68,12 @@ command: node --import tsx --test (the eight files)
 9. Tests that cannot fail, over the whole repository
 command: node tools/weak-tests.mjs
 weak tests: none new; 608 filed
+
+4. The journeys, as CI runs them (stand-ins only)
+command: npx vitest run -c vitest.journeys.config.ts <files>
+website-concepts, website-rounds, website-support, website, logo, logo-run,
+logo-launch, order-steps, seo-geo, seo-launch, seo-report-revise, seo-reach,
+ads-launch, site, social-campaigns, front-walk-machines: 16 files, 80 passed,
+2 skipped (parked, reason listed)
+website-launch: 2 passed; front-walk: 11 passed
+tools/journeys-skips.mjs lists each skip and its reason
