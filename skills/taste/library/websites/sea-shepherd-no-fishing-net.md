@@ -37,9 +37,12 @@ No page reloads: everything is one canvas with panels over it.
 
 B, seconds after navigation: flat charcoal to +1.5; globe fades up
 +1.5 to 2.5; logo +2.0; address +2.7; headline (four centred lines)
-+3.0 to 3.7, with a thin arrowed line drawing under it; then at +4.4 a
-short line opens into a white block (+4.6) and blue wipes up through
-it (+4.9 to 5.1). The button arrives last. No gate, no counter. The
++3.0 to 3.7. Under the address a small crossed emblem turns from an X
+to lie flat (B clock 5.0 to 5.3). Below the headline a thin rule with
+a trident at its tip draws left to right (B 4.9 to 5.6) and fades (5.9);
+then at +4.4 a short line opens into a white block (+4.6) and blue
+wipes up through it (+4.9 to 5.1). The button arrives last. No gate
+and no number. The
 browser reports first picture 0.7 s, so the five seconds are
 choreography.
 
@@ -297,3 +300,20 @@ clear it; small models (boat, birds); a slider mapped to mask size,
 camera distance and birds; a short film; timed fades; a phone layout.
 The client supplies sourced figures, own photographs and donation
 routes. No scene here is to be copied.
+
+## Second look
+
+23 December 2026, by a second reader, from the stored recordings.
+
+| Point | Corrected or added |
+|---|---|
+| 2 | the trident rule and the turning emblem of the arrival |
+
+How it was looked at: all five recordings at one picture a second or
+slower; the arrival again at 10 a second. The sheets of ten a second of
+the whole walk were not read; hover and change timings stand on the
+first reader's word. Nothing else was found wrong.
+
+Unseen: as the first reader lists (play film, share, the next donation
+step, legal pages, the tablet beyond the entry).
+
