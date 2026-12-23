@@ -912,5 +912,20 @@
   "due": "2027-01-31",
   "added": "2026-12-23",
   "redatedBy": "5ae"
+ },
+ {
+  "id": "5aj",
+  "grade": "partial",
+  "unit": "w-sector-bar",
+  "plan": [
+   "A check that refuses a study with an unanswered point, recordings",
+   "kept in a private store, and a second look at every study."
+  ],
+  "files": [
+   "docs/briefs/attachments/site-study-list.md"
+  ],
+  "due": "2027-01-31",
+  "added": "2026-12-23",
+  "redatedBy": "5ae"
  }
 ]

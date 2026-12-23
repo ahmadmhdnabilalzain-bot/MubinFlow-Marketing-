@@ -29404,6 +29404,30 @@
    "kinds": "logo-and-identity"
   },
   {
+   "id": "L-5aj",
+   "source": {
+    "ledger": "5aj",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"is the study involving every aspect of each site? i dont ",
+    "wanna know do this again so you need to capture and do it ",
+    "extremely well\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "A check that refuses a study with an unanswered point, ",
+    "recordings kept in a private store, and a second look at ",
+    "every study."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

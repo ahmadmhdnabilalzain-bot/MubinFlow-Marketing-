@@ -4855,3 +4855,10 @@ The owner's words are in
   frames, never by repeats, or the take is refused. A real-time scene
   under 30 on a phone is made lighter until it holds. The finished file
   or page is measured, not its label.
+- **5aj** (2026-12-23) Owner, on the study: "is the study involving every
+  aspect of each site? i dont wanna know do this again so you need to
+  capture and do it extremely well". So each study answers every point
+  of `docs/briefs/attachments/site-study-list.md`, every kind of page is
+  visited, the recordings are kept for good in a private store, and a
+  second person checks each study against its recording before the site
+  counts as studied.
