@@ -268,9 +268,17 @@ scene; long waits with nothing moving on the introduction.
 
 ## Second look
 
-23 December 2026, lane r20, at ten pictures a second, counted with
-`tools/sheets-seen.mjs`. Sheets opened: desktop 171 of 171 sheets, phone 18
-of 18 sheets, return walk 33 of 33 sheets (sound pictures included).
+2026-12-23, lane r20. Every kept recording was opened whole at ten frames a
+second, at most eight pictures at a time, and counted with
+`tools/sheets-seen.mjs` (each count includes the sound picture).
+
+- Desktop walk: 171 of 171 sheets.
+- Phone walk: 18 of 18 sheets.
+- Return walk, desktop (027): 33 of 33 sheets.
+- Return visit, desktop (029): 179 of 179 sheets.
+- Return visit, phone (053): 34 of 34 sheets.
+- Return visit, tablet (059): 14 of 14 sheets.
+- Return visit, short desktop run (062): 4 of 4 sheets.
 
 | Point | Corrected or added |
 |---|---|
@@ -282,11 +290,9 @@ of 18 sheets, return walk 33 of 33 sheets (sound pictures included).
 | 3 | the sphere at the end is pulled back by scrolling back up |
 | 18 | the park loader takes about 10 s, not 6 |
 
-Return visit, same day: phone 34 of 34 sheets, tablet 14 of 14 sheets, a
-short desktop run 4 of 4 sheets and the long desktop run 179 of 179 sheets
-opened (sound picture included). The phone run shows the menu rows sliding
-in from alternate sides in about 0.7 s, the park loader in about 4.5 s, a 6 s
-flight to the Aquarium and its own swimming-fish loader of about 2 s.
+Return visit, same day. The phone run shows the menu rows sliding in from
+alternate sides in about 0.7 s, the park loader in about 4.5 s, a 6 s flight
+to the Aquarium and its own swimming-fish loader of about 2 s.
 
 The long desktop run (391 s) adds, by its own clock:
 

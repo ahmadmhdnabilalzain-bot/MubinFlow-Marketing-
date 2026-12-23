@@ -355,10 +355,17 @@ particle shaders."
 
 ## Second look
 
-2026-12-23, lane r20. Every sheet of the four recordings opened, at most
-eight at a time: desktop 93 of 93 sheets, phone 16 of 16 sheets, return
-desktop 28 of 28 sheets, return phone 25 of 25 sheets (10 frames a
-second).
+2026-12-23, lane r20. Every kept recording was opened whole at ten frames a
+second, at most eight pictures at a time, and counted with
+`tools/sheets-seen.mjs` (each count includes the sound picture).
+
+- Desktop walk: 94 of 94 sheets.
+- Phone walk: 17 of 17 sheets.
+- Return walk, desktop (017): 29 of 29 sheets.
+- Return walk, phone (020): 26 of 26 sheets.
+- Return visit, desktop (001): 106 of 106 sheets.
+- Return visit, tablet (016): 35 of 35 sheets.
+- Return visit, phone (021): 49 of 49 sheets.
 
 Corrected earlier: a fourth statement was missing; an open painting keeps
 moving after the pointer leaves; the phone gallery was walked on the
@@ -366,13 +373,11 @@ return visit; times, colours and type sizes measured.
 
 Unseen: the sound by ear: the brief allows no listening model.
 
-Return visit, same day: tablet 35 of 35 sheets opened (sound picture
-included). Upright at 1024 x 1366 the walk matches the desktop one: doors
-open in about 0.7 s, Skip fades to the corridor, and "Museums & sources"
-opens in one step under the catalogue. Phone 49 of 49 sheets opened (sound
-picture included). Desktop 106 of 106 sheets opened (sound picture
-included): the gate, film, corridor, first statement, end screen, a
-painting opened and closed, and the catalogue gave the same design again.
+Return visit, same day. Tablet: upright at 1024 x 1366 the walk matches the
+desktop one: doors open in about 0.7 s, Skip fades to the corridor, and
+"Museums & sources" opens in one step under the catalogue. Desktop: the
+gate, film, corridor, first statement, end screen, a painting opened and
+closed, and the catalogue gave the same design again.
 
 ## Where this stands
 
