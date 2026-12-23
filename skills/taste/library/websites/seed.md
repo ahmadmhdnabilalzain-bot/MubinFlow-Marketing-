@@ -12,7 +12,7 @@
 - Store: kept seed (rec-119/185-desktop.mp4, rec-171-phone.mp4,
   frames-seed.zip, files.md)
 - Second look (2026-12-23), not finished: desktop walk (rec-119) 126 of
-  126 sheets, phone walk (rec-171) 8 of 17 by tools/sheets-seen.mjs;
+  126 sheets, phone walk (rec-171) 14 of 14 sheets by tools/sheets-seen.mjs;
   rec-185 and the earlier mixed file at one picture a second.
 
 Frame names: frame-119-desktop-NNNN is at (NNNN-1) x 5 s; frame-185 x 4 s.
@@ -77,6 +77,18 @@ Each block has one moving thing that plays by itself.
 10. Footer end: the words "Awaken Within" over an aerial forest: dots
     gather into soft liquid letters in about 1.2 s, stand bold about 5 s,
     thin, and vanish; the loop is 7.0 s.
+
+Further down the product page (rec-119, after the pictures): a film of
+a woman behind a frosted card with four benefit columns; a dark card with
+the parting capsule and two leader lines; a timeline; the strain table
+with "+" rows and mg and CFU figures beside a capsule on a dish of powder;
+"free from" icons; a "how it compares" table on deep green; delivery
+cards; testing cards; a questions accordion; the review summary (4.8).
+
+Also seen at the end of rec-119, on the Science page: a diagram of a
+capsule and six vessels (stomach to colon), a testing block with a capsule
+in a soft white disc and three rows, and the advisers' portraits, four to
+a row.
 
 ## 4. Models and scenes
 
@@ -144,8 +156,13 @@ then a two-by-two of stills and the facts table), narrow buy column right.
 - Article: about 0.9 s of blank white between the click and the page.
 - Product page: the buy column draws first, the pictures 0.1 s later, the
   rest 0.4 s after the first paint.
-- Cart drawer slides in from the right in about 0.33 s over a grey scrim,
+- Cart drawer slides in from the right in about 0.3 s over a grey scrim,
   its rows filling in just after; the close cross slides it away in 0.2 s.
+  It holds the item with a quantity stepper, a free travel vial, a row of
+  bundle offers, a promo code link, the total and "Checkout".
+- Not-found page: a black space field with a small astronaut over a blue
+  curve of the earth, "Are you lost?" and a way home, a lime offer bar
+  above; below it the usual footer and closing words.
 - The article's 25% off pop-up arrives about 21 s after the page: the
   scrim at once, then the box, the picture and the words in turn, about
   0.47 s in all. It stays until its cross is pressed.
@@ -272,9 +289,8 @@ walls of claims.
 
 ## Where this stands
 
-- Sheets (tools/sheets-seen.mjs): desktop 126 of 126 sheets, phone 8 of 17
-  sheets. Phone sheets 9 to 17 were opened nine at once and do not count, so
-  section 17 is not fully checked. Other files at one picture a second, partly
+- Sheets (tools/sheets-seen.mjs): desktop 126 of 126 sheets, phone 14 of 14
+  sheets, all opened at most eight at once. Other files at one picture a second, partly
   sampled for the mixed desktop-walk.mp4 (first seconds are another site).
 - Open (return visit): quiz steps, pressed and hover states of primary, text
   link, pause, sound and accordion, drag on capsule, body and tiles, keyboard,
@@ -282,5 +298,5 @@ walls of claims.
   capture fault over the hero, a tablet recording.
 - Lane second-look pushed its own Seed version (1fe5a85dfd on
   claude/w-sector-bar-second-look): not compared with this one.
-- Next: cut rec-171 again and open sheets 9 to 17, then that visit, then the
-  "Second look" table. Not marked studied.
+- Next: the return visit, then the "Second look" table. Not marked
+  studied.
