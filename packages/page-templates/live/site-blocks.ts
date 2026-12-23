@@ -23,8 +23,8 @@ const lines: string[] = [
 
 const pages = new Map<string, string>();
 for (const lang of ["en", "ar"] as const) {
-  const opts = { settings: { lang } };
-  const built = marketingTemplateRender(TEMPLATE, { ...opts,
+  const opts = { preview: true, settings: { lang } };
+  const built = marketingTemplateRender(TEMPLATE, { settings: { lang },
     blocks: marketingLayoutFor(TEMPLATE, NEEDS), site: site(lang) });
   const plain = marketingTemplateRender(TEMPLATE, opts);
   for (const [k, r] of [["built", built], ["plain", plain]] as const) {

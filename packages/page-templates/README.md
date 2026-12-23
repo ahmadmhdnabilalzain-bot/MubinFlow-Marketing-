@@ -12,9 +12,10 @@ import { marketingTemplateRender, marketingTemplateExport,
   marketingTemplateControls } from "@payroll/marketing-page-templates";
 
 const { html } = marketingTemplateRender("clinic-calm",
-  { settings: { lang: "ar", accent: "#0a6e5c" },
+  { preview: true, settings: { lang: "ar", accent: "#0a6e5c" },
     copy: { brand: "..." } });
-const files = marketingTemplateExport("saas-ops"); // index.html + 3
+const files = marketingTemplateExport("saas-ops",
+  { site: { form } }); // index.html + 3
 ```
 
 ## Controls
@@ -25,9 +26,19 @@ block's own (the feature grid has columns 2-4). `marketingNormalise`
 clamps ranges and throws on unknown keys, wrong types, bad colours.
 Text and page colours that do not reach 4.5:1 throw.
 
+## Forms
+
+A contact block needs `site.form`, a `FormSpec` from `site-forms` with the
+address the page posts to. Without it the render refuses. The page posts
+what `createFormHandler(spec, doors).submit` reads (URL encoded), shows
+"sent" only after an answer with `ok: true`, and otherwise keeps the
+typed words and says it failed. A booking form works the same way. With
+`preview: true` and no spec, the form says it is a preview when pressed
+and sends nothing.
+
 ## Behaviour
 
-Reveal on scroll and tab buttons only; reduced motion turns both off;
+Reveal on scroll, tab buttons and forms only; reduced motion turns both off;
 motion 0 turns the page still. Words are replaceable (`copy`) and are
 escaped.
 

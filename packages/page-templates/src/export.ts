@@ -1,6 +1,7 @@
 import type { MarketingTemplateFile } from "./types";
 import { marketingArtBytes } from "./art";
 import { MARKETING_BEHAVE } from "./behave";
+import { MARKETING_SEND_JS } from "./send-js";
 import { marketingHtmlToJsx } from "./jsx";
 import { MARKETING_TEMPLATE_CSS, marketingTemplateParts,
   marketingTemplateRender, type MarketingRenderOptions } from "./render";
@@ -60,6 +61,9 @@ function reactFiles(id: string, o: MarketingRenderOptions,
   const files: MarketingTemplateFile[] = [
     { path: `${dir}Template.tsx`, text: component(id, o) },
     { path: `${dir}behave.ts`, text: MARKETING_BEHAVE },
+    { path: `${dir}send.js`, text: `export ${MARKETING_SEND_JS}\n` },
+    { path: `${dir}send.d.ts`, text: "export function wireForms("
+      + "r: HTMLElement): () => void;\n" },
     { path: `${dir}template.css`, text: `body{margin:0}\n${
       MARKETING_TEMPLATE_CSS}${art}` }];
   if (p.artId) files.push({ path: `${dir}art.jpg`, text: "",

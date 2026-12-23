@@ -66,6 +66,11 @@ font-weight:700;margin-bottom:12px}
 border-radius:calc(var(--r)*.6);border:1.5px solid color-mix(in srgb,
 var(--ink) 35%,var(--paper));background:var(--surface);
 color:var(--ink);min-height:46px}
+.mt-form .mf-consent{display:flex;gap:10px;align-items:center;
+min-height:44px;font-weight:400}
+.mt-form input[type=checkbox]{width:24px;height:24px;min-height:0;
+flex:none;padding:0}
+.mf-notice{margin:0;font-weight:600}
 .mt-contact{display:grid;grid-template-columns:1fr 1fr;gap:var(--g);
 align-items:start}
 .mt-cta{background:var(--accent);color:var(--on-accent);
@@ -75,7 +80,7 @@ text-align:center;display:grid;gap:18px;justify-items:center}
 .mt-logos{display:flex;flex-wrap:wrap;gap:12px 36px;
 justify-content:center;font-weight:750;font-size:1.1rem;opacity:.7}
 .mt-foot{background:var(--ink);color:var(--paper);padding-block:48px}
-.mt-foot a{opacity:.8;text-decoration:none;display:block;
+.mt-foot a,.mt-foot .mt-link{opacity:.8;text-decoration:none;display:block;
 padding-block:4px}
 .mt-foot .mt-wrap{display:grid;gap:var(--g);
 grid-template-columns:2fr repeat(3,1fr)}

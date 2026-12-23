@@ -46,6 +46,8 @@ export interface MarketingBlockCtx {
   s: MarketingTemplateSettings;
   t: MarketingCopy;
   lang: MarketingLang;
+  /** A preview: forms send nothing and say so. */
+  preview?: boolean;
   /** The client's own data for the site blocks; never a sample. */
   site?: import("./site-data").SiteData;
 }
