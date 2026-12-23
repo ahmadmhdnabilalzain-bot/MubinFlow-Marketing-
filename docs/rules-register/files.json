@@ -83687,6 +83687,22 @@
    ]
   },
   {
+   "id": "skills/media-generation/film-method.md",
+   "rules": 7,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "For every film and every picture of a person. A film is ",
+    "never made from ⏎ the camera is. For framing and staging ",
+    "only, never the first frame."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/media-generation/judging.md",
    "rules": 14,
    "kinds": "social-content ugc-photo-video",
@@ -83754,9 +83770,9 @@
    "rules": 3,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "back, marks on the desk. Small disorder, never dirt or ",
-    "wreckage. ⏎ Choose by the kind of piece. Never one look ",
-    "for everything."
+    "cup, loose paper, a chair pushed back; small disorder, ",
+    "never dirt or ⏎ Choose by the kind of piece. Never one ",
+    "look for everything."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -97715,7 +97731,7 @@
     "skills/social-media-manager/playbooks/generated-film-for",
     "-reels.md"
    ],
-   "rules": 12,
+   "rules": 15,
    "kinds": "social-content",
    "words": [
     "reel. Do not answer it with a text `motion`: a text ",
@@ -103467,12 +103483,12 @@
   },
   {
    "id": "skills/video-production/storyboards-and-shot-lists.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
     "shot list. Never renumber after sign-off; add `S04a` ",
-    "instead. ⏎ - Length: seconds to one decimal; the frames ",
-    "must add up to the"
+    "instead. ⏎ how large, where the camera is), for framing ",
+    "and staging only and never"
    ],
    "check": "review",
    "reasonKey": "guidance",

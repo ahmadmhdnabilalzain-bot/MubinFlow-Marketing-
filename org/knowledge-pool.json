@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14716667
+   "bytes": 14718402
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -625,35 +625,35 @@
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12943652
+   "bytes": 12945387
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13883226
+   "bytes": 13884961
   },
   "website/craft": {
    "files": 1737,
-   "bytes": 11305128
+   "bytes": 11305558
   },
   "logo-and-identity/craft": {
    "files": 911,
-   "bytes": 6193789
+   "bytes": 6194167
   },
   "social-content/craft": {
    "files": 1608,
-   "bytes": 10553751
+   "bytes": 10554181
   },
   "seo-geo/craft": {
    "files": 956,
-   "bytes": 6632896
+   "bytes": 6633274
   },
   "social-campaigns/craft": {
    "files": 1694,
-   "bytes": 11152604
+   "bytes": 11153034
   },
   "ugc-photo-video/craft": {
-   "files": 1504,
-   "bytes": 10189564
+   "files": 1505,
+   "bytes": 10196857
   },
   "website/order-steps": {
    "files": 61,
@@ -665,7 +665,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 357759
+   "bytes": 358854
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -685,7 +685,7 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5538061
+   "bytes": 5539796
   },
   "seo-geo/studies": {
    "files": 835,
@@ -764,9 +764,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "cd3b901b10f748af",
+   "37ba3a4f3dca6434",
    "rules",
-   274500
+   274986
   ],
   "docs": {
    "benchmarks": {
@@ -10805,7 +10805,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one line each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "91204a78d904d265",
+     "0977c28247e5d1b6",
      "order-steps",
      13679
     ]
@@ -32575,9 +32575,9 @@
     "SKILL.md": [
      "Media generation",
      "Used by the social media manager, graphic desig...",
-     "099e645d5a48a065",
+     "8426a8df7679a3b8",
      "craft",
-     9054
+     9163
     ],
     "attempt-budget.md": [
      "The attempt budget",
@@ -32642,6 +32642,13 @@
      "craft",
      4349
     ],
+    "film-method.md": [
+     "A film is prepared before any request is written",
+     "Verified: 2026-12-23",
+     "cd878b4d444dac05",
+     "craft",
+     6657
+    ],
     "judging.md": [
      "Judging a result",
      "You cannot watch or hear. Judge from what the p...",
@@ -32659,9 +32666,9 @@
     "muse-prompting.md": [
      "Muse Video 2.0: what the maker says and what is...",
      "Verified: 2026-12-21",
-     "f5003473129faf34",
+     "abc372aff197f3a1",
      "craft",
-     5878
+     5930
     ],
     "never-in-a-request.md": [
      "What never goes in a request",
@@ -32672,10 +32679,10 @@
     ],
     "photographed-people.md": [
      "People who read as photographed",
-     "Verified: 2026-12-22",
-     "5d100c4c66e57433",
+     "Verified: 2026-12-23",
+     "fb8d45941b952d2f",
      "craft",
-     3993
+     4262
     ],
     "preflight.md": [
      "Pre-flight checklist",
@@ -32764,9 +32771,9 @@
     "sources.md": [
      "Sources",
      "Every source below was opened on the retrieval...",
-     "284e8cb9a8accf9b",
+     "6e6c7164177a2542",
      "studies",
-     11302
+     13037
     ],
     "still-requests.md": [
      "Requests for still pictures",
@@ -39972,9 +39979,9 @@
      "generated-film-for-reels.md": [
       "Generated film for reels and stories (the `film...",
       "A reel or a story is a video and carries exactl...",
-      "bf8b90a9880e25f1",
+      "b88173c532b1cd09",
       "order-steps",
-      6173
+      7268
      ],
      "inbox-and-dms.md": [
       "Playbook: direct messages: care and selling in...",
@@ -44309,9 +44316,9 @@
     "storyboards-and-shot-lists.md": [
      "Storyboards and shot lists",
      "Read when turning a script into the two documen...",
-     "65425447c9d3011b",
+     "a2fa38a8c4052eca",
      "craft",
-     13758
+     13964
     ],
     "structure.md": [
      "Short-form structure: hook, hold, pay-off",

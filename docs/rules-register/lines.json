@@ -37610,9 +37610,9 @@
    ]
   },
   {
-   "id": "org/actions.json:60",
+   "id": "org/actions.json:62",
    "file": "org/actions.json",
-   "line": 60,
+   "line": 62,
    "words": [
     "\"why\": \"a place must read as that place\","
    ],
@@ -37625,9 +37625,9 @@
    ]
   },
   {
-   "id": "org/actions.json:85",
+   "id": "org/actions.json:87",
    "file": "org/actions.json",
-   "line": 85,
+   "line": 87,
    "words": [
     "\"why\": \"the client's product must stay true\","
    ],
@@ -37640,9 +37640,9 @@
    ]
   },
   {
-   "id": "org/actions.json:170",
+   "id": "org/actions.json:172",
    "file": "org/actions.json",
-   "line": 170,
+   "line": 172,
    "words": [
     "\"why\": \"the owner: a scenario must open storyline and ",
     "hooks (4zn)\","
@@ -37656,9 +37656,9 @@
    ]
   },
   {
-   "id": "org/actions.json:187",
+   "id": "org/actions.json:190",
    "file": "org/actions.json",
-   "line": 187,
+   "line": 190,
    "words": [
     "\"What the first seconds must do\","
    ],
@@ -37671,9 +37671,9 @@
    ]
   },
   {
-   "id": "org/actions.json:298",
+   "id": "org/actions.json:302",
    "file": "org/actions.json",
-   "line": 298,
+   "line": 302,
    "words": [
     "\"What a first line must do\","
    ],
@@ -37686,9 +37686,9 @@
    ]
   },
   {
-   "id": "org/actions.json:375",
+   "id": "org/actions.json:379",
    "file": "org/actions.json",
-   "line": 375,
+   "line": 379,
    "words": [
     "\"why\": \"a mark lasts for years and must work small\","
    ],
@@ -37701,9 +37701,9 @@
    ]
   },
   {
-   "id": "org/actions.json:403",
+   "id": "org/actions.json:407",
    "file": "org/actions.json",
-   "line": 403,
+   "line": 407,
    "words": [
     "\"why\": \"a figure must say one thing truly\","
    ],
@@ -37716,9 +37716,9 @@
    ]
   },
   {
-   "id": "org/actions.json:451",
+   "id": "org/actions.json:455",
    "file": "org/actions.json",
-   "line": 451,
+   "line": 455,
    "words": [
     "\"why\": \"a screen in a frame must be real\","
    ],
@@ -37731,9 +37731,9 @@
    ]
   },
   {
-   "id": "org/actions.json:598",
+   "id": "org/actions.json:602",
    "file": "org/actions.json",
-   "line": 598,
+   "line": 602,
    "words": [
     "\"why\": \"a report must say what happened and what next\","
    ],
@@ -37746,9 +37746,9 @@
    ]
   },
   {
-   "id": "org/actions.json:622",
+   "id": "org/actions.json:626",
    "file": "org/actions.json",
-   "line": 622,
+   "line": 626,
    "words": [
     "\"The ownable-idea test (all five must pass)\"]"
    ],
@@ -37761,9 +37761,9 @@
    ]
   },
   {
-   "id": "org/actions.json:730",
+   "id": "org/actions.json:734",
    "file": "org/actions.json",
-   "line": 730,
+   "line": 734,
    "words": [
     "\"What a senior owns, decides and refuses\","
    ],
@@ -38075,9 +38075,9 @@
    ]
   },
   {
-   "id": "org/craft-handover.json:389",
+   "id": "org/craft-handover.json:391",
    "file": "org/craft-handover.json",
-   "line": 389,
+   "line": 391,
    "words": [
     "\"skills/media-generation/never-in-a-request.md\","
    ],
@@ -38840,21 +38840,6 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3612",
-   "file": "org/knowledge-map.json",
-   "line": 3612,
-   "words": [
-    "\"why\": \"selling prices: read by the engine, never by a ",
-    "maker\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/gen-loop-services.test.mjs",
-    "tools/judging-service.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-map.json:3616",
    "file": "org/knowledge-map.json",
    "line": 3616,
@@ -38888,6 +38873,21 @@
    "id": "org/knowledge-map.json:3624",
    "file": "org/knowledge-map.json",
    "line": 3624,
+   "words": [
+    "\"why\": \"selling prices: read by the engine, never by a ",
+    "maker\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/gen-loop-services.test.mjs",
+    "tools/judging-service.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-map.json:3628",
+   "file": "org/knowledge-map.json",
+   "line": 3628,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -39355,9 +39355,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:32666",
+   "id": "org/knowledge-pool.json:32673",
    "file": "org/knowledge-pool.json",
-   "line": 32666,
+   "line": 32673,
    "words": [
     "\"never-in-a-request.md\": ["
    ],
@@ -39368,9 +39368,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:32667",
+   "id": "org/knowledge-pool.json:32674",
    "file": "org/knowledge-pool.json",
-   "line": 32667,
+   "line": 32674,
    "words": [
     "\"What never goes in a request\","
    ],
@@ -39381,9 +39381,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:33057",
+   "id": "org/knowledge-pool.json:33064",
    "file": "org/knowledge-pool.json",
-   "line": 33057,
+   "line": 33064,
    "words": [
     "\"Read when a beat, a card or an end card must st...\","
    ],
@@ -39394,9 +39394,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:33344",
+   "id": "org/knowledge-pool.json:33351",
    "file": "org/knowledge-pool.json",
-   "line": 33344,
+   "line": 33351,
    "words": [
     "\"Read when a motion element must carry alpha (a...\","
    ],
@@ -39407,9 +39407,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:33438",
+   "id": "org/knowledge-pool.json:33445",
    "file": "org/knowledge-pool.json",
-   "line": 33438,
+   "line": 33445,
    "words": [
     "\"Accept only when every item passes; a failed it...\","
    ],
@@ -39420,9 +39420,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:33559",
+   "id": "org/knowledge-pool.json:33566",
    "file": "org/knowledge-pool.json",
-   "line": 33559,
+   "line": 33566,
    "words": [
     "\"timed-out review only if the reviewer needs it.\","
    ],
@@ -39433,9 +39433,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:34450",
+   "id": "org/knowledge-pool.json:34457",
    "file": "org/knowledge-pool.json",
-   "line": 34450,
+   "line": 34457,
    "words": [
     "\"Rejected practices: what you never sign, fund o...\","
    ],
@@ -39446,9 +39446,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:34596",
+   "id": "org/knowledge-pool.json:34603",
    "file": "org/knowledge-pool.json",
-   "line": 34596,
+   "line": 34603,
    "words": [
     "\"Verified: 2026-12-14. Read when you must choose...\","
    ],
@@ -39459,9 +39459,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:35380",
+   "id": "org/knowledge-pool.json:35387",
    "file": "org/knowledge-pool.json",
-   "line": 35380,
+   "line": 35387,
    "words": [
     "\"with at least AED 3 million turnover that has b...\","
    ],
@@ -39472,9 +39472,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:36092",
+   "id": "org/knowledge-pool.json:36099",
    "file": "org/knowledge-pool.json",
-   "line": 36092,
+   "line": 36099,
    "words": [
     "\"campaign, and you must turn it into an account.\","
    ],
@@ -39485,9 +39485,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:36457",
+   "id": "org/knowledge-pool.json:36464",
    "file": "org/knowledge-pool.json",
-   "line": 36457,
+   "line": 36464,
    "words": [
     "\"summer peak at no more than AED 45 per booked j...\","
    ],
@@ -39498,9 +39498,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:37417",
+   "id": "org/knowledge-pool.json:37424",
    "file": "org/knowledge-pool.json",
-   "line": 37417,
+   "line": 37424,
    "words": [
     "\"Read when a critique must say what to change....\","
    ],
@@ -39511,24 +39511,11 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:37634",
+   "id": "org/knowledge-pool.json:37641",
    "file": "org/knowledge-pool.json",
-   "line": 37634,
+   "line": 37641,
    "words": [
     "\"Read when Arabic copy must sound right for a UA...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/model-door.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:37692",
-   "file": "org/knowledge-pool.json",
-   "line": 37692,
-   "words": [
-    "\"Playbook: accept or refuse a generated picture\","
    ],
    "kinds": "all",
    "check": "code",
@@ -39541,7 +39528,7 @@
    "file": "org/knowledge-pool.json",
    "line": 37699,
    "words": [
-    "\"Playbook: accept or refuse a generated shot (film)\","
+    "\"Playbook: accept or refuse a generated picture\","
    ],
    "kinds": "all",
    "check": "code",
@@ -39554,6 +39541,19 @@
    "file": "org/knowledge-pool.json",
    "line": 37706,
    "words": [
+    "\"Playbook: accept or refuse a generated shot (film)\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:37713",
+   "file": "org/knowledge-pool.json",
+   "line": 37713,
+   "words": [
     "\"Playbook: accept or refuse a voice, effect or m...\","
    ],
    "kinds": "all",
@@ -39563,9 +39563,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:37812",
+   "id": "org/knowledge-pool.json:37819",
    "file": "org/knowledge-pool.json",
-   "line": 37812,
+   "line": 37819,
    "words": [
     "\"Read when a finished piece must be shown level...\","
    ],
@@ -39576,9 +39576,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:37833",
+   "id": "org/knowledge-pool.json:37840",
    "file": "org/knowledge-pool.json",
-   "line": 37833,
+   "line": 37840,
    "words": [
     "\"Any verdict of `refuse` on an attempt, `return`...\","
    ],
@@ -39589,9 +39589,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:38086",
+   "id": "org/knowledge-pool.json:38093",
    "file": "org/knowledge-pool.json",
-   "line": 38086,
+   "line": 38093,
    "words": [
     "\"The owner's 100 \\\"never\\\" items are in\","
    ],
@@ -39602,9 +39602,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:39234",
+   "id": "org/knowledge-pool.json:39241",
    "file": "org/knowledge-pool.json",
-   "line": 39234,
+   "line": 39241,
    "words": [
     "\"Model for \\\"fill it, do not describe it\\\": see...\","
    ],
@@ -39615,9 +39615,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:39242",
+   "id": "org/knowledge-pool.json:39249",
    "file": "org/knowledge-pool.json",
-   "line": 39242,
+   "line": 39249,
    "words": [
     "\"Smart production: what to use, what to refuse\","
    ],
@@ -39628,9 +39628,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:39410",
+   "id": "org/knowledge-pool.json:39417",
    "file": "org/knowledge-pool.json",
-   "line": 39410,
+   "line": 39417,
    "words": [
     "\"Rejected growth tactics: what we never do and w...\","
    ],
@@ -39641,9 +39641,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:39446",
+   "id": "org/knowledge-pool.json:39453",
    "file": "org/knowledge-pool.json",
-   "line": 39446,
+   "line": 39453,
    "words": [
     "\"Use it whenever a campaign idea must become cal...\","
    ],
@@ -39654,9 +39654,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:39495",
+   "id": "org/knowledge-pool.json:39502",
    "file": "org/knowledge-pool.json",
-   "line": 39495,
+   "line": 39502,
    "words": [
     "\"Use it when you must make or defend a judgement...\","
    ],
@@ -39667,24 +39667,11 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:40369",
+   "id": "org/knowledge-pool.json:40376",
    "file": "org/knowledge-pool.json",
-   "line": 40369,
+   "line": 40376,
    "words": [
     "\"Read when music and picture must lock: a film c...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/model-door.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:40533",
-   "file": "org/knowledge-pool.json",
-   "line": 40533,
-   "words": [
-    "\"Read when a film, a spot or a page video must b...\","
    ],
    "kinds": "all",
    "check": "code",
@@ -39697,6 +39684,19 @@
    "file": "org/knowledge-pool.json",
    "line": 40540,
    "words": [
+    "\"Read when a film, a spot or a page video must b...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:40547",
+   "file": "org/knowledge-pool.json",
+   "line": 40547,
+   "words": [
     "\"Read when a film or page must work for viewers...\","
    ],
    "kinds": "all",
@@ -39706,9 +39706,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:40860",
+   "id": "org/knowledge-pool.json:40867",
    "file": "org/knowledge-pool.json",
-   "line": 40860,
+   "line": 40867,
    "words": [
     "\"Read when a film must work muted, or needs a he...\","
    ],
@@ -39719,9 +39719,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:42888",
+   "id": "org/knowledge-pool.json:42895",
    "file": "org/knowledge-pool.json",
-   "line": 42888,
+   "line": 42895,
    "words": [
     "\"Read when a thing is rising and you must decide...\","
    ],
@@ -39732,9 +39732,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:42902",
+   "id": "org/knowledge-pool.json:42909",
    "file": "org/knowledge-pool.json",
-   "line": 42902,
+   "line": 42909,
    "words": [
     "\"Read when a thing is rising and you must say wh...\","
    ],
@@ -39745,9 +39745,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:42993",
+   "id": "org/knowledge-pool.json:43000",
    "file": "org/knowledge-pool.json",
-   "line": 42993,
+   "line": 43000,
    "words": [
     "\"Read when a thing is rising and you must say ho...\","
    ],
@@ -39758,9 +39758,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:43007",
+   "id": "org/knowledge-pool.json:43014",
    "file": "org/knowledge-pool.json",
-   "line": 43007,
+   "line": 43014,
    "words": [
     "\"Read when you must decide whether something is...\","
    ],
@@ -39771,9 +39771,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:43524",
+   "id": "org/knowledge-pool.json:43531",
    "file": "org/knowledge-pool.json",
-   "line": 43524,
+   "line": 43531,
    "words": [
     "\"Retrieved 2026-12-06. Quotes are at most 25 words.\","
    ],
@@ -39784,9 +39784,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:43645",
+   "id": "org/knowledge-pool.json:43652",
    "file": "org/knowledge-pool.json",
-   "line": 43645,
+   "line": 43652,
    "words": [
     "\"Retrieved 2026-12-10. Quotes are at most 25 words.\","
    ],
@@ -39797,9 +39797,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:43973",
+   "id": "org/knowledge-pool.json:43980",
    "file": "org/knowledge-pool.json",
-   "line": 43973,
+   "line": 43980,
    "words": [
     "\"Read when one master edit must leave as 9:16, 4...\","
    ],
@@ -39810,9 +39810,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44043",
+   "id": "org/knowledge-pool.json:44050",
    "file": "org/knowledge-pool.json",
-   "line": 44043,
+   "line": 44050,
    "words": [
     "\"Read when editing a piece that must work with t...\","
    ],
@@ -39823,9 +39823,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44283",
+   "id": "org/knowledge-pool.json:44290",
    "file": "org/knowledge-pool.json",
-   "line": 44283,
+   "line": 44290,
    "words": [
     "\"Read when the agent must write a script and the...\","
    ],
@@ -39836,24 +39836,11 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44339",
+   "id": "org/knowledge-pool.json:44346",
    "file": "org/knowledge-pool.json",
-   "line": 44339,
+   "line": 44346,
    "words": [
     "\"Read when a plan hits a fork and the agent must...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/model-door.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:44355",
-   "file": "org/knowledge-pool.json",
-   "line": 44355,
-   "words": [
-    "\"Generated by `npm run gen`. Do not edit by hand.\","
    ],
    "kinds": "all",
    "check": "code",
@@ -39892,7 +39879,7 @@
    "file": "org/knowledge-pool.json",
    "line": 44376,
    "words": [
-    "\"Generated by `npm run gen`. Do not edit by hand...\","
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
    ],
    "kinds": "all",
    "check": "code",
@@ -39905,7 +39892,7 @@
    "file": "org/knowledge-pool.json",
    "line": 44383,
    "words": [
-    "\"Generated by `npm run gen`. Do not edit by hand.\","
+    "\"Generated by `npm run gen`. Do not edit by hand...\","
    ],
    "kinds": "all",
    "check": "code",
@@ -39979,9 +39966,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44432",
+   "id": "org/knowledge-pool.json:44425",
    "file": "org/knowledge-pool.json",
-   "line": 44432,
+   "line": 44425,
    "words": [
     "\"Generated by `npm run gen`. Do not edit by hand.\","
    ],
@@ -40096,9 +40083,22 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44698",
+   "id": "org/knowledge-pool.json:44495",
    "file": "org/knowledge-pool.json",
-   "line": 44698,
+   "line": 44495,
+   "words": [
+    "\"Generated by `npm run gen`. Do not edit by hand.\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:44705",
+   "file": "org/knowledge-pool.json",
+   "line": 44705,
    "words": [
     "\"Use to plan or build a site that must reach the...\","
    ],
@@ -40109,9 +40109,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44754",
+   "id": "org/knowledge-pool.json:44761",
    "file": "org/knowledge-pool.json",
-   "line": 44754,
+   "line": 44761,
    "words": [
     "\"Use when a page must produce sign-ups, leads or...\","
    ],
@@ -40122,9 +40122,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44843",
+   "id": "org/knowledge-pool.json:44850",
    "file": "org/knowledge-pool.json",
-   "line": 44843,
+   "line": 44850,
    "words": [
     "\"never-ship-may-bend.md\": ["
    ],
@@ -40135,9 +40135,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:44844",
+   "id": "org/knowledge-pool.json:44851",
    "file": "org/knowledge-pool.json",
-   "line": 44844,
+   "line": 44851,
    "words": [
     "\"Never ship, and may bend for a reason\","
    ],
@@ -40148,9 +40148,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:45030",
+   "id": "org/knowledge-pool.json:45037",
    "file": "org/knowledge-pool.json",
-   "line": 45030,
+   "line": 45037,
    "words": [
     "\"Read when you must judge a site against the own...\","
    ],
@@ -40161,9 +40161,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:45036",
+   "id": "org/knowledge-pool.json:45043",
    "file": "org/knowledge-pool.json",
-   "line": 45036,
+   "line": 45043,
    "words": [
     "\"Showcase study: the sites we must beat\","
    ],
@@ -40174,9 +40174,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:46280",
+   "id": "org/knowledge-pool.json:46287",
    "file": "org/knowledge-pool.json",
-   "line": 46280,
+   "line": 46287,
    "words": [
     "\"Use when a site needs real-time 3D and you must...\","
    ],
@@ -40187,9 +40187,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:46449",
+   "id": "org/knowledge-pool.json:46456",
    "file": "org/knowledge-pool.json",
-   "line": 46449,
+   "line": 46456,
    "words": [
     "\"Scroll: native only, read and never taken over\","
    ],
@@ -40200,9 +40200,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:46473",
+   "id": "org/knowledge-pool.json:46480",
    "file": "org/knowledge-pool.json",
-   "line": 46473,
+   "line": 46480,
    "words": [
     "\"Use when a 3D, scroll or motion-heavy page must...\","
    ],
@@ -40213,9 +40213,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:46501",
+   "id": "org/knowledge-pool.json:46508",
    "file": "org/knowledge-pool.json",
-   "line": 46501,
+   "line": 46508,
    "words": [
     "\"Use for any site that must reach the level of t...\","
    ],
@@ -40226,9 +40226,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:47029",
+   "id": "org/knowledge-pool.json:47036",
    "file": "org/knowledge-pool.json",
-   "line": 47029,
+   "line": 47036,
    "words": [
     "\"A three-page site where one 3D scene never relo...\","
    ],
@@ -40239,24 +40239,11 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:47221",
+   "id": "org/knowledge-pool.json:47228",
    "file": "org/knowledge-pool.json",
-   "line": 47221,
+   "line": 47228,
    "words": [
     "\"Technique only, never copies. Each entry record...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/model-door.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:47446",
-   "file": "org/knowledge-pool.json",
-   "line": 47446,
-   "words": [
-    "\"The web never list (part 2: Motion, Copy, Tech,...\","
    ],
    "kinds": "all",
    "check": "code",
@@ -40268,6 +40255,19 @@
    "id": "org/knowledge-pool.json:47453",
    "file": "org/knowledge-pool.json",
    "line": 47453,
+   "words": [
+    "\"The web never list (part 2: Motion, Copy, Tech,...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
+   "id": "org/knowledge-pool.json:47460",
+   "file": "org/knowledge-pool.json",
+   "line": 47460,
    "words": [
     "\"The web never list (part 1: Layout, Surface, Im...\","
    ],
@@ -40353,9 +40353,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:983",
+   "id": "org/ledger-scope.json:984",
    "file": "org/ledger-scope.json",
-   "line": 983,
+   "line": 984,
    "words": [
     "\"never state one without it.\""
    ],
@@ -40367,9 +40367,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:990",
+   "id": "org/ledger-scope.json:991",
    "file": "org/ledger-scope.json",
-   "line": 990,
+   "line": 991,
    "words": [
     "\"Make each piece at the size its destinations really show, ",
     "never\","
@@ -40382,9 +40382,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1010",
+   "id": "org/ledger-scope.json:1011",
    "file": "org/ledger-scope.json",
-   "line": 1010,
+   "line": 1011,
    "words": [
     "\"Do not put a floating plate behind text over a picture.\""
    ],
@@ -40396,9 +40396,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1025",
+   "id": "org/ledger-scope.json:1026",
    "file": "org/ledger-scope.json",
-   "line": 1025,
+   "line": 1026,
    "words": [
     "\"Edit film; never ship raw generated footage alone.\""
    ],
@@ -40410,9 +40410,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1032",
+   "id": "org/ledger-scope.json:1033",
    "file": "org/ledger-scope.json",
-   "line": 1032,
+   "line": 1033,
    "words": [
     "\"Propose Arabic content only when the client's own pages ",
     "already\","
@@ -40425,9 +40425,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1037",
+   "id": "org/ledger-scope.json:1038",
    "file": "org/ledger-scope.json",
-   "line": 1037,
+   "line": 1038,
    "words": [
     "\"Never show the client how the work was made: no agent ",
     "counts, no\","
@@ -40440,9 +40440,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1044",
+   "id": "org/ledger-scope.json:1045",
    "file": "org/ledger-scope.json",
-   "line": 1044,
+   "line": 1045,
    "words": [
     "\"Never ask the client what can be found: read their ",
     "website and\","
@@ -40455,9 +40455,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1048",
+   "id": "org/ledger-scope.json:1049",
    "file": "org/ledger-scope.json",
-   "line": 1048,
+   "line": 1049,
    "words": [
     "\"Ask the client only the five set questions; never ask for ",
     "figures\","
@@ -40470,9 +40470,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1071",
+   "id": "org/ledger-scope.json:1072",
    "file": "org/ledger-scope.json",
-   "line": 1071,
+   "line": 1072,
    "words": [
     "\"Never rely on a native Arabic speaker; the agents own ",
     "Arabic\","
@@ -40485,9 +40485,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1093",
+   "id": "org/ledger-scope.json:1094",
    "file": "org/ledger-scope.json",
-   "line": 1093,
+   "line": 1094,
    "words": [
     "\"Never say \\\"we cannot deliver\\\"; there is no excuse, find ",
     "the way.\""
@@ -40500,9 +40500,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1096",
+   "id": "org/ledger-scope.json:1097",
    "file": "org/ledger-scope.json",
-   "line": 1096,
+   "line": 1097,
    "words": [
     "\"Get it right the first time: weak quality is strictly ",
     "forbidden,\","
@@ -40515,9 +40515,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1107",
+   "id": "org/ledger-scope.json:1108",
    "file": "org/ledger-scope.json",
-   "line": 1107,
+   "line": 1108,
    "words": [
     "\"Assume no human is in the loop: find an automated ",
     "solution, never\","
@@ -40530,9 +40530,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1120",
+   "id": "org/ledger-scope.json:1121",
    "file": "org/ledger-scope.json",
-   "line": 1120,
+   "line": 1121,
    "words": [
     "\"needed, collect it all, never come back for it.\""
    ],
@@ -40544,9 +40544,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1143",
+   "id": "org/ledger-scope.json:1144",
    "file": "org/ledger-scope.json",
-   "line": 1143,
+   "line": 1144,
    "words": [
     "\"Use the client's trade licence only to issue the invoice, ",
     "never to\","
@@ -40559,9 +40559,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1147",
+   "id": "org/ledger-scope.json:1148",
    "file": "org/ledger-scope.json",
-   "line": 1147,
+   "line": 1148,
    "words": [
     "\"Escalate nothing to the owner; senior agents answer. ",
     "Never plainly\","
@@ -40574,9 +40574,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1160",
+   "id": "org/ledger-scope.json:1161",
    "file": "org/ledger-scope.json",
-   "line": 1160,
+   "line": 1161,
    "words": [
     "\"never templates or plain static pages.\""
    ],
@@ -40588,9 +40588,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1176",
+   "id": "org/ledger-scope.json:1177",
    "file": "org/ledger-scope.json",
-   "line": 1176,
+   "line": 1177,
    "words": [
     "\"Keep ad spend a separate budget, never part of our ",
     "prices; ask the\","
@@ -40603,9 +40603,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1208",
+   "id": "org/ledger-scope.json:1209",
    "file": "org/ledger-scope.json",
-   "line": 1208,
+   "line": 1209,
    "words": [
     "\"Decide copy and design by best practice; never ask the ",
     "owner to\","
@@ -40618,9 +40618,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1213",
+   "id": "org/ledger-scope.json:1214",
    "file": "org/ledger-scope.json",
-   "line": 1213,
+   "line": 1214,
    "words": [
     "\"expensive look. Never claim a human review team.\""
    ],
@@ -40632,9 +40632,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1219",
+   "id": "org/ledger-scope.json:1220",
    "file": "org/ledger-scope.json",
-   "line": 1219,
+   "line": 1220,
    "words": [
     "\"Name the search service SEO and GEO, never \\\"AI ",
     "search\\\".\""
@@ -40647,9 +40647,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1232",
+   "id": "org/ledger-scope.json:1233",
    "file": "org/ledger-scope.json",
-   "line": 1232,
+   "line": 1233,
    "words": [
     "\"Never build 2D dashboard boxes, mock browser windows, ",
     "pill buttons\","
@@ -40662,9 +40662,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1240",
+   "id": "org/ledger-scope.json:1241",
    "file": "org/ledger-scope.json",
-   "line": 1240,
+   "line": 1241,
    "words": [
     "\"Write copy like an editorial director (2-4 word ",
     "headlines, never\","
@@ -40677,9 +40677,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1334",
+   "id": "org/ledger-scope.json:1335",
    "file": "org/ledger-scope.json",
-   "line": 1334,
+   "line": 1335,
    "words": [
     "\"Never copy a reference site and swap colours and logo; ",
     "raise the\","
@@ -40692,27 +40692,12 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1369",
+   "id": "org/ledger-scope.json:1370",
    "file": "org/ledger-scope.json",
-   "line": 1369,
+   "line": 1370,
    "words": [
     "\"Never make anything whose visuals fall below the ",
     "reference list;\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/lead-scripts.test.mjs",
-    "tools/ledger-scope.test.mjs"
-   ]
-  },
-  {
-   "id": "org/ledger-scope.json:1381",
-   "file": "org/ledger-scope.json",
-   "line": 1381,
-   "words": [
-    "\"Ask the sector as an open question; never show the sector ",
-    "list;\","
    ],
    "kinds": "all",
    "check": "code",
@@ -40726,6 +40711,21 @@
    "file": "org/ledger-scope.json",
    "line": 1382,
    "words": [
+    "\"Ask the sector as an open question; never show the sector ",
+    "list;\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:1383",
+   "file": "org/ledger-scope.json",
+   "line": 1383,
+   "words": [
     "\"never refuse an order for being outside it.\""
    ],
    "kinds": "all",
@@ -40736,9 +40736,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1386",
+   "id": "org/ledger-scope.json:1387",
    "file": "org/ledger-scope.json",
-   "line": 1386,
+   "line": 1387,
    "words": [
     "\"permit numbers as given, never as a compliance claim.\""
    ],
@@ -40750,9 +40750,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1389",
+   "id": "org/ledger-scope.json:1390",
    "file": "org/ledger-scope.json",
-   "line": 1389,
+   "line": 1390,
    "words": [
     "\"Never translate a logo or wordmark into Arabic.\""
    ],
@@ -40764,9 +40764,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1416",
+   "id": "org/ledger-scope.json:1417",
    "file": "org/ledger-scope.json",
-   "line": 1416,
+   "line": 1417,
    "words": [
     "\"Work to a far higher mentality: every output must beat ",
     "the best\","
@@ -40779,9 +40779,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1428",
+   "id": "org/ledger-scope.json:1429",
    "file": "org/ledger-scope.json",
-   "line": 1428,
+   "line": 1429,
    "words": [
     "\"Never host client sites; deliver a zip and help with the ",
     "link-up\","
@@ -40794,9 +40794,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1497",
+   "id": "org/ledger-scope.json:1498",
    "file": "org/ledger-scope.json",
-   "line": 1497,
+   "line": 1498,
    "words": [
     "\"Never sell, register or resell domains, or host; guide ",
     "the client\","
@@ -40809,9 +40809,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1501",
+   "id": "org/ledger-scope.json:1502",
    "file": "org/ledger-scope.json",
-   "line": 1501,
+   "line": 1502,
    "words": [
     "\"Follow the banned UI/UX and visual patterns (layout, ",
     "colour, type,\","
@@ -40824,9 +40824,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1509",
+   "id": "org/ledger-scope.json:1510",
    "file": "org/ledger-scope.json",
-   "line": 1509,
+   "line": 1510,
    "words": [
     "\"Add the 200 banned patterns (layout, type, colour, ",
     "artwork, icons,\","
@@ -40839,9 +40839,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1521",
+   "id": "org/ledger-scope.json:1522",
    "file": "org/ledger-scope.json",
-   "line": 1521,
+   "line": 1522,
    "words": [
     "\"Serve UAE businesses of every size; never narrow our own ",
     "audience\","
@@ -40854,9 +40854,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1546",
+   "id": "org/ledger-scope.json:1547",
    "file": "org/ledger-scope.json",
-   "line": 1546,
+   "line": 1547,
    "words": [
     "\"Never describe MubinFlow products as only CRM or ERP.\""
    ],
@@ -40868,9 +40868,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1579",
+   "id": "org/ledger-scope.json:1580",
    "file": "org/ledger-scope.json",
-   "line": 1579,
+   "line": 1580,
    "words": [
     "\"Reply to comments and DMs in the ads service only, never ",
     "in the\","
@@ -40883,9 +40883,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1593",
+   "id": "org/ledger-scope.json:1594",
    "file": "org/ledger-scope.json",
-   "line": 1593,
+   "line": 1594,
    "words": [
     "\"Never offer 4K as an export choice; when a client asks ",
     "for 4K,\","
@@ -40898,9 +40898,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1598",
+   "id": "org/ledger-scope.json:1599",
    "file": "org/ledger-scope.json",
-   "line": 1598,
+   "line": 1599,
    "words": [
     "\"editor or unlimited changes; never promise one.\""
    ],
@@ -40912,9 +40912,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1602",
+   "id": "org/ledger-scope.json:1603",
    "file": "org/ledger-scope.json",
-   "line": 1602,
+   "line": 1603,
    "words": [
     "\"studio meetings; never promise either.\""
    ],
@@ -40926,9 +40926,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1615",
+   "id": "org/ledger-scope.json:1616",
    "file": "org/ledger-scope.json",
-   "line": 1615,
+   "line": 1616,
    "words": [
     "\"goes back with what to change and never counts as ",
     "passed.\""
@@ -40941,9 +40941,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1626",
+   "id": "org/ledger-scope.json:1627",
    "file": "org/ledger-scope.json",
-   "line": 1626,
+   "line": 1627,
    "words": [
     "\"Never use a \\\"general\\\" sector: name the client's real ",
     "sector and\","
@@ -40956,9 +40956,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1630",
+   "id": "org/ledger-scope.json:1631",
    "file": "org/ledger-scope.json",
-   "line": 1630,
+   "line": 1631,
    "words": [
     "\"Take no change orders and never set or adjust a price by ",
     "hand;\","
@@ -40971,9 +40971,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1642",
+   "id": "org/ledger-scope.json:1643",
    "file": "org/ledger-scope.json",
-   "line": 1642,
+   "line": 1643,
    "words": [
     "\"Treat reference video reports as ways of thinking, ",
     "never\","
@@ -40986,9 +40986,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1704",
+   "id": "org/ledger-scope.json:1705",
    "file": "org/ledger-scope.json",
-   "line": 1704,
+   "line": 1705,
    "words": [
     "\"Read public profiles our own way first; use ",
     "ScrapeCreators only if\","
@@ -41001,9 +41001,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1812",
+   "id": "org/ledger-scope.json:1813",
    "file": "org/ledger-scope.json",
-   "line": 1812,
+   "line": 1813,
    "words": [
     "\"I cannot keep on mentioning case by case: the agency must ",
     "think as\","
@@ -41016,9 +41016,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1891",
+   "id": "org/ledger-scope.json:1892",
    "file": "org/ledger-scope.json",
-   "line": 1891,
+   "line": 1892,
    "words": [
     "\"Each agent's knowledge must be sufficient (add from ",
     "GitHub or\","
@@ -41031,9 +41031,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1932",
+   "id": "org/ledger-scope.json:1933",
    "file": "org/ledger-scope.json",
-   "line": 1932,
+   "line": 1933,
    "words": [
     "\"If something is declined, the reason must be clear and a ",
     "way\","
@@ -41046,9 +41046,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1938",
+   "id": "org/ledger-scope.json:1939",
    "file": "org/ledger-scope.json",
-   "line": 1938,
+   "line": 1939,
    "words": [
     "\"The agent who sets up and runs the campaigns must master ",
     "Meta's\","
@@ -41061,9 +41061,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1980",
+   "id": "org/ledger-scope.json:1981",
    "file": "org/ledger-scope.json",
-   "line": 1980,
+   "line": 1981,
    "words": [
     "\"Do not copy the reference websites and just change the ",
     "colours and\","
@@ -41076,9 +41076,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2024",
+   "id": "org/ledger-scope.json:2025",
    "file": "org/ledger-scope.json",
-   "line": 2024,
+   "line": 2025,
    "words": [
     "\"The intake agent never shows the client a list of the ",
     "sectors we\","
@@ -41091,9 +41091,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2030",
+   "id": "org/ledger-scope.json:2031",
    "file": "org/ledger-scope.json",
-   "line": 2030,
+   "line": 2031,
    "words": [
     "\"The owner has never seen \\\"Nike\\\" written in Arabic.\""
    ],
@@ -41105,9 +41105,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2093",
+   "id": "org/ledger-scope.json:2094",
    "file": "org/ledger-scope.json",
-   "line": 2093,
+   "line": 2094,
    "words": [
     "\"Logo blacklist: 150 things top brands never do in logo ",
     "design, in\","
@@ -41120,9 +41120,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2102",
+   "id": "org/ledger-scope.json:2103",
    "file": "org/ledger-scope.json",
-   "line": 2102,
+   "line": 2103,
    "words": [
     "\"Business card blacklist: 100 things top brands never do ",
     "in card\","
@@ -41135,9 +41135,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2112",
+   "id": "org/ledger-scope.json:2113",
    "file": "org/ledger-scope.json",
-   "line": 2112,
+   "line": 2113,
    "words": [
     "\"Avoid the 100 things top brands never do in SEO and GEO ",
     "(the\","
