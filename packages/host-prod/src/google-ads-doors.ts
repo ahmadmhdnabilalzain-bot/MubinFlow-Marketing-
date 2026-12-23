@@ -1,0 +1,128 @@
+// The Google Ads doors of the ads order, over the host's own parts:
+// the client's chosen account among the linked accounts, the campaign
+// writer, and the figures and pause read from the same account. Google
+// is taken out of Zernio's hands only when the `google-ads` connector is
+// on; otherwise every door is as it was.
+import { adsRead } from "@payroll/marketing-connect-google";
+import {
+  ADS_ORDER_STATE, type AdsAccountsPort, type AdsPorts, type AdsRunPort,
+  type AdsState,
+} from "@payroll/marketing-worker-service";
+import type { ProdHost } from "./build";
+import { adsFormStore } from "./ads-form";
+import { pgRecords } from "./kv";
+import { openGads } from "./google-ads-session";
+import { readerOptions, type GadsDeps } from "./google-ads-reader";
+import {
+  BUILT, googleCampaignPort, switchGads, type GadsBuiltRecord,
+  type GadsPortDeps,
+} from "./google-ads-port";
+
+export const gadsOf = (h: ProdHost): GadsDeps | undefined =>
+  (h.built.signIn["google-ads"] as { deps?: GadsDeps } | undefined)?.deps;
+
+export function gadsPortDeps(h: ProdHost, gads: GadsDeps): GadsPortDeps {
+  const rec = pgRecords(h.db, h.time.iso);
+  const forms = adsFormStore(h.db, h.time.iso);
+  return { gads, records: rec, form: (o) => forms.read(o),
+    startDay: async (c, o) => (await rec.get<AdsState>(ADS_ORDER_STATE,
+      `${c}/${o}`))?.plan?.startDate };
+}
+
+/** A disconnect pauses the campaigns we made, while we still can. */
+export function wireGoogleAds(h: ProdHost): void {
+  const gads = gadsOf(h);
+  if (!gads) return;
+  const d = gadsPortDeps(h, gads);
+  gads.beforeUnlink = async (client) => {
+    for (const x of await d.records.list<GadsBuiltRecord>(BUILT,
+      `${client}/`)) {
+      const id = x.key.split("/").pop()!;
+      await switchGads(d, client, x.value.order, id, "PAUSED")
+        .catch(() => undefined);
+    }
+  };
+}
+
+function accounts(h: ProdHost, gads: GadsDeps,
+  base: AdsAccountsPort): AdsAccountsPort {
+  const agency = h.config.vendors.zernio.agencyAccountIds;
+  return {
+    async linked(client, order) {
+      const rest = (await base.linked(client, order))
+        .filter((a) => a.platform !== "google");
+      const o = await openGads(gads, client);
+      const id = o.ok ? o.session.customer : undefined;
+      if (!o.ok || !id) return rest;
+      return [...rest, { platform: "google", accountId: id,
+        adAccountId: id, username: o.record.accountLabelData ?? id,
+        owned: !agency.includes(id) }];
+    },
+    async connectUrl(client, order, platform) {
+      if (platform !== "google") {
+        return base.connectUrl(client, order, platform);
+      }
+      return `${new URL(h.config.app!.origin).origin}`
+        + "/client/connect/google-ads";
+    },
+  };
+}
+
+function run(d: GadsPortDeps, base: AdsRunPort): AdsRunPort {
+  const days = async (client: string, from: string, to: string) => {
+    const o = await openGads(d.gads, client);
+    if (!o.ok || !o.session.customer) throw new Error("google: no ad "
+      + "account is linked and chosen");
+    const r = await adsRead(readerOptions(d.gads, o.ref, client, true))
+      .daily(client, { customer: o.session.customer, startDate: from,
+        endDate: to, pages: 10 });
+    if (!r.ok) throw new Error(`google: ${r.message}`);
+    return r.items as { campaignId: string; costMicros: number;
+      conversions: number; clicks: number; impressions: number }[];
+  };
+  const mine = async (client: string, order: string, id: string,
+    day: string) => {
+    const made = await d.records.get<GadsBuiltRecord>(BUILT,
+      `${client}/${id}`);
+    if (made?.order !== order) throw new Error("google: not a campaign "
+      + "of this order");
+    return (await days(client, day, day)).filter((x) => x.campaignId === id);
+  };
+  const sum = <T>(xs: T[], f: (x: T) => number) =>
+    xs.reduce((a, x) => a + f(x), 0);
+  return {
+    spend: async (c, o, x, id, day) => {
+      if (x !== "google") return base.spend(c, o, x, id, day);
+      const rows = await mine(c, o, id, day);
+      return { spentAed: sum(rows, (r) => r.costMicros) / 1e6,
+        results: sum(rows, (r) => r.conversions) };
+    },
+    insights: async (c, o, x, id, day) => {
+      if (x !== "google") return base.insights!(c, o, x, id, day);
+      const rows = await mine(c, o, id, day);
+      return { clicks: sum(rows, (r) => r.clicks),
+        impressions: sum(rows, (r) => r.impressions) };
+    },
+    pause: async (c, o, x, id) => x !== "google" ? base.pause(c, o, x, id)
+      : switchGads(d, c, o, id, "PAUSED"),
+    totals: async (c, o, x, from, to) => {
+      if (x !== "google") return base.totals(c, o, x, from, to);
+      const rows = await days(c, from, to);
+      // Google gives no reach for search ads
+      return { spendAed: sum(rows, (r) => r.costMicros) / 1e6, reach: 0,
+        clicks: sum(rows, (r) => r.clicks),
+        results: sum(rows, (r) => r.conversions) };
+    },
+  };
+}
+
+/** The order's doors with Google's own where the connector is on. */
+export function withGoogleAds(h: ProdHost, ports: Pick<AdsPorts,
+  "accounts" | "run" | "writers">) {
+  const gads = gadsOf(h);
+  if (!gads) return ports;
+  const d = gadsPortDeps(h, gads);
+  return { accounts: accounts(h, gads, ports.accounts),
+    run: run(d, ports.run),
+    writers: { google: googleCampaignPort(d), ...ports.writers } };
+}

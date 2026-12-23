@@ -28,7 +28,8 @@ function timeline() {
   return r.timeline;
 }
 
-type Seen = { calls: string[]; headers: string[]; body?: any };
+type Seen = { calls: string[]; headers: string[]; body?: any;
+  job?: Uint8Array | undefined };
 
 /** RunPod scripted; a pod that `works` writes the runner's results. */
 function rig(env: Env, works: boolean) {
@@ -38,6 +39,8 @@ function rig(env: Env, works: boolean) {
     seen.headers.push([...r.headers.keys()].join(","));
     if (r.method === "POST") {
       seen.body = await r.json();
+      // as the pod reads it, before it is deleted
+      seen.job = env.BUCKET.m.get("jobs/job1/job.json");
       if (works) await finishPod(env, seen.body.env.JOB_URL);
       return Response.json({ id: "pod1", cost: 0.36,
         gpu: { id: seen.body.gpu.id } });
@@ -93,12 +96,11 @@ describe("the remote Blender engine", () => {
 
   it("sends the job with the pod's paths, not the local ones", async () => {
     const env = await fakeEnv();
-    const { http } = rig(env, true);
+    const { seen, http } = rig(env, true);
     const e = await engine(env, http);
     await e.render(timeline(), { base: "/", work: path.join(dir, "w2"),
       mode: "final" });
-    const job = JSON.parse(new TextDecoder().decode(
-      env.BUCKET.m.get("jobs/job1/job.json")));
+    const job = JSON.parse(new TextDecoder().decode(seen.job));
     expect(job.clips[0].file).toBe("/work/in/0-a.mp4");
     expect(job.out).toBe("/work/out/film.raw.mp4");
     expect(JSON.stringify(job)).not.toContain(dir);

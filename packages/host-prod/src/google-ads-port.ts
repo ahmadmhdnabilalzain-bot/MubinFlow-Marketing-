@@ -1,0 +1,129 @@
+// The Google door of the ads order: `AdsCampaignPort` over the Google
+// Ads writer of `connect-google`, in the client's own account. `build`
+// makes a search campaign PAUSED, within the plan's daily budget, with
+// its last day set; `start` is the only way on and needs the client's
+// signed-in approval of the money. The words and searches are the ones
+// the client wrote on the connect screen. A plan that cannot be built
+// says why and nothing is made. Money is whole dirhams.
+import { createHash } from "node:crypto";
+import {
+  createAdsStatus, createAdsWriter, type Plan,
+} from "@payroll/marketing-connect-google";
+import type { MarketingAdsForm } from "@payroll/contract";
+import type {
+  AdsBuilt, AdsBuildAnswer, AdsCampaignPort, AdsMoneyApproval,
+  AdsPlatformPlan, ServiceRecords,
+} from "@payroll/marketing-worker-service";
+import { planFault } from "./ads-ports-meta";
+import { openGads, type GadsSession } from "./google-ads-session";
+import { readerOptions, type GadsDeps } from "./google-ads-reader";
+
+export const BUILT = "google-ads-built";
+export type GadsBuiltRecord = { order: string; customer: string;
+  campaign: string; ads: string[] };
+
+/** The UAE and its two languages, as Google's constants. */
+const UAE = "2784";
+const LANGUAGE = { english: "1000", "modern-standard-arabic": "1019",
+  "emirati-arabic": "1019" } as const;
+const EMIRATES = 7;
+
+export type GadsPortDeps = { gads: GadsDeps; records: ServiceRecords;
+  form(order: string): Promise<MarketingAdsForm | undefined>;
+  startDay(client: string, order: string): Promise<string | undefined> };
+
+const no = (why: string): AdsBuildAnswer => ({ ok: false, why });
+const plusDays = (day: string, n: number) => new Date(
+  Date.parse(`${day}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
+
+/** Why this link and form cannot take the plan, or the plan itself. */
+export function googlePlan(s: GadsSession, form: MarketingAdsForm,
+  order: string, p: AdsPlatformPlan, startDay: string):
+{ ok: true; plan: Plan } | { ok: false; why: string } {
+  const account = s.accounts.find((a) => a.id === s.customer);
+  if (!account || account.id !== p.adAccountId) return { ok: false,
+    why: "the plan names another Google Ads account than the one chosen" };
+  if (account.currency !== "AED") return { ok: false,
+    why: "the Google Ads account is not in dirhams" };
+  const w = s.words;
+  if (!w) return { ok: false, why: "the client has not written the words "
+    + "of the search ad and the searches it shows for" };
+  if (new Set(form.emirates).size < EMIRATES && !w.wholeUae) return {
+    ok: false, why: "Google search ads reach the whole UAE here, and the "
+      + "client has not agreed to that" };
+  const key = createHash("sha256").update(order).digest("hex").slice(0, 8);
+  return { ok: true, plan: { customer: account.id, currency: "AED",
+    negatives: [], campaign: { name: `MubinFlow ${key}`,
+      dailyBudget: p.dailyAed, bidding: "MAXIMIZE_CLICKS",
+      locations: [UAE], languages: [...new Set(form.languages
+        .map((l) => LANGUAGE[l]))], endDate: plusDays(startDay,
+        p.days - 1) },
+    adGroups: [{ name: "Searches", keywords: w.keywords.map((text) =>
+      ({ text, match: "PHRASE" as const })), ads: [{
+      headlines: w.headlines, descriptions: w.descriptions,
+      finalUrl: w.finalUrl }] }] } };
+}
+
+async function build(d: GadsPortDeps, client: string, order: string,
+  p: AdsPlatformPlan): Promise<AdsBuildAnswer> {
+  if (p.platform !== "google") return no("this door builds Google Ads");
+  const fault = planFault(p);
+  if (fault) return no(fault);
+  const o = await openGads(d.gads, client);
+  if (!o.ok) return no(o.message);
+  const form = await d.form(order);
+  if (!form || form.client !== client) return no("no ads form on the order");
+  const day = await d.startDay(client, order);
+  if (!day) return no("the order has no stored start");
+  const made = googlePlan(o.session, form, order, p, day);
+  if (!made.ok) return no(made.why);
+  const writer = createAdsWriter({ ...readerOptions(d.gads, o.ref, client,
+    true), store: d.gads.store, client });
+  const r = await writer.create(made.plan, { dailyBudget: p.dailyAed,
+    currency: "AED" }, `${client}/${order}/${p.dailyAed}/${p.days}/${day}`);
+  if (!r.ok) return no(r.message);
+  const { campaign, resources } = r.written;
+  if (!campaign) return no("Google named no campaign");
+  const id = campaign.split("/").pop()!;
+  await d.records.put(BUILT, `${client}/${id}`, { order,
+    customer: made.plan.customer, campaign,
+    ads: resources.filter((x) => x.includes("/adGroupAds/")) } satisfies
+    GadsBuiltRecord);
+  const built: AdsBuilt = { platform: "google", campaignId: id,
+    status: "paused", dailyAed: p.dailyAed, totalAed: p.totalAed };
+  return { ok: true, built };
+}
+
+/** Sets the status of a campaign this order made. */
+export async function switchGads(d: GadsPortDeps, client: string,
+  order: string, campaignId: string, status: "ENABLED" | "PAUSED") {
+  const made = await d.records.get<GadsBuiltRecord>(BUILT,
+    `${client}/${campaignId}`);
+  if (!made || made.order !== order) throw new Error("google: not a "
+    + "campaign of this order");
+  const o = await openGads(d.gads, client);
+  if (!o.ok) throw new Error(`google: ${o.message}`);
+  // never in another account than the one it was built in
+  const r = await createAdsStatus(readerOptions(d.gads, o.ref, client,
+    true))({ customer: made.customer, campaign: made.campaign,
+    ...(status === "ENABLED" ? { ads: made.ads } : {}) }, status);
+  if (!r.ok) throw new Error(`google: the campaign was not ${status
+    === "PAUSED" ? "paused" : "started"}: ${r.message}`);
+}
+
+async function start(d: GadsPortDeps, client: string, order: string,
+  built: AdsBuilt, approval: AdsMoneyApproval) {
+  if (approval.how !== "client-signed-in"
+    || !(approval.totalAed >= built.totalAed)) {
+    throw new Error("no approval of the client for this campaign");
+  }
+  await switchGads(d, client, order, built.campaignId, "ENABLED");
+}
+
+export function googleCampaignPort(d: GadsPortDeps): AdsCampaignPort {
+  return {
+    build: (client, order, p) => build(d, client, order, p),
+    start: (client, order, built, approval) =>
+      start(d, client, order, built, approval),
+  };
+}

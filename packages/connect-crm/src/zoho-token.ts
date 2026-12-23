@@ -13,6 +13,8 @@ const ACCOUNTS = new RegExp("^https://accounts\\.(zoho\\.(com|eu|in|jp|"
   + "com\\.au|com\\.cn)|zohocloud\\.ca)$");
 /** Renew this long before the end. */
 const EARLY_MS = 5 * 60_000;
+/** How long a refused grant is left alone. */
+const AGAIN_MS = 86_400_000;
 const AGAIN = "Zoho would not renew the connection to your CRM. A person "
   + "needs to check it and, if need be, connect Zoho CRM again.";
 const PARTS = ["refreshToken", "clientId", "clientSecret"] as const;
@@ -85,8 +87,16 @@ export async function zohoKey(ctx: CrmCtx, client: string,
   if (have && have.grant === value && now < have.until - EARLY_MS) {
     return marketingOk({ key: have.access });
   }
+  const no = ctx.zohoRefused.get(client);
+  if (no && no.grant === value && now < no.until) {
+    return marketingRefuse("token-lapsed", no.why);
+  }
   const a = await ask(ctx, g);
-  if (!a.ok) return a;
+  if (!a.ok) {
+    if (a.code === "token-lapsed") ctx.zohoRefused.set(client,
+      { grant: value, until: now + AGAIN_MS, why: a.message });
+    return a;
+  }
   ctx.known.add(a.access);
   ctx.zoho.set(client, { access: a.access, grant: value,
     until: now + a.seconds * 1000 });

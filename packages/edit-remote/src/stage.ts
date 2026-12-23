@@ -7,7 +7,9 @@ import type { Gateway } from "./gateway";
 export const POD = { work: "/work", out: "/work/out" };
 
 /** The gateway keys of the client media a job put or will receive. */
-export type Media = { in: string[]; out: string[] };
+export type Media = { in: string[]; out: string[];
+  /** Records the lists, so a killed run's media is found again. */
+  save?: () => void };
 
 export type Staged = { remote: Map<string, string>;
   inputs: { path: string; url: string }[] };
@@ -22,6 +24,7 @@ export async function stageFiles(gw: Gateway, id: string,
       .replace(/[^A-Za-z0-9._-]/g, "_")}`;
     // listed before the upload: a half-made one is removed too
     media.in.push(`jobs/${id}/in/${name}`);
+    media.save?.();
     await gw.put(`jobs/${id}/in/${name}`, fs.readFileSync(f));
     remote.set(f, `${POD.work}/in/${name}`);
     inputs.push({ path: `${POD.work}/in/${name}`,
@@ -40,6 +43,11 @@ export async function stageManifest(gw: Gateway, id: string,
   s: Staged, job: object, stills: number[], media: Media):
   Promise<string> {
   const jobKey = `jobs/${id}/job.json`;
+  // the job and manifest hold the client's words and addresses too
+  media.in.push(jobKey, `jobs/${id}/manifest.json`);
+  media.out.push(`jobs/${id}/out/report.json`,
+    `jobs/${id}/out/status.json`);
+  media.save?.();
   await gw.put(jobKey, JSON.stringify(job));
   const put = (name: string) => gw.sign(`jobs/${id}/out/${name}`, "PUT");
   media.out.push(`jobs/${id}/out/film.mp4`);
@@ -66,7 +74,7 @@ export async function unstage(gw: Gateway, keys: string[]):
   Promise<string | null> {
   const left: string[] = [];
   for (const k of keys) {
-    try { await gw.wipe(k); } catch { left.push(k); }
+    try { await gw.remove(k); } catch { left.push(k); }
   }
   if (left.length === 0) return null;
   const said = `client media NOT removed from the gateway: ${

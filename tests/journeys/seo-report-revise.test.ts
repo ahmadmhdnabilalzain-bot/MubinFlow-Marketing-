@@ -149,7 +149,7 @@ describe("seo-geo: report, revision, next month", () => {
     const { ask, calls } = recorded();
     const out = mkdtempSync(path.join(tmpdir(), "seo-rr-"));
     const wiring = { env: {}, search: searchWiring({ ask, out,
-      rules: RULES, maxPages: 4, gapMs: 0 }) };
+      rules: RULES, maxPages: 4, gapMs: 0, allowLocal: true }) };
     w.h.useStartOrder(orderStarter(w.h, await machinesOf(w.h, wiring,
       "journey")));
     const env = jobsEnv(w.h, wiring as never, "journey");

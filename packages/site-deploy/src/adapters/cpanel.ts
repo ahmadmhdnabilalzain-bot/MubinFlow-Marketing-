@@ -24,7 +24,30 @@ const utf8 = (bytes: Uint8Array): string | null => {
   } catch { return null; }
 };
 
+/** cPanel answers a file's content as text. A page in another charset
+ * is asked again as Latin-1, where each byte is one letter; if that is
+ * not honoured the copy is not the file and is never written back. */
+async function exact(read: (more: Record<string, string>) =>
+  Promise<Record<string, unknown>>): Promise<{ bytes: Uint8Array;
+  faithful: boolean }> {
+  const first = await read({});
+  const text = str(first["content"]);
+  const said = str(first["from_charset"]).toLowerCase();
+  if (!text.includes("\uFFFD")
+    && /^(|utf-?8|us-ascii|_detect_)$/.test(said)) {
+    return { bytes: enc(text), faithful: true };
+  }
+  const raw = await read({ from_charset: "ISO-8859-1", to_charset: "UTF-8" });
+  const latin = str(raw["content"]);
+  const honoured = /^(iso-8859-1|latin1)$/i.test(str(raw["from_charset"]))
+    && [...latin].every((c) => c.charCodeAt(0) < 256);
+  return honoured ? { faithful: true,
+    bytes: Uint8Array.from(latin, (c) => c.charCodeAt(0)) }
+    : { bytes: enc(text), faithful: false };
+}
+
 function cpanelOps(o: CpanelOptions): FileOps {
+  const unfaithful = new Set<string>();
   const f = o.facts;
   const base = `https://${f["host"]}:2083/execute`;
   const headers = { authorization:
@@ -48,10 +71,13 @@ function cpanelOps(o: CpanelOptions): FileOps {
         str(x["file"]) + (str(x["type"]) === "dir" ? "/" : ""));
     },
     async read(p) {
-      const d = obj(await data(q("Fileman/get_file_content", split(p))));
-      return enc(str(d["content"]));
+      const got = await exact(async (more) => obj(await data(
+        q("Fileman/get_file_content", { ...split(p), ...more }))));
+      if (got.faithful) unfaithful.delete(p);
+      else unfaithful.add(p);
+      return got.bytes;
     },
-    faithful: (p) => TEXT.test(p),
+    faithful: (p) => TEXT.test(p) && !unfaithful.has(p),
     async write(p, bytes) {
       const { dir, file } = split(p);
       const content = TEXT.test(p) ? utf8(bytes) : null;

@@ -57,9 +57,8 @@ on future works, and a work made for another may belong to that person. File:
 clause-reading.md.
 
 ### QM32 [expert]: an invoice is 316 days old and small; what steps apply?
-Counsel step by the clock, but first check whether the cause is ours; the tax
-adviser is asked about bad debt relief (over 180 days since issue is the script
-flag); pause new scope per the contract. File: chase-payment.md.
+Counsel step by the clock, but first check whether the cause is ours; pause new
+scope per the contract. File: chase-payment.md.
 
 ### QM33 [expert]: why is a Net Promoter score of 40 from five answers not a
 trend?

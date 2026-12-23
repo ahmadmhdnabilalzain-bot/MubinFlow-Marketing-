@@ -15,6 +15,8 @@ import { JobHosting } from "../../../../components/client/job-hosting";
 import { JobApproval, JobChanges, JobMotion, JobPay } from
   "../../../../components/client/job-cards";
 import { HostAccess } from "../../../../components/client/host-access";
+import { HostBackup } from "../../../../components/client/host-backup";
+import { backupCard } from "../../../../server/data/mine-backup";
 import { DomainSteps } from
   "../../../../components/client/domain-steps";
 import { launchOf, launchOn } from
@@ -53,6 +55,7 @@ export default async function JobPage({ params, searchParams }: {
   const p = { v, job, client: seat.client };
   const motion = await motionCard(seat, seat.client, job);
   const scene = await sceneCard(seat, seat.client, job);
+  const backup = await backupCard(seat, seat.client, job);
   const onCloudflare = launchOn() && v.hosting?.host === "cloudflare"
     && Boolean(v.hosting.domain);
   const launch = onCloudflare
@@ -76,6 +79,8 @@ export default async function JobPage({ params, searchParams }: {
     <JobChanges {...p} typed={typed} />
     {scene.ok ? <JobScene job={job} card={scene.value} lang={lang}
       typed={typed} /> : null}
+    {backup.ok && backup.value ? <HostBackup card={backup.value} job={job}
+      outcome={q.hb} /> : null}
     <JobApproval {...p} />
     <JobHosting v={v} job={job} launched={onCloudflare} typed={typed} />
     {launch?.ok ? <><HostAccess job={job} access={launch.value.access}
