@@ -44,6 +44,12 @@ gasoline, LPG, gas and power, fuel oil, distillates, naphtha, low carbon),
 a Metals part with wire-frame beams, two rail ticks (Oil, Metals) and the
 white footer.
 
+One article (opened on a later short visit): the title in capitals, a wide
+photograph with its category band, then the date and a "Source link:
+LinkedIn" in a narrow left column, three short paragraphs and a line of
+hashtags beside it, and the blue footer. Back fades to the list in about
+1 s. The News count fell from 29 to 28, so it counts unread items.
+
 ## 2. Arrival
 
 - 2.0 s: flat white. No spinner, no count, nothing moves.
@@ -346,6 +352,16 @@ Tablet (768 x 1024): the same hero and stacking; five ESG icons fit one
 row; the header card returns on scrolling up; the globe shows city labels
 (Copenhagen, Switzerland); footer offices in one narrow column.
 
+Division pages on the phone each run to their white footer: Capital (a
+12-line capital statement fills the screen over the macro of leaves; text
+cut off with "..." and a round down button), Maritime (sea, then the tanker
+crossing behind the service blocks and the emissions statement), Fort
+Energy (streak hero, hologram tank and refinery, five advantage blocks, a
+link to its own domain, a hologram ship). Maritime's first screen stayed
+half drawn, in flat blocks, for about 24 s until it was scrolled; that was
+on our cloud machine and may not happen on a handset. Capital at tablet
+width shows its paragraphs in full, footer in one narrow left column.
+
 ## 18. Speed
 
 Blank from 2.0 s, header 3.9 s, picture 5.7 s (3.7 s from blank page) on an
@@ -418,6 +434,9 @@ picture included where one was made).
 - Return, tablet, r8-034: 5 of 5 sheets.
 - Hover cut, text button, 30 a second: 4 of 4 sheets.
 - Hover cut, menu name, 30 a second: 4 of 4 sheets.
+- Third visit, desktop, r8-001: 5 of 5 sheets.
+- Third visit, phone, r8-008: 6 of 6 sheets.
+- Third visit, tablet, r8-019: 2 of 2 sheets.
 
 Corrected: the five Fort Energy advantage blocks each have a round plus;
 the Maritime statement lies across the red hull; a change from division to
@@ -426,11 +445,12 @@ the open picture starts the sound; the phone does play sound.
 
 Closed by the return visit: phone menu and taps, tablet, News, ESG, Privacy,
 Terms, the Trading page to its foot, hover and press of the controls in
-section 11, frames and weight.
+section 11, frames and weight. Closed by the third visit: one news article,
+the three other divisions on the phone, Capital on the tablet.
 
-Unseen: the text of single news articles (only the list was opened); the
-Capital, Maritime and Fort Energy pages at phone and tablet width (the
-return visit's time went on the open list); Fort Energy's own domain
-(another site); the mail links (we send nothing); how it sounds to a person
+Unseen: the other news articles (one was opened as the sample); Maritime
+and Fort Energy at tablet width (one division was taken as the sample);
+Fort Energy's own domain and the article's LinkedIn source (other sites);
+the mail links (we send nothing); how it sounds to a person
 and how it runs on a real handset (measured on a cloud machine with an
 emulated screen).

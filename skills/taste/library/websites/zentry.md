@@ -226,8 +226,8 @@ No form.
 | Logo | wordmark | thin box, hand | not shown |
 | Products pill | pale pill | none seen | dark layer |
 | Whitepaper pill | pale pill | none seen | a document link |
-| Enter vault | black pill | none seen | leads out, unpressed |
-| Accordion row | grey small caps | hand | scrolls to that row |
+| Enter vault | black pill | pill skews | leads out, unpressed |
+| Accordion row | grey small caps | hand only | scrolls, opens |
 | Partner name | pale | lime by scroll | none seen |
 | Contact us | pale pill | pill skews | contact page |
 | Footer link | black on violet | black block | page |
@@ -237,6 +237,11 @@ At 30 a second: the footer link's black block, slightly askew, appears
 within one frame and the word turns violet (return 7:45.0). The box hover
 turns lime within one frame, then over about 0.15 s its lower edge leans
 into a slant and its pill turns black (10:34.6).
+
+On a later short visit: "Enter vault" skews into a slanted block and holds
+while the pointer rests, then rounds off again. A closed list row changes
+only the pointer; pressing it moves the page a few pixels, opens the row
+within about 1 s and fills the bar beside its text.
 
 System pointer only; no custom cursor. A thin outlined box showed at the top
 left while the pointer rested on the logo.
@@ -367,6 +372,7 @@ picture included where one was made).
 - Return, tablet, r8-060: 3 of 3 sheets.
 - Hover cut, footer link, 30 a second: 3 of 3 sheets.
 - Hover cut, two boxes, 30 a second: 3 of 3 sheets.
+- Third visit, desktop, r8-023: 4 of 4 sheets.
 
 Corrected: the call heading ends "civilization"; its cover is not constant;
 the empty panels hold at all widths; Contact us is a filled pale pill; About
@@ -374,10 +380,11 @@ runs on well past the stack to two boxes and the footer.
 
 Closed by the return visit: Contact, Products layer, burger menu, Privacy,
 wrong address, About to its foot, hover and press in section 11, phone to
-its foot, tablet, frames, weight and sound.
+its foot, tablet, frames, weight and sound. Closed by the third visit:
+Enter vault under the pointer, the closed list rows.
 
-Unseen: Enter vault under the pointer and pressed (the pointer stopped just
-beside the pill, and it leads off the site); the outside product sites,
+Unseen: where Enter vault leads (it goes off the site, so it was not
+pressed); the outside product sites,
 careers, whitepaper and social links (other sites); the mail links (we send
 nothing); the start time on a second load (each visit began cold); how it
 runs on a real handset (a cloud machine with an emulated screen).
