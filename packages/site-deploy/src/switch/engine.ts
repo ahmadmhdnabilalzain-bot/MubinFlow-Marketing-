@@ -1,0 +1,231 @@
+// Publishing and the way back on a host we reach as files: our release
+// goes into a folder of its own, is proved there, and goes live by one
+// write of one marked block. Taking the block out is the way back.
+import type { SiteFile } from "../adapter";
+import { HostError } from "../adapter";
+import type { Http } from "../http";
+import { following } from "../launch/follow";
+import { blockOf, halfOf, same, withBlock, type Canon, type Redirect }
+  from "./block";
+import { at, fill, newName, proofOf, readFile, type Root }
+  from "./folder";
+import { HTACCESS, liveFaults, look, ours, putHtaccess, type Folder }
+  from "./look";
+
+export type SwitchState = {
+  /** Every folder made for this order that may still be there. */
+  folders?: Folder[];
+  /** Those that went live, oldest first. */
+  history?: string[];
+  /** The folder whose write of `.htaccess` has not been read back. */
+  pending?: string;
+  /** They had no `.htaccess`, so an empty one is ours to take away. */
+  created?: boolean };
+export type Copies = {
+  put(key: string, files: SiteFile[]): Promise<void>;
+  get(key: string): Promise<SiteFile[] | undefined> };
+export type Switching = { site: Root; domain: string; http: Http;
+  copies: Copies; state: SwitchState; save(): void; random(): string };
+
+export type Outcome =
+  | { code: "live" | "already"; name: string }
+  | { code: "put-back"; why: string }
+  /** Nothing of theirs was written. */
+  | { code: "nothing-changed"; why: string; host?: string }
+  /** It is not as it should be and we cannot mend it. */
+  | { code: "stuck"; why: string };
+
+export type Release = { files: SiteFile[]; print: string;
+  redirects: Redirect[]; canon: Canon };
+
+const bytesOf = (s: string) => new TextEncoder().encode(s);
+const why = (e: unknown) => e instanceof Error ? e.message : "a fault";
+const base = (i: Switching) => `https://${i.domain}`;
+
+/** What a write is about to do, kept off the host and noted on the
+ * order before it is done. */
+async function note(i: Switching, name: string, before: Uint8Array | null,
+  sent: Uint8Array) {
+  await i.copies.put(`${name}-write`, [{ path: "sent", bytes: sent },
+    ...(before ? [{ path: "before", bytes: before }] : [])]);
+  i.state.pending = name;
+  i.save();
+}
+const done = (i: Switching) => {
+  delete i.state.pending;
+  i.save();
+};
+
+/** A write of ours that broke off is put right from what was kept. Only
+ * the one write not yet read back can have broken off: at any other
+ * time a short file is the client's own. */
+export async function mendHalf(i: Switching): Promise<boolean> {
+  if (!i.state.pending) return false;
+  const copy = await i.copies.get(`${i.state.pending}-write`);
+  const part = (p: string) => copy?.find((f) => f.path === p)?.bytes ?? null;
+  const now = await readFile(i.site, HTACCESS);
+  const sent = part("sent"), before = part("before");
+  const broke = now !== null && sent !== null && halfOf(now, sent)
+    && !same(now, before);
+  if (broke) await putHtaccess(i.site, before);
+  done(i);
+  return broke;
+}
+
+/** The one write: `plan` of the file as it is now. Planned again when
+ * it changed under our hand. True when it reads as planned. */
+async function replace(i: Switching, name: string,
+  plan: (rest: Uint8Array) => Uint8Array | null): Promise<boolean> {
+  for (let n = 0; n < 3; n++) {
+    const seen = await look(i.site);
+    if (seen.broken) return false;
+    const next = plan(seen.rest);
+    if (next) await note(i, name, seen.bytes, next);
+    // read just before the write
+    if (!same(await readFile(i.site, HTACCESS), seen.bytes)) continue;
+    let fault: unknown;
+    try { await putHtaccess(i.site, next); } catch (e) { fault = e; }
+    const after = await readFile(i.site, HTACCESS);
+    if (same(after, next)) {
+      done(i);
+      return true;
+    }
+    if (after && next && halfOf(after, next)) {
+      await putHtaccess(i.site, seen.bytes);
+    }
+    done(i);
+    if (fault) throw fault;
+  }
+  return false;
+}
+
+/** The folder filled for this build before, or a new one; its name is
+ * on the order before anything is put in it. */
+async function folderFor(i: Switching, print: string): Promise<Folder> {
+  const was = (i.state.folders ?? []).find((f) => f.print === print
+    && !i.state.history?.includes(f.name));
+  if (was) return was;
+  const made = { name: await newName(i.site), id: i.random(), print };
+  i.state.folders = [...i.state.folders ?? [], made];
+  i.save();
+  return made;
+}
+
+/** Only a folder named on this order, with this order's marker, that no
+ * block names; the last two that went live stay. */
+export async function clearUp(i: Switching): Promise<void> {
+  const named = (await look(i.site)).names;
+  const stay = [...named, ...(i.state.history ?? []).slice(-2)];
+  for (const f of i.state.folders ?? []) {
+    if (stay.includes(f.name) || !await ours(i.site, f)) continue;
+    await i.site.ops.remove(at(i.site, f.name));
+    i.state.folders = i.state.folders!.filter((x) => x.name !== f.name);
+    i.save();
+  }
+}
+
+export async function publish(i: Switching, r: Release): Promise<Outcome> {
+  try {
+    await mendHalf(i);
+    const seen = await look(i.site);
+    if (seen.broken) return { code: "stuck", why: "the marks around our "
+      + "block in your .htaccess are damaged" };
+    const on = i.state.folders?.find((f) => seen.names.includes(f.name));
+    if (on?.print === r.print && await ours(i.site, on)) {
+      return await proved(i, r, on, "already");
+    }
+    const next = await folderFor(i, r.print);
+    await fill(i.site, next.name, next.id, r.files);
+    const bad = await proofOf(i.http, base(i), next.name, next.id, r.files);
+    if (bad) return { code: "nothing-changed", why: bad };
+    const block = blockOf(next.name, r.redirects, r.canon, i.domain);
+    // kept so that a later release can be taken back to this one
+    await i.copies.put(next.name, [{ path: "block",
+      bytes: new TextEncoder().encode(block) }]);
+    if (seen.bytes === null) i.state.created = true;
+    if (!await replace(i, next.name, (rest) => withBlock(block, rest))) return { code: "nothing-changed", why: "your .htaccess "
+      + "kept changing, or did not take our lines" };
+    return await proved(i, r, next, "live");
+  } catch (e) {
+    return await afterFault(i, r, e);
+  }
+}
+
+/** Live is said only after the live address has been read. */
+async function proved(i: Switching, r: Release, f: Folder,
+  code: "live" | "already"): Promise<Outcome> {
+  const bad = await liveFaults(following(i.http, i.domain), base(i), f.id,
+    r.files, i.random, r.redirects);
+  if (bad.length) {
+    const back = await wayBack(i);
+    return back.code === "put-back" || back.code === "nothing-changed"
+      ? { code: "put-back", why: bad.join("; ") }
+      : { code: "stuck", why: `${bad.join("; ")}; ${"why" in back
+        ? back.why : ""}` };
+  }
+  if (i.state.history?.at(-1) !== f.name) {
+    i.state.history = [...i.state.history ?? [], f.name];
+    i.save();
+  }
+  // tidying is never a reason to call a good switch bad
+  await clearUp(i).catch(() => undefined);
+  return { code, name: f.name };
+}
+
+/** A fault part way: what is said comes from the host, not from us. */
+async function afterFault(i: Switching, r: Release, e: unknown):
+  Promise<Outcome> {
+  const host = e instanceof HostError ? e.code : undefined;
+  try {
+    await mendHalf(i);
+    const seen = await look(i.site);
+    const on = i.state.folders?.find((f) => f.print === r.print
+      && seen.names.includes(f.name));
+    if (!on) return { code: "nothing-changed", why: why(e),
+      ...(host ? { host } : {}) };
+    return await proved(i, r, on, "live");
+  } catch (again) {
+    return { code: "stuck", why: `${why(e)}; the host could not be read `
+      + `after it (${why(again)})` };
+  }
+}
+
+/** Takes our block out of their file as it is now, or names the release
+ * before. */
+export async function wayBack(i: Switching): Promise<Outcome> {
+  try {
+    const mended = await mendHalf(i);
+    const seen = await look(i.site);
+    if (seen.broken) return { code: "stuck", why: "the marks around our "
+      + "block in your .htaccess are damaged, so it was left alone" };
+    const on = i.state.folders?.find((f) => seen.names.includes(f.name));
+    if (!seen.names.length) return mended
+      ? { code: "put-back", why: "our lines are out of your .htaccess" }
+      : { code: "nothing-changed", why: "our lines are not in your "
+        + ".htaccess" };
+    const before = on && await previous(i, on);
+    const block = before && (await i.copies.get(before.name))
+      ?.find((f) => f.path === "block")?.bytes;
+    // a file that held only our lines goes; theirs stays as it is now
+    const switched = await replace(i, on?.name ?? seen.names[0]!,
+      (rest) => block ? withBlock(new TextDecoder().decode(block), rest)
+        : !rest.length && i.state.created ? null : rest);
+    if (!switched) return { code: "stuck", why: "your .htaccess did not take "
+      + "the change" };
+    if (on) i.state.history = (i.state.history ?? [])
+      .filter((n) => n !== on.name);
+    i.save();
+    return { code: "put-back", why: before ? "the release before is live"
+      : "our lines are out of your .htaccess" };
+  } catch (e) {
+    return { code: "stuck", why: why(e) };
+  }
+}
+
+/** The release that was live before `on`, if its folder still is ours. */
+async function previous(i: Switching, on: Folder) {
+  const h = i.state.history ?? [];
+  const n = h.includes(on.name) ? h.indexOf(on.name) : h.length;
+  const f = i.state.folders?.find((x) => x.name === h[n - 1]);
+  return f && await ours(i.site, f) ? f : undefined;
+}

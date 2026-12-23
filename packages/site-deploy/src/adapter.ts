@@ -52,6 +52,9 @@ export type Restore = { deployed: Deployed; backup: Backup };
 
 export interface HostAdapter {
   readonly type: HostType;
+  /** A host we reach as files: the web root and what can be done in
+   * it. A site there goes live by the switch (./switch). */
+  files?: { root: string; ops: import("./fileHost").FileOps };
   /** Read-only: authenticate, list one level, read the platform. */
   probe(): Promise<Probe>;
   /** With `paths`: only what a deploy of those would write over. */

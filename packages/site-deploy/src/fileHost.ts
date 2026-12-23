@@ -17,6 +17,8 @@ export type FileOps = {
   /** False where `read` would not give the bytes as they are; asked
    * before a read, and again after it for what only the read shows. */
   faithful?(path: string): boolean;
+  /** False where the last read of `path` did not give its bytes. */
+  exact?(path: string): boolean;
   /** Size and date of a file a listing showed, where the host says. */
   stamp?(path: string): string | undefined;
 };

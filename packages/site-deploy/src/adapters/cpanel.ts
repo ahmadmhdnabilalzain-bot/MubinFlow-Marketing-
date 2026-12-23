@@ -107,6 +107,7 @@ function cpanelOps(o: CpanelOptions): FileOps {
       return got.bytes;
     },
     faithful: (p) => TEXT.test(p) && !unfaithful.has(p),
+    exact: (p) => !unfaithful.has(p),
     stamp: (p) => stamps.get(p),
     // every file as an upload: bytes as they are, whatever their size
     async write(p, bytes) {
@@ -162,7 +163,8 @@ export function cpanelAdapter(o: CpanelOptions): HostAdapter {
   const root = o.facts["docroot"] ?? "/public_html";
   const guard = protectedStagingFiles(o.review.user, o.review.pass,
     `${root}/_staging/.htpasswd`);
-  return { ...fileHost({ type: "cpanel", platform: "cpanel", root,
+  return { files: { root, ops: cpanelOps(o) },
+    ...fileHost({ type: "cpanel", platform: "cpanel", root,
     ops: cpanelOps(o), stagingDir: "_staging", stagingGuard: guard,
     broad: true }), servesDomain: (domain) => serves(o, domain) };
 }

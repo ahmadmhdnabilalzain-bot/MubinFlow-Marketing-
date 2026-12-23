@@ -4,6 +4,7 @@
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { fetchHttp, type Http } from "../src/http";
+import { serve } from "./fake-web";
 import { CPANEL, CPANEL_SINCE, outside } from "./provider-specs";
 
 export const ROOT = "/public_html";
@@ -16,7 +17,11 @@ export async function fakeCpanel(token: string) {
     refused: [] as string[], failAfter: Infinity, version: 140,
     main: "demo.example", parked: [] as string[],
     roots: { "demo.example": "/home/u/public_html/" } as
-      Record<string, string>, writes: 0 };
+      Record<string, string>, writes: 0, rewrites: true,
+    /** An upload that keeps only the first bytes, then fails. */
+    cut: undefined as undefined | { path: string; bytes: number },
+    /** Pictures come back changed, as some hosts serve them. */
+    mangle: false, full: false };
   const put = (path: string, bytes: Buffer) => {
     disk.set(path, bytes);
     stamps.set(path, (stamps.get(path) ?? 0) + 1);
@@ -41,11 +46,15 @@ export async function fakeCpanel(token: string) {
     state.calls++;
     if (!u.pathname.startsWith("/execute/")) {
       // the public site; `stale`: a cache that still serves the old page
-      const path = u.pathname.endsWith("/") ? `${u.pathname}index.html`
-        : decodeURIComponent(u.pathname);
-      const got = state.stale ? undefined : disk.get(ROOT + path);
-      res.statusCode = got ? 200 : 404;
-      return res.end(got ?? "not here");
+      const got = state.stale ? { status: 404 }
+        : serve(disk, ROOT, u.pathname, state.rewrites);
+      res.statusCode = got.status;
+      for (const [k, v] of Object.entries(got.headers ?? {})) {
+        res.setHeader(k, v);
+      }
+      const body = got.body ?? Buffer.from("not here");
+      return res.end(state.mangle && /\.(png|jpe?g|woff2)$/.test(u.pathname)
+        ? Buffer.concat([body, Buffer.from("!")]) : body);
     }
     if (state.down || !String(req.headers.authorization)
       .endsWith(`:${token}`)) {
@@ -89,7 +98,11 @@ export async function fakeCpanel(token: string) {
         ? { content: buf.toString("latin1"), from_charset: "ISO-8859-1" }
         : { content: buf.toString("utf8") };
     } else if (call === "trash_file") {
-      if (!disk.delete(q("path")) && !dirs.delete(q("path"))) status = 0;
+      const gone = q("path");
+      const inside = (p: string) => p.startsWith(`${gone}/`);
+      for (const p of [...disk.keys()].filter(inside)) disk.delete(p);
+      for (const d of [...dirs].filter(inside)) dirs.delete(d);
+      if (!disk.delete(gone) && !dirs.delete(gone)) status = 0;
     } else if (call === "mkdir") {
       if (!dirs.has(q("path"))) status = 0;
       else dirs.add(`${q("path")}/${q("name")}`);
@@ -100,7 +113,15 @@ export async function fakeCpanel(token: string) {
       // an upload makes the folders on its way
       for (let at = dir; at.lastIndexOf("/") > 0;
         at = at.slice(0, at.lastIndexOf("/"))) dirs.add(at);
-      if (!(file instanceof File) || state.failAfter-- <= 0) {
+      const cut = file instanceof File && state.cut?.path
+        === `${dir}/${file.name}` ? state.cut : undefined;
+      if (cut && file instanceof File) {
+        state.cut = undefined;
+        put(`${dir}/${file.name}`, Buffer.from(await file.arrayBuffer())
+          .subarray(0, cut.bytes));
+        data = { succeeded: 0, failed: 1 };
+      } else if (!(file instanceof File) || state.full
+        || state.failAfter-- <= 0) {
         data = { succeeded: 0, failed: 1 };
       } else {
         put(`${dir}/${file.name}`, Buffer.from(await file.arrayBuffer()));
