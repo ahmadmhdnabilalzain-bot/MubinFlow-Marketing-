@@ -6,7 +6,8 @@
  "orderVersion": 1,
  "signed": [
   "app-read",
-  "app-directions"
+  "app-directions",
+  "app-pick"
  ],
  "records": [
   {
@@ -61,6 +62,17 @@
     "7769ebe03ff3b740fbc6d97c20e686f659f8bd6ec8a39c55b1871bd951201c90"
    ],
    "costUsd": 9.230672499999999
+  },
+  {
+   "orderFileVersion": 1,
+   "points": [],
+   "done": true,
+   "finished": "2026-12-23T11:51:29.501Z",
+   "artifact": "app-pick",
+   "role": "owner",
+   "kind": "pick",
+   "pick": "b",
+   "words": "option B is good."
   }
  ]
 }
