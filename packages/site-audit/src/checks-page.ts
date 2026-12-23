@@ -45,14 +45,17 @@ function canonical(bag: Bag, p: Facts): void {
   }
 }
 
+function redirects(bag: Bag, p: Facts): void {
+  if (p.chain.length >= 3) bag.add("redirect-chain", { url: p.url,
+    value: `${p.chain.length - 1} hops: ${p.chain.map((h) =>
+      h.status).join(" > ")}` });
+}
+
 function markup(bag: Bag, p: Facts): void {
   const url = p.finalUrl;
   if (!p.viewport) bag.add("viewport-missing", { url,
     element: "meta[name=viewport]" });
   if (!p.lang) bag.add("lang-missing", { url, element: "html" });
-  if (p.chain.length >= 3) bag.add("redirect-chain", { url: p.url,
-    value: `${p.chain.length - 1} hops: ${p.chain.map((h) =>
-      h.status).join(" > ")}` });
   for (const m of p.mixed) bag.add(["script", "link", "iframe"]
     .includes(m.tag) ? "mixed-content-active" : "mixed-content",
   { url, element: m.tag, value: m.url });
@@ -92,7 +95,14 @@ function same(bag: Bag, pages: Facts[], id: string,
 
 /** Page-by-page checks; `start` is the address of the home page. */
 export function pageChecks(bag: Bag, pages: Facts[], start: string): void {
+  // two links may end on one page: it is one page, judged once
+  const one = new Map<string, Facts>();
   for (const p of pages) {
+    const at = keyOf(p.finalUrl);
+    redirects(bag, p);
+    if (!one.has(at)) one.set(at, p);
+  }
+  for (const p of one.values()) {
     const home = keyOf(p.url) === keyOf(start);
     tags(bag, p, home);
     canonical(bag, p);
@@ -103,7 +113,8 @@ export function pageChecks(bag: Bag, pages: Facts[], start: string): void {
     engineChecks(bag, p, home);
     storeChecks(bag, p);
   }
-  same(bag, pages, "title-duplicate", (p) => p.title, "<title>");
-  same(bag, pages, "desc-duplicate", (p) => p.description,
+  const unique = [...one.values()];
+  same(bag, unique, "title-duplicate", (p) => p.title, "<title>");
+  same(bag, unique, "desc-duplicate", (p) => p.description,
     "meta[name=description]");
 }

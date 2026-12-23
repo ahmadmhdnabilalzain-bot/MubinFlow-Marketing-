@@ -1,0 +1,32 @@
+// The shop's orders in the platform's Store, under the client, so a
+// restart loses none.
+import type { MarketingStore } from "@payroll/marketing/marketing";
+import type { OrderStore } from "./orders";
+import type { Order } from "./types";
+
+const orderOf = ({ client: _c, ...o }: { client: string }) => o as Order;
+
+export function storedOrders(store: MarketingStore, client: string):
+OrderStore {
+  return {
+    async get(id) {
+      const r = await store.get(client, "shop-order", id);
+      if (r.ok) return orderOf(r.record);
+      if (r.code === "not-found") return undefined;
+      throw new Error(`the order was not read: ${r.code}`);
+    },
+    async put(order) {
+      const record = { ...order, client };
+      const had = await store.get(client, "shop-order", order.id);
+      const r = had.ok
+        ? await store.replace(client, "shop-order", record, had.version)
+        : await store.create(client, "shop-order", record);
+      if (!r.ok) throw new Error(`the order was not saved: ${r.code}`);
+    },
+    async all() {
+      const r = await store.list(client, "shop-order");
+      if (!r.ok) throw new Error(`orders were not read: ${r.code}`);
+      return r.records.map((x) => orderOf(x.record));
+    },
+  };
+}

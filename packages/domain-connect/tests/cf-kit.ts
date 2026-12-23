@@ -1,4 +1,4 @@
-// A scripted Cloudflare API for the tests: it answers the five calls
+// A scripted Cloudflare API for the tests: it answers the six calls
 // the adapter makes, in Cloudflare's `{ success, errors, result }` form,
 // keeps the zone's records in memory, and remembers every request so a
 // test can say what was and was not sent.
@@ -47,15 +47,19 @@ export function cfWorld(o: Opts): CfWorld {
       const name = u.searchParams.get("name.exact");
       return ok(records.filter((x) => x.type === t && x.name === name));
     }
-    if (!body) return no(400, "no body");
+    if (!body && r.method !== "DELETE") return no(400, "no body");
     if (r.method === "POST") {
-      const x = { ...body, id: `r${n++}` };
+      const x = { ...body!, id: `r${n++}` };
       records.push(x);
       return ok(x);
     }
     const at = records.findIndex((x) => x.id === m[2]);
     if (at < 0) return no(404, "no such record");
-    records[at] = { ...body, id: m[2] as string };
+    if (r.method === "DELETE") {
+      records.splice(at, 1);
+      return ok({ id: m[2] });
+    }
+    records[at] = { ...body!, id: m[2] as string };
     return ok(records[at]);
   };
   return { http, sent, records,

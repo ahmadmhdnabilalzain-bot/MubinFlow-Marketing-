@@ -150,6 +150,7 @@ describe("what is refused", () => {
     const log = await loadLog(w.deps.env, C, g.id);
     expect(log.every((l) => !l.accepted)).toBe(true);
   });
+  // a token pasted afresh is a new approval (regrant-putback.test.ts)
   it("an expired grant writes nothing and is logged as refused",
     async () => {
       const w = await world();
@@ -158,8 +159,12 @@ describe("what is refused", () => {
         jobNumber: w.job, domain: D, provider: "Cloudflare",
         method: "scoped-token", scope: ["records", "hosting"],
         validForHours: 24 }, early);
-      await saveGrant(w.deps.env, g);
-      const r = await marketingConnectCloudflare(w.deps, input(w.job));
+      const kept = await w.secrets.seal(C,
+        { purpose: "site-host", value: TOKEN });
+      if (!kept.ok) throw new Error(kept.message);
+      await saveGrant(w.deps.env, { ...g, secretRef: kept.ref });
+      const r = await marketingConnectCloudflare(w.deps,
+        input(w.job, { token: undefined }));
       if (!r.ok) throw new Error(r.message);
       expect(r.done).toBe(false);
       expect(w.cf.writes()).toHaveLength(0);

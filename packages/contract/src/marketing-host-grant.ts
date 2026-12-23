@@ -84,6 +84,11 @@ export const MarketingDnsChange = z.strictObject({
   recordType: boundedText(1, 16, "id").optional(),
   name: text(1, 253),
   value: text(1, 600).optional(),
+  /** What was at the name before the change, to put it back; null
+   * when there was no record. */
+  before: z.strictObject({ content: text(1, 600),
+    ttl: z.number().int().min(1), proxied: z.boolean() })
+    .nullable().optional(),
   accepted: z.boolean(),
   /** Why a change was refused; absent when accepted. */
   refusal: text(1, 300).optional(),

@@ -22,6 +22,8 @@ export type GrantState = "active" | "expired" | "revoked";
 export type ChangeRequest = {
   kind: MarketingDnsChangeKind; name: string;
   recordType?: string; value?: string;
+  /** What the record said before, kept in the change log. */
+  before?: MarketingDnsChange["before"];
 };
 export type Decision = { ok: true } | { ok: false; refusal: string };
 /** A stricter rule a caller adds on top of the gate: a reason to
@@ -121,6 +123,7 @@ export function marketingRecordChange(
     grant: g.id, jobNumber: g.jobNumber, seq: mine.length + 1,
     at: now.toISOString(), kind: c.kind, scope: NEED[c.kind],
     recordType: c.recordType, name: c.name, value: c.value,
+    before: c.before,
     accepted: decision.ok,
     refusal: decision.ok ? undefined : decision.refusal,
   });
