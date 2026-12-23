@@ -14,8 +14,8 @@
   loaded it normally with nothing to do.
 - Store: kept m2-clinic (desktop-walk.mp4, phone-walk.mp4,
   rec-198/238-desktop.mp4, rec-243-phone.mp4, frames-m2-clinic.zip,
-  files.md). The two takes of the return visit are not in it: the store
-  volume was full.
+  files.md, and the two takes of the return visit, names holding
+  r13-020-desktop and r13-039-tablet)
 
 Frame names below: frame-198-desktop-NNNN is the frame at (NNNN-1) x 5 s.
 
