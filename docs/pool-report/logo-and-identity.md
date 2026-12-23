@@ -22,17 +22,17 @@ measured.
 - All motion runs at 30 to 60 frames a second (LEDGER 5ai) [skip ci]
 - The study wins over the pool (LEDGER 5ah) [skip ci]
 
-Ingest journal: 224 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 226 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-3585 sources, 19090 KB.
+3586 sources, 19094 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 234 KB |
 | craft | 911 | 6049 KB |
-| taste | 143 | 397 KB |
+| taste | 144 | 401 KB |
 | studies | 2260 | 11016 KB |
 | review-bar | 208 | 1177 KB |
 | order-steps | 34 | 217 KB |
@@ -46,7 +46,7 @@ Ingest journal: 224 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## Common knowledge copied into it
 
-1787 sources (10627 KB) are common to every service and copied into this one;
+1788 sources (10630 KB) are common to every service and copied into this one;
 1468 (6903 KB) are shared with some services; 330 (1577 KB) are this service's
 own.
 - docs/standards/judge-standards.md (160 KB)
@@ -67,8 +67,8 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 331 KB | 84780 |
-| review | 245 KB | 62805 |
+| make | 331 KB | 84816 |
+| review | 245 KB | 62841 |
 | plan | 204 KB | 52325 |
 | study | 495 KB | 126653 |
 | all | 200 KB | 51199 |

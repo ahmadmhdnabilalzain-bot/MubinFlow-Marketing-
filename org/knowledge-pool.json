@@ -705,7 +705,7 @@
   },
   "website/review-bar": {
    "files": 244,
-   "bytes": 1325623
+   "bytes": 1325683
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -736,28 +736,28 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 97,
-   "bytes": 339595
+   "files": 108,
+   "bytes": 418567
   },
   "logo-and-identity/taste": {
-   "files": 143,
-   "bytes": 407000
+   "files": 144,
+   "bytes": 410249
   },
   "social-content/taste": {
-   "files": 79,
-   "bytes": 240255
+   "files": 80,
+   "bytes": 243504
   },
   "seo-geo/taste": {
-   "files": 43,
-   "bytes": 138610
+   "files": 44,
+   "bytes": 141859
   },
   "social-campaigns/taste": {
-   "files": 79,
-   "bytes": 240255
+   "files": 80,
+   "bytes": 243504
   },
   "ugc-photo-video/taste": {
-   "files": 43,
-   "bytes": 138610
+   "files": 44,
+   "bytes": 141859
   }
  },
  "tree": {
@@ -42123,12 +42123,19 @@
       ]
      },
      "sector-bars": {
+      "automotive-mobility.md": [
+       "Sector bar: automotive and mobility",
+       "The least a website in this sector must have, t...",
+       "fdcf5bf076418120",
+       "taste",
+       3189
+      ],
       "index.md": [
        "Sector bars: the least a website must have, by...",
        "Written from the studies in `../websites/` (rul...",
-       "6576a4ba4b69551d",
+       "8ece0a8fa03e526d",
        "review-bar",
-       296
+       356
       ],
       "luxury-fashion-watchmaking.md": [
        "Sector bar: luxury, fashion and watchmaking",
@@ -42484,6 +42491,13 @@
        "taste",
        3276
       ],
+      "forge-automotive.md": [
+       "Forge Automotive",
+       "phone, tablet. No 3D model and no sound",
+       "fc97fd33c8650641",
+       "taste",
+       8589
+      ],
       "gulf-aldar.md": [
        "Aldar (an average one, for contrast)",
        "shareholders and the press, all on one page",
@@ -42578,9 +42592,9 @@
       "index.md": [
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
-       "600129825170aca5",
+       "c42570e20611add8",
        "taste",
-       14920
+       15465
       ],
       "ironflow.md": [
        "Ironflow",
@@ -42603,12 +42617,26 @@
        "taste",
        3151
       ],
+      "landonorris.md": [
+       "Lando Norris",
+       "the list says)",
+       "f5b2e7419d6e28f1",
+       "taste",
+       8308
+      ],
       "lexis-world.md": [
        "Lexi's World",
        "the game itself sits behind \"start trial\", wh...",
        "3fe3626eeab0558e",
        "taste",
        2747
+      ],
+      "lightship.md": [
+       "Lightship",
+       "(award pages, not checked against the maker)",
+       "2fc4ab4f97c559d4",
+       "taste",
+       9159
       ],
       "likuid-studio.md": [
        "Likuid Studio",
@@ -42630,6 +42658,13 @@
        "a334edc6c521b59a",
        "taste",
        3040
+      ],
+      "messenger-abeto.md": [
+       "Messenger (Abeto)",
+       "with sound. Recordings messenger/rec-037-deskto...",
+       "54e7b705e7274bce",
+       "taste",
+       5570
       ],
       "monet-100.md": [
        "100 Years Without Monet",
@@ -42666,12 +42701,33 @@
        "taste",
        2711
       ],
+      "pebble.md": [
+       "Pebble",
+       "phone, tablet. No 3D model and no sound",
+       "92aaa85477a14160",
+       "taste",
+       7553
+      ],
+      "polestar.md": [
+       "Polestar",
+       "phone, tablet. No 3D model and no sound",
+       "0e22a98e2268f691",
+       "taste",
+       7205
+      ],
       "rasa-mantle.md": [
        "Rasa Orchestrator",
        "conversational agents; technical buyers and eng...",
        "01b6bbe1e0532d72",
        "taste",
        2941
+      ],
+      "rivian.md": [
+       "Rivian",
+       "says (not checked against the maker)",
+       "7bb792d16d875bbd",
+       "taste",
+       12122
       ],
       "sail-racing.md": [
        "Sail Racing",
@@ -42686,6 +42742,13 @@
        "76a7026d38f99360",
        "taste",
        2702
+      ],
+      "siena-film.md": [
+       "Siena Film Foundation",
+       "sources: Niccolò Miranda and others on one, ano...",
+       "d7c97c4084bcdb14",
+       "taste",
+       5513
       ],
       "simetra-bio.md": [
        "Simetra Biosciences",
@@ -42708,12 +42771,26 @@
        "taste",
        2688
       ],
+      "star-atlas.md": [
+       "Star Atlas",
+       "separate 3D \"Experience\" site",
+       "d35920e0599aac5f",
+       "taste",
+       6418
+      ],
       "the-great-harvest.md": [
        "The Great Harvest (La Grande Récolte)",
        "visitors, press and the art public",
        "dbfc501d9f2f776a",
        "taste",
        2995
+      ],
+      "tracing-art.md": [
+       "Tracing Art",
+       "floating pictures",
+       "b45388046570a8f3",
+       "taste",
+       4801
       ],
       "varazdin-novogradnja.md": [
        "Varaždin Novogradnja",
