@@ -235,6 +235,10 @@
    "reason": "file names and hashes of the pool sources; calls nothing"
   },
   {
+   "path": "org/address-reasons.json",
+   "reason": "mailboxes found in our files; a vendor's names the vendor"
+  },
+  {
    "path": "org/rival-gaps/",
    "reason": "findings about rival tools; makes no picture or film"
   }

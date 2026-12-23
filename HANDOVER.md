@@ -6,19 +6,21 @@
 > (session_01VEtrwk...) and its workers stop: run no paid step and push
 > nothing more; what they pushed by 00:08Z is taken over.
 
-## 23 December, 14:40Z (read this before the rest)
+## 23 December, 15:37Z (read this before the rest)
 
 THE ORDER NOW (5ag): the study of the owner's 54 reference websites comes
 first. Nothing else moves but mends already begun; no social work at all.
-- Watched as a person sees them, on a rented graphics machine, recorded:
-  claude/w-site-visitor (tool and first two studies), then lanes
-  claude/w-sector-bar-study-a, -b, -c; binding in code:
-  claude/w-sector-bar-wire. Brief docs/briefs/w-sector-bar.md; the list
-  and his own words on each site are in org/sector-bar.json. State: the
-  recorder works; gaming, food and some tech sites are visited, no study
-  is finished. No address: Moncler Grenoble, Umami Land. Each study
-  answers docs/briefs/attachments/site-study-list.md, is kept in a
-  private store (`keep`, in work) and looked at by a second person (5aj).
+- Watched as a person sees them, on a rented graphics machine, recorded.
+  Brief docs/briefs/w-sector-bar.md (who has which sector, money rules);
+  the list and his words on each site: org/sector-bar.json. Branches
+  claude/w-site-visitor (tool, energy), claude/w-sector-bar-study-a to
+  -e, -second-look, -wire (binding in code). Igloo is written to full
+  depth and is the model for the rest; eleven more are being deepened to
+  it. Each answers docs/briefs/attachments/site-study-list.md, is kept
+  in our private store (`keep`) and is checked by the second-look lane,
+  which alone sets `studied` (5aj). No address: Moncler Grenoble, Umami
+  Land. Seven trades outside his list wait until his 54 are done.
+- He was asked at 15:33Z to add USD 20 to the RunPod account.
 - Then the conflict lane (5ah): the study wins over the pool; every
   conflict is corrected in the pool and listed for him.
 - Then ONE finished opening for mubinflow.ae (docs/briefs/w-site-3d.md):
@@ -26,11 +28,12 @@ first. Nothing else moves but mends already begun; no social work at all.
   accepts it before anything more is made. Never say "applied" without
   that proof. Then docs/briefs/w-agency-parity.md, world bar (5ak).
 - Animation 30 to 60 frames, cinematic films 24 (5ai): claude/w-frame-rate.
-- Red checks of pull request 67: claude/w-green-journeys and
-  claude/w-green-gates (holds small-faults part 2 too).
-- Mends open: claude/w-no-drawn-objects, claude/w-home-truth,
-  claude/w-wave1-reach, claude/w-wave1-launch (new review before it is
-  joined). claude/w-recall is closed, NOT joined; no paid search tests.
+- Red checks of pull request 67: claude/w-green-journeys. Joined and
+  pushed: w-green-gates, w-wave1-proofs, the logo delivery mend.
+- Mends open: claude/w-no-drawn-objects (combined in the lead's worktree,
+  in review), claude/w-wave1-launch (in review), claude/w-home-truth,
+  claude/w-wave1-reach (each gets a new review before it is joined).
+  claude/w-recall is closed, NOT joined; no paid search tests.
 - PAUSED, pushed, not ready to join: claude/w-wave2-shop-pay,
   -booking-calendar, -site-data, -batch; claude/w-app-screens;
   claude/w-round2-social. App-look run stopped: a stylesheet alone cannot
@@ -70,7 +73,7 @@ the whole app ready for customers, without a break (5ae).
 
 ## START HERE (the lead on any account of the owner)
 
-Updated: 2026-12-23T14:40Z (lead)
+Updated: 2026-12-23T15:37Z (lead)
 
 The owner may move to another account at any moment and must never have
 to repeat himself (4zr). Everything he said and decided is in this
@@ -154,11 +157,6 @@ office." (the owner walks from the quotation screen to the CRM, the ERP,
 payroll and more; then he sits down: one screen). Words are judged
 first, then pictures, then he sees it. p2 script goes to him before the
 film is final (4xa). p3: idea chosen, script in work.
-
-To ask the owner once: before 23 December, new due dates for 26 older
-rules (recommended yes), else the ledger-map test goes red; and whether
-the few new Arabic lines may go through the paid Arabic check
-(recommended yes).
 
 ## Branches
 

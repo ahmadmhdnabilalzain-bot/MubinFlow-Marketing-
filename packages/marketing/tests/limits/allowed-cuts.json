@@ -135,7 +135,6 @@
   "packages/worker-service/src/jobs.ts": [3, "d"],
   "packages/worker-service/src/logo-standin.ts": [1, "d"],
   "packages/worker-service/src/result-lessons-job.ts": [1, "d"],
-  "packages/worker-service/src/schedule-order.ts": [2, "d"],
   "packages/worker-service/src/schedule-post-handler.ts": [1, "d"],
   "packages/worker-service/src/search-geo.ts": [2, "p"],
   "packages/worker-service/src/search-placements.ts": [2, "p"],

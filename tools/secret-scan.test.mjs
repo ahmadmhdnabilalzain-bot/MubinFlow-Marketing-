@@ -37,10 +37,10 @@ const PERSONAL = [
 ];
 // Each entry is invented for a test, or a third party's own licence
 // line that has to stay as published.
-const MADE_UP = new Set(['john.smith@gmail.com', 'johnsmith@gmail.com',
+const MADE_UP = new Set(['j.doe@gmail.com', 'jdoe@gmail.com',
   'salma@gmail.com', 't.u@gmail.com', 'tu@gmail.com',
-  'test.user@gmail.com', 'testuser@gmail.com', 'q@yopmail.com',
-  'x.person@mailinator.com', 'med.kebdani@gmail.com']);
+  'an-invented.user@gmail.com', 'an-inventeduser@gmail.com',
+  'q@yopmail.com', 'x.person@mailinator.com', 'med.kebdani@gmail.com']);
 
 /** Counted up or down, one or two digits, or the 555 of films. */
 function madeUpNumber(text) {

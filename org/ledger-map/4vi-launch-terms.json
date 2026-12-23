@@ -1272,5 +1272,15 @@
    "docs/briefs/w-agency-parity.md"
   ],
   "why": "the agency list, the comparison and the proof follow the study"
+ },
+ {
+  "id": "5al",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/visit-shots.mjs",
+   "tools/visit-shots.test.mjs"
+  ],
+  "why": "the picture tool is tested; the visitor drops its old watch step"
  }
 ]

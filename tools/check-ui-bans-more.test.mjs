@@ -107,3 +107,12 @@ test('no app source imports a run script (they never ship)', async () => {
     }
   }
 });
+
+test('a double not in code is no exclamation, one in text is', async () => {
+  const found = (text) => scanText('a.tsx', text)
+    .filter((f) => f.rule === 'exclamations').length;
+  assert.equal(found('const known = (v) =>\n  !!v && ok(v);\n<b>'), 0);
+  assert.equal(found('return <p>{x}</p>;\nconst a = !!b;\n<i>'), 0);
+  assert.equal(found('const f = () => !!v;\n<p>Done!! Go!!</p>'), 1);
+  assert.equal(found('<p>!!Sale ends tonight!!</p>'), 1);
+});

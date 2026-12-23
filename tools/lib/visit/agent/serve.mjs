@@ -5,6 +5,7 @@ import { createServer } from 'node:http';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { sha256 } from './shelf.mjs';
 
 export const IDLE_MS = 20 * 60_000;
 export const MAX_MS = 4 * 3600_000;
@@ -13,15 +14,23 @@ const digest = (s) => createHash('sha256').update(String(s)).digest();
 export const allowed = (given, token) =>
   Boolean(token) && timingSafeEqual(digest(given), digest(token));
 
-/** Ends the machine once, when it has been idle or alive too long. */
+/** A recording is closed this long before the 4 hours are up. */
+export const CLOSE_MS = 10 * 60_000;
+
+/** Ends the machine once, when it has been idle or alive too long. A
+ * running recording is activity, and is closed before the limit. */
 export function lifetime({ clock, terminate, idleMs = IDLE_MS,
-  maxMs = MAX_MS }) {
+  maxMs = MAX_MS, recording = () => false, close = () => {} }) {
   const born = clock();
   let last = born;
   let busy = 0;
   let ended = false;
   function tick() {
     const now = clock();
+    if (recording()) {
+      last = now;
+      if (now - born >= maxMs - CLOSE_MS) close();
+    }
     const why = now - born >= maxMs ? 'the 4 hours are up'
       : !busy && now - last >= idleMs ? 'no command for 20 minutes' : '';
     if (why && !ended) {
@@ -33,6 +42,13 @@ export function lifetime({ clock, terminate, idleMs = IDLE_MS,
   const begin = () => { busy += 1; };
   const end = () => { busy -= 1; last = clock(); };
   return { tick, begin, end };
+}
+
+/** A lifetime that looks at itself every ten seconds. */
+export function live(options, every = setInterval) {
+  const life = lifetime(options);
+  every(life.tick, 10_000);
+  return life;
 }
 
 function send(res, code, body) {
@@ -61,7 +77,7 @@ function sendFile(req, res, dir, name) {
 }
 
 /** The server. `run(name, args)` carries out a command. */
-export function agent({ token, run, life, dir }) {
+export function agent({ token, run, life, dir, taken = () => {} }) {
   return createServer(async (req, res) => {
     if (!allowed(req.headers['x-token'], token)) {
       return send(res, 403, { error: 'no' });
@@ -71,6 +87,12 @@ export function agent({ token, run, life, dir }) {
     try {
       if (req.method === 'GET' && req.url.startsWith('/file/')) {
         return sendFile(req, res, dir, req.url.slice(6));
+      }
+      if (req.method === 'GET' && req.url.startsWith('/sum/')) {
+        const f = path.join(dir, path.basename(req.url.slice(5)));
+        // the client asks for the sum once it holds the whole file
+        taken(path.basename(f));
+        return send(res, 200, { sha256: await sha256(f) });
       }
       if (req.method === 'GET') return send(res, 200, { ready: true });
       const { cmd, args } = JSON.parse(await bodyOf(req));

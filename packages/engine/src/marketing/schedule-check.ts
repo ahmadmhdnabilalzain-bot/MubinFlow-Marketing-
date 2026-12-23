@@ -9,6 +9,8 @@ import type {
   MarketingProjectPlanBody, MarketingStatusReportBody,
 } from "@payroll/contract";
 import { MarketingFigureLog } from "./agency-diff";
+import { GULF_ANNOUNCEMENTS } from "./gulf-calendar-moving";
+import type { GulfAnnouncement } from "./gulf-calendar-moving";
 import type { MarketingFigureCheck } from "./agency-diff";
 import type { MarketingFlowFigures } from "./agency-flow";
 import { marketingBackSchedule } from "./schedule-back";
@@ -22,15 +24,17 @@ import type { MarketingSlip } from "./schedule-slip";
 const DAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday",
   "friday", "saturday"];
 
-/** The calendar a plan states: its weekend days and removed dates. */
-export function marketingPlanCalendar(
-  plan: MarketingProjectPlanBody): MarketingCalendar {
+/** The calendar a plan states: its weekend days and removed dates.
+ * Announcements come from the record, never from the plan. */
+export function marketingPlanCalendar(plan: MarketingProjectPlanBody,
+  announced: readonly GulfAnnouncement[] = GULF_ANNOUNCEMENTS):
+  MarketingCalendar {
   const c = plan.calendar;
+  const listed = c.holidays.flatMap((h) => h.dates)
+    .filter((d) => !c.opens?.includes(d));
   return { weekend: c.weekendRule.map((d) => DAYS.indexOf(d)),
-    holidays: [...c.holidays.flatMap((h) => h.dates), ...c.daysRemoved],
-    ...(c.opens ? { opens: c.opens } : {}),
-    ...(c.announcements ? { announced: c.announcements.map((a) =>
-      ({ ...a, country: "ae" as const })) } : {}) };
+    holidays: [...listed, ...c.daysRemoved], announced,
+    ...(c.opens ? { opens: c.opens } : {}) };
 }
 
 /** The plan scheduled forward from its window start, or null when it
