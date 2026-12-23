@@ -7,8 +7,9 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { main } from './logo-rows.mjs';
-import { applyAll, applyRow, gapReason, lines, markFile, slugOf, standingProblems,
-  VERDICT_DIRS } from './lib/logo-rows.mjs';
+import { applyAll, applyRow, gapReason, lines, markFile, slugOf,
+  standingProblems, VERDICT_DIRS }
+  from './lib/logo-rows.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
   '..');
