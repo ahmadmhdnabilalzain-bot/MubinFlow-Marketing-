@@ -1,3 +1,5 @@
+import { CHOICES } from "../src/schedule-post-tiktok";
+import { CHOICE } from "./tiktok-choice";
 import { describe, expect, it } from "vitest";
 import { queuedMessages } from "../src/client-messages";
 import { ACCOUNTS, PLAN, piece, rig } from "./schedule-kit";
@@ -304,6 +306,10 @@ describe("every platform the rivals list, on the client's own accounts",
               bytes: new Uint8Array(8) }] } : {}) }));
         const r = rig({ accounts, pieces, cfg: { platforms:
           NAMES.map(([m]) => m), campaign: false } });
+        for (const x of pieces.filter((y) => y.platform === "tiktok")) {
+          await r.records.put(CHOICES,
+            `demo-bakery/o1/${x.id}/${x.fingerprint}`, CHOICE);
+        }
         await r.tick(NOW);
         expect(await r.drain(NOW)).toEqual(NAMES.map(() => "posted"));
         const sent = posts(r).filter((c) => !c.url.endsWith("/validations"))

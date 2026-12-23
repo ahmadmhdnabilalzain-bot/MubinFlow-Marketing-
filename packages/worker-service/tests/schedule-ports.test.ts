@@ -6,6 +6,9 @@ import {
   fakeZernio, type Http, type LinkedAccount,
 } from "@payroll/marketing-connect-zernio";
 import { memoryRecords } from "../src/records";
+import { clientRecords } from "./client-records";
+import { CHOICES } from "../src/schedule-post-tiktok";
+import { CHOICE } from "./tiktok-choice";
 import { SERVICE_DEFAULTS } from "../src/settings";
 import {
   approveCampaign, ORDERS, schedulePorts, type ScheduleDoors,
@@ -60,6 +63,13 @@ function setup(o: { live?: boolean; key?: string | undefined; pay?: boolean;
     await records.put("social-order", "demo-bakery/s1", { step: "x",
       since: NOW, pieces: o.pieces ?? [piece("a", { status: "approved",
         approvedBy: "client" })] } as unknown as SocialRecord);
+    // the client's own TikTok choices, saved for each post
+    const tt = ((o.pieces ?? []) as { id: string; platform?: string }[])
+      .filter((x) => x.platform === "tiktok");
+    if (!tt.length) return;
+    const shown = await (await schedulePorts(d)).content("demo-bakery", "o1");
+    for (const x of tt) await records.put(CHOICES, `demo-bakery/o1/${x.id}/${
+      shown.find((c) => c.id === x.id)!.fingerprint}`, CHOICE);
   };
   return { d, records, fake, seen, queue, seed };
 }
@@ -189,9 +199,8 @@ describe("the campaign's approval state on the order", () => {
 describe("the chain: social order to clock to handler to the account",
   () => {
     const ENV = (t: ReturnType<typeof setup>) => ({ records: t.records,
-      settings: SERVICE_DEFAULTS, owner: "t", ports: {}, host: { run: {},
-        ports: { notify: { put: async () => ({ ok: true }) },
-          store: { get: async () => ({ ok: false }) } } } } as never);
+      settings: SERVICE_DEFAULTS, owner: "t", ports: {},
+        host: { run: {}, ports: clientRecords().ports } } as never);
     it("an approved piece is scheduled on the client's own account, once",
       async () => {
         const t = setup();
@@ -266,9 +275,8 @@ describe("the chain: social order to clock to handler to the account",
 
 describe("the files of a post (the media route)", () => {
   const ENV2 = (t: ReturnType<typeof setup>) => ({ records: t.records,
-    settings: SERVICE_DEFAULTS, owner: "t", ports: {}, host: { run: {},
-      ports: { notify: { put: async () => ({ ok: true }) },
-        store: { get: async () => ({ ok: false }) } } } } as never);
+    settings: SERVICE_DEFAULTS, owner: "t", ports: {},
+      host: { run: {}, ports: clientRecords().ports } } as never);
   const approved = (id: string, o: Record<string, unknown> = {}) =>
     piece(id, { status: "approved", approvedBy: "client", ...o });
   const run = async (t: ReturnType<typeof setup>, p: Awaited<ReturnType<
@@ -350,7 +358,7 @@ describe("the files of a post (the media route)", () => {
     await run(t, await schedulePorts(t.d));
     const urls = t.fake.calls.map((c) => `${c.method} ${new URL(c.url)
       .pathname.replace(/^\/v\d+/, "")}`);
-    const i = urls.indexOf("GET /accounts/tt1/tiktok/creator-info");
+    const i = urls.indexOf("GET /accounts/tt1/publishing-limits");
     expect(i).toBeGreaterThan(-1);
     // v2: the dry run is POST /posts/validations, then POST /posts, the
     // settings inside the TikTok destination's platformOptions
@@ -386,7 +394,7 @@ describe("the files of a post (the media route)", () => {
       files: ["a.mp4"] })] });
     await t.seed();
     const inner = t.d.http!;
-    t.d.http = async (r) => r.url.includes("creator-info")
+    t.d.http = async (r) => r.url.includes("publishing-limits")
       ? { status: 200, body: { privacyLevels: ["SELF_ONLY"] } } : inner(r);
     const p = await schedulePorts(t.d);
     const e = ENV2(t);
@@ -403,9 +411,8 @@ describe("the files of a post (the media route)", () => {
 
 describe("the platforms are the client's own, from the form (4uk)", () => {
   const E3 = (t: ReturnType<typeof setup>) => ({ records: t.records,
-    settings: SERVICE_DEFAULTS, owner: "t", ports: {}, host: { run: {},
-      ports: { notify: { put: async () => ({ ok: true }) },
-        store: { get: async () => ({ ok: false }) } } } } as never);
+    settings: SERVICE_DEFAULTS, owner: "t", ports: {},
+      host: { run: {}, ports: clientRecords().ports } } as never);
   const approved = (id: string, o: Record<string, unknown> = {}) =>
     piece(id, { status: "approved", approvedBy: "client", ...o });
   it("takes the platforms and handles from the form, not a default",
