@@ -26,6 +26,8 @@ export const KINDS: Record<string, L> = {
   "host-backup-confirmed": l("The client confirmed their host's backup. "
     + "The site can be published", "أكد العميل وجود نسخة احتياطية عند "
     + "المستضيف. يمكن نشر الموقع"),
+  "ads-held": l("An ads campaign is held and needs a look",
+    "حملة إعلانية متوقفة وتحتاج إلى مراجعة"),
   "silence-setting-unread": l("The client's answer time could not be "
     + "read, so nothing is approved by silence", "تعذرت قراءة مهلة رد "
     + "العميل، فلا يُعتمد شيء بالسكوت"),
