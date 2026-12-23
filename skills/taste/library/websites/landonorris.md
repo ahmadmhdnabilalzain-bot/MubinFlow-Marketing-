@@ -37,7 +37,10 @@ policy is no longer active.
 - 7.0 s: the monogram becomes a "4" shaped window with the face inside.
 - 7.1 s: the whole page is there in one cut. No button to press.
 - 7.1 to 10.4 s: by itself the helmet sweeps on over the face in wavy
-  slices, holds, and drains away, leaving the bare portrait.
+  slices, holds, and drains away. It comes back by itself, pointer still:
+  10.5-13.6, 16.0-18.1, from 20.0 and again at 36.4 s, so the face is bare
+  only about 1 to 4 s at a time. The phone does the same (7.0-9.5,
+  11.2-13.5 s).
 One can act from 7.1 s.
 
 ## 3. Shot list
@@ -56,12 +59,12 @@ are of about 24 screens at 1280 x 720 (estimate).
    scroll. At 42.1 s a lime signature starts to draw over the card and is
    complete by 55 s, in steps tied to scroll. "Message from Lando" and the
    monogram fade in above at 52 s.
-3. Statement, 1.5 screens (55 to 80 s). Laurel badge, then five centred
+3. Statement, 1.5 screens (55 to 80 s). Laurel badge, then seven centred
    lines rise: serif lime words inside sans capitals. A lime bar wipes
-   across a line just before it appears.
+   across a line (about 0.4 s) just before it appears.
 4. Photo wall, about 3 screens (76 to 121 s). Photographs and two quotes at
    uneven places rise at different speeds. The ground turns slowly from
-   olive to sage grey (88 to 100 s) to off-white (101 to 112 s). Colour
+   olive to sage grey (88 to 97 s) and is off-white by 103 s. Colour
    photos stay colour, others are a sage duotone.
 5. On Track / Off Track split, 1 screen (122 to 135 s). A cut-out helmet
    enters from the left edge, a profile from the right, both facing in.
@@ -69,18 +72,22 @@ are of about 24 screens at 1280 x 720 (estimate).
 6. Helmet banner, 1 screen (135 to 150 s). A full-width photograph slides
    up over the split; "Helmets / Hall of fame" under it.
 7. Helmet grid, about 2 screens (150 to 180 s). Four staggered columns of
-   cut-out helmets on near black, each with name and year, then a laurel
-   and "View on track".
+   sixteen cut-out helmets on near black, each in a thin frame with a
+   notched label (name, year 2019 to 2025), then a laurel and "View on
+   track".
 8. Store block (181 to 193 s). An off-white sheet with a curved top edge
    rises over the black; "World Drivers' Champion", product pictures that
    slide up one after another.
-9. Partners (193 to 200 s). A huge lime hand word "Collabs" behind the
-   heading; a row of sponsor marks drifts sideways by itself.
-10. Socials (196 to 215 s). Seven story-shaped cards start as one stack and
-    spread into a fan; four platform names under them.
-11. Footer (215 s on). A dark panel with a notched top rises on a lime
-    ground: signature, three-word line, page and social columns, a helmeted
-    portrait in the middle, sponsor marks drifting, "Business enquiries".
+9. Partners (190 to 200 s). A huge lime hand word "Collabs" draws itself
+   behind the heading in 0.3 s; a row of sponsor marks drifts by itself.
+10. Socials (196 to 215 s). Over the heading a tiny line icon (racket, game
+    pad, camera, ball) changes about every 0.4 s. Seven story-shaped cards
+    rise as one stack and spread into a fan in about 1 s (phone 0.4 s);
+    four platform names under them.
+11. Footer (207 s on). A dark panel with a notched top rises on a lime
+    ground: signature, a four-word line, page and social columns, a
+    helmeted portrait in the middle, sponsor marks drifting, "Business
+    enquiries".
 
 Scrolling back up plays the same states in reverse (4:00 to 4:10).
 
@@ -90,20 +97,26 @@ Inner pages, in order of scroll:
   and "Track" across the top, the black-and-gold helmet at the left, a
   line of last lap, age and town, the next-race cards with a turning
   track drawing; the helmet then turns and shrinks into the middle of a
-  five-line statement; a podium count taller than the screen; career
-  figures that count up and a season table with lime bars; a blue
-  table of best results, the pointer's row in lime with its photo;
-  photo wall; helmet grid; store block; socials; footer.
+  six-line statement; a podium count taller than the screen; career
+  figures (wins, poles, average finish, fastest laps) that count from
+  zero in about 1 s, and a season table whose lime bars wipe off in
+  0.7 s; a blue table of best results, the pointer's row in lime with its
+  photo; photo wall; the junior years (2007 to 2019) as a list of titles
+  in laurels; a ticking days-hours-minutes-seconds countdown under a
+  hand-written "Race Day"; the next circuit's panel and glowing circuit;
+  a short coming-schedule table with a button to the full one; helmet
+  banner and grid; socials; a "Buy minis" block; footer.
 - Off Track (pages recording): "Off Track" in serif and sans over a
   large off-duty photograph; a drifting sponsor row; a six-line
   statement with a small photograph changing over it; "Personal
   projects", a run of frames that travels sideways (padel, photography,
   a brick-built helmet, golf); helmets, store, socials, footer.
-- Calendar (main walk 5:28 to 5:56): "Upcoming 2026 calendar" with the
-  signature drawn across it; standing and round; two outline buttons;
-  a framed panel for the next circuit (dates, length, distance, first
-  year, laps, session results) over the glowing circuit; then a table of
-  rounds with finish and fastest lap, past rounds struck through.
+- Calendar (main walk 5:28 to 5:58): "Upcoming 2026 calendar" with the
+  signature drawn across it in 0.7 s; standing and round; two outline
+  buttons; a framed panel for the next circuit (dates, length, distance,
+  first year, laps, session results) over the glowing circuit, two small
+  lime arrow buttons in its corner; then a table of rounds with finish
+  and fastest lap, past rounds struck through.
 
 ## 4. Models and scenes
 
@@ -117,7 +130,8 @@ Inner pages, in order of scroll:
   with scroll, then shrinks into the middle of the statement, turns again
   and ends as a small badge between laurels.
 - Calendar and On Track: a circuit as a raised glowing lime ribbon with
-  thin posts at the turns, sweeping slowly to and fro by itself.
+  thin posts at the turns, sweeping slowly to and fro by itself, while a
+  dim gap runs round the ribbon about every 2 s.
 - Not-found: one helmet turns alone, a full turn in about 25 s.
 
 ## 5. Materials, light, effects
@@ -173,34 +187,38 @@ to 1.5 percent of width at the edges, very tight.
 ## 9. Menu and moving about
 
 - Closed: a square button with two uneven lines, top right, beside Store.
-- Hover: lime rises inside the square, 0.4 s.
+- Hover: lime pours down into the square from its top edge, curved, full
+  in 0.35 s.
 - Opening, from 4:12.8: a dark olive sheet with a curved lower edge drops
   over the page in 0.5 s; four portraits unfold from curved masks one by
   one while the four names rise line by line and lime dashes slide in;
-  names and pictures set by 1.0 s, the small lines by about 1.5 s. The
-  button becomes a cross.
+  names and pictures set by 1.0 s, the small lines by about 1.45 s. The
+  button's two lines loop through one another into a cross.
 - Open: portraits two by two on the left, names on the right, the current
   page struck through by a lime line, badge, "Business enquiries", socials.
-- Item hover: letters slice and roll upward in turn (0.35 s), turn lime,
-  and one of the four portraits turns from duotone to colour (0.1 s).
+- Item hover: letters slice and roll upward in turn (0.3 s), turn lime,
+  and a portrait turns from duotone to colour (0.1 s): On Track the top
+  right one, Off Track the bottom left. Calendar turned lime but no
+  picture changed in the 0.3 s it was held.
 - Header: monogram or name, Store and menu stay on every page and scroll.
 - Back is the browser's; the not-found page adds "Go to home". No language
   switch. A thin scroll bar at the right.
 
 ## 10. Page changes
 
-From a menu item (4:36.0): 0 to 0.4 s a lime "4" grows from a point to
-cover the screen, speeding up; 0.4 to 2.2 s flat lime with the monogram
-redrawn stroke by stroke (this is where the new page loads); 2.2 to 2.3 s
-the new page shows through a "4" window that bursts outward; 2.3 to 3.0 s
-its words come out from behind lime bars. A typed address shows the lime
-loader instead.
+From a menu item (4:36.0): 0 to 0.45 s a lime "4" grows from a point to
+cover the screen, speeding up; 0.45 to 2.2 s flat lime with the monogram
+redrawn stroke by stroke (this is where the new page loads); 2.2 to 2.35 s
+the new page shows through a "4" window that bursts outward; to 2.8 s
+its words come out from behind lime bars, left to right. The second change
+(to Calendar, 5:25.9) ran the same way in 2.2 s plus the words. A typed
+address shows the lime loader instead.
 
 ## 11. Buttons, links, cursor
 
 | Control | At rest | Hover | Press or done |
 |---|---|---|---|
-| Menu square | cream or outline | lime fills up, 0.4 s | cross |
+| Menu square | cream or outline | lime pours down, 0.35 s | cross |
 | Store pill | solid lime, bag | letters roll, 0.4 s | other site |
 | Menu item | cream capitals | roll, lime, photo colour | lime "4" |
 | Footer link | cream capitals | letters roll, 0.4 s | page |
@@ -209,17 +227,18 @@ loader instead.
 | Helmet card | hairline frame | edge lime, then photo | none seen |
 | Result row (On Track) | white on black | row lime, photo floats | none seen |
 
-Helmet card: the edge lights in about 0.3 s; the photo arrives about 1 s
-after it in one hard cut (loading may explain the wait) and leaves by
-sliding down behind a curved edge in 0.2 s. Cursor: the system arrow and
+Helmet card: the edge lights within one frame or two; the race photo
+arrives 0.6 to 1 s after it, at first load in one hard cut (loading may
+explain the wait), and leaves by drawing up behind a curved lower edge in
+0.35 s, uncovering the helmet from below. Cursor: the system arrow and
 hand only.
 
 ## 12. Play
 
 - Move over the face: the liquid mask opens the helmet wherever the pointer
   went, pieces lasting about 0.5 to 1.5 s, then the face is bare again.
-- Phone and tablet: a "Tap to lock" button, lime with a hand icon; touches
-  open the same blobs.
+- Phone and tablet: a "Tap to lock" button, lime with a hand icon. On the
+  phone the reveal runs by itself, once as tall vertical drops.
 - On Track results: the pointer picks a race and its photo follows.
 - Helmet grid: hover swaps helmet for the race-day photograph.
 - Calendar: "Track visualiser" and "Calendar list" links, and two arrow
@@ -282,7 +301,7 @@ in laurels. No price on this site, no form, nothing asked. Nothing sent.
 - "High-speed scroll choreography": found: sideways quote, layers at
   different speeds, sheets sliding over sheets.
 - "Photorealistic 3D helmet showcase": found: hero, On Track, not-found,
-  and a grid of 20 or more helmets.
+  and a grid of sixteen helmets.
 - "Post-processing shaders": found in the liquid mask and the circuit's
   glow; nothing like bloom or grain over the whole page.
 - "Spatial transitions across 15+ screens": found: about 24 screens, a
