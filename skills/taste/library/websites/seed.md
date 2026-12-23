@@ -230,9 +230,9 @@ walls of claims.
 
 ## Second look
 
-Second-look lane, 2026-12-23. Every Seed sheet of the main walk and the
-phone walk at ten pictures a second (the other sites in the walk left out);
-the three other recordings at one a second.
+Second-look lane, 2026-12-23. Walks looked through at ten pictures a
+second, most of the desktop in batches of more than eight; the three other
+recordings at one a second.
 
 | What | Result |
 |---|---|
@@ -248,3 +248,12 @@ the three other recordings at one a second.
 Still unseen: quiz steps 2 to 11; other product pages; checkout (not
 opened); type family and exact sizes; hover states beyond the menus; time to
 first picture and download size; whether the capsule shows on a real phone.
+
+## Where this stands
+
+A count here takes a sheet only when it was opened with at most eight
+others (larger batches can drop pictures unseen). Sheets seen: desktop 2 of
+104 sheets, phone 14 of 14 sheets.
+Another checker (check-14) takes this site over. Still open: the desktop walk
+sheets in batches of eight; quiz steps 2 to 11; other product pages; type and
+weight read from the page; hover states beyond the menus. Next step: theirs.

@@ -102,11 +102,11 @@ accent. No theme switch.
 
 ## 7. Type
 
-A neo-grotesque sans for headlines and text, a monospaced face for small
-section marks (for example section numbers), an italic high-contrast serif
-in the footer wordmark. At 1920 wide (estimate from the look): hero headline
-about 96 px in two lines, regular weight; lead 21 px; body 17 px; facts
-36 px; small marks 12 px capitals. Lines under 50 characters in the hero.
+Read from the page: Neutral Sans (400, 500) for headlines and text, IBM
+Plex Mono for small section marks, Fraunces italic for the footer wordmark.
+At 1920 wide: hero headline 96 px on 96 px line, weight 400; lead 20.8 px;
+facts 28 px; section heading 44 px; body 13 to 18 px; small marks 11 to 12
+px. Lines under 50 characters in the hero.
 
 ## 8. Layout
 
@@ -189,7 +189,11 @@ step from anywhere. Nothing was sent.
 ## 18. Speed
 
 About 0.6 s from request to the tooth on screen on our line; no loader.
-60 frames a second at rest (RTX 4090). Download size not measured.
+60 frames a second at rest (RTX 4090, and 60 again on an RTX 5090).
+Figures on a second visit (empty cache): desktop 66 requests, 11 193 KB,
+first picture 0.21 s, load 0.33 s; phone 78 requests, 11 172 KB, first
+picture 0.84 s. Seven 3D model files (.glb), 715 to 1 848 KB each. The
+loaded scripts name three.js, react-three-fiber, GSAP, Lenis, Draco, KTX2.
 
 ## 19. The owner's words
 
@@ -237,10 +241,21 @@ when the tooth happens to face the right way.
 | Item | Result |
 | --- | --- |
 | Date | 2026-12-23 |
-| Frames read | main walk (180 s) and phone walk (32 s), all sheets at 10 a s |
+| Frames read | walks at 10 a s, batches over 8 (see below) |
 | Other films | rec-198, rec-238, rec-243 at one picture every 2 to 3 s |
 | Corrected | self-running cut, light-line mechanics, icon fill, arrival |
 | Added | prices and not-found pages, weak points |
 | Timed at 30 | arrival, tab change, cut sweep |
 | Not rechecked | type sizes, tablet, load time, hover states |
 | Unseen | sound (track silent), drag and zoom in the main walk, RU pages |
+
+## Where this stands
+
+A count here takes a sheet only when it was opened with at most eight
+others (larger batches can drop pictures unseen). Sheets seen: desktop 0 of
+65 sheets, phone 0 of 10 sheets.
+Still open: every walk sheet again in batches of eight; the tooth and a
+pointer with no press; drag; the slider; Ctrl and scroll zoom (the visiting
+tool cannot hold Ctrl; a local headless browser can); hover and pressed
+states of each control; tablet; a doctor profile and two more service pages.
+Next step: one recorded take on the desktop for the pointer and controls.

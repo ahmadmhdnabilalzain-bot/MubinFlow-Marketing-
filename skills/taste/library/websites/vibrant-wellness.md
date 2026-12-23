@@ -254,9 +254,9 @@ the tests in a table.
 
 ## Second look
 
-Second-look lane, 2026-12-23. Every sheet of the main walk (119) and the
-phone walk at ten pictures a second; rec-001 and rec-040 at one a second;
-full-size frames and ten-a-second sheets for the timed moments.
+Second-look lane, 2026-12-23. Walks looked through at ten pictures a
+second in batches of more than eight, so not a full view by the counting
+rule; rec-001 and rec-040 at one a second.
 
 | What | Result |
 |---|---|
@@ -272,3 +272,17 @@ full-size frames and ten-a-second sheets for the timed moments.
 Still unseen: moving tablet footage (only two stills); type family and exact
 sizes; the character of the sound; the sample report behind the QR code
 (not scanned); test panels other than Gut Zoomer; download size.
+
+## Where this stands
+
+A count here takes a sheet only when it was opened with at most eight
+others (larger batches can drop pictures unseen). Sheets seen: desktop 0 of
+119 sheets, phone 0 of 10 sheets.
+Read from the page (headless, 1920 wide): headline 80 px on 80 px line, Plus
+Jakarta Sans; toggle and sound labels Ubuntu Mono 12 px capitals; the loaded
+scripts name three.js, GSAP, Draco, KTX2 and Nuxt. Phone headline 48 px.
+Still open: every walk sheet again in batches of eight; download size and
+requests (the headless load ran no 3D, so its figure is no use); tablet in
+motion; the logo; two more test panels; pressed states; drag in overview and
+system view; the sound by levels and spectrogram; rec-001 and rec-040 at ten
+a second. Next step: one visit for these, then the pass tool.

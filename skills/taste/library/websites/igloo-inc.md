@@ -298,3 +298,13 @@ visit (rec2-*.mp4); walks and hovers re-checked at 10 to 30 a second.
 Still unseen: frame rate during a change; why a change sometimes holds
 half way; the links (not followed); the sound by ear; the tablet in motion
 (stills only); whether a fresh phone browser starts with sound off.
+
+## Where this stands
+
+A count here takes a sheet only when it was opened with at most eight
+others (larger batches can drop pictures unseen). By it the walk sheets of
+this study's second look are not counted:
+desktop and phone need opening again. Still open: the "Next name" control;
+frame rate during a change; the sound told from levels and a spectrogram;
+the tablet in motion; a fresh phone browser's sound state; the links; sheet
+counts. Next step: one visit for these, then the pass tool.
