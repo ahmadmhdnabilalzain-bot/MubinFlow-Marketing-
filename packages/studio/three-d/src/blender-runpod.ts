@@ -8,7 +8,11 @@
 // the environment, and `guard` is the host's money check, asked once
 // before any job is sent.
 import { mkdirSync, writeFileSync } from "node:fs";
-import { gatedFetch } from "../../../../tools/lib/usage.mjs";
+import { bookEnd, gatedFetch } from "../../../../tools/lib/usage.mjs";
+import {
+  claim, heldUnknown, jobKey, keepFrame, keptFrame, mayHaveBeenTaken,
+  paidJobsDir, unknownWords, type Claim,
+} from "../../../../tools/lib/paid-jobs.mjs";
 import { compileShot } from "./compile";
 import { ModelRefused, modelOverLimit, type ModelFacts,
   type ModelResult } from "./glb";
@@ -34,6 +38,9 @@ export type RunpodShotDeps = {
   maxWaitMs?: number;
   /** Most milliseconds for one call; 60,000 if unset. */
   requestMs?: number;
+  /** Where open jobs and paid frames are kept; the home folder if unset
+   * and no `fetch` is given. */
+  jobs?: string;
 };
 
 type Out = { name: string; kind: string; text?: string; data_b64?: string };
@@ -81,7 +88,11 @@ async function finished(d: RunpodShotDeps, id: string): Promise<Status> {
     } catch (e) {
       // The job runs on (and is charged) while a read fails: ask again,
       // and stop it rather than leave it behind.
-      if (++failed >= MAX_FAILED_READS) { await cancel(); throw e; }
+      // With the job recorded it is left to run, to be collected.
+      if (++failed >= MAX_FAILED_READS) {
+        if (!d.jobs) await cancel();
+        throw e;
+      }
     }
     if (s.status && END.includes(s.status)) return s;
     if (spent >= (d.maxWaitMs ?? 900_000)) {
@@ -117,24 +128,65 @@ export function modelJob(job: object) {
     collect: "out" };
 }
 
-async function submit(d: RunpodShotDeps, input: object): Promise<Out[]> {
-  const base = `${BASE}/${d.endpointId}`;
-  const sub = await runpodCall(d, "POST", `${base}/run`, { input, policy: {
-    executionTimeout: 900_000, ttl: 1_800_000 } });
-  const s = await finished(d, String(sub.id));
-  if (s.status !== "COMPLETED" || !s.output?.ok) {
-    throw new Error(`runpod blender ${sub.id} ended ${s.status}: ${
-      String(s.output?.error ?? s.error ?? "no reason given")
-        .slice(0, 400)}`);
+/** Sends a job once and records it. */
+async function send(d: RunpodShotDeps, input: object, open: Claim) {
+  try {
+    const sub = await runpodCall(d, "POST",
+      `${BASE}/${d.endpointId}/run`, { input, policy: {
+        executionTimeout: 900_000, ttl: 1_800_000 } });
+    open.put({ id: String(sub.id) });
+    return String(sub.id);
+  } catch (e) {
+    if (mayHaveBeenTaken(e)) open.put({ unknown: true });
+    throw e;
   }
-  return s.output.files ?? [];
+}
+
+/** The end of the job for this work: one already sent is read, not sent
+ * again, unless the provider no longer has it. */
+async function end(d: RunpodShotDeps, input: object, open: Claim):
+Promise<{ id: string; s: Status }> {
+  const had = open.rec?.id;
+  if (had) {
+    try { return { id: had, s: await finished(d, had) }; } catch (e) {
+      if (!/HTTP 404/.test((e as Error).message)) throw e;
+    }
+  }
+  const id = await send(d, input, open);
+  return { id, s: await finished(d, id) };
+}
+
+/** Runs `use` on the files of the job for this work. The record goes
+ * only once they are used, or the job ended with nothing. */
+async function submit<T>(d: RunpodShotDeps, input: object,
+  use: (files: Out[]) => T): Promise<T> {
+  const key = d.jobs ? jobKey("shot", d.endpointId, input) : "";
+  const open = claim(d.jobs, key);
+  try {
+    if (heldUnknown(open.rec)) throw new Error(unknownWords(d.jobs!, key));
+    const { id, s } = await end(d, input, open);
+    if (s.status !== "COMPLETED" || !s.output?.ok) {
+      const why = `runpod blender ${id} ended ${s.status}: ${
+        String(s.output?.error ?? s.error ?? "no reason given")
+          .slice(0, 400)}`;
+      open.drop();
+      bookEnd(id, { ok: false, reason: why });
+      throw new Error(why);
+    }
+    const made = use(s.output.files ?? []);
+    open.drop();
+    return made;
+  } finally {
+    open.done();
+  }
 }
 
 /** Sends the model job, checks the facts, and writes both files only
  * when they are inside the limits. */
 async function oneModel(d: RunpodShotDeps, input: object,
   outDir: string): Promise<ModelResult> {
-  const by = new Map((await submit(d, input)).map((f) => [f.name, f]));
+  const by = await submit(d, input, (all) =>
+    new Map(all.map((f) => [f.name, f])));
   const glb = by.get("model.glb"), json = by.get("model.json");
   if (!glb?.data_b64 || !json) {
     throw new ModelRefused("the worker returned no model file");
@@ -151,20 +203,37 @@ async function oneModel(d: RunpodShotDeps, input: object,
   return { file, factsFile, facts };
 }
 
+/** One frame: the one already paid for where it is whole, else made. */
 async function oneFrame(d: RunpodShotDeps, input: object, n: number,
   outDir: string) {
-  const by = new Map((await submit(d, input)).map((f) => [f.name, f]));
-  const png = by.get(`frame_${String(n).padStart(4, "0")}.png`);
-  if (!png?.data_b64) throw new Error("the worker returned no frame");
   const file = framePath(outDir, n);
-  writeFileSync(file, Buffer.from(png.data_b64, "base64"));
-  const timing = JSON.parse(by.get("timing.json")?.text ?? "{}");
-  const tracks = JSON.parse(by.get("trajectory.json")?.text ?? "null");
-  return { file, seconds: Number(timing.frames?.[0]?.[1] ?? 0), tracks,
-    sim: Number(timing.simSeconds ?? 0) };
+  const key = d.jobs ? jobKey("frame", d.endpointId, input) : "";
+  const kept = keptFrame(d.jobs, key);
+  if (kept) {
+    writeFileSync(file, kept.png);
+    return { file, ...kept.meta as FrameMeta };
+  }
+  return submit(d, input, (all) => {
+    const by = new Map(all.map((f) => [f.name, f]));
+    const png = by.get(`frame_${String(n).padStart(4, "0")}.png`);
+    if (!png?.data_b64) throw new Error("the worker returned no frame");
+    const bytes = Buffer.from(png.data_b64, "base64");
+    const timing = JSON.parse(by.get("timing.json")?.text ?? "{}");
+    const meta: FrameMeta = { seconds: Number(timing.frames?.[0]?.[1] ?? 0),
+      tracks: JSON.parse(by.get("trajectory.json")?.text ?? "null"),
+      sim: Number(timing.simSeconds ?? 0) };
+    keepFrame(d.jobs, key, bytes, meta);
+    writeFileSync(file, bytes);
+    return { file, ...meta };
+  });
 }
 
-export function runpodBlenderRenderer(d: RunpodShotDeps): ShotRenderer {
+type FrameMeta = { seconds: number; tracks: any; sim: number };
+
+export function runpodBlenderRenderer(given: RunpodShotDeps):
+ShotRenderer {
+  const jobs = given.jobs ?? (given.fetch ? undefined : paidJobsDir());
+  const d = { ...given, ...(jobs ? { jobs } : {}) };
   return {
     name: "blender",
     async available() {
