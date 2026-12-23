@@ -1,6 +1,6 @@
 ROLE: WORKER
 
-# W-AGENCY-PARITY: nothing a top UAE agency knows that our pool lacks
+# W-AGENCY-PARITY: nothing the best agencies know that our pool lacks
 
 Read `docs/briefs/attachments/lean-rules.md` first and follow it. Your
 lane is in the message that started you. Do the work yourself, start no
@@ -11,15 +11,20 @@ lane are finished (rule 5ag).
 ## Goal (rule 5ak)
 
 The owner: our pool must match the knowledge of all top marketing
-agencies in the UAE. There may be no technique, rule or guide they have
-and we do not; otherwise the pool is not sufficient and is upgraded.
+agencies in the UAE, and then "even by the world standard. better than
+UAE only". There may be no technique, rule or guide they have and we do
+not; otherwise the pool is not sufficient and is upgraded. The bar for
+each discipline is the best in the world; holding what the UAE's best
+hold is the least.
 
 ## 1. The agencies (lane `list`, first)
 
-`org/agency-parity/agencies.json`: every agency at the top of its field
-in the UAE, chosen on public evidence with its source and date (regional
-award rankings, agency-of-the-year lists, named clients), never from
-memory: creative, digital, social, media buying, performance, search,
+`org/agency-parity/agencies.json`, two groups, each chosen on public
+evidence with its source and date, never from memory. World: the
+agencies and specialist studios at the top of the international award
+rankings and effectiveness rankings of the last three years, for each
+discipline. UAE: every agency at the top of its field here (regional
+award rankings, agency-of-the-year lists, named clients). Disciplines: creative, digital, social, media buying, performance, search,
 branding, production and film, influencer, public relations, events,
 e-commerce, data. The six agencies already studied are in the list.
 
@@ -57,7 +62,9 @@ kickoff message allows.
 
 ## Rules and report
 
-UAE only: no other country's law, market or calendar enters a guide. No
+Craft, method and technique are taken from anywhere. Law, regulator,
+market, calendar and dialect are the UAE's only: a method built on
+another country's rules or data is rebuilt for the UAE or left out. No
 agency is named on anything a client sees; copy no text or design. The
 repository is public: no list of our weaknesses in a pushed text; the
 counts go in your report. Lines at most 80 characters, British spelling.

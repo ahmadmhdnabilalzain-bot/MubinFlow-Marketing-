@@ -4871,3 +4871,7 @@ The owner's words are in
   for each; whatever is thin or missing is filled and proved on a task,
   and the pool is called sufficient only when no row is open. Brief
   `docs/briefs/w-agency-parity.md`; it follows the website study (5ag).
+  Owner, minutes later: "even by the world standard. better than UAE
+  only". So the measure is the world's best agencies and studios, the
+  UAE's among them. Craft and method come from anywhere; law, market,
+  calendar and dialect stay the UAE's (4fq).
