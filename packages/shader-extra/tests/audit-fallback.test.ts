@@ -61,4 +61,27 @@ describe("extra shader fallbacks", () => {
     m.dispose();
     vi.unstubAllGlobals();
   });
+  it("goes still when reduced motion is asked for while it runs", () => {
+    let turn: () => void = () => {};
+    const media = { matches: false, removeEventListener: () => {},
+      addEventListener: (_t: string, f: () => void) => { turn = f; } };
+    const queued = new Set<number>();
+    vi.stubGlobal("matchMedia", () => media);
+    vi.stubGlobal("document", { addEventListener: () => {},
+      removeEventListener: () => {} });
+    vi.stubGlobal("requestAnimationFrame",
+      () => { queued.add(1); return 1; });
+    vi.stubGlobal("cancelAnimationFrame",
+      (n: number) => { queued.delete(n); });
+    const { canvas } = rig(true);
+    const m = extraMountShader(canvas as never, id,
+      { hints: { hardwareConcurrency: 8 } });
+    media.matches = true;
+    turn();
+    expect(m.mode).toBe("still");
+    expect(m.reason).toBe("reduced-motion");
+    expect(queued.size).toBe(0);
+    m.dispose();
+    vi.unstubAllGlobals();
+  });
 });
