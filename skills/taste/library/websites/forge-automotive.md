@@ -281,8 +281,10 @@ square photo, name, text, button (no opening square). Services become
 full-screen photos with the words laid over them, the next rising over.
 The top view shows the red car alone, filling the screen; the close shows
 one car from behind, not three. Button edges still run. The menu opens
-the same way, with LinkedIn, Instagram and Facebook under the words. The
-progress hairline stays. Tablet (26 s only): the desktop claim in two
+the same way, with LinkedIn, Instagram and Facebook under the words; the
+page closes into a slot in the middle as it arrives (about 0.7 s). Nothing
+is pinned: the principles are a plain list, and each title still fills
+red-lead and empties again when scrolled back. The hairline stays. Tablet (26 s only): the desktop claim in two
 lines, principles stacked full width; its menu and pages were not
 filmed.
 
@@ -364,7 +366,8 @@ upload and a message; the earlier recordings are in the store.
 Sheets seen of made, by `tools/sheets-seen.mjs`: desktop 248 of 257,
 phone 31 of 31, tablet 8 of 8, earlier lane 20 of 35. `studied` stays
 null.
-Lane r1 is reading the walks again: desktop 257 of 257, phone walk next.
+Lane r1 is reading the walks again: desktop 257 of 257,
+phone 31 of 31.
 
 Open: nine desktop sheets and fifteen earlier-lane sheets never reached
 the reader (opened more than eight at once). The Privacy and Terms
