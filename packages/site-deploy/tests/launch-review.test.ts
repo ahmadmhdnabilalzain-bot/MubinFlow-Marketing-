@@ -125,6 +125,20 @@ describe("the way back is the last publish that went live", () => {
     });
 });
 
+describe("an upload that fails after the release was made", () => {
+  it("is not known to have written nothing", async () => {
+    const host = fakePlatform("netlify", "demo.example");
+    const ref: HostRef = { ...vcRef, type: "netlify",
+      facts: { siteId: "s" } };
+    const i = input(ref, async (r) => r.method === "PUT"
+      ? { status: 500, headers: {}, body: new Uint8Array() }
+      : host.http(r));
+    expect(await goLiveElsewhere(i)).toMatchObject({ ok: false });
+    expect(i.state.restore).toMatchObject({ pending: true,
+      deployId: "dpl1" });
+  });
+});
+
 describe("cPanel: nothing is written where it must not be", () => {
   it("publishes on a server without mkdir", async () => {
     cp.state.version = 136;
