@@ -152,3 +152,5 @@ words; take it out. Answer with the whole corrected page.
 - Arabic check with the spelling layer run: 3505 lines, 0 findings.
 - The claim gate passes our seven built pages in English and Arabic.
 - Block lines are whole; the list's size is logged with a warning.
+- Last full run (232 files): 1664 tests, 1660 passed, 2 skipped, 1 to do,
+  1 failed (pool check 8, left as it is).
