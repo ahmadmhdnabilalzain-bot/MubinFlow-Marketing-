@@ -1,7 +1,7 @@
 // The spend ledger: every paid call the usage gateway writes to a job's
 // usage.jsonl is also written here, to a repository-level file
-// spend/<YYYY-MM-DD>.jsonl (the day in Dubai), so the owner sees every charge in
-// one place even when a run never commits its job folder. Append only.
+// spend/<YYYY-MM-DD>.jsonl (the day in Dubai), so the owner sees every
+// charge in one place even when a run never commits its job folder. Append only.
 // Tests set MF_SPEND_ROOT; a node --test or vitest child without it
 // writes to a temp folder, never to spend/.
 import crypto from "node:crypto";

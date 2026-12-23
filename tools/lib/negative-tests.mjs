@@ -5,7 +5,8 @@ import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { parse } from '@babel/parser';
 
-const NEG_ASSERT = /^(doesNotMatch|doesNotThrow|doesNotReject|notEqual|notDeepEqual|notStrictEqual|notDeepStrictEqual)$/;
+const NEG_ASSERT = new RegExp('^(doesNot(Match|Throw|Reject)'
+  + '|not(Deep)?(Strict)?Equal|notDeepStrictEqual)$');
 const ABSENCE = /\.(includes|some|test|has)\(/;
 
 /** 'negative', 'positive' or null for a node that is no assertion.
