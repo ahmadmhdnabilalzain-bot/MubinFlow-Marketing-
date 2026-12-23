@@ -21,8 +21,8 @@
      "at": "packages/runner/src/social-agents.ts:224",
      "says": "maxima: 30 hashtags", "becomes": "IG: 5"},
     {
-     "at": "packages/piece-post/src/words.ts:35", "says": "fallback 30",
-     "becomes": "fallback 5"},
+     "at": "packages/piece-post/src/words.ts:35",
+     "says": "fallback 30", "becomes": "fallback 5"},
     {
      "at": "skills/copywriter/frameworks/social-search-words.md:21",
      "says": "up to 30 hashtags", "becomes": "up to 5"},
@@ -41,7 +41,8 @@
      "says": "hashtagsMax 5 (third-party source)",
      "becomes": "keeps; cite help page"}]},
   {
-   "id": "tiktok-hashtags", "question": "How many hashtags on TikTok?",
+   "id": "tiktok-hashtags",
+   "question": "How many hashtags on TikTok?",
    "answer": [
     "Three to five (house rule). TikTok states no hashtag count; the",
     "only stated limit is the 2,200-character caption."],
@@ -100,8 +101,8 @@
    "date": "2026-12-23",
    "places": [
     {
-     "at": "skills/zernio/instagram-posting.md:27", "says": "100 posts",
-     "becomes": "50"},
+     "at": "skills/zernio/instagram-posting.md:27",
+     "says": "100 posts", "becomes": "50"},
     {
      "at": "skills/platform-specs/api-limits.md:20",
      "says": "100, 50 for carousels", "becomes": "50"},
@@ -264,10 +265,11 @@
      "at": "skills/platform-specs/organic/tiktok.md:16",
      "says": "3, 5 or 10 min", "becomes": "keeps"},
     {
-     "at": "skills/zernio/tiktok-posting.md:30", "says": "3 s to 10 min",
-     "becomes": "keeps"}]},
+     "at": "skills/zernio/tiktok-posting.md:30",
+     "says": "3 s to 10 min", "becomes": "keeps"}]},
   {
-   "id": "tiktok-rate", "question": "How many TikTok posts may we send?",
+   "id": "tiktok-rate",
+   "question": "How many TikTok posts may we send?",
    "answer": [
     "API: 6 requests a minute per user token. Zernio Business-app",
     "accounts: 15 videos and 15 photo posts in 24 hours."],
@@ -296,10 +298,11 @@
    "date": "2026-12-23",
    "places": [
     {
-     "at": "skills/zernio/tiktok-posting.md:59", "says": "35 photos",
-     "becomes": "keeps"}]},
+     "at": "skills/zernio/tiktok-posting.md:59",
+     "says": "35 photos", "becomes": "keeps"}]},
   {
-   "id": "x-video", "question": "How long and large may an X video be?",
+   "id": "x-video",
+   "question": "How long and large may an X video be?",
    "answer": [
     "By hand: without a paid plan 140 s and 512 MB; with Premium under",
     "4 hours, 16 GB (1080p up to 2 h per the page). API upload: 20",
@@ -335,7 +338,8 @@
      "at": "packages/delivery-profiles/src/data-x-snap-gbp.ts:22",
      "says": "1280 x 1024 contradicts", "becomes": "1920 x 1200"}]},
   {
-   "id": "li-video", "question": "How long may a LinkedIn video be?",
+   "id": "li-video",
+   "question": "How long may a LinkedIn video be?",
    "answer": [
     "Member post 15 minutes; Page video page says 10 minutes (older);",
     "video ad 3 s to 30 minutes, 500 MB. 5 GB organic. Keep ours short."],
@@ -357,7 +361,8 @@
      "says": "max 900 s", "becomes": "keeps (member)"},
     {
      "at": "skills/zernio/other-platforms-posting.md:19",
-     "says": "10 personal, 30 page", "becomes": "15 member, 10 page"},
+     "says": "10 personal, 30 page",
+     "becomes": "15 member, 10 page"},
     {
      "at": "skills/platform-specs/organic/linkedin.md:22",
      "says": "MOV not supported", "becomes": "keeps (Page)"}]},
@@ -372,7 +377,8 @@
      "at": "skills/zernio/other-platforms-posting.md:19",
      "says": "3,000", "becomes": "keeps"}]},
   {
-   "id": "shorts-length", "question": "How long may a YouTube Short be?",
+   "id": "shorts-length",
+   "question": "How long may a YouTube Short be?",
    "answer": [
     "Up to 3 minutes, square or vertical. Over 1 minute with a",
     "copyright claim is blocked."],
@@ -398,7 +404,8 @@
      "at": "skills/zernio/other-platforms-posting.md:40",
      "says": "15 min / 12 h", "becomes": "keeps"}]},
   {
-   "id": "yt-thumb", "question": "What size is a YouTube thumbnail?",
+   "id": "yt-thumb",
+   "question": "What size is a YouTube thumbnail?",
    "answer": [
     "YouTube recommends 3840 x 2160 (Shorts 2160 x 3840), 640 px",
     "minimum, 50 MB. Make 1920 x 1080 unless the client asks in writing",
@@ -418,7 +425,8 @@
      "at": "skills/platform-specs/quick-reference.md:24",
      "says": "1920 x 1080", "becomes": "keeps"}]},
   {
-   "id": "pin-video", "question": "How long may a Pinterest video be?",
+   "id": "pin-video",
+   "question": "How long may a Pinterest video be?",
    "answer": [
     "Organic Pin: 4 s to 5 min. Video ad: 4 s to 15 min, 6 to 15 s",
     "advised."],
@@ -478,9 +486,11 @@
    "places": [
     {
      "at": "skills/zernio/other-platforms-posting.md:49",
-     "says": "20, or 10 with video", "becomes": "mark the 10 unverified"}]},
+     "says": "20, or 10 with video",
+     "becomes": "mark the 10 unverified"}]},
   {
-   "id": "snap-video", "question": "Snapchat organic video limits?",
+   "id": "snap-video",
+   "question": "Snapchat organic video limits?",
    "answer": [
     "Web My Story: 5 to 60 s, 540 x 960 minimum. Spotlight: 5 s or",
     "longer."],
@@ -575,7 +585,8 @@
     "sticker through the API."],
    "condition": ["Per platform and route."],
    "authority": [
-    "https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media"],
+    "https://developers.facebook.com/documentation/instagram-platform/",
+    "instagram-graph-api/reference/ig-user/media"],
    "date": "2026-12-23",
    "places": [
     {
