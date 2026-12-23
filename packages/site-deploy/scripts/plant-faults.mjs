@@ -31,9 +31,14 @@ const FAULTS = [
     'if (!(now === id ||', 'if (false && !(now === id ||'],
   ['releases: goes over a newer release', 'src/switch/releases.ts',
     'if (await host.current() !== before) {', 'if (false) {'],
+  ['redirects: takes a form their rules redirect', 'src/switch/block.ts',
+    'const skip = aside.length ? [', 'const skip = 0 ? ['],
+  ['releases: stays over theirs in silence', 'src/switch/releases.ts',
+    'if (meanwhile.length) return', 'if (false) return'],
 ];
 const TESTS = ['tests/switch', 'tests/switch-faults', 'tests/switch-kill',
-  'tests/release-kill', 'tests/launch-switch'];
+  'tests/release-kill', 'tests/launch-switch', 'tests/switch-forms',
+  'tests/release-meanwhile'];
 
 let survived = 0;
 for (const [name, file, from, to] of FAULTS) {

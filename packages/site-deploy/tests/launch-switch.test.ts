@@ -110,7 +110,7 @@ describe.each(["netlify", "vercel"] as const)("%s", (kind) => {
         return res;
       });
       expect(await goLiveElsewhere(i)).toMatchObject({ ok: false,
-        code: "nothing-changed" });
+        code: "another-release" });
       expect(host.state.live).toBe(own);
     });
   it("says nothing was changed, not put back, when it was not", async () => {

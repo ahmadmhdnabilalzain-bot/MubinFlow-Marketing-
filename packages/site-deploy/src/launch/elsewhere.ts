@@ -16,7 +16,7 @@ import { builtFor } from "./checks";
 import { sameDomain } from "./domain";
 import { evidenceOf, needsOf } from "./evidence";
 import { stop, type LaunchState, type Site, type Tools } from "./state";
-import { switchOver } from "./over";
+import { hold, switchOver } from "./over";
 
 /** After this many failed launches of one build it waits for a person. */
 export const MOST = 3;
@@ -97,9 +97,12 @@ async function firstCopy(i: ElsewhereInput): Promise<void> {
 export function resultOf(o: Outcome): Held | null {
   if (!("why" in o)) return null;
   if (o.code === "put-back") return refuse("rolled-back", o.why, "triage");
+  if (o.code === "theirs-live") return refuse("theirs-live", o.why,
+    "triage");
   const { host } = o;
   if (o.code === "stuck") return refuse(host === "no-earlier-version"
     ? "no-earlier-version" : "not-restored", o.why, "triage");
+  if (host === "moved") return refuse("another-release", o.why, "retry");
   if (host === "token-rejected" || host === "scope-too-narrow") {
     return refuse(host, o.why, "client");
   }
@@ -119,7 +122,8 @@ function count(i: ElsewhereInput, fingerprint: string, r: Held): void {
 }
 
 export async function goLiveElsewhere(i: ElsewhereInput):
-  Promise<Answer<{ url: string; already: boolean }> | Held> {
+  Promise<Answer<{ url: string; already: boolean; note?: string }>
+    | Held> {
   const fingerprint = fingerprintOf(i.site.files, i.site.config, i.inbox);
   const url = `https://${i.domain}`;
   if (i.state.live?.fingerprint === fingerprint) {
@@ -144,7 +148,10 @@ export async function goLiveElsewhere(i: ElsewhereInput):
   const done = await switchOver(i, copy.files, fingerprint);
   const bad = resultOf(done);
   if (bad) {
-    count(i, fingerprint, bad);
+    if (bad.code === "theirs-live") {
+      hold(i.state, fingerprint, i.tools.now());
+      i.save(i.state);
+    } else count(i, fingerprint, bad);
     return bad;
   }
   const at = new Date(i.tools.now()).toISOString();
@@ -156,5 +163,6 @@ export async function goLiveElsewhere(i: ElsewhereInput):
   delete i.state.failed;
   delete i.state.rolledBack;
   i.save(i.state);
-  return ok({ url, already: false });
+  const { note } = done as { note?: string };
+  return ok({ url, already: false, ...(note ? { note } : {}) });
 }

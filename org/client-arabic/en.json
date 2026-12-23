@@ -1515,6 +1515,16 @@
       "need. Our team has been told. You can also use the zip ",
       "and its guide."
     ],
+    "waits-another-release": [
+      "Another release of your website went live while we ",
+      "prepared ours, so we did not publish over it. We will ",
+      "try again."
+    ],
+    "waits-theirs-live": [
+      "A newer release of your website went live while ours ",
+      "was being published. Yours is live and ours is not. ",
+      "Our team has been told."
+    ],
     "waits-held": [
       "Publishing failed several times, so it waits for one of ",
       "our team. You do not need to do anything."

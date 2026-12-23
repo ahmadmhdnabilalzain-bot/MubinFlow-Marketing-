@@ -37,6 +37,14 @@ RewriteRule . /index.php [L]
 Redirect 301 /old-menu /about.html
 `;
 
+const FORCED = `RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+RewriteCond %{HTTP_HOST} ^www\\.(.+)$ [NC]
+RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+`;
+
 function apache(override = "All") {
   const mod = (n: string) => `LoadModule ${n}_module `
     + `/usr/lib/apache2/modules/mod_${n}.so`;
@@ -60,10 +68,14 @@ function apache(override = "All") {
   };
 }
 
+let blind = false;
 const http: Http = (r) => new Promise((ok, bad) => {
   const u = new URL(r.url);
+  // no certificate here: https is said as a proxy before Apache says it
+  const tls = u.protocol === "https:" && !blind
+    ? { "x-forwarded-proto": "https" } : {};
   const q = request({ host: "127.0.0.1", port: PORT, method: r.method,
-    path: u.pathname + u.search, headers: { ...r.headers,
+    path: u.pathname + u.search, headers: { ...r.headers, ...tls,
       host: u.hostname } }, (res) => {
     const parts: Buffer[] = [];
     res.on("data", (c) => parts.push(c));
@@ -128,7 +140,7 @@ async function main() {
     copies: { put: async (k, f) => { copies.set(k, f); },
       get: async (k) => copies.get(k) } };
   const release = (words: string) => ({ files: build(words), print: words,
-    redirects: redirectsOf(build(words))!, canon: { https: false } });
+    redirects: redirectsOf(build(words))! });
   try {
     await all("before");
     for (const words of ["first", "second"]) {
@@ -146,13 +158,30 @@ async function main() {
     await all("after the way back");
     say(`.htaccess byte for byte as it was: ${fs.readFileSync(path.join(
       root, ".htaccess"), "utf8") === THEIRS}`);
-    say("a www address they already send to the bare one");
-    await publish(i, { ...release("third"),
-      canon: { https: false, from: `www.${DOMAIN}` } });
-    const www = await http({ method: "GET", url:
-      `https://www.${DOMAIN}/ar/?q=1`, headers: {} });
-    say(`  www.${DOMAIN}/ar/?q=1 ${www.status} -> ${www.headers["location"]}`);
+    say("their own force-https and www rules, below our block");
+    put(".htaccess", FORCED + THEIRS);
+    const forms = async (title: string) => {
+      say(title);
+      for (const f of ["http://", "http://www.", "https://", "https://www."]) {
+        const r = await http({ method: "GET", url: `${f}${DOMAIN}/en/`,
+          headers: {} });
+        say(`  ${`${f}${DOMAIN}/en/`.padEnd(34)} ${r.status} ${
+          r.headers["location"] ?? new TextDecoder().decode(r.body)
+            .replace(/<[^>]+>/g, "").slice(0, 24)}`);
+      }
+    };
+    await forms("  before");
+    const third = await publish(i, release("third"));
+    say(`  publish: ${third.code}${"why" in third ? `: ${third.why}` : ""}`);
+    await forms("  live");
     await wayBack(i);
+    say("the same, where the server is not told the scheme");
+    blind = true;
+    const unknown = await publish(i, release("fifth"));
+    say(`  publish: ${unknown.code}${"why" in unknown ? `: ${unknown.why}`
+      : ""}`);
+    blind = false;
+    put(".htaccess", THEIRS);
     stop();
     say("a server that does not read their .htaccess rules");
     stop = apache("None");

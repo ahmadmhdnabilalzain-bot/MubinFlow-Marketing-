@@ -108,6 +108,7 @@ export function netlifyAdapter(o: NetlifyOptions): HostAdapter {
         : "waiting";
     },
     current: published, marked: releases.marked,
+    promote: releases.promote,
     goLive: async (id) => {
       await releases.promote(id);
       return id;

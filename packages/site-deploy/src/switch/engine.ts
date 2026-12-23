@@ -5,8 +5,10 @@ import type { SiteFile } from "../adapter";
 import { HostError } from "../adapter";
 import type { Http } from "../http";
 import { following } from "../launch/follow";
-import { blockOf, halfOf, same, withBlock, type Canon, type Redirect }
+import { blockOf, halfOf, same, withBlock, type Redirect }
   from "./block";
+import { formFaults, formsOf, redirecting, tellFaults, type Forms }
+  from "./forms";
 import { at, fill, newName, proofOf, readFile, type Root }
   from "./folder";
 import { HTACCESS, liveFaults, look, ours, putHtaccess, type Folder }
@@ -22,7 +24,9 @@ export type SwitchState = {
   /** They had no `.htaccess`, so an empty one is ours to take away. */
   created?: boolean;
   /** Switched to, and the live address not yet read since. */
-  unproved?: string };
+  unproved?: string;
+  /** How the four address forms answered before our block was there. */
+  forms?: Forms };
 export type Copies = {
   put(key: string, files: SiteFile[]): Promise<void>;
   get(key: string): Promise<SiteFile[] | undefined> };
@@ -30,7 +34,10 @@ export type Switching = { site: Root; domain: string; http: Http;
   copies: Copies; state: SwitchState; save(): void; random(): string };
 
 export type Outcome =
-  | { code: "live" | "already"; name: string }
+  | { code: "live" | "already"; name: string;
+    /** For the team's record. */ note?: string }
+  /** A release of the client's is the live one, not ours. */
+  | { code: "theirs-live"; why: string; print: string }
   | { code: "put-back"; why: string }
   /** Nothing of theirs was written. */
   | { code: "nothing-changed"; why: string; host?: string }
@@ -38,7 +45,7 @@ export type Outcome =
   | { code: "stuck"; why: string; host?: string };
 
 export type Release = { files: SiteFile[]; print: string;
-  redirects: Redirect[]; canon: Canon };
+  redirects: Redirect[] };
 
 const bytesOf = (s: string) => new TextEncoder().encode(s);
 const why = (e: unknown) => e instanceof Error ? e.message : "a fault";
@@ -143,11 +150,15 @@ export async function publish(i: Switching, r: Release): Promise<Outcome> {
     if (on?.print === r.print && await ours(i.site, on)) {
       return await proved(i, r, on, "already");
     }
+    // asked while their rules answer alone; with our block there, kept
+    if (!seen.names.length) i.state.forms = await formsOf(i.http, i.domain);
+    const forms = i.state.forms ?? {};
     const next = await folderFor(i, r.print);
     await fill(i.site, next.name, next.id, r.files);
-    const bad = await proofOf(i.http, base(i), next.name, next.id, r.files);
+    const bad = await proofOf(i.http, base(i), next.name, next.id, r.files)
+      ?? await tellFaults(i.http, forms, next.name);
     if (bad) return { code: "nothing-changed", why: bad };
-    const block = blockOf(next.name, r.redirects, r.canon, i.domain);
+    const block = blockOf(next.name, r.redirects, redirecting(forms));
     // kept so that a later release can be taken back to this one
     await i.copies.put(next.name, [{ path: "block",
       bytes: new TextEncoder().encode(block) }]);
@@ -194,6 +205,8 @@ async function proved(i: Switching, r: Release, f: Folder,
   code: "live" | "already"): Promise<Outcome> {
   const bad = await liveFaults(following(i.http, i.domain), base(i), f.id,
     r.files, i.random, r.redirects);
+  if (!bad.length && i.state.forms) bad.push(...await formFaults(i.http,
+    i.state.forms, i.domain, r.files, i.random));
   if (bad.length) {
     const back = await wayBack(i);
     return back.code === "put-back" || back.code === "nothing-changed"

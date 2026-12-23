@@ -34,8 +34,6 @@ export type LaunchState = {
   pages?: { mark: string; before: string };
   /** A host of releases. */
   release?: import("../switch/releases").ReleaseState;
-  /** What their address redirected before our block was in their rules. */
-  canon?: import("../switch/block").Canon;
   /** Their site as it stood before the first launch. */
   copy?: { taken: boolean; limits: string[] };
   /** The build taken down by hand: it is not put up again. */

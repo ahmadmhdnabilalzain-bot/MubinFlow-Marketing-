@@ -21,7 +21,11 @@ export async function fakeCpanel(token: string) {
     /** An upload that keeps only the first bytes, then fails. */
     cut: undefined as undefined | { path: string; bytes: number },
     /** Pictures come back changed, as some hosts serve them. */
-    mangle: false, full: false, caseless: false };
+    mangle: false, full: false, caseless: false,
+    /** Their own redirects, in rules below our block. */
+    force: { https: false, bare: false },
+    /** Behind a proxy that does not say which scheme was asked. */
+    blind: false };
   /** The name a file is kept under, as this server matches names. */
   const keyOf = (p: string) => !state.caseless ? p : [...disk.keys()]
     .find((k) => k.toLowerCase() === p.toLowerCase()) ?? p;
@@ -50,7 +54,9 @@ export async function fakeCpanel(token: string) {
     if (!u.pathname.startsWith("/execute/")) {
       // the public site; `stale`: a cache that still serves the old page
       const got = state.stale ? { status: 404 }
-        : serve(disk, ROOT, u.pathname, state.rewrites);
+        : serve(disk, ROOT, u.pathname, { rewrites: state.rewrites,
+          force: state.force, blind: state.blind,
+          origin: String(req.headers["x-origin"]) });
       res.statusCode = got.status;
       for (const [k, v] of Object.entries(got.headers ?? {})) {
         res.setHeader(k, v);
@@ -137,7 +143,8 @@ export async function fakeCpanel(token: string) {
   await new Promise<void>((ok) => server.listen(0, "127.0.0.1", ok));
   const port = (server.address() as AddressInfo).port;
   /** Every host name is this machine: nothing leaves it. */
-  const http: Http = (r) => fetchHttp({ ...r, url: r.url
-    .replace(/^https:\/\/[^/]+/, `http://127.0.0.1:${port}`) });
+  const http: Http = (r) => fetchHttp({ ...r, headers: { ...r.headers,
+    "x-origin": new URL(r.url).origin }, url: r.url
+    .replace(/^https?:\/\/[^/]+/, `http://127.0.0.1:${port}`) });
   return { disk, dirs, state, http, put, close: () => server.close() };
 }

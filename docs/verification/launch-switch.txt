@@ -12,17 +12,23 @@ Every call, stopped before and after it
 
 One planted fault for each point
   Run from packages/site-deploy: node scripts/plant-faults.mjs (exit 0)
-  caught  1 writes outside our folder: 14 failed | 30 passed (44)
-  caught  2 switches without proof: 3 failed | 41 passed (44)
-  caught  3 writes over their file from an old read: 1 failed | 43 passed (44)
-  caught  3 drops their lines when switching: 11 failed | 33 passed (44)
-  caught  4 goes back to the kept copy, not to their file of now: 4 failed | 40 
-  caught  5 does not mend its own half write: 2 failed | 42 passed (44)
-  caught  6 clears a folder that is not ours: 1 failed | 43 passed (44)
-  caught  7 writes into a folder that was there: 11 failed | 33 passed (44)
-  caught  releases: takes theirs off production: 6 failed | 38 passed (44)
-  caught  releases: goes over a newer release: 2 failed | 42 passed (44)
-  10 planted, 0 survived
+  caught  1 writes outside our folder: 15 failed | 38 passed (53)
+  caught  2 switches without proof: 4 failed | 49 passed (53)
+  caught  3 writes over their file from an old read: 1 failed | 52 passed (53)
+  caught  3 drops their lines when switching: 11 failed | 42 passed (53)
+  caught  4 goes back to the kept copy, not to their file of now: 4 failed | 49 
+  caught  5 does not mend its own half write: 2 failed | 51 passed (53)
+  caught  6 clears a folder that is not ours: 1 failed | 52 passed (53)
+  caught  7 writes into a folder that was there: 12 failed | 41 passed (53)
+  caught  releases: takes theirs off production: 6 failed | 47 passed (53)
+  caught  releases: goes over a newer release: 3 failed | 50 passed (53)
+  caught  redirects: takes a form their rules redirect: 3 failed | 50 passed (53
+  caught  releases: stays over theirs in silence: 1 failed | 52 passed (53)
+  12 planted, 0 survived
+
+The four address forms, and a release of theirs during a Vercel build
+  switch-forms.test.ts, release-meanwhile.test.ts, and the Apache run
+  (their own force-https and www rules below our block).
 
 The real app in Chromium
   apps/web/scripts/wave1-launch-live.ts (exit 0): a host that does not

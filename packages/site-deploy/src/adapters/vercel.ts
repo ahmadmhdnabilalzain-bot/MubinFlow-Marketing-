@@ -7,7 +7,7 @@ import type { Backup, HostAdapter, Probe } from "../adapter";
 import { HostError } from "../adapter";
 import { arr, call, callJson, obj, str } from "../api";
 import { restoreRelease, type Releases } from "./releases";
-import type { Http } from "../http";
+import { type Http, json } from "../http";
 
 export type VercelOptions = {
   facts: Record<string, string>; secret: string; http: Http;
@@ -115,6 +115,14 @@ export function vercelAdapter(o: VercelOptions): HostAdapter {
     },
     rollback: (r) => restoreRelease(releases, r, o.sleep),
   };
+  type Node = { name?: unknown; type?: unknown; uid?: unknown;
+    children?: unknown };
+  const flat = (nodes: unknown, dir: string): { path: string;
+    sha1: string }[] => arr(nodes).flatMap((n) => {
+    const x = obj(n) as Node, path = `${dir}${str(x.name)}`;
+    return x.type === "directory" ? flat(x.children, `${path}/`)
+      : [{ path, sha1: str(x.uid) }];
+  });
   self.releases = {
     upload: (files, mark) => self.deploy(files, "staging", undefined, mark),
     async ready(id) {
@@ -122,7 +130,22 @@ export function vercelAdapter(o: VercelOptions): HostAdapter {
       return state === "READY" ? "ready"
         : WAITING.includes(state) ? "waiting" : "failed";
     },
-    current, marked,
+    current, marked, promote: releases.promote,
+    // this one answers with a list, not an object
+    files: async (id) => flat(json(await call(o.http, { method: "GET",
+      headers, url: url(`/v6/deployments/${id}/files`) })), ""),
+    async newer(id, mark) {
+      const ours = Number((await deployment(id))["createdAt"] ?? 0);
+      const projectId = str((await project())["id"]);
+      const listed = arr((await callJson(o.http, { method: "GET", headers,
+        url: `${url("/v7/deployments")}&${new URLSearchParams({ projectId,
+          target: "production", state: "READY" })}` }))["deployments"]);
+      return listed.map(obj).filter((d) => str(d["uid"]) !== id
+        && str(obj(d["meta"])["mfMark"]) !== mark
+        && Number(d["ready"] ?? 0) >= ours)
+        .sort((a, b) => Number(b["ready"]) - Number(a["ready"]))
+        .map((d) => str(d["uid"]));
+    },
     /** The published promote call takes only a production deployment,
      * so the preview we checked is built again as one: one call. */
     async goLive(id, mark) {

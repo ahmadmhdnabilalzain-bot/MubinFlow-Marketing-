@@ -133,6 +133,8 @@ async function liveElsewhere(ctx, at, host) {
           : { inbox: inboxOf(order, deps.env ?? process.env) }) })
       : Promise.resolve({ ok: true, files })) });
   if (!r.ok) return failed(ctx, LIVE, r);
+  // what the team's record should hold of how it went live
+  if (r.note) await deps.tell?.(order.client, jobNumber, r.note);
   // the copies no way back needs any more start their 30 days
   await backups.retire?.(order.client,
     ['first-copy', ...(state.switch?.history ?? []).slice(-2)]);

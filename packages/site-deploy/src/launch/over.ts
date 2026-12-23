@@ -4,16 +4,14 @@ import { randomUUID } from "node:crypto";
 import { ok, type Answer } from "../answer";
 import { HostError, type HostAdapter, type SiteFile } from "../adapter";
 import { withHost, type HostRef } from "../credential";
-import type { Http } from "../http";
-import { redirectsOf, type Canon } from "../switch/block";
+import { redirectsOf } from "../switch/block";
 import {
   publish, settle, wayBack, type Outcome, type Switching,
 } from "../switch/engine";
 import {
   publishRelease, settleRelease, takeBack, type Releasing,
 } from "../switch/releases";
-import { sameDomain } from "./domain";
-import type { ElsewhereInput } from "./elsewhere";
+import { MOST, type ElsewhereInput } from "./elsewhere";
 import type { LaunchState } from "./state";
 
 /** The host and the folder or site on it, whatever key opens it. */
@@ -55,27 +53,8 @@ function releasing(i: BackInput, a: HostAdapter): Releasing {
   s.release ??= {};
   return { adapter: a, domain: i.domain, http: i.options.http,
     state: s.release, save: () => i.save(s), sleep: i.sleep ?? timer,
+    now: Date.now,
     random: () => randomUUID().replaceAll("-", "") };
-}
-
-/** What their address already redirects, asked before our block is the
- * first thing in their rules. */
-async function canonOf(http: Http, domain: string): Promise<Canon> {
-  const to = async (url: string) => {
-    try {
-      const r = await http({ method: "GET", url, headers: {},
-        manual: true });
-      const at = r.status >= 300 && r.status < 400 && r.headers["location"];
-      return at ? new URL(at, url) : undefined;
-    } catch { return undefined; }
-  };
-  const bare = domain.replace(/^www\./, "");
-  const other = domain === bare ? `www.${bare}` : bare;
-  const plain = await to(`http://${domain}/`);
-  const from = await to(`https://${other}/`);
-  return { https: plain?.protocol === "https:"
-    && sameDomain(plain.hostname, domain),
-  ...(from?.hostname === domain ? { from: other } : {}) };
 }
 
 /** Opens the host and runs one of the two, as an outcome always. */
@@ -95,15 +74,16 @@ export const switchOver = (i: ElsewhereInput, files: SiteFile[],
   const redirects = redirectsOf(i.site.files)!;
   if (a.releases) {
     const r = releasing(i, a);
-    if (r.state.pending) await settleRelease(r);
+    if (r.state.pending) {
+      // theirs on top is never published over in the same run
+      const was = await settleRelease(r);
+      if (was.code === "theirs-live") return was;
+    }
     return publishRelease(r, files, print, redirects);
   }
   if (!a.files) throw new HostError("refused-by-host",
     "this host cannot be switched");
-  const s = switching(i, a);
-  i.state.canon ??= await canonOf(i.options.http, i.domain);
-  i.save(i.state);
-  return publish(s, { files, print, redirects, canon: i.state.canon });
+  return publish(switching(i, a), { files, print, redirects });
 });
 
 /** A switch that was stopped part way is brought to a known end. */
@@ -115,11 +95,21 @@ export async function settleElsewhere(i: BackInput): Promise<Outcome | null> {
   if (s.place !== placeOf(i.host)) return { code: "stuck", why: "the "
     + "access now given is for another host or folder than the one "
     + "written to" };
-  return onHost(i, async (a) => {
+  const out = await onHost(i, async (a) => {
     if (a.releases) return settleRelease(releasing(i, a));
     return await settle(switching(i, a)) ?? { code: "already", name: "" };
   });
+  if (out.code === "theirs-live") {
+    hold(s, out.print, Date.now());
+    i.save(s);
+  }
+  return out;
 }
+
+/** The build waits for a person: nothing puts it over theirs again. */
+export const hold = (s: LaunchState, fingerprint: string, at: number) => {
+  s.failed = { fingerprint, n: MOST, at };
+};
 
 /** Undone when someone asks. */
 export async function rollbackElsewhere(i: BackInput):

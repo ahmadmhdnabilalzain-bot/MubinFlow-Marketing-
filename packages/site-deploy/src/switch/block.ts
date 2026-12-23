@@ -8,9 +8,6 @@ export const FOLDER = /^mf-[a-z0-9]{16}$/;
 export const MARKER = "mf-marker.txt";
 const BEGIN = "# BEGIN MubinFlow ", END = "# END MubinFlow";
 
-/** Redirects their address already does, which our block, being first,
- * would otherwise step in front of. */
-export type Canon = { https: boolean; from?: string | undefined };
 export type Redirect = { from: string; to: string; code: number };
 
 /** Build files that are instructions to a host, not pages of the site. */
@@ -35,30 +32,38 @@ export function redirectsOf(files: SiteFile[]): Redirect[] | null {
   return out;
 }
 
-export function blockOf(name: string, redirects: Redirect[], canon: Canon,
-  domain: string): string {
+/** The scheme as the server, or the proxy before it, tells it. */
+const SCHEME = ["RewriteRule ^ - [E=mfs:http]",
+  "RewriteCond %{HTTPS} =on [OR]",
+  "RewriteCond %{HTTP:X-Forwarded-Proto} =https [NC]",
+  "RewriteRule ^ - [E=mfs:https]"];
+
+/** `aside`: the address forms that redirect by the client's own rules;
+ * our block steps over its own rules for them and copies nothing. */
+export function blockOf(name: string, redirects: Redirect[],
+  aside: string[]): string {
   const own = `%{DOCUMENT_ROOT}/${name}/$1`;
-  const lines = [`${BEGIN}${name}`, "<IfModule mod_rewrite.c>",
-    "RewriteEngine On"];
-  if (canon.https) lines.push("RewriteCond %{HTTPS} !=on",
-    "RewriteCond %{HTTP:X-Forwarded-Proto} !=https",
-    `RewriteRule ^(?!\\.well-known/)(.*)$ https://${canon.from ? domain
-      : "%{HTTP_HOST}"}/$1 [R=301,L]`);
-  if (canon.from) lines.push(`RewriteCond %{HTTP_HOST} ^${
-    esc(canon.from)}$ [NC]`,
-  `RewriteRule ^(?!\\.well-known/)(.*)$ https://${domain}/$1 [R=301,L]`);
-  for (const r of redirects) lines.push(
-    `RewriteRule ^${esc(r.from.slice(1))}$ ${r.to} [R=${r.code},L]`);
-  lines.push(
+  // the server's own redirects would say http behind a proxy that
+  // ends https before it, so ours name the scheme that was asked
+  const here = "%{ENV:mfs}://%{HTTP_HOST}";
+  const rules: string[][] = [
+    ...redirects.map((r) => [`RewriteRule ^${esc(r.from.slice(1))}$ ${
+      r.to.startsWith("/") ? here : ""}${r.to} [R=${r.code},L]`]),
     // a file of ours (never a hidden one, never our folders by name)
-    `RewriteCond ${own} -f`,
-    `RewriteRule ^((?!\\.|mf-[a-z0-9]{16}/).+)$ /${name}/$1 [L]`,
+    [`RewriteCond ${own} -f`,
+      `RewriteRule ^((?!\\.|mf-[a-z0-9]{16}/).+)$ /${name}/$1 [L]`],
     // a page address of ours
-    `RewriteCond ${own}index.html -f`,
-    `RewriteRule ^((?:(?!\\.)[^/]+/)*)$ /${name}/$1index.html [L]`,
-    `RewriteCond ${own}/index.html -f`,
-    "RewriteRule ^((?!\\.).*[^/])$ /$1/ [R=301,L]",
-    "</IfModule>", END);
+    [`RewriteCond ${own}index.html -f`,
+      `RewriteRule ^((?:(?!\\.)[^/]+/)*)$ /${name}/$1index.html [L]`],
+    [`RewriteCond ${own}/index.html -f`,
+      `RewriteRule ^((?!\\.).*[^/])$ ${here}/$1/ [R=301,L]`],
+  ];
+  const skip = aside.length ? [
+    `RewriteCond %{ENV:mfs}://%{HTTP_HOST} ^(${aside.map(esc).join("|")})$ `
+      + "[NC]", `RewriteRule ^ - [S=${rules.length}]`] : [];
+  const lines = [`${BEGIN}${name}`, "<IfModule mod_rewrite.c>",
+    "RewriteEngine On", ...SCHEME, ...skip, ...rules.flat(),
+    "</IfModule>", END];
   return `${lines.join("\n")}\n`;
 }
 
@@ -69,7 +74,10 @@ export function folderRules(name: string, files: SiteFile[]): SiteFile {
   // the build's header rules name page addresses; here they have ours
   const built = new TextDecoder().decode(theirs?.bytes)
     .replace(/m#\^/g, `m#^(?:/${name})?`);
-  const text = ["RewriteEngine On",
+  const text = ["RewriteEngine On", ...SCHEME,
+    // the server is asked which scheme and host it was reached by
+    `RewriteRule ^mf-tell$ /${name}/${MARKER}?s=%{ENV:mfs}&h=%{HTTP_HOST} `
+      + "[R=302,L]",
     `RewriteCond %{DOCUMENT_ROOT}/${name}/${MARKER} -f`,
     `RewriteRule ^mf-probe$ /${name}/${MARKER} [L]`,
     // asked for by the folder's own name: not for search engines

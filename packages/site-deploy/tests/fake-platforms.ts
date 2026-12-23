@@ -26,7 +26,9 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
       { to: string; left: number } | undefined,
     promoteFails: false, refused: [] as string[], n: 0,
     /** Preview addresses answer 401, as behind the host's login. */
-    guarded: false };
+    guarded: false, listed: 0, altered: false,
+    ready: new Map<string, number>() };
+  const theirs = new Set<string>();
   const site = (path: string, id?: string): HttpResponse => {
     if (id && state.guarded) return out(401);
     const files = deploys.get(id ?? (state.stale ? "old" : state.live));
@@ -38,6 +40,7 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
     const id = `dpl${++state.n}`;
     deploys.set(id, new Map());
     state.made.set(id, 100 + state.n);
+    state.ready.set(id, 100 + state.n);
     if (state.building) state.queued.add(id);
     return id;
   };
@@ -111,6 +114,32 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
       state.queued.delete(p[1]!);
       return out(200);
     }
+    if (p[0] === "deployments" && p[2] === "files") {
+      state.listed++;
+      // as their file tree: names in folders, each with its sum
+      const tree: { name: string; type: string; uid?: string;
+        children?: unknown[] }[] = [];
+      for (const [path, bytes] of deploys.get(p[1]!) ?? []) {
+        let at = tree;
+        const parts = path.split("/");
+        for (const name of parts.slice(0, -1)) {
+          let dir = at.find((x) => x.name === name);
+          if (!dir) at.push(dir = { name, type: "directory", children: [] });
+          at = dir.children as typeof tree;
+        }
+        at.push({ name: parts.at(-1)!, type: "file", uid: createHash("sha1")
+          .update(state.altered ? "other" : bytes).digest("hex") });
+      }
+      return out(200, [{ name: "src", type: "directory", children: tree }]);
+    }
+    if (u.pathname === "/v7/deployments"
+      && u.searchParams.get("state") === "READY") {
+      return out(200, { deployments: [...deploys.keys()]
+        .filter((id) => theirs.has(id) || id.startsWith("dpl"))
+        .map((uid) => ({ uid, ready: state.ready.get(uid),
+          createdAt: state.made.get(uid),
+          meta: state.metas.get(uid) ?? {} })) });
+    }
     if (u.pathname === "/v7/deployments") {
       const since = Number(u.searchParams.get("since") ?? 0);
       return out(200, { deployments: [...state.queued]
@@ -156,6 +185,8 @@ export function fakePlatform(kind: "netlify" | "vercel", domain: string) {
     const id = `theirs${++state.n}`;
     deploys.set(id, new Map([["index.html", Buffer.from(words)]]));
     state.made.set(id, 100 + state.n);
+    state.ready.set(id, 100 + state.n);
+    theirs.add(id);
     state.live = id;
     return id;
   };

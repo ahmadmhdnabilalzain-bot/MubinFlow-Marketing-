@@ -25,7 +25,7 @@ live
   /old-menu                          /old-menu                      301 -> /abou
   /.well-known/check.txt             /.well-known/check.txt         200 their we
   /en/index.html                     /en/index.html                 200 second e
-  our folder asked for by name       /mf-28a91cbaaa94c4fb/en/       200 second e
+  our folder asked for by name       /mf-6065c4d42caff5f8/en/       200 second e
 their lines unchanged below the block: true
 way back: put-back
   the release before                 /en/                           200 first en
@@ -42,8 +42,20 @@ after the way back
   /.well-known/check.txt             /.well-known/check.txt         200 their we
   /en/index.html                     /en/index.html                 301 -> /en/
 .htaccess byte for byte as it was: true
-a www address they already send to the bare one
-  www.demo.example/ar/?q=1 301 -> https://demo.example/ar/?q=1
+their own force-https and www rules, below our block
+  before
+  http://demo.example/en/            301 https://demo.example/en/
+  http://www.demo.example/en/        301 https://www.demo.example/en/
+  https://demo.example/en/           200 their WordPress
+  https://www.demo.example/en/       301 https://demo.example/en/
+  publish: live
+  live
+  http://demo.example/en/            301 https://demo.example/en/
+  http://www.demo.example/en/        301 https://www.demo.example/en/
+  https://demo.example/en/           200 third en/
+  https://www.demo.example/en/       301 https://demo.example/en/
+the same, where the server is not told the scheme
+  publish: nothing-changed: your host cannot tell http from https, or one name o
 a server that does not read their .htaccess rules
   publish: nothing-changed: your host does not follow the rewrite rules we need 
   .htaccess untouched: true

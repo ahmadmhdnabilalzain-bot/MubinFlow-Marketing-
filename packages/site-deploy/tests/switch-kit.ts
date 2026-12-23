@@ -20,7 +20,7 @@ export const build = (words: string): SiteFile[] => [page(words),
   file("img/logo.png", `PNG ${words}`), file("robots.txt", "ok"),
   file(".htaccess", "# headers\n")];
 export const release = (words: string): Release => ({ files: build(words),
-  print: `print-${words}`, redirects: [], canon: { https: false } });
+  print: `print-${words}`, redirects: [] });
 
 export async function clientHost() {
   const cp = await fakeCpanel(KEY);
@@ -30,7 +30,8 @@ export async function clientHost() {
     cp.dirs.add(ROOT);
     Object.assign(cp.state, { down: false, stale: false, rewrites: true,
       cut: undefined, mangle: false, full: false, failAfter: Infinity,
-      caseless: false, stale: false });
+      caseless: false, stale: false, blind: false,
+      force: { https: false, bare: false } });
     cp.put(`${ROOT}/index.php`, Buffer.from("<?php their site"));
     cp.put(`${ROOT}/index.html`, Buffer.from("THEIR front page"));
     cp.put(`${ROOT}/about.html`, Buffer.from("THEIR about"));

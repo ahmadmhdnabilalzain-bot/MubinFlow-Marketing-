@@ -35,7 +35,8 @@ describe("trying a held launch again", () => {
 describe("the new words on the client's card", () => {
   it("read as English in Arabic too", () => {
     for (const k of ["waits-nothing", "waits-held", "waits-not-restored",
-      "copy-part", "copy-none"]) {
+      "copy-part", "copy-none", "waits-another-release",
+      "waits-theirs-live"]) {
       const line = marketingClientLine(`host-access.${k}`, {});
       expect(line.ar, k).toBe(line.en);
     }

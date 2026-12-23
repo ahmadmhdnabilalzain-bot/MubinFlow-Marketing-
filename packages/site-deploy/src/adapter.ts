@@ -77,6 +77,12 @@ export interface HostAdapter {
     /** Makes it live; the id that is then serving. */
     goLive(id: string, mark: string): Promise<string>;
     marked(id: string, mark: string): Promise<boolean>;
+    /** The upload's files by the host's own list, with their SHA-1. */
+    files?(id: string): Promise<{ path: string; sha1: string }[]>;
+    /** Releases of someone else that became ready while ours, `id`,
+     * was on its way; newest first. */
+    newer?(id: string, mark: string): Promise<string[]>;
+    promote(id: string): Promise<void>;
   };
   rollback(r: Restore): Promise<void>;
 }

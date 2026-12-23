@@ -1,6 +1,7 @@
 // Publishing and the way back on a host that keeps releases: ours is
 // uploaded where no visitor sees it, checked there, made live by one
 // call, and taken back only while it is still the live one.
+import { createHash } from "node:crypto";
 import type { HostAdapter, SiteFile } from "../adapter";
 import { HostError } from "../adapter";
 import type { Http } from "../http";
@@ -13,11 +14,17 @@ import { liveFaults } from "./look";
 
 export type ReleaseState = {
   /** The one being made live: written before the call that does it. */
-  pending?: { mark: string; print: string; before: string; id?: string };
+  pending?: { mark: string; print: string; before: string; id?: string;
+    /** When the live release was last read before the call. */
+    at?: number;
+    /** Its pages could not be read before it went live. */
+    unread?: boolean };
   /** Ours that is live, and what was live before it. */
-  live?: { id: string; mark: string; print: string; before: string } };
+  live?: { id: string; mark: string; print: string; before: string;
+    /** Seconds from the last read to ours being live. */
+    gap?: number } };
 export type Releasing = { adapter: HostAdapter; domain: string; http: Http;
-  state: ReleaseState; save(): void; random(): string;
+  state: ReleaseState; save(): void; random(): string; now(): number;
   sleep(ms: number): Promise<void> };
 
 const TRIES = 20;
@@ -32,19 +39,35 @@ async function until(i: Releasing, done: () => Promise<boolean>) {
   return false;
 }
 
+/** The host's own list of the upload against what we sent. */
+async function listFaults(i: Releasing, id: string, files: SiteFile[]) {
+  const listed = await i.adapter.releases!.files?.(id);
+  if (!listed) return [];
+  const sums = listed.map((x) => ({ ...x, path: `/${x.path}` }));
+  return files.filter((f) => {
+    const sha = createHash("sha1").update(f.bytes).digest("hex");
+    return !sums.some((x) => x.path.endsWith(`/${f.path}`)
+      && x.sha1 === sha);
+  }).map((f) => f.path);
+}
+
 /** The pages of the upload before it is live. Where the host keeps such
- * an address behind its own login, its word that it is ready stands. */
-async function uploadFaults(i: Releasing, url: string, files: SiteFile[]) {
+ * an address behind its own login, its word that it is ready and its
+ * list of files are the check, and that is recorded. */
+async function uploadFaults(i: Releasing, id: string, url: string,
+  files: SiteFile[]): Promise<{ bad: string[]; unread?: boolean }> {
   const bad: string[] = [];
   for (const f of files.filter((x) => x.path.endsWith(".html"))) {
     const got = await fetched(following(i.http, new URL(url).hostname),
       `${url}/${encoded(f.path.replace(/(^|\/)index\.html$/, "$1"))}`);
-    if (got?.status === 401) return [];
+    if (got?.status === 401) {
+      return { bad: await listFaults(i, id, files), unread: true };
+    }
     if (got?.status !== 200 || shaOf(got.body) !== shaOf(f.bytes)) {
       bad.push(f.path);
     }
   }
-  return bad;
+  return { bad };
 }
 
 export async function publishRelease(i: Releasing, files: SiteFile[],
@@ -64,17 +87,19 @@ export async function publishRelease(i: Releasing, files: SiteFile[],
       || await host.ready(up.id) !== "ready") {
       return { code: "nothing-changed", why: "the upload did not finish" };
     }
-    const bad = await uploadFaults(i, up.url, files);
+    const { bad, unread } = await uploadFaults(i, up.id, up.url, files);
     if (bad.length) return { code: "nothing-changed",
       why: `the upload does not serve as it was sent: ${bad.join(", ")}` };
-    i.state.pending = { mark, print, before };
+    i.state.pending = { mark, print, before, at: i.now(),
+      ...(unread ? { unread } : {}) };
     i.save();
     // read again directly before the one call that goes live
     if (await host.current() !== before) {
       delete i.state.pending;
       i.save();
-      return { code: "nothing-changed", why: "another release went live "
-        + "while we prepared ours, so ours was not put over it" };
+      return { code: "nothing-changed", host: "moved", why: "another "
+        + "release went live while we prepared ours, so ours was not put "
+        + "over it" };
     }
     i.state.pending.id = await host.goLive(up.id, mark);
     i.save();
@@ -99,11 +124,19 @@ export async function settleRelease(i: Releasing, files: SiteFile[] = [],
   };
   if (p.id ? !await until(i, serving) : !await serving()) {
     // not live, and it must not become so later
+    const now = await host.current();
     const back = await takeBack(i, p);
+    if (now !== p.before && now !== "" && back.code === "stuck") {
+      return theirs(i, p.print, now, "is live, and ours is not");
+    }
     return back.code === "put-back" ? { code: "nothing-changed",
       why: "the host did not put our release live" } : back;
   }
   const id = await host.current();
+  const gap = p.at === undefined ? undefined
+    : Math.round((i.now() - p.at) / 1000);
+  const meanwhile = await host.newer?.(id, p.mark) ?? [];
+  if (meanwhile.length) return giveWay(i, p, meanwhile[0]!);
   const bad = await liveFaults(following(i.http, i.domain), base(i), p.mark,
     files, i.random, redirects);
   if (bad.length) {
@@ -111,10 +144,46 @@ export async function settleRelease(i: Releasing, files: SiteFile[] = [],
     return back.code === "put-back" ? { code: "put-back",
       why: bad.join("; ") } : back;
   }
-  i.state.live = { id, mark: p.mark, print: p.print, before: p.before };
+  i.state.live = { id, mark: p.mark, print: p.print, before: p.before,
+    ...(gap === undefined ? {} : { gap }) };
   delete i.state.pending;
   i.save();
-  return { code: "live", name: id };
+  return { code: "live", name: id, note: noteOf(gap, p.unread) };
+}
+
+const noteOf = (gap?: number, unread?: boolean) => [
+  gap === undefined ? "" : `${gap} s between the last look at the live `
+    + "release and ours being live",
+  unread ? "the pages were not read before going live: the host keeps "
+    + "the upload behind its own login, so its word that it was ready, and "
+    + "its file list where it gives one, were the check" : ""]
+  .filter(Boolean).join("; ");
+
+function theirs(i: Releasing, print: string, id: string, how: string):
+  Outcome {
+  delete i.state.pending;
+  delete i.state.live;
+  i.save();
+  return { code: "theirs-live", print,
+    why: `a release of yours (${id}) ${how}` };
+}
+
+/** One of theirs became ready while ours was built, and ours is on top
+ * of it: theirs is made the live one again, and it is said. */
+async function giveWay(i: Releasing, p: { print: string },
+  id: string): Promise<Outcome> {
+  const host = i.adapter.releases!;
+  try {
+    await host.promote(id);
+    if (!await until(i, async () => await host.current() === id)) {
+      throw new Error("the host does not serve it yet");
+    }
+  } catch (e) {
+    return { code: "stuck", why: `a release of yours (${id}) went live `
+      + `while ours was building; ours is live now (${why(e)})` };
+  }
+  return theirs(i, p.print, id, "went live while ours was building, so it "
+    + "is live again and ours is not");
 }
 
 /** To the release read before ours, only while ours is the live one. */
