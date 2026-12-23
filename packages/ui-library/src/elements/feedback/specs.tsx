@@ -69,7 +69,8 @@ export const FEEDBACK_ELEMENTS: KitSpec[] = [
     motion: "the reply rises in; still when reduced",
     sample: (l) => wrap(<ElAssistant label={w(l).ask!}
       placeholder={w(l).placeholder!} send={w(l).send!}
-      chips={[w(l).c1!, w(l).c2!]} reply={w(l).reply!} onSend={() => true} />) },
+      chips={[w(l).c1!, w(l).c2!]} reply={w(l).reply!}
+      onSend={() => true} />) },
   { id: "skeleton-lines", name: "Skeleton lines", family: "skeletons",
     mood: ["quiet", "calm"],
     summary: "Soft lines where text will be, with a slow sweep.",
