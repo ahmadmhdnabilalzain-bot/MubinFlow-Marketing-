@@ -14,7 +14,7 @@ import { ageOf, judgeOf } from './people-verdict.mjs';
 import { needOf } from './people-render.mjs';
 import { pictureFor } from './people-size.mjs';
 import { makeReader, makeRewriter } from './people-read.mjs';
-import { keepTake, shootJudged, takeFiles, turnTake } from
+import { keepTake, refusedWordsOf, shootJudged, takeFiles, turnTake } from
   './people-shoot.mjs';
 import { takeOf } from './people-take.mjs';
 
@@ -57,7 +57,9 @@ export function peopleShot(o, { prompt, uploads = [], character, scene }) {
   const task = mainTask(prompt, prompt, o.model, person.bible);
   const take = (more) => takeOf(o, { task, uploads: refs, ...more });
   return shootJudged({
-    first: () => take({}),
+    // a shot refused before is not asked the same way again
+    first: (past) => take(past.length ? { task: changeTask(task,
+      past.at(-1).prompt, refusedWordsOf(past)) } : {}),
     change: (t, words) => take({ task: changeTask(task, t.prompt, words) }),
     fresh: (t) => take({ task: momentTask(task, t.prompt) }),
     faceless: () => take({ task: facelessTask(prompt, person, o.model),
@@ -82,6 +84,8 @@ export async function placeShot(o, { prompt, uploads = [] }) {
   const task = 'Write the full prompt of one picture for this art '
     + `direction. Answer with the prompt only.\n\n${prompt}`;
   const files = takeFiles(o.dir, keyOf(own, task, uploads));
+  const past = files.refusals?.() ?? [];
+  const told = past.length ? ` Refused before: ${refusedWordsOf(past)}.` : '';
   let cost = 0;
   let t;
   for (const [turn, more] of [['place', ''], ['place-again', EMPTY_WORDS]]) {
@@ -89,7 +93,7 @@ export async function placeShot(o, { prompt, uploads = [] }) {
       const seen = await ageOf(o, bytes);
       return { believed: seen.ok && seen.youngest === 'nobody',
         underage: !seen.ok, ...seen };
-    }, make: () => takeOf(own, { task: `${task}${more}`, uploads,
+    }, make: () => takeOf(own, { task: `${task}${told}${more}`, uploads,
       people: false, role: '' }) });
     cost += t.paid;
     if (t.verdict.believed) break;

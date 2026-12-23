@@ -29,6 +29,34 @@ export function keepTake(dir, take, verdict, turn) {
   return record;
 }
 
+const roundsIn = (to) => (fs.existsSync(to) ? fs.readdirSync(to)
+  .filter((f) => /^refused-\d+$/.test(f)) : []);
+
+function setAside(to) {
+  if (!fs.existsSync(to)) return;
+  const takes = fs.readdirSync(to).filter((f) => /\.(json|png)$/.test(f));
+  if (!takes.length) return;
+  const round = path.join(to, `refused-${roundsIn(to).length + 1}`);
+  fs.mkdirSync(round);
+  for (const f of takes) {
+    fs.renameSync(path.join(to, f), path.join(round, f));
+  }
+}
+
+// the prompts the judge refused in earlier rounds, and its words
+function refusalsIn(to) {
+  return roundsIn(to).sort((a, b) => a.slice(8) - b.slice(8))
+    .flatMap((r) => fs.readdirSync(path.join(to, r))
+      .filter((f) => f.endsWith('.json')).map((f) => JSON.parse(
+        fs.readFileSync(path.join(to, r, f)))))
+    .filter((t) => t.verdict && !t.verdict.believed)
+    .map((t) => ({ prompt: t.prompt, change: t.verdict.change }));
+}
+
+/** The judge's words of the refused rounds, each once. */
+export const refusedWordsOf = (past) => [...new Set(past.map((p) =>
+  p.change).filter(Boolean))].join('; ');
+
 /** The takes of one shot on disk: { filed(turn), file(turn, take,
  * verdict), drop() }. Nothing when there is no order folder. */
 export function takeFiles(dir, what) {
@@ -51,15 +79,10 @@ export function takeFiles(dir, what) {
       fs.writeFileSync(at(turn, 'json'), JSON.stringify({ ...rest, loop,
         verdict }));
     },
-    // every turn failed: the next run judges the paid takes on file
-    // again instead of buying them; one with no picture is bought anew
-    drop: () => { for (const f of fs.existsSync(to) ? fs.readdirSync(to)
-      : []) {
-      if (!f.endsWith('.json')) continue;
-      const file = path.join(to, f);
-      const { verdict: _v, ...kept } = JSON.parse(fs.readFileSync(file));
-      fs.writeFileSync(file, JSON.stringify(kept));
-    } },
+    // every turn was judged no: the round is set aside whole, nothing
+    // deleted, and the next run starts the shot anew
+    drop: () => setAside(to),
+    refusals: () => refusalsIn(to),
   };
 }
 
@@ -101,7 +124,8 @@ export async function shootJudged(ports) {
     return t;
   };
   const done = (t, faceless) => ({ ...t, costUsd: cost, faceless });
-  let t = await run('first', ports.first);
+  const past = ports.files?.refusals?.() ?? [];
+  let t = await run('first', () => ports.first(past));
   for (let n = 1; n <= CHANGES && !t.verdict.believed; n += 1) {
     const was = t;
     t = await run(`change-${n}`, () => ports.change(was,

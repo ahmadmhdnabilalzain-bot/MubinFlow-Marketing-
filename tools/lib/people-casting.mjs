@@ -10,7 +10,8 @@ import { adultsOnly, AgeRefused } from './people-age.mjs';
 import { castFor } from './cast-of.mjs';
 import { judgeOf } from './people-verdict.mjs';
 import { pictureModel, VIEW_SIZES } from './people-render.mjs';
-import { keepTake, takeFiles, turnTake } from './people-shoot.mjs';
+import { keepTake, refusedWordsOf, takeFiles, turnTake }
+  from './people-shoot.mjs';
 import { takeOf } from './people-take.mjs';
 
 /** One plain reference view, taken again in the judge's words until it
@@ -21,6 +22,9 @@ async function viewOf(o, { bible, id, view, before, scene }) {
   const files = takeFiles(o.dir, `view ${id} ${view.id} ${bibleText(bible)}`);
   const own = { ...o, ratio: view.ratio, model: pictureModel('cast'),
     finalSize: undefined, enlarge: null };
+  const past = files.refusals?.() ?? [];
+  if (past.length) task = changeTask(task, past.at(-1).prompt,
+    refusedWordsOf(past));
   let last;
   for (let n = 0; n < 3; n += 1) {
     last = await turnTake({ turn: `cast-${view.id}-${n}`, files,
