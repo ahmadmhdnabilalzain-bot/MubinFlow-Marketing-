@@ -163,10 +163,10 @@ export const SAMPLE_EN = {
       "#k2", seed: 72 }],
   places: [
     { city: "Dubai", address: "Business Bay, Dubai",
-      hours: "Sunday to Thursday, 9:00 to 18:00", phone: "+971 4 000 0000",
+      hours: "Monday to Friday, 9:00 to 18:00", phone: "+971 4 000 0000",
       mapHref: "#m1", mapLabel: "Open map" },
     { city: "Abu Dhabi", address: "Al Maryah Island, Abu Dhabi",
-      hours: "Sunday to Thursday, 9:00 to 18:00", phone: "+971 2 000 0000",
+      hours: "Monday to Friday, 9:00 to 18:00", phone: "+971 2 000 0000",
       mapHref: "#m2", mapLabel: "Open map" }],
   pictures: [1, 2, 3, 4, 5, 6].map((n) => ({ id: `g${n}`, seed: 80 + n,
     label: `Project ${n}`, caption: `Project ${n}, finished this year.` })),
