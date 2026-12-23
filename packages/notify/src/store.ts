@@ -27,22 +27,33 @@ export interface NotifyStore {
   /** Removes one of this client's devices; false if it is not theirs. */
   removeSub(client: string, id: string): Promise<boolean>;
   subsOf(client: string): Promise<Sub[]>;
+  /** Adds a line to the bell; the same id again adds nothing. */
   addInbox(i: InboxItem): Promise<void>;
   inboxOf(client: string, limit?: number): Promise<InboxItem[]>;
   markRead(client: string): Promise<number>;
+  /** Holds a push; the same id again adds nothing. */
   hold(h: Held): Promise<void>;
-  /** Takes every held push (all clients), oldest first. */
-  takeHeld(): Promise<Held[]>;
+  /** Takes the held pushes nobody else holds (all clients), oldest
+   * first, for `LEASE_MS`: one not marked done comes back after it. */
+  takeHeld(now?: number): Promise<Held[]>;
+  /** Forgets a held push that has been sent. */
+  doneHeld(id: string): Promise<void>;
+  /** Whether a key has been marked. */
+  seen(key: string): Promise<boolean>;
   /** True the first time a key is seen, false every time after. */
   once(key: string): Promise<boolean>;
 }
+
+/** How long a taker keeps a held push before another may. */
+export const LEASE_MS = 10 * 60_000;
+export type Leased = Held & { until?: number };
 
 /** A stable id for one device: the same endpoint gives the same id. */
 export const subId = (client: string, key: string) =>
   "psh_" + createHash("sha256").update(`${client}\n${key}`)
     .digest("hex").slice(0, 20);
 
-type Data = { subs: Sub[]; inbox: InboxItem[]; held: Held[];
+type Data = { subs: Sub[]; inbox: InboxItem[]; held: Leased[];
   seen: string[] };
 
 /** The store in memory; with `file`, loaded from it and saved to it. */
@@ -66,6 +77,9 @@ export function notifyStore(file?: string): NotifyStore {
     },
     async subsOf(client) { return d.subs.filter((x) => x.client === client); },
     async addInbox(i) {
+      if (d.inbox.some((x) => x.client === i.client && x.id === i.id)) {
+        return;
+      }
       d.inbox.push(i);
       // a client's list is kept to its last hundred
       const mine = d.inbox.filter((x) => x.client === i.client);
@@ -88,8 +102,20 @@ export function notifyStore(file?: string): NotifyStore {
       save();
       return n;
     },
-    async hold(h) { d.held.push(h); save(); },
-    async takeHeld() { const h = d.held; d.held = []; save(); return h; },
+    async hold(h) {
+      if (!d.held.some((x) => x.id === h.id)) d.held.push(h);
+      save();
+    },
+    async takeHeld(now = Date.now()) {
+      const free = d.held.filter((h) => (h.until ?? 0) <= now);
+      for (const h of free) h.until = now + LEASE_MS;
+      save();
+      return free.map(({ until: _u, ...h }) => h);
+    },
+    async doneHeld(id) {
+      d.held = d.held.filter((h) => h.id !== id); save();
+    },
+    async seen(key) { return d.seen.includes(key); },
     async once(key) {
       if (d.seen.includes(key)) return false;
       d.seen.push(key);
@@ -114,7 +140,9 @@ NotifyStore {
     inboxOf: async (c, l) => (await s()).inboxOf(c, l),
     markRead: async (c) => (await s()).markRead(c),
     hold: async (h) => (await s()).hold(h),
-    takeHeld: async () => (await s()).takeHeld(),
+    takeHeld: async (n) => (await s()).takeHeld(n),
+    doneHeld: async (i) => (await s()).doneHeld(i),
+    seen: async (k) => (await s()).seen(k),
     once: async (k) => (await s()).once(k),
   };
 }

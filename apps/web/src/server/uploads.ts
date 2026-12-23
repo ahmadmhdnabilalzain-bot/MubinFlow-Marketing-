@@ -4,6 +4,7 @@
 // a refusal. A large file never passes through here as a whole: the
 // browser sends it to the address it is given, and the server only
 // answers for it afterwards.
+import { createHash } from "node:crypto";
 import { NextResponse } from "next/server";
 import { currentSeat } from "./seat";
 import { sharedKv } from "./shared-kv";
@@ -31,6 +32,9 @@ const OWNERS = "upload-owner";
 /** Kept well past the store's own expiry, which is the one that refuses. */
 const KEPT_MS = 2 * 3600_000;
 
+const hashed = (token: string) =>
+  createHash("sha256").update(token).digest("hex");
+
 const later = () => say(503, "Please try again in a moment.");
 
 /** Remembers whom an address of this server's own sink was given to, in
@@ -41,7 +45,7 @@ Promise<NextResponse | null> {
   try {
     const kv = await sharedKv();
     await kv.sweep(OWNERS, Date.now() - KEPT_MS);
-    await kv.put(OWNERS, url.slice(SINK.length), client);
+    await kv.put(OWNERS, hashed(url.slice(SINK.length)), client);
     return null;
   } catch (e) {
     console.error("upload owner not kept", e);
@@ -54,7 +58,7 @@ export async function notGivenTo(token: string, client: string):
 Promise<NextResponse | null> {
   let owner: string | undefined;
   try {
-    owner = await (await sharedKv()).get(OWNERS, token);
+    owner = await (await sharedKv()).get(OWNERS, hashed(token));
   } catch (e) {
     console.error("upload owner not read", e);
     return later();

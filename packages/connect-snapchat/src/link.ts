@@ -14,7 +14,7 @@ import { TOKEN_SECONDS, type SnapCtx } from "./ctx";
 import { capabilityRecords } from "./pages";
 import {
   clockMs, forgetSecret, liveSession, noClock, openSession,
-  renewNow, sealSession, type Session,
+  renewNow, renewing, sealSession, type Session,
 } from "./session";
 
 type Links = Pick<MarketingConnector, "link" | "refresh" | "unlink"
@@ -123,7 +123,11 @@ async function unlink(ctx: SnapCtx, client: string) {
 async function refresh(ctx: SnapCtx, client: string) {
   const o = await openSession(ctx, client);
   if (!o.ok) return o;
-  const r = await renewNow(ctx, client, o);
+  // one renewal at a time: the refresh token is spent by the call
+  const r = await renewing(ctx, client, async () => {
+    const again = await openSession(ctx, client);
+    return again.ok ? renewNow(ctx, client, again) : again;
+  });
   if (!r.ok) {
     const updatedAt = await iso(ctx);
     if (r.code === "token-lapsed" && updatedAt !== undefined) {

@@ -1,6 +1,26 @@
 import { scaleTo, valueOf, type Credit, type Journey } from "./types";
 
+/** The most channels the coalition sum is run over. */
 export const MAX_SHAPLEY_CHANNELS = 14;
+
+export const SHAPLEY_SUMMED = "Shapley value, summed over every "
+  + "coalition of channels";
+export const SHAPLEY_SPLIT = `Above ${MAX_SHAPLEY_CHANNELS} channels: `
+  + "an equal split of each sale among the channels it touched (the same "
+  + "figure as the coalition sum, without running it)";
+
+/** A coalition is worth the sales wholly inside it, so each sale is its
+ * own game, shared equally by the channels it touched. */
+function equalSplit(js: Journey[]): Credit {
+  const out: Credit = {};
+  for (const c of js.flatMap((j) => j.path)) out[c] ??= 0;
+  for (const j of js) {
+    if (!j.converted) continue;
+    const touched = new Set(j.path);
+    for (const c of touched) out[c]! += valueOf(j) / touched.size;
+  }
+  return out;
+}
 
 /**
  * Coalition value: conversion value of journeys that touched only
@@ -22,9 +42,7 @@ function coalitionValues(js: Journey[], ch: string[]): Float64Array {
 export function shapley(js: Journey[]): Credit {
   const ch = [...new Set(js.flatMap((j) => j.path))].sort();
   const n = ch.length;
-  if (n > MAX_SHAPLEY_CHANNELS) {
-    throw new Error(`Shapley needs ${MAX_SHAPLEY_CHANNELS} channels or fewer`);
-  }
+  if (n > MAX_SHAPLEY_CHANNELS) return equalSplit(js);
   const v = coalitionValues(js, ch);
   const fact = (k: number): number => (k <= 1 ? 1 : k * fact(k - 1));
   const out: Credit = {};

@@ -56,7 +56,9 @@ describe("rankAds", () => {
     expect(r.ranked.map((x) => [x.row.adId, x.value]))
       .toEqual([["z", 0]]);
     expect(r.notMeasured.map((h) => h.row.adId)).toEqual(["n"]);
-    expect(rankAds(rows, { metric: "cpa" }).ranked).toEqual([]);
+    // Spent and got no result: for cost per result that is the worst.
+    expect(rankAds(rows, { metric: "cpa" }).ranked
+      .map((x) => [x.row.adId, x.value])).toEqual([["z", null]]);
   });
   it("flags fatigue at the stated frequency, not before", () => {
     const r = rankAds([base({ adId: "p", frequency: 2.9 }),

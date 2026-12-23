@@ -92,11 +92,15 @@ async function read(ctx: SnapCtx, client: string, i: AdSpendInput):
     to: i.to, rows, notRead } });
 }
 
+/** The reader over a connector's own context, so that the two renew
+ * the token as one. */
+export const adSpendOf = (ctx: SnapCtx) => ({
+  readAdSpend: (client: string, i: AdSpendInput) => read(ctx, client, i) });
+
 /** The ad-spend reader; it shares the link of the connector. */
 export function createSnapchatAdSpend(o: SnapchatOptions) {
   const ctx: SnapCtx = { o, http: withTimeout(o.http ?? fetchHttp,
     o.timeoutMs ?? 30_000), blocked: new Map(), known: new Set(),
   ledger: o.ledger ?? memoryLedger(), flying: new Map() };
-  return { readAdSpend: (client: string, i: AdSpendInput) =>
-    read(ctx, client, i) };
+  return adSpendOf(ctx);
 }

@@ -5,7 +5,8 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-40 commits touched the pool's map, scope, cards or door in the last day:
+41 commits touched the pool's map, scope, cards or door in the last day:
+- Block list back under its size cap; pool report current
 - Shorter section lines in the maker's block list
 - Eight page sections; testimonials and prices only from the client's file
 - Six section blocks for business sites, on the client's own markup
@@ -21,9 +22,8 @@ token is counted as four characters unless a line says it was measured.
   own; research is async, bounded and remembered; bookkeeping never stops a
   call
 - Judge checks cast age and relation; records after joining the branch
-- Regenerate after the joins; record the lost video pack ingest
 
-Ingest journal: 487 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 636 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 

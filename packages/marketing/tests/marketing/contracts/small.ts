@@ -260,7 +260,7 @@ export function filesContract(make: () => Promise<{
         expect(a.url).toMatch(/^https:\/\//);
         if (send) await send(a, bytes);
         else expect(await files.receiveUpload(a.url.split("/").pop(),
-          Readable.from([bytes]))).toEqual({ ok: true });
+          Readable.from([bytes]), A)).toEqual({ ok: true });
         return a.upload as string;
       };
       const film = new Uint8Array(2000).fill(7);

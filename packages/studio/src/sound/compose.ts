@@ -121,11 +121,13 @@ export function composeSoundEvents(raw: Raw, dir: string): Composed {
 
 
 /** For a composition read from a file: when it has `soundEvents`,
- * their sounds are written to a folder of their own and the list is
+ * their sounds are written to `dir`, the caller's to clear, and the list is
  * replaced; otherwise the composition comes back as it was. */
-export function expandSoundEvents(raw: unknown): unknown {
+export function expandSoundEvents(raw: unknown, dir?: string): unknown {
   if (!isObj(raw) || (raw.soundEvents === undefined
     && raw.soundPack === undefined)) return raw;
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'studio-sound-'));
-  return composeSoundEvents(raw, dir).composition;
+  const to = dir
+    ?? fs.mkdtempSync(path.join(os.tmpdir(), 'studio-sound-'));
+  fs.mkdirSync(to, { recursive: true });
+  return composeSoundEvents(raw, to).composition;
 }

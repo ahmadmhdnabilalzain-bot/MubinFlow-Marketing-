@@ -3,6 +3,7 @@
 // (`survey.ts`) runs, and what it found becomes findings that the chat
 // must put to the client. The study only states facts of the survey;
 // what to ask, and in what words, is the agent's.
+import { marketingUnread } from "./common";
 import {
   MARKETING_STRONG_LOGO_HINTS, marketingAddressKey,
   type MarketingSiteFinding, type MarketingSiteReading,
@@ -23,6 +24,7 @@ async function saveWebsite(ports: Ports, client: string, address: string,
   at: string) {
   return ports.store.transaction(client, async (tx) => {
     const held = await tx.get(client, "intake", client);
+    if (marketingUnread(held)) return held as never;
     const base = held.ok ? held.record : { client, files: [],
       socialLinks: [], notesData: "", submittedAt: at };
     return marketingKeepRecord(tx, client, "intake",

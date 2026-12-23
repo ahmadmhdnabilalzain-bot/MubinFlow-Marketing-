@@ -1,4 +1,5 @@
-// An audience record to Meta's targeting spec. Countries are codes;
+// An audience record to Meta's targeting spec. The country is the UAE
+// and no other (LEDGER 4fq);
 // interests are looked up by name with the search the Targeting
 // Search page shows (`type=adinterest`), and only an exact name is
 // taken. Languages and other places are refused: the pages read show
@@ -46,9 +47,9 @@ export async function targetingOf(ctx: MetaCtx, client: string,
   const t = a.targeting;
   if (t.languages.length) return gone("languages: the pages read show "
     + "how to search locales, not the targeting field for them");
-  if (!t.locations.every((l) => /^[A-Z]{2}$/.test(l))) {
-    return gone("a place other than a country code needs Meta's key "
-      + "from targeting search, which this unit does not resolve");
+  if (t.locations.length === 0 || t.locations.some((l) => l !== "AE")) {
+    return refuse("a location is not the UAE; only the UAE (AE) is "
+      + "served");
   }
   const spec: Record<string, unknown> = { geo_locations:
     { countries: t.locations } };

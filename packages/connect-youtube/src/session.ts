@@ -87,11 +87,14 @@ export async function appOf(ctx: YtCtx):
   return marketingOk({ id: id.value, secret: sec.value });
 }
 
-async function lapsed(ctx: YtCtx, client: string) {
+/** Marks the link lapsed, only while it still holds the refused grant. */
+async function lapsed(ctx: YtCtx, client: string, s: Session) {
+  const o = await openSession(ctx, client);
+  if (!o.ok || o.session.access !== s.access) return;
   const c = await ctx.o.store.get(client, "connection", PLATFORM);
   if (c.ok && c.record.state === "linked") {
     await ctx.o.store.replace(client, "connection", { ...c.record,
-      state: "lapsed", updatedAt: await nowIso(ctx) }, c.version);
+      state: "lapsed", updatedAt: await nowIso(ctx) }, o.version);
   }
 }
 
@@ -108,7 +111,7 @@ export async function renewAccess(ctx: YtCtx, client: string,
       client_id: app.id, client_secret: app.secret,
       refresh_token: s.refresh } }, [app.secret]);
   if (!r.ok) {
-    if (r.code === "token-lapsed") await lapsed(ctx, client);
+    if (r.code === "token-lapsed") await lapsed(ctx, client, s);
     return r;
   }
   const a = r.json.access_token, secs = Number(r.json.expires_in);
@@ -121,15 +124,25 @@ export async function renewAccess(ctx: YtCtx, client: string,
   const next: Session = { ...s, access: a,
     ...(secs > 0 ? { until: at + secs * 1000 } : {}),
     ...(typeof r.json.scope === "string" ? { scope: r.json.scope } : {}) };
+  // The link may have changed while Google answered (another renewal, a
+  // new grant, an unlink). What is there now stands.
+  const now = await openSession(ctx, client);
+  if (!now.ok) return now;
+  if (now.session.access !== s.access) {
+    return marketingOk({ session: now.session });
+  }
   const sealed = await sealSession(ctx, client, next);
   if (!sealed.ok) return sealed;
   const c = await ctx.o.store.get(client, "connection", PLATFORM);
   if (!c.ok) return marketingRefuse("not-linked", "no connection");
   const w = await ctx.o.store.replace(client, "connection", { ...c.record,
-    secretRef: sealed.ref, updatedAt: await nowIso(ctx) }, c.version);
+    secretRef: sealed.ref, updatedAt: await nowIso(ctx) }, now.version);
   if (!w.ok) {
     await forgetSecret(ctx, client, sealed.ref);
-    return marketingRefuse("platform-error", w.message);
+    const won = await openSession(ctx, client);
+    return won.ok && won.session.access !== s.access
+      ? marketingOk({ session: won.session })
+      : marketingRefuse("platform-error", w.message);
   }
   const gone = await forgetSecret(ctx, client, c.record.secretRef);
   return gone.ok ? marketingOk({ session: next }) : gone;

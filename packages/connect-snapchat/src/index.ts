@@ -13,7 +13,7 @@ import type { SnapCtx, SnapchatOptions } from "./ctx";
 import { memoryLedger } from "./ledger";
 import { snapLinks } from "./link";
 import { snapReads } from "./read";
-import { createSnapchatAdSpend } from "./ads-read";
+import { adSpendOf } from "./ads-read";
 import { snapAds } from "./ads-write";
 import { snapchatReadSpend } from "./spend-join";
 import { snapSignIn } from "./signin";
@@ -53,7 +53,7 @@ export function createSnapchatConnector(o: SnapchatOptions): {
   const port = { ...Object.fromEntries(others.map((n) =>
     [n, refused(n)])), ...snapLinks(ctx), ...snapReads(ctx),
   ...snapWrites(ctx), ...snapAds(ctx),
-    readSpend: snapchatReadSpend(createSnapchatAdSpend(o)) };
+    readSpend: snapchatReadSpend(adSpendOf(ctx)) };
   return { signIn: snapSignIn(ctx), connector: marketingGuard(
     port as unknown as MarketingConnector, "invalid-input") };
 }

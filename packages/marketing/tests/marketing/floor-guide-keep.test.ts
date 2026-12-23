@@ -132,6 +132,7 @@ describe("a long study is drafted in parts", () => {
       expect(sector.prompt).toContain(art.text);
       expect(sector.prompt).not.toContain(type.text);
       expect(c.calls.length).toBeGreaterThan(0);
+      expect(out.status).toBe("accepted");
       if (out.status === "accepted") {
         expect(out.guidelines.sectors).toHaveLength(3);
       }

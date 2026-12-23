@@ -8,13 +8,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { svgToGlb } from '../svg-to-3d.mjs';
+import { fallbackImg } from './web-img.mjs';
 
 /** Bytes a phone loads for one model (the runtime's phone budget). */
 export const PHONE_MODEL_MAX = 800_000;
 /** A page shows one mark: the stage takes the first model it is given. */
 export const MARK_MAX = 1;
 
-const IMG = /<img\b[^>]*\bsrc="([^"]+)"[^>]*>/i;
 
 /** Faults for a page that places more marks than the stage can show. */
 export function markCountFaults(n) {
@@ -29,9 +29,9 @@ export async function bakeMark({ props, m, dir, files, decode }) {
     return { faults: [`mark-3d: "svg" must be an SVG file of this order; `
       + `"${props.svg}" is not one`] };
   }
-  const img = IMG.exec(m.inner);
-  const alt = decode(/\balt="([^"]+)"/i.exec(img?.[0] ?? '')?.[1] ?? '');
-  if (!img || !files.includes(img[1].replace(/^\//, '')) || !alt) {
+  const img = fallbackImg(m.inner);
+  const alt = decode(img?.alt ?? '');
+  if (!img || !files.includes(img.src.replace(/^\//, '')) || !alt) {
     return { faults: ['mark-3d: the fallback must hold the client\'s mark '
       + 'as <img src="an order file" alt="client words">'] };
   }

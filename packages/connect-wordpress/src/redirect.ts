@@ -4,8 +4,8 @@
 // nothing is guessed. The routes follow the plugin's published REST
 // API as we know it and are not yet run against a live site (see the
 // README): the re-read after each write is what would show a miss.
-import { marketingRefuse } from "@payroll/marketing/marketing";
-import { wp, type Json } from "./call";
+import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
+import { wp, type Code, type Json } from "./call";
 import type { Made } from "./changes";
 import type { Ctx } from "./ctx";
 
@@ -17,8 +17,8 @@ export type Found = { id: number; to: string; code: number };
 
 export async function hasPlugin(ctx: Ctx, client: string) {
   const r = await wp(ctx, client, { method: "GET", route: "/" });
-  return r.ok && Array.isArray(r.data?.namespaces)
-    && r.data.namespaces.includes("redirection/v1");
+  return r.ok ? marketingOk({ has: Array.isArray(r.data?.namespaces)
+    && r.data.namespaces.includes("redirection/v1") }) : r;
 }
 
 /** The redirect that starts at `from`, if the plugin holds one. */
@@ -46,6 +46,8 @@ export const remove = (ctx: Ctx, client: string, id: number) => wp(ctx,
 
 const bad = (n: number, m: string) => marketingRefuse("invalid-input",
   `change ${n + 1}: ${m}`);
+const at = (n: number, r: { code: Code; message: string }) =>
+  marketingRefuse(r.code, `change ${n + 1}: ${r.message}`);
 
 /** The change a redirect request makes: nothing now, a redirect then. */
 export async function redirectBefore(ctx: Ctx, client: string, q: Json,
@@ -57,15 +59,18 @@ export async function redirectBefore(ctx: Ctx, client: string, q: Json,
     || !CODES.includes(code) || q.from === q.to) return { err: bad(n,
     "redirect: from as a path (/old), to as a path or https address, "
     + "code 301, 302, 307 or 308") };
-  if (!(await hasPlugin(ctx, client))) return { err: marketingRefuse(
+  const p = await hasPlugin(ctx, client);
+  if (!p.ok) return { err: at(n, p) };
+  if (!p.has) return { err: marketingRefuse(
     "no-plugin", `change ${n + 1}: the site does not list the Redirection`
     + " plugin's REST namespace, so no redirect can be set") };
   const f = await find(ctx, client, q.from);
-  if (!f.ok) return { err: bad(n, f.message) };
+  if (!f.ok) return { err: at(n, f) };
   if (f.found) return { err: marketingRefuse("changed-since",
     `change ${n + 1}: a redirect from ${q.from} already exists`) };
   return { change: { kind: "redirect", target: { type: "redirect",
     id: 0 }, field: "redirect", before: null,
   after: { from: q.from, to: q.to, code },
-  diff: `+ ${code} ${q.from} -> ${q.to}` } };
+  diff: `+ ${code} ${q.from} -> ${q.to}` },
+  seen: [`redirect:${q.from}`, q.to] };
 }

@@ -3,7 +3,7 @@
 // limit), what is refused with no request at all, and a repeat.
 import { describe, expect, it } from "vitest";
 import {
-  at, CLIENT, json, rig, signedIn, tokens, user, type Handler,
+  at, CLIENT, json, rig, adsSignedIn, signedIn, tokens, user, type Handler,
 } from "./kit";
 
 const ADV = "7001234567890123456", V13 = "/open_api/v1.3";
@@ -52,7 +52,7 @@ const spec = (settings: object = {}, common: object = {}): any => ({
     creative: [CR1, CR2], tracking: { pixel: "CPIXEL001",
       conversion: "SHOPPING", utm: {} }, ...common },
   platform: { platform: "tiktok-ads", settings: { limit: "500.00",
-    advertiserId: ADV, locationIds: ["784"], posts: { [CR1]:
+    advertiserId: ADV, locationIds: ["290557"], posts: { [CR1]:
       "7100000000000000001", [CR2]: "7100000000000000002" },
     identityType: "TT_USER", identityId: "id-demo-bakery",
     landingUrl: "https://bakery.example.ae/eid", adText: ["Fresh daily"],
@@ -61,6 +61,8 @@ const spec = (settings: object = {}, common: object = {}): any => ({
 async function ready(d = door(), a: object | null = aud()) {
   const r = await rig([tokens().h, user(), ...d.handlers]);
   await signedIn(r);
+  r.business.advertisers = [ADV];
+  await adsSignedIn(r, ADV);
   if (a) await r.host.ports.store.create(CLIENT, "audience-spec", a);
   return { r, d, w: r.host.capabilities.worker };
 }
@@ -72,6 +74,7 @@ describe("a campaign from a plan", () => {
   it("is made disabled: campaign, one group, one ad", async () => {
     const x = await ready();
     const a = await make(x, spec());
+    expect(a.tiktok.widened[0]).toContain("widened to 18 to 44");
     expect(a).toMatchObject({ ok: true, replayed: false, campaign: {
       state: "paused", platform: "tiktok-ads", total: "400.00",
       totalEnforced: false, platformCampaignIdData: "7043626160646946801" },
@@ -83,7 +86,7 @@ describe("a campaign from a plan", () => {
     for (const p of x.d.posts) {
       expect(p.body.operation_status).toBe("DISABLE");
       expect(p.body.advertiser_id).toBe(ADV);
-      expect(p.token).toMatch(/^act-/);
+      expect(p.token).toMatch(/^ads-/);
       expect(p.url).not.toContain(p.token!);
     }
   });
@@ -101,7 +104,7 @@ describe("a campaign from a plan", () => {
       schedule_type: "SCHEDULE_START_END",
       schedule_start_time: "2026-12-10 08:00:00",
       schedule_end_time: "2026-12-17 08:00:00",
-      targeting_spec: { location_ids: ["784"], languages: ["ar"],
+      targeting_spec: { location_ids: ["290557"], languages: ["ar"],
         targeting_optimization_mode: "MANUAL",
         age_groups: ["AGE_18_24", "AGE_25_34", "AGE_35_44"] } });
     expect(ad.creative_list).toHaveLength(2);

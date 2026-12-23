@@ -5,7 +5,7 @@
 // the Secrets port (purpose `platform-app`). The secret goes in the
 // body of the exchange, where the page puts it, never in an address;
 // it is never logged or kept, and is scrubbed from every message.
-import { randomBytes } from "node:crypto";
+import { randomBytes, randomUUID } from "node:crypto";
 import {
   marketingHolds, marketingOk, marketingRefuse,
 } from "@payroll/marketing/marketing";
@@ -51,7 +51,30 @@ async function exchange(ctx: LiCtx, client: string,
   ...(s > 0 ? { seconds: s } : {}) });
 }
 
-type Complete = In & { state: string; code: string };
+type Complete = In & { state: string; code: string; seat: string };
+
+const seatOk = (v: unknown): v is string => typeof v === "string"
+  && /^[A-Za-z0-9._:-]{1,120}$/.test(v);
+
+/** The state of a sign-in, if it is this client's, this seat's and
+ * young enough; then claimed so that only one caller uses it. */
+async function takeState(ctx: LiCtx, client: string, i: {
+  state?: unknown; seat?: unknown }, at: number) {
+  if (typeof i.state !== "string" || i.state.length > 100) return undefined;
+  const key = `state:${i.state}`;
+  const seen = await ctx.ledger.get(client, key);
+  const s = seen?.steps;
+  if (!seen || !s?.at || s.used || s.seat !== i.seat
+    || at - Number(s.at) > STATE_MINUTES * 60_000) return undefined;
+  if (ctx.ledger.claim) {
+    const c = await ctx.ledger.claim(client, key, { shape: "", op: "state",
+      steps: {}, owner: randomUUID(), until: at + 60_000 }, at);
+    if (!c.mine || c.entry.steps.used) return undefined;
+  }
+  await ctx.ledger.put(client, key, { ...seen,
+    steps: { ...s, used: "1" } });
+  return s;
+}
 
 /** The sign-in operations. */
 export function liSignIn(ctx: LiCtx) {
@@ -62,19 +85,21 @@ export function liSignIn(ctx: LiCtx) {
   };
   return {
     /** Where to send the member, and the `state` to check on return. */
-    address: async (client: string, i: { redirectUri: string }):
-    Ans<{ url: string; state: string }> => {
-      if (!/^https:\/\/[^\s#]{1,400}$/.test(String(i?.redirectUri))) {
-        return bad("redirect address");
-      }
+    address: async (client: string, i: { redirectUri: string;
+      seat: string }): Ans<{ url: string; state: string }> => {
+      if (!seatOk(i?.seat)) return bad("seat");
       const app = await appOf(ctx);
       if (!app.ok) return app;
+      if (!/^https:\/\/[^\s#]{1,400}$/.test(String(i.redirectUri))
+        || !(ctx.o.redirectUris ?? []).includes(i.redirectUri)) {
+        return bad("that return address is not one that was allowed");
+      }
       const at = await nowMs(ctx);
       if (at === undefined) return bad("the clock gave no time");
       const state = randomBytes(24).toString("base64url");
       await ctx.ledger.put(client, `state:${state}`, { shape: "",
         op: "state", steps: { at: String(at),
-          redirect: i.redirectUri } });
+          redirect: i.redirectUri, seat: i.seat } });
       const q = new URLSearchParams({ response_type: "code",
         client_id: app.id, redirect_uri: i.redirectUri, state,
         scope: ALL_SCOPES.join(" ") });
@@ -85,21 +110,19 @@ export function liSignIn(ctx: LiCtx) {
     complete: async (cap: unknown, client: string, i: Complete) => {
       if (!marketingHolds(cap, "link")) return marketingRefuse(
         "not-permitted", "the linking service alone links");
-      const seen = typeof i?.state === "string"
-        ? await ctx.ledger.get(client, `state:${i.state}`) : undefined;
+      if (!i?.expectedOrganization) return bad("a sign-in names the "
+        + "Page the client entered: expectedOrganization");
       const at = await nowMs(ctx);
-      if (!seen || seen.steps.used || at === undefined
-        || at - Number(seen.steps.at) > STATE_MINUTES * 60_000
-        || typeof i.code !== "string" || i.code.length < 4
-        || i.code.length > 1000) return bad("the state or code is not "
-        + "one this sign-in made, or it has lapsed");
-      seen.steps.used = "1";
-      await ctx.ledger.put(client, `state:${i.state}`, seen);
+      const steps = at === undefined ? undefined
+        : await takeState(ctx, client, i, at);
+      if (!steps || at === undefined || typeof i.code !== "string"
+        || i.code.length < 4 || i.code.length > 1000) return bad("the "
+        + "state or code is not one this sign-in made, or it has lapsed");
       const app = await appOf(ctx);
       if (!app.ok) return app;
       const got = await exchange(ctx, client, { grant_type:
         "authorization_code", code: i.code, client_id: app.id,
-      client_secret: app.secret, redirect_uri: seen.steps.redirect! },
+      client_secret: app.secret, redirect_uri: steps.redirect! },
       app.secret);
       if (!got.ok) return got;
       const out: any = await linkWith(ctx, client, { ...i, platform:

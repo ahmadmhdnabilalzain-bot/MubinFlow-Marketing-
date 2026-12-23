@@ -62,8 +62,10 @@ message the connector gives. Records and the ledger never hold it.
 
 `refresh` renews a long-lived token once it is a day old
 (long-lived-tokens page, read 2026-12-23) and sets `lapsesOn` 60 days
-on. A refusal is `token-lapsed`, in words that ask the client to link
-again; a fault or a wait is not called a lapse.
+on. A refusal while the token still has days left keeps the link: the
+reason is noted in the ledger and the next try is a day later. It is
+`token-lapsed` only once the token has run out, or `/me` no longer
+takes it. A fault or a wait is not called a lapse.
 
 ## Not found (confirm with the platform)
 

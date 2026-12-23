@@ -7,9 +7,10 @@
 // other refused prompt is written again once. A judge's fail is
 // remade up to twice, the writer told only the two worst falls in plain
 // words. The last fail holds that concept with its reasons and the run
-// goes on with the others. A hard stop (the spend rule, or three times
-// the run's estimate) ends every concept's next paid call. A concept
-// that crashes keeps the cost it already had. Every part that reaches a
+// goes on with the others. No money figure stops a run (4ys): at three
+// times its estimate the team is told once, and the run goes on; the
+// bounded remakes are what end a loop. A concept that crashes keeps the
+// cost it already had. Every part that reaches a
 // model or the network is passed in (`d`), so a test runs the whole
 // loop with fakes.
 import crypto from 'node:crypto';
@@ -161,7 +162,7 @@ function rowOf(c, i, k, s) {
     k.best.file)), score: k.best.score, round: k.best.round } : undefined;
   fs.writeFileSync(path.join(k.dir, 'loop.json'), JSON.stringify(
     loopOf(c, i, k, s), null, 1));
-  DETAIL.set(row, { calls: k.calls, best, stopped: k.stopped });
+  DETAIL.set(row, { calls: k.calls, best });
   return row;
 }
 
@@ -170,21 +171,23 @@ function rowOf(c, i, k, s) {
 function spend(i, k, usd) {
   k.cost += usd;
   if (i.ledger) i.ledger.cost += usd;
+  noticeOver(i, k);
 }
 
-/** Why no paid call may be made now, or null: the order's spend rule
- * (all concepts together, else this one) or the hard stop at three
- * times the run's estimate, which holds even when the rule has no cap. */
-export function stopWhy(i, k) {
-  const spent = (i.ledger ? i.ledger.cost : k.cost) * 1e6;
-  if (spent > i.limits.maxCostMicros) {
-    return 'the run cost more than the order\'s spend rule allows';
-  }
-  if (i.hardStopMicros && spent >= i.hardStopMicros) {
-    return `the run reached its hard stop of USD ${(i.hardStopMicros
-      / 1e6).toFixed(2)} (three times its estimate)`;
-  }
-  return null;
+/** At three times the run's estimate, one plain notice to the team:
+ * the cost so far, the estimate and what is running. Nothing stops. */
+function noticeOver(i, k) {
+  const run = i.ledger ?? k;
+  const spent = i.ledger ? i.ledger.cost : k.cost;
+  if (run.told || !i.noticeMicros || spent * 1e6 < i.noticeMicros) return;
+  run.told = true;
+  const line = `NOTICE to the team: concept-preview of job ${i.job} has cost `
+    + `USD ${spent.toFixed(2)} so far, three times or more its estimate `
+    + `of USD ${(i.noticeMicros / 3e6).toFixed(2)}. Running: concept `
+    + `${k.concept}, round ${k.round}. The run goes on.`;
+  console.warn(line);
+  fs.mkdirSync(i.docs, { recursive: true });
+  fs.appendFileSync(path.join(i.docs, 'team-notice.txt'), `${line}\n`);
 }
 
 /** Keeps the best image so far (the nearest to a pass) beside the last. */
@@ -195,13 +198,11 @@ function keepBest(k, png, verdict) {
   k.best = { score, round: k.round, file: 'best.png' };
 }
 
-/** The writer's and the image's calls of a round; a stop or a gate
- * result, else { png }. */
+/** The writer's and the image's calls of a round; a gate result, else
+ * { png }. */
 async function make(c, i, d, k) {
   const w = await writePrompt(c, i, d, k);
   fs.writeFileSync(path.join(k.dir, 'prompt.txt'), k.log.join('\n'));
-  const why = stopWhy(i, k);
-  if (why) return { kind: 'stop', plain: [why] };
   if (w.faults) return { kind: 'gate', plain: w.faults };
   const img = await d.image({ prompt: w.prompt, refs: k.refs,
     planId: k.planId });
@@ -209,8 +210,7 @@ async function make(c, i, d, k) {
   spend(i, k, img.costUsd ?? 0);
   const png = path.join(k.dir, 'preview.png');
   fs.writeFileSync(png, img.png);
-  const stop = stopWhy(i, k);
-  return stop ? { kind: 'stop', plain: [stop] } : { png };
+  return { png };
 }
 
 /** Under judgeBy owner the round ends at the picture: no judge seat, no
@@ -220,11 +220,8 @@ const HARD = ['prompt gate: no Arabic letters, no "AI" word, no claim, '
   + 'no fault'];
 
 /** One round: the prompt, the image, the judge. A result of `pass`,
- * `gate` or `floor` (what failed, with the reasons to write again), or
- * `stop`. */
+ * `gate` or `floor` (what failed, with the reasons to write again). */
 async function oneRound(c, i, d, k) {
-  const early = stopWhy(i, k);
-  if (early) return { kind: 'stop', plain: [early], early: true };
   const m = await make(c, i, d, k);
   if (!m.png) return m;
   if (ownerJudges(i.order)) return { kind: JUDGED_BY_OWNER };
@@ -247,8 +244,8 @@ export async function refsOf(i, d, found) {
   return [{ label: 'wordmark', bytes: wm }, ...shots];
 }
 
-/** The rounds of one concept: until a pass, a stop, a gate hold or the
- * last remake. Returns the row. */
+/** The rounds of one concept: until a pass, a gate hold or the last
+ * remake. Returns the row. */
 async function rounds(c, i, d, k) {
   for (let n = 0; n <= REVISIONS.floor; n++) {
     k.round += 1;
@@ -256,8 +253,6 @@ async function rounds(c, i, d, k) {
     if (r.kind === 'pass') return rowOf(c, i, k, { passed: true });
     if (r.kind === 'owner') return rowOf(c, i, k, { owner: true });
     k.reasons = r.plain;
-    if (r.kind === 'stop') k.stopped = r.plain[0];
-    if (r.early) k.round -= 1;
     if (r.kind !== 'floor') break;
     k.fix = r.fix;
   }
@@ -274,7 +269,8 @@ export async function previewOne(c, i0, d) {
   for (const f of ['prompt.txt', 'verdict.json', 'preview.png', 'best.png',
     'loop.json',
     'verdict.json.answers.txt']) fs.rmSync(path.join(dir, f), { force: true });
-  const k = { dir, round: 0, cost: 0, fix: ownerFixOf(i.before, c.id),
+  const k = { dir, concept: c.id, round: 0, cost: 0,
+    fix: ownerFixOf(i.before, c.id),
     log: [], verdicts: [],
     labels: [], calls: { writer: 0, image: 0, judge: 0 } };
   const sc = screensOf(c, i.order, i.opts);

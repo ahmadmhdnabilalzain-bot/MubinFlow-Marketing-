@@ -1,0 +1,42 @@
+Round 2, unit host: live run, 2026-12-23T07:44Z.
+Real host over an in-process PostgreSQL; Stripe is a stand-in.
+No paid call, nothing sent, nobody contacted.
+Run: cd packages/host-prod && npx tsx scripts/round2-host-run.ts
+
+1 production, no Stripe, provider: none
+1b asked to pay: not-connected
+1c a test-provider call-back: {"ok":false,"code":"not-connected","message":"Card
+ payments are not open yet."}
+2 paid at Stripe, no call-back; order: awaiting-payment
+2b after the runner's pass: {"order":"paid","error":"none","invoices":1}
+2c the late call-back: {"ok":true,"applied":false}
+3 call-back while the queue is down: queue is down
+3b order, starts queued: ["paid",0]
+3c after two retries and a pass, starts queued: 1
+4 older page, another sum: {"ok":true,"applied":true}
+4b order: {"state":"paid","grossFils":295321,"differs":[{"session":"cs_before","
+dueFils":295821,"paidFils":295321}]}
+4c our team told (once): 1
+5 two orders at once, credit fils: [25000,0]
+6 takers of a left lock, 6 processes, 5 rounds: [1,1,1,1,1]
+7 ids in one burst, distinct: 20000
+9 push to this machine: failed
+
+Start-up with payments on, the real command on PostgreSQL 16,
+NODE_ENV=production, stand-in key values:
+migrate: exit 0
+a Stripe off: exit 2
+Payments are on and no payment keys are set: set the payment keys, or switch MAR
+KETING_PAYMENTS off. Missing: vendors.stripe.on is off in MARKETING_HOST_CONFIG.
+b sign-up scripted, Stripe off: exit 2
+Payments are on and no payment keys are set: set the payment keys, or switch MAR
+KETING_PAYMENTS off. Missing: vendors.stripe.on is off in MARKETING_HOST_CONFIG.
+c key variable unset: exit 2
+Payments are on and no payment keys are set: set the payment keys, or switch MAR
+KETING_PAYMENTS off. Missing: STRIPE_KEY is not set.
+d hook variable unset: exit 2
+Payments are on and no payment keys are set: set the payment keys, or switch MAR
+KETING_PAYMENTS off. Missing: STRIPE_HOOK is not set.
+e correct set-up (124 = still running when stopped): exit 124
+worker up; health on :39217
+stand-in values printed: 0

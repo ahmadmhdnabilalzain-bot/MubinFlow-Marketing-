@@ -314,6 +314,7 @@ export function buildMaker(deps = {}) {
         // own page is checked and before the technical layer
         built = await assemble(html, { dir: out, files, model: shaderModel,
           onFile: onFileOf(ctx.order),
+          keep: path.join(out, '..', 'paid-kept', 'shaders'),
           catalogueFile: deps.catalogueFile, shape: deps.shape,
           ...(deps.depthModel ? { depthModel: deps.depthModel } : {}),
           ...(ex ? { exports: ex } : {}) });

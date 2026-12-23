@@ -22,3 +22,7 @@ test('what a clause or a closed list keeps out is not asked for', () => {
       'void-colour'].includes(r)), [], said);
   }
 });
+
+test('a two-word item after a comma is still asked for', () => {
+  assert.ok(banned('no text, neon sign or banner').includes('neon'));
+});

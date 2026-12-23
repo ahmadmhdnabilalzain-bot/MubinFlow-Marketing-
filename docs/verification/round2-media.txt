@@ -1,0 +1,20 @@
+Live run of the real code for unit media, round 2, 2026-12-23. Real
+ffmpeg, real file-gateway Worker code and the real usage gateway; the
+paid providers are stand-ins. No paid call, no deploy, no message.
+
+1 "A child eating a date cake" -> refused: "child" asks for someone
+  under 21; adults only
+1 Arabic prompt naming a child -> refused: adults only
+1 "A baker in their thirties at the counter" -> planned
+2 start answered 502: calls POST GET -> the running pod is taken, no
+  second start
+3 after the job: its own staged file 0 bytes, another job's 13 bytes
+4 90 s film encoded; its limit 65 min
+4 a run past its limit ended by SIGKILL
+4 video fx under a limit: 24 frames
+6 14 pictures -> planned; 50 -> planned
+6 51 pictures -> refused: no film model takes more than 50
+7 logo with its own reference -> taken; logo with a frame -> refused
+8 dub of a 150 s film made; 4 calls
+8 filed dubbing_v2 6.6 USD {"seconds":150,"languages":1}
+8 filed dubbing_v2 0 USD {"seconds":150,"languages":0}
