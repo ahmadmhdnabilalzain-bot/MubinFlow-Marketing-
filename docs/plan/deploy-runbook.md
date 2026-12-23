@@ -113,6 +113,31 @@ variables at it:
 - `tools/reframe.test.mjs` and `tools/captions-wiring.test.mjs` name
   the missing package or the unfetched fonts before they run.
 
+## 3c. The knowledge search (runtime, models, index)
+
+The image of `packages/host-prod/deploy/Dockerfile` does all of this. On
+a machine set up by hand:
+
+    python3 -m venv /opt/rerank/venv
+    /opt/rerank/venv/bin/pip install -r tools/rerank-requirements.txt \
+      -c packages/host-prod/deploy/rerank-constraints.txt
+    export RERANK_PYTHON=/opt/rerank/venv/bin/python HF_HOME=/opt/rerank/hf
+    $RERANK_PYTHON tools/rerank.py --prefetch
+    $RERANK_PYTHON tools/embed.py --prefetch
+    node tools/build-embeddings.mjs
+
+- The models are free and local; no key and no paid call. Each file is
+  pinned by revision and SHA-256 (`tools/model_pins.py`); a file that
+  does not match is refused.
+- The index takes about 30 minutes on four cores and 40 MB
+  (`lab/private/embeddings/`, not committed). Run the last command again
+  after any change to a knowledge pack; only changed text is embedded.
+- Set `HF_HUB_OFFLINE=1` for the running processes.
+- Check: `GET /health` on the app and on the worker lists the part
+  `knowledge-search` as `on`. When anything is missing it is
+  `not-connected`, `degraded` is true and the note says what; do not take
+  orders until it is `on`. The same line is logged at start.
+
 ## 4. Environment of the web app
 
 Status is **ready** where the code is complete and the value is only the

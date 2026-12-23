@@ -24,6 +24,7 @@ import {
 import { buildConnectors, type Built } from "./connectors";
 import { profileCheck } from "./check";
 import { DEFAULT_KINDS, type HostConfig } from "./config";
+import { searchPart } from "./search-part";
 import { healthPort } from "./health";
 import { pgKeyValue, pgRecords } from "./kv";
 import { operatorService, type OperatorService } from "./operator";
@@ -70,6 +71,8 @@ export type HostDeps = {
   Promise<{ ok: boolean }>;
   /** The agents' model session when no metered key is stored. */
   session?: ModelSession;
+  /** What the knowledge search has on this machine (search-part.ts). */
+  search?: import("./search-part").SearchState;
   /** Seams for the finishing engines (a Resolve session, a Python). */
   finishing?: FinishingDeps;
   /** The repository root that holds `agents/` and `skills/`. */
@@ -343,6 +346,7 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
   parts.on("files", config.objects.kind === "s3" ? "object store"
     : "database");
   parts.on("health", "the queue's tables and the cost records");
+  searchPart(parts, d.search);
   return { finishing, operator, alerts, queue, terms, site,
     session: model.session,
     useCallback: (fn: NonNullable<typeof cb.fn>) => { cb.fn = fn; },

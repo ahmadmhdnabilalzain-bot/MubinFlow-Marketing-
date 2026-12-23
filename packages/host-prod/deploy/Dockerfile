@@ -25,13 +25,14 @@ RUN apt-get update \
          curl ca-certificates ffmpeg libegl1 libgles2 ghostscript git \
     && rm -rf /var/lib/apt/lists/*
 
-# The reranker's pinned runtime in its own venv, and the model fetched
-# now (bge-reranker-base about 280 MB, MiniLM 23 MB as its fallback, and
-# the embedding model 118 MB) so a start never downloads them. The cache is
-# under /opt so every user of the image reads the same copy.
+# The search's pinned runtime in its own venv, and the models fetched
+# now (bge-reranker-base about 280 MB, MiniLM 23 MB as its fallback,
+# multilingual-e5-small 118 MB and bge-small 34 MB) so a start never
+# downloads them. Revision and file hashes: tools/model_pins.py. The cache
+# is under /opt so every user of the image reads the same copy.
 ENV RERANK_PYTHON=/opt/rerank/venv/bin/python HF_HOME=/opt/rerank/hf
 COPY tools/rerank-requirements.txt tools/rerank.py tools/embed.py \
-     /opt/rerank/src/
+     tools/model_pins.py /opt/rerank/src/
 COPY packages/host-prod/deploy/rerank-constraints.txt /opt/rerank/src/
 RUN python3 -m venv /opt/rerank/venv \
     && /opt/rerank/venv/bin/pip install --no-cache-dir \
@@ -89,8 +90,11 @@ RUN test -x "$CHROME_PATH" && "$CHROME_PATH" --version \
     && "$LIGHTHOUSE_BIN" --version \
     && node tools/build-machine-ready.mjs
 RUN node --import tsx tools/arabic-image-check.mjs
-# The meaning index, built once for every section (about 10 minutes on
-# four cores, 19 MB): lab/private/embeddings/ is generated, not committed.
+# The meaning indexes, one for each embedding model, built once for every
+# section (about 30 minutes on four cores, 40 MB): lab/private/embeddings/
+# is generated, not committed. HF_HUB_OFFLINE: from here on the pinned
+# models in the image are the only ones read.
+ENV HF_HUB_OFFLINE=1
 RUN node tools/build-embeddings.mjs
 # The web app, built once; the base path is fixed here and at start.
 RUN pnpm --filter @payroll/marketing-web build
