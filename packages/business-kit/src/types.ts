@@ -59,7 +59,7 @@ export const sheetSchema = z.object({
   phones: z.array(text).min(1),
   whatsapp: text.optional(),
   email: z.string().email(),
-  web: z.string().url().optional(),
+  web: z.string().url().regex(/^https?:\/\//i).optional(),
   social: z.array(z.object({ network: text, handle: text }).strict())
     .default([]),
   hours: both.optional(),

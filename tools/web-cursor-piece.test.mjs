@@ -3,7 +3,7 @@
 // fact below fails when the block is not wired in (registry, catalogue
 // or check). A browser opens the built page for touch, reduced motion
 // and a desktop pointer.
-import test from 'node:test';
+import test, { keep, launch } from './lib/web-browser-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -84,9 +84,10 @@ async () => {
   const { findChromium } = await import(
     '../packages/site-look/src/chromium.ts');
   const { r, srv } = await serve({ cursor: 'silky' });
+    keep(srv);
   assert.doesNotMatch(r.html.replace(/<script[\s\S]*?<\/script>/g, ''),
     /cursor\s*:\s*none/i, 'no script-free page hides the pointer');
-  const browser = await chromium.launch({
+  const browser = await launch(chromium, {
     executablePath: await findChromium() });
   const url = `http://127.0.0.1:${srv.address().port}/`;
   const facts = {};

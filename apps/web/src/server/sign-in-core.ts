@@ -19,6 +19,9 @@ const who = async () => {
   return make(await kit());
 };
 
+/** Who the product's records say an address is now, or null. */
+export const personOf = async (email: string) => (await who())(email);
+
 const MIN = 60_000;
 /** Tries counted before the address is looked up, so a known and an
  * unknown address are answered alike: at most 5 codes for an address

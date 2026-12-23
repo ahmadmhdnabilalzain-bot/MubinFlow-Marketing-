@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useId, type CSSProperties } from "react";
 import { useMarketing } from "../../context";
 import { formatNumber } from "../forms/format";
 
@@ -8,16 +8,17 @@ type Row = { label: string; value: number; max: number };
  * and a bar that fills from the start of the line. */
 export function ElBars(p: { label: string; rows: Row[] }) {
   const { lang } = useMarketing();
+  const uid = useId();
   return (
     <ul className="mfe-bars" aria-label={p.label}>
       {p.rows.map((r, k) => (
         <li key={r.label}>
-          <span className="mfe-bar-top"><span id={`mfe-bar-${k}`}>
+          <span className="mfe-bar-top"><span id={`${uid}-${k}`}>
             {r.label}</span><output>{formatNumber(r.value, lang)}
             /{formatNumber(r.max, lang)}</output></span>
           <span className="mfe-bar" role="meter" aria-valuemin={0}
             aria-valuemax={r.max} aria-valuenow={r.value}
-            aria-labelledby={`mfe-bar-${k}`}>
+            aria-labelledby={`${uid}-${k}`}>
             <span style={{ "--f": r.value / r.max, "--k": k } as
               CSSProperties} />
           </span>

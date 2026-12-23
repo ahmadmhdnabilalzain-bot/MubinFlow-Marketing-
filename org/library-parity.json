@@ -1,0 +1,14 @@
+{
+ "ledger": "4yk",
+ "note": [
+  "Kinds where our website block library holds fewer designs than",
+  "HorizonX's filed catalogue, with the count we hold. The list only",
+  "shrinks and a count never falls: tools/library-parity.test.mjs."
+ ],
+ "open": {
+  "template": { "ours": 0 },
+  "section": { "ours": 16 },
+  "component": { "ours": 92 },
+  "shader": { "ours": 251 }
+ }
+}

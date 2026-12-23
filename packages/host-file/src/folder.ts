@@ -1,6 +1,6 @@
 // The folder a host lives in: never inside the repository, held by one
 // process at a time, and marked with the layout it follows.
-import { mkdir, open, readFile, realpath, rename, stat, unlink }
+import { mkdir, open, readFile, realpath, stat, unlink }
   from "node:fs/promises";
 import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -60,23 +60,52 @@ const alive = (pid: number) => {
   }
 };
 
+/** Writes a file that must not exist yet, holding our process id. */
+async function claim(path: string): Promise<boolean> {
+  try {
+    const fh = await open(path, "wx");
+    await fh.writeFile(String(process.pid));
+    await fh.sync(); await fh.close();
+    return true;
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e;
+    return false;
+  }
+}
+
+/** The process a lock names; null when it names none (yet). */
+async function holderOf(path: string): Promise<number | null> {
+  const pid = Number.parseInt(await readFile(path, "utf8")
+    .catch(() => ""), 10);
+  return Number.isInteger(pid) ? pid : null;
+}
+
+const dead = (pid: number | null) => pid !== null && !alive(pid);
+
+/** Removes a lock whose holder is gone. Only the one that claims the
+ * breaker file does, and it reads the lock again under that claim, so
+ * a lock just taken is never removed. A breaker that died is passed by
+ * claiming the next name. False: another is at it. */
+async function breakLock(path: string): Promise<boolean> {
+  const spent: string[] = [];
+  let name = `${path}.break`;
+  while (!await claim(name)) {
+    const pid = await holderOf(name);
+    if (!dead(pid)) return false;
+    spent.push(name);
+    name = `${name}-${pid}`;
+  }
+  if (dead(await holderOf(path))) await unlink(path).catch(() => undefined);
+  for (const f of [...spent, name]) await unlink(f).catch(() => undefined);
+  return true;
+}
+
 /** Takes the lock file; breaks one left by a process that is gone. */
-async function lockFile(path: string): Promise<boolean> {
+export async function lockFile(path: string): Promise<boolean> {
   for (let tries = 0; tries < 3; tries++) {
-    try {
-      const fh = await open(path, "wx");
-      await fh.writeFile(String(process.pid));
-      await fh.sync(); await fh.close();
-      return true;
-    } catch (e) {
-      if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e;
-    }
-    const pid = Number.parseInt(await readFile(path, "utf8")
-      .catch(() => ""), 10);
-    if (!Number.isInteger(pid) || alive(pid)) return false;
-    const old = `${path}.${process.pid}.stale`;
-    await rename(path, old).catch(() => undefined);
-    await unlink(old).catch(() => undefined);
+    if (await claim(path)) return true;
+    if (!dead(await holderOf(path))) return false;
+    if (!await breakLock(path)) return false;
   }
   return false;
 }

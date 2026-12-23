@@ -1,4 +1,4 @@
-# albanna_advocates: Ibrahim Al Banna Advocates
+# albanna_advocates: [Lawyer B] Advocates
 
 Study date 2026-12-10. Public data only (ScrapeCreators profile and
 two pages of posts; the reels call returned no reels; Gemini viewer

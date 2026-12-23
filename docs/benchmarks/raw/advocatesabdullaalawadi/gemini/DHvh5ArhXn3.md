@@ -50,11 +50,11 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: not visible
 
-**ending_and_call_to_action**: Slide 6: 'Call to find our more +971 56 166 6558'
+**ending_and_call_to_action**: Slide 6: 'Call to find our more [phone]'
   and 'Website: www.abdullaalawadi.com'.
 
 **what_it_does**: Educates UAE investors on crypto fraud, local regulations,
-  reporting channels, and promotes Abdulla Alawadi & Associates legal services.
+  reporting channels, and promotes [Lawyer A] & Associates legal services.
 
 **real_product_or_venue_needed**: No real product or venue needed; uses
   stock-style tech/office visuals and 3D graphics.

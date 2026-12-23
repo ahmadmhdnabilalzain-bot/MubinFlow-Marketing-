@@ -18,7 +18,11 @@ export function robotsOf(origin: string, o: SafeOptions):
         if (r.status >= 500) return parseRobots("User-agent: *\n"
           + "Disallow: /");
         return parseRobots(r.status < 300 ? r.body.toString("utf8") : "");
-      }).catch(() => parseRobots(""));
+      }).catch(() => {
+        // not remembered: one failed fetch does not open the site
+        seen.delete(origin);
+        return parseRobots("");
+      });
     seen.set(origin, p);
   }
   return p;

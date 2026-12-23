@@ -1,4 +1,5 @@
 // node --import tsx tools/live/web-media/smoke.mjs <out> [ids...]
+import { emptyDir } from '../empty-dir.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { assemble } from '../../lib/web-assemble.mjs';
@@ -8,8 +9,7 @@ import { measure } from '../web-assemble/measure.mjs';
 const out = path.resolve(process.argv[2]);
 const ids = process.argv.slice(3).length ? process.argv.slice(3)
   : Object.keys(BLOCKS);
-fs.rmSync(out, { recursive: true, force: true });
-fs.mkdirSync(out, { recursive: true });
+emptyDir(out);
 const { files } = await putFiles(out);
 const r = await assemble(pageOf(ids), { dir: out, files });
 if (!r.ok) { console.log('REFUSED', r.faults); process.exit(1); }

@@ -13,6 +13,10 @@ export const SHUT_OUT_PATHS: readonly { host: string; path: string }[] = [
 
 const under = (h: string, d: string) => h === d || h.endsWith(`.${d}`);
 
+/** A host with and without `www.` is one site. */
+export const sameSite = (a: string, b: string): boolean =>
+  a.replace(/^www\./, "") === b.replace(/^www\./, "");
+
 /** Why a URL may not be read, or null when it may. */
 export function shutOut(url: string): string | null {
   let u: URL;

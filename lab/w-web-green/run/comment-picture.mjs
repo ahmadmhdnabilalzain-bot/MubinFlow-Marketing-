@@ -6,7 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { orderAtPictures }
-  from '../../../tools/lib/picture-remake-fixture.mjs';
+  from '../../../tools/fixtures/picture-remake-order.mjs';
 import { commentPorts } from '../../../tools/lib/social-comment-ports.mjs';
 import { claudeAsk } from '../../../tools/lib/claude-ask.mjs';
 import { takePictureAsks } from '../../../tools/lib/picture-again.mjs';

@@ -3,7 +3,7 @@
 // kind. A handler that finds a part not connected ends the unit as
 // done with that note: a part that is off is a state, not a failure.
 import {
-  marketingWorker, type FinishJob, type FinishPayload,
+  marketingSendPass, marketingWorker, type FinishJob, type FinishPayload,
   type MarketingCapabilities, type MarketingPorts, type MarketingRunner,
 } from "@payroll/marketing/marketing";
 import type { MarketingTask } from "@payroll/contract";
@@ -19,6 +19,8 @@ export type Work = {
   ports: MarketingPorts; cap: MarketingCapabilities;
   figures: FigureDeps; now: () => string;
   alerts: { port: HealthPort; book: AlertBook; notifiers: Notifier[] };
+  /** Carries out the sends a person released. */
+  sends: ReturnType<typeof marketingSendPass>;
   /** The runner that really runs an agent, and its plan. */
   agent: Handler;
   /** Runs a queued act of finishing (`film_finish`); absent where the
@@ -26,7 +28,7 @@ export type Work = {
   finish?: (p: FinishPayload) => Promise<FinishJob>;
   /** The payment call-back, applied once; absent with no payments. */
   callback?: (body: string, signature: string) =>
-  Promise<{ ok: boolean; message?: string }>;
+  Promise<{ ok: boolean; code?: string; message?: string }>;
   /** LEDGER 4rp: takes a paid website order forward at once (the
    * worker's `orderNow`); absent, the kind ends as "not connected" and
    * the clock's tick takes the order on. */
@@ -76,6 +78,7 @@ export function kindHandlers(w: Work): Record<string, Handler> {
     "agent-run": w.agent,
     "due-action": job(async (u) => {
       const r = await worker.runClient({ client: u.client });
+      await w.sends.runClient(u.client);
       return r.ok ? { ok: true, result: { ran: r.results.length } }
         : { ok: false, retryable: true, cause: `worker: ${r.code}` };
     }),
@@ -127,7 +130,9 @@ export function kindHandlers(w: Work): Record<string, Handler> {
         result: { notConnected: "payments: no provider" } };
       const r = await w.callback(pay(u).body!, pay(u).signature!);
       return r.ok ? { ok: true, result: { applied: true } }
-        : { ok: false, retryable: false, cause: `pay: ${r.message}` };
+        // a provider not readable just now is asked again
+        : { ok: false, retryable: r.code === "not-connected",
+          cause: `pay: ${r.message}` };
     }),
   };
 }

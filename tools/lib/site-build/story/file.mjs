@@ -35,9 +35,13 @@ export function filedStories(captures = []) {
   });
 }
 
-/** A piece is a named part of a filed screen. */
-const source = (s, id) => ({ from: s.pieces?.[id]?.from ?? id,
-  crop: s.pieces?.[id]?.crop ?? s.crops?.[id] });
+/** A piece is a named part of a filed screen; where the Arabic screen
+ * is laid out from the other side, `cropAr` says where its part is. */
+const source = (s, id) => {
+  const crop = s.pieces?.[id]?.crop ?? s.crops?.[id];
+  return { from: s.pieces?.[id]?.from ?? id, crop,
+    cropAr: s.pieces?.[id]?.cropAr ?? crop };
+};
 
 const found = (dir, name) => ['webp', 'png', 'jpg']
   .map((e) => path.join(dir, `${name}.${e}`)).find((f) => fs.existsSync(f));
@@ -93,11 +97,11 @@ const arabic = (dir, id) => found(dir, `${id}-ar`)
 async function screens(out, s) {
   const all = {};
   for (const id of idsOf(s)) {
-    const { from, crop } = source(s, id);
+    const { from, crop, cropAr } = source(s, id);
     const en = await sizes(out, found(s.dir, from), id, crop);
     const local = arabic(s.dir, from);
     all[id] = { en, ar: local
-      ? await sizes(out, local, `${id}-ar`, crop) : en };
+      ? await sizes(out, local, `${id}-ar`, cropAr) : en };
   }
   // a wide screen may name the capture a phone is shown instead
   for (const [id, small] of Object.entries(s.small ?? {})) {

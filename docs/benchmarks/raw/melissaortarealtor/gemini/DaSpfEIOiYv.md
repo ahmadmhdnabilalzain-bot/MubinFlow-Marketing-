@@ -4,7 +4,7 @@ Piece: https://www.instagram.com/reel/DaSpfEIOiYv/
 Model: gemini-4-hydrogen; status completed; id None
 Usage: 5537 in, 1258 out, 2097 thought tokens
 
-- summary: Real estate agent Melissa Orta rides an electric scooter, flying
+- summary: Real estate agent [Realtor] rides an electric scooter, flying
   into and through a modern white single-story home to showcase its finishes,
   garage-to-studio conversion potential, and proximity to Fort Myers.
 - format_and_length: 9:16 vertical, 41 seconds (00:00-00:40).
@@ -26,7 +26,7 @@ Usage: 5537 in, 1258 out, 2097 thought tokens
 - texture: Crisp digital video with motion blur on speed ramps, blended with
   smooth CGI/AI elements for the flying scooter and garage-to-studio
   transformation.
-- people_as_ai_characters: One female realtor (Melissa Orta): long dark hair,
+- people_as_ai_characters: One female realtor ([Realtor]): long dark hair,
   light blue sleeveless vest and trousers, white block-heel shoes; speaks on-
   camera with confident gestures. AI must maintain consistent facial features,
   outfit, scooter interaction, and accurate lip-sync across dynamic movement.
@@ -43,7 +43,7 @@ Usage: 5537 in, 1258 out, 2097 thought tokens
   garage-to-studio transformation (00:16-00:18), heavy speed ramps, and
   directional motion blur.
 - motion_graphics_and_onscreen_type: Latin sans-serif and serif captions;
-  00:39-00:40 gold 'MO MELISSA ORTA' logo and white 'MARZUCCO REAL ESTATE'
+  00:39-00:40 gold 'MO [Realtor]' logo and white 'MARZUCCO REAL ESTATE'
   wordmark fade in over aerial footage.
 - captions_on_screen: Burned-in centered English subtitles (00:04-00:20,
   00:29-00:37) mixing white sans-serif, yellow highlights, and thin italic
@@ -60,7 +60,7 @@ Usage: 5537 in, 1258 out, 2097 thought tokens
 - cuts_per_10_seconds: 7
 - ending_and_call_to_action: 00:36-00:40: She says 'If you're ready to move
   in, then fly on over,' rides out the sliding glass doors, and ends on the
-  Melissa Orta / Marzucco Real Estate logo.
+  [Realtor] / Marzucco Real Estate logo.
 - real_filming_or_real_product_needed: Actual property exterior/interior,
   neighborhood/highway drone footage, and the real realtor's likeness and
   voice are needed to accurately represent the listing.

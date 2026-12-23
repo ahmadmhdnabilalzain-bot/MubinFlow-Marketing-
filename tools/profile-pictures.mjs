@@ -20,6 +20,7 @@ import { buildSystem } from './media-review.mjs';
 import { withUsage, writeCap, writeOrderId, gatedHttp } from
   './lib/usage.mjs';
 import { generateWith } from './lib/gen-loop-ports.mjs';
+import { pathToFileURL } from 'node:url';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['picture-person', 'picture-product'];
@@ -129,6 +130,6 @@ export async function main() {
     + '(ready to judge, LEDGER 4sm)');
 }
 
-if (process.argv[1] === new URL(import.meta.url).pathname) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   main().catch((e) => { console.error(e.stack); process.exit(1); });
 }

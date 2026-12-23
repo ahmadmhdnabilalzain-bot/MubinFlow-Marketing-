@@ -35,10 +35,10 @@ Caption line: "Arbitration offers a unique approach to resolving legal issu"
   iris wipe out from the speaker to the blue end screen.
 - Effects: Blue semi-transparent color overlay on the intro shot.
 - Motion graphics, type: 00:00-00:05: Animated white text 'Key Features of
-  Arbitration' with a yellow underline. 00:08-00:14: Lower third 'Ibrahim
-  Hanifeh, Partner, Litigation' with a yellow line. 00:31-00:35: Animated white
+  Arbitration' with a yellow underline. 00:08-00:14: Lower third '[Lawyer C]
+  , Partner, Litigation' with a yellow line. 00:31-00:35: Animated white
   text 'Tune in for our next reel...' with confetti-like particles. 00:35-00:37:
-  White logo 'ABDULLA ALAWADI & ASSOCIATES'.
+  White logo '[Lawyer A] & ASSOCIATES'.
 - On-screen captions: Word-by-word dynamic captions in white and blue, centered
   in the lower-middle third of the screen.
 - Music: Upbeat, corporate, electronic-pop background music at a medium tempo.
@@ -87,7 +87,7 @@ Caption line: "Curious about how arbitration works?   It’s a confidential a"
 - Effects: Blue color overlay on the intro; subtle background blur behind the
   speaker.
 - Motion graphics, type: 00:00-00:06: 'Introduction to Arbitration', 'What is
-  Arbitration?'. 00:10-00:15: 'Ibrahim Hanifeh, Partner, Litigation'.
+  Arbitration?'. 00:10-00:15: '[Lawyer C], Partner, Litigation'.
   00:35-00:37: 'Stay tuned for the next video...'. 00:38-00:40: Company logo and
   name.
 - On-screen captions: Centered, white and light-blue karaoke-style subtitles
@@ -114,7 +114,7 @@ Counts: likes 3, comments 1, plays 27216
 Audio: {"audio_type": "original_sounds", "original_sound": {"title": "Original
   audio", "artist": "advocatesabdullaalawadi"}}
 Caption: 436 chars, English, 0 emoji, 7 hashtags
-Caption line: "Welcome to Abdulla Alawadi & Associates!   Take a tour of ou"
+Caption line: "Welcome to [Lawyer A] & Associates!   Take a tour of ou"
 - Format, length: Vertical 9:16 video, approximately 13 seconds long.
 - Hook, first 2 s: Low-angle push-in toward glass entrance doors with gold
   branding, revealing a bright reception area.
@@ -134,7 +134,7 @@ Caption line: "Welcome to Abdulla Alawadi & Associates!   Take a tour of ou"
 - Set, location: Modern, upscale law firm office interior in the UAE.
 - Transitions: Smooth, quick cross-dissolves between shots.
 - Effects: Smooth gimbal stabilization and subtle speed-ramping.
-- Motion graphics, type: Centered logo overlay at 00:09-00:12: 'ABDULLA ALAWADI
+- Motion graphics, type: Centered logo overlay at 00:09-00:12: '[Lawyer A]
   & ASSOCIATES' with Arabic text.
 - On-screen captions: Not visible.
 - Music: Ambient corporate instrumental, moderate tempo, cuts loosely synced to
@@ -144,6 +144,6 @@ Caption line: "Welcome to Abdulla Alawadi & Associates!   Take a tour of ou"
 - Edit pace: Approximately 4 to 5 cuts per 10 seconds.
 - Ending, CTA: Ends on a waiting room shot with the firm's logo centered; no
   explicit call to action.
-- What it does: Showcases the luxury interior and branding of Abdulla Alawadi &
+- What it does: Showcases the luxury interior and branding of [Lawyer A] &
   Associates law firm.
 - Real product or venue: Yes, the real law firm office venue.

@@ -240,3 +240,18 @@ two approval lines, lines listed by w-comments and w-positioning.
 - A push of notes alone carries [skip ci] in its message: a newer push
   cancels the running checks, and one every 30 minutes would never let
   them end. Every push with code runs them in full.
+
+## 23 December, 07:16Z
+
+- Reading a branch is not enough: run `next build` in apps/web for any
+  branch that touches it. A branch passed types and 117 tests and the web
+  app still did not build. Delete the build folder after (a test scans it).
+- When a branch holds something "for a person", look for the way that
+  person lets it go, before joining.
+- Failing on the main version too, each with an owner: "4yj: init and
+  reintake" (the test looks too few letters ahead; ledger), cards-run (the
+  site's build files are not filed; site), "every call site declares its
+  actions" (guides).
+- A cap of three times the estimate still stops the preview render (4qh);
+  4xx and 4ys say no cap stops a run, and they are later: it becomes a
+  notice to the team. Goes to a worker.

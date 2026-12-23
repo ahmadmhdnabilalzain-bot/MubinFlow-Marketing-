@@ -37,7 +37,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **effects**: Countdown overlay, blur-to-focus reveal, and 3D transition effects.
 
 **motion_graphics_and_onscreen_type**: Countdown numbers (3, 2, 1) and logo
-  text: "Employee of the year 2025", "ABDULLA ALAWADI & ASSOCIATES".
+  text: "Employee of the year 2025", "[Lawyer A] & ASSOCIATES".
 
 **captions_or_subtitles_on_screen**: None.
 
@@ -55,7 +55,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **ending_and_call_to_action**: Ends on a group photo; no call to action.
 
 **what_it_does**: Celebrates the 2025 Employee of the Year awards and team
-  dinner at Abdulla Alawadi & Associates.
+  dinner at [Lawyer A] & Associates.
 
 **real_product_or_venue_needed**: Real corporate office, employees, awards, and
   restaurant venue.

@@ -27,7 +27,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **effects**: Lantern glow, faint mosque overlay.
 
-**motion_graphics_and_onscreen_type**: White logo, 'ABDULLA ALAWADI &
+**motion_graphics_and_onscreen_type**: White logo, '[Lawyer A] &
   ASSOCIATES', Arabic calligraphy 'عام هجري مبارك ١٤٤٤هـ',
   'WWW.ABDULLAALAWADI.COM'.
 

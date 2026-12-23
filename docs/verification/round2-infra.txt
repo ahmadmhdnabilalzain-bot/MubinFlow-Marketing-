@@ -1,0 +1,6 @@
+Round two, unit infra: live runs, 2026-12-23
+
+1. Starter brief form, built and driven in Chromium
+not-connected: state=error label="Form not connected" posts=0
+server-says-yes: state=done label="Brief sent" posts=1 fields=email, trn, scope, Arabic and English, Needed within two weeks
+server-says-no: state=error label="Could not send. Retry" posts=1 fields=email, trn, scope, Arabic and English, Needed within two weeks

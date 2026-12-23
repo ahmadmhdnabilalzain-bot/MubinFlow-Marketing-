@@ -2,7 +2,8 @@
 // posed and lit, painted at the size asked. One studio per recipe.
 import * as THREE from "three";
 import { marketingModel } from "../src/models/index";
-import { marketingPaint, marketingStudio, type Studio } from "../src/stage";
+import { marketingDispose, marketingPaint, marketingStudio, type Studio }
+  from "../src/stage";
 import { screenFitRect } from "../../mockup-screen/src/fit";
 
 const EDGE = 1280;
@@ -12,6 +13,7 @@ let face: HTMLCanvasElement;
 let tex: THREE.CanvasTexture;
 
 function open(id: string) {
+  if (studio) marketingDispose(studio);
   const a = marketingModel(id).aspect;
   face = document.createElement("canvas");
   face.width = Math.round(a >= 1 ? EDGE : EDGE * a);

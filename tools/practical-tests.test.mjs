@@ -60,9 +60,9 @@ test('a run that does not record a pass does not count (4x)', () => {
     PASS.replace('92', '60'));
   assert.match(practicalTestProblems(dir).join(), /test A/);
 });
-test('the repo has no run file that is not a pass', () => {
+test('the repo has no run file that is not a pass', (t) => {
   const runs = join(PRACTICAL_DIR, 'runs');
-  if (!existsSync(runs)) return;
+  if (!existsSync(runs)) return t.skip('no run is filed yet');
   for (const f of readdirSync(runs)) {
     assert.deepEqual(runFaults(readFileSync(join(runs, f), 'utf8')), [], f);
   }

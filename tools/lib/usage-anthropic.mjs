@@ -78,14 +78,19 @@ function partsOf(u, batch) {
   return parts.filter(([, n]) => n > 0);
 }
 
-/** USD micros of one reply, or null when a part has no price row. */
+/** USD micros of one reply, or null when a part has no price row. A
+ * batch's tokens in and out have their own rows; its cache tokens take
+ * the cache row at the batch rate, since the vendor's cache multipliers
+ * stack with the Batch API discount (read 2026-12-23,
+ * https://platform.claude.com/docs/en/about-claude/pricing). */
 function replyMicros(model, u, batch, priceRow) {
   let micros = 0;
   const rows = [];
   for (const [part, n] of partsOf(u, batch)) {
     const p = priceRow(key(model, part));
-    if (!p || (batch && /cache/.test(part))) return null;
-    micros += n * p.micros;
+    if (!p) return null;
+    const rate = batch && /cache/.test(part) ? BATCH_RATE : 1;
+    micros += n * p.micros * rate;
     rows.push(key(model, part));
   }
   const searches = Number(u.server_tool_use?.web_search_requests) || 0;
@@ -98,7 +103,11 @@ function replyMicros(model, u, batch, priceRow) {
   return { micros, rows };
 }
 
-const unitsOf = (u) => ({ tokensIn: u.input_tokens ?? 0,
+/** The units of one reply. `tokensIn` is the whole prompt, cached
+ * tokens included: the vendor's `input_tokens` leaves them out. */
+const unitsOf = (u) => ({ tokensIn: (u.input_tokens ?? 0)
+  + (u.cache_read_input_tokens ?? 0)
+  + (u.cache_creation_input_tokens ?? 0),
   tokensOut: u.output_tokens ?? 0,
   ...(u.cache_read_input_tokens || u.cache_creation_input_tokens
     ? { cacheTokens: (u.cache_read_input_tokens ?? 0)
@@ -117,9 +126,16 @@ export function anthropicActual(e, j, priceRow) {
     ...(got ? { rows: got.rows } : {}) };
 }
 
+/** Adds one reply's units to a batch's running total. */
+function addUnits(total, u) {
+  for (const [k, v] of Object.entries(unitsOf(u))) {
+    total[k] = (total[k] ?? 0) + v;
+  }
+}
+
 /** The cost of a batch's results (JSON lines, one result a request),
- * at the half-rate rows. A result that failed costs nothing; a result
- * that used the cache or a tool has no batch row: unknown. */
+ * at the batch rate. A result that failed costs nothing; a result
+ * that used a tool or a model with no row: unknown. */
 export function anthropicBatchActual(text, priceRow) {
   let micros = 0;
   let model = "batch";
@@ -129,13 +145,14 @@ export function anthropicBatchActual(text, priceRow) {
     let m;
     try { m = JSON.parse(line)?.result?.message; } catch { m = null; }
     if (!m?.usage) continue;
+    addUnits(units, m.usage);
     const got = replyMicros(m.model, m.usage, true, priceRow);
-    if (!got) return { micros: null, units, model: m.model ?? model };
-    model = m.model;
-    micros += got.micros;
-    got.rows.forEach((r) => rows.add(r));
-    units.tokensIn += m.usage.input_tokens ?? 0;
-    units.tokensOut += m.usage.output_tokens ?? 0;
+    if (!got) micros = null;
+    model = m.model ?? model;
+    if (got && micros !== null) {
+      micros += got.micros;
+      got.rows.forEach((r) => rows.add(r));
+    }
   }
   return { micros, units, rows: [...rows], model };
 }

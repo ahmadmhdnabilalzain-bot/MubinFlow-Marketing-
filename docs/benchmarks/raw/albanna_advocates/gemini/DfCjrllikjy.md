@@ -47,8 +47,8 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: not visible
 
-**ending_and_call_to_action**: Bottom bar with phone/WhatsApp (+971 54 445
-  2993), website (www.albannaadvocates.com), and Dubai location.
+**ending_and_call_to_action**: Bottom bar with phone/WhatsApp ([phone]
+  ), website (www.albannaadvocates.com), and Dubai location.
 
 **what_it_does**: Promotes legal services for recovering bounced cheques in
   Dubai, outlining four clear steps.

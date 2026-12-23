@@ -41,7 +41,7 @@ export const HERO_SPECS: MarketingSpec[] = [
       "fieldLabel*|string|Visible label of the email field.",
       "submitLabel*|string|Text of the button.",
       "action|string|Where the form posts when no handler is given.",
-      "onSubmit|(email: string) => void|Handle the email in the page."],
+      "onSubmit|(email) => answer|Send it; true or ok means arrived."],
     parts: ["Form|form|form named by its label|<form",
       "Email|input type=email|textbox with a visible label|type=\"email\"",
       "Status|p|status, announced politely|role=\"status\""],
@@ -51,6 +51,6 @@ export const HERO_SPECS: MarketingSpec[] = [
       + "required for assistive technology.",
       "The thank-you line is a status region, announced when it appears."],
     motion: MOTION_RISE,
-    sample: (s) => <MarketingHeroLead onSubmit={() => undefined} {...s.hero}
+    sample: (s) => <MarketingHeroLead onSubmit={() => true} {...s.hero}
       {...s.heroLead} /> },
 ];

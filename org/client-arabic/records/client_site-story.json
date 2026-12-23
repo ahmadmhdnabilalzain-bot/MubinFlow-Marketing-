@@ -1,0 +1,94 @@
+{
+ "version": 1,
+ "subject": "client:site-story",
+ "textHash": [
+  "71742d41cdade30c6a606b5fa79149321190bad48d9c57a52414",
+  "d821d95951e8"
+ ],
+ "lines": [
+  {
+   "id": "client.site-story.claim",
+   "ar": "مطالبة",
+   "en": "A claim"
+  },
+  {
+   "id": "client.site-story.client",
+   "ar": "عميل",
+   "en": "A client"
+  },
+  {
+   "id": "client.site-story.company",
+   "ar": "شركة",
+   "en": "A company"
+  },
+  {
+   "id": "client.site-story.about",
+   "ar": "بياناتك",
+   "en": "About you"
+  },
+  {
+   "id": "client.site-story.papers",
+   "ar": "المستندات",
+   "en": "Documents"
+  },
+  {
+   "id": "client.site-story.quotes",
+   "ar": "العروض",
+   "en": "Quotes"
+  },
+  {
+   "id": "client.site-story.pay",
+   "ar": "الدفع",
+   "en": "Payment"
+  },
+  {
+   "id": "client.site-story.policy",
+   "ar": "الوثيقة",
+   "en": "Policy"
+  }
+ ],
+ "date": "2026-12-23T06:45:16.082Z",
+ "verdict": "approved",
+ "rounds": [
+  {
+   "n": 0,
+   "textHash": [
+    "71742d41cdade30c6a606b5fa79149321190bad48d9c57a52414",
+    "d821d95951e8"
+   ],
+   "engineFaults": [],
+   "tools": [
+    {
+     "tool": "languagetool",
+     "ran": true,
+     "findings": []
+    },
+    {
+     "tool": "camel",
+     "ran": true,
+     "findings": []
+    }
+   ],
+   "reviews": [
+    {
+     "role": "editor",
+     "seat": "arabic-editor",
+     "model": "claude-sonnet-5-6",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-23T06:45:07.799Z"
+    },
+    {
+     "role": "second",
+     "seat": "arabic-second",
+     "model": "claude-opus-5-6",
+     "verdict": "pass",
+     "faults": [],
+     "clears": [],
+     "at": "2026-12-23T06:45:16.082Z"
+    }
+   ]
+  }
+ ]
+}

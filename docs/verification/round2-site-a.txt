@@ -1,0 +1,115 @@
+Round 2, unit site-a: live runs of the real code, 2026-12-23.
+Search and pages are stand-ins. No network, no paid call.
+
+1. Rival choice for every client (scan, file, concept sheet)
+   node --import tsx tools/live/rival-every-client/run.mjs
+
+== small-jeweller: jewellery shop
+asked: the world's largest jewellery shop companies, official website
+asked: biggest international jewellery shop brands, official website
+rival scan filed: 1 kept, 1 dropped, <order folder>/rivals.json
+## Rivals the buyer also sees (read on their home pages, 2026-12-23)
+- bigjewels: Leading the field since 1970
+
+== law-firm: law firm
+asked: the world's largest law firm companies, official website
+asked: biggest international law firm brands, official website
+rival scan filed: 1 kept, 1 dropped, <order folder>/rivals.json
+## Rivals the buyer also sees (read on their home pages, 2026-12-23)
+- biglaw: Leading the field since 1970
+
+== bakery: home bakery
+asked: the world's largest home bakery companies, official website
+asked: biggest international home bakery brands, official website
+rival scan filed: 1 kept, 0 dropped, <order folder>/rivals.json
+## Rivals the buyer also sees (read on their home pages, 2026-12-23)
+- bigbread: Leading the field since 1970
+
+== the small jeweller now sells watches (same folder)
+
+== small-jeweller: watch shop
+asked: the world's largest watch shop companies, official website
+asked: biggest international watch shop brands, official website
+rival scan filed: 1 kept, 0 dropped, <order folder>/rivals.json
+## Rivals the buyer also sees (read on their home pages, 2026-12-23)
+- bigwatch: Leading the field since 1970
+
+files kept: rivals-superseded-2026-12-23-small-jeweller.json, rivals.json, signed-intake.json
+
+2. The real init and reintake commands run the scan step
+init: rival scan NOT RUN: no research key is stored (4yj)
+reintake: rival scan NOT RUN: no research key is stored (4yj)
+
+3. Section blocks: all six on one page, built by the real assembler,
+   in real Chromium (node --import tsx tools/live/web-sections/
+   prove.mjs)
+
+en: assembled 6 blocks, runtime 7188 gzip bytes
+  390 px, errors: 0
+    mounted: 6/6
+    spill: false
+    columns: 1
+    bar: fixed
+    hours: Closed now
+    counted: 12 4,500+ ٩٨٪
+  768 px, errors: 0
+    mounted: 6/6
+    spill: false
+    columns: 2
+    bar: static
+    hours: Closed now
+    counted: 12 4,500+ ٩٨٪
+  1440 px, errors: 0
+    mounted: 6/6
+    spill: false
+    columns: 4
+    bar: static
+    hours: Closed now
+    counted: 12 4,500+ ٩٨٪
+
+ar: assembled 6 blocks, runtime 7188 gzip bytes
+  390 px, errors: 0
+    mounted: 6/6
+    spill: false
+    columns: 1
+    bar: fixed
+    hours: مغلق الآن
+    counted: 12 4,500+ ٩٨٪
+  768 px, errors: 0
+    mounted: 6/6
+    spill: false
+    columns: 2
+    bar: static
+    hours: مغلق الآن
+    counted: 12 4,500+ ٩٨٪
+  1440 px, errors: 0
+    mounted: 6/6
+    spill: false
+    columns: 4
+    bar: static
+    hours: مغلق الآن
+    counted: 12 4,500+ ٩٨٪
+
+4. Page runtime, proven in real Chromium by the tests named
+   tools/web-page-words.test.mjs: the runtime's own words are Arabic on
+     an Arabic page
+   tools/web-runtime-audit.test.mjs: page language by default; a block
+     put away stops drawing; a phrase is shown once; sharp 3D canvas
+   tools/web-browser-tests.test.mjs: a browser test that never ends is
+     cut off and leaves no browser behind
+   tools/web-live-safety.test.mjs: the stage proof ends by itself
+
+5. All test files of the unit's paths, with the rival and pool tests:
+   600 tests, 597 pass, 2 skipped (no toktx encoder here).
+
+6. Added after the whole-file read
+- Every proof script that takes an output folder now takes a new or empty
+  one. Run: web-ban-fit-live twice on one folder; the second run refused
+  and the first run's files were still there. web-gap-ban-fit-b and
+  web-adapters-proof ran to the end in fresh folders.
+- Bake and site-gate test files that need a browser take the time limit
+  from the testkit: 42 of 42 tests passed across the six files.
+- A rival record with an impossible reading date is refused.
+- Last full run of the site-tool, pool and order-context tests: 843 tests,
+  838 passed, 2 skipped (no toktx encoder here), 3 failed. The 3 are in
+  files this unit did not change.

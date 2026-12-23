@@ -1,8 +1,8 @@
 // The cut-out through the router's own checks. A still, and a film the
 // CPU does inside its budget, cost nothing and need no key. A film for
 // RunPod is estimated first from the host's measured seconds per frame
-// (`runpodMatteSecondsPerFrame`), held to the caller's cap, and only
-// sent if the RunPod price table is in date, the client's setting lets
+// (`runpodMatteSecondsPerFrame`), and only sent
+// if the RunPod price table is in date, the client's setting lets
 // the film leave and the RunPod key opens through Secrets. Without the
 // measured rate no RunPod film is estimated or started.
 import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";

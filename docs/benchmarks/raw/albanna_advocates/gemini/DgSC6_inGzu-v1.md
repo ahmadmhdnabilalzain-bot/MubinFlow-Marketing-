@@ -26,10 +26,10 @@ Model gemini-4-hydrogen, run 2026-12-10.
   and Dubai skyline",
  "aspect_ratio": "1:1",
  "what_it_does": "Promotes criminal defense legal representation in the UAE by
-  Ibrahim Al Banna Advocates.",
+  [Lawyer B] Advocates.",
  "why_it_works": "Pairs credible local authority with clear service icons and
   immediate contact options.",
- "needs_real_filming": "Real portrait of lawyer Ibrahim Al Banna and official
+ "needs_real_filming": "Real portrait of lawyer [Lawyer B] and official
   firm branding.",
  "confidence": 0.95
 }

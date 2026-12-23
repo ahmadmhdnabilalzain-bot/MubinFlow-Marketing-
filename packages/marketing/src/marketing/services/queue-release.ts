@@ -71,12 +71,30 @@ function releaseOf(a: MarketingReleaseArgs, p: Pair,
     actions: [{ action: p.action, payloadHash: p.hash }], at: a.now }) };
 }
 
+/** The held actions the engine would let go alone: something held them
+ * (a flag, flags that could not be read), so a person's release does. */
+function heldAlone(actions: MarketingAction[],
+  judged: readonly { action: string; answer: { ok: boolean } }[]) {
+  return new Set(judged.filter((j) => j.answer.ok
+    && actions.some((x) => x.id === j.action && x.state === "held"))
+    .map((j) => j.action));
+}
+
 async function asked(s: MarketingStoreOps,
   ports: Pick<MarketingActPorts, "clock">, a: MarketingReleaseArgs,
   actions: MarketingAction[]): Promise<MarketingActAnswer<object>> {
   const first = await marketingJudge(s, ports, a.client, actions, []);
   if (!first.ok) return first;
+  const held = heldAlone(actions, first.judged);
   for (const j of first.judged) {
+    // held for a person though its class goes alone: the operator's
+    if (held.has(j.action)) {
+      if (marketingPersonKind(a.signer) !== "operator") {
+        return marketingActRefuse("wrong-person",
+          "another kind of person is asked for this action");
+      }
+      continue;
+    }
     const persons = marketingAsked(j.answer);
     if (!persons) {
       return j.answer.ok ? marketingActRefuse("not-asked",
@@ -99,8 +117,11 @@ async function enough(s: MarketingStoreOps,
   const second = await marketingJudge(s, ports, a.client, actions, all);
   if (!second.ok) return second;
   const released: string[] = [];
+  const held = heldAlone(actions, second.judged);
   for (const j of second.judged) {
-    if (j.answer.ok && j.answer.via === "release") released.push(j.action);
+    if (j.answer.ok && (j.answer.via === "release" || held.has(j.action))) {
+      released.push(j.action);
+    }
     const more = marketingAsked(j.answer);
     const waits = more !== null && more.length > 1
       && j.answer.ok === false && j.answer.code === "no-release";

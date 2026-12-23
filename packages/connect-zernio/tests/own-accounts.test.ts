@@ -96,7 +96,8 @@ describe("a campaign is the client's, as approved", () => {
     await expect(z.startCampaign({ ...PLAN, dailyAed: 80 }, OK, A))
       .rejects.toThrow(/refused/);
     expect(f.calls).toHaveLength(0);
-    expect(() => campaignRequest("k", PLAN, undefined, A)).toThrow();
+    expect(() => campaignRequest("k", PLAN, undefined, A))
+      .toThrow(/approv/);
   });
   it("pauses at the approved total and warns at 80 per cent", () => {
     expect(monitorAction(100, OK)).toBe("ok");
@@ -114,7 +115,8 @@ describe("the fake address and the figures", () => {
     const post = { content: "Fresh bread", idempotencyKey: "k1",
       platforms: [{ platform: "instagram", accountId: "ig1" }],
       mediaItems: [{ type: "image" as const, url: "https://cdn.fake/m1" }],
-      scheduledFor: "2026-12-21T15:30:00Z" };
+      scheduledFor: "2026-12-21T15:30:00Z",
+      approval: { at: "2026-12-20T09:00:00Z" } };
     expect((await z.post(post)).outcome).toBe("posted");
     expect((await z.post(post)).outcome).toBe("posted");
     expect(f.posts.size).toBe(1);

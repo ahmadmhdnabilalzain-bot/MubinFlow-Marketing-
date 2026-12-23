@@ -5,7 +5,7 @@ Model: gemini-4-hydrogen; status completed; id None
 Usage: 5957 in, 1224 out, 1810 thought tokens
 
 - summary: A 44-second vertical promotional teaser for the music video
-  'Campeones' by Ali Ssamid and Tiw Tiw, framing a 16:9 widescreen montage of
+  'Campeones' by [Singer] and Tiw Tiw, framing a 16:9 widescreen montage of
   Moroccan street bike culture, crowd celebrations, and youth drama between
   static title and release banners.
 - format_and_length: 9:16 vertical wrapper with 16:9 center video; 44 seconds
@@ -46,7 +46,7 @@ Usage: 5957 in, 1224 out, 1810 thought tokens
   red and blue smoke flares.
 - motion_graphics_and_onscreen_type: Static top/bottom vertical overlay
   featuring distressed blue brush lettering ('CAMPEONES'), sans-serif credits
-  ('ALI SSAMID - TIW TIW', 'DIRECTED BY ZOUHAIR BENCHAMOU', 'PROD BY SALMI
+  ('[Singer] - TIW TIW', 'DIRECTED BY [Filmmaker] BENCHAMOU', 'PROD BY SALMI
   LEMAGICIEN'), 'DISPONIBLE MAINTENANT', and four white Arabic/Latin logos.
 - captions_on_screen: Not visible.
 - music: Original upbeat Moroccan pop-rap track ('Campeones', ~105 BPM); cuts

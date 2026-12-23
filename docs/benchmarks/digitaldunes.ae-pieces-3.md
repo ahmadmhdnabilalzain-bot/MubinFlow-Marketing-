@@ -46,7 +46,7 @@ https://www.instagram.com/p/DP9ALQTj-Ao/
 - Sound effects and mix: not visible
 - Edit pace: not visible
 - Ending and CTA: Slide 6 shows the "Digital Dunes" logo, "DON'T MISS OUT ON
-  TRENDS", and "Contact Us" with phone number +971 56 111 6651.
+  TRENDS", and "Contact Us" with phone number [phone].
 - Aspect: 4:5 vertical
 - Language: Written English; no spoken language.
 - Cuts: about 6.
@@ -139,7 +139,7 @@ https://www.instagram.com/reel/DbP3-9lvGuq/
 - Edit pace: 0 cuts per 10 seconds (continuous scrolling animation with 6
   distinct scene stops).
 - Ending and CTA: The car drives off to the right, leaving the 'Digital Dunes'
-  logo, 'Contact us now!', and phone number '+971 58 545 6651'.
+  logo, 'Contact us now!', and phone number '[phone]'.
 - Aspect: 9:16
 - Language: English (written).
 - Cuts: about 0.

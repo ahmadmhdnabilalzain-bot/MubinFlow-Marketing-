@@ -4374,3 +4374,27 @@ maps rival techniques, marks ours or MISSING, and specs build units.
 Next: merge their pending rows, fan out the build units, and only
 when all are merged and green lift judging (4vx). ROWS website and
 ROWS logo are archived (no change; logo by-design rows go to owner).
+
+## Units running on 22 December, 22:55Z
+
+Running now, worktree under /home/user on this session's machine; all
+work is on the branch of that name:
+| Branch claude/ | State at 22:55Z | Next step for the lead |
+|---|---|---|
+| w-social-cover (wt-social) | carousel p1: five slides made, photographs | |
+| | accepted; seven mends asked (slides 2 and 3 need | |
+| | scenes, a hard band at the top) | judge, show owner |
+| w-social-film (wt-real) | cinematic p3: eight changes to script and | |
+| | frames, then one page for the owner | script to owner |
+| w-people-fix (wt-peoplefix) | mends the review of the people work: adults | |
+| | only, right person, slides without people | review, join |
+| w-buyer-fix (wt-buyer) | a real client's social order stops for want of | |
+| | buyer facts; comments misread; eleven findings | review, join |
+| w-motion-art (cloud) | film p2: story and sound hold, look refused; | |
+| | remade calm, real materials | three key frames |
+| w-site-lift (wt-site3) | home, Insurance Brokers and the Marketing | |
+| | opening agreed; two Marketing sections left | look at every page |
+| w-profile-2 (wt-lang) | the client profile, one for every service | |
+| | (4zp, 4zq); last tests and live proof | join |
+| w-web-green (wt-debt) | why apps/web browser tests fail; leftovers of | |
+| | the last join | join |

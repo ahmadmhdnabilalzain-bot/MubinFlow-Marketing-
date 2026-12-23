@@ -5,14 +5,13 @@
 //   node --import tsx tools/web-ban-fit-live.mjs <out-dir>
 import fs from 'node:fs';
 import path from 'node:path';
+import { emptyDir } from './live/empty-dir.mjs';
 import { assemble } from './lib/web-assemble.mjs';
 import { mountOf, pageOf, FILES } from './live/web-capc-wire/mounts.mjs';
 import { SETS } from './live/web-orders/sets.mjs';
 import { measure } from './live/web-assemble/measure.mjs';
 
-const out = path.resolve(process.argv[2] ?? 'lab/reach/ban-fit/run');
-fs.rmSync(out, { recursive: true, force: true });
-fs.mkdirSync(out, { recursive: true });
+const out = emptyDir(process.argv[2] ?? 'lab/reach/ban-fit/run');
 const say = (s) => process.stdout.write(`${s}\n`);
 const ids = SETS.fit.blocks;
 say(`order set fit: ${ids.join(', ')}`);

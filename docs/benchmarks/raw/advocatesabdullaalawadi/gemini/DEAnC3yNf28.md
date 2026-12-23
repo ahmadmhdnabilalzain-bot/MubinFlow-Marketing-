@@ -32,7 +32,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 **effects**: Confetti particles and swaying 3D ornaments on blue background.
 
 **motion_graphics_and_onscreen_type**: 00:04–00:06: 'Happy Holidays from all of
-  us at Abdulla Alawadi & Associates!' 00:07–00:10: Logo.
+  us at [Lawyer A] & Associates!' 00:07–00:10: Logo.
 
 **captions_or_subtitles_on_screen**: not visible
 
@@ -47,7 +47,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: Slow pace, 2 main cuts in 10 seconds.
 
-**ending_and_call_to_action**: 00:07–00:10: 'Abdulla Alawadi & Associates' logo
+**ending_and_call_to_action**: 00:07–00:10: '[Lawyer A] & Associates' logo
   in Arabic and English.
 
 **what_it_does**: A corporate holiday greeting video from a law firm.

@@ -12,7 +12,7 @@ Audio: {"audio_type": "licensed_music", "music": {"title": "Hall of Fame (sped
   up) (feat. will.i.am)", "display_artist": "sped up + slowed, The Script",
   "is_explicit": false}}
 Caption: 264 chars, Arabic, 0 emoji, 0 hashtags
-Caption line: "احتفلت شركتنا عبدالله العوضي ومشاركوه بجائزة أفضل موظف لسنة "
+Caption line: "احتفلت شركتنا [Lawyer A] ومشاركوه بجائزة أفضل موظف لسنة "
 - Format, length: Vertical video (9:16), 41 seconds.
 - Hook, first 2 s: Animated countdown (3, 2, 1) over a blurred corporate logo
   and title.
@@ -35,7 +35,7 @@ Caption line: "احتفلت شركتنا عبدالله العوضي ومشار�
 - Transitions: 3D cube/kaleidoscope flips, page turns, and slide wipes.
 - Effects: Countdown overlay, blur-to-focus reveal, and 3D transition effects.
 - Motion graphics, type: Countdown numbers (3, 2, 1) and logo text: "Employee of
-  the year 2025", "ABDULLA ALAWADI & ASSOCIATES".
+  the year 2025", "[Lawyer A] & ASSOCIATES".
 - On-screen captions: None.
 - Music: Upbeat pop-rock ("Hall of Fame"), medium-fast tempo, loosely synced to
   transitions.
@@ -45,7 +45,7 @@ Caption line: "احتفلت شركتنا عبدالله العوضي ومشار�
 - Edit pace: About 2 to 3 cuts per 10 seconds.
 - Ending, CTA: Ends on a group photo; no call to action.
 - What it does: Celebrates the 2025 Employee of the Year awards and team dinner
-  at Abdulla Alawadi & Associates.
+  at [Lawyer A] & Associates.
 - Real product or venue: Real corporate office, employees, awards, and
   restaurant venue.
 
@@ -68,7 +68,7 @@ Caption line: "Wishing you a peaceful and prosperous Islamic New Year.  As "
 - Set, location: Desert sand dunes with faint mosque silhouette in background.
 - Transitions: not visible (static image)
 - Effects: Lantern glow, faint mosque overlay.
-- Motion graphics, type: White logo, 'ABDULLA ALAWADI & ASSOCIATES', Arabic
+- Motion graphics, type: White logo, '[Lawyer A] & ASSOCIATES', Arabic
   calligraphy 'عام هجري مبارك ١٤٤٤هـ', 'WWW.ABDULLAALAWADI.COM'.
 - On-screen captions: not visible
 - Music: not visible
@@ -101,15 +101,15 @@ Caption line: "Choosing the right legal team can make all the difference. W"
   books.
 - Transitions: not visible
 - Effects: Blue gradient fade at the bottom foreground.
-- Motion graphics, type: Top: white logo 'ABDULLA ALAWADI & ASSOCIATES' with
-  Arabic text. Bottom: 'Call to find our more +971 56 166 6558', 'Follow us'
+- Motion graphics, type: Top: white logo '[Lawyer A] & ASSOCIATES' with
+  Arabic text. Bottom: 'Call to find our more [phone]', 'Follow us'
   with social icons, 'www.abdullaalawadi.com'.
 - On-screen captions: not visible
 - Music: not visible
 - Voice-over: not visible
 - Sound effects, mix: not visible
 - Edit pace: not visible
-- Ending, CTA: Bottom text: 'Call to find our more +971 56 166 6558', 'Follow
+- Ending, CTA: Bottom text: 'Call to find our more [phone]', 'Follow
   us', and website URL.
 - What it does: Promotes a law firm's team and provides contact details.
 - Real product or venue: Real law office library and actual team members for
@@ -198,7 +198,7 @@ Caption line: "Missed a court hearing in the UAE? It happens, but it’s impo"
 - Sound effects, mix: not visible
 - Edit pace: not visible
 - Ending, CTA: Slide 7 urges viewers to "Get in touch today!" with phone
-  "+9714-335-2200" and "WWW.ABDULLAALAWADI.COM".
+  "[phone]" and "WWW.ABDULLAALAWADI.COM".
 - What it does: Educates UAE residents on consequences of missing a court
   hearing and promotes law firm services.
 - Real product or venue: No real venue needed; achievable with stock courtroom
@@ -224,16 +224,16 @@ Caption line: "Having a lawyer by your side isn’t just for major disputes, "
 - Set, location: Law office library with wooden bookshelves and legal books.
 - Transitions: not visible
 - Effects: Bottom blue gradient fade.
-- Motion graphics, type: Static white text and icons: 'ABDULLA ALAWADI &
-  ASSOCIATES', 'Call to find our more', '+971 56 166 6558', 'Follow us',
+- Motion graphics, type: Static white text and icons: '[Lawyer A] &
+  ASSOCIATES', 'Call to find our more', '[phone]', 'Follow us',
   'www.abdullaalawadi.com'.
 - On-screen captions: not visible
 - Music: not visible
 - Voice-over: not visible
 - Sound effects, mix: not visible
 - Edit pace: not visible
-- Ending, CTA: Call '+971 56 166 6558', visit 'www.abdullaalawadi.com', and
+- Ending, CTA: Call '[phone]', visit 'www.abdullaalawadi.com', and
   follow social media.
-- What it does: Promotes Abdulla Alawadi & Associates law firm and its contact
+- What it does: Promotes [Lawyer A] & Associates law firm and its contact
   channels.
 - Real product or venue: Real law office library and actual legal team.

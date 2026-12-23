@@ -1,0 +1,79 @@
+// A held card set moves on (LEDGER 4lc, 4yg): the next run asks afresh
+// for the refused part only; what stood is replayed from the journal.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { test } from 'node:test';
+import { runCardStep } from './lib/card-steps.mjs';
+import { FRESH_SYSTEM } from './lib/fresh-eyes.mjs';
+import { rankSystem } from './lib/concept-select.mjs';
+import { cardOrder, standInDeps } from './lib/card-steps-testkit.mjs';
+
+const step = (file, deps) => runCardStep('concept-cards', { file, deps,
+  jobNumber: 'job-1' });
+const partOf = (q) => (q.system === FRESH_SYSTEM ? 'reader'
+  : q.system === rankSystem ? 'ranker'
+    : /Your lens: ([\w-]+)\./.exec(q.system)[1]);
+
+/** A run whose answers `spoil` may change; `asked` lists the parts. */
+function scripted(spoil) {
+  const file = cardOrder();
+  const { deps } = standInDeps(file);
+  const real = deps.ask;
+  const asked = [];
+  const state = { bad: true };
+  deps.ask = async (q) => {
+    asked.push(partOf(q));
+    const r = await real(q);
+    return state.bad ? { ...r, text: await spoil(q, r.text, real) }
+      : r;
+  };
+  return { file, deps, asked, state };
+}
+
+test('refused writers are asked again, the standing one is not',
+  async () => {
+    const t = scripted(async (q, text, real) => (partOf(q) === 'reader'
+      || partOf(q) === 'ranker' ? text : (await real({ ...q,
+        system: q.system.replace(/lens: [\w-]+\./, 'lens: product-led.'),
+        task: q.task.replace(/lens: [\w-]+\n/, 'lens: product-led\n') }))
+        .text));
+    assert.equal((await step(t.file, t.deps)).ok, false);
+    t.state.bad = false;
+    t.asked.length = 0;
+    const r = await step(t.file, t.deps);
+    assert.equal(r.ok, true, r.message);
+    assert.deepEqual(t.asked.filter((p) => p.endsWith('-led')).sort(),
+      ['brand-led', 'sector-led']);
+    const doc = JSON.parse(fs.readFileSync(path.join(path.dirname(
+      t.file), 'docs', 'concept-cards.json'), 'utf8'));
+    assert.equal(doc.status, 'ready');
+  });
+
+test('a ranking that scored too few is asked again, alone', async () => {
+  const t = scripted(async (q, text) => {
+    if (partOf(q) !== 'ranker') return text;
+    const all = JSON.parse(text).scores;
+    return JSON.stringify({ scores: Object.fromEntries(Object.entries(all)
+      .slice(0, 2)) });
+  });
+  assert.equal((await step(t.file, t.deps)).ok, false);
+  t.state.bad = false;
+  t.asked.length = 0;
+  const r = await step(t.file, t.deps);
+  assert.equal(r.ok, true, r.message);
+  assert.deepEqual(t.asked, ['ranker']);
+});
+
+test('a reader that left cards out is asked again, not the writers',
+  async () => {
+    const t = scripted(async (q, text) => (partOf(q) === 'reader'
+      ? '{}' : text));
+    assert.equal((await step(t.file, t.deps)).ok, false);
+    t.state.bad = false;
+    t.asked.length = 0;
+    const r = await step(t.file, t.deps);
+    assert.equal(r.ok, true, r.message);
+    assert.deepEqual(t.asked.filter((p) => p.endsWith('-led')), []);
+    assert.equal(t.asked[0], 'reader');
+  });

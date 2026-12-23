@@ -101,7 +101,8 @@ test('a document is known, in the product, released, with a when', () => {
   has(run((s) => { s.batch.documents[0].when = 'sometimes'; }),
     'when "sometimes"');
   has(run((s) => { s.plan.documents = []; }), 'plan: no documents');
-  has(run((s) => { s.intake.verb = 'sign'; }), 'verb "sign"');
+  has(run((s) => { s.intake.verb = 'sign'; }),
+    'verb "sign" is not one of confirm, approve, release, choose');
 });
 
 test('an approve gesture needs a document that is approved', () => {

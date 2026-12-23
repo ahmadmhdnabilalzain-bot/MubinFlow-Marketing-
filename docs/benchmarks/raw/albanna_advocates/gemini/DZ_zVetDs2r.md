@@ -33,7 +33,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
   (scales, courthouse, phone, pin, shield, globe), and IB logo.
 
 **captions_or_subtitles_on_screen**: COMMERCIAL CLAIMS IN THE LOCAL COURTS OF
-  UAE; CALL & WHATSAPP +971 54 445 2993.
+  UAE; CALL & WHATSAPP [phone].
 
 **music_genre_tempo_beat_sync**: not visible
 
@@ -43,7 +43,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: not visible
 
-**ending_and_call_to_action**: Call & WhatsApp +971 54 445 2993; website
+**ending_and_call_to_action**: Call & WhatsApp [phone]; website
   www.albannaadvocates.com.
 
 **what_it_does**: Promotes legal services for commercial claims in UAE local

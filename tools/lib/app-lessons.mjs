@@ -50,12 +50,19 @@ export async function judgeNotes(records, service) {
     .map((r) => r.lesson.rule);
 }
 
-async function repeat(records, row, client) {
-  const clients = [...new Set([...row.clients, client])];
-  await records.put(LESSONS, row.lesson.id, { ...row, clients,
+/** The comment a lesson came from, so that it counts once. */
+const sourceOf = (m) => uuid(`${m.client}|${m.at}|${m.comment}`);
+
+/** Counts one more comment on a lesson; the row as it now stands. */
+async function repeat(records, row, meta) {
+  const source = sourceOf(meta);
+  if (row.seen?.includes(source)) return row;
+  const clients = [...new Set([...row.clients, meta.client])];
+  const next = { ...row, clients, seen: [...row.seen ?? [], source],
     lesson: { ...row.lesson, repeats: row.lesson.repeats + 1,
-      reach: clients.length } });
-  return row.lesson.id;
+      reach: clients.length } };
+  await records.put(LESSONS, row.lesson.id, next);
+  return next;
 }
 
 function build(l, { client, comment, terms, at }) {
@@ -78,15 +85,21 @@ export async function fileLessons(records, lessons, meta) {
   const rows = await allLessons(records);
   const out = [];
   for (const l of lessons) {
-    const same = rows.find((r) => r.lesson.id === l.sameAs && open(r)
-      || (r.lesson.rule.toLowerCase() === l.rule.toLowerCase() && open(r)));
-    if (same) { out.push(await repeat(records, same, meta.client)); continue; }
+    const at = rows.findIndex((r) => open(r) && (r.lesson.id === l.sameAs
+      || r.lesson.rule.toLowerCase() === l.rule.toLowerCase()));
+    if (at >= 0) {
+      rows[at] = await repeat(records, rows[at], meta);
+      out.push(rows[at].lesson.id);
+      continue;
+    }
     const lesson = build(l, meta);
     if (!lesson || rows.some((r) => r.lesson.id === lesson.id)) continue;
-    await records.put(LESSONS, lesson.id, { lesson, service: meta.service,
-      judge: l.judge, what: scrub(l.what, meta.terms),
-      missed: scrub(l.missed, meta.terms), clients: [meta.client] });
+    const row = { lesson, service: meta.service, judge: l.judge,
+      what: scrub(l.what, meta.terms), missed: scrub(l.missed, meta.terms),
+      clients: [meta.client], seen: [sourceOf(meta)] };
+    await records.put(LESSONS, lesson.id, row);
+    rows.push(row);
     out.push(lesson.id);
   }
-  return out;
+  return [...new Set(out)];
 }
