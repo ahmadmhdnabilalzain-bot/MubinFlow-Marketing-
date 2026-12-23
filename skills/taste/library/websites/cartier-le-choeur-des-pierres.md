@@ -33,8 +33,9 @@ One campaign address. Visited:
   further pieces, Tutti Chaya and Fibria, and a braided ruby, emerald and
   turquoise necklace, each with words and photographs (B 2:40 to 5:39).
 - "Menu": the campaign's own list of pieces, by chapter, in a panel from
-  the left (R 0:37). It names Panthere Kentia (Stratelia & Tetraya),
-  Tesselia, Olorra (Solenara, Tutti Kanya), Haryma and Kinko (Auralis,
+  the left (R 0:37), in about 0.5 s as the page dims. It names Panthere
+  Kentia (Stratelia & Tetraya), Tesselia,
+  Olorra (Solenara, Tutti Kanya), Haryma and Kinko (Auralis,
   Specula, Amberis & Keona, Tellura), then Panthere Tunya (Tutti Chaya,
   Fibria) and the rest of Chapter II.
 - Not-found: the shop's page ("Sorry, something went wrong", a red ribbon
@@ -118,7 +119,8 @@ Necklace page, in order (from B's full walk of Tunya and A's of Etnara)
    slide away as the chooser rises.
 
 Down arrow (R): on hover the white disc travels to the arrow, stretching
-into a streak on the way, and settles round it (R 1:15 to 1:23). Press:
+into a streak on the way, whose tail takes more than 2 s to catch up, and
+settles round it (R 1:15 to 1:23). Press:
 on Tesselia the page scrolls to the drawing; on Olorra and Kentia soft
 white blots paint the drawing over the photograph (R 5:33 to 5:42, 7:58
 to 8:04).
@@ -321,6 +323,7 @@ W-STUDY-CLOSE, lane r7, 2026-12-23; `studied` stays unset.
 | Main walks | desktop 97 of 97 sheets, phone 20 of 20 sheets |
 | B and C (one a second) | 36 of 36 sheets |
 | Return: desktop, tablet, phone | 35 of 35, 6 of 6, 3 of 3 sheets |
+| Close-ups at 30 a second (menu, arrow) | 5 of 5 sheets |
 
 Tried on the return visit: the menu and its hover, the pages of Panthere
 Kentia, Tesselia, Olorra and Kinko to their feet, the down arrow, a tablet

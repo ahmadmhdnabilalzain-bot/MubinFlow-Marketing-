@@ -6,14 +6,17 @@
   novelties; buyers, collectors, press
 - Source: the owner's reference list (rule 5af). The bar file credits
   Immersive Garden; a search summary of an Awwwards case study names them
-  for the 2025 edition. Who built the 2026 pages seen here is not confirmed.
+  for the 2025 edition. No source read names the maker of the 2026 pages.
 - Seen: 2026-12-23, live, on an RTX 4090; desktop 1920 x 1080 page drawn at
   2560 x 1440 and recorded at 60 frames a second; tablet 768 x 1024; phone
   390 x 844
 - Store: kept cartier-watches-and-wonders (desktop.mp4 and phone.mp4 of the
   first visit, frames.tar, rec-20261223-171414-study-i-019-desktop.mp4,
   tablet-watches.jpg). Times "A" below are on the first desktop recording,
-  "B" on the second.
+  "B" on the second. "R" is the return visit's desktop recording (RTX
+  A6000, rec-20261223-213922-r7-001-desktop.mp4), with its phone
+  rec-20261223-215531-r7-034-phone.mp4 and tablet
+  rec-20261223-215939-r7-045-tablet.mp4.
 
 ## 1. Page list
 
@@ -125,6 +128,13 @@ and the other pictures go dark, the chosen picture stays lit, folds of light
 fill walls and floor and keep moving, the name heads the screen, "Text" sits
 at the lower right.
 
+On the return visit the down arrow (hand on hover) led to room 1 and
+switched sound on, and a hover on "Explore" lengthened its short line. The
+film room was held 101 s (R 3:55 to 5:36): the wall film looped and presses
+on "Watch the film" opened no player. In the sound room the "Listen" line
+showed about 4 s on arriving and left (R 5:47 to 5:50); presses on its
+place afterwards opened nothing.
+
 Scroll share: not scroll-linked; each room is one push.
 
 ## 4. Models and scenes
@@ -186,8 +196,9 @@ progress line at the left, a white square X top right.
 ## 9. Menu and moving about
 
 No campaign menu. The shop header (eight items) is seen only while loading.
-Ways to move: a push of the wheel, the six dots, "Explore", the X on the
-item page, and at its foot "Continue the discovery" with a back link (it
+Ways to move: a push of the wheel, "Explore", the X on the
+item page (a click on the six dots did not move the room on the return
+visit), and at its foot "Continue the discovery" with a back link (it
 read "Retour", French, on the English page). No footer or language switch
 inside the rooms.
 
@@ -211,19 +222,23 @@ inside the rooms.
 
 | Control | At rest | Hover | Press or done |
 |---|---|---|---|
-| Down arrow | thin circle | not seen changing | first room |
-| Explore | caps and short line | pointer hand only | item page |
-| Room dots | six small dots | hand | jump to a room |
+| Down arrow | thin circle | hand | first room, sound on |
+| Explore | caps and short line | hand, line grows | item page |
+| Room dots | six small dots | hand | no jump on a click |
 | Dot in scene | ringed white dot | ring grows | story view |
 | Sound | caps | hand | struck through when off |
 | Picture (sound room) | photograph | name label by cursor | listen |
 | Text / Close | small caps | hand | transcript on and off |
-| All pictures | white pill, grows from a dot | not tried | not opened |
-| Listen to the sound of craft | headphone, words | not tried | not pressed |
+| All pictures | white pill | black, 0.2 s | black viewer, 1 / 5 |
+| Listen to the sound of craft | headphone, words | gone in 4 s | nothing |
 | X (item page) | white square | black square | back to room |
-| Contact your ambassador | black button | not tried | not pressed |
+| Product card | photo and name | rest grey, 0.35 s | shop page |
+| Contact your ambassador | black button | page dims | no panel |
 | Retour | tiny caps, line | hand | back to room |
-| Film | "watch the film" | not tried | not opened |
+| Film | "watch the film" | hand | no player opened |
+
+The viewer is black, full screen, with a count, two arrows that fill black
+on hover and an X; X fades back to the same spot (R 9:47 to 10:22).
 
 Cursor: system arrow and hand; a thin ring with a small label follows it on
 the item page, and on the 3D watch there a circle with a hand and "360".
@@ -234,7 +249,7 @@ The ring glides a fraction of a second behind the real pointer.
 - Pointer left and right turns the camera a little (widely in room 6).
 - Item page: the watch can be dragged round (the "360" cursor).
 - Dots open narrated stories; photographs open listening views.
-- The film room offers the full film (not opened here).
+- The film room offers the full film; the press opened no player.
 
 ## 13. Pictures and film
 
@@ -278,9 +293,15 @@ its pictures and film (B 3:55 to 4:40):
   information about Crash", and a black button, "Contact your ambassador".
 - "Continue the discovery" and the back link.
 
-So the buying step is a person, one press from the foot of the item page;
-from a room: Explore, scroll the whole page, press. The button and the
-cards were not followed. The shop header also carries contact and
+So the campaign's own last step is a person, one press from the foot of the
+item page: Explore, scroll the whole page, press. The press on the phone
+only dimmed the page for 30 s, with no panel (R phone 3:29); the next load
+showed a browser box asking to open an outside app, which was refused.
+
+A product card leads to the shop: a white page, a red line panther loader,
+then the watch with a 360 button, price and "Add to bag" (R 12:26 to
+13:08, a Tank Americaine; nothing was added). So the shop's basket is two
+presses from the campaign. The shop header also carries contact and
 boutiques.
 
 ## 17. Phone
@@ -294,14 +315,22 @@ boutiques.
 - The sound room lays seven pictures in a loose cluster over the cushion; a
   ring at the foot fills in about 5 s, "1/2" turns to "2/2" and the set of
   pictures changes by itself (1:12 to 1:20).
-- A flick moves one room. The item page was not opened on the phone.
-- Tablet 768 x 1024: the hall fills the screen, title very large; the rooms
-  were not walked on the tablet.
+- A flick moves one room.
+- Phone item page (R phone 0:45 to 3:20): the watch spins into the page;
+  one column: 360 watch, text, picture with "All pictures", loose pictures,
+  the watch turning, the film as a strip with a round play button, then the
+  closing blocks, one card a screen, ending "Continue the discovery" and
+  "Retour". Glitch blocks cross the logo while it scrolls.
+- Tablet 768 x 1024: the hall fills the screen, title very large; a swipe
+  moves one room, the six dots stand in a column at the right and the rooms
+  loop. The sky of room 2 is bright blue.
 
 ## 18. Speed
 
 - Empty cache, data-centre line: first picture 0.44 s, load event 3.4 s, 274
   requests, 59 345 KB desktop (44 617 KB of it data), 38 348 KB phone.
+- A second cold load on the return visit: 0.57 s, 3.9 s, 274 requests,
+  59 055 KB desktop; 1.3 s, 3.3 s, 282 requests, 41 042 KB phone.
 - Counter screen about 2 to 3 s on that line before the hall.
 - 60 frames a second at rest; room changes give 60 distinct frames a second.
 
@@ -353,11 +382,23 @@ and a fade, and put a buy button on every screen.
 
 ## Second look
 
+W-STUDY-CLOSE, lane r7, 2026-12-23; `studied` stays unset.
+
 | Recording | Sheets seen of made |
 |---|---|
 | Main walks | desktop 154 of 154 sheets, phone 22 of 22 sheets |
 | Second desktop recording (one a second) | 34 of 34 sheets |
+| Return: desktop, phone, tablet | 32 of 32, 6 of 6, 6 of 6 sheets |
+| Close-ups at 30 a second (pill, card) | 3 of 3 sheets |
 
-Still to close on the return visit: the item page on the phone, the rooms
-on the tablet, "Watch the film", the product cards, the down arrow, "All
-pictures", the listening button and the contact button.
+Tried on the return visit: the down arrow, the Explore hover, a wait in the
+film room and "Watch the film", the listening line, "All pictures", a
+product card, the contact button, the item page on the phone and the rooms
+on a tablet.
+
+Unseen: the full film, because pressing "Watch the film" opened no player.
+Unseen: what "Listen to the sound of craft" plays, because the line left
+after about 4 s and presses on its place opened nothing.
+Unseen: what "Contact your ambassador" opens on a visitor's own device,
+because here it only dimmed the page and no outside app was accepted.
+Unseen: the character of the music, because only the track was measured.
