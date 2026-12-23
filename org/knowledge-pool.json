@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2772,
-   "bytes": 14782214
+   "bytes": 14782649
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42403,9 +42403,9 @@
       "anima-wellness.md": [
        "Anima (therapy practice world)",
        "no-code 3D builder, with invented practice content",
-       "c8c91e323c8e1e00",
+       "a4e31e3d44c4dbe4",
        "studies",
-       9606
+       9746
       ],
       "arcord.md": [
        "Arcord Web Studio",
@@ -42690,9 +42690,9 @@
       "seed.md": [
        "Seed",
        "who read the science before they buy",
-       "76538c60e8544436",
+       "31e2064408e2b86f",
        "studies",
-       13514
+       13809
       ],
       "shaky.md": [
        "Shaky Lab",

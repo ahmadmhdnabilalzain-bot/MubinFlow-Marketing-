@@ -11,9 +11,9 @@
   60 frames a second; tablet 768 x 1024; phone 390 x 844
 - Store: kept seed (rec-119/185-desktop.mp4, rec-171-phone.mp4,
   frames-seed.zip, files.md)
-- Second look (2026-12-23): every sheet of the desktop walk (126 of
-  rec-119) and the phone walk (17 of rec-171) opened; rec-185 and the
-  earlier mixed file at one picture a second.
+- Second look (2026-12-23), not finished: desktop walk (rec-119) 126 of
+  126 sheets, phone walk (rec-171) 8 of 17 by tools/sheets-seen.mjs;
+  rec-185 and the earlier mixed file at one picture a second.
 
 Frame names: frame-119-desktop-NNNN is at (NNNN-1) x 5 s; frame-185 x 4 s.
 
@@ -268,11 +268,14 @@ walls of claims.
 
 ## Where this stands
 
-- Sheets: desktop walk (rec-119) 126 of 126, phone walk (rec-171) 17 of 17
-  opened; other files at one picture a second, partly sampled for the
+- Sheets (tools/sheets-seen.mjs): desktop 126 of 126 sheets, phone 8 of 17
+  sheets. Phone sheets 9 to 17 were opened nine at once and do not count,
+  so section 17 is not fully checked. Other files at one picture a second, partly sampled for the
   mixed desktop-walk.mp4 (first seconds are another site).
 - Open (return visit): quiz steps, pressed and hover states of primary,
   text link, pause, sound and accordion, drag on capsule, body and tiles,
   keyboard, member film with sound, whether WebGL, speed and weight, the
   white-block capture fault over the hero, a tablet recording.
-- Next: that visit, then the "Second look" table. Not marked studied.
+- Lane second-look pushed its own Seed version (1fe5a85dfd on
+  claude/w-sector-bar-second-look): not compared with this one.
+- Next: cut rec-171 again and open sheets 9 to 17, then that visit, then the "Second look" table. Not marked studied.

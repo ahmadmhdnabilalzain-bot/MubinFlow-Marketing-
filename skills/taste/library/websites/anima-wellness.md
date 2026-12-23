@@ -13,8 +13,8 @@
 - Store: kept anima-wellness (rec-052-desktop.mp4, rec-095-phone.mp4,
   frames-anima-wellness.zip, files.md)
 
-Second look (2026-12-23): every sheet of desktop-walk.mp4 (80) and
-phone-walk.mp4 (19) opened at ten a second; rec-052 and rec-095 at one
+Second look (2026-12-23), not finished: desktop-walk.mp4 79 of 80 sheets
+and phone-walk.mp4 19 of 19 opened at ten a second; rec-052 and rec-095 at one
 a second; hovers, door, phone menu at thirty a second.
 
 Frame names: frame-052-desktop-NNNN is the frame at (NNNN-1) x 5 s.
@@ -209,8 +209,10 @@ boxes.
 
 ## Where this stands
 
-- Sheets: desktop walk 80 of 80, phone walk 19 of 19 opened. rec-052 (23)
-  and rec-095 (5) one-a-second sheets opened. Close-ups: 8 moments.
+- Sheets (tools/sheets-seen.mjs): desktop 79 of 80 sheets (sheet 9 not
+  opened), phone 19 of 19 sheets. Of the one-a-second sheets, ten of 28
+  were opened more than eight at once and do not count. Close-ups: 8.
+- Now with lane check-19; these notes are for its use.
 - Open: pressed states, keyboard, drag, Book session and Learn/Read more
   presses, header links About and Blog, pointer effect on the camera,
   scroll settle time, sound toggle off, tablet on a recording, frame rate
