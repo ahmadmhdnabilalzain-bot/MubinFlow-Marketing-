@@ -93,22 +93,27 @@ export const quietAt = (at: Date) => {
 
 export type NotifyDeps = { store: NotifyStore; port: PushPort;
   base?: string; now?: () => Date };
-export type NotifyAsk = { client: string; kind: NotifyKind; ref?: string };
+export type NotifyAsk = { client: string; kind: NotifyKind; ref?: string;
+  /** What this is about: a repeat with it adds and sends nothing new. */
+  key?: string };
 export type NotifyOut = { id: string; pushed: number; held: boolean };
 
 const webSubs = (s: Sub[]) => s.filter((x): x is WebSub =>
   x.kind === "web");
 
-async function pushTo(d: NotifyDeps, client: string, kind: NotifyKind,
-  ref: string | undefined): Promise<number> {
+/** Sends to each device once for `id`, marked after it is sent. */
+async function pushTo(d: NotifyDeps, id: string, client: string,
+  kind: NotifyKind, ref: string | undefined): Promise<number> {
   const subs = webSubs(await d.store.subsOf(client));
   let n = 0;
   for (const s of subs) {
+    const key = `push|${id}|${s.id}`;
+    if (await d.store.seen(key)) continue;
     const w = notificationFor(kind, s.lang,
       { ...(d.base ? { base: d.base } : {}), ...(ref ? { ref } : {}) });
     const r = await d.port.send(s, { title: w.title, body: w.body,
       url: w.url, tag: w.tag, kind, lang: s.lang });
-    if (r === "sent") n++;
+    if (r === "sent") { n++; await d.store.once(key); }
     if (r === "gone") await d.store.removeSub(client, s.id);
   }
   return n;
@@ -121,7 +126,8 @@ Promise<NotifyOut> {
   const en = notificationFor(a.kind, "en",
     { ...(d.base ? { base: d.base } : {}),
       ...(a.ref ? { ref: a.ref } : {}) });
-  const id = subId(a.client, `${a.kind}|${a.ref ?? ""}|${at.getTime()}`);
+  const id = subId(a.client,
+    a.key ?? `${a.kind}|${a.ref ?? ""}|${at.getTime()}`);
   await d.store.addInbox({ id, client: a.client, kind: a.kind,
     ...(a.ref ? { ref: a.ref } : {}), title: en.title, body: en.body,
     url: en.url, at: at.toISOString(), read: false });
@@ -130,18 +136,24 @@ Promise<NotifyOut> {
       ...(a.ref ? { ref: a.ref } : {}), at: at.toISOString() });
     return { id, pushed: 0, held: true };
   }
-  return { id, pushed: await pushTo(d, a.client, a.kind, a.ref),
+  return { id, pushed: await pushTo(d, id, a.client, a.kind, a.ref),
     held: false };
 }
 
 /** Sends what was held, once the quiet hours are over; the caller
- * runs it on a timer. Returns how many pushes went out. */
+ * runs it on a timer. A push leaves the held list only once sent.
+ * Returns how many pushes went out. */
 export async function releaseHeld(d: NotifyDeps): Promise<number> {
   const at = (d.now ?? (() => new Date()))();
   if (quietAt(at)) return 0;
   let n = 0;
-  for (const h of await d.store.takeHeld()) {
-    n += await pushTo(d, h.client, h.kind, h.ref);
+  const failed: unknown[] = [];
+  for (const h of await d.store.takeHeld(at.getTime())) {
+    try {
+      n += await pushTo(d, h.id, h.client, h.kind, h.ref);
+      await d.store.doneHeld(h.id);
+    } catch (e) { failed.push(e); } // it stays held for a later run
   }
+  if (failed.length > 0) throw failed[0];
   return n;
 }

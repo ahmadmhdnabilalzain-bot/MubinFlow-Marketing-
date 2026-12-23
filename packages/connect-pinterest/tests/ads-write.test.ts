@@ -135,6 +135,24 @@ describe("a campaign from a plan", () => {
     expect(b.message).toContain("outcome unknown");
     expect(h.calls).toHaveLength(n);
   });
+  it("an answer that names nothing is not asked for twice", async () => {
+    const h = ads();
+    const r = rig([...healthy(), at("POST",
+      `ad_accounts/${ACCT}/campaigns`, () => {
+        h.calls.push({ method: "POST", edge: "campaigns", body: [] });
+        return { status: 200, headers: {},
+          body: new TextEncoder().encode("<html>") };
+      }), ...h.handlers], (host) => ({ ads: { store: host.ports.store,
+      phase: 4 } }) as never);
+    await link(r);
+    await r.host.ports.store.create(CLIENT, "audience-spec", aud());
+    const make = () => (r.connector as any).createCampaign(
+      r.host.capabilities.worker, CLIENT, { idempotencyKey: KEY(9),
+        spec: spec() });
+    expect((await make()).ok).toBe(false);
+    expect((await make()).message).toContain("outcome unknown");
+    expect(h.calls).toHaveLength(1);
+  });
   it("only the worker writes, and with a key", async () => {
     const { r, c } = await ready();
     const cap = r.host.capabilities.link;
