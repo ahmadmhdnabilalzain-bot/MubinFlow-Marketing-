@@ -1,5 +1,6 @@
 // The SEO gates read a site in the form our builder writes it: pages
-// named "<slug>.html" under /en/ and /ar/. Each gate is proven on a planted fault and an honest page.
+// named "<slug>.html" under /en/ and /ar/. Each gate is proven on a planted
+// fault and an honest page.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { noLoginWall } from './lib/seo-geo-g-reach.mjs';
