@@ -281,11 +281,11 @@ of 17 sheets, return walk 32 of 32 sheets.
 | 3 | the sphere at the end is pulled back by scrolling back up |
 | 18 | the park loader takes about 10 s, not 6 |
 
-Return visit, same day: phone 34 of 34 sheets and tablet 18 of 18 sheets
-opened (sound pictures included). The phone run shows the menu rows sliding
-in from alternate sides in about 0.7 s, the park loader in about 4.5 s, a
-6 s flight to the Aquarium and its own swimming-fish loader of about 2 s.
-The 391 s desktop recording of that visit is still being opened.
+Return visit, same day: phone 34 of 34 sheets, tablet 14 of 14 sheets and
+a short desktop run 4 of 4 sheets opened. The phone run shows the menu rows
+sliding in from alternate sides in about 0.7 s, the park loader in about
+4.5 s, a 6 s flight to the Aquarium and its own swimming-fish loader of
+about 2 s. The 391 s desktop recording of that visit is still being opened.
 
 ## Where this stands
 
