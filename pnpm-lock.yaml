@@ -1285,6 +1285,9 @@ importers:
       '@payroll/marketing-connect-snapchat':
         specifier: workspace:*
         version: link:../connect-snapchat
+      '@payroll/marketing-connect-threads':
+        specifier: workspace:*
+        version: link:../connect-threads
       '@payroll/marketing-connect-tiktok':
         specifier: workspace:*
         version: link:../connect-tiktok
