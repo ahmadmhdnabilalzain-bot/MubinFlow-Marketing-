@@ -403,8 +403,9 @@ upload and a message; the earlier recordings are in the store.
 Sheets seen of made, by `tools/sheets-seen.mjs`, all read by lane r1:
 desktop 257 of 257 sheets, phone 31 of 31 sheets, tablet 8 of 8 sheets,
 return visit 37 of 37 sheets, last desktop return 34 of 34 sheets and
-tablet return 35 of 35 sheets. The first lane's three short recordings
-were not opened again. `studied` stays null.
+tablet return 35 of 35 sheets. The tool also counts each folder's sound
+drawing (one more on the first four), all opened. The first lane's three
+short recordings were not opened again. `studied` stays null.
 
 Unseen: what follows "Submit enquiry", because nothing is sent; the
 folding groups of the stock drawer below the ones named, left closed.

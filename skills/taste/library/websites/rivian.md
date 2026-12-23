@@ -10,7 +10,8 @@
   phone, tablet. No 3D vehicle model and no sound
 - Store: kept rivian: rec-067 (desktop, teaser home), rec-078 (desktop,
   US home to not-found), rec-099 (desktop, header), rec-101 (phone),
-  rec-20261223-162622 (return walk), rec-20261223-163200 (tablet);
+  rec-20261223-162622 (return walk), rec-20261223-163200 (tablet),
+  rec-20261223-211523-r1-001 (lane r1's return, 392 s, RTX 5090);
   stills listed in rivian-frames-2.txt: f- chapters, b- buttons, m- menu
   panels, p- page kinds, n- phone
 
@@ -21,9 +22,10 @@ seen: model pages R1S and R2; technology; demo-drive booking (vehicle,
 place, details, FAQ); inventory shop (asks a postal code first);
 company ("This is Rivian"; its own section bar: mission, products,
 impact, locations, leadership); stories list and one story; privacy
-notice; not-found. In the footer and menu, not opened: R1T, fleet,
-charging pages (their address gave the not-found page), gear shop,
-spaces, service, careers, investors, sign in.
+notice; not-found. The return added: model page R1T, fleet, spaces,
+gear shop (its own address), support centre, investor relations. The
+service address tried (en-US) gave the not-found page, as the charging
+address had. In the footer and menu, left closed: sign in.
 
 ## 2. Arrival
 
@@ -98,10 +100,41 @@ Technology:
   lights up word by word (165.6 to 166.5 s); a car screen; a sunset
   with four tabs (Navigation, Entertainment, Gear Guard, Drive modes).
 
+Pages opened on the return:
+- R1T: full film hero with a giant "R1T" and "scroll to explore"; three
+  cards; a Premium / Performance / Quad switch with "Compare", paint
+  dots and a figure strip (range, 0 to 60, power, motors, price); a
+  sticky section bar; "Take the long way" with its letters rising as a
+  yellow route is drawn; two feature cards fading in; a cockpit picture
+  with an interior colour choice; a towing photo; drawn drive modes.
+- Fleet: a big "Fleet" hero with a from-price and "Start a fleet
+  order"; a sticky section bar (experience, features, pricing, specs,
+  contact); a film with a play button; card rows with arrows and dots.
+- Spaces: hero, one card per city with its street address, "View all
+  spaces", a film, a card row.
+- Gear shop: white skeleton blocks, then a hero, products filling the
+  grey cards with arrows and dots, a sliding row of categories, tiles
+  for each model.
+- Support: a search box over a photo, help categories in columns,
+  question chips (trending, ownership, products, purchasing) over boxes,
+  then contact form, chat and call.
+- Investors: the next event's date with "Watch Live", a factory photo,
+  quarterly results as underlined links in a table by year.
+- R2 configurator, from "Design yours": a grey box with "Loading
+  exterior view" and a spinner, then the car on a turntable with view
+  thumbnails; trims (one marked coming), drive system, price and
+  "Reserve" held beside it.
+- Not found: a tail-light photo, "Being lost can be an adventure / But
+  not right now.", "Return home".
+- The en-GB home again: a magenta load of about 2 s, then the "R2"
+  letters parting as the film shrinks into cards that cross through; the
+  cookie card; an email and postcode sign-up in the footer.
+
 ## 4. Models and scenes
 
-No 3D model of a car is drawn. The turn on the lineup stage is a set of
-pictures that changes view; all other motion is film, photographs,
+No 3D model of a car was drawn on the pages walked; the R2 configurator
+offers "View in 3D". The turn on the lineup stage is a set of pictures
+that changes view; all other motion is film, photographs,
 flat shapes, masks and type. Light in the pictures is natural:
 low sun, overcast, dusk, one night garage.
 
@@ -171,7 +204,7 @@ and buttons follow within 0.5 s. The R2 page stays blank grey for about
 
 | What | At rest | Pointer over | Other |
 |---|---|---|---|
-| Amber pill | amber, black words | a shade lighter | pressed not seen |
+| Amber pill | amber | lighter, 0.2 s | pressed: darker, held to load |
 | White pill | #f2f2f2 | #e5e5e5 in 0.1 s | |
 | Black pill | black, white words | very dark grey | |
 | Menu word | plain | grey pill behind | panel 0.3 s |
@@ -179,6 +212,7 @@ and buttons follow within 0.5 s. The R2 page stays blank grey for about
 | Pause disc | white or black | none seen | stops film |
 | FAQ box | outline, plus | pointer hand | flashes lilac, opens 0.15 s |
 | Story title | black | underline | opens the story |
+| Text link | underlined | underline goes | |
 | Filter chip | pale, black chosen | grey | |
 
 System cursor, except the Play disc that follows the pointer on the
@@ -259,8 +293,9 @@ frames a second on the home page at rest.
 
 ## 19. The owner's words
 
-- "Real-time 3D vehicle cutaways": not found, after home, two model
-  pages, technology and the lineup stage. The turn is pictures.
+- "Real-time 3D vehicle cutaways": not found, after home, three model
+  pages, technology and the lineup stage. The turn is pictures; the
+  configurator's "View in 3D" was left closed.
 - "Terrain physics visualisations": not found; a drawn route on film.
 - "Spatial scroll transitions": found: the growing pill window, the
   nested stadium windows, the sideways model stage.
@@ -314,18 +349,23 @@ scroll-bound scale, a lazy-loaded video set with a blurred still.
 | Phone | rec-101, 52 s | 13 | 13 |
 
 Sheets are ten pictures a second, standing pictures dropped to one a second.
-Both menus and one page change were read again at 30 a second. The return
-walk and the tablet recording were read at one picture a second.
+Both menus and one page change were read again at 30 a second.
 
-Unseen: R1T, fleet, charging, gear shop, spaces, service, careers and
-investor pages; pressed states.
+Lane r1 opened every one of them again: 24 of 24 sheets (teaser), 67 of 67
+sheets (US home on), 4 of 4 sheets (header), 14 of 14 sheets (phone), each
+count with its sound drawing. The first return walk, at one a second, was
+16 of 16 sheets; the tablet, at ten a second, 8 of 8 sheets. Lane r1's own
+return, at one a second with the pressed button cut finer, was 26 of 26
+sheets.
 
 ## Where this stands
 
-Sheets opened of made: desktop 92 of 92 (teaser home 23, US home on 66, header
-3), phone 13 of 13. The 320 s return walk and the tablet recording were read at
-one picture a second only. The sheet
-counts were checked with tools/sheets-seen.mjs. Still open: the return walk
-and tablet at ten a second, and one return visit (R1T, fleet, charging,
-gear shop, spaces, service, careers, investors, pressed states). Next step:
-that visit, then tools/site-study-pass.mjs before any mark. Not marked studied.
+Sheets opened of made, by `tools/sheets-seen.mjs`: the main walks, phone,
+tablet, first return walk and lane r1's return, all of them opened. The
+study is ready for the lead and is not marked studied.
+
+Unseen: careers, because the site refuses automated visitors; sign in,
+which needs an account; a working charging or service page, because the
+addresses tried gave not-found; the configurator's "View in 3D", left
+closed; anything behind a send or a purchase, because nothing is sent or
+bought.
