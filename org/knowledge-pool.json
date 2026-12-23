@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2801,
-   "bytes": 15031272
+   "files": 2804,
+   "bytes": 15047187
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -736,8 +736,8 @@
    "bytes": 203537
   },
   "website/taste": {
-   "files": 95,
-   "bytes": 307366
+   "files": 92,
+   "bytes": 291451
   },
   "logo-and-identity/taste": {
    "files": 148,
@@ -42169,7 +42169,7 @@
        "Sector bar: real estate, architecture and hospi...",
        "The least a website in this sector must have, t...",
        "b1a8a9f866bf4230",
-       "taste",
+       "studies",
        3531
       ]
      },
@@ -42915,7 +42915,7 @@
        "Springs",
        "automated visitors, so it was left alone)",
        "631b96b28eab03b7",
-       "taste",
+       "studies",
        6639
       ],
       "stanza27.md": [
@@ -43027,7 +43027,7 @@
        "ZettaJoule",
        "DRAFT, not ready for the second look: home page...",
        "33adb03021c1b97a",
-       "taste",
+       "studies",
        5745
       ]
      }
