@@ -2,6 +2,7 @@
 // ports. The route files only turn a request into these calls, and
 // the web pages call the same ones (LEDGER 4qu).
 import type { z } from "zod";
+import { orderNow } from "./order-state";
 import {
   Accounts, AnswerBody, Brief, ConceptChat, ConceptSaid, Concepts,
   Done, Home, Marked, Me, MessageBody,
@@ -81,14 +82,6 @@ const LABEL: Record<string, string> = { opened: "Work started",
   "hosting-recorded": "Hosting noted", adjustment: "A change was made",
   "live-check": "Checked live", closed: "Closed" };
 
-/** Where an order stands, from what its job has done. */
-function stageOf(job: string | null, h: HistoryRow[]) {
-  const kinds = new Set(h.map((x) => x.kind));
-  if (kinds.has("closed")) return "closed" as const;
-  if (kinds.has("delivered")) return "delivered" as const;
-  return job ? "in-progress" as const : "received" as const;
-}
-
 async function ordersWith(p: ClientApiPorts, s: ApiSeat, c: string) {
   const [o, j] = await Promise.all([p.orders(s, c), p.jobs(s, c)]);
   if (!o.ok) return o;
@@ -105,7 +98,9 @@ async function rowOf(p: ClientApiPorts, s: ApiSeat, c: string,
   const rows = h.ok ? h.value : [];
   return { row: { id: o.id, tier: o.tier, period: { start:
     o.period.start, end: o.period.end }, state: o.state,
-  stage: stageOf(job?.number ?? null, rows), job: job?.number ?? null },
+  stage: orderNow({ payment: o.state, job: job?.number ?? null,
+    kinds: rows.map((x) => x.kind) }).stage,
+  job: job?.number ?? null },
   rows };
 }
 
