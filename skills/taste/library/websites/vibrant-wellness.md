@@ -11,7 +11,8 @@
 - Store: kept vibrant-wellness (desktop-walk.mp4, phone-walk.mp4,
   rec-001-desktop.mp4, rec-040-phone.mp4, frames-vibrant-wellness.zip,
   files.md, and the two takes of the return visit, names holding
-  r13-001-desktop and r13-015-tablet)
+  r13-001-desktop and r13-015-tablet, and the panel take
+  rec-20261223-222206-r13-001-desktop.mp4)
 
 Frame names below: frame-001-desktop-NNNN is the frame at (NNNN-1) x 4 s.
 Times marked "main walk" are from desktop-walk.mp4; others are from
@@ -25,7 +26,8 @@ One application, no separate pages, menu or footer. Its states, all seen:
 - whole-body overview with a list of seven areas;
 - seven system views: Neurology, Cardiovascular, Toxins, Gut, Hormones,
   Genetics, Longevity;
-- test detail (opened Gut Zoomer: two case patterns and a test overview);
+- test detail (a case pattern or two and a test overview, or the overview
+  alone; section 13);
 - not-found: an unknown address gives a plain white page, "404", "Page not
   found" with the address (the line is printed twice) and "Go back home".
 
@@ -191,8 +193,22 @@ Unseen: whether these are video files or drawn live (the weight figures were
 read before any card was opened).
 
 Panels opened: Gut Zoomer (two cases and an overview), Cardio Zoomer
-(Endothelial Dysfunction, Metabolic Syndrome, overview) and Hormone Zoomer
-(Postmenopausal Bone Loss, overview). All share one layout.
+(Endothelial Dysfunction, Metabolic Syndrome, overview), Hormone Zoomer
+(Postmenopausal Bone Loss, overview), and on the panel take:
+
+- Neural Zoomer Plus: Mild Demyelination and overview; a myelin film in a
+  round window on the brain, filling the right half on scroll.
+- Neurotransmitters: Neurotransmitter Imbalance and overview tab (the
+  overview not opened); a synapse film.
+- Toxins: Total Tox Burden and overview tab (not opened); a blood-vessel
+  and toxin film on the liver.
+- Genetics Testing Suite: overview only, no window; the helix fills the right.
+- Longevity: Oxidative Stress (Chronic Fatigue case, a cell film; its
+  overview tab not opened), Micronutrient Panel and Autoimmune Zoomer
+  (overview only, with a sample-report QR code; the cell, no window).
+
+All share one layout. Cases carry red, orange or (Neural) green badges.
+Unopened: Food Sensitivity.
 
 ## 14. Sound
 
@@ -216,8 +232,12 @@ they reported, biomarkers with values and up or down badges, what the
 pattern means, and a supplement plan with doses; then who should consider
 the test and what it measures (a marker count in the headline). Written for
 practitioners, not patients. Order: who, body, system, test, case, facts.
-A copy slip on the heart case: its supplement heading reads
-"Neuroprotective Support Protocol".
+Copy slips: the heart case's supplement heading reads "Neuroprotective
+Support Protocol" (the Neural Zoomer's). The Neurotransmitters case carries
+gut captions under its markers ("Degrading commensal", "Intestinal
+inflammation") and the line "When Barrier Function Breaks Down"; one badge
+has an arrow and no value; the magnesium card is headed with a dose
+("400 mg/day") where the name belongs.
 
 ## 16. How it sells
 
@@ -300,7 +320,8 @@ pictures dropped):
 - rec-001-desktop: 22 of 22 sheets;
 - rec-040-phone: 5 of 5 sheets;
 - r13-001-desktop: 9 of 9 sheets;
-- r13-015-tablet: 4 of 4 sheets.
+- r13-015-tablet: 4 of 4 sheets;
+- panel take (rec-20261223-222206-r13-001-desktop): 15 of 15 sheets.
 
 | What | Result |
 |---|---|
@@ -312,5 +333,6 @@ pictures dropped):
 | Sound | level and spectrogram read; loop restarts after a reload |
 
 Unseen: the sound itself (no one on this work can listen); whether the card
-films are video files or live; the sample report behind the QR code (not
-scanned); the test panels of Neurology, Toxins, Genetics and Longevity.
+films are video files or live; the sample reports behind the QR codes (not
+scanned); the Food Sensitivity panel; the overview tabs of
+Neurotransmitters, Toxins and Oxidative Stress.

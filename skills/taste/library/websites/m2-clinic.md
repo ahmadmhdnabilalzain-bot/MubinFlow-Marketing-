@@ -15,7 +15,8 @@
 - Store: kept m2-clinic (desktop-walk.mp4, phone-walk.mp4,
   rec-198/238-desktop.mp4, rec-243-phone.mp4, frames-m2-clinic.zip,
   files.md, and the two takes of the return visit, names holding
-  r13-020-desktop and r13-039-tablet)
+  r13-020-desktop and r13-039-tablet, and the implant take, names holding
+  r13-018-desktop)
 
 Frame names below: frame-198-desktop-NNNN is the frame at (NNNN-1) x 5 s.
 
@@ -78,10 +79,26 @@ stages (examination to restoration) on a timeline.
 
 Tooth decay page: a wet molar photograph with an instrument over it, a
 large quote, then photographs of the two tools (microscope, rubber dam).
-Implant page: a copper and titanium implant over a bone drawing, then one
-large sentence whose words sharpen from a blur, then numbered stages. Each
-opens with a two-line headline, gold second line, one sentence and a book
-button.
+Implant page: a copper and titanium implant turns over a bone drawing, then
+one large sentence whose words sharpen from a blur. All three pages open
+with a two-line headline, gold second line, one sentence and a book button.
+Below, the implant page runs:
+
+- four pinned stages, each a picture and two lines: diagnosis (day 0; a
+  wire jaw scan), placement (week 1; a surgical guide and drill), healing
+  (months 3 to 4; implant in cut bone), crown (month 4); a four-step line
+  under them moves with the scroll;
+- "Five tools worth the cost": one large planning card and four smaller;
+- "Surgical approach" on cream: a gloved hand photograph, plan, placement
+  and control columns, a link to doctor profiles;
+- "Implant treatment scenarios": a chooser of five (one tooth, back teeth,
+  low bone, several teeth, narrow ridge), each swapping headline, text,
+  tags, picture and a four-step strip with a short cross-fade; a note says
+  patient photos are not published in advertisements;
+- price list: three large cards, five rows, a closed bar "Show the full
+  price list, 49 items" (not pressed);
+- five common questions (none opened), a consultation block with "no upfront
+  payment", one "Important" disclaimer line, the footer.
 Doctors: a chair photograph, "Meet the team", then a wide card per doctor.
 For patients: a drawn folder, three rows on what happens before treatment,
 then three numbered guide cards.
@@ -289,7 +306,8 @@ pictures dropped):
 - rec-238-desktop: 3 of 3 sheets;
 - rec-243-phone: 3 of 3 sheets;
 - r13-020-desktop: 11 of 11 sheets;
-- r13-039-tablet: 2 of 2 sheets.
+- r13-039-tablet: 2 of 2 sheets;
+- r13-018-desktop (implant take): 18 of 18 sheets.
 
 | Item | Result |
 | --- | --- |
@@ -298,8 +316,9 @@ pictures dropped):
 | Booking window | opened; nothing typed or sent |
 | Doctor profile, two more service pages | visited |
 | Tablet | recorded |
+| Implant page | scrolled to the end; four scenarios pressed |
 | Sound | both walks are silent (-91 dB) |
 
 Unseen: Ctrl and scroll zoom; whether the tooth follows a resting pointer;
-the Russian pages (not opened); the implant page's stages below the first
-heading.
+the Russian pages (not opened); the implant page's full price list and its
+answers to the common questions (not opened).
