@@ -3178,18 +3178,47 @@
    [64,2,"Suits and does not suit"]
   ]},
   {"file":
+   "igloo-inc.md",
+   "hash":"41e8bfca50",
+   "tags":[
+   "crystals","igloo","page","camera","lights","blocks","brands","change"
+  ],"sections":[
+   [1,1,"Igloo Inc."],
+   [14,2,"1. Page list"],
+   [21,2,"2. Arrival"],
+   [31,2,"3. Shot list"],
+   [60,2,"4. Models and scenes"],
+   [73,2,"5. Materials, light, effects"],
+   [84,2,"6. Colour and theme"],
+   [91,2,"7. Type"],
+   [99,2,"8. Layout"],
+   [105,2,"9. Menu and moving about"],
+   [110,2,"10. Page changes"],
+   [116,2,"11. Buttons, links, cursor"],
+   [128,2,"12. Play"],
+   [135,2,"13. Pictures and film"],
+   [139,2,"14. Sound"],
+   [146,2,"15. Words"],
+   [153,2,"16. How it sells"],
+   [159,2,"17. Phone"],
+   [170,2,"18. Speed"],
+   [177,2,"19. The owner's words"],
+   [188,2,"20. Why it feels expensive"],
+   [198,2,"21. For our agents"]
+  ]},
+  {"file":
    "index.md",
-   "hash":"a63da644bf",
+   "hash":"491787704b",
    "tags":[
    "seen","pages","sites","arabic","round","tool","contrast","english"
   ],"sections":[
    [1,1,"Websites: studied library"],
    [18,2,"Pieces"],
-   [75,2,"Ten patterns that separate the top from the average"],
-   [127,2,"Gulf and Arabic pieces"],
-   [182,2,"Gulf government services"],
-   [215,2,"Not studied"],
-   [264,2,"Choosing"]
+   [76,2,"Ten patterns that separate the top from the average"],
+   [128,2,"Gulf and Arabic pieces"],
+   [183,2,"Gulf government services"],
+   [216,2,"Not studied"],
+   [265,2,"Choosing"]
   ]},
   {"file":
    "ironflow.md",
