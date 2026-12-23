@@ -235,7 +235,8 @@ a second on the RTX 4090 at rest and in changes. In the 041 file the page
 stays wrongly drawn for about two minutes after a drag (section 12).
 
 No colour, layout or band description here rests on the damaged seconds; they
-come from the main walk and the first return. The flavour tile hover
+come from the main walk, the first return and the 049, 051, 053 files.
+The flavour tile hover
 (section 11) was read inside them, at 63.4 to 63.8 s: the can tipping and the
 block drawing back move smoothly together, so they read as design, but no
 undamaged take confirms the block's shape. Maple's opening line and its
