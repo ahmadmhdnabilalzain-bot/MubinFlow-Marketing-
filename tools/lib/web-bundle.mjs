@@ -125,7 +125,8 @@ async function build(source, extra, used, keep, meta = false) {
   const r = await esbuild.build({ stdin: { contents: source,
     resolveDir: ROOT, loader: 'ts' }, bundle: true, minify: keep,
   format: 'iife', write: false, platform: 'browser', target: 'es2022',
-  logLevel: 'error', metafile: meta, plugins: [stubs, plainViewer, oneThree, ...extra],
+  return meta ? r.metafile
+    : Buffer.from(r.outputFiles[0].contents);
   legalComments: 'none',
   alias: { '@rt': `${RT}/src`, '@src': `${ROOT}/packages`,
     ...Object.fromEntries(list.map((p) => [`@pk/${p}`,
