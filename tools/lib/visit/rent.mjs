@@ -16,6 +16,9 @@ export const CARDS = ['NVIDIA GeForce RTX 4090', 'NVIDIA GeForce RTX 5090',
 // recordings before they open the next, so a machine that ends early
 // loses at most the visit it was on.
 export const MIN_HOURS = 0.5;
+// Credit no visit may use: at zero RunPod may in the end delete stored
+// files, and the store holds every recording of the study.
+export const KEEP_BACK = 2;
 export const MIN_CORES = 12;
 const IMAGE = 'node:22-bookworm';
 const AGENT = path.join(path.dirname(fileURLToPath(import.meta.url)),
@@ -158,7 +161,7 @@ export async function lookAgain(name, gql, before, error, wait = sleep) {
 }
 
 /** Credit left once the machines already running have their time. */
-export const spare = (me) => me.clientBalance - MIN_HOURS
+export const spare = (me) => me.clientBalance - KEEP_BACK - MIN_HOURS
   * me.pods.reduce((a, p) => a + (p.costPerHr ?? 0), 0);
 
 /** Ends a forgotten machine of this lane, then rents the first card of
