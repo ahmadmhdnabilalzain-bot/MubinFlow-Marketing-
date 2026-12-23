@@ -143,7 +143,9 @@ export function validateValue(s: JsonSchema, v: unknown,
       if (!(r in o)) bad.push(`${path}.${r}: missing`);
     }
     for (const [k, x] of Object.entries(o)) {
-      const sub = s.properties?.[k];
+      // own names only: "constructor" is not a listed property
+      const sub = s.properties && Object.hasOwn(s.properties, k)
+        ? s.properties[k] : undefined;
       if (sub) bad.push(...validateValue(sub, x, `${path}.${k}`));
       else if (s.additionalProperties === false) {
         bad.push(`${path}.${k}: not allowed`);

@@ -33,6 +33,22 @@ const rectOf = (el: Element): Box => {
   return { x: r.left, y: r.top, w: r.width, h: r.height };
 };
 
+// The dialog styles itself, so it works on any page; a page rule with
+// a class of its own still wins (`:where` adds no weight).
+const CSS = ":where(.fx-stage){position:fixed;inset:0;z-index:2147483000;" +
+  "background:rgba(8,8,10,.9)}:where(.fx-stage figure){color:#f4f6f8}" +
+  ":where(.fx-close){position:fixed;inset-block-start:12px;" +
+  "inset-inline-end:12px;min-inline-size:44px;min-block-size:44px;" +
+  "font:inherit;cursor:pointer}";
+
+function ensureCss(doc: Document): void {
+  if (doc.querySelector("style[data-fx-stage]")) return;
+  const s = doc.createElement("style");
+  s.dataset["fxStage"] = "";
+  s.textContent = CSS;
+  doc.head.append(s);
+}
+
 export function mountExpand(root: HTMLElement, env: { reducedMotion: boolean },
   o: ExpandOptions = {}): Expand {
   const doc = root.ownerDocument, dur = o.duration ?? 320;
@@ -53,6 +69,7 @@ export function mountExpand(root: HTMLElement, env: { reducedMotion: boolean },
     opener = (item.querySelector(sel) as HTMLElement | null) ?? item;
     source = img;
     const first = rectOf(img);
+    ensureCss(doc);
     stage = build(doc, img, o.closeLabel ?? "Close", () => void close());
     doc.body.append(stage);
     (root as HTMLElement & { inert: boolean }).inert = true;

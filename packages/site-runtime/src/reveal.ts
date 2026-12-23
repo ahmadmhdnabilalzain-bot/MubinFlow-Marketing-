@@ -52,7 +52,10 @@ export function reveal(root: ParentNode, env: Env,
       { duration: (o.duration ?? 600) / 1000,
         delay: (n++ % 6) * (o.stagger ?? 60) / 1000 });
     }
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+  // No inset from the foot of the screen: at the end of a page an item
+  // there could never scroll further up, and would stay unseen. No
+  // share either: a block many screens tall never shows a tenth.
+  }, { threshold: 0 });
   items.forEach((i) => io.observe(i));
   return () => { io.disconnect(); items.forEach(show); };
 }

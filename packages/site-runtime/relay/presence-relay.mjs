@@ -34,6 +34,19 @@ const head = { 'cache-control': 'no-store', 'x-content-type-options':
 const say = (status, body = null) => new Response(body, { status,
   headers: head });
 
+/** The text of a body, or '' as soon as it passes the limit: the
+ * rest of a long message is never held in memory. */
+async function short(req) {
+  let text = '', size = 0;
+  const dec = new TextDecoder();
+  for await (const part of req.body ?? []) {
+    size += part.byteLength;
+    if (size > MAX_BYTES) return '';
+    text += dec.decode(part, { stream: true });
+  }
+  return text + dec.decode();
+}
+
 export function createRelay(o = {}) {
   const path = o.path ?? '/mf-presence';
   const maxRoom = o.maxPerRoom ?? 64, maxRooms = o.maxRooms ?? 256;
@@ -67,16 +80,19 @@ export function createRelay(o = {}) {
     if (!set && rooms.size >= maxRooms) return say(503);
     if (set && set.size >= maxRoom) return say(503);
     if (!set) rooms.set(room, set = new Map());
-    let timer;
+    let timer, mine;
     const body = new ReadableStream({
       start(c) {
-        set.set(id, (b) => { try { c.enqueue(b); } catch { /* closed */ } });
+        mine = (b) => { try { c.enqueue(b); } catch { /* closed */ } };
+        set.set(id, mine);
         c.enqueue(enc.encode('retry: 4000\n\n'));
         timer = setInterval(() => c.enqueue(enc.encode(': \n\n')), beat);
         timer.unref?.();
       },
       cancel() {
         clearInterval(timer);
+        // a newer stream under this id has taken its place
+        if (set.get(id) !== mine) return;
         set.delete(id);
         if (!set.size) rooms.delete(room);
         else fan(room, JSON.stringify({ id, gone: true }), id);
@@ -86,7 +102,7 @@ export function createRelay(o = {}) {
       'content-type': 'text/event-stream' } });
   }
   async function speak(req, room) {
-    const text = clean((await req.text()).slice(0, MAX_BYTES + 1));
+    const text = clean(await short(req));
     if (!text) return say(400);
     const m = JSON.parse(text);
     if (!fresh(m.id)) return say(429);

@@ -16,6 +16,10 @@ export interface ConsentState {
   categories: Record<Category, boolean>;
 }
 
+/** The banner's language for a page's `lang` value. */
+export const langOf = (tag: string): "en" | "ar" =>
+  /^ar(-|$)/i.test(tag) ? "ar" : "en";
+
 /** Before any choice: only what the site cannot work without. */
 export function undecided(): ConsentState {
   return { version: VERSION, decided: false, at: null, categories: {
