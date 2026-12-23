@@ -15,6 +15,8 @@ santioni-spirits-phone.mp4 (phone walk), and the study-c 070, 073 and 078
 desktop files (return visit). The last visit (2026-12-23) is in takes-r17/:
 rec-...-032, -072 and -049 desktop, -059 and -112 tablet, -064 and -086
 phone.
+From about 18 to 28 s the main desktop walk flashes flat blue, purple and
+pink: that is the visit tool's frame-rate test page, not the site.
 
 ## 1. Page list
 
