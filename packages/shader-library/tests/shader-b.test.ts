@@ -18,8 +18,10 @@ describe("lane shader-b", () => {
     expect(new Set(looks.map((l) => l.name)).size).toBe(looks.length);
     expect(new Set(SHADER_B.map((o) => o.body)).size).toBe(112);
   });
-  it("is what looks.json ends with", () => {
-    expect(looks.slice(-112)).toEqual(shaderBRows());
+  it("has every design in looks.json as it is built", () => {
+    // by id, not by place: other lanes add rows to the same file
+    const own = new Set(SHADER_B.map((o) => o.id));
+    expect(looks.filter((l) => own.has(l.id))).toEqual(shaderBRows());
   });
   it("gives a fit only to designs that exist", () => {
     const ids = new Set(SHADER_B.map((o) => o.id));
