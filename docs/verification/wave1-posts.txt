@@ -1,0 +1,56 @@
+Wave 1, unit posts: live run of the real code, 2026-12-23.
+Real queue (PGlite), real order clock, post handler and worker round, real
+release judgement and flagger over an in-memory host's client records, a
+fake Zernio and a fake batch provider. No live post and no paid call.
+A held or unsent post is queued again by the order's next tick, three
+tries in all, so "order sent" shows the next try waiting.
+
+1. release judgement and flagger
+  clean post: posts at Zernio 1; result posted ; order sent
+      {"a":{"at":"2026-12-21T06:00:00.000Z","postId":"post-1"}} held {}
+  account restricted: true
+  restricted account: posts at Zernio 0; result failed release-platform-hold;
+      order sent {"a":{"at":"2026-12-21T06:00:00.000Z"}} held {}
+  team told (onStopped): post refused: release-platform-hold
+  client told: schedule/o1/held/a/1
+2. TikTok choices
+  no choice: posts at Zernio 0; result none ; order sent {} held
+      {"a":["tiktok-choices-missing"]}
+  asked 1 time(s): Before we can publish on TikTok (bakery), choose for each
+      post who can see it and what viewers can do. Open your account, then
+      TikTok posts.
+  waiting: 1 post
+  saved: {"ok":true}
+  chosen: posts at Zernio 1; result posted ; order sent
+      {"a":{"at":"2026-12-21T06:00:00.000Z","postId":"post-1"}} held {}
+  sent: {"contentPreviewConfirmed":true,"expressConsentGiven":true,"privacyLev
+      el":"SELF_ONLY","allowComment":true,"allowDuet":false,"allowStitch":fals
+      e,"commercialContentType":"none","videoMadeWithAi":true}
+4. a worker dies at both tries
+  unit failed
+  after: posts at Zernio 0; result failed send-failed; order sent
+      {"a":{"at":"2026-12-21T06:04:00.002Z"}} held {}
+  team told: lease-lost
+  client told: The post "a" was not sent: we could not send it yet. We are
+      fixing it.
+  queued again: queued
+5. sent, result lost, resent after the key lapsed (25 h)
+  resent: posts at Zernio 1; result posted ; order sent
+      {"a":{"at":"2026-12-21T06:00:00.000Z"}} held {}
+  look-ups by externalId: 1
+3. crash between the batch accepted and its id saved
+  first run: process ends
+  after restart: finished; batches sent: 1
+
+The client's page /client/tiktok on the local host (next dev), in
+Chromium, phone and computer, English and Arabic; one choice saved through
+the real form (scripts/shoot-tiktok-choices.ts).
+
+[en phone] posts: 2
+[en] answer: Saved. The post is published at its planned time.
+[en] stored: {"who":"PUBLIC_TO_EVERYONE","comment":true,"duet":false,"stitch":
+      false,"commercial":"brand_organic","consent":true,"by":"Noor
+      Owner","at":"2026-12-23T10:17:27.429Z"}
+[ar phone] posts: 2
+[en computer] posts: 2
+[ar computer] posts: 2
