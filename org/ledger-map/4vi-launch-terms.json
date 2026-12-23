@@ -1200,5 +1200,14 @@
    "tools/app-look-carried.test.mjs"
   ],
   "why": "the order holds his pick; the screens are still to be made"
+ },
+ {
+  "id": "5ad",
+  "class": "rule",
+  "grade": "enforced",
+  "evidence": [
+   "tools/library-door.test.mjs"
+  ],
+  "why": "a design with no record of all four steps fails the check"
  }
 ]

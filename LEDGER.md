@@ -3747,9 +3747,10 @@ The owner's words are in
   repository or in the connected Dropbox.
 - **4vl** (2026-12-20) Owner sent the trade licence and the invoice
   e-mail address (kept on the host only, never here). Licence: DET
-  Dubai Trader Licence 1633275, trade name QuotesDone Technologies / كوتس دن للتكنولوجيا,
-  expires 2027-06-24. The document holds personal data, so it stays in
-  git-ignored lab/private/owner, never in the public repo; the repo
+  Dubai Trader Licence 1633275, trade name QuotesDone Technologies /
+  كوتس دن للتكنولوجيا, expires 2027-06-24. The document holds
+  personal data, so it stays in git-ignored lab/private/owner, never
+  in the public repo; the repo
   keeps the facts invoices need. The invoice contact is that e-mail,
   set as MARKETING_INVOICE_CONTACT on the host, not in pushed files.
   Flagged to the owner, not decided: the licensed activities are
@@ -4778,3 +4779,14 @@ The owner's words are in
   the creative director still held on it are mended before he sees them,
   and no hand-made screen takes their place (4wx). He says yes to the
   finished screens before they go in.
+- **5ad** (2026-12-23) Owner, on page designs that worker sessions had
+  drawn in code for the library (4yk): "what are these? didnt i say all
+  pictures have to be generated and we dont use such cheap quality",
+  "omg what are these??" and "how are these visuals even being generated
+  after all the rules we set". Rule: that batch is refused and none of
+  it is joined. No worker session makes a visual: a design enters the
+  library only when our own seats made it with their guides opened, its
+  pictures were generated, the creative director passed it and he said
+  yes. A count is never a reason to add one; one finished design is
+  shown to him before a second is started. This limits 4yk's count and
+  keeps 4lc, 4sf, 4tj and 4tn.

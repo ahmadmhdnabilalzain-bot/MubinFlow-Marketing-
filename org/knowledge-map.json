@@ -3436,6 +3436,10 @@
  ],
  "leftOut": [
   {
+   "match": "org/library-approved.json",
+   "why": "the record of designs let in, read by a check (5ad)"
+  },
+  {
    "match": "org/rule-actions.json",
    "why": "which rule blocks bind which action"
   },

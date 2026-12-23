@@ -31,7 +31,8 @@ export function worldsOf(file) {
     const w = JSON.parse(fs.readFileSync(kept, 'utf8'));
     if (fs.existsSync(w.demo) && fs.existsSync(w.job)) return w;
   }
-  const r = spawnSync('npx', ['tsx', 'scripts/app-look-worlds.ts',
+  const r = spawnSync(process.execPath, ['--import', 'tsx',
+    'scripts/app-look-worlds.ts',
     fs.mkdtempSync(path.join(os.tmpdir(), 'app-look-'))],
   { cwd: path.join(ROOT, 'apps/web'), encoding: 'utf8' });
   if (r.status !== 0) throw new Error(`worlds: ${r.stderr || r.stdout}`);
