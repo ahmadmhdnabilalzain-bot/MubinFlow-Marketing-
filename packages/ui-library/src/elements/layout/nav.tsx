@@ -16,8 +16,7 @@ export function ElDock(p: { label: string; items: Item[];
       <ul>
         {p.items.map((x) => (
           <li key={x.id}>
-            <a href={`#${x.id}`} onClick={(e) => { e.preventDefault();
-              setCur(x.id); }}
+            <a href={`#${x.id}`} onClick={() => setCur(x.id)}
             {...(x.id === cur ? { "aria-current": "page" as const } : {})}>
               {x.label}</a>
           </li>
@@ -38,8 +37,7 @@ export function ElRail(p: { label: string; items: Item[];
       <ol>
         {p.items.map((x, n) => (
           <li key={x.id}>
-            <a href={`#${x.id}`} onClick={(e) => { e.preventDefault();
-              setCur(x.id); }}
+            <a href={`#${x.id}`} onClick={() => setCur(x.id)}
             {...(x.id === cur ? { "aria-current": "location" as const }
               : {})}>
               <span className="mfe-rail-n" aria-hidden="true">

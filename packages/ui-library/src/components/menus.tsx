@@ -40,7 +40,9 @@ export function MarketingDropdownMenu(p: MarketingDropdownProps) {
     links()[(to + links().length) % links().length]?.focus();
   };
   return (
-    <div ref={box} className="mf-dropdown" onKeyDown={key}>
+    <div ref={box} className="mf-dropdown" onKeyDown={key}
+      onBlur={(e) => { if (e.relatedTarget
+        && !box.current?.contains(e.relatedTarget)) setOpen(false); }}>
       <button ref={btn} type="button" className="mf-btn mf-dd-btn"
         aria-expanded={open} aria-controls={lid}
         onClick={() => setOpen(!open)}>

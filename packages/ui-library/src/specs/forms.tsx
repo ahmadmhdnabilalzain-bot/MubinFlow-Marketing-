@@ -3,15 +3,17 @@ import { MarketingContactForm, MarketingNewsletterForm,
 import { FOCUS, MOTION_STILL, TARGETS } from "./common";
 import type { MarketingSpec } from "../spec";
 
-const noop = () => undefined;
+// The gallery has no server: its stand-in says yes.
+const noop = () => true;
 const BASE = ["title*|string|Section heading.", "lede|string|Support line.",
   "submitLabel*|string|Text of the button.",
   "action|string|Where the form posts without a handler.",
-  "onSubmit|(data) => void|Handle the values in the page."];
+  "onSubmit|(data) => answer|Send the values; true or ok means "
+    + "arrived."];
 const KB = "Tab moves between fields; Enter submits. " + TARGETS;
 const SR = ["Every field has a visible label tied to it; required "
   + "fields say so in words.",
-  "The thank-you line is a status region, announced when it appears."];
+  "The thank-you or try-again line is a status region, announced."];
 
 export const FORM_SPECS: MarketingSpec[] = [
   { id: "contact-form", name: "MarketingContactForm", family: "forms",

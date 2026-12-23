@@ -4,11 +4,13 @@ import { useEffect, useRef, useState, type RefObject } from "react";
 export function useMarketingReducedMotion(): boolean {
   const [reduced, set] = useState(false);
   useEffect(() => {
-    const q = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const q = window.matchMedia?.("(prefers-reduced-motion: reduce)");
+    if (!q) return undefined;
     set(q.matches);
     const on = () => set(q.matches);
-    q.addEventListener("change", on);
-    return () => q.removeEventListener("change", on);
+    // an older browser gives the setting once but cannot be listened to
+    q.addEventListener?.("change", on);
+    return () => q.removeEventListener?.("change", on);
   }, []);
   return reduced;
 }
