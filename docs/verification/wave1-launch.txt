@@ -1,7 +1,7 @@
 W-WAVE1, unit launch. Live runs of the real code on this machine against
 stand-ins. Nothing real was called, deployed, posted or mailed.
 
-Run 1: items 1 and 2
+Run 1: access and launch
   node --import tsx apps/web/scripts/wave1-launch-live.ts <folder>
   (app in Chromium, the order's launch step, the form receiver, the
   publish gate, a stand-in cPanel over HTTP)
@@ -29,7 +29,7 @@ key in the access record: false
 team told: 0
 screens: 20 shots (phone and computer, English and Arabic), no sideways scroll
 
-Run 2: items 4 and 5
+Run 2: team queue and owner screens
   node --import tsx apps/web/scripts/wave1-launch-team-live.ts <folder>
   (the job code files the matters, the host's step tells the team, the
   app shows the team queue and the owner's health screen)
@@ -60,6 +60,3 @@ owner moved: demo-cafe · DEMO-4 · 2027-01-05 · the month cannot be made in 24
   hours
 owner lessons: demo-cafe · Do keep captions short. · no gain in two months
 owner retired it at the desk: saved
-
-Item 3 (blog publishing): no job writes a client's articles, so nothing
-was wired; see the unit's report.
