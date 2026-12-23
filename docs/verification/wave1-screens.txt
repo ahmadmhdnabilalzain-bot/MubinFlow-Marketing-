@@ -1,0 +1,46 @@
+Wave 1, unit screens. Proof run of 2026-12-23.
+Command: node --import tsx scripts/wave1-screens-live.ts <out> (apps/web)
+The local app in Chromium, the file host, a made-up bakery. Comment
+reader and publish gate are the product's own code; the model answer is
+a stand-in that fails on purpose. Nothing was posted, sent or deployed.
+Each screen: English and Arabic, phone (390) and computer (1440).
+
+publish gate before: host-backup-needed
+queue en phone: 200, sideways 0px
+queue en computer: 200, sideways 0px
+queue ar phone: 200, sideways 0px
+queue ar computer: 200, sideways 0px
+waiting, oldest first: A client's comment could not be read | A post is held and the client is waiting for it
+amal took it: taken
+badr, from a page loaded before: A colleague has this one.
+closed, history: 2026-12-23 10:09 amal@demo.example took it / 2026-12-23 10:09 amal@demo.example marked it done — Called and noted it.
+closed en phone: 200, sideways 0px
+closed en computer: 200, sideways 0px
+closed ar phone: 200, sideways 0px
+closed ar computer: 200, sideways 0px
+item en phone: 200, sideways 0px
+item en computer: 200, sideways 0px
+item ar phone: 200, sideways 0px
+item ar computer: 200, sideways 0px
+empty en phone: 200, sideways 0px
+empty en computer: 200, sideways 0px
+empty ar phone: 200, sideways 0px
+empty ar computer: 200, sideways 0px
+client at /team/queue: 404
+client at an item: 404
+backup-waiting en phone: 200, sideways 0px
+backup-waiting en computer: 200, sideways 0px
+backup-waiting ar phone: 200, sideways 0px
+backup-waiting ar computer: 200, sideways 0px
+job page says: Publishing is waiting for your backup ! Publishing would write over files on your hosting that we cannot copy first. Make a backup in your host's control panel, then confirm it here. Files this covers img/oven.jpg fonts/brand.woff2 I have made a backup of these files in my host's control panel. Confirm the backup
+kept: 1 confirmation by client of img/oven.jpg, fonts/brand.woff2
+publish gate with it: passes
+backup-confirmed en phone: 200, sideways 0px
+backup-confirmed en computer: 200, sideways 0px
+backup-confirmed ar phone: 200, sideways 0px
+backup-confirmed ar computer: 200, sideways 0px
+on the team queue now: A post is held and the client is waiting for it | The client confirmed their host's backup. The site can be published
+
+Checks: host-prod 523 passed, 4 skipped; contract 3932 passed;
+Arabic store tools 16 passed; next build and both typechecks pass;
+line length ok.

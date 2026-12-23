@@ -1,0 +1,130 @@
+// The team's queue, as people read and work it. The jobs put matters on
+// `senior-queue`; what a person does about one is kept apart, in
+// `senior-queue-work`, so a job that writes its matter again never
+// writes over who has it. Taking and finishing are one compare-and-set
+// each: of two people at once, one gets it and the other is told.
+import type { ServiceRecords } from "@payroll/marketing-worker-service";
+
+export const TEAM_QUEUE = "senior-queue";
+export const TEAM_WORK = "senior-queue-work";
+export const NOTE_MAX = 500;
+
+/** A matter as a job filed it. */
+export type QueueSource = { client: string; order?: string;
+  piece?: string; seat?: string; kind: string; status?: string;
+  reasons?: string[]; at: string };
+export type Person = { id: string; name: string; owner?: boolean };
+export type WorkEntry = { at: string; by: string; name: string;
+  act: "taken" | "given-back" | "done"; note?: string };
+type Stamp = { id: string; name: string; at: string };
+export type Work = { of: string; takenBy?: Stamp;
+  done?: Stamp & { note: string }; log: WorkEntry[] };
+
+export type QueueItem = { id: string; client: string;
+  order: string | null; piece: string | null; kind: string;
+  at: string; reasons: string[];
+  state: "open" | "taken" | "done" | "released";
+  takenBy: Stamp | null; done: (Stamp & { note: string }) | null;
+  log: WorkEntry[] };
+
+export type ActCode = "not-found" | "taken" | "done" | "note-needed";
+export type Act = { ok: true } | { ok: false; code: ActCode };
+
+/** What was done on this filing of the matter. A later filing under
+ * the same key starts untaken and keeps the history. */
+const current = (w: Work | undefined, of: string): Work =>
+  w?.of === of ? w : { of, log: w?.log ?? [] };
+
+function itemOf(id: string, s: QueueSource, kept?: Work): QueueItem {
+  const w = current(kept, s.at);
+  const state = w.done ? "done"
+    : (s.status ?? "open") !== "open" ? "released"
+    : w.takenBy ? "taken" : "open";
+  return { id, client: s.client, order: s.order ?? null,
+    piece: s.piece ?? null, kind: s.kind, at: s.at,
+    reasons: s.reasons ?? [], state, takenBy: w.takenBy ?? null,
+    done: w.done ?? null, log: w.log };
+}
+
+/** Every matter, the longest waiting first. */
+export async function listQueue(records: ServiceRecords):
+Promise<QueueItem[]> {
+  const [filed, work] = await Promise.all([
+    records.list<QueueSource>(TEAM_QUEUE),
+    records.list<Work>(TEAM_WORK)]);
+  const by = new Map(work.map((w) => [w.key, w.value]));
+  return filed.map((f) => itemOf(f.key, f.value, by.get(f.key)))
+    .sort((a, b) => a.at.localeCompare(b.at)
+      || a.client.localeCompare(b.client));
+}
+
+type Change = (w: Work) => Work | ActCode;
+
+async function act(records: ServiceRecords, id: string, change: Change):
+Promise<Act> {
+  const src = await records.get<QueueSource>(TEAM_QUEUE, id);
+  if (!src) return { ok: false, code: "not-found" };
+  if (!records.change) throw new Error("these records cannot be shared");
+  let refused: ActCode | null = null;
+  await records.change<Work>(TEAM_WORK, id, (held) => {
+    const w = current(held, src.at);
+    const next = w.done || (src.status ?? "open") !== "open"
+      ? "done" : change(w);
+    refused = typeof next === "string" ? next : null;
+    return typeof next === "string" ? undefined : next;
+  });
+  return refused ? { ok: false, code: refused } : { ok: true };
+}
+
+const entry = (who: Person, at: string, what: WorkEntry["act"],
+  note?: string): WorkEntry => ({ at, by: who.id, name: who.name,
+  act: what, ...(note ? { note } : {}) });
+const stamp = (who: Person, at: string): Stamp =>
+  ({ id: who.id, name: who.name, at });
+const others = (w: Work, who: Person) =>
+  w.takenBy !== undefined && w.takenBy.id !== who.id;
+
+export const takeItem = (records: ServiceRecords, id: string,
+  who: Person, at: string) => act(records, id, (w) => others(w, who)
+  ? "taken" : w.takenBy ? w : { ...w, takenBy: stamp(who, at),
+    log: [...w.log, entry(who, at, "taken")] });
+
+/** By whoever holds it; the owner may free a colleague's. */
+export const giveBack = (records: ServiceRecords, id: string,
+  who: Person, at: string) => act(records, id, (w) => {
+  if (others(w, who) && !who.owner) return "taken";
+  if (!w.takenBy) return w;
+  const { takenBy: _, ...rest } = w;
+  return { ...rest, log: [...w.log, entry(who, at, "given-back")] };
+});
+
+export async function finishItem(records: ServiceRecords, id: string,
+  who: Person, note: string, at: string): Promise<Act> {
+  const said = note.trim().slice(0, NOTE_MAX);
+  if (!said) return { ok: false, code: "note-needed" };
+  return act(records, id, (w) => others(w, who) ? "taken"
+    : { ...w, done: { ...stamp(who, at), note: said },
+      log: [...w.log, entry(who, at, "done", said)] });
+}
+
+export type PieceFacts = { kind: string; platform: string; day: string;
+  caption: { en: string; ar: string }; check?: string; status?: string };
+export type QueueDetail = { item: QueueItem; piece: PieceFacts | null;
+  comment: string | null };
+
+/** The matter with what it is about: the piece of a social order, or
+ * the words of a comment nobody could read. */
+export async function queueDetail(records: ServiceRecords, id: string):
+Promise<QueueDetail | null> {
+  const src = await records.get<QueueSource>(TEAM_QUEUE, id);
+  if (!src) return null;
+  const item = itemOf(id, src, await records.get<Work>(TEAM_WORK, id));
+  const order = item.order && item.piece ? await records.get<{
+    pieces?: (PieceFacts & { id: string })[] }>("social-order",
+    `${item.client}/${item.order}`) : undefined;
+  const comment = item.kind === "comment-unread" ? await records.get<{
+    words?: string }>("client-comments",
+    id.replace(/\/unread$/, "")) : undefined;
+  return { item, comment: comment?.words ?? null,
+    piece: order?.pieces?.find((p) => p.id === item.piece) ?? null };
+}
