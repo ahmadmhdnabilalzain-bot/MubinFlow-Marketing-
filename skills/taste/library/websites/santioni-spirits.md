@@ -216,12 +216,16 @@ the only short way, about 3 s.
 
 The same story as tall panels. Captions larger against the screen, with the
 red reading highlight. Menu box holds the two words only, no flourish.
-Prompts ("Hold & move") appear as on desktop. Bottle screen: two round
-arrow buttons under the flavour line, the bottle in front of the name.
+"Hold & move", "Hold & pour" and "Hold" discs appear; the walk scrolled past
+all three. Held screens stay alive on very little: the round doorway
+(phone 115 to 131 s) moves only hair and a few strokes, the colonnade (147 to
+164 s) almost nothing for 17 s. Bottle screen: two round arrow buttons under
+the label "Notturno N.02, 13% ABV, 700 ml", the flavour name behind the
+bottle, then a white strip with the two names and the flourish.
 Problem seen: caption boxes pass under the fixed name and menu box and are
-half hidden (52 to 65 s, again near 93 s). A tablet showed the gate only.
-The phone walk pressed no arrow, no menu word and no sound switch, and did
-not reach the footer.
+half hidden (52 to 65 s, near 93 s and at 145 s). A tablet showed the gate
+only. The phone walk pressed no arrow, no menu word and no sound switch, and
+did not reach the footer.
 
 ## 18. Speed
 
