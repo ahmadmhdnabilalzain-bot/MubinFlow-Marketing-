@@ -147,3 +147,14 @@ test('a coded page that fails by our own code is never paid for',
     assert.equal(log.length, 0);
     assert.match(r.faults.join(' '), /wide: w.*no seat was asked/);
   });
+
+test('no seat is paid for a screen fault: code places screens', async () => {
+  const log = [];
+  const d = setup(tmp(), { log });
+  d.layout = async () => ({ lab: new Map(), faults: new Map([['en/index.html',
+    ['390 px: screen a-home is too small to read: 90 px wide']]]) });
+  const r = await buildSite(d);
+  assert.equal(r.ok, false);
+  assert.equal(log.length, 6, log.slice(6).map((x) => x.unit).join());
+  assert.match(r.faults.join(), /our own page code is at fault/);
+});

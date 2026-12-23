@@ -82,7 +82,10 @@ export type PostIn = { content: string; idempotencyKey: string;
   /** TikTok's required settings (tiktok.ts); a dry run saves nothing. */
   tiktokSettings?: Record<string, unknown>; dryRun?: boolean;
   scheduledFor?: string; publishNow?: boolean; isDraft?: boolean;
-  queuedFromProfile?: string };
+  queuedFromProfile?: string;
+  /** When the client's approval of this post was given. Kept here: it
+   * is never sent to Zernio. */
+  approval?: { at: string } };
 
 /** Why a post is not allowed, or null. A post with no schedule field
  * would sit as a draft and never post: the quiet failure. */
@@ -96,6 +99,15 @@ export function postFault(i: PostIn): string | null {
     return "scheduledFor is not a date";
   }
   return null;
+}
+
+/** Why a post may not go to the post door, or null. A dry run posts
+ * nothing, and a plain draft waits for a person. */
+export function postApprovalFault(i: PostIn): string | null {
+  const goes = i.scheduledFor || i.publishNow || i.queuedFromProfile;
+  if (i.dryRun || (i.isDraft && !goes)) return null;
+  return Number.isNaN(Date.parse(i.approval?.at ?? ""))
+    ? "this post is not approved by the client" : null;
 }
 
 /** TikTok's settings as v2 names them (`TikTokPlatformOptions`); the
@@ -121,7 +133,7 @@ export function postRequest(key: string, i: PostIn): Req {
   const bad = postFault(i);
   if (bad) throw new Error(`post refused: ${bad}`);
   const { idempotencyKey, aiGenerated, alsoStory, tiktokSettings, dryRun,
-    ...rest } = i;
+    approval: _a, ...rest } = i;
   type Dest = PostIn["platforms"][number];
   const dest = (p: Dest, story: boolean) => {
     const { platformSpecificData, contentType: _t, ...d } = p;
@@ -140,7 +152,8 @@ export function postRequest(key: string, i: PostIn): Req {
       ? { customMedia: [items[0]!] } : {}) }, true);
   };
   const body = { ...rest, platforms: i.platforms.flatMap((p) =>
-    alsoStory && items.length > 0 && takesStory(p.platform)
+    alsoStory && p.contentType !== "story" && items.length > 0
+      && takesStory(p.platform)
       ? [dest(p, p.contentType === "story"), story(p)]
       : [dest(p, p.contentType === "story")]) };
   return { method: "POST", url: `${ZERNIO_API}/posts${dryRun

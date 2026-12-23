@@ -72,6 +72,8 @@ async function viaBrowser(url: string, o: ReadOptions, only: boolean,
     return null;
   });
   if (r === null) return fill(base, plain, false);
+  const shut = shutOut(r.finalUrl);
+  if (shut !== null) throw new Refusal(shut);
   const out = { ...base, status: r.status, finalUrl: r.finalUrl,
     notes: [...base.notes, ...r.notes] };
   if (r.wall) return out;
@@ -83,7 +85,8 @@ export async function read(url: string, o: ReadOptions = {}):
   Promise<ReadResult> {
   const shut = shutOut(url);
   if (shut !== null) throw new Refusal(shut);
-  const key = `${url}|${o.render ? 1 : 0}|${o.onlyMain ?? true}`;
+  const key = `${url}|${o.render ? 1 : 0}|${o.onlyMain ?? true}|`
+    + `${o.obeyRobots === true}`;
   const hit = await cacheGet(o.cacheDir, key);
   if (hit !== null) return clip({ ...hit, notes: [...hit.notes,
     "from today's cache"] }, o.maxChars);

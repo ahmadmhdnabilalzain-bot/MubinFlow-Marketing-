@@ -35,7 +35,8 @@ export function spendProblems(opts) {
   const num = opts.cap !== undefined;
   if (none === num) out.push('spend needs exactly one of --no-cap or '
     + '--cap <usd>');
-  if (num && !(Number(opts.cap) > 0 && Number.isFinite(Number(opts.cap)))) {
+  if (num && !(opts.cap !== true && Number(opts.cap) > 0
+    && Number.isFinite(Number(opts.cap)))) {
     out.push('--cap must be a number of USD above zero');
   }
   if (!word(opts.by)) out.push('spend needs --by "<who said it>"');

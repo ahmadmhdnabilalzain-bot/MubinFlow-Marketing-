@@ -57,6 +57,18 @@ export function wireHover(el: HTMLElement, b: Hover, on: On,
   kick: () => void): void {
   on(el, "pointerenter", e => { b.enter(kindOf(e)); kick(); });
   on(el, "pointerleave", e => { b.leave(kindOf(e)); kick(); });
+  // Keyboard focus does what a mouse does; a click or tap is left alone.
+  let held = false;
+  on(el, "focusin", e => {
+    const at = e.target as Partial<Element> | null;
+    if (held || !at?.matches?.(":focus-visible")) return;
+    held = true; b.enter("mouse"); kick();
+  });
+  on(el, "focusout", e => {
+    const to = (e as FocusEvent).relatedTarget as Node | null;
+    if (!held || (to && el.contains(to))) return;
+    held = false; b.leave("mouse"); kick();
+  });
 }
 
 export function wireMouseMove(el: HTMLElement, b: MouseMove, on: On,

@@ -110,38 +110,56 @@ async function run(ctx: Ctx, client: string, a: WaAccount, i: SendInput,
   }
   let stopped = false;
   for (const w of who.ok) {
-    if (stopped) { out.notAttempted.push({ phone: w.phone }); continue; }
-    const r = await one(ctx, client, a, i, p, w, now);
+    const at = stopped ? undefined : await openAt(ctx, i, p);
+    const r = at === undefined ? "stop"
+      : await one(ctx, client, a, i, p, w, at);
     if (r === "stop") { stopped = true;
       out.notAttempted.push({ phone: w.phone }); continue; }
-    r.into(out);
+    if (r !== "raced") r.into(out);
   }
-  await settle(ctx, client, i, items, out);
-  if (out.notAttempted.length === 0) {
+  const open = await settle(ctx, client, i, out);
+  // While another run holds a claim, the answer is not the last word.
+  if (out.notAttempted.length === 0 && !open) {
     await finish(ctx, client, i.idempotencyKey, out);
   }
   return marketingOk(out);
 }
 
-/** Reports what an earlier run of this key left behind. */
+/** The time of the next message, or nothing when a marketing send has
+ * run past the allowed hours. */
+async function openAt(ctx: Ctx, i: SendInput, p: Plan):
+  Promise<number | undefined> {
+  const now = await nowMs(ctx);
+  return now === undefined || (p.marketing
+    && inHours(now, i.rules ?? {}) !== true) ? undefined : now;
+}
+/** Adds what other runs of this key did, as the ledger has it now.
+ * A person nobody has a line for was not attempted. `true` while a
+ * claim is still open. */
 async function settle(ctx: Ctx, client: string, i: SendInput,
-  items: Record<string, import("./ledger").Item>, out: SendAnswer):
-  Promise<void> {
+  out: SendAnswer): Promise<boolean> {
+  const items = await ctx.ledger.items(client, i.idempotencyKey);
+  const said = new Set([out.sent, out.leftOut, out.refused, out.unknown,
+    out.notAttempted].flat().map((x) => x.phone));
+  let open = false;
   for (const r of i.recipients) {
     const it = items[whoOf(client, (r.phone ?? "").replace(/\D/g, ""))];
-    if (it?.state === "done") out.sent.push({ phone: r.phone,
+    open ||= it?.state === "claimed";
+    if (said.has(r.phone)) continue;
+    if (!it) out.notAttempted.push({ phone: r.phone });
+    else if (it.state === "done") out.sent.push({ phone: r.phone,
       wamid: it.wamid });
-    else if (it?.state === "claimed") out.unknown.push({ phone: r.phone });
-    else if (it?.state === "refused") out.refused.push({ phone:
-      r.phone, code: it.code, message: it.message });
+    else if (it.state === "refused") out.refused.push({ phone: r.phone,
+      code: it.code, message: it.message });
+    else out.unknown.push({ phone: r.phone });
   }
-  void ctx;
+  return open;
 }
 
 type Who = { phone: string; digits: string;
   r: SendInput["recipients"][number] };
 
-type Step = "stop" | { into: (o: SendAnswer) => void };
+type Step = "stop" | "raced" | { into: (o: SendAnswer) => void };
 
 const payload = (i: SendInput, to: string, comp: Json[]) => ({
   messaging_product: "whatsapp", recipient_type: "individual", to,
@@ -156,7 +174,7 @@ async function one(ctx: Ctx, client: string, a: WaAccount, i: SendInput,
   if (typeof comp === "string") return { into: (o) => o.refused.push({
     phone: w.phone, code: "invalid-input", message: comp }) };
   if (!await ctx.ledger.claimItem(client, i.idempotencyKey, id)) {
-    return { into: () => undefined };
+    return "raced";
   }
   const r = await call(ctx, client, a, { method: "POST",
     path: `${a.phoneNumberId}/messages`,
@@ -169,6 +187,9 @@ async function one(ctx: Ctx, client: string, a: WaAccount, i: SendInput,
     return { into: (o) => o.sent.push({ phone: w.phone, wamid }) };
   }
   if (r.code === "outcome-unknown") {
+    // It may have gone, so it counts towards the weekly cap.
+    await ctx.ledger.setItem(client, key, id, { state: "unknown" });
+    await ctx.ledger.note(client, id, "sent", now);
     return { into: (o) => o.unknown.push({ phone: w.phone }) };
   }
   if (["rate-limited", "token-lapsed", "not-connected"].includes(r.code)) {

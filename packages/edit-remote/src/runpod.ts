@@ -18,43 +18,118 @@ export function cheapest(list: Gpu[] = gpuData.gpus, gb = 16): Gpu[] {
 export type Pod = { id: string; gpu: string; usdPerHour: number };
 
 export type PodSpec = { image: string; env: Record<string, string>;
-  name: string; gpus?: Gpu[]; base?: string; http?: Http };
+  name: string; gpus?: Gpu[]; base?: string; http?: Http;
+  sleep?: (ms: number) => Promise<void> };
 
-type Made = { id: string; cost?: number; gpu?: { id?: string } };
+type Made = { id: string; name?: string; cost?: number;
+  gpu?: { id?: string } };
 
-/** Starts a pod on the cheapest card that has room: each card in
- * turn, until one is given. A refused request stops at once. */
-export async function startPod(s: PodSpec): Promise<Pod> {
-  const gpus = s.gpus ?? cheapest();
-  const http = s.http ?? gatedFetch;
-  const tried: string[] = [];
-  for (const g of gpus) {
-    const r = await http(`${s.base ?? RUNPOD}/pods`, { method: "POST",
-      headers: { "content-type": "application/json" },
+const podOf = (p: Made, g: Gpu): Pod => ({ id: p.id,
+  gpu: p.gpu?.id ?? g.id, usdPerHour: p.cost ?? g.usdPerHour });
+
+class Refusal extends Error {}
+
+// words that say plainly no machine was given ("Service Unavailable"
+// is not among them)
+const NONE = /\bno (room|[\w ]*(instances|capacity))\b/i;
+
+/** One ask for a card: the pod, the reason none was given, or `maybe`
+ * when the answer does not say whether a pod was started. */
+async function askFor(s: PodSpec, g: Gpu): Promise<{ pod: Pod }
+  | { none: string } | { maybe: string }> {
+  try {
+    const r = await (s.http ?? gatedFetch)(`${s.base ?? RUNPOD}/pods`, {
+      method: "POST", headers: { "content-type": "application/json" },
       body: JSON.stringify({ name: s.name, image: s.image,
         cloud: "SECURE", gpu: { id: g.id, count: 1 }, disk: 30,
         env: s.env, restarts: { policy: "NEVER",
           terminateOnExit: true } }) });
     if (r.ok) {
       const p = (await r.json()) as Made;
-      return { id: p.id, gpu: p.gpu?.id ?? g.id,
-        usdPerHour: p.cost ?? g.usdPerHour };
+      return p.id ? { pod: podOf(p, g) } : { maybe: "no pod id" };
     }
     const why = (await r.text()).slice(0, 200);
     const room = /available|instances|capacity|no room/i.test(why);
     if ((r.status === 400 && !room) || r.status === 401
-      || r.status === 422) throw new Error(`start pod: ${r.status} ${why}`);
-    tried.push(`${g.id}: ${r.status}`);
+      || r.status === 422) throw new Refusal(`start pod: ${r.status} ${why}`);
+    return r.status >= 500 && !NONE.test(why)
+      ? { maybe: String(r.status) } : { none: String(r.status) };
+  } catch (e) {
+    if (e instanceof Refusal) throw e;
+    return { maybe: e instanceof Error ? e.message : String(e) };
+  }
+}
+
+
+/** The pod of this name, or null; throws when the list is unread. */
+async function findPod(s: PodSpec): Promise<Made | null> {
+  let cursor = "";
+  for (;;) {
+    const r = await (s.http ?? gatedFetch)(`${s.base ?? RUNPOD}/pods${
+      cursor ? `?cursor=${encodeURIComponent(cursor)}` : ""}`,
+    { method: "GET" });
+    if (!r.ok) throw new Error(`the pod list answered ${r.status}`);
+    const j = (await r.json()) as { pods?: Made[];
+      pagination?: { nextCursor?: string | null } };
+    if (!Array.isArray(j.pods)) throw new Error("no pod list came");
+    const got = j.pods.find((p) => p.name === s.name);
+    if (got) return got;
+    cursor = j.pagination?.nextCursor ?? "";
+    if (!cursor) return null;
+  }
+}
+
+/** A pod may be running that was not ended or could not be seen. */
+export class PodMayRun extends Error {}
+
+/** Looks for a pod a start may have left, before any other start. */
+async function lookFirst(s: PodSpec, why: string): Promise<Made | null> {
+  await (s.sleep ?? pause)(3000);
+  try {
+    return await findPod(s);
+  } catch (e) {
+    throw new PodMayRun(`start pod: ${why}; a pod named ${s.name} may be `
+      + `running and could not be looked for (${(e as Error).message}): `
+      + "check RunPod before starting it again");
+  }
+}
+
+/** Starts a pod on the cheapest card that has room: each card in
+ * turn, until one is given. A refused request stops at once. After an
+ * answer that leaves it open whether a pod started, RunPod is looked at
+ * first: a second paid machine is never started beside the first. */
+export async function startPod(s: PodSpec): Promise<Pod> {
+  const tried: string[] = [];
+  for (const g of s.gpus ?? cheapest()) {
+    const a = await askFor(s, g);
+    if ("pod" in a) return a.pod;
+    if ("maybe" in a) {
+      const left = await lookFirst(s, a.maybe);
+      if (left) return podOf(left, g);
+    }
+    tried.push(`${g.id}: ${"none" in a ? a.none : a.maybe}`);
   }
   throw new Error(`no card had room (${tried.join("; ")})`);
 }
 
-/** Ends the pod; a pod already gone is a success. */
+const pause = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
+
+/** Ends the pod; a pod already gone is a success. A pod left running
+ * is billed by the hour, so it is tried four times. */
 export async function terminatePod(id: string, base = RUNPOD,
-  http: Http = gatedFetch): Promise<void> {
-  const r = await http(`${base}/pods/${id}`, { method: "DELETE" });
-  if (!r.ok && r.status !== 404) throw new Error(
-    `terminate pod ${id}: ${r.status}`);
+  http: Http = gatedFetch, sleep = pause): Promise<void> {
+  let last = "";
+  for (let i = 0; i < 4; i++) {
+    if (i > 0) await sleep(1000 * 2 ** i);
+    try {
+      const r = await http(`${base}/pods/${id}`, { method: "DELETE" });
+      if (r.ok || r.status === 404) return;
+      last = String(r.status);
+    } catch (e) {
+      last = e instanceof Error ? e.message : String(e);
+    }
+  }
+  throw new Error(`terminate pod ${id}: ${last}`);
 }
 
 export const costOf = (usdPerHour: number, seconds: number): number =>

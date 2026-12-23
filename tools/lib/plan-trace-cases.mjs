@@ -73,7 +73,10 @@ function rig(name, { make, fix, describe }) {
     jobsRoot: path.join(base, 'jobs'), job: `INT-social-${name}`,
     pictures: async () => ({ bytes: standInPng(), standIn: true }),
     briefOf: async () => ({ business: 'K', sector: 'bakery',
-      goals: 'orders', tone: 'warm' }), catalogue: 'CAT',
+      goals: 'orders', tone: 'warm',
+      // every figure the pieces say is a filed fact (4zd)
+      facts: { hours: ['Bread is ready by 3 pm, baked from 7'] } }),
+    catalogue: 'CAT',
     describe: async () => describe(++log.desc),
     genPorts: async () => fakePorts(log.calls, { voiceSeconds: 2.4 }) });
   return { log, seams };
@@ -160,7 +163,8 @@ const out = {};
     describePicture: async () => ({ text: asked.length ? 'Loaves on '
       + 'warm marble in morning light' : 'A bare marble counter, empty' }),
     briefOf: async () => ({ business: 'K', sector: 'bakery',
-      goals: 'orders', tone: 'warm' }), catalogue: 'CAT' });
+      goals: 'orders', tone: 'warm',
+      facts: { hours: ['Bread is ready by 3 pm'] } }), catalogue: 'CAT' });
   const set = await seams.makeSet('c', 'o-post', 1, AT);
   const sen = await seams.senior('c', 'o-post', set.pieces[0]);
   out.post = { drift: seen[0], clean: seen[1], returned: asked[0],

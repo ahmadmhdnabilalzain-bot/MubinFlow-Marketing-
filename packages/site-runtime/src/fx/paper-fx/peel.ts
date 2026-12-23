@@ -71,6 +71,9 @@ export function mountPeel(el: HTMLElement, env: Env,
   ensurePositioned(el);
   el.appendChild(flap);
   const unbutton = asButton(el);
+  // the peel is dragged sideways; up and down still scrolls the page
+  const touch = el.style.touchAction;
+  if (!env.reducedMotion) el.style.touchAction = "pan-y";
   let fold = 0, goal = 0;
   const draw = () => {
     const sh = peelShapes(fold, size(), rtl);
@@ -105,6 +108,7 @@ export function mountPeel(el: HTMLElement, env: Env,
     toggle,
     dispose() {
       loop(); off(); flap.remove(); el.style.clipPath = ""; unbutton();
+      el.style.touchAction = touch;
       delete el.dataset.peelAngle;
     },
   };

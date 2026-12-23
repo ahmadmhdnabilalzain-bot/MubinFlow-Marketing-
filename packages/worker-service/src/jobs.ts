@@ -6,6 +6,7 @@ import {
   changeMark, recordStops, restMinutes, tellStillTrying, unchanged,
 } from "./stops";
 import { triage, wordsOf } from "./triage";
+import { logError } from "./error-log";
 import { recordPacing, weeklyPacing } from "./pacing-steps";
 import { localOf } from "./clock-time";
 import { fileChannelFigures } from "./client-memory";
@@ -227,6 +228,15 @@ async function postJobs(e: JobEnv, row: JobRow, client: string, at: string,
   return out;
 }
 
+/** One job or order that threw: logged and reported, and tried again on
+ * the next pass. The others go on. */
+export function jobFailed(job: string, client: string, at: string,
+  x: unknown): JobRan {
+  logError(x, { client, job, ts: at });
+  return { job, slot: "error", state: "retrying",
+    why: String((x as Error)?.message ?? x).slice(0, 200) };
+}
+
 /** Every job of the table that is due for one client now. */
 export async function runJobs(e: JobEnv, client: string, at: string):
   Promise<JobRan[]> {
@@ -234,26 +244,33 @@ export async function runJobs(e: JobEnv, client: string, at: string):
   const out: JobRan[] = [];
   for (const row of JOBS) {
     if (row.every === "tick") continue;
-    if (row.every === "order") {
-      const run = row.id === "logo-order" ? logoJobs
-        : row.id === "search-order" ? searchJobs
-          : row.id === "social-order" ? socialOrderJobs
-            : row.id === "social-insights" ? insightsJobs
-              : row.id === "schedule-order" ? scheduleJobs
-              : ADS_JOBS[row.id] ?? orderJobs;
-      const ran = await run(e, row, client, at, zone);
-      await recordStops(e, client, ran, at);
-      out.push(...ran);
-      continue;
-    }
-    if (row.every === "after-post") {
-      out.push(...await postJobs(e, row, client, at, zone));
-      continue;
-    }
-    const slot = dueSlot(row, at, zone);
-    if (slot === null) continue;
-    const ran = await runSlot(e, row, client, slot, row.id, at, zone);
-    if (ran) out.push(ran);
+    try {
+      await runRow(e, row, client, at, zone, out);
+    } catch (x) { out.push(jobFailed(row.id, client, at, x)); }
   }
   return out;
+}
+
+async function runRow(e: JobEnv, row: JobRow, client: string, at: string,
+  zone: string, out: JobRan[]): Promise<void> {
+  if (row.every === "order") {
+    const run = row.id === "logo-order" ? logoJobs
+      : row.id === "search-order" ? searchJobs
+        : row.id === "social-order" ? socialOrderJobs
+          : row.id === "social-insights" ? insightsJobs
+            : row.id === "schedule-order" ? scheduleJobs
+            : ADS_JOBS[row.id] ?? orderJobs;
+    const ran = await run(e, row, client, at, zone);
+    await recordStops(e, client, ran, at);
+    out.push(...ran);
+    return;
+  }
+  if (row.every === "after-post") {
+    out.push(...await postJobs(e, row, client, at, zone));
+    return;
+  }
+  const slot = dueSlot(row, at, zone);
+  if (slot === null) return;
+  const ran = await runSlot(e, row, client, slot, row.id, at, zone);
+  if (ran) out.push(ran);
 }

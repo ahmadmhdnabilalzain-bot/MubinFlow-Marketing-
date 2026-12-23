@@ -46,5 +46,24 @@ const BROKERS = {
     'Say many brokerages, never a number and never a named rival'),
 };
 
+// MubinFlow - Marketing is not sold by a demo: a company of any sector
+// uses it directly (LEDGER 4zg)
+const SOLD = 'owner, LEDGER 4zg';
+const sold = (...says) => says.map((say) => ({ say, source: SOLD }));
+
+const MARKETING = {
+  buyer: { who: 'A UAE company of any sector that would otherwise need a '
+    + 'full marketing team', decides: 'The owner or the manager',
+  wants: 'Its marketing done without building a full team', source: SOLD },
+  today: sold('A company\'s marketing needs a full team of its own'),
+  cost: sold('A full marketing team to build and keep'),
+  difference: sold('One marketing manager is enough, instead of a full '
+    + 'marketing team in the company',
+  'A company of any sector uses it directly'),
+  proof: [],
+  notYet: sold('Say the need for a team, never a promise about anyone\'s job',
+    'Never sell it by a demo: a company opens it and uses it'),
+};
+
 export const OWN_POSITIONING = { brand: BRAND,
-  'Insurance Brokers': BROKERS };
+  'Insurance Brokers': BROKERS, Marketing: MARKETING };

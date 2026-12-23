@@ -65,10 +65,15 @@ export function marketingBackSchedule(input: {
   const anchor = marketingLastWorkingDay(input.due, cal)!;
   const day = (off: number) => marketingAddWorkingDays(anchor,
     off - Math.max(r.length - 1, 0), cal)!;
-  const placed = r.timed.map((t): MarketingPlaced => ({
-    id: t.id, start: day(t.es), end: day(last(t, "ef")), float: t.float,
-    latestStart: day(t.ls), latestEnd: day(last(t, "lf")),
-    critical: t.float === 0 && t.days > 0 }));
+  const placed = r.timed.map((t): MarketingPlaced => {
+    // a milestone falls on the day its work ends, not the day after
+    const from = (at: number, to: number) => t.days === 0 ? to : at;
+    return { id: t.id, start: day(from(t.es, last(t, "ef"))),
+      end: day(last(t, "ef")), float: t.float,
+      latestStart: day(from(t.ls, last(t, "lf"))),
+      latestEnd: day(last(t, "lf")),
+      critical: t.float === 0 && t.days > 0 };
+  });
   const critical = placed.filter((p) => p.critical).map((p) => p.id);
   const near = input.nearBy ?? 2;
   const nearList = r.timed.filter(

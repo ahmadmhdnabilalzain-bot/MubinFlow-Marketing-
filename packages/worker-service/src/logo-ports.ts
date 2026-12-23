@@ -41,7 +41,13 @@ export function logoOrderPorts(ev: LogoEvents, m: LogoMakers,
   now: () => string): WebsiteOrderPorts {
   return {
     orders: (c) => ev.orders(c),
-    state: async (c, o) => logoState(await ev.list(c, o), now()),
+    state: async (c, o) => {
+      const list = await ev.list(c, o);
+      const st = logoState(list, now());
+      // a step asked for again is a new round, never the one done
+      const n = madeBefore(st.step, list);
+      return n > 0 ? { ...st, round: n + 1 } : st;
+    },
     maySpend: (c, o, step) => m.maySpend(c, o, step),
     async run(c, o, step, at) {
       const list = await ev.list(c, o);
@@ -52,6 +58,13 @@ export function logoOrderPorts(ev: LogoEvents, m: LogoMakers,
     },
   };
 }
+
+const LEAVES: Record<string, LogoEvent["kind"]> = { adjust: "adjusted",
+  revise: "revision-made", fix: "fixed", kit: "kit",
+  "kit-gates": "kit-gates", approval: "approved" };
+
+const madeBefore = (step: string, list: LogoEvent[]) =>
+  list.filter((e) => e.kind === LEAVES[step]).length;
 
 function work(m: LogoMakers, step: string, c: string, o: string,
   list: LogoEvent[]): Promise<Made & { languages?: string[] }> {

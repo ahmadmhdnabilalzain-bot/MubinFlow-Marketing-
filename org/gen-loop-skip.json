@@ -7,6 +7,12 @@
  ],
  "infra": [
   {
+   "why": "the people picture render seam: the loop's render port",
+   "files": [
+    "tools/lib/people-render.mjs"
+   ]
+  },
+  {
    "why": "the audit seat of a missing guide (4zo): it makes no order work",
    "files": [
     "tools/lib/guide-audit.mjs",
@@ -187,6 +193,26 @@
   }
  ],
  "notGeneration": [
+  {
+   "why": "reads a client's comments or files; a read",
+   "files": [
+    "packages/host-prod/src/comment-wiring.ts",
+    "tools/lib/document-read.mjs"
+   ]
+  },
+  {
+   "why": "a live proof and smoke phases over a local server; no model call",
+   "files": [
+    "tools/health-while-checking.mjs",
+    "tools/lib/host-smoke-phases.mjs"
+   ]
+  },
+  {
+   "why": "reads a picture prompt for age before it is sent; makes no work",
+   "files": [
+    "tools/lib/people-read.mjs"
+   ]
+  },
   {
    "why": "reads a filed record's model (4yr); imports a pure function",
    "files": [

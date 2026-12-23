@@ -3,6 +3,7 @@
 // A clip never starts on load. Under reduced motion the model rests
 // on frame zero; with no WebGL, data saver or low memory the poster
 // in the HTML stays. A clip over ten seconds is refused with a reason.
+import { asButton } from "../../fx/paper-fx/events";
 import type { AnimationClip, Object3D } from "three";
 import type { Env } from "../../capabilities";
 import { chooseForm, type Form } from "../../scenes/form";
@@ -61,6 +62,7 @@ export interface ClipOptions extends ClipWant {
   glbUrl: string; maxBytes?: number; dracoPath?: string;
   mode?: "pin" | "pass"; // how scroll maps to progress, default pin
   section?: HTMLElement; // the tall element measured; default the block
+  label?: string; // what the click trigger is called, in the page's words
 }
 
 export const build: Builder<ClipOptions> = async (ctx, o) => {
@@ -115,14 +117,31 @@ const read = (el: HTMLElement, o: ClipOptions): number => {
     el.ownerDocument.defaultView?.innerHeight ?? 1, o.mode ?? "pin");
 };
 
-// Click toggles the goal; the scroll path reads the page each frame,
-// so nothing here ever moves the clip on its own at mount.
-function bindTrigger(ctl: ClipController, el: HTMLElement,
-  _o: ClipOptions): () => void {
-  if (ctl.plan.trigger !== "click") return () => undefined;
-  const on = () => { ctl.click(); };
+// Click, Enter or Space toggles the goal; the scroll path reads the
+// page each frame, so nothing here ever moves the clip at mount. A
+// model resting on one frame offers no button.
+export function bindTrigger(ctl: ClipController, el: HTMLElement,
+  o: Pick<ClipOptions, "label">): () => void {
+  if (ctl.plan.trigger !== "click" || ctl.plan.pinned) {
+    return () => undefined;
+  }
+  const unbutton = asButton(el, el.getAttribute("aria-label")
+    ?? o.label ?? "Play the animation");
+  const on = () => {
+    el.setAttribute("aria-pressed", String(ctl.click() > 0.5));
+  };
+  const key = (e: KeyboardEvent) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    e.preventDefault(); // Space would scroll the page
+    if (!e.repeat) on();
+  };
   el.addEventListener("click", on);
-  return () => el.removeEventListener("click", on);
+  el.addEventListener("keydown", key);
+  return () => {
+    el.removeEventListener("click", on);
+    el.removeEventListener("keydown", key);
+    unbutton();
+  };
 }
 
 export const mountClip = (el: HTMLElement, env: Env,

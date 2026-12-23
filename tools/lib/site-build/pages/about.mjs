@@ -5,6 +5,7 @@ import { esc, tagOf } from '../html.mjs';
 import { panel, screenIn, whole } from './panel.mjs';
 import { leadScreens, scenePair } from './product-facts.mjs';
 import { wordsOf } from './words-of.mjs';
+import { storyFamily } from '../story/about.mjs';
 
 const VISION = /[^.!?]*\bstrongest\b[^.!?]*/gi;
 const SENTENCE = /(?<=[.!?؟])\s+/;
@@ -21,7 +22,7 @@ export function aboutFaults(page) {
 
 /** What the company is, beside a screen of each product, each labelled. */
 function opening(lead, lang, ctx) {
-  const family = (scenePair(ctx, lang) ?? leadScreens(ctx)).map((p, i) => {
+  const pair = () => (scenePair(ctx, lang) ?? leadScreens(ctx)).map((p, i) => {
     const note = ctx.first.groups.find((g) => g.product.en === p.name)
       ?.note?.[lang];
     // two stand side by side, so a filed phone twin is what reads there
@@ -33,6 +34,7 @@ function opening(lead, lang, ctx) {
     return `<div class="ab-one">\n${shot}\n<p class="pp-demo">${
       esc(note)}</p>\n</div>`;
   }).join('\n');
+  const family = storyFamily(ctx, lang, lead[0].t) ?? pair();
   return `<section class="pl ab-open">\n<div class="ab-say">\n${
     wordsOf(lead)}\n</div>\n<div class="ab-family">\n${family}\n</div>\n`
     + '</section>';

@@ -86,6 +86,8 @@ export function mountField(el: HTMLElement, o: FieldOptions = {},
       };
       const runner = await start(canvas, n,
         rect.width / Math.max(rect.height, 1), lost);
+      // removed while the GPU was starting: end it, start no loop
+      if (s.gone) { runner.dispose(); canvas.remove(); return true; }
       s.runner = runner; s.canvas = canvas;
       s.drive = drive(el, canvas, runner, env, n, log);
       set(r, "feature test passed");

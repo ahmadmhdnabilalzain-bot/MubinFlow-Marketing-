@@ -7,9 +7,12 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export const NOTES_DIR = 'org/motion-notes';
-const ROOT = new URL('../../', import.meta.url).pathname;
+// a path, not new URL('../../'): the app's bundler reads that as a file
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)),
+  '..', '..');
 const RULES = JSON.parse(fs.readFileSync(path.join(ROOT,
   'org/motion-note-rules.json'), 'utf8'));
 /** The shared video sheet (LEDGER 4oy, 4oz): org/video-sheet.json. */

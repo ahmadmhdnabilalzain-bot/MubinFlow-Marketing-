@@ -33,7 +33,9 @@ export async function marketingAllowByRelease(
     if (!OPEN.includes(a.state) || !r) continue;
     if (a.allowedBy.by === "person" && a.allowedBy.release === r.id) continue;
     const put = await s.replace(client, "action", { ...a,
-      state: a.state === "held" ? "stored" : a.state,
+      // a send stays held: the tool sends it, never the action worker
+      state: a.state === "held" && a.payload.type !== "send" ? "stored"
+        : a.state,
       allowedBy: { by: "person", release: r.id } }, got.version);
     if (!put.ok) return marketingActRefuse("store-failed", put.message);
   }

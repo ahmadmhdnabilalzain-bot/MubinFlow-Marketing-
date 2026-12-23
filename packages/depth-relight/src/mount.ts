@@ -1,6 +1,7 @@
 // Mounts the relight on a canvas. The pointer, the lights and the
 // settings can change at any time; each change draws one frame. With
-// no WebGL2 the photo is drawn as it is (mode "still").
+// no WebGL2, or once the context is taken away, the photo is drawn as
+// it is (mode "still").
 import {
   FRAGMENT, VERTEX, packLights, settingsUniforms,
 } from "./shader";
@@ -57,6 +58,18 @@ function still(canvas: HTMLCanvasElement, image: MarketingRaster): Relight {
     setSettings: none, stop: none };
 }
 
+/** A canvas that went to WebGL takes no 2D context: a new one takes
+ * its place, with its attributes, and the old context is let go. */
+function replaced(canvas: HTMLCanvasElement,
+  gl: WebGL2RenderingContext): HTMLCanvasElement {
+  const next = document.createElement("canvas");
+  for (const a of Array.from(canvas.attributes))
+    next.setAttribute(a.name, a.value);
+  canvas.replaceWith(next);
+  gl.getExtension("WEBGL_lose_context")?.loseContext();
+  return next;
+}
+
 /** Draws `image` lit by its `depth` map; `depth` has the image's size. */
 export function mountRelight(canvas: HTMLCanvasElement,
   image: MarketingRaster, depth: DepthMap,
@@ -65,12 +78,14 @@ Relight {
   const gl = canvas.getContext("webgl2", { preserveDrawingBuffer: true,
     premultipliedAlpha: false });
   if (!gl) return still(canvas, image);
+  let prog: WebGLProgram;
+  try { prog = compile(gl); }
+  catch { return still(replaced(canvas, gl), image); }
   // Sized to the picture first, so an unstyled canvas measures as it.
   canvas.width = image.width; canvas.height = image.height;
   const size = backingSize(image,
     { width: canvas.clientWidth, height: canvas.clientHeight });
   canvas.width = size.width; canvas.height = size.height;
-  const prog = compile(gl);
   gl.useProgram(prog); gl.viewport(0, 0, size.width, size.height);
   const buf = gl.createBuffer();
   gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -104,11 +119,36 @@ Relight {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
   draw();
-  return { mode: "webgl2",
-    setPointer(p) { st = { ...st, pointer: p }; draw(); },
-    setLights(l) { st = { ...st, lights: l }; draw(); },
-    setSettings(s) { st = { ...st, ...s }; draw(); },
-    stop() { gl.getExtension("WEBGL_lose_context")?.loseContext(); } };
+  return live(canvas, gl, image, (change) => {
+    st = { ...st, ...change };
+    draw();
+  });
+}
+
+/** The running relight, which turns into the flat photo if the browser
+ * takes its context. */
+function live(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext,
+  image: MarketingRaster,
+  apply: (change: Partial<Settings> & { pointer?: Pointer;
+    lights?: readonly Light[] }) => void): Relight {
+  let off = false;
+  const lost = (e: Event) => {
+    e.preventDefault();
+    if (off) return;
+    off = true;
+    still(replaced(canvas, gl), image);
+  };
+  canvas.addEventListener?.("webglcontextlost", lost);
+  const change: typeof apply = (c) => { if (!off) apply(c); };
+  return { get mode() { return off ? "still" as const : "webgl2" as const; },
+    setPointer: (p) => change({ pointer: p }),
+    setLights: (l) => change({ lights: l }),
+    setSettings: (s) => change(s),
+    stop() {
+      off = true;
+      canvas.removeEventListener?.("webglcontextlost", lost);
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
+    } };
 }
 
 /** Follows the pointer over `target`: -1..1 from its centre, eased,

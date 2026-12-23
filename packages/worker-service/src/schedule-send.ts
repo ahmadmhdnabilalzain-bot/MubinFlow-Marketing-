@@ -20,14 +20,16 @@ export async function syncPosts(r: Run): Promise<void> {
   for (const [id, sent] of Object.entries(r.s.sent)) {
     if (sent.postId) continue;
     const got = await r.e.records.get<PostResult>(POSTS, postKey(r, id));
-    if (!got) continue;
+    // an earlier try's answer is not this one's
+    if (!got || (got.attempt ?? 0) < (r.s.attempts[id] ?? 0)) continue;
     if (got.state === "posted") sent.postId = got.postId ?? id;
     else {
       delete r.s.sent[id];
       r.s.attempts[id] = (r.s.attempts[id] ?? 0) + 1;
       r.s.held[id] = got.reasons ?? ["refused"];
       await tell(r, `held/${id}/${r.s.attempts[id]}`, say.held(id,
-        "it did not pass our checks"));
+        r.s.held[id]!.includes("send-failed") ? "we could not send it yet"
+          : "it did not pass our checks"));
     }
   }
 }
@@ -39,13 +41,15 @@ export async function syncPosts(r: Run): Promise<void> {
 export async function runPostUnit(e: JobEnv, p: SchedulePorts,
   client: string, order: string, body: PostPayload, at: string):
   Promise<"posted"> {
-  const put = (v: PostResult) => e.records.put(POSTS, postKey(
-    { client, order }, body.piece), v);
+  const key = postKey({ client, order }, body.piece);
+  const put = (v: PostResult) => e.records.put(POSTS, key,
+    { ...v, attempt: body.attempt });
   const refuse = async (reasons: string[]): Promise<never> => {
     await put({ state: "failed", at, reasons });
     throw new Error(`post refused: ${reasons.join(", ")}`);
   };
   const cfg = await p.config(client, order);
+  if (cfg.closed) return refuse(["order-closed"]);
   const s = await e.records.get<ScheduleState>(COLL, `${client}/${order}`);
   const x = (await p.content(client, order)).find((c) => c.id === body.piece);
   if (!s || !x || !s.planned[body.piece] || !s.approvals[body.piece]) {
@@ -62,7 +66,7 @@ export async function runPostUnit(e: JobEnv, p: SchedulePorts,
       zernioPlatform(body.platform), accountId: body.accountId }],
   scheduledFor: s.planned[body.piece]!.publishAt, aiGenerated: x.aiMade,
   alsoStory: true,
-  mediaItems: m.items };
+  mediaItems: m.items, approval: { at: s.approvals[body.piece]!.at } };
   let settings: Record<string, unknown> | undefined;
   if (body.platform === "tiktok") {
     const dry = async (ts: Record<string, unknown>) => {

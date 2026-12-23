@@ -4,7 +4,9 @@
 // the client has said so far. Answers are kept in the intake.
 import { marketingQuestionsView } from "@payroll/engine/marketing";
 import type { Seat } from "../seat";
-import { catalogue, seatFor, yes, type Result } from "./common";
+import { catalogue, no, seatFor, yes, type Result }
+  from "./common";
+import { heldIntake } from "./held-intake";
 import { parseNotes } from "./mine-notes";
 
 export type QuestionRow = { field: string; ask: string; why: string;
@@ -24,11 +26,12 @@ export async function questionsOf(seat: Seat, client: string):
     store.list(client, "document", (d) =>
       d.envelope.artifact === "client-brief"
       && SIGNED.includes(d.envelope.status)),
-    store.get(client, "intake", client)]);
+    heldIntake(s.value, client)]);
+  if (!intake.ok) return no("internal-error", intake.message);
   const top = docs.ok ? docs.records.map((r) => r.record)
     .sort((a, b) => b.envelope.version - a.envelope.version)[0] : undefined;
   if (!top) return yes(null);
-  const have = parseNotes(intake.ok ? intake.record.notesData : "")
+  const have = parseNotes(intake.record?.notesData ?? "")
     .answers;
   const groups = marketingQuestionsView(top.body).map((g) => ({
     group: g.group, questions: g.questions.map((q) => ({ field: q.field,

@@ -33,6 +33,8 @@ export function mountSequence(canvas: HTMLCanvasElement,
   const ctx = canvas.getContext("2d");
   const cache = new Map<number, HTMLImageElement>();
   const pending = new Set<number>();
+  const failed = new Set<number>();
+  let asked = 0;
   const wanted = pickFrames(o.count, form === "phone" ? 2 : 1);
   let alive = true, shown = -1;
   const fit = () => {
@@ -54,15 +56,20 @@ export function mountSequence(canvas: HTMLCanvasElement,
     ctx.drawImage(im, r.x, r.y, r.w, r.h);
   };
   const fetchFrame = (i: number) => {
-    if (cache.has(i) || pending.has(i) || !alive) return;
+    if (cache.has(i) || pending.has(i) || failed.has(i) || !alive) return;
     pending.add(i);
-    load(o.src(i)).then((im) => { if (alive) cache.set(i, im); },
-      () => undefined).finally(() => pending.delete(i));
+    load(o.src(i)).then((im) => {
+      if (!alive) return;
+      cache.set(i, im);
+      draw(asked); // it may be the frame the reader stopped on
+    }, () => { failed.add(i); }).finally(() => pending.delete(i));
   };
   fit();
   const first = form === "still" ? (o.stillFrame ?? o.count - 1) : 0;
-  load(o.src(first)).then((im) => { cache.set(first, im); draw(first); },
-    () => undefined);
+  asked = first;
+  pending.add(first);
+  load(o.src(first)).then((im) => { cache.set(first, im); draw(asked); },
+    () => { failed.add(first); }).finally(() => pending.delete(first));
   if (form === "still") {
     return { form, loaded: () => cache.size,
       dispose: () => { alive = false; } };
@@ -73,6 +80,7 @@ export function mountSequence(canvas: HTMLCanvasElement,
     const want = wanted[frameIndex(p, wanted.length)]!;
     const span = (o.ahead ?? 6) * (degraded ? 1 : 2);
     wanted.forEach((f) => { if (Math.abs(f - want) <= span) fetchFrame(f); });
+    asked = want;
     draw(want);
   });
   const onSize = () => { fit(); };

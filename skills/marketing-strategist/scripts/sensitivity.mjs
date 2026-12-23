@@ -13,6 +13,16 @@ function compile(formula, names) {
   for (const n of names) {
     if (!/^[A-Za-z_]\w*$/.test(n)) throw new Error(`bad name ${n}`);
   }
+  // Arithmetic on the named inputs only: the model file is data, not code.
+  const rest = String(formula)
+    .replace(/Math\.(min|max|abs|round|floor|ceil|sqrt|pow|exp|log)\b/g, ' ')
+    .replace(/\b\d+(\.\d+)?(e[+-]?\d+)?\b/gi, ' ');
+  const words = rest.match(/[A-Za-z_]\w*/g) ?? [];
+  const signs = rest.replace(/[A-Za-z_]\w*/g, ' ');
+  if (words.some((w) => !names.includes(w))
+    || !/^[\s+\-*/%(),<>=?:]*$/.test(signs)) {
+    throw new Error(`formula may only use the inputs: ${formula}`);
+  }
   return new Function(...names, `return (${formula});`);
 }
 

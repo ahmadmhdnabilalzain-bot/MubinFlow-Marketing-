@@ -3,8 +3,11 @@
 // signed-in person's session, so every rule the services hold holds
 // here; the answer comes back as a note in the address, in the
 // service's own words.
+import { MARKETING_SILENCE_DEFAULT_HOURS }
+  from "@payroll/engine/marketing";
 import { periodOf } from "../../lib/period";
 import { withoutBase } from "../../lib/base-path";
+import { safePath } from "../../lib/safe-path";
 import { randomUUID } from "node:crypto";
 import { redirect } from "next/navigation";
 import { POSTING } from "../../lib/platforms";
@@ -13,6 +16,7 @@ import { marketingRequestRevision } from
 import { tooLong } from "@payroll/marketing-client-api/limits";
 import { composeNotes, parseNotes } from "../../server/data/mine-notes";
 import { saveAnswersOf } from "../../server/data/mine-answers";
+import { heldIntake } from "../../server/data/held-intake";
 import { helpRaise } from "../../server/data/help";
 import { kit } from "../../server/host";
 import { requireClientPerson } from "../../server/seat";
@@ -21,6 +25,10 @@ import { services } from "../../server/services";
 type Said = { ok: boolean; code?: string; message?: string };
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const list = (f: FormData, k: string) => f.getAll(k).map(String);
+
+/** The page to return to, never anywhere outside the application. */
+const local = (u: URL) =>
+  safePath(withoutBase(u.pathname), "/client") + u.search;
 
 function back(to: string, said: Said): never {
   const u = new URL(to, "http://x");
@@ -32,7 +40,7 @@ function back(to: string, said: Said): never {
     // the service's own reason stays out of the address: the client
     // reads only the plain line of the code
   }
-  redirect(withoutBase(u.pathname) + u.search);
+  redirect(local(u));
 }
 
 async function seatOf() {
@@ -67,7 +75,9 @@ export async function saveFiles(f: FormData) {
   if (website || notes) {
     // the notes box holds the client's own words; the business step's
     // line and the answers to questions are kept beside them
-    const held = await readNotes(seat.client);
+    const g = await heldIntake(await kit(), seat.client);
+    if (!g.ok) back(to, { ok: false, code: "store-failed" });
+    const held = parseNotes(g.record?.notesData ?? "");
     const composed = composeNotes({ ...held, notes });
     if (tooLong(composed, "setupNotes")) back(to, TOO_LONG);
     const d = await s.intake.saveDetails({ ...base,
@@ -91,11 +101,6 @@ export async function saveFiles(f: FormData) {
   if (files.length === 0) back(to, { ok: true });
   const a = await s.intake.attach({ ...base, files });
   back(to, a);
-}
-
-async function readNotes(client: string) {
-  const g = await (await kit()).ports.store.get(client, "intake", client);
-  return parseNotes(g.ok ? g.record.notesData : "");
 }
 
 /** The answers to the questions for the client, kept in the intake. */
@@ -154,7 +159,8 @@ export async function savePeople(f: FormData) {
     if (!r.ok) back(to, r);
   }
   const raw = text(f, "silence");
-  const hours = raw === "never" ? null : raw === "" ? 24 : Number(raw);
+  const hours = raw === "never" ? null : Math.max(
+    Number(raw) || 0, MARKETING_SILENCE_DEFAULT_HOURS);
   back(to, await s.setup.saveSilence({ ...base, hours }));
 }
 
@@ -241,6 +247,13 @@ export async function approvePiece(f: FormData) {
       hash: text(f, "hash") }] }));
 }
 
+/** No to a held message: it is not sent. */
+export async function declineSend(f: FormData) {
+  const { s, base } = await seatOf();
+  back(text(f, "to") || "/client/waiting", await s.queue.decline({
+    ...base, action: text(f, "action") }));
+}
+
 /** Ends a platform's link: the connector forgets the credential. */
 export async function disconnectPlatform(f: FormData) {
   const { seat } = await seatOf();
@@ -265,5 +278,5 @@ export async function sendHelp(f: FormData) {
   const u = new URL(to, "http://x");
   u.searchParams.set("help", r.ok ? (r.value.offers ? "assisted" : "sent")
     : "failed");
-  redirect(withoutBase(u.pathname) + u.search);
+  redirect(local(u));
 }

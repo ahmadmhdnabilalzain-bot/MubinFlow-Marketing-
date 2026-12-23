@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import {
-  callKey, importLines, readSpend, REPO, utcDay,
+  callKey, importLines, keysOf, readSpend, REPO, utcDay,
 } from "./spend.mjs";
 
 /** One row a call: the latest line of each callId (a closing line
@@ -70,11 +70,12 @@ export function committedUsage(repo = REPO) {
     .map((l) => ({ line: JSON.parse(l), source })));
 }
 
-/** The usage lines whose callId has no spend line. */
+/** The usage lines with no spend line of the same call and outcome: a
+ * pending line alone does not stand for the line that closed it. */
 export function missing(items, rows) {
-  const have = new Set(rows.map((r) => r.callId));
+  const have = keysOf(rows);
   return items.filter(({ line, source }) =>
-    !have.has(callKey(line, source)));
+    !have.has(`${callKey(line, source)} ${line.outcome}`));
 }
 
 export { importLines, readSpend };

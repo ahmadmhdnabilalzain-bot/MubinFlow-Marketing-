@@ -12,6 +12,8 @@ import { kindOf } from './pages/kind.mjs';
 import { indexFooter } from './blocks/footer.mjs';
 import { formSection } from './form.mjs';
 import { stageHero } from './stage.mjs';
+import { storyHome } from './story/home.mjs';
+import { storyCss, toldHome } from './story/styles.mjs';
 import { stageBelow, stageClose } from './stage-scenes.mjs';
 import { vars } from './theme.mjs';
 import { composed } from './pages/index.mjs';
@@ -147,6 +149,11 @@ function body(page, lang, plan, ctx) {
     p.about = ctx.first.groups.map((g, i) => linkOf(`/${keyOf(g.product.en
       .split(' - ').pop())}`, lang, ctx) ?? p.links[i]);
     p.count = (group) => homeCount(group, ctx);
+    if (toldHome(ctx)) {
+      return storyHome(doc, { ...p, stories: ctx.stories, words: ctx.words,
+        english: page.doc.en.sections, lines: Object.assign({},
+          ...ctx.first.groups.map((g) => g.lines)) }, ctx.home);
+    }
     return [stageHero(doc.lead, p),
       // the English copy decides each section's shape for both languages
       stageBelow(doc.sections, { ...p, english: page.doc.en.sections },
@@ -199,8 +206,9 @@ export function renderPage(page, lang, plan, ctx) {
   const fit = (c) => (lang === 'ar' ? arabicCss(oneScale(c))
     : oneScale(c));
   const css = [vars(ctx.theme), fs.readFileSync(BASE, 'utf8'),
-    ...(page.key === 'home' && ctx.first
+    ...(page.key === 'home' && ctx.first && !toldHome(ctx)
       ? STAGE.map((f) => fs.readFileSync(f, 'utf8')) : []),
+    storyCss(page, ctx),
     composed(page, lang, ctx, (d) => linkOf(d, lang, ctx))?.css ?? '',
     blockCss(placedOn(page, plan, ctx), ctx.theme, ctx.footer,
       ctx.direction),

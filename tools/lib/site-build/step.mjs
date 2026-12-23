@@ -90,17 +90,19 @@ export async function copyAssets(out, files, brand) {
 /** One seat call through the five-step loop; a cached draft is replayed
  * free, so a held review never pays for the draft twice. */
 export function loopAsk(ctx, deps) {
-  return async ({ task, unit, files, draft }) => {
+  return async ({ task, unit, files, draft, onDraft }) => {
     const asked = async (c) => {
       if (c.step === 'draft' && draft) return { text: draft, costUsd: 0,
         model: c.model };
       // `segments` are the loop's own, passed through to the ask
-      return withUsage({ job: ctx.jobNumber,
+      const said = await withUsage({ job: ctx.jobNumber,
         step: `website-build-${unit}-${c.step}`, role: ROLE,
         service: 'website', root: deps.jobsRoot, spend: ctx.order.spend },
       () => (deps.ask ?? claudeAsk)({ ...c, unit,
         files: c.step === 'draft' ? [...(c.files ?? []), ...files]
           : c.files, system: `${SYSTEM}\n\n${c.system}` }));
+      if (c.step === 'draft' && said.text) onDraft?.(said.text);
+      return said;
     };
     return generateWith({ actions: ACTIONS,
       id: `${ctx.jobNumber}:website-build:${unit}`,
@@ -140,7 +142,8 @@ export async function siteStep(ctx, concept, deps, gates) {
     cache: workCache(path.join(dirOf(ctx.file), 'site-work')),
     ask: loopAsk(ctx, deps), check: gates.check, textCheck: gates.textCheck,
     origin: deps.origin, brand, hero: gates.hero(out, brand),
-    board: boardOf(ctx.order), qa: deps.qa, layout: deps.layout,
+    board: boardOf(ctx.order), brandDir: deps.brandDir, qa: deps.qa,
+    layout: deps.layout,
     harden: deps.harden, look: deps.look ?? shoot });
   if (!r.ok) {
     // refused pages are set aside to troubleshoot, never left in `build`

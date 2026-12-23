@@ -13,6 +13,7 @@ import { ffmpeg } from "./ff";
 import type { LayerFile } from "./blender-job";
 import { findBlenderPython } from "./blender";
 import type { Timeline } from "./timeline";
+import { ffLimit } from "../../../tools/lib/ff-limit.mjs";
 
 const run = promisify(execFile);
 const MATTE = path.join(path.dirname(new URL(import.meta.url).pathname),
@@ -52,7 +53,8 @@ export async function studioLayers(t: Timeline, work: string,
     const png = path.join(dir, "png");
     fs.mkdirSync(png, { recursive: true });
     await run(py, ["-I", MATTE, "--", movies[0] as string, movies[1] as
-      string, png, String(t.canvas.width), String(t.canvas.height)]);
+      string, png, String(t.canvas.width), String(t.canvas.height)],
+    ffLimit(py, [], l.seconds));
     const n = Math.round(l.seconds * t.canvas.fps);
     out[l.id] = { kind: "sequence", files: fs.readdirSync(png).sort()
       .slice(0, n).map((f) => path.join(png, f)) };

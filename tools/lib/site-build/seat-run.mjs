@@ -20,8 +20,10 @@ export async function seatDesign(unit, { ask, cache }) {
     const have = cache.read(unit.unit, task);
     let said = have.content ? { content: have.content } : null;
     if (!said) {
+      // kept the moment it arrives: a review that then fails never loses it
+      const onDraft = (draft) => cache.write(unit.unit, task, { draft });
       said = await ask({ task, unit: unit.unit, files: unit.files ?? [],
-        draft: have.draft });
+        draft: have.draft, onDraft });
       cost += said.costUsd ?? 0;
       cache.write(unit.unit, task, { draft: said.draft ?? said.content,
         ...(said.held ? {} : { content: said.content }) });

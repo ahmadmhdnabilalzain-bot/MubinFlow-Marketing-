@@ -8,7 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { GOOGLE_HOSTS } from "./gemini-door.mjs";
 import {
-  VENDOR_HOSTS, vendorEstimate, vendorRow,
+  VENDOR_HOSTS, vendorActual, vendorEstimate, vendorRow,
 } from "./usage-vendors.mjs";
 import {
   anthropicActual, anthropicBatchActual, anthropicBatchSubmitted,
@@ -68,7 +68,7 @@ export { usd };
 
 /** The request as the meter reads it: the host's provider, the path,
  * and the body as text and as JSON (null when it is not JSON). */
-export function readRequest(url, method, body) {
+export function readRequest(url, method, body, meter) {
   const u = new URL(url);
   const provider = PAID_HOSTS[u.hostname];
   if (!provider) return null;
@@ -79,7 +79,7 @@ export function readRequest(url, method, body) {
     try { json = JSON.parse(body); } catch { json = null; }
   }
   return { provider, method: method.toUpperCase(), path: u.pathname,
-    json, bytes };
+    json, bytes, ...(meter ? { meter } : {}) };
 }
 
 /** Whether the request spends money, by the provider's own routes. */
@@ -119,6 +119,7 @@ export function modelOf(r) {
   }
   if (r.provider === "elevenlabs") {
     if (/speech-to-text/.test(r.path)) return "scribe_v3";
+    if (isDub(r)) return r.meter?.model ?? "dubbing_v2";
     return r.json?.model_id ?? r.path.split("/").filter(Boolean)[1]
       ?? "unknown";
   }
@@ -203,8 +204,24 @@ function scribeEstimate(r) {
     units: { seconds: secs }, rows: [row], basis: "estimate" };
 }
 
+const isDub = (r) => /\/dubbing\//.test(r.path);
+
+/** Dubbing is by the minute of the film and the language. The request
+ * holds neither, so the caller says them: `languages` is what this call
+ * buys (the first one is in the project's charge). */
+function dubEstimate(r, model) {
+  const row = `elevenlabs/${model}`;
+  const p = priceRow(row);
+  if (!p) return { micros: null, units: {}, rows: [], basis: "no-row" };
+  const seconds = r.meter?.seconds ?? 60;
+  const languages = r.meter?.languages ?? 1;
+  return { micros: p.micros * Math.ceil(seconds / 60) * languages,
+    units: { seconds, languages }, rows: [row], basis: "estimate" };
+}
+
 function elevenEstimate(r, model) {
   if (/speech-to-text/.test(r.path)) return scribeEstimate(r);
+  if (isDub(r)) return dubEstimate(r, model);
   const j = r.json ?? {};
   if (typeof j.text === "string") {
     const row = `elevenlabs/${model}`;
@@ -254,14 +271,15 @@ function falScribeEstimate(r, row) {
 /** Speech and dubbing on fal (packages/media-gen fal-speech.ts): speech
  * by the character of the body's text; a dub by the second of film. The
  * body holds the film as a data address, so its seconds are not known
- * here: the most a film the media path takes (30 s) is held and filed
+ * here: the caller says them, else the 30 s the media path takes is filed
  * (a figure, never "unknown"). */
 function falVoiceEstimate(r, model) {
   const row = `fal/${model}`;
   const p = priceRow(row);
   if (!p) return { micros: null, units: {}, rows: [], basis: "no-row" };
   if (/dubbing/.test(model)) {
-    return { micros: p.micros * 30, units: { seconds: 30 },
+    const secs = r.meter?.seconds ?? 30;
+    return { micros: p.micros * secs, units: { seconds: secs },
       rows: [row], basis: "estimate" };
   }
   const n = String(r.json?.text ?? "").length;
@@ -400,6 +418,8 @@ export function readAnswer(r, e, status, headers, body) {
   const requestId = headers["x-request-id"] ?? headers["request-id"]
     ?? j?.responseId ?? j?.request_id ?? j?.id ?? null;
   if (!ok) return { micros: null, units: e.units, requestId };
+  const read = vendorActual(r, e, j);
+  if (read) return { ...read, requestId };
   if (r.provider === "google") {
     const a = isInteractionsCreate(r)
       ? interactionAnswer(e, j, priceRow, rowModel)

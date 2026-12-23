@@ -8,6 +8,7 @@ import { scaleTo } from "./picture-encode";
 import type {
   BrandColour, ColourCheck, PictureBounds,
 } from "./picture-types";
+import { ffLimit } from "../../../tools/lib/ff-limit.mjs";
 
 const exec = promisify(execFile);
 
@@ -21,9 +22,10 @@ export const DEFAULT_BOUNDS: PictureBounds = {
 export async function rawRgb(file: string, w: number, h: number,
   scale: boolean): Promise<Buffer> {
   const vf = (scale ? scaleTo(w, h) + "," : "") + "format=rgb24";
-  const r = await exec("ffmpeg", ["-v", "error", "-i", file, "-vf", vf,
-    "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
-  { encoding: "buffer", maxBuffer: 1 << 29 });
+  const args = ["-v", "error", "-i", file, "-vf", vf, "-frames:v", "1",
+    "-f", "rawvideo", "-pix_fmt", "rgb24", "-"];
+  const r = await exec("ffmpeg", args, { encoding: "buffer",
+    maxBuffer: 1 << 29, ...ffLimit("ffmpeg", args) });
   return r.stdout as Buffer;
 }
 

@@ -12,7 +12,7 @@ our two products and what we aim for.">
 <link rel="alternate" hreflang="x-default"
 href="https://mubinflow.ae/en/about.html">
 <style>
-:root{--bg:#10151C;--raised:#20252b;--ink:#F4F6F8;--muted:#a4a7ab;--line:#393e44;--accent:#F7C948;--accent-ink:#10151C;--glow:#61542b;color-scheme:dark}
+:root{--bg:#10151C;--raised:#20252b;--ink:#F4F6F8;--muted:#a4a7ab;--line:#393e44;--accent:#f7c948;--accent-ink:#10151C;--glow:#61542b;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -49,7 +49,11 @@ color:var(--muted)}
 .nav a[aria-current=page]{color:var(--ink);
 border-block-end:2px solid var(--accent)}
 .lang{border:1px solid var(--line);border-radius:99px;padding-inline:1rem}
-.nm{white-space:nowrap}
+/* a product name: one box that moves whole, broken after its dash only
+   when the box is narrower than the name */
+.nm,.nm>span{display:inline-block;max-inline-size:100%;
+text-decoration:inherit}
+.nm>span:first-child{white-space:nowrap}
 .acts{display:flex;flex-wrap:wrap;gap:1rem;margin-block-start:1.75rem}
 .btn{display:inline-flex;align-items:center;min-height:52px;
 padding:.5rem 1.5rem;border-radius:99px;text-decoration:none;font-weight:600;
@@ -127,6 +131,19 @@ color:var(--muted);font-size:1rem;font-variant-numeric:tabular-nums}
 .foot .wrap{display:grid;gap:1.25rem}
 .foot .nav{margin-inline-start:0}
 .foot p{margin:0}
+/* one footer on every page, on twelve columns: the client's lines at the
+   start, the links and accounts at the end */
+@media(min-width:64rem){
+.foot .wrap{grid-template-columns:repeat(12,minmax(0,1fr));
+gap:.5rem 2rem;align-items:center}
+.foot p{grid-column:1/7}
+.foot p:first-of-type{grid-row:1}
+.foot p:last-of-type{grid-row:2}
+.foot p:only-of-type{grid-row:1/span 2}
+.foot .wrap>:is(.nav,.social){grid-column:7/-1;justify-self:end}
+.foot .wrap>.nav{grid-row:1}
+.foot .wrap>.social{grid-row:2}
+}
 /* the menu is a popover: always shown from 480px, behind a button below */
 .top .menu{display:none}
 .top .nav[popover]{display:flex;position:static;inset:auto;border:0;
@@ -200,6 +217,13 @@ min-height:44px;min-width:44px;color:var(--muted)}
 .social a:hover{color:var(--ink)}
 /* one run of text: a flex button sets a product name as its own column */
 .btn{display:inline-block;align-content:center;text-align:center}
+/* a phone's button holds one line where it can, else two even ones: its
+   type and sides give way first. Weighted to stand over a design
+   system's own button rules, which follow this sheet. */
+@media(max-width:40rem){
+:root body .btn{font-size:clamp(.875rem,3.6vw,1rem);padding-inline:.5rem;
+text-wrap:balance}
+}
 /* a phone reads the near part of a wide screen: its far side fades, so
 no word ends in a cut */
 @media(max-width:40rem){
@@ -216,22 +240,19 @@ picture:has(>source[media]) img.pp-rtl{mask-image:linear-gradient(to left,
 .top .nav a{padding-inline:.25rem;font-size:.95rem;white-space:nowrap}
 }
 
+.sty-about{margin:0;border-radius:16px;overflow:hidden;
+background:#f4f6f8;aspect-ratio:4/3;
+box-shadow:0 0 0 1px #5b6471,0 48px 80px -32px rgb(10 14 20/.64)}
+.sty-about picture{display:block;block-size:100%}
+.sty-about img{display:block;inline-size:100%;block-size:100%;
+object-fit:cover;object-position:50% 0}
+
 /* What every inner page shares: one hairline, one reading colour (a plain
-   value, so the contrast check reads it), and a footer on the same twelve
-   columns as the closing action above it. */
+   value, so the contrast check reads it) and the heading over a product's
+   questions. */
 :root{--line:#5b6471;--body:#c9ced6}
-@media(min-width:64rem){
-.foot .wrap{grid-template-columns:repeat(12,minmax(0,1fr));
-gap:.5rem 2rem;align-items:center}
-.foot p{grid-column:1/7}
-.foot p:first-of-type{grid-row:1}
-.foot p:last-of-type{grid-row:2}
-.foot p:only-of-type{grid-row:1/span 2}
-.foot :is(.nav,.social){grid-column:7/-1;justify-self:end}
-.foot .nav{grid-row:1}
-.foot .social{grid-row:2}
-}
-.sec::after{display:none}
+.pp-faq>h2{grid-column:1/-1;margin:0 0 2rem;
+font-size:clamp(1.75rem,3vw,2.5rem);color:var(--ink)}
 
 /* The calm pages: one opening each, on a plain ground. */
 .pl{position:relative;overflow:clip}
@@ -380,7 +401,7 @@ minmax(0,1fr)}
 @media(min-width:40.0625rem) and (max-width:63.99rem){
 .pp-row{display:flex;gap:1rem;overflow-x:auto;align-items:flex-start;
 scroll-snap-type:x mandatory}
-.pp-row>*{flex:0 0 26rem;scroll-snap-align:start}
+.pp-row>*{flex:0 0 27rem;scroll-snap-align:start}
 }
 @media(prefers-reduced-motion:no-preference){
 @supports (animation-timeline:view()){
@@ -422,8 +443,12 @@ align-items:start}
 .ab-shot img{aspect-ratio:16/10;object-fit:contain;object-position:50% 0;
 background:#f4f6f8}
 .ab-shot.ab-mobile img{aspect-ratio:auto;background:none}
-.ab-one:has(.ab-mobile){inline-size:100%;max-inline-size:28rem;
-justify-self:center}
+/* one scene: the two stand on one lit bed, level top and bottom */
+.ab-family:has(.ab-mobile){background:var(--raised,#1a212b);gap:2rem;
+border:1px solid var(--line);border-radius:16px;padding:2rem 1rem}
+.ab-one:has(.ab-mobile){inline-size:100%;max-inline-size:30rem;
+justify-self:center;align-self:stretch;display:flex;flex-direction:column}
+.ab-shot.ab-mobile{flex:1;background:#f4f6f8}
 .ab-spread{display:grid;grid-template-columns:minmax(0,1fr);
 column-gap:2rem;padding:0 var(--edge)}
 .ab-is{border-block-start:1px solid var(--line);padding-block:3rem 4rem}
@@ -448,7 +473,8 @@ margin-block-start:2rem;
 color:var(--body)}
 .ab-aim .acts{margin-block-start:2.5rem}
 @media(min-width:48rem){
-.ab-family{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ab-family:not(:has(.ab-mobile)){grid-template-columns:repeat(2,
+minmax(0,1fr))}
 .ab-spread{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(min-width:64rem){
@@ -458,15 +484,13 @@ column-gap:4rem;align-items:start}
 .ab-say h1{grid-row:1/span 4}
 .ab-say>:not(h1){grid-column:2}
 /* the two stand under the words, each at a size it can be read */
-.ab-family{justify-content:center;column-gap:4rem}
-.ab-family:has(.ab-mobile){grid-template-columns:repeat(2,28rem)}
+.ab-family{justify-content:center;column-gap:4rem;padding-block:3rem}
+.ab-family{column-gap:2rem}
 .ab-aim{padding-block:8rem}
 }
-/* a tablet swipes the two, so each keeps a size it can be read at */
-@media(min-width:40.0625rem) and (max-width:63.99rem){
-.ab-family:has(.ab-mobile){display:flex;gap:1rem;overflow-x:auto;
-scroll-snap-type:x mandatory}
-.ab-family>.ab-one:has(.ab-mobile){flex:0 0 26rem;scroll-snap-align:start}
+@media(min-width:72rem){
+.ab-family:has(.ab-mobile){grid-template-columns:repeat(2,
+minmax(0,30rem))}
 }
 
 .top{border-block-end:0.5px solid color-mix(in srgb,var(--ink)
@@ -525,8 +549,12 @@ United Arab Emirates, builds all-in-one business solutions sector by sector.
 Each product is a complete system for one sector, made for UAE businesses of
 every size, small, mid-sized and large, with Arabic and English given equal
 standing.">
-<meta property="og:image" content="https://mubinflow.ae/assets/broker-home.png">
-<meta property="og:image:alt" content="MubinFlow">
+<meta property="og:image"
+content="https://mubinflow.ae/assets/share-en-about.jpg">
+<meta property="og:image:alt" content="MubinFlow: About us: complete systems,
+sector by sector">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="About us: complete business systems by
 sector, in Dubai">
@@ -536,9 +564,9 @@ Each product is a complete system for one sector, made for UAE businesses of
 every size, small, mid-sized and large, with Arabic and English given equal
 standing.">
 <meta name="twitter:image"
-content="https://mubinflow.ae/assets/broker-home.png">
+content="https://mubinflow.ae/assets/share-en-about.jpg">
 <script
-type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mubinflow.ae/#organization","name":"MubinFlow","url":"https://mubinflow.ae","brand":{"@id":"https://mubinflow.ae/#brand"}},{"@type":"Brand","@id":"https://mubinflow.ae/#brand","name":"MubinFlow"},{"@type":"WebSite","@id":"https://mubinflow.ae/#website","name":"MubinFlow","url":"https://mubinflow.ae/","inLanguage":["en","ar"],"publisher":{"@id":"https://mubinflow.ae/#organization"}},{"@type":"WebPage","@id":"https://mubinflow.ae/en/about.html#webpage","url":"https://mubinflow.ae/en/about.html","name":"About\u0020us:\u0020complete\u0020business\u0020systems\u0020by\u0020sector,\u0020in\u0020Dubai","description":"QuotesDone\u0020Technologies,\u0020in\u0020Dubai,\u0020United\u0020Arab\u0020Emirates,\u0020builds\u0020all-in-one\u0020business\u0020solutions\u0020sector\u0020by\u0020sector.\u0020Each\u0020product\u0020is\u0020a\u0020complete\u0020system\u0020for\u0020one\u0020sector,\u0020made\u0020for\u0020UAE\u0020businesses\u0020of\u0020every\u0020size,\u0020small,\u0020mid-sized\u0020and\u0020large,\u0020with\u0020Arabic\u0020and\u0020English\u0020given\u0020equal\u0020standing.","inLanguage":"en","isPartOf":{"@id":"https://mubinflow.ae/#website"},"publisher":{"@id":"https://mubinflow.ae/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MubinFlow","item":"https://mubinflow.ae/en/"},{"@type":"ListItem","position":2,"name":"About","item":"https://mubinflow.ae/en/about.html"}]}]}</script>
+type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://quotesdone-technologies.ae/#organization","name":"QuotesDone\u0020Technologies","url":"https://quotesdone-technologies.ae/","logo":"https://quotesdone-technologies.ae/apple-touch-icon.png","legalName":"QuotesDone\u0020Technologies","areaServed":"AE","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"identifier":{"@type":"PropertyValue","name":"DET\u0020Dubai\u0020Trader\u0020Licence","value":"1633275"},"sameAs":["https://www.instagram.com/quotesdone.technologies","https://www.linkedin.com/company/quotesdone/","https://www.tiktok.com/@quotesdone.technologies","https://youtube.com/@quotesdone.technologies","https://www.facebook.com/share/1Bm84ttJGy/"],"foundingDate":"2026-06-25","founder":{"@type":"Person","@id":"https://quotesdone-technologies.ae/#founder","name":"Ahmad\u0020Alzain","alternateName":"أحمد\u0020الزين","jobTitle":"Founder,\u0020QuotesDone\u0020Technologies","sameAs":["https://quotesdone-technologies.ae/company/"]},"contactPoint":{"@type":"ContactPoint","contactType":"customer\u0020service","availableLanguage":["en","ar"],"url":"https://mubinflow.ae/en/contact.html"},"brand":{"@id":"https://mubinflow.ae/#brand"}},{"@type":"Brand","@id":"https://mubinflow.ae/#brand","name":"MubinFlow","logo":"https://mubinflow.ae/icon-512.png"},{"@type":"WebSite","@id":"https://mubinflow.ae/#website","name":"MubinFlow","url":"https://mubinflow.ae/","inLanguage":["en","ar"],"publisher":{"@id":"https://quotesdone-technologies.ae/#organization"}},{"@type":"WebPage","@id":"https://mubinflow.ae/en/about.html#webpage","url":"https://mubinflow.ae/en/about.html","name":"About\u0020us:\u0020complete\u0020business\u0020systems\u0020by\u0020sector,\u0020in\u0020Dubai","description":"QuotesDone\u0020Technologies,\u0020in\u0020Dubai,\u0020United\u0020Arab\u0020Emirates,\u0020builds\u0020all-in-one\u0020business\u0020solutions\u0020sector\u0020by\u0020sector.\u0020Each\u0020product\u0020is\u0020a\u0020complete\u0020system\u0020for\u0020one\u0020sector,\u0020made\u0020for\u0020UAE\u0020businesses\u0020of\u0020every\u0020size,\u0020small,\u0020mid-sized\u0020and\u0020large,\u0020with\u0020Arabic\u0020and\u0020English\u0020given\u0020equal\u0020standing.","inLanguage":"en","isPartOf":{"@id":"https://mubinflow.ae/#website"},"publisher":{"@id":"https://quotesdone-technologies.ae/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MubinFlow","item":"https://mubinflow.ae/en/"},{"@type":"ListItem","position":2,"name":"About","item":"https://mubinflow.ae/en/about.html"}]}]}</script>
 <!-- mf-harden:start -->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -592,29 +620,21 @@ Arabic and English given equal standing.</p>
 </div>
 <div class="ab-family">
 <div class="ab-one">
-<figure class="pp-panel ab-shot ab-shot-1 ab-mobile pp-clean
-pp-phone"><picture><source media="(max-width:40rem)" width="1290" height="983"
-type="image/webp" srcset="/assets/broker-home-phone-half.webp 645w,
-/assets/broker-home-phone.webp 1290w" sizes="100vw"></source><source
-type="image/webp" srcset="/assets/broker-home-phone-half.webp 645w,
-/assets/broker-home-phone.webp 1290w" sizes="(max-width: 63.99rem) 100vw,
-60vw"></source><img src="/assets/broker-home-phone.png" width="1290"
-height="983" alt="About us: complete systems, sector by sector"
-fetchpriority="high" data-type="13" data-css="430"></picture></figure>
+<div class="sty-shot sty-card sty-about" dir="ltr"><picture><source
+type="image/webp" srcset="/assets/sty-broker-insurance-half.webp 1440w,
+/assets/sty-broker-insurance.webp 2880w" sizes="(min-width: 64rem) 44vw,
+100vw"></source><img src="/assets/sty-broker-insurance.webp" width="2880"
+height="1800" alt="About us: complete systems, sector by sector"
+fetchpriority="high"></picture></div>
 <p class="pp-demo">Example: demo with fictional data</p>
 </div>
 <div class="ab-one">
-<figure class="pp-panel ab-shot ab-shot-2 ab-mobile pp-clean
-pp-phone"><picture><source media="(max-width:40rem)" width="1194" height="2300"
-type="image/webp" srcset="/assets/marketing-content-calendar-phone-half.webp
-597w, /assets/marketing-content-calendar-phone.webp 1194w"
-sizes="100vw"></source><source type="image/webp"
-srcset="/assets/marketing-content-calendar-phone-half.webp 597w,
-/assets/marketing-content-calendar-phone.webp 1194w" sizes="(max-width:
-63.99rem) 100vw, 60vw"></source><img
-src="/assets/marketing-content-calendar-phone.png" width="1194" height="2300"
-alt="" role="presentation" data-type="12"
-data-css="398" fetchpriority="high"></picture></figure>
+<div class="sty-shot sty-card sty-about" dir="ltr"><picture><source
+type="image/webp" srcset="/assets/sty-marketing-dashboard-half.webp 864w,
+/assets/sty-marketing-dashboard.webp 1728w" sizes="(min-width: 64rem) 44vw,
+100vw"></source><img src="/assets/sty-marketing-dashboard.webp" width="1728"
+height="1620" alt="About us: complete systems, sector by sector"
+fetchpriority="high"></picture></div>
 <p class="pp-demo">Example: demo with fictional data</p>
 </div>
 </div>
@@ -625,24 +645,32 @@ data-css="398" fetchpriority="high"></picture></figure>
 <p>Most business software sells separate modules, such as sales, marketing and
 accounts. We start from the sector instead. Each product is designed to cover
 everything a business in that sector needs, bringing daily work and reporting
-into one system that connects with smart tools.</p>
+into one smart system, with less paperwork and less manual work.</p>
 </div>
 <div class="ab-is">
 <h2>Our two products</h2>
-<p><span class="ab-named"><span class="nm">MubinFlow - Insurance</span> Brokers
-brings a brokerage's sales, service, claims, finance and payroll into one
-system, with demos booked through Contact.</span> <span class="ab-named"><span
-class="nm">MubinFlow - Marketing</span> covers everything a company's marketing
-needs and starts in the client app. Its clients approve every piece of work and
-see what was done and its cost.</span></p>
+<p><span class="ab-named"><span class="nm" dir="ltr"><span>MubinFlow -</span>
+<span>Insurance Brokers</span></span> brings a brokerage's sales, service,
+claims, finance and payroll into one system, with demos booked through
+Contact.</span> <span class="ab-named"><span class="nm"
+dir="ltr"><span>MubinFlow -</span> <span>Marketing</span></span> covers
+everything a company's marketing needs and starts in the client app. Its clients
+approve every piece of work and see what was done and its cost.</span></p>
+</div>
+<div class="ab-is">
+<h2>Vision</h2>
+<p>We aim to be the strongest and most advanced software solution provider in
+the region. That aim shapes how we build: one sector at a time, each system
+complete for the people who run the business and the teams who work in it.</p>
 </div>
 </section>
 <section class="pl ab-aim">
-<h2>Vision</h2>
-<p><span class="ab-first">We aim to be the strongest and most advanced software
-solution provider in the region.</span> <span class="ab-rest">That aim shapes
-how we build: one sector at a time, each system complete for the people who run
-the business and the teams who work in it.</span></p>
+<h2>Our founder</h2>
+<p><span class="ab-first">Ahmad Alzain founded QuotesDone Technologies, the
+Dubai company behind our products, and he leads them.</span> <span
+class="ab-rest">He holds a B.Eng in Electronics and Communication and spent
+close to a decade in systems engineering, technical sales and procurement in the
+UAE and the wider region.</span></p>
 <div class="acts"><a class="btn" href="/en/contact.html">Contact our
 team</a></div>
 </section>

@@ -1,12 +1,33 @@
 #!/usr/bin/env node
 // Runs a test command with a temporary folder of its own and removes it
 // afterwards, so no test leaves folders behind, pass or fail. The exit
-// code is the command's. Usage: node tools/tmp.mjs <cmd> [args...]
-import { spawn } from 'node:child_process';
+// code is the command's. A run of tools tests also fails when it leaves
+// a tracked file changed. Usage: node tools/tmp.mjs <cmd> [args...]
+import { execFileSync, spawn } from 'node:child_process';
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const TOOLS_TEST = /(^|\/)tools\/[^/]+\.test\.mjs$/;
+
+/** Each tracked file that differs from the last commit, with a mark of
+ * what it holds now; empty outside a repository. */
+function dirty(root) {
+  let names;
+  try {
+    names = execFileSync('git', ['diff', '--name-only', '-z', 'HEAD'],
+      { cwd: root, encoding: 'utf8', stdio: 'pipe' }).split('\0');
+  } catch { return new Map(); }
+  return new Map(names.filter(Boolean).map((n) => {
+    const f = path.join(root, n);
+    return [n, fs.existsSync(f) && fs.statSync(f).isFile()
+      ? crypto.createHash('sha1').update(fs.readFileSync(f)).digest('hex')
+      : 'gone'];
+  }));
+}
 
 /** Runs `cmd` with TMPDIR set to a new folder under `base`; resolves to
  * the exit code once the folder is gone. The name is short, because a
@@ -29,6 +50,18 @@ export function withTmp(cmd, args, { base = os.tmpdir(), env = process.env,
   });
 }
 
+/** `withTmp`, and for a run of tools tests the tracked files it left
+ * changed: any of them fails the run. */
+export async function checked(cmd, args, { root = ROOT, ...opts } = {}) {
+  const held = args.some((a) => TOOLS_TEST.test(a));
+  const before = held ? dirty(root) : new Map();
+  const code = await withTmp(cmd, args, opts);
+  const after = held ? dirty(root) : new Map();
+  const changed = [...new Set([...before.keys(), ...after.keys()])]
+    .filter((n) => before.get(n) !== after.get(n));
+  return { code: code || (changed.length ? 1 : 0), changed };
+}
+
 if (process.argv[1]
   && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const [cmd, ...args] = process.argv.slice(2);
@@ -36,5 +69,9 @@ if (process.argv[1]
     console.error('usage: node tools/tmp.mjs <cmd> [args...]');
     process.exit(2);
   }
-  process.exitCode = await withTmp(cmd, args);
+  const { code, changed } = await checked(cmd, args);
+  for (const n of changed) {
+    console.error(`a tools test left a tracked file changed: ${n}`);
+  }
+  process.exitCode = code;
 }

@@ -81,9 +81,13 @@ export type Order = {
   state: OrderState;
   /** The payment door's own reference; never card data. */
   payRef?: string;
+  /** The door's hosted page for that reference. */
+  payUrl?: string;
   placedAt: string;
   paidAt?: string;
   deliveredAt?: string;
+  /** The cancelled order's stock has been put back. */
+  stockReleased?: boolean;
 };
 
 export type Result<T> =

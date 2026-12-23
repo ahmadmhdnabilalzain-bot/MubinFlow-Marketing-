@@ -1,3 +1,4 @@
+import { nameAs } from "./name";
 // Split text by word, line or character without ever cutting a joined
 // script. Arabic letters change shape by their neighbours, so for any
 // text with cursive letters the finest cut is the word.
@@ -117,14 +118,14 @@ export function splitElement(el: HTMLElement, want: SplitMode): Split {
   const text = (el.textContent ?? "").trim();
   const original = el.innerHTML;
   const mode = effectiveMode(text, want);
-  el.setAttribute("aria-label", text);
+  const unname = nameAs(el, text);
   const parts = mode === "chars" ? charSpans(el, text) :
     mode === "lines" ? lineSpans(el, text) : wordSpans(el, text);
   return {
     parts, mode,
     revert: () => {
       el.innerHTML = original;
-      el.removeAttribute("aria-label");
+      unname();
     },
   };
 }

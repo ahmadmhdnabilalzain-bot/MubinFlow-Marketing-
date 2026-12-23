@@ -14,7 +14,7 @@ href="https://mubinflow.ae/ar/marketing.html">
 <link rel="alternate" hreflang="x-default"
 href="https://mubinflow.ae/en/marketing.html">
 <style>
-:root{--bg:#10151C;--raised:#20252b;--ink:#F4F6F8;--muted:#a4a7ab;--line:#393e44;--accent:#F7C948;--accent-ink:#10151C;--glow:#61542b;color-scheme:dark}
+:root{--bg:#10151C;--raised:#20252b;--ink:#F4F6F8;--muted:#a4a7ab;--line:#393e44;--accent:#f7c948;--accent-ink:#10151C;--glow:#61542b;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
@@ -51,7 +51,11 @@ color:var(--muted)}
 .nav a[aria-current=page]{color:var(--ink);
 border-block-end:2px solid var(--accent)}
 .lang{border:1px solid var(--line);border-radius:99px;padding-inline:1rem}
-.nm{white-space:nowrap}
+/* a product name: one box that moves whole, broken after its dash only
+   when the box is narrower than the name */
+.nm,.nm>span{display:inline-block;max-inline-size:100%;
+text-decoration:inherit}
+.nm>span:first-child{white-space:nowrap}
 .acts{display:flex;flex-wrap:wrap;gap:1rem;margin-block-start:1.75rem}
 .btn{display:inline-flex;align-items:center;min-height:52px;
 padding:.5rem 1.5rem;border-radius:99px;text-decoration:none;font-weight:600;
@@ -129,6 +133,19 @@ color:var(--muted);font-size:1rem;font-variant-numeric:tabular-nums}
 .foot .wrap{display:grid;gap:1.25rem}
 .foot .nav{margin-inline-start:0}
 .foot p{margin:0}
+/* one footer on every page, on twelve columns: the client's lines at the
+   start, the links and accounts at the end */
+@media(min-width:64rem){
+.foot .wrap{grid-template-columns:repeat(12,minmax(0,1fr));
+gap:.5rem 2rem;align-items:center}
+.foot p{grid-column:1/7}
+.foot p:first-of-type{grid-row:1}
+.foot p:last-of-type{grid-row:2}
+.foot p:only-of-type{grid-row:1/span 2}
+.foot .wrap>:is(.nav,.social){grid-column:7/-1;justify-self:end}
+.foot .wrap>.nav{grid-row:1}
+.foot .wrap>.social{grid-row:2}
+}
 /* the menu is a popover: always shown from 480px, behind a button below */
 .top .menu{display:none}
 .top .nav[popover]{display:flex;position:static;inset:auto;border:0;
@@ -202,6 +219,13 @@ min-height:44px;min-width:44px;color:var(--muted)}
 .social a:hover{color:var(--ink)}
 /* one run of text: a flex button sets a product name as its own column */
 .btn{display:inline-block;align-content:center;text-align:center}
+/* a phone's button holds one line where it can, else two even ones: its
+   type and sides give way first. Weighted to stand over a design
+   system's own button rules, which follow this sheet. */
+@media(max-width:40rem){
+:root body .btn{font-size:clamp(.875rem,3.6vw,1rem);padding-inline:.5rem;
+text-wrap:balance}
+}
 /* a phone reads the near part of a wide screen: its far side fades, so
 no word ends in a cut */
 @media(max-width:40rem){
@@ -218,22 +242,431 @@ picture:has(>source[media]) img.pp-rtl{mask-image:linear-gradient(to left,
 .top .nav a{padding-inline:.25rem;font-size:.95rem;white-space:nowrap}
 }
 
-/* What every inner page shares: one hairline, one reading colour (a plain
-   value, so the contrast check reads it), and a footer on the same twelve
-   columns as the closing action above it. */
-:root{--line:#5b6471;--body:#c9ced6}
-@media(min-width:64rem){
-.foot .wrap{grid-template-columns:repeat(12,minmax(0,1fr));
-gap:.5rem 2rem;align-items:center}
-.foot p{grid-column:1/7}
-.foot p:first-of-type{grid-row:1}
-.foot p:last-of-type{grid-row:2}
-.foot p:only-of-type{grid-row:1/span 2}
-.foot :is(.nav,.social){grid-column:7/-1;justify-self:end}
-.foot .nav{grid-row:1}
-.foot .social{grid-row:2}
+/* The story pages: the product itself at work. Grounds take turns (dark,
+paper, slate, accent) so the page has a rhythm; screens are whole, never
+mirrored; with reduced motion every picture stands in its last state. */
+:root{--deep:var(--bg);--paper:var(--ink);--edge:max(1.25rem,4.5vw);
+--lift:0 0 0 1px #5b6471,0 48px 80px -32px rgb(10 14 20/.64);
+--lift-high:0 0 0 1px #5b6471,0 64px 112px -40px rgb(10 14 20/.72)}
+.sty-shot{position:relative;margin:0}
+.sty-shot picture{display:block}
+.sty-shot img{display:block;inline-size:100%;block-size:auto}
+@media(max-width:39.99rem){
+.sty-moment .sty-desk,.sty-sheet .sty-desk{max-inline-size:22rem;
+margin-inline:auto}
 }
-.sec::after{display:none}
+.sty-hand{border:9px solid #05070a;border-radius:32px;overflow:hidden;
+background:#f4f6f8;box-shadow:var(--lift)}
+.sty-desk{border-radius:16px;overflow:hidden;background:#f4f6f8;
+box-shadow:var(--lift-high)}
+p.sty-note{margin:0;font-size:1rem;color:var(--muted)}
+:where(:root:not(:lang(ar))) p.sty-note{font-size:.875rem}
+.sty-hero{display:flex;flex-direction:column;overflow:clip;
+padding:clamp(1.5rem,4.5dvh,3.5rem) var(--edge) 4rem;
+background:radial-gradient(70% 42% at 50% 74%,
+color-mix(in srgb,var(--accent) 24%,transparent),transparent 72%)}
+.sty-hero::before{content:none}
+.sty-say{text-align:center;max-inline-size:66rem;margin-inline:auto}
+.sty-say h1{font-size:clamp(2.35rem,min(5.8vw,10dvh),6rem);
+line-height:1.02;margin:0;text-wrap:balance}
+html[lang=ar] .sty-say h1{font-size:clamp(2.2rem,min(5vw,8.6dvh),5rem);
+line-height:1.35}
+.sty-say .lede{margin:clamp(.75rem,2.4dvh,1.5rem) auto 0;
+max-inline-size:46rem;font-size:clamp(1rem,2.4dvh,1.2rem);
+text-wrap:balance}
+.sty-say .acts{justify-content:center;
+margin-block-start:clamp(1rem,3dvh,1.75rem)}
+.sty-say .btn{justify-content:center;text-align:center}
+.sty-stage{display:grid;grid-template-columns:minmax(0,1fr);gap:4rem;
+margin-block-start:clamp(2rem,5dvh,3.5rem)}
+.sty-stand{display:flex;flex-direction:column;gap:1rem;min-inline-size:0}
+.sty-name{display:flex;flex-direction:column;align-items:flex-start;
+border-block-start:1px solid var(--line);padding-block-start:.9rem}
+.sty-name p{margin:0}
+.sty-name a{display:inline-flex;align-items:center;min-block-size:44px;
+color:inherit;text-decoration:none}
+.sty-name .st-name{font-size:1.15rem;font-weight:700}
+.sty-name .st-name .st-live,.sty-end .st-live,.sty-moment .st-live{
+display:inline-flex;align-items:baseline;gap:.4rem;font-size:1rem;
+font-weight:500;margin-inline-start:.6rem;letter-spacing:0}
+.sty-set{position:relative;padding-block-end:3rem}
+.sty-set>.sty-desk{aspect-ratio:16/10.4}
+.sty-set>.sty-desk img{block-size:100%;object-fit:contain;
+object-position:50% 0}
+.sty-phone{position:absolute;inset-block-end:0;inline-size:34%;
+max-inline-size:17rem;inset-inline-start:-.25rem}
+.sty-b .sty-phone{inset-inline-start:auto;inset-inline-end:-.25rem}
+.sty-b .sty-set>.sty-phone .sty-shot{aspect-ratio:390/780}
+.sty-phone .sty-card{aspect-ratio:auto}
+.sty-phone .sty-shot{border:7px solid #05070a;border-radius:32px;
+overflow:hidden;background:#f4f6f8;aspect-ratio:390/780;
+box-shadow:var(--lift)}
+.sty-phone img{block-size:100%;object-fit:cover;object-position:50% 0}
+.sty-turn .sty-shot+.sty-shot{position:absolute;inset:0}
+@media(max-width:39.99rem){
+.sty-say .acts{flex-direction:column;align-items:stretch}
+}
+@media(min-width:64rem){
+.sty-stage{grid-template-columns:1fr 1fr;gap:3.5rem;
+inline-size:min(100%,96rem);margin-inline:auto}
+.sty-set{perspective:1800px;padding-block-end:4rem}
+.sty-a .sty-desk{transform:rotateY(7deg);transform-origin:100% 50%}
+.sty-b .sty-desk{transform:rotateY(-7deg);transform-origin:0 50%}
+html[dir=rtl] .sty-a .sty-desk{transform:rotateY(-7deg);
+transform-origin:0 50%}
+html[dir=rtl] .sty-b .sty-desk{transform:rotateY(7deg);
+transform-origin:100% 50%}
+.sty-phone{inline-size:29%}
+}
+@media(prefers-reduced-motion:no-preference){
+.sty-say>*{animation:sty-up .8s cubic-bezier(.16,.8,.14,1) both}
+.sty-say>*:nth-child(2){animation-delay:.08s}
+.sty-say>*:nth-child(3){animation-delay:.16s}
+.sty-set{animation:sty-rise 1.1s .2s cubic-bezier(.16,.8,.14,1) both}
+/* the quote becomes a policy, once, and stays */
+.sty-turn .sty-shot+.sty-shot{animation:sty-issue .7s 3.2s
+cubic-bezier(.16,.8,.14,1) both}
+}
+@keyframes sty-up{from{translate:0 18px;opacity:.01}}
+@keyframes sty-rise{from{translate:0 70px;scale:.96}}
+@keyframes sty-issue{from{opacity:0;translate:0 24px;scale:.96}}
+
+/* The sections under the first screen. */
+.sty-sec{padding:clamp(3rem,6.5vw,6.5rem) var(--edge);position:relative;
+overflow-x:clip}
+.sty-light{background:var(--paper);color:var(--deep);
+--muted:color-mix(in srgb,var(--deep) 72%,var(--paper));
+--line:color-mix(in srgb,var(--deep) 18%,var(--paper));
+--ink-on:var(--deep)}
+.sty-light :is(h2,h3){color:var(--deep)}
+.sty-light :focus-visible{outline-color:var(--deep)}
+.sty-warm{background:radial-gradient(60% 70% at 82% 30%,
+color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),
+var(--raised)}
+.sty-words{display:grid;gap:1.5rem;max-inline-size:80rem;
+margin:0 auto 2.5rem}
+.sty-words h2{font-size:clamp(2.1rem,4.4vw,4rem);margin:0}
+html[lang=en] .sty-words h2{letter-spacing:-.03em}
+.sty-words p{color:var(--muted);font-size:clamp(1.05rem,1.4vw,1.3rem);
+margin:0 0 1rem;max-inline-size:40em}
+.sty-words a{text-decoration:none}
+@media(min-width:64rem){
+.sty-words{grid-template-columns:5fr 6fr;column-gap:4rem;align-items:start}
+}
+/* one record: the switch, then both readers side by side */
+.sty-switch{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;
+margin-block-end:2.5rem}
+.sty-switch label{position:relative;display:inline-flex;cursor:pointer;
+min-block-size:48px}
+.sty-switch input{position:absolute;inset:0;inline-size:100%;
+block-size:100%;margin:0;opacity:0;cursor:pointer}
+.sty-switch label>span{display:inline-flex;align-items:center;flex:1;
+justify-content:center;padding:4px clamp(12px,3vw,24px);border-radius:99px;
+border:1px solid var(--line);font-weight:600}
+.sty-switch input:checked+span{background:var(--deep);color:var(--paper);
+border-color:var(--deep)}
+.sty-switch input:focus-visible+span{outline:3px solid var(--deep);
+outline-offset:3px}
+/* the three stand in one cell, so the page keeps its height */
+.sty-panels{display:grid;max-inline-size:86rem;margin-inline:auto}
+.sty-panel{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr);
+gap:2.5rem;visibility:hidden}
+.sty-rec:has(#rec-claim:checked) .p-claim,
+.sty-rec:has(#rec-person:checked) .p-person,
+.sty-rec:has(#rec-company:checked) .p-company{visibility:visible}
+.sty-all .sty-panel{grid-area:auto;visibility:visible;
+margin-block-end:5rem}
+@supports not selector(:has(a)){
+.sty-panel{grid-area:auto;visibility:visible}
+}
+.sty-view{margin:0;display:flex;flex-direction:column;gap:1.25rem;
+min-inline-size:0}
+.sty-view figcaption{color:var(--muted);max-inline-size:30em;
+font-size:1.05rem}
+.sty-wide .sty-glass{overflow:hidden;border-radius:16px;direction:ltr;
+background:#f4f6f8;box-shadow:var(--lift-high)}
+.sty-mine .sty-glass{max-inline-size:19rem;margin-inline:auto;
+inline-size:100%}
+.sty-mine .sty-glass>.sty-shot{border:9px solid #05070a;border-radius:32px;
+overflow:hidden;box-shadow:var(--lift)}
+/* a scrolling row would cut a soft shadow into a grey box: a line only */
+.sty-run .sty-shot,.sty-shelf .sty-shot,.sty-wall .sty-shot{
+box-shadow:0 0 0 1px var(--line)}
+/* a quiet marker under the shared value, never a box round it */
+.sty-ring{position:absolute;box-sizing:content-box;padding-inline:4px;
+margin-inline-start:-4px;border-block-end:3px solid var(--accent);
+background:color-mix(in srgb,var(--accent) 24%,transparent);
+mix-blend-mode:multiply;border-radius:8px}
+@media(max-width:39.99rem){
+.sty-wide .sty-glass{aspect-ratio:1}
+.sty-wide .sty-shot{inline-size:var(--zw,240%);max-inline-size:none;
+margin-inline-start:var(--zx);margin-block-start:var(--zy)}
+}
+@media(min-width:64rem){
+.sty-panel{grid-template-columns:minmax(0,1fr) 19rem;column-gap:3.5rem;
+align-items:center}
+}
+@media(prefers-reduced-motion:no-preference){
+/* both sides light on the same beat, each time a record is chosen */
+.sty-all .sty-ring,
+.sty-rec:has(#rec-claim:checked) .p-claim .sty-ring,
+.sty-rec:has(#rec-person:checked) .p-person .sty-ring,
+.sty-rec:has(#rec-company:checked) .p-company .sty-ring{
+transform-origin:left;
+animation:sty-ping .9s .5s cubic-bezier(.16,.8,.14,1) both}
+}
+@keyframes sty-ping{from{opacity:0;scale:0 1}}
+/* a flow: its steps in a row the reader swipes, or walks by scrolling */
+.sty-flow .sty-words{margin-block-end:2.5rem}
+.sty-run{overflow-x:auto;scroll-snap-type:x mandatory;container-type:
+inline-size;min-inline-size:0;padding-block:.5rem 1.5rem}
+.sty-run ol{display:flex;gap:2rem;margin:0;padding:0 .25rem;
+list-style:none;inline-size:max-content}
+.sty-run li{scroll-snap-align:start;inline-size:min(72vw,19rem);
+display:flex;flex-direction:column;gap:1rem}
+.sty-card{border-radius:16px;overflow:hidden;box-shadow:var(--lift);
+background:#f4f6f8;align-self:start;inline-size:100%}
+.sty-step{font-weight:700;font-size:1.15rem;padding-block-end:8px;
+border-block-end:3px solid var(--accent)}
+.sty-num{display:inline-grid;place-items:center;inline-size:2.5rem;
+block-size:2.5rem;border-radius:99px;background:var(--accent);
+color:var(--accent-ink);font-weight:700}
+/* a wide screen shows every step at once when nothing walks them */
+@media(min-width:64rem){
+.sty-run ol{inline-size:auto}
+.sty-run li{flex:1;min-inline-size:0;inline-size:auto}
+}
+@media(min-width:64rem) and (min-height:40rem)
+and (prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+.sty-flow{view-timeline:--flow block;block-size:calc(var(--steps)*70dvh);
+padding-block:0;overflow:visible}
+.sty-pin{position:sticky;inset-block-start:0;block-size:100dvh;
+overflow:clip;display:grid;grid-template-columns:4fr 7fr;column-gap:3rem;
+align-items:center;align-content:center}
+.sty-flow .sty-words{display:block;margin:0}
+.sty-flow .sty-words h2{margin-block-end:1.5rem}
+.sty-flow .sty-run{overflow-x:clip;overflow-y:visible;grid-column:2;
+grid-row:1/span 2;justify-self:center;padding-inline:0;
+--one:min(20rem,calc((100dvh - 14rem)/2),17vw);
+inline-size:calc(2.35*var(--one) + 4rem)}
+.sty-flow .sty-run ol{inline-size:max-content;padding:0}
+.sty-flow .sty-run li{flex:none;inline-size:var(--one)}
+/* it walks a whole phone at a time, so it rests on whole phones */
+.sty-flow .sty-run ol{animation:sty-walk
+steps(calc(var(--steps) - 1),jump-none) both;
+animation-timeline:--flow;animation-range:contain 4% contain 96%}
+html[dir=rtl] .sty-flow .sty-run ol{animation-name:sty-walk-back}
+.sty-flow .sty-note{grid-column:1}
+}
+}
+@keyframes sty-walk{to{transform:translateX(
+calc((2 - var(--steps))*(var(--one) + 2rem)))}}
+@keyframes sty-walk-back{to{transform:translateX(
+calc((var(--steps) - 2)*(var(--one) + 2rem)))}}
+/* one screen, part by part */
+.sty-lit{max-inline-size:80rem;margin:0 auto 1.5rem}
+.sty-on-phone{display:none}
+/* the followed steps: a bar beside each, nothing that reads as a fault */
+.sty-lit .sty-ring{background:none;mix-blend-mode:normal;border:0;
+border-inline-start:4px solid var(--accent);padding:0;
+margin-inline-start:-12px;border-radius:0}
+@media(max-width:39.99rem){
+.sty-twin .sty-on-desk{display:none}
+.sty-twin .sty-on-phone{display:inline}
+.sty-twin .sty-desk{max-inline-size:22rem;margin-inline:auto;
+border-radius:32px}
+}
+@media(prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+.sty-lit .sty-ring{animation:sty-light linear both;
+animation-timeline:view();animation-range:
+cover calc(18% + var(--n)*9%) cover calc(27% + var(--n)*9%)}
+.sty-lit .sty-desk{animation:sty-flat linear both;animation-timeline:view();
+animation-range:entry 0% cover 40%}
+}
+}
+@keyframes sty-light{from{opacity:0}}
+@keyframes sty-flat{from{transform:perspective(1600px) rotateX(14deg)
+scale(.94)}to{transform:perspective(1600px) rotateX(0)}}
+/* further screens, side by side and staggered */
+.sty-stack ul{display:flex;gap:2rem;overflow-x:auto;
+scroll-snap-type:x mandatory;list-style:none;margin:0 auto 1.5rem;
+padding:0 .5rem 2rem;max-inline-size:72rem}
+.sty-stack li{flex:0 0 min(70vw,19rem);scroll-snap-align:center}
+.sty-moment .sty-note,.sty-sheet .sty-note,.sty-thread .sty-note{
+max-inline-size:72rem;margin-inline:auto}
+.sty-thread .sty-note{max-inline-size:80rem}
+.sty-stack{inline-size:fit-content;max-inline-size:100%;margin-inline:auto}
+.sty-sheet>.sty-shot,.sty-wall{max-inline-size:72rem;
+margin:0 auto 1.5rem}
+/* several finished pieces side by side, never more than a screen high */
+.sty-wall{display:flex;gap:1.5rem;overflow-x:auto;list-style:none;
+padding:1px 1px 1rem;scroll-snap-type:x mandatory;align-items:flex-start}
+.sty-wall li{flex:0 0 min(72vw,22rem);scroll-snap-align:start}
+@media(min-width:64rem){
+.sty-wall{overflow:visible;justify-content:safe center;margin-inline:auto}
+.sty-wall li{flex:var(--r) 1 0;min-inline-size:0;
+max-inline-size:calc(var(--r)*72dvh)}
+.sty-wall li:nth-child(2){margin-block-start:3rem}
+}
+@media(min-width:64rem){
+.sty-stack ul{display:grid;overflow:visible;
+grid-template-columns:repeat(3,minmax(0,19rem));
+justify-content:center;column-gap:4rem;align-items:start}
+.sty-stack li:nth-child(2){z-index:2;scale:1.06}
+.sty-stack li:nth-child(odd){margin-block-start:4rem}
+.sty-stack li:first-child{rotate:-5deg;
+translate:.5rem 0}
+.sty-stack li:last-child{rotate:5deg;translate:-.5rem 0}
+html[dir=rtl] .sty-stack li:first-child{rotate:5deg;
+translate:-.5rem 0}
+html[dir=rtl] .sty-stack li:last-child{rotate:-5deg;
+translate:.5rem 0}
+.sty-stack ul{column-gap:2rem;padding-block:3rem 4rem}
+}
+/* a few pieces stand one under another on a phone: none is cut */
+@media(max-width:39.99rem){
+.sty-wall:not(.sty-collage,.sty-month){flex-direction:column;
+overflow:visible;mask-image:none}
+.sty-wall:not(.sty-collage,.sty-month) li{flex:none;inline-size:100%;
+max-inline-size:22rem;margin-inline:auto}
+}
+/* a month of dated pieces, all in view, the idea behind them below */
+.sty-sheet .sty-month{display:grid;grid-template-columns:1fr 1fr;
+gap:1rem;overflow:visible;mask-image:none;max-inline-size:76rem}
+.sty-sheet .sty-month li{max-inline-size:none;min-inline-size:0;margin:0}
+.sty-sheet .sty-month li:first-child{grid-column:1/-1;inline-size:100%;
+max-inline-size:44rem;margin-inline:auto}
+@media(min-width:64rem){
+.sty-sheet .sty-month{grid-template-columns:repeat(4,minmax(0,1fr));
+gap:1.5rem}
+.sty-sheet .sty-month li:nth-child(odd):not(:first-child){
+margin-block-start:2rem}
+}
+/* a row that runs on shows whole pieces and a clear part of the next,
+   its frame in sight; nothing lies over it */
+.sty-shot picture:has(>source[media]) img{mask-image:none}
+@media(max-width:63.99rem){
+.sty-run,.sty-wall:not(.sty-collage,.sty-month),.sty-stack ul{
+scrollbar-width:thin;scrollbar-color:var(--accent) transparent}
+.sty-stack{inline-size:auto}
+.sty-run ol,.sty-stack ul{gap:1.25rem}
+.sty-run li{inline-size:calc((100cqi - 1.25rem)/1.35)}
+.sty-stack li{flex:0 0 calc((100% - 1.25rem)/1.35);
+scroll-snap-align:start}
+/* one piece alone takes the width */
+.sty-wall li:only-child{flex-basis:100%}
+}
+@media(min-width:40rem) and (max-width:63.99rem){
+.sty-run li{inline-size:calc((100cqi - 2.5rem)/2.4)}
+.sty-stack li{flex-basis:calc((100% - 2.5rem)/2.4)}
+.sty-wall:not(.sty-collage,.sty-month) li{
+flex-basis:calc((100% - 3rem)/2.4)}
+.sty-wall:not(.sty-collage,.sty-month) li:first-child:nth-last-child(2),
+.sty-wall:not(.sty-collage,.sty-month) li:nth-child(2):last-child{
+flex-basis:calc((100% - 1.5rem)/2)}
+}
+@media(prefers-reduced-motion:no-preference){
+@supports (animation-timeline:view()){
+.sty-stack ul{animation:sty-up linear both;animation-timeline:view();
+animation-range:entry 0% entry 60%}
+.sty-sheet>.sty-shot,.sty-wall{animation:sty-flat linear both;
+animation-timeline:view();animation-range:entry 0% cover 40%}
+}
+}
+.sty-moment h2{font-size:clamp(1.9rem,3.2vw,3rem)}
+.sty-moment h2 .st-live,.sty-end .st-live{white-space:nowrap}
+/* the last scene */
+.sty-end{background:var(--accent);color:var(--accent-ink);
+padding:clamp(3.5rem,8vw,8rem) var(--edge);text-align:center}
+.sty-end h2{font-size:clamp(2.6rem,7.4vw,7rem);margin:0 auto 4rem;
+max-inline-size:12em;line-height:1.02}
+html[lang=en] .sty-end h2{letter-spacing:-.035em}
+html[lang=ar] .sty-end h2{line-height:1.35}
+.sty-end p.sty-answer{font-size:clamp(1.05rem,1.6vw,1.35rem);
+max-inline-size:44em;margin:-2rem auto 4rem}
+.sty-end ul{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;
+list-style:none;margin:0 auto;padding:0;max-inline-size:72rem;
+text-align:start}
+.sty-end li{display:flex;flex-direction:column;align-items:flex-start;
+gap:1rem;border-block-start:2px solid var(--accent-ink);
+padding-block-start:1.5rem}
+.sty-end p,.sty-end .st-name{color:var(--accent-ink);margin:0}
+.sty-end .st-name{font-size:1.35rem;font-weight:700}
+.sty-end li p:not(.st-name){font-size:1.15rem;flex:1}
+.sty-end .st-live i{background:var(--accent-ink)}
+.sty-end .btn{background:var(--accent-ink);color:var(--paper);
+border-color:var(--accent-ink);text-align:center;justify-content:center}
+.sty-end :focus-visible{outline-color:var(--accent-ink)}
+@media(min-width:56rem){
+.sty-end ul{grid-template-columns:1fr 1fr;column-gap:4rem}
+}
+
+/* A product page with a story: its last word is the same accent scene. */
+.pp-end{background:var(--accent);color:var(--accent-ink);border:0;
+padding-block:clamp(4rem,9vw,7rem);justify-content:center;
+flex-direction:column;text-align:center}
+.pp-end .pp-name{color:var(--accent-ink);font-size:clamp(1.75rem,4vw,3rem)}
+.pp-end .pp-live i{background:var(--accent-ink)}
+.pp-end .btn{background:var(--accent-ink);color:var(--paper);
+border-color:var(--accent-ink)}
+.pp-end :focus-visible{outline-color:var(--accent-ink)}
+.sty-own{display:grid;grid-template-columns:minmax(0,1fr);gap:2.5rem;
+align-items:center;overflow:clip;
+padding:clamp(2.5rem,6dvh,5rem) var(--edge) 5rem;
+background:radial-gradient(60% 55% at 72% 55%,
+color-mix(in srgb,var(--accent) 24%,transparent),transparent 72%)}
+.sty-own::before{content:none}
+.sty-own h1{font-size:clamp(2.5rem,5vw,5rem);line-height:1.04;margin:0;
+text-wrap:balance}
+html[lang=ar] .sty-own h1{font-size:clamp(2.25rem,4.4vw,4.25rem);
+line-height:1.35}
+.sty-side{display:flex;flex-direction:column;align-items:flex-start;
+gap:1.25rem}
+.sty-side>*{margin:0}
+.sty-side .btn{text-align:center;justify-content:center;
+text-wrap:balance}
+/* finished work, set in depth: the piece being approved in front */
+.sty-collage{display:grid;grid-template-columns:5fr 7fr;gap:1rem;
+list-style:none;margin:0;padding:0;overflow:visible;mask-image:none}
+.sty-collage li{min-inline-size:0;align-self:center}
+.sty-collage li:first-child,
+.sty-collage li:nth-child(2):last-child{grid-row:span 2}
+@media(min-width:64rem){
+.sty-collage{perspective:1800px}
+.sty-collage li:first-child{transform:rotateY(8deg) translateZ(40px)}
+.sty-collage li:nth-child(2){transform:rotateY(-9deg)}
+.sty-collage li:nth-child(3){transform:rotateY(-9deg) translateX(-24px)}
+html[dir=rtl] .sty-collage li:first-child{transform:rotateY(-8deg)
+translateZ(40px)}
+html[dir=rtl] .sty-collage li:nth-child(n+2){transform:rotateY(9deg)}
+}
+@media(min-width:64rem){
+.sty-own .sty-set{padding-inline-end:3rem}
+.sty-detail{display:grid;grid-template-columns:1fr minmax(0,30rem);
+column-gap:5rem;align-items:center;max-inline-size:80rem;
+margin-inline:auto}
+.sty-detail .sty-words{display:block;margin:0}
+.sty-detail .sty-words h2{margin-block-end:2rem}
+.sty-detail>.sty-shot{margin:0;grid-column:2;grid-row:1;
+inline-size:100%}
+.sty-detail .sty-note{grid-column:2}
+.sty-own{grid-template-columns:5fr 7fr;column-gap:4rem;
+min-block-size:min(46rem,calc(100dvh - 5rem))}
+.sty-own .sty-desk{transform:perspective(1800px) rotateY(-9deg)}
+html[dir=rtl] .sty-own .sty-desk{transform:perspective(1800px)
+rotateY(9deg)}
+}
+/* the leaning piece grows towards the reader: the demo label clears it */
+.sty-own .sty-collage~.pp-demo{position:relative;margin-block-start:2rem}
+
+/* What every inner page shares: one hairline, one reading colour (a plain
+   value, so the contrast check reads it) and the heading over a product's
+   questions. */
+:root{--line:#5b6471;--body:#c9ced6}
+.pp-faq>h2{grid-column:1/-1;margin:0 0 2rem;
+font-size:clamp(1.75rem,3vw,2.5rem);color:var(--ink)}
 
 /* A product page: flat screens on a plain ground, hairlines between
    sections. --s mirrors the turn a screen arrives with. */
@@ -376,7 +809,7 @@ minmax(0,1fr)}
 @media(min-width:40.0625rem) and (max-width:63.99rem){
 .pp-row{display:flex;gap:1rem;overflow-x:auto;align-items:flex-start;
 scroll-snap-type:x mandatory}
-.pp-row>*{flex:0 0 26rem;scroll-snap-align:start}
+.pp-row>*{flex:0 0 27rem;scroll-snap-align:start}
 }
 @media(prefers-reduced-motion:no-preference){
 @supports (animation-timeline:view()){
@@ -487,10 +920,14 @@ translateY(0)}}}}
 متكاملًا لأعمال التسويق في الشركات، من منشورات التواصل الاجتماعي والإعلانات إلى
 الشعارات والمواقع الإلكترونية ومحتوى محركات البحث. صُمّم النظام لمنشآت الأعمال
 في دولة الإمارات العربية المتحدة بمختلف أحجامها، الصغيرة والمتوسطة والكبيرة،
-ويعمل بالعربية والإنجليزية. وتجمع شاشاته المحتوى المخطط له والأفكار الإبداعية في
-مكان واحد.">
-<meta property="og:image" content="https://mubinflow.ae/assets/broker-home.png">
-<meta property="og:image:alt" content="MubinFlow">
+ويعمل بالعربية والإنجليزية. ويكفي مدير تسويق واحد لإدارته، دون الحاجة إلى فريق
+كامل.">
+<meta property="og:image"
+content="https://mubinflow.ae/assets/share-ar-marketing.jpg">
+<meta property="og:image:alt" content="MubinFlow: نظام واحد متكامل لجميع أعمال
+التسويق لديكم">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="نظام MubinFlow - Marketing للتسويق المتكامل
 في الإمارات">
@@ -498,12 +935,12 @@ translateY(0)}}}}
 متكاملًا لأعمال التسويق في الشركات، من منشورات التواصل الاجتماعي والإعلانات إلى
 الشعارات والمواقع الإلكترونية ومحتوى محركات البحث. صُمّم النظام لمنشآت الأعمال
 في دولة الإمارات العربية المتحدة بمختلف أحجامها، الصغيرة والمتوسطة والكبيرة،
-ويعمل بالعربية والإنجليزية. وتجمع شاشاته المحتوى المخطط له والأفكار الإبداعية في
-مكان واحد.">
+ويعمل بالعربية والإنجليزية. ويكفي مدير تسويق واحد لإدارته، دون الحاجة إلى فريق
+كامل.">
 <meta name="twitter:image"
-content="https://mubinflow.ae/assets/broker-home.png">
+content="https://mubinflow.ae/assets/share-ar-marketing.jpg">
 <script
-type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mubinflow.ae/#organization","name":"MubinFlow","url":"https://mubinflow.ae","brand":{"@id":"https://mubinflow.ae/#brand"}},{"@type":"Brand","@id":"https://mubinflow.ae/#brand","name":"MubinFlow"},{"@type":"WebSite","@id":"https://mubinflow.ae/#website","name":"MubinFlow","url":"https://mubinflow.ae/","inLanguage":["en","ar"],"publisher":{"@id":"https://mubinflow.ae/#organization"}},{"@type":"WebPage","@id":"https://mubinflow.ae/ar/marketing.html#webpage","url":"https://mubinflow.ae/ar/marketing.html","name":"نظام\u0020MubinFlow\u0020-\u0020Marketing\u0020للتسويق\u0020المتكامل\u0020في\u0020الإمارات","description":"يُعد\u0020MubinFlow\u0020-\u0020Marketing\u0020نظامًا\u0020متكاملًا\u0020لأعمال\u0020التسويق\u0020في\u0020الشركات،\u0020من\u0020منشورات\u0020التواصل\u0020الاجتماعي\u0020والإعلانات\u0020إلى\u0020الشعارات\u0020والمواقع\u0020الإلكترونية\u0020ومحتوى\u0020محركات\u0020البحث.\u0020صُمّم\u0020النظام\u0020لمنشآت\u0020الأعمال\u0020في\u0020دولة\u0020الإمارات\u0020العربية\u0020المتحدة\u0020بمختلف\u0020أحجامها،\u0020الصغيرة\u0020والمتوسطة\u0020والكبيرة،\u0020ويعمل\u0020بالعربية\u0020والإنجليزية.\u0020وتجمع\u0020شاشاته\u0020المحتوى\u0020المخطط\u0020له\u0020والأفكار\u0020الإبداعية\u0020في\u0020مكان\u0020واحد.","inLanguage":"ar","isPartOf":{"@id":"https://mubinflow.ae/#website"},"publisher":{"@id":"https://mubinflow.ae/#organization"}},{"@type":"FAQPage","@id":"https://mubinflow.ae/ar/marketing.html#faq","inLanguage":"ar","isPartOf":{"@id":"https://mubinflow.ae/#website"},"mainEntity":[{"@type":"Question","name":"ماذا\u0020يغطي\u0020MubinFlow\u0020-\u0020Marketing\u0020للشركة؟","acceptedAnswer":{"@type":"Answer","text":"يغطي\u0020MubinFlow\u0020-\u0020Marketing\u0020احتياجات\u0020الشركة\u0020التسويقية\u0020في\u0020نظام\u0020واحد:\u0020منشورات\u0020التواصل\u0020الاجتماعي،\u0020والإعلانات،\u0020والشعارات،\u0020والمواقع\u0020الإلكترونية،\u0020ومحتوى\u0020SEO\u0020و\u0020GEO.\u0020يُكتب\u0020محتوى\u0020SEO\u0020لبحث\u0020Google\u0020،\u0020أما\u0020محتوى\u0020GEO\u0020فيُكتب\u0020للإجابات\u0020التي\u0020تقدمها\u0020المساعدات\u0020الذكية.\u0020وقد\u0020بُني\u0020MubinFlow\u0020-\u0020Marketing\u0020للشركات\u0020في\u0020دولة\u0020الإمارات\u0020بجميع\u0020أحجامها،\u0020بالعربية\u0020والإنجليزية."}},{"@type":"Question","name":"هل\u0020توافق\u0020شركتنا\u0020على\u0020العمل\u0020التسويقي\u0020قبل\u0020استخدامه؟","acceptedAnswer":{"@type":"Answer","text":"نعم.\u0020تعتمدون\u0020كل\u0020عمل\u0020قبل\u0020استخدامه،\u0020سواء\u0020أكان\u0020منشورًا\u0020أم\u0020إعلانًا\u0020أم\u0020شعارًا\u0020أم\u0020موقعًا\u0020إلكترونيًا\u0020أم\u0020محتوى\u0020للبحث.\u0020وتطّلعون\u0020كذلك\u0020على\u0020ما\u0020أُنجز\u0020وعلى\u0020تكلفته،\u0020فيتمكن\u0020المالكون\u0020والمديرون\u0020من\u0020متابعة\u0020أعمال\u0020التسويق\u0020في\u0020شركتهم\u0020من\u0020داخل\u0020نظام\u0020MubinFlow\u0020-\u0020Marketing\u0020."}},{"@type":"Question","name":"كيف\u0020نبدأ\u0020مع\u0020MubinFlow\u0020-\u0020Marketing\u0020؟","acceptedAnswer":{"@type":"Answer","text":"اختاروا\u0020«ابدؤوا\u0020استخدام\u0020MubinFlow\u0020-\u0020Marketing\u0020»\u0020لفتح\u0020تطبيق\u0020العملاء،\u0020حيث\u0020تسجل\u0020شركتكم\u0020الدخول\u0020إليه\u0020وتبدأ\u0020من\u0020هناك.\u0020ينقلكم\u0020هذا\u0020الزر\u0020مباشرة\u0020إلى\u0020التطبيق،\u0020وليس\u0020إلى\u0020نموذج\u0020تواصل\u0020أو\u0020إلى\u0020حجز\u0020عرض\u0020توضيحي.\u0020وقد\u0020بُني\u0020MubinFlow\u0020-\u0020Marketing\u0020للشركات\u0020في\u0020دولة\u0020الإمارات،\u0020باللغتين\u0020العربية\u0020والإنجليزية."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MubinFlow","item":"https://mubinflow.ae/ar/"},{"@type":"ListItem","position":2,"name":"نظام\u0020MubinFlow\u0020-\u0020Marketing\u0020للتسويق\u0020المتكامل\u0020في\u0020الإمارات","item":"https://mubinflow.ae/ar/marketing.html"}]}]}</script>
+type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://quotesdone-technologies.ae/#organization","name":"QuotesDone\u0020Technologies","url":"https://quotesdone-technologies.ae/","logo":"https://quotesdone-technologies.ae/apple-touch-icon.png","legalName":"QuotesDone\u0020Technologies","areaServed":"AE","address":{"@type":"PostalAddress","addressLocality":"Dubai","addressCountry":"AE"},"identifier":{"@type":"PropertyValue","name":"DET\u0020Dubai\u0020Trader\u0020Licence","value":"1633275"},"sameAs":["https://www.instagram.com/quotesdone.technologies","https://www.linkedin.com/company/quotesdone/","https://www.tiktok.com/@quotesdone.technologies","https://youtube.com/@quotesdone.technologies","https://www.facebook.com/share/1Bm84ttJGy/"],"foundingDate":"2026-06-25","founder":{"@type":"Person","@id":"https://quotesdone-technologies.ae/#founder","name":"Ahmad\u0020Alzain","alternateName":"أحمد\u0020الزين","jobTitle":"Founder,\u0020QuotesDone\u0020Technologies","sameAs":["https://quotesdone-technologies.ae/company/"]},"contactPoint":{"@type":"ContactPoint","contactType":"customer\u0020service","availableLanguage":["en","ar"],"url":"https://mubinflow.ae/en/contact.html"},"brand":{"@id":"https://mubinflow.ae/#brand"}},{"@type":"Brand","@id":"https://mubinflow.ae/#brand","name":"MubinFlow","logo":"https://mubinflow.ae/icon-512.png"},{"@type":"WebSite","@id":"https://mubinflow.ae/#website","name":"MubinFlow","url":"https://mubinflow.ae/","inLanguage":["en","ar"],"publisher":{"@id":"https://quotesdone-technologies.ae/#organization"}},{"@type":"WebPage","@id":"https://mubinflow.ae/ar/marketing.html#webpage","url":"https://mubinflow.ae/ar/marketing.html","name":"نظام\u0020MubinFlow\u0020-\u0020Marketing\u0020للتسويق\u0020المتكامل\u0020في\u0020الإمارات","description":"يُعد\u0020MubinFlow\u0020-\u0020Marketing\u0020نظامًا\u0020متكاملًا\u0020لأعمال\u0020التسويق\u0020في\u0020الشركات،\u0020من\u0020منشورات\u0020التواصل\u0020الاجتماعي\u0020والإعلانات\u0020إلى\u0020الشعارات\u0020والمواقع\u0020الإلكترونية\u0020ومحتوى\u0020محركات\u0020البحث.\u0020صُمّم\u0020النظام\u0020لمنشآت\u0020الأعمال\u0020في\u0020دولة\u0020الإمارات\u0020العربية\u0020المتحدة\u0020بمختلف\u0020أحجامها،\u0020الصغيرة\u0020والمتوسطة\u0020والكبيرة،\u0020ويعمل\u0020بالعربية\u0020والإنجليزية.\u0020ويكفي\u0020مدير\u0020تسويق\u0020واحد\u0020لإدارته،\u0020دون\u0020الحاجة\u0020إلى\u0020فريق\u0020كامل.","inLanguage":"ar","isPartOf":{"@id":"https://mubinflow.ae/#website"},"publisher":{"@id":"https://quotesdone-technologies.ae/#organization"}},{"@type":"FAQPage","@id":"https://mubinflow.ae/ar/marketing.html#faq","inLanguage":"ar","isPartOf":{"@id":"https://mubinflow.ae/#website"},"mainEntity":[{"@type":"Question","name":"ماذا\u0020يغطي\u0020MubinFlow\u0020-\u0020Marketing\u0020للشركة؟","acceptedAnswer":{"@type":"Answer","text":"يغطي\u0020MubinFlow\u0020-\u0020Marketing\u0020احتياجات\u0020الشركة\u0020التسويقية\u0020في\u0020نظام\u0020واحد:\u0020منشورات\u0020التواصل\u0020الاجتماعي،\u0020والإعلانات،\u0020والشعارات،\u0020والمواقع\u0020الإلكترونية،\u0020ومحتوى\u0020SEO\u0020و\u0020GEO.\u0020يُكتب\u0020محتوى\u0020SEO\u0020لبحث\u0020Google\u0020،\u0020أما\u0020محتوى\u0020GEO\u0020فيُكتب\u0020للإجابات\u0020التي\u0020تقدمها\u0020المساعدات\u0020الذكية.\u0020وقد\u0020بُني\u0020MubinFlow\u0020-\u0020Marketing\u0020للشركات\u0020في\u0020دولة\u0020الإمارات\u0020بجميع\u0020أحجامها،\u0020بالعربية\u0020والإنجليزية."}},{"@type":"Question","name":"هل\u0020توافق\u0020شركتنا\u0020على\u0020العمل\u0020التسويقي\u0020قبل\u0020استخدامه؟","acceptedAnswer":{"@type":"Answer","text":"نعم.\u0020تعتمدون\u0020كل\u0020عمل\u0020قبل\u0020استخدامه،\u0020سواء\u0020أكان\u0020منشورًا\u0020أم\u0020إعلانًا\u0020أم\u0020شعارًا\u0020أم\u0020موقعًا\u0020إلكترونيًا\u0020أم\u0020محتوى\u0020للبحث.\u0020وتطّلعون\u0020كذلك\u0020على\u0020ما\u0020أُنجز\u0020وعلى\u0020تكلفته،\u0020فيتمكن\u0020المالكون\u0020والمديرون\u0020من\u0020متابعة\u0020أعمال\u0020التسويق\u0020في\u0020شركتهم\u0020من\u0020داخل\u0020نظام\u0020MubinFlow\u0020-\u0020Marketing."}},{"@type":"Question","name":"كيف\u0020نبدأ\u0020مع\u0020MubinFlow\u0020-\u0020Marketing\u0020؟","acceptedAnswer":{"@type":"Answer","text":"اختاروا\u0020«ابدؤوا\u0020استخدام\u0020MubinFlow\u0020-\u0020Marketing\u0020»\u0020لفتح\u0020تطبيق\u0020العملاء،\u0020حيث\u0020تسجل\u0020شركتكم\u0020الدخول\u0020إليه\u0020وتبدأ\u0020من\u0020هناك.\u0020ينقلكم\u0020هذا\u0020الزر\u0020مباشرة\u0020إلى\u0020التطبيق،\u0020وليس\u0020إلى\u0020نموذج\u0020تواصل\u0020أو\u0020إلى\u0020حجز\u0020عرض\u0020توضيحي.\u0020وقد\u0020بُني\u0020MubinFlow\u0020-\u0020Marketing\u0020للشركات\u0020في\u0020دولة\u0020الإمارات،\u0020باللغتين\u0020العربية\u0020والإنجليزية."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"MubinFlow","item":"https://mubinflow.ae/ar/"},{"@type":"ListItem","position":2,"name":"نظام\u0020MubinFlow\u0020-\u0020Marketing\u0020للتسويق\u0020المتكامل\u0020في\u0020الإمارات","item":"https://mubinflow.ae/ar/marketing.html"}]}]}</script>
 <!-- mf-harden:start -->
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -532,6 +969,77 @@ html > body:nth-child(2) > main:nth-child(3) > section:nth-child(4) >
 details:nth-child(1) > summary:nth-child(1){margin-block-end:7px}
 html > body:nth-child(2) > main:nth-child(3) > section:nth-child(4) >
 details:nth-child(2) > summary:nth-child(1){margin-block-end:7px}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(1) >
+div:nth-child(1) > div:nth-child(1) > bdi:nth-child(1) > span:nth-child(1) >
+span:nth-child(1){color:#f4f6f8 !important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(1) >
+div:nth-child(1) > div:nth-child(1) > bdi:nth-child(1) > span:nth-child(1) >
+span:nth-child(2){color:#f4f6f8 !important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(1) >
+div:nth-child(1) > p:nth-child(3) > bdi:nth-child(1) > span:nth-child(1) >
+span:nth-child(1){color:#a4a7ab !important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(1) >
+div:nth-child(1) > p:nth-child(3) > bdi:nth-child(1) > span:nth-child(1) >
+span:nth-child(2){color:#a4a7ab !important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(1) >
+div:nth-child(1) > div:nth-child(4) > a:nth-child(1) > bdi:nth-child(1) >
+span:nth-child(1) > span:nth-child(1){color:#10151c !important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(1) >
+div:nth-child(1) > div:nth-child(4) > a:nth-child(1) > bdi:nth-child(1) >
+span:nth-child(1) > span:nth-child(2){color:#10151c !important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(2) >
+div:nth-child(1) > p:nth-child(2) > bdi:nth-child(1) > span:nth-child(1) >
+span:nth-child(1){color:#c9ced6 !important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(2) >
+div:nth-child(1) > p:nth-child(2) > bdi:nth-child(1) > span:nth-child(1) >
+span:nth-child(2){color:#c9ced6 !important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(3) >
+div:nth-child(1) > div:nth-child(2) > p:nth-child(1){color:#6b6f74 !important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(3) >
+div:nth-child(1) > div:nth-child(2) > p:nth-child(1) >
+bdi:nth-child(1){color:#6b6f74 !important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(3) >
+div:nth-child(1) > div:nth-child(2) > p:nth-child(1) >
+bdi:nth-child(2){color:#6b6f74 !important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(3) >
+div:nth-child(1) > div:nth-child(2) > p:nth-child(1) >
+bdi:nth-child(3){color:#6b6f74 !important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(3) >
+div:nth-child(1) > div:nth-child(2) > p:nth-child(1) > bdi:nth-child(4) >
+span:nth-child(1) > span:nth-child(1){color:#6b6f74 !important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(3) >
+div:nth-child(1) > div:nth-child(2) > p:nth-child(1) > bdi:nth-child(4) >
+span:nth-child(1) > span:nth-child(2){color:#6b6f74 !important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(3) >
+p:nth-child(3){color:#6b6f74 !important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(4) >
+details:nth-child(1) > summary:nth-child(1) > span:nth-child(1) >
+bdi:nth-child(1) > span:nth-child(1) > span:nth-child(1){color:#f4f6f8
+!important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(4) >
+details:nth-child(1) > summary:nth-child(1) > span:nth-child(1) >
+bdi:nth-child(1) > span:nth-child(1) > span:nth-child(2){color:#f4f6f8
+!important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(4) >
+details:nth-child(3) > summary:nth-child(1) > span:nth-child(1) >
+bdi:nth-child(1) > span:nth-child(1) > span:nth-child(1){color:#f4f6f8
+!important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(4) >
+details:nth-child(3) > summary:nth-child(1) > span:nth-child(1) >
+bdi:nth-child(1) > span:nth-child(1) > span:nth-child(2){color:#f4f6f8
+!important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(5) >
+div:nth-child(1) > bdi:nth-child(1) > span:nth-child(1) >
+span:nth-child(1){color:#10151c !important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(5) >
+div:nth-child(1) > bdi:nth-child(1) > span:nth-child(1) >
+span:nth-child(2){color:#10151c !important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(5) >
+div:nth-child(2) > a:nth-child(1) > bdi:nth-child(1) > span:nth-child(1) >
+span:nth-child(1){color:#f4f6f8 !important}
+html > body:nth-child(2) > main:nth-child(3) > section:nth-child(5) >
+div:nth-child(2) > a:nth-child(1) > bdi:nth-child(1) > span:nth-child(1) >
+span:nth-child(2){color:#f4f6f8 !important}
 </style>
 <!-- mf-harden:end -->
 </head>
@@ -552,127 +1060,133 @@ width="5739" height="795" alt="MubinFlow" fetchpriority="high"></a>
 href="/en/marketing.html"><bdi>English</bdi></a>
 </div></header>
 <main id="main">
-<section class="pp-hero pp-window pp-long">
-<div class="pp-say">
-<div class="pp-name"><bdi><span class="nm">MubinFlow - Marketing</span></bdi>
-<span class="pp-live"><i></i>متاح</span></div>
+<section class="hero st sty-own">
+<div class="sty-side">
+<div class="pp-name"><bdi><span class="nm" dir="ltr"><span>MubinFlow -</span>
+<span>Marketing</span></span></bdi> <span
+class="pp-live"><i></i>متاح</span></div>
 <h1>نظام واحد متكامل لجميع أعمال التسويق لديكم</h1>
-<p class="lede">يُعد <bdi><span class="nm">MubinFlow - Marketing</span></bdi>
-نظامًا متكاملًا لأعمال التسويق في الشركات، من منشورات التواصل الاجتماعي
-والإعلانات إلى الشعارات والمواقع الإلكترونية ومحتوى محركات البحث. صُمّم النظام
-لمنشآت الأعمال في دولة الإمارات العربية المتحدة بمختلف أحجامها، الصغيرة
-والمتوسطة والكبيرة، ويعمل بالعربية والإنجليزية. وتجمع شاشاته المحتوى المخطط له
-والأفكار الإبداعية في مكان واحد.</p>
+<p class="lede">يُعد <bdi><span class="nm" dir="ltr"><span>MubinFlow -</span>
+<span>Marketing</span></span></bdi> نظامًا متكاملًا لأعمال التسويق في الشركات،
+من منشورات التواصل الاجتماعي والإعلانات إلى الشعارات والمواقع الإلكترونية ومحتوى
+محركات البحث. صُمّم النظام لمنشآت الأعمال في دولة الإمارات العربية المتحدة
+بمختلف أحجامها، الصغيرة والمتوسطة والكبيرة، ويعمل بالعربية والإنجليزية. ويكفي
+مدير تسويق واحد لإدارته، دون الحاجة إلى فريق كامل.</p>
 <div class="acts"><a class="btn"
-href="https://mubinflow-marketing-staging.onrender.com/marketing"
-data-mf-block="count" data-count="marketing_start_clicked" data-lang="ar">ابدؤوا
-استخدام <bdi><span class="nm">MubinFlow - Marketing</span></bdi></a></div>
+href="https://mubinflow-marketing-staging.onrender.com" data-mf-block="count"
+data-count="marketing_start_clicked" data-lang="ar">ابدؤوا استخدام <bdi><span
+class="nm" dir="ltr"><span>MubinFlow -</span>
+<span>Marketing</span></span></bdi></a></div>
 </div>
-<div class="pp-app">
-<figure class="pp-panel pp-back pp-clean"><picture><source type="image/avif"
-srcset="/img/marketing-concepts-rows.1919b3b2-480.avif 480w,
-/img/marketing-concepts-rows.1919b3b2-960.avif 960w,
-/img/marketing-concepts-rows.1919b3b2-1440.avif 1440w,
-/img/marketing-concepts-rows.1919b3b2-1716.avif 1716w" sizes="(max-width:
-1716px) 100vw, 1716px"><source type="image/webp"
-srcset="/img/marketing-concepts-rows.1919b3b2-480.webp 480w,
-/img/marketing-concepts-rows.1919b3b2-960.webp 960w,
-/img/marketing-concepts-rows.1919b3b2-1440.webp 1440w,
-/img/marketing-concepts-rows.1919b3b2-1716.webp 1716w" sizes="(max-width:
-1716px) 100vw, 1716px"><img
-src="/assets/marketing-concepts-rows.png" width="1716" height="932" alt=""
-role="presentation" sizes="(max-width: 1716px) 100vw, 1716px"
-decoding="async"></picture></figure>
-<figure class="pp-panel pp-main pp-clean pp-phone"><picture><source
-media="(max-width:40rem)" width="1194" height="2300" type="image/webp"
-srcset="/assets/marketing-content-calendar-phone-half.webp 597w,
-/assets/marketing-content-calendar-phone.webp 1194w"
-sizes="100vw"></source><source type="image/webp"
-srcset="/assets/marketing-content-calendar-half.webp 960w,
-/assets/marketing-content-calendar-full.webp 1472w" sizes="(max-width: 63.99rem)
-100vw, 60vw"></source><img src="/assets/marketing-content-calendar.png"
-width="1472" height="1478" alt="نظام واحد متكامل لجميع أعمال التسويق لديكم"
-fetchpriority="high"></picture></figure>
+<div class="sty-b">
+<ul class="sty-wall sty-collage" tabindex="0" aria-label="نظام واحد متكامل لجميع
+أعمال التسويق لديكم">
+<li style="--r:0.523"><div class="sty-shot sty-card" dir="ltr"><picture><source
+type="image/webp" srcset="/assets/sty-post-approve-half.webp 350w,
+/assets/sty-post-approve.webp 699w" sizes="(min-width: 64rem) 30vw,
+72vw"></source><img src="/assets/sty-post-approve.webp" width="699"
+height="1337" alt="نظام واحد متكامل لجميع أعمال التسويق لديكم"
+fetchpriority="high"></picture></div></li>
+<li style="--r:0.494"><div class="sty-shot sty-card" dir="ltr"><picture><source
+type="image/webp" srcset="/assets/sty-post-14-half.webp 346w,
+/assets/sty-post-14.webp 692w" sizes="(min-width: 64rem) 30vw,
+72vw"></source><img src="/assets/sty-post-14.webp" width="692" height="1401"
+alt="نظام واحد متكامل لجميع أعمال التسويق لديكم"
+fetchpriority="high"></picture></div></li>
+</ul>
 <p class="pp-demo">مثال: عرض توضيحي ببيانات تجريبية</p>
 </div>
 </section>
 <section class="pp-scene pp-full" id="s1">
 <div class="pp-say">
-<h2>تقويم المحتوى والتصورات الإبداعية</h2>
-<p>تشمل شاشات <bdi><span class="nm">MubinFlow - Marketing</span></bdi> تقويمًا
-للمحتوى وقسمًا للتصورات الإبداعية. يعرض التقويم المحتوى المخطط له، ويضم قسم
-التصورات الأفكار الإبداعية الخاصة بشركتكم. وكلاهما موجود ضمن النظام نفسه، ولذلك
-يبقى التخطيط والعمل الإبداعي معًا في مكان واحد بدلًا من توزّعهما على أدوات
-منفصلة.</p>
+<h2>مدير تسويق واحد يقوم بعمل فريق كامل</h2>
+<p>مع <bdi><span class="nm" dir="ltr"><span>MubinFlow -</span>
+<span>Marketing</span></span></bdi>، ينجز مدير تسويق واحد بالاستعانة بتطبيقنا
+العمل الذي يتطلب في العادة فريق تسويق كاملًا. تحصل منشأتكم على منشورات التواصل
+الاجتماعي والإعلانات والشعارات والمواقع الإلكترونية ومحتوى لمحركات البحث
+والمساعدات الذكية. تجتمع الخطط والأفكار في مكان واحد، وتعتمدون كل عمل قبل
+استخدامه، وتطّلعون على ما أُنجز وتكلفته.</p>
 </div>
 <div class="pp-stand">
 <figure class="pp-panel pp-shot st-card pp-square pp-clean
-pp-phone"><picture><source media="(max-width:40rem)" width="1194" height="2300"
-type="image/webp" srcset="/assets/marketing-content-calendar-phone-half.webp
-597w, /assets/marketing-content-calendar-phone.webp 1194w"
+pp-phone"><picture><source media="(max-width:40rem)" width="1082" height="1112"
+type="image/webp" srcset="/assets/marketing-content-calendar-phone-in-half.webp
+541w, /assets/marketing-content-calendar-phone-in.webp 1082w"
 sizes="100vw"></source><source type="image/webp"
 srcset="/assets/marketing-content-calendar-half.webp 960w,
-/assets/marketing-content-calendar-full.webp 1472w" sizes="(max-width: 63.99rem)
-100vw, 60vw"></source><img src="/assets/marketing-content-calendar.png"
-width="1472" height="1478" alt="تقويم المحتوى والتصورات الإبداعية"
-loading="lazy" data-type="12" data-css="736"></picture></figure>
+/assets/marketing-content-calendar-full.webp 1472w" sizes="100vw"></source><img
+src="/assets/marketing-content-calendar.png" width="1472" height="1906"
+alt="مدير تسويق واحد يقوم بعمل فريق كامل" loading="lazy" data-type="12"
+data-css="736"></picture></figure>
 <p class="pp-demo">مثال: عرض توضيحي ببيانات تجريبية</p>
 </div>
 </section>
-<section class="pp-scene pp-side pp-phones pp-flip" id="s2">
-<div class="pp-say">
+<section class="sty-sec sty-light sty-shelf">
+<div class="sty-words">
 <h2>ماذا يشمل نظام التسويق؟</h2>
-<p>يتولى نظامنا الذكي إعداد منشوراتكم على وسائل التواصل الاجتماعي وإعلاناتكم
-وشعاراتكم ومواقعكم الإلكترونية ومحتوى <bdi>SEO</bdi> ومحتوى <bdi>GEO</bdi> (أي
-للظهور في <bdi>Google</bdi> ولورود ذكركم في إجابات المساعدات الذكية). وتعتمدون
-كل عمل قبل استخدامه. وتطّلعون كذلك على ما أُنجز وعلى تكلفته. اضغطوا زر «ابدؤوا
-استخدام <bdi><span class="nm">MubinFlow - Marketing</span></bdi>» لفتح التطبيق
-والبدء في العمل على تسويق شركتكم.</p>
+<div><p>يتولى نظامنا الذكي إعداد منشوراتكم على وسائل التواصل الاجتماعي
+وإعلاناتكم وشعاراتكم ومواقعكم الإلكترونية ومحتوى <bdi>SEO</bdi> ومحتوى
+<bdi>GEO</bdi> (أي محتوى مكتوب لبحث <bdi>Google</bdi> وللمساعدات الذكية).
+وتعتمدون كل عمل قبل استخدامه. وتطّلعون كذلك على ما أُنجز وعلى تكلفته. اضغطوا زر
+«ابدؤوا استخدام <bdi><span class="nm" dir="ltr"><span>MubinFlow -</span>
+<span>Marketing</span></span></bdi>» لفتح التطبيق والبدء في العمل على تسويق
+شركتكم.</p></div>
 </div>
-<div class="pp-stand">
-<figure class="pp-panel pp-shot st-card pp-mobile pp-clean
-pp-phone"><picture><source media="(max-width:40rem)" width="1194" height="2568"
-type="image/webp" srcset="/assets/marketing-concepts-phone-half.webp 597w,
-/assets/marketing-concepts-phone.webp 1194w" sizes="100vw"></source><source
-type="image/webp" srcset="/assets/marketing-concepts-phone-half.webp 597w,
-/assets/marketing-concepts-phone.webp 1194w" sizes="(max-width: 63.99rem) 100vw,
-60vw"></source><img src="/assets/marketing-concepts-phone.png" width="1194"
-height="2568" alt="ماذا يشمل نظام التسويق؟" loading="lazy" data-type="13"
-data-css="398"></picture></figure>
-<p class="pp-demo">مثال: عرض توضيحي ببيانات تجريبية</p>
-</div>
+<ul class="sty-wall" tabindex="0" aria-label="ماذا يشمل نظام التسويق؟">
+<li style="--r:0.623"><div class="sty-shot sty-card" dir="ltr"><picture><source
+type="image/webp" srcset="/assets/sty-marketing-results-phone-ar-half.webp 585w,
+/assets/sty-marketing-results-phone-ar.webp 1170w" sizes="(min-width: 64rem)
+30vw, 72vw"></source><img src="/assets/sty-marketing-results-phone-ar.webp"
+width="1170" height="1877" alt="ماذا يشمل نظام التسويق؟"
+loading="lazy"></picture></div></li>
+<li style="--r:0.782"><div class="sty-shot sty-card" dir="ltr"><picture><source
+type="image/webp"
+srcset="/assets/sty-marketing-order-timeline-phone-ar-half.webp 585w,
+/assets/sty-marketing-order-timeline-phone-ar.webp 1170w" sizes="(min-width:
+64rem) 30vw, 72vw"></source><img
+src="/assets/sty-marketing-order-timeline-phone-ar.webp" width="1170"
+height="1496" alt="ماذا يشمل نظام التسويق؟" loading="lazy"></picture></div></li>
+</ul>
+<p class="sty-note">مثال: عرض توضيحي ببيانات تجريبية</p>
 </section>
 <section class="pp-faq">
-<details><summary><span class="q">ماذا يغطي <bdi>MubinFlow - Marketing</bdi>
+<details><summary><span class="q">ماذا يغطي <bdi><span class="nm"
+dir="ltr"><span>MubinFlow -</span> <span>Marketing</span></span></bdi>
 للشركة؟</span></summary>
-<p>يغطي <bdi><span class="nm">MubinFlow - Marketing</span></bdi> احتياجات الشركة
-التسويقية في نظام واحد: منشورات التواصل الاجتماعي، والإعلانات، والشعارات،
-والمواقع الإلكترونية، ومحتوى <bdi>SEO</bdi> و<bdi>GEO.</bdi> يُكتب محتوى
-<bdi>SEO</bdi> لبحث <bdi>Google</bdi>، أما محتوى <bdi>GEO</bdi> فيُكتب للإجابات
-التي تقدمها المساعدات الذكية. وقد بُني <bdi><span class="nm">MubinFlow -
-Marketing</span></bdi> للشركات في دولة الإمارات بجميع أحجامها، بالعربية
-والإنجليزية.</p></details>
+<p>يغطي <bdi><span class="nm" dir="ltr"><span>MubinFlow -</span>
+<span>Marketing</span></span></bdi> احتياجات الشركة التسويقية في نظام واحد:
+منشورات التواصل الاجتماعي، والإعلانات، والشعارات، والمواقع الإلكترونية، ومحتوى
+<bdi>SEO</bdi> و<bdi>GEO.</bdi> يُكتب محتوى <bdi>SEO</bdi> لبحث
+<bdi>Google</bdi>، أما محتوى <bdi>GEO</bdi> فيُكتب للإجابات التي تقدمها
+المساعدات الذكية. وقد بُني <bdi><span class="nm" dir="ltr"><span>MubinFlow
+-</span> <span>Marketing</span></span></bdi> للشركات في دولة الإمارات بجميع
+أحجامها، بالعربية والإنجليزية.</p></details>
 <details><summary><span class="q">هل توافق شركتنا على العمل التسويقي قبل
 استخدامه؟</span></summary>
 <p>نعم. تعتمدون كل عمل قبل استخدامه، سواء أكان منشورًا أم إعلانًا أم شعارًا أم
 موقعًا إلكترونيًا أم محتوى للبحث. وتطّلعون كذلك على ما أُنجز وعلى تكلفته، فيتمكن
 المالكون والمديرون من متابعة أعمال التسويق في شركتهم من داخل نظام <bdi><span
-class="nm">MubinFlow - Marketing</span>.</bdi></p></details>
-<details><summary><span class="q">كيف نبدأ مع <bdi>MubinFlow -
-Marketing</bdi>؟</span></summary>
-<p>اختاروا «ابدؤوا استخدام <bdi><span class="nm">MubinFlow -
-Marketing</span></bdi>» لفتح تطبيق العملاء، حيث تسجل شركتكم الدخول إليه وتبدأ من
-هناك. ينقلكم هذا الزر مباشرة إلى التطبيق، وليس إلى نموذج تواصل أو إلى حجز عرض
-توضيحي. وقد بُني <bdi><span class="nm">MubinFlow - Marketing</span></bdi>
-للشركات في دولة الإمارات، باللغتين العربية والإنجليزية.</p></details>
+class="nm" dir="ltr"><span>MubinFlow -</span>
+<span>Marketing</span></span>.</bdi></p></details>
+<details><summary><span class="q">كيف نبدأ مع <bdi><span class="nm"
+dir="ltr"><span>MubinFlow -</span>
+<span>Marketing</span></span></bdi>؟</span></summary>
+<p>اختاروا «ابدؤوا استخدام <bdi><span class="nm" dir="ltr"><span>MubinFlow
+-</span> <span>Marketing</span></span></bdi>» لفتح تطبيق العملاء، حيث تسجل
+شركتكم الدخول إليه وتبدأ من هناك. ينقلكم هذا الزر مباشرة إلى التطبيق، وليس إلى
+نموذج تواصل أو إلى حجز عرض توضيحي. وقد بُني <bdi><span class="nm"
+dir="ltr"><span>MubinFlow -</span> <span>Marketing</span></span></bdi> للشركات
+في دولة الإمارات، باللغتين العربية والإنجليزية.</p></details>
 </section>
 <section class="pp-end">
-<div class="pp-name"><bdi><span class="nm">MubinFlow - Marketing</span></bdi>
-<span class="pp-live"><i></i>متاح</span></div>
+<div class="pp-name"><bdi><span class="nm" dir="ltr"><span>MubinFlow -</span>
+<span>Marketing</span></span></bdi> <span
+class="pp-live"><i></i>متاح</span></div>
 <div class="acts"><a class="btn"
-href="https://mubinflow-marketing-staging.onrender.com/marketing"
-data-mf-block="count" data-count="marketing_start_clicked" data-lang="ar">ابدؤوا
-استخدام <bdi><span class="nm">MubinFlow - Marketing</span></bdi></a></div>
+href="https://mubinflow-marketing-staging.onrender.com" data-mf-block="count"
+data-count="marketing_start_clicked" data-lang="ar">ابدؤوا استخدام <bdi><span
+class="nm" dir="ltr"><span>MubinFlow -</span>
+<span>Marketing</span></span></bdi></a></div>
 </section>
 </main>
 <footer class="foot"><div class="wrap">

@@ -21,6 +21,9 @@ const flag = (argv, name) => {
   return i < 0 ? undefined : argv.splice(i, 2)[1];
 };
 
+// where the profile says a document came from; no model service
+const ORIGIN = 'command-line';
+
 async function add(records, client, what, product) {
   const { readFileText, readLinkText, sheetAsk } = await import(
     './lib/document-read.mjs');
@@ -31,7 +34,7 @@ async function add(records, client, what, product) {
   return withUsage({ job: `INT-profile-${client}`, step: 'fact-sheet',
     role: 'client-onboarding', service: 'website', preBrief: true },
   () => fileDocument(records,
-    client, { ...d, service: 'command-line', product }, { ask: sheetAsk }));
+    client, { ...d, service: ORIGIN, product }, { ask: sheetAsk }));
 }
 
 /** The faults of profile files: a document no sheet covers. */

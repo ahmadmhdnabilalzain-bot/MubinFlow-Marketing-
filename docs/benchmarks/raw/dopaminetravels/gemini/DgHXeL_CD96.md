@@ -100,7 +100,7 @@ not applicable
 ## ending_and_cta
 
 Slide 8 shows a hand placing a photo into an album with 'Which moment did you
-choose?', 'Send us the destination name on WhatsApp', and '+971 4577 3380'.
+choose?', 'Send us the destination name on WhatsApp', and '[phone]'.
 
 ## ai_generation_notes
 

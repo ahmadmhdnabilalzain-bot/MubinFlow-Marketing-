@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { readPage, noindex } from './site-page.mjs';
+import { allowed, parseRobots } from './seo-geo-robots.mjs';
 
 export function pagesOf(root) {
   const out = [];
@@ -83,8 +84,8 @@ function fileProblems(root, origin, pages) {
   const robots = read('robots.txt');
   if (robots === null) e.push('site: no robots.txt');
   else {
-    if (/^\s*disallow:\s*\/\s*$/im.test(robots)
-      && /^\s*user-agent:\s*\*/im.test(robots)) {
+    // read by group: a block on one named bot is not one on everyone
+    if (!allowed(parseRobots(robots), '*', '/')) {
       e.push('site: robots.txt blocks everything for all agents');
     }
     if (!/^sitemap:\s*https?:\/\//im.test(robots)) {

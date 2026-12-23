@@ -73,14 +73,17 @@ export function marketingMountShader(canvas: HTMLCanvasElement,
     canvas.style.background = cssGradient(def.colours);
     state.mode = "gradient";
   };
-  if (!gl || choice.reason === "no-webgl") {
+  const flat = (): MarketingMounted => {
     gradient();
     return { get mode() { return state.mode; },
       get reason() { return state.reason; }, frames: 0,
       update: () => undefined, stop: () => undefined,
       dispose: () => undefined };
-  }
-  const r = marketingRenderer(gl, def);
+  };
+  if (!gl || choice.reason === "no-webgl") return flat();
+  let r: ReturnType<typeof marketingRenderer>;
+  try { r = marketingRenderer(gl, def); }
+  catch { state.reason = "shader-failed"; return flat(); }
   const unwatch = watchContextLoss(canvas, () => {
     stopped = true; cancelAnimationFrame(raf);
     state.reason = "context-lost"; gradient();
@@ -114,8 +117,14 @@ export function marketingMountShader(canvas: HTMLCanvasElement,
       const next = es[es.length - 1]?.isIntersecting ?? inView;
       if (next !== inView) { inView = next; onVisible(); }
     }) : null;
+  const calm = globalThis.matchMedia?.("(prefers-reduced-motion: reduce)");
+  const turned = (): void => {
+    if (!calm?.matches || stopped || state.mode !== "shader") return;
+    cancelAnimationFrame(raf); state.reason = "reduced-motion"; still();
+  };
   if (choice.mode === "static") still();
   else {
+    calm?.addEventListener?.("change", turned);
     const host = canvas.parentElement;
     if (host && opts.pointer && opts.pointer !== "off")
       feed = createPointerFeed(host,
@@ -128,6 +137,7 @@ export function marketingMountShader(canvas: HTMLCanvasElement,
     stopped = true; cancelAnimationFrame(raf);
     document.removeEventListener("visibilitychange", onVisible);
     watch?.disconnect();
+    calm?.removeEventListener?.("change", turned);
     feed?.dispose(); feed = null;
   };
   return {

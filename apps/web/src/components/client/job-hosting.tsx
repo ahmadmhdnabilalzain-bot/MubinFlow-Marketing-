@@ -7,6 +7,7 @@ import { Badge, Card, CardHeader, Field, Input, Status } from "../app";
 import { Select } from "./select";
 import { Submit } from "./submit";
 import { AssistedPaths } from "./assisted-paths";
+import type { Typed } from "../../server/job-typed";
 import { checkConnected, connectCloudflare, saveHosting } from
   "../../app/client/job/[job]/actions";
 
@@ -18,12 +19,16 @@ const list = "app-t-body m-0 mt-2 grid gap-1.5 ps-5";
 
 /** `launched`: the launch screens below take the access and give the
  * domain steps, so the older connect block is not shown beside them. */
-export async function JobHosting({ v, job, launched }: { v: JobView;
-  job: string; launched?: boolean }) {
+export async function JobHosting({ v, job, launched, typed }: {
+  v: JobView; job: string; launched?: boolean;
+  typed?: Typed | undefined }) {
   const t = await getTranslations("me.job");
   const a = await getTranslations("app.job");
   const lang = (await getLocale()) === "ar" ? "ar" : "en";
   const next = v.next?.kind === "connect" ? v.next : null;
+  const was = v.hosting;
+  const hosts: string[] = !was || HOSTS.some((h) => h === was.host)
+    ? [...HOSTS] : [...HOSTS, was.host];
   return <Card data-testid="hosting">
     <CardHeader level={2} title={t("hosting.title")}
       hint={a("hostingLead")} action={<Badge tone="info">
@@ -41,23 +46,30 @@ export async function JobHosting({ v, job, launched }: { v: JobView;
         {s.id === "zip" && v.delivery ? ` (${v.delivery.name})` : ""}</li>)}
     </ol> : null}
     {next && !launched
-      ? <Connect v={v} job={job} next={next} lang={lang} /> : null}
-    <form action={saveHosting} className="mt-4 grid gap-4">
+      ? <Connect user={typed?.user} v={v} job={job} next={next}
+        lang={lang} /> : null}
+    <form action={saveHosting} className="mt-4 grid gap-4"
+      key={JSON.stringify(typed ?? {})}>
       <Hidden job={job} />
       <Field id="host" label={t("hosting.host")}>
-        <Select name="host">{HOSTS.map((h) => <option key={h} value={h}>
-          {t(`host.${h}` as never)}</option>)}</Select></Field>
+        <Select name="host"
+          defaultValue={typed?.host ?? was?.host ?? HOSTS[0]}>
+          {hosts.map((h) => <option key={h} value={h}>
+            {t(`host.${h}` as never)}</option>)}</Select></Field>
       <Field id="registrar" label={t("hosting.registrar")}>
-        <Input name="registrar" /></Field>
+        <Input name="registrar"
+          defaultValue={typed?.registrar ?? was?.registrar ?? ""} /></Field>
       <Field id="domain" label={t("hosting.domain")}>
-        <Input name="domain" dir="ltr" /></Field>
+        <Input name="domain" dir="ltr"
+          defaultValue={typed?.domain ?? was?.domain ?? ""} /></Field>
       <Submit className="w-full sm:w-auto sm:justify-self-start">
         {t("hosting.save")}</Submit>
     </form>
   </Card>;
 }
 
-async function Connect({ v, job, next, lang }: { v: JobView; job: string;
+async function Connect({ v, job, next, lang, user }: { v: JobView;
+  job: string; user?: string | undefined;
   next: Extract<NonNullable<JobView["next"]>, { kind: "connect" }>;
   lang: "en" | "ar" }) {
   const t = await getTranslations("me.job");
@@ -98,7 +110,7 @@ async function Connect({ v, job, next, lang }: { v: JobView; job: string;
     {v.grant?.state === "ended" ? <p data-testid="token-delete"
       className="app-t-small mt-3">{t("token.deleted")}
       {" "}{v.grant.advice}</p> : null}
-    <AssistedPaths v={v} job={job} />
+    <AssistedPaths v={v} job={job} user={user} />
     <form action={checkConnected} className="mt-4">
       <Hidden job={job} />
       <input type="hidden" name="lang" value={lang} />

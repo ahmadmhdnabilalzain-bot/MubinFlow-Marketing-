@@ -197,6 +197,7 @@ export async function marketingOrderServe(o: MarketingOrderTune,
     const bad = e instanceof Bad || msg.startsWith("no ")
       || msg.startsWith("bad ") || msg.startsWith("unknown ")
       || msg.startsWith("settings ");
-    return text(bad ? 400 : 500, msg);
+    // a fault of ours names no folder of the server
+    return text(bad ? 400 : 500, bad ? msg : "the tuner could not answer");
   }
 }

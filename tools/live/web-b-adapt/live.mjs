@@ -3,6 +3,7 @@
 // keys-scroll, and the maker (a real Sonnet call on the session, 4us)
 // places them. Review held (4ts). Nothing is a client's.
 //   node --import tsx tools/live/web-b-adapt/live.mjs <out-dir>
+import { emptyDir } from '../empty-dir.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { claudeAsk } from '../../lib/claude-ask.mjs';
@@ -14,8 +15,7 @@ import { seedOrder, standInPicture } from '../web-assemble/seed.mjs';
 import { INTAKE, STAND_IN } from '../web-media/stand-in.mjs';
 
 const out = path.resolve(process.argv[2] ?? 'lab/reach/web-b-adapt/run');
-fs.rmSync(out, { recursive: true, force: true });
-fs.mkdirSync(out, { recursive: true });
+emptyDir(out);
 process.env.SEO_GEO_VITALS = process.env.SEO_GEO_VITALS ?? 'off';
 const say = (s) => process.stdout.write(`${s}\n`);
 

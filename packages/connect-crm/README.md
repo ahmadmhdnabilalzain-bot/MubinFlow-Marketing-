@@ -14,8 +14,13 @@ One key per client and provider, opened from Secrets for one call
 goes out only in the `Authorization` header (`Bearer` for HubSpot's
 private-app token, `Zoho-oauthtoken` for Zoho, `Klaviyo-API-Key` for
 Klaviyo) and is scrubbed from every message. No key: `not-connected`.
-A 401 or 403 is `token-lapsed`; this package does not refresh Zoho's
-access token, the host does and seals the new one.
+A 401 or 403 is `token-lapsed`.
+
+A Zoho value may instead be the grant, as JSON: `refreshToken`,
+`clientId`, `clientSecret` and `accountsUrl` (the data centre's
+`accounts.zoho.*`). The access token is then renewed five minutes
+before it ends and kept in memory only; a refusal to renew is
+`token-lapsed` in words that ask the client to connect again.
 
 ## What the pages say (read 2026-12-10)
 

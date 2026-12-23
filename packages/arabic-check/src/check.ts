@@ -103,6 +103,10 @@ async function addPage(i: CheckInput, a: Acc, ocr: boolean,
 }
 
 export async function runCheck(i: CheckInput): Promise<Checked> {
+  if (i.png && !i.expected?.trim()) {
+    throw new Error("a picture is read back against the words it should "
+      + "say: give them");
+  }
   const digits = i.digits ?? "western";
   const a: Acc = { findings: [], sizes: [], crops: new Map(),
     limits: [...LIMITS] };

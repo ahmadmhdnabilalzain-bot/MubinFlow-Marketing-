@@ -87,23 +87,31 @@ type Tally = { sent: { id: string; messageId: string }[];
   unknown: string[]; refused: Left[] };
 type Stop = { ok: false; code: Code; message: string } | undefined;
 
-/** One recipient: write the step first, then ask, then write what
- * Mailgun said. A 429 or a lapsed key sent nothing: the step clears. */
+/** No answer, a server error or an unreadable answer: not known. */
+const UNSURE = /^Mailgun( gave no answer| said: HTTP 5|'s answer)/;
+/** The shortest `o:deliver-within` Mailgun takes, in minutes. */
+const MIN_WINDOW = 5;
+const tooLate = (at: string) => marketingRefuse("outside-hours",
+  `under ${MIN_WINDOW} minutes of the sending hours are left at ${at}; `
+  + "nothing more was sent");
+/** One recipient: claim them in the ledger first, then ask, then write
+ * what Mailgun said. A claim already there is left as it is (`pending`
+ * reads as unknown). A 429 or a lapsed key sent nothing: it clears. */
 async function sendOne(ctx: EmailCtx, client: string, key: string,
   i: SendInput, r: Recipient, left: number, steps: Steps,
   now: number): Promise<Stop> {
   const h = whoIs(client, r.address);
-  if (steps.get(h) === "pending") await steps.set(h, "unknown");
-  if (steps.get(h)) return undefined;
-  await steps.set(h, "pending");
+  if (steps.get(h) || !await steps.claim(h)) return undefined;
   const a = await call(ctx, client, key, { method: "POST",
     path: `/v3/${encodeURIComponent(i.domain)}/messages`,
     fields: fieldsFor(i, r, left) });
   if (a.ok) {
     await steps.set(h, `sent:${String(a.json.id ?? "")}`);
     await ctx.ledger.note(client, h, now);
-  } else if (a.message.startsWith("Mailgun gave no answer")) {
+  } else if (UNSURE.test(a.message)) {
+    // It may have gone: said so, and counted towards the weekly cap.
     await steps.set(h, "unknown");
+    await ctx.ledger.note(client, h, now);
   } else if (a.code === "rate-limited" || a.code === "token-lapsed") {
     await steps.clear(h);
     return a;
@@ -111,13 +119,24 @@ async function sendOne(ctx: EmailCtx, client: string, key: string,
   return undefined;
 }
 
+/** Sends to one person if the hours still hold at this moment. */
+async function inTime(ctx: EmailCtx, client: string, key: string,
+  i: SendInput, r: Recipient, steps: Steps): Promise<Stop> {
+  const t = await ctx.o.clock.now();
+  if (!t.ok) return marketingRefuse("platform-error", "no time");
+  const h = checkHours(t.instant, i.hours ?? DEFAULT_HOURS);
+  if (!h.ok) return marketingRefuse("outside-hours", h.message);
+  if (h.left < MIN_WINDOW) return tooLate(t.instant);
+  return sendOne(ctx, client, key, i, r, h.left, steps,
+    Date.parse(t.instant));
+}
 function tally(rs: Recipient[], client: string, steps: Steps): Tally {
   const t: Tally = { sent: [], unknown: [], refused: [] };
   for (const r of rs) {
     const s = steps.get(whoIs(client, r.address)) ?? "";
     if (s.startsWith("sent:")) t.sent.push({ id: r.id,
       messageId: s.slice(5) });
-    else if (s === "unknown") t.unknown.push(r.id);
+    else if (s === "unknown" || s === "pending") t.unknown.push(r.id);
     else if (s.startsWith("refused:")) t.refused.push({ id: r.id,
       reason: s.slice(8) });
   }
@@ -146,12 +165,13 @@ export async function send(ctx: EmailCtx, cap: unknown, client: string,
   if (!t.ok) return marketingRefuse("platform-error", "no time");
   const h = checkHours(t.instant, i.hours ?? DEFAULT_HOURS);
   if (!h.ok) return marketingRefuse("outside-hours", h.message);
-  return afterChecks(ctx, client, i, raw, t.instant, h.left);
+  if (h.left < MIN_WINDOW) return tooLate(t.instant);
+  return afterChecks(ctx, client, i, raw, t.instant);
 }
 const OWN_LIST = "own-signups, own-customers, event-registrations";
 
 async function afterChecks(ctx: EmailCtx, client: string, i: SendInput,
-  raw: unknown, nowIso: string, left: number): Ans<object> {
+  raw: unknown, nowIso: string): Ans<object> {
   const k = await openKey(ctx, client);
   if (!k.ok) return k;
   const d = await judgeDomain(ctx, client, k.key, i.domain);
@@ -167,15 +187,20 @@ async function afterChecks(ctx: EmailCtx, client: string, i: SendInput,
   const cap = i.weeklyCap ?? DEFAULT_WEEKLY_CAP;
   const split = classify(i.recipients, nowIso, gone.withdrawals, week, cap);
   return once(ctx, client, i.idempotencyKey, "send", raw, async (steps) => {
+    const done = () => tally(i.recipients, client, steps);
+    const reached = (id: string) => i.recipients.some((r) => r.id === id
+      && steps.get(whoIs(client, r.address)));
     for (const r of split.send) {
-      const stop = await sendOne(ctx, client, k.key, i, r, left, steps,
-        now);
+      const stop = steps.get(whoIs(client, r.address))
+        ? await sendOne(ctx, client, k.key, i, r, 0, steps, now)
+        : await inTime(ctx, client, k.key, i, r, steps);
       if (stop) return marketingRefuse(stop.code, `${stop.message} `
-        + `${tally(split.send, client, steps).sent.length} sent so `
-        + "far; repeat with the same key to go on");
+        + `${done().sent.length} sent so far; repeat with the same key `
+        + "to go on");
     }
-    return marketingOk({ ...tally(split.send, client, steps),
-      leftOut: split.left, domain: i.domain, weeklyCap: cap,
+    await steps.refresh();
+    return marketingOk({ ...done(), domain: i.domain, weeklyCap: cap,
+      leftOut: split.left.filter((l) => !reached(l.id)),
       testMode: i.testMode === true });
   });
 }

@@ -49,7 +49,8 @@ function covered(f: Finding, src: string, proven: string[]): boolean {
     if (!needle) return false;
     for (let at = low.indexOf(needle); at >= 0;
       at = low.indexOf(needle, at + 1)) {
-      if (f.index >= at && f.index < at + needle.length) return true;
+      if (f.index >= at
+        && f.index + f.words.length <= at + needle.length) return true;
     }
     return false;
   });

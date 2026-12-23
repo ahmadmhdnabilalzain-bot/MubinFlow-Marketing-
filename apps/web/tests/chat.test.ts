@@ -11,17 +11,20 @@ import {
 import {
   chatAct, chatView, noChatAgent, noChatReviewer,
 } from "../src/server/chat-run";
+import { ASKED, DIFFERENCE, POSITIONING } from "./positioning-fixture";
 
 const C = "demo-bakery";
 const FLOOR = ["contact", "site", "offer", "action", "whyUs",
   "feel", "pages", "tools", "language", "domain", "launch", "enquiries",
   "licence"].map((field) => ({ field,
-  value: field === "site" ? "none" : `answer for ${field}` }));
+  value: field === "site" ? "none" : `answer for ${field}` }))
+  .concat(ASKED);
 const LIST = ["1 landing page", "WhatsApp link"];
-const GUARD = { sector: { words: "A home bakery", id: "food-drink" },
+const GUARD = { positioning: POSITIONING, sector: { words: "A home bakery",
+  id: "food-drink" },
   benchmarks: [{ url: "https://example.com/", like: "calm" }],
   assets: { copy: true, photos: false, logo: false }, deliverables: LIST };
-const READ = `We deliver: ${LIST.join(", ")}.`;
+const READ = `${DIFFERENCE}. We deliver: ${LIST.join(", ")}.`;
 const BRAND = { kind: "none" };
 const BRIEF = [{ heading: "Business", text: "A home bakery in Dubai." }];
 

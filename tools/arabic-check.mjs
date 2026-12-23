@@ -60,6 +60,19 @@ export function hunspellMisses(block) {
   return out;
 }
 
+/** One block of the reply for each input line. A line with words ends
+ * its block with a blank line; a line with none is a blank line alone, so
+ * the reply is read line by line, not split on double newlines. */
+export function hunspellBlocks(reply) {
+  const blocks = [];
+  let block = [];
+  for (const l of reply.split('\n').slice(1)) {
+    if (l !== '') block.push(l);
+    else { blocks.push(block.join('\n')); block = []; }
+  }
+  return blocks;
+}
+
 /** The vendored dictionary (tools/dict/), so local runs and CI judge
  * with the same words whatever version of hunspell-ar is installed. */
 export const DICT_PATH = path.join(HERE, 'dict', 'ar_AE');
@@ -77,7 +90,7 @@ export function spell(lines) {
     { input, encoding: 'utf8', timeout: 120_000, maxBuffer: 50_000_000 });
   if (r.error || r.status !== 0) return { ran: false, misses: [],
     why: r.error?.message ?? `hunspell exit ${r.status}` };
-  const blocks = r.stdout.split('\n').slice(1).join('\n').split('\n\n');
+  const blocks = hunspellBlocks(r.stdout);
   return { ran: true, dictionary: d,
     misses: lines.map((_, i) => hunspellMisses(blocks[i] ?? '')) };
 }

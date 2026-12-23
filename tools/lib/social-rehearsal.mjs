@@ -5,7 +5,7 @@ import './ts-load.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { OWN, openOwnOrder } from './social-own-order.mjs';
+import { OWN, openOwnOrder, ownProfile } from './social-own-order.mjs';
 import { openRun, shape } from './social-run.mjs';
 import { standIns } from './social-rehearsal-standins.mjs';
 import { standInArabic } from './social-arabic.mjs';
@@ -14,6 +14,8 @@ import { loopWriter, ReviewHeld } from './social-loop.mjs';
 
 const { client: C, order: O } = OWN;
 const MINUTE = 60_000, START = Date.parse('2026-12-23T06:00:00Z');
+const PROFILE = new URL('../../jobs/mubinflow-ae-site/client-profile.json',
+  import.meta.url);
 
 /** A fresh order in `folder` on the stand-ins, the clock turned by hand:
  * each tick is a minute later. */
@@ -22,9 +24,13 @@ async function setup(folder, fakes, say) {
     '../../packages/worker-service/src/records.ts');
   const records = fileRecords(path.join(folder, 'records'));
   await openOwnOrder(records);
+  // stand-ins teach a copy of our profile, never the filed one
+  const profile = path.join(folder, 'profile.json');
+  fs.copyFileSync(PROFILE, profile);
   let now = START;
   const run = await openRun({ records, folder, say, clock: () => now,
     wiring: { model: 'stand-in', agents: fakes.agents,
+      profile: ownProfile(records, profile),
       pictures: fakes.pictures, motion: fakes.motion,
       genPorts: async () => fakes.film, describe: fakes.describe,
       arabicGate: standInArabic, catalogue: 'CATALOGUE',

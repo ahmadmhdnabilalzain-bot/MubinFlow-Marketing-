@@ -1,0 +1,13 @@
+Live scenario for the media scope audit, run 2026-12-23 with the real code,
+real ffmpeg and a real render. No paid call, no deploy, no message sent.
+Paid-provider paths are covered by scripted tests only.
+
+1 read-back: ["السعر","21","درهم"] | one five -> ["1","5"]
+2 silent stem: passed=false reasons=loudness -70 LUFS is not within 1 LU of -16
+3 grade 0.1: luma 192 -> 178
+3 grade 0.9: luma 192 -> 74
+4 video fx to a missing folder: refused (Error: ffmpeg could not encode: )
+5 temporary folders left by transition and viewer: 0
+6 real render with a plain logo: true 1080x1080 138 frames
+6 logo with a script accepted: false
+7 missing bridge: the bridge stopped

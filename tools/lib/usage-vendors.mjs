@@ -18,6 +18,19 @@ export function heldReason(r) {
     + "sent and no price is kept until the owner lifts it" : null;
 }
 
+/** X bills a post that carries a link at its own, dearer, row. */
+const hasLink = (r) => /\/tweets$/.test(r.path)
+  && /https?:\/\//i.test(String(r.json?.text ?? ""));
+
+/** What an answered X read cost: it is billed by each post returned.
+ * Null for any other call: the estimate stands. */
+export function vendorActual(r, e, j) {
+  if (r.provider !== "x" || r.method !== "GET" || e.micros == null
+    || !Array.isArray(j?.data)) return null;
+  const n = Math.max(j.data.length, 1);
+  return { micros: n * e.micros, units: { requests: n } };
+}
+
 /** The price row a request is held at, or null when it is free. */
 export function vendorRow(r) {
   switch (r.provider) {
@@ -25,7 +38,8 @@ export function vendorRow(r) {
       && /^\/v3\/[^/]+\/messages$/.test(r.path)
       ? "mailgun/foundation-50k:email" : null;
     case "x": return r.method === "GET" ? "x/post-read"
-      : r.method === "POST" ? "x/post-create" : null;
+      : r.method !== "POST" ? null
+        : hasLink(r) ? "x/post-create-url" : "x/post-create";
     default: return null;
   }
 }

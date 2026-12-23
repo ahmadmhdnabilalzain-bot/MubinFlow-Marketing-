@@ -5,6 +5,7 @@
 //   node --import tsx tools/web-reach-bake-live.mjs <out-dir> <a|b>
 import fs from 'node:fs';
 import path from 'node:path';
+import { emptyDir } from './live/empty-dir.mjs';
 import { claudeAsk } from './lib/claude-ask.mjs';
 import { makersFor } from './lib/website-makers.mjs';
 import { websiteOrderPort } from './lib/website-order-port.mjs';
@@ -15,10 +16,8 @@ import { proof } from './live/web-reach-bake/proof.mjs';
 import { seedBake, standInPicture, STAND_IN }
   from './live/web-reach-bake/seed.mjs';
 
-const out = path.resolve(process.argv[2] ?? 'lab/reach/bake/run');
+const out = emptyDir(process.argv[2] ?? 'lab/reach/bake/run');
 const set = process.argv[3] ?? 'a';
-fs.rmSync(out, { recursive: true, force: true });
-fs.mkdirSync(out, { recursive: true });
 process.env.SEO_GEO_VITALS = process.env.SEO_GEO_VITALS ?? 'off';
 const say = (s) => process.stdout.write(`${s}\n`);
 

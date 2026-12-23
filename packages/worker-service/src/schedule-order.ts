@@ -128,17 +128,23 @@ async function approve(r: Run): Promise<"next" | "wait"> {
   return "next";
 }
 
+const spent = (s: ScheduleState, id: string) =>
+  (s.attempts[id] ?? 0) >= MAX_TRIES;
+
 /** Clears each approved piece through the gate, then puts one unit in
  * the queue for it; a piece held waits, with its reasons. */
 async function post(r: Run): Promise<"next" | "wait"> {
   const pieces = await r.p.content(r.client, r.order);
+  // a post refused three times stays held: no fourth send, no new mail
   const ready = pieces.filter((x) => r.s.planned[x.id]
-    && r.s.approvals[x.id] && !r.s.sent[x.id]);
+    && r.s.approvals[x.id] && !r.s.sent[x.id] && !spent(r.s, x.id));
   if (ready.length === 0) return "next";
   const m = await r.p.maySpend(r.client, r.order, "post");
   if (!m.ok) { await tell(r, "pay", say.payFirst()); return "wait"; }
   const res = marketingSchedulePrepublish(ready.map((x) => gateOf(r, x)),
     gateCtx(r));
+  // kept before anything is queued: a quick worker reads it at once
+  await r.e.records.put(COLL, `${r.client}/${r.order}`, r.s);
   for (const x of res) {
     const piece = ready.find((y) => y.id === x.piece)!;
     if (!x.clear) {
@@ -198,7 +204,9 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
     await syncPosts(r);
     for (const [name, fn] of STEPS) {
       s.step = name;
-      if (await fn(r) === "wait") {
+      const got = await fn(r);
+      delete s.failures[name];
+      if (got === "wait") {
         waiting ||= name;
         if (name === "link") break;
       }
@@ -216,6 +224,11 @@ async function one(e: JobEnv, p: SchedulePorts, client: string,
       ? "gave-up" : "retrying", why: s.held[s.step]![0]! };
   }
   await e.records.put(COLL, key, s);
+  const stuck = Object.keys(s.attempts).find((id) =>
+    spent(s, id) && !s.sent[id]);
+  if (stuck) return { job, slot: `post:${stuck}`, state: "gave-up",
+    why: `post ${stuck} not sent after ${MAX_TRIES} tries: ${
+      (s.held[stuck] ?? []).join(", ")}` };
   return { job, slot: waiting || s.step, state: waiting === "" ? "done"
     : waiting === "calendar" ? "waiting-time" : "waiting-client" };
 }

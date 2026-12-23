@@ -4,7 +4,7 @@ import type { Catalog } from "./catalog";
 import { fail, ok, type Cart, type Result } from "./types";
 
 export const emptyCart = (): Cart => ({ lines: [] });
-const MAX_QTY = 99;
+export const MAX_QTY = 99;
 
 /** Sets a line's count; zero removes it. Never past the stock held. */
 export function setQty(

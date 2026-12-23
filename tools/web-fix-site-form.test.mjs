@@ -1,7 +1,7 @@
 // The form block (W-WEB-FIX-SITE, item 1): the form's markup carries no
 // script, the page gate keeps its one-script rule with a form on the
 // page, and the runtime fills the form's hidden fields in a browser.
-import test from 'node:test';
+import test, { keep, launch } from './lib/web-browser-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -47,9 +47,9 @@ test('the runtime fills the form and follows the consent box',
     const dir = tmp();
     const r = await assemble(page, { dir, files: [] });
     fs.writeFileSync(path.join(dir, 'index.html'), r.html);
-    const site = await serve(dir);
+    const site = keep(await serve(dir));
     const { chromium: pw } = createRequire(import.meta.url)('playwright');
-    const b = await pw.launch({ executablePath: chromium,
+    const b = await launch(pw, { executablePath: chromium,
       args: ['--no-sandbox'] });
     try {
       const p = await b.newPage();

@@ -11,7 +11,8 @@ import { queuedFinishJobs } from "./finish-jobs";
 import {
   marketingFinishAct, marketingFlagger, marketingScriptedClassifier,
   type FinishPayload,
-  marketingToolHost, marketingMeter, marketingRefuse, marketingOk,
+  marketingSendPass, marketingToolHost, marketingMeter, marketingRefuse,
+  marketingOk,
   type MarketingCapabilities, type MarketingPorts, type MarketingRunner,
 } from "@payroll/marketing/marketing";
 import {
@@ -93,11 +94,13 @@ function door(d: QueueDeps, prio: Record<string, number>) {
   };
 }
 
+const flaggerOf = (d: QueueDeps) => marketingFlagger({ ...d.ports,
+  classifier: marketingScriptedClassifier(() => undefined) });
+
 /** The tool host an agent run works through. */
 function toolsOf(d: QueueDeps) {
   const clock = d.ports.clock;
-  const flagger = marketingFlagger({ ...d.ports,
-    classifier: marketingScriptedClassifier(() => undefined) });
+  const flagger = flaggerOf(d);
   const pricing = async () => {
     const day = await clock.localDate();
     const r = day.ok ? await d.ports.rates.rateOn(day.date) : null;
@@ -174,6 +177,8 @@ export function buildQueue(d: QueueDeps) {
     finish: finish.host } } : d), tools = tracked(inner);
   const iso = () => new Date(d.now()).toISOString();
   const handlers: Record<string, Handler> = loggedAll(kindHandlers({
+    sends: marketingSendPass({ ports: d.ports, flagger: flaggerOf(d),
+      messages: d.tools?.parts?.messages }),
     ports: d.ports,
     cap: d.cap, now: iso, agent: agentOf(d, inner), alerts: d.alerts,
     figures: { store: d.ports.store, read: (c, i) =>

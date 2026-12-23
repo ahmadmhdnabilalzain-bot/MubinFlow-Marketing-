@@ -1,6 +1,6 @@
 import { roundsOf } from "@payroll/engine/marketing";
 import { isOwnOrder } from "./own-order";
-import { runSlot, type JobEnv, type JobRan } from "./jobs";
+import { jobFailed, runSlot, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import { isSocialClosed } from "./social-order-close";
 import {
@@ -47,14 +47,14 @@ async function busy(c: Ctx, a: ClientAct) {
 async function takeAct(c: Ctx, a: ClientAct) {
   if (a.kind === "script-approve" || a.kind === "script-edit") {
     await takeScriptAct(c, a);
-    return c.p.settle(c.client, c.order, a.id);
+    return taken(c, a);
   }
   // a comment is read for what it teaches before anything is changed
   const read = a.kind === "comment"
     ? await noted(c, a, a.piece, a.text) : undefined;
   // a comment on a script still open revises it; it stays open
   if (a.kind === "comment" && await takeScriptComment(c, a)) {
-    return c.p.settle(c.client, c.order, a.id);
+    return taken(c, a);
   }
   const p = c.rec.pieces.find((x) => x.id === a.piece
     && x.status === "waiting");
@@ -76,6 +76,13 @@ async function takeAct(c: Ctx, a: ClientAct) {
         socialLine("revision-used"));
     }
   }
+  await taken(c, a);
+}
+
+/** What the act did is kept before the act is marked as taken, so a
+ * later failure in the tick never loses the client's word. */
+async function taken(c: Ctx, a: ClientAct) {
+  await save(c);
   await c.p.settle(c.client, c.order, a.id);
 }
 
@@ -204,6 +211,8 @@ async function one(c: Ctx) {
     if (!c.rec.made) return;
   }
   await releaseHeld(c);
+  // a piece made whose check never ended is checked again
+  await checkMade(c, carry);
   await watchWindow(c);
   await showMonth(c);
   for (const a of await c.p.acts(c.client, c.order)) await takeAct(c, a);
@@ -254,7 +263,8 @@ export async function socialOrderJobs(e: JobEnv, row: JobRow,
     const rec = await e.records.get<Kept>(COLLECTION,
       `${client}/${order}`) ?? { step: "start", since: at, pieces: [] };
     await one({ e, p, row, client, order, at, zone, rec, out,
-      regulated: true });
+      regulated: true }).catch((x) => out.push(
+      jobFailed(`social-order:${order}`, client, at, x)));
   }
   return out;
 }

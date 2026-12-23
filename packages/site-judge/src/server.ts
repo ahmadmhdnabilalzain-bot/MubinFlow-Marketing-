@@ -1,7 +1,7 @@
 // A static server on 127.0.0.1 for a built site folder.
 import { createServer, type Server } from "node:http";
 import { readFile, stat } from "node:fs/promises";
-import { extname, join, normalize, resolve } from "node:path";
+import { extname, join, normalize, resolve, sep } from "node:path";
 import type { AddressInfo } from "node:net";
 
 const TYPES: Record<string, string> = {
@@ -16,10 +16,15 @@ const TYPES: Record<string, string> = {
 export interface Served { url: string; close: () => Promise<void> }
 
 async function pick(root: string, path: string): Promise<string | null> {
-  const clean = normalize(decodeURIComponent(path))
+  let said: string;
+  try { said = decodeURIComponent(path); } catch { return null; }
+  const clean = normalize(said)
     .replace(/^(\.\.[/\\])+/, "");
   let file = join(root, clean);
-  if (!resolve(file).startsWith(root)) return null;
+  // a sibling folder shares the start of the name: ask for the slash
+  if (!resolve(file).startsWith(root + sep) && resolve(file) !== root) {
+    return null;
+  }
   try {
     if ((await stat(file)).isDirectory()) file = join(file, "index.html");
     await stat(file);

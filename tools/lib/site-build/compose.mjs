@@ -11,11 +11,13 @@ import { hardenSite } from '../site-harden.mjs';
 import { wrapLines } from '../site-layer.mjs';
 import { renderPage } from './render.mjs';
 import { stageScript } from './stage.mjs';
+import { toldHome } from './story/styles.mjs';
 import { scriptOf, withScript } from './pages/script.mjs';
 import { NEEDS_FILE } from './pages/needs.mjs';
 import { kindOf } from './pages/kind.mjs';
 import { serverFile } from './pages/server.mjs';
 import { urlOf } from './inputs.mjs';
+import { orgOf } from './org.mjs';
 import { decode, faqOf } from '../seo-geo-page.mjs';
 import { esc } from './html.mjs';
 import { keepNames, unheld } from './names.mjs';
@@ -38,7 +40,7 @@ async function writeOne(t, ctx, check) {
   // a composed page may carry one small script of its own; the staged
   // home adds its first screen's to it
   const own = [scriptOf(t.page, ctx), t.page.key === 'home' && ctx.first
-    ? stageScript : null].filter(Boolean).join('\n') || null;
+    && !toldHome(ctx) ? stageScript : null].filter(Boolean).join('\n') || null;
   const built = own ? withScript(html, ctx.out, runtime, own)
     : await assemble(html, { dir: ctx.out, files: ctx.files, runtime,
       ...(ctx.catalogueFile
@@ -108,8 +110,7 @@ export function siteSpec(ctx, list) {
   const home = pages[0];
   return { origin: ctx.origin, now: new Date().toISOString().slice(0, 10),
     name: ctx.brand, brand: ctx.brand, summary: home.description, facts: [],
-    org: { name: ctx.brand, ...(ctx.legalName
-      ? { legalName: ctx.legalName } : {}) }, pages };
+    org: orgOf(ctx), pages };
 }
 
 /** Renders and writes the site; returns Map file -> faults. */
@@ -131,7 +132,8 @@ export async function composeSite(ctx, plan, { check, harden }) {
     `${JSON.stringify({ missing: ctx.needs }, null, 1)}\n`);
   frontDoor(ctx);
   const step = harden === false ? null : harden ?? hardenSite;
+  // the icons are cut from the client's own mark, never a drawn letter
   if (step) await step(ctx.out, { name: ctx.brand, origin: ctx.origin,
-    direction: ctx.direction });
+    logo: ctx.icon, direction: ctx.direction });
   return faults;
 }

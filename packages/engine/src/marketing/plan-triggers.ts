@@ -40,8 +40,25 @@ export type MarketingReleasedDoc = z.input<typeof Released>;
 export type MarketingSlotBlock = { artifact: "content-calendar";
   version: number; period: string; key: string; why: string };
 
-const slug = (name: string): string => name.toLowerCase()
+const latin = (name: string): string => name.toLowerCase()
   .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60);
+/** A short, stable mark of a whole name (FNV-1a). */
+function mark(name: string): string {
+  let h = 0x811c9dc5;
+  for (const c of name) {
+    h = Math.imul(h ^ c.codePointAt(0)!, 0x01000193) >>> 0;
+  }
+  return h.toString(16).padStart(8, "0");
+}
+/** A name's key. One written in another script, in whole or in part,
+ * carries its mark, so that two such names never share a key. */
+function slug(name: string): string {
+  const whole = name.normalize("NFKC").trim();
+  const other = [...whole].some((c) => c > "\x7f" && /[\p{L}\p{N}]/u.test(c));
+  if (!other) return latin(whole);
+  return [latin(whole).slice(0, 49), mark(whole)].filter(Boolean)
+    .join("-").replace(/^(?=[0-9a-f]{8}$)/, "c-");
+}
 // A stored document's key is letters, digits and hyphens: a post id
 // such as `rim_202612_001` is kept as `rim-202612-001`.
 const KEY = /^[A-Za-z0-9][A-Za-z0-9-]{0,79}$/;

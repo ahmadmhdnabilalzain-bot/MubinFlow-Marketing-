@@ -233,9 +233,7 @@ async function generate(c: Ctx, req: MarketingMediaRequest,
   const { attempts } = makeKit(env);
   let r;
   try { r = await env.ports.media.generate(env.run.client, req); } catch {
-    await attempts.update({ ...row, state: "failed" });
-    return marketingToolNo("internal", "the adapter failed; nothing was "
-      + "kept as made", "unavailable");
+    return lost(c, row);
   }
   if (!r.ok) {
     const paid = (r as { charged?: { cost?: number } }).charged?.cost;
@@ -247,6 +245,19 @@ async function generate(c: Ctx, req: MarketingMediaRequest,
   }
   return looked(c, { ...row, state: "made", file: r.result,
     cost: r.actualCost });
+}
+
+/** A call that threw may still have reached the provider: the attempt
+ * is kept at its estimate, so another needs a redo that says why. */
+async function lost(c: Ctx, row: MakeAttempt):
+  Promise<MarketingToolAnswer> {
+  const note = "may have been charged: the call did not answer";
+  await makeKit(c.env).attempts.update({ ...row, state: "failed-charged",
+    cost: row.estimate, note });
+  await shot(c, row, row.estimate, "waste", "provider-fault");
+  return marketingToolNo("internal", "the adapter failed and may have "
+    + "been charged; the attempt is kept. Another is a redo that names "
+    + "it and says why", "unavailable");
 }
 
 /** Writes a paid attempt to the waste log and settles it. */

@@ -34,24 +34,27 @@ export function refundAllowed(
 }
 
 /** The buyer asks; the client's rule decides whether it is accepted. */
-export function requestRefund(
+export async function requestRefund(
   store: OrderStore, rule: RefundRule, id: string, now: string,
-): Result<Order> {
-  const o = store.get(id);
+): Promise<Result<Order>> {
+  const o = await store.get(id);
   if (!o) return fail("no-order", `order ${id} does not exist`);
   const allowed = refundAllowed(o, rule, now);
   if (!allowed.ok) return allowed;
   const next: Order = { ...o, state: "refund-requested" };
-  store.put(next);
+  await store.put(next);
   return ok(next);
 }
 
-/** Only the client owner approves; the door returns the whole total. */
+const paying = new WeakMap<OrderStore, Set<string>>();
+
+/** Only the client owner approves; the door returns the whole total.
+ * One refund of an order runs at a time. */
 export async function approveRefund(
   store: OrderStore, door: PayDoor, merchant: Merchant, id: string,
   approvedBy: "client-owner",
 ): Promise<Result<Order>> {
-  const o = store.get(id);
+  const o = await store.get(id);
   if (!o || o.state !== "refund-requested" || !o.payRef) {
     return fail("not-requested", "no refund was requested for this order");
   }
@@ -60,9 +63,21 @@ export async function approveRefund(
   if (approvedBy !== "client-owner") {
     return fail("not-client", "only the client owner approves a refund");
   }
-  const done = await door.refund(o.payRef, o.totalFils);
-  if (!done) return fail("door-refused", "the payment door did not refund");
-  const next: Order = { ...o, state: "refunded" };
-  store.put(next);
-  return ok(next);
+  const busy = paying.get(store) ?? new Set<string>();
+  paying.set(store, busy);
+  if (busy.has(id)) {
+    return fail("refund-running", "this refund is already being made");
+  }
+  busy.add(id);
+  try {
+    // read again: another refund may have finished while we looked
+    if ((await store.get(id))?.state !== "refund-requested") {
+      return fail("not-requested", "no refund is waiting for this order");
+    }
+    const done = await door.refund(o.payRef, o.totalFils);
+    if (!done) return fail("door-refused", "the payment door did not refund");
+    const next: Order = { ...o, state: "refunded" };
+    await store.put(next);
+    return ok(next);
+  } finally { busy.delete(id); }
 }

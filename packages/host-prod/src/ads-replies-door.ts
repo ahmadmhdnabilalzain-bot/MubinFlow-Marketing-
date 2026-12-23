@@ -12,6 +12,7 @@ import {
 } from "@payroll/marketing-worker-service";
 import { marketingClientLine } from "@payroll/contract";
 import type { ProdHost } from "./build";
+import { eachClient } from "./each-client";
 import { pgRecords } from "./kv";
 import { serviceHost } from "./service-host";
 import type { RunnerStep } from "./runner-steps";
@@ -114,7 +115,7 @@ export function repliesStep(h: ProdHost, ports: AdsPorts): RunnerStep {
   return { id: "ads-replies", everyMs: 15 * MIN, run: async () => {
     const rec = pgRecords(h.db, h.time.iso), out: unknown[] = [];
     const all = await h.ports.store.operatorViewClientIds();
-    for (const client of all.ok ? all.clients : []) {
+    await eachClient(all.ok ? all.clients : [], async (client) => {
       for (const order of await ports.order.orders(client)) {
         const key = `${client}/${order}`, at = h.time.iso();
         const s = await rec.get<AdsState>(ADS_ORDER_STATE, key);
@@ -129,7 +130,7 @@ export function repliesStep(h: ProdHost, ports: AdsPorts): RunnerStep {
         if (!r.unread) await rec.put(SINCE, key, at);
         out.push({ order, ...r, told: await digest(h, client, order, at) });
       }
-    }
+    });
     return out;
   } };
 }

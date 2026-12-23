@@ -79,8 +79,12 @@ export function createTrendReader(o: PublicProviderOptions) {
       if (cursor && ep.cursor) params[ep.cursor] = cursor;
       const r = await call(ep, params);
       used += r.micros;
-      if (!r.ok) { spent += used - reserved;
-        if (posts.length + news.length === 0) return r; break; }
+      if (!r.ok) {
+        if (posts.length + news.length === 0) {
+          spent += used - reserved; return r;
+        }
+        break;
+      }
       const m = kind === "news" ? { posts: [], lost: 0 }
         : trendPostsOf(r.body);
       lost += m.lost;

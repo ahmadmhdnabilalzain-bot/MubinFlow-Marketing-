@@ -24,7 +24,8 @@ import {
 import { creatorInfoRequest, readCreatorInfo } from "./tiktok";
 import type { LinkedAccount } from "./accounts";
 import {
-  connectRequest, postOutcome, postRequest, type ConnectIn, type PostIn,
+  connectRequest, postApprovalFault, postOutcome,
+  postRequest, type ConnectIn, type PostIn,
   type Req,
 } from "./rules";
 
@@ -176,7 +177,7 @@ export function createZernio(o: { apiKey: string; http?: Http;
       return r.status === 200 ? readCreatorInfo(r.body) : null;
     },
     async post(i: PostIn) {
-      const need = postMediaFault(i);
+      const need = postApprovalFault(i) ?? postMediaFault(i);
       if (need) throw new Error(`post refused: ${need}`);
       const r = await http(postRequest(o.apiKey, i));
       return { outcome: postOutcome(r.status, r.body), body: r.body };

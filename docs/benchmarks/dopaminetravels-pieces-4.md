@@ -101,7 +101,7 @@ as seen; judged as AI characters in the account file. Newest first.
 - Sound, mix: not applicable
 - Edit pace: not applicable
 - Ending, CTA: Slide 5 shows family walking in airport with text 'احجزوا
-  سفرتكم مع دوبامين' and WhatsApp number '+971 4577 3380'.
+  سفرتكم مع دوبامين' and WhatsApp number '[phone]'.
 - Generation notes: Consistent facial features, traditional Emirati attire
   details, and exact table/rug continuity across angles are hard to match;
   requires real brand logo and WhatsApp contact.
@@ -214,7 +214,7 @@ as seen; judged as AI characters in the account file. Newest first.
 - Edit pace: not applicable
 - Ending, CTA: Slide 8 shows a hand placing a photo into an album with 'Which
   moment did you choose?', 'Send us the destination name on WhatsApp', and
-  '+971 4577 3380'.
+  '[phone]'.
 - Generation notes: AI tools struggle with consistent Arabic typography, exact
   brand logo geometry, realistic hand-to-photo-album interaction, and
   authentic local landmarks without distortion.
@@ -259,7 +259,7 @@ as seen; judged as AI characters in the account file. Newest first.
 - Sound, mix: not applicable
 - Edit pace: not applicable
 - Ending, CTA: Slide 8: 'احجز رحلتك مع دوبامين' with a white WhatsApp button
-  showing '+971 4577 3380'.
+  showing '[phone]'.
 - Generation notes: Consistent Arabic typography, exact Dopamine Travel logo,
   and accurate national flags would be hard to match without real brand
   assets.

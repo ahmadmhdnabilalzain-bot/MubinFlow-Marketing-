@@ -53,10 +53,14 @@ export function marketingUtilisation(input: {
   for (const it of input.items) {
     for (const s of it.spans) {
       const f = marketingGulfMs(s.from);
-      const t = marketingGulfMs(s.to);
+      const t = s.open ? b : marketingGulfMs(s.to);
       if (f === null || t === null) continue;
       spans.set(it.owner, [...(spans.get(it.owner) ?? []), [f, t]]);
     }
+  }
+  // someone with hours and nothing in progress is idle, not absent
+  for (const [owner, hours] of Object.entries(input.availableHours)) {
+    if (hours > 0 && !spans.has(owner)) spans.set(owner, []);
   }
   const rows: MarketingUtilisation[] = [];
   for (const [owner, list] of spans) {

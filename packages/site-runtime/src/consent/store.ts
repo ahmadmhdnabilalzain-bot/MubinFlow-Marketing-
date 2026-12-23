@@ -55,8 +55,14 @@ export function reset(store: Store): void {
 export function syncConsentMode(store: Store,
   win: Window & { dataLayer?: unknown[] } = window): () => void {
   const dl = (win.dataLayer ??= []);
+  // Google tags read a command only as an `arguments` object, as
+  // their own gtag() queues it; a plain array is passed over.
+  function queue(..._command: unknown[]) {
+    // eslint-disable-next-line prefer-rest-params
+    dl.push(arguments);
+  }
   const push = (cmd: string, s: ConsentState) =>
-    dl.push(["consent", cmd, consentMode(s)]);
+    queue("consent", cmd, consentMode(s));
   push("default", undecided());
   if (store.get().decided) push("update", store.get());
   return store.subscribe((s) => push("update", s));

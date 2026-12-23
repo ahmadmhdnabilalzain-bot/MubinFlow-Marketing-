@@ -14,7 +14,7 @@ Answer, unedited apart from line wrapping:
 - light_and_grade: Warm stage lighting on dark background; bright graphic cards
 - texture_and_look: Clean digital footage with paper-textured graphic overlays
 - product_shots: None
-- people: Male comedian (Aashish Solanki) and diverse audience members
+- people: Male comedian ([Comedian]) and diverse audience members
 - real_or_generated: Real live-action footage with 2D motion graphics
 - motion_graphics: Kinetic typography, polaroid frames, animated banners,
   watercolor textures

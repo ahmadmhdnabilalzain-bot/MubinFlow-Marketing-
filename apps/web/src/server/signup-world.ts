@@ -16,6 +16,7 @@ import { choosePay } from "@payroll/marketing-pay-stripe";
 import { supplierOf } from "./issuer";
 import { briefConfirmed } from "./brief-confirmed";
 import { paymentsOn } from "./flags";
+import { paySecret } from "./pay-secret";
 import type { HostKit } from "./kit";
 
 /** Demonstration tiers, in the shape of the recommendation's tier
@@ -69,8 +70,7 @@ function payRefs(k: HostKit, env: NodeJS.ProcessEnv) {
 async function open(k: HostKit) {
   const env = process.env;
   const proof = scriptedProof(() => Date.now());
-  const scripted = scriptedPay(env.MARKETING_PAY_SECRET
-    ?? "scripted-secret");
+  const scripted = scriptedPay(paySecret(env));
   const chosen = await choosePay({ secrets: k.ports.secrets,
     adapter: k.capabilities.adapter, ...payRefs(k, env) },
   scripted.port);

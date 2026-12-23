@@ -1,0 +1,148 @@
+{
+ "product": "MubinFlow - Marketing",
+ "cover": {
+  "desk": "marketing-concepts",
+  "phones": [
+   "marketing-concepts-phone"
+  ],
+  "more": [
+   "idea-4",
+   "idea-5"
+  ],
+  "own": {
+   "wall": [
+    "post-approve",
+    "post-14"
+   ]
+  },
+  "about": "marketing-dashboard"
+ },
+ "pieces": {
+  "post-14": {
+   "from": "marketing-content-calendar",
+   "crop": [
+    0.02,
+    0.016,
+    0.47,
+    0.735
+   ]
+  },
+  "post-approve": {
+   "from": "marketing-approvals",
+   "crop": [
+    0.017,
+    0.016,
+    0.475,
+    0.732
+   ]
+  },
+  "month-days": {
+   "from": "marketing-month",
+   "crop": [
+    0.019,
+    0.0041,
+    0.962,
+    0.1959
+   ]
+  },
+  "month-1": {
+   "from": "marketing-month",
+   "crop": [
+    0.019,
+    0.2336,
+    0.471,
+    0.3907
+   ]
+  },
+  "month-2": {
+   "from": "marketing-month",
+   "crop": [
+    0.51,
+    0.2336,
+    0.471,
+    0.3907
+   ]
+  },
+  "month-3": {
+   "from": "marketing-month",
+   "crop": [
+    0.019,
+    0.6325,
+    0.471,
+    0.3629
+   ]
+  },
+  "month-4": {
+   "from": "marketing-month",
+   "crop": [
+    0.51,
+    0.6325,
+    0.471,
+    0.3629
+   ]
+  },
+  "idea-4": {
+   "from": "marketing-ideas",
+   "crop": [
+    0.019,
+    0.583,
+    0.311,
+    0.375
+   ],
+   "cropAr": [
+    0.672,
+    0.592,
+    0.311,
+    0.375
+   ]
+  },
+  "idea-5": {
+   "from": "marketing-ideas",
+   "crop": [
+    0.345,
+    0.583,
+    0.311,
+    0.405
+   ],
+   "cropAr": [
+    0.345,
+    0.592,
+    0.311,
+    0.396
+   ]
+  }
+ },
+ "crops": {
+  "marketing-dashboard": [
+   0.2,
+   0.05,
+   0.6,
+   0.9
+  ]
+ },
+ "wall": {
+  "answers": "Content calendar and creative concepts",
+  "month": true,
+  "pieces": [
+   "month-days",
+   "month-1",
+   "month-2",
+   "month-3",
+   "month-4"
+  ]
+ },
+ "shelf": {
+  "answers": "What does the marketing system cover?",
+  "wide": true,
+  "screens": [
+   "marketing-results-phone",
+   "marketing-order-timeline-phone"
+  ]
+ },
+ "of": {
+  "marketing-ideas": "marketing-concepts",
+  "marketing-month": "marketing-content-calendar",
+  "marketing-approvals": "marketing-content-calendar",
+  "marketing-approvals-phone": "marketing-content-calendar"
+ }
+}

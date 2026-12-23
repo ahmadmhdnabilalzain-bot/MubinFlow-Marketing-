@@ -62,7 +62,8 @@ const MOUNT = `function mfLook(box, cfg) {
     cv.remove(); };
   const free = () => { cancelAnimationFrame(raf); cv.remove();
     cv.removeEventListener("webglcontextlost", lost);
-    gl.deleteBuffer(buf); gl.deleteProgram(pr); };
+    gl.deleteBuffer(buf); gl.deleteProgram(pr);
+    gl.getExtension("WEBGL_lose_context")?.loseContext(); };
   cv.addEventListener("webglcontextlost", lost);
   box.appendChild(cv);
   if (rm || low) { draw(cfg.still); return free; }
@@ -77,8 +78,13 @@ const MOUNT = `function mfLook(box, cfg) {
   io.observe(box);
   box.addEventListener("pointermove", mv);
   document.addEventListener("visibilitychange", vc);
+  const q = matchMedia("(prefers-reduced-motion: reduce)");
+  const calm = () => { if (!q.matches) return;
+    cancelAnimationFrame(raf); draw(cfg.still); };
+  q.addEventListener?.("change", calm);
   raf = requestAnimationFrame(tick);
   return () => { free(); io.disconnect();
+    q.removeEventListener?.("change", calm);
     box.removeEventListener("pointermove", mv);
     document.removeEventListener("visibilitychange", vc); };
 }`;
@@ -136,7 +142,8 @@ function mfLook(box: HTMLElement, cfg: MfCfg): () => void {
     cancelAnimationFrame(raf); cv.remove(); };
   const free = () => { cancelAnimationFrame(raf); cv.remove();
     cv.removeEventListener("webglcontextlost", lost);
-    gl.deleteBuffer(buf); gl.deleteProgram(pr); };
+    gl.deleteBuffer(buf); gl.deleteProgram(pr);
+    gl.getExtension("WEBGL_lose_context")?.loseContext(); };
   cv.addEventListener("webglcontextlost", lost);
   box.appendChild(cv);
   if (rm || low) { draw(cfg.still); return free; }
@@ -151,8 +158,13 @@ function mfLook(box: HTMLElement, cfg: MfCfg): () => void {
   io.observe(box);
   box.addEventListener("pointermove", mv);
   document.addEventListener("visibilitychange", vc);
+  const q = matchMedia("(prefers-reduced-motion: reduce)");
+  const calm = () => { if (!q.matches) return;
+    cancelAnimationFrame(raf); draw(cfg.still); };
+  q.addEventListener?.("change", calm);
   raf = requestAnimationFrame(tick);
   return () => { free(); io.disconnect();
+    q.removeEventListener?.("change", calm);
     box.removeEventListener("pointermove", mv);
     document.removeEventListener("visibilitychange", vc); };
 }`;
@@ -172,24 +184,48 @@ function config(row: MarketingLookRow, v: MarketingLookSettings): string {
     loop: ${LOOP_SECONDS}, still: ${t.stillAt}, maxDpr: 1.5 }`;
 }
 
+/** A short, repeatable mark of some text (FNV-1a), so two exports on
+ * one page do not share an id. */
+const mark = (s: string): string => {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < s.length; i++)
+    h = Math.imul(h ^ s.charCodeAt(i), 0x01000193);
+  return (h >>> 0).toString(36);
+};
+
+/** The snippet: the box, then a script that takes the box just before
+ * it, so a copy pasted twice still draws in both. */
+function snippet(row: MarketingLookRow, about: string, grad: string,
+  cfg: string): string {
+  const id = `mf-look-${row.id}-${mark(cfg + grad)}`;
+  return `<!-- ${row.name}: ${about} -->
+<div id="${id}" style="position:relative;overflow:hidden;width:100%;
+height:100%;min-height:320px;background:${grad}"></div>
+<script>
+${MOUNT}
+(function () {
+  var s = document.currentScript, p = s && s.previousElementSibling;
+  mfLook(p && p.id === "${id}" ? p : document.getElementById("${id}"),
+    ${cfg});
+})();
+</script>
+`;
+}
+
 export function marketingLookExport(row: MarketingLookRow,
   v: MarketingLookSettings, format: MarketingLookFormat):
   MarketingLookExported {
   const t = marketingTechniqueById(row.tech);
   const name = pascal(row.name) || "Look";
-  const grad = `linear-gradient(160deg, ${row.colours.join(", ")})`;
+  // The fallback wears the chosen colours, not the look's own.
+  const chosen = marketingLookNormalise(marketingLookSchema(row, t), v);
+  const grad = `linear-gradient(160deg, ${row.colours.map(
+    (c, i) => String(chosen[`colour${i}`] ?? c)).join(", ")})`;
   const cfg = config(row, v);
   let code: string, file: string;
   if (format === "html") {
     file = `${row.id}.html`;
-    code = `<!-- ${row.name}: ${t.about} -->
-<div id="mf-look" style="position:relative;overflow:hidden;width:100%;
-height:100%;min-height:320px;background:${grad}"></div>
-<script>
-${MOUNT}
-mfLook(document.getElementById("mf-look"), ${cfg});
-</script>
-`;
+    code = snippet(row, t.about, grad, cfg);
   } else if (format === "react") {
     file = `${name}.tsx`;
     code = `// ${row.name}: ${t.about}

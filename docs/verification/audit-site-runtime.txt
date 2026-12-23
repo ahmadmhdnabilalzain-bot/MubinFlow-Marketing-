@@ -1,0 +1,20 @@
+Audit of packages/site-runtime: live scenario, 2026-12-23.
+Run: npx tsx scripts/proof-audit-live.ts (in the package).
+
+passed: a second visitor sees the first one's cursor through the relay
+passed: consent mode is queued as gtag() queues it
+passed: the picture viewer covers the page and Escape closes it
+passed: Tab to the far card of a sideways row brings it into view
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.waitForFunction: Timeout 30000ms exceeded.
+    at <anonymous> (/home/user/MubinFlow-Marketing-/packages/site-runtime/scripts/proof-audit-live.ts:98:13) {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0
+
+Package suite: 1271 passed, 2 skipped; tsc --noEmit passed.

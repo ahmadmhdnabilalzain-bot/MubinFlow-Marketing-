@@ -43,7 +43,7 @@ Answer, unedited apart from line wrapping:
 - sound_effects_and_mix: not visible
 - edit_pace_cuts_per_10s: not visible
 - ending_and_call_to_action: Slide 4 ends with the 'Digital Dunes' logo, 'HAVE
-  AN EVENT WORTH TALKING ABOUT?', and a phone number '+971 58 545 6651'.
+  AN EVENT WORTH TALKING ABOUT?', and a phone number '[phone]'.
 - aspect_ratio: 4:5 vertical
 - language_spoken_and_written: English written; spoken not visible.
 - cut_count_estimate: 4

@@ -1,5 +1,7 @@
 export * from "./types";
 export { createBooking } from "./service";
+export { memoryBookings, storedBookings } from "./store";
+export type { BookingStore } from "./store";
 export type {
   BookingService, Done, Input, Options, Refusal, Result,
 } from "./service";

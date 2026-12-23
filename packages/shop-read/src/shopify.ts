@@ -58,9 +58,11 @@ export async function readShopify(f: Fetcher, origin: string):
     const list = typeof body === "object" && body !== null
       ? rows((body as Row)["products"]) : null;
     if (list === null) return page === 1 ? null : { products: out,
-      capped: false };
-    if (list.length === 0) break;
+      capped: true };
+    if (list.length === 0) {
+      return out.length === 0 ? null : { products: out, capped: false };
+    }
     for (const r of list) out.push(shopifyProduct(r, origin));
   }
-  return out.length === 0 ? null : { products: out, capped: false };
+  return out.length === 0 ? null : { products: out, capped: true };
 }

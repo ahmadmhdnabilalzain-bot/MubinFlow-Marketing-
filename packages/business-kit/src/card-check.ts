@@ -1,6 +1,7 @@
 // Reads the digital card page back: no script or outside fetch, right
 // direction, the save button's vCard is the QR's vCard, and the QR
 // reads back. A page that fails any of this is never written.
+import { plain } from "./plain";
 import { type Check, contrast } from "@payroll/marketing-brand-kit";
 import { PAIRS } from "./card-style";
 import { done } from "./checks";
@@ -125,6 +126,7 @@ export function cardPageCheck(name: string, html: string, lang: string,
   if (!/<div class="logo"><svg[^>]*role="img"[\s\S]*?<\/svg>\s*<\/div>/
     .test(html)) bad.push(`${name}: no logo`);
   bad.push(...contrastBad(name, html), ...designBad(name, html));
-  for (const s of must) if (!html.includes(s)) bad.push(`${name}: no "${s}"`);
+  const read = plain(html);
+  for (const s of must) if (!read.includes(s)) bad.push(`${name}: no "${s}"`);
   return done(`card-page:${name}`, bad, ["offline, QR read back"]);
 }

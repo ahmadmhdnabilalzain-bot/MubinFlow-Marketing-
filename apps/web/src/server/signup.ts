@@ -3,6 +3,7 @@
 // development and the browser tests, never production.
 import { ConfigError, kit } from "./host";
 import { loadServer } from "./load";
+import { NO_PAY_KEYS, standInRefused } from "./pay-start";
 import type { SignupWorld } from "./signup-world";
 
 export type { SignupWorld };
@@ -10,7 +11,7 @@ export type { SignupWorld };
 export async function signupWorld(): Promise<SignupWorld> {
   if (process.env.NODE_ENV === "production"
     && process.env.MARKETING_SIGNUP !== "scripted") {
-    throw new Error("Sign-up has no real e-mail provider wired yet: "
+    throw new ConfigError("Sign-up has no real e-mail provider wired yet: "
       + "the scripted one is off in production.");
   }
   const mod = await loadServer<{ world(k: Awaited<ReturnType<
@@ -23,5 +24,10 @@ export async function signupWorld(): Promise<SignupWorld> {
       }
       throw e;
     });
-  return mod.world(await kit());
+  const w = await mod.world(await kit());
+  // the keys named may still not open: then the stand-in was chosen
+  if (w.provider === "scripted" && standInRefused()) {
+    throw new ConfigError(NO_PAY_KEYS);
+  }
+  return w;
 }

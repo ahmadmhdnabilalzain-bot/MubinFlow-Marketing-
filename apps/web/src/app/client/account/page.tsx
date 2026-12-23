@@ -5,8 +5,8 @@ import { BarChart3, Bell, BookUser, ChevronRight, ListChecks, LogOut }
 import { signOut } from "../../auth-actions";
 import { Avatar, Badge, Button, Card, LanguageSwitch }
   from "../../../components/app";
+import { NotifyOptIn } from "../../../components/client/notify-optin";
 import { requireClientPerson } from "../../../server/seat";
-import { appLine } from "../../../lib/app-lines";
 import { pageTitle } from "../../../lib/page-title";
 
 export const generateMetadata = pageTitle("clientAccount");
@@ -56,7 +56,7 @@ export default async function Account() {
               <Icon size={20} aria-hidden strokeWidth={1.75}
                 className="text-app-text-2" />
               <span className="app-t-body flex-1">{key === "profile"
-                ? appLine("profile", "title", locale) : tabs(key)}</span>
+                ? a("profile") : tabs(key)}</span>
               <ChevronRight size={18} aria-hidden
                 className="text-app-text-3 rtl:rotate-180" />
             </Link></li>)}
@@ -74,6 +74,7 @@ export default async function Account() {
           <LanguageSwitch locale={locale} label={t("language")} />
         </div>
       </Card>
+      <div className="mt-3"><NotifyOptIn lang={locale} /></div>
     </section>
     <form action={signOut}>
       <Button type="submit" variant="secondary" block

@@ -16,8 +16,13 @@ export type Backup = {
   files: SiteFile[]; notes: string[];
   /** What this grant cannot reach, told to the client. */
   limits: string[];
+  /** Paths on the host that this route cannot copy faithfully; a
+   * rollback leaves them as they are. */
+  uncopied?: string[];
   /** The version or deployment live at the time. */
   liveRef?: string;
+  /** Each page's state then, where the host has one (draft, publish). */
+  statuses?: Record<string, string>;
 };
 export type Target = "staging" | "live";
 export type Deployed = {
@@ -43,6 +48,13 @@ export type HostCode =
 /** Says what failed in words that carry no secret. */
 export class HostError extends Error {
   constructor(readonly code: HostCode, message: string) { super(message); }
+}
+
+/** A deploy that stopped after writing: what it wrote, to put back. */
+export class PartialDeploy extends HostError {
+  constructor(code: HostCode, message: string, readonly deployed: Deployed) {
+    super(code, message);
+  }
 }
 
 export function codeOfStatus(s: number): HostCode {

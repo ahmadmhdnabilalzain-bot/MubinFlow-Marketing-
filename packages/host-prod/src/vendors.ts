@@ -166,8 +166,8 @@ const withRows = (t: ReturnType<typeof priceTable>,
 function payParts(d: VendorDeps) {
   const s = d.config.vendors.stripe;
   if (s.on) gate(d, "payments", true, s.keySecret);
-  else d.parts.off("payments",
-    "the scripted provider stands: no payment is taken");
+  // in production the test provider is closed (livePayOnly)
+  else d.parts.off("payments", "Stripe is off: no payment is taken");
 }
 
 export function buildVendors(d: VendorDeps): Vendors {

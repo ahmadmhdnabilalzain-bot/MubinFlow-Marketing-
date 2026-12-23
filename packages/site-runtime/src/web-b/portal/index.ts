@@ -134,6 +134,7 @@ async function boot(el: HTMLElement, env: Env, o: PortalOptions,
       meter, slow);
   } catch (e) {
     renderer.dispose();
+    renderer.forceContextLoss?.();
     canvas.remove();
     throw e;
   }
@@ -188,7 +189,8 @@ async function start(THREE: typeof T, renderer: T.WebGLRenderer,
   return () => {
     stop(); undo?.(); mask.dispose(); card?.dispose();
     outer.dispose?.(); inner.dispose?.();
-    renderer.dispose(); canvas.remove();
+    renderer.dispose(); renderer.forceContextLoss?.();
+    canvas.remove();
   };
 }
 

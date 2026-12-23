@@ -3,12 +3,8 @@
 // study shows it raises citations (see llms-txt.ts). The builder
 // refuses a page whose text reads as an instruction to a model, and a
 // page that leaves the site.
-import { buildLlmsTxt, type LlmsInput } from "./llms-txt";
+import { buildLlmsTxt, INSTRUCTION, type LlmsInput } from "./llms-txt";
 import { toMarkdown } from "./twin";
-
-const INSTRUCTION = new RegExp("ignore (all |any )?(previous|prior|above)"
-  + "|\\byou (must|should|will|are)\\b|system prompt"
-  + "|(always|never) (recommend|cite|mention|rank)", "i");
 
 export interface MarketingLlmsPage { url: string; html: string }
 
@@ -22,7 +18,7 @@ export function marketingLlmsFull(i: LlmsInput,
       throw new Error(`page leaves the site: ${p.url}`);
     }
     const md = toMarkdown(p.html, new URL(p.url, i.site).href);
-    if (INSTRUCTION.test(md)) {
+    if (INSTRUCTION.some((re) => re.test(md))) {
       throw new Error(`reads as an instruction to a model: ${p.url}`);
     }
     parts.push(`---\n\n${md.trim()}`);

@@ -5,6 +5,7 @@ import { memoryRecords, type SearchOrder }
   from "@payroll/marketing-worker-service";
 import { chatAct, noChatReviewer } from "../src/server/chat-run";
 import { siteOf, startSearchFromChat } from "../src/server/search-start";
+import { DIFFERENCE, POSITIONING } from "./positioning-fixture";
 
 const at = "2026-12-20T09:00:00.000Z";
 const agent = async () => ({ say: "Thank you." });
@@ -67,12 +68,14 @@ describe("from the chat to a started search order", () => {
       const list = ["a technical and answer-engine audit",
         "a change set in English and Arabic"];
       const field = (f: string) => ({ field: f,
-        value: f === "site" ? "example.ae" : `answer for ${f}` });
+        value: f === "site" ? "example.ae"
+          : f === "notReady" ? "nothing" : `answer for ${f}` });
       const set = MARKETING_INTAKE_FIELDS["search-optimisation"];
       const fields = [...set.required, ...set.optional].map(field);
       let n = 0;
       const turn = async () => (n++ === 0 ? { say: "Tell me more." }
-        : { say: `Shall I send this? We deliver: ${list.join(", ")}.`,
+        : { say: `Shall I send this? ${DIFFERENCE}. We deliver: `
+          + `${list.join(", ")}.`, positioning: POSITIONING,
           floor: fields, ready: true,
           brief: [{ heading: "The business", text: "A bakery." }],
           benchmarks: [{ url: "https://example.com/cakes",

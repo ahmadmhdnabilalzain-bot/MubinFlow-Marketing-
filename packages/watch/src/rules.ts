@@ -3,6 +3,7 @@
 // that is the same for as long as the cause is the same, so the book
 // can raise it once.
 import type { HealthSnapshot } from "./types";
+import { digestDay } from "./digest-build";
 
 export type Severity = "info" | "warn" | "critical";
 
@@ -76,14 +77,14 @@ function failureRate(r: R<"failure-rate">, { s, now }: Ctx): Cause[] {
 const clientBudget = (r: R<"client-budget">, { s }: Ctx): Cause[] =>
   s.costByClient.filter((c) => over(c.spentAed, c.budgetAed, r.percent))
     .map((c) => ({ rule: r.id, severity: r.severity,
-      key: `${r.id}:${c.name}:${s.at.slice(0, 10)}`, subject: c.name,
+      key: `${r.id}:${c.name}:${digestDay(s.at)}`, subject: c.name,
       client: c.name, message: `Spend today is ${c.spentAed} of `
       + `${c.budgetAed} AED (${r.percent}% line).` }));
 
 const vendorBudget = (r: R<"vendor-budget">, { s }: Ctx): Cause[] =>
   s.costByVendor.filter((c) => over(c.spentAed, c.budgetAed, r.percent))
     .map((c) => ({ rule: r.id, severity: r.severity,
-      key: `${r.id}:${c.name}:${s.at.slice(0, 10)}`, subject: c.name,
+      key: `${r.id}:${c.name}:${digestDay(s.at)}`, subject: c.name,
       client: null, message: `Spend on ${c.name} today is `
       + `${c.spentAed} of ${c.budgetAed} AED (${r.percent}% line).` }));
 

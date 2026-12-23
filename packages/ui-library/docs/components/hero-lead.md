@@ -21,7 +21,7 @@ Family: hero. Wrap it in `MarketingProvider`.
 - `fieldLabel` (string, required): Visible label of the email field.
 - `submitLabel` (string, required): Text of the button.
 - `action` (string): Where the form posts when no handler is given.
-- `onSubmit` ((email: string) => void): Handle the email in the page.
+- `onSubmit` ((email) => answer): Send it; true or ok means arrived.
 
 ## Parts (semantic table)
 

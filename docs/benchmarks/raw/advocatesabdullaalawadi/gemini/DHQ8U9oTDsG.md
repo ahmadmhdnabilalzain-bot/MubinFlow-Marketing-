@@ -39,7 +39,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
   overlays, and subtle drop shadows on text boxes.
 
 **motion_graphics_and_onscreen_type**: Clean sans-serif typography, firm logo at
-  top ('ABDULLA ALAWADI & ASSOCIATES'), gold/yellow section headers, and black
+  top ('[Lawyer A] & ASSOCIATES'), gold/yellow section headers, and black
   body text inside white rounded-rectangle boxes.
 
 **captions_or_subtitles_on_screen**: None.
@@ -52,8 +52,8 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
 
 **edit_pace_cuts_per_10s**: Not visible.
 
-**ending_and_call_to_action**: Slide 8 credits 'Marc Abdessater, Junior
-  Associate' with phone '+971 56 166 6558' and website 'www.abdullaalawadi.com'.
+**ending_and_call_to_action**: Slide 8 credits '[Lawyer D], Junior
+  Associate' with phone '[phone]' and website 'www.abdullaalawadi.com'.
 
 **what_it_does**: Educates viewers on the DIFC Courts' Practical Guidance Note
   No. 2 of 2023 regarding AI use in legal practice, emphasizing human judgment.

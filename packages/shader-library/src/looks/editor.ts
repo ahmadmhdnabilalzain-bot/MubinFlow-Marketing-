@@ -28,6 +28,7 @@ function select(id: string): void {
   const t = marketingTechniqueById(row.tech);
   const schema = marketingLookSchema(row, t);
   values = marketingLookDefaults(schema);
+  renderer?.dispose();
   renderer = marketingLookRenderer(gl, row, t, schema);
   $("title").textContent = row.name;
   $("about").textContent = t.about;

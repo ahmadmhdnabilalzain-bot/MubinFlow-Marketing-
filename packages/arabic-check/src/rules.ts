@@ -6,7 +6,10 @@ const WESTERN = /[0-9]+/g;
 const INDIC = /[\u{660}-\u{669}]+/gu;
 const PERSIAN = /[\u{6F0}-\u{6F9}]+/gu;
 const OVERRIDE = /[\u{202A}-\u{202E}]/u;
-const PRESENT = /[\u{FB50}-\u{FDFF}\u{FE70}-\u{FEFF}]/u;
+// letter forms only: not the honorifics, the rial sign, the ornate
+// brackets or the byte order mark that share their blocks
+const PRESENT = new RegExp("[\\u{FB50}-\\u{FBB1}\\u{FBD3}-\\u{FD3D}"
+  + "\\u{FD50}-\\u{FDC7}\\u{FE70}-\\u{FEFC}]", "u");
 const PAIRS: Record<string, string> = { ",": "\u{60C}", ";": "\u{61B}",
   "?": "\u{61F}" };
 

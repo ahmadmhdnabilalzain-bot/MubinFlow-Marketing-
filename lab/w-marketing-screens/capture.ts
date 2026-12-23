@@ -28,9 +28,16 @@ const PAGES = (job: string): [string, string, Cards | null, Cards,
     false],
   ["results", "/client/figures", [0, 1], [0, 0], true, true],
   ["approvals", `/client/month/${ORDER}`, [13, 14], [13, 13], false,
-    false]];
+    false],
+  // the whole month with its pictures, and every website idea
+  ["month", `/client/month/${ORDER}`, [0, 15], [0, 0], false, false],
+  ["ideas", `${job}/concepts`, [0, 4], [0, 0], true, true]];
+
+/** ONLY=month,ideas retakes those alone, on a wide screen. */
+const ONLY = process.env["ONLY"]?.split(",");
 
 const shots = (job: string, phone: boolean): Shot[] => PAGES(job)
+  .filter(([name]) => !ONLY || ONLY.includes(name))
   .flatMap(([name, url, wide, narrow, head, arabic]) => {
     const cards = phone ? narrow : wide;
     return cards ? (arabic ? [false, true] : [false]).map((ar) =>
@@ -67,7 +74,9 @@ async function main() {
       MARKETING_SIGNUP: "scripted", MARKETING_SIGNUP_DEMO_TIERS: "1" };
     const job = `/client/job/${w.job}`;
     await run(browser, w.folder, 3161, shots(job, false), env);
-    await run(browser, w.folder, 3165, shots(job, true), env);
+    if (!ONLY) {
+      await run(browser, w.folder, 3165, shots(job, true), env);
+    }
   } finally { await browser.close(); }
 }
 main().then(() => process.exit(0), (e) => { console.error(e);

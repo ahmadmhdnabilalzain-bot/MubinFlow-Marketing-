@@ -12,7 +12,7 @@ export type Read<T> = { items: T[]; partial: boolean;
 
 /** A cursor goes into an address, so only plain characters pass. */
 export const cursorOk = (c: unknown): c is string =>
-  typeof c === "string" && /^[A-Za-z0-9_.=:-]{1,300}$/.test(c);
+  typeof c === "string" && /^[A-Za-z0-9_.=:+/-]{1,1000}$/.test(c);
 
 export async function pages<T>(ctx: CrmCtx, cursor: unknown,
   get: (c: string | undefined) =>

@@ -191,7 +191,7 @@ export function marketingMayCarryOut(
   // The money a paid action adds, by the one rule the spend check uses.
   const adds = sp.data && isPaid(x) ? marketingSpendAdds({ action: x,
     campaigns: sp.data.campaigns, actions: sp.data.actions }) : x.amount;
-  const dec = marketingDecideAction({
+  const request = {
     ...d.data.facts, ...(own ? { spend: own } : {}),
     ...(x.platform ? { platform: x.platform } : {}),
     ...(x.item ? { item: x.item.id } : {}),
@@ -201,7 +201,8 @@ export function marketingMayCarryOut(
     payloadType: x.payload.type,
     action: x.classId, agent: x.agent, client: x.client,
     flags: d.data.flags.map((f) => f.id),
-  } as unknown as MarketingActionRequest);
+  } as unknown as MarketingActionRequest;
+  const dec = marketingDecideAction(request);
   if (dec.ok) return { ok: true, via: "decision", basis: dec.basis };
   if (!marketingAsksPerson(dec.code as MarketingReleaseCode)) {
     return no(dec.code, dec.message);
@@ -209,7 +210,7 @@ export function marketingMayCarryOut(
   const out = byRelease({ action: x, facts: input.facts,
     flags: d.data.flags, releases: d.data.releases as never },
   dec.persons ?? ["client"]);
-  if (!out.ok && viaSilence(x, out)) {
+  if (!out.ok && viaSilence(x, out) && silenceAnswers(request)) {
     return { ok: true, via: "silence", hours: (x.allowedBy as
       { hours: number }).hours };
   }
@@ -223,6 +224,18 @@ function viaSilence(x: MarketingAction, o: MarketingCarryAnswer): boolean {
   return x.allowedBy.by === "silence-rule" && !o.ok
     && o.code === "no-release" && persons?.length === 1
     && persons[0] === "client";
+}
+
+/** Reasons a person was asked for that silence cannot stand in for. */
+const NOT_BY_SILENCE: readonly MarketingReleaseCode[] = [
+  "flagged", "platform-hold", "attention-hold", "total-not-enforced",
+];
+
+/** True when nothing but the client's sight of the piece is asked for:
+ * the client was shown it (Arabic included) and let it pass. */
+function silenceAnswers(r: MarketingActionRequest): boolean {
+  const d = marketingDecideAction({ ...r, clientReleasedPiece: true });
+  return d.ok || !NOT_BY_SILENCE.includes(d.code);
 }
 
 /** What a batch judges: the actions, the usage once and the spend. */

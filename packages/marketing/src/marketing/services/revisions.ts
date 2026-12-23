@@ -11,7 +11,7 @@ import {
   classifyRequest, decideRevision, revisionsLeft, type Classifier,
   type RevisionDecision, type RevisionKind, type RevisionState,
 } from "@payroll/engine/marketing";
-import type { MarketingStore } from "../ports";
+import type { MarketingStore, MarketingStoreOps } from "../ports";
 import type { MarketingChanges } from "./changes";
 import { marketingGulfDay } from "./period-at";
 import { marketingToldCut } from "./told-cut";
@@ -19,7 +19,8 @@ import { marketingToldCut } from "./told-cut";
 /** The period's revisions as kept: pieces in the package (the size on
  * the approved plan; the posts of the period when the plan has none),
  * and the revisions used so far (changes of a piece, by their kind). */
-export async function marketingRevisionState(store: MarketingStore,
+export async function marketingRevisionState(
+  store: Pick<MarketingStoreOps, "list">,
   client: string, period: string): Promise<RevisionState | null> {
   const posts = await store.list(client, "post",
     (p) => marketingPeriodHas(period, marketingGulfDay(p.dueAt))
@@ -93,10 +94,20 @@ export async function marketingRequestRevision(
     message: "the period's revisions cannot be read" };
   const v = decideRevision(s, a.piece, c.kind as RevisionKind);
   if (!v.ok) return orderFor(d, a, c.kind as RevisionKind, v);
+  let late: Extract<RevisionDecision, { ok: false }> | undefined;
   const r = await d.changes.ask({ client: a.client, id: a.id,
     session: a.session,
     about: { type: "piece", action: a.action }, revision: v.kind,
-    wordsData: a.words });
+    wordsData: a.words }, async (tx) => {
+    // counted again inside the write: another may have taken the last
+    const now = await marketingRevisionState(tx, a.client, a.period);
+    if (now === null) return "the period's revisions cannot be read";
+    const still = decideRevision(now, a.piece, v.kind);
+    if (still.ok) return null;
+    late = still;
+    return still.message;
+  });
+  if (late) return orderFor(d, a, v.kind, late);
   return (r as { ok: boolean }).ok ? { ok: true, kind: v.kind }
     : { ok: false, code: "refused", message: String(
       (r as { message?: string }).message ?? "refused") };

@@ -31,14 +31,29 @@ async function storeOf(): Promise<OrderStore> {
     } };
 }
 
-async function fileOf(client: string, ref: string): Promise<string> {
+/** Runs `use` in a working folder that is removed afterwards, so the
+ * client's pictures are not left on the server's disk. */
+async function scratch<T>(use: (dir: string) => Promise<T>): Promise<T> {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "finish-"));
+  try { return await use(dir); }
+  finally { fs.rmSync(dir, { recursive: true, force: true }); }
+}
+
+async function sourceOf(client: string, ref: string) {
   const k = await kit();
   const g = await k.ports.files.read(client, ref);
   if (!g.ok) throw new Error("the picture could not be read");
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "finish-"));
-  const file = path.join(dir, "source." + (ref.split(".").pop() ?? "png"));
-  fs.writeFileSync(file, g.bytes);
-  return file;
+  return scratch(async (dir) => {
+    const file = path.join(dir,
+      "source." + (ref.split(".").pop() ?? "png"));
+    fs.writeFileSync(file, g.bytes);
+    return readPicture(file, 2048);
+  });
+}
+
+export async function generateMetadata() {
+  const lang = (await getLocale()) === "ar" ? "ar" : "en";
+  return { title: appLine("app-finish", "title", lang) };
 }
 
 /** The finishing page of a client's own order: pick a picture, set
@@ -66,25 +81,27 @@ export default async function Finish({ params, searchParams }: {
   let preview = ""; let dims = { width: 720, height: 720 };
   let links: { size: string; href: string }[] = [];
   if (pic) {
-    const src = await readPicture(await fileOf(seat.client, pic.ref), 2048);
+    const src = await sourceOf(seat.client, pic.ref);
     const shown = marketingExportAt(finishAdjust(src, values), 720);
     dims = { width: shown.width, height: shown.height };
     preview = uri(marketingJpeg(shown, 88));
     if (q.export === "1") {
-      const out = fs.mkdtempSync(path.join(os.tmpdir(), "finish-out-"));
-      const r = await finishExport({ picture: src, values, brand: [],
-        sizes: SIZES, out, name: "finished" });
-      links = r.files.map((f) => ({ size: `${f.width}x${f.height}`,
-        href: uri(fs.readFileSync(f.file)) }));
+      links = await scratch(async (out) => {
+        const r = await finishExport({ picture: src, values, brand: [],
+          sizes: SIZES, out, name: "finished" });
+        return r.files.map((f) => ({ size: `${f.width}x${f.height}`,
+          href: uri(fs.readFileSync(f.file)) }));
+      });
     }
   }
   return <div className="rise mx-auto grid max-w-2xl gap-4"
     dir={ar ? "rtl" : "ltr"}>
     <h1 className="text-xl font-semibold">{ar ? A("title")
       : "Finish your pictures"}</h1>
-    <ul className="flex flex-wrap gap-2">{all.pictures.map((p) =>
-      <li key={p.ref}><Link className="underline"
-        href={`?ref=${encodeURIComponent(p.ref)}`}>{p.ref}</Link></li>)}
+    <ul className="flex flex-wrap gap-2">{all.pictures.map((p, i) =>
+      <li key={p.ref}><Link className={"inline-flex min-h-11 min-w-11 "
+        + "items-center justify-center underline"}
+        href={`?ref=${encodeURIComponent(p.ref)}`}>{i + 1}</Link></li>)}
     </ul>
     {pic ? <form method="get" className="grid gap-3">
       <input type="hidden" name="ref" value={pic.ref} />
@@ -104,7 +121,8 @@ export default async function Finish({ params, searchParams }: {
           : "Export at two sizes"}</button>
     </form> : null}
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    {preview ? <img src={preview} alt={pic?.ref ?? ""}
+    {preview ? <img src={preview}
+      alt={appLine("app-finish", "title", ar ? "ar" : "en")}
       width={dims.width} height={dims.height}
       className="h-auto w-full rounded" /> : null}
     {links.map((l) => <a key={l.size} href={l.href} download={

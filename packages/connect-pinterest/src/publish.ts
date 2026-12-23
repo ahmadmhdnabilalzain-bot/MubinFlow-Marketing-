@@ -8,7 +8,7 @@ import type { MarketingPost } from "@payroll/contract";
 import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
 import { send, isId, nowMs, type Ans } from "./call";
 import type { PinCtx } from "./ctx";
-import type { Steps } from "./ledger";
+import { sendOnce, type Steps } from "./ledger";
 import { bytesOf, uploadVideo } from "./media";
 import type { Plan } from "./plan";
 import type { Session } from "./session";
@@ -63,8 +63,8 @@ export async function pinPublish(ctx: PinCtx, client: string, s: Session,
     ...(x.alt ? { alt_text: x.alt } : {}),
     // the page shows one value, AI_MODIFIED; others were not read
     ...(x.ai ? { ai_disclosures: { values: ["AI_MODIFIED"] } } : {}) };
-  const r = await send(ctx, { client }, s.user, { method: "POST",
-    path: "pins", json: body });
+  const r = await sendOnce(steps, "pin", "Pinterest said:", () => send(ctx,
+    { client }, s.user, { method: "POST", path: "pins", json: body }));
   if (!r.ok) return r;
   const id = r.json.id;
   if (!isId(id)) return marketingRefuse("platform-error", "Pinterest's "

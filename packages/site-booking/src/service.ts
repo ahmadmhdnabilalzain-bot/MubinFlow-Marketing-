@@ -5,10 +5,13 @@ import type {
 import { message } from "./confirm";
 import { isOpen } from "./hours";
 import { freeSlots, overlaps, padded } from "./slots";
+import type { BookingStore } from "./store";
 import { MIN_MS } from "./uaetime";
 
 export interface Options {
   calendar: CalendarPort;
+  /** Where bookings are kept (`storedBookings` in a running host). */
+  store: BookingStore;
   hours: Hours;
   baseUrl: string;
   durationMin?: number;
@@ -46,9 +49,8 @@ export function createBooking(o: Options) {
   };
   const now = o.now ?? Date.now;
   const mint = o.token ?? (() => randomBytes(16).toString("hex"));
-  const store = new Map<string, Booking>();
+  const store = o.store;
   let chain: Promise<unknown> = Promise.resolve();
-  let n = 0;
 
   /** One at a time: two requests for one slot cannot both pass. */
   const serial = <T>(f: () => Promise<T>): Promise<T> => {
@@ -60,16 +62,25 @@ export function createBooking(o: Options) {
     change: `${o.baseUrl}/booking/${b.token}/change`,
     cancel: `${o.baseUrl}/booking/${b.token}/cancel`,
   });
-  const byToken = (t: string) =>
-    [...store.values()].find((b) => b.token === t);
+  const byToken = async (t: string) =>
+    (await store.all()).find((b) => b.token === t);
+  const byId = async (id: string) =>
+    (await store.all()).find((b) => b.id === id);
 
-  const ours = (skip?: string): Span[] => [...store.values()]
-    .filter((b) => live(b) && b.id !== skip);
+  const ours = async (skip?: string): Promise<Span[]> =>
+    (await store.all()).filter((b) => live(b) && b.id !== skip);
 
   async function busyAround(s: Span, skip?: string): Promise<Span[]> {
     const pad = rules.bufferMin * MIN_MS;
-    const theirs = await o.calendar.busy(s.start - pad, s.end + pad);
-    const mine = ours(skip);
+    const theirs = [...await o.calendar.busy(s.start - pad, s.end + pad)];
+    const mine = await ours(skip);
+    // a booking being moved does not stand in its own way
+    const own = skip ? await byId(skip) : undefined;
+    if (own?.calendarId) {
+      const at = theirs.findIndex((t) =>
+        t.start === own.start && t.end === own.end);
+      if (at >= 0) theirs.splice(at, 1);
+    }
     // Our own confirmed events show on the calendar too; harmless twice.
     return [...theirs, ...mine];
   }
@@ -112,7 +123,7 @@ export function createBooking(o: Options) {
 
   const slots = async (from: number, to: number) => {
     const busy = await o.calendar.busy(from, to);
-    return freeSlots(from, to, [...busy, ...ours()], now(), rules);
+    return freeSlots(from, to, [...busy, ...await ours()], now(), rules);
   };
 
   const book = (i: Input) => serial(async (): Promise<Result> => {
@@ -123,20 +134,22 @@ export function createBooking(o: Options) {
     const no = await check(s);
     if (no) return no;
     const b: Booking = {
-      id: `bk-${++n}`, token: mint(), ...s, name: i.name.trim(),
+      id: `bk-${randomBytes(8).toString("hex")}`, token: mint(), ...s,
+      name: i.name.trim(),
       contact: i.contact.trim(), lang: i.lang ?? "en", status: "held",
     };
-    store.set(b.id, b); // the slot is ours from here, written or not
+    await store.put(b); // the slot is ours from here, written or not
     const w = await write(b);
     if (!w.ok) return held(b, "book", w.reason);
     b.status = "confirmed"; b.calendarId = w.id;
+    await store.put(b);
     return { ok: true, booking: b, links: links(b),
       message: message("confirmed", b, links(b)) };
   });
 
   const change = (token: string, start: number) => serial(
     async (): Promise<Result> => {
-      const b = byToken(token);
+      const b = await byToken(token);
       if (!b) return { ok: false, code: "unknown" };
       if (b.status === "cancelled") return { ok: false, code: "cancelled" };
       const s = { start, end: start + duration * MIN_MS };
@@ -147,12 +160,13 @@ export function createBooking(o: Options) {
       if (!w.ok) return held(b, "change", w.reason); // old time stays
       if (b.calendarId) await remove(b.calendarId);
       Object.assign(b, s, { status: "confirmed", calendarId: w.id });
+      await store.put(b);
       return { ok: true, booking: b, links: links(b),
         message: message("changed", b, links(b)) };
     });
 
   const cancel = (token: string) => serial(async (): Promise<Result> => {
-    const b = byToken(token);
+    const b = await byToken(token);
     if (!b) return { ok: false, code: "unknown" };
     if (b.status === "cancelled") return { ok: false, code: "cancelled" };
     if (b.calendarId) {
@@ -160,14 +174,22 @@ export function createBooking(o: Options) {
       if (!r.ok) return held(b, "cancel", r.reason ?? "remove failed");
     }
     b.status = "cancelled";
+    await store.put(b);
     return { ok: true, booking: b, links: links(b),
       message: message("cancelled", b, null) };
   });
 
   /** Try the calendar write again for a held booking. */
   const retry = (id: string) => serial(async (): Promise<Result> => {
-    const b = store.get(id);
+    const b = await byId(id);
     if (!b || b.status !== "held") return { ok: false, code: "unknown" };
+    // the client's calendar may have filled while the booking was held
+    let theirs: Span[];
+    try { theirs = await o.calendar.busy(b.start, b.end); }
+    catch (e) { return held(b, "book", String(e)); }
+    if (padded(theirs, rules.bufferMin).some((t) => overlaps(b, t))) {
+      return { ok: false, code: "clash" };
+    }
     const w = await write(b);
     if (!w.ok) return held(b, "book", w.reason);
     b.status = "confirmed"; b.calendarId = w.id;
@@ -178,7 +200,7 @@ export function createBooking(o: Options) {
   return {
     slots, book, change, cancel, retry,
     lookup: (token: string) => byToken(token),
-    all: () => [...store.values()],
+    all: () => store.all(),
   };
 }
 

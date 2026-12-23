@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Flags phrases in a review reply that adopt the reviewer's own account.
 // Run: node reply-lint.mjs "<draft reply>"   (English and Arabic)
+import { pathToFileURL } from 'node:url';
+
 export const PHRASES = {
   en: ['your visit', 'your experience', 'your time with us',
     'the wait you had', 'the wait was longer', 'sorry for the wait',
@@ -26,7 +28,7 @@ export function lintReply(text) {
   return hits;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] || '').href) {
   const hits = lintReply(process.argv.slice(2).join(' '));
   if (hits.length === 0) console.log('clean');
   else {

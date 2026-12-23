@@ -15,9 +15,11 @@ import { checkRanges, sources, type EngineTag, type Refused,
 import type { FinishingEngine } from "../../edit/src/finishing";
 import type { Timeline } from "../../edit/src/timeline";
 import type { Gateway, Http } from "./gateway";
-import { costOf, MAX_POD_MINUTES, startPod, terminatePod, type Gpu }
+import { costOf, MAX_POD_MINUTES, PodMayRun, startPod, terminatePod,
+  type Gpu }
   from "./runpod";
-import { POD, stageFiles, stageManifest } from "./stage";
+import { POD, stageFiles, stageManifest, unstage,
+  type Media } from "./stage";
 
 export const IMAGE = "ghcr.io/ahmadmhdnabilalzain-bot/mf-blender:latest";
 
@@ -78,9 +80,45 @@ async function onPod(t: Timeline, ro: RenderOptions, o: RemoteOptions,
   Promise<Ran | Refused> {
   const gw = o.gateway;
   const id = (o.jobId ?? randomUUID)();
+  const media: Media = { in: [], out: [] };
+  let done: Done;
+  try {
+    const url = await stageJob(t, ro, o, ctx, x, id, media);
+    if (typeof url !== "string") {
+      await unstage(gw, media.in);
+      return url;
+    }
+    done = await runPod(o, ro, id, url, x.stills);
+  } catch (e) {
+    // a pod that may be running still reads its inputs
+    if (!(e instanceof PodMayRun)) await unstage(gw, media.in);
+    throw e;
+  }
+  return cleared(gw, media, done);
+}
+
+/** What a pod run gave, and what it leaves open. */
+type Done = { ran: Ran | Refused; running: boolean; collected: boolean };
+
+/** Removes the job's media. A result not yet collected is kept: it is
+ * paid for. So is everything a pod that did not end may still use. */
+async function cleared(gw: Gateway, media: Media, d: Done):
+  Promise<Ran | Refused> {
+  if (d.running) return d.ran;
+  const left = await unstage(gw, [...media.in,
+    ...(d.collected ? media.out : [])]);
+  if (!left || !d.ran.ok) return d.ran;
+  return { ...d.ran, remote: { ...d.ran.remote, leftStaged: left } };
+}
+
+/** Uploads the media and the job; the manifest's address. */
+async function stageJob(t: Timeline, ro: RenderOptions, o: RemoteOptions,
+  ctx: Ctx, x: { draft: boolean; stills: number[] }, id: string,
+  media: Media): Promise<string | Refused> {
+  const gw = o.gateway;
   const layerFiles = Object.values(o.layers ?? {}).flatMap((l) => l.files);
   const staged = await stageFiles(gw, id,
-    [...ctx.files.values(), ...layerFiles]);
+    [...ctx.files.values(), ...layerFiles], media);
   const rm = (f: string) => staged.remote.get(f) as string;
   const layers = Object.fromEntries(Object.entries(o.layers ?? {})
     .map(([k, l]) => [k, { ...l, files: l.files.map(rm) }]));
@@ -92,29 +130,70 @@ async function onPod(t: Timeline, ro: RenderOptions, o: RemoteOptions,
     device: { compositor: "GPU", gpus: [] }, stills: x.stills });
   if (!b.ok) return { ok: false, refusals: b.refusals };
   const job = { ...b.job, percentage: x.draft ? 50 : 100 };
-  const url = await stageManifest(gw, id, staged, job, x.stills);
-  return runPod(o, ro, id, url, x.stills);
+  return stageManifest(gw, id, staged, job, x.stills, media);
 }
 
 async function runPod(o: RemoteOptions, ro: RenderOptions, id: string,
-  jobUrl: string, stills: number[]): Promise<Ran | Refused> {
+  jobUrl: string, stills: number[]): Promise<Done> {
   const now = o.now ?? Date.now;
   const gw = o.gateway;
   const t0 = now();
   const pod = await startPod({ image: o.image ?? IMAGE, name: `mf-${id}`,
     env: { JOB_URL: jobUrl }, ...(o.gpus ? { gpus: o.gpus } : {}),
     ...(o.runpodBase ? { base: o.runpodBase } : {}),
-    ...(o.http ? { http: o.http } : {}) });
+    ...(o.http ? { http: o.http } : {}),
+    ...(o.sleep ? { sleep: o.sleep } : {}) });
+  let ran: Ran | Refused;
+  // nothing is left to collect where the pod itself said it failed
+  let collected = false;
   try {
     const st = await waitFor(o, `jobs/${id}/out/status.json`, t0);
     const seconds = Math.round((now() - t0) / 1000);
     const remote = { podId: pod.id, gpu: pod.gpu, usdPerHour:
       pod.usdPerHour, seconds, costUsd: costOf(pod.usdPerHour, seconds) };
-    if (!st.ok) return refuse(`the pod failed: ${st.error ?? "no reason"
-      }`);
-    return await fetchResults(gw, ro, id, stills, remote);
-  } finally {
-    await terminatePod(pod.id, o.runpodBase, o.http);
+    ran = !st.ok ? refuse(`the pod failed: ${st.error ?? "no reason"}`)
+      : await again(o, () => fetchResults(gw, ro, id, stills, remote));
+    collected = ran.ok || !st.ok;
+  } catch (e) {
+    const left = await end(o, pod.id);
+    if (!left) throw e;
+    throw new PodMayRun(
+      `${e instanceof Error ? e.message : String(e)}; ${left}`);
+  }
+  // A finished film is never thrown away because the pod would not end:
+  // the report says which pod is still running.
+  const left = await end(o, pod.id);
+  const done = { running: left !== null, collected };
+  if (!left) return { ...done, ran };
+  if (ran.ok) return { ...done,
+    ran: { ...ran, remote: { ...ran.remote, notEnded: left } } };
+  return { ...done, ran: refuse(`${ran.refusals[0]!.message}; ${left}`) };
+}
+
+/** Ends the pod; the words to say where it would not end. */
+async function end(o: RemoteOptions, id: string): Promise<string | null> {
+  try {
+    await terminatePod(id, o.runpodBase, o.http, o.sleep);
+    return null;
+  } catch (e) {
+    const said = `pod ${id} was NOT ended and is still billed: end it by `
+      + `hand (${e instanceof Error ? e.message : String(e)})`;
+    console.error(said);
+    return said;
+  }
+}
+
+/** A read that may be made again: the pod's work is already paid. */
+async function again<T>(o: { sleep?: (ms: number) => Promise<void> },
+  read: () => Promise<T>): Promise<T> {
+  for (let i = 0; ; i++) {
+    try {
+      return await read();
+    } catch (e) {
+      if (i >= 3) throw e;
+      await (o.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms))))(
+        1000 * 2 ** i);
+    }
   }
 }
 
@@ -124,7 +203,7 @@ async function waitFor(o: RemoteOptions, key: string, t0: number):
   const sleep = o.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
   const limit = (o.maxMinutes ?? MAX_POD_MINUTES - 5) * 60000;
   for (;;) {
-    const got = await o.gateway.get(key);
+    const got = await again(o, () => o.gateway.get(key));
     if (got) return JSON.parse(new TextDecoder().decode(got));
     if (now() - t0 > limit) return { ok: false, error: "time limit" };
     await sleep(o.pollMs ?? 5000);

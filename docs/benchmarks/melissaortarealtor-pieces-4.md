@@ -68,7 +68,7 @@ not be told. Links point to the public post; nothing is copied.
 ## 2026-11-12 reel https://www.instagram.com/reel/DfpMAuHuAi7/
 - Public numbers: 285 likes, 10 comments, 12044 public Instagram plays, 30 s
 - summary: A 29-second vertical real estate reel in Spanish featuring realtor
-  Melissa Orta showcasing modern, newly built homes in Lehigh Acres with price
+  [Realtor] showcasing modern, newly built homes in Lehigh Acres with price
   overlays and a direct comment CTA.
 - format and length: 9:16 vertical, 29 seconds (00:00–00:29).
 - hook first 2s: 00:00–00:02: Medium shot of a woman on a white sofa speaking
@@ -87,7 +87,7 @@ not be told. Links point to the public post; nothing is copied.
   natural wood tones, and moderate contrast.
 - texture: Sharp, clean digital real-footage look with minimal grain and no
   CGI or AI artifacts.
-- people as ai characters: Melissa Orta (realtor): young woman, long dark
+- people as ai characters: [Realtor] (realtor): young woman, long dark
   hair, black sleeveless dress/top, speaking Spanish. AI recreation would need
   to maintain her facial identity, natural hand gestures, lip-sync, and
   wardrobe continuity across three shots (00:00, 00:17, 00:22).
@@ -103,7 +103,7 @@ not be told. Links point to the public post; nothing is copied.
   grid (00:05–00:08), and dark vignette fade for the end card (00:26).
 - motion graphics and onscreen type: Bold white/black sans-serif Latin text
   with drop shadows; pop-in listing grid with white price tags ($260,000,
-  $275,000, $300,000) at 00:05–00:08; gold 'MO MELISSA ORTA' house-roof logo
+  $275,000, $300,000) at 00:05–00:08; gold 'MO [Realtor]' house-roof logo
   and white 'MARZUCCO REAL ESTATE' logo at 00:26–00:29.
 - captions on screen: Burned-in Spanish subtitles in bold white/black sans-
   serif, popping in word-by-word/phrase-by-phrase synced to speech
@@ -121,7 +121,7 @@ not be told. Links point to the public post; nothing is copied.
   y te envío todas las opciones disponibles,' followed by 00:26–00:29 brand
   logo end card.
 - real filming or real product needed: Real on-location footage of the
-  specific Lehigh listings and the actual licensed realtor (Melissa Orta) for
+  specific Lehigh listings and the actual licensed realtor ([Realtor]) for
   authenticity and legal compliance.
 - why it works: Combines a strong local hook, concrete price anchors
   ($260k–$300k), fast-paced aspirational B-roll, and a low-friction comment

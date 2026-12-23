@@ -13,7 +13,7 @@ import {
 } from "@payroll/marketing/marketing";
 import type { EmailLedger } from "@payroll/marketing-connect-email";
 import type { WaLedger } from "@payroll/marketing-connect-whatsapp";
-import { read, update } from "./cas";
+import { close, read, update } from "./cas";
 
 type Item = Awaited<ReturnType<WaLedger["items"]>>[string];
 
@@ -74,7 +74,9 @@ export function ledgerService(store: MarketingStoreOps,
     connector: (): PlatformLedger => ({ get: l.get, put: l.put,
       claim: l.lease }),
     email: (): EmailLedger => ({
-      get: l.get as EmailLedger["get"], put: l.put as EmailLedger["put"],
+      get: l.get as EmailLedger["get"],
+      ...recipients(store, now),
+      close: (c, k, outcome) => close(store, now, c, k, outcome),
       claim: async (c, k, e) => {
         const r = await l.claim(c, k, e.shape, e.op);
         return { entry: r.entry as never, fresh: r.claimed };
@@ -83,6 +85,23 @@ export function ledgerService(store: MarketingStoreOps,
       note: (c, who, at) => email.note(c, who, "sent", at),
     }),
     whatsapp: (): WaLedger => whatsapp(store, now, l, wa),
+  };
+}
+
+/** Each recipient of an email send is one step of the send's record,
+ * claimed and changed by one conditional write. */
+function recipients(store: MarketingStoreOps, now: () => string) {
+  const set = (c: string, k: string, f: (s: Record<string, string>) =>
+    Record<string, string> | null) => update(store, now, c, k, "send", f);
+  return {
+    claimStep: (c: string, k: string, n: string) => set(c, k, (s) =>
+      n in s ? null : { ...s, [n]: "pending" }),
+    setStep: async (c: string, k: string, n: string, v: string) => {
+      await set(c, k, (s) => ({ ...s, [n]: v }));
+    },
+    releaseStep: async (c: string, k: string, n: string) => {
+      await set(c, k, ({ [n]: _gone, ...rest }) => rest);
+    },
   };
 }
 

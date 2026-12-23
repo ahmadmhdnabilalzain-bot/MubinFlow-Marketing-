@@ -21,12 +21,22 @@ export function spfLookups(rec: string): number {
     .length;
 }
 
-export function checkSpf(txt: string[]): Finding {
-  const all = txt.map(unquote).filter((t) => /^v=spf1(\s|$)/i.test(t));
-  if (!all.length) return { verdict: "missing", notes: ["no SPF"] };
-  if (all.length > 1) return { verdict: "fail", notes: [
-    "more than one SPF record: receivers treat it as an error"] };
-  const r = all[0] as string;
+const spfOf = (txt: string[]) =>
+  txt.map(unquote).filter((t) => /^v=spf1(\s|$)/i.test(t));
+const NONE = /\s[+\-~?]?all(\s|$)/i;
+/** The redirect's target: none when the record has its own `all`. */
+const redirectOf = (r: string): string | undefined => NONE.test(r)
+  ? undefined : /\sredirect=([^\s]+)/i.exec(r)?.[1];
+
+function onlyOne(all: string[], none: Finding): Finding | undefined {
+  if (!all.length) return none;
+  return all.length > 1 ? { verdict: "fail", notes: [
+    "more than one SPF record: receivers treat it as an error"] }
+    : undefined;
+}
+
+/** Judges the record that decides, with the lookups counted so far. */
+function judgeSpf(r: string, n: number): Finding {
   const end = /\s([+\-~?]?)all\s*$/i.exec(r)?.[1] ?? "none";
   const notes: string[] = [];
   let verdict: Verdict = "ok";
@@ -35,16 +45,46 @@ export function checkSpf(txt: string[]): Finding {
   }
   if (end === "+") { verdict = "fail";
     notes.push("+all lets anyone send as this domain"); }
+  else if (end === "none" && redirectOf(r)) { verdict = "warn";
+    notes.push(`redirects to ${redirectOf(r)}, which was not read`); }
   else if (end === "none") { verdict = "fail";
     notes.push("no closing all mechanism"); }
   else if (end === "?") { if (verdict === "ok") verdict = "warn";
     notes.push("?all gives no protection"); }
-  const n = spfLookups(r);
   if (n > 10) { verdict = "fail";
     notes.push(`${n} lookups; the limit is 10`); }
   else if (n > 7 && verdict === "ok") { verdict = "warn";
     notes.push(`${n} lookups already; includes add more`); }
   return { verdict, notes };
+}
+
+export function checkSpf(txt: string[]): Finding {
+  const all = spfOf(txt);
+  const r = all[0] ?? "";
+  return onlyOne(all, { verdict: "missing", notes: ["no SPF"] })
+    ?? judgeSpf(r, spfLookups(r));
+}
+
+/** As `checkSpf`, reading each `redirect=` target through `dns` while
+ * the lookups stay within ten. */
+export async function followSpf(txt: string[],
+  dns: (name: string) => Promise<string[]>): Promise<Finding> {
+  const first = spfOf(txt);
+  const bad = onlyOne(first, { verdict: "missing", notes: ["no SPF"] });
+  if (bad) return bad;
+  let r = first[0] as string, n = spfLookups(r);
+  for (let to = redirectOf(r); to && n <= 10; to = redirectOf(r)) {
+    let next: string[];
+    try { next = spfOf(await dns(to)); } catch {
+      return { verdict: "warn", notes: [`${to} could not be read`] };
+    }
+    const no = onlyOne(next, { verdict: "fail", notes: [
+      `redirects to ${to}, which has no SPF record`] });
+    if (no) return no;
+    r = next[0] as string;
+    n += spfLookups(r);
+  }
+  return judgeSpf(r, n);
 }
 
 /** A DKIM selector's TXT answer: a public key must be present. */

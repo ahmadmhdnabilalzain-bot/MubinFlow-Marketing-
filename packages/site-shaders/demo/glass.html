@@ -51,7 +51,7 @@ letter-spacing:.08em;text-transform:uppercase;opacity:.55}</style>
 <nav><span>Studio</span><span>Work</span><span>Contact</span></nav>
 <main class="hero side">
 <div class="stage">
-<div id="mf-fx-glass" class="mf-fx" data-fx="still"
+<div id="mf-fx-glass-1v4xgvy" class="mf-fx" data-fx="still"
 style="position:relative;overflow:hidden;width:100%;height:100%;
 background:center / cover no-repeat url('stills/glass.jpg'),
 radial-gradient(circle at 20% 25%,
@@ -67,7 +67,7 @@ radial-gradient(circle at 80% 75%,
 #f4f6f8 0%,
 transparent 60%),
 #10151c"></div>
-<script>(function(){var C={id:"mf-fx-glass",
+<script>(function(){var C={id:"mf-fx-glass-1v4xgvy",
 vs:[
 "attribute vec2 p;\nvoid main(){gl_Position=vec4(p,0.,1.);",
 "}"
@@ -157,11 +157,15 @@ cols:[
 ],
 n:5,scrollRate:0.6,maxDpr:1.5,
 budget:true,force:false,
-atlas:null},el=document.getElementById(C.id);
+atlas:null},s=document.currentScript,
+p=s&&s.previousElementSibling,
+el=p&&p.id===C.id?p:document.getElementById(C.id);
 if(!el)return;
-function still(why){el.setAttribute("data-fx","still");
+var dead=0;
+function still(why){dead=1;el.setAttribute("data-fx","still");
 el.setAttribute("data-why",why);var c=el.querySelector("canvas");
-if(c)c.remove();}
+if(c)c.remove();var x=gl&&gl.getExtension("WEBGL_lose_context");
+if(x)x.loseContext();}
 var n=navigator,q=matchMedia("(prefers-reduced-motion: reduce)");
 var cv=document.createElement("canvas"),gl=null;
 try{gl=cv.getContext("webgl",{antialias:false,
@@ -205,7 +209,10 @@ var w=Math.max(1,Math.round(el.clientWidth*d)),
 h=Math.max(1,Math.round(el.clientHeight*d));
 if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}}
 function stop(){cancelAnimationFrame(raf);raf=0;}
-function go(){if(!raf&&seen&&!document.hidden)raf=requestAnimationFrame(tick);}
+cv.addEventListener("webglcontextlost",function(e){
+if(dead)return;e.preventDefault();stop();still("context-lost");});
+function go(){if(!dead&&!raf&&seen&&!document.hidden)
+raf=requestAnimationFrame(tick);}
 function tick(now){raf=0;size();mx+=(tx-mx)*.08;my+=(ty-my)*.08;
 gl.viewport(0,0,cv.width,cv.height);gl.uniform2f(uR,cv.width,cv.height);
 gl.uniform1f(uT,(now-t0)/1000);gl.uniform2f(uM,mx,my);

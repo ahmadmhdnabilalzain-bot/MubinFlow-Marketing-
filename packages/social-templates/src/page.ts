@@ -10,6 +10,7 @@ import { facesOf, stackOf } from "./fonts";
 import { ICONS } from "./icons";
 import { familyOf } from "./families";
 import { runsHtml, visibleOf, widthFactor } from "./runs";
+import { safeSvg } from "./svg-guard";
 import { RUNS_CSS } from "./runs-css";
 import { assertPictureTag } from "./tag";
 import { MARKETING_SHAPES, type FamilyDef, type FontKey, type SlideInput }
@@ -30,13 +31,6 @@ function backgroundOf(photo: string | null | undefined,
     + `transparent 60%),radial-gradient(90% 70% at 8% 96%,`
     + `${mix(t.a, t.i, 0.55)} 0,transparent 62%),linear-gradient(165deg,`
     + `${mix(t.g, t.a, 0.28)},${mix(t.g, t.i, 0.18)})`;
-}
-
-function safeSvg(svg: string): string {
-  if (/<script|<foreignObject|\son\w+\s*=|javascript:/i.test(svg)) {
-    throw new Error("brand: the logo SVG holds script or a handler");
-  }
-  return svg;
 }
 
 /** Drops each element marked data-if="x" whose value is empty. */

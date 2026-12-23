@@ -124,6 +124,8 @@ function run(host: HTMLElement, canvas: HTMLCanvasElement,
       host.removeEventListener("pointermove", move);
       host.removeEventListener("pointerleave", leave);
       canvas.remove();
+      gl.deleteProgram(pr);
+      gl.getExtension("WEBGL_lose_context")?.loseContext();
       if (wasStatic) host.style.position = "";
     },
   };

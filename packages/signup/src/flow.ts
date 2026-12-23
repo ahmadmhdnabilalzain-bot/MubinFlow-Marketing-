@@ -2,20 +2,23 @@
 // and accept the terms, choose a tier, pay on the hosted page. The
 // client is made in the Store; its owner's session is the host's.
 import {
-  MARKETING_SIGNUP_COMING, MARKETING_SIGNUP_SERVICES,
+  MARKETING_SIGNUP_COMING,
   marketingPeriodKey, marketingPeriodOrderId,
 } from "@payroll/contract";
 import {
   marketingStepAgent, type MarketingStepAgent,
 } from "@payroll/marketing/marketing";
 import type { Book, Order } from "./book";
+import {
+  atJobPrice, BUSINESS_NAME_MAX, normalMobile, serviceOf, slug,
+} from "./flow-parts";
 import type { EmailProof } from "./email-proof";
 import { ensureInvoice, type Supplier } from "./invoice";
 import { STUDY } from "./gate";
 import { buildOrder, studyOrder } from "./order";
 import { marketingPayAsk } from "./pay-ask";
 import {
-  dayPeriod, isMonthly, periodOfChoice, type PeriodChoice,
+  dayPeriod, isMonthly, periodOfChoice, uaeDay, type PeriodChoice,
 } from "./period";
 import {
   MARKETING_PRICE_TABLE, marketingPriceOf, priceKeyOf, type PriceTable,
@@ -55,43 +58,16 @@ export type FlowDeps = {
   prices?: PriceTable;
 };
 
-const slug = (s: string) => s.toLowerCase().normalize("NFKD")
-  .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
-
-/** A guard on the name, well above any registered one (4za). */
-const BUSINESS_NAME_MAX = 300;
-
-/** A UAE mobile number as +9715xxxxxxxx, or null: it is written
- * 05x, 5x, 9715x, +9715x or 009715x, with spaces or dashes. */
-export function normalMobile(raw: string): string | null {
-  const d = raw.trim().replace(/[\s\-().]/g, "");
-  const m = /^(?:\+971|00971|971|0)?(5\d{8})$/.exec(d);
-  return m ? `+971${m[1]}` : null;
-}
-
-/** The service a client picked at sign-up: none, one of the
- * services on offer, or "bad". */
-function serviceOf(s: string | undefined) {
-  if (s === undefined) return undefined;
-  const hit = MARKETING_SIGNUP_SERVICES.find((x) => x === s);
-  return hit ?? "bad";
-}
-
-/** An order at a job's one full price (LEDGER 4re): one line, the
- * credit held to the new total. */
-function atJobPrice(o: Order, netFils: number): Order {
-  const priced: Order = { ...o, lines: [{ kind: "service",
-    description: `Your ${o.service}, full price`, quantity: 1,
-    unitFils: netFils, netFils }], netFils, grossFils: netFils };
-  return { ...priced, creditFils: Math.min(o.creditFils,
-    priced.grossFils) };
-}
+export { normalMobile };
 
 /** The owner a new client gets; the host opens its session. */
 export type Owner = { userId: string; name: string };
 
+const paidAlready = () =>
+  refuse("already-paid", "This order is paid.");
+
 export function createFlow(d: FlowDeps) {
-  const today = () => d.now().toISOString().slice(0, 10);
+  const today = () => uaeDay(d.now());
   /** Proved addresses, by the proof that proved them: a finish must
    * name the proof, so no one finishes for an address another proved. */
   const verified = new Map<string, string>();
@@ -182,14 +158,16 @@ export function createFlow(d: FlowDeps) {
         return refuse("bad-mobile", "Give a UAE mobile number.");
       }
       const at = d.now().toISOString();
+      // the proof is spent before the client is made: one makes one
+      verified.delete(i.proof);
       const client = await d.book.newClient(slug(business) || "client",
         { business, email: i.email, mobile, createdAt: at },
         { version: `${i.terms}+${i.privacy}`, at,
           wording: d.texts.terms.body + "\n" + d.texts.privacy.body,
           by: { userId: `owner-${i.email}`.slice(0, 80),
             name: business } },
-        { registry: d.supplier.issuer, strict: d.strictJobs === true });
-      verified.delete(i.proof);
+        { registry: d.supplier.issuer, strict: d.strictJobs === true })
+        .catch((e) => { verified.set(i.proof, i.email); throw e; });
       return { ok: true, client, number: (await d.book.number(client))!,
         owner: { userId: `owner-${i.email}`.slice(0, 80),
           name: business }, receivedBy: marketingStepAgent("sign-up") };
@@ -255,7 +233,7 @@ export function createFlow(d: FlowDeps) {
       const study = await d.book.order(client, `${client}-${STUDY}`);
       const free = study?.state === "paid"
         && (!study.creditedTo || study.creditedTo === id);
-      const creditFils = free ? Math.min(study.grossFils,
+      let creditFils = free ? Math.min(study.grossFils,
         draft.grossFils) : 0;
       // a payment page already made for the same sum stays this order's:
       // a payment on it must still find the order
@@ -269,18 +247,25 @@ export function createFlow(d: FlowDeps) {
           + "this period. Cancel it before you change the plan or the "
           + "period.");
       }
+      // the credit is taken before the order is written: of two orders
+      // chosen at once, one gets it and the other asks the full sum
+      if (creditFils > 0 && study
+        && !await d.book.claimCredit(client, study.id, id)) creditFils = 0;
       const open = had?.session && sameSum
         ? { session: had.session } : {};
       const order: Order = { ...draft, id, client, period, ...open,
         ...(picked ? { service: picked } : {}), creditFils,
         ...(creditFils > 0 && study ? { creditFrom: study.id } : {}),
-        state: "awaiting-payment", notices: [],
+        state: "awaiting-payment", notices: had?.notices ?? [],
         createdAt: d.now().toISOString() };
-      await d.book.saveOrder(order);
+      await d.book.saveOrder(order).catch(async (e) => {
+        // a credit claimed for an order never written is given back
+        if (creditFils > 0 && study && !study.creditedTo) {
+          await d.book.claimCredit(client, study.id, id, true);
+        }
+        throw e;
+      });
       await d.opened?.(client, order);
-      if (creditFils > 0 && study && study.creditedTo !== id) {
-        await d.book.saveOrder({ ...study, creditedTo: id });
-      }
       if (creditFils === order.grossFils) {
         await settleByCredit(client, id);
       }
@@ -296,6 +281,7 @@ export function createFlow(d: FlowDeps) {
     Promise<R<object>> {
       const o = await d.book.order(client, id);
       if (!o) return refuse("no-order", "No such order.");
+      if (o.state === "paid") return paidAlready();
       const r = await priceOfJob(o);
       return r.ok ? { ok: true } : r;
     },
@@ -305,12 +291,17 @@ export function createFlow(d: FlowDeps) {
       const o = await d.book.order(client, id);
       const a = o && await d.book.account(client);
       if (!o || !a) return refuse("no-order", "No such order.");
+      if (o.state === "paid") return paidAlready();
       const priced = await priceOfJob(o);
       if (!priced.ok) return priced;
       const p = priced.order;
       const due = p.grossFils - p.creditFils;
+      // a page that failed or ran out is not handed out again
+      const failures = p.notices
+        .filter((n) => n.kind === "payment-failed").length;
       const r = await d.pay.create({ client, period: p.id,
-        email: a.email, idempotencyKey: `${p.id}:${due}`,
+        email: a.email, idempotencyKey: `${p.id}:${due}`
+          + (failures ? `:${failures}` : ""),
         amount: due, successUrl: urls.success,
         cancelUrl: urls.cancel, lines: p.creditFils > 0
           ? [{ description: `${p.tier} ${p.period.start}, after the credit `

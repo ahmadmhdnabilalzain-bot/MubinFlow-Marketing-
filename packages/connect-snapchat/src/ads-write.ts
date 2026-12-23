@@ -166,11 +166,14 @@ async function make(ctx: SnapCtx, client: string, tok: string,
   if ("why" in m) return marketingRefuse("platform-error", m.why);
   if (m.live !== undefined) {
     // Nothing may serve before phase 4 (4lh): one write pauses it.
-    await send(ctx, { client, platform: "snapchat-ads" }, tok,
+    const p = await send(ctx, { client, platform: "snapchat-ads" }, tok,
       { method: "PUT", url, json: { [list]: [{ ...body, id: m.id,
         status: "PAUSED" }] } });
+    const now = p.ok ? madeOf(p.json, list, one) : undefined;
+    const held = now && !("why" in now) && now.live === undefined;
     return marketingRefuse("platform-error", "Snapchat said: the item "
-      + `was ${m.live}, not paused; it was paused again`);
+      + `was ${m.live}, not paused; ` + (held ? "it was paused again"
+      : "pausing it failed: look at the account now"));
   }
   await st.set(name, m.id);
   return marketingOk({ id: m.id });

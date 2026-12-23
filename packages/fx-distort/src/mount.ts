@@ -20,6 +20,8 @@ export interface Feedback {
   reset(): void;
   /** RGBA bytes of the shown frame, top row first. */
   read(): Uint8ClampedArray;
+  /** Gives the GPU back; nothing is drawn after. Safe to repeat. */
+  dispose(): void;
 }
 export const MAX_SIDE = 2048;
 
@@ -41,7 +43,7 @@ function refused(canvas: HTMLCanvasElement, reason: string): Feedback {
   const no = () => { /* nothing is drawn */ };
   return { canvas, mode: "refused", reason, step: no, reset: no,
     setParams: () => reason, setSource: no,
-    read: () => new Uint8ClampedArray(0) };
+    dispose: no, read: () => new Uint8ClampedArray(0) };
 }
 
 function refusal(o: FeedbackOptions, p: FeedbackParams): string | null {
@@ -59,7 +61,12 @@ function engine(canvas: HTMLCanvasElement, o: FeedbackOptions) {
   let why: string | null = o.forceCpu ? "the CPU engine was asked for"
     : null;
   try { if (!o.forceCpu) gpu = new GlFeedback(canvas, w, h); }
-  catch (e) { why = (e as Error).message; }
+  catch (e) {
+    why = (e as Error).message;
+    // A canvas keeps its context after the engine failed: give it back.
+    canvas.getContext("webgl2")?.getExtension("WEBGL_lose_context")
+      ?.loseContext();
+  }
   let shown = canvas;
   if (!gpu && !canvas.getContext("2d")) {
     shown = document.createElement("canvas");
@@ -80,6 +87,7 @@ export function mountFeedback(canvas: HTMLCanvasElement,
   const sim = new FeedbackSim(w, h);
   let flat = floats(o.source ?? null, w, h);
   gpu?.setSource((o.source ?? null) as TexImageSource | null);
+  let gone = false;
   const cpuFrame = (segs: readonly Segment[]) => {
     sim.step(flat, segs, p);
     const px = new Uint8ClampedArray(sim.frame(flat, p));
@@ -90,6 +98,7 @@ export function mountFeedback(canvas: HTMLCanvasElement,
     step(segs = []) {
       const e = checkSegments(segs);
       if (e) throw new Error(e);
+      if (gone) return;
       if (gpu) gpu.frame(segs, p); else cpuFrame(segs);
     },
     setParams(n) {
@@ -102,6 +111,10 @@ export function mountFeedback(canvas: HTMLCanvasElement,
       gpu?.setSource(s as TexImageSource | null);
     },
     reset() { sim.reset(); gpu?.reset(); },
+    dispose() {
+      if (!gone) gpu?.dispose();
+      gone = true;
+    },
     read: () => gpu ? gpu.read()
       : shown.getContext("2d")!.getImageData(0, 0, w, h).data,
   };

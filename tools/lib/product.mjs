@@ -50,7 +50,7 @@ function docProblems(screen, s, ctx) {
   const docs = list(s.documents);
   const out = docs.flatMap((d) => docRow(screen, s, d, ctx));
   if (!VERBS.includes(s.verb)) out.push(`${screen}: verb "${s.verb}" is not`
-    + ' confirm, approve or release');
+    + ` one of ${VERBS.join(', ')}`);
   if (docs.length === 0) out.push(`${screen}: no documents`);
   return out;
 }

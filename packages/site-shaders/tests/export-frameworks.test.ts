@@ -17,20 +17,24 @@ const ALL = [...PRESET_NAMES, ...MARKETING_EFFECT_NAMES] as PresetName[];
  * poster and atlas, joined by a NUL (see the report for how). The pins
  * of 17 presets moved in follow-ups 3B: every smoothstep with reversed
  * edges was rewritten as 1.-smoothstep(e1,e0,x), same picture (mean
- * pixel difference under 0.0001 of 255), new text. */
+ * pixel difference under 0.0001 of 255), new text. All moved again with the
+ * line by line audit: the snippet stays still once it has gone back to
+ * its still, and lets its WebGL context go; and again when each export
+ * got its own id, so two on one page stay two; and again when a lost
+ * context began to bring the still back. */
 const HTML_BEFORE: Record<string, string> = {
-  grain: "e8717a4c92d23531", mesh: "8eced50f4108ba8e",
-  noise: "fcd65f3ba3b4a4ad", orb: "d156e26ca6670003",
-  blob: "56e8e43f5c1cc549", glass: "bb3a54944b37b5fd",
-  gallery: "e0487751ff7d9ee6", tunnel: "dc62344575a11a14",
-  chroma: "6d7fc426d16bcc05", film: "f235742229480572",
-  tilt: "efe18e9e9f6e038f", beams: "1157b7ef207fbda0",
-  marquee: "33b5ea88c63e2270", wobble: "28954fa2a2cae15d",
-  carousel: "fa879920dca02fdb",
+  grain: "7542fce4d04355ed", mesh: "9cbe33506855d025",
+  noise: "25aae18bdf4918ba", orb: "05bc32ebc3da4b6f",
+  blob: "6355108bde849dfa", glass: "2a1c981294fecbcb",
+  gallery: "b509d8c1e1a4f910", tunnel: "897b64924b08cf1e",
+  chroma: "96c363b37a986c50", film: "6b97d3fe1af87c02",
+  tilt: "13153745ac4f633b", beams: "8656adfca6617f23",
+  marquee: "2c5052387b0495e4", wobble: "ebe0566e83408d27",
+  carousel: "958079b5473fa584",
   // Added with the effects lift: new presets, and film rebuilt. Glass
   // and glow rebuilt again in w-effects-fix-3 (their pins moved).
-  helix: "c93d6d2f6f0b242c", sculpt: "0c4a69322b3bb0f4",
-  glow: "fbefca74ab6a7381", star: "aed8baebefb6dfc1",
+  helix: "40f27da988073913", sculpt: "75fbd865a1ba76e2",
+  glow: "dcecaeea6eb83e5d", star: "34e5c0ec7c7f20dc",
 };
 const make = (n: PresetName, format: MarketingExportFormat) =>
   marketingExportEffect(n, BRAND, { format });

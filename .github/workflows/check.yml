@@ -1,6 +1,8 @@
 name: check
 on:
   pull_request:
+  # by hand, for a pull request that GitHub cannot test-merge
+  workflow_dispatch:
   push:
     branches: [main]
 permissions:
@@ -40,10 +42,14 @@ jobs:
           echo "MARKETING_SITE_CHROMIUM=$(node -e "console.log(require('playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
       - run: npm run check:a
       - run: npm run check:b
+        if: ${{ !cancelled() }}
       - run: npm run gen:check
+        if: ${{ !cancelled() }}
       - run: npm run typecheck
+        if: ${{ !cancelled() }}
       # types alone do not show what the bundler cannot follow
       - run: pnpm --filter @payroll/marketing-web build
+        if: ${{ !cancelled() }}
   package-tests:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -87,6 +93,43 @@ jobs:
           echo "MARKETING_STUDIO_CHROMIUM=$(node -e "console.log(require('playwright').chromium.executablePath())")" >> "$GITHUB_ENV"
       - run: pnpm --filter @payroll/marketing-studio assets
       - run: pnpm --filter @payroll/marketing-studio test
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # site-v2 keeps its own lock file, outside the pnpm workspace
+      - working-directory: site-v2
+        run: npm ci
+      - working-directory: site-v2
+        run: npm test
+  python-suites:
+    # one leg per package, side by side: each has its own pins, and the
+    # model libraries are too large to share a runner
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [arabic-nlp, audio-check, captions, clv, image-score,
+          mix-model, topics, video-tools]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - working-directory: packages/${{ matrix.package }}
+        run: >-
+          python -m pip install --no-cache-dir
+          -r py/requirements.txt pytest
+      - working-directory: packages/${{ matrix.package }}
+        run: npm run test:py
   devices:
     # LEDGER 4sj: WebKit and mobile Chromium under real device profiles.
     # A browser that is missing fails the job; nothing is skipped.

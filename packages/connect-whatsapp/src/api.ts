@@ -114,7 +114,10 @@ export async function call(ctx: Ctx, client: string, a: WaAccount,
       const hold = now + HOLD_MS;
       if (res.status === 429 || /"code":\s*(4|80007|130429|131056)\b/
         .test(dec(res.body))) ctx.blocked.set(client, hold);
-      return refusal(ctx, res.status, res.body, hold);
+      const no = refusal(ctx, res.status, res.body, hold);
+      // A server error on a write may follow one that took.
+      return res.status >= 500 && r.method !== "GET" && !no.ok
+        ? marketingRefuse("outcome-unknown", no.message) : no;
     }
     return marketingOk({ json: JSON.parse(dec(res.body)) as Json });
   } catch (e) {

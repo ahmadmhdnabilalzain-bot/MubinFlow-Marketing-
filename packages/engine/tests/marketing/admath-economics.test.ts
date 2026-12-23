@@ -64,11 +64,13 @@ describe("ad profit", () => {
   it("is above break-even at ROAS 3 and below it at ROAS 2", () => {
     const a = marketingAdProfit({ spend: 1000, revenue: 3000, margin: 0.4 });
     expect(a).toMatchObject({ ok: true, aboveBreakEven: true });
+    expect(a.ok).toBe(true);
     if (a.ok) {
       expect(a.roas).toBeCloseTo(3, 10);
       expect(a.profit).toBeCloseTo(200, 10);
     }
     const b = marketingAdProfit({ spend: 1000, revenue: 2000, margin: 0.4 });
+    expect(b.ok).toBe(true);
     if (b.ok) {
       expect(b.aboveBreakEven).toBe(false);
       expect(b.profit).toBeCloseTo(-200, 10);

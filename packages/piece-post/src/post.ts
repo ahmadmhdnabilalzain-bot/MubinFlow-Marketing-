@@ -73,7 +73,8 @@ export async function postPiece(piece: Piece, approval: Approval | undefined,
   if (over) return no("caption-too-long", over);
   const at = slotAt(slot, seams);
   if (!(at instanceof Date)) return at;
-  if (await seams.log.find(piece.client, piece.spec.id)) {
+  if (await seams.log.find(piece.client, piece.spec.id, piece.period,
+    piece.network)) {
     return no("already-scheduled", `${piece.spec.id} is already scheduled`);
   }
   return schedule(piece, approval!, fp, words, at, seams);
@@ -81,7 +82,8 @@ export async function postPiece(piece: Piece, approval: Approval | undefined,
 
 async function schedule(p: Piece, a: Approval, fp: string,
   w: ReturnType<typeof wordsOf>, at: Date, s: Seams): Promise<PostResult> {
-  const req: ScheduleRequest = { key: `${p.client}:${p.spec.id}`,
+  const req: ScheduleRequest = {
+    key: `${p.client}:${p.period}:${p.network}:${p.spec.id}`,
     network: p.network, kind: p.spec.kind, fingerprint: fp,
     coverFingerprint: p.cover ? fingerprint(p.cover) : null,
     caption: w.caption, title: w.title, hashtags: w.hashtags,
@@ -89,7 +91,9 @@ async function schedule(p: Piece, a: Approval, fp: string,
     gulf: gulfText(at) };
   const r = await s.connector(p.network).schedule(req);
   if (!r.ok) return no("connector", r.reason);
-  const entry = { logId: `pub-${p.spec.id}`.slice(0, 60),
+  // Period and network come first, so a cut to 60 cannot drop them.
+  const logId = `pub-${p.period}-${p.network}-${p.spec.id}`.slice(0, 60);
+  const entry = { logId,
     client: p.client, period: p.period, pieceId: p.spec.id,
     network: p.network, state: "scheduled" as const,
     planned: req.gulf, published: null, address: null,

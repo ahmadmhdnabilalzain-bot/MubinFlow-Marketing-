@@ -10,8 +10,10 @@ function flag(args: string[], name: string): string | undefined {
 
 async function main(): Promise<number> {
   const args = process.argv.slice(2);
-  const file = args.find((a) => !a.startsWith("--")
-    && args[args.indexOf(a) - 1]?.startsWith("--") !== true);
+  // Every option but --json takes the word after it as its value.
+  const file = args.find((a, i) => !a.startsWith("--")
+    && (args[i - 1] === "--json"
+      || args[i - 1]?.startsWith("--") !== true));
   if (!file) {
     console.error("usage: lint <file> [--voice v.json] "
       + "[--proven 'a;b'] [--kind headline|hook|caption|body] [--json]");

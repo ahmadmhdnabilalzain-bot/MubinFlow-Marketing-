@@ -7,6 +7,7 @@ import { execFileSync, spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { resolve as resolvePath } from "node:path";
 import { distance, findJumps } from "../../studio/src/scenes/jumps";
+import { ffLimit } from "../../../tools/lib/ff-limit.mjs";
 
 /** Thumbnail size the checks read, grey. */
 export const THUMB_W = 96;
@@ -66,7 +67,7 @@ export function frameRate(file: string): number {
   // Absolute, so a name that starts with "-" is not read as an option.
   const out = execFileSync("ffprobe", ["-v", "error", "-select_streams",
     "v:0", "-show_entries", "stream=r_frame_rate", "-of",
-    "default=nw=1:nk=1", abs(file)]).toString().trim();
+    "default=nw=1:nk=1", abs(file)], ffLimit("ffprobe")).toString().trim();
   const [a, b] = out.split("/").map(Number);
   if (!a || !b) throw new MotionCheckError(`no frame rate in ${file}`);
   return a / b;
@@ -75,12 +76,14 @@ export function frameRate(file: string): number {
 /** Grey thumbnails of every frame as stored, none repeated or dropped. */
 export function readThumbs(file: string): Promise<Uint8Array[]> {
   return new Promise((resolve, reject) => {
-    const p = spawn("ffmpeg", ["-v", "error", "-i", abs(file), "-fps_mode",
+    const args = ["-v", "error", "-i", abs(file), "-fps_mode",
       "passthrough", "-vf",
       `scale=${THUMB_W}:${THUMB_H}:flags=area,format=gray`,
-      "-f", "rawvideo", "-"]);
+      "-f", "rawvideo", "-"];
+    const p = spawn("ffmpeg", args, ffLimit("ffmpeg", args));
     const chunks: Buffer[] = [];
     p.stdout.on("data", (c: Buffer) => chunks.push(c));
+    p.stderr.resume(); // unread warnings would stall the program
     p.on("error", reject);
     p.on("close", (code) => {
       if (code !== 0) {

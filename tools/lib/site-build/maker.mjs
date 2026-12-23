@@ -6,10 +6,12 @@ import path from 'node:path';
 import { answerBlockFaults } from '../answer-block-gate.mjs';
 import { imageSize } from '../rules-assets.mjs';
 import { conceptText } from '../preview-prompt.mjs';
+import { iconSource } from '../site-mark.mjs';
 import { factsOf } from '../site-facts.mjs';
 import { originOf } from '../site-layer-spec.mjs';
 import { docOf, sitePlanOf } from './inputs.mjs';
 import { uiWords } from './ui-words.mjs';
+import { orgFacts } from './org.mjs';
 import { themeOf } from './theme.mjs';
 import { SYSTEM } from './design.mjs';
 import { designOf, plansOf } from './design-stage.mjs';
@@ -31,6 +33,8 @@ import { withWording } from '../client-wording.mjs';
 import { filedOf } from './blocks/filed.mjs';
 import { directionOf } from './blocks/direction.mjs';
 import { placedSections, audienceOf, shotList } from './blocks/shots.mjs';
+import { filedStories, prepareStories, storyFaults }
+  from './story/file.mjs';
 
 export { SYSTEM };
 const sizeOf = (file) => {
@@ -136,10 +140,12 @@ export async function buildSite(d) {
   const base = { out: d.out, pages: plan.pages, languages: plan.languages,
     formKey: formPageKey(plan.pages), brand, screens, mark, hero,
     legalName: d.order.legalName,
+    icon: iconSource(d.order, d.brandDir, d.concept),
     origin: d.origin ?? originOf(d.order), files: d.files.map((f) => f.to),
     words: await uiWords(d.order.legalName ?? brand),
     captures: d.order.screenAssets ?? [], facts: factsOf(d.order),
     social: d.order.socialLinks,
+    org: orgFacts(d.order),
     contactForm: (copy.body ?? copy).contactForm,
     clientApp: process.env.SITE_APP_URL,
     events: docOf(d.order, 'measurement-plan', d.read)?.events?.list,
@@ -150,6 +156,14 @@ export async function buildSite(d) {
   if (base.first) base.screens = await preparedScreens(d.out, base.screens,
     [...new Set([...base.first.groups.flatMap((g) => g.screens),
       ...base.captures.map((a) => a.id)])], base.captures);
+  const stories = filedStories(base.captures);
+  const unfiled = storyFaults(stories);
+  if (unfiled.length) return { ok: false, code: 'failed', faults: unfiled };
+  const told = await prepareStories(d.out, stories);
+  if (told.faults.length) {
+    return { ok: false, code: 'failed', faults: told.faults };
+  }
+  base.stories = told.stories;
   base.filed = filedOf(d.order, d.read);
   base.names = namesOf(copy, base.first);
   base.home = (copy.body ?? copy).home;

@@ -22,6 +22,8 @@ export type GrantState = "active" | "expired" | "revoked";
 export type ChangeRequest = {
   kind: MarketingDnsChangeKind; name: string;
   recordType?: string; value?: string;
+  /** What the record said before, kept in the change log. */
+  before?: MarketingDnsChange["before"];
 };
 export type Decision = { ok: true } | { ok: false; refusal: string };
 /** A stricter rule a caller adds on top of the gate: a reason to
@@ -76,11 +78,13 @@ const inside = (name: string, domain: string) => {
 
 function recordRefusal(c: ChangeRequest) {
   const type = (c.recordType ?? "").toUpperCase();
-  if (c.kind === "certificate") {
-    return type === "TXT" || type === "CNAME" || type === "CAA"
-      ? undefined : "a certificate step writes TXT, CNAME or CAA only";
+  const certificate = c.kind === "certificate";
+  if (certificate && !["TXT", "CNAME", "CAA"].includes(type)) {
+    return "a certificate step writes TXT, CNAME or CAA only";
   }
-  if (!SITE_TYPES.has(type)) return `${type || "no"} record type is not ours`;
+  if (!certificate && !SITE_TYPES.has(type)) {
+    return `${type || "no"} record type is not ours`;
+  }
   if (isMail({ type, name: c.name, content: c.value ?? "", ttl: 0 })) {
     return "mail records are never touched";
   }
@@ -119,6 +123,7 @@ export function marketingRecordChange(
     grant: g.id, jobNumber: g.jobNumber, seq: mine.length + 1,
     at: now.toISOString(), kind: c.kind, scope: NEED[c.kind],
     recordType: c.recordType, name: c.name, value: c.value,
+    before: c.before,
     accepted: decision.ok,
     refusal: decision.ok ? undefined : decision.refusal,
   });

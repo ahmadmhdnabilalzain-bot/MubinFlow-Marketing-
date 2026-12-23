@@ -101,6 +101,7 @@ export function mountFluid(host: HTMLElement, env: Env,
   host.dataset["fluidWhy"] = plan.reason;
   if (plan.mode === "fallback" || !renderer) {
     renderer?.domElement.remove(); renderer?.dispose();
+    renderer?.forceContextLoss?.();
     const pass = mountPass<string>(host, fluidGradient as never, env);
     return { plan, frames: () => pass?.frames() ?? 0, solver: () => null,
       fallback: () => pass, stir: () => {}, stop: () => pass?.stop() };
@@ -154,10 +155,18 @@ function live(host: HTMLElement, renderer: WebGLRenderer, plan: FluidPlan,
     io.observe(host);
     raf = requestAnimationFrame(tick);
   }
+  const ro = new ResizeObserver(() => {
+    const { width, height } = box();
+    if (gone || width < 1 || height < 1) return;
+    renderer.setSize(width, height, false);
+    if (plan.mode === "still") show();
+  });
+  ro.observe(host);
   return { plan, frames: () => frames, solver: () => solver,
     fallback: () => null, stir, stop() {
       gone = true; cancelAnimationFrame(raf); io?.disconnect();
       if (move) host.removeEventListener("pointermove", move);
-      solver.dispose(); renderer.dispose();
+      ro.disconnect(); solver.dispose(); renderer.dispose();
+      renderer.forceContextLoss?.(); renderer.domElement.remove();
     } };
 }

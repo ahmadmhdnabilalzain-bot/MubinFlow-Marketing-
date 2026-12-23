@@ -114,11 +114,13 @@ export async function syncCompare(
 ): Promise<MarketingSpendFound | null> {
   const [camps, ents, bud] = await Promise.all([
     p.store.list(client, "platform-campaign"),
-    p.store.list(client, "spend-entry", (e) => e.period === period),
+    p.store.list(client, "spend-entry"),
     p.store.get(client, "period-budget", period)]);
   if (!camps.ok || !ents.ok) return null;
   const known = new Map(camps.records.map((r) => [r.record.id, r.record]));
-  const entries = ents.records.map((r) => r.record);
+  // a total caps a campaign's whole life; a budget, this period only
+  const life = ents.records.map((r) => r.record);
+  const entries = life.filter((e) => e.period === period);
   const found: MarketingSpendFound = { overTotal: [], overBudget: false,
     paused: [], unknown: [] };
   const ids = [...new Set(entries.map((e) => e.campaign))].sort();
@@ -128,7 +130,10 @@ export async function syncCompare(
     if (!c) {
       found.unknown.push(id);
       await tell(p, client, owner, "spend-unknown", period, id, null);
-    } else if (over(mine, c.total, tol, period)) found.overTotal.push(id);
+    } else if (over(life.filter((e) => e.campaign === id)
+      .map((e) => ({ ...e, period })), c.total, tol, period)) {
+      found.overTotal.push(id);
+    }
   }
   found.overBudget = bud.ok
     && over(entries, bud.record.budgets.boostingAndOthers, tol, period);

@@ -106,7 +106,9 @@ export async function execute(d: ExecDeps, u: Unit): Promise<Executed> {
     u.client, day, plan.costCeilingMicros, 0) : Promise.resolve();
   const t = await takeAll(d, plan.needs);
   if (t.refused) {
-    await giveBack(d, t.got, t.got.map(() => ({})));
+    // nothing was used: what was taken before the refusal goes back whole
+    await giveBack(d, t.got, t.got.map((g) => Object.fromEntries(
+      Object.keys(g.n.want).map((dim) => [dim, 0]))));
     await free();
     if (t.refused.impossible) {
       await hold(d.db, u, `limit: ${t.refused.why}`);
@@ -115,12 +117,12 @@ export async function execute(d: ExecDeps, u: Unit): Promise<Executed> {
     await putBack(d.db, u, t.refused.atMs, `limit: ${t.refused.why}`);
     return "put-back";
   }
-  return finish(d, u, h, plan, t.got, s);
+  return finish(d, u, h, plan, t.got, s, day);
 }
 
 async function finish(d: ExecDeps, u: Unit, h: Handler, plan: Plan,
-  got: { n: Need; r: { sec: number } }[], s: QueueSettings):
-Promise<Executed> {
+  got: { n: Need; r: { sec: number } }[], s: QueueSettings,
+  day: string): Promise<Executed> {
   const stop = d.beat?.(u);
   const ctx: RunContext = { more: (n) => reserve(d.db, d.now, n.vendor,
     n.keyId, n.want) };
@@ -133,9 +135,9 @@ Promise<Executed> {
   const used = out.ok ? out.used : undefined;
   await giveBack(d, got, used);
   if (plan.costCeilingMicros > 0) {
-    await settleBudget(d.db, u.client, gulfDay(d.now()),
-      plan.costCeilingMicros, Math.min(out.costMicros ?? 0,
-        plan.costCeilingMicros));
+    // the day it was reserved on; the real cost, over the figure too (4ys)
+    await settleBudget(d.db, u.client, day, plan.costCeilingMicros,
+      out.costMicros ?? 0);
   }
   if (!out.ok && out.slowDown) {
     const w = out.slowDown;

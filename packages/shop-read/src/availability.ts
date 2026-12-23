@@ -19,7 +19,10 @@ export function availabilityOf(raw: unknown): Availability {
 export function priceOf(raw: unknown): number | null {
   const s = typeof raw === "number" ? String(raw)
     : typeof raw === "string" ? raw : "";
-  const m = s.replace(/\s/g, "").match(/(\d[\d,]*(?:\.\d+)?)/);
+  // Arabic-Indic digits and separators are read as Western ones.
+  const west = s.replace(/[٠-٩۰-۹]/g, (d) => String(d.charCodeAt(0) & 15))
+    .replace(/٬/g, ",").replace(/٫/g, ".");
+  const m = west.replace(/\s/g, "").match(/(\d[\d,]*(?:\.\d+)?)/);
   if (m === null || m[1] === undefined) return null;
   const n = Number(m[1].replace(/,/g, ""));
   return Number.isFinite(n) ? n : null;

@@ -38,7 +38,9 @@ export function runtimeStatus() {
 
 /** A python server of this folder, one JSON line in, one out. */
 export class PyServer {
-  constructor(script = SCRIPT) {
+  constructor(script = SCRIPT, { firstMs = FIRST_MS,
+    nextMs = NEXT_MS } = {}) {
+    this.firstMs = firstMs; this.nextMs = nextMs;
     this.script = script; this.waiting = []; this.proc = null;
     this.warm = false; this.ready = null;
   }
@@ -50,6 +52,7 @@ export class PyServer {
     this.proc = p;
     let buf = '';
     p.stdout.on('data', (d) => {
+      if (this.proc !== p) return; // a stopped server's late words
       buf += d;
       let at;
       while ((at = buf.indexOf('\n')) >= 0) {
@@ -64,10 +67,10 @@ export class PyServer {
       }
     });
     const end = (why) => {
-      this.proc = null;
-      this.warm = false;
-      for (const w of this.waiting.splice(0)) w({ error: why });
+      if (this.proc === p) this.drop(why);
     };
+    // a write to a server that has gone is answered by `end`, not thrown
+    p.stdin.on('error', () => {});
     p.on('exit', () => end('the python server ended'));
     p.on('error', (e) => end(`the python server did not start: ${
       e.message}`));
@@ -75,15 +78,22 @@ export class PyServer {
     p.stdout.unref();
     p.stdin.unref();
     process.once('exit', () => p.kill());
-    this.waiting.push((r) => { this.warm = true; this.ready = r; });
+    // a server that ended first was never loaded: it leaves no note
+    this.waiting.push((r) => {
+      if (!r.error) { this.warm = true; this.ready = r; }
+    });
   }
 
   /** One request, one answer; throws with the reason. */
   async call(req) {
     this.start();
     const ask = new Promise((resolve, reject) => {
-      const t = setTimeout(() => reject(new Error('the python server '
-        + 'timed out')), this.warm ? NEXT_MS : FIRST_MS);
+      // replies are matched by order: a server that is late is stopped,
+      // or its reply would be read as the next request's
+      const t = setTimeout(() => {
+        reject(new Error('the python server timed out'));
+        this.stop();
+      }, this.warm ? this.nextMs : this.firstMs);
       this.waiting.push((r) => {
         clearTimeout(t);
         if (r.error) reject(new Error(r.error)); else resolve(r);
@@ -93,7 +103,18 @@ export class PyServer {
     return ask;
   }
 
-  stop() { this.proc?.kill(); this.proc = null; }
+  stop() {
+    const p = this.proc;
+    this.drop('the python server was stopped');
+    p?.kill();
+  }
+
+  /** Forgets the running server and answers what still waits on it. */
+  drop(why) {
+    this.proc = null;
+    this.warm = false;
+    for (const w of this.waiting.splice(0)) w({ error: why });
+  }
 }
 
 /** The reranker: scores of texts against a query. */

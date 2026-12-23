@@ -12,7 +12,13 @@ import {
 export const MARKETING_UGC_SILENT_DAYS = 3;
 
 const DAY_MS = 86_400_000;
-const day = (iso: string) => iso.slice(0, 10);
+const GULF_MS = 4 * 3_600_000;
+/** The Dubai date of an instant; a plain date is already one. */
+export function marketingUgcDay(iso: string): string {
+  const t = iso.length > 10 ? Date.parse(iso) : Number.NaN;
+  return Number.isNaN(t) ? iso.slice(0, 10)
+    : new Date(t + GULF_MS).toISOString().slice(0, 10);
+}
 
 /** The deadline: the posting instant plus whole days. */
 export function marketingUgcDeadline(postedAt: string, days: number):
@@ -36,8 +42,8 @@ export function marketingUgcDue(i: { now: string; deadline: string;
 /** Whether an accepting creator has been silent long enough. */
 export function marketingUgcSilent(i: { acceptedAt: string; now: string;
   lastWordAt?: string }): boolean {
-  const since = day(i.lastWordAt ?? i.acceptedAt);
-  const n = marketingWorkingDaysBetween(since, day(i.now),
+  const since = marketingUgcDay(i.lastWordAt ?? i.acceptedAt);
+  const n = marketingWorkingDaysBetween(since, marketingUgcDay(i.now),
     MARKETING_GULF_CALENDAR);
   return n !== null && n >= MARKETING_UGC_SILENT_DAYS;
 }

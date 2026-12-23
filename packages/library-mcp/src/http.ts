@@ -85,21 +85,42 @@ function allowed(req: IncomingMessage, token: string | undefined) {
   return got.length === want.length && timingSafeEqual(got, want);
 }
 
+/** The most one request may hold: far above any tool's input. */
+export const MARKETING_MAX_BODY = 4 * 1024 * 1024;
+
+class TooLarge extends Error {}
+
 async function readBody(req: IncomingMessage): Promise<unknown> {
+  if (Number(req.headers["content-length"] ?? 0) > MARKETING_MAX_BODY) {
+    throw new TooLarge();
+  }
   const chunks: Buffer[] = [];
-  for await (const c of req) chunks.push(c as Buffer);
+  let size = 0;
+  for await (const c of req) {
+    size += (c as Buffer).length;
+    if (size > MARKETING_MAX_BODY) throw new TooLarge();
+    chunks.push(c as Buffer);
+  }
   const raw = Buffer.concat(chunks).toString("utf8");
   return raw ? JSON.parse(raw) : undefined;
 }
 
+/** Says the body is too large and closes, the rest of it unread. */
+function tooLarge(res: ServerResponse) {
+  res.setHeader("connection", "close");
+  send(res, fail(413, `a request holds at most ${MARKETING_MAX_BODY} bytes`));
+  res.on("finish", () => res.req.destroy());
+}
+
 async function mcp(req: IncomingMessage, res: ServerResponse,
   cat: MarketingCatalogue) {
+  const body = await readBody(req);
   const server = marketingCreateServer(cat);
   // No options: no session id, so each request stands alone.
   const transport = new StreamableHTTPServerTransport();
   res.on("close", () => { void transport.close(); void server.close(); });
   await server.connect(transport);
-  await transport.handleRequest(req, res, await readBody(req));
+  await transport.handleRequest(req, res, body);
 }
 
 /** A browser or crawler reading /mcp, not a client opening a stream. */
@@ -126,6 +147,7 @@ export function marketingHttpHandler(o: MarketingHttpOptions) {
         fail(405, "only GET reads the public files; POST /mcp"));
       send(res, marketingPage(path, cat, site) ?? fail(404, `no ${path}`));
     } catch (e) {
+      if (e instanceof TooLarge) return tooLarge(res);
       console.error(`marketing-library http ${path}:`, e);
       if (!res.headersSent) send(res, fail(500, e instanceof Error
         ? e.message : String(e)));

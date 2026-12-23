@@ -9,7 +9,8 @@ const hoisted = vi.hoisted(() => ({ lang: { value: "en" as "en" | "ar" },
 vi.mock("next-intl/server", () => ({
   getLocale: async () => hoisted.lang.value }));
 vi.mock("next/navigation", () => ({ redirect: (to: string) => {
-  throw new Error(`redirect ${to}`); } }));
+  throw new Error(`redirect ${to}`); },
+  useRouter: () => ({ refresh: () => undefined }) }));
 vi.mock("../src/server/seat", () => ({
   requireClientPerson: async () => ({ client: "c" }) }));
 vi.mock("../src/server/data/social-form-write", () => ({

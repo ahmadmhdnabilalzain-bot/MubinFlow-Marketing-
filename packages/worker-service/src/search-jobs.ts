@@ -13,7 +13,7 @@ import { lessonsNote } from "./result-lessons-job";
 import {
   barLinesFor, fileChannelFigures, fileHandOver, openClientRecord,
 } from "./client-memory";
-import type { JobEnv, JobRan } from "./jobs";
+import { jobFailed, type JobEnv, type JobRan } from "./jobs";
 import type { JobRow } from "./jobs-table";
 import type { ServiceRecords } from "./records";
 import { clientApprove, clientComment, type CommentAnswer }
@@ -201,12 +201,18 @@ export async function searchJobs(e: JobEnv, _row: JobRow, client: string,
   const p = e.ports.searchOrders;
   if (!p) return [];
   const out: JobRan[] = [];
-  for (const { value: o } of await e.records.list<SearchOrder>(
+  for (const { key, value } of await e.records.list<SearchOrder>(
     COLLECTION)) {
-    if (o.client !== client) continue;
-    if (o.stuck && !await rested(e, p, o, at)) continue;
-    if (nextStep(o)) await one(e, p, o, at, out);
-    if (weeksDue(o, at).length > 0) await weekly(e, p, o, at, out);
+    if (value.client !== client) continue;
+    try {
+      // read again: the client may have acted while another order ran
+      const o = await e.records.get<SearchOrder>(COLLECTION, key) ?? value;
+      if (o.stuck && !await rested(e, p, o, at)) continue;
+      if (nextStep(o)) await one(e, p, o, at, out);
+      if (weeksDue(o, at).length > 0) await weekly(e, p, o, at, out);
+    } catch (x) {
+      out.push(jobFailed(`search-order:${value.id}`, client, at, x));
+    }
   }
   return out;
 }

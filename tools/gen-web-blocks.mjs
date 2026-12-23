@@ -7,7 +7,7 @@
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { buildJson, buildPages } from './lib/web-blocks-gen.mjs';
 import { scanText } from './check-ui-bans.mjs';
 import { segmentText } from './lib/web-pool-summary.mjs';
@@ -27,6 +27,8 @@ export async function collect() {
   blocks.push(...fx.FX_BLOCKS);
   const sc = await import('../packages/site-runtime/src/scroll/catalogue.ts');
   blocks.push(...sc.SCROLL_BLOCKS);
+  const sec = await import('./lib/web-sections.mjs');
+  blocks.push(...sec.SECTION_BLOCKS);
   for (const p of fs.readdirSync('packages').sort()) {
     if (p === 'site-runtime') continue;
     if (!fs.existsSync(`packages/${p}/src/web-blocks.ts`)) continue;
@@ -41,7 +43,7 @@ export async function collect() {
 // lists are TypeScript, so it starts itself again under tsx.
 const bare = !process.execArgv.some((a) => a.includes('tsx'))
   && !(process.env.NODE_OPTIONS ?? '').includes('tsx');
-if (import.meta.url === `file://${process.argv[1]}` && bare) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href && bare) {
   const r = spawnSync(process.execPath, ['--import', 'tsx',
     fileURLToPath(import.meta.url), ...process.argv.slice(2)],
   { stdio: 'inherit' });
@@ -56,7 +58,7 @@ export function banOf(d) {
   return hit ? `${hit.why} (${hit.rule}, docs/standards/ui-bans-2.md)` : null;
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const blocks = await collect();
   const files = { [JSON_FILE]: buildJson(blocks) };
   for (const [name, text] of Object.entries(buildPages(blocks, banOf))) {

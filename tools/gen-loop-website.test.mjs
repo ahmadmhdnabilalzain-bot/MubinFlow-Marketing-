@@ -79,7 +79,10 @@ test("open: draft, review on Opus, then two repair rounds", async () => {
   return ask(r); };
   const out = await buildMaker({ live: true, ask: wrapped, read, premake,
     jobsRoot: dir, loop: config(false), clip: async () => [],
-    qa: async () => [] })(ctx);
+    qa: async () => [] })(
+    // its own order: the held draft above is replayed for the same one
+    { ...ctx, file: path.join(fs.mkdtempSync(path.join(os.tmpdir(),
+      "gen-loop-open-")), "order.json") });
   assert.deepEqual(log, ["draft@claude-sonnet-5-6",
     "review@claude-opus-5-6", "draft@claude-sonnet-5-6",
     "review@claude-opus-5-6", "draft@claude-sonnet-5-6",

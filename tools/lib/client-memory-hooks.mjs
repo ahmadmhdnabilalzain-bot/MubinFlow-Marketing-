@@ -132,15 +132,22 @@ export function websitePiece(order, orderFile, date = today()) {
     paletteFamily: c.distinct.paletteFamily } };
 }
 
+// the point of "vs." or "approx." ends no sentence
+const SENTENCE_END = new RegExp('\\\\n|\\n|(?<!\\b(?:vs|approx|e\\.g|i\\.e|'
+  + 'incl|cf))[.!?;](?=\\s|")');
+
 /** What the month's report lacks of the bar: each channel and metric
  * with results must be named with its verdict. [] with no results. */
 export function barFaultsOf(record, text, period) {
   const lines = reportForPeriod(record, period);
-  const t = String(text ?? '').toLowerCase();
-  const verdict = /beaten|level|no bar|no earlier figure/;
+  // one sentence or line must hold the channel, the metric and its
+  // verdict; a filed body is JSON, where a new line is written \n
+  const said = String(text ?? '').toLowerCase().split(SENTENCE_END);
+  const verdict = /\bbeaten\b|\blevel\b|no bar|no earlier figure/;
   return lines.filter((l) => {
     const [ch, k] = l.split(': ')[0].split(' ');
-    return !(t.includes(ch) && t.includes(k) && verdict.test(t));
+    return !said.some((t) => t.includes(ch) && t.includes(k)
+      && verdict.test(t));
   }).map((l) => `the report does not state the bar for ${l.split(': ')[0]}`
     + `: it must say whether last period's figure was beaten (${l})`);
 }

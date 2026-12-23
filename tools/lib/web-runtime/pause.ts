@@ -4,6 +4,8 @@
 // for, the page's own CSS animations and its films, and lets them go
 // again. The hold sits on requestAnimationFrame, so no block needs its
 // own switch. Under reduced motion nothing moves, so no button is made.
+import { langOf } from "./lang";
+
 export type Words = Record<string, { en: string; ar: string }>;
 
 let paused = false;
@@ -70,7 +72,7 @@ export function pauseControl(moving: boolean, words: Words):
   document.querySelector("[data-mf-pause]")?.remove();
   if (!moving) return null;
   // the words come from the build (the gated line store, two lines)
-  const lang = document.documentElement.lang === "ar" ? "ar" : "en";
+  const lang = langOf(document.documentElement);
   const say = (k: string) => words[k]?.[lang] ?? (k === "play" ? "Play"
     : "Pause");
   const b = document.createElement("button");

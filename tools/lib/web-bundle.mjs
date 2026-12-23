@@ -69,8 +69,12 @@ const plainViewer = { name: 'plain-viewer', setup(b) {
 // the second cuts both language files to those groups.
 const LINES = path.join(ROOT, 'org/client-arabic');
 const SOURCE = /\.(tsx?|mjs)$/;
-const lineGroups = () => Object.keys(JSON.parse(fs.readFileSync(
-  path.join(LINES, 'en.json'), 'utf8')));
+const readLines = (name) => JSON.parse(fs.readFileSync(
+  path.join(LINES, name), 'utf8'));
+// a group may stand in the held file alone (its Arabic not yet passed)
+const lineGroups = () => [...new Set([
+  ...Object.keys(readLines('en.json')),
+  ...Object.keys(readLines('held.json').lines)])];
 
 const linesPlugin = (used) => ({ name: 'client-lines', setup(b) {
   const groups = lineGroups();

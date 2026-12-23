@@ -4,7 +4,7 @@
 // `reference_audio_urls`. The prompt only asks to keep the picture and
 // the motion; it states nothing about the result, and no text here
 // claims one. The film's length is checked before the dub is bought.
-import { refuse } from "./answer";
+import { noPlan, refuse } from "./answer";
 import { addDubLanguage, createDub, dubEstimate, fetchDubFile, pollDub }
   from "./eleven-dub";
 import { FAL_ENDPOINTS, falEndpoint } from "./fal-ops";
@@ -78,20 +78,30 @@ Promise<{ ok: true; audio: Uint8Array; estimate: number } | Failure> {
     const r = await runFalDub(c, p);
     return r.ok ? { ok: true, audio: r.bytes, estimate: r.cost } : r;
   }
+  const unplanned = noPlan(c.planId);
+  if (unplanned) return unplanned;
   const made = await createDub(c, { seconds: a.seconds, source: {
     bytes: a.film, filename: "film.mp4", mime: "video/mp4" },
   ...(a.sourceLanguage ? { sourceLanguage: a.sourceLanguage } : {}) });
   if (!made.ok) return made;
   const estimate = dubEstimate("dubbing_v2", a.seconds, 1);
+  // Creating the project is already charged for one language, so every
+  // later failure carries that charge.
+  const spent = (f: Failure): Failure => ({ ...f,
+    charged: f.charged ?? { cost: estimate, costBasis: "by table" } });
+  // the project's own charge covers this first language
   const lang = await addDubLanguage(c, made.projectId, a.language,
-    a.cloningStrength);
-  if (!lang.ok) return lang;
+    a.cloningStrength, { seconds: a.seconds, languages: 0,
+      model: "dubbing_v2" });
+  if (!lang.ok) return spent(lang);
   const done = await pollDub(c, made.projectId, lang.languageId,
     a.polls, a.everyMs);
-  if (!done.ok) return done;
-  if (!done.audioUrl) return refuse("the dub finished with no audio file");
+  if (!done.ok) return spent(done);
+  if (!done.audioUrl) return spent(refuse("the dub finished with no "
+    + "audio file"));
   const file = await fetchDubFile(c, done.audioUrl, estimate);
-  return file.ok ? { ok: true, audio: file.bytes, estimate } : file;
+  return file.ok ? { ok: true, audio: file.bytes, estimate }
+    : spent(file);
 }
 
 export type DubRelipArgs = DubAudioArgs & { check: NoteCheck };

@@ -53,7 +53,8 @@ background:var(--mf-card-bg);box-shadow:var(--mf-shadow-1);}
 .mf-marquee-view[data-still="false"] .mf-marquee-track{
 animation:mf-drift 40s linear infinite;}
 [dir="rtl"] .mf-marquee-view[data-still="false"] .mf-marquee-track{
-animation-direction:reverse;}
+animation-name:mf-drift-rtl;}
+@keyframes mf-drift-rtl{to{transform:translateX(50%);}}
 @keyframes mf-drift{to{transform:translateX(-50%);}}}
 .mf-badges{list-style:none;}
 .mf-badges li{display:flex;gap:16px;align-items:flex-start;
