@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2780,
-   "bytes": 14818361
+   "bytes": 14819292
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -42394,9 +42394,9 @@
       "artis-milky-way.md": [
        "ARTIS, from the Milky Way to a microbe",
        "and families. The site is an unofficial concept...",
-       "c35b271fbc89f28a",
+       "2a331e4a43c35821",
        "studies",
-       7553
+       8484
       ],
       "atlas-motion.md": [
        "Atlas (Instruments of Motion)",
