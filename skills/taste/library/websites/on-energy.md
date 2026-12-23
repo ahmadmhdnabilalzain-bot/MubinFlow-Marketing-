@@ -283,7 +283,10 @@ yellow footer.
 | See validation, See our projects | small grey | | link |
 | Footer entry | black | the other entries turn grey | page |
 | 3D labels | yellow "+" tag | pointer hand | side panel |
-| FAQ row | hairline | | opens, chevron flips |
+| FAQ row | hairline | faint grey plate | opens, chevron flips |
+| Filter tab | grey label | | rule moves, heading renames |
+| Zoom button | dark pill | | both charts redraw |
+| Video card | red play mark | | YouTube asks to sign in |
 
 System cursor only. Small square buttons carry a dot-pattern arrow.
 Pages film: a 3D tag under the pointer turns from yellow to black (19:36)
@@ -306,7 +309,17 @@ press; the form fades in about 0.9 s later and its X closes it in about
   a yellow X closes.
 - AI Workloads: scroll or arrows walk a numbered story (challenges 1 to 4,
   solutions 1 to 4). Dragging the scene selects text; nothing turns.
-- Testimonial arrows, FAQ rows, project list, a datasheet download.
+- Testimonial arrows, FAQ rows, project list, a datasheet download. An arrow
+  swaps quote, logo, name and also the button's words ("See Why" for one
+  customer, "Explore projects" for the other) in under a second.
+- AI UPS test charts are live: the pointer draws one crosshair and tooltip
+  across both charts, a drag paints a box and zooms both, "Reset zoom" and
+  "Zoom to event" (1.0 to 6.0 s) redraw them at once.
+- Press tabs (All, Press releases, In the news) rename the list heading; the
+  search field beside them was left empty.
+- "See our projects" goes to Projects through a fade to black; "See
+  validation" opens the AI UPS page at its ride-through charts, which draw
+  in within a second.
 - Tried on the pages film: battery panel opened, stepped once to the
   transformer (19:53, cross-fade), closed (20:02).
 - The contact panel was opened from the Contact page (37:09) and closed
@@ -370,8 +383,18 @@ datasheet page and downloads serve engineers. Nothing was sent.
   line pulsing about once a second throughout.
 - The menu fades in over 0.5 s, items one by one; the contact panel's
   close cross assembles from dots.
-- Unseen: the inner pages at phone size beyond AI Workloads and Technology;
-  the phone and tablet walks did not open them.
+- AI UPS at 390: figures two by two, questions in one column; the video card
+  shrinks to a thumbnail a quarter of the column wide. The test charts keep
+  their desktop ticks, so the time labels print over one another, and the
+  tooltip runs off the left edge: the second weak spot.
+- Press at 390: one column, picture cards, quotes side by side and cut at the
+  edge, the tabs stacked under the search field, a very long dated list.
+- Team at 390: title, office photo, statement, portraits two to a row each
+  with a yellow "+" square, then "Working at ON.energy" with a black-and-white
+  photo. A wrong address (/about/team) gives the dotted 404.
+- Unseen: Projects, the comparison page, Financing, the rule pages, Blog,
+  Datasheet, Contact and Media Kit at phone size; the visits spent their time
+  on the pages with the most to press.
 - Tablet 768 x 1024: phone header, desktop-like composition, 60 frames a
   second. Tablet film (32 s): the exploded model with three yellow "+" tags,
   then black (0.7 to 1.7 s), headline sharpening over the yard (2.3 to
@@ -446,4 +469,20 @@ pictures a second): 162 of 162 sheets opened. Close cuts of it at thirty a
 second for 26 page changes and presses: 39 of 39 sheets opened; their sound
 pictures are blank, matching the silent track. A short return recording
 shows the "Get in touch" hover (rec-20261223-215534-r15-010-desktop.mp4).
-The text above is corrected from these films; no new visit was made.
+The text above is corrected from these films.
+
+One later visit pressed what the films only showed; sheets cut at one a
+second, desktop at 480 wide a tile, phone at 260:
+
+- rec-20261223-224832-r15-024-desktop.mp4 (8 min 29 s; footer, testimonial
+  arrows, both proof buttons, Press tabs, contact panel, AI UPS page, charts,
+  one question, the video card): 26 of 26 sheets and the sound picture
+  opened; silent. A cyan strip lay along the top edge for about four seconds
+  as the yellow sheet rose (2:43 to 2:46), seen once.
+- rec-20261223-225719-r15-046-phone.mp4 (93 s; AI UPS, Press, Team): 5 of 5
+  sheets and the sound picture opened; silent.
+
+Unseen: the video playing, because YouTube asks to sign in first and that
+refusal was left alone. Unseen: the form's error and sent states, because
+nothing is typed or sent. Unseen: the posts behind "See Post", because they
+leave the site.

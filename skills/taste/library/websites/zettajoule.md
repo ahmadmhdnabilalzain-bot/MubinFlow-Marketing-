@@ -15,9 +15,9 @@ News, Get In Touch, EN and JP. Footer adds Careers, Contact Us, LinkedIn,
 Follow Us on X, Privacy Policy, Terms of Use, Manage Cookies. Filmed top to
 bottom on desktop: home, Technology, Solutions, Our Edge, Company, Our
 Team, News, Contact, Investors (served as /investors-private) and the
-not-found page. Home and part of Technology also on the phone. The map also
-lists Careers, Company News, Media Resources, public notices, the two legal
-pages and single articles; see the second look.
+not-found page. Home and part of Technology also on the phone. A later visit
+opened Careers, Media Resources, one article, the privacy page and one
+person's page (View Bio).
 
 ## 2. Arrival
 
@@ -120,6 +120,19 @@ Other desktop pages (same film):
   a blue latest-release card, the cutaway vessel fading in, then three
   cards under "Years Ahead of the Competition".
 
+Opened on the later visit:
+
+- Careers: "Help us Build What's Next", three value rows, a film thumbnail,
+  a dark job board with a Location drop-down and seven openings as plus rows
+  fading in one by one, then a call band with two photographs.
+- Person page: the portrait column stays put while the text scrolls ("Most
+  notably", experience, education, "More about"), a video card, "Back to Our
+  Team" with previous and next arrows.
+- Article: breadcrumb, title, date, picture, a contents list that stays at
+  the left, media pick-up, share buttons, three related cards, subscribe.
+- Media Resources: a featured video, All and Videos chips, a search field, a
+  black subscribe card over the sphere ring, "Connect With Us".
+- Privacy: one narrow plain column, dated, eleven numbered parts.
 
 ## 4. Models and scenes
 
@@ -182,7 +195,8 @@ menu link leaves a white sheet and then the new page's brown header panel;
 the hero returns from lower down the page after a short white flash. The
 not-found page is a huge slowly turning pellet ring on a pale sheet; a
 black card, "404: Page Not Found" with "Go Back Home", fades in over about
-0.6 s.
+0.6 s. An article load held the pale blue sheet for about 5 s, the longest
+seen.
 
 ## 11. Buttons, links, cursor
 
@@ -196,6 +210,13 @@ inquiry type list (Business, Careers, Communications and Media, Investor
 Relations, Summer Programs, Others) and a message. Nothing was sent. System
 cursor.
 
+Pressed on the later visit: a plus row opens its text and the plus turns to
+a cross, one open at a time, on Solutions and in the question rows alike. A
+news card fades a little under the pointer. "Explore More Media" turns a
+darker blue on hover. "Explore Process" opens a full-screen dark process
+diagram (legend: process flow, heat, power) fading in over about 1 s, shut
+by a pale blue "Close" button.
+
 ## 12. Play
 
 Scroll drives the reactor's parts and line drawing, in both directions, and
@@ -207,6 +228,13 @@ reactor comparison unchanged; on the phone the tabs are a drop-down. Team
 and industry cards page with arrows. The fuel ring turns on its own and
 takes no input that was offered.
 
+Solutions has two pickers. Its eight industry tabs fade the text and fly a
+new isometric plant into place in about 1 s. Its four output tabs (Hydrogen;
+Electricity and Steam; Hydrogen and Electricity; all three) redraw the flow
+diagram. On Our Team the round play button opens a full-screen black player
+with a close cross: a logo sting, then captioned interviews with titles
+typed letter by letter.
+
 ## 13. Pictures and film
 
 Hard-cut film of industry, people and cities; an aerial plant render and its
@@ -215,7 +243,8 @@ aerial pictures of ships, mines and tanks; white isometric renders.
 
 ## 14. Sound
 
-No sound on either walk and no sound switch on screen.
+The pages are silent and show no sound switch. The one sound heard is the
+Team film once its play button is pressed: speech and music.
 
 ## 15. Words
 
@@ -295,9 +324,16 @@ sheets opened. Close cuts of the page changes, the cookie press, the header
 hover and the Solutions stretch: 30 of 30 sheets opened. Sound tracks of
 the desktop, tablet and return films measure as digital silence.
 
-Unseen: the Solutions tabs, plus rows and Explore Process pressed open, the
-question rows opened, and View Bio, because the films only scroll past
-them. Unseen: Careers, Company News, Media Resources, public notices, legal
-pages and articles, because no film opens them. Unseen: the form's error
-and sent states, because nothing is sent. Unseen: the typeface's name and
-exact sizes, because only the picture was judged.
+Later visit, everything the films only scrolled past
+(rec-20261223-223737-r15-002-desktop.mp4, 10 min 35 s; industry and output
+tabs, a plus row, Explore Process, a question row, Team film, View Bio,
+Careers, news, article, Media Resources, privacy): sheets cut at one a
+second, 32 of 32 sheets and the sound picture opened. Grey boxes behind
+some headings in it are the recording browser's text selection, left by
+clicks, and are not the site's.
+
+Unseen: the form's error and sent states, because nothing is sent. Unseen:
+public notices and the terms of use, and the other articles and biographies,
+because one look of each kind was planned. Unseen: the job rows opened and
+the Videos chip, because the visit was one short pass. Unseen: the
+typeface's name and exact sizes, because only the picture was judged.
