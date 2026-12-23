@@ -519,9 +519,24 @@ two approval lines, lines listed by w-comments and w-positioning.
   winners, past contests and the concept cars' own pages, which are what
   the owner listed the site for. Primland went to a fresh worker, r24
   (session_013JoX2dcKx67EHgwNHTLBCd); its recordings are all in the store.
-- 31 of 53: Google Cloud healthcare (r14, films only), Floema (r21, goes on with RSPCA) and Gucci Dive (r23, closed;
+- 31 of 53: Google Cloud healthcare (r14, films only), Floema (r21,
+  goes on with RSPCA) and Gucci Dive (r23, closed;
   from two public films) match their recordings.
 - r15: ZettaJoule and ON Energy sent back. Their inner pages were told
   from stills while the store holds a film of those pages nobody opened.
   LESSON: before accepting, list the site's kept films and check that
   the second look counts each one, not only the main walks.
+
+## 23 December, 22:15Z
+
+- 35 of 53: Star Atlas, Tracing Art (r4, closed), RSPCA (r21, closed)
+  and the ESA eclipse site (r20, goes on with ARTIS and Monet) match
+  their recordings. The ESA site now answers 403 to robots: no visits.
+- The rule from the lesson above is in w-study-close.md. Woken for one
+  pass over side recordings nobody had counted, from the store only, no
+  machine: r2, r9, r10, r13. Same pass asked of r14 (Seed, Anima) and
+  r17 (Santioni, Chartogne). Those already counted stay counted; Anima,
+  Santioni and Chartogne count when the pass is in and compared.
+- sheets-seen.mjs reads a session record piece by piece now (it broke on
+  records over 512 MB).
+- Pull request 68: every check passed on ea71290cb.

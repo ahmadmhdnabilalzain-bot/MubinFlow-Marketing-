@@ -65,7 +65,9 @@ stays only when a picture proves it.
    main walk and the phone walk, AT MOST EIGHT pictures at once, notes
    before the next eight. Correct the study from your notes. An earlier
    checker's count is no evidence: `node tools/sheets-seen.mjs <folder>`
-   reads your own session.
+   reads your own session. Every OTHER recording kept for the site is
+   opened whole too, at one picture a second or finer, and the study's
+   second look gives each one its own line, "N of N sheets".
 3. One return visit for the open list of ALL your sites on one machine:
    plan every move first, so the machine runs minutes and not hours.
    Close a line by trying the thing. Keep each recording in the store
