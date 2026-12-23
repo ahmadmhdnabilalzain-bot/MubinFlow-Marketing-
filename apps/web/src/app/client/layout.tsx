@@ -14,10 +14,12 @@ export default async function ClientLayout({ children }:
   const t = await getTranslations("me.help");
   const lang = (await getLocale()) === "ar" ? "ar" as const : "en" as const;
   const agent = await getTranslations("me.agent");
+  const refusal = await getTranslations("refusal");
   const labels = { open: t("open"), title: t("title"), stuck: t("stuck"),
     complaint: t("complaint"), words: t("words"), send: t("send"),
     sent: agent("sent"),
-    assisted: t("assisted"), failed: t("failed"), lang };
+    assisted: t("assisted"), failed: t("failed"),
+    card: refusal("card-number-refused"), lang };
   return <Shell kit seat={seat} home="/client" account="/client/account"
     nav={<DesktopNav />} bell={<Bell lang={lang} />}>
     {children}

@@ -3,6 +3,7 @@
 // ad, ask for a change, approve the budget. Each is the signed-in
 // client's own act, written through the host's one door; the page the
 // client lands on says what happened. No act is taken for anyone else.
+import { marketingCardRefusal } from "@payroll/marketing/marketing";
 import { tooLong } from "@payroll/marketing-client-api/limits";
 
 import { redirect } from "next/navigation";
@@ -38,6 +39,11 @@ export async function changeAd(f: FormData) {
     redirect(withoutBase(`/ads-preview/${encodeURIComponent(
       text(f, "order"))}/${encodeURIComponent(text(f, "plan"))}`)
       + "?e=too-long");
+  }
+  if (marketingCardRefusal(text(f, "note"))) {
+    redirect(withoutBase(`/ads-preview/${encodeURIComponent(
+      text(f, "order"))}/${encodeURIComponent(text(f, "plan"))}`)
+      + "?e=card");
   }
   return act(f, "change", () => {
     const note = text(f, "note");

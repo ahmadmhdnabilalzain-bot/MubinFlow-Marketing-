@@ -71,6 +71,9 @@ const SignupOrderBase = z.strictObject({
   /** Payment pages closed with the provider when the client changed the
    * plan: money that lands on one opens nothing. */
   closedPages: z.array(text(1, 200)).optional(),
+  /** The order that took this one's place when the client changed the
+   * period: this one can no longer be paid. */
+  replacedBy: MarketingOrderId.optional(),
   invoice: text(1, 60).optional(),
   /** The payment provider's invoice, kept after a paid event so the
    * client page and the operator can open it. */

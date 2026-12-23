@@ -3,6 +3,7 @@
 // and the client's own words, and tell the operator's inbox. A stuck
 // ticket at the hosting step offers the assisted path; a complaint is
 // held for a person, never answered by an agent (LEDGER 4gj).
+import { marketingCardRefusal } from "./card-words";
 import type {
   MarketingHelpTicket, MarketingTicketKind,
 } from "@payroll/contract";
@@ -54,6 +55,8 @@ export function marketingAssistedAsked(
 export async function marketingRaiseTicket(
   env: MarketingHelpEnv, client: string, i: MarketingTicketInput,
 ): A {
+  const card = marketingCardRefusal(i.words);
+  if (card) return card;
   const step = i.step === undefined || i.step === "" ? undefined : i.step;
   const jobNumber = marketingJobOfPage(i.page);
   for (let tries = 0; tries < 5; tries += 1) {

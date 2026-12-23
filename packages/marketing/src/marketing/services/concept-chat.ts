@@ -9,6 +9,7 @@
 // only what was said back, one filing for each yes, and a turn that
 // files nothing asks a question, so a client who wants more is never
 // answered with a flat refusal.
+import { marketingCardRefusal } from "./card-words";
 import { marketingUnread } from "./common";
 import {
   marketingSaidFor, marketingWords, marketingWordTurns,
@@ -134,6 +135,8 @@ export function marketingConceptChat(d: MarketingConceptChatDeps) {
     ctx: { concepts: readonly MarketingConceptShown[]; setsMade: number;
       lockedTo?: string | undefined }):
   Promise<Answer> {
+    const card = marketingCardRefusal(words);
+    if (card) return card;
     const at = await stamp();
     const said = at ? marketingWordTurns("client" as const, words, at) : [];
     if (!at || said.length === 0) {

@@ -4,7 +4,7 @@ import type { MarketingStep } from "@payroll/engine/marketing";
 import { MARKETING_FREE_STEP_KINDS } from "@payroll/engine/marketing";
 import { marketingVisualKindOf } from "@payroll/contract";
 import { marketingKeyedId } from "./common";
-import { marketingResumePaid } from "./pay-period";
+import { marketingResumePaid, marketingStepGate } from "./pay-period";
 import { marketingPieceIdFor, marketingPieceIdOf } from "./piece-id";
 import type { MarketingView } from "./orchestrator-facts";
 import type {
@@ -177,7 +177,7 @@ export async function marketingAll<T>(runs: readonly Promise<T>[]):
 export type MarketingReady = { step: MarketingStep; task: MarketingTask;
   paid: boolean };
 
-/** Makes the step's task and applies the bound and the budget rule.
+/** Makes the step's task and applies the bound, budget and payment rules.
  * `reserved` is the number of runs already promised in this batch; they
  * count against the bound as if they had run. "stopped" means nothing
  * will run; "bound" that the bound is reached. */
@@ -187,9 +187,9 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
   Promise<MarketingReady | "stopped" | "bound"> {
   const now = await p.clock.now();
   if (!now.ok) return "stopped";
-  if (d.maySpend) await marketingResumePaid(p.store, v.client,
-    marketingTaskId(v.client, s), v.period, async (c, m) =>
-      (await d.maySpend!(c, m)));
+  const gate = stepGate(p, d, s.artifact);
+  if (gate) await marketingResumePaid(p.store, v.client,
+    marketingTaskId(v.client, s), v.period, gate);
   const t = await marketingEnsureTask(p.store, v.client, s, v, now.instant,
     retries, d.lessons && (() => marketingLessonTodo(d.lessons!, v.client,
       s, marketingTaskId(v.client, s), now.instant)));
@@ -216,17 +216,33 @@ export async function marketingPrepareStep(p: Ports, d: Deps,
     await tellOnce(p, v.client, o.task.id, "budget");
     return "stopped";
   }
-  if (money === "paid" && d.maySpend) {
-    const g = await d.maySpend(v.client, v.period);
-    if (!g.ok) {
-      await marketingSetTask(p.store, v.client, o.task.id, "blocked",
-        { reason: "payment", at: now.instant });
-      w.stopped.push({ task: o.task.id, why: g.reason });
-      await tellOnce(p, v.client, o.task.id, "unpaid");
-      return "stopped";
-    }
+  if (!await marketingStepPaid(p, d, o.task, v.period, w, now.instant)) {
+    return "stopped";
   }
   return { step: s, task: o.task, paid: money === "paid" };
+}
+
+/** The payment rule for a step on this document; undefined: no gate. */
+export function stepGate(p: Ports, d: Deps, artifact: string) {
+  const may = d.maySpend;
+  return may && ((client: string, period: string) => marketingStepGate(
+    p.store, may, { client, period, artifact }));
+}
+
+/** Asked before every agent step: an unpaid one is blocked for payment,
+ * to be taken up from here once paid. */
+export async function marketingStepPaid(p: Ports, d: Deps,
+  task: MarketingTask, period: string, w: MarketingWalk, at: string):
+  Promise<boolean> {
+  const gate = stepGate(p, d, task.artifact);
+  if (!gate) return true;
+  const g = await gate(task.client, period);
+  if (g.ok) return true;
+  await marketingSetTask(p.store, task.client, task.id, "blocked",
+    { reason: "payment", at });
+  w.stopped.push({ task: task.id, why: g.reason });
+  await tellOnce(p, task.client, task.id, "unpaid");
+  return false;
 }
 
 /** Whether the step is a maker's on a piece the judge scores. */
