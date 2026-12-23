@@ -35,7 +35,8 @@ test('planted: a file with no test in it fails the caller', () => {
 });
 
 /** A spawn of `--test` in a file that never clears the variable. */
-const unsafe = (text) => /['"]--test['"]/.test(text)
+const SPAWN = /\b(?:spawn|execFile)(?:Sync)?\([^;]*?['"]--test['"]/;
+const unsafe = (text) => SPAWN.test(text)
   && !text.includes('NODE_TEST_CONTEXT');
 
 test('no tools test spawns a test run that would run nothing', () => {
@@ -45,4 +46,6 @@ test('no tools test spawns a test run that would run nothing', () => {
     && unsafe(fs.readFileSync(path.join(HERE, f), 'utf8')));
   assert.deepEqual(bad, []);
   assert.ok(unsafe("spawnSync('node', ['--test', f])"));
+  assert.ok(unsafe("execFileSync('node',\n  ['--test', f])"));
+  assert.ok(!unsafe("assert.match(leg, /'--test'/);"));
 });
