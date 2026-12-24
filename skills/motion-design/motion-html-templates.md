@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read when a piece could be made from the product's own motion
 templates in `packages/motion-html`, before choosing between a
 template and a piece built for the job, and when a template render

@@ -90,7 +90,6 @@ inside each range was not published in the summary.
   tariff lines only if the library's terms cover public performance;
   confirm in writing. A track from a CMO repertoire fits a venue that has
   taken the blanket licence. No generated cue goes in any client piece
-  until the Scale plan is in place
   ([music and licensing](../../frameworks/music-and-licensing.md)).
 - Silence or spoken-word fits a venue brief with no music budget.
 - A single blanket licence fits a venue with many songs; a per-track

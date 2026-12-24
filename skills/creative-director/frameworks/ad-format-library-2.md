@@ -115,8 +115,8 @@ Law and policy: [compliance](../../compliance/SKILL.md).
   Friday (usage check first) and summer period windows from the uae-market
   calendar, not a US retail calendar; treat all dates as estimates until
   announced.
-- Automatic variants on (Advantage+ creative): fits a catalogue with
-  neutral imagery. Off: fits regulated work and any asset where the
+- Automatic variants (Advantage+ creative) stay off: Meta's model
+  would remake the picture. Off fits regulated work and any asset where the
   words or the picture must not change [S86][S57].
 - Social proof: fits a service with many real reviews; show only real
   ones with consent and platform terms.

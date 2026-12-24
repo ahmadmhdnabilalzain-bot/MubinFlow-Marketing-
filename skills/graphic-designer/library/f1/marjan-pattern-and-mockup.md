@@ -26,9 +26,9 @@ Pattern ([pattern](geometric-pattern.md)):
 - Not a pattern of Quran verses: religious text is kept off repeating
   surfaces that are cut and folded.
 - Construction: the 8-fold star is two squares, one turned 45
-  degrees, on a square grid; a short Node script wrote the star as
-  16 alternating points and tiled it 3 by 3 in SVG, and Inkscape
-  rendered it to PNG, as a proof of the repeat unit [S5126].
+  degrees, on a square grid; the star motif is made by an allowed
+  picture model and cleaned as a vector; Inkscape tiles the repeat
+  unit and renders a PNG proof of it [S5126].
 - Line width: not under 0.25 pt at print size; foil needs a wider
   0.3 mm [judgment].
 

@@ -143,15 +143,18 @@ async function gather(k: HostKit, seat: Seat, client: string,
 
 /** The client's thread, newest last, with where a reply may go. */
 export async function threadOf(seat: Seat, client: string,
-  service = "website", asides: { base: number; text: string }[] = []):
+  service = "website", asidesOf: (talk: string) => Promise<{
+    base: number; text: string }[]> = async () => []):
   Promise<Result<Thread>> {
   const s = await seatFor(seat, client, OWN);
   if (!s.ok) return s;
   const g = await gather(s.value, seat, client, service);
   const intake = g.input.intake;
-  const entries = buildThread(intake && asides.length > 0
-    ? { ...g.input, intake: { ...intake,
-      turns: withAsides(intake.turns, asides) } } : g.input);
+  const entries = buildThread({ ...g.input,
+    intake: intake && { ...intake,
+      turns: withAsides(intake.turns, await asidesOf(service)) },
+    adjust: await Promise.all(g.input.adjust.map(async (a) => ({ ...a,
+      turns: withAsides(a.turns, await asidesOf(`adjust:${a.job}`)) }))) });
   const job = [...g.input.adjust].reverse().find((a) => a.open)?.job;
   const page = await waitingReadBack(client, s.value.records);
   const reply: ReplyTarget | null = g.chat?.status === "open"

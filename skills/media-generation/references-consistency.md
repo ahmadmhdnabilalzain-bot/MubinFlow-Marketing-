@@ -70,7 +70,7 @@ to reuse; an image cannot be added to it later.
 1. Real product: the reference is the client's photograph. Say
    "keep exactly as in image 1". Product truth for printed packs
    starts at plate and composite (still-requests.md).
-2. A real person or voice: only with consent on file
+2. A real face: only with consent on file; a real voice is never cloned
    (`video-production/permits-and-consent.md`).
 3. A character who is not a real person: make one reference set,
    have it accepted (by the viewer's report if sure, otherwise the

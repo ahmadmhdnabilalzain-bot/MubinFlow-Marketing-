@@ -77,7 +77,7 @@ BY-NC.
 
 - CC0 fits an effect or an ambience used in many films; CC BY fits a
   music bed when a credit line is acceptable; a commissioned cue fits a
-  sonic logo (a generated one only once the Scale plan is in place,
+  sonic logo (never a generated one for a client,
   [music and licensing][music-and-licensing]); a licensed commercial track
   fits a
   hero film with a budget and time

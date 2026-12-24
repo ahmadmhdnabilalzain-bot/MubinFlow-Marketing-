@@ -139,7 +139,7 @@ npx hyperframes snapshot --at 1,3.5     # PNG frames to look at
 npx hyperframes render -o out.mp4       # default quality "looks"
 npx hyperframes render --quality draft  # 17 s, 7 MB: for iterating
 npx hyperframes render --quality delivery
-npx hyperframes render --format webm    # or mov, png-sequence, gif
+npx hyperframes render --format webm    # or mov, png-sequence; no gif
 npx hyperframes render --batch rows.json -o "renders/{name}.mp4"
 ```
 
@@ -285,7 +285,7 @@ delivery (= high), standard, high; fps 1 to 240; workers 1 to 24, about
   CRF set to the platform's cap, because the default is large.
 - Format: MP4 for a finished post; WebM or MOV with a transparent
   page for a graphic that an editor will lay over footage; PNG
-  sequence when a compositor needs every frame; GIF only for a
+  sequence when a compositor needs every frame; never GIF, even for a
   platform that refuses video.
 - In the page: anime.js for tweens (MIT); a hand-written `renderAt(t)`
   for paths and for particles over a real picture; no library that reads

@@ -1,5 +1,9 @@
 # Sound-off editing and test variants
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read when editing a piece that must work with the sound off, or making
 hook and opening variants of one cut for a test. Caption wording and
 files are a home in video-production `captions.md`; test design and

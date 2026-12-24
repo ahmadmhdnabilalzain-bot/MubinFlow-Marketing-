@@ -170,7 +170,7 @@
   ]},
   {"file":
    "package-daily.md",
-   "hash":"0e9365fc73",
+   "hash":"7ad5baff88",
    "tags":[
    "films","cost","client","counted","rate","claude","lines","month"
   ],"sections":[
@@ -180,11 +180,11 @@
    [36,2,"How the cost moves"],
    [41,2,"Apart, at cost, not multiplied"],
    [44,2,"Unverified and assumptions"],
-   [55,2,"Re-estimate when"]
+   [54,2,"Re-estimate when"]
   ]},
   {"file":
    "package-four-times-a-week.md",
-   "hash":"5dc18de7e8",
+   "hash":"921e0fd4c7",
    "tags":[
    "films","cost","client","counted","rate","claude","lines","month"
   ],"sections":[
@@ -194,11 +194,11 @@
    [36,2,"How the cost moves"],
    [41,2,"Apart, at cost, not multiplied"],
    [44,2,"Unverified and assumptions"],
-   [55,2,"Re-estimate when"]
+   [54,2,"Re-estimate when"]
   ]},
   {"file":
    "package-twice-a-week.md",
-   "hash":"2fbca3bb13",
+   "hash":"f4af7ab045",
    "tags":[
    "films","cost","client","counted","rate","claude","lines","month"
   ],"sections":[
@@ -208,7 +208,7 @@
    [36,2,"How the cost moves"],
    [41,2,"Apart, at cost, not multiplied"],
    [44,2,"Unverified and assumptions"],
-   [55,2,"Re-estimate when"]
+   [54,2,"Re-estimate when"]
   ]},
   {"file":
    "price-study-gulf-clinic.md",
@@ -397,18 +397,18 @@
   ]},
   {"file":
    "deliverable-to-service-map.md",
-   "hash":"ffb390c52b",
+   "hash":"12c48d61a5",
    "tags":[
    "seconds","generation","film","post","line","still","read","client"
   ],"sections":[
    [1,1,"Deliverable to services"],
    [7,2,"Every post, any type"],
    [15,2,"By post type"],
-   [37,2,"Every month, any package"],
-   [44,2,"Rivals' films, once"],
-   [49,2,"Languages and platforms"],
-   [63,2,"When the standard move is wrong"],
-   [69,2,"Choosing"]
+   [36,2,"Every month, any package"],
+   [43,2,"Rivals' films, once"],
+   [48,2,"Languages and platforms"],
+   [62,2,"When the standard move is wrong"],
+   [68,2,"Choosing"]
   ]},
   {"file":
    "discount-ladder.md",
@@ -506,7 +506,7 @@
   ]},
   {"file":
    "pass-through-lines.md",
-   "hash":"589bde2283",
+   "hash":"2d4d32960c",
    "tags":[
    "lines","quote","costs","three","licence","apart","dated","figure"
   ],"sections":[
@@ -573,30 +573,30 @@
   ]},
   {"file":
    "rate-card.md",
-   "hash":"b2ee1885c6",
+   "hash":"0842e785fc",
    "tags":[
    "read","page","free","rate","month","prices","second","account"
   ],"sections":[
    [1,1,"Rate card"],
    [15,2,"Claude (Anthropic API)"],
    [36,2,"Video, pictures and music: costing rates (LEDGER 4hi, 4…"],
-   [53,2,"Gemini (Google AI Studio, paid tier)"],
-   [64,2,"ElevenLabs (API)"],
-   [78,2,"Search visibility data fees, read 2026-12-14"],
-   [94,2,"Rivals' films read once"],
-   [99,2,"ScrapeCreators (called directly)"],
-   [106,2,"RunPod GPU time (Blender and other renders)"],
-   [115,2,"Cloudflare relays and hosting"],
-   [123,2,"Google APIs"],
-   [134,2,"Scheduling API (posting a client's content)"],
-   [149,2,"WhatsApp messages (Meta, UAE numbers)"],
-   [188,2,"Lines with no rate read"],
-   [198,2,"Choosing"],
-   [204,2,"Readings of 2026-12-14"]
+   [54,2,"Gemini (Google AI Studio, paid tier)"],
+   [65,2,"ElevenLabs (API)"],
+   [79,2,"Search visibility data fees, read 2026-12-14"],
+   [95,2,"Rivals' films read once"],
+   [100,2,"ScrapeCreators (called directly)"],
+   [107,2,"RunPod GPU time (Blender and other renders)"],
+   [116,2,"Cloudflare relays and hosting"],
+   [124,2,"Google APIs"],
+   [135,2,"Scheduling API (posting a client's content)"],
+   [150,2,"WhatsApp messages (Meta, UAE numbers)"],
+   [189,2,"Lines with no rate read"],
+   [199,2,"Choosing"],
+   [205,2,"Readings of 2026-12-14"]
   ]},
   {"file":
    "resolution-and-resizes.md",
-   "hash":"a5a6eb21dd",
+   "hash":"79d7bfdca8",
    "tags":[
    "films","landscape","line","priced","second","size","still","estimate"
   ],"sections":[
@@ -642,7 +642,7 @@
   ]},
   {"file":
    "service-costs-2.md",
-   "hash":"0b231e8f04",
+   "hash":"54b741645b",
    "tags":[
    "fable","month","one-off","runs","task","rework","arabic","estimate"
   ],"sections":[
@@ -655,7 +655,7 @@
   ]},
   {"file":
    "service-costs.md",
-   "hash":"11ca1b12a9",
+   "hash":"8ab4aa2e08",
    "tags":[
    "fable","month","logo","runs","card","one-off","count","estimate"
   ],"sections":[
@@ -687,7 +687,7 @@
   ]},
   {"file":
    "service-run-counts.md",
-   "hash":"6b0c6d4a04",
+   "hash":"a22cf242b9",
    "tags":[
    "counts","page","arabic","runs","stills","lines","build","copy"
   ],"sections":[
@@ -748,20 +748,20 @@
   ]},
   {"file":
    "two-part-costing.md",
-   "hash":"45c25d105c",
+   "hash":"a3ac464727",
    "tags":[
-   "costing","generation","rate","card","sheet","cinematic","seconds",
+   "generation","costing","rate","card","sheet","cinematic","seconds",
    "agents"
   ],"sections":[
    [1,1,"Two-part costing"],
    [9,2,"Part one, the agents' work"],
    [29,2,"Part two, generation, per piece by its kind"],
    [65,2,"Standard piece costs"],
-   [107,3,"Packages, a month"],
-   [117,3,"No price, no margin, no flag (LEDGER 4qq, 4qy)"],
-   [126,3,"Not on the card; read before use"],
-   [131,2,"Arithmetic, by a calculator tool"],
-   [142,2,"Checks before the sheet leaves"]
+   [106,3,"Packages, a month"],
+   [116,3,"No price, no margin, no flag (LEDGER 4qq, 4qy)"],
+   [125,3,"Not on the card; read before use"],
+   [130,2,"Arithmetic, by a calculator tool"],
+   [141,2,"Checks before the sheet leaves"]
   ]},
   {"file":
    "uae-benchmarks.md",
@@ -908,17 +908,17 @@
   ]},
   {"file":
    "music-licence-costing.md",
-   "hash":"0bbeae04ac",
+   "hash":"e2bbf571dc",
    "tags":[
    "library","licence","rules","track","music","needs","tier","fits"
   ],"sections":[
    [1,1,"Music licence costing"],
    [5,2,"When to use, and when not"],
-   [14,2,"What a recording needs"],
-   [24,2,"Figures"],
-   [31,2,"Rules: rule, start, depart, trap"],
-   [50,2,"Choosing"],
-   [60,2,"Quality gate"]
+   [13,2,"What a recording needs"],
+   [23,2,"Figures"],
+   [30,2,"Rules: rule, start, depart, trap"],
+   [49,2,"Choosing"],
+   [59,2,"Quality gate"]
   ]},
   {"file":
    "ooh-press-net-from-card.md",
@@ -1185,7 +1185,7 @@
   ]},
   {"file":
    "generation-pricing-per-vendor.md",
-   "hash":"3e129380cf",
+   "hash":"43491e3e07",
    "tags":[
    "plan","costed","month","used","dollars","price","rate","unit"
   ],"sections":[

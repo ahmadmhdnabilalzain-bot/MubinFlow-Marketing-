@@ -1,5 +1,9 @@
 # Checklist: rough cut
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Before a `rough-cut` goes to the Creative Director. Each item passes or
 fails on the evidence named. A fail is fixed or written in Open items
 with its frames.

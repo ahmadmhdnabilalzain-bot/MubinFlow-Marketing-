@@ -76,11 +76,11 @@ reason, the material is the answer.
 
 Send the `graphic-designer` a one-page brief:
 
-- Use: where the icons sit and at which sizes (16, 24, 32 px).
+- Use: where the icons sit and at which sizes (16 to 24 px, one colour; 4sf).
 - Style: stroke or fill, stroke weight in px at 24 px, corner radius,
   a grid (24 px with 2 px padding), outline colour token.
-- Set size: the list of names (every service, every amenity), so the
-  set is built once.
+- Set size: the list of names (small interface icons only; a picture of a
+  service or amenity comes from a picture model, 5bd).
 - Arabic and RTL: which icons mirror (arrows, back, send, progress)
   and which do not (clocks, logos, phone, media play, check marks).
   [S48]

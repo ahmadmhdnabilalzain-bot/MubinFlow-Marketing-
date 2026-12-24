@@ -81,8 +81,7 @@ with a metallic shader and say it is indicative.
   get. Label foil, emboss and spot colour as indicative.
 - Keep the mockup file name with `-mockup` and never send it as
   a print file (`naming.md`).
-- Stock mockup templates carry licences; check commercial use
-  (`licensing.md`).
+- No stock mockup templates: build the mockup ourselves.
 
 ## Running it here
 

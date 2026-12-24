@@ -1,13 +1,15 @@
 # Cinematography: framing and composition
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 Read when planning what is in the frame: shot sizes, where the
 subject sits, how to frame for vertical and horizontal, and how to
 frame a product, food, an interior or a person. The agent writes the
 framing into a shot list or storyboard
 ([storyboards-and-shot-lists.md](storyboards-and-shot-lists.md));
-a person (or a generation model) then makes the frame. Light is in
-[light.md](light.md), movement in
-[camera-movement-and-lenses.md](camera-movement-and-lenses.md).
+a generation model then makes the frame. Light: [light.md](light.md);
+movement: [camera moves](camera-movement-and-lenses.md).
 Sizes and safe zones per platform:
 [platform-specs](../platform-specs/SKILL.md).
 

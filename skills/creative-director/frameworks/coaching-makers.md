@@ -22,9 +22,8 @@ slip: fix it in the `review-decision` and move on.
   `review-decision` and the fault log below. A fault that survives
   three rounds of coaching goes to the managing director as a pack or
   capacity gap, with the log attached. [judgment]
-- Hiring and firing humans belong to the managing director (resources
-  and capacity, senior team); you give a view on craft, not the
-  decision.
+- The agency hires and fires no people. A client's own hiring is the
+  client's; you give a view on craft only if asked.
 
 ## Set the standard before you coach
 
@@ -192,8 +191,8 @@ gains named fault 2: "weight match across scripts".
 - Redirect the work: fits a fault that survives rung 3 twice; log why.
 - Fault log: fits a team with more than three makers; track repeats by
   maker, criterion and cause.
-- One-to-one coaching session: fits a new maker; a written note fits a
-  senior maker with a one-off fault.
+- A longer written coaching note: fits a new maker; a short note fits
+  a senior maker with a one-off fault.
 
 ## What the sources add, read 14 Dec 2026
 

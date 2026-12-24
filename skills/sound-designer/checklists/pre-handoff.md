@@ -8,7 +8,8 @@ the playbook named.
 
 - [ ] Every voice, music and effect item has a rights row with holder,
   coverage and proof. (rights framework)
-- [ ] No voice clone without written consent on file. No default voice
+- [ ] No clone of a real person's
+  voice. No default voice
   of the provider. No trending sound outside a commercial library.
 - [ ] For generated music: the plan row, the eligibility row and the use
   (online, broadcast) are written next to the licence line.

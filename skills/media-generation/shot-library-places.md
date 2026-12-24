@@ -1,5 +1,9 @@
 # The shots a top-five film is built from: property, service, restaurant
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 All wording and thresholds here are craft practice [judgment]; no page
 states them. No brand's work is copied. Each shot starts from the route
 in route-decision.md. Read shot-library-products.md for the ask,

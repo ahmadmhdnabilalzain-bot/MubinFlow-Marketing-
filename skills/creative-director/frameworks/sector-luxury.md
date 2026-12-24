@@ -75,8 +75,8 @@ as a costume [S67][S68].
 
 - The Gulf luxury buyer is often bilingual and fluent in global
   luxury codes; Arabic is not decoration. Give it a proper line, set
-  by an Arabic typographer, with calligraphy used only when a maker
-  and a reason exist ([Arabic and Latin type](typography-arabic-latin.md)).
+  by code, with a calligraphic face only where a reason exists
+  ([Arabic and Latin type](typography-arabic-latin.md)).
 - Audiences differ: Emirati and Gulf families (gifting, occasion
   dressing, modesty), expatriate professionals, tourists. Check
   dress, skin and gesture against the cultural review.

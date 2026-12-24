@@ -135,8 +135,7 @@ Read 2026-12-11 from `docs/benchmarks/makers/finish-eleven.md`.
   (older notes say three). Plan to listen to four and pick one.
 - Licence (read 24 December 2026): Free to Pro is for individual use, an
   organisation under 10 staff needs Scale, and no client piece carries
-  generated music before that plan; film, TV and radio need enterprise
-  terms (`org/settled/README.md`).
+  generated music (closed for clients, `org/settled/README.md`).
 - Music cost per minute: not found on a page read; do not quote one.
 - Effects: search and download are in the connector
   (`search_sound_effects`, `download_sound_effect`), or generate with

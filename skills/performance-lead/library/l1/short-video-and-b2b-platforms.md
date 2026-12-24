@@ -54,7 +54,7 @@ learning [S9013].
 - Choose cost cap for leads when cost control matters; the page
   itself states it allows cost control for leads [S9012].
 - Maximum delivery for reach and a first read of the audience.
-- Manual only with a person watching bids daily.
+- Manual only where the channel agent checks bids daily.
 Depart: audiences below a few thousand people exhaust at any
 strategy [judgment]; combine with Search for the same buyers.
 Trap: comparing LinkedIn cost per lead with Meta's; the lead's job
@@ -67,8 +67,8 @@ session (not read). Method [judgment]:
 - Microsoft: treat as a Search extension for desktop, work-hour and
   older audiences; import the Google Search campaigns, then re-check
   match types, negatives, location and conversion goals one by one,
-  because import copies settings, not outcomes. Needs the owner for
-  an account if none exists.
+  because import copies settings, not outcomes. Needs the client's own
+  account, opened by them.
 - Apple search ads: for app installs only; keyword intent, brand
   versus generic split, and a brand-protect campaign. Judge by cost
   per install and by the post-install event, not taps.

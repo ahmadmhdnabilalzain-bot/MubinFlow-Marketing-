@@ -71,6 +71,8 @@ Trap: an enlarged face with new teeth; a logo with new letters.
 
 - Fits: a still frame with a small hole on a soft background (a
   stray cable, a wall mark) when the clean-plate route has nothing.
+- Picture models here are Nano Banana 3, Flux 3.1 or Muse Image 2
+  only; no other model.
 - Fits: a one-off enlargement of a hero still for print, under the rule
   above, with no better source.
 - Does not fit: a moving face, a product label, a legal notice, a

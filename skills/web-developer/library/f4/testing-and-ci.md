@@ -118,8 +118,9 @@ pipeline from "GitHub Actions"; the choice from "Choosing".
   Playwright `globalTimeout` so Playwright stops first and the
   report is written. [S5427][S18923]
 - Deploys: preview per pull request on the host's own integration; production
-  only from the main branch, behind a release gate (agent sign-off or code, no
-  person of ours) (see
+  only from the main branch, behind a release gate on our own site; a client
+  releases
+  their own (4rz) (see
   [staging and rollback](../../frameworks/staging-and-rollback.md)).
 - Trap: caching `node_modules` instead of the npm cache hides lock
   drift. Cache `~/.npm` and still do the clean install.
@@ -145,7 +146,7 @@ npx tsc --noEmit
   many templates. Misfit: a campaign page live for six weeks.
 - No automated tests: fits a static brochure edited by the client in a
   builder. Say so in the hand-over and rely on the pre-launch QA
-  checklist and monitoring.
+  checklist; the guide tells the client what to watch (4rz).
 
 ## Quality gate
 

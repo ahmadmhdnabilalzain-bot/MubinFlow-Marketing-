@@ -22,19 +22,19 @@ measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 559 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 605 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-3602 sources, 19157 KB.
+3602 sources, 19159 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 236 KB |
-| craft | 900 | 5986 KB |
-| taste | 141 | 394 KB |
-| studies | 2247 | 10936 KB |
+| craft | 900 | 5987 KB |
+| taste | 141 | 393 KB |
+| studies | 2247 | 10937 KB |
 | review-bar | 250 | 1377 KB |
 | order-steps | 34 | 228 KB |
 
@@ -47,8 +47,8 @@ Ingest journal: 559 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1796 sources (10656 KB) are common to every service and copied into this one;
-1476 (6937 KB) are shared with some services; 330 (1587 KB) are this service's
+1796 sources (10658 KB) are common to every service and copied into this one;
+1476 (6937 KB) are shared with some services; 330 (1588 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -68,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 339 KB | 86758 |
-| review | 259 KB | 66328 |
-| plan | 214 KB | 54676 |
-| study | 503 KB | 128644 |
-| all | 209 KB | 53550 |
+| make | 339 KB | 86751 |
+| review | 259 KB | 66313 |
+| plan | 214 KB | 54661 |
+| study | 502 KB | 128630 |
+| all | 209 KB | 53535 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -103,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 384818 | 96205 |
+| stable door prefix (cached) | 384743 | 96186 |
 | pack list after it | 462 | 116 |
 
 By size, 93.3 per cent of a call is the stable prefix, which a warm call reads

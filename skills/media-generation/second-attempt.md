@@ -2,7 +2,7 @@
 
 The second attempt of a step changes exactly one thing, chosen from
 the table below, and says what and why on the sheet. If the cause is
-the model, change the model, not the wording. If the cause cannot be
+the model, change the shot, not to a second model. If the cause cannot be
 named, or fits no single change, do not retry: take the fallback.
 Every row of the table is craft practice, not a provider statement
 [judgment] unless a source is tagged.
@@ -125,8 +125,8 @@ The agent cannot detect these. They arrive in the viewer's report
 
 - Signs: the same failure in every sample; the shot is in the
   weakness list (choosing-models.md); the wording already follows
-  the model's guide. Change: another model that fits the shot type.
-  Say which and why. Keep the wording except field names.
+  the model's guide. Change: another shot. No second film
+  model is taken unless it was asked for.
 - Never bounce between wordings on one model: that spends both
   attempts on one cause.
 
