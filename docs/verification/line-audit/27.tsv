@@ -27,3 +27,26 @@ skills/gemini/terms-and-rights.md	115	4cd52393fd64	0800e0053c4a	2	Gate client ma
 skills/gemini/thinking-and-output.md	107	d15d106549ea	-	0	Set thinking level and output caps and read usage.
 skills/gemini/viewer-method.md	73	2f6250e6b970	5afa3296264d	1	Question films in JSON and score the viewer's recall.
 skills/gemini/watch-and-hear.md	97	b40305be2f10	-	0	Choose sampling, resolution and layers for reading a film.
+skills/google-data/SKILL.md	135	a8797f17417a	c9bd9b38ed88	1	route a Google data question to the right file
+skills/google-data/adapter-today.md	142	ec704011bb36	b32dc359163b	2	know what the product can call before promising data
+skills/google-data/business-profile-performance-api.md	82	0753ca55e35b	015afed63e82	1	read listing calls, directions and impressions by day
+skills/google-data/pagespeed-api.md	142	2108fffb32e0	-	0	request a speed test and read the JSON answer
+skills/google-data/pagespeed-metrics.md	164	13914b7b4060	-	0	judge Core Web Vitals from field before lab
+skills/google-data/pagespeed-recipes.md	104	593b8d07b9ef	-	0	audit a client site and compare competitor speed
+skills/google-data/places-cost-and-quota.md	123	9ab7a6e32376	8378f18216c7	2	price a Places run and set quota limits first
+skills/google-data/places-details-photos.md	122	70395be904ec	-	0	fetch one known place, photo or typed lookup
+skills/google-data/places-errors.md	103	0edff430fdf2	-	0	recover from a failed or thin Places call
+skills/google-data/places-fields-and-skus.md	133	09875df9312d	41fd7496e42a	1	choose a field mask knowing its billing tier
+skills/google-data/places-map.md	77	e8db9d765dae	-	0	pick which Places endpoint answers the question
+skills/google-data/places-nearby-search.md	117	836433c28eb5	-	0	search a circle for types and sweep grids
+skills/google-data/places-recipes.md	111	0cf9704b3262	44280748c0eb	1	map district competitors and audit a listing
+skills/google-data/places-terms.md	156	aadfb03dc766	-	0	store only IDs and attribute Places content
+skills/google-data/places-text-search.md	157	b1e28360aad7	-	0	search by words and page results to sixty
+skills/google-data/places-types.md	90	49fd2c2d1885	-	0	choose a category type filter for a search
+skills/google-data/search-console-api.md	136	fde40cea5398	018647406580	1	query organic clicks with branded and AI splits
+skills/google-data/sources.md	667	9f5eff77cb04	-	0	check which page supports each tagged claim
+skills/google-data/youtube-channels-videos.md	131	8f009962513c	-	0	read channel size and recent films with figures
+skills/google-data/youtube-quota.md	136	5ad8a42428f3	88f0f423f039	3	cost a YouTube pull in daily units first
+skills/google-data/youtube-recipes.md	100	8e27ae32b85a	d3fb77778157	3	benchmark channels without publishing derived figures
+skills/google-data/youtube-search-comments.md	149	a17baf7b5e63	679562e255a7	2	search videos and read comments within limits
+skills/google-data/youtube-terms-errors.md	150	9820bfbd1dfd	452668a1367b	2	keep figures thirty days and handle API errors

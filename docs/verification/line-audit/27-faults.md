@@ -42,3 +42,37 @@
   note call | Gemini makes no film
 - skills/gemini/viewer-method.md:38 | "the frames viewer" | two models watching
   the film | 4ox
+
+- skills/google-data/adapter-today.md, "The door": said nothing writes to
+  Google and listed comments as unsupported, as if for the whole product.
+  Now: names the other packages (Search Console, GA4, Ads, Business
+  Profile, own-channel YouTube) and limits both lines to the three
+  public-data adapters. Why: the code has them.
+- skills/google-data/search-console-api.md, intro: "treat it as a manual
+  or analyst-side pull". Now: the product reads it (gsc-query.ts).
+- skills/google-data/business-profile-performance-api.md, intro: "adapter
+  does not call this API". Now: connect-gbp reads the daily series.
+- skills/google-data/places-cost-and-quota.md, "Use this when" and
+  failure modes: spoke of quoting a client the Google cost. Now: cost to
+  the account holder, never our price. Why: we send no quote.
+- skills/google-data/places-fields-and-skus.md: "before a quote" now
+  "before a costly run". Same reason.
+- skills/google-data/places-recipes.md, failure modes: "charging a client
+  for a sweep". Now: we do not price a sweep to a client.
+- skills/google-data/SKILL.md, description: "quoting its cost" now
+  "estimating its cost". Same reason.
+- skills/google-data/youtube-quota.md, "Keys and OAuth", "Choosing" and
+  writes line: said the product has no OAuth path, lacks the Analytics
+  API and does not write. Now: connect-youtube signs a client in, reads
+  daily own-channel figures and publishes; what it does not read is named.
+- skills/google-data/youtube-recipes.md, steps 2.3, 2.4: a derived figure
+  went into a client table. Now: working note only; client table shows
+  returned counts. Section 7 asked for a Studio export the product partly
+  reads itself. Failure modes told the reader to print a ratio's formula
+  in the report, against the file's own no-derived-data rule; now kept in
+  the working note.
+- skills/google-data/youtube-search-comments.md: "parts the product
+  cannot use" and "ask the client to export". Now: outside the
+  public-figures adapter; connected channel read first.
+- skills/google-data/youtube-terms-errors.md: "if OAuth is ever added",
+  twice. Now: applies to connected channels.
