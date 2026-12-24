@@ -143,7 +143,7 @@ limits, API, pitfalls.
 
 - Use: set the day rows of the campaigns you run against what was
   agreed and get the spend alarms. Call it at the start of each
-  working day for live paid clients, after any budget, cap or bid
+  day for live paid clients, after any budget, cap or bid
   strategy change you make, and before you hand over a report that
   states spend.
 - Inputs: `client` (the task's client only), `plans` (per campaign: id,

@@ -564,3 +564,15 @@ One line a fault: file, line after mending, said, now, why.
   advance: pool and read one interval; unplanned repeats follow [reading test
   data](reading-test-data.md)."; lead's ruling on clash 4: the stricter rule,
   pool planned repeats only.
+- `skills/measurement/small-sample-decisions.md` line 162: said "about 30 leads
+  a week."; now "about 30 leads a day."; the page: a window needs at least 30
+  events.
+- `skills/measurement/small-sample-decisions.md` line 15: said "- Lines 22-57:
+  can we stop or call it. - Lines 58-84: how to word the verdict. - Lines
+  85-107: how big, and a test that cannot be sized. - Lines 108-119: noise in
+  counts and ratios. - Lines 120-147: why automatic rules misfire. - Lines
+  162-168: what usually goes wrong."; now "- Lines 22-57: can we stop or call
+  it. - Lines 58-85: how to word the verdict. - Lines 86-109: how big, and a
+  test that cannot be sized. - Lines 110-121: noise in counts and ratios. -
+  Lines 122-150: why automatic rules misfire. - Lines 165-172: what usually
+  goes wrong."; the map now matches the page's headings.

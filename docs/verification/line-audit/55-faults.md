@@ -743,3 +743,7 @@ One line a fault: file, line after mending, said, now, why.
   of 3 runs rate the agent's plan equal or better on at least 4 of 6."; now
   "pass when at least 2 of 3 runs give the agent's plan 90 of 100 or more, with
   no score under 8."; lead's ruling on clash 8: 90 is the pass mark everywhere.
+- `evals/ppc-specialist/questions-bar.md` line 61: said "Is the plain
+  imperative acceptable in Gulf Arabic ad copy? Where not?"; now "The client
+  asked for Gulf Arabic ad copy: is the plain imperative acceptable? Where
+  not?"; 5bf: dialect only when the client asks.

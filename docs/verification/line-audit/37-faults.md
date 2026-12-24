@@ -373,3 +373,6 @@ skills/project-manager/library/worked-examples/sharjah-furniture-earned-value.md
   auto-apply on 26 January 2026. Read the History tab and Change history for
   what ran; a weekly email is available [S18804]. Audit step: untick every
   item."; lead's ruling on clash 1: the stricter rule, auto-apply off.
+- `skills/ppc-specialist/tools.md` line 145: said "Call it at the start of each
+  working day"; now "Call it at the start of each day"; 4hm: ads are watched
+  daily.

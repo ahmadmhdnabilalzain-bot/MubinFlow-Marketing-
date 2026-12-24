@@ -6,6 +6,11 @@ with planted faults in a scratch copy.
 
 Pages read: 469 of 469.
 
+## Fresh read after the lead's rulings
+
+One fresh in-session reader took the changed pages with two planted
+faults and found both. What it reported was judged and mended below.
+
 ## Pages mended
 
 ### skills/marketing-analyst/checklists/pre-handoff.md
@@ -526,6 +531,17 @@ Pages read: 469 of 469.
   interval; unplanned repeats follow [reading test
   data](reading-test-data.md)."; lead's ruling on clash 4: the stricter rule,
   pool planned repeats only.
+- Page line 162: said "about 30 leads a week."; now "about 30 leads a day.";
+  the page: a window needs at least 30 events.
+- Page line 15: said "- Lines 22-57: can we stop or call it. - Lines 58-84: how
+  to word the verdict. - Lines 85-107: how big, and a test that cannot be
+  sized. - Lines 108-119: noise in counts and ratios. - Lines 120-147: why
+  automatic rules misfire. - Lines 162-168: what usually goes wrong."; now "-
+  Lines 22-57: can we stop or call it. - Lines 58-85: how to word the verdict.
+  - Lines 86-109: how big, and a test that cannot be sized. - Lines 110-121:
+  noise in counts and ratios. - Lines 122-150: why automatic rules misfire. -
+  Lines 165-172: what usually goes wrong."; the map now matches the page's
+  headings.
 
 ### skills/measurement/tracking-stack.md
 
@@ -619,6 +635,11 @@ Pages read: 469 of 469.
   contrast](type-and-contrast.md); none read for the other emirates. Ask the
   owner; quote no foreign code."; lead's ruling on clash 6: the newer dated
   read of the manual [S14500].
+- Page line 43: said "3. Where a trade site blocks reading, try the render
+  route of `packages/web-read` once; if still blocked, ask the client for the
+  page and never work around the block."; now "3. Where a site blocks automated
+  reading, leave it and try no other road to it; ask the client for the page.";
+  w-rule-order C: a site that refuses robots is left alone.
 
 ### skills/out-of-home/restricted-content-flags.md
 
@@ -1153,6 +1174,18 @@ Pages read: 469 of 469.
   Arabic and English ads apart, in separate campaigns when budgets allow ([UAE
   angle](../../uae.md))."; lead's ruling on clash 2: Google's blog of 13 August
   2026 [S120].
+- Page line 34: said "Depart: a brand-new account with thin volume may keep
+  partners on for one test month."; now "A thin-volume account keeps them off
+  ([audit](../../playbooks/audit.md))."; stricter rule, as the lead ruled for
+  such pairs: partners off on thin volume.
+- Page line 79: said "Depart: a time-boxed copy test needing even rotation,
+  then back; Google does not advise "Do not optimize" for most advertisers
+  [S18808], so an experiment is the cleaner test."; now "For a copy test use an
+  experiment, not this setting ([tools](../../tools.md)); Google does not
+  advise "Do not optimize" for most advertisers [S18808]."; stricter rule:
+  experiment, not the rotation setting.
+- Page line 103: said "2. Location option. 3. Language."; now "2. Location
+  option. 3. Ad and page language."; lead's ruling on clash 2.
 
 ### skills/ppc-specialist/library/l2/meta-capi-quality.md
 
@@ -1195,6 +1228,10 @@ Pages read: 469 of 469.
 - Page line 21: said "The script marks tracking not sound,"; now "The money map
   marks tracking not sound,"; lead's ruling on clash 9: a seat never runs a
   script it does not hold.
+- Page line 27: said "Page-view action made secondary; booked visits imported
+  daily with the click ID"; now "With the clinic's approval, page-view action
+  made secondary and booked visits imported daily with the click ID";
+  guardrails rule 6: conversion actions need the client's approval.
 
 ### skills/ppc-specialist/library/m17/rescue-an-account.md
 
@@ -1246,6 +1283,10 @@ Pages read: 469 of 469.
 - Page line 38: said "the script lists the campaigns that make 80% of spend";
   now "list the campaigns that make 80% of spend"; lead's ruling on clash 9: a
   seat never runs a script it does not hold.
+- Page line 22: said "Ask the client for the exported campaign file and work
+  the money map from it."; now "Work the money map from the campaign data read
+  through the connection; only where it does not give a figure, ask the client
+  for an exported file."; 4gm with the lead's ruling on clash 9.
 
 ### skills/ppc-specialist/playbooks/audit.md
 
@@ -1274,6 +1315,29 @@ Pages read: 469 of 469.
   ([guardrails](../frameworks/guardrails.md), rule 8) and list what was on in
   the `campaign-build` [S18804]."; lead's ruling on clash 1: the stricter rule,
   auto-apply off.
+- Page line 22: said "account currency, bidding, locations and languages by
+  their Google ids (UAE 2784, Arabic 1019, English 1000, checked in Google's
+  tables of 2026-10-06 [S18810])."; now "account currency, bidding and
+  locations by their Google ids (UAE 2784, checked in Google's tables of
+  2026-10-06 [S18810]); a Search campaign takes no language setting [S120].";
+  lead's ruling on clash 2.
+- Page line 29: said "Arabic and English are separate ad groups, written in
+  each language and not translated word for word"; now "Each language the
+  client chose has its own ad groups; where both, each is written in its own
+  language, not translated word for word"; 5bf.
+- Page line 35: said "3. **Ask for the dry run.** The plan check comes first
+  and names every fault:"; now "3. **Check the plan by hand** (no agent tool
+  calls the dry run, [tools](../tools.md)). Look for every fault:"; tools page:
+  no agent tool calls the dry run.
+- Page line 39: said "Done when the check says ready and lists no problem.";
+  now "Done when no fault is left."; tools page: no agent tool calls the dry
+  run.
+- Page line 41: said "4. **Read the printed changes top to bottom.**"; now "4.
+  **Write the list of changes and read it top to bottom.**"; tools page: no
+  agent tool calls the dry run.
+- Page line 125: said "- Dry run first: fits every build; the print is what a
+  person signs."; now "- List of changes first: fits every build; it is what
+  the client signs."; tools page: no agent tool calls the dry run.
 
 ### skills/ppc-specialist/playbooks/craft-comparison.md
 
@@ -1285,6 +1349,8 @@ Pages read: 469 of 469.
   six scores as a share of 60) and no score under 8. The reference plan shows
   where it can be better."; lead's ruling on clash 8: 90 is the pass mark
   everywhere.
+- Page line 31: said "Score each from 0 to 2."; now "Score each from 0 to 10.";
+  90 pass mark everywhere (4uc).
 
 ### skills/ppc-specialist/playbooks/creator-spark-partnership-ads.md
 
@@ -1520,6 +1586,8 @@ Pages read: 469 of 469.
   history for what ran; a weekly email is available [S18804]. Audit step:
   untick every item."; lead's ruling on clash 1: the stricter rule, auto-apply
   off.
+- Page line 145: said "Call it at the start of each working day"; now "Call it
+  at the start of each day"; 4hm: ads are watched daily.
 
 ### skills/uae-media-buying/SKILL.md
 

@@ -19,29 +19,31 @@ here than in the account.
 ## Steps
 
 1. **Write the plan as data.** One campaign, its daily budget in the
-   account currency, bidding, locations and languages by their Google
-   ids (UAE 2784, Arabic 1019, English 1000, checked in Google's tables of
-   2026-10-06 [S18810]). Ad groups hold
+   account currency, bidding and locations by their Google ids (UAE
+   2784, checked in Google's tables of 2026-10-06 [S18810]); a Search
+   campaign takes no language setting [S120]. Ad groups hold
    keywords, each with a match type, and at least one responsive
    search ad. Negatives and assets sit beside them. Done when the plan
    is the same as the signed `paid-media-plan`, line for line.
 2. **Split by what the searcher means, not by keyword count.** One ad
-   group per intent that deserves its own message. Arabic and English
-   are separate ad groups, written in each language and not translated
-   word for word ([Arabic ad copy](../frameworks/arabic-ad-copy.md)).
-   Brand terms live in their own campaign so they cannot hide a weak
-   non-brand result ([brand bidding](../frameworks/brand-bidding.md)).
-3. **Ask for the dry run.** The plan check comes first and names every
+   group per intent that deserves its own message. Each language the
+   client chose has its own ad groups; where both, each is written in
+   its own language, not translated word for word ([Arabic ad
+   copy](../frameworks/arabic-ad-copy.md)). Brand terms live in their own
+   campaign so they cannot hide a weak non-brand result ([brand
+   bidding](../frameworks/brand-bidding.md)).
+3. **Check the plan by hand** (no agent tool calls the dry run,
+   [tools](../tools.md)). Look for every
    fault: a headline over 30 characters, a description over 90, fewer
    than three headlines or two descriptions, an empty or repeated
-   line, a bad address. Fix the plan, never the limit. Done when the
-   check says ready and lists no problem.
-4. **Read the printed changes top to bottom.** Campaign and ads start
-   paused. Check the order (campaign, budget, ad groups, keywords,
-   ads, negatives, assets), the daily budget against the signed cap,
-   the match types, and that no broad match sits under a bid strategy
-   with no conversion signal ([bidding](../frameworks/bidding.md)).
-   Done when each line has a reason you can say aloud.
+   line, a bad address. Fix the plan, never the limit. Done when no
+   fault is left.
+4. **Write the list of changes and read it top to bottom.** Campaign and ads
+   start paused. Check the order (campaign, budget, ad groups, keywords, ads,
+   negatives, assets), the daily budget against the signed cap, the match types,
+   and that no broad match sits under a bid strategy with no conversion signal
+   ([bidding](../frameworks/bidding.md)). Done when each line has a reason you
+   can say aloud.
 5. **Check tracking before the release request.** No conversion that
    reports the real outcome, no launch
    ([tracking check](tracking-check.md)).
@@ -120,7 +122,7 @@ Two hours for one campaign, most of it in steps 2 and 4.
 
 ## Choosing
 
-- Dry run first: fits every build; the print is what a person signs.
+- List of changes first: fits every build; it is what the client signs.
 - Search build from data: fits a plan of one or a few campaigns.
   Manual build in the interface: fits Performance Max or Demand Gen
   that the tool does not write; still record each setting in the

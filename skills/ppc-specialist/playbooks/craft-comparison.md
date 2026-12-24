@@ -28,7 +28,7 @@ Never quote the case.
 
 ## The six criteria
 
-Score each from 0 to 2. They are what leading plans do and weak ones
+Score each from 0 to 10. They are what leading plans do and weak ones
 skip.
 
 1. Objective: one business result, a number and a date, not "awareness".

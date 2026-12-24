@@ -610,3 +610,9 @@ Line numbers are those of the text as read.
   [type and contrast](type-and-contrast.md); none read for the other emirates.
   Ask the owner; quote no foreign code."; lead's ruling on clash 6: the newer
   dated read of the manual [S14500].
+- `skills/out-of-home/refresh-and-gaps.md` line 43: said "3. Where a trade site
+  blocks reading, try the render route of `packages/web-read` once; if still
+  blocked, ask the client for the page and never work around the block."; now
+  "3. Where a site blocks automated reading, leave it and try no other road to
+  it; ask the client for the page."; w-rule-order C: a site that refuses robots
+  is left alone.

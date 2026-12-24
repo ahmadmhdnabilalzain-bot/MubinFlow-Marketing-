@@ -24,10 +24,11 @@ performance grounds.
 
 ## Day 4 to 30
 
-Page-view action made secondary; booked visits imported daily with
-the click ID ([import](../l2/offline-conversion-import.md)). Search
-partners and Display expansion off on the two Search campaigns.
-Negatives added from 90 days of terms. Budget unchanged for 14 days.
+With the clinic's approval, page-view action made secondary and
+booked visits imported daily with the click ID
+([import](../l2/offline-conversion-import.md)). Search partners and Display
+expansion off on the two Search campaigns. Negatives added from 90 days of
+terms. Budget unchanged for 14 days.
 
 ## Result at day 30
 

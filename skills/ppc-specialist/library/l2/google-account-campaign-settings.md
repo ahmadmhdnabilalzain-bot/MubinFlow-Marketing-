@@ -31,17 +31,15 @@ attribution, ad rotation and conversion tracking [S9100].
 2. Networks: choose per campaign type [S9100]. Starting point for
    Search: Search Network on; Search Partners off until a test shows
    its cost per lead beside Google search (a new Search campaign has
-   them on, so off is a choice to record) [S18805]. Depart: a
-   brand-new account with thin volume may keep partners on for one
-   test month. Display: "Include Google Display Network" sits in the
-   same Networks setting; since October 2026 the Display share is set
-   with a High or Low priority tier and an optional daily cap, and
-   from February 2027 every Search campaign with it moves to that
-   model; the dated figures and the way to keep today's behaviour are
-   in [tools](../../tools.md) [S18807]. Starting point: off.
-   Trap: account-level placement exclusions also apply to Search
-   Partners sites since March 2024 [S9112], so the partner network
-   is not unmanaged.
+   them on, so off is a choice to record) [S18805]. A thin-volume
+   account keeps them off ([audit](../../playbooks/audit.md)). Display: "Include
+   Google Display Network" sits in the same Networks setting; since October 2026
+   the Display share is set with a High or Low priority tier and an optional
+   daily cap, and from February 2027 every Search campaign with it moves to that
+   model; the dated figures and the way to keep today's behaviour are in
+   [tools](../../tools.md) [S18807]. Starting point: off. Trap: account-level
+   placement exclusions also apply to Search Partners sites since March 2024
+   [S9112], so the partner network is not unmanaged.
 3. Devices: desktops, tablets, mobile; ads can be customised per
    device [S9100]. Starting point: all, then read the device split at
    30 conversions. Depart: a click-to-call service pauses desktop
@@ -78,10 +76,9 @@ attribution, ad rotation and conversion tracking [S9100].
    it [S9100].
 9. Ad rotation: how often ads in a group serve against each other
    [S9100]. Starting point: optimise, which Smart Bidding applies
-   whatever is set [S18808]. Depart: a time-boxed copy test needing
-   even rotation, then back; Google does not advise "Do not
-   optimize" for most advertisers [S18808], so an experiment is the
-   cleaner test.
+   whatever is set [S18808]. For a copy test use an
+   experiment, not this setting ([tools](../../tools.md)); Google does
+   not advise "Do not optimize" for most advertisers [S18808].
 10. Attribution model and conversion tracking: tracking must exist
     first, with real values if you bid on value [S9100]. See
     [attribution](../../frameworks/attribution.md).
@@ -103,7 +100,8 @@ attribution, ad rotation and conversion tracking [S9100].
 
 ## Audit order
 
-1. Conversions and goals. 2. Location option. 3. Language.
+1. Conversions and goals. 2. Location option. 3. Ad and page
+language.
 4. Networks. 5. Schedule and devices against the call or lead hours.
 6. Exclusions. 7. Rotation and URL settings. Record what you
 changed and the date, as a later reader needs the history.

@@ -13,11 +13,11 @@ interval behind a figure see [intervals](intervals.md).
 ## Map
 
 - Lines 22-57: can we stop or call it.
-- Lines 58-84: how to word the verdict.
-- Lines 85-107: how big, and a test that cannot be sized.
-- Lines 108-119: noise in counts and ratios.
-- Lines 120-147: why automatic rules misfire.
-- Lines 162-168: what usually goes wrong.
+- Lines 58-85: how to word the verdict.
+- Lines 86-109: how big, and a test that cannot be sized.
+- Lines 110-121: noise in counts and ratios.
+- Lines 122-150: why automatic rules misfire.
+- Lines 165-172: what usually goes wrong.
 
 ## Can we stop or call it
 
@@ -160,7 +160,7 @@ budget.
   [reading test data](reading-test-data.md).
 - An automatic rule: a seven to fourteen day window with at least 30
   events; a one-day rule does not suit any account under about 30
-  leads a week.
+  leads a day.
 
 ## Failure modes
 

@@ -19,8 +19,9 @@ needed: the client's break-even cost per result (from the
 [plan template](../../templates/paid-media-plan.md)), 90 days of
 campaign data, the change history and billing summary read through the
 connection, CRM lead
-counts for the same weeks. Ask the client for
-the exported campaign file and work the money map from it. The sums
+counts for the same weeks. Work the money
+map from the campaign data read through the connection; only where it
+does not give a figure, ask the client for an exported file. The sums
 are those in `scripts/triage-account.mjs`: read it, never run it.
 
 ## Steps

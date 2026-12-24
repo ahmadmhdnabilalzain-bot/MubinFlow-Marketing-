@@ -459,3 +459,6 @@
   sequence with the owner's"; now "use a still, each frame whole, never a story
   sequence, with the owner's"; lead's ruling on clash 5: the Dubai manual's
   rule on moving pictures.
+- `evals/uae-media-buying/d49-questions.md` line 33: said "never a story
+  sequence, with the owner's consent."; now "never a story sequence."; the
+  source page asks no consent for a still.

@@ -593,3 +593,57 @@ Line numbers are those of the text as read.
   auto-apply recommendations as off ([guardrails](../frameworks/guardrails.md),
   rule 8) [S18804]."; lead's ruling on clash 1: the stricter rule, auto-apply
   off.
+- `skills/ppc-specialist/library/l2/google-account-campaign-settings.md` line
+  34: said "Depart: a brand-new account with thin volume may keep partners on
+  for one test month."; now "A thin-volume account keeps them off
+  ([audit](../../playbooks/audit.md))."; stricter rule, as the lead ruled for
+  such pairs: partners off on thin volume.
+- `skills/ppc-specialist/library/l2/google-account-campaign-settings.md` line
+  79: said "Depart: a time-boxed copy test needing even rotation, then back;
+  Google does not advise "Do not optimize" for most advertisers [S18808], so an
+  experiment is the cleaner test."; now "For a copy test use an experiment, not
+  this setting ([tools](../../tools.md)); Google does not advise "Do not
+  optimize" for most advertisers [S18808]."; stricter rule: experiment, not the
+  rotation setting.
+- `skills/ppc-specialist/library/l2/google-account-campaign-settings.md` line
+  103: said "2. Location option. 3. Language."; now "2. Location option. 3. Ad
+  and page language."; lead's ruling on clash 2.
+- `skills/ppc-specialist/library/m17/example-sama-rescue.md` line 27: said
+  "Page-view action made secondary; booked visits imported daily with the click
+  ID"; now "With the clinic's approval, page-view action made secondary and
+  booked visits imported daily with the click ID"; guardrails rule 6:
+  conversion actions need the client's approval.
+- `skills/ppc-specialist/library/m17/rescue-an-account.md` line 22: said "Ask
+  the client for the exported campaign file and work the money map from it.";
+  now "Work the money map from the campaign data read through the connection;
+  only where it does not give a figure, ask the client for an exported file.";
+  4gm with the lead's ruling on clash 9.
+- `skills/ppc-specialist/playbooks/build-from-plan.md` line 22: said "account
+  currency, bidding, locations and languages by their Google ids (UAE 2784,
+  Arabic 1019, English 1000, checked in Google's tables of 2026-10-06
+  [S18810])."; now "account currency, bidding and locations by their Google ids
+  (UAE 2784, checked in Google's tables of 2026-10-06 [S18810]); a Search
+  campaign takes no language setting [S120]."; lead's ruling on clash 2.
+- `skills/ppc-specialist/playbooks/build-from-plan.md` line 29: said "Arabic
+  and English are separate ad groups, written in each language and not
+  translated word for word"; now "Each language the client chose has its own ad
+  groups; where both, each is written in its own language, not translated word
+  for word"; 5bf.
+- `skills/ppc-specialist/playbooks/build-from-plan.md` line 35: said "3. **Ask
+  for the dry run.** The plan check comes first and names every fault:"; now
+  "3. **Check the plan by hand** (no agent tool calls the dry run,
+  [tools](../tools.md)). Look for every fault:"; tools page: no agent tool
+  calls the dry run.
+- `skills/ppc-specialist/playbooks/build-from-plan.md` line 39: said "Done when
+  the check says ready and lists no problem."; now "Done when no fault is
+  left."; tools page: no agent tool calls the dry run.
+- `skills/ppc-specialist/playbooks/build-from-plan.md` line 41: said "4. **Read
+  the printed changes top to bottom.**"; now "4. **Write the list of changes
+  and read it top to bottom.**"; tools page: no agent tool calls the dry run.
+- `skills/ppc-specialist/playbooks/build-from-plan.md` line 125: said "- Dry
+  run first: fits every build; the print is what a person signs."; now "- List
+  of changes first: fits every build; it is what the client signs."; tools
+  page: no agent tool calls the dry run.
+- `skills/ppc-specialist/playbooks/craft-comparison.md` line 31: said "Score
+  each from 0 to 2."; now "Score each from 0 to 10."; 90 pass mark everywhere
+  (4uc).

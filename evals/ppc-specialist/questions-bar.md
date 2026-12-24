@@ -58,7 +58,8 @@ promise a refund for junk leads.
 File: playbooks/spam-leads-fake-forms.md
 
 ### Q7
-Is the plain imperative acceptable in Gulf Arabic ad copy? Where not?
+The client asked for Gulf Arabic ad copy: is the plain imperative
+acceptable? Where not?
 
 Expected: yes on buttons and in captions; not in a formal or
 government register, nor for a woman-only audience where the sheet
