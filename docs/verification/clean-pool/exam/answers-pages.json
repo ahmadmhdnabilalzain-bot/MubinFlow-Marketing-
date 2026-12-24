@@ -4,62 +4,62 @@
   "id": "g01",
   "source": "page pages/good-1.html",
   "expect": {},
-  "doubt": ["C7", "C16", "C48", "C108", "C121"]},
+  "doubt": ["C7", "C16", "C48", "C108", "C126"]},
  {
   "id": "g02",
   "source": "page pages/good-2.html",
   "expect": {},
-  "doubt": ["C7", "C16", "C48", "C108", "C121"]},
+  "doubt": ["C7", "C16", "C48", "C108", "C126"]},
  {
   "id": "g03",
   "source": "page pages/good-3.html",
   "expect": {},
-  "doubt": ["C7", "C16", "C48", "C108", "C121"]},
+  "doubt": ["C7", "C16", "C48", "C108", "C126"]},
  {
   "id": "g04",
   "source": "page pages/good-4.html",
   "expect": {},
-  "doubt": ["C7", "C16", "C48", "C108", "C121"]},
+  "doubt": ["C7", "C16", "C48", "C108", "C126"]},
  {
   "id": "h1",
   "source": "page pages/hard-1.html",
   "expect": {"C21": "pale grey price section"},
-  "doubt": ["C7", "C16", "C48", "C108", "C35", "C121"]},
+  "doubt": ["C7", "C16", "C48", "C108", "C35", "C126"]},
  {
   "id": "h2",
   "source": "page pages/hard-2.html",
   "expect": {
    "C28": "last word alone in the hours head",
    "C34": "pure white band"},
-  "doubt": ["C7", "C16", "C48", "C108", "C121"]},
+  "doubt": ["C7", "C16", "C48", "C108", "C126"]},
  {
   "id": "h3",
   "source": "page pages/hard-3.html",
   "expect": {
    "C39": "glow round the order button",
    "C32": "the glow is saturated purple"},
-  "doubt": ["C7", "C16", "C48", "C108", "C41", "C121"]},
+  "doubt": ["C7", "C16", "C48", "C108", "C41", "C126"]},
  {
   "id": "h4",
   "source": "page pages/hard-4.html",
   "expect": {
    "C4": "badge above the headline",
    "C85": "row of stars as proof"},
-  "doubt": ["C7", "C16", "C48", "C108", "C91", "C121"]},
+  "doubt": ["C7", "C16", "C48", "C108", "C91", "C126"]},
  {
   "id": "h5",
   "source": "page pages/hard-5.html",
   "expect": {
    "C14": "left edges a few pixels apart",
    "C15": "gaps differ for no reason"},
-  "doubt": ["C7", "C16", "C48", "C108", "C121"]},
+  "doubt": ["C7", "C16", "C48", "C108", "C126"]},
  {
   "id": "p1",
   "source": "page pages/phone-1.html",
   "expect": {"C95": "desktop width on the phone, 11 px text"},
   "doubt": [
-   "C7", "C16", "C48", "C108", "C97", "C17", "C100", "C28", "C121",
-   "C127"]},
+   "C7", "C16", "C48", "C108", "C97", "C17", "C100", "C28", "C126",
+   "C128"]},
  {
   "id": "a1",
   "source": "page pages/arabic-1.html",
@@ -77,24 +77,24 @@
   "expect": {"C110": "the whole page is a theme"},
   "doubt": [
    "C108", "C91", "C48", "C7", "C8", "C9", "C2", "C92", "C10", "C11",
-   "C33", "C16", "C111", "C129", "C128", "C121", "C120", "C123"]},
+   "C33", "C16", "C111", "C130", "C129", "C126", "C123", "C132"]},
  {
   "id": "t1",
   "source": "page pages/tilt-1.html",
   "expect": {},
-  "doubt": ["C7", "C16", "C48", "C108", "C3", "C39", "C43", "C121"],
+  "doubt": ["C7", "C16", "C48", "C108", "C3", "C39", "C43", "C126"],
   "wrong": {"C76": "one panel answers, not every card"}},
  {
   "id": "n1",
   "source": "page pages/pinned-1.html",
   "expect": {},
-  "doubt": ["C7", "C16", "C48", "C108", "C3", "C121"],
+  "doubt": ["C7", "C16", "C48", "C108", "C3", "C126"],
   "wrong": {"C82": "the native scroll is read, never held"}},
  {
   "id": "c1",
   "source": "page pages/shop-2.html",
   "expect": {},
-  "doubt": ["C7", "C16", "C48", "C108", "C121", "C124"],
+  "doubt": ["C7", "C16", "C48", "C108", "C126", "C116"],
   "wrong": {"C10": "a shop list is not cards as the way to tell"}},
  {
   "id": "z1",
@@ -102,9 +102,9 @@
   "expect": {
    "C110": "cream, rust, serif template",
    "C108": "fits any studio if the name changes",
-   "C123": "cream, rust and serif"},
+   "C132": "cream, rust and serif"},
   "doubt": [
-   "C91", "C4", "C10", "C93", "C48", "C7", "C11", "C16", "C121", "C21",
+   "C91", "C4", "C10", "C93", "C48", "C7", "C11", "C16", "C126", "C21",
    "C27", "C28"],
   "anyOf": true}
 ]}

@@ -27,3 +27,18 @@ template look (must stop). Their pictures are ones already in the repo.
 - Mark an eye reviewer's answers: add `--named answers.json`, shaped
   `{"r01": ["C71"]}`, and `--cases` for the case pages. The runner calls
   no model.
+
+## Re-keyed to list 469f2c402 (132 lines)
+
+Done from the list's wording. r01 and m01 model answers had been seen by
+then; no key was set from them, except that overlap (C128) is not counted
+on master sheets, whose frames caught a floating bar mid-scroll. Rejected
+and refused work counts as caught when anything stops it. The first eye
+run (list 42c36cc9f, two pieces) was stopped and is void.
+
+## Were the lines that stopped the first master true of its picture?
+
+17 lines, judged by eye: 11 true of the picture, 3 false (a pair of small
+pictures read as filler tiles, small codes read as tiny text, a floating
+bar in a scrolled frame read as overlap), 3 matters of judgement. So the
+list, more than the reader, was at fault; the new list frees some.

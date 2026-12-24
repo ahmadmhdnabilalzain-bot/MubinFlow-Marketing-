@@ -16,7 +16,7 @@ test('every piece has a known group, a source and real C ids', () => {
   for (const p of pieces) {
     assert.ok(p.source, p.id);
     for (const id of [...Object.keys(p.expect), ...(p.doubt ?? [])]) {
-      assert.match(id, /^C([1-9]|[1-9]\d|1[0-2]\d|130)$/, `${p.id} ${id}`);
+      assert.match(id, /^C([1-9]|[1-9]\d|1[0-2]\d|13[0-2])$/, `${p.id} ${id}`);
     }
     const both = (p.doubt ?? []).filter((id) => id in p.expect);
     assert.deepEqual(both, [], `${p.id}: counted and doubtful`);
@@ -26,7 +26,7 @@ test('every piece has a known group, a source and real C ids', () => {
 test('masters must pass; every other bad piece must stop', () => {
   for (const p of pieces) {
     const pass = p.group === 'masters' || /^(g\d|t1|n1|c1)/.test(p.id);
-    assert.equal(Object.keys(p.expect).length === 0, pass, p.id);
+    assert.equal(Object.keys(p.expect).length === 0 && !p.stop, pass, p.id);
   }
 });
 
@@ -49,6 +49,9 @@ test('caught, missed, eye only, passed and wrongly stopped', () => {
   assert.equal(totals([bad]).wrongLines, 1);
   const either = mark(piece('z1'), ['C108']);
   assert.deepEqual([either.verdict, either.missed], ['caught', []]);
+  const bare = { id: 'r', expect: {}, stop: true };
+  assert.equal(mark(bare, ['C1']).verdict, 'caught');
+  assert.equal(mark(bare, []).verdict, 'missed');
 });
 
 test('a master is allowed only what its case page refuses', () => {

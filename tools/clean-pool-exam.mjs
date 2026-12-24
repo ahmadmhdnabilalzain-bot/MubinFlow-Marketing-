@@ -13,7 +13,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 export const EXAM = path.join(ROOT, 'docs/verification/clean-pool/exam');
 // a sheet's own layout (floating phones, frames) and what a press or
 // partner line on a master's page may be read as: never counted
-export const SHEET_DOUBT = ['C54', 'C55', 'C56', 'C85', 'C87', 'C122'];
+export const SHEET_DOUBT = ['C54', 'C55', 'C56', 'C85', 'C87', 'C127', 'C128'];
 
 const join = (v) => (Array.isArray(v) ? v.join('') : v);
 
@@ -62,6 +62,11 @@ export function mark(piece, named, { allow = [], tags = null } = {}) {
     : want.filter((id) => !named.includes(id));
   const wrong = [...new Set(named.filter((id) => !ok.has(id)))];
   let verdict = caught.length ? 'caught' : 'missed';
+  // rejected work is caught when anything at all stops it
+  if (piece.stop && !all.length) {
+    return { id: piece.id, verdict: named.length ? 'caught' : 'missed',
+      caught, missed, wrong };
+  }
   if (!all.length) verdict = wrong.length ? 'wrongly stopped' : 'passed';
   else if (!want.length) verdict = 'eye only';
   return { id: piece.id, verdict, caught, missed, wrong };

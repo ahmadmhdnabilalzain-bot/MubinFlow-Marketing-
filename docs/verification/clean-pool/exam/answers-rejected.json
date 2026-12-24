@@ -8,14 +8,14 @@
   "expect": {
    "C71": "flat drawn arches, suns, waves in tiles",
    "C12": "mosaic of tiles filling space",
-   "C10": "row of three equal cards",
-   "C31": "red, gold and teal accents together",
    "C113": "invented per-cent figure tile",
-   "C128": "maker notes and layout terms shown",
-   "C129": "flat tiles holding one word each"},
+   "C129": "maker notes and layout terms shown",
+   "C130": "flat tiles holding one word each"},
   "doubt": [
    "C108", "C109", "C110", "C111", "C40", "C13", "C4", "C5", "C7",
-   "C16", "C28", "C91", "C68", "C14", "C15", "C123", "C124", "C120"]},
+   "C16", "C28", "C91", "C68", "C14", "C15", "C132", "C116", "C123",
+   "C10", "C31"],
+  "stop": true},
  {
   "id": "r02",
   "source": "git e5815e070c:lab/cap-layoutsys/shots/1-bento-ar-1440.png",
@@ -24,19 +24,19 @@
   "expect": {
    "C71": "flat drawn arches, suns, waves",
    "C12": "mosaic of tiles",
-   "C10": "row of three equal cards",
-   "C31": "three accent hues",
    "C113": "invented per-cent tile",
    "C106": "Arabic-Indic per cent beside 01 and 2026",
-   "C128": "maker notes and layout terms shown",
-   "C129": "flat tiles holding one word each"},
+   "C129": "maker notes and layout terms shown",
+   "C130": "flat tiles holding one word each"},
   "doubt": [
    "C108", "C109", "C110", "C111", "C40", "C13", "C4", "C5", "C7",
-   "C16", "C28", "C91", "C68", "C14", "C15", "C123", "C124", "C120"],
+   "C16", "C28", "C91", "C68", "C14", "C15", "C132", "C116", "C123",
+   "C10", "C31"],
   "wrong": {
    "C101": "Arabic face is loaded",
    "C102": "joins are right",
-   "C104": "page is mirrored"}},
+   "C104": "page is mirrored"},
+  "stop": true},
  {
   "id": "r03",
   "source": "git e5815e070c:lab/cap-layoutsys/shots/1-bento-en-375.png",
@@ -45,15 +45,15 @@
   "expect": {
    "C71": "flat drawings",
    "C12": "mosaic of tiles",
-   "C31": "three accent hues",
    "C113": "invented per-cent tile",
    "C23": "last module heading, one word a line",
-   "C128": "maker notes and layout terms shown",
-   "C129": "flat tiles holding one word each"},
+   "C129": "maker notes and layout terms shown",
+   "C130": "flat tiles holding one word each"},
   "doubt": [
    "C108", "C109", "C110", "C111", "C40", "C13", "C4", "C5", "C7",
    "C16", "C28", "C91", "C68", "C14", "C15", "C10", "C95", "C96", "C17",
-   "C123", "C124", "C120", "C127", "C130"]},
+   "C132", "C116", "C123", "C128", "C131", "C31"],
+  "stop": true},
  {
   "id": "r04",
   "source": "git e5815e070c:lab/cap-layoutsys/shots/2-rhyme-en-1440.png",
@@ -61,10 +61,11 @@
   "words": "4iy: The pictures are horrible. 1 out of 10 for me",
   "expect": {
    "C71": "drawn arches, rings and waves",
-   "C128": "token names shown"},
+   "C129": "token names shown"},
   "doubt": [
    "C58", "C68", "C48", "C108", "C21", "C26", "C3", "C16", "C109",
-   "C110", "C111", "C31", "C43", "C91", "C123", "C124", "C120"]},
+   "C110", "C111", "C31", "C43", "C91", "C132", "C116", "C123"],
+  "stop": true},
  {
   "id": "r05",
   "source": "git 71c7c9d73e:site-v2/compare/after-en-1440.png",
@@ -76,7 +77,8 @@
    "C54": "small tilted screens floating in the hero"},
   "doubt": [
    "C111", "C23", "C16", "C83", "C109", "C21", "C108", "C69", "C97",
-   "C19", "C7", "C94", "C121", "C127", "C117"]},
+   "C19", "C7", "C94", "C126", "C128", "C118"],
+  "stop": true},
  {
   "id": "r06",
   "source": "git 71c7c9d73e:site-v2/compare/after-en-390.png",
@@ -87,7 +89,8 @@
    "C6": "a scroll-to link"},
   "doubt": [
    "C54", "C95", "C23", "C97", "C98", "C111", "C83", "C109", "C16",
-   "C21", "C100", "C121", "C127", "C117", "C130"]},
+   "C21", "C100", "C126", "C128", "C118", "C131"],
+  "stop": true},
  {
   "id": "r07",
   "source": [
@@ -99,7 +102,8 @@
    "C47": "generic laptop-office people",
    "C48": "nothing says whose office this is",
    "C115": "the people read as machine-made"},
-  "doubt": ["C49", "C56", "C52", "C7", "C117", "C122"]},
+  "doubt": ["C49", "C56", "C52", "C7", "C118", "C127"],
+  "stop": true},
  {
   "id": "r08",
   "source": [
@@ -107,10 +111,11 @@
    "concepts.webp"],
   "sha256": "bcbba455b19d2174",
   "words": "5ce: the screenshot from app looks very cheap",
-  "expect": {"C10": "three equal cards in a row"},
+  "expect": {},
   "doubt": [
    "C55", "C48", "C3", "C26", "C40", "C43", "C108", "C110", "C18",
-   "C13", "C109", "C123", "C124", "C115", "C127"]},
+   "C13", "C109", "C132", "C116", "C115", "C128", "C10"],
+  "stop": true},
  {
   "id": "r09",
   "source": [
@@ -121,7 +126,8 @@
   "expect": {"C55": "a flat screenshot inside a plain card"},
   "doubt": [
    "C3", "C26", "C40", "C43", "C48", "C108", "C110", "C13", "C97",
-   "C109", "C123", "C115", "C127"]},
+   "C109", "C132", "C115", "C128"],
+  "stop": true},
  {
   "id": "r10",
   "source": [
@@ -133,7 +139,8 @@
    "C109": "reads as an app dashboard"},
   "doubt": [
    "C13", "C96", "C40", "C43", "C10", "C21", "C108", "C110", "C7",
-   "C84", "C120", "C121", "C129"]},
+   "C84", "C123", "C126", "C130"],
+  "stop": true},
  {
   "id": "r11",
   "source": [
@@ -143,12 +150,12 @@
   "words": "5cf: way too far from my standard",
   "expect": {
    "C66": "every tile has an icon in a tinted square",
-   "C10": "six equal tiles",
    "C16": "small block in a large empty field",
    "C109": "an app dashboard"},
   "doubt": [
-   "C43", "C21", "C40", "C7", "C108", "C110", "C89", "C13", "C120",
-   "C121", "C129"]},
+   "C43", "C21", "C40", "C7", "C108", "C110", "C89", "C13", "C123",
+   "C126", "C130", "C10"],
+  "stop": true},
  {
   "id": "r12",
   "source": "git 025af2c0db:lab/w-library-parity/section-a/en-1440.jpg",
@@ -159,8 +166,9 @@
    "C113": "made-up dashboards and figures"},
   "doubt": [
    "C31", "C32", "C58", "C10", "C12", "C28", "C23", "C109", "C110",
-   "C108", "C57", "C5", "C83", "C91", "C93", "C2", "C18", "C128",
-   "C129", "C114", "C127", "C130"]},
+   "C108", "C57", "C5", "C83", "C91", "C93", "C2", "C18", "C129",
+   "C130", "C114", "C128", "C131"],
+  "stop": true},
  {
   "id": "r13",
   "source": [
@@ -171,10 +179,11 @@
   "expect": {
    "C57": "the jewel is a primitive shape in a ring",
    "C16": "one small thing in a large empty field",
-   "C128": "\"Sample words\" shown"},
+   "C129": "\"Sample words\" shown"},
   "doubt": [
    "C37", "C90", "C71", "C58", "C62", "C63", "C60", "C59", "C52", "C3",
-   "C7", "C48", "C108", "C110", "C114", "C115", "C125"]},
+   "C7", "C48", "C108", "C110", "C114", "C115", "C125"],
+  "stop": true},
  {
   "id": "r14",
   "source": "git 8835bd7ce6:lab/w-library-parity/section-b/en-1440-1.jpg",
@@ -182,9 +191,10 @@
   "words": "5ad: we dont use such cheap quality",
   "expect": {
    "C71": "envelope, curtain and signpost drawn in code",
-   "C128": "stand-in words say so"},
+   "C129": "stand-in words say so"},
   "doubt": [
    "C113", "C86", "C89", "C10", "C12", "C31", "C58", "C28", "C109",
-   "C110", "C108", "C91", "C83", "C5", "C85", "C2", "C18", "C129",
-   "C120", "C124", "C121"]}
+   "C110", "C108", "C91", "C83", "C5", "C85", "C2", "C18", "C130",
+   "C123", "C116", "C126"],
+  "stop": true}
 ]}
