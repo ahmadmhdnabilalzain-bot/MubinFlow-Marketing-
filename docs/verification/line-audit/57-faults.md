@@ -90,3 +90,19 @@
   line 132. Said: changes made with access the client gives.
   Now: the client makes every change.
   Why: 4rz: guidance only.
+- evals/web-developer/rubric-u05.md
+  line 68. Said: scores a price worked from cost and margin.
+  Now: no price from hours; raise the gap.
+  Why: scope-and-estimate.md step 4 and 4qr: no price from hours.
+- evals/web-developer/rubric-bar.md
+  line 136. Said: rates from the operations-manager.
+  Now: no rate or price from hours.
+  Why: scope-and-estimate.md step 4: hours never make a price.
+- evals/web-developer/u11-questions.md
+  line 10. Said: a studio GPU model is the fallback.
+  Now: sentence removed.
+  Why: art-ordering.md: no fallback; 4zm names three picture models.
+- evals/web-developer/u11-questions.md
+  line 15. Said: a studio model is used as fallback if the plan lists it.
+  Now: refused and reported; no fallback.
+  Why: art-ordering.md: the site setting has no fallback.
