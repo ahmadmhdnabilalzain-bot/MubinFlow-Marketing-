@@ -1411,7 +1411,7 @@
   ]},
   {"file":
    "small-budget-ideas.md",
-   "hash":"8ef112057d",
+   "hash":"34c7f02121",
    "tags":[
    "trays","spend","target","cent","budget","client","break-even","first"
   ],"sections":[
@@ -2105,7 +2105,7 @@
   ]},
   {"file":
    "design-and-whiteboard-tools.md",
-   "hash":"dcc0035579",
+   "hash":"0db07648f4",
    "tags":[
    "tools","boards","file","free","client","layouts","export","fits"
   ],"sections":[
@@ -2452,9 +2452,9 @@
   ]},
   {"file":
    "pitch-and-defend-an-idea.md",
-   "hash":"6e1a479d43",
+   "hash":"5a4288f64a",
    "tags":[
-   "client","idea","note","work","show","done","meeting","pitch"
+   "idea","client","note","work","show","done","pitch","problem"
   ],"sections":[
    [1,1,"Playbook: pitch and defend an idea"],
    [5,2,"Trigger"],
@@ -2659,10 +2659,10 @@
   ]},
   {"file":
    "website-concept.md",
-   "hash":"242cb16bc3",
+   "hash":"c844fd5020",
    "tags":[
    "concept","five","client","page","approves","shown","yyyy-mm-dd",
-   "idea"
+   "chosen"
   ],"sections":[
    [1,1,"Template: website-concept"]
   ]}

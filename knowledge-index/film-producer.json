@@ -1121,9 +1121,9 @@
  {"dir":"templates","files":[
   {"file":
    "production-plan.md",
-   "hash":"b163219281",
+   "hash":"40530359bd",
    "tags":[
-   "piece","line","items","plan","sheet","applicable","steps","call"
+   "piece","line","items","plan","sheet","applicable","call","kind"
   ],"sections":[
    [1,1,"Template: production-plan"],
    [133,2,"Choosing the depth of a plan"]

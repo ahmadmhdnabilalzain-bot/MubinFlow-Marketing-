@@ -39727,20 +39727,6 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:30039",
-   "file": "org/knowledge-pool.json",
-   "line": 30039,
-   "words": [
-    "\"other price is held data, never quoted to a cli...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/line-audit.test.mjs",
-    "tools/model-door.test.mjs"
-   ]
-  },
-  {
    "id": "org/knowledge-pool.json:30194",
    "file": "org/knowledge-pool.json",
    "line": 30194,
@@ -42911,6 +42897,35 @@
    "id": "org/pool-ingests.json:23560",
    "file": "org/pool-ingests.json",
    "line": 23560,
+   "words": [
+    "\"file\": ",
+    "\"skills/web-developer/frameworks/never-ship-may-bend.md\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-ingests.json:61254",
+   "file": "org/pool-ingests.json",
+   "line": 61254,
+   "words": [
+    "\"file\": ",
+    "\"skills/business-kit-designer/frameworks/what-we-never-sta",
+    "te.md\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs"
+   ]
+  },
+  {
+   "id": "org/pool-ingests.json:152975",
+   "file": "org/pool-ingests.json",
+   "line": 152975,
    "words": [
     "\"file\": ",
     "\"skills/web-developer/frameworks/never-ship-may-bend.md\","
@@ -51507,10 +51522,10 @@
   {
    "id": [
     "skills/operations-manager/checklists/signoff-website-lau",
-    "nch.md:22"
+    "nch.md:23"
    ],
    "file": "skills/operations-manager/checklists/signoff-website-launch.md",
-   "line": 22,
+   "line": 23,
    "words": [
     "chains; kept at least a year."
    ],

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"4aeda8f4b5",
+   "hash":"c1953dd456",
    "tags":[
    "costing","read","frameworks","price","package","sheet","line","rate"
   ],"sections":[
@@ -1291,18 +1291,18 @@
   ]},
   {"file":
    "quote-validity-and-new-orders.md",
-   "hash":"887d3a5b6a",
+   "hash":"f6dcb43b66",
    "tags":[
-   "sheets","change","price","quote","date","validity","client",
+   "sheets","change","price","date","quote","validity","client",
    "frameworks"
   ],"sections":[
    [1,1,"Quote validity, terms and request-routing pricing"],
-   [13,2,"Validity of a sheet"],
-   [28,2,"New orders"],
-   [44,2,"Worked"],
-   [51,2,"Terms"],
-   [59,2,"Traps"],
-   [65,2,"Choosing"]
+   [12,2,"Validity of a sheet"],
+   [27,2,"New orders"],
+   [43,2,"Worked"],
+   [50,2,"Terms"],
+   [58,2,"Traps"],
+   [64,2,"Choosing"]
   ]},
   {"file":
    "saas-seats-and-quotas.md",

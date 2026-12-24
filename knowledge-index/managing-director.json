@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"b69d08181e",
+   "hash":"441b9cce5a",
    "tags":[
    "frameworks","playbook","agency","read","proposals","checklist",
    "client","price"
@@ -623,16 +623,16 @@
   ]},
   {"file":
    "contract-terms.md",
-   "hash":"5a4b91717a",
+   "hash":"57c4e2458b",
    "tags":[
-   "work","orders","terms","client","contract","never","s5801","article"
+   "work","orders","terms","client","contract","s5801","article","never"
   ],"sections":[
    [1,1,"Contract terms: MSA structure, new orders, termination"],
    [17,2,"What the 2026 civil law changes for drafting"],
    [57,2,"Structure"],
    [93,2,"Choosing a contract structure for a brief"],
-   [120,2,"New orders"],
-   [152,2,"Termination and handover"]
+   [121,2,"New orders"],
+   [153,2,"Termination and handover"]
   ]},
   {"file":
    "data-and-confidentiality.md",
@@ -757,9 +757,9 @@
   ]},
   {"file":
    "pipeline-and-cash-flow.md",
-   "hash":"e4599fcc1a",
+   "hash":"aabea8df50",
    "tags":[
-   "cash","client","months","date","days","forecasting","weight","agency"
+   "client","cash","months","date","days","forecasting","weight","agency"
   ],"sections":[
    [1,1,"Pipeline and cash flow"],
    [9,2,"Pipeline forecast"],
@@ -767,11 +767,11 @@
    [45,3,"A lost source, sized in gross profit"],
    [62,2,"Cash flow"],
    [80,2,"Chase ladder"],
-   [86,2,"Read the invoice dates before the cash plan"],
-   [125,2,"Fee receivable at net 90"],
-   [136,2,"Pass-through and float"],
-   [142,2,"Worked mini-example"],
-   [150,2,"Failure modes"]
+   [89,2,"Read the invoice dates before the cash plan"],
+   [128,2,"Fee receivable at net 90"],
+   [140,2,"Pass-through and float"],
+   [146,2,"Worked mini-example"],
+   [154,2,"Failure modes"]
   ]},
   {"file":
    "pitch-qualification.md",
@@ -1522,26 +1522,26 @@
   ]},
   {"file":
    "pricing-and-packaging.md",
-   "hash":"06958e32ae",
+   "hash":"7f43b693a5",
    "tags":[
-   "price","costing","sheet","client","owner's","package","periods",
-   "fixed"
+   "price","sheet","costing","client","package","owner's","periods",
+   "pricing"
   ],"sections":[
    [1,1,"Playbook: price and package services"],
    [27,2,"Steps"],
-   [66,2,"Decision points"],
-   [82,2,"Services sold"],
-   [93,2,"Internal sheet"],
-   [100,2,"Sign off a request-routing"],
-   [111,2,"The small-client ladder"],
-   [142,3,"Equity for fees"],
-   [150,3,"Food and health claims at small scale"],
-   [161,3,"The reply"],
-   [167,2,"Quality gate"],
-   [174,2,"Output"],
-   [179,2,"Failure modes"],
-   [188,2,"Effort"],
-   [192,2,"Choosing"]
+   [67,2,"Decision points"],
+   [84,2,"Services sold"],
+   [95,2,"Internal sheet"],
+   [102,2,"Sign off a request-routing"],
+   [113,2,"The small-client ladder"],
+   [143,3,"Equity for fees"],
+   [151,3,"Food and health claims at small scale"],
+   [162,3,"The reply"],
+   [168,2,"Quality gate"],
+   [175,2,"Output"],
+   [180,2,"Failure modes"],
+   [189,2,"Effort"],
+   [193,2,"Choosing"]
   ]},
   {"file":
    "process-and-tooling.md",

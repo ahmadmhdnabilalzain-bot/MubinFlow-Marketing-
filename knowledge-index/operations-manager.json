@@ -284,9 +284,9 @@
   ]},
   {"file":
    "signoff-website-launch.md",
-   "hash":"c0dfe0fa27",
+   "hash":"d5c863f607",
    "tags":[
-   "every","arabic","both","date","steps","client's","fail","launch"
+   "every","date","steps","client","fail","launch","link","owner"
   ],"sections":[
    [1,1,"Checklist: sign off a website-launch"]
   ]}
@@ -1476,16 +1476,16 @@
   ]},
   {"file":
    "website-launch-signoff.md",
-   "hash":"d7d399978c",
+   "hash":"13137ad126",
    "tags":[
-   "records","site","step","page","data","launch","client's","consent"
+   "records","site","step","page","data","order","launch","client"
   ],"sections":[
    [1,1,"Playbook: sign off a website launch"],
    [5,2,"Trigger"],
    [16,2,"Inputs"],
    [25,2,"Steps"],
-   [85,2,"Failure modes"],
-   [94,2,"Effort"]
+   [84,2,"Failure modes"],
+   [93,2,"Effort"]
   ]}
  ]},
  {"dir":"templates","files":[

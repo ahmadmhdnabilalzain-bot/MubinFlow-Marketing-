@@ -13,7 +13,7 @@
   ]},
   {"file":
    "anti-patterns-2.md",
-   "hash":"03b3da32bc",
+   "hash":"ae9a25543d",
    "tags":[
    "rules","checked","instead","motion","page","copy","scroll","arabic"
   ],"sections":[
@@ -52,7 +52,7 @@
   ]},
   {"file":
    "anti-patterns.md",
-   "hash":"165858444f",
+   "hash":"f2fd3ae01f",
    "tags":[
    "checked","instead","rule","fails","page","text","every","flat"
   ],"sections":[
@@ -72,14 +72,14 @@
    [107,3,"S3. Flat, lifeless surfaces"],
    [113,3,"S4. Glass with no edge, or ornament by habit"],
    [125,3,"S5. Text that cannot be read"],
-   [133,3,"S6. Emoji or stock icons as decoration"],
-   [139,2,"Imagery"],
-   [141,3,"I1. Hand-drawn placeholder art"],
-   [151,3,"I2. Generic stock visuals"],
-   [158,3,"I3. Work that would not sit on the reference page"],
-   [164,3,"I4. Placeholder, lorem or broken frames"],
-   [171,3,"I5. 3D with no job or no light"],
-   [178,3,"I6. Another maker's work"]
+   [134,3,"S6. Emoji or stock icons as decoration"],
+   [140,2,"Imagery"],
+   [142,3,"I1. Hand-drawn placeholder art"],
+   [152,3,"I2. Generic stock visuals"],
+   [159,3,"I3. Work that would not sit on the reference page"],
+   [165,3,"I4. Placeholder, lorem or broken frames"],
+   [172,3,"I5. 3D with no job or no light"],
+   [179,3,"I6. Another maker's work"]
   ]},
   {"file":
    "concept-lessons.md",
@@ -95,10 +95,9 @@
   ]},
   {"file":
    "master-guide-2.md",
-   "hash":"f3c8fb4bc7",
+   "hash":"c2e2971b91",
    "tags":[
-   "checked","never","scrolls","motion","read","shows","site",
-   "transitions"
+   "checked","never","motion","scrolls","read","shows","cursor","site"
   ],"sections":[
    [1,1,"The master guide (part 2: layout, motion, loading, perf…"],
    [10,2,"Layout and adaptive UX"],
@@ -116,18 +115,18 @@
    [99,3,"G32. Seamless page transitions"],
    [110,2,"Cursor, audio and touch"],
    [112,3,"G33. Interactive lerp cursor"],
-   [123,3,"G34. Magnetic controls"],
-   [130,3,"G35. Audio: Web Audio, muted by default"],
-   [140,2,"Loading, pacing and atmosphere"],
-   [142,3,"G36. No preloader curtain"],
-   [155,3,"G37. Visual pacing"],
-   [161,3,"G38. The 60 fps GPU budget"],
-   [172,3,"G39. Mobile gets lighter work"],
-   [180,3,"G40. Grain or vignette"],
-   [188,2,"Tools the guide names, and what you use"],
-   [190,3,"G41. Substitutions (LEDGER 4jg)"],
-   [198,2,"The guide's avoid list, mapped to the never list"],
-   [214,3,"G42. Report"]
+   [124,3,"G34. Magnetic controls"],
+   [131,3,"G35. Audio: Web Audio, muted by default"],
+   [141,2,"Loading, pacing and atmosphere"],
+   [143,3,"G36. No preloader curtain"],
+   [156,3,"G37. Visual pacing"],
+   [162,3,"G38. The 60 fps GPU budget"],
+   [173,3,"G39. Mobile gets lighter work"],
+   [181,3,"G40. Grain or vignette"],
+   [189,2,"Tools the guide names, and what you use"],
+   [191,3,"G41. Substitutions (LEDGER 4jg)"],
+   [199,2,"The guide's avoid list, mapped to the never list"],
+   [215,3,"G42. Report"]
   ]},
   {"file":
    "master-guide-3.md",
@@ -232,7 +231,7 @@
   ]},
   {"file":
    "premium-brand-site.md",
-   "hash":"f55eadc0c9",
+   "hash":"7514383a92",
    "tags":[
    "scene","never","scroll","motion","section","skills","type",
    "web-developer"
