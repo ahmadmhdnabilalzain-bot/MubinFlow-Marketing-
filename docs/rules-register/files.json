@@ -56,7 +56,7 @@
   },
   {
    "id": "evals/account-manager/d32-questions.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "Expected: Reduced scope at the same rate, or timing or ",
@@ -103,7 +103,7 @@
   },
   {
    "id": "evals/account-manager/m11-questions.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "script says refuse or cut scope, short by 18 h. ⏎ ",
@@ -2686,7 +2686,7 @@
   },
   {
    "id": "evals/compositor/d12-questions.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "needs consent you do not have. File: ",
@@ -2754,9 +2754,9 @@
    "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "Why must hair never be cut by a sharp roto line? ⏎ is 90 ",
-    "degrees: crisper. Say it in the pass, add blur if the look ",
-    "must match, or"
+    "Why must hair never be cut by a sharp roto line? ⏎ shutter ",
+    "is 360 degrees: softer. Say it in the pass, add blur if ",
+    "the look must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -45147,7 +45147,7 @@
   },
   {
    "id": "skills/account-manager/SKILL.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "- \"you decide\", \"I don't know\", \"do the photos again\", ",
@@ -45213,12 +45213,11 @@
     "skills/account-manager/examples/field-work-and-reshoot-m",
     "ina-grill.md"
    ],
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "Advice only: not a service we sell. Do not send either ",
-    "message now: no shoot ⏎ missing from the set or must be ",
-    "shot again on another day, it is a"
+    "\"Hello. You said you have no photos. We do not film or ",
+    "photograph at your"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -45265,7 +45264,7 @@
    "kinds": "all",
    "words": [
     "One option, a trade in scope, never a discount, bonus or ",
-    "fee review: ⏎ Never a bare discount."
+    "fee review: ⏎ Never a discount."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -45370,7 +45369,7 @@
   },
   {
    "id": "skills/account-manager/frameworks/commercial-basics.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "when you build a renewal. You do not set prices or sign ",
@@ -45812,7 +45811,7 @@
    "kinds": "all",
    "words": [
     "Causes named, not people; at least one change to a ",
-    "checklist, template"
+    "checklist or template; case"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -46257,12 +46256,12 @@
     "skills/account-manager/playbooks/present-the-plan-and-fi",
     "eld-work.md"
    ],
-   "rules": 4,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "piece, two on a website or logo (4qr); a reshoot is never ",
-    "in it. Done when ⏎ - Client asks \"why not cheaper\": a ",
-    "smaller plan, never a discount."
+    "- Client asks \"why not cheaper\": a smaller plan, never a ",
+    "discount. ⏎ - Non-marketer client: plain words, three ",
+    "options at most."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -46273,7 +46272,7 @@
   },
   {
    "id": "skills/account-manager/playbooks/preview-clock.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "| First preview out | agency | at least 5 days before due ",
@@ -46371,9 +46370,8 @@
    "rules": 8,
    "kinds": "all",
    "words": [
-    "- Never quote or hint at a price (4qq), except the two ",
-    "content packages' ⏎ role's manager, never as a consult: ",
-    "the operations manager for the Project"
+    "- Never quote or hint at a price (5ca). ⏎ role's manager, ",
+    "never as a consult: the operations manager for the Project"
    ],
    "check": "review",
    "reasonKey": "guidance",

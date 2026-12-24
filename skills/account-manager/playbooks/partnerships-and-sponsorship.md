@@ -81,10 +81,10 @@ legal advice.
 
 ## What goes to the Managing Director and to counsel
 
-- **Managing Director** (decides, in writing): any booking or deposit
-  over the client's float limit; the agency's signature on any
-  schedule; the fee and cost of local partners; any remedy (no credit is given).
-  Send exposure in AED, the options and the hour the hold lapses.
+- **Managing Director** (decides, in writing): any risk to us in the client's
+  deal; we book nothing and sign nothing for the client (4so), and no remedy
+  or credit is given. Send exposure in AED, the options and the hour the hold
+  lapses.
 - **Counsel** (reads, advises): every contract and schedule before
   signature; the sponsorship terms (exclusivity, termination, payment,
   data, make-good); creator and entity rules; any

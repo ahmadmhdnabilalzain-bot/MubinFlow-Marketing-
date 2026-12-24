@@ -83,8 +83,8 @@ professional software, check it against the lock list.
   that it used one. Free Resolve stays in reserve for a type of film a
   test shows Blender cannot finish; that is the lead's call, not yours.
   Resolve Studio's Python scripting is a Studio feature [S12], so it is
-  not a route here. What a person does in Premiere, Resolve, Final Cut or
-  After Effects is reached by hand-over: see
+  not a route here. No edit goes to a person; a client's own editor gets files
+  at delivery: see
   [nle seats and routes](frameworks/nle-seats-and-routes.md).
 
 ## What is refused (`not-connected`)

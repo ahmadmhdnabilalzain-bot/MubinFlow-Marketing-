@@ -94,11 +94,10 @@ Open the file the client's words point to, and read it to its end:
   frameworks/shown-document.md)); only you write to the client.
 - Inside a standing release: none. Released by the client (LEDGER 4a),
   never automatic: a change of date or scope; an offer or claim.
-- Never: legal terms; a price figure your price tool did not give (while it
-  says not set, the price is shown before the client pays: never a 0 or
-  "free"); a discount or credit; a reply to a complaint or to a medical,
-  legal or financial question; a promised result; pausing another role's
-  channel (one urgent `stop-rule` escalation to its owner).
+- Never: legal terms; a price figure (it is shown before the client pays,
+  5ca); a discount or credit; a reply to a complaint or to a medical, legal or
+  financial question; a promised result; pausing another role's channel (one
+  urgent `stop-rule` escalation to its owner).
 
 ## Escalate to
 Managing Director: the thresholds in the

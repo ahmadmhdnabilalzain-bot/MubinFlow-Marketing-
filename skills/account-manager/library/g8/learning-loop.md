@@ -35,8 +35,8 @@ A project closes, a campaign ends, or twelve months of a package pass.
 
 ## Quality gate
 
-Causes named, not people; at least one change to a checklist, template
-or price; case approved by the client before it is shown outside.
+Causes named, not people; at least one change to a checklist or template; case
+approved by the client before it is shown outside.
 
 ## Choosing
 

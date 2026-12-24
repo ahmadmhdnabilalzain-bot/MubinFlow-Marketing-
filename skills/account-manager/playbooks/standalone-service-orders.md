@@ -14,14 +14,14 @@ never on our invoice. Scheduling is inside content, with posting rights
 only.
 
 ## Inputs
-The inquiry; the costing analyst's estimate shown as counts and one
-price; the terms of the order; the delivered items.
+The inquiry; the counts from the costing analyst's estimate; the terms of the
+order; the delivered items.
 
 ## Steps
 1. Take the inquiry: short brief, colours, reference links. Missing
    items are asked at once, by date, never guessed. Done when the
    costing analyst has a whole inquiry.
-2. Show the terms (no price beyond the two social packages, 4vf):
+2. Show the terms (no price figure; it is shown before paying, 5ca):
    payment in full in advance, no cancellation, the included rounds of
    clear feedback, more as a new order. Done when the owner has them on
    one screen.

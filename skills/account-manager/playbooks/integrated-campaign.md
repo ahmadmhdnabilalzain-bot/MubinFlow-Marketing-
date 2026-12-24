@@ -22,13 +22,12 @@ owner for every workstream.
   [compliance](../../compliance/SKILL.md), advertiser and creator
   permits).
 - Paid media: performance-lead and ppc-specialist.
-- Out-of-home: see [out-of-home](../../out-of-home/SKILL.md); the agency
-  books through the media owner's own rules.
+- Out-of-home: see [out-of-home](../../out-of-home/SKILL.md); the agency plans
+  and draws it; the client books the space.
 - PR (press release, media list, interviews): no PR specialist on the
-  roster. The client's own PR person or firm, or a named person on the
-  agency side, owns it; you write the integration brief, check every
-  release against the claims and permit rules, and keep its dates in
-  the plan [judgment].
+  roster. The client's own PR person or firm owns it; you write the
+  integration brief, check every release against the claims and permit rules,
+  and keep its dates in the plan [judgment].
 - Timeline: project-manager. Scope: you, with the Managing Director; no
   agent prices anything.
 

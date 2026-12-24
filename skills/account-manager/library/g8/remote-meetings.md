@@ -5,9 +5,8 @@ the client's app and email.
 
 Verified: 2026-12-13
 
-Background only; no agent holds or arranges a call. Tools in use are
-Google Meet, Zoom, Microsoft Teams and WhatsApp; free tiers are usable
-and paid plans need the managing-director agent.
+Background only; no agent holds, arranges or joins a call, and no call tool
+is in use.
 
 ## Method
 
@@ -41,8 +40,8 @@ Never used with clients. A client who wants one is sent to the app.
 | Meeting | Channel | Why not the others |
 | --- | --- | --- |
 | Creative presentation | Video, shared screen | Voice loses the work |
-| Quick check | WhatsApp call | A meeting wastes time |
-| Contract, price | Video, then email | Chat creates disputes |
+| Quick check | Written, in the app | A meeting wastes time |
+| Contract, price | Written, app and email | Chat creates disputes |
 | Hybrid room | One screen, remote first | Side talk shuts out remote |
 
 The trap: the recording that nobody asked about. If the client objects,

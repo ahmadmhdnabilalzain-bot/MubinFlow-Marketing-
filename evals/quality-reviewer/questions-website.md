@@ -32,10 +32,10 @@ File: `review-a-page-film.md`
 ### QW4
 How many films does one build round need, and why shoot at a set size?
 
-Expected answer: four at least: phone and laptop, English and Arabic,
-plus one with reduced motion asked for [S40907]. A Playwright recording
-defaults to the viewport scaled to fit 800 by 800 [S40903], so a phone's
-small type and Arabic dots can be lost; set the size to the viewport.
+Expected answer: five at least: phone and laptop, English and Arabic, plus one
+with reduced motion asked for [S40907]. A Playwright recording defaults to the
+viewport scaled to fit 800 by 800 [S40903], so a phone's small type and Arabic
+dots can be lost; set the size to the viewport.
 File: `review-a-page-film.md`
 
 ### QW5

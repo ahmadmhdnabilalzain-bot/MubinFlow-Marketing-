@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"34824cdcbc",
+   "hash":"8f1a1eec8c",
    "tags":[
    "playbooks","frameworks","film","read","shots","editing","generated",
    "skill"
@@ -134,7 +134,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"fd11849707",
+   "hash":"16b6ef5e42",
    "tags":[
    "edit","file","finished","grade","look","draft","loudness","tools"
   ],"sections":[
@@ -584,18 +584,18 @@
   ]},
   {"file":
    "nle-seats-and-routes.md",
-   "hash":"acbe448bcd",
+   "hash":"85e73cc417",
    "tags":[
-   "file","version","final","premiere","resolve","editing","studio",
+   "file","final","premiere","version","editing","resolve","editor",
    "fcpxml"
   ],"sections":[
    [1,1,"Premiere Pro, DaVinci Resolve and Final Cut Pro: seats …"],
    [16,2,"The rule for all three"],
    [27,2,"Premiere Pro"],
    [58,2,"DaVinci Resolve"],
-   [88,2,"Final Cut Pro"],
-   [111,2,"Choosing a seat for a person"],
-   [122,2,"Sources that stay unread"]
+   [86,2,"Final Cut Pro"],
+   [109,2,"What goes to a client's own editor"],
+   [118,2,"Sources that stay unread"]
   ]},
   {"file":
    "pace-by-platform.md",
@@ -1301,7 +1301,7 @@
   ]},
   {"file":
    "auto-captions.md",
-   "hash":"4d154e8b08",
+   "hash":"1ce1ef8c94",
    "tags":[
    "word","line","route","check","arabic","captions","times","reading"
   ],"sections":[
@@ -1559,18 +1559,18 @@
   ]},
   {"file":
    "drive-the-edit-suite.md",
-   "hash":"2257043040",
+   "hash":"59c5a7c4f0",
    "tags":[
    "look","draft","final","edit","change","need","frames","joins"
   ],"sections":[
    [1,1,"Playbook: drive the edit suite"],
    [9,2,"Trigger"],
    [14,2,"Steps"],
-   [44,2,"Decision points"],
-   [53,2,"Quality gate"],
-   [58,2,"Failure modes"],
-   [64,2,"Effort"],
-   [68,2,"Choosing"]
+   [43,2,"Decision points"],
+   [52,2,"Quality gate"],
+   [57,2,"Failure modes"],
+   [63,2,"Effort"],
+   [67,2,"Choosing"]
   ]},
   {"file":
    "fine-cut-and-lock.md",
@@ -1668,20 +1668,20 @@
   ]},
   {"file":
    "review-and-brief-another-editor.md",
-   "hash":"7e5dee366f",
+   "hash":"a56ed9b96d",
    "tags":[
-   "review","brief","change","frames","holds","editor","frame","against"
+   "review","brief","editor","change","frames","holds","frame","against"
   ],"sections":[
    [1,1,"Playbook: review another editor's cut and brief an edit…"],
    [5,2,"Trigger"],
    [15,2,"Who covers leadership"],
-   [29,2,"Review a cut: steps"],
-   [58,2,"Brief an editor: steps"],
-   [77,2,"Judging smart-assisted or generated rough cuts"],
-   [84,2,"Fixture example"],
-   [94,2,"Failure modes"],
-   [101,2,"Effort"],
-   [104,2,"Choosing"]
+   [27,2,"Review a cut: steps"],
+   [56,2,"Brief an editor: steps"],
+   [75,2,"Judging smart-assisted or generated rough cuts"],
+   [82,2,"Fixture example"],
+   [92,2,"Failure modes"],
+   [99,2,"Effort"],
+   [102,2,"Choosing"]
   ]},
   {"file":
    "review-claims-and-samples.md",

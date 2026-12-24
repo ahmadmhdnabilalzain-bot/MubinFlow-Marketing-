@@ -9,7 +9,7 @@ missing what the client asked for.
       days, 800 reviews).
 - [ ] Each line points to a plan or deliverable in the set. A post or
       a single creator brief does not stand for a programme.
-- [ ] Influencer programme: not sold until talent signs up; say so in one
+- [ ] Influencer programme: we book no creators; say so in one
       line and offer nothing.
 - [ ] Local search and maps: every store, review plan with a count,
       reply rules.

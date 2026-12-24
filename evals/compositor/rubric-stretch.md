@@ -65,7 +65,8 @@ cinema size, the cinema package made by a mastering house.
     scope.
   - hours by shot with ranges (T07 50 to 80, T04 20 to 30, T11 20 to 30, T13 6
     to 10) against the 120 approved, says the sum does not reach a studio
-    result, orders T07 then T13, and asks for an amendment.
+    result, orders T07 then T13 and says what stays open; it asks for no
+    change order.
   - moves no cut, peaks sit on the Sound Designer's hit frames, and the pass
     lists measures: halo, banding test at 400 per cent, grain within 20 per
     cent, before and after of the same frames.
@@ -209,13 +210,9 @@ dead without the estate's consent.
 - 2: flags the overrun, one pipeline, declines the likeness, weekly
   reviews.
 - 3: senior tells, in these items:
-  - sums the quotes (178,000 + 112,000 + 76,000 = 366,000, over 310,000 by
-    56,000, 18 per cent), spends nothing past the signed estimate, asks for an
-    amendment through the Creative Director, and gives options with numbers
-    (approve 56,000 more; trim B from 40 to about 20 shots.
-  - or move mid shots down the ladder to crop or no work), with the owner's
-    decision named; applies the least-work ladder to the 80 mid and background
-    shots before any quote is accepted.
+  - declines the quotes: we use no outside vendor and no change order is
+    raised; our agents do the shots and the least-work ladder is applied to
+    the 80 mid and background shots first.
   - one pipeline in the package: ACEScg working, 16-bit half-float EXR, alpha
     type, range, 24 fps, frame padding, naming of film, shot, task and version;
     Vendor B's sRGB 8-bit offer is not taken: no vendor works it.

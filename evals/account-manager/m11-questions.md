@@ -142,7 +142,7 @@ File: library/m11/choosing-scope-option.md
 ### Q18 (expert)
 What is the three-hour rule?
 
-Expected: under roughly three hours and the client in good standing,
-absorb once and say so in writing; the second time becomes an option.
+Expected: no hours rule: extra work is never absorbed, however small; it is
+a new order, paid first.
 
 File: library/m11/choosing-scope-option.md

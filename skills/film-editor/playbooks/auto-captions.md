@@ -123,7 +123,7 @@ file, not on the burned layer.
 ## Steps
 
 1. Choose the route from the list. Done when it is named with who runs it.
-2. Give the person or the connector the spec: the file and its checksum,
+2. Give the tool or connector the spec: the file and its checksum,
    the language and any second language, the script if one exists, the
    brand names and product terms to spell as given, speaker count, output
    word times in seconds to 3 decimals. Done when nothing is left to ask.

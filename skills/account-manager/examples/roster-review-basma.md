@@ -41,7 +41,7 @@ term are declined in one line: the price is the owner's fixed price.
 One option, a trade in scope, never a discount, bonus or fee review:
 (1) fewer pieces and a monthly dashboard with a self-serve view,
 priced at the owner's fixed price, written updates kept.
-Never a bare discount.
+Never a discount.
 
 ## Notice, ownership, reporting
 

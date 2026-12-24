@@ -207,8 +207,7 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
 
 ### TA09. The moments ahead
 
-- Mastery: knows what is coming in the next 30 days, with moving dates
-  marked,.
+- Mastery: knows what is coming in the next 30 days, with moving dates marked.
 - Proof task: list the moments for the next 30 days from the calendar code and
   compare moving dates with the published sources.
 - Measured by: gulf-calendar-dates tests in packages/engine. Reference:
@@ -230,9 +229,9 @@ Built: 4 rows. Partly built: 8. Not built: 1. Rows: 13.
 
 - Mastery: the weekly brief is as sharp, early and useful as that of a leading
   cultural intelligence team.
-- Proof task: run four weeks of fixture data; three strategists rank the
-  agent's watch against a published trend report.
-- Measured by: a blind ranking by three strategists. Reference: public trend
+- Proof task: run four weeks of fixture data; three blind model readers rank
+  the agent's watch against a published trend report.
+- Measured by: a blind ranking by three model readers. Reference: public trend
   reports from Google Year in Search and TikTok Creative Center, technique
   only.
 - Pass line: the agent's watch is ranked at least equal in 2 of 3 rankings,

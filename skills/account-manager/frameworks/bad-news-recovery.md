@@ -95,9 +95,9 @@ two), stock left 36.
   against cost, so the client corrects the checkout now.
 
 Who decides: the client chooses among the options with its counsel;
-the agency's Managing Director decides any remedy from the agency;
+the agency offers no money remedy and redoes its own fault free;
 you present the sums and a recommendation and offer a factual draft
-for the press. State the sums as at a time (14:10 to 18:36) and say
+for the press. State the sums as at a time (09:40 to 13:15) and say
 what is unknown (orders not yet counted, refunds already issued).
 
 ## Worked mini-example

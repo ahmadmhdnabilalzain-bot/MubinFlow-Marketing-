@@ -27,8 +27,8 @@ Run it yourself first. Each item passes or fails on evidence.
       what its sum buys.
 - [ ] Pieces are named as a client reads them; no price per piece; no
       model, provider or tool is named.
-- [ ] A price stands only where the price tool gives one; else it reads
-      `price not set yet`, never a figure, a 0 or "free".
+- [ ] No price figure, 0 or "free" stands on the page: the price is shown
+      before paying (5ca).
 - [ ] Nothing not sold is offered; extra work is a new order, paid first.
 - [ ] Each tier holds different actions and leaves out something.
 - [ ] Days 1 to 30 hold a foundations track and a growth track; growth

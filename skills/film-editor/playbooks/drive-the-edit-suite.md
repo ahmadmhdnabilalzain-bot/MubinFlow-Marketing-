@@ -19,8 +19,7 @@ stills or a final. The tools and their bounds are in [tools](../tools.md).
 2. Try one change at a time with `edit_try` and one `op` (trim, split,
    order, remove, beat-cut, grade, expose, match, steady, denoise, local,
    look, takes, choose). Each answer gives a before and after sheet and
-   both measures [S19]. Done when you have looked at the sheet, not only
-   at the numbers.
+   both measures [S19]. Done when both measures are read and compared.
 3. Keep the timeline as the single source of truth: positions in
    frames, one picture track, any sound tracks, layers for titles
    [S19]. Save the timeline file after each accepted try.
@@ -52,7 +51,7 @@ stills or a final. The tools and their bounds are in [tools](../tools.md).
 
 ## Quality gate
 
-Every accepted change has a looked-at sheet; every draft is marked; no
+Every accepted change has its measures read; every draft is marked; no
 refused need is faked.
 
 ## Failure modes

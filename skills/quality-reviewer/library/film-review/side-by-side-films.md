@@ -34,10 +34,9 @@ Say what it cannot show.
    same scroll fractions (0, 25, 50, 75, 100 per cent). Write the
    design director's pass first: level, the idea in one sentence,
    the weakest thing ([critique](../../frameworks/the-critique.md)).
-2. The viewer's report on each film, citing question and sureness
-   ([viewer](../../frameworks/reading-the-viewer.md)). You never say
-   you watched; you say "read from the stills at 40 per cent" or
-   "viewer, `motion`: no problem found, 0.8 sure, 03:10 to 03:12".
+2. The code figures and screenshots of each film. You never say you
+   watched; you say "read from the stills at 40 per cent" or "motion
+   figures: no drop, 03:10 to 03:12". No model watches a website (5al).
 3. Only then the web developer's note, and only for facts (grade
    claimed, art ordered, references chosen and why).
 
@@ -67,7 +66,7 @@ film 0 to 2 s" is.
   sets of demands differ, the higher one counts. Faults count in full.
 - A page claiming `agency-scale` must have authored 3D files in the
   build record (glb or gltf). No file, no claim: write the claim as a
-  fault, not a level (see the grade section of the study set above).
+  fault, not a level (say what grade it does reach).
 - The reference sets the direction. A page that copies a reference's
   look, copy or art fails the copied-design stop.
 

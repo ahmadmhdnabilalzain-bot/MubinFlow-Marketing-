@@ -9,7 +9,7 @@ first two matrices are `skill-matrix-web.md` and `skill-matrix-logo.md`.
 
 ## How to read it
 
-The seven fields and the meaning of `built` are the same as in
+The eight fields and the meaning of `built` are the same as in
 `skill-matrix-web.md`: a row is `built` only if its proof could be
 run today, with the tool named, and its pass line read from the
 output. Knowledge in a pack alone is at most `partly built`. Each pass
@@ -73,7 +73,7 @@ marks; gaps of K02, K10 and K11 were corrected. K13 to K18 are new.
   packages/edit/src/refuse-route.ts
 - Taught in: playbooks/when-not-to-composite.md (the rules and the least-work
   order), playbooks/open-the-job.md (triage), frameworks/who-does-the-work.md
-  (bench, person or service); worked refusal in
+  (bench or service); worked refusal in
   examples/sahaab-declined-composite.md.
 - Gap: the suite names what it refuses; no blind decision trial.
 

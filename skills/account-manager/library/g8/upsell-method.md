@@ -56,4 +56,4 @@ time. Every added service goes through the estimate method
 The trap: adding services to raise fees while the first service is
 underperforming. The client sees through it at renewal.
 
-Not legal advice; new work needs a signed change or order.
+Not legal advice; new work is a new order.

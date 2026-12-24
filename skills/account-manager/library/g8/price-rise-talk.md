@@ -27,19 +27,15 @@ this file is how to say it.
    of talent, the added value), and what stays.
 5. Show the value: results since the last rate, in numbers
    ([QBR](qbr.md)).
-6. Offer options: keep the rate with reduced scope; the new rate with
-   more; a later start date or a changed report format at the new rate.
-   Recommend one.
-7. Hold your reservation point; trade in steps
-   ([negotiation moves](negotiation-moves.md)).
-8. Put the agreement in writing: new rate, start date, term.
+6. Put no figure in the talk: only the owner changes a price, and it is
+   shown before the client pays (5ca). Offer scope or timing choices.
+7. Put the agreement on scope in writing.
 
-## Script (fictional Tharwa Advisory; no price is set yet, 5ca)
+## Script (fictional Tharwa Advisory)
 
 "Since March the package has delivered 41 qualified enquiries a month
-against a target of 30. Costs for the specialist team have risen, so from
-1 February the package rises by 10%. To keep your budget, option
-B holds the old price with five fewer social posts a week. Which fits better?"
+against a target of 30. The owner has set a new price from 1 February; you
+see it before you pay. Would you like the same scope or a smaller package?"
 
 ## Choosing
 

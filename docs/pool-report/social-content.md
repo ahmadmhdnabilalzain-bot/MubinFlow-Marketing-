@@ -22,20 +22,20 @@ measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 975 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
-2026-12-24.
+Ingest journal: 1027 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+2026-12-23, 2026-12-24.
 
 ## What it includes
 
-4552 sources, 25190 KB.
+4552 sources, 25185 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 34 | 258 KB |
-| craft | 1597 | 10276 KB |
+| craft | 1597 | 10274 KB |
 | taste | 77 | 230 KB |
-| studies | 2516 | 12584 KB |
-| review-bar | 279 | 1478 KB |
+| studies | 2516 | 12582 KB |
+| review-bar | 279 | 1477 KB |
 | order-steps | 49 | 364 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -47,8 +47,8 @@ Ingest journal: 975 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1796 sources (10657 KB) are common to every service and copied into this one;
-2435 (12842 KB) are shared with some services; 321 (1704 KB) are this
+1796 sources (10653 KB) are common to every service and copied into this one;
+2435 (12841 KB) are shared with some services; 321 (1704 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)

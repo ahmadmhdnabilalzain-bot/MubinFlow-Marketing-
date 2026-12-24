@@ -101,12 +101,11 @@ at most, reading speed aim 14 and at most 17 a second on a phone. File:
 `frameworks/reading-time.md`; `checklists/caption-check.md`.
 
 ### Q14
-What does an After Effects hand-over spec contain?
+What does the client's own editor get at delivery?
 
-Expected: composition size and rate, duration in frames, lock list, brand
-tokens, easing numbers, safe zone, text per language with its hold, the
-return form (alpha render and project folder). File:
-`frameworks/after-effects-and-capcut-routes.md`.
+Expected: the master, clean stems, captions, fonts named and an interchange
+file (OTIO, EDL or FCPXML) with its loss list; nothing comes back and a later
+change is a new order. File: `frameworks/nle-seats-and-routes.md`.
 
 ## Captions with no script
 

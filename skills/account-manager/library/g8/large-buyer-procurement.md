@@ -49,7 +49,6 @@ other figure is the owner's.
 | Route | Fits | Why not the others |
 | --- | --- | --- |
 | Register and bid | Recurring public buyer | Direct approach is closed |
-| Partner with a registered firm | One-off, fast | Cost: margin, control |
 | Decline | Terms put us in breach | A bad contract costs more |
 
 The trap: building the work first and registering later. Without a

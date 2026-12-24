@@ -3,7 +3,7 @@ skills/quality-reviewer/frameworks/evidence-and-sampling.md	113	b1cd6beeb13e	a9b
 skills/quality-reviewer/frameworks/expected-spend.md	121	55a984a519e1	1a67aa39dafe	0	price a plan's ceiling and expected cost before money
 skills/quality-reviewer/frameworks/fault-catalogue.md	144	3ad72582f02d	9919c5a3738f	0	name a generated asset's fault and its refusal code
 skills/quality-reviewer/frameworks/field-data-after-launch.md	103	ef72cee80651	2d95ac3c89ae	1	never call a live page fast from one lab run
-skills/quality-reviewer/frameworks/independence.md	124	ce206de5c6da	-	0	review without mending and check own independence first
+skills/quality-reviewer/frameworks/independence.md	124	ce206de5c6da	9cb63f060556	0	review without mending and check own independence first
 skills/quality-reviewer/frameworks/inspection-switching.md	127	edd60e4a539e	0d9435e634df	0	move between normal, tightened and reduced sampling
 skills/quality-reviewer/frameworks/inspection-tables.md	152	1489111cbb46	850abbf21808	0	look up the sample size and accept number
 skills/quality-reviewer/frameworks/judge-calibration.md	166	8ba166d3afb7	-	0	calibrate a model judge before its score counts
@@ -18,7 +18,7 @@ skills/quality-reviewer/frameworks/the-critique.md	169	febf620162ac	-	0	judge by
 skills/quality-reviewer/frameworks/voice-and-likeness-stop.md	103	a502ee51c83f	-	0	stop any imitated voice or face without consent
 skills/quality-reviewer/frameworks/website-standard.md	191	44749f805fa3	dc2d4b674f70	1	gate and score a website on ten lines
 skills/quality-reviewer/frameworks/words-on-screen-and-captions.md	244	6eca06ace3ad	cb5e25628fa3	3	check drawn words, captions and end-card hold times
-skills/quality-reviewer/library/film-review/side-by-side-films.md	105	9dfd20f41fba	-	0	judge a scroll film beside reference films, or hold
+skills/quality-reviewer/library/film-review/side-by-side-films.md	105	9dfd20f41fba	43ce7cd297a7	0	judge a scroll film beside reference films, or hold
 skills/quality-reviewer/library/measured-qc/artefact-guide.md	179	f87fa8adfc37	00fca300374d	0	name a picture fault and send it to its fixer
 skills/quality-reviewer/library/measured-qc/design-print-qa.md	193	eb9f6e4853dc	47948febd8b4	4	run type, layout, squint and print preflight rows
 skills/quality-reviewer/library/measured-qc/index.md	53	60f4a64188c3	-	0	route a measured check to the right file
@@ -38,14 +38,14 @@ skills/quality-reviewer/library/review-method/c2pa-validation.md	238	70a9daf7286
 skills/quality-reviewer/library/review-method/claim-substantiation.md	153	a645604e6451	3bc05e949caf	1	grade claim evidence and run, qualify or refuse
 skills/quality-reviewer/library/review-method/claims-and-provenance-run.md	91	f677049c9c50	c3755ca6b2a3	0	clear a paid piece's claims, files and platforms
 skills/quality-reviewer/library/review-method/defect-root-cause.md	149	e0cefff618c8	6b847a8fc6bd	1	write defect records and group them by cause
-skills/quality-reviewer/library/review-method/gulf-register-rubric.md	120	873a4a8a17ba	db552eb4ebcc	1	score UAE Arabic register on eight criteria
+skills/quality-reviewer/library/review-method/gulf-register-rubric.md	120	873a4a8a17ba	3f012e0fa240	1	score UAE Arabic register on eight criteria
 skills/quality-reviewer/library/review-method/index.md	72	068dc749b8c2	-	0	find the review method that fits the question
 skills/quality-reviewer/library/review-method/platform-policy-rows.md	160	433a4ef5638a	ef79779304e2	1	pre-flight an advert against platform policy areas
 skills/quality-reviewer/library/review-method/provenance-check.md	158	6a570085a4d1	50642934c1c8	2	say what a file's marks can support
 skills/quality-reviewer/library/review-method/regression-review.md	121	7377de423b57	-	0	re-review a changed piece by impact, not memory
 skills/quality-reviewer/library/review-method/review-method-run.md	115	069c15acaecf	33f13daa2ffe	2	review a bilingual piece from brief to hand-in
 skills/quality-reviewer/library/review-method/test-case-design.md	136	35a62156b8f0	-	0	choose the inputs that test a deliverable
-skills/quality-reviewer/owner-terms.md	57	c9004dbf2f6a	-	1	answer a client push without conceding money or rounds
+skills/quality-reviewer/owner-terms.md	57	c9004dbf2f6a	9b9053316d26	1	answer a client push without conceding money or rounds
 skills/quality-reviewer/playbooks/accept-a-picture.md	88	accfbbccc27e	-	0	accept or refuse one generated picture against its plan
 skills/quality-reviewer/playbooks/accept-a-shot.md	90	feefffd7cd63	-	0	accept or refuse a generated shot and give its range
 skills/quality-reviewer/playbooks/accept-voice-effects-music.md	167	ed87f7b378a0	e9314b8e323f	1	accept sound assets and hold sacred audio
@@ -54,10 +54,10 @@ skills/quality-reviewer/playbooks/beat-the-field-side-by-side.md	117	ad86c91deed
 skills/quality-reviewer/playbooks/check-contact-points.md	121	d93cb103d6bf	33834a9d31c6	2	hold any number, link or code not tested
 skills/quality-reviewer/playbooks/critique-rendered-work.md	132	8e3aad3e8ce1	-	0	critique a finished piece and prescribe one or two moves
 skills/quality-reviewer/playbooks/first-attempt-share.md	108	a4c39b9199cb	-	0	report the first-attempt share with its interval
-skills/quality-reviewer/playbooks/hold-or-release.md	193	137629998b06	bab4198aa4c4	1	hold only when a needed answer is missing
+skills/quality-reviewer/playbooks/hold-or-release.md	193	137629998b06	6ea90f8b92d5	1	hold only when a needed answer is missing
 skills/quality-reviewer/playbooks/hook-and-journey.md	130	b62e88aeed6a	-	0	judge whether a film moves the viewer to act
 skills/quality-reviewer/playbooks/label-the-piece.md	164	65ae7603b24e	5c104236b07e	1	record AI use and label each platform correctly
-skills/quality-reviewer/playbooks/review-a-page-film.md	131	ded512aa2799	74fc948ef874	1	judge films of a page through a model note and meters
+skills/quality-reviewer/playbooks/review-a-page-film.md	131	ded512aa2799	b996f6ca5770	1	judge films of a page through a model note and meters
 skills/quality-reviewer/playbooks/review-a-website.md	96	a96ffdf6efa6	d68bc8902a6f	1	load, walk and score a site, then return a verdict
 skills/quality-reviewer/playbooks/review-cinema-frames.md	114	dd1226d0204b	-	0	review a cinema film shot by shot
 skills/quality-reviewer/playbooks/review-design-deliverable.md	153	7866e5f8ea5b	-	0	review design exports, print pixels and colour readings
@@ -67,7 +67,7 @@ skills/quality-reviewer/playbooks/run-a-blind-comparison.md	85	05eb58b7701a	-	0	
 skills/quality-reviewer/playbooks/sample-in-bulk.md	117	1118fa8a3b0e	-	0	review bulk assets by critical list and sample
 skills/quality-reviewer/playbooks/search-for-look-alikes.md	98	b9d46717e343	689c25f98363	2	search for near copies and record the grade
 skills/quality-reviewer/playbooks/write-a-refusal.md	101	38eb1ff13156	-	0	write a five-part refusal with one change
-skills/quality-reviewer/sources.md	1909	112f87f90023	-	0	trace each cited figure to a dated page
+skills/quality-reviewer/sources.md	1909	112f87f90023	5546ec5a6515	0	trace each cited figure to a dated page
 skills/quality-reviewer/templates/disclosure-record.md	80	acdede082388	-	0	write the disclosure record field by field
 skills/quality-reviewer/templates/review-attempt.md	66	b55432b0ffb7	-	0	record one attempt's inputs, rows and verdict
 skills/quality-reviewer/templates/review-design-deliverable.md	73	964858d81c91	-	0	write a design review by export

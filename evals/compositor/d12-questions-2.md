@@ -82,9 +82,9 @@ Expected answer: Model plus fix, licence read today and the worst frame checked;
 a key needs a screen and full roto is slow. File: `library/h5/matte-job.md`.
 
 ### CD31 (core)
-What solve RMS passes at HD and at 4K?
+What solve RMS passes up to HD?
 
-Expected answer: At most 0.5 px up to HD and 1 px at 4K. File:
+Expected answer: At most 0.5 px. File:
 `library/h5/clean-and-screen-job.md`.
 
 ### CD32 (expert)

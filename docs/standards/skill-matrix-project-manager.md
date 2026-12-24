@@ -37,7 +37,7 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 
 ### PM01. Work breakdown and estimates
 
-- Mastery: breaks a brief into tasks a person or agent can finish,
+- Mastery: breaks a brief into tasks an agent can finish,
   with a range for each and the norm it rests on.
 - Proof task: break the daleel project into tasks and estimate each.
 - Measured by: engine plan-sizing tests; second reader.
@@ -97,7 +97,7 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 
 ### PM04. Status and task state
 
-- Mastery: every task in one state, moved by one person, with a
+- Mastery: every task in one state, moved by one owner, with a
   reason; status reports tie to the log.
 - Proof task: move a task through every state and report the status.
 - Measured by: engine status tests; schedule-check report compare.

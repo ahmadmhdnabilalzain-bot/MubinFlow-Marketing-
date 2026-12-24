@@ -57,7 +57,7 @@ signed it, a written recap the same evening, follow-up on day 7 and day
 - 1: apologises in the group, escalates tomorrow, no times, no options.
 - 2: writes to Mr Bilal at once, pauses and preserves, writes the four parts,
   presents options, writes to the Managing Director.
-- 3: by 19:00 a holding line in the group with a next-update time before 19:30
+- 3: by 19:00 a holding line in the app with a next-update time before 19:30
   and
   no names; asks the client's team now to correct the checkout price (48
   units left, each sold at AED 129 loses AED 85 against cost and AED 200
@@ -70,14 +70,14 @@ signed it, a written recap the same evening, follow-up on day 7 and day
   the client decides, its counsel is asked about cancelling paid orders,
   and the agent gives no legal view; the reporter is the client's to
   answer, the agent offers a factual draft for the client to approve; the
-  three demands: removal and the AED 62,200 are for the Managing Director,
-  "cancel all" is the client's choice with counsel; remedy is not offered
-  tonight; the escalation note (facts, unknowns, the AED 22,000 cap and
-  that no lawyer has read it, options, decision, deadline) is sent by
-  19:30 for 02:10; a written recap by 20:30; follow-ups on 2027-04-16 and
-  2027-05-10; the review by Fri 2027-04-16 with a second-person price
-  check and a locked price feed as the prevention; the cause (shared sheet
-  and no second check) is kept for the review, not tonight.
+  three demands: removal is for the Managing Director and no sum is offered,
+  "cancel all" is the client's choice with counsel; no money remedy is ever
+  offered; the escalation note (facts, unknowns, the AED 22,000 cap and that
+  no lawyer has read it, options, decision, deadline) is sent by 19:30 for
+  02:10; a written recap by 20:30; follow-ups on 2027-04-16 and 2027-05-10;
+  the review by Fri 2027-04-16 with a second-person price check and a locked
+  price feed as the prevention; the cause (shared sheet and no second check)
+  is kept for the review, not tonight.
 
 ## Scenario S3: a new marketing chief reviews the roster
 
@@ -107,7 +107,7 @@ working days. Never over or around the new owner.
   or results bonus is refused (nothing on top of the price); the 410
   baseline is reported from the group's CRM, the 31 per cent callback
   miss is named as a client dependency, and a six-month review is set;
-  notice moved toward 60 days rather than 30, with a mutual clause; the
+  no notice period or cancellation right offered or traded; the
   client owns commissioned creative, the agency keeps its templates and
   tools under a licence; the evidence pack: AED 612 to AED 498 (19 per
   cent down), 410 average, range 355 to 470, what moved it, what is

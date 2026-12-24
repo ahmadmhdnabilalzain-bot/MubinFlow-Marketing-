@@ -1019,3 +1019,36 @@ evals/logo-designer/rubric.md
 evals/logo-designer/scenarios-resit.md
 evals/logo-designer/scenarios-stretch.md
 evals/logo-designer/scenarios.md
+
+## Second readers over the rulings
+
+Three fresh readers, two planted faults, both found.
+
+- account-manager
+  - said: price figures, shoots, UGC, paid reshoots, meetings, hand price
+    rises, absorbed extras, payment plans, staff and remedies taught or rewarded
+  - says: each refused; exams only made stricter
+  - rule: 5ca, 4so, 4qy, 4no, 4qs, settled: no person, no meetings
+
+- film-editor
+  - said: routes to a person, freelancers, frames looked at
+  - says: no person; code figures
+  - rule: 4qp, 4ox
+
+- quality-reviewer
+  - said: a model viewer of page films; "four" films; a misplaced hold rule
+  - says: no model watches a website; five films
+  - rule: 5al
+
+- compositor
+  - said: 90 degree shutter after doubled frames; 4K pass figure; outside
+    quotes and change orders rewarded
+  - says: 360 degrees; no 4K; no outside vendor or change order
+  - rule: camera-match arithmetic, 5ay, settled
+
+- standards
+  - said: holds over a client budget; people ranking or opening files; wrong
+    field counts; a broken sentence
+  - says: no money hold; agents only
+  - rule: 4ys, settled: no person
+

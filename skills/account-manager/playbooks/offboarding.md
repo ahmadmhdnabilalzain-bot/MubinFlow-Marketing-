@@ -57,8 +57,8 @@ onboarding, and the licence record for assets
 4. **Settle the month.** Take the month position: fees invoiced and paid,
    media spend, hours used against the pool. State the
    amount due or owed in AED (no VAT is charged), and
-   the due date. Done when the figures match the ledger and the
-   owner has the proposal for any write-off.
+   the due date. Done when the figures match the ledger and nothing is written
+   off or waived.
 5. **Hand back access, in this order.** List every platform from the
    onboarding access list: ad accounts, analytics, tag manager, pages
    and profiles, search console, domain and hosting, email and CRM,
@@ -129,8 +129,7 @@ onboarding, and the licence record for assets
 ## Output
 
 The close pack, the final report and the handover list, shown to the
-client in the app's inbox. Offers, credits and deletions of live data
-wait for the owner.
+client in the app's inbox. Deletions of live data wait for the owner.
 
 ## Choosing
 

@@ -9,9 +9,9 @@ shape is the one in `skill-matrix-web.md`; read its "How to read it".
 
 ## How to read it
 
-Seven fields per row: Mastery, Proof task, Measured by, Pass line,
-State, Backed by, and Gap for any row not built. `built` means a proof
-could be run today with the tool named and its pass line read from the
+Eight fields per row: Mastery, Proof task, Measured by, Pass line,
+State, Taught in, Backed by, and Gap for any row not built. `built` means a
+proof could be run today with the tool named and its pass line read from the
 output. Knowledge in a pack alone is at most `partly built`.
 Reference standards are public methods, read for technique only.
 

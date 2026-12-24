@@ -148,9 +148,9 @@ s. File: `library/h5/camera-match.md`
 The frame rate is doubled by added frames and the shutter was 180 degrees. What
 is the look and what do you do?
 
-Expected answer: Each new frame keeps the old exposure, so the effective shutter
-is 90 degrees: crisper. Say it in the pass, add blur if the look must match, or
-accept it. File: `library/h5/camera-match.md`
+Expected answer: Each new frame keeps the old exposure, so the effective
+shutter is 360 degrees: softer. Say it in the pass, add blur if the look must
+match, or accept it. File: `library/h5/camera-match.md`
 
 ### Q20 (expert)
 A phone shot has a fast pan. Which order of fixes and why?

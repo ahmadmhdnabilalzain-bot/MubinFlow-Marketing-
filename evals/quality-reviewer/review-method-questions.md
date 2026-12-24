@@ -53,7 +53,7 @@ the maker.
 File: `library/review-method/regression-review.md`
 
 ### RM7 (core)
-Name the eight fields of a defect record.
+Name the fields of a defect record.
 
 Expected answer: Place, evidence, expected (the brief or spec row), actual,
 tier, code, one change, owner and how found.

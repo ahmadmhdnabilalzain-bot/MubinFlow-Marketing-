@@ -63,9 +63,8 @@ Specialists replace these with their own numbers; they are not rates.
 
 ## Triage when the team is full
 
-Rank requests by cost of delay against goal. Do, defer, decline or
-re-price: say which to the client, with a date, in writing. Never hide
-the queue; show the order.
+Rank requests by cost of delay against goal. Do, defer or decline: say which
+to the client, with a date, in writing. Never hide the queue; show the order.
 
 ## Worked example: Daleel annual-contract page, phased
 

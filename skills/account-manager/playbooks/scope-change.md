@@ -11,8 +11,7 @@ work for a sister company, "while you are at it".
 
 ## The rules that bind this playbook
 
-- Never quote or hint at a price (4qq), except the two content packages'
-  told prices.
+- Never quote or hint at a price (5ca).
 - There are no new orders that carry a price and no manual price
   adjustment (4qy). A request outside the signed scope is a new order
   the client places, priced from the set price list when the owner sets

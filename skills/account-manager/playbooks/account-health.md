@@ -98,7 +98,7 @@ renewal outcome in the CRM.
 - Upselling to an unhappy client. Detect: a proposal in the same month as a
   missed target.
 - Treating renewal as a date, not a project.
-- Discounting without a trade. Detect: a lower fee with the same scope.
+- Discounting at all. Detect: a lower fee on any account.
 
 For the client's open work and what is blocked, read `artifact_read`,
 part `hot-list`: a blocked task with a client-side reason is an input

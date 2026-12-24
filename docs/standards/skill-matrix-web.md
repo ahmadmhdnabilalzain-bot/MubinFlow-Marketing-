@@ -415,8 +415,8 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Proof task: export the token set and ten components to a design file format,
   and a clickable prototype of the booking flow.
 - Measured by: opening the files in a design tool; a round-trip test.
-- Pass line: a designer opens the files with all tokens as variables and edits
-  one colour; the site rebuilds with the change.
+- Pass line: the files open with all tokens as variables; one colour is edited
+  and the site rebuilds with the change.
 - State: not built
 - Taught in: playbooks/design-to-dev-handoff.md,
   frameworks/brand-and-art-direction.md
@@ -702,4 +702,4 @@ Built: 2 rows. Partly built: 24. Not built: 8. Rows: 34.
 - Backed by: packages/site-deploy/src/handover.ts,
   packages/site-deploy/src/backup.ts,
   skills/web-developer/playbooks/monitor-and-maintain.md
-- Gap: fakes only; no scheduled monthly run exists.
+- Gap: fakes only.

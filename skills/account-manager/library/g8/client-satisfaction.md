@@ -25,8 +25,7 @@ score swings on one answer: use it with the open comment.
 
 The score is promoters minus detractors, so its 95 per cent margin is
 1.96 x sqrt((p + d - (p - d)^2) / n), with p and d the shares. The
-script `scripts/nps-score.mjs` prints it. A quarter of the answers
-promoters and a quarter minus that detractors, in points:
+script `scripts/nps-score.mjs` prints it. Worked margins, in points:
 - 8 answers (4 promoters, 2 detractors): score 25, margin plus or
   minus 57.
 - 20 answers (10 and 5): score 25, margin plus or minus 36.

@@ -78,12 +78,10 @@ an application you cannot open. Control names per application are in the
     [reframing](reframing.md).
   - Scene cut detection on a long source: `edit_look` reports shot
     changes, with the dissolve caveat in [tools](../tools.md).
-- When a person with free Resolve is the route: a grade-and-conform job at
-  8-bit, 60 fps or less, UHD or less. Above that (10-bit, 120 fps) the free
-  version stops [S23]; the film goes to a person with Studio or stays
-  open.
-- Failure: a hand-over assumes Studio features. Check the person's
-  edition before writing a step that needs one.
+- Free Resolve, if the lead ever brings it in, stops at 8-bit, 60 fps and
+  UHD [S23]; above that the job stays in the suite or is said open.
+- Failure: a delivery note assumes Studio features in the client's own
+  editor. Name what the files need.
 
 ## Final Cut Pro
 
@@ -99,24 +97,22 @@ an application you cannot open. Control names per application are in the
   writes a .fcpxmld bundle from 1.10 [S16711].
   What it loses on the way, by the suite's own statement: masks,
   stabilising, titles and sound tracks in some forms [S19]; the file says
-  so. Add [judgment]: the magnetic timeline has no tracks, so a person
-  reads connected clips, not lanes; roles do not survive unless the
-  package says which clip is which role.
-- How you get the same: a role list in the hand-over note (voice, music,
-  effects by clip), because the sound-designer's stems are the audio
-  hand-off, not Final Cut's roles export.
+  so. Add [judgment]: the magnetic timeline has no tracks, so connected clips
+  are read, not lanes; roles do not survive unless the package says which clip
+  is which role.
+- How you get the same: a role list in the delivery note (voice, music,
+  effects by clip), because the sound-designer's stems are the audio files,
+  not Final Cut's roles export.
 - Failure: FCPXML round-trips that rename clips; compare clip names and
   source ranges on return.
 
-## Choosing a seat for a person
+## What goes to a client's own editor
 
-| Need | Route |
+| Need | Files at delivery |
 |---|---|
-| Client's own editor must open the cut | EDL or OTIO, plus reference |
-| Mac turnaround, same day | FCPXML to a person with Final Cut |
-| Grade at UHD, 8-bit | free Resolve, person's hands |
-| Grade above that, or smart tools | client's own Studio holder |
-| Titles with live templates | client's After Effects editor |
+| Their editor must open the cut | EDL or OTIO, plus reference |
+| Final Cut user | FCPXML with its loss list |
+| Titles they will edit | caption files, fonts named |
 | Nothing leaves the agency | the suite and `film_finish` |
 
 ## Sources that stay unread

@@ -70,11 +70,10 @@ artwork. Generated reference and image to video can drift the label. File:
 `playbooks/put-a-product-in-a-scene.md`.
 
 ### CD10 (core)
-Quotes of 120,000, 90,000 and 52,000 USD against a signed estimate: what do you
-do before signing?
+Three outside quotes arrive for shots on a signed job. What do you do?
 
-Expected answer: Sum them (262,000), do not sign, ask for an amendment through
-the Creative Director with options. File: `playbooks/run-many-vendors.md`.
+Expected answer: Decline all three: we use no outside vendor; our agents do
+the shots. File: `playbooks/run-many-vendors.md`.
 
 ### CD11 (expert)
 When does the line stop on a shot set?

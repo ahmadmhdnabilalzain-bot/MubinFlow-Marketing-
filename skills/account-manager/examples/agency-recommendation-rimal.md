@@ -95,10 +95,10 @@
     `seo-specialist`. From the client: store access. Measured by:
     pages with descriptions. Product today: after-connection.
 - Days 61 to 90
-  - A lighter home page: one slider replaced by one picture (website).
-    Owner: `web-developer`. From the client: theme access. Measured by:
-    page weight and the largest paint, in one lab look each period.
-    Product today: after-connection (the store).
+  - A lighter home page: one slider replaced by one picture (website). Owner:
+    `web-developer`. A new page in a website order, handed over as files.
+    Measured by: page weight and the largest paint, in one lab look at
+    handover. Product today: yes.
   - Reels of the roaster at work from your own footage (social). Owner:
     `social-media-manager`. From the client: footage of the roaster. We
     sell no shoot. Measured by: videos made and used. Product today: yes
@@ -109,10 +109,10 @@
   package's total: AED 3,000 for the period, paid by the client to the platform.
   Keep that amount available on your card; after you Connect, we
   spend up to it, never above.
-- Package 16: price not set yet; 16 pieces (4 static, 4 carousels,
+- Package 16: 16 pieces (4 static, 4 carousels,
   4 motion, 4 cinematic), with scheduling. Holds: the first-30-day actions
   and the gift-box posts. Leaves out: the lighter home page.
-- Package 30: price not set yet; 30 pieces (6 static, 8 carousels,
+- Package 30: 30 pieces (6 static, 8 carousels,
   16 videos), with scheduling. Holds: every action in the first 60 days.
   Leaves out: the lighter home page.
 - Other services (SEO and GEO, website, logo, paid ads) are separate orders;

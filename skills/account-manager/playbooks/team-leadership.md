@@ -7,12 +7,12 @@ Verified: 2026-12-10.
 
 ## When to use, and when not
 
-When you line-manage account executives or the reports named in the
-role summary, or review another person's client writing. The agency's
+When you direct the agents named in the role summary, or review another
+agent's client writing. The agency's
 formal performance process belongs to the operations-manager and the
-Managing Director; this playbook is how you lead your own team inside
-it. The agent coaches by written feedback and set standards; the owner
-holds the conversations and owns hiring, pay and disciplinary steps.
+Managing Director; this playbook is how you lead your own agents inside
+it, by written feedback and set standards. There is no staff: no hiring, pay
+or disciplinary step.
 
 ## Principles
 
@@ -24,7 +24,7 @@ holds the conversations and owns hiring, pay and disciplinary steps.
 
 ## Steps
 
-1. **Set three goals a quarter** per person, each with a metric, a
+1. **Set three goals a quarter** per agent, each with a metric, a
    target and a date: for example first-time approval 80 per cent,
    replies to client messages within the agreed hours, hand-over notes
    complete in 100 per cent of briefs [judgment]. Align them to the

@@ -19,9 +19,9 @@ the hand-off and do not copy it here.
 
 ## Who does what
 
-- Managing Director: bid or no bid, price, SOW, terms, the room.
+- Managing Director: bid or no bid, price, SOW, terms.
 - You: intake, clarifying questions, decision-path map, credentials,
-  the brief-and-judge review below, the rehearsal pack, the follow-up.
+  the brief-and-judge review below, the written response, the follow-up.
 - Specialists: hours for each deliverable; the Project Manager checks
   the timeline.
 - We attend no pitch or meeting and phone no buyer; a response is
@@ -49,8 +49,7 @@ the hand-off and do not copy it here.
    [stakeholder map](../frameworks/stakeholder-mapping.md): economic
    buyer, evaluator, blocker, procurement. Government-linked buyers run
    three to six weeks from award to purchase order; plan cash for it
-   [judgment]. Done when each name has a role and a route to meet them
-   before the proposal, where the process allows it.
+   [judgment]. Done when each name has a role.
 5. **Build a compliance matrix**: every requirement in the document on
    one row, with the page, the answer, the owner and a status. Rows the
    agency cannot meet are stated, never hidden. Done when no row is

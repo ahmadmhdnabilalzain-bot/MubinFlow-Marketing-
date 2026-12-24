@@ -69,7 +69,7 @@ No Premiere Pro, Resolve Studio, Final Cut Pro or After Effects seat (LEDGER
 ## Definition of done
 `rough-cut`: every shot row has asset, in, out and the reason for the
 take; the first two seconds, beats and end are written; the length is
-within half a second of the plan; every join is looked at frame by frame;
+within half a second of the plan; every join is checked in the code figures;
 the checklist passes on evidence. `video-deliverable`: built from the
 signed rough cut and the passes; every file probed; the final film audit
 passes; every cover and version exists; captions are checked.

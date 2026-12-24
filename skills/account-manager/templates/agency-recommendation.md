@@ -6,10 +6,8 @@ the managing-director; then the client reads it, chooses a package
 and pays on the order page (the one acceptance). Built from the signed
 `client-brief`, `research-dossier`, `cost-model`, strategy, calendar
 and the signed assessments chosen for this client, all listed in
-`Built from`. A social-media client is offered two packages (16 and 30
-pieces, each at the price tool's figure or `price not set yet`, no VAT
-charged), taken from the one
-planned calendar. Read
+`Built from`. A social-media client is offered two packages (16 and 30 pieces,
+no price figure), taken from the one planned calendar. Read
 by the client: plain words. No result is guaranteed.
 
 ```
@@ -78,10 +76,8 @@ by the client: plain words. No result is guaranteed.
     measured: the plan with its reasons and counts, no price, and one
     line that prices follow.
   - Services apart from content (SEO and GEO, website, logo, paid
-    ads): one line each with its plain name and,
-    as its price, `price not set yet`: only the two
-    social packages' prices may be told; every
-    other price is held, and scheduling is inside the content package.
+    ads): one line each with its plain name and no figure; the price is
+    shown before paying (5ca). Scheduling is inside the content package.
     We never host a site and never put it on a host: the client gets the zip
     and the guide, and we answer questions in the chat (4qt, 4rz).
     Email and WhatsApp campaigns are not offered.

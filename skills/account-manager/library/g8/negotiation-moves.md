@@ -56,7 +56,7 @@ mean "I hear you"; get it in writing before you rely on it.
 | Emotional, angry buyer | Label, then ask | Facts first inflame |
 | Many rounds, drift | Summarise, set a date | Open talk costs margin |
 
-The trap: negotiating against yourself, offering a lower number before
-the client has countered.
+The trap: negotiating against yourself, moving the price at all: it is fixed;
+only scope or timing moves.
 
 Not legal advice. Moves are tools, not tricks; never deceive.

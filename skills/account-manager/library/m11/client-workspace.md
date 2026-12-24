@@ -42,9 +42,8 @@ the vendor page on the day.
    Approved, Reports, Contracts (agency-only unless the client signs
    there). Done when the client's name is not in any file name that
    could be shared.
-2. Access by role: client approver edits Drafts comments only
-   (Commenter); client staff view; agency staff edit; nobody has the
-   link open to anyone.
+2. Access by role: client approver comments on Drafts only (Commenter); client
+   staff view; agency staff edit; nobody has the link open to anyone.
 3. A named owner on the agency side and a named admin on the client
    side. Done when both are written in the Brief folder.
 4. A welcome note: what each folder is for and the approval route.

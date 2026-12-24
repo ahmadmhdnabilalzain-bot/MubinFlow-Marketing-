@@ -244,7 +244,7 @@ Built: 3 rows. Partly built: 10. Not built: 0. Rows: 13.
 - Measured by: watch tests; queue and runner tests.
 - Pass line: a quiet day finds nothing; each cause is found and raised
   once; a failed send retries without raising again; no secret or
-  client word reaches a log; a unit over a client's budget is held.
+  client word reaches a log; a unit over its estimate runs and is flagged.
 - State: partly built
 - Backed by: packages/watch/src/rules.ts,
   packages/watch/src/alerts.ts,

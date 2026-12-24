@@ -35965,22 +35965,6 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-operations-manager.md:87",
-   "file": "docs/standards/skill-matrix-operations-manager.md",
-   "line": 87,
-   "words": [
-    "never stops a client's paid order (4ys); our own test runs ",
-    "stop at"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "docs/standards/skill-matrix-operations-manager.md:107",
    "file": "docs/standards/skill-matrix-operations-manager.md",
    "line": 107,
@@ -36403,12 +36387,12 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-project-manager.md:258",
+   "id": "docs/standards/skill-matrix-project-manager.md:259",
    "file": "docs/standards/skill-matrix-project-manager.md",
-   "line": 258,
+   "line": 259,
    "words": [
-    "- Pass line: every client's paid order runs and is never ",
-    "held for money, and"
+    "- Pass line: every unit runs whatever its cost, never held ",
+    "for money, and"
    ],
    "kinds": "all",
    "check": "review",
@@ -36419,11 +36403,10 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-project-manager.md:261",
+   "id": "docs/standards/skill-matrix-project-manager.md:262",
    "file": "docs/standards/skill-matrix-project-manager.md",
-   "line": 261,
+   "line": 262,
    "words": [
-    "fails with its cause; a client sees only its own rows, ",
     "never another's."
    ],
    "kinds": "all",
@@ -37232,9 +37215,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trend-analyst.md:238",
+   "id": "docs/standards/skill-matrix-trend-analyst.md:237",
    "file": "docs/standards/skill-matrix-trend-analyst.md",
-   "line": 238,
+   "line": 237,
    "words": [
     "- Pass line: the agent's watch is ranked at least equal in ",
     "2 of 3 rankings,"
@@ -37248,9 +37231,9 @@
    ]
   },
   {
-   "id": "docs/standards/skill-matrix-trend-analyst.md:293",
+   "id": "docs/standards/skill-matrix-trend-analyst.md:292",
    "file": "docs/standards/skill-matrix-trend-analyst.md",
-   "line": 293,
+   "line": 292,
    "words": [
     "Arabic in Latin letters stops and is never read as a pass; ",
     "a plain Arabic"
@@ -39508,20 +39491,6 @@
    "line": 12279,
    "words": [
     "\"Checklist: the standard an internal brief must...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/line-audit-generated.test.mjs",
-    "tools/line-audit.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:12380",
-   "file": "org/knowledge-pool.json",
-   "line": 12380,
-   "words": [
-    "\"Advice only: not a service we sell. Do not send...\","
    ],
    "kinds": "all",
    "check": "code",
@@ -45035,9 +45004,9 @@
    ]
   },
   {
-   "id": "skills/account-manager/checklists/client-facing-pages.md:18",
+   "id": "skills/account-manager/checklists/client-facing-pages.md:17",
    "file": "skills/account-manager/checklists/client-facing-pages.md",
-   "line": 18,
+   "line": 17,
    "words": [
     "- [ ] Prices of other agencies are never quoted or ",
     "compared."
@@ -45051,9 +45020,9 @@
    ]
   },
   {
-   "id": "skills/account-manager/checklists/client-facing-pages.md:21",
+   "id": "skills/account-manager/checklists/client-facing-pages.md:20",
    "file": "skills/account-manager/checklists/client-facing-pages.md",
-   "line": 21,
+   "line": 20,
    "words": [
     "author; the Account Manager never lets it through to be ",
     "fixed later."
@@ -45293,21 +45262,6 @@
    "words": [
     "- [ ] Each of the three things points to at least two ",
     "finding ids, one"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/account-manager/checklists/recommendation-checks.md:31",
-   "file": "skills/account-manager/checklists/recommendation-checks.md",
-   "line": 31,
-   "words": [
-    "`price not set yet`, never a figure, a 0 or \"free\"."
    ],
    "kinds": "all",
    "check": "review",

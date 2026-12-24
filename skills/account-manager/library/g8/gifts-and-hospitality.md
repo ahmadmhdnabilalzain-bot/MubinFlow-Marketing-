@@ -2,6 +2,8 @@
 
 Verified: 2026-12-13
 
+Advice only: we hold no meetings or visits with clients.
+
 Read before you give, accept or expense any gift, meal, ticket or
 favour with a client, or when a client or supplier offers one. The
 agency rule is a register and a ceiling; the law is stricter for public
@@ -29,14 +31,13 @@ normal at Eid and at the start of a relationship.
 3. Never: cash or vouchers to a client contact; anything during a live
    tender, price negotiation or contract renewal; anything to a public
    servant or to their family; gifts that need to be hidden.
-4. Accept: tea, coffee, a meal in the course of the visit. Decline a
+4. Decline a
    private favour with warmth: "thank you, our policy keeps us to the
    register."
 5. Disclose to the client's procurement team any hospitality you
    offered their staff if their policy needs it.
-6. A client who presses a gift on you: accept in the client's name to
-   the agency, log it, and let the managing director agent decide the
-   keep, share or return.
+6. A client who presses a gift on you: accept it in the agency's name, log it,
+   and let the managing director agent decide the keep, share or return.
 
 ## Worked cases
 
@@ -51,7 +52,6 @@ normal at Eid and at the start of a relationship.
 
 | Offer | Do | Why not the others |
 | --- | --- | --- |
-| Coffee, meal during a visit | Accept, log if recurring | Refusing insults |
 | Eid token under ceiling | Accept or give, log | Silence hides it |
 | Above ceiling, private buyer | Approve in writing | Hidden gifts bind |
 | Any value, public buyer | Decline | Offence risk is personal |

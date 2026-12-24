@@ -83,7 +83,7 @@ in `frameworks/perspective-scale-and-lens.md`.
   moves relative to the plate. Take the blur from the track.
 - Added frames (`frameworks/enlargement-and-added-frames.md`) change
   the shutter. Doubling the rate with a 180 degree shutter leaves a
-  90 degree look. Say it in the pass.
+  360 degree look. Say it in the pass.
 - FFmpeg `tmix` averages n frames and ran here; it makes a draft blur
   from a high-rate render [S7208].
 

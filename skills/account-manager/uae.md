@@ -14,7 +14,8 @@ culture scores, so none are quoted here.
 
 Advice only for client relations: we hold no meetings or visits with
 clients; all contact is written.
-- Match seniority in writing: a senior person answers the owner.
+- Match seniority in writing: the reply to an owner is as formal as their
+  message.
 - Use titles and honorifics ("Dr Reem", "Sheikh", "Eng.") until invited
   otherwise; spell names as the person writes them.
 - In a family-owned business one person often decides, outside the first

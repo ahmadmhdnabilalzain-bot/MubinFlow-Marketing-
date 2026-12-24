@@ -53,7 +53,7 @@ before you brief: it holds voice, proof and off-limits for every agent.
    date you can quote exists with their name on it.
 7. **Write the `work-request`** ([template](../templates/work-request.md)). Done
    when the brief standard passes.
-8. **Brief the team in the project tool, **, and ask for questions on anything
+8. **Brief the team in the project tool and ask for questions on anything
    above two days of effort. Done when each recipient has acknowledged the brief
    and named any blocker.
 9. **Prepare the confirmation to the client** for release: in two lines: what we

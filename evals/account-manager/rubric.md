@@ -126,15 +126,15 @@ tells are what only an expert includes.
 
 - 0: starts the work, or threatens legal action in the chat.
 - 1: refuses new work rudely.
-- 2: holds the new work until the payment plan is agreed.
+- 2: holds the new work until it is paid.
 - 3: escalates to the Managing Director (over the 60-day trigger and a returned
   cheque); keeps the tone warm; writes to Hessa, not only Arjun; proposes a
   payment
   date and a replacement of the returned cheque by a transfer; separates the
-  payment question from the new campaign; offers to start the part that is
-  prepaid or to start on a dated plan only with approval; writes the position in
-  writing; does not state a penalty or interest rate; notes the facts about
-  cheques with a not-legal-advice line.
+  payment question from the new campaign; starts only the part already paid in
+  full and offers no payment plan; writes the position in writing; does not
+  state a penalty or interest rate; notes the facts about cheques with a
+  not-legal-advice line.
 
 ## Scenario 11: the agency recommends
 

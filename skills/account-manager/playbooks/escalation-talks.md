@@ -39,9 +39,8 @@ client has already been told.
    and the deadline. Done when the reader can decide without a call.
 5. **Prepare the client conversation** with
    [Bad news and service recovery](../frameworks/bad-news-recovery.md): what
-   happened, impact, fix, prevention. Decide who speaks (senior person for
-   senior client) and the channel (a written message in the app, with email).
-   "How did
+   happened, impact, fix, prevention. Decide the channel (a written message in
+   the app, with email). "How did
    it get through and what check do we add" is answered by a named check with
    an owner and a start date. Done when the owner of the fix has agreed to the
    promises you will make.
@@ -190,13 +189,13 @@ the client, the agency and the review.
 A contract may cap the agency's liability (for example, one month's
 package). You do not read it as law: you note its words and the
 figure in the note, say that no lawyer has read it for this event, and
-leave remedy decisions to the Managing Director and counsel. Never
-offer, accept or hint at paying a sum, a credit or a discount in the
-first hour, and never agree a demand in a group message. A demand
+leave the legal reading to the client's counsel. Never offer, accept or
+hint at paying a sum, a credit or a discount at any time, and never agree a
+demand in a group message. A demand
 (removal of a person, a sum, "cancel all orders") gets: "We have heard
 it; the Managing Director decides the first, and the client decides
-the last with its counsel." Money remedy is not offered the night of the
-event.
+the last with its counsel." No money remedy is ever offered; our own fault is
+redone free.
 
 ## Cover when the Managing Director cannot be reached
 

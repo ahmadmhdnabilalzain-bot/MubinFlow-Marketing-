@@ -21,11 +21,8 @@ milestones).
 - **Project fee**: a fixed price for a defined output. Risk: scope creep.
   Controls: change control. Our orders are paid in full in advance, with no
   deposit or milestone (4qs).
-- **Performance fee** (a share of results, a bonus per lead): aligns incentives
-  but needs a trusted metric. Agree the baseline, the data source (client's CRM
-  wins), the cap, the period and the dispute route before work starts. Never
-  accept a fee tied to a metric the agency cannot influence alone without a
-  floor package [judgment].
+- **Performance fee** (a share of results, a bonus per lead): refused, with
+  any at-risk fee. Nothing is charged on top of the fixed price.
 - **Media budget** is separate from the fee. Say whether the client pays the
   platforms directly (preferred: the client owns the ad accounts) or via the
   agency, and who bears currency and tax costs.

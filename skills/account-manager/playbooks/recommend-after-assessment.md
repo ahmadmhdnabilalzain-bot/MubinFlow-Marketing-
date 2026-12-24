@@ -1,8 +1,7 @@
 # Playbook: the agency recommends, after assessing a client
 
-> Only the two content packages' prices below are told; every other price
-> is held (LEDGER 4qq, 4wn). Paid in full in advance, no deposit; nobody
-> sets or adjusts a price by hand.
+> No price figure is stated, the two content packages included: the price is
+> shown before the client pays (5ca). Paid in full in advance, no deposit.
 
 Verified: 2026-12-14
 
@@ -33,9 +32,7 @@ this path.
 ## Social media: two packages from one plan
 
 The calendar was planned once, for the 30-piece month. You do not
-re-plan. You offer two packages, counted per period, at the prices the
-price tool gives (plain AED, no VAT is charged, LEDGER 4io, 4wn; while
-it says not set, write `price not set yet`):
+re-plan. You offer two packages, counted per period, with no figure (5ca):
 
 - **Package 1, 16 pieces per period**: 4 static posts, 4
   carousels, 4 motion-graphics reels and 4 cinematic reels.

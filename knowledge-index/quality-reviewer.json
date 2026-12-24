@@ -1142,20 +1142,20 @@
  {"dir":"library/film-review","files":[
   {"file":
    "side-by-side-films.md",
-   "hash":"c536298299",
+   "hash":"429fc6325b",
    "tags":[
-   "film","page","reference","stills","claimed","frameworks","round",
-   "critique"
+   "film","page","reference","stills","claimed","round","critique",
+   "frameworks"
   ],"sections":[
    [1,1,"Critique a scroll film beside reference films"],
    [12,2,"What a scroll film is"],
    [20,2,"Gate: was it drawn by a GPU?"],
    [31,2,"Read order"],
-   [44,2,"Five measures, page against reference"],
-   [62,2,"Compare at the right grade"],
-   [74,2,"Write the critique"],
-   [89,2,"Verdict"],
-   [101,2,"Failure it prevents"]
+   [43,2,"Five measures, page against reference"],
+   [61,2,"Compare at the right grade"],
+   [73,2,"Write the critique"],
+   [88,2,"Verdict"],
+   [100,2,"Failure it prevents"]
   ]}
  ]},
  {"dir":"library/measured-qc","files":[
@@ -1700,7 +1700,7 @@
   ]},
   {"file":
    "hold-or-release.md",
-   "hash":"f60a8f3df4",
+   "hash":"d5421dbe09",
    "tags":[
    "hold","answered","item","pass","checked","bleed","cost","accept"
   ],"sections":[
@@ -1710,18 +1710,18 @@
    [17,2,"Steps"],
    [27,2,"Hold when"],
    [35,2,"Do not hold when"],
-   [49,2,"A field is missing"],
-   [62,2,"Routes through an automated check"],
-   [79,2,"Stops that no date lifts"],
-   [86,2,"Disputes, failed rows, reader conflicts, bleed"],
-   [127,2,"The arithmetic behind a hold [judgment]"],
-   [149,2,"Choosing"],
-   [163,2,"Decision points"],
-   [172,2,"Quality gate"],
-   [175,2,"Output"],
-   [179,2,"Failure modes"],
-   [185,2,"Hand-in check"],
-   [192,2,"Effort"]
+   [51,2,"A field is missing"],
+   [64,2,"Routes through an automated check"],
+   [81,2,"Stops that no date lifts"],
+   [88,2,"Disputes, failed rows, reader conflicts, bleed"],
+   [129,2,"The arithmetic behind a hold [judgment]"],
+   [151,2,"Choosing"],
+   [165,2,"Decision points"],
+   [174,2,"Quality gate"],
+   [177,2,"Output"],
+   [181,2,"Failure modes"],
+   [187,2,"Hand-in check"],
+   [194,2,"Effort"]
   ]},
   {"file":
    "hook-and-journey.md",
