@@ -75,3 +75,4 @@ hunted in the code-backgrounds unit and is not listed here.
 
 `tools/settled-lines.test.mjs` holds the plain wordings. Code only finds
 candidates; a break in other words needs a reader.
+A wider candidate list, by concept: `node tools/rule-net.mjs [root]`.
