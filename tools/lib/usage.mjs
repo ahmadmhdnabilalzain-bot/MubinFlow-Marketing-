@@ -34,6 +34,7 @@ import { assertPremake } from "./pre-make.mjs";
 import { goReason } from "./picture-go.mjs";
 import { barDoor, barHttp } from "./sector-bar-door.mjs";
 import { isRender, planProblem } from "./render-plan.mjs";
+import { openingPlanProblem, openingProblem } from "./opening-guides.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
 import { withFlag } from "./cost-flag.mjs";
 import { heldReason } from "./usage-vendors.mjs";
@@ -400,6 +401,12 @@ export function doorOf(c, dir) {
   }
 }
 
+/** A site call short of the website guide is refused before it is paid. */
+function refuseShort(c, k) {
+  const why = k && openingProblem(c.step, k.pool.guides);
+  if (why) fail(`job ${c.job ?? "none"}: ${why}`);
+}
+
 /** A guide that is missing does not stop the call (4zo): the nearest
  * guides, or a provisional one from research, go with it, and the gap is
  * kept for the audit step. */
@@ -609,7 +616,9 @@ export async function gatedFetch(url, init = {}) {
   // a render names the pool-carrying plan call that made its prompt
   const render = isRender(r);
   if (render) {
-    const why = planProblem(c.planId, readUsage(dir));
+    const lines = readUsage(dir);
+    const why = planProblem(c.planId, lines) ?? openingPlanProblem(c.step,
+      r.path, c.planId, lines);
     if (why) fail(`job ${c.job ?? "none"}: ${why} (4tz)`);
   }
   // only a call that SENDS text can carry the pool: reading a batch's
@@ -620,6 +629,7 @@ export async function gatedFetch(url, init = {}) {
   const k = DOOR_PROVIDERS.has(r.provider) && sends
     ? await withGapsFilled(doorOf({ ...c,
       actionText: c.actionText ?? words }, dir), c) : null;
+  refuseShort(c, k);
   const put = k ? inject(r.provider, bodyOf(init), k)
     : { delivered: false };
   // a call that cannot carry the pool is refused, never sent; a picture
@@ -753,6 +763,7 @@ export async function gatedCommand(spec, run) {
   // the sector bar (5af): refused before any spend when it is not there
   const bar = barDoor(c);
   const filled = await withGapsFilled(doorOf(c, dir), c);
+  refuseShort(c, filled);
   const k = bar ? bar.into(filled) : filled;
   // the estimate may depend on what the door packed into the call
   const est = typeof spec.estimateUsd === "function"
