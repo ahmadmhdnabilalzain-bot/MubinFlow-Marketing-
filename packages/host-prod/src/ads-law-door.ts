@@ -29,7 +29,8 @@ const keyOf = (q: Ask) =>
 function portOf(law: Law, ask: unknown, sectorsOf?: SectorsOf) {
   const primed = new Map<string, AdLawVerdict>();
   const all = async (ads: AdLawAsk[]) => law.readAds({ ads,
-    sectors: await sectorsOf?.(ads[0]!.client).catch(() => []) ?? [] },
+    sectors: ads.every((a) => a.general) ? ["general"]
+      : await sectorsOf?.(ads[0]!.client).catch(() => []) ?? [] },
   ask);
   return {
     prime: async (ads: AdLawAsk[]) => {

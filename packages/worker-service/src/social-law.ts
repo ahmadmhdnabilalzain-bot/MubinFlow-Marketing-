@@ -1,10 +1,12 @@
-// A regulated client's post read against the law pages (ad-law.ts): the
+// A post read against the law pages (ad-law.ts): every post of a
+// regulated client, and any post with words code noticed (5br). The
 // number is asked once and put in the caption; words not allowed go back
-// to the writer. Unread words are held, never passed.
+// to the writer. A regulated post unread is held, never passed.
 import {
   askNumber, numberOf, PERMITS, type ClientPermit,
 } from "./permit-said";
 import { quoted } from "./client-messages";
+import { captionNotes } from "./social-caption-gate";
 import { tell, type Ctx } from "./social-order-ctx";
 import type { ClientAct, SeniorAnswer, SocialPiece }
   from "./social-order-types";
@@ -12,21 +14,33 @@ import type { ClientAct, SeniorAnswer, SocialPiece }
 const wordsOf = (p: SocialPiece) => [p.caption.en, p.caption.ar,
   ...p.hashtags ?? []].filter((w): w is string => !!w);
 
-/** The words of all the order's posts, read in one go. */
+const askOf = (c: Ctx, p: SocialPiece, notes: string[]) => ({
+  client: c.client, platform: p.platform, words: wordsOf(p),
+  ...(notes.length ? { notes } : {}),
+  ...(c.regulated ? {} : { general: true }) });
+
+/** All of the order's posts that need the reading, in one go. */
 export async function lawPrime(c: Ctx, pieces: SocialPiece[]) {
-  if (!c.regulated) return;
-  await c.p.law?.prime?.(pieces.map((p) => ({ client: c.client,
-    platform: p.platform, words: wordsOf(p) })));
+  const asks = [];
+  for (const p of pieces) {
+    const notes = await captionNotes(p);
+    if (c.regulated || notes.length) asks.push(askOf(c, p, notes));
+  }
+  await c.p.law?.prime?.(asks);
 }
 
 export async function lawOfPiece(c: Ctx, p: SocialPiece):
   Promise<SeniorAnswer> {
-  if (!c.regulated) return { ok: true, piece: p };
+  const notes = await captionNotes(p);
+  if (!c.regulated && !notes.length) return { ok: true, piece: p };
+  // with no law reader, an unregulated post stands on the senior seat's
+  // reading of its meaning: a word alone refuses nothing
   if (!c.p.law) {
-    return { ok: false, reasons: ["the ad-law reading is not joined"] };
+    return c.regulated
+      ? { ok: false, reasons: ["the ad-law reading is not joined"] }
+      : { ok: true, piece: p };
   }
-  const v = await c.p.law.read({ client: c.client, platform: p.platform,
-    words: wordsOf(p) });
+  const v = await c.p.law.read(askOf(c, p, notes));
   if (v.verdict === "fine") return { ok: true, piece: p };
   if (v.verdict === "not-allowed") {
     return { ok: false, refused: true, reasons: [`Not allowed: ${v.why} `

@@ -26,6 +26,7 @@ test('a sector carries its own pages and the general ones only', () => {
   assert.ok(!clinic.includes('property-advertising-permits.md'));
   assert.ok(pagesOf([]).includes('property-advertising-permits.md'));
   assert.ok(lawPages(['healthcare']).length < lawPages([]).length);
+  assert.ok(!pagesOf(['general']).includes(PAGE));
 });
 
 test('all the ads of an order go in one small call', async () => {

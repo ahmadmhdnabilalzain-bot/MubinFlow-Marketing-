@@ -17,7 +17,11 @@ export type AdLawVerdict = { verdict: "fine" }
     name: { en: string; ar: string } } & Line)
   | ({ verdict: "not-allowed"; why: string } & Line);
 export type AdLawAsk = { client: string; platform: string;
-  words: string[] };
+  words: string[];
+  /** Words code noticed: the reader judges them by meaning (5br). */
+  notes?: string[];
+  /** Not a regulated business: the pages that bind everyone. */
+  general?: boolean };
 export type AdLawPort = {
   read(q: AdLawAsk): Promise<AdLawVerdict>;
   /** Reads all these in one go, so `read` then answers from it. */
