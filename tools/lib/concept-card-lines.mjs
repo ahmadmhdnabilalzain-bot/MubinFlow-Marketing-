@@ -120,8 +120,8 @@ export function demoScreens(order, brief) {
 /** The two words of the first screen, as every whole page states them
  * (concept-expand's rules): the label only for screens with demo data,
  * added only when the card says nothing. No live mark (5bk). */
-const WORDS = [['demo', /label .+? beside/, 'The label Example: demo with fictional '
-    + 'data beside demo screens.']];
+const WORDS = [['demo', /label .+? beside/,
+  'The label Example: demo with fictional data beside demo screens.']];
 const HERO_MAX = 400;
 
 // the label's own words, and the phrase that hangs it on the page

@@ -108,7 +108,8 @@ const whatOf = (f, en) => linesOf(en).map(({ id, en: signed }) => {
     en.products[n]}, of the kind "${product?.label ?? 'contact us'}"`
     : id.startsWith('menu-') ? `the menu word for the ${en.menu[n]} page`
       : { headline: 'the headline of the first screen', lead: 'the lead '
-        + 'under the headline: the offer in plain words', demo: 'the label beside a '
+        + 'under the headline: the offer in plain words',
+      demo: 'the label beside a '
         + 'screen that shows fictional demo data' }[id];
   return { id, what, ...(names.length ? { names } : {}) };
 });

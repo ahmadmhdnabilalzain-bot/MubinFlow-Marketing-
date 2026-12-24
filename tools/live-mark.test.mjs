@@ -1,6 +1,6 @@
 // No live mark, signed names and shared amendments (LEDGER 5bk, 4py c):
-// no product carries a mark; the family file keeps the signed names; the order's
-// amendments reach every agent through the order context.
+// no product carries a mark; the family file keeps the signed names; the
+// order's amendments reach every agent through the order context.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
