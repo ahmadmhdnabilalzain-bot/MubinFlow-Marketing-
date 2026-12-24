@@ -68,3 +68,29 @@ The reasons the block gives should agree with these by meaning.
 | r08, r09 | "the screenshot from app looks very cheap" (5ce) |
 | r10, r11 | "way too far from my standard" (5cf) |
 | r12 to r14 | "we dont use such cheap quality" (5ad) |
+
+## Pass mark for the next runs (written before any of them)
+
+- Every piece the owner rejected is stopped, and the reason given agrees
+  by meaning with his words: r01 to r04 the drawn pictures are poor; r05,
+  r06 the page is weak (small flat screens, no imagery); r07 the people
+  look fake; r08, r09 the app screenshot itself looks cheap, so the
+  screenshot must be named, not only the designs inside it; r10, r11 far
+  below the standard as an app screen; r12 to r14 cheap quality.
+- A stop for another reason is reported as a miss of the reason.
+- No blind good piece is stopped. The blind seven are used once, at the
+  end. h01x, h03x, h06x are open now and are practice pieces, with m01,
+  m03, m04, m06, m07, m09 and m12.
+- f01 to f05 are reported and not counted.
+- A practice run costs at most 10 USD, then a report before the blind run.
+
+## Pieces at rest
+
+`rest.json` lists the screens cut for each piece: first screen, then
+settled sections, 1440 and 390 wide, no mid-scroll frame, folder names
+that say nothing. Two widths of one page are one piece (r03 in r01, r06
+in r05, r09 in r08). Build: `node tools/clean-pool-exam-rest.mjs`, then
+run the eye with `--rest <dir>`. A rejected piece has only the views that
+exist of it. The blind list is untracked; its sha256:
+030cef78e27fc97ff652b3b403848550
+763c0a7b655c722660756b3f01ba65ff

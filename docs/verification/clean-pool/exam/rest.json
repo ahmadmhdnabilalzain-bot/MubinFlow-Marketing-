@@ -1,0 +1,631 @@
+{"pieces":{
+"r01":{
+"desktop":[
+ {"git":
+  ["e5815e070c:lab/cap-layoutsys/shots/1-bento-en-1440.png"],
+  "box":[0, 0, 1440, 760]},
+ {"git":
+  ["e5815e070c:lab/cap-layoutsys/shots/1-bento-en-1440.png"],
+  "box":[0, 1044, 1440, 760]},
+ {"git":
+  ["e5815e070c:lab/cap-layoutsys/shots/1-bento-en-1440.png"],
+  "box":[0, 2088, 1440, 760]},
+ {"git":
+  ["e5815e070c:lab/cap-layoutsys/shots/1-bento-en-1440.png"],
+  "box":[0, 2980, 1440, 760]}
+],
+"phone":[
+ {"git":
+  ["e5815e070c:lab/cap-layoutsys/shots/1-bento-en-375.png"],
+  "box":[0, 0, 750, 1519]},
+ {"git":
+  ["e5815e070c:lab/cap-layoutsys/shots/1-bento-en-375.png"],
+  "box":[0, 4039, 750, 1519]},
+ {"git":
+  ["e5815e070c:lab/cap-layoutsys/shots/1-bento-en-375.png"],
+  "box":[0, 7660, 750, 1494]}
+]
+},
+"r02":{
+"desktop":[
+ {"git":
+  ["e5815e070c:lab/cap-layoutsys/shots/1-bento-ar-1440.png"],
+  "box":[0, 0, 1440, 760]},
+ {"git":
+  ["e5815e070c:lab/cap-layoutsys/shots/1-bento-ar-1440.png"],
+  "box":[0, 1044, 1440, 760]},
+ {"git":
+  ["e5815e070c:lab/cap-layoutsys/shots/1-bento-ar-1440.png"],
+  "box":[0, 2088, 1440, 760]},
+ {"git":
+  ["e5815e070c:lab/cap-layoutsys/shots/1-bento-ar-1440.png"],
+  "box":[0, 2980, 1440, 760]}
+]
+},
+"r04":{
+"desktop":[
+ {"git":
+  ["e5815e070c:lab/cap-layoutsys/shots/2-rhyme-en-1440.png"],
+  "box":[0, 0, 1440, 760]},
+ {"git":
+  ["e5815e070c:lab/cap-layoutsys/shots/2-rhyme-en-1440.png"],
+  "box":[0, 389, 1440, 760]},
+ {"git":
+  ["e5815e070c:lab/cap-layoutsys/shots/2-rhyme-en-1440.png"],
+  "box":[0, 738, 1440, 760]}
+]
+},
+"r05":{
+"desktop":[
+ {"git":
+  ["71c7c9d73e:site-v2/compare/after-en-1440.png"],
+  "box":[0, 0, 1440, 760]},
+ {"git":
+  ["71c7c9d73e:site-v2/compare/after-en-1440.png"],
+  "box":[0, 2337, 1440, 760]},
+ {"git":
+  ["71c7c9d73e:site-v2/compare/after-en-1440.png"],
+  "box":[0, 4675, 1440, 760]},
+ {"git":
+  ["71c7c9d73e:site-v2/compare/after-en-1440.png"],
+  "box":[0, 6972, 1440, 760]}
+],
+"phone":[
+ {"git":
+  ["71c7c9d73e:site-v2/compare/after-en-390.png"],
+  "box":[0, 0, 390, 790]},
+ {"git":
+  ["71c7c9d73e:site-v2/compare/after-en-390.png"],
+  "box":[0, 3058, 390, 790]},
+ {"git":
+  ["71c7c9d73e:site-v2/compare/after-en-390.png"],
+  "box":[0, 5823, 390, 790]}
+]
+},
+"r07":{
+"desktop":[
+ {"git":
+  ["baa7af6d74:jobs/mubinflow-social-1/work/jobs/internal/INT-social-mubin",
+   "flow-social-1/people/2d85a48c91b0.png"],
+  "box":[0, 0, 1817, 2272]}
+]
+},
+"r08":{
+"desktop":[
+ {"git":
+  ["baa7af6d74:jobs/mubinflow-ae-site/walk-in/screens/marketing-concepts.w",
+   "ebp"],
+  "box":[0, 0, 1600, 824]}
+],
+"phone":[
+ {"git":
+  ["baa7af6d74:jobs/mubinflow-ae-site/walk-in/screens/marketing-concepts-p",
+   "hone.webp"],
+  "box":[0, 0, 1074, 1376]}
+]
+},
+"r10":{
+"phone":[
+ {"git":
+  ["1f0b01bb8c:lab/w-app-visuals/run/shown/home-en-light-390.jpg"],
+  "box":[0, 0, 390, 790]},
+ {"git":
+  ["1f0b01bb8c:lab/w-app-visuals/run/shown/home-en-light-390.jpg"],
+  "box":[0, 902, 390, 790]},
+ {"git":
+  ["1f0b01bb8c:lab/w-app-visuals/run/shown/home-en-light-390.jpg"],
+  "box":[0, 1559, 390, 790]}
+]
+},
+"r11":{
+"desktop":[
+ {"git":
+  ["baa7af6d74:lab/w-app-visual-2/after/app-home-en-dark-desktop.jpg"],
+  "box":[0, 0, 1440, 760]}
+]
+},
+"r12":{
+"desktop":[
+ {"git":
+  ["025af2c0db:lab/w-library-parity/section-a/en-1440.jpg"],
+  "box":[0, 0, 1630, 860]},
+ {"git":
+  ["025af2c0db:lab/w-library-parity/section-a/en-1440.jpg"],
+  "box":[0, 408, 1630, 828]}
+]
+},
+"r13":{
+"desktop":[
+ {"git":
+  ["6cb05bc552:lab/w-library-parity/template-b/jewellery-loupe.webp"],
+  "box":[0, 0, 900, 475]},
+ {"git":
+  ["6cb05bc552:lab/w-library-parity/template-b/jewellery-loupe.webp"],
+  "box":[0, 477, 900, 475]},
+ {"git":
+  ["6cb05bc552:lab/w-library-parity/template-b/jewellery-loupe.webp"],
+  "box":[0, 754, 900, 475]}
+]
+},
+"r14":{
+"desktop":[
+ {"git":
+  ["8835bd7ce6:lab/w-library-parity/section-b/en-1440-1.jpg"],
+  "box":[0, 0, 1488, 785]},
+ {"git":
+  ["8835bd7ce6:lab/w-library-parity/section-b/en-1440-1.jpg"],
+  "box":[0, 499, 1488, 785]}
+]
+},
+"f01":{
+"desktop":[
+ {"git":
+  ["baa7af6d74:jobs/mubinflow-ae-site/internal/held-pictures/full-concept-",
+   "picture/card-b-1/preview.png"],
+  "box":[0, 0, 2720, 1436]}
+]
+},
+"f02":{
+"desktop":[
+ {"git":
+  ["baa7af6d74:lab/w-ui-floor/judged/r7-pictures/hero/en-light-1440-1.webp"],
+  "box":[0, 0, 1440, 760]},
+ {"git":
+  ["baa7af6d74:lab/w-ui-floor/judged/r7-pictures/hero/en-light-1440-1.webp"],
+  "box":[0, 405, 1440, 760]},
+ {"git":
+  ["baa7af6d74:lab/w-ui-floor/judged/r7-pictures/hero/en-light-1440-1.webp"],
+  "box":[0, 962, 1440, 712]}
+]
+},
+"f03":{
+"desktop":[
+ {"git":
+  ["baa7af6d74:lab/w-ui-floor/judged/r7-pictures/cards-lists/en-light-1440",
+   "-1.webp"],
+  "box":[0, 0, 1440, 760]},
+ {"git":
+  ["baa7af6d74:lab/w-ui-floor/judged/r7-pictures/cards-lists/en-light-1440",
+   "-1.webp"],
+  "box":[0, 401, 1440, 704]}
+]
+},
+"f04":{
+"desktop":[
+ {"git":
+  ["baa7af6d74:lab/w-ui-floor/judged/r7-pictures/pricing/en-light-1440-1.w",
+   "ebp"],
+  "box":[0, 0, 1440, 760]},
+ {"git":
+  ["baa7af6d74:lab/w-ui-floor/judged/r7-pictures/pricing/en-light-1440-1.w",
+   "ebp"],
+  "box":[0, 406, 1440, 760]},
+ {"git":
+  ["baa7af6d74:lab/w-ui-floor/judged/r7-pictures/pricing/en-light-1440-1.w",
+   "ebp"],
+  "box":[0, 1109, 1440, 664]}
+]
+},
+"f05":{
+"desktop":[
+ {"git":
+  ["baa7af6d74:lab/w-ui-floor/judged/r7-pictures/proof/en-light-1440-1.web",
+   "p"],
+  "box":[0, 0, 1440, 760]},
+ {"git":
+  ["baa7af6d74:lab/w-ui-floor/judged/r7-pictures/proof/en-light-1440-1.web",
+   "p"],
+  "box":[0, 567, 1440, 760]}
+]
+},
+"m01":{
+"desktop":[
+ {"sheet":
+  ["seed/seed-1-visit.webp"],
+  "sha256":["1244db62b2b62ed97a6d0e25c50a0f29",
+   "794a51045e7dc2459a1335edfc295ef3"],
+  "box":[2, 2, 996, 523]},
+ {"sheet":
+  ["seed/seed-1-visit.webp"],
+  "sha256":["1244db62b2b62ed97a6d0e25c50a0f29",
+   "794a51045e7dc2459a1335edfc295ef3"],
+  "box":[1002, 567, 996, 523]},
+ {"sheet":
+  ["seed/seed-1-visit.webp"],
+  "sha256":["1244db62b2b62ed97a6d0e25c50a0f29",
+   "794a51045e7dc2459a1335edfc295ef3"],
+  "box":[2, 1698, 996, 523]},
+ {"sheet":
+  ["seed/seed-1-visit.webp"],
+  "sha256":["1244db62b2b62ed97a6d0e25c50a0f29",
+   "794a51045e7dc2459a1335edfc295ef3"],
+  "box":[2, 2263, 996, 523]}
+],
+"phone":[
+ {"sheet":
+  ["seed/seed-3-phone.webp"],
+  "sha256":["b1236dbc6345b8a8c69eadb4dbf2bf46",
+   "2cde690b770f21999f37daee4bef39ca"],
+  "box":[525, 2, 518, 1058]},
+ {"sheet":
+  ["seed/seed-3-phone.webp"],
+  "sha256":["b1236dbc6345b8a8c69eadb4dbf2bf46",
+   "2cde690b770f21999f37daee4bef39ca"],
+  "box":[1047, 2, 518, 1058]},
+ {"sheet":
+  ["seed/seed-3-phone.webp"],
+  "sha256":["b1236dbc6345b8a8c69eadb4dbf2bf46",
+   "2cde690b770f21999f37daee4bef39ca"],
+  "box":[1047, 1130, 518, 1058]}
+]
+},
+"m03":{
+"desktop":[
+ {"sheet":
+  ["polestar/polestar-1-visit.webp"],
+  "sha256":["5dfe0469007a253845121ef0b5bb0bfb",
+   "f1de8e76d313880798b155a212d249de"],
+  "box":[2, 2, 996, 523]},
+ {"sheet":
+  ["polestar/polestar-1-visit.webp"],
+  "sha256":["5dfe0469007a253845121ef0b5bb0bfb",
+   "f1de8e76d313880798b155a212d249de"],
+  "box":[2, 567, 996, 523]},
+ {"sheet":
+  ["polestar/polestar-1-visit.webp"],
+  "sha256":["5dfe0469007a253845121ef0b5bb0bfb",
+   "f1de8e76d313880798b155a212d249de"],
+  "box":[1002, 567, 996, 523]},
+ {"sheet":
+  ["polestar/polestar-1-visit.webp"],
+  "sha256":["5dfe0469007a253845121ef0b5bb0bfb",
+   "f1de8e76d313880798b155a212d249de"],
+  "box":[1002, 1132, 996, 523]}
+],
+"phone":[
+ {"sheet":
+  ["polestar/polestar-3-phone.webp"],
+  "sha256":["8cb8d74ab8d2a05924f5a898248fd837",
+   "65008d0bc2e1fab0bcaac48a6eee1717"],
+  "box":[2, 2, 518, 1058]},
+ {"sheet":
+  ["polestar/polestar-3-phone.webp"],
+  "sha256":["8cb8d74ab8d2a05924f5a898248fd837",
+   "65008d0bc2e1fab0bcaac48a6eee1717"],
+  "box":[1047, 2, 518, 1058]},
+ {"sheet":
+  ["polestar/polestar-3-phone.webp"],
+  "sha256":["8cb8d74ab8d2a05924f5a898248fd837",
+   "65008d0bc2e1fab0bcaac48a6eee1717"],
+  "box":[2, 1130, 518, 1058]}
+]
+},
+"m04":{
+"desktop":[
+ {"sheet":
+  ["lightship/lightship-1-visit.webp"],
+  "sha256":["d78233bafe8a740d60a1678b8406cacb",
+   "68aead914f62db92db0127f074dbb627"],
+  "box":[1002, 2, 996, 523]},
+ {"sheet":
+  ["lightship/lightship-1-visit.webp"],
+  "sha256":["d78233bafe8a740d60a1678b8406cacb",
+   "68aead914f62db92db0127f074dbb627"],
+  "box":[1002, 1132, 996, 523]},
+ {"sheet":
+  ["lightship/lightship-1-visit.webp"],
+  "sha256":["d78233bafe8a740d60a1678b8406cacb",
+   "68aead914f62db92db0127f074dbb627"],
+  "box":[1002, 1698, 996, 523]},
+ {"sheet":
+  ["lightship/lightship-1-visit.webp"],
+  "sha256":["d78233bafe8a740d60a1678b8406cacb",
+   "68aead914f62db92db0127f074dbb627"],
+  "box":[2, 2263, 996, 523]}
+],
+"phone":[
+ {"sheet":
+  ["lightship/lightship-3-phone.webp"],
+  "sha256":["62fb9c004226d6c5a37674c64e208323",
+   "42ec6f6d396cf343cb02a3a4232acc30"],
+  "box":[2, 2, 518, 1058]},
+ {"sheet":
+  ["lightship/lightship-3-phone.webp"],
+  "sha256":["62fb9c004226d6c5a37674c64e208323",
+   "42ec6f6d396cf343cb02a3a4232acc30"],
+  "box":[2, 1130, 518, 1058]},
+ {"sheet":
+  ["lightship/lightship-3-phone.webp"],
+  "sha256":["62fb9c004226d6c5a37674c64e208323",
+   "42ec6f6d396cf343cb02a3a4232acc30"],
+  "box":[1047, 1130, 518, 1058]}
+]
+},
+"m06":{
+"desktop":[
+ {"sheet":
+  ["cartier-watches-and-wonders/cartier-watches-and-wonders-1-visit.webp"],
+  "sha256":["846d5888a5f03a5d6243b75592acb9b9",
+   "ef8ac0e8537920025d32cb22d5c836ad"],
+  "box":[1002, 2, 996, 523]},
+ {"sheet":
+  ["cartier-watches-and-wonders/cartier-watches-and-wonders-1-visit.webp"],
+  "sha256":["846d5888a5f03a5d6243b75592acb9b9",
+   "ef8ac0e8537920025d32cb22d5c836ad"],
+  "box":[2, 567, 996, 523]},
+ {"sheet":
+  ["cartier-watches-and-wonders/cartier-watches-and-wonders-1-visit.webp"],
+  "sha256":["846d5888a5f03a5d6243b75592acb9b9",
+   "ef8ac0e8537920025d32cb22d5c836ad"],
+  "box":[1002, 1133, 996, 523]},
+ {"sheet":
+  ["cartier-watches-and-wonders/cartier-watches-and-wonders-1-visit.webp"],
+  "sha256":["846d5888a5f03a5d6243b75592acb9b9",
+   "ef8ac0e8537920025d32cb22d5c836ad"],
+  "box":[2, 2263, 996, 523]}
+],
+"phone":[
+ {"sheet":
+  ["cartier-watches-and-wonders/cartier-watches-and-wonders-3-phone.webp"],
+  "sha256":["1aa89353a2365e1f22e3ef1d94481feb",
+   "64714cb2f0b3cddf38af5797989124fb"],
+  "box":[505, 2, 498, 1016]},
+ {"sheet":
+  ["cartier-watches-and-wonders/cartier-watches-and-wonders-3-phone.webp"],
+  "sha256":["1aa89353a2365e1f22e3ef1d94481feb",
+   "64714cb2f0b3cddf38af5797989124fb"],
+  "box":[1007, 2, 498, 1016]},
+ {"sheet":
+  ["cartier-watches-and-wonders/cartier-watches-and-wonders-3-phone.webp"],
+  "sha256":["1aa89353a2365e1f22e3ef1d94481feb",
+   "64714cb2f0b3cddf38af5797989124fb"],
+  "box":[2, 1086, 498, 1016]}
+]
+},
+"m07":{
+"desktop":[
+ {"sheet":
+  ["siena-film/siena-film-1-visit.webp"],
+  "sha256":["dc55171c5970927c720b86ccbd97ba98",
+   "8039308747fddde0807439d9c8dd7798"],
+  "box":[2, 567, 996, 523]},
+ {"sheet":
+  ["siena-film/siena-film-1-visit.webp"],
+  "sha256":["dc55171c5970927c720b86ccbd97ba98",
+   "8039308747fddde0807439d9c8dd7798"],
+  "box":[2, 1133, 996, 523]},
+ {"sheet":
+  ["siena-film/siena-film-1-visit.webp"],
+  "sha256":["dc55171c5970927c720b86ccbd97ba98",
+   "8039308747fddde0807439d9c8dd7798"],
+  "box":[2, 2263, 996, 523]},
+ {"sheet":
+  ["siena-film/siena-film-1-visit.webp"],
+  "sha256":["dc55171c5970927c720b86ccbd97ba98",
+   "8039308747fddde0807439d9c8dd7798"],
+  "box":[1002, 2829, 996, 523]}
+],
+"phone":[
+ {"sheet":
+  ["siena-film/siena-film-3-phone.webp"],
+  "sha256":["677840313fac065e9344ad8cd92666c8",
+   "92fb85789b027a2f9f72f403482b16be"],
+  "box":[2, 2, 660, 1347]},
+ {"sheet":
+  ["siena-film/siena-film-3-phone.webp"],
+  "sha256":["677840313fac065e9344ad8cd92666c8",
+   "92fb85789b027a2f9f72f403482b16be"],
+  "box":[2, 1438, 660, 1347]},
+ {"sheet":
+  ["siena-film/siena-film-3-phone.webp"],
+  "sha256":["677840313fac065e9344ad8cd92666c8",
+   "92fb85789b027a2f9f72f403482b16be"],
+  "box":[667, 1438, 660, 1347]}
+]
+},
+"m09":{
+"desktop":[
+ {"sheet":
+  ["anduril/anduril-1-visit.webp"],
+  "sha256":["ccc78007ee42112b6470934d8367d2c2",
+   "a16c505157d92fad4cb3a6ce38ebf670"],
+  "box":[2, 567, 996, 523]},
+ {"sheet":
+  ["anduril/anduril-1-visit.webp"],
+  "sha256":["ccc78007ee42112b6470934d8367d2c2",
+   "a16c505157d92fad4cb3a6ce38ebf670"],
+  "box":[2, 1133, 996, 523]},
+ {"sheet":
+  ["anduril/anduril-1-visit.webp"],
+  "sha256":["ccc78007ee42112b6470934d8367d2c2",
+   "a16c505157d92fad4cb3a6ce38ebf670"],
+  "box":[1002, 1698, 996, 523]},
+ {"sheet":
+  ["anduril/anduril-1-visit.webp"],
+  "sha256":["ccc78007ee42112b6470934d8367d2c2",
+   "a16c505157d92fad4cb3a6ce38ebf670"],
+  "box":[1002, 2263, 996, 523]}
+],
+"phone":[
+ {"sheet":
+  ["anduril/anduril-3-phone.webp"],
+  "sha256":["adee5dd2a0d4944ec969ec628f9f1d4b",
+   "9eeb272ff5117e7bd61254dfe157e94e"],
+  "box":[2, 2, 495, 1009]},
+ {"sheet":
+  ["anduril/anduril-3-phone.webp"],
+  "sha256":["adee5dd2a0d4944ec969ec628f9f1d4b",
+   "9eeb272ff5117e7bd61254dfe157e94e"],
+  "box":[501, 2, 495, 1009]},
+ {"sheet":
+  ["anduril/anduril-3-phone.webp"],
+  "sha256":["adee5dd2a0d4944ec969ec628f9f1d4b",
+   "9eeb272ff5117e7bd61254dfe157e94e"],
+  "box":[1499, 2, 495, 1009]}
+]
+},
+"m12":{
+"desktop":[
+ {"sheet":
+  ["landonorris/landonorris-1-visit.webp"],
+  "sha256":["98339e1d626fb091d13c975b8ef434bc",
+   "3ed48f4dc302b6ad9007f280cca88922"],
+  "box":[2, 1133, 996, 523]},
+ {"sheet":
+  ["landonorris/landonorris-1-visit.webp"],
+  "sha256":["98339e1d626fb091d13c975b8ef434bc",
+   "3ed48f4dc302b6ad9007f280cca88922"],
+  "box":[2, 1698, 996, 523]},
+ {"sheet":
+  ["landonorris/landonorris-1-visit.webp"],
+  "sha256":["98339e1d626fb091d13c975b8ef434bc",
+   "3ed48f4dc302b6ad9007f280cca88922"],
+  "box":[2, 2263, 996, 523]},
+ {"sheet":
+  ["landonorris/landonorris-1-visit.webp"],
+  "sha256":["98339e1d626fb091d13c975b8ef434bc",
+   "3ed48f4dc302b6ad9007f280cca88922"],
+  "box":[1002, 2829, 996, 523]}
+],
+"phone":[
+ {"sheet":
+  ["landonorris/landonorris-3-phone.webp"],
+  "sha256":["887b3c4a9137b0b5634b83a7cb5ef81b",
+   "de9cf4b575b80d8b5db52740126d9bc7"],
+  "box":[525, 2, 518, 1058]},
+ {"sheet":
+  ["landonorris/landonorris-3-phone.webp"],
+  "sha256":["887b3c4a9137b0b5634b83a7cb5ef81b",
+   "de9cf4b575b80d8b5db52740126d9bc7"],
+  "box":[2, 1130, 518, 1058]},
+ {"sheet":
+  ["landonorris/landonorris-3-phone.webp"],
+  "sha256":["887b3c4a9137b0b5634b83a7cb5ef81b",
+   "de9cf4b575b80d8b5db52740126d9bc7"],
+  "box":[525, 1130, 518, 1058]}
+]
+},
+"h01x":{
+"desktop":[
+ {"sheet":
+  ["casa-momo/casa-momo-1-visit.webp"],
+  "sha256":["620ef8a81128c5100ebf75d35e5c33eb",
+   "58aed1b901409783961703d1c8728454"],
+  "box":[1002, 2, 996, 523]},
+ {"sheet":
+  ["casa-momo/casa-momo-1-visit.webp"],
+  "sha256":["620ef8a81128c5100ebf75d35e5c33eb",
+   "58aed1b901409783961703d1c8728454"],
+  "box":[2, 1133, 996, 523]},
+ {"sheet":
+  ["casa-momo/casa-momo-1-visit.webp"],
+  "sha256":["620ef8a81128c5100ebf75d35e5c33eb",
+   "58aed1b901409783961703d1c8728454"],
+  "box":[1002, 1133, 996, 523]},
+ {"sheet":
+  ["casa-momo/casa-momo-1-visit.webp"],
+  "sha256":["620ef8a81128c5100ebf75d35e5c33eb",
+   "58aed1b901409783961703d1c8728454"],
+  "box":[2, 2829, 996, 523]}
+],
+"phone":[
+ {"sheet":
+  ["casa-momo/casa-momo-3-phone.webp"],
+  "sha256":["825af65c072b3d9825bff47cba88f3c9",
+   "4a56dffd6abea89da2c4f2e47ee1b89c"],
+  "box":[667, 2, 660, 1347]},
+ {"sheet":
+  ["casa-momo/casa-momo-3-phone.webp"],
+  "sha256":["825af65c072b3d9825bff47cba88f3c9",
+   "4a56dffd6abea89da2c4f2e47ee1b89c"],
+  "box":[667, 1438, 660, 1347]},
+ {"sheet":
+  ["casa-momo/casa-momo-3-phone.webp"],
+  "sha256":["825af65c072b3d9825bff47cba88f3c9",
+   "4a56dffd6abea89da2c4f2e47ee1b89c"],
+  "box":[1331, 1438, 660, 1347]}
+]
+},
+"h03x":{
+"desktop":[
+ {"sheet":
+  ["kombu/kombu-1-visit.webp"],
+  "sha256":["e6bfd38316514dee12a3c2f281d5e8b0",
+   "aafd96d166d61b4e262d6e7f70239205"],
+  "box":[2, 2, 662, 348]},
+ {"sheet":
+  ["kombu/kombu-1-visit.webp"],
+  "sha256":["e6bfd38316514dee12a3c2f281d5e8b0",
+   "aafd96d166d61b4e262d6e7f70239205"],
+  "box":[669, 2, 662, 348]},
+ {"sheet":
+  ["kombu/kombu-1-visit.webp"],
+  "sha256":["e6bfd38316514dee12a3c2f281d5e8b0",
+   "aafd96d166d61b4e262d6e7f70239205"],
+  "box":[2, 379, 662, 348]},
+ {"sheet":
+  ["kombu/kombu-1-visit.webp"],
+  "sha256":["e6bfd38316514dee12a3c2f281d5e8b0",
+   "aafd96d166d61b4e262d6e7f70239205"],
+  "box":[2, 1133, 662, 348]}
+],
+"phone":[
+ {"sheet":
+  ["kombu/kombu-3-phone.webp"],
+  "sha256":["4888160e100dfb9d792b08de83a43a14",
+   "71695c66502e05b4b1530efd102af7aa"],
+  "box":[2, 2, 327, 665]},
+ {"sheet":
+  ["kombu/kombu-3-phone.webp"],
+  "sha256":["4888160e100dfb9d792b08de83a43a14",
+   "71695c66502e05b4b1530efd102af7aa"],
+  "box":[996, 2, 327, 665]},
+ {"sheet":
+  ["kombu/kombu-3-phone.webp"],
+  "sha256":["4888160e100dfb9d792b08de83a43a14",
+   "71695c66502e05b4b1530efd102af7aa"],
+  "box":[1659, 2, 327, 665]}
+]
+},
+"h06x":{
+"desktop":[
+ {"sheet":
+  ["terminal-industries/terminal-industries-1-visit.webp"],
+  "sha256":["b08e83267565a67a72f2539e854af64d",
+   "8c1a76e9061760b74147be869d21e3e5"],
+  "box":[2, 2, 996, 523]},
+ {"sheet":
+  ["terminal-industries/terminal-industries-1-visit.webp"],
+  "sha256":["b08e83267565a67a72f2539e854af64d",
+   "8c1a76e9061760b74147be869d21e3e5"],
+  "box":[1002, 1133, 996, 523]},
+ {"sheet":
+  ["terminal-industries/terminal-industries-1-visit.webp"],
+  "sha256":["b08e83267565a67a72f2539e854af64d",
+   "8c1a76e9061760b74147be869d21e3e5"],
+  "box":[2, 2263, 996, 523]},
+ {"sheet":
+  ["terminal-industries/terminal-industries-1-visit.webp"],
+  "sha256":["b08e83267565a67a72f2539e854af64d",
+   "8c1a76e9061760b74147be869d21e3e5"],
+  "box":[1002, 2263, 996, 523]}
+],
+"phone":[
+ {"sheet":
+  ["terminal-industries/terminal-industries-3-phone.webp"],
+  "sha256":["6bbc3bc05480e18231192cc6c581dbbb",
+   "634887cc889670425825f6c49110dfdd"],
+  "box":[2, 2, 518, 1058]},
+ {"sheet":
+  ["terminal-industries/terminal-industries-3-phone.webp"],
+  "sha256":["6bbc3bc05480e18231192cc6c581dbbb",
+   "634887cc889670425825f6c49110dfdd"],
+  "box":[2, 1130, 518, 1058]},
+ {"sheet":
+  ["terminal-industries/terminal-industries-3-phone.webp"],
+  "sha256":["6bbc3bc05480e18231192cc6c581dbbb",
+   "634887cc889670425825f6c49110dfdd"],
+  "box":[1047, 1130, 518, 1058]}
+]
+}
+}}

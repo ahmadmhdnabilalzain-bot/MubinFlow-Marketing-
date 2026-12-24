@@ -7,6 +7,7 @@
 //   node tools/clean-pool-exam-eye.mjs --block <tree> --pictures <dir>
 //     --out named.json --beside <dir> [--only r01,m01] [--extra dir]
 //     [--budget 10]   (beside: <dir>/<id>/ two case pictures, another site)
+//     [--rest <dir>]  (the screens at rest, made by clean-pool-exam-rest.mjs)
 //
 // Then mark: node tools/clean-pool-exam.mjs --named named.json
 import { execFileSync } from 'node:child_process';
@@ -16,6 +17,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { EXAM, loadPieces } from './clean-pool-exam.mjs';
+import { neutral } from './clean-pool-exam-rest.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const WIDTHS = { desktop: 1440, phone: 390 };
@@ -64,8 +66,16 @@ async function ofPage(file, browser) {
   return out;
 }
 
+/** The prepared screens of one piece, first screens first. */
+export function atRest(folder) {
+  return fs.readdirSync(folder).sort().map((f, i) => ({
+    view: f.split('-')[0], name: `picture-${i + 1}.jpg`,
+    bytes: fs.readFileSync(path.join(folder, f)) }));
+}
+
 /** [{ view, name, bytes }] for one piece; names tell the reviewer nothing. */
-export async function picturesOf(piece, { dir, browser }) {
+export async function picturesOf(piece, { dir, browser, rest }) {
+  if (rest) return atRest(path.join(rest, neutral(piece.id)));
   const src = piece.source;
   let got;
   if (src.startsWith('page ')) {
@@ -130,7 +140,10 @@ async function main(argv) {
   const only = opt('only')?.split(',');
   const extra = opt('extra');
   const pieces = [...loadPieces(), ...(extra ? loadPieces(extra) : [])]
-    .filter((p) => !only || only.includes(p.id));
+    .filter((p) => !only || only.includes(p.id))
+    // two widths of one page are one piece at rest, under the first id
+    .filter((p) => !opt('rest')
+      || fs.existsSync(path.join(opt('rest'), neutral(p.id))));
   const browser = await launchLook();
   const ctx = { job: 'INT-cheap-look-exam', step: 'eye', service: 'website',
     role: 'creative-director', root: ROOT };
@@ -138,7 +151,7 @@ async function main(argv) {
     await runEye(pieces, (pictures, p) => withUsage(ctx, () => judgeEye(
       { ask: claudeAsk, pictures, kind: 'concept',
         sheetPictures: caseSheetPictures(path.join(beside, p.id)) })),
-    path.resolve(out), (p) => picturesOf(p, { dir, browser }),
+    path.resolve(out), (p) => picturesOf(p, { dir, browser, rest: opt('rest') }),
     Number(opt('budget') ?? 10));
   } finally { await browser.close(); }
 }

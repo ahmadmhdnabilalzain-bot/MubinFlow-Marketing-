@@ -5,6 +5,7 @@ import path from 'node:path';
 import { test } from 'node:test';
 import { bToC, EXAM, loadPieces, mark, masterAllow, namedIn, notOurs,
   runCode, totals } from './clean-pool-exam.mjs';
+import { neutral, readRest, WIDTHS } from './clean-pool-exam-rest.mjs';
 import { runEye, viewsOf } from './clean-pool-exam-eye.mjs';
 
 const pieces = loadPieces();
@@ -101,3 +102,17 @@ test('eye run: views from the path, answers kept and not asked twice',
     assert.deepEqual(JSON.parse(fs.readFileSync(out, 'utf8')),
       { x: ['C10'] });
   });
+
+test('rest list: every rejected piece is there, under a mute name', () => {
+  const rest = readRest();
+  const merged = { r03: 'r01', r06: 'r05', r09: 'r08' };
+  for (const p of loadPieces().filter((x) => x.stop)) {
+    assert.ok(rest[merged[p.id] ?? p.id], p.id);
+  }
+  for (const [id, views] of Object.entries(rest)) {
+    assert.ok(!neutral(id).includes(id), id);
+    for (const [view, shots] of Object.entries(views)) {
+      assert.ok(WIDTHS[view] && shots.length <= 4, `${id} ${view}`);
+    }
+  }
+});
