@@ -67,7 +67,7 @@ async function post(ctx: SnapCtx, who: Who, token: string,
 /** One keyed publish: check, renew the token, upload once, post once. */
 export async function snapPublish(ctx: SnapCtx, client: string,
   mk: MarketingPost, p: Plan, steps: Steps): Ans<object> {
-  ctx = classed(ctx, mk.rateClass);
+  ctx = classed(ctx, mk.rateClass, mk.holds);
   const bytes = await bytesOf(ctx, client, mk.kind, p.file);
   if (!bytes.ok) return bytes;
   const live = await liveSession(ctx, client);

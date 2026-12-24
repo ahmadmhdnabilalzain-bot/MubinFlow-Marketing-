@@ -6,7 +6,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { after, test } from 'node:test';
 import { measureRate } from './lib/frame-measure.mjs';
-import { judge, limitsAge, rateFault } from './lib/frame-rate.mjs';
+import { classed, judge, limitsAge, rateFault }
+  from './lib/frame-rate.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rate-'));
 after(() => fs.rmSync(dir, { recursive: true, force: true }));
@@ -120,4 +121,14 @@ test('movement under 4.5 changes a second is not measured', async () => {
   assert.equal(v.ok, false);
   assert.match(v.faults.join(), /not measured: .*under 4\.5 changes/);
   assert.equal(v.movingSpans, 0);
+});
+
+test('the post hands each film its own recorded holds', async () => {
+  const seen = [];
+  const card = { from: 4, to: 6, name: 'end card' };
+  const ctx = classed({ o: { check: (i) => seen.push(i) } }, 'film',
+    { 'c/media/a.mp4': [card] });
+  ctx.o.check({ file: 'c/media/a.mp4' });
+  ctx.o.check({ file: 'c/media/b.mp4' });
+  assert.deepEqual(seen.map((i) => i.holds), [[card], undefined]);
 });

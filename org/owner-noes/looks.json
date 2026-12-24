@@ -263,13 +263,14 @@
    "instead": [
     "lettering made at top craft"
    ],
-   "gap": [
-    "the craft gate is built (tools/lib/lettering-craft.mjs,",
-    "letteringFaults) but the logo order still sets the name plainly in a",
-    "font; its lockup is being rebuilt and must call the gate"
-   ],
-   "due": "2026-12-28",
-   "blockToBe": "claude/w-logo-symbol"
+   "block": {
+    "file": "tools/lib/lettering-route.mjs",
+    "fn": "lettered"
+   },
+   "attempt": {
+    "file": "tools/lettering-craft.test.mjs",
+    "test": "5bd: a name merely typed in a font fails"
+   }
   },
   {
    "id": "4tr-media-road",

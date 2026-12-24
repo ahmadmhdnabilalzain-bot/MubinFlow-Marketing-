@@ -87,7 +87,7 @@ async function mediaIds(ctx: XCtx, client: string, s: Session,
 /** Publishes one post. */
 export async function xPublish(ctx: XCtx, client: string, s: Session,
   p: MarketingPost, steps: Steps): Ans<Done> {
-  ctx = classed(ctx, p.rateClass);
+  ctx = classed(ctx, p.rateClass, p.holds);
   const x = plan(p);
   if (typeof x === "string") return bad(x);
   const have = steps.get("post");

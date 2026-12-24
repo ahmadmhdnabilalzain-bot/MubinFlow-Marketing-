@@ -2678,3 +2678,9 @@ replaced is left out. The full entry is in LEDGER.md
   pictures for this site only: no film, no other picture model, no other order.
   The site still goes live only after his yes, its opening shown to him first
   (5ad).
+- 5bk: the brief is approved with one change, kept word for word on the order:
+  no product carries a readiness mark on the site or in its brief (no "live", no
+  "coming soon"); a product that is named is ready. The word stays free where it
+  means something else, such as a record that updates as people work. The
+  reviews of this order already have his word in 4yq ("allow all"), one recorded
+  entry a review.

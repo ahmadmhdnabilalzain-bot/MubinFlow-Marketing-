@@ -24,6 +24,10 @@ export type LogoEvent =
    * answer to it. */
   | { kind: "facts-asked"; fact: string; at: string }
   | { kind: "facts-given"; fact: string; text: string; at: string }
+  /** The logo brief the onboarding agent wrote and the account manager
+   * passed, and the client's own words approving it. */
+  | { kind: "brief-written"; text: string; by: string; at: string }
+  | { kind: "brief-approved"; said: string; at: string }
   | { kind: "picked"; concept: string; at: string }
   | { kind: "feedback"; at: string; text?: string; concept?: string }
   | { kind: "adjusted"; at: string }
@@ -36,9 +40,9 @@ export type LogoEvent =
 
 /** Steps only the client moves. */
 export const CLIENT_STEPS = ["intake", "brief-confirm", "payment",
-  "facts", "pick", "review"] as const;
+  "facts", "brief-approval", "pick", "review"] as const;
 /** Steps that spend on a paid call: held until the order is paid. */
-export const PAID_STEPS = ["routes", "routes-more", "adjust",
+export const PAID_STEPS = ["brief", "routes", "routes-more", "adjust",
   "revise", "kit"] as const;
 
 const has = (ev: LogoEvent[], k: LogoEvent["kind"]) =>
@@ -122,6 +126,9 @@ export function logoState(ev: LogoEvent[], now: string): OrderState {
     [!has(ev, "brief-confirmed"), "brief-confirm"],
     [!has(ev, "paid"), "payment"],
     [openFact(ev) !== undefined, "facts"],
+    // no design call before the signed brief the client approved
+    [sets === 0 && !has(ev, "brief-written"), "brief"],
+    [sets === 0 && !has(ev, "brief-approved"), "brief-approval"],
     [sets === 0, "routes"],
     // a different name: the job never runs the same slot twice in a row
     [owed, "routes-more"],
