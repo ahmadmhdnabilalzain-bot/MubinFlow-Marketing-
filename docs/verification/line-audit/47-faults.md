@@ -111,3 +111,13 @@ Line numbers are those of the text as read.
   listed corrections already made in the files named (and one that disagreed
   with gsap-core); section cut, and frameworks/gsap-to-open-map.md (outside
   this unit) now says the licence ends if the terms are broken.
+
+## Templates and starters
+
+- skills/web-developer/templates/cap-camera-starter/README.md:14:
+  pointed to public/LICENCE.txt; the file is LICENCE.txt at the top of the
+  starter.
+- skills/web-developer/templates/cap-shaders-starter/licence.md:7:
+  listed screens, a tools folder and a matcap this starter does not have.
+- skills/web-developer/templates/imagery-starter/README.md:15:
+  said no licence file is needed while LICENCE.md sits beside it.

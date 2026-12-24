@@ -54,3 +54,43 @@ skills/web-developer/tools.md	280	eec7c19f76bd	6e06e57ad1dc	1	Operates marketing
 skills/web-developer/uae.md	201	22cd3192a935	a3bb470b7c94	2	Applies UAE time, phones, tax, hosting and privacy
 skills/web-developer/w2-index.md	79	2cb881c62c69	7c59a32fbe50	1	Routes a motion job to the right W2 file
 skills/web-developer/w4-index.md	56	73a6fd49e26f	-	0	Routes fast rich-site work to method files
+skills/web-developer/templates/assessment-website.md	78	1ea08225943c	-	0	Records an outside look at the client's site
+skills/web-developer/templates/landing-page-build.md	147	ec6e1488d4c3	-	0	Records a tracked landing page build for release
+skills/web-developer/templates/qa-report.md	156	787d0923c616	-	0	Records pre-launch results with evidence beside each line
+skills/web-developer/templates/website-build.md	79	814966d59a0a	-	0	Records one round of a whole-site build
+skills/web-developer/templates/website-motion.md	67	3bd99572ea3c	-	0	Records motion concepts chosen by the creative director
+skills/web-developer/templates/blender-products-starter/LICENCE.md	10	e80419347ad5	-	0	States licences for the Blender product starter assets
+skills/web-developer/templates/blender-products-starter/README.md	15	3c1c7e20b46c	-	0	Seeds a three-product viewer with supplied models
+skills/web-developer/templates/cap-aiux-starter/LICENCE.md	6	f6bcc6c6ee41	-	0	States assets and licences of the conversation starter
+skills/web-developer/templates/cap-aiux-starter/README.md	30	af7d2e87aa1a	-	0	Seeds an editorial conversation page with sample replies
+skills/web-developer/templates/cap-camera-starter/LICENCE.txt	6	4b8969182889	-	0	Lists Poly Haven assets and their authors
+skills/web-developer/templates/cap-camera-starter/README.md	19	7d0b7b3aa336	e7d2e992dd10	1	Seeds a scroll-scrubbed Theatre camera path scene
+skills/web-developer/templates/cap-depth-starter/LICENCE.md	8	466b765a3b89	-	0	States licences of the depth starter's plates
+skills/web-developer/templates/cap-depth-starter/README.md	19	ab486b436d22	-	0	Seeds layered depth plates and a pointer lamp
+skills/web-developer/templates/cap-gpgpu-starter/LICENCE.txt	4	69a04072f65b	-	0	States posters and noise code licence for particles
+skills/web-developer/templates/cap-gpgpu-starter/README.md	13	90c849ca983b	-	0	Seeds tens of thousands of morphing points
+skills/web-developer/templates/cap-perf-starter/LICENCE.txt	6	30aebbec1b08	-	0	Lists poster renders and library licences for perf
+skills/web-developer/templates/cap-perf-starter/README.md	75	73c7f52fb324	-	0	Seeds a poster-first 3D hero within blocking budget
+skills/web-developer/templates/cap-physics-starter/LICENCE.txt	7	43b4be7633bc	-	0	States grain asset and physics library licences
+skills/web-developer/templates/cap-physics-starter/README.md	12	688f94ad9baa	-	0	Seeds magnetic buttons and a Rapier drag pile
+skills/web-developer/templates/cap-scrollseq-starter/LICENCE.md	6	072d34c5326a	-	0	States that frames come from project renders
+skills/web-developer/templates/cap-scrollseq-starter/README.md	20	1c6cf75233bc	-	0	Seeds a pinned frame sequence driven by scroll
+skills/web-developer/templates/cap-shaders-starter/README.md	48	6b53d0783fc3	-	0	Seeds a reactive colour field behind a headline
+skills/web-developer/templates/cap-shaders-starter/licence.md	12	4c2965de648d	9d2537fc075b	1	States noise and poster licences of the shader starter
+skills/web-developer/templates/cap-transitions-starter/LICENCE.md	8	14987231e9ed	-	0	States licences for the persistent world starter
+skills/web-developer/templates/cap-transitions-starter/README.md	11	adfdda3f0331	-	0	Seeds a three-page site with one unbroken scene
+skills/web-developer/templates/domgl-starter/LICENCE.md	5	8e5cab826eec	-	0	States that gallery images are generated and recorded
+skills/web-developer/templates/domgl-starter/README.md	17	24e20e220429	-	0	Seeds a DOM-tracked WebGL image gallery
+skills/web-developer/templates/hero-glass-starter/LICENCE.md	9	91a5707dcb8d	-	0	States font and code licences for glass hero
+skills/web-developer/templates/hero-glass-starter/README.md	45	7f672ee91731	-	0	Seeds a glass letter hero with flying camera
+skills/web-developer/templates/imagery-starter/LICENCE.md	6	f80ba63ccf27	-	0	States that no third-party image ships here
+skills/web-developer/templates/imagery-starter/README.md	16	a5b671d81e0b	433ed3bfd56c	1	Seeds photo slots graded by a shader
+skills/web-developer/templates/imagery-starter/assets/generated/README.md	5	95d9cfbe99d6	-	0	Holds finished photographs out of git
+skills/web-developer/templates/kinetic-starter/LICENCE.md	9	b6f0e28664cf	-	0	States Fraunces and Roboto Flex font licences
+skills/web-developer/templates/kinetic-starter/README.md	41	79095226a93f	-	0	Seeds a kinetic type wall studio page
+skills/web-developer/templates/micro-starter/LICENCE.md	19	4a6ae2daa4f6	-	0	States that micro-starter assets are original work
+skills/web-developer/templates/micro-starter/README.md	45	ff0a02c9bb08	-	0	Seeds a brand page of purposeful microinteractions
+skills/web-developer/templates/spatial-starter/README.md	149	3b87eb9a6757	-	0	Starts every visual WebGL build from modules
+skills/web-developer/templates/spatial-starter/public/LICENCE.txt	4	ca3bd842a5a7	-	0	Names the HDRI source and font licence files
+skills/web-developer/templates/spatial-starter/public/fonts/OFL-noto-kufi.txt	93	631533375088	-	0	Carries the OFL text for Noto Kufi
+skills/web-developer/templates/spatial-starter/public/fonts/OFL-playfair.txt	93	c052aafd2a71	-	0	Carries the OFL text for Playfair Display
