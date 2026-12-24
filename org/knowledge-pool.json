@@ -617,19 +617,19 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14752501
+   "bytes": 14752529
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11315572
+   "bytes": 11315600
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12982003
+   "bytes": 12982031
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13926112
+   "bytes": 13926140
   },
   "website/craft": {
    "files": 1745,
@@ -657,27 +657,27 @@
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 427827
+   "bytes": 429498
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 231824
+   "bytes": 233495
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 377615
+   "bytes": 379286
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 146198
+   "bytes": 147869
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 307801
+   "bytes": 309472
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 258506
+   "bytes": 260177
   },
   "website/rules": {
    "files": 32,
@@ -685,11 +685,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5559997
+   "bytes": 5560025
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4624546
+   "bytes": 4624574
   },
   "social-content/rules": {
    "files": 33,
@@ -10807,7 +10807,7 @@
      "Generated from LEDGER.md by tools/build-pool.mj...",
      "a54c26b195e833c6",
      "order-steps",
-     29092
+     30763
     ]
    },
    "references": {
@@ -36909,9 +36909,9 @@
       "sharjah-furniture-earned-value.md": [
        "Example: Sharjah furniture, earned value (inven...",
        "Client: Burj Wood Furniture, Sharjah. One hero...",
-       "7aeb399b8dfd87ea",
+       "1bd2008e45a79f8e",
        "studies",
-       1870
+       1898
       ]
      }
     },

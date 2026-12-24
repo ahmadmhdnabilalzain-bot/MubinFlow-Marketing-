@@ -6,7 +6,12 @@ measured.
 
 ## What was upgraded (from git)
 
-68 commits touched the pool's map, scope, cards or door in the last day:
+73 commits touched the pool's map, scope, cards or door in the last day:
+- Mend the red list: cards, product screens, limits, types, stand-ins
+- Briefs for the rest of the language work; refresh generated files
+- Name the stock-word list in the map; refresh generated files
+- Settle which pages carry the depth; refresh generated files
+- Rules in force: print only what still stands
 - Brief for the second half of the red list; refresh generated files
 - Refresh generated files
 - Join unit 43 and the platforms lane; refresh generated files
@@ -15,19 +20,13 @@ measured.
   ci]
 - Clear the hosting, waiting and matrix checks
 - Join the record mends and the noes; refresh generated files
-- Only social previews approve by silence; allow a later re-read date
-- Join unit 4, the mend road, the review of the noes and the record mends;
-  refresh generated files
-- Record the joined pool files
-- Batch road records every file the check names; split long paths
-- Record every audited pool file in the change record (batch road)
 
 Ingest journal: 277 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-2831 sources, 17221 KB.
+2831 sources, 17223 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -36,7 +35,7 @@ Ingest journal: 277 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | taste | 41 | 131 KB |
 | studies | 988 | 5430 KB |
 | review-bar | 226 | 1176 KB |
-| order-steps | 36 | 252 KB |
+| order-steps | 36 | 254 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -47,7 +46,7 @@ Ingest journal: 277 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1795 sources (10642 KB) are common to every service and copied into this one;
+1795 sources (10643 KB) are common to every service and copied into this one;
 834 (5257 KB) are shared with some services; 202 (1339 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
@@ -61,7 +60,7 @@ own.
 The door: every call of the service carries 40 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 260 cards of 164 owner rules (25798 characters) bind this service;
+Rule cards: 260 cards of 164 owner rules (27469 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
@@ -103,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 347621 | 86905 |
+| stable door prefix (cached) | 349292 | 87323 |
 | pack list after it | 462 | 116 |
 
 By size, 92.7 per cent of a call is the stable prefix, which a warm call reads
