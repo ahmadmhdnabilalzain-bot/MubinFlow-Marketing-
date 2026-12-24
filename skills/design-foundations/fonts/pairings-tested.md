@@ -32,7 +32,7 @@ kept (4lu). The other pairs serve a client brand or a brief that asks.
   Arabic `size-adjust: 94.3%`; x match 102%. Line box
   1.3 em Latin, 1.5 em Arabic.
   Even colour; Arabic reads a touch lighter. Digits ١٢٣ sit lower.
-  Set: Use 400/500; Arabic 500 for body under 16 px.
+  Set: Use 400/500; Arabic 500 for small labels under 16 px.
   Watch: Plex Arabic ships no variable file; load two weights only.
 
 - **Inter + Noto Sans Arabic** · SaaS, neutral
@@ -190,7 +190,8 @@ kept (4lu). The other pairs serve a client brand or a brief that asks.
 3. Where a pair says "display only", use it for headings and give the
    body a quieter pair (Inter with IBM Plex Sans Arabic).
 4. A single family for both scripts (Cairo, Rubik, Noto, Readex Pro,
-   Alexandria, IBM Plex Sans Arabic) is the low-risk default for UI.
+   Alexandria) is a low-risk choice for a client brand's UI; our own
+   default stays Inter with IBM Plex Sans Arabic.
 5. Never pair two display faces, or a decorative Arabic face with a
    decorative Latin one. One loud, one quiet. [judgment]
 

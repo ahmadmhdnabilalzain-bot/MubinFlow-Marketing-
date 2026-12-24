@@ -7,9 +7,9 @@ filters and the home page. Thresholds here are judgment unless tagged.
 
 ## Navigation and collections
 
-1. Name top-level categories in the words shoppers type, in both
-   languages. Pull the words from search-console queries and on-site
-   search logs, not from internal product codes.
+1. Name top-level categories in the words shoppers type, in each
+   language the client chose. Pull the words from search-console queries and
+   on-site search logs, not from internal product codes.
 2. Keep the main menu to 5 to 7 items; put gifting, new and sale in
    as collections only when they hold stock all year. [judgment]
 3. Build each collection page as a landing page: an intro of two or
@@ -24,9 +24,9 @@ filters and the home page. Thresholds here are judgment unless tagged.
 
 - Treat zero-result searches as a weekly report: each one is either a
   synonym to add, a product to stock or a content gap.
-- Support Arabic and English queries, common transliterations and
-  misspellings ("qahwa", "kahwa", "قهوة"). Test 20 real queries in
-  each language before launch.
+- Support queries in each language the client chose, common
+  transliterations and misspellings ("qahwa", "kahwa", "قهوة"). Test
+  20 real queries in each language before launch.
 - Show suggestions with images and prices after two or three
   characters; mobile shoppers rarely scroll long result lists.
 

@@ -1,0 +1,136 @@
+Second read, lane films. 24 December 2026.
+
+Scope: the 28 entries of org/settled/films.json and the README rulings
+on film models, sizes, frame rate, music, sound, voices, speech speed
+and stock video. Searched: skills, evals, org, docs/standards, without
+org/settled, the ledger, sources files and the generation-specialist
+pack (listed below, not mended).
+
+QUESTIONS, WORDS SEARCHED, WHAT WAS MENDED
+
+1 Film model choice, test take, held films, muse guide
+  words: cheaper, first choice, "Muse for", held, 4so, trial pass,
+  draft, 480p
+  mended: media-generation model-parameters and video-from-text,
+  costing-analyst method-and-formula.
+2 Picture models
+  words: "no other picture model", "Nano Banana 3 only"
+  mended: media-generation choosing-models.
+3 Size, 4K, 2K, cinema, 720p enlarging, capture
+  words: 4K, 2160, 3840, 4096, 2048, DCP, "cinema master", upscal,
+  "never enlarge"
+  mended: film-producer (format-and-look, dcp-delivery, cinema trailer,
+  exams P4 and D8), compositor (cinema EXR, enlargement, brief, comfyui,
+  exams, skill matrix), colourist cinema finishing and exam,
+  media-generation (parameters, transformations), motion-design
+  code-or-generation, quality-reviewer cinema playbook and exam,
+  costing-analyst exams, gemini exam lines on 4K.
+4 Frame rate, held or repeated frames, on twos, broadcast 25, GIF
+  words: 25 fps, 1/50, 8 to 12, on twos, "repeat frames", "hold
+  frames", blend, interpolat, gif
+  mended: motion-design styles, graphic-designer stickers, film-producer
+  frame-rate arithmetic, platform-specs encoding settings and exam,
+  social-media-manager vertical cut-downs and exam, video-production
+  (camera, phone, capture, worked decision, exam), film-editor (cover
+  versions, intake), compositor enlarge-and-add-frames.
+5 Speech rate, speech model, request size
+  words: 130 to 160, words a second, Multilingual v2, 100,000
+  mended: video-production budgets and exam, media-generation (voice,
+  judging, second attempt, parameters, exam).
+6 Caption reading speed, overlay words, title hold
+  words: 14 characters, 17, 20 characters, 0.25 a word, 1.5 s plus
+  mended: gulf-reader, arabic-editor, copywriter, video-production
+  captions, film-editor exams.
+7 Reel length
+  words: 7 to 15, 15 to 30, under 60
+  mended: film-producer durations.
+8 Loudness, audio ad peak, music under speech
+  words: -23, short-form, -2 dBTP, 18 to 24, 8 to 10
+  mended: film-producer plan check, video-editing loudness standards,
+  video-production exam.
+9 Generated music plan, film, TV and radio
+  words: generated music, music_v2, paid plans
+  mended: media-generation (sound-and-music, sound-finish), film-editor
+  and film-producer examples.
+10 Stock video
+  words: stock footage, stock clip, licensed stock
+  mended: media-generation (route decision, shot libraries, request
+  sheet, exam), video-editing, video-production, motion-design,
+  trend-analyst, film-editor, film-producer.
+11 Sound checking, voices, dialect
+  words: by ear, person to hear, listener, Emirati voice
+  mended: creative-director review decision, film-editor multicam,
+  gulf-reader exam, trend-analyst.
+12 App screens in a film; Remotion
+  words: rebuild, recapture, Remotion
+  mended: motion-design (interface animation, worked decision, exam),
+  video-production programmatic video.
+
+Settled file answers: three conditions or entries in org/settled are
+behind the README (film-size 480p test, film-frame-rate broadcast
+note, more-sound stock-video-footage). They were not edited.
+
+FILES DRAWN AT RANDOM
+
+First draw, 5: motion-design code-or-generation, quality-reviewer
+rubric-stretch, compositor rubric-stretch, trend-analyst
+rights-in-trends, video-editing problem-solving. Two held a fault: a
+line forbidding the allowed 720p resize, and an exam expecting a
+cinema master from us. Both mended.
+
+Second draw, 10: motion-design rubric, dcp-delivery, video-from-text,
+video-production d20 part two, request-sheet, cinema review playbook,
+film-producer d8, encoding-settings, enlarge-and-add-frames,
+take-in-the-assets. Faults: held and repeated frames still taught
+(enlarge playbook, encoding settings) and a silent film defaulting to
+24. All mended. The search for siblings then found the listed places
+of films.json that were still old; those in skills and evals are
+mended.
+
+A clean result was not reached: both draws found old lines that the
+word searches had missed. Expect more.
+
+OLD LINES LEFT, NOT MENDED
+
+generation-specialist (last pack lane):
+- frameworks/makers-video.md:16-17 and recipe-happy-wan.md:132: Muse
+  chosen by type or length and as the cheaper.
+- playbooks/choose-the-model.md:58: model chosen by look.
+- playbooks/match-generated-to-live.md:87-90: 25 fps.
+- evals rubric-choose.md:46-47, rubric-bt.md:53, rubric-stretch.md:43,
+  rubric-fm.md:133: 4K film on a written brief.
+- evals rubric-film.md:115-120, rubric-plan.md:12 and 28: films held.
+Elsewhere:
+- evals/gemini: the exams still teach Gemini Omni as a film maker;
+  they need rewriting.
+- motion-design (end-cards, specification, rubric): title and end card
+  words timed at 0.3 s plus 0.25 s; the ruling is 1.5 s plus 0.3 s.
+- account-manager estimate-and-phase.md:60 and production-handover.md:92
+  and film-producer examples: 15 to 30 s reels.
+
+CODE TO CHANGE (not touched)
+
+- packages/media-gen/src/video-routing.ts:21, 50: Muse as cheaper.
+- packages/media-gen/src/video-routing.ts:8: one picture model.
+- tools/lib/social-genfilm-ports.mjs:64-65, 115 and
+  social-genfilm-plan.mjs:165: 480p shots; fps filter repeats frames.
+- packages/edit/src/blender-tpl-common.ts:16: check the 4K switch.
+- packages/delivery-profiles/src/data-instagram.ts:28 (min 30),
+  data-li-snap-x-ads.ts:27 (25), broadcast-data.ts:31 (25),
+  captions-limits.ts:22 (20 a second), audio-data.ts:25 (-1 dBTP for
+  an audio ad; Spotify asks -2).
+- packages/edit/src/audiogram.ts:72: default 25.
+- packages/motion-html/src/gif.ts:31: 20 to 8 fps.
+- packages/media-gen/src/speech-timing.ts:9: 170 words a minute.
+- tools/lib/captions-cues.mjs:3: 20 a second.
+- org/settled/RULINGS.md is generated; regenerate after JSON changes.
+
+SEEN, NOT THIS LANE
+
+Shoots are not sold, yet: compositor rubric-stretch S3 asks for a
+physical shoot; video-production d20 V75 caps a batch by a shoot day.
+
+NOT REACHED
+
+Exams marked "not whole" (lane exams). The generation-specialist pack
+was searched and listed, not read line by line.

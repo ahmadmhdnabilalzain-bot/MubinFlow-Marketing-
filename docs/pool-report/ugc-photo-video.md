@@ -24,15 +24,15 @@ Ingest journal: 123 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-2830 sources, 17260 KB.
+2830 sources, 17267 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 201 KB |
-| craft | 1512 | 10003 KB |
+| craft | 1512 | 10007 KB |
 | taste | 41 | 131 KB |
-| studies | 988 | 5421 KB |
-| review-bar | 226 | 1252 KB |
+| studies | 988 | 5422 KB |
+| review-bar | 226 | 1254 KB |
 | order-steps | 36 | 252 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -44,10 +44,10 @@ Ingest journal: 123 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## Common knowledge copied into it
 
-1795 sources (10713 KB) are common to every service and copied into this one;
-834 (5241 KB) are shared with some services; 201 (1322 KB) are this service's
+1795 sources (10715 KB) are common to every service and copied into this one;
+834 (5246 KB) are shared with some services; 201 (1322 KB) are this service's
 own.
-- docs/standards/judge-standards.md (160 KB)
+- docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (73 KB)
@@ -100,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 348032 | 87008 |
+| stable door prefix (cached) | 348025 | 87006 |
 | pack list after it | 462 | 116 |
 
 By size, 92.7 per cent of a call is the stable prefix, which a warm call reads

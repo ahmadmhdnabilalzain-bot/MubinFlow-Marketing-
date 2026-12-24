@@ -94,8 +94,8 @@ Deepened 2026-12-14.
 
 - Speech or a product: the main 1x camera, locked exposure and
   focus; not the front camera or digital zoom.
-- Indoor lamps: 25 fps at 1/50 on a phone app that allows it
-  (camera-movement-and-lenses.md); not 30 fps under UAE mains.
+- Indoor lamps: 30 fps at 1/100 on a phone app that allows it
+  (camera-movement-and-lenses.md); not 1/60 under UAE mains.
 - A moving subject: a gimbal or a walk with elbows in; not
   handheld at full zoom.
 - A product 50 cm away: tap focus on the label edge; not

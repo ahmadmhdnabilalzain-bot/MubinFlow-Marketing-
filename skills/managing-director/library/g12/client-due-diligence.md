@@ -40,12 +40,12 @@ sign-off), or decline in writing. A decline note follows
 - Policy to write: (a) what counts as a competing client (same
   category and same city or segment); (b) who decides (the managing
   director agent); (c) how to wall off data (separate workspaces and
-  access, see operations access review); (d) what exclusivity is
-  sold for, and its price [judgment].
+  access, see operations access review); (d) that exclusivity is
+  not sold.
 - Start by logging each client with category, competitors named and
   any exclusivity promised; check the log on every pitch.
-- Depart: for a category exclusivity request, price it at the revenue
-  of the clients it blocks, for a stated term and territory.
+- A category exclusivity request: decline; we sell none and set no
+  price by hand.
 - Trap: a conflict found after the pitch. Check at qualification.
 
 ## Quality gate
@@ -61,5 +61,5 @@ conflict log entry, and the decision with the name of who decided.
   regulated clients. Why not skip: a bad client costs more than the
   check.
 - Full check with prepay: fits new, large or opaque clients.
-- Exclusivity: grant only with a fee that covers the lost work.
-  Why not free exclusivity: it caps growth for nothing.
+- Exclusivity: not sold. Why not: it caps growth and needs a price
+  nobody may set.

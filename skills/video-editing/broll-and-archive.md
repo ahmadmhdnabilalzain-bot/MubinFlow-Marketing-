@@ -19,7 +19,7 @@ Procedure; done when every cutaway has a row in the cutaway log.
    against the line: is the subject the one named, in the place named, in the
    quantity named?
 3. **Reject contradictions.** A cutaway that shows something other than the
-   words claim (a stock skyline for "our Dubai kitchen", ten staff for "a
+   words claim (another city's skyline for "our Dubai kitchen", ten staff for "a
    two-person team", an unrelated product) is a misleading claim in
    picture. Reject it even if it looks better.
 4. **Match to the host shot** (below).
@@ -28,7 +28,7 @@ Procedure; done when every cutaway has a row in the cutaway log.
    `viewer-or-check` for whether it reads as accurate in motion.
 Done when no cutaway shows something the words do not say.
 
-## Unrelated or repeated stock
+## Unrelated or repeated footage
 
 We add no stock of our own; these checks are for clips the client
 supplies or a cut the client already made.
@@ -36,13 +36,10 @@ supplies or a cut the client already made.
 - Every cutaway earns a role: it carries a fact, a feeling or a
   transition. A shot that does none is cut.
 - Do not use the same clip twice in a piece unless it is a deliberate
-  motif; do not reuse a stock clip other brands use heavily (a search on
-  the library or the stock site shows how common it is).
-- Stock clichés (a handshake, a laptop over a shoulder, a sunrise over a
+  motif.
+- Clichés (a handshake, a laptop over a shoulder, a sunrise over a
   city) are used only when the line is about that. Otherwise the client's
   own detail is more specific and more believable.
-- Cap stock at the share the client can stand: more than half the shots in
-  a piece from stock makes the brand look generic. [judgment]
 
 ## Matching action, light, colour and movement for cutaways
 

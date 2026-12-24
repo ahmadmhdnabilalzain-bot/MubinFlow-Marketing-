@@ -41,9 +41,10 @@ consent data, `measurement-plan` events.
      adjectives (feminine "اطلبي", masculine "اطلب"); where the field is
      empty, use the plural or neutral form the style sheet allows,
      never masculine by default.
-   - Counted nouns: build the number rule into the token: 0 "صفر
-     نقاط", 1 "نقطة واحدة", 2 "نقطتان", 3 to 10 plural, 11 and above
-     singular. A test row exists for 0, 1, 2, 3, 11.
+   - Counted nouns: build all six Arabic forms into the token
+     ([merge fields](../library/e3/arabic-merge-fields.md)): 0 "لا نقاط",
+     1 "نقطة واحدة", 2 "نقطتان", 3 to 10 and 103 to 110 plural, 11 to
+     99 and 100 to 102 singular. Test rows: 0, 1, 2, 3, 11, 100, 103, 111.
    - Every token has a fallback (see step 6) and passes the empty test.
 8. Document each segment on the map: rule, size, refresh, owner.
 9. Run five acceptance tests on every proposed segment: measurable

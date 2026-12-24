@@ -13,7 +13,7 @@ asked, what came back and why a second attempt was or was not made.
 - `route_table`: `must_show`, `exists` (measured), `route`, `why`,
   `ceiling_note` (route-decision.md); the route is one of client
   footage, photographs animated or composited, reference-based
-  generation, stock, illustration or graphics, or template.
+  generation, illustration or graphics, or template.
 - `reference_sheet`: the named reference pieces and what was observed
   (reference-method.md), or "not observed: held".
 - `route`: plate and composite, client photo, still then motion,

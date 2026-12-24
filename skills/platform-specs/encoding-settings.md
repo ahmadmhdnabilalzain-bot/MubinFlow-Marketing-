@@ -198,9 +198,9 @@ Choose by reason:
 3. 25 fps: UAE television was PAL, 625 lines and 50 fields a second,
    which is 25 frames [S85]. Digital terrestrial TV in the UAE moved
    to DVB-T and DVB-T2 [S85]. That current UAE broadcast keeps 25 fps
-   is [judgment]; no page read states it. Render 25 for a piece that
-   goes to UAE TV or a venue screen run from broadcast playout, and
-   confirm with the playout house.
+   is [judgment]; no page read states it. We make no broadcast master;
+   render 25 only where a station's own sheet asks for it, for that
+   file only. A venue screen takes 30 or more (24 if cinematic).
 4. 60 fps only for fast motion in code: long scrolls, camera-like
    pans, smooth UI. It doubles rendered frames and, on YouTube, the
    bit rate: 12 against 8 Mbps at 1080p [S44]. LinkedIn ads ask for
@@ -220,8 +220,8 @@ Done when each destination file has a stated rate and the reason.
   each destination from it.
 - YouTube-first film: encode at the YouTube table for the pixel count
   and frame rate, GOP at half the frame rate; derive social cuts.
-- UAE TV or venue screen: 25 fps native, not converted; the playout
-  house's sheet decides bit rate.
+- A television station: its own sheet's rate and bit rate, for its
+  file only.
 - LinkedIn ad: under 30 fps; encode a separate file.
 
 ## Traps

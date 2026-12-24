@@ -58,6 +58,11 @@ worth more than a unit called whole. A first reader may have been here
 
 ## Checks and finish
 
+Do not run the full check or the test suites: the lead runs them at the
+join. Run only the `tools/landed-*.test.mjs` that name your files, and grep
+them before you cut a source line, an index link, a playbook step or a
+keyed question: what they assert was put there on purpose.
+
 `node tools/line-audit.mjs check <unit>` passes (pull the lead's branch for
 it), `node tools/validate-pack.mjs` for each pack touched, `node
 tools/check-lines.mjs`. Do not commit generated pool or text files. Branch

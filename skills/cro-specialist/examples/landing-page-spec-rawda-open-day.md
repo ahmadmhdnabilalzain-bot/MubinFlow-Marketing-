@@ -68,9 +68,9 @@ Section 8: Footer. Approval number as instructed, school name, privacy
 notice, languages, address.
 
 ## First screen
-- English headline (10 words): "British curriculum in Sharjah, years 1 to 9,
+- English headline (13 words): "British curriculum in Sharjah, years 1 to 9,
   from AED 28,000 a year".
-- English support line (14 words): "Register for the open day on Saturday
+- English support line (15 words): "Register for the open day on Saturday
   20 February and see the full fee list."
 - English button: "Register for the open day". Second button: "Chat on
   WhatsApp".
@@ -190,6 +190,9 @@ Content not allowed on the page, and what stands in its place:
   spend; read form starts, errors, load speed; fix defects.
 - Weeks 3 and 4 (to 19 Feb): full spend; daily check of callbacks
   against the tier promises; places-open count refreshed each morning.
+- Ramadan (estimate: about 8 February to 9 March 2027) covers weeks 3
+  and 4 and the open day: the signer confirms the event time, and the
+  page states it.
 - After the event: attendance and qualified registrants per AED go in
   the report; no result is promised in advance.
 

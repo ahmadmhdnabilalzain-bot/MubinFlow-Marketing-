@@ -1,7 +1,7 @@
 # Playbook: improve a page with too little traffic to test
 
 Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
-and traps sections added today are the agency's own judgment.)
+and traps sections added that day are the agency's own judgment.)
 
 Decision rule: decline a test when the size check says more than 8
 weeks of all traffic; offer bigger evidence-led changes, a near metric,
@@ -42,7 +42,7 @@ Sessions needed per arm (alpha 0.05, power 80%, formula in
 Worked case: 410 sessions a month and 9 enquiries is 2.2% (counted
 only from the site). Doubling to 4.4% needs about 1,030 sessions an
 arm, 2,060 in all, over 5 months of all traffic: no test. Four tests
-at once make it worse: each arm of each test gets a quarter of the
+at once make it worse: each arm of each test gets an eighth of the
 traffic. A change in button colour is not worth a test at any size,
 since its plausible effect is a few per cent of a few per cent.
 

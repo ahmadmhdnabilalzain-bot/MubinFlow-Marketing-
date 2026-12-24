@@ -222,8 +222,10 @@ speed of up to 20 characters a second for adult programmes (17 for
 children's; the page also lists a 23 figure in another rule, so read
 the page for which applies) [S14112]. It sets numerals above 10 and
 MSA only for subtitles. This replaces the "unverified" note above for
-broadcast-style subtitles; on a 9:16 phone frame still proof the
-lines through the Arabic gate (4me).
+broadcast-style subtitles. A phone-first social film is at most
+17 a second, aim at 14;
+on a 9:16 phone frame still proof the lines through the Arabic gate
+(4me).
 
 ## Ad and video script craft, read 2026-12-21
 

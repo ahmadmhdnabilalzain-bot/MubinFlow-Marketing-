@@ -1,0 +1,195 @@
+W-PACK-LANE account: every file read whole, first line to last.
+Every file listed was read whole. Columns: file | change (+added/-removed);
+'advice' = marked advice only.
+
+
+## skills/account-manager
+SKILL.md | (+11/-15)
+checklists/asset-verdicts.md | no change
+checklists/brief-coverage.md | (+4/-4)
+checklists/brief-standard.md | no change
+checklists/client-facing-pages.md | no change
+checklists/client-report-review.md | no change
+checklists/creative-review.md | no change
+checklists/dashboard-review.md | no change
+checklists/measurement-review.md | no change
+checklists/onboarding-review.md | no change
+checklists/recommendation-checks.md | (+5/-10)
+checklists/signoff-assessment-social.md | no change
+checklists/strategy-review.md | no change
+examples/account-plan-daleel.md | (+3/-2)
+examples/agency-recommendation-rimal.md | (+26/-65)
+examples/client-update-sahaab.md | (+2/-3)
+examples/escalation-rimal.md | no change
+examples/field-work-and-reshoot-mina-grill.md | advice; (+3/-1)
+examples/motion-choice.md | no change
+examples/najma-website-brief.md | no change
+examples/regulated-launch-rawda.md | (+1/-1)
+examples/request-routing-tharwa.md | (+6/-7)
+examples/roster-review-basma.md | (+4/-4)
+examples/work-request-rimal.md | (+3/-3)
+frameworks/account-financials.md | advice; (+5/-2)
+frameworks/account-health-metrics.md | advice; (+3/-0)
+frameworks/approvals-trail.md | (+13/-15)
+frameworks/bad-news-recovery.md | (+4/-3)
+frameworks/bilingual-memo.md | advice; (+3/-0)
+frameworks/client-context.md | advice; (+3/-0)
+frameworks/commercial-basics.md | (+12/-12)
+frameworks/communication-cadence.md | (+14/-18)
+frameworks/estimate-and-phase.md | (+5/-6)
+frameworks/expectation-management.md | (+2/-2)
+frameworks/feedback-translation.md | no change
+frameworks/inside-an-order.md | (+10/-7)
+frameworks/negotiation-scope.md | (+3/-4)
+frameworks/platform-change-history.md | (+1/-1)
+frameworks/senior-method.md | (+12/-17)
+frameworks/shown-document.md | no change
+frameworks/stakeholder-mapping.md | advice; (+3/-0)
+frameworks/working-with-pm.md | advice; (+3/-0)
+g8-index.md | no change
+library/g8/ai-talk-tracks.md | (+8/-9)
+library/g8/chase-payment.md | advice; (+3/-0)
+library/g8/clause-reading.md | (+3/-3)
+library/g8/client-satisfaction.md | (+1/-2)
+library/g8/creative-brief-craft.md | (+3/-4)
+library/g8/crm-log.md | no change
+library/g8/cross-cultural-teams.md | (+2/-0)
+library/g8/difficult-client.md | (+5/-5)
+library/g8/executive-notes.md | (+2/-2)
+library/g8/g8-meeting-basma-family-group.md | advice; (+3/-0)
+library/g8/g8-overdue-chase-rimal.md | advice; (+3/-0)
+library/g8/g8-qbr-daleel.md | advice; (+3/-0)
+library/g8/g8-renewal-price-rise-tharwa.md | advice; (+3/-0)
+library/g8/gifts-and-hospitality.md | no change
+library/g8/group-clients.md | no change
+library/g8/gulf-meeting-protocol.md | advice; (+3/-0)
+library/g8/index.md | no change
+library/g8/industry-fluency.md | no change
+library/g8/invoicing-queries.md | no change
+library/g8/large-buyer-procurement.md | (+3/-2)
+library/g8/learning-loop.md | advice; (+3/-0)
+library/g8/names-and-titles.md | no change
+library/g8/negotiation-moves.md | advice; (+3/-0)
+library/g8/numbers-storytelling.md | no change
+library/g8/present-creative.md | (+7/-8)
+library/g8/price-rise-talk.md | advice; (+3/-0)
+library/g8/qbr-template.md | advice; (+3/-0)
+library/g8/qbr.md | advice; (+3/-0)
+library/g8/remote-meetings.md | advice; (+3/-0)
+library/g8/renewal.md | (+4/-4)
+library/g8/upsell-method.md | advice; (+3/-0)
+library/g8/vague-ask-hypothesis.md | no change
+library/m11/capacity-promising.md | no change
+library/m11/choosing-by-client-type.md | (+5/-5)
+library/m11/choosing-report-format.md | no change
+library/m11/choosing-scope-option.md | (+2/-2)
+library/m11/client-crisis-desk.md | (+2/-2)
+library/m11/client-workspace.md | no change
+library/m11/index.md | no change
+library/m11/playbook-run-a-client-crisis-desk.md | no change
+library/m11/worked-examples.md | no change
+playbooks/account-health.md | advice; (+3/-0)
+playbooks/deliverable-signoff.md | no change
+playbooks/escalation-talks.md | advice; (+3/-0)
+playbooks/feedback-rounds.md | (+25/-23)
+playbooks/inherited-account-and-billing.md | no change
+playbooks/integrated-campaign.md | advice; (+3/-0)
+playbooks/monthly-report.md | (+8/-8)
+playbooks/offboarding.md | advice; (+3/-0)
+playbooks/partnerships-and-sponsorship.md | advice; (+3/-0)
+playbooks/pitch-support.md | advice; (+3/-0)
+playbooks/present-strategy.md | advice; (+3/-0)
+playbooks/present-the-plan-and-field-work.md | advice; (+5/-2)
+playbooks/preview-clock.md | (+9/-8)
+playbooks/production-handover.md | advice; (+2/-0)
+playbooks/recommend-after-assessment.md | (+12/-20)
+playbooks/regulated-launch.md | no change
+playbooks/request-to-brief.md | advice; (+3/-0)
+playbooks/roster-review.md | advice; (+3/-0)
+playbooks/scope-change.md | advice; (+3/-0)
+playbooks/standalone-service-orders.md | (+11/-13)
+playbooks/team-leadership.md | advice; (+3/-0)
+playbooks/weekly-meeting.md | (+18/-21)
+scripts/approval-clock.mjs | no change
+scripts/approval-clock.test.mjs | no change
+scripts/audit-dates.test.mjs | no change
+scripts/capacity-check.mjs | no change
+scripts/capacity-check.test.mjs | no change
+scripts/invoice-aging.mjs | no change
+scripts/invoice-aging.test.mjs | no change
+scripts/nps-score.mjs | no change
+scripts/nps-score.test.mjs | no change
+scripts/renewal-calendar.mjs | no change
+scripts/renewal-calendar.test.mjs | no change
+sources.md | no change
+templates/account-plan.md | no change
+templates/agency-recommendation.md | (+11/-19)
+templates/client-update.md | (+1/-2)
+templates/escalation.md | (+3/-3)
+templates/request-routing.md | no change
+templates/website-brief.md | (+3/-2)
+templates/website-motion-choice.md | (+2/-1)
+templates/work-request.md | no change
+tools.md | advice; (+7/-13)
+uae.md | advice; (+21/-26)
+
+## skills/video-production
+SKILL.md | (+5/-2)
+accessibility.md | (+1/-1)
+ai-video.md | (+12/-7)
+budgets-and-roles.md | advice; (+9/-3)
+camera-movement-and-lenses.md | no change
+captions.md | (+8/-4)
+capture-fundamentals.md | no change
+capture-sound-and-voice.md | (+2/-2)
+continuity.md | advice; (+2/-0)
+decision-frameworks.md | (+1/-1)
+editing.md | no change
+finding-the-idea.md | no change
+format-methods-campaigns.md | (+2/-1)
+format-methods-stories.md | no change
+formats-and-trends.md | (+4/-2)
+framing-composition.md | no change
+light-numbers.md | no change
+light.md | no change
+live.md | advice; (+2/-0)
+music-and-sound.md | (+8/-2)
+performance-creative.md | (+7/-7)
+performance-rights-and-screens.md | advice; (+4/-2)
+permits-and-consent.md | advice; (+2/-0)
+phone-shooting.md | advice; (+4/-1)
+photography.md | advice; (+2/-0)
+plan-scoring.md | no change
+preproduction.md | (+1/-1)
+production-design.md | advice; (+3/-0)
+programmatic-video.md | (+2/-1)
+quality-checklist.md | (+2/-1)
+repurposing.md | no change
+script-formats.md | no change
+scripts/audit-entry.test.mjs | no change
+scripts/audit-flash.test.mjs | no change
+scripts/flash-screen.mjs | (+2/-2)
+scripts/flash-screen.test.mjs | no change
+software-demos.md | no change
+sources.md | no change
+story-craft.md | no change
+storyboards-and-shot-lists.md | (+2/-2)
+structure.md | (+1/-1)
+talking-head.md | (+1/-1)
+ugc-and-rights.md | advice; (+2/-0)
+worked-decisions.md | (+4/-3)
+
+Files: 172 read whole of 172; 106 mended.
+
+What was mended, by theme:
+- no meetings or calls with clients: written updates in app and email
+- free changes: one round social, two website or logo; no third; no price
+- only the two social packages priced; paid in full before work
+- not sold (email, shoots, UGC, PR, events): marked advice only
+- languages asked each order; formal Arabic unless a dialect is asked
+- approvals: 48 h silence for social posts only, never regulated
+- films: 30 to 45 s; Arabic 110 to 130 words a minute; test share 10-15%
+- no upscaler, stock footage, generated Emirati person or voice
+
+Checks: validate-pack PASS for both packs; line length ok.
+Exams mended under evals/account-manager and evals/video-production.

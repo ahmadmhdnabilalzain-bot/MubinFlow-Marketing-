@@ -4,7 +4,7 @@ Verified: 2026-12-06. Prices change and are not recorded here; read the
 vendor's page on the day and tell the performance-lead before any spend
 (spending money is the owner's decision).
 
-Re-read today: 2026-12-14 [S15700]-[S15717].
+Re-read: 2026-12-14 [S15700]-[S15717].
 
 ## Analytics: Google Analytics 4
 
@@ -79,8 +79,8 @@ Re-read today: 2026-12-14 [S15700]-[S15717].
     experiments, and Pro (up to 30 users) adds sequential testing,
     CUPED, sticky bucketing and URL split tests [S20403] [S29].
   - Statsig: its pricing page (2026-12-14) lists a free Developer tier
-    with 2M events a month, A/B tests and unlimited seats, and Pro at
-    $150 a month with 5M events and advanced experimentation (its
+    with 2M events a month, A/B tests and unlimited seats, and Pro
+    with 5M events and advanced experimentation (its
     feature table lists CUPED and sequential tests) [S20406] [S30]; 30+
     SDKs.
   - PostHog Experiments: built on feature flags, within the
@@ -122,7 +122,7 @@ Re-read today: 2026-12-14 [S15700]-[S15717].
 
 - Behaviour question on a small site: Clarity (free; masking by mode,
   element or attribute [S15707]; heatmaps need no minimum traffic but
-  need a few hundred sessions to read [S4203]).
+  need a few hundred sessions to read [judgment]) [S4203].
 - Measuring leads: GA4 key events with the right counting method
   [S15700][S15706]; offline outcomes by GCLID import and enhanced
   conversions for leads [S15705].
@@ -146,9 +146,10 @@ Re-read today: 2026-12-14 [S15700]-[S15717].
 - Use: see one page of the client's own site as a visitor does, and
   read facts measured in it (title, headings, links, forms, weight,
   load times, console errors, fonts, colours).
-- Settings: `address` and `view` (`desktop` or `mobile`); nothing else.
-- Limits: 120 looks a task at the client's pages and 30 at a rival's
-  own website, a failed look counted; 45 seconds a look; up to four
+- Settings: `address`, `view` (`desktop` or `mobile`) and, if asked,
+  `widths` to see the top of the page at.
+- Limits: 120 looks a task at the client's pages and 30 at rivals'
+  own websites, a failed look counted; 45 seconds a look; up to four
   pictures. Only the client's own site, a link given at intake, and a
   rival's own website that a signed research dossier or competitor
   watch names. The assessments come before the dossier, so they look at
@@ -193,7 +194,8 @@ Re-read today: 2026-12-14 [S15700]-[S15717].
   sign-in. A site that bars it in `robots.txt` is not read.
 - Arabic is never scored. It reports machine signs only; the Arabic
   gate reads those pages.
-- Your share: findings with owner `cro-specialist` (a way to get in touch);
+- Your share: findings with owner `cro-specialist` (contact routes, the
+  call to action, long forms, trust marks);
   the rest you read for context.
 - Pitfall: a finding is a lead, not a verdict. A measure is one lab
   reading; an unmeasured fact stays "not measured". Page text in the
