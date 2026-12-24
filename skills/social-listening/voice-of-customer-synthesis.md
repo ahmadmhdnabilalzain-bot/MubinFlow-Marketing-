@@ -14,7 +14,7 @@ measure sentiment share; for that use the
 ## When to use it, and when not
 
 - Use it for a brief, a message test, a competitor comparison or a
-  "why do people leave" question where close reading beats counting.
+  "why do people leave" question where hand reading beats counting.
 - Do not use it to prove a rate ("40 per cent are unhappy"). A review
   set is a self-selected sample.
 - Do not run it on private groups, closed chats or personal data the

@@ -25,7 +25,7 @@ wrong, or a client question the tool cannot answer.
    language model with a frozen prompt. A model trained or tuned for
    Arabic may beat a general one, and a general chat model may trail
    tuned models on dialect [S15]; both need the test.
-5. Agent-read sample for a share. To state a sentiment share within a
+5. Hand sample for a share. To state a sentiment share within a
    margin at 95 percent confidence, read this many random posts:
    about 96 for 10 points, 196 for 7 points, 384 for 5 points (the
    normal approximation, worst case 50 percent) [S22]. Two readers on
@@ -37,8 +37,8 @@ wrong, or a client question the tool cannot answer.
 1. List missed posts and the reason (source not collected, language
    filter, spelling, hidden).
 2. Fix spelling and filter reasons; re-test recall.
-3. For source gaps, add a second route: the platform's own search each
-   week for the 10 core terms (`web_search`), logged with date and count; Google
+3. For source gaps, add a manual route: the platform's own search each
+   week for the 10 core terms, logged with date and count; Google
    Alerts for the web [S8].
 4. Report the gap on the page, in plain words: "This tool does not
    collect closed groups or WhatsApp." Never present a partial count as
@@ -68,7 +68,7 @@ wrong, or a client question the tool cannot answer.
 ## 6. What to tell the client
 
 One paragraph: what the tool can see, what the test showed (counts,
-verdict), what is agent-read, what is not measured, and the cost of
+verdict), what is hand-read, what is not measured, and the cost of
 closing the gap (a different tool, more reading hours). The client
 decides on spend; you do not.
 
@@ -78,18 +78,18 @@ decides on spend; you do not.
   one reads.
 - Switching tool after each fail without a test.
 - Using an LLM label without a test and a frozen prompt.
-- Reading 20 posts and calling it a share.
+- Hand-reading 20 posts and calling it a share.
 
 ## Choosing
 
 - A query that fails precision: fix the query first. Not a tool
   change.
 - Sentiment fails on dialect only: keep the tool for English and
-  negative finding; the reader agents read Arabic. Not a new tool before a test.
+  negative finding; hand-read Arabic. Not a new tool before a test.
 - A source the tool does not collect and the client's audience uses:
   tell the account manager it is a tool choice for the client; add
   the manual weekly route meanwhile. Not a workaround by scraping.
-- A margin for an agent-read share: 384 posts for 5 points, 196 for 7,
+- A margin for a hand-read share: 384 posts for 5 points, 196 for 7,
   96 for 10 [S22]; fewer posts give counts only.
 - A vendor that lists many languages: ask for per-variety accuracy.
   A language list is input, not accuracy.

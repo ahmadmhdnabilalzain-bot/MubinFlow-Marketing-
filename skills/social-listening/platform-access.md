@@ -11,9 +11,8 @@ file records what was read.
 - X, 2026-12-14: pay-per-usage credits; reading a post costs 0.005
   USD per resource and the plan is capped at 3 million post reads a
   month; higher volume needs enterprise [S14703]. A weekly cost is
-  therefore reads times price; state it before a wide query. A paid
-  API needs the owner's approval first. Earlier reading below is
-  kept.
+  therefore reads times price; budget before a wide query runs. Earlier
+  reading below is kept.
 - X: recent search covers the last 7 days and is open to all
   developers; full-archive search covers the whole archive and needs
   pay-per-use or enterprise access [S5]. Query length limits are 512
@@ -88,8 +87,8 @@ channels and need no inference. Use listening for the rest.
 - A tool for UAE brands: ask for UAE sources and Arabic varieties
   first; platform lists next.
 - A cheap or free route (a platform's own search, Google Alerts)
-  covers a small brand; a paid tool needs the owner's approval and
-  earns its cost only after it passes the query and sentiment tests.
+  covers a small brand; a paid tool earns its cost only after it
+  passes the query and sentiment tests.
 - A platform page that blocks reading: log the failure with the date
   and mark the claim [unverified]; retry before the next report.
 
