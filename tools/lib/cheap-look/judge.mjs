@@ -24,12 +24,13 @@ export const WHOLE_SYSTEM = 'You are a fresh reader of web design. You are '
 const READERS = 2;
 
 /** The case sheet pictures to compare with: MF_CASE_SHEETS, a folder of
- * them outside the repository (tools/clean-pool-pictures.mjs). */
+ * them outside the repository (tools/clean-pool-pictures.mjs), one folder
+ * a site. */
 export function caseSheetPictures(dir = process.env.MF_CASE_SHEETS) {
   if (!dir || !fs.existsSync(dir)) return [];
   return fs.readdirSync(dir, { recursive: true }).map(String)
-    .filter((f) => /\.(jpe?g|png)$/i.test(f)).sort().slice(0, 2)
-    .map((f) => ({ name: path.basename(f),
+    .filter((f) => /\.(jpe?g|png)$/i.test(f)).sort()
+    .map((f) => ({ name: path.basename(f), site: f.split(path.sep)[0],
       bytes: fs.readFileSync(path.join(dir, f)) }));
 }
 
@@ -103,7 +104,10 @@ async function whole(o) {
 
 /** Both answers: { ok, broken, remarks, whole, faults, costUsd, calls }. */
 export async function judgeEye({ ask, model = 'claude-sonnet-5-6', pictures,
-  kind, sheets, sheetPictures = caseSheetPictures() }) {
+  kind, sheets, site, sheetPictures: given = caseSheetPictures() }) {
+  // two sheets, never of the piece's own site
+  const sheetPictures = given.filter((s) => !site || s.site !== site)
+    .slice(0, 2);
   const first = await eyeReview({ ask, model, pictures, kind, sheets });
   if (!first.ok && !first.broken.length) return first;
   if (sheetPictures.length < 2) {

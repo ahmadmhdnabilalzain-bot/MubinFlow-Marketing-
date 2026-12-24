@@ -62,3 +62,22 @@ test('without case sheets the whole cannot be judged: refused', async () => {
   assert.equal(got.ok, false);
   assert.match(got.faults.join(' '), /no case sheet/);
 });
+
+test('a piece is never put beside a sheet of its own site', async () => {
+  const own = sheets.map((s) => ({ ...s, site: 'mine' }));
+  const other = [1, 2].map((n) => ({ name: `o${n}.jpg`, site: `other${n}`,
+    bytes: Buffer.from(`o${n}`) }));
+  const used = [];
+  const base = ask({});
+  await judgeEye({ pictures, site: 'mine', sheetPictures: [...own, ...other],
+    ask: async (r) => {
+      if (r.system === WHOLE_SYSTEM) {
+        used.push(...r.files.map((f) => f.bytes.toString()));
+      }
+      return base(r);
+    } });
+  assert.deepEqual([...new Set(used)].sort(), ['o1', 'o2', 'w']);
+  const none = await judgeEye({ ask: base, pictures, site: 'mine',
+    sheetPictures: own });
+  assert.match(none.faults.join(' '), /no case sheet/);
+});
