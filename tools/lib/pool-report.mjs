@@ -8,7 +8,7 @@ import path from "node:path";
 import { REPO, SERVICES, SEGMENTS, open, mapAt, segmentsFor }
   from "./knowledge-pool.mjs";
 import { LEFT_OUT } from "./pool-leftout.mjs";
-import { loadIngests } from "./pool-ingest-check.mjs";
+import { wholeFile } from "./pool-ingest-paths.mjs";
 
 const kb = (n) => `${(n / 1024).toFixed(0)} KB`;
 const tokens = (n) => Math.round(n / 4);
@@ -40,7 +40,9 @@ function repeated(service, root) {
 }
 
 function upgrades(service, root) {
-  const all = loadIngests(root);
+  const f = path.join(root, "org/pool-ingests.json");
+  const all = fs.existsSync(f) ? (JSON.parse(fs.readFileSync(f, "utf8"))
+    .ingests ?? []).map(wholeFile) : [];
   const mine = all.filter((i) => i.service === service
     || (i.prefixChanged ?? []).includes(service));
   return { count: mine.length, dates: [...new Set(mine.map((i) => i.date))]
