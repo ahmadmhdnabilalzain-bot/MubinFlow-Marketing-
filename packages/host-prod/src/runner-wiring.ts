@@ -21,6 +21,8 @@ import { registerSchedule } from "./schedule-doors";
 import { adsDoorsOf } from "./ads-doors";
 import { adsMachine } from "./order-machines";
 import { askOf, REPO } from "./model-ask";
+import { readBackStep } from "./read-back-order";
+import { hostReadBack } from "./read-back-wiring";
 import { websiteMakers } from "./website-makers";
 import { siteLaunchDoors } from "./site-launch";
 import { barPorts, type BarPorts } from "./site-bar-step";
@@ -191,12 +193,14 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
     seams.logoMakers);
   // the ads order's doors, made once for the host (ads-doors.ts)
   const ads = await adsDoorsOf(h);
-  const wired: RunnerWiring = { env, mail, ...(search ? { search } : {}),
+  const readBack = await hostReadBack(env);
+  const wired: RunnerWiring = { env, mail, readBack,
+    ...(search ? { search } : {}),
     ...(schedule ? { schedule } : {}),
     logo: logo.machine, jobs: { ...logo.jobs, ...ads.jobs,
       ...(comments ? { comments } : {}) },
     campaigns: adsMachine(ads.ports, ads.env),
-    watches: [ads.watch], steps: [ads.step],
+    watches: [ads.watch], steps: [ads.step, readBackStep(h, readBack)],
     ...(tools ? { order: { files: filesIn(env.MARKETING_ORDERS_DIR!),
       tools, makers: { ...made?.makers,
         ...(env.MARKETING_SITE_STAGING_ACCOUNT_ID

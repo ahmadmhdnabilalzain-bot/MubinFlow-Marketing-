@@ -144,7 +144,7 @@ export default async function Messages({ searchParams }: {
             <Textarea name="text" dir="auto" required
               aria-label={t("say")} placeholder={t("say")} />
           </WordGuard>
-          <Button type="submit">{th.reply.chat === "intake"
+          <Button type="submit">{th.reply.chat !== "adjust"
             ? t("sendIntake") : t("sendAdjust", { job: th.reply.job })}
           </Button>
         </form>

@@ -4,6 +4,7 @@
 // worker-service jobs table (website orders now, the rest as they are
 // joined: no special case), and the flow watcher with the held pushes.
 // Anything else that wants the clock is a step handed in by its owner.
+import type { ReadBack } from "./read-back-order";
 import { socialActRecords } from "./social-ports";
 import {
   readBuildOf, runScheduler, systemResolver, type OrderWatch,
@@ -53,6 +54,8 @@ export type RunnerWiring = {
   orders?: OrderWatch;
   /** Watches of the other machines' orders (LEDGER 4sy). */
   watches?: OrderWatch[];
+  /** Writes each paid order's read-back page. */
+  readBack?: ReadBack;
   /** Parts of the jobs table the host has joined (website orders). */
   jobs?: Partial<JobPorts>;
   /** Steps that other work registers (a seat's replies, ...). */

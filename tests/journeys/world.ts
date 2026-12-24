@@ -23,6 +23,7 @@ import { keepLogoZip } from "../../packages/host-prod/src/logo-zip";
 import { logoEvents, standInMakers }
   from "../../packages/worker-service/src";
 import { noPicture } from "./no-picture";
+import { confirmPage } from "./read-back";
 import { signedPaid } from "./kit";
 import { uaeDay } from "../../packages/signup/src";
 
@@ -205,10 +206,11 @@ export async function payAndStart(w: World, t: {
   }
   t.did("payment-verified-event");
   await w.round();
+  if (await confirmPage(w, client, order.id)) t.did("page-confirmed");
   const u = await w.db.query("select state, result from queue_units "
     + "where kind = $1 and payload->>$2 = $3", ["website-order-start", "order",
     order.id]);
-  return JSON.stringify(u.rows[0] ?? null);
+  return JSON.stringify(u.rows.at(-1) ?? null);
 }
 
 const AR_LINE = "خبز طازج كل صباح";

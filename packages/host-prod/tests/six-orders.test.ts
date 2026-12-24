@@ -16,13 +16,16 @@ import { CLIENT, hand } from "./kit";
 import { world } from "./order-world";
 import { BEFORE, folders, seen, tmp } from "./six-orders-world";
 import "../../../tools/lib/gate-testkit.mjs";
-import { confirmedReadBack }
-  from "../../../tools/lib/readback-testkit.mjs";
+import { pageOf } from "../../../tools/lib/readback-testkit.mjs";
+import { factsOf } from "../../../tools/lib/read-back.mjs";
+import { answerReadBack } from "@payroll/marketing-worker-service";
+import { pgRecords } from "../src/kv";
 import { useSpawn } from "../../../tools/lib/claude-spawn.mjs";
 import { fakeSeat } from "../../../tools/lib/door-ab-fake.mjs";
 
 const HOUR = 3_600_000;
 const RECEIVED = "We have your payment";
+const READ_BACK = "We have your order. Here is what we understood";
 /** A claim that made work is there to be seen. */
 const MADE_READY = new RegExp("ready (to look|to see|for you)|"
   + "(month|concept|video|post)s? (is|are) ready", "i");
@@ -59,6 +62,17 @@ afterAll(() => {
   }
 });
 
+/** Stand-in writers: the review is held, so no real page is made. */
+function standInPages(wiring: Awaited<ReturnType<typeof wiringOf>>,
+  file: string) {
+  wiring.readBack!.page = async () => ({ en: "A stand-in page.",
+    ar: "صفحة تجريبية." });
+  wiring.readBack!.orders!.seat = () => async () => {
+    const f = factsOf(JSON.parse(fs.readFileSync(file, "utf8")));
+    return { text: JSON.stringify({ summary: pageOf(f), facts: f }) };
+  };
+}
+
 /** One order from sign-up to where three days of the runner leave it. */
 async function drive(service: string) {
   const dirs = folders();
@@ -67,6 +81,8 @@ async function drive(service: string) {
     { now: clock }, BEFORE[service]);
   expect(await w.s.callback(w.ev.body, w.ev.signature))
     .toMatchObject({ ok: true });
+  standInPages(w.wiring, path.join(dirs.MARKETING_ORDERS_DIR, CLIENT,
+    "order.json"));
   const steps = runnerSteps(w.h, w.wiring, "weekly");
   const failed = new Set<string>();
   const run = async (turns: number) => {
@@ -81,12 +97,11 @@ async function drive(service: string) {
   await w.round();
   await run(12);
   const first = await seen(w);
-  if (service === "website") {
-    // the team makes the read-back and the client confirms it
-    confirmedReadBack(path.join(dirs.MARKETING_ORDERS_DIR, CLIENT,
-      "order.json"));
-    await run(4);
-  }
+  // the client confirms the page on their thread
+  expect(await answerReadBack(pgRecords(w.h.db, w.h.time.iso), CLIENT,
+    w.order, { text: "confirm", by: "u1", at: w.h.time.iso(),
+      isWord: () => true })).toBe("confirmed");
+  await run(4);
   return { w, first, last: await seen(w), failed: [...failed] };
 }
 
@@ -106,8 +121,11 @@ describe("one stand-in order of each service", () => {
       wrap(`runner failures: ${failed.join(" | ") || "none"}; logged `
         + `errors: ${errors.join(" | ") || "none"}`));
     logged.mockRestore();
+    // the start at payment and the one the confirmation queued
     expect(last.units.filter((u) => u["kind"] === "website-order-start")
-      .map((u) => u["state"])).toEqual(["done"]);
+      .map((u) => u["state"])).toEqual(["done", "done"]);
+    expect(first.told.filter((t) => t.startsWith(READ_BACK)))
+      .toHaveLength(1);
     expect(failed).toEqual([]);
     expect(errors).toEqual([]);
     // no order stops with neither the client nor the team told

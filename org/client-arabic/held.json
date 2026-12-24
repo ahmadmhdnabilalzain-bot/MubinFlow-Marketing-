@@ -911,6 +911,11 @@
    ]
   },
   "order": {
+   "read-back": [
+    "We have your order. Here is what we understo",
+    "od: {page} Reply confirm if this is right, o",
+    "r tell us what is wrong."
+   ],
    "received": [
     "We have your payment and work on your order ",
     "has started. Nothing is due from you now. We",
