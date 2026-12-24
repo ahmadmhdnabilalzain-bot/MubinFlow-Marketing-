@@ -13,7 +13,7 @@ phone and camera facts carry a source.
 Marker: `viewer-or-check` on a check means only eyes on motion
 or ears can judge it: the viewer's report (a model that watches and
 listens to a finished file) confirms it when it is sure, otherwise a
-person does. The agent never says it watched a clip.
+measured check does. The agent never says it watched a clip.
 
 ## What each move says
 
@@ -137,8 +137,8 @@ when the model is known. [judgment]
   a whole multiple of 1/60 (1/60 or 1/30 second) and shoot the screen as
   its own clip at 30 fps, apart from the lamps of the room. [judgment]
 - Slow motion is conformed: shoot at 120 or 240 fps and play the clip at
-  the project rate (24 to 30 fps), so each real second becomes 4 to 8
-  played seconds. Apple's Slo-mo defaults to 1080 HD at 240 fps on the
+  the project rate (30 fps; 24 in a cinematic film), so each real
+  second becomes 4 to 10 played seconds. Apple's Slo-mo defaults to 1080 HD at 240 fps on the
   back camera and 120 fps on the front [S27]. It needs strong light
   (the exposure is short). At 120 fps a frame lasts 1/120 second,
   shorter than the 1/100 second the flicker rule needs, so slow motion
@@ -254,8 +254,8 @@ mains lamps pulse at 100 Hz, so a clean exposure is a whole multiple
 of 1/100 s. The 180 degree shutter is 1/48 at 24 fps, 1/50 at 25 fps
 (clean), 1/60 at 30 fps (bands), 1/100 at 50 fps (clean), 1/120 at 60
 fps (bands) and 1/240 at 120 fps (bands). So under mains lamps: 25
-or 50 fps at the 180 degree shutter, or any rate with 1/100 s or
-1/50 s fixed. Daylight and flicker-free lamps have no limit.
+or 50 fps at the 180 degree shutter, or a fixed 1/100 s at up to
+60 fps, or a fixed 1/50 s at up to 50 fps. Daylight and flicker-free lamps have no limit.
 
 ## Choosing
 

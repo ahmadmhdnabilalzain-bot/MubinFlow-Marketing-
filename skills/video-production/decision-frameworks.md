@@ -243,8 +243,8 @@ Ask for each 3 to 5 second block:
    gets replays; a cliff after the call to action does not hurt.
 8. **Is anything confusing?** A viewer who must work out what they
    saw has left. At plan stage, check that each frame has one action
-   and the on-screen text restates the claim. At the cut stage, a
-   person or the viewer's report checks it with the sound off
+   and the on-screen text restates the claim. At the cut stage, the
+   viewer's report checks it with the sound off
    (`viewer-or-check`).
 
 A small number of other drivers worth checking: the cover and caption

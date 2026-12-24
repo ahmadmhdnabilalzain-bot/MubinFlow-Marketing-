@@ -41,3 +41,16 @@ Line numbers are those of the text as read.
   upright duration limit; punctuated, 5 s upright and 7 s wide added.
 - skills/video-production/music-and-sound.md 62-65, 110: read as if we
   record voice-overs; now ours is generated, and recording is the client's.
+- skills/video-production/camera-movement-and-lenses.md 13-16: an unsure
+  check fell to "a person"; now to a measured check. Why: no step waits
+  for a person.
+- skills/video-production/camera-movement-and-lenses.md 139-141: slow
+  motion played at "24 to 30 fps"; now 30, or 24 in a cinematic film,
+  with 4 to 10 played seconds. Why: settled frame rate.
+- skills/video-production/camera-movement-and-lenses.md 256-258: "any rate
+  with 1/100 s or 1/50 s fixed" is impossible above 60 and 50 fps; limits
+  written.
+- skills/video-production/continuity.md 122-124: offered "shoot it"; now
+  the client's own footage. Why: we sell no shoot.
+- skills/video-production/decision-frameworks.md 245-248: a person checked
+  the muted cut; now the viewer's report. Why: no step waits for a person.
