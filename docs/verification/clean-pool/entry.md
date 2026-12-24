@@ -47,7 +47,44 @@ a second reader) on the copy: `servedFiles()` returned that one path.
 
 `check --draft`: 0.06 s.
 
+## The lead's rulings, same day
+
+- A proof now carries its session and commit, read from git by `add` and
+  asked of git again by every check. On the real pool all 7 tried proofs
+  hold. Refused in tests: another session, an unknown commit, a commit the
+  file does not stand in, a proof rewritten since, an uncommitted proof.
+- `loadSheets` passes the same gate. Live on the real pool: rivian (lane b,
+  not read) was refused as not admitted; zentry passed the gate and stopped
+  at the next step, no sheet store being configured here.
+- Draft mode serves tried files and read cases: `status` gives served 0,
+  servedDraft 43.
+
 ## Tests
 
-`node --test tools/clean-pool-entry.test.mjs`: 19 pass. Each refusal was
-removed from the code in turn (19 removals); a test failed every time.
+`node --import tsx --test tools/clean-pool*.test.mjs
+tools/review-clean-pool-tools.test.mjs tools/video-paths.test.mjs`: 96
+pass. Of the first build's refusals, each was removed from the code in turn
+(19 removals) and a test failed every time.
+
+## Serving without git (lead's ruling, same day)
+
+- `check` (npm run check, CI, push) proves proofs, sessions and commits.
+  `servedFiles()` and `loadSheets` compare the file's sha256 with its row
+  and read the row only; they open no proof and ask git nothing.
+- Live on a copy of the real pool with no `.git` and no `docs/`:
+  `servedFiles(copy, {draft: true})` gave 61 paths, the same count as in
+  the repository. Tests cover a changed file being refused there.
+- `node --import tsx --test tools/clean-pool*.test.mjs`: 74 pass.
+
+## The pool split into folders (merge of 7785be52a)
+
+- `add` carried the one unchanged moved page (standard.md to
+  standard/cases-share.md). The pages that were split or edited lost their
+  `tried` records: their text changed, and none was invented.
+- Every new page has a row naming its writers from git, nothing more.
+- A CSS property now counts as a claim only when set on `:root`: two
+  recipes setting one element's state differently are not two claims.
+- 13 lines over 80 characters in the split pages were wrapped.
+- `status`: files 170, rows 170, tried 1, read 54, served 0, servedDraft
+  55: the 54 cases and pictures.json. No rule or how-to page is served
+  until a run of it is filed.

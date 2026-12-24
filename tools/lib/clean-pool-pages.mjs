@@ -5,8 +5,10 @@ import path from 'node:path';
 
 export const PAGE_LINES = 150;
 export const WIDTH = 80;
-/* `key: value` or `key=value` in backticks, and a CSS custom property */
+/* `key: value` or `key=value` in backticks, and a CSS custom property
+ * set for the whole page: in another rule it is one element's state */
 const TICKED = /`(--[\w-]+|[A-Za-z][\w.-]*)\s*[:=]\s*([^`\n]+)`/g;
+const ROOT_RULE = /:root\s*\{[^{}]*\}/g;
 const CSS = /(--[\w-]+)\s*:\s*([^;{}`\n]+)[;}]/g;
 
 const pagesOf = (files) => files.filter((f) => f.endsWith('.md'));
@@ -31,7 +33,8 @@ export function claimProblems(root, files) {
   const claims = new Map();
   for (const rel of pagesOf(files).filter((f) => !isCase(f))) {
     const text = read(root, rel);
-    for (const found of [...text.matchAll(TICKED), ...text.matchAll(CSS)]) {
+    const page = [...text.matchAll(ROOT_RULE)].join('\n');
+    for (const found of [...text.matchAll(TICKED), ...page.matchAll(CSS)]) {
       const [, key, value] = found;
       const at = claims.get(key) ?? new Map();
       at.set(rel, (at.get(rel) ?? new Set()).add(value.trim()));

@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { claimProblems, sizeProblems } from './clean-pool-pages.mjs';
+import { originFault, standing } from './clean-pool-proof.mjs';
 import { problems as finderProblems } from '../clean-pool-finder.mjs';
 
 export const REPO = path.resolve(
@@ -18,12 +19,17 @@ export const ROWS = `${POOL}/entries.json`;
 const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const shaOf = (root, rel) => sha(fs.readFileSync(path.join(root, rel)));
 
+/* third parties' picture sheets, fetched here to be read, never in git */
+const FETCHED = `${POOL}/websites/pictures`;
+
 /** Every file of the pool but the register itself, found by walking. */
 export function poolFiles(root, dir = POOL) {
   return fs.readdirSync(path.join(root, dir), { withFileTypes: true })
     .flatMap((e) => {
       const rel = `${dir}/${e.name}`;
-      if (e.isDirectory()) return poolFiles(root, rel);
+      if (e.isDirectory()) {
+        return rel === FETCHED ? [] : poolFiles(root, rel);
+      }
       return rel === ROWS ? [] : [rel];
     }).sort();
 }
@@ -55,11 +61,17 @@ function namesFile(text, row) {
     new RegExp(`(?<![\\w-])${stem(rel)}(?![\\w-])`, 'i').test(text));
 }
 
+/** A proof that can be opened and was made where it says it was. */
+function sound(root, kind, proof) {
+  const bad = proofFault(root, proof.out)
+    || originFault(root, proof.out, proof);
+  return bad ? [`${kind} proof ${bad}: ${proof.out}`] : [];
+}
+
 function usedFaults(root, row) {
   const { out, looker } = row.used;
-  const bad = proofFault(root, out);
-  if (bad) return [`used proof ${bad}: ${out}`];
-  const found = [];
+  const found = sound(root, 'used', row.used);
+  if (found.length) return found;
   if (!looker) found.push('used record does not say who looked');
   if (!namesFile(fs.readFileSync(path.join(root, out), 'utf8'), row)) {
     found.push(`used proof does not name ${stem(row.path)}: ${out}`);
@@ -67,16 +79,15 @@ function usedFaults(root, row) {
   return found;
 }
 
+const selfRead = (row) =>
+  Boolean(row.read && row.writer?.includes(row.read.session));
+
 /** What is false in a row: a given record that does not hold. */
 function recordFaults(root, row) {
-  const found = [];
-  const bad = row.tried && proofFault(root, row.tried);
-  if (bad) found.push(`tried proof ${bad}: ${row.tried}`);
+  const found = row.tried ? sound(root, 'tried', row.tried) : [];
   if (row.used) found.push(...usedFaults(root, row));
   if (!row.writer?.length) found.push('no writer named');
-  if (row.read && row.writer?.includes(row.read.session)) {
-    found.push('the writer is its own reader');
-  }
+  if (selfRead(row)) found.push('the writer is its own reader');
   return found;
 }
 
@@ -124,12 +135,25 @@ export function faults(root = REPO, opts = {}) {
     claimProblems(root, files), guarded(finder, root));
 }
 
+/** At run time there is no git checkout: the file's sha256 against its
+ * row decides, and `check` has already proved the row's proofs. In draft
+ * a file needs a run filed, or, for a case, a second read; `used` is
+ * earned in the live proof. */
+function ready(root, rel, mine, draft) {
+  const [row] = mine;
+  if (mine.length !== 1 || row.sha256 !== shaOf(root, rel)) return false;
+  if (selfRead(row)) return false;
+  if (!draft) return !missing(row).length;
+  return Boolean(row.tried || (rel.split('/').includes('cases') && row.read));
+}
+
 /** The one call for a loader: the paths an agent may be handed, from the
- * repository's root. Anything else does not exist for it. */
-export function servedFiles(root = REPO) {
+ * repository's root. Anything else does not exist for it. `draft` holds
+ * until the pool is confirmed. */
+export function servedFiles(root = REPO, { draft = false } = {}) {
   const by = rowsByPath(readRows(root));
   return new Set(poolFiles(root).filter((rel) =>
-    !fileFaults(root, rel, by.get(rel) ?? [], false).length));
+    ready(root, rel, by.get(rel) ?? [], draft)));
 }
 
 /** Records not yet made, one line a file, for the draft mode. */
@@ -143,7 +167,8 @@ export function status(root = REPO) {
   const count = (key) => rows.filter((r) => r[key]).length;
   return { files: poolFiles(root).length, rows: rows.length,
     tried: count('tried'), used: count('used'), read: count('read'),
-    served: servedFiles(root).size };
+    served: servedFiles(root).size,
+    servedDraft: servedFiles(root, { draft: true }).size };
 }
 
 /** Moves a row whose content now stands at a path that has none. */
@@ -172,7 +197,8 @@ function spentProofs(old, now) {
 }
 
 function fresh(root, row) {
-  for (const [kind, rel] of [['tried', row.tried], ['used', row.used?.out]]) {
+  const given = [['tried', row.tried?.out], ['used', row.used?.out]];
+  for (const [kind, rel] of given) {
     if (rel && row.spent.includes(shaOf(root, rel))) {
       throw new Error(`${row.path}: ${kind} proof is for older text`);
     }
@@ -183,10 +209,20 @@ function given(flags) {
   const { tried, used, looker, read, mended, writer } = flags;
   return {
     ...writer && { writer: writer.split(',') },
-    ...tried && { tried },
+    ...tried && { tried: { out: tried } },
     ...used && { used: { out: used, looker: looker ?? '' } },
     ...read && { read: { session: read, mended: mended ?? '' } },
   };
+}
+
+/** Each newly given proof is named with the commit it stands in. */
+function named(root, records) {
+  for (const proof of [records.tried, records.used]) {
+    if (proof && !proofFault(root, proof.out)) {
+      Object.assign(proof, standing(root, proof.out));
+    }
+  }
+  return records;
 }
 
 function makeRow(root, rel, old, flags) {
@@ -195,14 +231,14 @@ function makeRow(root, rel, old, flags) {
   if (!flags.writer && !same) {
     throw new Error(`${rel}: name the writer (--writer)`);
   }
-  const row = { path: rel, sha256: now, writer: [], tried: '', used: null,
-    read: null, ...same && old, ...given(flags),
+  const row = { path: rel, sha256: now, writer: [], tried: null, used: null,
+    read: null, ...same && old, ...named(root, given(flags)),
     ...old?.was && { was: old.was }, spent: spentProofs(old, now),
     date: new Date().toISOString().slice(0, 10) };
   const bad = recordFaults(root, row);
   if (bad.length) throw new Error(`${rel}: ${bad.join('; ')}`);
   fresh(root, row);
-  row.runSha = row.tried ? shaOf(root, row.tried) : '';
+  row.runSha = row.tried ? shaOf(root, row.tried.out) : '';
   row.outSha = row.used ? shaOf(root, row.used.out) : '';
   return row;
 }

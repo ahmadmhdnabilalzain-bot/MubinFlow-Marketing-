@@ -22,3 +22,5 @@ C45. **Never** a cut-out thing with no contact shadow (free: posed weightless on
   purpose and lit as one); **instead** ground it [eye]
 C46. **Never** grain laid to hide an empty field (2-3% over a gradient, against
   banding, is free); **instead** fill the field [eye] (B7)
+C135. **Never** a studio light picture shown as the page background; **instead**
+  a ground that belongs to the scene [eye]

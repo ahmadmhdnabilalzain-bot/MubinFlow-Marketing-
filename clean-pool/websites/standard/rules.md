@@ -3,6 +3,9 @@
 Read with `blacklist/index.md`; a no there stands. [id]: decision number, no
 file.
 
+First of all: a website picture is never drawn by code (B14, at the top of
+`blacklist/index.md`).
+
 ## Before the work
 R1. Understand the business first: read the client's site and social pages, then
   talk openly until nothing is left to guess [4jz, 4bp, 5by]

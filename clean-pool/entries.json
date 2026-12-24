@@ -7,7 +7,7 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -17,11 +17,11 @@
   },
   {
    "path": "clean-pool/websites/blacklist/3d.md",
-   "sha256": "2721f2d22c654d9980f220b49743c0ad8fb710a10044a54cc1d042f70ca559c7",
+   "sha256": "c08b82f87c9c417e9bd293bf5f6e821d73cc720e5a963dc519b80ed22ab3006d",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -31,11 +31,11 @@
   },
   {
    "path": "clean-pool/websites/blacklist/arabic.md",
-   "sha256": "2825524ea86d879d71914779d41600f19046e12ffd0b3aaf0ca4e2e1c72857d7",
+   "sha256": "083bf71ba749f5289598de6622c5b66a92120544ba14c835dcbd025326903e50",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -45,11 +45,11 @@
   },
   {
    "path": "clean-pool/websites/blacklist/broken.md",
-   "sha256": "f68e984a5476925e6bba1ef7e40e3d5691cbd4bb6a25a477f4b6cb69fbc2f4d8",
+   "sha256": "e071af809685d4c1865f2f713abf66beb2efd770b2344188c91a578bd544e138",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -63,7 +63,7 @@
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -77,7 +77,7 @@
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -87,11 +87,11 @@
   },
   {
    "path": "clean-pool/websites/blacklist/drawn.md",
-   "sha256": "91a07b7908bd4071399f0ffe6bffc4351b79cf7db96bb94389fba456f9a160fa",
+   "sha256": "1827cdcce585c1f68a37c95d43ab8da1f4aedd7ddce9be123abdc90f6e9798b4",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -105,7 +105,7 @@
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -119,7 +119,7 @@
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -129,11 +129,11 @@
   },
   {
    "path": "clean-pool/websites/blacklist/index.md",
-   "sha256": "cba54172828d91b703197ba4b909d80cd7851adbe4feb22ba8359b36ee72d22a",
+   "sha256": "0dca0aead1ae219f5a8769b309eddf12ae44db80283a7b03b29b4476d609c885",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -147,7 +147,7 @@
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -161,7 +161,7 @@
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -171,11 +171,11 @@
   },
   {
    "path": "clean-pool/websites/blacklist/movement.md",
-   "sha256": "ddf7e55ce2b6a8fcde43ffe69d900651619096842cd524eb8baa07bd6a0d3a28",
+   "sha256": "ae589accafa47b89cddaaa28423830bf55c3bcdb5e431959eb8f7e16df4e01b6",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -189,7 +189,7 @@
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -199,11 +199,11 @@
   },
   {
    "path": "clean-pool/websites/blacklist/pictures.md",
-   "sha256": "ce2e01af0bb497a65380842704bb9c84f6b152beb2a2190a7a1f91f3713eaa6b",
+   "sha256": "b449e4cb1aef9831c53ae4b8c4cabc6805728d2d483e5b9817b357f07b9153c1",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -217,7 +217,7 @@
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -231,7 +231,7 @@
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -241,11 +241,11 @@
   },
   {
    "path": "clean-pool/websites/blacklist/surface.md",
-   "sha256": "40eff12f13805dbc910f4cb7560050538c98d3abe4dc6d4d790d759e09110b66",
+   "sha256": "7460a1a130bed687ab921de3c96259c8717048cbbc53a659f0707c23e4e52819",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -255,11 +255,11 @@
   },
   {
    "path": "clean-pool/websites/blacklist/tools.md",
-   "sha256": "573a27735f8fdcdf742873a3e0a4e103fb3616a8741d90280b014c27af49ed92",
+   "sha256": "4d49c6d15f6edd756b83b81faa60b01d13cf11207f476f9e85a048eae55dd0ef",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -273,7 +273,7 @@
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -287,7 +287,7 @@
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -301,7 +301,7 @@
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -316,7 +316,7 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -326,12 +326,12 @@
   },
   {
    "path": "clean-pool/websites/build/base.md",
-   "sha256": "42d3f0d163a0aac3d932cf7f5a84bc155ce16ebe0f539ec135c664c3f636fa95",
+   "sha256": "cddc7ee3ff6218a90867fbc009c8f210f9b544b3ce6eb2f60fba856c8f91f9be",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -346,7 +346,7 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -361,7 +361,7 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -376,7 +376,7 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -389,9 +389,10 @@
    "sha256": "20ff990bb1a4eca4584c990d059c82528d81f1d6496c924e9b67c4f49ee39f44",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr",
-    "session_013JoX2cvSqbjkouBDFxWoxZ"
+    "session_013JoX2cvSqbjkouBDFxWoxZ",
+    "session_013JoX2frjvC9Vsj5nDnysax"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -406,7 +407,7 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -421,7 +422,7 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -434,9 +435,10 @@
    "sha256": "66d4dcaedc423fce742b69bd68903eedd065bca6264a7795cb68c95a9e8bbc5e",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr",
-    "session_013JoX2cvSqbjkouBDFxWoxZ"
+    "session_013JoX2cvSqbjkouBDFxWoxZ",
+    "session_013JoX2frjvC9Vsj5nDnysax"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -446,12 +448,12 @@
   },
   {
    "path": "clean-pool/websites/build/states.md",
-   "sha256": "2e5a348259751ac2144c9db6271716156e692fac13e407191b2ac2e5936a964a",
+   "sha256": "fd0399c3c5da7ca329e4edc9facd9f45cbf7f0ff5daf980024f45acdce07cc32",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -466,7 +468,7 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -481,7 +483,7 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -495,7 +497,7 @@
    "writer": [
     "session_013JoX2g8WhSPJhMmAXdtwuQ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2dS25kaZgzUkARcjmB",
@@ -512,7 +514,7 @@
    "writer": [
     "session_013JoX2cuHdLbLvM5ngWkNJD"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2g8WhSPJhMmAXdtwuQ",
@@ -529,7 +531,7 @@
    "writer": [
     "session_013JoX2cuHdLbLvM5ngWkNJD"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2g8WhSPJhMmAXdtwuQ",
@@ -546,7 +548,7 @@
    "writer": [
     "session_013JoX2g8WhSPJhMmAXdtwuQ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2dS25kaZgzUkARcjmB",
@@ -563,7 +565,7 @@
    "writer": [
     "session_013JoX2fvepiTLo27m64jyK7"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2g8WhSPJhMmAXdtwuQ",
@@ -580,7 +582,7 @@
    "writer": [
     "session_013JoX2dS25kaZgzUkARcjmB"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2fvepiTLo27m64jyK7",
@@ -597,9 +599,12 @@
    "writer": [
     "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -611,9 +616,12 @@
    "writer": [
     "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -625,7 +633,7 @@
    "writer": [
     "session_013JoX2fvepiTLo27m64jyK7"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2g8WhSPJhMmAXdtwuQ",
@@ -642,9 +650,12 @@
    "writer": [
     "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -656,9 +667,12 @@
    "writer": [
     "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -666,13 +680,16 @@
   },
   {
    "path": "clean-pool/websites/cases/dior-rouge-dior.md",
-   "sha256": "72210a5df66a35c80197d7c37b4723eab6ba0569e46a4f673261bb6046986327",
+   "sha256": "002eff3866981166f8c6078a632f8062abb04bc33f2007f7877aac7a494d4e8e",
    "writer": [
     "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "part 8: no pill on the two phone note screens"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -684,7 +701,7 @@
    "writer": [
     "session_013JoX2cuHdLbLvM5ngWkNJD"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2g8WhSPJhMmAXdtwuQ",
@@ -701,7 +718,7 @@
    "writer": [
     "session_013JoX2g8WhSPJhMmAXdtwuQ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2dS25kaZgzUkARcjmB",
@@ -718,7 +735,7 @@
    "writer": [
     "session_013JoX2fvepiTLo27m64jyK7"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2g8WhSPJhMmAXdtwuQ",
@@ -733,9 +750,10 @@
    "path": "clean-pool/websites/cases/finder.md",
    "sha256": "bfb3e031702ca5d9c4a606ccf38990952a2c4265ef6653eb4edf67e0f3cd3a0f",
    "writer": [
-    "session_013JoX2h6vEg2TPHVr8PMwfr"
+    "session_013JoX2h6vEg2TPHVr8PMwfr",
+    "session_013JoX2frjvC9Vsj5nDnysax"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -749,7 +767,7 @@
    "writer": [
     "session_013JoX2fvepiTLo27m64jyK7"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2g8WhSPJhMmAXdtwuQ",
@@ -766,9 +784,12 @@
    "writer": [
     "session_013JoX2e2dgHubPSyFPbgyET"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -780,9 +801,12 @@
    "writer": [
     "session_013JoX2e2dgHubPSyFPbgyET"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -794,7 +818,7 @@
    "writer": [
     "session_013JoX2cuHdLbLvM5ngWkNJD"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2g8WhSPJhMmAXdtwuQ",
@@ -811,7 +835,7 @@
    "writer": [
     "session_013JoX2cuHdLbLvM5ngWkNJD"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2g8WhSPJhMmAXdtwuQ",
@@ -828,9 +852,12 @@
    "writer": [
     "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -842,9 +869,12 @@
    "writer": [
     "session_013JoX2e2dgHubPSyFPbgyET"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -856,7 +886,7 @@
    "writer": [
     "session_013JoX2g8WhSPJhMmAXdtwuQ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2dS25kaZgzUkARcjmB",
@@ -873,7 +903,7 @@
    "writer": [
     "session_013JoX2dS25kaZgzUkARcjmB"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2fvepiTLo27m64jyK7",
@@ -890,9 +920,12 @@
    "writer": [
     "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -904,7 +937,7 @@
    "writer": [
     "session_013JoX2g8WhSPJhMmAXdtwuQ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2dS25kaZgzUkARcjmB",
@@ -921,7 +954,7 @@
    "writer": [
     "session_013JoX2g8WhSPJhMmAXdtwuQ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2dS25kaZgzUkARcjmB",
@@ -938,7 +971,7 @@
    "writer": [
     "session_013JoX2dS25kaZgzUkARcjmB"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2fvepiTLo27m64jyK7",
@@ -951,13 +984,16 @@
   },
   {
    "path": "clean-pool/websites/cases/lightship.md",
-   "sha256": "637827d039145dace3b42b9e6ce654a9c894b20c7802c1aa1436345c0e5b194d",
+   "sha256": "a5b8f593632b9fc2fccb650b9f1a6200502355b22909e62be2d9bcd342c0e3c6",
    "writer": [
     "session_013JoX2e2dgHubPSyFPbgyET"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "part 8: the phone's price bar shows once scrolled"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -969,7 +1005,7 @@
    "writer": [
     "session_013JoX2cuHdLbLvM5ngWkNJD"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2g8WhSPJhMmAXdtwuQ",
@@ -986,7 +1022,7 @@
    "writer": [
     "session_013JoX2dS25kaZgzUkARcjmB"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2fvepiTLo27m64jyK7",
@@ -1003,9 +1039,12 @@
    "writer": [
     "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -1017,7 +1056,7 @@
    "writer": [
     "session_013JoX2fvepiTLo27m64jyK7"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2g8WhSPJhMmAXdtwuQ",
@@ -1034,7 +1073,7 @@
    "writer": [
     "session_013JoX2g8WhSPJhMmAXdtwuQ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2dS25kaZgzUkARcjmB",
@@ -1051,7 +1090,7 @@
    "writer": [
     "session_013JoX2cuHdLbLvM5ngWkNJD"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2g8WhSPJhMmAXdtwuQ",
@@ -1068,9 +1107,12 @@
    "writer": [
     "session_013JoX2e2dgHubPSyFPbgyET"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -1082,7 +1124,7 @@
    "writer": [
     "session_013JoX2dS25kaZgzUkARcjmB"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2fvepiTLo27m64jyK7",
@@ -1099,7 +1141,7 @@
    "writer": [
     "session_013JoX2g8WhSPJhMmAXdtwuQ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2dS25kaZgzUkARcjmB",
@@ -1116,7 +1158,7 @@
    "writer": [
     "session_013JoX2fvepiTLo27m64jyK7"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2g8WhSPJhMmAXdtwuQ",
@@ -1133,9 +1175,12 @@
    "writer": [
     "session_013JoX2e2dgHubPSyFPbgyET"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -1147,9 +1192,12 @@
    "writer": [
     "session_013JoX2e2dgHubPSyFPbgyET"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -1161,7 +1209,7 @@
    "writer": [
     "session_013JoX2dS25kaZgzUkARcjmB"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2fvepiTLo27m64jyK7",
@@ -1174,13 +1222,16 @@
   },
   {
    "path": "clean-pool/websites/cases/santioni-spirits.md",
-   "sha256": "6e99de92fa019c4841d7388a019f8d4325279fb18ca3a82aeb0680e5553faf5f",
+   "sha256": "89ae3dfc52c62b25664fbe48937ea612b132bdef0095e6f6cf9aebffad4d76b5",
    "writer": [
     "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "part 7: sound bars seen in the phone stills only"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -1192,7 +1243,7 @@
    "writer": [
     "session_013JoX2dS25kaZgzUkARcjmB"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2fvepiTLo27m64jyK7",
@@ -1209,7 +1260,7 @@
    "writer": [
     "session_013JoX2cuHdLbLvM5ngWkNJD"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2g8WhSPJhMmAXdtwuQ",
@@ -1226,7 +1277,7 @@
    "writer": [
     "session_013JoX2fvepiTLo27m64jyK7"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2g8WhSPJhMmAXdtwuQ",
@@ -1243,7 +1294,7 @@
    "writer": [
     "session_013JoX2fvepiTLo27m64jyK7"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2g8WhSPJhMmAXdtwuQ",
@@ -1260,7 +1311,7 @@
    "writer": [
     "session_013JoX2g8WhSPJhMmAXdtwuQ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2dS25kaZgzUkARcjmB",
@@ -1277,9 +1328,12 @@
    "writer": [
     "session_013JoX2e2dgHubPSyFPbgyET"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "nothing"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -1291,7 +1345,7 @@
    "writer": [
     "session_013JoX2dS25kaZgzUkARcjmB"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2fvepiTLo27m64jyK7",
@@ -1308,7 +1362,7 @@
    "writer": [
     "session_013JoX2fvepiTLo27m64jyK7"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2g8WhSPJhMmAXdtwuQ",
@@ -1325,7 +1379,7 @@
    "writer": [
     "session_013JoX2cuHdLbLvM5ngWkNJD"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2g8WhSPJhMmAXdtwuQ",
@@ -1342,7 +1396,7 @@
    "writer": [
     "session_013JoX2dS25kaZgzUkARcjmB"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": {
     "session": "session_013JoX2fvepiTLo27m64jyK7",
@@ -1355,13 +1409,16 @@
   },
   {
    "path": "clean-pool/websites/cases/zettajoule.md",
-   "sha256": "6e26523046312aa7b8a235d4857db70c76df3e67071cf723cfeadd174b0e19e5",
+   "sha256": "5fa4e22f84c56a42fb664dc52ea39591b12d55458d8c7cae7745c1ac53b2476a",
    "writer": [
     "session_013JoX2e2dgHubPSyFPbgyET"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
-   "read": null,
+   "read": {
+    "session": "session_013JoX2frjvC9Vsj5nDnysax",
+    "mended": "part 8: phone industry cards slide, they do not stack"
+   },
    "spent": [],
    "date": "2026-12-24",
    "runSha": "",
@@ -1374,7 +1431,7 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1387,9 +1444,10 @@
    "sha256": "2802354282bfe3e8783be3716414c3475dfbec2d22891af59ce642d7a4446025",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr",
-    "session_013JoX2cvSqbjkouBDFxWoxZ"
+    "session_013JoX2cvSqbjkouBDFxWoxZ",
+    "session_013JoX2frjvC9Vsj5nDnysax"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1404,7 +1462,7 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1419,7 +1477,7 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1434,7 +1492,7 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1449,7 +1507,7 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1464,7 +1522,7 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1479,7 +1537,7 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1489,12 +1547,12 @@
   },
   {
    "path": "clean-pool/websites/concept/pictures.md",
-   "sha256": "59bd823f5d4a60fba456f305d2723cedbade06729a4fbe6dd7188aca606e327e",
+   "sha256": "c8ab554f23c8ddaa03784a3e6a7992128e4559772d68796ef47a09611dc2be16",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1507,9 +1565,10 @@
    "sha256": "a74634165e5b2baf3674005d0ea7c9758d965973b913cda472a4c6d60a0dcac1",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr",
-    "session_013JoX2cvSqbjkouBDFxWoxZ"
+    "session_013JoX2cvSqbjkouBDFxWoxZ",
+    "session_013JoX2frjvC9Vsj5nDnysax"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1523,7 +1582,7 @@
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1535,9 +1594,10 @@
    "path": "clean-pool/websites/MAP.md",
    "sha256": "72ab1a37113443f857a5fd1dc142f82e30f83d696a48a7e71a08fe209e8150d6",
    "writer": [
-    "session_013JoX2h6vEg2TPHVr8PMwfr"
+    "session_013JoX2h6vEg2TPHVr8PMwfr",
+    "session_013JoX2frjvC9Vsj5nDnysax"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1547,12 +1607,12 @@
   },
   {
    "path": "clean-pool/websites/motion/by-hand.md",
-   "sha256": "207a9de2f11997e573e1d542fcb99206a639ea90883150d03ae95de27bfd5c55",
+   "sha256": "773d7dbcb38c8250447d09c0f00a8971c4ba8b4763486d8166dbf8181e15ff8c",
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1567,7 +1627,7 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1582,7 +1642,7 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1596,7 +1656,7 @@
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1611,7 +1671,7 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1630,7 +1690,11 @@
     "session_013JoX2cuHdLbLvM5ngWkNJD",
     "session_013JoX2e2dgHubPSyFPbgyET"
    ],
-   "tried": "docs/verification/clean-pool/store.md",
+   "tried": {
+    "out": "docs/verification/clean-pool/store.md",
+    "commit": "5cb7800c3e054329dcfd81776b331b46038a95d5",
+    "session": "session_013JoX2hBYo7KRZM45uJYybX"
+   },
    "used": null,
    "read": null,
    "spent": [],
@@ -1644,7 +1708,7 @@
    "writer": [
     "session_013JoX2g8WhSPJhMmAXdtwuQ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1658,7 +1722,7 @@
    "writer": [
     "session_013JoX2cuHdLbLvM5ngWkNJD"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1672,7 +1736,7 @@
    "writer": [
     "session_013JoX2cuHdLbLvM5ngWkNJD"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1686,7 +1750,7 @@
    "writer": [
     "session_013JoX2g8WhSPJhMmAXdtwuQ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1700,7 +1764,7 @@
    "writer": [
     "session_013JoX2fvepiTLo27m64jyK7"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1714,7 +1778,7 @@
    "writer": [
     "session_013JoX2dS25kaZgzUkARcjmB"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1728,7 +1792,7 @@
    "writer": [
     "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1742,7 +1806,7 @@
    "writer": [
     "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1756,7 +1820,7 @@
    "writer": [
     "session_013JoX2fvepiTLo27m64jyK7"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1770,7 +1834,7 @@
    "writer": [
     "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1784,7 +1848,7 @@
    "writer": [
     "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1798,7 +1862,7 @@
    "writer": [
     "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1812,7 +1876,7 @@
    "writer": [
     "session_013JoX2cuHdLbLvM5ngWkNJD"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1826,7 +1890,7 @@
    "writer": [
     "session_013JoX2g8WhSPJhMmAXdtwuQ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1840,7 +1904,7 @@
    "writer": [
     "session_013JoX2fvepiTLo27m64jyK7"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1854,7 +1918,7 @@
    "writer": [
     "session_013JoX2fvepiTLo27m64jyK7"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1868,7 +1932,7 @@
    "writer": [
     "session_013JoX2e2dgHubPSyFPbgyET"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1882,7 +1946,7 @@
    "writer": [
     "session_013JoX2e2dgHubPSyFPbgyET"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1896,7 +1960,7 @@
    "writer": [
     "session_013JoX2cuHdLbLvM5ngWkNJD"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1910,7 +1974,7 @@
    "writer": [
     "session_013JoX2cuHdLbLvM5ngWkNJD"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1924,7 +1988,7 @@
    "writer": [
     "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1938,7 +2002,7 @@
    "writer": [
     "session_013JoX2e2dgHubPSyFPbgyET"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1952,7 +2016,7 @@
    "writer": [
     "session_013JoX2g8WhSPJhMmAXdtwuQ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1966,7 +2030,7 @@
    "writer": [
     "session_013JoX2dS25kaZgzUkARcjmB"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1980,7 +2044,7 @@
    "writer": [
     "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -1994,7 +2058,7 @@
    "writer": [
     "session_013JoX2g8WhSPJhMmAXdtwuQ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2008,7 +2072,7 @@
    "writer": [
     "session_013JoX2g8WhSPJhMmAXdtwuQ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2022,7 +2086,7 @@
    "writer": [
     "session_013JoX2dS25kaZgzUkARcjmB"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2036,7 +2100,7 @@
    "writer": [
     "session_013JoX2e2dgHubPSyFPbgyET"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2050,7 +2114,7 @@
    "writer": [
     "session_013JoX2cuHdLbLvM5ngWkNJD"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2064,7 +2128,7 @@
    "writer": [
     "session_013JoX2dS25kaZgzUkARcjmB"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2078,7 +2142,7 @@
    "writer": [
     "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2092,7 +2156,7 @@
    "writer": [
     "session_013JoX2fvepiTLo27m64jyK7"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2106,7 +2170,7 @@
    "writer": [
     "session_013JoX2g8WhSPJhMmAXdtwuQ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2120,7 +2184,7 @@
    "writer": [
     "session_013JoX2cuHdLbLvM5ngWkNJD"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2134,7 +2198,7 @@
    "writer": [
     "session_013JoX2e2dgHubPSyFPbgyET"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2148,7 +2212,7 @@
    "writer": [
     "session_013JoX2dS25kaZgzUkARcjmB"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2162,7 +2226,7 @@
    "writer": [
     "session_013JoX2g8WhSPJhMmAXdtwuQ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2176,7 +2240,7 @@
    "writer": [
     "session_013JoX2fvepiTLo27m64jyK7"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2190,7 +2254,7 @@
    "writer": [
     "session_013JoX2e2dgHubPSyFPbgyET"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2204,7 +2268,7 @@
    "writer": [
     "session_013JoX2e2dgHubPSyFPbgyET"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2218,7 +2282,7 @@
    "writer": [
     "session_013JoX2dS25kaZgzUkARcjmB"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2232,7 +2296,7 @@
    "writer": [
     "session_013JoX2eb935Cr4Z9qFP4P54"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2246,7 +2310,7 @@
    "writer": [
     "session_013JoX2dS25kaZgzUkARcjmB"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2260,7 +2324,7 @@
    "writer": [
     "session_013JoX2cuHdLbLvM5ngWkNJD"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2274,7 +2338,7 @@
    "writer": [
     "session_013JoX2fvepiTLo27m64jyK7"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2288,7 +2352,7 @@
    "writer": [
     "session_013JoX2fvepiTLo27m64jyK7"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2302,7 +2366,7 @@
    "writer": [
     "session_013JoX2g8WhSPJhMmAXdtwuQ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2316,7 +2380,7 @@
    "writer": [
     "session_013JoX2e2dgHubPSyFPbgyET"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2330,7 +2394,7 @@
    "writer": [
     "session_013JoX2dS25kaZgzUkARcjmB"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2344,7 +2408,7 @@
    "writer": [
     "session_013JoX2fvepiTLo27m64jyK7"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2358,7 +2422,7 @@
    "writer": [
     "session_013JoX2cuHdLbLvM5ngWkNJD"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2372,7 +2436,7 @@
    "writer": [
     "session_013JoX2dS25kaZgzUkARcjmB"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2386,7 +2450,7 @@
    "writer": [
     "session_013JoX2e2dgHubPSyFPbgyET"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2401,7 +2465,7 @@
     "session_013JoX2h6vEg2TPHVr8PMwfr",
     "session_013JoX2cvSqbjkouBDFxWoxZ"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2415,7 +2479,7 @@
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2428,11 +2492,12 @@
   },
   {
    "path": "clean-pool/websites/standard/rules.md",
-   "sha256": "5f037545b06fd2f63a361b6419d9717351ad6b0a518bfbadef98648aff7edc72",
+   "sha256": "cb95fc9089aa0aaf49576025d899bb4cb82a585b7bcbac60001d8a651d92734c",
    "writer": [
-    "session_013JoX2h6vEg2TPHVr8PMwfr"
+    "session_013JoX2h6vEg2TPHVr8PMwfr",
+    "session_013JoX2frjvC9Vsj5nDnysax"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],
@@ -2446,7 +2511,7 @@
    "writer": [
     "session_013JoX2h6vEg2TPHVr8PMwfr"
    ],
-   "tried": "",
+   "tried": null,
    "used": null,
    "read": null,
    "spent": [],

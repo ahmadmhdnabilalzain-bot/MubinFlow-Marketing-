@@ -24,13 +24,14 @@ C51. **Never** pictures of different grades side by side (free: moving pictures,
   not two photo grades); **instead** one light, one grade, one lens [eye]
 C52. **Never** food, rooms or goods that look rendered (free: the render is
   finished to film level); **instead** texture, wear and real light [eye]
-C53. **Never** the skyline as a stand-in for "UAE"; **instead** this business's
-  own street, hands and goods [eye] (B39)
+C53. **Never** the skyline as a stand-in for "UAE", or a foreign city reflected
+  in a UAE product; **instead** this business's own street, hands and goods
+  [eye] (B39)
 C54. **Never** a phone floating at an angle; **instead** the screen large and
   square, in use [eye] (B19)
 C55. **Never** a flat screenshot dropped in a box (free: real content shown as
   what it is; cheap when a shot stands for the work); **instead** show the
   strongest real screen as the hero of its own view [eye] (B19)
-C56. **Never** a broken picture, empty frame or grey placeholder (free: a
-  passing moment of a transition, not a failed load); **instead** the real thing
-  or no frame [code] (B15)
+C56. **Never** a broken picture, empty frame or grey or unlit placeholder box
+  (free: a passing moment of a transition, not a failed load); **instead** the
+  real thing or no frame [code] (B15)
