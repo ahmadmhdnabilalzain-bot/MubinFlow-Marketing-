@@ -2,18 +2,6 @@
 
 Part 4 of 9.
 
-#### `moderate-comment-in-listed-classes`
-Hide or delete a comment of a class the rules list
-Agent: community-manager. Kind: live-change. In product: yes.
-Cells: level 0 person, level 1 standing, level 2 standing.
-Standing release: reply-rules.
-Person: client.
-
-## Standing releases
-
-A standing release with no base document is created only by the named person's
-own grant, never by the plan screen.
-
 #### `released-content-calendar`
 Released content calendar.
 Agent: social-media-manager. In product: yes.
@@ -59,12 +47,6 @@ Released paid plan.
 Agent: ppc-specialist. In product: yes.
 Based on: paid-media-plan. From level 2.
 Must state: platforms, campaigns, limits, owner, end date.
-
-#### `maintenance-mandate`
-Maintenance mandate for a site.
-Agent: web-developer. In product: yes.
-Based on: seo-change-set. From level 2.
-Must state: sites, listed fixes, limits, owner, end date.
 
 #### `routine-client-updates`
 Routine client updates.
@@ -284,3 +266,22 @@ Person: client.
 Options: client, agents. Default: none chosen.
 Until chosen at set-up, no reply is sent.
 Creates reply-rules on the plan screen only when the setting is "agents".
+
+#### `arabicCheck`
+Options: on, off. Default: on.
+On: a piece with Arabic is shown to the client before it goes public, even at
+level 2. No human at the company reads it.
+
+## Screens
+
+#### `intake`
+Performed by: the client.
+Gesture: confirm.
+Confirm the brief the agents drafted.
+Documents: client-brief.
+
+#### `recommendation`
+Performed by: the client.
+Gesture: choose.
+Choose a package; it approves the plan behind it.
+Documents: agency-recommendation.

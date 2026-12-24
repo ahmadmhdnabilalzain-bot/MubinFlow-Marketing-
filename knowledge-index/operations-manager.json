@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"3f2aedf1d4",
+   "hash":"74fef7c7d3",
    "tags":[
    "read","playbooks","client","frameworks","tool","examples","reviewing",
    "dates"
@@ -10,16 +10,16 @@
    [16,1,"Operations Manager"],
    [28,2,"Operating principles"],
    [52,2,"Acting alone"],
-   [86,2,"Definition of done"],
-   [91,2,"Escalate to / hand to"],
-   [100,2,"Router"]
+   [87,2,"Definition of done"],
+   [92,2,"Escalate to / hand to"],
+   [101,2,"Router"]
   ]},
   {"file":
    "g12-index.md",
-   "hash":"a9bea3d626",
+   "hash":"90676626c0",
    "tags":[
-   "library","operations","security","admin","administration","controls",
-   "drill","restore"
+   "library","operations","security","administration","controls","drill",
+   "restore","admin"
   ],"sections":[
    [1,1,"Security, AI operations and administration (unit G12)"],
    [9,2,"Security and continuity"],
@@ -28,9 +28,9 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"ac91404582",
+   "hash":"ec4d0a6226",
    "tags":[
-   "supports","tier","https","published","publisher","retrieved","title",
+   "supports","tier","title","https","published","publisher","retrieved",
    "google"
   ],"sections":[
    [1,1,"Sources"],
@@ -62,131 +62,125 @@
    [202,2,"S26"],
    [210,2,"S27"],
    [218,2,"S32"],
-   [231,2,"S33"],
-   [239,2,"S34"],
-   [247,2,"S35"],
-   [255,2,"S36"],
-   [271,2,"S37"],
-   [285,2,"S38"],
-   [293,2,"S39"],
-   [301,2,"S40"],
-   [309,2,"S41"],
-   [317,2,"S42"],
-   [325,2,"S43"],
-   [333,2,"S44"],
-   [341,2,"S45"],
-   [349,2,"S46"],
-   [357,2,"S47"],
-   [365,2,"S48"],
-   [373,2,"S49"],
-   [381,2,"S50"],
-   [389,2,"S51"],
-   [397,2,"S52"],
-   [405,2,"S53"],
-   [413,2,"S54"],
-   [421,2,"S55"],
-   [429,2,"S56"],
-   [437,2,"S57"],
-   [445,2,"S58"],
-   [453,2,"S60"],
-   [461,2,"S61"],
-   [474,2,"S62"],
-   [488,2,"S65"],
-   [496,2,"S66"],
-   [504,2,"S67"],
-   [512,2,"S68"],
-   [520,2,"S69"],
-   [528,2,"S70"],
-   [536,2,"S71"],
-   [544,2,"S72"],
-   [552,2,"S73"],
-   [560,2,"S74"],
-   [568,2,"S75"],
-   [576,2,"S76"],
-   [584,2,"S77"],
-   [592,2,"S78"],
-   [600,2,"S79"],
-   [608,2,"S80"],
-   [616,2,"S81"],
-   [624,2,"S82"],
-   [632,2,"S83"],
-   [640,2,"S84"],
-   [648,2,"S85"],
-   [656,2,"S86"],
-   [664,2,"S87"],
-   [672,2,"S88"],
-   [680,2,"S89"],
-   [688,2,"S90"],
-   [696,2,"S91"],
-   [704,2,"S6702"],
-   [714,2,"S6703"],
-   [723,2,"S6704"],
-   [732,2,"S6705"],
-   [740,2,"S6706"],
-   [749,2,"S6707"],
-   [758,2,"S6708"],
-   [766,2,"S6709"],
-   [774,2,"S6710"],
-   [782,2,"S6711"],
-   [790,2,"S6714"],
-   [800,2,"S9400"],
-   [809,2,"S9401"],
-   [817,2,"S9402"],
-   [826,2,"S9403"],
-   [835,2,"S9404"],
-   [844,2,"S9405"],
-   [853,2,"S9406"],
-   [863,2,"S9407"],
-   [872,2,"S9408"],
-   [881,2,"S9409"],
-   [889,2,"S9410"],
-   [898,2,"S9411"],
-   [908,2,"S9412"],
-   [917,2,"S9413"],
-   [925,2,"S10360"],
-   [933,2,"S10361"],
-   [941,2,"S10362"],
-   [949,2,"S10363"],
-   [957,2,"S10364"],
-   [965,2,"S10365"],
-   [974,2,"S10366"],
-   [982,2,"S10367"],
-   [990,2,"S10368"],
-   [999,2,"S10369"],
-   [1007,2,"S10370"],
-   [1015,2,"S10371"],
-   [1023,2,"S10372"],
-   [1031,2,"S10373"],
-   [1040,2,"S10374"],
-   [1048,2,"S10375"],
-   [1057,2,"S10376"],
-   [1065,2,"S10377"],
-   [1073,2,"S13620"],
-   [1081,2,"S13621"],
-   [1089,2,"S13640"],
-   [1098,2,"S15512"],
-   [1107,2,"S15513"],
-   [1116,2,"S15514"],
-   [1125,2,"S15515"],
-   [1134,2,"S15516"],
-   [1143,2,"S15517"],
-   [1152,2,"S16900"],
-   [1164,2,"S16901"],
-   [1176,2,"S16902"],
-   [1188,2,"S16903"],
-   [1198,2,"S33800"],
-   [1216,2,"S33801"],
-   [1230,2,"S33802"],
-   [1241,2,"S33803"],
-   [1254,2,"S33804"],
-   [1267,2,"S38600"],
-   [1283,2,"S38601"],
-   [1297,2,"S38602"],
-   [1309,2,"S38603"],
-   [1322,2,"S38604"],
-   [1333,2,"S38605"],
-   [1344,2,"S38606"],
-   [1356,2,"S38607"]
+   [231,2,"S34"],
+   [239,2,"S35"],
+   [247,2,"S36"],
+   [263,2,"S37"],
+   [277,2,"S38"],
+   [285,2,"S39"],
+   [293,2,"S40"],
+   [301,2,"S41"],
+   [309,2,"S42"],
+   [317,2,"S43"],
+   [325,2,"S44"],
+   [333,2,"S45"],
+   [341,2,"S46"],
+   [349,2,"S47"],
+   [357,2,"S48"],
+   [365,2,"S49"],
+   [373,2,"S50"],
+   [381,2,"S51"],
+   [389,2,"S52"],
+   [397,2,"S53"],
+   [405,2,"S54"],
+   [413,2,"S55"],
+   [421,2,"S56"],
+   [429,2,"S57"],
+   [437,2,"S58"],
+   [445,2,"S61"],
+   [458,2,"S65"],
+   [466,2,"S66"],
+   [474,2,"S67"],
+   [482,2,"S68"],
+   [490,2,"S69"],
+   [498,2,"S70"],
+   [506,2,"S71"],
+   [514,2,"S73"],
+   [522,2,"S74"],
+   [530,2,"S75"],
+   [538,2,"S76"],
+   [546,2,"S78"],
+   [554,2,"S79"],
+   [562,2,"S80"],
+   [570,2,"S81"],
+   [578,2,"S82"],
+   [586,2,"S83"],
+   [594,2,"S84"],
+   [602,2,"S85"],
+   [610,2,"S86"],
+   [618,2,"S87"],
+   [626,2,"S88"],
+   [634,2,"S89"],
+   [642,2,"S90"],
+   [650,2,"S91"],
+   [658,2,"S6703"],
+   [667,2,"S6704"],
+   [676,2,"S6705"],
+   [684,2,"S6706"],
+   [693,2,"S6707"],
+   [702,2,"S6708"],
+   [710,2,"S6709"],
+   [718,2,"S6710"],
+   [726,2,"S6711"],
+   [734,2,"S6714"],
+   [744,2,"S9400"],
+   [753,2,"S9401"],
+   [761,2,"S9402"],
+   [770,2,"S9403"],
+   [779,2,"S9404"],
+   [788,2,"S9405"],
+   [797,2,"S9406"],
+   [807,2,"S9407"],
+   [816,2,"S9408"],
+   [825,2,"S9409"],
+   [833,2,"S9410"],
+   [842,2,"S9411"],
+   [852,2,"S9412"],
+   [861,2,"S9413"],
+   [869,2,"S10360"],
+   [877,2,"S10361"],
+   [885,2,"S10362"],
+   [893,2,"S10363"],
+   [901,2,"S10364"],
+   [909,2,"S10365"],
+   [918,2,"S10366"],
+   [926,2,"S10367"],
+   [934,2,"S10368"],
+   [943,2,"S10369"],
+   [951,2,"S10370"],
+   [959,2,"S10371"],
+   [967,2,"S10372"],
+   [975,2,"S10373"],
+   [984,2,"S10374"],
+   [992,2,"S10375"],
+   [1001,2,"S10376"],
+   [1009,2,"S10377"],
+   [1017,2,"S13620"],
+   [1025,2,"S13621"],
+   [1033,2,"S13640"],
+   [1042,2,"S15512"],
+   [1051,2,"S15513"],
+   [1060,2,"S15514"],
+   [1069,2,"S15515"],
+   [1078,2,"S15516"],
+   [1087,2,"S15517"],
+   [1096,2,"S16900"],
+   [1108,2,"S16901"],
+   [1120,2,"S16902"],
+   [1132,2,"S16903"],
+   [1142,2,"S33800"],
+   [1160,2,"S33801"],
+   [1174,2,"S33802"],
+   [1185,2,"S33803"],
+   [1198,2,"S33804"],
+   [1211,2,"S38600"],
+   [1227,2,"S38601"],
+   [1241,2,"S38602"],
+   [1253,2,"S38603"],
+   [1266,2,"S38604"],
+   [1277,2,"S38605"],
+   [1288,2,"S38606"],
+   [1300,2,"S38607"]
   ]},
   {"file":
    "tools.md",
@@ -203,15 +197,15 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"dbc55ff5e0",
+   "hash":"cc4c0ec9e4",
    "tags":[
-   "client","data","tools","dates","work","compliance","invoices","name"
+   "client","data","tools","dates","work","compliance","name","calendar"
   ],"sections":[
    [1,1,"The UAE and the operations role"],
    [9,2,"Working week and calendar"],
    [30,2,"Vendor payment customs"],
-   [67,2,"Data protection and tool choice"],
-   [90,2,"Dates, labour terms and filings"]
+   [63,2,"Data protection and tool choice"],
+   [86,2,"Dates and filings"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -550,7 +544,7 @@
   ]},
   {"file":
    "agency-financials.md",
-   "hash":"f2af3f4612",
+   "hash":"f664616129",
    "tags":[
    "margin","hours","cost","client","fees","monthly","cent","delivery"
   ],"sections":[
@@ -608,9 +602,9 @@
   ]},
   {"file":
    "auto-adjust-ladder.md",
-   "hash":"338d891767",
+   "hash":"3908521e4f",
    "tags":[
-   "manager","release","rung","client","date","change","owner","work"
+   "manager","release","rung","client","date","owner","change","work"
   ],"sections":[
    [1,1,"Auto-adjust ladder"],
    [9,2,"Rung 1: alone, then log"],
@@ -669,22 +663,22 @@
   ]},
   {"file":
    "corporate-admin-calendar.md",
-   "hash":"4b7509ee53",
+   "hash":"a34dc84ccc",
    "tags":[
-   "date","calendar","accountant","monthly","corporate","days","january",
-   "agency"
+   "date","accountant","calendar","monthly","corporate","january",
+   "agency","days"
   ],"sections":[
    [1,1,"UAE corporate administration calendar"],
    [13,2,"What a senior owns"],
    [26,2,"The calendar"],
    [34,3,"Monthly"],
-   [46,3,"Registrations to hold"],
-   [54,3,"Quarterly (or monthly above the size limit)"],
-   [68,3,"Yearly"],
-   [104,3,"E-invoicing readiness"],
-   [115,2,"Roles and tools"],
-   [131,2,"Worked example (the agency's January)"],
-   [144,2,"Failure modes"]
+   [43,3,"Registrations to hold"],
+   [51,3,"Quarterly (or monthly above the size limit)"],
+   [65,3,"Yearly"],
+   [95,3,"E-invoicing readiness"],
+   [106,2,"Roles and tools"],
+   [122,2,"Worked example (the agency's January)"],
+   [135,2,"Failure modes"]
   ]},
   {"file":
    "flow-metrics.md",
@@ -804,10 +798,10 @@
   ]},
   {"file":
    "index.md",
-   "hash":"36db45696d",
+   "hash":"21868fc2bc",
    "tags":[
-   "files","administration","drill","g12-index","operations","restore",
-   "security","unit"
+   "files","drill","g12-index","operations","restore","security","unit",
+   "administration"
   ],"sections":[
    [1,1,"Security, AI operations and administration: files (unit…"]
   ]},
@@ -825,10 +819,10 @@
   ]},
   {"file":
    "procure-to-pay.md",
-   "hash":"f9477c0027",
+   "hash":"339d72a813",
    "tags":[
-   "payment","client","invoice","request","approved","match","order",
-   "owner"
+   "approved","client","invoice","payment","request","match","needs",
+   "order"
   ],"sections":[
    [1,1,"Procure to pay: purchase approval, payables and receiva…"],
    [9,2,"Rule"],
@@ -896,20 +890,6 @@
    [100,2,"Penetration test intake"],
    [110,2,"Evidence"],
    [118,2,"Choosing"]
-  ]},
-  {"file":
-   "uae-hr-admin.md",
-   "hash":"4da197a062",
-   "tags":[
-   "date","step","confirms","licence","unverified","month","payroll",
-   "permits"
-  ],"sections":[
-   [1,1,"UAE HR and company administration"],
-   [12,2,"Wages: the Wage Protection System"],
-   [25,2,"People steps (confirm each with the PRO or the ministry)"],
-   [39,2,"Company filings (calendar owner: operations)"],
-   [50,2,"Facilities and equipment"],
-   [57,2,"Choosing"]
   ]},
   {"file":
    "vendor-risk-register.md",
@@ -1213,21 +1193,6 @@
    [32,2,"WhatsApp message cost"]
   ]},
   {"file":
-   "hiring-onboarding.md",
-   "hash":"1a5b6ee61d",
-   "tags":[
-   "access","contracts","days","months","hire","permit","role","work"
-  ],"sections":[
-   [1,1,"Hiring and onboarding support"],
-   [12,2,"Decide whether to hire"],
-   [21,2,"Role request"],
-   [38,2,"Onboarding plan"],
-   [57,2,"Moving and leaving"],
-   [65,2,"Decision points"],
-   [72,2,"Failure modes"],
-   [79,2,"UAE hiring administration"]
-  ]},
-  {"file":
    "incident-response.md",
    "hash":"02aa24a751",
    "tags":[
@@ -1399,10 +1364,9 @@
   ]},
   {"file":
    "team-leadership.md",
-   "hash":"9ce0978a3e",
+   "hash":"3fab79c31c",
    "tags":[
-   "plan","covers","cent","report","date","manager","managing",
-   "objectives"
+   "plan","covers","cent","managing","report","date","director","manager"
   ],"sections":[
    [1,1,"Team leadership and performance management"],
    [24,2,"What a senior does, in order"],
@@ -1411,10 +1375,10 @@
    [79,2,"Coach: how, not what"],
    [95,2,"When performance slips"],
    [114,3,"The UAE rules that bound the formal steps"],
-   [141,2,"Succession and cover"],
-   [156,2,"Load, hours and wellbeing"],
-   [164,2,"Worked example (the project manager, Q4)"],
-   [182,2,"Failure modes"]
+   [140,2,"Succession and cover"],
+   [155,2,"Load, hours and wellbeing"],
+   [163,2,"Worked example (the project manager, Q4)"],
+   [181,2,"Failure modes"]
   ]},
   {"file":
    "tool-governance.md",
@@ -1445,17 +1409,17 @@
   ]},
   {"file":
    "vendors.md",
-   "hash":"8ff6d47257",
+   "hash":"11f3a4536b",
    "tags":[
-   "vendors","payment","brief","tool","bank","contracts","files","list"
+   "vendors","payment","brief","needed","tool","bank","contracts","files"
   ],"sections":[
    [1,1,"Vendors"],
-   [18,2,"Steps"],
-   [56,2,"Rates"],
-   [62,2,"Decision points"],
-   [67,2,"Quality gate"],
-   [72,2,"Failure modes"],
-   [82,2,"Choosing"]
+   [19,2,"Steps"],
+   [58,2,"Rates"],
+   [64,2,"Decision points"],
+   [69,2,"Quality gate"],
+   [74,2,"Failure modes"],
+   [84,2,"Choosing"]
   ]},
   {"file":
    "watch-rules.md",
@@ -1497,7 +1461,7 @@
   ]},
   {"file":
    "resource-confirmation.md",
-   "hash":"80cc137127",
+   "hash":"bc80c6e357",
    "tags":[
    "date","agents","client","hours","month","person","role","tools"
   ],"sections":[

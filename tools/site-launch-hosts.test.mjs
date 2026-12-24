@@ -36,7 +36,9 @@ test('cPanel: stuck, live by one switch, and back', async () => {
   fs.writeFileSync(path.join(dir, 'b.server.json'), site.config);
   cp.put(`${ROOT}/logo.png`, Buffer.from('their logo'));
   cp.put(`${ROOT}/index.html`, Buffer.from('<html>OLD'));
-  const order = { orderId: 'D-1', jobNumber: 'J-1', client: 'demo-bakery',
+  // our own site's order: the only one that goes live
+  const order = { orderId: 'mubinflow-ae-site', ownSite: true,
+    jobNumber: 'J-1', client: 'demo-bakery',
     signed: ['website-build'], hosting: { host: 'other',
       domain: 'www.demo.example', inbox: 'orders@demo.example' },
     hostAccess: { ref: 'secret:site-host:abcd1234', hostType: 'cpanel',

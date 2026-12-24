@@ -88,7 +88,7 @@ skills/web-developer/templates/kinetic-starter/LICENCE.md	9	b6f0e28664cf	-	0	Sta
 skills/web-developer/templates/kinetic-starter/README.md	41	79095226a93f	-	0	Seeds a kinetic type wall studio page
 skills/web-developer/templates/micro-starter/LICENCE.md	19	4a6ae2daa4f6	-	0	States that micro-starter assets are original work
 skills/web-developer/templates/micro-starter/README.md	45	ff0a02c9bb08	-	0	Seeds a brand page of purposeful microinteractions
-skills/web-developer/templates/spatial-starter/README.md	136	def4188ae98d	-	0	Starts every visual WebGL build from modules
+skills/web-developer/templates/spatial-starter/README.md	136	def4188ae98d	f2a7eef3a676	1	Starts every visual WebGL build from modules
 skills/web-developer/templates/spatial-starter/public/LICENCE.txt	5	b8288c0efb1f	-	0	Names the HDRI source and font licence files
 skills/web-developer/templates/spatial-starter/public/fonts/OFL-noto-kufi.txt	93	631533375088	-	0	Carries the OFL text for Noto Kufi
 skills/web-developer/templates/spatial-starter/public/fonts/OFL-playfair.txt	93	c052aafd2a71	-	0	Carries the OFL text for Playfair Display

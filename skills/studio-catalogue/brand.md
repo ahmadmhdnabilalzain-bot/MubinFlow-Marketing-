@@ -60,13 +60,13 @@ Languages: en and ar.
 
 Properties:
 
-- `mark` (list of text {text, lang}, 1 or 2, required): The wordmark as text;
+- `mark` (list of text {text, lang}, 1 to 2, required): The wordmark as text;
   one entry, or two for English and Arabic.
-- `action` (list of text {text, lang}, 1 or 2, required): The action: a verb
+- `action` (list of text {text, lang}, 1 to 2, required): The action: a verb
   and its object; one entry, or two for English and Arabic.
 - `address` (text {text, lang}, required): The address or number to act on
   (one word long for reading time).
-- `terms` (list of text {text, lang}, 1 or 2, required): Terms and conditions
+- `terms` (list of text {text, lang}, 1 to 2, required): Terms and conditions
   line; one entry, or two for English and Arabic.
 - `ground` (colour #rrggbb, default "#101418"): Background colour.
 - `groundOpacity` (number, 0.5 to 1, default 1): Opacity of the ground; under

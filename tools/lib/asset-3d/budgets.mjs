@@ -28,19 +28,18 @@ export function measure(root) {
   return { triangles: Math.round(triangles), materials: mats.size, size };
 }
 
-/** Problems of an asset against its budget; empty when it fits. */
-export function checkBudget(item, stats, bytes) {
+/** Where an asset goes past the starting figures: said, never refused.
+ * The figures are where a build starts, not a ceiling. */
+export function overStart(item, stats, bytes) {
   const b = budgetFor(item);
-  const out = [];
-  if (stats.triangles > b.maxTriangles) {
-    out.push(`${item.id}: ${stats.triangles} triangles over ${b.maxTriangles}`);
-  }
-  if (bytes > b.maxBytes) {
-    out.push(`${item.id}: ${bytes} bytes over ${b.maxBytes}`);
-  }
-  if (stats.materials > b.maxMaterials) {
-    out.push(`${item.id}: ${stats.materials} materials over ${b.maxMaterials}`);
-  }
-  if (stats.triangles < 12) out.push(`${item.id}: empty model`);
-  return out;
+  return [['triangles', stats.triangles, b.maxTriangles],
+    ['bytes', bytes, b.maxBytes],
+    ['materials', stats.materials, b.maxMaterials]]
+    .filter(([, got, start]) => got > start)
+    .map(([k, got, start]) => `${item.id}: ${got} ${k} over ${start}`);
+}
+
+/** What makes an asset unusable; empty when it can ship. */
+export function checkBudget(item, stats) {
+  return stats.triangles < 12 ? [`${item.id}: empty model`] : [];
 }

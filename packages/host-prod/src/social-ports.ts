@@ -124,6 +124,13 @@ export function briefOfBook(h: ProdHost) {
   };
 }
 
+/** The caption gates' view of a brief: both languages only when asked
+ * (none means English alone, 4yz). */
+export const captionRulesOf = (b: { languages?: ("en" | "ar")[];
+  mustNotSay?: string[] }) => ({ languages: b.languages ?? ["en" as const],
+  never: b.mustNotSay ?? [], said: JSON.stringify({ ...b,
+    mustNotSay: undefined, claimRules: undefined }) });
+
 type Floor = { floor?: { language?: { value?: string } } };
 
 /** What the client asked for (4yz), from the form, the order's chat and
@@ -169,6 +176,10 @@ SocialOrderPorts {
     ...(seams.directions ? { directions: seams.directions } : {}),
     ...(seams.buyerGaps ? { buyerGaps: seams.buyerGaps } : {}),
     senior: seams.senior,
+    // what a caption is checked against: the order's signed-off brief
+    captionRules: async (c, o) => await orderOf(c, o)
+      ? captionRulesOf(await briefOfBook(h)(c, o))
+      : base?.captionRules?.(c, o),
     repair: seams.repair, revise: seams.revise, deliver: seams.deliver,
     acts: acts.acts, settle: acts.settle,
     bestHours: acts.bestHours!,

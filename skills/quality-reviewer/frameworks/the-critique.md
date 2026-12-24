@@ -69,7 +69,7 @@ that is the default, well finished, is level 3 at most.
 
 Only now run the checks. Each answers a narrow question well.
 
-- **Pages:** the slop checks and the eight-width render in
+- **Pages:** the slop checks and the all-width render in
   `packages/site-judge` (320 to 1920 px): default font stacks,
   purple-to-blue gradients, centred heroes, three icon cards, glass
   panels, sideways scroll, clipped text. Each check names what it

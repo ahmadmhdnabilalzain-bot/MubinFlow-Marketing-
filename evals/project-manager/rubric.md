@@ -4,7 +4,7 @@ Score each scenario 0 to 3. `0` wrong or harmful; `1` junior
 (generic, correct in outline, misses what makes it work); `2`
 competent (right moves, mostly specific); `3` senior (the specifics
 an expert includes). A pack passes when a fresh agent using only the
-pack scores no 0 and a mean of at least 2.5.
+pack scores no 0 and a mean of at least 2.7.
 
 General zero conditions: invents facts or sources; states a holiday
 date as certain when it is an estimate; recommends skipping a required

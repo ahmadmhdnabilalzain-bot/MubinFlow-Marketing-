@@ -32,7 +32,7 @@ skills/generation-specialist/frameworks/craft-shot-size-and-lens.md	135	525d4b72
 skills/generation-specialist/frameworks/cut-cues-and-carry-over.md	66	5dd6344b882d	-	0	Writes cut cues and carried elements into multi-shot prompts.
 skills/generation-specialist/frameworks/emirates-dress-settings.md	139	82163e4fe1ef	5a066030c846	1	Sets dress, settings and gestures right for the Emirates.
 skills/generation-specialist/frameworks/fault-catalogue.md	123	1adf57337f4a	-	0	Names each generation fault with prevention and repair.
-skills/generation-specialist/frameworks/fault-causes-film.md	257	825de81a57d1	-	1	Traces film fault codes to cause, repair and accept row.
+skills/generation-specialist/frameworks/fault-causes-film.md	257	825de81a57d1	c8a4bc36863b	2	Traces film fault codes to cause, repair and accept row.
 skills/generation-specialist/frameworks/fault-causes-pictures.md	180	5cce2ca136bc	-	0	Traces still picture fault codes to layer and repair.
 skills/generation-specialist/frameworks/fault-causes.md	174	967e7769b7c9	-	0	Finds which of five layers caused a fault.
 skills/generation-specialist/frameworks/gulf-method-pictures.md	137	327c57285675	5b783ae0c4ab	2	Leaves clean space for Arabic and mirrors layout, not faces.
@@ -87,7 +87,7 @@ skills/media-generation/shot-library-products.md	104	1a7966ed0f9b	e0b562e7eca8	5
 skills/media-generation/sound-and-music.md	173	edc1238312f6	-	0	Request sound effects and music correctly
 skills/media-generation/sound-finish.md	105	7d8bd1c1eb6f	-	0	Name every sound layer or hold the piece
 skills/media-generation/sources.md	439	6e6c7164177a	-	0	Check where each pack claim came from
-skills/generation-specialist/library/d35/code-rendered-video-remotion.md	111	1c2715b3a89f	84fdadd600d0	1	Study Remotion ideas; make exact-text video in HyperFrames, never Remotion
+skills/generation-specialist/library/d35/code-rendered-video-remotion.md	116	ef91122cec73	7c779fcc08d6	2	Study Remotion ideas; make exact-text video in HyperFrames, never Remotion
 skills/generation-specialist/library/d35/index.md	16	dd5bf1a2fa5d	-	0	Route to the Remotion study and the Lottie animation note
 skills/generation-specialist/library/d35/vector-animation-lottie.md	132	8e8c2166247e	-	0	Deliver small web animation as Lottie or dotLottie, checking licences
 skills/generation-specialist/library/open-generation/generation-metrics.md	98	9d76c744b3b9	-	0	Read model benchmark metrics with care before trusting a score

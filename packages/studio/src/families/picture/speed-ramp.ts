@@ -8,7 +8,7 @@ import { marks, slowness, sourceFrame, type Speed } from './speed-curve';
 interface Props extends Speed {
   source: string;
   startFrame: number;
-  blend: 'nearest' | 'blend';
+  blend: 'blend';
   slowZoom: number;
   moveEase: EaseName;
   focusX: number;
@@ -35,7 +35,7 @@ function render(pr: Props, ctx: Ctx): StudioNode[] {
   const scale = lerp(1, pr.slowZoom, zoom);
   const at = (n: number): string => sourceUrl(si, ctx, n);
   const lo = Math.floor(src + 1e-6);
-  const mix = pr.blend === 'blend' ? src - lo : 0;
+  const mix = src - lo;
   const kids = [frameNode('a', at(lo), fit, scale, 1)];
   if (mix > 1e-3) kids.push(frameNode('b', at(lo + 1), fit, scale, mix));
   return [{ key: 'ramp', tag: 'div', children: kids,
@@ -52,8 +52,8 @@ export const speedRamp = defineComponent<Props>({
       + 'frame shown is the exact integral of the rate, so nothing '
       + 'repeats or skips outside the ramp.',
     notFor: 'A photograph (it needs frames); slowing footage below 25 '
-      + 'per cent unless it was shot at a high frame rate (blend smears, '
-      + 'nearest stutters); a ramp on every shot; sound (the audio is '
+      + 'per cent unless it was shot at a high frame rate (blend '
+      + 'smears); a ramp on every shot; sound (the audio is '
       + 'not re-timed here: cue a hit on the slow-in frame).',
     languages: ['en', 'ar'],
     example: {
@@ -76,9 +76,8 @@ export const speedRamp = defineComponent<Props>({
       { def: 9, min: 6, max: 15 }),
     p.int('slow', 'Frames held in the slow part (12 to 45).',
       { def: 30, min: 6, max: 90 }),
-    p.oneOf('blend', 'nearest repeats the closest source frame; blend '
-      + 'mixes two neighbours (smoother below 100 per cent).',
-    ['nearest', 'blend'], 'blend'),
+    p.oneOf('blend', 'Frames between two source frames are mixed, so '
+      + 'none repeats.', ['blend'], 'blend'),
     p.num('startFrame', 'Source frame the clip starts at.',
       { def: 0, min: 0, max: 100000 }),
     p.num('slowZoom', 'Scale reached in the slow part; 1 is none.',

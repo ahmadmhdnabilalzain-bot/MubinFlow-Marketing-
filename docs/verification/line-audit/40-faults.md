@@ -546,3 +546,19 @@ One line a fault: file, line after mending, said, now, why.
 - `skills/social-media-manager/playbooks/generated-film-for-reels.md`:
   line 63: asked for a dub that re-times the mouth; no lip-sync on a
   finished clip. Now says not to ask.
+- `skills/social-media-manager/playbooks/generated-film-for-reels.md`:
+  line 14: the film ask still listed a dub field the page itself forbids;
+  removed from the line
+## gates-reach single-line mends
+
+- skills/social-media-manager/frameworks/response-matrix.md
+- skills/social-media-manager/frameworks/staff-authored-content.md
+- skills/social-media-manager/library/f3/craft-a-short-post.md
+- skills/social-media-manager/library/f3/index.md
+- skills/social-media-manager/library/j2/creator-roi.md
+- skills/social-media-manager/library/j2/index.md
+- skills/social-media-manager/library/j2/plan-the-strategy-layer.md
+- skills/social-media-manager/library/j2/run-a-creator-deal.md
+- skills/social-media-manager/library/m6/capacity-model.md
+- skills/social-media-manager/library/m6/index.md
+- skills/social-media-manager/playbooks/briefing-first-meeting.md

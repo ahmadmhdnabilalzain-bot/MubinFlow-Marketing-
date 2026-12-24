@@ -3,6 +3,7 @@
 // agent sets the site up on staging, goes live only with the client
 // owner's release, and hands back with the revoke advice. See README.
 export type { Answer, Next, Refusal } from "./answer";
+export { OWN_SITE_ORDER, type OwnSite } from "./own-site";
 export type {
   Backup, Deployed, HostAdapter, Probe, Restore, SiteFile, Target,
 } from "./adapter";

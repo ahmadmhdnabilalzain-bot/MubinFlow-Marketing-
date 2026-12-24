@@ -375,3 +375,12 @@
   is hired.
 - skills/film-producer/library/m10/voice-casting.md line 60. Said: missing
   buy-out. Now: missing consent. Why: no voice actor is hired.
+## gates-reach single-line mends
+
+- skills/film-editor/library/m10/content-credentials-handoff.md
+- skills/film-editor/library/m10/photosensitivity-check.md
+- skills/film-editor/playbooks/keep-generated-sources.md
+- skills/film-editor/playbooks/words-and-captions.md
+- skills/film-producer/library/m10/playbook-plan-a-hybrid-film.md
+- skills/film-producer/library/money-development/playbook-develop-a-concept.md
+- skills/film-producer/library/money-development/talent-and-buyout-terms.md

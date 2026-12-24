@@ -176,5 +176,12 @@ export function faults({ root = ROOT, today = new Date(), models,
       ...pageFaults(rec, today, root), ...markFaults(rec, root),
       ...ownerFaults(rec, root), ...reachFaults(rec, kind, root));
   }
+  // A maker the model list does not name (speech and music) still has
+  // dated pages and placed advice. No craft call takes sound.
+  for (const rec of records) {
+    if (models.some((m) => m.id === rec.model)) continue;
+    out.push(...wholeFaults(rec, []), ...pageFaults(rec, today, root),
+      ...markFaults(rec, root));
+  }
   return out;
 }

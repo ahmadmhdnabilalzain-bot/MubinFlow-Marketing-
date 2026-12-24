@@ -91,7 +91,9 @@ async function tick(label) {
   return at;
 }
 
-write({ orderId: 'DEMO-1', jobNumber: 'MF-DEMO-1', client: CLIENT,
+// our own site's order: the only one that goes live
+write({ orderId: 'mubinflow-ae-site', ownSite: true,
+  jobNumber: 'MF-DEMO-1', client: CLIENT,
   signed: ['website-build'], records: [],
   hostAccess: { ref: 'secret:site-host:abcd1234', accountId: 'theirs' } });
 built(1, 'First words');

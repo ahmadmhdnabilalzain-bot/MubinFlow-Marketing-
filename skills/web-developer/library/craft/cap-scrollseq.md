@@ -47,8 +47,9 @@ own loop.
    720x450 (same 150 frames), `phone` 450x900 with 60 frames and a
    tighter, taller composition (product high, copy below).
 5. In the site: `site_workspace` seed the starter, write frames to
-   `public/seq/`, set `BEATS`, build, preview, then `site_check` at
-   eight widths and `site_look` at progress 0, 0.4 and 1.
+   `public/seq/`, set `BEATS`, build, preview, then `site_check` at every width
+   of the list (320, 390, 768, 1024, 1440, 1920 px and a phone held sideways)
+   and `site_look` at progress 0, 0.4 and 1.
 
 ## Runtime (code pattern)
 

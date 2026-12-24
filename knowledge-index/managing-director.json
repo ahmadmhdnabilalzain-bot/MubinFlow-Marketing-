@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"441b9cce5a",
+   "hash":"9a68257ce4",
    "tags":[
    "frameworks","playbook","agency","read","proposals","checklist",
    "client","price"
@@ -408,17 +408,16 @@
   ]},
   {"file":
    "positioning-and-catalogue-case.md",
-   "hash":"ec60c3bbf3",
+   "hash":"cb46ff4f1a",
    "tags":[
-   "brand","clients","line","catalogue","content","four","margin",
-   "social"
+   "brand","clients","line","content","four","margin","social","wins"
   ],"sections":[
    [1,1,"Worked case: positioning and service catalogue"],
-   [10,2,"Inputs (twelve months, 14 clients served)"],
-   [30,2,"Reading"],
-   [41,2,"Position chosen"],
-   [49,2,"Catalogue"],
-   [62,2,"What the record says"]
+   [11,2,"Inputs (twelve months, 14 clients served)"],
+   [31,2,"Reading"],
+   [42,2,"Position chosen"],
+   [50,2,"Catalogue"],
+   [63,2,"What the record says"]
   ]},
   {"file":
    "proposal-tharwa-advisory.md",
@@ -442,7 +441,7 @@
   ]},
   {"file":
    "scorecard-example.md",
-   "hash":"6a10a64ff0",
+   "hash":"4abc6f897f",
    "tags":[
    "client","managing-director","daleel","days","delivery","margin",
    "months","none"
@@ -757,7 +756,7 @@
   ]},
   {"file":
    "pipeline-and-cash-flow.md",
-   "hash":"0130af3e64",
+   "hash":"766e92a55c",
    "tags":[
    "cash","client","months","days","date","forecasting","weight","agency"
   ],"sections":[
@@ -768,10 +767,10 @@
    [62,2,"Cash flow"],
    [80,2,"Chase ladder"],
    [86,2,"Read the invoice dates before the cash plan"],
-   [129,2,"Fee receivable at net 90"],
-   [140,2,"Pass-through and float"],
-   [146,2,"Worked mini-example"],
-   [154,2,"Failure modes"]
+   [130,2,"Fee receivable at net 90"],
+   [141,2,"Pass-through and float"],
+   [147,2,"Worked mini-example"],
+   [155,2,"Failure modes"]
   ]},
   {"file":
    "pitch-qualification.md",
@@ -918,7 +917,7 @@
   ]},
   {"file":
    "sector-choice-and-advice.md",
-   "hash":"2634c2e564",
+   "hash":"9f9ed81353",
    "tags":[
    "compliance","client","sectors","luxury","checks","enters","pack",
    "price"

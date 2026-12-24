@@ -2956,7 +2956,7 @@
    "why": "ppc-specialist's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-3.md",
+   "file": "docs/standards/product-policy-2.md",
    "item": "#### `run-ab-tests-in-test-reserve`",
    "services": [
     "seo-geo",
@@ -3145,14 +3145,6 @@
   },
   {
    "file": "docs/standards/product-policy-3.md",
-   "item": "#### `apply-low-risk-site-fixes`",
-   "services": [
-    "website"
-   ],
-   "why": "web-developer's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-3.md",
    "item": "#### `publish-page-or-site-change`",
    "services": [
     "website"
@@ -3272,7 +3264,7 @@
    "why": "community-manager's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-4.md",
+   "file": "docs/standards/product-policy-3.md",
    "item": "#### `moderate-comment-in-listed-classes`",
    "services": [
     "social-campaigns"
@@ -3328,14 +3320,6 @@
     "social-campaigns"
    ],
    "why": "ppc-specialist's action: its pack serves these only (4on)"
-  },
-  {
-   "file": "docs/standards/product-policy-4.md",
-   "item": "#### `maintenance-mandate`",
-   "services": [
-    "website"
-   ],
-   "why": "web-developer's action: its pack serves these only (4on)"
   },
   {
    "file": "docs/standards/product-policy-4.md",

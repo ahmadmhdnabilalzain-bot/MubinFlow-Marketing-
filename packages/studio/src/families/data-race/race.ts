@@ -177,8 +177,10 @@ export const barRace = defineComponent<Props>({
   props: [
     p.str('values', 'One line of numbers for each step, in the order of '
       + 'labels; numbers split by commas, steps by semicolons.'),
-    p.texts('labels', 'One name for each row (2 or more), same language.'),
-    p.texts('stepLabels', 'One title for each step, such as a week.'),
+    p.texts('labels', 'One name for each row (2 or more), same language.',
+      { min: 2 }),
+    p.texts('stepLabels', 'One title for each step, such as a week.',
+      { min: 2 }),
     p.num('max', 'Top of the one scale; the largest value in the data '
       + 'when left out. Never below the data.',
     { optional: true, min: 0.0001, max: 1e9 }),

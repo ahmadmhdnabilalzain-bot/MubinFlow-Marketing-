@@ -45,6 +45,7 @@ read at set-up. All figures are invented. Follows the
      same accounts' other reels (12 and 61 posts); likes not read on 2
      accounts, so views are used; "v60" search ratio 2.4 (7-day mean
      26 against 11 over 28 days; five days above 11).
+   - Rules met: search, posts.
    - First seen: 2026-12-01.
    - Stage: rise. Seen in no unrelated field yet.
    - Fit: yes. Audience pass, pillar (brew education) pass, voice pass,

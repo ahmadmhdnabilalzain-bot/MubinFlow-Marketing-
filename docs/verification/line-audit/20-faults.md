@@ -364,3 +364,13 @@ Each entry: file, line as read, what it said, what it says now, why.
 - skills/copywriter/playbooks/radio-copy.md line 248. Said: dramatisation read
   by a trained actor. Now: read by a generated voice. Why: no voice actor is
   hired; no generated Emirati voice in an ad.
+
+## gates-reach single-line mends
+
+- skills/copywriter/examples/laundry-typical-figure.md
+- skills/copywriter/frameworks/testing-copy.md
+- skills/copywriter/library/g2/insight-and-tension.md
+- skills/copywriter/library/g2/marketplace-copy.md
+- skills/copywriter/library/l8/app-store-copy.md
+- skills/copywriter/library/l8/copy-operations-and-mentoring.md
+- skills/copywriter/playbooks/paid-ad-copy.md

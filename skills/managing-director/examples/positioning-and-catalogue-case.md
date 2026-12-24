@@ -2,8 +2,9 @@
 
 Verified: 2026-12-10
 
-Follows [positioning and catalogue](../playbooks/positioning-and-
-catalogue.md) on an illustrative twelve months. The agency's own
+Follows [positioning and catalogue](
+../playbooks/positioning-and-catalogue.md) on an illustrative twelve months.
+The agency's own
 figures below are invented for the exercise; the four clients are the
 fixture clients. Replace every figure with the scorecard's when real.
 

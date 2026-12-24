@@ -13,6 +13,9 @@ const rows = (x) => (Array.isArray(x) ? x : []);
 const same = (a, b) => String(a).trim().toLowerCase()
   === String(b).trim().toLowerCase();
 
+/** Words without their closing full stop: the sentence adds its own. */
+const bare = (t) => String(t ?? '').trim().replace(/[.;]+$/, '');
+
 /** The part a reference names: { kind, part } or undefined. */
 function partOf(list, name) {
   const cast = rows(list.cast);
@@ -59,9 +62,9 @@ function filesOf({ kind, part, job }, entry, list) {
     const v = part.views ?? {};
     const said = `${entry.action} ${entry.camera}`;
     const wear = rows(list.clothes).filter((c) => c.who === part.role)
-      .map((c) => c.wear).join(', ');
-    const words = (view) => `is ${part.role}, ${view}: ${job}. Keep the face `
-      + `and build exactly.${wear ? ` Wears: ${wear}.` : ''}`;
+      .map((c) => bare(c.wear)).join(', ');
+    const words = (view) => `is ${part.role}, ${view}: ${bare(job)}. Keep the `
+      + `face and build exactly.${wear ? ` Wears: ${wear}.` : ''}`;
     return [[part.sheet, words('face')], [v.threeQuarter, words(
       'three quarters')], [v.full, words('full body')],
     ...(HANDS.test(said) ? [[v.hands, words('hands')]] : []),
@@ -74,12 +77,12 @@ function filesOf({ kind, part, job }, entry, list) {
       `shot ${entry.shot} looks at "${entry.side}" of ${part.name}, and no `
       + 'picture of that side was made');
     return [[side?.picture ?? part.picture, `is the place, ${part.name}: ${
-      job}. Ignore any people in it.`]];
+      bare(job)}. Ignore any people in it.`]];
   }
   if (part.room) return [];
   const all = rows(part.pictures);
   return [all[0], ...(all.length > 2 ? [all[2]] : [])].map((f) => [f,
-    `is the ${part.name}: ${job}. Keep its shape.`]);
+    `is the ${part.name}: ${bare(job)}. Keep its shape.`]);
 }
 
 function read(dir, file, shot, what) {
@@ -93,10 +96,10 @@ function read(dir, file, shot, what) {
 
 const said = (list, entry, opens) => {
   const k = list.look ?? {};
-  return [`Look: ${k.light}; ${k.colour}; ${k.lens}; ${k.texture}.`,
-    opens && `Opens: ${opens}.`, entry.end && `Ends: ${entry.end}.`,
-    entry.direction && `Screen direction: ${entry.direction}.`,
-    entry.eyeline && `Eyeline: ${entry.eyeline}.`].filter(Boolean).join(' ');
+  return [`Look: ${[k.light, k.colour, k.lens, k.texture].map(bare)
+    .join('; ')}.`, ...[['Opens', opens], ['Ends', entry.end],
+    ['Screen direction', entry.direction], ['Eyeline', entry.eyeline]]
+    .filter(([, v]) => v).map(([n, v]) => `${n}: ${bare(v)}.`)].join(' ');
 };
 
 /** What shot `entry` is sent with. `{ refs, names, video?, words, fn }`;
