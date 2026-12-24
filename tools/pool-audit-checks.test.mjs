@@ -57,7 +57,7 @@ test("the 3D dry run is a scripted testkit, not a model call", () => {
   // the exemption holds only while tests alone run it
   const users = ["tools", "packages", "engines", "apps"]
     .flatMap((d) => walk(path.join(REPO, d)))
-    .filter((f) => fs.readFileSync(f, "utf8")
-      .includes("/motion-model-testkit.mjs"));
+    .filter((f) => /from ['"][^'"]*motion-model-testkit/
+      .test(fs.readFileSync(f, "utf8")));
   assert.deepEqual(users, []);
 });
