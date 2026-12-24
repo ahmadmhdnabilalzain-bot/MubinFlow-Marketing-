@@ -9,6 +9,8 @@ export type OrderReadBack = { order: string;
   status: "awaiting-client" | "corrected" | "confirmed" | "held";
   page?: { en: string; ar: string }; version: number;
   corrections: string[]; confirmedBy?: string; confirmedAt?: string;
+  /** What a held page was asked from; it waits until that changes. */
+  askedFor?: string;
   /** The order has been queued to start since it was confirmed. */
   started?: boolean };
 

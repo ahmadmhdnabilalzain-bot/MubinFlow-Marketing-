@@ -8,7 +8,9 @@ import type { Seat } from "./read-back-website";
 
 type Env = Record<string, string | undefined>;
 type Config = { loopConfig: () => { reviewHold?: { held?: boolean } } };
-const JOB = { job: "INT-read-back", capEnv: "MARKETING_READBACK_CAP_USD" };
+/** Each client's asking is metered and capped on its own. */
+export const readBackJob = (client: string) => ({
+  job: `INT-read-back-${client}`, capEnv: "MARKETING_READBACK_CAP_USD" });
 
 const WRITE = "Restate this client's order on one short page, in plain "
   + "words, in English and Modern Standard Arabic. Use only what is "
@@ -27,28 +29,30 @@ export async function hostReadBack(env: Env): Promise<ReadBack> {
   // a config with no switch is held
   const held = () => c.loopConfig().reviewHold?.held !== false;
   const dir = env["MARKETING_ORDERS_DIR"];
-  const seat: Seat = async (a) => {
-    const read = await readerOf(env, JOB);
+  const seatOf = (client: string): Seat => async (a) => {
+    const read = await readerOf(env, readBackJob(client));
     if (!read) throw new Error("no read-back seat: MF_JOBS_ROOT");
     return { text: await read({ role: a.seat, system: a.system,
       task: a.task }) };
   };
   return { ...(dir ? { orders: { dir,
-    seat: () => held() ? null : seat } } : {}),
+    seat: (c) => held() ? null : seatOf(c) } } : {}),
   page: async (o) => {
     if (held()) return null;
-    const write = await askOf(env, { ...JOB, service: "website" });
-    const check = await readerOf(env, JOB);
+    const job = readBackJob(o.client);
+    const write = await askOf(env, { ...job, service: "website" });
+    const check = await readerOf(env, job);
     if (!write || !check) return null;
     const task = JSON.stringify({ order: o.facts,
       corrections: o.corrections });
     const page = json(await write({ role: "client-onboarding",
       system: WRITE, task }));
     if (typeof page.en !== "string" || typeof page.ar !== "string") {
-      return null;
+      return { refused: "the writer gave no page" };
     }
     const verdict = await check({ role: "account-manager", system: CHECK,
       task: `${task}\n\n${page.en}\n\n${page.ar}` });
-    return verdict.trim() === "OK" ? { en: page.en, ar: page.ar } : null;
+    return verdict.trim() === "OK" ? { en: page.en, ar: page.ar }
+      : { refused: verdict.trim().slice(0, 200) };
   } };
 }
