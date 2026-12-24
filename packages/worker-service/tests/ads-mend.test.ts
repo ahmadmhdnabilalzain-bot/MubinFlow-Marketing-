@@ -99,11 +99,12 @@ describe("the client's own change to the words", () => {
   });
   it("passes the same checks as ours", () => {
     const w = { en: "The best bread", ar: "خبز طازج" };
-    expect(adWordsWhy(w)).toContain("claim");
-    expect(adWordsWhy({ ...w, en: "Fresh bread" }, ["bread"]))
+    expect(adWordsWhy(w, [], ["en", "ar"])).toContain("claim");
+    expect(adWordsWhy({ ...w, en: "Fresh bread" }, ["bread"],
+      ["en", "ar"]))
       .toContain("never");
     expect(adWordsWhy({ en: "Fresh", ar: "خبز", search: { keywords: ["a"],
-      headlines: ["one"], descriptions: ["x", "y"] } }))
+      headlines: ["one"], descriptions: ["x", "y"] } }, [], ["en", "ar"]))
       .toContain("headlines");
   });
 });

@@ -51,7 +51,8 @@ export const GATE = { key: "claims", question: "Does the ad promise "
   + "Say clear only if it has none of these; stop if it has any." };
 
 const material = (c: AdsCreative) => [
-  `English: ${c.text.en}`, `Arabic: ${c.text.ar}`,
+  ...(c.text.en ? [`English: ${c.text.en}`] : []),
+  ...(c.text.ar ? [`Arabic: ${c.text.ar}`] : []),
   ...Object.entries(c.search ?? {}).map(([k, v]) =>
     `${k}: ${v.join(" | ")}`)].join("\n");
 

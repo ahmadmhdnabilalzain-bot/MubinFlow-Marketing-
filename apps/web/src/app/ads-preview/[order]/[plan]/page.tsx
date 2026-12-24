@@ -77,8 +77,10 @@ export default async function AdsPreview({ params, searchParams }: {
     <h2 className="text-lg font-semibold">{t("adsHeading")}</h2>
     {v.creatives.map((c) => <Card key={c.id} data-testid={`ad-${c.id}`}>
       <p className="font-medium">{name(c.platform)}</p>
-      <p className={SM} lang="en" dir="ltr">{c.text.en}</p>
-      <p className={SM} lang="ar" dir="rtl">{c.text.ar}</p>
+      {c.text.en ? <p className={SM} lang="en" dir="ltr">{c.text.en}</p>
+        : null}
+      {c.text.ar ? <p className={SM} lang="ar" dir="rtl">{c.text.ar}</p>
+        : null}
       <AdWords client={seat.client} order={order} plan={plan} ad={c}
         open={!v.moneyAsked} />
       {c.changing ? <p className={`mt-2 ${SM}`}

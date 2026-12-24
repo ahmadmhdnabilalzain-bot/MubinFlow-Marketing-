@@ -82,12 +82,12 @@ describe("the copywriter's search words", () => {
     keywords: ["fresh bread dubai"], headlines,
     descriptions: ["Bread baked daily.", "Come and see us."] }] });
   it("stand on the ad and pass the gates", () => {
-    expect(creativesFrom(answer(["Fresh bread", "At dawn", "Demo"]), plan))
+    expect(creativesFrom(answer(["Fresh bread", "At dawn", "Demo"]), plan, [], ["en", "ar"]))
       .toMatchObject({ ok: true, creatives: [{ search: { keywords:
         ["fresh bread dubai"] } }] });
-    expect(creativesFrom(answer(["Best bread", "At dawn", "Demo"]), plan))
+    expect(creativesFrom(answer(["Best bread", "At dawn", "Demo"]), plan, [], ["en", "ar"]))
       .toMatchObject({ ok: false, why: expect.stringContaining("claim") });
-    expect(creativesFrom(answer(["One"]), plan)).toMatchObject({
-      ok: false });
+    expect(creativesFrom(answer(["One"]), plan, [], ["en", "ar"]))
+      .toMatchObject({ ok: false });
   });
 });

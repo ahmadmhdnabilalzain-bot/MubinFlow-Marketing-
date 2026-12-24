@@ -2,6 +2,7 @@
 // changing and writing the words, and approving the money.
 import { clearMatter, fileMatter } from "./team-matter";
 import { adWordsWhy } from "./ads-words-gate";
+import { marketingAdLanguages } from "@payroll/contract";
 import { MAX_TRIES, type AdsRun, type AdsState } from "./ads-core";
 import { type AdsAct } from "./ads-ports";
 import { adMark } from "./ads-mark";
@@ -84,7 +85,8 @@ function edit(r: AdsRun, c: AdsState["creatives"][string],
   a: Extract<AdsAct, { kind: "edit" }>) {
   const search = a.search ? { search: a.search } : {};
   if (r.s.built[c.creative.platform] || r.s.money
-    || adWordsWhy({ en: a.en, ar: a.ar, ...search })) return;
+    || adWordsWhy({ en: a.en, ar: a.ar, ...search }, [],
+      marketingAdLanguages(r.cfg.form.languages))) return;
   c.creative = { ...c.creative, text: { en: a.en, ar: a.ar }, ...search };
   Object.assign(c, { status: "shown", shownAt: a.at });
   delete c.how;

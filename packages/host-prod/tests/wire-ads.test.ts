@@ -17,7 +17,8 @@ import { signBrief } from "./social-world";
 
 const ORDER = "o1";
 const FORM = { platforms: [{ platform: "meta", adAccount: null }],
-  goal: "enquiries", emirates: ["dubai"], languages: ["english"],
+  goal: "enquiries", emirates: ["dubai"],
+  languages: ["english", "modern-standard-arabic"],
   monthlyAdBudgetAed: 3000, tier: null,
   destination: { kind: "instant-form", pageId: "100200300",
     formId: "400500600", link: "https://bakery.example/enquire" } };
@@ -231,13 +232,22 @@ describe("WLA-01: the creative maker of a paid order", () => {
         `${CLIENT}/${c.order.id}/p1`);
       expect(advice?.creatives[0]!.held).toBe(true);
     });
-  it("takes only the ads asked for, in both languages", () => {
-    expect(creativesFrom(ANSWER, PLAN)).toMatchObject({ ok: true });
-    expect(creativesFrom("not json", PLAN)).toMatchObject({ ok: false });
-    expect(creativesFrom(JSON.stringify({ ads: [{ platform: "meta",
-      en: "Fresh", ar: "fresh" }] }), PLAN)).toMatchObject({ ok: false,
-      why: expect.stringContaining("meta") });
-    expect(creativesFrom(JSON.stringify({ ads: [] }), PLAN))
+  it("takes only the ads asked for, in the languages chosen", () => {
+    const read = (text: string, ...l: ("en" | "ar")[]) =>
+      creativesFrom(text, PLAN, [], l);
+    const one = (en: string, ar: string) => JSON.stringify({ ads: [{
+      platform: "meta", en, ar }] });
+    expect(read(ANSWER, "en", "ar")).toMatchObject({ ok: true });
+    expect(read(one("Fresh bread", ""), "en")).toMatchObject({ ok: true });
+    expect(read(one("", "خبز طازج"), "ar")).toMatchObject({ ok: true });
+    expect(read(ANSWER, "en")).toMatchObject({ ok: false,
+      why: expect.stringContaining("did not choose Arabic") });
+    expect(read(ANSWER, "ar")).toMatchObject({ ok: false,
+      why: expect.stringContaining("did not choose English") });
+    expect(read("not json", "en")).toMatchObject({ ok: false });
+    expect(read(one("Fresh", "fresh"), "en", "ar")).toMatchObject({
+      ok: false, why: expect.stringContaining("meta") });
+    expect(read(JSON.stringify({ ads: [] }), "en"))
       .toMatchObject({ ok: false });
   });
   it("is the maker the machine calls, whatever the door answers",
