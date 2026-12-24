@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T02:41Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T02:50Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -27,35 +27,38 @@ his yes; he sees the opening first (5ad). No question is open with him.
 
 ## Where each step stands
 
-1. AUDIT. `node tools/line-audit.mjs status` tells the true share: 2,753
-   of 7,780 files (318,492 lines) at 02:39Z, 35 in 100. Never say the
+1. AUDIT. `node tools/line-audit.mjs status` tells the true share: 3,952
+   of 7,780 files (475,926 lines) at 02:49Z, 51 in 100. Never say the
    pool is audited before it exits 0. Brief `docs/briefs/w-line-audit.md`;
    57 units in `docs/briefs/attachments/line-audit/`; branch
    `claude/w-line-N`.
-   - Joined and passing (20): 1, 2, 5, 6, 7, 8, 9, 10, 11, 12, 14, 15, 20,
-     23, 24, 27, 28, 35, 40, 51.
+   - Joined and passing (29): 1 to 3, 5 to 15, 20, 21, 23, 24, 26 to 28,
+     31, 35, 37, 39 to 41, 44, 51.
    - Running, unit and session (prefix session_013JoX):
-     4 (then 43) 2dYfRz27DB7733ZPuF, 13 2h9zmnfdz25z4Zvc5n,
-     17 2eiYn5duMU53whJxVg, 21 2gCiiL2ioQsAX4TW98,
-     26 2gieHL5TbYQrbf4KoQ, 29 2gRwCjFJoCVeRCujQ2,
-     31 2e41HMfbWCR4FV6PbE, 38 (then 34) 2dXzVMwjFd1xrATybP,
-     39 2f4ogjh8iLCJc9wekU, 41 2fYekHvJ85akpxwXHs,
-     44 (then 45 to 48) 2fvXskcZi83fPzAoo3, 52 2ehE9P5gUqYncitHeH.
-     Service second read, joining 66 clashes by hand, then 3 and 16:
-     2dX9eqQcKC34qcnBsw (claude/w-second-service, NOT joined).
-   - Pending (start refused, place not free): 36 2fESNBNYMWT69qiY9d. Send
-     one message when a place is free, never create it twice.
-   - Next: 32, 22, 18, 19, 25, 30, 33, 37, 42, 45 to 48; 49 and 50 last;
-     53 to 57 (exams). A finished reader takes the next in its session.
-   - Per unit: read its diff, join, `check N`, landed tests, regenerate. A
-     joined file edited later loses its row: `status` lists it under
-     "changed" (44); a last sweep reads those again.
+     4 (then 43) 2dYfRz27DB7733ZPuF, 16 2dX9eqQcKC34qcnBsw (who also
+     joins claude/w-second-service: 66 clashes by hand),
+     17 2eiYn5duMU53whJxVg, 18 2h9zmnfdz25z4Zvc5n,
+     22 2f4ogjh8iLCJc9wekU, 25 2gieHL5TbYQrbf4KoQ (first: plans judged at
+     9 of 10), 29 2gRwCjFJoCVeRCujQ2, 30 2gCiiL2ioQsAX4TW98 (first: the
+     ended "English unless" lines), 32 2e41HMfbWCR4FV6PbE,
+     38 (then 34) 2dXzVMwjFd1xrATybP, 42 2fYekHvJ85akpxwXHs (its 54
+     website studies are read by 2dexSmEwVwXGW8Ee7D, rows in
+     42-websites.tsv), 45 to 48 2fvXskcZi83fPzAoo3,
+     52 2ehE9P5gUqYncitHeH.
+   - Start refused earlier, sent again at 02:50Z: 36 2fESNBNYMWT69qiY9d.
+   - Next: 19, 33; 49 and 50 last; 53 to 57 (exams). A finished reader
+     takes the next in its session.
+   - Per unit: read its diff, join, `check N`, landed tests (13 known
+     fails, all in `ci-red-1224.txt`), regenerate. A joined file edited
+     later loses its row: `status` lists it under "changed" (47); a last
+     sweep reads those again.
 2. CONFLICTS. Settled answers in `org/settled/`: README.md = the lead's
    rulings, above all; RULINGS.md = 306 answers. New clashes come in
    `org/settled/more-*.json`: rule on them in README.md. Newest: no
    lip-sync on a finished clip; urgent comments are alerted in the app and
    by email, never phoned; every price but the two packages is held (no
-   live order sees or pays one); a website dialect only when asked.
+   live order sees or pays one); a website dialect only when asked; a
+   production plan is signed off at 9 of 10 with no line under 8.
    The ledger itself was read: ten cut-off entries are whole again (from
    `docs/ledger/readings/`); 73 replaced entries have no row in
    `org/ledger-supersedes.json`: `docs/briefs/w-ledger-replaced.md`, with
@@ -96,12 +99,14 @@ his yes; he sees the opening first (5ad). No question is open with him.
   points), w-site-rules (2gWMrZ4U9uKVL2jKeq; part 2: "static" leaves the
   website choice, old speed figures, the canvas check), w-every-no
   (2ebnEMMv5Am42eDeuc: 86 of 99 noes blocked), w-language-asked
-  (2dTiGeUejGhiBhPLc9: ads, social, captions done; websites, logo, search
-  still always both languages), w-logo-symbol (2g5VszfLxJ3EUazuuA; NO
+  (2dTiGeUejGhiBhPLc9: ads, social, captions done; then websites by
+  `docs/briefs/w-language-sites.md`), w-logo-symbol (2g5VszfLxJ3EUazuuA; NO
   spend before the lead has seen real ports, judge and cost),
   w-film-method (2gJfeJ8t6QF4UBnqWV).
 - Reviews running: maker guides by 2eeSiWDbAdJWYGCcE6; title kit and frame
-  rate by 2gXYHnn3mc7C8qMwsb; language by 2cdbKbznsfPMquDmZo.
+  rate by 2gXYHnn3mc7C8qMwsb (who then joins both with this branch);
+  w-site-rules (a35de3b5e9) by 2cdbKbznsfPMquDmZo. Language: a reviewer is
+  still to be named.
 - Pending start: w-code-films (2dUAKMA4RAjPpv5SgB) and w-code-service
   (2epE5YNCzt3FJdsaDp).
 - Each code unit gets an independent review (docs/briefs/w-review.md).
