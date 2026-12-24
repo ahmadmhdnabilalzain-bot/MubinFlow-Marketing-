@@ -104,18 +104,49 @@ export function chainDoors(k) {
     return x;
   };
 
-  /** The written piece judged against its chain; a piece that does not
-   * follow goes back to the writer with the reason, twice. */
-  const chained = async (c, o, id, links, w0, check) => {
-    let w = w0;
-    for (let tries = 0; ; tries++) {
-      const x = await judged(c, o, id, links, w);
-      const why = chainFaults(x);
+  // the planner replaces one row, and the month plan file keeps it
+  const newRow = async (c, o, links, i, reasons) => {
+    const brief = await briefOf(c, o);
+    const [row] = await door('social-plan', 'marketing-strategist', c, o,
+      () => chain.plan({ brief, strategy: links.strategy, reasons,
+        slots: [{ form: links.plan.form, replaces: links.plan }] }));
+    const why = planFaults(row, links.strategy);
+    if (why.length) throw new Error(`no piece without its plan: ${why}`);
+    const f = file(c, o, 'plan.json');
+    const was = JSON.parse(fs.readFileSync(f, 'utf8'));
+    was.value[i] = row;
+    fs.writeFileSync(f, `${JSON.stringify(was, null, 1)}\n`);
+    return row;
+  };
+
+  // the links a failed piece starts again from
+  const restart = async (c, o, move, id, links, reasons) => {
+    if (move === 'revise') return links;
+    const i = Number(id.slice(1)) - 1;
+    const plan = move === 'row'
+      ? await newRow(c, o, links, i, reasons) : links.plan;
+    const above = { strategy: links.strategy, plan };
+    const scenario = await door('social-scenario', 'copywriter', c, o,
+      () => chain.scenario({ chain: chainText(above), idea: '', reasons }));
+    return { ...above, scenario };
+  };
+
+  // two send-backs, then a new scenario from the plan row, then the
+  // planner replaces the row; no person is waited for, and it ends
+  const LADDER = ['revise', 'revise', 'scenario', 'revise', 'row',
+    'revise', 'row'];
+
+  /** The written piece judged against its chain; one that does not
+   * follow goes back with the reason, up the ladder. */
+  const chained = async (c, o, id, links0, w0, check) => {
+    let w = w0, links = links0;
+    const reasons = [];
+    for (const move of [...LADDER, undefined]) {
+      const why = chainFaults(await judged(c, o, id, links, w));
       if (!why.length) return w;
-      if (tries === 2) {
-        throw new Error(`${id}: refused before any picture: ${
-          why.join('; ')}`);
-      }
+      reasons.push(why.join('; '));
+      if (!move) break;
+      links = await restart(c, o, move, id, links, reasons);
       const brief = await briefOf(c, o);
       const cat = await catFor(c, o);
       w = await check(await door('social-revise', 'copywriter', c, o,
@@ -123,6 +154,7 @@ export function chainDoors(k) {
           + `back: ${why.join('; ')}. Keep to the chain.\n${
             chainText(links)}`, cat)));
     }
+    throw new Error(`${id}: refused before any picture: ${reasons.at(-1)}`);
   };
 
   /** Refuses the piece unless its filed chain stands for these words. A

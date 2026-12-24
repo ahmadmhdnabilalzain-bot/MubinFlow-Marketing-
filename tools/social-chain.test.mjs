@@ -71,10 +71,17 @@ for (const [name, chain, want] of planted) {
 }
 
 // the order's doors over a stand-in seat set
-function doors(verdicts, revisions = []) {
+function doors(verdicts, revisions = [], asked = []) {
   const at = fs.mkdtempSync(path.join(os.tmpdir(), 'chain-'));
+  fs.mkdirSync(path.join(at, 'chain'));
+  fs.writeFileSync(path.join(at, 'chain', 'plan.json'),
+    JSON.stringify({ key: 'k', value: [plan] }));
   const k = chainDoors({
-    chain: { judge: async () => verdicts.shift() },
+    chain: { judge: async () => verdicts.shift(),
+      scenario: async (x) => (asked.push(['scenario', x.reasons.length]),
+        scenario),
+      plan: async (x) => (asked.push(['row', x.reasons.length]),
+        [{ ...plan, buyer: 'another buyer' }]) },
     dir: () => at, jobsRoot: at, jobOf: () => 'INT-social-t',
     door: async (_s, _r, _c, _o, fn) => fn(),
     briefOf: async () => ({}), catFor: async () => '',
@@ -105,11 +112,26 @@ test('a sent-back piece is rewritten with the reason, then passes',
     await k.assertChain('c', 'o', 'p1', w);
   });
 
-test('three refusals hold the piece; no picture is reached', async () => {
-  const { k } = doors([no, no, no]);
+test('a new scenario, then a new plan row, then it ends', async () => {
+  const asked = [];
+  const { k, at } = doors(Array.from({ length: 8 }, () => no), [], asked);
   await assert.rejects(k.chained('c', 'o', 'p1', links, piece,
     async (x) => x), /refused before any picture/);
+  assert.deepEqual(asked, [['scenario', 3], ['row', 5], ['scenario', 5],
+    ['row', 7], ['scenario', 7]]);
+  const saved = JSON.parse(fs.readFileSync(path.join(at, 'chain',
+    'plan.json')));
+  assert.equal(saved.value[0].buyer, 'another buyer');
 });
+
+test('the restarted piece passes and is filed with its new links',
+  async () => {
+    const asked = [];
+    const { k, at } = doors([no, no, no, yes], [], asked);
+    await k.chained('c', 'o', 'p1', links, piece, async (x) => x);
+    assert.deepEqual(asked, [['scenario', 3]]);
+    assert.equal(readChain(at, 'p1').judge.anyFirm, false);
+  });
 
 test('changed words are judged again at the picture door', async () => {
   const { k } = doors([yes, no]);
