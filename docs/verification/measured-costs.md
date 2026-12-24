@@ -94,8 +94,9 @@ nearly all of it re-runs while the flow was being built.
 - **Logo and search:** from our cost sheet of 14 December
   (`skills/costing-analyst/frameworks/service-costs.md`). It counts
   runs that have not happened, on older models and picture prices.
-- **Social and ads:** built from single call prices. No ads campaign
-  has ever run.
+- **Social:** my own assumed price per piece, set against the call
+  prices on record; not added up from them.
+- **Ads:** my own judgement. No ads campaign has ever run.
 - **Film:** list prices in the code, no retakes, no voice. Writing and
   direction is extra: 4 / 15 on the one trial.
 - **Not included:** hosting, the client's ad money, people's time, and
