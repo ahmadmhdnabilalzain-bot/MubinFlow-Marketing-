@@ -69,19 +69,21 @@ the second page.
 
 Capability: agent and tool: verdict.
 
-- Brand film 13-46 s: generation-specialist, Seedance: Close
+- Brand film 13-46 s: generation-specialist, Muse Video 2 or Happy Wan:
+  Close
 - Long story film 60-157 s: film-editor, generation-specialist: Gap
 - Staged still-life carousel: graphic-designer, Nano Banana: Close
 - Athlete as AI character, close up: generation-specialist: Close
 - Athlete in fast sport motion: generation-specialist: Gap
 - Film grade, high contrast: colourist: Close
-- Music and bass-drone mix: sound-designer, ElevenLabs: Close
+- Music and bass-drone mix: sound-designer, ElevenLabs: Close (no generated
+  music in a client piece until the covering plan is in place)
 - Male voice-over, any language: sound-designer, ElevenLabs: Close
 - Caption copy, English: copywriter: Can today
 
 What closes each Gap or Close:
 
-- Brand film: Seedance clips are short; a 30 s film needs stitching, a
+- Brand film: generated clips are short; a 30 s film needs stitching, a
   continuity check and the viewer pass before it holds.
 - Long film: every shot must be consistent across minutes; not proven.
 - Athletes in sport: body, hands and ball or shoe contact in fast motion are
