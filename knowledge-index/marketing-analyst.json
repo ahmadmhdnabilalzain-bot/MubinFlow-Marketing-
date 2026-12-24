@@ -375,7 +375,7 @@
   ]},
   {"file":
    "client-report-daleel.md",
-   "hash":"09e99897c8",
+   "hash":"b139e5eb78",
    "tags":[
    "jobs","cost","source","monthly","against","days","spend","booked"
   ],"sections":[
@@ -423,7 +423,7 @@
   ]},
   {"file":
    "effectiveness-case-daleel.md",
-   "hash":"f6af1699c8",
+   "hash":"a1db8ba479",
    "tags":[
    "booked","monthly","calls","jobs","target","baseline","daleel","peak"
   ],"sections":[
@@ -476,7 +476,7 @@
   ]},
   {"file":
    "learning-log-rimal.md",
-   "hash":"0ca05790f4",
+   "hash":"1c4bf67444",
    "tags":[
    "clicks","date","line","arabic","opens","post","reel","t-0202"
   ],"sections":[
@@ -590,10 +590,9 @@
   ]},
   {"file":
    "wrong-sign-zaytoun.md",
-   "hash":"a9d584f5a8",
+   "hash":"dc3fdfdaa9",
    "tags":[
-   "outdoor","weeks","model","test","interval","ruled","three",
-   "coefficient"
+   "outdoor","weeks","model","test","interval","ruled","three","booked"
   ],"sections":[
    [1,1,"Worked example: Zaytoun Electronics, outdoor reads nega…"],
    [8,2,"The finding"],
@@ -1831,7 +1830,7 @@
   ]},
   {"file":
    "effectiveness-case.md",
-   "hash":"ddceba281b",
+   "hash":"b4fdfbf1e4",
    "tags":[
    "results","case","done","objective","test","baseline","client","award"
   ],"sections":[
@@ -2011,9 +2010,9 @@
   ]},
   {"file":
    "tracking-audit.md",
-   "hash":"a3a3515d3f",
+   "hash":"d289029eaa",
    "tags":[
-   "data","script","test","event","order","session","list","check"
+   "script","test","data","event","order","session","list","check"
   ],"sections":[
    [1,1,"Playbook: audit tracking"],
    [7,2,"Trigger"],
@@ -2024,11 +2023,11 @@
    [64,2,"Output"],
    [68,2,"Failure modes"],
    [75,2,"Validation protocol: prove each event fires once, with …"],
-   [110,2,"Effort"],
-   [113,2,"Configuration reference for step 4 (vendor pages read 2…"],
-   [150,2,"Methods"],
-   [182,2,"Traps"],
-   [189,2,"Choosing"]
+   [111,2,"Effort"],
+   [114,2,"Configuration reference for step 4 (vendor pages read 2…"],
+   [151,2,"Methods"],
+   [183,2,"Traps"],
+   [190,2,"Choosing"]
   ]},
   {"file":
    "weekly-analysis.md",

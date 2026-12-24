@@ -179,9 +179,9 @@
   ]},
   {"file":
    "sentiment-pass-line.md",
-   "hash":"27a8330978",
+   "hash":"bbcff77cbe",
    "tags":[
-   "posts","accuracy","negative","tool","read","class","recall","fail"
+   "posts","accuracy","negative","tool","class","read","recall","fail"
   ],"sections":[
    [1,1,"Pass line and cadence"],
    [6,2,"Step 1: the confusion table"],
@@ -260,9 +260,9 @@
   ]},
   {"file":
    "tool-limits.md",
-   "hash":"f051d6b8b5",
+   "hash":"61380021f5",
    "tags":[
-   "tool","failed","read","test","posts","platform","sentiment","client"
+   "tool","read","failed","posts","test","platform","sentiment","client"
   ],"sections":[
    [1,1,"When a tool cannot be trusted"],
    [6,2,"1. Decide what failed"],
@@ -292,9 +292,9 @@
   ]},
   {"file":
    "worked-example.md",
-   "hash":"aa099b34cd",
+   "hash":"f7c8a21fca",
    "tags":[
-   "read","posts","clinic","share","سحاب","first","english","query"
+   "posts","read","clinic","share","سحاب","first","english","query"
   ],"sections":[
    [1,1,"Worked example: Sahaab Skin Clinic"],
    [13,2,"1. The query (version 1)"],

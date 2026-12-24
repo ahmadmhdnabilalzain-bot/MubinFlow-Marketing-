@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"84d597fdaa",
+   "hash":"758930e52c",
    "tags":[
    "frameworks","playbooks","read","checklists","test","lead","review",
    "spend"
@@ -475,7 +475,7 @@
   ]},
   {"file":
    "rimal-budget-allocation.md",
-   "hash":"e0274c645c",
+   "hash":"5e22b1d8ce",
    "tags":[
    "cent","order","roas","budget","tests","above","base","daily"
   ],"sections":[
@@ -505,7 +505,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "allocation-and-pacing.md",
-   "hash":"571f916292",
+   "hash":"5b481ab157",
    "tags":[
    "budget","cent","month","spend","daily","plan","pacing","target"
   ],"sections":[
@@ -766,7 +766,7 @@
   ]},
   {"file":
    "rejected-practices.md",
-   "hash":"725748f6fc",
+   "hash":"157a22f653",
    "tags":[
    "fake","pages","platform","real","consent","date","review","rules"
   ],"sections":[
@@ -797,7 +797,7 @@
   ]},
   {"file":
    "seasonality-auction.md",
-   "hash":"664c60dc80",
+   "hash":"799b1e6361",
    "tags":[
    "targets","conversion","days","adjustments","budgets","exclusion",
    "peak","campaigns"
@@ -888,7 +888,7 @@
   ]},
   {"file":
    "attribution-windows-consent.md",
-   "hash":"678fe24fbe",
+   "hash":"5cf7cdd0fc",
    "tags":[
    "windows","sale","days","platform","banner","consent","conversion",
    "read"
@@ -1095,9 +1095,9 @@
   ]},
   {"file":
    "linkedin-tiktok-in-depth.md",
-   "hash":"bef8fd6a48",
+   "hash":"c9d6ee3503",
    "tags":[
-   "event","budgets","list","form","linkedin","tiktok","campaign",
+   "event","list","budgets","form","linkedin","tiktok","campaign",
    "fields"
   ],"sections":[
    [1,1,"LinkedIn and TikTok ads in depth: exact rules"],
@@ -1256,7 +1256,7 @@
   ]},
   {"file":
    "experiments-at-scale.md",
-   "hash":"86ee163bcc",
+   "hash":"19febee657",
    "tags":[
    "tests","lift","read","change","control","early","false","holdouts"
   ],"sections":[
@@ -1312,16 +1312,16 @@
   ]},
   {"file":
    "playbook-mmm-engagement.md",
-   "hash":"ba4ad90776",
+   "hash":"1c68bbbdeb",
    "tags":[
-   "tests","channels","data","checked","model","range","date","lift"
+   "tests","channels","data","checked","model","range","date","fits"
   ],"sections":[
    [1,1,"Playbook: a marketing mix model engagement, brief to ha…"],
    [8,2,"Brief (from the client, written)"],
    [20,2,"Steps"],
-   [35,2,"Hand-in: mmm-readout"],
-   [42,2,"Quality gate"],
-   [57,2,"Choosing"]
+   [36,2,"Hand-in: mmm-readout"],
+   [43,2,"Quality gate"],
+   [58,2,"Choosing"]
   ]},
   {"file":
    "regulated-advertisers.md",
@@ -1339,7 +1339,7 @@
   ]},
   {"file":
    "team-and-commercial.md",
-   "hash":"3fd4b2e7a2",
+   "hash":"c9f4759aa2",
    "tags":[
    "client","client's","read","bonus","contracts","media","work","count"
   ],"sections":[
@@ -1434,33 +1434,33 @@
   ]},
   {"file":
    "launch-funnel-cost-per-sale.md",
-   "hash":"e0aa7b3dc4",
+   "hash":"a7acc6f591",
    "tags":[
-   "sale","lead","cost","visit","weekly","lines","date","reserve"
+   "sale","cost","lead","visit","weekly","lines","date","reserve"
   ],"sections":[
    [1,1,"Playbook: buy a launch by cost per sale"],
    [17,2,"Why not cost per lead"],
    [25,2,"Steps"],
-   [82,2,"Choosing"],
-   [92,2,"Stop-loss per line"],
-   [100,2,"Worked example"],
-   [105,2,"Failure modes"],
-   [114,2,"Effort"]
+   [83,2,"Choosing"],
+   [93,2,"Stop-loss per line"],
+   [101,2,"Worked example"],
+   [106,2,"Failure modes"],
+   [115,2,"Effort"]
   ]},
   {"file":
    "launch-readiness-gate.md",
-   "hash":"352a0ef8f9",
+   "hash":"6a725138a8",
    "tags":[
    "launch","budgets","lead","test","time","conversion","fail","first"
   ],"sections":[
    [1,1,"Playbook: the launch-readiness gate"],
    [16,2,"The five blocks"],
-   [40,2,"Rank of a fail"],
-   [49,2,"Steps"],
-   [65,2,"Choosing"],
-   [77,2,"Decision rules"],
-   [86,2,"Failure modes"],
-   [94,2,"Effort"]
+   [41,2,"Rank of a fail"],
+   [50,2,"Steps"],
+   [66,2,"Choosing"],
+   [78,2,"Decision rules"],
+   [87,2,"Failure modes"],
+   [95,2,"Effort"]
   ]},
   {"file":
    "lead-quality-loop.md",
@@ -1544,7 +1544,7 @@
   ]},
   {"file":
    "peak-season-plan.md",
-   "hash":"d5cd745308",
+   "hash":"cc924ba9d2",
    "tags":[
    "budget","weeks","dates","window","stock","plan","ramadan","targets"
   ],"sections":[
@@ -1553,8 +1553,8 @@
    [59,2,"Decision rules"],
    [75,2,"Choosing"],
    [85,2,"Worked example: Rimal Roastery, Ramadan 2027"],
-   [97,2,"Failure modes"],
-   [104,2,"Effort"]
+   [96,2,"Failure modes"],
+   [103,2,"Effort"]
   ]},
   {"file":
    "performance-story.md",
@@ -1634,7 +1634,7 @@
   ]},
   {"file":
    "scale-decision.md",
-   "hash":"3af5244503",
+   "hash":"fa6efdc6a1",
    "tags":[
    "budget","cent","scale","step","return","above","frameworks","spend"
   ],"sections":[
@@ -1643,14 +1643,14 @@
    [32,2,"Procedure"],
    [48,2,"Live-price guardrails"],
    [64,2,"Scale sideways before you scale up"],
-   [85,2,"Signs you are at diminishing returns"],
-   [93,2,"Scale down: any one condition"],
-   [108,2,"Capacity steps (one rule, three levels)"],
-   [118,2,"Worked example: Daleel Home Care, August"],
-   [127,2,"Choosing"],
-   [138,2,"More traps"],
-   [144,2,"Failure modes"],
-   [155,2,"Effort"]
+   [86,2,"Signs you are at diminishing returns"],
+   [94,2,"Scale down: any one condition"],
+   [109,2,"Capacity steps (one rule, three levels)"],
+   [119,2,"Worked example: Daleel Home Care, August"],
+   [128,2,"Choosing"],
+   [139,2,"More traps"],
+   [145,2,"Failure modes"],
+   [156,2,"Effort"]
   ]},
   {"file":
    "seo-paid-programme.md",
@@ -1715,19 +1715,19 @@
   ]},
   {"file":
    "underperformance-diagnosis.md",
-   "hash":"13f5b70238",
+   "hash":"f52900d9df",
    "tags":[
-   "layer","leads","conversions","creative","page","times","tracking",
+   "leads","layer","conversions","creative","page","times","tracking",
    "click"
   ],"sections":[
    [1,1,"Playbook: diagnose underperformance"],
    [15,2,"The order and why"],
    [27,2,"Steps and tests"],
-   [61,2,"Decision rules"],
-   [73,2,"Choosing"],
-   [84,2,"Worked example: Sahaab Skin Clinic"],
-   [93,2,"Failure modes"],
-   [103,2,"Effort"]
+   [62,2,"Decision rules"],
+   [74,2,"Choosing"],
+   [85,2,"Worked example: Sahaab Skin Clinic"],
+   [94,2,"Failure modes"],
+   [104,2,"Effort"]
   ]},
   {"file":
    "weekly-review.md",

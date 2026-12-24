@@ -160,7 +160,7 @@
   ]},
   {"file":
    "review-check.md",
-   "hash":"5f66b60b24",
+   "hash":"ddaabc53d0",
    "tags":[
    "shot","match","checking","claim","grade","measure","pass","skin"
   ],"sections":[
@@ -170,7 +170,7 @@
  {"dir":"examples","files":[
   {"file":
    "grade-pass-rimal.md",
-   "hash":"dc85dcd1fc",
+   "hash":"96ae4b1237",
    "tags":[
    "cent","skin","shot","crema","face","brightness","full","hero"
   ],"sections":[
@@ -185,7 +185,7 @@
   ]},
   {"file":
    "grade-pass-sahaab.md",
-   "hash":"0910203ee8",
+   "hash":"24d81de0b0",
    "tags":[
    "cent","shot","skin","face","grade","look","frames","graded"
   ],"sections":[
@@ -340,7 +340,7 @@
   ]},
   {"file":
    "masters-and-spec.md",
-   "hash":"ed454e4592",
+   "hash":"23dbf3363a",
    "tags":[
    "masters","file","spec","cinema","film","range","copy","grade"
   ],"sections":[
@@ -348,12 +348,12 @@
    [9,2,"Levels and range (all masters)"],
    [17,2,"Bit depth and codec of the grade master"],
    [31,2,"By destination (check the specs before you promise)"],
-   [55,2,"Resolution"],
-   [63,2,"One delivery table"],
-   [78,2,"Probe before it leaves"],
-   [86,2,"Failure modes"],
-   [92,2,"Worked example (fixture)"],
-   [99,2,"Choosing"]
+   [56,2,"Resolution"],
+   [64,2,"One delivery table"],
+   [79,2,"Probe before it leaves"],
+   [87,2,"Failure modes"],
+   [93,2,"Worked example (fixture)"],
+   [100,2,"Choosing"]
   ]},
   {"file":
    "measures-and-tolerances.md",
@@ -767,7 +767,7 @@
   ]},
   {"file":
    "sahaab-hdr-or-sdr-decision.md",
-   "hash":"bed73b1d61",
+   "hash":"97b547578d",
    "tags":[
    "screen","skin","nits","chosen","clip","phone","tags","clinic"
   ],"sections":[
@@ -980,7 +980,7 @@
   ]},
   {"file":
    "resolve-studio-colour-tools.md",
-   "hash":"2a5ad306d9",
+   "hash":"eca2c4d142",
    "tags":[
    "studio","clicks","mask","need","noise","tools","s10703","clips"
   ],"sections":[
@@ -1295,9 +1295,9 @@
   ]},
   {"file":
    "secondary-grading.md",
-   "hash":"f718096a82",
+   "hash":"9ff6fcc43a",
    "tags":[
-   "windows","tracking","frame","shot","edge","clean","clips","face"
+   "windows","tracking","shot","frame","grade","edge","clean","clips"
   ],"sections":[
    [1,1,"Playbook: secondary grading (windows, keys, tracking)"],
    [6,2,"Trigger"],
@@ -1315,7 +1315,7 @@
   ]},
   {"file":
    "skin-and-dress.md",
-   "hash":"46f0908a8a",
+   "hash":"f016423da3",
    "tags":[
    "face","window","cloth","band","readings","light","line","cent"
   ],"sections":[
@@ -1323,17 +1323,17 @@
    [3,2,"Trigger"],
    [8,2,"Inputs"],
    [13,2,"Steps"],
-   [40,2,"Decision points"],
-   [62,2,"Generated people and Emirati dress"],
-   [69,2,"White dress and the clip rule"],
-   [87,2,"Face and cloth in one frame: worked arithmetic"],
-   [103,2,"Mixed light with an LED: worked case"],
-   [118,2,"Refusals that stay inside the grade"],
-   [150,2,"Quality gate"],
-   [155,2,"Output"],
-   [159,2,"Failure modes"],
-   [165,2,"Effort"],
-   [169,2,"Choosing"]
+   [41,2,"Decision points"],
+   [63,2,"Generated people and Emirati dress"],
+   [70,2,"White dress and the clip rule"],
+   [88,2,"Face and cloth in one frame: worked arithmetic"],
+   [104,2,"Mixed light with an LED: worked case"],
+   [119,2,"Refusals that stay inside the grade"],
+   [151,2,"Quality gate"],
+   [157,2,"Output"],
+   [161,2,"Failure modes"],
+   [167,2,"Effort"],
+   [171,2,"Choosing"]
   ]},
   {"file":
    "variants-and-same-day.md",

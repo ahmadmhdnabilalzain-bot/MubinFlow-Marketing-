@@ -280,10 +280,10 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"dd60277173",
+   "hash":"4ad0cf1b76",
    "tags":[
    "arabic","compliance","judgment","design","national","right",
-   "advertising","creative"
+   "advertising","client"
   ],"sections":[
    [1,1,"The UAE angle for design"],
    [10,2,"Right-to-left is a design, not a flip"],
@@ -358,15 +358,16 @@
   ]},
   {"file":
    "brochure-24-page.md",
-   "hash":"e3141a8124",
+   "hash":"05fdfe8232",
    "tags":[
-   "fold","pages","printer","loss","printer's","arabic","cover","english"
+   "pages","printer","printer's","fold","loss","arabic","confirms",
+   "cover"
   ],"sections":[
    [1,1,"Worked example: a 24-page bilingual brochure (Al Noor C…"]
   ]},
   {"file":
    "daleel-banners.md",
-   "hash":"bf0fd59208",
+   "hash":"03809a2c00",
    "tags":[
    "c0420","price","video","applicable","arabic","home","booked","button"
   ],"sections":[
@@ -732,7 +733,7 @@
   ]},
   {"file":
    "design-system-governance.md",
-   "hash":"0b5aa72951",
+   "hash":"329d307cb4",
    "tags":[
    "components","tokens","assets","versions","arabic","colour","date",
    "systems"
@@ -864,9 +865,9 @@
   ]},
   {"file":
    "licensing.md",
-   "hash":"21e16a64d0",
+   "hash":"bdbf9aca92",
    "tags":[
-   "fonts","licence","arabic","terms","file","image","asset","client"
+   "fonts","licence","terms","arabic","file","image","needed","asset"
   ],"sections":[
    [1,1,"Licensing: stock, fonts, icons, AI output"],
    [5,2,"When to use"],
@@ -1091,23 +1092,23 @@
   ]},
   {"file":
    "screens-at-distance.md",
-   "hash":"bd6e33bc76",
+   "hash":"0803db74dd",
    "tags":[
    "screens","read","slide","distance","panel","seconds","sizes","text"
   ],"sections":[
    [1,1,"Slides, event and exhibition screens, digital signage"],
    [5,2,"When to use"],
-   [15,2,"The three questions"],
-   [31,2,"Size by distance"],
-   [51,2,"Amount by dwell time"],
-   [63,2,"Sound off"],
-   [71,2,"Legibility on big screens"],
-   [87,2,"Slides"],
-   [103,2,"Worked mini-example"],
-   [121,2,"Failure modes"],
-   [130,2,"If results are bad, check first"],
-   [136,2,"Choosing"],
-   [150,2,"Traps"]
+   [16,2,"The three questions"],
+   [32,2,"Size by distance"],
+   [52,2,"Amount by dwell time"],
+   [64,2,"Sound off"],
+   [72,2,"Legibility on big screens"],
+   [88,2,"Slides"],
+   [104,2,"Worked mini-example"],
+   [122,2,"Failure modes"],
+   [131,2,"If results are bad, check first"],
+   [137,2,"Choosing"],
+   [151,2,"Traps"]
   ]},
   {"file":
    "sector-fmcg.md",
@@ -1214,7 +1215,7 @@
   ]},
   {"file":
    "studied-cards.md",
-   "hash":"bf8827d183",
+   "hash":"401b9c5fca",
    "tags":[
    "cards","sides","printed","arabic","names","category","edge","finish"
   ],"sections":[
@@ -1222,11 +1223,11 @@
    [24,2,"Why a card teaches the rest"],
    [31,2,"Which to open"],
    [52,2,"The judgements"],
-   [114,2,"Arabic and Latin on a small piece"],
-   [132,2,"When the standard move is wrong"],
-   [146,2,"Worked mini-example"],
-   [160,2,"Choosing"],
-   [171,2,"Traps"]
+   [115,2,"Arabic and Latin on a small piece"],
+   [133,2,"When the standard move is wrong"],
+   [147,2,"Worked mini-example"],
+   [161,2,"Choosing"],
+   [172,2,"Traps"]
   ]},
   {"file":
    "studied-profiles.md",
@@ -1335,7 +1336,7 @@
   ]},
   {"file":
    "variations.md",
-   "hash":"1a08c8caaa",
+   "hash":"18751a976b",
    "tags":[
    "variants","test","first","concept","budget","every","idea","read"
   ],"sections":[
@@ -1345,9 +1346,9 @@
    [35,2,"Variant types and what each tells you"],
    [49,2,"Worked mini-example"],
    [59,2,"Failure modes"],
-   [70,2,"If results are bad, check first"],
-   [76,2,"Choosing"],
-   [90,2,"More traps"]
+   [71,2,"If results are bad, check first"],
+   [77,2,"Choosing"],
+   [91,2,"More traps"]
   ]},
   {"file":
    "visual-language.md",
@@ -1483,7 +1484,7 @@
  {"dir":"library/f1","files":[
   {"file":
    "daleel-free-tool-brochure.md",
-   "hash":"b986b832c9",
+   "hash":"5d3e479c9b",
    "tags":[
    "grid","scribus","tool","arabic","client","page","baseline","bleed"
   ],"sections":[
@@ -1765,9 +1766,9 @@
   ]},
   {"file":
    "share-image-matrix.md",
-   "hash":"db8c64d611",
+   "hash":"104953660d",
    "tags":[
-   "image","page","tags","crop","previews","read","text","graph"
+   "image","page","tags","crop","previews","read","text","chats"
   ],"sections":[
    [1,1,"Share images and link previews: the size matrix"],
    [11,2,"When to use"],
@@ -1866,7 +1867,7 @@
   ]},
   {"file":
    "tools-krita-gimp.md",
-   "hash":"c86a1d1379",
+   "hash":"76a4279bc6",
    "tags":[
    "gimp","cmyk","krita","converts","layers","profile","tool","painting"
   ],"sections":[
@@ -1949,36 +1950,36 @@
   ]},
   {"file":
    "print-and-site-to-handoff.md",
-   "hash":"b109c2d7cf",
+   "hash":"3944af735c",
    "tags":[
-   "colour","print","sign","vendor","brief","proof","read","seasonal"
+   "colour","sign","print","vendor","brief","proof","read","seasonal"
   ],"sections":[
    [1,1,"Environmental and print work, brief to hand-in"],
-   [11,2,"Steps"],
-   [30,2,"Quality gate"],
-   [40,2,"Design note"],
-   [46,2,"Misfit"],
-   [50,2,"Choosing"],
-   [61,2,"Traps"]
+   [13,2,"Steps"],
+   [32,2,"Quality gate"],
+   [42,2,"Design note"],
+   [48,2,"Misfit"],
+   [52,2,"Choosing"],
+   [63,2,"Traps"]
   ]},
   {"file":
    "print-vendor-and-proofs.md",
-   "hash":"a27a058141",
+   "hash":"adbaf3eb84",
    "tags":[
    "proofing","colour","vendor","press","file","print","judgment",
    "misfit"
   ],"sections":[
    [1,1,"Print vendor briefs and proofing"],
    [15,2,"Vendor brief"],
-   [37,2,"Proofs"],
-   [52,2,"Reading a proof"],
-   [70,2,"Ran here"],
-   [77,2,"Choosing"],
-   [87,2,"Quality gate"]
+   [38,2,"Proofs"],
+   [53,2,"Reading a proof"],
+   [71,2,"Ran here"],
+   [78,2,"Choosing"],
+   [88,2,"Quality gate"]
   ]},
   {"file":
    "seasonal-visual-codes.md",
-   "hash":"8e35092b76",
+   "hash":"a89c346e14",
    "tags":[
    "brand","ramadan","codes","seasonal","dates","greetings","read","rule"
   ],"sections":[
@@ -1991,19 +1992,19 @@
   ]},
   {"file":
    "stand-design.md",
-   "hash":"cebd5396e8",
+   "hash":"c422f4148f",
    "tags":[
    "print","stand","graphics","planning","read","show","approvals",
    "brief"
   ],"sections":[
    [1,1,"Exhibition stand design"],
-   [15,2,"The brief"],
-   [32,2,"Plan"],
-   [50,2,"Graphics"],
-   [63,2,"Hand-off"],
-   [73,2,"Ran here"],
-   [80,2,"Choosing"],
-   [91,2,"Quality gate"]
+   [17,2,"The brief"],
+   [34,2,"Plan"],
+   [52,2,"Graphics"],
+   [65,2,"Hand-off"],
+   [75,2,"Ran here"],
+   [82,2,"Choosing"],
+   [93,2,"Quality gate"]
   ]},
   {"file":
    "waha-clinic-wayfinding.md",
@@ -2021,18 +2022,18 @@
   ]},
   {"file":
    "wayfinding.md",
-   "hash":"c71d620b8a",
+   "hash":"7de87ecf5a",
    "tags":[
    "sign","sizes","judgment","read","site","symbols","arabic","authority"
   ],"sections":[
    [1,1,"Wayfinding systems"],
-   [15,2,"The method"],
-   [41,2,"Size"],
-   [53,2,"Symbols"],
-   [67,2,"Two languages"],
-   [79,2,"Ran here"],
-   [86,2,"Choosing"],
-   [98,2,"Quality gate"]
+   [17,2,"The method"],
+   [43,2,"Size"],
+   [55,2,"Symbols"],
+   [69,2,"Two languages"],
+   [81,2,"Ran here"],
+   [88,2,"Choosing"],
+   [100,2,"Quality gate"]
   ]},
   {"file":
    "wide-gamut.md",
@@ -2175,9 +2176,9 @@
   ]},
   {"file":
    "uae-print-and-sign-market.md",
-   "hash":"365a7a7de8",
+   "hash":"c017566cc5",
    "tags":[
-   "permit","sign","vendor","print","proofs","time","lead","client"
+   "permit","sign","vendor","print","proofs","time","client","lead"
   ],"sections":[
    [1,1,"The UAE print and sign market, from the designer's desk"],
    [18,2,"Who does what"],
@@ -2266,7 +2267,7 @@
   ]},
   {"file":
    "banners.md",
-   "hash":"a314a2214b",
+   "hash":"ce192e14b1",
    "tags":[
    "sizes","animated","read","networks","display","file","page","small"
   ],"sections":[
@@ -2285,7 +2286,7 @@
   ]},
   {"file":
    "bilingual.md",
-   "hash":"d0cdcff3f7",
+   "hash":"8c175d0ac0",
    "tags":[
    "arabic","layouts","asset","both","english","numbers","digits","file"
   ],"sections":[
@@ -2396,7 +2397,7 @@
   ]},
   {"file":
    "incident-response.md",
-   "hash":"3815d35e5b",
+   "hash":"bbf0b8cc9c",
    "tags":[
    "files","signed","price","deck","fault","reports","wrong","done"
   ],"sections":[
@@ -2404,15 +2405,15 @@
    [5,2,"Trigger"],
    [12,2,"Inputs"],
    [18,2,"Rules that do not bend"],
-   [29,2,"Steps"],
-   [82,2,"The client note"],
-   [91,2,"Cause and prevention"],
-   [102,2,"Quality gate"],
-   [108,2,"Worked example"],
-   [112,2,"Failure modes"],
-   [121,2,"Effort"],
-   [127,2,"Choosing"],
-   [141,2,"Traps"]
+   [30,2,"Steps"],
+   [83,2,"The client note"],
+   [92,2,"Cause and prevention"],
+   [103,2,"Quality gate"],
+   [109,2,"Worked example"],
+   [113,2,"Failure modes"],
+   [122,2,"Effort"],
+   [128,2,"Choosing"],
+   [142,2,"Traps"]
   ]},
   {"file":
    "logo-identity.md",
@@ -2496,7 +2497,7 @@
   ]},
   {"file":
    "prepare-print-files.md",
-   "hash":"560fecde49",
+   "hash":"71383ed88d",
    "tags":[
    "printer","proof","colour","done","finished","print","files",
    "printer's"
@@ -2516,7 +2517,7 @@
   ]},
   {"file":
    "present-and-defend-design.md",
-   "hash":"b6b5ed5db4",
+   "hash":"d9f0e5d51a",
    "tags":[
    "brief","test","client's","logo","change","decision","show","evidence"
   ],"sections":[
@@ -2528,40 +2529,40 @@
    [50,2,"Step 3: handle feedback"],
    [76,2,"Step 4: close the loop"],
    [86,2,"Phrases a senior uses [judgment]"],
-   [96,2,"The two-version test"],
-   [117,2,"Quality gate"],
-   [122,2,"Worked example (Tharwa Advisory)"],
-   [133,2,"Failure modes"],
-   [141,2,"Effort"],
-   [145,2,"Choosing"],
-   [156,2,"Traps"]
+   [97,2,"The two-version test"],
+   [119,2,"Quality gate"],
+   [124,2,"Worked example (Tharwa Advisory)"],
+   [135,2,"Failure modes"],
+   [143,2,"Effort"],
+   [147,2,"Choosing"],
+   [158,2,"Traps"]
   ]},
   {"file":
    "press-and-screen-on-site.md",
-   "hash":"20c57633e2",
+   "hash":"98c180881f",
    "tags":[
    "proof","colour","check","sheet","screen","stock","press","read"
   ],"sections":[
    [1,1,"Playbook: directing a press check and an on-site screen…"],
-   [5,2,"Trigger"],
-   [16,2,"Who does it"],
-   [30,2,"Before the day (agent work)"],
-   [51,2,"Press check sheet (the person ticks; photos attached)"],
-   [72,2,"Large-format and wraps"],
-   [87,2,"Screens and LED on site"],
-   [103,2,"What the agent does with the return"],
-   [109,2,"Worked example (Rimal Roastery bag)"],
-   [119,2,"A colour complaint after the run"],
-   [145,2,"Failure modes"],
-   [153,2,"Effort"],
-   [157,2,"Choosing"],
-   [168,2,"Traps"]
+   [8,2,"Trigger"],
+   [19,2,"Who does it"],
+   [33,2,"Before the day (agent work)"],
+   [54,2,"Press check sheet (the person ticks; photos attached)"],
+   [75,2,"Large-format and wraps"],
+   [90,2,"Screens and LED on site"],
+   [106,2,"What the agent does with the return"],
+   [112,2,"Worked example (Rimal Roastery bag)"],
+   [122,2,"A colour complaint after the run"],
+   [148,2,"Failure modes"],
+   [156,2,"Effort"],
+   [160,2,"Choosing"],
+   [171,2,"Traps"]
   ]},
   {"file":
    "release-unsigned-work.md",
-   "hash":"4795b0b62a",
+   "hash":"d47332f52a",
    "tags":[
-   "drafts","done","files","named","final","signed","claims","name"
+   "drafts","done","files","named","final","signed","claims","client's"
   ],"sections":[
    [1,1,"Playbook: release unsigned work"],
    [5,2,"Trigger"],
@@ -2674,27 +2675,27 @@
   ]},
   {"file":
    "template-system.md",
-   "hash":"c3161c23f3",
+   "hash":"9ef4b73952",
    "tags":[
-   "fields","master","copy","template","files","owner","work","assets"
+   "fields","master","copy","client","guide","template","files","owner"
   ],"sections":[
    [1,1,"Playbook: brand template system"],
    [5,2,"Trigger"],
    [10,2,"Inputs"],
    [15,2,"Steps"],
-   [50,2,"Decision points"],
-   [60,2,"Quality gate"],
-   [66,2,"Output"],
-   [70,2,"Failure modes"],
-   [78,2,"Effort"],
-   [82,2,"Choosing"],
-   [96,2,"More traps"]
+   [52,2,"Decision points"],
+   [62,2,"Quality gate"],
+   [68,2,"Output"],
+   [72,2,"Failure modes"],
+   [80,2,"Effort"],
+   [84,2,"Choosing"],
+   [98,2,"More traps"]
   ]},
   {"file":
    "usability-check.md",
-   "hash":"78f6efa188",
+   "hash":"1b3ddb4380",
    "tags":[
-   "task","visitor","review","heuristic","test","screen","blind","step"
+   "task","visitor","review","test","heuristic","screen","step","blind"
   ],"sections":[
    [1,1,"Playbook: usability check of your own design"],
    [5,2,"Trigger"],

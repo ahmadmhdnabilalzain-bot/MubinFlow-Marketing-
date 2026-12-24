@@ -2,16 +2,16 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"0ff084de2f",
+   "hash":"24d31b6313",
    "tags":[
    "reads","film","gemini","note","record","calling","client's","limits"
   ],"sections":[
    [13,1,"Gemini"],
    [15,2,"What this pack is for"],
    [33,2,"Operating principles"],
-   [50,2,"Definition of done"],
-   [56,2,"Acting alone"],
-   [69,2,"Router"]
+   [49,2,"Definition of done"],
+   [55,2,"Acting alone"],
+   [68,2,"Router"]
   ]},
   {"file":
    "boundaries.md",
@@ -25,9 +25,9 @@
   ]},
   {"file":
    "errors-and-recovery.md",
-   "hash":"c92e4a7b0d",
+   "hash":"ef0b6a5a57",
    "tags":[
-   "retry","limit","project","blocked","model","errors","image","billing"
+   "retry","blocked","limit","model","project","billing","errors","image"
   ],"sections":[
    [1,1,"Errors and recovery"],
    [5,2,"Error body"],
@@ -36,9 +36,9 @@
    [43,2,"Retry rules"],
    [50,2,"A call returned but is empty or wrong"],
    [55,2,"Added from the troubleshooting page (read 2026-12-14) […"],
-   [77,2,"Choosing"],
-   [90,2,"Escalate when"],
-   [100,2,"Traps"]
+   [78,2,"Choosing"],
+   [92,2,"Escalate when"],
+   [103,2,"Traps"]
   ]},
   {"file":
    "figures-in-code.md",
@@ -191,9 +191,9 @@
   ]},
   {"file":
    "synthid.md",
-   "hash":"b41568a07b",
+   "hash":"b291cd583d",
    "tags":[
-   "marks","generated","file","check","client","made","records","cannot"
+   "marks","generated","file","whether","check","client","made","records"
   ],"sections":[
    [1,1,"SynthID and watermarking"],
    [8,2,"What carries it"],
@@ -202,16 +202,16 @@
    [36,2,"What a \"not found\" does not mean"],
    [44,2,"Robustness, as stated"],
    [59,2,"Working rules for the product [judgment]"],
-   [80,2,"Measuring on the first real brief"],
-   [87,2,"Traps"],
-   [98,2,"Choosing"]
+   [79,2,"Measuring on the first real brief"],
+   [86,2,"Traps"],
+   [97,2,"Choosing"]
   ]},
   {"file":
    "terms-and-rights.md",
-   "hash":"e3b291f6ba",
+   "hash":"ea9e1e83cb",
    "tags":[
-   "client","generated","google","content","data","client's","read",
-   "record"
+   "client","google","generated","content","data","client's","footage",
+   "read"
   ],"sections":[
    [1,1,"Terms and rights"],
    [6,2,"Which tier, which rule"],
@@ -219,17 +219,16 @@
    [34,2,"Watermarking and labelling"],
    [45,2,"Prohibited uses"],
    [62,2,"People, minors and likeness"],
-   [70,2,"Client material leaving for Google"],
-   [83,2,"Grounding terms"],
-   [90,2,"Traps"],
-   [103,2,"Choosing"]
+   [71,2,"Client material leaving for Google"],
+   [84,2,"Grounding terms"],
+   [91,2,"Traps"],
+   [104,2,"Choosing"]
   ]},
   {"file":
    "thinking-and-output.md",
-   "hash":"a93dc48924",
+   "hash":"5449882f17",
    "tags":[
-   "tokens","thinking","levels","output","model","cost","answer",
-   "default"
+   "tokens","thinking","levels","output","model","cost","default","call"
   ],"sections":[
    [1,1,"Thinking levels and output limits"],
    [8,2,"The two controls"],
@@ -237,23 +236,23 @@
    [32,2,"Output limits [S26][S42]"],
    [50,2,"What it costs"],
    [57,2,"Settings the adapters should send [judgment]"],
-   [85,2,"Failure modes"],
-   [96,2,"Choosing"]
+   [84,2,"Failure modes"],
+   [95,2,"Choosing"]
   ]},
   {"file":
    "viewer-method.md",
-   "hash":"deb58601dd",
+   "hash":"e5cde7ef14",
    "tags":[
-   "answer","film","judgment","model","viewer","question","confidence",
-   "times"
+   "judgment","film","answer","model","question","describes","note",
+   "faults"
   ],"sections":[
    [1,1,"Viewer method"],
    [6,2,"Asking"],
    [25,2,"Reading the answer"],
-   [36,2,"Two viewers"],
-   [44,2,"Scoring the viewer itself [judgment]"],
-   [53,2,"Choosing the model [judgment]"],
-   [60,2,"What goes wrong"]
+   [36,2,"Who finds faults"],
+   [43,2,"Scoring the viewer itself [judgment]"],
+   [52,2,"Choosing the model [judgment]"],
+   [58,2,"What goes wrong"]
   ]},
   {"file":
    "watch-and-hear.md",
