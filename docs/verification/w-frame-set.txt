@@ -23,5 +23,22 @@ frames 0, 30, 59; 0 errors.
 The door's limits (AVIF): desk 8 MB, phone 2.5 MB, so that the set and
 its copies fit the workspace's 40 MB [judgment].
 
-Not done: no real render has been through it; media_render does not
-yet make a frame set; the set's shape is proposed, not yet agreed.
+Not done at first: media_render does not
+yet make a frame set.
+
+FULL-SIZE REAL RENDER, the same day (after the frame counts changed)
+The motion maker with real Blender (bpy 5.3.0, 4 CPUs), scene from
+docs/verification/site-motion/scene.json as the writer's answer (no
+paid call). The road then drew product shapes; it has since moved to
+models made for the order, so this measures render, pack and page,
+not the present model road.
+quick look 24 frames 1280x720: 213 s. desk 150 at 1920x1080: 3485 s.
+phone 60 at 450x900, own camera: 334 s. All, with packing: 4547 s.
+Frame tar 1,296,384 bytes; films 224,933 and 86,605; still 13,409.
+Imported through the site_workspace tool (source swapped for a client
+file): 727 files in 19.6 s. Bytes: desk-l AVIF 965,106, WebP
+1,853,552; desk-s 500,947 and 523,766; phone 176,357 and 245,138.
+390 and 1440: painted 0, 30, 59 and 0, 75, 149; 0 errors.
+Looked at: the bottle turns and stands whole on both framings. Two
+faults: the floor's edge shows in the middle desk frame, and the
+starter's dark headline cannot be read on this dark scene.
