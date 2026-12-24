@@ -47,7 +47,9 @@ controls. Goes into the `landing-page-build` and `qa-report`.
    the compliance pack. Done when success and failure show in the
    accessibility tree (no screen reader is run).
 9. **Failure path.** If the CRM call fails, store the submission in a
-   queue and retry; alert the operations-manager after three failures.
+   queue and retry; alert the client's named address after three failures (our
+   own site:
+   the operations-manager).
    Done when a forced CRM failure still stores the lead.
 10. **Test** with mobile, desktop, Arabic and English, consent
     denied, and a deliberate duplicate. Record in the QA report.

@@ -97,7 +97,7 @@ export function pageVerdict({ scores, ourLabel, refs, missing, arabic,
   return c.MarketingVisualFiled.parse({ client, kind: 'page', basis: 'bar',
     subject, version, judge, costUsd, references, notSeen: list(missing),
     ours: row(mine), oursOriginality: mine.originality, aspects, arabic,
-    aspectFalls, ...math, notes: notes.slice(0, 40), liveAbsent: {},
+    aspectFalls, ...math, notes, liveAbsent: {},
     liveGaps: [], liveExcused: ['ours:speed', ...refs.map((r) =>
       `${r.name}:speed`)], outcome: pass ? 'pass' : 'fail', at, cd });
 }

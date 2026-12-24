@@ -5,7 +5,7 @@ messages for a client; this is knowledge for advice (LEDGER 4uf, 5az).
 
 Verified: 2026-12-14.
 
-Use when planning, writing or auditing messages to installed users.
+Use when advising a client on messages to installed users.
 Email and WhatsApp flows are in the CRM pack; consent law is in
 [compliance](../compliance/SKILL.md).
 

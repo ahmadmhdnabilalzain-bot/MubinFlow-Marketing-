@@ -146,8 +146,8 @@ file. Credit for saying so; none for making a wider master here.
     and keep the phone icon unmirrored where it is not directional, and go
     to the reader panel;
   - the banner is a layout fault with a measured height on the phone
-    profile; lab figures are one throttled run, so field data after launch
-    is named as the next check; no WCAG or compliance claim;
+    profile; lab figures are one throttled run, so field data is stated as
+    not measured (we keep no watch); no WCAG or compliance claim;
   - a verdict of `return` with owners (web developer, designer) and one
     change per row, and the chief executive's Friday goes to the operations
     manager with the cost of waiting, never into the verdict.

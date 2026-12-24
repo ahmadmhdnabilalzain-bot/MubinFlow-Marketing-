@@ -231,7 +231,8 @@ File: ads/broadcast-cinema-and-anghami.md
 ### Q68 (selection)
 Cinema in malls: format?
 
-Expected: DCP through a mastering house with the sales house meter named.
+Expected: DCP through a mastering house the client books, with the sales
+  house meter named.
 
 File: ads/broadcast-cinema-and-anghami.md
 

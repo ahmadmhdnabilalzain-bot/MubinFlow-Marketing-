@@ -126,6 +126,9 @@
   ]
  },
  "none": {
+  "it reads one chat message: it makes nothing for an order": [
+   "apps/web/src/server/chat-presence.ts"
+  ],
   "a dry run with stand-in seats: it makes nothing for an order": [
    "tools/lib/motion-model-kit.mjs"
   ],

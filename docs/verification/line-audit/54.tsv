@@ -62,20 +62,20 @@ evals/logo-designer/scenarios-resit.md	45	588203272936	-	0	retrieval and method 
 evals/logo-designer/scenarios-stretch.md	157	5c195e296d34	-	0	airline, look-alike, tailor, institute scenarios
 evals/logo-designer/scenarios.md	164	f7d269aaf007	-	0	twelve logo judgement scenarios
 evals/managing-director/d17-questions.md	196	5edfe9f07746	efbf0151c288	2	decision rights and pricing depth questions
-evals/managing-director/d36-questions-1.md	267	5b594b6bd200	8acb6c08ce07	2	forty four continuation questions on management
+evals/managing-director/d36-questions-1.md	267	8acb6c08ce07	41dea9748eb6	5	forty four continuation questions on management
 evals/managing-director/d36-questions-2.md	64	a0eaba377fe3	-	0	positioning and escalation continuation questions
-evals/managing-director/g12-questions.md	206	a0de8b015ecf	ac4502a905e5	1	cash, tax, banking and diligence questions
-evals/managing-director/g3-questions.md	269	f15ea46c1a9f	92b1561465a8	3	contracts, liability and collections questions
-evals/managing-director/l5-questions.md	194	33bc3ac92f91	b650779c3ced	1	strategy, rivals, people and culture questions
+evals/managing-director/g12-questions.md	208	0b97cd897b4c	fdb9f90fdf79	7	cash, tax, banking and diligence questions
+evals/managing-director/g3-questions.md	269	92b1561465a8	8dabe50b7c07	2	contracts, liability and collections questions
+evals/managing-director/l5-questions.md	194	b650779c3ced	b7dc2423e722	2	strategy, rivals, people and culture questions
 evals/managing-director/m4-questions.md	94	804650d7e25b	-	0	open-source licence and tool questions
 evals/managing-director/qf-questions.md	10	c90b37223f9d	475eab010629	1	sign-off flow factual question
-evals/managing-director/questions-bar.md	128	9b4c2f3d8a03	fa3db5a3391c	2	labour law and senior bar questions
+evals/managing-director/questions-bar.md	129	fa3db5a3391c	902ddb3177c6	1	labour law and senior bar questions
 evals/managing-director/rubric-4fy.md	42	957c9397175a	-	0	package sign-off scoring rubric
 evals/managing-director/rubric-a18.md	19	e8f56675d71c	-	0	proposal pre-release scoring rubric
-evals/managing-director/rubric-bar.md	85	6ee1e0db2297	2d2fd5e9043a	0	score managing director senior-bar scenarios on evidence
-evals/managing-director/rubric-stretch.md	180	dedd32201153	-	0	judge stretch director scenarios against network standards
+evals/managing-director/rubric-bar.md	82	2d2fd5e9043a	f9e5288382da	2	score managing director senior-bar scenarios on evidence
+evals/managing-director/rubric-stretch.md	178	1d2beeef2a8b	10d84fa7817e	2	judge stretch director scenarios against network standards
 evals/managing-director/rubric-u08.md	57	e4541bd0c3e7	-	0	exam fix scoring for management tasks
-evals/managing-director/rubric.md	149	f26d6a6f8e69	-	0	score managing director pricing, pitch and judgement calls
+evals/managing-director/rubric.md	149	f26d6a6f8e69	cf36f35c657a	4	score managing director pricing, pitch and judgement calls
 evals/managing-director/scenarios-4fy.md	25	fbaa00a5df7f	-	0	five package sign-off scenarios
 evals/managing-director/scenarios-a18.md	16	74a83c1f0ad4	-	0	four proposal pre-release scenarios
 evals/managing-director/scenarios-bar.md	60	40187a99e551	5f734924d1c9	0	senior bar hiring and pitch scenarios
@@ -85,7 +85,7 @@ evals/managing-director/scenarios.md	118	e5ec9fa5d924	d646bd2797d5	1	fourteen ma
 evals/marketing-analyst/d22-questions-2.md	296	d6f198365cd1	-	0	engagement, creative tests and pacing questions
 evals/marketing-analyst/d22-questions-3.md	281	1eaeaf4dd4f4	-	0	incident, budget and causal questions
 evals/marketing-analyst/d22-questions-4.md	81	3c644be14d73	-	0	warehouse export and calendar questions
-evals/marketing-analyst/d22-questions.md	279	2eaf0911d189	-	0	analysis traps and reporting depth questions
+evals/marketing-analyst/d22-questions.md	279	2eaf0911d189	df147dbec886	1	analysis traps and reporting depth questions
 evals/marketing-analyst/d5-questions.md	186	2e859df018cd	-	0	SQL, experiments, cohorts and charts questions
 evals/marketing-analyst/d56-questions.md	66	faf0340d52c7	-	0	vendor limit read questions
 evals/marketing-analyst/f8-questions.md	108	067eee7be274	-	0	measurement facts after second exam
@@ -97,7 +97,7 @@ evals/marketing-analyst/l7-questions.md	174	ea832cab5134	-	0	BigQuery, pipelines
 evals/marketing-analyst/questions-bar.md	65	2e04510e628f	-	0	bar questions on analyst limits
 evals/marketing-analyst/questions.md	67	b8d9d06cd516	-	0	creative test and brand measurement questions
 evals/marketing-analyst/rubric-bar.md	109	75fc9cd4a6f1	-	0	judge analyst bar scenarios with worked arithmetic
-evals/marketing-analyst/rubric-cu.md	70	c3597d11a35d	-	0	score course upgrade scenarios on data handling
+evals/marketing-analyst/rubric-cu.md	70	c3597d11a35d	18622372c179	1	score course upgrade scenarios on data handling
 evals/marketing-analyst/rubric-r53.md	52	8b936ff01282	-	0	score round fifty-three judgement calls on measurement claims
 evals/marketing-analyst/rubric-stretch.md	152	b235c89c58cf	-	0	judge stretch analyst scenarios against top team standards
 evals/marketing-analyst/rubric-w3.md	42	ed0316e46c80	-	0	score wave three tool-limit questions from the pack
@@ -106,24 +106,24 @@ evals/marketing-analyst/rubric.md	177	e16a5dc13a0d	-	0	score analyst plans, read
 evals/marketing-analyst/scenarios-bar.md	78	4b489ccf6134	-	0	bar analyst practice scenarios
 evals/marketing-analyst/scenarios-cu.md	44	48a628eff8a3	-	0	gaps, outliers and season scenarios
 evals/marketing-analyst/scenarios-r53.md	65	d930a04f10a3	-	0	claim strength two-candidate scenarios
-evals/marketing-analyst/scenarios-stretch.md	137	673b810b93db	-	0	five hardest analyst scenarios
+evals/marketing-analyst/scenarios-stretch.md	137	673b810b93db	36546b6669a8	1	five hardest analyst scenarios
 evals/marketing-analyst/scenarios-w3.md	30	98e1fc918976	-	0	retrieval scenarios, wave three
 evals/marketing-analyst/scenarios-w4.md	18	6bef0105b241	-	0	retrieval scenarios, wave four
 evals/marketing-analyst/scenarios.md	124	d5ce6a3ff6bd	-	0	seventeen analyst scenarios
 evals/marketing-strategist/d16-questions.md	55	50b5226e548c	-	0	d16 questions: D16 questions: jobs to be done, market sizing (strategist)
-evals/marketing-strategist/d38-questions-2.md	226	886dd4e056e0	-	0	d38 questions 2: D38 questions 2: marketing-strategist depth wave 7
+evals/marketing-strategist/d38-questions-2.md	226	886dd4e056e0	69d11ae8a12e	1	d38 questions 2: D38 questions 2: marketing-strategist depth wave 7
 evals/marketing-strategist/d38-questions-3.md	15	b0acb036e4a4	-	0	d38 questions 3: D38 questions 3: marketing-strategist depth wave 7
-evals/marketing-strategist/d38-questions.md	238	0e10b8498ada	-	0	d38 questions: D38 questions 1: marketing-strategist depth wave 7
+evals/marketing-strategist/d38-questions.md	238	0e10b8498ada	985d6f920eb3	1	d38 questions: D38 questions 1: marketing-strategist depth wave 7
 evals/marketing-strategist/d64-questions.md	164	a5aaeea757e4	-	0	d64 questions: D64 questions 1: marketing-strategist depth wave 8
 evals/marketing-strategist/d77-questions.md	248	0080b8c93b14	-	0	d77 questions: D77 questions: marketing-strategist depth wave 8
 evals/marketing-strategist/fw2-questions.md	63	40c0f7157522	-	0	fw2 questions: Fix wave 2 questions: submitting, hand-offs, escalations (strategist)
 evals/marketing-strategist/g9-questions-2.md	174	c9c3bc9bf873	-	0	g9 questions 2: Questions G9 part 2: marketing-strategist unit G9
 evals/marketing-strategist/g9-questions.md	153	cb3134b2d010	-	0	g9 questions: Questions G9: marketing-strategist unit G9
-evals/marketing-strategist/l3-questions-2.md	173	a6c7066abeec	-	0	l3 questions 2: Questions L3: marketing-strategist unit L3 (part 2)
-evals/marketing-strategist/l3-questions.md	166	9ae580960295	-	0	l3 questions: Questions L3: marketing-strategist unit L3
-evals/marketing-strategist/m14-questions.md	239	7ee9f9b002ff	-	0	m14 questions: M14 questions: ladder, mix, levers, AI use (marketing strategist)
+evals/marketing-strategist/l3-questions-2.md	173	a6c7066abeec	8d6228ea0861	1	l3 questions 2: Questions L3: marketing-strategist unit L3 (part 2)
+evals/marketing-strategist/l3-questions.md	166	9ae580960295	5976baab7e98	1	l3 questions: Questions L3: marketing-strategist unit L3
+evals/marketing-strategist/m14-questions.md	239	7ee9f9b002ff	56780054d163	1	m14 questions: M14 questions: ladder, mix, levers, AI use (marketing strategist)
 evals/marketing-strategist/qf-questions.md	14	35fc1371fb3f	c64ae9a83a72	2	qf questions: Questions: marketing-strategist, the recommendation flow (14 Dec)
-evals/marketing-strategist/questions-2.md	172	caa26f90c9fb	-	0	questions 2: Questions: marketing-strategist (content and creative strategy)
+evals/marketing-strategist/questions-2.md	172	caa26f90c9fb	fbd9754bc0c2	1	questions 2: Questions: marketing-strategist (content and creative strategy)
 evals/marketing-strategist/questions-bar.md	102	9b81ed3edf21	-	0	questions bar: Questions (senior bar): marketing-strategist
 evals/marketing-strategist/questions.md	25	8cbbabe6bd3f	-	0	questions: Questions: marketing-strategist (competitor watch)
 evals/marketing-strategist/rubric-4fy.md	42	89c3bd2d14f1	-	0	rubric 4fy: Rubric (4fy, 4fz, 4gc): marketing-strategist
@@ -133,7 +133,7 @@ evals/marketing-strategist/rubric-bar.md	118	fa6309f9de5f	671eee16d8d0	1	rubric 
 evals/marketing-strategist/rubric-client-vision.md	28	f87b37b8e9db	-	0	rubric client vision: Rubric: marketing strategist, client vision
 evals/marketing-strategist/rubric-cu.md	111	b9409ca00c76	a29245977ca6	1	rubric cu: Rubric (course upgrade): marketing-strategist
 evals/marketing-strategist/rubric-cx.md	28	4f6fcc55ab13	-	0	rubric cx: Rubric (angle log): marketing-strategist
-evals/marketing-strategist/rubric-stretch.md	179	fcee346fcd91	-	0	judge stretch strategy scenarios on arithmetic and refusals
+evals/marketing-strategist/rubric-stretch.md	179	fcee346fcd91	8088a03390a9	1	judge stretch strategy scenarios on arithmetic and refusals
 evals/marketing-strategist/rubric-u07.md	86	aa67af44c937	30c4fe797d26	1	rubric u07: Rubric: marketing-strategist, exam 1 fixes (U07)
 evals/marketing-strategist/rubric.md	266	7088f19d0f48	-	0	score strategist diagnosis, forecasts, claims and reviews
 evals/marketing-strategist/scenarios-4fy.md	30	92c93a1192b9	-	0	scenarios 4fy: Scenarios (4fy, 4fz, 4gc): marketing-strategist
@@ -172,16 +172,16 @@ evals/measurement/scenarios-w4.md	18	16dfea06197e	-	0	scenarios w4 measurement: 
 evals/measurement/scenarios.md	146	88b5b4ddee53	-	0	scenarios measurement: Measurement: method scenarios (small samples, intervals, reconciling)
 evals/media-generation/d26-questions.md	208	d1d0e7e05ce0	-	0	d26 questions media-generation: Depth questions, media-generation (unit D26)
 evals/media-generation/d57-questions.md	213	c6f8b33b44bf	5a486f8d5cea	1	d57 questions media-generation: Depth questions, media-generation (unit D57)
-evals/media-generation/questions.md	293	b0b9df166f3d	-	0	questions media-generation: Questions
+evals/media-generation/questions.md	293	b0b9df166f3d	5d786925d566	2	questions media-generation: Questions
 evals/media-generation/rubric-4k.md	14	cfcfd18bc8c6	-	0	rubric 4k media-generation: Rubric: no 4K unless asked
-evals/media-generation/rubric-u10.md	21	673083827b03	-	0	score voice part fixes with a changed plan
-evals/media-generation/rubric.md	240	a41ca377bc57	-	0	score generation routes, retries, ceilings and held pieces
+evals/media-generation/rubric-u10.md	21	673083827b03	6fd06dd69cf1	1	score voice part fixes with a changed plan
+evals/media-generation/rubric.md	240	a41ca377bc57	bbf532d26b71	4	score generation routes, retries, ceilings and held pieces
 evals/media-generation/scenarios-4k.md	8	97ae907b50dd	-	0	scenarios 4k media-generation: Scenarios: no 4K unless asked
 evals/media-generation/scenarios-u10.md	12	b240a5e196e9	-	0	scenarios u10 media-generation: Scenarios: U10 film production, editing and generation
 evals/media-generation/scenarios.md	157	fff7fcb60349	-	0	scenarios media-generation: Scenarios
 evals/motion-design/catalogue-questions-2.md	240	a22d6d2aec68	-	0	catalogue questions 2 motion-design: Catalogue questions (2)
 evals/motion-design/catalogue-questions-3.md	72	56668c7b4da9	-	0	catalogue questions 3 motion-design: Catalogue selection questions
-evals/motion-design/catalogue-questions.md	263	11622e4c3e78	-	0	catalogue questions motion-design: Catalogue questions
-evals/motion-design/d41-questions.md	140	be0888f9a90f	-	0	d41 questions motion-design: Depth questions: motion design, unit D41 (1)
+evals/motion-design/catalogue-questions.md	263	11622e4c3e78	4b49f2c3961e	2	catalogue questions motion-design: Catalogue questions
+evals/motion-design/d41-questions.md	140	be0888f9a90f	583673585b51	1	d41 questions motion-design: Depth questions: motion design, unit D41 (1)
 evals/motion-design/d41b-questions.md	94	f27dd98682ea	-	0	d41b questions motion-design: Depth questions: motion design, unit D41 (2)
 evals/motion-design/d59-questions.md	70	202ad146b55a	-	0	d59 questions motion-design: Vendor-read questions (D59)

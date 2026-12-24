@@ -81,7 +81,7 @@ keywords to a profile name. [S14041]
 ## Step 5: reviews at scale
 
 1. Per-location goals: volume, recency, rating, reply time. Set the
-   goal from the weakest nearby competitor, not an industry average.
+   goal from the leader in the local pack, not an industry average.
 2. One consistent, honest ask after the real visit (SMS or WhatsApp
    link, QR code at the desk); same ask for everyone; no gating, no
    incentives: Google removes reviews paid for in cash or kind, and any

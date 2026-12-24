@@ -17,7 +17,7 @@ privacy declarations.
    from unit economics ([ecommerce](../ecommerce/SKILL.md) unit
    economics file). Done when cost per goal event has a number.
 2. **Listing ready.** Advise the client, who owns the store work (4vi):
-   English and Arabic listings, screenshots,
+   a listing in each language the client chose (5bf), screenshots,
    preview, privacy forms ([store-listing](store-listing.md),
    [store-review-privacy](store-review-privacy.md)).
 3. **Measurement ready.** Partner SDK, event plan, iOS value map,
@@ -47,7 +47,7 @@ second model check).
 ## Audit checklist (pass or fail on evidence)
 
 - Name, subtitle and keyword field have no repeated words. [S9]
-- Arabic localisation exists and has its own keywords.
+- Each chosen language has its localisation and own keywords.
 - At least one CPP or custom listing per paid channel. [S2][S28]
 - A product page test ran in the last 6 months. [S3][S29]
 - Crash and ANR rates are under the Play thresholds. [S31]
@@ -86,7 +86,7 @@ every checklist line is marked pass or fail with an evidence note.
 ## Failure modes
 
 - Scaling before day-7 retention is read.
-- Launch with no Arabic listing.
+- Launch with a chosen language missing from the listing.
 - Goal set as installs.
 
 ## Traps

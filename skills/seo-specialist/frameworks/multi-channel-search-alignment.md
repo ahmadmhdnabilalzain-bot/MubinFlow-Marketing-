@@ -171,8 +171,9 @@ next action. Keep surfaces apart; do not add impressions across them.
   reads them.
 - Search Console, GA4 for the web side: read directly where access
   exists. [tools](../tools.md)
-- The agent briefs and reviews store, video and social work against the
-  term sheet; the owning roles produce it.
+- The agent briefs and reviews video and social work against the term
+  sheet, and their roles produce it. Store points are advice to the
+  client's team (4vi).
 
 ## Worked mini-example: Rimal Roastery
 

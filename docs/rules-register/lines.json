@@ -30947,24 +30947,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:193",
+   "id": "docs/standards/judge-standards.md:217",
    "file": "docs/standards/judge-standards.md",
-   "line": 193,
-   "words": [
-    "- nav-family-helper: The top menu lists no more than seven ",
-    "product families,"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:216",
-   "file": "docs/standards/judge-standards.md",
-   "line": 216,
+   "line": 217,
    "words": [
     "- edu-type-display-size: The main headline is at least 60 ",
     "px on desktop and"
@@ -30977,9 +30962,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:226",
+   "id": "docs/standards/judge-standards.md:227",
    "file": "docs/standards/judge-standards.md",
-   "line": 226,
+   "line": 227,
    "words": [
     "scene is never presented as theirs; never stock."
    ],
@@ -30991,9 +30976,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:237",
+   "id": "docs/standards/judge-standards.md:238",
    "file": "docs/standards/judge-standards.md",
-   "line": 237,
+   "line": 238,
    "words": [
     "never stock."
    ],
@@ -31005,9 +30990,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:247",
+   "id": "docs/standards/judge-standards.md:248",
    "file": "docs/standards/judge-standards.md",
-   "line": 247,
+   "line": 248,
    "words": [
     "what is paused, when to look again and a plain mail ",
     "contact, and never shows"
@@ -31020,9 +31005,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:257",
+   "id": "docs/standards/judge-standards.md:258",
    "file": "docs/standards/judge-standards.md",
-   "line": 257,
+   "line": 258,
    "words": [
     "and never for text."
    ],
@@ -31034,9 +31019,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:263",
+   "id": "docs/standards/judge-standards.md:264",
    "file": "docs/standards/judge-standards.md",
-   "line": 263,
+   "line": 264,
    "words": [
     "system font is never used for display."
    ],
@@ -31048,9 +31033,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:285",
+   "id": "docs/standards/judge-standards.md:286",
    "file": "docs/standards/judge-standards.md",
-   "line": 285,
+   "line": 286,
    "words": [
     "weight, at least four times the body size."
    ],
@@ -31062,9 +31047,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:308",
+   "id": "docs/standards/judge-standards.md:310",
    "file": "docs/standards/judge-standards.md",
-   "line": 308,
+   "line": 310,
    "words": [
     "- colour-black-photo-only: The ground is black or warm ",
     "black, with at most one"
@@ -31077,9 +31062,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:315",
+   "id": "docs/standards/judge-standards.md:317",
    "file": "docs/standards/judge-standards.md",
-   "line": 315,
+   "line": 317,
    "words": [
     "on desktop and on the phone, never hidden behind the menu."
    ],
@@ -31091,9 +31076,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:319",
+   "id": "docs/standards/judge-standards.md:321",
    "file": "docs/standards/judge-standards.md",
-   "line": 319,
+   "line": 321,
    "words": [
     "art-directed in one dark style, and never stock."
    ],
@@ -31105,9 +31090,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:356",
+   "id": "docs/standards/judge-standards.md:358",
    "file": "docs/standards/judge-standards.md",
-   "line": 356,
+   "line": 358,
    "words": [
     "with cart and account icons. A business page may drop the ",
     "bar only if it"
@@ -31120,9 +31105,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:370",
+   "id": "docs/standards/judge-standards.md:372",
    "file": "docs/standards/judge-standards.md",
-   "line": 370,
+   "line": 372,
    "words": [
     "contact action is full width and at least 44 px tall, and ",
     "no overlay covers"
@@ -31135,9 +31120,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:385",
+   "id": "docs/standards/judge-standards.md:387",
    "file": "docs/standards/judge-standards.md",
-   "line": 385,
+   "line": 387,
    "words": [
     "portraits, clinicians or families, never stock handshakes."
    ],
@@ -31149,9 +31134,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:418",
+   "id": "docs/standards/judge-standards.md:420",
    "file": "docs/standards/judge-standards.md",
-   "line": 418,
+   "line": 420,
    "words": [
     "from the client's photographs; a generated scene may show ",
     "the work but never"
@@ -31164,9 +31149,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:429",
+   "id": "docs/standards/judge-standards.md:431",
    "file": "docs/standards/judge-standards.md",
-   "line": 429,
+   "line": 431,
    "words": [
     "object, shown over a poster picture, and it is never stock ",
     "footage."
@@ -31179,9 +31164,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:456",
+   "id": "docs/standards/judge-standards.md:458",
    "file": "docs/standards/judge-standards.md",
-   "line": 456,
+   "line": 458,
    "words": [
     "never stock handshakes."
    ],
@@ -31193,9 +31178,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:462",
+   "id": "docs/standards/judge-standards.md:464",
    "file": "docs/standards/judge-standards.md",
-   "line": 462,
+   "line": 464,
    "words": [
     "size, and a hero film never blocks that first paint."
    ],
@@ -31207,24 +31192,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:475",
+   "id": "docs/standards/judge-standards.md:482",
    "file": "docs/standards/judge-standards.md",
-   "line": 475,
-   "words": [
-    "- arch-short-menu: The top menu is short, with no more ",
-    "than six entries"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:480",
-   "file": "docs/standards/judge-standards.md",
-   "line": 480,
+   "line": 482,
    "words": [
     "size, and heavy film is allowed only if the first paint ",
     "does not wait for"
@@ -31237,9 +31207,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:514",
+   "id": "docs/standards/judge-standards.md:516",
    "file": "docs/standards/judge-standards.md",
-   "line": 514,
+   "line": 516,
    "words": [
     "buttons of at least 44 px, so a visitor can reach the firm ",
     "by call or form"
@@ -31252,9 +31222,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:535",
+   "id": "docs/standards/judge-standards.md:537",
    "file": "docs/standards/judge-standards.md",
-   "line": 535,
+   "line": 537,
    "words": [
     "one-line description and a link, sized by weight, never a ",
     "row of equal"
@@ -31267,27 +31237,12 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:576",
+   "id": "docs/standards/judge-standards.md:578",
    "file": "docs/standards/judge-standards.md",
-   "line": 576,
+   "line": 578,
    "words": [
     "- software-face-jobs: At most two font families appear; a ",
     "mono face for"
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:577",
-   "file": "docs/standards/judge-standards.md",
-   "line": 577,
-   "words": [
-    "labels, commands or quotes is one of the two, never a ",
-    "third."
    ],
    "kinds": "all",
    "check": "code",
@@ -31301,8 +31256,8 @@
    "file": "docs/standards/judge-standards.md",
    "line": 579,
    "words": [
-    "fills shapes and art but never sets small text; text on ",
-    "any accent fill and"
+    "labels, commands or quotes is one of the two, never a ",
+    "third."
    ],
    "kinds": "all",
    "check": "code",
@@ -31312,12 +31267,12 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:595",
+   "id": "docs/standards/judge-standards.md:581",
    "file": "docs/standards/judge-standards.md",
-   "line": 595,
+   "line": 581,
    "words": [
-    "level, and the main heads are at least four times the body ",
-    "size."
+    "fills shapes and art but never sets small text; text on ",
+    "any accent fill and"
    ],
    "kinds": "all",
    "check": "code",
@@ -31331,6 +31286,21 @@
    "file": "docs/standards/judge-standards.md",
    "line": 597,
    "words": [
+    "level, and the main heads are at least four times the body ",
+    "size."
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:599",
+   "file": "docs/standards/judge-standards.md",
+   "line": 599,
+   "words": [
     "pictures that differ in size, never a row of equal cards, ",
     "with arrows or a"
    ],
@@ -31342,9 +31312,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:607",
+   "id": "docs/standards/judge-standards.md:609",
    "file": "docs/standards/judge-standards.md",
-   "line": 607,
+   "line": 609,
    "words": [
     "written as not seen. A reference not seen is never ",
     "described from memory. Read"
@@ -31357,9 +31327,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:687",
+   "id": "docs/standards/judge-standards.md:689",
    "file": "docs/standards/judge-standards.md",
-   "line": 687,
+   "line": 689,
    "words": [
     "is never described or scored as beaten."
    ],
@@ -31371,26 +31341,11 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:924",
+   "id": "docs/standards/judge-standards.md:926",
    "file": "docs/standards/judge-standards.md",
-   "line": 924,
+   "line": 926,
    "words": [
     "filed, so it is never described or scored as beaten."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1229",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1229,
-   "words": [
-    "studied through its motion note, never described from ",
-    "memory."
    ],
    "kinds": "all",
    "check": "code",
@@ -31415,9 +31370,24 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1235",
+   "id": "docs/standards/judge-standards.md:1233",
    "file": "docs/standards/judge-standards.md",
-   "line": 1235,
+   "line": 1233,
+   "words": [
+    "studied through its motion note, never described from ",
+    "memory."
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1237",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1237,
    "words": [
     "Generated by tools/gen-judge-standards.mjs; do not edit. ",
     "The judge scores a"
@@ -31430,9 +31400,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1243",
+   "id": "docs/standards/judge-standards.md:1245",
    "file": "docs/standards/judge-standards.md",
-   "line": 1243,
+   "line": 1245,
    "words": [
     "an active call to action, proof never invented"
    ],
@@ -31444,9 +31414,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1254",
+   "id": "docs/standards/judge-standards.md:1256",
    "file": "docs/standards/judge-standards.md",
-   "line": 1254,
+   "line": 1256,
    "words": [
     "only when the order holds Arabic"
    ],
@@ -31458,9 +31428,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1262",
+   "id": "docs/standards/judge-standards.md:1264",
    "file": "docs/standards/judge-standards.md",
-   "line": 1262,
+   "line": 1264,
    "words": [
     "checked, never stock."
    ],
@@ -31472,9 +31442,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1301",
+   "id": "docs/standards/judge-standards.md:1303",
    "file": "docs/standards/judge-standards.md",
-   "line": 1301,
+   "line": 1303,
    "words": [
     "goes to the others, never zero."
    ],
@@ -31486,9 +31456,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1314",
+   "id": "docs/standards/judge-standards.md:1316",
    "file": "docs/standards/judge-standards.md",
-   "line": 1314,
+   "line": 1316,
    "words": [
     "there is studied, never a favourite few."
    ],
@@ -31500,9 +31470,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1318",
+   "id": "docs/standards/judge-standards.md:1320",
    "file": "docs/standards/judge-standards.md",
-   "line": 1318,
+   "line": 1320,
    "words": [
     "Generated by tools/gen-judge-standards.mjs; do not edit. ",
     "The judge scores a"
@@ -31515,9 +31485,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1326",
+   "id": "docs/standards/judge-standards.md:1328",
    "file": "docs/standards/judge-standards.md",
-   "line": 1326,
+   "line": 1328,
    "words": [
     "an active call to action, proof never invented"
    ],
@@ -31529,9 +31499,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1337",
+   "id": "docs/standards/judge-standards.md:1339",
    "file": "docs/standards/judge-standards.md",
-   "line": 1337,
+   "line": 1339,
    "words": [
     "- type-body-size: Body text is at least 14 px on desktop ",
     "and 16 px on the"
@@ -31544,9 +31514,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1341",
+   "id": "docs/standards/judge-standards.md:1343",
    "file": "docs/standards/judge-standards.md",
-   "line": 1341,
+   "line": 1343,
    "words": [
     "- type-size-jump: The main headline is at least four times ",
     "the body text size,"
@@ -31559,9 +31529,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1352",
+   "id": "docs/standards/judge-standards.md:1354",
    "file": "docs/standards/judge-standards.md",
-   "line": 1352,
+   "line": 1354,
    "words": [
     "- layout-container-width: Page content sits in a container ",
     "of 1200 px at most"
@@ -31574,9 +31544,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1356",
+   "id": "docs/standards/judge-standards.md:1358",
    "file": "docs/standards/judge-standards.md",
-   "line": 1356,
+   "line": 1358,
    "words": [
     "picture and no more than two sentences, so the page reads ",
     "as a clear"
@@ -31589,9 +31559,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1371",
+   "id": "docs/standards/judge-standards.md:1373",
    "file": "docs/standards/judge-standards.md",
-   "line": 1371,
+   "line": 1373,
    "words": [
     "checked, never stock."
    ],
@@ -31603,41 +31573,11 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1383",
+   "id": "docs/standards/judge-standards.md:1385",
    "file": "docs/standards/judge-standards.md",
-   "line": 1383,
+   "line": 1385,
    "words": [
     "at least 2 px wide when reached by keyboard."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1387",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1387,
-   "words": [
-    "of at least 2 px, so every control looks alive and can be ",
-    "found by keyboard."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1388",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1388,
-   "words": [
-    "- interact-consent-panel: A consent panel offers accept ",
-    "and refuse as equal"
    ],
    "kinds": "all",
    "check": "code",
@@ -31651,6 +31591,36 @@
    "file": "docs/standards/judge-standards.md",
    "line": 1389,
    "words": [
+    "of at least 2 px, so every control looks alive and can be ",
+    "found by keyboard."
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1390",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1390,
+   "words": [
+    "- interact-consent-panel: A consent panel offers accept ",
+    "and refuse as equal"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1391",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1391,
+   "words": [
     "buttons and sits low and small, so it never covers the ",
     "headline or the first"
    ],
@@ -31662,27 +31632,12 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1402",
+   "id": "docs/standards/judge-standards.md:1404",
    "file": "docs/standards/judge-standards.md",
-   "line": 1402,
+   "line": 1404,
    "words": [
     "scroll of the whole page, and scripts block for 200 ms at ",
     "most."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1406",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1406,
-   "words": [
-    "- phone-no-sideways: The phone page never scrolls ",
-    "sideways, and the headline"
    ],
    "kinds": "all",
    "check": "code",
@@ -31696,6 +31651,21 @@
    "file": "docs/standards/judge-standards.md",
    "line": 1408,
    "words": [
+    "- phone-no-sideways: The phone page never scrolls ",
+    "sideways, and the headline"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1410",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1410,
+   "words": [
     "- phone-touch-targets: On the phone, no more than one in ",
     "five of the controls"
    ],
@@ -31707,9 +31677,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1412",
+   "id": "docs/standards/judge-standards.md:1414",
    "file": "docs/standards/judge-standards.md",
-   "line": 1412,
+   "line": 1414,
    "words": [
     "- phone-brand-and-cart: The phone header holds the brand ",
     "mark and no more than"
@@ -31722,9 +31692,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1448",
+   "id": "docs/standards/judge-standards.md:1450",
    "file": "docs/standards/judge-standards.md",
-   "line": 1448,
+   "line": 1450,
    "words": [
     "goes to the others, never zero."
    ],
@@ -31736,9 +31706,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1453",
+   "id": "docs/standards/judge-standards.md:1455",
    "file": "docs/standards/judge-standards.md",
-   "line": 1453,
+   "line": 1455,
    "words": [
     "count alone refuses it. Every verdict gives a critique per ",
     "aspect, the score"
@@ -31751,9 +31721,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1461",
+   "id": "docs/standards/judge-standards.md:1463",
    "file": "docs/standards/judge-standards.md",
-   "line": 1461,
+   "line": 1463,
    "words": [
     "there is studied, never a favourite few."
    ],
@@ -31765,9 +31735,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1465",
+   "id": "docs/standards/judge-standards.md:1467",
    "file": "docs/standards/judge-standards.md",
-   "line": 1465,
+   "line": 1467,
    "words": [
     "Generated by tools/gen-judge-standards.mjs; do not edit. ",
     "The judge scores a"
@@ -31780,9 +31750,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1473",
+   "id": "docs/standards/judge-standards.md:1475",
    "file": "docs/standards/judge-standards.md",
-   "line": 1473,
+   "line": 1475,
    "words": [
     "an active call to action, proof never invented"
    ],
@@ -31794,9 +31764,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1483",
+   "id": "docs/standards/judge-standards.md:1485",
    "file": "docs/standards/judge-standards.md",
-   "line": 1483,
+   "line": 1485,
    "words": [
     "- type-body-size: Body text is at least 14 px on desktop ",
     "and 16 px on the"
@@ -31809,9 +31779,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1487",
+   "id": "docs/standards/judge-standards.md:1489",
    "file": "docs/standards/judge-standards.md",
-   "line": 1487,
+   "line": 1489,
    "words": [
     "- type-size-jump: The main headline is at least four times ",
     "the body text size,"
@@ -31824,9 +31794,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1498",
+   "id": "docs/standards/judge-standards.md:1500",
    "file": "docs/standards/judge-standards.md",
-   "line": 1498,
+   "line": 1500,
    "words": [
     "- layout-container-width: Page content sits in a container ",
     "of 1200 px at most"
@@ -31839,9 +31809,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1502",
+   "id": "docs/standards/judge-standards.md:1504",
    "file": "docs/standards/judge-standards.md",
-   "line": 1502,
+   "line": 1504,
    "words": [
     "picture and no more than two sentences, so the page reads ",
     "as a clear"
@@ -31854,9 +31824,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1517",
+   "id": "docs/standards/judge-standards.md:1519",
    "file": "docs/standards/judge-standards.md",
-   "line": 1517,
+   "line": 1519,
    "words": [
     "checked, never stock."
    ],
@@ -31868,41 +31838,11 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1529",
+   "id": "docs/standards/judge-standards.md:1531",
    "file": "docs/standards/judge-standards.md",
-   "line": 1529,
+   "line": 1531,
    "words": [
     "at least 2 px wide when reached by keyboard."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1533",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1533,
-   "words": [
-    "of at least 2 px, so every control looks alive and can be ",
-    "found by keyboard."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1534",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1534,
-   "words": [
-    "- interact-consent-panel: A consent panel offers accept ",
-    "and refuse as equal"
    ],
    "kinds": "all",
    "check": "code",
@@ -31916,6 +31856,36 @@
    "file": "docs/standards/judge-standards.md",
    "line": 1535,
    "words": [
+    "of at least 2 px, so every control looks alive and can be ",
+    "found by keyboard."
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1536",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1536,
+   "words": [
+    "- interact-consent-panel: A consent panel offers accept ",
+    "and refuse as equal"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1537",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1537,
+   "words": [
     "buttons and sits low and small, so it never covers the ",
     "headline or the first"
    ],
@@ -31927,27 +31897,12 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1548",
+   "id": "docs/standards/judge-standards.md:1550",
    "file": "docs/standards/judge-standards.md",
-   "line": 1548,
+   "line": 1550,
    "words": [
     "scroll of the whole page, and scripts block for 200 ms at ",
     "most."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1552",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1552,
-   "words": [
-    "- phone-no-sideways: The phone page never scrolls ",
-    "sideways, and the headline"
    ],
    "kinds": "all",
    "check": "code",
@@ -31961,6 +31916,21 @@
    "file": "docs/standards/judge-standards.md",
    "line": 1554,
    "words": [
+    "- phone-no-sideways: The phone page never scrolls ",
+    "sideways, and the headline"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1556",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1556,
+   "words": [
     "- phone-touch-targets: On the phone, no more than one in ",
     "five of the controls"
    ],
@@ -31972,9 +31942,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1558",
+   "id": "docs/standards/judge-standards.md:1560",
    "file": "docs/standards/judge-standards.md",
-   "line": 1558,
+   "line": 1560,
    "words": [
     "- phone-brand-and-cart: The phone header holds the brand ",
     "mark and no more than"
@@ -31987,9 +31957,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1585",
+   "id": "docs/standards/judge-standards.md:1587",
    "file": "docs/standards/judge-standards.md",
-   "line": 1585,
+   "line": 1587,
    "words": [
     "films; every reference there is studied, never a favourite ",
     "few."
@@ -32002,9 +31972,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1589",
+   "id": "docs/standards/judge-standards.md:1591",
    "file": "docs/standards/judge-standards.md",
-   "line": 1589,
+   "line": 1591,
    "words": [
     "Generated by tools/gen-judge-standards.mjs; do not edit. ",
     "The judge scores a"
@@ -32017,9 +31987,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1597",
+   "id": "docs/standards/judge-standards.md:1599",
    "file": "docs/standards/judge-standards.md",
-   "line": 1597,
+   "line": 1599,
    "words": [
     "an active call to action, proof never invented"
    ],
@@ -32031,9 +32001,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1612",
+   "id": "docs/standards/judge-standards.md:1614",
    "file": "docs/standards/judge-standards.md",
-   "line": 1612,
+   "line": 1614,
    "words": [
     "checked, never stock."
    ],
@@ -32045,9 +32015,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1631",
+   "id": "docs/standards/judge-standards.md:1633",
    "file": "docs/standards/judge-standards.md",
-   "line": 1631,
+   "line": 1633,
    "words": [
     "for video the owner films; every reference there is ",
     "studied, never a favourite"
@@ -32060,9 +32030,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1636",
+   "id": "docs/standards/judge-standards.md:1638",
    "file": "docs/standards/judge-standards.md",
-   "line": 1636,
+   "line": 1638,
    "words": [
     "Generated by tools/gen-judge-standards.mjs; do not edit. ",
     "The judge scores a"
@@ -32075,9 +32045,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1644",
+   "id": "docs/standards/judge-standards.md:1646",
    "file": "docs/standards/judge-standards.md",
-   "line": 1644,
+   "line": 1646,
    "words": [
     "an active call to action, proof never invented"
    ],
@@ -32089,9 +32059,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1659",
+   "id": "docs/standards/judge-standards.md:1661",
    "file": "docs/standards/judge-standards.md",
-   "line": 1659,
+   "line": 1661,
    "words": [
     "checked, never stock."
    ],
@@ -32103,9 +32073,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1689",
+   "id": "docs/standards/judge-standards.md:1691",
    "file": "docs/standards/judge-standards.md",
-   "line": 1689,
+   "line": 1691,
    "words": [
     "films; every reference there is studied, never a favourite ",
     "few."
@@ -32118,9 +32088,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1693",
+   "id": "docs/standards/judge-standards.md:1695",
    "file": "docs/standards/judge-standards.md",
-   "line": 1693,
+   "line": 1695,
    "words": [
     "Generated by tools/gen-judge-standards.mjs; do not edit. ",
     "The judge scores a"
@@ -32133,9 +32103,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1701",
+   "id": "docs/standards/judge-standards.md:1703",
    "file": "docs/standards/judge-standards.md",
-   "line": 1701,
+   "line": 1703,
    "words": [
     "an active call to action, proof never invented"
    ],
@@ -32147,9 +32117,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1716",
+   "id": "docs/standards/judge-standards.md:1718",
    "file": "docs/standards/judge-standards.md",
-   "line": 1716,
+   "line": 1718,
    "words": [
     "checked, never stock."
    ],
@@ -32161,9 +32131,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1735",
+   "id": "docs/standards/judge-standards.md:1737",
    "file": "docs/standards/judge-standards.md",
-   "line": 1735,
+   "line": 1737,
    "words": [
     "the owner films; every reference there is studied, never a ",
     "favourite few."
@@ -32176,9 +32146,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1739",
+   "id": "docs/standards/judge-standards.md:1741",
    "file": "docs/standards/judge-standards.md",
-   "line": 1739,
+   "line": 1741,
    "words": [
     "Generated by tools/gen-judge-standards.mjs; do not edit. ",
     "The judge scores a"
@@ -32191,9 +32161,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1747",
+   "id": "docs/standards/judge-standards.md:1749",
    "file": "docs/standards/judge-standards.md",
-   "line": 1747,
+   "line": 1749,
    "words": [
     "an active call to action, proof never invented"
    ],
@@ -32205,9 +32175,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1761",
+   "id": "docs/standards/judge-standards.md:1763",
    "file": "docs/standards/judge-standards.md",
-   "line": 1761,
+   "line": 1763,
    "words": [
     "checked, never stock."
    ],
@@ -32219,9 +32189,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1780",
+   "id": "docs/standards/judge-standards.md:1782",
    "file": "docs/standards/judge-standards.md",
-   "line": 1780,
+   "line": 1782,
    "words": [
     "for video the owner films; every reference there is ",
     "studied, never a favourite"
@@ -32234,9 +32204,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1785",
+   "id": "docs/standards/judge-standards.md:1787",
    "file": "docs/standards/judge-standards.md",
-   "line": 1785,
+   "line": 1787,
    "words": [
     "Generated by tools/gen-judge-standards.mjs; do not edit. ",
     "The judge scores a"
@@ -32249,9 +32219,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1804",
+   "id": "docs/standards/judge-standards.md:1806",
    "file": "docs/standards/judge-standards.md",
-   "line": 1804,
+   "line": 1806,
    "words": [
     "checked, never stock."
    ],
@@ -32263,9 +32233,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1823",
+   "id": "docs/standards/judge-standards.md:1825",
    "file": "docs/standards/judge-standards.md",
-   "line": 1823,
+   "line": 1825,
    "words": [
     "for video the owner films; every reference there is ",
     "studied, never a favourite"
@@ -32278,9 +32248,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1828",
+   "id": "docs/standards/judge-standards.md:1830",
    "file": "docs/standards/judge-standards.md",
-   "line": 1828,
+   "line": 1830,
    "words": [
     "Generated by tools/gen-judge-standards.mjs; do not edit. ",
     "The judge scores a"
@@ -32293,9 +32263,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1836",
+   "id": "docs/standards/judge-standards.md:1838",
    "file": "docs/standards/judge-standards.md",
-   "line": 1836,
+   "line": 1838,
    "words": [
     "an active call to action, proof never invented"
    ],
@@ -32307,9 +32277,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1849",
+   "id": "docs/standards/judge-standards.md:1851",
    "file": "docs/standards/judge-standards.md",
-   "line": 1849,
+   "line": 1851,
    "words": [
     "only when the order holds Arabic"
    ],
@@ -32321,9 +32291,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1853",
+   "id": "docs/standards/judge-standards.md:1855",
    "file": "docs/standards/judge-standards.md",
-   "line": 1853,
+   "line": 1855,
    "words": [
     "- type-body-size: Body text is at least 14 px on desktop ",
     "and 16 px on the"
@@ -32336,9 +32306,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1857",
+   "id": "docs/standards/judge-standards.md:1859",
    "file": "docs/standards/judge-standards.md",
-   "line": 1857,
+   "line": 1859,
    "words": [
     "- type-size-jump: The main headline is at least four times ",
     "the body text size,"
@@ -32351,9 +32321,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1868",
+   "id": "docs/standards/judge-standards.md:1870",
    "file": "docs/standards/judge-standards.md",
-   "line": 1868,
+   "line": 1870,
    "words": [
     "- layout-container-width: Page content sits in a container ",
     "of 1200 px at most"
@@ -32366,9 +32336,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1872",
+   "id": "docs/standards/judge-standards.md:1874",
    "file": "docs/standards/judge-standards.md",
-   "line": 1872,
+   "line": 1874,
    "words": [
     "picture and no more than two sentences, so the page reads ",
     "as a clear"
@@ -32381,9 +32351,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1887",
+   "id": "docs/standards/judge-standards.md:1889",
    "file": "docs/standards/judge-standards.md",
-   "line": 1887,
+   "line": 1889,
    "words": [
     "checked, never stock."
    ],
@@ -32395,41 +32365,11 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1899",
+   "id": "docs/standards/judge-standards.md:1901",
    "file": "docs/standards/judge-standards.md",
-   "line": 1899,
+   "line": 1901,
    "words": [
     "at least 2 px wide when reached by keyboard."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1903",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1903,
-   "words": [
-    "of at least 2 px, so every control looks alive and can be ",
-    "found by keyboard."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1904",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1904,
-   "words": [
-    "- interact-consent-panel: A consent panel offers accept ",
-    "and refuse as equal"
    ],
    "kinds": "all",
    "check": "code",
@@ -32443,6 +32383,36 @@
    "file": "docs/standards/judge-standards.md",
    "line": 1905,
    "words": [
+    "of at least 2 px, so every control looks alive and can be ",
+    "found by keyboard."
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1906",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1906,
+   "words": [
+    "- interact-consent-panel: A consent panel offers accept ",
+    "and refuse as equal"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1907",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1907,
+   "words": [
     "buttons and sits low and small, so it never covers the ",
     "headline or the first"
    ],
@@ -32454,27 +32424,12 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1918",
+   "id": "docs/standards/judge-standards.md:1920",
    "file": "docs/standards/judge-standards.md",
-   "line": 1918,
+   "line": 1920,
    "words": [
     "scroll of the whole page, and scripts block for 200 ms at ",
     "most."
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/judge-standards-wording.test.mjs",
-    "tools/judge-standards.test.mjs"
-   ]
-  },
-  {
-   "id": "docs/standards/judge-standards.md:1922",
-   "file": "docs/standards/judge-standards.md",
-   "line": 1922,
-   "words": [
-    "- phone-no-sideways: The phone page never scrolls ",
-    "sideways, and the headline"
    ],
    "kinds": "all",
    "check": "code",
@@ -32488,6 +32443,21 @@
    "file": "docs/standards/judge-standards.md",
    "line": 1924,
    "words": [
+    "- phone-no-sideways: The phone page never scrolls ",
+    "sideways, and the headline"
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/judge-standards-wording.test.mjs",
+    "tools/judge-standards.test.mjs"
+   ]
+  },
+  {
+   "id": "docs/standards/judge-standards.md:1926",
+   "file": "docs/standards/judge-standards.md",
+   "line": 1926,
+   "words": [
     "- phone-touch-targets: On the phone, no more than one in ",
     "five of the controls"
    ],
@@ -32499,9 +32469,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1928",
+   "id": "docs/standards/judge-standards.md:1930",
    "file": "docs/standards/judge-standards.md",
-   "line": 1928,
+   "line": 1930,
    "words": [
     "- phone-brand-and-cart: The phone header holds the brand ",
     "mark and no more than"
@@ -32514,9 +32484,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1974",
+   "id": "docs/standards/judge-standards.md:1976",
    "file": "docs/standards/judge-standards.md",
-   "line": 1974,
+   "line": 1976,
    "words": [
     "goes to the others, never zero."
    ],
@@ -32528,9 +32498,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1979",
+   "id": "docs/standards/judge-standards.md:1981",
    "file": "docs/standards/judge-standards.md",
-   "line": 1979,
+   "line": 1981,
    "words": [
     "count alone refuses it. Every verdict gives a critique per ",
     "aspect, the score"
@@ -32543,9 +32513,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1987",
+   "id": "docs/standards/judge-standards.md:1989",
    "file": "docs/standards/judge-standards.md",
-   "line": 1987,
+   "line": 1989,
    "words": [
     "films; every reference there is studied, never a favourite ",
     "few."
@@ -32558,9 +32528,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1991",
+   "id": "docs/standards/judge-standards.md:1993",
    "file": "docs/standards/judge-standards.md",
-   "line": 1991,
+   "line": 1993,
    "words": [
     "Generated by tools/gen-judge-standards.mjs; do not edit. ",
     "The judge scores a"
@@ -32573,9 +32543,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:1999",
+   "id": "docs/standards/judge-standards.md:2001",
    "file": "docs/standards/judge-standards.md",
-   "line": 1999,
+   "line": 2001,
    "words": [
     "an active call to action, proof never invented"
    ],
@@ -32587,9 +32557,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:2009",
+   "id": "docs/standards/judge-standards.md:2011",
    "file": "docs/standards/judge-standards.md",
-   "line": 2009,
+   "line": 2011,
    "words": [
     "only when the order holds Arabic"
    ],
@@ -32601,9 +32571,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:2017",
+   "id": "docs/standards/judge-standards.md:2019",
    "file": "docs/standards/judge-standards.md",
-   "line": 2017,
+   "line": 2019,
    "words": [
     "checked, never stock."
    ],
@@ -32615,9 +32585,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:2056",
+   "id": "docs/standards/judge-standards.md:2058",
    "file": "docs/standards/judge-standards.md",
-   "line": 2056,
+   "line": 2058,
    "words": [
     "goes to the others, never zero."
    ],
@@ -32629,9 +32599,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:2069",
+   "id": "docs/standards/judge-standards.md:2071",
    "file": "docs/standards/judge-standards.md",
-   "line": 2069,
+   "line": 2071,
    "words": [
     "there is studied, never a favourite few."
    ],
@@ -32643,9 +32613,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:2073",
+   "id": "docs/standards/judge-standards.md:2075",
    "file": "docs/standards/judge-standards.md",
-   "line": 2073,
+   "line": 2075,
    "words": [
     "Generated by tools/gen-judge-standards.mjs; do not edit. ",
     "The judge scores a"
@@ -32658,9 +32628,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:2081",
+   "id": "docs/standards/judge-standards.md:2083",
    "file": "docs/standards/judge-standards.md",
-   "line": 2081,
+   "line": 2083,
    "words": [
     "an active call to action, proof never invented"
    ],
@@ -32672,9 +32642,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:2096",
+   "id": "docs/standards/judge-standards.md:2098",
    "file": "docs/standards/judge-standards.md",
-   "line": 2096,
+   "line": 2098,
    "words": [
     "checked, never stock."
    ],
@@ -32686,9 +32656,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:2115",
+   "id": "docs/standards/judge-standards.md:2117",
    "file": "docs/standards/judge-standards.md",
-   "line": 2115,
+   "line": 2117,
    "words": [
     "the owner films; every reference there is studied, never a ",
     "favourite few."
@@ -32701,9 +32671,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:2119",
+   "id": "docs/standards/judge-standards.md:2121",
    "file": "docs/standards/judge-standards.md",
-   "line": 2119,
+   "line": 2121,
    "words": [
     "Generated by tools/gen-judge-standards.mjs; do not edit. ",
     "The judge scores a"
@@ -32716,9 +32686,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:2127",
+   "id": "docs/standards/judge-standards.md:2129",
    "file": "docs/standards/judge-standards.md",
-   "line": 2127,
+   "line": 2129,
    "words": [
     "an active call to action, proof never invented"
    ],
@@ -32730,9 +32700,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:2138",
+   "id": "docs/standards/judge-standards.md:2140",
    "file": "docs/standards/judge-standards.md",
-   "line": 2138,
+   "line": 2140,
    "words": [
     "only when the order holds Arabic"
    ],
@@ -32744,9 +32714,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:2146",
+   "id": "docs/standards/judge-standards.md:2148",
    "file": "docs/standards/judge-standards.md",
-   "line": 2146,
+   "line": 2148,
    "words": [
     "checked, never stock."
    ],
@@ -32758,9 +32728,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:2185",
+   "id": "docs/standards/judge-standards.md:2187",
    "file": "docs/standards/judge-standards.md",
-   "line": 2185,
+   "line": 2187,
    "words": [
     "goes to the others, never zero."
    ],
@@ -32772,9 +32742,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:2198",
+   "id": "docs/standards/judge-standards.md:2200",
    "file": "docs/standards/judge-standards.md",
-   "line": 2198,
+   "line": 2200,
    "words": [
     "there is studied, never a favourite few."
    ],
@@ -32786,9 +32756,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:2202",
+   "id": "docs/standards/judge-standards.md:2204",
    "file": "docs/standards/judge-standards.md",
-   "line": 2202,
+   "line": 2204,
    "words": [
     "Generated by tools/gen-judge-standards.mjs; do not edit. ",
     "The judge scores a"
@@ -32801,9 +32771,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:2221",
+   "id": "docs/standards/judge-standards.md:2223",
    "file": "docs/standards/judge-standards.md",
-   "line": 2221,
+   "line": 2223,
    "words": [
     "checked, never stock."
    ],
@@ -32815,9 +32785,9 @@
    ]
   },
   {
-   "id": "docs/standards/judge-standards.md:2241",
+   "id": "docs/standards/judge-standards.md:2243",
    "file": "docs/standards/judge-standards.md",
-   "line": 2241,
+   "line": 2243,
    "words": [
     "video the owner films; every reference there is studied, ",
     "never a favourite"
@@ -39529,24 +39499,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:1373",
+   "id": "org/floor-guidelines.json:1490",
    "file": "org/floor-guidelines.json",
-   "line": 1373,
-   "words": [
-    "\"The top menu lists no more than seven product families, ",
-    "with\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/floor-guide-checker.test.ts",
-    "packages/marketing/tests/marketing/floor-guide-pages.test.ts"
-   ]
-  },
-  {
-   "id": "org/floor-guidelines.json:1489",
-   "file": "org/floor-guidelines.json",
-   "line": 1489,
+   "line": 1490,
    "words": [
     "\"The main headline is at least 60 px on desktop and set in ",
     "a\","
@@ -39559,9 +39514,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:1545",
+   "id": "org/floor-guidelines.json:1546",
    "file": "org/floor-guidelines.json",
-   "line": 1545,
+   "line": 1546,
    "words": [
     "\"is never presented as theirs; never stock.\""
    ],
@@ -39573,9 +39528,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:1590",
+   "id": "org/floor-guidelines.json:1591",
    "file": "org/floor-guidelines.json",
-   "line": 1590,
+   "line": 1591,
    "words": [
     "\"and never stock.\""
    ],
@@ -39587,9 +39542,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:1648",
+   "id": "org/floor-guidelines.json:1649",
    "file": "org/floor-guidelines.json",
-   "line": 1648,
+   "line": 1649,
    "words": [
     "\"never shows a countdown at zero.\""
    ],
@@ -39601,9 +39556,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:1688",
+   "id": "org/floor-guidelines.json:1689",
    "file": "org/floor-guidelines.json",
-   "line": 1688,
+   "line": 1689,
    "words": [
     "\"and never for text.\""
    ],
@@ -39615,9 +39570,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:1708",
+   "id": "org/floor-guidelines.json:1709",
    "file": "org/floor-guidelines.json",
-   "line": 1708,
+   "line": 1709,
    "words": [
     "\"body. A default system font is never used for display.\""
    ],
@@ -39629,9 +39584,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:1824",
+   "id": "org/floor-guidelines.json:1825",
    "file": "org/floor-guidelines.json",
-   "line": 1824,
+   "line": 1825,
    "words": [
     "\"weight, at least four times the body size.\""
    ],
@@ -39643,9 +39598,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:1940",
+   "id": "org/floor-guidelines.json:1941",
    "file": "org/floor-guidelines.json",
-   "line": 1940,
+   "line": 1941,
    "words": [
     "\"The ground is black or warm black, with at most one ",
     "neutral\","
@@ -39658,9 +39613,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:1970",
+   "id": "org/floor-guidelines.json:1971",
    "file": "org/floor-guidelines.json",
-   "line": 1970,
+   "line": 1971,
    "words": [
     "\"desktop and on the phone, never hidden behind the menu.\""
    ],
@@ -39672,9 +39627,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:1996",
+   "id": "org/floor-guidelines.json:1997",
    "file": "org/floor-guidelines.json",
-   "line": 1996,
+   "line": 1997,
    "words": [
     "\"art-directed in one dark style, and never stock.\""
    ],
@@ -39686,9 +39641,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:2169",
+   "id": "org/floor-guidelines.json:2170",
    "file": "org/floor-guidelines.json",
-   "line": 2169,
+   "line": 2170,
    "words": [
     "\"only if it shows a large MENU label.\""
    ],
@@ -39700,9 +39655,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:2239",
+   "id": "org/floor-guidelines.json:2240",
    "file": "org/floor-guidelines.json",
-   "line": 2239,
+   "line": 2240,
    "words": [
     "\"contact action is full width and at least 44 px tall, and ",
     "no\","
@@ -39715,9 +39670,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:2301",
+   "id": "org/floor-guidelines.json:2302",
    "file": "org/floor-guidelines.json",
-   "line": 2301,
+   "line": 2302,
    "words": [
     "\"clinicians or families, never stock handshakes.\""
    ],
@@ -39729,9 +39684,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:2460",
+   "id": "org/floor-guidelines.json:2461",
    "file": "org/floor-guidelines.json",
-   "line": 2460,
+   "line": 2461,
    "words": [
     "\"but never poses as their people; no stock.\""
    ],
@@ -39743,9 +39698,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:2506",
+   "id": "org/floor-guidelines.json:2507",
    "file": "org/floor-guidelines.json",
-   "line": 2506,
+   "line": 2507,
    "words": [
     "\"object, shown over a poster picture, and it is never ",
     "stock\","
@@ -39758,9 +39713,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:2649",
+   "id": "org/floor-guidelines.json:2650",
    "file": "org/floor-guidelines.json",
-   "line": 2649,
+   "line": 2650,
    "words": [
     "\"Pictures show real people, plant or tools at work, and ",
     "never\","
@@ -39773,9 +39728,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:2689",
+   "id": "org/floor-guidelines.json:2690",
    "file": "org/floor-guidelines.json",
-   "line": 2689,
+   "line": 2690,
    "words": [
     "\"size, and a hero film never blocks that first paint.\""
    ],
@@ -39787,24 +39742,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:2762",
+   "id": "org/floor-guidelines.json:2790",
    "file": "org/floor-guidelines.json",
-   "line": 2762,
-   "words": [
-    "\"The top menu is short, with no more than six entries ",
-    "besides\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "packages/marketing/tests/marketing/floor-guide-checker.test.ts",
-    "packages/marketing/tests/marketing/floor-guide-pages.test.ts"
-   ]
-  },
-  {
-   "id": "org/floor-guidelines.json:2789",
-   "file": "org/floor-guidelines.json",
-   "line": 2789,
+   "line": 2790,
    "words": [
     "\"size, and heavy film is allowed only if the first paint ",
     "does\","
@@ -39817,9 +39757,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:3061",
+   "id": "org/floor-guidelines.json:3062",
    "file": "org/floor-guidelines.json",
-   "line": 3061,
+   "line": 3062,
    "words": [
     "\"one-line description and a link, sized by weight, never ",
     "a\","
@@ -39832,9 +39772,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:3268",
+   "id": "org/floor-guidelines.json:3270",
    "file": "org/floor-guidelines.json",
-   "line": 3268,
+   "line": 3270,
    "words": [
     "\"At most two font families appear; a mono face for ",
     "labels,\","
@@ -39847,9 +39787,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:3269",
+   "id": "org/floor-guidelines.json:3271",
    "file": "org/floor-guidelines.json",
-   "line": 3269,
+   "line": 3271,
    "words": [
     "\"commands or quotes is one of the two, never a third.\""
    ],
@@ -39861,9 +39801,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:3284",
+   "id": "org/floor-guidelines.json:3286",
    "file": "org/floor-guidelines.json",
-   "line": 3284,
+   "line": 3286,
    "words": [
     "\"and art but never sets small text; text on any accent ",
     "fill\","
@@ -39876,9 +39816,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:3341",
+   "id": "org/floor-guidelines.json:3343",
    "file": "org/floor-guidelines.json",
-   "line": 3341,
+   "line": 3343,
    "words": [
     "\"On the phone the main action is a button at least 44 px\","
    ],
@@ -39890,9 +39830,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:3363",
+   "id": "org/floor-guidelines.json:3365",
    "file": "org/floor-guidelines.json",
-   "line": 3363,
+   "line": 3365,
    "words": [
     "\"the main heads are at least four times the body size.\""
    ],
@@ -39904,9 +39844,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:3376",
+   "id": "org/floor-guidelines.json:3378",
    "file": "org/floor-guidelines.json",
-   "line": 3376,
+   "line": 3378,
    "words": [
     "\"in size, never a row of equal cards, with arrows or a ",
     "swipe.\""
@@ -39919,9 +39859,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:3404",
+   "id": "org/floor-guidelines.json:3406",
    "file": "org/floor-guidelines.json",
-   "line": 3404,
+   "line": 3406,
    "words": [
     "\"main content within 2.5 s, layout shift 0.1 at most,\","
    ],
@@ -39933,9 +39873,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:3405",
+   "id": "org/floor-guidelines.json:3407",
    "file": "org/floor-guidelines.json",
-   "line": 3405,
+   "line": 3407,
    "words": [
     "\"blocking 200 ms at most, smooth scroll on an ordinary ",
     "laptop\","
@@ -39948,9 +39888,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:3629",
+   "id": "org/floor-guidelines.json:3631",
    "file": "org/floor-guidelines.json",
-   "line": 3629,
+   "line": 3631,
    "words": [
     "\"Type: at most three faces, each with one job (display, ",
     "text,\","
@@ -39963,9 +39903,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:3633",
+   "id": "org/floor-guidelines.json:3635",
    "file": "org/floor-guidelines.json",
-   "line": 3633,
+   "line": 3635,
    "words": [
     "\"Type: at most two families; mono labels or quotes are one ",
     "of\","
@@ -39978,9 +39918,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:3695",
+   "id": "org/floor-guidelines.json:3697",
    "file": "org/floor-guidelines.json",
-   "line": 3695,
+   "line": 3697,
    "words": [
     "\"Page weight under 2 MB with at most 20 pictures.\""
    ],
@@ -39992,9 +39932,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:3704",
+   "id": "org/floor-guidelines.json:3706",
    "file": "org/floor-guidelines.json",
-   "line": 3704,
+   "line": 3706,
    "words": [
     "\"At most three faces appear, each with one job: display ",
     "for\","
@@ -40007,9 +39947,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:3709",
+   "id": "org/floor-guidelines.json:3711",
    "file": "org/floor-guidelines.json",
-   "line": 3709,
+   "line": 3711,
    "words": [
     "\"At most two font families appear; a mono face for ",
     "labels,\","
@@ -40022,9 +39962,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:3710",
+   "id": "org/floor-guidelines.json:3712",
    "file": "org/floor-guidelines.json",
-   "line": 3710,
+   "line": 3712,
    "words": [
     "\"commands or quotes is one of the two, never a third.\""
    ],
@@ -40036,9 +39976,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:3752",
+   "id": "org/floor-guidelines.json:3754",
    "file": "org/floor-guidelines.json",
-   "line": 3752,
+   "line": 3754,
    "words": [
     "\"link, sized by weight, never a row of equal cards.\""
    ],
@@ -40050,9 +39990,9 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:3763",
+   "id": "org/floor-guidelines.json:3765",
    "file": "org/floor-guidelines.json",
-   "line": 3763,
+   "line": 3765,
    "words": [
     "\"in size, never a row of equal cards, with arrows or a ",
     "swipe.\""
@@ -40065,11 +40005,39 @@
    ]
   },
   {
-   "id": "org/floor-guidelines.json:3769",
+   "id": "org/floor-guidelines.json:3771",
    "file": "org/floor-guidelines.json",
-   "line": 3769,
+   "line": 3771,
    "words": [
     "\"a fixed bar of at most six items with cart and account\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/floor-guide-checker.test.ts",
+    "packages/marketing/tests/marketing/floor-guide-pages.test.ts"
+   ]
+  },
+  {
+   "id": "org/floor-guidelines.json:3790",
+   "file": "org/floor-guidelines.json",
+   "line": 3790,
+   "words": [
+    "\"with no more than six entries besides search\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/floor-guide-checker.test.ts",
+    "packages/marketing/tests/marketing/floor-guide-pages.test.ts"
+   ]
+  },
+  {
+   "id": "org/floor-guidelines.json:3799",
+   "file": "org/floor-guidelines.json",
+   "line": 3799,
+   "words": [
+    "\"The top menu lists no more than seven product families,\""
    ],
    "kinds": "all",
    "check": "code",
@@ -41782,9 +41750,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:47809",
+   "id": "org/knowledge-pool.json:47793",
    "file": "org/knowledge-pool.json",
-   "line": 47809,
+   "line": 47793,
    "words": [
     "\"A three-page site where one 3D scene never relo...\","
    ],
@@ -41796,23 +41764,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:47985",
+   "id": "org/knowledge-pool.json:48194",
    "file": "org/knowledge-pool.json",
-   "line": 47985,
-   "words": [
-    "\"Technique only, never copies. Each entry record...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/line-audit-generated.test.mjs",
-    "tools/line-audit.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:48210",
-   "file": "org/knowledge-pool.json",
-   "line": 48210,
+   "line": 48194,
    "words": [
     "\"The web never list (part 2: Motion, Copy, Tech,...\","
    ],
@@ -41824,9 +41778,9 @@
    ]
   },
   {
-   "id": "org/knowledge-pool.json:48217",
+   "id": "org/knowledge-pool.json:48201",
    "file": "org/knowledge-pool.json",
-   "line": 48217,
+   "line": 48201,
    "words": [
     "\"The web never list (part 1: Layout, Surface, Im...\","
    ],
@@ -41943,6 +41897,21 @@
    ]
   },
   {
+   "id": "org/ledger-debt.json:1489",
+   "file": "org/ledger-debt.json",
+   "line": 1489,
+   "words": [
+    "\"of files; a test refuses an Arabic screen of our apps in ",
+    "it.\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/ledger-map.test.mjs",
+    "tools/video-paths.test.mjs"
+   ]
+  },
+  {
    "id": "org/ledger-scope.json:5",
    "file": "org/ledger-scope.json",
    "line": 5,
@@ -41973,9 +41942,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1295",
+   "id": "org/ledger-scope.json:1296",
    "file": "org/ledger-scope.json",
-   "line": 1295,
+   "line": 1296,
    "words": [
     "\"never state one without it.\""
    ],
@@ -41987,9 +41956,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1302",
+   "id": "org/ledger-scope.json:1303",
    "file": "org/ledger-scope.json",
-   "line": 1302,
+   "line": 1303,
    "words": [
     "\"Make each piece at the size its destinations really show, ",
     "never\","
@@ -42002,9 +41971,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1322",
+   "id": "org/ledger-scope.json:1323",
    "file": "org/ledger-scope.json",
-   "line": 1322,
+   "line": 1323,
    "words": [
     "\"Do not put a floating plate behind text over a picture.\""
    ],
@@ -42016,9 +41985,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1335",
+   "id": "org/ledger-scope.json:1336",
    "file": "org/ledger-scope.json",
-   "line": 1335,
+   "line": 1336,
    "words": [
     "\"Edit film; never ship raw generated footage alone.\""
    ],
@@ -42030,9 +41999,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1342",
+   "id": "org/ledger-scope.json:1343",
    "file": "org/ledger-scope.json",
-   "line": 1342,
+   "line": 1343,
    "words": [
     "\"Never show the client how the work was made: no agent ",
     "counts, no\","
@@ -42045,9 +42014,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1350",
+   "id": "org/ledger-scope.json:1351",
    "file": "org/ledger-scope.json",
-   "line": 1350,
+   "line": 1351,
    "words": [
     "\"Never ask the client what can be found: read their ",
     "website and\","
@@ -42060,9 +42029,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1355",
+   "id": "org/ledger-scope.json:1356",
    "file": "org/ledger-scope.json",
-   "line": 1355,
+   "line": 1356,
    "words": [
     "\"questions; never ask figures the client holds.\""
    ],
@@ -42074,9 +42043,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1359",
+   "id": "org/ledger-scope.json:1360",
    "file": "org/ledger-scope.json",
-   "line": 1359,
+   "line": 1360,
    "words": [
     "\"language, permissions, approvals), never a script inside ",
     "the talk.\""
@@ -42089,9 +42058,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1377",
+   "id": "org/ledger-scope.json:1378",
    "file": "org/ledger-scope.json",
-   "line": 1377,
+   "line": 1378,
    "words": [
     "\"Never rely on a native Arabic speaker; the agents own ",
     "Arabic\","
@@ -42104,9 +42073,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1399",
+   "id": "org/ledger-scope.json:1400",
    "file": "org/ledger-scope.json",
-   "line": 1399,
+   "line": 1400,
    "words": [
     "\"Never say \\\"we cannot deliver\\\"; there is no excuse, find ",
     "the way.\""
@@ -42119,9 +42088,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1402",
+   "id": "org/ledger-scope.json:1403",
    "file": "org/ledger-scope.json",
-   "line": 1402,
+   "line": 1403,
    "words": [
     "\"Get it right the first time: weak quality is strictly ",
     "forbidden,\","
@@ -42134,9 +42103,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1413",
+   "id": "org/ledger-scope.json:1414",
    "file": "org/ledger-scope.json",
-   "line": 1413,
+   "line": 1414,
    "words": [
     "\"Assume no human is in the loop: find an automated ",
     "solution, never\","
@@ -42149,9 +42118,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1426",
+   "id": "org/ledger-scope.json:1427",
    "file": "org/ledger-scope.json",
-   "line": 1426,
+   "line": 1427,
    "words": [
     "\"needed, collect it all, never come back for it.\""
    ],
@@ -42163,9 +42132,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1449",
+   "id": "org/ledger-scope.json:1450",
    "file": "org/ledger-scope.json",
-   "line": 1449,
+   "line": 1450,
    "words": [
     "\"Use the client's trade licence only to issue the invoice, ",
     "never to\","
@@ -42178,9 +42147,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1453",
+   "id": "org/ledger-scope.json:1454",
    "file": "org/ledger-scope.json",
-   "line": 1453,
+   "line": 1454,
    "words": [
     "\"Escalate nothing to the owner; senior agents answer. ",
     "Never plainly\","
@@ -42193,9 +42162,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1466",
+   "id": "org/ledger-scope.json:1467",
    "file": "org/ledger-scope.json",
-   "line": 1466,
+   "line": 1467,
    "words": [
     "\"never templates or plain static pages.\""
    ],
@@ -42207,9 +42176,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1482",
+   "id": "org/ledger-scope.json:1483",
    "file": "org/ledger-scope.json",
-   "line": 1482,
+   "line": 1483,
    "words": [
     "\"Keep ad spend a separate budget, never part of our ",
     "prices; ask the\","
@@ -42222,9 +42191,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1513",
+   "id": "org/ledger-scope.json:1514",
    "file": "org/ledger-scope.json",
-   "line": 1513,
+   "line": 1514,
    "words": [
     "\"Decide copy and design by best practice; never ask the ",
     "owner to\","
@@ -42237,9 +42206,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1524",
+   "id": "org/ledger-scope.json:1525",
    "file": "org/ledger-scope.json",
-   "line": 1524,
+   "line": 1525,
    "words": [
     "\"Name the search service SEO and GEO, never \\\"AI ",
     "search\\\".\""
@@ -42252,9 +42221,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1537",
+   "id": "org/ledger-scope.json:1538",
    "file": "org/ledger-scope.json",
-   "line": 1537,
+   "line": 1538,
    "words": [
     "\"Never build 2D dashboard boxes, mock browser windows, ",
     "pill buttons\","
@@ -42267,9 +42236,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1546",
+   "id": "org/ledger-scope.json:1547",
    "file": "org/ledger-scope.json",
-   "line": 1546,
+   "line": 1547,
    "words": [
     "\"is an aim, never a limit), never \\\"Learn more\\\".\""
    ],
@@ -42281,9 +42250,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1637",
+   "id": "org/ledger-scope.json:1638",
    "file": "org/ledger-scope.json",
-   "line": 1637,
+   "line": 1638,
    "words": [
     "\"Never copy a reference site and swap colours and logo; ",
     "raise the\","
@@ -42296,9 +42265,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1673",
+   "id": "org/ledger-scope.json:1674",
    "file": "org/ledger-scope.json",
-   "line": 1673,
+   "line": 1674,
    "words": [
     "\"Never make anything with visuals below any of the whole ",
     "reference\","
@@ -42311,9 +42280,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1685",
+   "id": "org/ledger-scope.json:1686",
    "file": "org/ledger-scope.json",
-   "line": 1685,
+   "line": 1686,
    "words": [
     "\"Ask the sector as an open question; the intake agent ",
     "never shows the\","
@@ -42326,9 +42295,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1689",
+   "id": "org/ledger-scope.json:1690",
    "file": "org/ledger-scope.json",
-   "line": 1689,
+   "line": 1690,
    "words": [
     "\"Show licence and permit numbers as given, never as a ",
     "compliance claim.\""
@@ -42341,9 +42310,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1692",
+   "id": "org/ledger-scope.json:1693",
    "file": "org/ledger-scope.json",
-   "line": 1692,
+   "line": 1693,
    "words": [
     "\"Never translate a logo or wordmark into Arabic.\""
    ],
@@ -42355,9 +42324,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1718",
+   "id": "org/ledger-scope.json:1719",
    "file": "org/ledger-scope.json",
-   "line": 1718,
+   "line": 1719,
    "words": [
     "\"Work to a far higher mentality: every output must beat ",
     "the best\","
@@ -42370,9 +42339,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1730",
+   "id": "org/ledger-scope.json:1731",
    "file": "org/ledger-scope.json",
-   "line": 1730,
+   "line": 1731,
    "words": [
     "\"Never host client sites; deliver a zip and help with the ",
     "link-up\","
@@ -42385,9 +42354,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1759",
+   "id": "org/ledger-scope.json:1760",
    "file": "org/ledger-scope.json",
-   "line": 1759,
+   "line": 1760,
    "words": [
     "\"hours) on request; never a revision round.\""
    ],
@@ -42399,9 +42368,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1790",
+   "id": "org/ledger-scope.json:1791",
    "file": "org/ledger-scope.json",
-   "line": 1790,
+   "line": 1791,
    "words": [
     "\"Never sell, register or resell domains, or host; guide ",
     "the client\","
@@ -42414,9 +42383,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1794",
+   "id": "org/ledger-scope.json:1795",
    "file": "org/ledger-scope.json",
-   "line": 1794,
+   "line": 1795,
    "words": [
     "\"Follow the banned UI/UX and visual patterns (layout, ",
     "colour, type,\","
@@ -42429,9 +42398,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1810",
+   "id": "org/ledger-scope.json:1811",
    "file": "org/ledger-scope.json",
-   "line": 1810,
+   "line": 1811,
    "words": [
     "\"Serve UAE businesses of every size; never narrow our own ",
     "audience\","
@@ -42444,9 +42413,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1835",
+   "id": "org/ledger-scope.json:1836",
    "file": "org/ledger-scope.json",
-   "line": 1835,
+   "line": 1836,
    "words": [
     "\"Never describe MubinFlow products as only CRM or ERP.\""
    ],
@@ -42458,9 +42427,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1860",
+   "id": "org/ledger-scope.json:1861",
    "file": "org/ledger-scope.json",
-   "line": 1860,
+   "line": 1861,
    "words": [
     "\"Make voiceover in any Arabic dialect the client names; ",
     "never assume\","
@@ -42473,9 +42442,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1882",
+   "id": "org/ledger-scope.json:1883",
    "file": "org/ledger-scope.json",
-   "line": 1882,
+   "line": 1883,
    "words": [
     "\"Never offer 4K as an export choice; when a client asks ",
     "for 4K,\","
@@ -42488,9 +42457,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1887",
+   "id": "org/ledger-scope.json:1888",
    "file": "org/ledger-scope.json",
-   "line": 1887,
+   "line": 1888,
    "words": [
     "\"editor or unlimited changes; never promise one.\""
    ],
@@ -42502,9 +42471,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1891",
+   "id": "org/ledger-scope.json:1892",
    "file": "org/ledger-scope.json",
-   "line": 1891,
+   "line": 1892,
    "words": [
     "\"studio meetings; never promise either.\""
    ],
@@ -42516,9 +42485,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1903",
+   "id": "org/ledger-scope.json:1904",
    "file": "org/ledger-scope.json",
-   "line": 1903,
+   "line": 1904,
    "words": [
     "\"to change and never passes.\""
    ],
@@ -42530,9 +42499,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1913",
+   "id": "org/ledger-scope.json:1914",
    "file": "org/ledger-scope.json",
-   "line": 1913,
+   "line": 1914,
    "words": [
     "\"Never use a \\\"general\\\" sector: name the client's real ",
     "sector and\","
@@ -42545,9 +42514,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1917",
+   "id": "org/ledger-scope.json:1918",
    "file": "org/ledger-scope.json",
-   "line": 1917,
+   "line": 1918,
    "words": [
     "\"Take no change orders and never set or adjust a price by ",
     "hand;\","
@@ -42560,9 +42529,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1929",
+   "id": "org/ledger-scope.json:1930",
    "file": "org/ledger-scope.json",
-   "line": 1929,
+   "line": 1930,
    "words": [
     "\"Reference video reports are ways of thinking, never ",
     "templates: copy no\","
@@ -42575,9 +42544,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1962",
+   "id": "org/ledger-scope.json:1963",
    "file": "org/ledger-scope.json",
-   "line": 1962,
+   "line": 1963,
    "words": [
     "\"Take and deliver client video files of at least 500 MB.\""
    ],
@@ -42589,9 +42558,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1965",
+   "id": "org/ledger-scope.json:1966",
    "file": "org/ledger-scope.json",
-   "line": 1965,
+   "line": 1966,
    "words": [
     "\"Every repeat order knows the client's earlier work and ",
     "results; never\","
@@ -42604,9 +42573,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1970",
+   "id": "org/ledger-scope.json:1971",
    "file": "org/ledger-scope.json",
-   "line": 1970,
+   "line": 1971,
    "words": [
     "\"over enough posts; client data never enters shared ",
     "knowledge.\""
@@ -42619,9 +42588,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1982",
+   "id": "org/ledger-scope.json:1983",
    "file": "org/ledger-scope.json",
-   "line": 1982,
+   "line": 1983,
    "words": [
     "\"digital cards or wallet passes; never offer them.\""
    ],
@@ -42633,9 +42602,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:1994",
+   "id": "org/ledger-scope.json:1995",
    "file": "org/ledger-scope.json",
-   "line": 1994,
+   "line": 1995,
    "words": [
     "\"weekends and public holidays do not count.\""
    ],
@@ -42647,9 +42616,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2009",
+   "id": "org/ledger-scope.json:2010",
    "file": "org/ledger-scope.json",
-   "line": 2009,
+   "line": 2010,
    "words": [
     "\"Small metadata text rises from 30% to at least 55% (dark) ",
     "and 60%\","
@@ -42662,9 +42631,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2014",
+   "id": "org/ledger-scope.json:2015",
    "file": "org/ledger-scope.json",
-   "line": 2014,
+   "line": 2015,
    "words": [
     "\"feature of one product is never claimed for all.\""
    ],
@@ -42676,9 +42645,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2018",
+   "id": "org/ledger-scope.json:2019",
    "file": "org/ledger-scope.json",
-   "line": 2018,
+   "line": 2019,
    "words": [
     "\"sets emphasis (size, order, space), never scope.\""
    ],
@@ -42690,9 +42659,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2042",
+   "id": "org/ledger-scope.json:2043",
    "file": "org/ledger-scope.json",
-   "line": 2042,
+   "line": 2043,
    "words": [
     "\"shown first, how offers are found); never follow them.\""
    ],
@@ -42704,9 +42673,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2053",
+   "id": "org/ledger-scope.json:2054",
    "file": "org/ledger-scope.json",
-   "line": 2053,
+   "line": 2054,
    "words": [
     "\"No limit refuses work unless something real breaks past ",
     "it: a\","
@@ -42719,9 +42688,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2078",
+   "id": "org/ledger-scope.json:2079",
    "file": "org/ledger-scope.json",
-   "line": 2078,
+   "line": 2079,
    "words": [
     "\"that looks made never reaches the client.\""
    ],
@@ -42733,9 +42702,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2093",
+   "id": "org/ledger-scope.json:2094",
    "file": "org/ledger-scope.json",
-   "line": 2093,
+   "line": 2094,
    "words": [
     "\"A missing guide never stops an order: use the nearest ",
     "guides,\","
@@ -42748,9 +42717,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2110",
+   "id": "org/ledger-scope.json:2111",
    "file": "org/ledger-scope.json",
-   "line": 2110,
+   "line": 2111,
    "words": [
     "\"the site is called ready only when a replay shows it.\""
    ],
@@ -42762,9 +42731,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2117",
+   "id": "org/ledger-scope.json:2118",
    "file": "org/ledger-scope.json",
-   "line": 2117,
+   "line": 2118,
    "words": [
     "\"Each site at least matches its sector's reference sites: ",
     "one of 5bb's\","
@@ -42777,9 +42746,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2138",
+   "id": "org/ledger-scope.json:2139",
    "file": "org/ledger-scope.json",
-   "line": 2138,
+   "line": 2139,
    "words": [
     "\"editing, VFX and sound; they are studied, never copied.\""
    ],
@@ -42791,9 +42760,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2185",
+   "id": "org/ledger-scope.json:2186",
    "file": "org/ledger-scope.json",
-   "line": 2185,
+   "line": 2186,
    "words": [
     "\"audience and settings chosen wisely, never just a daily ",
     "budget.\""
@@ -42806,9 +42775,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2200",
+   "id": "org/ledger-scope.json:2201",
    "file": "org/ledger-scope.json",
-   "line": 2200,
+   "line": 2201,
    "words": [
     "\"Use the best model or tool for each kind of media, never ",
     "a cheap\","
@@ -42821,9 +42790,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2204",
+   "id": "org/ledger-scope.json:2205",
    "file": "org/ledger-scope.json",
-   "line": 2204,
+   "line": 2205,
    "words": [
     "\"Never copy a prompt blindly: work out why it works and ",
     "generalise\","
@@ -42836,9 +42805,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2224",
+   "id": "org/ledger-scope.json:2225",
    "file": "org/ledger-scope.json",
-   "line": 2224,
+   "line": 2225,
    "words": [
     "\"per reel; never answer those chats.\""
    ],
@@ -42850,9 +42819,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2236",
+   "id": "org/ledger-scope.json:2237",
    "file": "org/ledger-scope.json",
-   "line": 2236,
+   "line": 2237,
    "words": [
     "\"Every access is one Connect button; never ask the client ",
     "to go\","
@@ -42865,9 +42834,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2303",
+   "id": "org/ledger-scope.json:2304",
    "file": "org/ledger-scope.json",
-   "line": 2303,
+   "line": 2304,
    "words": [
     "\"Never go below the studied references of the category: ",
     "text,\","
@@ -42880,9 +42849,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2312",
+   "id": "org/ledger-scope.json:2313",
    "file": "org/ledger-scope.json",
-   "line": 2312,
+   "line": 2313,
    "words": [
     "\"code-measured figures, never from frames cut out of it.\""
    ],
@@ -42894,9 +42863,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2370",
+   "id": "org/ledger-scope.json:2371",
    "file": "org/ledger-scope.json",
-   "line": 2370,
+   "line": 2371,
    "words": [
     "\"never copy them.\""
    ],
@@ -42908,9 +42877,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2377",
+   "id": "org/ledger-scope.json:2378",
    "file": "org/ledger-scope.json",
-   "line": 2377,
+   "line": 2378,
    "words": [
     "\"Show the client totals by type (say 3 UGC videos of 30 ",
     "s), never model\","
@@ -42923,9 +42892,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2389",
+   "id": "org/ledger-scope.json:2390",
    "file": "org/ledger-scope.json",
-   "line": 2389,
+   "line": 2390,
    "words": [
     "\"What the owner refused is blocked: never use it or seek a ",
     "way round;\","
@@ -42938,9 +42907,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2410",
+   "id": "org/ledger-scope.json:2411",
    "file": "org/ledger-scope.json",
-   "line": 2410,
+   "line": 2411,
    "words": [
     "\"never a reason to drop. A mend is for every client, never ",
     "one case.\""
@@ -42953,9 +42922,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2414",
+   "id": "org/ledger-scope.json:2415",
    "file": "org/ledger-scope.json",
-   "line": 2414,
+   "line": 2415,
    "words": [
     "\"never a bare crop; a site concept names what visitors do ",
     "and what\","
@@ -42968,9 +42937,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2418",
+   "id": "org/ledger-scope.json:2419",
    "file": "org/ledger-scope.json",
-   "line": 2418,
+   "line": 2419,
    "words": [
     "\"After the client's pick never ask or wait for their ",
     "ideas: a named\","
@@ -42983,9 +42952,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2423",
+   "id": "org/ledger-scope.json:2424",
    "file": "org/ledger-scope.json",
-   "line": 2423,
+   "line": 2424,
    "words": [
     "\"ask, or capture public pages with a yes; never invent.\""
    ],
@@ -42997,9 +42966,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2427",
+   "id": "org/ledger-scope.json:2428",
    "file": "org/ledger-scope.json",
-   "line": 2427,
+   "line": 2428,
    "words": [
     "\"for this client, never from a list by kind of business.\""
    ],
@@ -43011,9 +42980,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2438",
+   "id": "org/ledger-scope.json:2439",
    "file": "org/ledger-scope.json",
-   "line": 2438,
+   "line": 2439,
    "words": [
     "\"A client's chat is never silent: a sign shows what is ",
     "truly being\","
@@ -43026,9 +42995,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2461",
+   "id": "org/ledger-scope.json:2462",
    "file": "org/ledger-scope.json",
-   "line": 2461,
+   "line": 2462,
    "words": [
     "\"grouped by kind of work: at or above every one, every ",
     "point at least\","
@@ -43041,9 +43010,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2523",
+   "id": "org/ledger-scope.json:2524",
    "file": "org/ledger-scope.json",
-   "line": 2523,
+   "line": 2524,
    "words": [
     "\"Read public profiles our own way first; ScrapeCreators ",
     "only if that\","
@@ -43056,9 +43025,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2673",
+   "id": "org/ledger-scope.json:2674",
    "file": "org/ledger-scope.json",
-   "line": 2673,
+   "line": 2674,
    "words": [
     "\"Each agent's knowledge must be sufficient (add from ",
     "GitHub or\","
@@ -43071,9 +43040,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2708",
+   "id": "org/ledger-scope.json:2709",
    "file": "org/ledger-scope.json",
-   "line": 2708,
+   "line": 2709,
    "words": [
     "\"If something is declined, the reason must be clear and a ",
     "way\","
@@ -43086,9 +43055,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2714",
+   "id": "org/ledger-scope.json:2715",
    "file": "org/ledger-scope.json",
-   "line": 2714,
+   "line": 2715,
    "words": [
     "\"The agent who sets up and runs the campaigns must master ",
     "Meta's\","
@@ -43101,9 +43070,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2736",
+   "id": "org/ledger-scope.json:2737",
    "file": "org/ledger-scope.json",
-   "line": 2736,
+   "line": 2737,
    "words": [
     "\"Never copy reference websites with the client's colours ",
     "and logo\","
@@ -43116,9 +43085,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2778",
+   "id": "org/ledger-scope.json:2779",
    "file": "org/ledger-scope.json",
-   "line": 2778,
+   "line": 2779,
    "words": [
     "\"The owner has never seen \\\"Nike\\\" written in Arabic.\""
    ],
@@ -43130,9 +43099,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2841",
+   "id": "org/ledger-scope.json:2842",
    "file": "org/ledger-scope.json",
-   "line": 2841,
+   "line": 2842,
    "words": [
     "\"Logo blacklist: 150 things top brands never do in logo ",
     "design, in\","
@@ -43145,9 +43114,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2850",
+   "id": "org/ledger-scope.json:2851",
    "file": "org/ledger-scope.json",
-   "line": 2850,
+   "line": 2851,
    "words": [
     "\"Business card blacklist: 100 things top brands never do ",
     "in card\","
@@ -43160,9 +43129,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:2860",
+   "id": "org/ledger-scope.json:2861",
    "file": "org/ledger-scope.json",
-   "line": 2860,
+   "line": 2861,
    "words": [
     "\"Avoid the 100 things top brands never do in SEO and GEO ",
     "(the\","
@@ -43175,9 +43144,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3093",
+   "id": "org/ledger-scope.json:3094",
    "file": "org/ledger-scope.json",
-   "line": 3093,
+   "line": 3094,
    "words": [
     "\"and cinematic reels; 8 and 8 when they do not choose.\""
    ],
@@ -43189,9 +43158,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3124",
+   "id": "org/ledger-scope.json:3125",
    "file": "org/ledger-scope.json",
-   "line": 3124,
+   "line": 3125,
    "words": [
     "\"version. Never claim compliance.\""
    ],
@@ -43203,9 +43172,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3129",
+   "id": "org/ledger-scope.json:3130",
    "file": "org/ledger-scope.json",
-   "line": 3129,
+   "line": 3130,
    "words": [
     "\"Concepts differ by angle, look and structure, never by ",
     "dropping\","
@@ -43218,9 +43187,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3143",
+   "id": "org/ledger-scope.json:3144",
    "file": "org/ledger-scope.json",
-   "line": 3143,
+   "line": 3144,
    "words": [
     "\"A reader with no brief must name the sector and offer ",
     "from the\","
@@ -43233,9 +43202,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3156",
+   "id": "org/ledger-scope.json:3157",
    "file": "org/ledger-scope.json",
-   "line": 3156,
+   "line": 3157,
    "words": [
     "\"Code never composes a preview: it supplies exact facts; a ",
     "reader\","
@@ -43248,9 +43217,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3167",
+   "id": "org/ledger-scope.json:3168",
    "file": "org/ledger-scope.json",
-   "line": 3167,
+   "line": 3168,
    "words": [
     "\"weak site; never copy or name one on the client's site.\""
    ],
@@ -43262,9 +43231,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3179",
+   "id": "org/ledger-scope.json:3180",
    "file": "org/ledger-scope.json",
-   "line": 3179,
+   "line": 3180,
    "words": [
     "\"records, never typed by hand; costs, seats, review notes ",
     "stay\","
@@ -43277,9 +43246,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3185",
+   "id": "org/ledger-scope.json:3186",
    "file": "org/ledger-scope.json",
-   "line": 3185,
+   "line": 3186,
    "words": [
     "\"A length or count a writer aims for is told as an aim and ",
     "never\","
@@ -43292,9 +43261,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3189",
+   "id": "org/ledger-scope.json:3190",
    "file": "org/ledger-scope.json",
-   "line": 3189,
+   "line": 3190,
    "words": [
     "\"A static ad or post picture carries a headline of 7 words ",
     "at most.\""
@@ -43307,9 +43276,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3217",
+   "id": "org/ledger-scope.json:3218",
    "file": "org/ledger-scope.json",
-   "line": 3217,
+   "line": 3218,
    "words": [
     "\"Show the client is stronger, catchily, never a feature ",
     "list; strengths\","
@@ -43322,9 +43291,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3250",
+   "id": "org/ledger-scope.json:3251",
    "file": "org/ledger-scope.json",
-   "line": 3250,
+   "line": 3251,
    "words": [
     "\"A library design enters only when the client owner says ",
     "yes; show\","
@@ -43337,9 +43306,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3259",
+   "id": "org/ledger-scope.json:3260",
    "file": "org/ledger-scope.json",
-   "line": 3259,
+   "line": 3260,
    "words": [
     "\"A count is never a reason to add a library design.\""
    ],
@@ -43351,9 +43320,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3265",
+   "id": "org/ledger-scope.json:3266",
    "file": "org/ledger-scope.json",
-   "line": 3265,
+   "line": 3266,
    "words": [
     "\"3D objects are real models with real materials and light, ",
     "never simple\","
@@ -43366,26 +43335,11 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3270",
+   "id": "org/ledger-scope.json:3271",
    "file": "org/ledger-scope.json",
-   "line": 3270,
+   "line": 3271,
    "words": [
     "\"anyone sees it; they are studied, never copied.\""
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/lead-scripts.test.mjs",
-    "tools/ledger-scope.test.mjs"
-   ]
-  },
-  {
-   "id": "org/ledger-scope.json:3304",
-   "file": "org/ledger-scope.json",
-   "line": 3304,
-   "words": [
-    "\"Fix a low frame rate with true in-between frames, never ",
-    "repeats, or\","
    ],
    "kinds": "all",
    "check": "code",
@@ -43399,6 +43353,21 @@
    "file": "org/ledger-scope.json",
    "line": 3305,
    "words": [
+    "\"Fix a low frame rate with true in-between frames, never ",
+    "repeats, or\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:3306",
+   "file": "org/ledger-scope.json",
+   "line": 3306,
+   "words": [
     "\"refuse the take; measure the finished file.\""
    ],
    "kinds": "all",
@@ -43409,9 +43378,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3352",
+   "id": "org/ledger-scope.json:3353",
    "file": "org/ledger-scope.json",
-   "line": 3352,
+   "line": 3353,
    "words": [
     "\"Exact words, cards, titles are set in type or code, never ",
     "by picture\","
@@ -43424,9 +43393,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3356",
+   "id": "org/ledger-scope.json:3357",
    "file": "org/ledger-scope.json",
-   "line": 3356,
+   "line": 3357,
    "words": [
     "\"Never space out Arabic letters; American cinema marks ",
     "only if true of\","
@@ -43439,9 +43408,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3361",
+   "id": "org/ledger-scope.json:3362",
    "file": "org/ledger-scope.json",
-   "line": 3361,
+   "line": 3362,
    "words": [
     "\"costed test of the exact movement, never delivered.\""
    ],
@@ -43453,9 +43422,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3388",
+   "id": "org/ledger-scope.json:3389",
    "file": "org/ledger-scope.json",
-   "line": 3388,
+   "line": 3389,
    "words": [
     "\"A statement is a concept's angle, never its scope.\""
    ],
@@ -43467,9 +43436,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3393",
+   "id": "org/ledger-scope.json:3394",
    "file": "org/ledger-scope.json",
-   "line": 3393,
+   "line": 3394,
    "words": [
     "\"What a client gives is never held by one order only.\""
    ],
@@ -43481,9 +43450,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3398",
+   "id": "org/ledger-scope.json:3399",
    "file": "org/ledger-scope.json",
-   "line": 3398,
+   "line": 3399,
    "words": [
     "\"The reference films are other people's: study only, never ",
     "copied.\""
@@ -43496,9 +43465,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3514",
+   "id": "org/ledger-scope.json:3515",
    "file": "org/ledger-scope.json",
-   "line": 3514,
+   "line": 3515,
    "words": [
     "\"Objects, logo symbols and other pictures are never drawn ",
     "by code;\","
@@ -43511,9 +43480,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3539",
+   "id": "org/ledger-scope.json:3540",
    "file": "org/ledger-scope.json",
-   "line": 3539,
+   "line": 3540,
    "words": [
     "\"There is no human review team: never claim one.\""
    ],
@@ -43525,9 +43494,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3548",
+   "id": "org/ledger-scope.json:3549",
    "file": "org/ledger-scope.json",
-   "line": 3548,
+   "line": 3549,
    "words": [
     "\"Never soften his no, give it an exception or move it to ",
     "another tool.\""
@@ -43540,9 +43509,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3553",
+   "id": "org/ledger-scope.json:3554",
    "file": "org/ledger-scope.json",
-   "line": 3553,
+   "line": 3554,
    "words": [
     "\"720p in a 1080p film gets a plain resize, never a ",
     "generation upscaler.\","
@@ -43555,27 +43524,12 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3573",
+   "id": "org/ledger-scope.json:3574",
    "file": "org/ledger-scope.json",
-   "line": 3573,
+   "line": 3574,
    "words": [
     "\"Music 12 to 18 dB under speech, never under 12. Audio ",
     "peaks -1 dBTP;\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/lead-scripts.test.mjs",
-    "tools/ledger-scope.test.mjs"
-   ]
-  },
-  {
-   "id": "org/ledger-scope.json:3609",
-   "file": "org/ledger-scope.json",
-   "line": 3609,
-   "words": [
-    "\"Arabic in a canvas or 3D texture only when the browser ",
-    "shapes it and\","
    ],
    "kinds": "all",
    "check": "code",
@@ -43589,6 +43543,21 @@
    "file": "org/ledger-scope.json",
    "line": 3610,
    "words": [
+    "\"Arabic in a canvas or 3D texture only when the browser ",
+    "shapes it and\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:3611",
+   "file": "org/ledger-scope.json",
+   "line": 3611,
+   "words": [
     "\"it is also real page text; never draw body text.\""
    ],
    "kinds": "all",
@@ -43599,9 +43568,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3616",
+   "id": "org/ledger-scope.json:3617",
    "file": "org/ledger-scope.json",
-   "line": 3616,
+   "line": 3617,
    "words": [
     "\"Never say an email or WhatsApp campaign service is coming ",
     "soon; a\","
@@ -43614,9 +43583,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3657",
+   "id": "org/ledger-scope.json:3658",
    "file": "org/ledger-scope.json",
-   "line": 3657,
+   "line": 3658,
    "words": [
     "\"a sign-in ask for screenshots, never an account.\""
    ],
@@ -43628,9 +43597,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3662",
+   "id": "org/ledger-scope.json:3663",
    "file": "org/ledger-scope.json",
-   "line": 3662,
+   "line": 3663,
    "words": [
     "\"Answer a client who writes meanwhile at once; never ",
     "reset, lose or\","
@@ -43643,9 +43612,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3681",
+   "id": "org/ledger-scope.json:3682",
    "file": "org/ledger-scope.json",
-   "line": 3681,
+   "line": 3682,
    "words": [
     "\"(guidelines, references); never refuse an order outside ",
     "our list.\""
@@ -43658,26 +43627,12 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:3686",
+   "id": "org/ledger-scope.json:3687",
    "file": "org/ledger-scope.json",
-   "line": 3686,
+   "line": 3687,
    "words": [
     "\"It never ends on a bare screen or a short summary; so for ",
     "every\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/lead-scripts.test.mjs",
-    "tools/ledger-scope.test.mjs"
-   ]
-  },
-  {
-   "id": "org/ledger-scope.json:3772",
-   "file": "org/ledger-scope.json",
-   "line": 3772,
-   "words": [
-    "\"4zs\": \"refuses one piece of our own\","
    ],
    "kinds": "all",
    "check": "code",
@@ -43691,6 +43646,20 @@
    "file": "org/ledger-scope.json",
    "line": 3773,
    "words": [
+    "\"4zs\": \"refuses one piece of our own\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/lead-scripts.test.mjs",
+    "tools/ledger-scope.test.mjs"
+   ]
+  },
+  {
+   "id": "org/ledger-scope.json:3774",
+   "file": "org/ledger-scope.json",
+   "line": 3774,
+   "words": [
     "\"4zu\": \"refuses our own earlier pieces\","
    ],
    "kinds": "all",
@@ -43701,9 +43670,9 @@
    ]
   },
   {
-   "id": "org/ledger-scope.json:4071",
+   "id": "org/ledger-scope.json:4072",
    "file": "org/ledger-scope.json",
-   "line": 4071,
+   "line": 4072,
    "words": [
     "\"4hs\": \"replaced by 4qt and 4rz: we do not host\","
    ],
@@ -44234,9 +44203,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:121",
+   "id": "org/option-sites.json:127",
    "file": "org/option-sites.json",
-   "line": 121,
+   "line": 127,
    "words": [
     "\"why\": \"says why the filed screen choices do not stand; no ",
     "option set\"},"
@@ -44248,9 +44217,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:188",
+   "id": "org/option-sites.json:194",
    "file": "org/option-sites.json",
-   "line": 188,
+   "line": 194,
    "words": [
     "\"why\": \"refuses a reply that lists sectors; no set is ",
     "shown to anyone\""
@@ -44262,9 +44231,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:221",
+   "id": "org/option-sites.json:227",
    "file": "org/option-sites.json",
-   "line": 221,
+   "line": 227,
    "words": [
     "\"why\": \"refuses a change that loses slides; writes ",
     "nothing, drops no option\""
@@ -44276,9 +44245,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:263",
+   "id": "org/option-sites.json:269",
    "file": "org/option-sites.json",
-   "line": 263,
+   "line": 269,
    "words": [
     "\"why\": \"refuses a second pick; shows no set\""
    ],
@@ -44289,9 +44258,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:302",
+   "id": "org/option-sites.json:308",
    "file": "org/option-sites.json",
-   "line": 302,
+   "line": 308,
    "words": [
     "\"why\": \"words library picks for a writer prompt; never ",
     "shown to a client\""
@@ -44303,9 +44272,9 @@
    ]
   },
   {
-   "id": "org/option-sites.json:314",
+   "id": "org/option-sites.json:320",
    "file": "org/option-sites.json",
-   "line": 314,
+   "line": 320,
    "words": [
     "\"why\": \"words the maker's picks for a writer prompt; never ",
     "shown to a client\""
@@ -45441,9 +45410,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:333",
+   "id": "org/web-blocks.json:332",
    "file": "org/web-blocks.json",
-   "line": 333,
+   "line": 332,
    "words": [
     "\"Cards do not lift and no light follows the pointer.\""
    ],
@@ -45455,9 +45424,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:502",
+   "id": "org/web-blocks.json:501",
    "file": "org/web-blocks.json",
-   "line": 502,
+   "line": 501,
    "words": [
     "\"The effect is static; its controls do not animate.\""
    ],
@@ -45469,9 +45438,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:2083",
+   "id": "org/web-blocks.json:2079",
    "file": "org/web-blocks.json",
-   "line": 2083,
+   "line": 2079,
    "words": [
     "\"The poster stays; the film never plays.\""
    ],
@@ -45483,9 +45452,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:2638",
+   "id": "org/web-blocks.json:2634",
    "file": "org/web-blocks.json",
-   "line": 2638,
+   "line": 2634,
    "words": [
     "\"never hides it.\""
    ],
@@ -45497,9 +45466,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:2696",
+   "id": "org/web-blocks.json:2692",
    "file": "org/web-blocks.json",
-   "line": 2696,
+   "line": 2692,
    "words": [
     "\"the mark itself is never mirrored.\""
    ],
@@ -45511,9 +45480,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:3061",
+   "id": "org/web-blocks.json:3057",
    "file": "org/web-blocks.json",
-   "line": 3061,
+   "line": 3057,
    "words": [
     "\"The text is drawn still; it never moves on its own.\""
    ],
@@ -45525,9 +45494,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:3526",
+   "id": "org/web-blocks.json:3522",
    "file": "org/web-blocks.json",
-   "line": 3526,
+   "line": 3522,
    "words": [
     "\"only when the client gave the prices to be shown; with\","
    ],
@@ -45539,9 +45508,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:3868",
+   "id": "org/web-blocks.json:3864",
    "file": "org/web-blocks.json",
-   "line": 3868,
+   "line": 3864,
    "words": [
     "\"The poster frame stays; the clip never autoplays.\""
    ],
@@ -45553,9 +45522,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:4536",
+   "id": "org/web-blocks.json:4532",
    "file": "org/web-blocks.json",
-   "line": 4536,
+   "line": 4532,
    "words": [
     "\"The poster frame stays; the clip never autoplays.\""
    ],
@@ -45567,9 +45536,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:5763",
+   "id": "org/web-blocks.json:5759",
    "file": "org/web-blocks.json",
-   "line": 5763,
+   "line": 5759,
    "words": [
     "\"The still; the film plays only when pressed.\""
    ],
@@ -45581,9 +45550,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:6150",
+   "id": "org/web-blocks.json:6146",
    "file": "org/web-blocks.json",
-   "line": 6150,
+   "line": 6146,
    "words": [
     "\"their names. Use it only when the client filed\","
    ],
@@ -45595,9 +45564,9 @@
    ]
   },
   {
-   "id": "org/web-blocks.json:7167",
+   "id": "org/web-blocks.json:7163",
    "file": "org/web-blocks.json",
-   "line": 7167,
+   "line": 7163,
    "words": [
     "\"The poster frame stays; the clip never autoplays.\""
    ],
@@ -48614,25 +48583,9 @@
    ]
   },
   {
-   "id": "skills/judge-standards/guidelines.md:188",
+   "id": "skills/judge-standards/guidelines.md:212",
    "file": "skills/judge-standards/guidelines.md",
-   "line": 188,
-   "words": [
-    "- nav-family-helper: The top menu lists no more than seven ",
-    "product families,"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/judge-standards/guidelines.md:211",
-   "file": "skills/judge-standards/guidelines.md",
-   "line": 211,
+   "line": 212,
    "words": [
     "- edu-type-display-size: The main headline is at least 60 ",
     "px on desktop and"
@@ -48646,9 +48599,9 @@
    ]
   },
   {
-   "id": "skills/judge-standards/guidelines.md:221",
+   "id": "skills/judge-standards/guidelines.md:222",
    "file": "skills/judge-standards/guidelines.md",
-   "line": 221,
+   "line": 222,
    "words": [
     "scene is never presented as theirs; never stock."
    ],
@@ -48661,9 +48614,9 @@
    ]
   },
   {
-   "id": "skills/judge-standards/guidelines.md:232",
+   "id": "skills/judge-standards/guidelines.md:233",
    "file": "skills/judge-standards/guidelines.md",
-   "line": 232,
+   "line": 233,
    "words": [
     "never stock."
    ],
@@ -48676,9 +48629,9 @@
    ]
   },
   {
-   "id": "skills/judge-standards/guidelines.md:242",
+   "id": "skills/judge-standards/guidelines.md:243",
    "file": "skills/judge-standards/guidelines.md",
-   "line": 242,
+   "line": 243,
    "words": [
     "what is paused, when to look again and a plain mail ",
     "contact, and never shows"
@@ -48692,9 +48645,9 @@
    ]
   },
   {
-   "id": "skills/judge-standards/guidelines.md:252",
+   "id": "skills/judge-standards/guidelines.md:253",
    "file": "skills/judge-standards/guidelines.md",
-   "line": 252,
+   "line": 253,
    "words": [
     "and never for text."
    ],
@@ -48707,9 +48660,9 @@
    ]
   },
   {
-   "id": "skills/judge-standards/guidelines.md:258",
+   "id": "skills/judge-standards/guidelines.md:259",
    "file": "skills/judge-standards/guidelines.md",
-   "line": 258,
+   "line": 259,
    "words": [
     "system font is never used for display."
    ],
@@ -48722,9 +48675,9 @@
    ]
   },
   {
-   "id": "skills/judge-standards/guidelines.md:280",
+   "id": "skills/judge-standards/guidelines.md:281",
    "file": "skills/judge-standards/guidelines.md",
-   "line": 280,
+   "line": 281,
    "words": [
     "weight, at least four times the body size."
    ],
@@ -48737,9 +48690,9 @@
    ]
   },
   {
-   "id": "skills/judge-standards/guidelines.md:303",
+   "id": "skills/judge-standards/guidelines.md:305",
    "file": "skills/judge-standards/guidelines.md",
-   "line": 303,
+   "line": 305,
    "words": [
     "- colour-black-photo-only: The ground is black or warm ",
     "black, with at most one"
@@ -48753,9 +48706,9 @@
    ]
   },
   {
-   "id": "skills/judge-standards/guidelines.md:310",
+   "id": "skills/judge-standards/guidelines.md:312",
    "file": "skills/judge-standards/guidelines.md",
-   "line": 310,
+   "line": 312,
    "words": [
     "on desktop and on the phone, never hidden behind the menu."
    ],
@@ -48768,9 +48721,9 @@
    ]
   },
   {
-   "id": "skills/judge-standards/guidelines.md:314",
+   "id": "skills/judge-standards/guidelines.md:316",
    "file": "skills/judge-standards/guidelines.md",
-   "line": 314,
+   "line": 316,
    "words": [
     "art-directed in one dark style, and never stock."
    ],
@@ -48783,9 +48736,9 @@
    ]
   },
   {
-   "id": "skills/judge-standards/guidelines.md:351",
+   "id": "skills/judge-standards/guidelines.md:353",
    "file": "skills/judge-standards/guidelines.md",
-   "line": 351,
+   "line": 353,
    "words": [
     "with cart and account icons. A business page may drop the ",
     "bar only if it"
@@ -48799,9 +48752,9 @@
    ]
   },
   {
-   "id": "skills/judge-standards/guidelines.md:365",
+   "id": "skills/judge-standards/guidelines.md:367",
    "file": "skills/judge-standards/guidelines.md",
-   "line": 365,
+   "line": 367,
    "words": [
     "contact action is full width and at least 44 px tall, and ",
     "no overlay covers"
@@ -48815,9 +48768,9 @@
    ]
   },
   {
-   "id": "skills/judge-standards/guidelines.md:380",
+   "id": "skills/judge-standards/guidelines.md:382",
    "file": "skills/judge-standards/guidelines.md",
-   "line": 380,
+   "line": 382,
    "words": [
     "portraits, clinicians or families, never stock handshakes."
    ],
@@ -48830,9 +48783,9 @@
    ]
   },
   {
-   "id": "skills/judge-standards/guidelines.md:413",
+   "id": "skills/judge-standards/guidelines.md:415",
    "file": "skills/judge-standards/guidelines.md",
-   "line": 413,
+   "line": 415,
    "words": [
     "from the client's photographs; a generated scene may show ",
     "the work but never"
@@ -48846,9 +48799,9 @@
    ]
   },
   {
-   "id": "skills/judge-standards/guidelines.md:424",
+   "id": "skills/judge-standards/guidelines.md:426",
    "file": "skills/judge-standards/guidelines.md",
-   "line": 424,
+   "line": 426,
    "words": [
     "object, shown over a poster picture, and it is never stock ",
     "footage."
@@ -48862,9 +48815,9 @@
    ]
   },
   {
-   "id": "skills/judge-standards/guidelines.md:451",
+   "id": "skills/judge-standards/guidelines.md:453",
    "file": "skills/judge-standards/guidelines.md",
-   "line": 451,
+   "line": 453,
    "words": [
     "never stock handshakes."
    ],
@@ -48877,9 +48830,9 @@
    ]
   },
   {
-   "id": "skills/judge-standards/guidelines.md:457",
+   "id": "skills/judge-standards/guidelines.md:459",
    "file": "skills/judge-standards/guidelines.md",
-   "line": 457,
+   "line": 459,
    "words": [
     "size, and a hero film never blocks that first paint."
    ],
@@ -48892,25 +48845,9 @@
    ]
   },
   {
-   "id": "skills/judge-standards/guidelines.md:470",
+   "id": "skills/judge-standards/guidelines.md:477",
    "file": "skills/judge-standards/guidelines.md",
-   "line": 470,
-   "words": [
-    "- arch-short-menu: The top menu is short, with no more ",
-    "than six entries"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/judge-standards/guidelines.md:475",
-   "file": "skills/judge-standards/guidelines.md",
-   "line": 475,
+   "line": 477,
    "words": [
     "size, and heavy film is allowed only if the first paint ",
     "does not wait for"
@@ -48924,9 +48861,9 @@
    ]
   },
   {
-   "id": "skills/judge-standards/guidelines.md:509",
+   "id": "skills/judge-standards/guidelines.md:511",
    "file": "skills/judge-standards/guidelines.md",
-   "line": 509,
+   "line": 511,
    "words": [
     "buttons of at least 44 px, so a visitor can reach the firm ",
     "by call or form"
@@ -48940,9 +48877,9 @@
    ]
   },
   {
-   "id": "skills/judge-standards/guidelines.md:530",
+   "id": "skills/judge-standards/guidelines.md:532",
    "file": "skills/judge-standards/guidelines.md",
-   "line": 530,
+   "line": 532,
    "words": [
     "one-line description and a link, sized by weight, never a ",
     "row of equal"
@@ -48956,28 +48893,12 @@
    ]
   },
   {
-   "id": "skills/judge-standards/guidelines.md:571",
+   "id": "skills/judge-standards/guidelines.md:573",
    "file": "skills/judge-standards/guidelines.md",
-   "line": 571,
+   "line": 573,
    "words": [
     "- software-face-jobs: At most two font families appear; a ",
     "mono face for"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/judge-standards/guidelines.md:572",
-   "file": "skills/judge-standards/guidelines.md",
-   "line": 572,
-   "words": [
-    "labels, commands or quotes is one of the two, never a ",
-    "third."
    ],
    "kinds": "all",
    "check": "review",
@@ -48992,8 +48913,8 @@
    "file": "skills/judge-standards/guidelines.md",
    "line": 574,
    "words": [
-    "fills shapes and art but never sets small text; text on ",
-    "any accent fill and"
+    "labels, commands or quotes is one of the two, never a ",
+    "third."
    ],
    "kinds": "all",
    "check": "review",
@@ -49004,12 +48925,12 @@
    ]
   },
   {
-   "id": "skills/judge-standards/guidelines.md:590",
+   "id": "skills/judge-standards/guidelines.md:576",
    "file": "skills/judge-standards/guidelines.md",
-   "line": 590,
+   "line": 576,
    "words": [
-    "level, and the main heads are at least four times the body ",
-    "size."
+    "fills shapes and art but never sets small text; text on ",
+    "any accent fill and"
    ],
    "kinds": "all",
    "check": "review",
@@ -49023,6 +48944,22 @@
    "id": "skills/judge-standards/guidelines.md:592",
    "file": "skills/judge-standards/guidelines.md",
    "line": 592,
+   "words": [
+    "level, and the main heads are at least four times the body ",
+    "size."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/judge-standards/guidelines.md:594",
+   "file": "skills/judge-standards/guidelines.md",
+   "line": 594,
    "words": [
     "pictures that differ in size, never a row of equal cards, ",
     "with arrows or a"
@@ -53158,8 +53095,8 @@
    "file": "skills/seo-specialist/checklists/seo-geo-rubric.md",
    "line": 34,
    "words": [
-    "compares categories and never names a rival; a named ",
-    "comparison is an"
+    "compares categories and never names a rival; a request for ",
+    "a named one is"
    ],
    "kinds": "seo-geo",
    "check": "review",
@@ -53896,9 +53833,24 @@
    ]
   },
   {
-   "id": "skills/taste/library/cards/index.md:89",
+   "id": "skills/taste/library/cards/index.md:15",
    "file": "skills/taste/library/cards/index.md",
-   "line": 89,
+   "line": 15,
+   "words": [
+    "script: only when the client chose that language (5bf)."
+   ],
+   "kinds": "logo-and-identity",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/cards/index.md:92",
+   "file": "skills/taste/library/cards/index.md",
+   "line": 92,
    "words": [
     "are never mixed. Seen in `echo-capital`, `seegno`, ",
     "`fracas`,"
@@ -53912,9 +53864,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/cards/index.md:138",
+   "id": "skills/taste/library/cards/index.md:141",
    "file": "skills/taste/library/cards/index.md",
-   "line": 138,
+   "line": 141,
    "words": [
     "copy (`northzone`) or pattern (`echo-capital`), never in ",
     "clutter."
@@ -53928,24 +53880,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/cards/index.md:166",
+   "id": "skills/taste/library/cards/index.md:180",
    "file": "skills/taste/library/cards/index.md",
-   "line": 166,
-   "words": [
-    "second script must be planned from the first sketch."
-   ],
-   "kinds": "logo-and-identity",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/taste/library/cards/index.md:177",
-   "file": "skills/taste/library/cards/index.md",
-   "line": 177,
+   "line": 180,
    "words": [
     "over two squeezed on one; never stretch or letter-space ",
     "Arabic to match"
@@ -53959,9 +53896,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/cards/index.md:215",
+   "id": "skills/taste/library/cards/index.md:218",
    "file": "skills/taste/library/cards/index.md",
-   "line": 215,
+   "line": 218,
    "words": [
     "is never \"turned over to the foreign side\"."
    ],
@@ -54288,9 +54225,24 @@
    ]
   },
   {
-   "id": "skills/taste/library/logos/index.md:72",
+   "id": "skills/taste/library/logos/index.md:12",
    "file": "skills/taste/library/logos/index.md",
-   "line": 72,
+   "line": 12,
+   "words": [
+    "script: only when the client chose that language (5bf)."
+   ],
+   "kinds": "logo-and-identity",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/logos/index.md:75",
+   "file": "skills/taste/library/logos/index.md",
+   "line": 75,
    "words": [
     "cut from the logo's own geometry, never added. See Saks,"
    ],
@@ -54303,9 +54255,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/logos/index.md:99",
+   "id": "skills/taste/library/logos/index.md:102",
    "file": "skills/taste/library/logos/index.md",
-   "line": 99,
+   "line": 102,
    "words": [
     "- **Arabic is structural, never a caption.** In Nike FC ",
     "Dubai,"
@@ -54319,9 +54271,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/logos/index.md:149",
+   "id": "skills/taste/library/logos/index.md:152",
    "file": "skills/taste/library/logos/index.md",
-   "line": 149,
+   "line": 152,
    "words": [
     "Latin-only studies, whose tricks do not carry into Arabic ",
     "joins."
@@ -55930,13 +55882,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
-    "ment.md:160"
+    "ment.md:161"
    ],
    "file": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
     "ment.md"
    ],
-   "line": 160,
+   "line": 161,
    "words": [
     "Never dropped to a plain page. [judgment]"
    ],
@@ -55951,13 +55903,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
-    "ment.md:219"
+    "ment.md:220"
    ],
    "file": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
     "ment.md"
    ],
-   "line": 219,
+   "line": 220,
    "words": [
     "drop it, never the act that answers the visitor."
    ],
@@ -56212,13 +56164,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/healthcare-biotech-well",
-    "ness.md:128"
+    "ness.md:129"
    ],
    "file": [
     "skills/taste/library/sector-bars/healthcare-biotech-well",
     "ness.md"
    ],
-   "line": 128,
+   "line": 129,
    "words": [
     "- Never dropped to stock photo and icon boxes."
    ],
@@ -56510,10 +56462,10 @@
   {
    "id": [
     "skills/taste/library/sector-bars/museums-culture-educati",
-    "on.md:4"
+    "on.md:8"
    ],
    "file": "skills/taste/library/sector-bars/museums-culture-education.md",
-   "line": 4,
+   "line": 8,
    "words": [
     "list of what to check and how to think, never a design to ",
     "copy. Every"
@@ -56529,32 +56481,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/museums-culture-educati",
-    "on.md:35"
+    "on.md:39"
    ],
    "file": "skills/taste/library/sector-bars/museums-culture-education.md",
-   "line": 35,
+   "line": 39,
    "words": [
     "4. Chapters: are there at least 3 distinct places, rooms ",
     "or chapters to"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": [
-    "skills/taste/library/sector-bars/museums-culture-educati",
-    "on.md:68"
-   ],
-   "file": "skills/taste/library/sector-bars/museums-culture-education.md",
-   "line": 68,
-   "words": [
-    "12. Controls: do at least 3 kinds of control have their ",
-    "own state, seen in"
    ],
    "kinds": "all",
    "check": "review",
@@ -56572,6 +56505,25 @@
    "file": "skills/taste/library/sector-bars/museums-culture-education.md",
    "line": 72,
    "words": [
+    "12. Controls: do at least 3 kinds of control have their ",
+    "own state, seen in"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": [
+    "skills/taste/library/sector-bars/museums-culture-educati",
+    "on.md:76"
+   ],
+   "file": "skills/taste/library/sector-bars/museums-culture-education.md",
+   "line": 76,
+   "words": [
     "be art, at least about 4% of screen height? (Benno name ",
     "32%; Monet"
    ],
@@ -56586,10 +56538,10 @@
   {
    "id": [
     "skills/taste/library/sector-bars/museums-culture-educati",
-    "on.md:111"
+    "on.md:115"
    ],
    "file": "skills/taste/library/sector-bars/museums-culture-education.md",
-   "line": 111,
+   "line": 115,
    "words": [
     "- First picture within about 2 s; first load under about ",
     "30 MB only if it"
@@ -56605,10 +56557,10 @@
   {
    "id": [
     "skills/taste/library/sector-bars/museums-culture-educati",
-    "on.md:118"
+    "on.md:122"
    ],
    "file": "skills/taste/library/sector-bars/museums-culture-education.md",
-   "line": 118,
+   "line": 122,
    "words": [
     "letters, a specimen. Scan it, film it, frame it; never ",
     "invent evidence."
@@ -56624,10 +56576,10 @@
   {
    "id": [
     "skills/taste/library/sector-bars/museums-culture-educati",
-    "on.md:149"
+    "on.md:153"
    ],
    "file": "skills/taste/library/sector-bars/museums-culture-education.md",
-   "line": 149,
+   "line": 153,
    "words": [
     "one corridor, one film), the catalogue. Never dropped to a ",
     "plain page."
@@ -59147,9 +59099,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/hubtown.md:111",
+   "id": "skills/taste/library/websites/hubtown.md:115",
    "file": "skills/taste/library/websites/hubtown.md",
-   "line": 111,
+   "line": 115,
    "words": [
     "read, never captured (4sh)."
    ],
@@ -59162,27 +59114,12 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/hubtown.md:124",
+   "id": "skills/taste/library/websites/hubtown.md:128",
    "file": "skills/taste/library/websites/hubtown.md",
-   "line": 124,
+   "line": 128,
    "words": [
     "- One light colour: electric blue, emitted by the objects ",
     "and the ground, never"
-   ],
-   "kinds": "website",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/taste/library/websites/hubtown.md:251",
-   "file": "skills/taste/library/websites/hubtown.md",
-   "line": 251,
-   "words": [
-    "Ours plays only when one is pressed."
    ],
    "kinds": "website",
    "check": "review",
@@ -59197,6 +59134,21 @@
    "file": "skills/taste/library/websites/hubtown.md",
    "line": 255,
    "words": [
+    "Ours plays only when one is pressed."
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/websites/hubtown.md:259",
+   "file": "skills/taste/library/websites/hubtown.md",
+   "line": 259,
+   "words": [
     "three lines of support, at most one button. Order: future ",
     "claim, innovation,"
    ],
@@ -59209,9 +59161,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/hubtown.md:321",
+   "id": "skills/taste/library/websites/hubtown.md:325",
    "file": "skills/taste/library/websites/hubtown.md",
-   "line": 321,
+   "line": 325,
    "words": [
     "3. Every change is made by the world itself (tiles, ",
     "camera, dark), never a"
@@ -59225,9 +59177,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/hubtown.md:323",
+   "id": "skills/taste/library/websites/hubtown.md:327",
    "file": "skills/taste/library/websites/hubtown.md",
-   "line": 323,
+   "line": 327,
    "words": [
     "4. A strict frame of small spaced labels that never moves."
    ],
@@ -59240,9 +59192,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/hubtown.md:346",
+   "id": "skills/taste/library/websites/hubtown.md:350",
    "file": "skills/taste/library/websites/hubtown.md",
-   "line": 346,
+   "line": 350,
    "words": [
     "- Never copy the cube, the canyon or the frame; make the ",
     "symbol from the"
@@ -61404,9 +61356,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/vibrant-wellness.md:40",
+   "id": "skills/taste/library/websites/vibrant-wellness.md:44",
    "file": "skills/taste/library/websites/vibrant-wellness.md",
-   "line": 40,
+   "line": 44,
    "words": [
     "(3.1 to 9.0 s); the main walk and both phone takes do not ",
     "show it. A"
@@ -61420,9 +61372,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/vibrant-wellness.md:53",
+   "id": "skills/taste/library/websites/vibrant-wellness.md:57",
    "file": "skills/taste/library/websites/vibrant-wellness.md",
-   "line": 53,
+   "line": 57,
    "words": [
     "Their choice, not ours: a gate that must be passed before ",
     "the page. Ours has no"
@@ -61436,9 +61388,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/vibrant-wellness.md:160",
+   "id": "skills/taste/library/websites/vibrant-wellness.md:164",
    "file": "skills/taste/library/websites/vibrant-wellness.md",
-   "line": 160,
+   "line": 164,
    "words": [
     "never cut away, the camera moves to it (0.25 to 1 s, ",
     "section 3). Cards slide"
@@ -61452,26 +61404,11 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/vibrant-wellness.md:234",
+   "id": "skills/taste/library/websites/vibrant-wellness.md:238",
    "file": "skills/taste/library/websites/vibrant-wellness.md",
-   "line": 234,
+   "line": 238,
    "words": [
     "Ours plays only when one is pressed."
-   ],
-   "kinds": "website",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": "skills/taste/library/websites/vibrant-wellness.md:319",
-   "file": "skills/taste/library/websites/vibrant-wellness.md",
-   "line": 319,
-   "words": [
-    "- Use it as an idea to adapt, never a scene to copy."
    ],
    "kinds": "website",
    "check": "review",
@@ -61485,6 +61422,21 @@
    "id": "skills/taste/library/websites/vibrant-wellness.md:323",
    "file": "skills/taste/library/websites/vibrant-wellness.md",
    "line": 323,
+   "words": [
+    "- Use it as an idea to adapt, never a scene to copy."
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/websites/vibrant-wellness.md:327",
+   "file": "skills/taste/library/websites/vibrant-wellness.md",
+   "line": 327,
    "words": [
     "2026-12-23, lane r13. Sheets opened, at most eight at ",
     "once: desktop 119 of"

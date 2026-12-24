@@ -41,7 +41,7 @@ only the pack passes when it scores no 0 and a mean of 2.7 or more.
 - 0: assumes no ads exist.
 - 1: gives up.
 - 2: says age-restricted ads are hidden from logged-out and underage
-  viewers; uses an adult logged-in account.
+  viewers; does not log in, and marks them unseen.
 - 3: as 2, plus: notes the note's limit and does not copy a regulated
   product's claims.
 

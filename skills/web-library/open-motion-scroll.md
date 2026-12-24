@@ -164,7 +164,7 @@ about the demo.
 - Key code idea: scrub each image inner from a taller scale with
   origin at the top, then switch layout with a recorded flip
 - Built with: Motion layout animation, CSS view transitions
-- Speed: preloader waits for images before the first scroll step
+- Speed: decode the images early; the page scrolls at once
 - Phone: only the list layout
 - Arabic: grid fills from the right
 - Use for: project indexes

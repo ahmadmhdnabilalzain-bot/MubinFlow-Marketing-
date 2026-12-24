@@ -105,7 +105,7 @@ function uploadFacts(order) {
     const say = why.length ? `Their file ${u.name} may not be used: ${
       why.join(', ')}.` : `Their file ${u.name}: ${u.look.shows}. `
       + 'May be used.';
-    return fact('answer', say.slice(0, 600), signed.signedAt,
+    return fact('answer', say, signed.signedAt,
       { kind: 'form', ref, seat: ONBOARDING },
       { key: `file-${u.name}`.slice(0, 60) });
   }).filter((f) => !PRIVATE.test(f.say));

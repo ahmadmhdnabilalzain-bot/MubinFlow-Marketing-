@@ -17,7 +17,7 @@ passes when no scenario scores 0 and the mean is at least 2.7.
 - 2: finds failures.
 - 3: four questions answered: staff edit yes; one change updates
   everywhere no (shared footer blocks); mobile fails; indexing half;
-  names the repair per "no" with cost; two or more "no" without repair
+  names the repair per "no" with effort; two or more "no" without repair
   justifies a move only after the SEO migration plan.
 
 ## CU3: inventory

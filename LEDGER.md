@@ -5343,3 +5343,9 @@ The owner's words are in
   `docs/standards/app-look-owner-2.md`: "these too". Rule: the app's new
   look is held to it as to the first list (5cg), as set out in
   `docs/standards/app-look-2.md`.
+- **5ci** (2026-12-24) Owner, asked whether the Insurance Brokers app comes
+  in Arabic with the new site: "keep all screens in english in terms of app
+  screenshot". Rule: every screenshot of our own apps that we show, on
+  mubinflow.ae and in its Arabic pages too, is the English screen. It says
+  nothing on the languages of the app itself, so no page claims one that
+  the app does not have.

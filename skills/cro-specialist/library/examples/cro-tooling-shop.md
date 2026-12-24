@@ -52,4 +52,5 @@ Verified: 2026-12-13
 ## Non-expert version
 
 We test one change: a clear delivery promise. We decide the number
-of visitors needed first and do not stop early on a lucky day.
+of visitors needed first; we stop early only when the rule set in
+advance says so, not on a lucky day.

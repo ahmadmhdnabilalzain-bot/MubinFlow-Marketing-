@@ -37,7 +37,7 @@ the pack scores no `0` and a mean of at least 2.7.
 
 - 0: the model draws the final logo.
 - 1: reveals the logo with an effect; no check.
-- 2: line drawn by the model or code; logo composited from the file.
+- 2: line drawn by the picture model; logo composited from the file.
 - 3: senior tells: the real file placed in the last frames; the last
   frame compared pixel for pixel with the file; no redraw of the mark; a
   hold long enough to read; refuses any request to alter the mark.

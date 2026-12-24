@@ -141,7 +141,7 @@ range).
 ## Advanced methods
 
 1. Multiplicative decomposition on three years of monthly data to get
-   a seasonal index; hold out the last 6 months as a backtest.
+   a seasonal index; hold out the last 12 months as a backtest.
 2. Error band: use the backtest percentage error as the width of the
    range, and widen it when a moving holiday sits inside the window.
 3. Hijri alignment: index by days to Eid and Ramadan start as well as

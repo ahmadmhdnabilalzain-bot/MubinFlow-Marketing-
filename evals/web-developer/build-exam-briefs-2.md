@@ -75,7 +75,7 @@ an example or left out.
 - Tone: luxury. Slow, spare, quiet. Few words, large type, long
   pauses between sections.
 - Story: the burner is the hero object in a dark room; light rises
-  off the brass ring and a thread of smoke is drawn, not photographed;
+  off the brass ring and a thread of smoke is a generated plate;
   the lid lifts as the visitor scrolls.
 - Action: reserve a burner.
 
@@ -176,8 +176,8 @@ an example or left out.
   basket of 12 flatbreads AED 30; open 6 am to 3 pm, every day;
   pre-order for pick-up until 10 pm the day before.
 - Proof the business has: the menu and prices above, the hours, the
-  tannour and the pre-order rule. Plates may be drawn or rendered for
-  the brief, never stock photos.
+  tannour and the pre-order rule. Plates may be rendered or generated
+  for the brief, never stock photos.
 - Proof the business does not have: reviews, stars, press, awards,
   hygiene or food grades, customer counts, a halal or health claim,
   delivery partners. None may be invented.

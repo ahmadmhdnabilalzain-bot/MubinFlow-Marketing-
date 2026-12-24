@@ -60,13 +60,24 @@ function applyEdits(orderFile, order, write) {
   console.log(`EDITED ${(order.textEdits ?? []).length} recorded edits`);
 }
 
-/** `--asks <file>`: what a reviewer asked of the one page named. */
-export function asksOf(opts, names) {
-  if (!opts.asks) return undefined;
-  if (names.length !== 1) {
-    throw new Error('copy-pages: --asks is for one page');
+/** What a reviewer asked, by page: "## <page>" sections, or, for one
+ * page named, the whole text. */
+export function asksByPage(text, names) {
+  const parts = String(text).split(/^## +/m);
+  if (parts.length === 1) {
+    if (names.length !== 1) {
+      throw new Error('copy-pages: --asks for several pages needs a "## " '
+        + 'heading per page');
+    }
+    return { [names[0]]: text.trim() };
   }
-  return fs.readFileSync(opts.asks, 'utf8').trim();
+  const by = Object.fromEntries(parts.slice(1).map((s) => {
+    const [head, ...rest] = s.split('\n');
+    return [head.trim(), rest.join('\n').trim()];
+  }));
+  const lack = names.filter((n) => !by[n]);
+  if (lack.length) throw new Error(`copy-pages: no asks for ${lack}`);
+  return by;
 }
 
 export async function copyPagesCommand(orderFile, opts, io) {
@@ -97,8 +108,10 @@ export async function copyPagesCommand(orderFile, opts, io) {
     const scores = await reviewNamed({ ctx, f, order, orderFile, names });
     return console.log(`REVIEWED ${JSON.stringify(scores)}`);
   }
-  const asks = asksOf(opts, names);
+  const asks = opts.asks
+    ? asksByPage(fs.readFileSync(opts.asks, 'utf8'), names) : {};
   ctx.run = names;
-  await writeInTurn(names, (n) => writePage(ctx, f, n, true, asks), out);
+  await writeInTurn(names, (n) => writePage(ctx, f, n, true, asks[n]),
+    out);
   console.log(`WRITTEN ${names.length} pages: ${out}`);
 }

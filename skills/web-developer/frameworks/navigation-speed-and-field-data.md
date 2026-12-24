@@ -85,7 +85,8 @@ pages and how to see the field.
   LCP, INP and CLS) and load its attribution build: it names the LCP
   element, the time before it loads and renders, and the INP target
   and its phases. [S46119]
-- Send each metric once to your own endpoint or analytics with a short
+- Send each metric once to the site owner's analytics, never to us on a
+  client's site (4rz), with a short
   label: page, language, device class, navigation type, the scene tier
   shown (scene, reduced, video, poster), and the attribution fields.
   Keep it
@@ -112,4 +113,4 @@ pages and how to see the field.
 - Rules for speculation, if used, list at most two next pages and
   contain no state-changing URL; one analytics event per view.
 - A field report by tier and language exists, or the build file says
-  there is not yet enough traffic and names when it will be read.
+  there is not yet enough traffic and that the client reads it later.
