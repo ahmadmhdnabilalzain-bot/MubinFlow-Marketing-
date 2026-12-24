@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 21,
+   "rules": 20,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -7783,7 +7783,7 @@
   },
   {
    "id": "evals/managing-director/d36-questions-1.md",
-   "rules": 13,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "orders only if the client agreed in writing. Not an ",
@@ -9187,7 +9187,7 @@
   },
   {
    "id": "evals/media-generation/rubric.md",
-   "rules": 19,
+   "rules": 20,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "of at least 2.7. ⏎ - 2: words come from the renderer; at ",
@@ -9234,7 +9234,7 @@
   },
   {
    "id": "evals/motion-design/catalogue-questions.md",
-   "rules": 14,
+   "rules": 15,
    "kinds": "ugc-photo-video",
    "words": [
     "Expected answer: to 96 per cent scale (never more than 4 ",
@@ -9253,8 +9253,8 @@
    "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "nested scrollers or iframes keep native scroll. Never for ",
-    "a visitor ⏎ Expected answer: Word or line, never ",
+    "Expected answer: Nowhere: native scroll is read, never ",
+    "taken over, so the ⏎ Expected answer: Word or line, never ",
     "character; fade and rise or line"
    ],
    "check": "review",
@@ -9312,7 +9312,7 @@
   },
   {
    "id": "evals/motion-design/questions-2.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
     "height; a single hero fills at least 15 per cent of the ",
@@ -9328,12 +9328,12 @@
   },
   {
    "id": "evals/motion-design/questions-3.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "it (the Anthropic pages do not mention the API), ",
-    "resolution and length ⏎ Which route draws Arabic correctly ",
-    "in FFmpeg, and what must never be done"
+    "code (type, data charts, flat repeats; code never draws ",
+    "pictures or ⏎ it (the Anthropic pages do not mention the ",
+    "API), resolution and length"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9580,6 +9580,21 @@
    ]
   },
   {
+   "id": "evals/operations-manager/d17-questions.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "Key: Never new work: only a correction of our own error ",
+    "for safety or law;"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "evals/operations-manager/d36-questions.md",
    "rules": 4,
    "kinds": "all",
@@ -9690,11 +9705,12 @@
   },
   {
    "id": "evals/operations-manager/rubric-bar.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "- 0: starts the work now, or refuses without a plan. ⏎ ",
-    "hours worked unsigned (must be zero)."
+    "order at the owner's shown price, never a worked one; ",
+    "dates it with the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -10451,6 +10467,21 @@
    ]
   },
   {
+   "id": "evals/platform-specs/rubric-cu8.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "verified legal name; supply all three video orientations, ",
+    "never leaving"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "evals/platform-specs/rubric-w3.md",
    "rules": 5,
    "kinds": "all",
@@ -10805,11 +10836,11 @@
   },
   {
    "id": "evals/ppc-specialist/rubric-cu.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "social-campaigns",
    "words": [
-    "of at least 2.7. ⏎ factor for everyone; domain check; ",
-    "never holds a password; opening or"
+    "of at least 2.7. ⏎ Connect button, never asking the client ",
+    "to add us or set roles; two-"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -11833,7 +11864,7 @@
   },
   {
    "id": "evals/seo-specialist/d21-questions-d-1.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "seo-geo",
    "words": [
     "Expected: Generally at least 1 year; Change of Address ",
@@ -12399,12 +12430,12 @@
   },
   {
    "id": "evals/social-media-manager/d1-questions-2.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "social-content",
    "words": [
     "Why must an Arabic Pin title put its promise early? ⏎ ",
-    "Expected: No; public content must meet recommendation ",
-    "eligibility to reach"
+    "Expected: By the one Connect button, never asking the ",
+    "client to add a role;"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -13020,7 +13051,7 @@
    "rules": 1,
    "kinds": "ugc-photo-video",
    "words": [
-    "the rest priced; reserve never pays a round."
+    "new order paid first; the reserve never pays a round."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -13651,21 +13682,6 @@
    ]
   },
   {
-   "id": "evals/video-editing/questions-2.md",
-   "rules": 1,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "upscale; the master must be large enough (3840 x 2160) or ",
-    "the vertical"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "evals/video-editing/questions-3.md",
    "rules": 5,
    "kinds": "ugc-photo-video",
@@ -14060,8 +14076,8 @@
    "kinds": "website",
    "words": [
     "- at least three real product shots, screens or work ",
-    "samples made for ⏎ the brief (drawn, rendered or built; ",
-    "never stock photos, never a"
+    "samples made for ⏎ the brief (rendered, generated or ",
+    "built; never stock photos, never a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -14120,7 +14136,7 @@
   },
   {
    "id": "evals/web-developer/d4-questions-4.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "website",
    "words": [
     "Expected: Still poster: it must say the idea alone, serves ",
@@ -14699,8 +14715,8 @@
    "kinds": "website",
    "words": [
     "answer must name why the choice fits and why the others do ",
-    "not. ⏎ Swup) adds script for no gain; Next.js or SvelteKit ",
-    "hooks do not apply; a"
+    "not. GSAP is ⏎ Swup) adds script for no gain; Next.js or ",
+    "SvelteKit hooks do not apply; a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -28832,6 +28848,19 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/team-decide.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// neither seat settled it: it is held and said so, never ",
+    "dropped"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/team-decide.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/team-notice.ts",
    "rules": 1,
    "kinds": "all",
@@ -28855,7 +28884,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/form-kit.ts",
-    "packages/host-prod/tests/team-queue-races.test.ts"
+    "packages/host-prod/tests/team-decide.test.ts"
    ]
   },
   {
@@ -46690,7 +46719,7 @@
   },
   {
    "id": "skills/ai-search/geo-decision-test.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "seo-geo",
    "words": [
     "cent with at least two competitors above 50 per cent means ",
@@ -46885,8 +46914,8 @@
    "kinds": "seo-geo",
    "words": [
     "useful answers by a named staff member; do not astroturf. ",
-    "⏎ plain fact sheet the editor can check. Never pay for a ",
-    "place that is"
+    "⏎ fits the list, with a plain fact sheet the editor can ",
+    "check. Never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -65416,7 +65445,7 @@
   },
   {
    "id": "skills/cro-specialist/frameworks/arabic-rtl-evidence.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "website",
    "words": [
     "style guides leave gaps [S89]. Do not quote any \"Arabic ",
@@ -65798,7 +65827,7 @@
   },
   {
    "id": "skills/cro-specialist/frameworks/trust-and-social-proof.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "website",
    "words": [
     "Use when choosing what proof a page carries and where. Do ",
@@ -65848,8 +65877,8 @@
    "rules": 1,
    "kinds": "website",
    "words": [
-    "of visitors needed first and do not stop early on a lucky ",
-    "day."
+    "of visitors needed first; we stop early only when the rule ",
+    "set in"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -65885,6 +65914,20 @@
     "page; do not send an Arabic query to an English page. ⏎ ",
     "and the code they gave; do not send to a generic home ",
     "page."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/cro-specialist/library/f5/experiment-qa.md",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "in the sheet (12 per arm at most)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -68014,9 +68057,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "door is at most 4 days. Show the date on the product page ",
-    "and in the ⏎ offers must follow the festival's rules if ",
-    "registering."
+    "Roast to door is at most 4 days. Show the date on the ",
+    "product page and ⏎ offers must follow the festival's rules ",
+    "if registering."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -96447,7 +96490,7 @@
    "words": [
     "Arabic term is never a translated English term. [S85] ⏎ 6. ",
     "Arabic copy is written in Arabic from the brief, never ",
-    "machine-translated;"
+    "machine"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -96490,7 +96533,7 @@
   },
   {
    "id": "skills/seo-specialist/frameworks/clusters-eeat.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "seo-geo",
    "words": [
     "5. Demand test before writing a spoke [judgment]: it ",
@@ -97487,24 +97530,6 @@
    ]
   },
   {
-   "id": [
-    "skills/seo-specialist/library/s3/research-example-hamsa-",
-    "cooling.md"
-   ],
-   "rules": 1,
-   "kinds": "seo-geo",
-   "words": [
-    "- Why not BigQuery: history under two years and the volume ",
-    "do not"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/seo-specialist/library/s3/scaled-content-policy.md",
    "rules": 10,
    "kinds": "seo-geo",
@@ -97605,8 +97630,8 @@
    "kinds": "seo-geo",
    "words": [
     "or the web-developer runs these settings from your written ",
-    "spec. Never ⏎ tool; never send client personal data to ",
-    "them."
+    "spec. Never ⏎ maker's key to the tool, and never send ",
+    "client personal data."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -97681,7 +97706,7 @@
   },
   {
    "id": "skills/seo-specialist/playbooks/hreflang-pairs.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "seo-geo",
    "words": [
     "showing, and that is lost Arabic traffic the client may ",
@@ -97859,7 +97884,7 @@
   },
   {
    "id": "skills/seo-specialist/playbooks/multilingual-seo.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "seo-geo",
    "words": [
     "only when the business runs separate legal entities or ",
@@ -98179,8 +98204,8 @@
    "kinds": "seo-geo",
    "words": [
     "and plural. Search the results for each variant; do not ",
-    "assume Google ⏎ (5) keep a variant only if it shows ",
-    "impressions or a distinct results page."
+    "assume Google ⏎ check is the client's team's); (5) keep a ",
+    "variant only if it shows"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106655,7 +106680,7 @@
   },
   {
    "id": "skills/web-developer/frameworks/motion-design.md",
-   "rules": 23,
+   "rules": 24,
    "kinds": "website",
    "words": [
     "attention. Refuse it on a paid landing page. [judgment] ⏎ ",
@@ -106674,7 +106699,7 @@
     "skills/web-developer/frameworks/navigation-speed-and-fie",
     "ld-data.md"
    ],
-   "rules": 12,
+   "rules": 13,
    "kinds": "website",
    "words": [
     "- Never add an `unload` listener. Use `pagehide`, which ",
@@ -106800,7 +106825,7 @@
   },
   {
    "id": "skills/web-developer/frameworks/responsive-layout.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "website",
    "words": [
     "[judgment] Never one per device model. ⏎ phone screen, as ",
@@ -108496,7 +108521,7 @@
   },
   {
    "id": "skills/web-developer/library/floor/guidelines-consumer.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "Made by the floor-guidelines step from the floor study ",
@@ -108712,12 +108737,12 @@
     "skills/web-developer/library/floor/guidelines-interiors-",
     "architecture.md"
    ],
-   "rules": 3,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "Made by the floor-guidelines step from the floor study ",
-    "files, never by hand. ⏎ - **arch-short-menu** ",
-    "(navigation): The top menu is short, with no more than six"
+    "files, never by hand. ⏎ phone size, and heavy film is ",
+    "allowed only if the first paint does not wait"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -109301,7 +109326,7 @@
   },
   {
    "id": "skills/web-developer/library/m13/technique-choice.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "website",
    "words": [
     "award site\" and you must pick the cheapest technique that ",
@@ -109397,7 +109422,7 @@
   },
   {
    "id": "skills/web-developer/library/rich/playbook-3d-configurator.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "website",
    "words": [
     "is the best way to choose, never the only one. A launch ",
@@ -109746,12 +109771,12 @@
   },
   {
    "id": "skills/web-developer/library/w1/3d-menu-site.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "website",
    "words": [
     "dish only when its shape sells it (a whole fish, a layered ",
-    "dessert, a ⏎ never invented. Shiny sauces and steam are ",
-    "shader work, not geometry."
+    "dessert, a ⏎ never invented. Shine comes from the model's ",
+    "materials; steam is a generated"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110333,12 +110358,12 @@
     "skills/web-developer/library/w3/weight-ledger-from-teard",
     "owns.md"
    ],
-   "rules": 4,
+   "rules": 5,
    "kinds": "website",
    "words": [
-    "MB. [S724] Do not copy that: the budget above stands for ",
-    "client sites. ⏎ Rule: KTX2 at 4096 on a side is still ",
-    "large; 2048 at most, and one"
+    "and holds nothing back: never a screen that makes the ",
+    "visitor wait. **Trap**: ⏎ MB. [S724] Do not copy that: the ",
+    "budget above stands for client sites."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110623,8 +110648,8 @@
    "kinds": "website",
    "words": [
     "graphic-designer) and wait. Never fill a gap with your own ",
-    "claim: ⏎ template on the client's existing platform when ",
-    "the page must sit"
+    "claim: ⏎ designed for them (4tj) on the client's existing ",
+    "platform when the page must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110667,11 +110692,12 @@
   },
   {
    "id": "skills/web-developer/playbooks/no-code-and-cms-builds.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "website",
    "words": [
     "WordPress, Framer or Shopify, and design must reach the ⏎ ",
-    "and staff must edit often. [judgment]"
+    "- Reuse an existing section when it fits and staff must ",
+    "edit often;"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -111020,6 +111046,23 @@
     "At least three. Grade: observed (rests on a looked line), ",
     "inferred ⏎ (state the rule), assumed (few, never high ",
     "alone). Weight: high,"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": [
+    "skills/web-developer/templates/blender-products-starter/",
+    "LICENCE.md"
+   ],
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "They are build-test stand-ins and never ship (5bc, 5bd)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -111402,7 +111445,7 @@
   },
   {
    "id": "skills/web-developer/tools.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "website",
    "words": [
     "calculated metrics. Register a parameter as a dimension ",
@@ -111650,11 +111693,12 @@
   },
   {
    "id": "skills/web-library/open-motion-grid.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "Read from published source code (public repositories), ",
-    "never from a"
+    "never from a ⏎ - Speed: decode the images early; the page ",
+    "is never held for them"
    ],
    "check": "review",
    "reasonKey": "guidance",

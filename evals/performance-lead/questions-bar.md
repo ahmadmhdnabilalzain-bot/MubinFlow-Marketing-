@@ -205,15 +205,15 @@ File: checklists/agency-vendor-contract.md
 ### Q25
 Who should own the ad accounts, and why?
 
-Expected: The client, with the agency as admin, so an exit is clean and data
-  and history stay with the client.
+Expected: The client; we work through the one Connect button and ask for no
+  admin role, so an exit is clean and data and history stay with the client.
 
 File: checklists/agency-vendor-contract.md
 
 ### Q26
 What VAT rate shows on agency fees and re-billed media?
 
-Expected: The standard 5 per cent where it applies, on a tax invoice; the tax
+Expected: None on our fees: the agency charges no VAT. The client's tax
   adviser, not the pack, confirms foreign platform invoice treatment.
 
 File: checklists/agency-vendor-contract.md

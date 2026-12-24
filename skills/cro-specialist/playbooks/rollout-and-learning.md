@@ -24,13 +24,14 @@ the shipped page, `optimisation-plan` for what is next.
    - Flat: keep the simpler version or the cheaper to maintain; `repeat`
      only if the sample could not see the planned effect.
    - Any guardrail breach: do not ship; investigate.
-3. Hand to the web-developer a clean implementation of the winner
-   (not the test code). Done when the production page matches the
-   winning variant in every language of the site and on mobile.
-4. Monitor for two weeks after launch: the metric should hold near
-   the tested level; a test effect that vanishes is often novelty or
-   regression to the mean [judgment]. A large measured lift will
-   usually shrink in rollout; plan on a smaller one [judgment].
+3. Hand the client's developer the winner written out cleanly (not the
+   test code). Done when the production page matches the winning variant
+   in every language of the site and on mobile.
+4. The client's team reads two weeks of figures after launch: the metric
+   should hold near the tested level; a test effect that vanishes is
+   often novelty or regression to the mean [judgment]. A large measured
+   lift will usually shrink in rollout; plan on a smaller one
+   [judgment].
 5. Update dependents: ads that pointed to the old page, the
    `landing-page-spec`, copy and design assets; tell the client if its
    own emails link to the old page (we write none).

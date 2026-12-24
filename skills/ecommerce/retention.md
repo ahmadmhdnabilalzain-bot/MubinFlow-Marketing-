@@ -34,8 +34,9 @@ retention-uninstalls.md.
 3. **Loyalty**: points or tiers only when order frequency is naturally
    high; otherwise a repeat-purchase coupon is cheaper. [judgment]
 4. **Post-purchase content**: brew guides, usage tips.
-5. **Referral**: give both sides a credit; cap the credit at the first
-   order margin.
+5. **Referral**: give both sides a credit; cap both sides together at 60
+   per cent of first-order contribution
+   ([referral](referral-and-affiliate.md)).
 
 ## The arithmetic
 

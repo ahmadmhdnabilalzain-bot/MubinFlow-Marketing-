@@ -15,6 +15,7 @@ import { openCall } from './paid-job.mjs';
 import { composeStep } from './picture-composed.mjs';
 import { excused, isOutage } from './picture-outage.mjs';
 import { otherModels } from './picture-models.mjs';
+import { asksClient, freshRead, roadLine } from './second-read.mjs';
 
 const makes = (order, step) => (order.records ?? []).filter((r) =>
   r.artifact === step && r.kind === 'make');
@@ -161,10 +162,33 @@ async function otherWays(ctx, points) {
     file, step, rec, flow, rec.round) }, points);
 }
 
+/** Refused twice: the shared fresh read picks the road the next maker is
+ * told, or the question only the client can answer (LEDGER 4er). */
+async function afterSecond(ctx, points) {
+  const { file, step, deps } = ctx;
+  if (!deps.secondRead) return otherWays(ctx, points);
+  const order = readOrder(file);
+  const had = (order.approvals ?? []).find((a) => a.kind === 'second-read'
+    && a.artifact === step);
+  let choice = had;
+  if (!had) {
+    ({ choice } = await freshRead({ artifact: step, order,
+      seat: 'creative-director', reasons: points, ask: deps.secondRead,
+      root: deps.root, job: ctx.jobNumber }));
+    writeOrderFile(file, order);
+  }
+  if (choice.road === 'ask-client' && !had?.answer) {
+    return { ok: false, code: 'failed', message: asksClient(choice) };
+  }
+  const line = had?.answer ? `The client answered "${had.words}": ${
+    had.answer}` : roadLine('creative-director', choice);
+  return otherWays(ctx, [line, ...points]);
+}
+
 /** `ctx`: { file, step, order, made, review, flow, jobNumber, deps,
  * sign }; `sign(made)` signs the step as the director's seat does. */
 export async function afterChanges(ctx) {
   const points = pointsOf(ctx.review);
-  return roundOf(ctx.order, ctx.step) < 2 ? remake(ctx, points)
-    : otherWays(ctx, points);
+  if (roundOf(ctx.order, ctx.step) < 2) return remake(ctx, points);
+  return afterSecond(ctx, points);
 }

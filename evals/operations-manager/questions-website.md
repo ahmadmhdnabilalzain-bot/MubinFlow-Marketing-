@@ -51,6 +51,6 @@ about speed data?
 
 Expected answer: no. The client's approval is the release (`LEDGER.md`
 4a); the note says "ready for the client's approval". No field speed
-data exists at launch: write `held: no field data` and date a 28-day
-review.
+data exists at launch: write `held: no field data`; we set no later review
+of a delivered site.
 File: `website-launch-signoff.md`

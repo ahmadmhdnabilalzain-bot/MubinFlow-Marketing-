@@ -89,7 +89,7 @@ Open every budget with these lines, so a later reader can repeat it:
 - Exceptions: each names the user value, the measured cost and the
   fallback. No exception without all three. [judgment]
 - Regression owner: an agent id, never a person, who re-measures
-  after each release and after any tag change.
+  before each handover, and after release on our own site only (4rz).
 
 Before quoting any threshold, re-read the official Core Web Vitals
 page; the metric set evolves, and the page defines "good" as the
@@ -141,8 +141,8 @@ element so the heavy scene cannot become it. [judgment]
    background, chat widget, three pixels), show the cost in
    milliseconds and ask which third-party item to drop; motion and depth
    are optimised, never dropped (4xp). Never silently exceed.
-4. Re-measure in field data after two weeks of traffic; the lab number
-   is a forecast.
+4. The lab number is a forecast. Re-measure in field data after two
+   weeks on our own site; on a client's, hand them the method (4rz).
 
 ## When the standard move is wrong
 

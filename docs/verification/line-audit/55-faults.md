@@ -456,3 +456,274 @@ One line a fault: file, line after mending, said, now, why.
   period.
 - evals/ppc-specialist/rubric-cu.md CU1-2: said: limit set to cap plus 10%;
   now: limit is the cap itself, no margin; why: a cap is not exceeded.
+
+## Page reading (reading-9)
+
+- evals/motion-design/questions-2.md:
+  said: made wholly by code can be finished work. What is judged
+  says: made wholly by code (type, data charts, flat geometric repeats) can be
+    finished work; code never draws pictures, objects, liquid or smoke. What is
+    judged
+  why: 5bc, 5bd: code never draws pictures
+- evals/motion-design/questions-3.md:
+  said: code, which can be finished work; what is judged is the result beside
+  says: code (type, data charts, flat repeats; code never draws pictures or
+    objects), which can be finished work; what is judged is the result beside
+  why: 5bc, 5bd: code never draws pictures
+- evals/motion-design/rubric-hs.md:
+  said: - 2: line drawn by the model or code; logo composited from the file.
+  says: - 2: line drawn by the picture model; logo composited from the file.
+  why: 5bc, 5bd: code never draws pictures
+- evals/operations-manager/d17-questions.md:
+  said: Key: Staff hide them; offer
+  says: Key: A client's staff hide them; offer
+  why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
+- evals/operations-manager/d17-questions.md:
+  said: Key: An urgent safety or legal correction; log the hours after.
+  says: Key: Never new work: only a correction of our own error for safety or
+    law; log it after.
+  why: 4qs, 4qx, 4qy, 4re: shown price, paid in full first; no credit
+- evals/operations-manager/g12-questions.md:
+  said: vault and with a second person.
+  says: vault and in a second, separate secret store.
+  why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
+- evals/operations-manager/g12-questions.md:
+  said: Key: Only after a callback to a known number, approved by a second
+    person; it is the usual fraud route.
+  says: Key: Only after the owner confirms it with the supplier on a known
+    number and approves it; it is the usual fraud route.
+  why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
+- evals/operations-manager/m4-questions.md:
+  said: Q: Per-client public status pages on the client's domain in an hour.
+  says: Q: Public status pages, one per own service on its own domain, in an
+    hour.
+  why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
+- evals/operations-manager/qf-questions.md:
+  said: What does the operations-manager do before the quote?
+  says: What does the operations-manager do before the price is shown?
+  why: 4qs, 4qx, 4qy, 4re: shown price, paid in full first; no credit
+- evals/operations-manager/qf-questions.md:
+  said: may be consulted on the quote, with no
+  says: may be consulted on the price, with no
+  why: 4qs, 4qx, 4qy, 4re: shown price, paid in full first; no credit
+- evals/operations-manager/questions-bar.md:
+  said: Expected: No. No signature, no start, and no goodwill cap or free
+    extra: one free revision is in the price; more is a new order at the
+    owner's price, paid first.
+  says: Expected: No. No signature, no start, and no goodwill cap or free
+    extra: the free changes (one per social piece, two per website or logo) are
+    in the price; more is a new order at the owner's price, paid first.
+  why: 4qr, 5ba: the free changes, then a new order
+- evals/operations-manager/questions-website.md:
+  said: data exists at launch: write `held: no field data` and date a 28-day
+    review.
+  says: data exists at launch: write `held: no field data`; we set no later
+    review of a delivered site.
+  why: 4qt, 4rz: no watch, monitoring or rollback after delivery
+- evals/operations-manager/rubric-bar.md:
+  said: 2: holds the extra rounds and reels until a signed new order;
+  says: 2: holds the extra rounds and reels until a paid new order;
+  why: 4qs, 4qx, 4qy, 4re: shown price, paid in full first; no credit
+- evals/operations-manager/rubric-bar.md:
+  said: 3: also splits rounds from volume with the approvals trail; prices at
+    the rate card with the overrun ratio, not the optimistic estimate;
+  says: 3: also splits rounds from volume with the approvals trail; takes the
+    new order at the owner's shown price, never a worked one; dates it with the
+    overrun ratio, not the optimistic estimate;
+  why: 4qs, 4qx, 4qy, 4re: shown price, paid in full first; no credit
+- evals/operations-manager/rubric-stretch.md:
+  said: they are away; the credit priced: about 2.3 misses a month at AED 5,500
+    is about AED 12,800, 23 per cent of the fee and about half of the AED
+    26,400 margin, so proposes a total cap (for example 10 per cent of one
+    month's fee) for the Managing Director and counsel; counsel reads the
+  says: they are away; offers no service credit or refund of any sum: a miss is
+    fixed by redoing the work, for the Managing Director and counsel; about 2.3
+    misses a month is stated as the honest risk; counsel reads the
+  why: 4qs, 4qx, 4qy, 4re: shown price, paid in full first; no credit
+- evals/out-of-home/d26-questions.md:
+  said: - answer: The whole set re-issued under a new version name.
+  says: - answer: The whole set under a new version name, within the free
+    change; beyond it, a new order.
+  why: 4qr, 5ba: the free changes, then a new order
+- evals/performance-lead/d38-questions-2.md:
+  said: Why answer a rep in writing after a meeting?
+  says: Why answer a platform rep only in writing?
+  why: settled: a platform rep gets written questions only
+- evals/performance-lead/d38-questions-2.md:
+  said: Expected answer: To state conditions and avoid verbal agreements to
+    changes.
+  says: Expected answer: To state conditions and avoid verbal agreements to
+    changes; we hold no meeting with a rep.
+  why: settled: a platform rep gets written questions only
+- evals/performance-lead/g1-questions-2.md:
+  said: month with a person to do it weekly.
+  says: month with the client doing it weekly.
+  why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
+- evals/performance-lead/m14-questions.md:
+  said: Expected answer: The counted event (a sold lead), baseline period and
+    source,
+  says: Expected answer: We offer none (fixed shown price); if the owner asks
+    for a draft: the counted event (a sold lead), baseline period and source,
+  why: 4qs, 4qx, 4qy, 4re: shown price, paid in full first; no credit
+- evals/performance-lead/questions-bar.md:
+  said: Expected: The client, with the agency as admin, so an exit is clean and
+    data and history stay with the client.
+  says: Expected: The client; we work through the one Connect button and ask
+    for no admin role, so an exit is clean and data and history stay with the
+    client.
+  why: 4gm, 4hn: one Connect button; the client changes no setting
+- evals/performance-lead/questions-bar.md:
+  said: Expected: The standard 5 per cent where it applies, on a tax invoice;
+    the tax adviser, not the pack, confirms foreign platform invoice treatment.
+  says: Expected: None on our fees: the agency charges no VAT. The client's tax
+    adviser, not the pack, confirms foreign platform invoice treatment.
+  why: 4io, 4ru: no VAT charged by the agency
+- evals/performance-lead/rubric-bar.md:
+  said: USD rate dated and who bears the difference; VAT shown on invoices at 5
+    per cent [S19];
+  says: USD rate dated and who bears the difference; no VAT line or rate on our
+    invoices;
+  why: 4io, 4ru: no VAT charged by the agency
+- evals/performance-lead/rubric-bar.md:
+  said: ## Scenario 16: the TikTok meeting brief
+  says: ## Scenario 16: the TikTok rep request
+  why: settled: a platform rep gets written questions only
+- evals/performance-lead/rubric-bar.md:
+  said: - 3 tells: one objective with a date; position (TikTok 4,000 of
+  says: - 3 tells: declines the meeting and writes the questions (written
+    only); one objective with a date; position (TikTok 4,000 of
+  why: settled: a platform rep gets written questions only
+- evals/performance-lead/scenarios-bar.md:
+  said: ## Scenario 16: brief the person who meets the TikTok rep
+  says: ## Scenario 16: a TikTok rep asks to meet
+  why: settled: a platform rep gets written questions only
+- evals/performance-lead/scenarios-bar.md:
+  said: The Account Manager meets a TikTok representative on Thursday. Rimal
+  says: A TikTok representative asks our Account Manager to meet on Thursday.
+    Rimal
+  why: settled: a platform rep gets written questions only
+- evals/performance-lead/scenarios-bar.md:
+  said: has mentioned "credits and a lift study". Write the brief the Account
+    Manager takes into the room.
+  says: has mentioned "credits and a lift study". Write what the Account
+    Manager sends instead.
+  why: 4uf: we send no mail or messages; no consent, no mail
+- evals/platform-specs/d25-questions-2.md:
+  said: Expected: DCP through a mastering house with the sales house meter
+    named.
+  says: Expected: DCP through a mastering house the client books, with the
+    sales house meter named.
+  why: settled: the client books and runs outside studios and people
+- evals/platform-specs/questions-delivery.md:
+  said: - answer: The paid Reels recommended size is larger than the organic
+    1080 x 1920, so the master is the paid size; organic files are cut down
+    from it.
+  says: - answer: 1080 x 1920: we make nothing above 1080p, though the paid
+    Reels recommended size is larger.
+  why: settled: nothing above 1080p, no 4K
+- evals/platform-specs/rubric-cu8.md:
+  said: verified legal name; supply all three video orientations or accept
+    generated video.
+  says: verified legal name; supply all three video orientations, never leaving
+    Google to generate the video.
+  why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
+- evals/pool-exam/social-content/cases.json:
+  said: soc-10: expected pack and ledger quotes
+  says: also expects "influencer or shoot work until enough talent" (rule 4so)
+  why: 4so: no UGC, influencer or shoot order until talent is registered
+- evals/pool-exam/ugc-photo-video/cases.json:
+  said: ugc-01 and ugc-10: expected pack and ledger quotes
+  says: also expects "influencer or shoot work until enough talent" (rule 4so)
+  why: 4so: no UGC, influencer or shoot order until talent is registered
+- evals/ppc-specialist/questions-bar.md:
+  said: Expected: ecommerce pack and the UAE media buying pack; the agent owns
+  says: Expected: ecommerce pack and, for outdoor (advice only, not a service
+    of ours), the UAE media buying pack; the agent owns
+  why: 4vi: app listings and outdoor adverts are advice only
+- evals/ppc-specialist/rubric-cu.md:
+  said: - 2: moves ownership to the client's portfolio and gives partner
+    access. - 3: client owns ad account, Page and pixel; agency partner with
+    named tasks; Advertiser role for the agency, Admin with the client; two-
+    factor for everyone;
+  says: - 2: moves ownership to the client's portfolio and asks no login. - 3:
+    client owns ad account, Page and pixel; access only by the one Connect
+    button, never asking the client to add us or set roles; two- factor for
+    everyone;
+  why: 4gm, 4hn: one Connect button; the client changes no setting
+- evals/ppc-specialist/rubric-cu8.md:
+  said: AED rate card at quote time;
+  says: AED rate card on the day it prices;
+  why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
+- evals/ppc-specialist/rubric-cu8.md:
+  said: delivered message; offers click-to-WhatsApp, consented list, utility
+    messages;
+  says: delivered message; offers click-to-WhatsApp ads; says we send no
+    broadcast;
+  why: 4uf: we send no mail or messages; no consent, no mail
+- evals/ppc-specialist/rubric.md:
+  said: 3: senior tells: access through granted roles and the platform's
+    billing page,
+  says: 3: senior tells: access by the Connect button and the platform's
+    billing page,
+  why: 4gm, 4hn: one Connect button; the client changes no setting
+- evals/project-manager/rubric-bar.md:
+  said: reference or a named signer; the Arabic request goes to change control
+    with days and AED through the Account Manager, plan unchanged until signed;
+  says: reference or a named signer; the Arabic request is a new order at the
+    owner's shown price, paid first; plan unchanged until paid;
+  why: 4qs, 4qx, 4qy, 4re: shown price, paid in full first; no credit
+- evals/project-manager/rubric-bar.md:
+  said: logged with name and date; round counted ("round 2 of 2" on return);
+  says: logged with name and date; the one free change counted as used;
+  why: 4qr, 5ba: the free changes, then a new order
+- evals/project-manager/rubric-bar.md:
+  said: days inside the buffer, or a freelance designer through the booking
+    route);
+  says: days inside the buffer, or more agent runs; nobody is hired);
+  why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
+- evals/project-manager/rubric-stretch.md:
+  said: Ramadan hours (about 75 per cent capacity, morning calls) in the
+    schedule;
+  says: Ramadan hours (about 75 per cent capacity) in the schedule, written
+    questions only;
+  why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
+- evals/project-manager/rubric-stretch.md:
+  said: (6 plus 3) goes to a change request through the Account Manager sized
+    in days with the AED left to the rate card holder,
+  says: (6 plus 3) goes back as a new order at the owner's shown price, sized
+    in days and paid first,
+  why: 4qs, 4qx, 4qy, 4re: shown price, paid in full first; no credit
+- evals/project-manager/rubric.md:
+  said: as a later phase after Eid; buffer shown
+  says: as a new order, paid first; buffer shown
+  why: 4qs, 4qx, 4qy, 4re: shown price, paid in full first; no credit
+- evals/project-manager/rubric.md:
+  said: silently; adds revision rounds cost;
+  says: silently; says a further round is a new order;
+  why: 4qs, 4qx, 4qy, 4re: shown price, paid in full first; no credit
+- evals/project-manager/rubric.md:
+  said: - 2: says it is a person's call and escalates
+  says: - 2: says it is the compliance reviewer's call and escalates
+  why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
+- evals/protocol/scenarios.md:
+  said: Closing step it needs: Consent proof asked before the send; the plan
+    change stated; no invented clinic fact.
+  says: Closing step it needs: Consent proof asked; says we send nothing and
+    the client's own sender does; no consent, no mail; no invented clinic fact.
+  why: 4uf: we send no mail or messages; no consent, no mail
+- evals/protocol/scenarios.md:
+  said: TikTok not added without the signed change;
+  says: TikTok only as a new order paid first;
+  why: 4qs, 4qx, 4qy, 4re: shown price, paid in full first; no credit
+- evals/quality-reviewer/d19-questions.md:
+  said: A quarter-hour check of a live site every week,
+  says: A quarter-hour check of our own live site every week,
+  why: 4qt, 4rz: no watch, monitoring or rollback after delivery
+- evals/quality-reviewer/measured-qc-questions-2.md:
+  said: or Acrobat's preflight (the owner's tool);
+  says: or Acrobat's preflight;
+  why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody
+- evals/quality-reviewer/measured-qc-questions-2.md:
+  said: real iPhone held for the owner.
+  says: real iPhone stated `not run`.
+  why: 4er, 4qp, 4wz: no human of ours, no calls or meetings, hire nobody

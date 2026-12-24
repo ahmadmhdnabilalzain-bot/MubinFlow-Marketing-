@@ -86,7 +86,7 @@
   ]},
   {"file":
    "content-that-gets-cited.md",
-   "hash":"cd0813b997",
+   "hash":"e3e43a5cfe",
    "tags":[
    "pages","s12201","content","google","sourcing","answer","brief",
    "facts"
@@ -148,7 +148,7 @@
   ]},
   {"file":
    "geo-decision-test.md",
-   "hash":"96646b37e5",
+   "hash":"2d44f5aa52",
    "tags":[
    "questions","verdicts","prompt","invest","pilot","search","test",
    "answer"
@@ -197,7 +197,7 @@
   ]},
   {"file":
    "paid-in-answers.md",
-   "hash":"100c80bed2",
+   "hash":"de638ee5b9",
    "tags":[
    "page","campaign","client","answers","budget","conversion","listed",
    "overviews"
@@ -372,7 +372,7 @@
   ]},
   {"file":
    "third-party-citations.md",
-   "hash":"d8127acfdb",
+   "hash":"55fa9c5c38",
    "tags":[
    "link","placements","list","brief","cited","directories","judgment",
    "answers"
@@ -382,12 +382,12 @@
    [18,2,"Method"],
    [42,2,"Choosing"],
    [58,2,"Roundups and comparison posts"],
-   [78,2,"Link and mention rules read from Google, 2026-12-14"],
-   [96,2,"Advanced methods"],
-   [115,2,"More Choosing"],
-   [127,2,"More traps"],
-   [134,2,"Rules"],
-   [143,2,"Failure modes"]
+   [79,2,"Link and mention rules read from Google, 2026-12-14"],
+   [97,2,"Advanced methods"],
+   [116,2,"More Choosing"],
+   [128,2,"More traps"],
+   [135,2,"Rules"],
+   [144,2,"Failure modes"]
   ]}
  ]},
  {"dir":"playbooks","files":[

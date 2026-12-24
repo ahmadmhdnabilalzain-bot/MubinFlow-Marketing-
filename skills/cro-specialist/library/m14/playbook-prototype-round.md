@@ -51,8 +51,8 @@ the test cannot say, and the next step. Attach the task script.
 - [ ] Arabic and English were tested on a phone where both exist.
 - [ ] No person was contacted or recorded.
 - [ ] The limits and the next step are written.
-- [ ] No claim that the design "will convert"; only that users
-      completed the tasks.
+- [ ] No claim that the design "will convert"; only that the model runs
+  completed the tasks.
 
 ## Choosing
 

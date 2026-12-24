@@ -11,6 +11,9 @@ loading; a mascot that follows the pointer; a configurator dial).
 Video for real footage and for anything over about 250 KB of Lottie.
 [judgment]
 
+We author no mascot, illustration, smoke or logo symbol as vector
+shapes (5bd, 4sf): those come from the picture or film models.
+
 Neither player is on the `site_workspace` install allowlist: on a
 build made there, use a still or a short video and report the
 animation as not built.
