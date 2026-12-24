@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 19,
+   "rules": 20,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ only; never touch its online demo). It still ",
-    "lists parts as example"
+    "(4zr). ⏎ claude/w-pool-raise: findings first; it mends ",
+    "pages only when the lead says the folders stand."
    ],
    "check": "review",
    "reasonKey": "guidance",

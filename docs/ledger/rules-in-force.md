@@ -2816,3 +2816,6 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 5cs: nothing enters the clean pool unless it was tried for real, used by an
   agent on a job with the result looked at, and read by a second reader; a file
   without that record, or changed since, fails the check.
+- 5ct: the clean pool is one folder a subject, small files of one matter each,
+  with one map at the front; nothing stands in two places; a file that is not on
+  the map, too long or in the wrong folder fails the check.

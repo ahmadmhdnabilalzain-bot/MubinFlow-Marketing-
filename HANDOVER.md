@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T22:42Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T23:05Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -12,35 +12,37 @@ Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 Until PR 69 is green and merged only mends of the main check are joined;
 then the waiting branches a few at a time, each run whole first.
 
-## THE ORDER IN FORCE (5cn 19:12Z, 5co 21:03Z)
+## THE ORDER IN FORCE (5cn, 5co, widened 22:30-23:00Z: 5cp to 5ct)
 
 A NEW, CLEAN POOL beside the old one, `clean-pool/`, one subject at a time,
 WEBSITES FIRST. HE WAITS FOR THE LEAD'S CONFIRMATION: organised, done
 properly, "no way the agent will not use it", a blacklist with every
 cheap look that really stops work, and the merge. He was told: likely by
 his morning. He then picks the next subject. No new old-pool reading.
-- JOINED: blacklist.md, rules.md, Igloo, the picture tool. The rest below
-  waits on branches claude/w-clean-pool-<name>.
-- CASES: all 54 written, read against their pictures by a second reader,
-  about 160 faults mended; JOINED with finder, rules and store (da21f3367).
-- HOW-TO JOINED (129a50994): how-to-think, how-to-build, how-to-move; two
-  concepts for two unlike firms read whole by the lead and accepted.
-- STORE JOINED: sheets come from the app's own private storage; the lead
-  fills staging (docs/verification/clean-pool/store.md).
-- 5cp, his newest order: three working guides (brief w-clean-pool-making):
-  2cvSqbjkouBDFxWoxZ claude/w-make-3d (three.js), 2hBYo7KRZM45uJYybX
-  claude/w-make-blender, 2eb935Cr4Z9qFP4P54 claude/w-make-pictures (Nano
-  Banana 3, whole). The door serves each to its seat.
+- JOINED: 54 cases read against their pictures by a second reader (160
+  faults mended), rules, finder, blacklist, three how-to pages, the store of
+  sheets (the lead fills staging: docs/verification/clean-pool/store.md).
+- 5ct SHAPE: one folder a subject, small files, MAP.md (brief
+  w-clean-pool-shape; 2h6vEg2TPHVr8PMwfr after the cheap list). 5cs: nothing
+  enters untried, unused or unread (w-clean-pool-entry, 2frjvC9Vsj5nDnysax).
+- 5cp, 5cq, 5cr GUIDES (brief w-clean-pool-making), branches claude/w-make-*:
+  3d 2cvSqbjkouBDFxWoxZ; blender eb1d78233 then fast 2hBYo7KRZM45uJYybX;
+  pictures d1facbbf3 (read, good) then words 2eb935Cr4Z9qFP4P54; toolkit
+  2g8WhSPJhMmAXdtwuQ; motion 2g7Vgvwjf1rd1QdhGq; materials
+  2fX2m6hhRoXxjGSoP8; secure 2exNjLwqZJhxYgDZXN; hosting PDF
+  2hKLrfyvKazbrxJKRR.
+- 5cq RAISE: the ONE Fable 5.2 session 2eidjGs1rxH3kY7Ezh, branch
+  claude/w-pool-raise: findings first; it mends pages only when the lead says the folders stand.
 - DOOR 2gGuUdgGoSbJAAd6Tj: gate built, runner tests green, tool tests
-  running; owes door-tests.md (the lead reads each changed test), then the
-  live proof on two invented businesses, 10 Claude calls, on my word.
-- CHEAP LOOKS code 2fXQKsK8mej718dWpP dab102466: three rejected screens
-  stopped; closing three gaps (delivery, whole site, edits) and the cost
-  ($0.33 a look). The LIST is 2h6vEg2TPHVr8PMwfr, claude/w-cheap-list.
-  EXAM 2h8mbnDrnYyNx9sKv6: 47 pieces, runs once both are final.
-- REVIEWS (4vd): pool tools done, 13 holes mended, JOINED. meaning-check
-  d675f0f3c four faults mended, closing five more (2fvepiTLo27m64jyK7);
-  page-code 2dS25kaZgzUkARcjmB; rule-order, no-operator 2cuHdLbLvM5ngWkNJD.
+  green (f2ca9d829), door-tests.md read and accepted; the live proof on two
+  invented businesses, 10 Claude calls, waits for the folders and my word.
+- CHEAP LOOKS: list final, claude/w-cheap-list 469f2c402 (132 lines). Code
+  2fXQKsK8mej718dWpP: caught the rejected screen but wrongly stopped a
+  master: now a stop needs a named place and a second look. EXAM
+  2h8mbnDrnYyNx9sKv6 (47 pieces): 3 + 3 first, then the rest.
+- REVIEWS (4vd), each found and mended real faults: meaning-check 885816187
+  (2fvepiTLo27m64jyK7), page-code 140c81425 (2dS25kaZgzUkARcjmB), rule-order
+  77f916b5b, no-operator b257413a4 (2cuHdLbLvM5ngWkNJD): last points open.
 - TRIAL JOIN 2hFUgCaqgBywcKBgrd: the waiting branches on a side branch.
 - THEN the lead reads what the seats made, joins all (pictures.json: keys
   of both sides), settles a private place for the pictures, merges, tells him.
@@ -50,7 +52,7 @@ PAUSED: walk-in, own-site-go, site-rehearsal-2, practice-clients,
 marketing-showcase, live 3D step. Claude is Sonnet 5.6 and Opus 5.6 only
 (5bm), account manager Sonnet (5bn). Nothing goes live before his yes.
 
-## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5co)
+## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5ct)
 
 - Brief 11 confirmed; no "live" or "coming soon" mark; Projects leads to
   the contact form, its screens come from project.management (public, read
