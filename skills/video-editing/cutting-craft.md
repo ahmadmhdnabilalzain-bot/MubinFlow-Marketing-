@@ -65,7 +65,7 @@ Every number is a starting point. [judgment]
   to different questions into one; never remove a qualifier ("often",
   "in some cases") that makes a claim true. `viewer-or-check` any
   join of more than one answer for a regulated-sector client, and send
-  the edited lines to the speaker or the client for approval.
+  the edited lines to the client for approval.
 - Keep the speaker's breath and pause pattern at the join: a gap
   under 0.1 s between the two answers in the transcript (input 11)
   is a splice risk; whether it sounds spliced is `viewer-or-check`.

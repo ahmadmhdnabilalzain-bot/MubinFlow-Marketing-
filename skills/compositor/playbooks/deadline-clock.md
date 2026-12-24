@@ -67,8 +67,9 @@ Creative Director for a plate.
 ## Step 3: the hours table and the reserve
 
 List every shot's hours as a number in the table, add the
-measures and the pass (0.5 h), and keep at least 1.5 hours in
-reserve. If the table adds to the total with no reserve, drop a
+measures and the pass (0.5 h), and keep the clock's spare hours in reserve (4
+on the 36-hour clock). If the table adds to
+the total with no reserve, drop a
 shot's rung (a lower one) or ask for more hours; never plan to the
 last minute. Where the best answer needs more hours than exist, say
 which shot gets the default and why.

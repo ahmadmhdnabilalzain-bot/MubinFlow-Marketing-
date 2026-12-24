@@ -69,7 +69,7 @@ AM is the account manager.
 - Counts per handler: me 7; machine 3; client 3; account-manager 1.
 - Share inside window: 14 of 14 (100%).
 - First response, items with a window of 4 hours or less: median 11.5 minutes,
-  90th percentile 14. Complaints: median 12.5 minutes.
+  90th percentile 14. Complaints: median 13 minutes.
 - Escalations: 7; levels 1 to 4: one at 3 and one at 4; average time to
   resolution 7.4 hours.
 - Moderation: 3 actions (2 hidden, 1 reported).

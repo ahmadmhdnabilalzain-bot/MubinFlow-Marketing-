@@ -156,7 +156,8 @@ Trading LLC", invoice "INV-1001", amount "AED 12,400.00". Cursor from
 ## Choosing
 
 - Capture or rebuild: capture for one hero moment that proves the real
-  product; rebuild for anything zoomed over 1.5 times, any piece that
+  product; outside a film, rebuild for anything zoomed over 1.5 times, any
+  piece that
   will exist in several languages, and any screen whose live data
   cannot be made safe. Mixed pieces rebuild everything but the hero.
 - Cursor or finger: a cursor for a desktop product and a dashboard; a

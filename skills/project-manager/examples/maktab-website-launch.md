@@ -3,7 +3,7 @@
 - Client: Maktab Interiors (fictional)
 - Version: v1, 2027-03-17
 - Author: `project-manager`
-- Status: draft
+- Status: signed off
 - Built from: `website-build` v1, `qa-report` v1
 - Sign-off: `operations-manager`, 2027-03-18
 
@@ -26,7 +26,7 @@
 |-------|-------------------|-------|
 | domain | Guide covers DNS and certificate, www and non-www | yes |
 | redirects | Eleven old addresses mapped to the new pages | yes |
-| tracking | Page view and enquiry events fire on staging | no |
+| tracking | Events fire on staging only after opt-in | no |
 | backups | Guide says how Maktab keeps a copy of the old site | yes |
 | rollback | Guide gives Maktab the steps back, about 30 minutes | yes |
 
@@ -47,7 +47,7 @@
 
 | Item | Owner | Due |
 |------|-------|-----|
-| Confirm tracking events on the live site | `marketing-analyst` | 2027-03-19 |
+| Confirm tracking events on staging | `marketing-analyst` | 2027-03-19 |
 
 ## Hand-off
 

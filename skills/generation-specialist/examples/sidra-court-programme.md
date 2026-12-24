@@ -24,13 +24,10 @@ stills exceed the 300 on the list. Ask which is true; plan the 408. With
 20 per cent redo, 408.00; with the 15 per cent hold, 469.20. Reserve
 9,000.00: about 8,531 unused, said plainly.
 
-## Review time
+## Unused reserve
 
-300 stills at 1 minute, 108 clips and aerials at 3 minutes: 624 minutes,
-10.4 hours; with the redo about 12.5 hours. This is the real cost. The
-unused reserve is better spent on a showroom photographer, a 3D model
-from the fit-out contractor's files or reviewer time (said to the
-Creative Director).
+The reserve stays unused; a 3D model file from the client would help (said
+to the Creative Director).
 
 ## Waves
 
@@ -50,8 +47,8 @@ next wave.
 
 - Every car in every colour: no; only colours in stock are shown, from
   the dealer's photographs and the maker's images.
-- Showroom floor finish: no specified finish, no generation; ask the
-  contractor; neutral angle meanwhile.
+- Showroom floor finish: no specified finish, no generation; ask the client;
+  neutral angle meanwhile.
 - Lowest model for 500 stills: no ladder.
 - All queued on day 1 and automatic posting to the portal: no; the queue
   follows the host's live limits, the client's authorised user releases.

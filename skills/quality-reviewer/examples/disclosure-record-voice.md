@@ -24,7 +24,7 @@ sign-in animation. TikTok and Instagram, paid.
 
 ## 2. Class
 - Voice: generated, and it could pass as a real person's.
-- Sign-in animation: generated, not realistic. Footage: none.
+- Sign-in animation: generated, not realistic. Footage: real, unaltered.
 - Piece: generated.
 
 ## 3. Stop cases

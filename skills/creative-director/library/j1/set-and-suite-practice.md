@@ -37,8 +37,7 @@ tell the director and the producer together and decide on cost.
 ## When to depart
 
 Depart from the four beats on a documentary or event cut: coverage and
-consent replace the shot list; or on a live stream: the run sheet is the
-brief.
+consent replace the shot list.
 
 ## Choosing
 

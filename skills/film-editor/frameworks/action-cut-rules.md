@@ -90,9 +90,9 @@ driver.
   the frame is slower than the action.
 - In the reference: after the hit, 6 to 10 frames of smear while the lens finds
   the body. In the reference the body leaves at about 0:38.4 and is
-  caught, small and flying, at 0:38.8 [S88]. Cut away while the blow is still
-  swinging and give the time to what follows: shot 8 ends inside the swing
-  (0:37.333) and is the shortest of the film (83 frames).
+  caught, small and flying, at 0:38.8 [S88]. Cut while the blow is still
+  swinging and keep the next shot short: shot 7 ends inside the swing
+  (0:37.333) and shot 8, the hit, is the shortest of the film (83 frames).
 - Depart when the thing must stay readable (a product, a face): do not
   whip; cut to the result.
 - Trap: a whip that finds the body at once; a smear longer than half a

@@ -70,8 +70,7 @@ product fidelity in [media-generation](../../media-generation/SKILL.md).
   not enlarge a small picture to reach 1,500 px: enlarging adds no label
   detail [judgment]. While it is held, the plate (the scene with an empty
   place for the product) can proceed.
-- A character whose likeness is a real person's: consent first, and a
-  repeated character reference is a likeness [judgment]; see [people and
+- A real person's likeness is not made, consent or not; see [people and
   consent](people-and-consent.md).
 
 ## Choosing

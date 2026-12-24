@@ -35,7 +35,8 @@ Fictional examples: `tools/lib/ad-script-fixtures.mjs`.
   `calendar` `{ teaser, reveal, launch, preroll }`, `availableFrom`,
   `where`. Craft: `library/l8/ad-script-shapes.md`.
 
-`from` is `own`, `licensed` or `built`. `open: true` marks a line that
+`from` is `own`, `licensed` (a file the client holds a licence for; never
+stock) or `built`. `open: true` marks a line that
 keeps a question open (a line with `?` counts too). `claim: true` marks a
 line that states a fact; it needs `proof`.
 

@@ -77,9 +77,9 @@ of leads in a given month.
 ## Timeline
 Start trigger: signature of the proposal, 2026-11-27.
 First deliverable: tracking plan live, 2026-12-18.
-First report: 2027-01-07.
+First report: 2027-01-08.
 Review point: day 90, 2027-02-25.
-Decision at the review point: go or stop on the LinkedIn search test,
+Decision at the review point: go or stop on the search test,
 on cost per qualified lead against the AED 900 ceiling.
 
 ## Fees and billing
@@ -104,10 +104,10 @@ Updates: written, in the client's app and email, after each monthly
 report; no meetings.
 Report date and escalation: fifth working day; escalation to
 `managing-director` after two missed deadlines.
-Smart-tool use: smart agents draft posts and reports; automated
-readers check every item before it goes out and Hessa, the client,
-approves every tax statement. Release level 1.
-No person in the loop; the client may hold any item before release.
+Smart-tool use: smart agents draft posts and reports; automated readers check
+every item before it goes out; Hessa, the client, approves every tax statement.
+Release level 1. No person works in the loop; the client may hold any item
+before release.
 
 ## Terms
 Term: six months, fixed, no auto-renewal; payment in advance is final
@@ -127,7 +127,7 @@ counsel by 2026-11-25.
 |---|---|---|
 | Counsel confirms governing law and forum | `managing-director` | 2026-11-25 |
 | Case notes need written client consent | `account-manager` | 2027-01-30 |
-| Search test: decide on month-3 lead cost | `performance-lead` | 2027-03-18 |
+| Search test: decide on month-3 lead cost | `performance-lead` | 2027-02-25 |
 
 ## Hand-off
 | To | What they do next | By |

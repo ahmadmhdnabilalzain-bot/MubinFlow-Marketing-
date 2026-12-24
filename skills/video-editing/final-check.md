@@ -31,8 +31,8 @@ starting points [judgment] unless a source is cited.
    21, 25, 32.
 3. **Needs the viewer's report or a measured check** (ears, moving
    picture, `viewer-or-check`): 29, the sync of 25, the final file in
-   24, and any such item above. The viewer is `viewer-frames`, an
-   written watching note, never a person; no one is asked to
+   24, and any such item above. The viewer is `viewer-frames`, a written
+   watching note, never a person; no one is asked to
    watch or listen. Always `automated check` (OCR read-back
    and shaping by `arabic-check`, the three readers of `reader-panel`):
    the Arabic lettering in 21, the sense of 22 and 26 (law, through the creative
@@ -175,7 +175,8 @@ never delivered.
     (rhythm-by-format.md). Evidence: the sum written element by element
     with in and out timecodes against the piece length, and the frame ids
     at each in and out. A missing title sheet timing: `not checked`.
-    Never carried by voice alone. Read by `viewer-frames` on the frames.
+    Never carried by voice alone. Read from the watching note at each in and
+    out.
 
 ## Which items apply to which kind of piece
 
@@ -258,7 +259,7 @@ Any answer that is not a clear yes returns the cut with notes
   "Looks fine" is not evidence.
 - Count `not checked` items in the report summary; a report with none
   and none of inputs 8 to 14 is suspect.
-- A fail states the fix and the owner (agent or person).
+- A fail states the fix and the owner (an agent id).
 - Items that need ears or moving picture (`viewer-or-check`, defined in
   inputs.md) are
   confirmed by the viewer's report (input 14) when one is given and sure;

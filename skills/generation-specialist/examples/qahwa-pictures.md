@@ -95,7 +95,7 @@ The five approved concepts of `website-concept` v1 (eight were written).
 |---------|---------|------|------|
 | bean-path | agree | Calm ground named; no words asked | 2026-12-20 |
 | drum-glow | change | Spell the plate text in the prompt | 2026-12-20 |
-| drum-glow | agree | Plate text spelled and checked | 2026-12-21 |
+| drum-glow | agree | State in the prompt that the plate is blank | 2026-12-21 |
 | quoz-map | agree | Clear and within the plan | 2026-12-20 |
 | cup-layers | agree | Clear and within the plan | 2026-12-20 |
 | sack-skyline | agree | Sack shape is the client's; Blender kept | 2026-12-20 |
@@ -128,7 +128,7 @@ The five approved concepts of `website-concept` v1 (eight were written).
 ## Client pick
 
 - Pick: drum-glow
-- Order: drum-glow, cup-layers, bean-path, quoz-map, sack-skyline
+- Order: drum-glow, cup-layers, bean-path
 - Turned down: bean-path, too close to a coffee-chain look for us.
 - Comments: we like the drum; keep the brass plate small.
 - By: Hadi, owner of the roastery, client

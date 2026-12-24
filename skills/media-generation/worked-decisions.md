@@ -70,7 +70,7 @@ Junior: tries two wordings and spends both attempts on one cause.
 Situation: five shots in one scene, 15 seconds, vertical.
 Options: five clips; one multi-shot call; template slideshow.
 Senior: plan the shots on paper; each shot is its own call. One
-multi-shot call (two steps, four calls at worst, against ten) only when
+multi-shot call (two steps, four calls at worst, against twenty) only when
 the shot list plans it and kept results show the model holds the order.
 Judge a multi-shot call as one clip; continuity is confirmed by the viewer if
 sure, otherwise a measured check (video-from-image.md).

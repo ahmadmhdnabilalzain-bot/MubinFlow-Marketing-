@@ -29,7 +29,7 @@ Why this: one line the client's finance lead would accept.
 ## Scope of work
 Deliverables: a table, one row per deliverable: deliverable | count |
 frequency | format.
-Phase 0: scope, or Not applicable (no paid diagnostic is sold).
+Phase 0: Not applicable (no paid diagnostic is sold).
 Languages: English, Arabic, others; who checks the Arabic.
 
 ## Assumptions

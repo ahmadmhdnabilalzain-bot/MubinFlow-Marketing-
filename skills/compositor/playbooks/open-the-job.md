@@ -70,7 +70,7 @@ since a cut that moves loses a track.
 - Shot needs three or more tasks and is longer than 4 seconds: ask
   the Film Editor if it can be cut shorter or split. [judgment]
 - Shot's trouble comes from its source (wrong product, wrong pose):
-  go to the Creative Director for a new generated shot.
+  ask the generation specialist for a new generated shot.
 
 ## Quality gate
 

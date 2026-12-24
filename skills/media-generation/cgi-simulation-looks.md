@@ -15,9 +15,8 @@ web and motion graphics. The gaps are listed in cgi-vfx-review-bar.md.
 ## The shared truth of simulations
 
 A simulation reads as real because of **scale, speed and breakup**
-[S18106][S18107]. Water drops 3 mm wide fall as fast as they fall;
-film them at normal speed and they look small and quick; slow them
-down and they look big and heavy.
+[S18106][S18107]. Water drops 3 mm wide, filmed at normal speed, look small and
+quick; slowed down they look big and heavy.
 
 1. **S1.** Decide the scale first: a drop, a pour, a wave, a cloud.
    Say it in the prompt in plain words: "a thin stream of coffee,

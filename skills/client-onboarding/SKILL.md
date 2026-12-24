@@ -244,6 +244,7 @@ Reference:
   [tracking audit](checklists/tracking-audit.md), examples
   [Marsa](examples/g1-setup-marsa-dental.md) and
   [Zaitoon](examples/g1-setup-zaitoon-bakery.md); DNS script.
-- [Website discovery](library/discovery/index.md): the website meeting.
+- [Website discovery](library/discovery/index.md): the website intake, in
+  writing.
 - [Intake risk and discovery](library/l4/index.md): due diligence,
   conflicts, data migration, workshops, brand audit, 90-day plan.

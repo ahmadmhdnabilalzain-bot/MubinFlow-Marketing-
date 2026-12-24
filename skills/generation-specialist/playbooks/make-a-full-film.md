@@ -49,12 +49,12 @@ own product pictures (their website or files: that is the real product,
 4. Hold identity for any character in more than one scene with the sheet,
    the anchor stills and the references repeated in every request;
    retrofitting after shots exist costs more than setting it first. A
-   character made by a model is never a real person's likeness without the
-   consent rows. Done when the identity references are on the sheet and a
+   character made by a model is never a real person's likeness. Done when the
+   identity references are on the sheet and a
    three-picture test shows the same person.
 5. Storyboard each scene as stills in one generation (4, 6 or 8
    frames) so face, room and light are one set. Fix blocking here, not
-   in video. Done when the person who signs has approved the stills.
+   in video. Done when the signing role has approved the stills.
 6. Shoot each shot from an approved still: the still carries face,
    dress, place and framing; the prompt carries action and camera only.
    Generate the hardest shot of a scene first; if it holds, the rest
@@ -251,8 +251,8 @@ a spotting list.
 - Take log: one row for every take, the failed ones too, with the
   one change made from the take before. A take without a row is
   not counted in the attempts.
-- Model-switch rule: switch the model for that shot only, never
-  for the film. When the first take shows a fault that the fault table
+- Model rule: never switch the film's model unasked. When the first take shows
+  a fault that the fault table
   ([fault causes](../frameworks/fault-causes-film.md)) puts in the
   model's behaviour, not the prompt, the second take changes the shot;
   no second film model is taken unasked. Take 2 is the

@@ -13,7 +13,7 @@ Use when the subject is a car or a garment or accessory. These
 two subjects punish a model's weakest habits: exact shape and fine
 print. In each, the real thing is the product, so the first question
 is always [composite or generate](../playbooks/composite-or-generate.md).
-Craft judgement unless tagged [judgment].
+Craft judgement unless tagged with a source.
 
 ## The method for these subjects
 
@@ -85,7 +85,7 @@ Nothing here is a prompt to reuse. Build each piece through the
 - Fine jewellery, watch dials, embroidery and Arabic calligraphy
   embroidery: composite or photograph.
 - Hands adjusting a cuff or a hijab pin.
-- A real model's or influencer's face without consent (see [people and
+- A real model's or influencer's face, consent or not (see [people and
   consent](../playbooks/people-and-consent.md)).
 - Garments that change cut or colour between frames; a pattern that does
   not repeat.

@@ -22,8 +22,8 @@ around real pictures.
    of the entrance or view, a slow push-in, fixed light, nothing added.
    Goes wrong: walls bend, windows multiply. Judge: straight lines
    in samples; viewer for perspective.
-3. Hands and people. Avoid. A resident or buyer is a likeness: a
-   generated person, or a real one with consent on file. Silhouettes at a
+3. Hands and people. Avoid. A resident or buyer is a likeness: a generated
+   person only. Silhouettes at a
    distance.
 4. The place. Ask: wide, eye level, late-afternoon side light, a locked
    camera. Real photograph only; judge against the listing's photos.
@@ -46,7 +46,7 @@ testimonials (never-in-a-request.md).
 2. The reveal (before and after). Do not generate a result: it proves
    nothing and is a claim problem. A real photograph pair only.
 3. Hands and people. Ask: back or side views of a technician at work,
-   uniform plain and unbranded. A face needs consent on file.
+   uniform plain and unbranded. No real face is generated.
    Goes wrong: uniforms gain text; hands fail. Judge: samples for text.
 4. The place. Ask: an ordinary clean room, wide, eye level, locked,
    soft window light. Goes wrong: odd furniture; clutter.

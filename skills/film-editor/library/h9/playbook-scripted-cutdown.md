@@ -37,8 +37,8 @@ Hand-in: the CSV, the outputs, the probe report, the watching notes.
 - Scripted: fits 6 or more outputs with one rule; does not fit outputs
   that each need a new creative decision.
 - Hand-cut in an editor: fits 2 to 3 outputs; why not for 20: a day.
-- FFmpeg only: fits the biggest batches; why not when a person must
-  reopen the cut: no timeline survives.
+- FFmpeg only: fits the biggest batches; why not when the cut must be reopened:
+  no timeline survives.
 
 ## Worked example (invented)
 

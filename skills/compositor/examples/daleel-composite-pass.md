@@ -35,8 +35,7 @@
     from its neighbour's (limit 1.0); no repeated tile at 100 per
     cent; plate grain 2.4 per cent, patch 2.3.
   - Held for machine check: None.
-  - Before: `ref/S4-before-sheet.png` (frames 181, 210, 240).
-  - After: `ref/S4-after-sheet.png` (frames 181, 210, 240).
+  - Before and after: code figures at frames 181, 210, 240.
 - S6 (frames 301 to 390, 3.0 s):
   - Work: bring a 720 x 1280 generated clip into the 1080 x 1920 film,
     factor 1.5. The shot is a leading cutaway. Method: plain resize on
@@ -45,8 +44,7 @@
     1.4 per cent (limit 2); text on the van door reads as the source.
   - Held for machine check: face of the technician, frames 301 to
     390, asked about by time in the watching note.
-  - Before: `ref/S6-before-sheet.png` (frames 301, 345, 390).
-  - After: `ref/S6-after-sheet.png` (frames 301, 345, 390).
+  - Before and after: code figures at frames 301, 345, 390.
 
 Outcomes:
 - Shots in the rough cut: 8.

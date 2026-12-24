@@ -22,7 +22,8 @@ shot out, or take the script out of the shot.
 
 1. Treat the report as a cultural fault of the first class. Tell the
    Director the class and cost before changing anything. Ask the
-   `arabic-editor` to read the lettering in the frames named; ask
+   `arabic-editor` to read the lettering from a cropped caption of the moment
+   named; ask
    `compliance` how the brand's own rules apply
    (the `creative-director` pack's cultural sensitivity framework holds
    the general line: verses and divine names are not used on product,

@@ -38,7 +38,8 @@ follow a score use [feedback-notes.md](feedback-notes.md).
    (`automated check`).
 4. A line at 3 or below returns the piece for that line.
 5. The motion work meets its floor when no hard gate failed, every line
-   is at 6 or more, none is `not scored` or provisional, and the total
+   is at 6 or more, none that applies is `not scored` or provisional, and the
+   total
    is at least 90 per cent of the points scored (the 90 of 100 pass
    mark, LEDGER 4uc). That is a floor under the comparison with reference
    pieces, not a pass of the piece.

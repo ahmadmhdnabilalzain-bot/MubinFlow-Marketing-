@@ -9,7 +9,7 @@ figures instead. Gemini never reads Arabic (a cropped caption excepted).
 ## Trigger
 
 Any person appears in a film, a picture set or a creator-style piece.
-Every person the agency makes is an generated character; the client has
+Every person the agency makes is a generated character; the client has
 accepted this (LEDGER 4cq). The job is to make the same character return
 in every shot, version and language.
 
@@ -29,8 +29,7 @@ dress, setting), the Emirates frame
   clips](mascot-held-across-clips.md)).
 - Change the shot: a view that fails the six markers; do not repair the
   face by prompt.
-Near alternative: a real actor with consent; fits a face that must be a
-specific person, and brings the consent rows.
+
 
 ## Steps
 
@@ -75,8 +74,8 @@ specific person, and brings the consent rows.
 6. A speaking character: one voice id for the whole film, one sheet id;
    the Arabic and English versions use the same face and the same
    voice family. See [speech to camera](speech-to-camera.md).
-7. Never use a real person's face as a reference unless the consent rows
-   hold; never make a look-alike of a public figure; never present a generated
+7. Never use a real person's face as a reference; never make a look-alike of a
+   public figure; never present a generated
    character as a real customer, a patient or an employee. Done when
    the label is recorded for compliance review.
 8. Give the `colourist` the skin tone value and the sheet id so skin
@@ -99,7 +98,7 @@ Source: `docs/research/ai-film-1.md`. For the whole film route see
    the anchor stills and the references repeated in every request (see
    [references and consistency](references-and-consistency.md)). Done
    when the first delivery pictures agree on the six markers; a miss is a
-   named cause and a lesson. A real face needs consent rows.
+   named cause and a lesson. No real face is used.
 3. A reference picture anchors one angle in one light and weakens as the
    scene changes; it never replaces the start still. Test by drift, not
    by the maker's claim.
@@ -119,8 +118,8 @@ Source: `docs/research/ai-film-1.md`. For the whole film route see
 
 ## Decision points
 
-- A real person, such as the owner: only from their own photographs
-  with written consent; never generated from a description.
+- A real person, such as the owner: never generated; use files the client
+  sends, as they are.
 - The client asks for "real talent" or "no generated people": the
   decision is made: generated characters, held across shots. Say so, with the
   sheet, and ask for nothing else.

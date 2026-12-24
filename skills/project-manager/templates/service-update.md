@@ -43,8 +43,8 @@ never a cost, model or price.
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-- One row per open item; Owner is an agent id or a named person with
-  a role; Due is YYYY-MM-DD
+- One row per open item; Owner is `agency` or a named client person; Due is
+  YYYY-MM-DD
 
 ## Hand-off
 | To | What they do next | By |

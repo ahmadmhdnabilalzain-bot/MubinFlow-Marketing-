@@ -24,8 +24,8 @@ asked, what came back and why a second attempt was or was not made.
 - `route`: plate and composite, client photo, still then motion, or template
   (never text only) (with the reason; if template the sheet ends
   here with 0 calls).
-- `steps`: every step of the piece, including any edit, extend,
-  upscale or section repair planned, each with its model. A step not
+- `steps`: every step of the piece, including any edit, extend or section
+  repair planned, each with its model. A step not
   listed here cannot be added later, and nothing is added after a
   failed second attempt. A reference set states how many images it
   holds; each image is a step. A voice track is one step.
@@ -59,7 +59,7 @@ asked, what came back and why a second attempt was or was not made.
   in a family with no exclusion field.
 - `continuity`: the continuity sheet id, the previous and next shot,
   and the start state this shot inherits (references-consistency.md).
-- For a transformation, repair, upscale or transcription step: the
+- For a transformation, repair or transcription step: the
   fields listed for it in transformations.md.
 - For a Nano Banana 3 still, three elements are required, and a
   sheet without one is not sent (the prompt builder flags it): the

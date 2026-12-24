@@ -29,7 +29,7 @@ Example details are not defaults.
 - 45 s is the ceiling, not a target: a film needs the length its
   beats need, and Happy Wan clips showed 2.6 to 3.3 faults a clip,
   more than other models [judgment]; a long pass has more to lose [judgment].
-  Past 40 s, or when one shot fails, use the chain in
+  Past 45 s, or when one shot fails, use the chain in
   `../playbooks/make-a-full-film.md`.
 - References: up to 50 images, 10 videos (45 s in all), 10 audio clips
   (2 to 45 s each). A first frame cannot be mixed with references.
@@ -60,7 +60,8 @@ liquid particles [judgment]. The lesson is the structure, not the length.
 
 ## The method at work: a 30 s roastery film, six shots (fictional)
 
-Intent: a viewer feels the last batch of the day is made with care.
+Intent: a viewer feels the last batch of the day is made with care, so that a
+buyer who thinks roasted coffee sits for weeks orders from this roaster.
 Beats (layer 2): beans go in (cause: she tips the sack), colour turns
 (cause: heat), she listens (cause: the crackle), the drum empties,
 the room goes quiet. Each beat is one shot; each ends on a cut cue.

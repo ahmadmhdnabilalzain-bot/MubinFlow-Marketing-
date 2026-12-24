@@ -78,7 +78,7 @@ The count is 0 in this build: check this before a job that needs it.
 2. Encode at CRF 18, 20, 22, 24.
 3. Score each against the sample (SSIM, plus VMAF where available).
 4. Pick the highest CRF whose worst-frame score still passes the
-   client's bar, then confirm with a viewer on a phone.
+   client's bar, then confirm with the watching note on the phone profile.
 
 Done when the chosen CRF is written in the job file with the score
 and the sample time range.
@@ -105,7 +105,7 @@ higher cap [judgment].
   (PSNR, SSIM); distorted first, reference second (VMAF).
 - Default: SSIM and PSNR with the worst frame; VMAF where built in.
 - Depart when: the question is look, not loss (grade, colour,
-  captions): a viewer decides.
+  captions): the watching note decides.
 - Trap: trusting the mean.
 
 ## Advanced: find the worst frame, not the mean (2026-12-14)

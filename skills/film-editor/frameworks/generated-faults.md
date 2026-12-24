@@ -103,7 +103,7 @@ on phone and 19 of 20 on a screen; clips over 4 seconds are clean in 9
 of 15 on phone and 12 of 15 on a screen. Two tables, one per venue and
 band. For a 6-second phone shot: 9 of 15 is 0.6 per clip, not the mean
 of the two venues. Trigger: any phone shot over 4 seconds gets the
-frame check; the screen rate is reported beside it, not merged.
+watching-note check; the screen rate is reported beside it, not merged.
 
 Worked case for step 3b (invented, model version v2, aim 90 per cent
 clean, 40 clips a venue). Clean through the length, longest band first:
@@ -116,8 +116,8 @@ clean, 40 clips a venue). Clean through the length, longest band first:
 
 Phone limit: 4 s (the longest band at or above 90 per cent). Screen
 limit: 6 s. Adding the phone counts, 37 + 32 + 24 = 93 of 120, gives
-77.5 per cent, which describes no length at all. State the limits as
-triggers for the frame check, for model v2 only; a new model version
+77.5 per cent, which describes no length at all. State the limits as triggers
+for the watching-note check, for model v2 only; a new model version
 starts a new table.
 
 ## Texture across a merge

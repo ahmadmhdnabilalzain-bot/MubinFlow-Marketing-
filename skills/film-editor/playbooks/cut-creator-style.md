@@ -21,8 +21,8 @@ that do not relax.
 A `video-brief` or `creative-brief` names a creator, UGC, "authentic",
 "native" or "reaction" style; or a creator's own files arrive to be cut;
 or the plan has a generated "person" speaking to camera. Who owns what:
-the Marketing Strategist sets the programme, the Creative Director owns
-the creator brief, the Copywriter owns the script, you own the cut, the
+the Marketing Strategist sets the programme, the Copywriter owns the script,
+you own the cut, the
 Quality Reviewer owns the check.
 
 ## Inputs
@@ -132,8 +132,8 @@ The look relaxes style, not duty. Each item is a pass or a fail.
 - **Meaning unchanged.** Count the words removed from each sentence. If
   any cut changes what is claimed, promised or negated (a dropped "not",
   an order of clauses that flips a comparison), put the sentence back or
-  ask the `copywriter`. The brief to a creator allows the client to edit
-  for the agreed uses, not to change what the creator said.
+  ask the `copywriter`. The client may edit for the agreed uses, not change
+  what the creator said.
 - **No fake person.** A generated face speaking as a customer, patient or
   expert, with first-person testimony ("I used it for three months"), is
   an invented endorsement. Do not cut it into a creator-style film; send

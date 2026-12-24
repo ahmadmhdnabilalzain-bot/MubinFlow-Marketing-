@@ -65,11 +65,11 @@ Count of accents: 4. Smallest gap between two accents: 3.9 s.
 Asset A-m1. Source licensed library, instrumental: warm acoustic guitar
 and soft hand percussion, unhurried, 96 bpm, short build then a clean
 ending, 34.5 s (no generated music). Tempo
-measured 96.4 bpm by the edit suite's beat grid, confidence
+measured 96.0 bpm by the edit suite's beat grid, confidence
 7.1 (a clear grid); first beat frame 4; beat frames from the exact time.
-Cuts on a beat within 2 frames: five of six (frames 154, 285, 435, 567,
-848). Cut off the beat: the reveal cut at frame 715, 2 frames before
-the beat at 717; kept because the pour ends on 714 (the editor's
+Cuts on a beat within 2 frames: six of six (frames 154, 285, 435, 567, 715,
+848). The reveal cut at frame 715 is 2 frames before the beat at 717; kept
+because the pour ends on 714 (the editor's
 reason). Start frame 0. Tail 1.2 s, fade 30 frames. Level -17 dB
 against the voice in speech, -7 dB between lines. Right: library licence
 for online commercial use (Reels, landing page), UAE, 12 months, sync and

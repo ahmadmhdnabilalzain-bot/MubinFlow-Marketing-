@@ -44,7 +44,8 @@ USD. 1080p vertical; Arabic and English; ten active clients (share USD
 Each with its quote date 2026-12-11, valid 14 days, lapsing
 2026-12-25; the Account Manager reconfirms the day the proposal goes
 and again if the signature comes later. The lines, none of them in
-this file's totals. The client price of the shoot and of outside talent
+this file's totals. These lines are study only: no shoot or talent goes into a
+proposal. The client price of the shoot and of outside talent
 is the figure plus 20% (4hp); permits, access and licences carry none:
 - Production house, crew, camera, two days: the higher end of three
   dated sources; the supplier's own quote is one of them.

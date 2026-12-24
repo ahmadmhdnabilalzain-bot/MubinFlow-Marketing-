@@ -59,8 +59,9 @@ named.
    Cut first when a cut can hide it.
 2. A return is one message to the Creative Director, never straight to
    the maker or the generation specialist. It names: the clip id and
-   attempt, the fault, the frame range, a still of frame 0 and of the
-   first bad frame, what the edit tried, and the plan's attempts left.
+   attempt, the fault, the frame range, the frame numbers of the start and of
+   the first bad frame, with the watching note's line, what the edit tried, and
+   the plan's attempts left.
 3. The generation side asks again at the chosen model and the delivery
    size. No cheaper trial, no step down. A return spends one of the
    asset's 1 or 2 attempts and money already reserved.

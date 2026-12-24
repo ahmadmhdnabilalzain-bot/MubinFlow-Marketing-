@@ -103,14 +103,14 @@ source log, the `creative-brief`, the
 
 ## Who decides
 
-One person decides, the rest advise. In DACI terms the approver is
+One role decides, the rest advise. In DACI terms the approver is
 one named role, not a group; the driver gathers the facts and keeps
 the date; contributors advise without a vote; the informed are told
 after [S13406]. Here: the creative director approves; the maker and the
 platform expert contribute; the account manager is informed. Note
 the source's own limits: its 25 per cent success figure is the
 vendor's claim, not tested here [S13406].
-Starting point: if two people must sign (rights and idea), name both
+Starting point: if two roles must sign (rights and idea), name both
 and the order, never "the team" [judgment].
 
 ## Choosing

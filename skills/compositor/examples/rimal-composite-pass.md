@@ -5,7 +5,7 @@
 - Author: `compositor`
 - Status: in review
 - Built from: `production-plan` v1 (signed off, declares
-  piece-needs-compositing for shots S2 and S5), `generation-plan` v1
+  piece-needs-compositing for shots S2, S5 and S7), `generation-plan` v1
   (signed off), `rough-cut` v1 (signed off)
 
 ## Shots
@@ -32,8 +32,7 @@
   - Held for machine check: top fold of the bag, frames 61 to 150:
     the paper fibres at the crimp, asked about by time in the watching
     note.
-  - Before: `ref/S2-before-sheet.png` (frames 61, 105, 150).
-  - After: `ref/S2-after-sheet.png` (frames 61, 105, 150).
+  - Before and after: code figures at frames 61, 105, 150.
 - S5 (frames 211 to 270, 2.0 s):
   - Work: removal of a second cup that the generator placed behind the
     first, partly covering the steam. Rung 3 of the ladder: patch from
@@ -43,8 +42,7 @@
     neighbour's (limit 1.0); no repeated texture at 100 per cent;
     grain 2.0 per cent against the plate's 2.1.
   - Held for machine check: None.
-  - Before: `ref/S5-before-sheet.png` (frames 211, 240, 270).
-  - After: `ref/S5-after-sheet.png` (frames 211, 240, 270).
+  - Before and after: code figures at frames 211, 240, 270.
 - S7 (frames 331 to 390, 2.0 s):
   - Work: repair of banding in the blurred back wall of the cafe.
     Method: 0.8 per cent noise added to the wall region before the
@@ -53,8 +51,7 @@
     9 steps across the wall, now none visible; the platform's
     preview re-encode checked.
   - Held for machine check: None.
-  - Before: `ref/S7-before-sheet.png` (frames 331, 360, 390).
-  - After: `ref/S7-after-sheet.png` (frames 331, 360, 390).
+  - Before and after: code figures at frames 331, 360, 390.
 
 Outcomes:
 - Shots in the rough cut: 9.

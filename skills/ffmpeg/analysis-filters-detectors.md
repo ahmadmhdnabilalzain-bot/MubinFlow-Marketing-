@@ -19,7 +19,8 @@ ffmpeg -loglevel info -i in.mp4 -vf blackdetect=d=0.1:pic_th=0.98 \
 
 Prints 0: no black in the test source. `d` is the minimum duration in
 seconds and `pic_th` the share of near-black pixels; defaults are 2.0
-and 0.98 [S2]. Rule: `d=0.1` to catch a one-frame flash, `d=0.5` for a
+and 0.98 [S2]. Rule: `d=0.04` to catch a one-frame flash at 25 fps, `d=0.5` for
+a
 film with intentional fades. Use `pix_th` for the black level in
 limited-range video [S2].
 
@@ -58,8 +59,8 @@ ffmpeg -loglevel info -i in.mp4 -af silencedetect=n=-50dB:d=0.3 \
 
 Prints 0 for the continuous tone. `n` is the threshold (-50 dB, from
 the sound designer's judgment of a noise floor) and `d` the length
-[S2]. Use it to find dead air, a missing audio track (the whole file
-is one silence) and gaps at joins.
+[S2]. Use it to find dead air, a silent audio track (the whole file is one
+silence; check for a missing track with ffprobe) and gaps at joins.
 
 ## Scene changes
 
@@ -159,7 +160,7 @@ code.
 
 ## Choosing
 
-- Hard cuts in an edit: `scdet` or `select` at 0.3 to 0.5; not
+- Hard cuts in an edit: `select` scene at 0.3 to 0.5, or `scdet` t=10; not
   `blackdetect`, which sees only black.
 - A machine-made clip that may have stalled: `freezedetect d=1`;
   not `scdet`, which sees no change at all.

@@ -28,19 +28,20 @@ figure; the agency charges none, so no back-out either way.
 Method: the budget is the ceiling; cost the brief and offer shapes.
 
 ## 3. The brief costed
-Per post (USD): picture 4.55; carousel 4.92; film of 30 s 26.12
+Per post (USD): picture 4.55; carousel 4.92; film of 30 s 26.04
 (Happy Wan: 5 x (4 + 3 x 2 + 2 x 3) = 80 generated s / 0.9 x 0.20
-= 17.78; Claude 7.46, six stills 0.67, voice, music, read 0.21). Month lines
+= 17.78; Claude 7.46, six stills 0.67, voice, read 0.13; the licensed music
+track is not priced yet). Month lines
 5.43.
-- 5 x 4.55 + 3 x 4.92 + 8 x 26.12 + 5.43 = USD 251.90.
+- 5 x 4.55 + 3 x 4.92 + 8 x 26.04 + 5.43 = USD 251.26.
 Method: cost the brief first; the owner decides whether it fits the
 ceiling.
 
 ## 4. Options
 Two cheaper shapes, shown for the cost only:
-- A: 8 pictures, 3 carousels, 5 films of 30 s (16 posts): USD 187.19.
+- A: 8 pictures, 3 carousels, 5 films of 30 s (16 posts): USD 186.79.
 - B: 5 pictures, 3 carousels, 6 films of 30 s (14 posts):
-  USD 199.66.
+  USD 199.18.
 Method: change the film count, then the post mix; a reel stays 30 s,
 and a cheaper shape lowers the cost and never the amount.
 

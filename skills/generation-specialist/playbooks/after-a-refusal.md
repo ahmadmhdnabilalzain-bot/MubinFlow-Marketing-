@@ -39,7 +39,7 @@ rules for the second attempt:
      is the right move whenever the same fault would recur: hands, text,
      fast action, crowds, a long take, an exact count.
    - Model: no fall-back to a second film model that nobody asked for.
-     The coded road is one remake, two rewrites, then another shot.
+     The coded road is one second attempt, then another shot.
 4. Say what you changed and why in the asset's note. Done when the reviewer
    can see the hypothesis: "the product slid because the camera moved
    and the product was not named as fixed; now: locked frame, product
@@ -96,7 +96,7 @@ ready; drop the wisp from the shot, then p = 0.7 for the rim alone.
 - Change the shot: the cause is a person's likeness or exposure the
   brief does not need.
 - Hold and report to the Creative Director: the cause is unclear.
-- Stop by number: when 1 over p exceeds 2, the shot is not ready.
+- Stop by number: when the stop number n is above 2, the shot is not ready.
 Near alternative: wait and retry; right only for a rate-limit or queue
 refusal, not a content one.
 
@@ -113,7 +113,7 @@ refusal, not a content one.
 
 ## Quality gate
 
-Each refused row named; one change, or a changed shot or model; the budget
+Each refused row named; one change, or a changed shot; the budget
 checked; the hypothesis written.
 
 ## Output

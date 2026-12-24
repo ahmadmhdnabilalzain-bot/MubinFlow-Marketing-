@@ -15,7 +15,7 @@ aim: a pre-order.
 
 ## Reading the brief
 
-- No screen: the matte must come from a model or hand roto.
+- No screen: the matte must come from a model.
 - Hair and a loose headscarf edge: a soft rim. A hijab or ghutra
   edge needs a soft edge and no recolour; the dress is shown as worn
   (`uae.md`).
@@ -41,7 +41,7 @@ aim: a pre-order.
 
 - Not Robust Video Matting first: it fits a person, but its GPL-3.0
   licence use is for the owner to read [S7201], and the cloth edge
-  needs a hand fix either way.
+  needs a second pass either way.
 - Not MatAnyone or ProPainter: non-commercial licence [S7205, S7204].
 - Not temporal fill for the customer: the camera is locked and a clean
   plate exists, which is cleaner.
@@ -59,9 +59,9 @@ the model and any element.
 Pick the matte by the edge and the background:
 
 - Plain, distant background and soft cloth or hair: a model first
-  pass, a trimap step, then a hand fix on held ranges. Fastest
+  pass, a trimap step, then a shape-mask fix on held ranges. Fastest
   honest route.
-- A hard edge and a locked camera: hand roto in few shapes. No model
+- A hard edge and a locked camera: a shape mask in few shapes. No model
   flicker, no licence to read.
 - A screen was shot: key it. The cheapest and most exact edge.
 - Ranges the model cannot hold (arm, fast cloth): mark "held for

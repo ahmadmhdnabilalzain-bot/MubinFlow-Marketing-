@@ -55,7 +55,7 @@ Input: frames; the style sentence and the series' earlier pieces.
 - 8: light direction and quality match the brief and the earlier
   pieces; shadows fall where the overlay's will.
 
-## 5. Motion (viewer or person)
+## 5. Motion (viewer)
 
 Input: difference scores; the viewer's report or the reader panel. Stills:
 not scored.
@@ -65,7 +65,7 @@ not scored.
   is held for machine check.
 - 8: no jumps and the viewer is sure of smooth, natural motion.
 
-## 6. Sound or voice (viewer or person)
+## 6. Sound or voice (viewer)
 
 Input: measured true peak and clipping, the timed transcript, the
 viewer's report or the reader panel. No audio: not scored.

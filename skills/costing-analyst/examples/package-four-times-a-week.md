@@ -40,7 +40,8 @@ actual cost is known. The sheet shows the cost only.
 - All 17 films: USD 254.31
 
 ## Apart, at cost, not multiplied
-- Ad spend: client's own. Permits, licences, printing: none.
+- Ad spend: client's own. Permits, printing: none. Music licence: price not
+  known.
 
 ## Unverified and assumptions
 - Generated music never goes to a client. The licensed track has no known

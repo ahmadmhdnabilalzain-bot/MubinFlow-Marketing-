@@ -39,8 +39,8 @@ colour fields, gradients, wipes and bars of real figures may be code.
 - Recognised by: one line weight, one or two colours, the line never
   stops: the tail of one figure starts the next; a fill at the end.
   [S50001]
-- Build: SVG path with dash offset (`write-on` for a word,
-  `gfx-stroke` for a shape); plan the whole path first; a camera that
+- Build: SVG path with dash offset (`write-on` for a word; a supplied or
+  generated line drawing for a shape); plan the whole path first; a camera that
   tracks the drawing point, then pulls back to the full drawing. [S50001]
 - Timing: draw speed cubic-bezier(0.65, 0, 0.35, 1), slower at
   corners; 2 to 4 px at 1080 wide, round caps; finished segments fall to
@@ -74,7 +74,7 @@ colour fields, gradients, wipes and bars of real figures may be code.
   grid, a few primary colours with black on cream, mechanical moves on
   the beat, the poster settles at the end and pushes in
   from 1.00 to 1.05. [S50001]
-- Build: rectangles and arcs on modules of one size; every move is a
+- Build: supplied or generated shapes on modules of one size; every move is a
   whole number of modules and lands on a grid line. [S50001]
 - Timing: 120 bpm, one move a beat (15 frames at 30 fps); ease in and
   out or linear, no overshoot; pivots alternate between own centre,

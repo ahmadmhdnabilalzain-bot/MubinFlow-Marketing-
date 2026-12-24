@@ -89,7 +89,7 @@ Two hours for a 22-second film of six shots.
 - **Fix before submission** fits an open issue that touches picture;
   **leave in `openIssues`** fits wording that a later pass can change.
 - **Build in the suite** fits a film of up to about 16 shots with a
-  plain join; a finishing engine or a person's NLE fits a film that
+  plain join; a finishing engine fits a film that
   needs layers, retimes with ramps or colour work (see
   [nle seats](../frameworks/nle-seats-and-routes.md)).
 - **A client's view of a draft** is the `account-manager`'s to show,

@@ -18,7 +18,7 @@ Take shot A (the hero) and shot B. Read each at the same subject area.
    to bring its face average within 3 per cent of A's; lift or lower
    its blacks so floors agree within 2 per cent.
 2. **RGB parade**: compare the three channels' heights at the neutral
-   area. If B's red sits 6 per cent above A's blue (warm cast), cool
+   area. If B's red sits 6 per cent above its blue (warm cast), cool
    B by the equivalent kelvin shift (about 150 K per 3 per cent).
    Done when R, G and B of a neutral differ by under 3 per cent.
 3. **Vectorscope**: read the skin cluster's angle and distance from

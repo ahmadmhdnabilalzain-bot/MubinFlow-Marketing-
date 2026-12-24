@@ -88,7 +88,8 @@ How extra work is raised, estimated, approved and billed: a new order, paid
 first; the client's named approver.
 
 ## Governance and smart-tool use
-Contacts: named person and role on each side, one per line; the role is
+Contacts: the client's named person and our agent roles, one per line; the role
+is
 the job (an agent id or a title), never how often they act.
 Updates: written, in the client's app and email, and how often. No
 meetings or calls.

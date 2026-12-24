@@ -76,7 +76,8 @@
 | /collections/ramadan-2025 | /collections/gift-boxes | 301 | Retired |
 
 ## Do not touch
-- /products/ethiopia-guji-250g: position 2 for its head term, good CTR.
+- /products/ethiopia-guji-250g: position 2 for its head term, good CTR. CR-03
+  excludes it.
 
 ## Checks and rollback
 - Checks: change-set review checklist, on staging and within an hour of
@@ -106,5 +107,5 @@
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-| `web-developer` | Apply CR-01 to CR-04, send the `qa-report` | 2026-12-14 |
+| `web-developer` | Apply CR-01 to CR-06, send the `qa-report` | 2026-12-14 |
 | `copywriter` | Write category intros, brief B-05 | 2026-12-10 |

@@ -2,7 +2,7 @@
 
 Verified: 2026-12-21
 
-Read when a short ad needs a music bed made or chosen, when a cut
+Read when a short ad needs a music bed chosen, when a cut
 must follow a beat, or when a bed must be fitted to a new length. It
 extends [beat grid and sync](beat-grid-and-sync.md) (frame arithmetic,
 finding a grid) and [music direction](../../video-editing/music-direction.md)
@@ -98,7 +98,8 @@ How to fit a 30 second music bed to a 15 second cut-down without a click.
 - MUS23. Ramadan evenings (family, food, charity): slower (70 to 85
   bpm), softer percussion, no heavy drops, no riser into a sale. The
   call to prayer is not music: never use it as a bed or a sting.
-- MUS24. Clearances: a library or generated bed with a written
+- MUS24. Clearances: a licensed library, commissioned or client-supplied track
+  with a written
   licence for business use and the platform. A viral sound lifted
   from a platform's library is for that platform only, in that
   platform's own tool.
@@ -127,10 +128,9 @@ How to fit a 30 second music bed to a 15 second cut-down without a click.
 ## Failure modes
 
 - The bed was asked at 100 bpm and measured 92: the grid slides. Use
-  the measured grid, or ask again with the bpm and "steady, no
-  tempo drift".
-- The track has a vocal murmur: ask "instrumental only" and set the
-  instrumental flag; run the voice-free check.
+  the measured grid, or choose another track.
+- The track has a vocal murmur: choose an instrumental track; run the
+  voice-free check.
 - The hook is a full melody and the voice starts at 0.3 s: they
   fight. Begin with drums or a pad for a bar.
 - The 15 s cut-down is the first 15 s of the 30 s bed: it ends in

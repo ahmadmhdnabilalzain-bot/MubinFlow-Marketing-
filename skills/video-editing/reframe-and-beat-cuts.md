@@ -62,7 +62,8 @@ beat list and the `.otio` files kept with the order.
 
 ## Hand-off to a human editor
 
-Ask for `handoff` when a person will finish the edit. The files are
+Ask for `handoff` when the client's own editor will finish the edit. The files
+are
 OpenTimelineIO: the master with its cuts, and one per crop, each with
 the beats as green markers, the cut offers as yellow ones and the bed
 as an audio track. Media is linked by file name: keep the files in one

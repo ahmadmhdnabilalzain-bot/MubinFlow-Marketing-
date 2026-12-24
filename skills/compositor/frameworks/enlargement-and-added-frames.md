@@ -34,13 +34,6 @@ goes into a 1080p film by a plain resize, nothing goes past 1080p
 reaches the timeline rate by true in-between frames, never repeated
 frames, or the take is refused (5ai). Who does the work has the routes.
 
-## Reading what a service costs
-
-No price is held here: a vendor's price changes and none was read for
-this pack. The price comes from the connected adapter and the signed
-generation plan, dated; treat it as the estimate's input, never as a
-promise, and count each test span as a paid request.
-
 ## Decision rules
 
 1. Re-render before enlarging: where the source was generated, a

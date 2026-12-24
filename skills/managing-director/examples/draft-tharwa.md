@@ -62,16 +62,16 @@ of leads in a given month.
 ## Timeline
 Start trigger: signature of the proposal, 2026-11-27.
 First deliverable: tracking plan live, 2026-12-18.
-First report: 2027-01-07.
+First report: 2027-01-08.
 Review point: day 90, 2027-02-25.
-Decision at the review point: go or stop on the LinkedIn search test,
+Decision at the review point: go or stop on the search test,
 on cost per qualified lead against the ceiling the client set.
 
 ## Open items
 | Item | Owner | Due |
 |---|---|---|
 | Case notes need written client consent | `account-manager` | 2027-01-30 |
-| Search test: decide on month-3 lead cost | `performance-lead` | 2027-03-18 |
+| Search test: decide on month-3 lead cost | `performance-lead` | 2027-02-25 |
 
 ## Hand-off
 | To | What they do next | By |

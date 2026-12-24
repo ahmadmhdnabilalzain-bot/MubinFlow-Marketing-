@@ -42,7 +42,7 @@ effects, music, mix with the target and the measure, stems);
 5. Composite shots: look at each at full size, before and after; the
    shot's length and place are unchanged; the edges, shadow and grain
    look like their neighbours. Done when each has a line.
-6. Sound: listen cannot be done by you; read the measure in the
+6. Sound: you cannot listen; read the measure in the
    `sound-pass`: loudness and true peak against the platform's target
    (see the loudness file of the [video-editing](../../video-editing/SKILL.md)
    pack). No target is assumed from memory: a film for a feed or a

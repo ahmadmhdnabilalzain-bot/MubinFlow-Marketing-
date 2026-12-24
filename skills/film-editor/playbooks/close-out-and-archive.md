@@ -4,8 +4,9 @@ Verified: 2026-12-14
 
 ## Trigger
 
-A `video-deliverable` is signed, the film is delivered or released by its
-person, and no change is open. The film is not done until another editor,
+A `video-deliverable` is signed, the film is delivered or released by the
+client's authorised user, and no change is open. The film is not done until
+another editor,
 a year on, can open the archive and rebuild any version without asking
 you. The folder tree, naming and backups are in the media management file
 of the [video-editing](../../video-editing/SKILL.md) pack; this is the
@@ -68,7 +69,7 @@ repeat does not repeat a failed idea.
    agreement and the law ([compliance](../../compliance/SKILL.md): media
    access and retention; data protection). Do not invent a period: ask and
    record it as a row with a delete-by date; the Creative Director
-   takes the deletion of live data to the managing director to settle.
+   takes the deletion of live data to the managing director to put to the owner.
 
 ## Version matrix and hand-over table
 

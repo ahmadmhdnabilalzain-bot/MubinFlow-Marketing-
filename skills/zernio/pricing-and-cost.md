@@ -70,8 +70,8 @@ price is not worked out from this cost: it is the owner's package price
 
 ## The cost check
 
-The cost column is shown with the margin against the fixed price and
-flagged when it passes half the smaller package price
+The cost column is shown with the margin against the owner's price, once one is
+set, and flagged when it passes half the smaller package price
 (4uk). The first client (AED 66), the client past 10 accounts and the
 ordinary 5-account client all sit far under it; a client with hundreds
 of accounts does not (AED 2,956 for 600 accounts after 5). A flag is a

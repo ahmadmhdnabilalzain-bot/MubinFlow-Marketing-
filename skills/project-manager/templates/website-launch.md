@@ -36,7 +36,7 @@ Artifact name: Website hand-over: release zip, guide and client approval.
 |-------|-------------------|-------|
 | domain | DNS, certificate, www and non-www | yes or no |
 | redirects | Old addresses and where each goes | yes or no |
-| tracking | Tags and events fire on the live site | yes or no |
+| tracking | Tags fire only after opt-in (tested first) | yes or no |
 | backups | Copy of the old site taken, where it is kept | yes or no |
 | rollback | Return point, who decides, how long it takes | yes or no |
 

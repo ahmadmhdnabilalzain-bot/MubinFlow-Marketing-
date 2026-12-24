@@ -94,7 +94,8 @@ in a white room.
 - The white room with a floating gold ring and the closing line: signature.
   Not borrowed.
 - Brief line: "soft side light, warm neutrals, slow cuts, a real treatment room
-  and the real doctor", for first-time patients afraid of being oversold: the
+  and the real doctor, from files the client sends", for first-time patients
+  afraid of being oversold: the
   doctor shows when she advises no treatment; aim: a consultation booked. The
   route passes the recognition test; and
   the doctor's claims go through the review process, not the reference.

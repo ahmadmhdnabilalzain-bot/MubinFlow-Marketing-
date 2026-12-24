@@ -1,7 +1,7 @@
 # Service update (`service-update`)
 
 - Client: Tamar Bakery (fictional)
-- Version: v1, 2027-02-01
+- Version: v1, 2027-02-12
 - Author: `project-manager`
 - Status: draft
 - Built from: `service-plan` v1

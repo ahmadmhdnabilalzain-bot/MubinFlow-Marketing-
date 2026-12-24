@@ -66,7 +66,7 @@ Crop test: 9:16 and 4:5 pass. Re-encode test: viewer
 from version 1.
 
 ## 7. Watch
-Meta page re-read 2026-12-17. Version history: v1 (2026-11-30)
+Meta page to be re-read 2026-12-17. Version history: v1 (2026-11-30)
 cleared on the rules of that day; v2 (2026-12-10) holds new organic
 releases after the 2 December rule: F2 was due 2026-12-12 and is not
 live.

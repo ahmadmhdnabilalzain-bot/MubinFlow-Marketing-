@@ -40,7 +40,8 @@ actual cost is known. The sheet shows the cost only.
 - All 30 films: USD 444.61
 
 ## Apart, at cost, not multiplied
-- Ad spend: client's own. Permits, licences, printing: none.
+- Ad spend: client's own. Permits, printing: none. Music licence: price not
+  known.
 
 ## Unverified and assumptions
 - Generated music never goes to a client. The licensed track has no known

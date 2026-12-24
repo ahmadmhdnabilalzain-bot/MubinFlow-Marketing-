@@ -58,8 +58,8 @@ or a line cannot be used (unsupported claim, wrong number).
 3. Build the paper edit from the transcript, not the script. Done when
    no beat depends on a line that was not shot.
 4. Fill each gap in this order: a different select, a cut-away with
-   existing words, an on-screen text line, a voice-over line recorded
-   by the client's talent, a re-shoot. Costs rise down the list
+   existing words, an on-screen text line, a voice-over line recorded by the
+   client's talent, a new file from the client. Costs rise down the list
    (problem-solving.md).
 5. Send the rewritten words to the copywriter and the client for
    approval before the picture is cut.

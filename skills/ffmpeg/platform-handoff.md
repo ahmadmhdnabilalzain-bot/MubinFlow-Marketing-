@@ -69,9 +69,8 @@ from the centre; a real reframe is in reframing-social-ratios.md.
 - X: 16:9 or 1:1; keep file small; closed GOP.
 - Snapchat: 9:16, short, vertical safe zones from the platform's
   template.
-- TV or venue screen: no broadcast master is made as a service; if a
-  station or venue asks, its own written sheet rules format, rate and
-  loudness, and overrides everything here [judgment].
+- TV: not a service we sell: say so and make no broadcast master. A client's
+  lobby or venue screen: follow its specification sheet.
 
 Trap: assuming a platform's "recommended" bit rate is a limit. Read
 the ceilings file; a cap is a refusal risk, a recommendation is

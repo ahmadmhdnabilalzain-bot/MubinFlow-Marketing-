@@ -170,11 +170,11 @@ Frameworks:
 - [Alpha, colour, bit depth](frameworks/alpha-colour-and-bit-depth.md):
   read when files pass between tools.
 - [Enlargement and frames](frameworks/enlargement-and-added-frames.md):
-  read to judge what a service adds and costs.
+  read to judge what a service adds; its cost is recorded in the pass.
 - [Product truth](frameworks/product-truth-and-honest-edits.md):
   read for what may be changed, shown and labelled.
 - [Who does the work](frameworks/who-does-the-work.md):
-  read to route a task: bench, person or service.
+  read to route a task: bench or service.
 - [Credentials](frameworks/content-credentials-handback.md): read for
   the provenance state of each output.
 - [Encode and phone test](frameworks/phone-and-encode-test.md): read

@@ -151,8 +151,9 @@ two-person exchange, and no clinical claim is spoken (health claims
 need the health authority's approval). Rows: master (3 s, wide, both seated, the
 doctor screen-left); over-the-shoulder pair (2 rows); a close insert of
 the tablet (hand-free, 2 s). Singles are dropped: two lines each need
-no more. The doctor's voice is a consented recording laid over the
-cut. The patient is invented and never seen close. First-
+no more. The doctor is the client's own filmed take; otherwise the doctor is
+invented, with a designed voice. The patient is invented and never seen close.
+First-
 attempt risk: master 1 point, insert 0, over-the-shoulder rows 2 each.
 
 ## Effort

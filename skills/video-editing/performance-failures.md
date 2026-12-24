@@ -80,12 +80,12 @@ report; write `not checked: <missing input>`.
   Emirati.
 - No blood, wound, weapon aimed at a person, or an impact on a person.
 - A person shown is real or a generated adult; the release or the
-  generated-footage rule of the pack applies (never a likeness of a
-  real person without the release).
+  generated-footage rule of the pack applies (never a generated or imitated
+  likeness of a real person, release or not).
 
 ## How to score
 
-A clip with any sign in Faces or Bodies at the first column is a fail
+A clip with any sign in Faces or Bodies is a fail
 for a client's hero shot; fix and retake once (the attempt budget rules
 in media-generation). Two or more signs in Props and world are a fail
 for a product shot. A sign that the stills cannot show and no report

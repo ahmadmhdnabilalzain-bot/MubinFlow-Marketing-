@@ -6,7 +6,7 @@ figures instead. Gemini never reads Arabic (a cropped caption excepted).
 
 Read when editing a piece that must work with the sound off, or making
 hook and opening variants of one cut for a test. Caption wording and
-files are a home in video-production `captions.md`; test design and
+files have their home in video-production `captions.md`; test design and
 statistics are in [measurement](../measurement/SKILL.md). Inputs:
 transcript (1), frames (2), the title sheet and caption file, shot
 boundaries (3). Numbers are starting points. [judgment]

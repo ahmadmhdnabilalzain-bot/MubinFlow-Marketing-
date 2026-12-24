@@ -44,9 +44,10 @@ Project files, CDL and LUT files, the sheet, the `grade-pass`.
   which is edited and is also used by S2 and S8. Re-review S5b
   (new), S4 and S6 (each side of the changed cut), S2 and S8 (share N3):
   5 shots, S2, S4, S5b, S6, S8. Not re-reviewed: S1, S3, S7, S9
-  (unchanged, no shared node, no changed cut). If the N3 edit moves S2
-  or S8 beyond the tolerance, their cuts have changed too and S1, S3,
-  S7 and S9 join: say so, and total 9.
+  (unchanged, no shared node, no changed cut). If the N3 edit moves both S2 and
+  S8 beyond the tolerance, their cuts have changed too and S1, S3,
+  S7 and S9 join: say so, and total 9; one alone adds its two neighbours, total
+  7.
 - Another engine must reproduce: send CDL and LUT, plus a test chart
   render for comparison.
 

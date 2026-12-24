@@ -10,7 +10,7 @@ figures instead. Gemini never reads Arabic (a cropped caption excepted).
 
 QC notes or a client say any of: "fully generated" (for the press
 release, a caption, a pitch); a shot was repaired with a real photograph
-or a stock plate; a reviewer watched a handful of clips and wants a
+or a client plate; a reviewer watched a handful of clips and wants a
 hard limit for every shot ("no clip holds past four seconds"). The
 faults themselves are in [generated faults](../frameworks/generated-faults.md);
 labels and disclosure records are in `compliance`

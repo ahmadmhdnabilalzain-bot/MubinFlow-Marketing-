@@ -100,7 +100,7 @@ Rimal Roastery (fictional) posts a 40-second reel on "5 days from
 roast to door". Single message: it arrives within five days.
 Device: a number. Cover A: close shot of hands holding a bag with a
 big "5" in amber, three words "days to door". Cover B (test): the same
-frame without number, face of the roaster smiling. One variable (device).
+frame without the number. One variable (device).
 Previewed at 160 px: A reads, B reads. Text 3 words; clear of the
 grid-crop edges and the reel's overlay zone. Files named per the
 naming framework; ids for A and B; metric: profile-grid taps and

@@ -71,7 +71,7 @@
   complaint 1; patient's results 1; allergic reaction 1; troll 1; competitor
   advert 1.
 - Counts per handler: me 10; machine 5; client 3.
-- Share inside window: 17 of 18 (94%).
+- Share inside window: 17 of 18.
 - First response, items with a window of 4 hours or less: median 10.5 minutes,
   90th percentile 70. Complaints: median 10 minutes.
 - Escalations: 4; levels 2 and 3: one at 3; average time to resolution 5.7

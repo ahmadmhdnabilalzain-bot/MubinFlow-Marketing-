@@ -62,7 +62,7 @@ three to five seconds.
    Judge: shape in every sample (product gate).
 3. Hands and people. Ask: a hand touching the product, only wrist and
    fingers in frame, still. A face is a likeness and a model weakness:
-   backs, profiles, partial crops, with consent on file.
+   backs, profiles, partial crops, invented people only.
    Goes wrong: skin looks waxy; eyes drift across frames.
    Judge: viewer for faces; the reader panel for the cultural fit of
    styling.
@@ -85,7 +85,7 @@ three to five seconds.
    frame from the right, one move. Goes wrong: extra items appear.
 3. Hands and people. Ask: from the shoulders down, a walking step,
    side view. Goes wrong: feet and hands (choosing-models.md).
-   Faces: consent and weakness as above. Cultural fit of dress for a
+   Faces: invented people only; weakness as above. Cultural fit of dress for a
    UAE audience is the reader panel's check.
 4. The place. Ask: a plain street or showroom, golden-hour side light,
    shallow depth. Real places use real photographs.
