@@ -31,3 +31,14 @@ evals/video-editing/scenarios-4.md	46	1e0e66c43194	-	0	Sets cut scoring, mono co
 evals/video-editing/scenarios-4k.md	9	f6f836dec0dc	-	0	Sets one export task where a 4K ask arrives.
 evals/video-editing/scenarios-5.md	37	dec86493aa7e	-	0	Sets interview density, false cutaway and locked-change tasks.
 evals/video-editing/scenarios.md	64	349e77d6e9b3	-	0	Sets take choice, TV loudness, names and pacing tasks.
+evals/video-production/d20-questions-2.md	283	3843903f2498	-	0	Tests demos, permits, editing, music and photo basics.
+evals/video-production/d20-questions-3.md	80	778b69582fa3	-	0	Tests permits, creator rights and slow motion under mains.
+evals/video-production/d20-questions.md	217	d714b24f6ca2	-	0	Tests light numbers, lens focus, flash and framing.
+evals/video-production/questions-capture.md	120	c704d3e06745	-	0	Tests exposure, microphones, demo secrets and storyboard fields.
+evals/video-production/questions-craft.md	173	bbda1eb82f27	-	0	Tests frame rates, trends, plan gate and framing.
+evals/video-production/questions-performance.md	94	77a5d7a280a7	-	0	Tests creative batches, fatigue and creator ad authorisation.
+evals/video-production/questions.md	209	00e0de3c6366	-	0	Tests music rights, AI disclosure, permits and consent.
+evals/video-production/rubric-u10.md	14	22978b213bb3	-	0	Scores advising per platform despite pooled totals.
+evals/video-production/rubric.md	273	dd04d4002120	b5d0e2918afe	1	Scores production plans, refusals and honest cut judgement.
+evals/video-production/scenarios-u10.md	8	e50f5de290c4	-	0	Sets one split-platform length question for planning.
+evals/video-production/scenarios.md	162	4d0a065f01e9	-	0	Sets twenty production scenarios, refusals included, for fictional clients.

@@ -50,3 +50,7 @@
   line 59. Said: no Gulf figure.
   Now: no UAE figure.
   Why: UAE only (4fq).
+- evals/video-production/rubric.md
+  line 237. Said: a third attempt is the operator's decision.
+  Now: it is the manager's decision.
+  Why: media-generation: manager, then managing director.
