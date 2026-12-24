@@ -1,11 +1,12 @@
 # Websites: what looks cheap or poorly designed (all of it is a no)
 Read with `blacklist.md`, `rules.md`. Every line stops the piece (LEDGER 5co).
-No score, seat, setting or flag lets one pass; no "minor"; the client never sees
-it. [code] is measured on the rendered page and the plan; [eye] is looked for by
-a reviewer who did not make the work; [both] is both. A B number names the
-blacklist line this one sharpens. Never a no to being bold, rich, dark, big or
-full of one strong idea. A line says when the thing is cheap; where a master
-does it well, it is not.
+No score, seat, setting or flag lets one pass; no "minor"; the client never
+sees it. [code] is measured on the rendered page and the plan; [eye] is
+looked for by a reviewer who did not make the work; [both] is both. A B
+number names the blacklist line this one sharpens.
+
+Never a no to being bold, rich, dark, big or full of one strong idea. A line
+says when the thing is cheap; where a master does it well, it is not.
 
 ## First screen
 C1. **Never** a headline on a photo dimmed only so words can be read;
@@ -75,8 +76,8 @@ C30. **Never** gradient, outlined or shadowed words (one outlined mark set as an
   object in a scene is free); **instead** solid ink or paper [code] (B6)
 
 ## Colour
-C31. **Never** a second accent in words and controls (the brand's second colour
-  and colour from a picture are free); **instead** one, used rarely [code]
+C31. **Never** a third accent hue (a brand's second colour, and colour flooding
+  from the picture itself, are free); **instead** used rarely [code]
 C32. **Never** a saturated purple, blue or teal glow (light sampled from the
   shown picture is free); **instead** the thing's own light [code] (B6)
 C33. **Never** a rainbow, or purple-pink-cyan gradient; **instead** tones of the
@@ -259,42 +260,41 @@ C112. **Never** two parts that look made by different people; **instead** one
   grade, type and motion voice [eye]
 C113. **Never** invented dashboards, charts or numbers as decoration;
   **instead** real screens and figures [eye] (B4, B20)
-## Finish
-C114. **Never** bands or steps showing in a gradient; **instead** a smooth ramp,
-  with a faint grain if needed [eye]
-C115. **Never** the over-smooth, over-lit "AI picture" look; **instead** one
-  real light, texture and small faults of real things [eye] (B17)
-C116. **Never** the same picture twice on a page (a thumbnail that opens its own
-  full view is free); **instead** a second picture, or none [eye]
-C117. **Never** a logo in a white box, or soft at its size; **instead** the
-  clean vector or a sharp cut-out [eye]
-C118. **Never** invented or broken writing on signs and screens in pictures;
-  **instead** no writing, or the true words set by us [eye] (B23)
-C119. **Never** a film loop that jumps at the join; **instead** a loop that
-  meets itself, or hold the last frame [eye]
-C120. **Never** a thing in film whose shape changes as it moves; **instead**
-  remake until it stays itself [eye]
-C121. **Never** a thing that slides without weight, feet or wheels gliding;
-  **instead** contact, push and settle [eye]
-C122. **Never** a film that opens or ends on a black frame; **instead** the
-  first and last frames are pictures [eye]
-C123. **Never** buttons of several shapes for one job; **instead** one shape for
-  one job [eye] (B5)
-C124. **Never** a control with no answer on hover, press or focus; **instead**
-  each of the three answers [eye] (B29)
-C125. **Never** a dead link or button; **instead** each leads where it says
-  [eye] (B32)
-C126. **Never** a footer, form, thank-you, 404 or inner page plainer than the
-  first; **instead** the same care to the last page [eye] (B25)
-C127. **Never** a blank screen while loading, or a hole where a part failed;
-  **instead** a still in its place and words that stand alone [eye] (B27)
-C128. **Never** parts overlapping or cut off at any width; **instead** check
-  every width and both ways of holding [eye] (B13)
-C129. **Never** a maker's note or placeholder shown to visitors; **instead**
-  only words written for them [eye]
-C130. **Never** a tile or card holding one word; **instead** say it in a line,
-  or drop the tile [eye] (B3)
-C131. **Never** a word broken in the middle; **instead** size or measure that
-  keeps words whole [eye]
-C132. **Never** the machine look not from the brand: rust on cream with serif,
-  acid green on black, violet glass; **instead** the client's [eye] (B1)
+
+## Broken, unfinished or machine-made
+C114. **Never** banding steps in dark or soft gradients; **instead** smooth tone
+  with faint grain [eye]
+C115. **Never** the AI-picture look (hazy glow, all sharp, too perfect);
+  **instead** real light, wear and depth [eye]
+C116. **Never** a logo in a white box, soft or low resolution; **instead** the
+  sharp vector on its own [eye]
+C117. **Never** invented or broken writing on signs, screens or labels in a
+  picture; **instead** true words or none [eye]
+C118. **Never** a film that jumps at its loop, changes a face, hand or thing, or
+  slides without weight; **instead** remake it [eye]
+C119. **Never** a film that starts or stops on a black or broken frame;
+  **instead** open and rest on a true picture [eye]
+C120. **Never** buttons of several shapes or sizes for the same job; **instead**
+  one shape for each job [eye]
+C121. **Never** footer, form, thank-you, 404 or inner page plainer than the
+  first; **instead** the same care to the end [eye]
+C122. **Never** a blank screen while loading or a hole where a part failed;
+  **instead** a composed still in its place [eye]
+C123. **Never** the AI default look unless it is the brand's (cream, rust and
+  serif; black and acid green; violet glass); **instead** its own [eye]
+C124. **Never** the same picture twice on a page; **instead** one of its own for
+  each place [code]
+C125. **Never** a link that goes nowhere; **instead** a real place or no link
+  [code]
+C126. **Never** no answer on keyboard focus; **instead** a visible focus on
+  every control [code]
+C127. **Never** words or parts overlapping, or cut by their box or the frame;
+  **instead** room for each, at every width [code]
+C128. **Never** maker's notes shown to the visitor (pixel sizes, "stand-in",
+  layout terms); **instead** only the firm's own words [code]
+C129. **Never** flat tiles holding one word or number each; **instead** tell
+  what each means, or one line [code]
+C130. **Never** a word broken in two across lines; **instead** a smaller size or
+  other words [code]
+C131. **Never** a control with no answer on hover or press; **instead** each
+  answers at once [eye] (B29)

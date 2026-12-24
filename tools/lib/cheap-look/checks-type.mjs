@@ -38,7 +38,9 @@ export function C25(p) {
     if (t.size >= 32 && !caps(t) && t.spacing > t.size * 0.02) {
       return [`wide-tracked headline ${t.el}`];
     }
-    if (caps(t) && t.size < 24 && t.text.length > 8 && t.spacing <= 0) {
+    // A price or a code ("AED 1,300") is not a run of capitals.
+    const letters = t.text.match(/[A-Za-z]/g)?.length ?? 0;
+    if (caps(t) && t.size < 24 && letters > 6 && t.spacing <= 0) {
       return [`untracked capitals ${t.el}`];
     }
     return t.full.length > 100 && t.size < 24 && t.lineHeight < t.size * 1.35
@@ -129,8 +131,13 @@ export function C101(p) {
 export const C102 = (p) => arabic(p).filter((t) => t.spacing !== 0)
   .map((t) => t.el);
 
-export const C103 = (p) => arabic(p).filter((t) => t.full.length > 40
-  && t.size < 32 && t.lineHeight < t.size * 1.55).map((t) => t.el);
+const MARKS = /[\u064B-\u0652]/;
+export const C103 = (p) => arabic(p).filter((t) => {
+  if (t.size >= 32) {
+    return t.lineHeight < t.size * (MARKS.test(t.full) ? 1.65 : 1.35) - 0.5;
+  }
+  return t.full.length > 40 && t.lineHeight < t.size * 1.58;
+}).map((t) => t.el);
 
 export function C104(p) {
   const ar = arabic(p);

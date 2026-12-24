@@ -20,7 +20,7 @@ export function viewOf(id) {
   const n = Number(id.slice(1));
   if (n >= 95 && n <= 100) return 'phone';
   if (n >= 101 && n <= 107) return 'arabic';
-  if (n >= 72 && n <= 82 || n === 100 || n === 61) return 'movement';
+  if (n >= 72 && n <= 82 || [61, 100, 118, 119].includes(n)) return 'movement';
   return 'desktop';
 }
 

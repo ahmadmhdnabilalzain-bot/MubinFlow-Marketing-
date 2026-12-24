@@ -14,6 +14,12 @@ const img = (w, h, extra = '') => `<img src="${PX.replace(/"/g, "'")}" `
 const anim = (name, frames, extra = '') => `@keyframes ${name}{${frames}}`
   + `.${name}{animation:${name} 2s ${extra}}`;
 
+const pic = '<img alt="a" width="200" height="100" src="data:image/'
+  + 'svg+xml,<svg xmlns=%27http://www.w3.org/2000/svg%27/>">';
+const tile = (t) => `<div>${t}</div>`;
+const TILE = '.g{display:flex;gap:8px}.g div{background:#d9d3c5;width:200px;'
+  + 'height:120px}';
+
 export const MORE = {
   C40: { bad: page(many(6, () => '<div class="k">Box of words</div>')
     + '<a class="k" href="#x">Go</a>', '.k{margin:12px;padding:16px;width:'
@@ -113,4 +119,20 @@ export const MORE = {
     good: page(`<p>${AR}</p>`, '', ar) },
   C106: { bad: page(`<p>${AR} 2025 و ٢٠٢٥</p>`, '', ar),
     good: page(`<p>${AR} 2025</p>`, '', ar) },
+  C124: { bad: page(many(2, () => pic)), good: page(pic) },
+  C125: { bad: page('<a href="#">Call us</a>'),
+    good: page('<a href="#x">Call us</a>') },
+  C126: { bad: page('<button>Send</button>', 'button:focus{outline:none}'),
+    good: page('<button>Send</button>') },
+  C127: { bad: page('<h1>Stone courtyards</h1><p style="margin-top:-90px">'
+    + 'These words sit on the headline above them</p>'),
+  good: page('<h1>Stone</h1><p>These words sit below</p>') },
+  C128: { bad: page('<p>Hero image 1200 px stand-in</p>'),
+    good: page('<p>Courtyards restored by hand.</p>') },
+  C129: { bad: page(`<div class="g">${many(3, () => tile('Fast'))}</div>`,
+    TILE),
+    good: page(`<div class="g">${many(3, () => tile(
+      'Stone reset by hand'))}</div>`, TILE) },
+  C130: { bad: page('<h1 style="width:120px;overflow-wrap:anywhere">'
+    + 'Courtyards</h1>'), good: page('<h1>Courtyards</h1>') },
 };
