@@ -1,7 +1,17 @@
 W-CODE-FILMS live free runs, 24 December 2026. No paid call.
 
 POINT 1 (node --import tsx <script>: router, join door, fit door)
-muse_video_2_0: the default, nothing here needs Happy Wan; a kept result or test take may name the other
-join 15 fps : refused: c15.mp4 has 15 frames a second, under 24: a frame is never repeated to reach the rate; make the shot again
-fit 1 s shot to 2 s : refused: the shot is 1 s, shorter than the 2 s asked: its last frame is never held; make it again at that length
+muse_video_2_0: the default, nothing here needs Happy Wan; a kept result or test
+  take may name the other
+join 15 fps : refused: c15.mp4 has 15 frames a second, under 24: a frame is
+  never repeated to reach the rate; make the shot again
+fit 1 s shot to 2 s : refused: the shot is 1 s, shorter than the 2 s asked: its
+  last frame is never held; make it again at that length
 join 30 fps source -> 1080,1920,24/1
+
+POINT 2 (node --import tsx <script>: outdoor profiles, Blender size)
+DOOH video profiles: dooh.video.1920x1080, dooh.video.1080x1920,
+  dooh.video.1400x400, dooh.video.1280x720, dooh.video.720x1280,
+  dooh.video.airport, dooh.spectacular
+Blender 3840x2160: a 3840x2160 film is not made: films are made in 1080p or 720p
+  only (short side 1080 at most, long side 1920 at most); nothing was spent
