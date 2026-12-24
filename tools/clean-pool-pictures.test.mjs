@@ -5,8 +5,8 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
-import { caseProblems, check, checkSpec, fetchSheets, keepSheets, readIndex,
-  sha256, sheets } from './clean-pool-pictures.mjs';
+import { buildSheet, caseProblems, check, checkSpec, fetchSheets,
+  keepSheets, readIndex, sha256, sheets } from './clean-pool-pictures.mjs';
 
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'clean-pool-'));
 process.env.SITE_VISIT_HOME = path.join(dir, 'home');
@@ -80,6 +80,18 @@ test('sheets are webp, numbered on, listed with their sha256', () => {
   assert.equal(made[0].sha256, sha256(file));
   assert.equal(readIndex(root).x.sheets.length, 2);
   assert.throws(() => check(root), /no cases/);
+});
+test('a sheet takes a still picture, which has no time', () => {
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', path.join(dir, 'v.mp4'),
+    '-frames:v', '1', path.join(dir, 'p.jpg')]);
+  const one = { name: 'still', cols: 1, width: 320,
+    stills: [{ video: 'p.jpg' }] };
+  assert.doesNotThrow(() => checkSpec({ sheets: [one] }));
+  assert.throws(() => checkSpec({ sheets: [{ ...one,
+    stills: [{ video: 'p.jpg', t: 1 }] }] }), /no time/);
+  const to = path.join(dir, 'still.webp');
+  buildSheet(one, dir, to, 1);
+  assert.equal(fs.readFileSync(to).subarray(8, 12).toString(), 'WEBP');
 });
 test('keep notes the store names and ends the machine', async () => {
   let ended = 0;

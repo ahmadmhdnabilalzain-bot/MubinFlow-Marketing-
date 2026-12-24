@@ -21,6 +21,7 @@ export const STORE_SITE = 'clean-pool';
 export const MAX_WIDTH = 2000;
 const GAP = 4;
 const PARTS = 9;
+const PICTURE = /\.(jpe?g|png|webp)$/i;
 const base = (root) => path.join(root, 'clean-pool', 'websites');
 const index = (root) => path.join(base(root), 'pictures.json');
 
@@ -43,7 +44,12 @@ export function checkSpec(spec) {
       throw new Error(`${name}: ${wide} px is over ${MAX_WIDTH}`);
     }
     for (const s of stills) {
-      if (path.basename(s.video ?? '') !== s.video || !(s.t >= 0)) {
+      const picture = PICTURE.test(s.video ?? '');
+      if (picture && s.t !== undefined) {
+        throw new Error(`${s.video}: a still picture has no time`);
+      }
+      if (path.basename(s.video ?? '') !== s.video
+        || !(picture || s.t >= 0)) {
         throw new Error(`${name}: a still needs a video name and a time`);
       }
     }
@@ -54,14 +60,16 @@ export function checkSpec(spec) {
 
 function still(src, { video, t }, number, width, to) {
   const size = Math.max(16, Math.round(width / 40));
-  const label = `${number} · ${t.toFixed(1)}s`;
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-ss', String(t), '-i',
+  const picture = PICTURE.test(video);
+  const label = `${number} · ${picture ? 'still' : `${t.toFixed(1)}s`}`;
+  const seek = picture ? [] : ['-ss', String(t)];
+  execFileSync('ffmpeg', ['-v', 'error', '-y', ...seek, '-i',
     path.join(src, video), '-frames:v', '1', '-vf',
     `scale=${width}:-2,drawtext=text='${label}':fontcolor=yellow`
     + `:box=1:boxcolor=black@0.75:boxborderw=4:fontsize=${size}`
     + ':x=w-tw-8:y=h-th-8', to]);
   if (!fs.existsSync(to)) {
-    throw new Error(`${video} has no picture at ${t} s`);
+    throw new Error(`${video} has no picture at ${t ?? 0} s`);
   }
 }
 
