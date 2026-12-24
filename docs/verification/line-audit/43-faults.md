@@ -114,3 +114,5 @@ One entry a fault. Line numbers are those before the mend.
   Called GITEX 2027 unconfirmed while line 77 says the organiser announced it.
 - `skills/uae-market/geography.md` line 77.
   A day-population figure carried no source tag or judgment mark; added S61.
+- `skills/uae-market/sources.md` line 3.
+  Header gave one retrieval date; later blocks carry later dates.
