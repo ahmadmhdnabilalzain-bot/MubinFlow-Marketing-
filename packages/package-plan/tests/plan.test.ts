@@ -26,14 +26,15 @@ const count = (s: { kind: string }[], k: string) =>
 describe("package sizes", () => {
   it.each([["twice-a-week", 9], ["four-a-week", 17], ["daily", 30]] as const)
   ("%s gives %i specs", async (pkg, n) => {
-    const specs = await planPackage(pkg, recorded);
+    const specs = await planPackage(pkg, recorded, {}, ["x"], ["en"]);
     expect(specs).toHaveLength(n);
     expect(count(specs, "motion")).toBeGreaterThanOrEqual(1);
     expect(new Set(specs.map((s) => s.id)).size).toBe(n);
   });
 
   it("films carry voice and music, stills do not", async () => {
-    const specs = await planPackage("twice-a-week", recorded);
+    const specs = await planPackage("twice-a-week", recorded, {}, ["x"],
+      ["en"]);
     for (const s of specs) {
       const film = s.kind === "reel" || s.kind === "motion";
       expect(s.music).toBe(film);
@@ -60,9 +61,10 @@ describe("the study moves the mix", () => {
     expect(total(m)).toBe(9);
   });
   it("changes the specs a package gives", async () => {
-    const a = await planPackage("four-a-week", recorded);
+    const a = await planPackage("four-a-week", recorded, {}, ["x"],
+      ["en"]);
     const b = await planPackage("four-a-week", recorded,
-      { rivalWeakness: { carousel: 1 } });
+      { rivalWeakness: { carousel: 1 } }, ["x"], ["en"]);
     expect(count(b, "carousel")).toBeGreaterThan(count(a, "carousel"));
     expect(b).toHaveLength(17);
   });
@@ -107,27 +109,24 @@ describe("beat checks", () => {
       const w = await recorded.write(r);
       return r.kind === "reel" ? { ...w, beats: [beat(0), beat(30)] } : w;
     } };
-    await expect(planPackage("twice-a-week", bad))
+    await expect(planPackage("twice-a-week", bad, {}, ["x"], ["en"]))
       .rejects.toBeInstanceOf(BeatsRefused);
   });
 });
 
-describe("Arabic only on a recorded ground (4bm)", () => {
+describe("the plan is in the languages the client chose (5bf)", () => {
   type Spec = { languages: string[]; voice: { lang: string } | null };
-  const langs = (s: Spec[]) => new Set(s.flatMap((x) =>
-    [...x.languages, ...(x.voice ? [x.voice.lang] : [])]));
-  it("is English only with no ground", async () => {
-    const specs = await planPackage("twice-a-week", recorded);
-    expect([...langs(specs)]).toEqual(["en"]);
+  const langs = (s: Spec[]) => [...new Set(s.flatMap((x) =>
+    [...x.languages, ...(x.voice ? [x.voice.lang] : [])]))].sort();
+  const plan = (l: ("ar" | "en")[]) =>
+    planPackage("twice-a-week", recorded, {}, ["x"], l);
+  it("is English alone, Arabic alone or both", async () => {
+    expect(langs(await plan(["en"]))).toEqual(["en"]);
+    expect(langs(await plan(["ar"]))).toEqual(["ar"]);
+    expect(langs(await plan(["en", "ar"]))).toEqual(["ar", "en"]);
   });
-  it("holds both languages once a ground is recorded", async () => {
-    const specs = await planPackage("twice-a-week", recorded, {},
-      ["the range"], ["en", "ar"]);
-    expect([...langs(specs)].sort()).toEqual(["ar", "en"]);
-  });
-  it("refuses a plan that drops English", async () => {
-    await expect(planPackage("twice-a-week", recorded, {}, ["x"], ["ar"]))
-      .rejects.toThrow(/English/);
+  it("is never assumed: no answer is refused", async () => {
+    await expect(plan([])).rejects.toThrow(/language/);
   });
 });
 
