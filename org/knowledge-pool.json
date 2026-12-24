@@ -617,47 +617,47 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14750447
+   "bytes": 14749956
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11315558
+   "bytes": 11315108
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12979150
+   "bytes": 12978659
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13924055
+   "bytes": 13923564
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11378000
+   "bytes": 11377688
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6257446
+   "bytes": 6257002
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10619781
+   "bytes": 10619391
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6697600
+   "bytes": 6697287
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11216304
+   "bytes": 11215918
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10258185
+   "bytes": 10257762
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 427822
+   "bytes": 427834
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -685,11 +685,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5558239
+   "bytes": 5557748
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4624532
+   "bytes": 4624082
   },
   "social-content/rules": {
    "files": 33,
@@ -705,27 +705,27 @@
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1243535
+   "bytes": 1243514
   },
   "logo-and-identity/review-bar": {
    "files": 208,
-   "bytes": 1128027
+   "bytes": 1128006
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1231065
+   "bytes": 1231044
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1174520
+   "bytes": 1174499
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1278082
+   "bytes": 1278061
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1203900
+   "bytes": 1203879
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -18752,9 +18752,9 @@
      "copy-rejections.md": [
       "Framework: wording this agency refuses, with th...",
       "Verified: 2026-12-14",
-      "6b28689f23d5293b",
+      "c947415eeee4c52b",
       "craft",
-      5298
+      5289
      ],
      "copy-structures.md": [
       "Copy structures",
@@ -19471,9 +19471,9 @@
      "radio-copy.md": [
       "Playbook: radio copy, 30 and 15 seconds",
       "Verified: 2026-12-10",
-      "dc5efc6ffd0e589d",
+      "854488ab1a653c48",
       "craft",
-      15864
+      15872
      ],
      "seasonal-copy.md": [
       "Playbook: seasonal copy (Ramadan, Eid, National...",
@@ -19560,9 +19560,9 @@
     "SKILL.md": [
      "Costing Analyst",
      "You are the agency's costing desk. You report t...",
-     "4c58599d492a586d",
+     "50bbc43b7ed2a59f",
      "craft",
-     13744
+     13702
     ],
     "checklists": {
      "cost-sheet-checks.md": [
@@ -19577,16 +19577,16 @@
      "field-work-restaurant-jewellery.md": [
       "Example: field work for a restaurant and a jewe...",
       "Invented clients, invented figures, USD. Date r...",
-      "2bf51291c3cb967d",
+      "0494689042f66577",
       "studies",
-      1425
+      1325
      ],
      "fit-to-budget-bakehouse.md": [
       "Fit to a budget: Sidr Bakehouse",
       "Client: Sidr Bakehouse (fictional). Card read 2...",
-      "6d4319fd2abadaaa",
+      "da304cc2b19b2ef9",
       "studies",
-      3607
+      3373
      ],
      "hybrid-shoot-surf.md": [
       "Hybrid shoot: Sahil Surf School, two months",
@@ -19663,9 +19663,9 @@
      "arabic-client-line.md": [
       "The client line, in Arabic and English",
       "Use when the Account Manager needs words to sen...",
-      "63fe66debac566ad",
+      "7c8aeb4c3e99d423",
       "craft",
-      4688
+      4651
      ],
      "average-agent-work.md": [
       "Agent work, stored figures",
@@ -19719,9 +19719,9 @@
      "field-work-card.md": [
       "Field-work card: shoots and other real-world se...",
       "Use when a piece needs real footage, real photo...",
-      "9e88d21b08e3d5f6",
+      "f38448b319bf7647",
       "craft",
-      4357
+      4226
      ],
      "gpu-render-lines.md": [
       "GPU render lines",
@@ -20203,9 +20203,9 @@
      "cost-field-work.md": [
       "Playbook: cost the field work of a package",
       "The plan has a piece whose media is a shoot, or...",
-      "48092a7b9804d313",
+      "39f94586b4aa88ab",
       "craft",
-      3050
+      3026
      ],
      "cost-the-post-mix.md": [
       "Playbook: cost the post mix",
@@ -20911,9 +20911,9 @@
       "sonic-direction.md": [
        "Framework: sound, music and voice direction",
        "Verified: 2026-12-14",
-       "af673094854cf56f",
+       "3a3ffce87d1bc977",
        "studies",
-       4622
+       4645
       ]
      },
      "j9": {
@@ -25308,9 +25308,9 @@
      "same-day-event-edit.md": [
       "Playbook: same-day edit of an event, launch or...",
       "Verified: 2026-12-14",
-      "780c9a3f7006c271",
+      "74702ab67f3e3423",
       "craft",
-      6628
+      6643
      ],
      "split-a-two-language-brief.md": [
       "Playbook: split a brief that comes in two langu...",
@@ -25601,9 +25601,9 @@
       "voice-casting.md": [
        "Voice casting and direction",
        "Verified: 2026-12-14. Topic T26. The recording...",
-       "26231a81c9cf70fa",
+       "dbdbd416401974f0",
        "studies",
-       2855
+       2814
       ]
      },
      "money-development": {
@@ -25984,9 +25984,9 @@
     "SKILL.md": [
      "Generation Specialist",
      "You turn a signed `production-plan` into a `gen...",
-     "474db1ee8904df30",
+     "aaaa5efed22e6efb",
      "craft",
-     13744
+     13754
     ],
     "checklists": {
      "before-submit.md": [
@@ -26297,9 +26297,9 @@
      "makers-video.md": [
       "Video makers: Muse Video 2.0 and Happy Wan",
       "Verified: 2026-12-20",
-      "51142f8d57c380c3",
+      "afd10300bfc1013f",
       "craft",
-      1409
+      1357
      ],
      "model-facts.md": [
       "Model facts: the dated table",
@@ -26627,9 +26627,9 @@
      "plan-a-month-in-one-run.md": [
       "Playbook: plan a month's pieces of one kind in...",
       "Verified: 2026-12-14",
-      "46ecd747a41b963b",
+      "e8c6ebbf611e2194",
       "craft",
-      3643
+      3530
      ],
      "product-and-place-fidelity.md": [
       "Playbook: product and place fidelity",
@@ -26676,9 +26676,9 @@
      "shot-plan-from-reports.md": [
       "Playbook: the shot plan comes from the reports",
       "Verified: 2026-12-11",
-      "f825a134b32eded5",
+      "4a33a5f5ef7d0f6f",
       "craft",
-      2653
+      2661
      ],
      "small-budget-film.md": [
       "Playbook: a flagship film on a small budget",
@@ -26718,9 +26718,9 @@
      "write-the-generation-plan.md": [
       "Playbook: write the generation plan",
       "Verified: 2026-12-06",
-      "87f9ad33804c8983",
+      "f81df88ea5caffa2",
       "craft",
-      9980
+      9988
      ]
     },
     "sources.md": [
@@ -26770,9 +26770,9 @@
     "tools.md": [
      "Tools",
      "Verified: 2026-12-20",
-     "9f75b12bacfa6783",
+     "00bf8c005c56df40",
      "craft",
-     3201
+     3181
     ],
     "uae.md": [
      "The UAE angle for generation",
@@ -26949,9 +26949,9 @@
     "SKILL.md": [
      "Graphic Designer",
      "You design every visual asset the agency ships...",
-     "432925b1552f5394",
+     "264c979b7af27f17",
      "craft",
-     15640
+     15636
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -27248,9 +27248,9 @@
      "print-review.md": [
       "Print: ink limit for uncoated stock and the pri...",
       "Verified: 2026-12-14. The printer's written fig...",
-      "3c77ae21a2df359d",
+      "5d1206a2b5744aaa",
       "craft",
-      2738
+      2729
      ],
      "print.md": [
       "Print basics",
@@ -27388,9 +27388,9 @@
      "visual-language.md": [
       "Visual language: shape, icons, illustration, me...",
       "Verified: 2026-12-14",
-      "66a96708cbd50ab6",
+      "80baf46c0c19f327",
       "craft",
-      7724
+      7702
      ],
      "wcag-22-design.md": [
       "WCAG 2.2 for the designer",
@@ -27412,9 +27412,9 @@
       "print-inks-and-pdfx.md": [
        "Print depth: PDF/X, black, overprint and dot gain",
        "Verified: 2026-12-14 (Wikipedia pages on PDF/X,...",
-       "81637790c15e8c0c",
+       "0df248c8d8928e25",
        "studies",
-       6742
+       6570
       ]
      },
      "d39": {
@@ -27803,9 +27803,9 @@
      "ai-images.md": [
       "Playbook: AI image generation and retouching",
       "Verified: 2026-12-14 (platform label pages re-r...",
-      "5749ca993f117a9d",
+      "8dd440894f37853d",
       "craft",
-      6833
+      6829
      ],
      "art-direction-and-junior-review.md": [
       "Playbook: art direction and review of junior work",
@@ -27863,7 +27863,7 @@
       "craft",
       6467
      ],
-     "image-prompts-before-the-quote.md": [
+     "image-prompts-after-intake.md": [
       "Playbook: the final image prompts, after paymen...",
       "Verified: 2026-12-14",
       "2fc15e33f8368a7b",
@@ -27964,9 +27964,9 @@
      "social-carousel.md": [
       "Playbook: social post and carousel",
       "Verified: 2026-12-14 (Instagram photo size [S18...",
-      "83c5a73df769511c",
+      "0ac651d467ab87b3",
       "craft",
-      7797
+      7793
      ],
      "template-system.md": [
       "Playbook: brand template system",
@@ -28348,9 +28348,9 @@
      "read-a-business-website.md": [
       "Playbook: read the pages of a UAE business website",
       "Verified: 2026-12-16",
-      "6ab4086f5c34ec88",
+      "fde230dd088c9424",
       "craft",
-      8890
+      8964
      ],
      "read-a-crisis-reply-set.md": [
       "Read a crisis reply set",
@@ -29435,9 +29435,9 @@
      "proposal-pre-release.md": [
       "Proposal pre-release check",
       "Verified: 2026-12-14",
-      "19a55d5584e93a23",
+      "6f42953e3b95e8b3",
       "review-bar",
-      4624
+      4603
      ],
      "sign-off-checks.md": [
       "Sign-off checks",
@@ -29593,9 +29593,9 @@
      "contract-terms.md": [
       "Contract terms: MSA structure, new orders, term...",
       "Verified: 2026-12-13. Read when drafting or rev...",
-      "86fafbb5bfb940eb",
+      "18bb1b63c8ecabb1",
       "craft",
-      9678
+      9688
      ],
      "data-and-confidentiality.md": [
       "Data protection terms, confidentiality and rest...",
@@ -29656,9 +29656,9 @@
      "pipeline-and-cash-flow.md": [
       "Pipeline and cash flow",
       "Verified: 2026-12-06",
-      "bf1627b20be8ccaa",
+      "ebf19e30164c4a36",
       "craft",
-      7777
+      7605
      ],
      "pitch-qualification.md": [
       "Pitch qualification",
@@ -29843,9 +29843,9 @@
       "culture.md": [
        "Culture, rhythm and internal communication",
        "Verified: 2026-12-14",
-       "759def7fe10b6f8d",
+       "1efd029aa16dee8f",
        "studies",
-       3906
+       3939
       ],
       "index.md": [
        "Agency strategy, people and culture: files (uni...",
@@ -30058,9 +30058,9 @@
      "rooms-and-representation.md": [
       "Playbook: prepare the person who attends the room",
       "Verified: 2026-12-10",
-      "95bca8f85dd9d12d",
+      "a4d3a849ead675ad",
       "craft",
-      5263
+      5259
      ],
      "strategy-approval.md": [
       "Playbook: approve a major strategy",
@@ -30109,9 +30109,9 @@
      "proposal.md": [
       "Template: proposal",
       "Artifact `proposal`, the costed one that goes t...",
-      "b39034389adbdebe",
+      "2eb128d97c41cd9a",
       "order-steps",
-      5131
+      5143
      ]
     },
     "tools.md": [
@@ -37052,9 +37052,9 @@
      "supplier-booking.md": [
       "Supplier and vendor booking",
       "We book no shoots, UGC or influencers until tal...",
-      "1aa42b572313a443",
+      "0663875c7f193fcb",
       "craft",
-      6581
+      6567
      ],
      "tender-costing.md": [
       "Tender, RFP and bid costing",
@@ -40841,9 +40841,9 @@
      "foley-and-adr-request.md": [
       "Foley and ADR request",
       "Verified: 2026-12-10",
-      "e19f82930f3ec8ae",
+      "54f40330f3f1f998",
       "craft",
-      4953
+      4997
      ],
      "live-failure-incident.md": [
       "Live failure incident",

@@ -1201,20 +1201,20 @@
   ]},
   {"file":
    "foley-and-adr-request.md",
-   "hash":"65f93f1c11",
+   "hash":"336af93d39",
    "tags":[
-   "sound","line","recorded","room","check","foley","library",
-   "generation"
+   "sound","line","recorded","room","check","foley","generation",
+   "library"
   ],"sections":[
    [1,1,"Foley and ADR request"],
    [18,2,"Decide first: library, generate, or record"],
    [32,2,"The request (to the client, or the client's own produce…"],
    [43,2,"ADR, Arabic and English"],
-   [55,2,"Checking what comes back"],
-   [69,2,"Cost"],
-   [75,2,"Worked example"],
-   [84,2,"Choosing"],
-   [100,2,"Failure modes"]
+   [56,2,"Checking what comes back"],
+   [70,2,"Cost"],
+   [76,2,"Worked example"],
+   [85,2,"Choosing"],
+   [101,2,"Failure modes"]
   ]},
   {"file":
    "live-failure-incident.md",

@@ -59536,8 +59536,8 @@
    "kinds": "all",
    "words": [
     "mix; a cheaper shape lowers the cost and never the amount. ",
-    "⏎ fee is a quote, not an estimate, and never sits in a ",
-    "service line."
+    "⏎ client. Method: say so plainly; never cost a person we ",
+    "do not hire."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72299,8 +72299,8 @@
    "rules": 11,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "it and accepts or refuses each attempt. You consume ",
-    "`production-plan`, ⏎ 0. Build, never copy: every prompt is ",
+    "(`quality-reviewer`) reviews it and accepts or refuses ",
+    "each attempt. You ⏎ 0. Build, never copy: every prompt is ",
     "derived from the brief through the"
    ],
    "check": "review",
@@ -75205,7 +75205,7 @@
   },
   {
    "id": "skills/graphic-designer/frameworks/visual-language.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "3. Shapes frame the message; they never compete with it. ",
@@ -75237,12 +75237,12 @@
   },
   {
    "id": "skills/graphic-designer/library/d13/print-inks-and-pdfx.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "- Ink limit: a rule of thumb is no more than 240 per cent ",
-    "coverage on ⏎ Ask the printer whether it traps in the RIP; ",
-    "if it does, do not"
+    "Ask the printer whether it traps in the RIP; if it does, ",
+    "do not ⏎ - Trap: a white text object set to overprint ",
+    "disappears. Never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -76084,8 +76084,8 @@
   },
   {
    "id": [
-    "skills/graphic-designer/playbooks/image-prompts-before-t",
-    "he-quote.md"
+    "skills/graphic-designer/playbooks/image-prompts-after-in",
+    "take.md"
    ],
    "rules": 3,
    "kinds": "all",
@@ -80123,7 +80123,7 @@
    "rules": 3,
    "kinds": "all",
    "words": [
-    "trade of output or speed, never a lower price). ⏎ 5. Never ",
+    "package as a new order, never a lower price). ⏎ 5. Never ",
     "share one client's information with another."
    ],
    "check": "review",
