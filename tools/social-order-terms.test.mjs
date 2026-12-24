@@ -30,13 +30,13 @@ test('a product name in Arabic letters is put right for free', async () => {
 
 test('another fault goes back with its reason, then passes', async () => {
   const why = [];
-  const a = inTerms({ write: async () => [post('نص', 'By MubinFlow now.')],
+  const a = inTerms({ write: async () => [post('نص', 'By MubinFlow Marketing now.')],
     repair: async (_b, w, x) => { why.push(...x);
       return { ...w, caption: post('نص').caption }; } });
   const [w] = await a.write(BOTH, ['d'], 'instagram', '');
   assert.equal(w.caption.en, 'MubinFlow - Marketing is one system.');
   assert.equal(why.length, 1);
-  assert.match(why[0], /in Latin.*By MubinFlow now/);
+  assert.match(why[0], /in Latin.*By MubinFlow Marketing now/);
 });
 
 test('a run that stopped later uses its paid words again', async () => {

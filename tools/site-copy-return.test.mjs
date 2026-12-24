@@ -167,7 +167,7 @@ test('a run that dies halfway pays only for what is left', async () => {
 test('a name fault quotes its sentence and says what to write', () => {
   // the paid run of 22 December: told the rule and not the place, the
   // writer repaired twice and missed it
-  const [f] = copyFaults({ arabic: 'سطر سليم.\nالموقع من MubinFlow.' }, FACTS);
+  const [f] = copyFaults({ arabic: 'سطر سليم.\nالموقع من MubinFlow Marketing.' }, FACTS);
   assert.match(f.fault, /الموقع من MubinFlow/);
   assert.match(f.fault, /name the full product/);
 });

@@ -16,8 +16,8 @@ const dir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'repair-'));
 const names = ['MubinFlow - One', 'MubinFlow - Two'];
 const F = { ...FACTS, pages: ['Home'], products: names.map((name) =>
   ({ name, about: 'One product.' })) };
-const FIRST = { heading: 'MubinFlow builds systems', text: 'We build.',
-  closing: 'Come onto MubinFlow', products: names.map((product) =>
+const FIRST = { heading: 'MubinFlow Marketing builds systems', text: 'We build.',
+  closing: 'Come onto MubinFlow Marketing', products: names.map((product) =>
     ({ product, line: 'One clear line.' })) };
 const FIXED = { heading: 'We build systems', closing: 'Talk to us' };
 
