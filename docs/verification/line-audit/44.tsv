@@ -63,14 +63,14 @@ skills/video-production/structure.md	132	73684b036469	0b05926ccae0	1	Times hook,
 skills/video-production/talking-head.md	80	28a39c956343	5a0a56c748ac	1	Prepares and directs a founder or expert speaking to camera.
 skills/video-production/ugc-and-rights.md	111	63156cd8bc02	58c543ebff3c	1	Briefs creators and clears reuse of customer posts.
 skills/video-production/sources.md	605	3c67a9286a84	-	0	Holds the dated sources behind every tagged video claim.
-skills/web-blocks/SKILL.md	78	ed9adb108a85	-	0	Lists 18 block families and how a block gets placed.
+skills/web-blocks/SKILL.md	78	e7857c9e1f8c	-	0	Lists 18 block families and how a block gets placed.
 skills/web-blocks/background.md	70	0915ab7f3e01	-	0	Offers liquid, retro and electric backdrops behind words.
 skills/web-blocks/camera.md	21	ad50a163264f	-	0	Draws the visitor's camera as squares on their press.
 skills/web-blocks/embed.md	36	8ca70506a0e9	-	0	Writes one shader for the client's developer to embed.
 skills/web-blocks/form.md	21	634f63bcc44c	-	0	Makes the enquiry form submit with consent time.
 skills/web-blocks/interact.md	197	b1f43c843c30	-	0	Adds toggled sound, cursors, loaders, holds and flips.
 skills/web-blocks/layers.md	92	135ed5b2424a	-	0	Stacks layers with blur, distortion and pointer feedback.
-skills/web-blocks/media.md	122	65a473eab213	-	1	Places cut-out loops, AR viewers, streamed and device video.
+skills/web-blocks/media.md	141	aaaf21c8ac0e	-	1	Places cut-out loops, AR viewers, streamed and device video.
 skills/web-blocks/navigation.md	27	dfde604c51c5	-	0	Adds a swelling, flowing or gooey menu effect.
 skills/web-blocks/pictures.md	290	8d2581a958a8	-	1	Animates, relights, restyles or bakes pictures of the order.
 skills/web-blocks/scene.md	278	1b79856cf6ba	-	0	Runs 3D heroes, scroll-driven models and graded scenes.
@@ -82,8 +82,8 @@ skills/web-blocks/text.md	110	74f8859fb0df	-	0	Animates the page's own words wit
 skills/web-blocks/type.md	57	62d4c5609969	-	0	Forms words from particles and animates headline glyphs.
 skills/web-blocks/ui.md	214	8b13d7346f91	-	1	Offers small accessible form controls and motion pieces.
 skills/web-blocks/utility.md	27	b2763e551db2	-	0	Adds progress bar, share, shortcuts or one exit prompt.
-skills/web-blocks/enums.md	451	04166e066583	-	1	Gives each block's prop types, defaults and allowed slugs.
-skills/web-blocks/placeable.md	504	4585db41cc4c	791082ec6129	2	Tells the builder how to place blocks and pass gates.
+skills/web-blocks/enums.md	457	e090a623fbc2	-	1	Gives each block's prop types, defaults and allowed slugs.
+skills/web-blocks/placeable.md	508	f87818847964	-	2	Tells the builder how to place blocks and pass gates.
 skills/web-developer/SKILL.md	241	34e64021c2d7	6e96f8d90ef4	4	Routes every site job and bars work failing never list.
 skills/web-developer/checklists/anti-patterns-2.md	4	5cfd7f042057	-	0	Points to the moved second half of never list.
 skills/web-developer/checklists/anti-patterns.md	4	1a221dc46c58	-	0	Points to the moved first half of never list.

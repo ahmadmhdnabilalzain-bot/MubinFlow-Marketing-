@@ -4,13 +4,14 @@
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import {
-  insightsFromSchedule, JOBS, missingPorts, type JobPorts,
+  diskCleanJob, insightsFromSchedule, JOBS, missingPorts, type JobPorts,
 } from "@payroll/marketing-worker-service";
 import type { ProdHost } from "./build";
 import {
   clientAnswers, operationsMail, type RunnerWiring,
 } from "./runner-steps";
 import { websiteOrders } from "./runner-orders";
+import { tempDisk } from "./job-temp-files";
 import { serviceJobs } from "./service-host";
 
 const REPO = path.resolve(import.meta.dirname, "../../..");
@@ -28,6 +29,19 @@ Pick<JobPorts, "watchVoices"> {
   } };
 }
 
+/** The disk clean of the job folders' temporary files: a dry run unless
+ * MARKETING_DISK_CLEAN is `on`. */
+function cleanPort(h: ProdHost, env: NonNullable<RunnerWiring["env"]>):
+Pick<JobPorts, "cleanDisk"> {
+  if (!env.MF_JOBS_ROOT) return {};
+  const disk = tempDisk(env.MF_JOBS_ROOT, async (client) => {
+    const f = await h.ports.store.get(client, "client-file", client);
+    return f.ok ? f.record.number : null;
+  });
+  return { cleanDisk: diskCleanJob(disk,
+    { dryRun: env.MARKETING_DISK_CLEAN !== "on" }) };
+}
+
 export function jobPorts(h: ProdHost, w: RunnerWiring): JobPorts {
   const orders = { ...(w.order ? { websiteOrders: websiteOrders(h,
     w.order) } : {}), ...(w.search ? { searchOrders: { ...w.search.ports,
@@ -36,6 +50,7 @@ export function jobPorts(h: ProdHost, w: RunnerWiring): JobPorts {
     insightsSync: insightsFromSchedule(w.schedule) } : {}) };
   return { ...serviceJobs(h, w.social), ...orders, ...operationsMail(h),
     ...clientAnswers(h), ...voicePort(w.env ?? {}),
+    ...cleanPort(h, w.env ?? {}),
     ...w.jobs } as JobPorts;
 }
 

@@ -46,7 +46,7 @@ are in `capability-gaps.md`, `capability-gaps-2.md` and `launch-gate.md`.
 - Norm. Aspect: 9:16 in 48, 1:1 in 25, 4:5 in 18 (15 not stated). A
   person in 23, Arabic type in 15, other on-screen type in 20. Post
   caption median 464 characters (73 stated); the law cards run to
-  1,600. Law firm cards (albanna_advocates, 24 of its 24) show a client
+  1,600. Law firm cards (uae-law-firm-b, 24 of its 24) show a client
   problem as a question, a real face or skyline, three icons and a
   phone number. Food brands use flat offer cards with a price and a
   badge; sport brands use one hero action frame.
@@ -124,8 +124,8 @@ are in `capability-gaps.md`, `capability-gaps-2.md` and `launch-gate.md`.
 ## 5. Talking head: about 194 pieces, 24 accounts
 
 - Norm. A person speaks or presents to camera or in an interview in
-  about 194 pieces (23 per cent): melissaortarealtor 17, zouhair_
-  benghano 13, damasjewellery 12. A voice is present in 227 films: 114
+  about 194 pieces (23 per cent): reference-realtor 17, reference-
+  filmmaker 13, damasjewellery 12. A voice is present in 227 films: 114
   male, 93 female, 38 Arabic or Gulf, 9 stated as synthetic, 19 on
   camera. The creators speak English or American English; Gulf Arabic
   is rare (25 films). Executives speak in one take (Driven).
@@ -164,7 +164,7 @@ are in `capability-gaps.md`, `capability-gaps-2.md` and `launch-gate.md`.
 - Norm. Arabic type on screen in 79 films, 17 carousels and 15 pictures
   (13 per cent of all). dopaminetravels carries 33 of its 39 pieces in
   bold Arabic headlines; binghatti 15 (logo and signage), bmwmiddleeast
-  9, advocatesabdullaalawadi 8, starbucksuae 7. At the food brands
+  9, uae-law-firm-a 8, starbucksuae 7. At the food brands
   video text is nearly all Latin; Arabic appears on real cups and
   signs. Running Arabic subtitles are rare (a creator-led exception).
 - Best in set:

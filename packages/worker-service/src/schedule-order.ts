@@ -7,6 +7,7 @@
 // the order as far as it goes: link, calendar, approve, post, campaign,
 // monitor, report. Everything outside is a port; tests and live runs on
 // fakes stand in for the real ones.
+import { withOrderLock } from "./order-lock";
 import { clearMatter, fileMatter } from "./team-matter";
 import {
   freeInstants, STARTING_SLOTS, targetFault, periodBefore, periodRange,
@@ -249,7 +250,9 @@ export async function scheduleOrderJobs(e: JobEnv, p: SchedulePorts,
   client: string, at: string): Promise<JobRan[]> {
   const out: JobRan[] = [];
   for (const order of await p.orders(client)) {
-    const ran = await one(e, p, client, order, at);
+    // the worker and the runner both come here: one at a time
+    const ran = await withOrderLock(e.records,
+      `schedule:${client}/${order}`, () => one(e, p, client, order, at));
     if (ran) out.push(ran);
   }
   return out;

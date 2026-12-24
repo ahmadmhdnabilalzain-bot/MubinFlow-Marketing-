@@ -81,15 +81,15 @@ test('an approved website concept is filed as a delivered piece', () => {
       heroDevice: 'scroll-scene', paletteFamily: 'earthy' } };
   const doc = put('o/docs/c.json', { body: { landingConcepts: [concept] } });
   const order = { orderId: 'o-9', records: [{ artifact: 'website-concept',
-    files: [path.relative(path.join(dir, 'o'), doc)] }],
+    // an order files its documents from the repository root
+    files: [path.relative(root, doc)] }],
   picks: [{ pick: 'c2' }] };
-  const w = websitePiece(order, path.join(dir, 'o', 'order.json'),
-    '2026-12-21');
+  const w = websitePiece(order, '2026-12-21');
   assert.equal(w.piece.hook, 'Built to last');
   const d = path.join(dir, 'rec');
   assert.deepEqual(fileDelivered(d, [w.piece]), ['o-9/website-c2']);
   assert.deepEqual(fileDelivered(d, [w.piece]), []);
-  assert.match(websitePiece({ records: [] }, 'x').why, /no picked/);
+  assert.match(websitePiece({ records: [] }).why, /no picked/);
 });
 
 test('results rows for no piece are listed, never guessed at', () => {

@@ -107,7 +107,7 @@ rate under 0.10 per cent for the last seven days; a named weekly review.
 ## Output
 
 A dated deliverability note in the client file, attached to the
-`lifecycle-map` or `email-campaign` sign-off.
+`lifecycle-map` sign-off.
 
 ## Failure modes
 

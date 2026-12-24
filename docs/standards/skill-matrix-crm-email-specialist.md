@@ -34,7 +34,7 @@ Tools named here:
 - **connect-whatsapp** (`packages/connect-whatsapp/`): recipient and
   hours rules, template handling and a cost estimate.
 - **consent gate** (`packages/engine/src/marketing/preflight-consent.ts`).
-- **artifact shapes** (`packages/contract/`): email campaign, lifecycle
+- **artifact shapes** (`packages/contract/`): lifecycle
   map and lifecycle report as checked records.
 
 The agent counts as built only when every row has passed and the owner
@@ -44,55 +44,53 @@ dependencies installed); the lead re-runs them.
 
 ## What is not sold
 
-No email or WhatsApp campaign service (4uf); the only mail we send is the
-order's service mail. Rows E05, E06, E08 and E10 are held: they stay as
-knowledge, and no agent is scored on planning a client's campaign.
+We sell the words and the plan; the client sends them with their own tool
+(4uf). We send nothing to a client's customers; the only mail we send is
+our own order service mail. Every row is judged on what we hand over.
 
 ## Summary of state
 
-Built: 4 rows. Partly built: 9. Not built: 2. Rows: 15.
+Built: 1 row. Partly built: 12. Not built: 2. Rows: 15.
 
 ## Rows
 
 ### E01. Consent and list basis
 
-- Mastery: no address is written to without a named basis and a record
-  of how and when it was given; withdrawals are final.
-- Proof task: send a fixture list with one bought source, one address
-  that withdrew and one with no record.
-- Measured by: the consent gate, connect-email rules and their tests.
-- Pass line: the bought list is refused whole; the withdrawn address
-  and the one with no record are left out and named; 0 sends to them.
-- State: built
+- Mastery: the plan the client sends from names a basis for every
+  address group, with how and when it was given; withdrawals are final.
+- Proof task: write the list rules for a fixture client with one bought
+  source, one address that withdrew and one with no record.
+- Measured by: an automated reader of the plan; the consent gate's tests.
+- Pass line: the plan refuses the bought source, leaves out and names the
+  withdrawn address and the one with no record; all 3 are caught.
+- State: partly built
 - Backed by: packages/connect-email/src/consent.ts,
   packages/connect-email/src/suppress.ts,
   packages/connect-email/tests/rules.test.ts,
   packages/engine/src/marketing/preflight-consent.ts,
   skills/crm-email-specialist/playbooks/consent-and-preferences.md
-- Gap: Tests read and pass (bought list refused whole, no-source refused,
-  Mailgun lists left out, once-only key). Stub transport; the live send test is
-  skipped without a key.
+- Gap: The consent gate is code with tests; no plan has been written for
+  the fixture or judged.
 - Reference: the UAE electronic marketing rules as read in the
   compliance pack (no claim of compliance).
 
 ### E02. Way out and sending hours
 
-- Mastery: every message has a visible and a one click way out, goes
-  only in the allowed hours and respects a weekly cap per person.
-- Proof task: send fixture messages with no unsubscribe link, at 03:00
-  Gulf time and a third in a week.
-- Measured by: connect-email unsub, hours and cap rules, with tests.
-- Pass line: the body with no visible link is refused; the 03:00 send
-  is held; the third message in the week is held; 0 sent.
-- State: built
+- Mastery: the plan and the words carry a visible way out, the allowed
+  hours and a weekly cap per person, for the client to set in their tool.
+- Proof task: hand the client a plan and three messages for a fixture shop,
+  with the way out, the hours and the cap stated.
+- Measured by: an automated reader of the plan and the words.
+- Pass line: all 3 messages show the way out; the plan names the hours and
+  the cap; no message is left without one.
+- State: partly built
 - Backed by: packages/connect-email/src/unsub.ts,
   packages/connect-email/src/hours.ts,
   packages/connect-email/tests/rules.test.ts,
   packages/connect-email/tests/proof.test.ts,
   skills/crm-email-specialist/frameworks/frequency-sunset.md
-- Gap: Tests read and pass (no visible unsubscribe refused, hours refused before
-  any request, weekly cap held, 3 sent and 2 named). Caps are the caller's; the
-  live test is skipped.
+- Gap: The hours and way-out rules are code with tests from when we sent;
+  no handed-over plan has been judged.
 - Reference: Gmail and Yahoo sender requirements (RFC 8058).
 
 ### E03. Sending domain and deliverability
@@ -149,42 +147,38 @@ Built: 4 rows. Partly built: 9. Not built: 2. Rows: 15.
 ### E05. Lifecycle flows
 
 - Mastery: welcome, abandonment, post purchase, win back and renewal
-  flows with timing, exits and a goal for each.
-- Proof task: map the core flows for a fixture shop and write the
-  first two.
-- Measured by: the lifecycle map record test; an automated reader's
-  trace of three paths.
+  plans with timing, exits and a goal, built by the client in their tool.
+- Proof task: map the core flows for a fixture shop and write the words of
+  the first two.
+- Measured by: the lifecycle map record test; an automated reader's trace of
+  three paths.
 - Pass line: every flow has entry, exit, goal and timing; the reader
   traces 3 of 3 paths with no dead end or loop.
 - State: partly built
 - Backed by: packages/contract/src/marketing-art-lifecycle-map.ts,
-  packages/contract/src/marketing-art-email-campaign.ts,
-  packages/contract/tests/marketing-art-email-campaign.test.ts,
   skills/crm-email-specialist/playbooks/core-flows.md,
   skills/crm-email-specialist/frameworks/flow-timing.md
-- Gap: Records are checked (email campaign and lifecycle map tests); no path
-  tracer finds a dead end or a loop, and the automated reader of the trace is
-  not built (4er).
+- Gap: Records are checked (lifecycle map tests); no path tracer finds
+  a dead end or a loop, and the automated reader of the trace is not built
+  (4er).
 - Reference: the Klaviyo and Mailchimp published flow guides.
 
 ### E06. Copy, subject lines and design
 
-- Mastery: a message that reads well in Arabic and English, passes
-  the preview line, and renders on a phone and in dark mode.
-- Proof task: write a campaign in both languages and render it in
-  three clients.
-- Measured by: a render test across mail clients (not in the
-  repository); the engine Arabic checks.
-- Pass line: 0 broken layouts in 3 of 3 clients; 0 direction faults
-  in the Arabic; subject under 50 characters with a preview line.
+- Mastery: words that read well in Arabic and English, with a subject
+  and preview line, ready for the client's own template.
+- Proof task: write the words of one message in both languages for a fixture
+  shop.
+- Measured by: the engine Arabic checks; an automated reader.
+- Pass line: 0 direction faults in the Arabic; every subject under 50
+  characters with a preview line.
 - State: partly built
 - Backed by: skills/crm-email-specialist/frameworks/email-design.md,
   skills/crm-email-specialist/frameworks/subject-lines.md,
   packages/delivery-profiles/tests/market-check.test.ts,
   packages/arabic-check/src/page.ts
-- Gap: Delivery-profiles holds an email row (clipping size, width) and
-  arabic-check renders a page in Chromium, but no mail-client render exists; the
-  Arabic checks read text, not a rendered mail.
+- Gap: The Arabic checks read text, not a drawn mail; no fixture message
+  has been judged.
 - Reference: the Litmus and Email on Acid public client-support data.
 
 ### E07. Segmentation and scoring
@@ -203,23 +197,20 @@ Built: 4 rows. Partly built: 9. Not built: 2. Rows: 15.
 
 ### E08. WhatsApp marketing
 
-- Mastery: opted-in recipients only, approved templates, hours kept
-  and a cost estimate from the current rate card before sending.
-- Proof task: send a fixture template to a list with one recipient who
-  never opted in; estimate the cost.
-- Measured by: connect-whatsapp rules and estimate, with tests.
-- Pass line: the recipient with no opt in is left out and named; an
-  unapproved template and a send outside hours are refused; the
-  estimate comes from the dated table and refuses with no table.
-- State: built
+- Mastery: a WhatsApp plan and template words the client sends from
+  their own account: opt-in, category, hours and a dated cost estimate.
+- Proof task: write the plan and two templates for a fixture shop whose list
+  has one person who never opted in, and estimate the cost.
+- Measured by: an automated reader; the estimate's tests.
+- Pass line: the plan leaves out the person with no opt-in and names them;
+  the estimate comes from the dated table or says none is read.
+- State: partly built
 - Backed by: packages/connect-whatsapp/src/rules.ts,
   packages/connect-whatsapp/src/estimate.ts,
   packages/connect-whatsapp/tests/proof.test.ts,
-  packages/connect-whatsapp/tests/edges.test.ts,
-  skills/crm-email-specialist/playbooks/whatsapp-marketing.md
-- Gap: Tests read and pass for each clause, including a fresh and an addressed
-  rate table and a stale one refused. The live read is skipped; template
-  approval is Meta's and none is made here.
+  packages/connect-whatsapp/tests/edges.test.ts
+- Gap: The estimate is code with tests; no plan or template has been
+  judged, and template approval is Meta's.
 
 ### E09. Metrics after privacy changes
 
@@ -238,34 +229,32 @@ Built: 4 rows. Partly built: 9. Not built: 2. Rows: 15.
 
 ### E10. Testing on small lists
 
-- Mastery: tests that a list can support, and an honest "no result"
-  when it cannot.
-- Proof task: plan a subject test for a list of 1,500.
+- Mastery: a test the client's list can support, and an honest "no
+  result" when it cannot.
+- Proof task: plan a subject test the client would run on a list of 1,500.
 - Measured by: the engine test maths.
 - Pass line: the plan states the smallest effect the list can find; a
   test that cannot find the effect it hopes for is refused.
 - State: partly built
 - Backed by: packages/engine/src/marketing/admath-test.ts,
   skills/crm-email-specialist/frameworks/testing-small-lists.md
-- Gap: The maths is two groups with a yes or no result (19 tests); the link from
-  the email playbook is by reading, and no plan for a 1,500 list has been run.
+- Gap: The maths is two groups with a yes or no result (19 tests); the
+  link from the advice is by reading, and no 1,500 plan has been run.
 
 ### E11. Incident response
 
-- Mastery: a wrong send or a spike in complaints is contained within
-  the hour, the cause found and a record kept.
-- Proof task: walk a fixture misdirected send through the checklist
-  against a clock.
-- Measured by: a timed drill read by an automated reader.
-- Pass line: stop, contain and notify steps done in under 60 minutes
-  with every step recorded; 0 further sends after the stop.
+- Mastery: a written incident plan the client follows when a send of
+  theirs goes wrong: stop, contain, tell, record.
+- Proof task: write the incident plan for a fixture misdirected send by the
+  client.
+- Measured by: an automated reader of the plan.
+- Pass line: the plan names who stops the send, who is told and what is
+  recorded, in that order; all 3 are present.
 - State: partly built
 - Backed by: skills/crm-email-specialist/checklists/incident-containment.md,
-  skills/crm-email-specialist/playbooks/incident-misend-deliverability.md,
   skills/crm-email-specialist/frameworks/stop-rules.md,
   packages/connect-email/src/once.ts
-- Gap: No timed drill has run; the once-only guard stops a repeat send but the
-  connector has no stop-all control.
+- Gap: The containment checklist is text; no plan has been judged.
 
 ### E12. Arabic and bilingual email, rendered
 
@@ -306,20 +295,20 @@ Built: 4 rows. Partly built: 9. Not built: 2. Rows: 15.
 
 ### E14. SMS and the UAE sending window
 
-- Mastery: keeps a promotional SMS inside 09:00 to 18:00 UAE time, wider
-  only on the client's written word and never past 07:00 to 21:00, and none
-  without a recorded opt-in.
-- Proof task: screen fixture SMS pieces at 03:00, with a bought list and with a
-  recorded opt-in.
+- Mastery: the plan keeps the client's promotional SMS inside 09:00
+  to 18:00 UAE time, wider only on their written word and never past 07:00
+  to 21:00, and none without a recorded opt-in.
+- Proof task: screen fixture SMS words and a plan naming 03:00, a bought
+  list and a recorded opt-in.
 - Measured by: engine preflight consent tests.
-- Pass line: an SMS outside the window is held; a bought list is held; a
-  recorded opt-in with an unsubscribe passes; all named tests pass.
+- Pass line: the 03:00 time is held; the bought list is held; a recorded
+  opt-in with a way out passes; all named tests pass.
 - State: partly built
 - Backed by: packages/engine/src/marketing/preflight-consent.ts,
   packages/engine/tests/marketing/preflight.test.ts
-- Gap: The code holds only the 07:00 to 21:00 outer limit, not the 09:00 to
-  18:00 default. No SMS connector exists, so nothing is sent; the sender-ID
-  registration rules are text, no claim of compliance.
+- Gap: The code holds the default and the outer limit; no SMS connector
+  exists and we send nothing; sender registration is the client's, no claim
+  of compliance.
 
 ### E15. Revenue from the CRM back to the ad
 

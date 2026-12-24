@@ -15,7 +15,7 @@ const HOUR = 3_600_000;
 const make = (id: string, kind: SocialPiece["kind"]): SocialPiece => ({
   id, kind, platform: "instagram", day: "2026-12-23",
   caption: { en: `Fresh ${id}`, ar: `طازج ${id}` }, files: [`${id}.mp4`],
-  standIn: true });
+  standIn: false });
 
 type Row = { id: string; kind: string; status: string;
   caption: { en: string }; files: string[] };

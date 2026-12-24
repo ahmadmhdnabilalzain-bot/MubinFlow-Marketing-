@@ -16,5 +16,5 @@ org/copy-gate.json	38	aa7086ae23dd	-	0	Lists words that make headline and lead c
 org/gen-models.json	286	c2066e1fbd80	0a2347c9563a	1	choose which picture and film models may be called
 org/mistakes-of-agents.json	822	bfbbee8c8345	-	2	Ties each past agent mistake to its code fix and failing test.
 org/pre-make.json	98	fa43cdb78cba	-	0	Refuses banned making paths before any paid call is made.
-org/product-names.json	62	babe75553473	-	0	name each product as the client sees it
+org/product-names.json	63	072f7eca86d6	-	0	name each product as the client sees it
 org/service-scope.json	89	7c55847f3d98	-	1	Points each costed service at its cost section and required lines.

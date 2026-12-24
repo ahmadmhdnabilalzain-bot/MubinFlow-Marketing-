@@ -101,10 +101,17 @@ async function watchReview(e: JobEnv, ev: LogoEvents, say: Say,
   await e.records.put("logo-review", key, r);
 }
 
+/** Stand-in work never reaches a client: with any in the order's work,
+ * nothing of it is announced (the order waits for a real maker). */
+const standsIn = (w: { sets: { concepts: object[] }[];
+  kitBin?: unknown }) => !w.kitBin && w.sets.some((s) => s.concepts.some(
+  (c) => "standIn" in c && c.standIn === true));
+
 /** What the order owes the client at this moment, for every order. */
 export async function logoClientSteps(e: JobEnv, ev: LogoEvents,
   client: string, at: string) {
   for (const order of await ev.orders(client)) {
+    if (standsIn(await workOf(e.records, client, order))) continue;
     const list = await ev.list(client, order);
     const st = logoState(list, at);
     const say = sayer(e, client, order, at);

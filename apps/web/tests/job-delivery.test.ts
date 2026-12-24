@@ -233,6 +233,6 @@ describe("a client's DNS is the client's to change (4rz)", () => {
     expect(r).toMatchObject({ ok: false, code: "client-dns" });
     expect(JSON.stringify(r)).not.toContain(TOKEN);
     expect(r.ok ? "" : r.message).toContain("192.0.2.10");
-    expect((await view()).grant ?? null).toBeNull();
+    expect(await view()).not.toHaveProperty("grant");
   });
 });

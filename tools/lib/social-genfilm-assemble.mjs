@@ -33,6 +33,8 @@ export function assemblyFaults(film) {
     + 'the cuts are fitted to the beat of its music bed');
   if (film?.captions !== undefined && film.captions !== true) out.push(
     'captions is true: the spoken shot\'s words are burned in');
+  if (film?.music !== undefined && film.music !== 'none') out.push(
+    'music is "none" when the client asks for no music, else left out');
   const spoken = (film?.shots ?? []).some((s) => s?.line !== undefined);
   if (film?.captions === true && film.shots && !spoken) out.push(
     'captions need a spoken shot: the words come from its voice');

@@ -43,7 +43,7 @@ const win = (r: AdsRun) => typeof r.cfg.silenceHours === "number"
  * without one is refused and writes nothing (LEDGER 4qx). */
 export async function openAdsOrder(e: JobEnv, p: { client: string;
   order: string; at: string; event: { id: string; amountFils?: number } },
-joined = true): Promise<AdsOrderRecord> {
+_joined = true): Promise<AdsOrderRecord> {
   const id = (p.event as { id?: unknown } | null | undefined)?.id;
   if (typeof id !== "string" || id.trim() === "") {
     throw new Error("the order opens only on a verified payment event");
@@ -55,9 +55,6 @@ joined = true): Promise<AdsOrderRecord> {
   const rec: AdsOrderRecord = { paid: true, paidAt: p.at, event: id };
   await e.records.put(ORDERS, key, rec);
   await openClientRecord(e.records, p.client);
-  if (joined) await queueClientMessage(e, { client: p.client, key:
-    `ads/${p.order}/paid`, kind: "stage", at: p.at,
-  ...say.paidAndStarting() });
   return rec;
 }
 

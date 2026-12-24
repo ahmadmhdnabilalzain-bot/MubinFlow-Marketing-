@@ -467,6 +467,11 @@
    "why": "last frame extends a shot on the video model, not Claude"
   },
   {
+   "path": "tools/lib/motion-model-testkit.mjs",
+   "status": "not-claude",
+   "why": "stand-in frames for the made-3D dry run; no model gets them"
+  },
+  {
    "path": "tools/lib/website-motion-maker.mjs",
    "status": "not-claude",
    "why": "the reduced-motion still for the site; no model is given it"

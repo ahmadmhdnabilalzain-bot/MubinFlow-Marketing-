@@ -5,11 +5,14 @@
 // (never in this repository): `<orders folder>/client-memory/<client>`.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { reportForPeriod } from './client-bar.mjs';
 import { addPiece, attachResults, readRecord, writeRecord }
   from './client-record.mjs';
 import { dhashOfImage } from './phash.mjs';
 
+const ROOT = path.resolve(path.dirname(
+  fileURLToPath(import.meta.url)), '../..');
 const today = () => new Date().toISOString().slice(0, 10);
 const IMAGE = /\.(png|jpe?g|webp)$/i;
 
@@ -111,13 +114,14 @@ export function fileResults(dir, rows, period) {
 
 /** The approved website concept of an order as a delivered piece, or
  * why there is none. */
-export function websitePiece(order, orderFile, date = today()) {
+export function websitePiece(order, date = today()) {
   const rec = [...(order.records ?? [])].reverse().find((r) =>
     r.artifact === 'website-concept' && r.files?.length > 0);
   const picked = (order.picks ?? []).at(-1)?.pick;
   if (!rec || !picked) return { why: 'no picked website concept on the '
     + 'order' };
-  const f = path.resolve(path.dirname(path.resolve(orderFile)), rec.files[0]);
+  // an order files its documents from the repository root
+  const f = path.resolve(ROOT, rec.files[0]);
   let doc;
   try { doc = JSON.parse(fs.readFileSync(f, 'utf8')); } catch {
     return { why: `the concept document ${rec.files[0]} is unreadable` };

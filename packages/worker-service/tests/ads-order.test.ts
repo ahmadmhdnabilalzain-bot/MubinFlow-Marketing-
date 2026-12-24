@@ -25,10 +25,10 @@ async function toMoney(r: Rig) {
 }
 
 describe("a paid order opens the machine", () => {
-  it("writes its record once and says so once", async () => {
+  it("writes its record once; the start door says the payment", async () => {
     const r = rig();
     await r.pay(); await r.pay();
-    expect(await r.msgs()).toHaveLength(1);
+    expect(await r.msgs()).toEqual([]);
     const ran = await r.tick(START);
     expect(ran).toEqual([{ job: `ads-order:${ORDER}`, slot: "link",
       state: "waiting-client" }]);

@@ -741,8 +741,8 @@ replaced is left out. The full entry is in LEDGER.md
 - 4hg: Cost in two parts: the agents' own runs as a fixed average per package,
   and generation per piece by the footage generated, plus GPU, voice, sound and
   effects. Agents run Sonnet; the managing director, the writers of final
-  generation prompts and the client-facing agents run Opus. (Replaced in part by
-  4ml, 4lf.)
+  generation prompts and client onboarding run Opus; the account manager runs
+  Sonnet (5bn). (Replaced in part by 4ml, 4lf.)
 - 4hi: Offer two social packages only, counted by the month; cost each on the
   dearest model of each kind. The client picks the reel style: motion graphics,
   realism or mixed. (Replaced in part by 4uk, 4pa, 4pc, 4wn.)
@@ -1105,10 +1105,8 @@ replaced is left out. The full entry is in LEDGER.md
   **Owner**: "Yes, because it's case to case. I cannot put an exact script ...
   the agent who is communicating with the client need to adapt. That's why it
   cannot be a fixed rule."
-- 4lf: The client-facing agents run the top model (owner, 16 Dec) | - **Owner**:
-  "Yea", to the lead's question of whether the account manager and the
-  client-onboarding agent, which talk to clients, should run the same top model
-  as the lead.
+- 4lf: Client onboarding, which talks to clients, runs Opus. (Replaced in part
+  by 5bn.)
 - 4lg: The search line names all five parts (owner, 16 Dec) | - **Owner**: "No
   they all has to be mentioned. "Search" is not enough", to the lead's proposal
   of "Search" as the public name.
@@ -1699,9 +1697,9 @@ replaced is left out. The full entry is in LEDGER.md
   share the same logo. the extension after the dash is difference"
 - 4sw: MubinFlow - Marketing is the only product a visitor uses on our site
   (sign up and order there once it launches).
-- 4sx: on mubinflow.ae, MubinFlow - Marketing shows as Live, and its Start links
-  to the MubinFlow - Marketing client app built in this repo (sign-in and
-  start), not to Contact. (The "Live" mark is replaced by 5bk.)
+- 4sx: On mubinflow.ae, the Start of MubinFlow - Marketing links to the client
+  app built in this repo (sign-in and start), not to Contact. (Replaced in part
+  by 5bk.)
 - 4sy: "make sure the workflow has no gaps cause i am expecting 0 bugs".
 - 4sz: no visual work proceeds until check-ui-bans is on keen and wired into
   `npm run check` over lab/ and apps/; every visual commit runs it; a visual
@@ -2684,3 +2682,21 @@ replaced is left out. The full entry is in LEDGER.md
   means something else, such as a record that updates as people work. The
   reviews of this order already have his word in 4yq ("allow all"), one recorded
   entry a review. This replaces the "Live" mark of 4sx; its Start link stands.
+- 5bl: the review hold is lifted for every seat review and sign-off of order
+  mubinflow-ae-site, at every version from today, one recorded use a review.
+  Every other order stays held. He still picks the concept, sees the opening
+  first, and nothing goes live before his yes.
+- 5bm: every new call to a model of Anthropic, by an agent, the app or a tool,
+  is Sonnet 5.6 or Opus 5.6; any other is refused before it is paid. Past
+  records keep the name of the model that made them.
+- 5bn: the account manager runs on Sonnet 5.6. This replaces 4lf for the account
+  manager; client onboarding stays on Opus.
+- 5bo: the brief is his; Insurance Brokers and Projects lead to the contact
+  form, and Marketing's Start opens the client app. Version 11 says the same, so
+  no new version is needed. The agent opens a new round of concepts, by his
+  earlier words "since its settled then the agent should start building the
+  concepts"; the old concept is kept on record.
+- 5bp: the site is built from concept 1, the three panels that open (card-b-1),
+  opening first and shown to him before the rest. Each round of concepts is read
+  against every rule in force by a reader who did not make it, and he is told
+  plainly which rules were kept and which broke.

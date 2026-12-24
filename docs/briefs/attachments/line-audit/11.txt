@@ -12,7 +12,6 @@ docs/standards/product-policy-5.md
 docs/standards/product-policy-6.md
 docs/standards/product-policy-7.md
 docs/standards/product-policy-8.md
-docs/standards/product-policy-9.md
 docs/standards/product-policy.md
 docs/standards/quality-bar.md
 docs/standards/seo-geo-answer-blocks.md

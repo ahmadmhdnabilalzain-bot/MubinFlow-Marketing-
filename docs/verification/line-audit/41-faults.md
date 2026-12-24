@@ -390,3 +390,9 @@ file `photosensitivity-and-contrast.md` line 38: said: "cent or more per
   bed; line 76 still says to prefer softer music; now: not mended; why: the
   same bed is assumed in other sound files and the rubric, so the ruling's
   width is the lead's call.
+
+## Sweep 10
+
+- skills/sound-designer/uae.md line 75: Sweep 9 clash now mended on the
+  lead's ruling: a calm, soft bed is allowed; party, dance and hard
+  beats are refused (org/settled/more-ramadan-bed.json).

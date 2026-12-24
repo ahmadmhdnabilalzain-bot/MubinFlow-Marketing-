@@ -59,7 +59,7 @@ The standard is `standard.md`; the proof tests run in the order in
 ## G02. Cards, carousels, end cards and date or price stamps
 
 - Pieces: 561 of 827, 24 of 25 accounts. Most: bmwmiddleeast 35,
-  digitaldunes.ae 35, nike 33, advocatesabdullaalawadi 32.
+  digitaldunes.ae 35, nike 33, uae-law-firm-a 32.
 - Piece links: https://www.instagram.com/reel/Dd_mF2ogJFd/
   https://www.instagram.com/reel/DeY1nlHP9U1/
   https://www.instagram.com/reel/De0HqGihUYv/
@@ -131,7 +131,7 @@ The standard is `standard.md`; the proof tests run in the order in
 ## G06. Edit craft on the beat (whip, ramp, glitch, split, match cut)
 
 - Pieces: 308 of 827, 24 of 25 accounts. Most: binghatti 24, emaardubai 21,
-  melissaortarealtor 20, adidasuae 18.
+  reference-realtor 20, adidasuae 18.
 - Piece links: https://www.instagram.com/reel/Derid2iIq0-/
   https://www.instagram.com/reel/DdGtXTdobF8/
   https://www.instagram.com/reel/DgFi6OFBHuV/
@@ -162,8 +162,8 @@ The standard is `standard.md`; the proof tests run in the order in
 
 ## G08. Talking head with lip-sync (English first)
 
-- Pieces: 194 of 827, 24 of 25 accounts. Most: melissaortarealtor 17,
-  zouhair_benghano 13, damasjewellery 12, costacoffeeuae 11.
+- Pieces: 194 of 827, 24 of 25 accounts. Most: reference-realtor 17,
+  reference-filmmaker 13, damasjewellery 12, costacoffeeuae 11.
 - Piece links: https://www.instagram.com/reel/Dfmgrc0uw1h/
   https://www.instagram.com/reel/DQUyVjhjg8E/
   https://www.instagram.com/reel/Df7a8aFsMt4/
@@ -180,7 +180,7 @@ The standard is `standard.md`; the proof tests run in the order in
 
 ## G09. English voice-over
 
-- Pieces: 192 of 827, 22 of 25 accounts. Most: melissaortarealtor 23,
+- Pieces: 192 of 827, 22 of 25 accounts. Most: reference-realtor 23,
   papajohnsuae 18, ufcmena 18, nike 17.
 - Piece links: https://www.instagram.com/reel/Dfmgrc0uw1h/
   https://www.instagram.com/reel/DfPMFfoOpVj/
@@ -199,7 +199,7 @@ The standard is `standard.md`; the proof tests run in the order in
 ## G10. CGI, 3D, towers and animated looks
 
 - Pieces: 189 of 827, 23 of 25 accounts. Most: binghatti 24, papajohnsuae 20,
-  drivenproperties 18, melissaortarealtor 18.
+  drivenproperties 18, reference-realtor 18.
 - Piece links: https://www.instagram.com/reel/Derid2iIq0-/
   https://www.instagram.com/reel/Df16pJruZ9P/
   https://www.instagram.com/reel/DgupqsGMj2x/

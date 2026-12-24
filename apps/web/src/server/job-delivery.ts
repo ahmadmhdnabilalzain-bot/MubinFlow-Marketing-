@@ -18,14 +18,14 @@ import {
   type LiveNotice,
 } from "@payroll/marketing-site-deploy";
 import {
-  marketingCfDeleteAdvice,
+
   marketingConnectNext, marketingKeptGuides, marketingNeedGuide,
   marketingPlainProblems, marketingSiteCheck,
   type HostingDeps, type HostingNext, type Lang, dohLookup,
   marketingLiveHttp,
 } from "@payroll/marketing-domain-connect";
 import {
-  marketingDayPeriodKey, type MarketingHostGrant,
+  marketingDayPeriodKey,
   type MarketingJobRequestRouting,
 } from "@payroll/contract";
 import { clockOf } from "../lib/job-clock";
@@ -149,12 +149,11 @@ export async function jobView(k: HostKit, client: string, job: string,
   const gate = await marketingMayBuild(s, client, job,
     await marketingBuildFactsOf(s, client, job, period));
   const pay = await marketingOrderFacts(s, client, job);
-  const [h, rounds, ap, lc, gr, chat] = await Promise.all([
+  const [h, rounds, ap, lc, chat] = await Promise.all([
     s.get(client, "job-hosting", job),
     s.list(client, "job-adjustment", (x) => x.jobNumber === job),
     s.list(client, "job-approval", (x) => x.jobNumber === job),
     s.list(client, "job-live-check", (x) => x.jobNumber === job),
-    s.list(client, "job-grant", (x) => x.jobNumber === job),
     s.get(client, "adjust-chat", job)]);
   const paid = pay.orders.find((o) => o.id === pay.order)?.paid === true;
   const next = await nextOf(k, h.ok ? h.record : null, job, deps, lang);
@@ -179,7 +178,6 @@ export async function jobView(k: HostKit, client: string, job: string,
     x.version - y.version || x.at.localeCompare(y.at)).at(-1) ?? null : null,
   shown: (await shownLaunch(client, job))?.fingerprint ?? null,
   live: lc.ok ? lc.records.map((r) => r.record).at(-1) ?? null : null,
-  grant: grantView(gr.ok ? gr.records.map((r) => r.record).at(-1) : null),
   // LEDGER 4qy: no new order is shown, priced or paid
   requestRoutings: [] as MarketingJobRequestRouting[],
   chat: chat.ok ? chat.record.turns.slice(-20) : [],
@@ -198,16 +196,6 @@ async function zipOf(s: HostKit["ports"]["store"], client: string,
   const r = await s.list(client, "job-delivery", (x) => x.jobNumber === job);
   const d = r.ok ? r.records.at(-1)?.record : undefined;
   return d ? { name: d.name, bytes: d.bytes, at: d.at } : null;
-}
-
-/** The client's grant as the page shows it: never the token's
- * reference, and the way to delete the token once we are done. */
-function grantView(g: MarketingHostGrant | null | undefined) {
-  if (!g) return null;
-  return { domain: g.domain, provider: g.provider,
-    state: g.revokedAt ? "ended" as const : "held" as const,
-    openEnded: g.openEnded, expiresAt: g.expiresAt ?? null,
-    advice: g.revokedAt ? marketingCfDeleteAdvice() : null };
 }
 
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();

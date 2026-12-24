@@ -51,6 +51,11 @@
    "en": "Total (AED)"
   },
   {
+   "id": "signup.checkout.vat",
+   "ar": "ضريبة القيمة المضافة {rate}٪",
+   "en": "VAT {rate}%"
+  },
+  {
    "id": "signup.checkout.net",
    "ar": "الصافي (درهم)",
    "en": "Net (AED)"
@@ -81,7 +86,7 @@
   {
    "id": "signup.checkout.tier.change",
    "ar": "أمر تغيير",
-   "en": "New order"
+   "en": "Change order"
   },
   {
    "id": "signup.checkout.line.content",
@@ -113,6 +118,11 @@
    "id": "signup.checkout.service.coming.search-optimisation",
    "ar": "الظهور في البحث: قريبًا",
    "en": "Search visibility: coming soon"
+  },
+  {
+   "id": "signup.checkout.service.coming.email-and-messaging",
+   "ar": "البريد والرسائل: قريبًا",
+   "en": "Email and messaging: coming soon"
   },
   {
    "id": "signup.checkout.service.coming.conversion",

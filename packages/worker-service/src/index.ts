@@ -151,6 +151,8 @@ export {
 } from "./ads-replies";
 export type { ApprovedFact, ReplyFacts } from "./ads-reply-rules";
 export { queueClientMessage } from "./client-messages";
+export { answerReadBack, openOrderReadBack, ORDER_READ_BACK,
+  type OrderReadBack } from "./order-read-back";
 export { rulesOf } from "./silence";
 export {
   adsOrderWatch, COLL as ADS_ORDER_STATE, makePlan as makeAdsPlan,
@@ -168,6 +170,7 @@ export { MONTH_MAX_RUNS, maxRunsFor, expectedRuns, worstRuns, PACKAGE_2_PIECES }
   from "./month-runs";
 export { cleanDisk, diskCleanJob, planClean, CLEAN_DEFAULTS }
   from "./disk-clean";
+export type { DiskPorts, WorkFile } from "./disk-clean";
 export {
   correlationOf, currentCorrelation, errorLine, idFrom, logError,
   newCorrelationId, withCorrelation, type LogLine,

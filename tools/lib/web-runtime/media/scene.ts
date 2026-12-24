@@ -8,8 +8,8 @@ import { mountShatter } from "@rt/web-b/shatter";
 import { mountScreen } from "@rt/web-b/screen";
 import { mountBlock } from "@rt/scenes/mount";
 import { mountPortal } from "@rt/web-b/portal";
-import type { Adapter } from "../core";
-import { file, href, need, section, settle } from "./util";
+import type { Adapter, Done } from "../core";
+import { file, href, need, section, settle, whenNear } from "./util";
 import { modelLayer } from "./layer";
 import { stage } from "./stage";
 import { createGltfLoader } from "@rt/web-b/ktx2/loader";
@@ -54,6 +54,12 @@ export const screen: Adapter = (host, p, env) => {
 // strings and the page may not carry 'unsafe-eval'. A model that needs
 // it fails to load, and the plain copy (fallbackUrl) is drawn instead.
 export const ktx2: Adapter = (host, p, env) => {
+  if (host.hasAttribute("data-mf-near")) {
+    host.removeAttribute("data-mf-near");
+    const again = () => host.setAttribute("data-mf-near", "");
+    const held = whenNear(host, () => ktx2(host, p, env) as Promise<Done>);
+    return { dispose: () => { again(); held.dispose?.(); } };
+  }
   const k = kept(host), url = href(p["url"]);
   const fb = p["fallbackUrl"] ? href(p["fallbackUrl"]) : undefined;
   return settle(mountBlock(host, env, url, async (ctx, u) => {

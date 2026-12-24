@@ -156,8 +156,8 @@ results, release gate and holder of the pause switch.
 
 ## Output
 
-A funnel spec in the client file, attached to the `lifecycle-map` or the
-`email-campaign` sign-off request.
+A funnel spec in the client file, attached to the `lifecycle-map`
+sign-off request.
 
 ## Failure modes
 
