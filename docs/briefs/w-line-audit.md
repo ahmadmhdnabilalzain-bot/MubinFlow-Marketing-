@@ -45,7 +45,8 @@ worth more than a unit called whole. A first reader may have been here
    `path`, `lines read`, `first 12 of the file's sha256 as you read it`,
    `the same after your mends` (or `-`), `faults found`, `what the file
    makes an agent do or decide, in your own words, in 5 to 15 words`.
-   Every fault also gets one line in `<unit>-faults.md`: file, line, what it
+   Every fault also gets one line in `<unit>-faults.md`: the file's full
+   path from the repository root, line, what it
    said, what it says now or what must be done, and why.
    A file with a row that you did not read whole is the one thing that fails
    this unit. A file not read has `0` lines and says why.
@@ -54,7 +55,8 @@ worth more than a unit called whole. A first reader may have been here
 
 ## Checks and finish
 
-`node tools/validate-pack.mjs` for each pack touched, `node
+`node tools/line-audit.mjs check <unit>` passes (pull the lead's branch for
+it), `node tools/validate-pack.mjs` for each pack touched, `node
 tools/check-lines.mjs`. Do not commit generated pool or text files. Branch
 `claude/w-line-<unit>` from `claude/adoring-rubin-ijyjx6`, push only there, no
 pull request; push every 20 files or so. Report to
