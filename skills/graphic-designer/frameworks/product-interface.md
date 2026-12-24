@@ -118,8 +118,8 @@ touching style.
   re-imagined screen that shows more than the product does.
 - A product in design: label it as a mock-up. Not a shipping claim.
 - Abstract app background: fine if nobody reads it as the product.
-- A screen with personal data: invent data or use consented
-  examples. Not a real customer's record.
+- A screen with personal data: ask the client for a capture made
+  with example data. Not a real customer's record.
 - Near alternative: a short screen recording from `video-editing`; it
   costs file weight but shows the real flow.
 

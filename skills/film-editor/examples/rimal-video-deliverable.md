@@ -80,12 +80,12 @@ different, smaller film with its own hook line, signed with the master.
 - Item 24: input 13; pass. Evidence: 0 flashes in any second.
 - Item 29: input 14; viewer confirmed. Evidence: viewer report, item 7,
   frames 0 to 96, sure.
-- Item A3: input 2; pass. Evidence: the faults noted at s01 frame 70 and
-  s02 frame 71 are outside the cut; none visible at phone size.
+- Item A3: input 2; pass. Evidence: the watching note places the faults
+  in s01 and s02 outside the cut.
 - Item A4: input 2; pass. Evidence: the box in s07 is the composited real
-  box; its label read in frame 410 matches the reference.
-- Item A5: input 2; pass. Evidence: no generated lettering in any frame
-  of the 18 listed in the stills.
+  box; the watching note says its label matches the reference.
+- Item A5: input 2; pass. Evidence: the watching note reports no
+  generated lettering.
 - Item A10: input 2; pass. Evidence: cover read at 120 pixels wide and
   at the 3:4 grid crop; four words fit.
 

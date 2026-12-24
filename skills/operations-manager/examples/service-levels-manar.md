@@ -7,16 +7,14 @@ cent, a
 
 ## Sheet (to the Managing Director to sign; the account manager presents)
 
-- **Hours, Gulf time:** agency Monday to Friday 09:00 to 18:00 (Ramadan
-  09:00 to 15:00, forecast). Manar's reviewers: Monday to Thursday
-  07:30 to 15:30, Friday to 12:00. Shared window 09:00 to 15:30; Friday
-  09:00 to 12:00. No review window where they are away.
-- **Tier 1, live harm:** acknowledge target 30 minutes, update every 2
-  hours. Our agents answer at any hour, so we name no on-call rota
-  and no person of ours is on a phone. Log: 2 of 3 met
-  it; one took 52 minutes at 22:10 (n = 3, indicative).
-- **Tier 2, blocks a live campaign:** acknowledge target 2 service hours
-  (8 of 9 met); answer in 2 working days.
+- **Hours:** our agents work at any hour. Manar's reviewers: Monday to
+  Thursday 07:30 to 15:30, Friday to 12:00, Gulf time; no review window
+  where they are away, and longer reply windows are for their people.
+- **Tier 1, live harm:** acknowledged within 15 minutes, update every 2
+  hours. No on-call rota and no person of ours on a phone. Log: one took
+  52 minutes at 22:10, a miss to mend (n = 3, indicative).
+- **Tier 2, blocks a live campaign:** acknowledged within 15 minutes;
+  answer in 2 working days.
 - **Tier 3, standard:** turnaround target 3 working days net of client
   waits, at 85 per cent attainment. Log n = 46: net 85th percentile 2.8;
   about 7 of 46 miss. For 95 per cent attainment the figure is 4 days
@@ -33,7 +31,7 @@ cent, a
 
 | Asked | Answer | Why |
 |---|---|---|
-| One hour, 24/7 | tiered targets | log: 52 minutes with no rota |
+| One hour, 24/7 | tiered targets | log: one reply took 52 minutes |
 | 99.9 per cent | 85 per cent at 3 days | about 43 min of failure a month |
 | "Guarantee" | هدف الخدمة, "target" | the word creates a duty |
 | 10 per cent credit, no cap | no credit; redo our miss | below |

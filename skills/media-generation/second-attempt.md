@@ -41,14 +41,14 @@ hide it. [judgment]
 
 Picture and video [judgment]:
 
-- Product drifted from the reference in a sample. Cause: the model
+- Product drifted from the reference (watching note). Cause: the model
   redrew it. Change: a shorter length or a slower, smaller camera
-  move; if it drifted in more than the print area, change the model.
+  move; if it drifted in more than the print area, change the shot.
 - Words, logo or subtitles appeared. Cause: wording invited text,
   or portrait framing. Change: remove the object that carries
   text; add constraint wording to the prompt. Never ask
   for "correct" text.
-- A finger count wrong in a sample. Cause: model weakness. Change:
+- A finger count wrong (watching note). Cause: model weakness. Change:
   reframe so hands are out of frame or small; if the hand is the
   subject, change route (fallbacks.md).
 - A jump or cut in the difference scores or boundaries where none
@@ -59,7 +59,7 @@ Picture and video [judgment]:
   (video-from-image.md).
 - No clean space. Cause: space not asked for positively. Change: say
   where it is empty.
-- Wrong light or style in samples. Cause: conflicting style words.
+- Wrong light or style (watching note). Cause: conflicting style words.
   Change: one style sentence.
 - Wrong size, ratio or length. Cause: a parameter. Change: that
   parameter only.
@@ -118,8 +118,7 @@ The agent cannot detect these. They arrive in the viewer's report
   or another voice; accent and dialect are the voice, not the
   script.
 - Music tempo or mood wrong: one musical term (BPM or mood).
-- A cloned voice does not sound like the speaker: the source audio,
-  not the wording; usually not retryable within the ceiling: stop.
+
 
 ## When the cause is the model
 

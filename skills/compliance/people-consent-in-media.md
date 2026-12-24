@@ -135,10 +135,8 @@ sensitive. Rules:
    TikTok, using a public figure's voice or face without permission is
    prohibited, particularly in misleading contexts [S101]. Snapchat
    bars likeness or voice without consent [S105].
-5. **Your own voice is different.** YouTube does not require disclosure
-   when a creator clones their own voice for voiceover [S108]; that is
-   a platform label rule and does not cover anyone else, and it is not a
-   release.
+5. **The speaker's own voice is no exception:** we clone none, whatever a
+   platform's label rule says [S108].
 6. **Staff and creators**: the employer cannot consent for them. Get
    the person's own written consent, and do not make withdrawal a cost.
 7. **The dead and the absent**: no cloning of a deceased person or a
@@ -207,8 +205,7 @@ Pick the consent step by who is in frame [judgment].
 - Possible vulnerable adult: ask before filming, a day with the form,
   a supporter if wanted; a representative's yes never overrides a no.
 - Voice or face clone of a real person: refused, consent or not.
-- Own voice cloned by the speaker: a platform label matter, not a
-  release for anyone else [S108].
+- Own voice cloned by the speaker: refused too.
 - Public figure, the dead or the absent: hold the item.
 
 Traps

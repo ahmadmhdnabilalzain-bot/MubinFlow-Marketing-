@@ -86,7 +86,7 @@ so tier 1080p.
 - Why it lands: one slow action, fixed camera, plain upper half for
   words, constraint wording in the prompt, audio off.
 - Judge: shot boundaries (none), technical data (4.0 s, 9:16, 1080p),
-  samples for new objects and subtitles. Flicker and smoothness of
+  the watching note for new objects and subtitles. Flicker and smoothness of
   the light: the viewer's report if sure, otherwise a measured check
   (judging.md).
 
@@ -108,9 +108,9 @@ the reviewer reads
 
 ## Choosing
 
-- No picture of the scene exists and none should: mood plates,
-  abstract motion, atmosphere. Anything with the client's product or
-  premises goes through video-from-image.md instead.
+- No real picture of the scene exists (mood plates, abstract motion,
+  atmosphere): make and check a first picture first. Anything with the
+  client's product or premises goes through video-from-image.md instead.
 - Which model: a hard limit decides first (Happy Wan for an end frame
   or more than 30 seconds; 720p may be resized to 1080p). Otherwise
   Muse Video 2.0 or Happy Wan per shot from kept results, else one
@@ -123,4 +123,4 @@ the reviewer reads
   the recorded voice as audio reference, quoted once (Meta's guide, read
   2026-12-22:
   https://dev.meta.ai/docs/skills/muse-video-2-guide).
-  On other models quoted words may be drawn: check the frames.
+  On other models quoted words may be drawn: read the watching note.

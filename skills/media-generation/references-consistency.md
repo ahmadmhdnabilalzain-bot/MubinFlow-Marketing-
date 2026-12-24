@@ -122,7 +122,7 @@ All of these are craft thresholds [judgment]:
   result.
 - Keep the same model between pieces of one series where you can: a
   different model changes the face. Two models in one film are allowed
-  with an identity check on the frames. [judgment]
+  with an identity check by the watching note. [judgment]
 - Series look: one style sentence, reused word for word. [judgment]
 - A reference set made from a real person's images is that person's
   likeness: consent first; never make one without it.
@@ -153,8 +153,8 @@ craft practice [judgment].
    mismatches are the cut's problem later.
 5. Fixed descriptions are reused word for word in every request. A
    reworded description is a changed description.
-6. Judge continuity in the frames: the first and last samples of each
-   shot against the continuity sheet (judging.md).
+6. Judge continuity by the watching note: each shot against the
+   continuity sheet, never from frames (4ox, judging.md).
 
 When a shot cannot be matched, redesign the sequence rather than
 spend a third try: cut away to a detail or a different angle, change
@@ -173,7 +173,7 @@ apply to the shot; the sequence is not retried as a whole.
 ## Choosing
 
 - One piece, one subject: a plain reference set of one to three clean
-  views beats a large set; add images only for a fault the frames show.
+  views beats a large set; add images only for a fault the results show.
 - A character across a series: the same model, seed where it exists,
   reference set and style sentence; a real person only with their
   consent on file.
