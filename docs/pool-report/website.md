@@ -5,8 +5,9 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-121 commits touched the pool's map, scope, cards or door in the last day:
+122 commits touched the pool's map, scope, cards or door in the last day:
 - Refreshed files
+- Regenerate after joining the integration branch
 - Six bare approvals and asides print no rule; check it
 - Regenerate after removing the password run
 - Refreshed files after eight joins; handover
@@ -17,22 +18,21 @@ token is counted as four characters unless a line says it was measured.
 - Apply the rulings: an aside is no rule; rivals by service
 - Join languages, dates and the film's own approval; refresh
 - Regenerate after the merge
-- Pool proof: claims are listed only; unreachable files given a road
 
-Ingest journal: 4076 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 4077 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
 
-5012 sources, 28729 KB.
+5012 sources, 28731 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 282 KB |
-| craft | 1742 | 11117 KB |
+| craft | 1742 | 11118 KB |
 | taste | 91 | 276 KB |
-| studies | 2844 | 15420 KB |
-| review-bar | 242 | 1215 KB |
+| studies | 2844 | 15421 KB |
+| review-bar | 242 | 1216 KB |
 | order-steps | 61 | 419 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -44,8 +44,8 @@ Ingest journal: 4076 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1793 sources (10638 KB) are common to every service and copied into this one;
-2393 (12523 KB) are shared with some services; 826 (5567 KB) are this
+1793 sources (10639 KB) are common to every service and copied into this one;
+2393 (12525 KB) are shared with some services; 826 (5567 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -65,11 +65,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 478 KB | 122378 |
-| review | 297 KB | 76107 |
-| plan | 262 KB | 67100 |
-| study | 625 KB | 160033 |
-| all | 255 KB | 65183 |
+| make | 478 KB | 122398 |
+| review | 297 KB | 76126 |
+| plan | 262 KB | 67119 |
+| study | 625 KB | 160052 |
+| all | 255 KB | 65203 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 415084 | 103771 |
+| stable door prefix (cached) | 415162 | 103791 |
 | pack list after it | 462 | 116 |
 
 By size, 93.8 per cent of a call is the stable prefix, which a warm call reads

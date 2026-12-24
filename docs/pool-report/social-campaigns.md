@@ -6,8 +6,9 @@ measured.
 
 ## What was upgraded (from git)
 
-121 commits touched the pool's map, scope, cards or door in the last day:
+122 commits touched the pool's map, scope, cards or door in the last day:
 - Refreshed files
+- Regenerate after joining the integration branch
 - Six bare approvals and asides print no rule; check it
 - Regenerate after removing the password run
 - Refreshed files after eight joins; handover
@@ -18,21 +19,20 @@ measured.
 - Apply the rulings: an aside is no rule; rivals by service
 - Join languages, dates and the film's own approval; refresh
 - Regenerate after the merge
-- Pool proof: claims are listed only; unreachable files given a road
 
 Ingest journal: 799 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4807 sources, 26599 KB.
+4807 sources, 26601 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 221 KB |
-| craft | 1699 | 10959 KB |
+| craft | 1699 | 10960 KB |
 | taste | 77 | 230 KB |
-| studies | 2706 | 13639 KB |
+| studies | 2706 | 13640 KB |
 | review-bar | 251 | 1249 KB |
 | order-steps | 45 | 301 KB |
 
@@ -45,8 +45,8 @@ Ingest journal: 799 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1793 sources (10638 KB) are common to every service and copied into this one;
-2477 (12981 KB) are shared with some services; 537 (2986 KB) are this
+1793 sources (10639 KB) are common to every service and copied into this one;
+2477 (12983 KB) are shared with some services; 537 (2986 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)

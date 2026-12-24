@@ -5,8 +5,9 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-121 commits touched the pool's map, scope, cards or door in the last day:
+122 commits touched the pool's map, scope, cards or door in the last day:
 - Refreshed files
+- Regenerate after joining the integration branch
 - Six bare approvals and asides print no rule; check it
 - Regenerate after removing the password run
 - Refreshed files after eight joins; handover
@@ -17,22 +18,21 @@ token is counted as four characters unless a line says it was measured.
 - Apply the rulings: an aside is no rule; rivals by service
 - Join languages, dates and the film's own approval; refresh
 - Regenerate after the merge
-- Pool proof: claims are listed only; unreachable files given a road
 
 Ingest journal: 271 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-2103 sources, 12688 KB.
+2103 sources, 12689 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 27 | 206 KB |
+| rules | 27 | 207 KB |
 | craft | 963 | 6543 KB |
 | taste | 41 | 131 KB |
 | studies | 836 | 4517 KB |
-| review-bar | 215 | 1147 KB |
+| review-bar | 215 | 1148 KB |
 | order-steps | 21 | 144 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -44,7 +44,7 @@ Ingest journal: 271 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1793 sources (10638 KB) are common to every service and copied into this one;
+1793 sources (10639 KB) are common to every service and copied into this one;
 215 (1357 KB) are shared with some services; 95 (707 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)

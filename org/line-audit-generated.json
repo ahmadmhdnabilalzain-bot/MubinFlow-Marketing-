@@ -8,15 +8,5 @@
     ],
     "pages": ["skills/creative-director/checklists/review-bar.md"],
     "check": ["node", "tools/gen-review-bar.mjs", "--check"]
-  },
-  {
-    "generator": ["tools/check-ledger-digest.mjs"],
-    "sources": [
-      "LEDGER.md",
-      "org/ledger-scope.json",
-      "org/ledger-supersedes.json"
-    ],
-    "pages": ["docs/ledger/rules-in-force.md"],
-    "check": ["node", "tools/check-ledger-digest.mjs"]
   }
 ]
