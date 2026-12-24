@@ -28,3 +28,21 @@ skills/project-manager/examples/rimal-status-report.md	72	ffe9848565d1	-	0	Shows
 skills/project-manager/examples/sahaab-permit-chain.md	96	663ac9657f46	996dac044d26	1	Shows a regulated chain and a priced change split.
 skills/project-manager/examples/tamar-service-plan.md	64	edffd9cce516	-	1	Shows a logo service plan with scope, rounds and price.
 skills/project-manager/examples/tamar-service-update.md	52	081b6cb85c91	-	0	Shows a client-facing service update with next choices.
+skills/project-manager/frameworks/budget-and-commercials.md	200	339ded2033d9	329d276abfb1	3	Tracks budget, spend and forecast; hands facts to the accountant.
+skills/project-manager/frameworks/capacity-and-flow.md	144	9e055e6f4877	a347c3005e1b	1	Limits work in progress and shows overload per agent.
+skills/project-manager/frameworks/critical-path-and-buffers.md	192	2f43d8663d2b	-	0	Finds the critical path and says whether dates hold.
+skills/project-manager/frameworks/delivery-metrics.md	93	09a079299263	-	0	Measures throughput, on-time and rework each week.
+skills/project-manager/frameworks/documentation-standards.md	100	32ea90c4bd6d	f7a13075e645	1	Keeps one source of truth, naming and versions.
+skills/project-manager/frameworks/estimate-at-completion.md	214	e6acb3f6b608	-	0	Gives a forecast range and tests whether it is believable.
+skills/project-manager/frameworks/estimation-norms.md	100	44a0de3462e4	-	0	Estimates tasks from history or three points, with norms.
+skills/project-manager/frameworks/marketing-dependency-chains.md	187	b5cc25bbfa4d	0c900640cc6a	2	Gives the usual task chains to copy into plans.
+skills/project-manager/frameworks/methodology-choice.md	113	efbec1f24b8c	01ad06a8513b	2	Picks linear, flow or hybrid per project.
+skills/project-manager/frameworks/person-in-the-room-routes.md	171	c58e1fadbaa7	10a2ee6953a7	1	Routes on-site and meeting needs to the client's people.
+skills/project-manager/frameworks/pmo-and-standards.md	114	f407a4a6d714	74a717df1c97	2	Keeps templates, a portfolio view and gate records.
+skills/project-manager/frameworks/progress-and-earned-value.md	173	dbfa83f3a7f0	68e6b1029ada	1	Counts only accepted work as progress and forecasts cost.
+skills/project-manager/frameworks/reporting-culture.md	75	f4a2f51a687f	-	0	Tests suspect green status and makes red safe.
+skills/project-manager/frameworks/risk-register.md	75	9662862326a1	cc1a8869c0dc	1	Scores risks with owners, triggers and responses.
+skills/project-manager/frameworks/run-sheet-and-venue-file.md	96	6fe565bebe51	23f9f086301d	1	Advice-only venue file and minute-level run-sheet.
+skills/project-manager/frameworks/status-and-alerts.md	87	e5bf447c54a1	-	0	Sets red, amber and green from forecasts and alerts.
+skills/project-manager/frameworks/task-state-machine.md	99	d2c3faebeae3	-	0	Defines task states and who may move them.
+skills/project-manager/frameworks/work-breakdown.md	97	80d0a033ff03	-	0	Splits outcomes into owned tasks with approvals.

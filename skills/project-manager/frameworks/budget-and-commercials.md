@@ -82,10 +82,6 @@ pack's 2 per cent tolerance; name it, do not re-derive it.
   sent or stored in the system" with the finance owner as owner. A
   late or missed e-invoice is a cost risk to the agency, never to the
   client's budget line.
-- Payment terms: chase with the Account Manager at due date plus 3
-  working days [judgment]; escalate to the Operations Manager at 14
-  days late; pausing work for non-payment is the Managing Director's
-  decision.
 
 ## 6. Revenue recognition: what you hand over
 
@@ -97,9 +93,9 @@ point in time or over time, using a measure of progress for
 over-time obligations [S25]. For an agency, a package is usually
 over time; a one-off build or a report
 may be at a point in time. The accountant decides which. You provide:
-the deliverables list with acceptance dates, percentage complete by
-deliverable on a stated method (days spent over days forecast, or
-milestones accepted), and any variable element (a bonus on results).
+the deliverables list with acceptance dates, and percentage complete
+by deliverable on a stated method (days spent over days forecast, or
+milestones accepted).
 Say clearly: the method is the accountant's; this is a fact pack.
 Show the progress figure with its method and tie it to the choice:
 15 of 40 forecast days is 37.5 per cent on a days method; the
@@ -185,7 +181,7 @@ line (here the AED 46,000 arch).
   work done.
 - Forecast equals budget until the end, then a surprise: weekly ETC.
 - Pass-through hidden in fees; contingency used silently.
-- Billing late because acceptance was never recorded.
+- Revenue recognised late because acceptance was never recorded.
 
 ## Worked example (Sahaab Skin Clinic)
 

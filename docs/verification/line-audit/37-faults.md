@@ -70,3 +70,38 @@ One line a fault: file, line after mending, said, now, why.
 - skills/project-manager/examples/tamar-service-plan.md line 41: said: a
   logo price of AED 2,400; now: unchanged, clash filed; why: held prices
   against a template that requires one (org/settled/more-line-37.json).
+- skills/project-manager/frameworks/budget-and-commercials.md line 85: said:
+  chase unpaid invoices and pause work; now: removed; why: the same file says
+  orders are paid in full up front.
+- skills/project-manager/frameworks/budget-and-commercials.md line 101: said:
+  a bonus on results; now: removed; why: we sell fixed prices only.
+- skills/project-manager/frameworks/budget-and-commercials.md line 188: said:
+  billing late; now: revenue recognised late; why: nothing is billed late.
+- skills/project-manager/frameworks/capacity-and-flow.md line 101: said: an
+  agency reviewer working two days a week; now: a client's reviewer; why: no
+  agency step waits for a person.
+- skills/project-manager/frameworks/documentation-standards.md line 67: said:
+  a call, and silence counts as written yes; now: ask in writing; silence
+  approves only a social post; why: no calls, and 4ry is social only.
+- skills/project-manager/frameworks/marketing-dependency-chains.md line 27:
+  said: Arabic and English tasks; now: each chosen language; why: 5bf.
+- skills/project-manager/frameworks/marketing-dependency-chains.md line 173:
+  said: Arabic and English parallel; now: each chosen language; why: 5bf.
+- skills/project-manager/frameworks/methodology-choice.md line 47: said: event
+  build as agency work; now: marked advice only; why: events are not sold.
+- skills/project-manager/frameworks/methodology-choice.md line 71: said:
+  client demonstration; now: sent in writing; why: nobody meets a client.
+- skills/project-manager/frameworks/person-in-the-room-routes.md line 81: said:
+  an agency nominee is on site; now: the client or fabricator names the lead;
+  why: nothing waits for an agency person in the room.
+- skills/project-manager/frameworks/pmo-and-standards.md line 76: said: a
+  person must read the guides; now: leave them unread; why: no such step.
+- skills/project-manager/frameworks/pmo-and-standards.md line 112: said: book
+  a freelance designer; now: move a review; why: new spend and a person.
+- skills/project-manager/frameworks/progress-and-earned-value.md line 116:
+  said: any final preview counts by silence; now: social or content only;
+  why: website, logo, brief and payment need the client's own yes.
+- skills/project-manager/frameworks/risk-register.md line 73: said: book a
+  review call; now: ask in writing; why: nobody calls a client.
+- skills/project-manager/frameworks/run-sheet-and-venue-file.md line 70: said:
+  the Events Director; now: the client's; why: it is not an agency role.
