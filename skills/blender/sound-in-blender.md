@@ -67,10 +67,10 @@ swapped. That saves the whole render bill.
 
 ## Ducking
 
-Decide numbers by the playbook: music under dialogue by 10 to 14 dB
-with an attack of 80 to 150 ms and release of 400 to 800 ms for
-speech; less for a music-led film. [judgment] The engine takes
-`by`, `db`, `attack` and `release` as gain keys.
+Decide numbers by the playbook: music under speech by 12 to 18 dB (never under
+12) with an attack of 80 to 150 ms and release of 400 to 800 ms for speech;
+less for a music-led film. [judgment] The engine takes `by`, `db`, `attack`
+and `release` as gain keys.
 
 ## Checks the agent can run
 
