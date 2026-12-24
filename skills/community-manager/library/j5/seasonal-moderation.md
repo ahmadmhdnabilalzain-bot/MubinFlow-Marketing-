@@ -8,7 +8,8 @@ confirmed on the day.
 
 Decision rule: set the posture a week before each period starts, from
 three levers: hours, tone, strictness; write it down and tell the
-client what changes [judgment].
+client what changes [judgment]. Cover hours are for the client's own
+people alone; our agents answer in 15 minutes at any hour.
 
 Map: periods from "The year"; levers from "Levers"; method choice
 from "Choosing".

@@ -31,7 +31,8 @@ it with the [rules review](../checklists/community-rules-review.md).
 - Who handles replies: the client, or the agents inside these rules (the
   client's choice, the date, where recorded).
 - Channels and languages covered; what happens to any other language.
-- Duty hours in Gulf Standard Time, cover, public holidays, Ramadan hours.
+- The client's own duty hours in Gulf Standard Time, cover, public holidays,
+  Ramadan hours.
 - Brand voice: tone pair, three words to use, three to avoid, Arabic
   register from the brand sheet.
 - Approved holding lines in Arabic and English for every platform in
@@ -48,7 +49,8 @@ it with the [rules review](../checklists/community-rules-review.md).
 
 One row per intent class. Handler: machine, machine drafts and the client
 sends, me, client contact, account manager. Window: a number with its
-unit and "duty hours" or "any hour". Pattern: the shape of the reply,
+unit; "any hour" for ours, "duty hours" only for the client's own people.
+Pattern: the shape of the reply,
 never a fixed text for a complaint. Medical, legal, tax and financial
 questions are never a machine row.
 
