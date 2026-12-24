@@ -2,10 +2,6 @@
 
 Verified: 2026-12-13. Every `sh` block ran on the [test bench](test-bench.md).
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read for: putting a logo, a watermark, a lower third or an end card
 on a film, with alpha, timing and the safe areas of each ratio.
 
@@ -29,11 +25,10 @@ ffmpeg -ss 1 -i logo-tr.mp4 -frames:v 1 logo-tr.png
 ```
 
 The logo sits 60 px from the top and right edges. `format=auto` picks
-the right pixel format for an overlay with alpha [S2]. Trap: an
-overlay input that is a single PNG ends after one frame unless it is
-looped: `-loop 1 -i logo.png` or `-stream_loop`; with a still image
-the overlay filter repeats the last frame, and `eof_action=repeat`
-(the default) keeps it. If the logo vanishes after the first frame,
+the right pixel format for an overlay with alpha [S2]. A single PNG needs no
+loop for a static logo: the filter repeats its last frame (`eof_action=repeat`,
+the default). Loop it (`-loop 1 -i logo.png`) when it must fade. If the logo
+vanishes after the first frame,
 the input ended and the filter shut down: check `-shortest` and
 `eof_action`.
 
@@ -107,8 +102,8 @@ ffmpeg -f lavfi -i color=c=0x303030:s=1080x1920:d=1 -vf \
 ffprobe -v error -show_entries stream=width,height -of csv=p=0 guide.png
 ```
 
-The probe prints `1080,1920`. Overlay the guide on a frame grab and
-check that no logo or text crosses it.
+The probe prints `1080,1920`. Compare the logo and text boxes with the
+guide's figures in code: none crosses it.
 
 ## Watermarks and review copies
 
@@ -135,7 +130,7 @@ fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf" \
   PNG sequence first.
 - Trap: logo with a premultiplied or white-matted edge: a light halo
   around the logo on dark footage. Export the logo straight alpha and
-  check the edge on a dark frame.
+  check the edge composited over a dark still.
 
 ## Choosing
 
@@ -153,5 +148,5 @@ wrote a clean file [S13901].
   burned; not the corner logo a client can crop.
 - Vector logo at final size: render it at that size; not scaled at
   encode time from a small PNG.
-- Check the first and last frame where the logo appears; `enable`
+- Check the first and last logo time in the watching note; `enable`
   times are in seconds of the input, not frames.

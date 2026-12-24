@@ -2,10 +2,6 @@
 
 Verified: 2026-12-13. Every `sh` block ran on the [test bench](test-bench.md).
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read for: proving that an encode is close to its source, comparing two
 encodes, and choosing a CRF by evidence.
 
@@ -67,8 +63,8 @@ ffmpeg -i encode.mp4 -i reference.mp4 -lavfi \
 (Not run: the filter is absent here.) Rule: on a machine that has
 libvmaf, use it for CRF choice and for bulk checks, and report the
 mean and the 1st-percentile score, because a mean hides short bad
-passages. Where it is absent, SSIM and PSNR with a viewer's look at
-the worst frames is the fallback.
+passages. Where it is absent, SSIM and PSNR at the worst frames plus
+the watching note is the fallback.
 
 ```sh
 ffmpeg -hide_banner -filters 2>/dev/null | grep -c libvmaf || true
@@ -137,7 +133,8 @@ of footage from three real clips, then keep it.
 ## Choosing
 
 - A CRF choice for a new house look: encode three real clips at
-  three CRFs; compare worst-frame SSIM and look; not one number.
+  three CRFs; compare worst-frame SSIM and the watching note; not one
+  number.
 - Is a conversion lossless: `psnr` equal to `inf` or `framemd5`;
   not SSIM.
 - Perceptual quality for a codec comparison: VMAF where the build

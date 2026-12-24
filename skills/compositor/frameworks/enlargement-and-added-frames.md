@@ -2,10 +2,6 @@
 
 Verified: 2026-12-06
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## When to use
 
 When a shot must be bigger or smoother than it was made. Not a way to
@@ -67,8 +63,9 @@ promise, and count each test span as a paid request.
 
 - Structural similarity against the plain resize of the source, in the
   face and label areas: above 0.9 is a reasonable floor [S17]
-  [judgment]. The score cannot tell whether detail is true: the blind
-  viewers (`viewer-frames`) read the face and the label.
+  [judgment]. The score cannot tell whether detail is true: the watching
+  note answers for the face and the label (a still is read by the blind
+  viewers, `viewer-frames`).
 - Round trip: scale the result back down to the source size with the
   same plain resize and compare it with the source: the similarity
   should be above 0.95 [S17] [judgment]. A result that does not come

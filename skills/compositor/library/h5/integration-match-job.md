@@ -2,9 +2,6 @@
 
 Verified: 2026-12-14
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 ## Trigger
 
 An element is placed in a plate and does not sit: too sharp, too clean,
@@ -13,7 +10,7 @@ wrong blur on a move, lines bend, or the element looks pasted. Read
 
 ## Steps
 
-1. Take the shoot data: lens, f-number, focus distance, shutter
+1. Take the plate's data: lens, f-number, focus distance, shutter
    angle, frame rate, camera and whether it was a phone. Where a
    figure is missing, say so in the pass.
 2. Undistort the plate if a lens fit exists; comp straight; redistort
@@ -27,7 +24,7 @@ wrong blur on a move, lines bend, or the element looks pasted. Read
 6. Haze and black level: lift the element's black by distance
    (visibility from the plate; a dusty day is warmer).
 7. Light: key side, softness and colour; wrap and spill; shadows.
-8. Grain last; play at speed and on a phone.
+8. Grain last; then the watching note.
 
 ## Choosing
 
@@ -36,8 +33,9 @@ wrong blur on a move, lines bend, or the element looks pasted. Read
 - Disc defocus: lit highlights; a gaussian only for plain areas.
 - Haze and black lift: an element far from camera; take it from the
   plate's visibility, not the sky colour.
-- Near alternative: ask for a reshoot with lens notes; right when no
-  lens data exist and the element sits in a hero close-up.
+- Near alternative: ask the client for another file with its metadata,
+  or generate the plate; right when no lens data exist and the element
+  sits in a hero close-up.
 
 ## Quality gate
 
@@ -51,7 +49,7 @@ wrong blur on a move, lines bend, or the element looks pasted. Read
 ## Output
 
 Pass rows for lens, defocus, blur, haze and light, each with its
-number. The shoot data table with the gaps named.
+number. The plate data table with the gaps named.
 
 ## Failure modes
 

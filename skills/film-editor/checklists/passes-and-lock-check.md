@@ -1,9 +1,5 @@
 # Checklist: passes and lock
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 When taking in the grade, sound and composite passes. Each item passes
 or fails on evidence.
 
@@ -18,7 +14,7 @@ or fails on evidence.
 4. `grade-pass`: every shot id in the lock list has a row; the CDL or LUT
    is by reference; the consistency sheet is present. Evidence: rows.
 5. `grade-pass`: the join pairs still match after the grade. Evidence: the
-   last and first frame at each join, looked at.
+   colour figures on each side of every join, and the watching note.
 6. `sound-pass`: stems start at frame 0 and end at the last frame.
    Evidence: stem lengths in frames.
 7. `sound-pass`: loudness and true peak are measured, and measured
@@ -31,12 +27,12 @@ or fails on evidence.
 9. `composite-pass`: each shot has before and after by reference, the same
    in, out and length as the lock list. Evidence: frame counts.
 10. `composite-pass`: edges, shadows and grain look like their neighbours
-    at full size. Evidence: stills.
+    at full size. Evidence: the watching note and code figures.
 11. No pass moved picture. Evidence: total frames equal the lock.
 
 ## After taking in
-12. The first 48 frames, the turn and the end are looked at again with
-    the passes on. Evidence: stills.
+12. The first 48 frames, the turn and the end are checked again with
+    the passes on. Evidence: the watching note and code figures.
 13. A pass that wants a picture change is classed as a change after lock
     ([change after lock](../playbooks/change-after-lock.md)). Evidence: the
     request and its class.

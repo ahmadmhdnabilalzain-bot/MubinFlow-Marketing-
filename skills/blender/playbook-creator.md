@@ -2,9 +2,6 @@
 
 Verified: 2026-12-10.
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 Read for: vertical, fast, talking-head or hands-on films with
 captions, as made for Instagram, TikTok and YouTube Shorts. Example
 client: Rimal Roastery; a 30-second 9:16 piece on brewing a drip bag,
@@ -58,18 +55,16 @@ at 4K or 1080p, and the destination.
 ## Decision points
 
 - **Original at 1080p vertical**: do not zoom beyond 110% in the
-  reframe; above that the image softens. Capture larger (4K) for punch-ins;
-  deliver 1080p.
-  [judgment]
+  reframe; above that the image softens. Deliver 1080p. [judgment]
 - **Loop**: the end can match the start frame for replays; plan it.
-- **Trend sound**: needs a licence; hold: the client holds the licence
-  (compliance).
+- **Trend sound**: needs a licence; hold it until the client's licence is on
+  file (compliance).
 - **Retime for energy**: ramp silent B-roll only.
 
 ## Quality gate
 
-First 3 seconds checked; captions inside the safe zone on three
-sample frames; captions equal the transcript as strings; sound check;
+First 3 seconds checked; captions inside the safe zone by their code
+boxes; captions equal the transcript as strings; sound check;
 file under the ceiling. Hook strength is `viewer-or-check`.
 
 ## Output
@@ -96,7 +91,7 @@ Deepened 2026-12-14.
   the Blender sequencer or FFmpeg; not a full 3D scene for a talking
   head.
 - A punch-in beyond 110% on a 1080p vertical: ask the client for a larger
-  re-take; not a bigger zoom, which softens.
+  file if they have one; not a bigger zoom, which softens.
 - A loop for replay: plan the end to match the first frame; not a
   fade, which breaks the loop.
 - Trend sound: client's licence first (compliance); not a track

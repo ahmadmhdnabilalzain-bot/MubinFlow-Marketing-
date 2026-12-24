@@ -66,8 +66,7 @@ One row per shot, one block per scene. Fields:
    breaks and lists them. Done when every scene has "no break found on
    stills" or a list.
 6. **For the edit**: a note on each shot says what may be hidden by a
-   cutaway and what must be reshot; break found in the room is fixed
-   in the room.
+   cutaway and what must be generated again.
 7. What a still cannot show (a wobble, a change in motion speed, a
    sound change) is `viewer-or-check`; the agent never says it
    watched the takes.
@@ -116,7 +115,8 @@ and the first request must count.
    accepted output (what came back): hands (count of fingers), clothing
    details, product proportions and colour, the screen, background.
    A model changes things silently.
-6. **Check across shots** on stills side by side: face, clothing,
+6. **Check across shots** by the Gemini watching note and code figures: face,
+   clothing,
    product colour, background, light direction, scale. Whether
    motion, speed and sound match between clips is `viewer-or-check`.
 7. **If a break is found**: the step is attempted once more at most,
@@ -124,8 +124,8 @@ and the first request must count.
    shot, or use the client's own footage
    ([worked-decisions.md](worked-decisions.md), decision 7). Do not plan a fix
    by repeated attempts.
-8. Real people and likenesses: a generated likeness of a real person
-   needs written consent ([ai-video.md](ai-video.md)).
+8. Real people and likenesses: no generated likeness of a real person is made,
+   consent or not ([ai-video.md](ai-video.md)).
 
 ## The sheet as a template (one shot)
 

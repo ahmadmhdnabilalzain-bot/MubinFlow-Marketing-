@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read to test a film muted and to cut so it holds with no sound. The
 step-by-step of sound-off editing and of hook variants is in the
 [video-editing](../../video-editing/SKILL.md) pack (its sound-off and
@@ -28,9 +24,9 @@ Run this for every plan, including a second plan for the same job.
    action, and every beat that depends on a sound (a drop, a stinger).
 3. For each, find its visible carrier: a title, a caption, or a shot that
    shows it. Done when the list is 100 per cent carried.
-4. Watch the first 48 frames muted. Say in a sentence what the film is
-   about. If you cannot, change the opening.
-5. Watch the whole film muted for beats that now do nothing: a joke, a
+4. Ask the watching step, on a muted copy, what the film is about from
+   its first 2 seconds. If it cannot say, change the opening.
+5. Ask it for beats that now do nothing on the muted copy: a joke, a
    sting. Give each a visual equivalent or cut it.
 6. Write the result in the `rough-cut`'s `openIssues` if anything is open.
 

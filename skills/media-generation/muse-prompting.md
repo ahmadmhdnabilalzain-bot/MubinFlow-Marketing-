@@ -71,6 +71,7 @@ Our own words throughout; no text is copied.
 - Voice from a reference: do not describe the voice in adjectives, the
   model follows the words over the sample; a clean 10 to 12 s clip of
   one speaker; similar voices blend, so one speaker per clip. official
+  The sample is a designed or library voice, never a real person's.
 - If a source video has off-screen speech, the model may lip-sync it
   onto a person on screen: silence it in the input. official
 
@@ -99,8 +100,8 @@ let the camera arrive a beat late; let a crowd react at slightly
 different moments; keep the product in use, not held up to the lens;
 let room noise sit over the speech and keep lines short; leave nothing
 to read. Always give a made and checked first frame; redo a weak one before the
-clip, since its faults spread. Look at two
-frames a second for hands, faces and product before keeping a take.
+clip, since its faults spread. Read the Gemini watching note and the code
+figures for hands, faces and product before keeping a take.
 For client work add: no one claims a result or says they used the
 product (compliance pack).
 

@@ -11,13 +11,14 @@ promises a Gulf-quality result: every Arabic claim below is untested.
 
 - A cut-out with alpha: Nano Banana 3 with a transparent background, or
   the compositor's cut-out playbook; check the decoded alpha.
-- Make a voice sound like another: ElevenLabs voice changer v2. Avoid
+- Change a recording into a designed or library voice, never a real person's:
+  ElevenLabs voice changer v2. Avoid
   promising an Arabic or Gulf accent: none is offered.
 
 ## Refuse or flag
 
-- Refuse to send media of a real person to a dub or voice-change job without
-  the person's written consent held on file.
+- Never dub a real person or add words for them; a voice change of their own
+  recording, words unchanged, needs their written consent on file.
 - Refuse an accent promise from any of these tools.
 - Never put keys, account names or client names in a plan.
 

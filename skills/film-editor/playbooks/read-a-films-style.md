@@ -72,5 +72,6 @@ ametadata=print:key=lavfi.astats.Overall.Peak_level" -f null -
 ## Check our own edit
 
 Measure our export the same way and set it beside the targets. A short
-film moves a lot on one cut, so judge pace by eye too. Fix the note
+film moves a lot on one cut, so read the watching note on pace too. Fix the
+note
 when it was wrong, the edit when it was not. [S50003][judgment]

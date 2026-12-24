@@ -84,11 +84,12 @@ function soundLines(spec: PieceSpec, rate: number): Line[] {
   return out;
 }
 
-/** How many pictures a piece needs: a reel one cover, a carousel its
+/** How many pictures a piece needs: a reel a cover and a still a shot
+ * (every film shot starts from one), a carousel its
  * slides, a motion piece a still a beat, a picture one. */
 export function pictureCount(spec: PieceSpec): number {
   switch (spec.kind) {
-    case "reel": return 1;
+    case "reel": return 1 + spec.beats.length;
     case "motion": return Math.max(1, spec.beats.length);
     case "carousel": return spec.slides ?? Math.max(1, spec.beats.length);
     case "picture": return 1;

@@ -43,8 +43,8 @@ shot. See [who does the work](../frameworks/who-does-the-work.md).
 5. Check skin: relighting a face changes skin tone; leave tone to the
    Colourist and ask for a hold on the grade for that shot if the
    change is large.
-6. Compare with the next and previous shots at normal speed; the light
-   must not jump at the cut.
+6. Compare code light figures with the next and previous shots and ask the
+   watching note; the light must not jump at the cut.
 
 ## Choosing
 

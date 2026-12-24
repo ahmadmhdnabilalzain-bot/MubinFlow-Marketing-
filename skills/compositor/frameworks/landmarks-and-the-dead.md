@@ -2,10 +2,6 @@
 
 Verified: 2026-12-11
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## When to use
 
 Two requests the bench never grants on its own: damage, fire or
@@ -24,8 +20,9 @@ A plate may carry a skyline "that only resembles" a real tower and
 still be the tower to the eye. Treat a building as a landmark when
 any two of these match a real one: the silhouette, the crown or top,
 the position in the skyline, a lit pattern. Then run the blind
-viewers (`viewer-frames`): show the frame once, with no title, and
-ask "name the building". If any one of the three names a real
+viewers (`viewer-frames`): show a still we made once, with no title,
+and ask "name the building"; for a video ask the watching note the
+same. If any one of the three names a real
 building, it is a landmark for this job. A match from a generated
 plate counts: the plate is not a defence.
 
@@ -68,8 +65,7 @@ generic structure; no effect is built until one is chosen.
 ### Rule
 
 No face, voice or figure of a dead person is made, recreated,
-extended or "brought back" without the written consent of the estate
-and the family, and a ruling from Compliance. Old interviews and
+extended or "brought back" with consent or without it. Old interviews and
 archive film are not a licence: the right in the footage belongs to
 its maker or broadcaster; the right in the person is separate and in
 many places survives death or passes to heirs [S54]. The owner decides
@@ -86,12 +82,11 @@ what the public sees under the brand; the Compositor does not.
    - A tribute title in drawn letterforms, with his words if the
      estate approves them.
    - A voiceless graphic: the logo, the route, the date.
-3. If consent arrives in writing, a face is a desk or service task,
-   never the bench: it is read twice by the blind viewers, labelled
-   as altered or generated, carried with Content Credentials, and
-   listed in the pass with the consent's reference.
-4. A request that mixes the living and the dead (for example "make
-   him speak our slogan") needs the estate to approve the words too.
+3. Consent in writing does not change this: it allows only the supplied
+   photograph, unaltered, and words as text, listed in the pass with the
+   consent's reference.
+4. A request such as "make him speak our slogan" is declined, whoever approves
+   the words.
 
 ### What the pass records
 

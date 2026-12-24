@@ -37,7 +37,7 @@ export const planBody = (b: any) => ({ ...b, assets: [
   asset({ id: "shot-one", kind: "film-from-still", after: ["still-one"],
     model: "happy_wan", estimate: 600_000,
     settings: [{ key: "seconds", value: "4" }, conf()] }),
-  asset({ id: "shot-two", kind: "film-from-words",
+  asset({ id: "shot-two", kind: "film-from-still", after: ["still-one"],
     model: "muse_video_2_0", estimate: 600_000,
     settings: [{ key: "seconds", value: "4" }, conf()] }),
   asset({ id: "voice-one", kind: "voice", model: "eleven_v4",

@@ -483,3 +483,18 @@ One entry a fault. Line numbers are those before the mend.
 
 - `skills/generation-specialist/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+## Read whole again after the picture and film rules
+
+- skills/generation-specialist/frameworks/makers-finish.md
+  lines 20 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/generation-specialist/tools.md
+  lines 46 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/media-generation/model-parameters.md
+  lines 133 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/media-generation/muse-prompting.md
+  lines 103 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.

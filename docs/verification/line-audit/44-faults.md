@@ -254,3 +254,16 @@ wrong in each goes to the lead in the report.
 - skills/web-blocks/placeable.md line 286: said: props: . (marquee and
   scroll-hscroll); now: props: none; why: an empty list reads as cut off.
   Mended in tools/lib/web-enums.mjs.
+
+## Read whole again after the picture and film rules
+
+- skills/video-production/SKILL.md
+  lines 36, 55, 121 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/video-production/capture-fundamentals.md
+  lines 5, 90, 107, 118, 154, 156, 172 as read: brought to the rules on
+  frames, real voices and likenesses, filming and music, or a plain error
+  put right.
+- skills/video-production/continuity.md
+  lines 118, 126 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.

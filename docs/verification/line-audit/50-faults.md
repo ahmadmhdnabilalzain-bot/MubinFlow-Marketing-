@@ -86,3 +86,12 @@
 - skills/media-generation/transformations.md line 164: said: "upscale" offered
   for a frame below the ceiling; now: only under the rule in "Upscaling"; why:
   Same rule.
+
+## Read whole again after the picture and film rules
+
+- skills/media-generation/voice-arabic.md
+  lines 9, 146 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/media-generation/voice.md
+  lines 79, 139, 167 as read: brought to the rules on frames, real voices
+  and likenesses, filming and music, or a plain error put right.

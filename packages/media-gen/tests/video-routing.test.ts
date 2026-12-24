@@ -3,7 +3,8 @@
 // more than 30 s; Muse Video 2.0 for the rest.
 import { beforeAll, describe, expect, it } from "vitest";
 import { chooseVideo, VIDEO_RULE } from "../src";
-import { CLIENT, falQueue, request, rig, sheet } from "./kit";
+import { CLIENT, falQueue, request, rig, sheet, still }
+  from "./kit";
 import { injectGate, openGate } from "../../../tools/lib/pre-make.mjs";
 
 // these fakes make with the gate open; its rules: make-gate.test.ts
@@ -62,8 +63,9 @@ describe("through the Media form", () => {
     requestSheet: ref, provider: "fal", model: "auto", ...o });
   it("makes a 1080p ask on Muse at 720p", async () => {
     const s = falQueue("video");
-    const r = await rig({ http: s.http });
-    const ref = await sheet(r, { kind: "video", prompt: "a baker" });
+    const r = await rig({ mayLeave: async () => true, http: s.http });
+    const ref = await sheet(r, { kind: "video", prompt: "a baker",
+      references: await still(r, "") });
     const g: any = await r.media.generate(CLIENT, auto(ref,
       { asked: { lengthSeconds: 5, width: 1080, height: 1920 } }));
     expect(g.ok).toBe(true);
@@ -73,27 +75,30 @@ describe("through the Media form", () => {
   it("routes 'auto' to Muse and prices it on fal: USD 0.08 a second",
     async () => {
       const s = falQueue("video");
-      const r = await rig({ http: s.http });
-      const ref = await sheet(r, { kind: "video", prompt: "a baker" });
+      const r = await rig({ mayLeave: async () => true, http: s.http });
+      const ref = await sheet(r, { kind: "video", prompt: "a baker",
+      references: await still(r, "") });
       const e: any = await r.media.estimate(CLIENT, auto(ref));
       expect(e).toEqual({ ok: true, estimate: 400_000 });
       expect(s.seen).toHaveLength(0);
       const g: any = await r.media.generate(CLIENT, auto(ref));
       expect(g.ok).toBe(true);
       expect(s.seen[0]!.url).toBe("https://queue.fal.run/meta/"
-        + "muse-video-2/text-to-video");
+        + "muse-video-2/reference-to-video");
     });
   it("prices a 1080p ask as Muse at 720p", async () => {
-    const r = await rig();
-    const ref = await sheet(r, { kind: "video", prompt: "a baker" });
+    const r = await rig({ mayLeave: async () => true });
+    const ref = await sheet(r, { kind: "video", prompt: "a baker",
+      references: await still(r, "") });
     const e: any = await r.media.estimate(CLIENT, auto(ref, { asked: {
       width: 1080, height: 1920, lengthSeconds: 5, format: "mp4" } }));
     // 5 s at USD 0.08 a second.
     expect(e).toEqual({ ok: true, estimate: 400_000 });
   });
   it("refuses a model off the list, however it is named", async () => {
-    const r = await rig();
-    const ref = await sheet(r, { kind: "video", prompt: "a baker" });
+    const r = await rig({ mayLeave: async () => true });
+    const ref = await sheet(r, { kind: "video", prompt: "a baker",
+      references: await still(r, "") });
     for (const model of ["bytedance/seedance-2.5/text-to-video",
       "alibaba/happy-wan/prime/text-to-video", "kling-video/v4.0"]) {
       const e: any = await r.media.estimate(CLIENT, auto(ref, { model }));

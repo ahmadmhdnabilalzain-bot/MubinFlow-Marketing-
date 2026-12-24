@@ -1356,7 +1356,12 @@
   "grade": "enforced",
   "evidence": [
    "tools/social-genfilm-prepared.test.mjs",
-   "packages/marketing/tests/marketing/services/mk-make.test.ts"
+   "packages/marketing/tests/marketing/services/mk-make.test.ts",
+   "tools/generation-roads.test.mjs",
+   "packages/media-gen/tests/film-start.test.ts",
+   "packages/contract/tests/marketing-film-start.test.ts",
+   "packages/marketing/tests/marketing/services/mk-film-start.test.ts",
+   "packages/spec-cost/tests/film-start.test.ts"
   ],
   "why": "each missing part refuses the film before anything is paid"
  },

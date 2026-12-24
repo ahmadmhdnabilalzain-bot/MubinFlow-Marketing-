@@ -2,10 +2,6 @@
 
 Verified: 2026-12-10
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 A generated or filmed shot is too small, too slow, or carries a fault
@@ -37,8 +33,7 @@ upscaler or frame-adding model is used (4pa, 5ay).
   the rate or refused (5ai). Never across a cut.
 - Order: resize, then inserts, graphics and grain at the output rate.
 - Accept: round trip similarity above 0.95; no new luminance jump
-  above 2 per cent; face and label read by the blind viewers
-  (`viewer-frames`).
+  above 2 per cent; face and label answered for by the watching note.
 
 ## Repair brief (generated faults)
 
@@ -49,14 +44,15 @@ repair-generated-faults.md)). Then:
   under 2 per cent, dither 0.5 to 1 per cent).
 - Warped limb or object: not a filter job; cut, mask a good frame, or a
   new take (the Film Editor and Generation Specialist decide).
-- **Hero face or any real person's face that is wrong: a new take, or
-  the client's own footage; never a face-repair pass.** Keep the same
+- **A generated face that is wrong: a new take. A real person's face: only the
+  client's own file; never a new generated take or a face-repair pass.** Keep
+  the same
   person, age and skin texture, no beautifying, consent on file (people
   consent in media, in the
   [compliance](../../compliance/SKILL.md) pack), Arabic and UAE
-  features, covering and dress exactly as shot; the blind viewers
-  (`viewer-frames`) answer "is this the same person" against the
-  reference frame.
+  features, covering and dress exactly as shot; the watching note
+  answers "is this the same person" against the reference picture (the
+  blind viewers, `viewer-frames`, for a still).
 - Wrong label or text on a product: the supplied artwork is laid and
   tracked; the model's letters never stay.
 

@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Qamar Cafe is a fictional specialty cafe in Abu Dhabi. No real client
 or figure is meant.
 
@@ -52,8 +48,8 @@ customer must come out of the cafe plate.
 
 ## Gate and hand-in
 
-Edge on white, black and the warm wall; flicker measure on a still
-region; the headscarf edge on the worst frame at 200%; log lines for
+Edge measures on white, black and the warm wall; flicker measure on a
+still region; the watching note on the headscarf edge; log lines for
 the model and any element.
 
 ## Choosing
@@ -78,8 +74,8 @@ Pick the clean-up by what is behind the thing:
 
 ## Traps
 
-- A model matte that looks right in motion and fails on a freeze at
-  200%: always check the headscarf edge on a still.
+- A model matte that looks right and still fails at the edge: always ask
+  the watching note about the headscarf edge.
 - Recolouring a soft cloth edge to fix a rim: the dress is shown as
   worn. Fix the rim with light wrap, not a new colour.
 - A model's licence read once and copied: read it again today.

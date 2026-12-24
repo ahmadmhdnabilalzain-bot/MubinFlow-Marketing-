@@ -95346,6 +95346,193 @@
    ]
   },
   {
+   "id": "org/generation-roads.json:7",
+   "file": "org/generation-roads.json",
+   "line": 7,
+   "words": [
+    "\"search. refuses: it refuses a film from words alone. ",
+    "through: it\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:14",
+   "file": "org/generation-roads.json",
+   "line": 14,
+   "words": [
+    "\"status\": \"refuses\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:30",
+   "file": "org/generation-roads.json",
+   "line": 30,
+   "words": [
+    "\"why\": \"rule-table mode; the gate of media-gen refuses ",
+    "first\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:35",
+   "file": "org/generation-roads.json",
+   "line": 35,
+   "words": [
+    "\"why\": \"the needs a kind must confirm; sends nothing\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:39",
+   "file": "org/generation-roads.json",
+   "line": 39,
+   "words": [
+    "\"status\": \"refuses\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:45",
+   "file": "org/generation-roads.json",
+   "line": 45,
+   "words": [
+    "\"why\": \"builds the sheet; the fal builder refuses words ",
+    "alone\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:79",
+   "file": "org/generation-roads.json",
+   "line": 79,
+   "words": [
+    "\"status\": \"refuses\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:80",
+   "file": "org/generation-roads.json",
+   "line": 80,
+   "words": [
+    "\"why\": \"the sheet builder refuses words alone\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:84",
+   "file": "org/generation-roads.json",
+   "line": 84,
+   "words": [
+    "\"status\": \"refuses\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:85",
+   "file": "org/generation-roads.json",
+   "line": 85,
+   "words": [
+    "\"why\": \"the typed builder refuses words alone\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:99",
+   "file": "org/generation-roads.json",
+   "line": 99,
+   "words": [
+    "\"status\": \"refuses\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:100",
+   "file": "org/generation-roads.json",
+   "line": 100,
+   "words": [
+    "\"why\": \"the gate refuses words alone and a still with ",
+    "none\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:105",
+   "file": "org/generation-roads.json",
+   "line": 105,
+   "words": [
+    "\"why\": \"price rows; the make routes and gate refuse\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
+   "id": "org/generation-roads.json:110",
+   "file": "org/generation-roads.json",
+   "line": 110,
+   "words": [
+    "\"why\": \"the sheet form; the fal builder refuses words ",
+    "alone\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/generation-roads.test.mjs"
+   ]
+  },
+  {
    "id": "org/interface-pairs.json:9",
    "file": "org/interface-pairs.json",
    "line": 9,
@@ -95721,34 +95908,6 @@
    "line": 12380,
    "words": [
     "\"Advice only: not a service we sell. Do not send...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/line-audit-generated.test.mjs",
-    "tools/line-audit.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:14274",
-   "file": "org/knowledge-pool.json",
-   "line": 14274,
-   "words": [
-    "\"We never shoot or reshoot: where this page says...\","
-   ],
-   "kinds": "all",
-   "check": "code",
-   "evidence": [
-    "tools/line-audit-generated.test.mjs",
-    "tools/line-audit.test.mjs"
-   ]
-  },
-  {
-   "id": "org/knowledge-pool.json:14374",
-   "file": "org/knowledge-pool.json",
-   "line": 14374,
-   "words": [
-    "\"We never shoot or reshoot: where this page says...\","
    ],
    "kinds": "all",
    "check": "code",
@@ -103099,9 +103258,9 @@
    ]
   },
   {
-   "id": "skills/film-editor/checklists/caption-check.md:37",
+   "id": "skills/film-editor/checklists/caption-check.md:33",
    "file": "skills/film-editor/checklists/caption-check.md",
-   "line": 37,
+   "line": 33,
    "words": [
     "1. Each line's hold is at least the longest of the word ",
     "hold, the"
@@ -103115,9 +103274,9 @@
    ]
   },
   {
-   "id": "skills/film-editor/checklists/caption-check.md:59",
+   "id": "skills/film-editor/checklists/caption-check.md:55",
    "file": "skills/film-editor/checklists/caption-check.md",
-   "line": 59,
+   "line": 55,
    "words": [
     "language and per shape; two lines at most ([captions ",
     "across"
@@ -103131,12 +103290,27 @@
    ]
   },
   {
-   "id": "skills/film-editor/checklists/caption-check.md:61",
+   "id": "skills/film-editor/checklists/caption-check.md:57",
    "file": "skills/film-editor/checklists/caption-check.md",
-   "line": 61,
+   "line": 57,
    "words": [
     "10. Breaks at phrases; never between a word and its ",
     "particle or a name"
+   ],
+   "kinds": "ugc-photo-video",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/film-editor/checklists/caption-check.md:98",
+   "file": "skills/film-editor/checklists/caption-check.md",
+   "line": 98,
+   "words": [
+    "sidecar items only when a caption file is delivered."
    ],
    "kinds": "ugc-photo-video",
    "check": "review",
@@ -103151,21 +103325,6 @@
    "file": "skills/film-editor/checklists/caption-check.md",
    "line": 102,
    "words": [
-    "sidecar items only when a caption file is delivered."
-   ],
-   "kinds": "ugc-photo-video",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/film-editor/checklists/caption-check.md:106",
-   "file": "skills/film-editor/checklists/caption-check.md",
-   "line": 106,
-   "words": [
     "`arabic-editor`; the editor never decides Arabic ",
     "correctness alone."
    ],
@@ -103178,12 +103337,12 @@
    ]
   },
   {
-   "id": "skills/film-editor/checklists/final-film-audit.md:32",
+   "id": "skills/film-editor/checklists/final-film-audit.md:28",
    "file": "skills/film-editor/checklists/final-film-audit.md",
-   "line": 32,
+   "line": 28,
    "words": [
     "1 s, never under 2 s (price or terms: the longer sum). ",
-    "Evidence: frames."
+    "Evidence:"
    ],
    "kinds": "ugc-photo-video",
    "check": "review",
@@ -103194,9 +103353,9 @@
    ]
   },
   {
-   "id": "skills/film-editor/checklists/final-film-audit.md:59",
+   "id": "skills/film-editor/checklists/final-film-audit.md:56",
    "file": "skills/film-editor/checklists/final-film-audit.md",
-   "line": 59,
+   "line": 56,
    "words": [
     "never claim a check that was not made."
    ],
@@ -103209,9 +103368,9 @@
    ]
   },
   {
-   "id": "skills/film-editor/checklists/passes-and-lock-check.md:15",
+   "id": "skills/film-editor/checklists/passes-and-lock-check.md:11",
    "file": "skills/film-editor/checklists/passes-and-lock-check.md",
-   "line": 15,
+   "line": 11,
    "words": [
     "3. The review copy has burned timecode and is marked never ",
     "delivered."
@@ -103272,9 +103431,9 @@
    ]
   },
   {
-   "id": "skills/film-editor/checklists/rough-cut-check.md:15",
+   "id": "skills/film-editor/checklists/rough-cut-check.md:11",
    "file": "skills/film-editor/checklists/rough-cut-check.md",
-   "line": 15,
+   "line": 11,
    "words": [
     "3. The hook on screen is at most 6 words, landed by 2 s, ",
     "and held for its"
@@ -103288,9 +103447,9 @@
    ]
   },
   {
-   "id": "skills/film-editor/checklists/rough-cut-check.md:21",
+   "id": "skills/film-editor/checklists/rough-cut-check.md:18",
    "file": "skills/film-editor/checklists/rough-cut-check.md",
-   "line": 21,
+   "line": 18,
    "words": [
     "plus 1 s, never under 2 s (price or terms: the longer ",
     "sum). Evidence:"
@@ -103304,9 +103463,24 @@
    ]
   },
   {
-   "id": "skills/film-producer/checklists/plan-check.md:74",
+   "id": "skills/film-producer/checklists/plan-check.md:49",
    "file": "skills/film-producer/checklists/plan-check.md",
-   "line": 74,
+   "line": 49,
+   "words": [
+    "what the client's file must be. Evidence: the camera rows"
+   ],
+   "kinds": "ugc-photo-video",
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/film-producer/checklists/plan-check.md:75",
+   "file": "skills/film-producer/checklists/plan-check.md",
+   "line": 75,
    "words": [
     "- **A regulated client** adds the client's release; the ",
     "check never says"

@@ -2,9 +2,6 @@
 
 Verified: 2026-12-10 (Blender 5.3).
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 Read for: building a timeline in the Video Sequencer: strips,
 retiming, joins, multicam, ripple. Cutting craft itself (rhythm, take
 choice) lives in [video-editing](../video-editing/SKILL.md)
@@ -44,8 +41,9 @@ Not for: cutting craft itself (rhythm, take choice), which is video-editing
 - Rule: a speed change under 0.9 or over 1.1 on dialogue is audible;
   keep dialogue at 100%. [judgment]
 - Slow motion needs frames: a ramp to 50% of 30 fps footage plays 15
-  real frames a second and shows judder. Shoot at 60 fps or higher
-  for 50%, or use optical-flow interpolation outside Blender (see
+  real frames a second and shows judder. Generate at a higher rate, or
+  take a client file already at 60 fps or higher, or use optical-flow
+  interpolation outside Blender (see
   playbook-product.md). [judgment]
 
 ## Joins

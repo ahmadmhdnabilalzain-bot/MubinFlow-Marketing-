@@ -2,13 +2,6 @@
 
 Verified: 2026-12-06
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 A product, person or object must be lifted out of its plate to stand
@@ -24,8 +17,8 @@ destination plate, the framework
 
 1. Choose the matte source, cheapest first:
    - a supplied cut-out or a photograph on a plain sweep (best);
-   - a key from a screen shot for the purpose [S2];
-   - a model's segmentation, read by the blind viewers;
+   - a key from a screen plate generated for the purpose [S2];
+   - a model's segmentation, checked (watching note or blind viewers);
    - hand rotoscoping [S4]: knowledge only, no person does it here.
    Done when the source and the reason are written.
 2. Read the plate: edge contrast, hair, motion blur, glass, steam,
@@ -40,22 +33,23 @@ destination plate, the framework
 5. Remove the old background's colour from the edge (despill or
    decontaminate) and check skin has not gone grey. [S2]
 6. Put the cut-out on three flat backgrounds (black, mid grey, white)
-   and on the real plate. Done when no halo shows on any of them.
+   and on the real plate. Done when the edge measures show no halo on
+   any of them and the watching note (video) reports none.
 7. Measure with the matte-quality numbers at the first, middle, last
    and hardest frames. A moving shot also gets the flicker series.
-8. Mark what the blind viewers still must confirm: hair, hands, fine straps,
-  glass, steam. Frames listed.
+8. Mark what the watching note (video) or blind viewers (still) must
+  confirm: hair, hands, fine straps, glass, steam. Times listed.
 
 ## Decision points
 
 - Hair, fur, motion blur, glass or smoke on a busy plate: a model's
   matte is a draft. Mark `held for machine check`. No person fixes it:
-  if the blind viewers reject it, change the plate or the shot.
+  if that check rejects it, change the plate or the shot.
 - A shiny or transparent product (a kettle, a glass bottle): the
-  matte cannot hold the reflection of the old room; shoot or generate
+  matte cannot hold the reflection of the old room; generate
   it on the final background, or on black for a screen blend.
 - The matte shimmers frame to frame: smooth over time, then lengthen
-  the edge feather by 0.5 px; if it persists, hand fix the worst frames.
+  the edge feather by 0.5 px; if it persists, change the plate or shot.
 - Subject near a frame edge: matte must reach the frame edge, not stop
   short of it.
 
@@ -66,16 +60,16 @@ destination plate, the framework
 - Key from a screen: fits a shot made for it with even light; fails on
   green clothes or hair against spill.
 - Model segmentation: fits a plate with edge contrast and no hair in
-  motion; a draft for the blind viewers.
+  motion; a draft until checked.
 - Hand roto: not a route here; change the shot.
-Near alternative: a new take or the client's own new footage on the
-final background; fits a shiny or
+Near alternative: a new generated take, or a file from the client on
+the final background; fits a shiny or
 transparent product whose old-room reflection no matte removes.
 
 ## Quality gate
 
 Edge numbers pass at the hardest frame; no coloured fringe; no old
-background pixels past the edge at 200 per cent zoom; the result sits
+background pixels past the edge by measure; the result sits
 on the real plate, not only on grey.
 
 ## Output
@@ -95,5 +89,4 @@ row in the `composite-pass`.
 ## Effort
 
 A supplied cut-out placed: 30 minutes. A still shot, model matte
-checked: 1 to 2 hours. Hand roto of a 5-second shot of one person:
-2 to 4 hours or more with hands and hair. [judgment]
+checked: 1 to 2 hours.

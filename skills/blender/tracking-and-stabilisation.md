@@ -2,9 +2,6 @@
 
 Verified: 2026-12-10 (Blender 5.3).
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 Read for: the Movie Clip Editor: 2D stabilisation, point tracks,
 camera and object solves, and placing 3D or titles into live
 footage. The engine refuses `fix` (stabilising); a stabilised clip is
@@ -39,8 +36,8 @@ Rules:
 1. Stabilise location first; add rotation only if the horizon visibly
    rocks. Slow minor sway is often better left in [S38].
 2. Zoom budget: 5 to 8% is invisible; above 12% resolution loss shows
-   on 1080p from a 1080p source. Shoot at 4K (a camera setting) for
-   a stabilised 1080p film; do not generate or upscale to 4K for it.
+   on 1080p from a 1080p source. A client file that is already larger
+   gives that room; never ask for, generate or upscale to 4K for it.
    [judgment]
 3. Never stabilise a shot that is already locked; it adds a robotic
    float.
@@ -98,7 +95,7 @@ Rules:
 
 ## Quality gate
 
-Solve error recorded; zoom percentage recorded; five sample frames
-compared against the plate for slide; any CG object checked on its
-first, last and fastest-move frames. "Sticks" and "feels
+Solve error recorded; zoom percentage recorded; slide against the plate
+measured in code; the watching note read for any CG object at its first,
+last and fastest moves. "Sticks" and "feels
 stable" are `viewer-or-check`.

@@ -2,9 +2,6 @@
 
 Verified: 2026-12-14
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 ## Trigger
 
 A subject must be cut out of a plate (a screen shot or not) and placed
@@ -26,7 +23,8 @@ in a scene, and the first key or cut-out is not good enough. Read
    a still region; loose hair on the final background.
 6. Place it: light wrap, spill and grain (`relight-with-depth.md`,
    `frameworks/grain-sharpness-and-colour-match.md`).
-7. Apply by reading `scripts/comp-check.mjs spill r g b` on three edge pixels of
+7. Check spill by running `scripts/comp-check.mjs spill r g b` on three edge
+   pixels of
    the worst frame; a result above 0.02 is a fail.
 8. Hand in the matte, the comp, the pass row and the log.
 
@@ -37,8 +35,8 @@ in a scene, and the first key or cut-out is not good enough. Read
   from a model.
 - Model matte plus fix: hair or motion blur on a plain background;
   check the licence today and the worst frame, not the best.
-- Near alternative: re-shoot on a screen; right when the shoot day
-  exists and the shot is a hero.
+- Near alternative: generate the subject on a screen colour; right when
+  the shot is a hero.
 
 ## Quality gate
 

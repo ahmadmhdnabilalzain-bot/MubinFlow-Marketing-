@@ -1,14 +1,10 @@
-skills/film-producer/playbooks/plan-a-hero-film.md	154	8ae5661ade40	104e09ad1ee2	1	Plan a flagship film: spine, look, shots, versions, launch date.
 skills/film-producer/playbooks/plan-a-multi-shot-action-film.md	105	e24072eace96	-	0	Lay out nine-shot action films so the editor can cut.
 skills/film-producer/playbooks/plan-the-deliverables.md	134	c89bd42d6483	-	0	List every file, length, language and shape before paid calls.
 skills/film-producer/playbooks/previs-and-storyboard.md	172	2dd64bfaa655	-	0	Prove costly sequences with free boards, animatic or blockout first.
 skills/film-producer/playbooks/qc-time-and-technical-rejection.md	200	bffd5da0e24d	a185acad13f9	2	Time the QC window and recover from a technical rejection.
-skills/film-producer/playbooks/review-gates.md	111	26cb7aec2fce	20a41a6b8880	2	Place client gates before spend and review generated attempts.
 skills/film-producer/playbooks/scope-a-brief-to-the-estimate.md	130	eb402672b723	74b2daf2d7d6	2	Count steps, not files, against the estimate for big briefs.
 skills/film-producer/playbooks/storage-and-disclosure.md	148	d5e5f944b2e2	-	0	Size storage, checksum copies, plan paid and AI disclosure rows.
-skills/film-producer/playbooks/write-the-production-plan.md	169	04981422541c	6a73670ed9e6	1	Write and self-check the plan before any paid call.
 skills/film-producer/sources.md	583	dcf0694b256f	c6d9c548a471	0	Holds the dated sources behind the producer's figures.
-skills/film-producer/templates/production-plan.md	140	0b11b3cccc16	dbff45da5c91	1	Gives the production plan its fixed fields and tables.
 skills/film-producer/tools.md	172	28dae05ced50	7fe696cd4ba8	2	Say what each tool can do for a shot row.
 skills/film-producer/uae.md	139	463cff9cd418	-	0	Apply UAE scope, permits, calendar, language and light to plans.
 skills/gemini/SKILL.md	95	af311e3362ad	-	0	Sets what Gemini is for: describing finished films only.
@@ -101,7 +97,6 @@ skills/graphic-designer/frameworks/screens-at-distance.md	156	11065de21851	26483
 skills/graphic-designer/frameworks/sector-fmcg.md	134	54fb98a6a9e9	eb9c99558239	1	design packs and retail banners that shoppers recognise
 skills/graphic-designer/frameworks/sector-government.md	145	f97d368eec02	10f35a2284e1	1	apply an entity identity manual without altering it
 skills/graphic-designer/frameworks/sector-hospitality.md	135	c15dd1e1fe49	656f6f83619e	1	sell a stay with honest scenes and menus
-skills/graphic-designer/frameworks/sector-luxury.md	131	f165819151a2	eb0d5a47a8d7	1	keep luxury layouts restrained and gifting-ready
 skills/graphic-designer/frameworks/small-screen.md	100	42f485c9a7ff	-	0	compose for a phone and test at 360 px
 skills/graphic-designer/frameworks/stock-look.md	70	4932436562b2	-	0	reject images any rival could run unchanged
 skills/graphic-designer/frameworks/studied-cards.md	175	001f859795e6	751a6bb6dad8	1	judge small printed pieces against studied cards
@@ -143,3 +138,8 @@ skills/graphic-designer/library/f1/share-image-matrix.md	90	58d7ba6a90e2	8396db0
 skills/graphic-designer/library/f1/slide-design.md	93	25de2e1eec46	573adef1355f	1	structure decks with one idea per slide
 skills/graphic-designer/library/f1/stickers.md	86	ba8366f0eb8b	6d61cd4179c7	1	make sticker packs within messenger limits
 skills/graphic-designer/library/f1/tools-canva-depth.md	86	ca1d08d83975	a50572dc26ea	2	specify Canva templates for a client's staff
+skills/film-producer/playbooks/plan-a-hero-film.md	155	41deef67b62c	275138cfa8c5	2	Planning a flagship 45 to 60 second hero film.
+skills/film-producer/playbooks/review-gates.md	111	f104af4dc886	ab088033b148	1	Client review gates and attempt triage for generated films.
+skills/film-producer/playbooks/write-the-production-plan.md	169	5d68c1dc8507	d811261084e3	3	Steps to write a production plan before paid calls.
+skills/film-producer/templates/production-plan.md	140	ddf1dc8cc406	ae87a6fd6832	1	The production-plan template and its fields.
+skills/graphic-designer/frameworks/sector-luxury.md	132	627a02dd9f44	9f0fdaba32a9	1	Design craft for luxury and mass-premium brands.

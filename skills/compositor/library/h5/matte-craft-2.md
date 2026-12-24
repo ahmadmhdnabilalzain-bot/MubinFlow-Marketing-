@@ -2,9 +2,6 @@
 
 Verified: 2026-12-14
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 When you need X, read from the line of Y:
 - Green or blue on the edge of a subject: "Despill".
 - A key with holes inside or a soft rim: "Core and edge mattes".
@@ -33,7 +30,7 @@ screen channel; it must not change tones that were never spilled [S7213]
   subject itself: sample hair or skin, not a mid grey [S7213].
 - Depart when: the subject is green or yellow-green (a lime shirt, a
   plant, a mint pack). No limit works; mask that region out of the
-  despill, or reshoot the colour.
+  despill, or generate the colour anew.
 - Trap: a despill is a colour change. Judge it on the clean tones
   (shirt, product) as well as on the edge.
 - Ran here: numbers below, a pixel row of skin tone (0.55, 0.38, 0.30)
@@ -83,8 +80,8 @@ One key rarely fits the inside and the rim of a subject. Split them.
   the delivered resolution otherwise. Turn motion blur on so the edge
   matches the plate; set the shutter to the plate's (see
   `camera-match.md`).
-- Check: play the matte against the plate at half speed. Look for edge
-  chatter (edge moves with no subject move) and for pops at key frames.
+- Check: measure the matte against the plate for edge chatter (edge moves with
+  no subject move) and pops at key frames.
   `frameworks/matte-quality.md` gives the measures.
 - Depart when: a shot has 100 frames and a moving person with loose
   clothes: try the model first (`ai-matting.md`), then fix by hand.
@@ -120,8 +117,8 @@ One key rarely fits the inside and the rim of a subject. Split them.
 - Fits a locked camera and a simple shape (a product, a door): roto
   with few shapes. Not a model; it adds edge noise.
 - Does not fit: hair against a busy background. No method gives a
-  clean matte; ask for a reshoot or choose another plate
+  clean matte; generate a new plate or choose another one
   (`playbooks/when-not-to-composite.md`).
 - Does not fit: a screen that is crumpled or lit unevenly beyond 1
-  stop. Fix the lighting, or accept a model route.
+  stop. Generate a new plate, or accept a model route.
 - The guidance is the profession's practice, not a standard.

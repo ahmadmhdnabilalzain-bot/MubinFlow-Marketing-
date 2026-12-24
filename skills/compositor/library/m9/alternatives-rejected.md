@@ -2,9 +2,6 @@
 
 Verified: 2026-12-14
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 When you need X, read from the line of Y:
 - Write the rejected routes into a pass: "Rule" and "The block".
 - Judge a pass someone else wrote: "Review".
@@ -22,7 +19,8 @@ block to the pass (`templates/composite-pass.md` holds the rest).
 Rule: for every pass, list the two nearest routes you did not take, each
 with the one fact that decided against it. The fact is a number, a limit,
 a licence line or a client rule, not a taste.
-Start: choose from the list "composite, regenerate, reshoot, do nothing"
+Start: choose from the list "composite, regenerate, ask for another
+file, do nothing"
 (`playbooks/when-not-to-composite.md`), then the method inside the route
 (key, roto, AI matte, clean plate, track, 3D).
 Depart when: the pass has one route only because the client's file

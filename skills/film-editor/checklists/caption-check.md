@@ -2,13 +2,9 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Use before a caption layer or a sidecar file is signed. Each item: pass,
-fail or not checked, with its input. A caption you did not look at in a
-render is `not checked`.
+fail or not checked, with its input. A caption with no watching note or
+cropped Arabic still from a render is `not checked`.
 
 ## Do these first (Arabic)
 
@@ -20,7 +16,7 @@ render is `not checked`.
 - Muted, the captions carry the message (item 23, [sound
   off](../frameworks/sound-off.md)).
 - The digit pass, before anything else is read: read the brand sheet's
-  digit family for each language; apply by reading
+  digit family for each language; apply it by running
   `scripts/caption-digits.mjs <file>` (it lists every digit, every
   separator and every cue, and exits non-zero on mixed digits or mixed
   Latin and Arabic signs); convert the file, not the note, and log it
@@ -69,7 +65,7 @@ render is `not checked`.
     its direction; where it flips, the run is one isolate [S18].
 13. Punctuation sits on the correct side: the Arabic comma and question
     mark at the line's left end as read; a full stop does not jump to the
-    wrong edge [judgment]. Look at each in the render.
+    wrong edge [judgment]. Ask the watching note about each.
 14. The font has every glyph used (shadda and other marks included) and
     is licensed for the use; no fallback font in the render.
 15. No letter animated alone; a word or line moves as a unit.

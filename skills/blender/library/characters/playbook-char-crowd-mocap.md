@@ -1,19 +1,16 @@
 # Playbook: captured motion and crowds
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 Read: 2026-12-13; method from the character files, not yet run end
 to end; its steps were spot-tested with the bpy 5.3.1 module [S755].
 
 Read in full 2026-12-14: arithmetic re-done (600 frames at 45 s is 27,000 s,
-7.5 h, USD 8.18, USD 9.81 with 20 per cent, AED 36) and the three-layer
+7.5 h, USD 8.18, USD 9.81 with 20 per cent, AED 37) and the three-layer
 overlay line re-run on FFmpeg 6.1.1; no capture was run (MediaPipe and the
 retarget tools are third-party code, read not executed).
 
 Read for: a human-scale scene (a pop-up, a queue, a market) with a
-few hero people and many extras, using motion from a filmed
-performer. Files used: [mocap](character-mocap-retarget.md),
+few hero people and many extras, using motion from a video the client
+sends. Files used: [mocap](character-mocap-retarget.md),
 [crowds](character-hair-cloth-crowds.md),
 [modelling](character-modelling-retopo.md).
 
@@ -28,8 +25,9 @@ do not (LEDGER 4gx).
 
 ## Trigger
 
-A scene description, a count of people, the camera plan, and a
-performer who agrees in writing to be filmed. Refuse any real
+A scene description, a count of people, the camera plan, and the
+client's video of a performer who consents in writing to this use. Refuse any
+real
 person's likeness on the characters, and a film of a performer who
 has not agreed.
 
@@ -40,7 +38,7 @@ has not agreed.
    character-hair-cloth-crowds.md).
 2. **Source characters.** Invented figures from the MPFB base
    or the studio's own, with no free-library asset; vary by clothes and hair.
-3. **Capture.** Film the performer by the recording rules in
+3. **Capture.** Check the client's video against the needs in
    [character-mocap-retarget.md](character-mocap-retarget.md); run
    MediaPipe pose [S733]; clean, foot lock, loop.
 4. **Retarget and bake** to the rig; save actions in the NLA [S727].
@@ -74,8 +72,8 @@ delivery size; consent on file; tool licences listed.
 
 An invented 20-second film for Rimal Roastery (fixture client): the
 December gifting pop-up, 60 shoppers, eight of them hero figures
-taking bags from a gift wall, the rest as walking extras. A staff
-member agrees in writing to be filmed for the walk and the "pick up
+taking bags from a gift wall, the rest as walking extras. The client
+sends a video of a consenting staff member for the walk and the "pick up
 a bag" gesture.
 - 1920 x 1080, 30 fps, 600 frames, Cycles at an example 45 seconds a
   frame: 27,000 s, 7.5 hours, USD 8.18 on an L40S, plus 20 per cent

@@ -878,3 +878,15 @@ Line numbers are those of the text as read.
 - skills/cro-specialist/playbooks/wireframe-and-component-rules.md, line 130.
   Said: footer links and toolbars from 24 px. Now: 44 px on a phone. Why: the
   page's own phone target.
+
+## Read whole again after the picture and film rules
+
+- skills/elevenlabs/audio-isolation-and-effects.md
+  lines 64 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/elevenlabs/dialogue.md
+  lines 86 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/elevenlabs/judging-output.md
+  lines 38 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.

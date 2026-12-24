@@ -18,8 +18,8 @@ pages read give tier names (480p, 720p, 1080p, 4k; 1k, 2k, 4k), and
 no page read states the pixel size of a tier. The host's
 list must supply it. Choose the smallest tier the host's list says
 reaches the master; a film never takes a 4k tier, even when asked
-(5ay), and a still takes one only when the client's brief asks for 4K
-in writing. If the host gives no sizes, take the tier named
+(5ay), and a still takes one only for print, or a crop that truly needs it,
+with the reason on the job. If the host gives no sizes, take the tier named
 for the master (1080p for a 1080 x 1920 clip) and record the
 measured size from the analysis. Never take a tier above it unless
 the ceilings file requires it.
@@ -130,5 +130,5 @@ rest.
   stricter and say so on the sheet.
 - Never set a field because it exists: `style_strength` does nothing
   today, so setting it only suggests control the model does not give.
-- Never read a vendor page at run time: this file is read by the lead
-  on the date above and carries the date to the sheet.
+- Never read a vendor page at run time: the lead read the vendor pages on the
+  date above, and the sheet carries that date.

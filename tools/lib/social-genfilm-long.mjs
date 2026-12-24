@@ -176,10 +176,10 @@ export async function jobWaves(film, parallel = 4) {
     scenes: [] }, shots: [], sheet: emptyContinuity(), film: takes,
   needs: [], gaps: [] };
   const guard = { registry: [], estimate: () => 1,
-    request: (s) => ({ model: 'happy_wan', mode: s.chain ? 'i2v' : 't2v',
+    request: (s) => ({ model: 'happy_wan', mode: 'i2v',
       fields: { duration: s.seconds, ratio } }),
     need: (s) => ({ shot: s.id, seconds: s.seconds, ratio,
-      needs: [s.chain ? 'image-to-video' : 'text-to-video'] }) };
+      needs: ['image-to-video'] }) };
   const r = batchPlan(board, guard, { parallel });
   if (!r.ok) return { faults: [r.message] };
   return { waves: r.waves, jobs: r.jobs.length };

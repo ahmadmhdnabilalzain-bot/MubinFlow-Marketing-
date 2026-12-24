@@ -1,9 +1,5 @@
 # Checklist: reviewing a composite
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 For the compositor's own second look, and for a read of another's
 pass. Each item passes or fails on evidence; a failure names its
 frame.
@@ -17,7 +13,7 @@ frame.
 - [ ] The inserted thing is neither sharper nor cleaner than the shot.
 - [ ] The first frame and the cover frame are right.
 
-## Frame by frame at 100 per cent
+## At 100 per cent: watching note (video) or blind viewers (still)
 
 - [ ] Edge strip: no halo, dark edge or colour fringe, on the real
       plate.

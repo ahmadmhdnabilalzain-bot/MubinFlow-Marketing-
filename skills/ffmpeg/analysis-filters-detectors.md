@@ -2,10 +2,6 @@
 
 Verified: 2026-12-13. Every `sh` block ran on the [test bench](test-bench.md).
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read for: checking a film for black frames, freezes, silence, scene
 changes and clipped levels, with filters that print their findings.
 
@@ -158,8 +154,8 @@ against the filter manual [S13901].
   so one dead channel can hide; check with `astats=metadata=1`.
 
 Trap: treating a detector's log line as a verdict. It is a
-candidate time: open the frame at that time
-(stills-and-contact-sheets.md).
+candidate time: ask the watching note about that time, or measure it in
+code.
 
 ## Choosing
 
@@ -173,5 +169,5 @@ candidate time: open the frame at that time
   a phone speaker.
 - Final gate on every delivery: all three in one pass against the
   expected list; not one detector per run.
-- Near alternative: a viewer's scan of a contact sheet finds faults
-  no detector names, such as a wrong logo; use both on a paid job.
+- Near alternative: the watching note finds faults no detector names,
+  such as a wrong logo; use both on a paid job.

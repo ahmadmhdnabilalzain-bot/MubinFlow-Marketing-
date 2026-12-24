@@ -2,9 +2,6 @@
 
 Verified: 2026-12-10 (engine note read the same day).
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 Read for: brand films, testimonials, interviews and event films shot
 on a camera. Example client: Daleel Home Care, a 60-technician
 maintenance firm; a 90-second testimonial of an annual-contract
@@ -36,12 +33,13 @@ licence record.
    (constant or variable), resolution, codec, camera, audio
    channels. Done when the log has no unknown field and any variable
    rate is flagged (vse-proxies-sync-framerates.md).
-2. **Check the plate.** Sample a frame from every clip: exposure,
+2. **Check the plate.** Read every clip's watching note and code
+   figures: exposure,
    noise, shake, focus. Mark clips that need a stabilise or a
    denoise pass; those go to a separate job first
    (tracking-and-stabilisation.md). Done when each clip is
-   `ready`, `pass needed` or `reshoot`.
-3. **Sync** sound to picture by transcient, check at start and end
+   `ready`, `pass needed` or `another file needed`.
+3. **Sync** sound to picture by transient, check at start and end
    (sound-in-blender.md).
 4. **Assemble** the selects on the timeline from the cut list by
    frame, one timeline, one rate. Done when the timeline duration
@@ -57,7 +55,8 @@ licence record.
    across time; `dip` for chapters. No `whip` in a testimonial.
 8. **Grade**: balance exposure and white balance per clip first,
    then match clips, then a film look (colour-ocio-aces.md). Skin:
-   check the face in the sample frame against the reference; a look
+   check the skin figures and the watching note's report of the face; a
+   look
    that turns skin orange is reduced, since protection is not
    built.
 9. **Layers**: names, lower thirds, logo end card as layers made
@@ -71,8 +70,9 @@ licence record.
 - **Two-camera interview**: reframe one 4K camera for the close and
   use the second for the wide; switch on a thought or a gesture, not
   on a timer. [judgment]
-- **A noisy low-light plate**: reshoot if possible; else a denoise
-  job; never cover it with grain, which adds noise.
+- **A noisy low-light plate**: ask the client for a better file if they
+  have one; else a denoise job; never cover it with grain, which adds
+  noise.
 - **Handheld shake**: if the shake is part of the idea, keep it;
   else a stabilise pass costs a zoom of 5 to 8%.
 - **A client who is camera-shy**: more B-roll and a tighter edit;
@@ -80,8 +80,9 @@ licence record.
 
 ## Quality gate
 
-Every cut is on the cut list; grade matches across clips on three
-sample frames; faces are not orange; lower thirds are inside the
+Every cut is on the cut list; grade matches across clips by the code
+colour figures; the watching note reports no orange face; lower thirds
+are inside the
 safe zone; sound under the destination's loudness target
 (video-editing `loudness-standards.md`); consent and licences on
 file (compliance). Look and feel: `viewer-or-check`.
@@ -112,8 +113,8 @@ Deepened 2026-12-14.
 
 - Two cameras for an interview: reframe the 4K close from one and
   use the second for the wide; switch on a thought, not a timer.
-- A noisy low-light plate: reshoot; else denoise; never add grain
-  over it.
+- A noisy low-light plate: ask for a better file; else denoise; never
+  add grain over it.
 - Handheld shake that is part of the idea: keep it; otherwise
   stabilise at a 5 to 8% zoom cost (tracking-and-stabilisation.md).
 - Titles or 3D into the plate: camera solve and the compositor

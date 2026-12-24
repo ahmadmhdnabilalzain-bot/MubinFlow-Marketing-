@@ -2,10 +2,6 @@
 
 Verified: 2026-12-13. Every `sh` block ran on the [test bench](test-bench.md).
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read for: the check a senior runs on every file before it leaves for a
 client or a platform, and what the agent can and cannot say about it.
 
@@ -24,7 +20,7 @@ person. No agency step waits for a person [judgment].
   format, size, SAR, frame rate and count, duration, colour tags, GOP
   spacing, audio codec, rate and layout, loudness (integrated, true
   peak, range), black, freeze and silence detections, caption times,
-  file size and bit rate, sampled frames.
+  file size and bit rate.
 - Judged: whether it looks and sounds good; the shaping and reading
   order of Arabic (the Arabic gate); lip sync; the feel of a transition;
   whether a crop kept the subject; brand colour fidelity beyond a
@@ -69,9 +65,8 @@ The first command makes a stand-in output so the block runs on its own.
    the video length.
 7. Detectors: no unexplained black, freeze or silence
    (analysis-filters-detectors.md).
-8. Frame grabs at the first frame, the middle, the end and at each
-   caption and logo time: present, not blank (stills-and-contact-
-   sheets.md).
+8. At the start, middle, end and each caption and logo time: not blank
+   by `signalstats`, and caption and logo present in the watching note.
 9. File size and bit rate under the platform's ceilings
    (platform-handoff.md).
 10. The spec checker prints PASS (see [scripts](scripts/readme.md)).
@@ -102,7 +97,7 @@ verdict (pass, fail, held for viewer). Example:
 ```text
 Loudness: ebur128 on out.mp4: I -14.0 LUFS, TP -1.6 dBTP. Target -14,
   ceiling -1. Pass.
-Arabic caption: frame grab at 1.0 s present, shaping not judged.
+Arabic caption: cropped still at 1.0 s present, shaping not judged.
   Held for the Arabic gate.
 ```
 

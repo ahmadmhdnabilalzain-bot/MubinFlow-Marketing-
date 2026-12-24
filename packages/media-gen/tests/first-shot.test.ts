@@ -83,15 +83,17 @@ describe("the gate: every refusal names what is missing", () => {
       const g = gate();
       for (const o of [{ model: "gpt-image-2.6-sunburst" },
         { model: "gemini-nano-banana-2.1" },
-        { kind: "film-from-words", provider: "higgsfield",
-          model: "bytedance/seedance-2.5/text-to-video" },
+        { kind: "film-from-still", provider: "higgsfield",
+          model: "bytedance/seedance-2.5/image-to-video",
+          references: ["still-one"] },
         { kind: "film-from-still", provider: "higgsfield",
           model: "alibaba/happy-wan-prime/image-to-video" }]) {
         expect(said(await g.admit(CLIENT, spec(o))), JSON.stringify(o))
           .toMatch(/not an allowed (picture|video) model/);
       }
-      expect((await g.admit(CLIENT, spec({ kind: "film-from-words",
-        provider: "higgsfield", model: "muse_video_2_0" }))).ok).toBe(true);
+      expect((await g.admit(CLIENT, spec({ kind: "film-from-still",
+        references: ["still-one"], provider: "higgsfield",
+        model: "muse_video_2_0" }))).ok).toBe(true);
     });
   it("refuses a route that is not the best one (4db)", async () => {
     const g = gate({ best: () => ({ provider: "openai",

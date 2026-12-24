@@ -1,21 +1,16 @@
 skills/blender/eevee-and-layer-settings.md	190	5e55e1790d37	f7177c3819ae	1	Set EEVEE samples, shadows and view layers from measured tables
 skills/blender/effect-and-modifier-reference.md	299	7271a337f6b6	51e93cdeb7dc	1	Look up modifier and compositor effect names and inputs
 skills/blender/encoding-and-colour-settings.md	161	bddc39027732	-	0	Set encoder, pixel format and colour tags for Blender output
-skills/blender/engine-support.md	97	ef31889d13be	cf43dcefd595	2	See which edits the engine builds and which need Blender
 skills/blender/headless-troubleshooting.md	153	56fe5cd13085	-	0	Diagnose a Blender run that fails without a screen
-skills/blender/judging-a-finish.md	136	809736eb63ac	63051ff7e399	3	Judge a rendered finish on stills and numbers before passing
 skills/blender/lens-and-finish-effects.md	140	bc43875376fa	-	0	Add bloom, grain, vignette and lens effects in measured amounts
 skills/blender/library/characters/character-grease-pencil-2d.md	178	6bfb06a64f8b	-	0	Draw and animate flat two-dimensional characters with Grease Pencil
 skills/blender/library/characters/character-hair-cloth-crowds.md	263	3cf9934db970	7b93d5a4fbab	1	Cost hair, cloth and crowd work before promising a character
-skills/blender/library/characters/character-lipsync.md	197	bf9215a1cb45	d92dcd31e612	5	Turn supplied speech into timed mouth shapes on a rig
 skills/blender/library/characters/character-looks-photoreal.md	170	676b298c35a9	6d34d5fe2d11	3	Know what a realistic human look needs and its limits
 skills/blender/library/characters/character-looks-toon-npr.md	207	f9a656b8e7e5	-	0	Shade cartoon characters with outlines and flat colour bands
-skills/blender/library/characters/character-mocap-retarget.md	216	603cefc4cdd2	8af7ed9ff9d2	1	Move licensed motion capture onto another character skeleton
 skills/blender/library/characters/character-modelling-retopo.md	221	d3d95c10c7a5	fd0aad31e6dd	1	Prepare a character mesh so that it bends cleanly
 skills/blender/library/characters/character-rigging-skinning.md	260	d353e2871ff3	-	0	Build a skeleton and weights and test the poses
 skills/blender/library/characters/index.md	58	7c17670ae089	43ac1a8652aa	1	Route a character request to the right study and playbook
 skills/blender/library/characters/playbook-char-2d-mixed.md	81	69fceff74272	-	0	Run a flat character over three-dimensional or filmed backgrounds
-skills/blender/library/characters/playbook-char-crowd-mocap.md	87	2eb121fd030d	-	0	Fill a scene with repeated animated people from licensed motion
 skills/blender/library/characters/playbook-char-lipsync-talker.md	94	4608f093df19	-	0	Deliver a talking character from a checked voice track
 skills/blender/library/characters/playbook-char-mascot-3d.md	108	9d67ad1e67df	-	0	Build and animate a brand mascot from a supplied model
 skills/blender/library/characters/playbook-char-toon-anime.md	79	2f51b7e59d5e	116eca1629fb	1	Deliver a cel-shaded character shot and check its lines
@@ -33,13 +28,9 @@ skills/blender/library/vehicles-action/speed-cues-and-camera.md	152	8e4f85a0dea5
 skills/blender/library/vehicles-action/vehicle-materials-lighting.md	126	ae26fa6bba4c	-	0	Shade paint, glass and tyres and light them like adverts
 skills/blender/library/vehicles-action/vehicle-modelling-rigs.md	131	229fab5ec03f	0723260701d0	1	Rig a supplied vehicle so wheels and steering behave
 skills/blender/library/vehicles-action/vehicle-motion-paths.md	126	ad4c412b8f67	cccc54f124f9	1	Drive a vehicle along a curve with matched wheel spin
-skills/blender/playbook-3d-routes.md	141	f8e6f99ce364	5cfe7b99a23f	1	choose turntable, gem macro or tower routes from a supplied model
 skills/blender/playbook-city-and-environment.md	207	8d7c6f5ebc4c	-	1	Run a city or landscape flythrough from brief to delivery
-skills/blender/playbook-creator.md	102	b6675401d657	-	0	Edit a creator's own footage in the video sequence editor
 skills/blender/playbook-generated.md	118	d22498e9010b	d38afa331a3f	1	Finish generated pictures and clips inside Blender with disclosure
-skills/blender/playbook-live-action.md	120	274e29178e35	42b370390032	1	Cut filmed footage with tracking, grade and titles
 skills/blender/playbook-motion-led.md	102	ee0f53721ce1	-	0	Build a motion graphic piece where type leads the film
-skills/blender/playbook-product.md	116	08434e207a49	5d77c56654c6	2	Render a supplied product model as a short advert
 skills/blender/python-headless.md	162	1c879ebaeaf8	-	0	Write Blender scripts that run without a screen reliably
 skills/blender/python-recipes.md	172	f770c16740a5	dee1f592a9c8	2	Copy tested script patterns for common Blender jobs
 skills/blender/render-engines-and-cost.md	132	1bb6fea8f363	-	0	Choose a render engine and price the render hours
@@ -60,8 +51,6 @@ skills/blender/three-d-marketing.md	123	f93bd7245787	5a4661311923	1	Plan a three
 skills/blender/three-d-materials.md	216	c2f14554b8e2	-	0	Build shader materials and check them under light
 skills/blender/three-d-modelling.md	208	26f3962b3bb2	7902244246fa	1	Prepare and check geometry for tests and supplied models
 skills/blender/three-d-simulations.md	259	ab860b2c8b46	4a94072f49a5	2	Choose and bake cloth, rigid body and fluid simulations
-skills/blender/tracking-and-stabilisation.md	101	39c7ac1ebf33	-	0	Track filmed footage and steady or attach elements to it
-skills/blender/vse-cutting.md	115	b5fd090f8874	9951f6014914	3	Cut, ramp and join strips in the sequence editor
 skills/blender/vse-proxies-sync-framerates.md	74	7234bd921aa3	-	0	Use proxies and keep sound in step across frame rates
 skills/blender/vse-versus-resolve-premiere.md	94	26e0eb747f39	13b38ca98b24	1	Say what the sequence editor lacks and the answer to it
 skills/blender/website-product-hero-scene.md	110	a26591acfebe	d164921a465a	0	Render a looping product scene for a website header
@@ -108,3 +97,14 @@ skills/business-kit-designer/library/f2/colour-and-proofs.md	138	8e33cfe18bef	5f
 skills/business-kit-designer/library/f2/finishes-reference.md	105	6e33d7b4a06d	05cfebdce295	1	Set line sizes and pass order for print finishes
 skills/business-kit-designer/library/f2/imposition.md	122	b220d5481843	ce21bd9db363	1	Fit items on press sheets and prepare imposable files
 skills/business-kit-designer/library/f2/index.md	57	cbcade3d0c11	-	0	Route print production questions to the right file
+skills/blender/engine-support.md	98	88d8a71bfdac	-	0	What the finishing engine builds, refuses and works around.
+skills/blender/judging-a-finish.md	136	44d33a3ee70b	-	0	How to review and score a finished Blender render.
+skills/blender/library/characters/character-lipsync.md	202	78d7d4c13288	32a9bcbebed8	2	Lip sync of invented characters to ElevenLabs voice, English and Arabic.
+skills/blender/library/characters/character-mocap-retarget.md	216	66758718984d	-	0	Motion capture, retargeting and cycles for invented characters.
+skills/blender/library/characters/playbook-char-crowd-mocap.md	88	db76718a2d10	aa0dd5c4938c	1	Captured motion and crowd scene playbook with worked example.
+skills/blender/playbook-3d-routes.md	142	b7cae3d97d90	-	0	Turntable, jewellery macro and tower reveal playbook.
+skills/blender/playbook-creator.md	100	52fb5f564992	0e4284e33147	1	Vertical creator-style film playbook with captions.
+skills/blender/playbook-live-action.md	124	26f34708d8f1	179522729d57	1	Playbook for finishing filmed brand films.
+skills/blender/playbook-product.md	117	26226a352517	b075125a01a2	1	Playbook for a product film with 3D, client or generated shots.
+skills/blender/tracking-and-stabilisation.md	101	fe81aa6b01b3	-	0	2D stabilising, point tracks and camera solves.
+skills/blender/vse-cutting.md	116	61b485e40a85	-	0	Building and retiming a timeline in Blender's Video Sequencer.

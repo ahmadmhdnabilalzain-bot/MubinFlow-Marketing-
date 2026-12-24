@@ -23,8 +23,8 @@ overrides every level here.
    ([Arabic](../../frameworks/typography-arabic-latin.md) is a separate craft;
    the Arabic editor checks the script).
 3. **Music.** Brief by feeling, tempo (beats per minute), instrument
-   palette and what it must not sound like. Decide the rights route
-   first: commissioned, library or generated; each has a different
+   palette and what it must not sound like. Decide the rights route first:
+   commissioned or licensed; each has a different
    buyout and a different timeline.
 4. **Sound effects and ambience.** Real sounds that sell the place or
    product; leave room under speech.
@@ -68,7 +68,7 @@ overrides every level here.
 
 `ffmpeg` with the `ebur128` filter measured a 10-second 440 Hz test
 tone: −21.8 LUFS integrated, true peak −18.1 dBFS; `loudness -21.8
--12` then gave the gain to −23 (−1.2 dB). See the
+-18.1` then gave the gain to −23 (−1.2 dB). See the
 [ffmpeg](../../../ffmpeg/SKILL.md) pack. A real mix is measured by code
 and heard by the listening tool.
 
@@ -90,9 +90,8 @@ the idea" for sound-off social, where the picture and captions carry.
   week-long social run. Nearest alternative: library.
 - **Library track.** Fits fast, cheap, many cuts; not a distinctive
   asset, because another brand can license it.
-- **Generated music.** No client piece carries it before the agency
-  has ElevenLabs' Scale plan (terms read 24 December 2026: Free to Pro
-  are for individual use); film, TV and radio need enterprise terms.
+- **Generated music.** No client piece carries it: the bed is closed for client
+  work.
 - **Client's own voice file.** Fits a real accent; we hire no voice
   actor. **Synthetic voice** (designed
   or library) fits quick variants; no real voice is cloned.

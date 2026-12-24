@@ -652,3 +652,9 @@ Line numbers are those of the text as read.
   included unless the buyer's sheet asks otherwise."; now "cinema included; a
   sheet that asks for 4K is told we do not supply it (5ay).". Why: films 720p
   or 1080p only, no 4K; contradicts L11.
+
+## Read whole again after the picture and film rules
+
+- skills/creative-director/frameworks/ad-format-library.md
+  lines 49, 72 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.

@@ -62,8 +62,8 @@ and how to take it in without moving the locked picture.
 
 The voice changer (speech to speech) keeps the timing and emotion of a
 recording and puts it in another voice [S14904]. Use it when a real
-performance already has the right pace, for example a scratch track read
-by the director or a dub actor. Never put a recitation of scripture
+performance already has the right pace, for example a recording the client
+sends. Never put a recitation of scripture
 through it. It has a `remove_background_noise` option that applies the audio
 isolation model to the input [S14904]; leave it off for a clean studio
 take, because isolation can touch the breath and the consonants.
@@ -81,7 +81,7 @@ vendor's history is not sent.
   for a dialect; no generated voice speaks Emirati dialect in an ad. The
   line passes the Arabic gate before a lock; see [arabic and
   gulf](../../elevenlabs/arabic-and-gulf.md).
-- A voice that resembles a real person needs the consent and rights in
+- No voice may resemble a real person; see
   [terms and rights](../../elevenlabs/terms-and-rights.md); a recitation
   of scripture is never generated (see
   [sacred script](../playbooks/sacred-script-in-frame.md)).

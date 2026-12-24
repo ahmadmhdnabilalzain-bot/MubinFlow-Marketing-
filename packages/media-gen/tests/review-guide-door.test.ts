@@ -4,7 +4,8 @@ import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { injectGate, openGate } from "../../../tools/lib/pre-make.mjs";
 import { planFalOp, runFalOp } from "../src";
 import { standInRecords } from "../../../tools/lib/guide-gate.mjs";
-import { CLIENT, falQueue, request, rig, sheet } from "./kit";
+import { CLIENT, falQueue, request, rig, sheet, still }
+  from "./kit";
 
 const context = (http: unknown) => ({ client: CLIENT,
   planId: "plan-call-1", key: "id:secret", http, timeoutMs: 60_000,
@@ -23,9 +24,10 @@ describe("a stale guide record at the paid doors", () => {
 
   it("refuses the typed operation and sends nothing", async () => {
     const s = falQueue("video", () => new Uint8Array([1]), 1);
-    await rig({ http: s.http });
-    const op: any = planFalOp("happy_wan", "text-to-video",
-      { prompt: "a baker" }, { check: { notes: [], sections: [] } });
+    await rig({ mayLeave: async () => true, http: s.http });
+    const op: any = planFalOp("happy_wan", "image-to-video",
+      { prompt: "a baker", start_image_url:
+        "https://x.example/a.png" }, { check: { notes: [], sections: [] } });
     const out: any = await runFalOp(context(s.http), op);
     expect(out).toMatchObject({ ok: false, code: "render-refused" });
     expect(out.message).toMatch(/older than 30 days/);
@@ -34,8 +36,9 @@ describe("a stale guide record at the paid doors", () => {
 
   it("refuses the adapter's make and sends nothing", async () => {
     const s = falQueue("video");
-    const r = await rig({ http: s.http });
-    const ref = await sheet(r, { kind: "video", prompt: "a baker" });
+    const r = await rig({ mayLeave: async () => true, http: s.http });
+    const ref = await sheet(r, { kind: "video", prompt: "a baker",
+      references: await still(r) });
     const out: any = await r.media.generate(CLIENT, request("video",
       { requestSheet: ref, provider: "fal", model: "happy_wan" }));
     expect(out.ok).toBe(false);

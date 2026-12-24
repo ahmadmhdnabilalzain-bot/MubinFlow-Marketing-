@@ -74,7 +74,8 @@ check. What these two subjects add:
 ### When to composite
 
 The pack, a branded cup with a print, a menu item the client sells that must
-look like theirs: photograph it, lay it in. A restaurant's own dish: ask for
+look like theirs: ask for the client's photograph and lay it in. A restaurant's
+own dish: ask for
 their photograph and use it as the still; do not invent the dish a diner
 will be served, since a picture that misleads is a claim for `compliance`
 [judgment].

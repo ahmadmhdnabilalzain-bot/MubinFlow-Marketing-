@@ -2,10 +2,6 @@
 
 Verified: 2026-12-06
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 The `rough-cut` is signed and the `production-plan` declares
@@ -30,8 +26,9 @@ The `rough-cut` is signed and the `production-plan` declares
    product placement, relight, removal, track and attach, graphic,
    repair, enlarge, frames. One shot may need several; write them in
    the order of the order-of-work rule below.
-4. For each shot, look at its first, middle and last frame and the
-   hardest frame (hands, edge, fast move). Record frame numbers.
+4. For each shot, read the watching note and the code figures at its
+   start, middle, end and hardest point (hands, edge, fast move). Record
+   the times.
 5. Route each task with the who-does-the-work framework: bench,
    service or change of shot. Done when every task has a route and a reason.
 6. Price the paid tasks. A task that needs a model is an `effects`
@@ -60,8 +57,8 @@ Do the steps in this order on any shot; the order changes the result:
 - Shot passes as it is: write "no work"; do not invent a task.
 - One task: route it with [who does the work](
   ../frameworks/who-does-the-work.md) and go to its playbook.
-- Three or more tasks on a shot over 4 seconds: ask for time before
-  starting, as the decision points say.
+- Three or more tasks on a shot over 4 seconds: ask the Film Editor if it can
+  be cut shorter or split, as the decision points say.
 - Trouble from the source (wrong product or pose): send it back to
   the generation specialist; a composite cannot cure it.
 Near alternative: start with the easiest shots; not before the lock,

@@ -1,5 +1,4 @@
 skills/elevenlabs/music-api.md	170	d7ee6b1ff502	867401888488	1	Calls the music endpoint, plans chunks and reads limits
-skills/elevenlabs/music-craft.md	119	473acec92ccd	-	0	Briefs a track and judges it before use
 skills/elevenlabs/normalisation-and-pronunciation.md	147	7f6d523b8cf9	d45876e78781	1	Fixes numbers and names so speech reads them right
 skills/elevenlabs/pricing-and-quotas.md	111	88e74a7f1bed	9b69229647e2	1	Costs a voice or music job from list prices
 skills/elevenlabs/prompting-and-audio-tags.md	137	60f1d7d81763	4f68d19b65b8	2	Writes scripts and tags to direct the voice
@@ -10,11 +9,7 @@ skills/elevenlabs/speech-request.md	130	a6b06452a166	b7f670a8e378	2	Builds a spe
 skills/elevenlabs/studio-and-agents.md	92	c26245f7a8a7	0c36fc5c31c8	2	Says when Studio or voice agents would be used
 skills/elevenlabs/terms-and-rights.md	150	937bd96a3c2b	-	0	Holds consent, rights and music plan limits
 skills/elevenlabs/transcription-and-alignment.md	112	0da886781279	ce364b11179d	1	Checks generated words and times captions
-skills/elevenlabs/voice-design.md	93	ba1b381a9711	8bdd9251d081	2	Describes and saves a new designed voice
-skills/elevenlabs/voice-job-router.md	96	c55efbd8297f	-	0	Chooses isolation, voice change or dubbing for a recording
-skills/elevenlabs/voice-settings.md	102	b55d6455600f	d144981443e8	2	Sets and corrects voice settings from a named cause
 skills/elevenlabs/voices.md	102	88b708335342	4eb535b06a7d	3	Chooses a voice and keeps clone consent
-skills/elevenlabs/worked-examples.md	140	23b76634aab7	-	0	Shows three complete voice jobs with costs and checks
 skills/external/_blender-bridge/SKILL.md	117	17e0d978db1e	a6477e27a682	1	Fits the Blender skills to our jobs and rules
 skills/external/blender-animation/PROVENANCE.md	52	f5bbf27a1f69	-	0	blender-animation: record source, licence and file hashes
 skills/external/blender-animation/SKILL.md	60	1db9d286127e	-	0	Keys, retargets and checks animation clips
@@ -91,8 +86,6 @@ skills/external/sound-effects/SKILL.md	112	e621636ef2dc	-	0	Cue, beat-grid, plac
 skills/ffmpeg/SKILL.md	224	79ff8363c5c2	-	0	load before FFmpeg work; probe, map, tag, measure, judge output
 skills/ffmpeg/alpha-and-sequences.md	159	651d50fa1ba4	-	0	keep alpha in ProRes 4444, PNG or VP9, verify data
 skills/ffmpeg/analysis-ffprobe.md	166	c75d407359da	94dbc57510e7	1	probe inputs and outputs as JSON; count frames
-skills/ffmpeg/analysis-filters-detectors.md	173	b637726fb171	0c13cad3366a	1	detect black, freeze, silence, scenes; then look
-skills/ffmpeg/analysis-quality-metrics.md	140	2b62c3f90398	db72844c90ee	1	compare encodes by SSIM, PSNR, worst frame
 skills/ffmpeg/arabic-captions-libass.md	229	ca3aa52d47c3	-	0	burn Arabic with libass, embed marks, ship font
 skills/ffmpeg/audio-codecs-layouts-rates.md	150	edfd4426c698	7c8343921794	2	48 kHz AAC 192k stereo; Opus web; PCM masters
 skills/ffmpeg/audio-loudness.md	217	790d0aa46d19	-	0	two-pass loudnorm to house targets, measure after encode
@@ -100,7 +93,6 @@ skills/ffmpeg/audio-mixing-and-ducking.md	176	186ba03cf527	-	0	music 12 to 18 dB
 skills/ffmpeg/colour-conversion-and-tonemap.md	188	7beaab952792	-	0	convert once with zscale; tone map HDR, hable
 skills/ffmpeg/colour-tags-and-range.md	189	cfbccc25920e	-	0	tag BT.709 limited range on every file
 skills/ffmpeg/command-anatomy.md	169	e15e08e8d4a0	3b88e3fe0876	2	order options by file; check exit codes and outputs
-skills/ffmpeg/cutting-and-stream-copy.md	215	83289cc59a67	-	0	re-encode for exact cuts; copy only on keyframes
 skills/ffmpeg/encoding-h264.md	182	cfe488a1c38f	-	0	H.264 CRF 20 to 23, yuv420p, faststart delivery
 skills/ffmpeg/encoding-h265.md	150	0b6563b545c0	-	0	HEVC only on stated need, tag hvc1
 skills/ffmpeg/encoding-prores-and-masters.md	157	21d6e281b99d	-	0	one ProRes 422 HQ master, variants from it
@@ -111,25 +103,15 @@ skills/ffmpeg/gif-webp-avif.md	136	aab9c7c8a5e6	-	0	video first, WebP next, GIF 
 skills/ffmpeg/hardware-encoders-and-licence.md	138	0c9a33d09c43	-	0	software for delivery; no licence claims
 skills/ffmpeg/headless-at-scale.md	171	8bf9a9fe3226	-	0	nostdin, own log, temp name, check output
 skills/ffmpeg/joining-concat.md	183	620af5a7fac8	-	0	normalise then concat filter; probe every join
-skills/ffmpeg/judging-an-ffmpeg-output.md	130	3fb8660f3ac2	-	0	measure, hold judged items for reviewing agent
-skills/ffmpeg/overlays-and-logos.md	153	5c5b4b71793a	-	0	scale logo, place inside safe area, fade it
 skills/ffmpeg/pixel-formats-profiles-faststart.md	130	756a8df7ba84	-	0	deliver yuv420p with faststart; thicker red type
-skills/ffmpeg/platform-handoff.md	134	14bb6aac6ae8	-	0	one 2 s closed GOP file per destination
-skills/ffmpeg/playbook-ad-versions.md	123	06da4207084a	90881e405466	0	matrix per placement, encode from master, spec check
 skills/ffmpeg/playbook-archive-master.md	135	022b88567b31	-	0	FFV1 or ProRes archive, hashes, checksum, sidecars
-skills/ffmpeg/playbook-bilingual-captioned-master.md	133	67a477cb362f	-	0	soft tracks plus burned versions, Arabic gate
 skills/ffmpeg/playbook-generated-assembly.md	129	ea079c5e44f9	-	0	probe, detect, normalise, join generated clips
 skills/ffmpeg/playbook-podcast-audiogram.md	129	a0ffcd751f41	-	0	level speech, cut clips, waveform plus captions
 skills/ffmpeg/playbook-social-cutdown.md	137	f29824660204	-	0	cut lengths, reframe, caption, check each file
-skills/ffmpeg/prores-data-rates.md	125	a43344a5067a	-	0	budget disk from rate table and sample
 skills/ffmpeg/rate-control-and-gop.md	150	c3c92aba2bf5	-	0	CRF by default, cap on stated ceiling, 2 s GOP
-skills/ffmpeg/reframing-social-ratios.md	160	abc5f7cc5b59	-	0	crop people, blurred fit graphics, safe areas
-skills/ffmpeg/scaling-and-aspect.md	162	b5c082104f4e	-	0	lanczos once, setsar 1, pad or crop
 skills/ffmpeg/scripts/readme.md	45	45f9ebd4931c	-	0	run spec checker and loudnorm second-pass helper
 skills/ffmpeg/seeking-and-keyframes.md	133	d7d1e37589f3	-	0	input -ss when encoding; keyframes before copy
-skills/ffmpeg/stills-and-contact-sheets.md	139	7c0ac55021f8	-	0	grab frames and sheets to check renders
 skills/ffmpeg/stream-selection-and-map.md	145	f8c8b29efb0a	f1ea888a8316	1	map every stream explicitly, one default track
-skills/ffmpeg/subtitles-soft-and-burned.md	171	95daf8c3103c	-	0	burn for social, soft for masters, size by frame
 skills/ffmpeg/test-bench.md	73	1188b31b932a	-	0	reproduce commands on generated sources, check build
 skills/ffmpeg/timestamps-and-variable-frame-rate.md	162	eacea162db64	-	0	make VFR sources constant before editing
 skills/ffmpeg/transitions-xfade-acrossfade.md	182	540791164612	f3d77be44757	1	normalise, compute offsets, set d on fades
@@ -137,11 +119,29 @@ skills/ffmpeg/troubleshooting.md	118	a626778aef6a	a7b2275a8d09	1	read first erro
 skills/film-editor/checklists/rights-scope-check.md	59	6091df365679	aae9c373b12c	1	record what each rights row permits before cutting
 skills/film-editor/examples/daleel-rough-cut.md	88	7a5fe2b5bfd9	e255e865eb37	11	worked rough cut: shots, beats, length, rhythm, hand-offs
 skills/film-editor/SKILL.md	250	bea8d551e319	-	0	cut every film, lock at signature, deliver versions
-skills/film-editor/checklists/caption-check.md	102	f09b245dc1be	fd26f0bb124f	0	check Arabic and English caption timing and shaping
-skills/film-editor/checklists/final-film-audit.md	59	2eb51314cc71	-	0	audit delivered files with evidence before review
-skills/film-editor/checklists/passes-and-lock-check.md	47	207b44bbba6f	-	0	take in passes against the locked frame list
-skills/film-editor/checklists/rough-cut-check.md	67	f8e527faf4b4	-	0	pass rough cut on evidence before Director
 skills/film-editor/examples/najd-trailer-cut.md	129	d2d21b4ec2c6	-	0	count clean frames, cut trailer on the beat
-skills/film-editor/examples/rahaal-live-fix.md	85	0750bbde958a	-	0	swap a script fault in a live film
 skills/film-editor/examples/reference-the-fall-cut.md	70	f564473e7bf6	-	0	study action joins of one reference film
 skills/ffmpeg/sources.md	508	29f5ceba3bb0	-	0	look up the page behind each FFmpeg fact
+skills/elevenlabs/music-craft.md	121	d5fea2b4f167	da19524bd11f	6	How to brief and judge generated music.
+skills/elevenlabs/voice-design.md	102	390f4e19e994	-	0	Designing and remixing a new voice from a description.
+skills/elevenlabs/voice-job-router.md	96	7fa12f131050	35b651f609b6	5	Choosing isolation, voice changer or dubbing.
+skills/elevenlabs/voice-settings.md	103	ddf1599525fd	-	0	Voice setting fields, v4 limits and how to correct a take.
+skills/elevenlabs/worked-examples.md	141	ec8aa66534a8	7cbb2e09cd8c	3	Three voice job specifications for fixture clients.
+skills/ffmpeg/analysis-filters-detectors.md	173	08d6afb5ac6b	-	0	FFmpeg detectors for black, freeze, silence, scenes and levels.
+skills/ffmpeg/analysis-quality-metrics.md	141	f8ed0628b958	-	0	PSNR, SSIM, VMAF and choosing a CRF.
+skills/ffmpeg/cutting-and-stream-copy.md	215	c852722a6cb0	5616a4895865	1	Stream copy versus re-encode and frame-accurate cuts.
+skills/ffmpeg/judging-an-ffmpeg-output.md	130	bb32ba4decd8	-	0	Hand-off check of an FFmpeg output, measured versus judged.
+skills/ffmpeg/overlays-and-logos.md	153	501d4f7749ba	a94e55ffdee5	1	Logo overlays, lower thirds and safe areas.
+skills/ffmpeg/platform-handoff.md	134	77dc9dcfda1d	-	0	Making files to hand to each social platform.
+skills/ffmpeg/playbook-ad-versions.md	123	78074b92e606	-	0	Making and checking ad versions per platform from one master.
+skills/ffmpeg/playbook-bilingual-captioned-master.md	133	6291d44c2c60	5467827dc26e	1	Making Arabic and English captioned masters.
+skills/ffmpeg/prores-data-rates.md	126	1e83ce97b3b6	3bc55c999f68	3	ProRes flavours, data rates and storage budgeting.
+skills/ffmpeg/reframing-social-ratios.md	161	c2d40c95c5ce	-	0	FFmpeg reframing of 16:9 film to social ratios.
+skills/ffmpeg/scaling-and-aspect.md	162	6c24e550388d	-	0	Scaling, aspect ratio, padding and cropping.
+skills/ffmpeg/stills-and-contact-sheets.md	141	e89014f3abf6	-	0	Frame grabs, posters and contact sheets.
+skills/ffmpeg/subtitles-soft-and-burned.md	170	18ca6181235e	-	0	Soft and burned subtitle mechanics.
+skills/film-editor/checklists/caption-check.md	102	7ea128cbe443	15ee2bd05a87	1	Checklist for Arabic and English caption files.
+skills/film-editor/checklists/final-film-audit.md	60	f8864884c5ae	-	0	Fourteen-item audit of a finished film before review.
+skills/film-editor/checklists/passes-and-lock-check.md	47	1e2f8582e2a7	-	0	Checklist for taking in grade, sound and composite passes.
+skills/film-editor/checklists/rough-cut-check.md	68	7820cee50a7a	-	0	Checklist for a rough cut before the Creative Director.
+skills/film-editor/examples/rahaal-live-fix.md	87	50c80ee0109e	-	0	Worked fix of a live film with suspect script.

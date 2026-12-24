@@ -41,9 +41,8 @@ settings, seed).
      skin work or a new shot.
 3. Choose the route with who-does-the-work. Faces of real people and
    hero faces in a leading piece are never repaired: a new take.
-4. Repair, then compare before and after at 100 per cent and at phone
-   size. Done when the fault no longer shows at normal speed and
-   nothing new was made.
+4. Repair, then measure before and after in code and send the result to the
+   watching step. Done when its note reports no fault and nothing new.
 5. Count the cost: if the repair takes longer than a new attempt would
    cost, say so and recommend the attempt (the second attempt rules
    belong to the Generation Specialist: ask, do not judge).
@@ -73,7 +72,7 @@ longer than the attempt, which the Generation Specialist judges.
 
 ## Quality gate
 
-Fault gone at normal speed and in a frame step; the area's grain and
+Fault gone by the watching note and the code measures; the area's grain and
 detail match the rest; no halo from the repair; repaired frames listed.
 
 ## Output

@@ -2,13 +2,6 @@
 
 Verified: 2026-12-06
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 The product must be shown exactly as it is (pack, bottle, device,
@@ -55,7 +48,7 @@ a clip); the shot's camera move; `brand-guidelines`.
 9. Check the label: text is the supplied artwork, unchanged. Compare
    with the supplied photograph at 100 per cent. Any change to the
    label is a refusal (product truth).
-10. Look at the first frame and the cover frame: the product is the
+10. From the watching note and the cover still: the product is the
     sharpest, best lit thing in the shot unless the brief says
     otherwise.
 
@@ -67,7 +60,7 @@ a clip); the shot's camera move; `brand-guidelines`.
   slip measure (see [track and attach](track-and-attach.md)).
 - Generated product reference: fits a plain shape with no print; never
   for a label, a logo or Arabic print.
-- Reshoot the plate: fits a plate with no readable light or no clear
+- Generate a new plate: fits a plate with no readable light or no clear
   surface; cheaper than a repair that shows.
 - Near alternative: image to video from the photograph; no composite
   pass, but the label can drift; see the generation specialist's
@@ -92,7 +85,8 @@ a clip); the shot's camera move; `brand-guidelines`.
 No floating (contact shadow present); shadow direction and softness
 agree with the plate; edge halo under the matte-quality limit;
 reflection or its absence is right for the surface; label unchanged;
-the shot at phone size at 100 per cent crop of the product.
+the product still reads at phone size and at a 100 per cent crop (measured in
+code).
 
 ## Output
 

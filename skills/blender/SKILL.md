@@ -59,7 +59,8 @@ Pointed to, never restated: loudness targets and mixing
    run gives no preview (python-headless.md).
 5. Sound is finished outside Blender: it carries levels, fades and
    ducking; the mix and loudness pass is ours (sound-in-blender.md).
-6. A key, a track or a stabilise that fails is repaired or reshot,
+6. A key, a track or a stabilise that fails is repaired or the shot is made
+   again,
    never hidden under a filter (compositor-keying-masks.md).
 7. Arabic lettering is shaped and checked outside Blender's text
    object (arabic-and-uae.md).

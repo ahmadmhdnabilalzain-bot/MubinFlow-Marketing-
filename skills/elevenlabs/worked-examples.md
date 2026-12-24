@@ -27,10 +27,11 @@ within five days of roasting. [softly] Open the bag, and you will know
 the difference. Rimal Roastery. Fresh to your door.
 ```
 
-Why it works: five spoken facts the fixture states (roast in Al Quoz,
+Why it works: three spoken facts the fixture states (roast in Al Quoz,
 delivery across the UAE, five days from roast to door); two tags, one
 at the head and one before the quiet line; short sentences; no digits;
-the brand name last [S8].
+the brand name last [S8]. "Pack the same day" is not in the fixture:
+it needs the client's confirmation before use.
 
 Cost: 258 characters = USD 0.021 at USD 0.08 per 1,000 [S11]; about
 AED 0.08 at the fixed rate [unverified].
@@ -48,7 +49,7 @@ warm ceramic cup set down on a wooden table" [S6]. USD 0.12.
 Checks: transcript match (Scribe), true peak below -1 dBTP, music 12 to
 18 dB under voice [judgment]; the word timing shows the stress on
 "Ours doesn't" and the final line. Rights: paid plan, Exhibit A allows social
-use; an organisation needs Scale or above for the music [S12][S13].
+use; no generated music goes into a client piece.
 
 ## Example 2: Daleel Home Care, 20-second Arabic ad read (MSA)
 
@@ -104,8 +105,8 @@ will tell you what applies. Tharwa Advisory.
 
 Pronunciation: "Tharwa" begins with a soft "th"; if the voice says it
 with a hard t, respell to "Thar-wa" for a take and keep the respelling
-in the glossary [S8][judgment]. No clone of Hessa's voice is made
-without her signed consent (see [terms-and-rights.md](terms-and-rights.md))
+in the glossary [S8][judgment]. No clone of Hessa's voice is made, with consent
+or without (see [terms-and-rights.md](terms-and-rights.md))
 [S14].
 
 Cost: 184 characters = USD 0.015 [S11].

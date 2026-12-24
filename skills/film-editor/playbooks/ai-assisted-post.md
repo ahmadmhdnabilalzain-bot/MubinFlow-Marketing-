@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 A smart tool made or proposed part of the post: a rough cut assembled from a
@@ -45,10 +41,10 @@ judged for fit and logged before it enters a cut or a file.
 
 1. List each smart step in the film: the tool, its version if known, the date,
    the input, the output id. Done when no smart step is unnamed.
-2. Look: stills at the start, middle and end of each clip and at each join,
-   up to 12 a call [S19]; for motion faults the agent cannot see, ask for
-   a viewer's report (`viewer confirmed`) or write `held for machine check`.
-   You judge from measures and stills; state that.
+2. Check: read the watching note for each clip and join, and the code
+   measures; for what neither covers write `held for machine check`.
+   No Claude seat is given frames cut from the film (4ox); state what
+   you judged from.
 3. Fix or cut: an AI cut that changes a meaning goes back to the source
    words; a clip with a fault is hidden by the edit or returned with the
    frames and the fault named (generation specialist, through the
@@ -76,8 +72,8 @@ judged for fit and logged before it enters a cut or a file.
   to 8 [S21][judgment]; cut into it.
 - Two attempts of a shot rarely share the same faults; choose by the
   fault-free window, not by looks.
-- A face held over 12 frames is checked for drift on every sixth frame.
-  [judgment]
+- A face held over 12 frames: ask the watching note about drift across
+  the hold. [judgment]
 - An AI cut with more than one change per second for a calm brand is wrong
   by the pace rule, whatever the tool says.
 
@@ -86,8 +82,8 @@ judged for fit and logged before it enters a cut or a file.
 Arabic text a tool made on screen is garbled more often than English;
 treat every generated Arabic word as a fault until a blind model reader of that
 language clears it. Dress, gesture and setting are judged in the cultural check
-(uae.md, A13). A real person's face or voice synthesised needs written
-release first (people consent in media).
+(uae.md, A13). A real person's face or voice is never synthesised, with release
+or without.
 
 ## Fixture example
 

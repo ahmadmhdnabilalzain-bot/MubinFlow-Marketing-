@@ -2,9 +2,6 @@
 
 Verified: 2026-12-14
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 When you need X, read from the line of Y:
 - An insert that looks too sharp or too clean: "Defocus", "Haze".
 - Straight lines bend at the frame edge: "Lens distortion".
@@ -25,8 +22,8 @@ in `frameworks/perspective-scale-and-lens.md`.
 - Rule: undistort the plate, comp in the straight space, then
   redistort the result with the same numbers. Never leave a comp
   undistorted unless the brief asks for it.
-- Start: shoot a grid or a checkerboard on the same lens and focus, or
-  use the solver's lens fit (Blender refines focal length, optical
+- Start: use a grid the client's file already holds, or the solver's
+  lens fit (Blender refines focal length, optical
   centre, radial and tangential distortion [S7209]); OpenCV fits them
   from a checkerboard [S7217]. FFmpeg's `lenscorrection` takes k1, k2,
   cx, cy [S7208] and is for a draft.
@@ -56,9 +53,10 @@ in `frameworks/perspective-scale-and-lens.md`.
   focus 3 m, background 20 m: blur disc 42 px. 35 mm at f/2, focus 2
   m, background 6 m: 34 px. 85 mm at f/1.8, focus 4 m, subject 4.5 m:
   19 px. 24 mm at f/8, focus 3 m, background 30 m: 3.6 px.
-- Start: read lens, f-number and focus distance from the shoot notes
-  or the file's metadata; if unknown, measure the blur on an edge in
-  the plate and match it by eye on a 200% view.
+- Start: read lens, f-number and focus distance from the file's
+  metadata or any notes the client sent; if unknown, measure the blur on an
+  edge in
+  the plate in code and match that figure.
 - Depart when: the plate was shot on a phone's portrait mode, whose
   blur is computed from depth and does not follow the formula.
   Match by eye.

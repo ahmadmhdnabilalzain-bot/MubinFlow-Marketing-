@@ -2,10 +2,6 @@
 
 Verified: 2026-12-10 (Blender 5.3.1, bpy; stand-in models, no client
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 work).
 
 Read for: a product turned on a plinth, a jewellery close-up where the
@@ -100,8 +96,8 @@ frame N+1 are the same pose); the stone count read from the report
 equals the brief and a viewer counts the same on the frame; the title is
 Arabic, joined, reads right to left and has its marks; the brand colour
 sampled on the product is within tolerance. Shine, taste and whether the
-shape is the product are `viewer-or-check`. Frames are checked with a
-viewer model against this gate; a verdict from a model is evidence, not
+shape is the product are `viewer-or-check`. The watching note is checked
+against this gate; a verdict from a model is evidence, not
 approval.
 
 ## Output
@@ -117,7 +113,7 @@ are not committed.
 - A ring that is half missing: camera clip start. Set it below the
   nearest object.
 - Black stand-in text on a bright floor: the fade multiplies alpha, not
-  strength; check frame 1.
+  strength; check frame 1's brightness in code.
 - EEVEE refuses on a box with no graphics library (`libEGL` in the
   log): switch to Cycles, install Mesa, or move to a GPU machine.
 

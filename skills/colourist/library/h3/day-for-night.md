@@ -2,14 +2,11 @@
 
 Verified: 2026-12-14
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 When you need X, read from the line of Y:
 - The recipe and its numbers: "The recipe".
 - What goes wrong (sand turns grey, sky stays bright): "Traps".
 - How to shift dusk, golden hour and midday: "Time of day".
-- Whether to grade a night or reshoot or generate it: "Choosing".
+- Whether to grade a night or generate it: "Choosing".
 
 ## When to use
 
@@ -106,13 +103,13 @@ light, not neutral.
 ## Choosing
 
 - A real shot at dusk was missed and the client's film needs a night
-  street scene: generate it, or ask the client to re-film, first;
+  street scene: generate it, or ask the client for another file, first;
   day-for-night is the fallback.
 - A static or slow product shot against a plain background: day for
   night works cleanly with a lighter recipe.
 - A person walking through a sunlit market that must read as night:
-  not suited; shadows, sky and crowd light give it away. Ask for a
-  re-film or generate it with a night prompt (`../../../media-generation/
+  not suited; shadows, sky and crowd light give it away. Generate it from
+  prepared night stills with a directed plan (`../../../media-generation/
   SKILL.md`).
 - A generated clip with the wrong hour: grade it by the recipe, then
   check its lighting direction against the story.

@@ -43,7 +43,7 @@ and-honest-edits.md`).
 - Sparks: bright for 4 to 8 frames, a hot white fading to orange
   [judgment]; keep the exposure clip of the plate in mind.
 - Depart when: a particle must touch a surface (rain on a bonnet).
-  Use a filmed element or a 3D sim.
+  Use a generated element or a 3D sim.
 - Trap: loops visible on a long shot. A loop of 2 s on a 12 s shot
   repeats; offset each layer by a different amount.
 
@@ -69,8 +69,8 @@ and-honest-edits.md`).
 - Rule: no two copies of a person within the same view, and a
   perspective size by depth: a person at twice the distance is half
   the height in pixels.
-- Start: take plates of a real crowd or a few people shot at
-  several positions; vary the pose; copy none more than twice; flip
+- Start: generate plates of a few invented people at several positions, or use
+  the client's own photographs; vary the pose; copy none more than twice; flip
   at most one in four (text, bags and hands betray flips).
 - Ran here: a Poisson placement of 60 figures in a 1920 by 300 px band
   with a minimum gap of 60 px fits; at a 90 px gap it did not fill, so

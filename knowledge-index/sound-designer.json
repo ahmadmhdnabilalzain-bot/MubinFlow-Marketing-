@@ -151,25 +151,25 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"8317c068df",
+   "hash":"1dff66d087",
    "tags":[
-   "model","sound","voice","audio","music","plan","elevenlabs","beat"
+   "model","voice","audio","music","plan","sound","elevenlabs","never"
   ],"sections":[
    [1,1,"Tools"],
    [10,2,"ElevenLabs speech (text to speech)"],
    [33,2,"ElevenLabs sound effects"],
    [43,2,"ElevenLabs music"],
    [58,2,"ElevenLabs isolation, voice changer and dubbing"],
-   [76,2,"The sound engine (packages/studio/src/sound)"],
-   [87,2,"The edit suite (packages/edit)"],
-   [100,2,"What to run to check"],
-   [107,2,"filmfinish (the host's finishing tool)"]
+   [74,2,"The sound engine (packages/studio/src/sound)"],
+   [85,2,"The edit suite (packages/edit)"],
+   [98,2,"What to run to check"],
+   [105,2,"filmfinish (the host's finishing tool)"]
   ]},
   {"file":
    "uae.md",
-   "hash":"22447cd559",
+   "hash":"f5395064ae",
    "tags":[
-   "sound","arabic","client","music","voice","cents","film","lines"
+   "sound","arabic","client","voice","cents","film","music","lines"
   ],"sections":[
    [1,1,"The UAE angle"],
    [10,2,"Arabic is the first voice, not the dub"],
@@ -177,14 +177,14 @@
    [44,2,"Maqam and recitation in a sound identity"],
    [73,2,"Calendar and tone"],
    [90,2,"Where the sound is heard"],
-   [101,2,"Rights in the UAE"],
-   [113,2,"What the intake must cover"]
+   [100,2,"Rights in the UAE"],
+   [112,2,"What the intake must cover"]
   ]}
  ]},
  {"dir":"checklists","files":[
   {"file":
    "pre-handoff.md",
-   "hash":"bb0e483fea",
+   "hash":"83c6600eaf",
    "tags":[
    "every","line","voice","check","music","name","stems","effect"
   ],"sections":[
@@ -441,17 +441,17 @@
   ]},
   {"file":
    "gulf-voice-shortlist.md",
-   "hash":"17b063cf3c",
+   "hash":"2db4c137d4",
    "tags":[
-   "voice","notice","emirati","listed","gulf","test","verified","voices"
+   "voice","notice","listed","emirati","gulf","test","verified","arabic"
   ],"sections":[
    [1,1,"Gulf voice shortlist (dated)"],
    [12,2,"How the list was made"],
    [23,2,"Candidates by job (read 2026-12-10)"],
-   [69,2,"Rules for using the list"],
-   [90,2,"Re-reading the list (monthly, or before each casting)"],
-   [99,2,"Choosing"],
-   [115,2,"Worked example"]
+   [70,2,"Rules for using the list"],
+   [91,2,"Re-reading the list (monthly, or before each casting)"],
+   [100,2,"Choosing"],
+   [116,2,"Worked example"]
   ]},
   {"file":
    "immersive-iamf-and-adm.md",
@@ -757,9 +757,9 @@
  {"dir":"library/sound-craft","files":[
   {"file":
    "adr-session.md",
-   "hash":"cecadc727c",
+   "hash":"4d85cc7f8c",
    "tags":[
-   "line","room","record","takes","fits","booth","floor","judgment"
+   "line","room","record","takes","booth","fits","floor","judgment"
   ],"sections":[
    [1,1,"ADR session: cue, record, comp, fit and match"],
    [21,2,"What a top practitioner holds"],
@@ -1058,18 +1058,18 @@
  {"dir":"playbooks","files":[
   {"file":
    "brand-sound-system.md",
-   "hash":"cbff2fb3af",
+   "hash":"ed955aea34",
    "tags":[
-   "sound","logo","never","brand","film","voice","record","sheet"
+   "never","sound","brand","logo","film","voice","record","sheet"
   ],"sections":[
    [1,1,"Brand sound system"],
    [17,2,"Steps"],
-   [67,2,"The mnemonic in numbers"],
-   [86,2,"Touchpoint table (length, level, the one thing not to d…"],
-   [109,2,"Choosing"],
-   [126,2,"Decision points"],
-   [139,2,"Quality gate"],
-   [147,2,"Failure modes"]
+   [65,2,"The mnemonic in numbers"],
+   [84,2,"Touchpoint table (length, level, the one thing not to d…"],
+   [107,2,"Choosing"],
+   [123,2,"Decision points"],
+   [135,2,"Quality gate"],
+   [143,2,"Failure modes"]
   ]},
   {"file":
    "broadcaster-spec-intake.md",

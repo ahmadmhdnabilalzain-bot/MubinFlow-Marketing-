@@ -2,16 +2,12 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read to name a fault you see in a generated shot and to decide whether
 the edit can hide it, must expose it as a choice, or must ask for the shot
 again. The faults are those seen in generated film at the level of the
 current rankings [S21]; no model is free of them, and none of the
 rankings tests Arabic, a kept product or lettering [S21]. Judge every
-shot at full size, frame by frame, at the joins, never from a thumbnail.
+shot from the watching note, at the joins, never from a thumbnail.
 
 ## The catalogue
 
@@ -95,8 +91,8 @@ band, per venue) and someone wants a hold-length limit from it. [judgment]
    longest band whose cumulative clean share meets the aim, per model
    version. Done when each venue has its own limit and its model version.
 4. Show the venue split as a second table, not a blended number.
-5. Only then set a hold-length limit, as a trigger for a check (frame
-   by frame at the joins), not a ban; see
+5. Only then set a hold-length limit, as a trigger for a check (the
+   watching note asked about the joins), not a ban; see
    [claims and samples](../playbooks/review-claims-and-samples.md) Part B.
 6. The test plan reads the video note (a Gemini Flash note plus
    measured figures, 4or, 4ox); no frames go to Claude and no human
@@ -140,7 +136,7 @@ When a client or reviewer disputes a fault (a flicker, a melt, a drift),
 prove it with automated evidence only, in this order:
 
 1. The join or frame numbers, at the film's own rate.
-2. Stills at the frame before, on and after.
+2. What the watching note reports at that time.
 3. The measured number from the suite's probe (`edit_look`), with the
    file named.
 4. The video note for those frames, with the frame ids.

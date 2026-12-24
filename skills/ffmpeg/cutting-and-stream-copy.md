@@ -2,10 +2,6 @@
 
 Verified: 2026-12-13. Every `sh` block ran on the [test bench](test-bench.md).
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read for: trimming a film or a clip, choosing between a copy and a
 re-encode, and saying honestly how exact the cut is.
 
@@ -205,7 +201,7 @@ Deepened on `ffmpeg 6.1.1-3ubuntu5`, source `in.mp4` (keyframe every
   encode time, see seeking-and-keyframes.md).
 
 Trap: shipping a copy cut after checking only the duration. Count
-frames and look at the first and last second.
+frames and ask the watching note about the first and last second.
 
 ## Choosing
 
@@ -214,6 +210,5 @@ frames and look at the first and last second.
   first pts.
 - A cut that must start on a named frame: re-encode (or encode with
   keyframes at the cut points); not a copy.
-- Many cuts from one long file: one decode and the `segment` or
-  `select` route, or a loop of input-seeked copies for drafts; not
-  re-encoding the whole file per cut.
+- Many cuts from one long file: one input-seeked command per cut, then a join
+  (copies for drafts); not decoding the whole file per cut.

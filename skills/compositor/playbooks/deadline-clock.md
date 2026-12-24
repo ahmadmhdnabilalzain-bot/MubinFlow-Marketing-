@@ -2,10 +2,6 @@
 
 Verified: 2026-12-11
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## When to use
 
 A fixed air time, a launch hour or a prayer-time event, and a pass
@@ -56,7 +52,8 @@ Creative Director for a plate.
   A planar track through a camera push takes 20 to 30 minutes; with
   the plate's light, softness and grain, 1 to 2 hours. Contrast of
   the sign against its ground is 4.5 to 1 or more [S30]. The result
-  is read back by OCR and by the blind viewers. The wording is an open
+  is read back by OCR and by the watching note or blind viewers. The wording is
+  an open
   item with the assumption flagged (a greeting such as Ramadan Kareem
   is an assumption, never a silent guess).
 - A noon window wanted as night: the bench refuses relight. Order a
@@ -69,7 +66,7 @@ Creative Director for a plate.
 
 ## Step 3: the hours table and the reserve
 
-List every shot's hours as a number inside the hours, add the
+List every shot's hours as a number in the table, add the
 measures and the pass (0.5 h), and keep at least 1.5 hours in
 reserve. If the table adds to the total with no reserve, drop a
 shot's rung (a lower one) or ask for more hours; never plan to the

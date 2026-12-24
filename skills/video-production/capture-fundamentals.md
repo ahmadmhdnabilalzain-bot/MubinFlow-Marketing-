@@ -2,7 +2,8 @@
 
 Read when briefing a person who films, choosing a camera or phone
 mode, or judging why footage looks wrong at capture. The agent writes
-the settings into the shot list and checks a still frame; a person
+the settings into the shot list and checks the watching note and code figures;
+a person
 sets the camera. What happens after capture (grade, edit, export,
 delivery files) belongs to the `video-editing` pack and
 [platform-specs](../platform-specs/SKILL.md). Shutter, frame rate and
@@ -87,8 +88,8 @@ or freezes motion, ISO adds noise when raised [S44][S45].
 - A phone's Cinematic mode can change the focus point after capture
   but fails on hair, glass and fine edges
   ([camera-movement-and-lenses.md](camera-movement-and-lenses.md)).
-- Whether the focus lands on the eyes or the pour: check on a still at
-  full size; whether a pull feels smooth is `viewer-or-check`.
+- Whether the focus lands on the eyes or the pour: ask the watching note and
+  measure sharpness in code; whether a pull feels smooth is `viewer-or-check`.
 - Failure modes: focus on the background wall (the phone chose the
   contrast), breathing (the picture grows during a pull), hunting in
   low light. Fix: lock focus, add light, switch to manual or a
@@ -104,7 +105,7 @@ or freezes motion, ISO adds noise when raised [S44][S45].
   restored; shadows can be lifted but bring noise. Rule: protect the
   highlights, then lift the shadows with light. Expose so that the
   brightest part you care about (a white cloth, the sky in the window)
-  keeps a trace of detail on a still. [judgment]
+  keeps a trace of detail, measured in code as not clipped. [judgment]
 - Fix the scene, not the camera: close the curtain a little, move the
   subject, add a reflector on the dark side, or choose a time when
   the window is not the brightest thing in the frame
@@ -115,7 +116,7 @@ or freezes motion, ISO adds noise when raised [S44][S45].
   [judgment]
 - Noise shows first in dark areas of a high-ISO or digitally-zoomed
   image and is worse after compression; the fix at capture is light.
-  Judge it on a still at full size.
+  Judge it by code noise figures and the watching note.
 
 ## Codec, bit depth and chroma subsampling at capture
 
@@ -138,22 +139,22 @@ delivery files are in the `video-editing` pack.
 - Log encoding records a flat image with more range; it must be
   graded back; it is wrong for a clip that goes straight to a phone.
   [S39][judgment]
-- When to choose: ordinary short-form on a phone: the default format,
-  4K, one frame rate. A graded brand film, a green-screen shot or a
+- When to choose: ordinary short-form on a phone: 1080p, one frame rate. A
+  graded brand film, a green-screen shot or a
   product with a critical colour: ProRes or the camera's 10-bit mode
   with a storage plan (a minute can run to gigabytes [S40]).
   [judgment]
 - The agent writes the format into the shot list as `Format: ProRes
-  422 HQ, 4K, 30 fps` only for a known model; otherwise "highest
+  422 HQ, 1080p, 30 fps` only for a known model; otherwise "highest
   quality the phone offers, 10-bit if available". Card or storage size
   and a transfer plan are on the call sheet
   ([preproduction.md](preproduction.md)).
 
 ## What to check first when footage looks wrong at capture
 
-1. Is the main subject exposed (a still, the face as a mid-tone)?
+1. Is the main subject exposed (code luma figures, the face as a mid-tone)?
 2. Is anything important clipped (white cloth, window)?
-3. Is focus on the subject (a still at full size)?
+3. Is focus on the subject (code sharpness and the watching note)?
 4. Is ISO or digital zoom adding noise (look at the shadows)?
 5. Is the format the one the brief asked for (frame rate, codec)?
 6. Motion, flicker and sound faults: `viewer-or-check`, with the
@@ -166,11 +167,11 @@ Window to the left, white wall right, LED ceiling lights off. The
 bag's white label and the dark roasted beans sit in one frame: expose
 for the label's trace of detail, lift the beans' side with a white
 board. Lock focus on the roast date; a 2-second pull from the bag to
-the cup at the end: `Focus: bag, then cup, 2 s`. Format: the phone's
-4K default at 30 fps, one frame rate for the whole day; the brand film
+the cup at the end: `Focus: bag, then cup, 2 s`. Format: 1080p at 30 fps on the
+client's phone, one frame rate for the whole day; the brand film
 the owner may want later would need a 10-bit mode and a storage
-plan. Done when a still shows the date readable, the label not
-clipped and the cup in focus.
+plan. Done when the watching note reads the date and code figures show the
+label unclipped and the cup sharp.
 
 ## Choosing
 
@@ -186,5 +187,5 @@ camera-movement-and-lenses.md and light-numbers.md.
   10-bit file; not for a quick social cut on a phone.
 - Footage that looks wrong: run the "check first" list in the order
   given; not a fix in the edit.
-- Near alternative: shoot at 4K standard profile for a social cut
+- Near alternative: a 1080p standard profile for a social cut
   and grade lightly, when no colourist is involved.

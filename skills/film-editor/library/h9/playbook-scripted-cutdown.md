@@ -2,10 +2,6 @@
 
 Verified: 2026-12-14
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Brief to hand-in. Use it when one master gives many cut-downs (15 s,
 10 s, 6 s; a Reel, a Story; Arabic and English end cards) by rule.
 
@@ -24,8 +20,9 @@ platform ([platform handoff](../../../ffmpeg/platform-handoff.md)).
    long one ([scripted editing](scripted-editing.md)); name the audio
    codec every time.
 4. Probe every output against its spec with the script of the FFmpeg pack.
-5. Contact-sheet the first and last frame of each cut-down.
-Hand-in: the CSV, the outputs, the probe report, the sheet.
+5. Send each cut-down to the watching step; ask about its first and last
+   second.
+Hand-in: the CSV, the outputs, the probe report, the watching notes.
 
 ## Quality gate
 

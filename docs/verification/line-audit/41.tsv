@@ -12,7 +12,6 @@ skills/social-media-manager/templates/video-brief.md	134	688fdbf6a2af	-	0	Fill i
 skills/social-media-manager/tools.md	244	d99a18687173	e54cf36d7e3f	2	Know which social tools exist and what needs asking
 skills/social-media-manager/uae.md	303	d51e9bb3c4e4	c52834c45fad	3	Apply UAE law, language, calendar and custom to social work
 skills/sound-designer/SKILL.md	249	99912ea88244	af8e3dc7a898	1	Run sound work and pick the file for the task
-skills/sound-designer/checklists/pre-handoff.md	55	e75c554c62b0	-	0	Gate a sound pass before it leaves the desk
 skills/sound-designer/checklists/review-check.md	40	a941b839c900	-	0	Review another's sound pass against fixed pass lines
 skills/sound-designer/checklists/sound-craft-review-bar.md	91	64ccaca0dc8c	-	0	Hold finished audio to a senior craft bar
 skills/sound-designer/checklists/voice-session-brief.md	35	005960a443fc	-	0	Brief a generated voice take with all needed fields
@@ -30,7 +29,6 @@ skills/sound-designer/frameworks/effects-vocabulary.md	143	0091da51fb20	c424d0ac
 skills/sound-designer/frameworks/foley-and-spot-kits-uae.md	125	0556b776d125	3439dffb850b	1	Pick everyday UAE sounds that match the picture's place
 skills/sound-designer/frameworks/generated-audio-faults.md	121	9c136995d40a	8ca0d6a0e2f8	1	Spot and cure the usual faults of generated audio
 skills/sound-designer/frameworks/gulf-and-standard-arabic.md	94	325fc750c00c	6af000090004	1	Choose Arabic register, numbers and names for a voice
-skills/sound-designer/frameworks/gulf-voice-shortlist.md	129	7ff053ce9814	237fc31923ab	3	List untested Gulf voice candidates and how to test them
 skills/sound-designer/frameworks/immersive-iamf-and-adm.md	127	ba57d6600817	-	0	Know immersive formats without promising deliveries we cannot make
 skills/sound-designer/frameworks/levels-ducking-and-bands.md	188	8857462aa05e	4e5cd2751c19	1	Set voice, music and effect levels and frequency room
 skills/sound-designer/frameworks/music-and-licensing.md	131	b9c004b4c2fc	42a32ed4c769	4	Decide which music may be used and under what licence
@@ -51,7 +49,6 @@ skills/sound-designer/library/hearing-accessibility/deaf-and-hard-of-hearing-acc
 skills/sound-designer/library/hearing-accessibility/index.md	38	69f45120cd4d	-	0	Route an access question to the right library file
 skills/sound-designer/library/hearing-accessibility/photosensitivity-and-contrast.md	80	dc7ade2c9441	6503c5e1cd97	0	Keep flashes within limits and text readable against pictures
 skills/sound-designer/library/hearing-accessibility/playbook-described-video.md	69	73d77a280a17	-	0	Produce a described version of a film step by step
-skills/sound-designer/library/sound-craft/adr-session.md	153	64dd11764e20	1a539b01bfcf	1	Prepare a re-recording cue sheet the client can arrange
 skills/sound-designer/library/sound-craft/atmos-binaural-and-downmix.md	114	0425ca4d8506	-	0	Fold surround mixes down and know binaural limits
 skills/sound-designer/library/sound-craft/audio-open-tools.md	130	a139fc573969	c4ba2aee8c10	1	Choose free audio tools and check their licences
 skills/sound-designer/library/sound-craft/chant-and-singing.md	118	10047c18ab14	10dce04eb820	1	Handle chant and sung lines with care and limits
@@ -72,7 +69,6 @@ skills/sound-designer/library/sound-craft/stem-separation-and-alignment.md	125	e
 skills/sound-designer/library/sound-craft/synthesis-and-sample-sources.md	114	fe2eb2dbf30b	14d452037263	4	Make sounds in code or pick licensed sample sources
 skills/sound-designer/library/sound-craft/uae-rights-tariffs.md	124	64e7f8c47a0f	-	0	Find UAE collecting bodies and what their tariffs cover
 skills/sound-designer/owner-terms.md	67	3163022472dd	-	2	Apply the owner's package, revision and refund terms
-skills/sound-designer/playbooks/brand-sound-system.md	155	9f3184ae39c5	-	0	Advise on a brand's sound identity without selling one
 skills/sound-designer/playbooks/broadcaster-spec-intake.md	173	0d46c69a7b67	eabc94900de0	1	Take in a broadcaster's sheet and map each requirement
 skills/sound-designer/playbooks/cast-a-brand-voice.md	115	0d20bd188c9f	-	0	Cast and record a brand voice choice with consent
 skills/sound-designer/playbooks/cinema-trailer-sound.md	109	5a03a6675cd3	-	0	Plan trailer sound as advice where cinema is asked
@@ -100,8 +96,6 @@ skills/sound-designer/playbooks/trending-sound-request.md	59	5121c0aa708f	-	0	An
 skills/sound-designer/playbooks/work-to-the-beat-grid.md	60	34481f72286b	-	0	Cut picture to a chosen tempo's beat frames
 skills/sound-designer/sources.md	1150	79b6fdb0187d	-	0	Trace each sound claim to a dated source read
 skills/sound-designer/templates/sound-pass.md	84	8037aa6bf443	-	0	Fill the sound plan's lines, cues, levels and checks
-skills/sound-designer/tools.md	121	81d2ecde2133	1d865f48d57c	1	Know which audio tools are granted and their limits
-skills/sound-designer/uae.md	119	cf48aebcd634	-	3	Apply UAE law, language and custom to sound
 skills/studio-catalogue/SKILL.md	498	f79f78c3e6f0	-	0	compose a piece from studio components, joins and finishes
 skills/studio-catalogue/brand.md	111	f701ba4e49e9	-	0	write lower thirds and end cards in a composition
 skills/studio-catalogue/camera.md	269	67a4bff7b239	-	0	Add one camera move with its allowed ranges
@@ -121,3 +115,9 @@ skills/studio-catalogue/physics2d.md	40	09f1d4bb8ca3	-	0	Drop icons that bounce 
 skills/studio-catalogue/picture-2.md	241	3775634ba8bb	-	0	compose grids, speed ramps, mattes and product cut-outs
 skills/studio-catalogue/picture.md	227	33637313f14c	-	0	compose pictures, overlays, glows and mask reveals
 skills/studio-catalogue/recipes-2.md	121	257b96117d8a	-	0	use close card, name strap and bilingual line recipes
+skills/sound-designer/checklists/pre-handoff.md	56	e21a7c9ded25	-	0	Sound designer checks before handing to the film editor.
+skills/sound-designer/frameworks/gulf-voice-shortlist.md	128	3895d923e74e	a06690d3b2ca	2	Dated shortlist of untested Gulf voices.
+skills/sound-designer/library/sound-craft/adr-session.md	154	7f1ce30cd50c	7c4e320402a4	3	ADR session: cue, record, comp, fit and match.
+skills/sound-designer/playbooks/brand-sound-system.md	155	f8273c5bbb5b	719116250ab9	4	Advice-only brand sonic identity: logo, voice, palette, usage.
+skills/sound-designer/tools.md	120	d08ae9c1f1ad	4beb1fc5167f	1	ElevenLabs, sound engine and edit suite tool notes.
+skills/sound-designer/uae.md	118	1bbd0eba038a	-	0	UAE angle for sound: Arabic voice, maqam, calendar, rights.

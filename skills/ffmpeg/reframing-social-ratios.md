@@ -2,10 +2,6 @@
 
 Verified: 2026-12-13. Every `sh` block ran on the [test bench](test-bench.md).
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 Read for: turning one 16:9 film into vertical, square and portrait
 versions, with the subject kept in frame and the text inside the safe
 areas.
@@ -99,7 +95,7 @@ Platform overlays cover parts of a vertical frame. Platform-specs
 holds the figures per platform (for Meta Reels ads: top 14%, bottom
 35%, sides 6%; confirm in its quick reference). Rule: keep all text
 and the logo inside the most restrictive set for the destinations,
-and check with a guide overlay on a frame grab before encoding
+and compare their boxes with the guide's figures before encoding
 (overlays-and-logos.md).
 
 ```sh
@@ -150,7 +146,8 @@ product, a headline), crop loses it; fit or regenerate. Plan the
 vertical version in the shot plan.
 
 Trap: auto-reframe by centre crop on a film whose subject sits on a
-third. Check the first, middle and last frame of each shot.
+third. Ask the watching note whether the subject stays in frame through
+each shot.
 
 ## Choosing
 
@@ -161,4 +158,4 @@ third. Check the first, middle and last frame of each shot.
 - A subject that moves across the frame: a tracked crop box from
   the job sheet; not one fixed crop for the whole film.
 - A clip not yet made: generate 9:16 natively; not a reframe
-  afterwards (shoots are not a service we sell).
+  afterwards (filming is not a service we sell).

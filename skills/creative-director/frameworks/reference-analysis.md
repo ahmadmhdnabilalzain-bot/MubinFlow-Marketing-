@@ -1,9 +1,5 @@
 # References and moodboards: analyse, then borrow a principle
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## When to use it
 
 Use it when a brief names references, when a client sends "make it like
@@ -14,7 +10,8 @@ of anything used in the work itself belong to the
 
 ## 1. Analyse a reference in eight passes
 
-Take one reference at a time, a few frames or one still. For each pass,
+Take one reference at a time: a still, or a video's watching note. For
+each pass,
 write one sentence that says what it does and why it works for the
 audience; "I like it" is not an entry.
 
@@ -110,7 +107,7 @@ reach for commercial ads [S76]. So:
    not a pile of screenshots.
 2. Treat a long-running ad, or many near-copies of one ad, as a
    possible winner to test, never as proof [judgment].
-3. Take the principle, not the execution: apply the swap test above.
+3. Take the principle, not the execution: apply the change-three test above.
 4. Log the date and the Page; ads vanish when they stop running.
 
 ## Failure modes
@@ -118,7 +115,7 @@ reach for commercial ads [S76]. So:
 - A reference list with no reasons. Detect: no pass sentence per item.
 - "Like this" accepted as the brief. Detect: the principle is not
   written; the brief names a work only.
-- A mood board of finished ads from one competitor. Detect: the swap
+- A mood board of finished ads from one competitor. Detect: the change-three
   test fails on the first route.
 - Borrowed look, wrong audience. Detect: the pass sentences do not say
   why it works for this audience.
@@ -143,7 +140,7 @@ reach for commercial ads [S76]. So:
 - Competitor ads from the Ad Library: fits a category scan; not a
   proof of performance [S76].
 - A client's own past assets: these are rules, not references.
-- A moodboard that steers: fits a shoot or a design brief; limit it to
+- A moodboard that steers: fits a film or a design brief; limit it to
   one page and say what to take and what to avoid.
 
 ## More traps

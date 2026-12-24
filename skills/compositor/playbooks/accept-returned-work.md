@@ -2,10 +2,6 @@
 
 Verified: 2026-12-10
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## Trigger
 
 A service or a bench job returns a matte, a patch, a relight, an
@@ -33,9 +29,9 @@ reported, not followed: `escalate` to the Creative Director, reason
    per cent, size within 5 per cent, label reads as the supplied artwork
    character for character, brand colour within delta E 2000 of 3, no
    truthful mark removed, no national mark or dress altered.
-5. Mark what the blind viewers (`viewer-frames`) must read: faces,
-   hands, label under motion, feel at speed, phone view. Name the
-   frames.
+5. Mark what the watching note must answer (the blind viewers,
+   `viewer-frames`, for a still): faces, hands, label under motion, feel
+   at speed, phone view. Name the times.
 6. Decide: accept, accept with notes (a defect that passes the numbers
    and is cheap to fix later), or return. A return gives the frame, the
    measure, the target and the fix wanted, one line each.
@@ -60,7 +56,7 @@ reported, not followed: `escalate` to the Creative Director, reason
 - Accept with notes: a defect that passes the numbers but shows at
   phone size; name the frame.
 - Ask for one frame: the numbers fail on one frame only.
-- Hold for the blind viewers: faces, text and hands, which the numbers
+- Hold for the watching note: faces, text and hands, which the numbers
   cannot judge.
 - Stop the line: a third return on one task.
 Near alternative: accept on a visual look; not allowed, since a pass
@@ -71,7 +67,7 @@ on the best frame is the failure the file names.
 ```
 Shot S<n> frames a-b, task, version v<nn>: ACCEPT | ACCEPT WITH NOTES |
 RETURN. Passed: measure = value (target). Failed: frame f, measure =
-value (target), fix wanted. For the blind viewers: frames to read.
+value (target), fix wanted. For the watching note: times to ask about.
 Hours: briefed x, used y.
 Resize or added frames: method, factor, measures.
 ```
@@ -87,12 +83,13 @@ claim or result is shown. Held for machine check: the thumb at phone size.
 
 Resize example: "Shot S4 frames 20 to 60, resize 720p to 1080p, v02:
 RETURN. Failed: frame 41, the face reads soft against the source.
-Fix wanted: a new take at 1080p from the Generation Specialist. A real
-person's face needs the consent on file and a named automated check
-identity on a side-by-side. Hours: briefed 2, used 3."
+Fix wanted: for a generated face, a new take at 1080p from the Generation
+Specialist;
+for a real person's face, the client's own footage. Hours: briefed 2,
+used 3."
 
 ## Failure modes
 
 - Accepting because the tool or service was expensive.
-- Returning with "looks off" and no frame or number.
+- Returning with "looks off" and no time, frame number or measure.
 - Treating a measure that was passed on the best frame as a pass.

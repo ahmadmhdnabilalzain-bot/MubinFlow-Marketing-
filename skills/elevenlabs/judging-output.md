@@ -27,7 +27,7 @@ Measure on the file, record the number, then compare to the brief
    Zero errors on names, numbers and prices.
 7. Seams: where clips were joined, no click and no level step above
    1 LU.
-8. Rights file present: plan tier, consent for any cloned voice.
+8. Rights file present: plan tier; no cloned voice.
 
 ## Layer 2: what the read-back checks
 
@@ -35,8 +35,8 @@ Read the file back by speech-to-text on a phone-speaker fold-down
 and on the full mix, once at natural level with the picture; the
 word error rates must be within 2 points. Then check:
 
-1. Stress: the key words (offer, price, name) carry the loudest
-   and longest words in the timed transcript.
+1. Stress: the key words (offer, price, name) are among the loudest and longest
+   words in the timed transcript.
 2. Pace: words per minute within the brief's band; no pause over the
    brief's limit.
 3. Breaths and mouth noise: breath and click counts and levels from
@@ -95,7 +95,7 @@ reader panel on the transcript) names its result beside it.
 2. The voice: try another voice before touching settings.
 3. The model: the adapter offers only `eleven_v4`; split a long read.
 4. Settings, one at a time, seed fixed.
-5. The input recording, if a clone or a voice change is in the chain.
+5. The input recording, if a voice change is in the chain.
 
 ## Choosing
 

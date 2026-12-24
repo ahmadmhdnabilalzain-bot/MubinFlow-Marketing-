@@ -2,9 +2,6 @@
 
 Verified: 2026-12-14
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 When you need X, read from the line of Y:
 - A highlight that should bleed light: "Bloom".
 - A light source with streaks or a ghost: "Flare".
@@ -78,6 +75,5 @@ room a white screen is the key light.
   product that must show true colour in its highlights; a clinical look.
 - Near alternative: a lens-effect node in the grade (Resolve's Glow, a
   Blender Glare node): quick and display-referred; fine for a social
-  cut, not for a hand-off. Near alternative: shoot with a diffusion
-  filter (a real Pro-Mist): true, but fixed at shooting.
+  cut, not for a hand-off.
 - The profession's practice, not a standard.

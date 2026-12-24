@@ -17,8 +17,8 @@ Facts are in
    voice isolation. Speech only; it does not split a mix into stems
    [S11]. Keep the original beside the result; do not process twice.
 2. The words and timing are right, the voice is not the one the
-   client may use: voice changer, with a target voice the client holds
-   consent for. It keeps the performance of the source speaker
+   client may use: voice changer, with a designed or library target voice that
+   imitates no real person. It keeps the performance of the source speaker
    [S43]. It has no Arabic or Gulf accent target; the accent list
    names none [S43]. For a Gulf read, the client may supply its own
    speaker's recording; we make no generated Emirati-dialect voice in an
@@ -36,11 +36,12 @@ Facts are in
   approved for use: isolation; not the changer, since the voice is
   right; not dubbing, since no new language is asked.
 - A voice-over made by a staff member that must sound like the
-  client's approved brand voice: voice changer with a consented target
-  voice; not speech generation, because the staff member's timing and
+  client's approved brand voice: voice changer with the approved designed or
+  library brand voice, never a real person's; not speech generation, because
+  the staff member's timing and
   emphasis are what the client approved.
-- A finished 40-second ad needed in Hindi and Urdu with the same
-  voices: dubbing, scoped first (minutes times languages), with a
+- A finished 40-second ad with designed or library voices, needed in Hindi and
+  Urdu: dubbing, scoped first (minutes times languages), with a
   transcript check per language; not three re-records.
 - A script with no recording: speech generation in MSA; an Emirati
   accent only from the client's own speaker, since neither isolation nor
@@ -62,15 +63,15 @@ Facts are in
 ## Rights, every time
 
 - The speaker in the source recording consents in writing to the
-  change and to the use; the target voice owner consents to being
-  imitated; no real person's voice is cloned [S18]
+  change and to the use; the target voice is designed or library; no real
+  person's voice is cloned or imitated, consent or not [S18]
   (see [terms and rights](terms-and-rights.md), which covers
   impersonation and disclosure).
-- Never change a voice to imitate a real person, living or dead,
-  without authorisation, and never to make a public figure
+- Never change a voice to imitate a real person, living or dead, and never to
+  make a public figure
   appear to endorse a product [S13].
-- Dubbing that carries a real speaker's voice into another language is a
-   clone: not used use [judgment].
+- Dubbing that carries a real speaker's voice into another language is a clone:
+  not used [judgment].
 - Disclosure: where the audience would be misled that a synthetic
   voice is a person, check the [compliance](../compliance/SKILL.md)
   pack before release.

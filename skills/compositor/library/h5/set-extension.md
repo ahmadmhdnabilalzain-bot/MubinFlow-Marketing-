@@ -2,9 +2,6 @@
 
 Verified: 2026-12-14
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 When you need X, read from the line of Y:
 - A sky that is white, flat or wrong: "Sky replacement".
 - More building, more road, a site that is not finished: "Set
@@ -38,7 +35,8 @@ The result must not mislead on what a buyer or visitor can see:
   a match gets that below about 10 before grading [the 10 is
   judgment].
 - Depart when: the sun is in the frame, with flare and glare across
-  the subject; or the sky is seen through glass or water. Reshoot.
+  the subject; or the sky is seen through glass or water. Change the
+  shot.
 - Trap: trees and wires against a bright sky; they keep a bright
   fringe. Despill the edge to the new sky's colour and add light wrap
   (`relight-with-depth.md`).
@@ -53,7 +51,7 @@ The result must not mislead on what a buyer or visitor can see:
   simple shape at the right distance, with the perspective and lens
   of the plate (`frameworks/perspective-scale-and-lens.md`).
 - Start: a track (`camera-solve-and-screens.md`), a card or a block
-  in 3D, textured from a photograph taken from the shoot position,
+  in 3D, textured from a photograph taken from the camera's position,
   lit by the plate's light.
 - Depart when: the camera moves more than about 10 degrees across the
   shot: cards slide; build rough 3D.

@@ -2,10 +2,6 @@
 
 Verified: 2026-12-11
 
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 ## When to use it
 
 Use it when you direct, write or review a hero film of 30 seconds or
@@ -80,9 +76,10 @@ Do it in this order; the sum is forced to land, never fudged.
   good the light.
 - **10:10.** The hands read about 10:10 in every product frame: the
   two hands form a symmetrical V that frames the name on the dial
-  and keeps the date window clear. The client sets the real watch
-  before each shot and checks the first and last frame of the take. A film that
-  shows 4:37 in one shot and 10:10 in the next looks careless.
+  and keeps the date window clear. Every start picture and prompt sets
+  this time, and the watching note is asked for it at the start and end
+  of each take. A film that shows 4:37 in one shot and 10:10 in the next
+  looks careless.
   Keep the seconds hand clear of the other hands [judgment].
 - **Dial and Arabic engraving.** They come from the real watch,
   photographed in macro by the client, or are set by the Arabic editor
@@ -96,8 +93,8 @@ Do it in this order; the sum is forced to land, never fudged.
 May: the animatic, previsualisation, and background extension where
 the real plate is too narrow. Must not: the hero watch shot, a dial,
 an engraving, a real person's likeness. Every use is logged (tool,
-version, date, prompt, seed, edits, signer), inspected at 200 per cent
-and read by the automated readers before the client sees it. See
+version, date, prompt, seed, edits, signer), checked by the watching
+note (a still by the automated readers) before the client sees it. See
 [smart assets](ai-asset-direction.md) for the fault gate: count markers,
 read the hand time, read the Arabic letter by letter.
 
@@ -169,12 +166,12 @@ Claim no award and no ranking before one is announced.
 ## Failure modes
 
 - A table that sums to 1,438 or 1,442. Detect: add it twice.
-- Hands that change time between shots. Detect: read each product
-  frame at 200 per cent.
+- Hands that change time between shots. Detect: ask the watching note
+  for the time shown in each product shot.
 - A discount line smuggled into the end card. Detect: search the
   card for "free", "gift", "offer", "%".
 - Generated dial text that looks right at thumbnail size. Detect:
-  render the dial at 200 per cent and read each letter.
+  ask the watching note to read the dial letter by letter.
 
 ## Choosing
 

@@ -2,9 +2,6 @@
 
 Verified: 2026-12-14
 
-We never shoot or reshoot: where this page says to, ask the client for
-another file, or generate the shot.
-
 When you need X, read from the line of Y:
 - Can this capture method be used on a client job: "Licences".
 - How many photos, what they must show: "Rule".
@@ -53,7 +50,7 @@ matte or sprayed-matte surface where allowed; gloss and glass fail
 Depart when: the object is glass, chrome or liquid (model it:
 `playbooks/glass-caustics-and-hero-finish.md`,
 `playbooks/turntable-and-3d-jobs.md`);
-the place is large and needs a lens-true plate (shoot the plate).
+the place is large and needs a lens-true plate (ask the client for it).
 [judgment: the overlap and count figures are practice, not a standard;
 test on the first set and keep the count that solves.]
 Trap: delivering a splat view as if it were a surface; a splat is
@@ -67,7 +64,8 @@ wrong and looks right in a still.
 - Scale against the ruler; a false scale breaks the lens match.
 - Reproject: the solve's camera positions against the photographs; a
   large error means the set is not solved.
-- Colour: shoot a grey card and a colour chart in the set; match them as
+- Colour: where the client's photographs hold a grey card or colour
+  chart, match them as
   `frameworks/grain-sharpness-and-colour-match.md`.
 
 ## Choosing

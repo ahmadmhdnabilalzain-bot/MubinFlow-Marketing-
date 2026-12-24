@@ -31,10 +31,8 @@ palette, tempo and key, loudness profile, what is never done.
 4. Design the sonic logo: 1 to 3 seconds, one to three notes or
    one sound object, ending on a resolved sound; it must work
    in mono, on a phone speaker and at low volume. Make
-   five candidates, not one. [judgment] Done when each candidate has
-   its prompt, model, settings and seed
-   ([speech models](../frameworks/speech-models-and-settings.md)
-   for model notes).
+   five candidates, not one. [judgment] Done when each candidate has its
+   composer or licence line.
 5. Test the candidates the way a listener meets them: a phone speaker,
    earphones, a car mono fold, a muted-first film. Pass lines:
    survives the mono fold with 3 LU or less loss; clear at
@@ -44,10 +42,10 @@ palette, tempo and key, loudness profile, what is never done.
    panel is run by the pack.
 6. Choose and record the rights: music for a sonic logo should be
    made for the brand, with a written assignment from the maker,
-   because a logo is used for years and a licence ends. A
-   generated logo may not be protectable as one's own; confirm the
-   plan's terms ([music and licensing](../frameworks/music-and-licensing.md))
-   and take counsel on registration as a sound mark. [unverified]
+   because a logo is used for years and a licence ends. No generated logo is
+   used: it is composed or licensed ([music and
+   licensing](../frameworks/music-and-licensing.md)). Take counsel on
+   registration as a sound mark. [unverified]
 7. Write the palette: 5 to 8 sounds (the logo, a rising sting, a
    close sting, a UI tick, a bed theme in two lengths, a room
    tone) with a name, a file, a length and a use. Done when a new
@@ -66,7 +64,7 @@ palette, tempo and key, loudness profile, what is never done.
 
 ## The mnemonic in numbers
 
-- Length 1.5 to 3 s; 3 to 5 notes; main energy 500 Hz to 4 kHz, so it
+- Length 1.5 to 3 s; 1 to 3 notes; main energy 500 Hz to 4 kHz, so it
   holds in a cabin at about 70 dB and on a phone speaker, which
   carries little below 400 Hz. [judgment]
 - Fix tempo and key in the spec. Every version is one phrase cut to
@@ -117,9 +115,8 @@ palette, tempo and key, loudness profile, what is never done.
 - A brand that already has a jingle: audit and codify it; do not
   redesign. Does not fit when the jingle fails the mono and phone
   tests: then propose a short logo beside it, not a replacement.
-- Logo from a generated route versus a composer's assignment: use a
-  composer with a written assignment when the logo will live for
-  years; use a generated one for a campaign tag. A generated logo's
+- Logo: a composer with a written assignment, or a licensed piece; never a
+  generated one. A generated logo's
   ownership depends on the plan (see music and licensing).
 - Ramadan: a slower, sparser variant of the same bed, not a new bed.
 
@@ -129,9 +126,8 @@ palette, tempo and key, loudness profile, what is never done.
   with a reference list and ask counsel before use. Close
   resemblance is a rights risk whatever the intent. [judgment]
 - A client wants the founder's voice as the brand voice: their own recordings
-  only, never a clone; write consent and an alternate for when the founder
-  cannot
-  record; do not clone silently.
+  only, never a clone, consent or not; write an alternate for when the founder
+  cannot record.
 - A small brand with a short budget: skip the full sheet; fix the
   voice rule, one bed and one sting.
 - A single film in a one-off campaign: a campaign sound sheet only.

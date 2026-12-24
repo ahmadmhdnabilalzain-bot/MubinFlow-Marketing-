@@ -1,11 +1,6 @@
 # ProRes data rates and storage budgets
 
 Verified: 2026-12-14 on `ffmpeg 6.1.1-3ubuntu5` (`prores_ks`). Every
-
-Frames of a video: no Claude agent reads them (4ox). Where this page says
-to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
-
 `sh` block ran on the [test bench](test-bench.md).
 
 Read for: how big a ProRes master will be, how much disk a job needs,
@@ -23,8 +18,8 @@ and whether a file's reported bitrate fits the flavour it claims.
 | 5 | 4444 XQ | `XQ`, `ap4x` |
 
 The bench printed every pair above. Rule: identify a flavour by the
-`profile` field, never by its bitrate; neighbouring flavours differ by
-only 1.2 to 1.5 times and content moves a bitrate more than that.
+`profile` field, never by its bitrate; neighbouring flavours from LT upwards
+differ by only about 1.5 times and content moves a bitrate more than that.
 
 ## Apple's target data rates, Mb/s (no alpha)
 
@@ -67,7 +62,7 @@ one near it. Bench, 1920x1080 at 25p, 2 s, format bitrate (Mb/s):
 | Apple target, 25p | 38 | 85 | 122 | 184 | 275 |
 
 Noisy footage came out 5 per cent over every target; clean material
-came out at 34 to 47 per cent of it. Rule: budget disk from the
+came out at 34 to 46 per cent of it. Rule: budget disk from the
 table (the safe upper bound) and from a 10 s sample of the real film
 for the expected figure; take the larger of the two for a batch.
 
@@ -90,11 +85,11 @@ Use the stream `bit_rate` for the picture alone, or the format
    means the wrong row (a 50p file read as 25p), a different flavour,
    or a file that is not ProRes from this encoder. Below 0.3 times
    means a near-black or still picture, or a flavour lower than the
-   tag says; open a frame to decide.
+   tag says; decide from `signalstats` figures.
 4. Never accept or reject a flavour on this ratio alone; step 1 wins.
 
 Example: a 1080p25 file tagged `HQ` reads 62 Mb/s. Table 184; ratio
-0.34: plausible for clean graphics, so accept and look at a frame.
+0.34: plausible for clean graphics, so accept after the code figures.
 The same file reading 230 Mb/s is 1.25 times the table: wrong row,
 check the frame rate with `r_frame_rate`.
 

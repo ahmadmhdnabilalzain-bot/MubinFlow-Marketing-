@@ -17,8 +17,8 @@ and why (4gx). Nothing here is a default; the brief decides.
   access checks.
 - [Sound, music and voice](sonic-direction.md): five calls, loudness
   numbers, rights routes.
-- [Set and edit suite](set-and-suite-practice.md): the day in five
-  beats, cuts, grade lock.
+- [Edit suite](set-and-suite-practice.md): the suite in four beats,
+  cuts, grade lock.
 - [Packaging](packaging-direction.md): structure, hierarchy, variants,
   shelf, proofs.
 - [Retail and environments](retail-environment-direction.md): six

@@ -76,14 +76,14 @@ first call: two calls per step.
   0.65 to 0.75; for an energetic ad 0.35 to 0.45. [judgment]
 - Similarity: how closely output adheres to the reference voice;
   higher can cost naturalness [S2]; API default 0.75 [S9]. Keep the
-  default; raise only for a clone that drifts. [judgment]
+  default; raise only for a designed voice that drifts. [judgment]
 - Speed: not available on v4 [S2]. Pace on v4 is set by the script:
   cut words or lengthen sentences, and add pauses with ellipses and
   audio tags. To use a speed value, change to a model whose own
   settings show it, per the host's parameter list. Pack default:
   change the script before the model.
 - Style: not available on v4 [S2]; leave at 0 elsewhere (default).
-- Clone Strength: professional clones on v4, start at 0% [S2].
+- Clone Strength: not used; we make no voice clones.
 - Seed: optional, best effort, not guaranteed [S9].
 - Output format: the default is `mp3_44100_128`; higher bit rates
   and PCM need higher plans [S9]. The editing step needs a lossless
@@ -136,7 +136,7 @@ has to be set and then measured.
 2. Diff the record of the odd part against a good one, field by field.
    Common differences: model, a changed stability value, a script
    with other punctuation or tags, a part split at a different place,
-   a clone re-trained between parts. Done when the one difference is
+   a different voice id between parts. Done when the one difference is
    named.
 3. Measure what can be measured. Words per minute per part from the
    timed transcript (judging.md): a part more than about 10 per cent
@@ -163,8 +163,6 @@ has to be set and then measured.
 
 No real person's voice is cloned, consent or not. Use the client's own
 recording as it is, or a designed or library voice.
-
-- Source quality matters: clean audio, one speaking style [S2].
 
 ## Judging speech
 

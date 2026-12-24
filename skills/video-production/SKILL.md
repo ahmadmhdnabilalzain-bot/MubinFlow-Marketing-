@@ -33,8 +33,9 @@ An agent cannot hold a camera, sign a consent form or fly a drone.
   generated footage and voice, renders, thumbnails, sign-off checks.
 - We sell no shoot: footage comes from the client or is generated. Where
   the client shoots, the person on their side must: film, direct talent,
-  collect consent
-  forms, hold permits, fly drones and give consent for AI likeness.
+  collect consent forms, and hold permits; no AI likeness of a real person is
+  made; any
+  filming or drone flight is theirs, not ours.
   The client releases (release level, LEDGER 4a).
 - Every plan the agent writes names who does each step, in the form
   `Agent` or `Person: <role>`.
@@ -52,8 +53,8 @@ An agent cannot hold a camera, sign a consent form or fly a drone.
    Arabic checks (captions.md).
 5. Use only music cleared for the account type and the use, paid
    included; if unsure, use no music (music-and-sound.md).
-6. Disclose AI use where a platform or the law needs it, and never
-   generate a real person's likeness without written consent
+6. Disclose AI use where a platform or the law needs it, and never generate a
+   real person's likeness, consent or not
    (ai-video.md).
 7. Consent first: no identifiable person, child or private property
    in a public video without the right consent form (permits-and-consent.md).
@@ -118,8 +119,8 @@ public, paid or sent to people waits for the client's release.
   voice-over or sound effects. When a new voice-over replaces one and
   the film must re-time, the sound-designer pack's voice-led timing
   framework holds the rules.
-- [AI video, voice and avatars](ai-video.md): read when generating or
-  cloning video, voice or presenters.
+- [AI video, voice and avatars](ai-video.md): read when generating video, voice
+  or invented presenters.
 - [Programmatic video](programmatic-video.md): read when building
   videos from code, templates or data, or automating end to end.
 - [Repurposing long video](repurposing.md): read when cutting a long

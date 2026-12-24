@@ -9,7 +9,7 @@ Client: Daleel Home Care (fictional). Rate card read 2026-12-10.
 - 17 posts in the period: 5 pictures, 4 carousels (5 slides),
   8 short films of 20 seconds, 1080p.
 - Arabic and English; up to three platforms; monthly report.
-- Stills priced at fal's 4K rate, Nano Banana 3. Films: 4 start stills each,
+- Stills priced at fal's 2K rate, Nano Banana 3. Films: 4 start stills each,
   voice in both languages, one music track. No Blender, no licence; one free
   round a piece (5ba). 90% of generations pass first time.
 

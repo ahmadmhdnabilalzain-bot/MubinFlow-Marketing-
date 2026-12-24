@@ -7,12 +7,17 @@ import { request } from "./kit";
 const ask = (asked: object) => planFal(request("video", {
   requestSheet: "unused",
   asked: { format: "mp4", ...asked } }),
-{ sheet: 1, kind: "video", prompt: "a baker kneads dough" }, [], []);
+{ sheet: 1, kind: "video", prompt: "a baker kneads dough" }, STILL,
+  ["first-frame"]);
 const why = (asked: object) => {
   const p = ask(asked);
   return "body" in p ? "planned" : p.message;
 };
 const HD = { width: 1080, height: 1920 };
+
+/** The prepared still a film starts from. */
+const STILL = [{ mime: "image/png", data: "aGk=", role: "first-frame" }] as
+  never;
 
 describe("a film shot asked of fal", () => {
   it("plans a 1080p shot of a length the model takes", () => {

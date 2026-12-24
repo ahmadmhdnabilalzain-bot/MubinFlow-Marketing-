@@ -407,3 +407,18 @@ file `photosensitivity-and-contrast.md` line 38: said: "cent or more per
 
 - `skills/sound-designer/owner-terms.md` line 18: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+## Read whole again after the picture and film rules
+
+- skills/sound-designer/frameworks/gulf-voice-shortlist.md
+  lines 63, 123 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.
+- skills/sound-designer/library/sound-craft/adr-session.md
+  lines 81, 107, 137 as read: brought to the rules on frames, real voices
+  and likenesses, filming and music, or a plain error put right.
+- skills/sound-designer/playbooks/brand-sound-system.md
+  lines 34, 47, 69, 131 as read: brought to the rules on frames, real voices
+  and likenesses, filming and music, or a plain error put right.
+- skills/sound-designer/tools.md
+  lines 65 as read: brought to the rules on frames, real voices and
+  likenesses, filming and music, or a plain error put right.

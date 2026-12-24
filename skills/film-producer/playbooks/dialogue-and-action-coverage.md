@@ -70,8 +70,8 @@ shots (`../../generation-specialist/playbooks/ai-characters-across-shots.md`).
    voice (the `generation-specialist` framework `sound-method`).
    Done when each line names its voice, language and track.
 7. Run the risk screen from [design coverage](design-coverage.md) on each
-   row. A close face with speech scores at least 3: change the shape
-   (step 2), film it, or plan both attempts with a named fallback per
+   row. A close face with speech scores at least 3: change the shape (step 2),
+   use the client's own file, or plan both attempts with a named fallback per
    [takes and attempt budget](../frameworks/takes-and-attempt-budget.md).
 
 ## Action: steps
@@ -92,8 +92,8 @@ shots (`../../generation-specialist/playbooks/ai-characters-across-shots.md`).
      either side (camera and motion
      words:
      `../../generation-specialist/frameworks/camera-and-motion-words.md`).
-   - A stunt, a crowd contact or a vehicle at speed: film or composite;
-     never a model.
+   - A stunt, a crowd contact or a vehicle at speed: a client's file or a
+     composite; never a model.
 4. Put the camera where it helps the cut: a low angle adds power to a
    step, a long lens compresses a run, a handheld wide adds energy to a
    place but wobbles a close face
@@ -109,10 +109,11 @@ shots (`../../generation-specialist/playbooks/ai-characters-across-shots.md`).
   tool moves a mouth on a finished clip. The lengths differ, so give the
   longer language the shot length.
 - **A real person speaks:** their own recording beats any generated mouth;
-  generation is for an invented speaker or a short extension the person
-  agreed to. Consent is a rights row in the plan.
+  generation is for an invented speaker only, never to add words or
+  movement to a real person. Their consent is a rights row in the plan.
 - **The brief insists on a handshake, a pour, a hug:** these are contact
-  shots. Make them a stills sequence, film them, or show the moment before
+  shots. Make them a stills sequence, use a file the client filmed, or show the
+  moment before
   and after.
 - **Standard coverage is wrong** when the format is a 9:16 short: skip the
   master, open on a medium close, and let one over-the-shoulder carry
@@ -168,10 +169,10 @@ attempt risk: master 1 point, insert 0, over-the-shoulder rows 2 each.
 ## Choosing
 
 - **Own recording of a real speaker** fits any real person; **a generated
-  mouth** fits an invented speaker or a short extension they agreed to.
+  mouth** fits an invented speaker only.
 - **Each language its own track** fits any bilingual dialogue; the longer
   language sets the shot length.
-- **A stills sequence, a filmed take, or the moment before and after**
+- **A stills sequence, a client's filmed take, or the moment before and after**
   fits a contact shot; a single generated contact shot fits none.
 - **Skip the master, open on a medium close** fits a 9:16 short; a master
   fits a 16:9 scene that needs the place.

@@ -6,8 +6,10 @@ What the provider states: Eleven v4 and v3 list Arabic (`ar`);
 Multilingual v2 lists Arabic with a UAE variant and Flash v2.5
 carries the same set [S6]. No Gulf-dialect selector for speech was
 found on the pages read. Gulf (Khaleeji) delivery must come from the
-voice itself, confirmed by the three-reader panel (the Gulf reader
-must pass) and the viewer's report. [judgment]
+voice itself. The three-reader panel (the Gulf reader must pass) checks only
+the wording
+on the speech-to-text transcript; the accent stays "dialect not verified".
+[judgment]
 
 ## Choosing the Arabic register
 
@@ -143,8 +145,9 @@ spoken right (judging.md).
   written even when it was said wrongly, so a transcript with
   priming cannot prove pronunciation.
 - Missing transcript: write "speech not checked" and do not accept.
-- Stress and MSA correctness: the viewer's report if sure,
-  otherwise a measured check. Arabic names and dialect: the reader panel.
+- Stress and MSA correctness: the reader panel on the transcript; what a
+  transcript cannot show is written "not verified". Arabic names and dialect:
+  the reader panel.
 - A word that differs between transcript and script: do not retry
   until the sound is confirmed; the transcriber may be wrong.
 
@@ -154,5 +157,5 @@ spoken right (judging.md).
 - A brand name in Latin inside an Arabic sentence without a pause.
 - Accepting an MSA read as Khaleeji.
 - Trusting a keyterm-primed transcript for a name.
-- Expecting the same accent in Arabic from a clone made in English:
-  v4 does not carry it across [S2].
+- Expecting an accent to carry from an English voice into Arabic: v4 does not
+  carry it across [S2].
