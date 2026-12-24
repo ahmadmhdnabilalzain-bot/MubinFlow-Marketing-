@@ -8,6 +8,10 @@ import os from 'node:os';
 import path from 'node:path';
 import { makePreview, readMark, visibleLayer, ID_LENGTH }
   from './watermark.mjs';
+import { END_709 } from './rec709.mjs';
+
+// The checks of org/release-policy.json and the words they share.
+export * from './release-policy.mjs';
 
 /** Whether the clean original may leave. Our own site needs no mark. Any
  * fact that is not exactly true counts as not so. */
@@ -24,7 +28,8 @@ function markedFilm(bytes, id) {
       at('in')]).toString().trim().split(',').map(Number);
     fs.writeFileSync(at('layer.png'), visibleLayer(w, h, id).png);
     execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', at('in'), '-i',
-      at('layer.png'), '-filter_complex', 'overlay', '-c:v', 'libx264',
+      at('layer.png'), '-filter_complex', `overlay,${END_709}`,
+      '-c:v', 'libx264',
       '-pix_fmt', 'yuv420p', '-movflags', '+faststart', at('out.mp4')]);
     return fs.readFileSync(at('out.mp4'));
   } finally {
