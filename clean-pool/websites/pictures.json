@@ -134,5 +134,39 @@
     "stored": "20261224-203537-b-lightship-3-phone.webp"
    }
   ]
+ },
+ "forge-automotive": {
+  "sheets": [
+   {
+    "file": "forge-automotive-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "8e0dd175b895c0b5cdb76f3d345cf42f6d5637cf8a24e7631b670f0fe28055a2",
+    "bytes": 471414,
+    "stored": "20261224-204246-b-forge-automotive-1-visit.webp"
+   },
+   {
+    "file": "forge-automotive-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "909b302f2420a3d10f9dbf4dff14bfb4f4cea71786932d6c24c821be068fbaea",
+    "bytes": 349112,
+    "stored": "20261224-204256-b-forge-automotive-2-motion.webp"
+   },
+   {
+    "file": "forge-automotive-3-phone.webp",
+    "stills": [
+     31,
+     36
+    ],
+    "sha256": "bf02c1f8fae1d56a41bfa6bd6eb77dd8c5cab6c1678986450e5ba21d5fe54acb",
+    "bytes": 224728,
+    "stored": "20261224-204257-b-forge-automotive-3-phone.webp"
+   }
+  ]
  }
 }
