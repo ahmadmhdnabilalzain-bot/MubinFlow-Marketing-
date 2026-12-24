@@ -92,9 +92,3 @@ lay lettering by code and use no generation upscaler.
 - Search grounding: 5,000 free requests a month shared across Gemini 3
   and newer, then USD 14 per 1,000, capped at 1,500 a day.
 - Free tier: not available. Paid tier does not train on your data.
-
-## What our adapter lacks (see `google-image.ts`)
-
-It targets `gemini-nano-banana-2.1` with minimal thinking only. Not in
-it by a grep: the Nano Banana 3 model, 8K, `background`, masks, upscale,
-layers, SVG and video references. UT5 confirms in code.

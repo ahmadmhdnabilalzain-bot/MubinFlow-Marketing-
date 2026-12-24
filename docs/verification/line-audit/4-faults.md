@@ -85,3 +85,24 @@ Files: `docs/benchmarks/higgsfield/samples-pictures.md`, `-5`, `-6`, `-7`,
 - `picture-gpt-image-2-6.md`, `picture-nano-banana-3.md`,
   `picture-seedream-5-5.md`, `picture-soul.md`. Was: nothing said which
   models and steps are ours. Now: "record only" note.
+
+## `docs/benchmarks/makers/` (film pages)
+
+- `routing-refresh.md`, top, sections 6 and 8. Was: "no 4K unless the client
+  asks in writing"; upscale "only when the brief asks". Now: no 4K at all;
+  upscale is a record only.
+- `samples-flux3-image.md`, `samples-flux3-video.md`,
+  `samples-gemini-omni.md`, `samples-kling-4.md`, `samples-minimax-h3.md`,
+  `samples-veo.md`, `samples-wan-grok-notes.md`. Was: "Copy" and "Lessons"
+  lines read as orders, some asking for generated words or 4K. Now: a
+  "record only" note.
+- `video-alibaba.md`, `video-flux.md`, `video-google.md`, `video-grok.md`,
+  `video-kling.md`, `video-minimax.md`, `video-index.md`. Was: nothing said
+  which film models are ours. Now: a "record only" note.
+- `video-google.md`, `video-index.md`. Was: "our `google-film.ts` targets
+  Omni". Now: removed; no such file.
+- `finish-sync.md`. Was: figures held by "our `lipsync-models.ts`". Now:
+  removed; no such file.
+- `picture-gpt-image-2-6.md`, `picture-nano-banana-3.md`, last section. Was:
+  "what our adapter covers/lacks" for adapter files that do not exist. Now:
+  section removed (it described code, not the maker).

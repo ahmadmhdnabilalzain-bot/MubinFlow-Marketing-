@@ -108,10 +108,3 @@ GPT Image is not one of ours.
   which needs a script. One data point seen: 824 tokens, about USD
   0.0247, at one setting; the setting was not captured. Do not rely
   on it. Prices in `prices-openai.ts` match the rates above.
-
-## What our adapter covers (see `openai-image.ts`)
-
-It already names the four 2.5 and 2.6 models and checks sizes. From a
-grep for the fields above, it shows no sign of `complexity`, `markup`,
-svg or gif output, `moderation` or `safety_identifier`. UT4 confirms in
-code; treat this list as a lead, not a finding.

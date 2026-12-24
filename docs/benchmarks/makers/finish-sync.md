@@ -35,8 +35,7 @@ screen.
   languages; USD 0.107 to 0.133 a second.
 - lipsync-1.9.0-beta: USD 0.02 to 0.025 a second.
 - The range in each price is the plan: the lower figure is the larger
-  plan. Our `lipsync-models.ts` holds USD 0.12 for sync-3, the middle
-  of the range; keep it as an estimate and check the estimate call.
+  plan.
 
 ## Request, `POST https://api.sync.so/v2/generate`
 
@@ -118,8 +117,8 @@ screen.
 - Refuse before the call when: the input has no moving mouth for
   lipsync-2 or -pro; more than one face with no speaker choice; more
   than the plan's length; the language is outside the dub list.
-- Arabic: sync-3 lists 95 or more languages and our file holds Arabic
-  as listed, but no page read shows an Arabic sample. Treat Gulf
+- Arabic: sync-3 lists 95 or more languages, but no page read shows an
+  Arabic sample. Treat Gulf
   speech as untested and judge mouth, teeth and timing on a real clip.
 
 ## Billing detail (SY1)

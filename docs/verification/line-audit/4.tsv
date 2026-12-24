@@ -28,13 +28,29 @@ docs/benchmarks/logo-identity/sources.md	36	a1de7d8db72c	-	0	Trace the logo stud
 docs/benchmarks/makers/fal-gaps.md	568	7134ba6a42c9	adc9ab0e2ee4	2	Compare fal and direct prices per maker for gaps
 docs/benchmarks/makers/finish-background.md	79	76eed22bea08	-	0	Choose a cut-out route after testing hair, glass and jewellery
 docs/benchmarks/makers/finish-eleven.md	122	39b42243a943	51b2fe2b1e3a	1	Price and limit ElevenLabs dubbing, voice change and isolation
-docs/benchmarks/makers/finish-sync.md	163	ee57999e551b	c986805a6e09	2	Read Sync lip-sync fields, never run on finished clips
+docs/benchmarks/makers/finish-sync.md	163	ee57999e551b	0c843e34a9a5	3	Read Sync lip-sync fields, never run on finished clips
 docs/benchmarks/makers/finish-upscale.md	94	2c387608ad37	6ee4b463b421	1	Record upscaler and frame-rate fields; no generation upscale
 docs/benchmarks/makers/google-current-gaps.md	66	7cd47c8bd929	461ae2808d81	1	See what Google adapters lacked and that Veo closed
 docs/benchmarks/makers/picture-flux-3-1.md	32	0577bd0684b7	-	0	Write Flux 3.1 briefs and pick size and price
-docs/benchmarks/makers/picture-gpt-image-2-6.md	113	0c190aff8302	13033b9c17ea	1	Record GPT Image request fields, not a model we use
+docs/benchmarks/makers/picture-gpt-image-2-6.md	113	0c190aff8302	bc0ae2656740	2	Record GPT Image request fields, not a model we use
 docs/benchmarks/makers/picture-index.md	45	2050368b872c	b9abfebd3291	3	Compare picture makers; lay lettering by code, not models
 docs/benchmarks/makers/picture-muse-image-2.md	31	6cb52f4433e4	-	0	Write Muse Image 2 briefs in physical, photographic terms
-docs/benchmarks/makers/picture-nano-banana-3.md	97	aa95f858281e	de0a0c50a2f2	1	Read Nano Banana 3 call fields, references, masks, prices
+docs/benchmarks/makers/picture-nano-banana-3.md	97	aa95f858281e	3cc4c7101ad3	2	Read Nano Banana 3 call fields, references, masks, prices
 docs/benchmarks/makers/picture-seedream-5-5.md	94	3376875e65a1	9905761db7f1	1	Record Seedream fields; a maker we do not use
 docs/benchmarks/makers/picture-soul.md	50	458631327a0b	f600a01ff450	1	Record Soul catalogue fields; never used for our work
+docs/benchmarks/makers/routing-refresh.md	269	690d46e36f77	a9a29ad0e61f	3	Record dated route prices; current rulings name our models
+docs/benchmarks/makers/samples-flux3-image.md	113	15df1d6b4c56	f0b215e37c65	1	Study FLUX still samples without copying them into work
+docs/benchmarks/makers/samples-flux3-video.md	130	b8d2b9b54011	d1b2418432bb	1	Study FLUX film samples for shot and grade ideas
+docs/benchmarks/makers/samples-gemini-omni.md	150	e25534be4207	30f35b230cc0	1	Study Omni edit-in-place samples and event-driven timing
+docs/benchmarks/makers/samples-kling-4.md	105	eebf973acf9b	b38bd8a82f0f	1	Study Kling banner clips for scale ladder and accents
+docs/benchmarks/makers/samples-minimax-h3.md	113	da4e91311152	329f131d862e	1	Study MiniMax showcase looks, loops and loudness
+docs/benchmarks/makers/samples-veo.md	132	6175fe541557	e1496d84bf47	1	Keep one event and two moves per eight seconds
+docs/benchmarks/makers/samples-wan-grok-notes.md	100	742951da8005	989d15b4e7a8	1	Write timed Wan shot lists: size, action, detail
+docs/benchmarks/makers/video-alibaba.md	120	f37c912284c7	917ad1dd7f32	1	Know Happy Wan request fields, limits and prices
+docs/benchmarks/makers/video-flux.md	59	16ce20caa030	513a66b3a33d	1	Record FLUX video fields; not a model we use
+docs/benchmarks/makers/video-google.md	114	aadd0552fb46	e0286a08764f	2	Record Veo and Omni limits; neither is ours
+docs/benchmarks/makers/video-grok.md	66	aca946d21e47	979ef6df0b59	1	Record Grok video fields; not a model we use
+docs/benchmarks/makers/video-index.md	71	e500bada93b6	66472908095d	2	Find which maker file holds each video model
+docs/benchmarks/makers/video-kling.md	84	85eb80acc14a	cb4c3278b5ef	1	Record Kling request rules; not a model we use
+docs/benchmarks/makers/video-minimax.md	95	02d3456b2d18	4467f4e74d7d	1	Record MiniMax request fields; not a model we use
+docs/benchmarks/makers/video-muse.md	50	a2740ccd1ef4	-	0	Brief Muse Video 2 references and write its prompts

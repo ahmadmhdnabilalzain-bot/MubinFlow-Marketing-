@@ -3,6 +3,10 @@
 Read 2026-12-11 from Google's own pages, named in each section. Nothing
 generated, no sign-up. "Not found" means the page does not say.
 
+Record only. Our films are made with Muse Video 2 or Happy Wan (not Prime),
+at 720p or 1080p, never 4K.
+Veo and Omni are not ours.
+
 ## Veo 3.1: where it can still be called
 
 - Gemini API: the Veo 3.1 preview models (`veo-3.1-generate-preview`,
@@ -110,5 +114,4 @@ at 1.2 rates.
 - Higgsfield: Omni takes up to 7 images and 3 videos. Google: 6 images
   across all durations; 1 or 3 reference videos by length.
 - Higgsfield: 3 to 15 s, 360p to 4k, ratios 16:9 and 9:16: matches.
-- Our `google-film.ts` already targets `gemini-omni-1.2-flash`; the Veo
-  preview names are gone from the Gemini API, so no Veo route there.
+- The Veo preview names are gone from the Gemini API, so no Veo route there.
