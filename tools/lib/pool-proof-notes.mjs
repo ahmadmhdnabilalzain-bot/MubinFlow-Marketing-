@@ -11,6 +11,8 @@ export const notes = {
     "- used: six words in a row found in that file alone, not in what "
     + "the agent", "  was told about the job, and seen in what it wrote there."
     + " A lower bound: a rule", "  followed in other words is not seen.",
+    "- named: files a seat named with a rule whose words are in the work."
+    + " Listed", "  only: a claim never makes an agent proved.",
     "- unshown: files a seat named with a rule that is in the file, but whose "
     + "words", "  are not in the work. false: claims of a file not sent or a "
     + "rule not", "  in it.",
