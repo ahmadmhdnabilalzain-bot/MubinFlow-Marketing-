@@ -186,13 +186,17 @@ const withThird = (order, cards) => (slotTable(order).products.length < 3
 /** The stand-in rule reader: the skyline card cannot be corrected;
  * every other note is judged no fault. */
 function standInRead(task) {
-  const draft = task.split('--- the draft ---')[1] ?? '';
-  const notes = (draft.split('--- notes from code')[1] ?? '')
-    .match(/^\d+\. /gm) ?? [];
-  return JSON.stringify({ findings: [], notes: notes.map((_, index) => ({
-    index, breaks: false, why: 'stand-in: meant otherwise' })),
-  setAside: /skyline/i.test(draft) ? { reason: 'a stock look is the whole '
-    + 'idea' } : null });
+  const parts = task.split(/^=== piece (\S+) ===$/m).slice(1);
+  const pieces = {};
+  for (let i = 0; i < parts.length; i += 2) {
+    const notes = (parts[i + 1].split('--- notes from code')[1] ?? '')
+      .match(/^\d+\. /gm) ?? [];
+    pieces[parts[i]] = { findings: [], notes: notes.map((_, index) => ({
+      index, breaks: false, why: 'stand-in: meant otherwise' })),
+    setAside: /skyline/i.test(parts[i + 1]) ? { reason: 'a stock look is '
+      + 'the whole idea' } : null };
+  }
+  return JSON.stringify({ pieces });
 }
 
 /** The stand-in `ask`: answers by the kind of call it is given. */

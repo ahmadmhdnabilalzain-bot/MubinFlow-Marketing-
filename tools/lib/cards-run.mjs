@@ -5,10 +5,11 @@
 // The model, the network and the spend context come in as `d`:
 // { ask, models, job, jobsRoot }. Nothing here reads a network.
 import { cardsForOrder } from './concept-card-lines.mjs';
-import { adjustRanked, meaningRead } from './card-meaning.mjs';
+import { meaningRead } from './card-meaning.mjs';
+import { reviewRanked, seatOf, sendTwinsBack } from './cards-review.mjs';
+import { reviewCalls } from './cards-review-cost.mjs';
 import { draftCards, seatsOf, STEP_CARDS, writerSystem, writerTask,
 } from './concept-cards.mjs';
-import { distinctCardFaults } from './gate-rules-card.mjs';
 import { conceptSheet } from './concept-sheet.mjs';
 import { KEEP, rankCards, rankSystem, rankTask, readFresh, SHOW,
   STEP_SELECT,
@@ -31,9 +32,6 @@ const MAX_ROUNDS = 3;
  * cold-cache estimate (seat-cost.mjs) plus the longer reply of the
  * writers; a second round is the worst case. Not a limit (4ui). */
 export function preflight(order, models) {
-  // TODO(5br): the rule reader is not priced here. It reads the whole
-  // website rules (about 2.2 M characters, 6 batches) for every card, so a
-  // paid round costs far more than this says.
   const sheet = conceptSheet(order);
   const t = slotTable(order);
   // each call is sized as it will be sent: the door's rules and guides
@@ -64,7 +62,8 @@ export function preflight(order, models) {
   const rank = sized('blind ranking', models.cd, 'creative-director',
     STEP_SELECT,
     rankSystem, rankTask(stub.slice(0, 8), t, sheet.text));
-  const calls = [...writers, fresh, rank];
+  const calls = [...writers, fresh, rank,
+    ...reviewCalls(order, models, writers, rank)];
   const one = calls.reduce((n, c) => n + c.usd, 0);
   return { sheetBytes: sheet.bytes, calls, oneRoundUsd: round(one),
     worstCaseUsd: round(round(one) * MAX_ROUNDS) };
@@ -80,23 +79,6 @@ async function choose(order, cards, sheet, d, prior) {
   const rank = await rankCards(order, fresh.stands, sheet.text, d, prior);
   return { ...fresh, ranked: rank.kept, below: rank.below,
     costUsd: fresh.costUsd + rank.costUsd };
-}
-
-/** The card's own writer, who corrects it. */
-const seatOf = (models) => (c) => {
-  const s = seatsOf(models).find((x) => x.lens === c.lens);
-  return { model: s.model, role: s.role, system: writerSystem(s) };
-};
-
-/** The later of two cards that say one thing. */
-function twinsOf(cards) {
-  const out = [];
-  cards.forEach((b, j) => {
-    const a = cards.slice(0, j).find((x) => !out.some((y) => y.id === x.id)
-      && distinctCardFaults([x, b]).length > 0);
-    if (a) out.push({ id: b.id, faults: distinctCardFaults([a, b]) });
-  });
-  return out;
 }
 
 /** The dropped cards with their whole drafts, kept on file. */
@@ -124,6 +106,7 @@ export async function runCards(order, d) {
   let cards = [];
   let stood = [];
   let ch = { ranked: [] };
+  let sheet;
   let turned;
   // every seat that lost a card writes once more; a third writing only
   // while the set is short
@@ -131,6 +114,7 @@ export async function runCards(order, d) {
     && (rec.rounds < 2 || ch.ranked.length < SHOW))) {
     rec.rounds += 1;
     const r = await draftCards(order, d, rec.rounds, turned);
+    sheet = r.sheet;
     rec.sheetBytes ??= r.sheet.bytes;
     rec.seats.push(...r.seats.map(({ cards: c, ...s }) => ({ ...s,
       round: rec.rounds, cards: c.length })));
@@ -143,10 +127,9 @@ export async function runCards(order, d) {
     rec.costUsd += g.costUsd;
     Object.assign(rec.ruleReads, g.records);
     stood = [...stood, ...g.kept].filter((c) => !out.has(c.id));
-    const twins = twinsOf(stood);
-    rec.gateDropped.push(...whole(g.dropped, cards),
-      ...whole(twins, stood));
-    stood = stood.filter((c) => !twins.some((x) => x.id === c.id));
+    rec.gateDropped.push(...whole(g.dropped, cards));
+    // the same headline sends the later card back; it is not refused
+    stood = await sendTwinsBack(order, stood, d, rec);
     const prior = new Map(ch.ranked.map((x) => [x.card.id,
       { total: x.total, scores: x.scores }]));
     ch = await choose(order, stood, r.sheet, d, prior);
@@ -155,14 +138,9 @@ export async function runCards(order, d) {
     rec.costUsd += ch.costUsd;
     turned = turnedOf(rec, r);
   }
-  // draft, review, adjust: only an adjusted card goes to its picture
-  const adj = await adjustRanked(order, ch.ranked.slice(0, KEEP), d,
-    seatOf(d.models));
-  rec.adjusted = adj.adjusted;
-  rec.gateDropped.push(...whole(adj.dropped, cards));
-  Object.assign(rec.ruleReads, adj.records);
-  rec.costUsd += adj.costUsd;
-  ch = { ...ch, ranked: adj.ranked };
+  // draft, review, adjust, score again: only that reaches a picture
+  ch = { ...ch, ranked: await reviewRanked(order, ch.ranked, sheet, d,
+    rec) };
   rec.costUsd += rec.seats.reduce((n, s) => n + s.costUsd, 0);
   return finish(order, rec, ch, cards);
 }

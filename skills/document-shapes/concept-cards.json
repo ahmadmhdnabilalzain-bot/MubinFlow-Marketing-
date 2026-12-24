@@ -58,6 +58,22 @@
           "additionalProperties": {}
         }
       },
+      "replaced": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "out": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40,
+              "bound": "id"
+            }
+          },
+          "required": ["out"],
+          "additionalProperties": {}
+        }
+      },
       "ruleReads": {
         "type": "object",
         "propertyNames": {"type": "string"},
