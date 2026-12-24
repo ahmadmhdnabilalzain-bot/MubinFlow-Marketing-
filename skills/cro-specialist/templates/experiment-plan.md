@@ -89,7 +89,8 @@ found, or "Not applicable:" and why.
 - Segments read afterwards, and the caution on them.
 
 ## Quality assurance
-- Variant checked on phone and desktop, in Arabic and English.
+- Variant checked on phone and desktop, in every language the client
+  chose.
 - Events fire in both arms.
 - Consent: events fire only after consent, as in `measurement-plan`.
 

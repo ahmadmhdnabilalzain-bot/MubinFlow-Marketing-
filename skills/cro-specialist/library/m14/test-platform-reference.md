@@ -211,7 +211,7 @@ newer Data Platform; newer campaigns use a different report engine
 - Marketing site, no developer, 20,000 visits a month. Fits: a visual
   client-side tool or the site builder's own testing. Does not fit: a
   flag platform (needs code). Near alternative: a prototype test with
-  users before traffic.
+  blind `task-visitor` runs before traffic.
 - Shop changing delivery thresholds and prices. Fits: a flag platform
   or the shop's server-side route. Does not fit: a visual editor (price
   shown but not charged). Near alternative: a before-after: weaker.

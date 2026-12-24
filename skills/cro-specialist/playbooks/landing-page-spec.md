@@ -29,8 +29,8 @@ from the ppc-specialist, brand rules, proof assets, legal limits.
 5. Plan proof and trust ([trust](../frameworks/trust-and-social-proof.md));
    each item has a source and a client approver.
 6. Spec the form or contact route ([forms playbook](forms-and-lead-flows.md)).
-7. Bilingual and RTL rules: Arabic is its own page, not a
-   translation widget; mirror the layout with `dir="rtl"` and logical
+7. Bilingual and RTL rules, where the client chose Arabic: it is its own page,
+   not a translation widget; mirror the layout with `dir="rtl"` and logical
    CSS properties [S51]; isolate numbers and Latin terms with
    bidirectional markup [S52]; set `lang` on pages and on language
    switch links [S53]. Done when each language has a mirrored
@@ -51,9 +51,11 @@ from the ppc-specialist, brand rules, proof assets, legal limits.
     file names and sizes, consent tool and cookie categories,
     language and direction settings, analytics event names, owners.
     No placeholder text. An unknown reads "Not known: how found, owner,
-    default used meanwhile". Then start a fresh model reader session
-    holding only the spec; ask it to list every question it would
-    need answered to build, and count them. Fix the spec until none
+    default used meanwhile". Then an automated cold reader, holding
+    only the spec, lists every question it would need answered to
+    build; you have no tool that starts one, so until one has run,
+    read the spec yourself as that reader, holding nothing else, and
+    write "self-read" beside the count. Fix the spec until none
     is blocking; write the final count in the artifact header
     ("Cold-build read: n blocking questions, YYYY-MM-DD"). Done when
     the count is zero.
