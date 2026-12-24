@@ -30,6 +30,9 @@ import { previewed } from './lib/preview-flowkit.mjs';
 import {
   concept, facts, prompt, ROOT, seams, verdict,
 } from './lib/preview-testkit.mjs';
+import { useTestPool } from './lib/clean-testkit.mjs';
+
+useTestPool();
 
 register();
 const m = await import('../packages/marketing/src/marketing/index.ts');

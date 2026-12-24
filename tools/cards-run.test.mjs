@@ -11,6 +11,12 @@ import { standInAsk } from './lib/cards-standin.mjs';
 import { preflight, runCards } from './lib/cards-run.mjs';
 import { MODELS, otherOrder, ownOrder, ROOT } from './lib/cards-test-kit.mjs';
 import { warnOver } from './lib/size-warn.mjs';
+import { useTestPool } from './lib/clean-testkit.mjs';
+import { caseAllowance } from './lib/clean-cases.mjs';
+import { cleanPrefix, useCleanSeams } from './lib/clean-door.mjs';
+import { estimateSeatCalls } from './lib/seat-cost.mjs';
+
+useTestPool();
 
 const MOVES = 'Arrival: nothing, phone same. Pointer: nothing, phone same. '
   + 'Hover: nothing, phone same. Press: nothing, phone same.';
@@ -85,15 +91,19 @@ test('the same run serves another order', async () => {
 });
 
 test('preflight lists every call and a worst case of three rounds', () => {
+  useCleanSeams({});
   const p = preflight(ownOrder(), MODELS);
   // the five of the round, then the review (5br, 4ty)
   assert.deepEqual(p.calls.slice(5).map((c) => c.call), [
     'rule read (all cards)', 'rule read (changed)',
     'rule read (last, whole)', 'corrections (writers)', 'score again']);
-  // sized as sent (call-cost): filed calls of this step carried 254,739
-  // tokens and cost 2.14 USD each, so a round is not under 2 USD
+  // sized as sent (call-cost): these five are clean steps (5cn), so each
+  // carries at least the pool pages, the cases and their sheets
+  const allow = caseAllowance();
+  const floor = estimateSeatCalls('opus', cleanPrefix().text, allow.text,
+    allow.pictures).tokens;
   for (const c of p.calls.slice(0, 5)) {
-    assert.ok(c.tokens > 127_000 && c.tokens < 382_000, `${c.call}`);
+    assert.ok(c.tokens > floor && c.tokens < 382_000, `${c.call}`);
   }
   assert.ok(Math.abs(p.oneRoundUsd - p.calls.reduce((n, c) => n + c.usd, 0))
     < 1e-3);

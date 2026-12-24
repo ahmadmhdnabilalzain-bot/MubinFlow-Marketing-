@@ -17,6 +17,9 @@ import {
 import { makerSession, scriptedAsk } from './lib/concept-testkit.mjs';
 import { judgeSet } from './lib/concept-distinct-judge.mjs';
 import { conceptFingerprint } from './lib/step-loop.mjs';
+import { useTestPool } from './lib/clean-testkit.mjs';
+
+useTestPool();
 
 register();
 const m = await import('../packages/marketing/src/marketing/index.ts');

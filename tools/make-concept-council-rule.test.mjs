@@ -9,6 +9,9 @@ import { COUNCIL_RULE } from './lib/make-concept-run.mjs';
 import {
   good, keptOf, make, prepare,
 } from './lib/concept-flow-kit.mjs';
+import { useTestPool } from './lib/clean-testkit.mjs';
+
+useTestPool();
 
 // These tests stand in a maker that submits faults unchecked, to prove the
 // host's own gates still judge it (am-40: a real one checks first).

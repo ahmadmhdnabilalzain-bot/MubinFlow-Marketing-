@@ -10,6 +10,9 @@ import { claudeAsk } from './lib/claude-ask.mjs';
 import { useSpawn } from './lib/claude-spawn.mjs';
 import { FRESH_SYSTEM, freshTask } from './lib/fresh-eyes.mjs';
 import { withUsage } from './lib/usage.mjs';
+import { useTestPool } from './lib/clean-testkit.mjs';
+
+useTestPool();
 
 const task = freshTask([{ id: 'a', firstScreen: 'A drawing sheet.' }]);
 const MODEL = 'claude-opus-5-6';
@@ -57,5 +60,7 @@ test('the fresh reader is sent its line and the screens, no pack',
 test('the reader\'s line with another job goes through the door',
   async () => {
     await assert.rejects(sent({ system: FRESH_SYSTEM,
-      task: 'Write the home page.' }), /order file|bar|knowledge/);
+      task: 'Write the home page.' }),
+    // the door of a clean step: held to the cases it was sent (5cn)
+    /clean pool: the step is not made: no <taken> block/);
   });
