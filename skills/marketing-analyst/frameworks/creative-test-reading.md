@@ -98,7 +98,10 @@ Performance Lead.
 4. **No winner on a guardrail loss.** A cover that wins taps and loses
    bookings is a loss.
 5. **Holiday windows** are two tests, never pooled.
-6. **Repeat before generalising.** A win on one creator or one week is
+6. **An A/B verdict needs at least 14 days** (longer if the
+   conversion cycle is longer); pausing one weak ad is the separate
+   7-day rule below.
+7. **Repeat before generalising.** A win on one creator or one week is
    a candidate pattern until a second run agrees `[judgment]`.
 
 ## Traps
@@ -149,7 +152,9 @@ cost** of spend and **seven days**. Before that, read it and wait.
 3. its hook rate and hold rate trail the other ads in the set;
 4. it gets no credit (attribution gives it none).
 
-**Frequency above 2 on new people** means more ads, not more money [G].
+**Frequency above 2 on new people** (3 in prospecting) is a warning
+flag to look at, not proof. An ad is fatigued when cost per result is
+worse and frequency rises over 7 days; then add ads, not money [G].
 **Refresh** a tired ad with new hooks, a new format or small changes [G].
 
 **In the order.** The ads run keeps the days' plays when the platform

@@ -1,6 +1,7 @@
 # Template: performance-report
 
-Produced by the Marketing Analyst, every week. No sign-off step. It feeds
+Produced by the Marketing Analyst, every week, as an internal read that
+is not sent to the client. No sign-off step. It feeds
 the Account Manager, the Performance Lead, the Marketing Strategist and
 the CRO specialist. Playbook:
 [weekly analysis](../playbooks/weekly-analysis.md).
@@ -44,7 +45,7 @@ the CRO specialist. Playbook:
 
 ## Hand-off
 | To | What they do next | By |
-| `account-manager` | <use the verdict in the client call> | <YYYY-MM-DD> |
+| `account-manager` | <use the verdict; nothing is sent> | <YYYY-MM-DD> |
 | `performance-lead` | <decide on the recommendations> | <YYYY-MM-DD> |
 | `marketing-strategist` | <check findings against it> | <YYYY-MM-DD> |
 | `cro-specialist` | <use traffic and conversion findings> | <YYYY-MM-DD> |

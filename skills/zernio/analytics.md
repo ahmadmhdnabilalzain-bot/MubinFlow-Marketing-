@@ -53,9 +53,9 @@ best, to set queue slots [S34]. Treat it as an input to the peak-time
 method, not as the method:
 
 - It needs analytics rights; a posting-only account has none [S2].
-- It is built on the account's own posts. Under 20 posts on a
-  platform, keep the starting hours and say "low confidence" (the
-  scheduling playbook's rule) [judgment].
+- It is built on the account's own posts. Under 40 posts on a
+  platform, use the UAE overlay hours and say "low confidence"
+  (4wm) [judgment].
 - It does not know the UAE calendar. Ramadan, Eid and National Day
   weeks shift audience hours; cross-check before moving a slot.
 - Move a slot only when the new window beats the old by 20 per cent
@@ -99,8 +99,9 @@ method, not as the method:
 
 - Monthly report for one client: `GET /v1/analytics` with
   `profileId`, one read, 48 hours after the last post of the month.
-- Best hours: `best-time` only past 20 posts on the platform; below
-  that keep the starting hours and say "low confidence".
+- Best hours: `best-time` only from 40 posts on the platform; below
+  that use the UAE overlay and say "low confidence". World tables of
+  best times are not used.
 - Many clients overnight: a loop with limited concurrency and a
   daily `delta` cursor, not one live account route per client.
 - A number needed now: the app's live figure, labelled as such, not a

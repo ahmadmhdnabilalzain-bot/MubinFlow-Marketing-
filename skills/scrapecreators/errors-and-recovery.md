@@ -10,10 +10,10 @@ Verified: 2026-12-10
   endpoint; a `cache_max_age` outside the five values). Not
   charged where documented. Fix the request; do not retry as is.
   [S1][S3]
-- 401: key missing or wrong. Stop; tell the owner. Never print the
-  key. [S1]
-- 402: out of credits. Stop the batch, report spend, ask for a
-  release to buy more. [S1]
+- 401: key missing or wrong. Stop; tell the managing director.
+  Never print the key. [S1]
+- 402: out of credits. Stop the batch, report spend to the
+  managing director; only the owner buys more. [S1]
 - 403: the public source blocks the resource: age-restricted YouTube
   video, Instagram age gate, TikTok room access, Rumble comments
   behind sign-in. Usually uncharged. Record as a state; do not

@@ -9,6 +9,8 @@ const IMAGE_MB = {
   instagram: 8, facebook: 4, threads: 8, pinterest: 32,
   googlebusiness: 5, tiktok: 20, linkedin: 8, snapchat: 20,
 };
+// facebook 14400 s is Zernio's feed figure, unverified; a Reel by
+// the API is 3 to 90 s.
 const VIDEO_SEC = {
   instagram: 900, threads: 300, tiktok: 600, facebook: 14400,
   snapchat: 60,
