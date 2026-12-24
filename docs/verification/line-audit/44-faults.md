@@ -19,3 +19,25 @@ Line numbers are those of the text as read.
   across two lines and read as a file that does not exist; rewrapped.
 - skills/video-editing/worked-decisions.md 60-61: same broken file name;
   rewrapped.
+- skills/video-editing/music-direction.md 104-105: allowed a bespoke score
+  "where the brief and budget say so"; now the client commissions and pays
+  it, used only with its written licence. Why: we sell no commissioning and
+  a new paid service needs the owner.
+
+## Video production
+
+- skills/video-production/accessibility.md 46-47: read text "twice at a
+  calm pace"; now 1.5 s plus 0.3 s a word. Why: settled reading time.
+- skills/video-production/accessibility.md 59-60: offered sign language
+  interpretation on request; now the client's to arrange. Why: not sold.
+- skills/video-production/accessibility.md 68: "start quiet" for autoplay
+  with sound; now on a website only after a control. Why: settled.
+- skills/video-production/ai-video.md 35-37: asked for negatives in the
+  prompt; now positive wording. Why: neither video model takes a negative
+  field (media-generation model-parameters.md).
+- skills/video-production/budgets-and-roles.md 35-38: had a person at the
+  agency film; now the client's person or hire. Why: we sell no shoot.
+- skills/video-production/captions.md 46-49: run-on sentence, and no
+  upright duration limit; punctuated, 5 s upright and 7 s wide added.
+- skills/video-production/music-and-sound.md 62-65, 110: read as if we
+  record voice-overs; now ours is generated, and recording is the client's.
