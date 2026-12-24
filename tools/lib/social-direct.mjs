@@ -69,8 +69,8 @@ const TASK = (w, review, desktop, business) => 'You direct the pictures of '
   + `"rows":[...]}} of another, invented system (style one of ${
     Object.keys(STYLES).join(', ')}, never twice; no real brand or `
   + 'person). Say in the scene where each of those monitors stands. '
-  + '`thread` "walk" draws one line that runs from the cover across every '
-  + 'frame and ends in a chair.\n\n'
+  + '`thread` "walk" sets the carousel as one system, full pictures on one '
+  + 'ground; no line or mark is drawn.\n\n'
   + `Business: ${business}\nThe frames as they stand: ${JSON.stringify({
     cover: { words: w.design.copy, picture: w.picture,
       monitors: w.design.monitors },

@@ -25,8 +25,6 @@ const css = `
 .fam-atelier .pic{position:relative;min-height:0}
 .fam-atelier .pic .ph{position:absolute;inset:0 0 0 70px}
 [dir=rtl] .fam-atelier .pic .ph{inset:0 70px 0 0}
-.fam-atelier .pic::before{content:"";position:absolute;inset:34px 34px
-  -26px 36px;border:1px solid var(--a);z-index:0}
 .fam-atelier .txt{padding:44px 0 0 70px;position:relative;z-index:2}
 [dir=rtl] .fam-atelier .txt{padding:44px 70px 0 0}
 .fam-atelier .b{font:300 33px/1.55 var(--fb);color:var(--is);margin-top:16px}
@@ -54,7 +52,6 @@ const css = `
 .fam-atelier.f3 .story .k{color:var(--g)}
 .fam-atelier .story .pic{flex:1;margin:34px 0 0}
 .fam-atelier .story .pic .ph{inset:0}
-.fam-atelier .story .pic::before{inset:24px -24px -24px 24px}
 `;
 
 const post = `<div class="s grain"><i class="hair"></i>

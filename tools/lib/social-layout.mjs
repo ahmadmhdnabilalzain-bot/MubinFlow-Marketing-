@@ -85,8 +85,7 @@ async function drawAll(t, doc, k, tmp) {
       const r = await t.marketingRenderFrame({ frame, lang, index: i + 1,
         brand: k.brand, copy: framesOf(k.w.design)[i][lang], face: doc.face,
         height: k.height, photo: photoOf(k, i), business: k.business,
-        screens: k.screens, ...(doc.thread ? { thread: { at: i,
-          of: doc.frames.length } } : {}) }, path.join(tmp, file), k.browser);
+        screens: k.screens }, path.join(tmp, file), k.browser);
       faults.push(...r.faults.map((x) => `${lang} frame ${i + 1}: ${x}`));
       if (frame.picture?.source === 'photo' && !r.faults.length) {
         const y = await toneStep(path.join(tmp, file));
@@ -145,7 +144,7 @@ async function ask(t, k, designer) {
   for (let n = 0; n < TRIES; n++) {
     const task = layoutTask({ brief: k.brief, kind: k.w.kind,
       picture: coverTold(k.w.picture), frames: framesOf(k.w.design),
-      height: k.height, thread: k.w.design.thread,
+      height: k.height,
       screens: k.screens, notes: k.w.design.notes,
       standing: k.standing, faults, previous,
       idea: k.w.campaign?.idea, languages: k.languages });

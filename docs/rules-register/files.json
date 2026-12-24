@@ -41079,8 +41079,23 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/social-templates/tests/held.test.ts",
-    "packages/social-templates/tests/keepsake-listing.test.ts"
+    "packages/social-templates/tests/drawn.test.ts",
+    "packages/social-templates/tests/held.test.ts"
+   ]
+  },
+  {
+   "id": "packages/social-templates/src/drawn.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "/** Why a ready-made family is never a client's design ",
+    "(4tj). */ ⏎ /** Refuses a slide that asks for a drawn ",
+    "mark. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/social-templates/tests/drawn.test.ts",
+    "packages/social-templates/tests/overlay.test.ts"
    ]
   },
   {
@@ -41109,20 +41124,6 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/social-templates/src/overlay.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "* The headline box and the other text are never covered. ",
-    "*/"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/social-templates/tests/overlay.test.ts",
-    "packages/social-templates/tests/review-cap-social.test.ts"
    ]
   },
   {
@@ -41219,8 +41220,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/social-templates/tests/held.test.ts",
-    "packages/social-templates/tests/keepsake-listing.test.ts"
+    "packages/social-templates/tests/drawn.test.ts",
+    "packages/social-templates/tests/held.test.ts"
    ]
   },
   {
@@ -98289,8 +98290,8 @@
    "rules": 7,
    "kinds": "all",
    "words": [
-    "headline-end. start and end follow the reading direction. ",
-    "A layer never ⏎ over the picture (caption format: the ",
+    "- family: none for a client. A ready-made layout is never ",
+    "offered (4tj): ⏎ over the picture (caption format: the ",
     "headline is the caption, at most 70,"
    ],
    "check": "review",

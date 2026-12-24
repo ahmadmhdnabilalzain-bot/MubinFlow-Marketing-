@@ -1,4 +1,4 @@
-// Panel: the picture above, cut on a slant, a solid panel below with
+// Panel: the picture above, a solid panel below it with
 // the headline, the call to action and the brand on a white chip.
 import type { FamilyDef } from "../types";
 
@@ -8,11 +8,6 @@ const css = `
 .fam-panel .pic{position:relative;flex:none;height:56%;
   overflow:hidden}
 .fam-panel .pic .ph{position:absolute;inset:0}
-.fam-panel .wave{position:absolute;left:0;bottom:-2px;width:100%;
-  height:150px;z-index:2}
-.fam-panel .wave .w1{fill:var(--g)}
-.fam-panel .wave .w2{fill:none;stroke:var(--a);stroke-width:10}
-[dir=rtl] .fam-panel .wave{transform:scaleX(-1)}
 .fam-panel .chip{position:absolute;top:50px;inset-inline-start:56px;
   z-index:2;display:flex;gap:16px;align-items:center;background:var(--g);
   color:var(--i);padding:14px 26px;border-radius:999px}
@@ -27,13 +22,6 @@ const css = `
 .fam-panel .btn{background:var(--a);color:var(--ai);align-self:flex-start;
   padding:24px 44px;border-radius:14px;font:800 32px var(--fb);
   display:inline-flex;gap:14px;margin-top:26px}
-.fam-panel .txt::before{content:"";position:absolute;inset:0 0 0 0;
-  background:radial-gradient(var(--gs) 3px,transparent 3.5px) 0 0/34px 34px;
-  opacity:.9;z-index:-1}
-.fam-panel .waveb{position:absolute;left:0;top:-98px;width:100%;
-  height:100px}
-.fam-panel .waveb path{fill:var(--a)}
-[dir=rtl] .fam-panel .waveb{transform:scaleX(-1)}
 .fam-panel .full{position:absolute;inset:0;background-size:cover;
   background-position:center}
 .fam-panel .cv .box{position:relative;margin:auto 0 0;background:var(--a);
@@ -51,29 +39,20 @@ const css = `
 .fam-panel .story .txt{padding-bottom:340px}
 `;
 
-const wave = `<svg class="wave" viewBox="0 0 1080 150"
-preserveAspectRatio="none">
-<path class="w2" d="M0 70C220 10 380 130 600 78S900 20 1080 74"/>
-<path class="w1" d="M0 96C220 36 380 150 600 104S900 46 1080 100V150H0Z"/>
-</svg>`;
-const waveb = `<svg class="waveb" viewBox="0 0 1080 100"
-preserveAspectRatio="none">
-<path d="M0 60C240 0 420 100 640 50S920 10 1080 50V100H0Z"/></svg>`;
-
 const post = `<div class="s"><div class="pic"><div class="ph" style="{bg}">
-</div>${wave}</div><span class="chip">{brand}</span><span class="k"
+</div></div><span class="chip">{brand}</span><span class="k"
 data-if="kicker">{kicker}</span><div class="txt"><h1 data-fit>{headline}
 </h1><p class="b" data-fit data-if="body">{body}</p>
 <span class="btn" data-if="cta">{cta}{icon:arrow}</span></div></div>`;
 
 const cover = `<div class="s cv"><div class="full" style="{bg}"></div>
 <div class="scrim-t"></div><span class="chip">{brand}</span><span class="k"
-data-if="kicker">{kicker}</span><div class="box">${waveb}<h1 data-fit>
+data-if="kicker">{kicker}</span><div class="box"><h1 data-fit>
 {headline}</h1><span class="btn" style="background:var(--ai);
 color:var(--a)">{icon:swipe}{pair}</span></div></div>`;
 
 const inner = `<div class="s"><div class="pic" style="height:44%"><div
-class="ph" style="{bg}"></div>${wave}</div><span class="chip">{brand}
+class="ph" style="{bg}"></div></div><span class="chip">{brand}
 </span><div class="txt"><span class="nbig">{n}</span><h1 data-fit>
 {headline}</h1><p class="b" data-fit data-if="body">{body}</p></div></div>`;
 
@@ -85,13 +64,13 @@ color:var(--a);align-self:flex-start">{kicker}</span><h1 data-fit>
 <span class="b" data-if="handle">{handle}</span></div>`;
 
 const story = `<div class="s story"><div class="pic"><div class="ph"
-style="{bg}"></div>${wave}</div><span class="chip">{brand}</span><span
+style="{bg}"></div></div><span class="chip">{brand}</span><span
 class="k" data-if="kicker">{kicker}</span><div class="txt"><h1 data-fit>
 {headline}</h1><p class="b" data-fit data-if="body">{body}</p>
 <span class="btn" data-if="cta">{cta}{icon:arrow}</span></div></div>`;
 
 export const PANEL: FamilyDef = { id: "panel", sector: "professional",
-  look: "calm wave between picture and panel",
+  look: "picture above a solid panel",
   latin: "bricolage", arabic: "kufi", css,
   boxes: { post: { w: 950, lines: 3, max: 104, min: 50 },
     cover: { w: 900, lines: 3, max: 130, min: 56 },

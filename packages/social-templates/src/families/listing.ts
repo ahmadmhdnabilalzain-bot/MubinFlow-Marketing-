@@ -24,7 +24,6 @@ const css = `
   border-block:2px solid var(--a);padding:20px 0}
 .fam-listing .cell{display:flex;flex-direction:column;align-items:center;
   gap:10px;text-align:center;font:600 28px/1.25 var(--fb);color:var(--i)}
-.fam-listing .cell .ic{font-size:44px;color:var(--as)}
 .fam-listing .foot{display:flex;justify-content:space-between;gap:20px;
   align-items:center;background:var(--a);color:var(--ai);
   padding:26px 64px}
@@ -51,7 +50,6 @@ const css = `
   padding:90px 70px;gap:30px}
 .fam-listing .end .wm,.fam-listing .end .b{color:var(--ai)}
 .fam-listing .end .b{font-size:32px;line-height:1.45}
-.fam-listing .end .kic{font-size:76px}
 .fam-listing .end .chip{background:var(--ai);color:var(--a);
   padding:22px 44px;border-radius:999px}
 .fam-listing .end .chips{display:flex;flex-direction:column;gap:20px;
@@ -94,7 +92,7 @@ style="{bg}"></div><span class="badge">{n}</span></div>
 <div class="foot">${chips}</div></div>`;
 
 const closing = `<div class="s end grain">{brand}
-<span class="kic">{icon:key}</span><h1 data-fit>{headline}</h1>
+<h1 data-fit>{headline}</h1>
 <p class="b" data-fit data-if="body">{body}</p>
 <div class="chips">${chips}</div></div>`;
 

@@ -23,9 +23,6 @@ const css = `
 [dir=rtl] .fam-billboard .band{
   clip-path:polygon(0 0,100% 14%,100% 100%,0 100%)}
 .fam-billboard .band h1{color:var(--ai)}
-.fam-billboard .band::before{content:"";position:absolute;inset:0;
-  background:repeating-linear-gradient(-14deg,transparent 0 22px,
-  rgba(255,255,255,.07) 22px 26px);pointer-events:none}
 .fam-billboard .b{font:600 33px/1.4 var(--fb);margin-top:16px;
   color:var(--ai)}
 .fam-billboard .disc{position:absolute;z-index:3;inset-inline-end:48px;

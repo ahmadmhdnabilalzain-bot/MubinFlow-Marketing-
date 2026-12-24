@@ -20,15 +20,12 @@ const css = `
   border-radius:48px 48px 0 0;z-index:2;overflow:hidden;
   border:6px solid var(--ai)}
 .fam-poster .cut .ph{position:absolute;inset:0}
-.fam-poster .burst{position:absolute;z-index:3;inset-inline-end:2%;
+.fam-poster .disc{position:absolute;z-index:3;inset-inline-end:2%;
   bottom:5%;width:200px;height:200px;background:var(--ai);color:var(--a);
   display:flex;align-items:center;justify-content:center;text-align:center;
   font:800 44px/1 var(--fd);padding:20px;transform:rotate(-8deg);
-  clip-path:polygon(50% 0,61% 12%,76% 6%,80% 21%,95% 25%,90% 40%,
-  100% 50%,90% 60%,95% 75%,80% 79%,76% 94%,61% 88%,50% 100%,39% 88%,
-  24% 94%,20% 79%,5% 75%,10% 60%,0 50%,10% 40%,5% 25%,20% 21%,24% 6%,
-  39% 12%)}
-.fam-poster .burst:empty{display:none}
+  border-radius:50%}
+.fam-poster .disc:empty{display:none}
 .fam-poster .b{font:600 33px/1.35 var(--fb);margin:18px 0 0}
 .fam-poster .foot{display:flex;justify-content:space-between;
   align-items:center;padding-top:26px;font:800 28px var(--fb)}
@@ -64,7 +61,7 @@ const css = `
 const post = `<div class="s grain"><div class="row"><span class="k"
 data-if="kicker">{kicker}</span>{brand}</div><div class="stage">
 <h1 data-fit>{headline}</h1><div class="cut"><div class="ph"
-style="{bg}"></div></div><span class="burst">{stat}</span></div>
+style="{bg}"></div></div><span class="disc">{stat}</span></div>
 <div class="foot"><span data-if="body" class="b" data-fit>{body}</span>
 <span class="arrowc">{icon:arrow}</span></div></div>`;
 
@@ -77,7 +74,7 @@ style="{bg}"></div></div></div><div class="foot"><span>{pair}</span>
 const inner = `<div class="s light grain"><div class="row"><span class="k">
 {pair}</span>{brand}</div><div class="stage"><h1 data-fit>
 {headline}</h1><div class="cut"><div class="ph" style="{bg}"></div></div>
-<span class="burst">{stat}</span></div><div class="foot"><span
+<span class="disc">{stat}</span></div><div class="foot"><span
 data-if="body" class="b" data-fit>{body}</span><span class="arrowc">
 {icon:swipe}</span></div></div>`;
 
@@ -91,7 +88,7 @@ class="k" data-if="kicker">{kicker}</span></div><h1 data-fit>{headline}
 const story = `<div class="s grain story"><div class="row"><span class="k"
 data-if="kicker">{kicker}</span>{brand}</div><div class="stage">
 <h1 data-fit>{headline}</h1><div class="cut"><div class="ph"
-style="{bg}"></div></div><span class="burst">{stat}</span></div>
+style="{bg}"></div></div><span class="disc">{stat}</span></div>
 <div class="foot"><span class="b" data-fit data-if="body">{body}</span>
 </div><span class="bigcta" data-if="cta" style="margin-top:24px">{cta}
 {icon:arrow}</span></div>`;

@@ -20,12 +20,12 @@ const copy = { en: { headline: 'Fresh **karak** every ==morning==' },
 test('the order cases ran', () => { assert.equal(r.status, 0, r.stderr); });
 
 test('the order reaches the families: a designed post is laid, in '
-  + 'English and Arabic, with the look, overlay, sizes and variants', () => {
+  + 'English and Arabic, with the look, sizes and variants', () => {
   const p = got.full.piece;
   assert.equal(p.design.family, 'poster');
   assert.ok(p.files.includes('p1.png') && p.files.includes('p1-ar.png'));
   assert.equal(p.design.look, 'halftone-generator');
-  assert.equal(p.design.overlay[0].layer, 'circle');
+  assert.equal(p.design.overlay, undefined); // no drawn mark (5bd)
   assert.deepEqual(p.design.sizes.map((s) => `${s.lang}${s.w}x${s.h}`),
     ['en1200x628', 'ar1200x628']);
   assert.equal(p.design.variants.length, 4);
@@ -84,7 +84,8 @@ test('winners: the earlier posts seed the writer and are filed', () => {
 test('the spec: a good design passes, each fault is named', () => {
   const u = got.unit;
   assert.deepEqual(u.good, []);
-  assert.equal(u.bad.length, 5);
+  assert.equal(u.bad.length, 4);
+  assert.ok(u.bad.some((x) => /overlay: the x is drawn by code/.test(x)));
   assert.match(u.held[0], /held/);
   assert.match(u.trend.join(), /trend post is its own layout/);
   assert.doesNotMatch(u.many.join(), /variants; at most/);

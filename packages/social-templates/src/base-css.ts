@@ -1,12 +1,6 @@
 // What every family shares: the reset, the type switches for Arabic,
-// the photo and scrim helpers, the grain and the story safe zones.
-const NOISE = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/"
-  + "2000/svg' width='220' height='220'><filter id='n'><feTurbulence "
-  + "type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles="
-  + "'stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "
-  + ".55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'"
-  + "/></svg>\")";
-
+// the photo and scrim helpers and the story safe zones.
+// No texture, figure or ornament is drawn (5bd).
 export const BASE_CSS = `
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:var(--h);overflow:hidden;background:var(--g);
@@ -27,8 +21,7 @@ p{text-wrap:pretty}
 [dir=rtl] h1,[dir=rtl] h2{line-height:1.28;padding-block:.12em;
   font-style:normal!important}
 [dir=rtl] p{line-height:1.7}
-.grain::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:${NOISE};opacity:var(--grain,.16);
+;opacity:var(--grain,.16);
   mix-blend-mode:multiply}
 .scrim-b{position:absolute;inset:0;background:linear-gradient(to top,
   rgba(9,9,12,.86) 0,rgba(9,9,12,.55) 38%,rgba(9,9,12,0) 68%)}

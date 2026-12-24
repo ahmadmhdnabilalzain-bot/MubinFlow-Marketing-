@@ -3,7 +3,6 @@
 import { COVER_MIN, FACES, GROUNDS, HIERARCHY, MARGIN, SCRIMS, SIZES,
   SLOTS, THREADS, TONES, WEIGHTS, type Box, type FrameDoc, type Screen }
   from "./types";
-import { threadTop } from "./thread";
 
 export interface Want { frames: number; height: number;
   screens: Screen[]; photo: boolean }
@@ -126,20 +125,12 @@ function setFaults(frames: FrameDoc[]): string[] {
     + "same layout: vary the composition from frame to frame"] : [];
 }
 
-/** A carried line keeps its band: no words and no screen reach into it. */
-function threadFaults(thread: unknown, frames: FrameDoc[], h: number):
-string[] {
+/** The one-system mark of a carousel. No line is drawn for it (5bd). */
+function threadFaults(thread: unknown, frames: FrameDoc[]): string[] {
   if (thread === undefined) return [];
   if (!oneOf(thread, THREADS)) return [`thread is one of ${THREADS
     .join(", ")}`];
-  if (frames.length < 3) return ["a thread needs three frames or more"];
-  const top = threadTop(h);
-  return frames.flatMap((f, i) => [
-    ...(f.text.box.y + f.text.box.h > top ? [`frames[${i}].text.box ends `
-      + `above y ${top}: the carried line runs under it`] : []),
-    ...(f.picture?.source.startsWith("screen:")
-      && f.picture.box.y + f.picture.box.h > top ? [`frames[${i}]: the `
-      + `screen ends above y ${top}: the carried line runs under it`] : [])]);
+  return frames.length < 3 ? ["a thread needs three frames or more"] : [];
 }
 
 export function checkDoc(doc: unknown, want: Want): string[] {
@@ -152,6 +143,6 @@ export function checkDoc(doc: unknown, want: Want): string[] {
     `give exactly ${want.frames} frames, not ${doc.frames.length}`];
   const out = doc.frames.flatMap((f, i) => frameFaults(f, i, want));
   if (out.length) return out;
-  return [...threadFaults(doc.thread, doc.frames as FrameDoc[],
-    want.height), ...setFaults(doc.frames as FrameDoc[])];
+  return [...threadFaults(doc.thread, doc.frames as FrameDoc[]),
+    ...setFaults(doc.frames as FrameDoc[])];
 }

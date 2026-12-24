@@ -25,7 +25,7 @@ const post = (design, extra = {}) => ({ kind: 'post', platform:
   caption: { en: 'Karak at 7 am.', ar: 'كرك منذ السابعة.' }, design,
   ...extra });
 const FULL = { family: 'poster', shape: '4:5', look: 'halftone-generator',
-  copy, overlay: [{ layer: 'circle', anchor: 'middle-end' }],
+  copy,
   sizes: ['1.91:1'], variants: { hooks: ['Fresh karak', 'Morning karak'],
     ctas: ['Visit us', 'Book now'] }, seed: 2 };
 

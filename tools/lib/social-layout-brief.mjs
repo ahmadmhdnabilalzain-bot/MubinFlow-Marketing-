@@ -60,7 +60,7 @@ const frameLine = ({ picture, screen, monitors: _m, ...c }, i) => `Frame ${
 
 /** The task of one design call. `faults` are the last try's. */
 export function layoutTask({ brief, kind, picture, frames, height,
-  screens, notes, standing, faults, previous, idea, thread,
+  screens, notes, standing, faults, previous, idea,
   languages = languagesOf() }) {
   const said = faults?.length ? `\n\nYour last document was refused. Fix `
     + `exactly this:\n- ${faults.join('\n- ')}\nIt was:\n${previous}` : '';
@@ -73,10 +73,6 @@ export function layoutTask({ brief, kind, picture, frames, height,
     `Client: ${JSON.stringify({ business: brief.business,
       sector: brief.sector, goals: brief.goals, tone: brief.tone })}`,
     ...(idea ? [`The campaign idea: ${idea}`] : []),
-    ...(thread ? ['One accent line, drawn by the renderer, runs across '
-      + `every frame between y ${height - 170} and ${height - 126} and ends `
-      + `in a chair on the last: keep every words box and every screen above `
-      + `y ${height - 172}.`] : []),
     `This piece is a ${kind} of ${frames.length} frame(s). The `
     + `photograph of frame 1 (first picture, source "photo") shows: ${
       picture} On a later frame "photo" is that frame's own photograph.`,
