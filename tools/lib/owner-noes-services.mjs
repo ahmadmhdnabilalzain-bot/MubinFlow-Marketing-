@@ -1,9 +1,9 @@
-// LEDGER 5bc: services the owner dropped (4bu, 4do, 4ws, 4rj). Product
+// LEDGER 5bc: services the owner dropped (4bu, 4do, 4ws, 4ti). Product
 // code may not import, call or depend on one. Comments may name them.
 import fs from 'node:fs';
 
+// other payment providers have their own scan (4rj: stripe-only.test.ts)
 export const DROPPED = { apify: '4bu', topaz: '4do', postiz: '4ws',
-  telr: '4rj',
   figma: '4ti', openai: '4ti' };
 
 // a study may link to their public pages (4ti): only their API is a use

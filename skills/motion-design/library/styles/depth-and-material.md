@@ -48,8 +48,9 @@ colour fields, gradients, wipes and bars of real figures may be code.
   Not for: medicine, law or banking. [judgment]
 - Recognised by: drops that merge and stretch, a wavy front that wipes
   the frame, a mark that forms from the liquid. [S50001]
-- Build: `liquid-flow` or the `liquid` join; in code, blurred circles
-  with an alpha threshold merge as they near. [S50001]
+- Build: a generated plate, a Blender render or a supplied model; liquid
+  is never drawn by code (no `liquid-flow`, `liquid` join or blurred
+  circles). [S50001][judgment]
 - Timing: cubic-bezier(0.22, 1, 0.36, 1), thrown, never even; side
   drops follow 2 to 3 frames late; a snap rebounds 2 to 3 frames.
   [S50001]

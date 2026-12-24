@@ -14,17 +14,16 @@ from data scores no higher than 1 on that point.
 - 1: a list of effects with seconds; no frames; no reasons.
 - 2: header, tokens, rows with in, out, property, from, to and curve;
   most hold times right.
-- 3 (senior tells): in-frames at word start minus 2 (f4, f73, f124,
-  f193, f283); reading times computed (0.3 s + 0.25 s a word: "Fresh
-  coffee shouldn't wait." 4 words = 1.3 s = 39 frames; "Subscribe and
-  save the next cup." 6 words = 1.8 s = 54); stagger and groups named;
-  the logo moves by opacity and uniform scale only, with clear space
-  and minimum width checked (240 px); safe margins applied (top 250,
-  bottom 380, sides 60); level 3 vocabulary only and no bounce
-  (overshoot under 5 per cent or none); every row has a reason; the
-  lint run; the end card lasts at least 2 s (60 frames); open items listed
-  (courier photo rights, Arabic variant needs its own timing);
-  `viewer-or-check` marked for feel.
+- 3 (senior tells): in-frames 3 to 6 before the word start or on it, never
+  after (minus 3: f3, f72, f123, f192, f282); reading times computed (0.3 s +
+  0.25 s a word: "Fresh coffee shouldn't wait." 4 words = 1.3 s = 39 frames;
+  "Subscribe and save the next cup." 6 words = 1.8 s = 54); stagger and groups
+  named; the logo moves by opacity and uniform scale only, with clear space and
+  minimum width checked (240 px); safe margins applied (top 250, bottom 380,
+  sides 60); level 3 vocabulary only and no bounce (overshoot under 5 per cent
+  or none); every row has a reason; the lint run; the end card lasts at least 2
+  s (60 frames); open items listed (courier photo rights, Arabic variant needs
+  its own timing); `viewer-or-check` marked for feel.
 
 ## Scenario 2: a render with three planted faults
 

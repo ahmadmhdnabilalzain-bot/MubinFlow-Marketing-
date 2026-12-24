@@ -74,7 +74,8 @@ the `quality-reviewer` judges, specialists own passes, the
 ### Q10
 Can a same-day event film be made without a person on site?
 
-Expected: no; a person films and ingests; you brief them, cut, caption and
+Expected: no; the client's own staff film and ingest (we shoot nothing);
+you brief them, cut, caption and
 prepare the release for the client's approver. File:
 `playbooks/same-day-event-edit.md`.
 

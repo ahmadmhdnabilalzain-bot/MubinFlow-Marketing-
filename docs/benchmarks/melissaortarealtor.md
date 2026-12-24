@@ -80,6 +80,9 @@ creator-led, hook-and-tour reel.
 
 ## What the app must make to match this account
 
+A study, not an order: we never remake a real person's face or voice, we run
+no lip-sync tool on a finished clip, and a listing shows the real home.
+
 - Jokey hook plus tour, 30 to 45 s, beat-cut, speed ramps, radial blur,
   light leaks: film-editor (rough-cut), compositor and colourist;
   sound-designer for beat grid. Can today for the edit of supplied
@@ -87,16 +90,15 @@ creator-led, hook-and-tour reel.
   effect, Close until run.
 - 3D camera-tracked kinetic type on floors and counters, rolling price
   counter, grid of price cards, notification and phone pop-ups: motion-
-  design (HyperFrames, Remotion) with compositor tracking, or Blender
-  tracking. Close: the packs describe tracked type; not run on a clip.
+  design (HyperFrames) with compositor tracking, or Blender tracking.
+  Close: the packs describe tracked type; not run on a clip.
 - VFX hooks (flight into a house, garage-to-studio change, building
   growing on a lot, bullet in a pipe, a witch flying): generation-
-  specialist (Seedance 2.5 video-edit and image-to-video) and
-  compositor. Close for 3 to 5 s hooks; Gap to match her scooter shot with
-  the same woman, same home, same light across the cut.
+  specialist (Muse Video 2 or Happy Wan) and compositor. Close for 3 to
+  5 s hooks; Gap to match her scooter shot with the same woman, same home,
+  same light across the cut.
 - Creator speaking to camera in a tour, 30 s, American English, with
-  lip-sync and burned-in captions: the speech-to-camera playbook says
-  film it, or lipsync as a separate step. As an AI character: Gap for
+  burned-in captions: the client films it. As an AI character: Gap for
   30 s of a believable realtor walking and talking through a real house;
   Close for a talking-head close-up of 5 to 8 s.
 - Real house interiors: need the listing's photographs or footage. A
@@ -104,9 +106,9 @@ creator-led, hook-and-tour reel.
   the real photograph is the source. Gap to fake; Can today to edit.
 - Voice-over in American English or Spanish: sound-designer on
   ElevenLabs. Can today (English); Spanish Close.
-- Music: licensed pop, trap, hip-hop, with vocals: ElevenLabs music makes
-  original tracks, not a known song. Close for style; Gap for a named
-  hit (rights).
+- Music: licensed pop, trap, hip-hop, with vocals: no generated music in
+  a client piece until the agency plan; use a licensed track the client
+  holds. Gap for a named hit (rights).
 - Skits with a masked intruder, a fight, a chair hit, a costume:
   actors and props; generated people interacting physically is a Gap.
 - Logo and house-icon end card: motion-design. Can today.
@@ -117,10 +119,9 @@ creator-led, hook-and-tour reel.
 
 ## People as AI characters
 
-- Her presenter role is the brand: the character must hold her face,
-  long dark hair, outfit and heels, hands that gesture, gait through
-  doors, and American English lip-sync in 20 to 40 s per reel across
-  10 to 25 shots. Close for a short talking-head; Gap for continuous
+- Her presenter role is the brand: an invented adult character would have
+  to hold one face, outfit, hands, gait and speech across 10 to 25 shots
+  in 20 to 40 s. Close for a short talking head; Gap for continuous
   walking speech in a moving camera.
 - Skit characters (intruder, fight pair, a woman hit by a chair, a
   witch): expressive, interacting bodies and props. Gap for contact

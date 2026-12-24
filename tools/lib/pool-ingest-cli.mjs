@@ -53,7 +53,8 @@ async function runChanged(args) {
   const { toRecord } = await import("./regen-record.mjs");
   const started = Date.now();
   // files with no seat are named by regen-record, one by one
-  const items = toRecord(REPO).filter((r) => r.service !== null);
+  const items = toRecord(REPO).filter((r) => r.service !== null
+    || r.unserved);
   const r = await ingestChanged({ root: REPO, items,
     dry: args.includes("--dry-run") });
   for (const l of r.lines) console.log(l);

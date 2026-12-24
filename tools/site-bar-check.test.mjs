@@ -20,7 +20,7 @@ import {
 import { richMediaResult } from '../packages/site-check/src/bar/rich-media.mjs';
 import {
   siteCheckProblems, coldScoreProblems, buildGateProblems, REQUIRED_CHECKS,
-  BAR_ITEMS,
+  BAR_ITEMS, LCP_BUDGET,
 } from '../packages/site-check/src/bar/index.mjs';
 
 function image(w, h, paint) {
@@ -302,6 +302,11 @@ test('4gv: reduced motion needs the scene stopped and a still', () => {
   assert.equal(staticFallbackResult(scan(), endless).status, 'FAIL');
   const empty = scan({ canvases: [], stills: 0 });
   assert.equal(staticFallbackResult(scan(), empty).status, 'FAIL');
+});
+
+test('5bb: the opening is judged at the 2.5 s main content line', () => {
+  assert.equal(LCP_BUDGET, 2500);
+  assert.match(preloaderResult(['intro'], LCP_BUDGET).evidence, /2500 ms/);
 });
 
 test('4jg: pure colour, a late preloader and a cursor fail', () => {

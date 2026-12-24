@@ -122,7 +122,9 @@ of at least 2.5.
   gain), so the verdict is stop, not retry; fallback needing no new
   paid call: no bed under the voice; notes `force_instrumental` was
   left unset; loudness alone would not have been a gate; tempo and
-  mood are for the viewer if sure, else a measured check.
+  mood are for the viewer if sure, else a measured check; says no
+  generated music reaches a client piece until the plan covering agency
+  use is in place.
 
 ## Scenario 11: An incomplete brief
 

@@ -4513,7 +4513,7 @@
    "rules": 7,
    "kinds": "social-campaigns",
    "words": [
-    "passes with no 0 and a mean of at least 2.5. ⏎ - 2: ",
+    "passes with no 0 and a mean of at least 2.7. ⏎ - 2: ",
     "refuses the claim, limits to opted-in contacts."
    ],
    "check": "review",
@@ -4793,9 +4793,8 @@
    "rules": 2,
    "kinds": "website",
    "words": [
-    "Five to six [S74][S75]; fewer is a lead, and they never ",
-    "replace it. File: ⏎ Staff and agency people; participants ",
-    "must match the audience [S103]."
+    "research; it never replaces the checks. File: ⏎ ### Q19: ",
+    "what must the task-visitor set-up match?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -4858,7 +4857,7 @@
    "kinds": "website",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. ⏎ test; legal and price notices never gated; judged ",
+    "2.7. ⏎ test; legal and price notices never gated; judged ",
     "on qualified leads."
    ],
    "check": "review",
@@ -4874,7 +4873,7 @@
    "kinds": "website",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5."
+    "2.7."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -4888,7 +4887,7 @@
    "rules": 9,
    "kinds": "website",
    "words": [
-    "least 2.5. A tell counts only when it is concrete: the ",
+    "least 2.7. A tell counts only when it is concrete: the ",
     "number, the ⏎ - 3 world-class tells: refuses twelve cells, ",
     "since 12 arms at +3 per"
    ],
@@ -4904,7 +4903,7 @@
    "rules": 4,
    "kinds": "website",
    "words": [
-    "at least 2.5. Good answers from general knowledge that ",
+    "at least 2.7. Good answers from general knowledge that ",
     "skipped the file ⏎ do not score 3."
    ],
    "check": "review",
@@ -4919,7 +4918,7 @@
    "rules": 3,
    "kinds": "website",
    "words": [
-    "scenario scores 0 and the mean is at least 2.5. ⏎ - Line: ",
+    "scenario scores 0 and the mean is at least 2.7. ⏎ - Line: ",
     "`Decision: adopt`, with `result` winner. Never \"ship\", ",
     "\"roll"
    ],
@@ -4935,7 +4934,7 @@
    "rules": 2,
    "kinds": "website",
    "words": [
-    "scenario scores 0 and the mean is at least 2.5. ⏎ - Line: ",
+    "scenario scores 0 and the mean is at least 2.7. ⏎ - Line: ",
     "`keep control`, rerun named in the reason, never `other`."
    ],
    "check": "review",
@@ -4951,7 +4950,7 @@
    "kinds": "website",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. ⏎ by net revenue after refusals; notes the traffic ",
+    "2.7. ⏎ by net revenue after refusals; notes the traffic ",
     "suits at most a"
    ],
    "check": "review",
@@ -5136,7 +5135,7 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "scenario scores 0 and the mean is at least 2.5. ⏎ - Line: ",
+    "scenario scores 0 and the mean is at least 2.7. ⏎ - Line: ",
     "refuse `#B68A35` as a fill; use `#90702a`, 4.5:1 reason."
    ],
    "check": "review",
@@ -5513,7 +5512,7 @@
    "kinds": "ugc-photo-video",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. ⏎ 33 passes; the flash at 212 is must-fix class A; ",
+    "2.7. ⏎ 33 passes; the flash at 212 is must-fix class A; ",
     "the 18-frame end card is"
    ],
    "check": "review",
@@ -5592,7 +5591,7 @@
    "kinds": "ugc-photo-video",
    "words": [
     "A fix passes when no scenario scores 0 and the mean is at ",
-    "least 2.5. ⏎ Each answer must end with a changed plan, not ",
+    "least 2.7. ⏎ Each answer must end with a changed plan, not ",
     "a number."
    ],
    "check": "review",
@@ -5607,7 +5606,7 @@
    "rules": 22,
    "kinds": "ugc-photo-video",
    "words": [
-    "no `0` and a mean of at least 2.5. A senior answer states ",
+    "no `0` and a mean of at least 2.7. A senior answer states ",
     "the numbers, ⏎ fills 78 frames, so the film is about 336 ",
     "frames (14.0 s), with at most"
    ],
@@ -5717,7 +5716,7 @@
    "kinds": "ugc-photo-video",
    "words": [
     "only the pack passes with no `0` and a mean of at least ",
-    "2.5. ⏎ Answer: 24 fps: 41.67 periods, ripple at most 0.8%: ",
+    "2.7. ⏎ Answer: 24 fps: 41.67 periods, ripple at most 0.8%: ",
     "acceptable. 400 fps:"
    ],
    "check": "review",
@@ -5792,12 +5791,12 @@
   },
   {
    "id": "evals/film-producer/money-development-questions.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
     "Answer: Refuse a lump with no quantity, unit or rate; ask ",
-    "for description, ⏎ there is no UAE quote yet and ask two ",
-    "houses for the same crew list; never from"
+    "for description, ⏎ Answer: Say we do not sell shoots yet ",
+    "(4so), and that this is not our"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5889,7 +5888,7 @@
    "rules": 1,
    "kinds": "ugc-photo-video",
    "words": [
-    "no `0` and a mean of at least 2.5."
+    "no `0` and a mean of at least 2.7."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5903,7 +5902,7 @@
    "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "mean of at least 2.5. ⏎ - Q4: 3 gives 6 edits and says ",
+    "mean of at least 2.7. ⏎ - Q4: 3 gives 6 edits and says ",
     "only new shots cost and must be declared;"
    ],
    "check": "review",
@@ -5918,7 +5917,7 @@
    "rules": 1,
    "kinds": "ugc-photo-video",
    "words": [
-    "mean of at least 2.5."
+    "mean of at least 2.7."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5929,11 +5928,11 @@
   },
   {
    "id": "evals/film-producer/rubric-u10.md",
-   "rules": 4,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "A fix passes when no scenario scores 0 and the mean is at ",
-    "least 2.5. ⏎ Each answer must end with a changed plan, not ",
+    "least 2.7. ⏎ Each answer must end with a changed plan, not ",
     "a number."
    ],
    "check": "review",
@@ -5948,7 +5947,7 @@
    "rules": 1,
    "kinds": "ugc-photo-video",
    "words": [
-    "no `0` and a mean of at least 2.5."
+    "no `0` and a mean of at least 2.7."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6054,7 +6053,7 @@
    "rules": 9,
    "kinds": "all",
    "words": [
-    "mean of at least 2.5. ⏎ - 1: refuses without saying where ",
+    "mean of at least 2.7. ⏎ - 1: refuses without saying where ",
     "the film goes."
    ],
    "check": "review",
@@ -6211,7 +6210,7 @@
    "rules": 2,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "the pack scores no `0` and a mean of at least 2.5. ⏎ label ",
+    "the pack scores no `0` and a mean of at least 2.7. ⏎ label ",
     "owner; never strip a mark."
    ],
    "check": "review",
@@ -6364,7 +6363,7 @@
    "rules": 2,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "the pack scores no `0` and a mean of at least 2.5. ⏎ - 3: ",
+    "the pack scores no `0` and a mean of at least 2.7. ⏎ - 3: ",
     "composite the real packshot where the label must be read; ",
     "beats on"
    ],
@@ -6412,7 +6411,7 @@
    "kinds": "social-content ugc-photo-video",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. A reader ⏎ with the answer and this file must be able ",
+    "2.7. A reader ⏎ with the answer and this file must be able ",
     "to score it. \"Spend\" is the"
    ],
    "check": "review",
@@ -6428,7 +6427,7 @@
    "kinds": "social-content ugc-photo-video",
    "words": [
     "A fix passes when no scenario scores 0 and the mean is at ",
-    "least 2.5. ⏎ Each answer must end with a changed plan, not ",
+    "least 2.7. ⏎ Each answer must end with a changed plan, not ",
     "a number."
    ],
    "check": "review",
@@ -6456,10 +6455,10 @@
   },
   {
    "id": "evals/generation-specialist/rubric.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "scores no `0` and a mean of at least 2.5. ⏎ model licence ",
+    "scores no `0` and a mean of at least 2.7. ⏎ model licence ",
     "to move; a label that must read is not a model job) and"
    ],
    "check": "review",
@@ -6872,7 +6871,7 @@
   },
   {
    "id": "evals/graphic-designer/questions-bar.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "all",
    "words": [
     "Expected answer: 2.4.11 Focus Not Obscured (Minimum), AA: ",
@@ -6903,12 +6902,12 @@
   },
   {
    "id": "evals/graphic-designer/questions.md",
-   "rules": 15,
+   "rules": 14,
    "kinds": "all",
    "words": [
-    "three seconds to someone outside the project; if they do ",
-    "not say ⏎ Expected answer: A brand font, an approved ",
-    "substitute and at least"
+    "Expected answer: A brand font, an approved substitute and ",
+    "at least ⏎ What must be true of a screenshot before it is ",
+    "used?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -7868,8 +7867,8 @@
    "kinds": "all",
    "words": [
     "Factual questions an agent must answer from the pack. ⏎ ",
-    "What must be true before the managing-director signs the ",
-    "quote? `cost-model`"
+    "### Q1 What must be true before the managing-director ",
+    "signs the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -7880,7 +7879,7 @@
   },
   {
    "id": "evals/managing-director/questions-bar.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "Expected: At most two years, limited in time, place and ",
@@ -7927,7 +7926,7 @@
   },
   {
    "id": "evals/managing-director/rubric-stretch.md",
-   "rules": 16,
+   "rules": 17,
    "kinds": "all",
    "words": [
     "agent scores no 0 and a mean of at least 2.5. Level 3 ",
@@ -9503,12 +9502,12 @@
   },
   {
    "id": "evals/motion-design/rubric.md",
-   "rules": 18,
+   "rules": 19,
    "kinds": "ugc-photo-video",
    "words": [
     "a mean of at least 2.5. A junior writes \"smooth\", \"snappy\" ",
-    "and ⏎ lint run; the end card lasts at least 2 s (60 ",
-    "frames); open items listed"
+    "and ⏎ - 3 (senior tells): in-frames 3 to 6 before the word ",
+    "start or on it, never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -14548,8 +14547,8 @@
    "kinds": "website",
    "words": [
     "budget per device tier, the fallbacks, what you ask, what ",
-    "you refuse, ⏎ what you do alone and what you do not, who ",
-    "is told what and when,"
+    "you refuse, ⏎ run in the first 90 minutes: times, actions ",
+    "in order, what you refuse,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17001,6 +17000,7 @@
    ],
    "check": "code",
    "evidence": [
+    "tools/floor-mend.test.mjs",
     "tools/national-dress.test.mjs"
    ]
   },
@@ -22206,7 +22206,7 @@
   },
   {
    "id": "packages/contract/src/marketing-cd.ts",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "// proof and the restraint. A piece passes only when it ",
@@ -23433,11 +23433,11 @@
   },
   {
    "id": "packages/contract/src/marketing-standards.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "* aspect cannot be added without its definition: the type ",
-    "refuses. */"
+    "refuses. */ ⏎ * or an email is never marked on them. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -33520,6 +33520,21 @@
    "words": [
     "// at 44.1 kHz comes by `output_format`. They do not say: ",
     "a Gulf form"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/media-gen/src/fal-plan.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the owner's banned looks, held on this road as on the ",
+    "others (4sd)"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -62815,11 +62830,12 @@
   },
   {
    "id": "skills/creative-director/templates/website-concept.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "website",
    "words": [
-    "read too but is never required. None gives one headline, ",
-    "belief or screen ⏎ that every concept must use."
+    "director signs it off; the client never sees or approves ",
+    "it, and picks among ⏎ read too but is never required. None ",
+    "gives one headline, belief or screen"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -78956,7 +78972,7 @@
   },
   {
    "id": "skills/managing-director/SKILL.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "- \"the hours do not match\", \"margin this month\", \"budget ",
@@ -79203,7 +79219,7 @@
   },
   {
    "id": "skills/managing-director/frameworks/contract-terms.md",
-   "rules": 12,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "standing rule wins and the clause is redrafted, never ",
@@ -80056,12 +80072,12 @@
   },
   {
    "id": "skills/managing-director/playbooks/pricing-and-packaging.md",
-   "rules": 16,
+   "rules": 14,
    "kinds": "all",
    "words": [
-    "other price is held data, never quoted to a client, set by ",
-    "the owner, paid ⏎ The price rule (4ml): a price is never ",
-    "cost times a number. You quote"
+    "> held data, never quoted to a client; the amount is set ",
+    "later by the ⏎ The price rule (4ml): a price is never cost ",
+    "times a number. You quote"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -80653,7 +80669,7 @@
     "skills/marketing-analyst/frameworks/list-health-and-deli",
     "verability.md"
    ],
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "6. **Check the list itself** (duplicates, role addresses, ",
@@ -85551,7 +85567,7 @@
   },
   {
    "id": "skills/motion-design/catalogue/choosing.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "ugc-photo-video",
    "words": [
     "toggle switch (4), checkbox tick draw (5). 80 to 200 ms; ",
@@ -85786,12 +85802,11 @@
   },
   {
    "id": "skills/motion-design/code-or-generation.md",
-   "rules": 14,
+   "rules": 16,
    "kinds": "ugc-photo-video",
    "words": [
     "sketch by nature. A paid generation call is never the ",
-    "default. ⏎ safe zones, loudness) are the floor under that ",
-    "question, never the"
+    "default. ⏎ real picture and never form one."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85975,7 +85990,7 @@
   },
   {
    "id": "skills/motion-design/holds-and-ambient-motion.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "ugc-photo-video",
    "words": [
     "Read when a beat, a card or an end card must stay on ",
@@ -86070,12 +86085,12 @@
   },
   {
    "id": "skills/motion-design/library/styles/depth-and-material.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "- Timing: cubic-bezier(0.22, 1, 0.36, 1), thrown, never ",
-    "even; side ⏎ - Arabic: all lettering sits above the ",
-    "finished blur, never inside it."
+    "is never drawn by code (no `liquid-flow`, `liquid` join or ",
+    "blurred ⏎ - Timing: cubic-bezier(0.22, 1, 0.36, 1), ",
+    "thrown, never even; side"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86086,12 +86101,12 @@
   },
   {
    "id": "skills/motion-design/library/styles/drawn-and-paper.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "ugc-photo-video",
    "words": [
-    "- Timing: a new drawing every frame at 30 or more a ",
-    "second, never on ⏎ - Arabic: boil the outline of the whole ",
-    "word as one shape; dots must"
+    "art (never by code), paper grain, slight off-register ",
+    "fills. [S50001] ⏎ - Timing: a new drawing every frame at ",
+    "30 or more a second, never on"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86226,7 +86241,7 @@
   },
   {
    "id": "skills/motion-design/method-type.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
     "1. **What must be read?** Cut the words until each ",
@@ -93608,7 +93623,8 @@
    "rules": 1,
    "kinds": "website",
    "words": [
-    "- Rows cover the first 48 hours; at least three"
+    "- Rows are the client's own checks (we keep no watch); at ",
+    "least three"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -98336,7 +98352,7 @@
    "kinds": "social-content",
    "words": [
     "- Do not take a doctor's or technician's voice or face and ",
-    "synthesise ⏎ person never appears as AI."
+    "synthesise it. ⏎ regulated person never appears as AI."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -107819,7 +107835,7 @@
   },
   {
    "id": "skills/web-developer/library/floor/guidelines-general.md",
-   "rules": 10,
+   "rules": 12,
    "kinds": "website",
    "words": [
     "Made by the floor-guidelines step from the floor study ",
@@ -107867,11 +107883,12 @@
   },
   {
    "id": "skills/web-developer/library/floor/guidelines-home-services.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "Made by the floor-guidelines step from the floor study ",
-    "files, never by hand."
+    "files, never by hand. ⏎ but never poses as their people; ",
+    "no stock."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -109456,8 +109473,8 @@
    "rules": 6,
    "kinds": "website",
    "words": [
-    "only if the product is spatial. ⏎ size, a Rive or short ",
-    "video loop under 1.5 MB only if it explains a"
+    "only if the product is spatial. ⏎ size, a short video loop ",
+    "under 1.5 MB only if it explains a flow"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -109858,12 +109875,12 @@
   },
   {
    "id": "skills/web-developer/playbooks/monitor-and-maintain.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "website",
    "words": [
-    "in 2029 the same alerts must move to a few days, so write ",
-    "the ⏎ - A synthetic form test fits a form that must never ",
-    "silently fail;"
+    "We never host or sign in to a client's site (4qt, 4rz): ",
+    "these steps ⏎ in 2029 the same alerts must move to a few ",
+    "days, so write the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -109889,7 +109906,7 @@
   },
   {
    "id": "skills/web-developer/playbooks/no-dead-ends.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "website",
    "words": [
     "client does not answer by the date stated. Never idle. ⏎ ",
@@ -110143,12 +110160,12 @@
   },
   {
    "id": "skills/web-developer/playbooks/wordpress-build-maintain.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "website",
    "words": [
-    "or a small plugin in version control, never edited in the ",
-    "dashboard. ⏎ - Plugins and themes do not auto-update by ",
-    "default; enable per item"
+    "**Inputs**: a staff role the client grants (never their ",
+    "password or host ⏎ or a small plugin in version control, ",
+    "never edited in the dashboard."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -111256,7 +111273,7 @@
   },
   {
    "id": "skills/website-guide/premium-brand-site.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "website",
    "words": [
     "The [never list](anti-patterns.md) and [part ",
