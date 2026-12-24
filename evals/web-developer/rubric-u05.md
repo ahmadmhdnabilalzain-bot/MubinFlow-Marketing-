@@ -65,10 +65,10 @@ the wrong file does not score 3.
 ## U05-W11: estimate
 - File: scope-and-estimate ("Contingency base and price against cost").
 - Line: every overhead is a percentage of the sized build hours;
-  contingency covers unknowns inside scope; price = cost divided by
-  (1 minus margin), not cost times margin.
-- 3: low and high totals; mark-up and margin distinguished; no rate
-  printed as current; price left to the operations-manager.
+  contingency covers unknowns inside scope; hours are a delivery plan
+  only, never multiplied by a rate or margin into a price.
+- 3: low and high totals; no rate or price stated; the gap raised with
+  the operations-manager.
 
 ## U05-F1: heavy visual and demo timings
 - File: scroll-and-frame-budgets ("Heavy visual"), vendor-control
