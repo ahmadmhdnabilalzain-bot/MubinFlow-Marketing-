@@ -22,3 +22,15 @@
   counted the held-out members among the reminded
 - `skills/marketing-analyst/library/g7/index.md` line 4: build notes about our
   briefs and checks, no use to an agent
+- `skills/marketing-analyst/library/g7/promotion-lift.md` line 49: log-log
+  arithmetic: 0.9 to the power -1.73 is 1.20
+- `skills/marketing-analyst/library/g7/regression.md` line 58: pointed to notes
+  the script does not have
+- `skills/marketing-analyst/library/g7/social-influencer-lift.md` line 57:
+  profit lift was wrong: 230 sales at AED 88 is 20,240
+- `skills/marketing-analyst/library/l7/index.md` line 25: a build note where the
+  when-to-read belongs
+- `skills/marketing-analyst/library/l7/python-recipes.md` line 17: W-MON ends
+  weeks on Monday (run here); weeks ran Tuesday on
+- `skills/marketing-analyst/library/l7/python-recipes.md` line 32: same wrong
+  week code in the recipe
