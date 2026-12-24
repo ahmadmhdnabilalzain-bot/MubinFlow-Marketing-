@@ -34,7 +34,8 @@ export const plain = (p: SocialPiece): SocialPiece => ({ id: p.id, kind: p.kind,
   ...(p.form ? { form: p.form } : {}),
   ...(p.left ? { left: [...p.left] } : {}) });
 
-type Verdict = { piece: SocialPiece } | { reasons: string[] };
+type Verdict = { piece: SocialPiece }
+  | { reasons: string[]; unprepared?: boolean };
 
 /** The gates of words first, then the senior seat; a piece the seat
  * mends is read by the gates again. */
@@ -52,11 +53,19 @@ async function judge(c: Ctx, p: SocialPiece): Promise<SeniorAnswer> {
  * it returns is made again once with its reasons, then held. */
 export async function vetted(c: Ctx, piece: SocialPiece): Promise<Verdict> {
   let cur = piece;
+  // a film held for its parts, from the first make, a change or a rework,
+  // is held so: no seat is asked about it as an error
+  const held = () => cur.film?.unprepared ? { unprepared: true,
+    reasons: [cur.film.error ?? "the film is not prepared"] } : undefined;
   for (let tries = 0; tries < 2; tries++) {
+    const no = held();
+    if (no) return no;
     const a = await judge(c, cur);
     if (a.ok) return { piece: a.piece ?? cur };
     cur = await c.p.repair(c.client, c.order, cur, a.reasons);
   }
+  const no = held();
+  if (no) return no;
   const last = await judge(c, cur);
   return last.ok ? { piece: last.piece ?? cur }
     : { reasons: last.reasons };
@@ -66,7 +75,7 @@ const queueKey = (c: Ctx, p: PieceState) =>
   `${c.client}/${c.order}/${p.id}/held`;
 
 /** The client is told once; the agency's queue holds the reasons. */
-async function tellHold(c: Ctx, p: PieceState) {
+export async function tellHold(c: Ctx, p: PieceState) {
   await tell(c, `${p.id}/hold`, "stage", socialLine("hold", slots(p)));
   if (await c.e.records.get(QUEUE, queueKey(c, p)) !== undefined) return;
   await c.e.records.put(QUEUE, queueKey(c, p), { client: c.client,
@@ -91,7 +100,8 @@ export async function carry(c: Ctx, p: PieceState) {
   if (p.check === "todo") {
     const v = await vetted(c, plain(p));
     if ("piece" in v) Object.assign(p, v.piece, { check: "passed" });
-    else Object.assign(p, { check: "returned", reasons: v.reasons,
+    else Object.assign(p, { check: v.unprepared ? "unprepared"
+      : "returned", reasons: v.reasons,
       checkedAt: c.at });
     await save(c);
   }
@@ -153,6 +163,19 @@ export async function makeFirstSet(c: Ctx, f: SocialFacts):
   c.rec.made = true;
   await save(c);
   return { ok: true };
+}
+
+/** A video held for its film's test take is made again once for each
+ * take that passed; its approved script stands. */
+export async function resumeHeld(c: Ctx) {
+  for (const p of c.rec.pieces) {
+    const s = p.scripting;
+    if (p.check !== "unprepared" || !s?.made || !c.p.filmPassed) continue;
+    const passed = await c.p.filmPassed(c.client, c.order, p);
+    if (passed <= (s.resumed ?? 0)) continue;
+    Object.assign(s, { made: false, resumed: passed });
+    await save(c);
+  }
 }
 
 /** A held piece the seat now passes goes to the client. The seat is

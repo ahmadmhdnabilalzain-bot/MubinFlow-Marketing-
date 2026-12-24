@@ -174,6 +174,7 @@ SocialOrderPorts {
     // script-first (4xa): used once the seams carry them
     ...(seams.makePlan ? { makePlan: seams.makePlan } : {}),
     ...(seams.makeVideo ? { makeVideo: seams.makeVideo } : {}),
+    ...(seams.filmPassed ? { filmPassed: seams.filmPassed } : {}),
     ...(seams.checkScript ? { checkScript: seams.checkScript } : {}),
     ...(seams.makeNext ? { makeNext: seams.makeNext } : {}),
     ...(seams.comments ? { comments: seams.comments } : {}),
