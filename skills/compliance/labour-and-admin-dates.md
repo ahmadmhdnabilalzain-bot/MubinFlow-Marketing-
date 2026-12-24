@@ -11,12 +11,12 @@ not drift apart.
 
 ## Where the text is
 
-- The operations pack holds the calendar and the people rules, at
-  `skills/operations-manager/SKILL.md` (a link out of this pack fails the
-  pack check, so it is a path). Its hiring playbook entry covers
-  probation, notice, gratuity, wages and visas; its admin calendar entry
-  covers VAT, corporate tax, licence, wages and staff document dates.
-  Do not copy them here.
+- The people rules are in the managing director's checklist,
+  `skills/managing-director/checklists/uae-hiring-and-exit-steps.md`
+  (advice for a client; we hire nobody): probation, notice, gratuity,
+  wages and visas. The agency's own dates are in the operations pack,
+  `skills/operations-manager/uae.md`. A link out of this pack fails the
+  pack check, so these are paths. Do not copy them here.
 - The owner's licences, visas and corporate renewals use the same text.
 
 ## What a marketing agent may and may not do with it

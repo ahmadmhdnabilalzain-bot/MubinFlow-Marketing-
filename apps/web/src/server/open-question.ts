@@ -3,7 +3,8 @@
 // signed brief's unanswered questions. The answer is kept with the
 // business facts and its date; more work is a new order, not an answer.
 import { tooLong } from "@payroll/marketing-client-api/limits";
-import { marketingCardRefusal } from "@payroll/marketing/marketing";
+import { marketingCardRefusal, marketingToldCut } from
+  "@payroll/marketing/marketing";
 import { asksNewWork } from "../lib/new-work";
 import { saveAnswersOf } from "./data/mine-answers";
 import { questionsOf } from "./data/mine-questions";
@@ -45,7 +46,8 @@ export async function answerQuestion(seat: Seat, client: string,
   if (kept !== "ok") return kept;
   await remember(await profileStoreForSeat(), client, [{
     area: "answer", key: job.slice(0, 60),
-    say: `${q.ask ?? "Asked for this order"}: ${text}`.slice(0, 4000),
+    say: marketingToldCut(
+      `${q.ask ?? "Asked for this order"}: ${text}`, 4000),
     source: { kind: "chat", ref: "your message thread" } }]);
   return "ok";
 }

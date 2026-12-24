@@ -13,7 +13,7 @@ import {
   vapidOf, webPushPort, type NotifyDeps, type PushPort,
 } from "@payroll/marketing-notify";
 import {
-  exportMonthly, insightsFromSchedule, runJobs, serviceSettings, type JobPorts,
+  exportMonthly, runJobs, serviceSettings, type JobPorts,
   type SchedulePorts,
   type SocialOrderPorts,
 } from "@payroll/marketing-worker-service";
@@ -32,7 +32,8 @@ import { allOrderWatch } from "./order-watch";
 import { outboxChannel, queueTeamAlert } from "./runner-outbox";
 import { commerceSweep } from "./commerce-shop";
 import { tidyForms } from "./form-tidy";
-import { serviceHost, serviceJobs } from "./service-host";
+import { jobPorts } from "./job-ports";
+import { serviceHost } from "./service-host";
 import { drainOutbox, reportMail } from "./runner-mail";
 import type { MailTransport } from "./mail-transport";
 import { paymentsStep } from "./runner-payments";
@@ -149,7 +150,8 @@ Pick<JobPorts, "tellOperations"> {
 
 /** How much the client has said and done on their jobs: a stopped paid
  * step is tried again when this has moved. */
-const clientAnswers = (h: ProdHost): Pick<JobPorts, "clientAnswered"> => ({
+export const clientAnswers = (h: ProdHost):
+Pick<JobPorts, "clientAnswered"> => ({
   clientAnswered: async (client) => {
     const r = await h.ports.store.list(client, "job-history",
       (e) => e.by.kind === "client");
@@ -159,16 +161,8 @@ const clientAnswers = (h: ProdHost): Pick<JobPorts, "clientAnswered"> => ({
   } });
 
 export function jobsEnv(h: ProdHost, w: RunnerWiring, owner: string) {
-  const orders = { ...(w.order ? { websiteOrders: websiteOrders(h,
-    w.order) } : {}), ...(w.search ? { searchOrders: { ...w.search.ports,
-    rules: w.search.rules } } : {}),
-  ...(w.schedule ? { scheduleOrders: w.schedule,
-    insightsSync: insightsFromSchedule(w.schedule) } : {}) };
   return { host: serviceHost(h), records: pgRecords(h.db, h.time.iso),
-    ports: { ...serviceJobs(h, w.social), ...orders, ...operationsMail(h),
-      ...clientAnswers(h),
-      ...w.jobs } as JobPorts,
-    settings: serviceSettings(), owner };
+    ports: jobPorts(h, w), settings: serviceSettings(), owner };
 }
 
 /** One client's jobs. A job that threw is kept by the table for the

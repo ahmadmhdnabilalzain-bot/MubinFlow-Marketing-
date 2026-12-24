@@ -122,6 +122,8 @@ const peopleOf = (brief) => ({
   legalRule: list(brief?.constraintsAndPermits?.claimsRestrictions)
     .find((r) => /^Privacy and Terms/i.test(r)) ?? '',
   screensFor: list(brief?.brandAndAssets?.inventoryResultPerAsset)
+    // one the brief found missing gives its product no screen
+    .filter((a) => a.result !== 'missing')
     .map((a) => a.asset).filter((a) => /screenshot/i.test(a)) });
 
 export function sourceOf({ brief, order, live, deliverables }) {

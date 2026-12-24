@@ -15,6 +15,7 @@ import {
 import { conceptKeptProblems } from './lib/make-concept-kept.mjs';
 import { directionFaults, narrowOf } from './lib/concept-wire.mjs';
 import { assemble, REPO } from './lib/model-door.mjs';
+import { withActions } from './lib/actions.mjs';
 
 // These tests stand in a maker that submits faults unchecked, to prove the
 // host's own gates still judge it (am-40: a real one checks first).
@@ -185,7 +186,9 @@ test('4vc: maker, director, judge and the independent seat read the '
   const agents = new Set(on.a.wire.doors.map((d) => d.agent));
   assert.ok(agents.has('creative-director') && agents.has(
     'marketing-strategist'));
-  const door = (role) => assemble(role, REPO, { service: 'website' });
+  // the concept step's rules, as every seat of the order is sent them
+  const door = (role) => withActions({ ruleStep: 'web-concept' }, () =>
+    assemble(role, REPO, { service: 'website' }));
   const [maker, director, judge, seat] = ['creative-director',
     'creative-director', 'judge', 'marketing-strategist'].map(door);
   assert.equal(judge.agent, director.agent, 'the judge is the director\'s '

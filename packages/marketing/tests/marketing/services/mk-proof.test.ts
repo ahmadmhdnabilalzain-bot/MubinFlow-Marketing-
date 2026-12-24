@@ -9,7 +9,7 @@ import { backing, ask, judge, make, maker, mkRig, reviewer } from "./mk-kit";
 
 describe.each([false, true])("with the store %s", (store) => {
   beforeEach(() => { backing.store = store; });
-  describe("part M: a generated film of three shots", () => {
+  describe("part M: a plan with a still and two films", () => {
     it("is made from a signed plan, every refusal shown once", async () => {
       const r = await mkRig();
       const h = await maker(r);
@@ -29,23 +29,21 @@ describe.each([false, true])("with the store %s", (store) => {
         { redo: { replaces: 1, why: "The light is cold" } }));
       expect(redo.output.attempt).toBe(2);
       await rv.call("media_make", judge("still-one", 2, "accept"));
-      // The two shots: the first from the still, the second from words.
+      // The two shots are not made here: films have one road, the flow.
       for (const [id, key] of [["shot-one", "key-shot-1"],
         ["shot-two", "key-shot-2"]] as const) {
-        expect((await call(make(id, key))).output.usable).toBe(true);
-        await rv.call("media_make", judge(id, 1, "accept"));
+        expect(said(await call(make(id, key))))
+          .toMatch(/a film is made in the film flow/);
       }
-      expect(r.media.log).toHaveLength(4);
+      expect(r.media.log).toHaveLength(2);
       const rows = await r.attempts.list(r.client, "k1");
       const cost = rows.reduce((n, x) => n + x.cost, 0);
       expect(rows.map((x) => `${x.asset}#${x.attempt}:${x.state}`).sort())
-        .toEqual([
-        "shot-one#1:accepted", "shot-two#1:accepted",
-          "still-one#1:rejected", "still-one#2:accepted"]);
-      expect(cost).toBe(40_000 * 2 + 600_000 * 2);
-      expect(marketingMakeRedoCount(rows)).toMatchObject({ attempts: 4,
-        redone: 1, redoPercent: 25, acceptedFirstTime: 2,
-        assetsAccepted: 3 });
+        .toEqual(["still-one#1:rejected", "still-one#2:accepted"]);
+      expect(cost).toBe(40_000 * 2);
+      expect(marketingMakeRedoCount(rows)).toMatchObject({ attempts: 2,
+        redone: 1, redoPercent: 50, acceptedFirstTime: 0,
+        assetsAccepted: 1 });
       expect(rows.every((x) => x.prompt.length > 0 && x.seed >= 0
         && x.model.length > 0)).toBe(true);
     });

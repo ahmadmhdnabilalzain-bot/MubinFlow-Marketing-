@@ -383,3 +383,10 @@ file `photosensitivity-and-contrast.md` line 38: said: "cent or more per
 - `skills/sound-designer/playbooks/radio-and-audio-spot.md` line 20. Said:
   "never above 3 in one line". Now: "never above it in one line".
   Why: the script check holds one line to 2.5 words a second.
+
+## Sweep 9
+
+- skills/sound-designer/uae.md line 79: said: Ramadan films take no music
+  bed; line 76 still says to prefer softer music; now: not mended; why: the
+  same bed is assumed in other sound files and the rubric, so the ruling's
+  width is the lead's call.

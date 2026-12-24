@@ -13,6 +13,7 @@ import { sha256File } from "./hash-file";
 import type { Refused, Rendered, RenderOptions } from "./render";
 import { normaliseLoudness } from "./loudnorm";
 import type { Timeline } from "./timeline";
+import { timelineHolds } from "./layout";
 
 const first = (a?: readonly string[]) => a?.[0]?.toLowerCase();
 
@@ -62,7 +63,7 @@ rateClass: RateClass | undefined, now?: string): Promise<Delivered | Refused> {
       bytes: fs.statSync(r.file).size, sha256: sha256File(r.file) };
   }
   const delivery = await checkFile(r.file, p,
-    { rateClass, ...(now ? { now } : {}) });
+    { rateClass, holds: timelineHolds(t), ...(now ? { now } : {}) });
   if (!delivery.ok) return { ok: false, refusals: delivery.differences
     .map((d) => ({ where: `delivery:${p.id}`, message: `${d} (not a `
       + "deliverable)" })) };

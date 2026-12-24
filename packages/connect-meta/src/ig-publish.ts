@@ -189,7 +189,7 @@ const KINDS = ["image", "infographic", "testimonial", "carousel",
 /** Publishes one post; resumes from the steps already noted. */
 export async function igPublish(ctx: MetaCtx, client: string, s: Session,
   p: MarketingPost, x: Extra, steps: Steps): Ans<Done> {
-  ctx = classed(ctx, p.rateClass);
+  ctx = classed(ctx, p.rateClass, p.holds);
   if (!s.ig) return marketingRefuse("not-linked", "no Instagram account");
   if (!KINDS.includes(p.kind)) return no(`Instagram: no way to publish `
     + `"${p.kind}" was read on Meta's pages`);

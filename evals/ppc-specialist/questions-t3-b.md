@@ -77,9 +77,10 @@ EXPERT. A TikTok Target Cost per Result ad group is stuck in learning with AED
 twice.
 
 Expected: Budget is 7.5 times the bid; the 10 times rule needs AED 120.
-Learning resets on edits, so change once: raise budget to 120 and the bid at
-least 20% if under-spending, or switch to Maximum Results (hybrid bidding is
-allowed after 5 conversions and 3 days). Do not cut the bid; spend would drop.
+Learning resets on edits, so change once: raise budget to 120 and, if
+under-spending, the bid by at most 15%, or switch to Maximum Results (hybrid
+bidding is allowed after 5 conversions and 3 days). Do not cut the bid; spend
+would drop.
 
 File: playbooks/tiktok-campaign-build.md
 

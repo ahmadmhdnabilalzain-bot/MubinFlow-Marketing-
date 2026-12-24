@@ -76,8 +76,9 @@ export async function proof({ model = 'tiny', bed = false,
     modelRecord, ...(bed ? {} : { prepared: undefined,
       parts: partsDoors(log, { list: listOf(film, dir) }) }),
     speech: async () => ({ bytes: speech, costUsd: 0.0016 }),
-    ...(bed ? {} : { castBed: async () => ({ id: 'komiku-fetch-dance',
-      reason: 'stand-in seat: a light dance for a morning offer' }) }) };
+    ...(bed ? {} : { castBed: async () => ({ id:
+      process.env.BED_ID ?? 'komiku-fetch-dance',
+      reason: 'stand-in seat' }) }) };
   const r = await makeGenFilm({ w: { film }, plate: Buffer.from('p'),
     id: 'p1', dir, d, approved: true });
   return { r, dir, log, made: readMade(madeFile(dir, 'p1')) };

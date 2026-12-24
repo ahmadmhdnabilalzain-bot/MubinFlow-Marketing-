@@ -55,14 +55,14 @@ test('the seat picks among the allowed voices and says why', async () => {
     reason: 'young Gulf woman', want: WANT });
 });
 
-test('the seat reads twenty voices at most', async () => {
+test('the seat reads every allowed voice (4za)', async () => {
   let seen = 0;
   await castVoice({ want: WANT, now: NOW, list: listOf(...Array(30).fill(0)
     .map((_, i) => v({ voice_id: `m${i}` }))), pick: async (rows) => {
     seen = rows.length;
     return { voice_id: 'm0', reason: 'r' };
   } });
-  assert.equal(seen, 20);
+  assert.equal(seen, 30);
 });
 
 test('no voice, a pick off the list or no reason is refused', async () => {

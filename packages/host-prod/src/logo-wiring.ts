@@ -87,7 +87,7 @@ function whenReady(missing: () => Promise<string[]>,
   type Call = (...a: unknown[]) => unknown;
   const via = <K extends keyof LogoMakers>(k: K) => (async (
     ...a: unknown[]) => ((await to())[k] as Call)(...a)) as LogoMakers[K];
-  return { routes: via("routes"), adjust: via("adjust"),
+  return { brief: via("brief"), routes: via("routes"), adjust: via("adjust"),
     revise: via("revise"), fix: via("fix"), kit: via("kit"),
     gates: via("gates"), approve: via("approve"),
     deliver: via("deliver"), maySpend: via("maySpend") };

@@ -22,9 +22,13 @@ const joined = (c, o) => o.intersects(c) || (Math.abs(o.area)
 
 /** The shortest blank between a contour and any other. */
 export function gapOf(part, others) {
-  const mine = around(part);
+  const mine = around(part), a = part.bounds;
   let least = Infinity;
   for (const o of others) {
+    // nothing in a box already farther than the best can be nearer
+    const b = o.bounds;
+    if (Math.hypot(Math.max(0, b.left - a.right, a.left - b.right),
+      Math.max(0, b.top - a.bottom, a.top - b.bottom)) >= least) continue;
     for (const q of around(o)) {
       for (const p of mine) {
         least = Math.min(least, Math.hypot(p.x - q.x, p.y - q.y));

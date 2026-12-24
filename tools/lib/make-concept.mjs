@@ -17,6 +17,8 @@ import { benchProblems } from './concept-bench.mjs';
 import { readText } from './read-text.mjs';
 import { orderContext } from './order-context.mjs';
 import { gateBrief } from './gate-rules.mjs';
+import { estimateSeatTokens } from './seat-cost.mjs';
+import { DRAFT_TOKENS_MAX } from './concept-cards.mjs';
 import { keptProblems } from './make-concept-kept.mjs';
 import { groundFacts } from './concept-facts-ground.mjs';
 import { countsOf, expandShared } from './concept-expand.mjs';
@@ -309,6 +311,18 @@ const screenLines = (order) => {
     + `fictional data]\n${rows.map((a) => `${a.id}: ${a.product}`)
       .join('\n')}\n[END DATA]`;
 };
+
+/** Our own part of the maker's start (task and gates) in tokens: the
+ * order's words are taken out first, and never cut. */
+export function ownTokens(shared, words) {
+  const own = words.reduce((s, w) => s.replace(w, ''), shared);
+  const tokens = estimateSeatTokens(own, '');
+  if (tokens > DRAFT_TOKENS_MAX) {
+    throw new Error(`the concept maker's task and gates are ${tokens} `
+      + `tokens, over the ${DRAFT_TOKENS_MAX} cap; nothing was sent`);
+  }
+  return tokens;
+}
 
 /** What the maker's start carries: the order's shared material, the
  * order context (brief, deliverables, website study, business read) and

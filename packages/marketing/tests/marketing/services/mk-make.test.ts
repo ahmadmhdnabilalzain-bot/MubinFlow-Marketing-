@@ -63,11 +63,14 @@ describe.each([false, true])("with the store %s", (store) => {
         expect(said(a)).toMatch(/^plan-refused: not-in-plan/);
         expect(r.media.log).toHaveLength(0);
       });
-    it("refuses a film until its still is accepted", async () => {
+    it("refuses film and says where films are made", async () => {
       const r = await mkRig();
       const h = await maker(r);
-      const a = ask(await h.call("media_make", make("shot-one", "key-shot")));
-      expect(said(a)).toMatch(/after-not-accepted/);
+      for (const id of ["shot-one", "shot-two"]) {
+        expect(said(ask(await h.call("media_make",
+          make(id, `key-${id}`))))).toMatch(
+          /^plan-refused: a film is made in the film flow/);
+      }
       expect(r.media.log).toHaveLength(0);
     });
     it("refuses a cost over the asset's estimate before any request",
@@ -120,23 +123,19 @@ describe.each([false, true])("with the store %s", (store) => {
           "key-still-3", { redo: { replaces: 2, why: "More" } })))))
           .toMatch(/attempts-used|redo-refused/);
       });
-    it("lets a film follow once its still is accepted, from the still",
-      async () => {
-        const r = await mkRig();
-        const h = await maker(r);
-        const rv = await reviewer(r);
-        await h.call("media_make", make("still-one", "key-still-1"));
-        const j = ask(await rv.call("media_make",
-          judge("still-one", 1, "accept")));
-        expect(j.output.state).toBe("accepted");
-        const f = ask(await h.call("media_make",
-          make("shot-one", "key-shot-1")));
-        expect(f.ok).toBe(true);
-        const sheet = await r.ports.files.read(r.client,
-          (r.media.log[1]!.request as any).requestSheet);
-        expect(JSON.parse(new TextDecoder().decode((sheet as any).bytes))
-          .references[0].role).toBe("first-frame");
-      });
+    it("refuses a film even once its still is accepted", async () => {
+      const r = await mkRig();
+      const h = await maker(r);
+      const rv = await reviewer(r);
+      await h.call("media_make", make("still-one", "key-still-1"));
+      const j = ask(await rv.call("media_make",
+        judge("still-one", 1, "accept")));
+      expect(j.output.state).toBe("accepted");
+      expect(said(ask(await h.call("media_make",
+        make("shot-one", "key-shot-1")))))
+        .toMatch(/^plan-refused: a film is made in the film flow/);
+      expect(r.media.log).toHaveLength(1);
+    });
     it("accepts nothing the viewer found fault in, and nothing twice",
       async () => {
         const r = await mkRig({ viewer: { on: { question:

@@ -565,3 +565,12 @@ One line a fault: file, line after mending, said, now, why.
 - `skills/social-media-manager/playbooks/direct-the-video.md` line 34. Said:
   "never above 3 in one line". Now: "never above it in one line".
   Why: the script check holds one line to 2.5 words a second.
+
+## Sweep 9
+
+- skills/social-media-manager/frameworks/engagement-tactics.md Reply and test
+  sections: said: first-hour reply routine for every account; now: only where
+  the client replies itself; why: the ads service answers each comment as it
+  arrives.
+- skills/social-media-manager/playbooks/crisis.md T0+10 row: said: alert by
+  call; now: alert; why: nobody phones; the alert is in the app and by email.

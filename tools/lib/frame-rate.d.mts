@@ -16,4 +16,5 @@ export function rateFault(cls: RateClass, fps: number): string;
 export function assertRate(cls: RateClass, fps: number): number;
 export function limitsAge(now?: string): string;
 export function classed<C extends { o: { check?: any } }>(ctx: C,
-  rateClass: RateClass | undefined): C;
+  rateClass: RateClass | undefined,
+  holds?: Record<string, { from: number; to: number }[]>): C;

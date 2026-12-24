@@ -115,7 +115,7 @@ pack say?
 
 Expected: Lead ads need a privacy policy and must not collect sensitive or ID
 data without TikTok's written consent. Ask name and phone only; a named client
-person replies inside 5 minutes (the agency never answers DMs, 4gj).
+person calls the lead inside 5 minutes.
 
 File: playbooks/tiktok-campaign-build.md
 

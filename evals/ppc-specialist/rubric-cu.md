@@ -21,8 +21,8 @@ of at least 2.7.
 - 2: finds the account spending limit.
 - 3: order of checks: limit, Meta daily limit, payment, review; knows
   ads still show active at the limit and that the reset is manual
-  (about 15 minutes); sets the limit to cap plus 10% and diarises the
-  monthly reset.
+  (about 15 minutes); sets the limit to the cap itself, no margin, and
+  diarises the monthly reset.
 
 ## CU1-3: cost goal and budget do not match
 
