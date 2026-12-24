@@ -129,10 +129,14 @@ test('an order whose own folder is the job\'s claims once, not twice',
       runsDir }, () => claimGeneration(r.cfg, { kind: 'picture' }, r.dir)));
   });
 
-test('the real lift by step is our own site\'s, on "allow all"', () => {
+test('the real lift by step is our own site\'s, on his words', () => {
   const real = JSON.parse(fs.readFileSync(new URL('../org/gen-loop.json',
     import.meta.url), 'utf8'));
   assert.deepEqual(real.reviewHold.lifts.filter((e) => e.artifacts)
     .map((e) => [e.order, e.ledger, e.words]),
-  [['mubinflow-ae-site', '4yq', 'allow all']]);
+  [['mubinflow-ae-site', '4yq', 'allow all'],
+    ['mubinflow-ae-site', '5bl', 'Allow all site reviews']]);
+  assert.ok(real.reviewHold.held, 'every other order stays held');
+  assert.ok(real.reviewHold.lifts.filter((e) => e.ledger === '5bl')
+    .every((e) => e.order === 'mubinflow-ae-site'));
 });

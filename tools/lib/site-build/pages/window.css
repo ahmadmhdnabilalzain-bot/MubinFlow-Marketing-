@@ -3,12 +3,13 @@
 .pp-app{position:relative;display:flex;flex-direction:column;
 align-items:center}
 .pp-app .pp-back{inline-size:88%}
-.pp-app .pp-main{inline-size:100%;margin-block-start:-36%;z-index:1}
+.pp-app .pp-main{inline-size:100%;z-index:1}
+.pp-app .pp-back+.pp-main{margin-block-start:-36%}
 .pp-app .pp-demo{align-self:flex-start}
 @media(min-width:64rem){
 .pp-window .pp-app{padding-inline-end:var(--edge)}
 }
 @media(max-width:40rem){
 .pp-app .pp-back{display:none}
-.pp-app .pp-main{margin:0}
+.pp-app .pp-back+.pp-main{margin:0}
 }

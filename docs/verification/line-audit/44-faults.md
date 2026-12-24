@@ -248,3 +248,9 @@ wrong in each goes to the lead in the report.
   Now: no such release exists.
   Why: after delivery we hold no access and offer no maintenance
   mandate.
+
+## Sweep 8
+
+- skills/web-blocks/placeable.md line 286: said: props: . (marquee and
+  scroll-hscroll); now: props: none; why: an empty list reads as cut off.
+  Mended in tools/lib/web-enums.mjs.

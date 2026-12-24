@@ -105,6 +105,8 @@ test('the scene writer drafts, is reviewed and mends in the loop', async () => {
   log);
   let used;
   const r = await motionMaker({ loop: config(false), ask: say,
+    // both stand in, so no Blender is asked for
+    blenderClean: () => assert.fail('cleaned'),
     motionRender: (spec) => { used = spec; throw new Error('stop here'); } })(
     ctx(order('made-3d', [made])));
   assert.match(r.message, /stop here/);

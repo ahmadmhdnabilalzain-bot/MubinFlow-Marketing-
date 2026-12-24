@@ -7,6 +7,9 @@ const T0 = "2026-12-20T10:00:00Z";
 const at = (s: number) => new Date(Date.parse(T0) + s * 1000).toISOString();
 const base: LogoEvent[] = [{ kind: "intake" }, { kind: "brief-confirmed" }];
 const paid: LogoEvent[] = [...base, { kind: "paid" }];
+const signed: LogoEvent[] = [...paid,
+  { kind: "brief-written", text: "B", by: "am", at: T0 },
+  { kind: "brief-approved", said: "yes", at: T0 }];
 const set = (n: number, routes = 5): LogoEvent =>
   ({ kind: "routes", set: n, routes, at: T0 });
 
@@ -19,7 +22,10 @@ describe("the logo order's ladder", () => {
   it("makes the routes only after payment (4rp)", () => {
     expect(logoState(base, T0).ahead).toContain("routes");
     expect(logoState(base, T0).step).not.toBe("routes");
-    expect(logoState(paid, T0).step).toBe("routes");
+    // paid: the brief first, then the client's yes, then the designs
+    expect(logoState(paid, T0).step).toBe("brief");
+    expect(logoState(signed.slice(0, -1), T0).step).toBe("brief-approval");
+    expect(logoState(signed, T0).step).toBe("routes");
   });
   it("waits for the pick, then for its five minutes, then makes the kit",
     () => {
@@ -82,7 +88,7 @@ describe("the owner's rules", () => {
     expect(mayAsk([...paid, set(1)], T0, "more")).toEqual({ ok: true });
   });
   it("a set short of five does not count: it is remade (4rf)", () => {
-    const ev = [...paid, set(1, 4)];
+    const ev = [...signed, set(1, 4)];
     expect(setsMade(ev)).toBe(0);
     expect(logoState(ev, T0).step).toBe("routes");
   });

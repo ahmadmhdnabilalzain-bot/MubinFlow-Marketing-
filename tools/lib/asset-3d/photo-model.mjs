@@ -73,14 +73,14 @@ export async function download(url) {
 }
 
 /** A model of `what` through the five-step loop (LEDGER 4ty): Sonnet
- * writes the plan (the product picture's description), the approved
- * path renders it (a Nano Banana 3 picture, then the image-to-3D mesh;
- * the pre-make gate asks first), Opus reviews the picture and the model
- * against the segments, Sonnet adjusts the plan, and the final is made
- * from it. `d`: { ask, config, premake, call, get } replace the seams
- * (tests). Returns { held, content (the raw glb), record, prompt }; the
- * mesh is cleaned in Blender after, as before. */
+ * writes the plan (the product picture's description), Opus reviews it,
+ * Sonnet adjusts it, and the picture and the image-to-3D mesh are made
+ * once (the pre-make gate asks first) and judged. `d.views(glb)` gives the
+ * renders it is judged from; `d.shelf` is where it is filed. `d`: { ask,
+ * config, premake, call, get } replace the seams (tests). Returns { held,
+ * content (the raw glb), record, prompt }; the caller cleans the mesh. */
 export async function makeModel3d(what, job, d) {
+  if (!d.views) throw new Error('no views: a mesh is judged from renders');
   const call = d.call ?? falCall;
   const get = d.get ?? download;
   let prompt = null;
@@ -94,14 +94,15 @@ export async function makeModel3d(what, job, d) {
     prompt = productPrompt(plan);
     const pic = await inPlan(paid);
     const glb = await get(await inPlan(() => makeMesh(pic, call)));
-    return { content: glb, files: [{ name: 'picture.png',
-      bytes: await get(pic) }], note: 'the picture and its model',
+    return { content: glb, files: await d.views(glb),
+      note: 'renders of the cleaned model, all round',
     model: 'hunyuan-3d-v3.1', route: 'fal' };
   };
   const made = await generateWith({ actions: ACTIONS,
     id: job, kind: '3d', service: d.service,
     madeBy: 'gateway-picture+image-to-3d+blender-clean',
     premakeKind: 'models-3d', premakeConfig: d.premake,
+    ...(d.shelf ? { shelf: d.shelf } : {}),
     task: 'Write the description of one product for a studio picture '
       + `that a 3D model is made from. Answer with it only.\n\n${what}` },
   d.ask, { config: d.config, render });

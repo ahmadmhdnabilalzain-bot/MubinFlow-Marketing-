@@ -18,8 +18,10 @@ import { SKILL_REF, open as openSegment, poolRecord, mapAt, PoolRefusal,
   SERVICES } from "./knowledge-pool.mjs";
 import { loadMap } from "./pool-map.mjs";
 import { packOf, retrieve, passageBlock } from "./pool-retrieve.mjs";
-import { isLean, leanRules } from "./rule-binding.mjs";
-import { forCall, judging } from "./actions.mjs";
+import { isLean, leanRules, stepBlocks, stepKeeps }
+  from "./rule-binding.mjs";
+import { baseOf } from "./action-steps.mjs";
+import { forCall, judging, actionContext } from "./actions.mjs";
 import { cacheMark, cacheMarkProblems, systemWith } from "./prompt-cache.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -282,10 +284,12 @@ export function assemble(role, root = REPO, opts = {}) {
   const blocks = [...files.map((f) => [f.path, f.text]),
     ...mods.filter((x) => x.text && !x.dup).map((x) => [x.m.id, x.text])];
   const notice = poolNotice(services, root);
+  // a flow step with its own row (the concept) is sent that step's rules
+  const bound = stepBlocks(blocks, ruleStepOf(opts), root);
   const prefix = lean ? leanRules(blocks, act.ids, opts.actionText
     ?? opts.query ?? "", root)
     : ["## Rules that bind you on every call", "",
-      ...blocks.flatMap(([name, body]) => [`### ${name}`, body, ""]),
+      ...bound.flatMap(([name, body]) => [`### ${name}`, body, ""]),
       notice, ""].join("\n");
   // the order's brief comes after the role's own words (stable first:
   // the service's pool, the role, the order, the message; W-CACHE)
@@ -324,6 +328,10 @@ export function assemble(role, root = REPO, opts = {}) {
 }
 
 
+/** The step whose row bounds a call: the flow's, else the call's own. */
+const ruleStepOf = (opts) => actionContext().ruleStep
+  ?? baseOf(opts.step ?? "");
+
 function actionsOf(opts, root) {
   // a planted test repository with no action list declares nothing
   if (opts.filling || (!opts.actions?.length
@@ -334,6 +342,7 @@ function actionsOf(opts, root) {
   const got = forCall({ declared: opts.actions, kind: opts.kind,
     text: opts.actionText ?? opts.query ?? "", model: opts.renderModel,
     review: opts.stepKind === "review", root,
+    keep: stepKeeps(ruleStepOf(opts), root),
     // a step row has already said whether it judges
     ...(s ? { only: ["arabic-wording"] } : { step: opts.step }) });
   return s?.gap ? { ...got, gaps: [s.gap, ...got.gaps] } : got;

@@ -9,7 +9,8 @@ import { oneRowPerMatter } from './site-matters.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { recordMet } from './need-sources.mjs';
-import { factsOf, factsProblems } from './site-facts.mjs';
+import { factsOf, factsProblems, versionsOf } from './site-facts.mjs';
+import { builtFromOlder } from './brief-reopen.mjs';
 import { websiteBrief } from './site-brief-doc.mjs';
 import { measurementPlan } from './site-plan-doc.mjs';
 import { arabicSheet } from './site-sheet-doc.mjs';
@@ -54,7 +55,9 @@ async function ensureBuilt(w, order, artifact, base, deps) {
   // returned by a review, by the client or by us: code builds it again
   const e = had?.record.envelope;
   const back = e?.status === 'changes-requested' ? e : null;
-  if (had && !back) return { doc: had };
+  // built from a brief the client has since replaced: built afresh
+  const old = !back && builtFromOlder(had, versionsOf(order));
+  if (had && !back && !old) return { doc: had };
   let facts = factsOf(order);
   const bad = factsProblems(facts);
   if (bad.length > 0) return { bad };
@@ -67,11 +70,12 @@ async function ensureBuilt(w, order, artifact, base, deps) {
     : await BUILDERS[artifact](order, facts, ctx);
   if (back) built = await revised(ctx, facts, back, built);
   built = { ...built, document: clientWords(built.document) };
+  if (old) built.document.envelope.version = e.version + 1;
   const left = guardFaults(order, artifact, built.document,
     facts.pages.filter((p) => missingLegal(facts, p)));
   if (left.length > 0) return { bad: left };
   const { faults } = await submitBuilt(w, artifact, built.document, base,
-    back?.version);
+    back?.version, old ? e.version : 0);
   if (faults.length > 0) return { bad: faults.map((f) =>
     `make-check: ${f}`) };
   return { doc: await docOf(w, artifact) };

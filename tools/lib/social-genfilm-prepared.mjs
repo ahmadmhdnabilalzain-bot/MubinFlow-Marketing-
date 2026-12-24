@@ -131,6 +131,19 @@ function tested(list, open, plan) {
     ?? shots.find((e) => e.shot === plan[0]?.id);
 }
 
+/** Framings the whole film may have takes of: those still to be tested
+ * and those tested before (on file, whatever they tested), three at most.
+ * `full`: this framing is new and there is no room for it. */
+export function takeCount({ filed, shotList, open, shot }) {
+  const framing = (e) => e?.framing ?? '';
+  const tested = new Set(filed.map((t) => framing(t.shot)));
+  const cap = Math.min(MOST_FRAMINGS, new Set([...tested,
+    ...shotList.filter((e) => open.includes(e.shot)).map(framing)]).size || 1);
+  return { used: tested.size, cap,
+    full: !tested.has(framing(shot)) && tested.size >= cap };
+}
+const MOST_FRAMINGS = 3;
+
 /** Whether one short test take may be asked for instead of refusing: all
  * else is on file, the script approved, and for this framing no take has
  * passed and at most one was judged before. A verdict backs one framing
@@ -179,10 +192,15 @@ export function preparedGate({ film, plan, id, dir, approved = false,
   const rest = all.filter((x) => !x.startsWith('testTake')
     && x !== 'the list has no testTake');
   const shot = list && tested(list, open, plan);
-  if (takeAllowed({ rest, takes, shot, approved })) return { test: { list,
-    takes, tie, shot, pair: open.length > 0, name } };
+  const count = takeCount({ filed, shotList, open, shot });
+  if (!count.full && takeAllowed({ rest, takes, shot, approved })) {
+    return { test: { list, takes, tie, shot, pair: open.length > 0, name,
+      count } };
+  }
   return { refused: refused(name, [...why, ...approved ? []
-    : ['the script is not approved, so no test take is asked']]) };
+    : ['the script is not approved, so no test take is asked'],
+  ...count.full ? [`test takes are made of ${count.cap} framings at most, `
+    + `and ${count.used} are used`] : []]) };
 }
 
 /** How many takes are on file once the last is judged to pass, else 0. */

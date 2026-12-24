@@ -19,6 +19,7 @@ import { designRich, folderDigest } from './rich-media-record.mjs';
 import { LIMITS } from './site-optimise.mjs';
 import { measureRate } from './frame-measure.mjs';
 import { blenderClean, fileModel } from './motion-model.mjs';
+import { modelViews } from './motion-model-views.mjs';
 import { approvedModels, safeScene, sceneTask }
   from './motion-scene.mjs';
 import { motionOf } from './order-wiring.mjs';
@@ -76,10 +77,15 @@ function joined(frames, out, each) {
 async function modelsFor(ctx, deps, k, python) {
   const have = approvedModels(ctx.order, [], deps.jobsRoot);
   if (have.length) return { models: have, costUsd: 0 };
-  const filed = await fileModel({ what: conceptText(k.concept), ask: k.seat,
+  const clean = deps.blenderClean ?? blenderClean(python);
+  const views = modelViews({ clean, dir: path.join(k.dir, 'model', 'judge'),
+    render: deps.motionRender ?? (await kit()).renderScene,
+    ...(deps.motionSizes ? { size: deps.motionSizes.quick } : {}) });
+  const filed = await fileModel({ views, what: conceptText(k.concept),
+    ask: k.seat,
     dir: path.join(k.dir, 'model'), job: ctx.jobNumber, deps,
     root: deps.jobsRoot ?? process.env.MF_JOBS_ROOT, spend: ctx.order.spend,
-    clean: deps.blenderClean ?? blenderClean(python) });
+    clean });
   if (filed.message) return filed;
   return { models: approvedModels(ctx.order, [filed.file], deps.jobsRoot),
     costUsd: filed.costUsd };

@@ -327,6 +327,12 @@ export const RULES = [
     'made-up pages of the section tests and the live proof'),
   M('tools/lib/site-faq.mjs',
     'a phrase the writer is told never to use; never shown'),
+  M('apps/web/src/lib/new-work.ts',
+    'question and work words matched in a client\'s message; never shown'),
+  M('packages/contract/src/marketing-arabic-variety.ts',
+    'the one variety name refused (a white dialect); never shown'),
+  M('tools/lib/captions-script.mjs',
+    'the letter stretcher stripped before two words are compared'),
 ];
 
 
