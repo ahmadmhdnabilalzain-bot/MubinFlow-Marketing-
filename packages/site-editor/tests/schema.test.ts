@@ -49,8 +49,10 @@ describe("schema derivation, every preset", () => {
 
 describe("sections", () => {
   it("exist for every demo and add words, layout and mode", () => {
-    for (const d of MARKETING_DEMOS.filter((x) =>
-      MARKETING_EDITOR_PRESETS.includes(x.name))) {
+    const demos = MARKETING_DEMOS.filter((x) =>
+      MARKETING_EDITOR_PRESETS.includes(x.name));
+    expect(demos.length).toBeGreaterThan(0);
+    for (const d of demos) {
       const s = marketingEditorSchema(d.name, true);
       expect(s.kind).toBe("section");
       const k = s.controls.map((c) => c.key);

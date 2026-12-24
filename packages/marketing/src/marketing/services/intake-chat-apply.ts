@@ -3,6 +3,7 @@
 // headings; the code checks only the floor facts and the honesty of
 // the turn, and refuses with the reason when it must. A refused turn
 // changes nothing.
+import { marketingSectorListShown } from "./intake-chat-shown";
 import {
   marketingArabicChatFaults,
 } from "@payroll/marketing-arabic-gate/chat";
@@ -221,6 +222,7 @@ export function marketingChatApply(st: MarketingIntakeChatState,
   const written = pos.value ?? st.positioning;
   const problems = [...(marketingWords(t.say) === ""
     ? ["say is empty"] : []), ...arabicFaults(t.say, st.arabicVariety),
+  ...marketingSectorListShown(t.say),
   ...f.problems,
   ...b.problems, ...bs.problems, ...sec.problems, ...early,
   ...s.problems, ...pos.problems,

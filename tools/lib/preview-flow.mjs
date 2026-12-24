@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { ownerJudges } from './judge-by.mjs';
+import { madeProblems } from './picture-record.mjs';
 import { conceptFingerprint } from './step-loop.mjs';
 import { readText } from './read-text.mjs';
 import { dirOf, json, rel, uae } from './make-util.mjs';
@@ -104,8 +105,13 @@ export function signoffPreviewProblems(order, body, read = readText) {
     return ['sign-off: no concept preview stands for these five; run make '
       + 'concept-preview (LEDGER 4qe: no preview, no sign-off)'];
   }
-  const doc = previewOf(order, read).doc;
+  const { doc, file } = previewOf(order, read);
   const rows = list(doc?.body?.previews);
+  // every picture shown was made by a picture seat (4sf, 5bc)
+  const job = path.dirname(path.dirname(path.resolve(file)));
+  const unmade = rows.filter((p) => p.image).flatMap((p) => madeProblems(
+    path.resolve(job, p.image)).map((x) => `sign-off: ${p.concept}: ${x}`));
+  if (unmade.length > 0) return unmade;
   // judgeBy owner (4xe, 4xl): the creative director signs off the seen
   // concepts; the owner's pick comes after, so awaiting-owner stands
   if (ownerJudges(order)) {
