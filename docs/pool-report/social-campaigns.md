@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-133 commits touched the pool's map, scope, cards or door in the last day:
+134 commits touched the pool's map, scope, cards or door in the last day:
+- Owner terms and one exam quote agree with what is settled
 - Order of rules as its own agent section; commerce page back in the pool
 - One order of rules at every agent's door; 4bq and 4br cards agree with 5by
 - LEDGER 5cb: an entered opening ends on the product's own full page
@@ -19,9 +20,8 @@ measured.
 - Ledger 5bw: an interview worked out for each client; tools confirmed [skip
   ci]
 - Regenerate after the merge
-- Ledger 5bv: the client's real material before the concepts [skip ci]
 
-Ingest journal: 869 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 872 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
