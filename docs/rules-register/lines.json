@@ -55329,8 +55329,7 @@
    "file": "skills/taste/library/websites/dior-dioriviera.md",
    "line": 198,
    "words": [
-    "were opened at most eight at a time ",
-    "(tools/sheets-seen.mjs)."
+    "were opened at most eight at a time (the sheet counter)."
    ],
    "kinds": "website",
    "check": "review",
@@ -55455,8 +55454,7 @@
    "file": "skills/taste/library/websites/dior-rouge-dior.md",
    "line": 225,
    "words": [
-    "were opened at most eight at a time ",
-    "(tools/sheets-seen.mjs)."
+    "were opened at most eight at a time (the sheet counter)."
    ],
    "kinds": "website",
    "check": "review",
@@ -55719,8 +55717,8 @@
    "file": "skills/taste/library/websites/floema.md",
    "line": 328,
    "words": [
-    "Sheets seen of made, counted by `tools/sheets-seen.mjs`, ",
-    "at most eight"
+    "Sheets seen of made, counted by the sheet counter, at most ",
+    "eight"
    ],
    "kinds": "website",
    "check": "review",
@@ -57017,8 +57015,7 @@
    "file": "skills/taste/library/websites/moncler-mondogenius.md",
    "line": 158,
    "words": [
-    "were opened at most eight at a time ",
-    "(tools/sheets-seen.mjs)."
+    "were opened at most eight at a time (the sheet counter)."
    ],
    "kinds": "website",
    "check": "review",
@@ -57433,8 +57430,8 @@
    "file": "skills/taste/library/websites/oryzo.md",
    "line": 338,
    "words": [
-    "whole, at most eight sheets a turn, counted with ",
-    "tools/sheets-seen.mjs."
+    "whole, at most eight sheets a turn, counted with the sheet ",
+    "counter."
    ],
    "kinds": "website",
    "check": "review",
@@ -58104,8 +58101,7 @@
    "file": "skills/taste/library/websites/springs.md",
    "line": 262,
    "words": [
-    "were opened at most eight at a time ",
-    "(tools/sheets-seen.mjs)."
+    "were opened at most eight at a time (the sheet counter)."
    ],
    "kinds": "website",
    "check": "review",

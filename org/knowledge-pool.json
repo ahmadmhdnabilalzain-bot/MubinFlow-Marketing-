@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2844,
-   "bytes": 15789693
+   "bytes": 15789545
   },
   "logo-and-identity/studies": {
    "files": 2269,
@@ -42796,16 +42796,16 @@
       "anduril.md": [
        "Anduril",
        "a 768-wide tablet",
-       "0bad4865ca7e9ce0",
+       "a6c6247a98d37a8e",
        "studies",
-       14064
+       14060
       ],
       "anima-wellness.md": [
        "Anima (therapy practice world)",
        "no-code 3D builder, with invented practice content",
-       "4a3d500da0abc175",
+       "f06688bae4589c18",
        "studies",
-       12602
+       12594
       ],
       "arcord.md": [
        "Arcord Web Studio",
@@ -42817,9 +42817,9 @@
       "artis-milky-way.md": [
        "ARTIS, from the Milky Way to a microbe",
        "and families. The site is an unofficial concept...",
-       "90997bf2f24dfe1a",
+       "a86a0470f8036da6",
        "studies",
-       17087
+       17081
       ],
       "atlas-motion.md": [
        "Atlas (Instruments of Motion)",
@@ -42922,23 +42922,23 @@
       "dior-dioriviera.md": [
        "Dioriviera (Christian Dior, collection world)",
        "NOT VISITED: the house's sites are barred to au...",
-       "73f010162d1f28ee",
+       "4f9dbb01b171abef",
        "studies",
-       8498
+       8494
       ],
       "dior-rouge-dior.md": [
        "Rouge Dior (Christian Dior Parfums)",
        "NOT VISITED: the house's site is barred to auto...",
-       "93d51e75e5a63a18",
+       "77095ca3ed5577b5",
        "studies",
-       10394
+       10390
       ],
       "esa-eclipse-trio.md": [
        "Eclipse Trio 2026-2028 (the ESA-backed outreach...",
        "support; the public, schools, teachers",
-       "48e578888b771b0b",
+       "709609019b61800c",
        "studies",
-       8906
+       8902
       ],
       "estheet.md": [
        "Estheet",
@@ -42950,9 +42950,9 @@
       "everswap.md": [
        "EverSwap",
        "pools; liquidity providers, traders and borrowers",
-       "3f5cbed6df9e9cf1",
+       "4d3d31f5ff0832e6",
        "studies",
-       13907
+       13903
       ],
       "explore-primland.md": [
        "Explore Primland",
@@ -42971,44 +42971,44 @@
       "floema.md": [
        "Floema",
        "and signage in recycled materials",
-       "a0be37a5816acd64",
+       "06e45a3896e76a72",
        "studies",
-       16610
+       16604
       ],
       "forge-automotive.md": [
        "Forge Automotive",
        "(\"Powered by WRPD\"), both named in the menu",
-       "dfe348009720982f",
+       "7c229d54ef3535a1",
        "studies",
-       20340
+       20334
       ],
       "general-fusion.md": [
        "General Fusion",
        "a 768-wide tablet",
-       "159e260e65fb406c",
+       "872ac46ba79b51e4",
        "studies",
-       12664
+       12660
       ],
       "good-meat.md": [
        "GOOD Meat",
        "Times below are seconds in the desktop recordin...",
-       "c9b863eb9aefa613",
+       "b5068748a8c67b7b",
        "studies",
-       14282
+       14278
       ],
       "google-cloud-healthcare.md": [
        "Google Cloud healthcare demos",
        "address listed on the award page, now redirects...",
-       "f93d7660aea806bd",
+       "cf91cd2565fe7715",
        "studies",
-       8504
+       8500
       ],
       "gucci-dive.md": [
        "Gucci Dive",
        "NOT VISITED: the house's site refuses automated...",
-       "3645571b4182f71e",
+       "60d8184870c7f6c8",
        "studies",
-       9197
+       9193
       ],
       "gulf-aldar.md": [
        "Aldar (an average one, for contrast)",
@@ -43090,9 +43090,9 @@
       "hanwha-ocean.md": [
        "Hanwha Ocean (FPSO)",
        "FPSO page: https://www.hanwhaocean.com/en/whatw...",
-       "e7b3aa2317870b57",
+       "f7b0851225025a3c",
        "studies",
-       12708
+       12704
       ],
       "hodl-swiss.md": [
        "HODL.swiss",
@@ -43104,9 +43104,9 @@
       "hubtown.md": [
        "Hubtown",
        "drawn city map of its projects, and ordinary co...",
-       "4d06183b58b3ba26",
+       "c8e8b4a9e1a07332",
        "studies",
-       21449
+       21445
       ],
       "igloo-inc.md": [
        "Igloo Inc.",
@@ -43139,9 +43139,9 @@
       "kombu.md": [
        "Kombu",
        "frames a second; phone 390x844. Every sheet of...",
-       "75ad9e78966a8713",
+       "7c693224b2e1d0cc",
        "studies",
-       14094
+       14090
       ],
       "kpr.md": [
        "KPR",
@@ -43153,9 +43153,9 @@
       "kriss-ai.md": [
        "Kriss.ai",
        "3D clinic whose rooms are the product's uses",
-       "02aae9b12e74f721",
+       "0f8eca4a8120cf94",
        "studies",
-       13528
+       13520
       ],
       "kvart-cafe.md": [
        "Kvart café",
@@ -43216,30 +43216,30 @@
       "messenger-abeto.md": [
        "Messenger (Abeto)",
        "with other visitors",
-       "ab3c72da4eeff027",
+       "7f212c2cb39662eb",
        "studies",
-       15094
+       15090
       ],
       "moncler-mondogenius.md": [
        "Moncler Mondogenius (nearest project found for...",
        "SEEN FROM THE MAKER'S FILMS ONLY. This is NOT a...",
-       "c7104078bede9a67",
+       "216ea93f47b166f2",
        "studies",
-       6513
+       6509
       ],
       "monet-100.md": [
        "100 Years Without Monet",
        "views, a catalogue of all works",
-       "8dfd70227b9fd08a",
+       "782cc6ddf96fb38d",
        "studies",
-       21018
+       21012
       ],
       "montfort.md": [
        "Montfort",
        "counterparties, banks, partners and recruits",
-       "f28f8c71e0e20899",
+       "4eeaca77f5e56149",
        "studies",
-       24291
+       24287
       ],
       "motive-one.md": [
        "Motive",
@@ -43286,9 +43286,9 @@
       "oryzo.md": [
        "Oryzo AI",
        "brands its craft through a product that does no...",
-       "080a35bea01cd588",
+       "f41b59b9f0684722",
        "studies",
-       18659
+       18651
       ],
       "pebble.md": [
        "Pebble",
@@ -43321,16 +43321,16 @@
       "rivian.md": [
        "Rivian",
        "says (the maker's name is the list's)",
-       "313a1c301e0705ad",
+       "4a7a7e3014217d4b",
        "studies",
-       18196
+       18190
       ],
       "rspca-animal-futures.md": [
        "RSPCA, Animal Futures",
        "390, tablet 768 and 1024 (to the world view)",
-       "294336084be39807",
+       "ccc005958cd232c4",
        "studies",
-       19163
+       19157
       ],
       "sail-racing.md": [
        "Sail Racing",
@@ -43356,9 +43356,9 @@
       "seed.md": [
        "Seed",
        "who read the science before they buy",
-       "73e20adc37dafdb3",
+       "1e62a2769cf9922a",
        "studies",
-       17220
+       17212
       ],
       "shaky.md": [
        "Shaky Lab",
@@ -43370,9 +43370,9 @@
       "siena-film.md": [
        "Siena Film Foundation",
        "partners, viewers",
-       "aab77543584957d6",
+       "4361546eb9e9369f",
        "studies",
-       14508
+       14504
       ],
       "simetra-bio.md": [
        "Simetra Biosciences",
@@ -43391,9 +43391,9 @@
       "springs.md": [
        "Springs",
        "NOT VISITED: the site's robots file bars all au...",
-       "30b89f8d050d3d6a",
+       "69a4e9f9b6fb44f7",
        "studies",
-       12543
+       12539
       ],
       "stanza27.md": [
        "Stanza27: A Developer's Odyssey",
@@ -43412,9 +43412,9 @@
       "terminal-industries.md": [
        "Terminal Industries",
        "plain sales page",
-       "dbe26c9e44fda10d",
+       "73893839565da191",
        "studies",
-       12799
+       12791
       ],
       "the-great-harvest.md": [
        "The Great Harvest (La Grande Récolte)",
@@ -43517,9 +43517,9 @@
       "zentry.md": [
        "Zentry",
        "token holders, investors and partners",
-       "f14b08b6e5fbba38",
+       "68472405636a3053",
        "studies",
-       18276
+       18272
       ],
       "zettajoule.md": [
        "ZettaJoule",

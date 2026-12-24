@@ -255,7 +255,7 @@ A cheaper version uses stock yard video and an icon grid.
 
 23 December 2026, lane r11, from the stored recordings and one return
 visit. Every sheet of both walks was opened, at most eight a turn
-(tools/sheets-seen.mjs): desktop walk 231 of 231 sheets, phone walk 13 of
+(the sheet counter): desktop walk 231 of 231 sheets, phone walk 13 of
 13 sheets (each count includes its sound chart). The return recordings
 were read at one frame every two seconds.
 
@@ -277,6 +277,6 @@ the forms show after sending (nothing is sent); the social accounts
 
 ## Where this stands
 
-Sheets seen of made (tools/sheets-seen.mjs): desktop walk 231 of 231,
+Sheets seen of made (the sheet counter): desktop walk 231 of 231,
 phone walk 13 of 13. Nothing is open beyond the "Unseen" line above. Not
 marked studied: that is the lead's step.

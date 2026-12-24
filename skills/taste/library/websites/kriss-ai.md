@@ -264,7 +264,7 @@ list of features.
 23 December 2026, by a later checker (check-8), from the stored recordings,
 then closed the same day by a second one (lane r11) with a return visit.
 The second checker opened every sheet of both walks, at most eight a turn
-(tools/sheets-seen.mjs): desktop walk 158 of 158 sheets, phone walk 20 of
+(the sheet counter): desktop walk 158 of 158 sheets, phone walk 20 of
 20 sheets (each count includes its sound chart). The return recordings were
 read at one frame a second.
 
@@ -288,6 +288,6 @@ address the site gives wrongly.
 
 ## Where this stands
 
-Sheets seen of made (tools/sheets-seen.mjs): desktop walk 158 of 158,
+Sheets seen of made (the sheet counter): desktop walk 158 of 158,
 phone walk 20 of 20. Nothing is open beyond the "Unseen" line above. Not
 marked studied: that is the lead's step.
