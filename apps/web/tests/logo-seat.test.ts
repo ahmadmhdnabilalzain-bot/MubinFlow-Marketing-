@@ -6,6 +6,9 @@ import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { ideaPicture, logoDo, logoScreen } from
   "../src/server/logo-view";
+import { logoEvents } from "@payroll/marketing-worker-service";
+import { threadOf, threadSay } from "../src/server/data/mine-thread";
+import { serviceRecords } from "../src/server/social-view-node";
 import { CLIENT, jobWorld } from "./job-world";
 
 const OTHER = "other-client";
@@ -58,5 +61,22 @@ describe("the logo screen's seat", () => {
       { kind: "pick", concept: "c1-1" }, { kind: "accept" }] as const) {
       expect(await logoDo(w.member, CLIENT, order, a)).toBe("owner-only");
     }
+  });
+});
+
+describe("a fact asked on the thread", () => {
+  it("opens a reply there, and the owner's words are kept", async () => {
+    const r = serviceRecords()!;
+    const events = logoEvents(r);
+    await events.add(CLIENT, order, { kind: "facts-asked",
+      fact: "public phone", at: new Date().toISOString() });
+    const t = await threadOf(w.owner, CLIENT);
+    expect(t.ok && t.value.reply).toEqual({ chat: "facts", job: order });
+    expect(await threadSay(w.owner, CLIENT, { chat: "facts", job: order },
+      "+971 4 555 0182")).toMatchObject({ ok: true });
+    expect((await events.list(CLIENT, order)).at(-1)).toMatchObject({
+      kind: "facts-given", text: "+971 4 555 0182" });
+    const after = await threadOf(w.owner, CLIENT);
+    expect(after.ok && after.value.reply?.chat).not.toBe("facts");
   });
 });

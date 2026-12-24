@@ -111,7 +111,7 @@ export function createClient(o: ClientOptions) {
 
     // — the message thread (chats, deliveries, reminders, notices) —
     thread: () => authed<Thread>("messages"),
-    reply: (text: string, to: { chat?: "intake" | "adjust";
+    reply: (text: string, to: { chat?: "intake" | "adjust" | "facts";
       job?: string } = {}) => authed<Ok>("say", { body: { text, ...to } }),
     markThreadRead: () => authed<Marked>("read", { body: {} }),
     confirmBrief: (text: string) =>
