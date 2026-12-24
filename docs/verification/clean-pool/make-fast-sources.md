@@ -15,3 +15,7 @@ typeface must set `font-display`.
 
 No maker's advice is stated as tried. Six case sites: rivian, oryzo,
 lightship, seed, kombu, polestar.
+
+After the merge of `claude/w-clean-pool-entry`: `MAP.md` speed row split to
+stay within 80; `clean-pool-shape.mjs check` ok. Runs behind each page:
+`make-fast-runs.txt` and `make-fast-measured.txt`.
