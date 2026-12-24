@@ -5,6 +5,7 @@
 import { LATER } from "./live-only.mjs";
 import { bannedIn } from "./social-genfilm-look.mjs";
 import { standInHits } from "./social-piece-faults.mjs";
+import { rankHits } from "./social-claims.mjs";
 import { clicheHits } from "./logo-symbol.mjs";
 import { guardrailHits, sizeHits } from "./ambition-gate.mjs";
 
@@ -34,6 +35,8 @@ export function wordNotes(draft, services = []) {
     + "client or the work as small or lower the bar (4rb)?")));
   out.push(...guardrailHits(text).map((l) => note(l.trim().slice(0, 80),
     "a guardrail line where a vision should stand (4rb)?")));
+  out.push(...rankHits(text).map((w) => note(w, "a claim to be the best, "
+    + "first or only: is it a claim, and does a filed proof hold it?")));
   if (SOCIAL.test(all)) {
     out.push(...bannedIn(text).map((b) => note(b.word, `a ${b.kind} word `
       + "in a scene: does it stand in for a real field?")));
