@@ -109,3 +109,9 @@ All paths are under `evals/`. Line numbers are those of the file as read.
 - `evals/client-onboarding/scenarios-cu.md` CU-O1: "in the first call".
 - `evals/client-onboarding/rubric.md`, `scenarios.md`: two scenarios each
   numbered 11, 12 and 13; the later set is now 15, 16 and 17.
+- `evals/colourist/questions-bar.md` Q12: keyed a live look session; none
+  is held.
+- `evals/colourist/rubric-bar.md` B11: scored a person's phone check; the
+  pack uses a phone-class model and no person looks.
+- `evals/colourist/rubric.md` scenario 8: checks "on a phone"; now the
+  phone-class model.

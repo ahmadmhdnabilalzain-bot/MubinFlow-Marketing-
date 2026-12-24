@@ -139,3 +139,27 @@ evals/client-onboarding/scenarios-stretch.md	147	dc03e782bbfb	-	0	tasks: hardest
 evals/client-onboarding/scenarios-u08.md	12	6be62277f7c0	-	0	tasks: merge lead exports and move inherited accounts
 evals/client-onboarding/scenarios-w3.md	24	d8d6c8656ce8	-	0	tasks: SPF senders, DMARC reports, LinkedIn roles
 evals/client-onboarding/scenarios.md	157	ed68c4d0e684	f80a9d419b1a	1	tasks: fourteen intake cases and visibility baselines
+evals/colourist/d11-questions.md	260	b735a1a409ce	-	0	quiz: qualifiers, windows, scopes, R103, platform grading
+evals/colourist/h3-questions-2.md	179	577de92af7ec	-	0	quiz: tone mapping, HDR, day for night, choosing looks
+evals/colourist/h3-questions.md	154	0bfdc9b1984b	-	0	quiz: log curves, colour management, HDR limits, chroma
+evals/colourist/m8-questions-2.md	178	65472522b477	-	0	quiz: Studio tools, LUT previews, round trips, denoise
+evals/colourist/m8-questions.md	178	fecddd3169fe	-	0	quiz: baked LUTs, FFmpeg filters, relink, node mixers
+evals/colourist/questions-bar.md	113	59d0c39c21f7	d497a4b97af2	1	quiz: Resolve editions, hand-off, contrast, approvals
+evals/colourist/rubric-a20.md	52	5cdb22d6dedb	-	0	marks HDR titles, flashes, VFX backs, AI flags
+evals/colourist/rubric-b17.md	28	d2d366228143	-	0	marks retrieving ACES values and message types
+evals/colourist/rubric-bar.md	134	44c8e7ccc1a0	4762b8511045	1	marks editions, ACES, hooks, briefs, screen checks
+evals/colourist/rubric-e1r2.md	75	be14d7bd61c4	-	0	marks re-sit cases on generated footage and type
+evals/colourist/rubric-fx4.md	32	80fd8dac361d	-	0	marks stock looks refused and skin anchoring
+evals/colourist/rubric-stretch.md	164	a07293326ddb	-	0	marks multi-screen, skin, fragrance, Ramadan, batch grading
+evals/colourist/rubric-u04.md	15	cac1d18b364a	-	0	marks HDR diffuse white figures
+evals/colourist/rubric-u13.md	40	54e601ff81ca	-	0	marks legibility, range errors, food looks, glare
+evals/colourist/rubric.md	252	966c3aaeb969	141cfaf11429	1	marks eighteen grading cases with numeric tolerances
+evals/colourist/scenarios-a20.md	26	03eb73a8e4d6	-	0	tasks: HDR titles, strobe, VFX shots, AI marking
+evals/colourist/scenarios-b17.md	16	fca9db8860f2	-	0	tasks: ACES views, HLG gamma, signing hashes
+evals/colourist/scenarios-bar.md	82	656f74287710	-	0	tasks: node tree, ACES, hook frames, screens, sign-off
+evals/colourist/scenarios-e1r2.md	26	c56ff35d9dcf	-	0	tasks: cast, type, range, mixed light, parity requests
+evals/colourist/scenarios-fx4.md	16	e03f3de037e9	-	0	tasks: harbour grade, three skin readings
+evals/colourist/scenarios-stretch.md	116	34a64b727b9e	-	0	tasks: hardest jobs across screens, skin and batches
+evals/colourist/scenarios-u04.md	15	ac3c2dd2606f	-	0	tasks: Blender HDR diffuse white questions
+evals/colourist/scenarios-u13.md	28	57d3d282cdbd	-	0	tasks: subtitles, range, food film, atrium screen
+evals/colourist/scenarios.md	153	c00439bd3d52	-	0	tasks: eighteen grading cases with readings
