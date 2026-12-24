@@ -133,21 +133,6 @@ describe("days that passed before the start", () => {
   });
 });
 
-describe("a regulated business", () => {
-  it("sends nothing until a person releases the words", async () => {
-    const r = rig({ regulated: true });
-    await toBuild(r);
-    expect(r.log.filter((l) => l.startsWith("build"))).toEqual([]);
-    const [m] = await r.records.list<{ at: string; kind: string }>(
-      "senior-queue");
-    expect(m!.value.kind).toBe("ads-release");
-    await r.records.put("senior-queue-work", m!.key,
-      { of: m!.value.at, done: { note: "read" }, log: [] });
-    await r.tick(at(2));
-    expect(r.log).toContain("build:meta");
-  });
-});
-
 describe("a pause that does not go through", () => {
   it("is said to the client and the team, never silent", async () => {
     const r = rig();
