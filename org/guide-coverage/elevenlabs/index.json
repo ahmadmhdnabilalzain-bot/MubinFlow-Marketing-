@@ -1,0 +1,20 @@
+{
+ "model": "elevenlabs",
+ "name": "ElevenLabs",
+ "match": "eleven",
+ "bases": {
+  "el": "https://elevenlabs.io/docs/"
+ },
+ "index": "el:llms.txt",
+ "guide": [
+  "docs/benchmarks/makers/sound-elevenlabs.md"
+ ],
+ "listed": [
+  "el:overview/capabilities/music.md",
+  "el:overview/capabilities/music/best-practices.md",
+  "el:overview/capabilities/sound-effects.md",
+  "el:overview/capabilities/text-to-dialogue.md",
+  "el:overview/capabilities/text-to-speech.md",
+  "el:overview/capabilities/text-to-speech/best-practices.md"
+ ]
+}

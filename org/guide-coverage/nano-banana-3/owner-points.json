@@ -1,0 +1,111 @@
+{
+ "about": "owner film guide points (5ax) for this model",
+ "points": [
+  1,
+  2,
+  6,
+  7,
+  8,
+  14,
+  15,
+  16,
+  17,
+  18,
+  41,
+  "stage 2",
+  "size"
+ ],
+ "owner": [
+  {
+   "point": 1,
+   "say": "no praise strings",
+   "verdict": "silent",
+   "page": "ai:docs/image-generation.md",
+   "section": "best practices"
+  },
+  {
+   "point": 2,
+   "say": "say what is wanted",
+   "verdict": "agree",
+   "page": "gblog:ultimate-prompting-guide-for-nano-banana",
+   "section": "positive framing"
+  },
+  {
+   "point": 6,
+   "say": "each person has a place",
+   "verdict": "silent",
+   "page": "gblog:ultimate-prompting-guide-for-nano-banana",
+   "section": "composition formula"
+  },
+  {
+   "point": 7,
+   "say": "faces, not feeling names",
+   "verdict": "silent",
+   "page": "ai:docs/image-generation.md",
+   "section": "prompt guide"
+  },
+  {
+   "point": 8,
+   "say": "era with light and colours",
+   "verdict": "silent",
+   "page": "gblog:ultimate-prompting-guide-for-nano-banana",
+   "section": "lighting and mood"
+  },
+  {
+   "point": 14,
+   "say": "no marks on references",
+   "verdict": "differs",
+   "page": "gblog:ultimate-prompting-guide-for-nano-banana",
+   "section": "sketch annotation"
+  },
+  {
+   "point": 15,
+   "say": "no turn from one portrait",
+   "verdict": "agree",
+   "page": "ai:docs/image-generation.md",
+   "section": "360 view"
+  },
+  {
+   "point": 16,
+   "say": "each reference has a job",
+   "verdict": "agree",
+   "page": "gblog:ultimate-prompting-guide-for-nano-banana",
+   "section": "label references"
+  },
+  {
+   "point": 17,
+   "say": "2 to 4 references, same light",
+   "verdict": "differs",
+   "page": "ai:docs/image-generation.md",
+   "section": "14 references"
+  },
+  {
+   "point": 18,
+   "say": "crop references to the shape",
+   "verdict": "silent",
+   "page": "ai:docs/image-generation.md",
+   "section": "aspect ratios"
+  },
+  {
+   "point": 41,
+   "say": "lens and depth of field",
+   "verdict": "silent",
+   "page": "gblog:ultimate-prompting-guide-for-nano-banana",
+   "section": "photographer brief"
+  },
+  {
+   "point": "stage 2",
+   "say": "sheets, depth key picture, clear ground",
+   "verdict": "silent",
+   "page": "gblog:ultimate-prompting-guide-for-nano-banana",
+   "section": "previsualisation note"
+  },
+  {
+   "point": "size",
+   "say": "1080p and 720p only",
+   "verdict": "differs",
+   "page": "gblog:ultimate-prompting-guide-for-nano-banana",
+   "section": "8K upscaling"
+  }
+ ]
+}
