@@ -1,0 +1,115 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import { caseProblems, check, checkSpec, fetchSheets, keepSheets, readIndex,
+  sha256, sheets } from './clean-pool-pictures.mjs';
+
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'clean-pool-'));
+process.env.SITE_VISIT_HOME = path.join(dir, 'home');
+test.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+const HEX = 'a'.repeat(64);
+const list = [1, 2].map((n) => ({ file: `x-${n}.webp`, stored: `s${n}`,
+  sha256: HEX }));
+
+function text({ rows = 48, speed = true, names = true } = {}) {
+  const out = ['# A site'];
+  for (let n = 1; n <= 9; n++) {
+    out.push(`## ${n}. Part`);
+    if (n === 3) {
+      out.push(names ? 'x-1.webp x-2.webp' : 'none', '|a|', '|-|', '|1|');
+    }
+    if (n === 5 && speed) out.push('|a|', '|-|', '|1|');
+  }
+  return `${[...out, ...Array(rows).fill('words')].join('\n')}\n`;
+}
+
+test('a whole case passes', () => {
+  assert.deepEqual(caseProblems(text(), list), []);
+});
+test('a case without pictures is refused', () => {
+  assert.ok(caseProblems(text(), []).includes('no picture sheets listed'));
+  assert.match(caseProblems(text({ names: false }), list).join(),
+    /does not name x-1/);
+  assert.match(caseProblems(text(), [list[0], { file: 'x-2.webp',
+    sha256: HEX }]).join(), /not kept/);
+});
+test('a case without a speed table is refused', () => {
+  assert.deepEqual(caseProblems(text({ speed: false }), list),
+    ['part 5 has no speed table']);
+});
+test('a case too long or too short is refused', () => {
+  assert.match(caseProblems(text({ rows: 100 }), list)[0], /not 60 to 110/);
+  assert.match(caseProblems(text({ rows: 5 }), list)[0], /not 60 to 110/);
+});
+test('long lines and lost parts are refused', () => {
+  assert.match(caseProblems(`${text()}${'y'.repeat(81)}\n`, list).join(),
+    /over 80/);
+  assert.match(caseProblems(text().replace('## 9.', 'nine'), list).join(),
+    /parts 1 to 9/);
+});
+test('a sheet over 2000 px or a path as video is refused', () => {
+  const one = { name: 'a', cols: 1, width: 100,
+    stills: [{ video: 'v.mp4', t: 1 }] };
+  assert.throws(() => checkSpec({ sheets: [{ ...one, cols: 2,
+    width: 1000 }] }), /over 2000/);
+  assert.throws(() => checkSpec({ sheets: [{ ...one,
+    stills: [{ video: '../v.mp4', t: 1 }] }] }), /video name/);
+  assert.throws(() => checkSpec({ sheets: [] }), /no sheets/);
+});
+
+const root = path.join(dir, 'repo');
+const web = path.join(root, 'clean-pool', 'websites');
+fs.mkdirSync(path.join(web, 'sheets'), { recursive: true });
+execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i',
+  'testsrc2=s=640x360:r=30:d=3', '-pix_fmt', 'yuv420p',
+  path.join(dir, 'v.mp4')]);
+const stills = [0.5, 1, 1.5].map((t) => ({ video: 'v.mp4', t }));
+fs.writeFileSync(path.join(web, 'sheets', 'x.json'), JSON.stringify({
+  sheets: [{ name: 'visit', cols: 2, width: 320, stills },
+    { name: 'motion', cols: 3, width: 320, stills }] }));
+
+test('sheets are webp, numbered on, listed with their sha256', () => {
+  const made = sheets('x', dir, root);
+  assert.deepEqual(made.map((m) => m.stills), [[1, 3], [4, 6]]);
+  const file = path.join(web, 'pictures', 'x', 'x-1-visit.webp');
+  assert.equal(fs.readFileSync(file).subarray(8, 12).toString(), 'WEBP');
+  assert.equal(made[0].sha256, sha256(file));
+  assert.equal(readIndex(root).x.sheets.length, 2);
+  assert.throws(() => check(root), /no cases/);
+});
+test('keep notes the store names and ends the machine', async () => {
+  let ended = 0;
+  const d = { store: async () => ({}), stop: async () => { ended++; },
+    keep: async (s, site, files) => ({ failed: [],
+      kept: files.map((f) => ({ name: `kept-${path.basename(f)}` })) }) };
+  const names = await keepSheets('x', 'model', root, d);
+  assert.equal(names[0], 'clean-pool/kept-x-1-visit.webp');
+  assert.equal(ended, 1);
+});
+test('fetch checks sha256 and ends the machine either way', async () => {
+  let ended = 0;
+  const from = (s, which) => path.join(web, 'pictures', 'x',
+    which.replace('clean-pool/kept-', ''));
+  const d = { store: async () => ({}), stop: async () => { ended++; },
+    fetchKept: async (s, which, out) => {
+      const to = path.join(out, path.basename(which));
+      fs.copyFileSync(from(s, which), to);
+      return to;
+    } };
+  assert.equal((await fetchSheets('x', 'model', root, d)).length, 2);
+  await assert.rejects(fetchSheets(undefined, 'model', root, { ...d,
+    fetchKept: async (s, w, out) => {
+      fs.writeFileSync(path.join(out, 'bad'), 'bad');
+      return path.join(out, 'bad');
+    } }), /sha256 differs/);
+  assert.equal(ended, 2);
+});
+test('no picture is tracked by git', () => {
+  const ignore = fs.readFileSync(path.join(path.dirname(
+    fileURLToPath(import.meta.url)), '..', '.gitignore'), 'utf8');
+  assert.match(ignore, /^clean-pool\/websites\/pictures\/$/m);
+});
