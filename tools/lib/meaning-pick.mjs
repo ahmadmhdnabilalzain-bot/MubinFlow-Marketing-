@@ -4,24 +4,11 @@
 import { hybridCandidates } from './hybrid.mjs';
 import { fuse } from './dense.mjs';
 
-export const WIDE = 400;
-export const PHRASE_SYSTEM = 'You rewrite a search question for a '
-  + 'marketing agency knowledge base. Reply with a JSON array of 5 '
-  + 'strings and nothing else: 3 English phrasings in the words an expert '
-  + 'handbook would use, each different, then 2 Arabic phrasings.';
-export const PICK_SYSTEM = 'You are given a question and a numbered index, '
-  + 'one line per passage. Judge by meaning, not shared words. Reply with '
-  + 'a JSON array of the numbers of the 5 passages that best answer the '
-  + 'question, best first, and nothing else.';
+import { PHRASE_SYSTEM, arrayIn, pickSystem } from './reader-prompts.mjs';
 
-/** The first JSON array in a reply; throws when there is none. */
-export function arrayIn(text) {
-  const m = /\[[\s\S]*\]/.exec(String(text));
-  if (!m) {
-    throw new Error(`no list in the reply: ${String(text).slice(0, 80)}`);
-  }
-  return JSON.parse(m[0]);
-}
+export { PHRASE_SYSTEM, PICK_SYSTEM, READER_MODEL, arrayIn }
+  from './reader-prompts.mjs';
+export const WIDE = 400;
 
 const gist = (d, n) => d.text.replace(/^#+.*\n/, '').replace(/\s+/g, ' ')
   .slice(0, n);
@@ -49,26 +36,24 @@ export async function wideNet(query, phrasings, o) {
   return fuse(lists).slice(0, WIDE);
 }
 
-/** The reader's five from `hits`, best first; a number that is not in
+/** The reader's `n` from `hits`, best first; a number that is not in
  * the index is a fault, never dropped in silence. */
-export async function pick(query, hits, ask, chars) {
-  const reply = await ask(PICK_SYSTEM, `Question: ${query}\n\nIndex:\n${
+export async function pick(query, hits, ask, chars, n = 5) {
+  const reply = await ask(pickSystem(n), `Question: ${query}\n\nIndex:\n${
     indexLines(hits.map((h) => h.doc), chars)}`);
   const chosen = arrayIn(reply);
-  if (!chosen.length || chosen.some((n) => !hits[n - 1])) {
+  if (!chosen.length || chosen.some((i) => !hits[i - 1])) {
     throw new Error(`the reader chose outside the index: ${
       reply.slice(0, 80)}`);
   }
-  const first = [...new Set(chosen)].map((n) => hits[n - 1]);
+  const first = [...new Set(chosen)].map((i) => hits[i - 1]);
   return [...first, ...hits.filter((h) => !first.includes(h))];
 }
 
 /** The search by meaning: the ask said five other ways (English and
- * Arabic), words and meaning casting a wide net, and the reader's five
+ * Arabic), words and meaning casting a wide net, and the reader's picks
  * first. Throws when the reader cannot be had; the caller says so. */
-export async function meaningFind(query, o, ask) {
+export async function meaningFind(query, o, ask, n = 5) {
   const list = arrayIn(await ask(PHRASE_SYSTEM, query));
-  return pick(query, await wideNet(query, list, o), ask);
+  return pick(query, await wideNet(query, list, o), ask, undefined, n);
 }
-
-export const READER_MODEL = 'claude-sonnet-5-6';

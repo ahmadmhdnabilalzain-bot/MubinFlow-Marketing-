@@ -1,6 +1,11 @@
 # Roads to the right passage: measured
 
-Made by `node tools/meaning-roads.mjs --write`; real Sonnet calls.
+Made with real Sonnet calls by `tools/meaning-roads.mjs` at commit
+`e622fc8f3` (removed after: it started the model outside the door).
+
+The judged column is the measure (the lead's decision, 24 December): the
+fixed key counts one right page where several answer. The key stays as a
+second number.
 Right answer in the top five; tokens and seconds are per question, for
 a bare call (through the knowledge door a call is heavier: see
 meaning-live.md). The key was fixed before any run and names particular

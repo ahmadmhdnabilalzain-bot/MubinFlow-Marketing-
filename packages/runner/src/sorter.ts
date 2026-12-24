@@ -14,7 +14,8 @@ import { cleanEnv } from "./env";
 import { randomUUID } from "node:crypto";
 import { CACHE_ENV, claudeUnits, sdkSystem }
   from "../../../tools/lib/prompt-cache.mjs";
-import { gatedCommand } from "../../../tools/lib/usage.mjs";
+import { gatedCommand, gatedReader } from "../../../tools/lib/usage.mjs";
+import { READER_MODEL } from "../../../tools/lib/reader-prompts.mjs";
 import { knowledgeMessage, knowledgeSystem } from "./door-session";
 
 /** Asks a model one question; answers its text, or throws. */
@@ -76,48 +77,60 @@ export function modelSorter(ask: AskModel): MarketingIntakeSorter {
   };
 }
 
-/** An `AskModel` over the signed-in headless client: one turn, no
- * tools, no settings, no memory, a clean environment. `passages` false
- * keeps the door from adding passages to the call (the search's own
- * reader). */
-export function sdkAsk(model = "claude-haiku-5-5", exe?: string,
-  passages = true): AskModel {
-  // through the knowledge door (LEDGER 4sk): the call names its job, step
-  // and role with `withUsage`; its rules and brief go into the system
+type Answer = { text: string; cost: number; units:
+  Record<string, number> };
+
+/** One turn of the signed-in headless client: no tools, no settings, no
+ * memory, a clean environment. */
+async function askOnce(model: string, exe: string | undefined,
+  system: string, prompt: string): Promise<Answer> {
+  const home = mkdtempSync(path.join(tmpdir(), "sorter-home-"));
+  let text = ""; let cost = 0; let units = claudeUnits({});
+  try {
+    const q = query({ prompt, options: { model,
+      systemPrompt: sdkSystem(system), tools: [], maxTurns: 1,
+      permissionMode: "dontAsk",
+      settingSources: [], persistSession: false, skills: [], agents: {},
+      cwd: home, settings: { disableBundledSkills: true },
+      env: cleanEnv(process.env, { HOME: home, CLAUDE_CONFIG_DIR: home,
+        ...CACHE_ENV }),
+      ...(exe ? { pathToClaudeCodeExecutable: exe } : {}) } });
+    for await (const m of q) {
+      const x = m as Record<string, any>;
+      if (x["type"] === "result" && x["subtype"] === "success") {
+        text = String(x["result"] ?? "");
+        cost = Number(x["total_cost_usd"] ?? 0);
+        units = claudeUnits(x["usage"]);
+      }
+    }
+  } finally {
+    rmSync(home, { recursive: true, force: true });
+  }
+  return { text, cost, units };
+}
+
+/** An `AskModel` through the knowledge door (LEDGER 4sk): the call
+ * names its job, step and role with `withUsage`; its rules and brief go
+ * into the system. */
+export function sdkAsk(model = "claude-haiku-5-5", exe?: string):
+  AskModel {
   return async (system, prompt) => (await gatedCommand({
-    provider: "anthropic", model, ...(passages ? { query: prompt } : {}),
-    estimateUsd: passages ? 0.03 : 0.1 },
+    provider: "anthropic", model, query: prompt, estimateUsd: 0.03 },
   async (k) => {
-    const got = await askOnce(knowledgeSystem(system, k),
+    const got = await askOnce(model, exe, knowledgeSystem(system, k),
       knowledgeMessage(prompt, k));
     return { costUsd: got.cost, units: got.units, requestId: randomUUID(),
       text: got.text };
   })).text;
+}
 
-  async function askOnce(system: string, prompt: string):
-  Promise<{ text: string; cost: number; units: Record<string, number> }> {
-    const home = mkdtempSync(path.join(tmpdir(), "sorter-home-"));
-    let text = ""; let cost = 0; let units = claudeUnits({});
-    try {
-      const q = query({ prompt, options: { model,
-        systemPrompt: sdkSystem(system), tools: [], maxTurns: 1,
-        permissionMode: "dontAsk",
-        settingSources: [], persistSession: false, skills: [], agents: {},
-        cwd: home, settings: { disableBundledSkills: true },
-        env: cleanEnv(process.env, { HOME: home, CLAUDE_CONFIG_DIR: home,
-          ...CACHE_ENV }),
-        ...(exe ? { pathToClaudeCodeExecutable: exe } : {}) } });
-      for await (const m of q) {
-        const x = m as Record<string, any>;
-        if (x["type"] === "result" && x["subtype"] === "success") {
-          text = String(x["result"] ?? "");
-          cost = Number(x["total_cost_usd"] ?? 0);
-          units = claudeUnits(x["usage"]);
-        }
-      }
-    } finally {
-      rmSync(home, { recursive: true, force: true });
-    }
-    return { text, cost, units };
-  }
+/** The search reader: the door's own kind for it, which takes only the
+ * reader's prompts and carries no pool. */
+export function modelReader(exe?: string): AskModel {
+  return (system, prompt) => gatedReader({ model: READER_MODEL, system,
+    prompt }, async (s: string, p: string) => {
+    const got = await askOnce(READER_MODEL, exe, s, p);
+    if (!got.text) throw new Error("the reader did not answer");
+    return { text: got.text, costUsd: got.cost, units: got.units };
+  });
 }

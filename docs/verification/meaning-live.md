@@ -34,11 +34,29 @@ The live run found two things the tests had not:
 - The agent's role file, which is never indexed, was counted as missing
   from the index, so every real order would have stopped. Mended, with a
   test.
-- The door packs the role's pool around each reader call: the usage
-  record shows 167,410 and 185,622 input tokens (the second read 166,699
-  from cache), where a bare call takes about 12,000. A search makes two
-  such calls.
+- The door packed the role's pool around each reader call: 167,410 and
+  185,622 input tokens. Mended below.
 
-Not wired: the door's own `retrieve()` in `tools/lib/pool-retrieve.mjs`
-still picks by words. It is synchronous and runs on every model call, so
-a reader there would add two more calls to each.
+The door's own `retrieve()` picked by words at that point.
+
+## The door: one real step of the site order
+
+2026-12-24, `mubinflow-ae-site`, step `website-copy`, the copywriter, the
+home page hero from the signed website brief. The reader runs before the
+door is entered, on the door's own kind `search-reader`, which takes its
+own prompts only and returns a short list.
+
+| call | tokens in / out | USD | seconds |
+|---|---|---|---|
+| reader: phrasings | 1,816 / 389 | 0.011 | |
+| reader: picks | 20,334 / 384 | 0.087 | 8.0 for both |
+| the step's work call | 237,051 / 3,918 | 0.995 | |
+
+Per task: the reader costs 0.10 USD and 8 seconds; the whole step 1.09 USD
+and 40.6 seconds. The same task again at the door: 0 reader calls, its
+pages ready in 0.3 seconds.
+
+Pages handed, chosen by meaning: the owner guide, the company-site first
+screen playbook, the web interface terms and the premium brand site
+guide. By words the same task was given assessment and copy templates and
+a project plan.

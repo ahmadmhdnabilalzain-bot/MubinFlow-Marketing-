@@ -1,10 +1,12 @@
 // The search finds by meaning and never weakens in silence on a real
 // order (w-meaning-search). The live proof is tools/meaning-proof.mjs.
+import os from 'node:os';
+import { pickedPages } from './lib/picked-pages.mjs';
+import { PHRASE_SYSTEM } from './lib/reader-prompts.mjs';
 import { hybridCandidates } from './lib/hybrid.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { meaningSet } from './lib/meaning-set.mjs';
 import { loadCorpus } from './lib/retrieval-set.mjs';
@@ -89,4 +91,27 @@ test("the agent's own role file is not counted as missing", async () => {
   const short = await hybridCandidates('q', { bm, kit,
     docs: [...docs, { path: 'p/g.md', esha: 'b' }] });
   assert.match(short.dense.warning, /1 of 2 sections have no stored vector/);
+});
+
+test('the reader is asked once per task; its picks are kept', async () => {
+  const cacheDir = fs.mkdtempSync(path.join(os.tmpdir(), 'picked-'));
+  const asked = [];
+  const reader = async (system) => {
+    asked.push(system);
+    return system === PHRASE_SYSTEM ? '["alt text"]' : '[2,1]';
+  };
+  const o = { query: 'describe each picture for a blind reader',
+    role: 'graphic-designer', services: ['social-content'], kind: 'make',
+    reader, cacheDir };
+  const first = await pickedPages(o);
+  assert.equal(asked.length, 2);
+  assert.ok(first.length > 0 && first.every((p) => /^skills\/.+#L\d+-\d+$/
+    .test(p.id)));
+  assert.deepEqual(await pickedPages(o), first);
+  assert.equal(asked.length, 2);
+  await pickedPages({ ...o, query: `${o.query} on a phone` });
+  assert.equal(asked.length, 4);
+  await assert.rejects(pickedPages({ ...o, query: 'other words',
+    reader: async () => { throw new Error('down'); } }),
+  /pages could not be chosen: down/);
 });

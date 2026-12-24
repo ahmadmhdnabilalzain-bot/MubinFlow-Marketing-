@@ -6,8 +6,7 @@ import {
   MARKETING_LIFECYCLE, MarketingAgentRun, MarketingTask,
 } from "@payroll/contract";
 import { withUsage } from "../../../tools/lib/usage.mjs";
-import { READER_MODEL } from "../../../tools/lib/meaning-pick.mjs";
-import { sdkAsk, type AskModel } from "./sorter";
+import { modelReader, type AskModel } from "./sorter";
 import { documentActions, judging } from "../../../tools/lib/actions.mjs";
 import {
   marketingGuard, marketingOk, marketingParse, marketingRefuse,
@@ -231,8 +230,8 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   const know = new Knowledge(cfg.root, agent.packs, agent.body,
     orderCache(t.jobNumber ?? t.id));
   know.setScope(scopeOf(services, t));
-  const reader = cfg.reader ?? (cfg.strictSearch
-    ? sdkAsk(READER_MODEL, undefined, false) : undefined);
+  const reader = cfg.reader ?? (cfg.strictSearch ? modelReader()
+    : undefined);
   if (reader) know.readWith(reader);
   know.setStepContext({ artifact: t.artifact,
     name: artifactInfo(cfg.root, t.artifact)?.name ?? "", step: t.step,
@@ -279,7 +278,7 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
     if (stop) throw new Error(stop);
     const session = sessionFor(agent.model, cfg);
     end = await withUsage({ job: t.jobNumber, step: t.artifact,
-      role: t.agent, root: cfg.jobsRoot,
+      role: t.agent, root: cfg.jobsRoot, ...(reader ? { reader } : {}),
       services: [...(cfg.doorServices ?? services)],
       kind: t.step,
       // a document step opens what its artifact opens (4zn)
