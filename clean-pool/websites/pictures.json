@@ -32,5 +32,73 @@
     "stored": "20261224-195234-model-igloo-inc-3-phone.webp"
    }
   ]
+ },
+ "cartier-le-choeur-des-pierres": {
+  "sheets": [
+   {
+    "file": "cartier-le-choeur-des-pierres-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "d4c03d379607b917f86f28ee79f23ce1082e254cacf366836ba982e1ce3847f8",
+    "bytes": 422018,
+    "stored": "20261224-201505-c-cartier-le-choeur-des-pierres-1-visit.webp"
+   },
+   {
+    "file": "cartier-le-choeur-des-pierres-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "82e51557c05be3e4de00b3e4b0239aa1a2e45f78b98eb617688a0d93870bba42",
+    "bytes": 236172,
+    "stored": "20261224-201516-c-cartier-le-choeur-des-pierres-2-motion.webp"
+   },
+   {
+    "file": "cartier-le-choeur-des-pierres-3-phone.webp",
+    "stills": [
+     31,
+     36
+    ],
+    "sha256": "0bb33965fbab7aefc2770c84f61f5bdf483a4e2328a72b02ab1c85b973b829bb",
+    "bytes": 143902,
+    "stored": "20261224-201518-c-cartier-le-choeur-des-pierres-3-phone.webp"
+   }
+  ]
+ },
+ "cartier-watches-and-wonders": {
+  "sheets": [
+   {
+    "file": "cartier-watches-and-wonders-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "846d5888a5f03a5d6243b75592acb9b9ef8ac0e8537920025d32cb22d5c836ad",
+    "bytes": 351404,
+    "stored": "20261224-201820-c-cartier-watches-and-wonders-1-visit.webp"
+   },
+   {
+    "file": "cartier-watches-and-wonders-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "6b600e2ecbf991ba55687783a108da7ba3cec0b61aa8bda823984d2cde3c5e5a",
+    "bytes": 281596,
+    "stored": "20261224-201832-c-cartier-watches-and-wonders-2-motion.webp"
+   },
+   {
+    "file": "cartier-watches-and-wonders-3-phone.webp",
+    "stills": [
+     31,
+     36
+    ],
+    "sha256": "1aa89353a2365e1f22e3ef1d94481feb64714cb2f0b3cddf38af5797989124fb",
+    "bytes": 194602,
+    "stored": "20261224-201834-c-cartier-watches-and-wonders-3-phone.webp"
+   }
+  ]
  }
 }
