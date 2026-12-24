@@ -1,8 +1,8 @@
 // The free proof of one whole prepared film, script to mixed file:
 // `node --import tsx tools/genfilm-sound-proof.mjs [model] [--bed]`.
-// Without `--bed`: the client route, the real prepared-list gate, no
-// music (a client piece may carry none yet). With `--bed`: the music
-// bed and the beat cuts, the gate stood in. Real: the beat grid and
+// Without `--bed`: the client route, the real prepared-list gate, a
+// bed from the licensed library (the seat stood in). With `--bed`: the
+// generated-music route, the gate stood in. Real: the beat grid and
 // cut finder, ffmpeg, faster-whisper, pysubs2, the effects, loudness.
 // Stood in
 // (each is paid): the list writer, pictures, judges, test take, shots
@@ -23,7 +23,7 @@ import { madeFile, readMade } from './lib/social-genfilm-prepared.mjs';
 const at = (f) => new URL(f, import.meta.url).pathname;
 const LINE = 'Fresh bread is out at seven. Come by and bring a friend.';
 const FILM = { speaker: { look: 'A baker in a plain apron at a counter',
-  voice: { id: 'v-en', language: 'en' } }, shots: [
+  voice: { language: 'en' } }, shots: [
   { scene: 'The baker greets the camera', seconds: 5, line: LINE },
   { scene: 'A slow push in on the loaves', seconds: 4 },
   { scene: 'The shop door opens at dawn', seconds: 4 },
@@ -75,7 +75,9 @@ export async function proof({ model = 'tiny', bed = false,
       assemble: { model } }),
     modelRecord, ...(bed ? {} : { prepared: undefined,
       parts: partsDoors(log, { list: listOf(film, dir) }) }),
-    speech: async () => ({ bytes: speech, costUsd: 0.0016 }) };
+    speech: async () => ({ bytes: speech, costUsd: 0.0016 }),
+    ...(bed ? {} : { castBed: async () => ({ id: 'komiku-fetch-dance',
+      reason: 'stand-in seat: a light dance for a morning offer' }) }) };
   const r = await makeGenFilm({ w: { film }, plate: Buffer.from('p'),
     id: 'p1', dir, d, approved: true });
   return { r, dir, log, made: readMade(madeFile(dir, 'p1')) };

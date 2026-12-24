@@ -1,0 +1,118 @@
+// The weekly run (W-APP-SUBMIT): one stand-in order of each service
+// that sign-up opens, through the real host on PGlite, its real wiring,
+// queue worker and three days of runner ticks. Only the model process
+// and the network are stand-ins, so nothing is paid and no page is
+// read. A film has no order of its own at sign-up: it is a piece of a
+// social order. ORDERS_PROOF=<file> writes what each order came to.
+//   npx vitest run tests/six-orders.test.ts
+import fs from "node:fs";
+import path from "node:path";
+import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
+import { MARKETING_SIGNUP_SERVICES } from "@payroll/contract";
+import { runnerTick } from "../src/runner";
+import { runnerSteps } from "../src/runner-steps";
+import { wiringOf } from "../src/runner-wiring";
+import { CLIENT, hand } from "./kit";
+import { world } from "./order-world";
+import { BEFORE, folders, seen, tmp } from "./six-orders-world";
+import "../../../tools/lib/gate-testkit.mjs";
+import { confirmedReadBack }
+  from "../../../tools/lib/readback-testkit.mjs";
+import { useSpawn } from "../../../tools/lib/claude-spawn.mjs";
+import { fakeSeat } from "../../../tools/lib/door-ab-fake.mjs";
+
+const HOUR = 3_600_000;
+let asked = 0;
+const reached: string[] = [];
+const LINES: string[] = [];
+
+const wrap = (s: string) => s.match(/.{1,74}(\s|$)|.{1,74}/g)!
+  .map((l) => `  ${l.trimEnd()}`).join("\n");
+
+beforeAll(() => {
+  // invented amounts for every service: the repository's table prices
+  // the social packages only, and an unpriced order stops at payment
+  const prices = path.join(tmp(), "prices.json");
+  fs.writeFileSync(prices, JSON.stringify(Object.fromEntries(
+    ["website", "logo-identity", "organic-social-1", "search-optimisation",
+      "paid-social"].map((k) => [k, "100.00"]))));
+  process.env["MARKETING_PRICES_FILE"] = prices;
+  // the model command: a plain refusal, never the real process
+  useSpawn(fakeSeat(() => { asked += 1;
+    return "I cannot do this in this run."; }));
+  vi.stubGlobal("fetch", async (u: unknown) => {
+    reached.push(String(u));
+    throw new Error("no network in the weekly run");
+  });
+});
+afterAll(() => {
+  useSpawn(null);
+  vi.unstubAllGlobals();
+  const to = process.env["ORDERS_PROOF"];
+  if (to) {
+    fs.writeFileSync(to, [...LINES, `stand-in model calls: ${asked}; `
+      + `network tries, all refused: ${reached.length}`].join("\n") + "\n");
+  }
+});
+
+/** One order from sign-up to where three days of the runner leave it. */
+async function drive(service: string) {
+  const dirs = folders();
+  const clock = hand();
+  const w = await world(service, (_d, _t, h) => wiringOf(h, dirs),
+    { now: clock }, BEFORE[service]);
+  expect(await w.s.callback(w.ev.body, w.ev.signature))
+    .toMatchObject({ ok: true });
+  const steps = runnerSteps(w.h, w.wiring, "weekly");
+  const failed = new Set<string>();
+  const run = async (turns: number) => {
+    for (let i = 0; i < turns; i += 1) {
+      for (const t of await runnerTick(w.h, steps, "weekly")) {
+        if (t.error) failed.add(`${t.step}: ${t.error}`);
+      }
+      await w.round();
+      clock.add(6 * HOUR);
+    }
+  };
+  await w.round();
+  await run(12);
+  const first = await seen(w);
+  if (service === "website") {
+    // the team makes the read-back and the client confirms it
+    confirmedReadBack(path.join(dirs.MARKETING_ORDERS_DIR, CLIENT,
+      "order.json"));
+    await run(4);
+  }
+  return { w, first, last: await seen(w), failed: [...failed] };
+}
+
+describe("one stand-in order of each service", () => {
+  it.each([...MARKETING_SIGNUP_SERVICES])("%s: paid and worked, and "
+    + "nothing fails or waits unsaid", async (service) => {
+    const errors: string[] = [];
+    const logged = vi.spyOn(console, "error").mockImplementation((...a) => {
+      errors.push(a.join(" ").slice(0, 300));
+    });
+    const { w, first, last, failed } = await drive(service);
+    LINES.push(`== ${service}`,
+      wrap(`documents: ${last.made.join(", ") || "none"}`),
+      wrap(`client told: ${[...new Set(last.told)].join(" | ")
+        || "nothing"}`),
+      wrap(`team queue: ${last.team.join(", ") || "nothing"}`),
+      wrap(`runner failures: ${failed.join(" | ") || "none"}; logged `
+        + `errors: ${errors.join(" | ") || "none"}`));
+    logged.mockRestore();
+    expect(last.units.filter((u) => u["kind"] === "website-order-start")
+      .map((u) => u["state"])).toEqual(["done"]);
+    expect(failed).toEqual([]);
+    expect(errors).toEqual([]);
+    // no order stops with neither the client nor the team told
+    expect(first.told.length + first.team.length).toBeGreaterThan(0);
+    if (service === "website") {
+      expect(first.team).toContain("read-back-waiting (open)");
+      expect(last.team).toContain("read-back-waiting (cleared)");
+      expect(last.told.length).toBeGreaterThan(0);
+    }
+    await w.h.close();
+  }, 200_000);
+});

@@ -67,13 +67,20 @@ test('planted: a scene that drops to 20, variable rate', async () => {
   assert.match(v.faults.join(), /from [2-3](\.\d+)? s/);
 });
 
-test('a still shot is not a fault', async () => {
-  const file = make('still.mp4',
-    'color=c=gray:size=320x180:rate=30:duration=3');
-  const v = await measureRate('animation', file);
-  assert.deepEqual(v.faults, []);
-  assert.equal(v.movingSpans, 0);
-});
+test('a film that never moves is refused unless named a still',
+  async () => {
+    const file = make('still.mp4',
+      'color=c=gray:size=320x180:rate=30:duration=3');
+    for (const cls of ['animation', 'film']) {
+      const v = await measureRate(cls, file);
+      assert.match(v.faults.join(), /freeze from 0 s to 3 s/, cls);
+    }
+    // the plan names the whole of it a still
+    const named = await measureRate('film', file, [{ from: 0, to: 3 }]);
+    assert.deepEqual(named.faults, []);
+    const part = await measureRate('film', file, [{ from: 0, to: 1 }]);
+    assert.match(part.faults.join(), /freeze/);
+  });
 
 test('figures and dates', () => {
   assert.equal(rateFault('animation', 24).length > 0, true);

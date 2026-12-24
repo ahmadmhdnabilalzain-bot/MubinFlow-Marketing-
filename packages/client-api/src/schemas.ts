@@ -124,7 +124,7 @@ export const ThreadEntry = z.strictObject({
 });
 export type ThreadEntry = z.infer<typeof ThreadEntry>;
 export const ReplyTo = z.strictObject({
-  chat: z.enum(["intake", "adjust", "facts"]), job: z.string().nullable() });
+  chat: z.enum(["intake", "adjust"]), job: z.string().nullable() });
 export const Messages = z.strictObject({
   /** The one thread, oldest first. */
   entries: z.array(ThreadEntry), unread: z.number().int(),
@@ -142,7 +142,7 @@ export const MessageBody = z.strictObject({
 /** A reply: `chat` and `job` name the chat; when absent, the chat
  * that takes a reply now. */
 export const ReplyBody = MessageBody.extend({
-  chat: z.enum(["intake", "adjust", "facts"]).optional(),
+  chat: z.enum(["intake", "adjust"]).optional(),
   job: z.string().max(40).optional() });
 export const Marked = z.strictObject({ ok: z.literal(true),
   marked: z.number().int() });

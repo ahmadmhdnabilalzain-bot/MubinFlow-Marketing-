@@ -198,7 +198,6 @@ export const MARKETING_SERVICES = [
       "agency-scorecard",
       "account-plan",
       "effectiveness-case",
-      "email-campaign",
     ],
   },
   {

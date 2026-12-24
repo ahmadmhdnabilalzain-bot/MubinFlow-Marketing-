@@ -513,3 +513,9 @@ Each entry: file, line as read, what it said, what it says now, why.
 - `skills/creative-director/checklists/script-review.md` line 36. Said:
   "(3 in one line)". Now: "in every line too".
   Why: the script check holds one line to 2.5 words a second.
+
+## Sweep 7
+
+- skills/creative-director/checklists/review-bar.md line 13: said: "At most 3
+  focal points above the fold"; now: "One focal point a viewport"; why: Ruling
+  5; mended in tools/lib/review-bar.mjs, which writes it.

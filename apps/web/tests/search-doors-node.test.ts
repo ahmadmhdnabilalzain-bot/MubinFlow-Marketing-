@@ -31,7 +31,9 @@ async function rig() {
   const env = { records, host: { ports: { notify: { put: async (
     _c: string, n: unknown) => { notified.push(n); return { ok: true }; } },
   store: { get: async () => ({ ok: false }) } } } } as never;
-  const o = newSearchOrder("S1", "c1", "https://client.example/", false);
+  // 5bf: nothing is written for a client who named no language
+  const o = newSearchOrder("S1", "c1", "https://client.example/", false,
+    undefined, ["en", "ar"]);
   o.done.push("brief", "readback", "payment"); o.paid = true;
   await tickSearchOrder(o, ports, "2026-12-20T08:00:00Z", rules);
   await records.put("search-order", "c1/S1", o);

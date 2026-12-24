@@ -944,16 +944,16 @@
   ]},
   {"file":
    "comfyui-repair.md",
-   "hash":"5fc0918698",
+   "hash":"747d335b17",
    "tags":[
-   "models","frame","mask","comfyui","hole","image","still","node"
+   "models","still","frame","mask","comfyui","hole","image","node"
   ],"sections":[
    [1,1,"ComfyUI for repair: inpaint, upscale and fill on a fram…"],
    [15,2,"What it is"],
    [25,2,"Inpaint"],
    [44,2,"Upscale"],
-   [56,2,"Licences"],
-   [67,2,"Choosing"]
+   [59,2,"Licences"],
+   [70,2,"Choosing"]
   ]},
   {"file":
    "compositing-colour-viewing.md",
@@ -1097,18 +1097,18 @@
   ]},
   {"file":
    "brief-enlarge-and-repair.md",
-   "hash":"4d510f71cc",
+   "hash":"6eb4d16360",
    "tags":[
-   "face","generated","shot","rate","enlargement","resize","filmed",
-   "frames"
+   "face","generated","shot","rate","filmed","resize","size",
+   "enlargement"
   ],"sections":[
    [1,1,"Playbook: brief enlargement and generated-footage repair"],
    [5,2,"Trigger"],
    [13,2,"Order of work"],
    [22,2,"Enlargement and rate check"],
-   [37,2,"Repair brief (generated faults)"],
-   [60,2,"Worked example (Daleel Home Care)"],
-   [69,2,"Failure modes"]
+   [39,2,"Repair brief (generated faults)"],
+   [62,2,"Worked example (Daleel Home Care)"],
+   [71,2,"Failure modes"]
   ]},
   {"file":
    "brief-the-desk.md",
@@ -1200,20 +1200,20 @@
   ]},
   {"file":
    "enlarge-and-add-frames.md",
-   "hash":"61adfd42c0",
+   "hash":"eabae71de3",
    "tags":[
-   "shot","size","generated","frames","needs","resize","film","ramp"
+   "shot","size","generated","film","frames","needs","resize","ramp"
   ],"sections":[
    [1,1,"Playbook: enlarge and add frames"],
    [5,2,"Trigger"],
    [11,2,"Inputs"],
    [17,2,"Steps"],
-   [45,2,"Choosing"],
-   [54,2,"Decision points"],
-   [61,2,"Quality gate"],
-   [66,2,"Output"],
-   [71,2,"Failure modes"],
-   [79,2,"Effort"]
+   [47,2,"Choosing"],
+   [56,2,"Decision points"],
+   [63,2,"Quality gate"],
+   [68,2,"Output"],
+   [73,2,"Failure modes"],
+   [81,2,"Effort"]
   ]},
   {"file":
    "glass-caustics-and-hero-finish.md",

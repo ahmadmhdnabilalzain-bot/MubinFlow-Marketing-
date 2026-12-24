@@ -11,6 +11,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { readBeats } from './beat-cuts.mjs';
 import { DEFAULT_MODEL } from './captions-spec.mjs';
+import { scriptWords } from './captions-script.mjs';
 import { groupWords, readingFaults } from './captions-cues.mjs';
 import { pythonOf, sizeOf, writeSubtitles } from './captions-run.mjs';
 import { FONTS_DIR, RATIOS, ratioOf } from './captions-spec.mjs';
@@ -77,18 +78,22 @@ export function assemblePorts(o = {}) {
         root).href);
       return (await ed.cutFrames(file, FPS)).map((f) => f / FPS);
     },
-    async captions({ source, start, lang, film, out, dir, id }) {
+    async captions(a) {
+      const { source, start, lang, film, out, dir, id, script } = a;
       const got = await wordsOf({ source, lang, o, dir });
       if (!got.words.length) throw new Error('no speech was heard in the '
         + 'spoken shot; the captions would be empty');
-      const cues = groupWords(shifted(got.words, start));
+      // the words are the approved script's; the voice gives the timing
+      const said = scriptWords(script, got.words);
+      const cues = groupWords(shifted(said.words, start));
       const ratio = ratioOf(...Object.values(sizeOf(film))) ?? '9:16';
       const base = path.join(dir, `${id}-captions`);
       const sub = writeSubtitles({ cues, lang, ratio, srt: `${base}.srt`,
         ass: `${base}.ass`, tmp: dir });
       burnOn({ film, ass: `${base}.ass`, out });
-      return { engine: got.engine, words: got.words.length,
-        captions: cues.length, ratio: RATIOS[ratio] ? ratio : '9:16',
+      return { engine: got.engine, words: said.words.length,
+        findings: said.findings, captions: cues.length,
+        ratio: RATIOS[ratio] ? ratio : '9:16',
         readingFaults: readingFaults(cues),
         subtitleWriter: `pysubs2 ${sub.pysubs2}`,
         files: [`${id}-captions.srt`, `${id}-captions.ass`] };

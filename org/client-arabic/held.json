@@ -1664,6 +1664,16 @@
    "answers-in": [
     "Thank you. Your answers are in. We will tell you when work ",
     "on your order starts."
+   ],
+   "team-question": [
+    "A question from your team"
+   ],
+   "new-order": [
+    "That is more work than this order holds, so it was not kept ",
+    "as an answer."
+   ],
+   "new-order-link": [
+    "Place a new order"
    ]
   },
   "app-setup": {

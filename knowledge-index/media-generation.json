@@ -138,9 +138,9 @@
   ]},
   {"file":
    "choosing-models.md",
-   "hash":"4799543845",
+   "hash":"42f8fb66aa",
    "tags":[
-   "model","shot","video","still","happy","muse","fields","film"
+   "model","shot","video","still","happy","muse","take","fields"
   ],"sections":[
    [1,1,"Choosing a model and a mode"],
    [12,2,"Step 1: choose the route, not the model"],
@@ -517,10 +517,10 @@
   ]},
   {"file":
    "still-requests.md",
-   "hash":"75ec7c1aa3",
+   "hash":"83b55c3385",
    "tags":[
-   "official","light","s17630","reported","colour","product","image",
-   "requests"
+   "official","light","s17630","reported","colour","product","sizes",
+   "image"
   ],"sections":[
    [1,1,"Requests for still pictures"],
    [10,2,"Choose the route first"],
@@ -536,22 +536,21 @@
    [130,2,"Nano Banana 3 rules (read 21 Dec 2026)"],
    [137,3,"Order and shape of the request"],
    [153,3,"Words in pictures, and Arabic"],
-   [170,3,"Reference images"],
-   [186,3,"Editing and inpainting"],
-   [210,3,"Aspect, size and resolution"],
-   [224,3,"Camera, lens and light"],
-   [236,3,"Photoreal skin and materials"],
-   [249,3,"Brand colour"],
-   [257,3,"Transparent backgrounds"],
-   [265,2,"Seeds"],
-   [270,2,"Worked piece: a plate for a vertical clip (fictional cl…"]
+   [171,3,"Reference images"],
+   [187,3,"Editing and inpainting"],
+   [211,3,"Aspect, size and resolution"],
+   [228,3,"Camera, lens and light"],
+   [240,3,"Photoreal skin and materials"],
+   [253,3,"Brand colour"],
+   [261,3,"Transparent backgrounds"],
+   [269,2,"Seeds"],
+   [274,2,"Worked piece: a plate for a vertical clip (fictional cl…"]
   ]},
   {"file":
    "transformations.md",
-   "hash":"74a9703e56",
+   "hash":"30c2c6f0ce",
    "tags":[
-   "steps","file","video","product","first","photograph","real",
-   "attempts"
+   "steps","file","video","product","sizes","first","photograph","real"
   ],"sections":[
    [1,1,"Other paid steps: transformation, repair, upscale, tran…"],
    [14,2,"Rule for all of them"],

@@ -396,11 +396,6 @@
       "read": "Read it",
       "open": "Open the preview",
       "otherTitle": "An approval waits for you",
-      "sendEmail": "An email to your customers",
-      "sendWhatsapp": "A WhatsApp message to your customers",
-      "sendPeople": "Named to receive it: {n}",
-      "sendFailed": "This was not sent: {why}",
-      "sendNo": "Do not send",
       "nothingLead": "Anything that needs your word shows here first."
     },
     "ask": {
