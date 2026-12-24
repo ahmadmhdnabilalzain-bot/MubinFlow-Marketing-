@@ -888,7 +888,7 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 288089
+   "bytes": 288080
   },
   "ugc-photo-video/studies": {
    "files": 987,
@@ -900,15 +900,15 @@
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 262715
+   "bytes": 262706
   },
   "seo-geo/rules": {
    "files": 27,
-   "bytes": 211277
+   "bytes": 211268
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 227539
+   "bytes": 227530
   },
   "website/review-bar": {
    "files": 242,
@@ -936,11 +936,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 240408
+   "bytes": 240399
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 204285
+   "bytes": 204276
   },
   "website/taste": {
    "files": 95,
@@ -11844,9 +11844,9 @@
     "product-policy-5.md": [
      "The product policy map, part 5",
      "Performed by: the client.",
-     "0ab30768b934093e",
+     "379c99fb3b856eab",
      "rules",
-     9381
+     9372
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",

@@ -652,7 +652,7 @@ export const MARKETING_SCREENS = {
   },
   status: {
     person: "client",
-    gesture: "Read the weekly update on a paid order.",
+    gesture: "Read the written update on a paid order.",
     shows: ["service-update"],
   },
 } as const;

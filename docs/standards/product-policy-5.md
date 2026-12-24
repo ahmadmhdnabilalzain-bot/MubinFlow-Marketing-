@@ -84,7 +84,6 @@ Link a platform; stores the consents the platform asks.
 
 #### `switch`
 Performed by: the client.
-undefined
 On is level 1, off is level 2; default on.
 Level 0: No approved plan, or paused by the client or the company.
 
@@ -110,7 +109,7 @@ Actions: hand-over-logo-files, re-export-signed-off-logo.
 
 #### `status`
 Performed by: the client.
-Read the weekly update on a paid order.
+Read the written update on a paid order.
 Shows: service-update.
 
 ## Services

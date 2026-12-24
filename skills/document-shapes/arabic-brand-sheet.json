@@ -723,7 +723,13 @@
             "maxLength": 100000,
             "aim": 120
           },
-          "register": {"type": "string", "enum": ["msa", "gulf", "emirati"]},
+          "register": {
+            "default": "msa",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 100000,
+            "aim": 40
+          },
           "whereAndWhy": {
             "type": "string",
             "minLength": 1,
@@ -737,7 +743,7 @@
             "aim": 300
           }
         },
-        "required": ["channel", "register", "whereAndWhy", "sampleLine"],
+        "required": ["channel", "whereAndWhy", "sampleLine"],
         "additionalProperties": false
       },
       "__schema18": {
