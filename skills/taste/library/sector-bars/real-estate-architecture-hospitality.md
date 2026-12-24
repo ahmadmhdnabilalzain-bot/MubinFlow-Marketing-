@@ -91,6 +91,11 @@ consent.
 
 ## How to build it
 
+A recipe says how a studied site did it. Where it draws a picture, object or
+scene in code (lines, rings, discs, particle shapes), that is their choice,
+not ours: ours come from a real model, a picture model or the client, and
+code only moves and lights them (5bd). Lettering may be code, at top craft.
+
 - Terrain (P): height model, instanced trees, one sun, cloud sprites and
   shadow maps, two levels of detail behind a branded wipe, pins from a
   table. Three.js and GSAP named by the page. Guides: [city][city],

@@ -93,6 +93,11 @@ answer comes (F answers in 1 to 3 business days).
 
 ## How to build it
 
+A recipe says how a studied site did it. Where it draws a picture, object or
+scene in code (lines, rings, discs, particle shapes), that is their choice,
+not ours: ours come from a real model, a picture model or the client, and
+code only moves and lights them (5bd). Lettering may be code, at top craft.
+
 - Scroll-grown film or window (R, P): one masked video whose size or clip
   path follows the scroll. Guide: [scroll][scroll].
 - Two states of one product (L): two renders or photographs from one camera,

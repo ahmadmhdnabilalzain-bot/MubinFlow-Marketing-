@@ -161,10 +161,15 @@ one corridor, one film), the catalogue. Never dropped to a plain page.
 - A museum workshop for children: one object that changes form through three
   scales, real photo beside it (ARTIS's idea).
 
-Arabic and English, with Arabic laid out right to left; ticket prices in AED.
-[judgment]
+the languages the client chooses when asked (Arabic right to left where
+chosen); ticket prices in AED. [judgment]
 
 ## How to build it
+
+A recipe says how a studied site did it. Where it draws a picture, object or
+scene in code (lines, rings, discs, particle shapes), that is their choice,
+not ours: ours come from a real model, a picture model or the client, and
+code only moves and lights them (5bd). Lettering may be code, at top craft.
 
 Recipes are our reading of what the screen shows, not the studios' code.
 

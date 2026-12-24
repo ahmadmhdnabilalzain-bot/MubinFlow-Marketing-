@@ -173,10 +173,15 @@ Never dropped to a plain page. [judgment]
 - A studio, cinema or event producer: full-width stills with a title table,
   proof on each, one action (Siena's idea).
 
-Prices in AED, Arabic and English with Arabic right to left, booking by
-WhatsApp or call. [judgment]
+Prices in AED, the languages the client chooses when asked (Arabic right to
+left where chosen), booking by WhatsApp or call. [judgment]
 
 ## How to build it
+
+A recipe says how a studied site did it. Where it draws a picture, object or
+scene in code (lines, rings, discs, particle shapes), that is their choice,
+not ours: ours come from a real model, a picture model or the client, and
+code only moves and lights them (5bd). Lettering may be code, at top craft.
 
 Recipes are our reading of what the screen shows, not the studios' code.
 
