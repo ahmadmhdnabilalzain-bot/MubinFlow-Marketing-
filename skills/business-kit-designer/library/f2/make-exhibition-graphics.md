@@ -34,11 +34,11 @@ the date, the supplier's template per element.
    Starting point: a name legible at 10
    m wants capitals of at least 100 mm [judgment]. Done when the sum is
    on the spec.
-4. Roll-up and pull-up banners: a standard 800 x 2000 mm banner is set
-   up at 806 x 2006 mm, 3 mm extra all round [S5230]; the lowest 150 to
-   200 mm goes behind the base and the top 50 to 100 mm behind the
-   head [judgment], so put nothing important there. Done when the
-   supplier's template shows the safe window.
+4. Roll-up and pull-up banners: the maker's size, else 850 x 2000 mm
+   [judgment]. One maker sets an 800 x 2000 mm banner up at 806 x 2006
+   mm, 3 mm extra all round [S5230]. Keep the bottom 200 mm and the top
+   50 to 100 mm free of text [judgment]; they hide in base and head. Done when
+   the supplier's template shows the safe window.
 5. Fabric backwalls: tension fabric (SEG) frames use a dye-sublimation
    print on polyester with a silicone edge; the supplier's file setup
    states the frame size, bleed and the size per panel [judgment].
@@ -57,7 +57,8 @@ the date, the supplier's template per element.
    main aisle and give the second the same weight at the counter; see
    [bilingual options](../../frameworks/bilingual-options.md).
 9. QR and contact: one QR per element at least 40 mm, dark on light,
-   tested at the stand distance (see [vCard and
+   decoded in code from the proof; the client checks at the stand
+   distance, else "not checked" (see [vCard and
    QR](../../playbooks/make-the-vcard-and-qr.md)).
 10. Pack list: tubes and cases for roll-ups, a bag of spare clips,
     a count of each element, a stand drawing with element numbers.
@@ -77,7 +78,7 @@ the date, the supplier's template per element.
 ## Quality gate
 
 Rules read; three read distances; type sum on the spec; supplier
-templates used; safe window respected; bilingual order set; QR tested;
+templates used; safe window respected; bilingual order set; QR decoded;
 element numbers on the files; no claim of venue approval.
 
 ## Choosing
@@ -97,7 +98,7 @@ Brief: a 4 x 3 m shell-scheme stand at a boat show, three days, a
 yacht chandler; bilingual.
 Elements: fascia name (organiser's board), backwall panel 3 m x 2.4
 m (fabric on the organiser's frame, 100 ppi at full size), two
-roll-ups at 806 x 2006 mm with nothing in the lowest 200 mm, a
+roll-ups at 850 x 2000 mm with nothing in the lowest 200 mm, a
 counter wrap and a QR to the catalogue. Arabic leads on the aisle
 side, English on the counter. Why not hanging banners: the manual
 limit for this hall; the contractor confirms. Why not a custom
@@ -112,7 +113,7 @@ Five hours, plus the contractor's approval time.
 - Re-read today: the maker sets an 800 x 2000 mm banner up at
   806 x 2006 mm, 3 mm extra all round, and says the bottom section,
   usually about 70 to 100 mm, rolls into the base and is hidden
-  [S5230]. Step 4 keeps 150 to 200 mm [judgment] as a safer
+  [S5230]. Step 4 keeps 200 mm [judgment] as a safer
   figure; where the maker's template shows a smaller zone, the
   template governs, never our figure.
 - The same page puts a safe area of 5 to 10 mm inside the trim and

@@ -19,7 +19,8 @@ sizes. A mark that scales is a small family, not one drawing
   check-plan row ([check plan](check-plan.md)); write no BIMI fact
   here.
 - Avatar (round crop): mark alone, centred, fits a circle.
-- Full lockup: mark and wordmark; 80 px wide minimum.
+- Full lockup: mark and wordmark; on screen never under 80 px wide
+  (the kit default is 96 px).
 - Compact: wordmark or mark alone, when the name is over about 14
   characters.
 - Signage and billboard: full lockup, flat, no gradients.
@@ -36,7 +37,7 @@ sizes. A mark that scales is a small family, not one drawing
 3. Set minimum sizes. This file is the one source for them; the
    other files link here. Floor from the owner's logo rules (item
    106): the mark is tested at 16 px (favicon) and 32 px (mobile
-   navbar). Print 20 mm wide; screen 80 px wide for the full lockup;
+   navbar). Print 20 mm wide; screen 96 px for the lockup (80 floor);
    24 px for the icon [judgment].
 4. Check legibility at the smallest stated size with the kit.
 5. For anything over A3, deliver vector only. Ask a large-format
@@ -56,7 +57,8 @@ finest stroke and the finest gap are at least 1.2 units of a
 100-unit master.
 
 1. Flat colour. A livery is paint: no gradient, no glow, no shadow;
-   two or three flat colours at most, each a named paint reference.
+   two flat colours at most (an existing client brand keeps its own
+   logo colours), each a named paint reference.
    Test the flat twin, not the gradient the client likes.
 2. Distance row: render the master at the ratio of the distance (a
    7.5 m tail at 100 m is a 75 px mark viewed from 1 m) and blur it

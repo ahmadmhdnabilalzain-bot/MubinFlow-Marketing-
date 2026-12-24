@@ -13,8 +13,10 @@ overuse.
   as intended and shortens the clip's weak end. [judgment]
 - Frame rate is a property of the clip: conform every clip to the film's
   rate with the suite's `conform`, and write the rate in the
-  `rough-cut`. Mixed 24 and 30 fps clips judder where the conform
-  repeats frames.
+  `rough-cut`. A clip is brought to the timeline rate by true in-between
+  frames, never by repeated frames; if that is not possible, refuse the
+  take. A cinematic film stays at 24; all other movement shows 30 to 60
+  new frames a second (5ai).
 - Frame interpolation (more frames) tears on real footage; FFmpeg's
   `minterpolate` exists [S11] and the suite does not offer it [S19]. A
   model that adds frames is a service not yet connected; ask for it in the
@@ -31,9 +33,9 @@ overuse.
 - Conform a clip of another rate in real time: a 29.97 fps window of 150
   frames lasts 5.0 s and fills 120 frames at 24 fps (about one frame in
   five is dropped). Never change the speed to make the frames fit.
-- Deliver at the film's rate. Making 30 fps from 24 repeats one frame in
-  four, which shows as judder on pans; do it only where a destination
-  demands it, and write the rate of each file in the `video-deliverable`.
+- Deliver at the film's rate. Never make 30 fps from 24 by repeating one
+  frame in four; refuse the take or ask for true in-between frames. Write
+  the rate of each file in the `video-deliverable`.
 
 ## Rules
 
@@ -77,9 +79,10 @@ When a shot is a few frames too long or short:
 
 When a shot needs more than a retime, work in this order: interpolate
 first (where a frame-adding service is connected; the suite does not
-offer it [S19]), then enlarge only accepted shots, then grade last.
-Enlarging before interpolating magnifies the smear, and grading before
-either means the colourist grades twice. A reframe saves nothing across
+offer it [S19]), then resize, then grade last. The only enlargement is a
+plain resize of 720p to 1080p: no generation upscaler and nothing past
+1080p (5ay). Grading before this means the colourist grades twice. A reframe
+saves nothing across
 the delivery matrix when the wide frame is still needed: the wide
 version must be made anyway, so check the matrix before you crop. Grain
 on a merge is one layer over the whole merge, see [generated
@@ -126,7 +129,7 @@ what `ffprobe -count_frames` reported.
 | Drift in cloth, steam, liquid | `setpts` 105 to 125 | no new frames needed |
 | Slow a still-like subject | `framerate` | blend hides itself |
 | Slow a subject with limbs | `minterpolate` mci, `vsbmc=1` | blend ghosts |
-| 24 to 30 for a platform | `fps=30`, then look at pans | repeats frames |
+| 24 to 30 for a platform | keep 24 if cinematic, else refuse | no repeats |
 | Scene change inside the clip | cut the clip first | all modes tear |
 
 ## Traps

@@ -46,7 +46,8 @@ family weighs heavily in big decisions; a loaf is small, so test].
 
 ## Trends
 
-- AI: customers expect fast replies; offer a WhatsApp ordering
+- AI: customers expect fast replies; offer (the client's own choice;
+  we sell no chat answering) a WhatsApp ordering
   assistant. Source for AI use: [S6607]. Verdict: plan, with Arabic
   checked.
 - Social commerce: Instagram and WhatsApp for ordering; TikTok for
@@ -55,4 +56,4 @@ family weighs heavily in big decisions; a loaf is small, so test].
 ## Gate result
 
 Passed: one question, three groups, codes scored, dates sourced,
-Arabic read. Open: test "invited" with three customers.
+Arabic read. Open: test "invited" with the model readers.

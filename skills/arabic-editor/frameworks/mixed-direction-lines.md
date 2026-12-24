@@ -45,7 +45,7 @@ Apply in order; each ends when the line passes the check beside it.
    (U+061C) and state it in the finding. [S1] The bar on embedding
    and isolate characters (U+202A to U+202E and U+2066 to U+2069)
    is for stored agency documents only: the document schema refuses
-   them there. In client text and client strings, client text may
+   them there. Client text and client strings may
    carry isolates: an isolate (U+2066 to U+2069) around a Latin handle
    or code is allowed and often right; an embedding (U+202A to U+202E)
    is still not. [S3][S13] See

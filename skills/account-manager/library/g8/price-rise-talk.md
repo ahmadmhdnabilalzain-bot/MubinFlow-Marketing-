@@ -1,5 +1,8 @@
 # The price-rise conversation
 
+Advice only: clients pay in full before work, and no agent offers or negotiates
+a price.
+
 Verified: 2026-12-13
 
 Read when fees must rise at renewal, after scope growth, or because of

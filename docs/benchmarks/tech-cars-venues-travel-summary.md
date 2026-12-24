@@ -36,12 +36,13 @@ generated item is Close at best until the lead tests it.
 
 1. Exact real product and place design (a car's grille and badge,
    a phone's optics, a hotel room, the arena sign). Gap. Closes
-   with the client's photos or 3D as references in Seedance 2.5
-   reference-to-video, plus frame-by-frame review; the camera-proof
+   with the client's photos or 3D as references for Muse Video 2 or
+   Happy Wan, plus frame-by-frame review; the camera-proof
    pieces (Apple) stay real footage.
 2. Gulf-dialect Arabic voice-over and lip-sync. Gap: the
-   ElevenLabs pack names no tested Gulf voice. Closes with a
-   native-listener test and an arabic-editor sign-off.
+   ElevenLabs pack names no tested Gulf voice. Made only when a client
+   asks for the dialect (never an Emirati voice in an ad); closes with
+   an Arabic-gate check and a test set.
 3. Named stars, athletes and designers on screen. Gap by rule:
    an invented likeness is not allowed. Closes with supplied
    footage, or a generic AI host, fan or owner character.
@@ -54,11 +55,11 @@ generated item is Close at best until the lead tests it.
    Gap for original animated or live film. Closes with a
    colourist and sound-designer pass on supplied footage.
 
-What the app can already do for this sector: bilingual and Gulf
-captions, Arabic headline carousels, poster and promo stills,
-credited end cards, cuts and resizes of supplied footage, date
-and price lines. Claims on prices, dates and giveaways need the
-compliance check.
+What the app can already do for this sector: captions in the client's
+languages (formal MSA unless a dialect is asked), Arabic headline
+carousels, poster and promo stills, credited end cards, cuts and resizes
+of supplied footage, date and price lines. Claims on prices, dates and
+giveaways need the compliance check.
 
 ## Limits of this study
 

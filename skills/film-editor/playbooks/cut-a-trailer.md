@@ -56,7 +56,8 @@ cards needed with their minimum frames; the platforms and the licence row.
     [the effects request](../frameworks/effects-request.md).
 11. Check the rights with the
     [rights scope check](../checklists/rights-scope-check.md) and the
-    master route in [cinema master](../frameworks/cinema-master-route.md).
+    master route in [cinema master](../frameworks/cinema-master-route.md)
+    (advice only: cinema masters are not sold).
 12. Submit the `rough-cut` to the Creative Director with the numbers.
 
 ## Decision points

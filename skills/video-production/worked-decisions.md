@@ -189,8 +189,9 @@ Ain; Khalid asks for an apology video from him, posted today.
 Options: a founder apology video; a reply in the comments; a private
 call; a statement post.
 
-Senior choice: no video now. A person calls the customer, fixes the
-visit, and replies in the comments with a short, factual line. Make
+Senior choice: no video now. Khalid's own person contacts the customer
+and fixes the visit, and replies in the comments with a short, factual line.
+Make
 no video until the facts are known and Khalid has decided; later, a
 process video may help.
 
@@ -218,7 +219,7 @@ hold. A second, Arabic-voice cut is made only if the Arabic segment
 performs apart from the English one.
 
 Why: two cuts add an edit and a review per language, and each needs its
-own word count (Arabic 110 to 150 words a minute, not the English
+own word count (Arabic 110 to 130 words a minute, not the English
 figure). With little speech one cut costs less and the Arabic line is
 not a translation but written for the viewer ([captions.md](captions.md),
 [uae-market](../uae-market/SKILL.md)). The machine Arabic check and the reader

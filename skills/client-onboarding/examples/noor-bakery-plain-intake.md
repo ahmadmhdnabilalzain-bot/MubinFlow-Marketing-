@@ -3,7 +3,8 @@
 Invented clients. Intake agent's work on three non-marketers.
 
 ## Noor Bakery: "you decide"
-Questions sent (ticks where a range): what you sell and to whom; what
+Questions sent (ticks where a range; the languages wanted is asked
+too): what you sell and to whom; what
 would make it worth it in three months (walk-ins, cake orders, being
 known); where customers find you; your best seller; an offer or
 season coming; monthly spend (under 5,000 / 5,000 to 15,000 / over
@@ -24,13 +25,15 @@ pictures only": a clear request; the plan is rebuilt as pictures and
 carousels, and the line says "this leaves out short films of you".
 
 ## Mina Grill: no footage
-Six small dark photos fail quality for a hero piece. Source per
-piece: opening announcement, a shoot (2 hours, Dubai Marina, photo
-and video, booked first); menu pieces, made by smart tools from the menu; the
-voice-over reel needs a Khaleeji-Arabic voice artist, a real-world
-line for the costing desk. A reshoot is never in the two revision rounds.
+Six small dark photos fail quality for a hero piece. We sell no shoots,
+so ask for brighter photos of the food. Source per piece: menu pieces,
+made by smart tools from the menu and the client's own dish photos; the
+opening announcement, from the logo and graphics. No shoot is booked (a
+reshoot is never in the two revision rounds). The voice-over reel
+uses a generated voice in the languages chosen, never an Emirati-dialect
+voice in an advert.
 
 ## Zahra Jewels: a product set
-30 pieces, 360 video wanted on 8. The set is 20 items, 5 in 360;
-10 items and 3 videos are extras at their own lines. The supplier's
-photos: rights not known, asked once; the shoot covers all 30.
+30 pieces, motion wanted on 8. The supplier's photos: rights not known,
+asked once. Only photos the client owns or has a right to are used, and
+each real product is held from its own photo.

@@ -46,7 +46,7 @@ current baseline, budget reserve.
 
 Test in this order, one stage at a time ([formats](meta-creative-formats.md)):
 
-1. Format: cheap statics, a meme and a creator clip, to find the shape
+1. Format: cheap statics, a meme and a short own-footage clip, to find the shape
    that stops the thumb.
 2. Angle: the buyer problem, proof or offer inside the winning format.
 3. Execution: hook line, first seconds, cut, thumbnail, crop.

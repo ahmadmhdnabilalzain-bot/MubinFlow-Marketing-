@@ -1,5 +1,7 @@
 # Shooting on a phone
 
+Advice only: shoots are not a service we sell.
+
 Read when briefing a person who films on a phone, or when judging
 footage someone sends. The agent cannot film: it writes the brief and
 the check, a person films.
@@ -18,7 +20,8 @@ Send these as a numbered list the person can follow on site.
    [judgment]
 4. Lock exposure and focus on the subject by long-pressing on it;
    turn off auto-flash. [judgment]
-5. Set 4K at 30 frames per second for normal speed; 60 frames per
+5. Set 4K (capture only; we deliver 1080p) at 30 frames per second; 60 frames
+   per
    second only for planned slow motion. Match one frame rate across
    all clips, or the edit stutters. [judgment]
 6. Hold the phone with two hands, elbows in; use a tripod or a

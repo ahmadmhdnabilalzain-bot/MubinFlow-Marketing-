@@ -21,8 +21,8 @@ It extends [bilingual memo](../../frameworks/bilingual-memo.md).
 
 ## Rules
 
-- One page in English; the Arabic version is a translation by a human
-  reviewer, not a machine copy
+- One page in English; the Arabic version goes through the
+  Arabic checks (arabic-editor), not a raw machine copy
   ([bilingual memo](../../frameworks/bilingual-memo.md)).
 - Short sentences, plain words, and the main point first [S6315].
 - Active voice; every action has an owner and a date.

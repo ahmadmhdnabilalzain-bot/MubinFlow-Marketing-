@@ -96,7 +96,7 @@ risk written in the `qa-report`. Never name a person as an owner.
 
 ## Launch gate (nothing goes live until every line passes)
 - [ ] Staging was approved in writing by the client's owner, with a
-      link, phone and desktop screenshots in both languages.
+      link, phone and desktop screenshots in each order language.
 - [ ] Speed on a throttled mobile profile is inside the budgets. First
       view only: hero under 1 MB, first load under 3 MB; the rich scene
       or film loads after under its own written budget. Plain booking,

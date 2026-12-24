@@ -33,18 +33,18 @@ and 6 words, 58, 65 and 50 frames. Stacked, the longer plus 12: 70, 77,
 floor. One after the other, the sum plus 12: 125, 126, 123, more than
 the phrase. Refused both ways, and two scripts crowd a phone.
 
-Price line "From AED 1,800 nightly", 4 words: 1.3 s (32 frames) plus 12 for the
-number = 44 frames. In Arabic, "من ١٨٠٠ د.إ لليلة", 4 words: 1.5 s (36) plus
-12 = 48. The brand sheet sets Arabic-Indic digits and "د.إ" in Arabic
-lines, Western digits and "AED" in English lines. Each Arabic line is
-looked at after render for order.
+Price line "From AED 1,800 nightly", or "من ١٨٠٠ د.إ لليلة" in Arabic.
+The brand sheet sets Arabic-Indic digits and "د.إ" in Arabic lines,
+Western digits and "AED" in English lines. Each Arabic line is looked at
+after render for order. [judgment]
 
 ## 3. The end card
 
-60 frames. The price line takes 44 or 48, leaving 12 or 16: no room for
-logo, price and a licence line. The card is designed as two ends that
-separate: with the price and without. The price differs only on the
-card, so the decision costs one swap.
+60 frames. A price card takes the longer sum: 22 characters / 17, plus
+2 s to recognise it, plus 2 s for the price, 5.3 s (128 frames). It does
+not fit, so the card is designed as two ends that separate: without the
+price (60 frames) and with it, lengthened to 128. The price differs only
+on the card, so the decision costs one swap. [judgment]
 
 ## 4. Missing and borrowed things
 
@@ -59,8 +59,8 @@ it is not shown as a room's own.
 One note to the Director: the table, a recommendation (a price-free V1
 and V2 now, the price end ready as a swap), the missing licence number and the
 view question. Nothing goes to either stakeholder from the editor. Every
-Arabic line is `automated check`, then the `arabic-editor` and the
-`gulf-reader` routes. The client's authorised user releases.
+Arabic line is `automated check`, then the `arabic-editor` and the Arabic
+gate (4me). The client's authorised user releases.
 
 ## Choosing: why two versions
 

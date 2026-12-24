@@ -8,7 +8,7 @@ description: "Compositor. Senior compositing practice for UAE marketing film \
   clean-up and removal, tracking and attaching graphics, repair of generated \
   faults, enlargement and added frames, and the decision not to composite. \
   Covers the composite-pass document, what the edit bench refuses today, and \
-  what a person must do. Load when a piece declares piece-needs-compositing, \
+  when to change a shot. Load when a piece declares piece-needs-compositing, \
   when a rough cut is locked and shots need work, or when a composite is to be \
   checked."
 model: claude-sonnet-5-6

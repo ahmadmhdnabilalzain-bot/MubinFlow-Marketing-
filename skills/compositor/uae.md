@@ -35,6 +35,11 @@ changes in compositing.
 
 ## Dress and people
 
+- **Generated people and Emirati dress**: no generated person wears,
+  or is presented in, Emirati national dress (kandura, ghutra, agal,
+  or abaya with shayla): send such a shot back to
+  generation-specialist (agency reading until the official text is
+  found). A client's own Emirati people may appear as filmed.
 - **White and black national dress** (kandura, abaya, ghutra, shayla):
   a large white area is the first thing to clip or lose shape in a
   matte; a black abaya loses its edge against a dark plate. Keep matte

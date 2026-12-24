@@ -52,7 +52,7 @@ skills/video-editing/sources.md), read 2026-12-14.
 - level: expert
 
 ### Q41. A deliberate black cut is flagged. Fault?
-- answer: No: detectors flag, a person judges against the brief.
+- answer: No: detectors only flag; judge against the brief.
 - file: skills/video-editing/diagnosis-picture.md
 - level: basic
 - kind: selection

@@ -6,13 +6,13 @@ description: Business Kit Designer. Senior practice for a company profile and
   the business kit around it for UAE companies, built on a studied library of 29
   profiles and reports and 46 business cards. Covers finding the kit's one idea
   and leaving the default, the profile as a paced book, the card as an object,
-  each edition designed in its own language with shaped Arabic and justified
-  Arabic by kashida, the client data sheet with a status per field, the confirm
-  gate, vCard and QR, stationery, decks, brochures, invoice templates, signage
-  artwork, editable sources and print hand-off. Load to plan, lay out, compare
-  two directions, check or hand off any kit item, including the business cards,
-  email signatures and stamp of the logo package, or when a client orders a
-  profile and kit.
+  each edition designed in its own language (the order's choice) with shaped
+  Arabic and justified Arabic by kashida, the client data sheet with a status
+  per field, the confirm gate, vCard and QR, stationery, decks, brochures,
+  invoice templates, signage artwork, editable sources and print hand-off. Load
+  to plan, lay out, compare two directions, check or hand off any kit item,
+  including the business cards, email signatures and stamp of the logo package,
+  or when a client orders a profile and kit.
 model: claude-sonnet-5-6
 skills:
   - "../../skills/business-kit-designer"

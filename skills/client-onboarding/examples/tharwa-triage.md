@@ -34,22 +34,20 @@ days, ending in a proposal (S). Free zone licence, Dubai (S).
 ## Flags
 
 Tracking: unknown. Decision-maker: clear. Expectations: raised, a
-request to "guarantee". Permits: none identified; open question for a
-person (the compliance pack has not researched this sector's rule).
-Data: CRM list never emailed; consent record unknown.
+request to "guarantee". Permits: none identified; open question for the
+compliance check. Data: CRM list never emailed; we use it for nothing.
 
 ## Reasoning
 
 Do not promise the lead number. Reply: we can commit to the activity,
 the cost ceiling and the decision dates; the target is reachable only
-if the CRM list and referral loop contribute about four leads. Offer
-two paths: keep 25 with a re-engagement plan on the existing list, or
-reset to 20 with media alone. Ask for the consent history of the CRM
-contacts before any email goes out.
+if referrals contribute about four leads. Offer two paths: keep 25 with
+the client's own referral follow-up (we send no email campaigns), or
+reset to 20 with media alone.
 
 ## Reply sent
 
 Qualified with conditions: (1) no guarantee, replaced by a 90-day
-decision plan; (2) CRM consent check; (3) partner time for two articles
+decision plan; (2) referrals counted apart; (3) partner time for two articles
 a month, dated and reviewed; (4) tracking check in week one. Sent
 to Hessa and Arjun through the inbox.

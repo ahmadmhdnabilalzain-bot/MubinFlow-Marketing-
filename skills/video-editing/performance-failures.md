@@ -72,6 +72,8 @@ report; write `not checked: <missing input>`.
 
 - Dress, head covering and distance match the client's reference and
   the pack's norms (`uae-market`); no one is undressed by the model.
+- No generated person wears Emirati national dress or is presented as
+  Emirati.
 - No blood, wound, weapon aimed at a person, or an impact on a person.
 - A person shown is real or a generated adult; the release or the
   generated-footage rule of the pack applies (never a likeness of a

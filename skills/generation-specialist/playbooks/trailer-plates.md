@@ -42,7 +42,7 @@ the client's approved stills, the film's frame rate and ratio.
    ST 428-1, DCI), so a 21:9 frame (2.33:1) is cropped by about 2 per
    cent top and bottom: keep faces and the action inside the middle 90
    per cent of the height. The upscale to the container is the
-   finishing house's step, with a written brief; you make no 4K and no
+   finishing house's step; you make no 4K and no
    "studio grade" claim [S94][S95].
 5. Handles are real action, not padding: the first and last second
    carry the same light and a slow, continuing move, so the editor can

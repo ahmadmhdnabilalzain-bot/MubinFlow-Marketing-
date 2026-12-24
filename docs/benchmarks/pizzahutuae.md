@@ -86,18 +86,21 @@ public Instagram plays and likes, not reach, saves or shares.
   tool: graphic-designer, copywriter, arabic-editor; compliance for terms.
   Verdict: Can today.
 - Meme and game-interface parody single. Agent and tool: graphic-designer on
-  GPT Image 2.6, copywriter. Verdict: Can today.
+  Nano Banana 3, Flux 3.1 or Muse Image 2, copywriter. Verdict: Can today.
 - Giant box or National Day illustration in flat vector style. Agent and tool:
-  graphic-designer on Nano Banana 2.1. Verdict: Can today.
+  graphic-designer on Nano Banana 3. Verdict: Can today.
 - Bold Arabic price type and burned-in bilingual subtitles. Agent and tool:
   arabic-editor, film-editor with a real font. Verdict: Can today.
 - Gulf Arabic voice-over for a price film. Agent and tool: sound-designer on
-  ElevenLabs. Verdict: Close (Gulf delivery needs a native review).
+  ElevenLabs. Verdict: Close (a dialect only when the client asks; the Arabic
+  gate and the listening tool check it).
 - Cheese-pull and dip macro, 5 to 8 seconds. Agent and tool:
-  generation-specialist on Seedance 2.5 from the real product still. Verdict:
+  generation-specialist on Muse Video 2 or Happy Wan from the real product
+  still. Verdict:
   Close (real food texture needs a review pass).
 - Epic trailer piece with fantasy VFX and an orchestral score. Agent and tool:
-  generation-specialist on Seedance 2.5, sound-designer, compositor. Verdict:
+  generation-specialist on Muse Video 2 or Happy Wan, sound-designer,
+  compositor. Verdict:
   Close (the look is generable; a famous franchise needs an IP check).
 - Creator in a car explaining a savings offer with real eating. Agent and
   tool: generation-specialist with an invented presenter, ElevenLabs Arabic

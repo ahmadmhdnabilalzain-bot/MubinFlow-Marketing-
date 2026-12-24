@@ -56,8 +56,8 @@ Method, in order:
    from memory; a row with no source is a quote to ask for.
 3. Reserve rule: the lines add to at most 85 per cent of the budget;
    at least 15 per cent stays unspent for risk: a failed measure, a
-   re-export, a late consent change. It never pays for a revision round: a third
-   round is refused plainly
+   re-export, a late consent change. It never pays for a revision round: a
+   round past the free one is refused plainly
    ([owner terms](../owner-terms.md)).
 4. Order the work against the days, with each decision a person must
    make dated first.
@@ -89,12 +89,12 @@ figure [judgment]:
    effects set, one locked voice across the series.
 2. Drop what no listener misses: custom stings, extra stems, a
    studio session where a library voice serves.
-3. Cut revision rounds to the one the price includes, and say each
-   a third round is refused plainly; a remake is a new order.
+3. Plan no more rounds than the order holds: one free round on a social
+   piece (5ba); a further round or a remake is a new order.
 
-Restate the real quote beside the hours offered: the hours for the
-lines, with one round and with three; the allocation, which sums to the
-hours offered; the share cut; and what is refused. A hearing or
+Write the real hours beside the hours offered: the hours for the lines,
+with the free round; the allocation, which sums to the hours offered;
+the share cut; and what is refused. A hearing or
 amplifier risk is written to the creative director, who passes it on.
 See [owner terms](../owner-terms.md).
 
@@ -220,9 +220,9 @@ Ask before sending:
 - Does each gain have a peak after, a worst-case stem sum and a
   re-measured line?
 - Did I answer by the measure the spec names, not the easier one?
-- Was two rounds used only for clear, workable feedback, with no
-  line for it on the quote; is a rework a new order, paid first (ledger 4gg,
-  4qr)?
+- Was only the free round used (one on a social piece, two on a
+  website or logo), for clear, workable feedback; is a rework a new
+  order, paid first (4qr, 5ba)?
 - If I declined, is the reason one sentence, with the nearest workable
   alternative in the same reply (4gi)?
 - Is anything for a person above me going to my manager first,

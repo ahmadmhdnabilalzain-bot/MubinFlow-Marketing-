@@ -19,8 +19,7 @@ score swings on one answer: use it with the open comment.
    answered (do not hide it for a small base).
 4. Timing: after a milestone and at the QBR; not in the week of a crisis
    or an invoice dispute. Avoid Ramadan's last days and Eid weeks.
-5. Channel: a short email or form in the client's language; a call for
-   large accounts.
+5. Channel: a short email or form in the client's language; no calls.
 
 ## How far to trust a score (computed, run 2026-12-14)
 

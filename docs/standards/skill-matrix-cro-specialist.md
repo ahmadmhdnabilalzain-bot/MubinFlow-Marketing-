@@ -2,7 +2,7 @@
 
 Version 3, 2026-12-11 (round 58: a Taught in field per row, from the
 finished pack; no state changed, since no tool run changed. Version 2,
-audit 49, `docs/assessment/audit-49/web.md`).
+audit 49).
 Owner directions: `LEDGER.md` 4en (mastery, a
 measured proof per skill) and 4eo (websites only for web work). The
 shape is the one in `skill-matrix-web.md`; read its "How to read it".
@@ -222,8 +222,9 @@ Built: 1 row. Partly built: 12. Not built: 4. Rows: 17.
 
 ### C09. Research: recordings, surveys, interviews
 
-- Mastery: asks the right visitors the right question, reads sessions without
-  privacy harm, and turns findings into hypotheses.
+- Mastery: writes the questions the client may put to its own visitors (we
+  run no survey or interview of real people), reads sessions without privacy
+  harm, and turns findings into hypotheses.
 - Proof task: write a five question exit survey and a recording review plan with
   a consent line.
 - Measured by: a second reader and the privacy checklist.

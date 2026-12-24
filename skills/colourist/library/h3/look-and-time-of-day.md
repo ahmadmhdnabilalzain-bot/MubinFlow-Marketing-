@@ -28,7 +28,8 @@ place.md`), the skin list, the destinations.
    client has seen it at the look approval
    (`../../playbooks/client-review-session.md`).
 4. Mark every shot whose hour is wrong; choose per shot
-   (`day-for-night.md`): grade it, re-shoot it, or generate it again.
+   (`day-for-night.md`): grade it, ask the client to
+   re-film it, or generate it again.
    Done when each marked shot has a decision and a reason.
 5. Build the look on one frame per beat, in a scene-referred space
    if two or more sources (`pipeline-for-a-source.md`). Done when
@@ -78,7 +79,7 @@ results with the commands.
 - A film of three or more beats: the colour script, one row a beat.
   Not one look for all: the arc then exists only on paper.
 - A wrong-hour shot: grade it only if the day sky and hard shadows can
-  be hidden; else re-shoot or generate again. Not a teal push that
+  be hidden; else generate again or ask for a re-film. Not a teal push that
   turns sand and skin grey.
 - A look word with no recipe ("premium"): ask for a reference frame.
   Not a guess.

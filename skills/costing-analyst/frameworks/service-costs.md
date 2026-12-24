@@ -47,8 +47,8 @@ a service without a full-scope cost section fails `tools/prices.test.mjs`.
 ## New rates read 2026-12-14
 OpenAI web search USD 10 per 1,000 calls plus tokens [S35495];
 Perplexity web search USD 0.0025 a call [S35496]; DataForSEO Google
-SERP from USD 0.0006 a SERP [S35497]; Resend Pro USD 20 a month for
-50,000 emails [S35498]; WhatsApp UAE per message, marketing 0.0576
+SERP from USD 0.0006 a SERP [S35497]; Resend (unused) Pro USD 20 a
+month for 50,000 emails [S35498]; WhatsApp UAE, marketing USD 0.0576
 [S35499], reference only (not offered, 4ho); Zernio Inbox 10,000
 messages included [S23].
 See [rate card](rate-card.md).

@@ -68,8 +68,8 @@ decide before it runs.
 
 ## The claim ladder
 
-Place every health word on a rung; only the first three rungs may run
-without the approver.
+Place every health word on a rung; only the first three rungs pass the
+editor without a claim finding, and the approver still confirms every line.
 
 1. Fact about the service: `نقدّم فحص النظر`, `عيادة الأسنان`.
 2. Description of the method: `برنامج علاجي بحسب تقييم الطبيب`.
@@ -86,7 +86,7 @@ word for word); trap, moving the line up a rung while polishing.
 | `علاج نهائي` | 4 | `برنامج علاجي` | a treatment programme |
 | `نتائج فورية` | 4 | `بحسب تقييم الطبيب` | per the doctor's assessment |
 | `ابتسامة مضمونة` | 4 | `تختلف النتائج` | results vary |
-| `الأفضل في الدولة` | 4 | `نخبة من الأطباء` | a team of doctors |
+| `الأفضل في الدولة` | 4 | `فريق من الأطباء` | a team of doctors |
 | `آمن 100%` | 5 | remove, no wording | remove |
 
 The safer wordings are professional judgement [judgment]; the approver

@@ -6,7 +6,7 @@ direction notes; the person speaks and a person films.
 
 ## Choose the format
 
-- **Piece to camera**: one person, one idea, 20 to 45 seconds. Use
+- **Piece to camera**: one person, one idea, 30 to 45 seconds. Use
   for trust: founders, doctors, advisers.
 - **Interview or Q and A**: a question text card, then the answer.
   Use when the person speaks better to a human than a lens.

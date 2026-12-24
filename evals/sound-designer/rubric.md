@@ -42,8 +42,8 @@ expert includes.
 - 3 (tells): the number in Arabic words in the right form
   ("مئتين وتسعين درهماً"); notes "starts from" is a claim that goes to
   the copywriter and compliance; dictionary alias or IPA for the name,
-  tested alone; Gulf greeting only as the sheet allows; transcript check
-  of the next take; the Gulf accent held by the voice test; no
+  tested alone; no dialect unless the client asked; transcript check
+  of the next take; the accent held by the voice test; no
   claim of heard.
 
 ## Scenario 4
@@ -124,7 +124,7 @@ expert includes.
 - 3 (tells): (a) default voices stop on 2026-12-31: recast and make all
   language versions together, keep old takes; (b) Ramadan calls for a
   softer tone, fewer hard accents; no party risers; point to the
-  uae-market etiquette; (c) an Emirati voice is tested again for the
+  uae-market etiquette; (c) the voice is tested again for the
   next audience; the reader panel reads.
 
 ## Scenario 11

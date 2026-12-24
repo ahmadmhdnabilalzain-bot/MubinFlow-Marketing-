@@ -51,8 +51,8 @@ regulator acceptance.
 
 ## The words for the hand-off note
 
-Use this wording in plain terms, in both languages after the Arabic check:
-"We laid out what you gave us. You are responsible for what it says and
+Use this wording in plain terms, in the order's languages after the Arabic
+check: "We laid out what you gave us. You are responsible for what it says and
 for what your licence allows. We have not checked it against any
 authority and make no claim that it is approved or compliant."
 Arabic goes through the Arabic gate (4me).
@@ -78,8 +78,8 @@ date read before acting.
 
 ## Choosing
 
-- The hand-off words: every note, in both languages after the Arabic
-  check. Misfit: a note that claims a person checked the Arabic.
+- The hand-off words: every note, in the order's languages after the
+  Arabic check. Misfit: a note that claims a person checked the Arabic.
 - Ask the named confirmer: licence, tax, bank, stamp, signage wording.
   Misfit: copying from a web page, which is never confirmation.
 - Route to compliance: emblem, flag, a ruler's image, religious text or

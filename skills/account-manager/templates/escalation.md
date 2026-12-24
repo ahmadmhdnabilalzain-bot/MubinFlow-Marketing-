@@ -57,7 +57,7 @@ Owner is an agent id, `client` or a named person with role. Due is a date
 ## Hand-off
 | To | What they do next | By |
 |---|---|---|
-| `managing-director` | Decide; call the client where needed | date |
+| `managing-director` | Decide; write to the client where needed | date |
 ```
 
 Severity rules (outside the block):
@@ -76,7 +76,7 @@ Severity rules (outside the block):
 - Cover: in Open items, the decision row names who decides, how they are
   reached and the hour the note must be read by; when that person cannot
   be reached, name the next person who may decide, or write "contain
-  only", and the call you will hold.
+  only", and the written message you will send.
 - Cap and evidence: in Known and unknown, quote the liability wording and
   its figure, say "no lawyer has read it for this event" when true, and
   say where the evidence copies are kept.
@@ -84,7 +84,7 @@ Severity rules (outside the block):
 Worked case, short note (invented): "Issue: the Qasr Bikes report sent at
 09:10 on 2027-02-04 showed 412 leads; the true figure is 321 (a duplicate
 form feed). Impact: the client planned stock on 412; no spend moved.
-Options: (a) corrected report today plus a call to the client, cost 1
+Options: (a) corrected report today plus a written message, cost 1
 hour; (b) corrected report only, cost 15 minutes, high risk they hear it
 elsewhere. Ask: decide (a) or (b), from the Managing Director, by 12:00
 today. Owner: account-manager acts at once on (a); the automated duplicate

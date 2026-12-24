@@ -94,9 +94,8 @@ More than one visible effect in 10 seconds reads as noise. [judgment]
 
 ## Settings by seat (what to set, not how to click)
 
-Read in the NLE's own manual for the version in use; the vendor pages for
-these were not re-read here, so treat them as the usual defaults
-[unverified].
+These are our own working defaults [judgment]; read the NLE's manual for
+the version in use before relying on one.
 
 - A default dissolve is about one second in most editors; set it to the
   length in frames from this file at the project rate, never by eye.

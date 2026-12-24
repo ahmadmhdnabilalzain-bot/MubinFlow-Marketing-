@@ -18,9 +18,10 @@ Each item: how it looks, when it shows, the edit's answer.
   the shot under the length where the first change appears; never cut
   between two shots whose subject differs.
 - **Hands and fingers.** Extra, fused or sliding fingers. Shows when
-  the hand holds the frame. Edit: keep the hand in frame for no more
-  than 12 frames, or cut to a close on the object; ask for the shot again
-  only if the hand is the story.
+  the hand holds the frame. Edit: show the hand whenever the shot needs it
+  and check its count, joints and contact; only after failed takes keep it
+  to 12 frames or cut to a close on the object; ask for the shot again if
+  the hand is the story.
 - **Words and numbers on screen.** Garbled lettering, wrong Arabic
   shapes. Shows always. Edit: never keep generated lettering; cover with a
   real title or crop it out. The plan never asks a model for words

@@ -1,5 +1,8 @@
 # Framework: bilingual decision memo (Arabic and English)
 
+We hold no meetings, calls or visits with clients: read every call, meeting or
+visit with a client below as a written message in the client's app or email.
+
 When you need X, read from the line of Y:
 - a first line for a status or update on a phone: "First line for a phone"
 - a decision memo: "Rules", then "Shape"

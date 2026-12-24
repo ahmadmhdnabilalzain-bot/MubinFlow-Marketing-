@@ -105,8 +105,8 @@ the platform owner does these, or they are not done. [judgment]
 - Customer data of any kind, forms, orders and mail.
 - A page that is not in the audit list, however tempting.
 - Changes to the client's legal pages and notices.
-- Tracking and consent tools, other than a fix the tracking lead has
-  specified in writing.
+- Tracking and consent tools, other than a fix the marketing analyst
+  has specified in writing.
 - Any link-buying, link swapping or mass page creation: not a fix.
 
 If an audit finding needs one of these, it becomes a **request** with

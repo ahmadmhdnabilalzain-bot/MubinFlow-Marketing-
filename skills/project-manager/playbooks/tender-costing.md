@@ -110,11 +110,11 @@ Worked case: [two-day clause](
 
 Write every one into the costing note and ask the Managing Director to
 put them in the proposal: client supplies assets by date X; rounds
-capped at two; one consolidated feedback per round; approvals within
-two working days; media spend billed separately; permit fees paid by
-the client; Arabic review by the named person; start date contingent
-on signature by date Y. Quote validity (for example 30 days) and the
-price basis go in the note.
+capped at two on a website or logo and one on a social piece; one
+consolidated feedback per round; media spend billed separately; permit
+fees paid by the client; Arabic passes the Arabic gate; work starts when
+paid in full. Only the two social packages are quoted, at their listed
+figures; everything else is held until its cost is measured (4ro).
 
 ## 5. Go or no-go view
 
@@ -131,8 +131,8 @@ is a good answer.
 - Is any turnaround term committed at the 85th percentile with the
   clock stopped for the client's holding time?
 - Is the load checked, and a service remedy offered, no money credit?
-- Is the two rounds left off the price, and is the price cost
-  the owner's fixed price?
+- Are the rounds capped as above, and is no price quoted other than the
+  two packages?
 
 ## Common failures
 

@@ -325,10 +325,8 @@ the README settles it.
   within 2 LU. The product's own choice; no platform page read states a
   target. (Broadcast and cinema: the buyer's sheet, else -23 LUFS. An audio
   ad: -16 LUFS.)
-- **What true peak does a Spotify audio ad take?** -1 dBTP, the product's own
-  figure; the Spotify page read gives none. A platform or station sheet that
-  states one wins. (Spotify's specification page to be re-read before the
-  mending.)
+- **What true peak does a Spotify audio ad take?** -2 dBTP, as Spotify's own
+  creative guide says. (Spotify only; -1 dBTP elsewhere.)
 - **Is Remotion used in the product?** No. Remotion stays out. (Studying its
   ideas is allowed.)
 - **Is film making held?** No. 4so holds UGC, influencer and shoot orders
@@ -878,18 +876,18 @@ the README settles it.
 - **When may a website make sound?** Only after the visitor presses a control
   that names sound; a visible switch stays on every screen, phone included. (A
   plain first press or scroll is not consent. Muted video may autoplay.)
-- **May a page use pure black (#000000)?** Today no: dark grounds use #070709
-  to #0D0D11. (Video and photographs are not touched by this rule.)
+- **May a page use pure black (#000000)?** Yes, as ground, fill or text colour
+  (5bb). Contrast and surfaces that can be told apart stay as craft. (Video
+  and photographs are not touched by this rule.)
 - **How many font families?** Two at most. (A logo lettering is not counted as
   a family.)
 - **May the page take over the scroll (stepped or captured scrolling)?** No:
   native scroll is read, never taken over. Pinned chapters that keep the
   visitor's speed are allowed. (Applies to pages; a game-like experience the
   client asks for is the open point.)
-- **Must a brand page carry a live WebGL scene?** Today yes (gate). Many
-  references reach the look with film, stills or sequences instead of live 3D.
-  (The website standard already counts 3D as not applicable when the idea
-  needs none.)
+- **Must a brand page carry a live WebGL scene?** No. A brand site carries one
+  of three, picked for the idea and recorded: live 3D, film, or 3D made in
+  advance (5bb). (None of the three, or a flat page, is refused.)
 - **Are simple or low-poly shapes allowed in 3D?** Plain primitives as the
   subject are refused. A modelled, lit, low-poly world made as one style is
   allowed. (Objects a client sells are real models with real materials.)
@@ -913,8 +911,9 @@ the README settles it.
   buying pages yes. A brand or experience page may open on the claim with
   proof and terms further down, before the action. (Never show a price or
   proof the client did not supply.)
-- **What lab score must a page reach?** Today 0.9 on performance, search and
-  accessibility. (The score is for the booking and listing pages in any case.)
+- **What lab score must a page reach?** 90 on performance is an aim, reported,
+  never a fail by itself; no page is slow (5bb). Search and accessibility stay
+  at 90. (The score is for the booking and listing pages in any case.)
 - **What kind of menu does a site use?** Booking, buying and paid landing
   pages show a full bar from 1200 px. Brand and experience pages may use a
   menu button with a full-screen drawer at every width. The main action stays
@@ -922,12 +921,11 @@ the README settles it.
 - **How many fields does a first enquiry form ask?** Three to five; more only
   where each answer changes what happens next. (A quote or application that
   needs files or a specification may be longer.)
-- **How many links sit in the header?** Today 3 or 4 links and 1 main action.
+- **How many links sit in the header?** 3 or 4 links and 1 main action.
   (Phone: a menu button.)
-- **How long is a headline?** Not one answer today: 2 to 4 words (G43, C7) and
-  at most 7 words (L2). The newer owner ruling 4qj (7 words) is the one to
-  follow for the first screen until the owner says. (Body copy is not a
-  headline.)
+- **How long is a headline?** 2 to 4 words is the aim; approved words stand as
+  they are and no word count alone refuses a headline (4qm, 4za, 4zc). (Body
+  copy is not a headline.)
 - **How many actions sit on the first screen?** One primary action, with at
   most one quieter second action. (The owner shape 4qj names two buttons; the
   bar names one primary.)

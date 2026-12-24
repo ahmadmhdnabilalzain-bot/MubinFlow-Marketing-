@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"f7183a1116",
+   "hash":"970890bb1d",
    "tags":[
    "read","organic","limits","building","file","posts","page","video"
   ],"sections":[
@@ -78,7 +78,7 @@
   ]},
   {"file":
    "encoding-settings.md",
-   "hash":"8e92d9fa53",
+   "hash":"5e5c0022ea",
    "tags":[
    "rate","frame","file","youtube","reels","judgment","linkedin","mbps"
   ],"sections":[
@@ -89,10 +89,10 @@
    [68,2,"2. Keyframe interval"],
    [108,2,"2b. Recorded footage: keep the native frame rate"],
    [141,2,"2c. Conform a variable or non-standard frame rate"],
-   [170,2,"3. Frame rate of a piece drawn in code"],
-   [216,2,"Choosing"],
-   [226,2,"Traps"],
-   [232,2,"Read log 2026-12-14"]
+   [171,2,"3. Frame rate of a piece drawn in code"],
+   [217,2,"Choosing"],
+   [227,2,"Traps"],
+   [233,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "quick-reference.md",
@@ -740,7 +740,7 @@
   ]},
   {"file":
    "meta-placement-sizes.md",
-   "hash":"89fa058b81",
+   "hash":"4c8abfdd56",
    "tags":[
    "reels","facebook","instagram","stories","text","minimum","second",
    "headline"
@@ -754,7 +754,7 @@
   ]},
   {"file":
    "microsoft-apple-ads.md",
-   "hash":"e9d2ff56d0",
+   "hash":"5599149dd4",
    "tags":[
    "pages","search","apple","microsoft","image","text","audience",
    "character"
@@ -1077,7 +1077,7 @@
   ]},
   {"file":
    "youtube.md",
-   "hash":"56a2d7d281",
+   "hash":"dd82e1462c",
    "tags":[
    "shorts","upload","file","mbps","thumbnails","recommended","youtube",
    "audio"

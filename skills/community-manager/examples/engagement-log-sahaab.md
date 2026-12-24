@@ -14,22 +14,22 @@
 |---|---|---|---|---|
 | sah-2705-001 | 2027-05-03 10:05 | instagram | praise | machine |
 | sah-2705-002 | 2027-05-03 11:40 | instagram | hours or location | machine |
-| sah-2705-003 | 2027-05-03 12:15 | whatsapp | hours or location | machine |
+| sah-2705-003 | 2027-05-03 12:15 | instagram | hours or location | machine |
 | sah-2705-004 | 2027-05-03 14:20 | instagram | booking request | me |
-| sah-2705-005 | 2027-05-04 09:30 | whatsapp | booking request | me |
+| sah-2705-005 | 2027-05-04 09:30 | instagram | booking request | me |
 | sah-2705-006 | 2027-05-04 13:10 | instagram | price question | me |
 | sah-2705-007 | 2027-05-04 16:45 | instagram | medical question | client |
 | sah-2705-008 | 2027-05-05 11:00 | instagram | before and after | me |
 | sah-2705-009 | 2027-05-05 19:20 | instagram | complaint | me |
 | sah-2705-010 | 2027-05-06 10:10 | instagram | patient's results | client |
-| sah-2705-011 | 2027-05-06 20:05 | whatsapp | allergic reaction | client |
+| sah-2705-011 | 2027-05-06 20:05 | instagram | allergic reaction | client |
 | sah-2705-012 | 2027-05-07 12:30 | instagram | troll | me |
 | sah-2705-013 | 2027-05-07 15:00 | instagram | competitor advert | me |
 | sah-2705-014 | 2027-05-08 09:15 | gbp | praise | me |
 | sah-2705-015 | 2027-05-08 18:40 | instagram | booking request | me |
 | sah-2705-016 | 2027-05-09 10:25 | instagram | hours or location | machine |
 | sah-2705-017 | 2027-05-09 11:50 | instagram | praise | machine |
-| sah-2705-018 | 2027-05-09 14:10 | whatsapp | price question | me |
+| sah-2705-018 | 2027-05-09 14:10 | instagram | price question | me |
 
 ## Actions and responses
 

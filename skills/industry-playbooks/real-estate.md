@@ -1,5 +1,9 @@
 # Real estate: brokerages and developers
 
+> Not sold by us: email or WhatsApp campaigns, creators, influencers,
+> UGC and shoots. Where named below it is the client's own work; do
+> not offer it.
+
 Verified: 2026-12-14 (permit facts); market figures read 2026-12-06.
 Read with [choosing a playbook](choosing-a-playbook.md)
 if the client is both broker and developer: the two buy differently.

@@ -31,8 +31,8 @@ price, no margin and no flag.
   film reads on Gemini 4 Carbon, speech on Eleven v4. No Flash, Fast,
   Lite, Turbo or draft tier, and no trial pass.
 - Delivery size: every piece at the best upload size of its network
-  (1080p film and 2K pictures for vertical social). 4K only when
-  the client asks in writing for a network that keeps it, in
+  (1080p film and 2K pictures for vertical social). Films are never 4K;
+  a 4K still only when the client asks for a network that keeps it, in
   practice YouTube; the sheet then names the line and its date
   ([resolution](resolution-and-resizes.md)).
 

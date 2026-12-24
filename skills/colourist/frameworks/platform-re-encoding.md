@@ -134,7 +134,9 @@ What it means for the grade:
   until it shows at the recommended bitrate. Not the master's look:
   it is what the platform leaves.
 
-Traps: grading on the 4K master and judging the 720p stored version;
+Our films stop at 1080p (5ay), whatever a platform allows.
+
+Traps: grading on the master and judging only the 720p stored copy;
 trusting a platform to keep a tag the page does not mention; reading
 the recommended bitrate as the one the platform keeps (it is the one
 it asks for).

@@ -38,9 +38,11 @@ Use `-2`.
 - `accurate_rnd+full_chroma_int` adds exactness when converting
   through RGB; slower [S7].
 
-Upscaling does not add detail; for small sources, scale once, at the
-end, and tell the client the real resolution (judging-an-ffmpeg-
-output.md). Never scale twice: each pass softens.
+Upscaling does not add detail. A plain resize of 720p to 1080p is
+allowed, once, at the end; nothing goes past 1080p or 1920 wide and no
+generation upscaler is used (client's 4K footage is cropped and
+exported down) [judgment]. Tell the client the real resolution
+(judging-an-ffmpeg-output.md). Never scale twice: each pass softens.
 
 Depart when: scaling HDR or a colour-critical file: use `zscale`,
 which scales with a better filter and carries the tags (colour-

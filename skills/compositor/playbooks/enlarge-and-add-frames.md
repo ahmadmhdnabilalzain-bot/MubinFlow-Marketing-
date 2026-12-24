@@ -23,30 +23,19 @@ shot generated at its best size?), the rough cut's speed changes.
 2. If the shot was generated, ask whether it can be generated again at
    the size (the Generation Specialist's decision; a re-render is often
    better than an enlargement). Record the answer.
-3. If enlargement is still needed, say how much: scale factor from the
-   shot to the target. Up to 1.5 times a good enlargement is
-   close to invisible; at 2 times the added detail is invented; at
-   more, faces and text suffer. [judgment]
-4. Route: the bench scales the picture by a plain resize and says so;
-   it does not add detail. Adding detail needs a video enlargement
-   service (see
-   [enlargement and frames](../frameworks/enlargement-and-added-frames.md)):
-   an `effects` asset of the signed generation plan. No row, no
-   request.
-5. Test on a short span first (two seconds with a face, an edge and a
-   fine texture). Compare the result with the source scaled plainly:
-   look for invented detail, changed faces, crawling texture,
-   changed text, flicker.
-6. Measure with the full-reference measure against the plain resize of
-   the same source: structural similarity in the face area should
-   stay high (above 0.9 is a reasonable floor) [S17] [judgment]. Also
-   scale the result back down to the source size: it should return to
-   the source above 0.95 (round-trip check, enlargement framework). A
-   score cannot say the result looks right: a blind model viewer looks.
-7. For added frames: say the speed: a ramp to 25 per cent from 30 fps
-   needs 120 fps source; a short ramp may hold frames instead. A
-   model's interpolation tears on fast or complex motion and smooths
-   texture [S12]. Test a span with hands and fast edges.
+3. A film is delivered at 1080p or 720p and never enlarged past 1080p
+   (5ay): a 720p shot goes into 1080p by a plain resize, 1.5 times.
+   [judgment on how it looks]
+4. No generation upscaler is used (4pa, 5ay). A still that must be
+   larger is made again at size by one of the three picture models.
+5. Check the resized shot on a face, an edge and a fine texture.
+6. Scale the result back down to the source size with the same plain
+   resize; structural similarity should be above 0.95 [S17]
+   [judgment]. A blind model viewer says if it looks right.
+7. For speed: a ramp needs real source frames (25 per cent from 30 fps
+   needs 120 fps). Short of them, do not slow the shot: ask for a new
+   take, or the client's own high-rate footage. Never repeat or blend
+   frames in a delivered film (5ai).
 8. Place enlargement and added frames before inserts and graphics
    (open the job, order of work); inserts, graphics and grain go on at
    the output rate.
@@ -57,25 +46,17 @@ shot generated at its best size?), the rough cut's speed changes.
 
 - No enlargement: the destination is 1080 x 1920 or less and the shot
   is at it; the usual case.
-- Re-render at size: a generated shot; ask the Generation Specialist.
-- Plain resize on the bench: factor to 1.5; says so in the pass.
-- Video enlargement service: factor 1.5 to 2 on a shot worth the
-  estimate; test two seconds with a face and a label.
-- Another shot: factor over 2.
-- Added frames: hold or blend for a short ramp; a model for a long
-  ramp, tested on hands and fast edges.
-Near alternative: a longer slow motion from a high rate at source;
-needs the shoot to have recorded it.
+- Re-make at size: a generated shot; ask the Generation Specialist.
+- Plain resize on the bench: 720p into a 1080p film; say so.
+- A film past 1080p: not made.
+- Slow motion without the source frames: a new take or no ramp.
 
 ## Decision points
 
-- Face in the shot is invented by the enlarger and differs from the
-  source: refuse the result; the job returns to the brief.
-- Text in the picture (a real label) changes: refuse.
-- Frame interpolation on a locked, slow shot: usually good; on a hand
-  moving a product: usually wrong; use a hold.
-- Time slow down needed on shot-rate footage: ask for a short ramp
-  of 6 to 15 frames, not a long slow-motion. [judgment]
+- Text in the picture (a real label) changes after a resize: refuse.
+- A face that looks different after the resize: ask for a new take.
+- Slow motion wanted on a shot with too few frames: no ramp; new take.
+  [judgment]
 
 ## Quality gate
 
@@ -84,18 +65,17 @@ texture crawl; time and cost recorded and inside the estimate.
 
 ## Output
 
-Row in the `composite-pass`: the enlargement or frames, the service,
-factor, measures, before and after.
+Row in the `composite-pass`: the resize or rate, factor, measures,
+before and after.
 
 ## Failure modes
 
-- Enlarging a soft shot to 4K and calling it cinema.
+- Calling a resized soft shot a sharp one.
 - Interpolating through a cut or a ramp so frames morph.
 - Interpolating after the insert is placed, so its edge morphs.
 - Enlarging after the product was composited: the edge turns to paint.
-- A service bought outside a signed asset.
+- A generation upscaler used at all.
 
 ## Effort
 
-Test span: 20 minutes plus the service's time. Review of a result: 30
-minutes a minute of film. [judgment]
+Review of a result: 30 minutes a minute of film. [judgment]

@@ -15,21 +15,20 @@ Sender: Hessa, managing partner. Date: 2026-10-11. Channel: the app chat.
 Words: "Can we do a short video series on the new corporate tax changes for
 our clients? Five videos. Need them before the filing deadline. Also add
 Arabic subtitles." Scope line it falls outside: "two LinkedIn posts a week,
-one monthly newsletter and lead-generation ads". Scope line source:
+one monthly LinkedIn article and lead-generation ads". Scope line source:
 proposal, Scope of work.
 
 ## Change
 
-- Five videos: a different service, so a different chat (4rk). Hessa gets
-  the link to the video service's own chat; the agent does not handle it
-  here and quotes no price (4qq).
+- Five videos: outside the order; a new order Hessa places and pays first.
+  The agent quotes no price (4qq).
 - Arabic subtitles on the posts already in scope: inside this order (4rs).
-- Moving the November newsletter by one week to make room: inside this
-  order; no new order and no round used.
+- Moving the November article by one week to make room: inside this order;
+  no new order and no round used.
 
 ## Effect
 
-- Schedule: the newsletter moves from 2026-11-05 to 2026-11-12.
+- Schedule: the article moves from 2026-11-05 to 2026-11-12.
 - Resources: 2 hours.
 - Results or budget: none.
 

@@ -30,8 +30,8 @@ assets, competitor set, languages and markets.
 5. **Design the logo system** ([logo](../frameworks/logo-identity.md)),
    Latin lockups, and Arabic and bilingual ones only for an existing
    Arabic name; two colours at most for a new logo. A calligraphic logotype is
-   drawn by a named maker on one construction rule of the script;
-   rights are assigned in writing by the people concerned.
+   drawn in code by the Logo Designer on one construction rule of the script
+   (5bd); any outside artwork needs its rights in writing.
 6. **Build colour** with contrast ratios computed
    ([colour](../frameworks/colour-accessibility.md)).
 7. **Pick type** and pair Arabic with Latin
@@ -82,8 +82,9 @@ religious text and a logo is a mark of commerce; offer a gallery
 wall use, and send the point to the managing director. Architect, a
 6 m carved wordmark: yes, with the 1:10 mock-up and the mason's
 trial. Sponsor, 400 smart marks and auto-transliteration: no to both;
-the mark is drawn by a named person and the Arabic is not a
-transliteration of the English.
+a symbol, if any, comes from a written idea through a
+picture model, without letters, then a vector master; the letters are code
+(5bd, 5be); the Arabic is not a transliteration of the English.
 
 **Five applications and what changes:** signage (relief version),
 ticket (black only, 203 dpi), web (16 px favicon and motion mark),

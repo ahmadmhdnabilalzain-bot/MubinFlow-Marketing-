@@ -44,8 +44,8 @@ names, the client's word processor and finance tool.
    background, and a Google Docs copy by upload when asked. Test with a
    long description and a second page. Done when the totals block stays
    on the last page.
-9. Arabic edition: tables right to left, numbers unmirrored. Done when a
-   proof of each language reads right.
+9. Arabic edition, where the client chose Arabic: tables right to left, numbers
+   unmirrored. Done when a proof of each language reads right.
 
 ## Decision points
 
@@ -75,7 +75,7 @@ date read before acting.
 
 ## Effort
 
-One day for both templates in two languages.
+One day for both templates; more when two languages were chosen.
 
 ## Choosing
 

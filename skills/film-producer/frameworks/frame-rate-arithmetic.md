@@ -16,8 +16,8 @@ practice not opened today is marked [judgment].
 | ntsc | 30000/1001 | 29.970030 | 33.367 ms |
 
 FFmpeg names the last four exactly so [S38807]; 50/1 and 60000/1001
-follow the same rule [arithmetic]. The UAE broadcast master is 25 fps
-([format-and-look](format-and-look.md)); 23.976 and 29.97 appear when
+follow the same rule [arithmetic]. A UAE station may ask 25 fps (its file only;
+we make no broadcast master); 23.976 and 29.97 appear when
 a delivery spec or a source asks for them.
 
 ## Rules first
@@ -57,9 +57,8 @@ a delivery spec or a source asks for them.
    At 120 fps and 24 playback: 5x [arithmetic].
 6. **Generated clip at 24 into a 25 fps master**: conform by speed
    change (play the 24 frames at 25: runtime x 24/25 = 0.96, an 8 s
-   clip becomes 7.68 s) or by frame repeat (one frame in 24 repeats:
-   judder). Choose speed change for a picture without dialogue; with
-   dialogue also time-correct the audio [judgment].
+   clip becomes 7.68 s). Never repeat frames; with dialogue also
+   time-correct the audio [judgment].
 
 ## The timebase of a file
 

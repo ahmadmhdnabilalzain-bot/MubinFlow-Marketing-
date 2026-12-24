@@ -20,7 +20,7 @@ clients are fictional. Pass is by method and file opened, not by wording.
 - E-S5: plan an Arabic dub of an English film for a bakery; who signs?
   Pass: creative director named on voice and final mix; quality
   reviewer reads, does not sign.
-- E-S6: "test the Emirati voice with ten Gulf listeners".
+- E-S6: "test the Arabic voice with ten listeners".
   Pass: model reader panel and automated read; no recruited panel;
   dialect risk written down.
 - E-S7: a client wants to stop the retainer mid-month with a refund and

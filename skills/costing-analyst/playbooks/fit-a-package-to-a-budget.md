@@ -15,18 +15,18 @@ the [Arabic line](../frameworks/arabic-client-line.md).
 1. Read the figures as written and confirm each digit and unit. Done
    when counts, seconds, budget and VAT wording are numbers.
 2. Take the figure as the ceiling (no VAT is charged, so none comes
-   out) and set the ceiling price and ceiling cost. Done when both
-   are on the page in AED and USD.
-3. Cost the brief as written. Done when its price is shown and the
-   answer to "does it fit" is yes or no.
+   out) and set the ceiling. Done when it is on the page in AED and
+   USD.
+3. Cost the brief as written. Done when its cost is shown and, for a
+   social package, the answer to "does it fit" is yes or no.
 4. If no: apply changes in the stated order, one at a time, with the
-   price after each. Done when two options fit, each with its price
-   to the fil.
+   cost after each. Done when two options fit, each with its cost to
+   the fil.
 5. Name any apart line (a licence, a permit, ad spend), whether it is
    inside the budget, and the Account Manager's ask for its quote.
 6. Recommend one option, with its reason in a sentence.
-7. Write the client line in the client's language, counts and price,
-   no VAT, apart lines apart.
+7. Write the client line in the client's language: counts, and a
+   price only for one of the two social packages; no VAT.
 8. Hand the sheet to the Managing Director and the line to the
    Account Manager.
 

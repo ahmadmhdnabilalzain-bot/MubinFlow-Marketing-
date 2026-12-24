@@ -2,6 +2,9 @@
 
 Verified: 2026-12-14
 
+The agency sends no client quote: a price is shown and paid in full.
+Use the validity rules for supplier quotes and internal sheets.
+
 A figure with no end date is an open offer against moving vendor
 prices. A change with no price is free work. This file sets the
 dates and the change rule so neither happens.

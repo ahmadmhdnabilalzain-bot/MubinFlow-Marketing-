@@ -81,10 +81,9 @@ the estimate from the host. Standards: `frameworks/studio-standards.md`.
     never writes "approved" on a card it did not receive. Done when
     the slot exists or the line says "online only".
 12. Plan the delivery: social versions at the delivery profile's best
-    size; a cinema file only when the client's brief asks in writing,
-    as a DCP-ready master: 2K or 4K, Flat or Scope, 24 fps, JPEG 2000
-    picture with 24-bit PCM audio [S4][S5]. The package itself is the
-    Film Editor's. Done when each file has a size and a recipient.
+    size. No DCP, 2K or 4K package is made (5ay): a cinema buyer gets a
+    1920-wide, 24 fps file with 24-bit PCM audio, to the buyer's sheet.
+    Done when each file has a size and a recipient.
 13. Score the plan, list the rights and send it to review and to the
     Creative Director. Done when the plan score and the rights table
     are in the plan.

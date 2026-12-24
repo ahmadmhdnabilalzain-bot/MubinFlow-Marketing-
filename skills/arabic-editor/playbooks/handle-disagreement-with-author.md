@@ -103,4 +103,4 @@ Verified: 2026-12-14.
 - A rule the sheet is silent on: an entry request. Why not a ruling:
   a ruling that is not recorded is argued again.
 - The editor's evidence is its own reading and the Arabic gate (4me) has run:
-  the check's result stands. Why: the editor cannot hear a Gulf ear.
+  the check's result stands. Why: the editor has no Gulf ear of its own.

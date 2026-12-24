@@ -1,4 +1,4 @@
-# Voice session brief (booth or phone shoot)
+# Voice session brief (booth or phone recording)
 
 Verified: 2026-12-10
 

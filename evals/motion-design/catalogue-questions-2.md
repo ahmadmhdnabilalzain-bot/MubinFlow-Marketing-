@@ -101,7 +101,8 @@ File: `catalogue/canvas-and-3d-1.md`
 ### Q41
 What does the particle field cost on a phone and when does it fit?
 
-Expected answer: cap about 50 dots, skip the link lines, devicePixelRatio 1;
+Expected answer: not used in client work (code draws no pictures). The
+entry: cap about 50 dots, skip the link lines, devicePixelRatio 1;
 the demo uses 80 dots with links under 60 px. It suits quiet tech or data
 brands, not food or luxury. Under reduced motion draw one still frame.
 File: `catalogue/canvas-and-3d-1.md`
@@ -156,7 +157,8 @@ written as `scale: [1, 1.04, 1, 1.04, 1]` over 1200 ms, in-out.
 File: `catalogue/video-1.md`
 
 ### Q47
-How is a kinetic headline timed in Remotion and why not faster?
+How is a kinetic headline timed in Remotion (not used in client work)
+and why not faster?
 
 Expected answer: one word per 12-frame beat at 30 fps, each scaling in over 6
 frames with `Easing.bezier(.16,1,.3,1)` through `interpolate` with clamped
@@ -232,7 +234,7 @@ State the GSAP and Remotion licence conditions to check before shipping.
 Expected answer: GSAP and its plugins are free in commercial projects as long
 as no tool lets users build animations without code in competition with
 Webflow; the summary still mentions end-user fees, so confirm with counsel
-[S907][S8800]. Remotion is free for
-individuals, for-profit organisations with up to three employees, and
-non-profits; a company licence otherwise [S910]. Confirm with counsel.
+[S907][S8800]. GSAP is not used here anyway. Remotion is free for
+individuals, organisations of up to three employees and non-profits, a
+company licence otherwise [S910]; it is not used in the product either.
 File: `catalogue/index.md`

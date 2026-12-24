@@ -23,8 +23,9 @@ starts).
    memory]. Done when the size is drawn on the sheet yield
    (`print-checks.mjs fit`; A5 at 3 mm bleed gave 4-up on 320 x 450).
 3. Binding, with the book fixed by page count:
-   - Stitched (saddle): up to about 64 pages, flat opening poor, a
-     multiple of 4 pages [S5224] [S5226]; fits a slim planner.
+   - Stitched (saddle): up to 48 pages, above that as the printer
+     confirms [judgment] (machine limit about 64 [S5224]); a multiple of
+     4 pages [S5226]; flat opening poor; fits a slim planner.
    - Perfect bound (glued spine): even page count; spine = pages / 2 x
      leaf caliper plus cover [S5224] [S5225]; a hard-use book can
      crack: ask for PUR glue [judgment].

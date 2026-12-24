@@ -5,36 +5,35 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-37 commits touched the pool's map, scope, cards or door in the last day:
-- Igloo study to the deeper level: shot by shot, figures, controls
-- Igloo study in full (21 points), linked from the library index
-- One Lando Norris study in the pool: study-a's full one
-- Studies of igloo.inc and landonorris.com, filed in the pool
-- The pool must hold all a top UAE agency knows (LEDGER 5ak) [skip ci]
-- Every study answers the full list, is kept and checked twice (LEDGER 5aj)
-  [skip ci]
-- All motion runs at 30 to 60 frames a second (LEDGER 5ai) [skip ci]
-- The study wins over the pool (LEDGER 5ah) [skip ci]
-- The study of the owner's references comes first (LEDGER 5ag)
-- The owner's minimum bar per sector (LEDGER 5af), study and 3D scene briefs
-- No date presses the work (LEDGER 5ae); second wave and whole-order briefs
-- Regenerate the pool, register and gap index after the joins
+16 commits touched the pool's map, scope, cards or door in the last day:
+- Ledger 5ax: the owner's film and motion-graphics guide; brief
+- Fix generated records and router lines for the video sources
+- Ledger 5aw: each model's whole maker guide in the pool; brief
+- Ledger 5av: a face close-up goes to Happy Wan
+- Ledger 5au: a film is audited shot by shot or not watched [skip ci]
+- Ledger 5at and brief: a film is prepared before any request
+- Ledger 5as: people must pass for real with an ordinary viewer [skip ci]
+- Ledger 5ar: his 21 films are the bar for our films
+- Ledger 5aq: the chat record keeps the competitor he named
+- Take what we lacked from three video sources (LEDGER 5ap)
+- Three video sources are taken into the pool (LEDGER 5ap) [skip ci]
+- Logo pictures keep their space; the pack standard is craft, not a rule
 
 Ingest journal: 716 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4931 sources, 27718 KB.
+4941 sources, 27773 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 32 | 282 KB |
-| craft | 1736 | 11052 KB |
+| rules | 32 | 283 KB |
+| craft | 1745 | 11096 KB |
 | taste | 95 | 309 KB |
-| studies | 2765 | 14368 KB |
-| review-bar | 242 | 1292 KB |
-| order-steps | 61 | 416 KB |
+| studies | 2766 | 14377 KB |
+| review-bar | 242 | 1291 KB |
+| order-steps | 61 | 417 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -45,10 +44,10 @@ Ingest journal: 716 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1787 sources (10668 KB) are common to every service and copied into this one;
-2384 (12457 KB) are shared with some services; 760 (4593 KB) are this
+1795 sources (10713 KB) are common to every service and copied into this one;
+2384 (12453 KB) are shared with some services; 762 (4608 KB) are this
 service's own.
-- docs/standards/judge-standards.md (161 KB)
+- docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (73 KB)
@@ -66,11 +65,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 471 KB | 120660 |
-| review | 291 KB | 74596 |
-| plan | 256 KB | 65487 |
-| study | 609 KB | 155962 |
-| all | 248 KB | 63570 |
+| make | 474 KB | 121230 |
+| review | 292 KB | 74839 |
+| plan | 257 KB | 65728 |
+| study | 611 KB | 156397 |
+| all | 249 KB | 63812 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 406206 | 101552 |
+| stable door prefix (cached) | 408201 | 102050 |
 | pack list after it | 462 | 116 |
 
 By size, 93.7 per cent of a call is the stable prefix, which a warm call reads

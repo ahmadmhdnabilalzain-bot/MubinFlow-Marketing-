@@ -36,7 +36,7 @@ count it as "no".
 
 Read when asked "is it safe to use", to "test the phrase", to "move to
 amber" or to "poll Gulf readers". The reader panel is automated: a run
-of model readers set to Gulf, Levantine and Egyptian readers, plus a
+of model readers set to Gulf readers, plus a
 word-list script, plus a dated read of public first-use text for the
 phrase. No panel of people is recruited, and nothing waits for one.
 

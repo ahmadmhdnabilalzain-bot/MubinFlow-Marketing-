@@ -62,8 +62,9 @@ variable), quantities, the sign-off person, the stock and process from
    [finishes](finishes-reference.md)). Done when the
    signature area is not laminated.
 8. Digital twin: a PDF certificate for email, with the name as live text
-   and the code as a QR. Done when the QR scans from the printout on two
-   phones (see [vCard and QR](../../playbooks/make-the-vcard-and-qr.md)).
+   and the code as a QR. Done when the QR decodes in code from the rendered
+   proof and the client has scanned it, else "not checked" (see [vCard and
+   QR](../../playbooks/make-the-vcard-and-qr.md)).
 9. Proof three samples, not one: the longest name, an Arabic name, and a
    first and last serial. Done when each is signed.
 
@@ -82,7 +83,7 @@ variable), quantities, the sign-off person, the stock and process from
 Every name fits by rule; Arabic read-back passed; codes random with a
 check character; terms in the client's words; no claim of accreditation,
 legal effect or regulator acceptance; the signature area unlaminated;
-QR scans.
+QR decodes.
 
 ## Choosing
 

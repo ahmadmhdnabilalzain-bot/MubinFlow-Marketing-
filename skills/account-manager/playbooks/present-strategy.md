@@ -1,5 +1,8 @@
 # Playbook: present a strategy or body of work and win client approval
 
+We present nothing live: the plan goes to the client's app as a written memo
+with the decision asked there; reminders every 24 hours, no calls.
+
 ## Trigger
 
 A `marketing-strategy` you have signed off (or a later strategy artifact such as

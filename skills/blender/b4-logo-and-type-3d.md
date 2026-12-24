@@ -129,7 +129,7 @@ parameter profiles (clean, restrained, elastic) [S824].
   format does not mean the alpha is lost [S19011]. Check alpha by
   decoding with `libvpx-vp9`, not by the pixel format.
 - Over a colour for a quick check:
-  `ffmpeg -f lavfi -i color=0x101014:s=1080x1080:r=24 -c:v libvpx-vp9
+  `ffmpeg -f lavfi -i color=0x101014:s=1080x1080:r=30 -c:v libvpx-vp9
   -i sting.webm -filter_complex "[0][1]overlay=shortest=1"
   -c:v libx264 -crf 18 -pix_fmt yuv420p out.mp4` [S823].
 - Mix sound last (`sound-in-blender.md`); FFmpeg guide:
@@ -139,7 +139,7 @@ parameter profiles (clean, restrained, elastic) [S824].
 
 Prices and the formula: `render-engines-and-cost.md`.
 
-- EEVEE sting: 5 s at 24 fps is 120 frames; at 1.5 s a frame, 0.05 h,
+- EEVEE sting: 4 s at 30 fps is 120 frames; at 1.5 s a frame, 0.05 h,
   USD 0.06 on an L40S [S23][judgment]; the figure is tiny. The real
   cost is the number of revisions, so lock the identity (section 3)
   before rendering variants.

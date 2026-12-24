@@ -6,13 +6,16 @@ shader distortion, image hover warp.
 Verified: 2026-12-13
 Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
+Code draws no pictures: the shapes and textures in these snippets are
+test stand-ins. A real piece takes the client's or generated artwork.
+
 When you need one of these, read from its line:
-- noise gradient background: line 17
-- turntable with drag orbit: line 67
-- depth layers follow cursor: line 105
-- burst on success: line 138
-- svg path morph: line 170
-- cursor follower: line 197
+- noise gradient background: line 20
+- turntable with drag orbit: line 70
+- depth layers follow cursor: line 108
+- burst on success: line 141
+- svg path morph: line 173
+- cursor follower: line 200
 
 ## 70. Noise gradient background
 
@@ -140,6 +143,8 @@ const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
 ```
 
 ## 73. Burst on success
+
+**Not used in client work:** a burst of pieces is a picture drawn by code.
 
 - Looks: Thirty small pieces fly out of the button once and fall away.
 - Fits: A completed booking or order; once per action.

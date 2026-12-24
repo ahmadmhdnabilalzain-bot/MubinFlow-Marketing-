@@ -43,7 +43,7 @@ arranged, and that those who own benefits accept them [S6513].
    retention follows the contract; the agency's adviser confirms.
 5. Hand over to run: the access list, the asset library, the
    documentation, the open-issue list, the renewal dates (domain,
-   hosting, licences, music, stock, permits), the support terms, the
+   hosting: the client's own), licences, music, stock, permits, the
    benefit reading date and its owner. The receiver signs that they
    have it.
 6. Archive: store the signed scope, changes, approvals, decision log,

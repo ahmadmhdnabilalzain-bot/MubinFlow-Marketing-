@@ -1,5 +1,8 @@
 # Vocal, hit and trending music
 
+Note (2026-12-24): dated study. No generated music goes into a client piece
+until the plan that covers agency use is in place.
+
 Verdict: **Route with a limit**
 
 Gap code: G14 (`capability-gaps-2.md`). No media was generated for this note:

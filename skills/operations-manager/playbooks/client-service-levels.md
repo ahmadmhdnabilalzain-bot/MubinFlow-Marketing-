@@ -34,8 +34,8 @@ aspiration, not an SLA [S83].
    (see [uae-market](../../uae-market/SKILL.md) working-week and
    calendar files). Outside hours the clock stops, except Severity 1.
    Done when a client can tell whether their 11 p.m. message is inside.
-2. **Channels.** One front door per kind: requests to the project tool
-   or one email address; urgent to one named WhatsApp number; nothing
+2. **Channels.** One front door: the client's inbox, with a note to the
+   sign-up email. No WhatsApp messages from us, no calls; nothing
    decided in a side chat. Done when each channel says what it is for.
 3. **Triage tiers** (starting values [judgment]; calibrate on three
    months of the log):
@@ -58,13 +58,15 @@ aspiration, not an SLA [S83].
    [flow metrics](../frameworks/flow-metrics.md)), never from hope. Use
    the 85th percentile, not the mean, so 85 times in 100 the promise is
    kept [judgment].
-5. **Client-side duties.** Approval within two working days (the
-   agency standard), one named approver per deliverable, a deputy for
-   leave. Pause the resolution clock while the agency waits on the
-   client [S83]; show the paused time in the report. Fallback after
-   two working days: reminder on day 2, sponsor on day 3. "Deemed
-   approval" only if the contract says so, and never for a medical,
-   financial or legal claim (see [quality system](quality-system.md)).
+5. **Client-side duties.** One named approver per deliverable, a
+   deputy for leave. Social content is approved by 48 hours of silence
+   after the preview email (reminder at 24); a video script has 2 UAE
+   working days. A regulated client is never approved by silence: its
+   own yes is needed. A brief, website, logo or payment is never
+   approved by silence: one email reminder every 24 hours, after 7 days
+   ask what is wrong, after about a month the case closes. Pause the
+   resolution clock while waiting on the client [S83]; show the paused
+   time in the report.
 6. **Escalation path.** Named person and named backup at each level:
 
    - Level 1, the specialist or agent owner: at once.
@@ -74,8 +76,7 @@ aspiration, not an SLA [S83].
    - Level 4, the Managing Director: 200 per cent, any tier 1, any
      client threat to leave.
 
-   Done when every name has a phone number and a backup, and a leave
-   week does not break the path.
+   Done when every level names an agent and a backup.
 7. **Sign-off.** Managing Director signs; the account manager presents;
    the sheet is attached to the `onboarding-pack`. Done when the project
    manager schedules to it.
@@ -99,9 +100,8 @@ Monthly, per client, from the log:
   (see [continuous improvement](../frameworks/continuous-improvement.md))
   and, if capacity is the cause, a capacity fix before the next signing.
 - Remedies are in the contract only. We offer no credit or discount
-  (4ch, 4qr): a miss is redone within the two rounds, or priced
-  as a new order, the owner's price. Operations prices; the Managing
-  Director decides.
+  (4ch, 4qr): a miss of ours is redone at no charge; a new direction is a
+  new order the client places and pays first.
 
 ## Set each target from the log, and name its attainment
 
@@ -146,12 +146,11 @@ A target and the percentile it came from are one number. State both.
 ## What we refuse to offer: a credit clause, and the cost of one
 
 We offer no credit, no discount and no refund for a service miss (4ch,
-4qr). A service miss is cured by redoing the work within the two rounds (4qr),
-or priced as a new order when it is a new
-direction; the price is the owner's fixed price. The arithmetic below
-shows why a buyer's credit clause is declined: it is a cost line that
-Operations prices from the log so the Managing Director can say no with
-numbers. Counsel reads any clause a buyer proposes.
+4qr). A miss of ours is cured by redoing the work; a new direction is a
+new order (4qr). The arithmetic below shows why a buyer's credit clause
+is declined: it is a cost line that Operations works out from the log so
+the Managing Director can say no with numbers. Counsel reads any clause a
+buyer proposes.
 
 - Expected misses a month = volume a month x (1 - attainment). Tier 3:
   46 over three months is 15.3 a month; at 85 per cent about 2.3
@@ -160,13 +159,11 @@ numbers. Counsel reads any clause a buyer proposes.
   is AED 5,500; 2.3 x 5,500 is about AED 12,800 a month: 23 per cent
   of the fee. At a 48 per cent delivery margin, margin is AED 26,400, so
   the credit takes about half of it.
-- Do not propose a cap or a credit. The remedy is the redo inside the two rounds
-  (4qr), or a new order priced at the owner's price. No
-  credit or discount. A clause a buyer insists on, and any wording that
-  the Arabic text prevails, goes to counsel [S83].
+- Do not propose a cap or a credit. A clause a buyer insists on, and any
+  wording that the Arabic text prevails, goes to counsel [S83].
 - Never write "guarantee", "99.9 per cent" or "no cap". 99.9 per cent
   availability of a 30-day month is about 43 minutes of failure a month,
-  which a people-and-agents service cannot promise [S88].
+  which this service cannot promise [S88].
 - Also price the target against the margin: a clause that costs more
   than the month's margin is declined.
 
@@ -176,10 +173,11 @@ the [Manar example](../examples/service-levels-manar.md).
 
 ## Worked example (Sahaab Skin Clinic)
 
-Faisal complains approvals take 6 days. Sheet agreed: approvals within
-2 working days by Dr Reem or her named deputy; medical claims always
-reviewed by a doctor; reviews in two windows a week (Tuesday and
-Thursday); tier 2 for any post due within 48 hours.
+Faisal complains approvals take 6 days. The clinic is regulated, so
+nothing is approved by silence. Sheet agreed: a target of 2 working days
+for the clinic's own yes, from Dr Reem or her named deputy; medical
+claims always reviewed by a doctor; reviews in two windows a week
+(Tuesday and Thursday); tier 2 for any post due within 48 hours.
 
 November log, 14 posts: median approval 3.5 working days before the
 change; after two windows, 2 days, 85th percentile 3 days; attainment

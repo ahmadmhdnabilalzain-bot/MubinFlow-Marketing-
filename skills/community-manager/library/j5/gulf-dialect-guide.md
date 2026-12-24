@@ -50,8 +50,8 @@ personal data. See [digits and bidi](../../../uae-market/digits-and-bidi.md).
 
 - Word lists fit abuse in a known spelling; they fail on Arabizi
   variants. Add variants after each sample.
-- A human Arabic reader fits any item that decides a hide, a block
-  or a level 3.
+- The Arabic gate (4me) reads any item that decides a hide, a block
+  or a level 3. No person of ours reads; none is claimed.
 - A model reading fits first sorting; spot-check 30 items a week
   ([coding](comment-coding.md)).
 

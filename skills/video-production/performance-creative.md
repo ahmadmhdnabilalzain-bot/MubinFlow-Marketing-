@@ -76,8 +76,9 @@ or structure repeats more than twice [judgment].
 No platform publishes the right number, so size it by what the budget
 can read and what the team can make [judgment]:
 
-1. **Test budget**: set aside about a quarter of monthly media for new
-   concepts; the rest runs proven concepts [judgment].
+1. **Test budget**: set aside 10 to 15 per cent of monthly media (20 if
+   the account is new) for new concepts; the rest runs proven concepts
+   [judgment].
 2. **Floor per concept**: each concept needs enough spend in the test
    window to expect a readable result. Use about five times the
    target cost per result, per concept, per week [judgment]. Rank
@@ -87,12 +88,11 @@ can read and what the team can make [judgment]:
    floor, rounded down, then capped by what one shoot day can make.
 4. Done when the plan states the number, the floor and the cap.
 
-Worked example, Rimal Roastery: media AED 35,000 a month; test share
-about AED 8,750; one-week window about AED 2,020. Target cost per
+Worked example, Rimal Roastery: media AED 35,000 a month; test share 10 to 15
+per cent, about AED 5,250; one-week window about AED 1,210. Target cost per
 order with a blended return of 4 is about AED 34.50 (138 divided by 4).
-Floor per concept per week about AED 172. The budget supports eleven
-concepts; one shoot day supports six to eight, so the batch is eight.
-When the cap binds, the fix is a second shoot day or generated
+Floor per concept per week about AED 172, so the budget reads seven
+concepts and the batch is seven. When the batch cap binds, add generated
 concepts (see below), not thinner spend per concept.
 
 If the account cannot buy even three readable concepts a month, run

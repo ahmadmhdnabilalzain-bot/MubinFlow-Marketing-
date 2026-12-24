@@ -1,0 +1,19 @@
+Scene route at 24 frames a second, real render, 2026-12-24.
+
+Command (in packages/studio, after `npm run assets`):
+  npx tsx src/scenes/cli.ts tests/scenes/sample --mode final \
+    --out <folder> --fps 24
+
+Route result: ok true, refusals [], warnings [], jumps [].
+  frames 96, 1920x1080, fps 24, seconds 4, bytes 1291382
+  loudness integrated -13.6 LUFS, true peak -5.2 dBTP
+
+ffprobe of final.mp4:
+  video 1920x1080 r_frame_rate=24/1 avg_frame_rate=24/1
+        nb_frames=96 duration=4.000000
+  audio duration=4.000000
+Distinct decoded frames (ffmpeg framemd5): 96 of 96.
+
+Unit test: tests/scene-fps.test.ts failed before the change
+("expected 60 to be 24") and passes after. Studio scene tests and
+this one: 6 files, 40 tests passed. Studio typecheck passed.

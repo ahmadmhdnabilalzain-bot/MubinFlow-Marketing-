@@ -838,8 +838,11 @@
 {
 "id": "womens-dress",
 "question": "What does a woman in national dress wear?",
-"answer": ["Abaya, with or without shayla, as the casting brief", "says."],
-"condition": "Sector and brand may ask for the shayla.",
+"answer": [
+"On a client's own Emirati people, as they dress. A",
+"generated woman wears no Emirati abaya or shayla."
+],
+"condition": "Modern modest dress for generated women.",
 "authority": [{"by": "emirates-dress-settings.md"}],
 "date": "2026-12-23",
 "places": [
@@ -1352,20 +1355,19 @@
 "promotion?"
 ],
 "answer": [
-"Not until the official rule is read or the client",
-"confirms casting in writing: a press report says the",
-"dress is reserved for Emirati citizens in advertising,",
-"and a generated person has no citizenship."
+"No. No generated person wears the kandura, ghutra and",
+"agal, or the Emirati abaya and shayla, or is presented",
+"as Emirati, in any piece."
 ],
 "condition": [
-"Press report only (Khaleej Times, 2026-09-30); no",
-"official page was found on 2026-12-24. Editorial and",
-"everyday scenes are not covered."
+"A client may supply their own Emirati people. No text was",
+"found that covers generated people: this strict reading is",
+"ours until one is."
 ],
 "authority": [
 {
-"by": "press",
-"source": "S30 in creative-director sources",
+"by": "lead ruling",
+"source": "org/settled/README.md, Emirati national dress",
 "read": "2026-12-24"
 }
 ],
@@ -1401,15 +1403,7 @@
 "says": "Kandura is an allowed dress.",
 "becomes": "Same as above."
 }
-],
-"ownerDecision": {
-"a": "packs and code put generated men in a kandura",
-"b": ["press report: reserved for Emirati citizens in promotion"],
-"recommend": [
-"No generated kandura in promotions until the official",
-"rule is read."
 ]
-}
 }
 ]
 }

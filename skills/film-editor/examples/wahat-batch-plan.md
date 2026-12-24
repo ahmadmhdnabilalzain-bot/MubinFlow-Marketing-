@@ -1,8 +1,8 @@
 # Worked example: a sale film made from a sheet
 
 Client: Wahat Furniture (invented), a weekend sale. One locked hero
-template, 432 frames (18 s at 24 fps); the price card is frames 360 to
-431, 72 frames. The sheet has 30 rows, each in Arabic and English and in
+template, 432 frames (18 s at 24 fps); the price card is frames 288 to
+431, 144 frames. The sheet has 30 rows, each in Arabic and English and in
 9:16, 1:1 and 4:5. Method:
 [batch from a template](../playbooks/batch-from-a-template.md).
 
@@ -20,21 +20,22 @@ packshot_id (real), hold, ratio, language, version. Names:
 
 ## 3. The hold rule
 
-Hold = 0.3 s plus 0.3 s a word (Arabic) or 0.25 (English), plus 12 frames
-for a number; the card is 72 frames.
+It is a price card, so it takes the longer sum: counted characters / 17,
+plus 2 s to recognise it, plus 2 s for the price. The card is 144 frames
+(6 s), so up to 34 characters fit. [judgment]
 
-- Arabic, name 4 words plus "من ٤٩٩ د.إ" (3 words) = 7 words: 0.3 + 2.1
-  = 2.4 s = 58 frames, + 12 = 70. Fits, 2 frames to spare.
-- Arabic, 5-word name plus 3 = 8 words: 2.7 s = 65, + 12 = 77. Over by 5.
-  Not shortened to fit: the name goes to the `copywriter` for four
-  words, or the template card is lengthened in a new version.
-- English, 8 words: 0.3 + 2.0 = 2.3 s = 56, + 12 = 68. Fits.
+- Arabic, name and price 30 characters: 30 / 17 + 4 = 5.8 s, 139 frames.
+  Fits.
+- Arabic, a 5-word name and price, 41 characters: 6.4 s, 154 frames. Over
+  by 10. Not shortened to fit: the name goes to the `copywriter` for four
+  words, or the template card is lengthened in a new version. [judgment]
+- English, 33 characters: 5.9 s, 143 frames. Fits.
 
 ## 4. Rows with faults
 
 | Row | Fact | What happens |
 |---|---|---|
-| 5 | Arabic hold 77 over 72 | held; copy shortened |
+| 5 | Arabic hold 154 over 144 | held; copy shortened |
 | 11 | price 880, was-price 640 | data error; held |
 | 19 | price 450, was 600, sheet says 40% | computed 25%; held |
 | 27 | packshot is a generated image, handle bends | real packshot asked |
@@ -58,7 +59,7 @@ None sampled. Frame count 432 and rate 24 fps; size 1080 x 1920, 1080 x
 sheet; the safe zone per ratio; no flash; loudness against the
 platform's delivery spec; a SHA-256 manifest
 and a report per file. A failed file is not shipped. Arabic lines are
-`automated check`, then the `arabic-editor` and `gulf-reader` routes.
+`automated check`, then the `arabic-editor` and the Arabic gate (4me).
 
 ## 7. To the Director
 

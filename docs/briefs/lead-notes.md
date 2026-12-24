@@ -32,6 +32,16 @@ it true at every handover (LEDGER 4zr).
 - After each round of visits check that no rented machine still runs.
 - About 19 cloud sessions run at once: above that, archive one first.
 
+## Line audit (5bg)
+
+- A reader's "0 faults" is a claim: re-read one long clean file per unit.
+  Both first tries missed something that way.
+- Rows: faults column a number, the faults file names full paths, every
+  last column its own. `check` before and after the join (a mended file's
+  hash only matches after it).
+- Study answers can be invented: compare them with data.json and the
+  caption, and look at the tokens in.
+
 ## Commands
 
 - Website run (unset TMPDIR first): NODE_USE_ENV_PROXY=1,

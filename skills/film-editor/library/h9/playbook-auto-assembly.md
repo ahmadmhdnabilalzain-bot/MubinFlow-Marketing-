@@ -4,7 +4,7 @@ Verified: 2026-12-14
 
 Brief to hand-in. Use it when a long source (an event recording, a
 supplied library, a generated batch) must become a shot list and a first
-assembly for a person to refine.
+assembly to refine.
 
 ## Brief
 
@@ -18,7 +18,7 @@ count wanted; what to drop (black, slates, repeats); who checks the list.
 2. Detect shots with the detector chosen in
    [scene detection](scene-and-shot-detection.md); write frame numbers.
 3. Make a contact sheet, one frame per shot, with the shot number.
-4. A person strikes false cuts and marks dissolves as ranges.
+4. Look at the sheet; strike false cuts and mark dissolves as ranges.
 5. Rank shots by the brief (length, loudness, face share) with a script;
    write the picks as an `.otio` timeline or an EDL.
 6. Render a draft and watch it once through.
@@ -45,7 +45,7 @@ detector and its threshold in the note.
 Falcon Stone Interiors, a Sharjah fit-out firm, supplies a 20 minute
 walk-through of a villa with 60 clips on one file. The editor ran
 `ContentDetector` with a minimum of 2 s at 25 fps and got 71 scenes; the
-sheet showed 9 false cuts at light flicker, which the person struck,
+sheet showed 9 false cuts at light flicker, which the editor struck,
 leaving 62. A script picked the 12 longest steady shots, 2 to 5 s each,
 for a 45 s film; the first draft ran 44 s. A dissolve between two rooms
 was logged as a range of 25 frames, not as a cut.

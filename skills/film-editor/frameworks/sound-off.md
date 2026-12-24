@@ -9,7 +9,7 @@ variants file); this file is the editor's test and its limits.
 
 ## Why
 
-Many short vertical films are seen with the sound off [unverified].
+Many short vertical films are seen with the sound off [judgment].
 TikTok lists sound or music among its basics and asks for captions or text
 overlays to give an ad context [S2]. Treat both as true: a film must work
 silent and be better with sound.

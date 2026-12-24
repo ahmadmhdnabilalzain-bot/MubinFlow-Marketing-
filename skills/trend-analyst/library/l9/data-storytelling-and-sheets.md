@@ -46,9 +46,9 @@ No paid tool needed; any sheet or script reads CSV.
 3. Check sheet: floor test, ratio rule, z-score, same-weekday
    baseline, the verdict text.
 4. Log: each change to the term list with the date.
-5. Cross-check by script: save the series as JSON and run
-   `node skills/trend-analyst/scripts/check-trend-signal.mjs file`;
-   the sheet and the script must agree on the verdict.
+5. Cross-check: save the series as JSON; the check runs on your text
+   (`scripts/check-trend-signal.mjs`); the sheet and the check must
+   agree on the verdict.
 
 Own run on 2026-12-14: the same invented series gave the same ratio
 (1.44) in a hand calculation and in the script. Not run: a live

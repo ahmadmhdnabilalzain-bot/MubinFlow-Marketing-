@@ -13,7 +13,7 @@ signed data sheet only, never from a pattern.
 
 ## Contracting and construction (CON)
 
-### CON-1 Capability ledger (PB, 32 to 40 pp)
+### CON-1 Capability ledger (stitched or PB as printed, 32 to 40 pp)
 - Grid: A4 portrait, 12 columns, one wide text column and a narrow side
   rail for figures; project sheets at the back repeat one table.
 - Cover: one site photograph the client owns, name and one line below.
@@ -136,8 +136,7 @@ signed data sheet only, never from a pattern.
 - Paper, finish: 120 gsm uncoated recycled stock, saddle stitch.
 - Arabic: A1; even eight pages, same sequence reversed.
 - Print: P3. Says: a measured approach. Not when: nothing is measured.
--
-  Seen: no page; our own judgment [judgment].
+- Seen: no page; our own judgment [judgment].
 
 [fig]: https://www.figma.com/resource-library/brochure-examples/
 [bp]: https://brandpacks.com/best-company-profile-templates-for-indesign/

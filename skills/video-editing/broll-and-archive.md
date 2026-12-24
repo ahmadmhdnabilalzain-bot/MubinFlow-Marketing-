@@ -1,7 +1,7 @@
 # B-roll and archive footage
 
-Read when covering narration or an interview with other footage, using
-stock, or reusing archive material. Cutaway craft is in cutting-craft.md;
+Read when covering narration or an interview with other footage, or
+reusing archive material. Cutaway craft is in cutting-craft.md;
 shot coverage is in choosing-takes.md; licences and consent are homes in
 video-production (`ugc-and-rights.md`, `permits-and-consent.md`) and the
 [compliance](../compliance/SKILL.md) pack. Inputs: transcript (1), frames
@@ -14,21 +14,24 @@ Procedure; done when every cutaway has a row in the cutaway log.
 1. **Extract what each line names.** From the transcript, list the thing,
    place, quantity, time and action each line states ("we roast in Al Quoz
    on Mondays": a roaster, the place, a Monday).
-2. **Find footage that shows exactly that.** Prefer the client's own
-   footage over stock. Check each candidate frame (input 2) against the
-   line: is the subject the one named, in the place named, in the quantity
-   named?
+2. **Find footage that shows exactly that.** The client's own footage, or
+   a generated shot; no stock footage. Check each candidate frame (input 2)
+   against the line: is the subject the one named, in the place named, in the
+   quantity named?
 3. **Reject contradictions.** A cutaway that shows something other than the
    words claim (a stock skyline for "our Dubai kitchen", ten staff for "a
    two-person team", an unrelated product) is a misleading claim in
    picture. Reject it even if it looks better.
 4. **Match to the host shot** (below).
 5. **Log it**: line (words and timecode), cutaway id, source (client,
-   stock, archive), what it shows, why it fits, licence id. `viewer-or-check`
-   for whether it reads as accurate in motion.
+   generated, archive), what it shows, why it fits, licence id.
+   `viewer-or-check` for whether it reads as accurate in motion.
 Done when no cutaway shows something the words do not say.
 
 ## Unrelated or repeated stock
+
+We add no stock of our own; these checks are for clips the client
+supplies or a cut the client already made.
 
 - Every cutaway earns a role: it carries a fact, a feeling or a
   transition. A shot that does none is cut.

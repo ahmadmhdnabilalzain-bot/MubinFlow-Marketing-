@@ -1,5 +1,7 @@
 # Cross-cultural client teams
 
+Our channel is the app inbox and email; no WhatsApp or calls with clients.
+
 Verified: 2026-12-13
 
 Read when a client team mixes Gulf, South Asian, Western and Levant

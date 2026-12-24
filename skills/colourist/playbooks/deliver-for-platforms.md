@@ -30,7 +30,8 @@ for each placement, the master's probe output.
 ## Decision points
 
 - Destination wants HDR: only with an HDR master, metadata and a
-  person's check [S4]. Otherwise decline and say why.
+  measured check on an HDR display model [S4] [judgment]. Otherwise
+  decline and say why. No person checks it.
 - Safe area covers a key colour (a brand bar under a caption): ask the
   Film Editor to move it, not the grade.
 - Two destinations disagree (a web hero and a phone short): one grade;

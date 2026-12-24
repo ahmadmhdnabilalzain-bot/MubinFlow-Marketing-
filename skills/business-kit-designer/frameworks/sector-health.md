@@ -40,9 +40,9 @@ the client has not shown.
 
 ## Layout notes
 
-- Doctor pages repeat a structure: photo, name and title in both
+- Doctor pages repeat a structure: photo, name and title in the chosen
   languages, specialty, languages spoken. Build once.
-- The Arabic edition for patients is complete and in plain Modern
+- Where Arabic was chosen, the patient edition is complete and in plain Modern
   Standard Arabic; every medical term passes the attested-usage check.
 - A "book now" QR and WhatsApp number: confirm the destination and who
   answers messages, so a patient is not left waiting.

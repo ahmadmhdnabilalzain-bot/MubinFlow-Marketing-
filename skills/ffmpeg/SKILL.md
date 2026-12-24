@@ -66,8 +66,15 @@ route ([motion-design](../motion-design/SKILL.md)); Blender finishing
    frame-rate.md).
 9. Fail loudly: `-v warning`, check the exit code, keep the log and
    the exact command with the output (headless-at-scale.md).
-10. The agent reports measures and names what a viewer or listener
-    must still judge (judging-an-ffmpeg-output.md).
+10. The agent reports measures and names what a reviewing agent must
+    still judge; no step waits for a person
+    (judging-an-ffmpeg-output.md). "A viewer" in this pack means a
+    reviewing agent.
+11. House film rules [judgment]: films are 1080p or 720p, nothing past
+    1920 wide, no generation upscaler (a plain resize of 720p to 1080p
+    is allowed); 24 fps for a cinematic film, 30 to 60 new frames a
+    second for all other movement; no broadcast or cinema master is
+    made. Client footage may be larger to crop from.
 
 ## Definition of done
 

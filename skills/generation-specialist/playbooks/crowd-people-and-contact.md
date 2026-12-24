@@ -13,7 +13,7 @@ Gap G17; route file `docs/benchmarks/routes/g17-*.md`. Built on
 
 ## Inputs
 
-One sheet for each generated character, each with its identity id; the shot
+One sheet for each generated character, each with its reference ids; the shot
 list from the production plan; where a crowd is needed, a clip from the
 client with its licence row. All people are generated
 characters; no real person is shown without the consent rows.

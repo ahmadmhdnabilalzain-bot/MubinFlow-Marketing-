@@ -42,8 +42,9 @@ reports, brochures and kits. Photography rights and likeness are in
 
 ## When to depart
 
-- Client has no photography: a shoot is held (4so); use a Nano Banana
-  3 picture only with disclosure, per the pack's media rules.
+- Client has no photography: we sell no shoot. Ask for the client's own
+  pictures, or make one with Nano Banana 3, Flux 3.1 or Muse Image 2
+  with disclosure, never a person shown as their staff.
 - Low-res archive picture the client insists on: print it small, in a
   tint panel, with the date and a note.
 

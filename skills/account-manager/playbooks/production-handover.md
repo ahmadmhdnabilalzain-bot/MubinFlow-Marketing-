@@ -1,5 +1,7 @@
 # Playbook: production hand-over and asset delivery
 
+We book no outdoor or other media: the outdoor booking steps are advice only.
+
 Verified: 2026-12-10.
 
 ## When to use, and when not

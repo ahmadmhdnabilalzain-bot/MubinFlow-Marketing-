@@ -71,3 +71,14 @@ test('an unknown kind and a repeated id fail', () => {
   assert.match(mistakeProblems({ mistakes: [a, a] }, root).join(),
     /used twice/);
 });
+
+test('planted fault: an agent that does not exist fails', () => {
+  const m = first(); m.agent = 'lead, web-designer';
+  assert.match(mistakeProblems(with1(m), root).join(),
+    /no agent called web-designer/);
+});
+
+test('planted fault: a fix file listed twice fails', () => {
+  const m = first(); m.fix = [m.fix[0], m.fix[0]];
+  assert.match(mistakeProblems(with1(m), root).join(), /listed twice/);
+});

@@ -1315,12 +1315,11 @@
  },
  {
   "id": "5ap",
-  "class": "fact",
+  "class": "rule",
   "grade": "enforced",
   "evidence": [
-   "docs/briefs/w-three-video-sources.md"
-  ],
-  "why": "a one-time order, given out as one brief; its test follows"
+   "tools/three-video-sources.test.mjs"
+  ]
  },
  {
   "id": "5aq",
@@ -1397,11 +1396,13 @@
  {
   "id": "5ay",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "docs/briefs/w-film-sizes.md"
-  ],
-  "why": "films in 1080p and 720p; the refusal in code is briefed"
+   "org/film-sizes.mjs",
+   "tools/film-sizes.test.mjs",
+   "packages/media-gen/tests/film-sizes.test.ts",
+   "packages/edit/tests/film-sizes.test.ts"
+  ]
  },
  {
   "id": "5az",
@@ -1465,5 +1466,43 @@
    "org/ledger-scope.json"
   ],
   "why": "handed to every agent; the gates are briefed"
+ },
+ {
+  "id": "5bg",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/line-audit.mjs",
+   "tools/line-audit.test.mjs"
+  ],
+  "why": "the check refuses a missing row; the reading is under way"
+ },
+ {
+  "id": "5bh",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "org/settled/README.md",
+   "tools/line-audit.mjs"
+  ],
+  "why": "the tie rule is filed; the audit and the later steps are under way"
+ },
+ {
+  "id": "5bi",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/site-v3-client/projects.md"
+  ],
+  "why": "the product is written down; the signed brief is not amended yet"
+ },
+ {
+  "id": "5bj",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-own-site-projects.md"
+  ],
+  "why": "the brief carries the limits; the order's go is not recorded yet"
  }
 ]

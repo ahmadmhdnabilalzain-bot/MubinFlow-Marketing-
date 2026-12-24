@@ -10,26 +10,22 @@ than two weeks; use a single channel and a single recap.
 
 ## The cadence
 
-- **Weekly**: 30-minute meeting and `client-update` (see
-  [Weekly client meeting](../playbooks/weekly-meeting.md)).
-- **Monthly**: `client-report` and a 20-minute walk-through.
-- **Quarterly**: business review with the economic buyer.
-- **Ad hoc**: approvals, urgent issues, bad news (same day).
-- **Daily**: none by default. Offer a daily check-in only during a launch, a
-  crisis or Ramadan peak, and end it by date.
+- **Weekly**: a written `client-update` (see
+  [Weekly client update](../playbooks/weekly-meeting.md)). No meetings or
+  calls with clients.
+- **Ads**: a live dashboard and a written monthly `client-report`.
+- **Content package**: one written report per period, 48 hours after it
+  ends.
+- **Ad hoc**: approvals, urgent issues, bad news (same day), all written.
 
 ## Channel rules
 
 Agree these in writing at kickoff and repeat them in the first update.
 
-- **Email**: the formal record: scope, approvals, invoices, reports, new orders,
-  anything quoting AED.
-- **Project tool**: work status, files, comments on deliverables.
-- **WhatsApp or another messaging app**: quick questions, nudges, a heads-up
-  call request, logistics. Often the client's default channel in the UAE; use
-  it, do not fight it, but fence it.
-- **Calls and meetings**: relationship, complex issues, bad news. Always
-  followed by a written recap.
+- **The client's app**: the formal record: approvals, reports, new orders,
+  work status, files and comments.
+- **Email**: reminders and written updates to the sign-up email.
+- No messaging app, phone call or meeting is a channel for us.
 
 Messaging-app boundaries [judgment]:
 
@@ -59,9 +55,9 @@ No credible benchmark exists for how fast B2B clients expect replies
   [judgment]; that is an acknowledgement, not an answer.
 - Answer routine questions within 1 working day; approvals chased on the
   schedule in [Approvals and decision trail](approvals-trail.md).
-- Urgent (something is live, wrong or costing money): 30 minutes to a person on
-  the phone, within service hours [judgment].
-- Never commit to 24/7 unless the contract prices it.
+- Urgent (something is live, wrong or costing money): a written message in
+  the app within 30 minutes, within service hours [judgment].
+- Never commit to 24/7.
 
 ## Meeting preparation
 

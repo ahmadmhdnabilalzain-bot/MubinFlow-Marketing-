@@ -108,8 +108,8 @@ different, smaller film with its own hook line, signed with the master.
 ## Rights and assets
 
 - Manifest:
-  - LIC-music-b-2027: licence; generated music bed; holder
-    music-provider-a; commercial use, all destinations.
+  - LIC-music-b-2027: licence; generated music bed, plan covers client
+    use; holder music-provider-a; commercial use, all destinations.
   - LIC-voice-ar-2027: licence; generated Arabic voice; holder
     voice-provider-a; commercial use, all destinations; no real person's
     voice cloned.
@@ -147,7 +147,7 @@ Content Credentials of the generated assets are kept in the export.
 | Item | Held for | Who |
 |---|---|---|
 | Arabic lettering of three lines | arabic lettering | Layla, founder |
-| The listen of the voice | final listen | Layla, founder |
+| The listen of the voice | final listen | listening tool |
 
 ## Changelog
 

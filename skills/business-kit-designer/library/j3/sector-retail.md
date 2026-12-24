@@ -38,7 +38,8 @@ are in [card library, commerce](../../frameworks/card-library-commerce.md).
   tabular figures (see [document typography](document-typography.md)).
 - Colour-coded promotion bands; contrast checked
   (`doc-checks.mjs contrast`), at least 4.5:1 for small text [S7905].
-- Barcodes only from the client's system; test-scan a print.
+- Barcodes only from the client's system; decode them from the
+  rendered proof. The shop scans a printed label, else "not checked".
 
 ## When to depart
 
@@ -63,7 +64,7 @@ Each choice names why the nearest alternative fails here (4gx).
 
 "Souq Basma Mini Market" (invented), Fujairah: 120 shelf labels at 80
 x 40 mm, price at 28 pt, unit price in 10 pt on its own line, store
-barcode from its own system; test-scan 5 printed labels; the promotion
+barcode from its own system, decoded from the proof; the promotion
 sheet has dates and a take-down date.
 
 [cp]: ../../../compliance/consumer-protection.md

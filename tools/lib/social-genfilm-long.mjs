@@ -10,7 +10,7 @@
 // here calls fal; the media-gen code is loaded on demand under tsx (as
 // the ports).
 import { isRestyle, restyleFaults } from './social-genfilm-restyle.mjs';
-import { LIMITS, MUSIC_MICROS, RATE, filmRefusal, fitSeconds, planShots,
+import { LIMITS, MUSIC_MICROS, RATES, filmRefusal, fitSeconds, planShots,
   priceOf }
   from './social-genfilm-plan.mjs';
 
@@ -128,9 +128,9 @@ export function estimate(film, { dubMicros = () => 0,
   const total = shots.reduce((a, s) => a + s.seconds, 0);
   const spoken = shots.find((s) => s.spoken);
   // worst case: every shot made twice (`retry`), and a paid music bed
-  const again = film.retry ? total * RATE : 0;
+  const again = film.retry ? total * RATES[plan.size] : 0;
   const bed = film.score ? Math.ceil(total * MUSIC_MICROS / 60) : 0;
-  const micros = priceOf({ shots, total }, { chars }) + again + bed
+  const micros = priceOf({ ...plan, shots, total }, { chars }) + again + bed
     + (film.dub && spoken ? dubMicros(spoken.seconds) : 0);
   return { micros, seconds: total, class: lengthClass(total) };
 }
