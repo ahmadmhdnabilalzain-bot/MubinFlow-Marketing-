@@ -4,6 +4,7 @@ import { makePainter } from './draw.js';
 import { startScroll, reducedMotion, query } from './scroll.js';
 import { applyBeats, BEATS } from './beats.js';
 import { mountStills } from './stills.js';
+import { inkOver } from './ink.js';
 
 const MAX_GAP = 15;                // one keyframe step
 const SCROLL_SVH = { 'desk-l': 480, 'desk-s': 480, phone: 300 };
@@ -45,6 +46,8 @@ export async function run({ beats = true } = {}) {
   const still = new Image();
   still.src = poster;
   await still.decode().catch((e) => console.error('poster', poster, e));
+  // the words over the still take their ink before any frame arrives
+  if (still.width) inkOver(els, pin, still);
   await readCounts();
   const seq = new Sequence({ set, ext: fmt });
   const painter = makePainter(canvas);
@@ -60,6 +63,8 @@ export async function run({ beats = true } = {}) {
     if (near && painter.paint(seq.bitmaps.get(at))) {
       canvas.style.visibility = 'visible';
     }
+    const shown = seq.bitmaps.get(at);
+    if (near && shown) inkOver(els, pin, shown);
     window.__seq = { set, fmt, frame, painted: near ? at : 0, bytes: seq.bytes,
       decodeMs: seq.decodeMs };
   });
