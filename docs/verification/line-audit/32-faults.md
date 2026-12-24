@@ -122,3 +122,5 @@
   Creative Director reviews a strategy
 - `skills/marketing-strategist/playbooks/team-briefing.md` line 30: only the
   Creative Director reviews a strategy
+- `skills/marketing-strategist/templates/win-plan.md` line 43: asked for every
+  discipline; its playbook asks for chosen ones
