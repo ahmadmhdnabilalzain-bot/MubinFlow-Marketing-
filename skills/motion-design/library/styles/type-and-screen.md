@@ -3,6 +3,10 @@
 Read when words, an interface or a period look lead the piece.
 [Which style](index.md) says which to pick.
 
+Code draws lettering only: a figure, drawing, object or texture named
+here is made by a picture model or supplied, and code only moves it. Plain
+colour fields, gradients, wipes and bars of real figures may be code.
+
 ## Reaction captions
 
 - Fits: cafe, pet, family or food moments on real footage. Not for:

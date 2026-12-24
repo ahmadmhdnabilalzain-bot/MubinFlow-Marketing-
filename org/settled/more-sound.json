@@ -35,10 +35,10 @@
   {
    "id": "stock-video-footage",
    "question": ["May licensed stock video be used in a client film?"],
-   "status": "owner",
+   "status": "settled",
    "answer": [
-    "Not settled. The ruling names photographs only. Proposed: no, use",
-    "the client's own or generated footage. Nothing was mended."
+    "No. No stock video, as with stock photographs: the client's own",
+    "footage or a generated shot."
    ],
    "sides": [
     {
@@ -50,14 +50,14 @@
      "says": ["add stock footage (licensed; check the licence)."]
     }
    ],
-   "authority": ["none for moving footage"],
+   "authority": ["org/settled/README.md, Stock video"],
    "places": [
     {
      "dir": "skills/video-editing",
      "file": "problem-solving.md",
      "line": 29,
      "says": ["add stock footage"],
-     "becomes": ["waits"]
+     "becomes": ["a generated shot; no stock footage"]
     },
     {
      "dir": "skills/video-editing",

@@ -30,7 +30,8 @@ three to five seconds.
    Judge: viewer or person for physics; samples for level continuity.
 3. Hands and people. Ask: a hand placing the cup on a table, side
    view, the hand relaxed and still before and after. Goes wrong:
-   fingers fuse or multiply. Keep hands out of frame, small or still.
+   fingers fuse or multiply. Check finger count and
+   contact; hide the hands only after failed takes.
    Judge: finger count in samples; hero shots: viewer or person.
 4. The place. Ask: wide shot of a counter at morning light, eye level,
    locked camera, shallow depth with warm practical lights soft in
@@ -98,6 +99,6 @@ three to five seconds.
   real product; the steam is the part a model does well.
 - Beauty with a texture claim: the client's own photograph of the texture;
   a generated texture is a claim the product may not meet.
-- Fashion on a body: a likeness and a fit claim; stock with a release or
-  the client's own shoot, not a generated model.
+- Fashion on a body: a likeness and a fit claim; the client's own
+  shoot, not a generated model.
 - When two shots tell the same idea: the one with fewer moving parts.

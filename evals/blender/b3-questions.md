@@ -212,8 +212,8 @@ File: `library/characters/playbook-char-crowd-mocap.md`
 Depth: expert
 Decide the lip sync route for a 25-second Arabic hero line.
 Expected answer: Rhubarb phonetic is generic; derive cues from alignment
-character timings with a letter-to-shape table, then edit by eye, and have a
-native reader check muted and unmuted.
+character timings with a letter-to-shape table, then edit by eye, and check
+muted and unmuted by the machine checks; no human reader.
 File: `library/characters/character-lipsync.md`
 
 ### Q-B3-33

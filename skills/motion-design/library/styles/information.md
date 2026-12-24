@@ -3,6 +3,10 @@
 Read when the piece teaches: a part, a figure, a place.
 [Which style](index.md) says which to pick.
 
+Code draws lettering only: a figure, drawing, object or texture named
+here is made by a picture model or supplied, and code only moves it. Plain
+colour fields, gradients, wipes and bars of real figures may be code.
+
 ## Blueprint and teardown
 
 - Fits: engineering, air conditioning, cars, fit-out, a how-it-works
@@ -41,7 +45,7 @@ Read when the piece teaches: a part, a figure, a place.
   [judgment]
 - Recognised by: a calm tilted or flat map, a route that draws, a pin
   per stop, the camera travelling with it. [S50003]
-- Build: `geo-route` or `geo-globe` with a licensed map source named in
+- Build: `geo-route` over a licensed map picture, its source named in
   the credits; label only places the client names. [judgment]
 - Timing: camera eases long, 30 to 45 frames between stops; each pin
   lands as its name is said. [judgment]

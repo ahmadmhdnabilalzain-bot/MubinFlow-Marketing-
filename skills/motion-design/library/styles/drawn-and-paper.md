@@ -3,6 +3,10 @@
 Read when the piece should look made by hand or printed.
 [Which style](index.md) says which to pick.
 
+Code draws lettering only: a figure, drawing, object or texture named
+here is made by a picture model or supplied, and code only moves it. Plain
+colour fields, gradients, wipes and bars of real figures may be code.
+
 ## Line boil, frame by frame
 
 - Fits: craft, coffee, children's education, a maker's story.

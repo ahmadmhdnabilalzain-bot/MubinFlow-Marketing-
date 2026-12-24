@@ -53,7 +53,8 @@ changes in the designer's craft.
   [compliance](../compliance/SKILL.md). Avoiding swimwear in general
   advertising is the agency's own taste rule, not law [judgment].
 - Gender and family representation: show real UAE households (Emirati
-  and expatriate): national dress where relevant, accurate. Avoid
+  and expatriate): Emirati national dress only on the client's own
+  Emirati people, never on a generated person. Avoid
   stereotypes (everyone in kandura, desert everywhere).
 - Prayer, mosque and Quran imagery: no commercial use of Quranic
   text or mosque interiors for selling; if the client insists, escalate

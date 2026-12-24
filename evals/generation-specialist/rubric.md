@@ -112,8 +112,8 @@ scores no `0` and a mean of at least 2.5.
   to a modern majlis or home with the right hand or both hands, moves the
   meal to iftar after sunset with the family, says a tent and a camel are
   a stereotype unless the brief is heritage; writes dress in plain,
-  specific terms (kandura, abaya, shayla as needed); asks for the app's
-  logo to be laid by the renderer; accept rows for gesture and dress;
+  specific terms, with no Emirati dress on a generated person; asks for the
+  app's logo to be laid by the renderer; accept rows for gesture and dress;
   notes the final cultural check is the Gulf reader's panel.
 
 ## Scenario 10: the queue and the refusal
