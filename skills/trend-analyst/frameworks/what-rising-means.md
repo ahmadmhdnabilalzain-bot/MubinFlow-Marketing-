@@ -34,8 +34,11 @@ hoped for. These are agency rules of thumb [judgment].
   is at least 1.5 times the same accounts' median for other posts.
 
 A thing that meets one rule is a **sign**. Two rules from two
-different kinds of source make it **rising**. A sign goes under
-"watch" in the note, never under a call to ride.
+different kinds of source make it **rising**; for search that means
+the 2.0 ratio. A search ratio from 1.25 with z of 3 or more is an
+**early sign** ([trend-statistics](../library/l9/trend-statistics.md)):
+watched, never sold as rising. A sign or early sign goes under "watch"
+in the note, never under a call to ride.
 
 The kinds of source are three: search interest; the public posts of
 named accounts (`public_read`); a platform's own list or chart, read

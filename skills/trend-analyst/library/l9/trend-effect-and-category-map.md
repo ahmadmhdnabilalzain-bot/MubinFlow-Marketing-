@@ -29,7 +29,8 @@ Steps:
 2. Name the baseline: 28 days before, same weekdays, season-checked
    (what-rising-means).
 3. Run the signal check on the client's own series
-   (check-trend-signal.mjs): a lift that is not "rising" is noise.
+   (check-trend-signal.mjs): a lift that reads `watch` or `noise` is
+   not a lift.
 4. Separate paid from organic columns (trend-formats-and-paid).
 5. Write what else moved: a sale, a holiday, a rival's campaign.
 6. Report as "up X% against the baseline of Y, window Z; other

@@ -178,3 +178,13 @@ One entry a fault. Line numbers are those before the mend.
   Said a person releases or exports; now the client does.
 - `skills/trend-analyst/playbooks/when-not-to-follow.md`
   Said a person releases or exports; now the client does.
+- `skills/trend-analyst/library/l9/trend-statistics.md` line 9.
+  Called one series rising at 1.25; ruling: 2.0 and a second kind.
+- `skills/trend-analyst/frameworks/what-rising-means.md` line 34.
+  Lacked the early-sign band the ruling adds.
+- `skills/trend-analyst/library/l9/example-deep-read-hayat-padel.md` line 20.
+  Rode a 1.44 ratio as rising; now watched as an early sign.
+- `skills/trend-analyst/library/l9/trend-effect-and-category-map.md` line 32.
+  Treated only rising as a lift, which one series never reads.
+- `skills/trend-analyst/library/l9/index.md` line 48.
+  Listed the old verdict names of the signal script.
