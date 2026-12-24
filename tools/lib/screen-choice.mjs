@@ -31,11 +31,14 @@ const checkTask = (p, says) => `The product ${p.does}. A stranger shown `
 async function round(p, ask, back) {
   const all = p.screens.map((s) => ({ name: `${s.id}.${s.ext ?? 'png'}`,
     bytes: s.bytes }));
-  const got = json((await ask({ seat: 'choose', task: chooseTask(p, back),
-    files: all })).text);
-  const views = list(got.views).slice(0, 3)
-    .filter((id) => p.screens.some((s) => s.id === id));
-  if (!views.length) return { views, why: got.why, verdict: 'wrong',
+  const answer = (await ask({ seat: 'choose', task: chooseTask(p, back),
+    files: all })).text;
+  const got = json(answer);
+  // a screen named by its file name is that screen
+  const views = list(got.views).map((v) => String(v)
+    .replace(/\.(png|webp|jpe?g)$/i, '')).filter((id) => p.screens
+    .some((s) => s.id === id)).slice(0, 3);
+  if (!views.length) return { views, answer, why: got.why, verdict: 'wrong',
     says: '', reason: 'no screen on file was chosen' };
   const shown = views.map((id, n) => {
     const s = p.screens.find((x) => x.id === id);
@@ -45,7 +48,7 @@ async function round(p, ask, back) {
     files: shown })).text);
   const check = json((await ask({ seat: 'check', task: checkTask(p, says),
     files: [] })).text);
-  return { views, why: got.why, says,
+  return { views, answer, why: got.why, says,
     verdict: says ? check.verdict ?? 'vague' : 'vague', reason: check.why };
 }
 

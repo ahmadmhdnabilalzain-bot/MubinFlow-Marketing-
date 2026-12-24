@@ -74,3 +74,12 @@ test('no paid picture of a suite without the choice on record', () => {
   assert.match(gateProblems(undefined, names).join(), /screen-choice/);
   assert.deepEqual(gateProblems(undefined, ['One']), []);
 });
+
+test('a screen named by its file is that screen, answer kept', async () => {
+  const text = JSON.stringify({ views: ['home.png'], why: 'w' });
+  const got = await chooseViews(product, { ask: async (q) => ({ text:
+    q.seat === 'choose' ? text
+      : JSON.stringify({ says: 's', verdict: 'right' }) }) });
+  assert.deepEqual(got.views, ['home']);
+  assert.equal(got.rounds[0].answer, text);
+});

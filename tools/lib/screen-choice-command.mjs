@@ -89,9 +89,15 @@ export async function screenChoiceCommand(orderFile, opts, io) {
     return undefined;
   }
   const ask = askOn(order, opts['job-number']);
+  // a choice that stands, on unchanged files, is not bought again
+  const had = (choiceOf(orderFile)?.products ?? []).filter((r) => r.files
+    ?.length && r.files.every((f) => fs.existsSync(f.file)
+    && sha(f.file) === f.sha256));
   const out = { at: new Date().toISOString(), products: [] };
   // one product at a time: the next reads what the first cached
   for (const p of products) {
+    const kept = had.find((r) => r.product === p.name);
+    if (kept) { out.products.push(kept); continue; }
     const got = await chooseViews({ name: p.name, does: doesOf(order, p.name),
       screens: p.screens.map((s) => ({ ...s,
         bytes: fs.readFileSync(s.file) })) }, { ask });
