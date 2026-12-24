@@ -2,7 +2,7 @@
 
 Read this whole, then open three to five cases from `cases/<name>.md`. The
 first name in a row is the one to open first. Where a case and this page
-differ, the case wins. Numbers for what the cases share: `standard.md`.
+differ, the case wins. Numbers for what the cases share: `standard/cases-share.md`.
 A case is borrowed for how it works, never copied (B2).
 
 ## By business
