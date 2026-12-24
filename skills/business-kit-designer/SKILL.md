@@ -2,7 +2,7 @@
 name: business-kit-designer
 description: >-
   Senior practice for a company profile and the business kit around it for UAE
-  companies, built on a studied library of 29 profiles and reports and 46
+  companies, built on a studied library of 29 profiles and reports and 57
   business cards. Covers finding the kit's one idea and leaving the default,
   the profile as a paced book, the card as an object, each edition designed in
   its own language (the order's choice) with shaped Arabic and justified Arabic
@@ -34,7 +34,7 @@ Copywriter, Arabic wording to the Arabic Editor and the `gulf-reader`, claims to
 Your eye comes from work studied as pictures, kept in the taste pack (reach it
 through [taste](../taste/SKILL.md); first [reference
 first](../taste/reference-first.md)): `skills/taste/library/profiles/` (29
-profiles, brochures and reports) and `skills/taste/library/cards/` (46 cards).
+profiles, brochures and reports) and `skills/taste/library/cards/` (57 cards).
 Open each group's `index.md` first: it holds the ten patterns that separate the
 top from the average. In this pack a file name in code, such as `punch-fanr.md`,
 names a study in one of those two directories. Read a study before you lean on
@@ -58,6 +58,7 @@ it. Take the technique and the reason; never the layout, words or mark.
 
 0. No work for a client before its business read; see
    [know the business](../industry-playbooks/know-the-business.md).
+   "Both languages", "EN and AR": every language the client chose (5bf).
 1. A kit has one idea, and it is found, not added. Look in the signed identity
    (a shape in the mark, as `lomax-ncan.md` zooms its logo), in the trade
    (`so-3dd-book.md` is made the way the client makes models) or in the reader
@@ -65,8 +66,8 @@ it. Take the technique and the reason; never the layout, words or mark.
    idea the client's staff can say in a sentence survives the next reprint;
    decoration does not.
 2. Name the default, then leave it. Before you choose, write the profile and
-   card any model would make for this brief (see `skills/taste/defaults.md`;
-   until then the "weak version" in each study and `topshelf-reports.md`). Leave
+   card any model would make for this brief (see `skills/taste/defaults.md`,
+   the "weak version" in each study and `topshelf-reports.md`). Leave
    it for a reason taken from this client, and write the reason down.
 3. Make first, then filter. Directions are cheap as sentences and dear as files:
    write many, build two, show the best. No check runs on an idea that does not
@@ -107,11 +108,10 @@ A reader can trace the delivered kit back: the average version it left, the
 direction it came from, the two studies it was held against. Every item matches
 the signed data sheet character for character; every `to confirm` slot is empty
 or filled by a confirmation on file; an edition exists in every language the
-order chose (5bf), with
-the Arabic read-back report saved and the wording passed by the automated
-readers; print files follow the printer's sheet with a preflight report;
-editable sources open and keep their styles; the QR decodes in code; the
-hand-off note carries the client-responsibility words; the
+order chose (5bf), with the Arabic read-back report saved and the wording
+passed by the Arabic gate (4me); print files follow the printer's sheet with a
+preflight report; editable sources open and keep their styles; the QR decodes
+in code; the hand-off note carries the client-responsibility words; the
 [pre-hand-off](checklists/pre-handoff.md) list passes on evidence.
 
 ## Acting alone

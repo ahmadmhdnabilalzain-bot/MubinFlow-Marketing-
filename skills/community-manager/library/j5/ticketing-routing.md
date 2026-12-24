@@ -24,7 +24,8 @@ and the notes, not other people's personal data
 1. By intent: complaint, question, order, press, legal, fraud.
 2. By language: Arabic, English, mixed; a mixed one goes to a bilingual
    owner.
-3. By level: level 3 or 4 skips the queue and pages the lead.
+3. By level: level 3 or 4 skips the queue; the client's named person gets
+   an app alert and an e-mail at once.
 4. Round-robin inside a team; a named owner for any VIP or press.
 Trap: routing by keyword alone sends "refund" in a compliment to
 the complaints queue; add the intent class.

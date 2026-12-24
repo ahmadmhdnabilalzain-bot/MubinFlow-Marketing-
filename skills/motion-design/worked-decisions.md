@@ -19,12 +19,12 @@ damping 10), stagger 3 frames.
 
 **Senior.** Two lines in clipped boxes; each rises 77 px in 12 frames
 on the standard decelerate curve, the second 3 frames after the first,
-in frame at word start minus 2 (f4 and f7). Rest at f16 and f19.
+in frame at word start minus 3 (f3 and f6). Rest at f15 and f18.
 
 **Why the junior is worse.** The default spring overshoots 16.3 per cent
 and takes 27 frames to settle within 1 per cent, so the last word
-(in at frame 4 + 18 = 22) is still moving at frame 49, and the
-reading time (62 frames) starts there, not at frame 19 [S2]. Seven
+(in at frame 3 + 18 = 21) is still moving at frame 48, and the
+reading time (62 frames) starts there, not at frame 18 [S2]. Seven
 words at 3 per second are a flicker. Energy comes from speed and
 clarity here, not wobble.
 
@@ -82,20 +82,18 @@ tax number. Someone proposes a blur over the panel.
 
 **Junior.** A box blur over the panel for the whole clip.
 
-**Senior.** Rebuild the screens in code with demo data ("Sample Trading
-LLC", "INV-1001", "AED 12,400.00") from a parity list of every label;
-keep one captured hero moment only if recaptured from a demo
-account. The client compares the rebuilt screens with the live portal
-(the client's own approval).
+**Senior.** Recapture the whole walkthrough from a demo account with
+demo data ("Sample Trading LLC", "INV-1001", "AED 12,400.00"). App
+screens in a film are the client's own capture, never rebuilt in code
+(5bd).
 
 **Why the junior is worse.** A blur is a mask over live pixels; one
 frame where the blur moves or lags shows the data, and a flattened file
 that holds a readable frame fails the piece whatever else is right.
-Remove at the source. The rebuilt screen also zooms crisply.
+Remove at the source.
 
 **Evidence.** Every sampled frame read for names, numbers and
-addresses; parity list complete; `held for machine check` for the live
-comparison.
+addresses; `held for machine check` for the frames.
 
 ## 5. Steam over a cup
 

@@ -9,7 +9,9 @@ shapes, read from "Technique". Sibling recipes:
 `templates/cap-gpgpu-starter/`: `site_workspace` act `seed`, then
 `install`, `build`, `preview`. It already holds the system below; edit
 the shapes and the colour ramp (`colors` option) to the client's
-palette, the default teal and coral is a placeholder, not a brand.
+palette, the default teal and coral is a placeholder, not a brand. Do
+not change `src/lib/targets.js`: a changed copy is refused for its 2D
+canvas.
 
 ## Technique
 
@@ -166,7 +168,8 @@ Step the simulation with fixed 1/60 s ticks so frames repeat: sphere,
 word, camera and a mid-morph, at 375 and 1440 with `site_check` (eight
 widths) and `site_look`. Force the tier from the query string, because
 software GL is classed as poster. Real GPU frame time is not measured
-here; check on a mid-range phone before release.
+here; check a mid-range phone if one is held, else a throttled profile
+labelled as such.
 
 ## Failure it prevents
 

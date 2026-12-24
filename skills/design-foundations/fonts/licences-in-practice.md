@@ -91,7 +91,7 @@ files there are often paid fonts re-uploaded. [judgment]
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
 
-## Read again today (2026-12-14)
+## Read again (2026-12-14)
 
 The OFL-FAQ, version 1.1-update8, was read at its source [S12500]:
 
@@ -108,9 +108,9 @@ The OFL-FAQ, version 1.1-update8, was read at its source [S12500]:
 - Embedding in a document or program (embed): the licence text need
   not travel with a document; keep it with any font file you hand on.
 
-Not read today: each family's own copyright line (read on 2026-12-13
-in S3; re-read it before a delivery, because a family can change
-licence in a later release).
+Each family's own copyright line was compared the same day
+([read](google-fonts-read.md)); re-read it before a delivery, because
+a family can change licence in a later release.
 
 ## Choosing
 

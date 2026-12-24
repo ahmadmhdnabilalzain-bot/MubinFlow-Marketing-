@@ -1,5 +1,7 @@
 # Out-of-home, press and audio: net from the rate card
 
+> Advice only: we sell no outdoor, press or audio buying (4vi).
+
 Verified: 2026-12-13
 
 Rates and the UAE market are in the [media rates](

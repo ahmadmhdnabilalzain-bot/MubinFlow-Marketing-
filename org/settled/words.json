@@ -18,7 +18,7 @@
       ],
       "authority": "LEDGER 4jh (2026-12-14); LEDGER 4zc (2026-12-22)",
       "date": "2026-12-23",
-      "needsOwner": true,
+      "needsOwner": false,
       "arabicChangeNone": false,
       "places": [
         {
@@ -81,11 +81,6 @@
           "says": "Fails at 8 words or more",
           "becomes": "Unchanged unless the owner picks 2 to 4"
         }
-      ],
-      "recommendation": [
-        "4 to 7 words as the writers' aim; the 3 to 12 gate",
-        "as outer limit; a signed or client-approved headline",
-        "is exempt."
       ]
     },
     {
@@ -93,7 +88,8 @@
       "question": "At how many words does a headline fail review?",
       "answer": [
         "8 words or more, except the signed concept's",
-        "headline word for word."
+        "headline word for word. On a website no word",
+        "count alone refuses a headline (4qm, 4za, 4zc)."
       ],
       "condition": "Creative director's scoring of concepts and pieces.",
       "authority": [
@@ -1110,19 +1106,16 @@
         "Egyptian?"
       ],
       "answer": [
-        "For voiceover, yes: any dialect the client asks for",
-        "(4um)."
+       "Yes: any dialect the client asks for, written or spoken (4rh,",
+       "4um)."
       ],
       "condition": [
-        "Written copy stays MSA unless asked. UAE only still",
-        "governs law, market and calendar."
+       "Without a request it is formal Modern Standard Arabic. UAE only",
+       "still governs law, market and calendar."
       ],
-      "authority": [
-        "LEDGER 4um (owner, 2026-12-20) meets 4fq",
-        "(2026-12-13)"
-      ],
+      "authority": "LEDGER 4rh, 4um (owner, 2026-12-20)",
       "date": "2026-12-23",
-      "needsOwner": true,
+      "needsOwner": false,
       "arabicChangeNone": true,
       "places": [
         {
@@ -1143,10 +1136,6 @@
           "says": "none named",
           "becomes": "Condition: not for a client's requested voiceover"
         }
-      ],
-      "recommendation": [
-        "Confirm that 4um is the exception to UAE-only for",
-        "dialect: yes, for what the client asks."
       ]
     },
     {
@@ -1154,12 +1143,9 @@
       "question": "When is a social piece also made in Arabic?",
       "answer": "When the client chose Arabic for the order (5bf).",
       "condition": "Websites follow the same answer.",
-      "authority": [
-        "LEDGER 4yz (owner, 2026-12-22), newer than 4bm",
-        "(2026-12-07)"
-      ],
+      "authority": "LEDGER 5bf (owner, 2026-12-24)",
       "date": "2026-12-23",
-      "needsOwner": true,
+      "needsOwner": false,
       "arabicChangeNone": true,
       "places": [
         {
@@ -1189,11 +1175,6 @@
           "says": "audience split picks the language",
           "becomes": "Arabic only if the brief asks"
         }
-      ],
-      "recommendation": [
-        "4yz governs: the tick box counts as asking; existing",
-        "Arabic posts prompt the question, they do not",
-        "decide."
       ]
     },
     {
@@ -1205,9 +1186,9 @@
         "consumers."
       ],
       "condition": "Paid ads.",
-      "authority": "LEDGER 4yz (owner, 2026-12-22)",
+      "authority": "LEDGER 5bf (owner, 2026-12-24)",
       "date": "2026-12-23",
-      "needsOwner": true,
+      "needsOwner": false,
       "arabicChangeNone": true,
       "places": [
         {
@@ -1222,8 +1203,7 @@
           "says": "writes both",
           "becomes": "Per owner"
         }
-      ],
-      "recommendation": "Ads follow 4yz: English alone unless the brief asks."
+      ]
     },
     {
       "id": "naming-rivals",
@@ -1361,15 +1341,12 @@
         "Yes, when the client chooses it (4rk, 5bf)."
       ],
       "condition": [
-        "Quality cannot be Arabic-gated; say it is not",
-        "Arabic-checked."
+       "Quality cannot be Arabic-gated; say it is not",
+       "Arabic-checked."
       ],
-      "authority": [
-        "LEDGER.md 4rk, 2026-12-20: extra languages accepted",
-        "within the order"
-      ],
+      "authority": "LEDGER 4rk, 5bf",
       "date": "2026-12-23",
-      "needsOwner": true,
+      "needsOwner": false,
       "arabicChangeNone": false,
       "places": [
         {
@@ -1390,15 +1367,15 @@
           "says": "write no other language for publication",
           "becomes": "add the website-order exception"
         }
-      ],
-      "recommendation": "Allow it for websites only and name who checks it."
+      ]
     },
     {
       "id": "page-title-length",
       "question": "How long are a page title and meta description?",
       "answer": [
-        "Title 55-60, description 150-155 characters (owner",
-        "list item 87)."
+        "Writers aim for a title of 55-60 and a description of",
+        "150-155 characters (item 87); no length stops a page",
+        "(4za)."
       ],
       "condition": [
         "Google sets no limit; 55-60 is our own rule, not",
@@ -1460,13 +1437,13 @@
       "id": "static-headline-words",
       "question": "How many words in a headline on a static ad?",
       "answer": [
-        "2 to 4 words (4jh); 4zc approved one longer line for",
-        "our own brand."
+        "At most 7 words on a static ad or post picture;",
+        "words the client or owner approved stand (4zc)."
       ],
       "condition": "Body and caption lines are not headlines.",
-      "authority": "LEDGER.md 4jh",
+      "authority": "org/settled/README.md; LEDGER.md 4jh",
       "date": "2026-12-23",
-      "needsOwner": true,
+      "needsOwner": false,
       "arabicChangeNone": false,
       "places": [
         {
@@ -1487,8 +1464,7 @@
           "says": "taglines at most seven words",
           "becomes": "keep: a tagline is not a headline"
         }
-      ],
-      "recommendation": "Apply 2-4 words to every printed ad headline."
+      ]
     },
     {
       "id": "arabic-needs-a-person",

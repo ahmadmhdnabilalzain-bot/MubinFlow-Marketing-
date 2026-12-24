@@ -7,6 +7,9 @@ import { answerArgs, type FormAnswer } from "../src/form";
 import { mailDoor } from "../src/adapters/cloudflare-mail";
 import { HostError } from "../src/adapter";
 
+// our own site, with the owner's yes: the one DNS we write
+const OWN = { order: "mubinflow-ae-site", ownerYes: "t" };
+
 function zone(failCreate: string) {
   let records: DnsRecord[] = [
     { id: "1", type: "A", name: "d.example", content: "1.1.1.1", ttl: 300 },
@@ -41,7 +44,7 @@ describe("a DNS change that stops part way", () => {
       { op: "create", record: { type: "A", name: "w.d.example",
         content: "9.9.9.9", ttl: 300 } }]);
     if (!made.ok) throw new Error("plan");
-    const r = await applyPlan(z.p, { plan: made.plan, snap, at: "t",
+    const r = await applyPlan(z.p, { own: OWN, plan: made.plan, snap, at: "t",
       webRelease: { classId: "change-dns-and-mail-records", at: "t",
         by: "client-owner", planHash: planPartHash(made.plan, "web") } });
     expect(r).toMatchObject({ ok: false, code: "change-failed" });

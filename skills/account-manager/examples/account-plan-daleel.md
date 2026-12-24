@@ -55,17 +55,20 @@ new orders: none.
   customers). Trigger: 31 percent repeat rate against a 120 contract goal. Goal
   metric case: 40 extra contracts. Contribution: AED 31,900 a year. Working: 40
   contracts x AED 1,450 = AED 58,000 revenue; x 55 per cent contract margin =
-  AED 31,900. Cost: AED 6,000. Probability: medium. Raise: 2026-05-12.
-- Al Ain review programme (request flow after each job). Trigger: Al Ain rating
+  AED 31,900. Price: none set by hand; a new order. Probability: medium. Raise:
+  2026-05-12.
+- Al Ain reviews (the client's own staff ask after each job). Trigger: Al Ain
+  rating
   4.1 against 4.6 in Abu Dhabi. Goal metric case: rating to 4.4. Contribution:
   Not known: the bookings lift is measured after 60 days, by `marketing-analyst`
-  on 2026-07-12. Working: Not known: it follows that measurement. Cost: AED
-  7,500 (AED 2,500 per period for three periods). Probability: medium. Raise:
+  on 2026-07-12. Working: Not known: it follows that measurement. Price:
+  none set by hand. Probability: medium. Raise:
   2026-05-12.
 - Urdu and Hindi page variants. Trigger: three extra requests. Goal metric
   case: bookings from Urdu and Hindi speakers. Contribution: Not known: needs
   call tracking by language, set up by `marketing-analyst` by 2026-06-30.
-  Working: Not known: it follows that tracking. Cost: AED 3,800 as a new order.
+  Working: Not known: it follows that tracking. Price: none set by hand; a new
+  order.
   Probability: low. Raise: 2026-06-01.
 - Stop rule check: the primary goal is at 85 percent of target and health is 74,
   so growth offers go ahead; below 90 percent of target or below 60 health a
@@ -102,7 +105,7 @@ fixed price; no discount, whatever the term.
 | Risk: single sponsor; add contact | `account-manager` | 2026-06-30 |
 | Offer page live | `performance-lead` | 2026-07-15 |
 | Agree cap rule in writing | `account-manager` | 2026-06-20 |
-| Sign off AED 6,000 growth offer | `managing-director` | 2026-05-09 |
+| Sign off the growth offer | `managing-director` | 2026-05-09 |
 | Approve offer page and cap rule | Khalid, owner | 2026-06-20 |
 
 ## Hand-off

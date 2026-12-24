@@ -34,6 +34,8 @@
    "makes": ["text", "picture", "website", "social"],
    "why": "the owner's bar: a person reads as photographed (4zi)",
    "craft": {"work": "picture-write", "people": true},
+   "guides": [["skills/media-generation/film-method.md"]],
+   "judgeGuides": [["skills/media-generation/film-method.md"]],
    "signals": [
     {
      "join": [
@@ -169,11 +171,12 @@
    "makes": ["text", "film", "social"],
    "why": "the owner: a scenario must open storyline and hooks (4zn)",
    "guides": [
+     ["skills/media-generation/film-method.md"],
      ["@words/ws5-creator-founder-scripts.md"],
     ["@copy/frameworks/hook-starter-bank.md"],
     [
      "@copy/frameworks/ad-script-craft.md",
-     "4. The hook (about 1.5 seconds)",
+     "4. The hook (landed by 2 seconds)",
      "5. The lead and the stakes",
      "6. The body loop",
      "7. The call to action",
@@ -195,6 +198,7 @@
     "\\b(storyboard|spoken lines|beats? of the (film|reel))\\b"
    ],
    "judgeGuides": [
+    ["skills/media-generation/film-method.md"],
     ["@copy/frameworks/ad-script-craft.md", "Failure modes"],
     ["@taste/great-hook-script-story.md"],
     ["@judge/standards-story.md"]
@@ -460,6 +464,8 @@
    "why": "layout is where a page looks machine-made",
    "guides": [
     ["skills/website-guide/minimum-bar.md"],
+    ["skills/website-guide/owner-guide.md"],
+    ["skills/website-guide/owner-guide-2.md"],
     ["@web/frameworks/page-patterns-from-teardown.md"],
     ["@design/space/grids-and-widths.md"],
     [

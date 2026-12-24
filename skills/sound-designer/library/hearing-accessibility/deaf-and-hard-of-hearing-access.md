@@ -68,10 +68,9 @@ WCAG 1.2.6 asks for sign-language interpretation of prerecorded audio
 dictionary to standardise the signs used by people with hearing
 impairments [S7445]. A signed insert is a production job: a signer on
 camera, in a picture-in-picture corner that stays clear of captions and
-the logo. The agency does not use generated signing avatars until a
-Deaf reviewer has approved the output; the rule is [judgment] and the
-reason is accuracy: a wrong sign is an error a hearing reviewer cannot
-see.
+the logo. The agency does not use generated signing avatars; the rule is
+[judgment] and the reason is accuracy: a wrong sign is an error no agency
+check can see.
 
 ## 5. Choosing
 

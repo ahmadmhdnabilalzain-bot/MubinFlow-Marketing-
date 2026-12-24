@@ -9,6 +9,9 @@ pages do not state is "not found". Prices on fal's guide are fal's own
 quotes; the guide ran its own test on one 720p clip, which is one
 sample, not a ranking.
 
+Record only. We use no generation upscaler and make no 4K: a 720p film is
+enlarged to 1080p by a plain resize.
+
 ## fal.ai: one key, video in, video out
 
 - Every endpoint takes a video URL and returns a video URL, so

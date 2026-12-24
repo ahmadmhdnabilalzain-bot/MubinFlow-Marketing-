@@ -29,10 +29,9 @@ fully generated film (attempt budget) or a phone tier job.
 6. **Build the cost report** (`budget-lines.md`), with the
    reserve and insurance lines (`contingency-and-insurance.md`).
 7. **Price** with `scripts/price-lines.mjs`; no tax line (4ru).
-8. **Terms.** Full payment before work (no client deposit), kill-fee steps,
-   overage rate,
-   what the reserve covers, what a change costs, validity of the
-   quote.
+8. **Terms.** Full payment before work (no client deposit), no
+   cancellation, supplier kill-fee steps, overage rate, what the reserve
+   covers, what a change costs, validity of the quote.
 9. **Plan check.** Run `../../checklists/plan-check.md`.
 10. **Send** with the choice of two options (full and lean) and the
     reason for each.
@@ -64,8 +63,8 @@ fully generated film (attempt budget) or a phone tier job.
 Sahaab Skin Clinic asks for a half-day clinic shoot and four
 cut-downs. Two houses quote; the lower omits the sound recordist, the
 producer adds it and compares again. The full option has a reserve;
-the lean option drops the second location. The kill fee has three
-dated steps. VAT is shown once at the end.
+the lean option drops the second location. The supplier kill fee has
+three dated steps. Our price carries no tax line (4ru).
 
 ## Run here
 

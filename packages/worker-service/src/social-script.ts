@@ -304,7 +304,14 @@ export async function makeApproved(c: Ctx, after: Made) {
             ...(m.design ? { design: m.design } : {}),
             check: "todo" });
           s.made = true;
-          keepStory(c.rec, p);
+          // a film refused for unprepared parts is held with the parts
+          // named: no seat judges it and no writer is asked again
+          const no = m.film as { unprepared?: boolean; error?: string }
+            | undefined;
+          if (no?.unprepared) Object.assign(p, { check: "unprepared",
+            reasons: [no.error ?? "the film is not prepared"],
+            checkedAt: c.at });
+          else keepStory(c.rec, p);
           await save(c);
           await after(c, p);
           return { ok: true };

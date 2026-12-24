@@ -79,6 +79,9 @@ note](google-updates-december-2026.md).
 
 ## Advanced methods
 
+Agents run no code: the estimates below need output supplied to the
+task; without it, say `not measured`.
+
 1. Matched-pair split. Rank pages by pre-period clicks, pair neighbours,
    and assign one of each pair to variant at random; this balances
    traffic and seasonality.

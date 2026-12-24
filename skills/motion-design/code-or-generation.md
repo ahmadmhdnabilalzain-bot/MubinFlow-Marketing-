@@ -16,7 +16,8 @@ whether to go there at all.
 monogram, a headline, moving or 3D type, at top craft; a name merely
 typed in a font fails. Also allowed: small one-colour menu icons and bars
 or lines of real figures. No object, logo symbol, illustration, device,
-screen, steam, particle or other picture is drawn by code.
+screen, steam or other picture is drawn by code. Particles may move over a
+real picture and never form one.
 
 ## What is judged, and what makes a render cheap
 
@@ -48,8 +49,8 @@ Cost and risk order the routes; it never says one is lesser work.
 2. **A photograph with motion.** The client's real photo, with a
    slow zoom, pan or a 2.5D parallax
    ([three-d-literacy.md](three-d-literacy.md)).
-3. **The client's own footage or licensed footage with the right to
-   use it** (video-production `ugc-and-rights.md`), edited and
+3. **The client's own footage, with the right to use it; no stock
+   footage** (video-production `ugc-and-rights.md`), edited and
    graded.
 4. **Generation**, when none of the above can make the shot well and
    the shot is not one of the "never" list below. A shoot is not sold:
@@ -74,10 +75,10 @@ a reason of the job. Delivering without a generation is a success.
 ## What code may not draw
 
 Objects and every other picture: people, hands, animals, landscapes,
-products, liquids, steam, particles, backgrounds made as pictures,
+products, liquids, smoke, steam, scenes, backgrounds made as pictures,
 illustrations, device frames, app screens and logo symbols. Take them
 from the client's files or footage, or generate them, and say so on the
-sheet.
+sheet. Particles are code only when they move over a real picture.
 
 ## What generation must never be asked for
 
@@ -103,7 +104,9 @@ unless the pipeline keeps the client's own file as the product
 
 A generated clip is footage to be matched, not a finished layer.
 
-- Size and rate: conform to the spec; never enlarge for a bigger frame.
+- Size and rate: conform to the spec. A 720p shot may go into a 1080p
+  film by plain resize (5ay); no generation upscaler, nothing past
+  1080p. 30 to 60 fps, or 24 if cinematic (5ai).
 - Grade and colour: to the grade notes and the rest of the piece
   (video-editing).
 - Overlay in code: logo, price, words and Arabic lettering from the

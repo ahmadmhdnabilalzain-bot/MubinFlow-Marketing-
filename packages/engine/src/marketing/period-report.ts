@@ -18,7 +18,8 @@ function causeOf(c: PeriodCompare, platform: string,
   const facts = known.filter((k) => k.figure === c.figure
     || k.figure === `${platform}/${c.figure}`).map((k) => k.words);
   const seasons = marketingSeasonsOver(c.now.from, c.now.to)
-    .map((s) => `${s.name} (${s.days} of the days)`);
+    .map((s) => `${s.name} (${s.days} of the days${s.estimate
+      ? ', an estimate until the official UAE announcement' : ''})`);
   const parts = [...facts, ...(seasons.length ? [`these dates touch ${
     seasons.join(' and ')}, which may have played a part`] : [])];
   return parts.length ? `Likely cause: ${parts.join('; ')}.`

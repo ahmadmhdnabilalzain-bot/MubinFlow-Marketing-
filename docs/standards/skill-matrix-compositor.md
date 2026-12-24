@@ -62,8 +62,8 @@ marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
   when a re-shoot, a new generation or a plain cut is the honest way.
 - Proof task: take ten shots and decide, for each, composite, regenerate
   or leave; record the reason.
-- Measured by: the decision sheet and a senior's blind decision.
-- Pass line: the decision equals the senior's in 9 of 10 shots; every
+- Measured by: the decision sheet and a blind model reader's decision.
+- Pass line: the decision equals the reader's in 9 of 10 shots; every
   decision cites the playbook rule. Reference: a published visual
   effects supervisor's guide to when a shot is worth its cost.
 - State: partly built
@@ -102,10 +102,10 @@ marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
 - Mastery: a real product sits in a plate with the plate's light
   direction, softness, colour, contact shadow and reflections.
 - Proof task: place three supplied products into three plates and
-  have two compositors mark every mismatch.
+  have two automated readers mark every mismatch.
 - Measured by: the panel and the light checklist.
 - Pass line: 0 mismatches of direction, shadow or reflection marked by
-  both compositors in 3 of 3 plates. Reference: a leading product
+  both readers in 3 of 3 plates. Reference: a leading product
   photography campaign, read for light technique only.
 - State: not built
 - Backed by: skills/compositor/playbooks/put-a-product-in-a-scene.md,
@@ -114,7 +114,7 @@ marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
 - Taught in: playbooks/put-a-product-in-a-scene.md,
   frameworks/light-shadow-reflection.md, playbooks/relight-a-shot.md; worked
   in examples/rimal-composite-pass.md.
-- Gap: the suite refuses relight and placement; a person does it.
+- Gap: the suite refuses relight and placement; no tool of ours does it.
 
 ### K04. Perspective, scale and lens
 
@@ -209,8 +209,9 @@ marks; gaps of K02, K10 and K11 were corrected. K13 to K19 are new.
 
 - Mastery: raises resolution or frame rate without softness or
   tearing, and refuses where it cannot.
-- Proof task: enlarge five stills and two clips twofold and add frames
-  to one; compare with a native capture.
+- Proof task: enlarge five stills twofold, resize two clips plainly
+  and add true in-between frames to one (no film upscaler, 5ay);
+  compare with a native capture.
 - Measured by: a sharpness measure and the panel.
 - Pass line: sharpness within 15 per cent of a native capture; 0
   tearing on the added frames. Reference: published upscaling and

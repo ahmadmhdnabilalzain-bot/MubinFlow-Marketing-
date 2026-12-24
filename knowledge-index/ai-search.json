@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"d0e4863245",
+   "hash":"25739a725c",
    "tags":[
    "read","client","playbooks","product","search","answer","arabic",
    "facts"
@@ -50,7 +50,7 @@
   ]},
   {"file":
    "arabic-and-bilingual.md",
-   "hash":"dbf384e3ea",
+   "hash":"f07c5bf121",
    "tags":[
    "arabic","page","language","english","facts","names","answers","brief"
   ],"sections":[
@@ -68,7 +68,7 @@
   ]},
   {"file":
    "arabic-prompt-sets.md",
-   "hash":"fb1200c9d8",
+   "hash":"71ab12d42e",
    "tags":[
    "arabic","forms","prompt","answer","pages","colloquial","english",
    "intent"
@@ -86,7 +86,7 @@
   ]},
   {"file":
    "content-that-gets-cited.md",
-   "hash":"cffea522be",
+   "hash":"cd0813b997",
    "tags":[
    "pages","s12201","content","google","sourcing","answer","brief",
    "facts"
@@ -96,9 +96,9 @@
    [21,2,"What research shows"],
    [35,2,"Writing rules for a citable page"],
    [59,2,"What Google says you can ignore"],
-   [86,2,"Choosing"],
-   [106,2,"What not to do"],
-   [117,2,"Checking a page before it is prepared for release"]
+   [82,2,"Choosing"],
+   [102,2,"What not to do"],
+   [113,2,"Checking a page before it is prepared for release"]
   ]},
   {"file":
    "crawlers-and-access.md",
@@ -119,7 +119,7 @@
   ]},
   {"file":
    "entity-and-brand-signals.md",
-   "hash":"0747dbe8ca",
+   "hash":"88f12ecd45",
    "tags":[
    "name","s12202","google","brand","profile","facts","licence","markup"
   ],"sections":[
@@ -134,7 +134,7 @@
   ]},
   {"file":
    "evidence-table.md",
-   "hash":"0475ac43fe",
+   "hash":"4e92976f4b",
    "tags":[
    "firm","claims","google","hype","unproven","search","test","pages"
   ],"sections":[
@@ -266,7 +266,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"0f3d10ee28",
+   "hash":"49ac4b45f3",
    "tags":[
    "supports","published","google","https","tiers","title","publisher",
    "retrieved"
@@ -446,9 +446,9 @@
   ]},
   {"file":
    "wrong-facts.md",
-   "hash":"a743ebbf03",
+   "hash":"0ae508ecc7",
    "tags":[
-   "pages","source","facts","tool","correction","product","removals",
+   "pages","source","facts","tool","correct","product","removals",
    "search"
   ],"sections":[
    [1,1,"Playbook: wrong facts about a brand in AI answers"],
@@ -459,8 +459,8 @@
    [90,2,"More traps"],
    [96,2,"Decision points"],
    [104,2,"Choosing the route"],
-   [118,2,"Quality gate"],
-   [123,2,"Failure modes"]
+   [119,2,"Quality gate"],
+   [124,2,"Failure modes"]
   ]}
  ]}
 ]}

@@ -14,7 +14,7 @@
   ]},
   {"file":
    "adapter-and-gaps.md",
-   "hash":"4c6477c195",
+   "hash":"3c526b4820",
    "tags":[
    "refused","request","voice","adapter","text","code","music","model"
   ],"sections":[
@@ -29,9 +29,9 @@
   ]},
   {"file":
    "arabic-and-gulf.md",
-   "hash":"8b75e0a10a",
+   "hash":"2653390d96",
    "tags":[
-   "arabic","voice","english","accents","read","words","check","line"
+   "arabic","voice","accents","english","read","words","check","line"
   ],"sections":[
    [1,1,"Arabic and Gulf delivery"],
    [9,2,"What the platform states"],
@@ -46,7 +46,7 @@
   ]},
   {"file":
    "audio-isolation-and-effects.md",
-   "hash":"d6ba28cbef",
+   "hash":"1feaa9087a",
    "tags":[
    "voice","changer","accents","audio","effects","speech","isolation",
    "singing"
@@ -75,7 +75,7 @@
   ]},
   {"file":
    "dubbing.md",
-   "hash":"fc391584ce",
+   "hash":"4f74f1213b",
    "tags":[
    "dubbing","language","project","languages","target","transcript",
    "audio","video"
@@ -92,7 +92,7 @@
   ]},
   {"file":
    "errors-and-recovery.md",
-   "hash":"59470def67",
+   "hash":"33fd4afdaa",
    "tags":[
    "retry","invalid","request","report","errors","limit","audio","plan"
   ],"sections":[
@@ -106,9 +106,9 @@
   ]},
   {"file":
    "judging-output.md",
-   "hash":"c62f90f408",
+   "hash":"961a92a99a",
    "tags":[
-   "voice","word","checks","file","setting","layer","read","sound"
+   "voice","word","checks","file","setting","read","sound","transcript"
   ],"sections":[
    [1,1,"Judging the output"],
    [10,2,"Layer 1: what the agent measures"],
@@ -172,7 +172,7 @@
   ]},
   {"file":
    "normalisation-and-pronunciation.md",
-   "hash":"4bed5853f3",
+   "hash":"895415fefe",
    "tags":[
    "word","rule","names","version","dictionary","numbers","phoneme",
    "alias"
@@ -190,7 +190,7 @@
   ]},
   {"file":
    "pricing-and-quotas.md",
-   "hash":"7804e7dd64",
+   "hash":"2748ce3c81",
    "tags":[
    "minute","characters","free","voice","priority","billed","page","plan"
   ],"sections":[
@@ -204,7 +204,7 @@
   ]},
   {"file":
    "prompting-and-audio-tags.md",
-   "hash":"1410e4c670",
+   "hash":"1a3485c00e",
    "tags":[
    "voice","tags","model","break","page","words","delivery","ellipses"
   ],"sections":[
@@ -218,14 +218,14 @@
    [78,2,"An editing brief for an LLM"],
    [91,2,"More from the best-practices page (read 2026-12-14) [S1…"],
    [110,2,"Choosing"],
-   [128,2,"Failure modes"]
+   [127,2,"Failure modes"]
   ]},
   {"file":
    "recipes.md",
-   "hash":"dbdb68f6cc",
+   "hash":"a48da956a9",
    "tags":[
-   "route","voice","judgment","speech","adapter","check","prompt",
-   "dialogue"
+   "route","speech","voice","judgment","adapter","check","prompt",
+   "recorded"
   ],"sections":[
    [1,1,"Recipes by piece"],
    [10,2,"1. Short reel voice-over (English, 10 to 20 s)"],
@@ -240,22 +240,22 @@
    [85,2,"10. Voice change for a presenter"],
    [90,2,"11. Captions for a generated voice-over"],
    [95,2,"Choosing between routes (decision rules)"],
-   [106,2,"Traps"]
+   [107,2,"Traps"]
   ]},
   {"file":
    "sound-effects.md",
-   "hash":"4497398aa0",
+   "hash":"c58bf3703e",
    "tags":[
-   "loop","prompt","sound","judgment","effects","music","clip","count"
+   "loop","prompt","judgment","sound","music","effects","clip","count"
   ],"sections":[
    [1,1,"Sound effects"],
    [8,2,"Parameters"],
    [33,2,"What v3 does better"],
    [40,2,"Prompting"],
-   [56,2,"Recipes for marketing pieces"],
-   [72,2,"Checks"],
-   [82,2,"Failure modes"],
-   [96,2,"Choosing"]
+   [57,2,"Recipes for marketing pieces"],
+   [73,2,"Checks"],
+   [83,2,"Failure modes"],
+   [97,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
@@ -331,9 +331,9 @@
   ]},
   {"file":
    "speech-request.md",
-   "hash":"56baf759b1",
+   "hash":"7433bcb51a",
    "tags":[
-   "text","request","voice","model","pieces","previous","audio",
+   "text","request","voice","model","called","pieces","previous",
    "characters"
   ],"sections":[
    [1,1,"The speech request"],
@@ -344,21 +344,21 @@
    [83,2,"Streaming and timestamps"],
    [91,2,"Checks before a paid call"],
    [101,2,"Choosing"],
-   [123,2,"Traps"]
+   [121,2,"Traps"]
   ]},
   {"file":
    "studio-and-agents.md",
-   "hash":"9c977f78f7",
+   "hash":"4f222081c5",
    "tags":[
-   "projects","studio","chapters","auto","voice","download","convert",
-   "default"
+   "projects","studio","voice","auto","download","default","kbps",
+   "speech"
   ],"sections":[
    [1,1,"Studio, projects and the agents platform"],
    [7,2,"What exists"],
    [21,2,"Would we use them?"],
-   [35,2,"Studio project settings (read 2026-12-14)"],
-   [70,2,"Choosing"],
-   [83,2,"Traps"]
+   [36,2,"Studio project settings (read 2026-12-14)"],
+   [71,2,"Choosing"],
+   [81,2,"Traps"]
   ]},
   {"file":
    "terms-and-rights.md",
@@ -379,9 +379,9 @@
   ]},
   {"file":
    "transcription-and-alignment.md",
-   "hash":"440d28d055",
+   "hash":"4cb76f7a21",
    "tags":[
-   "scribe","audio","word","alignment","captions","speech","code",
+   "scribe","word","audio","alignment","captions","speech","code",
    "number"
   ],"sections":[
    [1,1,"Transcription and alignment"],
@@ -395,18 +395,18 @@
   ]},
   {"file":
    "voice-design.md",
-   "hash":"408fb85e80",
+   "hash":"893d765187",
    "tags":[
    "voice","design","description","previews","default","remix",
-   "generated","consent"
+   "generated","call"
   ],"sections":[
    [1,1,"Voice design and remix"],
    [9,2,"Design: POST /v1/text-to-voice/design"],
    [34,2,"Remix: POST /v1/text-to-voice/{voiceid}/remix"],
    [39,2,"From preview to voice"],
    [56,2,"Use"],
-   [72,2,"Traps"],
-   [84,2,"Choosing"]
+   [75,2,"Traps"],
+   [87,2,"Choosing"]
   ]},
   {"file":
    "voice-job-router.md",
@@ -425,9 +425,9 @@
   ]},
   {"file":
    "voice-settings.md",
-   "hash":"eb69c35af8",
+   "hash":"8210a0e111",
    "tags":[
-   "settings","stability","take","voice","similarity","speed","models",
+   "take","settings","stability","voice","similarity","speed","models",
    "calls"
   ],"sections":[
    [1,1,"Voice settings"],
@@ -441,9 +441,9 @@
   ]},
   {"file":
    "voices.md",
-   "hash":"f9f05339ca",
+   "hash":"c0ae275bc5",
    "tags":[
-   "voice","clone","line","voices","models","clones","files","library"
+   "voice","clone","voices","line","models","clones","files","library"
   ],"sections":[
    [1,1,"Voices"],
    [9,2,"Kinds of voice"],

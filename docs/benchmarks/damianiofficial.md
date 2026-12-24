@@ -82,10 +82,10 @@ pieces). Reference account, not a client.
 ## What the app must make to match this account
 
 - Macro jewellery stills and reels on a burgundy or ivory ground,
-  directional light. generation-specialist (Seedance 2.5 and image
-  models) with colourist. Gap on fidelity: stones, settings and
-  metal finish must be exact, so the base must be the client's
-  photography. Close if built from real product plates.
+  directional light. generation-specialist (Muse Video 2 or Happy
+  Wan; Nano Banana 3, Flux 3.1 or Muse Image 2) with colourist. Gap on
+  fidelity: stones, settings and metal finish must be exact, so the base must
+  be the client's photography. Close if built from real product plates.
 - A 15-second campaign reel cut to strings: logo reveal, face,
   macro. film-editor, compositor, sound-designer. Close from
   supplied footage; Close if the model shot is generated.
@@ -94,8 +94,9 @@ pieces). Reference account, not a client.
 - Event recaps from supplied footage. film-editor. Close.
 - Restrained serif titles and logo animation. compositor, graphic
   designer. Close.
-- Orchestral and string score. sound-designer. Close: licensed or
-  generated music must be cleared and recorded.
+- Orchestral and string score. sound-designer. Close: cleared and
+  recorded; generated music in no client piece before the ElevenLabs
+  plan covering agency use is in place.
 - English captions with a campaign tag system. copywriter. Can
   today.
 - Arabic version of the same campaign for the Gulf market.
@@ -115,7 +116,8 @@ older lines here that call for real people are superseded by it.
 - The jewellery itself and the macro plates of it.
 - The boutique, the event, the villa.
 - Generation can supply: set extensions, light, backdrops, snow
-  and winter dressing, title cards and music beds.
+  and winter dressing, music beds (once the plan is in place); code
+  lays title cards.
 
 No compliance claim is made here.
 

@@ -85,12 +85,14 @@ readable (S12).
 ## Home and field services
 
 ### M1 Emergency line first
-- Layout: phone number large, service line above, name below.
+- Layout: phone number leads by weight and place, service line above,
+  name below; sizes stay within the card sizes.
 - Type and colour: heavy sans; high contrast.
 - Stock and finish: durable coated 350 gsm.
 - Says: call now. Not for: a design-led brand.
 - Arabic: Arabic line first when the buyer reads Arabic.
-- Print: number 12 pt up; digits checked against the sheet.
+- Print: number large, within the card sizes (name 9.5 to 12.5 pt);
+  digits checked against the sheet.
 - Seen: V1 focus on one line (24/7 example).
 
 ### M2 Magnet card
@@ -150,7 +152,7 @@ readable (S12).
 - Seen: V2 colour rules (duotone).
 
 ### K4 Founder card, short
-- Layout: name, role, QR; no slogan line.
+- Layout: name, role, contacts, QR; no slogan line.
 - Type and colour: sans; neutral.
 - Stock and finish: soft-touch.
 - Says: direct. Not for: a firm needing a licence line.

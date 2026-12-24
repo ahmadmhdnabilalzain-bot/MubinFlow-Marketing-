@@ -93,11 +93,16 @@ export type MarketingCdMath = { rows: MarketingCdRow[]; base: number;
   deductions: MarketingCdTaken[]; hardFails: string[]; total: number;
   pass: boolean };
 
+/** 5bb: on a website 2 to 4 words is the aim and no word count alone
+ * refuses a headline; printed and advert kinds keep their own limit. */
+const WEBSITE_KINDS: readonly string[] = ["page", "card-page"];
+
 const r2 = (n: number) => Math.round(n * 100) / 100;
 
 /** The score math: each aspect's points (score of 10 times its rescaled
- * weight), the base, each deduction, the hard fails (a headline of
- * eight words or more, a number the brief does not hold) and the total.
+ * weight), the base, each deduction, the hard fails (off a website a
+ * headline of eight words or more, a number the brief does not hold) and
+ * the total.
  * Throws when a scored aspect has no score: never read as zero. */
 export function marketingCdMath(kind: string, hasResult: boolean,
   scores: Partial<Record<MarketingCdAspect, number | null>>,
@@ -126,7 +131,8 @@ export function marketingCdMath(kind: string, hasResult: boolean,
       points: D.passive, why: `passive call to action: ${c.passive.join(
         ", ")}` }] : [])];
   const hardFails = [
-    ...(!signed && c.headlineWords >= MARKETING_CD_HEADLINE_FAIL ? [
+    ...(!signed && !WEBSITE_KINDS.includes(kind)
+      && c.headlineWords >= MARKETING_CD_HEADLINE_FAIL ? [
       `headline of `
       + `${c.headlineWords} words (fails at ${MARKETING_CD_HEADLINE_FAIL}`
       + " or more)"] : []),

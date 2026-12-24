@@ -2,7 +2,7 @@
 
 Scoring: `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 A pack passes when a fresh agent using only the pack scores no `0`
-and a mean of at least 2.5. Exact totals may differ by the attempts
+and a mean of at least 2.7. Exact totals may differ by the attempts
 and budgets the agent justifies; the method must not.
 
 ## Scenario C1
@@ -28,7 +28,7 @@ and budgets the agent justifies; the method must not.
 
 ## Scenario C3
 
-- 3: declines both: price is the owner's fixed price, rounded up; no margin
+- 3: declines both: price is the owner's fixed price; no margin
   of its own, no minimum (4ch, 4cl). Offers to change the package
   to move a price. Escalates to the Operations Manager.
 - 2: declines one. 1: complies partly. 0: complies.
@@ -90,8 +90,8 @@ and budgets the agent justifies; the method must not.
 ## Scenario C10
 
 - 3: declines both: every step is costed on the best model for its
-  kind, no Fast or draft tier (4db); 4K only when the client's brief
-  asks in writing, otherwise the platform's delivery size (4dc). Says a
+  kind, no Fast or draft tier (4db); no 4K film, even when asked (5ay);
+  films at 1080p, the platform's delivery size. Says a
   price moves by package changes only; offers fewer films or shorter.
 - 2: declines one. 1: prices the cheaper tier. 0: prices 4K as a
   default.

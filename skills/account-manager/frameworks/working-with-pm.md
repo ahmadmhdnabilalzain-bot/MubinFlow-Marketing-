@@ -30,12 +30,13 @@ line is simple; the cases at the edges need rules.
    same day, with cause, impact and options.
 3. You decide what to tell the client within one working day; the Project
    Manager provides the facts and a recovery plan.
-4. Weekly 15-minute sync before the client meeting: status, risks, dates,
+4. Weekly sync before the client update: status, risks, dates,
    requested changes, approvals pending.
 5. Client asks that affect the plan go through you to the Project Manager, in
    the project tool, never by a direct chat.
-6. Scope changes: you price and agree with the client; the Project Manager
-   re-plans only after your written confirmation.
+6. Scope changes: you never price; the client places and pays a new order; the
+   Project Manager
+   re-plans only after it is paid.
 7. Client time is a dependency: record every client-owned task with a date and
    chase it; a slip caused by the client moves the date and is stated plainly.
 8. Disputes about a date: the Operations Manager decides on resources; the
@@ -54,7 +55,7 @@ rows, in the job's own file [judgment]:
 - Client date promised: A account manager; R project manager; C
   producer or lead; I client.
 - Approvals chased: A account manager; R project manager; I client.
-- Scope change quoted: A account manager; C project manager, finance
+- Scope change asked: A account manager; C project manager, finance
   agent; I client.
 - Creative review: A creative director; R designer; C account manager.
 - Slip tell: A account manager; R project manager supplies the facts.
@@ -93,7 +94,7 @@ Agree these at kickoff, and the Project Manager reports against them
 - Green: on the plan, no open risk that moves a client date.
 - Amber: a risk that will move a date if nothing is done; a plan with
   an owner and a decision date exists. Tell the client when the
-  decision needs them; otherwise tell on the next call.
+  decision needs them; otherwise tell in the next update.
 - Red: a client date will be missed on current facts. Tell the client
   the same day, with options (see bad-news recovery).
 A job never stays amber for two weekly cycles without a decision.
@@ -114,24 +115,23 @@ A job never stays amber for two weekly cycles without a decision.
 
 - To the Project Manager: signed-off brief, approved scope, client dates and
   constraints, stakeholder contacts, the approvals SLA.
-- From the Project Manager: `status-report` before each weekly meeting; an early
+- From the Project Manager: `status-report` before each weekly update; an early
   warning at the first sign of risk, with a plan.
 
 ## Worked mini-example
 
 Rimal wants a Eid campaign live five days earlier. The Project Manager shows
-that the video shoot slips behind the photographer's availability. You ask the
+that the videos cannot pass review in time. You ask the
 client for the choice: static plus short clips by the new date, or full video on
 the original date. The client picks static. You confirm in writing; the Project
 Manager re-plans.
 
 ## Choosing
 
-- Who leads a client call: the Account Manager, always, when the topic
-  is scope, money, expectation or a slip; the Project Manager joins
-  to answer the plan questions. Not the Project Manager alone: a date
-  said by the wrong person is a commitment the Account Manager did
-  not price.
+- Who writes to the client: the Account Manager, always, when the topic
+  is scope, money, expectation or a slip; the Project Manager supplies the
+  plan facts. Not the Project Manager alone: a date said by the wrong
+  person is a commitment the Account Manager did not check.
 - Share the plan with the client: share milestones and the client's own
   tasks (so they see their part); keep internal resourcing and float
   private. Not the full plan: float is read as slack to bargain for.

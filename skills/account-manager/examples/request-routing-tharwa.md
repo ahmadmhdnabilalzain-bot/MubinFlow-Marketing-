@@ -22,7 +22,7 @@ proposal, Scope of work.
 
 - Five videos: outside the order; a new order Hessa places and pays first.
   The agent quotes no price (4qq).
-- Arabic subtitles on the posts already in scope: inside this order (4rs).
+- Arabic subtitles on the posts already in scope: inside this order (4rk).
 - Moving the November article by one week to make room: inside this order;
   no new order and no round used.
 
@@ -34,7 +34,7 @@ proposal, Scope of work.
 
 ## Options
 
-1. Offer: the video series is ordered in its own chat, paid in full in
+1. Offer: the video series is a new social content order, paid in full in
    advance there; this plan carries on unchanged.
 2. Offer: three short LinkedIn explainers inside this order if we swap
    four posts in November and December. Date: 2026-11-21.
@@ -42,8 +42,9 @@ proposal, Scope of work.
 ## Recommendation
 
 Offer both. Message to Hessa on 2026-10-12 at 08:45: "Good morning Hessa.
-Yes, a corporate tax series is a good idea. Videos are a different service
-with their own chat, so here is the link to order them there. Inside this
+Yes, a corporate tax series is a good idea. Five videos go beyond
+this plan, so they are a new content order; here is where to place it. Inside
+this
 plan we can also do three LinkedIn explainers by 21 November if we swap
 four posts. Which would you like?"
 

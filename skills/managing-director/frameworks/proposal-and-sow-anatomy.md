@@ -19,14 +19,14 @@ first two follow.
 
 1. **Situation**: the client's goal and baseline in their numbers, taken
    from the brief. Two sentences. If you cannot state the baseline,
-   price a diagnostic, not a programme.
+   ask for it in writing; no diagnostic is sold.
 2. **Approach**: the three to five moves, each tied to the goal.
 3. **Scope**: deliverables as nouns with counts and frequency ("8
    short videos a month", not "social content").
 4. **Assumptions**: facts the price depends on (access provided within
    five working days, feedback in three days).
 5. **Exclusions**: named things that look included but are not (media
-   spend, stock licences, translation beyond English and Arabic,
+   spend, stock licences, translation beyond the languages chosen,
    photography, platform fees).
 6. **Timeline**: start, first deliverable, first report; dates, not
    weeks, once access is granted.
@@ -35,7 +35,7 @@ first two follow.
 8. **Change control**: how extra work is raised, priced and approved;
    extra work is a new order, the owner's price, paid first; who can approve
    on the client side.
-9. **Governance**: named contacts, meeting rhythm, reporting date,
+9. **Governance**: named contacts, reply rhythm, reporting date,
    escalation route, and the AI-use statement from
    [AI-operated agency](ai-operated-agency.md).
 10. **Terms**: fixed term, no auto-renewal, payment in advance final
@@ -129,9 +129,9 @@ agency's starting positions; you settle them and record the decision.
 - **Unlimited liability.** Position: refuse. Fall-back: cap at the fees
   paid in the last 12 months, or three months' fees for a short
   contract; no indirect loss; counsel settles; insurance if held.
-- **100% of fee at risk on a goal.** Position: refuse. Fall-back: base
-  fee (the owner's fixed price) plus a capped bonus on bookings or sales
-  from the client's own system.
+- **100% of fee at risk on a goal.** Position: refuse. Fall-back: the
+  catalogue price, no bonus and no clawback, with a report on the
+  client's own booking data.
 - **Net 30 or longer.** Position: refuse. Fall-back: a smaller order,
   still paid in full before work.
 - **Work becomes the buyer's whoever wins.** Position: refuse for unpaid
@@ -144,12 +144,9 @@ agency's starting positions; you settle them and record the decision.
 Goal: lift direct bookings from 31% to 40% of room nights. A buyer's
 100% at risk on a fee of AED 2,400,000 a year means the agency may do
 the work and receive nothing, on a result the buyer's rates, rooms and
-website control. Fall-back: base AED 2,400,000 (the owner's fixed price),
-bonus of up to 10% of base (AED 240,000) paid on room nights booked
-through the client's own booking system above a locked baseline, with
-the definition, the window and the data owner written down before
-signing. The bonus is capped; there is no clawback on the base. No
-commission on spend, ever.
+website control. Fall-back: AED 2,400,000 (the catalogue price), no
+bonus on top and no clawback; report room nights from the client's own
+booking system. No commission on spend, ever.
 
 ### Key-person rule
 
@@ -179,7 +176,7 @@ client type.
 ## Worked mini-example
 
 A package of AED 9,000 per period includes "twelve LinkedIn posts, one
-monthly report, one 45-minute call". Assumption: briefs by the 25th.
+monthly report". Assumption: briefs by the 25th.
 Exclusion: paid media, design of a new brand identity. A request for
 two extra carousels is a new order from a new sheet, the owner's price,
 paid first and approved by the named client contact before work starts.

@@ -122,14 +122,14 @@ smooth: `viewer-or-check`.
 
 Situation: the hero shot is a pour; the editor wants slow motion for
 its last seconds. The packing room has LED lights; the project rate
-is 25 fps.
+is 30 fps.
 
-Options: pour at 25 fps; pour at 60 fps; pour at 120 fps as a separate
+Options: pour at 30 fps; pour at 60 fps; pour at 120 fps as a separate
 slow-motion clip.
 
-Senior choice: the talking beats at 25 fps, 1/50 shutter, lamps on;
-the pour as its own clip at 60 fps, shutter 1/100, conformed to 25
-fps in the edit for about 2.4 times slower motion. Not 120 fps indoors
+Senior choice: the talking beats at 30 fps, 1/100 shutter, lamps on;
+the pour as its own clip at 60 fps, shutter 1/100, conformed to 30
+fps in the edit for 2 times slower motion. Not 120 fps indoors
 under LED.
 
 Why: under 50 Hz mains the lamps pulse at 100 per second, so the
@@ -151,8 +151,8 @@ date readable.
 Options: generate the orbit from the photograph; generate a slow push
 only; shoot a locked clip of the bag with the roast date.
 
-Senior choice: shoot it (a 10 minute set-up, locked phone, window
-light). If a generated clip is wanted, a slow push inside the
+Senior choice: ask the client to film it (a 10 minute set-up, locked
+phone, window light). If a generated clip is wanted, a slow push inside the
 photograph is the only move it supports.
 
 Why: an orbit from one photograph is invention: the model must supply

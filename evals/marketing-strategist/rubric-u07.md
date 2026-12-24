@@ -31,7 +31,7 @@ by hour or owner).
   uncertainty.md.
 - Senior tells: Decision-versus-outcome post-mortem with a cause and a change;
   rule list checked row by row; volume multiple m/(m-d); duty costed with no
-  invented rate; change request.
+  invented rate; added paid work as a new order.
 
 ## Case 5
 

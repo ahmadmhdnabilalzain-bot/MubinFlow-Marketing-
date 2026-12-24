@@ -180,10 +180,10 @@ and compliance, not what an answer already says.
 ## Tools and how this agent gets the result
 
 - Running prompts in ChatGPT, Gemini, Perplexity, Copilot, Claude: the
-  agent's `web_search` is not those products. A person on the agency
-  side or the client runs the prompt set logged out from a UAE location,
-  or a licensed tracker does; the agent writes the set, the scoring
-  sheet and reads the results. Nothing here shows true prompt volume.
+  agent's `web_search` is not those products. The client's team runs
+  the prompt set logged out from a UAE location, or a tracker the owner
+  has approved does; the agent writes the set and the scoring sheet and
+  reads the results. Nothing here shows true prompt volume.
 - Bing Webmaster Tools AI Performance and Search Console AI counts: the
   person with access exports; the agent analyses. [S14062][S93]
 - Server logs for AI bots: from the host or CDN, read with the
@@ -233,8 +233,9 @@ and compliance, not what an answer already says.
   associations) and authored expert pages.
 - Brief: low-demand category (prompt pilot shows few shortlists). Do
   basics only and re-run in 90 days.
-- Brief: client with budget for a tracker. Buy only after the pilot
-  shows movement; trackers' prompt lists are their own.
+- Brief: client with budget for a tracker. Propose one only after the
+  pilot shows movement; buying a new paid tool needs the owner.
+  Trackers' prompt lists are their own.
 
 ## Failure modes
 

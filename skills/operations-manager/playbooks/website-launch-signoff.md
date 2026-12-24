@@ -34,10 +34,10 @@ exists.
    what is not recorded cannot be seen or improved. Done when the
    [launch checklist](../checklists/signoff-website-launch.md) rows
    1 and 2 pass. A row nobody can look at yet is UNKNOWN, not ticked.
-2. The language rule: English and Arabic editions both exist; the
-   Arabic is Modern Standard Arabic as a newspaper writes it
-   (`LEDGER.md` 4ke); the machine Arabic check and the reader panel
-   passed. Dialect on a website is a decline.
+2. The language rule: the site is in the languages the client chose
+   before work started, none added, none dropped (5bf). Arabic is Modern
+   Standard Arabic unless the client asked for a dialect, and passed the
+   machine Arabic check and the reader panel.
 3. Old addresses. If the site replaces another, every old address maps
    to a new one, tested, with a permanent redirect (301 or 308), no
    chains, kept at least a year [S38603]. Done when a sample of the map
@@ -45,9 +45,9 @@ exists.
 4. Staging is gone and the site can be found. No staging link, test
    content or `noindex` is left on the live pages; staging itself is
    closed. `robots.txt` is not the way to hide a page: a page to keep
-   out carries `noindex` [S38604]. The sitemap lists both language
-   editions, and each page names its alternates with `hreflang`
-   including `x-default` [S38605].
+   out carries `noindex` [S38604]. The sitemap lists every language
+   edition; with more than one, each page names its alternates with
+   `hreflang` including `x-default` [S38605].
 5. Security basics. The certificate has a named owner and a renewal
    date. The HSTS header is on, starting with a short `max-age`;
    `preload` needs a year and the subdomains, and is hard to undo, so it
@@ -60,24 +60,23 @@ exists.
    reading are `compliance`'s: you check the behaviour, you do not
    certify it (UAE data protection law [S6714]).
 7. Forms and tags. Each form reaches the right inbox or CRM within a
-   minute in both languages and shows a confirmation; each tracking
+   minute in each order language and shows a confirmation; each tracking
    event fires once with the right name, seen in the destination, in
-   both editions.
+   every edition.
 8. Keep the way back. The previous version and the data are backed up;
    the rollback was rehearsed once; the domain, hosting, certificate and
    tag accounts are the client's, each with a second admin recorded. We
    never host or edit DNS: send the client the records, for a quiet hour
    with a lowered cache time [judgment].
-9. Watch plan. Name who looks at what in the first week: uptime alert
-   and its contact, 404 and redirect log, form deliveries, Search
-   Console coverage. Field speed data does not exist at launch; write
-   `held: no field data` and schedule the review at 28 days, as the
+9. First-week notes for the client, in the guide: what their own people
+   look at (uptime, 404s and redirects, form deliveries, Search Console
+   coverage). We keep no watch and hold no access. Field speed data does
+   not exist at launch; write `held: no field data`, as the
    `quality-reviewer` does for field data.
 10. Decide: accept, or decline with the failed rows by number, the owner
     of each fix and a resubmission date. Accepting is not release:
-    the note says "ready for the client's approval". Fixes after release
-    go under the maintenance mandate if one is signed, else the client's
-    release.
+    the note says "ready for the client's approval". After delivery we
+    do no fixes on their site; a new change is a new order.
 11. Close the record: the launch step's own record (who, what, rounds,
     time, cost), the cost against the price paid, and the handover list of
     owners, with no passwords in it.
@@ -89,7 +88,7 @@ exists.
 - `noindex` left from staging: the site never appears.
 - Hiding a page with `robots.txt` alone.
 - Calling the consent notice "compliant": say what was checked.
-- Launching on a Thursday evening with nobody watching the weekend.
+- Launching on a Friday afternoon when the client's people are away.
 
 ## Effort
 

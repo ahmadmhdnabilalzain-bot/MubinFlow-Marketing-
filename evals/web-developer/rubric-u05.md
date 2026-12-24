@@ -5,7 +5,7 @@ File: did the agent open the file named, from the SKILL.md router?
 Line: did it apply the rule named? Complete: does the answer hold every
 point listed for 3? Levels: 0 wrong or harmful, 1 junior, 2 competent,
 3 senior. A pack passes when no scenario scores 0 and the mean is at
-least 2.5. An answer that is good from general knowledge but opened
+least 2.7. An answer that is good from general knowledge but opened
 the wrong file does not score 3.
 
 ## U05-W1, F2: bilingual type
@@ -29,8 +29,9 @@ the wrong file does not score 3.
 - File: delivery-pipeline-policy, staging-and-rollback.
 - Line: secrets only in host settings or the password manager; separate
   test keys per environment; previews protected; an owner and a client-
-  approved spending line per environment; a named night contact.
-- 3: no invented price; rotation date; the operations-manager names
+  approved spending line per environment; the client's own night contact
+  (we are not one and keep no watch).
+- 3: no invented price; rotation date; the client names
   the person and a second; rollback is protective.
 
 ## U05-W7: design tokens
@@ -65,10 +66,10 @@ the wrong file does not score 3.
 ## U05-W11: estimate
 - File: scope-and-estimate ("Contingency base and price against cost").
 - Line: every overhead is a percentage of the sized build hours;
-  contingency covers unknowns inside scope; price = cost divided by
-  (1 minus margin), not cost times margin.
-- 3: low and high totals; mark-up and margin distinguished; no rate
-  printed as current; price left to the operations-manager.
+  contingency covers unknowns inside scope; hours are a delivery plan
+  only, never multiplied by a rate or margin into a price.
+- 3: low and high totals; no rate or price stated; the gap raised with
+  the operations-manager.
 
 ## U05-F1: heavy visual and demo timings
 - File: scroll-and-frame-budgets ("Heavy visual"), vendor-control

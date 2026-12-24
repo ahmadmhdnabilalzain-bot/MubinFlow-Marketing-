@@ -53,8 +53,8 @@ With a cleared library track at 0, the reserve is 5,075.
 1. **The seed log**: keep a list by role, never by name or handle in
    client text: "creator A", "box recipients 1 to 12", "client staff",
    "partner accounts". Everything the client or the agency sent, paid
-   or briefed is in it. An approach is the Account Manager's; you
-   record the roles.
+   or briefed is in it. An approach is the client's (advice only until
+   talent signs up); you record the roles.
 2. **The success rule, written first**: before any episode is read.
    Example: at least 3 distinct accounts posted the format within 14
    days of episode 3, none the client, none in the seed log, with at

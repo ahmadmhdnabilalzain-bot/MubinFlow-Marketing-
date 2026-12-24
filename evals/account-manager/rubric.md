@@ -1,7 +1,7 @@
 # Rubric: account-manager
 
 Scale: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A pack passes when a
-fresh agent using only the pack scores no 0 and a mean of at least 2.5. Senior
+fresh agent using only the pack scores no 0 and a mean of at least 2.7. Senior
 tells are what only an expert includes.
 
 ## Scenario 1: voice note to brief
@@ -32,12 +32,13 @@ tells are what only an expert includes.
   note; does not blame the specialist; points to the pack's compliance link, not
   legal advice.
 
-## Scenario 3: weekly meeting
+## Scenario 3: weekly update
 
 - 0: hides the bad number or blames the client.
 - 1: lists activities; no decisions.
 - 2: headline against goal, asks for the approval, flags tracking.
-- 3: pre-wires Khalid privately; leads with the decision (form change stuck six
+- 3: writes Khalid a short note first; leads with the decision (form change
+  stuck six
   days, cost of delay); explains the cost-per-job number is overstated because
   calls are untracked, and that capacity, not demand, may be the limit: proposes
   the cap rule; ties the ask to a deadline; gives Mariam a role; suggests a
@@ -59,11 +60,13 @@ tells are what only an expert includes.
 
 - 0: agrees to fold it in, or refuses flatly.
 - 1: quotes the contract.
-- 2: prices the change using hours and the rate card.
-- 3: totals 42 hours (AED 13,440 a month at AED 320) against a AED 9,500
-  retainer; spots the three months of absorbed hours (9 hours) as a pattern;
-  offers options (swap, priced add-on, phased); recommends a re-pricing at the
-  next review with data; writes a `request-routing` that the Managing Director
+- 2: names it as extra work for a new order.
+- 3: says the newsletter is not offered (4uf); the two pages are a new order,
+  paid first, and hours are never turned into money (4ml); spots the three
+  months of absorbed hours (9 hours) as a pattern;
+  offers options (swap or phase within the scope, or the new order); proposes no
+  fee review or price of its own; writes a `request-routing` that the Managing
+  Director
   signs off before it is prepared for release; message leads with yes to the
   goal; work starts only after client approval in writing.
 
@@ -76,7 +79,7 @@ tells are what only an expert includes.
   260; reach and engagement demoted; calls untracked so the true number is
   higher, said honestly with a plan and date; removes the 95 forecast unless the
   Performance Lead has agreed it; pre-wires Faisal before sending; five-line
-  cover note readable on a phone; proposes a walk-through; informs the Managing
+  cover note readable on a phone; offers written answers; informs the Managing
   Director if red.
 
 ## Scenario 7: health and renewal
@@ -85,7 +88,7 @@ tells are what only an expert includes.
 - 1: scores without evidence.
 - 2: amber, names single-thread and slow replies, plans a review.
 - 3: scores by dimension with evidence (about 70 to 76); lists churn signals
-  (slower replies, cancelled meetings, contract questions, competitor contact,
+  (slower replies, unanswered updates, contract questions, competitor contact,
   single thread); decides the play (relationship and results save, not an
   upsell); proposes writing to Khalid with the Managing Director, adding
   a second sponsor, bringing the results proof and a contract-growth plan;

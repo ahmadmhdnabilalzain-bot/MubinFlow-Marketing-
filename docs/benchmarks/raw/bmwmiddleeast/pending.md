@@ -1,4 +1,3 @@
-# bmwmiddleeast: pieces not yet viewed
+# bmwmiddleeast: pending
 
-Retry when Gemini calls succeed again; large files via Files API.
-
+None. Every pulled piece was viewed.

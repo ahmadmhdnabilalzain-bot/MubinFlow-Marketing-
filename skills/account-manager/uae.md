@@ -78,20 +78,17 @@ Say so kindly and keep decisions there
   sign-off [judgment]. Ask at kickoff: who signs, who must be consulted, how
   many steps, how long each takes.
 - Procurement for larger clients may demand supplier registration, a purchase
-  order and tender documents before the first invoice. Ask early and put the
+  order and tender documents before the first payment. Ask early and put the
   lead time into the plan.
 - Do not mistake politeness for agreement. "Inshallah", "we will see" and "let
   me discuss" usually mean not yet. Ask for a date.
 
 ## Payment customs
 
-- Post-dated cheques are normal, but a returned cheque is no longer a crime for
-  insufficient funds; the position is set out in
+- We are paid in full in advance, before any concept: no order runs on credit
+  and there is nothing to chase.
+- A returned cheque is no longer a crime for insufficient funds; see
   [Commercial basics](frameworks/commercial-basics.md) [S29].
-- Late payment is common in some sectors; plan the cash cycle and set the chase
-  ladder at onboarding. Do not wait until day 60.
-- Relationship pressure comes before legal pressure: the owner-to-owner
-  conversation resolves most cases.
 - Guidance for marketers, not legal advice; check the primary source and note
   the date read before acting.
 

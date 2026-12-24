@@ -5,6 +5,9 @@ Read on 2026-12-11 from Google's Gemini API pages: the model page
 generation guide (/docs/image-generation) and the pricing page. A fact
 the pages do not state is marked "not found". Nothing was generated.
 
+Record only. We make pictures with Nano Banana 3, Flux 3.1 or Muse Image 2,
+lay lettering by code and use no generation upscaler.
+
 ## Model and call
 
 - Model code `gemini-nano-banana-3`, stable, latest update December
@@ -89,9 +92,3 @@ the pages do not state is marked "not found". Nothing was generated.
 - Search grounding: 5,000 free requests a month shared across Gemini 3
   and newer, then USD 14 per 1,000, capped at 1,500 a day.
 - Free tier: not available. Paid tier does not train on your data.
-
-## What our adapter lacks (see `google-image.ts`)
-
-It targets `gemini-nano-banana-2.1` with minimal thinking only. Not in
-it by a grep: the Nano Banana 3 model, 8K, `background`, masks, upscale,
-layers, SVG and video references. UT5 confirms in code.

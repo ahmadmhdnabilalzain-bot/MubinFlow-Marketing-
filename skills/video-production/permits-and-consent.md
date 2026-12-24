@@ -85,7 +85,8 @@ not release the call sheet until every permit row has one.
   video. Fields: name, contact, shoot date, uses allowed (channels,
   paid use, length, territory), signature, and the right to withdraw
   before the video is made public. Anyone under 18 needs a parent or
-  guardian signature, plus the care rules in [live.md](live.md).
+  guardian signature; a live stream also follows the minor rules in
+  [live.md](live.md).
   Done when the form is saved with the shoot.
 - Staff are people too: an employment contract does not replace a
   consent form.

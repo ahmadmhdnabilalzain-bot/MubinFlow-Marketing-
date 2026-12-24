@@ -4,10 +4,10 @@ Verified: 2026-12-21
 
 Read when a short piece is about to be exported, checked or handed
 over, and the question is "how loud, how peaky, and does it work
-muted". It extends [levels, ducking and bands](levels-ducking-and-
-bands.md) and the loudness standards file in video editing. Lines
-carry ids (`LUD1`). Where a platform page states no figure, the
-figure here is the product's own and is labelled so. [judgment]
+muted". It extends [levels, ducking and bands](levels-ducking-and-bands.md) and
+the loudness standards file in video editing. Lines carry ids (`LUD1`). Where a
+platform page states no figure, the figure here is the product's own and is
+labelled so. [judgment]
 
 ## Working targets in this product
 
@@ -16,7 +16,7 @@ figure here is the product's own and is labelled so. [judgment]
   read states a target or a tolerance; this is the product's own
   choice (the delivery profiles hold it). Never write it as "the
   platform's requirement".
-- LUD2. Audio ad (a spot for an audio service): -16 LUFS, -1 dBTP,
+- LUD2. Audio ad (a spot for an audio service): -16 LUFS, -2 dBTP,
   tolerance 1.5 LU, stereo, 44.1 kHz, a bit rate of 192 to 320 kbps;
   the delivery profile holds the figures and where they came from.
 - LUD3. A UAE broadcast or cinema spot: the buyer's delivery sheet
@@ -57,7 +57,7 @@ figure here is the product's own and is labelled so. [judgment]
 ## Sound off and the first three seconds
 
 - LUD11. Most feed views start muted. A piece that needs sound to be
-  understood fails the first view. Test: watch it muted; the offer,
+  understood fails the first view. Test: check it with sound off; the offer,
   the product and the next step must be clear from picture and
   captions alone.
 - LUD12. Captions: on screen by the first spoken word, inside the
@@ -81,8 +81,9 @@ figure here is the product's own and is labelled so. [judgment]
 
 - LUD17. Phone speakers have little below 150 Hz and are mono or near
   it. Fold the mix to mono (`pan=mono|c0=0.5*c0+0.5*c1`) and
-  listen; anything that disappears or flips polarity is a fault.
-- LUD18. Listen at a low level too. A mix that is clear at low volume
+  give it to the listening tool; anything that disappears or flips polarity is a
+  fault.
+- LUD18. Check a low-level copy too. A mix that is clear at low volume
   holds on a crowded train, in a car, or in a café.
 - LUD19. Bluetooth earbuds delay the sound by 100 to 200 ms. The
   piece cannot fix that; a player aligns it. Do not nudge sync to
@@ -116,7 +117,7 @@ figure here is the product's own and is labelled so. [judgment]
 - The file is -9 LUFS "to stand out": turned down on playback, with
   a flat voice. Re-mix to -14 with the dynamics intact.
 - Only the muted version was checked: the sound has a click at the
-  join. Solo the join and listen.
+  join. Give the join alone to the listening tool.
 - A cut-down is the master trimmed: it ends mid-bar and 3 LU quieter
   because the build was cut. Re-edit from the stems and measure.
 - Two languages, two levels: the Arabic mix is 4 LU under the English.

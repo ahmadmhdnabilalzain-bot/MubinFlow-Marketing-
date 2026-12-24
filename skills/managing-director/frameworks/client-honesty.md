@@ -67,10 +67,9 @@ never as a condition for the request.
 1. **Answer the ask in sentence one.** Done when the client could stop
    reading there and have what they wanted.
 2. **Add advice after it**, short, each as an addition ("also...").
-3. **Recommend one language mix** (for example Arabic captions with
-   English product names). Ask nothing you can decide yourself; if a
-   question remains, give your choice and say it will stand unless the
-   client changes it.
+3. **Ask the languages** (5bf), no default; you may recommend a mix.
+   Ask nothing else you can decide yourself; give your choice and say it
+   stands unless the client changes it.
 4. **Regulated sector** (clinic, finance, food, education): the client
    gives one sector document at intake (4gk). A client selling or
    letting property gives its licence, registration and each
@@ -79,20 +78,19 @@ never as a condition for the request.
    creator or claim, say the rule in the first lines.
 
 Worked, a non-marketer (invented): the owner of an Ajman bakery writes,
-"I want TikTok." Reply: "Yes: we will make your TikTok videos, three
-vertical videos a week, as a content package you receive as a zip and
-post yourself. Also, I recommend Arabic captions with English product
-names, and I will use your best-selling date loaf for the first three.
-This stands unless you tell me otherwise."
+"I want TikTok." Reply: "Yes: we will make your TikTok videos inside a
+content package, scheduled for you. Which languages shall we use? Also,
+I will start with your best-selling date loaf. That choice stands unless
+you tell me otherwise."
 
 Worked, a regulated client (invented): a Dubai dental clinic asks for
-creators. Reply: "No creator is booked until the clinic holds the
-approval its sector regulator requires for health advertising; please
-send the sector document at intake. Until then we can make the clinic's
-own educational content. We cannot say or let anyone say a treatment
-cures or guarantees a result. 'Approval' here means the regulator's
-written permission to run the advertisement, not our review. In the
-rules as we read them, health advertising needs that permission before
+creators. Reply: "We do not sell creators yet. No creator is booked until
+the clinic holds the approval its sector regulator requires for health
+advertising; please send the sector document at intake. Until then we can
+make the clinic's own educational content. We cannot say or let anyone say a
+treatment cures or guarantees a result. 'Approval' here means the
+regulator's written permission to run the advertisement, not our review. In
+the rules as we read them, health advertising needs that permission before
 it runs [unverified]. We claim no compliance; your lawyer confirms."
 
 ## Failure modes

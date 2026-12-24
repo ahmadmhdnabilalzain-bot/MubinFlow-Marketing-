@@ -49,7 +49,8 @@ The owner's words, kept as given; only wrapped to 80 characters.
   display optical size for headings) for English and `IBM Plex Sans
   Arabic` for Arabic, both self-hosted as WOFF2. `SF Pro` and `SF
   Arabic` are reached only through the system stack (`-apple-system`,
-  `system-ui`), never shipped as files.
+  `system-ui`), never shipped as files. A client brand's own font is
+  kept (4lu).
 - NO Equal-Weight Text Walls: never render titles, labels, and values
   in the same font weight or opacity. Enforce strict contrast: `95%`
   white for primary display, `70%` for labels, and at least `55%` for
@@ -99,7 +100,7 @@ The owner's words, kept as given; only wrapped to 80 characters.
   never used (4sb).
 - The hairline and white-opacity values are written for dark surfaces,
   as the app is (4sa). On a light client site the same rule holds with
-  the site's text colour: hairlines at about 6%, and the 95/50/30
-  opacity steps.
+  the site's text colour: hairlines at about 6%, and the 95/70/60
+  opacity steps of section 3.
 - Slowly rotating state rings (4sa) show live state and change with it;
   they are not "continuously spinning decorative elements".

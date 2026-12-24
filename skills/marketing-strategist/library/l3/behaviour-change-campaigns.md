@@ -21,8 +21,8 @@ alone rarely changes behaviour.
    opportunity and motivation; a gap in any one blocks it, and nine
    intervention functions address them (education, persuasion,
    incentivisation, coercion, training, restriction, environmental
-   restructuring, modelling, enablement) [S9208]. Start: ask 8 to 10
-   people per audience which of the three is missing.
+   restructuring, modelling, enablement) [S9208]. Start: the client asks 8
+   to 10 people per audience which of the three is missing.
 3. **Choose the levers.** Rule: use EAST to check the design: make it
    Easy, Attractive, Social, Timely [S9206]; and MINDSPACE for message
    and context effects: messenger, incentives, norms, defaults,
@@ -33,7 +33,7 @@ alone rarely changes behaviour.
    anyone publishing on social media [S9200].
 5. **Languages and groups.** Rule: Arabic, English and the languages
    of large resident groups where the client needs them; one message
-   per group, tested with 10 people in each. UAE only: groups are
+   per group, tested by the client with 10 people in each. UAE only: groups are
    defined by what is known of the client's residents, not by
    assumptions.
 6. **Test small.** Rule: pilot one barrier fix in one place for four

@@ -36,7 +36,7 @@ For each uncertain line the sheet states a P80 high. Over 10 or
 more closed months, about 8 in 10 actuals should fall at or under
 their P80. Fewer than 7 means the ranges are too narrow [judgment];
 widen the high by one-fifth. Nine or more means they are too wide
-and the client is paying for padding.
+and the range says little.
 
 ## Worked
 

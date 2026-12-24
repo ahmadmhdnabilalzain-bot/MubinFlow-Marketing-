@@ -26,11 +26,13 @@ material and one lighting set define the brand [S39482][S39151]. Both
 keep the subject large on phone and crop the ground [S39482].
 Lesson: the grade is shared, the subjects differ.
 
-## Writing the media_make plan
+## What the media_make plan states
 
-The plan states, for every asset: the slot it fills, aspect ratio,
-the prompt, references, seed, number of attempts and cost estimate.
-Plan the page first, then the images:
+The generation specialist writes the plan and the Creative Director
+signs it; you give them each slot's needs. The plan states, for every
+asset: the slot it fills, aspect ratio, the prompt, references, seed,
+number of attempts and cost estimate. Plan the page first, then the
+images:
 
 - One image per beat, never filler. A hero, a full-bleed band, one
   portrait detail, one square: four to six assets cover a page.
@@ -75,7 +77,7 @@ shoot. Fields:
   mm for objects) and one depth of field.
 - **Light**: one direction, one hour of day, one softness.
 - **Grade**: the look row from `looks.js`, black and white points,
-  the one accent colour; no pure black or white.
+  the one accent colour; no pure white.
 - **Texture**: the grain amount and the surface words (plaster, teak,
   linen) that recur.
 - **Ground**: the backdrop or surface, one per set.
@@ -135,12 +137,12 @@ halftone cell 6 CSS px at 45 degrees, gamma 1.0; riso plate shift
 
 ## Checking the result
 
-Run `site_check` at eight widths and read every frame: 320, 375,
-430, 768, 1024, 1280, 1440, 1920. Look for: focal point cut by the
-crop, headline on a busy area (add the gradient), a slot hidden
-because its file is missing, images soft at the widest width (ask
-for the 1536 px size or larger for full-bleed slots), halftone moire
-at odd widths (cell must be a whole CSS pixel count).
+Run `site_check` and read every frame: 320, 375, 390, 430, 768, 1024,
+1280, 1440, 1920 and a phone held sideways. Look for: focal point cut by
+the crop, headline on a busy area (add the gradient), a slot hidden
+because its file is missing, images soft at the widest width (ask for
+the 1536 px size or larger for full-bleed slots), halftone moire at odd
+widths (cell must be a whole CSS pixel count).
 Then compare the hero against the closest atlas page: would it sit
 there? If the photograph looks generic, redo the prompt, not the
 grade.

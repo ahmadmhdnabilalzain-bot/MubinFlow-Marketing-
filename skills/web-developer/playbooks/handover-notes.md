@@ -68,8 +68,7 @@ you, attached to the `landing-page-build`.
   the page holds only what the staff do.
 - **Renewal dates**: always on the page: domain, certificate, plugin
   licences, the hosting plan.
-- **Does not fit**: a site the agency keeps maintaining under a signed
-  mandate with no client staff edits; there a short owner-and-access
-  list is enough.
+- **Does not fit**: a site no client staff will edit; there a short
+  owner-and-access list is enough.
 - **Trap**: notes tested only by their author. Hand them to someone who
   did not build the page and watch where they stop.

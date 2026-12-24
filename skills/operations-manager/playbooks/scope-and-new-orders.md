@@ -116,7 +116,7 @@ named, with a recommendation (a volume cap, a different delivery model).
 
 ## Worked example (Daleel Home Care, one month)
 
-- Scope: 8 blog articles, one free round each, 30 hours.
+- Scope: 8 blog articles, changes as the order holds, 30 hours.
 - By day 15 of 20: logged 21 hours against 22.5 pro rata (0.93, fine).
   By day 20: 41 hours; ratio 41 / 30 = 1.37.
 - Approvals trail: 5 of 8 articles had 3 or 4 review rounds (past the
@@ -163,7 +163,7 @@ complete.
    ways (by line and by client) and the margin two ways. A mismatch
    stops the memo. Done when the row shows zero difference.
 8. **Dependency risk.** Name any line resting on one supplier, one
-   creator network or one shooter, the day it fails, and the
+   creator network or one freelancer, the day it fails, and the
    fall-back with its cost.
 9. **One trigger.** A stated, measurable condition (for example burn at amber, a
    third pass on one piece) that holds the work and opens a scope record without
@@ -217,7 +217,7 @@ Pick the handling by what the extra work is [judgment].
 
 - Hold and release fits work waiting on payment. It does not fit an urgent
   safety or legal correction: do that first.
-- Never grant a discount to settle it; trade scope or term by a new
-  sheet (4ch).
+- Never grant a discount to settle it; more scope is a new order the
+  client places and pays first (4qy).
 - Trap: finding out at month end. Detect from hours and approvals
   weekly, not from the invoice.

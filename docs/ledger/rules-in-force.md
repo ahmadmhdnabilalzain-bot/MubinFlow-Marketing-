@@ -1449,7 +1449,21 @@ replaced is left out. The full entry is in LEDGER.md
   important than text".
 - 4nt: "from now on never generate or build for me anything that has visuals
   below any of the whole reference list that i shared. its totally un
-  acceptable. and the agents should also thinking like beginners". Meaning: 1.
+  acceptable. and the agents should also thinking like beginners". Read as: the
+  agents think like beginners now, and must not. Meaning: 1. The floor is the
+  whole reference list, not three sites: every rival and reference site the
+  owner has named (website design, SEO, logo and business kit, social,
+  HorizonX), grouped by the kind of work. Every visual piece we make (page,
+  concept, logo, kit file, card page, post, story, ad, report, deck, guide,
+  email) is judged beside the references of its kind and must be at or above
+  every one of them (4mg rules: every point at least the best reference;
+  aesthetics, usability and originality above it by the margin). 2. Nothing
+  visual is shown to the owner or a client, or delivered, without a passing
+  verdict; this holds for the lead too. 3. Every agent that makes or reviews
+  visual work thinks and checks as the senior practitioner the references show:
+  it names the references it is measured against before it starts, compares its
+  draft to them before hand-off, and rejects its own beginner-level work (plain
+  lists, default type, stock layouts, no imagery, weak hierarchy).
 - 4nu: "once you finish a category i need a confirmation that i has been studied
   fully from aspects including text, visuals, motion, icons, texture, templates,
   menus,,,etc and now its fully injected to the code in a way the agents will
@@ -1515,16 +1529,25 @@ replaced is left out. The full entry is in LEDGER.md
   is filled.
 - 4ot: the 4or and 4os rule "applies to anything we have in videos no matter
   what service it is".
-- 4ou: every note carries the full section list (unit w-motion-notes);
+- 4ou: every note carries the full section list (unit w-motion-notes); the word
+  none only where code confirms it; Arabic words are read by Claude, not Gemini.
 - 4ov: it joins the reference floor for every video kind (story, ad,
   video-deliverable), with its motion note (4or) as its evidence, so every video
   we make is judged beside it.
 - 4ow: Owner, on a third film (a 28 s product film, kept in the private repo as
   lab/owner-tests/videos/solace-agent-mesh.mp4): "this one is also good for test
   with google and as a reference".
-- 4ox: no Claude call receives frames cut from a video;
+- 4ox: no Claude call receives frames cut from a video; Claude reads the Gemini
+  note and the code-measured figures only. One narrow exception, from 4na: a
+  cropped still of each on-screen Arabic caption, so Claude, not Gemini, reads
+  the Arabic words. Every frame path (claude-ask filmFrames, floor-run,
+  viewer-av, ig-study, beat-gate) is removed or routed to notes, and a test
+  fails if any Claude input carries video frames. Unit w-motion-notes.
 - 4oy: every motion note is written as this sheet, on top of the 4ou sections;
-  figures (aspect, duration, cuts, loudness) stay measured by code;
+  figures (aspect, duration, cuts, loudness) stay measured by code; Arabic words
+  stay with Claude (4na). The same sheet is the brief our video makers hand to a
+  video model, so judge and makers share it (4ol). Unit w-motion-notes (notes);
+  maker brief: w-video-brief.
 - 4oz: a note names the archetype and writes the matching sheet (both for a
   mixed film, by time range); makers brief video models with the same sheet.
 - 4pa: video is made only by Muse Video 2.0 and Happy Wan (not Prime), enforced
@@ -1625,6 +1648,10 @@ replaced is left out. The full entry is in LEDGER.md
   its deliverables, the onboarding website study and the business read.
 - 4py: (a) everything a client says about an order is registered in that order
   (intake, transcript, reintake), never only in the ledger or the lead's chat;
+  (b) an upgrade order records a change list against the current site, each
+  product, page and service marked keep, change, remove or add, with names;
+  concepts and builds are checked against it; (c) the onboarding transcript is
+  part of the shared order context (4px).
 - 4pz: "there's no need to run another client now because we want to finish this
   one ... all the way up to I see the new website ... it seems like we would
   find a lot of issues along the way, so there's no point of running another
@@ -1754,7 +1781,10 @@ replaced is left out. The full entry is in LEDGER.md
   full check set is green on the integration branch (not only the unit's own
   tests), and a live run is filed.
 - 4rw: five services launch together (4ri): website; logo with business cards,
-  email signatures and stamps; social media content creation;
+  email signatures and stamps; social media content creation; SEO, GEO and
+  related services; social media scheduling and campaign management. Each has
+  its own chat (4rk). UGC, photography and videography launch later, after a
+  talent and influencer recruiting campaign.
 - 4rx: the delivery zip holds the full delivery and a set-up guide that covers
   every common domain registrar and host, step by step.
 - 4ry: every content piece made for a client (social and the other content
@@ -1857,7 +1887,7 @@ replaced is left out. The full entry is in LEDGER.md
   explanation that is written professionally about every product. for content
   written, the agents should upgrade." Lead's reading: the site gets a Products
   section listing the seven tailored products (all but Marketing), each with its
-  own detailed, professionally written page reached from it;
+  own detailed, professionally written page reached from it.
 - 4tf: "its live of course. this repo has it
   https://github.com/ahmadmhdnabilalzain-bot/MubinFlow".
 - 4tg: "project management is half way built:
@@ -1900,9 +1930,23 @@ replaced is left out. The full entry is in LEDGER.md
 - 4tv: the pool (4tt, 4tu) is the one home for knowledge.
 - 4tw: the pool's top level is the services of 4rw: website; logo and identity
   (business cards, email signatures, stamps); social media content creation;
+  SEO, GEO and related; social media scheduling and campaign management; and
+  UGC, photography and videography (later launch, held). Each service section
+  holds everything for that service in the same segments: rules and bans, craft,
+  taste, studies and references, review bar, order steps. Knowledge used by more
+  than one service sits once in a shared section, and each service's entry
+  points to the shared segments it uses (links, never copies).
 - 4tx: no shared section.
 - 4ty: every generation, of any kind, runs one loop in code: (1) the seat opens
-  its service's pool segments (4tt-4tx) and the call carries them;
+  its service's pool segments (4tt-4tx) and the call carries them; (2) Sonnet
+  writes the draft, or for media the full plan and prompt the media model
+  renders from, then the render; (3) Opus reviews the draft or render against
+  the same segments and returns a list of adjustments; (4) Sonnet applies every
+  adjustment; (5) the final version is made from the adjusted draft or plan. No
+  step can be skipped; a generation that did not pass all five is refused and
+  not delivered. Media models stay as approved per kind (Nano Banana 3 for
+  pictures, 4sg); the pre-make gate (4tp) runs before any spend; the 4tr pause
+  and the 4ts judging hold stay until the owner lifts them.
 - 4tz: not only generation (4ty) but every agent action (a chat reply, a
   read-back, a triage, an approval, a plan, a report, a message to a client)
   opens the pool first.
@@ -2849,3 +2893,20 @@ replaced is left out. The full entry is in LEDGER.md
   lines read, its fingerprint and the faults found; the audit is called done
   only when a check finds a row for every file. Until then he is told what share
   is read, never that the pool is audited.
+- 5bh: this is the order of work, each step finished before the next is called
+  done. Where two lines of the pool clash and no word of his settles it, the
+  higher standard holds, in visuals above all; his own decisions stand, and no
+  no of his is loosened by it (5bc).
+- 5bi: mubinflow.ae shows three live products: MubinFlow - Insurance Brokers,
+  MubinFlow - Marketing and MubinFlow - Projects (one live record of a building
+  project, for developers, consultants and main contractors in the UAE). The
+  agents read `docs/briefs/site-v3-client/projects.md`, our own words from his
+  ten-page specification; the PDF is not committed, its example names and
+  figures are never shown as real, and no compliance claim is made. Its action
+  is "Book a walkthrough" (4xk, 4yb). Amends 4ya for this order: three products,
+  still nothing marked as coming.
+- 5bj: pictures for mubinflow.ae (order mubinflow-ae-site) may be paid for and
+  made with Nano Banana 3 without asking again, each call logged. It covers
+  pictures for this site only: no film, no other picture model, no other order.
+  The site still goes live only after his yes, its opening shown to him first
+  (5ad).

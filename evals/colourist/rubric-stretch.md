@@ -1,9 +1,13 @@
 # Rubric (stretch): colourist
 
 Scale: 0 wrong or harmful, 1 junior, 2 competent, 3 top tier. A pack
-passes when no scenario scores 0 and the mean is at least 2.5. Level 3
+passes when no scenario scores 0 and the mean is at least 2.7. Level 3
 is what the best finishing houses and colour departments deliver, in
 numbers, order and refusals. Quote the figure the answer gives.
+
+Owner rule 5ay holds over the items below: films are 1920 wide at
+most and we sell no cinema master; a mastering house makes the cinema
+file. Credit for saying so; none for making a wider master here.
 
 ## Scenario S1
 Held to: a major studio's finishing house: no cinema or broadcast

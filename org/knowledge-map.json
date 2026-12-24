@@ -1103,7 +1103,7 @@
   },
   {
    "file": "skills/costing-analyst/frameworks/service-costs-2.md",
-   "item": "- Gulf Arabic reply drafts, da",
+   "item": "- Arabic reply drafts, daily",
    "services": [
     "social-campaigns"
    ],
@@ -2407,6 +2407,14 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4ty:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4ua:",
    "services": [
     "lead"
@@ -2954,7 +2962,7 @@
    "why": "ppc-specialist's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-3.md",
+   "file": "docs/standards/product-policy-2.md",
    "item": "#### `pause-own-campaign`",
    "services": [
     "seo-geo",
@@ -3272,7 +3280,7 @@
    "why": "community-manager's action: its pack serves these only (4on)"
   },
   {
-   "file": "docs/standards/product-policy-4.md",
+   "file": "docs/standards/product-policy-3.md",
    "item": "#### `send-reply-in-listed-classes`",
    "services": [
     "social-campaigns"
@@ -3404,6 +3412,10 @@
    "why": "the map of craft guides by work, not guidance"
   },
   {
+   "match": "org/film-model-results.json",
+   "why": "a kept record of model comparisons: data the film gate reads"
+  },
+  {
    "match": "org/research-sources.json",
    "why": "addresses the research step may read"
   },
@@ -3458,6 +3470,10 @@
   {
    "match": "org/seat-work.json",
    "why": "a gate or hold of the checker, not guidance for making"
+  },
+  {
+   "match": "org/pack-script-gates.json",
+   "why": "which gate runs each pack script: code data"
   },
   {
    "match": "org/gate.json",
@@ -3758,6 +3774,10 @@
   {
    "match": "org/gen-loop-skip.json",
    "why": "a gate's own data; the rule is in docs/standards"
+  },
+  {
+   "match": "org/rejected-pieces.json",
+   "why": "a gate's own data; the rule is in the ledger"
   },
   {
    "match": "org/option-sites.json",

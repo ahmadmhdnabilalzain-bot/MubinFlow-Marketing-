@@ -39,8 +39,8 @@ system: see [outdoor in Dubai](ooh-dubai.md).
   Dhaid began a stricter permit system on 2 June 2025 [S23].
 - Ras Al Khaimah: road advertisement permits take 16 working days
   by the stated process and carry plate fees [S21].
-- Others: see the unverified items in public-space rules; confirm
-  by phone.
+- Others: see the unverified items in public-space rules; the client
+  confirms them in writing with the municipality.
 - Planning rule: northern-emirate roads connect commuters to Dubai
   and Abu Dhabi; a Sharjah face can reach Dubai workers on the
   Dubai-bound route. Ask the owner for the commuter share

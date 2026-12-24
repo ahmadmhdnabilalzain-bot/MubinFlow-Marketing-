@@ -62,10 +62,11 @@ copywriter and graphic-designer files named `frameworks/sector-government.md`.
   a national day or Ramadan weeks early. Record each approval.
 - Identity: ask for the entity's identity guidelines before the first
   concept; the campaign lives inside the logo, colours, type and tone.
-- Language: Modern Standard Arabic first, reviewed by an Arabic editor;
-  English follows, not a literal translation. Add Urdu, Hindi,
-  Malayalam, Tagalog or Bangla where the service reaches those
-  communities [judgment].
+- Language: ask the entity which languages it wants, with no default.
+  Arabic is formal Modern Standard, reviewed by the arabic-editor; other
+  languages are written afresh, not translated literally. Where the service
+  reaches Urdu, Hindi, Malayalam, Tagalog or Bangla readers, say so and
+  ask [judgment].
 
 ## Channels and their roles
 
@@ -81,7 +82,7 @@ copywriter and graphic-designer files named `frameworks/sector-government.md`.
 - Waste: a promotion dressed as national pride; a campaign that sends
   people to a link that fails on mobile.
 
-## Accessibility and Arabic first
+## Accessibility
 
 - The national digital accessibility policy was issued in March 2024
   and names TDRA; one ministry adopts it and commits to WCAG [S188].
@@ -89,7 +90,8 @@ copywriter and graphic-designer files named `frameworks/sector-government.md`.
 - Practice [judgment]: captions on all video, text equivalents for
   audio, readable contrast, large tap targets, plain steps, sign
   language where the service offers it, one call to action, one route.
-- Test on mobile, with an older reader and a non-Arabic reader.
+- Check the route at a phone width; ask the entity to try it with an older
+  reader and a non-Arabic reader.
 
 ## National occasions and seasons
 
@@ -97,9 +99,9 @@ copywriter and graphic-designer files named `frameworks/sector-government.md`.
   not a day off [S196]. It opens a national season that runs to Eid Al
   Etihad on 2 and 3 December, public holidays [S196 via search,
   confirm on u.ae].
-- Commemoration Day, end of November: date not confirmed in sources
-  read [unverified]; fetch each year from the calendar in
-  [uae-market](../uae-market/SKILL.md).
+- Commemoration Day, 30 November, is not a public holiday: plan it as a
+  content moment (see [uae-market](../uae-market/SKILL.md),
+  `calendar-fixed.md`).
 - Ramadan 2027 is expected from 8 February, Eid Al Fitr on 9 or 10
   March [S195]; Eid Al Adha in May [S6]. Dates follow moon sighting.
 - Year-round: summer safety and heat, back to school, health weeks,

@@ -61,10 +61,10 @@ File: frameworks/bilingual-experiment-design.md
 ### Q8
 The Arabic variant of a test loses; the English one wins. What do you
 check before believing it?
-Expected: Sample ratio in that language, rendering at 320 px in the
-  right direction, tracking on the Arabic pages, and whether the Arabic
-  variant carried the same idea (native reviewer). A weaker translation
-  is a translation test, not a result.
+Expected: Sample ratio in that language, rendering at 320 px in the right
+  direction, tracking on the Arabic pages, and whether the Arabic variant
+  carried the same idea (the arabic-editor's check). A weaker translation is a
+  translation test, not a result.
 File: frameworks/bilingual-experiment-design.md
 
 ### Q9

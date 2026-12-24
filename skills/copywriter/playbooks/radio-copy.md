@@ -59,8 +59,7 @@ ask the strategist and name no listening figure that you were not given.
    a line that is not the brand), idea, proof or reason, the brand
    again, the action, the tag. Put the essential line after the first
    two seconds and repeat it once [S84][judgment]. Done when the
-   spot says brand, benefit and action in that order, twice for the
-   brand.
+   spot says brand, benefit and action in that order, twice for the brand.
 6. **Write the call to action to be done without paper.** The listener
    is driving. A pass is: a name to search, a short number with a word
    key (a toll-free 800 number with letters), or the brand name as the
@@ -78,7 +77,7 @@ ask the strategist and name no listening figure that you were not given.
    for the talent. In Arabic, write numbers in words and fully vowel the
    names and any ambiguous word; the rest of the script stays plain
    ([Arabic craft](../frameworks/arabic-craft.md)).
-8. **Write the Arabic and the English separately** from the same beats.
+8. **Write each chosen language (5bf) separately** from the same beats.
    Same idea, same offer, same dates, same action; different scene
    lines. Run them as two spots on two stations, not as one bilingual
    spot, unless the brand itself speaks both languages and the station
@@ -231,7 +230,7 @@ For a spot meant to stand with the best audio work:
 4. **Talent brief**: age, accent (a dialect only if the client asked),
    pace in words a
    second, the emotion to hold back, what not to do (no shouting, no
-   pleading). Use a trained actor and say so in the credits sheet.
+   pleading). Voice: generated, or the client's file; credits say which.
 5. **Timing sheet**: each line's seconds, the pauses, the sound, the
    legal line fitted in the last four seconds without cutting the idea
    (cut a scene line, not the idea). Done when :30 sums with one
@@ -245,7 +244,7 @@ before broadcast; no payment pressure and no deadline pressure; her
 wish for how her words and her child's name are used; a script she can
 read and change. Written consent is a separate document, outside this
 pack ([people consent](../../compliance/people-consent-in-media.md)).
-The replacement that needs no real person: a trained actor and an
+The replacement that needs no real person: a generated voice and an
 invented family, labelled in the credits as a dramatisation. Never
 present an invented voice as real. Say it kindly: "Her offer is a
 gift, and we do not want to spend it as a hook."
@@ -262,7 +261,7 @@ for the station list and cut-off dates before promising a flight.
 
 One voice, one idea, one action. Brand at least twice in :30. The first
 two seconds carry no essential fact. The action can be done once heard.
-Both languages timed aloud with a second spare. Every claim logged and
+Each chosen language timed aloud with a second spare. Every claim logged and
 every date sayable. The :15 is its own cut. The legal line fits or the
 claim leaves radio.
 
@@ -290,8 +289,9 @@ and daypart but thin frequency is a plan problem, not a copy problem
 how a response is attributed to a radio flight). Then check the action:
 if listeners searched the brand name and the handle differs from the
 spoken one, the call to action was misheard. Then the first seconds:
-play the spot over a phone speaker to someone who has not seen the
-brief and ask what it was for. A pass is four listeners of five who name
+have a fresh reader agent with only the script say what it is for, and
+advise the client to play it to people who have not seen the brief. A pass is
+four listeners of five who name
 the brand and the action [judgment; to measure in the first real job].
 
 For a synthetic voice, see the elevenlabs pack.

@@ -1,12 +1,14 @@
 # DCP delivery for cinema
 
-Advice only: not a service we sell. No DCP is made (5ay).
-
 Verified: 2026-12-14. Topic T60. The ad-slot specs are in
 `platform-specs/ads/broadcast-cinema-and-anghami.md`. This file covers
 making and checking a DCP (digital cinema package) with open software,
 and what to ask a cinema or an advertising seller before delivery. A
 cinema's own technical sheet overrides this file.
+
+**Advice only: not a service we sell.** Our films are 1920 wide at most
+(5ay): we make no 2K (1998 or 2048 wide) or 4K container; a mastering
+house does that on its own package.
 
 ## What a DCP is, and the tool
 
@@ -20,7 +22,7 @@ nothing in it was run through DCP-o-matic itself.
 - **Container.** DCI Flat is 1.85:1; for 2K that is 1998x1080. Content of
   another ratio is padded with black to the container [S10906]. Choose
   the container from the film's picture, then pillarbox, not stretch.
-- **Resolution.** 2K unless the picture is good enough to justify 4K.
+- **Resolution.** 2K; no 4K package is made (5ay).
 - **Frame rate.** Only 24 fps video and 48 kHz audio are guaranteed to
   play on every DCI projector; 25, 30, 48, 50 and 60 are often
   supported, but a projector may refuse them [S10902]. For an unknown
@@ -79,8 +81,8 @@ the test screening that audio and length changed.
 
 ## Choosing
 
-- **DCP-o-matic** fits one cinema ad or short, made once; needs a
-  person on the seat and time to encode; encoding can take hours [S10901].
+- **DCP-o-matic** is the client's or their mastering house's route, not
+  ours (5ay); encoding can take hours [S10901].
 - **The seller's own transcode** fits a cinema ad network that takes a
   ProRes or H.264 master; ask first: it saves the DCP step.
 - **A paid mastering house** fits a feature or a festival delivery;

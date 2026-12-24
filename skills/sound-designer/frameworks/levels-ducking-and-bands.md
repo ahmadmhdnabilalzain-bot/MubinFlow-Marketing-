@@ -134,7 +134,9 @@ Each line is the owner of the number, read from its own page today.
 - Vendor tolerances below (Spotify, Netflix, YouTube) are as the
   vendor's page quoted them on 2026-12-14; none is a primary standard
   and each is [unverified] until the live sheet is opened for the job.
-- Spotify (audio ads and music): normalises to -14 LUFS by ITU 1770 at
+- Spotify audio ads follow their own sheet: -16 LUFS plus or minus
+  1.5, peak -2 dBTP.
+- Spotify music: normalises to -14 LUFS by ITU 1770 at
   playback, and asks -14 integrated and -1 dBTP at most; a master
   louder than -14 keeps true peak under -2 dBTP. Softer files are
   lifted only as far as headroom allows, keeping 1 dB spare. Listener

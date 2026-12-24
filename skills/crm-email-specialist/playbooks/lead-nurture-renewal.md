@@ -27,11 +27,12 @@ sales process, approved case material.
    problem story; 3 proof (anonymised case); 4 an objection answer; 5 a
    direct invitation to talk. Exit on booking or reply.
 5. Low intent: monthly useful note; promote on score threshold.
-6. Dormant CRM list (never emailed): do not blast. Run a re-permission
-   series: 2 messages, 7 days apart, stating where the contact came
-   from and asking one click to stay. Only clickers stay. Done when
-   non-clickers are suppressed for marketing but kept for service.
-   Tharwa Advisory's 1,900 never-emailed contacts are the example.
+6. Dormant CRM list (never emailed): split it by consent. No consent on
+   file: no mail, not even to ask (such a mail is marketing); the client
+   asks at the form, the till or the page. Consent on file but quiet:
+   one "still want this?" mail. Done when the rest are suppressed for
+   marketing but kept for service. Tharwa Advisory's 1,900 never-emailed
+   contacts have no consent, so they get none.
 7. Renewal reminders: for annual contracts, send at 60, 30 and 7 days
    before expiry plus one after; use the contract end date from the
    CRM. Utility-type content (the renewal is due) can go by WhatsApp if
@@ -51,8 +52,8 @@ calendar. [judgment]
 - Inquiry (comparing): a guide to choosing, a checklist, an honest
   comparison within the comparative-claims rules in the
   [compliance pack](../../compliance/SKILL.md).
-- Consideration: price in AED incl. VAT, guarantee, bundle, service
-  terms, proof.
+- Consideration: price in AED (VAT included where charged),
+  guarantee, bundle, service terms, proof.
 - Transaction: remove friction: saved details, delivery time stated,
   payment options. A reminder, not a push.
 - Enjoyment (after purchase): set-up help, use tips, support route.
@@ -75,7 +76,7 @@ CRO specialist's pack (gated or open content).
 
 ## Quality gate
 
-First-touch time met, branches mapped, exits tested, re-permission
+First-touch time met, branches mapped, exits tested, consent
 wording approved, sales told what email says to their leads.
 
 ## Output

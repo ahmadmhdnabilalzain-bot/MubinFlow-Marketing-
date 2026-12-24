@@ -3,6 +3,10 @@
 Dated 2026-12-10. Same sources as `video-seedance.md`. Prices: only the
 API list figures are public; credit costs show in the app.
 
+Superseded as routing: films are made with Muse Video 2 or Happy Wan only (not
+Prime), no 4K anywhere and no generation upscaler. The "pick when" and "never
+for" lines below are what the record found, not what we route to.
+
 ## Motion transfer and replacement
 
 - Genjutsu (`hf_mult_motion_control`): one reference video's motion
@@ -50,8 +54,8 @@ API list figures are public; credit costs show in the app.
   old_film; standard or pro), and a plain Video Upscale. FPS Boost:
   ByteDance (24 fps or more) or Topaz, 16 to 120 fps. Hyperion 2.5:
   SDR to HDR (H.265, ProRes MOV, EXR zip). Deflicker: removes flicker.
-- Viewed Topaz film upscales: 3, mean 5.3; two flickered. Upscale after
-  the film is accepted, never to repair it.
+- Viewed Topaz film upscales: 3, mean 5.3; two flickered. We do not upscale a
+  film; the only enlargement is a plain resize from 720p to 1080p.
 - Reframe: re-frame a video to 21:9 through 9:16, optional anchor frame
   and two guide images. Pick when: 16:9 to 9:16 without a re-shoot.
 - Background removal (`video_background_remover`, `sam_3_video` Remove

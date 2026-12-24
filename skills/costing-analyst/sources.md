@@ -501,11 +501,12 @@ Every volatile fact in this pack cites one of these.
 - publisher: Anthropic (Claude Platform docs)
 - url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
 - published: n.d.
-- retrieved: 2026-12-14
+- retrieved: 2026-12-24
 - tier: P
 - supports: tool tokens come from the tools parameter, tool_use and
-  tool_result blocks; tool-use system prompt 286 tokens (auto, none)
-  on Opus 5.5, Sonnet 5.5, Haiku 5.5, 406 (any, tool) on Haiku 5.5;
+  tool_result blocks; tool-use system prompt 285 tokens (auto, none)
+  on Opus 5.6 and Sonnet 5.6, 286 on Opus 5.5, Sonnet 5.5 and Haiku
+  5.5, 406 (any, tool) on Haiku 5.5;
   Opus 5 286 and 406; Sonnet 5 354 and 474; no row for Fable 5.2
 
 ## S35491

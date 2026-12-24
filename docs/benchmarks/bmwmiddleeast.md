@@ -72,11 +72,12 @@ beats a plain model post; the car alone gets about 250 likes.
 - Re-share and credit workflow - social-media-manager: Can today
 
 What closes the gaps:
-- Exact car design: Seedance 2.5 reference-to-video from the
-  client's photos or 3D should hold a model; the badge and grille
-  must be checked frame by frame by the quality-reviewer.
-- Arabic on screen: an arabic-editor reads every frame; letter
-  joins are not machine-checked yet.
+- Exact car design: hold the client's own photograph and generate the
+  scene around it. Where it cannot be held, Muse Video 2 with their
+  photos or 3D renders as references; the quality-reviewer checks badge
+  and grille frame by frame.
+- Arabic on screen: code lays the words; the Arabic gate checks them
+  and joins, marks and clipping go to the automated check on stills.
 
 ## People as AI characters
 

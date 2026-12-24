@@ -1,42 +1,35 @@
 {
  "topic": "more-director",
- "placeFields": ["file", "lines", "says", "becomes"],
- "open": [
+ "placeFields": [
+  "file",
+  "lines",
+  "says",
+  "becomes"
+ ],
+ "settled": [
   {
    "id": "DIR01",
    "question": "May a fee carry a results bonus on top of the fixed price?",
-   "sides": [
-    ["skills/managing-director/frameworks/ai-agency-pricing.md",
-     "project or package with a milestone, then a bonus"],
-    ["skills/managing-director/playbooks/pricing-and-packaging.md:5",
-     "nobody sets or adjusts a price by hand"]
-   ],
-   "authority": "none plain; owner decides",
-   "mended": "no"
+   "authority": "org/settled/README.md",
+   "mended": "yes",
+   "answer": "No results bonus on top of a price."
   },
   {
    "id": "DIR02",
    "question": "May the agency give a service credit off its price?",
-   "sides": [
-    ["skills/managing-director/playbooks/escalation-handling.md:57",
-     "redo, plus a credit up to 25% of one month's price"],
-    ["skills/managing-director/checklists/proposal-checks.md",
-     "Payment in advance is final; a refund or exit right is not offered"]
-   ],
-   "authority": "none plain; owner decides",
-   "mended": "no"
+   "authority": "org/settled/README.md",
+   "mended": "yes",
+   "answer": "No service credit."
   },
   {
    "id": "DIR03",
    "question": "What may the Account Manager concede alone?",
-   "sides": [
-    ["skills/managing-director/playbooks/lead-senior-team.md:44",
-     "a concession up to AED 1,500 or 4 hours per client a month"],
-    ["skills/managing-director/frameworks/decision-rights.md:43",
-     "concessions up to 5% of a month's fee or two hours"]
-   ],
-   "authority": "none plain; owner decides",
-   "mended": "no"
+   "authority": "org/settled/README.md",
+   "mended": "yes",
+   "answer": [
+    "Nobody concedes money.",
+    "Our own fault is redone free, said in writing."
+   ]
   }
  ]
 }

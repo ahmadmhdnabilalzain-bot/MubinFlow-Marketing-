@@ -26,29 +26,24 @@ build stops until all are there.
 
 ## 1. Make the plates (do this before any code)
 
-Use `media_render` (Blender). The aim is one image per depth band,
-all from the same camera so they line up when stacked.
+Each plate is a generated picture from the picture seat (`media_make`)
+or the client's own: no scene or terrain is built by script (5ad). The
+aim is one image per depth band, all from the same camera and crop so
+they line up when stacked.
 
-- Build the scene in bands by distance (mountains, far, mid, near,
-  foreground). Terrain from height fields: sharp-crested dunes, a
-  ridged far range, ripples as a bump texture on the sand.
-- Sky from the Sky Texture node. Sun 8 to 12 degrees up and low on
-  one side: a sun nearer 6 degrees flattened the sand to one tone;
-  raking shadows need 8 to 12. AgX view transform, a little negative
-  exposure.
-- One render per band. In each, only that band is visible to the
-  camera (turn camera visibility off on the others, so their shadows
-  still fall), film transparent. Each plate then holds real content
-  with real light, and stacking leaves no holes when the camera
-  moves [S39504]. Add one huge low floor to the deepest plate so
-  gaps show ground, never bright sky.
+- Bands by distance: mountains, far, mid, near, foreground. Ask for a
+  low side sun, 8 to 12 degrees up: a sun nearer 6 degrees flattened
+  the sand to one tone.
+- Each plate holds one band with real content and real light on a
+  transparent ground, so stacking leaves no holes when the camera
+  moves [S39504]. The deepest plate shows ground in its gaps, never
+  bright sky.
 - Grade afterwards: warm grade, then haze by depth (about 60 percent
   toward the horizon colour for the far range, 40, 20, 8, 0 for the
   nearer plates). Export WebP, 1920x1080, 15 to 115 KB each.
-- Second pass for light: the same camera, an emission shader that
-  writes the camera-space normal (colour = n * 0.5 + 0.5), Standard
-  view transform. Keep bump on ripples to a tenth of the dune
-  normal, or the sand turns to noise.
+- The lamp scene also needs `normal.webp` (colour = n * 0.5 + 0.5),
+  from a depth tool through the compositor; with none, leave the lamp
+  scene out.
 - A real surface in the picture: sun discs, arches, waves and
   blobs are placeholder art and fail review.
 

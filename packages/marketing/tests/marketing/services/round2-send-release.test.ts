@@ -7,7 +7,7 @@ import {
   marketingOk, marketingQueue, marketingRefuse, marketingSendPass,
 } from "../../../src/marketing";
 import {
-  marketingToolMessage,
+  marketingCarrySend,
 } from "../../../src/marketing/services/toolhost-message";
 import { MarketingOperatorSettings } from "@payroll/contract";
 import { fx } from "../kit";
@@ -55,7 +55,7 @@ async function world(regulated = true) {
     agent: "crm-email-specialist", task: { period: "2026-12-01-31d",
       agent: "crm-email-specialist" }, step: {} },
   opts: { parts: { messages: m } } };
-  const send = async (over = {}) => ask(await marketingToolMessage(
+  const send = async (over = {}) => ask(await marketingCarrySend(
     env as never, { ...BASE, ...over } as never));
   const settings = MarketingOperatorSettings.parse(
     marketingFixture("operator-settings"));

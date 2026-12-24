@@ -1,0 +1,242 @@
+docs/benchmarks/nike-pieces-4.md	260	3be7f0c26d3f	-	0	Records seven Nike posts as viewed, with no instruction to agents
+docs/benchmarks/nike-pieces-5.md	249	662f005c0f57	-	0	Records five Nike reels and carousels of late September as seen
+docs/benchmarks/nike-pieces-6.md	232	47cbc7b8a2c2	-	0	Records Nike reels of August and July: cuts, sound and graphics
+docs/benchmarks/nike-pieces-7.md	250	a9166e175936	-	0	Records Nike's Aero-FIT, Rodri and Cantona films shot by shot
+docs/benchmarks/nike-pieces-8.md	124	be3172fc4324	-	0	Records two Nike World Cup teaser films with their full-film calls
+docs/benchmarks/nike.md	104	1a712ff93b49	-	2	Tells builders which agents and models can match Nike's output
+docs/benchmarks/papajohnsuae-pieces-2.md	223	c14fa6d38bb2	-	0	Records five Papa Johns Eid, kitchen, giveaway and promo pieces
+docs/benchmarks/papajohnsuae-pieces-3.md	252	2b787b32e131	-	0	Records mascot skits, a Single Day offer and Jebel Jais film
+docs/benchmarks/papajohnsuae-pieces-4.md	256	5fc38159a28a	-	0	Records poolside still, pan party recap and crunch sandwich reel
+docs/benchmarks/papajohnsuae-pieces-5.md	241	036b4cb5fe78	-	0	Records ball-toss game, street interview and tag-a-friend stills
+docs/benchmarks/papajohnsuae-pieces-6.md	252	2ebebac4d2e9	-	0	Records Halloween mascot song, chase reel and treasure film
+docs/benchmarks/papajohnsuae-pieces-7.md	234	29e6a1b34e0a	-	0	Records Duo notification ad, stuffed crust comeback and stunt film
+docs/benchmarks/papajohnsuae-pieces-8.md	61	b6401d0bf7d4	-	0	Records the who-ate-the-pizza giveaway mockumentary
+docs/benchmarks/papajohnsuae-pieces.md	256	022e0656c4ea	-	0	Records the newest mukbang, chat and superhero croissant reels
+docs/benchmarks/papajohnsuae.md	135	70708fed7a00	d8c5848e6528	4	Tells builders which agents make each Papa Johns format
+docs/benchmarks/pizzahutuae-pieces-2.md	224	f02219294ec7	-	0	Records Eid box stills, game-map parody and Grab It carousel
+docs/benchmarks/pizzahutuae-pieces-3.md	260	26851f4596f8	-	0	Records the Lord of the Rings contest films and stop-motion reel
+docs/benchmarks/pizzahutuae-pieces-4.md	261	179c1648a2f9	-	0	Records Arabic price reel, solo date story and gaming carousel
+docs/benchmarks/pizzahutuae-pieces-5.md	232	6feba9402100	-	0	Records offer stills, contest POV reel and Limo Combo ad
+docs/benchmarks/pizzahutuae-pieces-6.md	207	a2756253b793	-	0	Records Ajman store reel, staff spin clip and Diwali still
+docs/benchmarks/pizzahutuae-pieces-7.md	230	2c23a9c840b4	-	0	Records Flag Day still, Fazaa savings reel and LOTR creator
+docs/benchmarks/pizzahutuae-pieces-8.md	48	18d1e5ba5e40	-	0	Records one bilingual Fazaa discount carousel
+docs/benchmarks/pizzahutuae-pieces.md	206	ef8ec1bec3d3	-	0	Records helicopter flag reel, meme stills and offer reels
+docs/benchmarks/pizzahutuae.md	139	99126196c79a	9473e144b076	5	Tells builders which agents and models can match Pizza Hut
+docs/benchmarks/pumame-pieces-1.md	241	b7feb01ccc4b	-	0	Records Puma F1 weekend carousels and two HYROX reels
+docs/benchmarks/pumame-pieces-2.md	267	19d09151ecae	-	0	Records HYROX recap, mood skit, athlete result and Kite Beach
+docs/benchmarks/pumame-pieces-3.md	267	39f7d9fe2f8a	-	0	Records race-day tips, store banter, phone-call teaser and shoe carousel
+docs/benchmarks/pumame-pieces-4.md	250	b153fc0e36a0	-	0	Records Saudi suede film, training carousels and a runner's story
+docs/benchmarks/pumame-pieces-5.md	252	6d298c1f5441	-	0	Records shoe carousels, Cairo training film and product unboxing reel
+docs/benchmarks/pumame-pieces-6.md	248	ea601275356c	-	0	Records shoe macro film, Abu Dhabi recap and marker-signing reel
+docs/benchmarks/pumame-pieces-7.md	275	00323f95b278	-	0	Records vox pop, crowd signs, retro camera and before-after reels
+docs/benchmarks/pumame-pieces-8.md	65	eb9589b7e31d	-	0	Records one six-athlete advice reel with title cards
+docs/benchmarks/pumame.md	92	ea444b278e1e	6f33c21d5ba3	2	Tells builders what matching Puma's account needs and which gaps
+docs/benchmarks/raw/2pdesigners/cost.md	68	e09853113f5c	-	0	Logs the Gemini viewing spend per piece and pass
+docs/benchmarks/raw/2pdesigners/gemini/DAUdM0mu8X_-v1.md	35	da5f59fd4274	-	0	Raw first-pass viewing: kitchen display cabinet opening reel
+docs/benchmarks/raw/2pdesigners/gemini/DAUdM0mu8X_.md	61	e5c2358a415f	-	0	Raw second-pass viewing: kitchen display cabinet opening reel
+docs/benchmarks/raw/2pdesigners/gemini/DC2n8bAubZG-v1.md	35	2ee35b1a1685	-	0	Raw first-pass viewing: 3D kitchen orbit render reel
+docs/benchmarks/raw/2pdesigners/gemini/DC2n8bAubZG.md	52	3fde21412ac5	-	0	Raw second-pass viewing: 3D kitchen orbit render reel
+docs/benchmarks/raw/2pdesigners/gemini/DNLabMsuFig-v1.md	38	c195130986f0	-	0	Raw first-pass viewing: double-height foyer walkthrough reel
+docs/benchmarks/raw/2pdesigners/gemini/DNLabMsuFig.md	58	f39c3b07569a	-	0	Raw second-pass viewing: double-height foyer walkthrough reel
+docs/benchmarks/raw/2pdesigners/gemini/DULgfiNES4e.md	61	8fb27aeeacc9	-	0	Raw second-pass viewing: mirrored dining room reel
+docs/benchmarks/raw/2pdesigners/gemini/DZfJgoxx2tV.md	56	1eb3bd213404	-	0	Raw second-pass viewing: living room media wall reel
+docs/benchmarks/raw/2pdesigners/gemini/DaV_4MQql8d-v1.md	36	f48f8e8147db	-	0	Raw first-pass viewing: lit staircase with a woman reel
+docs/benchmarks/raw/2pdesigners/gemini/DaV_4MQql8d.md	59	fcd5dc313737	-	0	Raw second-pass viewing: lit staircase with a woman reel
+docs/benchmarks/raw/2pdesigners/gemini/Df2q71ZqETM.md	59	2e6b23569251	-	0	Raw second-pass viewing: olive tree staircase reel
+docs/benchmarks/raw/2pdesigners/gemini/Df5G2ReqlN4.md	60	a30aceb86b9c	-	0	Raw second-pass viewing: marble dining table tracking reel
+docs/benchmarks/raw/2pdesigners/gemini/Df7rMhVkd-5-v1.md	35	1b6efb402441	-	0	Raw first-pass viewing: same-budget homes question carousel
+docs/benchmarks/raw/2pdesigners/gemini/Df7rMhVkd-5.md	70	d1768a97379c	-	0	Raw second-pass viewing: same-budget homes question carousel
+docs/benchmarks/raw/2pdesigners/gemini/Df98uKqRZJT.md	59	626aeace4d5d	-	0	Raw second-pass viewing: boucle armchair living room reel
+docs/benchmarks/raw/2pdesigners/gemini/DfSYCxgK7US.md	58	36d3535189e7	-	0	Raw second-pass viewing: kitchen island and bar stool reel
+docs/benchmarks/raw/2pdesigners/gemini/DfUurMFT_Jx.md	58	e9927853727f	-	0	Raw second-pass viewing: pool patio backyard reel
+docs/benchmarks/raw/2pdesigners/gemini/DfZ4R6RzJJe.md	58	f37b4de93c1b	-	0	Raw second-pass viewing: single-shot living room glide reel
+docs/benchmarks/raw/2pdesigners/gemini/DfhmrztTjLM.md	59	8fe9825a5c64	-	0	Raw second-pass viewing: dream home question styling reel
+docs/benchmarks/raw/2pdesigners/gemini/DfkLZxBzDPa.md	55	582d5332c1a7	-	0	Raw second-pass viewing: foyer staircase and table lamp reel
+docs/benchmarks/raw/2pdesigners/gemini/DfmwRbTkduo-v1.md	33	0f07e6bad2de	-	0	Raw first-pass viewing: Miami home building tips carousel
+docs/benchmarks/raw/2pdesigners/gemini/DfmwRbTkduo.md	65	412ed52346c8	-	0	Raw second-pass viewing: Miami home building tips carousel
+docs/benchmarks/raw/2pdesigners/gemini/DfpoUTfqQsJ.md	58	d22d4422250c	-	0	Raw second-pass viewing: open-plan kitchen and TV wall reel
+docs/benchmarks/raw/2pdesigners/gemini/Dfr5yv_Ebmh-v1.md	35	2b2a13fba0c2	-	0	Raw first-pass viewing: grand piano living room render carousel
+docs/benchmarks/raw/2pdesigners/gemini/Dfr5yv_Ebmh.md	57	820c219118d4	-	0	Raw second-pass viewing: grand piano living room render carousel
+docs/benchmarks/raw/2pdesigners/gemini/DfulvfIxIEC.md	62	327552b21ac9	-	0	Raw second-pass viewing: staircase, dining table and armchairs reel
+docs/benchmarks/raw/2pdesigners/gemini/DfzoP4DTaL_.md	60	59a8513a26e6	-	0	Raw second-pass viewing: dining room and wine cellar reel
+docs/benchmarks/raw/2pdesigners/gemini/DgAzTWyFO5w-v1.md	35	2f638a5acf82	-	0	Raw first-pass viewing: waterfront dining and living carousel
+docs/benchmarks/raw/2pdesigners/gemini/DgAzTWyFO5w.md	59	82a30aa044a5	-	0	Raw second-pass viewing: waterfront dining and living carousel
+docs/benchmarks/raw/2pdesigners/gemini/DgDo4HwqPRo.md	60	c70fe190d7bf	-	0	Raw second-pass viewing: gold faucet kitchen detail reel
+docs/benchmarks/raw/2pdesigners/gemini/DgINuWAxOAa-v1.md	33	3f7b0a9544d6	-	0	Raw first-pass viewing: woman beside dining table portrait
+docs/benchmarks/raw/2pdesigners/gemini/DgINuWAxOAa.md	55	96d45ce1a56f	-	0	Raw second-pass viewing: woman beside dining table portrait
+docs/benchmarks/raw/2pdesigners/gemini/DgNumBoKI4d.md	67	698459065323	-	0	Raw second-pass viewing: marble media wall living room reel
+docs/benchmarks/raw/2pdesigners/gemini/DgQeEFOKIMm.md	59	705c50ce0aa9	-	0	Raw second-pass viewing: material mood board and room reel
+docs/benchmarks/raw/2pdesigners/gemini/DgYr5iMxV1R.md	55	c56c2b738d53	-	0	Raw second-pass viewing: chandelier dining room to kitchen reel
+docs/benchmarks/raw/2pdesigners/gemini/DgaIgAnxTvS.md	61	da08de2223b7	-	0	Raw second-pass viewing: neutral apartment with built-in bar reel
+docs/benchmarks/raw/2pdesigners/gemini/DgdDGKahU3h.md	56	520dab06d6a5	-	0	Raw second-pass viewing: armchairs to chandelier dining reel
+docs/benchmarks/raw/2pdesigners/gemini/DgfpMfkEQjF-v1.md	34	95612e012ccd	-	0	Raw first-pass viewing: sectional sofa living room carousel
+docs/benchmarks/raw/2pdesigners/gemini/DgfpMfkEQjF.md	53	f08798c08951	-	0	Raw second-pass viewing: sectional sofa living room carousel
+docs/benchmarks/raw/2pdesigners/gemini/Dgigx1eKexy-v1.md	36	9f5e4f13f1a3	-	0	Raw first-pass viewing: presenter-led kitchen walkthrough reel
+docs/benchmarks/raw/2pdesigners/gemini/Dgigx1eKexy.md	66	58054373fc23	-	0	Raw second-pass viewing: presenter-led kitchen walkthrough reel
+docs/benchmarks/raw/2pdesigners/gemini/DgoFpb_q1We-v1.md	35	d60146494ede	-	0	Raw first-pass viewing: rendered marble kitchen island reel
+docs/benchmarks/raw/2pdesigners/gemini/DgoFpb_q1We.md	57	c518d5a4530a	-	0	Raw second-pass viewing: rendered marble kitchen island reel
+docs/benchmarks/raw/2pdesigners/gemini/Dgp8rcjR32U-v1.md	33	6376a4ae55fb	-	0	Raw first-pass viewing: curved sofa living room pan reel
+docs/benchmarks/raw/2pdesigners/gemini/Dgp8rcjR32U.md	55	89ec4b2b4867	-	0	Raw second-pass viewing: curved sofa living room pan reel
+docs/benchmarks/raw/2pdesigners/gemini/DgsoC1gkcsG-v1.md	33	9400aae0a739	-	0	Raw first-pass viewing: Aqua Splash colour trend carousel
+docs/benchmarks/raw/2pdesigners/gemini/DgsoC1gkcsG.md	59	29296ebd8a3f	-	0	Raw second-pass viewing: Aqua Splash colour trend carousel
+docs/benchmarks/raw/2pdesigners/gemini/Dgvcxa-lNbL-v1.md	35	2ee0964bb83e	-	0	Raw first-pass viewing: twin-bed ocean view bedroom carousel
+docs/benchmarks/raw/2pdesigners/gemini/Dgvcxa-lNbL.md	57	8f2e15134957	-	0	Raw second-pass viewing: twin-bed ocean view bedroom carousel
+docs/benchmarks/raw/2pdesigners/gemini/DgxwfxpTiKT-v1.md	35	585a7cd54e72	-	0	Raw first-pass viewing: wood floor advice to camera reel
+docs/benchmarks/raw/2pdesigners/gemini/DgxwfxpTiKT.md	61	92b05f2495c4	-	0	Raw second-pass viewing: wood floor advice to camera reel
+docs/benchmarks/raw/adidasuae/cost.md	52	52242bd45ac6	-	0	Logs Adidas unit viewing spend and scraping credits
+docs/benchmarks/raw/adidasuae/gemini/Dc0wxnwqf5b.md	61	f68b6168986a	-	0	Raw viewing: black-and-white to colour Adistar street reel
+docs/benchmarks/raw/adidasuae/gemini/DdTOcOCq4-A.md	79	7e593dba0a91	-	0	Raw viewing: Terrex trail race montage
+docs/benchmarks/raw/adidasuae/gemini/DdoQmd4q90i.md	47	b4f842fc40b7	-	0	Raw viewing: glowing shelf shoe colour swap
+docs/benchmarks/raw/adidasuae/gemini/DdvxOULRl-i.md	50	85c5126a276a	-	0	Raw viewing: 3D Evo 1 shoe tech reveal
+docs/benchmarks/raw/adidasuae/gemini/De9geOrK1yX.md	64	9f1b599028c4	-	0	Raw viewing: Hyrox arena competition montage
+docs/benchmarks/raw/adidasuae/gemini/DeZuxZHtviT.md	54	8ebe1211c78e	-	0	Raw viewing: Dropset Pro training feature callouts
+docs/benchmarks/raw/adidasuae/gemini/De_6VTjKu_E.md	66	6ee1e21d531c	-	0	Raw viewing: runner ambassador announcement with word captions
+docs/benchmarks/raw/adidasuae/gemini/DelgSUXidIr.md	55	297de2e0bbe5	-	0	Raw viewing: Dubai golf federation course film
+docs/benchmarks/raw/adidasuae/gemini/DewcraeI6Tf.md	69	7d4084283609	-	0	Raw viewing: beachfront running club step-over reel
+docs/benchmarks/raw/adidasuae/gemini/DfEorbEMtpm.md	58	9321d45032ef	-	0	Raw viewing: in-store burpee challenge presenter reel
+docs/benchmarks/raw/adidasuae/gemini/DfRUGH1Raeo.md	65	7ba47a1f123c	-	0	Raw viewing: Dubai ultra run challenge documentary
+docs/benchmarks/raw/adidasuae/gemini/DfaC0Brqu4k.md	45	ce668c01a69c	-	0	Raw viewing: bowling venue interview collaboration reel
+docs/benchmarks/raw/adidasuae/gemini/DfrqQyVxAGw.md	44	8ba15f22630d	-	0	Raw viewing: footballer jersey surprise whip-pan clip
+docs/benchmarks/raw/adidasuae/gemini/Dfrwdlhx4Pw.md	39	20b3c82d24be	-	0	Raw viewing: footballer everywhere meme whip-pans
+docs/benchmarks/raw/adidasuae/gemini/Dft3viax6A3.md	54	250d7eec0732	-	0	Raw viewing: footballer store fan event recap
+docs/benchmarks/raw/adidasuae/gemini/DgJ8g4AkUq5.md	41	2ea688d46923	-	0	Raw viewing: underwater streetwear lookbook carousel
+docs/benchmarks/raw/adidasuae/gemini/DgKLYo-yNv0.md	55	36ae8303fd71	-	0	Raw viewing: House of Hybrid pop-up walkthrough
+docs/benchmarks/raw/adidasuae/gemini/DgM0HWGEa4j.md	50	943a5dab68c4	-	0	Raw viewing: beachfront pop-up building carousel
+docs/benchmarks/raw/adidasuae/gemini/DgNOcY6AgzV.md	48	9ee128f1e0ac	-	0	Raw viewing: gym humour text carousel
+docs/benchmarks/raw/adidasuae/gemini/DgNpPLSx76h.md	46	283f62a81a2f	-	0	Raw viewing: night stage model showcase reel
+docs/benchmarks/raw/adidasuae/gemini/DgPT_T_kbQH.md	46	3f07ede54578	-	0	Raw viewing: night event recap mixed carousel
+docs/benchmarks/raw/adidasuae/gemini/DgPy_rCxdvy.md	46	3311484551de	-	0	Raw viewing: high-five to camera venue reel
+docs/benchmarks/raw/adidasuae/gemini/DgQHrznxDeG.md	61	fd69a68ad9c0	-	0	Raw viewing: fisheye night fitness party reel
+docs/benchmarks/raw/adidasuae/gemini/DgRyOIREYoq.md	53	d6ec52a85d4a	-	0	Raw viewing: desert F1 collection lookbook carousel
+docs/benchmarks/raw/adidasuae/gemini/DgSYKfikeN8.md	50	d0b52b316fcb	-	0	Raw viewing: F1 apparel split-screen clips carousel
+docs/benchmarks/raw/adidasuae/gemini/DgUqMbrkazO.md	49	a4e8f852a655	-	0	Raw viewing: Hyrox shuttle bus event carousel
+docs/benchmarks/raw/adidasuae/gemini/DgXFBp6kThK.md	52	d40b8977e7bd	-	0	Raw viewing: Polaroid style F1 collection carousel
+docs/benchmarks/raw/adidasuae/gemini/DgaEvlOCFm1.md	50	702a952cb95e	-	0	Raw viewing: football boot studio portraits carousel
+docs/benchmarks/raw/adidasuae/gemini/DgcxALkIiiX.md	43	3b880eccf6de	-	0	Raw viewing: mall-atrium race car spin clip
+docs/benchmarks/raw/adidasuae/gemini/Dgf1pl5kZ0v.md	48	c4d82268b649	-	0	Raw viewing: driver meet-and-greet photo carousel
+docs/benchmarks/raw/adidasuae/gemini/Dgh3v2MusGF.md	46	69408f871851	-	0	Raw viewing: do-you-work-here retail joke clip
+docs/benchmarks/raw/adidasuae/gemini/DghCh0HBe7M.md	49	b00583d7c16a	-	0	Raw viewing: creator reaction over CGI mall car
+docs/benchmarks/raw/adidasuae/gemini/DgiCy2qO0wW.md	51	7512370f4e7a	-	0	Raw viewing: driver Polaroid admin POV clip
+docs/benchmarks/raw/adidasuae/gemini/DgiP0gezrCb.md	46	98a2b6bcd35c	-	0	Raw viewing: driver fan meetup recap reel
+docs/benchmarks/raw/adidasuae/gemini/DgjsXdLijSq.md	55	d71e4aed2c9a	-	0	Raw viewing: creators, car and simulator carousel
+docs/benchmarks/raw/adidasuae/gemini/Dgo-kgukRnZ.md	45	a97bc2078c04	-	0	Raw viewing: Adizero shoe detail and treadmill carousel
+docs/benchmarks/raw/adidasuae/gemini/Dgr7WkhiLAu.md	46	6ed644b70da0	-	0	Raw viewing: star footballer Predator boot carousel
+docs/benchmarks/raw/adidasuae/gemini/DguGvgJkVs4.md	43	fed540eb8bcb	-	0	Raw viewing: woman holding boot portrait carousel
+docs/benchmarks/raw/adidasuae/gemini/DgubV2XET6Y.md	42	c3b5da43fa45	-	0	Raw viewing: red-haired athlete boot portrait carousel
+docs/benchmarks/raw/advocatesabdullaalawadi/cost.md	66	629729dfc7f9	-	0	Totals the law firm unit Gemini viewing cost per pass
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/C-CMjcuzCqo-v1.md	35	a70792a04fe6	-	0	First-pass viewing: law firm office interior tour
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/C-CMjcuzCqo.md	59	30ac2689e71c	-	0	Full viewing record: law firm office interior tour
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DBGGuu9ztgv.md	69	482f69339874	-	0	Full viewing record: lawyer explains what arbitration is
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DBN1KRezZKn.md	70	a9a3db2f3b78	-	0	Full viewing record: arbitration key features explainer talk
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DBqQPwtxbll.md	69	f8efa22587b9	-	0	Full viewing record: arbitration pros and cons talking head
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DCOayTKye_s.md	70	83bfdffc8ae9	-	0	Full viewing record: WhatsApp group removal law explainer
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DCWcSV_RFwd-v1.md	39	a46a2a33c917	-	0	First-pass viewing: business agreement tips talking head
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DCWcSV_RFwd.md	62	3ecc805ccda2	-	0	Full viewing record: business agreement tips talking head
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DE2a0yrzwGw-v1.md	39	a129d02839e9	-	0	First-pass viewing: employee of year 2024 awards recap
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DE2a0yrzwGw.md	62	0bcd5aebc804	-	0	Full viewing record: employee of year 2024 awards recap
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DEAnC3yNf28-v1.md	37	e1ba3deba93b	-	0	First-pass viewing: holiday greeting from seated leader
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DEAnC3yNf28.md	57	104dd5204b24	-	0	Full viewing record: holiday greeting from seated leader
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DEQV90exEan-v1.md	41	317375b3dea1	-	0	First-pass viewing: New Year greeting at executive desk
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DEQV90exEan.md	62	c3069d054727	-	0	Full viewing record: New Year greeting at executive desk
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DGfCXc1Nc81.md	54	55e4899feb07	-	0	Full viewing record: quote card over scales of justice
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DGhnJEEhMID.md	57	a1fd87d05483	-	0	Full viewing record: technology law promotional single image
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DHQ8U9oTDsG.md	64	2ea0d49d8e92	-	0	Full viewing record: will AI replace lawyers carousel
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DHnkHppRjwa.md	56	2ccdd8820e5a	-	0	Full viewing record: construction legal support promotional image
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DHvh5ArhXn3-v1.md	38	de32e0da73eb	-	0	First-pass viewing: crypto fraud legal remedies carousel
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DHvh5ArhXn3.md	62	2e2a37cfb81b	-	0	Full viewing record: crypto fraud legal remedies carousel
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DI29RDdsePs.md	50	e3ded4d4a0bf	-	0	Full viewing record: gavel and scales quote graphic
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DIdYCLuTxDR.md	50	24e0bab53403	-	0	Full viewing record: arbitration day commemorative gavel post
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DIfyHVsx2cL-v1.md	37	5251ce5ba638	-	0	First-pass viewing: founder career story interview video
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DIfyHVsx2cL.md	65	864a9eb33bce	-	0	Full viewing record: founder career story interview video
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DInghB1xTNo.md	54	c1f50d024f2e	-	0	Full viewing record: legal risk management headline image
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DItNpDdB7Sk.md	56	4d73beff6885	-	0	Full viewing record: partner court registration announcement image
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DIxzvNaxYsp.md	63	ca246568d946	-	0	Full viewing record: end of service benefits carousel
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DJ3VNW1xPuw.md	53	10076ed7d7c9	-	0	Full viewing record: team in library contact post
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DJGMULnM-bJ.md	52	a3dbba2d479c	-	0	Full viewing record: Labour Day crane illustration greeting
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DJoEHZ6xeKy-v1.md	40	b118c9de3b7c	-	0	First-pass viewing: DIFC courts explainer at desk
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DJoEHZ6xeKy.md	61	1468b006387b	-	0	Full viewing record: DIFC courts explainer at desk
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DJqdK_Xh9I_.md	67	e1caec78ae56	-	0	Full viewing record: foreigners buying property carousel
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DK82nk5R9Q3-v1.md	38	46eff3a75a2e	-	0	First-pass viewing: missed court hearing question carousel
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DK82nk5R9Q3.md	66	a6c3d3e859e1	-	0	Full viewing record: missed court hearing question carousel
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DKHUP7wRY75.md	60	58c646b20bf0	-	0	Full viewing record: anti money laundering enforcement carousel
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DKL7lI0xjoM-v1.md	34	5b1c74d1d45a	-	0	First-pass viewing: four lawyers team portrait graphic
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DKL7lI0xjoM.md	56	640bbfc31426	-	0	Full viewing record: four lawyers team portrait graphic
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DKi49GVRXlF-v1.md	34	e2923c7f247f	-	0	First-pass viewing: Eid Mubarak calligraphy greeting card
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DKi49GVRXlF.md	50	e66d90dd5dd4	-	0	Full viewing record: Eid Mubarak calligraphy greeting card
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DLCASJJR_1b-v1.md	36	0db432c54398	-	0	First-pass viewing: five lawyers library group photo
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DLCASJJR_1b.md	53	03fa54824712	-	0	Full viewing record: five lawyers library group photo
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DLO4L0zRog7-v1.md	38	632cd65641c1	-	0	First-pass viewing: real estate disputes tips carousel
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DLO4L0zRog7.md	62	5bedd9d02980	-	0	Full viewing record: real estate disputes tips carousel
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DLWmjcox60X-v1.md	33	c9f019f626f7	-	0	First-pass viewing: four lawyers bookshelf contact image
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DLWmjcox60X.md	55	1523b48063d9	-	0	Full viewing record: four lawyers bookshelf contact image
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DLY9snHBqXi-v1.md	34	11fa162b0146	-	0	First-pass viewing: Hijri new year desert greeting
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DLY9snHBqXi.md	50	818812df168e	-	0	Full viewing record: Hijri new year desert greeting
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DTWK3JdkzRL-v1.md	37	846cf1b1d12b	-	0	First-pass viewing: employee of year 2025 photo montage
+docs/benchmarks/raw/advocatesabdullaalawadi/gemini/DTWK3JdkzRL.md	63	05ba27d8875a	-	0	Full viewing record: employee of year 2025 photo montage
+docs/benchmarks/raw/albanna_advocates/cost.md	49	3cf1a4970b44	-	0	Totals Gemini viewing cost for the Dubai law firm posts
+docs/benchmarks/raw/albanna_advocates/gemini/DZ_zVetDs2r.md	55	37f7a04641dd	-	0	Full viewing record: commercial claims local courts card
+docs/benchmarks/raw/albanna_advocates/gemini/DaCSaZDDr3G.md	60	645a8f4bbc71	-	0	Full viewing record: Chinese Interpol red notice card
+docs/benchmarks/raw/albanna_advocates/gemini/Dbs836_ghaB.md	57	45c4af519f0c	-	0	Full viewing record: crypto scam and criminal case card
+docs/benchmarks/raw/albanna_advocates/gemini/Df2EsNDDiVI.md	57	59354b81a446	-	0	Full viewing record: unpaid rent eviction notice card
+docs/benchmarks/raw/albanna_advocates/gemini/Df4mo08DgwX.md	54	ea49d31abf11	-	0	Full viewing record: civil or commercial dispute card
+docs/benchmarks/raw/albanna_advocates/gemini/Df6107bFmdU.md	58	e62a75582af1	-	0	Full viewing record: Russian divorce process card
+docs/benchmarks/raw/albanna_advocates/gemini/Df9rk9tlv3N.md	53	0f7ee8faa425	-	0	Full viewing record: DIFC courts representation card
+docs/benchmarks/raw/albanna_advocates/gemini/DfCjrllikjy.md	59	22ed1e4b917f	-	0	Full viewing record: bounced cheque Arabic steps card
+docs/benchmarks/raw/albanna_advocates/gemini/DfHqra_lLbY.md	58	2ad80cd33211	-	0	Full viewing record: partner withholding dividends card
+docs/benchmarks/raw/albanna_advocates/gemini/DfO6fpkl0Q9.md	56	bf1cfcf9955a	-	0	Full viewing record: Arabic criminal lawyer portrait card
+docs/benchmarks/raw/albanna_advocates/gemini/DfUpenZEe3K.md	59	9053aa4f59c2	-	0	Full viewing record: arbitration resolution institutions card
+docs/benchmarks/raw/albanna_advocates/gemini/DfrMEHImD-I.md	57	9b362431f94b	-	0	Full viewing record: Arabic commercial cases card
+docs/benchmarks/raw/albanna_advocates/gemini/DfzWvpoGKSZ.md	58	2e0808526220	-	0	Full viewing record: criminal defence silhouette bars card
+docs/benchmarks/raw/albanna_advocates/gemini/DgAF4JqHMw3.md	58	58027fe01812	-	0	Full viewing record: negative online review warning card
+docs/benchmarks/raw/albanna_advocates/gemini/DgFdejPFoQE.md	52	139178c5acbd	-	0	Full viewing record: DIFC small claims tribunal card
+docs/benchmarks/raw/albanna_advocates/gemini/DgNTDBsnHiN.md	54	210834a2008a	-	0	Full viewing record: unpaid salary rights card
+docs/benchmarks/raw/albanna_advocates/gemini/DgSC6_inGzu-v1.md	36	9a46455b0218	-	0	First-pass viewing: criminal defence advocate portrait card
+docs/benchmarks/raw/albanna_advocates/gemini/DgSC6_inGzu.md	60	695b5f83f6dc	-	0	Full viewing record: criminal defence advocate portrait card
+docs/benchmarks/raw/albanna_advocates/gemini/DgXOohTHGMY-v1.md	34	99f1b91c9fd9	-	0	First-pass viewing: international arbitration partner portrait card
+docs/benchmarks/raw/albanna_advocates/gemini/DgXOohTHGMY.md	55	3c2e9653b2dd	-	0	Full viewing record: international arbitration partner portrait card
+docs/benchmarks/raw/albanna_advocates/gemini/DgaKOp8nGHY-v1.md	37	538d9f02605d	-	0	First-pass viewing: legal notice first step card
+docs/benchmarks/raw/albanna_advocates/gemini/DgaKOp8nGHY.md	56	8d7e63982e33	-	0	Full viewing record: legal notice first step card
+docs/benchmarks/raw/albanna_advocates/gemini/Dgb3KtlCJ8f-v1.md	33	24a91394cd3c	-	0	First-pass viewing: fifty-fifth National Day greeting card
+docs/benchmarks/raw/albanna_advocates/gemini/Dgb3KtlCJ8f.md	53	e12762f1e113	-	0	Full viewing record: fifty-fifth National Day greeting card
+docs/benchmarks/raw/albanna_advocates/gemini/DgewuX_I5dk-v1.md	35	74ddff5f876d	-	0	First-pass viewing: Russian worldwide freezing order card
+docs/benchmarks/raw/albanna_advocates/gemini/DgewuX_I5dk.md	54	c0090e5f12f6	-	0	Full viewing record: Russian worldwide freezing order card
+docs/benchmarks/raw/albanna_advocates/gemini/DgkEZRUGAjz-v1.md	33	5c8009450248	-	0	First-pass viewing: contractor failed to deliver card
+docs/benchmarks/raw/albanna_advocates/gemini/DgkEZRUGAjz.md	58	9aed7db09eb0	-	0	Full viewing record: contractor failed to deliver card
+docs/benchmarks/raw/albanna_advocates/gemini/DgsIcKKnLeR-v1.md	36	111332afe88e	-	0	First-pass viewing: DIAC arbitration advocate portrait card
+docs/benchmarks/raw/albanna_advocates/gemini/DgsIcKKnLeR.md	59	df2909ba469a	-	0	Full viewing record: DIAC arbitration advocate portrait card
+docs/benchmarks/raw/albanna_advocates/gemini/DgxT2QQljdL-v1.md	34	f2aa21e5952f	-	0	First-pass viewing: inheritance with or without will card
+docs/benchmarks/raw/albanna_advocates/gemini/DgxT2QQljdL.md	49	ec21a56aa6c5	-	0	Full viewing record: inheritance with or without will card
+docs/benchmarks/raw/apple/cost.md	39	9f3b65c7de52	-	0	Lists Apple unit viewing spend for each of thirty pieces
+docs/benchmarks/raw/apple/pending.md	4	756575d65f45	2d19bb617edd	1	Says whether any Apple piece still waits to be viewed
+docs/benchmarks/raw/binghatti/cost.md	43	97f0b226ba15	-	0	Lists developer unit viewing spend over thirty-four calls
+docs/benchmarks/raw/binghatti/gemini/C2PyY8_xX61.md	42	a867defb2fb3	-	0	Raw viewing: handshake before vintage car signing table
+docs/benchmarks/raw/apple/gemini/Dd6tzlSs75M.md	108	eb82c9d1b242	-	0	Raw viewing: drone light painting night rock film
+docs/benchmarks/raw/apple/gemini/Dd_28J4si0B.md	91	5e12507c2cf3	-	0	Raw viewing: rice grain horse stop motion
+docs/benchmarks/raw/apple/gemini/Ddt0zGgsis6.md	114	b3bee79a5d1d	-	0	Raw viewing: Eiffel Tower photo hyperlapse tutorial
+docs/benchmarks/raw/apple/gemini/De2B1DksgBx.md	109	7b75791d9379	-	0	Raw viewing: fisheye dance film in hallways
+docs/benchmarks/raw/apple/gemini/DeHloqOsy1Y.md	92	8ca335da0716	-	0	Raw viewing: goats among towering dandelions clip
+docs/benchmarks/raw/apple/gemini/DeMvOkuMTZs.md	93	6578199bad96	-	0	Raw viewing: sneaker-propped phone beach football
+docs/benchmarks/raw/apple/gemini/DeR4fi9skaF.md	102	6d53bec41280	-	0	Raw viewing: balloon snail backyard clip
+docs/benchmarks/raw/apple/gemini/DeiTavKMEts.md	139	5ced46fe9084	-	0	Raw viewing: immersive horror behind scenes promo
+docs/benchmarks/raw/apple/gemini/DeuNebKMtgo.md	125	f290adc43159	-	0	Raw viewing: Cappadocia balloon fashion drone film
+docs/benchmarks/raw/apple/gemini/DewyRhsMH3-.md	94	f6595b469780	-	0	Raw viewing: vanishing bulldog finger snap trick
+docs/benchmarks/raw/apple/gemini/Df2ahGjMfqb.md	92	2261b38415c3	-	0	Raw viewing: runner duck flock vineyard clip
+docs/benchmarks/raw/apple/gemini/Df4_dHimXS6.md	87	96d7b62e89e8	-	0	Raw viewing: five empty chairs photo carousel
+docs/benchmarks/raw/apple/gemini/Df7kLZ-MfJG.md	96	48058840c5ab	-	0	Raw viewing: frozen lake bubbles macro film
+docs/benchmarks/raw/apple/gemini/DfAPqVlGrTc.md	111	8a130710cda5	-	0	Raw viewing: retro gadgets and mirror carousel
+docs/benchmarks/raw/apple/gemini/DfFX96sMbuC.md	108	247f0e005a39	-	0	Raw viewing: lightning over Deauville beach film
+docs/benchmarks/raw/apple/gemini/DfH96R8mntB.md	99	eafb2b568c37	-	0	Raw viewing: mixed nature and pie carousel
+docs/benchmarks/raw/apple/gemini/DfPyzA-mTdu.md	92	5bfcf3608421	-	0	Raw viewing: frog and snake macro carousel
+docs/benchmarks/raw/apple/gemini/DfU8eqms2hZ.md	96	345aa59bd7b4	-	0	Raw viewing: paper runner on plane window
+docs/benchmarks/raw/apple/gemini/DfXhEy8ssE9.md	113	f868134c1e21	-	0	Raw viewing: saree dance heritage palace film
+docs/benchmarks/raw/apple/gemini/Dfhyd7QMyYe.md	92	de388e8c5699	-	0	Raw viewing: horseback ride with butterflies POV
+docs/benchmarks/raw/apple/gemini/Dfk3bcVSox8.md	116	60ebcbc499d4	-	0	Raw viewing: musician live on Mac performance
+docs/benchmarks/raw/apple/gemini/DfpiprEsWRs.md	90	739ad14db9c4	-	0	Raw viewing: hand in sand macro zoom
+docs/benchmarks/raw/apple/gemini/Dgcud2mm6VI.md	120	79a176c95e86	-	0	Raw viewing: family camera features photo set
+docs/benchmarks/raw/apple/gemini/DgepsPgs_E-.md	102	405a444df03c	-	0	Raw viewing: skaters and organ concert hall film
+docs/benchmarks/raw/apple/gemini/Dgh3NOQMHC3.md	112	6895cfe9b9f9	-	0	Raw viewing: FPV drone flight behind scenes
+docs/benchmarks/raw/apple/gemini/DgignAKyYUA.md	97	12356470c931	-	0	Raw viewing: one-take skateboard balcony run
+docs/benchmarks/raw/apple/gemini/DgkcrO_EYcS.md	100	605e10eb8f37	-	0	Raw viewing: skate shoot stills and board camera
+docs/benchmarks/raw/apple/gemini/DgnBUhNx9G9.md	96	4e98933ed2fa	-	0	Raw viewing: trash can ollie skate clip
+docs/benchmarks/raw/apple/gemini/DgnqhyjSLGq.md	101	50d6c8e369ea	-	0	Raw viewing: skate rig setup behind scenes
+docs/benchmarks/raw/apple/gemini/DgsfUtOMO1J.md	95	dd332bfa3c29	-	0	Raw viewing: telephoto mountain summit zoom clip

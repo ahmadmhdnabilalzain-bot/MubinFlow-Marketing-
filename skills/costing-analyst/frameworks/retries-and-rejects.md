@@ -44,8 +44,8 @@ a new order the client places and pays first.
 ## Failure modes
 - Applying 1.11 to text runs, which double counts.
 - Folding revision rounds into the allowance.
-- Wrong answer: "a free-revision line on the sheet". The two rounds are on the
-  agency, covered by the fixed price; a line, a factor or
+- Wrong answer: "a free-revision line on the sheet". The included rounds
+  are on the agency, covered by the fixed price; a line, a factor or
   a quotation row for it is a mistake.
 
 ## Reading a measured rate
@@ -56,7 +56,7 @@ a new order the client places and pays first.
 - Depart: a measured rate under 85% on 20 or more generations is
   raised as a readiness issue: send the Operations Manager and the
   Generation Specialist the subject, the count, the rate and the
-  month's extra cost. It never changes the price, the price or
+  month's extra cost. It never changes the price or
   the sheet's 1 / 0.9 (price rule, LEDGER 4ch). Over 95% does not
   lower a quote: the plan stays 90% so the margin is not spent in
   advance `[judgment]`.

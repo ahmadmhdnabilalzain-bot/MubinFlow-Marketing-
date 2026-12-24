@@ -16,13 +16,13 @@ of accounts the audience follows (peers, local partners, customers).
 
 ## Rules that bound it
 
-Every action is by a person or a drafted line a person sends, one at a
-time, in the account's own voice. No bulk, no scripts, no auto comments,
+Every action is by the client or a drafted line the client sends, one at
+a time, in the account's own voice. No bulk, no scripts, no auto comments,
 no likes on strangers' posts to attract follows, no follow-then-unfollow:
 Meta's spam standard names very frequent activity by hand or automation
 and exchanging engagement; Instagram's terms bar using others' logins.
 [S36][S40] The social-media-manager pack's rejected tactics list is the
-full list. At level 1 the agent drafts and a person sends; it never
+full list. At level 1 the agent drafts and the client sends; it never
 likes, follows or messages strangers on its own.
 
 ## Steps

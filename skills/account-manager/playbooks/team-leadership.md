@@ -32,7 +32,7 @@ holds the conversations and owns hiring, pay and disciplinary steps.
    Framework, which describes what good looks like at each career
    stage [S36].
 2. **Balance workload weekly.** Per person: accounts, hours committed
-   against hours available, open client-owned dependencies, meetings.
+   against hours available, open client-owned dependencies.
    Flag above 85 per cent committed [judgment]. Move work or ask the
    Operations Manager for resource before dates break.
 3. **Review client writing** before it is sent for the first 30 days of
@@ -42,22 +42,22 @@ holds the conversations and owns hiring, pay and disciplinary steps.
 4. **Give feedback** as fact, effect, expectation, within two days;
    praise by result. Write it in the shared note; the person keeps a
    copy.
-5. **Run a one-to-one every two weeks**, 30 minutes: their numbers, one
-   case, one blocker, one decision wanted.
+5. **Send a written review every two weeks**: their numbers, one case,
+   one blocker, one decision wanted.
 6. **Set handover discipline**: every account has a one-page hand-over
    (owner, stakeholders, open actions, dates, commercial position,
    risks, last decision); a leave or change of owner is not allowed
    without it. Test it by asking someone else to run the next weekly
    update from it.
 7. **Grow people**: pick one stretch task a quarter (a QBR section, a
-   new order, a bad-news call with you listening); agree what good
+   new order, a bad-news message you check before it goes); agree what good
    looks like first; debrief within a day.
 8. **Spot early signals**: late replies, absorbed extras, vague notes,
    missed pre-wires. A pattern in two weeks gets a written expectation
    and support; after 30 days without change, tell the Managing
    Director [judgment].
 9. **Cover absence**: name a deputy per account; the deputy reads the
-   hand-over and shares the client call, never learns in the call.
+   hand-over and the client thread before answering anything.
 
 ## Standards for client writing
 
@@ -96,7 +96,7 @@ step in only if the client would be harmed before he can act.
 
 ## Choosing
 
-- Junior's client writing: review before it sends for the first 90
+- Junior's client writing: review before it sends for the first 30
   days.
 - Strong performer: delegate whole accounts with a monthly check.
 - Repeated error: fix the checklist, then coach.

@@ -33,11 +33,10 @@ It extends [bilingual memo](../../frameworks/bilingual-memo.md).
 
 ## Example (fictional Sahaab Skin Clinic)
 
-Subject: Approve AED 38,000 extra for Eid film by 8 Dec. We recommend
-adding one 20-second film (option B). Without it the Eid offer has only
-static posts. Options: A static only, no extra cost, lowest reach; B
-film, AED 38,000, higher reach, shoot dates close 10 Dec; C two films,
-AED 61,000, margin of schedule gone. Need: your approval by Thursday.
+Subject: Choose the Eid pieces by 8 Dec. We recommend one short film
+(option B). Options: A static only; B swap two static pieces for the film,
+no extra cost; C a new content order for a second film, paid first. Need:
+your choice by 8 Dec.
 
 ## Choosing
 

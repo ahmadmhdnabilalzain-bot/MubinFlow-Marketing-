@@ -14,9 +14,11 @@ read first and bind every item below; this file holds no never items.
 - [ ] Several candidate heroes built; a cold review picked one.
 - [ ] Three to five reference sites named, with what is taken.
 
-## The 3D scene
-- [ ] A real WebGL scene (three.js or R3F) with a job: it selects,
-      explains or builds. Not a decoration.
+## Depth
+- [ ] One of three, picked for the idea and recorded: live 3D (three.js
+      or R3F), film, or 3D made in advance (LEDGER 5bb, 5ad). None, or
+      a flat page, fails. The lines below are for a live scene.
+- [ ] It has a job: it selects, explains or builds. Not a decoration.
 - [ ] Model, textures and effects inside the scene budget
       (3D asset rules (`skills/web-developer/frameworks/3d-asset-rules.md`)).
 - [ ] Loaded by dynamic import after the poster and first paint.
@@ -35,8 +37,8 @@ read first and bind every item below; this file holds no never items.
       (`skills/web-developer/frameworks/scroll-and-frame-budgets.md`)).
 
 ## The type system
-- [ ] One display face and one text face, Arabic chosen in the same
-      pass; scale and weights written as tokens.
+- [ ] Display and text roles from two families at most, Arabic counted
+      (G21) and chosen in the same pass; scale and weights as tokens.
 - [ ] Type carries the first screen; words are real HTML text.
 - [ ] Fonts subset, preloaded, no flash; both scripts match in size.
 

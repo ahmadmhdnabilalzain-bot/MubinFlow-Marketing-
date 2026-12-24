@@ -11,11 +11,11 @@ HyperFrames.
 
 When you need one of these, read from its line:
 - logo wipe reveal: line 20
-- lower third slide: line 52
-- before and after wipe: line 86
-- end card button pulse: line 119
-- kinetic headline on beats: line 150
-- caption with word highlight: line 184
+- lower third slide: line 53
+- before and after wipe: line 89
+- end card button pulse: line 124
+- kinetic headline on beats: line 156
+- caption with word highlight: line 191
 
 ## 76. Logo wipe reveal
 
@@ -191,7 +191,8 @@ const Main = () => {
 ## 81. Caption with word highlight
 
 - Looks: A caption line stays still while the spoken word lights up.
-- Fits: Talking and voice-over clips; most viewers watch muted.
+- Fits: Talking and voice-over clips; many viewers watch muted
+  [judgment].
 - Not for: Moving the line itself; Arabic captions need the RTL word order.
 - Near alternative: a plain caption with the word colour only. [judgment]
 - Numbers: Duration 100 to 200 ms (default 150); easing linear. That is 3 to 6

@@ -61,13 +61,13 @@ broadcast -23; an audio ad -16.
 
 ## Voice-over
 
-- Record in a quiet, soft room (a wardrobe or a car works); mic 15
-  to 20 cm from the mouth with a pop filter. [judgment]
+- Our voice-over is generated (ElevenLabs v4). Where the client's own
+  speaker records instead: a quiet, soft room (a wardrobe or a car
+  works), mic 15 to 20 cm from the mouth with a pop filter. [judgment]
 - Script in the language of the viewer; for Arabic voice-over run the
   gulf-reader's attested-usage check
   (`../gulf-reader/frameworks/attested-usage.md`) on the script and the take;
-  MSA suits formal and explainer work, Khaleeji suits retail and local services;
-  check by audience. [judgment]
+  use formal Modern Standard Arabic unless the client asks for a dialect.
 - Always get a signed voice consent form and fee terms; a recording of a
   person's voice is personal data.
 
@@ -108,7 +108,7 @@ Deepened 2026-12-14.
   library or a trending sound without a licence.
 - A paid ad using music: a licence that covers paid use; not an
   organic-use licence.
-- A voice-over: record in a quiet room with a pop filter at a hand's
-  width; not across a table.
+- A voice-over the client's speaker records: a quiet room, a pop
+  filter at a hand's width; not across a table.
 - Near alternative: no music (a clean voice and room tone), when the
   speech is the message.

@@ -1,5 +1,9 @@
 # S3 research: 3D and physics for the studio
 
+Since ruled: these were trials. Code draws lettering only (5bd), so no
+object or app screen modelled by script here goes into a piece; website
+3D uses real models and app screens are the client's own capture.
+
 Unit s3-s2. Code: `packages/studio/three-d/`. Guide for agents:
 `packages/studio/three-d/GUIDE.md`. Frames to look at:
 `docs/research/s3-three-d-frames/` (JPEG, 540 by 960).

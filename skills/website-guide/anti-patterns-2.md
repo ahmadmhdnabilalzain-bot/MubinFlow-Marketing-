@@ -133,9 +133,9 @@ Item ids are quoted in reports.
 ## 2D SaaS widgets
 
 Owner rule 4jb. The page is an experience, not a software screenshot.
-Instead of all five below: a live 3D WebGL scene as the centrepiece
-(three.js or R3F), spatial scroll that drives the camera through depth,
-and massive editorial type over the canvas.
+Instead of all five below: depth as the centrepiece, one of live 3D
+(three.js or R3F), film or 3D made in advance (LEDGER 5bb), spatial
+scroll that moves through it, and massive editorial type over it.
 
 ### D1. Mock browser windows and app-window frames
 - Rule: no fake browser chrome or app window around a screenshot, except
@@ -175,19 +175,18 @@ and massive editorial type over the canvas.
 
 ## Added from the master guide (LEDGER 4jg)
 
-Same format. Ids continue the S and M series of the lists above.
+Same format. Ids continue the series of the lists above.
 The guide's other avoid items already sit in items L1-L3, S1, S2,
 M1, M2, M4, I1, D1-D3 and C1; see [master guide, part 2](
 master-guide-2.md).
 
-### S7. Pure black or pure white
-- Rule: never an opaque `#000`, `#fff`, `black`, `white` or lightness 0
-  or 1 in CSS, SVG or inline styles, nor as a WebGL clear or
-  background colour; a translucent highlight is allowed ([G46](
-  master-guide-3.md)).
-- Why: pure black hides depth and glares; pure white glares.
-- Instead: tinted charcoal or slate, warm off-white ([G2](
-  master-guide.md)).
+### S7. Pure white
+- Rule: never an opaque `#fff`, `white` or lightness 1 in CSS, SVG or
+  inline styles, nor as a WebGL clear or background colour; a
+  translucent highlight is allowed ([G46](master-guide-3.md)). Pure
+  black is not a fault (LEDGER 5bb).
+- Why: pure white glares.
+- Instead: warm or tinted off-white ([G2](master-guide.md)).
 - Checked: search styles and scene code for each form; any hit fails.
 
 ### M7. `transition: all` and unnamed fades

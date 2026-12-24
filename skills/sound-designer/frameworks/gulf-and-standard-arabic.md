@@ -86,9 +86,9 @@ A home-care spot for Abu Dhabi households. The sheet says formal Arabic
 (MSA), with a greeting in a Gulf dialect (not Emirati) that the client
 asked for. The voice is a Gulf-sample voice at stability 0.6; the number line is
 written in words;
-the brand name is aliased. Four takes were compared by the Arabic
-editor; take 3 was kept because it held the greeting's accent without
-bending the next line.
+the brand name is aliased. The Scribe transcripts of four takes were
+compared; take 3 matched word for word and its line timings fitted.
+The accent is not verified.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

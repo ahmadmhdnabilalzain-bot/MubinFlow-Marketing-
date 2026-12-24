@@ -7,7 +7,7 @@
 - Built from: intake notes from Hessa and Arjun
 - Client approval: Hessa, managing partner, 2026-11-27, signed copy in
   the client folder
-- Release: Yusuf Haddad, agency owner, 2026-11-18, level 1
+- Release: `managing-director`, 2026-11-18, level 1
 
 ## Situation
 Goal: 25 qualified leads a month (a company with turnover of at least
@@ -65,7 +65,7 @@ working days; one free round per social piece.
 Third parties: LinkedIn ad policies and costs as at signature.
 
 ## Exclusions
-Media spend; stock photography licences; website rebuild; Arabic
+Media spend; website rebuild; Arabic
 translation; event attendance; any tax advice; any promise of a number
 of leads in a given month.
 
@@ -101,7 +101,7 @@ Report date and escalation: fifth working day; escalation to
 `managing-director` after two missed deadlines.
 Smart-tool use: smart agents draft posts and reports; automated
 readers check every item before it goes out and Hessa, the client,
-approves every tax statement. Release level 0 for 30 days, then 1.
+approves every tax statement. Release level 1.
 No person in the loop; the client may hold any item before release.
 
 ## Terms
@@ -113,7 +113,7 @@ agency keeps its templates.
 Confidentiality both ways; client names never published without written
 consent. Data protection: the agency processes the client's contacts
 only on its written instructions under a data-processing term. Liability
-limited to fees paid in the prior three months.
+limited to fees paid under this SOW in the prior 12 months.
 Governing law and forum: Not known: `managing-director` confirms with
 counsel by 2026-11-25.
 

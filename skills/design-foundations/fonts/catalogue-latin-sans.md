@@ -115,14 +115,14 @@ it [S2]. Licence, axes and Reserved Font Name notices were re-read on
 - **Open Sans** · Steve Matteson · OFL 1.1 [S3]
   Variable: wdth 75–100, wght 300–800. Latin.
   x 0.54, cap 0.71, line box 1.36 em; 1,150 glyphs.
-  Fits: safe default for broad support; wdth and wght axes. Fails: generic
-  everywhere; reads as template. Pair: Noto Sans Arabic.
+  Fits: a safe brand choice for broad support; wdth and wght axes. Fails:
+  generic everywhere; reads as template. Pair: Noto Sans Arabic.
 
 - **Roboto** · Christian Robertson, ParaType and others · OFL 1.1 [S3]
   Variable: wdth 75–100, wght 100–900. Latin.
   x 0.53, cap 0.71, line box 1.17 em; 1,326 glyphs.
-  Fits: Android-like UI, dashboards; wdth and wght axes. Fails: generic; poor
-  distinct brand. Pair: Noto Sans Arabic.
+  Fits: only a government client bound to the UAE design system.
+  Fails: never the design face otherwise. Pair: Noto Sans Arabic.
 
 - **Barlow** · Jeremy Tribby · OFL 1.1 [S3]
   18 static styles. Latin.
@@ -208,6 +208,9 @@ Pick the family by the brief, then confirm on a phone. [judgment]
   ../type/variable-fonts-and-loading.md)).
 - A family marked Reserved Font Name: if you will subset it, rename it
   or keep its bytes, per [licences](licences-in-practice.md).
+- Own work and sites with no brand font use the ruled faces (Inter and
+  IBM Plex Sans Arabic); these families serve a client brand or a new
+  identity ([by register](choose-by-register.md)).
 - Fits and Fails lines are judgment from rendering, not a promise:
   render the client's own price, phone and longest word before
   committing.

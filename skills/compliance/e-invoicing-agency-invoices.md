@@ -130,7 +130,7 @@ input tax. Agency lines below apply only if it ever registers.
 - Run a month of parallel invoices before go-live: the old and the new
   route side by side, checking totals and dates. [judgment]
 - Stop rule: nobody in the agency chooses the provider, sets the
-  revenue band, registers on the portal or files anything. A person
+  revenue band, registers on the portal or files anything. The owner
   does, with the accountant. The Operations Agent keeps the calendar
   only; it lives in the operations pack
   (`skills/operations-manager/SKILL.md`, its admin calendar entry).

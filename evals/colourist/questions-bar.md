@@ -97,10 +97,11 @@ and room figures not read.
 File: playbooks/calibration-and-viewing.md
 
 ### Q12
-Who runs a live look session, and what counts as an approval?
+Who runs the look review, and what counts as an approval?
 
-Expected: the Account Manager or Creative Director; a recorded
-decision in the app, not a chat line.
+Expected: no live session is held; the Account Manager agent sends the
+pack and the Creative Director agent rules on taste; the client's
+recorded sign-off in the app counts, not a chat line.
 
 File: playbooks/client-review-session.md
 

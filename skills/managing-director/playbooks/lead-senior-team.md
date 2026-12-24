@@ -41,10 +41,10 @@ Defaults, in AED and hours; they replace the percentages in
 [decision rights](../frameworks/decision-rights.md) when you set
 numbers. [judgment]
 
-- Account Manager: a concession up to AED 1,500 or 4 hours per client a
-  quarter; beyond it, you.
-- Operations Manager: freelancer spend up to AED 8,000 a month and
-  engagements up to 90 days; beyond it, you.
+- Account Manager: concedes no money and no free extra work; our own
+  fault is redone at no charge and said in writing.
+- Operations Manager: freelancer spend only inside an order's budget and
+  for engagements up to 90 days; anything more needs the owner.
 - Performance Lead: move up to 20% of a channel's monthly budget inside
   the approved plan; new channels or a higher total, you.
 - Creative Director: sign off assets; one free round per social piece, two
@@ -63,9 +63,9 @@ numbers. [judgment]
   tone. Pull it to release level 0 for that client, sample 20 items,
   name the failure pattern, change its instructions and add the gulf-reader's
   attested-usage check (`../../gulf-reader/frameworks/attested-usage.md`) as a
-  step, re-test on a fixed set of 10 briefs. Move up a level
-  only after 60 days at 85% or better. The accountable human, the
-  Creative Director, signs the change.
+  step, re-test on a fixed set of 10 briefs. Advise a higher level
+  only after 60 days at 85% or better. The Creative Director signs the
+  change.
 
 ## Decision points
 

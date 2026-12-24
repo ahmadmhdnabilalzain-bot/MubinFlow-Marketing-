@@ -1,0 +1,162 @@
+skills/social-listening/platform-access.md	96	ae45db15f2e7	eb31dbe205c2	2	See which social platform data routes exist and their terms
+skills/social-listening/privacy-and-terms.md	68	e24031242baa	59c2c692fc6b	2	Keep listening inside platform terms and UAE privacy rules
+skills/social-listening/query-basics.md	86	15bb1b4f9b82	-	0	Build a listening query with Arabic variants and exclusions
+skills/social-listening/query-testing.md	103	8ac82b337688	228452195cae	1	Test a listening query by sampling hits before trusting it
+skills/social-listening/reading-results.md	96	0df44bb20f9c	-	0	Read listening counts without claiming more than they show
+skills/social-listening/record-sheet.md	78	c287f084a2df	-	0	Record each listening run so another agent can repeat it
+skills/social-listening/sentiment-pass-line.md	112	94109d0c0075	6e69f7a3ee17	5	Decide whether a sentiment classifier is good enough to report
+skills/social-listening/sentiment-test-design.md	106	8014b2fd484e	-	0	Design a labelled sample test for sentiment on Arabic text
+skills/social-listening/sources.md	394	4f2faeff3dfd	-	0	Check the dated pages behind the social listening claims
+skills/social-listening/tool-limits.md	103	85c47b81eb03	2470662f118d	7	Know when a listening tool's figure must not be used
+skills/social-listening/voice-of-customer-synthesis.md	128	33811ac118ae	5a7fa9c7846a	2	Turn reviews and posts into counted customer themes
+skills/social-listening/worked-example.md	107	e6967f3add6e	-	0	Follow one clinic listening run from query to report
+skills/social-media-manager/SKILL.md	250	bdee38b25577	-	0	Route a social task to the right framework or playbook
+skills/social-media-manager/checklists/calendar-review.md	69	74cb820b997a	-	0	Pass or return a content calendar before sign-off
+skills/social-media-manager/checklists/creator-and-shoot-permits.md	72	4fe4dfe31bfa	-	0	Check permits, consents and music rights before posting
+skills/social-media-manager/checklists/pre-publish.md	72	ff269f40dfa4	5057382d99cd	1	Block a post that fails the last checks before release
+skills/social-media-manager/checklists/report-review.md	24	e62293b63988	-	0	Pass or return a social report before it is sent
+skills/social-media-manager/checklists/review-win-plan.md	20	3d6fcca44e25	-	0	Judge the social section of a new client's win plan
+skills/social-media-manager/checklists/video-brief-review.md	42	ed15f3315b36	-	0	Pass or return a video brief before it goes to sign-off
+skills/social-media-manager/examples/assessment-social-sahaab.md	179	deefcbf4e5c5	d45b801fb19b	0	Copy the shape of a filled clinic social assessment
+skills/social-media-manager/examples/content-calendar-rimal.md	242	560cb0e1e90b	-	0	Copy the shape of a filled roastery content calendar
+skills/social-media-manager/examples/crisis-holding-pair-zaitoon.md	75	29dcf70035e7	94e3b7da3018	1	Write an Arabic and English holding line and press reply
+skills/social-media-manager/examples/crisis-tharwa.md	62	98a521d6811a	-	0	Handle a wrong tax deadline already published on LinkedIn
+skills/social-media-manager/examples/launch-sequence-ward-ember.md	82	66d9f7d9d33f	-	0	Plan a launch week with gates, roles and timings
+skills/social-media-manager/examples/publishing-log-daleel.md	67	2459ba197a8b	22303cb90f26	2	Fill the publishing log the way a real run would
+skills/social-media-manager/examples/ramadan-eid-pairs-habbat.md	95	2261d0d0559d	1e4212efa907	1	Place Ramadan slots, spend and two sets of Eid posts
+skills/social-media-manager/examples/social-report-daleel.md	100	71f431a06838	-	0	Write a weekly report that ties numbers to changes
+skills/social-media-manager/examples/social-study-mahd.md	70	b0562c93a430	ac9a49d6eb3f	6	Run the six-account study and set the bar per type
+skills/social-media-manager/examples/video-brief-sahaab.md	127	b4dd41093a99	5611f74b0f06	1	Write a filled doctor reel brief with timed beats
+skills/social-media-manager/frameworks/ai-production.md	98	43f14b6e19d4	8d64899e44ab	2	Choose what to generate and what to refuse to fake
+skills/social-media-manager/frameworks/ai-prompt-cards-social.md	88	affccac0b2bd	3b61b195c12e	1	Prompt an analysis or plan step with fixed guard rails
+skills/social-media-manager/frameworks/angle-log.md	167	03e5a77ba9e7	-	0	Record which angles won or lost so none repeats blindly
+skills/social-media-manager/frameworks/api-limits.md	133	c29a4e92fb12	-	0	Plan publishing and replies inside each platform's API limits
+skills/social-media-manager/frameworks/arabic-register.md	14	f79a303c5bfc	-	0	Choose formal Arabic or a requested dialect for each platform
+skills/social-media-manager/frameworks/award-craft.md	101	af726cb445dc	-	0	Write an effectiveness case note without inflating results
+skills/social-media-manager/frameworks/best-time-to-post.md	128	dad590a8861b	-	0	Pick posting hours from the account's own results
+skills/social-media-manager/frameworks/bilingual-posting.md	103	3490bcdb88a9	cd5651da1745	2	Decide one caption, two captions or separate accounts
+skills/social-media-manager/frameworks/brand-safety.md	151	8a98dc2dcc83	-	0	Apply disclosure, generated-content labels and tone safety
+skills/social-media-manager/frameworks/campaign-idea.md	161	b1f74b66b99e	-	0	Make one tested campaign idea before any calendar row
+skills/social-media-manager/frameworks/content-matrix.md	103	56496d1bc6c7	-	0	Map pillars to formats, jobs and the monthly mix
+skills/social-media-manager/frameworks/creator-media-kit.md	78	6a2f2ddeb7d0	-	0	Ask a client's creator for the right media kit fields
+skills/social-media-manager/frameworks/creator-scoring.md	117	a1b4f329ce98	-	0	Score a creator's fit and audience quality with evidence
+skills/social-media-manager/frameworks/crisis-severity.md	140	f861481a2969	-	0	Rate an incident and know who decides at each level
+skills/social-media-manager/frameworks/engagement-tactics.md	93	db1e764c7d21	-	0	Use honest engagement prompts and refuse bait
+skills/social-media-manager/frameworks/format-by-kpi.md	88	2c2b3f0d90d4	-	0	Pick the format for the metric and cap promotion
+skills/social-media-manager/frameworks/funnel-content.md	117	9d11c8cbde54	-	0	Balance reach, trust and action posts in one plan
+skills/social-media-manager/frameworks/hashtags-and-keywords.md	126	f122a4269646	5658aed7ced2	1	Choose up to five tags and searchable keywords
+skills/social-media-manager/frameworks/hooks.md	163	3ac582d8e5fd	-	0	Write and test the first second and first line
+skills/social-media-manager/frameworks/launch-sequence.md	191	a30fe5d39855	-	0	Run a launch day with a war room and gates
+skills/social-media-manager/frameworks/localisation.md	92	ce8139f96d1c	16a055d04579	1	Write Arabic and English variants as separate work
+skills/social-media-manager/frameworks/proof-and-holdout.md	117	23f5da8bc806	-	0	Prove an effect with baselines, holdouts and codes
+skills/social-media-manager/frameworks/ranking-signals.md	102	e18fec8af220	-	0	Separate what platforms state about ranking from folklore
+skills/social-media-manager/frameworks/reels-scorecard.md	97	812adc6b7597	-	0	Diagnose a reel by watch time, likes and sends
+skills/social-media-manager/frameworks/rejected-tactics.md	73	9ec3c3b33c27	-	0	Refuse growth shortcuts and say why to the client
+skills/social-media-manager/frameworks/repurposing.md	107	a0b3881c0adc	6f3d9ef3435d	1	Fit one piece to every platform size without remaking it
+skills/social-media-manager/frameworks/response-matrix.md	150	2829e68e8780	-	0	Decide who answers each kind of comment or message
+skills/social-media-manager/frameworks/retention-analytics.md	119	0f27b7431b87	-	0	Read retention and conversion past likes
+skills/social-media-manager/frameworks/retention-engineering.md	135	ace64c0472f0	2a34355ed0f3	1	Engineer the first three seconds and what holds after
+skills/social-media-manager/frameworks/series.md	155	ceab51abddd2	-	0	Plan recurring series with a verdict date
+skills/social-media-manager/frameworks/setting-labels.md	34	19a7b7248616	-	0	Name platform toggles exactly as the app shows them
+skills/social-media-manager/frameworks/site-coverage.md	21	eed079f1f675	-	0	Count which site pages an assessment actually read
+skills/social-media-manager/frameworks/social-metrics.md	175	4549cc395508	-	0	Choose the metric that matches each post's job
+skills/social-media-manager/frameworks/social-seo.md	106	d20b267ac25a	183b1f9b7f3e	0	Write names, captions and titles people search for
+skills/social-media-manager/frameworks/sonic-branding.md	77	d6bdf3955b7c	-	0	Set a brand sound using only cleared music
+skills/social-media-manager/frameworks/staff-authored-content.md	73	525ea57907d5	f1fa73e89ff7	1	Let client staff write with one editor holding the voice
+skills/social-media-manager/frameworks/studied-social.md	155	ff8a9ab89dc8	-	0	Point each craft judgement to work where it shows
+skills/social-media-manager/frameworks/trend-forecasting.md	100	4466755ba1a4	-	0	Judge whether a trend fits before riding it
+skills/social-media-manager/frameworks/vertical-cutdowns.md	111	682b62482b1a	-	0	Cut vertical versions with safe areas, captions and conform
+skills/social-media-manager/library/f3/accessibility-settings.md	103	09bd150432f3	-	0	Set captions, alt text and contrast on each post
+skills/social-media-manager/library/f3/audio-clips.md	116	c78b0d53b5c3	b9feee3f23b9	2	Cut podcast audio into captioned social clips
+skills/social-media-manager/library/f3/build-platform-presence.md	109	7784c2f253fe	49ff509fa17a	5	Take a platform presence from brief to hand-in
+skills/social-media-manager/library/f3/caption-rules.md	89	849f6d0151ff	04c4500c8ce8	1	Keep captions inside length, cut point and language rules
+skills/social-media-manager/library/f3/craft-a-short-post.md	83	a14897d28e2b	-	0	Take one short post from brief to hand-in
+skills/social-media-manager/library/f3/craft-fanar-optics.md	103	749dea8dcef2	3b57fe845b45	1	Follow one optician's post through each drafting step
+skills/social-media-manager/library/f3/facebook-groups-and-events.md	115	c7210215fab7	00a22a6e14e6	2	Run a client's Facebook group and events safely
+skills/social-media-manager/library/f3/humour-and-memes.md	86	9ef68b1e52d9	91b949bcab70	1	Use humour without cultural or rights mistakes
+skills/social-media-manager/library/f3/index.md	57	7554ceb2f698	-	0	Find the platform depth and craft file for a task
+skills/social-media-manager/library/f3/meta-business-suite-map.md	84	2ea3e83d4ea7	627cfa280d6a	2	Grant Meta assets and partner access without ownership loss
+skills/social-media-manager/library/f3/pacing-models.md	95	a5738a811aec	-	0	Set cut pace for short video by format
+skills/social-media-manager/library/f3/platform-linkedin-depth.md	96	6161bb12c386	-	0	Use LinkedIn Pages, documents, newsletters and advocacy
+skills/social-media-manager/library/f3/platform-x-depth.md	117	7900bf395173	-	0	Use X Communities, Spaces, Lists and Premium features
+skills/social-media-manager/library/f3/presence-zahra-kitchen.md	107	fe87b6b78acc	af42f89da4cb	3	Follow one kitchen brand's platform presence decisions
+skills/social-media-manager/library/f3/snap-lenses.md	94	98ebe3f513a2	d1d084089537	3	Design a Snapchat Lens inside Lens Studio limits
+skills/social-media-manager/library/f3/story-arcs.md	92	a57276469bf8	-	0	Shape a short video or serial with an arc
+skills/social-media-manager/library/f3/tiktok-shop-and-live.md	89	27ccc3881a86	7417d4d42544	2	State what TikTok Shop and LIVE allow from the UAE
+skills/social-media-manager/library/j2/ambassador-programmes.md	93	1d99c0392d86	-	0	Read how an ambassador programme would be run and paid
+skills/social-media-manager/library/j2/budget-split.md	83	330d70ae17f9	-	0	Split a budget across organic, paid and creators
+skills/social-media-manager/library/j2/creator-contracts.md	111	b97a4fc79107	-	0	Check creator contract clauses on usage and ad access
+skills/social-media-manager/library/j2/creator-deal-hayat-clinic.md	52	505332786e95	-	0	Follow a clinic creator deal with its sector limits
+skills/social-media-manager/library/j2/creator-roi.md	74	a0bc22cd4e97	-	0	Cost creator work per engaged view with caveats
+skills/social-media-manager/library/j2/distinctive-assets.md	64	b2059bc19440	a62bc7f80be1	1	Keep a few recognisable brand cues across the feed
+skills/social-media-manager/library/j2/index.md	54	767f15f21d2c	-	0	Find the strategy layer or creator money file
+skills/social-media-manager/library/j2/kpi-tree.md	74	6649e4740677	-	0	Trace a business outcome down to a platform metric
+skills/social-media-manager/library/j2/new-platform-test.md	92	e3152ae93268	-	0	Test a new platform with a stop rule first
+skills/social-media-manager/library/j2/partnership-ads-steps.md	81	7bc0deb1fbe5	-	0	Set up partnership or Spark ads without traps
+skills/social-media-manager/library/j2/plan-the-strategy-layer.md	65	2ec1f13d9d91	-	0	Plan a year of goals, arcs and reviews
+skills/social-media-manager/library/j2/rate-cards.md	104	b6628d06b237	-	0	Judge a fair creator fee from UAE rates
+skills/social-media-manager/library/j2/run-a-creator-deal.md	68	15c6764f738a	-	0	Run a creator deal from brief to report
+skills/social-media-manager/library/j2/voice-chart.md	83	f10806ccd2e7	-	0	Set how the brand sounds on each platform
+skills/social-media-manager/library/j2/yearly-arc.md	85	e8b96f296d22	-	0	Place bursts and always-on weeks on the UAE year
+skills/social-media-manager/library/j2/yearly-plan-qamar-gifts.md	57	b3da9468e4a1	1209675c5ae0	1	Follow a gift shop's year plan with its numbers
+skills/social-media-manager/library/m6/account-recovery.md	104	03691e1478aa	-	0	Keep access safe and recover a lost account
+skills/social-media-manager/library/m6/accounts-handover-dar-clinic.md	27	8d72e5e4f678	-	0	Copy a clinic account hand-over with its checks
+skills/social-media-manager/library/m6/audience-model.md	69	f083c51b83f9	-	0	Describe each platform's audience from the account's data
+skills/social-media-manager/library/m6/capacity-model.md	71	0c5ff08a0faf	-	0	Estimate what a client's own team can keep up
+skills/social-media-manager/library/m6/choose-route-and-format.md	73	d9db310bf04e	-	0	Choose organic, paid or creator, and which format
+skills/social-media-manager/library/m6/inbox-suites-and-care-handoff.md	93	531832d78223	-	0	Hand inbox cases from social to customer care
+skills/social-media-manager/library/m6/index.md	42	64827faa202c	-	0	Find the tool depth or operations file needed
+skills/social-media-manager/library/m6/insights-catalogue.md	70	bde172bc3fe2	57c3131789e4	1	Know what each native insights panel measures
+skills/social-media-manager/library/m6/live-launch-bayt-fitness.md	33	e409b5809394	8c82d49bbec7	1	Follow a gym's live launch plan and clock
+skills/social-media-manager/library/m6/live-settings-and-encoders.md	120	03dbdbe94291	a9ba8393326d	1	Specify a client's live stream settings and encoder
+skills/social-media-manager/library/m6/mobile-editing-and-link-tools.md	108	11e7ea53151f	2ce974de1874	2	Choose phone editing and link-in-bio tools for clients
+skills/social-media-manager/library/m6/run-a-live-event.md	68	e665c0be3cd4	-	0	Plan a client-run live event from brief to replay
+skills/social-media-manager/library/m6/sector-approvals.md	70	032895921554	-	0	Route regulated-sector content to the right approver
+skills/social-media-manager/library/m6/secure-and-hand-over-accounts.md	60	7a52ecf08de6	-	0	Secure accounts at onboarding and return them cleanly
+skills/social-media-manager/library/m6/shoot-logistics.md	90	b2663d508924	-	0	Advise a client on filming on location
+skills/social-media-manager/owner-terms.md	100	480b3a9aea7f	-	0	Quote the owner's terms on money and cancellation
+skills/social-media-manager/playbooks/assess-new-client.md	261	ba4f6b849bba	e78118c29693	1	Assess a new client's social presence from outside
+skills/social-media-manager/playbooks/boost-handoff.md	110	639bdd68b1d0	-	0	Pick a post to boost and brief the ads specialist
+skills/social-media-manager/playbooks/brand-collaborations.md	94	4aaaf0f7db31	-	0	Plan a two-brand collaboration with consent and terms
+skills/social-media-manager/playbooks/briefing-conduct.md	276	e9ff2a755b32	5565c0469788	2	Behave correctly in a client briefing meeting
+skills/social-media-manager/playbooks/briefing-first-meeting.md	300	28a1e023500a	e59e954427bd	1	Cover every fact the first meeting must collect
+skills/social-media-manager/playbooks/briefing-hard-cases.md	240	b4c71d625844	-	4	Answer odd or out-of-scope asks in a briefing
+skills/social-media-manager/playbooks/carousel-and-thumbnail-brief.md	80	a020a699c595	6b70d2e752f7	1	Brief and judge carousels, statics and thumbnails
+skills/social-media-manager/playbooks/community-management.md	92	e0c3281b8d18	-	0	Manage comments by written rule and escalation
+skills/social-media-manager/playbooks/competitor-and-benchmark-watch.md	84	8de3b6d19c64	703a0cd2b54a	2	Keep a standing watch on rivals and benchmarks
+skills/social-media-manager/playbooks/content-package-handoff.md	99	4f16e3abfee1	-	0	Hand over files for pieces the agency cannot post
+skills/social-media-manager/playbooks/content-system-and-batching.md	101	ce7f23386bee	c955885bae76	1	Batch a month of content without burnout
+skills/social-media-manager/playbooks/creator-and-ugc-programme.md	112	518138296583	bfafe51a76b0	1	Read how a UGC programme would run while held
+skills/social-media-manager/playbooks/creator-collaboration.md	133	a09f94e5cd1a	4a252fcbc0f9	1	Read creator posting settings and checks while held
+skills/social-media-manager/playbooks/crisis.md	174	385269ef0c02	cecbfd909c4c	1	Stop, record and answer a spreading complaint
+skills/social-media-manager/playbooks/direct-the-video.md	129	7bdb84f95fa2	e00c654041ed	5	Take a video from script to reviewed master
+skills/social-media-manager/playbooks/generated-film-for-reels.md	101	eda2e0ccbc5a	90615a5256a5	0	Write a film request with shots and one spoken line
+skills/social-media-manager/playbooks/inbox-and-dms.md	86	4d9a15e02979	-	0	Handle a direct message within the reply sheet
+skills/social-media-manager/playbooks/instagram-account-stages.md	92	5a5c3f7e4560	-	0	Choose Instagram moves by follower stage
+skills/social-media-manager/playbooks/listening-to-ideas.md	90	de6a12642679	-	0	Turn repeated questions into the next posts
+skills/social-media-manager/playbooks/live-and-event-coverage.md	227	a6770885dff9	85cb51bdc8b6	2	Plan a live or event day the client runs
+skills/social-media-manager/playbooks/live-selling-show.md	111	43b206aca8f4	f1f429b68bde	2	Plan a selling show that ends at the client's checkout
+skills/social-media-manager/playbooks/monthly-calendar.md	205	5144af3c29cd	6caa96ae6bad	1	Build the month's calendar for the package ordered
+skills/social-media-manager/playbooks/on-camera-direction.md	134	49b4816f8812	911cc1a5b385	2	Brief a person who films themselves and judge footage
+skills/social-media-manager/playbooks/paid-social-creative.md	97	cd952b45c87c	2629f9543c57	2	Build creative families from winners for paid use
+skills/social-media-manager/playbooks/platform-facebook.md	123	75f79c5e3745	-	0	Run a client's Facebook Page and scheduling
+skills/social-media-manager/playbooks/platform-gbp.md	152	8349fbdfe4aa	e16a284b6f3b	1	Post on a Business Profile without risking suspension
+skills/social-media-manager/playbooks/platform-instagram.md	241	b73f3d430193	-	0	Plan and publish Instagram reels, carousels and settings
+skills/social-media-manager/playbooks/platform-linkedin.md	189	4b4a3cd13558	a5099f897cb3	1	Split LinkedIn work between Page and executive profiles
+skills/social-media-manager/playbooks/platform-pinterest.md	119	8905d64c35c1	-	0	Use Pinterest for planned-purchase categories
+skills/social-media-manager/playbooks/platform-snapchat.md	106	4de4a1a39ade	-	0	Use Snapchat for young local audiences
+skills/social-media-manager/playbooks/platform-strategy.md	123	29580e73787d	a3519184055c	2	Score platforms and set each one's job and cadence
+skills/social-media-manager/playbooks/platform-threads.md	87	c802f3a6f07d	-	0	Post short conversational lines on Threads
+skills/social-media-manager/playbooks/platform-tiktok.md	173	5dbcfbee95ea	51227adaeeac	1	Publish on TikTok with disclosure and sector limits
+skills/social-media-manager/playbooks/platform-whatsapp.md	131	bde6380949a8	-	0	Run a Channel and advise on Business Platform costs
+skills/social-media-manager/playbooks/platform-x.md	141	77c8a550c076	-	0	Decide an X role and follow its automation rules
+skills/social-media-manager/playbooks/platform-youtube.md	188	36d4c7b38634	511b26c55a61	2	Publish long videos and Shorts with retention reading
+skills/social-media-manager/playbooks/produce-video-and-graphic.md	123	9d33ce46271e	9086ca3ad2ce	4	Make a template video or simple graphic in-house
+skills/social-media-manager/playbooks/production-vendors-and-budget.md	93	ba58359ce161	178f7c1b214f	2	Advise a client on crew, gear and budget lines
+skills/social-media-manager/playbooks/profile-and-search.md	115	48bd7cb08038	-	0	Fix profile names, bios and links for search
+skills/social-media-manager/playbooks/repurposing-flywheel.md	110	aad3154e9f27	-	0	Mine one long asset into a month of pieces
+skills/social-media-manager/playbooks/schedule-and-publish.md	118	d9241dd994bb	f9d606500938	2	Schedule, check and log each released post
+skills/social-media-manager/playbooks/scheduling-service.md	159	57d5b366877e	-	1	Run posting through client connections at UAE hours
+skills/social-media-manager/playbooks/signoff-workflow.md	136	bcb5de4b79dc	1cd378b50c1c	1	Move a post through sign-off, approval and release
+skills/social-media-manager/playbooks/social-commerce-and-dm-funnels.md	78	b8865ff05fcd	f19bcad01fe3	2	Specify a comment-to-message funnel for a client
+skills/social-media-manager/playbooks/social-study.md	190	6f5bf50e7525	e5dd63692930	5	Study client and five rivals before any plan

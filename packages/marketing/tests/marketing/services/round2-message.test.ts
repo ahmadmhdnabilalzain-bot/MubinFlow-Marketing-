@@ -8,7 +8,7 @@ import {
 import { fx } from "../kit";
 import { CLIENT, storeDoc } from "./m2a-kit";
 import {
-  marketingToolMessage,
+  marketingCarrySend,
 } from "../../../src/marketing/services/toolhost-message";
 import { ask, t9Rig } from "./t9-kit";
 import { standing } from "./worker-kit";
@@ -50,7 +50,7 @@ async function world(regulated: boolean, broken = false) {
     agent: "crm-email-specialist", task: { period: "2026-12-01-31d",
       agent: "crm-email-specialist" },
     step: {} }, opts: { parts: { messages: m } } };
-  const out = ask(await marketingToolMessage(env as never, send));
+  const out = ask(await marketingCarrySend(env as never, send));
   return { out, m };
 }
 

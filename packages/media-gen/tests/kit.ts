@@ -103,6 +103,7 @@ export async function rig(more: Partial<GeneratingMediaOptions> = {},
   const s = scripted();
   const opts: GeneratingMediaOptions = { firstShot: openGate(), inner,
     noteCheck: async () => ({ notes: [], sections: [] }),
+    musicPlanInPlace: true,
     files: host.ports.files,
     clock: host.ports.clock, http: s.http, sleep: async () => {},
     keys: { secrets: host.ports.secrets, cap: minted.capabilities.adapter,

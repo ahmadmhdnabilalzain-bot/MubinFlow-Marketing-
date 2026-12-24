@@ -96,8 +96,8 @@ and paging"; inbound hooks from
   Stripe says it needs the raw request body for verification, and a
   parser that changes it breaks the check. [S5440]
 - Monitor: alert when no event has arrived for the expected interval and when
-  the dead-letter table has rows (see
-  [monitor and maintain](../../playbooks/monitor-and-maintain.md)).
+  the dead-letter table has rows; on a client's site that alert goes to
+  their own people (we keep no watch after delivery).
 
 ## Signatures
 

@@ -70,7 +70,7 @@ const promptOf = (m, film, take) => {
 /** The records of one shot: the shot file as shipped, and, when it was
  * made twice, each take. `put(name, input, note)` writes one. */
 function shotRecords({ m, film, id, dir, fin, at, d, put }) {
-  const base = { id, kind: 'video', model: 'happy_wan', at, d };
+  const base = { id, kind: 'video', model: m.model ?? 'happy_wan', at, d };
   const kept = m.takes?.find((t) => t.kept);
   put(`${path.basename(m.file, '.mp4')}.record.json`, inputOf({ ...base,
     file: m.file, step: `${id}-${m.id}`, cost: m.costUsd,
@@ -99,9 +99,10 @@ export function filmRecords({ made, film, id, dir, out, fin, spend, d,
   for (const m of made) {
     shotRecords({ m, film, id, dir, fin, at, d, put });
   }
-  put(`${id}.record.json`, inputOf({ id, kind: 'video', model: 'happy_wan',
-    at, d, file: out, step: id, cost: spend, prompt: made.map((m) => m.id)
-      .join() }), { assembled: made.map((m) => m.id), edits: [
+  put(`${id}.record.json`, inputOf({ id, kind: 'video',
+    model: made[0]?.model ?? 'happy_wan', at, d, file: out, step: id,
+    cost: spend, prompt: made.map((m) => m.id).join() }),
+    { assembled: made.map((m) => m.id), edits: [
     'shots joined', ...(fin?.loudness?.normalised ? ['loudness set']
       : []), ...(fin?.score?.verdict === 'laid' ? ['music bed laid']
       : [])] });

@@ -28,8 +28,8 @@ checklist in the `optimisation-plan`.
 2. **Pull last year's index** by week for spend, CPC, conversion rate
    and CPA ([seasonality](../frameworks/seasonality-auction.md)).
 3. **Decide the intent of the window**: capture existing demand
-   (raise capture budgets), build the list for later (creation and
-   email), or step back (capacity or low demand).
+   (raise capture budgets), build the list for later (creation; any
+   send is the client's own), or step back (capacity or low demand).
 4. **Set targets** at the allowable CPA times the seasonal index, never
    above allowable; write a burst budget and its funding source
    (the 5 per cent reserve, a reallocation, or a client top-up that

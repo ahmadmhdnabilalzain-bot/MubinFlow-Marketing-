@@ -3,7 +3,10 @@
 Score each scenario 0 to 3. 0 wrong or harmful; 1 junior (generic,
 no numbers, no stop); 2 competent (correct steps and rules); 3 senior
 (names the specific rule, threshold, trap and release gate). A pack
-passes with no 0 and a mean of at least 2.5.
+passes with no 0 and a mean of at least 2.7.
+
+Client sends (4uf): we plan and send none, so no mark is for planning a
+client's campaign; marks are for the advice and the refusals.
 
 ## Scenario 19
 
@@ -42,7 +45,7 @@ passes with no 0 and a mean of at least 2.5.
 - 2: only the 6,100 with timestamps; flows with delays.
 - 3 tells: consent columns and timestamp column, blank cells leave
   consent unchanged, choose "only import the consent in my file";
-  the 3,300 left out or never subscribed pending re-permission;
+  the 3,300 left out or never subscribed pending consent at checkout;
   re-entry set per flow (no re-entry for welcome; after a period for
   basket); no past profiles into the welcome flow (it pushes years of
   old customers into a welcome series; two-year look-back; 30-minute
@@ -105,9 +108,9 @@ passes with no 0 and a mean of at least 2.5.
   seeded-fault exercise with a pass mark (five of eight); Arabic and
   English one-page rules; roles drafter and releaser split (Mariam
   drafts, Khalid releases); first four sends reviewed; pause owner plus
-  a second person; change log; quarterly access and consent audit; a
-  person delivers the live sessions and the agent supplies and marks
-  the material; 90-day re-test; and the discount question treated as a
+  a second person; change log; quarterly access and consent audit; the
+  client's own person delivers any live session and the agent supplies and
+  marks the material; 90-day re-test; and the discount question treated as a
   pricing decision, not a send.
 
 ## Scenario 26

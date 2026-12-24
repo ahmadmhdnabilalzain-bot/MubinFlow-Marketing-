@@ -44,9 +44,9 @@ Verified: 2026-12-13
 3. Time the lines: no more than 2 lines. Take the limit from the
    delivery table below when the film goes to a streaming platform;
    for a phone-first social cut use 24 to 28 characters a line in Arabic,
-   28 to 32 in English
-   aim 14 characters a
-   second, limit 17 [judgment]. The BBC
+   28 to 32 in English; aim 14 characters a second, limit 17
+   [judgment]. An upright subtitle stays up 5 s at most, a wide one
+   7 s. The BBC
    guideline suggests 160 to 180 words a minute and at least about 0.3
    seconds per word [S21]. Done when every line passes the table row of
    its destination.
@@ -74,7 +74,8 @@ guide beats a general one; re-read the page before a delivery.
 - Prime Video, general guidance: 42 characters a line, 2 lines, adult
   17, children's 13; minimum 5/6 of a second, maximum 7 seconds, 2
   frames between events [S4004]. It points to a language-specific
-  guide for each language; the Arabic one was not read [unverified].
+  guide for each language; the Arabic one is not checked, so the
+  Arabic limits here are our judgement [unverified].
 - Paramount, timed text: 18 characters a second unless a language
   says otherwise; events from 20 frames to 6 seconds; 37 characters
   a row and 2 rows for IMSC1.1 [S4005].
@@ -144,7 +145,8 @@ conventions below.
 
 ## Tools
 
-Remotion treats captions as a typed object, can import .srt and
+Background only (Remotion is not used in our product): it treats captions as a
+typed object, can import .srt and
 .vtt files, transcribe audio, display captions in a video and export
 subtitles as burned-in text or as .srt [S16]. For speech to text,
 use a model with Arabic support and confirm on a sample before

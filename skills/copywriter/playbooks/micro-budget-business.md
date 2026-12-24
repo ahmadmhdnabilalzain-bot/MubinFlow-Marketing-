@@ -49,12 +49,10 @@ search, ads); the rest here is advice for the owner's own use.
   profile), then the WhatsApp catalogue (only if customers already
   message), then a flyer. Skip a tool the owner will not keep up: an
   unanswered catalogue costs more than none.
-- **Languages outside the checked set.** This pack writes and checks
-  English and Arabic. Urdu, Hindi, Tagalog and others are outside it:
-  write nothing publishable in them, except inside a website order that
-  asks for the language (say it is not Arabic-checked). Elsewhere,
-  say the other languages are not offered, and tell the account
-  manager ([UAE](../uae.md)).
+- **Languages** (5bf): write the languages the client chose for the
+  order, none added. One beyond English and Arabic (Urdu, Hindi,
+  Tagalog) is written and marked "not Arabic-checked" (4rk)
+  ([UAE](../uae.md)).
 
 ## Steps
 
@@ -93,10 +91,9 @@ search, ads); the rest here is advice for the owner's own use.
    the next customer: [link]"), sent only to people who have chatted with
    the business, with no reward. Done when the owner can do it in
    two minutes.
-8. **Outside languages are not offered** (as [UAE](../uae.md) says,
-   website orders excepted): write none, say so in one line and tell the
-   account manager. Done
-   when the plan names English and Arabic only.
+8. **Ask which languages** the order is in (5bf). Done when the plan
+   names the client's choice, and any beyond English and Arabic is
+   marked "not Arabic-checked".
 9. **Set the first week** in order: Profile, catalogue, ten phrases,
    review cards, flyer to print, captions begin.
 10. **Set the plan with three numbers**, each from a source the owner
@@ -140,15 +137,16 @@ none is bought [judgment].
   rule [S142] and the law on misleading claims
   ([copy refusals](../frameworks/copy-rejections.md)). Offer the real
   route.
-- **"Add other languages, you can write them".** Urdu, Hindi, Tagalog
-  and Malayalam are not in the checked set; say they are not offered.
+- **"Add other languages, you can write them".** If the client chooses
+  them for the order, write them and say they are not Arabic-checked
+  (4rk, 5bf).
 - **A price in the Profile.** Out: put it in the catalogue.
 
 ## Quality gate
 
 Budget at most the total; Profile within its limit and facts only; one
-action per asset; no invented price, time or review; outside languages
-not written; metrics with sources the owner can read.
+action per asset; no invented price, time or review; only the chosen
+languages, unchecked ones marked; metrics with sources the owner can read.
 
 ## Output
 
@@ -162,7 +160,7 @@ order and the three-number plan.
 - A flyer with four actions.
 - Reviews bought or invented.
 - A catalogue item with a made-up price.
-- Text in a language outside English and Arabic, which is not offered.
+- A language the client did not choose, or an unchecked one unmarked.
 
 ## Effort
 

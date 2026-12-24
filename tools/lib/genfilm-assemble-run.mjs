@@ -79,7 +79,8 @@ export async function made({ film = FILM, dub = false, model = 'tiny',
   let n = 0;
   const music = async ({ seconds }) => ({ bytes: bedOfLength(seconds),
     costUsd: 0.0025 });
-  const fin = await finishPorts({ music, assemble: { model, words } });
+  const fin = await finishPorts({ music, musicPlanInPlace: true,
+    assemble: { model, words } });
   const base = proofPorts(log, { shot: (a) => shotOf(a, n += 1, speech),
     voiceSeconds: 5 });
   const d = { ...base, ...fin,

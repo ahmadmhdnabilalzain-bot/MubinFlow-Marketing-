@@ -7,6 +7,10 @@ fall-back, the route we have and the access we lack. Part 2 is
 the access list). The jobs come from `standard.md`, `capability-gaps.md`
 and `capability-gaps-2.md`.
 
+The boards below are evidence of 2026-12-10. Later rulings replace the
+picks (`org/settled`): pictures by Nano Banana 3, Flux 3.1 or Muse Image 2
+through fal; video by Muse Video 2 or Happy Wan only (4pa); no upscaler.
+
 ## How the picks were made
 
 - Evidence, in this order: public blind boards (Artificial Analysis,
@@ -30,8 +34,8 @@ and `capability-gaps-2.md`.
   "Viewed samples" in part 2. Cost about USD 0.10 of the USD 3 cap.
   A provider's showcase is its best case: it can fail a pick, it cannot
   prove one.
-- Size rule (`LEDGER.md` 4dc): no 4K generation or upscale unless the
-  brief asks in writing; prices are quoted at delivery size.
+- Size rule (5ay): films are 1080p or 720p, nothing past 1080p and no
+  generation upscaler; prices are quoted at delivery size.
 - Prices are the day's list prices; Higgsfield's price is always the
   host estimate for the exact request, never a table.
 
@@ -64,57 +68,36 @@ Flare 1207; GPT Image 2.5 Sunburst 1205; Nano Banana 3 1189; Seedream 5.5
 
 ### 1a. Product, place, food, interiors (photographic stills)
 
-- Best: GPT Image 2.6 Sunburst, quality max, at delivery size, through
-  Higgsfield
-  (`gpt_image_2_6`). Alone at the top of text to image: its interval
-  does not touch the second. Tied at the top for editing.
-- Fall-back: Nano Banana 3 (4th, 1212; 8k; masks; reaches us by
-  Higgsfield and by the Gemini relay). Trigger: two failed attempts on
-  the same fault (`after-a-refusal.md`), or a job GPT Image holds badly
-  (a tall 1:8 strip, 8k).
+- Pick: Nano Banana 3, Flux 3.1 or Muse Image 2 by kind of picture,
+  through fal; Nano Banana 3 where parts are lifted out. No other
+  generator.
 - Limits: a real product, place or person is still a reference or a
   composite, not a prompt. Not tested on food steam, glass or jewellery
   by any board.
-- Price: about USD 0.21 a still at max (arena figure, 2026-12-06); the
-  host estimate decides.
-- Not reachable and better on one board row: MAI-Image-2.7 (editing
-  1217, tied). Access: Microsoft Foundry (public preview) or Vercel AI
-  Gateway. Not needed while the tie holds.
 
 ### 1b. People (an invented person, a recurring person)
 
-- Best: Soul 2.0 for a new photographic person; a Soul ID into Soul 2.0
-  for a recurring one. This is the host's purpose line (only for a new
-  photorealistic person from text); no public board tests it.
-- Fall-back: GPT Image 2.6 Sunburst (max) with the accepted anchor as a
-  reference. Trigger: Soul 2.0 fails the sheet's face markers twice.
-- Limits: judgment, not a board. A Soul ID is a likeness and a paid
-  step. People stay AI characters (4cq); consent rules unchanged.
+- Pick: one of the three picture models; a recurring person is made with
+  the accepted anchor picture as a reference.
+- Limits: judgment, not a board. An invented person is never presented as
+  real staff or a customer; a real person is shown by their own photograph.
 
 ### 1c. Edit of an accepted picture
 
-- Best: GPT Image 2.6 Sunburst (max). Editing board: tied first.
-- Fall-back: Nano Banana 3 with a mask (white edits, black keeps).
-- Exception, host rule: an edit of a real photograph that must leave
-  everything untargeted unchanged, face edits included, and a character
-  sheet, go to Seedream 5.5, which the host names "only for" these. It
-  is eleventh on the editing board (1157) against 1211: a known cost,
-  accepted for the host's guarantee. If a plan can mask and composite
-  the approved edit onto the original, that outranks Seedream.
+- Pick: Nano Banana 3 with a mask (white edits, black keeps).
+- A real photograph keeps everything untargeted: the approved edit is
+  masked and composited onto the original.
 
 ### 1d. Vector mark, logo, icon, sticker
 
-- Best: Recraft V4.1 (`vector` or `utility_vector`), the host's "only
-  for". Fall-back: GPT Image 2.6 Sunburst with SVG output.
+- Pick: a symbol is generated for the brand by one of the three picture
+  models (5be), never taken from a mark library and never drawn by code.
 - Limit: the client's real logo is never redrawn; it is pasted.
 
 ### 1e. Cartoon or illustrated character
 
-- Best: GPT Image 2.6 Sunburst (max). Nano Banana 2.1 scores 1171, below
-  Nano Banana 3 (1212) and GPT Image 2.6 (1266).
-- Fall-back: Nano Banana 3 for a soft or painterly style. The host
-  names Nano Banana 2.1 for a new cartoon character; it stays third.
-  Judgment: the board does not test illustration.
+- Pick: one of the three picture models, by the style wanted. Judgment:
+  the board does not test illustration.
 
 ## 2. Arabic type in an image
 
@@ -123,10 +106,7 @@ Flare 1207; GPT Image 2.5 Sunburst 1205; Nano Banana 3 1189; Seedream 5.5
   asked of a model. No model board tests Arabic type; the search of
   2026-12-10 found no controlled test of GPT Image 2.6 or Nano Banana 3
   on Arabic, only user reports of broken Arabic from older models.
-- Best model to attempt it, only inside `arabic-text-model-test.md`:
-  GPT Image 2.6 Sunburst (max). Fall-back: Nano Banana 3.
-- A pass earns one narrow permission for one model, version and setting.
-  Until a pass is logged, no model carries Arabic text in client work.
+- No picture model is asked for lettering: code lays it (5bd).
 
 ## 3. Film
 
@@ -148,80 +128,65 @@ MiniMax H3, FLUX 3 Video, Cinema Studio 4.0, Gemini Omni Flash 1.2
 (also on the Gemini relay). Not reached: Agnes, Utopai X, Boreal-H3,
 HeyGen Video 1 (see part 2, "Access we lack").
 
-Rule: no Flash, Lite, Mini, Turbo or Draft variant is used for a client
-shot. Seedance 2.5 Flash (1130) and Draft Mode are not used.
+Rule: client video is made only by Muse Video 2 or Happy Wan (not Prime),
+chosen per shot from kept results, else by a small costed test of the
+exact movement. No Flash, Lite, Mini, Turbo or Draft variant.
 
 ### 3a. Product shot from the client's photographs
 
-- Best: Seedance 2.5, reference to video (`omni_reference`), with a role
-  for every reference, delivery size, high bitrate. Tied top on image to video;
-  last frame, up to 30 images, sound in the same pass.
-- Fall-back: MAGI-2 (tied top; 1080p only; start and end frames). Trigger:
-  the product drifts from the plate on two attempts.
+- Pick: Muse Video 2 or Happy Wan, from the client's photographs as
+  references.
 - Limit: the packshot is pasted in the compositor; a frame-by-frame
   compare to the plate decides acceptance. Judgment on top of the board.
-- Price: about USD 0.343 a second at 720p (earlier pack figure); the
-  host estimate at 1080p decides.
 
 ### 3b. Character shot (an AI person across shots)
 
-- Best: Seedance 2.5 `omni_reference` from the accepted character sheet.
-- Fall-back: Kling 4.0 with element ids (up to seven). Trigger: face
-  drift at the middle frame on two attempts.
+- Pick: Muse Video 2 or Happy Wan, from the accepted character sheet.
 - Limit: long chains are still a gap (G04); one subject is Close.
 
 ### 3c. Talking head (image to speaking video)
 
-- Best: a still of the AI character, a recorded Eleven v4 voice, and
-  Higgsfield Intone (one or two speakers) for the mouth; for footage
-  already cut, Sync Lipsync 3. No neutral board tests lip-sync or
-  Arabic mouths: judgment, proof clip first (consonants, ayn, ha, qaf).
-- Fall-back: Seedance 2.5 `omni_reference` with the voice as an audio
-  reference. HeyGen Video 1 ranks tenth on text to video and eleventh
-  on image to video (1125) and is not held.
-- Price: Sync-3 about USD 8 a minute (vendor, fal roundup, 2026).
+- Pick: the route in `speech-to-camera.md` (generation-specialist): Arabic,
+  prices and names are voiced in the edit with the mouth closed or out of
+  frame; a Muse Video 2 or Happy Wan clip may make the speech in the shot
+  with the recorded voice. No lip-sync tool moves a mouth on a finished
+  clip.
 
 ### 3d. Crowd, two to five people, contact
 
-- Best: Wan 3.0 for text to video (1171, third; interval 1160-1182
-  against Seedance 2.5's 1139-1161, touching), Seedance 2.5 from a still.
-  Judgment: no board separates crowds. Where contact or a crowd must
-  hold, change the shot or build it in Blender (`design-a-shot.md`).
-- Fall-back: Seedance 2.5 `omni_reference` with one reference per person.
+- Pick: Muse Video 2 or Happy Wan from a still, one reference per person.
+  Where contact or a crowd must hold, change the shot (`design-a-shot.md`).
 
 ### 3e. Aerial, drone, time-lapse
 
-- Best: Seedance 2.5 from an accepted wide still, 1080p. Fall-back: Wan
-  3.0 from words. Judgment. A real skyline needs reference photographs
-  or a dated shoot; never a generated Dubai skyline claimed as real.
+- Pick: Muse Video 2 or Happy Wan from an accepted wide still,
+  1080p or 720p.
+  Judgment. A real skyline needs reference photographs; never a generated
+  Dubai skyline claimed as real.
 
 ### 3f. Macro (food, jewellery, product)
 
-- Best: Seedance 2.5 image to video from a GPT Image 2.6 macro still,
-  at delivery size. Fall-back: Kling 4.0.
-  Judgment; stones and badges are checked against the plate.
+- Pick: Muse Video 2 or Happy Wan from a macro still made by one of the
+  three picture models. Stones and badges are checked against the plate.
 
 ### 3g. Property walk-through
 
 - Best: our Blender camera path over the client's own renders and
   photographs, composited, for exactness (`skills/blender`). Generative
-  fall-back: Seedance 2.5 with start and end frames per room.
+  fall-back: Muse Video 2 or Happy Wan from a still of each room.
 - Why: a generated room is a claim about the unit sold.
 
 ### 3h. CGI, 3D, towers, animated looks
 
-- Best: Blender (Cycles) on RunPod for anything exact; Cinema Studio
-  Video 3.0 (Higgsfield's "most advanced cinema-grade", up to 4k, 4 to
-  15 s) for a stylised film look. Fall-back for the look: Seedance 2.5.
-  Judgment; Cinema Studio is not on the public board read.
+- Pick: 3D made in advance (Blender on RunPod) for anything exact;
+  Muse Video 2 or Happy Wan for a stylised film look.
 
 ### 3i. Long film (60 s or more)
 
-- Best: a chain of 20 to 30 s Seedance 2.5 shots from one set of
-  accepted anchors, cut and mixed by our edit code. Fall-back: Kling 4.0
-  (3 to 30 s). No model makes 60 s whole; a gap on one-take length.
+- Pick: a chain of Muse Video 2 or Happy Wan shots from one set of
+  accepted anchors, cut and mixed by our edit code. Muse on our road gives
+  4 to 30 s; no model makes 60 s whole.
 
 ### 3j. Text to video where no still can exist
 
-- Best: Wan 3.0 (third on the board, 1171). Fall-back: Seedance 2.5.
-  Proof clip first: no prompt guide for Wan 3.0 is read in the pack.
+- Pick: Happy Wan or Muse Video 2, by a small costed test of the shot.

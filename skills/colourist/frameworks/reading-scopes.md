@@ -2,7 +2,7 @@
 
 Read when you judge a frame by its measures or must say why a shot
 fails. Take scopes from the source frame or a lossless still, never
-from a compressed screen grab. Whether motion looks right is for a
+from a compressed screen grab. Whether motion looks right is for an
 automated check (`viewer-or-check`).
 
 ## What each scope tells you

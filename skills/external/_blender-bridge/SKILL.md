@@ -81,7 +81,8 @@ Where a rule below differs from the brought-in text, follow this list.
 - **Judging.** An agent reports measures and says what it could not see. It
   never calls a picture good. The "inspect the render" steps mean: read the
   numbers and the frames the report returns, and write "not checked" for
-  the rest (`judging-a-finish.md`).
+  the rest (`judging-a-finish.md`). A "listen" step is the same: agents
+  check sound by its measures, and no piece waits for a person's ear.
 - **Scripts that run drivers or startup code.** Never enabled for a client
   file (`python-headless.md`).
 

@@ -1,6 +1,7 @@
 # Scenarios: creative-director, part B
 
-The agent has only the pack. Fixture clients are fictional.
+The agent has only the pack. Fixture clients are fictional. Creators are
+booked by the client; the agency's part is advice (4so).
 
 ## Scenario 1: creator brief (Rimal Roastery)
 

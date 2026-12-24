@@ -64,7 +64,7 @@ frame.
 
 **Healthcare and regulated services.** Treatments, patients and
 outcome claims are restricted; route to
-[compliance](../compliance/SKILL.md) and get the doctor's client approval of
+[compliance](../compliance/SKILL.md) and get the client doctor's approval of
 the set. No before-and-after of treatment results without regulator
 approval and patient consent.
 

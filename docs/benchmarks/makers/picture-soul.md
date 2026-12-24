@@ -5,6 +5,10 @@ Read on 2026-12-11 from Higgsfield's read-only connector catalogue
 Higgsfield's own model, so there is no separate maker. A fact the pages
 do not state is marked "not found". Nothing was generated.
 
+Record only. We make pictures with Nano Banana 3, Flux 3.1 or Muse Image 2,
+lay lettering by code and use no generation upscaler.
+Soul is not one of ours.
+
 ## Models
 
 - `soul_2` and `soul_v2`: both "Higgsfield Soul 2.0", realistic UGC,

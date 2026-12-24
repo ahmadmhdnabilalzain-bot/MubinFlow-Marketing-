@@ -115,3 +115,4 @@ viewers to contact them for their next trip.
 Many scenes appear AI-generated; maintaining consistent facial features,
 thobe, and ghutra across varied lighting is challenging for AI, while real
 landmarks (Helsinki Cathedral, Rovaniemi) require real-venue accuracy.
+(their answer; we never generate Emirati dress)

@@ -20,8 +20,9 @@ Score each gate pass, doubt or fail. Evidence goes in the pitch note.
 2. **Budget**: stated or inferred media plus fees can reach the goal.
    Fail if the goal needs a media budget more than three times the
    budget on offer. Compare using the cost-per-result ceiling.
-3. **Authority**: the contact can sign, or you can meet who does before
-   you invest. Fail if the signer will not be met before the proposal.
+3. **Authority**: the contact can sign, or you can reach who does in
+   writing before you invest. Fail if the signer cannot be reached
+   before the proposal.
 4. **Timing**: the decision date and start date are real. Doubt if
    either moves twice.
 5. **Process**: you know the decision steps, who scores and on what.
@@ -31,8 +32,8 @@ Score each gate pass, doubt or fail. Evidence goes in the pitch note.
    acceptable under the [risk register](risk-register.md). Fail for
    claims the agency cannot support or a client who will not accept
    platform rules.
-7. **Economics**: the likely price (the owner's price less the Costing Analyst's
-   sheet) leaves delivery margin in line with [agency economics](
+7. **Economics**: the owner's price, less the Costing Analyst's
+   sheet, leaves delivery margin in line with [agency economics](
    agency-economics.md) at planned hours.
 8. **Concentration and capacity**: taking the client keeps concentration
    under the cap and delivery within the capacity in
@@ -98,7 +99,7 @@ so plan with 5 only. If all the rest win: 20 + 35 + 30 + 45 + 40 + 15
 + 25 = 210 hours against 120. Order by value per hour: 7 (5.5), 1 (5.4),
 3 (4.0), 8 (3.6), 2 (3.4), 4 (2.3). First wave 7, 1, 3, 8 = 90 hours;
 pitch 2 waits (125 hours would pass the limit). Dated change: on 8
-December the signer of pitch 4 was met, so its chance moves from 25%
+December pitch 4's signer replied, so its chance moves from 25%
 to 35% (value 105k to 147k, reason dated). Hiring trigger: signed
 contracts commit more than 108 hours (90%) a month; decision date 15
 January 2027.

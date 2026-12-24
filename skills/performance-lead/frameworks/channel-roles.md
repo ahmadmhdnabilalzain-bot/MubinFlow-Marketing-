@@ -44,11 +44,11 @@ report, so treat them as brand spend until they show sales matched to
 exposed shoppers
 ([quick commerce](../../ecommerce/SKILL.md)).
 
-Out-of-home and screens (roadside, mall, Metro, airport, DOOH):
-creation, with a fixed price per face or per play. No click exists, so
-proof of play and a geo or time-based test are the evidence
-([screens and proof of play](../../uae-media-buying/SKILL.md),
-[buying procedure](../../uae-media-buying/SKILL.md)).
+Out-of-home and screens (roadside, mall, Metro, airport, DOOH; advice only, not
+on our list, 4vi): creation, with a fixed price per face or per play. No click
+exists, so proof of play and a geo or time-based test are the evidence ([screens
+and proof of play](../../uae-media-buying/SKILL.md), [buying
+procedure](../../uae-media-buying/SKILL.md)).
 
 Connected TV and streaming (YouTube on TV, MBC Shahid): creation at
 scale. It feeds search and direct traffic days later, so pair it with

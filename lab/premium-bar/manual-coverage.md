@@ -9,7 +9,7 @@ Columns: rule | pack file in `skills/website-guide` |
 heading.
 
 G1 | master-guide.md | 60-30-10 balance
-G2 | master-guide.md | No pure black or white
+G2 | master-guide.md | No pure white
 G3 | master-guide.md | Tinted neutrals
 G4 | master-guide.md | Contrast ratio
 G5 | master-guide.md | Three text tones

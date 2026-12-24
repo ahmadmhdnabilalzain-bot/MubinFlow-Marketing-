@@ -1,7 +1,7 @@
 # Motion catalogue
 
-87 named motion techniques, each with numbers, code that
-was run here, a reduced-motion fallback and a phone cost. Link into
+87 named motion techniques, each with numbers, code run
+here, a reduced-motion fallback and a phone cost (GSAP entries: none). Link into
 [motion design](../SKILL.md); read the judgement files first.
 
 Verified: 2026-12-13. Vendor reads: [vendor-reads.md](vendor-reads.md).

@@ -24,9 +24,9 @@ Account Manager review -> client approval -> trafficking.
   without copy (a photograph, a logo) skips that link. Where the design
   does carry copy, layout may start on the approved outline with a
   stated lag of one day [judgment]; ask the Creative Director.
-- Arabic and English versions are separate tasks with the same
-  predecessors. Arabic is not a translation step at the end; it
-  doubles review and layout (right-to-left) work [judgment].
+- Each language the client chose (5bf) is a separate task with the same
+  predecessors. Arabic is not a translation step at the end; it adds
+  review and right-to-left layout work [judgment].
 - Sign-off risk sits on the Creative Director: that agent signs most
   production artifacts, so check that agent's queue each Monday
   ([capacity and flow](capacity-and-flow.md)).
@@ -170,8 +170,8 @@ rule that protects attribution.
 
 - Paid or email in the plan: chain 2 first; no spend before the
   tracking test is signed.
-- A new brand or site: creative chain, with Arabic and English as
-  parallel tasks, not a last step.
+- A new brand or site: creative chain, with each chosen language as a
+  parallel task, not a last step.
 - A client forcing a start: record the data gap in the risk register
   and in the report; spend before the test cannot be attributed.
 - Content-only plan: the creative chain and the calendar; skip

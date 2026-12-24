@@ -24,8 +24,8 @@ exists here.
   multi-user collaboration and HDR grading included [S10814]. Studio is
   sold at a price the page shows (USD 295 on the day read) [S10814].
   Rule: a job that needs more than UHD, more than 60 fps, or a format
-  outside the free list goes to a paid seat or to another route (the
-  owner decides money).
+  outside the free list goes to another route: Resolve Studio is not
+  bought.
 - The page does not list the Fusion page's separate limits; the
   `library/h5/tools-fusion.md` file records what an earlier source said
   (no third-party plug-in support in free [S7228]) and says that the
@@ -53,6 +53,6 @@ exists here.
   stay open and free; it does not fit a deadline job whose team
   already knows another tool.
 - Neither fits: a Cryptomatte-heavy 3D shot, deep compositing or stereo
-  work (`library/h5/tools-nuke.md`); route it to a vendor.
+  work (`library/h5/tools-nuke.md`); change the shot.
 - Near alternative: Blender's compositor (taught in the blender pack):
   free, reads EXR layers; weaker for a long 2D job.

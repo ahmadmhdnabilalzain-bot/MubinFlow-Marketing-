@@ -6,13 +6,13 @@ Invented client, invented figures. Read it with "Measure the change" in
 [scope and new orders](../playbooks/scope-and-new-orders.md).
 
 **Case.** A Sharjah homeware retailer buys social content: 12 posts a
-month, one free round on each. In November the log shows 96 hours. The
+month, 1 round of changes on each. In November the log shows 96 hours. The
 loaded hourly cost is AED 140. The account manager asks "what did the
 extra work cost, and what should the order say".
 
 ## Step 1. Label every hour against the signed scope
 
-- 50 hours, in scope: 12 posts, one free round each (clause 2.1).
+- 50 hours, in scope: 12 posts, 1 round of changes each (2.1).
 - 16 hours, in scope but over volume: posts 13 to 17 (clause 2.1 caps
   the month at 12).
 - 30 hours, out of scope: a LinkedIn version of every post (not in 2.1)
@@ -49,10 +49,8 @@ contrast only: AED 6890 of cost was worked unpaid
 
 ## What goes to the account manager
 
-The price of the order is the owner's AED 19,000 (AED 14,000 for the
-out-of-scope hours and AED 5,000 for the over-volume hours), as a new order for
-the account manager to carry to the client, paid first, with
-no discount. The AED 6,890 of cost is the contrast: what the agency
-carried with no order. It never sets the price. Without the owner's
-price there is no order: "no price: the owner sets it". Hold any new
-out-of-scope request until the order is signed.
+While pricing is parked the account manager gets the hours and the
+AED 6,890 of cost only; no price goes to the client, and the AED 19,000
+above only shows how the script runs. The cost is what the agency
+carried with no order. Hold any new out-of-scope request until a new
+order is paid.

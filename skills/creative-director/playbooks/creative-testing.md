@@ -91,7 +91,7 @@ screening step for hero film, not a verdict.
 
 ## Testing with no baseline
 
-A market with no history (a new country, a new product, an account
+A market with no history (a new emirate, a new product, an account
 with no brand-lift data) has nothing to compare against. Do not
 invent one, and do not claim lift.
 
@@ -189,8 +189,9 @@ For a spoken ad or video. The writing side is the Copywriter's
   format. Change one and hold the rest [G][Z].
 - **Hooks first, as organic trial reels**, before paid money; then take
   the stronger hook and test the next variable [G].
-- **One concept per ad set, three or more ads** in it, so the platform
-  has a fair field to choose from [G].
+- **In a controlled A/B test, one concept per ad set, three or more
+  ads** in it, so the platform has a fair field to choose from [G].
+  Outside a test, run several concepts together.
 - **Three intros on one body**: H1 to H3 with the offer, the audience,
   the proof, the ask and the page held the same [G][Z].
 - **One name scheme** for takes and ads: V for a new cut, H for a hook

@@ -50,8 +50,8 @@ columns on A4 [judgment].
 ## Arabic and mixed text
 
 Arabic paragraphs take 1.5 to 1.8 leading of the point size, and when
-both languages are equal the Arabic is 5 to 10 per cent larger,
-matching the alef to the Latin capital height [judgment]. Set numbers in
+both languages are equal, match the Arabic alef to the Latin capital
+height first; that is usually 5 to 10 per cent larger [judgment]. Set numbers in
 Western digits unless the client's style
 differs (see [UAE angle](../../uae.md)). Test every table in both
 directions before layout is final.

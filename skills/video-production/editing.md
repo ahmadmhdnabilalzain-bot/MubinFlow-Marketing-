@@ -6,8 +6,8 @@ colour, titles, export, the final check) is in
 [video-editing](../video-editing/SKILL.md); this file holds only what
 the shoot must hand to the edit. The agent can write an edit decision
 list and run programmatic edits (see
-[programmatic-video.md](programmatic-video.md)); a person edits in an
-app when the work is hands-on.
+[programmatic-video.md](programmatic-video.md)); a hands-on cut in an
+editing app is done by the client's own editor, from that list.
 
 Verified: 2026-12-06
 
@@ -58,7 +58,7 @@ Deepened 2026-12-14.
   decision list; not "cut it nicely".
 - A repeated layout with new text (offers, dates): programmatic video
   (programmatic-video.md); not a hand edit each time.
-- A hands-on story cut: a person in an editing app, with the agent
-  writing the list; not an automated assembly.
+- A hands-on story cut the client's editor makes in their own app:
+  the agent writes the list; otherwise the agent builds the cut.
 - Near alternative: the video-editing pack for the craft of the cut,
   colour, titles and export.

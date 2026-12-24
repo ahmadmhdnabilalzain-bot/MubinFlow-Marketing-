@@ -27,7 +27,8 @@ here are for tests and camera plans only.
   floors for a skyline tower; crown 1 to 4 floors with a plant room.
   [judgment]
 - **Depart when**: the brief names a real, recognisable landmark. Then
-  model it by hand from reference and do not call it procedural.
+  use a supplied, scanned or generated model of it (5bd) and do not call
+  it procedural.
 - **Trap**: one big node tree with every part wired together. It
   cannot be reused, cannot be swapped by LOD, and one change
   re-evaluates everything. Groups are the unit of reuse.
@@ -168,7 +169,7 @@ near ones do not (LEDGER 4gx). None is a default.
 - **Node-group towers with a seed**: fits a skyline of many towers,
   a city the client has not drawn, a brief that will be revised.
   Does not fit a named landmark or the client's own tower.
-- **Hand-modelled hero from drawings**: fits the client's building
+- **Supplied or generated hero model**: fits the client's building
   and any tower within 60 m of camera. Does not fit 200 towers.
 - **OSM footprints with a grammar add-on** (repos-and-add-ons.md):
   fits a real district that must be recognisable. Does not fit an

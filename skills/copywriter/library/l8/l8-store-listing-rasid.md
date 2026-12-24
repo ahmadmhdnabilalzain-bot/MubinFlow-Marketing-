@@ -20,8 +20,8 @@ and the app name and company name are already searchable, so do not
 repeat them; other apps' names are not allowed.
 
 - Promotional text (170 max): "Split Ramadan bills into four payments.
-  See every cost before you confirm. Pay in two taps." (about 80
-  characters; counted by the script)
+  See every cost before you confirm. Pay in two taps." (91
+  characters)
 - Keywords (100 bytes max), first draft:
   `instalments,bills,split,budget,rasid,pay`
 

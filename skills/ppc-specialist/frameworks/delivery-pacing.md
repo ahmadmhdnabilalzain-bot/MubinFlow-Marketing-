@@ -46,7 +46,8 @@ publisher for that report [S307].
 ## Over-delivery
 
 1. Check the cap on the IO and who serves. With a third-party server
-   the bonus cap in standard terms is 10% [S308].
+   the bonus cap in the IAB and 4A's model terms (US, not UAE law) is
+   10% [S308].
 2. Ask the publisher to pause once the guaranteed level is reached;
    notice in writing, and expect up to two days to stop [S308].
 3. Done when the units billed are at most the agreed cap.

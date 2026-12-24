@@ -64,7 +64,7 @@ never score a line you wrote.
 7. **Natural phrasing.** No calque, no machine-shaped sentence, no
    English word order in Arabic dress. 0 when two or more readers would
    say "this is a translation".
-8. **Sound.** Read aloud (for voice and video): breath points, no tongue-
+8. **Sound.** As spoken (for voice and video): breath points, no tongue-
    twisters, numbers speakable. 0 when it cannot be said in one breath
    where it must be.
 

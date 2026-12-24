@@ -2,7 +2,7 @@
 
 Read when choosing a short-form format for an idea, running the
 monthly trend watch, or deciding whether to join a trend. The agent
-researches and writes the trend note and the brief; a person releases
+researches and writes the trend note and the brief; the client releases
 anything public. Hooks and retention:
 [decision-frameworks.md](decision-frameworks.md).
 Music in trends: [music-and-sound.md](music-and-sound.md). Sizes and
@@ -39,7 +39,9 @@ Pick the format after the idea, not before. [judgment]
   brand personality; high cost in script and acting; poor for brands
   that need gravity.
 - **Customer story or review.** Real person, written consent
-  ([ugc-and-rights.md](ugc-and-rights.md)). Strong proof.
+  ([ugc-and-rights.md](ugc-and-rights.md)). Strong proof; UGC is not sold until
+  talent
+  signs up.
 - **Day in the life or tour.** A place and a person. Good for
   hospitality, schools.
 - **Reply to a comment or question.** Reuses a real viewer question
@@ -137,7 +139,7 @@ The monthly routine, with a done-when each:
    and Arabic. Done when each term has a relative interest and a
    direction (rising, flat, falling).
 3. Check the Meta Ad Library for five competitors and three similar
-   brands outside the UAE. Done when the repeated formats and offers
+   brands in the UAE. Done when the repeated formats and offers
    are listed.
 4. Read the public posts and hashtags by `../scrapecreators/SKILL.md`
    for each platform and note dates. Done when five recurring

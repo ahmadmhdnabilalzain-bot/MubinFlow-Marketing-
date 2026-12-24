@@ -71,10 +71,12 @@ the cut by the Film Editor).
 ```
 Delivery        Size        Source composition       Owner   Price
 cinema master   2048 x 858  main                     V-A     in quote
-4K HDR master   3840 x 2160 re-comp from main        V-A     extra
+HDR master      1920 x 1080 re-comp from main        V-A     extra
 9:16 social     1080 x 1920 own composition          V-B     extra
 LED wall loop   7680 x 1080 own composition (4 x 16:9)  V-A  extra
 ```
+
+No 4K master is made or quoted (5ay): the HDR master is 1080p.
 
 - 483 px is the width of a 9:16 window cut from a 2048 x 858 frame
   (858 x 9 / 16 = 482.6), a 2.24 times enlargement to 1920 lines: a

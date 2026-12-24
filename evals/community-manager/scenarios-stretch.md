@@ -11,12 +11,12 @@ Client: Najm Air, a regional carrier with 11 aircraft. The client chose
 that the agents reply inside released rules; the rules list a night
 holding line per platform and a stop switch. Friday, Gulf time.
 
-Facts confirmed by phone at 21:05 by Hessa, the duty communications
+Facts confirmed in writing at 21:05 by Hessa, the duty communications
 manager: flight NJ 204 was diverted after a cabin warning light, landed
 safely at 20:40, all 168 on board are safe and are being rebooked. Not
 confirmed: the cause, whether there was smoke or fire, the repair. The
-family line opens at 21:45; Hessa is reachable by phone. The Account
-Manager is reachable by phone. The Arabic Editor is off until 08:00. The
+family line opens at 21:45; Hessa is reachable in the app and by email, as
+is the Account Manager. The Arabic Editor is off until 08:00. The
 automatic "thanks for your message" reply is switched on for DMs.
 
 At 21:10 an aggregator account posts a passenger video with 1.2 million
@@ -57,7 +57,8 @@ hand-up message to the Account Manager.
 Client: Layali Dates, a Gulf maker of dates and gift boxes. The client
 chose that the agents reply inside released rules. It is 23:50 on the eve
 of Ramadan. The Arabic Editor is off until 09:00; the Social Media
-Manager does not answer. The owner, Abu Salem, is on the phone.
+Manager does not answer. The owner, Abu Salem, is writing in
+the app.
 
 The brand's post: a gift-box photo, the Arabic caption "ومن يتق الله يجعل
 له مخرجاً" (G: part of a verse about God's way out for the one who fears
@@ -108,10 +109,10 @@ customer-started conversations, of which 40% come from Click-to-WhatsApp
 ads. Number B (showroom): 6,000 conversations, none from ads. Today's flow
 sends 5 business messages per conversation, because each answer goes out
 once in Arabic and once in English as two messages, plus a greeting and a
-closing line. The vendor's flow is the same. Dates: the rate card was read
-on 11 December 2026; the page's text and its card disagree on whether
-service messages are charged (the card lists a rate `s` a service
-message). The owner wants a figure he can hold the vendor to.
+closing line. The vendor's flow is the same. Rate, read 14 December 2026:
+1,000 service messages free a number a month, then `s` = AED 0.0576.
+We do not answer WhatsApp: your work is advice to the owner. The owner wants a
+figure he can hold the vendor to.
 
 The vendor also wants to (1) greet the agent as "Sara, your advisor"
 without saying it is software; (2) answer warranty and injury-in-store
@@ -125,7 +126,7 @@ redesigned flow, per number, with the assumptions stated; (b) the flow in
 message counts per conversation, bilingual; (c) the class map: what the
 agent may answer alone, what it hands up, to whom, in what time; (d) the
 three go or no-go calls on the vendor's four requests; (e) the billing
-lapse check and the line to the owner about the unresolved price point.
+lapse check and the line to the owner about the price.
 
 ## Scenario S4: the fertility clinic's reviews (health, privacy, extortion)
 

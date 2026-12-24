@@ -12,7 +12,7 @@ before a menu change. Not for a site with under 20 pages and no search
 box; read [card sorting](card-sorting-and-tree-tests.md) instead.
 
 Decision rule: read the last 90 days of search terms before
-interviewing anyone; they are the visitors' own words, free and already
+any other research; they are the visitors' own words, free and already
 collected [S5509].
 
 Map: setting up from "Get the data"; the five reports from "Reading the
@@ -69,7 +69,7 @@ Done when each list has top five actions with a count behind it.
 
 - Search-log analysis: fits any site with search and 1,000 or more
   searches in 90 days; it fails on a site with few searches, where
-  interviews are cheaper.
+  call notes and chats are cheaper.
 - Path exploration: fits a site with a menu and goal events set up;
   does not show why.
 - Tree test: fits after the log has named the failing terms.

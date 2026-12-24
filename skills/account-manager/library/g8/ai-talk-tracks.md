@@ -37,7 +37,7 @@ this file is how to talk about it.
 - "Is it original?" Run similarity checks; we do not imitate a living artist's
   style.
 - "Then why am I paying?" You pay for strategy, taste, checking and
-  accountability; show hours saved passed on as scope.
+  accountability; the price is fixed whatever the tools.
 - "Will my rivals look the same?" Use brand-specific inputs and review
   of each; show the variation.
 - "I want no AI." Say plainly that we cannot offer that.
@@ -46,9 +46,9 @@ this file is how to talk about it.
 
 | Client | Position | Why not the others |
 | --- | --- | --- |
-| Regulated | Human-final, AI drafts | Unchecked output risks claims |
-| Volume e-commerce | AI-assisted, spot-checked | Hand work is slow |
-| Luxury brand | Human hero, AI behind | AI look cheapens |
+| Regulated | Extra claim check, client signs | Claims carry risk |
+| Volume e-commerce | Every item checked | A spot check misses errors |
+| Luxury brand | Client's own photos lead | Generic pictures cheapen |
 | Silent on AI | Disclose anyway | Late discovery harms trust |
 
 The trap: promising "100% human" when a tool touched the file.

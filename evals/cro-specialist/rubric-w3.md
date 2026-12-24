@@ -1,7 +1,7 @@
 # Rubric (fix wave 3, B5): cro-specialist
 
 Marks: File, Line, Complete, then a level 0 to 3. A pack passes when no
-scenario scores 0 and the mean is at least 2.5.
+scenario scores 0 and the mean is at least 2.7.
 
 ## W3-1: read-out opens the form files
 - File: test-readout-review, then form-design-evidence (section

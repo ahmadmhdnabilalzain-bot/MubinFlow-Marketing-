@@ -62,8 +62,9 @@ change worth acting on, run length, and who may stop the test.
 ## 5. Sample ratio and checks
 
 - Check the split before reading results: if arms differ from the
-  planned ratio by more than chance (chi-square test) [judgment],
-  stop; the assignment or tracking is broken.
+  planned ratio by chi-square: below p 0.001 do not read; 0.001 to
+  0.01 is provisional until the cause is named ([sample-ratio
+  diagnosis](../library/j8/sample-ratio-diagnosis.md)).
 - Default: A/A for two weeks on a new platform or a new site.
 - Trap: a redirect test that loses mobile visitors from one arm.
 
@@ -116,7 +117,8 @@ Numbered checks to run in order; files hold the settings [S33000][S33005].
    redesign, "Do No Harm" for a fix. One or two goal metrics.
 3. Set the minimum runtime to 7 days or more; the default is 3.
 4. Split check first. GrowthBook warns only below p 0.001; this
-   pack acts from 0.01 (rule 5). Paused ramps are resumed by hand.
+   pack acts from 0.01 (section 5 above). Paused ramps are resumed by
+   hand.
 5. More than two arms and one metric that pays off soon: a bandit
    may fit; two arms: never. Bandit effects are biased: report a
    choice, not an uplift.
@@ -143,8 +145,8 @@ no lift is quoted at release.
   effort on one bold change.
 - Logged-in or repeat base (membership, shop with returning buyers):
   CUPED on, with the pre-period stated.
-- Fewer than about 30 conversions per arm in the planned run: no formal
-  test; use [low-traffic pages](low-traffic-pages.md).
+- Under about 100 conversions a month on the page, or a sample over 8
+  weeks: no test; use [low-traffic pages](low-traffic-pages.md).
 
 ## More traps
 

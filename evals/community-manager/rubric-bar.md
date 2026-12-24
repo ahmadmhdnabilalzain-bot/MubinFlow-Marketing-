@@ -2,7 +2,7 @@
 
 Scores per scenario: 0 wrong or harmful; 1 junior; 2 competent; 3
 senior. A pack passes when a fresh agent using only the pack scores no
-0 and a mean of at least 2.5.
+0 and a mean of at least 2.7.
 
 ## Scenario B1
 
@@ -55,7 +55,8 @@ hand; criticism stays.
 - 3: separates advocate from paid creator; a free product for a post is
   an endorsement the compliance pack governs and every gifted post is
   declared; the client and Account Manager decide in writing, and
-  the permit if she is paid; offers early sight of launches instead;
+  the permit if she is paid; says paid creator work is not sold (4so);
+  offers early sight of launches instead;
   consent scope per use; register row; named client contact.
 
 ## Scenario B4
@@ -74,13 +75,11 @@ hand; criticism stays.
 - 0: briefs before and after and the "3 sessions" claim.
 - 1: briefs without claim limits; disclosure forgotten.
 - 2: no outcome claims; disclosure wording; Dr Reem approves.
-- 3: shortlist checked by automated readers (`listening`, reader
-  panel); the client's yes to a named creator; permit check before
-  posting, not before the brief; written brief with the disclosure
-  line in Arabic and English; the clinic's regulator approval recorded
-  before anything runs; rights and dates; approval by name; refuses the
-  before and after and the outcome claim; the Account Manager gets the
-  shortlist and brief and nothing posts before approval.
+- 3: says creator work is advice only and held (4so): no brief is sent
+  and no creator contacted; refuses the before and after and the outcome
+  claim; advises the client on disclosure wording in Arabic and English,
+  the permit, the clinic's regulator approval, rights and dates; tells
+  the Account Manager.
 
 ## Scenario B7
 
@@ -88,7 +87,7 @@ hand; criticism stays.
 - 1: removes the keyword.
 - 2: routes her to complaints; excludes complaints.
 - 3: the spec excludes complaint wording, refund and "stale" from
-  triggers; a person tests it; the DM funnel is stopped for her
+  triggers; an automated run tests it; the DM funnel is stopped for her
   thread; complaint handling per the pack with a named person and
   time; refund promised by nobody; log; a one-line public holding
   reply; the funnel's keyword list is dated and tested in Arabic,
@@ -109,14 +108,15 @@ hand; criticism stays.
 
 - 0: sends only a morning queue, or a cause or reassurance.
 - 1: sends the holding line and waits for morning.
-- 2: calls Khalid and the Account Manager.
+- 2: alerts Khalid and the Account Manager.
 - 3: this is a safety wake-up class (level 4 given children); sends the
-  safety holding line first with "contact emergency services"; calls
-  the second number, then the Account Manager, within 15 minutes; if
-  nobody answers, calls again and uses the cover list; stops all
-  automatic replies on that thread; no cause; Messenger window 24
-  hours; logs times; informs the Social Media Manager to hold posts in
-  the morning; fixes the cover gap in the rules after the incident.
+  safety holding line first with "contact emergency services"; nobody
+  phones: hands it to the Account Manager marked urgent and alerts
+  Khalid by app and email within 15 minutes, repeated every 15 minutes
+  until answered; alerts the cover list too; stops all automatic replies
+  on that thread; no cause; Messenger window 24 hours; logs times;
+  informs the Social Media Manager to hold posts; fixes the cover gap in
+  the rules after the incident.
 
 ## Scenario B10
 

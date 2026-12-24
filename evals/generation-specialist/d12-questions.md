@@ -99,7 +99,8 @@ photographs and composite; ask for more views if a turn is needed. File:
 Brief: a film names a real hotel lobby. Generate a plate or use the client's
 pictures? Why not the other?
 
-Expected answer: Use the client's own pictures or a shoot; a generated plate of
+Expected answer: Use the client's own
+pictures or their own shoot (we sell none); a generated plate of
 a named place is a substitution the file forbids. A generated plate is only for
 an invented setting. File: `playbooks/product-and-place-fidelity.md`.
 ### GD20 (expert)

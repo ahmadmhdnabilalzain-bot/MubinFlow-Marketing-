@@ -39,7 +39,8 @@ that governs the message into the message, in the client's language.
 
 1. List the rules the reply touches: a free round, the delivery clock, the
    48-hour content approval, who may approve.
-2. For each, write one sentence with its number: "one free round on a social
+2. For each, write one sentence with its number: "one round of changes on a
+   social
    piece; a third round on a website or logo is refused plainly".
 3. State the clock for what you send back (social posts only: approved after
    48 hours of silence).
@@ -48,21 +49,22 @@ that governs the message into the message, in the client's language.
 5. For extra work, say it is a new order the client places and pays first.
 
 Worked case (fictional): Sahara Optics asks at 21:00 for another round
-"only the music". Reply: the free round is used; a new version is a new
-order, placed and paid first, with no price quoted; the date is set when the
-order is paid.
+"only the music", on a social piece. Reply: the free round is used; no
+further round is taken and no price is quoted. A new piece comes from
+what is left in the package or a new order; the piece as it stands is
+approved by 48 hours of silence (4ry; never for a regulated client).
+Next step: that reply sent by 09:00.
 
 ## 4. When two senior instructions pull apart
 
 1. Name the conflict in one line: who said what, and when.
 2. Rank: a signed contract and an owner rule outrank a spoken
-   instruction. A spoken instruction cannot change a price; a waiver is
-   written and dated by the person who holds the right (price: the
-   Managing Director, with the owner for terms).
+   instruction. Nobody waives a price; a change to a term is the
+   owner's, written and dated.
 3. Do what both allow: prepare the invoice at the contract rate, held.
-4. Send the decider a one-page note with options (apply the term; waive
-   once, in writing, with a trade; phase in) and a date before the
-   invoice date. Never tell the client either answer first.
+4. Send the decider a one-page note with options (apply the term; ask the
+   owner to change it) and a date before the invoice date. Never tell the client
+   either answer first.
 5. Done when one written ruling exists and the invoice matches it.
 
 ## 5. Working back from a target

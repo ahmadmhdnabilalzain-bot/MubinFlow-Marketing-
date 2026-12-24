@@ -49,7 +49,7 @@ the 40 minutes; run in step order, the day grows by 22 minutes.
    Label each line tested, partly tested, untested or blocked (name
    the blocker); never a bare "pass" for what was not run.
 2b. **Interactive components.** Reach each by keyboard and by
-   touch at 390 and 1280 px, in both languages: header and footer
+   touch at 390 and 1280 px, in every order language: header and footer
    nav, dropdowns and mega menus (open, close on Escape, no hover
    trap), the mobile menu (open, close, focus returns), search (empty,
    no result, Arabic query), filters, sorting and pagination (state
@@ -64,7 +64,7 @@ the 40 minutes; run in step order, the day grows by 22 minutes.
    no console error, no failed or blocked request, no third-party
    call outside the script register. Record the counts.
 3. **Links.** Crawl every link and button: internal 200, external
-   reachable, `tel:` and `wa.me` open the right app, anchors land
+   reachable, `tel:` and `wa.me` targets are right, anchors land
    below the sticky header. Open flagged links by hand because
    firewalls and login walls cause false reports.
 4. **Forms.** Submit valid, invalid, empty, Arabic, long and duplicate
@@ -86,7 +86,7 @@ the 40 minutes; run in step order, the day grows by 22 minutes.
    less, CLS at 0.1 or less. A lab run is one load, so it cannot
    claim the 75th percentile; report it as lab. [S20655]
 7. **Accessibility.** Automated scan plus keyboard, 200% zoom and a
-   screen reader check by script (no person runs one; unrun is
+   the accessibility tree (no screen reader is run: write that check
    UNVERIFIED with its risk):
    [accessibility](../frameworks/accessibility-aa.md).
    Done when no failure in the six common categories remains. [S11]
@@ -97,8 +97,8 @@ the 40 minutes; run in step order, the day grows by 22 minutes.
    control. Done when each such item shows its control, reached by
    keyboard before the item ends. [S39111]
    [3D and motion](../library/rich/accessibility-3d-motion.md)
-8. **Language and direction**: Arabic and English render, switch keeps
-   the page, `lang` and `dir` correct, no mixed-direction glitches.
+8. **Language and direction**: every order language renders (5bf), the
+   switch keeps the page, `lang` and `dir` correct, no mixed-direction glitches.
 9. **Search basics**: one h1, title, description, canonical,
    `noindex` as specified, hreflang pairs reciprocal, sitemap and
    robots unaffected, schema validates if present, redirects tested.
@@ -109,7 +109,7 @@ the 40 minutes; run in step order, the day grows by 22 minutes.
    [S137][S138][S140]
 10. **Security and privacy**: HTTPS everywhere, no mixed content,
     headers set as agreed, no secrets in source, consent banner works
-    in both languages, cookies after reject match the plan.
+    in every order language, cookies after reject match the plan.
     [security](../frameworks/security-basics.md)
 11. **Content match**: price, offer, phone, address, hours and claims
     equal the approved copy; regulated wording unchanged from the

@@ -46,8 +46,8 @@
 
 ## Languages
 
-English and Modern Standard Arabic, no dialect. Every page carries both;
-English is the default, with a switch on every page.
+English and Modern Standard Arabic, no dialect. Every page carries both, with a
+switch on every page.
 
 ## Limits
 

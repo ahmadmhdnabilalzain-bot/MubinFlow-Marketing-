@@ -41,12 +41,12 @@ playbooks/scope-and-new-orders.md.
 
 ### QD17-op8 [expert]
 Q: Repeating over-count each month. Handling?
-Key: Re-package the retainer by a new sheet. File: playbooks/scope-and-
-request-routings.md.
+Key: A volume cap in the next order. File: playbooks/scope-and-new-
+orders.md.
 
 ### QD17-op9 [expert]
 Q: When is work done before payment?
-Key: An urgent safety or legal correction; invoice after. File:
+Key: An urgent safety or legal correction; log the hours after. File:
 playbooks/scope-and-new-orders.md.
 
 ### QD17-op10 [selection]

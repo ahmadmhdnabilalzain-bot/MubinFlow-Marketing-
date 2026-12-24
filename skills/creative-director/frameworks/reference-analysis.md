@@ -53,8 +53,9 @@ sense when the viewer thinks of the reference, you copied a signature.
 
 Checks before a reference becomes a brief line:
 
-- **Recognition test**: show the route's key frame to someone who has not
-  seen the reference. Would they name it? If yes, change it.
+- **Recognition test**: give the route's key frame to a blind reader
+  agent that has not seen the reference. Would it name it? If yes,
+  change it.
 - **Change-three test**: change at least three of subject, composition,
   palette, setting, device and line. Fewer, and it is a copy with a
   different logo [judgment].

@@ -1,5 +1,9 @@
 # S4 scout SG: ranking "the five leaders of a field in a city"
 
+Since ruled: a website client's rivals are the biggest companies
+worldwide in the same kind of service; for trend watch, the dossier's
+rivals come first. No agency step waits for a person (4er).
+
 Companion to `s4-sg-rival-study.md` (read 2026-12-06), added at the
 owner's standard (LEDGER 4ax): rivals are the five strongest
 businesses of the client's field in the client's city. Marks:

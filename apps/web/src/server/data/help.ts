@@ -14,5 +14,6 @@ export async function helpRaise(seat: Seat, client: string,
   if (!s.ok) return s;
   const r = await (await loadServer<Help>("help.ts")).raiseHelp(s.value,
     client, f);
-  return r.ok ? yes({ offers: r.offers }) : no(r.code, r.message);
+  // LEDGER 4rz: nothing offers to sign in for the client
+  return r.ok ? yes({ offers: null }) : no(r.code, r.message);
 }

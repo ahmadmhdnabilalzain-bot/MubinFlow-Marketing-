@@ -26,8 +26,8 @@ client in the month`.
 
 Decision points: a cost per piece falling while rework rises is not a
 saving; check first-pass yield (see
-[flow metrics](../frameworks/flow-metrics.md)). The managing director
-uses this figure for pricing; hand it over, do not price.
+[flow metrics](../frameworks/flow-metrics.md)). The figure may be read
+when the owner sets prices (4qq); hand it over, do not price.
 
 ## WhatsApp message cost
 

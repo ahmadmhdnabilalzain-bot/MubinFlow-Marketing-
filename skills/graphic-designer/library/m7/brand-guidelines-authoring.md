@@ -53,8 +53,9 @@ with the Creative Director; link, do not rewrite.
 
 ## Test the guide
 
-Give the guide and no other help to someone who did not make the
-brand; ask for a card, a post and a slide. Every question they ask is
+Give the guide and no other help to a blind model reader that did not
+make the brand; ask for a card, a post and a slide. Every question it
+asks is
 a missing line. Fix and re-test once.
 
 ## Worked example (invented)
@@ -63,9 +64,9 @@ Najd Furniture, a Sharjah maker. Guide of 14 pages. Page 2 colours:
 Walnut #5A3A22 with the CMYK build, the role "text and mark", the
 contrast of Walnut on Cream #F5EFE6 is 8.9 to 1 (computed here, passes body text
 by the WCAG formula). Page 6: Arabic first on the facade,
-English first on the web, Western digits throughout. Test: a student
-made a card and a post without asking about the logo, and asked
-twice about the photo crop; page 4 got one more example.
+English first on the web, Western digits throughout. Test: a blind
+model reader made a card and a post without asking about the logo, and
+asked twice about the photo crop; page 4 got one more example.
 
 ## Choosing
 
@@ -81,4 +82,4 @@ twice about the photo crop; page 4 got one more example.
 ## Quality gate
 
 Each rule testable; right and wrong shown; every file named and held;
-the test done by a stranger; version and date on the cover.
+the test done by a blind reader; version and date on the cover.

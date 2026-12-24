@@ -44,8 +44,8 @@ message and a length; the client has approved building it in 3D.
 
 ## FFmpeg finish
 
-- Encode each shot: `ffmpeg -framerate 24 -i hero_%04d.png -c:v libx264
-  -crf 16 -pix_fmt yuv420p hero.mp4`.
+- Encode each shot: `ffmpeg -framerate 30 -i hero_%04d.png -c:v libx264
+  -crf 16 -pix_fmt yuv420p hero.mp4` (24 for a cinematic film).
 - Join with short dissolves (`xfade`), add the music bed
   (`tool-ffmpeg-assembly.md`); the end frame is a still held 2 to 3 s.
   `xfade` needs both inputs at the same size, pixel format and
@@ -69,7 +69,7 @@ message and a length; the client has approved building it in 3D.
 ## Worked example (invented business)
 
 Zahra Oud, an invented perfume house in Sharjah, asks for a 14-second
-film of a new 50 ml bottle, 9:16 and 4:5.
+cinematic film of a new 50 ml bottle, 9:16 and 4:5.
 - Brief: hero turn 10 s (240 frames), two macros of 2 s (96 frames),
   end card 2 s (flat, in FFmpeg).
 - Lighting: warm key panel, gradient side panels for the glass, a dark

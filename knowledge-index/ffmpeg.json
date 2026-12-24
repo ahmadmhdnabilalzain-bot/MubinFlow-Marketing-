@@ -33,7 +33,7 @@
   ]},
   {"file":
    "analysis-ffprobe.md",
-   "hash":"9012252c92",
+   "hash":"9cb346c8a4",
    "tags":[
    "streams","show","reading","rate","file","json","frames","ffprobe"
   ],"sections":[
@@ -51,7 +51,7 @@
   ]},
   {"file":
    "analysis-filters-detectors.md",
-   "hash":"fbd7b12839",
+   "hash":"144a7fcc4d",
    "tags":[
    "black","file","findings","print","ffmpeg","info","null","clipped"
   ],"sections":[
@@ -69,7 +69,7 @@
   ]},
   {"file":
    "analysis-quality-metrics.md",
-   "hash":"529ad85641",
+   "hash":"8e745c5e2f",
    "tags":[
    "ssim","psnr","vmaf","encode","ffmpeg","frame","libvmaf","mean"
   ],"sections":[
@@ -101,7 +101,7 @@
   ]},
   {"file":
    "audio-codecs-layouts-rates.md",
-   "hash":"e329741254",
+   "hash":"67dd4e1979",
    "tags":[
    "opus","rates","stereo","file","channel","audio","layouts","ffmpeg"
   ],"sections":[
@@ -183,7 +183,7 @@
   ]},
   {"file":
    "command-anatomy.md",
-   "hash":"1c5712a773",
+   "hash":"c3df698814",
    "tags":[
    "ffmpeg","output","input","progress","read","file","option","options"
   ],"sections":[
@@ -711,7 +711,7 @@
   ]},
   {"file":
    "stream-selection-and-map.md",
-   "hash":"047377fc22",
+   "hash":"ffaac20e89",
    "tags":[
    "stream","audio","default","copy","first","ffmpeg","video","index"
   ],"sections":[
@@ -772,7 +772,7 @@
   ]},
   {"file":
    "transitions-xfade-acrossfade.md",
-   "hash":"60915c0411",
+   "hash":"d14738d085",
    "tags":[
    "fade","duration","clips","transitions","offset","xfade","filter",
    "acrossfade"
@@ -790,7 +790,7 @@
   ]},
   {"file":
    "troubleshooting.md",
-   "hash":"9e9d32f2aa",
+   "hash":"5700d96601",
    "tags":[
    "ffmpeg","output","error","filter","wrong","first","build","command"
   ],"sections":[

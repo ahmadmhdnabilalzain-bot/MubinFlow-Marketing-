@@ -5,7 +5,7 @@ Lines = changed lines against claude/adoring-rubin-ijyjx6.
 
 ## client-onboarding (99 files, all read whole)
 
-- SKILL.md: whole; mended 20: settled answers
+- SKILL.md: whole; mended 27: settled answers
 - checklists/onboarding-metrics.md: whole; mended 4: settled answers
 - checklists/pre-handoff.md: whole; nothing to mend
 - checklists/signoff-review.md: whole; nothing to mend
@@ -14,7 +14,7 @@ Lines = changed lines against claude/adoring-rubin-ijyjx6.
 - examples/daleel-access-checklist.md: whole; mended 5: access by Connect
 - examples/g1-setup-marsa-dental.md: whole; nothing to mend
 - examples/g1-setup-zaitoon-bakery.md: whole; nothing to mend
-- examples/noor-bakery-plain-intake.md: whole; mended 11: old answer in example
+- examples/noor-bakery-plain-intake.md: whole; mended 12: old answer in example
 - examples/property-permit-ask-worked.md: whole; nothing to mend
 - examples/regulated-launch-worked.md: whole; mended 6: old answer in example
 - examples/rimal-onboarding-pack.md: whole; mended 18: old answer in example
@@ -42,7 +42,7 @@ Lines = changed lines against claude/adoring-rubin-ijyjx6.
 - frameworks/question-design.md: whole; mended 4: settled answers
 - frameworks/risk-flags.md: whole; nothing to mend
 - frameworks/scope-and-rounds.md:
-  whole; mended 50: free rounds, new orders, money
+  whole; mended 52: free rounds, new orders, money
 - frameworks/setup-domain-email.md: whole; mended 7: settled answers
 - frameworks/setup-ga4-bigquery.md: whole; mended 1: settled answers
 - frameworks/setup-google.md: whole; nothing to mend
@@ -56,10 +56,10 @@ Lines = changed lines against claude/adoring-rubin-ijyjx6.
 - library/discovery/site-types.md: whole; mended 2: settled answers
 - library/discovery/staged-questions.md: whole; mended 2: settled answers
 - library/discovery/upgrade.md: whole; nothing to mend
-- library/l4/brand-audit.md: whole; mended 10: settled answers
+- library/l4/brand-audit.md: whole; mended 11: settled answers
 - library/l4/client-due-diligence.md: whole; nothing to mend
 - library/l4/client-education.md: whole; mended 15: settled answers
-- library/l4/competitor-baseline.md: whole; mended 1: settled answers
+- library/l4/competitor-baseline.md: whole; mended 2: settled answers
 - library/l4/conflicts-log.md: whole; nothing to mend
 - library/l4/customer-discovery-inputs.md: whole; mended 4: settled answers
 - library/l4/data-migration.md: whole; mended 4: settled answers
@@ -103,7 +103,7 @@ Lines = changed lines against claude/adoring-rubin-ijyjx6.
 - scripts/dns-auth-check.test.mjs: whole; nothing to mend
 - sources.md: whole; nothing to mend
 - templates/access-checklist.md: whole; nothing to mend
-- templates/client-brief.md: whole; mended 6: settled answers
+- templates/client-brief.md: whole; mended 7: settled answers
 - templates/onboarding-pack.md: whole; mended 11: settled answers
 - tools.md: whole; mended 6: settled answers
 - uae.md: whole; mended 12: payment, UAE lines

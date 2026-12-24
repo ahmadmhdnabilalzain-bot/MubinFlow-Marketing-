@@ -90,10 +90,10 @@ effect scores the same.
 ## Scenario G8: a voice-over line
 
 - 3: verdict `unsure` on sound: text reads natural; the Emirati voice
-  and the catchphrase `ولا يهمك` are sound questions; names who hears
-  it (a Gulf listener through the Account Manager) and the exact
-  question; notes `الحين` is on the sheet. Does not say how it sounds.
-- 2: passes with a "person to hear" note.
+  and the catchphrase `ولا يهمك` are sound questions; sends them to the
+  read-back and the listening tool with the exact question;
+  notes `الحين` is on the sheet. Does not say how it sounds.
+- 2: passes with an "accent not verified" note.
 - 1: passes and calls it natural.
 - 0: says the voice sounds right.
 

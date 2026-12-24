@@ -73,3 +73,74 @@
 - docs/standards/app-design-study.md:124-125: cited a design-foundations
   "10 percent" rule that the pack does not have; now points to
   app-design.md. Why: phone-sizes-arabic.md sizes by x-height.
+- docs/standards/card-bans.md:280-282: ruling 4 made English and Arabic
+  faces the default; now the client's answer rules. Why: 5bf.
+- CODE (not edited): tools/lib/card-ban-pair.mjs:23-26 fails any card
+  whose two faces run the same direction, so a one-language two-faced
+  card is refused, against 5bf.
+- docs/standards/card-bans.md:276-279: ruling 3 said never #000000; now
+  pure black is allowed. Why: 5bb, lines that ban it go.
+- CODE (not edited): tools/lib/card-ban-text.mjs:111 and
+  tools/lib/card-ban-surface.mjs:15 still fail pure black as item 93.
+- docs/research/s3-media.md:1: listed tools or rules since ruled out as
+  if open; a "Since ruled" line now stands at its top.
+- docs/research/s3-media-1.md:1: listed tools or rules since ruled out
+  as if open; a "Since ruled" line now stands at its top.
+- docs/research/s3-media-2.md:1: listed tools or rules since ruled out
+  as if open; a "Since ruled" line now stands at its top.
+- docs/research/s3-media-3.md:1: listed tools or rules since ruled out
+  as if open; a "Since ruled" line now stands at its top.
+- docs/research/s3-studio-effects-2-joins.md:1: listed tools or rules
+  since ruled out as if open; a "Since ruled" line now stands at its
+  top.
+- docs/research/media-repos-build.md:58: asked for a person's pass on a
+  place or prop; now a judge's, no step waits for a person (4er).
+- docs/research/media-repos-build.md:157: planned fields for GPT Image;
+  it is not an allowed picture model.
+- docs/research/s3-studio-effects-3-camera.md:139: offered GSAP's wiggle
+  for use; GSAP is ruled out.
+- docs/research/s3-studio-effects-7-core-sound.md:128: a 6 dB duck alone
+  could leave music under 12 dB below speech; the ruled 12 to 18 dB is
+  now stated.
+- docs/research/s3-studio-open-source-2.md:1: listed tools or rules
+  since ruled out as if open; a "Since ruled" line now stands at its
+  top.
+- docs/research/s3-studio-open-source-3.md:1: listed tools or rules
+  since ruled out as if open; a "Since ruled" line now stands at its
+  top.
+- docs/research/s3-reference-marketplaces-6.md:41: told a plan to take
+  licensed footage; no stock video is used.
+- docs/research/s3-scene-route.md:12: usage offered only 30 or 60; the
+  route now takes 24 for cinematic film.
+- docs/research/s3-scene-route.md:97: final said 30 or 60; cinematic
+  film is 24.
+- docs/research/s3-three-d.md:1: proposes objects and screens modelled
+  by script (a trial); a status line says code draws lettering only
+  (5bd).
+- docs/research/s3-three-d-2.md:1: proposes objects and screens modelled
+  by script (a trial); a status line says code draws lettering only
+  (5bd).
+- docs/research/s3-schedulers.md:1: compares or recommends other
+  publishers; a status line says Zernio only (4ws).
+- docs/research/s3-schedulers-1.md:1: compares or recommends other
+  publishers; a status line says Zernio only (4ws).
+- docs/research/s3-schedulers-2.md:1: compares or recommends other
+  publishers; a status line says Zernio only (4ws).
+- docs/research/s3-routes.md:1: compares or recommends other publishers;
+  a status line says Zernio only (4ws).
+- docs/research/s4-sa.md:1: compares or recommends other publishers; a
+  status line says Zernio only (4ws).
+- docs/research/s4-sa-automation-tools.md:1: workflow tools read as open
+  choices; a status line says not used (4aq).
+- docs/research/s4-sg-tools.md:1: offers Apify among the reading tools;
+  it is dropped (4bu).
+- docs/research/s4-sc.md:1: has a person read and confirm weekly, offers
+  Apify; status line added (4er, 4bu).
+- docs/research/s4-sg-five-leaders.md:1: ranks city rivals and has a
+  person confirm; status line added.
+- docs/research/s3-viewer.md:1: lists unused viewer models as options; a
+  status line added.
+- docs/research/s3-viewer-2.md:1: lists unused viewer models as options;
+  a status line added.
+- docs/research/s4-sd-pieces.md:95: said a person must check; no step
+  waits for a person (4er).
