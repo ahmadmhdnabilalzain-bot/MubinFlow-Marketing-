@@ -16766,7 +16766,7 @@
   },
   {
    "id": "org/owner-noes/films.json",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
@@ -16796,7 +16796,7 @@
   },
   {
    "id": "org/owner-noes/looks.json",
-   "rules": 9,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
@@ -16826,11 +16826,12 @@
   },
   {
    "id": "org/owner-noes/money.json",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
-    "yet and must\","
+    "yet and must\", ⏎ \"test\": \"refuses an item not in the ",
+    "table: no price\""
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -28119,6 +28120,19 @@
    ]
   },
   {
+   "id": "packages/host-prod/src/messages-part.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** The senders, by channel. A campaign never leaves this ",
+    "door: a"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/parts.test.ts"
+   ]
+  },
+  {
    "id": "packages/host-prod/src/migrate.ts",
    "rules": 1,
    "kinds": "all",
@@ -34382,7 +34396,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/media-gen/tests/audit-paid.test.ts"
+    "packages/media-gen/tests/audit-paid.test.ts",
+    "packages/media-gen/tests/make-gate.test.ts"
    ]
   },
   {
@@ -42985,18 +43000,16 @@
   },
   {
    "id": "packages/worker-service/src/ads-lines.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// store (org/client-arabic/groups/ads-*.json), never ",
-    "written here. A ⏎ * its slots differ (a name, a list): the ",
-    "English then never carries"
+    "written here. A ⏎ /** Refuses an ads line of ours that ",
+    "offers a call or a meeting. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/worker-service/tests/ads-no-offer.test.ts"
    ]
   },
   {
