@@ -10,9 +10,9 @@ revenue.
 
 ## 1. The project budget
 
-Lines [judgment]: (a) fees: days times rate by role; (b) pass-through:
-media, permits and fees, production, print, creators, suppliers; (c)
-contingency; (d) tools. Planned (the baseline) is locked at plan
+Lines [judgment]: (a) fees: days times rate by role; (b) paid by the
+client: media (on the client's card), permits, fees and printing;
+suppliers; (c) contingency; (d) tools. Planned (the baseline) is locked at plan
 sign-off; a change is a re-baseline through
 [change control](../playbooks/change-control.md), never an edit.
 

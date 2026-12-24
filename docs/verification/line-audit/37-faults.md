@@ -105,3 +105,48 @@ One line a fault: file, line after mending, said, now, why.
   review call; now: ask in writing; why: nobody calls a client.
 - skills/project-manager/frameworks/run-sheet-and-venue-file.md line 70: said:
   the Events Director; now: the client's; why: it is not an agency role.
+- skills/project-manager/frameworks/budget-and-commercials.md line 13: said:
+  media and printing pass through the agency; now: paid by the client; why:
+  ad spend stays on the client's card.
+- skills/project-manager/library/g10/g10-schedule-sim-rimal.md line 12: said:
+  a shoot task; now: artwork; why: we do not shoot.
+- skills/project-manager/library/g10/g10-schedule-sim-rimal.md line 54: said:
+  Arabic page cloned from English; now: same template; why: its own copy.
+- skills/project-manager/library/g10/g10-closure-noor.md line 29: said: a
+  photographer retained; now: a printer; why: no shoots.
+- skills/project-manager/library/g10/g10-closure-noor.md line 34: said: stock
+  licence; now: font licence; why: no stock photos.
+- skills/project-manager/library/g10/g10-closure-noor.md line 41: said:
+  agency freelancers' seats; now: client staff seats; why: agents do the work.
+- skills/project-manager/library/g10/lessons-register.md line 42: said: a
+  second person; now: a second agent; why: no step waits for a person.
+- skills/project-manager/library/g10/procurement.md line 6: said: freelancers
+  and photographers; now: not named, new spend needs the owner.
+- skills/project-manager/library/g10/procurement.md line 52: said: a reference
+  call; now: a written reference; why: nobody calls.
+- skills/project-manager/library/g10/procurement.md line 94: said: media and
+  permits at cost, margin in the quote; now: client pays direct, no margin.
+- skills/project-manager/library/g10/procurement.md line 99: said: before the
+  call; now: before writing; why: nobody calls.
+- skills/project-manager/library/g10/production-coordination.md line 71: said:
+  stock work; now: AI work; why: no stock.
+- skills/project-manager/library/g10/production-coordination.md line 90: said:
+  stock or existing footage; now: client footage; why: no stock.
+- skills/project-manager/library/g10/project-charter.md line 116: said: join
+  calls; now: write; why: nobody calls.
+- skills/project-manager/library/g10/project-charter.md line 123: said: call,
+  then note; now: written note; why: nobody calls.
+- skills/project-manager/library/g10/project-closure.md line 8: said: final
+  invoice; now: closing account; why: paid in full up front.
+- skills/project-manager/library/g10/project-closure.md line 36: said: invoice
+  by milestone; now: close of account; why: no milestones or invoice.
+- skills/project-manager/library/g10/project-closure.md line 42: said: claim
+  client retention; now: removed; why: nothing is retained from the client.
+- skills/project-manager/library/g10/quality-plan.md line 24: said: agent or
+  person; now: agent; why: no step waits for a person.
+- skills/project-manager/library/g10/resource-levelling.md line 23: said:
+  people with meetings; now: client's or supplier's person; why: agents work.
+- skills/project-manager/library/g10/resource-levelling.md line 33: said: swap
+  a human or designer, add a freelancer; now: swap agents; why: same.
+- skills/project-manager/library/g10/website-delivery.md line 56: said: read
+  in Arabic and English; now: each chosen language; why: 5bf.

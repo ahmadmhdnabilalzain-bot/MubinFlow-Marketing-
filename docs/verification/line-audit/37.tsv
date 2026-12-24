@@ -28,7 +28,7 @@ skills/project-manager/examples/rimal-status-report.md	72	ffe9848565d1	-	0	Shows
 skills/project-manager/examples/sahaab-permit-chain.md	96	663ac9657f46	996dac044d26	1	Shows a regulated chain and a priced change split.
 skills/project-manager/examples/tamar-service-plan.md	64	edffd9cce516	-	1	Shows a logo service plan with scope, rounds and price.
 skills/project-manager/examples/tamar-service-update.md	52	081b6cb85c91	-	0	Shows a client-facing service update with next choices.
-skills/project-manager/frameworks/budget-and-commercials.md	200	339ded2033d9	329d276abfb1	3	Tracks budget, spend and forecast; hands facts to the accountant.
+skills/project-manager/frameworks/budget-and-commercials.md	200	339ded2033d9	f9a8ba58fa1f	4	Tracks budget, spend and forecast; hands facts to the accountant.
 skills/project-manager/frameworks/capacity-and-flow.md	144	9e055e6f4877	a347c3005e1b	1	Limits work in progress and shows overload per agent.
 skills/project-manager/frameworks/critical-path-and-buffers.md	192	2f43d8663d2b	-	0	Finds the critical path and says whether dates hold.
 skills/project-manager/frameworks/delivery-metrics.md	93	09a079299263	-	0	Measures throughput, on-time and rework each week.
@@ -46,3 +46,21 @@ skills/project-manager/frameworks/run-sheet-and-venue-file.md	96	6fe565bebe51	23
 skills/project-manager/frameworks/status-and-alerts.md	87	e5bf447c54a1	-	0	Sets red, amber and green from forecasts and alerts.
 skills/project-manager/frameworks/task-state-machine.md	99	d2c3faebeae3	-	0	Defines task states and who may move them.
 skills/project-manager/frameworks/work-breakdown.md	97	80d0a033ff03	-	0	Splits outcomes into owned tasks with approvals.
+skills/project-manager/library/g10/agile-for-marketing.md	108	6eeb0f4c1a55	-	0	Plans stream work in sprints with sized items.
+skills/project-manager/library/g10/event-delivery.md	104	18ab41118262	-	0	Advice-only chain from event licence to wrap.
+skills/project-manager/library/g10/g10-charter-tharwa.md	42	957971864641	-	0	Shows a one-page charter and go or no-go.
+skills/project-manager/library/g10/g10-closure-noor.md	46	001ce7144925	28bba4ce2662	3	Shows a closure note with account and access.
+skills/project-manager/library/g10/g10-event-rimal.md	51	43cda7f5d3d2	-	0	Advice-only example of a tasting event back-plan.
+skills/project-manager/library/g10/g10-schedule-sim-rimal.md	80	940cb23a67ce	ebd7399c2273	2	Shows a schedule risk run and its lever.
+skills/project-manager/library/g10/g10-website-sahaab.md	49	f571b177a565	-	0	Shows site acceptance cases and live checks.
+skills/project-manager/library/g10/index.md	56	e63960ca79a0	-	0	Points each planning brief to its toolkit file.
+skills/project-manager/library/g10/lead-times-uae.md	114	7bca1deb1591	-	0	Turns authority times into planned permit dates.
+skills/project-manager/library/g10/lessons-register.md	111	9247fe5823e5	7eb7b204127b	1	Records lessons, decisions and issues with owners.
+skills/project-manager/library/g10/procurement.md	129	30352bfd2f96	a293107e3212	4	Scores supplier quotes and sets order terms.
+skills/project-manager/library/g10/production-coordination.md	98	8d3687a47b18	113fdaf1d157	2	Advice-only dependency view of a shoot day.
+skills/project-manager/library/g10/project-charter.md	146	d97564cb3e4b	7f6ba233470a	2	Sets reason, outcome, decider and stop rule.
+skills/project-manager/library/g10/project-closure.md	97	e0bb32fe0d5a	d3e76072a800	3	Closes acceptance, accounts, access and lessons.
+skills/project-manager/library/g10/quality-plan.md	110	a512cccbc3c8	29bfc3a617c6	1	Sets quality targets and reads defect trends.
+skills/project-manager/library/g10/resource-levelling.md	107	04d4d89c34e0	9bc9df23ee98	2	Levels shared capacity and draws schedules.
+skills/project-manager/library/g10/schedule-risk-simulation.md	105	c0b2d0f42e2b	-	0	Sizes time and money reserves from simulations.
+skills/project-manager/library/g10/website-delivery.md	117	9c1a9b80079e	a5a5d798b24d	1	Runs site build phases through test and switch.
