@@ -11,6 +11,97 @@ Happy Wan; pictures Nano Banana 3, Flux 3.1 or Muse Image 2. No 4K.
 Lines are marked `official` (the model's maker) or `reported` (a film
 maker's practice, a claim until a run of ours shows it). Our own words.
 
+## The owner's standards and stages
+
+The owner's film guide (23 December 2026) is the starting method; where a
+maker's page or an earlier owner decision differs, the notes below say
+which holds. [judgment]
+
+- Shape follows the platform the piece is for; 21:9 only for a cinema
+  film on a wide screen. One film, one shape from blocking on, every
+  reference cropped to it first. A reel or story is 9:16.
+- 24 frames a second in every stage; never 30 or 60 in one timeline.
+- One folder per film; each file named by its shot number.
+- No 4K: masters stay at 1920 on the long side. [judgment]
+
+Stage 0, the beat sheet, comes first on the list. A trailer or launch
+film: act 1 setup, 3 to 4 s a shot, slow establishing moves; act 2
+rising, 1.5 to 2.5 s, cuts on the drums; act 3 climax, 0.5 to 1.2 s,
+then 1.2 s black and silence, then the title. A short social film keeps
+its own opening seconds and pace for its platform. These are cut
+lengths: a shot under 3 s is made at 4 s or more and cut short.
+[judgment]
+
+Stage 1, Blender sets space and camera: simple shapes and rigged figures,
+cameras on smooth curves, 24 mm wide, 35 to 50 mm medium, 85 mm close;
+per shot a rough moving version and a depth picture of its first frame.
+A shot needs it where people move fast, fight or dance or the camera
+travels; otherwise the list says why not. Pieces of 10 s or less ending
+on a cut, each shape's facing marked, camera not retold in words.
+[judgment]
+
+Stage 2, pictures (Nano Banana 3): the character sheets first, several
+angles; the depth picture becomes the key picture (subject and action,
+place and texture, light and air, the one film style, "strictly preserve
+spatial layout and depth from input image"); props and effects on a
+transparent ground. [judgment]
+
+Stage 3, shots: a small cheap test of the movement before the final
+take; each reference named with its job (camera from the rough version,
+light and first frame from the key picture, face from the sheet); written
+by the clock, with camera, lens, sound and speech each on its own.
+[judgment]
+
+Stage 4, finishing: 3 to 6 frames off both ends, cut on movement; sound
+leads or trails a cut by about 1 s; voices cleaned below 80 Hz with one
+shared room; one colour look and one grain over all. [judgment]
+
+## Avoid (the owner's 50 points)
+
+Writing: 1 strings of praise words; 2 saying what not to show (say what
+is wanted; a plain "No music" or "No subtitles" is the maker's own way
+for sound and captions); 3 several big actions or camera moves in one
+beat; 4 one block of text for over 8 s; 5 camera moves that fight; 6
+people with no stated place in the frame; 7 a feeling by name in place
+of what the face does; 8 a film era with no light and colours; 9 cuts
+without shot numbers; 10 small words asked of a video model. [judgment]
+
+References: 11 first and last frame with other references in one Happy
+Wan run; 12 extra files in a Muse extension (but Meta says the character
+sheets go on every extension, or faces drift: follow Meta where the call
+takes them); 13 Muse restyle for wide outdoor travel; 14 references with
+marks or stray words; 15 one front portrait for a full turn; 16 a
+reference tied to no name; 17 dozens of references in different light
+(use 2 to 4); 18 a reference of another shape; 19 a video with no stated
+job; 20 full price for untested movement (on our road Muse's cheapest
+test is 4 s; Happy Wan has 480p). [judgment]
+
+Muse Video 2: 21 over 10 to 15 s without the clock; 22 silence about
+music or speech when neither is wanted; 23 automatic captions; 24 tiny
+distant faces; 25 a line of speech written twice; 26 fast hand-to-hand
+action without a Blender version; 27 the raw 720p clip as the master; 28
+files left only on the maker's server. [judgment]
+
+Happy Wan: 29 speech over about 2.5 words a second (the maker's limit is
+5); 30 no language or accent; 31 trust in a fixed seed; 32 gore words;
+33 its edit mode as an enlarger; 34 a 30 to 45 s clip with no written
+ending; 35 its own music under a scored film. [judgment]
+
+Camera and continuity: 36 crossing the line between shots; 37 a jump of
+lens with no reason; 38 broken eyelines; 39 light, weather or sun that
+drifts in a scene; 40 every shot flying (anchor with a still camera and
+slow moves); 41 no lens or depth of field. [judgment]
+
+Sound and pace: 42 effects over speech; 43 dead silence with no room tone
+(the planned black before a title aside); 44 a cut on the first frame of
+a raw clip; 45 all shots of one length; 46 hard cuts of speech; 47 raw
+voices; 48 a title with no pause before it; 49 mixed frame rates; 50 no
+shared colour and grain. [judgment]
+
+American cinema marks (rating cards, a large-format badge, "in
+theaters", a named director) are used only when true of the client's
+film.
+
 ## Story, look, storyboard
 
 1. Story settled first: a scene list, one line and one place each,
@@ -116,6 +207,9 @@ before the edit.
 A film order carries `prepared`, filed beside the piece. A missing part
 is refused by name and nothing paid is sent. Parts and what each holds:
 
+- `beatSheet`: first. `{kind: "social", pace}`, or for a trailer or
+  launch film `{kind, acts: [{act, shots, secondsAShot}]}`.
+- `shape`: "9:16"; every reference picture has it.
 - `story`: scenes, each `{line, place}`.
 - `look`: `{light, colour, lens, texture}`.
 - `storyboard`: a frame per beat, `{beat, who, size, camera}`.
@@ -123,8 +217,9 @@ is refused by name and nothing paid is sent. Parts and what each holds:
 - `clothes`: each `{who, wear}`.
 - `places`: each `{name, picture}`.
 - `props`: each `{name, use, pictures}`, the product among them.
-- `shotList`: one `{shot, action, camera, framing, person, model,
-  reason}` for each shot.
+- `shotList`: one `{shot, action, camera, lens, framing, person,
+  placement, sound: {music, speech}, refs: [{name, job}], blender:
+  {file} or {none}, model, reason}` for each shot.
 - `testTake`: the short take, filed by the flow and never by the writer,
   with its verdict.
 

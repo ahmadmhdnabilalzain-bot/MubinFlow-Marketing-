@@ -83823,12 +83823,12 @@
   },
   {
    "id": "skills/media-generation/film-method.md",
-   "rules": 7,
+   "rules": 9,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "For every film and every picture of a person. A film is ",
-    "never made from ⏎ the camera is. For framing and staging ",
-    "only, never the first frame."
+    "never made from ⏎ - 24 frames a second in every stage; ",
+    "never 30 or 60 in one timeline."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -97866,7 +97866,7 @@
     "skills/social-media-manager/playbooks/generated-film-for",
     "-reels.md"
    ],
-   "rules": 15,
+   "rules": 16,
    "kinds": "social-content",
    "words": [
     "reel. Do not answer it with a text `motion`: a text ",

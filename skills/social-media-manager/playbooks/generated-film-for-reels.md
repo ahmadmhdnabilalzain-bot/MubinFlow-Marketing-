@@ -17,12 +17,19 @@ picture.
 method is in `media-generation`, `film-method.md`). Settle the story
 before the shots. Write the parts that are words:
 
+- `beatSheet`: { kind: "social", pace } (a trailer or launch film: its
+  acts, each { act, shots, secondsAShot }), and `shape`: "9:16".
 - `story`: scenes, each { line, place }.
 - `look`: { light, colour, lens, texture }, light from named sources.
 - `storyboard`: a frame per beat, { beat, who, size, camera }.
 - `clothes`: each { who, wear }, set against the room.
-- `shotList`: one line a shot: { shot: "s1", action, camera, framing
-  ("close-up", "medium" or "wide"), person (true or false), model, reason }.
+- `shotList`: one line a shot: { shot: "s1", action, camera, lens, framing
+  ("close-up", "medium" or "wide"), person (true or false), placement,
+  sound: { music, speech }, refs: [{ name, job }], blender: { none: why },
+  model, reason }. Words or "none" for sound; a shot under 3 s is made
+  longer; a line runs at 2.5 words a second at most; no words on screen.
+  People moving fast or a travelling camera need a Blender version, which
+  no seat can make yet: keep the camera still or slow.
   The model is "muse_video_2_0" (the default; 4 s at least, no `endsOn`)
   or "happy_wan"; the reason is written from the kept side-by-side results
   (`org/film-model-results.json`), and the film's test take settles what

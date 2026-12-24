@@ -25,7 +25,7 @@ Ingest journal: 352 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-4533 sources, 25061 KB.
+4533 sources, 25062 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Ingest journal: 352 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 | taste | 77 | 229 KB |
 | studies | 2528 | 12642 KB |
 | review-bar | 237 | 1277 KB |
-| order-steps | 50 | 350 KB |
+| order-steps | 50 | 351 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
