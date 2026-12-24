@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 17,
+   "rules": 16,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ 7,780 files at 01:53Z. Never say the pool is ",
-    "audited before it exits"
+    "(4zr). ⏎ of 7,780 files (166,161 lines) at 02:17Z, about ",
+    "18 in 100. Never say"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48052,7 +48052,7 @@
   },
   {
    "id": "skills/blender/library/characters/character-lipsync.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "ugc-photo-video",
    "words": [
     "the near alternatives do not (LEDGER 4gx). Where none ",
@@ -48068,7 +48068,7 @@
   },
   {
    "id": "skills/blender/library/characters/character-looks-photoreal.md",
-   "rules": 6,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
     "the near alternatives do not (LEDGER 4gx). Where none ",
@@ -48118,12 +48118,12 @@
     "skills/blender/library/characters/character-modelling-re",
     "topo.md"
    ],
-   "rules": 13,
+   "rules": 14,
    "kinds": "ugc-photo-video",
    "words": [
-    "the near alternatives do not (LEDGER 4gx). Where none ",
-    "fits, say so. ⏎ subdivide at render. Depart when: the body ",
-    "never moves, so remesh and"
+    "and cleaning that model, never building a body by script. ",
+    "⏎ the near alternatives do not (LEDGER 4gx). Where none ",
+    "fits, say so."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48449,8 +48449,8 @@
    "kinds": "ugc-photo-video",
    "words": [
     "stone count must be exact, or a tower reveal with sky, sun ",
-    "and an Arabic ⏎ 1. **Pick the template and refuse early.** ",
-    "`turntableJob`, `gemsJob` and"
+    "and an Arabic ⏎ enlarged or exported (5ay): the job ",
+    "refuses anything over 1080p."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48496,8 +48496,8 @@
    "kinds": "ugc-photo-video",
    "words": [
     "text or physics; do not hide them. Done when each clip is ",
-    "`use`, ⏎ a plain resize only, never a generation upscaler ",
-    "(5ay), since resampling"
+    "`use`, ⏎ resize only, never a generation upscaler (5ay); ",
+    "resampling inside"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48540,12 +48540,12 @@
   },
   {
    "id": "skills/blender/playbook-product.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "claim only if the claims log allows (compliance). ⏎ - ",
-    "**Real product with a flaw** (a dent, a scuff): do not fix ",
-    "by"
+    "the client's own photographs, never built by script ",
+    "(`LEDGER.md` 5bd). ⏎ claim only if the claims log allows ",
+    "(compliance)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48807,12 +48807,12 @@
   },
   {
    "id": "skills/blender/three-d-marketing.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "letters; it draws isolated forms left to right [S21][S22]. ",
-    "Never ⏎ - Legibility: type must hold for 1 second at phone ",
-    "size; check"
+    "generated, never built from shapes: 5bd); bevel hard edges ",
+    "a little ⏎ letters; it draws isolated forms left to right ",
+    "[S21][S22]. Never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49109,7 +49109,8 @@
    "kinds": "logo-and-identity",
    "words": [
     "- Never use option 3 for contracting profiles over 12 ",
-    "pages. ⏎ the end. Numbers, logos and charts do not mirror."
+    "pages. ⏎ the end. Numbers and logos do not mirror; of ",
+    "charts, only a time axis"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49302,11 +49303,11 @@
     "skills/business-kit-designer/frameworks/formats-and-libr",
     "aries.md"
    ],
-   "rules": 3,
+   "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
     "client bought a profile and kit and must be able to change ",
-    "a name, a ⏎ which the writer package must vet before use."
+    "a name, a ⏎ any paid tool are not used; do not call them."
    ],
    "check": "review",
    "reasonKey": "guidance",
