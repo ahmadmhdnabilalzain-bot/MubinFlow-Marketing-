@@ -824,19 +824,19 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15676174
+   "bytes": 15676296
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11199303
+   "bytes": 11199425
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885602
+   "bytes": 12885724
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13847902
+   "bytes": 13848024
   },
   "website/craft": {
    "files": 1722,
@@ -868,7 +868,7 @@
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 233613
+   "bytes": 233722
   },
   "social-content/order-steps": {
    "files": 50,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433600
+   "bytes": 5433722
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491482
+   "bytes": 4491604
   },
   "social-content/rules": {
    "files": 34,
@@ -14728,9 +14728,9 @@
     "SKILL.md": [
      "Business Kit Designer",
      "You design a company's profile and every printe...",
-     "e3856ea310fc4cb4",
+     "e2eef438e14444cc",
      "order-steps",
-     15426
+     15497
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -15478,9 +15478,9 @@
      "open-the-kit-job.md": [
       "Playbook: open the kit job",
       "A client's order includes kit items (the busine...",
-      "3d94d16d0085f4d5",
+      "644e678678160b58",
       "order-steps",
-      7325
+      7363
      ],
      "plan-large-format-and-fleet.md": [
       "Playbook: plan large-format and fleet artwork",
@@ -20712,9 +20712,9 @@
      "rimal-brand-guidelines.md": [
       "Brand guidelines (`brand-guidelines`)",
       "will be her written reply, filed in the account...",
-      "124a950ab4956508",
+      "c34e625ec57c86ff",
       "studies",
-      8803
+      8857
      ],
      "rimal-review-decision.md": [
       "Review decision (`review-decision`)",
@@ -21015,9 +21015,9 @@
      "scope-and-automated-review.md": [
       "Scope and automated review: UAE only, and no se...",
       "Verified: 2026-12-13",
-      "aaddcb8b618c84e3",
+      "980e9500a9ca8525",
       "craft",
-      6742
+      6690
      ],
      "sector-fmcg.md": [
       "FMCG: sector creative judgement",
@@ -21109,16 +21109,16 @@
       "before-after-ideas.md": [
        "Before and after: twelve creative ideas for UAE...",
        "When you need one sector, find its number below...",
-       "1db4a64aee39a508",
+       "eeb5d1f0ade3e8d5",
        "studies",
-       4949
+       4943
       ],
       "direction-self-check.md": [
        "Direction self-check: run it before you sign of...",
        "When you need the questions, read from \"The fi...",
-       "50566c0905ceface",
+       "88ba05146fe0fdb9",
        "studies",
-       1877
+       1893
       ],
       "how-the-best-direct.md": [
        "How the best direct: what leaders' creative shares",
@@ -27271,9 +27271,9 @@
      "fujairah-dive-leads.md": [
       "Worked example: platform leads against the log...",
       "A dive school (invented) runs a lead-form ad in...",
-      "14a6eb5c03cefd37",
+      "06b6f9f027880752",
       "studies",
-      1325
+      1383
      ],
      "incident-qahwa.md": [
       "Example: fault on live assets (Bayt Al Qahwa, i...",
@@ -28307,9 +28307,9 @@
     "uae.md": [
      "The UAE angle for design",
      "Verified: 2026-12-06",
-     "4886f6ff6ec1ec2c",
+     "b55341560ae25035",
      "craft",
-     6638
+     6676
     ]
    },
    "gulf-reader": {
@@ -44309,9 +44309,9 @@
     "tone-imagery.md": [
      "Tone and imagery",
      "Verified: 2026-12-14",
-     "e92fe31bc6c760b9",
+     "0ef56cc1cd82790b",
      "craft",
-     2715
+     2729
     ],
     "working-week.md": [
      "Working week",

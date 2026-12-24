@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"8a67e87da3",
+   "hash":"9e34d3c501",
    "tags":[
    "playbook","frameworks","library","arabic","files","print","cards",
    "read"
@@ -15,7 +15,7 @@
    [105,2,"Definition of done"],
    [117,2,"Acting alone"],
    [137,2,"Escalate"],
-   [150,2,"Router"]
+   [151,2,"Router"]
   ]},
   {"file":
    "owner-terms.md",
@@ -1987,9 +1987,9 @@
   ]},
   {"file":
    "open-the-kit-job.md",
-   "hash":"314933f112",
+   "hash":"5634174607",
    "tags":[
-   "client","items","logo","note","order","done","stamp","director"
+   "client","items","logo","note","order","done","list","stamp"
   ],"sections":[
    [1,1,"Playbook: open the kit job"],
    [3,2,"Trigger"],

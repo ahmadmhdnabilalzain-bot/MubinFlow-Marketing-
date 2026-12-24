@@ -25,8 +25,8 @@ the account manager signs it.
 - Personality: knowledgeable, not snobbish; warm, not chatty;
   precise, not fussy.
 - Provenance: name and logo, supplied by the client, kept as drawn;
-  roast-date stamp, made by the agency from the dispatch log; palette
-  and type, made by the agency (the client had a green).
+  roast-date stamp, made by the agency from the dispatch log; type made by
+  the agency; palette built on the client's green, which stays first.
 
 ## Logo system
 
@@ -54,8 +54,8 @@ the account manager signs it.
 - Assets:
   - The roast-date stamp (lead asset). Rule: it appears on every bag,
     ad and post and always shows the real roast date.
-  - Burnt orange C8682F. Rule: it is the largest colour area on every
-    bag.
+  - Rimal green 12372A, the client's own. Rule: it is the largest
+    colour area on every bag.
   - The five-day promise line. Rule: it appears on every ad and the bag
     label, in the brand voice, unchanged.
 - Test result: on five recent assets, the stamp was recognised 4 of 5
@@ -65,24 +65,24 @@ the account manager signs it.
 ## Colour
 
 - Colours:
-  - Burnt orange C8682F. Role: core. RGB 200/104/47. CMYK 0/48/76/22.
-    Pantone: Not known: matched on the printer's proof by 2026-12-30.
-    Use: bag colour, large headlines, graphics.
+  - Rimal green 12372A, the client's own. Role: core. RGB 18/55/42.
+    CMYK 67/0/24/78. Pantone: Not known: matched on the printer's proof
+    by 2026-12-30. Use: bag colour, large headlines, graphics.
   - Roast black 1B1613. Role: neutral. RGB 27/22/19. CMYK 0/19/30/89.
     Pantone: Not known: as above. Use: text and dark grounds.
   - Cream F5EEE3. Role: neutral. RGB 245/238/227. CMYK 0/3/7/4.
     Pantone: Not known: as above. Use: grounds and light text.
-  - Leaf green 3C6E47. Role: accent. RGB 60/110/71. CMYK 45/0/35/57.
+  - Burnt orange C8682F. Role: accent. RGB 200/104/47. CMYK 0/48/76/22.
     Pantone: Not known: as above. Use: subscription items only.
-- Proportion: 60 cream, 30 black, 10 orange or green.
+- Proportion: 60 cream, 30 green, 10 black or orange.
 - Contrast (computed) [S1]:
   - Black on cream: 15.6:1. Rule: any size.
   - White on black: 17.9:1. Rule: any size.
+  - Cream on green: 11.4:1. Rule: any size.
   - Orange on cream: 3.3:1. Rule: large text 24 px or bigger, graphics.
-  - Cream on orange: 3.3:1. Rule: large text 24 px or bigger, graphics.
-- Banned pairs: orange text under 24 px, because it fails 4.5:1;
-  green beside orange without a neutral between, because they merge
-  for colour-blind viewers [S9].
+  - Orange on green: 3.4:1. Rule: large text 24 px or bigger, graphics.
+- Banned pairs: orange text under 24 px, because it fails 4.5:1; black
+  on green (1.4:1), because it cannot be read [S9].
 - CMYK basis: starting values from a plain conversion, to be proofed
   before any print run.
 

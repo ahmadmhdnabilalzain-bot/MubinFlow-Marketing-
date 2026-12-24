@@ -437,9 +437,9 @@
   ]},
   {"file":
    "rimal-brand-guidelines.md",
-   "hash":"9e5a55eeee",
+   "hash":"d187a0fd6d",
    "tags":[
-   "arabic","rule","roasted","assets","client","colour","every","shows"
+   "arabic","rule","roasted","assets","colour","every","shows","client"
   ],"sections":[
    [1,1,"Brand guidelines (brand-guidelines)"],
    [20,2,"Purpose and personality"],
@@ -1255,9 +1255,9 @@
   ]},
   {"file":
    "scope-and-automated-review.md",
-   "hash":"06549b47a8",
+   "hash":"4cf3b6c326",
    "tags":[
-   "line","person","reads","check","scope","second","foreign","reader"
+   "line","person","reads","check","second","foreign","reader","scope"
   ],"sections":[
    [1,1,"Scope and automated review: UAE only, and no second per…"],
    [5,2,"When to use it"],
@@ -1493,9 +1493,9 @@
  {"dir":"library/ambition","files":[
   {"file":
    "before-after-ideas.md",
-   "hash":"dc8463f7c4",
+   "hash":"977a6ab424",
    "tags":[
-   "picture","pass","second","real","date","every","wording","face"
+   "picture","pass","second","real","every","date","wording","face"
   ],"sections":[
    [1,1,"Before and after: twelve creative ideas for UAE busines…"],
    [25,2,"1. Dermatology clinic (Sahaab)"],
@@ -1514,7 +1514,7 @@
   ]},
   {"file":
    "direction-self-check.md",
-   "hash":"7a0bb2baa8",
+   "hash":"ce2b947e78",
    "tags":[
    "five","route","test","questions","claim","company","idea","note"
   ],"sections":[

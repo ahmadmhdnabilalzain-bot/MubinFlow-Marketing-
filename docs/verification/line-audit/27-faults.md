@@ -352,3 +352,8 @@ Line numbers are those of the text as read.
 - skills/graphic-designer/library/f1/rimal-share-sticker-email.md L63: was "the
   team cut a second hero variant to get under it."; now "a second hero variant
   was cut to get under it.". Why: no staff, no human team claimed.
+
+## Lead rulings after reading-7
+
+- skills/graphic-designer/examples/fujairah-dive-leads.md daily iOS figures did
+  not add to the total and halved days before the fault; sums mended.

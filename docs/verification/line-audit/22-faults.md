@@ -563,3 +563,12 @@ Line numbers are those of the text as read.
   export design..."; now "([rights](playbooks/rights-clearance.md)). Canva's
   image generator". Why: contradicts L14 "The agents hold none of these
   programs"; no design-program connection.
+
+## Lead rulings after reading-7
+
+- skills/creative-director/frameworks/scope-and-automated-review.md another
+  country was declined; now one kind line and the UAE part goes on.
+- skills/creative-director/library/ambition/before-after-ideas.md the sample
+  line followed a known company line; now our own words.
+- skills/creative-director/library/ambition/direction-self-check.md floor of
+  seven of ten; now nine of ten, 90 of 100 (4uc).

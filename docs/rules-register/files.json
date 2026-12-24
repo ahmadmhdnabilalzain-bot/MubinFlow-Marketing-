@@ -51591,7 +51591,7 @@
   },
   {
    "id": "skills/business-kit-designer/playbooks/open-the-kit-job.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "logo-and-identity",
    "words": [
     "never invent a mark. ⏎ first date the client must act. ",
@@ -61702,8 +61702,8 @@
    "kinds": "all",
    "words": [
     "- Banned pairs: orange text under 24 px, because it fails ",
-    "4.5:1; ⏎ Arabic; do not mirror numbers, charts or the logo ",
-    "[S8]. Safe zones:"
+    "4.5:1; black ⏎ Arabic; do not mirror numbers, charts or ",
+    "the logo [S8]. Safe zones:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -104244,11 +104244,12 @@
   },
   {
    "id": "skills/uae-market/tone-imagery.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
-    "with a younger audience; never on religion, nationality or ",
-    "gender, ⏎ and never in Ramadan daytime imagery."
+    "- Use \"Ramadan Kareem\" once the month is announced, never ",
+    "before; \"Eid Mubarak\" ⏎ with a younger audience; never on ",
+    "religion, nationality or gender,"
    ],
    "check": "review",
    "reasonKey": "guidance",

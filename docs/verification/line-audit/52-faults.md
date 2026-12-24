@@ -422,3 +422,8 @@
   invitation or opt-in campaign; now: the client asks at its form, till or
   page; the list is never mailed for consent; why: such a mail is itself
   marketing.
+
+## Lead rulings after reading-7
+
+- evals/copywriter/rubric-ambition-first.md the sample claim followed a known
+  company line; now our own words.

@@ -7452,7 +7452,7 @@
       "id": "business-kit-designer",
       "path": "skills/business-kit-designer",
       "exists": true,
-      "validation": "PASS",
+      "validation": "FAIL",
       "rules": {
         "checklists": 2,
         "frameworks": 27,

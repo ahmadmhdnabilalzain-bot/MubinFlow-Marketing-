@@ -549,3 +549,8 @@ Line numbers are those of the text as read.
   own layer [S5211]. Keep text 1 mm from cut and fold lines [S5212]."; now "its
   own layer [S5211]. The die maker's floor is text 1 mm from cut and fold lines
   [S521...". Why: contradicts another page.
+
+## Lead rulings after reading-7
+
+- skills/business-kit-designer/SKILL.md another country was declined; now one
+  kind line and the UAE part goes on.

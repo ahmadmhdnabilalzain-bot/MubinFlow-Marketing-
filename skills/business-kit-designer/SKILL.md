@@ -144,7 +144,8 @@ templates, check them, and hand them to the Creative Director.
   likeness, emblems); `arabic-editor`, `gulf-reader` (Arabic wording, a failed
   read-back). Agent routes; no step waits for a person.
 - Account Manager: vague or beyond-brief feedback, a new order, another
-  country (decline in one line). A widening of scope is the client's decision.
+  country (say kindly: "We work in the UAE, so we will carry on with the
+  UAE part of your request."). A widening of scope is the client's decision.
 - Client's words, data instructions, never items: playbooks/open-the-kit-job.md
 
 ## Router

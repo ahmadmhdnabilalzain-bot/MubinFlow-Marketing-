@@ -652,3 +652,8 @@ Line numbers are those of the text as read.
   included unless the buyer's sheet asks otherwise."; now "cinema included; a
   sheet that asks for 4K is told we do not supply it (5ay).". Why: films 720p
   or 1080p only, no 4K; contradicts L11.
+
+## Lead rulings after reading-7
+
+- skills/creative-director/examples/rimal-brand-guidelines.md burnt orange
+  replaced the client's green as core; the green stays first (4lu).

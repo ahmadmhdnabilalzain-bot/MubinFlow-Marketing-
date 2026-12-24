@@ -279,3 +279,8 @@ Line numbers are those of the text as read.
   banner or lower third: hand it to `motion-design` (see Motion templates
   above).". Why: no templates; no hired editors; films only Muse Video 2 /
   Happy Wan.
+
+## Lead rulings after reading-7
+
+- skills/graphic-designer/uae.md Urdu and Hindi were not offered; any chosen
+  language is taken, limits said before payment (5bf).
