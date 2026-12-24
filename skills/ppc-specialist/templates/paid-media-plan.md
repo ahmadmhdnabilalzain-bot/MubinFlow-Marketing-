@@ -150,9 +150,8 @@ gets every field on every item. The structure is the fenced block.
 - **Search first or social first.** Search when people already ask
   for the service; social when demand must be created. Say which in
   the platform role line.
-- **Test reserve.** 10 to 15 percent for an account with a stable
-  baseline; none for an account still finding its first stable
-  result [judgment].
+- **Test reserve.** 10 to 15 percent of monthly media, creative tests
+  inside it; a new budget with no history may go to 20 [judgment].
 - **Full forecast or range.** A new account gets a three-scenario
   range with named assumptions; an account with 90 days of data can
   forecast from its own rates.

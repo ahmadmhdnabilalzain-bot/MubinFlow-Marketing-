@@ -53,7 +53,7 @@ playbook covers the build phases between.
 
 - Entry: staging complete, internal test passed, test accounts ready.
 - Cases: 15 to 30 written steps for the main journeys: find the page,
-  read in Arabic and English, fill the form, pay or book, receive the
+  read in each chosen language, fill the form, pay or book, receive the
   confirmation, reach the thank-you page where the tag fires. Each
   has an expected result.
 - Who: the client's named testers, on their own phones and laptops;
