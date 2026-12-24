@@ -743,7 +743,7 @@
   ]},
   {"file":
    "marsa-sky-and-extension.md",
-   "hash":"7f3a92fb95",
+   "hash":"2e46019eac",
    "tags":[
    "boats","cards","frame","hour","marina","blue","camera","extension"
   ],"sections":[
@@ -846,17 +846,17 @@
   ]},
   {"file":
    "set-extension.md",
-   "hash":"3018b5b30e",
+   "hash":"377f1838dd",
    "tags":[
-   "building","painting","camera","card","frameworks","plate","match",
-   "projection"
+   "building","painting","camera","card","frameworks","plate","generated",
+   "match"
   ],"sections":[
    [1,1,"Set extension, sky replacement, matte painting"],
    [13,2,"When to use"],
    [20,2,"Sky replacement"],
-   [46,2,"Set extension"],
-   [62,2,"Matte painting and projection"],
-   [79,2,"Choosing"]
+   [47,2,"Set extension"],
+   [63,2,"Matte painting and projection"],
+   [80,2,"Choosing"]
   ]},
   {"file":
    "tools-fusion.md",

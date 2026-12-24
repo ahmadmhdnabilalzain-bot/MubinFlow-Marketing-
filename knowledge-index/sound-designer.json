@@ -17,14 +17,14 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"9569b2bbab",
+   "hash":"725c80bb6c",
    "tags":[
-   "rounds","client","hours","never","work","director","owner","refund"
+   "rounds","client","hours","counted","never","work","director","owner"
   ],"sections":[
    [1,1,"Owner terms for sound work"],
    [13,2,"The terms"],
    [40,2,"For sound"],
-   [58,2,"Worked case (invented)"]
+   [59,2,"Worked case (invented)"]
   ]},
   {"file":
    "sources.md",
@@ -1266,7 +1266,7 @@
   ]},
   {"file":
    "music-clearance-request.md",
-   "hash":"cf3c4615fd",
+   "hash":"3583efac5f",
    "tags":[
    "licence","music","track","library","online","master","reply","tier"
   ],"sections":[
@@ -1277,8 +1277,8 @@
    [94,2,"Commercial library lists per platform"],
    [102,2,"Choosing"],
    [121,2,"Decision points"],
-   [130,2,"Failure modes"],
-   [139,2,"Hand-in check"]
+   [131,2,"Failure modes"],
+   [140,2,"Hand-in check"]
   ]},
   {"file":
    "music-for-the-piece.md",

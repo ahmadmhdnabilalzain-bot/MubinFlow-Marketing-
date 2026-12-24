@@ -824,43 +824,43 @@
  "segments": {
   "website/studies": {
    "files": 2822,
-   "bytes": 15637645
+   "bytes": 15637783
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11194294
+   "bytes": 11194364
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12873189
+   "bytes": 12873327
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13836775
+   "bytes": 13836913
   },
   "website/craft": {
    "files": 1723,
-   "bytes": 11248111
+   "bytes": 11248234
   },
   "logo-and-identity/craft": {
    "files": 899,
-   "bytes": 6122065
+   "bytes": 6122057
   },
   "social-content/craft": {
    "files": 1595,
-   "bytes": 10502051
+   "bytes": 10502174
   },
   "seo-geo/craft": {
    "files": 944,
-   "bytes": 6562390
+   "bytes": 6562382
   },
   "social-campaigns/craft": {
    "files": 1692,
-   "bytes": 11147922
+   "bytes": 11148045
   },
   "ugc-photo-video/craft": {
    "files": 1494,
-   "bytes": 10145769
+   "bytes": 10145892
   },
   "website/order-steps": {
    "files": 61,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5424325
+   "bytes": 5424463
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4487544
+   "bytes": 4487614
   },
   "social-content/rules": {
    "files": 32,
@@ -18384,9 +18384,9 @@
       "marsa-sky-and-extension.md": [
        "Example: Marsa Charters, sky and marina extension",
        "Verified: 2026-12-14",
-       "ffe7f9ade63510b2",
+       "02c29c71b6dd2bf8",
        "studies",
-       3758
+       3765
       ],
       "matte-craft-2.md": [
        "Matte craft 2: despill, core and edge, roto, ha...",
@@ -18433,9 +18433,9 @@
       "set-extension.md": [
        "Set extension, sky replacement, matte painting",
        "Verified: 2026-12-14",
-       "bb6f1075fac109a3",
+       "408505850c5a13cc",
        "studies",
-       4243
+       4304
       ],
       "tools-fusion.md": [
        "Fusion in DaVinci Resolve (free), node reference",
@@ -19486,9 +19486,9 @@
       "defend-and-concede.md": [
        "Playbook: presenting, defending and taking feed...",
        "Verified: 2026-12-14",
-       "406c8c01dda27e04",
+       "ed72ff894f14e736",
        "studies",
-       3709
+       3725
       ],
       "email-craft.md": [
        "Email craft: subject lines, preview text and se...",
@@ -21104,9 +21104,9 @@
       "cgi-vfx-direction.md": [
        "Framework: 3D, CGI and VFX direction",
        "Verified: 2026-12-14",
-       "b4795d194d2829fa",
+       "7e8c6a1e5b37e5cb",
        "studies",
-       4140
+       4194
       ],
       "effectiveness-case.md": [
        "Playbook: building an effectiveness case",
@@ -33348,9 +33348,9 @@
       "drawn-and-paper.md": [
        "Styles: hand-drawn, paper and print",
        "Read when the piece should look made by hand or...",
-       "16f92536d2ddefba",
+       "8879c2f3cde741cd",
        "craft",
-       4483
+       4475
       ],
       "flat-and-line.md": [
        "Styles: flat, line and geometry",
@@ -40984,9 +40984,9 @@
     "owner-terms.md": [
      "Owner terms for sound work",
      "Verified: 2026-12-13",
-     "321c66463a39ee2d",
+     "2b90ef11a4d46966",
      "craft",
-     3350
+     3432
     ],
     "playbooks": {
      "brand-sound-system.md": [
@@ -41090,9 +41090,9 @@
      "music-clearance-request.md": [
       "Music clearance request",
       "Verified: 2026-12-10",
-      "ba60e7ea9001672b",
+      "0b9dd9f9ef875f66",
       "craft",
-      7098
+      7147
      ],
      "music-for-the-piece.md": [
       "Music for the piece",
