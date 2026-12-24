@@ -37522,9 +37522,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3480",
+   "id": "org/knowledge-map.json:3456",
    "file": "org/knowledge-map.json",
-   "line": 3480,
+   "line": 3456,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -37537,9 +37537,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3484",
+   "id": "org/knowledge-map.json:3460",
    "file": "org/knowledge-map.json",
-   "line": 3484,
+   "line": 3460,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -37552,9 +37552,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3488",
+   "id": "org/knowledge-map.json:3464",
    "file": "org/knowledge-map.json",
-   "line": 3488,
+   "line": 3464,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -37567,9 +37567,9 @@
    ]
   },
   {
-   "id": "org/knowledge-map.json:3492",
+   "id": "org/knowledge-map.json:3468",
    "file": "org/knowledge-map.json",
-   "line": 3492,
+   "line": 3468,
    "words": [
     "\"why\": \"selling prices: read by the engine, never by a ",
     "maker\""
@@ -40923,9 +40923,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:23",
+   "id": "org/ledger-supersedes.json:25",
    "file": "org/ledger-supersedes.json",
-   "line": 23,
+   "line": 25,
    "words": [
     "\"never (generate|make)[^.]*\\\\b4 ?k\\\\b[^.]*request\""
    ],
@@ -40937,9 +40937,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:242",
+   "id": "org/ledger-supersedes.json:244",
    "file": "org/ledger-supersedes.json",
-   "line": 242,
+   "line": 244,
    "words": [
     "\"why\": \"we give guidance and never run the site\","
    ],
@@ -40951,9 +40951,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:259",
+   "id": "org/ledger-supersedes.json:261",
    "file": "org/ledger-supersedes.json",
-   "line": 259,
+   "line": 261,
    "words": [
     "\"To finish quickly, run more sessions in parallel; never ",
     "the speed\","
@@ -40966,9 +40966,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:321",
+   "id": "org/ledger-supersedes.json:323",
    "file": "org/ledger-supersedes.json",
-   "line": 321,
+   "line": 323,
    "words": [
     "\"why\": \"the agency never hosts a client site\""
    ],
@@ -40980,9 +40980,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:408",
+   "id": "org/ledger-supersedes.json:410",
    "file": "org/ledger-supersedes.json",
-   "line": 408,
+   "line": 410,
    "words": [
     "\"at most 6\","
    ],
@@ -40994,9 +40994,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:414",
+   "id": "org/ledger-supersedes.json:416",
    "file": "org/ledger-supersedes.json",
-   "line": 414,
+   "line": 416,
    "words": [
     "\"minutes, sooner only when one reports; a worker reads its ",
     "brief,\","
@@ -41009,9 +41009,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:801",
+   "id": "org/ledger-supersedes.json:803",
    "file": "org/ledger-supersedes.json",
-   "line": 801,
+   "line": 803,
    "words": [
     "\"why\": \"card path; we never deploy\""
    ],
@@ -41023,9 +41023,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:814",
+   "id": "org/ledger-supersedes.json:816",
    "file": "org/ledger-supersedes.json",
-   "line": 814,
+   "line": 816,
    "words": [
     "\"why\": \"paid before concepts; we never deploy\""
    ],
@@ -41037,9 +41037,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:838",
+   "id": "org/ledger-supersedes.json:840",
    "file": "org/ledger-supersedes.json",
-   "line": 838,
+   "line": 840,
    "words": [
     "\"test of a movement that kept results do not settle ",
     "(5ax).\""
@@ -41052,9 +41052,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:914",
+   "id": "org/ledger-supersedes.json:916",
    "file": "org/ledger-supersedes.json",
-   "line": 914,
+   "line": 916,
    "words": [
     "\"never copied\","
    ],
@@ -41066,9 +41066,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:947",
+   "id": "org/ledger-supersedes.json:949",
    "file": "org/ledger-supersedes.json",
-   "line": 947,
+   "line": 949,
    "words": [
     "\"black (is )?banned\""
    ],
@@ -41080,9 +41080,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:951",
+   "id": "org/ledger-supersedes.json:953",
    "file": "org/ledger-supersedes.json",
-   "line": 951,
+   "line": 953,
    "words": [
     "\"The owner's 200 banned patterns are added to the ",
     "agents'\","
@@ -41095,9 +41095,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:1107",
+   "id": "org/ledger-supersedes.json:1109",
    "file": "org/ledger-supersedes.json",
-   "line": 1107,
+   "line": 1109,
    "words": [
     "\"solution for business sectors), the Vision section (an ",
     "aim, never\","
@@ -41110,9 +41110,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:1110",
+   "id": "org/ledger-supersedes.json:1112",
    "file": "org/ledger-supersedes.json",
-   "line": 1110,
+   "line": 1112,
    "words": [
     "\"says and never named on the site.\""
    ],
@@ -41124,9 +41124,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:1120",
+   "id": "org/ledger-supersedes.json:1122",
    "file": "org/ledger-supersedes.json",
-   "line": 1120,
+   "line": 1122,
    "words": [
     "\"why\": \"a missing guide never stops an order\""
    ],
@@ -41138,9 +41138,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:1224",
+   "id": "org/ledger-supersedes.json:1226",
    "file": "org/ledger-supersedes.json",
-   "line": 1224,
+   "line": 1226,
    "words": [
     "\"replies to comments only if the client says yes\""
    ],
@@ -41152,9 +41152,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:1230",
+   "id": "org/ledger-supersedes.json:1232",
    "file": "org/ledger-supersedes.json",
-   "line": 1230,
+   "line": 1232,
    "words": [
     "\"never answer those chats. In the ads service, reply to ",
     "comments\","
@@ -41167,9 +41167,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:1263",
+   "id": "org/ledger-supersedes.json:1265",
    "file": "org/ledger-supersedes.json",
-   "line": 1263,
+   "line": 1265,
    "words": [
     "\"needs. Show permit numbers as given, never as a ",
     "compliance claim;\","
@@ -41182,9 +41182,9 @@
    ]
   },
   {
-   "id": "org/ledger-supersedes.json:1318",
+   "id": "org/ledger-supersedes.json:1320",
    "file": "org/ledger-supersedes.json",
-   "line": 1318,
+   "line": 1320,
    "words": [
     "\"only if that fails.\""
    ],
