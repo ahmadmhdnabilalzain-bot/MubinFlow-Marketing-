@@ -2,12 +2,6 @@
 
 Part 5 of 9.
 
-#### `recommendation`
-Performed by: the client.
-Gesture: choose.
-Choose a package; it approves the plan behind it.
-Documents: agency-recommendation.
-
 #### `setup`
 Performed by: the client.
 Gesture: confirm.
@@ -286,3 +280,8 @@ Holds when in scope: search-optimisation.
 Row: agency-recommendation needs assessment-paid (signed-off).
 When: the client bought paid.
 Holds when in scope: paid, paid-social, paid-search.
+
+#### `assessment-conversion-sold`
+Row: agency-recommendation needs assessment-conversion (signed-off).
+When: the client bought conversion.
+Holds when in scope: conversion.

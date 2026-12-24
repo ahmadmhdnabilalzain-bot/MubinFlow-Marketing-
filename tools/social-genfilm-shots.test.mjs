@@ -130,11 +130,38 @@ test('no cap refusal; every paid call is counted first', async () => {
   assert.ok(calls.some((c) => c.what.includes('test take')));
   assert.ok(calls.some((c) => c.what === 'shot s2'));
   assert.ok(calls.length >= 3);
-  assert.ok(calls.every((c) => c.usd > 0));
+  assert.ok(calls.filter((c) => !c.what.startsWith('voice'))
+    .every((c) => c.usd > 0));
+  assert.ok(calls.some((c) => c.what === 'voice'));
+  assert.equal(r.paidCalls.length, calls.length);
 });
 
 test('the film file is under 300 lines', () => {
   const lines = (f) => fs.readFileSync(new URL(f, import.meta.url), 'utf8')
     .split('\n').length;
   assert.ok(lines('./lib/social-genfilm.mjs') <= 300);
+});
+
+test('no shot is left that nothing can back', async () => {
+  const list = textList(tmp());
+  // s1 names the model the judge does not pick; s2 is another framing
+  Object.assign(list.shotList[0], { person: true, model: 'happy_wan',
+    framing: 'medium' });
+  Object.assign(list.shotList[1], { person: true, framing: 'medium' });
+  list.shotList.push({ ...list.shotList[1], shot: 's3', hardest: false,
+    framing: 'close-up', blender: { none: 'locked' } });
+  const film = { ...FILM, shots: [...FILM.shots, { scene: 'A hand sets a '
+    + 'loaf on the counter', seconds: 4 }] };
+  const { r, real, made, shots } = await make({ list, film,
+    doors: { verdict: () => ({ pass: true, judged: 'ok',
+      moreReal: 'muse_video_2_0' }) } });
+  assert.equal(r.error, undefined);
+  assert.equal(real.length, 3);
+  assert.equal(made.shotList[0].model, 'muse_video_2_0');
+  assert.match(made.shotList[0].reason, /test take/);
+  assert.equal(made.testTake.length, 2);
+  assert.equal(shots.filter((s) => String(s.shot) === 'test2').length, 2);
+  // a take that passed is not told back as a refusal
+  assert.ok(shots.filter((s) => s.shot === 'test2').every((s) =>
+    !s.prompt.includes('refused')));
 });

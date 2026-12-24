@@ -228,14 +228,6 @@
   12.30 pm and 3 pm from 15 June to 15 September every year"
   (Ministerial Resolution No. 44 of 2022, as the page cites it)
 
-## S33
-- title: Work permits
-- publisher: UAE Government portal (u.ae)
-- url: https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/work-permits
-- published: 2026-10-19
-- retrieved: 2026-12-06
-- tier: P
-- supports: work permit; working without permit is illegal
 ## S34
 - title: Tax invoices (VAT guide)
 - publisher: UAE Federal Tax Authority
@@ -450,14 +442,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: definition of recovery point objective
-## S60
-- title: Working for two employers at one time
-- publisher: UAE Government portal (u.ae)
-- url: https://u.ae/en/information-and-services/jobs/Workplace-regulations/working-for-two-employers-at-one-time
-- published: 2026-10-16
-- retrieved: 2026-12-06
-- tier: P
-- supports: part-time permit; fines for employing without permit
 ## S61
 - title: Corporate tax
 - publisher: UAE Government portal (u.ae)
@@ -470,20 +454,6 @@
   financial year that starts on or after 1 June 2023"; "0 per cent for
   taxable income up to AED 375,000"; "9 per cent for taxable income
   above AED 375,000"
-
-## S62
-- title: Payment of salaries and wages
-- publisher: UAE Government portal (u.ae)
-- url: https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/payment-of-wages
-- published: 2026-10-14
-- retrieved: 2026-12-06
-- tier: P
-- supports: Wage Protection System for registered employers
-  Re-read 2026-12-14, verbatim: "salaries for the previous month are
-  due on the first day of each Gregorian month. Employers must transfer
-  at least 85 per cent of the total wages due to their employees on
-  time (where lawful deductions apply)." (Ministerial Resolution No.
-  0340 of 2026, as the page cites it)
 
 ## S65
 - title: Pagination
@@ -541,14 +511,6 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: Decree-Law 45 of 2021: consent, rights, cross-border transfer
-## S72
-- title: End-of-service benefits for employees in the private sector
-- publisher: UAE Government portal (u.ae)
-- url: https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/end-of-service-benefits-for-employees-in-the-private-sector
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: gratuity after one year; 21 and 30 days; two-year cap; 14 days
 ## S73
 - title: Terminating employment contracts and arbitrary dismissal
 - publisher: UAE Government portal (u.ae)
@@ -581,14 +543,6 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: Emiratisation: 50 or more staff; 2 per cent a year; contributions
-## S77
-- title: Involuntary Loss of Employment insurance scheme
-- publisher: ILOE (Ministry of Human Resources and Emiratisation scheme)
-- url: https://iloe.ae/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: scheme for private-sector staff with a work permit; premium tiers
 ## S78
 - title: Corporate Tax in the UAE
 - publisher: UAE Ministry of Finance
@@ -701,16 +655,6 @@
 - retrieved: 2026-12-11
 - tier: P
 - supports: a timeout does not prove no side effect; idempotent retries; jitter
-## S6702
-- title: Payment of wages
-- publisher: UAE Government portal (u.ae)
-- url: https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/payment-of-wages
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: salaries for the previous month due on the first day of each
-  Gregorian month; at least 85 per cent of wages due must be transferred on
-  time; staged measures after the due date
 ## S6703
 - title: restic README
 - publisher: restic project (GitHub)

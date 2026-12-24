@@ -9,7 +9,7 @@ export const inScope = (names = []) => [...new Set(
   Array.isArray(names) ? names : [])];
 
 /** The answer the signed chat intake holds to the language question. */
-function intakeAnswer(order) {
+export function intakeAnswer(order) {
   if (order?.intake?.kind !== 'chat' || !order.intake.file) return '';
   const intake = JSON.parse(fs.readFileSync(order.intake.file, 'utf8'));
   const l = intake.floor?.language;
@@ -24,3 +24,21 @@ export function answeredLanguages(order) {
   const answer = intakeAnswer(order);
   return WORDS.filter(([, re]) => re.test(answer)).map(([c]) => c);
 }
+
+// LEDGER 5bf: we build English and Arabic. A language the client names
+// beyond them is told so before payment: not dropped, none added.
+const UNBUILT = [['French', /french|fran[cç]ais|فرنسي/i],
+  ['Hindi', /hindi|هندي/i], ['Urdu', /urdu|أردو|اردو/i],
+  ['Russian', /russian|روسي/i], ['German', /german|deutsch|ألماني/i],
+  ['Spanish', /spanish|espa[nñ]ol|إسباني|اسباني/i],
+  ['Chinese', /chinese|mandarin|صيني/i],
+  ['Persian', /persian|farsi|فارسي/i],
+  ['Tagalog', /tagalog|filipino/i], ['Malayalam', /malayalam/i],
+  ['Turkish', /turkish|تركي/i], ['Italian', /italian|إيطالي/i],
+  ['Portuguese', /portuguese|برتغالي/i], ['Korean', /korean|كوري/i],
+  ['Japanese', /japanese|ياباني/i], ['Bengali', /bengali|bangla/i],
+  ['Tamil', /tamil/i]];
+
+/** The languages an answer names that no site of ours is built in. */
+export const unbuiltLanguages = (answer) => UNBUILT
+  .filter(([, re]) => re.test(String(answer ?? ''))).map(([name]) => name);

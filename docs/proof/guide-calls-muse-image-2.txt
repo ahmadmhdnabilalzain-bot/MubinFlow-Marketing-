@@ -1,4 +1,4 @@
-== call: draft, 26021 characters
+== call: draft, 27681 characters
 craft pages: skills/generation-specialist/frameworks/picture-prompt-anatomy.md
   skills/generation-specialist/playbooks/picture-prompt.md
   skills/generation-specialist/frameworks/picture-lessons.md
@@ -8,7 +8,7 @@ craft pages: skills/generation-specialist/frameworks/picture-prompt-anatomy.md
   docs/standards/ui-bans-2.md
 whole docs/benchmarks/makers/picture-muse-image-2.md: yes
 whole docs/benchmarks/makers/picture-muse-image-2-road.md: yes
-== call: review, 22904 characters
+== call: review, 24564 characters
 craft pages: docs/benchmarks/makers/picture-muse-image-2.md
   docs/benchmarks/makers/picture-muse-image-2-road.md
   skills/media-generation/judging.md
@@ -17,7 +17,7 @@ craft pages: docs/benchmarks/makers/picture-muse-image-2.md
   skills/generation-specialist/frameworks/fault-causes-pictures.md
 whole docs/benchmarks/makers/picture-muse-image-2.md: yes
 whole docs/benchmarks/makers/picture-muse-image-2-road.md: yes
-== call: adjust, 26123 characters
+== call: adjust, 27783 characters
 craft pages: skills/generation-specialist/frameworks/picture-prompt-anatomy.md
   skills/generation-specialist/playbooks/picture-prompt.md
   skills/generation-specialist/frameworks/picture-lessons.md
@@ -33,26 +33,27 @@ whole docs/benchmarks/makers/picture-muse-image-2-road.md: yes
 Meta's image skill, guide and recipes, read 2026-12-24, in our words.
 Fields: [picture-muse-image-2-road.md](picture-muse-image-2-road.md).
 
+## The owner's word first
+
+Where the maker differs or is silent, these lines hold.
+
+- Owner: 5bd: letters are code. Do not ask Muse for words in a piece we
+  make: leave a clean zone and lay the words on, though the maker renders
+  lettering.
+- Owner: 5ay: no 4k for a screen piece; 4k only where print needs it.
+- Owner: 5be: a logo symbol is made from a written idea with no letters,
+  then made a clean vector master.
+- Owner: dress: no generated person wears the Emirati national dress or
+  is shown as Emirati.
+- Owner: 4cq: a real person or a client's product is shown from their own
+  photograph; generate the scene around it.
+
 ## Writing
 
 - Official: describe subject, setting, style and framing; put every word
-  that must appear in quotes.
-- Official: for a ratio that only suits, say it in words; for a fixed
-  ratio or size, set it as a field.
-- Official: keep an illustrated or animated subject in its own style; the
-  photo method below is for stills meant to look shot, and for frames a
-  film starts from.
-
-## Realistic photographs
-
-- Official: keep the asked subject, genre, mood and strength; build
-  around the main subject or action.
-- Official: a flexible order: shot, scene, physical evidence, context,
-  finish.
-- Official: name the photographic genre first, then viewpoint, distance,
-  framing and light; describe what they do, not a
+  
 == the same job as an edit
-== call: draft, 18261 characters
+== call: draft, 19947 characters
 craft pages: skills/media-generation/still-requests.md
   docs/benchmarks/makers/picture-muse-image-2.md
   docs/benchmarks/makers/picture-muse-image-2-road.md
@@ -60,7 +61,7 @@ craft pages: skills/media-generation/still-requests.md
   skills/graphic-designer/playbooks/ai-images.md
 whole docs/benchmarks/makers/picture-muse-image-2.md: yes
 whole docs/benchmarks/makers/picture-muse-image-2-road.md: yes
-== call: review, 22904 characters
+== call: review, 24564 characters
 craft pages: docs/benchmarks/makers/picture-muse-image-2.md
   docs/benchmarks/makers/picture-muse-image-2-road.md
   skills/media-generation/judging.md
@@ -69,7 +70,7 @@ craft pages: docs/benchmarks/makers/picture-muse-image-2.md
   skills/generation-specialist/frameworks/fault-causes-pictures.md
 whole docs/benchmarks/makers/picture-muse-image-2.md: yes
 whole docs/benchmarks/makers/picture-muse-image-2-road.md: yes
-== call: adjust, 18363 characters
+== call: adjust, 20049 characters
 craft pages: skills/media-generation/still-requests.md
   docs/benchmarks/makers/picture-muse-image-2.md
   docs/benchmarks/makers/picture-muse-image-2-road.md
@@ -83,23 +84,26 @@ whole docs/benchmarks/makers/picture-muse-image-2-road.md: yes
 Meta's image skill, guide and recipes, read 2026-12-24, in our words.
 Fields: [picture-muse-image-2-road.md](picture-muse-image-2-road.md).
 
+## The owner's word first
+
+Where the maker differs or is silent, these lines hold.
+
+- Owner: 5bd: letters are code. Do not ask Muse for words in a piece we
+  make: leave a clean zone and lay the words on, though the maker renders
+  lettering.
+- Owner: 5ay: no 4k for a screen piece; 4k only where print needs it.
+- Owner: 5be: a logo symbol is made from a written idea with no letters,
+  then made a clean vector master.
+- Owner: dress: no generated person wears the Emirati national dress or
+  is shown as Emirati.
+- Owner: 4cq: a real person or a client's product is shown from their own
+  photograph; generate the scene around it.
+
 ## Writing
 
 - Official: describe subject, setting, style and framing; put every word
-  that must appear in quotes.
-- Official: for a ratio that only suits, say it in words; for a fixed
-  ratio or size, set it as a field.
-- Official: keep an illustrated or animated subject in its own style; the
-  photo method below is for stills meant to look shot, and for frames a
-  film starts from.
-
-## Realistic photographs
-
-- Official: keep the asked subject, genre, mood and strength; build
-  around the main subject or action.
-- Official: a flexible order: shot, scene, physical evidence, context,
-  finish.
-- Official: name the photographic genre first, then viewpoint, distance,
-  framing and light; describe what they do, not a
+  
+== builder prompt: A product photograph for a feed advertisement. Soft window light from the left. A plain tin, centred in the lower half. It stands on a pale stone counter in a small bakery.
+== builder fields {"aspect_ratio":"4:5"}
 == fal plan {"endpoint":"meta/muse-image-2","model":"muse_image_2","fn":"generate","body":{"prompt":"A baker in a white apron","aspect_ratio":"4:5"},"cost":10000,"uploads":[]}
 == fal plan {"endpoint":"meta/muse-image-2/edit","model":"muse_image_2","fn":"edit","body":{"prompt":"A baker in a white apron","aspect_ratio":"4:5","image_urls":["https://example.com/a.png"]},"cost":10000,"uploads":[]}

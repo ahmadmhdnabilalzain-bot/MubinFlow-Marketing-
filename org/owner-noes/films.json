@@ -107,6 +107,24 @@
     "file": "packages/media-gen/tests/film-sizes.test.ts",
     "test": "no 4wf: refuses a 4K still"
    }
+  },
+  {
+   "id": "films-site-unapproved",
+   "no": "4xa",
+   "words": [
+    "no film paid for before its script is approved"
+   ],
+   "instead": [
+    "the script is shown and approved first"
+   ],
+   "block": {
+    "file": "tools/lib/website-motion-film.mjs",
+    "fn": "siteFilm"
+   },
+   "attempt": {
+    "file": "tools/website-motion-maker.test.mjs",
+    "test": "the film port asks the writer and uses the film road"
+   }
   }
  ]
 }

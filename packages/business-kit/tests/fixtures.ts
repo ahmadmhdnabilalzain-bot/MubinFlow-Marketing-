@@ -33,6 +33,7 @@ export const identity = parseIdentity({
 });
 
 export const rawSheet = {
+  languages: ["en", "ar"] as ("en" | "ar")[],
   sector: "contracting",
   legalName: { en: "Kuthban Contracting LLC", ar: "كثبان للمقاولات" },
   tradeName: { en: "Kuthban", ar: "كثبان" },

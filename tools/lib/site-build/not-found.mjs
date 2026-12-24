@@ -44,17 +44,20 @@ export function notFoundPage(ctx) {
   const style = [vars(ctx.theme), css('base.css'),
     ctx.systemCss ? oneScale(ctx.systemCss) : '', css('pages/frame.css'),
     css('not-found.css')].filter(Boolean).join('\n');
-  const both = ctx.languages.includes('ar')
-    ? `\n${part(ctx, 'ar', 'h2')}` : '';
-  const html = '<!doctype html>\n<html lang="en" dir="ltr">\n<head>\n'
-    + '<meta charset="utf-8">\n<meta name="viewport" '
+  const [first, second] = ctx.languages;
+  const both = second ? `\n${part(ctx, second, 'h2')}` : '';
+  const dir = first === 'ar' ? 'rtl' : 'ltr';
+  const title = first === 'en' ? 'Page not found'
+    : said(ctx.words, first, 'notFoundTitle') ?? '404';
+  const html = `<!doctype html>\n<html lang="${first}" dir="${dir}">\n`
+    + '<head>\n<meta charset="utf-8">\n<meta name="viewport" '
     + 'content="width=device-width,initial-scale=1">\n<meta name="robots" '
-    + `content="noindex">\n<title>Page not found | ${esc(ctx.brand)}`
+    + `content="noindex">\n<title>${esc(title)} | ${esc(ctx.brand)}`
     + `</title>\n<style>\n${style}\n</style>\n</head>\n`
     + `<body class="p-404">\n<a class="skip" href="#main">${
-      esc(ctx.words.en.skip)}</a>\n${header(page, 'en', ctx)}\n`
+      esc(ctx.words[first].skip)}</a>\n${header(page, first, ctx)}\n`
     + '<main id="main" class="nf">\n<p class="nf-code" aria-hidden="true">'
-    + `404</p>\n<div class="nf-both">\n${part(ctx, 'en', 'h1')}${both}\n`
-    + `</div>\n</main>\n${footer(page, 'en', ctx)}\n</body>\n</html>\n`;
+    + `404</p>\n<div class="nf-both">\n${part(ctx, first, 'h1')}${both}\n`
+    + `</div>\n</main>\n${footer(page, first, ctx)}\n</body>\n</html>\n`;
   return keepNames(html, ctx.names ?? []);
 }

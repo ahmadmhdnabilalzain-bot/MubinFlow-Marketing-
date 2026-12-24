@@ -38,7 +38,7 @@ describe("an act on the order the tick is working on", () => {
       host: { run: {}, ports: { notify: { put: async () => ({ ok: true }) },
         store: { get: async () => ({ ok: false }) } } } } as never;
     await startSearchOrder(records, "c1", "S1",
-      "https://client.example/", false);
+      "https://client.example/", false, undefined, ["en", "ar"]);
     await recordClientStep(records, "c1", "S1", "brief");
     await recordClientStep(records, "c1", "S1", "readback", "yes");
     await recordClientStep(records, "c1", "S1", "payment", "p1");

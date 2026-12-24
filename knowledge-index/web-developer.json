@@ -2945,22 +2945,22 @@
   ]},
   {"file":
    "cap-layoutsys.md",
-   "hash":"53c1f253d9",
+   "hash":"8f5432379b",
    "tags":[
    "lines","letter","width","glass","light","cursor","fonts","first"
   ],"sections":[
    [1,1,"Immersive hero: glass letter, big type, scroll flight"],
-   [13,2,"What it is"],
-   [22,2,"The letter from a real outline (the client's own mark o…"],
-   [38,2,"Glass and light"],
-   [59,2,"Spring tilt"],
-   [66,2,"Backdrop shader"],
-   [76,2,"The type"],
-   [105,2,"Scroll flight"],
-   [124,2,"Bar and cursor"],
-   [134,2,"Intro (1.8 s, one clock)"],
-   [143,2,"Phone and reduced motion"],
-   [159,2,"Pitfalls hit"]
+   [12,2,"What it is"],
+   [21,2,"The letter from a real outline (the client's own mark o…"],
+   [37,2,"Glass and light"],
+   [58,2,"Spring tilt"],
+   [65,2,"Backdrop shader"],
+   [75,2,"The type"],
+   [104,2,"Scroll flight"],
+   [123,2,"Bar and cursor"],
+   [133,2,"Intro (1.8 s, one clock)"],
+   [142,2,"Phone and reduced motion"],
+   [158,2,"Pitfalls hit"]
   ]},
   {"file":
    "cap-micro.md",

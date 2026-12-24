@@ -50,7 +50,7 @@ describe("a post that used up its tries", () => {
     const r = rig({ pieces: [piece({ approval: signed, publishAt: OLD,
       page: "/client/month/c1" })] });
     await r.tick("2026-12-21T06:00:00.000Z");
-    for (let attempt = 0; attempt < 3; attempt++) {
+    for (let attempt = 0; attempt < 2; attempt++) {
       await r.tick(`2026-12-21T07:0${attempt}:00.000Z`);
       r.queue.splice(0);
       await r.records.put("schedule-post", "demo-bakery/o1/s1", {
@@ -59,9 +59,9 @@ describe("a post that used up its tries", () => {
     }
     await r.tick("2026-12-21T08:00:00.000Z");
     const got = await r.records.list<{ link?: string }>("client-message");
-    const of = (n: number) => got.find((m) => m.key
-      === `demo-bakery/schedule/o1/held/s1/${n}`)?.value;
-    expect(of(3)?.link).toBe("/client/month/c1");
-    expect(of(1)?.link).toBeUndefined();
+    const of = (key: string) => got.find((m) => m.key
+      === `demo-bakery/schedule/o1/${key}`)?.value;
+    expect(of("yourself/s1")?.link).toBe("/client/month/c1");
+    expect(of("held/s1/1")?.link).toBeUndefined();
   });
 });

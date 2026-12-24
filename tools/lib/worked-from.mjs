@@ -29,9 +29,10 @@ export function claimsOf(said) {
 
 // four words in a row, or a figure with its neighbour
 const shows = (rule, work) => rule.some((w, i) =>
-  (i + 4 <= rule.length && work.includes(rule.slice(i, i + 4).join(" ")))
+  (i + 4 <= rule.length
+    && work.includes(` ${rule.slice(i, i + 4).join(" ")} `))
   || (/\d/.test(w) && i + 1 < rule.length
-    && work.includes(`${w} ${rule[i + 1]}`)));
+    && work.includes(` ${w} ${rule[i + 1]} `)));
 
 function judge(claim, root, sent, work) {
   if (!sent.has(claim.file)) return "not sent";
@@ -46,7 +47,7 @@ function judge(claim, root, sent, work) {
 export function checkClaims(claims, { root, carried, work }) {
   const sent = new Set([...(carried?.whole ?? []),
     ...Object.keys(carried?.part ?? {})]);
-  const written = wordsOf(work).join(" ");
+  const written = ` ${wordsOf(work).join(" ")} `;
   return claims.map((c) => {
     const is = judge(c, root, sent, written);
     return { file: c.file, is,
