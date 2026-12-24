@@ -73,7 +73,8 @@ Send these as a numbered list the person can follow on site.
 
 ## Judging footage the agent receives
 
-Reject a clip and ask for a re-shoot when: the subject is out of focus
+Reject a client's clip, and ask them for another file or generate the
+shot, when: the subject is out of focus
 at the key moment; faces are in shadow; speech is not intelligible
 without captions; the frame is horizontal when vertical was asked; the
 file is under about 1080p; the clip shows a person without a consent form on

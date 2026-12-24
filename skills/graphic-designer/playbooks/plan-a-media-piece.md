@@ -2,6 +2,9 @@
 
 Verified: 2026-12-11
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 The `film-producer` writes the `production-plan` for every media piece
 (film, motion, generated pictures, voice and sound): see
 `skills/film-producer/playbooks/write-the-production-plan.md`.

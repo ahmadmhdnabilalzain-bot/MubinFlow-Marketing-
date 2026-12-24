@@ -1,5 +1,8 @@
 # Cinematography: light
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 Read when planning or judging the light of a shot: where the shoot
 happens, what time, which window, which lamp, what to ask a client
 who has only a phone. The agent writes the light plan; a person sets
@@ -223,7 +226,7 @@ no shadow bars, and one colour of light.
 - Ratio in stops: 1:2 is one stop (the key twice the fill), 1:4 is two
   stops [S34]; a third of a stop is a small change, a full stop is
   clearly visible.
-- Practical lamps as design: a lamp, a pendant or a neon in the frame
+- Practical lamps as design: a lamp, a pendant or a lit sign in the frame
   is both light and set dressing; keep it dim, warm and out of the
   face's light, and dim it below the key. [judgment]
 - Backlight for steam, pour and dust: light from behind and slightly

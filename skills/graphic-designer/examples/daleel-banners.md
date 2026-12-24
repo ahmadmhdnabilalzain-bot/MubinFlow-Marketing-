@@ -52,16 +52,17 @@ The case is in the `creative-brief`; this document adds its own part.
 
 | Asset id | File name | Media type | Ratio, size |
 |----------|-----------|------------|-------------|
-| D1 | dal_c0420_img_300x250_en_v1.gif | image | 300x250 |
-| D1 | dal_c0420_img_728x90_en_v1.gif | image | 728x90 |
-| D1 | dal_c0420_img_160x600_en_v1.gif | image | 160x600 |
-| D1 | dal_c0420_img_320x50_en_v1.gif | image | 320x50 |
-| D1 | dal_c0420_img_300x250_ar_v1.gif | image | 300x250 |
-| D1 | dal_c0420_img_728x90_ar_v1.gif | image | 728x90 |
-| D1 | dal_c0420_img_160x600_ar_v1.gif | image | 160x600 |
-| D1 | dal_c0420_img_320x50_ar_v1.gif | image | 320x50 |
+| D1 | dal_c0420_img_300x250_en_v1.mp4 | video | 300x250 |
+| D1 | dal_c0420_img_728x90_en_v1.mp4 | video | 728x90 |
+| D1 | dal_c0420_img_160x600_en_v1.mp4 | video | 160x600 |
+| D1 | dal_c0420_img_320x50_en_v1.mp4 | video | 320x50 |
+| D1 | dal_c0420_img_300x250_ar_v1.mp4 | video | 300x250 |
+| D1 | dal_c0420_img_728x90_ar_v1.mp4 | video | 728x90 |
+| D1 | dal_c0420_img_160x600_ar_v1.mp4 | video | 160x600 |
+| D1 | dal_c0420_img_320x50_ar_v1.mp4 | video | 320x50 |
 
-- Format and weight: GIF, sRGB, 8 seconds played once; each file about
+- Format and weight: MP4 at 30 fps, sRGB, 8 seconds played once; each file
+  about
   a third under the network image cap in `platform-specs` [judgment];
   encoded with gifski, frame 3 is the static fallback.
 - Languages: English and Arabic.
@@ -110,7 +111,7 @@ Not applicable: one concept across sizes; no test in this set.
   2026-12-06; proof the Google Fonts licence page.
 - Icons and illustrations: Not applicable: the logo is the only mark,
   supplied by the client.
-- Music and footage: Not applicable: no sound, GIF only.
+- Music and footage: Not applicable: no sound, MP4 only.
 - Templates: Not applicable: no template used.
 - Smart-tool output: Not applicable: no AI imagery is used.
 

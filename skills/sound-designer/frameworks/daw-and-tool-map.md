@@ -16,7 +16,7 @@ the live app.
   The agent writes the stem list and a session spec; the client's engineer
   builds.
 - Logic Pro: music, scoring, a sonic logo, loops. The agent writes
-  the brief (generated music only once the plan allows client work);
+  the brief (never generated music for a client);
   only the client's engineer edits it.
 - Reaper: cheap, scriptable batch work, stems, renders. The agent
   writes a render spec; the client's engineer scripts.

@@ -2,6 +2,10 @@
 
 Verified: 2026-12-24
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Meta's present prompting page holds where it and the older cookbook
 disagree. Writers are handed one text, the whole guide
 (docs/benchmarks/makers/video-muse.md); this page is for reading.
@@ -27,10 +31,10 @@ Our own words throughout; no text is copied.
    A bare tag used as a noun is weaker. official
 5. One idea per clip. Keep the client's own wording rather than
    rewriting it hard; heavy rewrites make results worse. official
-6. Spoken lines go in quotes with the speaker named, each line once.
-   official. (Words the client needs said exactly use the recorded
-   voice, given as the audio reference, or go off screen; on-screen
-   words are laid on in the edit.)
+6. Never let the film model invent a speaking voice. A line said on
+   screen uses the recorded voice given as the audio reference, quoted
+   with the speaker named, once; otherwise it goes off screen.
+   (On-screen words are laid on in the edit.)
 7. Big motion and fast camera moves cost fine detail; a "static
    camera" on a sprint rarely holds. Match the camera to the action.
    official
@@ -94,8 +98,8 @@ All reported [S17837]: write how a real phone would film the moment;
 let the camera arrive a beat late; let a crowd react at slightly
 different moments; keep the product in use, not held up to the lens;
 let room noise sit over the speech and keep lines short; leave nothing
-to read. A made first frame is one way; try references only first, since
-a weak first frame spreads its faults. Look at two
+to read. Always give a made and checked first frame; redo a weak one before the
+clip, since its faults spread. Look at two
 frames a second for hands, faces and product before keeping a take.
 For client work add: no one claims a result or says they used the
 product (compliance pack).

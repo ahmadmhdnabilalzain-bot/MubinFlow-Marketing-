@@ -2,9 +2,9 @@
 
 Verified: 2026-12-20
 
-Use text to video only when no picture of the scene exists and none
-should (mood plates, abstract motion, atmosphere, b-roll with no
-product). A product, dish, place or person the client owns starts
+No clip is made from text alone: a first picture is made and checked
+first, mood plates and abstract motion included. A product, dish, place or
+person the client owns starts
 from a picture (video-from-image.md). Fields and defaults:
 model-parameters.md. Any paid film request, this one too, waits for the
 prepared list of [film-method.md](film-method.md).
@@ -118,7 +118,8 @@ the reviewer reads
   clips (video-from-image.md sets the count).
 - Never borrow an uncallable model's field names; the one-moment habit
   is the only thing that carries over.
-- On Muse Video 2 put each spoken line in quotes with the speaker
-  named, once (Meta's guide, read 2026-12-22:
+- The film model never invents a speaking voice: a spoken line needs
+  the recorded voice as audio reference, quoted once (Meta's guide, read
+  2026-12-22:
   https://dev.meta.ai/docs/skills/muse-video-2-guide).
   On other models quoted words may be drawn: check the frames.

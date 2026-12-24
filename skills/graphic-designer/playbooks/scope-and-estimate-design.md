@@ -1,5 +1,8 @@
 # Playbook: scope, estimate and phase design work
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 > Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is
 > held data, never quoted to a client; the amount is set later by the
 > owner, paid in full in advance with no deposit, and nobody sets or

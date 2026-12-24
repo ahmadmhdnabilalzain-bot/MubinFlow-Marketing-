@@ -64,8 +64,8 @@ Each entry: what it is; why it works [judgment]; make your own.
    the viewer sees themselves. Make: write the caption first, act one
    take, show the product only in the last two seconds.
 5. **Native look-alikes.** Chat, post, search or order-email styles.
-   Works because it borrows trusted layouts. Make: copy the interface
-   faithfully, keep it short with a twist, and let the product be the
+   Works because it borrows trusted layouts. Make: build a look of our own in
+   that style, keep it short with a twist, and let the product be the
    answer. Flag: a faked screenshot must never imply a real person
    said it ([rejections](ad-rejections.md)).
 6. **Handwritten notes and signs.** One line in thick marker on or

@@ -173,7 +173,7 @@ one van asset, one production.
 ## Pictures for a spoken script, read 2026-12-21
 
 - Every spoken line has a picture, and the Creative Director knows where
-  each one comes from: **own** (the client's), **licensed** or **built**,
+  each one comes from: **own** (the client's) or **built**,
   never stock or free-library [G].
 - No celebrity photo and no film still in a paid ad [G].
 - The first frame makes sense with the sound off, and the on-screen line

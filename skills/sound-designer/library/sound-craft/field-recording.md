@@ -77,14 +77,14 @@ medium distance, a wide stereo ambience, and 30 to 60 s of room tone.
 ## Choosing
 
 - Record when the sound is the hero (a pour, a hinge, a market) and a
-  person can reach it; take from a licensed library when it is a
+  person can reach it; generate it when it is a
   background; generate when it is a sketch.
 - Close and dry fits a hero effect or Foley; a wide stereo
   ambience fits a bed under a whole scene; neither fits a voice.
 - A phone recorder fits a quick reference or a scout; a field recorder
   with a good microphone fits anything that goes to air.
-- Ask for wild tracks when the client's own crew is shooting; otherwise
-  use a library or generated sound.
+- Ask for wild tracks when the client's own crew is shooting; otherwise use
+  generated sound.
 
 ## Worked example, invented
 

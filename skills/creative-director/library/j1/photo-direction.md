@@ -7,7 +7,7 @@ Verified: 2026-12-14
 
 ## When to use
 
-Use it when a brand needs stills shot, bought or generated and you must
+Use it when a brand needs the client's own or generated stills and you must
 brief the photographer, the stylist and the retoucher, or judge their
 work. It extends [imagery and motion](../../frameworks/imagery-motion.md)
 (five decisions) with the craft behind each decision. The photographer's

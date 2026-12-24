@@ -16,7 +16,7 @@ the example, in USD micros, and stand for the host's own estimate calls.
 
 The films' prepared lists, story to test take, are filed before any film
 request (`LEDGER.md` 5at) and are not shown here. The music bed
-(rr-music-1) is made only once the music plan for client work is in place
+(rr-music-1) is not made: generated music is closed for clients
 (`org/settled/README.md`); until then the film runs without music.
 
 ### Asset rr-still-1

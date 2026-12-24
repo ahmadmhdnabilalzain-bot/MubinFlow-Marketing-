@@ -2,6 +2,9 @@
 
 Verified: 2026-12-14
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 When you need X, read from the line of Y:
 - An element that must sit in 3D space: "Camera solve".
 - A phone, TV or monitor with new content: "Screen replacement".

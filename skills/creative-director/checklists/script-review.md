@@ -24,7 +24,7 @@ fails goes back; do not argue the rule. Then read it aloud once.
 5. **many-asks**: one ask and one place; no second ask in the lead or
    the body.
 6. **no-picture**: every lead and body line has a picture.
-7. **bad-picture-source**: every picture is own, licensed or built;
+7. **bad-picture-source**: every picture is the client's own or built by us;
    no stock picture, no celebrity photo, no film still.
 8. **onscreen-length**: every on-screen line is 4 to 6 words.
 9. **shape**: a piece that names a shape (ad, explainer, launch,

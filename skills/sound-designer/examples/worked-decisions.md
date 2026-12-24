@@ -19,8 +19,8 @@ whose posts need the regulator's approval before they run, and a
 sound's own words may not match an approved claim. Decision: decline,
 offer a cleared library track of the same tempo, 100 bpm. The decision
 and the reason are in the rights row. The clinic's medical director is
-not asked to clone her voice for a "quick voice-over": a clone needs her
-written consent for the clone and each use; she agreed to read the
+not asked to clone her voice for a "quick voice-over": no real person's
+voice is cloned. She agreed to read the
 three lines herself on a phone, and her own file is used.
 
 ## 3. One mix for broadcast and social (Tharwa Advisory)
