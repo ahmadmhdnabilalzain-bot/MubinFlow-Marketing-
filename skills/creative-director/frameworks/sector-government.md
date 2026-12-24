@@ -171,7 +171,7 @@ audiences at once: the public, and a chain of senior reviewers.
 - Creative that edits or recolours the entity's identity. Detect by
   overlaying the logo against the master file.
 - A "celebrating the nation" retail promotion; stop.
-- A leader's face as a hook or in an smart mock-up; stop and escalate.
+- A leader's face as a hook or in a smart mock-up; stop and escalate.
 - Pity framing of People of Determination; ask who was consulted.
 - Slang or a meme format that the entity head would not say aloud.
 - The deadline missed because one approver was never listed.
