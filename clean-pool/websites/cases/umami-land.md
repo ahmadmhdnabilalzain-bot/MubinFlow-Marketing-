@@ -98,5 +98,5 @@ Go further: show the hunt's clue on screen all the time, so a visitor who
 pauses does not forget what to look for, with card text large enough to read.
 Not ours:
 - A START gate that must be pressed before the world appears (B27).
-- Faint grey body text on the small cards (B11).
+- Tiny button labels on the cards (B11).
 - A speech bubble that must be closed on arrival in each land (B32).
