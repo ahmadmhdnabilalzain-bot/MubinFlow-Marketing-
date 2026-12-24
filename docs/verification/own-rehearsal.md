@@ -33,14 +33,14 @@ two-product run (US dollars, retries included). A new run may differ.
 
 | Stop | Test |
 |---|---|
-| A newer signed brief left the old documents and build standing | `brief-reopen` |
-| A product added after the concept got no screens or turn lines | `stage-screens` |
-| Screenshots the brief found missing still counted | `stage-screens` |
+| A newer brief left the old documents and build | `brief-reopen` |
+| A later product got no screens or turn lines | `stage-screens` |
+| Screenshots found missing still counted | `stage-screens` |
 | Footer links touched on a narrow phone | `site-footer-gap` |
 | A linked heading was too short to tap | `site-footer-gap` |
 | A lone app screen covered the button | `site-footer-gap` |
-| About dropped every filed picture if one product had none | `site-build-pages-about` |
-| Home dropped the section of a product with no filed story | `site-story-home` |
+| About dropped all pictures if one product had none | `site-build-pages-about` |
+| Home dropped a product with no filed story | `site-story-home` |
 
 ## Needed before the real run
 
