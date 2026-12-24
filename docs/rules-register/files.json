@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 15,
+   "rules": 16,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ after reading. Never say the pool is audited ",
-    "before it exits 0. Brief"
+    "(4zr). ⏎ Never say the pool is audited before the tool ",
+    "exits 0."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16991,7 +16991,7 @@
   },
   {
    "id": "org/settled/README.md",
-   "rules": 26,
+   "rules": 27,
    "kinds": "all",
    "words": [
     "authority, and the places that must agree. Where a pack, ",
