@@ -18,6 +18,8 @@ function line(text, family, size, colour, track, hit) {
   const el = document.createElement('div');
   el.className = 'line'; el.textContent = text;
   el.dir = /[\\u0600-\\u06ff]/.test(text) ? 'rtl' : 'ltr';
+  // an Arabic face reads smaller than a Latin one at the same size
+  if (el.dir === 'rtl') size *= 1.25;
   el.style.fontFamily = family; el.style.color = colour;
   el.style.letterSpacing = track / 1000 + 'em';
   // the space after the last letter would push the line off centre

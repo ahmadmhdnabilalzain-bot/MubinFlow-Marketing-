@@ -7,20 +7,25 @@ function drawFx(ctx, D, t, side) {
   const W = D.w, H = D.h, r = rnd(side === 'back' ? 7 : 31);
   const unit = Math.min(W, H);
   ctx.clearRect(0, 0, W, H);
-  if (side === 'back') {
-    for (let i = 0; i < 9; i++) {
-      const x = W * (0.2 + 0.6 * r()) + Math.sin(t * 0.7 + i) * unit * 0.04;
-      const y = D.cy + unit * (r() - 0.5) * 0.3 - t * unit * 0.015;
-      const rad = unit * (0.12 + 0.16 * r());
-      const g = ctx.createRadialGradient(x, y, 0, x, y, rad);
-      g.addColorStop(0, D.smoke + '1c'); g.addColorStop(1, D.smoke + '00');
-      ctx.fillStyle = g; ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
-    }
-    const fx = W * (0.1 + 0.8 * (t / D.seconds));
-    const g = ctx.createRadialGradient(fx, D.cy, 0, fx, D.cy, unit * 0.35);
-    g.addColorStop(0, D.accent + '55'); g.addColorStop(1, D.accent + '00');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // behind the title in full; in front faint, so the letters stay read
+  const back = side === 'back';
+  const puffs = back ? 9 : 3;
+  for (let i = 0; i < puffs; i++) {
+    const x = W * (0.2 + 0.6 * r()) + Math.sin(t * 0.7 + i) * unit * 0.04;
+    const y = D.cy + unit * (r() - 0.5) * 0.3 - t * unit * 0.015;
+    const rad = unit * (0.12 + 0.16 * r());
+    const g = ctx.createRadialGradient(x, y, 0, x, y, rad);
+    g.addColorStop(0, D.smoke + (back ? '1c' : '0c'));
+    g.addColorStop(1, D.smoke + '00');
+    ctx.fillStyle = g; ctx.fillRect(x - rad, y - rad, rad * 2, rad * 2);
   }
+  const share = 0.1 + 0.8 * (t / D.seconds);
+  const fx = W * (back ? share : 1 - share);
+  const reach = unit * (back ? 0.35 : 0.12);
+  const flare = ctx.createRadialGradient(fx, D.cy, 0, fx, D.cy, reach);
+  flare.addColorStop(0, D.accent + (back ? '55' : '2a'));
+  flare.addColorStop(1, D.accent + '00');
+  ctx.fillStyle = flare; ctx.fillRect(0, 0, W, H);
   const n = side === 'back' ? 90 : 36;
   for (let i = 0; i < n; i++) {
     const x0 = r() * W, y0 = D.cy + (r() - 0.4) * unit * 0.8;
