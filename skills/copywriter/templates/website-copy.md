@@ -4,7 +4,8 @@ Artifact id `website-copy`. Produced by the copywriter, reviewed by the
 Arabic editor (language) and the Gulf reader (cultural read only),
 signed off by the creative director. One document holds every page of
 one website, written from the signed `website-concept` and the
-`arabic-brand-sheet`. Arabic is Modern Standard Arabic, no dialect.
+`arabic-brand-sheet`. Arabic is formal Modern Standard Arabic; a
+dialect only if the client asked for it, recorded.
 Fill every field; write "Not known:" and how it will be found, or "Not
 applicable:" and why, rather than leave one empty.
 The client approves the copy and the senior agent approves the
@@ -32,7 +33,8 @@ release; nothing releases itself.
 - Concept: the idea of the signed `website-concept`, in one line.
 - Reader: one sentence: who, where, doing what.
 - Single action: one verb phrase the site is built to earn.
-- Arabic: register msa (no dialect); digits western | arabic-indic as
+- Arabic: register msa (dialect only if asked); digits western |
+  arabic-indic as
   the `arabic-brand-sheet` says; the form of address and why.
 
 ## Pages
@@ -44,8 +46,8 @@ release; nothing releases itself.
 - Arabic: the final words in Modern Standard Arabic, with an English
   gloss in brackets after each paragraph.
 - Calls to action: label in English and in Arabic, and the destination.
-- SEO title and description: English and Arabic; title up to 60
-  characters, description up to 160.
+- SEO title and description: English and Arabic; house limits: title 55
+  to 60 characters, description 150 to 155.
 - Evidence: the id of every claim the page makes, from the Claims list;
   "none" for a page that makes no claim.
 
@@ -86,7 +88,7 @@ release; nothing releases itself.
 
 ## Notes on filling it in
 
-- A page with no Arabic, or Arabic in a dialect, is returned by the
+- A page with no Arabic, or in a dialect not asked for, is returned by the
   Arabic editor; the Gulf reader reads only for culture and tone.
 - An empty Claims list on copy that contains any number or price fails
   review. Every claim a page makes has a row and an id.

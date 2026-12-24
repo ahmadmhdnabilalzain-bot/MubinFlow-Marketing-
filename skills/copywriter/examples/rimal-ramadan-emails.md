@@ -1,6 +1,9 @@
 # Copy deliverable (`copy-deliverable`)
 
 - Client: Rimal Roastery (fictional)
+- Note: campaigns are not sent by us. This is advice copy; the client sends
+  it from its own account, between 09:00 and 18:00 UAE, after iftar for
+  Ramadan email. Arabic is here because the brief asks.
 - Version: v1, 2026-12-06
 - Author: `copywriter`
 - Status: in review
