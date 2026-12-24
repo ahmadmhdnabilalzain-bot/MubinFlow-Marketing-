@@ -1,7 +1,8 @@
 # Worked example: a sale film made from a sheet
 
 Client: Wahat Furniture (invented), a weekend sale. One locked hero
-template, 432 frames (18 s at 24 fps); the price card is frames 288 to
+template, cut as a cinematic film, 432 frames (18 s at 24 fps; 5ai, motion
+graphics would run at 30 to 60); the price card is frames 288 to
 431, 144 frames. The sheet has 30 rows, each in Arabic and English and in
 9:16, 1:1 and 4:5. Method:
 [batch from a template](../playbooks/batch-from-a-template.md).

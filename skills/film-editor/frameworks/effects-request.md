@@ -20,7 +20,8 @@ film's rate. The compositor owns how; the editor owns what and when.
 
 Flash rule: flashes per second = 24 / interval in frames; the limit is
 three in any second [S6]. For hits every 6 frames flash every other hit
-(two a second), or hold one white frame a third of a second.
+(two a second), or hold the white for more than a third of a second so it
+counts once.
 
 ## Lettering and marks
 

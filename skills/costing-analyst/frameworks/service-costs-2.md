@@ -20,7 +20,8 @@ Monthly (task: agent, model, runs x Fable unit; * is quality-gated):
 - Monthly report and review: analyst S, 1 x 1.198 = 1.20
 - Monthly base: Fable 110.10; mix 33.73.
 - Monthly rework, x1.5 runs on the * tasks [estimate]: Fable 44.16; mix 14.14.
-- Variant pictures: 40 variants x 4 tries = 160, Nano Banana 3 4K: USD 18.08
+- Variant pictures: 40 variants x 4 tries = 160, Nano Banana 3 4K at
+  0.113 (see service costs, Method): USD 18.08
 - Reel cut-downs on GPU: 20 x 15 s x 30 fps x 2 s, L40S +20%: USD 6.54
 - Ad-platform reporting APIs: USD 0.00
 - Monthly Claude with rework: Fable 154.26; mix 47.87; fees 24.62.
@@ -54,7 +55,7 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 Monthly, community (task: agent, model, runs x Fable unit; * is quality-gated):
 - Shift triage, daily, 30 days: community S, 30 x 0.453 = 13.59
 - English reply drafts, daily*: community S, 30 x 0.300 = 9.00
-- Gulf Arabic reply drafts, daily*: arabic editor S, 30 x 0.361 = 10.83
+- Arabic reply drafts, daily*: arabic editor S, 30 x 0.361 = 10.83
 - Gulf read of sensitive items*: reader S, 10 x 0.448 = 4.48
 - Escalation: creative director: creative dir. S, 6 x 0.580 = 3.48
 - Escalation: account manager: account mgr S, 6 x 0.424 = 2.54
@@ -88,7 +89,8 @@ One-off, community (task: agent, model, runs x Fable unit; * is quality-gated):
 
 ## 6a. Website, per site, full scope (LEDGER 4ho)
 Scope: 5 content pages plus terms and privacy pages, each written well in
-English and Arabic; at least three client rounds; configuration; security;
+the client's languages (costed as English and Arabic); two client rounds
+(4qr, no third); configuration; security;
 protected logins if any; phone testing; launch checks; hand-over. Tasks
 from the web-developer playbooks `scope-and-estimate`, `ux-architecture`,
 `hero-first`, `bilingual-rtl-pages`, `host-and-domain-setup`,
@@ -108,12 +110,12 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - Arabic edit, 7 pages*: arabic editor S, 7 x 0.361 = 2.53
 - Gulf read, 7 pages*: reader S, 7 x 0.448 = 3.14
 - Page review, 7 pages*: creative dir. S, 7 x 0.580 = 4.06
-- Client rounds, 3: changes built*: web dev. S, 9 x 2.060 = 18.54
-- Client rounds, 3: copy changes*: copywriter S, 6 x 0.863 = 5.18
-- Client rounds, 3: Arabic edit*: arabic editor S, 6 x 0.361 = 2.17
-- Client rounds, 3: re-check at half a QA run*: quality rev. S,
-  3 x 0.547 = 1.64
-- Client rounds, 3: feedback handling: account mgr S, 3 x 0.424 = 1.27
+- Client rounds, 2: changes built*: web dev. S, 6 x 2.060 = 12.36
+- Client rounds, 2: copy changes*: copywriter S, 4 x 0.863 = 3.45
+- Client rounds, 2: Arabic edit*: arabic editor S, 4 x 0.361 = 1.44
+- Client rounds, 2: re-check at half a QA run*: quality rev. S,
+  2 x 0.547 = 1.09
+- Client rounds, 2: feedback handling: account mgr S, 2 x 0.424 = 0.85
 - Configuration: DNS, redirects, caching and proxy on Cloudflare*: web dev.
   S, 3 x 2.060 = 6.18
 - Configuration check*: quality rev. S, 1 x 1.093 = 1.09
@@ -126,11 +128,11 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - Launch checks, pre-launch QA*: quality rev. S, 1 x 1.093 = 1.09
 - Live smoke test after release: quality rev. S, 1 x 0.547 = 0.55
 - Hand-over to the client: account mgr S, 1 x 0.424 = 0.42
-- One-off base: Fable 94.37; mix 23.59.
-- One-off rework, x1.5 runs on the * tasks [estimate]: Fable 44.38; mix 11.09.
+- One-off base: Fable 84.76; mix 21.19.
+- One-off rework, x1.5 runs on the * tasks [estimate]: Fable 39.78; mix 9.94.
 - 5 hero stills x 4 tries, Nano Banana 3 4K: USD 2.26
-- One-off Claude with rework: Fable 138.74; mix 34.69; fees 2.26.
-- **One-off**: Fable USD 141.00; mix USD 36.95. Before
+- One-off Claude with rework: Fable 124.54; mix 31.13; fees 2.26.
+- **One-off**: Fable USD 126.80; mix USD 33.39. Before
   4ho: Fable 39.23, mix 11.50, five pages.
 - **Price**: none here (pricing is parked, 4qq).
 - Run units from [run counts](service-run-counts.md) (Fable, counted
@@ -178,7 +180,8 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - **Monthly total**: Fable worst case USD 43.76; 4hg mix USD
   25.95.
 - **One-off**: Fable USD 10.87; mix USD 4.05.
-- Email: Resend Pro USD 20 a month for 50,000 emails [S35498, read
+- Email (reference only: email is not sold, 4uf; order mail goes through
+  Microsoft): Resend Pro USD 20 a month for 50,000 emails [S35498, read
   2026-12-14]; Brevo Business USD 18 is the cheaper read. Files:
   crm-email-specialist `email-campaign`, `lead-nurture-renewal`.
   [estimate]

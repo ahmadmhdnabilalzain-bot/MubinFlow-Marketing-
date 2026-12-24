@@ -2,16 +2,16 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"bafe4bb4bf",
+   "hash":"6007b1cc9e",
    "tags":[
    "read","open","scroll","source","brief","motion","idea","entry"
   ],"sections":[
    [13,1,"Web library"],
    [30,2,"How the web developer uses it"],
-   [57,2,"How the creative director uses it"],
-   [66,2,"Entry shape"],
-   [98,2,"Tag list"],
-   [166,2,"Files"]
+   [58,2,"How the creative director uses it"],
+   [67,2,"Entry shape"],
+   [99,2,"Tag list"],
+   [167,2,"Files"]
   ]},
   {"file":
    "design-md.md",
@@ -27,9 +27,9 @@
   ]},
   {"file":
    "open-3d-drei-2.md",
-   "hash":"4a328e0250",
+   "hash":"d77ff93ea5",
    "tags":[
-   "drei","pmndrs","code","github","https","idea","react","file"
+   "drei","pmndrs","code","github","https","idea","adapted","file"
   ],"sections":[
    [1,1,"Open source: pmndrs drei building blocks (React Three F…"],
    [9,3,"Gaussian splat scenes (https://github.com/pmndrs/drei)"],
@@ -52,9 +52,9 @@
   ]},
   {"file":
    "open-3d-drei-3.md",
-   "hash":"9904738ce4",
+   "hash":"77e8967dde",
    "tags":[
-   "drei","pmndrs","code","react","source","textures","github","https"
+   "drei","pmndrs","code","source","textures","adapted","github","https"
   ],"sections":[
    [1,1,"Open source: pmndrs drei building blocks (React Three F…"],
    [9,3,"KTX2 textures (https://github.com/pmndrs/drei)"],
@@ -62,9 +62,9 @@
   ]},
   {"file":
    "open-3d-drei.md",
-   "hash":"da5dce9813",
+   "hash":"e274748a1e",
    "tags":[
-   "drei","pmndrs","code","idea","github","https","source","react"
+   "drei","pmndrs","code","idea","github","https","source","adapted"
   ],"sections":[
    [1,1,"Open source: pmndrs drei building blocks (React Three F…"],
    [9,3,"Transmission glass (https://github.com/pmndrs/drei)"],
@@ -87,7 +87,7 @@
   ]},
   {"file":
    "open-3d-libs.md",
-   "hash":"906fb0ec38",
+   "hash":"a1977f1a50",
    "tags":[
    "code","github","https","idea","arabic","built","licence","phone"
   ],"sections":[
@@ -295,7 +295,7 @@
   ]},
   {"file":
    "open-motion-libraries.md",
-   "hash":"6dcca14c66",
+   "hash":"551b105c4a",
    "tags":[
    "ideas","scroll","github","animation","easing","native","source",
    "adapted"
@@ -309,7 +309,7 @@
   ]},
   {"file":
    "open-motion-more.md",
-   "hash":"80cb1faa37",
+   "hash":"27050e1087",
    "tags":[
    "github","idea","code","codrops","arabic","licence","source","speed"
   ],"sections":[
@@ -348,9 +348,9 @@
   ]},
   {"file":
    "open-motion-platform.md",
-   "hash":"94d6cb8773",
+   "hash":"2d3db5fa2f",
    "tags":[
-   "ideas","github","arabic","code","licence","source","speed","phone"
+   "ideas","github","arabic","code","licence","source","speed","built"
   ],"sections":[
    [1,1,"Open source: browser-native motion and bilingual builds"],
    [9,3,"Sliding content swap (github.com/bramus/view-transition…"],
@@ -409,9 +409,9 @@
   ]},
   {"file":
    "open-motion-type.md",
-   "hash":"48a6111507",
+   "hash":"f556d51dce",
    "tags":[
-   "letters","idea","codrops","github","word","scroll","source","speed"
+   "letters","idea","codrops","github","word","source","speed","arabic"
   ],"sections":[
    [1,1,"Open source: type in motion"],
    [11,3,"Scroll-scrubbed type (github.com/codrops/OnScrollTypogr…"],
@@ -431,18 +431,18 @@
   ]},
   {"file":
    "peachweb-agency.md",
-   "hash":"e54b57d01f",
+   "hash":"b6a52afcb8",
    "tags":[
-   "studio","agency","arabic","built","scroll","https","idea","phone"
+   "studio","agency","arabic","scroll","built","https","idea","phone"
   ],"sections":[
    [1,1,"PeachWeb: agency and studio sites"],
-   [6,3,"Horizon Studio (https://horizon.peachworlds.com/)"],
-   [18,3,"Nova Agency (https://nova.peachworlds.com/)"],
-   [29,3,"Passion (https://passion.peachworlds.com/)"],
-   [41,3,"Curved (https://honest-fccedzxh.peachworlds.com/)"],
-   [53,3,"The Drop (https://drop.peachworlds.com/)"],
-   [64,3,"Ruinspire (https://ruinspire.designmadecool.com/)"],
-   [74,3,"PeachWeb home (https://peachweb.io/)"]
+   [7,3,"Horizon Studio (https://horizon.peachworlds.com/)"],
+   [19,3,"Nova Agency (https://nova.peachworlds.com/)"],
+   [30,3,"Passion (https://passion.peachworlds.com/)"],
+   [42,3,"Curved (https://honest-fccedzxh.peachworlds.com/)"],
+   [54,3,"The Drop (https://drop.peachworlds.com/)"],
+   [65,3,"Ruinspire (https://ruinspire.designmadecool.com/)"],
+   [75,3,"PeachWeb home (https://peachweb.io/)"]
   ]},
   {"file":
    "peachweb-product.md",
@@ -461,25 +461,25 @@
   ]},
   {"file":
    "peachweb-story.md",
-   "hash":"7b68ae4dcb",
+   "hash":"192bf4dab2",
    "tags":[
    "arabic","audio","built","https","idea","likely","model","peachworlds"
   ],"sections":[
    [1,1,"PeachWeb: storytelling sites"],
-   [6,3,"The Mongols (https://mongols.peachworlds.com/)"],
-   [18,3,"Mission: Mars (https://missionmars.peachworlds.com/)"],
-   [29,3,"Blockchain History (https://blockchainhistory.peachworl…"],
-   [41,3,"Anima (https://anima.peachworlds.com/)"]
+   [7,3,"The Mongols (https://mongols.peachworlds.com/)"],
+   [19,3,"Mission: Mars (https://missionmars.peachworlds.com/)"],
+   [30,3,"Blockchain History (https://blockchainhistory.peachworl…"],
+   [42,3,"Anima (https://anima.peachworlds.com/)"]
   ]},
   {"file":
    "peachweb-tech.md",
-   "hash":"5c3e4fb06b",
+   "hash":"38c6234acf",
    "tags":[
-   "scroll","page","stage","fintech","native","tiles","agency","arabic"
+   "scroll","native","page","stage","fintech","keep","lenis","tiles"
   ],"sections":[
    [1,1,"PeachWeb: AI and tech sites"],
-   [6,3,"Sodium AI (https://joyful-84thiv6s.peachworlds.com/)"],
-   [18,3,"Lithium AI (https://superb-1wacbayr.peachworlds.com/)"]
+   [7,3,"Sodium AI (https://joyful-84thiv6s.peachworlds.com/)"],
+   [19,3,"Lithium AI (https://superb-1wacbayr.peachworlds.com/)"]
   ]},
   {"file":
    "sources.md",
@@ -503,7 +503,7 @@
   ]},
   {"file":
    "webflow-effects.md",
-   "hash":"a044f818f8",
+   "hash":"393dc070fc",
    "tags":[
    "arabic","effects","phone","demo","read","scroll","canvas","first"
   ],"sections":[
@@ -568,7 +568,7 @@
   ]},
   {"file":
    "webflow-studio.md",
-   "hash":"5ddd2f09a5",
+   "hash":"82e0298953",
    "tags":[
    "arabic","studios","read","first","joined","likely","phone","webflow"
   ],"sections":[

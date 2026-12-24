@@ -4,13 +4,12 @@ Verified: 2026-12-14
 
 ## Trigger
 
-A new social-media client's 24-piece `content-calendar` and the
-`production-plan` of each piece are signed, before the quote. You plan
-every piece of one kind (the carousels, the motion-graphics reels or
-the generated-footage reels) in one run, not one piece per run. The
-16-piece package is a list of the same piece ids: it gets no
-plan of their own. Output: one `generation-plan` per piece, each with
-the final prompt of every asset, ready for the day the client accepts.
+A new social-media client has paid, and the month's `content-calendar`
+(16 or 30 pieces) and each piece's `production-plan` are signed. You
+plan every piece of one kind (the carousels, the motion-graphics reels
+or the generated-footage reels) in one run, not one piece per run.
+Output: one `generation-plan` per piece, each with the final prompt of
+every asset, ready for the day the plan is approved.
 
 Nothing is generated and no paid request is submitted in this run.
 The gate is the client's approval on `agency-recommendation`; until it
@@ -41,9 +40,9 @@ final prompt is the one place a weak line costs a paid attempt.
    accept rows, `risks`, estimate. Done when every piece in the kind
    has a plan and every asset has a prompt that could be pasted
    as it stands.
-4. Mark each piece with the packages that hold it (package 2 only,
-   or both), as the calendar does. Done when the costing
-   analyst can total any one package from the lines.
+4. Mark each piece with its package (16 or 30 pieces), as the
+   calendar does. Done when the costing analyst can total the
+   package from the lines.
 5. Check the set as a set: the pieces differ from each other as the
    series says, no two share a hook, and the language rotation
    follows the calendar. Done when the set was read side by side.
@@ -60,15 +59,14 @@ final prompt is the one place a weak line costs a paid attempt.
   file first, or the piece is planned without it.
 - The reserve does not cover a piece: say which and what cut brings
   it inside; never plan over.
-- A kind has no pieces in the smaller packages: plan it once for the
-  20 and mark it.
+- A kind the client did not choose (motion or cinematic): no plan.
 
 ## Failure modes
 
 - One run per piece, so the same character is described five ways.
 - A prompt that says "as in piece 3".
 - A plan that submits a request before the acceptance.
-- A plan for the 16 and the 12 that repeats the 20.
+- A plan that counts more pieces than the package holds.
 
 ## Effort
 

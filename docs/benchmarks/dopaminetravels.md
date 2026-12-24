@@ -73,27 +73,28 @@ the winning piece uses real place b-roll.
 - WhatsApp call to action and tracking - crm-email-specialist: Close
 - Landmark b-roll (cathedral, markets, snow) - generation-specialist: Close
 - Real hotel and resort rooms - generation-specialist: Gap
-- Gulf Arabic voice-over, kandura speaker - sound-designer, ElevenLabs: Gap
+- Gulf Arabic voice-over and speaker - sound-designer, ElevenLabs: Gap
 - Drone push into a real mall - generation-specialist: Close
 - Staff and customer branch story - generation-specialist: Gap
 
 What closes the gaps:
-- Landmarks: Seedance 2.5 image-to-video from licensed stock or
-  the supplier's photos; generated places must be labelled as
+- Landmarks: Muse Video 2 or Happy Wan, opened on the supplier's photo or
+  a generated still (no stock); a generated place is labelled as an
   illustration so no buyer is misled.
-- Hotels and resorts: only the supplier's real photos or stock
-  with licence may be shown as the product.
-- Gulf voice: native-listener test of ElevenLabs Gulf output
-  before use.
+- Hotels and resorts: only the supplier's real photos may be shown as the
+  product.
+- Gulf voice: only when the client asks for that dialect; our agents check
+  the sound with the listening tool.
 
 ## People as AI characters
 
-People are small: tourists far off, a man in a kandura, branch
-staff. An AI character must hold: a Gulf national dress with
-correct detail, a face across shots, speech with Gulf lip-sync,
-walking in snow. A staff and customer branch story as AI
-characters would misrepresent real staff: Gap. Distant tourist
-silhouettes and a "local host" voice are Close.
+People are small: tourists far off, a man in a kandura, branch staff. An
+AI character must hold a face across shots and walking in snow. No person
+in Emirati national dress or presented as Emirati is generated, and no
+generated voice speaks Emirati dialect in an ad; a client may supply their
+own Emirati people. Speech is made in the shot, with no lip-sync tool. A
+staff and customer branch story as AI characters would misrepresent real
+staff: Gap. Distant tourist silhouettes and a "local host" voice are Close.
 
 ## Still needs the client's real product or venue
 

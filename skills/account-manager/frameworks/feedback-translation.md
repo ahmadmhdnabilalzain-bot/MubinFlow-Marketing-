@@ -98,5 +98,5 @@ holds or improves.
 ## Traps
 
 - Translating away a legitimate brand-compliance objection.
-- Reading emotion into a short WhatsApp reply from a busy executive.
+- Reading emotion into a short chat reply from a busy executive.
 - Passing an untranslated comment straight to a specialist.

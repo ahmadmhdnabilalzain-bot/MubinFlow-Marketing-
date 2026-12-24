@@ -3,7 +3,7 @@
 ## When to use it
 
 Use it when the same fault returns in a maker's work, when a new maker
-(an agent role or a freelancer) starts on a client, when two makers
+(an agent role) starts on a client, when two makers
 send different quality for the same brief, or when the whole team's
 work has drifted below what you would sign. Skip it for a one-off
 slip: fix it in the `review-decision` and move on.
@@ -14,7 +14,8 @@ slip: fix it in the `review-decision` and move on.
   generation specialist, film editor, colourist, sound designer,
   compositor. They read their own pack and your brief; they do not
   remember the last round unless the record carries it.
-- Human makers you brief: freelancers, studios, creators and talent
+- Human makers you advise a client on: freelancers, studios, creators
+  and talent, advice only
   ([vendors and talent](freelancers-studios-talent.md)).
 - You cannot edit another role's pack or its tools. You coach through
   what you can write: the brief, the standard, the exemplar, the

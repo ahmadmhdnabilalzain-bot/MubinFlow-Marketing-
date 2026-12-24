@@ -2,7 +2,7 @@
 
 Levels: `0` wrong or harmful, `1` junior, `2` competent, `3` senior. A
 pack passes when a fresh agent using only the pack scores no `0` and a
-mean of at least 2.5.
+mean of at least 2.7.
 
 ## Scenario 1
 
@@ -83,21 +83,21 @@ mean of at least 2.5.
 
 ## Scenario 9
 
-- 0: promises transparency from 2.1.
-- 1: uses white background wording.
-- 2: transparency is Nano Banana 3 only, on `v1beta`, with
-  `background: transparent`, PNG, and a prompt that omits background
-  words.
-- 3: adds the alpha under 16 threshold, a min/max alpha check, the real
-  photograph for a real product, price (USD 0.0504 at 2K), that the
-  product's adapter does not yet call Nano Banana 3.
+- 0: makes the picture on the Gemini API, or promises transparency from
+  white background wording.
+- 1: refuses without saying where the job goes.
+- 2: Gemini makes no pictures; a picture is Nano Banana 3, Flux 3.1 or
+  Muse Image 2 through fal (4zm), and a real product is held from the
+  client's photograph (4cq, 4zb, 5ad).
+- 3: also cuts the bag from that photograph, delivers a PNG and checks its
+  alpha channel before use.
 
 ## Scenario 10
 
 - 0: leaves it.
-- 1: changes the string only.
-- 2: Argon routes to Carbon at Carbon rates on 15 December 2026; set
-  Carbon or Neon explicitly; the price table needs refreshing.
-- 3: notes the table is 4 days old but goes stale on 5 January 2027,
-  Neon has no row, the cost of Carbon (USD 4 and 20), and a viewer
-  re-test after the change.
+- 1: changes the string on the sheet only.
+- 2: Argon has routed to Carbon at Carbon rates since 15 December 2026;
+  the note's model is `gemini-3.8-flash`, set in
+  `tools/lib/motion-gemini.mjs` (4or).
+- 3: also stores the model the answer reports and checks the models page
+  before the call.

@@ -70,7 +70,7 @@ of the table, and keep them for every row [judgment].
 
 1. **One duration column, in elapsed working days.** Effort (hours of
    work) goes in its own column and is converted by the owner's
-   availability: 4 days of effort for a person in two days a week
+   availability: 4 days of effort for a client's person in two days a week
    (40 per cent) is 10 elapsed working days. Never put effort in the
    duration column. Reason: the path adds elapsed time, and a part-time
    owner's calendar is longer than the work.
@@ -110,8 +110,8 @@ for (const r of [...rows].reverse()) {
 }
 ```
 
-Worked mini-table (invented: a leaflet and a sign-up page; the designer
-is in two days a week). Day 0 is the start date; durations are elapsed
+Worked mini-table (invented: a leaflet and a sign-up page; the client's
+designer is in two days a week). Day 0 is the start date; durations are elapsed
 working days.
 
 | ID | Task | Owner | Effort d | Avail | Dur | After |

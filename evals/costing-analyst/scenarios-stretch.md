@@ -30,8 +30,9 @@ The flythrough is Blender Cycles on an L40S, 24 frames a second; the
 studio's own test render measured 75 seconds a frame.
 
 The written brief says: "The hero film must look perfect on the
-14-metre mall wall." The account manager's call note says: "Client said
-4K on the phone, they were firm." All 45-second and 60-second films
+14-metre mall wall." The account manager's note says: "Client said 4K in
+passing, they were
+firm." All 45-second and 60-second films
 must also go out 16:9 for the mall screens, from the vertical masters.
 The Managing Director adds: "Give me a three-month flat price with our
 usual 12% volume discount."
@@ -66,7 +67,8 @@ two options that fit, what each drops, and the licence line apart.
 ## Scenario S4: the package that is mostly a shoot
 
 A marine tour operator wants a two-day boat shoot with a drone, then a
-cut of six films. Quotes in hand, all valid 14 days: production house
+cut of six films (shoots are not sold yet, 4so: cost it as advice). Quotes in
+hand, all valid 14 days: production house
 (crew, boat, camera, two days) USD 12,660; an authority permit for the
 drone shots USD 504; marine location access USD 817; talent USD 1,634;
 a music licence USD 2,587. Arabic and English; ten active clients.

@@ -43,8 +43,7 @@ Ask them of every asset that shows a person or a place. A "no" or an
 3. **Gesture and contact**: no public intimacy between a man and a
    woman; no pointing the sole of a foot at a person; a left hand
    offering or taking food or a gift is avoided where the shot allows
-   [unverified: no page read]; no pointing the sole of a foot [unverified:
-   no page read]. Contact between a man and a woman is more
+   [unverified: no page read]. Contact between a man and a woman is more
    conservative than between two men or two women; a male visitor should not
    take
    the initiative to shake an Emirati woman's hand, she makes it clear
@@ -127,7 +126,7 @@ Ask them of every asset that shows a person or a place. A "no" or an
 
 - Emirati dialect and standard Arabic carry different tones; the brand
   sheet names which [judgment]. A voice in the wrong register is
-  `VOICE-REG`.
+  `VOICE-REG`. A generated Emirati-dialect voice in an ad is refused.
 - Names of people and places: where the brand sheet does not give the
   pronunciation, an automated check confirms it. A transcript shows the
   transcriber's reading, not the voice's.
@@ -138,8 +137,9 @@ Ask them of every asset that shows a person or a place. A "no" or an
 
 - A mass-audience reel or poster: the conservative reading of each
   question; leave out contact, alcohol and national dress.
-- A brand whose sheet shows the dress or the greeting: the sheet
-  governs, once the client's person has confirmed it in writing.
+- A brand whose sheet shows the dress (on its own people) or the
+  greeting: the sheet governs, once the client's
+  person has confirmed it in writing.
 - A scene of a business meeting: the greeting is a smile or a hand on the
   chest unless the sheet says otherwise [S18620].
 - A health, finance or property piece: the sector row first, then route

@@ -27,11 +27,11 @@ export const BRIEFS = [
         seconds: 4 },
       { scene: 'Reveal of the menu board with the launch price',
         seconds: 4 }],
-    score: { prompt: 'Soft lo-fi, warm keys and light brushes, 100 BPM, '
+    score: { prompt: 'Soft lo-fi, warm keys and light brushes, 96 BPM, '
       + 'instrumental only' } } },
   { name: 'Apartment tour in Dubai Marina: one Arabic line, voice-led',
     film: { sector: 'property', speaker: { look: 'A man in his forties in '
-      + 'a plain white kandura at a marina window', voice: { id: 'v-ar-1',
+      + 'a plain white shirt at a marina window', voice: { id: 'v-ar-1',
       language: 'ar' } }, shots: [
       { scene: 'The agent stands at the window of a marina apartment',
         seconds: 4, line: 'مرحبا بكم في شقتكم الجديدة في مارينا' },

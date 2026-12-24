@@ -50,7 +50,7 @@ The owner decides spend. Recommendation: <one line>.
    is stated as an interval limit ("lower end of cost per order below
    break-even") before the stage starts.
 4. **Early stop.** If the upper end of the order interval times
-   break-even order value is below spend, stop; the page states the
+   break-even cost per order is below spend, stop; the page states the
    arithmetic.
 5. **Total at risk** is the spent amount plus the next stage, in AED and
    as a share of the budget; the spent amount is sunk and never argues

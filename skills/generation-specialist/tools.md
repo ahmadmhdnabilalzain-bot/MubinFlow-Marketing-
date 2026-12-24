@@ -29,8 +29,8 @@ prices it and caps it; no key is ever in a plan or a note [S31].
 
 ## The film route
 
-Film is made by Muse Video 2.0 or Happy Wan (`LEDGER.md` 4pa), held for now
-(4so). The same gateway, the same estimate rule, the same attempt cap
+Film is made by Muse Video 2.0 or Happy Wan (`LEDGER.md` 4pa).
+The same gateway, the same estimate rule, the same attempt cap
 [S31]. Neither draws legible text or Arabic.
 
 ## The host's analysis

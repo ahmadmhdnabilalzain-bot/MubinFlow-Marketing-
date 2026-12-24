@@ -10,17 +10,33 @@ import type { AdsSearchWords } from "./ads-ports";
 
 export type AdWords = { en: string; ar: string; search?: AdsSearchWords };
 
-// best, the best, guaranteed, the first, cheapest (claim words we
-// look for, never shown to anyone)
-const CLAIMS_AR = [
-  "\\u0623\\u0641\\u0636\\u0644",
-  "\\u0627\\u0644\\u0623\\u0641\\u0636\\u0644",
-  "\\u0645\\u0636\\u0645\\u0648\\u0646",
-  "\\u0627\\u0644\\u0623\\u0648\\u0644",
-  "\\u0623\\u0631\\u062E\\u0635",
-].join("|");
-const CLAIM = new RegExp("\\b(best|first|guaranteed?|number one|cheapest)"
-  + "\\b|#\\s?1\\b|" + CLAIMS_AR, "i");
+/** A line of the order's claims record: the claim and what proves it. */
+export type ClaimProof = { words: string; source: string };
+
+// Claim words we look for, never shown to anyone. These are refused
+// whatever is on file: guaranteed, cheapest.
+const NEVER_AR = ["\\u0645\\u0636\\u0645\\u0648\\u0646",
+  "\\u0623\\u0631\\u062E\\u0635"].join("|");
+const NEVER = new RegExp("\\b(guaranteed?|cheapest)\\b|" + NEVER_AR, "i");
+// These pass with a proof: best, first as a rank, leading, number one.
+const PROVABLE_AR = ["\\u0623\\u0641\\u0636\\u0644",
+  "\\u0627\\u0644\\u0623\\u0648\\u0644"].join("|");
+const RANK = "(?<!\\bbe )\\b(the|uae's|dubai's|gulf's) first\\b(?! (order|visit"
+  + "|month|week|day|time|step|session|class|booking|purchase))"
+  + "|\\bfirst in\\b|\\branked first\\b";
+const PROVABLE = new RegExp("\\b(best|number one)\\b|#\\s?1\\b|" + RANK
+  + "|\\b(a|the|uae's|dubai's) leading\\b|" + PROVABLE_AR, "i");
+
+/** Whether the text makes a claim the record does not carry. */
+function claimIn(text: string, claims: readonly ClaimProof[]): boolean {
+  if (NEVER.test(text)) return true;
+  let rest = text.toLowerCase();
+  for (const c of claims) {
+    const words = c.words.trim().toLowerCase();
+    if (words && c.source.trim()) rest = rest.split(words).join(" ");
+  }
+  return PROVABLE.test(rest);
+}
 const LISTS = [["headlines", 3, 15, 30], ["descriptions", 2, 4, 90],
   ["keywords", 1, 50, 80]] as const;
 
@@ -42,7 +58,8 @@ function listFault(s: AdsSearchWords,
 
 /** Why these words may not be shown or run, or null. */
 export function adWordsWhy(w: AdWords, never: readonly string[],
-  chosen: readonly MarketingLang[]): string | null {
+  chosen: readonly MarketingLang[],
+  claims: readonly ClaimProof[] = []): string | null {
   const wrong = marketingLanguageFault(w, chosen);
   if (wrong) return wrong;
   if (w.en.length > 200 || w.ar.length > 200) return "the ad is too long";
@@ -56,7 +73,7 @@ export function adWordsWhy(w: AdWords, never: readonly string[],
   const lists = w.search && listFault(w.search, chosen);
   if (lists) return lists;
   const all = [w.en, w.ar, ...Object.values(w.search ?? {}).flat()];
-  const claim = all.find((x) => CLAIM.test(x));
+  const claim = all.find((x) => claimIn(x, claims));
   if (claim) return `a claim we do not make: "${claim}"`;
   const said = never.find((n) => n.trim() && all.some((x) =>
     x.toLowerCase().includes(n.trim().toLowerCase())));

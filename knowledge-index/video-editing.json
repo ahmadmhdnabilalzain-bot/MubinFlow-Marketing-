@@ -32,15 +32,15 @@
   ]},
   {"file":
    "artifacts-look-and-titles.md",
-   "hash":"4a6bb1286b",
+   "hash":"f989aefa66",
    "tags":[
-   "line","colour","height","shot","arabic","saturation","luma","size"
+   "line","colour","height","shot","saturation","arabic","luma","size"
   ],"sections":[
    [1,1,"Look and title artifacts"],
-   [10,2,"Grade notes"],
-   [86,2,"Title sheet"],
-   [136,2,"Failure modes"],
-   [144,2,"Choosing"]
+   [11,2,"Grade notes"],
+   [87,2,"Title sheet"],
+   [137,2,"Failure modes"],
+   [145,2,"Choosing"]
   ]},
   {"file":
    "artifacts-picture.md",
@@ -100,7 +100,7 @@
   ]},
   {"file":
    "colour-correction.md",
-   "hash":"1f2576a419",
+   "hash":"fe5fcc4d60",
    "tags":[
    "skin","cent","colour","balance","white","judgment","range","exposure"
   ],"sections":[
@@ -149,7 +149,7 @@
   ]},
   {"file":
    "colour-theory.md",
-   "hash":"67f4bfe444",
+   "hash":"b67d349313",
    "tags":[
    "colour","saturation","judgment","skin","look","contrast","brand",
    "degrees"
@@ -183,9 +183,9 @@
   ]},
   {"file":
    "cut-stages.md",
-   "hash":"396de09361",
+   "hash":"949a05338f",
    "tags":[
-   "change","lock","shot","every","trim","length","edit","moves"
+   "change","shot","lock","every","trim","length","edit","moves"
   ],"sections":[
    [1,1,"Stages of a cut, trim operations, and structure devices"],
    [11,2,"The four stages"],
@@ -283,7 +283,7 @@
   ]},
   {"file":
    "edit-bench-steps.md",
-   "hash":"5c12a23018",
+   "hash":"b6a0d83f4c",
    "tags":[
    "clip","measured","seconds","colour","edit","freeze","join","kind"
   ],"sections":[
@@ -295,7 +295,7 @@
   ]},
   {"file":
    "export-and-delivery.md",
-   "hash":"cd76a25a30",
+   "hash":"3953db5706",
    "tags":[
    "file","rates","frame","destinations","export","platform","never",
    "sizes"
@@ -314,7 +314,7 @@
   ]},
   {"file":
    "export-review.md",
-   "hash":"a7b0b88375",
+   "hash":"cec3a097bd",
    "tags":[
    "frame","file","read","check","tool","done","colour","film"
   ],"sections":[
@@ -344,25 +344,25 @@
   ]},
   {"file":
    "final-check.md",
-   "hash":"c01c7bc895",
+   "hash":"a00428e66c",
    "tags":[
    "input","item","check","frames","frame","viewer-or-check","every",
    "evidence"
   ],"sections":[
    [1,1,"The final check"],
-   [17,2,"Order by cost"],
-   [36,2,"Review copy"],
-   [43,2,"Picture and cut"],
-   [70,2,"Sound"],
-   [96,2,"Colour"],
-   [110,2,"Text and legal"],
-   [138,2,"Delivery"],
-   [145,2,"Release safeguards"],
-   [172,2,"Which items apply to which kind of piece"],
-   [212,2,"The final review"],
-   [247,2,"Evidence rules"],
-   [265,2,"Failure modes"],
-   [272,2,"Choosing"]
+   [18,2,"Order by cost"],
+   [37,2,"Review copy"],
+   [44,2,"Picture and cut"],
+   [71,2,"Sound"],
+   [97,2,"Colour"],
+   [111,2,"Text and legal"],
+   [139,2,"Delivery"],
+   [146,2,"Release safeguards"],
+   [173,2,"Which items apply to which kind of piece"],
+   [213,2,"The final review"],
+   [248,2,"Evidence rules"],
+   [266,2,"Failure modes"],
+   [273,2,"Choosing"]
   ]},
   {"file":
    "inputs.md",
@@ -399,25 +399,25 @@
   ]},
   {"file":
    "loudness-standards.md",
-   "hash":"5bb5b5e7af",
+   "hash":"d9f6cb8e62",
    "tags":[
    "lufs","loudness","peak","target","dbtp","judgment","broadcast",
    "destinations"
   ],"sections":[
    [1,1,"Loudness standards"],
    [12,2,"The measures"],
-   [35,2,"Broadcast, Europe and EBU members"],
-   [54,2,"Broadcast in the UAE"],
-   [62,2,"Streaming and online"],
-   [79,2,"Social video"],
-   [93,2,"Choosing a target"],
-   [106,2,"One mix, several destinations"],
-   [131,2,"Measuring and correcting"],
-   [144,2,"Failure modes"]
+   [34,2,"Broadcast, Europe and EBU members"],
+   [53,2,"Broadcast in the UAE"],
+   [61,2,"Streaming and online"],
+   [78,2,"Social video"],
+   [92,2,"Choosing a target"],
+   [105,2,"One mix, several destinations"],
+   [130,2,"Measuring and correcting"],
+   [143,2,"Failure modes"]
   ]},
   {"file":
    "media-management.md",
-   "hash":"72dadcef30",
+   "hash":"b2bb0e64e4",
    "tags":[
    "file","project","proxying","client","version","originals","date",
    "copy"
@@ -455,41 +455,41 @@
   ]},
   {"file":
    "motion-and-titles.md",
-   "hash":"d9cd6bf7a3",
+   "hash":"ff78e191aa",
    "tags":[
-   "words","name","title","cards","frame","lines","text","frames"
+   "words","name","frame","lines","title","cards","text","frames"
   ],"sections":[
    [1,1,"Motion graphics and titles"],
    [12,2,"Title sheet first"],
    [18,2,"Lower thirds and name cards"],
    [34,2,"On-screen text"],
-   [51,2,"Simple animation and easing"],
-   [73,2,"Timing to speech"],
-   [84,2,"Logo stings and end cards"],
-   [94,2,"Templates"],
-   [106,2,"Failure modes"],
-   [114,2,"Choosing"]
+   [52,2,"Simple animation and easing"],
+   [76,2,"Timing to speech"],
+   [87,2,"Logo stings and end cards"],
+   [97,2,"Templates"],
+   [109,2,"Failure modes"],
+   [117,2,"Choosing"]
   ]},
   {"file":
    "motion-numbers.md",
-   "hash":"e444b7dc16",
+   "hash":"7e944d3fbd",
    "tags":[
    "size","arabic","frame","cubic-bezier","offset","output","times",
    "font"
   ],"sections":[
    [1,1,"Motion numbers"],
    [10,2,"Easing as numbers"],
-   [30,2,"Legibility numbers"],
-   [47,2,"Scaling values to another canvas"],
-   [56,2,"Font pairs, with a test string"],
-   [71,2,"Direction of movement and composition for right-to-left…"],
-   [87,2,"Failure modes"],
-   [95,2,"Filter settings read from the vendor, and runs (2026-12…"],
-   [117,2,"Choosing"]
+   [31,2,"Legibility numbers"],
+   [48,2,"Scaling values to another canvas"],
+   [57,2,"Font pairs, with a test string"],
+   [72,2,"Direction of movement and composition for right-to-left…"],
+   [88,2,"Failure modes"],
+   [96,2,"Filter settings read from the vendor, and runs (2026-12…"],
+   [118,2,"Choosing"]
   ]},
   {"file":
    "music-direction.md",
-   "hash":"5d81a0783a",
+   "hash":"242b99868b",
    "tags":[
    "music","sound","motifs","recording","track","arrangement","build",
    "brand"
@@ -656,9 +656,9 @@
   ]},
   {"file":
    "rhythm-by-format.md",
-   "hash":"14df433c27",
+   "hash":"e67731677f",
    "tags":[
-   "seconds","shot","words","first","time","line","read","judgment"
+   "seconds","shot","words","first","time","line","read","hold"
   ],"sections":[
    [1,1,"Rhythm by format"],
    [9,2,"How to measure rhythm"],
@@ -847,7 +847,7 @@
   ]},
   {"file":
    "sync-and-multicam.md",
-   "hash":"bd90f19be7",
+   "hash":"61e9be0a12",
    "tags":[
    "frame","offsets","sound","cameras","take","clap","clips","drift"
   ],"sections":[
@@ -917,7 +917,7 @@
   ]},
   {"file":
    "worked-decisions.md",
-   "hash":"c9ad7c16bf",
+   "hash":"7000b1877b",
    "tags":[
    "words","inputs","senior","transcript","claim","clipping","line",
    "noise"
@@ -927,8 +927,8 @@
    [26,2,"2. A script that did not survive the shoot (structure)"],
    [39,2,"3. Pacing where words cannot go (rhythm)"],
    [52,2,"4. Hum, clipping and noise: what first (dialogue)"],
-   [64,2,"5. One mix for broadcast and social (loudness)"],
-   [79,2,"Choosing"]
+   [65,2,"5. One mix for broadcast and social (loudness)"],
+   [80,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/h9","files":[

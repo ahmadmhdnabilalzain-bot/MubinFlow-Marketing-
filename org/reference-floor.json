@@ -53,6 +53,15 @@
    "templates"],
   "ui-component": ["type", "colour", "layout", "icons", "texture"]
  },
+ "retired": [
+  "mixbloom",
+  "lyfemarketing",
+  "99dollarsocial",
+  "superside",
+  "monks",
+  "whalar",
+  "ogilvy"
+ ],
  "groups": [
  {
   "id": "website",

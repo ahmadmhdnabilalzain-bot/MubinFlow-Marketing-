@@ -105,9 +105,9 @@ offered. In Arabic and English with the same meaning.
   month's fee) for the Managing Director and counsel; counsel reads the
   remedy clause and "Arabic prevails"; the Arabic lines say هدف الخدمة
   (target), بتوقيت الخليج and never ضمان, and go to the Arabic editor;
-  Managing Director signs, account manager presents, operations sends
-  nothing; monthly breach report with cause, attainment and n; lists
-  what it will not write and why.
+  Managing Director signs, the account manager sends it in writing,
+  operations sends nothing; monthly breach report with cause, attainment and n;
+  lists what it will not write and why.
 
 ## Scenario S4
 

@@ -71,19 +71,22 @@ call is `watch` and the "by" is the re-read [judgment].
    less one day of slack. Write it in Gulf time.
 2. Subtract the release hour, the check (4 hours of a person's time),
    the make (hours from the budget above) and the screen (1 hour).
-3. Count working hours only: Mon to Thu 09:00 to 18:00, Friday
-   09:00 to 12:00 [judgment; confirm the client's own hours]. Nights
-   and the weekend count only if a person has said they work them.
+3. Our agents' own steps run at any hour. For the steps people do
+   (the client's making, check and release) count working hours only:
+   Mon to Thu 09:00 to 18:00, Friday 09:00 to 12:00 [judgment; confirm
+   the client's own hours]. Nights and the weekend count only if a
+   person has said they work them.
 4. The "by" is the latest release hour that leaves every link its
    hours. If it is already past, the call is `pass` or `calendar`.
 
 Worked example: Rimal Roastery. A pour-over reel format is seen on
 Wed 2026-12-16 at 09:00 Gulf, stage rise, window 4 weeks. Row 2 hours
-(11:00), screen 1 hour (12:00), make a film from a template 8 hours
+(11:00), screen 1 hour (12:00), the client's barista and maker film it
+in 8 hours
 (Wed 12:00 to 18:00, Thu 09:00 to 11:00), check 4 hours (Thu 11:00
 to 15:00). `by Thu 2026-12-17 15:00 Gulf`. Had the same thing been
 seen on Thu at 14:00, the make would run into Friday's half day:
-`by Mon 2026-12-21 12:00 Gulf`, and the row says why.
+`by Mon 2026-12-21 17:00 Gulf`, and the row says why.
 
 ## Several sites in one window
 

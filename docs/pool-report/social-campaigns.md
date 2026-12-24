@@ -6,35 +6,37 @@ measured.
 
 ## What was upgraded (from git)
 
-16 commits touched the pool's map, scope, cards or door in the last day:
-- Ledger 5ax: the owner's film and motion-graphics guide; brief
-- Fix generated records and router lines for the video sources
-- Ledger 5aw: each model's whole maker guide in the pool; brief
-- Ledger 5av: a face close-up goes to Happy Wan
-- Ledger 5au: a film is audited shot by shot or not watched [skip ci]
-- Ledger 5at and brief: a film is prepared before any request
-- Ledger 5as: people must pass for real with an ordinary viewer [skip ci]
-- Ledger 5ar: his 21 films are the bar for our films
-- Ledger 5aq: the chat record keeps the competitor he named
-- Take what we lacked from three video sources (LEDGER 5ap)
-- Three video sources are taken into the pool (LEDGER 5ap) [skip ci]
-- Logo pictures keep their space; the pack standard is craft, not a rule
+68 commits touched the pool's map, scope, cards or door in the last day:
+- Brief for the second half of the red list; refresh generated files
+- Refresh generated files
+- Join unit 43 and the platforms lane; refresh generated files
+- Join the sweep of the leftovers; refresh generated files [skip ci]
+- Handover, lead notes and chat record, 03:30Z; refresh generated files [skip
+  ci]
+- Clear the hosting, waiting and matrix checks
+- Join the record mends and the noes; refresh generated files
+- Only social previews approve by silence; allow a later re-read date
+- Join unit 4, the mend road, the review of the noes and the record mends;
+  refresh generated files
+- Record the joined pool files
+- Batch road records every file the check names; split long paths
+- Record every audited pool file in the change record (batch road)
 
-Ingest journal: 287 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 646 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4799 sources, 26605 KB.
+4799 sources, 26557 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 223 KB |
-| craft | 1700 | 10946 KB |
+| craft | 1700 | 10955 KB |
 | taste | 77 | 230 KB |
-| studies | 2697 | 13579 KB |
-| review-bar | 251 | 1327 KB |
-| order-steps | 45 | 300 KB |
+| studies | 2697 | 13600 KB |
+| review-bar | 251 | 1248 KB |
+| order-steps | 45 | 301 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -45,13 +47,13 @@ Ingest journal: 287 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1795 sources (10717 KB) are common to every service and copied into this one;
-2467 (12915 KB) are shared with some services; 537 (2978 KB) are this
+1795 sources (10642 KB) are common to every service and copied into this one;
+2467 (12934 KB) are shared with some services; 537 (2985 KB) are this
 service's own.
-- docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)
+- docs/standards/judge-standards.md (121 KB)
 - skills/compliance/sources.md (101 KB)
-- skills/copywriter/sources.md (73 KB)
+- skills/copywriter/sources.md (74 KB)
 - skills/quality-reviewer/sources.md (67 KB)
 
 ## How an agent uses it
@@ -66,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 405 KB | 103684 |
-| review | 233 KB | 59624 |
-| plan | 195 KB | 49935 |
-| study | 544 KB | 139238 |
-| all | 189 KB | 48484 |
+| make | 404 KB | 103535 |
+| review | 232 KB | 59489 |
+| plan | 195 KB | 49801 |
+| study | 543 KB | 139105 |
+| all | 189 KB | 48350 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 295211 | 73803 |
+| stable door prefix (cached) | 294882 | 73721 |
 | pack list after it | 462 | 116 |
 
 By size, 91.5 per cent of a call is the stable prefix, which a warm call reads

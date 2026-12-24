@@ -1,5 +1,8 @@
 # Chatbots and hand-off to a person
 
+> Advice for the client's own bot: we do not build chatbots and we do not
+> answer WhatsApp chats.
+
 Use when a client wants an automated first answer on WhatsApp,
 Instagram or the web chat, or when a bot already answers and people
 complain. Not for a client with under 30 enquiries a day; a person and
@@ -50,7 +53,7 @@ release to a real person. Read
 - Retrieval from the answer bank with a model: fits a wider range;
   needs a weekly review of 30 conversations [judgment].
 - Person only: fits clinics, banks and complaints.
-- Cost of a platform needs the owner. Not run here.
+- The cost of a platform is the client's to approve. Not run here.
 
 Trap: a bot that loops its menu three times. Failure modes: no
 transcript passed; hand-off outside hours with no promise; the bot
@@ -66,8 +69,9 @@ answering a complaint.
   bot.
 - WhatsApp: free text only inside the 24-hour window, templates
   outside it [S5][S15054]; automation needs a route to a human [S4].
-  So a hand-off at 23:00 to a person who starts at 09:00 is a
-  template, written in advance.
+  So a hand-off at 23:00 to the client's person who starts at 09:00 is
+  still inside the window; one that waits past 24 hours needs a template,
+  written in advance.
 
 ## Advanced method: the transcript test
 

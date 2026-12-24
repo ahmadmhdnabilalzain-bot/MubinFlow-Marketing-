@@ -56,12 +56,12 @@ test('pick and motion judge nothing: the judging hold does not stop '
   const by = { name: 'Owner', role: 'owner' };
   await main(['pick', order, put('pick.json', { pick: 'c1', order: five,
     by, at: '2026-12-21T10:00:00Z' })]);
-  await main(['motion', order, put('motion.json', { motion: 'static',
+  await main(['motion', order, put('motion.json', { motion: 'live-3d',
     by, at: '2026-12-21T10:01:00Z' })]);
   assert.equal(process.exitCode ?? 0, 0);
   const o = JSON.parse(fs.readFileSync(order, 'utf8'));
   assert.equal(o.picks[0].pick, 'c1');
-  assert.equal(o.motion.motion, 'static');
+  assert.equal(o.motion.motion, 'live-3d');
 });
 
 test('the picture that paints first gets the priority, whatever its '

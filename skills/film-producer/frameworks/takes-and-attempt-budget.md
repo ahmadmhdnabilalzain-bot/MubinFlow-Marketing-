@@ -14,9 +14,9 @@ engine enforces it.
   shot is an attempt of that step. Hard rules from the product, not
   negotiable in a plan: at most two attempts per step; a piece's actual
   cost never passes twice its estimate; a batch is always one output; a
-  multi-shot call is one step and one attempt; a third attempt needs the
-  operator and a written reason; a step not in the plan cannot be
-  added after the first call ([attempt
+  multi-shot call is one step and one attempt; only the managing
+  director may allow a third, with the reason written; a step not in the
+  plan cannot be added after the first call ([attempt
   budget](../../media-generation/attempt-budget.md)).
 - **Filmed route: a take.** A take is one run of the camera over a
   set-up. Takes cost crew time, not per-call money, so the budget is
@@ -46,7 +46,9 @@ throughout, except the ceiling, which is the product's rule.
 - **Class E, speech or a close face** (risk 3 or more): no plan to
   generate unless the shape is changed. If it is kept on the generate
   route, plan 2 attempts (the ceiling) and state the fallback
-  (composite, filmed, or a voice-over with the face unseen).
+  (composite, filmed, or a voice-over with the face unseen). Speech is
+  made in the shot by Muse Video 2 or Happy Wan with the recorded voice,
+  or it is off screen; no lip-sync tool moves a mouth on a finished clip.
 - **Class F, contact, crowd, fast action, readable text** (risk 3 or
   more): not generated. Film it, composite it, or draw the text in code.
 - **Class G, picture** (a still for a post, a slide, a reference): plan 1,
@@ -54,11 +56,13 @@ throughout, except the ceiling, which is the product's rule.
   composite, not by a third attempt.
 - **Class H, voice track** (the whole script is one step): plan 1,
   ceiling 2; a rewritten script is attempt 2 of the same step.
-- **Class I, music or sound bed**: plan 1, ceiling 2.
+- **Class I, music or sound bed**: plan 1, ceiling 2. No generated music
+  in a client piece until the music plan covers agency use; a licensed
+  library track is not a paid attempt.
 
-The vendor's own long production reported one kept shot in about 65
-attempts for film [cookbook 4]. That describes a funnel for a
-finished feature, not a target; it is why the plan spends effort on
+A video maker's own long production has been reported to keep one shot
+in about 65 attempts [unverified: the note is gone]. That describes a
+funnel for a finished feature, not a target; it is why the plan spends effort on
 design, not on volume.
 
 ## Budget arithmetic
@@ -79,12 +83,12 @@ design, not on volume.
    were redone and why. At half the ceiling with a step still failing,
    change the strategy: shorten the shot, split it into two declared
    steps, change the route, or ship with a marked gap named to the
-   Creative Director [cookbook 4]. Done when the tripwires are in the
+   Creative Director. Done when the tripwires are in the
    plan.
 6. Write the cause rule: a second attempt needs a named cause and one
    changed input. Two takes with the same flaw means rewrite the shot;
    different flaws each time means chance, so redesign it
-   (`LEDGER.md` 4eb; cookbook 4).
+   (`LEDGER.md` 4eb).
 
 ## Filmed takes: the numbers a producer plans
 
@@ -92,7 +96,7 @@ All [judgment] from working practice, except the first line.
 
 - Shooting ratio (footage shot to footage kept): 6:1 to 10:1 is typical on
   film stock; documentary runs well over 10:1; animation near 1:1
-  [S-p2-3]. For branded work on digital, plan 8:1 to 15:1 [judgment].
+  [unverified]. For branded work on digital, plan 8:1 to 15:1 [judgment].
 - Takes per set-up: locked product or insert 2 to 4; a person walking or
   doing a simple action 3 to 6; dialogue singles 4 to 8; contact or stunt
   work 2 to 3 with a safety plan, never more takes than the actor's body
@@ -169,14 +173,14 @@ observed first-attempt rate once the logs hold one.
 ## Worked mini-example: Rimal Roastery, a reel the client set at 22 s
 
 Steps and class: bean macro (A), drum push (B), grinder (A), cup and
-steam plate (D), music bed (I). The pour is filmed (class F: hands
-pouring). Each step is estimated at one unit except the steam plate at
-two; the piece estimate is 6 units. Plan figure 6.6 units; ceiling 12
-units. Second attempt expected on the steam plate (fallback: filmed
-steam in a 30-second shoot). Tripwire at 6.6 units: stop and review.
-If the steam plate fails once, the second attempt changes one input
-(the plate is asked on a black ground, not a grey one); if it fails
-twice, the fallback runs and no third call is made.
+steam plate (D); the music is a licensed library track. The pour is
+filmed (class F: hands pouring). Each step is estimated at one unit
+except the steam plate at two; the piece estimate is 5 units. Plan
+figure 5.5 units; ceiling 10 units. Second attempt expected on the steam
+plate (fallback: steam filmed by the client). Tripwire at 5.5 units:
+stop and review. If the steam plate fails once, the second attempt
+changes one input (the plate is asked on a black ground, not a grey
+one); if it fails twice, the fallback runs and no third call is made.
 
 ## What to check first when budgets run over
 

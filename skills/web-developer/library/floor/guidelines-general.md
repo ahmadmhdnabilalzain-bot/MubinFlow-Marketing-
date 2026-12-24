@@ -5,7 +5,7 @@ Verified: 2026-12-17
 Made by the floor-guidelines step from the floor study files, never by hand.
 Written by claude-sonnet-5-5, checked by claude-opus-5-5 after 4 round(s) back.
 A changed study file makes this stale: rerun the step. Study hash:
-6ead06e80f241ef022bd6ce56344dfa573e15a1bf51d7b6772b8bcfed56c6801
+c15b0647d38e6f72470f40d60118cdfa9852a6a0b55985b0ef3a84a4c525809d
 
 ## General: every site
 
@@ -78,9 +78,9 @@ A changed study file makes this stale: rerun the step. Study hash:
 
 ### imagery
 
-- **img-own-art** (imagery): Pictures are the client's own product, place or
-  people, not stock or unedited generated images, and real people are shown only
-  with the client's approval.
+- **img-own-art** (imagery): A real product, place or person is shown from the
+  client's own photograph, with approval for people; other scenes may be
+  generated and checked, never stock.
   Gate: picture. Sites: blindbarber.com, und-ny.com, eng.polene-paris.com,
   rivian.com.
 - **img-one-style** (imagery): Product pictures share one tinted or flat ground
@@ -142,15 +142,17 @@ A changed study file makes this stale: rerun the step. Study hash:
 
 ### speed
 
-- **speed-lcp** (speed): Largest paint is 1 s or less on desktop and on the
-  phone size, measured on an unthrottled test link.
+- **speed-lcp** (speed): Largest paint is 2.5 s or less on desktop and on the
+  phone size, measured on an unthrottled test link; 1 s is the aim and missing
+  it alone fails nothing.
   Gate: measure. Sites: rivian.com, turo.com, visitdubai.com,
   intrepidtravel.com.
 - **speed-layout-shift** (speed): Layout shift stays at 0.1 or less at load and
-  through a scroll of the whole page.
+  through a scroll of the whole page, and scripts block for 200 ms at most.
   Gate: measure. Sites: visitdubai.com, lucidmotors.com, turo.com, rivian.com.
-- **speed-page-weight** (speed): The first page weighs under 2 MB on the phone
-  size, measured on the same unthrottled test link.
+- **speed-page-weight** (speed): The first view, before any scroll, on the phone
+  size is optimised as far as it goes; 2 MB is the aim and passing it alone
+  fails nothing.
   Gate: measure. Sites: remedyplace.com, bellhop.com.
 
 ### phone

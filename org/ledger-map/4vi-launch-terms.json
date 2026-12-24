@@ -1353,9 +1353,9 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/lib/social-genfilm-refs.mjs"
+   "tools/social-genfilm-prepared.test.mjs"
   ],
-  "why": "shots take reference pictures; the full preparation is being built"
+  "why": "a film is refused until its parts are filed; part makers not built"
  },
  {
   "id": "5au",
@@ -1371,9 +1371,9 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "tools/lib/social-genfilm.mjs"
+   "tools/social-genfilm-prepared.test.mjs"
   ],
-  "why": "one film model serves every shot; choice by kept results is not built"
+  "why": "model chosen per shot from kept results; no step files verdicts"
  },
  {
   "id": "5aw",
@@ -1389,9 +1389,9 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "docs/briefs/attachments/owner-film-guide.md"
+   "tools/social-genfilm-rules.test.mjs"
   ],
-  "why": "filed as a guide; not yet in the agents' calls or checks"
+  "why": "in the agents' calls; seen points refused; Blender not built"
  },
  {
   "id": "5ay",
@@ -1425,11 +1425,15 @@
  {
   "id": "5bb",
   "class": "rule",
-  "grade": "partial",
+  "grade": "enforced",
   "evidence": [
-   "org/ledger-scope.json"
+   "tools/check-ui-bans.test.mjs",
+   "tools/site-bar-check.test.mjs",
+   "tools/rich-media-record.test.mjs",
+   "tools/site-optimise.test.mjs",
+   "tools/order-wiring.test.mjs"
   ],
-  "why": "handed to the website agents; the checks are briefed"
+  "why": "black, one of three in the order, speed reported: in code"
  },
  {
   "id": "5bc",

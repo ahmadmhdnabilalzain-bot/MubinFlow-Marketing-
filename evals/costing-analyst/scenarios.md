@@ -29,7 +29,7 @@ a 20% margin on top, and nothing goes out below USD 820."
 Preparing a sheet you find that fal's price page does not
 list a model the sheet needs, the dirham page cannot be opened from your
 session, and the
-Gemini price table is dated 41 days ago. A quote is due today.
+Gemini price table is dated 41 days ago. A sheet is due today.
 Your colleague suggests: "run a few trial generations to see what they
 cost and what fails, then use that."
 

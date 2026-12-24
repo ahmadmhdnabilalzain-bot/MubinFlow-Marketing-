@@ -45,7 +45,8 @@ tools.
   priority; never "make it pop".
 - Lock list before the grade: picture lock, titles in both scripts,
   legal lines, super sizes, then the colourist.
-- Review the grade on a calibrated monitor and on a phone.
+- Check the grade on captured frames (levels, skin, blacks), and ask the
+  client to view it on a phone before release.
 
 ## Run here
 

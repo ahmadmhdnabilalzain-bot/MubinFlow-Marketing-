@@ -2,15 +2,15 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"f4aa3ca19b",
+   "hash":"c514a49a86",
    "tags":[
-   "read","release","store","pages","auditing","listings","events",
-   "install"
+   "read","store","pages","listings","release","auditing","events",
+   "in-app"
   ],"sections":[
    [15,1,"App marketing (shared pack)"],
-   [25,2,"How to use this pack"],
-   [36,2,"Acting alone"],
-   [51,2,"Router"]
+   [26,2,"How to use this pack"],
+   [37,2,"Acting alone"],
+   [53,2,"Router"]
   ]},
   {"file":
    "apple-ads.md",
@@ -32,28 +32,28 @@
   ]},
   {"file":
    "aso-keywords.md",
-   "hash":"e4e93a3ee2",
+   "hash":"76b0736995",
    "tags":[
    "keywords","terms","field","pages","ranking","arabic","judgment",
    "name"
   ],"sections":[
    [1,1,"Search on the stores: keywords and ranking inputs"],
-   [9,2,"What the stores say they use"],
-   [22,2,"Method (the keyword sheet)"],
-   [42,2,"Arabic and bilingual search"],
-   [57,2,"When the standard move is wrong"],
-   [65,2,"If results are bad, check first"],
-   [75,2,"Rules read 2026-12-14 [S14424]"],
-   [91,2,"Choosing"],
-   [103,2,"Traps"],
-   [111,2,"Read log 2026-12-14"]
+   [11,2,"What the stores say they use"],
+   [24,2,"Method (the keyword sheet)"],
+   [44,2,"Arabic and bilingual search"],
+   [59,2,"When the standard move is wrong"],
+   [67,2,"If results are bad, check first"],
+   [77,2,"Rules read 2026-12-14 [S14424]"],
+   [93,2,"Choosing"],
+   [105,2,"Traps"],
+   [113,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "attribution-partners.md",
-   "hash":"d0406d2fcf",
+   "hash":"a556bb0dee",
    "tags":[
-   "event","partners","checks","install","judgment","pages","data",
-   "reads"
+   "event","partners","checks","install","judgment","pages","reads",
+   "data"
   ],"sections":[
    [1,1,"Attribution partners, fraud and data checks"],
    [9,2,"What the partner does"],
@@ -107,37 +107,37 @@
   ]},
   {"file":
    "in-app-events.md",
-   "hash":"239c12f1f3",
+   "hash":"4ea576ffe5",
    "tags":[
    "events","days","page","judgment","published","starts","dates","name"
   ],"sections":[
    [1,1,"In-app events (Apple) and promotional content (Google)"],
-   [9,2,"Apple in-app events"],
-   [30,2,"Re-read 2026-12-14 [S14433]"],
-   [38,2,"Google Play"],
-   [60,2,"Calendar rules for the UAE"],
-   [72,2,"Decision rules"],
-   [82,2,"Failure modes"],
-   [92,2,"Choosing"],
-   [102,2,"Traps"],
-   [110,2,"Read log 2026-12-14"]
+   [11,2,"Apple in-app events"],
+   [32,2,"Re-read 2026-12-14 [S14433]"],
+   [40,2,"Google Play"],
+   [62,2,"Calendar rules for the UAE"],
+   [74,2,"Decision rules"],
+   [84,2,"Failure modes"],
+   [94,2,"Choosing"],
+   [104,2,"Traps"],
+   [112,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "launch-and-audit-playbook.md",
-   "hash":"2e4be807f7",
+   "hash":"3428aa6e6e",
    "tags":[
    "plan","launch","listing","installs","audit","goal","event","arabic"
   ],"sections":[
    [1,1,"App marketing: launch plan and audit playbook"],
    [8,2,"Inputs"],
    [14,2,"Launch plan (steps)"],
-   [46,2,"Audit checklist (pass or fail on evidence)"],
-   [58,2,"Worked example (fictional): Rimal Roastery"],
-   [69,2,"Quality gate (hand-in)"],
-   [78,2,"Choosing"],
-   [85,2,"Failure modes"],
-   [91,2,"Traps"],
-   [97,2,"Read log 2026-12-14"]
+   [47,2,"Audit checklist (pass or fail on evidence)"],
+   [59,2,"Worked example (fictional): Rimal Roastery"],
+   [70,2,"Quality gate (hand-in)"],
+   [79,2,"Choosing"],
+   [86,2,"Failure modes"],
+   [92,2,"Traps"],
+   [98,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "meta-app-promotion.md",
@@ -158,7 +158,7 @@
   ]},
   {"file":
    "paywalls-and-upgrade-screens.md",
-   "hash":"e7d30553bb",
+   "hash":"804c681c43",
    "tags":[
    "trial","first","plan","price","judgment","paywalls","store","value"
   ],"sections":[
@@ -179,23 +179,23 @@
   ]},
   {"file":
    "product-page-variants.md",
-   "hash":"038830f641",
+   "hash":"1b7392dc25",
    "tags":[
    "page","tests","read","custom","experiments","apple","judgment","link"
   ],"sections":[
    [1,1,"Product page variants and tests"],
-   [9,2,"Apple: custom product pages (CPP)"],
-   [26,2,"Apple: product page optimization (PPO)"],
-   [35,2,"Google Play"],
-   [43,2,"Re-read 2026-12-14 [S14431]"],
-   [50,2,"Decision rules"],
-   [66,2,"Worked mini-example (fictional)"],
-   [75,2,"Failure modes"],
-   [85,2,"Google Play listing experiments, read 2026-12-14 [S2000…"],
-   [97,2,"Advanced methods"],
-   [112,2,"Choosing"],
-   [122,2,"Traps"],
-   [129,2,"Read log 2026-12-14"]
+   [11,2,"Apple: custom product pages (CPP)"],
+   [28,2,"Apple: product page optimization (PPO)"],
+   [37,2,"Google Play"],
+   [45,2,"Re-read 2026-12-14 [S14431]"],
+   [52,2,"Decision rules"],
+   [68,2,"Worked mini-example (fictional)"],
+   [77,2,"Failure modes"],
+   [87,2,"Google Play listing experiments, read 2026-12-14 [S2000…"],
+   [99,2,"Advanced methods"],
+   [114,2,"Choosing"],
+   [124,2,"Traps"],
+   [131,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "push-and-in-app-messages.md",
@@ -257,7 +257,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"080683fb29",
+   "hash":"b95891492b",
    "tags":[
    "supports","apple","developer","published","title","https","tier",
    "publisher"
@@ -338,24 +338,24 @@
   ]},
   {"file":
    "store-listing.md",
-   "hash":"51f1e2825c",
+   "hash":"3ac8d1a0a0",
    "tags":[
    "screenshots","arabic","characters","page","text","name","read",
    "description"
   ],"sections":[
    [1,1,"Store listing: fields, limits and assets"],
-   [11,2,"Apple App Store: text fields"],
-   [22,2,"Apple App Store: screenshots and previews"],
-   [47,2,"Google Play: text fields"],
-   [55,2,"Google Play: graphics"],
-   [63,2,"Decisions"],
-   [83,2,"Failure modes"],
-   [93,2,"Worked mini-example (fictional)"],
-   [104,2,"Other Apple fields read 2026-12-14 [S14421]"],
-   [118,2,"Google Play fields read 2026-12-14 [S14423]"],
-   [138,2,"Choosing"],
-   [152,2,"Traps"],
-   [162,2,"Read log 2026-12-14"]
+   [13,2,"Apple App Store: text fields"],
+   [24,2,"Apple App Store: screenshots and previews"],
+   [49,2,"Google Play: text fields"],
+   [57,2,"Google Play: graphics"],
+   [65,2,"Decisions"],
+   [85,2,"Failure modes"],
+   [95,2,"Worked mini-example (fictional)"],
+   [106,2,"Other Apple fields read 2026-12-14 [S14421]"],
+   [120,2,"Google Play fields read 2026-12-14 [S14423]"],
+   [140,2,"Choosing"],
+   [154,2,"Traps"],
+   [164,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "store-review-privacy.md",

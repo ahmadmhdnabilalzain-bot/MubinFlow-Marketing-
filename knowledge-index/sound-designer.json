@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"94353a2b7b",
+   "hash":"04b1a639ba",
    "tags":[
    "reads","sound","voice","music","playbook","frameworks","film",
    "arabic"
@@ -151,7 +151,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"22985b7f7b",
+   "hash":"6d4af477f0",
    "tags":[
    "model","sound","plan","voice","audio","music","elevenlabs","read"
   ],"sections":[
@@ -167,7 +167,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"754a78a22c",
+   "hash":"9de0382192",
    "tags":[
    "sound","arabic","client","music","cents","voice","film","lines"
   ],"sections":[
@@ -321,10 +321,10 @@
  {"dir":"frameworks","files":[
   {"file":
    "ad-mix-recipes-and-ducking.md",
-   "hash":"90493d35e5",
+   "hash":"6f667a1804",
    "tags":[
    "voice","ducking","speech","lines","effects","loudness","levels",
-   "phone"
+   "side-chain"
   ],"sections":[
    [1,1,"Mix recipes for short ads and ducking"],
    [12,2,"Three kinds of ad, three recipes"],
@@ -365,21 +365,22 @@
   ]},
   {"file":
    "daw-and-tool-map.md",
-   "hash":"a1ed0edab8",
+   "hash":"1c98143f2c",
    "tags":[
-   "tool","stems","agent","check","person","return","sessions","repair"
+   "tool","stems","agent","client's","check","engineer","return",
+   "sessions"
   ],"sections":[
    [1,1,"DAW and tool map"],
-   [11,2,"The map (tool: the senior's job; how this agent gets it)"],
-   [44,2,"What the agent does itself"],
-   [51,2,"When to hand over, and the line to write"],
-   [83,2,"Checking the returned session"],
-   [92,2,"Choosing"],
-   [106,2,"Failure modes"]
+   [13,2,"The map (tool: the senior's job; how this agent gets it)"],
+   [47,2,"What the agent does itself"],
+   [54,2,"When to hand over, and the line to write"],
+   [86,2,"Checking the returned session"],
+   [95,2,"Choosing"],
+   [109,2,"Failure modes"]
   ]},
   {"file":
    "effects-vocabulary.md",
-   "hash":"671d9f32c5",
+   "hash":"a15de047c6",
    "tags":[
    "sound","effects","brand","packs","layer","voice","whoosh","every"
   ],"sections":[
@@ -394,7 +395,7 @@
   ]},
   {"file":
    "foley-and-spot-kits-uae.md",
-   "hash":"918e0c8815",
+   "hash":"e4aaa2adbc",
    "tags":[
    "events","sound","shot","close","soft","room","trap","music"
   ],"sections":[
@@ -412,9 +413,9 @@
   ]},
   {"file":
    "generated-audio-faults.md",
-   "hash":"11bad9c4dc",
+   "hash":"e735737196",
    "tags":[
-   "cure","voice","line","take","first","music","check","name"
+   "cure","voice","line","take","first","music","check","remake"
   ],"sections":[
    [1,1,"Generated audio faults"],
    [11,2,"Speech"],
@@ -426,9 +427,9 @@
   ]},
   {"file":
    "gulf-and-standard-arabic.md",
-   "hash":"8fe59dc6f6",
+   "hash":"35e2462ece",
    "tags":[
-   "voice","arabic","read","gulf","line","judgment","name","words"
+   "voice","arabic","read","words","gulf","line","judgment","name"
   ],"sections":[
    [1,1,"Gulf and standard Arabic in a voice"],
    [10,2,"The registers"],
@@ -440,17 +441,17 @@
   ]},
   {"file":
    "gulf-voice-shortlist.md",
-   "hash":"05a0e39aee",
+   "hash":"17b063cf3c",
    "tags":[
-   "voice","notice","emirati","listed","gulf","arabic","test","verified"
+   "voice","notice","emirati","listed","gulf","test","verified","voices"
   ],"sections":[
    [1,1,"Gulf voice shortlist (dated)"],
    [12,2,"How the list was made"],
    [23,2,"Candidates by job (read 2026-12-10)"],
-   [70,2,"Rules for using the list"],
-   [91,2,"Re-reading the list (monthly, or before each casting)"],
-   [100,2,"Choosing"],
-   [116,2,"Worked example"]
+   [69,2,"Rules for using the list"],
+   [90,2,"Re-reading the list (monthly, or before each casting)"],
+   [99,2,"Choosing"],
+   [115,2,"Worked example"]
   ]},
   {"file":
    "immersive-iamf-and-adm.md",
@@ -467,9 +468,9 @@
   ]},
   {"file":
    "levels-ducking-and-bands.md",
-   "hash":"f17080570f",
+   "hash":"994c5d7e6f",
    "tags":[
-   "voice","loudness","music","speech","levels","ducking","file","line"
+   "voice","loudness","music","speech","levels","ducking","peak","file"
   ],"sections":[
    [1,1,"Levels, ducking and bands"],
    [10,2,"Reference order"],
@@ -483,42 +484,42 @@
    [107,2,"Which gap applies"],
    [117,2,"When asked for louder"],
    [126,2,"Loudness by destination, read 2026-12-14"],
-   [163,2,"Choosing"],
-   [178,2,"Failure modes"]
+   [165,2,"Choosing"],
+   [180,2,"Failure modes"]
   ]},
   {"file":
    "music-and-licensing.md",
-   "hash":"8fa921a8c3",
+   "hash":"349ba3da45",
    "tags":[
-   "music","plan","track","licence","client","generated","library",
-   "holds"
+   "music","plan","track","generated","licence","client","library",
+   "terms"
   ],"sections":[
    [1,1,"Music and licensing"],
    [10,2,"The routes"],
    [25,2,"Generated music: what the pages say"],
    [43,2,"Generated music: what the terms allow"],
-   [88,2,"Licence tier for a spot that airs"],
-   [100,2,"Choosing"]
+   [87,2,"Licence tier for a spot that airs"],
+   [99,2,"Choosing"]
   ]},
   {"file":
    "music-bed-and-cut-to-beat.md",
-   "hash":"9dcca590cb",
+   "hash":"1eaff1b8b0",
    "tags":[
-   "beat","tempo","frame","last","music","first","frames","whole"
+   "beat","tempo","frame","frames","last","first","music","whole"
   ],"sections":[
    [1,1,"Music beds and cutting to the beat"],
    [12,2,"Pick the tempo before the track"],
-   [30,2,"The shape of a short bed"],
-   [49,2,"Cutting to the beat"],
-   [68,2,"Fitting a bed to a new length"],
-   [85,2,"UAE taste and timing [judgment]"],
-   [102,2,"Checks a reviewer can apply"],
-   [113,2,"Choosing"],
-   [123,2,"Failure modes"]
+   [32,2,"The shape of a short bed"],
+   [51,2,"Cutting to the beat"],
+   [70,2,"Fitting a bed to a new length"],
+   [87,2,"UAE taste and timing [judgment]"],
+   [104,2,"Checks a reviewer can apply"],
+   [115,2,"Choosing"],
+   [125,2,"Failure modes"]
   ]},
   {"file":
    "pace-and-breath.md",
-   "hash":"0e82369f31",
+   "hash":"cb14077b3a",
    "tags":[
    "word","voice","line","take","breath","judgment","speed","film"
   ],"sections":[
@@ -528,13 +529,13 @@
    [37,2,"Placing speech on the picture"],
    [49,2,"Fitting a take that is too long or short"],
    [62,2,"Choosing"],
-   [75,2,"Failure modes"]
+   [76,2,"Failure modes"]
   ]},
   {"file":
    "phone-playback.md",
-   "hash":"b60a90b145",
+   "hash":"42c6e6c0b8",
    "tags":[
-   "check","phone","speaker","voice","film","mono","music","effect"
+   "check","phone","speaker","mono","voice","film","music","effect"
   ],"sections":[
    [1,1,"Phone playback"],
    [7,2,"What a phone does to a mix [judgment]"],
@@ -546,38 +547,37 @@
   ]},
   {"file":
    "platform-loudness-and-sound-off.md",
-   "hash":"ad092aac77",
+   "hash":"51f7e0ec59",
    "tags":[
-   "loudness","sound","file","peak","delivery","hold","first","levels"
+   "loudness","sound","file","peak","checked","delivery","hold","first"
   ],"sections":[
    [1,1,"Loudness by placement and the sound-off first three sec…"],
    [12,2,"Working targets in this product"],
    [35,2,"Measuring"],
    [57,2,"Sound off and the first three seconds"],
    [80,2,"Phone check"],
-   [91,2,"Checks"],
-   [103,2,"Choosing"],
-   [114,2,"Failure modes"]
+   [92,2,"Checks"],
+   [104,2,"Choosing"],
+   [115,2,"Failure modes"]
   ]},
   {"file":
    "sfx-whooshes-risers-impacts.md",
-   "hash":"147e591be8",
+   "hash":"00d703c3b7",
    "tags":[
-   "risers","whooshes","frame","impacts","moves","picture","piece",
-   "reveal"
+   "risers","whooshes","frame","impacts","moves","piece","reveal","sound"
   ],"sections":[
    [1,1,"Whooshes, risers, impacts and stings"],
-   [13,2,"What each sound is for"],
-   [32,2,"Anatomy of a whoosh"],
-   [51,2,"Anatomy of a riser"],
-   [65,2,"Anatomy of an impact"],
-   [81,2,"Matching the sound to the brand"],
-   [97,2,"Choosing"],
-   [108,2,"Failure modes"]
+   [12,2,"What each sound is for"],
+   [31,2,"Anatomy of a whoosh"],
+   [50,2,"Anatomy of a riser"],
+   [64,2,"Anatomy of an impact"],
+   [80,2,"Matching the sound to the brand"],
+   [96,2,"Choosing"],
+   [107,2,"Failure modes"]
   ]},
   {"file":
    "sound-prompt-patterns-by-model.md",
-   "hash":"7652b19c1c",
+   "hash":"94fdfa295e",
    "tags":[
    "sound","prompt","door","instrumental","music","shot","event","file"
   ],"sections":[
@@ -661,7 +661,7 @@
   ]},
   {"file":
    "voice-led-timing.md",
-   "hash":"b7737960c8",
+   "hash":"85ef84413e",
    "tags":[
    "lines","scene","voice","film","picture","starting","captions","clip"
   ],"sections":[
@@ -731,9 +731,9 @@
   ]},
   {"file":
    "photosensitivity-and-contrast.md",
-   "hash":"40937c953b",
+   "hash":"bd4396da4d",
    "tags":[
-   "flashes","text","white","second","contrast","count","frame","gold"
+   "flashes","text","white","second","contrast","frame","gold","picture"
   ],"sections":[
    [1,1,"Flashes and text contrast on film: two visual measures …"],
    [9,2,"What was run, and what was not"],
@@ -757,20 +757,20 @@
  {"dir":"library/sound-craft","files":[
   {"file":
    "adr-session.md",
-   "hash":"8020e8d03a",
+   "hash":"cecadc727c",
    "tags":[
-   "line","room","takes","fits","record","booth","floor","judgment"
+   "line","room","record","takes","fits","booth","floor","judgment"
   ],"sections":[
    [1,1,"ADR session: cue, record, comp, fit and match"],
-   [20,2,"What a top practitioner holds"],
-   [38,2,"The session sheet"],
-   [45,2,"Steps"],
-   [69,2,"Method: measure the offset, then fit"],
-   [93,2,"Match the noise floor"],
-   [100,2,"UAE conditions"],
-   [114,2,"Choosing"],
-   [128,2,"Worked example, invented"],
-   [141,2,"Hand-in check and gate"]
+   [21,2,"What a top practitioner holds"],
+   [39,2,"The session sheet"],
+   [46,2,"Steps"],
+   [70,2,"Method: measure the offset, then fit"],
+   [94,2,"Match the noise floor"],
+   [101,2,"UAE conditions"],
+   [115,2,"Choosing"],
+   [129,2,"Worked example, invented"],
+   [142,2,"Hand-in check and gate"]
   ]},
   {"file":
    "atmos-binaural-and-downmix.md",
@@ -790,7 +790,7 @@
   ]},
   {"file":
    "audio-open-tools.md",
-   "hash":"ea5dcb28ce",
+   "hash":"e389e64e12",
    "tags":[
    "read","here","file","measured","s6905","ffmpeg","loudness","audio"
   ],"sections":[
@@ -804,7 +804,7 @@
   ]},
   {"file":
    "chant-and-singing.md",
-   "hash":"e0fae90f25",
+   "hash":"a113dc4edf",
    "tags":[
    "voice","chant","cents","line","crowd","pitch","takes","check"
   ],"sections":[
@@ -819,25 +819,25 @@
   ]},
   {"file":
    "cinema-calibration.md",
-   "hash":"b79cd56e3d",
+   "hash":"ef5c055693",
    "tags":[
    "calibration","dbfs","cinema","reference","file","trailer","checked",
    "room"
   ],"sections":[
    [1,1,"Cinema calibration: from digital level to what the room…"],
-   [16,2,"What a top practitioner holds"],
-   [36,2,"Method 1: make a test signal and check it"],
-   [53,2,"Method 2: read the stage's calibration sheet"],
-   [61,2,"Method 3: translate a desk level for a client"],
-   [70,2,"Choosing"],
-   [79,2,"Worked example, invented"],
-   [91,2,"Hand-in and gate"]
+   [19,2,"What a top practitioner holds"],
+   [39,2,"Method 1: make a test signal and check it"],
+   [56,2,"Method 2: read the stage's calibration sheet"],
+   [64,2,"Method 3: translate a desk level for a client"],
+   [73,2,"Choosing"],
+   [82,2,"Worked example, invented"],
+   [94,2,"Hand-in and gate"]
   ]},
   {"file":
    "daw-handover-reference.md",
-   "hash":"e965d73414",
+   "hash":"0231e10422",
    "tags":[
-   "tool","read","sheet","stem","workstation","file","frame","open"
+   "tool","read","sheet","stem","file","frame","open","rate"
   ],"sections":[
    [1,1,"DAW hand-over reference: the session sheet and what is …"],
    [14,2,"What a top practitioner holds"],
@@ -863,18 +863,18 @@
   ]},
   {"file":
    "field-recording.md",
-   "hash":"fdfd0372de",
+   "hash":"f26bbb6bce",
    "tags":[
    "recording","sound","files","check","recorder","floor","judgment",
    "line"
   ],"sections":[
    [1,1,"Field recording: ambiences, spot effects and a sound li…"],
-   [24,2,"What a top practitioner holds"],
-   [46,2,"Method: the recording brief"],
-   [58,2,"Method: check what comes back"],
-   [78,2,"Choosing"],
-   [90,2,"Worked example, invented"],
-   [104,2,"Hand-in check and gate"]
+   [23,2,"What a top practitioner holds"],
+   [45,2,"Method: the recording brief"],
+   [57,2,"Method: check what comes back"],
+   [77,2,"Choosing"],
+   [89,2,"Worked example, invented"],
+   [103,2,"Hand-in check and gate"]
   ]},
   {"file":
    "file-metadata.md",
@@ -920,7 +920,7 @@
   ]},
   {"file":
    "mastering-chain.md",
-   "hash":"66e1e8bc14",
+   "hash":"e5e2616874",
    "tags":[
    "peak","loudness","dbtp","true","lufs","ceiling","fits","limiter"
   ],"sections":[
@@ -964,7 +964,7 @@
   ]},
   {"file":
    "plugin-chains.md",
-   "hash":"37054d06ad",
+   "hash":"9c62936bb2",
    "tags":[
    "peak","chains","compressor","limiter","voice","stage","attack","fits"
   ],"sections":[
@@ -982,7 +982,7 @@
   ]},
   {"file":
    "podcast-and-audiobook-chain.md",
-   "hash":"085f2cb7e9",
+   "hash":"90cdc72339",
    "tags":[
    "mono","lufs","stereo","loudness","show","kbps","voice","dbtp"
   ],"sections":[
@@ -992,7 +992,7 @@
    [70,2,"Run here: the chain on a voice with PLR 16.2 dB"],
    [79,2,"Choosing"],
    [92,2,"Worked example, invented"],
-   [105,2,"Hand-in check and gate"]
+   [106,2,"Hand-in check and gate"]
   ]},
   {"file":
    "spectral-repair-and-restoration.md",
@@ -1025,7 +1025,7 @@
   ]},
   {"file":
    "synthesis-and-sample-sources.md",
-   "hash":"0a5c5d9039",
+   "hash":"f10d133705",
    "tags":[
    "sound","fits","open","peak","tool","centroid","code","error"
   ],"sections":[
@@ -1073,7 +1073,7 @@
   ]},
   {"file":
    "broadcaster-spec-intake.md",
-   "hash":"5970ca5814",
+   "hash":"d3b2452b25",
    "tags":[
    "master","venue","rate","station","refresh","sheet","spec","written"
   ],"sections":[
@@ -1147,7 +1147,7 @@
   ]},
   {"file":
    "dub-an-arabic-film.md",
-   "hash":"79b75c7ea7",
+   "hash":"9cc4ffc93c",
    "tags":[
    "line","voice","source","arabic","film","timing","read","speaker"
   ],"sections":[
@@ -1176,16 +1176,16 @@
   ]},
   {"file":
    "final-listen.md",
-   "hash":"81167378d8",
+   "hash":"25ac587c0e",
    "tags":[
-   "checks","read-back","read","transcripts","numbers","exported",
-   "against","gate"
+   "checks","read-back","exported","read","transcript","measured",
+   "numbers","words"
   ],"sections":[
    [1,1,"Final read-back"],
    [12,2,"Steps"],
-   [34,2,"Decision points"],
-   [44,2,"Choosing"],
-   [58,2,"Failure modes"]
+   [35,2,"Decision points"],
+   [45,2,"Choosing"],
+   [59,2,"Failure modes"]
   ]},
   {"file":
    "fix-a-bad-sound.md",
@@ -1201,19 +1201,20 @@
   ]},
   {"file":
    "foley-and-adr-request.md",
-   "hash":"81bdbaad3a",
+   "hash":"336af93d39",
    "tags":[
-   "sound","line","room","recorded","check","foley","library","names"
+   "sound","line","recorded","room","check","foley","generation",
+   "library"
   ],"sections":[
    [1,1,"Foley and ADR request"],
-   [17,2,"Decide first: library, generate, or record"],
-   [32,2,"The request (to the film's producer or a freelance reco…"],
+   [18,2,"Decide first: library, generate, or record"],
+   [32,2,"The request (to the client, or the client's own produce…"],
    [43,2,"ADR, Arabic and English"],
-   [55,2,"Checking what comes back"],
-   [69,2,"Cost"],
-   [75,2,"Worked example"],
-   [84,2,"Choosing"],
-   [100,2,"Failure modes"]
+   [56,2,"Checking what comes back"],
+   [70,2,"Cost"],
+   [76,2,"Worked example"],
+   [85,2,"Choosing"],
+   [101,2,"Failure modes"]
   ]},
   {"file":
    "live-failure-incident.md",
@@ -1265,7 +1266,7 @@
   ]},
   {"file":
    "music-clearance-request.md",
-   "hash":"8ef9b6feb5",
+   "hash":"cf3c4615fd",
    "tags":[
    "licence","music","track","library","online","master","reply","tier"
   ],"sections":[
@@ -1294,7 +1295,7 @@
   ]},
   {"file":
    "native-listener-test.md",
-   "hash":"a3960dc63c",
+   "hash":"67d9f4f955",
    "tags":[
    "word","arabic","transcript","lines","voice","scribe","accent","name"
   ],"sections":[

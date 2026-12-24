@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"209a6d6ca2",
+   "hash":"b8d1c763a2",
    "tags":[
-   "read","request","shot","generation","model","piece","never","voice"
+   "read","request","shot","generation","model","piece","judging","never"
   ],"sections":[
    [16,1,"Media generation"],
    [27,2,"The hard rule"],
@@ -72,7 +72,7 @@
   ]},
   {"file":
    "cgi-simulation-looks.md",
-   "hash":"262e7ac4c3",
+   "hash":"618e600780",
    "tags":[
    "slow","cloth","thin","liquids","lights","particles","smoke","first"
   ],"sections":[
@@ -90,25 +90,25 @@
   ]},
   {"file":
    "cgi-vfx-method.md",
-   "hash":"ec6959ebe4",
+   "hash":"87cae64f51",
    "tags":[
-   "effects","product","plate","element","shot","still","light","added"
+   "effects","product","plate","element","shot","still","light","never"
   ],"sections":[
    [1,1,"CGI and visual effects: the method"],
    [16,2,"What the craft is"],
    [25,2,"The ladder: choose the cheapest route that reads as real"],
-   [47,2,"Five questions before a shot is written"],
-   [62,2,"Truth of the product"],
-   [79,2,"Camera and grain, the quiet half"],
-   [96,2,"Pacing"],
-   [106,2,"Per-model rules that follow from the above"],
-   [121,2,"Where each kind of effect is made"],
-   [135,2,"Evidence the agent cites"],
-   [143,2,"Sources"]
+   [48,2,"Five questions before a shot is written"],
+   [63,2,"Truth of the product"],
+   [80,2,"Camera and grain, the quiet half"],
+   [98,2,"Pacing"],
+   [108,2,"Per-model rules that follow from the above"],
+   [123,2,"Where each kind of effect is made"],
+   [137,2,"Evidence the agent cites"],
+   [145,2,"Sources"]
   ]},
   {"file":
    "cgi-vfx-review-bar.md",
-   "hash":"7197949a69",
+   "hash":"378b23cffa",
    "tags":[
    "change","shot","cause","effects","checks","plate","single","typical"
   ],"sections":[
@@ -119,11 +119,11 @@
    [82,2,"Routes when a model is the cause"],
    [92,2,"The line plan: what a plan names"],
    [107,2,"Gaps: tools and models we lack"],
-   [135,2,"Sources"]
+   [137,2,"Sources"]
   ]},
   {"file":
    "cgi-vfx-uae-briefs.md",
-   "hash":"e39ba1b7f2",
+   "hash":"e95c9e589a",
    "tags":[
    "slow","briefs","light","soft","still","step","push-in","shot"
   ],"sections":[
@@ -138,18 +138,18 @@
   ]},
   {"file":
    "choosing-models.md",
-   "hash":"c8b896c2cf",
+   "hash":"817d5e6477",
    "tags":[
-   "model","video","shot","still","take","happy","muse","real"
+   "model","shot","video","still","happy","muse","take","film"
   ],"sections":[
    [1,1,"Choosing a model and a mode"],
    [12,2,"Step 1: choose the route, not the model"],
    [28,2,"Step 2: choose by shot type"],
-   [52,2,"Step 3: what each family does badly"],
-   [83,2,"Step 4: mode inside a model"],
-   [102,2,"Decision rule when two models fit"],
-   [108,2,"Failure modes"],
-   [115,2,"Choosing"]
+   [55,2,"Step 3: what each family does badly"],
+   [87,2,"Step 4: mode inside a model"],
+   [107,2,"Decision rule when two models fit"],
+   [116,2,"Failure modes"],
+   [123,2,"Choosing"]
   ]},
   {"file":
    "fallbacks.md",
@@ -167,10 +167,27 @@
    [83,2,"Choosing"]
   ]},
   {"file":
-   "judging.md",
-   "hash":"6d48f30bd1",
+   "film-method.md",
+   "hash":"682202491b",
    "tags":[
-   "frames","sampled","report","show","clipping","check","failed",
+   "shot","film","reported","light","camera","first","frame","judgment"
+  ],"sections":[
+   [1,1,"A film is prepared before any request is written"],
+   [15,2,"The owner's standards and stages"],
+   [67,2,"Avoid (the owner's 50 points)"],
+   [113,2,"Story, look, storyboard"],
+   [130,2,"Cast, clothes, places, props"],
+   [150,2,"The shot request"],
+   [169,2,"Takes and edit"],
+   [180,2,"Which film model makes a shot"],
+   [206,2,"Where makers disagree"],
+   [214,2,"The prepared list"]
+  ]},
+  {"file":
+   "judging.md",
+   "hash":"567eeddbcc",
+   "tags":[
+   "frames","sampled","report","show","check","clipping","failed",
    "viewer"
   ],"sections":[
    [1,1,"Judging a result"],
@@ -191,40 +208,39 @@
   ]},
   {"file":
    "model-parameters.md",
-   "hash":"dc171306d2",
+   "hash":"53d48bdb18",
    "tags":[
-   "defaults","model","field","file","list","page","host's","video"
+   "defaults","model","field","list","page","file","video","host's"
   ],"sections":[
    [1,1,"Model parameters, dated"],
    [13,2,"Sizes"],
    [27,2,"Exclusion fields"],
    [33,2,"Rules for every request"],
    [49,2,"Film"],
-   [75,2,"Account limits and retries"],
-   [83,2,"ElevenLabs"],
-   [116,2,"Choosing"]
+   [79,2,"Account limits and retries"],
+   [87,2,"ElevenLabs"],
+   [120,2,"Choosing"]
   ]},
   {"file":
    "muse-prompting.md",
-   "hash":"cf03dcef7b",
+   "hash":"226a3efc82",
    "tags":[
-   "official","clip","shots","take","keep","prompting","words","camera"
+   "official","shots","take","clip","keep","first","prompting","words"
   ],"sections":[
    [1,1,"Muse Video 2.0: what the maker says and what is only re…"],
    [12,2,"Writing the prompt"],
-   [33,2,"Length"],
-   [51,2,"Sound"],
-   [66,2,"People, props and continuity"],
-   [84,2,"Realism habits"],
-   [95,2,"Modes"],
-   [111,2,"Review"]
+   [34,2,"Length"],
+   [52,2,"Sound"],
+   [67,2,"People, props and continuity"],
+   [85,2,"Realism habits"],
+   [97,2,"Modes"],
+   [113,2,"Review"]
   ]},
   {"file":
    "never-in-a-request.md",
-   "hash":"749aca5df3",
+   "hash":"0a8863a6f8",
    "tags":[
-   "never","rule","words","consent","real","request","client's",
-   "describe"
+   "never","rule","words","consent","model","real","request","client's"
   ],"sections":[
    [1,1,"What never goes in a request"],
    [6,2,"1. Text, logos and lettering"],
@@ -238,40 +254,40 @@
   ]},
   {"file":
    "photographed-people.md",
-   "hash":"25651d2485",
+   "hash":"79e88341f2",
    "tags":[
    "light","person","camera","picture","skin","hair","source","cloth"
   ],"sections":[
    [1,1,"People who read as photographed"],
    [14,2,"What makes a human real, under any camera"],
    [23,2,"The photographer's brief"],
-   [45,2,"Kinds of picture"],
-   [63,2,"Character sheet first"],
-   [74,2,"Tells that mark a picture as made"]
+   [47,2,"Kinds of picture"],
+   [65,2,"Character sheet first"],
+   [76,2,"Tells that mark a picture as made"]
   ]},
   {"file":
    "preflight.md",
-   "hash":"84248156d5",
+   "hash":"e378d9b0c7",
    "tags":[
-   "attempt","lists","route","stop","steps","call","checked","every"
+   "lists","attempt","route","stop","steps","call","checked","every"
   ],"sections":[
    [1,1,"Pre-flight checklist"],
    [10,2,"A. The plan and the budget"],
    [24,2,"A2. The route and the references"],
-   [34,2,"B. The brief and the claim"],
-   [44,2,"C. Route, model and parameters"],
-   [56,2,"D. References and files"],
-   [65,2,"E. Size and length"],
-   [74,2,"F. The request text"],
-   [88,2,"G. The record"],
-   [98,2,"Result"],
-   [103,2,"Choosing"]
+   [36,2,"B. The brief and the claim"],
+   [46,2,"C. Route, model and parameters"],
+   [58,2,"D. References and files"],
+   [67,2,"E. Size and length"],
+   [76,2,"F. The request text"],
+   [91,2,"G. The record"],
+   [101,2,"Result"],
+   [106,2,"Choosing"]
   ]},
   {"file":
    "product-fidelity.md",
-   "hash":"ad98613daa",
+   "hash":"9cdf49d11e",
    "tags":[
-   "label","product","photograph","frame","pack","video","reference",
+   "label","photograph","product","video","frame","pack","reference",
    "colour"
   ],"sections":[
    [1,1,"Product fidelity with generated video and pictures"],
@@ -299,7 +315,7 @@
   ]},
   {"file":
    "references-consistency.md",
-   "hash":"843f4e8d03",
+   "hash":"bf3ef7ae96",
    "tags":[
    "reference","product","shot","frame","character","keeping","model",
    "same"
@@ -318,22 +334,22 @@
   ]},
   {"file":
    "request-sheet.md",
-   "hash":"f56d5a2215",
+   "hash":"edec5e0eab",
    "tags":[
    "attempt","sheet","step","call","fields","never","piece","plate"
   ],"sections":[
    [1,1,"The request sheet"],
    [9,2,"Header (fixed before the first call)"],
-   [33,2,"Each attempt"],
-   [77,2,"Worked example: attempt 1"],
-   [108,2,"Worked example: attempt 2, one change, new key"],
-   [121,2,"Worked example: no generation"],
-   [129,2,"Filling rules"],
-   [136,2,"Choosing"]
+   [34,2,"Each attempt"],
+   [78,2,"Worked example: attempt 1"],
+   [109,2,"Worked example: attempt 2, one change, new key"],
+   [122,2,"Worked example: no generation"],
+   [130,2,"Filling rules"],
+   [137,2,"Choosing"]
   ]},
   {"file":
    "route-decision.md",
-   "hash":"16023a90d5",
+   "hash":"1c7f9ee538",
    "tags":[
    "route","product","client","piece","client's","clips","generated",
    "file"
@@ -387,9 +403,10 @@
   ]},
   {"file":
    "shot-library-places.md",
-   "hash":"55cc04dffa",
+   "hash":"a4c20ea57c",
    "tags":[
-   "photographs","real","light","shots","goes","hands","wrong","client's"
+   "photographs","real","light","shots","generated","goes","hands",
+   "wrong"
   ],"sections":[
    [1,1,"The shots a top-five film is built from: property, serv…"],
    [9,2,"Property (a development, a unit, a listing)"],
@@ -401,16 +418,16 @@
   ]},
   {"file":
    "shot-library-products.md",
-   "hash":"904744eda8",
+   "hash":"654903b59b",
    "tags":[
    "goes","light","shots","wrong","judge","hands","macro","slow"
   ],"sections":[
    [1,1,"The shots a top-five film is built from: food, beauty, …"],
    [16,2,"Food and drink (a cup of coffee, a dessert, a bottled d…"],
    [48,2,"Beauty (skincare, fragrance, cosmetics)"],
-   [72,2,"Fashion (garments, accessories)"],
-   [92,2,"Sound for all three: sound-finish.md."],
-   [94,2,"Choosing"]
+   [73,2,"Fashion (garments, accessories)"],
+   [93,2,"Sound for all three: sound-finish.md."],
+   [95,2,"Choosing"]
   ]},
   {"file":
    "sound-and-music.md",
@@ -445,7 +462,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"c8a2c271c9",
+   "hash":"1ae22a8cc1",
    "tags":[
    "elevenlabs","https","published","publisher","retrieved","supports",
    "tier","title"
@@ -490,11 +507,17 @@
    [344,2,"S18104"],
    [353,2,"S18105"],
    [362,2,"S18106"],
-   [371,2,"S18107"]
+   [371,2,"S18107"],
+   [381,2,"S21114"],
+   [391,2,"S21115"],
+   [401,2,"S21116"],
+   [411,2,"S21117"],
+   [421,2,"S21118"],
+   [431,2,"S21119"]
   ]},
   {"file":
    "still-requests.md",
-   "hash":"d1d46d919b",
+   "hash":"21990d56a7",
    "tags":[
    "official","light","s17630","reported","colour","product","requests",
    "s17631"
@@ -509,19 +532,19 @@
    [94,3,"Food"],
    [101,3,"Interior and property"],
    [107,3,"People"],
-   [120,3,"Abstract backgrounds"],
-   [128,2,"Nano Banana 3 rules (read 21 Dec 2026)"],
-   [135,3,"Order and shape of the request"],
-   [151,3,"Words in pictures, and Arabic"],
-   [168,3,"Reference images"],
-   [183,3,"Editing and inpainting"],
-   [207,3,"Aspect, size and resolution"],
-   [221,3,"Camera, lens and light"],
-   [233,3,"Photoreal skin and materials"],
-   [246,3,"Brand colour"],
-   [254,3,"Transparent backgrounds"],
-   [262,2,"Seeds"],
-   [267,2,"Worked piece: a plate for a vertical clip (fictional cl…"]
+   [122,3,"Abstract backgrounds"],
+   [130,2,"Nano Banana 3 rules (read 21 Dec 2026)"],
+   [137,3,"Order and shape of the request"],
+   [153,3,"Words in pictures, and Arabic"],
+   [170,3,"Reference images"],
+   [185,3,"Editing and inpainting"],
+   [209,3,"Aspect, size and resolution"],
+   [223,3,"Camera, lens and light"],
+   [235,3,"Photoreal skin and materials"],
+   [248,3,"Brand colour"],
+   [256,3,"Transparent backgrounds"],
+   [264,2,"Seeds"],
+   [269,2,"Worked piece: a plate for a vertical clip (fictional cl…"]
   ]},
   {"file":
    "transformations.md",
@@ -542,60 +565,59 @@
   ]},
   {"file":
    "video-from-image.md",
-   "hash":"f9a609308b",
+   "hash":"c0372062b4",
    "tags":[
    "still","clip","moves","shot","camera","frame","frames","step"
   ],"sections":[
    [1,1,"Video from a still, or between frames"],
    [11,2,"Steps"],
-   [26,2,"Request anatomy"],
-   [47,2,"First and last frames"],
-   [63,2,"Loops"],
-   [78,2,"Edit and extend"],
-   [88,2,"Sequences longer than one shot (the 15-second case)"],
-   [108,2,"Worked piece: the Reel clip (fictional client Rimal Roa…"],
-   [140,2,"People and movement"],
-   [150,2,"Failure modes"],
-   [157,2,"Choosing"]
+   [29,2,"Request anatomy"],
+   [50,2,"First and last frames"],
+   [66,2,"Loops"],
+   [81,2,"Edit and extend"],
+   [91,2,"Sequences longer than one shot (the 15-second case)"],
+   [111,2,"Worked piece: the Reel clip (fictional client Rimal Roa…"],
+   [144,2,"People and movement"],
+   [154,2,"Failure modes"],
+   [161,2,"Choosing"]
   ]},
   {"file":
    "video-from-text.md",
-   "hash":"75607a2795",
+   "hash":"9a116eb26e",
    "tags":[
    "shots","video","action","camera","models","muse","subject","wording"
   ],"sections":[
    [1,1,"Requests for video from text"],
-   [11,2,"The anatomy"],
-   [29,2,"Rules that apply to both film models"],
-   [52,2,"Parameters that matter"],
-   [58,2,"Shot lengths"],
-   [69,2,"Worked piece: a background clip (fictional client Dalee…"],
-   [91,2,"People and movement"],
-   [101,2,"Failure modes"],
-   [107,2,"Choosing"]
+   [12,2,"The anatomy"],
+   [30,2,"Rules that apply to both film models"],
+   [53,2,"Parameters that matter"],
+   [59,2,"Shot lengths"],
+   [70,2,"Worked piece: a background clip (fictional client Dalee…"],
+   [92,2,"People and movement"],
+   [102,2,"Failure modes"],
+   [108,2,"Choosing"]
   ]},
   {"file":
    "voice-arabic.md",
-   "hash":"291319da11",
+   "hash":"b29cb484ce",
    "tags":[
-   "arabic","words","names","read","dates","judgment","numbers",
-   "confirmed"
+   "arabic","words","names","read","dates","judgment","numbers","voice"
   ],"sections":[
    [1,1,"Arabic and Gulf voice, names, numbers and dates"],
    [12,2,"Choosing the Arabic register"],
-   [27,2,"Rewriting an Arabic script for the ear"],
-   [42,2,"Voice notes (dated)"],
-   [52,2,"Names of brands and places"],
-   [83,2,"Text normalisation"],
-   [94,2,"Numbers, dates, prices and times: Arabic"],
-   [112,2,"Numbers, dates, prices and times: English"],
-   [127,2,"Pace and length"],
-   [135,2,"Checks (see judging.md)"],
-   [149,2,"Failure modes"]
+   [28,2,"Rewriting an Arabic script for the ear"],
+   [43,2,"Voice notes (dated)"],
+   [53,2,"Names of brands and places"],
+   [84,2,"Text normalisation"],
+   [95,2,"Numbers, dates, prices and times: Arabic"],
+   [113,2,"Numbers, dates, prices and times: English"],
+   [128,2,"Pace and length"],
+   [137,2,"Checks (see judging.md)"],
+   [151,2,"Failure modes"]
   ]},
   {"file":
    "voice.md",
-   "hash":"9114826916",
+   "hash":"d18fd5f9fd",
    "tags":[
    "voice","part","models","script","step","read","requested","judgment"
   ],"sections":[
@@ -614,7 +636,7 @@
   ]},
   {"file":
    "worked-decisions.md",
-   "hash":"8d51f06590",
+   "hash":"b6e1dd17f9",
    "tags":[
    "senior","junior","options","situation","words","attempt","clip",
    "generate"
@@ -628,9 +650,9 @@
    [64,2,"6. The 15-second sequence"],
    [74,2,"7. The voice-over that is too long"],
    [84,2,"8. A name said wrongly"],
-   [95,2,"9. A clone without consent"],
-   [106,2,"10. The third attempt"],
-   [118,2,"Choosing"]
+   [96,2,"9. A clone without consent"],
+   [107,2,"10. The third attempt"],
+   [119,2,"Choosing"]
   ]}
  ]}
 ]}

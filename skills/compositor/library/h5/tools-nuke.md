@@ -76,8 +76,8 @@ is marked as read, not run.
 
 ## Choosing
 
-- Fits a hero film shot, a long matte job, a 3D render with passes:
-  hand to a Nuke artist. Not done by the agent.
+- A hero film shot, a long matte job, a 3D render with passes: the
+  craft is Nuke's; we have no Nuke route, so Blender or change it.
 - Fits a short social clip: do not use Nuke; the free route is
   enough (`tools-fusion.md`, `tools-natron.md`).
 - Fits a studio that already has seats: ask for the script back.

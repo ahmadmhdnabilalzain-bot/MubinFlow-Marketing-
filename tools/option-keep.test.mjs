@@ -114,12 +114,12 @@ test('4nz: the flow keeps the five shown and the pick, appended', () => {
 
 test('4nz: the flow keeps the three motions and the choice', () => {
   const file = put('order-m.json', { ...order(), picks: [{ pick: 'a' }] });
-  motion(file, put('motion.json', { motion: '3d', by: { role: 'client' },
+  motion(file, put('motion.json', { motion: 'made-3d', by: { role: 'client' },
     at: '2026-12-17T09:05:00.000Z' }));
   const got = JSON.parse(fs.readFileSync(file, 'utf8'));
   assert.deepEqual(MarketingShownOptions.parse(got.shown[0]).shown,
-    ['static', '3d', 'animated']);
-  assert.equal(got.shown[0].picked, '3d');
+    ['live-3d', 'film', 'made-3d']);
+  assert.equal(got.shown[0].picked, 'made-3d');
 });
 
 test('planted fault: a showing the file loses is found', () => {

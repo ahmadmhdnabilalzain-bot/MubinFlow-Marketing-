@@ -39,7 +39,7 @@ a beat is 15 frames and a bar 60 (beat = 24 x 60 / BPM frames):
 |---|---|---|
 | Set-up | about 2.5 s | 60 (four beats) |
 | Build, early | about 1.9 s | 45 (three beats) |
-| Build, late | about 1.0 s | 30 or 18 |
+| Build, late | about 1.0 s | 30 (two beats) |
 | Montage, early | about 0.6 s | 15 (one beat) |
 | Montage, late | under 0.4 s | 7 or 8 (half a beat) |
 

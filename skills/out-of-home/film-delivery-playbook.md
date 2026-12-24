@@ -2,7 +2,8 @@
 
 Verified: 2026-12-10
 
-Playbook for the film editor and graphic designer.
+Playbook for the film editor and graphic designer. Advice only: outdoor
+adverts are not a service we sell (4vi).
 
 ## Trigger
 

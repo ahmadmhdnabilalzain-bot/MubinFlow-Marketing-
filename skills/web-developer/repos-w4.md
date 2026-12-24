@@ -156,5 +156,5 @@ see [font licences](../design-foundations/fonts/licences-in-practice.md).
 - Use, study or reject: use only with the licence file read and the
   version pinned; study-only items never ship.
 - Does not fit: a package with no licence text or a custom, AGPL or
-  GPL licence; the managing-director agent settles before any use.
+  GPL licence: it is not shipped to a client.
 - Trap: dates here are a snapshot; re-read before each project.

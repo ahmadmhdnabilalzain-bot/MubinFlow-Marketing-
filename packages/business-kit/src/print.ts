@@ -18,6 +18,9 @@ import { type Qr, qrCmds } from "./qr";
 import { type Anchor, type Item, setLine, wrap } from "./typeset";
 
 export const BLEED = 3, SAFE = 5;
+/** A business card keeps 6 mm; every other printed item keeps SAFE. */
+export const CARD_SAFE = 6;
+export const MAX_CARD_QR_MM = 14;
 /** The UAE business card: 90 x 50 mm trim, 3 mm bleed, 5 mm safe. */
 export const CARD: [number, number] = [90, 50];
 export const A4MM: [number, number] = [210, 297];
@@ -168,7 +171,8 @@ export function cardFace(id: Identity, v: View, i: number,
   }
   const page: Page = { w: W, h: mm(th), items: [bgFor(ground, tw, th),
     ...plate, ...art], clip: clipOf(tw, th) };
-  return { page, art, trim: CARD, minTypePt: 7, rec };
+  return { page, art, trim: CARD, rec,
+    minTypePt: Math.min(...rec.lines.map((l) => l.sizePt)) };
 }
 
 /** A4 letterhead: mark at the top, one details line at the foot. */
@@ -218,8 +222,9 @@ export function printPdf(pc: Piece, title: string): PrintOut {
   try {
     if (!hasGhostscript()) throw new Error("no Ghostscript");
     return { rgb, cmyk: makePrintPdf(job, title, bundledProfile()),
-      note: "CMYK file marked PDF/X-3 by Ghostscript; no validator has " +
-        "passed it. Ask the printer for their own spec first." };
+      note: "CMYK file marked PDF/X-3 by Ghostscript with its own CMYK "
+        + "profile, not FOGRA51 or 52; no validator has passed it. Ask "
+        + "the printer for their own spec first." };
   } catch {
     return { rgb, note: "RGB print PDF with bleed and marks. No CMYK " +
       "file: Ghostscript or its profile is missing on this host." };

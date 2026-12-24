@@ -85,11 +85,11 @@ Five steps, carried by [the logo method](playbooks/logo-method.md):
 6. The mark is judged where it is hardest: 16 px, one colour, a
    blur, and a row of its rivals (`harpercollins.md`, `polene.md`).
    A mark that wins only at poster size is a picture.
-7. The mark is vector shapes you drew (the one statement of this
-   rule; other files link here). No generated picture is the mark and
-   no bitmap is traced; the kit refuses both. No image model touches
-   a logo, not even as sketch input (4r, 4k, 4qg). Library marks are
-   starting geometry only: every delivered mark gets a bespoke cut
+7. Code draws letters only, no symbol (5bd). A symbol comes from a
+   picture model, from a written idea, one colour and without letters,
+   then a clean vector master checked against the picture (5be; the
+   one statement of this rule). No raw trace is delivered. Library
+   marks are study only, and every delivered mark gets a bespoke cut
    and is never delivered twice (4ta, ruling 4).
 8. The commercial frame is fixed: paid in advance, five routes shown,
    two revision rounds on clear workable feedback (a swap to another
@@ -125,8 +125,8 @@ on evidence.
 - Prepared (`release_request` naming the `ref`): the routes shown to
   the client (the Account Manager requests it); the file set to hand
   over (`hand-over-logo-files`; released by the senior agent, 4qp).
-- Never: build files from an unsigned mark; use a generated picture
-  or a traced bitmap as the mark; use a font without a licence line;
+- Never: build files from an unsigned mark; deliver a raw generated
+  picture or a raw trace as the mark; use a font without a licence line;
   claim registrability, uniqueness or a reading by a person.
 
 ## Escalate

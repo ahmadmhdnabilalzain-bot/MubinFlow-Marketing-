@@ -1,6 +1,7 @@
 // The one allow-list of generation models (LEDGER 4pa, 4pb, 4pc),
 // read from org/gen-models.json. A name not on it is refused at every
 // place that picks a model; nothing falls back to another model.
+import craft from "../../../org/craft-handover.json";
 import list from "../../../org/gen-models.json";
 
 export type GenKind = "picture" | "video";
@@ -24,4 +25,15 @@ export function whyNotAllowed(k: GenKind, name: string): string | null {
   return `"${name}" is not an allowed ${k} model: only ${
     genModelIds(k).join(" and ")} (LEDGER ${k === "picture" ? "4zm"
     : "4pa"})`;
+}
+
+/** The model for a picture nobody named one for, by its kind (4zm):
+ * the craft table's row, or its larger model past what it covers. */
+export function pictureModelFor(job: string | undefined,
+  asked: { width?: number | undefined; height?: number | undefined }):
+string {
+  if (job !== "people") return craft.defaultModel.picture;
+  const p = craft.pictureModels.people;
+  const pixels = (asked.width ?? 0) * (asked.height ?? 0);
+  return pixels > p.coversPixels ? p.larger : p.model;
 }

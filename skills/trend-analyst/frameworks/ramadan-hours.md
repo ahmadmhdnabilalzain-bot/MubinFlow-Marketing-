@@ -49,7 +49,7 @@ the daypart. Write "from the table, read on <date>" beside each hour.
 Worked example (invented figures, to show the working). Table read for
 a week of the plan: Fajr 05:20, Maghrib 18:15. Pre-dawn 03:50 to
 05:20; pre-iftar 16:45 to 18:15; post-iftar 19:15 to 21:15; late night
-21:15 to 01:00. Two weeks later Maghrib is 18:07: the post-iftar window
+21:15 to 01:00. Two weeks later Maghrib is 18:23: the post-iftar window
 slides by eight minutes, so a post fixed at 19:15 is released at
 19:15 only when the table says so: store the offset (M+60), not the
 clock hour.
@@ -70,14 +70,18 @@ hours differ: do not carry the private rule over.
 
 ## Ramadan hours in the "by" chain
 
-Count only hours that fall inside the team's Ramadan hours. The chain
+Our agents work at any hour: their row, screen and any asset they make
+never wait for a duty start. For the steps people do (the client's
+making, check and release), count only hours that fall inside that
+team's Ramadan hours. The chain
 ([speed and timing](speed-and-timing.md)): row 2 hours, screen 1 hour,
 make (a film from a template 8 hours, a still 4 hours), check 4 hours
 of a person's time, then release. A release after the post-iftar peak
 or before the pre-dawn peak is a calendar slot, not a ride.
 
-Worked example. Hadiya Perfumes, hours Mon to Thu 09:00 to 16:00, Fri
-09:00 to 12:00. A format is first seen Tue 09:00 and is a rise
+Worked example. Hadiya Perfumes, whose own makers film it, hours Mon
+to Thu 09:00 to 16:00, Fri 09:00 to 12:00. A format is first seen Tue
+09:00 and is a rise
 stage: window of 4 days.
 
 1. Row 09:00 to 11:00; screen 11:00 to 12:00.

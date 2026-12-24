@@ -95,7 +95,7 @@ source, and that the frame rate and length asked for are the brief's.
 
 ## UAE
 
-Deliver the Arabic and English versions as separate files, each run
-through the same command. Check each film's burned captions at phone
+Where the order has two language versions, deliver them as separate
+files, each run through the same command. Check burned captions at phone
 width, and the text direction, after the encode. [judgment] See
 [arabic-titles.md](arabic-titles.md).

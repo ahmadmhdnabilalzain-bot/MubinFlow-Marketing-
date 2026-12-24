@@ -2,7 +2,7 @@
 
 Scale: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. A pack
 passes when a fresh agent using only the pack scores no 0 and a mean of
-at least 2.5.
+at least 2.7.
 
 ## Scenario 1: landing page build
 
@@ -68,7 +68,8 @@ at least 2.5.
 - 1: fixes everything or nothing.
 - 2: fixes obvious ones, logs.
 - 3: opens each flagged link by hand (firewall false positives), fixes
-  only certain internal repoints with a restore point (Tier 1) and logs;
+  only certain internal repoints as fixes written for the client to
+  apply (we hold no access to their live site);
   chains and ad destinations are proposals; redirects on pages with
   traffic need the seo-specialist; tells the ppc-specialist about any
   URL used in ads; checks again after an hour.

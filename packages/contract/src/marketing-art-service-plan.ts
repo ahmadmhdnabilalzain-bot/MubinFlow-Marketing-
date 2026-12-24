@@ -7,6 +7,7 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
+import { MARKETING_REVISION_ROUNDS } from "./marketing-product-job";
 
 // The routes sold alone; the marketing route has its project plan.
 import { MarketingServiceRoute } from "./marketing-product-service-order";
@@ -44,7 +45,7 @@ const Scope = marketingSection({
   // bound: standard: the client's chosen languages (4rk, 5bf)
   languages: z.array(MarketingLangCode).min(1).max(10),
   deliverables: marketingTable(Deliverable, { min: 1 }),
-  roundsSold: z.literal(1),
+  roundsSold: z.literal(MARKETING_REVISION_ROUNDS),
   exclusions: marketingProse(1200),
 });
 

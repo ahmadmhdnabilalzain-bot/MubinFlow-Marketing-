@@ -2,8 +2,8 @@
 
 Verified: 2026-12-20
 
-The two film models of this pack (`LEDGER.md` 4pa). Both are held now
-(4so); a plan still names the model so it is ready when the hold lifts.
+The two film models of this pack (`LEDGER.md` 4pa). A plan names the
+model for each shot.
 Fields are in [model facts](model-facts.md) [S31]. A fact nobody states is
 "not found"; never fill the gap from memory.
 
@@ -13,8 +13,9 @@ prompt craft (read [film prompt anatomy](prompt-method.md)).
 
 ## Choosing
 
-- Live action, UGC or a cinematic feel at 720p, with reference pictures,
-  videos or audio: Muse Video 2.0, the cheaper per second [S31].
+- Within both models' limits: choose per shot from kept side-by-side
+  results (5av). Muse Video 2.0 is the cheaper per second and the default
+  only where a person's realism is not in question [S31].
 - A start or end frame, 1080p, or a clip over 30 s: Happy Wan; recipe in
   [Happy Wan](recipe-happy-wan.md) [S31].
 - Neither takes Arabic from the prompt: the voice and the lettering are
@@ -28,7 +29,8 @@ prompt craft (read [film prompt anatomy](prompt-method.md)).
 - Happy Wan: 2 to 45 s, up to 1080p, first and last frame [S31].
 - Neither draws legible text or a logo; both can carry native sound.
 
-## Not found, to close later
+## The makers' guides
 
-A maker prompting guide for Muse Video 2.0: its prompts use the shared
-form and are marked unverified until one is read.
+Read [Muse prompting](../../media-generation/muse-prompting.md) before a
+Muse shot. No paid film is made with a model whose guide record is not
+complete (5aw).

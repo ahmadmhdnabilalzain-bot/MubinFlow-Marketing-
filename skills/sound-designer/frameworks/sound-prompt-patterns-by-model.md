@@ -31,8 +31,8 @@ fails. Lines carry ids (`PRM1`). [judgment]
   reverb tail, 0.6 seconds, one hit".
 - PRM7. Negatives do not exist as a field. Say what the sound is
   and add what it has none of in plain words ("no music, no voices,
-  no reverb"); then listen to the first 3 s for the thing you
-  excluded.
+  no reverb"); then have the listening tool check the first 3 s
+  for the thing you excluded.
 - PRM8. Seed and repeat: ask for 3 variants of an event and keep one
   sound per client as its signature; a remake must reuse the file,
   not a new prompt.

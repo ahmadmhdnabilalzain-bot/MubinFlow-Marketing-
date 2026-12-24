@@ -71,7 +71,7 @@ promising a service in another emirate or on the mainland
 - Consequence for a pitch: a small client may owe nothing, but must
   still file. Do not sell "tax-free" in copy; ask the accountant.
 
-## Selling to this market [judgment]
+## The client's own selling in this market [judgment]
 
 - Lead with referrals and named proof, then price.
 - Offer Arabic and English proposals.
@@ -86,7 +86,7 @@ promising a service in another emirate or on the mainland
 - Sell to government or government-linked buyers: plan for registration
   on the buyer's procurement portal before any proposal; the lead time
   is the client's, not the agency's.
-- Invoice terms: offer 30 days for SMEs and 60 for large buyers only
+- The client's invoice terms: 30 days for SMEs, 60 for large buyers only
   if the buyer asks; the data above says terms to one month are the
   norm [S46].
 Guidance for marketers, not legal advice; check the primary source and

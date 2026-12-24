@@ -149,7 +149,7 @@ async function build(c: Cx, p: MarketingPost): Ans<{ id: string }> {
       cover_url: cover?.url, collaborators: c.x.collaborators.join(",") }));
   }
   if (p.kind === "story") {
-    if (c.words) return bad("a story carries no caption on Instagram");
+    if (c.words) return bad("our connector sends no caption on a story");
     return container(c, "main", m[0] ?? "", { ...common,
       media_type: "STORIES" });
   }

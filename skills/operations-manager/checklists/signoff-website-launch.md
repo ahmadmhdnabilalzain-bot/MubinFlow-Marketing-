@@ -1,6 +1,6 @@
 # Checklist: sign off a website-launch
 
-For a whole site in English and Arabic. Evidence is a link, a log or a
+For a whole site, in each order language. Evidence is a link, a log or a
 screenshot. A fail is a row under Open items with owner and date; the
 launch is returned. The steps are in
 [website launch sign-off](../playbooks/website-launch-signoff.md).
@@ -16,13 +16,14 @@ form and every event, in both languages.
 1. [ ] Every step of the order has a record: producer, reviewer
        verdicts, sign-off, rounds, time and cost.
 2. [ ] No step is `held`; cost is shown against the price paid.
-3. [ ] English and Arabic editions both present; Arabic is Modern
-       Standard Arabic; machine check and reader panel passed.
+3. [ ] Every language the client chose is present, none added (5bf);
+       Arabic is MSA unless a dialect was asked; machine check and reader
+       panel passed.
 4. [ ] Old-address map tested on a sample; permanent redirects, no
        chains; kept at least a year.
 5. [ ] No staging link, test content or `noindex` on live pages;
        staging closed.
-6. [ ] Sitemap lists both editions; `hreflang` pairs and `x-default`
+6. [ ] Sitemap lists every edition; `hreflang` pairs and `x-default`
        present on each page.
 7. [ ] Certificate owner and renewal date; HSTS on; policy header in
        report-only or enforced as agreed.
@@ -31,9 +32,9 @@ form and every event, in both languages.
 9. [ ] Each form delivers within a minute in both languages and
        confirms; each event fires once, seen in the destination.
 10. [ ] Backup made; rollback rehearsed; the client owns domain, hosting,
-        certificate and tags (we host nothing), each with a second admin.
-11. [ ] Watch plan with names for week one; `held: no field data`
-        written; 28-day review dated.
+        certificate and tags, each with a second admin.
+11. [ ] Week-one notes for the client (we keep no watch); `held: no field
+        data` written.
 12. [ ] Note says "ready for the client's approval", not "released".
 13. [ ] The `qa-report` and every build round's reviews are attached;
         the business read and the client's concept approval are on file.

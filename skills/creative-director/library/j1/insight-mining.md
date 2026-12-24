@@ -13,6 +13,10 @@ the creative director mines it and fills the gaps.
 
 ## Method
 
+We run no interviews, diaries or visits: where a brief needs them the client
+runs them and hands over the notes. Our agents mine those notes, the data
+the client gives and public sources.
+
 An insight is a true, specific tension in how people live, said so
 that the work can answer it. Not a fact ("people shop online"), not a
 need ("people want value"). Form: "[Who], when [situation], want
@@ -63,8 +67,8 @@ UAE fact on the day.
 ## Run here
 
 No interviews, diaries or data pulls were run; the worked example's
-quotes and counts are invented. Fieldwork needs the managing-director
-agent's go-ahead and real participants.
+quotes and counts are invented. Fieldwork is the client's own to run,
+with real participants.
 
 ## Trap
 

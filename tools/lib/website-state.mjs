@@ -3,7 +3,7 @@
 // named as steps, and the steps still to come in the flow's order.
 import fs from 'node:fs';
 import { nextStep } from './brand-source.mjs';
-import { orderIsPaid } from './order-wiring.mjs';
+import { motionOf, orderIsPaid } from './order-wiring.mjs';
 import { buildRecordOf } from './build-folder.mjs';
 import { matchDue } from './build-match.mjs';
 import { launchDue, launchRound, LIVE } from './site-launch-due.mjs';
@@ -47,7 +47,7 @@ export function stateOf(order, floorReady = true) {
   const pictured = list(order.records).some((r) =>
     r.artifact === 'website-concept-pictures');
   if (pictured && !picked && PICK_FOR.includes(flow)) step = 'pick';
-  else if (flow === 'website-motion' && !order.motion) {
+  else if (flow === 'website-motion' && !motionOf(order)) {
     step = 'website-motion-choice';
   } else if (flow === 'website-build' && !signed.includes(
     'website-build')) step = orderIsPaid(order) || order.ownSite
@@ -70,13 +70,13 @@ export function stateOf(order, floorReady = true) {
     ...(build ? { round: build.n } : {}) };
 }
 
-/** The steps after `step`; a static site holds no film, so its time
- * never counts the motion step (LEDGER 4lo, 4xm). */
+/** The steps after `step`; live 3D is made in the build, so its time
+ * never counts the motion step (LEDGER 5bb, 4xm). */
 function aheadOf(order, step) {
   const seq = sequenceOf(order);
   const at = seq.indexOf(step);
   const out = at < 0 ? [] : seq.slice(at + 1);
-  return order.motion?.motion === 'static'
+  return order.motion?.motion === 'live-3d'
     ? out.filter((s) => s !== 'website-motion') : out;
 }
 const sequenceOf = (order) => (onCardPath(order) ? cardSequence(order)

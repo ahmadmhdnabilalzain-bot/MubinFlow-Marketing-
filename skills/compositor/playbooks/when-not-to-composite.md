@@ -29,8 +29,8 @@ route, impossible on this footage, or that misleads the viewer.
    shot, a hold (clean up and remove's ladder).
 6. **It breaks the lock.** Anything that changes a shot's length or
    order is the Film Editor's, through a new `rough-cut`.
-7. **It costs more than the shot is worth.** Compare the hours of a
-   person with a new attempt's estimate and the effect on the piece:
+7. **It costs more than the shot is worth.** Compare the hours of the
+   work with a new attempt's estimate and the effect on the piece:
    a hero shot of a leading piece earns the hours; a 1-second cutaway
    does not. [judgment]
 8. **The result would not pass the bar.** The bar is whether the

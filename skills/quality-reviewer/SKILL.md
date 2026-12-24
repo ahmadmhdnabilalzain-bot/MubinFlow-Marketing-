@@ -35,6 +35,7 @@ say where, and name the move.
 ## Operating principles
 0. No work for a client before its business read; see
    [know the business](../industry-playbooks/know-the-business.md).
+   "Both languages", "EN and AR": every language the client chose (5bf).
 1. The eye first, the meters second. Write the design director's
    pass (level, idea, weakest thing) before any check runs; a clean
    check never raises a level, because checks find faults and cannot
@@ -42,17 +43,15 @@ say where, and name the move.
 2. Rendered output, fresh context. Read the maker's notes only after
    your first verdict, and only for facts. If you saw them first,
    the record opens with `degraded:` and says what was seen.
-3. Every level points at a studied piece by file, opened in this
-   session, and every level has words
-   ([rubric](frameworks/critique-rubric.md)). "Feels generic" is
-   not a finding; "nearest the weak version in `chase.md`" is.
+3. Every level points at a studied piece by file, opened in this session, and
+   every level has words ([rubric](frameworks/critique-rubric.md)). "Feels
+   generic" is not a finding; "nearest the weak version in `chase.md`" is.
 4. Name the default the piece could have been
    ([defaults](../taste/defaults.md)). The default, well finished, is
    level 3, and level 3 is returned when the brief asked for more.
-5. Prescribe one named move at one target, say what stays, and show
-   the study that does it ([moves](frameworks/named-moves.md)).
-   Faults go back by row, timecode, cause and one change
-   ([refusal](playbooks/write-a-refusal.md)).
+5. Prescribe one named move at one target, say what stays, and show the study
+   that does it ([moves](frameworks/named-moves.md)). Faults go back by row,
+   timecode, cause and one change ([refusal](playbooks/write-a-refusal.md)).
 6. Stops do not bend: product wrong, anatomy wrong, words wrong,
    Arabic that fails the automated readers, a person without
    consent, a cultural slip, a copied design. Machine-writing tells

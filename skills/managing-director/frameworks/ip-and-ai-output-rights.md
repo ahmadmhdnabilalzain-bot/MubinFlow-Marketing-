@@ -55,11 +55,11 @@ another is edited.
    [synthetic media and awards](synthetic-media-and-awards.md)).
 
 Starting point for the payment trigger: assignment takes effect on
-receipt of the final instalment; because payment in advance is the
-rule (4qr), the trigger is nearly always met before delivery. When to
-depart: a client who needs to publish before final payment (a launch) is
-given a written licence to publish that one asset, and the assignment
-still waits for the whole balance.
+receipt of payment in full; the full price is paid before work starts
+(4qs, no instalments), so the trigger is met before delivery. A client
+who needs to publish early is still covered: the price is already paid.
+When to depart: third-party material in a piece keeps its own licence;
+name it per file and assign only our part.
 
 Trap: "work made for hire" wording copied from foreign templates. It
 has no settled meaning here and may be read as an unclear assignment;

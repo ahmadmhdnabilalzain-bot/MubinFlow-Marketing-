@@ -32,7 +32,7 @@ describe("service order: estimate", () => {
       const { est } = await setup();
       const a: any = await est();
       expect(a).toMatchObject({ ok: true, already: false });
-      expect(a.order.estimate).toMatchObject({ roundsSold: 1,
+      expect(a.order.estimate).toMatchObject({ roundsSold: 2,
         price: "1500.00" });
       expect(a.order.estimate).not.toHaveProperty("roundsPrice");
       expect(a.order.state).toBe("estimated");

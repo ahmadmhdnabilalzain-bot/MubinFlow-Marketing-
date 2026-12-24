@@ -38,7 +38,7 @@ and say the kind on the sheet:
 Then use ONE month count for every kind (a) line, state it, and price
 the sensitivity once: one month fewer or more, as a note. Why: a
 mixed basis (one line prorated, another in whole months) makes the
-total depend on which line was looked at first, and the margin
+total depend on which line was looked at first, and the cost
 shown to the owner would change with it.
 
 Worked, a six-week campaign from 20 January to 2 March (touches

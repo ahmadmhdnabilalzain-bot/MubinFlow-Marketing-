@@ -4,8 +4,9 @@ Verified: 2026-12-14 (ITU pages read: BT.709-6 and BT.1886 in force)
 
 Read when writing grade notes or a title sheet. Each is exact enough
 for a renderer or a person in any editor to rebuild it. Examples use the
-fictional Daleel Home Care and Rimal Roastery. An automated check confirms the
-look on a calibrated screen and reads any Arabic.
+fictional Daleel Home Care and Rimal Roastery. Blind model viewers and the
+scopes check the look (no screen is claimed calibrated); an automated check
+reads any Arabic.
 
 ## Grade notes
 
@@ -138,8 +139,8 @@ one; see arabic-titles.md). Bilingual files take the language token `bi`.
 - Grade values with no unit or operation: "+10 contrast" cannot be
   rebuilt; say the factor and the pivot.
 - A title row with no direction per line.
-- Sizes that disagree with arabic-titles.md: Arabic at about 15 per
-  cent above its Latin partner in the same row pair.
+- Sizes that disagree with arabic-titles.md: the Arabic-to-Latin ratio
+  changes from one row pair to the next, or ignores the guidelines.
 
 ## Choosing
 

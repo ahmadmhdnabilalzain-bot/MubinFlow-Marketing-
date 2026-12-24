@@ -22,7 +22,7 @@ territory, term and proof, or a held row.
    plan, an artist's direct licence. A platform's consumer library
    (a trending sound) is not cleared for a brand's paid work. [S28]
 3. Read the licence line. It must name the channels, the territory
-   (the UAE and the countries of the audience) and the term. A line
+   (the UAE) and the term. A line
    that says "commercial use" alone is not enough.
 4. Generated music: read the plan row of the terms (updated
    2026-10-09): broadcast, TV and radio need the last column ("Enterprise

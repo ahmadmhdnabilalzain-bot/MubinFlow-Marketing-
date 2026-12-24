@@ -13,7 +13,7 @@ made by a machine in two minutes; it reads as premium, crafted work.
 2. Shadows: 4sd wins. A floating layer (dialog, menu, sheet) gets its
    depth from a lighter surface, a top-edge specular catch and a very
    soft ambient occlusion: large blur, at most 8 per cent, tinted with
-   the page's ink, never black.
+   the page's ink.
 3. Motion: 4sd wins for layout, modals, sheets and tabs (springs at
    stiffness 300, damping 28, mass 0.8). A colour or opacity fade of
    150 ms or less may stay ease-out. Reduced motion turns both off.
@@ -120,6 +120,7 @@ Words, English (with the anti-ai-writing skill)
   power, navigate the landscape, delve, tapestry, testament, journey
   (for a purchase), "in today's fast-paced world", "look no further",
   "whether you're X or Y", "it's not just X, it's Y".
+  The one shared list, both languages: `org/stock-words.json`.
 - Rule-of-three lists everywhere, a dash in every sentence,
   exclamation marks, Title Case On Every Heading.
 

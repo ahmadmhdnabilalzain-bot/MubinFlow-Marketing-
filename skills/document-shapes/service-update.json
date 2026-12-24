@@ -655,8 +655,8 @@
       "__schema26": {
         "type": "object",
         "properties": {
-          "used": {"type": "integer", "minimum": 0, "maximum": 1},
-          "left": {"type": "integer", "minimum": 0, "maximum": 1}
+          "used": {"type": "integer", "minimum": 0, "maximum": 2},
+          "left": {"type": "integer", "minimum": 0, "maximum": 2}
         },
         "required": ["used", "left"],
         "additionalProperties": false

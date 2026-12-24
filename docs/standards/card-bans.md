@@ -244,9 +244,7 @@ colours and two weights, and no rule, border or icon row.
 92. Never make the QR code larger than `14mm × 14mm`—smaller, crisp
     monochrome QR codes look far more tailored and scan effortlessly
     on modern phone cameras.
-93. Never use harsh pure `#000000` digital black if a deep
-    architectural obsidian (`#0A0A0C`) pairs better with warm
-    champagne gold (`#D4AF37` / `#E5B869`).
+93. Withdrawn (5bb): pure black is free to use on a card.
 94. Never overcrowd the logo's clear-space safe zone with adjacent
     text or QR codes.
 95. Never use inconsistent corner radius styles if using rounded

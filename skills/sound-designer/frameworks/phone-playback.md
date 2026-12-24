@@ -49,9 +49,9 @@ person can hear is stated too.
 
 ## Choosing
 
-- A phone-first film (feed, Reels, Stories): mix on a phone speaker
-  first, then earphones; fold to mono, keep the voice clear at low
-  level.
+- A phone-first film (feed, Reels, Stories): mix for a phone speaker
+  first (a band-limited mono copy), then earphones; fold to mono, keep the voice
+  clear at low level.
 - A film for a lobby TV or a venue: check the venue's speakers; a
   phone mix may be thin there. Phone-first does not fit a cinema.
 - Bass-heavy effects or music: add mid harmonics so the phone can

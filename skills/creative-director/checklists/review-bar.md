@@ -7,9 +7,10 @@ signoff-review.md and pre-handoff.md; edit those, not this.
 
 ## How the director scores a piece
 
-Pass mark 90 of 100. A headline of 8 words or more fails, unless it is the
-  signed concept's headline word for word (its Arabic: the text the Arabic
-  gate passed). At most 3 focal points above the fold.
+Pass mark 90 of 100. A headline of 8 words or more fails on an advert or post,
+  unless it is the signed concept's headline word for word (its Arabic: the
+  text the Arabic gate passed). A website headline aims at 2 to 4 words and no
+  word count alone refuses it. At most 3 focal points above the fold.
 
 Weights (out of 100): hook 25, arc 20, brand 20, copy 15, proof 10, restraint
   10.
@@ -128,7 +129,7 @@ Aspects each kind of piece carries:
 - [ ] Arabic you wrote yourself has zero flags on the machine Arabic
   check for stretched letters, Latin punctuation and invisible
   controls (see `tools.md`).
-- [ ] No placeholder text, no dummy copy, no real client names.
+- [ ] No placeholder text, no dummy copy, no other client's name.
 - [ ] Money is in AED; dates are written in full.
 - [ ] The client's regulated claims were confirmed by the client's
   expert and logged.

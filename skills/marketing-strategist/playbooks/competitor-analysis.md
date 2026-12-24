@@ -193,5 +193,5 @@ them. Nothing is copied: ideas are restated in new words.
 
 ## Effort
 
-One day with tools. Add half a day for mystery shopping of the
-client's own sites.
+One day with tools. Add half a day to walk through the
+client's own website and booking route.

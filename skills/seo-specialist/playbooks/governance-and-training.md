@@ -105,13 +105,14 @@ short and in the language they use.
 ## Tools and how this agent gets the result
 
 - Docs, wikis and training decks: the agent writes the playbook and
-  notes as artifacts or documents; a person publishes them to the
+  notes as artifacts or documents; the client's team publishes them to
+  the
   client's wiki (Notion, Confluence, Google Docs). [tools](../tools.md)
 - Video walkthroughs (Loom or similar): the client may record its own,
   from the agent's script.
 - Training is written: the agent supplies the module, exercise and
   answer key. No meetings, calls or live sessions.
-- Access audits: a person with owner rights runs them; the agent
+- Access audits: the client's owner-level user runs them; the agent
   prepares the list to check.
 
 
@@ -140,7 +141,7 @@ short and in the language they use.
    internal links, images, speed.
 4. Training by role: editors (titles, headings, links, dates),
    developers (rendering, status codes, redirects), marketers
-   (UTM, reports); a 30-minute session each with a one-page sheet.
+   (UTM, reports); a written module each with a one-page sheet.
 5. Draft review rubric: intent fit, evidence, internal links, title,
    facts checked, Arabic checked; score each 0 to 2.
 6. Quarterly drill: break one staging page on purpose and time the

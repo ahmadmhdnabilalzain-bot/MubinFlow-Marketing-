@@ -22,16 +22,16 @@ Arabic subtitles, no price.
 
 V1 voice: three phrases of 96 frames each. The English text has its own
 draft of 8, 7 and 9 words (the voice draft is in Arabic and is not the
-count): 2.3 s (55 frames), 2.05 s (49), 2.55 s (61), each inside its 96.
+count): 2.3 s (56 frames), 2.05 s (50), 2.55 s (62), each inside its 96.
 V2 voice: three phrases of 96; the Arabic subtitle draft has 9, 8 and 7
 words: 3.0 s (72), 2.7 s (65), 2.4 s (58), each inside its 96.
 Method: count the words of the draft that is on screen, then hold =
-round(24 x (0.3 + rate x words)).
+24 x (0.3 + rate x words), rounded up.
 Both languages on V1 at once: the Arabic draft of the same lines has 7, 8
-and 6 words, 58, 65 and 50 frames. Stacked, the longer plus 12: 70, 77,
-73 of 96, leaving 26, 19 and 23 clear, and 19 is under the 20-frame
-floor. One after the other, the sum plus 12: 125, 126, 123, more than
-the phrase. Refused both ways, and two scripts crowd a phone.
+and 6 words, 58, 65 and 51 frames. Stacked, the longer plus 12: 70, 77,
+74 of 96, so it fits in time. One after the other, the sum plus 12: 126,
+127, 125, more than the phrase. Stacked is refused because two scripts
+crowd a phone; one after the other does not fit.
 
 Price line "From AED 1,800 nightly", or "من ١٨٠٠ د.إ لليلة" in Arabic.
 The brand sheet sets Arabic-Indic digits and "د.إ" in Arabic lines,

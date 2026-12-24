@@ -47,7 +47,7 @@ unscoped work goes to the Account Manager for a new order.
 3. Value = expected loss x effect. Rank by value per AED of cost.
 4. Take first what law or the agency's rules force (data protection,
    licences, anything that stops the agency trading). These are not
-   ranked; they are bought.
+   ranked; they are taken first (a new paid service needs the owner).
 5. Fill the rest of the budget down the ranking. Do not part-fund a
    mitigation that works only whole. Leave a reserve of 10% for the
    unexpected [judgment].

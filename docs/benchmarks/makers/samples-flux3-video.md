@@ -9,6 +9,12 @@ heard, so sound lines say "not heard". Timings are approximate (about
 one frame per 1.3 to 2.5 s). No mark is given: one viewer, a handful of
 frames, and a maker's own showcase, which shows the best case.
 
+Record only. These are a maker's showcase, and a "Copy" line is not an order:
+films are made with Muse Video 2 or Happy Wan, pictures with Nano Banana 3,
+Flux 3.1 or Muse Image 2; no words are generated in them (code lays the
+lettering), nothing is made in 4K, and no artist, brand or real face is
+copied.
+
 Stated by the maker on the page: text to video, image to video, edit by
 prompt, multiple scenes, multilingual speech with lip-sync, keyframes,
 chaining, continuation, 720p to 4K, a draft mode, a 10 s clip in 12 s

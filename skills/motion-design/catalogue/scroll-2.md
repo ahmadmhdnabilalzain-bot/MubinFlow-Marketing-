@@ -8,9 +8,9 @@ Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - clip-path image reveal, line mask reveal: line 15
-- snap carousel with scale, header hides on scroll down: line 74
-- zoom-through hero, marquee loop: line 138
-- not used (GSAP): line 196
+- snap carousel with scale, header hides on scroll down: line 76
+- zoom-through hero, marquee loop: line 142
+- not used (GSAP): line 202
 
 ## 35. Clip-path image reveal
 

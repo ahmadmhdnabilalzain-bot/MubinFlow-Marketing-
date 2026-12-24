@@ -10,6 +10,7 @@ import { marketingCardRefusal } from "./card-words";
 import { marketingPeriodHas } from "@payroll/contract";
 import {
   classifyRequest, decideRevision, revisionsLeft, type Classifier,
+  SOCIAL_REVISION_ROUNDS,
   type RevisionDecision, type RevisionKind, type RevisionState,
 } from "@payroll/engine/marketing";
 import type { MarketingStore, MarketingStoreOps } from "../ports";
@@ -46,7 +47,8 @@ export async function marketingRevisionState(
 export async function marketingRevisionsLeft(store: MarketingStore,
   client: string, period: string, piece: string) {
   const s = await marketingRevisionState(store, client, period);
-  return s === null ? null : { ...revisionsLeft(s, piece),
+  return s === null ? null : {
+    ...revisionsLeft(s, piece, SOCIAL_REVISION_ROUNDS),
     pieces: s.pieces };
 }
 
@@ -96,7 +98,8 @@ export async function marketingRequestRevision(
   const s = await marketingRevisionState(d.store, a.client, a.period);
   if (s === null) return { ok: false, code: "unreadable",
     message: "the period's revisions cannot be read" };
-  const v = decideRevision(s, a.piece, c.kind as RevisionKind);
+  const v = decideRevision(s, a.piece, c.kind as RevisionKind,
+    SOCIAL_REVISION_ROUNDS);
   if (!v.ok) return orderFor(d, a, c.kind as RevisionKind, v);
   let late: Extract<RevisionDecision, { ok: false }> | undefined;
   const r = await d.changes.ask({ client: a.client, id: a.id,
@@ -106,7 +109,8 @@ export async function marketingRequestRevision(
     // counted again inside the write: another may have taken the last
     const now = await marketingRevisionState(tx, a.client, a.period);
     if (now === null) return "the period's revisions cannot be read";
-    const still = decideRevision(now, a.piece, v.kind);
+    const still = decideRevision(now, a.piece, v.kind,
+      SOCIAL_REVISION_ROUNDS);
     if (still.ok) return null;
     late = still;
     return still.message;

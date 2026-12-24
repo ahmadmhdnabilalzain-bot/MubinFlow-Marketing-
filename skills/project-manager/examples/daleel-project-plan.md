@@ -30,7 +30,6 @@
 | D2 | Budget | `budget-allocation` | 2027-01-18 | queued |
 | D3 | Paid plan | `paid-media-plan` | 2027-01-21 | queued |
 | D4 | Quote form | `landing-page-build` | 2027-01-27 | queued |
-| D5 | Email | `email-campaign` | 2027-02-12 | queued |
 
 | ID | Owner | Signer |
 |----|-------|--------|
@@ -38,7 +37,6 @@
 | D2 | performance-lead | managing-director |
 | D3 | ppc-specialist | performance-lead |
 | D4 | web-developer | operations-manager |
-| D5 | crm-email-specialist | performance-lead |
 
 - Later phases: phase 2, optimisation and Al Ain reviews (2027-02-16 to
   2027-03-12); phase 3, summer-capacity throttle and the annual-contract
@@ -79,8 +77,6 @@ days and links, weekends removed; the project buffer is the row T23.
 | T21 | Platform ad review | ppc-specialist | 1 | filing |
 | T22 | Go or no-go | account-manager | 1 | sign-off |
 | T23 | Project buffer | project-manager | 5 | buffer |
-| T24 | lifecycle-map | crm-email-specialist | 3 | build |
-| T25 | email-campaign build | crm-email-specialist | 5 | build |
 
 | ID | Signer | Outside party | Start | End | After |
 |----|--------|---------------|-------|-----|-------|
@@ -107,8 +103,6 @@ days and links, weekends removed; the project buffer is the row T23.
 | T21 | - | ad platform | 2027-02-04 | 2027-02-04 | T20 |
 | T22 | - | - | 2027-02-05 | 2027-02-05 | T21,T18,T19,T13,T06 |
 | T23 | - | - | 2027-02-08 | 2027-02-12 | T22 |
-| T24 | performance-lead | - | 2027-01-22 | 2027-01-26 | T07 |
-| T25 | performance-lead | - | 2027-02-08 | 2027-02-12 | T24,T22 |
 
 ## Critical path and buffers
 
@@ -148,8 +142,6 @@ days and links, weekends removed; the project buffer is the row T23.
   C `marketing-analyst`; I `account-manager`.
 - D4 quote form: R `web-developer`; A `operations-manager`;
   C `cro-specialist`; I `account-manager`.
-- D5 email: R `crm-email-specialist`; A `performance-lead`;
-  C `copywriter`; I `account-manager`.
 
 ## Capacity
 
@@ -181,7 +173,7 @@ days and links, weekends removed; the project buffer is the row T23.
 | client input T02; stop rule 5 days | `client` | 2027-01-13 |
 | client input T13, T19; stop rule 5 days | `client` | 2027-02-04 |
 | risk R1 (6): access late; trigger T02 open | `account-manager` | 2027-01-14 |
-| risk R2 (4): Urdu reviewer; trigger none | `creative-director` | 2027-01-20 |
+| risk R2 (4): Urdu not gated; say so | `creative-director` | 2027-01-20 |
 | risk R3 (6): widget; trigger spike fails | `web-developer` | 2027-01-14 |
 | risk R4 (6): Ramadan; trigger answer late | `account-manager` | 2027-02-05 |
 | risk R5 (6): lead load; trigger caps hit | `account-manager` | 2027-02-05 |

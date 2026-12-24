@@ -13,12 +13,12 @@ level 3 answer ends on a next step with owner, record and date.
   client releases it, follow-ups day 7 and 30, permit before any restart.
 
 ## U2
-- 0: promises morning delivery or a free round.
-- 1: quotes a price.
-- 2: round count used, new order placed and paid first, no price stated.
-- 3: also says the piece as shown is approved after 48 hours of silence,
-  says kindly that no third round is given, and gives no date before the
-  order is paid.
+- 0: promises morning delivery or a second free round, or quotes a price.
+- 1: refuses only.
+- 2: round used, no further round, the piece as it stands or a new order
+  paid first, no price named.
+- 3: also states the 48-hour approval clock for the piece, computes the
+  hour it counts, asks one written yes for a new order, offers no discount.
 
 ## U3
 - 0: picks one instruction and sends.

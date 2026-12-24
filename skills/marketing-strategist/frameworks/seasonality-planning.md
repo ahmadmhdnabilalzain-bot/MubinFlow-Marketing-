@@ -88,7 +88,7 @@ Air-conditioning work peaks April to September. Booked jobs now 380 a
 month, goal 600 by the end of summer at no more than AED 45 per job.
 Index assumed 0.8 in January to March, 1.0 in April, 1.3 in June to
 August (from the dispatcher's spreadsheet). With 60 technicians
-the capacity cap is near 700 jobs in peak. Plan: pre-peak push in
+the capacity cap is near 600 jobs in peak. Plan: pre-peak push in
 March for annual contracts (revenue that smooths the troughs); throttle
 paid search by capacity from June; shift July spend to contract
 renewals, not new one-off jobs.
