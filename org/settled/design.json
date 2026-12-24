@@ -65,6 +65,12 @@
 "line": 64,
 "says": "at most 14 mm",
 "becomes": "holds"
+},
+{
+"file": "skills/graphic-designer/frameworks/print.md",
+"line": 243,
+"says": "Viewed from afar: distance / 10.",
+"becomes": "No change; posters only, not cards."
 }
 ]
 },
@@ -1449,6 +1455,12 @@
 "line": 68,
 "says": "Foil strokes 0.25 mm or thicker.",
 "becomes": "0.3 mm or wider."
+},
+{
+"file": "skills/graphic-designer/frameworks/print.md",
+"line": 157,
+"says": "About 0.3 mm.",
+"becomes": "No change."
 }
 ]
 },
@@ -1997,6 +2009,24 @@
 "line": 100,
 "says": "Story text floor 40 px.",
 "becomes": "No change; say stories."
+},
+{
+"file": "skills/graphic-designer/frameworks/small-screen.md",
+"line": 24,
+"says": "At least 24 px.",
+"becomes": "No change."
+},
+{
+"file": "skills/graphic-designer/frameworks/text-in-images.md",
+"line": 29,
+"says": "Legal or footnote 24 px.",
+"becomes": "No change."
+},
+{
+"file": "skills/graphic-designer/frameworks/type.md",
+"line": 17,
+"says": "Caption 28, legal 24.",
+"becomes": "No change."
 }
 ]
 },
@@ -2018,6 +2048,30 @@
 "line": 33,
 "says": "80 px side padding at 1440.",
 "becomes": "32 px margin; the container gives the rest."
+}
+]
+},
+{
+"question": "Which mix makes a rich black for large solids?",
+"answer": [
+"The mix the printer names. With none: 60/40/40/100 coated;",
+"uncoated within 280 per cent total."
+],
+"condition": "Black text under 12 pt is always 100K only.",
+"authority": "Print basics and print review files of the pack",
+"date": "2026-12-14",
+"places": [
+{
+"file": "skills/graphic-designer/frameworks/print.md",
+"line": 68,
+"says": "Rich black 60/40/40/100.",
+"becomes": "No change; say coated."
+},
+{
+"file": "skills/graphic-designer/frameworks/print-review.md",
+"line": 26,
+"says": "Uncoated solid 60/50/50/100 (260).",
+"becomes": "No change; say uncoated."
 }
 ]
 }
