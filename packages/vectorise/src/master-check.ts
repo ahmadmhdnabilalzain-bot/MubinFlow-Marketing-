@@ -16,8 +16,8 @@ export const LOOK_ALIKE = 0.85;
 
 /** The master filled black on white, its ink box set on `box`. */
 export function drawMaster(d: string, w: number, h: number,
-  box: { x0: number; y0: number; w: number; h: number }): Mask {
-  const own = inkBox(d);
+  box: { x0: number; y0: number; w: number; h: number },
+  own = inkBox(d)): Mask {
   const x = createCanvas(w, h).getContext("2d");
   x.translate(box.x0, box.y0);
   x.scale(box.w / own.w, box.h / own.h);
@@ -44,7 +44,7 @@ function inkBox(d: string) {
 export function atSize(d: string, px: number): Mask {
   const b = inkBox(d), k = (px - 2) / Math.max(b.w, b.h);
   return drawMaster(d, px, px, { x0: (px - b.w * k) / 2,
-    y0: (px - b.h * k) / 2, w: b.w * k, h: b.h * k });
+    y0: (px - b.h * k) / 2, w: b.w * k, h: b.h * k }, b);
 }
 
 /** A silhouette on a 64 pixel square, for look-alikes. */
