@@ -10,18 +10,20 @@ and are given as page pixels at 1920 wide unless a case says otherwise.
 Sound, code and load lines, and speeds no picture shows, rest on the study
 only.
 
+Mends re-read at ef9def6a8.
+
 | Case | Held | Faults | Mended |
 |-------------------|------|--------|--------|
-| bbf | 72 | 3 | - |
-| springs | 74 | 1 | - |
-| umami-land | 65 | 2 | - |
-| explore-primland | 65 | 1 | - |
-| casa-momo | 57 | 2 | - |
-| siena-film | 59 | 2 | - |
-| pendereckis-garden | 58 | 2 | - |
-| monet-100 | 63 | 0 | - |
-| floema | 58 | 1 | - |
-| All nine | 571 | 14 | - |
+| bbf | 72 | 3 | 3 |
+| springs | 74 | 1 | 1 |
+| umami-land | 65 | 2 | 1 |
+| explore-primland | 65 | 1 | 1 |
+| casa-momo | 57 | 2 | 2 |
+| siena-film | 59 | 2 | 2 |
+| pendereckis-garden | 58 | 2 | 2 |
+| monet-100 | 63 | 0 | 0 |
+| floema | 58 | 1 | 1 |
+| All nine | 571 | 14 | 13 |
 
 ## Type sizes measured (two per case)
 
@@ -46,10 +48,10 @@ Explore's smallest map labels were not measured, so its 9 to 10 stands.
 2. Part 7, "lower case, one weight". The paragraph in picture 8 is in
    sentence case. Right: "headlines and labels lower case, running text in
    sentence case".
-3. Part 7, "Headlines about 45 px, body 15 to 16 px". On a true frame the
-   headline lines sit 69 px apart and the body lines 34 px. Right:
-   "headlines about 60 px, body about 23 px". (45 is about the height of an
-   ascender.)
+3. Part 7, "body 15 to 16 px". On a true frame the body lines sit 34 px
+   apart. Right: "body about 23 px". I also wrote that headlines were about
+   60 px: that was wrong. I had measured the one larger contact headline;
+   section headlines sit 54 px apart, so "about 45 px" stands.
 
 ## springs
 
@@ -66,6 +68,10 @@ Explore's smallest map labels were not measured, so its 9 to 10 stands.
 2. Parts 7 and 9, "card titles about 2%, body about 1.3%". Those are heights
    of capitals. Right, as type sizes: titles about 2.6% of the height, body
    about 1.9%.
+
+Mend re-read: the new part 9 line, "Faint grey body text on the small
+cards", does not hold. The body text is near black on white. Right: "Tiny
+button labels on the cards (B11)".
 
 ## explore-primland
 
