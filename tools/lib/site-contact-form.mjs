@@ -6,6 +6,7 @@ import { copyFaults, faultLines } from './site-copy-gates.mjs';
 import { engineFaults } from './site-engine-check.mjs';
 import { seatRepaired } from './site-seat.mjs';
 import { byCode, wants } from './scope-languages.mjs';
+import { arabicFirst } from './site-lines-arabic.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const ARABIC = /[\u0600-\u06FF]/;
@@ -15,12 +16,14 @@ const TIME = /\d|خلال|ساعة|ساعات|دقيقة|دقائق|يوم|أي�
 export const hasContact = (f) => list(f.pages)
   .some((p) => /^contact/i.test(p));
 
-const consentOf = (f) => {
-  const text = f.legal?.privacy?.en ?? '';
-  return `I agree that my details are used to answer this request${
-    /agree to that transfer/i.test(text) ? ' and that they may be processed '
-      + 'outside the UAE, as the Privacy page says' : ''}.`;
-};
+/** True when the filed Privacy text has the tick agree a transfer. */
+const transfers = (f) => /agree to that transfer/i
+  .test(f.legal?.privacy?.en ?? '') || (!wants(f, 'en')
+    && /خارج (الدولة|الإمارات)/.test(f.legal?.privacy?.ar ?? ''));
+
+const consentOf = (f) => `I agree that my details are used to answer this `
+  + `request${transfers(f) ? ' and that they may be processed outside the '
+    + 'UAE, as the Privacy page says' : ''}.`;
 
 /** The English of each word, keyed as the document keeps it. */
 export const formEnglish = (f) => ({ name: 'Your name',
@@ -62,12 +65,45 @@ async function arabicOf(ctx, f, en) {
       ({ ...l, ar: said.lines.find((x) => x.id === l.id).ar })) };
 }
 
+/** What each field is, for a writer given no English. */
+const WHAT = { name: 'label of the field for the person\'s name',
+  email: 'label of the email address field',
+  subject: 'label of the list that says what the message is about',
+  question: 'label asking what the person needs',
+  demo: 'a choice: asking for a demo', enquiry: 'a choice: an enquiry',
+  privacy: 'a choice: a request about personal data',
+  message: 'label of the message box', product: 'label of the product list',
+  walkthrough: 'a choice: booking a walkthrough',
+  send: 'the button that sends the form',
+  success: 'thanks, and that the request was sent',
+  invalid: 'asks to fill every field and tick the box',
+  failed: 'says the request was not sent and asks to try again' };
+const consentWhat = (f) => 'the line beside the tick box: the person agrees '
+  + 'their details are used to answer this request'
+  + (transfers(f) ? ' and may be processed outside the UAE, as the Privacy '
+    + 'page says' : '');
+
+const FIRST = 'Write the words of a contact form, one for each id, saying '
+  + 'what its `what` describes. Promise no reply time. Answer one JSON '
+  + 'object {"lines":[{"id","ar"}]}.';
+
+async function arabicFrom(ctx, f, en) {
+  const sent = Object.keys(en).map((id) => ({ id,
+    what: WHAT[id] ?? consentWhat(f) }));
+  const { group } = await arabicFirst(ctx, f, { key: 'form',
+    step: 'contact-form-first-ar', system: FIRST,
+    task: JSON.stringify(sent), linesOf: (a) => list(a.lines),
+    faults: faultsOf(f, sent) });
+  return { ...group, step: 'contact-form' };
+}
+
 /** The words written but not yet gated, and how to build the field from
  * the gate's answer; undefined for a site with no contact page. */
 export async function contactFormDraft(ctx, f) {
   if (!hasContact(f)) return undefined;
   const en = formEnglish(f);
-  const group = wants(f, 'ar') ? await arabicOf(ctx, f, en) : undefined;
+  const group = !wants(f, 'ar') ? undefined : wants(f, 'en')
+    ? await arabicOf(ctx, f, en) : await arabicFrom(ctx, f, en);
   return { group, build: (gated = []) =>
     Object.fromEntries(Object.entries(en).map(([id, text]) => [id,
       byCode(f, text, gated.find((g) => g.id === id)?.ar.trim())])) };
