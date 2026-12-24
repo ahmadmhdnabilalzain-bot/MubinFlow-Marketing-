@@ -72,4 +72,4 @@ that moves: reject and ask the Generation Specialist for a new take.
 
 - Treating a high score as proof that a face is the same.
 - Paying outside the signed estimate "because the test was small".
-- Using an upscaler or face-repair model at all.
+- Using a generation upscaler or face-repair model at all.

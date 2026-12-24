@@ -20,7 +20,7 @@ skills/web-developer/frameworks/platform-limits.md	203	ca705c6ac096	-	0	Sizes bu
 skills/web-developer/frameworks/premium-brand-sites.md	110	22174ce6aa13	-	0	Gives premium brands depth by default and treats speed as gate
 skills/web-developer/frameworks/prerender-and-passkeys.md	84	3f3aac2d17ad	-	0	Adds speculation rules and passkeys only as safe enhancements
 skills/web-developer/frameworks/responsive-layout.md	191	bb8ba3c25cd0	-	0	lay out pages across every width and direction
-skills/web-developer/frameworks/scene-craft-techniques.md	143	a2d945d7d3c3	-	0	Builds award-style 3D pages with live text, tiers and poster fallback
+skills/web-developer/frameworks/scene-craft-techniques.md	143	66771e5f5d23	f629bbac4b60	1	Builds award-style 3D pages with live text, tiers and poster fallback
 skills/web-developer/frameworks/scene-fallbacks-and-rtl.md	159	731b69f62af8	-	0	Designs fallback ladder, in-app tier, reduced motion and Arabic motion
 skills/web-developer/frameworks/scroll-and-frame-budgets.md	177	1e46acc0ae80	-	0	Requires a trace before fixing jank and budgets heavy visuals
 skills/web-developer/frameworks/security-basics.md	170	4f8d3e3a9c1d	-	1	Sets headers, CSP, cookies, front-end safety and an OWASP floor
@@ -40,7 +40,7 @@ skills/web-developer/library/bar/atlas-eleken.md	267	36653e3a8019	-	0	Records cr
 skills/web-developer/library/bar/atlas-eleken-2.md	253	c363ca2b723b	-	0	Records craft, phone behaviour and faults of Eleken sites two
 skills/web-developer/library/bar/atlas-lapa.md	261	cd170c4a7c13	-	0	Records craft and faults of Lapa sites two to thirty-one
 skills/web-developer/library/bar/atlas-lapa-2.md	263	b89ef68cac8d	-	0	Records craft and faults of Lapa sites thirty-two to sixty-six
-skills/web-developer/library/craft/index.md	152	e31b6af68950	-	6	Routes a layout, type, motion or 3D problem to its recipe
+skills/web-developer/library/craft/index.md	152	6090392e8b2d	-	6	Routes a layout, type, motion or 3D problem to its recipe
 skills/web-developer/library/craft/3d-gaussian-splats.md	110	0264bcfbaadf	ceff9a70b734	2	Decides when splat walk-throughs fit and sets their weight budget
 skills/web-developer/library/craft/3d-gltf-animation.md	43	34ea01e062f1	-	0	Plays model clips with one mixer, reduced motion and cleanup
 skills/web-developer/library/craft/3d-gltf-assets.md	62	c4a25dac07ea	-	0	Loads and normalises openly licensed models with licence records
@@ -82,9 +82,9 @@ skills/web-developer/library/craft/cap-blender-model.md	33	808ca0e56c94	-	0	Chec
 skills/web-developer/library/craft/cap-camera.md	258	de6e7d52df0c	-	2	Choreographs a scroll camera and frames it for phones
 skills/web-developer/library/craft/cap-depth.md	136	c3a8287371e1	fee61374bc97	1	Layers generated plates for parallax depth and moving lamp
 skills/web-developer/library/craft/cap-domgl.md	167	e1da492d33d4	7555e87ffeec	1	Draws real DOM images on one canvas with fallbacks
-skills/web-developer/library/craft/cap-gpgpu-assemble.md	128	a916da12d559	-	0	Assembles a real picture from particles as the page scrolls
+skills/web-developer/library/craft/cap-gpgpu-assemble.md	38	e12417138ddb	-	0	Assembles a real picture from particles as the page scrolls
 skills/web-developer/library/craft/cap-gpgpu-field.md	143	daa05ce582cd	-	0	make thousands of lit instanced objects spring from the pointer
-skills/web-developer/library/craft/cap-gpgpu.md	183	254a4616f8c3	-	0	morph particle clouds between shapes on the GPU
+skills/web-developer/library/craft/cap-gpgpu.md	177	05d2d8a9a281	-	0	morph particle clouds between shapes on the GPU
 skills/web-developer/library/craft/cap-imagery.md	176	4964e5286d97	-	0	art-direct generated photographs and grade them in page
 skills/web-developer/library/craft/cap-kinetic.md	217	be0dfb8c7978	-	0	move large type and morph between pages safely
 skills/web-developer/library/craft/cap-layoutsys.md	168	a00a852344b2	-	0	build a glass-letter hero that flies through on scroll
@@ -93,7 +93,7 @@ skills/web-developer/library/craft/cap-perf.md	208	c5b2fa67d375	-	0	load a heavy
 skills/web-developer/library/craft/cap-physics.md	280	6ec8839ae4fc	4157450e3825	1	add physics piles and weighted motion that sleep at rest
 skills/web-developer/library/craft/cap-scrollseq-webcodecs.md	101	41c18b835587	fe5d96dd5bee	2	Decodes exact video frames under scroll where the browser allows
 skills/web-developer/library/craft/cap-scrollseq.md	200	b6e6403cad75	5289ffdb495f	1	scrub pre-rendered frames or video under native scroll
-skills/web-developer/library/craft/cap-shaders.md	231	cf9b796f6de2	-	0	write custom shaders with phone tiers and posters
+skills/web-developer/library/craft/cap-shaders.md	236	76a29e255271	-	0	write custom shaders with phone tiers and posters
 skills/web-developer/library/craft/cap-transitions-routers.md	182	6a21e92b019a	0555ae7c9c4c	1	Codes page transitions for four kinds of router
 skills/web-developer/library/craft/cap-transitions.md	160	3007fadf237e	-	0	keep one 3D world running across page changes
 skills/web-developer/library/f4/index.md	70	4f694f62a9c4	117f63b10158	1	Routes engineering work to the right layer's guide

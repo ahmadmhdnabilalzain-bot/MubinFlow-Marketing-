@@ -2,7 +2,7 @@ docs/standards/creative-director-matrix-part-2.md	189	fd57e15fb22d	7c2dc2d133e0	
 docs/standards/external-skills.md	49	1a85af7e8e22	-	0	Governs importing public skills: licence, strip, record, check
 docs/standards/fixture-clients.md	130	b36216945ecb	-	0	Gives the four invented clients' figures for examples and sums
 docs/standards/hand-offs.md	392	cc2700dd88dc	2151d23a319d	5	Decides who signs off, releases, and what never happens automatically
-docs/standards/judge-standards.md	2237	d935aa7b2057	-	0	read the exact standards the judge scores every kind of piece on
+docs/standards/judge-standards.md	2237	d935aa7b2057	9c278a36e01d	1	read the exact standards the judge scores every kind of piece on
 docs/standards/knowledge-pack.md	301	419c90f1b36b	d42e98a9f90b	2	Sets how every pack is built, sourced, evaluated and accepted
 docs/standards/logo-bans.md	381	094e2eeb95b5	-	3	Blacklists 150 logo faults that designers and judges must refuse
 docs/standards/product-policy.md	296	c9dc7cc33d5c	-	3	Says which agents act alone, standing, or need a person
@@ -10,9 +10,9 @@ docs/standards/product-policy-2.md	287	c3779524f742	-	0	follow the generated pro
 docs/standards/product-policy-3.md	289	fdf16d3a9986	-	0	follow the generated product policy, third part, for its services
 docs/standards/product-policy-4.md	287	6f7d3918e7ec	-	0	follow the generated product policy, fourth part, for its services
 docs/standards/product-policy-5.md	288	83c906c386b8	-	0	follow the generated product policy, fifth part, for its services
-docs/standards/product-policy-6.md	282	6d5ef7e35e84	-	0	follow the generated product policy, sixth part, for its services
+docs/standards/product-policy-6.md	282	6d5ef7e35e84	48006a8b95b1	1	follow the generated product policy, sixth part, for its services
 docs/standards/product-policy-7.md	285	b1fa5f152b78	-	0	follow the generated product policy, seventh part, for its services
-docs/standards/product-policy-8.md	286	5e1fc5658ad4	-	0	follow the generated product policy, eighth part, for its services
+docs/standards/product-policy-8.md	286	5e1fc5658ad4	5258cf080d80	1	follow the generated product policy, eighth part, for its services
 docs/standards/product-policy-9.md	34	c1a4c4d71b9c	-	0	follow the generated product policy, ninth part, for its services
 docs/standards/quality-bar.md	324	fb831920f08c	c91842279452	2	scores each finished piece against references, failures refuse it
 docs/standards/seo-geo-answer-blocks.md	32	fa537e81f39e	c8465f88d020	2	put a plain answer paragraph under every heading

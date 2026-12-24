@@ -192,3 +192,11 @@
 - skills/film-producer/templates/production-plan.md
 - skills/graphic-designer/library/f1/free-tool-route.md
 - skills/graphic-designer/library/f1/iconography.md
+
+## Sweep 7
+
+- skills/graphic-designer/frameworks/cutouts-and-masters.md line 56: said: an
+  earlier upscaling wording; now: "Make a still at the size needed. Upscale
+  only a finished still, for print past the model's largest size, last,
+  inventing no detail; never a face or a film."; why: Upscaling: one wording
+  everywhere (lead, sweep 7 ruling 1).

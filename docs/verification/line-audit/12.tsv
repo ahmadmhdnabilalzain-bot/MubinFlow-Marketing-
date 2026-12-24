@@ -13,7 +13,7 @@ docs/standards/ui-bans.md	105	60d15ba9b6d1	034976551e44	2	Fails screens using ca
 docs/standards/video-sheets.md	66	c033eb004dc7	-	1	Gives the owner brief and note sheets for motion and filmed video.
 org/cd-rubric.json	117	186d23890577	-	0	Scores finished pieces out of 100 and sets 90 to pass.
 org/copy-gate.json	38	aa7086ae23dd	-	0	Lists words that make headline and lead copy checkable per category.
-org/gen-models.json	286	c2066e1fbd80	-	0	choose which picture and film models may be called
+org/gen-models.json	286	c2066e1fbd80	0a2347c9563a	1	choose which picture and film models may be called
 org/mistakes-of-agents.json	822	bfbbee8c8345	-	2	Ties each past agent mistake to its code fix and failing test.
 org/pre-make.json	98	fa43cdb78cba	-	0	Refuses banned making paths before any paid call is made.
 org/product-names.json	62	babe75553473	-	0	name each product as the client sees it

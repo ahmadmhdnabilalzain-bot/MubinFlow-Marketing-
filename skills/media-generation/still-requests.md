@@ -163,7 +163,8 @@ test it on the first request. The review checks are in judging.md,
   [S17633] (reported).
 - No source, official or reported, states how Arabic renders; the
   tests used English, Spanish and Japanese. Our rule stands (4qg): no
-  words, Arabic or English, go into a picture prompt; the renderer
+  words, Arabic or English, go into a picture prompt (a concept
+  preview apart, 4yh); the renderer
   lays them in the clean zone (`generation-specialist`,
   `frameworks/arabic-in-images.md`).
 

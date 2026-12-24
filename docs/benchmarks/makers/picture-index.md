@@ -34,8 +34,8 @@ Image 2.6 and Seedream 5.5.
 - Arabic wording inside a picture is unproven for all four. Google
   names ar-EG for best results and BytePlus accepts Arabic prompts; no
   maker states that drawn Arabic letters join and run right to left
-  correctly. Rule: no words are generated inside a picture; code lays all
-  lettering, Arabic and English, and every glyph is proofed.
+  correctly. Rule: no words are generated inside a delivered picture; code
+  lays all lettering, Arabic and English, and every glyph is proofed.
 - Edit precision: use Nano Banana 3's hard mask or OpenAI's markup when
   an area must change and the rest must not; both makers still advise
   checking the rest.
