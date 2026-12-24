@@ -10,6 +10,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import { buildOf, buildRecordOf } from './build-folder.mjs';
 import { barFor } from './sector-bar.mjs';
+import { builtDepthProblems } from './sector-bar-depth.mjs';
 import { LEAST_REFERENCES, sameCounts, spread }
   from './sector-bar-sheets.mjs';
 
@@ -125,10 +126,11 @@ export function barCompareProblems(order, version, orderFile) {
   const last = list(order.barCompare).findLast((e) =>
     e.version === version);
   if (!last) {
-    return [`sector bar: version ${version} was not compared with the `
+    return [...builtDepthProblems(order, orderFile),
+      `sector bar: version ${version} was not compared with the `
       + 'sector\'s references; run bar-compare (5af)'];
   }
-  const out = [];
+  const out = builtDepthProblems(order, orderFile);
   if (last.row !== bar.row.id) {
     out.push('sector bar: compared with another sector\'s references');
   }

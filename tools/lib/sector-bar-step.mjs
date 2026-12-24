@@ -18,6 +18,7 @@ import { loopConfig } from './gen-loop-config.mjs';
 import { heldWhy } from './picture-judge.mjs';
 import { seatModel } from './floor-run.mjs';
 import { barFor } from './sector-bar.mjs';
+import { builtDepthProblems } from './sector-bar-depth.mjs';
 import { barDue, blindSet, compareTask, enough, POINTS_TASK, readPoints,
   readRanking, verdictOf } from './sector-bar-compare.mjs';
 import { walkSite } from './sector-bar-record.mjs';
@@ -109,8 +110,8 @@ const tries = (order, kind, stamp) => list(order.barTries).filter((t) =>
 /** The builder's reasons mend the build; { out } ends the step. */
 async function sendBack(ctx, entry) {
   const mine = entry.returns.filter((r) => BUILD_SEATS.includes(r.seat));
-  const why = 'the site is below the middle of its references or fails '
-    + `a point (${reasons(entry)})`;
+  const why = entry.why ?? 'the site is below the middle of its '
+    + `references or fails a point (${reasons(entry)})`;
   if (!ctx.maker || mine.length === 0
     || tries(readOrder(ctx.file), 'repair') >= BAR_REPAIRS) {
     return failed(`${why}; it goes back to the seats named`);
@@ -126,6 +127,12 @@ async function sendBack(ctx, entry) {
 export async function barCompareStep(ctx) {
   const { file, deps = {} } = ctx;
   const order = readOrder(file);
+  // checked first: a flat build is never worth a comparison
+  const flat = builtDepthProblems(order, file);
+  if (flat.length) {
+    return sendBack(ctx, { why: flat.join('; '), returns: [
+      { seat: BUILD_SEATS[0], why: flat.join('; ') }] });
+  }
   if (!barDue(order, file)) return { ok: true, note: `${BAR}: not due` };
   const bar = barFor(order);
   if (!bar.ok) return wait(bar.why);
