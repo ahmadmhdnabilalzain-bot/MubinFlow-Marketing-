@@ -1,5 +1,6 @@
-== call: draft, 36440 characters
-craft pages: skills/generation-specialist/frameworks/prompt-method.md
+== call: draft, 48991 characters
+craft pages: skills/media-generation/film-method.md
+  skills/generation-specialist/frameworks/prompt-method.md
   skills/media-generation/video-from-image.md
   skills/video-editing/performance-prompts.md
   skills/generation-specialist/frameworks/camera-and-motion-words.md
@@ -14,11 +15,12 @@ craft pages: skills/generation-specialist/frameworks/prompt-method.md
 whole docs/benchmarks/makers/video-muse.md: yes
 whole docs/benchmarks/makers/video-muse-road.md: yes
 whole docs/benchmarks/makers/video-muse-owner.md: yes
-== call: review, 29755 characters
+== call: review, 41969 characters
 craft pages: skills/video-editing/performance-prompts.md
   docs/benchmarks/makers/video-muse.md
   docs/benchmarks/makers/video-muse-road.md
   docs/benchmarks/makers/video-muse-owner.md
+  skills/media-generation/film-method.md
   skills/media-generation/judging.md
   skills/taste/slop-picture-film.md
   skills/video-editing/performance-failures.md
@@ -26,8 +28,9 @@ craft pages: skills/video-editing/performance-prompts.md
 whole docs/benchmarks/makers/video-muse.md: yes
 whole docs/benchmarks/makers/video-muse-road.md: yes
 whole docs/benchmarks/makers/video-muse-owner.md: yes
-== call: adjust, 36542 characters
-craft pages: skills/generation-specialist/frameworks/prompt-method.md
+== call: adjust, 49093 characters
+craft pages: skills/media-generation/film-method.md
+  skills/generation-specialist/frameworks/prompt-method.md
   skills/media-generation/video-from-image.md
   skills/video-editing/performance-prompts.md
   skills/generation-specialist/frameworks/camera-and-motion-words.md

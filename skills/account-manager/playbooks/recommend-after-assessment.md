@@ -140,13 +140,13 @@ receives.
     your own sum: it is the owner's price, never worked from cost, and
     the product refuses another. For a social client the price is
     the package's fixed price, never worked out per client. Services
-    apart from content are named without a price: only the two social
+    apart from content take `price not set yet`: only the two social
     packages' prices may be told (AED 5,000 for 16 pieces, AED 8,000 for
     30); every other price is held. Scheduling is inside the content
-    package. We charge no VAT. Website orders: we never host; a client with
-    a host has it connected there, one with none yet gets the site as a zip
-    and we connect it later (4qt). Email and WhatsApp campaigns are not
-    offered.
+    package. We charge no VAT. Website orders: we never host
+    and never put the site on a host; the client gets the zip and the guide,
+    and we answer questions in the chat (4qt, 4rz). Email and WhatsApp
+    campaigns are not offered.
     Say in one line that work making no piece (set up, a claims
     sheet) is priced by the operator's price screen. A client document
     never names a model, a provider or a tool; the product refuses it. A tier

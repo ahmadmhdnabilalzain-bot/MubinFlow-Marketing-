@@ -2,7 +2,7 @@
 // stops and says so, and what was saved stays as it was.
 import { describe, expect, it } from "vitest";
 import {
-  marketingMessagesScripted, marketingOk, marketingRefuse, marketingSetup,
+  marketingRefuse, marketingSetup,
 } from "../../../src/marketing";
 import { marketingSetupRescope } from
   "../../../src/marketing/services/setup-scope";
@@ -10,11 +10,8 @@ import { marketingStudyOf } from
   "../../../src/marketing/services/intake-chat-study";
 import { marketingSurveyAccounts } from
   "../../../src/marketing/services/survey-accounts";
-import { marketingCarrySend } from
-  "../../../src/marketing/services/toolhost-message";
-import { CLIENT, storeDoc } from "./m2a-kit";
+import { CLIENT } from "./m2a-kit";
 import { peopleRig } from "./people-kit";
-import { t9Rig } from "./t9-kit";
 
 /** The store, with every first read of one collection failing. */
 function failing(store: any, collection: string) {
@@ -115,26 +112,5 @@ describe("other work over a failed read", () => {
       r.client, "2026-12-07T09:00:00Z", []).then(() => "went on",
       () => "stopped");
     expect(o).toBe("stopped");
-  });
-  it("sends nothing when the send's record cannot be read", async () => {
-    const r = await t9Rig();
-    await storeDoc(r, "email-campaign", 1, "signed-off", { signOff: {
-      by: "performance-lead", date: "2026-12-06" } });
-    const m = marketingMessagesScripted();
-    let sent = 0;
-    const part = { ...m, send: (...a: Parameters<typeof m.send>) => {
-      sent += 1; return m.send(...a); } };
-    const env = { ports: { ...r.ports,
-      store: failing(r.ports.store, "action") },
-    flagger: { flagSend: async () => marketingOk({ flags: [] }) },
-    run: { client: CLIENT, agent: "crm-email-specialist",
-      task: { period: "2026-12-01-31d", agent: "crm-email-specialist" },
-      step: {} }, opts: { parts: { messages: part } } };
-    const o = await marketingCarrySend(env as never, { client: CLIENT,
-      key: "send-key-0001", channel: "email", campaign: {
-        artifact: "email-campaign", version: 1 }, audience: ["ana-1"],
-      subject: "Hours", body: "Open until late." } as never);
-    expect(JSON.stringify(o)).toContain("cannot be read");
-    expect(sent).toBe(0);
   });
 });

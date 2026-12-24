@@ -480,9 +480,9 @@
    "id": "layout-container-width",
    "point": "layout",
    "sentence": [
-    "Page content sits in a container between 1100 and 1420 px",
-    "wide on desktop, with generous margins and no text line",
-    "running edge to edge."
+    "Page content sits in a container of 1200 px at most on",
+    "desktop, with a side margin of 32 px or more and no text",
+    "line running edge to edge."
    ],
    "sites": [
     "rivian.com",
@@ -554,9 +554,9 @@
    "id": "nav-short-menu",
    "point": "navigation",
    "sentence": [
-    "The main menu lists no more than seven entries, on desktop",
-    "and on the phone, so a visitor can scan it at a glance and",
-    "find the main action."
+    "A header shows three or four links; a longer menu sits",
+    "behind a menu button, on desktop and on the phone, and the",
+    "main action stays visible."
    ],
    "sites": [
     "rivian.com",
@@ -2353,8 +2353,9 @@
      "id": "health-popup-delayed-closable",
      "point": "interaction",
      "sentence": [
-      "Any strip, pop-up or panel on the page has a visible close",
-      "or decline mark."
+      "No pop-up, chat window or banner over the first screen; any",
+      "strip or panel further down has a visible close or decline",
+      "mark."
      ],
      "sites": [
       "mavenclinic.com",
@@ -2585,9 +2586,9 @@
      "id": "hotel-language-arabic",
      "point": "interaction",
      "sentence": [
-      "A language selector sits in the header and phone menu, and",
-      "the Arabic page is built and checked right to left before",
-      "launch."
+      "A language selector sits in the header and phone menu when",
+      "the client asked for more than one language, and each page",
+      "in a language the client asked for is checked before launch."
      ],
      "sites": [
       "jumeirah.com",
@@ -2913,9 +2914,9 @@
      "id": "law-decline-popup",
      "point": "interaction",
      "sentence": [
-      "Any intake pop-up or video widget has a visible close and a",
-      "plain no-thanks link, and it never covers the headline on",
-      "the phone."
+      "No pop-up, chat window or banner over the first screen; a",
+      "consent box may, if small, even-handed and clear of the",
+      "headline and the main action."
      ],
      "sites": [
       "alhlaw.com"

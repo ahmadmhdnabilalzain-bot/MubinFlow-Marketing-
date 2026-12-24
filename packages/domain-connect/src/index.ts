@@ -55,18 +55,7 @@ export { MARKETING_ARABIC_RECORDS } from "./guide-records";
 export {
   marketingDraftFromJson, marketingDraftGuide, marketingDraftToJson,
 } from "./guide-draft";
-export {
-  marketingConnectCloudflare, marketingCfDeleteAdvice,
-  MARKETING_CF_PURPOSE,
-} from "./connect-cloudflare";
-export type {
-  Applied, CloudflareDeps, CloudflareInput, CloudflareOutcome,
-} from "./connect-cloudflare";
-export { marketingPutBackCloudflare } from "./put-back";
-export type { PutBackAnswer } from "./put-back";
-export { marketingCfVerify, marketingCfZone, MARKETING_CF_API }
-  from "./cloudflare";
-export type { Cf, CfAnswer } from "./cloudflare";
+export { marketingCfDeleteAdvice } from "./delete-advice";
 export { marketingSiteChanges, marketingSiteRule } from "./site-rule";
 export type { SiteRecords } from "./site-rule";
 export type { ExtraRule } from "./grant";

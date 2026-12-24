@@ -138,18 +138,18 @@
   ]},
   {"file":
    "choosing-models.md",
-   "hash":"3a670c432e",
+   "hash":"4799543845",
    "tags":[
-   "model","shot","video","take","happy","still","muse","film"
+   "model","shot","video","still","happy","muse","fields","film"
   ],"sections":[
    [1,1,"Choosing a model and a mode"],
    [12,2,"Step 1: choose the route, not the model"],
    [28,2,"Step 2: choose by shot type"],
-   [59,2,"Step 3: what each family does badly"],
-   [91,2,"Step 4: mode inside a model"],
-   [113,2,"Decision rule when two models fit"],
-   [122,2,"Failure modes"],
-   [129,2,"Choosing"]
+   [57,2,"Step 3: what each family does badly"],
+   [89,2,"Step 4: mode inside a model"],
+   [111,2,"Decision rule when two models fit"],
+   [120,2,"Failure modes"],
+   [127,2,"Choosing"]
   ]},
   {"file":
    "fallbacks.md",
@@ -223,18 +223,18 @@
   ]},
   {"file":
    "muse-prompting.md",
-   "hash":"226a3efc82",
+   "hash":"ee113e5acb",
    "tags":[
-   "official","shots","take","clip","keep","first","prompting","words"
+   "official","shots","clip","keep","take","prompting","first","words"
   ],"sections":[
    [1,1,"Muse Video 2.0: what the maker says and what is only re…"],
-   [12,2,"Writing the prompt"],
-   [34,2,"Length"],
-   [52,2,"Sound"],
-   [67,2,"People, props and continuity"],
-   [85,2,"Realism habits"],
-   [97,2,"Modes"],
-   [113,2,"Review"]
+   [16,2,"Writing the prompt"],
+   [38,2,"Length"],
+   [57,2,"Sound"],
+   [72,2,"People, props and continuity"],
+   [90,2,"Realism habits"],
+   [102,2,"Modes"],
+   [118,2,"Review"]
   ]},
   {"file":
    "never-in-a-request.md",
@@ -517,10 +517,10 @@
   ]},
   {"file":
    "still-requests.md",
-   "hash":"21990d56a7",
+   "hash":"75ec7c1aa3",
    "tags":[
-   "official","light","s17630","reported","colour","product","requests",
-   "s17631"
+   "official","light","s17630","reported","colour","product","image",
+   "requests"
   ],"sections":[
    [1,1,"Requests for still pictures"],
    [10,2,"Choose the route first"],
@@ -537,14 +537,14 @@
    [137,3,"Order and shape of the request"],
    [153,3,"Words in pictures, and Arabic"],
    [170,3,"Reference images"],
-   [185,3,"Editing and inpainting"],
-   [209,3,"Aspect, size and resolution"],
-   [223,3,"Camera, lens and light"],
-   [235,3,"Photoreal skin and materials"],
-   [248,3,"Brand colour"],
-   [256,3,"Transparent backgrounds"],
-   [264,2,"Seeds"],
-   [269,2,"Worked piece: a plate for a vertical clip (fictional cl…"]
+   [186,3,"Editing and inpainting"],
+   [210,3,"Aspect, size and resolution"],
+   [224,3,"Camera, lens and light"],
+   [236,3,"Photoreal skin and materials"],
+   [249,3,"Brand colour"],
+   [257,3,"Transparent backgrounds"],
+   [265,2,"Seeds"],
+   [270,2,"Worked piece: a plate for a vertical clip (fictional cl…"]
   ]},
   {"file":
    "transformations.md",
@@ -565,9 +565,9 @@
   ]},
   {"file":
    "video-from-image.md",
-   "hash":"9c31a6d76e",
+   "hash":"b35e841fdc",
    "tags":[
-   "still","clip","shot","moves","camera","frame","frames","step"
+   "still","clip","shot","moves","camera","frame","frames","calls"
   ],"sections":[
    [1,1,"Video from a still, or between frames"],
    [11,2,"Steps"],

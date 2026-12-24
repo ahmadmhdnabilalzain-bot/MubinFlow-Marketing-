@@ -85,7 +85,6 @@ export const MarketingActionClassId = z.enum([
   "buy-or-change-tool",
   "change-access",
   "release-automation-that-writes-or-spends",
-  "hire-or-exit",
   "restart-stopped-automation",
   "order-safe-stop",
   "move-budget-between-channels",
@@ -564,7 +563,7 @@ export const MARKETING_ACTION_CLASSES = [
     level2: "standing",
     standing: "approved-message-flow",
     person: "client",
-    inProduct: true,
+    inProduct: false,
   },
   {
     id: "write-copy-inside-released-paid-plan",
@@ -672,7 +671,7 @@ export const MARKETING_ACTION_CLASSES = [
     level2: "standing",
     standing: "approved-message-flow",
     person: "client",
-    inProduct: true,
+    inProduct: false,
   },
   {
     id: "send-one-off-campaign",
@@ -684,7 +683,7 @@ export const MARKETING_ACTION_CLASSES = [
     level2: "person",
     standing: null,
     person: "client",
-    inProduct: true,
+    inProduct: false,
   },
   {
     id: "go-live-flow",
@@ -1105,18 +1104,6 @@ export const MARKETING_ACTION_CLASSES = [
     standing: null,
     person: "operator",
     inProduct: true,
-  },
-  {
-    id: "hire-or-exit",
-    what: "Hire, engage or exit a person",
-    owner: "operations-manager",
-    kind: "paid",
-    level0: "person",
-    level1: "person",
-    level2: "person",
-    standing: null,
-    person: "operator",
-    inProduct: false,
   },
   {
     id: "restart-stopped-automation",
@@ -1586,7 +1573,7 @@ export const MARKETING_STANDING_RELEASES = [
       "end date",
     ],
     fromLevel: 1,
-    inProduct: true,
+    inProduct: false,
   },
   {
     id: "onboarding-message-flow",

@@ -2,13 +2,6 @@
 
 Part 3 of 9.
 
-#### `run-ab-tests-in-test-reserve`
-Run A/B tests inside the test reserve
-Agent: ppc-specialist. Kind: paid. In product: yes.
-Cells: level 0 person, level 1 standing, level 2 standing.
-Standing release: budget-and-bid-limits.
-Person: client.
-
 #### `launch-or-unpause-campaign`
 Launch or unpause a campaign
 Agent: ppc-specialist. Kind: paid. In product: yes.
@@ -103,48 +96,6 @@ Agent: crm-email-specialist. Kind: protective. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none.
 Person: none.
-
-#### `send-in-approved-flow`
-Send inside an approved flow: email, WhatsApp or SMS
-Agent: crm-email-specialist. Kind: sent-to-people. In product: yes.
-Cells: level 0 person, level 1 standing, level 2 standing.
-Standing release: approved-message-flow.
-Person: client.
-
-#### `send-one-off-campaign`
-Send a one-off campaign: email, WhatsApp or SMS
-Agent: crm-email-specialist. Kind: sent-to-people. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none.
-Person: client.
-
-#### `go-live-flow`
-Take a flow live
-Agent: crm-email-specialist. Kind: live-change. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none.
-Person: client.
-
-#### `send-above-release-gate`
-Any send above the release gate
-Agent: crm-email-specialist. Kind: sent-to-people. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none.
-Person: client.
-
-#### `restart-sends-or-flows`
-Restart sends or flows after a stop
-Agent: crm-email-specialist. Kind: sent-to-people. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none.
-Person: client.
-
-#### `use-new-segment-for-send`
-Use a new segment for a send
-Agent: crm-email-specialist. Kind: sent-to-people. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none.
-Person: client.
 
 #### `upload-audience-or-outcomes-to-ad-platform`
 Upload an audience or outcomes to an ad platform
@@ -286,3 +237,53 @@ Agent: community-manager. Kind: live-change. In product: yes.
 Cells: level 0 person, level 1 standing, level 2 standing.
 Standing release: reply-rules.
 Person: client.
+
+## Standing releases
+
+A standing release with no base document is created only by the named person's
+own grant, never by the plan screen.
+
+#### `released-content-calendar`
+Released content calendar.
+Agent: social-media-manager. In product: yes.
+Based on: content-calendar. From level 1.
+Must state: platforms, slots, limits, owner, end date.
+
+#### `onboarding-message-flow`
+Onboarding message flow.
+Agent: client-onboarding. In product: no.
+Based on: onboarding-pack. From level 1.
+Must state: wording, send times, named recipients, owner, limits, end date.
+
+#### `reply-rules`
+Reply and moderation rules.
+Agent: community-manager. In product: yes.
+Based on: community-rules. From level 1.
+Must state: reply classes, moderation classes, platforms, limits, owner, end
+date.
+
+#### `budget-and-bid-limits`
+Budget and bid limits.
+Agent: ppc-specialist. In product: yes.
+Based on: budget-allocation. From level 1.
+Must state: budget limits, bid limits, test reserve, platforms, campaigns,
+owner, end date.
+
+#### `budget-move-limits`
+Budget move limits.
+Agent: performance-lead. In product: yes.
+Based on: budget-allocation. From level 1.
+Must state: channels, platforms, campaigns, step size, envelope, owner, end
+date.
+
+#### `released-paid-plan`
+Released paid plan.
+Agent: ppc-specialist. In product: yes.
+Based on: paid-media-plan. From level 2.
+Must state: platforms, campaigns, limits, owner, end date.
+
+#### `routine-client-updates`
+Routine client updates.
+Agent: account-manager. In product: no.
+Based on: client-update. From level 2.
+Must state: documents, recipients, frequency, limits, owner, end date.

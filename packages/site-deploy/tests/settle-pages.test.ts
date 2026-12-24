@@ -8,7 +8,7 @@ import type { LaunchState } from "../src/launch/state";
 import { fakeCloudflare } from "./fake-cloudflare";
 import { approvalOf, build, STAGING_ENV, store, tools }
   from "./launch-site";
-import { CLIENT, opts } from "./kit";
+import { CLIENT, opts, OWN } from "./kit";
 
 const host = { client: CLIENT, ref: "secret:site-host:abcd1234",
   accountId: "theirs" };
@@ -19,7 +19,8 @@ async function world() {
   const cf = fakeCloudflare(), kit = tools(), box = store();
   const input = (site: Site, stamp: string, http: Http,
     save = (s: LaunchState) => { box.state = structuredClone(s); }):
-    LiveInput => ({ site, stamp, tools: kit, options: opts(http), host,
+    LiveInput => ({ own: OWN, site, stamp, tools: kit,
+    options: opts(http), host,
     domain: "demo.example", registrar: "Demo Names",
     inbox: "inbox@demo.example", mailSending: true,
     approved: approvalOf(site), gates: "g",

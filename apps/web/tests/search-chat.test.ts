@@ -34,6 +34,40 @@ describe("the search chat becomes a search order", () => {
       .toBe(false);
     expect(await records.list("search-order")).toEqual([]);
   });
+  it("starts nothing on Arabic only while it cannot be whole", async () => {
+    const ports = marketingMemoryHost({ start: at }).ports;
+    const records = memoryRecords();
+    await chatAct(ports, { agent, reviewer: noChatReviewer },
+      { kind: "start", client: "c1", order: "o-1",
+        service: "search-optimisation" });
+    const r = await ports.store.get("c1", "intake-chat",
+      "c1/search-optimisation");
+    if (!r.ok) throw new Error("no chat");
+    await ports.store.replace("c1", "intake-chat",
+      { ...r.record, status: "handed-over",
+        floor: { ...r.record.floor, site: { value: "example.ae", at },
+          language: { value: "Arabic only", at } } }, r.version);
+    expect(await startSearchFromChat(ports, records, "c1"))
+      .toEqual({ started: false, why: "arabic-not-ready" });
+    expect(await records.list("search-order")).toEqual([]);
+  });
+  it("starts nothing when no language was said (5bf)", async () => {
+    const ports = marketingMemoryHost({ start: at }).ports;
+    const records = memoryRecords();
+    await chatAct(ports, { agent, reviewer: noChatReviewer },
+      { kind: "start", client: "c1", order: "o-1",
+        service: "search-optimisation" });
+    const r = await ports.store.get("c1", "intake-chat",
+      "c1/search-optimisation");
+    if (!r.ok) throw new Error("no chat");
+    await ports.store.replace("c1", "intake-chat",
+      { ...r.record, status: "handed-over",
+        floor: { ...r.record.floor, site: { value: "example.ae", at } } },
+      r.version);
+    expect(await startSearchFromChat(ports, records, "c1"))
+      .toEqual({ started: false, why: "no-language" });
+    expect(await records.list("search-order")).toEqual([]);
+  });
   it("starts the order from a signed chat, once, brief done", async () => {
     const ports = marketingMemoryHost({ start: at }).ports;
     const records = memoryRecords();
@@ -46,7 +80,8 @@ describe("the search chat becomes a search order", () => {
     if (!r.ok) throw new Error("no chat");
     const w = await ports.store.replace("c1", "intake-chat",
       { ...r.record, status: "handed-over",
-        floor: { ...r.record.floor, site: { value: "example.ae", at } } },
+        floor: { ...r.record.floor, site: { value: "example.ae", at },
+          language: { value: "English and Arabic", at } } },
       r.version);
     expect(w.ok).toBe(true);
     const a = await startSearchFromChat(ports, records, "c1");
@@ -56,6 +91,8 @@ describe("the search chat becomes a search order", () => {
     const all = await records.list<SearchOrder>("search-order");
     expect(all).toHaveLength(1);
     expect(all[0]!.value.done).toContain("brief");
+    // the client's answer rules the order (5bf)
+    expect(all[0]!.value.languages).toEqual(["en", "ar"]);
     expect(all[0]!.value.site).toBe("https://example.ae/");
   });
 });
@@ -68,7 +105,7 @@ describe("from the chat to a started search order", () => {
       const list = ["a technical and answer-engine audit",
         "a change set in English and Arabic"];
       const field = (f: string) => ({ field: f,
-        value: f === "site" ? "example.ae"
+        value: f === "site" ? "example.ae" : f === "language" ? "both"
           : f === "notReady" ? "nothing" : `answer for ${f}` });
       const set = MARKETING_INTAKE_FIELDS["search-optimisation"];
       const fields = [...set.required, ...set.optional].map(field);

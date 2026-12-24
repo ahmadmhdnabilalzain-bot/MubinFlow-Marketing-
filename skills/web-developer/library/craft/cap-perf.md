@@ -37,12 +37,12 @@ load nothing heavy before the first paint), not their code.
 
 ## Measured (lab, not field)
 
-Chromium with CPU 4x and Slow 4G (1.6 Mbps, 150 ms), phone viewport
-390x844 at DPR 2.625, SwiftShader GL (software, not a real GPU), build
-served with brotli [S39443].
-Check your own page the same way with `site_check` (eight widths) and
-`web_capture`. Blocking time is the load phase only: first paint to
-the first live frame.
+Chromium with CPU 4x and Slow 4G (1.6 Mbps, 150 ms), phone viewport 390x844 at
+DPR 2.625, SwiftShader GL (software, not a real GPU), build served with brotli
+[S39443]. Check your own page the same way with `site_check` (every width of the
+list: 320, 390, 768, 1024, 1440, 1920 px and a phone held sideways) and
+`web_capture`. Blocking time is the load phase only: first paint to the first
+live frame.
 
 | Page | Blocking time before | After, three runs |
 |---|---|---|

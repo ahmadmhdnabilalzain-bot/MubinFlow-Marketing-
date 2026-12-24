@@ -13,6 +13,14 @@ test('5aw: Muse Video notes never reach a Happy Wan writer', () => {
       assert.deepEqual(got.missing, []);
     }
   }
-  assert.ok(craftFor({ work: 'film-write', model: 'muse-video-2' })
-    .files.includes(MUSE_PAGE));
+});
+
+test('5aw: the Muse writer is handed one text, the whole guide', () => {
+  for (const model of ['muse-video-2', 'seedance-2']) {
+    const got = craftFor({ work: 'film-write', model });
+    assert.ok(!got.files.includes(MUSE_PAGE), model);
+  }
+  const got = craftFor({ work: 'film-write', model: 'muse-video-2' });
+  assert.ok(got.files.includes('docs/benchmarks/makers/video-muse.md'));
+  assert.match(got.text, /## Realism habits/);
 });

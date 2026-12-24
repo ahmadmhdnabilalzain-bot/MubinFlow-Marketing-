@@ -22,7 +22,7 @@ export type MarketingWorkspaceHost = {
     bytes: Uint8Array): Promise<MarketingWorkspaceReply>;
   /** The text files of the task's last build, for the page checks. */
   builtFiles(ctx: { client: string; task: string }):
-    Maybe<{ path: string; content: string }[]>;
+    Maybe<{ path: string; content: string; unread?: true }[]>;
   /** Makes the files of a scroll sequence in the folder `path` from one
    * frame set, counted as one import; `held` answers whether the file
    * the set names as its source is the client's. */

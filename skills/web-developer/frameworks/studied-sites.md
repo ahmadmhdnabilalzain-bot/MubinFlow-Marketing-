@@ -11,8 +11,8 @@ a decision to the files worth opening.
 
 Map: how to read a study, 20; by kind of client, 32; UAE and Arabic,
 69; the ten patterns, 89; worked example, 131; by decision (hero,
-navigation, responsive, accessibility), 145; technique, 194;
-choosing, 202.
+navigation, responsive, accessibility), 145; technique, 195;
+choosing, 203.
 
 The designs belong to their makers. Take the judgement and the
 technique; never a composition, artwork, film, model or wording.
@@ -175,8 +175,9 @@ before leaning on it.
 - A different hero for the phone: `made-good.md`, `atlas-motion.md`.
 - Call, WhatsApp and appointment in one fixed bar: `gulf-ccad.md`.
 - A phone first screen that drew only the header: `motive-one.md`.
-- Method: [eight widths](../playbooks/eight-widths.md) and
-  [responsive layout](responsive-layout.md).
+- Method: [every width of the list](../playbooks/eight-widths.md) (320, 390,
+  768, 1024, 1440, 1920 px and a phone held sideways) and [responsive
+  layout](responsive-layout.md).
 
 **By accessibility lesson**
 - Colour pairs that fail contrast: `content-software.md`.

@@ -33,11 +33,11 @@ function wrap(text, lead = '') {
 }
 
 function rubricLines(r) {
-  const out = [...wrap(`Pass mark ${r.pass} of 100. A headline of `
-    + `${r.headlineFail} words or more fails on an advert or post, `
-    + 'unless it is the signed concept\'s headline word for word (its '
-    + 'Arabic: the text the Arabic gate passed). A website headline aims at '
-    + '2 to 4 words and no word count alone refuses it. At most '
+  const out = [...wrap(`Pass mark ${r.pass} of 100. An advert or post `
+    + `fails on a headline of ${r.headlineFail} or more words, unless it `
+    + 'is the signed concept\'s headline word for word (its Arabic: the '
+    + 'text the Arabic gate passed). A website headline aims at 2 to 4 '
+    + 'words and never fails by its word count alone. At most '
     + `${r.focalMax} focal points above the fold.`), '',
   ...wrap('Weights (out of 100): ' + Object.entries(r.weights)
     .map(([k, v]) => `${k} ${v}`).join(', ') + '.'),

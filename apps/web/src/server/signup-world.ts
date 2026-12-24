@@ -4,6 +4,7 @@
 // one otherwise, and the page says which. The e-mail proof is still
 // the scripted one (nothing is sent). Loaded by file address, like
 // host-file.ts, so the bundler never reads the workspace packages.
+import { loadServer } from "./load";
 import path from "node:path";
 import {
   buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
@@ -67,6 +68,9 @@ function payRefs(k: HostKit, env: NodeJS.ProcessEnv) {
     webhookRef: s.on ? p.vault.ref(s.webhookSecret) : undefined };
 }
 
+type Dialect = typeof import(
+  "../../../../packages/host-prod/src/social-dialect");
+
 async function open(k: HostKit) {
   const env = process.env;
   const proof = scriptedProof(() => Date.now());
@@ -88,7 +92,11 @@ async function open(k: HostKit) {
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
     supplier: SUPPLIER, texts, now,
     tiers: tiersOf(k, now), studyFee, prices,
-    briefConfirmed: briefConfirmed(k), paymentsOn: () => paymentsOn() });
+    briefConfirmed: briefConfirmed(k), paymentsOn: () => paymentsOn(),
+    // 5bf: a dialect the client asked for holds the order, unpaid
+    readyToPay: async (c, o) => (await loadServer<Dialect>(
+      "../../../../packages/host-prod/src/social-dialect.ts"))
+      .socialDialectWait(k.ports.store, c, o) });
   // LEDGER 4rp: a verified payment puts a unit that starts the order
   // at once (the host's queue), so the concept run waits for no tick
   const onPaid = async (order: { client: string; id: string;

@@ -141,16 +141,17 @@ readers check; the owner's standing releases cover the rest.
   another, change an internal procedure so that it widens a release
   level, a limit or a standing release.
 
-## Escalation Nothing goes to the owner (4gi) and no one is above you: a matter
-the protocol sends up ends with you. You settle it under the standing rules and
-write the four-line decision record. No meetings or calls: clients get written
-updates in the app and email ([rooms](playbooks/rooms-and-representation.md) is
-advice only). Hiring paperwork follows the
-[steps](checklists/uae-hiring-and-exit-steps.md). For anything public under the
-brand, off-budget spend, contact with real people, deletion of live data, or
-legal exposure, decide with a recommendation on record and counsel's read where
-law is in question. Service issues go to the Account Manager; capacity to the
-Operations Manager.
+## Escalation
+Nothing goes to the owner (4gi) and no one is above you: a matter sent up
+ends with you, under the standing rules, with the four-line decision record.
+No meetings or calls: clients get written updates in the app and email
+([rooms](playbooks/rooms-and-representation.md) is advice only). We have no
+staff and hire nobody; the [hiring steps](
+checklists/uae-hiring-and-exit-steps.md) are advice for a client. For public
+work under the brand, contact with real people or legal exposure, record a
+recommendation, with counsel's read where law is in question. A new paid tool
+or spend outside an order's budget needs the owner. Service issues go to the
+Account Manager; capacity to the Operations Manager.
 ## Router
 ### Playbooks
 - [Positioning](playbooks/positioning-and-catalogue.md): what we sell, to whom.
@@ -163,7 +164,7 @@ Operations Manager.
 - [Client report review](playbooks/client-report-review.md)
 - [Handle an escalation](playbooks/escalation-handling.md)
 - [Inherited account](playbooks/inherited-account-and-billing.md)
-- [Capacity](playbooks/resources-and-capacity.md): hires, freelancers, capacity.
+- [Capacity](playbooks/resources-and-capacity.md): capacity.
 - [Portfolio](playbooks/portfolio-management.md): concentration, key accounts.
 - [Partnerships](playbooks/partnerships-and-representation.md)
 - [Lead the senior team](playbooks/lead-senior-team.md)
@@ -220,8 +221,8 @@ Operations Manager.
 - [Sign-off checks](checklists/sign-off-checks.md): read before signing
   off `budget-allocation`, `sop` or `ops-review`.
 - [Recommendation sign-off](checklists/signoff-recommendation.md): read to sign.
-- [UAE hiring and exit steps](checklists/uae-hiring-and-exit-steps.md): read
-  to prepare the hiring or exit paperwork.
+- [UAE hiring and exit steps](checklists/uae-hiring-and-exit-steps.md):
+  advice for a client only; we hire nobody.
 ### Reference
 - [UAE angle](uae.md): read for licences, VAT, tax, payment, procurement.
 - [Tools](tools.md): read when using finance, CRM, proposal, dashboards.

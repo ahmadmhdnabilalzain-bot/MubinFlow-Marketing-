@@ -60,15 +60,9 @@ function build() {
   }
   const rule = () => box(u * 0.16, u * 0.006, 'background:' + D.accent, h1);
   if (D.piece === 'studio-mark') {
-    const r = u * 0.24, ring = box(r, r, 'border:' + u * 0.008
-      + 'px solid ' + D.accent + ';border-radius:50%;box-sizing:border-box',
-    h1);
-    const ini = document.createElement('div');
-    ini.className = 'line'; ini.textContent = D.initial;
-    ini.style.cssText += 'font-family:tw;font-size:' + r * 0.46
-      + 'px;color:' + D.white + ';width:100%;top:' + r * 0.18 + 'px';
-    ring.appendChild(ini);
-    const list = [ring, line(D.words, 'tw', u * 0.07, D.white, t.words, h1)];
+    // a monogram: letters only, no emblem drawn around it (5bd)
+    const mark = line(D.initial, 'tw', u * 0.13, D.accent, 0, h1);
+    const list = [mark, line(D.words, 'tw', u * 0.07, D.white, t.words, h1)];
     if (D.sub) list.push(line(D.sub, 'ts', u * 0.034, D.accent, t.sub, h2));
     stack(list, u * 0.035, D.cy);
   } else if (D.piece === 'overlay') {

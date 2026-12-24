@@ -1,9 +1,9 @@
-skills/studio-catalogue/recipes.md	246	1448f91a87f3	-	1	Pick a ready studio recipe and fill its text inputs
+skills/studio-catalogue/recipes.md	246	e492430ceb6d	-	0	use hook, price, offer and list recipes
 skills/studio-catalogue/reel-summary.md	223	01f22e9de84e	-	0	Build a reel summary clip from a few listed points
 skills/studio-catalogue/stylise.md	150	dd30e8134ed0	-	0	Apply a drawn style treatment to footage already supplied
 skills/studio-catalogue/text-warp.md	56	0de636018559	-	0	Bend lettering along a shape inside a motion clip
 skills/studio-catalogue/track-pin.md	50	385d931d82bc	-	1	Pin lettering to a tracked object moving through footage
-skills/studio-catalogue/type-in-motion-2.md	231	d3de2e07557c	-	1	Animate list and counter lettering with the second component set
+skills/studio-catalogue/type-in-motion-2.md	231	bbe9e2ba9858	-	0	compose bilingual pairs, captions, fact lists and text masks
 skills/studio-catalogue/type-in-motion-3.md	246	e16e440d4249	-	0	Animate phrase swaps with the third set of lettering components
 skills/studio-catalogue/type-in-motion-4.md	82	488c23d5c20c	-	0	Animate accent lettering with the fourth set of components
 skills/studio-catalogue/type-in-motion.md	229	fe816ed48b91	-	0	Choose an animated lettering component for a headline
@@ -194,3 +194,57 @@ skills/taste/sources.md	150	4e171aba10e8	-	0	Trace which outside source each tas
 skills/trend-analyst/SKILL.md	235	2c2f1ea9d5f9	-	0	Watch trends and decide which are worth a brand joining
 skills/trend-analyst/checklists/pre-handoff.md	42	81dce4b4c887	-	0	Check a trend note is dated, sourced and usable
 skills/trend-analyst/checklists/trend-watch-review.md	36	87f1b0c7cd32	-	0	Review a trend watch for freshness and brand fit
+skills/taste/library/websites/airtix.md	69	07d85a8839d7	-	0	Shows taste sliders as filters for a simple search product.
+skills/taste/library/websites/arcord.md	73	6af93febf676	-	0	Teaches making the logo shape the graphic with a live sample.
+skills/taste/library/websites/atlas-motion.md	74	50ce1ddf3179	-	0	Guides makers to pair process photos with one emotional image.
+skills/taste/library/websites/breakpoint-club.md	70	192280d1aef5	4b8f9c06cd2c	3	Sets a member-voiced headline and one fixed booking action.
+skills/taste/library/websites/cat-labs.md	70	ae7afedbc4e7	-	0	Sells a community by showing the live room on one screen.
+skills/taste/library/websites/chef-masa.md	73	2ad1c80858d2	-	0	Tells a founder story as an object board with filters.
+skills/taste/library/websites/colors-la-garriga.md	67	a5d2ac750f23	cb9a09fdabf9	3	Lets a venue act its name with a colour pick, no gate.
+skills/taste/library/websites/content-software.md	71	8a82e1915c10	-	0	Has a developer page behave like the product, command first.
+skills/taste/library/websites/descycle.md	68	4bad8ceedc75	-	0	Turns one macro image into an industrial firm's whole hero.
+skills/taste/library/websites/estheet.md	67	7473abae04b5	1dde2e015e73	1	Shows few precious items one at a time in the dark.
+skills/taste/library/websites/factura.md	76	a732d8bfa127	-	0	Borrows an old institution's look to weigh a finance product.
+skills/taste/library/websites/gulf-aldar.md	71	98e03e5769b3	-	0	Average contrast: decide the audience and read Arabic to the end.
+skills/taste/library/websites/gulf-bateel.md	107	7437b33740e3	a47e53adff91	1	Sells gift food by the box, asking the delivery place first.
+skills/taste/library/websites/gulf-ccad.md	83	17711e200660	2f3159e0f1bb	3	Opens a hospital page on tasks, contact bar and insurers.
+skills/taste/library/websites/gulf-dmcc.md	69	512b6bce7fda	-	0	Makes one word the hero and redraws it for Arabic.
+skills/taste/library/websites/gulf-emaar.md	84	e41fdc3906a5	e8de96f494cb	1	Puts property search and from-price facts on the first screen.
+skills/taste/library/websites/gulf-emirates-nbd.md	78	acf1da03f5b4	cfd0cc9fcdc2	1	Puts the working loan calculator and its rate up front.
+skills/taste/library/websites/gulf-jumeirah.md	80	dbc738027d81	-	0	Lets a known hotel name open with no headline, one button.
+skills/taste/library/websites/gulf-mashreq-neo.md	76	ea6306390e65	81ef9fed1edc	1	Sets the offer number at hero size with entry conditions.
+skills/taste/library/websites/gulf-mediclinic.md	83	948c58a8eba9	-	0	Opens a hospital group on the patient's own need.
+skills/taste/library/websites/gulf-mohre.md	72	0a260d409e31	-	0	Sorts a ministry desk by audience with numbers in view.
+skills/taste/library/websites/gulf-rta.md	73	c521b3dec82c	-	0	Lays the commonest account-free checks on a service hero.
+skills/taste/library/websites/hodl-swiss.md	71	5bfb67dea1db	-	0	Stages small valuables on plinths and answers buyer fears.
+skills/taste/library/websites/igloo-inc.md	361	a7f0ce3e9706	-	0	Records a holding company's one-material 3D world, shot by shot.
+skills/taste/library/websites/index.md	389	04cd23bee7bd	f86e4a4b69d6	12	Lists studied websites, their shared patterns and which to choose.
+skills/taste/library/websites/ironflow.md	69	7828cbc5e7d2	-	0	Ties name, object and colour to one buyer metaphor.
+skills/taste/library/websites/kohen-avocats.md	75	92a50f0069b4	-	0	Puts an object metaphor and first-step price on screen one.
+skills/taste/library/websites/kvart-cafe.md	74	3333ee2e8b78	06c7728f5ee6	2	Lets a cafe's 3D cup guide the page with live hours.
+skills/taste/library/websites/lexis-world.md	67	3fe3626eeab0	-	0	Explains a one-idea game in a five-frame strip.
+skills/taste/library/websites/likuid-studio.md	68	75a79ec6c3bc	-	0	Keeps a studio site colourless so the work carries colour.
+skills/taste/library/websites/m-mode.md	73	2d6f45120b07	-	0	Typesets a camera app site like the tool's own manual.
+skills/taste/library/websites/made-good.md	71	a334edc6c521	-	0	Explains a builder's services by assembling one house in stages.
+skills/taste/library/websites/monet-100.md	429	840af246d9c3	cb889a77e60c	1	Records a museum tribute's gate, film, gallery and catalogue.
+skills/taste/library/websites/motive-one.md	74	0b8910a0f736	-	0	Gives an invisible energy service one recurring visual form.
+skills/taste/library/websites/nether.md	74	4d5cc075f49a	6739686e649a	1	Frames a small company's film and facts inside a train window.
+skills/taste/library/websites/nova-pharmaceuticals.md	74	6db4b7461644	-	0	Takes a medicine firm's brand colour from its product.
+skills/taste/library/websites/one-grain.md	68	65d31a88607d	-	0	Follows one grain to tell a big scale story.
+skills/taste/library/websites/rasa-mantle.md	71	01b6bbe1e053	-	0	Explains software as a labelled 3D model followed by scroll.
+skills/taste/library/websites/sail-racing.md	71	45e77d7e9334	-	0	Sells technical clothing through expedition film and quiet type.
+skills/taste/library/websites/shaky.md	67	76a7026d38f9	-	0	Keeps a mascot system cheap by changing only colourways.
+skills/taste/library/websites/simetra-bio.md	70	fe1af74d5c60	9bf7bfd89b78	1	Opens a science story on one moving number, then evidence.
+skills/taste/library/websites/slx-management.md	67	99ca84886fde	204801f2ffff	1	Makes a solo consultant's hero an open question field.
+skills/taste/library/websites/stanza27.md	67	421b5ce3b657	-	0	Stages a freelancer portfolio as a film title, plainly worded.
+skills/taste/library/websites/the-great-harvest.md	71	dbfc501d9f2f	2aa9b5c61f0c	1	Opens an exhibition as a poster with one object.
+skills/taste/library/websites/varazdin-novogradnja.md	74	da074d07dc4f	-	0	Uses a 3D building model to choose floor and light.
+skills/taste/library/websites/ventra-marketing.md	72	1b205f3a5acd	-	0	Styles an agency in the visual world of its trade clients.
+skills/taste/library/websites/weflash-studio.md	71	e5da0c8fccc6	-	0	Stamps real work with the brand verb and result lines.
+skills/taste/library/websites/wf-flipcards.md	65	a9b20e4dd5e3	aef479a2ba38	1	Shows offer cards with figure first and detail behind.
+skills/taste/library/websites/wf-glassmorphism.md	66	1651b651b720	-	0	Limits frosted glass to one accent over rich layers.
+skills/taste/library/websites/wf-samples.md	63	feca8070c887	-	0	Warns that effects without one idea look amateur.
+skills/taste/library/websites/wf-web-elements.md	58	a5c9efb60815	-	0	Shows a self-drawing line diagram as a service map.
+skills/taste/library/websites/wix-studio-agency.md	68	f4db33f171be	2a5a814fc3ef	1	Reuses one 3D object in several roles on a campaign.
+skills/taste/library/websites/woodbase.md	72	920808c45e43	-	0	Takes a supplier's palette and page path from its material.
+skills/taste/library/websites/xql-group.md	73	ddb08471b558	-	0	Leads a marketing agency page with counted proof figures.

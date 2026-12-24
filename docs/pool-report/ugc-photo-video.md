@@ -6,37 +6,35 @@ measured.
 
 ## What was upgraded (from git)
 
-68 commits touched the pool's map, scope, cards or door in the last day:
-- Brief for the second half of the red list; refresh generated files
+89 commits touched the pool's map, scope, cards or door in the last day:
+- Join languages, dates and the film's own approval; refresh
+- Regenerate after the merge
 - Refresh generated files
-- Join unit 43 and the platforms lane; refresh generated files
-- Join the sweep of the leftovers; refresh generated files [skip ci]
-- Handover, lead notes and chat record, 03:30Z; refresh generated files [skip
-  ci]
-- Clear the hosting, waiting and matrix checks
-- Join the record mends and the noes; refresh generated files
-- Only social previews approve by silence; allow a later re-read date
-- Join unit 4, the mend road, the review of the noes and the record mends;
-  refresh generated files
-- Record the joined pool files
-- Batch road records every file the check names; split long paths
-- Record every audited pool file in the change record (batch road)
+- Keep the tested social rule; refresh generated files
+- Join the Muse Video 2 guide and the title kit
+- Refresh generated files; one card per rule
+- Refresh generated files; handover
+- Two rule cards keep every clause in short lines
+- Mend two links of the packs; a worker refreshes the row of what it edits
+- Record the edited files as ingested; refresh generated files
+- Handover rewritten whole; join the night's reviews
+- Ledger cards: end the clauses that contradicted later entries
 
-Ingest journal: 301 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 398 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-2832 sources, 17229 KB.
+2831 sources, 17232 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 200 KB |
-| craft | 1514 | 10040 KB |
+| craft | 1513 | 10041 KB |
 | taste | 41 | 131 KB |
-| studies | 988 | 5429 KB |
+| studies | 988 | 5431 KB |
 | review-bar | 226 | 1176 KB |
-| order-steps | 36 | 254 KB |
+| order-steps | 36 | 253 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -47,8 +45,8 @@ Ingest journal: 301 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1796 sources (10650 KB) are common to every service and copied into this one;
-833 (5252 KB) are shared with some services; 203 (1343 KB) are this service's
+1793 sources (10638 KB) are common to every service and copied into this one;
+835 (5266 KB) are shared with some services; 203 (1343 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -61,18 +59,18 @@ own.
 The door: every call of the service carries 41 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 272 cards of 164 owner rules (27063 characters) bind this service;
+Rule cards: 272 cards of 164 owner rules (27046 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 360 KB | 92164 |
-| review | 208 KB | 53338 |
-| plan | 177 KB | 45296 |
-| study | 303 KB | 77440 |
-| all | 173 KB | 44172 |
+| make | 360 KB | 92087 |
+| review | 208 KB | 53298 |
+| plan | 177 KB | 45256 |
+| study | 302 KB | 77409 |
+| all | 172 KB | 44132 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -103,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 355260 | 88815 |
+| stable door prefix (cached) | 355054 | 88764 |
 | pack list after it | 462 | 116 |
 
 By size, 92.8 per cent of a call is the stable prefix, which a warm call reads

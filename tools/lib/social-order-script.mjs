@@ -27,8 +27,7 @@ function filmLines(film) {
     n + (s.seconds ?? 0), 0);
   return [`Length: ${long} seconds`, ...shots.flatMap((s, i) => [
     `Shot ${i + 1}${s.seconds ? ` (${s.seconds} seconds)` : ''}: ${s.scene}`,
-    `Voice: ${none(s.line)}`, `On-screen text: ${none(s.text)}`]),
-  ...(film.dub ? [`Dubbed into: ${film.dub}`] : [])];
+    `Voice: ${none(s.line)}`, `On-screen text: ${none(s.text)}`])];
 }
 
 function motionLines(m) {

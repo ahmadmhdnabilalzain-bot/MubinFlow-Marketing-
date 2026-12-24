@@ -48,17 +48,41 @@ export interface Plan extends TitleOrder {
   hitFrames: [number, number];
 }
 
+/** Words are read in 1.5 s plus 0.3 s a word. */
+const readSeconds = (text: string): number =>
+  1.5 + 0.3 * text.trim().split(/\s+/).length;
+
+/** The shortest length that gives each line its time on screen: all
+ * the words from the first arrival, the small words from their own. */
+function shortest(o: TitleOrder, hits: [number, number], fps: number) {
+  const from = (hit: number) => (hit - ARRIVAL_FRAMES) / fps;
+  const all = from(hits[0]) + readSeconds(`${o.words} ${o.sub ?? ''}`);
+  return o.sub ? Math.max(all, from(hits[1]) + readSeconds(o.sub)) : all;
+}
+
+/** Why an ordered length is too short to read, or null. */
+export function readingProblem(p: Plan): string | null {
+  const need = shortest(p, p.hitFrames, p.fps);
+  return p.frames >= Math.round(need * p.fps) ? null
+    : `${p.seconds} s is too short to read these words: order at least `
+      + `${Math.ceil(need * 10) / 10} s`;
+}
+
 export function planOf(input: unknown): Plan {
   const o = orderSchema.parse(input) as TitleOrder;
-  const seconds = o.seconds ?? LENGTHS[o.piece];
   const fps = o.fps ?? FPS;
-  const frames = Math.round(seconds * fps);
   const first = Math.max(ARRIVAL_FRAMES,
     Math.round((o.hits?.[0] ?? 0.5) * fps));
   const second = o.hits?.[1] === undefined ? first + Math.round(fps / 2)
     : Math.max(ARRIVAL_FRAMES, Math.round(o.hits[1] * fps));
+  const seconds = o.seconds ?? Math.max(LENGTHS[o.piece],
+    Math.ceil(shortest(o, [first, second], fps) * 10) / 10);
+  const frames = Math.round(seconds * fps);
   for (const [h, asked] of [[first, o.hits?.[0]], [second, o.hits?.[1]]]) {
-    if (h! >= frames && (asked !== undefined || o.sub)) {
+    // a hit is judged against the ordered length, never a stretched one
+    const limit = asked === undefined ? frames
+      : Math.round((o.seconds ?? LENGTHS[o.piece]) * fps);
+    if (h! >= limit && (asked !== undefined || o.sub)) {
       throw new Error(`a hit at frame ${h} is outside the ${frames} frames`);
     }
   }

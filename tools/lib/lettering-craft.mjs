@@ -22,11 +22,26 @@ const commands = (d) => (d.match(/[a-z]/gi) ?? []).join('').toLowerCase();
 const pathsOf = (svg) => [...svg.matchAll(/\sd="([^"]*)"/g)]
   .map((m) => m[1]).join(' ');
 
+/** The same face through the same shaper and spacing, unchanged: a
+ * master with the same commands or the same ink is merely typed. */
 async function merelyTyped({ master, name, font }) {
+  const { FACES, draw } = await import('./lettering-draw.mjs');
+  const mine = pathsOf(master);
+  if (Object.hasOwn(FACES, font)) {
+    const plain = draw(font, name, null).d;
+    return commands(mine) === commands(plain) || await sameInk(mine, plain);
+  }
   const { outlineText } = await import(
     '../../packages/vector-kit/src/text.ts');
-  const plain = await outlineText(font, name, 100);
-  return commands(pathsOf(master)) === commands(plain.d);
+  return commands(mine) === commands((await outlineText(font, name, 100)).d);
+}
+
+async function sameInk(a, b) {
+  const { pathOf, massOf } = await import(
+    '../../packages/vector-kit/src/paper.ts');
+  const x = pathOf(a), y = pathOf(b);
+  const left = massOf(x.subtract(y)).area + massOf(y.subtract(x)).area;
+  return left < massOf(y).area * 0.001;
 }
 
 const namedChange = (changes, name) => (changes ?? []).some((c) =>

@@ -52,10 +52,10 @@ finds an idea; each finds one kind of fault.
   scores off 100 and names what it saw. `site_check` reports them. A
   check that fires is a question, not a verdict: one tell with a
   reason stands; several together are a habit.
-- **Eight-width render** (same package): 320, 375, 414, 768, 1024,
-  1280, 1440 and 1920 px; flags sideways scroll and clipped text.
-  Sideways scroll at a phone width is a stop in the website
-  standard; clipped text is a fault under line 10 of the sheet.
+- **Width render** (same package): every width of the list (320, 390, 768, 1024,
+  1440, 1920 px and a phone held sideways); flags sideways scroll and clipped
+  text. Sideways scroll at a phone width is a stop in the website standard;
+  clipped text is a fault under line 10 of the sheet.
 - **The size sheet** (`testSheet` in `packages/vector-kit`): one
   picture of a mark at 16, 24, 32 and 80 px, in one colour,
   reversed, blurred at two strengths and on a shelf beside up to

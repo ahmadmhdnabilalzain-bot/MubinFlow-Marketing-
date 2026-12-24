@@ -34,7 +34,7 @@ skills/cro-specialist/playbooks/rollout-and-learning.md	72	af687a542f3d	0f54d858
 skills/cro-specialist/playbooks/site-audit-fix-list.md	53	2f6a892cf9fd	-	0	turn the site tool's findings into an owned fix list
 skills/cro-specialist/playbooks/small-scale-personalisation.md	101	aee5f061d34a	-	0	decide whether a segment version is worth its sample cost
 skills/cro-specialist/playbooks/store-conversion.md	111	67907644f16d	3621b00ff26a	1	improve product, basket and checkout steps of an online shop
-skills/cro-specialist/playbooks/test-platform-statistics.md	164	f30449c3887b	5d956752d0ca	3	configure each testing engine's thresholds, or refuse to test
+skills/cro-specialist/playbooks/test-platform-statistics.md	164	f30449c3887b	d8cf7e45c974	3	configure each testing engine's thresholds, or refuse to test
 skills/cro-specialist/playbooks/usability-tests-and-interviews.md	192	06b8a79a7309	00b04bb8a2ed	4	run task-visitor runs and write up what failed
 skills/cro-specialist/playbooks/user-research.md	133	05c2eca1677d	28241240bbf4	3	gather questions from data, recordings and the client's own surveys
 skills/cro-specialist/playbooks/wireframe-and-component-rules.md	161	d91f99fafb10	c9d4405c327a	1	write page structure and component states as text for builders

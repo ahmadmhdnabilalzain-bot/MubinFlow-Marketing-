@@ -190,8 +190,9 @@ only for captures.
 - A wrong script path in the page hid the canvas and the wait ran 6
   minutes. Wait for `__ready` with a short timeout while iterating.
 - Lines over 80 characters crept into long uniform lists; split them.
-- Check the page at eight widths with `site_check`; the canvas must
-  fill the viewport with no horizontal scroll at 375.
+- Check the page at every width of the list (320, 390, 768, 1024, 1440, 1920 px
+  and a phone held sideways) with `site_check`; the canvas must fill the
+  viewport with no horizontal scroll at 390.
 
 ## Honest side by side
 

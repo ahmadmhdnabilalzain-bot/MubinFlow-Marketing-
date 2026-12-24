@@ -107,7 +107,6 @@ export const VAT_KEPT = {
   'skills/managing-director/library/m4/accounting-erp.md',
   'skills/operations-manager/frameworks/corporate-admin-calendar.md',
   'skills/operations-manager/library/g12/procure-to-pay.md',
-  'skills/operations-manager/playbooks/hiring-onboarding.md',
   'skills/operations-manager/uae.md',
   ]),
 };

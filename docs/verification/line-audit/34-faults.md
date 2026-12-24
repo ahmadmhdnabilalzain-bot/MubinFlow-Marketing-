@@ -485,3 +485,28 @@ Line numbers are those of the text as read.
   line 152 said the same in the worked example; now the owner
 - `skills/operations-manager/templates/resource-confirmation.md`:
   line 57 listed hire as a decision; now more agent runs
+
+## gates-reach single-line mends
+
+- skills/operations-manager/examples/capacity-bias-abu-dhabi.md
+- skills/operations-manager/examples/kappa-dubai-agency.md
+- skills/operations-manager/examples/replay-dubai-clinic.md
+- skills/operations-manager/examples/signoff-draw-video.md
+- skills/operations-manager/library/g12/restore-and-recovery-drill.md
+- skills/operations-manager/library/l5/spc.md
+- skills/operations-manager/library/m4/m4-example-backup-status.md
+- skills/operations-manager/SKILL.md line 5: said: "agency run by people and AI
+  agents"; now: "run by AI agents"; why: we hire nobody.
+- skills/operations-manager/playbooks/team-leadership.md line 10: said: "our
+  reports may be people, HR acts"; now: "agents only; staff matters are advice
+  for a client"; why: we hire nobody.
+- skills/operations-manager/frameworks/ai-agent-operations.md
+  line 195. Said: a maintenance mandate is a standing limit.
+  Now: the example is gone.
+  Why: after delivery we hold no access and offer no maintenance
+  mandate.
+- skills/operations-manager/playbooks/sign-off-gates.md
+  line 23. Said: a mandate covers our fixes on the client site.
+  Now: the client makes them.
+  Why: after delivery we hold no access and offer no maintenance
+  mandate.

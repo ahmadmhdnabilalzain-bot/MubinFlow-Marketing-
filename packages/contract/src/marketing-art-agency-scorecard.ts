@@ -91,7 +91,6 @@ const People = marketingSection({
     hours: z.number().min(0),
   })),
   unplannedWork: Pct,
-  freelancerSpend: Money,
   vacancies: z.array(text(1, 200)),
   keyPersonDependencies: z.array(text(1, 200)),
 });

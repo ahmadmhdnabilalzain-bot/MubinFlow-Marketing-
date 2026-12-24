@@ -5,6 +5,7 @@
   "that is in no list here or that does not declare its actions."
  ],
  "sites": {
+  "tools/lib/website-motion-maker.mjs": ["motion-script"],
   "tools/lib/people-door.mjs": ["picture-person", "picture-edit"],
   "tools/lib/people-read.mjs": ["picture-person", "picture-edit"],
   "tools/claude-seat.mjs": ["arabic-wording"],

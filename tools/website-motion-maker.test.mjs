@@ -3,13 +3,15 @@
 // compressed for desktop and phone with a still; made once per site. No paid
 // call.
 import { test } from 'node:test';
+import { docsDir } from './lib/card-record.mjs';
+import { reviewOf } from './lib/picture-judge.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { fileApproval } from './lib/social-script-approval.mjs';
 import { register } from 'tsx/esm/api';
-import { seenFiles } from './lib/motion-frames.mjs';
 import { motionMaker } from './lib/website-motion-maker.mjs';
 import { madeMedia } from './lib/rich-media-record.mjs';
 import { LIMITS } from './lib/site-optimise.mjs';
@@ -23,8 +25,15 @@ const ff = (args) => execFileSync('ffmpeg', ['-y', '-v', 'error', ...args]);
 const design = (kind) => ({ artifact: 'website-design', kind: 'make',
   design: 'c1', richMedia: { routes: [{ kind, why: 'it shows the work' }],
   references: ['https://example.com/'] } });
+/** A model the approved path made for the order (made 3D needs one). */
+const modelled = () => {
+  const glb = path.join(temp(), 'model.glb');
+  fs.writeFileSync(glb, 'glb');
+  return { artifact: 'model-3d', kind: 'make', files: [glb],
+    madeBy: 'gateway-picture+image-to-3d+blender-clean' };
+};
 const orderOf = (kind) => ({ job: 'INT-motion', motion: { motion: kind },
-  records: [design(kind)] });
+  records: [design(kind), ...(kind === 'made-3d' ? [modelled()] : [])] });
 const ctxOf = (order) => {
   const file = path.join(temp(), 'order.json');
   fs.writeFileSync(file, JSON.stringify(order));
@@ -64,8 +73,7 @@ test('film: the film road\'s take is compressed and recorded', async () => {
 
 const spec = { version: 1, name: 'site', canvas: { width: 640, height: 360 },
   samples: 4, floor: { color: '#d8d8d8' }, lights: 'studio',
-  objects: [{ id: 'box', product: { kind: 'box', widthMm: 100,
-    depthMm: 80, heightMm: 120 }, grounded: true }],
+  objects: [{ id: 'box', model: 'm1', grounded: true }],
   camera: { views: [{ type: 'orbit', count: 3, elevationDeg: 20 }] } };
 const writer = async () => ({ text: JSON.stringify(spec), costUsd: 0.02 });
 const asked = [];
@@ -90,7 +98,8 @@ test('made-3d: the scene is rendered and named as the source', async () => {
   assert.ok(rec, r.message);
   const used = JSON.parse(fs.readFileSync(path.resolve(rec.renderedFrom),
     'utf8'));
-  assert.deepEqual(used.objects, spec.objects);
+  assert.deepEqual(used.objects, [{ ...spec.objects[0],
+    model: order.records[1].files[0] }]);
   checkMade(order, rec);
   // a quick look first, then the desk set and the phone's own camera
   assert.deepEqual(asked.map((x) => [x.canvas.width, x.canvas.height,
@@ -131,7 +140,13 @@ const bpy = [process.env.MUBINFLOW_BPY_PYTHON, path.join(os.homedir(),
 test('made-3d: a real CPU Blender render', { skip: !bpy && 'no bpy' },
   async () => {
     const order = orderOf('made-3d');
-    // small sizes: the real sizes take about an hour of CPU
+    // a real mesh: the renderer reads it
+    fs.writeFileSync(order.records[1].files[0].replace(/glb$/, 'obj'),
+      'v 0 0 0\nv 0.1 0 0\nv 0 0.1 0\nv 0 0 0.1\nf 1 2 3\nf 1 2 4\n'
+      + 'f 1 3 4\nf 2 3 4\n');
+    order.records[1].files = [order.records[1].files[0]
+      .replace(/glb$/, 'obj')];
+    // small sizes: the real sizes take over an hour of CPU
     const small = (width, height, count) => ({ width, height, count });
     const r = await motionMaker({ ask: writer, motionSizes: {
       quick: small(160, 90, 2), desk: small(160, 90, 3),
@@ -144,29 +159,58 @@ test('the film port asks the writer and uses the film road', async () => {
   const png = path.join(temp(), 'plate.png');
   ff(['-f', 'lavfi', '-i', 'color=c=blue:size=640x360', '-frames:v', '1',
     png]);
-  const order = { ...orderOf('film'), records: [design('film'), {
+  const order = { ...orderOf('film'), signed: ['website-visuals'],
+    records: [design('film'), {
     artifact: 'website-visuals', kind: 'make', files: [png] }] };
   const asked = { size: '720p', shots: [{ scene: 'a shelf', seconds: 4 }] };
+  let paid = 0;
+  let written = 0;
   const road = async ({ w, dir, id, approved }) => {
     assert.deepEqual(w.film, asked);
     assert.equal(approved, true);
+    paid += 1;
     await film({ dir }).then((f) => fs.renameSync(f.file,
       path.join(dir, `${id}.mp4`)));
     return { spendUsd: 0.7 };
   };
-  const r = await motionMaker({ filmRoad: road, filmPorts: async () => ({}),
-    ask: async () => ({ text: JSON.stringify(asked), costUsd: 0.1 }) })(
-    ctxOf(order));
+  const maker = motionMaker({ filmRoad: road, filmPorts: async () => ({}),
+    ask: async () => { written += 1; return { text: JSON.stringify(asked),
+      costUsd: 0.1 }; } });
+  const ctx = ctxOf(order);
+  // nothing is paid before the client approves the film's script (4xa)
+  const early = await maker(ctx);
+  assert.match(early.message, /before its script is approved/);
+  assert.equal(paid, 0);
+  const dir = path.join(path.dirname(ctx.file), 'motion');
+  fileApproval(dir, 'INT-motion-hero', { kind: 'reel', film: asked });
+  const r = await maker(ctx);
   assert.ok(r.records, r.message);
+  // the approved script is the one filmed: not written a second time
+  assert.equal(written, 1);
   assert.ok(Math.abs(r.records[0].costUsd - 0.8) < 1e-9);
 });
 
-test('the judge is shown frames of a film, not the film', async () => {
-  const { file } = await film({ dir: temp() });
-  const seen = seenFiles([file]);
-  assert.equal(seen.length, 3);
-  assert.equal(seenFiles([file, '/x/a.frames.tar']).length, 3);
-  assert.ok(seen.every((f) => /\.jpg$/.test(f.name) && f.bytes.length));
+test('the judge gets a film as its note, never as frames (4ox)', async () => {
+  const dir = temp();
+  const { file } = await film({ dir });
+  const order = orderOf('made-3d');
+  const card = path.join(dir, 'order.json');
+  fs.mkdirSync(docsDir(card), { recursive: true });
+  const noted = [];
+  let sent;
+  const tar = path.join(dir, 'a.frames.tar');
+  fs.writeFileSync(tar, 'set');
+  await reviewOf(order, 'website-motion', { files: [file, tar] }, card, {
+    jobNumber: 'J-1', deps: { jobsRoot: dir,
+      describe: async (f, o) => noted.push([f, o.root]),
+      ask: async (q) => { sent = q;
+        return { text: 'VERDICT: approved', model: q.model, costUsd: 0 }; } },
+  });
+  assert.deepEqual(noted, [[file, docsDir(card)]]);
+  assert.equal(sent.notesRoot, docsDir(card));
+  assert.match(sent.task, /jumps, changes shape/);
+  assert.deepEqual(sent.files.map((f) => f.name), [path.basename(file)]);
+  assert.ok(sent.files[0].bytes.equals(fs.readFileSync(file)));
 });
 
 test('a scene that names a file is refused', async () => {

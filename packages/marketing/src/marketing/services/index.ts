@@ -14,6 +14,7 @@ export * from "./make-attempts";
 export * from "./make-attempts-store";
 export * from "./make-routes";
 export * from "./finish-types";
+export { marketingRunPackGates } from "./toolhost-pack-gates";
 export { marketingFinishAct } from "./toolhost-finish";
 export { redoCount as marketingMakeRedoCount } from "./toolhost-make-view";
 export * from "./orchestrator";
@@ -79,7 +80,6 @@ export type { GatePiece, GatePorts, GateResult }
 export * from "./prepublish";
 export * from "./prepublish-rules";
 export * from "./prepublish-schedule";
-export * from "./send-pass";
 export * from "./intake-guard-secrets";
 export * from "./intake-guard-hold";
 export * from "./intake-guard-cost";

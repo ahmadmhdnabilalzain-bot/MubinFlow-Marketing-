@@ -69,7 +69,7 @@ export async function judgeOne(browser, { base, route, size, lang, out,
   await page.goto(base + route, { waitUntil: 'domcontentloaded',
     timeout: 120000 });
   await settle(page);
-  const data = await page.evaluate(collectInPage);
+  const data = await page.evaluate(collectInPage, s.width);
   const [cls, lcp] = await page.evaluate(() => [window.__cls, window.__lcp]);
   const name = `${route.replace(/\W+/g, '_').replace(/^_|_$/g, '')
     || 'home'}-${size}-${lang}`;

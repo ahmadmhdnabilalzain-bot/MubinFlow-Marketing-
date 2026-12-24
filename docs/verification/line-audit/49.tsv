@@ -40,7 +40,7 @@ skills/generation-specialist/frameworks/gulf-method-voice-calendar.md	173	5d5e56
 skills/generation-specialist/frameworks/gulf-method.md	148	fc5d1a096067	73f7a44d538b	2	Applies Gulf constraints at each of the prompt layers.
 skills/generation-specialist/frameworks/makers-finish-voice-sync.md	59	1994228cf8f9	f5187dcefa0d	2	Gives dubbing, voice changer and isolator limits.
 skills/generation-specialist/frameworks/makers-finish.md	31	2c94e7277e0b	-	0	Chooses a finishing tool and refuses accent promises.
-skills/generation-specialist/frameworks/makers-picture-nano-banana.md	134	579e295f70fd	c06fbe83cdc3	2	Lists Nano Banana 3 functions, fields and limits.
+skills/generation-specialist/frameworks/makers-picture-nano-banana.md	135	05d37d5f440d	-	0	plan Nano Banana 3 calls: sizes, masks, references and limits
 skills/generation-specialist/frameworks/makers-picture.md	43	30c44380524e	d98300094b80	1	Chooses a picture job for Nano Banana 3.
 skills/generation-specialist/frameworks/makers-video.md	36	5d6ad781555a	-	2	Chooses between the two film models per shot.
 skills/generation-specialist/frameworks/model-facts.md	67	b18be4285e70	-	2	Dated field table for the pictures and film models.
@@ -50,7 +50,7 @@ skills/generation-specialist/frameworks/prompt-method-2.md	202	3a3561608497	f463
 skills/generation-specialist/frameworks/prompt-method.md	228	a2e7ee4c8b86	360f0abd75e0	6	Builds intent, beats and shot spec before any prompt.
 skills/generation-specialist/frameworks/provenance-text-in-post.md	61	4c6fdced2187	-	0	Records provenance actions when text is set over a picture.
 skills/generation-specialist/frameworks/ramadan-back-schedule.md	66	af7987f2861a	2c0dca1ceff3	2	Counts production days back from the estimated first day.
-skills/generation-specialist/frameworks/recipe-happy-wan.md	140	f7a31cc000b7	-	2	Structures a long multi-shot Happy Wan prompt and joins.
+skills/generation-specialist/frameworks/recipe-happy-wan.md	144	831ae7764d8d	1d4a293bd91c	1	build Happy Wan prompts and pick the route by length
 skills/generation-specialist/frameworks/recipes-cars-fashion.md	128	06d501950fd1	-	0	Keeps real cars and garments exact in generated scenes.
 skills/generation-specialist/frameworks/recipes-food-and-interiors.md	132	87910764bc14	-	0	Lists safe food and interior shots and when to composite.
 skills/generation-specialist/frameworks/recipes-fragrance.md	81	bd7ab09fadf7	-	0	Generates liquid and smoke around a real photographed bottle.
@@ -67,13 +67,13 @@ skills/media-generation/cgi-simulation-looks.md	194	8b7a5385a315	f86adc516fa9	1	
 skills/media-generation/cgi-vfx-method.md	147	06d931e323c4	c652658eba51	3	Pick the cheapest effect route that reads real
 skills/media-generation/cgi-vfx-review-bar.md	137	7d88156f8e18	ebc3c9e39792	2	Pass or fail an effect shot on ten checks
 skills/media-generation/cgi-vfx-uae-briefs.md	173	2a1a0e023247	83f84368822d	3	Copy worked effect decisions for UAE client briefs
-skills/media-generation/choosing-models.md	130	9d3953a7c642	f41f83c6144e	6	Choose picture or film model and mode per shot
+skills/media-generation/choosing-models.md	144	c005b43e89ff	c98d34c6493e	1	pick route, picture or film model and mode per shot
 skills/media-generation/fallbacks.md	95	fd936abec7db	-	0	Fall back without a paid retry and tell client
 skills/media-generation/judging.md	258	0093082570db	4664967938cc	2	Accept, retry or stop from measured evidence
 skills/media-generation/model-parameters.md	131	d5d7d43f3563	69468956f2e3	4	Fill every request field from a dated list
 skills/media-generation/muse-prompting.md	119	abc372aff197	75ec243da91b	1	Write and judge a Muse Video 2 prompt
 skills/media-generation/never-in-a-request.md	97	be6ec22315e3	f48cff6df727	1	Keep words, people, marks and claims out
-skills/media-generation/photographed-people.md	83	1c4f91e103c4	-	0	Cast and light a person to read photographed
+skills/media-generation/photographed-people.md	86	3bc803003e6e	-	0	write photographer briefs so people read as photographed
 skills/media-generation/preflight.md	116	6badf7e2c6a8	55553d2a80c8	3	Check 25 items before any paid attempt
 skills/media-generation/product-fidelity.md	105	30467f27dc02	61800563023b	2	Hold the client product true in generated media
 skills/media-generation/reference-method.md	81	3758e50563c3	-	0	Compare the piece beside named leading references

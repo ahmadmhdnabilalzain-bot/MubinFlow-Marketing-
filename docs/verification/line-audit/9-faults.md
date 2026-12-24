@@ -145,31 +145,14 @@ says the new words.
 
 ## docs/ledger/rules-in-force.md (generated: not edited)
 
-The faults sit in `LEDGER.md` or in `tools/build-pool.mjs`. 4uh says a
-replaced entry leaves the ledger; these did not. Left side: line and
-entry. Right side: what replaced it, or what must be done.
+Read whole on 24 December: 18 faults. Thirteen are mended by a row in
+`org/ledger-supersedes.json` that names the later entry and says today's
+rule (4ax, 4l, 4m, 4bu, 4dw, 4fo, 4gy, 4hg, 4il, 4na, 4tw, 4vb, 4wf,
+4xe), and 4bh now prints its card (`tools/lib/ledger-digest.mjs`).
+Still open, no later entry or ruling covers them and they have no card:
 
-- l.7 1a, Sonnet 5.5: replaced by 4yp, 4yr.
-- l.199 4bt, Seedance and Omni Flash for video: replaced by 4pa.
-- l.310 4dc, 4K if the client asks: replaced by 4vz, 5ay.
-- l.379 4dy, we set up hosting: replaced by 4qt, 4rz.
-- l.504 4fn, up to 20 sessions: replaced by 4vd.
-- l.565 4gg and l.652 4hg, cost times five: replaced (4ml).
-- l.670 4ho, "before VAT": replaced by 4io, 4ru; its prices are held
-  (4ro, 4vf).
-- l.683 4hs, hosting at AED 500 a year: replaced by 4qt.
-- l.737 4in, live 3D only: replaced by 5bb.
-- l.802 4jg, no pure black: replaced by 5bb.
-- l.1023 4mb and l.1107 4np, we take access or log in to connect a
-  domain: replaced by 4rz (guidance only).
-- l.1198 4pc and l.1507 4ud, Nano Banana 3 only: replaced by 4zm.
-- l.1357 4rs and l.1952 4yz, default languages: replaced by 5bf.
-- l.1547 4up (6 workers), l.1582 4uz (20): replaced by 4vd.
-- l.1678 4we, 4K debt date: replaced by 5ay.
-- l.1707 4wm, 72 hours: replaced by 4xb.
-- Whole file: many lines are a title only (3a-3v, 4a, 4y-4aa, 4be-4bg)
-  or end before the rule (4b, 4c, 4r, 4s, and lines ending "..."). The
-  header promises the rule. Code: `tools/build-pool.mjs`.
+- 3m, 4bd: only a quoted aside is printed, not a rule.
+- 4aj: an opening of the entry is printed, not a rule.
 
 ## docs/references/website
 

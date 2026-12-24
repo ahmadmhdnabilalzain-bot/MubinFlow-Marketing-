@@ -18,9 +18,13 @@
 // reference's role are required (prompt-grammar-picture.ts, required).
 // References: up to 14, of which 10 objects and 4 characters on the
 // newer models (page, "Use up to 14 reference images").
+// The guide record org/guide-coverage/nano-banana-3 (2026-12-24): an
+// edit names its change first and asks for nothing new; backdrop words
+// spoil a transparent ground, so they are refused.
 import { clause } from "./prompt-assemble";
 import type { PictureDialect } from "./prompt-dialect-types";
 import { keepLine, refParts, zone } from "./prompt-grammar-picture";
+import { issue, type Issue, type PictureSpec } from "./prompt-types";
 
 /** The closing words by kind: clean surfaces belong to product
  * cut-outs; a photograph of people keeps the wear of a used place. */
@@ -35,17 +39,35 @@ function surfaces(kind: string): string {
     + "nothing lettered.";
 }
 
+const BACKDROP = /(white|black|solid) background|checkerboard/i;
+
+function faults(s: PictureSpec): Issue[] {
+  const said = [s.subject, s.scene, s.details, s.style].join(" ");
+  return s.background === "transparent" && BACKDROP.test(said)
+    ? [issue("background", "backdrop words leave fringes on a "
+      + "transparent ground: describe the subject only")]
+    : [];
+}
+
 export const nanoBanana: PictureDialect = {
   kind: "picture", family: "nano-banana", sep: " ",
   kinds: ["photo", "product", "illustration", "character-sheet", "edit",
     "logo", "background", "person"],
+  check: faults,
   clauses: (s) => {
     const clear = s.background === "transparent";
     const via = s.refs !== undefined && s.refs.length > 0
       ? " from the references" : "";
-    return [...refParts(s),
-      clause(`Create ${s.use}${via}: ${s.subject}, ${s.scene}.`, 1,
-        "scene"),
+    const edit = s.kind === "edit" && s.change !== undefined;
+    return [
+      clause(edit
+        ? `Change only: ${s.change}. Keep everything else unchanged.` : "",
+      1, "change"),
+      clause(edit ? keepLine(s) : "", 2, "keep"),
+      ...refParts(s),
+      clause(edit
+        ? `The finished picture is ${s.use}${via}: ${s.subject}, ${s.scene}.`
+        : `Create ${s.use}${via}: ${s.subject}, ${s.scene}.`, 1, "scene"),
       clause(s.framing === undefined ? ""
         : `Framed as ${s.framing}.`, 4, "framing"),
       clause(s.light === undefined ? "" : `Lit by ${s.light}.`, 5,
@@ -54,10 +76,7 @@ export const nanoBanana: PictureDialect = {
         : `The design features ${s.style}.`, 5, "style"),
       clause(clear ? "The subject is isolated on a transparent "
         + "background." : zone(s), 3, "clean zone"),
-      clause(s.kind === "edit" && s.change !== undefined
-        ? `Change only: ${s.change}. Keep everything else unchanged.` : "",
-      1, "change"),
-      clause(keepLine(s), 2, "keep"),
+      clause(edit ? "" : keepLine(s), 2, "keep"),
       clause(s.details === undefined ? ""
         : `${s.details.charAt(0).toUpperCase()}${s.details.slice(1)}.`,
       6, "details"),

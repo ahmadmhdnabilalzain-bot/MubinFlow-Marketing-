@@ -83,7 +83,7 @@ Layout: pages with scroll, overlap, or >2% change
 Flows: path, result, failing step
 Vitals (lab, median of 3): LCP, CLS, blocking time, change
 Links: flagged, real, false, blocked
-Action: Tier 1 done in mandate (log id) | prepared (Tier 2) | client
+Action: Tier 1 done on our site (log id) | prepared (Tier 2) | client
 ```
 
 ## Decisions
@@ -91,7 +91,7 @@ Action: Tier 1 done in mandate (log id) | prepared (Tier 2) | client
 - A new accessibility failure on the main path or a failed form path is a
   blocker for a release; stop and tell the operations-manager.
 - A broken internal link to a moved page with a certain target: Tier 1,
-  fix and log inside a maintenance mandate under
+  on our own site fix and log under
   [auto-fix limits](../frameworks/auto-fix-limits.md);
   everything else is a proposal.
 - A vital that regresses by over 20% against the last run: find the

@@ -68,7 +68,7 @@ describe("the search order job", () => {
     async () => {
       const r = rig();
       await startSearchOrder(r.records, "c1", "S1", "https://x.example/",
-        false);
+        false, undefined, ["en", "ar"]);
       expect((await r.tick())[0]?.state).toBe("waiting-client");
       await r.tick();
       const m = await queuedMessages(r.records, "c1");
@@ -80,7 +80,7 @@ describe("the search order job", () => {
     + "when it is whole, and does not run again", async () => {
     const r = rig();
     await startSearchOrder(r.records, "c1", "S1", "https://x.example/",
-      false);
+      false, undefined, ["en", "ar"]);
     await r.tick(); await pay(r);
     await r.tick();
     // the change set waits for the client now (4sy)
@@ -107,7 +107,8 @@ describe("the search order job", () => {
   it("a revision goes through the job; the third is declined and said",
     async () => {
       const r = rig();
-      await startSearchOrder(r.records, "c1", "S1", "u", false);
+      await startSearchOrder(r.records, "c1", "S1", "u", false, undefined,
+        ["en", "ar"]);
       await r.tick(); await pay(r); await r.tick();
       const c = (t: string) => recordClientAct(r.e, "c1", "S1",
         "2026-12-20T10:00:00Z", { kind: "comment", text: t });
@@ -123,7 +124,8 @@ describe("the search order job", () => {
     });
   it("silence approves after 48 hours through the clock", async () => {
     const r = rig();
-    await startSearchOrder(r.records, "c1", "S1", "u", false);
+    await startSearchOrder(r.records, "c1", "S1", "u", false, undefined, ["en",
+      "ar"]);
     await r.tick(); await pay(r); await r.tick("2026-12-20T08:00:00Z");
     await r.tick("2026-12-21T09:00:00Z");
     const reminded = (await queuedMessages(r.records, "c1"))
@@ -136,16 +138,19 @@ describe("the search order job", () => {
   });
   it("a started order is not started twice", async () => {
     const r = rig();
-    const a = await startSearchOrder(r.records, "c1", "S1", "u", false);
+    const a = await startSearchOrder(r.records, "c1", "S1", "u", false,
+      undefined, ["en", "ar"]);
     a.done.push("brief");
     await r.records.put("search-order", "c1/S1", a);
-    const b = await startSearchOrder(r.records, "c1", "S1", "other", true);
+    const b = await startSearchOrder(r.records, "c1", "S1", "other", true,
+      undefined, ["en", "ar"]);
     expect(b.site).toBe("u");
     expect(b.done).toEqual(["brief"]);
   });
   it("a stuck order is reported and left alone", async () => {
     const r = rig({ audit: async () => { throw new Error("down"); } });
-    await startSearchOrder(r.records, "c1", "S1", "u", false);
+    await startSearchOrder(r.records, "c1", "S1", "u", false, undefined, ["en",
+      "ar"]);
     await r.tick(); await pay(r);
     for (let i = 0; i < 3; i += 1) await r.tick();
     const o = (await r.records.get<SearchOrder>("search-order", "c1/S1"))!;
@@ -162,9 +167,10 @@ describe("the search order job", () => {
         revise: async (set: ChangeSet, nn: string[]) => {
           notes.push(nn);
           return changeSetOf(set.site, set.at, [fx("title-missing",
-            "high"), fx("ai-no-jsonld", "medium")]);
+            "high"), fx("ai-no-jsonld", "medium")], undefined, ["en", "ar"]);
         } });
-      await startSearchOrder(r.records, "c1", "S1", "u", false);
+      await startSearchOrder(r.records, "c1", "S1", "u", false, undefined,
+        ["en", "ar"]);
       await r.tick(); await pay(r); await r.tick();
       await approve(r); await r.tick();
       const o = (await r.records.get<SearchOrder>("search-order",
@@ -183,7 +189,8 @@ describe("the real adapters", () => {
       const r = rig({ audit: siteAuditPort({ allowLocal: true, gapMs: 0,
         maxPages: 6, maxChecks: 5, out: path.join(dir, "audit") }),
       store: folderStore(dir), storeZip: folderZip(dir) });
-      await startSearchOrder(r.records, "c1", "S1", site.url, false);
+      await startSearchOrder(r.records, "c1", "S1", site.url, false, undefined,
+        ["en", "ar"]);
       await r.tick(); await pay(r); await r.tick();
       await approve(r); await r.tick();
       const o = (await r.records.get<SearchOrder>("search-order",

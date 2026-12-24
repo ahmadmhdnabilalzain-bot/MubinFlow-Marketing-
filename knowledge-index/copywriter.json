@@ -825,9 +825,9 @@
   ]},
   {"file":
    "ad-script-fields.md",
-   "hash":"e1b10447b2",
+   "hash":"f1b8940696",
    "tags":[
-   "lines","seconds","proof","place","shape","every","launch","lead"
+   "lines","seconds","proof","every","place","shape","launch","lead"
   ],"sections":[
    [1,1,"Ad and video script fields"],
    [10,2,"Fields"],
@@ -1892,7 +1892,7 @@
  {"dir":"library/l8","files":[
   {"file":
    "ad-script-shapes.md",
-   "hash":"0309403255",
+   "hash":"50987f7ada",
    "tags":[
    "seconds","https","script","launch","step","lines","product","date"
   ],"sections":[
@@ -2682,7 +2682,7 @@
   ]},
   {"file":
    "video-and-reel-scripts.md",
-   "hash":"8df8fa1acf",
+   "hash":"e758865ccb",
    "tags":[
    "line","seconds","words","arabic","hook","card","read","scripts"
   ],"sections":[

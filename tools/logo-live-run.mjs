@@ -10,22 +10,18 @@ import './lib/logo-tsx.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { claudeAsk as raw } from './lib/claude-ask.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
-import { orderAsk } from './lib/order-context.mjs';
-import { generateWith } from './lib/gen-loop-ports.mjs';
-import { withUsage, writeCap, writeOrderId } from './lib/usage.mjs';
-import { buildSystem } from './media-review.mjs';
+import { writeCap, writeOrderId } from './lib/usage.mjs';
+import { routeWriter } from './lib/logo-ports-order.mjs';
 import { cafeBrief, cafeSheet } from './lib/logo-fixture.mjs';
 import { makers, orderStore, writeSignedBrief } from
   './lib/logo-run.mjs';
-import { markPool } from './lib/logo-routes.mjs';
 import { standInRoutes } from './lib/logo-standin-routes.mjs';
+import { standInGuide, standInSymbols } from
+  './lib/logo-symbol-sample.mjs';
+import { symbolPorts } from './lib/logo-symbol-ports.mjs';
 import { paidBy, payPort, signedEvent } from './lib/logo-pay.mjs';
 import { LIB } from './lib/logo-lib.mjs';
-
-// what these calls make or judge, for the guides (4zn)
-const ACTIONS = ['logo-mark', 'colour-type'];
 
 export async function main() {
   const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`);
@@ -66,35 +62,22 @@ export async function main() {
   fs.writeFileSync(orderFile, JSON.stringify({ intake: { file: path.join(
     orderDir, 'intake.json') }, businessRead: { file: path.join(orderDir,
     'business-read.md') } }));
-  const claudeAsk = orderAsk(raw, orderFile);
 
   const DRY = process.argv.includes('--dry');
-  const dryRoutes = (taken = []) => standInRoutes(cafeSheet().sector, taken);
-  const takenIn = (t) => (/Do not reuse these marks: ([^.]*)\./.exec(t)?.[1]
-    ?? '').split(', ').filter(Boolean);
-  // Live, a set of routes is a generation: the five-step loop (4ty).
-  // While the review is held (4ts) the draft is not a set of routes.
-  let n = 0;
-  const loopAsk = async (task) => {
-    const r = await generateWith({ actions: ACTIONS,
-      id: `${JOB}:logo-routes:${n += 1}`,
-      kind: 'logo', service: 'logo-and-identity', task }, (c) =>
-    withUsage({ job: JOB, step: `logo-routes-${c.step}`,
-      role: 'logo-designer' }, async () => {
-      const { text: system } = buildSystem('logo-designer');
-      return claudeAsk({ ...c, system: `${system}\n\n${c.system}` });
-    }));
-    if (r.held) throw new Error('logo routes: review held (4ts); the '
-      + 'draft is not final');
-    asked.push({ step: 'logo-routes', seat: 'logo-designer',
-      model: r.record.draftModel, costUsd: r.costUsd });
-    fs.mkdirSync(path.join(out, 'answers'), { recursive: true });
-    fs.writeFileSync(path.join(out, 'answers', `${asked.length}-logo-`
-      + `routes.txt`), `${task}\n\n=== ANSWER ===\n${r.content}\n`);
-    return r.content;
-  };
+  const dryRoutes = (t = '') => standInRoutes(Number(
+    /Make set (\d)/.exec(t)?.[1] ?? 1));
+  const loopAsk = routeWriter({ job: JOB, orderFile,
+    onAnswer: (task, r) => {
+      asked.push({ step: 'logo-routes', seat: 'logo-designer',
+        model: r.record.draftModel, costUsd: r.costUsd });
+      fs.mkdirSync(path.join(out, 'answers'), { recursive: true });
+      fs.writeFileSync(path.join(out, 'answers', `${asked.length}-logo-`
+        + `routes.txt`), `${task}\n\n=== ANSWER ===\n${r.content}\n`);
+    } });
   const ask = DRY ? async (task) => JSON.stringify(/Make set/.test(task)
-    ? dryRoutes(takenIn(task)) : { route: { ...dryRoutes().routes[2] } })
+    ? dryRoutes(task)
+    // the stand-in adjustment changes type and colour, not the symbol
+    : { route: { ...dryRoutes().routes[2], symbol: undefined } })
     : loopAsk;
   // Judging is held (LEDGER 4oj, 4ok, 4sm): the name read-back and the
   // approval seats are NOT called in any mode. They answer as stand-ins
@@ -110,7 +93,11 @@ export async function main() {
   const T0 = Date.parse('2026-12-20T06:00:00Z');
   let clock = T0;
   const iso = () => new Date(clock).toISOString();
-  const m = makers({ st, ask, seatAsk, readBack });
+  // paid: the real picture, judge and reader ports, which refuse while a
+  // hold stands or the model has no guide record (5aw)
+  const symbols = DRY ? standInSymbols(standInGuide(out))
+    : symbolPorts({ job: JOB, dir: jobDir, maxUsd: CAP });
+  const m = makers({ st, ask, seatAsk, readBack, symbols });
 
   const WP = '../packages/worker-service/src';
   const { logoOrderPorts, logoJobs } = await import(`${WP}/logo-ports.ts`);
@@ -172,21 +159,17 @@ export async function main() {
   s = await tick('after payment: five routes');
   if (s.step !== 'pick') fail(`expected pick, got ${s.step}`);
   const sets = st.get('sets.json');
-  say(`routes: ${sets[0].routes.map((r) => `${r.name} (${r.mark})`)
-    .join('; ')}`);
+  say(`routes: ${sets[0].routes.map((r) => r.name).join('; ')}`);
   // 3. "None of these": one more set of five, once (4rf, not a round).
-  const taken = () => st.get('sets.json').flatMap((x) => x.routes
-    .map((r) => r.mark));
-  const more = mayAsk(await events(), iso(), 'more', markPool(taken()));
+  const more = mayAsk(await events(), iso(), 'more');
   say(`client asks for five more -> ${JSON.stringify(more)}`);
   if (!more.ok) fail('one more set should be allowed');
   await add({ kind: 'more-asked', at: iso() });
   s = await tick('the second set of five');
   const sets2 = st.get('sets.json');
-  say(`set 2: ${sets2[1].routes.map((r) => `${r.name} (${r.mark})`)
-    .join('; ')}`);
+  say(`set 2: ${sets2[1].routes.map((r) => r.name).join('; ')}`);
   // 3b. A third set is refused; the client gives feedback instead (4rq).
-  const third = mayAsk(await events(), iso(), 'more', markPool(taken()));
+  const third = mayAsk(await events(), iso(), 'more');
   say(`client asks for a third set -> ${JSON.stringify(third)}`);
   if (third.ok) fail('a third set must be refused');
   // 4. One route is adjusted from the feedback.

@@ -77,11 +77,12 @@ by the client: plain words. No result is guaranteed.
     measured: the plan with its reasons and counts, no price, and one
     line that prices follow.
   - Services apart from content (SEO and GEO, website, logo, paid
-    ads): one line each with its plain name and
-    no price: only the two social packages' prices may be told; every
+    ads): one line each with its plain name and,
+    as its price, `price not set yet`: only the two
+    social packages' prices may be told; every
     other price is held, and scheduling is inside the content package.
-    We never host a site: a client with a host has it connected there; one
-    with none yet gets the site as a zip and we connect it later (4qt).
+    We never host a site and never put it on a host: the client gets the zip
+    and the guide, and we answer questions in the chat (4qt, 4rz).
     Email and WhatsApp campaigns are not offered.
   - Other work: work that makes no piece (set up, a claims sheet) is
     priced by the operator's price screen; the sum is not forced to

@@ -5,14 +5,14 @@
 import { clause, type Clause } from "./prompt-assemble";
 import type { PictureDialect } from "./prompt-dialect-types";
 import { finish } from "./prompt-finish";
+import { LIMITS } from "./prompt-limits";
 import { bind, checkRefs } from "./prompt-refs";
 import {
   issue, refuse, type BuildResult, type Issue, type PictureKind,
   type PictureSpec,
 } from "./prompt-types";
 
-/** One prompt grammar for every picture, written for Nano Banana 3;
- * TODO: none yet for the other two allowed models (LEDGER 4zm). */
+/** The family a picture kind goes to when a dialect does not take it. */
 const ROUTE: Record<PictureKind, string> = {
   "photo": "nano-banana", "product": "nano-banana",
   "edit": "nano-banana", "background": "nano-banana",
@@ -56,6 +56,10 @@ function checks(d: PictureDialect, s: PictureSpec, w: Issue[],
   if (s.kind === "edit" && s.change === undefined) r.push(issue(
     "edit-change", "an edit names its one change in `change`"));
   required(s, r);
+  const ratios = LIMITS[d.family].aspects;
+  if (ratios !== undefined && !ratios.includes(s.aspect)) r.push(issue(
+    "aspect", `${d.family} does not take the ratio ${s.aspect}`, "aspect"));
+  r.push(...d.check?.(s) ?? []);
   const refs = s.refs ?? [];
   if (refs.some((x) => x.kind !== "image")) r.push(issue("ref-kind",
     "a picture takes picture references only"));

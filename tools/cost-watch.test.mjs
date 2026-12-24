@@ -1,4 +1,4 @@
-process.env.MF_USAGE_SERVICE ??= 'website';
+process.env.MF_USAGE_SERVICE ??= 'seo-geo';
 // LEDGER 4ui: no cap stops a Claude call; each call logs its expected
 // (estimateUsd) and actual (costUsd) cost, and a call over its
 // expectation by more than half is flagged with the reason, from its

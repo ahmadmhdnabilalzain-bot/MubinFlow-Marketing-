@@ -1,4 +1,4 @@
-skills/account-manager/SKILL.md	246	7662a974bfcf	d346c96a6a6d	6	Routes the account manager to the right file and sets what it may do.
+skills/account-manager/SKILL.md	246	7662a974bfcf	53c0c60d31ce	6	Routes the account manager to the right file and sets what it may do.
 skills/account-manager/checklists/asset-verdicts.md	68	0977f6ec45c1	-	0	Gives each launch asset a live, held or returned verdict with evidence.
 skills/account-manager/checklists/brief-coverage.md	25	3689bc4fcb90	-	0	Refuses a deliverable set that misses anything the client briefed.
 skills/account-manager/checklists/brief-standard.md	46	3edb6c0e90f0	-	0	Holds an internal brief until purpose, ask and constraints are complete.
@@ -96,7 +96,7 @@ skills/account-manager/playbooks/present-strategy.md	113	9d6dbb5d5ad9	3efb69e200
 skills/account-manager/playbooks/present-the-plan-and-field-work.md	72	1003cb9d6255	11495f107038	1	Explains plan, media source and field lines in plain written words.
 skills/account-manager/playbooks/preview-clock.md	113	ab5b250a62b3	bc76f8a7fc21	3	Runs the 48 hour preview clock, silence rule and late points.
 skills/account-manager/playbooks/production-handover.md	114	c8668fbe8b0c	-	0	Turns a signed brief into masters, adaptations, checks and a delivery log.
-skills/account-manager/playbooks/recommend-after-assessment.md	276	210b3704e7c2	62c0944ec526	8	Writes one signed recommendation from all assessments, with two packages.
+skills/account-manager/playbooks/recommend-after-assessment.md	276	9bfc5abe989b	0b783dbc5bb1	1	recommend two content packages from one plan after signed assessments
 skills/account-manager/playbooks/regulated-launch.md	161	fbf3936d58c2	96912c20deb5	3	Holds unapproved claims, dates the path and stages a regulated launch.
 skills/account-manager/playbooks/request-to-brief.md	113	41759a134925	8deb6e7f66d5	6	Turns a client request into a scoped, owned, dated work request.
 skills/account-manager/playbooks/roster-review.md	88	6f18ae52a828	efb0ff834e74	12	Answers a new sponsor or review with evidence and fixed prices.
@@ -106,7 +106,7 @@ skills/account-manager/playbooks/team-leadership.md	103	618a6dbb7414	6de2c6fcd30
 skills/account-manager/playbooks/weekly-meeting.md	86	eda23dff7ddc	c52b9a640292	3	Sends a one-page weekly written update led by the decisions needed.
 skills/account-manager/sources.md	822	30ce41b97093	-	0	Records each source the pack cites, with what it supports.
 skills/account-manager/templates/account-plan.md	77	ed2df9c95435	86f596237739	2	Shapes the internal health, commercial and growth plan per client.
-skills/account-manager/templates/agency-recommendation.md	140	0edd5064d787	e8210863295d	2	Shapes the client recommendation with findings, tiers and one choice.
+skills/account-manager/templates/agency-recommendation.md	140	76faafcc6865	aafaeb4d94b2	1	fill the recommendation document the client chooses a package from
 skills/account-manager/templates/client-update.md	102	9d17fb79e053	a562044675f4	0	Shapes the written weekly update, stream table and correction notice.
 skills/account-manager/templates/escalation.md	91	f49c980ea024	4768f2476384	1	Shapes a one-page internal note with impact, options and the ask.
 skills/account-manager/templates/request-routing.md	73	69c68dcceb2d	5e5b001f9b87	1	Shapes a no-price record of where a client request goes and why.

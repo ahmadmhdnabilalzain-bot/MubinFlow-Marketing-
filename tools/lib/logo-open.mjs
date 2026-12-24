@@ -158,7 +158,7 @@ export async function arabicFaults(files, slug, arabicName) {
   const G = await import(new URL(
     '../../packages/brand-kit/src/geometry.ts', import.meta.url).href);
   const by = new Map(files.map((f) => [f.path, f.bytes]));
-  const shaped = await inked(G, [G.toD(BKK.shape('noto-sans-arabic-bold',
+  const shaped = await inked(G, [G.toD(BKK.shape('ibm-plex-sans-arabic-bold',
     arabicName).cmds)]);
   const out = [], lockup = `logo/svg/${slug}-arabic-colour.svg`;
   for (const p of [lockup, 'logo/wordmark-ar.svg', 'logo/stacked-ar.svg']) {

@@ -13,7 +13,9 @@ import { withClientRecord } from './client-memory-hooks.mjs';
 import {
   addSector, sectorProblem,
 } from './reference-index.mjs';
+import { rowFor } from './sector-bar.mjs';
 import { CARD_MARK } from './card-path.mjs';
+import { languageOptionProblems } from './scope-languages.mjs';
 
 const read = (p) => JSON.parse(fs.readFileSync(p, 'utf8'));
 const write = (p, v) => fs.writeFileSync(p, JSON.stringify(v, null, 2) + '\n');
@@ -79,6 +81,8 @@ export function openedOrder(opts) {
   const bad = intakeProblems(intake);
   if (bad.length > 0) return { problems: bad };
   const signed = opts.intake ? read(opts.intake) : undefined;
+  const lbad = languageOptionProblems(opts.languages, signed);
+  if (lbad.length > 0) return { problems: lbad };
   // The order's sector is the signed intake's, asked first and never
   // guessed (LEDGER 4ph, 4pi); our own site names it (--sector). A new
   // sector is added to the list for this order, which waits for its
@@ -104,8 +108,13 @@ export function openedOrder(opts) {
   if (route !== undefined && route !== CARD_MARK) {
     return { problems: [`order: unknown concept path ${route}`] };
   }
+  const sectorRow = rowFor({ sector, sectorWords: signed?.sectorWords
+    ?? opts['sector-words'] }) ?? undefined;
   return { order: { ...brandOf(opts, signed), sector,
+    // the row of the sector bar the order reads (5af), recorded
+    sectorRow,
     conceptPath: route,
+    languages: opts.languages?.split(','),
     sectorWords: signed?.sectorWords ?? opts['sector-words'],
     sectorNew: sectorNew || undefined,
     client,

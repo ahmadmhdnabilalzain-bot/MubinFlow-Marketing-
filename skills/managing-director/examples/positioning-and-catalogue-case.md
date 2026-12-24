@@ -2,8 +2,9 @@
 
 Verified: 2026-12-10
 
-Follows [positioning and catalogue](../playbooks/positioning-and-
-catalogue.md) on an illustrative twelve months. The agency's own
+Follows [positioning and catalogue](
+../playbooks/positioning-and-catalogue.md) on an illustrative twelve months.
+The agency's own
 figures below are invented for the exercise; the four clients are the
 fixture clients. Replace every figure with the scorecard's when real.
 
@@ -61,8 +62,6 @@ sentences.
 
 ## What the record says
 
-Your decision, recorded in four lines: the position, the removals, the
-new sheets, the cost of saying no (about AED 90,000 brand revenue and a
-loss-making build line), the date to review the loss pattern again, and
-the trigger to reverse (two paying clients asking for brand work with
-a margin above 45%).
+Your decision, recorded in four lines: the position; Email and CRM kept as
+advice only (about AED 120,000 of last year's fees); new cost sheets for
+the lines below the 45% test; the date to read the loss pattern again.

@@ -11,7 +11,7 @@ import { queuedFinishJobs } from "./finish-jobs";
 import {
   marketingFinishAct, marketingFlagger, marketingScriptedClassifier,
   type FinishPayload,
-  marketingSendPass, marketingToolHost, marketingMeter, marketingRefuse,
+  marketingToolHost, marketingMeter, marketingRefuse,
   marketingOk,
   type MarketingCapabilities, type MarketingPorts, type MarketingRunner,
 } from "@payroll/marketing/marketing";
@@ -177,8 +177,6 @@ export function buildQueue(d: QueueDeps) {
     finish: finish.host } } : d), tools = tracked(inner);
   const iso = () => new Date(d.now()).toISOString();
   const handlers: Record<string, Handler> = loggedAll(kindHandlers({
-    sends: marketingSendPass({ ports: d.ports, flagger: flaggerOf(d),
-      messages: d.tools?.parts?.messages }),
     ports: d.ports,
     cap: d.cap, now: iso, agent: agentOf(d, inner), alerts: d.alerts,
     figures: { store: d.ports.store, read: (c, i) =>

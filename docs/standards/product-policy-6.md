@@ -2,66 +2,6 @@
 
 Part 6 of 9.
 
-#### `assessment-conversion-sold`
-Row: agency-recommendation needs assessment-conversion (signed-off).
-When: the client bought conversion.
-Holds when in scope: conversion.
-
-#### `assessment-lifecycle-sold`
-Row: agency-recommendation needs assessment-lifecycle (signed-off).
-When: the client bought email-and-messaging.
-Holds when in scope: email-and-messaging.
-
-#### `assessment-website-sold`
-Row: agency-recommendation needs assessment-website (signed-off).
-When: the client bought website.
-Holds when in scope: website.
-
-#### `channel-runs-paid`
-Row: performance-report needs paid-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: paid-social, paid-search.
-
-#### `channel-runs-organic-social`
-Row: performance-report needs social-report (draft).
-When: the client runs that channel.
-Holds when in scope: organic-social.
-
-#### `channel-runs-organic-search`
-Row: performance-report needs ranking-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: search-optimisation.
-
-#### `channel-runs-lifecycle`
-Row: performance-report needs lifecycle-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: email-and-messaging.
-
-#### `channel-runs-lifecycle`
-Row: optimisation-plan needs lifecycle-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: email-and-messaging.
-
-#### `channel-runs-paid`
-Row: optimisation-plan needs paid-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: paid-social, paid-search.
-
-#### `channel-runs-organic-search`
-Row: optimisation-plan needs ranking-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: search-optimisation.
-
-#### `channel-runs-paid`
-Row: learning-log needs paid-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: paid-social, paid-search.
-
-#### `channel-runs-lifecycle`
-Row: learning-log needs lifecycle-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: email-and-messaging.
-
 #### `service-sold-alone`
 Row: request-routing needs service-plan (signed-off).
 When: the client bought one service alone.
@@ -287,3 +227,56 @@ Service: always. Cadence: once.
 Client approval: always. Release: yes, by client.
 Screen: intake.
 Needs: proposal-draft (came-by-proposal).
+
+#### `access-checklist`
+Service: always. Cadence: once.
+Client approval: none. Release: yes, by agent (account-manager).
+Screen: setup.
+Needs: client-brief.
+
+#### `onboarding-pack`
+Service: always. Cadence: once.
+Client approval: none. Release: yes, by agent (account-manager).
+Screen: setup.
+Needs: client-brief, access-checklist.
+
+#### `arabic-brand-sheet`
+Service: always. Cadence: once.
+Client approval: always. Release: yes, by client.
+Screen: strategy.
+Needs: client-brief, marketing-strategy (logo-not-sold-alone).
+
+#### `assessment-social`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
+#### `assessment-copy`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
+#### `assessment-design`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
+#### `assessment-arabic`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
+#### `agency-recommendation`
+Service: always. Cadence: once.
+Client approval: always. Release: yes, by client.
+Screen: recommendation.
+Needs: client-brief, assessment-social, assessment-copy, assessment-design,
+assessment-arabic, marketing-strategy, content-calendar, cost-model, win-plan
+(win-plan-needed), assessment-search (assessment-search-sold), assessment-paid
+(assessment-paid-sold), assessment-conversion (assessment-conversion-sold),
+assessment-lifecycle (assessment-lifecycle-sold), assessment-website
+(assessment-website-sold).

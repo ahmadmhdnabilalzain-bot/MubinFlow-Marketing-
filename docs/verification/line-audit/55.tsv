@@ -14,7 +14,7 @@ evals/motion-design/rubric-4k.md	12	a8d569306f70	-	0	Score refusing 4K film whil
 evals/motion-design/rubric-hs.md	63	621f2ca7eada	178575596cef	2	Score reference-bar motion with sound judged by the listening tool
 evals/motion-design/rubric-judgement.md	133	a00db8f42d6c	dc3a97ea4a19	1	Score picking between two motion candidates with client captures
 evals/motion-design/rubric-media-repos.md	66	59f6b12f73e2	-	0	Score web clip budgets and recomposed portrait sets
-evals/motion-design/rubric.md	207	7588adcae83b	-	1	Score motion scenarios, no hand work, new take instead
+evals/motion-design/rubric.md	207	20df8da72c16	-	0	score motion specs, faults and checks in frames
 evals/motion-design/scenarios-2.md	93	ee3d407c30e4	-	0	Set further motion briefs for scoring the pack alone
 evals/motion-design/scenarios-4k.md	8	a35857ae4ccb	-	0	Set briefs that tempt a 4K film delivery
 evals/motion-design/scenarios-hs.md	46	3448cf626152	-	0	Set briefs held to the reference sample bar in motion
@@ -23,18 +23,18 @@ evals/motion-design/scenarios-media-repos.md	39	5f43b8711d43	-	0	Set page briefs
 evals/motion-design/scenarios.md	108	efb2b8ab8d9a	-	0	Set core motion briefs and pressure from the client
 evals/operations-manager/d17-questions.md	133	f4fd809c50fd	-	0	Key which operating method to choose and why not others
 evals/operations-manager/d36-questions.md	154	0ba181497b96	-	0	Key operations continuation choices on capacity, vendors and records
-evals/operations-manager/g12-questions.md	200	ad292a924c83	-	1	Key security, AI operations and admin without person review steps
+evals/operations-manager/g12-questions.md	193	886faabd3978	-	0	test security, AI operations and admin recall answers
 evals/operations-manager/l5-questions.md	195	4a0bfb9086cf	-	0	Key improvement methods for fixing repeated operating faults
 evals/operations-manager/m4-questions.md	87	e61f3cdcb896	-	0	Key open-source operations tools, licences and running needs
 evals/operations-manager/qf-questions.md	8	9757dec6ecce	-	0	Key how an order gets its fixed price and payment
-evals/operations-manager/questions-bar.md	265	600dd1a1c042	4205d2603fa4	1	Key senior operations answers, written owner reports, no client talk
+evals/operations-manager/questions-bar.md	212	7dcbf9a07afe	-	0	recall senior operations facts with their pack files
 evals/operations-manager/questions-website.md	56	06a386ccb252	-	0	Key website launch sign-off checks before going live
-evals/operations-manager/rubric-bar.md	127	8d20532f54ad	6fd9d9f34183	2	Score senior operations work with written client updates only
-evals/operations-manager/rubric-stretch.md	181	e7cafab7ee41	-	1	Score hard operations cases, account manager writing to client
+evals/operations-manager/rubric-bar.md	113	1a236fe5513e	-	0	judge senior operations scenarios on margins and exits
+evals/operations-manager/rubric-stretch.md	181	2109a4a942be	-	0	judge stretch operations scenarios against network standards
 evals/operations-manager/rubric-u09.md	14	ee54de6ffc7f	-	0	Score tools and access handling after the fix round
 evals/operations-manager/rubric-w3.md	19	f89397302ba9	-	0	Score finding exact operating facts in the named file
-evals/operations-manager/rubric.md	149	1704f0db301d	b8e426b43b1d	1	Score core operations scenarios and the refusals expected
-evals/operations-manager/scenarios-bar.md	79	34105b3c5578	-	0	Set senior operations situations on money, people and tools
+evals/operations-manager/rubric.md	150	0d758008e402	-	0	score operations flow, capacity, incident and budget scenarios
+evals/operations-manager/scenarios-bar.md	71	ed18674791dc	-	0	pose senior operations scenarios with full inputs
 evals/operations-manager/scenarios-e1r2.md	61	5d2097938fc8	-	0	Set re-sit practice on form and completeness for operations
 evals/operations-manager/scenarios-stretch.md	145	a66eeefc4da9	-	0	Set hardest operations incidents an agency could face
 evals/operations-manager/scenarios-u09.md	29	9e7cf057feda	-	0	Set tool and access cases for the operations manager

@@ -17,8 +17,8 @@ them, live; a diff list with before and after evidence and a
 
 ## Steps
 
-1. **Triage the list.** Sort items into Tier 1 (inside a
-   maintenance mandate), Tier 2 (prepare on staging) and Tier 3 (client) using
+1. **Triage the list.** Sort items into Tier 1 (our own
+   site only), Tier 2 (prepare on staging) and Tier 3 (client) using
    [auto-fix limits](../frameworks/auto-fix-limits.md). Anything that
    changes titles, canonicals, robots, schema or links is Tier 2 at
    least. Done when each item has a tier and an owner.
@@ -124,7 +124,7 @@ check. [judgment]
 
 - **Batch by type, or all at once**: by type (titles, canonicals,
   redirects, schema) so a change in rankings traces to one cause.
-- **Inside the mandate, or prepare**: only the Tier 1 items go live
+- **Alone, or prepare**: only Tier 1 items on our own site go live
   alone; any change in how a page ranks is prepared on staging for the
   client's release.
 - **Redirect, canonical or noindex**: 301 for a page that moved;
