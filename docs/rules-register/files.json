@@ -29617,6 +29617,21 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/owner-terms-figures.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// what they approved, spent or sold, what a platform ",
+    "takes. Never our"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/owner-terms-gate.ts",
    "rules": 1,
    "kinds": "all",
@@ -31157,11 +31172,12 @@
     "// second agent reads the talk and the reply. A reply it ",
     "refuses goes"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    [
+     "packages/marketing/tests/marketing/services/intake-watch",
+     "-figures.test.ts"
+    ]
    ]
   },
   {
