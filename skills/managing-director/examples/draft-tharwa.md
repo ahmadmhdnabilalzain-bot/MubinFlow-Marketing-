@@ -7,7 +7,6 @@
 - Version: v1, 2026-11-18
 - Author: `managing-director`
 - Status: draft
-- Sign-off: `account-manager`, not yet given
 - Built from: intake notes from Hessa and Arjun
 
 ## Situation
