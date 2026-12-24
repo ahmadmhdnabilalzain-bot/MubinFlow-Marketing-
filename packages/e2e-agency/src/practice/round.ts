@@ -2,6 +2,7 @@
 // the repository root:
 //   node --import tsx packages/e2e-agency/src/practice/round.ts \
 //     --label today [--n 8] [--watch] [--out dir] [--reuse]
+// Set PRACTICE_LIMIT_USD: the run refuses the call that could pass it.
 // `--reuse` runs the clients already filed instead of making new ones.
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
