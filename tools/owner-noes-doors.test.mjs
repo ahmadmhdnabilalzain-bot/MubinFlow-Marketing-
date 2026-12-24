@@ -2,6 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { ts } from './lib/owner-noes-kit.mjs';
 import { brandFaults } from './lib/brand-rules.mjs';
 import { intakeSectorProblems } from './lib/reference-index.mjs';
@@ -77,3 +79,38 @@ test('no 4zc: a built page with the headline as it was', async () => {
   }
   assert.deepEqual(removedWords('<h1>Complete business systems</h1>'), []);
 });
+
+test('no drawn-record: a card picture no maker made', async () => {
+  const { cardPictureProblems, pictureFingerprint } = await import(
+    './lib/card-pick.mjs');
+  const { recordMade } = await import('./lib/picture-record.mjs');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'noes-card-'));
+  const file = path.join(dir, 'preview.png');
+  fs.writeFileSync(file, 'drawn by code');
+  const order = { ownerPick: { card: { id: 'card-s-1', pictureFile: file,
+    picture: pictureFingerprint(file) } } };
+  assert.match(cardPictureProblems(order).join(), /no record/);
+  recordMade(file, { model: 'google/nano-banana-3/edit' });
+  assert.deepEqual(cardPictureProblems(order), []);
+  fs.writeFileSync(file, 'swapped');
+  order.ownerPick.card.picture = pictureFingerprint(file);
+  assert.match(cardPictureProblems(order).join(), /no record/);
+});
+
+test('no drawn-preview-record: a preview picture no maker made',
+  async () => {
+    const { signoffPreviewProblems } = await import(
+      './lib/preview-flow.mjs');
+    const { conceptFingerprint } = await import('./lib/step-loop.mjs');
+    const job = fs.mkdtempSync(path.join(os.tmpdir(), 'noes-preview-'));
+    fs.mkdirSync(path.join(job, 'docs'));
+    fs.writeFileSync(path.join(job, 'docs/p.png'), 'drawn by code');
+    const body = { landingConcepts: [] };
+    const doc = path.join(job, 'docs/concept-preview.json');
+    fs.writeFileSync(doc, JSON.stringify({ body: { fingerprint:
+      conceptFingerprint([]), previews: [{ concept: 'c1',
+      outcome: 'passed', image: 'docs/p.png' }] } }));
+    const order = { records: [{ artifact: 'concept-preview',
+      files: [doc] }] };
+    assert.match(signoffPreviewProblems(order, body).join(), /no record/);
+  });
