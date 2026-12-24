@@ -1,6 +1,6 @@
 {
  "topic": "films",
- "checked": "2026-12-23",
+ "checked": "2026-12-24",
  "rule": [
   "status settled: the answer holds. lead: a technical call proposed",
   "for the lead. owner: two of the owner's words meet, his to decide."
@@ -1694,6 +1694,263 @@
    ],
    "recommendation": [
     "Allow 4K capture as source; every export at 1080p at most."
+   ]
+  },
+  {
+   "id": "music-plan",
+   "question": [
+    "Which music plan may the agency make client music on?"
+   ],
+   "status": "owner",
+   "answer": [
+    "Open. The maker's terms (updated 9 October 2026) give Free,",
+    "Starter, Creator and Pro to individual use only; Scale covers",
+    "firms under 10 staff, Business under 50. The ledger records",
+    "Starter."
+   ],
+   "condition": [
+    "Music only; applies before any generated track reaches a client."
+   ],
+   "authority": [
+    "Maker page elevenlabs.io/music-terms, read 2026-12-24; owner,",
+    "LEDGER 4kr"
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "dir": "skills/elevenlabs",
+     "file": "terms-and-rights.md",
+     "line": 60,
+     "says": [
+      "Lower plans are individual use only."
+     ],
+     "becomes": [
+      "Kept; add that the agency needs Scale or above."
+     ]
+    },
+    {
+     "dir": "skills/media-generation",
+     "file": "sound-finish.md",
+     "line": 20,
+     "says": [
+      "Cleared for nearly all commercial uses on paid plans."
+     ],
+     "becomes": [
+      "Company use needs Scale or Business; film, TV, radio need",
+      "Enterprise."
+     ]
+    }
+   ],
+   "recommendation": [
+    "Make no client music on Starter; move to Scale (under 10 staff)",
+    "before the first track, or use licensed library music until then."
+   ]
+  },
+  {
+   "id": "music-film-tv-radio",
+   "question": [
+    "May generated music go on film, TV or radio?"
+   ],
+   "status": "settled",
+   "answer": [
+    "No, not on any standard plan. The maker allows it only on",
+    "Enterprise Music; use licensed library music there."
+   ],
+   "condition": [
+    "Online and other commercial use is covered, subject to the plan",
+    "entry above."
+   ],
+   "authority": [
+    "Maker page elevenlabs.io/music-terms, read 2026-12-24"
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "dir": "skills/media-generation",
+     "file": "sound-finish.md",
+     "line": 20,
+     "says": [
+      "Nearly all commercial uses on paid plans."
+     ],
+     "becomes": [
+      "Name the exceptions: film, TV, radio, studio games."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "music-under-speech",
+   "question": [
+    "How far under speech does music sit?"
+   ],
+   "status": "lead",
+   "answer": [
+    "12 to 18 dB under speech, never less than 12."
+   ],
+   "condition": [
+    "A calm wordy piece may go to 20; a cinema trailer's third act may",
+    "come to 6 in a calibrated room. These are studio judgement, not a",
+    "platform rule."
+   ],
+   "authority": [
+    "Studio standard, skill matrix of the sound designer (no owner or",
+    "maker line)"
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "dir": "skills/elevenlabs",
+     "file": "music-craft.md",
+     "line": 56,
+     "says": [
+      "18 to 24 dB under the voice."
+     ],
+     "becomes": [
+      "12 to 18 dB."
+     ]
+    },
+    {
+     "dir": "skills/elevenlabs",
+     "file": "recipes.md",
+     "line": 72,
+     "says": [
+      "18 to 24 dB under speech."
+     ],
+     "becomes": [
+      "12 to 18 dB."
+     ]
+    },
+    {
+     "dir": "skills/elevenlabs",
+     "file": "sound-effects.md",
+     "line": 62,
+     "says": [
+      "Ambience 18 to 24 dB under speech."
+     ],
+     "becomes": [
+      "Keep if meant for ambience; say it is not the music rule."
+     ]
+    },
+    {
+     "dir": "skills/ffmpeg",
+     "file": "audio-mixing-and-ducking.md",
+     "line": 130,
+     "says": [
+      "Music bed 8 to 12 dB under voice."
+     ],
+     "becomes": [
+      "12 to 18 dB."
+     ]
+    },
+    {
+     "dir": "skills/blender",
+     "file": "playbook-creator.md",
+     "line": 51,
+     "says": [
+      "12 to 16 dB."
+     ],
+     "becomes": [
+      "Inside the range; say 12 to 18."
+     ]
+    },
+    {
+     "dir": "skills/sound-designer/frameworks",
+     "file": "levels-ducking-and-bands.md",
+     "line": 21,
+     "says": [
+      "Music-led spot with one line: 8 to 10 dB."
+     ],
+     "becomes": [
+      "12 dB, as its own 12 dB rule below says."
+     ]
+    },
+    {
+     "dir": "skills/video-editing",
+     "file": "mixing-and-loudness.md",
+     "line": 33,
+     "says": [
+      "8 to 10 dB for a music-led advert with one line."
+     ],
+     "becomes": [
+      "12 dB or more."
+     ]
+    }
+   ],
+   "recommendation": [
+    "Adopt 12 to 18 with a floor of 12; drop the 8 to 10 advert",
+    "exception."
+   ]
+  },
+  {
+   "id": "speech-model",
+   "question": [
+    "Which speech model is the default, and what replaces it?"
+   ],
+   "status": "settled",
+   "answer": [
+    "Eleven v4. The adapter does not offer Multilingual v2, because a",
+    "request on it cannot name a language."
+   ],
+   "condition": [
+    "Another model only once the adapter offers it."
+   ],
+   "authority": [
+    "Product adapter and the maker pages it cites; no owner line"
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "dir": "skills/media-generation",
+     "file": "voice.md",
+     "line": 39,
+     "says": [
+      "Change to Multilingual v2 when numbers are misread."
+     ],
+     "becomes": [
+      "Rewrite the numbers in the script; stay on v4."
+     ]
+    },
+    {
+     "dir": "skills/elevenlabs",
+     "file": "models-and-limits.md",
+     "line": 86,
+     "says": [
+      "Use Multilingual v2 for very long reads."
+     ],
+     "becomes": [
+      "Say the adapter does not offer it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "speech-request-size",
+   "question": [
+    "How long may one v4 speech request be?"
+   ],
+   "status": "settled",
+   "answer": [
+    "Plan to 10,000 characters; the adapter refuses more."
+   ],
+   "condition": [
+    "The maker's pages disagree (100,000 and 10,000)."
+   ],
+   "authority": [
+    "Product adapter; pack models-and-limits"
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "dir": "skills/media-generation",
+     "file": "voice.md",
+     "line": 28,
+     "says": [
+      "Up to 100,000 characters a request."
+     ],
+     "becomes": [
+      "Plan to 10,000."
+     ]
+    }
    ]
   }
  ],
