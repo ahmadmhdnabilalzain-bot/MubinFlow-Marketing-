@@ -1,15 +1,12 @@
-// The example pictures of the showcase worlds: Nano Banana 3 on fal,
-// each prompt written and read a second time by the prompt seat through
-// the prompt door, each call metered. A picture already on disk is not
-// bought again. Spend stops at LIMIT_USD. From the repository root:
+// The pictures of a written prompt set (tools/prompt-set.mjs): Nano
+// Banana 3 on fal at 2K, each call metered against the job's cap. A
+// picture already on disk is not bought again. From the repository root:
+//   node tools/prompt-set.mjs apps/web/scripts/showcase/<set>.json
 //   NODE_USE_ENV_PROXY=1 node --import tsx \
-//     apps/web/scripts/showcase/make-art.mjs <jobs-folder> [name ...]
+//     apps/web/scripts/showcase/make-art.mjs <jobs-folder> <records.json>
 import fs from 'node:fs';
 import path from 'node:path';
-import { PICTURES } from './art-list.mjs';
-import { fileRecord } from '../../../../tools/lib/prompt-record.mjs';
-import { seatAsk, writeForMaker } from
-  '../../../../tools/lib/prompt-write.mjs';
+import { fileSet } from '../../../../tools/lib/prompt-set.mjs';
 import { gatedHttp, jobDir, readUsage, spentUsd, withUsage, writeCap }
   from '../../../../tools/lib/usage.mjs';
 import { paidJobsDir } from '../../../../tools/lib/paid-jobs.mjs';
@@ -18,56 +15,45 @@ import * as media from '../../../../packages/media-gen/src/index.ts';
 import { motionNoteCheck } from
   '../../../../packages/host-prod/src/note-source.ts';
 
-const LIMIT_USD = 3;
-const MAKER = 'nano_banana_3';
+const CAP_USD = 6;
+const RATIO = { room: '16:9', joint: '4:5', maker: '9:16', chair: '4:5',
+  ground: '4:5' };
 const ART = path.join(import.meta.dirname, 'art');
-const [root, ...only] = process.argv.slice(2);
-if (!root) throw new Error('usage: make-art.mjs <jobs-folder> [name ...]');
+const [root, records] = process.argv.slice(2);
+if (!records) throw new Error('usage: make-art.mjs <jobs> <records.json>');
 process.env.MF_JOBS_ROOT = path.resolve(root);
-const JOB = 'INT-showcase-art';
-const dir = jobDir(process.env.MF_JOBS_ROOT, JOB);
+const set = JSON.parse(fs.readFileSync(records, 'utf8'));
+const dir = jobDir(process.env.MF_JOBS_ROOT, set.job);
 fs.mkdirSync(dir, { recursive: true });
-writeCap(dir, LIMIT_USD);
+writeCap(dir, CAP_USD);
 const check = await motionNoteCheck()('agency');
 if (!check) throw new Error('the reference notes are not on disk');
 const files = guidelinesOf().files;
-const ctx = (step, role) => ({ actions: ['picture-product'], job: JOB,
-  step, role, checklist: files, planId: step,
-  service: 'social-content' });
 
-async function one(p) {
-  const out = path.join(ART, `${p.name}.jpg`);
-  if (fs.existsSync(out)) return console.log(`kept ${p.name}`);
-  const made = await withUsage(ctx(p.name, 'media-generation'),
-    async () => {
-      const w = await writeForMaker({ ask: (q) => seatAsk(q),
-        maker: MAKER, brief: p.brief });
-      if (!w.prompt) throw new Error(`${p.name}: ${w.faults.join('; ')}`);
-      fileRecord(w.record);
-      const op = media.planFalEndpoint('google/nano-banana-3', {
-        prompt: w.prompt, aspect_ratio: p.ratio, resolution: '1K',
-        output_format: 'jpeg' }, { check, uploads: [] });
-      if (op.ok === false) throw new Error(`plan refused: ${op.message}`);
-      const c = { client: 'agency', key: 'x', http: gatedHttp,
-        timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
-        checklist: files, jobs: paidJobsDir(), planId: p.name,
-        sleep: (ms) => new Promise((r) => setTimeout(r, ms)),
-        references: [] };
-      const got = await media.runFalOp(c, op);
-      if (got.ok === false) throw new Error(`${p.name}: ${got.message}`);
-      return { bytes: Buffer.from(got.files[0]), prompt: w.prompt };
-    });
-  fs.writeFileSync(out, made.bytes);
-  fs.writeFileSync(path.join(ART, `${p.name}.prompt.txt`),
-    `${made.prompt}\n`);
-  console.log(`made ${p.name}; spent ${
-    spentUsd(readUsage(dir)).toFixed(3)} USD`);
+// a render names the answered call that wrote its prompt (4tz)
+async function one(id, { prompt, record }) {
+  const planId = record.writerCallId;
+  const out = path.join(ART, `${id}.jpg`);
+  if (fs.existsSync(out)) return console.log(`kept ${id}`);
+  if (!RATIO[id]) throw new Error(`no ratio for ${id}`);
+  const op = media.planFalEndpoint('google/nano-banana-3', { prompt,
+    aspect_ratio: RATIO[id], resolution: '2K', output_format: 'jpeg' },
+  { check, uploads: [] });
+  if (op.ok === false) throw new Error(`plan refused: ${op.message}`);
+  const c = { client: 'agency', key: 'x', http: gatedHttp,
+    timeoutMs: 600_000, filmDelivery: 'inline', ceilings: {},
+    checklist: files, jobs: paidJobsDir(), planId,
+    sleep: (ms) => new Promise((r) => setTimeout(r, ms)), references: [] };
+  const got = await withUsage({ actions: ['picture-product'], job: set.job,
+    step: id, role: 'media-generation', checklist: files, planId,
+    service: 'social-content' }, () => media.runFalOp(c, op));
+  if (got.ok === false) throw new Error(`${id}: ${got.message}`);
+  fs.mkdirSync(ART, { recursive: true });
+  fs.writeFileSync(out, Buffer.from(got.files[0]));
+  console.log(`made ${id}`);
 }
 
-for (const p of PICTURES) {
-  if (only.length && !only.includes(p.name)) continue;
-  if (spentUsd(readUsage(dir)) > LIMIT_USD - 0.15) {
-    throw new Error('the picture budget is reached');
-  }
-  await one(p);
-}
+fileSet(set.prompts);
+for (const [id, made] of Object.entries(set.prompts)) await one(id, made);
+console.log(`spent in this jobs folder: ${
+  spentUsd(readUsage(dir)).toFixed(3)} USD`);
