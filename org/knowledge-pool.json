@@ -621,7 +621,7 @@
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11307767
+   "bytes": 11307779
   },
   "social-content/studies": {
    "files": 2528,
@@ -29158,9 +29158,9 @@
       "signage-and-livery.md": [
        "Framework: signage, vehicle livery and large-fo...",
        "Verified: 2026-12-14",
-       "c03c661cc6bcf321",
+       "59f6a5aed1d576df",
        "studies",
-       5507
+       5519
       ],
       "sonic-logo.md": [
        "Framework: the sonic logo",

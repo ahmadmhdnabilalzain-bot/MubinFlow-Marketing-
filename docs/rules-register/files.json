@@ -24,11 +24,11 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 19,
+   "rules": 17,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ of 7,780 files (676,264 lines) at 02:59Z, 72 in ",
+    "(4zr). ⏎ of 7,780 files (807,234 lines) at 03:15Z, 85 in ",
     "100. Never say the"
    ],
    "check": "review",

@@ -41,7 +41,15 @@ export const jsonOf = (o) => JSON.stringify(o, null, 1).split("\n")
 const write = (root, rel, o) => fs.writeFileSync(path.join(root, rel),
   `${jsonOf(o)}\n`);
 
-export const loadIngests = (root) => read(root, INGESTS)?.ingests ?? [];
+// A path too long for one line is kept split, as {"join": [...]}.
+const LONG = 68;
+const splitFile = (r) => typeof r.file !== "string" || r.file.length <= LONG
+  ? r : { ...r, file: { join: r.file.match(/.{1,60}/g) } };
+const wholeFile = (r) => r.file?.join
+  ? { ...r, file: r.file.join.join("") } : r;
+
+export const loadIngests = (root) => (read(root, INGESTS)?.ingests ?? [])
+  .map(wholeFile);
 
 export function addRecord(root, ...recs) {
   const old = read(root, INGESTS);
@@ -53,7 +61,7 @@ export const shape = (ingests) => ({ note: [
   "Every file that entered the knowledge pool after its baseline:",
   "where, when, and the audit counts before and after (LEDGER 4uv).",
   "Written by node tools/pool.mjs ingest and ingest-generated."],
-ingests });
+ingests: ingests.map(splitFile) });
 
 /** The generated sources whose generator exists in the repo. */
 export const liveSources = (root, sources = GENERATED_SOURCES) =>

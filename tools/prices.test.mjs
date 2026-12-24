@@ -18,7 +18,7 @@ const COST = 'skills/costing-analyst/';
 const WANT = {
   'social-package-1': 5000, 'social-package-2': 8000, 'seo-geo': 1500,
   'logo-identity': 1500,
-  website: 2000, hosting: 500, 'extra-card-name': 10,
+  website: 2000, 'extra-card-name': 10,
 };
 
 export function priceProblems(p) {
@@ -40,6 +40,9 @@ export function priceProblems(p) {
       out.push(`${n} must not be priced`);
     }
   }
+  if (p.items.some((i) => i.id.includes('host'))) {
+    out.push('hosting must not be priced: we sell none (4qt)');
+  }
   if (p.talentMultiplier !== 1.2) out.push('talent is x 1.2');
   if ('otherMultiplier' in p) out.push('no fallback multiplier (4ml)');
   return out;
@@ -47,6 +50,13 @@ export function priceProblems(p) {
 
 test('the table holds the agreed prices, no VAT, no email, no WhatsApp',
   () => assert.deepEqual(priceProblems(prices()), []));
+
+test('a hosting line in the table is refused (4qt)', () => {
+  const p = prices();
+  p.items.push({ id: 'hosting', price: 500 });
+  assert.ok(priceProblems(p).includes(
+    'hosting must not be priced: we sell none (4qt)'));
+});
 
 test('the check fails on a wrong price, a VAT line, a priced email', () => {
   const bad = (f) => priceProblems(f(structuredClone(prices())));
