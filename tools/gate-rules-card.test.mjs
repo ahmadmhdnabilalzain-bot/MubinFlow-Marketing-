@@ -13,6 +13,7 @@ import { gateFindings, gateLines, gatesOf, STEP_GATES }
   from './lib/gate-rules.mjs';
 import { CONCEPT_GATES } from './lib/gate-rules-concept.mjs';
 import { ownOrder, otherOrder } from './lib/cards-test-kit.mjs';
+import { beforeProjects } from './lib/before-projects.mjs';
 
 const cardOf = (c, i) => ({ id: `card-v-${i + 1}`, idea: c.centralIdea,
   firstScreen: c.heroTreatment, headline: c.headline, lead: c.message,
@@ -56,7 +57,8 @@ test('every card gate answers a concept gate of the long list', () => {
 });
 
 test('a clean card of slots stands every gate', () => {
-  assert.deepEqual(run(ownOrder(), [good()]), []);
+  // good() is a two-product card: the order before Projects (5bi)
+  assert.deepEqual(run(beforeProjects(ownOrder()), [good()]), []);
 });
 
 test('version 30\'s five, cut to cards, are refused for what they typed '
@@ -158,7 +160,7 @@ test('another order\'s cards are gated by its own products and colours',
 test('artifact_check serves cards: the host gets the step\'s gates', () => {
   const set = new Map();
   const w = { gates: { set: (k, f) => set.set(k, f) } };
-  registerCardGates(w, ownOrder());
+  registerCardGates(w, beforeProjects(ownOrder()));
   const check = set.get(CARD_ART);
   assert.deepEqual(check({ cards: [good()] }), []);
   assert.ok(check({ cards: [good({ headline: 'Since 2026' })] }).length);

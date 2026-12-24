@@ -106,7 +106,7 @@ async function rendered(ctx, deps, k) {
     return { message: 'no render machine is on: install Blender (bpy)' };
   }
   const said = await k.ask({ step: 'draft', model: 'claude-sonnet-5-6',
-    task: sceneTask(k.concept), files: [] });
+    task: sceneTask(k.concept), files: [], actions: ['motion-script'] });
   const told = JSON.parse(/\{[\s\S]*\}/.exec(said.text ?? '')?.[0] ?? 'null');
   if (!told) return { message: 'the scene writer answered no JSON' };
   const spec = safeScene(told);

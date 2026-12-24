@@ -3,13 +3,14 @@
 // compressed for desktop and phone with a still; made once per site. No paid
 // call.
 import { test } from 'node:test';
+import { docsDir } from './lib/card-record.mjs';
+import { reviewOf } from './lib/picture-judge.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { register } from 'tsx/esm/api';
-import { seenFiles } from './lib/motion-frames.mjs';
 import { motionMaker } from './lib/website-motion-maker.mjs';
 import { madeMedia } from './lib/rich-media-record.mjs';
 import { LIMITS } from './lib/site-optimise.mjs';
@@ -121,11 +122,24 @@ test('the film port asks the writer and uses the film road', async () => {
   assert.ok(Math.abs(r.records[0].costUsd - 0.8) < 1e-9);
 });
 
-test('the judge is shown frames of a film, not the film', async () => {
-  const { file } = await film({ dir: temp() });
-  const seen = seenFiles([file]);
-  assert.equal(seen.length, 3);
-  assert.ok(seen.every((f) => /\.jpg$/.test(f.name) && f.bytes.length));
+test('the judge gets a film as its note, never as frames (4ox)', async () => {
+  const dir = temp();
+  const { file } = await film({ dir });
+  const order = orderOf('made-3d');
+  const card = path.join(dir, 'order.json');
+  fs.mkdirSync(docsDir(card), { recursive: true });
+  const noted = [];
+  let sent;
+  await reviewOf(order, 'website-motion', { files: [file] }, card, {
+    jobNumber: 'J-1', deps: { jobsRoot: dir,
+      describe: async (f, o) => noted.push([f, o.root]),
+      ask: async (q) => { sent = q;
+        return { text: 'VERDICT: approved', model: q.model, costUsd: 0 }; } },
+  });
+  assert.deepEqual(noted, [[file, docsDir(card)]]);
+  assert.equal(sent.notesRoot, docsDir(card));
+  assert.deepEqual(sent.files.map((f) => f.name), [path.basename(file)]);
+  assert.ok(sent.files[0].bytes.equals(fs.readFileSync(file)));
 });
 
 test('a scene that names a file is refused', async () => {

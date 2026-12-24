@@ -217,6 +217,7 @@
     ["@motion/method.md"],
     ["@motion/holds-and-ambient-motion.md"],
     ["@motion/recipes-hook-product.md"],
+    ["@motion/film-titles.md"],
     ["@motion/library/styles/index.md"]
    ],
    "signals": ["\\b(motion[- ]graphics?|kinetic type|motion spec)"],
