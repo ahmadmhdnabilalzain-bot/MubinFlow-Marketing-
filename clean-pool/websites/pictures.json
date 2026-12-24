@@ -338,5 +338,277 @@
     "stored": "20261224-205909-e-star-atlas-3-phone.webp"
    }
   ]
+ },
+ "bennos-light": {
+  "sheets": [
+   {
+    "file": "bennos-light-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "76a9854aff5300ba97636f6101bf591e8b8704688d3cae921d236c23fc3e3e6e",
+    "bytes": 375118,
+    "stored": "20261224-201434-f-bennos-light-1-visit.webp"
+   },
+   {
+    "file": "bennos-light-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "cbb1f0bdf267cbb4eb22396053fd04ca9c5044925528fa414249217465206d80",
+    "bytes": 209176,
+    "stored": "20261224-201441-f-bennos-light-2-motion.webp"
+   },
+   {
+    "file": "bennos-light-3-phone.webp",
+    "stills": [
+     31,
+     36
+    ],
+    "sha256": "542ebf715d9fa9f45157df031811ebf35ef2afa055dc4eabb83a240c30b9e786",
+    "bytes": 196776,
+    "stored": "20261224-201443-f-bennos-light-3-phone.webp"
+   }
+  ]
+ },
+ "landonorris": {
+  "sheets": [
+   {
+    "file": "landonorris-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "98339e1d626fb091d13c975b8ef434bc3ed48f4dc302b6ad9007f280cca88922",
+    "bytes": 433160,
+    "stored": "20261224-201921-f-landonorris-1-visit.webp"
+   },
+   {
+    "file": "landonorris-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "238e4f3ca126be458c124e8056a53d8c3570d0f3d688978ad8f45475b3ec8449",
+    "bytes": 280058,
+    "stored": "20261224-201928-f-landonorris-2-motion.webp"
+   },
+   {
+    "file": "landonorris-3-phone.webp",
+    "stills": [
+     31,
+     36
+    ],
+    "sha256": "887b3c4a9137b0b5634b83a7cb5ef81bde9cf4b575b80d8b5db52740126d9bc7",
+    "bytes": 307866,
+    "stored": "20261224-201930-f-landonorris-3-phone.webp"
+   }
+  ]
+ },
+ "messenger-abeto": {
+  "sheets": [
+   {
+    "file": "messenger-abeto-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "38dd516bea319ae77f5230ec31dc10af30d677da11a9ab39553d1b386cb5e160",
+    "bytes": 545336,
+    "stored": "20261224-202228-f-messenger-abeto-1-visit.webp"
+   },
+   {
+    "file": "messenger-abeto-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "d6ff95feb19d424faf5718d6c535d98148a3a7c8864d90b3b82e3c8e7aea8cc9",
+    "bytes": 301820,
+    "stored": "20261224-202237-f-messenger-abeto-2-motion.webp"
+   },
+   {
+    "file": "messenger-abeto-3-phone.webp",
+    "stills": [
+     31,
+     36
+    ],
+    "sha256": "0e807eda0642d5abf77cc6f84b44dc8029412ce4496c3ee9fc411eb9a87bf0cf",
+    "bytes": 213812,
+    "stored": "20261224-202238-f-messenger-abeto-3-phone.webp"
+   }
+  ]
+ },
+ "rspca-animal-futures": {
+  "sheets": [
+   {
+    "file": "rspca-animal-futures-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "caf1299aa465a2f4bb672fe59185048d3db105537849604451d142012bb45a8a",
+    "bytes": 572836,
+    "stored": "20261224-202705-f-rspca-animal-futures-1-visit.webp"
+   },
+   {
+    "file": "rspca-animal-futures-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "a518830661a3ea3641755d82f78454436635e0c5ad5ea5e0a8692dedc62344e2",
+    "bytes": 401428,
+    "stored": "20261224-202714-f-rspca-animal-futures-2-motion.webp"
+   },
+   {
+    "file": "rspca-animal-futures-3-phone.webp",
+    "stills": [
+     31,
+     36
+    ],
+    "sha256": "35e1670d47d4bd774f67fb67342967ad42266b893555b07a584a3a2df864e25f",
+    "bytes": 232424,
+    "stored": "20261224-202715-f-rspca-animal-futures-3-phone.webp"
+   }
+  ]
+ },
+ "sea-shepherd-no-fishing-net": {
+  "sheets": [
+   {
+    "file": "sea-shepherd-no-fishing-net-1-visit.webp",
+    "stills": [
+     1,
+     11
+    ],
+    "sha256": "d59eea13a7543f4776fb67e2e8e31beb3fcf2960cdaba29a80580f0fb8af3232",
+    "bytes": 646436,
+    "stored": "20261224-203608-f-sea-shepherd-no-fishing-net-1-visit.webp"
+   },
+   {
+    "file": "sea-shepherd-no-fishing-net-2-motion.webp",
+    "stills": [
+     12,
+     29
+    ],
+    "sha256": "266a1be210f24e4f4d6a5009f999b1bcaa63d8a73474d89cf403c86e480f8f83",
+    "bytes": 528044,
+    "stored": "20261224-203619-f-sea-shepherd-no-fishing-net-2-motion.webp"
+   },
+   {
+    "file": "sea-shepherd-no-fishing-net-3-phone.webp",
+    "stills": [
+     30,
+     35
+    ],
+    "sha256": "2b853fd4ca78491f1265c536bd9ddc02409ef8d1f6326f17852df0ed66fce415",
+    "bytes": 494506,
+    "stored": "20261224-203622-f-sea-shepherd-no-fishing-net-3-phone.webp"
+   }
+  ]
+ },
+ "tracing-art": {
+  "sheets": [
+   {
+    "file": "tracing-art-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "cf612c616fe0bc16141d07c3bb9a17364be44e85a04011b4235b0d63751f3f20",
+    "bytes": 373524,
+    "stored": "20261224-204158-f-tracing-art-1-visit.webp"
+   },
+   {
+    "file": "tracing-art-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "a5ab38a71bbffed856e62f59c4d75995734988580d388d15de8ef4ed9ed095d6",
+    "bytes": 304516,
+    "stored": "20261224-204206-f-tracing-art-2-motion.webp"
+   },
+   {
+    "file": "tracing-art-3-phone.webp",
+    "stills": [
+     31,
+     36
+    ],
+    "sha256": "be486ecaab5d0f209b3a687deb0cb802958f9728bd13374adee7c7da7dbaad73",
+    "bytes": 179956,
+    "stored": "20261224-204207-f-tracing-art-3-phone.webp"
+   }
+  ]
+ },
+ "zentry": {
+  "sheets": [
+   {
+    "file": "zentry-1-visit.webp",
+    "stills": [
+     1,
+     11
+    ],
+    "sha256": "8b982d26e4f76d1f506d9adb46a67df720f77be8fd298217945de089a9ff2488",
+    "bytes": 242204,
+    "stored": "20261224-204833-f-zentry-1-visit.webp"
+   },
+   {
+    "file": "zentry-2-motion.webp",
+    "stills": [
+     12,
+     29
+    ],
+    "sha256": "39597d92547555e18de5d2ad0e85f952c64a7cafb475ec2fc66e1377a006646f",
+    "bytes": 164296,
+    "stored": "20261224-204840-f-zentry-2-motion.webp"
+   },
+   {
+    "file": "zentry-3-phone.webp",
+    "stills": [
+     30,
+     35
+    ],
+    "sha256": "8bef67f56fc29dda3bb8cb65a200d96877a39df1d86451cfc21317a3d4cd0abc",
+    "bytes": 274480,
+    "stored": "20261224-204842-f-zentry-3-phone.webp"
+   }
+  ]
+ },
+ "oryzo": {
+  "sheets": [
+   {
+    "file": "oryzo-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "fb3c3c5dcace40cde46382d11ebb101b802d15da96478c5649e06ca3a8378b0a",
+    "bytes": 538802,
+    "stored": "20261224-205158-f-oryzo-1-visit.webp"
+   },
+   {
+    "file": "oryzo-2-motion.webp",
+    "stills": [
+     13,
+     30
+    ],
+    "sha256": "e2d903e533d817ca89db95c6a115c98deae60ba29250544f404d4af0bb0a8f78",
+    "bytes": 252500,
+    "stored": "20261224-205204-f-oryzo-2-motion.webp"
+   },
+   {
+    "file": "oryzo-3-phone.webp",
+    "stills": [
+     31,
+     36
+    ],
+    "sha256": "120bc57b46cbfe896962c1308dae9c5af72b2d9a9204dcb543db3c9e0e2b2149",
+    "bytes": 259980,
+    "stored": "20261224-205206-f-oryzo-3-phone.webp"
+   }
+  ]
  }
 }
