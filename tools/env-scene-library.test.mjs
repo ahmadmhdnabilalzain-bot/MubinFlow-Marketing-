@@ -1,6 +1,6 @@
-// The env-scene library (gap-lib-3d): an order's page reaches every
-// family, lighting rig and finish through the coded assembler; a wrong
-// word is refused; the catalogue lists them; the code fits its budget.
+// The env-scene library (gap-lib-3d): every world is a scene drawn in code,
+// so the page door refuses each (5bc). The library stays in the catalogue
+// and its code still fits its budget.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -10,9 +10,9 @@ import zlib from 'node:zlib';
 import { createRequire } from 'node:module';
 import { assemble } from './lib/web-assemble.mjs';
 
-const FAMILIES = ['sky', 'coast', 'dunes', 'terrain'];
-const SHUT = ['interior', 'abstract', 'skyline', 'studio', 'arcade',
-  'oasis', 'creek', 'fort', 'gallery'];
+const FAMILIES = ['sky', 'coast', 'dunes', 'terrain', 'interior',
+  'abstract', 'skyline', 'studio', 'arcade', 'oasis', 'creek', 'fort',
+  'gallery'];
 const RIGS = ['daylight', 'golden', 'overcast', 'softbox', 'moonlit',
   'lamplit'];
 const FINISHES = ['matte', 'satin', 'gloss', 'chrome', 'frosted',

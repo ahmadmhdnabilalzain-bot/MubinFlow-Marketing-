@@ -2,12 +2,11 @@
 // one plain reason. Checked with the prepared list, before any paid call.
 // Rules already refused elsewhere (a shot over 8 s, words asked on screen,
 // an end picture with tagged references) are not repeated here.
+import { REEL, shapeOfFilm } from './social-genfilm-shape.mjs';
 import { CLASSES } from './frame-rate.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
-/** A reel or a story is 9:16; 21:9 is for a cinema film on a wide screen. */
-export const SHAPE = '9:16';
 export const FPS = CLASSES.cinematic.deliver;
 /** Shorter shots are often skipped by the model: make and cut in edit. */
 export const MIN_MADE_SECONDS = 3;
@@ -46,12 +45,13 @@ export function sizeOf(bytes) {
 }
 
 const isFile = (p) => fs.existsSync(p) && fs.statSync(p).isFile();
-const nineBySixteen = (s) => s && Math.abs(s.w / s.h - 9 / 16) < 0.0057;
+const shaped = (s, { width, height }) => s
+  && Math.abs(s.w / s.h - width / height) < 0.0057;
 
 /** Every reference picture of the list has the film's shape. */
-export function shapeFaults(list, dir) {
-  if (list.aspect !== SHAPE) return [`shape is ${SHAPE} for this platform, `
-    + 'named on the list as `aspect`'];
+export function shapeFaults(list, dir, shape = REEL) {
+  if (list.aspect !== shape.aspect) return [`shape is ${shape.aspect} for `
+    + 'this platform, named on the list as `aspect`'];
   const rows = (x) => Array.isArray(x) ? x : [];
   const files = [...rows(list.cast).flatMap((c) => [c?.sheet,
     ...Object.values(c?.views ?? {})]),
@@ -60,10 +60,10 @@ export function shapeFaults(list, dir) {
     ...rows(list.props).flatMap((c) => rows(c?.pictures))];
   return files.filter((f) => str(f) && path.basename(f) === f
     && isFile(path.join(dir, f)))
-    .filter((f) => !nineBySixteen(sizeOf(fs.readFileSync(
-      path.join(dir, f)))))
-    .map((f) => `reference ${f} is not a ${SHAPE} PNG or JPEG: crop it to `
-      + 'the film\'s shape first');
+    .filter((f) => !shaped(sizeOf(fs.readFileSync(
+      path.join(dir, f))), shape))
+    .map((f) => `reference ${f} is not a ${shape.aspect} PNG or JPEG: crop `
+      + 'it to the film\'s shape first');
 }
 
 /** The beat sheet: a trailer or launch film names acts and seconds a
@@ -160,7 +160,8 @@ function settledFaults(film, list, shots) {
 
 export function ruleFaults({ film, list, plan, dir }) {
   const shots = Array.isArray(list.shotList) ? list.shotList : [];
-  return [...shapeFaults(list, dir), ...beatFaults(list.beatSheet, plan),
+  return [...shapeFaults(list, dir, shapeOfFilm(film)),
+    ...beatFaults(list.beatSheet, plan),
     ...plan.flatMap((p) => {
       const e = shots.find((x) => x?.shot === p.id);
       return e ? shotRules({ e, p, film, dir }) : [];

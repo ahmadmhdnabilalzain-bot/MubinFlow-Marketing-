@@ -140,6 +140,7 @@ const TOOL_NOTE = {
   brand_kit: 'build the brand kit under the signed `brand-guidelines`',
   'media_make:make': 'make each asset of a signed generation plan',
   'media_make:judge': 'accept or refuse each attempt of a generated asset',
+  'media_make:film': 'file a film flow result against a plan film asset',
   ad_build: 'build a campaign of a signed `paid-media-plan`, paused',
   reply_send: 'reply under the signed `community-rules`',
   comment_moderate: 'hide or delete a comment under the signed rules',
@@ -322,10 +323,11 @@ const OWNER_TERMS = [
      + ' workable, inside the signed brief; a vague point goes back for'
      + ' clarification before a round starts.'],
   ['No further round',
-   'A third round is refused plainly: there is no third set (4rq). Correcting'
-     + ' the client\'s own facts (phone, address, staff, prices, hours) is free'
-     + ' and never a round (4rl). A website pick has no lock window: the'
-     + ' client may pick again within the day (4yc).'],
+   'A round past the free ones (the second on a social piece, the third on a'
+     + ' website or logo) is refused plainly (4rq, 5ba). Correcting the'
+     + ' client\'s own facts (phone, address, staff, prices, hours) is free and'
+     + ' never a round (4rl). A website pick has no lock window: the client'
+     + ' may pick again within the day (4yc).'],
   ['A cut budget or cut hours',
    'Restate the real work: show the hours or cost the work needs next to the'
      + ' hours offered. Never absorb a round into a reserve.'],

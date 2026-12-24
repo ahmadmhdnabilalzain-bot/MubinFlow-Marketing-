@@ -21,6 +21,8 @@ import { noteLine } from "./usage-watch.mjs";
 import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
+import { answeredBy, pinned, pinnedBody, servedExact, takenFrom }
+  from "./claude-pair.mjs";
 import { geminiRefusal } from "./gemini-role.mjs";
 import { noteWorked } from "./worked-from.mjs";
 import { keepAnswer } from "./answer-keep.mjs";
@@ -34,6 +36,8 @@ import { assertPremake } from "./pre-make.mjs";
 import { goReason } from "./picture-go.mjs";
 import { barDoor, barHttp } from "./sector-bar-door.mjs";
 import { isRender, planProblem } from "./render-plan.mjs";
+import { openingPlanProblem, openingProblem } from "./opening-guides.mjs";
+import { takeRecord } from "./prompt-record.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
 import { withFlag } from "./cost-flag.mjs";
 import { heldReason } from "./usage-vendors.mjs";
@@ -400,6 +404,12 @@ export function doorOf(c, dir) {
   }
 }
 
+/** A site call short of the website guide is refused before it is paid. */
+function refuseShort(c, k) {
+  const why = k && openingProblem(c.step, k.pool.guides);
+  if (why) fail(`job ${c.job ?? "none"}: ${why}`);
+}
+
 /** A guide that is missing does not stop the call (4zo): the nearest
  * guides, or a provisional one from research, go with it, and the gap is
  * kept for the audit step. */
@@ -595,6 +605,9 @@ export async function gatedFetch(url, init = {}) {
     url: href });
   if (why) fail(`job ${c.job ?? "none"}: ${why}`);
   if (!isPaid(r)) return fetch(url, init);
+  if (r.provider === "anthropic" && r.method === "POST" && r.json) {
+    pinnedBody(r.json);
+  }
   // the pre-make gate (4tp, 4tr): before any call, so nothing is spent
   const kind = kindOf({ provider: r.provider,
     model: meterModelOf(r) });
@@ -609,7 +622,9 @@ export async function gatedFetch(url, init = {}) {
   // a render names the pool-carrying plan call that made its prompt
   const render = isRender(r);
   if (render) {
-    const why = planProblem(c.planId, readUsage(dir));
+    const lines = readUsage(dir);
+    const why = planProblem(c.planId, lines) ?? openingPlanProblem(c.step,
+      r.path, c.planId, lines);
     if (why) fail(`job ${c.job ?? "none"}: ${why} (4tz)`);
   }
   // only a call that SENDS text can carry the pool: reading a batch's
@@ -620,6 +635,7 @@ export async function gatedFetch(url, init = {}) {
   const k = DOOR_PROVIDERS.has(r.provider) && sends
     ? await withGapsFilled(doorOf({ ...c,
       actionText: c.actionText ?? words }, dir), c) : null;
+  refuseShort(c, k);
   const put = k ? inject(r.provider, bodyOf(init), k)
     : { delivered: false };
   // a call that cannot carry the pool is refused, never sent; a picture
@@ -637,6 +653,9 @@ export async function gatedFetch(url, init = {}) {
   checkCap(c, dir, e, r.provider);
   if (realFromTest()) fail(`a test run may not reach the paid ${r.provider} `
     + 'door: give the test a stand-in fetch');
+  // 5bq: a maker is paid only for the words on record
+  const mayPay = takeRecord(r, dir, readUsage(dir));
+  if (mayPay.why) fail(`job ${c.job ?? "none"}: ${mayPay.why}`);
   if (c.order) writeOrderId(dir, c.order);
   const order = readOrderId(dir);
   let callId = crypto.randomUUID();
@@ -658,6 +677,14 @@ export async function gatedFetch(url, init = {}) {
       .map(([k, v]) => [k.toLowerCase(), v]));
     a = readAnswer(r, e, res.status, headers, buf);
     good = res.status >= 200 && res.status < 300;
+    // an answer another model served is paid for, filed and not taken
+    const by = good && r.provider === "anthropic" && r.json?.model
+      ? answeredBy(buf) : null;
+    if (by && !servedExact(r.json.model, [by])) {
+      append(dir, toLine(c, r, e, { ...a, status: res.status, order,
+        callId, door, outcome: "error" }));
+      takenFrom(r.json.model, [by]);
+    }
     cut = k && good ? withoutGuides(buf) : { buf };
     if (!cut.empty || asks > 0) break;
     append(dir, toLine(c, r, e, { ...a, status: res.status, order,
@@ -742,6 +769,7 @@ async function asked(run, k) {
  * still leaves the record of the call; the answer line closes it,
  * whether the call worked or not, a failed one at cost "unknown". */
 export async function gatedCommand(spec, run) {
+  if (spec.provider === "anthropic") pinned(spec.model);
   // `query` is the task's words: the door retrieves passages for them
   const c = { ...usageContext(), ...defined({ query: spec.query,
     stepKind: spec.stepKind, askStep: spec.askStep, answers: spec.answers,
@@ -753,6 +781,7 @@ export async function gatedCommand(spec, run) {
   // the sector bar (5af): refused before any spend when it is not there
   const bar = barDoor(c);
   const filled = await withGapsFilled(doorOf(c, dir), c);
+  refuseShort(c, filled);
   const k = bar ? bar.into(filled) : filled;
   // the estimate may depend on what the door packed into the call
   const est = typeof spec.estimateUsd === "function"

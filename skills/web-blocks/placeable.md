@@ -239,8 +239,8 @@ props.anchors: {name: 0..1} shared by all tracks. Budget: 4.0 KB gzip. RTL: yes.
 KTX2 textures fall back to the plain copy. props:
 url:string="/models/product.glb",
 fallbackUrl:string="/models/product-plain.glb". Budget: 1.0 KB gzip. RTL: yes.
-- layer-stack: Layers of picture, video, landscape, text or colour laid over one
-canvas with blend modes, masks and effect passes. props: <3 props in
+- layer-stack: Layers of picture, video, text or colour laid over one canvas
+with blend modes, masks and effect passes. props: <3 props in
 skills/web-blocks/enums.md#layer-stack> FALLBACK: one <img src="an order file"
 alt="..."> per image layer, one <video src="an order clip"> per video layer, one
 <p> per text layer (the client's words), in layer order; no scene layer: a world
@@ -286,12 +286,12 @@ skills/web-blocks/enums.md#paper-fx> flip: two children, data-face=front and
 data-face=back; tear: the mount is the card with a stub on its start edge;
 corner: the mount is the sticker whose corner peels; props.flap is a grey or
 brand colour for its back, never beige. Budget: 3.5 KB gzip. RTL: yes.
-- particle-form: Particles that form a word or an SVG path (shaped at build
-time; a set path wins over the word), scatter from the pointer and flow home.
-props: <9 props in skills/web-blocks/enums.md#particle-form>. Budget: 2.5 KB
-gzip. RTL: yes. Rule: Place it only when the concept asks for it, and only to
-form the brand's own word or mark (the `word` prop) or the content; particles
-never fill a section as a field (owner ban 4se).
+- particle-form: Particles that form a word (lettering only, shaped at build
+time), scatter from the pointer and flow home. props: <8 props in
+skills/web-blocks/enums.md#particle-form>. Budget: 2.5 KB gzip. RTL: yes. Rule:
+Place it only when the concept asks for it, and only to form the brand's own
+word or mark (the `word` prop) or the content; particles never fill a section as
+a field (owner ban 4se).
 - path-scrub: A line drawn down the page through its milestones as the visitor
 scrolls, with a marker carried along it. props: colour:string="#b8892e",
 weight:number=2 the children are the milestones, top to bottom; draw no <svg> of

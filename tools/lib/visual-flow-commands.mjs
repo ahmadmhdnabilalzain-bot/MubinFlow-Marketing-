@@ -23,6 +23,8 @@ const barCompareCommand = from('./sector-bar-command.mjs',
 const cardsPreviewCommand = from('./card-preview-command.mjs',
   'cardsPreviewCommand');
 const cardsCommand = from('./cards-command.mjs', 'cardsCommand');
+const screenChoiceCommand = from('./screen-choice-command.mjs',
+  'screenChoiceCommand');
 const cardsExpandCommand = from('./cards-expand-command.mjs',
   'cardsExpandCommand');
 const clientCommand = from('./client-flow-commands.mjs', 'clientCommand');
@@ -96,6 +98,8 @@ const COMMANDS = {
   cards: ({ file, opts, flow }) => cardsCommand(file, opts,
     { read: flow.read }),
   'cards-preview': ({ file, opts, flow }) => cardsPreviewCommand(file, opts,
+    { read: flow.read }),
+  'screen-choice': ({ file, opts, flow }) => screenChoiceCommand(file, opts,
     { read: flow.read }),
   'cards-expand': ({ file, opts, flow }) => {
     const { step: _s, build: _b, ...deps } = flow;

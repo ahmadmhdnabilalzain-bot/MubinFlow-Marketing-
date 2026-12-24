@@ -1,0 +1,105 @@
+{
+  "seat": "generation-specialist",
+  "model": "claude-opus-5-6",
+  "writerCallId": "2ab338c5-0df8-4b10-8c37-e9e9a6c2252a",
+  "reviewCallId": "be9880e9-a960-4c5e-b268-d6e6a75e9103",
+  "guides": [
+    {
+      "file": "docs/benchmarks/makers/picture-nano-banana-3.md",
+      "sha256": "8fd9a8972f087a23ba07b59dea1063186893677f20b4257f6d8653ff571b9a36"
+    },
+    {
+      "file": "docs/benchmarks/makers/picture-nano-banana-3-road.md",
+      "sha256": "354c2f70442d7e63579a43531f630e8bd4a5158ce9fc9d7850dddefd84123ecc"
+    },
+    {
+      "file": "skills/generation-specialist/frameworks/makers-picture-nano-banana.md",
+      "sha256": "05d37d5f440d72ce7fdcfc722f0a66a816bc458ed74537fe44b139974b277431"
+    },
+    {
+      "file": "skills/media-generation/still-requests.md",
+      "sha256": "1017b4600d75db948d7d9839385d7669b3c58882258aa9235a9557ba955d71df"
+    },
+    {
+      "file": "skills/website-guide/minimum-bar.md",
+      "sha256": "3bc255b7e7e987c3d15f945f85310912b8303ed25a2b837ebdbd03cab4924a48"
+    },
+    {
+      "file": "skills/website-guide/owner-guide.md",
+      "sha256": "145c414cabdfada346cea28f83e8b5858de6f30bb54a5501c05b477479c4dae1"
+    },
+    {
+      "file": "skills/website-guide/owner-guide-2.md",
+      "sha256": "fc08e6a42e3ddcb02b9675f4dd49914939f5b152db9ee2e873468b3c373b420e"
+    }
+  ],
+  "followed": [
+    "Official: describe a scene in sentences: subject, action, place,",
+    "Official: say which part of the frame stays empty, and its colour.",
+    "Official: name every light source and say how light bounces on skin,",
+    "Official: quote every string exactly and give its role, place, font",
+    "Official: give each reference a numbered role and say what not to",
+    "Owner: 1: no strings of praise words.",
+    "Owner: 4yh: letters inside a design concept preview are allowed: the preview"
+  ],
+  "adjustments": [
+    "Placed two exhibits in the upper half and the drafting table across the lower half, with the model stopping below the names: in the draft the foreground table, tower and fourth display could cover the plinth names and screens.",
+    "Cut each display to the proportions of its own crop (about two to one, upright, four by three) and asked for the crop whole: a mismatched panel invites the model to stretch the screen or invent interface to fill it.",
+    "Gave the drafting table an off-white #F4F6F8 front edge and put every exhibit name on an evenly lit off-white surface: #5B6471 on ash wood or in shade could lose the card's contrast.",
+    "Set the exhibit names at one size, about that of the lead, in place of 'small lettering': small letters are the first to break.",
+    "Set 'Book a walkthrough' in ink #10151C with a wide space before it, so it reads as an action and not as part of the product name.",
+    "Added a building plan inlaid in the floor, running from the foreground into the far room: it answers the ranking's note that the gallery setting is familiar, and gives this gallery a feature drawn from the Projects product while the idea stays.",
+    "Made the glass faces matte and evenly lit, and added the light's bounce off the floor: reflections would hide the real screens, and the guide asks how light behaves.",
+    "Crops kept: checked against the supplied screens, each holds whole words, and the marketing crop ends above the Arabic line."
+  ],
+  "crops": [
+    {
+      "screen": "broker-home",
+      "box": [
+        0.17,
+        0.2,
+        0.405,
+        0.325
+      ],
+      "words": [
+        "8 renewals due in 15 days, 6 clients overdue on premium.",
+        "Book of business",
+        "Policies in force",
+        "87",
+        "58 clients"
+      ]
+    },
+    {
+      "screen": "marketing-approvals",
+      "box": [
+        0.022,
+        0.011,
+        0.467,
+        0.553
+      ],
+      "words": [
+        "Instagram",
+        "Waiting for you",
+        "18 Jan 2027 at 10:00",
+        "Ask us how to brew it at home."
+      ]
+    },
+    {
+      "screen": "projects-project-home",
+      "box": [
+        0.671,
+        0.115,
+        0.299,
+        0.36
+      ],
+      "words": [
+        "Where the project is",
+        "Construction",
+        "Design",
+        "Tender",
+        "Handover"
+      ]
+    }
+  ],
+  "promptSha": "0937dec70a8c74db75ad3cd4472e653d23e94a1c9d46c16b6da29d5968e53d28"
+}

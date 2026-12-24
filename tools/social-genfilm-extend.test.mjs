@@ -138,7 +138,8 @@ test('a film with no extension is made as it was, and has no extension '
     'plate'), id: 'p5', dir: tmp(), d: fakePorts(log) });
   assert.equal(r.extension, undefined);
   assert.deepEqual(log.map((l) => l.name), ['animatic', 'portrait',
-    'faces', 'speech', 'seconds', 'shot', 'lastFrame', 'shot', 'lastFrame',
+    'faces', 'speech', 'seconds', 'shot', 'face', 'lastFrame', 'shot',
+    'lastFrame',
     'join', 'probe', 'sync', 'face']);
   assert.ok(!doors(log)[0].prompt.includes(ANCHOR));
 });

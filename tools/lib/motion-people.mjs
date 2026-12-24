@@ -20,9 +20,9 @@ export const PEOPLE_PROMPT = 'You watch a short film shot for a colleague '
   + 'visible at all, or "nobody" when no human is visible; when unsure, the '
   + 'lower age. Answer with JSON only: {"youngest":0,"seen":["..."]}.';
 
-async function askViewer(file) {
+async function askViewer(file, prompt) {
   const why = geminiRefusal({ role: MOTION_ROLE, provider: 'google',
-    model: MOTION_MODEL, body: PEOPLE_PROMPT });
+    model: MOTION_MODEL, body: prompt });
   if (why) throw new Error(why);
   const res = await geminiFetch(
     `${GEMINI_V1BETA}/models/${MOTION_MODEL}:generateContent`,
@@ -30,7 +30,7 @@ async function askViewer(file) {
       body: JSON.stringify({ contents: [{ role: 'user', parts: [
         { inline_data: { mime_type: 'video/mp4', data: Buffer.from(
           bytesForGemini(file)).toString('base64') },
-        video_metadata: { fps: 10 } }, { text: PEOPLE_PROMPT }] }],
+        video_metadata: { fps: 10 } }, { text: prompt }] }],
       generationConfig: { responseMimeType: 'application/json',
         maxOutputTokens: 8192 } }) });
   const raw = await res.text();
@@ -42,8 +42,8 @@ async function askViewer(file) {
 
 /** `{ youngest, seen }` of one shot file, under the order's usage,
  * which names the service the call is filed under (4tz). */
-export async function watchPeople(file, usage) {
+export async function watchPeople(file, usage, prompt = PEOPLE_PROMPT) {
   if (!usage?.service) throw new Error('watchPeople needs the service '
     + 'its call is filed under');
-  return withUsage(usage, () => askViewer(file));
+  return withUsage(usage, () => askViewer(file, prompt));
 }

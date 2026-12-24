@@ -110,7 +110,7 @@
   ]},
   {"file":
    "layers.md",
-   "hash":"29515c11fa",
+   "hash":"a5a80d0b0a",
    "tags":[
    "default","frame","values","effects","layers","number","picture",
    "canvas"
@@ -283,13 +283,14 @@
   ]},
   {"file":
    "type.md",
-   "hash":"90843b17c8",
+   "hash":"88a8acb9d0",
    "tags":[
-   "default","word","string","values","form","number","path","headline"
+   "default","values","string","number","word","form","headline",
+   "scatter"
   ],"sections":[
    [1,1,"Web blocks: type"],
    [5,2,"particle-form"],
-   [35,2,"text-preset"]
+   [33,2,"text-preset"]
   ]},
   {"file":
    "ui.md",

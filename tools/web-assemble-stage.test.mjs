@@ -12,7 +12,7 @@ import { ADAPTERS, PICTURE_HOST } from './lib/web-runtime/registry.mjs';
 import { catalogue } from './lib/web-mounts.mjs';
 
 const STAGE = ['cloth-layer', 'depth-relight',
-  'blur-lens-effects', 'distort-effects', 'distort-feedback', 'env-scene',
+  'blur-lens-effects', 'distort-effects', 'distort-feedback',
   'scene-events', 'scene-variables'];
 const FILES = ['media/shop.png'];
 const { DRAWN_BLOCKS } = await import('./lib/drawn-objects.mjs');

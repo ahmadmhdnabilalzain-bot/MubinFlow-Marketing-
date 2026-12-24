@@ -14,6 +14,8 @@ import { cleanEnv } from "./env";
 import { randomUUID } from "node:crypto";
 import { CACHE_ENV, claudeUnits, sdkSystem }
   from "../../../tools/lib/prompt-cache.mjs";
+import { PIN_ENV, takenFrom }
+  from "../../../tools/lib/claude-pair.mjs";
 import { gatedCommand } from "../../../tools/lib/usage.mjs";
 import { knowledgeMessage, knowledgeSystem } from "./door-session";
 
@@ -78,7 +80,7 @@ export function modelSorter(ask: AskModel): MarketingIntakeSorter {
 
 /** An `AskModel` over the signed-in headless client: one turn, no
  * tools, no settings, no memory, a clean environment. */
-export function sdkAsk(model = "claude-haiku-5-5", exe?: string):
+export function sdkAsk(model = "claude-sonnet-5-6", exe?: string):
   AskModel {
   // through the knowledge door (LEDGER 4sk): the call names its job, step
   // and role with `withUsage`; its rules and brief go into the system
@@ -102,11 +104,12 @@ export function sdkAsk(model = "claude-haiku-5-5", exe?: string):
         settingSources: [], persistSession: false, skills: [], agents: {},
         cwd: home, settings: { disableBundledSkills: true },
         env: cleanEnv(process.env, { HOME: home, CLAUDE_CONFIG_DIR: home,
-          ...CACHE_ENV }),
+          ...CACHE_ENV, ...PIN_ENV }),
         ...(exe ? { pathToClaudeCodeExecutable: exe } : {}) } });
       for await (const m of q) {
         const x = m as Record<string, any>;
         if (x["type"] === "result" && x["subtype"] === "success") {
+          takenFrom(model, Object.keys(x["modelUsage"] ?? {}));
           text = String(x["result"] ?? "");
           cost = Number(x["total_cost_usd"] ?? 0);
           units = claudeUnits(x["usage"]);

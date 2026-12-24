@@ -187,7 +187,6 @@ takes. A value outside a list is refused.
 ## particle-form
 
 - word:string="دبي"
-- path:string=""
 - colour:string="#ffffff"
 - size:number=1.5
 - radius:number=60

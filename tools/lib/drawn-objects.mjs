@@ -67,6 +67,8 @@ export const DRAWN_VALUES = {
     DRAWN_CURSORS.map((c) => [c,
       'it draws an object, liquid or a creature in code'])) },
 };
+/** Ripples are light over a real picture only: the mount must hold one. */
+export const OVER_PICTURE = ['shader-ripples'];
 /** Pieces that hang pictures: without them the shader draws scenery. */
 const CARD_PIECES = ['tunnel', 'helix', 'tilt'];
 
@@ -80,16 +82,18 @@ const propsOf = (m) => {
   try { return plain(JSON.parse(m.propsText || '{}')); } catch { return {}; }
 };
 
-/** A particle path must be taken from an SVG file of the order. */
-function pathFaults(props, { files = [], dir }) {
-  const d = String(props.path ?? '').trim();
-  if (!d) return [];
-  const own = files.filter((f) => /\.svg$/i.test(f)).some((f) => {
-    const at = path.resolve(dir ?? '.', f);
-    return fs.existsSync(at) && fs.readFileSync(at, 'utf8').includes(d);
-  });
-  return own ? [] : ['particle-form: "path" refused, it is not a path '
-    + `of an SVG file of this order; ${WHY}`];
+/** A path is a symbol drawn in particles; only words are lettering. */
+const pathFaults = (props) => (String(props.path ?? '').trim()
+  ? [`particle-form: "path" refused, it draws a symbol in code; ${WHY}`]
+  : []);
+
+/** A light effect over nothing draws the scene itself. */
+function underFaults(m, files) {
+  if (!OVER_PICTURE.includes(m.id)) return [];
+  const own = [...m.inner.matchAll(/<img\b[^>]*\ssrc=["']([^"']+)["']/gi)]
+    .some((x) => files.includes(x[1]));
+  return own ? [] : [`${m.id}: refused without a real picture under it, `
+    + `an <img> of a file of the order in the mount; ${WHY}`];
 }
 
 function valueFaults(m, props) {
@@ -129,7 +133,6 @@ export function drawnFaults(mounts, ctx = {}) {
       ...(m.id === 'particle-form' ? pathFaults(props, ctx) : [])];
   });
 }
-
 /** Shape classes and solid maths: what builds an object in code. A
  * flat plane (a screen, a floor, a full frame) is not one. */
 export const SHAPE_CODE = new RegExp([

@@ -1276,7 +1276,10 @@
   "5bx": "all",
   "5by": "all",
   "5bz": "all",
-  "5ca": "all"
+  "5ca": "all",
+  "5cb": [
+   "website"
+  ]
  },
  "card": {
   "3g": [
@@ -1292,8 +1295,8 @@
    "above it."
   ],
   "4n": [
-   "Do on each platform what a senior specialist does in its ad",
-   "manager; publishing and scheduling alone is not enough."
+   "On each platform do what a senior specialist does in its ad manager,",
+   "not just publish and schedule."
   ],
   "4o": [
    "Ask the client for everything a marketing agency asks of a client",
@@ -1304,14 +1307,15 @@
    "replies, separate from the review switch."
   ],
   "4t": [
-   "Judge work by the work itself: content that stands beside the six",
-   "agencies the owner named and is better, not by knowledge held."
+   "Judge work, not knowledge held: content beside the owner's six named",
+   "agencies, and better."
   ],
   "4ai": [
    "Do not put a floating plate behind text over a picture."
   ],
   "4ao": [
-   "Make content fast, and make it earn attention."
+   "Make content fast and make it earn attention: every piece needs its",
+   "reason to be watched and shared, not just a picture of the business."
   ],
   "4as": [
    "Set the bar for film at a studio's trailer."
@@ -1323,8 +1327,8 @@
    "Edit film; never ship raw generated footage alone."
   ],
   "4ax": [
-   "Study the five leaders of the client's field in the city before",
-   "any work starts."
+   "Before any work, study the five leaders of the client's field in the",
+   "same city as competitors; plan to beat what they publish."
   ],
   "4bn": [
    "Never show the client how the work was made: no agent counts, no",
@@ -1339,8 +1343,8 @@
    "linked social pages first."
   ],
   "4bq": [
-   "Brief as an open talk, not a fixed list: ask who buys, what they",
-   "use today and what differs; never ask figures they hold."
+   "Brief as an open talk, not a fixed list: who buys, what they use",
+   "today, what differs; never ask figures they hold."
   ],
   "4br": [
    "Offer set questions as tick boxes, not chat questions."
@@ -1353,20 +1357,20 @@
    "content better than what they have now."
   ],
   "4cp": [
-   "Treat the 25 reference accounts as the minimum standard and check",
-   "each fully, not generally."
+   "The 25 reference accounts are the minimum standard; check each fully,",
+   "not generally."
   ],
   "4cr": [
-   "Check every aspect of every piece: music, voiceover, captions,",
-   "effects and transitions."
+   "Check every aspect of every piece: music, voiceover, captions, effects",
+   "and transitions."
   ],
   "4cx": [
    "Never rely on a native Arabic speaker; the agents own Arabic",
    "quality."
   ],
   "4dc": [
-   "Make media at the best size each platform shows without",
-   "compression; make no 4K (4vz)."
+   "Make media at the best size each platform shows without compression",
+   "(4vz)."
   ],
   "4df": [
    "Make one piece of content for all platforms; only the size",
@@ -1511,7 +1515,7 @@
    "Name the search service SEO and GEO, never \"AI search\"."
   ],
   "4ix": [
-   "Avoid the strict list of 12 template patterns: three-column grids,",
+   "Avoid the strict 12 template patterns: three-column grids,",
    "cookie-cutter heroes, alternating rows, boxed containers, default",
    "library looks."
   ],
@@ -1525,8 +1529,8 @@
    "or flat SaaS widgets; make the 3D scene the page."
   ],
   "4jg": [
-   "Follow the master web guide: 3D and motion, 60-30-10 colour,",
-   "spacing grid, editorial type, cursor and scroll craft."
+   "Follow the master web guide: 3D and motion, 60-30-10 colour, spacing",
+   "grid, editorial type, cursor and scroll craft."
   ],
   "4jh": [
    "Write copy like an editorial director: short headlines (2-4 words",
@@ -1536,9 +1540,8 @@
    "Follow the website designer manual in the packs, without GSAP."
   ],
   "4jq": [
-   "Run the website journey: intake, five concept pictures, client",
-   "picks one; ask everything that could cause a \"you missed this\"",
-   "first."
+   "Website journey: intake, five concept pictures, client picks one; ask",
+   "everything that could cause a \"you missed this\" first."
   ],
   "4jw": [
    "Make website concepts with Nano Banana 3 and refine the chosen",
@@ -1573,8 +1576,8 @@
    "set for where the pictures are used."
   ],
   "4kv": [
-   "Watermark the concept pictures shown to clients, smartly enough",
-   "that a simple removal tool fails; keep them undownloadable."
+   "Watermark concept pictures for clients so a simple removal tool fails;",
+   "keep them undownloadable."
   ],
   "4kw": [
    "Add AEO, AIO and SXO to SEO and GEO work."
@@ -1642,7 +1645,8 @@
    "Beat the filed logo and business-kit rivals in the work."
   ],
   "4nm": [
-   "Beat the filed social-media rivals in the work."
+   "Beat these social media rivals: feedbird.com, mixbloom.com,",
+   "lyfemarketing.com, 99dollarsocial.com, superside.com,"
   ],
   "4no": [
    "Give no credits or refunds on any service. Rounds of changes are as",
@@ -1657,8 +1661,8 @@
    "job and as our packages."
   ],
   "4nt": [
-   "Never make anything whose visuals fall below the reference list;",
-   "think like an expert, not a beginner."
+   "Never make anything with visuals below any of the whole reference",
+   "list: every rival and reference site the owner named."
   ],
   "4og": [
    "Make every piece make sense: each picture shows the business and",
@@ -1669,19 +1673,17 @@
    "every later step reads it from there."
   ],
   "4pi": [
-   "Ask the sector as an open question; never show the sector list;",
-   "never refuse an order for being outside it."
+   "Ask the sector as an open question; the intake agent never shows the",
+   "client a list of the sectors we cover (open, not fixed at 22)."
   ],
   "4pj": [
-   "Show licence and permit numbers as the client gives them, never",
-   "as a compliance claim."
+   "Show licence and permit numbers as given, never as a compliance claim."
   ],
   "4pu": [
    "Never translate a logo or wordmark into Arabic."
   ],
   "4px": [
-   "Share the brief and the onboarding study with every agent on the",
-   "order."
+   "Share the brief and onboarding study with every agent on the order."
   ],
   "4qg": [
    "Keep Arabic out of preview images; show the English side and set",
@@ -1708,8 +1710,8 @@
    "marketing agency in the UAE."
   ],
   "4qp": [
-   "Let no step of an order wait on a person from our side; make the",
-   "customer experience smoother."
+   "No step of an order waits on a person from our side; make the customer",
+   "experience smoother."
   ],
   "4qr": [
    "A website or a logo carries two revision rounds and no more. Tell the",
@@ -1744,8 +1746,8 @@
    "services to their own chat."
   ],
   "4rl": [
-   "Make corrections to the client's own facts (phone, address, staff",
-   "names, prices, hours) on request; they are no revision round."
+   "Correct the client's own facts (phone, address, staff names, prices,",
+   "hours) on request; never a revision round."
   ],
   "4rm": [
    "When 7 days pass after the last round with no approval, email the",
@@ -1772,8 +1774,8 @@
    "every common registrar and host."
   ],
   "4ry": [
-   "Approve a content piece automatically after 48 hours of silence;",
-   "email a preview link with a reminder."
+   "Email every content piece at once to the sign-up address with a",
+   "preview link; the client signs in to approve or comment."
   ],
   "4rz": [
    "Never sell, register or resell domains, or host; guide the client",
@@ -1784,17 +1786,16 @@
    "icons, motion) with strict enforcement."
   ],
   "4sf": [
-   "Follow the zero-tolerance artwork rules: no hand-coded SVG art, no",
-   "flat geometric art, no wireframe previews, no flat template cards."
+   "Zero-tolerance artwork rules: no hand-coded SVG art, flat geometric",
+   "art, wireframe previews or flat template cards."
   ],
   "4sn": [
-   "Match every capability a filed rival offers; there is nothing they",
-   "can do that we cannot."
+   "Match every capability a filed rival offers; nothing they can do is",
+   "beyond us."
   ],
   "4so": [
-   "The only exceptions to 4sn: selling domains or hosting, markets",
-   "outside the UAE, and UGC, influencer or shoots until talent",
-   "registers."
+   "Only exceptions to 4sn: domain or hosting sales, non-UAE markets, and",
+   "UGC, influencer or shoots until talent registers."
   ],
   "4sp": [
    "Serve UAE businesses of every size; never narrow our own audience",
@@ -1843,20 +1844,20 @@
    "with logos and handles, preset goals, then a package."
   ],
   "4ul": [
-   "Include scheduling and publishing through the connected accounts",
-   "in the social package; connecting is one click."
+   "The social package schedules and publishes through the connected",
+   "accounts; connecting is one click."
   ],
   "4um": [
-   "Make voiceover in any Arabic dialect the client names; ask, and do",
-   "not assume one."
+   "Make voiceover in any Arabic dialect the client names; never assume",
+   "one."
   ],
   "4un": [
-   "Run social as two separate services: (1) content creation and",
-   "scheduling (4uk, 4ul, 4um);"
+   "Social is two separate services: (1) content creation and scheduling",
+   "(4uk, 4ul, 4um);"
   ],
   "4uo": [
-   "Reply to comments and DMs in the ads service only, never in the",
-   "content service; both bill monthly, paid in full in advance."
+   "Reply to comments and DMs in the ads service only; both services bill",
+   "monthly, paid in full in advance."
   ],
   "4vf": [
    "Show the social packages' prices last on the order page, once the",
@@ -1885,21 +1886,19 @@
    "enough talent is registered; talent may sign up now."
   ],
   "4oh": [
-   "Make and judge every piece on all a creative director weighs:",
-   "hook and big idea, narrative arc, copy and story, as well as the",
-   "look."
+   "Make and judge every piece on all a creative director weighs: hook and",
+   "big idea, arc, copy, story and look."
   ],
   "4tq": [
-   "Hold every piece to perfection: work that is only fine or good",
-   "goes back with what to change and never counts as passed."
+   "Hold every piece to perfection: only fine or good goes back with what",
+   "to change and never passes."
   ],
   "4uc": [
    "Pass a judged piece only at 90 of 100 or more, in every service."
   ],
   "4lq": [
-   "The owner cannot list every question: run the intake as a real",
-   "conversation, asking whatever this business needs, beyond any",
-   "list."
+   "The owner cannot list every question: intake is a real conversation,",
+   "asking what this business needs beyond any list."
   ],
   "4pg": [
    "Never use a \"general\" sector: name the client's real sector and",
@@ -1918,17 +1917,17 @@
    "so the client or a print shop can change names later."
   ],
   "4pk": [
-   "Treat reference video reports as ways of thinking, never",
-   "templates: copy no reference's timeline, captions or wording.",
-   "Treat each client on its own."
+   "Reference video reports are ways of thinking, never templates: copy no",
+   "timeline, captions or wording; each client on its own."
   ],
   "4pa": [
    "Plan video only for Muse Video 2.0 and Happy Wan; there is no",
    "other video model and no fallback."
   ],
   "4pc": [
-   "Plan pictures only on Nano Banana 3, Flux 3.1 or Muse Image 2,",
-   "chosen by the kind of picture."
+   "Every other picture or video model is removed from code (adapters,",
+   "routing, prices, prompts), not just blocked; a test fails if one is",
+   "named."
   ],
   "4tj": [
    "Sell no ready-made or template sites: tailor every design to the",
@@ -1954,13 +1953,12 @@
    "Take and deliver client video files of at least 500 MB."
   ],
   "4wk": [
-   "Every repeat order knows the client's earlier work and results,",
-   "and never repeats an earlier idea, hook or visual."
+   "Every repeat order knows the client's earlier work and results; never",
+   "repeat an earlier idea, hook or visual."
   ],
   "4wl": [
-   "A trait that wins or loses becomes that client's lesson once it",
-   "holds over enough posts; client data never enters shared",
-   "knowledge."
+   "A trait that wins or loses becomes that client's lesson once it holds",
+   "over enough posts; client data never enters shared knowledge."
   ],
   "4wm": [
    "Social order: ask the first publishing day; show each piece on the",
@@ -1980,12 +1978,11 @@
   ],
   "4xa": [
    "After payment show the month plan (date, time, hook, caption,",
-   "hashtags) and every video script; make video only from an approved",
-   "script."
+   "hashtags) and video scripts; film only from an approved script."
   ],
   "4xb": [
-   "The first publishing day is at least 5 UAE working days after",
-   "payment; weekends and public holidays do not count."
+   "First publishing day: 5 or more UAE working days after payment;",
+   "weekends and public holidays do not count."
   ],
   "4xm": [
    "Outside social packages nothing waits on a clock or promises days:",
@@ -2004,8 +2001,8 @@
    "(light), so text meets 4.5:1."
   ],
   "4xr": [
-   "A home or company page concept carries the whole offer in the",
-   "brief; a feature of one product is never claimed for all."
+   "A home or company page concept carries the brief's whole offer; a",
+   "feature of one product is never claimed for all."
   ],
   "4xs": [
    "Every concept carries every item of the signed brief; a priority",
@@ -2016,8 +2013,8 @@
    "metaphor that suggests another sector is refused."
   ],
   "4yc": [
-   "Website concepts stay on the client's page; they select within the",
-   "day. No 5-minute lock; the build starts the moment they select."
+   "Website concepts stay on the client's page to select within the day;",
+   "no 5-minute lock; the build starts on selection."
   ],
   "4yg": [
    "Concept path: a one-page concept sheet, three writers draft short",
@@ -2036,9 +2033,8 @@
    "shown first, how offers are found); never follow them."
   ],
   "4yn": [
-   "Each step the flow records (brief, amendments, concepts, pick,",
-   "pictures, build, reviews, approvals) shows in the client's",
-   "dashboard."
+   "Show each recorded step (brief, amendments, concepts, pick, pictures,",
+   "build, reviews, approvals) in the client's dashboard"
   ],
   "4yy": [
    "Each product of a client has its own social set; no set mixes in",
@@ -2049,36 +2045,36 @@
    "platform maximum, a measured layout, access, safety, law."
   ],
   "4zb": [
-   "Start a piece from a real moment in the audience's day with",
-   "something at stake; open with a hook and leave a question."
+   "Start a piece from a real moment of the audience's day with something",
+   "at stake; open with a hook, leave a question."
   ],
   "4zd": [
-   "A piece speaks to the buyer: file who buys, what they use today,",
-   "what it costs them and what differs; no writer starts without it."
+   "A piece speaks to the buyer: file who buys, what they use today, its",
+   "cost, what differs; no writer starts without it."
   ],
   "4ze": [
-   "Ask every client who buys, what they use today and why they",
-   "differ; research the buyer and market too."
+   "Ask every client who buys, what they use today and why they differ;",
+   "research buyer and market too."
   ],
   "4zh": [
-   "A client's comment mends the piece and is kept as their standing",
-   "wish for all later work; an app fault becomes a check."
+   "A client's comment mends the piece and stays their standing wish for",
+   "all later work; app faults become checks."
   ],
   "4zi": [
-   "Whoever writes a picture or film prompt is handed the photography",
-   "and realism knowledge; generated-looking people are refused."
+   "Every picture or film prompt writer gets the photography and realism",
+   "knowledge; generated-looking people are refused."
   ],
   "4zj": [
    "People in pictures and films look as real as a filmed person; one",
    "that looks made never reaches the client."
   ],
   "4zk": [
-   "Make a person in steps: cast, accept plain reference views, keep",
-   "them on file, then make scenes and films from them."
+   "Make a person in steps: cast, accept plain reference views, keep them",
+   "on file, then make scenes and films from them."
   ],
   "4zl": [
-   "No seat works from its own guess where the pool holds a guide: the",
-   "guide is handed over and the work says which it followed."
+   "No seat guesses where the pool has a guide: hand it over; the work",
+   "says which it followed."
   ],
   "4zm": [
    "Pictures: Nano Banana 3, Flux 3.1 or Muse Image 2 by the kind of",
@@ -2089,53 +2085,52 @@
    "research the gap, record it and put it into the pool."
   ],
   "4zp": [
-   "What a client gives for one service (documents, links, products)",
-   "is read and handed to every service's seats for them."
+   "What a client gives one service (documents, links, products) is read",
+   "and handed to all their services' seats."
   ],
   "4zq": [
-   "Keep one client profile: documents, products, buyers, brand,",
-   "answers, comments, each with its source; every service reads it."
+   "One client profile (documents, products, buyers, brand, answers,",
+   "comments), each with source; every service reads it."
   ],
   "4zt": [
-   "Every seat call opens the guides of its step; work shown carries",
-   "the guides it was made and judged by, else it is not shown."
+   "Seat calls open their step's guides; shown work carries the guides",
+   "that made and judged it, else it is not shown."
   ],
   "4zx": [
    "Every step of a website order opens the guides of its own work;",
    "the site is called ready only when a replay shows it."
   ],
   "5ad": [
-   "Our seats make every design with guides open, generated pictures",
-   "and the creative director's pass; no cheap drawn-in-code art."
+   "Our seats make every design with guides open, generated pictures and",
+   "the creative director's pass; no cheap code-drawn art."
   ],
   "5af": [
-   "Each site at least matches its sector's reference sites: depth by one of",
-   "the three ways of 5bb, directed camera, light, movement and sound."
+   "Each site at least matches its sector's reference sites: one of 5bb's",
+   "three depths, directed camera, light, movement, sound."
   ],
   "5ag": [
    "Every website call that plans, makes or judges opens the reference",
-   "study and says how it met it; below it is refused."
+   "study and says how it met it, or is refused."
   ],
   "5ah": [
    "Where a pool line conflicts with the website study, the study",
    "wins, speed or size limits the references would fail included."
   ],
   "5ai": [
-   "Motion of every kind (logo, graphics, scroll, 3D, clips) shows 30",
-   "to 60 new frames a second; a cinematic film runs at 24."
+   "All motion (logo, graphics, scroll, 3D, app, clips, drawn characters,",
+   "GIFs) runs 30 to 60 new frames a second; a cinematic film 24."
   ],
   "5ap": [
-   "Anything taken into the work is free for commercial use: no",
-   "unlicensed sample pack, font, model weights or named person's",
-   "style."
+   "All used in the work is free for commercial use: no unlicensed sample",
+   "pack, font, model weights or named person's style."
   ],
   "5ar": [
    "Every film meets the bar of the reference films for quality,",
    "editing, VFX and sound; they are studied, never copied."
   ],
   "5as": [
-   "A person in a film passes when an ordinary viewer does not notice",
-   "AI: face, skin, eyes, hands, movement, acting and voice."
+   "A person in a film passes when an ordinary viewer does not notice AI:",
+   "face, skin, eyes, hands, movement, acting, voice."
   ],
   "5at": [
    "Before any film request: story, look, storyboard, cast, clothes,",
@@ -2146,20 +2141,20 @@
    "kept side-by-side results, else test both on that shot."
   ],
   "5aw": [
-   "No paid film or picture is made with a model whose maker's guide",
-   "is not fully recorded and handed to the call."
+   "No paid film or picture with a model whose maker's guide is not fully",
+   "recorded and handed to the call."
   ],
   "5ax": [
-   "A film starts with a beat sheet, then blocking for space and",
-   "camera, character sheets, key pictures, shots, finishing."
+   "A film starts with a beat sheet, blocking for space and camera,",
+   "character sheets, key pictures, shots, finishing."
   ],
   "5ay": [
-   "Films are made and delivered in 1080p and 720p only: no 4K",
-   "request, enlargement or export until that changes."
+   "Films are made and delivered in 1080p and 720p only: no 4K request,",
+   "enlargement or export until that changes."
   ],
   "4e": [
-   "Edit every film as a senior editor: story and pacing, clean mixed",
-   "audio, matched colour, titles and captions, right delivery format."
+   "Edit every film as a senior: story and pacing, clean audio, matched",
+   "colour, titles, captions, right format; cut so the story lands."
   ],
   "4j": [
    "Nothing unused carries over to the next month."
@@ -2173,21 +2168,20 @@
    "world publish it? If not, it is not good enough."
   ],
   "4ae": [
-   "Judge render quality and smoothness, not only the subject; use",
-   "code tools (Three.js, Blender, shaders) where they beat a video",
-   "model."
+   "Judge render quality and smoothness too; use code tools (Three.js,",
+   "Blender, shaders) where they beat video models."
   ],
   "4az": [
    "Set up Meta campaigns fully, as a senior Meta expert would, with",
    "audience and settings chosen wisely, never just a daily budget."
   ],
   "4bl": [
-   "Read the client's whole site, not only the landing page, and the",
-   "social links in its footer; name the top five competitors."
+   "Read the client's whole site and footer social links; name the top",
+   "five competitors."
   ],
   "4cq": [
-   "Where no real person is available, an AI character may fill the",
-   "role; the client knows it is one."
+   "Where no real person is available, an AI character may fill the role;",
+   "the client knows."
   ],
   "4da": [
    "Show the client's real product as their site shows it, and keep",
@@ -2206,23 +2200,23 @@
   ],
   "4en": [
    "Master conversion UX, type scales, 8-point spacing, accessibility,",
-   "scroll choreography, interactive 3D and design tokens."
+   "scroll, 3D and design tokens."
   ],
   "4eo": [
    "A website we build is stronger and more capable than Lovable,",
    "Figma and Wix combined; we build websites only."
   ],
   "4ey": [
-   "Plan each film as a director and director of photography would:",
-   "camera and lens language, coverage, takes and deliverables."
+   "Plan each film as a director and DoP would: camera and lens language,",
+   "coverage, takes, deliverables."
   ],
   "4gj": [
-   "Send people to the client's WhatsApp or booking link, the right",
-   "one on each reel, but never answer those chats."
+   "Send people to the client's WhatsApp or booking link, the right one",
+   "per reel; never answer those chats."
   ],
   "4gk": [
-   "Clinics, finance, food and education are served: ask for the one",
-   "sector permit or ad approval that settles it, then carry on."
+   "Serve clinics, finance, food, education: ask for the one sector permit",
+   "or ad approval that settles it, carry on."
   ],
   "4gl": [
    "Check and set up the client's profile and settings, then run",
@@ -2243,15 +2237,15 @@
   ],
   "4gw": [
    "Know the whole range of motion; use fonts free for commercial use;",
-   "check spacing, widths and the phone view of every piece."
+   "check every piece's spacing, widths, phone view."
   ],
   "4he": [
    "Before any proposal, study the client's site and accounts (last 30",
    "posts, what it sells, past strategy)."
   ],
   "4hl": [
-   "Nothing in a piece is random: script, picture, caption and",
-   "hashtags each have a reason; every piece hooks and aims to spread."
+   "Nothing in a piece is random: script, picture, caption, hashtags each",
+   "have a reason; every piece hooks and aims to spread."
   ],
   "4ho": [
    "Offer no WhatsApp marketing for now; Meta's message fees are the",
@@ -2309,11 +2303,11 @@
    "code-measured figures, never from frames cut out of it."
   ],
   "4os": [
-   "A video description is 300 words or more, plus 150 per 10 s after",
-   "20 s: no timeline gap over 2 s, every section filled."
+   "A video description is 300 words or more, plus 150 per 10 s after 20",
+   "s; no timeline gap over 2 s; every section filled."
   ],
   "4oy": [
-   "Write each video's note as a sheet: opening and end frame, style,",
+   "Write each video note as a sheet: opening and end frame, style,",
    "time-coded action, camera and lens, type and assets, sound."
   ],
   "4oz": [
@@ -2321,12 +2315,12 @@
    "talent, performance, camera, timed action and speech, audio."
   ],
   "4pb": [
-   "Video models make live-action, UGC, cinematic and multi-shot work;",
-   "vector, UI and walkthrough motion is built with code tools."
+   "Video models make live-action, UGC, cinematic, multi-shot work; code",
+   "tools build vector, UI, walkthrough motion."
   ],
   "4se": [
-   "If a viewer would guess it was made by AI in two minutes, remake",
-   "it: every design has a premium feel."
+   "If a viewer would guess AI made it in two minutes, remake it: every",
+   "design feels premium."
   ],
   "4sl": [
    "Beat the rivals of the service in every aspect."
@@ -2336,8 +2330,8 @@
    "passes and the maker carried every rule that binds it."
   ],
   "4ty": [
-   "Every generation, of any kind: open the service's pool, make, have",
-   "it reviewed, apply the changes, then make the final version."
+   "Every generation, any kind, runs one loop in code: open the pool,",
+   "make, review, apply changes, make the final version."
   ],
   "4vc": [
    "A reviewer or judge of a piece holds the same knowledge as its",
@@ -2359,170 +2353,162 @@
    "real footage yet; try relighting as a Muse regeneration."
   ],
   "4aw": [
-   "Before planning, read the client's company profile, trade licence",
-   "and website, and study competitors' content to lead the way."
+   "Before planning, read the client's profile, trade licence, website;",
+   "study competitors' content to lead."
   ],
   "4ba": [
    "The rival study is for our own work: aim to be better than rivals,",
    "never copy them."
   ],
   "4bc": [
-   "Compare like with like: rivals share the client's speciality and",
-   "grade (pizza with pizza, new cars not used), never just the",
-   "sector."
+   "Compare like with like: rivals share speciality and grade (pizza with",
+   "pizza, new cars not used), not just the sector."
   ],
   "4bh": [
-   "Show the client what they get as totals by type (say 3 UGC videos",
-   "of 30 s), never model or tool names."
+   "Show the client totals by type (say 3 UGC videos of 30 s), never model",
+   "or tool names."
   ],
   "5ba": [
    "Each social piece carries one free round of changes, told to the",
    "client up front. Silence still approves it after 48 hours (4ry)."
   ],
   "5bb": [
-   "Pure black is free to use in any piece. A brand website carries",
-   "live 3D, film or 3D made in advance: pick one."
+   "Pure black is free in any piece. A brand website carries live 3D, film",
+   "or 3D made in advance from real models: pick one."
   ],
   "5bc": [
-   "What the owner has refused is blocked. Never use it and never look",
-   "for a way round the block: choose an allowed way or report it."
+   "What the owner refused is blocked: never use it or seek a way round;",
+   "choose an allowed way or report it."
   ],
   "5bd": [
-   "Code may make lettering only (a letter logo, monogram, headline,",
-   "moving or 3D type), at top craft: a name merely typed in a font",
-   "fails."
+   "Code makes lettering only (letter logo, monogram, headline, moving or",
+   "3D type), at top craft: a name merely typed fails."
   ],
   "5be": [
    "A logo symbol is generated by our picture models from a written",
    "idea, with no letters in it."
   ],
   "5bf": [
-   "Every order of every service asks the client which language or",
-   "languages, and which dialect if he wants one, before work",
-   "starts."
+   "Every order of every service asks the client's language or languages,",
+   "and dialect if he wants one, before work starts."
   ],
   "5bq": [
-   "An agent writes every picture prompt from the maker's guide, and",
-   "it is reviewed, before the picture is paid. Code never writes it."
+   "An agent writes each picture prompt from the maker's guide, reviewed",
+   "before paying. The pick of 5bp waits until he has seen them."
   ],
   "5br": [
-   "The rule check is an agent reading the whole pool section by",
-   "meaning. One word found by code never drops a draft."
+   "Rule check: an agent reads by meaning; a word found by code is a note,",
+   "never a reason to drop. A mend is for every client, never one case."
   ],
   "5bs": [
-   "A product's screen must show a stranger what it does, never a bare",
-   "crop; a site concept names what the visitor does and what moves."
+   "An agent picks a product's screen so a stranger knows what it does,",
+   "never a bare crop; a site concept names what visitors do and what",
+   "moves."
   ],
   "5bu": [
-   "After the client's pick never ask or wait for their ideas: decide",
-   "from the brief, the pick and the pool, and record the reason."
+   "After the client's pick never ask or wait for their ideas: a named",
+   "agent decides from brief, pick and pool, reason on record."
   ],
   "5bv": [
-   "Get the client's real material before concepts (an app: its real",
-   "screens): ask, or capture public pages with a yes; never invent."
+   "Before concepts get the client's real material (an app: real screens):",
+   "ask, or capture public pages with a yes; never invent."
   ],
   "5bw": [
-   "Work out what to ask from what the finished work needs, for this",
-   "client; look first; done when a stranger has nothing to guess."
+   "Work out what to ask from what the finished work and later steps need,",
+   "for this client, never from a list by kind of business."
   ],
   "5bx": [
-   "No payment page while a later step would have to guess something",
-   "only the client knows; the agent plans its talk before it starts."
+   "No payment page while a later step would have to guess something only",
+   "the client knows; plan the talk before it starts."
   ],
   "5by": [
-   "The interview is an open conversation led by the agent: no stages,",
-   "fixed order or script; it ends when the agent is sure it can build."
+   "The interview is an open talk led by the agent: no stages, fixed order",
+   "or script; it ends when the agent is sure it can build."
   ],
   "5bz": [
    "A client's chat is never silent: a sign shows what is truly being",
-   "done, and the agent speaks again within 3 minutes."
+   "done; the agent speaks again within 3 minutes."
   ],
   "5ca": [
    "Every selling price is 0, meaning not set yet, until the builds are",
    "finished and the owner names it from real costs."
+  ],
+  "5cb": [
+   "An opening that is entered ends on that product's own full page: what",
+   "it is, who it is for, what it does, what to do next."
   ]
  },
  "more": {
   "4nt": [
    [
-    "The floor is the whole reference list, not three sites: every rival",
-    "and reference site the owner has named, grouped by the kind of work."
+    "Visual pieces (page, concept, logo, card, post, story, ad, report,",
+    "deck, guide, email) are judged beside their kind's references,"
    ],
    [
-    "Every visual piece we make is judged beside the references of its",
-    "kind and must be at or above every one of them."
+    "grouped by kind of work: at or above every one, every point at least",
+    "the best reference (4mg rules);"
    ],
    [
-    "Every point at least the best reference; aesthetics, usability and",
-    "originality above it by the margin (4mg)."
+    "aesthetics, usability and originality above it by the margin."
    ],
    [
-    "Nothing visual is shown to the owner or a client, or delivered,",
-    "without a passing verdict; this holds for the lead too."
+    "Nothing visual is shown or delivered, to owner or client, without a",
+    "passing verdict; the lead too."
    ],
    [
-    "Who makes or reviews visual work thinks as the senior practitioner",
-    "the references show: name the references before you start."
+    "Think as the senior the references show, not like beginners now: name",
+    "them first, compare drafts before hand-off."
    ],
    [
-    "Compare your draft to the references before hand-off; reject your",
-    "own beginner work: plain lists, default type, stock layouts."
-   ],
-   [
-    "Beginner work is also: no imagery, weak hierarchy."
+    "Reject beginner work: plain lists, default type, stock layouts, no",
+    "imagery, weak hierarchy."
    ]
   ],
   "4ty": [
    [
-    "One loop in code: (1) the seat opens its service's pool segments",
-    "(4tt-4tx) and the call carries them."
+    "(1) The seat opens its service's pool segments (4tt-4tx); the call",
+    "carries them."
    ],
    [
-    "(2) Sonnet writes the draft, or for media the full plan and prompt",
-    "the media model renders from, then the render."
+    "(2) Sonnet writes the draft, or for media the full plan and prompt the",
+    "model renders from, then the render."
    ],
    [
-    "(3) Opus reviews the draft or render against the same segments and",
-    "returns a list of adjustments; (4) Sonnet applies every one."
+    "(3) Opus reviews against the same segments and lists adjustments; (4)",
+    "Sonnet applies every one."
    ],
    [
-    "(5) The final version is made from the adjusted draft or plan. No",
-    "step can be skipped."
-   ],
-   [
-    "A generation that did not pass all five is refused and not",
-    "delivered; the pre-make gate (4tp) runs before any spend."
+    "(5) The final is made from the adjusted draft or plan. No step is",
+    "skipped, else it is refused; the pre-make gate (4tp) runs before",
+    "spend."
    ]
   ],
   "4ul": [
    [
-    "Share every piece, post or reel, also as a story, on every",
-    "platform that has stories."
+    "Share every piece, post or reel, also as a story wherever stories",
+    "exist."
    ],
    [
-    "Brief as an open conversation like a real agency briefing, not a",
-    "fixed list; study the client's pages visually, as a visitor",
-    "would."
+    "Brief as an open talk like a real agency, not a fixed list; study the",
+    "client's pages visually."
    ],
    [
-    "Ask about the client's own photos and material, music (none, no",
-    "lyrics, calm, other) and voiceover (male or female, language,",
-    "Arabic dialect)."
+    "Ask about their photos and material, music (none, no lyrics, calm,",
+    "other), voiceover (male or female, language, Arabic dialect)."
    ]
   ],
   "4um": [
    [
-    "Be ready for any briefing scenario beyond the examples given;",
-    "add your own questions where the business needs them."
+    "Be ready for any briefing scenario; add your own questions where the",
+    "business needs them."
    ],
    [
-    "File a profile study of the client's posts and reels like a",
-    "reference study; set the bar above the client's page and every",
-    "competitor."
+    "File a study of the client's posts and reels like a reference study;",
+    "set the bar above their page and every competitor."
    ],
    [
-    "Read public profiles our own way first; use ScrapeCreators only if",
-    "that fails."
+    "Read public profiles our own way first; ScrapeCreators only if that",
+    "fails."
    ]
   ],
   "4uk": [
@@ -2536,36 +2522,28 @@
   ],
   "4ry": [
    [
-    "Email every content piece to the sign-up address with its",
-    "preview link at once; the client signs in to approve or comment."
+    "48 hours of silence approves a social post; remind within them.",
+    "Publish only once approved; plan slots for that."
    ],
    [
-    "Publish a piece only once approved: by the client, or by 48",
-    "hours of silence after its preview email; plan slots to allow",
-    "that."
-   ],
-   [
-    "One free round of changes on each social piece (5ba)."
+    "One free change round a social piece (5ba)."
    ]
   ],
   "4bq": [
    [
-    "Still ask: prices or offers? Leads to WhatsApp or platform",
-    "messages? Which emirate or all UAE?"
-   ],
-   [
-    "And ask who replies to messages and comments: the agency or the",
-    "client."
+    "Still ask: prices or offers? Leads to WhatsApp or platform messages?",
+    "Which emirate or all UAE? Who answers messages and comments, us or the",
+    "client?"
    ]
   ],
   "4pj": [
    [
-    "Before any building starts, show the deliverable list and wait",
-    "for the client's \"Confirmed\"."
+    "Before building, show the deliverable list and wait for the client's",
+    "\"Confirmed\"."
    ],
    [
-    "Offer three style directions when the client names no sites they",
-    "love; flag missing assets and say what will stand in."
+    "Offer three style directions if they name no sites; flag missing",
+    "assets and what stands in."
    ]
   ],
   "4rg": [
@@ -2576,20 +2554,8 @@
   ],
   "4n": [
    [
-    "In the ad manager choose the campaign type and set every",
-    "parameter: audiences, placements, bids, schedules and tracking."
-   ]
-  ],
-  "4ax": [
-   [
-    "Take the five biggest of the client's field in the same city as",
-    "the competitors; plan to beat what they publish."
-   ]
-  ],
-  "4ao": [
-   [
-    "Make content people would watch and share: every piece needs its",
-    "reason to be watched, not just a picture of the business."
+    "Choose the campaign type and set every parameter: audiences,",
+    "placements, bids, schedules, tracking."
    ]
   ],
   "4hn": [
@@ -2721,16 +2687,14 @@
   ],
   "4cp": [
    [
-    "The 25 Instagram references span sportswear, tech, cars, coffee,",
-    "food, real estate, law, jewellery, fitness, venues, travel,",
-    "designers and an agency."
+    "They span sportswear, tech, cars, coffee, food, real estate, law,",
+    "jewellery, fitness, venues, travel, designers, an agency."
    ]
   ],
   "4dc": [
    [
-    "Reach the best of each social network's requirement so media",
-    "avoids compression: 4K uploaded to most networks is compressed",
-    "back down, so wasted money."
+    "Meet each network's requirement: 4K uploaded is compressed back down,",
+    "so wasted money."
    ]
   ],
   "4gi": [
@@ -2757,25 +2721,23 @@
   ],
   "4lq": [
    [
-    "Same capabilities as the owner's chat with the lead, and better:",
-    "the agent holds all our knowledge and guidelines."
+    "Be as capable as the owner's chat with the lead, and better: you hold",
+    "all our knowledge and guidelines."
    ]
   ],
   "4mt": [
    [
-    "Do not copy the reference websites and just change the colours and",
-    "logo to the client's; we want to raise the agents' standards."
+    "Never copy reference websites with the client's colours and logo",
+    "swapped in; we want to raise the agents' standards."
    ]
   ],
   "4nm": [
    [
-    "Beat these social media rivals: feedbird.com, mixbloom.com,",
-    "lyfemarketing.com, 99dollarsocial.com, superside.com,",
-    "vaynermedia.com, wearesocial.com,"
+    "vaynermedia.com, wearesocial.com, jellyfish.com, monks.com,",
+    "whalar.com, viralnation.com, ignitesocialmedia.com,"
    ],
    [
-    "jellyfish.com, monks.com, whalar.com, viralnation.com,",
-    "ignitesocialmedia.com, ogilvy.com, edelman.com."
+    "ogilvy.com, edelman.com."
    ]
   ],
   "4nr": [
@@ -2805,12 +2767,6 @@
     ]
    }
   ],
-  "4pi": [
-   [
-    "The intake agent never shows the client a list of the sectors we",
-    "cover; the list is open, not fixed at 22."
-   ]
-  ],
   "4pu": [
    [
     "The owner has never seen \"Nike\" written in Arabic."
@@ -2826,8 +2782,8 @@
      "ugc-photo-video"
     ],
     "text": [
-     "Every such step (operator, owner, lead, managing director) goes to",
-     "an agent or the code, with a fallback when it fails."
+     "Each such step (operator, owner, lead, managing director) goes to an",
+     "agent or code, with a fallback when it fails."
     ]
    }
   ],
@@ -2857,8 +2813,8 @@
     ],
     "text": [
      "Every seat (intake, strategy, writing, pictures, design, build,",
-     "review, approval, judging, account, support) carries the same rule",
-     "set, not a per-role slice,"
+     "review, approval, judging, account, support) gets it, not a per-role",
+     "slice,"
     ]
    },
    {
@@ -2870,7 +2826,7 @@
      "ugc-photo-video"
     ],
     "text": [
-     "and the same signed brief with its amendments."
+     "with the same signed brief and amendments."
     ]
    }
   ],
@@ -2909,16 +2865,14 @@
      "ugc-photo-video"
     ],
     "text": [
-     "The creative director's review (Opus seat) holds every piece to",
-     "perfection."
+     "The creative director's review (Opus seat) holds every piece to that."
     ]
    }
   ],
   "4un": [
    [
     "(2) paid ads campaign management only, on every ad platform (Meta,",
-    "TikTok and the rest), with full access through official",
-    "connections."
+    "TikTok, the rest), full access by official connections."
    ]
   ],
   "4vf": [
@@ -2940,7 +2894,7 @@
     ],
     "text": [
      "Inline SVG only for 16-24 px one-colour UI icons at 1.25 px; no",
-     "flat geometric or Corporate Memphis art,"
+     "Corporate Memphis art, no flat beige cards."
     ]
    },
    {
@@ -2949,18 +2903,8 @@
      "social-campaigns"
     ],
     "text": [
-     "wireframe-block previews or flat beige template cards."
-    ]
-   },
-   {
-    "services": [
-     "logo-and-identity",
-     "social-campaigns"
-    ],
-    "text": [
-     "Previews: studio-lit editorial photographs or photoreal 3D",
-     "renders; site previews live styled frames with real type and",
-     "assets;"
+     "Previews: studio-lit editorial photos or photoreal 3D renders; site",
+     "previews live styled frames with real type and assets;"
     ]
    },
    {
@@ -2978,8 +2922,8 @@
      "social-campaigns"
     ],
     "text": [
-     "Self-audit before UI ships: delete SVG over 28 px and solid",
-     "decorative divs;"
+     "Self-audit before UI ships: delete SVG over 28 px and solid decorative",
+     "divs; flat light cards become dark obsidian glass"
     ]
    },
    {
@@ -2988,8 +2932,7 @@
      "social-campaigns"
     ],
     "text": [
-     "turn flat light cards into dark obsidian glass (08080A void, heavy",
-     "backdrop blur, 0.5 px hairlines)."
+     "(08080A void, heavy backdrop blur, 0.5 px hairlines)."
     ]
    }
   ],
@@ -3002,8 +2945,8 @@
      "ugc-photo-video"
     ],
     "text": [
-     "Every agent shares the same knowledge, access and brief; the",
-     "difference is that the creative director is on Opus."
+     "Every agent shares the same knowledge, access and brief; only the",
+     "creative director is on Opus."
     ]
    },
    {
@@ -3014,9 +2957,8 @@
      "ugc-photo-video"
     ],
     "text": [
-     "Every agent call on an order (council, maker, reviewer, bench,",
-     "judge, each flow step) gets the same order context, built by one",
-     "function:"
+     "Every call on an order (council, maker, reviewer, bench, judge, flow",
+     "step) gets one order context from one function:"
     ]
    },
    {
@@ -3077,9 +3019,8 @@
      "social-content"
     ],
     "text": [
-     "For each launch service, list every capability each filed rival",
-     "offers (read from their public pages, with the source) and match",
-     "it to ours."
+     "Per launch service, list every capability each filed rival offers",
+     "(public pages, with source) and match it."
     ]
    }
   ],
@@ -3112,30 +3053,6 @@
     ]
    }
   ],
-  "4pc": [
-   {
-    "services": [
-     "logo-and-identity",
-     "social-campaigns",
-     "ugc-photo-video"
-    ],
-    "text": [
-     "Every other picture or video model is removed from code (adapters,",
-     "routing, prices, prompts), not just blocked."
-    ]
-   },
-   {
-    "services": [
-     "logo-and-identity",
-     "social-campaigns",
-     "ugc-photo-video"
-    ],
-    "text": [
-     "A test fails if a model off the two lists is named in a generation",
-     "path."
-    ]
-   }
-  ],
   "4vz": [
    {
     "services": [
@@ -3149,26 +3066,14 @@
    }
   ],
   "4wk": [
-   {
-    "services": [
-     "social-content",
-     "social-campaigns"
-    ],
-    "text": [
-     "Each period states the figures to beat; the client's dashboard",
-     "compares it with the previous one."
-    ]
-   },
-   {
-    "services": [
-     "social-content",
-     "social-campaigns"
-    ],
-    "text": [
-     "When a period runs behind the last, plan a fix before it ends; the",
-     "report says plainly what fell and why."
-    ]
-   }
+   [
+    "Each period states the figures to beat; the dashboard compares it with",
+    "the previous one."
+   ],
+   [
+    "A period running behind gets a planned fix before it ends; the report",
+    "says plainly what fell and why."
+   ]
   ],
   "4wm": [
    [
@@ -3184,27 +3089,26 @@
   ],
   "4xa": [
    [
-    "The client has 2 UAE working days to approve or edit a script;",
-    "unanswered counts as approved. Statics and carousels need no",
-    "script step."
+    "Scripts: 2 UAE working days to approve or edit, then count as",
+    "approved. Statics and carousels need none."
    ],
    [
-    "Never date a video before its script deadline, its making and the",
-    "client's review; statics and carousels fill the first days."
+    "Date no video before its script deadline, making and review; statics",
+    "and carousels fill the first days."
    ]
   ],
   "4xm": [
    [
-    "Show the client a live progress bar: current step, steps done,",
-    "time left from measured step times."
+    "Show a live progress bar: current step, steps done, time left from",
+    "measured step times."
    ],
    {
     "services": [
      "website"
     ],
     "text": [
-     "Aim to finish a website 30 to 60 minutes after the concept is",
-     "approved; flag a slower run."
+     "Aim to finish a website 30 to 60 minutes after concept approval; flag",
+     "a slower run."
     ]
    }
   ],
@@ -3222,8 +3126,8 @@
   ],
   "4xt": [
    [
-    "Before concepts, study how leaders of the client's own sector",
-    "present that offer; each concept names the patterns it builds on."
+    "Before concepts, study how the client's sector leaders present that",
+    "offer; each concept names the patterns it builds on."
    ],
    {
     "services": [
@@ -3265,8 +3169,8 @@
   ],
   "4yn": [
    [
-    "It is a dated timeline in their language from the order's records,",
-    "never typed by hand; costs, seat names and review notes stay",
+    "Show it as a dated timeline in their language from the order's",
+    "records, never typed by hand; costs, seats, review notes stay",
     "internal."
    ]
   ],
@@ -3281,19 +3185,13 @@
   ],
   "4zb": [
    [
-    "Every object in the picture belongs to that moment and none stands",
-    "for something else."
+    "Every object in the picture belongs to that moment; none stands for",
+    "something else."
    ],
-   {
-    "services": [
-     "social-content",
-     "social-campaigns"
-    ],
-    "text": [
-     "A carousel tells a story in scenes, a product screen only as",
-     "proof; a stranger understands it from the cover."
-    ]
-   }
+   [
+    "A carousel tells a story in scenes, a product screen only as proof; a",
+    "stranger gets it from the cover."
+   ]
   ],
   "4zd": [
    {
@@ -3303,15 +3201,15 @@
      "ugc-photo-video"
     ],
     "text": [
-     "A reader in the buyer's place checks that the piece makes them see",
-     "the difference, before a picture is paid for."
+     "A reader in the buyer's place checks it shows the difference, before a",
+     "picture is paid for."
     ]
    }
   ],
   "4ze": [
    [
-    "Show the client is stronger in a catchy way, never a feature list;",
-    "each strength rests on their answer or a source; name no rival."
+    "Show the client is stronger, catchily, never a feature list; strengths",
+    "rest on their answer or a source; name no rival."
    ]
   ],
   "4zh": [
@@ -3328,22 +3226,14 @@
   ],
   "4zk": [
    [
-    "No scene of a person is made without an accepted person on file;",
-    "follow the written picture and film guides."
+    "No scene of a person without an accepted person on file; follow the",
+    "written guides."
    ]
   ],
   "4zm": [
-   {
-    "services": [
-     "website",
-     "social-content",
-     "social-campaigns",
-     "ugc-photo-video"
-    ],
-    "text": [
-     "Films are made only on Muse Video 2 or Happy Wan."
-    ]
-   }
+   [
+    "Films are made only on Muse Video 2 and Happy Wan."
+   ]
   ],
   "5ad": [
    {
@@ -3366,22 +3256,22 @@
   ],
   "5af": [
    [
-    "Objects in 3D are real models with real materials and light, never",
-    "simple shapes."
+    "3D objects are real models with real materials and light, never simple",
+    "shapes."
    ],
    [
-    "Compare the finished site with the references side by side before",
+    "Compare the finished site side by side with the references before",
     "anyone sees it; they are studied, never copied."
    ],
    [
-    "Each concept says how it reaches the references; an unlisted",
-    "sector takes the nearest one."
+    "Each concept says how it reaches the references; an unlisted sector",
+    "takes the nearest."
    ]
   ],
   "5ag": [
    [
-    "Order: the study, then the client's brief, then media generated",
-    "for that brief, then the build."
+    "Order: study, client's brief, media generated for that brief, then",
+    "build."
    ]
   ],
   "5ai": [
@@ -3393,9 +3283,8 @@
      "ugc-photo-video"
     ],
     "text": [
-     "Keep Instagram limits: 23 to 60 frames, 9:16 advised, up to 1920",
-     "wide, 25 Mbps, 3 seconds to 15 minutes, 300 MB; story 60 s, 100",
-     "MB."
+     "Instagram limits: 23 to 60 frames, 9:16 advised, up to 1920 wide, 25",
+     "Mbps, 3 s to 15 min, 300 MB; story 60 s, 100 MB."
     ]
    },
    {
@@ -3406,8 +3295,8 @@
      "ugc-photo-video"
     ],
     "text": [
-     "A low frame rate is fixed by true in-between frames, never",
-     "repeats, or the take is refused; measure the finished file."
+     "Fix a low frame rate with true in-between frames, never repeats, or",
+     "refuse the take; measure the finished file."
     ]
    },
    {
@@ -3415,20 +3304,16 @@
      "website"
     ],
     "text": [
-     "A real-time scene under 30 on a phone is made lighter until it",
-     "holds."
+     "A real-time scene under 30 on a phone is made lighter until it holds."
     ]
    },
    [
-    "24 to 60 applies to all movement: cinematic film 24, else 30 to",
-    "60, drawn characters and GIFs too; prefer MP4 to GIF. A TV sheet",
-    "wins for its file."
+    "Prefer MP4 to GIF; a TV sheet wins for its file."
    ]
   ],
   "5as": [
    [
-    "The same person in every shot; a larger size is no answer to",
-    "realism."
+    "Same person in every shot; a larger size is no answer to realism."
    ]
   ],
   "5av": [
@@ -3438,37 +3323,36 @@
   ],
   "5ax": [
    [
-    "One film has one shape, set by its platform, from the blocking on;",
-    "crop every reference to it first."
+    "One film, one shape, set by its platform from blocking on; crop",
+    "references to it first."
    ],
    [
-    "Sheet each character from several angles; name every reference",
-    "with its job: camera, first frame and light, face."
+    "Sheet characters from several angles; name each reference's job:",
+    "camera, first frame and light, face."
    ],
    [
-    "Test movement cheaply first; write shots by the clock with camera,",
-    "lens, sound and speech each on its own; no praise words."
+    "Test movement cheaply first; write shots by the clock: camera, lens,",
+    "sound, speech apart; no praise words."
    ],
    [
-    "One big action or camera move a beat; keep the line, eyelines and",
-    "light; vary shot lengths; one colour look and film grain."
+    "One big action or camera move a beat; keep line, eyelines, light; vary",
+    "shot lengths; one colour look and film grain."
    ],
    [
-    "Finish: trim 3 to 6 frames off both ends, cut on movement, sound",
-    "leads or trails by about 1 s, voices share one room."
+    "Finish: trim 3 to 6 frames off both ends, cut on movement, sound leads",
+    "or trails about 1 s, voices share one room."
    ],
    [
-    "Exact words, cards and titles are set in type or by code, never by",
-    "a picture or film model; use licensed fonts."
+    "Exact words, cards, titles are set in type or code, never by picture",
+    "or film model; licensed fonts."
    ],
    [
-    "Never space out Arabic letters; use American cinema marks only",
-    "when true of the client's film."
+    "Never space out Arabic letters; American cinema marks only if true of",
+    "the client's film."
    ],
    [
-    "Pick the film model per shot from kept results; where they do not",
-    "settle it, one small costed test of the exact movement, never",
-    "delivered."
+    "Choose the film model per shot from kept results, else one small",
+    "costed test of the exact movement, never delivered."
    ]
   ],
   "4jh": [
@@ -3484,8 +3368,8 @@
   ],
   "4xb": [
    [
-    "Inside it: plan and scripts at once, 2 working days to approve,",
-    "then videos, then the client's review before the first day."
+    "Inside it: plan and scripts at once, 2 working days to approve, then",
+    "videos, then client review."
    ]
   ],
   "4xq": [
@@ -3510,21 +3394,20 @@
   ],
   "5aw": [
    [
-    "Each allowed model has a record of each page of its maker's guide;",
-    "each advice is in our guide or left out with a reason."
+    "Record each page of each allowed model's guide; each advice is in our",
+    "guide or left out with a reason."
    ]
   ],
   "4e": [
    [
-    "Catch jump cuts, audio pops, typos and colour mismatches before",
-    "delivery; cut to make the story land."
+    "Before delivery catch jump cuts, audio pops, typos and colour",
+    "mismatches."
    ]
   ],
   "4bl": [
    [
-    "Keep client reports short and commercial; options cover more",
-    "platforms than LinkedIn and Instagram, stories and variety",
-    "included."
+    "Client reports are short and commercial; options cover more than",
+    "LinkedIn and Instagram, stories and variety included."
    ]
   ],
   "4en": [
@@ -3539,8 +3422,8 @@
   ],
   "4gj": [
    [
-    "Only the ads service replies to comments, when the client says",
-    "yes, within confirmed details; a general comment needs no reply."
+    "Only the ads service replies to comments, on the client's yes, within",
+    "confirmed details; general comments need none."
    ],
    [
     "The dashboard shows each service on its own, with its own chat and",
@@ -3555,20 +3438,18 @@
   ],
   "4he": [
    [
-    "Every agent the service needs takes part before the proposal."
-   ],
-   [
-    "Any business comes in through the chat and picks a service."
+    "All agents the service needs join before the proposal; any business",
+    "enters by the chat and picks a service."
    ]
   ],
   "4hl": [
    [
-    "Study the top five of the sector, Dubai as the bar: who leads,",
-    "why, their content and hooks, and how our client does better."
+    "Study the sector's top five, Dubai the bar: who leads, why, content,",
+    "hooks, how our client does better."
    ],
    [
-    "Where the emirate changes the work (legal offices and their",
-    "courts), study the top five in each emirate."
+    "Where the emirate changes the work (legal courts), study each",
+    "emirate's top five."
    ]
   ],
   "4oz": [
@@ -3585,8 +3466,8 @@
   ],
   "4ld": [
    [
-    "The creative director is the final approver of the five; then they",
-    "are generated, then the client sees those five images."
+    "The creative director finally approves the five; then they are",
+    "generated and the client sees those images."
    ],
    [
     "Image prompts are written after payment and intake and checked;",
@@ -3600,43 +3481,32 @@
   ],
   "4oi": [
    [
-    "Stop at the round limit and hold the piece for the operator."
+    "At the round limit hold it for the operator."
    ]
   ],
   "4se": [
    [
-    "Every picture and page faces the question: would a viewer guess",
-    "this was generated? A yes fails it."
+    "Every picture and page faces: would a viewer guess this was generated?",
+    "A yes fails."
    ]
   ],
   "5bb": [
    [
-    "The speed score of 90 is an aim, not a pass mark, but no page is",
-    "slow: optimise each as far as it goes, inside the loading",
-    "limits."
+    "Speed score 90 is an aim, not a pass mark, but no page is slow:",
+    "optimise as far as it goes, inside loading limits."
    ],
    [
-    "Pick one depth for the idea and record it: live 3D, film, or 3D",
-    "made in advance from real models. A flat page with none of them",
-    "fails."
+    "Record the depth picked; a flat page with none of the three fails."
    ],
    [
-    "Keep main content within 2.5 s, layout shift 0.1, blocking 200 ms,",
-    "smooth scroll; search and accessibility scores stay at 90."
+    "Main content within 2.5 s, layout shift 0.1, blocking 200 ms, smooth",
+    "scroll; search and accessibility scores stay 90."
    ]
   ],
   "5bd": [
    [
-    "Objects, logo symbols and any other picture are never drawn by",
-    "code."
-   ],
-   [
-    "Small one-colour menu icons and bars or lines of real figures may",
-    "be drawn by code."
-   ],
-   [
-    "Lettering means a logo made of letters, a monogram, a headline,",
-    "moving or 3D type."
+    "Objects, logo symbols and other pictures are never drawn by code;",
+    "small one-colour menu icons and real-figure bars or lines may be."
    ]
   ],
   "5be": [
@@ -3654,8 +3524,8 @@
   ],
   "5bf": [
    [
-    "His language answer rules every piece, page, ad and message of",
-    "that order; nothing of ours assumes, adds or drops a language."
+    "His answer rules every piece, page, ad and message of the order;",
+    "nothing of ours assumes, adds or drops a language."
    ]
   ],
   "4in": [
@@ -3665,59 +3535,41 @@
   ],
   "5bc": [
    [
-    "A refused request, tool or piece is stopped before anything is",
-    "made, sent or shown."
+    "A refused request, tool or piece stops before anything is made, sent",
+    "or shown."
    ],
    [
-    "Never soften his no, give it an exception or move it to another",
-    "tool."
+    "Never soften his no, give it an exception or move it to another tool."
    ]
   ],
   "5ay": [
    [
-    "720p in a 1080p film is enlarged by plain resize, never a",
-    "generation upscaler. Live footage may be shot larger; print stills",
-    "may be larger."
+    "720p in a 1080p film gets a plain resize, never a generation upscaler.",
+    "Live footage and print stills may be larger."
    ]
   ],
   "4cq": [
-   {
-    "services": [
-     "social-content",
-     "social-campaigns",
-     "ugc-photo-video"
-    ],
-    "text": [
-     "Emirati dress is for citizens only: no generated person wears",
-     "kandura, ghutra and agal or abaya and shayla, or is shown as",
-     "Emirati."
-    ]
-   },
-   {
-    "services": [
-     "social-content",
-     "social-campaigns",
-     "ugc-photo-video"
-    ],
-    "text": [
-     "No generated voice speaks Emirati dialect in an ad. A client may",
-     "supply their own Emirati people."
-    ]
-   }
+   [
+    "Emirati dress is for citizens only: no generated person is shown as",
+    "Emirati or in kandura, ghutra, agal, abaya or shayla."
+   ],
+   [
+    "No generated voice speaks Emirati dialect in an ad; a client may",
+    "supply their own Emirati people."
+   ]
   ],
   "4cr": [
    [
-    "Use no generated music in a client piece until the music plan for",
-    "our team size is in place; film, TV and radio need enterprise",
-    "terms."
+    "No generated music in client work until a music plan for our team size",
+    "is in place; film, TV, radio need enterprise terms."
    ],
    [
-    "Keep music 12 to 18 dB below speech, never under 12. Audio peaks",
-    "at -1 dBTP; Spotify at -2."
+    "Music 12 to 18 dB under speech, never under 12. Audio peaks -1 dBTP;",
+    "Spotify -2."
    ],
    [
-    "Sound is checked by our agents, measured by code and heard by the",
-    "listening tool; no step waits for a person."
+    "Our agents, code and the listening tool check sound; no step waits for",
+    "a person."
    ]
   ],
   "4lu": [
@@ -3728,12 +3580,12 @@
   ],
   "4jg": [
    [
-    "Keep two fonts, no captured scroll, three or four header links, no",
-    "rows of equal cards."
+    "Two fonts, no captured scroll, 3 or 4 header links, no rows of equal",
+    "cards."
    ],
    [
-    "A page opening is allowed if it can be skipped and holds nothing",
-    "back; no loading screen that makes the visitor wait."
+    "A skippable opening that holds nothing back is allowed; no loading",
+    "screen that makes visitors wait."
    ]
   ],
   "5ba": [
@@ -3748,8 +3600,8 @@
      "website"
     ],
     "text": [
-     "Arabic in a canvas or 3D texture only when the browser shapes it",
-     "and the same words are real page text; never draw body text."
+     "Arabic in a canvas or 3D texture only when the browser shapes it and",
+     "it is also real page text; never draw body text."
     ]
    }
   ],
@@ -3759,41 +3611,26 @@
     "strategy may name it as the client's own task, in one line."
    ]
   ],
-  "5br": [
-   [
-    "A word found by code is only a note to the reader, never a reason to",
-    "drop; and a mend is made for every client, never one case."
-   ]
-  ],
   "5bs": [
-   [
-    "A screen shown for a product is chosen by an agent because a",
-    "stranger would know from it what the product does."
-   ],
    {
     "services": [
      "website"
     ],
     "text": [
-     "On mubinflow.ae each panel is pressed and the visitor goes in",
-     "through its screen to that product."
+     "On mubinflow.ae each panel is pressed and the visitor goes in through",
+     "its screen to that product."
     ]
    }
   ],
   "5bu": [
    [
-    "Every choice still open after the pick is made by a named agent,",
-    "with its reason on record; the depth of 5bb is chosen with the pick."
+    "The depth of 5bb is chosen with the pick."
    ]
   ],
   "5bw": [
    [
-    "An interview is worked out from what the finished work and its later",
-    "steps need, for this client, never from a list by kind of business."
-   ],
-   [
-    "Look before you ask; the interview ends when an agent who reads only",
-    "the brief has nothing left to guess."
+    "Look before you ask; done when an agent reading only the brief has",
+    "nothing left to guess."
    ],
    [
     "Every step has a tool its agent can reach, checked by code."
@@ -3801,8 +3638,8 @@
   ],
   "5bx": [
    [
-    "No real client until the interview, as it stands that day, passed a",
-    "round of practice clients judged by agents who took no part."
+    "No real client until the interview, as it stands that day, passed",
+    "practice clients judged by agents who took no part."
    ],
    [
     "In real talks a second agent reads each reply before it is sent."
@@ -3810,17 +3647,17 @@
   ],
   "5by": [
    [
-    "An independent check by meaning agrees before the interview ends;",
-    "behind a sign-in ask the client for screenshots, never an account."
+    "It ends only once an independent check by meaning also agrees; behind",
+    "a sign-in ask for screenshots, never an account."
    ]
   ],
   "5bz": [
    [
-    "A client who writes meanwhile is answered at once; no chat is ever",
-    "reset, lost or started again by itself."
+    "Answer a client who writes meanwhile at once; never reset, lose or",
+    "restart a chat by itself."
    ],
    [
-    "Every chat is kept in the client's profile and the agent knows it."
+    "Keep every chat in the client's profile; the agent knows it."
    ]
   ],
   "5ca": [
@@ -3830,6 +3667,18 @@
    ],
    [
     "While a price is 0 no client is charged or served for nothing."
+   ]
+  ],
+  "4pi": [
+   [
+    "If none matches, improvise: add a new sector for that order",
+    "(guidelines, references); never refuse an order outside our list."
+   ]
+  ],
+  "5cb": [
+   [
+    "It never ends on a bare screen or a short summary; so for every",
+    "client's website, each page or product an opening leads to."
    ]
   ]
  },

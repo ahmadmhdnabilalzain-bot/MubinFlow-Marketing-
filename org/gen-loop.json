@@ -15,7 +15,8 @@
  },
  "filmWatch": {
   "note": "The owner's yes to Google Flash watching a film: a LEDGER id",
-  "liftedBy": null
+  "liftedBy": null,
+  "firstShownBy": null
  },
  "reviewHold": {
   "held": true,

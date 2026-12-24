@@ -1,7 +1,7 @@
 // Fakes for the generation loop's tests and live scenario: a model
 // port that answers by step, and a render port. No model is called.
 import { loopConfig } from "./gen-loop-config.mjs";
-import { stepOf } from "./gen-loop-fake.mjs";
+import { stepOf, withFixed } from "./gen-loop-fake.mjs";
 
 export const SEG = [{ id: "logo-bans", files: ["org/gen-loop.json"] },
   { id: "logo-review-bar", files: ["org/pre-make.json"] }];
@@ -16,6 +16,15 @@ export const config = (held, over = {}) => ({ ...loopConfig(),
 /** A review call that judges a made thing, not a written sheet. */
 export const isJudge = (c) => String(c.task).includes(
   "--- the made thing ---");
+
+function obeyed(c, text) {
+  if (c.step === "draft") return withFixed(c.task, text);
+  if (c.step !== "adjust") return text;
+  const j = JSON.parse(text);
+  return JSON.stringify({ ...j, text: withFixed(c.task, j.text) });
+}
+
+export { withFixed };
 
 /** What the fake seat answers per step; `over` replaces a step. */
 export function fakeModel(over = {}, log = []) {
@@ -32,7 +41,8 @@ export function fakeModel(over = {}, log = []) {
   return async (c) => {
     log.push(c);
     const a = say[c.step](c);
-    return typeof a === "string" ? { text: a, model: c.model } : a;
+    const got = typeof a === "string" ? { text: a, model: c.model } : a;
+    return { ...got, text: obeyed(c, got.text) };
   };
 }
 
@@ -49,7 +59,10 @@ export function stepAsk(draftAsk, service = "website") {
     `${service}/${s.id}`);
   return async (r) => {
     const step = stepOf(r.system);
-    if (step === "draft") return draftAsk(r);
+    if (step === "draft") {
+      const d = await draftAsk(r);
+      return { ...d, text: withFixed(r.task, d.text) };
+    }
     return { text: JSON.stringify({ adjustments: [], checked: ids.map(
       (segment) => ({ segment, reason: "read" })) }), costUsd: 0,
     model: r.model };

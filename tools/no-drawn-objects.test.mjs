@@ -9,7 +9,7 @@ import { tsImport } from 'tsx/esm/api';
 import { assemble, placeable } from './lib/web-assemble.mjs';
 import { catalogue } from './lib/web-mounts.mjs';
 import { bundleInputs, runtimeSource } from './lib/web-bundle.mjs';
-import { DRAWN_BLOCKS, DRAWN_VALUES, LAND_WORLDS, drawnFaults, shapeHits }
+import { DRAWN_BLOCKS, DRAWN_VALUES, drawnFaults, shapeHits }
   from './lib/drawn-objects.mjs';
 import { SCENES } from './lib/site-build/design.mjs';
 import { loadPicker } from './lib/pick-catalogues.mjs';
@@ -92,9 +92,10 @@ const named = [...Object.keys(DRAWN_BLOCKS).map((id) => [id, {}]),
   ...Object.entries(DRAWN_VALUES).flatMap(([id, r]) => Object.keys(r.values)
     .map((v) => [id, { [r.prop]: v }])),
   ['fx-piece', { name: 'tunnel' }],
+  ['shader-ripples', { shader: 'pond-rings' }],
   ['layer-stack', { layers: [{ id: 'a', kind: 'scene' }] }],
   ['layer-stack', { layers: [{ id: 'a', kind: 'scene', scene: 'env-scene',
-    family: 'fort' }] }],
+    family: 'sky' }] }],
   ['particle-form', { path: 'M0 0L9 9' }]];
 
 test('the assembler refuses each by name, in plain words', async () => {

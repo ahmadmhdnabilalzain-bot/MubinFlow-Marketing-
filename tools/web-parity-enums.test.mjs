@@ -1,5 +1,6 @@
 // Four built modules reach an order (LEDGER lead ruling of 21 December,
-// unit gs-web-enums): glyph columns (bg-retro), metal paint (bg-liquid),
+// unit gs-web-enums): glyph columns (bg-retro), metal paint (bg-liquid,
+// now refused),
 // the squish switch and scrub control (micro-tactile) and the exit prompt
 // (site-utils). Each is in the catalogue, accepted by the real assembler
 // when its mount holds what the mode drives, and refused in words when not.

@@ -1,0 +1,62 @@
+{
+  "passed": 2,
+  "total": 5,
+  "costUsd": 36.7367,
+  "cards": [
+    {
+      "card": "card-s-2",
+      "headline": "Complete business systems built for the work you do.",
+      "outcome": "held",
+      "reasons": [
+        "the logo differs from its file: Spacing: the letters look set closer together than in the logo file, most visibly M to u and n to F, so the wordmark looks shorter for its height (judged by eye, not measured)"
+      ],
+      "rounds": 2,
+      "costUsd": 8.4035,
+      "seconds": 365
+    },
+    {
+      "card": "card-b-1",
+      "headline": "Complete business systems built for the work you do.",
+      "outcome": "passed",
+      "reasons": [],
+      "rounds": 2,
+      "costUsd": 8.5315,
+      "seconds": 349
+    },
+    {
+      "unjudged": true,
+      "card": "card-p-4",
+      "headline": "The whole working day, in one system",
+      "outcome": "held",
+      "reasons": [
+        "the screen marketing-order-timeline has no close crop",
+        "the screen marketing-results has no close crop"
+      ],
+      "rounds": 0,
+      "costUsd": 6.7441,
+      "seconds": 282
+    },
+    {
+      "card": "card-b-2",
+      "headline": "A complete system for the sector you run.",
+      "outcome": "passed",
+      "reasons": [],
+      "rounds": 1,
+      "costUsd": 4.8612,
+      "seconds": 189
+    },
+    {
+      "card": "card-s-3",
+      "headline": "What work do you run?",
+      "outcome": "held",
+      "reasons": [
+        "Garbled lettering on the paper tower drawing behind the tablet: the upper callout reads roughly \"PROPOZITION\", with half-formed letters",
+        "Garbled lettering on the same drawing: the lower callout reads roughly \"ENSEE VAPL\" and is not real words",
+        "Half-formed dimension figures up the left side of the same drawing, not readable as real measurements"
+      ],
+      "rounds": 2,
+      "costUsd": 8.1964,
+      "seconds": 359
+    }
+  ]
+}

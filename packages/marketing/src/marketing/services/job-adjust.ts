@@ -108,7 +108,7 @@ async function reviewOpens(env: MarketingJobEnv, k: K): A {
   const had = await env.store.get(k.client, "step-record",
     marketingStepRecordKey({ jobNumber: k.job, ...rk }));
   const r = !had.ok
-    ? await marketingStartJobStep(env, rk, by, "sonnet", 1)
+    ? await marketingStartJobStep(env, rk, by, "claude-sonnet-5-6", 1)
     : had.record.done ? await marketingReopenStep(env, rk, by) : had;
   return r.ok ? marketingOk() : r;
 }

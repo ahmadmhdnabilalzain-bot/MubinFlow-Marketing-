@@ -13,7 +13,7 @@ const AR_BLOCK = Array(12).fill('نرحب بكم في صفحتنا.').join(' ');
 /** A page text in the shape the writer is told to keep. */
 import { partSaid } from './site-standins-parts.mjs';
 import { repaired, shortened } from './site-standins-repair.mjs';
-import { richBlocks, richCopy } from './site-standins-rich.mjs';
+import { richBlocks, richCopy, varied } from './site-standins-rich.mjs';
 
 export const pageText = (h1, first, block, part) => {
   const [lead, one, two] = Array.isArray(block) ? block
@@ -108,7 +108,7 @@ function restated(task) {
 const screenAr = (task) => ({ lines: JSON.parse(task.slice(
   task.lastIndexOf('[{'))).map(({ id, en: said, what = '', names = [] }) => {
   const en = said ?? [what, ...names].join(' | ');
-  return { id, ar: [AR.split('،')[0],
+  return { id, ar: [richCopy() ? varied('ar', id) : AR.split('،')[0],
   ...(/UAE/.test(en) ? ['الإمارات'] : []),
   ...(en.match(/\b[A-Z]\w+ - [A-Z][a-z]+( [A-Z][a-z]+)?/g) ?? [])]
   .join(' ') }; }) });
@@ -116,8 +116,10 @@ const screenAr = (task) => ({ lines: JSON.parse(task.slice(
 /** Filler lines for each screen of the tour. */
 const turnsSaid = (step, task) => ({ lines: JSON.parse(task.slice(
   task.lastIndexOf('\n[') + 1)).map((l) => (step.startsWith('turns-en')
-  ? { screen: l.screen, en: 'The team sees this work in one place.' }
-  : { id: l.id, ar: 'ترون هذا العمل في مكان واحد.' })) });
+  ? { screen: l.screen, en: richCopy() ? varied('en', l.screen)
+    : 'The team sees this work in one place.' }
+  : { id: l.id, ar: richCopy() ? varied('ar', l.id)
+    : 'ترون هذا العمل في مكان واحد.' })) });
 
 const block = (task, name) => JSON.parse(task.split(`[${name}]\n`)[1]
   .split(`\n[END ${name}]`)[0]);

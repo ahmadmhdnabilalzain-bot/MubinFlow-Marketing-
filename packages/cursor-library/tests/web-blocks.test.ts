@@ -10,10 +10,12 @@ describe("the cursor-piece block", () => {
     expect(WEB_BLOCKS).toHaveLength(1);
     expect(checkDescriptor(d)).toEqual([]);
   });
-  it("offers every cursor but those that draw an object", () => {
+  it("offers every cursor but those that draw an object or a liquid", () => {
     const drawn = ["y2k-bunny", "y2k-cherry", "kitty", "peepers",
       "butterfly", "eyes", "bit-pencil", "spring-chain", "y2k-arrow",
-      "bit-heart", "y2k-heart-arrow", "y2k-star"];
+      "bit-heart", "y2k-heart-arrow", "y2k-star",
+      // liquids drawn in code
+      "fluid-smoke", "ink-fluid"];
     const offered = d.props.properties!["cursor"]!.enum;
     expect(offered).toEqual(MARKETING_CURSORS.map((c) => c.id)
       .filter((id) => !drawn.includes(id)));

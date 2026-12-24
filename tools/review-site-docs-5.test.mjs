@@ -29,7 +29,7 @@ test('another headline is refused', () => {
 });
 
 test('the guard holds the Arabic home headline to it', () => {
-  const file = 'jobs/mubinflow-ae-site/order.json';
+  const file = 'jobs/fixtures-own-site/order.json';
   // the order is in the repository: a missing one is a failure, not a pass
   assert.ok(fs.existsSync(file), file);
   const doc = JSON.parse(fs.readFileSync(
