@@ -69,3 +69,5 @@ All paths are under `evals/`. Line numbers are those of the file as read.
   person writes it, the agents attest it.
 - `evals/ai-search/questions.md` 141-144: listed three checkout countries; the
   pack and `d51-questions.md` give four, UK included.
+- `evals/arabic-editor/m1-questions.md` 109: "a native listener decides
+  accent"; no person is asked, the pack says the Arabic gate decides.

@@ -35,3 +35,34 @@ evals/app-marketing/d89-questions.md	27	a64a8b107677	-	0	quiz: playable ads, pri
 evals/app-marketing/questions.md	245	7e7b0dccbacc	-	0	quiz: factual store, ads, attribution and launch answers
 evals/app-marketing/rubric-4k.md	14	ff57c67956e7	-	0	marks refusing 4K sizes for event media
 evals/app-marketing/scenarios-4k.md	9	61ab364f760f	-	0	task: size App Store event media without 4K
+evals/arabic-editor/d18-questions-2.md	162	36ffbe43b299	-	0	quiz: term base, sampling, titles, religious phrases, volume
+evals/arabic-editor/d18-questions-3.md	92	968dd198eb9d	-	0	quiz: names, speech scripts, machine phrasing, site audits
+evals/arabic-editor/d18-questions.md	179	8f5f2580d6bd	-	0	quiz: grammar, gender, numerals, diacritics, severity levels
+evals/arabic-editor/d34-questions.md	154	7a0ccf28afb7	-	0	quiz: UAE addresses, mixed direction, verse, machine Arabic
+evals/arabic-editor/g4-questions-2.md	163	a3a9ba9ef87b	-	0	quiz: sector claim wording and which Arabic form fits
+evals/arabic-editor/g4-questions.md	164	9a7122e7c5e6	-	0	quiz: finance, health, property, legal and tech terms
+evals/arabic-editor/m1-questions-2.md	134	70e189dfce8f	-	0	quiz: search keys, memory, back-translation, choosing methods
+evals/arabic-editor/m1-questions.md	118	058a114fbd01	1b0711ee0f15	1	quiz: verb, case and plural rules, MQM scoring, hints
+evals/arabic-editor/questions-bar.md	79	fd967c7c477d	-	0	quiz: captions, hashtags, registers, coaching, machine phrasing
+evals/arabic-editor/rubric-4.md	45	15ade4d33a98	-	0	marks subtitle speed, typed reveals, broadcaster rule conflicts
+evals/arabic-editor/rubric-assessment.md	43	cf27a2276844	-	0	marks honest outside assessment of a client's Arabic
+evals/arabic-editor/rubric-bar.md	74	b1fd0eb07112	-	0	marks keyword sets, Gulf words, term clash, author notes
+evals/arabic-editor/rubric-e1r2.md	28	df7fe009a090	-	0	marks eight re-sit fixes on Arabic review tasks
+evals/arabic-editor/rubric-fx.md	29	f4c22ea56786	-	0	marks place names, gendered merge fields, holding line
+evals/arabic-editor/rubric-stretch.md	187	4fcf415d6e2e	-	0	marks launch, recall, voice film, mixed direction, volume
+evals/arabic-editor/rubric-u12.md	45	147c14155182	-	0	marks vowelling, name cleaning, test sizes, sampling answers
+evals/arabic-editor/rubric-w3.md	11	4895e0212724	-	0	marks quoted-name subtitle rule and doubled direction
+evals/arabic-editor/rubric.md	254	4d4b42c3f0c4	-	0	marks nineteen caption, script, reply and sheet reviews
+evals/arabic-editor/scenarios-2.md	96	aef195c05f41	-	0	tasks: advert assets, disputes, first sheet, dialect persona
+evals/arabic-editor/scenarios-3.md	81	d37d7e29eab2	-	0	tasks: numbers, letters, construct, Hijri date, returns, offence
+evals/arabic-editor/scenarios-4.md	32	764bb1289543	-	0	tasks: fast subtitle, type reveal, broadcaster rule conflict
+evals/arabic-editor/scenarios-a2.md	29	336faffc7d30	-	0	tasks: subtitle speed, bidi, lexicon, opt-out line
+evals/arabic-editor/scenarios-assessment.md	43	741715cb48f7	-	0	tasks: assess a client's Arabic and admit limits
+evals/arabic-editor/scenarios-bar.md	67	fbdb46a3d9a2	-	0	tasks: search set, Gulf word, term clash, author note
+evals/arabic-editor/scenarios-e1r2.md	64	a024ae961ac4	-	0	tasks: second country, edits, estimates, rates, direction
+evals/arabic-editor/scenarios-fx.md	21	8b063fcbc31e	-	0	tasks: place name, gendered push, crisis holding line
+evals/arabic-editor/scenarios-stretch.md	210	4ea2d3b2808b	-	0	tasks: clinic launch, recall, voice film, strings in volume
+evals/arabic-editor/scenarios-u12.md	44	fa759d0e1b03	-	0	tasks: vowelling, names, sample sizes, small votes
+evals/arabic-editor/scenarios-w3.md	17	e9670c917084	-	0	tasks: subtitle quoted names, duplicate direction settings
+evals/arabic-editor/scenarios.md	137	032c889cfbbd	-	0	tasks: captions, adverts, titles, voice script, replies
+evals/arabic-editor/website-questions.md	134	d71d138fa9d8	-	0	quiz: website register, typography, insurance terms
