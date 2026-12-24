@@ -1,8 +1,7 @@
 // The ads order's campaigns: each built paused, what only the client
 // can mend, days that pass, and a regulated business's release.
-import { createHash } from "node:crypto";
 import { mendWords } from "./ads-mend-words";
-import { clearMatter, fileMatter, TEAM_MATTERS } from "./team-matter";
+import { clearMatter, fileMatter } from "./team-matter";
 import {
   addDays, gulfDate, makePlan, MAX_TRIES, tell, type AdsRun,
 } from "./ads-core";
@@ -10,18 +9,24 @@ import * as say from "./ads-order-texts";
 import { type AdsMend, type AdsPlatform } from "./ads-ports";
 import { switchBuilt, want } from "./ads-switch";
 import type { AdsGo } from "./ads-order-plan";
+import { lawCleared } from "./ad-law";
+
+/** A regulated client's ad goes to a platform only once its words have
+ * passed the law reading. */
+function heldByLaw(r: AdsRun, x: AdsPlatform): string[] | null {
+  const bad = r.cfg.regulated ? Object.entries(r.s.creatives).find(
+    ([, c]) => c.creative.platform === x && !lawCleared(c)) : undefined;
+  return bad ? r.s.held[bad[0]] ?? ["not read against the law yet"] : null;
+}
 
 /** Every platform's campaign is built paused; a platform with no writer
  * yet, or a refusal (a plan above the account's limit), is a named wait. */
 export async function build(r: AdsRun): Promise<AdsGo> {
   let waiting = false;
-  if (r.cfg.regulated && !await released(r)) {
-    r.s.held.release = ["waiting for a person to release the words"];
-    return "wait";
-  }
-  delete r.s.held.release;
   for (const pp of r.s.plan!.platforms) {
     if (r.s.built[pp.platform]) continue;
+    const held = heldByLaw(r, pp.platform);
+    if (held) { r.s.held[pp.platform] = held; waiting = true; continue; }
     // a share under the platform's own minimum is refused: nothing is
     // built, and the client is told once to raise the budget or drop it
     const f = r.s.plan!.forecast?.platforms.find((x) =>
@@ -108,29 +113,4 @@ export async function renew(r: AdsRun, x: AdsPlatform) {
   delete r.s.money;
   delete r.s.moneyAsked;
   delete r.s.link;
-}
-
-/** A regulated business's words also need a person of the team to
- * release them before anything is sent to a platform. */
-async function released(r: AdsRun): Promise<boolean> {
-  const words = Object.values(r.s.creatives).map((c) => [c.creative.id,
-    c.creative.text, c.creative.search ?? null]);
-  const key = `${r.client}/${r.order}/ads-release/${createHash("sha256")
-    .update(JSON.stringify(words)).digest("hex").slice(0, 16)}`;
-  const [filed, work] = await Promise.all([
-    r.e.records.get<{ at: string }>(TEAM_MATTERS, key),
-    r.e.records.get<{ of: string; done?: unknown }>(
-      "senior-queue-work", key)]);
-  if (filed && work?.done && work.of === filed.at) {
-    await clearMatter(r.e, key);
-    return true;
-  }
-  const shown = Object.values(r.s.creatives).map((c) => [c.creative.platform,
-    c.creative.text.en, c.creative.text.ar,
-    ...Object.values(c.creative.search ?? {}).flat()].filter(Boolean)
-    .join(" | "));
-  await fileMatter(r.e, key, { client: r.client, order: r.order,
-    kind: "ads-release", at: r.at, reasons: ["A regulated business: read "
-      + "these ad words. Marking this done releases them.", ...shown] });
-  return false;
 }

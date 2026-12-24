@@ -20,6 +20,7 @@ import {
 import { changedReady } from "./ads-changed";
 import { adsShownKey } from "./ads-preview";
 import * as say from "./ads-order-texts";
+import { lawPass } from "./ad-law";
 import { chosenHours } from "./answer-window";
 import { clientTold } from "./client-told";
 import type { AdsPorts } from "./ads-ports";
@@ -86,6 +87,7 @@ async function creatives(r: AdsRun): Promise<AdsGo> {
   }
   await acts(r);
   await rewrite(r);
+  await lawPass(r);
   const open = Object.values(r.s.creatives).filter((c) =>
     c.status !== "approved");
   for (const c of open.filter((x) => x.status === "shown")) {

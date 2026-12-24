@@ -1,0 +1,136 @@
+// A regulated client's ad words are read against the UAE law pages, in
+// place of a person's "Done" mark: fine; needs a permit or licence
+// number; or not allowed, with the line of the page it rests on. The
+// number is asked of the client once and never guessed; words that are
+// not allowed go back to the writer. No person of ours is waited for,
+// and nothing here says a regulator accepted anything.
+import { createHash } from "node:crypto";
+import { quoted } from "./client-messages";
+import { tell, type AdsRun, type CreativeState } from "./ads-core";
+
+type Line = { page: string; line: number; quote: string };
+export type AdLawVerdict = { verdict: "fine" }
+  | ({ verdict: "number"; need: string;
+    name: { en: string; ar: string } } & Line)
+  | ({ verdict: "not-allowed"; why: string } & Line);
+export type AdLawAsk = { client: string; platform: string;
+  words: string[] };
+export type AdLawPort = {
+  read(q: AdLawAsk): Promise<AdLawVerdict>;
+  /** The managing director's other road, after two rewrites. */
+  road(q: AdLawAsk & { reasons: string }): Promise<string> };
+
+/** Where a creative stands with the law reading. */
+export type AdLawState = {
+  /** The words that passed, hashed: a change is read again. */
+  ok?: string; tries?: number; need?: string };
+export type ClientPermit = { number: string; at: string; by: string };
+export const PERMITS = "client-permit";
+/** Two rewrites, then two other roads, then the ad stays held. */
+const REWRITES = 2, ROADS = 2;
+
+export const wordsOf = (c: CreativeState["creative"]) => [c.text.en,
+  c.text.ar, ...Object.values(c.search ?? {}).flat()].filter(Boolean);
+export const lawCleared = (c: CreativeState) => c.law?.ok !== undefined
+  && c.law.ok === hash(wordsOf(c.creative));
+const hash = (w: string[]) => createHash("sha256")
+  .update(JSON.stringify(w)).digest("hex").slice(0, 16);
+
+/** A permit number's form only: it is the client's own, never made. */
+export function numberOf(said: string): string | null {
+  const n = said.trim().replace(/[٠-٩]/g,
+    (d) => String(d.charCodeAt(0) - 0x660));
+  return /^[A-Za-z0-9][A-Za-z0-9/\-. ]{2,29}$/.test(n)
+    && (n.match(/\d/g)?.length ?? 0) >= 3 ? n : null;
+}
+
+function withNumber(c: CreativeState["creative"], n: string) {
+  const add = (words: string, line: string) =>
+    !words || words.includes(n) ? words : `${words}\n${line}`;
+  return { ...c, text: {
+    en: add(c.text.en, `Permit or licence no.: ${n}`),
+    ar: add(c.text.ar, `رقم التصريح أو الترخيص: ${n}`) } };
+}
+
+/** The client's answer: checked for form, filed on their record. */
+export async function takeNumber(r: AdsRun, a: { need: string;
+  number: string; at: string; by: string }): Promise<void> {
+  const n = numberOf(a.number);
+  if (!n) {
+    await tell(r, `permit-form/${a.need}/${a.at}`, {
+      en: "That does not look like a permit or licence number. Please "
+        + "send it exactly as it is written on your permit.",
+      ar: "لا يبدو هذا رقم تصريح أو ترخيص. يرجى إرساله كما هو "
+        + "مكتوب في تصريحكم." });
+    return;
+  }
+  await r.e.records.put(PERMITS, `${r.client}/${a.need}`,
+    { number: n, at: a.at, by: a.by });
+}
+
+/** Reads every ad whose words have not passed yet. */
+export async function lawPass(r: AdsRun): Promise<void> {
+  if (!r.cfg.regulated) return;
+  for (const [id, c] of Object.entries(r.s.creatives)) {
+    if (c.status === "rewriting" || r.s.built[c.creative.platform]
+      || lawCleared(c)) continue;
+    const law = r.p.law;
+    if (!law) {
+      r.s.held[id] = ["the ad-law reading is not joined"];
+      continue;
+    }
+    await one(r, law, id, c);
+  }
+}
+
+async function one(r: AdsRun, law: AdLawPort, id: string,
+  c: CreativeState) {
+  const st = c.law ??= {};
+  if (st.need && await release(r, id, c)) return;
+  if (st.need) return;
+  const q = { client: r.client, platform: c.creative.platform,
+    words: wordsOf(c.creative) };
+  const v = await law.read(q);
+  if (v.verdict === "fine") {
+    st.ok = hash(q.words);
+    delete r.s.held[id];
+  } else if (v.verdict === "number") {
+    st.need = v.need;
+    if (await release(r, id, c)) return;
+    r.s.held[id] = [`waiting for your ${v.name.en} number`];
+    await tell(r, `permit/${v.need}`, {
+      en: `Your ad needs a number before it can run. Please send your `
+        + `${quoted(v.name.en)} number. The rest goes on meanwhile.`,
+      ar: `يحتاج إعلانكم إلى رقم قبل نشره. يرجى إرسال رقم `
+        + `${quoted(v.name.ar)}. ويستمر العمل على الباقي.` });
+  } else await refuse(r, law, id, c, { ...q,
+    reasons: `${v.why} (${v.page} line ${v.line}: "${v.quote}")` });
+}
+
+/** The number filed for this client goes into the ad, which goes on. */
+async function release(r: AdsRun, id: string, c: CreativeState) {
+  const had = await r.e.records.get<ClientPermit>(PERMITS,
+    `${r.client}/${c.law!.need}`);
+  if (!had) return false;
+  c.creative = withNumber(c.creative, had.number);
+  c.law = { ok: hash(wordsOf(c.creative)) };
+  delete r.s.held[id];
+  return true;
+}
+
+async function refuse(r: AdsRun, law: AdLawPort, id: string,
+  c: CreativeState, q: AdLawAsk & { reasons: string }) {
+  const n = c.law!.tries ?? 0;
+  if (n >= REWRITES + ROADS) {
+    r.s.held[id] = [`not allowed as written: ${q.reasons}`.slice(0, 300)];
+    return;
+  }
+  const note = n < REWRITES ? `Not allowed: ${q.reasons}. Write it again.`
+    : `Take another road, chosen by the managing director: ${
+      await law.road(q)}. The last words were not allowed: ${q.reasons}.`;
+  c.law!.tries = n + 1;
+  r.s.held[id] = ["the words are being written again"];
+  Object.assign(c, { status: "rewriting", note });
+  delete c.how;
+  delete c.told;
+}

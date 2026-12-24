@@ -3,6 +3,7 @@
 // and the small helpers. The collections named here are the contract
 // with the units that read them (the daily run, the month's report, the
 // replies): `ads-order` holds the state, `ads-order-config` the record.
+import type { AdLawState } from "./ad-law";
 import type { ClaimProof } from "./ads-words-gate";
 import type { MarketingAdsForm } from "@payroll/contract";
 import { queueClientMessage } from "./client-messages";
@@ -38,7 +39,8 @@ export type CreativeState = { creative: AdsCreative; shownAt: string;
   note?: string;
   /** The mail that told the client of this version; unset for one
    * changed since, or filed before it was kept. */
-  told?: string };
+  told?: string;
+  law?: AdLawState };
 
 export type AdsRetired = { platform: AdsPlatform; campaignId: string;
   plan: string; replacedBy: string; at: string };
