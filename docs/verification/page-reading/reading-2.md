@@ -255,3 +255,22 @@ One page can stand under more than one kind.
 | outside the twelve | - | 10 | 10 |
 
 Changed pages: 131, each with its row in the line audit.
+
+## Open questions for the lead
+
+Left as they are until ruled.
+
+- a. Direct publisher buying pages have agents writing to publishers: is
+  this a service we sell?
+- b. SEO and local pages ask for Arabic research or pages where the
+  client chose English only.
+- c. Adviser or counsel steps that block a release.
+- d. The creator-spark page briefs a creator, while creator work is not
+  sold.
+- e. SEO migration pages watch the site 4 to 8 weeks after delivery.
+- f. Invoice reminders in managing-director, while payment is in
+  advance.
+
+The reading of the pages changed on claude/w-code-backgrounds was
+stopped on the lead's word before any page was signed. The branch is
+joined into this one.
