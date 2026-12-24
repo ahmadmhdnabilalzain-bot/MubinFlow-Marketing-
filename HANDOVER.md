@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T18:10Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T18:16Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -67,14 +67,15 @@ website, a logo, search work and films (social decided: 4xa, 4xb).
    second read: 2 (2eWRmhNfkH7PPhfbQG), 8 de8522b6b (2gGrFAmGhzRRxm4o16),
    9 (2gjGjSDmQxdtjThhAn). The 174 override pages are rewritten. The "659"
    were flagged LINES, all judged (a wrong figure given to him, corrected
-   17:47Z). Service pages: 2dakwh5asjG3Mb2v2x 833 of 833, reading 3 has 132.
+   17:47Z). Service pages: all 833 and 133 read.
    STAMPS, 17:47Z: 921 files have no valid one here; joining every open
    branch leaves 602: 407 free now (page-reading/left-407.md: A to 4, B to
    5, C to 6, D to 7), 193 after their branches join, 2 deleted pages.
-   PROOF, 18:08Z: 60 approved pages drawn by lot, read afresh: 17 HAD A
-   REAL FAULT. Approvals are not trusted: the missed kinds are hunted
-   through all packs (page-reading/missed-kinds.md), then a new lot of 100;
-   accepted at 3 faults or fewer, else a whole second reading.
+   PROOF, 18:08Z: 60 approved pages drawn by lot, read afresh: 20 HAD A
+   REAL FAULT. The 11 missed kinds (page-reading/missed-kinds.md on
+   claude/w-reading-7) are hunted through all packs: part 1 reading 7,
+   2: 6, 3: 3, 4: 9, 5: 2. Then a new lot of 100; accepted at 3 faults or
+   fewer, else a whole second reading. Of the 407, parts C and D are done.
 2. CONFLICTS. `org/settled/`: README.md = the lead's rulings, above all.
 3. STUDIES. 53 in the pool; design and build open them by meaning or are
    refused. 2dA6Ng8JydKWHCLXun `w-live-3d-step`: website-launch journey
@@ -91,6 +92,7 @@ website, a logo, search work and films (social decided: 4xa, 4xb).
      Projects plate by Nano Banana (tool judged beside the pick; then
      2cdbKbznsfPMquDmZo runs it, 3 tries, 1.50 dollars), light too round,
      bare frames in the walk, weight. Trial not sent to him.
+     The walk breaks half way and the phone is poor: nine mends sent 18:06Z.
    - 2h5B4HsvWVQB35i87b `w-marketing-showcase`: HE REJECTED ALL ITS
      PICTURES (5ck). Page kept, pictures out, no new one until
      `w-picture-direction` (idea, studies, judge) stands.
@@ -127,19 +129,18 @@ website, a logo, search work and films (social decided: 4xa, 4xb).
 - PRICES: 2cidvc2yT79PdCtRuQ `w-review-today` 9f5cf1e3c: the web
   app runs the same watch as the practice chats. UPLOADS AND RED LIST:
   2fcmHqKT2ComYMwMTz `w-red-tools-2` joined; now the tools shards.
-- Closed: hunt-content, prompt-door, real-material, opened-sources (62
-  source entries stay marked unverified).
 
 ## Code
 
 - Pull request 69 is red: 14 of 32 parts on 40472db232. red-tools-2
-  (2fcmHqKT2ComYMwMTz) runs all parts on 3f28e8c44, ends about 18:10Z;
-  website-launch is with 2dA6. Then one
-  full run without a push in between; merge when green (4bb).
+  (2fcmHqKT2ComYMwMTz) 90a648360 runs all parts; its test edits are read and
+  accepted by the lead (18:15Z). Browser files (signup, journeys, Arabic
+  screens): 2ciitCvbN4zt2nGcSD d4ccf3097. website-launch: 2dA6 24c7b206c.
+  Then one full run without a push in between; merge when green (4bb).
 - Push only with `bash tools/lead/push.sh`. Each push cancels GitHub's
   running check. Wait for END in the regen log before a commit.
 - OPEN: adsListen, adsCommerce joined nowhere; a film's music.
-- Never join `claude/w-measured-costs` (public repository).
+- Never join `claude/w-measured-costs`. 62 source entries stay unverified.
 
 ## HE WAITS FOR ONE CONFIRMATION (24 December, 13:44Z)
 
