@@ -42,6 +42,7 @@ export function sizeOf(bytes) {
   return null;
 }
 
+const isFile = (p) => fs.existsSync(p) && fs.statSync(p).isFile();
 const nineBySixteen = (s) => s && Math.abs(s.w / s.h - 9 / 16) < 0.0057;
 
 /** Every reference picture of the list has the film's shape. */
@@ -53,7 +54,7 @@ export function shapeFaults(list, dir) {
     ...rows(list.places).map((c) => c?.picture),
     ...rows(list.props).flatMap((c) => rows(c?.pictures))];
   return files.filter((f) => str(f) && path.basename(f) === f
-    && fs.existsSync(path.join(dir, f)))
+    && isFile(path.join(dir, f)))
     .filter((f) => !nineBySixteen(sizeOf(fs.readFileSync(
       path.join(dir, f)))))
     .map((f) => `reference ${f} is not a ${SHAPE} PNG or JPEG: crop it to `
@@ -83,7 +84,7 @@ function blenderFaults(e, at, dir) {
   const b = e.blender;
   if (str(b?.file)) {
     const ok = path.basename(b.file) === b.file
-      && fs.existsSync(path.join(dir, b.file));
+      && isFile(path.join(dir, b.file));
     return ok ? [] : [`${at}: the Blender version ${b.file} is not on file`];
   }
   if (needed) return [`${at}: people move fast or the camera travels, so it `
@@ -136,7 +137,8 @@ function onceFaults(film, list) {
 // Ruled 24 December: no client piece carries generated music until the
 // licence is in place, and no generated person wears Emirati national
 // dress, is presented as Emirati or speaks its dialect.
-const EMIRATI = /\b(kandoo?ra|kandura|ghutra|agal|shayla|emirati)\b/i;
+const EMIRATI = new RegExp('\\b(kandoo?ra|kandura|ghutra|agal|shayla|'
+  + 'emirati)\\b|كندورة|غترة', 'i');
 
 function settledFaults(film, list, shots) {
   const music = film.beat === true || film.score !== undefined

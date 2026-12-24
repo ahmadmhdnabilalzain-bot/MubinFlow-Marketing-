@@ -3,6 +3,8 @@
 // by a kept side-by-side result or by the film's own test take. No model
 // is fixed to a kind of shot. The record is org/film-model-results.json.
 import fs from 'node:fs';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 export const DEFAULT_MODEL = 'muse_video_2_0';
@@ -57,13 +59,19 @@ export function unbacked(shotList, plan, record, takes = []) {
   }).map((p) => p.id);
 }
 
+/** Piece ids repeat between orders, so the order's folder marks whose
+ * comparison it is (hashed: the record holds no client name). */
+const ofOrder = (dir) => dir === undefined ? undefined : createHash(
+  'sha256').update(path.resolve(dir)).digest('hex').slice(0, 12);
+
 /** A judged pair goes into the record, once. */
-export function keepResult({ id, take, index, file = RECORD }) {
+export function keepResult({ id, take, index, file = RECORD, dir }) {
   if (!take.moreReal || take.pass === undefined) return false;
   const rec = readRecord(file);
   const key = `${id}-test${index + 1}`;
-  if (rec.entries.some((e) => e.id === key)) return false;
-  rec.entries.push({ id: key, shot: take.shot, models: take.files.map(
+  const of = ofOrder(dir);
+  if (rec.entries.some((e) => e.id === key && e.of === of)) return false;
+  rec.entries.push({ id: key, of, shot: take.shot, models: take.files.map(
     (f) => f.model), moreReal: take.moreReal, judge: take.judge
     ?? 'not stated', clips: 1, real: take.real ?? [], fake: take.fake
     ?? [] });
