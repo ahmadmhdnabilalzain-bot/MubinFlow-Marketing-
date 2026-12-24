@@ -1,0 +1,268 @@
+{
+ "cases": {
+           "anduril": {
+                       "theme": "d", "product": 1, "made": "3f", "phone": "col",
+                       "load": "2.2 MB", "first": "0.64 s", "head": "",
+                       "body": ""
+                      },
+           "anima-wellness": {
+                              "theme": "d", "product": 1, "made": "3",
+                              "phone": "tall", "load": "8.5 MB",
+                              "first": "0.3 s", "head": "47 px", "body": ""
+                             },
+           "artis-milky-way": {
+                               "theme": "d", "product": 0, "made": "3",
+                               "phone": "col", "load": "11 MB",
+                               "first": "0.6 s", "head": "", "body": ""
+                              },
+           "autopilot": {
+                         "theme": "d", "product": 0, "made": "3p",
+                         "phone": "tall", "load": "11.8 MB", "first": "168 ms",
+                         "head": "160 px", "body": "body 18 px"
+                        },
+           "bbf": {
+                   "theme": "l", "product": 1, "made": "fp", "phone": "col",
+                   "load": "1.0 MB", "first": "", "head": "", "body": ""
+                  },
+           "bennos-light": {
+                            "theme": "d", "product": 0, "made": "3fp",
+                            "phone": "tall", "load": "5.6 MB", "first": "1.1 s",
+                            "head": "464 px", "body": ""
+                           },
+           "cartier-le-choeur-des-pierres": {
+                                             "theme": "m", "product": 1,
+                                             "made": "p", "phone": "col",
+                                             "load": "19.9 MB",
+                                             "first": "0.45 s",
+                                             "head": "130 px", "body": ""
+                                            },
+           "cartier-watches-and-wonders": {
+                                           "theme": "m", "product": 0,
+                                           "made": "3f", "phone": "tall",
+                                           "load": "59 MB", "first": "0.44 s",
+                                           "head": "45 px", "body": ""
+                                          },
+           "casa-momo": {
+                         "theme": "m", "product": 1, "made": "fp",
+                         "phone": "col", "load": "4.9 MB", "first": "",
+                         "head": "130 px", "body": "body 18"
+                        },
+           "chartogne-taillet": {
+                                 "theme": "l", "product": 0, "made": "3p",
+                                 "phone": "tall", "load": "", "first": "",
+                                 "head": "80 px", "body": ""
+                                },
+           "dior-dioriviera": {
+                               "theme": "l", "product": 1, "made": "3",
+                               "phone": "tall", "load": "", "first": "",
+                               "head": "", "body": ""
+                              },
+           "dior-rouge-dior": {
+                               "theme": "m", "product": 1, "made": "3f",
+                               "phone": "tall", "load": "", "first": "",
+                               "head": "", "body": ""
+                              },
+           "esa-eclipse-trio": {
+                                "theme": "d", "product": 1, "made": "fp",
+                                "phone": "col", "load": "21.9 MB",
+                                "first": "4.4 s", "head": "35 px", "body": ""
+                               },
+           "everswap": {
+                        "theme": "m", "product": 0, "made": "", "phone": "tall",
+                        "load": "7.3 MB", "first": "332 ms", "head": "90 px",
+                        "body": ""
+                       },
+           "explore-primland": {
+                                "theme": "m", "product": 1, "made": "3",
+                                "phone": "tall", "load": "7.1 MB",
+                                "first": "0.9 s", "head": "52 px", "body": ""
+                               },
+           "floema": {
+                      "theme": "l", "product": 1, "made": "fp", "phone": "col",
+                      "load": "18.6 MB", "first": "1.1 s", "head": "45 px",
+                      "body": ""
+                     },
+           "forge-automotive": {
+                                "theme": "d", "product": 0, "made": "fp",
+                                "phone": "col", "load": "0.7 MB",
+                                "first": "1.0 s", "head": "", "body": ""
+                               },
+           "general-fusion": {
+                              "theme": "m", "product": 1, "made": "fp",
+                              "phone": "col", "load": "32 MB",
+                              "first": "0.35 s", "head": "", "body": ""
+                             },
+           "gucci-dive": {
+                          "theme": "d", "product": 1, "made": "3",
+                          "phone": "unseen", "load": "", "first": "",
+                          "head": "", "body": ""
+                         },
+           "good-meat": {
+                         "theme": "m", "product": 1, "made": "fp",
+                         "phone": "col", "load": "6.3 MB", "first": "1.1 s",
+                         "head": "145 px", "body": "20 px"
+                        },
+           "google-cloud-healthcare": {
+                                       "theme": "l", "product": 1, "made": "",
+                                       "phone": "unseen", "load": "",
+                                       "first": "", "head": "", "body": ""
+                                      },
+           "hubtown": {
+                       "theme": "d", "product": 0, "made": "3", "phone": "tall",
+                       "load": "23.3 MB", "first": "", "head": "38 px",
+                       "body": "13 px"
+                      },
+           "igloo-inc": {
+                         "theme": "l", "product": 0, "made": "3",
+                         "phone": "tall", "load": "15 MB", "first": "",
+                         "head": "", "body": "18 px"
+                        },
+           "kombu": {
+                     "theme": "l", "product": 1, "made": "p", "phone": "col",
+                     "load": "5 MB", "first": "", "head": "70 px", "body": ""
+                    },
+           "kpr": {
+                   "theme": "m", "product": 0, "made": "3p", "phone": "col",
+                   "load": "48 MB", "first": "", "head": "90 px", "body": ""
+                  },
+           "kriss-ai": {
+                        "theme": "l", "product": 0, "made": "", "phone": "col",
+                        "load": "28.7 MB", "first": "", "head": "44 px",
+                        "body": ""
+                       },
+           "landonorris": {
+                           "theme": "m", "product": 1, "made": "3p",
+                           "phone": "tall", "load": "5.3 MB", "first": "",
+                           "head": "", "body": ""
+                          },
+           "lightship": {
+                         "theme": "l", "product": 1, "made": "fp",
+                         "phone": "col", "load": "16.9 MB", "first": "0.6 s",
+                         "head": "", "body": ""
+                        },
+           "m2-clinic": {
+                         "theme": "d", "product": 1, "made": "3",
+                         "phone": "col", "load": "11.2 MB", "first": "0.6 s",
+                         "head": "96 px", "body": "20.8 px"
+                        },
+           "messenger-abeto": {
+                               "theme": "l", "product": 1, "made": "3",
+                               "phone": "tall", "load": "5.9 MB", "first": "",
+                               "head": "", "body": ""
+                              },
+           "moncler-mondogenius": {
+                                   "theme": "m", "product": 0, "made": "f",
+                                   "phone": "unseen", "load": "", "first": "",
+                                   "head": "", "body": ""
+                                  },
+           "monet-100": {
+                         "theme": "d", "product": 0, "made": "fp",
+                         "phone": "tall", "load": "3.9 MB",
+                         "first": "0.2 to 0.4 s", "head": "320 px", "body": ""
+                        },
+           "montfort": {
+                        "theme": "l", "product": 0, "made": "3",
+                        "phone": "tall", "load": "12.3 MB", "first": "",
+                        "head": "30 px", "body": "16 px"
+                       },
+           "navigate": {
+                        "theme": "m", "product": 0, "made": "f",
+                        "phone": "unseen", "load": "", "first": "", "head": "",
+                        "body": ""
+                       },
+           "on-energy": {
+                         "theme": "m", "product": 1, "made": "3f",
+                         "phone": "col", "load": "13.4 MB", "first": "0.6 s",
+                         "head": "62 px", "body": "24 px"
+                        },
+           "oryzo": {
+                     "theme": "d", "product": 1, "made": "", "phone": "tall",
+                     "load": "16.2 MB", "first": "", "head": "",
+                     "body": "18 px"
+                    },
+           "pebble": {
+                      "theme": "l", "product": 1, "made": "fp", "phone": "col",
+                      "load": "9.9 MB", "first": "1.3 s", "head": "",
+                      "body": ""
+                     },
+           "pendereckis-garden": {
+                                  "theme": "d", "product": 0, "made": "3",
+                                  "phone": "tall", "load": "28.3 MB",
+                                  "first": "1.2 s", "head": "62 px",
+                                  "body": "20 px"
+                                 },
+           "polestar": {
+                        "theme": "m", "product": 1, "made": "fp",
+                        "phone": "col", "load": "1.4 MB", "first": "0.37 s",
+                        "head": "", "body": ""
+                       },
+           "rivian": {
+                      "theme": "l", "product": 1, "made": "fp", "phone": "col",
+                      "load": "3.6 MB", "first": "0.3 s", "head": "",
+                      "body": ""
+                     },
+           "rspca-animal-futures": {
+                                    "theme": "m", "product": 0, "made": "3f",
+                                    "phone": "tall", "load": "14.9 MB",
+                                    "first": "", "head": "160 px", "body": ""
+                                   },
+           "santioni-spirits": {
+                                "theme": "m", "product": 0, "made": "3",
+                                "phone": "col", "load": "8 MB", "first": "",
+                                "head": "", "body": ""
+                               },
+           "sea-shepherd-no-fishing-net": {
+                                           "theme": "d", "product": 1,
+                                           "made": "3f", "phone": "col",
+                                           "load": "14.1 MB", "first": "0.7 s",
+                                           "head": "", "body": ""
+                                          },
+           "seed": {
+                    "theme": "m", "product": 1, "made": "fp", "phone": "col",
+                    "load": "3.3 MB", "first": "0.6 s", "head": "", "body": ""
+                   },
+           "siena-film": {
+                          "theme": "m", "product": 0, "made": "fp",
+                          "phone": "tall", "load": "7.4 MB", "first": "3 s",
+                          "head": "", "body": ""
+                         },
+           "springs": {
+                       "theme": "m", "product": 1, "made": "fp", "phone": "col",
+                       "load": "", "first": "", "head": "", "body": ""
+                      },
+           "star-atlas": {
+                          "theme": "m", "product": 0, "made": "3",
+                          "phone": "tall", "load": "8.4 MB", "first": "",
+                          "head": "", "body": ""
+                         },
+           "tracing-art": {
+                           "theme": "l", "product": 1, "made": "p",
+                           "phone": "col", "load": "6.2 MB", "first": "",
+                           "head": "", "body": ""
+                          },
+           "umami-land": {
+                          "theme": "l", "product": 1, "made": "3",
+                          "phone": "unseen", "load": "", "first": "",
+                          "head": "", "body": ""
+                         },
+           "vibrant-wellness": {
+                                "theme": "l", "product": 1, "made": "3f",
+                                "phone": "tall", "load": "4.9 MB", "first": "",
+                                "head": "80 px", "body": ""
+                               },
+           "zentry": {
+                      "theme": "d", "product": 0, "made": "3f", "phone": "tall",
+                      "load": "6.1 MB", "first": "", "head": "",
+                      "body": "20 px"
+                     },
+           "zettajoule": {
+                          "theme": "l", "product": 1, "made": "fp",
+                          "phone": "col", "load": "3.95 MB", "first": "0.67 s",
+                          "head": "", "body": ""
+                         }
+          },
+ "absent": [
+            "testimonial", "logo wall", "price tier", "sparkle",
+            "purple gradient", "stock photo", "pop-up", "drop shadow"
+           ]
+}
