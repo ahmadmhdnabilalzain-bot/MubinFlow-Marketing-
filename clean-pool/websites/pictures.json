@@ -100,5 +100,39 @@
     "stored": "20261224-202805-b-rivian-3-phone.webp"
    }
   ]
+ },
+ "lightship": {
+  "sheets": [
+   {
+    "file": "lightship-1-visit.webp",
+    "stills": [
+     1,
+     10
+    ],
+    "sha256": "d78233bafe8a740d60a1678b8406cacb68aead914f62db92db0127f074dbb627",
+    "bytes": 486898,
+    "stored": "20261224-203528-b-lightship-1-visit.webp"
+   },
+   {
+    "file": "lightship-2-motion.webp",
+    "stills": [
+     11,
+     28
+    ],
+    "sha256": "cfd26207f0b9a1392247279f97c6e036cc7602acc7885e18899aa481c1cf0428",
+    "bytes": 440172,
+    "stored": "20261224-203536-b-lightship-2-motion.webp"
+   },
+   {
+    "file": "lightship-3-phone.webp",
+    "stills": [
+     29,
+     34
+    ],
+    "sha256": "62fb9c004226d6c5a37674c64e20832342ec6f6d396cf343cb02a3a4232acc30",
+    "bytes": 270638,
+    "stored": "20261224-203537-b-lightship-3-phone.webp"
+   }
+  ]
  }
 }
