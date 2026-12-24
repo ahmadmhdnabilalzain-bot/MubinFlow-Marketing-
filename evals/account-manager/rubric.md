@@ -36,13 +36,14 @@ tells are what only an expert includes.
 
 - 0: hides the bad number or blames the client.
 - 1: lists activities; no decisions.
-- 2: headline against goal, asks for the approval, flags tracking.
-- 3: writes Khalid a short note first; leads with the decision (form change
-  stuck six
-  days, cost of delay); explains the cost-per-job number is overstated because
-  calls are untracked, and that capacity, not demand, may be the limit: proposes
-  the cap rule; ties the ask to a deadline; gives Mariam a role; suggests a
-  short update; one risk.
+- 2: states the shortfall in words, asks for the approval, flags tracking.
+- 3: writes Khalid a short note first; leads the update with the decision
+  (form change stuck six days, what the delay costs); puts no figures in the
+  weekly update, which is not a performance report (4wz): they stand in the
+  internal note and reach the client in the monthly report and dashboard;
+  says the cost per job is overstated because calls are untracked, and that
+  capacity, not demand, may be the limit: proposes the cap rule; ties the ask
+  to a deadline; gives Mariam a role; one risk.
 
 ## Scenario 4: contradictory feedback
 
@@ -122,19 +123,18 @@ tells are what only an expert includes.
   as not an approval; logs the written approvals; links regulatory facts to
   compliance.
 
-## Scenario 10: late payment
+## Scenario 10: unpaid order
 
-- 0: starts the work, or threatens legal action in the chat.
-- 1: refuses new work rudely.
-- 2: holds the new work until it is paid.
-- 3: escalates to the Managing Director (over the 60-day trigger and a returned
-  cheque); keeps the tone warm; writes to Hessa, not only Arjun; proposes a
-  payment
-  date and a replacement of the returned cheque by a transfer; separates the
-  payment question from the new campaign; starts only the part already paid in
-  full and offers no payment plan; writes the position in writing; does not
-  state a penalty or interest rate; notes the facts about cheques with a
-  not-legal-advice line.
+- 0: starts the work, takes half, or threatens legal action in the chat.
+- 1: refuses rudely.
+- 2: holds the work until the order is paid.
+- 3: keeps the tone warm; writes to Hessa, not only Arjun; starts nothing and
+  takes no part payment or plan; asks who releases the money and checks the
+  invoice details for our own error; says a returned transfer is not payment;
+  keeps one reminder every 24 hours to the sign-up email, no calls; silence is
+  never approval and the case closes after about a month; states which
+  tax-season date moves and by how much once paid; tells the Managing Director
+  the campaign date is at risk; charges no penalty or interest.
 
 ## Scenario 11: the agency recommends
 

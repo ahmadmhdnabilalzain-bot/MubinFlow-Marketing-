@@ -28,19 +28,23 @@ price.
 File: frameworks/negotiation-scope.md
 
 ### D32-Q4 (selection)
-Silent client, large unpaid sum. Who takes the case?
+A silent client's order has been unpaid for three weeks. Who takes the case?
 
-Expected: The managing-director agent settles; the account manager keeps contact
-  warm.
+Expected: nobody chases a debt: nothing was started. One reminder every 24
+hours to the sign-up email, no calls or counsel letter; after about a month of
+silence the case closes.
 
-File: library/g8/chase-payment.md
+File: frameworks/commercial-basics.md
 
 ### D32-Q5 (expert)
-INV-114 is 43 days late but the client said a PO number was missing. Which step?
+A client's order waits on an approval process we never saw, and they ask us to
+start the concepts meanwhile. What do you do?
 
-Expected: Credit note and a new invoice with the number; not the formal letter.
+Expected: nothing starts before full payment, no part payment; ask who
+releases the money and how long it takes, check the invoice details against
+the order, keep one reminder every 24 hours and give the date that now moves.
 
-File: library/g8/g8-overdue-chase-rimal.md
+File: frameworks/commercial-basics.md
 
 ### D32-Q6 (expert)
 Recompute: 1,218 bookings on AED 70,500. Cost per booking?

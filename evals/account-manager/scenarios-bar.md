@@ -59,8 +59,8 @@ Task: give the estimate with a range, the phasing and the message to Khalid.
 
 Client: Daleel Home Care, April. Fee AED 9,000, no VAT; 41 hours worked; the
 rate card is AED 320; 9 hours of extras were absorbed. Media budget AED
-18,000; at day 14 AED 10,800 is spent. Capacity is full. One invoice is 34
-days late.
+18,000; at day 14 AED 10,800 is spent. Capacity is full. A new
+order has been placed and unpaid for 12 days.
 
 Task: produce the account sheet flags, the pacing call and what you do.
 

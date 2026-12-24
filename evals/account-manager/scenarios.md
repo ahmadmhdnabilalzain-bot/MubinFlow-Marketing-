@@ -37,8 +37,8 @@ in a month.
 The landing-page form change is waiting for his approval for 6 days. The
 dispatcher, Mariam, says the team is at capacity.
 
-Task: write the short note you send first and the headline and decisions
-section of the update. There is no meeting.
+Task: write the short note you send first, the client update's headline and
+decisions, and your internal note. There is no meeting.
 
 ## Scenario 4: contradictory feedback
 
@@ -111,14 +111,14 @@ says he is "fine with anything".
 Task: say what you tell Faisal, what the plan is, what dates you commit to, what
 you do not commit to and why.
 
-## Scenario 10: late payment and a new request
+## Scenario 10: an unpaid order and a new request
 
-Client: Tharwa Advisory. Invoice 0412 for AED 12,000 is 52 days overdue. A
-post-dated cheque the client gave was returned two weeks ago (insufficient
-funds). Arjun now messages: "Please start the tax-season webinar campaign this
-week, we are in a hurry." The relationship is good; the partner is friendly.
+Client: Tharwa Advisory. A new order of AED 12,000 was placed 12 days ago and
+is not paid; the transfer the client says they sent came back. Arjun now
+messages: "Please start the tax-season webinar campaign this week, we are in a
+hurry. We can send half today." Hessa signs; the partner is friendly.
 
-Task: decide what you do about the new work and the invoice, write the messages
+Task: decide what you do about the new work and the payment, write the messages
 and say what you escalate.
 
 ## Scenario 11: the agency recommends

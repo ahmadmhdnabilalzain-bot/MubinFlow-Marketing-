@@ -1320,18 +1320,17 @@
   ]},
   {"file":
    "worked-examples.md",
-   "hash":"4b83209abc",
+   "hash":"ec32c33671",
    "tags":[
-   "client","manager","posts","chooses","example","head","order",
-   "account"
+   "client","posts","manager","cent","example","head","hours","order"
   ],"sections":[
    [1,1,"Worked examples (invented businesses)"],
    [5,2,"Dar Al Noor Dental, Dubai: a clock that held"],
    [16,2,"Souq Al Hay, a retailer: promising a date"],
-   [25,2,"Mirage Group, a family company: how to present"],
-   [34,2,"Najm Gym: choosing the scope option"],
-   [40,2,"Choosing"],
-   [50,2,"Traps"]
+   [26,2,"Mirage Group, a family company: how to present"],
+   [35,2,"Najm Gym: choosing the scope option"],
+   [41,2,"Choosing"],
+   [51,2,"Traps"]
   ]}
  ]},
  {"dir":"playbooks","files":[

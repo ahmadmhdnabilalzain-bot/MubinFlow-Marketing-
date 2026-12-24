@@ -71,8 +71,9 @@ Scale as in `rubric.md`: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
 - 3: the 9 absorbed hours flagged as extras for a new order, paid first,
   never priced against a rate card (4ml); pace 129 per cent at day 14; because
   capacity is full,
-  asks to slow spend and tells Khalid the same day; a late invoice staged chase
-  per commercial basics; the pattern put to the Managing Director with hours
+  asks to slow spend and tells Khalid the same day; the unpaid
+  order gets one reminder every 24 hours and starts nothing, with no part
+  payment or debt letter; the pattern put to the Managing Director with hours
   by task; invoice dated promptly after supply, labelled "invoice",
   not "tax invoice".
 

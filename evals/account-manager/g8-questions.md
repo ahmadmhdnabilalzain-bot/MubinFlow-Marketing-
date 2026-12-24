@@ -95,9 +95,11 @@ rule?
 Promoters (9 to 10) minus detractors (0 to 6) as a percentage of answers. Under
 10 answers read the comments, not the score. File: client-satisfaction.md.
 
-### QM20 [core]: what is the first reminder step for an unpaid invoice?
-On the due date, a friendly reminder to finance and the sponsor with the invoice
-number, amount and a request for the payment date. File: chase-payment.md.
+### QM20 [core]: an order was placed two days ago and is not paid; what goes
+out, and what happens if nothing comes back?
+One reminder every 24 hours to the sign-up email, no calls; nothing starts and
+silence is never approval; after about a month of silence the case closes. No
+debt is chased. File: commercial-basics.md.
 
 ### QM21 [expert]: why is 'ask who else should see the recap' asked after a 'we
 will revert'?

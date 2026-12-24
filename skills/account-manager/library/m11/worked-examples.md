@@ -17,10 +17,11 @@ only.
 
 The client asks for a landing page and six posts by Thursday. Need 40
 hours; the two people have 60 hours in the window, 10 booked. With a 20 per cent
-buffer the script says promise with a condition: load after is 96.7 per
-cent. The Account Manager offers: Thursday for the page and three
-posts, the other three on the next Tuesday, copy due Monday noon. The
-client chooses the smaller scope for Thursday.
+buffer the whole job loads them to 96.7 per cent, above the 85 per cent line,
+so it is not promised. The Account Manager offers Thursday for the page and
+three posts (26 hours, 68.7 per cent with the buffer) and the other three
+posts on the next Tuesday, copy due Monday noon. The client takes the smaller
+scope for Thursday.
 
 ## Mirage Group, a family company: how to present
 

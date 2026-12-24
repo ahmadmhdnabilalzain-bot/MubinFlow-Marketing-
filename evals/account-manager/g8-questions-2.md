@@ -56,9 +56,12 @@ They cannot be assigned or waived; economic rights can be assigned with limits
 on future works, and a work made for another may belong to that person. File:
 clause-reading.md.
 
-### QM32 [expert]: an invoice is 316 days old and small; what steps apply?
-Counsel step by the clock, but first check whether the cause is ours; pause new
-scope per the contract. File: chase-payment.md.
+### QM32 [expert]: a client with a new, unpaid order asks us to start now and
+take half today, half on delivery. What do you do?
+Start nothing: work starts only after full payment; no part payment, payment
+plan or deposit. Say so warmly in writing, keep the daily reminder, and say
+what date moves; after about a month of silence the case closes. File:
+commercial-basics.md.
 
 ### QM33 [expert]: why is a Net Promoter score of 40 from five answers not a
 trend?
@@ -87,10 +90,11 @@ award. What do you do?
 Decline politely; a public servant cannot accept hospitality and the offence
 risk is personal. Not accept and log it. File: gifts-and-hospitality.md.
 
-### QM38 [selection]: a client's finance lead says an invoice lacks a purchase
-order, 30 days late. Which step?
-Fix the cause: credit note and a new invoice with the number, agree a date. Not
-the formal letter; the fault is ours. File: invoicing-queries.md.
+### QM38 [selection]: a client's finance lead says payment of a new order
+waits because the invoice lacks a purchase order. Which step?
+The fault is ours: issue a credit note and a new invoice with the number, keep
+the daily reminder, and start nothing until it is paid in full. Not a formal
+letter and not a part start. File: invoicing-queries.md.
 
 ### QM39 [selection]: a client with a strong result but a flat budget at
 renewal. Which play?

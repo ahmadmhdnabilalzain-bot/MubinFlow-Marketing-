@@ -824,19 +824,19 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15674790
+   "bytes": 15674861
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11197946
+   "bytes": 11198017
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12884207
+   "bytes": 12884278
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13846566
+   "bytes": 13846637
   },
   "website/craft": {
    "files": 1722,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5432205
+   "bytes": 5432276
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4490125
+   "bytes": 4490196
   },
   "social-content/rules": {
    "files": 34,
@@ -12847,9 +12847,9 @@
       "worked-examples.md": [
        "Worked examples (invented businesses)",
        "Invented UAE businesses; no real client, figure...",
-       "d3741340f6f50dc0",
+       "1d11ce59f1e2345a",
        "studies",
-       2408
+       2479
       ]
      }
     },

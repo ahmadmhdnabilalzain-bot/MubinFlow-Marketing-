@@ -68,9 +68,12 @@ decision gate.
 File: frameworks/estimate-and-phase.md
 
 ### Q12
-Which effective-rate gap flags an account, and which pace band flags media?
-Expected: more than 15 per cent below the card; media under 85 or over 115 per
-cent of pace by day 14.
+Which signs flag an account on the monthly sheet, and which pace band flags
+media?
+Expected: hours above the cost sheet by more than 15 per cent; absorbed extras
+above 10 per cent of the fee; any order placed and unpaid; media under 85 or
+over 115 per cent of pace by day 14. No price is set and no rate card is used
+to compare (5ca).
 File: frameworks/account-financials.md
 
 ### Q13

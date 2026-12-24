@@ -56,12 +56,12 @@
   },
   {
    "id": "evals/account-manager/d32-questions.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "Expected: Reduced scope at the same rate, or timing or ",
-    "format changes; never a ⏎ Expected: The managing-director ",
-    "agent; options are scope, timing, format, never"
+    "format changes; never a ⏎ A client's order waits on an ",
+    "approval process we never saw, and they ask us to"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87,7 +87,7 @@
   },
   {
    "id": "evals/account-manager/g8-questions.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "The client's office or protocol office; never guess the ",
@@ -228,7 +228,7 @@
   },
   {
    "id": "evals/account-manager/rubric.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "fresh agent using only the pack scores no 0 and a mean of ",
