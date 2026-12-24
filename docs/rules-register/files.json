@@ -42673,11 +42673,12 @@
   },
   {
    "id": "packages/video-tools/src/face-hold.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "/** How many faces one picture shows (the speaker's must ",
-    "show one). */"
+    "show one). */ ⏎ * is paired with a sheet, closest first. A ",
+    "person never seen is not judged"
    ],
    "check": "review",
    "reasonKey": "guidance",
