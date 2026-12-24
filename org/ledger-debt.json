@@ -1395,5 +1395,19 @@
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"
+ },
+ {
+  "id": "5cb",
+  "grade": "partial",
+  "unit": "w-walk-in",
+  "plan": [
+   "Every panel of an entered opening leads to a full product page;",
+   "a build whose opening ends elsewhere is refused by a test."
+  ],
+  "files": [
+   "tools/lib/site-build/pages/opening.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
  }
 ]

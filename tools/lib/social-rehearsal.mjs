@@ -11,10 +11,11 @@ import { standIns } from './social-rehearsal-standins.mjs';
 import { standInArabic } from './social-arabic.mjs';
 import { execFileSync } from 'node:child_process';
 import { loopWriter, ReviewHeld } from './social-loop.mjs';
+import { ownSite } from './own-site.mjs';
 
 const { client: C, order: O } = OWN;
 const MINUTE = 60_000, START = Date.parse('2026-12-23T06:00:00Z');
-const PROFILE = new URL('../../jobs/mubinflow-ae-site/client-profile.json',
+const profileOfSite = () => new URL(`../../${ownSite()}/client-profile.json`,
   import.meta.url);
 
 /** A fresh order in `folder` on the stand-ins, the clock turned by hand:
@@ -26,7 +27,7 @@ async function setup(folder, fakes, say) {
   await openOwnOrder(records, ['en']);
   // stand-ins teach a copy of our profile, never the filed one
   const profile = path.join(folder, 'profile.json');
-  fs.copyFileSync(PROFILE, profile);
+  fs.copyFileSync(profileOfSite(), profile);
   let now = START;
   const run = await openRun({ records, folder, say, clock: () => now,
     wiring: { model: 'stand-in', agents: fakes.agents,

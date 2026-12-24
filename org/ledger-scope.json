@@ -1276,7 +1276,10 @@
   "5bx": "all",
   "5by": "all",
   "5bz": "all",
-  "5ca": "all"
+  "5ca": "all",
+  "5cb": [
+   "website"
+  ]
  },
  "card": {
   "3g": [
@@ -1512,7 +1515,7 @@
    "Name the search service SEO and GEO, never \"AI search\"."
   ],
   "4ix": [
-   "Avoid the strict list of 12 template patterns: three-column grids,",
+   "Avoid the strict 12 template patterns: three-column grids,",
    "cookie-cutter heroes, alternating rows, boxed containers, default",
    "library looks."
   ],
@@ -1537,9 +1540,8 @@
    "Follow the website designer manual in the packs, without GSAP."
   ],
   "4jq": [
-   "Run the website journey: intake, five concept pictures, client",
-   "picks one; ask everything that could cause a \"you missed this\"",
-   "first."
+   "Website journey: intake, five concept pictures, client picks one; ask",
+   "everything that could cause a \"you missed this\" first."
   ],
   "4jw": [
    "Make website concepts with Nano Banana 3 and refine the chosen",
@@ -1574,8 +1576,8 @@
    "set for where the pictures are used."
   ],
   "4kv": [
-   "Watermark the concept pictures shown to clients, smartly enough",
-   "that a simple removal tool fails; keep them undownloadable."
+   "Watermark concept pictures for clients so a simple removal tool fails;",
+   "keep them undownloadable."
   ],
   "4kw": [
    "Add AEO, AIO and SXO to SEO and GEO work."
@@ -1999,8 +2001,8 @@
    "(light), so text meets 4.5:1."
   ],
   "4xr": [
-   "A home or company page concept carries the whole offer in the",
-   "brief; a feature of one product is never claimed for all."
+   "A home or company page concept carries the brief's whole offer; a",
+   "feature of one product is never claimed for all."
   ],
   "4xs": [
    "Every concept carries every item of the signed brief; a priority",
@@ -2011,8 +2013,8 @@
    "metaphor that suggests another sector is refused."
   ],
   "4yc": [
-   "Website concepts stay on the client's page; they select within the",
-   "day. No 5-minute lock; the build starts the moment they select."
+   "Website concepts stay on the client's page to select within the day;",
+   "no 5-minute lock; the build starts on selection."
   ],
   "4yg": [
    "Concept path: a one-page concept sheet, three writers draft short",
@@ -2083,8 +2085,8 @@
    "research the gap, record it and put it into the pool."
   ],
   "4zp": [
-   "What a client gives for one service (documents, links, products)",
-   "is read and handed to every service's seats for them."
+   "What a client gives one service (documents, links, products) is read",
+   "and handed to all their services' seats."
   ],
   "4zq": [
    "One client profile (documents, products, buyers, brand, answers,",
@@ -2198,7 +2200,7 @@
   ],
   "4en": [
    "Master conversion UX, type scales, 8-point spacing, accessibility,",
-   "scroll choreography, interactive 3D and design tokens."
+   "scroll, 3D and design tokens."
   ],
   "4eo": [
    "A website we build is stronger and more capable than Lovable,",
@@ -2359,9 +2361,8 @@
    "never copy them."
   ],
   "4bc": [
-   "Compare like with like: rivals share the client's speciality and",
-   "grade (pizza with pizza, new cars not used), never just the",
-   "sector."
+   "Compare like with like: rivals share speciality and grade (pizza with",
+   "pizza, new cars not used), not just the sector."
   ],
   "4bh": [
    "Show the client totals by type (say 3 UGC videos of 30 s), never model",
@@ -2431,6 +2432,10 @@
   "5ca": [
    "Every selling price is 0, meaning not set yet, until the builds are",
    "finished and the owner names it from real costs."
+  ],
+  "5cb": [
+   "An opening that is entered ends on that product's own full page: what",
+   "it is, who it is for, what it does, what to do next."
   ]
  },
  "more": {
@@ -2722,8 +2727,8 @@
   ],
   "4mt": [
    [
-    "Do not copy the reference websites and just change the colours and",
-    "logo to the client's; we want to raise the agents' standards."
+    "Never copy reference websites with the client's colours and logo",
+    "swapped in; we want to raise the agents' standards."
    ]
   ],
   "4nm": [
@@ -3461,8 +3466,8 @@
   ],
   "4ld": [
    [
-    "The creative director is the final approver of the five; then they",
-    "are generated, then the client sees those five images."
+    "The creative director finally approves the five; then they are",
+    "generated and the client sees those images."
    ],
    [
     "Image prompts are written after payment and intake and checked;",
@@ -3595,8 +3600,8 @@
      "website"
     ],
     "text": [
-     "Arabic in a canvas or 3D texture only when the browser shapes it",
-     "and the same words are real page text; never draw body text."
+     "Arabic in a canvas or 3D texture only when the browser shapes it and",
+     "it is also real page text; never draw body text."
     ]
    }
   ],
@@ -3604,12 +3609,6 @@
    [
     "Never say an email or WhatsApp campaign service is coming soon; a",
     "strategy may name it as the client's own task, in one line."
-   ]
-  ],
-  "5br": [
-   [
-    "A word found by code is only a note to the reader, never a reason to",
-    "drop; and a mend is made for every client, never one case."
    ]
   ],
   "5bs": [
@@ -3674,6 +3673,12 @@
    [
     "If none matches, improvise: add a new sector for that order",
     "(guidelines, references); never refuse an order outside our list."
+   ]
+  ],
+  "5cb": [
+   [
+    "It never ends on a bare screen or a short summary; so for every",
+    "client's website, each page or product an opening leads to."
    ]
   ]
  },

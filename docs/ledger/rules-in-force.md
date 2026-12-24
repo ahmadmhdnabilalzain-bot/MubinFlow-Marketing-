@@ -106,8 +106,8 @@ replaced is left out. The full entry is in LEDGER.md
   rival study is for our own work: aim to be better than rivals, never copy
   them.
 - 4bc: A field is a speciality and a grade, never a sector (owner, 2026-12-06) |
-  Compare like with like: rivals share the client's speciality and grade (pizza
-  with pizza, new cars not used), never just the sector.
+  Compare like with like: rivals share speciality and grade (pizza with pizza,
+  new cars not used), not just the sector.
 - 4bh: The price, what a client sees, direct interfaces (owner, 2026-12-07) |
   Show the client totals by type (say 3 UGC videos of 30 s), never model or tool
   names.
@@ -2204,9 +2204,9 @@ replaced is left out. The full entry is in LEDGER.md
   Sans Arabic, SF only through the system stack; touch targets 44 px with an 8
   px gap; no preloader. The checklist audits are kept private until their gaps
   are fixed.
-- 4xr: A home or company page concept carries the whole offer in the brief; a
-  feature of one product is never claimed for all. A statement is a concept's
-  angle, never its scope. (Replaced in part by 4ya.)
+- 4xr: A home or company page concept carries the brief's whole offer; a feature
+  of one product is never claimed for all. A statement is a concept's angle,
+  never its scope. (Replaced in part by 4ya.)
 - 4xs: Every concept carries every item of the signed brief; a priority sets
   emphasis (size, order, space), never scope. Concepts differ by angle, look and
   structure, never by dropping brief items. (Replaced in part by 4ya.)
@@ -2737,3 +2737,8 @@ replaced is left out. The full entry is in LEDGER.md
   is 0 no client is charged or served for nothing, and no page, message or agent
   states a figure, a zero or "free": the client is told the price is shown
   before paying.
+- 5cb: an opening that is entered ends on that product's own full page, at its
+  own address, where a stranger learns what the product is, who it is for, what
+  it does and what to do next; it never ends on a bare screen or a short
+  summary. This holds for every client's website, with every page or product an
+  opening leads to.

@@ -11,9 +11,9 @@ import { productsIn } from './one-product.mjs';
 import { ownBrand, ownDesktop, ownScreens } from './social-own-brand.mjs';
 import { fullName, pageFacts, setOf } from './social-own-products.mjs';
 import { DOSSIER } from './client-dossier.mjs';
+import { ownSite } from './own-site.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
-const SOURCE = 'jobs/mubinflow-ae-site';
 const PRODUCT = 'Insurance Brokers';
 export const OWN = { client: 'mubinflow-social-1',
   order: 'mubinflow-social-1', product: PRODUCT,
@@ -38,6 +38,7 @@ export function brandFrom(name, colours) {
 /** The signed brief and order of our site; refused when either is not
  * ours or not signed off. */
 function signedSource() {
+  const SOURCE = ownSite();
   const order = read(`${SOURCE}/order.json`);
   const doc = read(`${SOURCE}/docs/client-brief.json`);
   if (order.ownSite !== true) {
@@ -105,7 +106,7 @@ export function oneProduct(read, name = OWN.business) {
  * it: the file the signed website order names, under this order's client
  * id. What a comment teaches is written back to that one file. */
 export function ownProfile(records, file) {
-  const named = read(`${SOURCE}/order.json`).profile;
+  const named = read(`${ownSite()}/order.json`).profile;
   const at = path.resolve(root, file ?? named.file);
   const held = () => JSON.parse(fs.readFileSync(at, 'utf8'));
   return {
