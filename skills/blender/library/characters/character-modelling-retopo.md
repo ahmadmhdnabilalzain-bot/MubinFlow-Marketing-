@@ -41,8 +41,8 @@ the near alternatives do not (LEDGER 4gx). Where none fits, say so.
   bends on screen. Starting point: sculpt, then retopologise on the sculpt,
   subdivide at render. Depart when: the body never moves, so remesh and
   render. Trap: a voxel remesh used as the final mesh [S712].
-- **MPFB base human.** Study and tests only, not used in client work: a
-  free CC0 base mesh with its clothes and rig [S730].
+- **MPFB base human.** Decision rule: study and tests only, never in client
+  work. Starting point: the CC0 base mesh with its clothes and rig [S730].
   Depart when: a hero that must be unique. Trap: topology edited after rigging
   breaks shape keys [S708].
 - **Skin-modifier blockout.** Decision rule: pick it to test a pose or a

@@ -411,15 +411,15 @@
   ]},
   {"file":
    "discount-ladder.md",
-   "hash":"1b814c2946",
+   "hash":"c6a554af20",
    "tags":[
-   "discounts","sheet","cost","ladders","free","order","price","term"
+   "discounts","sheet","cost","ladders","free","order","price","falls"
   ],"sections":[
    [1,1,"Discounts, ladders by cost and disguised discounts"],
    [15,2,"Ladders from the cost curve"],
-   [42,2,"Who approves"],
-   [49,2,"Disguised discounts"],
-   [74,2,"Choosing"]
+   [41,2,"Who approves"],
+   [48,2,"Disguised discounts"],
+   [73,2,"Choosing"]
   ]},
   {"file":
    "field-work-card.md",

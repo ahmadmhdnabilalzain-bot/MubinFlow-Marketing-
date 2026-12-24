@@ -31,8 +31,8 @@ kind of paid call inside it (attempt-budget.md). Each step may be
 attempted twice at most, and a piece's total actual cost may not
 pass twice its estimate, whichever bites first. Every paid call that
 produces or changes media counts. No seat may allow a third
-attempt (4k); the engine
-refuses it. Every request is
+attempt (4k); the engine refuses it. What to do after two misses is
+your manager's decision, then the managing director's. Every request is
 written to land the first time; the second changes one thing and
 says why.
 

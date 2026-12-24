@@ -24,9 +24,8 @@ lines that fall are real, and each is written onto the sheet in USD:
 - **Reused assets** from earlier periods, where the client's licence
   allows reuse.
 
-There is no term ladder: one order at a time, with no 12-month term
-and no renewal (4nr). No bundle is sold: each service is its own order
-(4rw, 4vi).
+There is no term ladder: one order at a time, with no renewal (4nr). No
+bundle is sold: each service is its own order (4rw, 4vi).
 
 Volume ladder (more pieces a period): one sheet a package size, batch
 lines counted once; send the table to the Managing Director, who passes

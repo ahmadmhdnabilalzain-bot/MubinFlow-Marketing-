@@ -65,7 +65,7 @@ by the client: plain words. No result is guaranteed.
   by the client to the platform. One line: keep that amount available
   on your card; after you Connect, we spend up to it, never above.
 - A social-media client is offered the two packages (16 and 30). Other
-  services: a job or package for one order, no monthly fee (4nr).
+  services: a job or package, one order at a time (4nr).
 - Lean: content `price not set yet`; boosting: the client's own ad spend.
   Holds
   actions: <which>. Leaves out: <what>.

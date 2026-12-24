@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15677133
+   "bytes": 15677158
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -832,35 +832,35 @@
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12887420
+   "bytes": 12887445
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13849703
+   "bytes": 13849728
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11251267
+   "bytes": 11251320
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6130887
+   "bytes": 6130938
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10526382
+   "bytes": 10526433
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6572258
+   "bytes": 6572309
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11168877
+   "bytes": 11168928
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10174981
+   "bytes": 10175032
   },
   "website/order-steps": {
    "files": 61,
@@ -892,7 +892,7 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5434611
+   "bytes": 5434636
   },
   "seo-geo/studies": {
    "files": 814,
@@ -12955,9 +12955,9 @@
      "recommend-after-assessment.md": [
       "Playbook: the agency recommends, after assessin...",
       "Verified: 2026-12-14",
-      "c7d7b69e3d895047",
+      "ad1fc85a0b83de3a",
       "craft",
-      14678
+      14664
      ],
      "regulated-launch.md": [
       "Playbook: a regulated launch with a fixed date",
@@ -13027,9 +13027,9 @@
      "agency-recommendation.md": [
       "Template: agency-recommendation",
       "Artifact id `agency-recommendation`. Made by th...",
-      "3f37110ccd7ca065",
+      "d87617c1a5e11f71",
       "craft",
-      6189
+      6180
      ],
      "client-update.md": [
       "Template: client-update",
@@ -14344,9 +14344,9 @@
       "character-modelling-retopo.md": [
        "Characters: getting a body that can deform",
        "Read: 2026-12-13 from the Blender 5.3 manual an...",
-       "cacf0cc58afac7be",
+       "b54e946564586b55",
        "studies",
-       10406
+       10431
       ],
       "character-rigging-skinning.md": [
        "Characters: rigs, skinning, faces and shape keys",
@@ -20024,9 +20024,9 @@
      "discount-ladder.md": [
       "Discounts, ladders by cost and disguised discounts",
       "Verified: 2026-12-20. Read when a client asks f...",
-      "296cf0218c94db11",
+      "75d3fca991adbd5a",
       "craft",
-      4144
+      4123
      ],
      "field-work-card.md": [
       "Field-work card: shoots and other real-world se...",
@@ -28241,9 +28241,9 @@
      "template-system.md": [
       "Playbook: brand template system",
       "Verified: 2026-12-14",
-      "cb6edd7e61e373db",
+      "3c01f90b836de008",
       "craft",
-      4345
+      4356
      ],
      "usability-check.md": [
       "Playbook: usability check of your own design",
@@ -32852,9 +32852,9 @@
     "SKILL.md": [
      "Media generation",
      "Used by the social media manager, graphic desig...",
-     "79fa2be5cbf933fa",
+     "cd1ad50fe0287e89",
      "craft",
-     9112
+     9198
     ],
     "attempt-budget.md": [
      "The attempt budget",

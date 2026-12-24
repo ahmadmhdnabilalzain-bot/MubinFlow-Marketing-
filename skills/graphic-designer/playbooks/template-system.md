@@ -46,8 +46,8 @@ month) or more than one person or agent will produce on-brand work.
     logo, colour), leave free only the fields that must change (image,
     copy), and ask its own staff why they left. Method and thresholds:
     [adoption and health checks](../frameworks/design-system-governance.md).
-    Done when the guide states the adoption method and leaves the named
-    owner and review date for the client to fill in.
+    Done when the guide states how the adoption count is made and leaves
+    the named owner and review date for the client to fill in.
 
 ## Decision points
 

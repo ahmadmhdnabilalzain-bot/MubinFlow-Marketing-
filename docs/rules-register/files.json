@@ -46291,7 +46291,7 @@
   },
   {
    "id": "skills/account-manager/playbooks/recommend-after-assessment.md",
-   "rules": 28,
+   "rules": 27,
    "kinds": "all",
    "words": [
     "The calendar was planned once, for the 30-piece month. You ",
@@ -49117,7 +49117,7 @@
     "skills/blender/library/characters/character-modelling-re",
     "topo.md"
    ],
-   "rules": 14,
+   "rules": 15,
    "kinds": "ugc-photo-video",
    "words": [
     "and cleaning that model, never building a body by script. ",

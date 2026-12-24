@@ -1585,9 +1585,10 @@
   ]},
   {"file":
    "character-modelling-retopo.md",
-   "hash":"5b02ff3ad7",
+   "hash":"df505476ef",
    "tags":[
-   "sculpt","characters","body","blender","edge","scale","mesh","never"
+   "sculpt","characters","body","blender","edge","never","scale",
+   "starting"
   ],"sections":[
    [1,1,"Characters: getting a body that can deform"],
    [23,2,"Choosing"],

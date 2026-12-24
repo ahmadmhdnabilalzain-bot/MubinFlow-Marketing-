@@ -109,7 +109,7 @@ receives.
    `not-yet` says so. Check against the service list, never from
    memory or from what a maker hopes. [judgment]
 10. **Bound the tiers by the product.** For each sum the client stated for
-    this order (never a monthly fee: per job or package, 4nr), ask `intake_read`
+    this order (priced per job or package, 4nr), ask `intake_read`
     with part `sizing` for the sum (and the days if the client's term is not
     thirty). The answer is the ceiling of what a sum can hold, never the plan: a
     ceiling is not a rhythm an account keeps. If the answer says it is not
