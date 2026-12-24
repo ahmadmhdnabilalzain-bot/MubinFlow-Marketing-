@@ -10,8 +10,7 @@ brand's names from its base.
 
 What a movement must feel like (M1-M12):
 
-- `motion/arrival.md`: one lead movement, and parts arriving
-- `motion/pointer.md`: pointer, hover and press
+- `motion/panels.md`: panels arriving, leaning, hover and press
 - `motion/by-hand.md`: a thing turned or switched by the hand
 - `motion/camera.md`: camera, cloud and film tied to scroll
 - `motion/words.md`: words in the scene and the travelling mark
