@@ -217,6 +217,14 @@ export async function genFilmPorts(o) {
     portrait: ({ look }) => metered('social-film-speaker', () =>
       judgedPortrait({ look, brief: o.brief, job: o.job, dir: o.dir,
         tail: ONE_FACE })),
+    /** The voice seat casts one voice from the live list (free reads),
+     * for the character in the prepared list, and says why. */
+    async castVoice({ film, list }) {
+      const { castVoice, wantOf } = await import('./voice-cast.mjs');
+      const { pickVoice } = await import('./voice-cast-seat.mjs');
+      return castVoice({ want: wantOf(film, list), list: o.voiceList,
+        pick: (rows, want) => pickVoice({ o, rows, want }) });
+    },
     async speech({ text, voice, language }) {
       const op = planned(m.planFalSpeech({ text, voice, language }));
       const got = await send('social-film-voice', op, m.runFalSpeech);

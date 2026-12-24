@@ -19,6 +19,9 @@ export function fakePorts(log = [], { fail, voiceSeconds = 3.2,
     prepared: () => [],
     // the order's cap and what it has spent (not a logged call)
     budget: async () => ({ capUsd: cap, spentUsd: spent }),
+    // a free read and the seat's pick (not a logged call)
+    castVoice: async () => ({ voiceId: 'v-en-1', name: 'Test Voice',
+      reason: 'fits the character' }),
     animatic: step('animatic', async (shots, out) => {
       fs.writeFileSync(out, 'animatic');
       return { seconds: shots.reduce((a, s) => a + s.seconds, 0) };
@@ -47,8 +50,8 @@ export function fakePorts(log = [], { fail, voiceSeconds = 3.2,
 }
 
 export const SPOKEN = { speaker: { look: 'A woman in her thirties in a '
-  + 'plain long blouse at a bakery counter', voice: { id: 'v-en-1',
-  language: 'en' } }, shots: [
+  + 'plain long blouse at a bakery counter', voice: { language: 'en' } },
+  shots: [
   { scene: 'She greets the camera at the counter', seconds: 4,
     line: 'Fresh from the oven at seven, come by.' },
   { scene: 'A tray of loaves slides onto the counter', seconds: 3 }] };

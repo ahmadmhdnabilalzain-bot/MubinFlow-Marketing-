@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { copyFaults, faultLines } from './site-copy-gates.mjs';
 import { gateOnce } from './site-gate-lines.mjs';
+import { arabicFirst } from './site-lines-arabic.mjs';
 import { seatRepaired } from './site-seat.mjs';
 import { pairedFaults } from './site-engine-check.mjs';
 import { byCode, wants } from './scope-languages.mjs';
@@ -70,15 +71,24 @@ const EN = 'You write one short line for each screen of a product tour on a '
   + 'from the signed facts only. No figure, no promise of a result, never '
   + `the brand name alone. One sentence, aim at most ${LINE_AIM} characters. `
   + 'Answer one JSON object {"lines":[{"screen","en"}]}.';
+const ASK = 'Write one short line for each screen of a product tour: what '
+  + 'that screen does for the person using it. One sentence, aim at most '
+  + `${LINE_AIM} characters, never the brand name alone. Answer one JSON `
+  + 'object {"lines":[{"id","ar"}]}, one for each id given.';
 const AR = 'You write Modern Standard Arabic for the lines of a product '
   + 'tour, meaning for meaning, addressing the reader in the plural, '
   + 'product names in Latin letters exactly. No claim the English does '
   + 'not make. Answer one JSON object {"lines":[{"id","ar"}]}.';
 
-async function englishOf(ctx, f, screens) {
+/** Each screen with what it shows and its product's words. */
+function screenFacts(ctx, f, screens) {
   const shows = shownOn(ctx.order?.screenAssets ?? ctx.screenAssets);
-  const sent = screens.map((s) => ({ ...s, shows: shows.get(s.screen),
+  return screens.map((s) => ({ ...s, shows: shows.get(s.screen),
     about: list(f.products).find((p) => p.name === s.product)?.about }));
+}
+
+async function englishOf(ctx, f, screens) {
+  const sent = screenFacts(ctx, f, screens);
   const faults = faultsOf(f, screens.map((s) => s.screen), 'screen', 'en');
   const said = await seatRepaired(ctx, { role: 'copywriter',
     step: 'turns-en', system: EN, facts: f, task: JSON.stringify(sent) },
@@ -98,13 +108,25 @@ async function arabicOf(ctx, f, english) {
     ({ ...l, ar: said.lines.find((x) => x.id === l.id).ar })) };
 }
 
+/** No English: each line written in Arabic from what the screen shows. */
+async function arabicFrom(ctx, f, screens) {
+  const sent = screenFacts(ctx, f, screens)
+    .map((s, i) => ({ id: `turn-${i + 1}`, ...s }));
+  const ids = sent.map((l) => l.id);
+  const { group } = await arabicFirst(ctx, f, { key: 'turns',
+    step: 'turns-first-ar', system: ASK, task: JSON.stringify(sent),
+    linesOf: (a) => list(a.lines), faults: faultsOf(f, ids, 'id', 'ar') });
+  return group;
+}
+
 /** The lines written but not yet gated, and how to build the field from
  * the gate's answer; undefined for a concept with no scroll turn. */
 export async function turnsDraft(ctx, f, concept) {
   const screens = turnScreens(concept, f.products);
   if (screens.length === 0) return undefined;
-  const en = await englishOf(ctx, f, screens);
-  const group = wants(f, 'ar') ? await arabicOf(ctx, f, en) : undefined;
+  const en = wants(f, 'en') ? await englishOf(ctx, f, screens) : [];
+  const group = !wants(f, 'ar') ? undefined : wants(f, 'en')
+    ? await arabicOf(ctx, f, en) : await arabicFrom(ctx, f, screens);
   return { group, build: (gated = []) =>
     screens.map((s, i) => ({ product: s.product, screen: s.screen,
       line: byCode(f, en[i], gated.find((g) => g.id === `turn-${i + 1}`)

@@ -6,7 +6,7 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import './lib/logo-tsx.mjs';
-import { orderFileOf, orderPorts, routeWriter } from
+import { gateJob, orderFileOf, orderPorts, routeWriter } from
   './lib/logo-ports-order.mjs';
 import { cafeBrief, cafeSheet } from './lib/logo-fixture.mjs';
 
@@ -33,4 +33,25 @@ test('the seats refuse while judging is held', async () => {
     /judging is held/);
   await assert.rejects(p.symbols.judge({ idea: {}, rubric: 'r' }),
     /judging is held/);
+});
+
+test('the gateway takes the job number of an order\'s calls', async () => {
+  const { gatedCommand, withUsage, writeOrderId } =
+    await import('./lib/usage.mjs');
+  const { writeSignedBrief } = await import('./lib/logo-run.mjs');
+  const dir = tmp();
+  const job = gateJob('logo-l1');
+  writeOrderId(dir, 'logo-l1');
+  // an order's call also wants its signed brief (the door)
+  writeSignedBrief(dir, 'logo-l1', cafeBrief, 'Salma', '2026-12-24');
+  let ran = 0;
+  // a stub stands for the model: nothing is sent or paid
+  await withUsage({ job, dir, root: dir, step: 'logo-read-back', role:
+    'quality-reviewer', service: 'logo-and-identity',
+  actions: ['logo-mark'] }, () => gatedCommand({ provider: 'anthropic',
+    model: 'claude-sonnet-5-6', actions: ['logo-mark'], query: 'x',
+    askStep: 'read', estimateUsd: 0.01 }, async () => { ran++;
+    return { text: '', costUsd: 0 }; }));
+  assert.equal(ran, 1);
+  assert.equal(gateJob('C-0001-J001'), 'C-0001-J001');
 });

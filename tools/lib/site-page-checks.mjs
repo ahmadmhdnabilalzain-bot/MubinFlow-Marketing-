@@ -60,7 +60,8 @@ const goalFaults = (name, row) => (!/^contact/i.test(name)
   ? [] : [{ field: 'action', fault: 'the contact form action is missing' }]);
 
 const parity = (name, row) => (row.arabic === undefined ? []
-  : shapeFaults(row.arabic, { count: sectionsOf(row.english),
+  : shapeFaults(row.arabic, { count: row.english === undefined ? undefined
+    : sectionsOf(row.english),
     home: name.toLowerCase() === 'home' }))
   .filter((x) => /sections|heading/.test(x))
   .map((fault) => ({ field: 'arabic', fault }));
@@ -69,7 +70,7 @@ const parity = (name, row) => (row.arabic === undefined ? []
 const banFaults = (f, row) => copyFaults({ heading: row.heading,
   english: row.english, arabic: row.arabic,
   ctaLabel: list(row.callsToAction).map((c) =>
-    `${c.label?.en} ${c.label?.ar}`).join('\n'),
+    Object.values(c.label ?? {}).join(' ')).join('\n'),
   titleEn: row.titleEn, titleAr: row.titleAr,
   descriptionEn: row.descriptionEn, descriptionAr: row.descriptionAr }, f);
 
@@ -91,8 +92,9 @@ export function copyDocFaults(f, body) {
       const row = { ...found, ...fieldsOf(found) };
       return [...namedFaults(f, name, row), ...footerFaultsOf(f, name, row),
         ...actionFaults(f, name, row), ...goalFaults(name, row),
-        ...countFaults(row.english), ...parity(name, row),
-        ...productFaults(f, name, row.english), ...partFaults(f, name, row,
+        ...countFaults(row.english ?? row.arabic), ...parity(name, row),
+        ...(row.english === undefined ? []
+          : productFaults(f, name, row.english)), ...partFaults(f, name, row,
           body),
         ...(name.toLowerCase() === 'home' && wants(f, 'ar')
           ? headlineFaults(f.concept?.headline?.ar, row.arabic) : []),

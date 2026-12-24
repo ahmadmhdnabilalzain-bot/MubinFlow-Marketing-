@@ -4,11 +4,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { measureRate } from './lib/frame-measure.mjs';
 import { config, stepAsk } from './lib/gen-loop-testkit.mjs';
+import { recordFile } from './lib/motion-model.mjs';
 import { motionMaker } from './lib/website-motion-maker.mjs';
 
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'true-rate-'));
@@ -34,6 +36,12 @@ const render = (still) => async (s, out) => {
 function make(still) {
   const glb = path.join(temp(), 'm.glb');
   fs.writeFileSync(glb, 'glb');
+  // filed as the one road files it
+  fs.writeFileSync(recordFile(glb), JSON.stringify({
+    madeBy: 'gateway-picture+image-to-3d+blender-clean', source: 's',
+    model: 'm', prompt: 'p', licence: { route: 'fal' },
+    sha256: createHash('sha256').update(fs.readFileSync(glb))
+      .digest('hex') }));
   const order = { motion: { motion: 'made-3d' }, records: [
     { artifact: 'website-design', kind: 'make', richMedia: {
       routes: [{ kind: 'made-3d', why: 'w' }] } },

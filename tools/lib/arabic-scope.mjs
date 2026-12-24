@@ -47,6 +47,11 @@ export const RULES = [
   S('tools/lib/social-calendar-dry-agents.mjs', 'dry-run fake writer'),
   M('packages/worker-service/src/social-hashtags.ts',
     'Arabic place words a hashtag may carry; never shown'),
+  M(['packages/host-prod/src/logo-sheet.ts',
+    'tools/lib/lettering-change.mjs', 'tools/lib/scope-languages.mjs',
+    'packages/worker-service/src/social-caption-gate.ts'],
+  'commas, letters, language names and currency words a text is read '
+    + 'by; never shown'),
   S(/^tools\/lib\/seo-geo-(fixture|faults)/, 'fixture and planted faults'),
   M(/^tools\/lib\/seo-geo-(g-|util|page)/, 'SEO and GEO gate detectors'),
   M(['tools/lib/owner-terms-gate.mjs', 'tools/lib/client-ai-word.mjs',

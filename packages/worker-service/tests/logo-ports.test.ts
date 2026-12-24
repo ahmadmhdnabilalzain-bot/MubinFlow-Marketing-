@@ -6,6 +6,8 @@ import { logoState, type LogoEvent } from "../src/logo-order";
 import { logoOrderWatch } from "../src/logo-watch";
 import { SERVICE_DEFAULTS } from "../src/settings";
 import { memoryRecords } from "../src/records";
+import { logoAct } from "../src/logo-acts";
+import { queuedMessages } from "../src/client-messages";
 import type { JobPorts } from "../src/types";
 
 const T0 = Date.parse("2026-12-20T06:00:00Z");
@@ -141,5 +143,39 @@ describe("what the scheduler reads of a logo order", () => {
     r.ran.length = 0;
     await r.tick();
     expect(r.ran).toEqual([]);
+  });
+});
+
+describe("a fact the intake does not hold", () => {
+  const asked: LogoEvent = { kind: "facts-asked", fact: "public phone",
+    at: iso(T0) };
+  const reply = (r: ReturnType<typeof rig>, text: string) => logoAct(
+    { records: r.records, host: { ports: { store: { get: async () =>
+      ({ ok: false }) }, notify: { put: async () =>
+      ({ ok: true }) } } } } as never, r.ev, "cafe", "L1",
+    { kind: "facts", text }, iso(T0));
+
+  it("waits on the client, and the reply sends the order on", async () => {
+    const r = rig([...paid, asked]);
+    expect(logoState(r.events, iso(T0)).step).toBe("facts");
+    await r.tick();
+    expect(r.ran).toEqual([]);
+    expect(await reply(r, "+971 4 555 0182")).toEqual({ ok: true });
+    expect(r.events.at(-1)).toMatchObject({ kind: "facts-given",
+      fact: "public phone", text: "+971 4 555 0182" });
+    const said = await queuedMessages(r.records, "cafe");
+    const noted = said.filter((m) => m.key.includes("facts-noted"));
+    expect(noted).toHaveLength(1);
+    expect(noted[0]!.en).toContain(
+      "your public phone number: “+971 4 555 0182”");
+    expect(logoState(r.events, iso(T0)).step).toBe("routes");
+    await r.tick();
+    expect(r.ran).toEqual(["routes"]);
+  });
+
+  it("takes no reply when nothing was asked", async () => {
+    const r = rig(paid);
+    expect(await reply(r, "hello")).toMatchObject({ ok: false,
+      code: "not-asked" });
   });
 });

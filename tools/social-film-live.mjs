@@ -66,7 +66,7 @@ const SCRIPT = { kind: 'reel', platform: 'instagram', day: '2026-12-23',
     ar: 'خبز طازج من الفرن في السابعة. مخبز ديون في القوز.' },
   film: { speaker: { look: 'A woman in her thirties in a plain dark '
     + 'abaya and headscarf, behind a bakery counter', voice: {
-    id: 'EXAVITQu4vr4xnSDxMaL', language: 'en' } }, shots: [
+    language: 'en' } }, shots: [
   { scene: 'She stands behind the counter in warm morning light and '
     + 'greets the camera', seconds: 4,
   line: 'Fresh from the oven at seven. Come by.' },

@@ -494,6 +494,19 @@ function failed(err, e, r) {
 
 const PLATFORM_FETCH = globalThis.fetch;
 
+/** For a proof run that must buy nothing from the hosts it names: from
+ * here on a call to one is refused before it is sent. */
+export function refuseHosts(pattern) {
+  const real = globalThis.fetch;
+  globalThis.fetch = (url, init) => {
+    const to = String(url?.url ?? url);
+    if (pattern.test(to)) {
+      throw new Error(`paid host refused in this proof: ${to}`);
+    }
+    return real(url, init);
+  };
+}
+
 /** Why a fal call cannot work from here, or null. Node's fetch skips
  * the proxy unless NODE_USE_ENV_PROXY=1, and the proxy is what adds the
  * fal key: without it the call goes out with a dummy key and fails.

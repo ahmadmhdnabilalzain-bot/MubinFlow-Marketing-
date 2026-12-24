@@ -88,6 +88,25 @@ export const arabicTask = (page, en, f) => `Page "${page}". Write it in Modern `
     DESC_AIM})}.\n`
   + `[ENGLISH]\n${JSON.stringify(en)}\n[END ENGLISH]`;
 
+/** Arabic as the only language: written from the brief, not translated. */
+export const arabicFirstTask = (page, f) => `Page "${page}". Write it in `
+  + 'Modern Standard Arabic from the facts, not as a translation; names '
+  + 'kept in Latin letters.\n`arabic` holds the whole page: a "# " line, '
+  + '2 or 3 "## " sections, each heading with its paragraph (aim '
+  + `${BLOCK[0]} to ${BLOCK[1]} words).`
+  + secondAr(page, f)
+  + (isHome(page) ? ` The "# " line is the picked Arabic headline "${
+    f.concept.headline.ar}" addressed to the plural: change only the `
+    + 'address.' : '')
+  + (isHome(page) && f.footer?.lines?.length ? ' End with "---" and the '
+    + 'footer lines, keeping every number and ©.' : '')
+  + ' Address the reader in the plural. Promise no reply time.'
+  + (f.sections?.[page] ?? []).map((s) => s.name === 'Vision'
+    ? ' Hold a "## الرؤية" section stating an aim only.' : '').join('')
+  + '\nAnswer {"arabic","gloss" (literal English of the Arabic),'
+  + `"ctaLabelAr","titleAr" (aim ${TITLE_AIM}),"descriptionAr" (aim ${
+    DESC_AIM})}.`;
+
 export function englishFaults(page, f) {
   return (a) => {
     const out = copyFaults({ heading: a.heading, english: a.english,
@@ -112,8 +131,11 @@ export function englishFaults(page, f) {
   };
 }
 
+/** The sections the English has; none to match when there is none. */
+const countOf = (en) => (en.english === undefined ? undefined
+  : sectionsOf(en.english));
 const arabicShape = (page, en, text) => shapeFaults(text, {
-  count: sectionsOf(en.english), home: isHome(page) });
+  count: countOf(en), home: isHome(page) });
 const headline = (page, en, text) => (isHome(page)
   ? headlineFaults(en.arabicHeadline, text) : []);
 
@@ -166,7 +188,7 @@ export function pageGroup(f, step, en, ar) {
     return [...faultLines(copyFaults(shown, f)),
       ...faultLines(signed === null ? []
         : headlineFaults(signed, shown.arabic)),
-      ...shapeFaults(shown.arabic, { count: sectionsOf(en.english),
+      ...shapeFaults(shown.arabic, { count: countOf(en),
         home: step === HOME_STEP })];
   };
   return { lines, check, rebuilt };
@@ -175,10 +197,12 @@ export function pageGroup(f, step, en, ar) {
 export function pageRow({ name, en, ar }, f) {
   const home = name.toLowerCase() === 'home';
   const t = (v) => String(v).trim();
-  return { heading: t(en.heading), path: slugOf(name),
+  // with no English the page keeps the signed brief's own name
+  return { heading: t(en?.heading ?? name), path: slugOf(name),
     purpose: `The ${name} page of the signed brief.`,
-    text: textOf({ english: t(en.english), titleEn: t(en.titleEn),
-      descriptionEn: t(en.descriptionEn), ...(ar ? { arabic: t(ar.arabic),
+    text: textOf({ ...(en ? { english: t(en.english),
+      titleEn: t(en.titleEn), descriptionEn: t(en.descriptionEn) } : {}),
+      ...(ar ? { arabic: t(ar.arabic),
         titleAr: t(ar.titleAr), descriptionAr: t(ar.descriptionAr) }
         : {}) }),
     ...(ar ? { gloss: t(ar.gloss) } : {}),
