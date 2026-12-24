@@ -56,7 +56,8 @@ Rules [judgment unless tagged]:
    review day.
 5. Audience: the UAE and the language mix of the culture map; do not
    widen to "all" to spend a sum.
-6. Creator posts: confirm the permit (uae.md) and the authorisation
+6. Creator posts (advice only until talent signs up): confirm the permit
+   (uae.md) and the authorisation
    code before the boost, and the pull rule.
 7. Read paid and organic apart: paid likes, shares and comments are
    counted within 1 day of a paid view [S9818]; keep the two columns.

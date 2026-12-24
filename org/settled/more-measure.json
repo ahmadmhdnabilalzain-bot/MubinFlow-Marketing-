@@ -1,0 +1,44 @@
+{
+ "topic": "measure",
+ "checked": "2026-12-24",
+ "entries": [
+  {
+   "id": "trend-watch-leaders",
+   "kind": "conflict",
+   "question": [
+    "Which five leaders does a client's weekly trend watch read?"
+   ],
+   "answer": [
+    "Open. Recommend the five stored in org/category-rivals.json",
+    "for the client's category, with the dossier's own as extra."
+   ],
+   "condition": [
+    "Owner-1 n 10 rules rivals for websites only; social is not",
+    "said."
+   ],
+   "authority": ["none yet: no owner ruling or official page"],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "file": "skills/trend-analyst/playbooks/new-client-baseline.md",
+     "line": 17,
+     "says": ["five stored leaders (org/category-rivals.json)"],
+     "becomes": "one list, named the same in both"
+    },
+    {
+     "file": "skills/trend-analyst/playbooks/weekly-trend-watch.md",
+     "line": 11,
+     "says": ["research-dossier (its five city leaders)"],
+     "becomes": "one list, named the same in both"
+    },
+    {
+     "file": "skills/trend-analyst/playbooks/read-named-accounts.md",
+     "line": 11,
+     "says": ["five leaders named in the research-dossier"],
+     "becomes": "one list, named the same in both"
+    }
+   ],
+   "owner_to_decide": ["Stored category list or the dossier's list?"]
+  }
+ ]
+}
