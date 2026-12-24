@@ -63,8 +63,19 @@
      "at": "skills/cro-specialist/library/f5/video-on-page.md:50",
      "says": "Hero loop under 1.5 MB",
      "becomes": "Loop for the first view only"
+    },
+    {
+     "at": "skills/web-developer/checklists/pre-handoff.md:100",
+     "says": "Hero under 1 MB, page under 3 MB",
+     "becomes": "First view only"
     }
-   ]
+   ],
+   "studies": [
+    "kriss-ai.md:215 28.7 MB",
+    "hubtown.md:295 23.3 MB",
+    "esa-eclipse-trio.md:170 21.9 MB first load"
+   ],
+   "studiesAt": "claude/w-bar-join:skills/taste/library/websites/"
   },
   {
    "question": [
@@ -123,7 +134,12 @@
      "says": "First screen within about 2 s",
      "becomes": "Stays"
     }
-   ]
+   ],
+   "studies": [
+    "landonorris.md:318 ready about 7 s",
+    "siena-film.md:235 Enter about 5 s"
+   ],
+   "studiesAt": "claude/w-bar-join:skills/taste/library/websites/"
   },
   {
    "question": [
@@ -173,7 +189,12 @@
      "says": "1.5 MB cap",
      "becomes": "Starting point"
     }
-   ]
+   ],
+   "studies": [
+    "kriss-ai.md:215 28.4 MB scene file",
+    "montfort.md:378 globe model 6.7 MB"
+   ],
+   "studiesAt": "claude/w-bar-join:skills/taste/library/websites/"
   },
   {
    "question": [
@@ -213,7 +234,12 @@
      "says": "No intro without a skip",
      "becomes": "Stays"
     }
-   ]
+   ],
+   "studies": [
+    "landonorris.md:318 7 s, 5 s of it loader",
+    "santioni-spirits.md:268 loader about 7 s"
+   ],
+   "studiesAt": "claude/w-bar-join:skills/taste/library/websites/"
   },
   {
    "question": [
@@ -252,7 +278,12 @@
      "says": "No autoplay with sound",
      "becomes": "Stays"
     }
-   ]
+   ],
+   "studies": [
+    "montfort.md:316 any first press starts it",
+    "monet-100.md:38 Sound on offered"
+   ],
+   "studiesAt": "claude/w-bar-join:skills/taste/library/websites/"
   },
   {
    "question": [
@@ -299,6 +330,15 @@
    "ownerToDecide": [
     "Allow #000000 where surfaces are lifted from it (his item 44 says so),",
     "as several references do? Recommended: yes."
+   ],
+   "studies": [
+    "general-fusion.md:129 #000000",
+    "on-energy.md:203 #000000",
+    "rivian.md:152 #000000"
+   ],
+   "studiesAt": "claude/w-bar-join:skills/taste/library/websites/",
+   "referencesDoingIt": [
+    "7 of 53 record #000000."
    ]
   },
   {
@@ -345,6 +385,14 @@
    "ownerToDecide": [
     "Allow a third, monospaced face for small labels, as several references",
     "do? Recommended: keep two."
+   ],
+   "studies": [
+    "oryzo.md:149 three families",
+    "m2-clinic.md:153 three families"
+   ],
+   "studiesAt": "claude/w-bar-join:skills/taste/library/websites/",
+   "referencesDoingIt": [
+    "At least 9 of 53 load three or more."
    ]
   },
   {
@@ -389,6 +437,14 @@
    "ownerToDecide": [
     "Allow stepped, one-screen experiences (as several references are)",
     "where the client asks for one? Recommended: yes, with a skip and keys."
+   ],
+   "studies": [
+    "kriss-ai.md:47 wheel steps a camera",
+    "sea-shepherd-no-fishing-net.md:51 no scroll"
+   ],
+   "studiesAt": "claude/w-bar-join:skills/taste/library/websites/",
+   "referencesDoingIt": [
+    "At least 6 of 53 step or replace scroll."
    ]
   },
   {
@@ -422,6 +478,14 @@
    "ownerToDecide": [
     "Let a film or rendered sequence of real models count in place of live",
     "3D? Recommended: yes, where the study for the sector shows that route."
+   ],
+   "studies": [
+    "on-energy.md:171 pre-rendered, not live",
+    "terminal-industries.md:52 no model files, rendered ahead"
+   ],
+   "studiesAt": "claude/w-bar-join:skills/taste/library/websites/",
+   "referencesDoingIt": [
+    "At least 10 of 53 show film or stills where others use live 3D."
    ]
   },
   {
@@ -454,6 +518,14 @@
    "ownerToDecide": [
     "Confirm that a styled low-poly world is not a \"simple shape\".",
     "Recommended: it is not."
+   ],
+   "studies": [
+    "gucci-dive.md:43 low polygon rocks",
+    "messenger-abeto.md:73 low polygon world"
+   ],
+   "studiesAt": "claude/w-bar-join:skills/taste/library/websites/",
+   "referencesDoingIt": [
+    "About 5 of 53."
    ]
   },
   {
@@ -642,7 +714,12 @@
      "says": "Price and terms before commit",
      "becomes": "Same condition"
     }
-   ]
+   ],
+   "studies": [
+    "terminal-industries.md:190 no price",
+    "zettajoule.md:259 no price"
+   ],
+   "studiesAt": "claude/w-bar-join:skills/taste/library/websites/"
   },
   {
    "question": [
@@ -668,6 +745,9 @@
    "ownerToDecide": [
     "For rich experience pages, report the performance score instead of",
     "failing on it? Recommended: yes; keep search and access at 0.9."
+   ],
+   "referencesDoingIt": [
+    "Not measured by any of the 53 studies."
    ]
   },
   {
@@ -732,6 +812,145 @@
      "becomes": "Stays"
     }
    ]
+  },
+  {
+   "question": [
+    "How many links sit in the header?"
+   ],
+   "answer": [
+    "Today 3 or 4 links and 1 main action."
+   ],
+   "condition": [
+    "Phone: a menu button."
+   ],
+   "authority": [
+    "Owner: LEDGER 4jg, 4jh (G48). Some references carry more."
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/website-guide/master-guide-3.md:57",
+     "says": "3 or 4 links plus 1 action",
+     "becomes": "Depends on the owner"
+    }
+   ],
+   "ownerToDecide": [
+    "Allow up to about 7 links on large company sites? Recommended: yes on",
+    "a company site, 3 or 4 on a landing page."
+   ],
+   "studies": [
+    "zettajoule.md:178 seven links",
+    "terminal-industries.md:125 five names and three buttons"
+   ],
+   "studiesAt": "claude/w-bar-join:skills/taste/library/websites/"
+  },
+  {
+   "question": [
+    "How long is a headline?"
+   ],
+   "answer": [
+    "Not one answer today: 2 to 4 words (G43, C7) and at most 7 words (L2).",
+    "The newer owner ruling 4qj (7 words) is the one to follow for the",
+    "first screen until the owner says."
+   ],
+   "condition": [
+    "Body copy is not a headline."
+   ],
+   "authority": [
+    "Owner: LEDGER 4jh (2 to 4 words) and 4qj (at most 7)"
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/website-guide/master-guide-3.md:12",
+     "says": "2 to 4 words",
+     "becomes": "Align to the owner answer"
+    },
+    {
+     "at": "skills/website-guide/anti-patterns-2.md:202",
+     "says": "No headline over 4 words",
+     "becomes": "Same"
+    },
+    {
+     "at": "skills/website-guide/anti-patterns.md:31",
+     "says": "At most 7 words",
+     "becomes": "Stays"
+    }
+   ],
+   "ownerToDecide": [
+    "Two of your rulings disagree: 2 to 4 words (14 December) and at most 7",
+    "for a first screen (later). References write 4 to 17. Recommended: up",
+    "to 7 on the first screen, up to 10 lower down."
+   ],
+   "studies": [
+    "terminal-industries.md:180 4 to 10 words",
+    "zentry.md:271 2 to 17 words"
+   ],
+   "studiesAt": "claude/w-bar-join:skills/taste/library/websites/"
+  },
+  {
+   "question": [
+    "How many actions sit on the first screen?"
+   ],
+   "answer": [
+    "One primary action, with at most one quieter second action."
+   ],
+   "condition": [
+    "The owner shape 4qj names two buttons; the bar names one primary."
+   ],
+   "authority": [
+    "Owner: LEDGER 4qj, 4iq"
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/website-guide/minimum-bar.md:18",
+     "says": "One primary action",
+     "becomes": "Stays"
+    },
+    {
+     "at": "skills/website-guide/anti-patterns.md:32",
+     "says": "Two buttons",
+     "becomes": "One primary of the two"
+    }
+   ]
+  },
+  {
+   "question": [
+    "May a section be a row of equal cards?"
+   ],
+   "answer": [
+    "No row of identical icon boxes; rounded cards are not how a page holds",
+    "content."
+   ],
+   "condition": [
+    "Cards showing the same facts in order stay allowed."
+   ],
+   "authority": [
+    "Owner: LEDGER 4ix, 4jb. Some references use three equal cards."
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "at": "skills/website-guide/anti-patterns.md:22",
+     "says": "No three-column feature grid",
+     "becomes": "Depends on the owner"
+    },
+    {
+     "at": "skills/website-guide/anti-patterns-2.md:161",
+     "says": "No rounded cards as the unit",
+     "becomes": "Depends on the owner"
+    }
+   ],
+   "ownerToDecide": [
+    "Keep the ban although some references use a three-card row below the",
+    "first screen? Recommended: keep."
+   ],
+   "studies": [
+    "terminal-industries.md:118 three equal cards",
+    "zettajoule.md:110 three cards"
+   ],
+   "studiesAt": "claude/w-bar-join:skills/taste/library/websites/"
   }
  ]
 }
