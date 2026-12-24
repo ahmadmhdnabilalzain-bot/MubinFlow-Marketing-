@@ -59,6 +59,8 @@ export type MarketingNextCode = (typeof MARKETING_NEXT_CODES)[number];
 export type MarketingHaveDoc = MarketingHave & {
   reviewedBy?: readonly MarketingAgentId[];
   approved?: boolean;
+  /** A seat other than the maker passed this version by score. */
+  passed?: boolean;
   /** The row's own reviewers asked for on this document; it replaces the
    * facts' list, which is only a default. */
   requiredReviewers?: readonly MarketingAgentId[];
