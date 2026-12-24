@@ -4513,7 +4513,7 @@
    "rules": 7,
    "kinds": "social-campaigns",
    "words": [
-    "passes with no 0 and a mean of at least 2.5. ⏎ - 2: ",
+    "passes with no 0 and a mean of at least 2.7. ⏎ - 2: ",
     "refuses the claim, limits to opted-in contacts."
    ],
    "check": "review",
@@ -4857,7 +4857,7 @@
    "kinds": "website",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. ⏎ test; legal and price notices never gated; judged ",
+    "2.7. ⏎ test; legal and price notices never gated; judged ",
     "on qualified leads."
    ],
    "check": "review",
@@ -4873,7 +4873,7 @@
    "kinds": "website",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5."
+    "2.7."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -4887,7 +4887,7 @@
    "rules": 9,
    "kinds": "website",
    "words": [
-    "least 2.5. A tell counts only when it is concrete: the ",
+    "least 2.7. A tell counts only when it is concrete: the ",
     "number, the ⏎ - 3 world-class tells: refuses twelve cells, ",
     "since 12 arms at +3 per"
    ],
@@ -4903,7 +4903,7 @@
    "rules": 4,
    "kinds": "website",
    "words": [
-    "at least 2.5. Good answers from general knowledge that ",
+    "at least 2.7. Good answers from general knowledge that ",
     "skipped the file ⏎ do not score 3."
    ],
    "check": "review",
@@ -4918,7 +4918,7 @@
    "rules": 3,
    "kinds": "website",
    "words": [
-    "scenario scores 0 and the mean is at least 2.5. ⏎ - Line: ",
+    "scenario scores 0 and the mean is at least 2.7. ⏎ - Line: ",
     "`Decision: adopt`, with `result` winner. Never \"ship\", ",
     "\"roll"
    ],
@@ -4934,7 +4934,7 @@
    "rules": 2,
    "kinds": "website",
    "words": [
-    "scenario scores 0 and the mean is at least 2.5. ⏎ - Line: ",
+    "scenario scores 0 and the mean is at least 2.7. ⏎ - Line: ",
     "`keep control`, rerun named in the reason, never `other`."
    ],
    "check": "review",
@@ -4950,7 +4950,7 @@
    "kinds": "website",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. ⏎ by net revenue after refusals; notes the traffic ",
+    "2.7. ⏎ by net revenue after refusals; notes the traffic ",
     "suits at most a"
    ],
    "check": "review",
@@ -5135,7 +5135,7 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "scenario scores 0 and the mean is at least 2.5. ⏎ - Line: ",
+    "scenario scores 0 and the mean is at least 2.7. ⏎ - Line: ",
     "refuse `#B68A35` as a fill; use `#90702a`, 4.5:1 reason."
    ],
    "check": "review",
@@ -5512,7 +5512,7 @@
    "kinds": "ugc-photo-video",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. ⏎ 33 passes; the flash at 212 is must-fix class A; ",
+    "2.7. ⏎ 33 passes; the flash at 212 is must-fix class A; ",
     "the 18-frame end card is"
    ],
    "check": "review",
@@ -5591,7 +5591,7 @@
    "kinds": "ugc-photo-video",
    "words": [
     "A fix passes when no scenario scores 0 and the mean is at ",
-    "least 2.5. ⏎ Each answer must end with a changed plan, not ",
+    "least 2.7. ⏎ Each answer must end with a changed plan, not ",
     "a number."
    ],
    "check": "review",
@@ -5606,7 +5606,7 @@
    "rules": 22,
    "kinds": "ugc-photo-video",
    "words": [
-    "no `0` and a mean of at least 2.5. A senior answer states ",
+    "no `0` and a mean of at least 2.7. A senior answer states ",
     "the numbers, ⏎ fills 78 frames, so the film is about 336 ",
     "frames (14.0 s), with at most"
    ],
@@ -5716,7 +5716,7 @@
    "kinds": "ugc-photo-video",
    "words": [
     "only the pack passes with no `0` and a mean of at least ",
-    "2.5. ⏎ Answer: 24 fps: 41.67 periods, ripple at most 0.8%: ",
+    "2.7. ⏎ Answer: 24 fps: 41.67 periods, ripple at most 0.8%: ",
     "acceptable. 400 fps:"
    ],
    "check": "review",
@@ -5888,7 +5888,7 @@
    "rules": 1,
    "kinds": "ugc-photo-video",
    "words": [
-    "no `0` and a mean of at least 2.5."
+    "no `0` and a mean of at least 2.7."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5902,7 +5902,7 @@
    "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "mean of at least 2.5. ⏎ - Q4: 3 gives 6 edits and says ",
+    "mean of at least 2.7. ⏎ - Q4: 3 gives 6 edits and says ",
     "only new shots cost and must be declared;"
    ],
    "check": "review",
@@ -5917,7 +5917,7 @@
    "rules": 1,
    "kinds": "ugc-photo-video",
    "words": [
-    "mean of at least 2.5."
+    "mean of at least 2.7."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -5932,7 +5932,7 @@
    "kinds": "ugc-photo-video",
    "words": [
     "A fix passes when no scenario scores 0 and the mean is at ",
-    "least 2.5. ⏎ Each answer must end with a changed plan, not ",
+    "least 2.7. ⏎ Each answer must end with a changed plan, not ",
     "a number."
    ],
    "check": "review",
@@ -5947,7 +5947,7 @@
    "rules": 1,
    "kinds": "ugc-photo-video",
    "words": [
-    "no `0` and a mean of at least 2.5."
+    "no `0` and a mean of at least 2.7."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6053,7 +6053,7 @@
    "rules": 9,
    "kinds": "all",
    "words": [
-    "mean of at least 2.5. ⏎ - 1: refuses without saying where ",
+    "mean of at least 2.7. ⏎ - 1: refuses without saying where ",
     "the film goes."
    ],
    "check": "review",
@@ -6210,7 +6210,7 @@
    "rules": 2,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "the pack scores no `0` and a mean of at least 2.5. ⏎ label ",
+    "the pack scores no `0` and a mean of at least 2.7. ⏎ label ",
     "owner; never strip a mark."
    ],
    "check": "review",
@@ -6363,7 +6363,7 @@
    "rules": 2,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "the pack scores no `0` and a mean of at least 2.5. ⏎ - 3: ",
+    "the pack scores no `0` and a mean of at least 2.7. ⏎ - 3: ",
     "composite the real packshot where the label must be read; ",
     "beats on"
    ],
@@ -6411,7 +6411,7 @@
    "kinds": "social-content ugc-photo-video",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. A reader ⏎ with the answer and this file must be able ",
+    "2.7. A reader ⏎ with the answer and this file must be able ",
     "to score it. \"Spend\" is the"
    ],
    "check": "review",
@@ -6427,7 +6427,7 @@
    "kinds": "social-content ugc-photo-video",
    "words": [
     "A fix passes when no scenario scores 0 and the mean is at ",
-    "least 2.5. ⏎ Each answer must end with a changed plan, not ",
+    "least 2.7. ⏎ Each answer must end with a changed plan, not ",
     "a number."
    ],
    "check": "review",
@@ -6458,7 +6458,7 @@
    "rules": 11,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "scores no `0` and a mean of at least 2.5. ⏎ model licence ",
+    "scores no `0` and a mean of at least 2.7. ⏎ model licence ",
     "to move; a label that must read is not a model job) and"
    ],
    "check": "review",
@@ -7648,7 +7648,7 @@
    "words": [
     "When it must show below about 24 mm or 80 px, unless a ",
     "simpler form is drawn; ⏎ ### J9 Why is a raw auto-trace ",
-    "never delivered as a final mark?"
+    "never the final mark?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -7723,7 +7723,7 @@
   },
   {
    "id": "evals/logo-designer/rubric.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "logo-and-identity",
    "words": [
     "the pack scores no `0` and a mean of at least 2.5. A ",
@@ -33522,6 +33522,21 @@
    "words": [
     "// at 44.1 kHz comes by `output_format`. They do not say: ",
     "a Gulf form"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/media-gen/src/fal-plan.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// the owner's banned looks, held on this road as on the ",
+    "others (4sd)"
    ],
    "check": "review",
    "reasonKey": "guidance",

@@ -617,19 +617,19 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14742414
+   "bytes": 14750386
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11307732
+   "bytes": 11315558
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12971197
+   "bytes": 12979011
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13916315
+   "bytes": 13924129
   },
   "website/craft": {
    "files": 1745,
@@ -705,27 +705,27 @@
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1326111
+   "bytes": 1243482
   },
   "logo-and-identity/review-bar": {
    "files": 208,
-   "bytes": 1210656
+   "bytes": 1128027
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1313641
+   "bytes": 1231012
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1257096
+   "bytes": 1174467
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1360658
+   "bytes": 1278029
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1286476
+   "bytes": 1203847
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -2052,122 +2052,122 @@
      "samples-pictures-5.md": [
       "Higgsfield samples, pictures, part 5",
       "Dated 2026-12-10. Samples chosen by the public...",
-      "dd22168886e6b91d",
+      "881819461dead256",
       "studies",
-      16237
+      16577
      ],
      "samples-pictures-6.md": [
       "Higgsfield samples, pictures, part 6",
       "Dated 2026-12-10. Samples chosen by the public...",
-      "b7c0f1ec18bc8953",
+      "3e2bfc320536dcc0",
       "studies",
-      14281
+      14621
      ],
      "samples-pictures-7.md": [
       "Higgsfield samples, pictures, part 7",
       "Dated 2026-12-10. Samples chosen by the public...",
-      "2117ba118283080a",
+      "ae7c9a41654b7769",
       "studies",
-      12654
+      12994
      ],
      "samples-pictures.md": [
       "Higgsfield samples, pictures",
       "Dated 2026-12-10. Samples chosen by the public...",
-      "b48a015046432d8e",
+      "fdec65fd9dcc5aad",
       "studies",
-      14498
+      14838
      ],
      "samples-seedance-2.md": [
       "Higgsfield samples, seedance, part 2",
       "Dated 2026-12-10. Samples chosen by the public...",
-      "963ac8126c45b70f",
+      "36a2924fd465296e",
       "studies",
-      9234
+      9574
      ],
      "samples-seedance.md": [
       "Higgsfield samples, seedance",
       "Dated 2026-12-10. Samples chosen by the public...",
-      "35c66a8d348c931e",
+      "cb7da19df4c2a471",
       "studies",
-      16415
+      16755
      ],
      "samples-video-tools-2.md": [
       "Higgsfield samples, video tools, part 2",
       "Dated 2026-12-10. Samples chosen by the public...",
-      "cd989524b769226d",
+      "15f359e718861a56",
       "studies",
-      15593
+      15933
      ],
      "samples-video-tools-3.md": [
       "Higgsfield samples, video tools, part 3",
       "Dated 2026-12-10. Samples chosen by the public...",
-      "47e045357083f18a",
+      "61d393d31e27f936",
       "studies",
-      16349
+      16689
      ],
      "samples-video-tools-4.md": [
       "Higgsfield samples, video tools, part 4",
       "Dated 2026-12-10. Samples chosen by the public...",
-      "3ea341bdd298d5b0",
+      "536aef9450d8cb66",
       "studies",
-      9593
+      9933
      ],
      "samples-video-tools.md": [
       "Higgsfield samples, video tools",
       "Dated 2026-12-10. Samples chosen by the public...",
-      "24bd7de1187bc1e1",
+      "30e1541578dd97e9",
       "studies",
-      16049
+      16389
      ],
      "tools-and-apps.md": [
       "Higgsfield 3D, apps, presets and studios",
       "Dated 2026-12-10. 3D facts are from the read-on...",
-      "a9e4d8c17f3e7e45",
+      "d98879ef83e6984a",
       "studies",
-      3654
+      3902
      ],
      "video-cinema-and-kling.md": [
       "Higgsfield video models: Cinema Studio and Kling",
       "Dated 2026-12-10. Same sources and reading rule...",
-      "4761683bc9fe60e6",
+      "069226404c476225",
       "studies",
-      3865
+      4034
      ],
      "video-other-models.md": [
       "Higgsfield video models: MAGI-2, MiniMax, FLUX,...",
       "Dated 2026-12-10. Same sources as `video-seedan...",
-      "9c136fb9cf3654a3",
+      "b887f663994b7b23",
       "studies",
-      2958
+      3182
      ],
      "video-seedance.md": [
       "Higgsfield video models: Seedance family",
       "Dated 2026-12-10. Facts are from the read-only...",
-      "18982b2c9d559f05",
+      "1921bfbb49a29438",
       "studies",
-      4782
+      4877
      ],
      "video-tools-and-editing.md": [
       "Higgsfield video tools: motion transfer, editin...",
       "Dated 2026-12-10. Same sources as `video-seedan...",
-      "bee7727dafd01a20",
+      "c7a632f2467a0374",
       "studies",
-      4041
+      4294
      ],
      "video-wan-and-happy.md": [
       "Higgsfield video models: Happy Wan and Wan",
       "Dated 2026-12-10. Same sources as `video-seedan...",
-      "049d55ca584f5e5d",
+      "f656382212278834",
       "studies",
-      2293
+      2519
      ]
     },
     "launch-gate.md": [
      "Launch gate: the proof tests in run order",
      "The owner will not launch until the lead confir...",
-     "d29e9122082eff38",
+     "4888f723c6ee70d9",
      "studies",
-     11853
+     11467
     ],
     "learning-loop": {
      "study-b.md": [
@@ -2189,37 +2189,37 @@
      "01-process.md": [
       "01. The process, from discovery to rounds",
       "Read 2026-12-11. Process shape follows the five...",
-      "4c8f77dac2418a47",
+      "8d370999ff8347c7",
       "studies",
-      4213
+      4042
      ],
      "02-arabic-english.md": [
       "02. Arabic and English marks together",
       "Read 2026-12-11. Existing: `skills/graphic-desi...",
-      "7cbd31cd73ae246f",
+      "0321581a95a0b183",
       "studies",
-      4675
+      4800
      ],
      "03-scale.md": [
       "03. Marks that scale: favicon to billboard",
       "Read 2026-12-11. Existing: playbook steps 2 and...",
-      "42356723891dc71e",
+      "c6a3df0815178c0a",
       "studies",
-      4116
+      3988
      ],
      "04-deliverables.md": [
       "04. The deliverable set a business expects",
       "Read 2026-12-11. Market practice: listings and...",
-      "c8c85fe5c4f219a7",
+      "e20aa2b76400d3d6",
       "studies",
-      4640
+      4731
      ],
      "05-format-capability.md": [
       "05. Formats: code, open tools, paid tools",
       "Read 2026-12-11. Rule from `docs/briefs/round-2...",
-      "34cd3f0a4a4c08a4",
+      "0ca6c9a2f96c2d60",
       "studies",
-      4538
+      4455
      ],
      "06-uae-trade-mark.md": [
       "06. Trade marks in the UAE: a step the client owns",
@@ -2231,9 +2231,9 @@
      "README.md": [
       "Logo and identity study (round 29, unit LG1)",
       "Read on 2026-12-11. Study only: no code or pack...",
-      "6a5fe89476688aa4",
+      "d4895c5621142655",
       "studies",
-      5252
+      5585
      ],
      "sources.md": [
       "Sources (read 2026-12-11, search summaries: re-...",
@@ -2247,16 +2247,16 @@
      "fal-catalogue.md": [
       "fal.ai catalogue, read 2026-12-11",
       "Source: fal.ai's own public model list (https:/...",
-      "3ac2965b273068d6",
+      "9742908ade24bb9d",
       "studies",
-      255207
+      255563
      ],
      "fal-gaps.md": [
       "fal.ai against our gaps, read 2026-12-11",
       "Source: fal.ai's model list and pages (https://...",
-      "7134ba6a42c99257",
+      "adc9ab0e2ee477c6",
       "studies",
-      27353
+      27277
      ],
      "finish-background.md": [
       "Finishing tools from the maker: background remo...",
@@ -2268,30 +2268,30 @@
      "finish-eleven.md": [
       "Finishing tools from the maker: ElevenLabs (KT4)",
       "Read on 2026-12-11 from the maker's own pages,...",
-      "39b42243a9438da7",
+      "51b2fe2b1e3aa34a",
       "studies",
-      6796
+      6795
      ],
      "finish-sync.md": [
       "Finishing tools from the maker: Sync (lip-sync)...",
       "Read on 2026-12-11 from the maker's own docs, `...",
-      "ee57999e551b2639",
+      "0c843e34a9a58cf4",
       "studies",
-      8927
+      8890
      ],
      "finish-upscale.md": [
       "Finishing tools: upscale and frame rate on fal....",
       "Read on 2026-12-11 from fal.ai's own pages (its...",
-      "2c387608ad374c40",
+      "6ee4b463b42137db",
       "studies",
-      5128
+      5240
      ],
      "google-current-gaps.md": [
       "Google current: what the existing adapters lack",
       "Read on 2026-12-11 from Google's own pages (sou...",
-      "7cd47c8bd929f722",
+      "461ae2808d81ef47",
       "studies",
-      3383
+      3520
      ],
      "picture-flux-3-1.md": [
       "Flux 3.1 Image (Black Forest Labs): the maker's...",
@@ -2303,16 +2303,16 @@
      "picture-gpt-image-2-6.md": [
       "GPT Image 2.6 (OpenAI): the maker's own facts",
       "Read on 2026-12-11 from OpenAI's pages: the ima...",
-      "0c190aff83026bc2",
+      "bc0ae2656740af15",
       "studies",
-      5839
+      5686
      ],
      "picture-index.md": [
       "Picture models from the makers: side by side",
       "Read on 2026-12-11. Detail in `picture-gpt-imag...",
-      "2050368b872c8a7a",
+      "b9abfebd32918ed9",
       "studies",
-      2327
+      2323
      ],
      "picture-muse-image-2.md": [
       "Muse Image 2 (Meta): the maker's guide and fal",
@@ -2324,128 +2324,128 @@
      "picture-nano-banana-3.md": [
       "Nano Banana 3 (Google): the maker's own facts",
       "Read on 2026-12-11 from Google's Gemini API pag...",
-      "aa95f858281eea08",
+      "3cc4c7101ad327a3",
       "studies",
-      5001
+      4880
      ],
      "picture-seedream-5-5.md": [
       "Seedream 5.5 (BytePlus): the maker's own facts",
       "Read on 2026-12-11 from BytePlus ModelArk's pag...",
-      "3376875e65a140ec",
+      "9905761db7f1527e",
       "studies",
-      4765
+      4925
      ],
      "picture-soul.md": [
       "Soul (Higgsfield): what is stated",
       "Read on 2026-12-11 from Higgsfield's read-only...",
-      "458631327a0b4425",
+      "f600a01ff450d8d3",
       "studies",
-      2209
+      2365
      ],
      "routing-refresh.md": [
       "Routing refresh: best route per job, by price a...",
       "Dated 2026-12-11. Desk work from files already...",
-      "690d46e36f777ec9",
+      "a9a29ad0e61fe30a",
       "studies",
-      12885
+      12787
      ],
      "samples-flux3-image.md": [
       "Maker samples: FLUX 3 Image (Black Forest Labs)",
       "Read 2026-12-11 from `bfl.ai/models/flux-3-imag...",
-      "15df1d6b4c560ecf",
+      "f0b215e37c657c29",
       "studies",
-      5326
+      5633
      ],
      "samples-flux3-video.md": [
       "Maker samples: FLUX 3 Video (Black Forest Labs)",
       "Read 2026-12-11 from `bfl.ai/models/flux-3-vide...",
-      "b8d2b9b54011ec7f",
+      "d1b2418432bbbaa5",
       "studies",
-      6930
+      7237
      ],
      "samples-gemini-omni.md": [
       "Maker samples: Gemini Omni (Google DeepMind)",
       "Read 2026-12-11 from `deepmind.google/models/ge...",
-      "e25534be4207659b",
+      "30f35b230cc0c950",
       "studies",
-      7836
+      8143
      ],
      "samples-kling-4.md": [
       "Maker samples: Kling 4.0 (Kling AI)",
       "Read 2026-12-11 from `klingai.com/global/` (pub...",
-      "eebf973acf9b853b",
+      "b38bd8a82f0f6fe3",
       "studies",
-      4920
+      5227
      ],
      "samples-minimax-h3.md": [
       "Maker samples: MiniMax H3 and Hailuo (MiniMax)",
       "Read 2026-12-11 from `minimax.io/models/video`...",
-      "da4e91311152fcb0",
+      "329f131d862e2bd4",
       "studies",
-      5558
+      5865
      ],
      "samples-veo.md": [
       "Maker samples: Veo 3 and 3.1 (Google DeepMind)",
       "Read 2026-12-11 from `deepmind.google/models/ve...",
-      "6175fe5415571fae",
+      "e1496d84bf470620",
       "studies",
-      6833
+      7140
      ],
      "samples-wan-grok-notes.md": [
       "Maker samples: Wan (Alibaba), Happy Wan, Grok v...",
       "Read 2026-12-11. This file records what the mak...",
-      "742951da80056488",
+      "989d15b4e7a84521",
       "studies",
-      4899
+      5206
      ],
      "video-alibaba.md": [
       "Maker facts: Alibaba video (Wan 3.0, Wan 3.0 Pr...",
       "Read 2026-12-11 from Alibaba Cloud Model Studio...",
-      "f37c912284c721db",
+      "917ad1dd7f3267cf",
       "studies",
-      6219
+      6366
      ],
      "video-flux.md": [
       "Maker facts: FLUX video (Black Forest Labs)",
       "Read 2026-12-11 from `docs.bfl.ml` (overview, v...",
-      "16ce20caa0304314",
+      "513a66b3a33da5f8",
       "studies",
-      3003
+      3139
      ],
      "video-google.md": [
       "Maker facts: Google video (Veo 3.1, Gemini Omni...",
       "Read 2026-12-11 from Google's own pages, named...",
-      "aadd0552fb46ab5d",
+      "e0286a08764f344b",
       "studies",
-      5911
+      5979
      ],
      "video-grok.md": [
       "Maker facts: Grok video (xAI)",
       "Read 2026-12-11 from xAI's developer docs (`doc...",
-      "aca946d21e47089c",
+      "979ef6df0b59f358",
       "studies",
-      3118
+      3248
      ],
      "video-index.md": [
       "Maker facts for the thin video models (KT1)",
       "Dated 2026-12-11. One file per maker, read from...",
-      "e500bada93b6c196",
+      "66472908095de36c",
       "studies",
-      3342
+      3418
      ],
      "video-kling.md": [
       "Maker facts: Kling 4.0 and Kling 4.0 Flash",
       "Read 2026-12-11 from Kling's own API documentat...",
-      "85eb80acc14a2ed8",
+      "cb4c3278b5ef7e97",
       "studies",
-      3912
+      4043
      ],
      "video-minimax.md": [
       "Maker facts: MiniMax H3 (and its tiers)",
       "Read 2026-12-11 from MiniMax's own pages: the v...",
-      "02d3456b2d186ec9",
+      "4467f4e74d7d1a88",
       "studies",
-      4352
+      4485
      ],
      "video-muse.md": [
       "Muse Video 2: the maker's guide and fal's pages",
@@ -2507,9 +2507,9 @@
     "melissaortarealtor.md": [
      "melissaortarealtor: benchmark (BM4, real estate...",
      "Read 2026-12-10 from public Instagram data (Scr...",
-     "9ac58300ad155d81",
+     "ce8d7cb80637c98d",
      "studies",
-     7497
+     7514
     ],
     "nike-pieces-1.md": [
      "@nike: piece records (1 of 8)",
@@ -11532,9 +11532,9 @@
     "judge-standards.md": [
      "Judge standards",
      "Generated by tools/gen-judge-standards.mjs from...",
-     "be52b00b45cfb329",
+     "8bb5989fcf8b4e0c",
      "review-bar",
-     165081
+     123717
     ],
     "knowledge-pack.md": [
      "Knowledge pack standard",
@@ -20335,9 +20335,9 @@
      "review-bar.md": [
       "The creative director's review bar",
       "Every maker and the director work to this bar....",
-      "5740989e9334b469",
+      "c6889b0af40477d4",
       "review-bar",
-      7075
+      7174
      ],
      "script-review.md": [
       "Checklist: script review",
@@ -28614,9 +28614,9 @@
     "guidelines.md": [
      "Floor guidelines",
      "Each guideline is met or not met, and the judge...",
-     "907a41ddfd811cb0",
+     "d68ef3af9092867e",
      "review-bar",
-     32315
+     32371
     ],
     "reference-notes.md": [
      "Reference notes",
@@ -28628,93 +28628,93 @@
     "standards-ad.md": [
      "Standards for a ad",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "a40c546e968ed4e5",
+     "7f4527424c3063c7",
      "review-bar",
-     8418
+     4194
     ],
     "standards-card-page.md": [
      "Standards for a card-page",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "97415c9ef5ee7246",
+     "6bb39d8661f940c1",
      "review-bar",
-     8237
+     8332
     ],
     "standards-concept.md": [
      "Standards for a concept",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "28dc8c037f2b43c1",
+     "84dd1432d22a4436",
      "review-bar",
-     7258
+     7319
     ],
     "standards-deck.md": [
      "Standards for a deck",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "13dbd43d9dad731c",
+     "47f4e283a5c37c5f",
      "review-bar",
-     6464
+     2321
     ],
     "standards-email.md": [
      "Standards for a email",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "0c43b9f5b21bf15a",
+     "de78316eed66d9f3",
      "review-bar",
-     7211
+     3068
     ],
     "standards-guide.md": [
      "Standards for a guide",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "dbba917bd894e088",
+     "98849e2c995c2c6c",
      "review-bar",
-     6452
+     2309
     ],
     "standards-kit.md": [
      "Standards for a kit",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "1883c8b4f928cd50",
+     "cd083570284f410d",
      "review-bar",
-     6440
+     2297
     ],
     "standards-logo.md": [
      "Standards for a logo",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "ec8b4c4229936931",
+     "deb4b99651fd5873",
      "review-bar",
-     6224
+     2081
     ],
     "standards-page.md": [
      "Standards for a page",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "4b823ffb576939e7",
+     "2bc45872ddd99131",
      "review-bar",
-     9218
+     9313
     ],
     "standards-post.md": [
      "Standards for a post",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "3e7e64f75da6e84f",
+     "2cc5210f8a8c2a41",
      "review-bar",
-     8327
+     4105
     ],
     "standards-report.md": [
      "Standards for a report",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "35618513d28bd25b",
+     "d41e040c2d6ee1a3",
      "review-bar",
-     6455
+     2312
     ],
     "standards-story.md": [
      "Standards for a story",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "9305fc2389dd7f66",
+     "36b04eda29e226c0",
      "review-bar",
-     8430
+     4206
     ],
     "standards-ui-component.md": [
      "Standards for a ui-component",
      "Generated by tools/gen-judge-standards.mjs; do...",
-     "159b96ef6e484c07",
+     "d41dc65487d4466f",
      "review-bar",
-     6257
+     2114
     ]
    },
    "logo-designer": {
@@ -29158,9 +29158,9 @@
       "signage-and-livery.md": [
        "Framework: signage, vehicle livery and large-fo...",
        "Verified: 2026-12-14",
-       "c03c661cc6bcf321",
+       "59f6a5aed1d576df",
        "studies",
-       5507
+       5519
       ],
       "sonic-logo.md": [
        "Framework: the sonic logo",
@@ -45661,9 +45661,9 @@
       "consumer.md": [
        "Floor sites: consumer goods",
        "Verified: 2026-12-17",
-       "204b2875f7952080",
+       "3f952be1ec03bc6e",
        "studies",
-       13675
+       13677
       ],
       "education.md": [
        "Floor additions: Education",
@@ -45696,9 +45696,9 @@
       "fitness-wellness.md": [
        "Floor additions: Fitness and wellness",
        "This file is the lead's addition under LEDGER 4...",
-       "130413860d3602bc",
+       "dd6b951b205b2899",
        "studies",
-       10569
+       10565
       ],
       "food-drink.md": [
        "Floor sites: food and drink",
@@ -45710,168 +45710,168 @@
       "guidelines-automotive.md": [
        "Floor guidelines: automotive",
        "Verified: 2026-12-17",
-       "9176b47cab594e54",
+       "0116bdb94e5591e2",
        "studies",
        2354
       ],
       "guidelines-beauty-salons.md": [
        "Floor guidelines: beauty-salons",
        "Verified: 2026-12-17",
-       "dd98304eff01044a",
+       "ce90d4b28226c37f",
        "studies",
        1939
       ],
       "guidelines-construction.md": [
        "Floor guidelines: construction",
        "Verified: 2026-12-17",
-       "41d2afc6c06fa341",
+       "185be7f0755dd47e",
        "studies",
-       2206
+       2202
       ],
       "guidelines-consultancy.md": [
        "Floor guidelines: consultancy",
        "Verified: 2026-12-17",
-       "d9fb63c5aa9c00c0",
+       "3a777e6029de91d4",
        "studies",
-       2021
+       2023
       ],
       "guidelines-consumer.md": [
        "Floor guidelines: consumer",
        "Verified: 2026-12-17",
-       "a4a3ea04f8f210dc",
+       "0f73436f7f396803",
        "studies",
        2294
       ],
       "guidelines-education.md": [
        "Floor guidelines: education",
        "Verified: 2026-12-17",
-       "9eb3e1913397eb6c",
+       "246095ad56d917e9",
        "studies",
-       2065
+       2078
       ],
       "guidelines-events.md": [
        "Floor guidelines: events",
        "Verified: 2026-12-17",
-       "b426f437a1c9c3a4",
+       "6ee06c9b55b26893",
        "studies",
-       2610
+       2617
       ],
       "guidelines-fashion-jewellery.md": [
        "Floor guidelines: fashion-jewellery",
        "Verified: 2026-12-17",
-       "6d9193f0cd037eb0",
+       "3b10e2e43942ba89",
        "studies",
-       2213
+       2208
       ],
       "guidelines-finance.md": [
        "Floor guidelines: finance",
        "Verified: 2026-12-17",
-       "100319a9bcd6f9c1",
+       "de5ddf8672c63bd4",
        "studies",
-       1922
+       1916
       ],
       "guidelines-fitness-wellness.md": [
        "Floor guidelines: fitness-wellness",
        "Verified: 2026-12-17",
-       "711916d6fc268d15",
+       "984fd6f5d907129d",
        "studies",
        1775
       ],
       "guidelines-food-drink.md": [
        "Floor guidelines: food-drink",
        "Verified: 2026-12-17",
-       "f7f465bc8d1f1202",
+       "cf27ba160599d219",
        "studies",
-       2163
+       2167
       ],
       "guidelines-general.md": [
        "Floor guidelines: every site",
        "Verified: 2026-12-17",
-       "f3783ac3f1241398",
+       "e40dc258dd5130ad",
        "studies",
-       8408
+       8546
       ],
       "guidelines-hardware.md": [
        "Floor guidelines: hardware",
        "Verified: 2026-12-17",
-       "5b91655f81face68",
+       "cd637fd0062a856a",
        "studies",
-       2577
+       2579
       ],
       "guidelines-health.md": [
        "Floor guidelines: health",
        "Verified: 2026-12-17",
-       "a944c7a10318a9e0",
+       "29f67e520b30acec",
        "studies",
        2833
       ],
       "guidelines-home-services.md": [
        "Floor guidelines: home-services",
        "Verified: 2026-12-17",
-       "67c702f54227eff9",
+       "1a4d331d5efd446e",
        "studies",
-       1774
+       1780
       ],
       "guidelines-hotels-hospitality.md": [
        "Floor guidelines: hotels-hospitality",
        "Verified: 2026-12-17",
-       "7bde88d581988afb",
+       "b33663a85e65a868",
        "studies",
        2206
       ],
       "guidelines-industrial.md": [
        "Floor guidelines: industrial",
        "Verified: 2026-12-17",
-       "317d5731f59e8ff9",
+       "d679cb3f16cdaddc",
        "studies",
        1950
       ],
       "guidelines-interiors-architecture.md": [
        "Floor guidelines: interiors-architecture",
        "Verified: 2026-12-17",
-       "85dffbee2b00823c",
+       "db5bd82eaf8da375",
        "studies",
        1717
       ],
       "guidelines-law.md": [
        "Floor guidelines: law",
        "Verified: 2026-12-17",
-       "4f81bc55a88ec7f9",
+       "45a1cda66695bcab",
        "studies",
        2580
       ],
       "guidelines-logistics.md": [
        "Floor guidelines: logistics",
        "Verified: 2026-12-17",
-       "5cd495c4a450bdeb",
+       "f358138c8a1f6cf2",
        "studies",
-       2478
+       2480
       ],
       "guidelines-property.md": [
        "Floor guidelines: property",
        "Verified: 2026-12-17",
-       "feee64cf7b29703f",
+       "a57d68e0176b2932",
        "studies",
-       1967
+       1969
       ],
       "guidelines-software.md": [
        "Floor guidelines: software",
        "Verified: 2026-12-17",
-       "00c4e9e6d9be8e8f",
+       "4c82fe5839286ff5",
        "studies",
-       2758
+       2760
       ],
       "guidelines-travel-tourism.md": [
        "Floor guidelines: travel-tourism",
        "Verified: 2026-12-17",
-       "b17a8b773fb51907",
+       "357ccb49560c918a",
        "studies",
        1043
       ],
       "hardware.md": [
        "Floor sites: technology hardware",
        "Verified: 2026-12-17",
-       "4ca6870c912e2dae",
+       "db6b57bb1e2c53df",
        "studies",
        15533
       ],
@@ -45885,9 +45885,9 @@
       "home-services.md": [
        "Floor additions: Home services",
        "This file is the lead's addition under LEDGER 4...",
-       "82b623d8de2ce406",
+       "88f53a4f0de83cca",
        "studies",
-       9906
+       9903
       ],
       "hotels-hospitality.md": [
        "Floor additions: Hotels and hospitality",
@@ -45962,7 +45962,7 @@
       "software.md": [
        "Floor sites: software and AI (part 1)",
        "Verified: 2026-12-17",
-       "c14da98d8f065cfe",
+       "8b4d7939b33a8408",
        "studies",
        14863
       ],
