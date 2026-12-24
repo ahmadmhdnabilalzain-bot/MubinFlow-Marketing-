@@ -15,7 +15,7 @@ const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'cf-'));
 const who = characterOf({ business: 'Kestrel Bakery', order: 'o1' })
   .character;
 const HIM = { who: 'the baker', sex: 'man', age: 50, dress: 'smart-modest' };
-const HER = { who: 'the client', sex: 'woman', age: 31, dress: 'abaya' };
+const HER = { who: 'the client', sex: 'woman', age: 31, dress: 'headscarf' };
 const seat = (a, log) => async (c) => (log.push(c.task),
   { text: JSON.stringify(a) });
 
@@ -84,7 +84,7 @@ test('two people of one job never share their looks', async () => {
   const looks = [];
   for (let age = 25; age < 40; age++) {
     const p = await castFor({ character: base, fields: { who: 'owner',
-      sex: 'woman', age, dress: 'abaya' } });
+      sex: 'woman', age, dress: 'headscarf' } });
     assert.doesNotMatch(p.sheet, /grey/);
     looks.push(p.sheet.replace(/^.*?aged \d+, /, ''));
   }

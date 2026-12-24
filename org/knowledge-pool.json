@@ -629,31 +629,31 @@
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13894199
+   "bytes": 13894254
   },
   "website/craft": {
    "files": 1743,
-   "bytes": 11347955
+   "bytes": 11348140
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6251792
+   "bytes": 6251957
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10603298
+   "bytes": 10603483
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6689319
+   "bytes": 6689429
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11200142
+   "bytes": 11200382
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10240760
+   "bytes": 10240945
   },
   "website/order-steps": {
    "files": 61,
@@ -681,7 +681,7 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 288815
+   "bytes": 288220
   },
   "ugc-photo-video/studies": {
    "files": 988,
@@ -693,47 +693,47 @@
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 262942
+   "bytes": 262347
   },
   "seo-geo/rules": {
    "files": 26,
-   "bytes": 205587
+   "bytes": 204992
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 227955
+   "bytes": 227360
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1321374
+   "bytes": 1321429
   },
   "logo-and-identity/review-bar": {
    "files": 208,
-   "bytes": 1206263
+   "bytes": 1206318
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1308968
+   "bytes": 1309023
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1252598
+   "bytes": 1252653
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1355969
+   "bytes": 1356024
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1281849
+   "bytes": 1281904
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 240616
+   "bytes": 240021
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 204824
+   "bytes": 204229
   },
   "website/taste": {
    "files": 95,
@@ -11552,66 +11552,66 @@
     ],
     "product-policy-2.md": [
      "The product policy map, part 2",
-     "Change the strategy or the roadmap",
-     "3d97e92308c4a73d",
+     "Overtime or extra capacity",
+     "4076433d8f5de257",
      "rules",
-     6355
+     6129
     ],
     "product-policy-3.md": [
      "The product policy map, part 3",
-     "Pause own campaign when a stop rule trips",
-     "f7de4499426029f5",
+     "Auto-optimise bids and budgets in limits",
+     "f3f64d4beb5bca56",
      "rules",
      4519
     ],
     "product-policy-4.md": [
      "The product policy map, part 4",
-     "Send a reply of a listed class",
-     "fc85ddcd23a26089",
+     "Send a reply outside the classes",
+     "fe01557af5c3449b",
      "rules",
-     6467
+     6591
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",
-     "Contact a client or regulator",
-     "3afb5cd20b247200",
+     "Change a domain's owner, contacts, transfer, co...",
+     "9697d4d651daf1a4",
      "rules",
-     8956
+     9058
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
-     "Row: qa-report needs landing-page-spec (signed-...",
-     "771fdcc0eaf856c9",
+     "Row: email-campaign needs arabic-brand-sheet (s...",
+     "1d05eca7fea12f60",
      "rules",
-     9936
+     9912
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
-     "Row: video-brief needs arabic-brand-sheet (sign...",
-     "4a211cc63f2c85f6",
+     "Row: client-report needs paid-report (signed-off).",
+     "8aaf878dfbcb3c48",
      "rules",
-     8551
+     8700
     ],
     "product-policy-8.md": [
      "The product policy map, part 8",
      "Service: always. Cadence: weekly.",
-     "c625f83297396760",
+     "4dded1211005f6a1",
      "rules",
-     8561
+     8504
     ],
     "product-policy-9.md": [
      "The product policy map, part 9",
      "Service: website. Cadence: once.",
-     "d349cbdced25207d",
+     "4e89d423b24c13ea",
      "rules",
-     3825
+     3235
     ],
     "product-policy.md": [
      "The product policy map",
      "Generated from `org/` by `tools/gen-product-pol...",
-     "9fd2f012b39f5eda",
+     "c9dc7cc33d5c7f39",
      "rules",
-     9750
+     9677
     ],
     "quality-bar.md": [
      "Standard: the quality bar",
@@ -15060,9 +15060,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "43b586e7342cc54c",
+     "1cc82ceec72c7c7e",
      "craft",
-     1857
+     1912
     ],
     "playbooks": {
      "build-the-data-sheet.md": [
@@ -17244,9 +17244,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "43b586e7342cc54c",
+     "1cc82ceec72c7c7e",
      "studies",
-     1857
+     1912
     ],
     "playbooks": {
      "answer-questions.md": [
@@ -19330,9 +19330,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "43b586e7342cc54c",
+     "1cc82ceec72c7c7e",
      "craft",
-     1857
+     1912
     ],
     "playbooks": {
      "arabic-copy-and-transcreation.md": [
@@ -25111,9 +25111,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "43b586e7342cc54c",
+     "1cc82ceec72c7c7e",
      "craft",
-     1857
+     1912
     ],
     "playbooks": {
      "ai-assisted-post.md": [
@@ -26213,9 +26213,9 @@
      "emirates-dress-settings.md": [
       "Dress, settings and gestures right for the Emir...",
       "Verified: 2026-12-06",
-      "49537d14f4b1ec4b",
+      "82163e4fe1ef9df7",
       "craft",
-      6747
+      6712
      ],
      "fault-catalogue.md": [
       "Fault catalogue: what goes wrong, how to preven...",
@@ -26451,9 +26451,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "43b586e7342cc54c",
+     "1cc82ceec72c7c7e",
      "craft",
-     1857
+     1912
     ],
     "playbooks": {
      "aerial-drone-and-time-lapse.md": [
@@ -29246,9 +29246,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "43b586e7342cc54c",
+     "1cc82ceec72c7c7e",
      "craft",
-     1857
+     1912
     ],
     "playbooks": {
      "accept-and-build.md": [
@@ -34805,9 +34805,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "43b586e7342cc54c",
+     "1cc82ceec72c7c7e",
      "craft",
-     1857
+     1912
     ],
     "playbooks": {
      "accept-or-constrain-automation.md": [
@@ -36114,9 +36114,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "43b586e7342cc54c",
+     "1cc82ceec72c7c7e",
      "craft",
-     1857
+     1912
     ],
     "playbooks": {
      "ai-max-and-search-automation.md": [
@@ -37736,9 +37736,9 @@
     "owner-terms.md": [
      "Owner terms for a reviewer facing a client push",
      "Verified: 2026-12-13",
-     "a8566147fee980cc",
+     "9f5c08e1e2af96a6",
      "review-bar",
-     2756
+     2811
     ],
     "playbooks": {
      "accept-a-picture.md": [
@@ -38726,9 +38726,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "43b586e7342cc54c",
+     "1cc82ceec72c7c7e",
      "craft",
-     1857
+     1912
     ],
     "playbooks": {
      "assess-from-outside.md": [
@@ -39912,9 +39912,9 @@
     "owner-terms.md": [
      "Owner terms: money, repeat orders and cancellation",
      "Verified: 2026-12-13",
-     "478a51a9924661d7",
+     "480b3a9aea7fafea",
      "craft",
-     4578
+     4633
     ],
     "playbooks": {
      "assess-new-client.md": [
@@ -40763,9 +40763,9 @@
     "owner-terms.md": [
      "Owner terms for sound work",
      "Verified: 2026-12-13",
-     "569d0344d4ff58da",
+     "321c66463a39ee2d",
      "craft",
-     3295
+     3350
     ],
     "playbooks": {
      "brand-sound-system.md": [
@@ -46624,9 +46624,9 @@
     "owner-terms.md": [
      "Owner terms for a client push",
      "Verified: 2026-12-20",
-     "43b586e7342cc54c",
+     "1cc82ceec72c7c7e",
      "craft",
-     1857
+     1912
     ],
     "playbooks": {
      "assess-client-site.md": [

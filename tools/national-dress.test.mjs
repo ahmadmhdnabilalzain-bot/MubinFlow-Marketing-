@@ -17,7 +17,16 @@ for (const t of BAD) {
   });
 }
 
+// the abaya and shayla too (the manual, 2.2.6.2): until the lead's note
+// of 24 December a plain abaya passed
 for (const t of ['A woman in a plain abaya at a counter',
+  'a black shayla and dress', 'امرأة ترتدي عباية سوداء']) {
+  test(`refused: ${t}`, () => {
+    assert.match(nationalDressFault(t), /national dress/);
+  });
+}
+
+for (const t of ['A woman in an ordinary headscarf and a long blouse',
   'A man in a shirt, no kandura, no ghutra', 'a cup of Emirati coffee',
   'a modern Emirati majlis, empty']) {
   test(`passes: ${t}`, () => assert.equal(nationalDressFault(t), ''));
@@ -30,6 +39,7 @@ test('a people scene in national dress is refused', () => {
 
 test('the cast has no kandura to wear', () => {
   assert.equal('kandura' in DRESS, false);
+  assert.equal('abaya' in DRESS, false);
   assert.equal(characterOf({ business: 'b', order: 'o',
     dress: 'kandura' }).ok, false);
 });

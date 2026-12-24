@@ -15,7 +15,7 @@ export const DRESS = {
   'smart-modest': 'their own long-sleeved shirt or blouse and trousers, '
     + 'modest cut, creased from the day',
   'casual-modest': 'a soft long-sleeved shirt and long trousers, worn in',
-  abaya: 'a plain abaya and headscarf, the cloth folding as worn',
+  headscarf: 'an ordinary headscarf with modest everyday clothes',
   apron: 'a work apron with marks of use over a long-sleeved top',
 };
 // what makes a face one person's and not a catalogue's

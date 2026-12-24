@@ -5,10 +5,10 @@
 import { dialectIn } from './dialect-markers.mjs';
 
 const GARMENT = 'kand(?:o|oo)?u?rah?s?|ghutras?|gutras?|agals?|iqals?|'
-  + 'national dress';
+  + 'abayas?|shaylas?|shailas?|national dress';
 const NEGATED = new RegExp('\\b(?:no|not|without|never)\\s+(?:(?:a|an|'
-  + `the|any)\\s+)?(?:(?:white|emirati)\\s+)?(?:${GARMENT})\\b`, 'gi');
-const WORN = new RegExp(`\\b(?:${GARMENT})\\b|كندور|غترة|عقال`, 'i');
+  + `the|any)\\s+)?(?:(?:white|black|emirati)\\s+)?(?:${GARMENT})\\b`, 'gi');
+const WORN = new RegExp(`\\b(?:${GARMENT})\\b|كندور|غترة|عقال|عباي|شيلة`, 'i');
 const PEOPLE = 'man|woman|men|women|person|people|family|families|boy|'
   + 'girl|couple|father|mother|owner|chef|baker|barista|host|guest|'
   + 'customer|client|business(?:man|woman)|shopper|citizen|national|'

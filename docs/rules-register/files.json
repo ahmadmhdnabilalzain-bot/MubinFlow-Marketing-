@@ -16879,11 +16879,9 @@
     "card or check says ⏎ results; where they do not settle it, ",
     "one small costed test of the exact"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/national-dress.test.mjs"
    ]
   },
   {
@@ -16940,11 +16938,9 @@
     "\"Upscale past master only if the brief asks for 4K.\" ⏎ \"4K ",
     "only if the brief asks.\""
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/media-gen/tests/music-plan.test.ts"
    ]
   },
   {
@@ -17417,11 +17413,9 @@
     "\"Five at most; write three to five. The publishing API ",
     "page still\", ⏎ \"connector do not send one.\"],"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/delivery-profiles/tests/settled-limits.test.ts"
    ]
   },
   {
@@ -17431,11 +17425,9 @@
    "words": [
     "\"roundsSold must equal 1\", ⏎ \"roundsSold must equal 1\","
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "tools/payment-ruling.test.mjs"
    ]
   },
   {
@@ -25815,6 +25807,22 @@
    ]
   },
   {
+   "id": "packages/engine/src/marketing/preflight-consent.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* writing; it still never passes 07:00 to 21:00. */ ⏎ * ",
+    "TDRA outer limit 07:00 to 21:00 only when the client ",
+    "confirmed the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/engine/src/marketing/preflight-disclosure.ts",
    "rules": 1,
    "kinds": "all",
@@ -25964,22 +25972,6 @@
    ]
   },
   {
-   "id": "packages/engine/src/marketing/proposal-change.ts",
-   "rules": 4,
-   "kinds": "all",
-   "words": [
-    "// is open: the owner's. It is never worked out from cost; ",
-    "the caller ⏎ // were quoted, never beyond the price: the ",
-    "result is an amount owed,"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "packages/engine/src/marketing/proposal-discount.ts",
    "rules": 3,
    "kinds": "all",
@@ -26088,9 +26080,9 @@
    "rules": 4,
    "kinds": "all",
    "words": [
-    "// the two, once per piece, for at most a quarter of the ",
-    "package's ⏎ // pieces (rounded down, at least one). More ",
-    "is a change order. A request"
+    "// rework is one of them, once per piece, for at most a ",
+    "quarter of the ⏎ // pieces (rounded down, at least one). ",
+    "More is a change order. A request"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -27550,12 +27542,12 @@
   },
   {
    "id": "packages/host-prod/src/ads-zernio-port.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "* sent again only well inside that, never after. ",
-    "[judgment] */ ⏎ * is never turned into another. Leads need ",
-    "the client's instant form. */"
+    "[judgment] */ ⏎ /** Meta's button by goal, never \"Learn ",
+    "more\"; else \"Contact us\". */"
    ],
    "check": "code",
    "evidence": [
@@ -29139,11 +29131,9 @@
     "*/ ⏎ /** Refuses a key with an upper-case id in it: one id ",
     "has one spelling. */"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/stored-upgrade.test.ts"
    ]
   },
   {
@@ -50299,12 +50289,12 @@
   },
   {
    "id": "skills/business-kit-designer/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -54506,12 +54496,12 @@
   },
   {
    "id": "skills/community-manager/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-content social-campaigns",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -58722,12 +58712,12 @@
   },
   {
    "id": "skills/copywriter/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "website social-content seo-geo",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70191,12 +70181,12 @@
   },
   {
    "id": "skills/film-editor/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72393,12 +72383,12 @@
     "skills/generation-specialist/frameworks/emirates-dress-s",
     "ettings.md"
    ],
-   "rules": 10,
+   "rules": 11,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "Describe the specific, plain, current thing, never \"Arabic ",
-    "style\" or ⏎ smart casual. Never a costume headdress for a ",
-    "non-Gulf character."
+    "style\" or ⏎ - **Never on a generated person:** the ",
+    "kandura, ghutra and agal, the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72943,12 +72933,12 @@
   },
   {
    "id": "skills/generation-specialist/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -78362,12 +78352,12 @@
   },
   {
    "id": "skills/logo-designer/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "logo-and-identity",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -88880,12 +88870,12 @@
   },
   {
    "id": "skills/performance-lead/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -91479,12 +91469,12 @@
   },
   {
    "id": "skills/ppc-specialist/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94455,12 +94445,12 @@
   },
   {
    "id": "skills/quality-reviewer/owner-terms.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -96467,12 +96457,12 @@
   },
   {
    "id": "skills/seo-specialist/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "seo-geo",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -98715,12 +98705,12 @@
   },
   {
    "id": "skills/social-media-manager/owner-terms.md",
-   "rules": 12,
+   "rules": 11,
    "kinds": "social-content",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -100465,11 +100455,11 @@
   },
   {
    "id": "skills/sound-designer/owner-terms.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
-    "invention and is never made. ⏎ keep a client. Pricing is ",
-    "parked: never quote or hint at a price (4qq, 4qy)."
+    "invention and is never made. ⏎ 8,000 a month; never quote ",
+    "or hint at any other price (4ro, 4qq). We charge"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -109251,12 +109241,12 @@
   },
   {
    "id": "skills/web-developer/owner-terms.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "website",
    "words": [
-    "keep a client. Pricing is parked: never quote or hint at a ",
-    "price (4qq, 4qy). ⏎ mailed at once; 48 hours of silence ",
-    "approves a piece, never for a regulated"
+    "8,000 a month; never quote or hint at any other price ",
+    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
+    "for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
