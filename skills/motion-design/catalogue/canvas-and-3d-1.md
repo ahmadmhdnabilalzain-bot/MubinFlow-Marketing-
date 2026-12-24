@@ -6,11 +6,14 @@ shader distortion, image hover warp.
 Verified: 2026-12-13
 Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
+Code draws no pictures: the shapes and textures in these snippets are
+test stand-ins. A real piece takes the client's or generated artwork.
+
 When you need one of these, read from its line:
-- pointer tilt card, card flip: line 15
-- css 3d carousel, cursor spotlight: line 77
-- particle field, shader hover warp: line 140
-- ripple displacement: line 226
+- pointer tilt card, card flip: line 18
+- css 3d carousel, cursor spotlight: line 80
+- particle field, shader hover warp: line 143
+- ripple displacement: line 229
 
 ## 63. Pointer tilt card
 
@@ -142,6 +145,8 @@ s.style.setProperty('--y',e.clientY-r.top+'px')}
 ```
 
 ## 67. Particle field
+
+**Not used in client work:** a field of dots is a picture drawn by code.
 
 - Looks: Eighty dots drift and link when near each other.
 - Fits: A quiet hero background for tech and data brands.
