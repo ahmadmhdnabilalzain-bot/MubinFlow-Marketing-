@@ -49,9 +49,9 @@ more than one day of a stated limit.
    creative, tracking and attribution settings is logged with date,
    time in the UAE time zone, author, reason and expected effect.
    Done when any result swing can be matched to a change.
-5. **Access control.** Two named owners per account; a former
-   specialist's access is removed the day they leave; billing sits
-   with the client.
+5. **Access control.** Two named owners per account (the channel agent
+   and a named cover); a former user's access is removed the day they
+   leave; billing sits with the client.
 
 ## Responding to a spend anomaly
 
@@ -80,7 +80,8 @@ more than one day of a stated limit.
 ## Hand-off table: a fault found while the channel owner is away
 
 Use when you find a broken tag, a doubled event or a runaway budget
-in a channel whose owning agent or person is on leave or unreachable.
+in a channel whose owning agent is not running, or whose client contact
+cannot be reached.
 You do not take over the channel; you route the fix to someone who is
 allowed to make it. Each row is a step with its owner.
 
