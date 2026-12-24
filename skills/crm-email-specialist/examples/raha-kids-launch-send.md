@@ -56,10 +56,10 @@ green sends, round up. Figures are distinct recipients that day.
   68,541: the last of B. Fri 6 Aug: no send; the old platform shuts;
   the last 30 days of suppressions moved on 5 Aug.
 - Mon 9 Aug 86,499 (A and B, the day's step held; read the week).
-- Rehearsal in the last full week: Mon 16 Aug 129,749 (half of A and
-  B) and Wed 18 Aug 129,749 (the other half). Each is at most 1.5
-  times 86,499 and no person gets more than two a week. Both are
-  green in Postmaster the next morning.
+- Rehearsal in the last full week: Mon 16 Aug 129,749 and Wed 18 Aug 129,749
+  (all of A and B but 502, who wait for launch day). Each is at most 1.5 times
+  86,499 and no person gets more than two a week. Both are green in Postmaster
+  the next morning.
 - Fri 20 Aug: no send; UAE cut-off in the copy; final seed test; stop
   lines printed; release requests lodged.
 
@@ -133,15 +133,15 @@ sale sends; reach x each figure; a 10 per cent holdout that receives
 nothing; incremental revenue is (revenue per recipient sent minus
 holdout) times the number sent.
 
-From the old platform's report (the client's own history, read
-2027-07-12): Eid sale AED 0.58, summer sale AED 0.91, winter sale AED
-1.34 per delivered recipient. Reached over the week: A, B and C,
-570,000; holdout 10 per cent, 57,000, who receive nothing. The range
-is 570,000 x 0.58 = AED 330,600; x 0.91 = AED 518,700; x 1.34 = AED
-763,800, gross before the holdout subtraction. AED 2,000,000 would
-need AED 3.51 each over 570,000 (AED 7.69 each over 260,000): above
-the best of the three, so it stays a target, named as an assumption,
-not a promise.
+From the old platform's report (the client's own history, read 2027-07-12):
+Eid sale AED 0.58, summer sale AED 0.91, winter sale AED 1.34 per delivered
+recipient. Reached over the week: A, B and C, 570,000; holdout 10 per cent,
+57,000, taken out of every batch, so the section 4 counts fall by 10 per cent
+and 513,000 receive. The range is 513,000 x 0.58 = AED 297,540; x 0.91 = AED
+466,830; x 1.34 = AED 687,420, gross before the holdout's own sales are taken
+off. AED 2,000,000 would need AED 3.90 each over 513,000 (AED 8.55 each over
+234,000): above the best of the three, so it stays a target, named as an
+assumption, not a promise.
 
 ## 7. Replies
 
@@ -155,7 +155,7 @@ draw; we can ask them at checkout."
 To Karim: agreed on the slow ramp, with the table above; the launch
 day is batches because it is a ramp inside a day.
 
-To Hamza: WhatsApp fits at about AED 6,345 for 30,000 delivered
-messages in the week and AED 11,655 held back; provider fees follow
-the quote. The email and WhatsApp figure is a range with a holdout,
-not AED 2 million.
+To Hamza: WhatsApp plans 30,000 delivered messages in the week at 30,000 x
+`m`, read and dated that day, with the rest of AED 18,000 held back; provider
+fees follow the quote. The email and WhatsApp figure is a range with a
+holdout, not AED 2 million.

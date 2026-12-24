@@ -49,7 +49,7 @@
 
 ## Message
 - Sender: Daleel Home Care, `renewals@daleelhome.example`; reply-to
-  Mariam's WhatsApp number.
+  `mariam@daleelhome.example`.
 - Version, English: subject "Your Daleel AC contract ends on
   {{end_date}}"; preview "Renew in two taps and keep your price."; body
   with the contract summary (units, visits used), price AED {{price}}
@@ -94,7 +94,7 @@
 ## Measurement
 - Primary: renewal rate within 30 days of notice, split by channel
   touched; guardrail unsubscribe rate under 1 per cent; window 30 days;
-  read date 2027-01-04 and monthly after; compared to the 31 per cent
+  read date 2027-01-18 and monthly after; compared to the 31 per cent
   repeat-booking baseline for one-off customers; the report goes to
   `marketing-analyst`.
 - Source field: source the email platform, campaign `dal_flow_renewal`.
@@ -108,4 +108,4 @@
 ## Hand-off
 | To | What they do next | By |
 |---|---|---|
-| `marketing-analyst` | Read the renewal rate | 2027-01-04 |
+| `marketing-analyst` | Read the renewal rate | 2027-01-18 |

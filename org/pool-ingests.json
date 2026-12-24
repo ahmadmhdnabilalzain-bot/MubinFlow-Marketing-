@@ -268366,6 +268366,3031 @@
     "website",
     "ugc-photo-video"
    ]
+  },
+  {
+   "file": "skills/compliance/online-content-cybercrime.md",
+   "sha": "8330e67cc4de66d5",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/compliance/outdoor-and-site-permits.md",
+   "sha": "86a9c63e00057417",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/compliance/people-consent-in-media.md",
+   "sha": "776f55b825033c3c",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/compliance/platform-ad-policies-other.md",
+   "sha": "8fed8564023dd2d8",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/compliance/preflight-check.md",
+   "sha": "b4f55d89c84cd967",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/compliance/property-advertising-permits.md",
+   "sha": "a85cb4c5eee59e6c",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/compliance/restricted-categories-more.md",
+   "sha": "a127a69fdd493015",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/compliance/restricted-categories.md",
+   "sha": "b35e6acfca9671db",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/compliance/sms-sender-ids-and-opt-out.md",
+   "sha": "47f211c47f0a6001",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/compliance/sources.md",
+   "sha": "8ae54f69e59507af",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/compliance/third-party-services-and-ai-tools.md",
+   "sha": "edb3ec67fafa94e6",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/compliance/vat-core-rules.md",
+   "sha": "77092db32c88071c",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/checklists/governance-review.md",
+   "sha": "6cbdadbf69ee6547",
+   "service": "social-campaigns",
+   "segment": "review-bar",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/examples/daleel-renewal-email.md",
+   "sha": "2ecad6f007bd2381",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/examples/fanar-micro-budget.md",
+   "sha": "f66d435be4ab839a",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/examples/raha-kids-launch-send.md",
+   "sha": "89855a76fa010c3e",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/examples/rimal-assessment-lifecycle.md",
+   "sha": "f11050fa6f61b0d2",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/examples/rimal-lifecycle-report.md",
+   "sha": "ab2fe8c5849be81c",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/examples/rimal-roastery-flows.md",
+   "sha": "82b902df9b1d51de",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/examples/sahaab-whatsapp-campaign.md",
+   "sha": "584a90eb06deb172",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/examples/tharwa-nurture-scoring.md",
+   "sha": "9d1f9661ee62eb57",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/frameworks/b2b-long-cycle-nurture.md",
+   "sha": "833cb740865add5a",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/frameworks/chatbots-ai-replies.md",
+   "sha": "0451387b9633ff4a",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/frameworks/crm-platforms-uae.md",
+   "sha": "485abcd45a9c986b",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/frameworks/dynamic-content.md",
+   "sha": "946c22e458aa6116",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/frameworks/email-authentication.md",
+   "sha": "37382a357a2afefa",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/frameworks/email-design.md",
+   "sha": "e70e6414d02a6142",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": {
+    "join": [
+     "skills/crm-email-specialist/frameworks/engagement-merges-and",
+     "-rule-checks.md"
+    ]
+   },
+   "sha": "f13629315af22dfe",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/frameworks/flow-timing.md",
+   "sha": "b03d6b7584bcfca7",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/frameworks/list-growth-optin.md",
+   "sha": "d92a00c2cbd2609e",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/frameworks/metrics-after-mpp.md",
+   "sha": "1e4782a630b2821a",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/frameworks/rejection-codes.md",
+   "sha": "9d18533bf814d6e2",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/frameworks/stop-rules.md",
+   "sha": "3457cfd6ae894d58",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/frameworks/volume-ramp.md",
+   "sha": "b370cefc879278af",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/frameworks/whatsapp-cost-model.md",
+   "sha": "1bfb3d70ca4d6217",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/library/e3/arabic-merge-fields.md",
+   "sha": "93d021032f54ae56",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/library/e3/chatbot-voice-callback.md",
+   "sha": "711e204427ba3e5f",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/library/e3/crm-calendar-uae.md",
+   "sha": "cd7dfc7fb78fd612",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/library/e3/index.md",
+   "sha": "308b332310906cfd",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/library/e3/uae-benchmarks.md",
+   "sha": "89fd6d98bd7e5312",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/library/g6/build-and-test-an-email.md",
+   "sha": "54a5699be1566642",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/library/g6/email-client-rendering.md",
+   "sha": "fa79db2e77cceaea",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/library/g6/esp-and-ip-choice.md",
+   "sha": "980a7b45cbaafd8e",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/library/g6/esp-reference.md",
+   "sha": "05b798ac8c942433",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/library/g6/hubspot-reference.md",
+   "sha": "70c7eea3e5c5db4f",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/library/g6/identity-and-cdp.md",
+   "sha": "05c8f855b9bd7299",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/library/g6/inbox-placement-tests.md",
+   "sha": "9771a271ff3530cc",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/library/g6/integrations.md",
+   "sha": "cc260ee1823af549",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/library/g6/push-and-rcs.md",
+   "sha": "d5caf0b05b289afe",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/library/g6/salesforce-reference.md",
+   "sha": "e7361c229c99a318",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": {
+    "join": [
+     "skills/crm-email-specialist/library/g6/transactional-and-new",
+     "sletter.md"
+    ]
+   },
+   "sha": "280283aa22d53c7c",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/library/g6/whatsapp-template-api.md",
+   "sha": "14e97eb6b87a7cb7",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/library/g6/wire-baraka-studio-leads.md",
+   "sha": "a15502f69f344a4a",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/playbooks/core-flows.md",
+   "sha": "9cb0a1aa51554a30",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/playbooks/dm-funnels.md",
+   "sha": "49900053b0c1607a",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/playbooks/lead-nurture-renewal.md",
+   "sha": "58a7d4a12f732fd1",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/playbooks/lead-scoring-routing.md",
+   "sha": "2c5cf010214261f6",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/playbooks/lifecycle-map.md",
+   "sha": "cd00f09a3115fd78",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/playbooks/send-log-reconciliation.md",
+   "sha": "6ee06ea72d26a800",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/playbooks/small-business-budget.md",
+   "sha": "44175a59be77455b",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/playbooks/upgrade-flow.md",
+   "sha": "9568c71be2cf7641",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website",
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
+  },
+  {
+   "file": "skills/compliance/online-content-cybercrime.md",
+   "sha": "6c8d9590a60860af",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-campaigns"
+   ]
+  },
+  {
+   "file": "skills/compliance/platform-ad-policies-other.md",
+   "sha": "8ac53ae2a4daa8ee",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-campaigns"
+   ]
+  },
+  {
+   "file": "skills/compliance/property-advertising-permits.md",
+   "sha": "324817a58b178527",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-campaigns"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/examples/daleel-renewal-email.md",
+   "sha": "7f5d4de31514cfa1",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-campaigns"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/examples/fanar-micro-budget.md",
+   "sha": "2719cef5d0b68a90",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-campaigns"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/examples/raha-kids-launch-send.md",
+   "sha": "8be77834f832bef2",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-campaigns"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/examples/sahaab-whatsapp-campaign.md",
+   "sha": "e88229c792235128",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-campaigns"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/examples/tharwa-nurture-scoring.md",
+   "sha": "8418515f49ef5b5c",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-campaigns"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/frameworks/crm-platforms-uae.md",
+   "sha": "a45e916b7fa4cfbc",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-campaigns"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/frameworks/email-authentication.md",
+   "sha": "d38025084ad19a96",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-campaigns"
+   ]
+  },
+  {
+   "file": {
+    "join": [
+     "skills/crm-email-specialist/frameworks/engagement-merges-and",
+     "-rule-checks.md"
+    ]
+   },
+   "sha": "ea3f499f63191dc9",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-campaigns"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/frameworks/stop-rules.md",
+   "sha": "e9b9d9edf839e8b0",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-campaigns"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/frameworks/whatsapp-cost-model.md",
+   "sha": "de9403e311f1edce",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-campaigns"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/library/g6/integrations.md",
+   "sha": "2b7d73b1f168eaf0",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-campaigns"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/library/g6/salesforce-reference.md",
+   "sha": "345548167eb9b8d0",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "social-campaigns"
+   ]
   }
  ]
 }

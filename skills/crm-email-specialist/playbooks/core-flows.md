@@ -35,9 +35,9 @@ fulfilled, delivered), approved copy, consent state.
    what they bought; replenishment reminder timed to consumption (coffee:
    day 20 to 25 of a 250 g bag). Done when each step reads product from
    the order, not from a generic list.
-5. Review request (trigger: delivered plus 7 to 14 days, or after first
-   use). One request, one reminder. Send happy-path buyers to the public
-   review page; route low scorers to service first. Never gate public
+5. Review request (trigger: delivered plus 7 to 14 days, or after first use).
+   One request, one reminder. Send every buyer the same public review link,
+   whatever the score; a low score also goes to service. Never gate public
    reviews on a score: platform policies prohibit selective solicitation
    [judgment; confirm in the review platform's policy].
 6. Win-back (trigger: no order for 1.5 times the median repurchase gap).

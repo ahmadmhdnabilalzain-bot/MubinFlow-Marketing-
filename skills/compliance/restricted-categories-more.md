@@ -84,10 +84,10 @@ discretion [S77]. It lists three tests [S77]:
 
 Rule for the agent: a free-entry giveaway with a prize paid from the marketing
 budget passes the GCGRA's three tests on its face [judgment]. Anything that
-charges for entry, adds a "ticket" fee, bundles chances into a priced product or
-pays out money based on a draw is left out until the client confirms in writing
-before drafting [S77]. Entry fees are the classic trap: "AED 10 for a chance" is
-a lottery in all but name [judgment].
+charges for entry, adds a "ticket" fee, bundles chances into a priced product
+or pays out money based on a draw is left out: only a licence shown lifts it
+[S77]. Entry fees are the classic trap: "AED 10 for a chance" is a lottery in
+all but name [judgment].
 
 Competition and raffle permits sit with the emirate's economic
 department: see [promotions and
@@ -188,12 +188,11 @@ Brief: "Friday Splash Brunch, bottomless bubbly, AED 395."
 
 1. Rule 1 fires. "Bubbly" and "bottomless" describe alcohol [S73].
 2. Rule 2: the hotel sells alcohol. Produce a neutral concept.
-3. Draft: "Friday Family Brunch, 12 to 4 pm, live stations, kids' club,
-   AED 195 for adults." Image: food and the pool. No glasses.
+3. Draft: "Friday Family Brunch." Image: food and the pool. No glasses. Hours,
+   price and extras come from the client; none is invented.
 4. Send to the account lead with the rule and the removed offer. Note
    the AED 395 price is tied to drinks and not published [judgment].
-5. The client decides whether any licensed-venue exception is available.
-   Until then the agent publishes nothing about drinks.
+5. Nothing about drinks is published: a venue licence is no exception.
 
 ## 9. Gaps in this file
 

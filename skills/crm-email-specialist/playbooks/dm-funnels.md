@@ -125,19 +125,18 @@ operator builds it and automated readers test it
 
 ## Worked example: Rimal Roastery, a V60 reel
 
-Goal: first orders from a brewing reel. Keyword `RECIPE` with the
-alias `وصفة`. First private reply: "Hi, this is Rimal's assistant (an
-automated reply). Tap to get the V60 recipe card." The tap opens the
-window. The card follows with the starter-bundle link
-(`utm_content=recipe`). Question one: "Beans or capsules?" by button,
-used to choose the link. Consent: "Want our new roasts by WhatsApp?
-Reply YES" stored as `dm_whatsapp_optin` with the wording version.
-Hand-over: any question on delivery date or a refund goes to Omar's
-inbox, 09:00 to 18:00. No discount is offered in the DM: a discount
-needs the client's approval and permit check
-([compliance](../../compliance/SKILL.md)). The reel brings 3,000
-keyword comments; clear time is 4 hours (3,000 / 750), so the post's
-caption says "your recipe arrives within a few hours".
+Goal: first orders from a brewing reel. Keyword `RECIPE` with the alias
+`وصفة`. First private reply: "Hi, this is Rimal's assistant (an automated
+reply). Tap to get the V60 recipe card." The tap opens the window. The card
+follows with the starter-bundle link (`utm_content=recipe`). Question one:
+"Beans or capsules?" by button, used to choose the link. Consent: "Want our
+new roasts by WhatsApp?" opens a form that takes the number and the WhatsApp
+opt-in, stored as `dm_whatsapp_optin` with the wording version. Hand-over: any
+question on delivery date or a refund goes to Omar's inbox, 09:00 to 18:00. No
+discount is offered in the DM: a discount needs the client's approval and
+permit check ([compliance](../../compliance/SKILL.md)). The reel brings 3,000
+keyword comments; clear time is 4 hours (3,000 / 750), so the post's caption
+says "your recipe arrives within a few hours".
 
 ## Worked example: Sahaab Skin Clinic
 

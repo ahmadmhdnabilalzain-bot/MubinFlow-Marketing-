@@ -14,8 +14,8 @@ documentation before a build, and what this session could read.
 ## When to use, and when not
 
 Use at account set-up and each migration. Not a price list: prices and
-free-tier sizes change; read the vendor page on the day. Paid plans
-"need the managing-director agent".
+free-tier sizes change; read the vendor page on the day. A new paid plan needs
+the owner.
 
 ## The twelve fields to read for every platform
 
@@ -54,8 +54,7 @@ free-tier sizes change; read the vendor page on the day. Paid plans
    event arrives once or twice, signed. Trap: assuming no duplicates.
 3. **Test the export** before you depend on the tool.
 4. **Mind free tiers.** Free tiers often cap contacts or sends and
-   may carry the vendor's branding; check before promising a client
-   a zero-cost start.
+   may carry the vendor's branding; check before the plan counts on one.
 
 ## Choosing
 

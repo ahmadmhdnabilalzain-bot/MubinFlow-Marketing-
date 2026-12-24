@@ -1,13 +1,12 @@
 # Framework: the volume ramp for a new domain
 
-Use for a new sending domain, a new platform or IP, or a restart after
-a stop. Our ramp, not a provider's. The connect-email package's
-`rampPlan(target, start)` prints a
-plan from the planned daily volume: from `start` (default 50) it
-doubles every two days up to the target, with five rules. It is the
-fastest the plan may go; the plan below is slower and wins where
-they differ. Pass `start` of 500 or more for a clicked-in-90-days
-group, and change the draft only for a reason you write down.
+Use for a new sending domain, a new platform or IP, or a restart after a stop.
+Our ramp, not a provider's. The connect-email package's `rampPlan(target,
+start)` prints a plan from the planned daily volume: from `start` (default 50)
+it doubles every two days up to the target, with five rules. It steps about 41
+per cent a day, the plan below 50; where they differ take the lower figure.
+Pass `start` of 500 or more for a clicked-in-90-days group, and change the
+draft only for a reason you write down.
 
 ## The idea
 
@@ -133,10 +132,10 @@ recipients that day; no person gets more than two a week.
 - Mon 25,629; Tue 38,444; Wed 57,666; Thu 86,499; Fri 86,499 (hold)
 - Mon 129,749; Tue 194,624; Wed 291,936; Thu 437,904 at most
 
-That is 18 working days of growth to a day near 300,000, which
-is the least that a 500,000 launch needs. A day of 500,000 with
-nothing above 100,000 behind it is a step of 5 times: refuse it and
-use batches inside the day, tier by tier.
+That is 18 working days of growth to a day near 300,000. A 500,000 launch
+needs a green day of at least 333,334 first (rule 5). A day of 500,000 with
+nothing above 100,000 behind it is a step of 5 times: refuse it and use
+batches inside the day, tier by tier.
 
 ## Worked mini-example
 
@@ -167,11 +166,10 @@ if all steps stay green.
 - Microsoft [S16203]: 5,000 or more a day to its consumer services
   needs SPF and DKIM passing and a passing DMARC; failure is 550
   5.7.515. No ramp guidance on the page read; ours applies.
-- Our ramp (50 per cent a day) is slower than Google's allows.
-  Google's "do not double" is why doubling is the ceiling, not the
-  plan. Check all of it before step 1: a ramp on a domain with no
-  PTR or no one-click header fails on day one for a reason the ramp
-  cannot fix.
+- Our ramp (50 per cent a day) is slower than Google's allows. Google's "do
+  not double" is why a day is never doubled. Check all of it before step 1: a
+  ramp on a domain with no PTR or no one-click header fails on day one for a
+  reason the ramp cannot fix.
 
 ## Choosing
 

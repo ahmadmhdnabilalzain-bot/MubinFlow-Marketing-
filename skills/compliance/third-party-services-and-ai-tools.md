@@ -129,9 +129,10 @@ writing is Class 1 only. [judgment]
 
 ## 5. The operator's settings that must be on
 
-The operator is the company that runs the service. Before any Class 2
-or Class 3 content goes to a tool, the operator confirms and records
-each setting that exists on that plan.
+The operator is the company that runs the service. The operator sets and
+records each setting that exists on a plan once, outside any order. No order
+waits: a tool whose settings are not in the register gets Class 1 content
+only.
 - A business, team or paid account, never a personal one.
 - Training opt-out: the "improve the model for everyone" or equivalent
   setting is off, or the plan excludes training by its terms.

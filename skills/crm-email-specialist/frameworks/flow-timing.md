@@ -93,7 +93,7 @@ Braze, Klaviyo, MoEngage, HubSpot, Mailchimp and Zoho pages read.
 - HubSpot [S20100][S20101]: six delay types (calendar date, date
   property, event, set time, day of week, time of day). "Business days
   only" counts Monday to Friday, takes whole days, and releases at the
-  entry time; it cannot be set to the UAE working week. A time-of-day
+  entry time; it cannot be set for Saturday work or UAE holidays. A time-of-day
   delay entered after that time waits for tomorrow. Contact or account
   time zone is fixed when the record enters, so a move mid-delay does
   not recompute. "Run actions at specific times only" uses the account

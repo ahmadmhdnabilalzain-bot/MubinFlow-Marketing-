@@ -12,11 +12,10 @@ provider asks for are in the
 1. Read the first digit. 4xx (Gmail `421`, `451`) is temporary:
    rate limited until the cause is fixed. 5xx (`550`, `553`, `554`)
    is permanent: never resend, fix the cause [S37500][S37502].
-2. Read the enhanced code and the sentence after it. Gmail pairs
-   most causes as `4.7.x` (temporary) and `5.7.x` (permanent) with
-   the same last number. Exceptions are in the table: PTR is
-   `4.7.23` and `5.7.25`; no DMARC is `4.7.40` and `5.7.40`
-   (`4.7.31` is not a Gmail code) [S37500].
+2. Read the enhanced code and the sentence after it. Gmail pairs most causes
+   as `4.7.x` (temporary) and `5.7.x` (permanent) with the same last number.
+   The exception in the table is PTR, `4.7.23` and `5.7.25`; no DMARC keeps
+   the pair, `4.7.40` and `5.7.40` (`4.7.31` is not a Gmail code) [S37500].
 3. A 4xx is an early warning: Google's page lists a permanent twin
    for most causes, so fix at the first 4xx [S37500] [judgment].
 4. `4.7.28` is a rate or quota limit, not an authentication code.

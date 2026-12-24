@@ -4,9 +4,8 @@ Verified: 2026-12-13; duplicate rules, limits, lead object and
 assignment rules re-read 2026-12-14 [S17919][S17920][S17921][S17922];
 object pages re-read 2026-12-14 [S20106] to [S20112]
 
-Salesforce suits large or complex firms. The agency usually works
-inside a client's org with an admin; the paid licences are settled
-by the managing-director agent under the standing rules. This file
+Salesforce suits large or complex firms. Work inside a client's org is their
+admin's; we ask for no account. A new paid licence needs the owner. This file
 is a map, not a configuration guide.
 
 ## When to use, and when not
@@ -82,9 +81,9 @@ whether Salesforce is too heavy. Not for the licence price on the day.
    for people, Block only for system loads. API loads of an Allow
    rule need `allowSave`. Trap: EnforceSharingRules hides duplicates
    the user cannot see [S16206].
-4. **Marketing connection.** Salesforce Marketing Cloud and Account
-   Engagement are separate products with separate prices: the
-   managing-director agent settles which, on a quote. Not read.
+4. **Marketing connection.** Salesforce Marketing Cloud and Account Engagement
+   are separate products with separate prices: the owner settles a new paid
+   one, on a quote. Not read.
 5. **Use Composite and Bulk APIs** for imports; they cut calls
    [S6114]. Trap: a single-record loop.
 

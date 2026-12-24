@@ -81,6 +81,7 @@ Build the calendar as layers so one change moves one layer.
 | Unannounced date in copy | hold | hold | hold | hold |
 | Open complaint | hold | hold | hold | send |
 
+In Ramadan opted-in email runs to 22:30.
 Mark each hold with its owner. The 09:00 to 18:00 rule is the
 working rule; the client may confirm a wider SMS window in writing.
 

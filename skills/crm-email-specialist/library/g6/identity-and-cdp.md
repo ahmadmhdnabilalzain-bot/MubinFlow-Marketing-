@@ -11,7 +11,7 @@ web visitor, a WhatsApp number and an email belong to one person.
 Use when a client has three or more systems that hold the same
 people (shop, CRM, WhatsApp, app) and reports disagree. Do not use for
 one platform with one list: a CDP is cost and care for nothing. Paid
-CDPs (Segment, mParticle, Braze data tools) "need the managing-director agent";
+CDPs (Segment, mParticle, Braze data tools) need the owner;
 Segment's
 identity page was not readable here.
 

@@ -33,5 +33,6 @@ A failed line becomes an owner and a date.
 ## People
 
 - [ ] Operators passed the last seeded-fault exercise
-- [ ] The one-page rule sheet is in Arabic and English and acknowledged
+- [ ] The one-page rule sheet is in the client's chosen languages and
+  acknowledged
 - [ ] New staff trained before touching a live list

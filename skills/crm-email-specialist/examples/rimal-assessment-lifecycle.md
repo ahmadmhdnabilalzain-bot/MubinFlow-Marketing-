@@ -24,10 +24,8 @@
 ## Coverage
 
 - home: read 1 of 1
-- service: read 6 of 6
-- about: read 1 of 1
-- contact: read 1 of 1
-- guide: read 2 of 2
+- service: read 3 of 3
+- about, contact, guide: not read
 
 ## Findings
 - F1 (observed, high): The footer sign-up has one field and the button "Join",

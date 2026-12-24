@@ -96,9 +96,9 @@ Two scores, both written down; route only when both are high.
 Base-rate check, Marsa Gate (fictional school): 3,100 leads a month,
 62 enrolments (2 per cent), 3,038 others. A score that catches 90 per cent
 of enrolments and flags 10 per cent of the rest flags about 56 enrolments and
-304 others: 56 of 360 is 15.5 per cent. That is under the 30 per cent
+304 others: 56 of 360 is 15.6 per cent. That is under the 30 per cent
 line, so raise the threshold or require both scores. 360 flags a month
-is about 16 for each of 22 advisers; publish the 15.5 per cent beside
+is about 16 for each of 22 advisers; publish the 15.6 per cent beside
 the grade. Replay test: run the weights on past won deals; review ten
 low-scored wins each quarter.
 

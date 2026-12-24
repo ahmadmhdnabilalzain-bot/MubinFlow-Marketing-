@@ -68,8 +68,8 @@ CRO specialist's pack (gated or open content).
 
 ## Decision points
 
-- Lead from a partner or event with no consent: do not nurture; a
-  person makes one personal contact and asks permission.
+- Lead from a partner or event with no consent: do not nurture and send
+  nothing, not even to ask; the client asks at the form, the till or the page.
 - Unqualified (fit score below threshold): service reply and low
   intent branch only.
 - Renewal price rises: person calls before the email.

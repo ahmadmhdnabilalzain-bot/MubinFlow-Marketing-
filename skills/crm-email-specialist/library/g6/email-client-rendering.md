@@ -65,13 +65,11 @@ in Outlook macOS).
 3. **Images carry no sentence the reader needs.** Many clients block
    images first. Start: the offer, date and action in live text. Trap:
    a banner that holds the whole offer as one picture.
-4. **Test on named clients, not "mobile".** Start: Gmail web, Gmail
-   iOS and Android, Outlook for Windows, Outlook.com, Apple Mail iOS.
-   Add the clients the client's own send log shows above 5 per cent.
-   Paid preview farms (Litmus, Email on Acid) need the managing-director agent;
-   without
-   them test with real inboxes on two phones and run the build through
-   the check script in this pack.
+4. **Test on named clients, not "mobile".** Start: Gmail web, Gmail iOS and
+   Android, Outlook for Windows, Outlook.com, Apple Mail iOS. Add the clients
+   the client's own send log shows above 5 per cent. Paid preview farms
+   (Litmus, Email on Acid) need the owner; without them test with real inboxes
+   on two phones and run the build through the check script in this pack.
 5. **Say what you did not test.** The build sheet lists tested and
    untested clients, dated.
 

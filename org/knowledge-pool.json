@@ -824,43 +824,43 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15677131
+   "bytes": 15677158
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11200404
+   "bytes": 11200431
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12887240
+   "bytes": 12887267
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13849092
+   "bytes": 13849224
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11250228
+   "bytes": 11249716
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6131402
+   "bytes": 6130866
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10525833
+   "bytes": 10525297
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6572464
+   "bytes": 6571928
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11168827
+   "bytes": 11168579
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10175052
+   "bytes": 10174516
   },
   "website/order-steps": {
    "files": 61,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5434662
+   "bytes": 5434689
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4492583
+   "bytes": 4492610
   },
   "social-content/rules": {
    "files": 34,
@@ -928,7 +928,7 @@
   },
   "social-campaigns/review-bar": {
    "files": 293,
-   "bytes": 1562284
+   "bytes": 1562297
   },
   "ugc-photo-video/review-bar": {
    "files": 268,
@@ -18003,23 +18003,23 @@
     "online-content-cybercrime.md": [
      "Online content and cybercrime law: posts, comme...",
      "Verified: 2026-12-06",
-     "e7f29e9409b9b2a1",
+     "6c8d9590a60860af",
      "craft",
-     12280
+     12312
     ],
     "outdoor-and-site-permits.md": [
      "Outdoor and site permits: who holds what",
      "Verified: 2026-12-10",
-     "19b5b6d6375024fc",
+     "86a9c63e00057417",
      "craft",
-     7101
+     7125
     ],
     "people-consent-in-media.md": [
      "People in media: releases, children, vulnerable...",
      "Verified: 2026-12-06",
-     "9808568136cfd8bc",
+     "776f55b825033c3c",
      "craft",
-     11518
+     10999
     ],
     "permit-chain-check.md": [
      "Permit chain check",
@@ -18052,16 +18052,16 @@
     "platform-ad-policies-other.md": [
      "Platform ad policies: TikTok, Snapchat, LinkedIn",
      "Verified: 2026-12-06; TikTok finance and health...",
-     "d1f111db4ab4ef84",
+     "8ac53ae2a4daa8ee",
      "craft",
-     11548
+     11455
     ],
     "preflight-check.md": [
      "Pre-flight check",
      "Run this on every item before it is published,...",
-     "bab5b0f8997e7205",
+     "b4f55d89c84cd967",
      "craft",
-     6344
+     6397
     ],
     "private-data-in-media.md": [
      "Private information in footage and screen recor...",
@@ -18087,37 +18087,37 @@
     "property-advertising-permits.md": [
      "Property advertising permits",
      "Verified: 2026-12-14. Rule of the agency (LEDGE...",
-     "e1b9888a3a1b81e9",
+     "324817a58b178527",
      "craft",
-     11202
+     11225
     ],
     "restricted-categories-more.md": [
      "Restricted categories: gaming, lotteries, adjac...",
      "Verified: 2026-12-06",
-     "7346e030837cc0b2",
+     "a127a69fdd493015",
      "craft",
-     11197
+     11122
     ],
     "restricted-categories.md": [
      "Restricted categories: alcohol, tobacco, shisha...",
      "Verified: 2026-12-06",
-     "790406aaea2d21e0",
+     "b35e6acfca9671db",
      "craft",
-     10788
+     10731
     ],
     "sms-sender-ids-and-opt-out.md": [
      "Marketing SMS: sender IDs, opt-out and the send...",
      "Verified: 2026-12-14",
-     "b4edc38ca99b8ee3",
+     "47f211c47f0a6001",
      "craft",
-     9775
+     9774
     ],
     "sources.md": [
      "Sources",
      "Every source used in this pack. Tags such as [S...",
-     "10bb5ba9fcc10c6f",
+     "8ae54f69e59507af",
      "studies",
-     103327
+     103354
     ],
     "stop-rules.md": [
      "Stop rules",
@@ -18129,9 +18129,9 @@
     "third-party-services-and-ai-tools.md": [
      "Third-party services and AI tools: what may be...",
      "Verified: 2026-12-06",
-     "036cc80987ddef9e",
+     "edb3ec67fafa94e6",
      "craft",
-     11377
+     11429
     ],
     "trade-marks-uae.md": [
      "Trade marks in the UAE: office, steps, fees, de...",
@@ -18143,9 +18143,9 @@
     "vat-core-rules.md": [
      "VAT core rules: registration, supply, invoices,...",
      "Verified: 2026-12-14",
-     "315b1f6a99ca5b95",
+     "77092db32c88071c",
      "craft",
-     9994
+     9950
     ],
     "vat-filing-and-reverse-charge.md": [
      "VAT: return period, filing and VAT on imported...",
@@ -21663,9 +21663,9 @@
      "governance-review.md": [
       "Checklist: governance review (quarterly, per cl...",
       "[mentoring and governance playbook](../playbook...",
-      "eacfe9a92f2dec45",
+      "6cbdadbf69ee6547",
       "review-bar",
-      1338
+      1351
      ],
      "incident-containment.md": [
       "Checklist: incident containment",
@@ -21693,65 +21693,65 @@
      "daleel-renewal-email.md": [
       "Email or WhatsApp campaign build sheet",
       "one sheet per message of an automated flow.",
-      "7bce4f67fe167ffc",
+      "7f5d4de31514cfa1",
       "studies",
-      5206
+      5209
      ],
      "fanar-micro-budget.md": [
       "90-day plan: Fanar Tailoring, Ajman (fictional)",
       "AED 1,200 a month for all tools and messages. 3...",
-      "8dad1fd109a80aff",
+      "2719cef5d0b68a90",
       "studies",
-      3960
+      4120
      ],
      "raha-kids-launch-send.md": [
       "Launch send plan: Raha Kids, \"School Week\" (f...",
       "(LEDGER 4a); the agent sends nothing",
-      "99744f2011b7840c",
+      "8be77834f832bef2",
       "studies",
-      7292
+      7424
      ],
      "rimal-assessment-lifecycle.md": [
       "Lifecycle assessment (`assessment-lifecycle`)",
       "intake; given; 2026-12-06 09:00",
-      "da0cd128fba7c4c7",
+      "f11050fa6f61b0d2",
       "studies",
-      3991
+      3960
      ],
      "rimal-lifecycle-report.md": [
       "Lifecycle report (`lifecycle-report`)",
       "AED 210,000 monthly revenue; flows made AED 30,...",
-      "6317f3baaff31f7d",
+      "ab2fe8c5849be81c",
       "studies",
-      3732
+      3783
      ],
      "rimal-roastery-flows.md": [
       "Lifecycle map (`lifecycle-map`)",
       "Rimal flows F1 to F6",
-      "42ccaa1b025cc2a9",
+      "82b902df9b1d51de",
       "studies",
-      6709
+      6785
      ],
      "sahaab-whatsapp-campaign.md": [
       "Email or WhatsApp campaign build sheet",
       "approval in the project folder",
-      "6f2ef55d7bb9ee64",
+      "e88229c792235128",
       "studies",
-      5484
+      5522
      ],
      "tharwa-nurture-scoring.md": [
       "Lifecycle map (`lifecycle-map`)",
       "release Tharwa nurture T2 and T3",
-      "8639199474659376",
+      "8418515f49ef5b5c",
       "studies",
-      6879
+      6892
      ]
     },
     "frameworks": {
      "b2b-long-cycle-nurture.md": [
       "Framework: long-cycle B2B nurture",
       "Use for sales cycles of 30 days or more (Tharwa...",
-      "7e74d2610de7f672",
+      "833cb740865add5a",
       "craft",
       3312
      ],
@@ -21765,9 +21765,9 @@
      "chatbots-ai-replies.md": [
       "Framework: chatbots and AI replies",
       "Verified: 2026-12-06",
-      "c6f0875190b1a953",
+      "0451387b9633ff4a",
       "craft",
-      3107
+      3120
      ],
      "conversions-to-ad-platforms.md": [
       "Framework: sending CRM outcomes back to ad plat...",
@@ -21793,9 +21793,9 @@
      "crm-platforms-uae.md": [
       "Framework: CRM platforms as used in the UAE",
       "Verified: 2026-12-10. Prices and region lists m...",
-      "08d16704420a39ea",
+      "a45e916b7fa4cfbc",
       "craft",
-      7917
+      7957
      ],
      "dm-platform-limits.md": [
       "Framework: direct-message platform limits",
@@ -21821,37 +21821,37 @@
      "dynamic-content.md": [
       "Framework: dynamic content",
       "Verified: 2026-12-14. Use when one email or Wha...",
-      "1caca044381dc388",
+      "946c22e458aa6116",
       "craft",
-      6960
+      6962
      ],
      "email-authentication.md": [
       "Email authentication: DMARC, alignment, BIMI, p...",
       "Verified: 2026-12-14. Read against the standard...",
-      "09db0a8d493e0d19",
+      "d38025084ad19a96",
       "craft",
-      9345
+      9416
      ],
      "email-design.md": [
       "Framework: email design constraints",
       "Verified: 2026-12-06",
-      "71ea0f18dbb72e04",
+      "e70e6414d02a6142",
       "craft",
-      5808
+      5804
      ],
      "engagement-merges-and-rule-checks.md": [
       "Engagement, merging records, complete flows and...",
       "Verified: 2026-12-13",
-      "e28e88968d91e0d1",
+      "ea3f499f63191dc9",
       "craft",
-      5161
+      5166
      ],
      "flow-timing.md": [
       "Framework: flow timing and content norms",
       "Use to set delays and length. All delays are [j...",
-      "dfc9622d916aab31",
+      "b03d6b7584bcfca7",
       "craft",
-      6947
+      6957
      ],
      "frequency-sunset.md": [
       "Framework: frequency, fatigue and the sunset po...",
@@ -21898,9 +21898,9 @@
      "list-growth-optin.md": [
       "Framework: list growth and the opt-in choice",
       "Verified: 2026-12-14. Use to choose single or d...",
-      "cd7cb8d4ad4f97c1",
+      "d92a00c2cbd2609e",
       "craft",
-      6272
+      6281
      ],
      "message-queue-and-stale-rules.md": [
       "One queue for every message: caps, collisions a...",
@@ -21912,9 +21912,9 @@
      "metrics-after-mpp.md": [
       "Framework: metrics after mail privacy protection",
       "Verified: 2026-12-14 (Klaviyo rows re-read the...",
-      "0ebe5422ed46968c",
+      "1e4782a630b2821a",
       "craft",
-      4795
+      4782
      ],
      "platform-braze-moengage.md": [
       "Framework: Braze and MoEngage set-up, as a pers...",
@@ -21947,9 +21947,9 @@
      "rejection-codes.md": [
       "Gmail and Yahoo rejection and deferral codes",
       "Verified 2026-12-14 against Google's SMTP error...",
-      "bcbf4dd28bdf0ae1",
+      "9d18533bf814d6e2",
       "craft",
-      5299
+      5308
      ],
      "sales-marketing-sla.md": [
       "Framework: sales and marketing service agreement",
@@ -21961,9 +21961,9 @@
      "stop-rules.md": [
       "Framework: stop rules for complaints and bounces",
       "Use before any send to a list and on every live...",
-      "c591be2bec50770b",
+      "e9b9d9edf839e8b0",
       "craft",
-      4849
+      4886
      ],
      "subject-lines.md": [
       "Framework: subject lines and preview text",
@@ -21982,16 +21982,16 @@
      "volume-ramp.md": [
       "Framework: the volume ramp for a new domain",
       "Use for a new sending domain, a new platform or...",
-      "4770deb3cced05e7",
+      "b370cefc879278af",
       "craft",
-      9765
+      9777
      ],
      "whatsapp-cost-model.md": [
       "Framework: WhatsApp cost model",
       "Verified: 2026-12-14 (rules; UAE rates read tha...",
-      "99efe5ed2dd6a89b",
+      "de9403e311f1edce",
       "craft",
-      14059
+      14122
      ]
     },
     "library": {
@@ -21999,16 +21999,16 @@
       "arabic-merge-fields.md": [
        "Arabic merge fields: names, gender, counts, dates",
        "Verified: 2026-12-14",
-       "c2e34733285325cb",
+       "93d021032f54ae56",
        "studies",
-       7365
+       7352
       ],
       "chatbot-voice-callback.md": [
        "Chatbot design, voice and callback",
        "Verified: 2026-12-14",
-       "d8d8bd23d7e7f970",
+       "711e204427ba3e5f",
        "studies",
-       6810
+       6792
       ],
       "choosing-channel-and-flows.md": [
        "Choosing the channel, the flow set and recordin...",
@@ -22020,16 +22020,16 @@
       "crm-calendar-uae.md": [
        "CRM send calendar for the UAE: windows, holiday...",
        "Verified: 2026-12-14",
-       "e3f306ac3fa1f066",
+       "cd7dfc7fb78fd612",
        "studies",
-       6389
+       6430
       ],
       "index.md": [
        "E3 index: UAE content rules for the CRM and ema...",
        "Verified: 2026-12-14",
-       "cead51d841bddae8",
+       "308b332310906cfd",
        "studies",
-       1364
+       1363
       ],
       "language-preference.md": [
        "Language preference: capture, store, route",
@@ -22041,9 +22041,9 @@
       "uae-benchmarks.md": [
        "UAE email, WhatsApp and SMS benchmarks: what to...",
        "Verified: 2026-12-14",
-       "00f3973961af31c1",
+       "89fd6d98bd7e5312",
        "studies",
-       4838
+       4818
       ],
       "uae-content-rules-playbook.md": [
        "Playbook: UAE content rules for a send programme",
@@ -22064,9 +22064,9 @@
       "build-and-test-an-email.md": [
        "Playbook: build, test and hand in an email",
        "Verified: 2026-12-13",
-       "e4db5979bca7529b",
+       "54a5699be1566642",
        "studies",
-       2847
+       2840
       ],
       "build-najd-dates-eid-email.md": [
        "Example: Najd Dates, a bilingual Eid gift-box e...",
@@ -22092,23 +22092,23 @@
       "email-client-rendering.md": [
        "Email client rendering: what each client will draw",
        "Verified: 2026-12-14",
-       "bc30b76d9f51611c",
+       "fa79db2e77cceaea",
        "studies",
-       4660
+       4636
       ],
       "esp-and-ip-choice.md": [
        "Choosing a sending service and an IP",
        "Verified: 2026-12-13",
-       "39e56b38bf069e22",
+       "980a7b45cbaafd8e",
        "studies",
-       3019
+       3003
       ],
       "esp-reference.md": [
        "Sending-service reference: what to read in each...",
        "Verified: 2026-12-13",
-       "247286c270ae0ab5",
+       "05b798ac8c942433",
        "studies",
-       3326
+       3295
       ],
       "flow-holdouts.md": [
        "Flow holdouts: measuring what a flow really adds",
@@ -22127,16 +22127,16 @@
       "identity-and-cdp.md": [
        "Identity resolution and customer data platforms",
        "Verified: 2026-12-13",
-       "579899ebe6414432",
+       "05c8f855b9bd7299",
        "studies",
-       3010
+       2990
       ],
       "inbox-placement-tests.md": [
        "Inbox placement tests and seed lists",
        "Verified: 2026-12-13",
-       "ef57b30a2ac2d53c",
+       "9771a271ff3530cc",
        "studies",
-       2581
+       2561
       ],
       "index.md": [
        "G6 index: email build, deliverability and CRM p...",
@@ -22148,9 +22148,9 @@
       "integrations.md": [
        "Integrations playbook: Zapier, Make, n8n and we...",
        "Verified: 2026-12-13",
-       "dbedca1ae2b93e01",
+       "2b7d73b1f168eaf0",
        "studies",
-       3741
+       3743
       ],
       "mjml-build.md": [
        "MJML: build responsive email from a short markup",
@@ -22169,9 +22169,9 @@
       "push-and-rcs.md": [
        "Web push, app push and RCS: when they earn a place",
        "Verified: 2026-12-13",
-       "b20801e71d382631",
+       "d5caf0b05b289afe",
        "studies",
-       2450
+       2432
       ],
       "rtl-email-build.md": [
        "Right-to-left email: Arabic layout that holds i...",
@@ -22183,9 +22183,9 @@
       "salesforce-reference.md": [
        "Salesforce reference: objects, limits, flows, w...",
        "Verified: 2026-12-13; duplicate rules, limits,...",
-       "29b278d22c515123",
+       "345548167eb9b8d0",
        "studies",
-       5470
+       5416
       ],
       "send-time-method.md": [
        "Send-time method: when to send, decided by evid...",
@@ -22204,16 +22204,16 @@
       "transactional-and-newsletter.md": [
        "Transactional mail and newsletters: two streams...",
        "Verified: 2026-12-13",
-       "910ea11e239a3116",
+       "280283aa22d53c7c",
        "studies",
-       3298
+       3199
       ],
       "whatsapp-template-api.md": [
        "WhatsApp template API: fields, limits, categori...",
        "Verified: 2026-12-13; fundamentals, limits, pac...",
-       "1d9fee9159cbfd2f",
+       "14e97eb6b87a7cb7",
        "studies",
-       7230
+       7179
       ],
       "wire-a-crm-flow.md": [
        "Playbook: wire a lead from form to CRM to first...",
@@ -22225,9 +22225,9 @@
       "wire-baraka-studio-leads.md": [
        "Example: Baraka Studio, a lead from form to fir...",
        "Verified: 2026-12-13",
-       "149b4ff575dcac8b",
+       "a15502f69f344a4a",
        "studies",
-       2561
+       2573
       ],
       "zoho-reference.md": [
        "Zoho CRM reference: modules, API credits, workf...",
@@ -22256,9 +22256,9 @@
      "core-flows.md": [
       "Playbook: core e-commerce flows",
       "Verified: 2026-12-06",
-      "1d372bad748942f9",
+      "9cb0a1aa51554a30",
       "craft",
-      4268
+      4282
      ],
      "crm-setup-clean.md": [
       "Playbook: set up and clean a CRM",
@@ -22277,30 +22277,30 @@
      "dm-funnels.md": [
       "Playbook: social commerce and DM funnels",
       "and DM replies are sold inside paid ads: within...",
-      "7bd48aeec57c9033",
+      "49900053b0c1607a",
       "craft",
-      9173
+      9223
      ],
      "lead-nurture-renewal.md": [
       "Playbook: lead nurture and renewal reminders",
       "Verified: 2026-12-06",
-      "13627eb0a3a5f017",
+      "58a7d4a12f732fd1",
       "craft",
-      4819
+      4847
      ],
      "lead-scoring-routing.md": [
       "Playbook: lead scoring and routing",
       "Verified: 2026-12-06",
-      "ca0d629421a046cb",
+      "2c5cf010214261f6",
       "craft",
       6166
      ],
      "lifecycle-map.md": [
       "Playbook: map the lifecycle",
       "Trigger: a new client, a new offer or channel,...",
-      "12678c46f9177c6e",
+      "cd00f09a3115fd78",
       "craft",
-      7091
+      7123
      ],
      "lifecycle-report.md": [
       "Playbook: the monthly lifecycle report",
@@ -22354,23 +22354,23 @@
      "send-log-reconciliation.md": [
       "Playbook: reconcile the send log",
       "Verified: 2026-12-13",
-      "46c4e608bcdeed4c",
+      "6ee06ea72d26a800",
       "craft",
-      3776
+      3772
      ],
      "small-business-budget.md": [
       "Playbook: the micro-budget owner-run business",
       "Verified: 2026-12-11",
-      "961c72b331f53ef9",
+      "44175a59be77455b",
       "craft",
-      4390
+      4368
      ],
      "upgrade-flow.md": [
       "Playbook: upgrade and free-to-paid flow",
       "Verified: 2026-12-10",
-      "011747d9a910b942",
+      "9568c71be2cf7641",
       "craft",
-      4236
+      4265
      ]
     },
     "sources.md": [

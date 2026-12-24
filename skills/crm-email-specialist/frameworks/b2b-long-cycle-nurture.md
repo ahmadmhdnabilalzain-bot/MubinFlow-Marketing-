@@ -36,7 +36,7 @@ report opens.
 ## Worked mini-example
 
 Tharwa: score engagement 5 for a calendar download, 10 for a pricing
-view, 20 for a reply; fit 20 for turnover over AED 3 million. A lead
+view, 20 for a reply; fit 10 for turnover over AED 3 million. A lead
 at fit 20 plus engagement 25 triggers an alert to Arjun within 5
 minutes.
 

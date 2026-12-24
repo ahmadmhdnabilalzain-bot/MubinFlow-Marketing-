@@ -51,13 +51,13 @@ channel and the language rule; every flow exits on order or opt-out.
 
 Rows: flow; trigger; delay; exit; channel; language rule.
 
-- W Welcome: sign-up; 0 h, 2 d, 5 d; order or opt-out; email;
+- W Welcome: sign-up; 0 h, 2 d, 8 d; order or opt-out; email;
   stored choice.
 - G Gift guide: Mon 8 Feb to the list; once; order or opt-out; email;
   stored choice.
-- C1 Cut-off, UAE: Wed 24 Feb, Mon 1 and Wed 3 Mar; fixed dates;
-  order; email and WhatsApp marketing; stored choice.
-- B Basket: basket event; 1 h, 24 h; order; email; stored choice.
+- C1 Cut-off, UAE: Wed 24 Feb, Mon 1 and Wed 3 Mar; fixed dates; order or
+  opt-out; email or WhatsApp marketing, one a send; stored choice.
+- B Basket: basket event; 1 h, 24 h; order or opt-out; email; stored choice.
 - O Order update: order paid, shipped; at the event; none; WhatsApp
   utility; stored choice.
 - E Eid greeting: the announcement; day of; none; email; stored
@@ -82,7 +82,7 @@ messages at any hour of the open window. [judgment, test per client]
 | Sat | 20:45 | 15:30 | none |
 | Sun | none promotional | none | none |
 
-Order updates and replies: any hour from 08:00 to 21:00. Frequency:
+Order updates and replies: any hour the window is open. Frequency:
 at most two marketing messages a week per person across all channels.
 
 ### Contacts with no stored language

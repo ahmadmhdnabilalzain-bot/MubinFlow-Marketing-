@@ -50,7 +50,7 @@ consent state, approved copy.
 7. Measure against a holdout: hold back 10 per cent of qualifying
    contacts [judgment]. Done when the report shows upgrade rate, the
    holdout's own upgrade rate, 30-day cancel rate, refund requests and
-   spam complaints (keep the Gmail rate under 0.3 per cent [S1]).
+   spam complaints (keep the Gmail rate under 0.10 per cent, never 0.30 [S1]).
 
 ## Decision points
 
@@ -89,8 +89,8 @@ leaves the claim out until the client's lawyer answers in writing.
 
 - Free tier with usage events: trigger on a usage milestone, not a
   calendar date.
-- Trial: day 1, mid, and last-two-days messages with the real end
-  date.
+- Trial: the same usage triggers, within the cap; one of them states the real
+  end date.
 - Existing paid customers to a bigger plan: one message, one benefit,
   proof from their own use.
 - Unclear usage data: do not run; fix tracking first.

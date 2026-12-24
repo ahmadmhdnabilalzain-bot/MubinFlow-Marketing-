@@ -30,7 +30,7 @@
 |---|---|---|---|---|---|
 | Subscriber | consented form | reply | none | `crm-email-specialist` | 0 |
 | Lead | enquiry | booked | 90 d | `crm-email-specialist` | 1,900 |
-| Qualified | fit B+, band 2+ | booked | 60 d | `crm-email-specialist` | 0 |
+| Qualified | B+, 2+, booked | held | 60 d | `crm-email-specialist` | 0 |
 | Discovery held | call held | proposal | none | Arjun (business dev) | 0 |
 | Proposal | proposal sent | won, lost | none | Arjun (business dev) | 0 |
 | Customer | signed | ends | none | Hessa (partner) | 0 |
@@ -61,7 +61,7 @@
 ## Timing and frequency
 - Delays, T1: none; consent is asked on the form itself.
 - Delays, T2: instant reply, owner alert within 1 minute, call within 5.
-- Delays, T3: instant, day 2, day 5, day 9, day 14, day 21 (the last is
+- Delays, T3: instant, day 5, day 9, day 14, day 21 (the last is
   the invitation to talk).
 - Delays, T4: summary email the same day, calls on day 3 and day 10.
 - Delays, T5: day 0, day 3, day 10, day 30.
@@ -70,7 +70,7 @@
 - Frequency cap: 2 emails a week per contact; clients 1 a month.
 - Calendar: tax deadlines set the hooks and every dated rule item carries
   its date, checked monthly by Hessa; Ramadan is forecast about 8 Feb
-  2027 (an estimate): shorten copy; email after iftar, 20:30 to 22:30.
+  2027 (an estimate): shorten copy; email stays inside 08:00 to 18:00.
 
 ## Segments
 - Company size band by turnover (under AED 3 million, 3 to 20, over 20);
@@ -88,12 +88,13 @@
 - Fit: turnover at least AED 3 million 10; UAE-registered company 2; role
   owner, CFO or finance manager 4; target sector 4; total 20.
 - Fit grades: A 17 to 20, B 11 to 16, C below 11.
-- Engagement: calendar download 5; pricing page visit 10; two page
-  visits in 7 days 5; email click 3; reply 20; meeting booked 40; decay
-  of 25 per cent after 30 days of silence.
+- Engagement: calendar download 5; pricing page visit 10; two page visits in 7
+  days 5; email click 3; reply 20; meeting booked 40; points halve after 30
+  days of silence.
 - Engagement bands: 1 under 15, 2 15 to 39, 3 40 or more.
-- Qualified lead: fit grade B or better and engagement band 2 or more.
-- Thresholds and routing: A3, A2 and B3 go to Arjun within 5 minutes; A1
+- Qualified lead: fit grade B or better, engagement band 2 or more and a
+  booked discovery call.
+- Thresholds and routing: A3, A2 and B3 go to Arjun within 5 minutes; A1, B1
   and B2 go to T3; C in any band is nurture with no call. Owner: Arjun
   (business development).
 - First-touch rule: 5 minutes for high intent and 30 minutes for others,
@@ -117,7 +118,7 @@
 - Fields: consent per channel, first-touch source and campaign, fit
   score, engagement score, stage, lost reason, turnover band.
 - Lead source and UTM: source the platform name (`linkedin`, `google`,
-  `klaviyo`), medium `email` or `paid-social`, campaign per the naming
+  `hubspot`), medium `email` or `paid-social`, campaign per the naming
   pattern, for example `thw_uae_lgn_li_vat-filing_202701`.
 - Events: calendar download (site), pricing view (site), booking
   confirmed (HubSpot), proposal sent (HubSpot).

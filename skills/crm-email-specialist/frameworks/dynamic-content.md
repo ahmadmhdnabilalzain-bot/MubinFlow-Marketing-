@@ -119,7 +119,7 @@ top [S12107].
 ## Quality gate
 
 - Each block has a rule, a default and an owner in a one-line register.
-- The empty-field test passes in Arabic and English (no "Hi ,").
+- The empty-field test passes in each chosen language (no "Hi ,").
 - Every variant is sent as a test, in light and dark mode.
 - The platform's own preview or test-contact view was used, not only
   a test send, where the vendor says tests do not populate.

@@ -74,8 +74,8 @@
   winner, repeat on the next send.
 - Basket message 3 with AED 15 off: hypothesis that the offer lifts F2
   revenue; sample 1,150 F2 entrants, no split; result 41 per cent of F2
-  revenue and most of its unsubscribes; decision keep it, excluding
-  buyers in the last 30 days.
+  revenue and most of its unsubscribes; decision not proven with no split;
+  keep it, excluding buyers in the last 30 days, and split the next send.
 
 ## Open items
 | Item | Owner | Due |

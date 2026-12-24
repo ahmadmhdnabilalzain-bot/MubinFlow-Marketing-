@@ -130,15 +130,15 @@ Salesforce
 A 9-adviser Dubai dental group takes about 600 enquiries a month,
 mostly by WhatsApp and Instagram forms. Question: Bitrix24 or Zoho?
 
-- Data residency demanded by no contract; the client's concern is
-  speed of reply. Step 1 does not eliminate any platform.
+- No contract asks for residency, but dental enquiries can carry health data,
+  which stays in the UAE (Federal Law 2 of 2019, Art 13): step 1 drops any
+  platform that cannot host it there.
 - Sources: WhatsApp, Instagram forms and the website form; none needs
   a portal connector.
-- Users: 9 advisers and 2 managers, so 11; Bitrix24 flat price fits.
-- Decision: Bitrix24, with a five-lead test of the WhatsApp
-  connection, and the note that data is stored outside the UAE, told to
-  the client in writing [S8905]. Revisit if the client wins a government
-  contract.
+- Users: 9 advisers and 2 managers, so 11; a flat price would fit them.
+- Decision: no platform is picked until its UAE hosting is read; Bitrix24
+  stores data outside the UAE [S8905], so it holds no health data. A five-lead
+  WhatsApp test follows the pick.
 - Not done: no message was sent; the test uses internal numbers.
 
 ## Failure modes

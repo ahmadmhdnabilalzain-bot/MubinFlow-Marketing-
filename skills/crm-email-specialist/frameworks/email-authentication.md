@@ -28,9 +28,9 @@ Use with [deliverability](../playbooks/deliverability.md) (the job) and
 5. Gmail, Yahoo and Outlook.com all require SPF, DKIM and a DMARC
    record (at least `p=none`) from bulk senders, with the From domain
    aligned to SPF or DKIM [S31202][S31204][S31207].
-6. BIMI needs enforcement: `p=quarantine` or `p=reject`, and `sp` not
-   `none`. Gmail also needs `pct=100` on a quarantine policy and a
-   certificate (VMC or CMC) [S31210].
+6. BIMI needs enforcement: `p=quarantine` or `p=reject`, and `sp` not `none`.
+   Gmail also needs a certificate, VMC or CMC (and `pct=100` on a quarantine
+   policy only if its check asks) [S31210].
 
 ## Tags (RFC 9989) and defaults [S31200]
 
@@ -111,12 +111,12 @@ should be a 4xx [S31200]. Mailbox providers' own codes:
 | Yahoo | 421, 451 | temporary: traffic, complaints, DNS error |
 | Yahoo | 553, 554 | permanent: DMARC or DKIM fail, spam policy |
 
-The full table with the 4xx and 5xx text, the spam-rate and
-one-click lines and a worked case is in
-[rejection codes](rejection-codes.md) [S37500][S37502].
-Never retry a Yahoo 5xx; remove the address [S31206]. A 4xx code
-from Gmail means "rate limited until fixed": fix the cause, do not
-resend in a loop. Gmail has no `4.7.31`; no DMARC is `4.7.40`.
+The full table with the 4xx and 5xx text, the spam-rate and one-click lines
+and a worked case is in [rejection codes](rejection-codes.md)
+[S37500][S37502]. Never retry a Yahoo 5xx; fix the cause, and remove the
+address only when it does not exist [S31206]. A 4xx code from Gmail means
+"rate limited until fixed": fix the cause, do not resend in a loop. Gmail has
+no `4.7.31`; no DMARC is `4.7.40`.
 
 ## Mailbox-provider bulk-sender rules (read 2026-12-14)
 

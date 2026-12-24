@@ -146,14 +146,6 @@ sensitive. Rules:
 8. **Public figures, rulers, clergy, politicians, athletes, creators**: hold the
    item and ask the client in writing; see [AI-generated
    content](ai-generated-content.md).
-9. **Replication needs the speaker's own consent recording.** Some
-   voice tools ask for a clip of the same adult reading a fixed consent
-   sentence beside the reference clip (read the tool's own terms
-   [unverified]). Keep that clip with the
-   written consent in the client's consent file, named in the licence
-   record (see [licence-record.md](licence-record.md)): who, tool, date,
-   term, deletion date. Never use a client's voice-over artist's
-   recording as a source unless the contract says so. [judgment]
 9. **Face-swap and deepfake tools are not used on any real person**
    [S83] Art 44 [judgment].
 

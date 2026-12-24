@@ -34,8 +34,8 @@ the report.
 2. Keep the oldest created date, the earliest source and all activity.
 3. Consent is kept per channel and purpose; the merged record holds
    both histories, not one blended flag.
-4. Same channel and purpose, two states: the later dated explicit
-   action wins; if dates are missing, the opt-out wins.
+4. Same channel and purpose, two states: the opt-out wins; only a new opt-in
+   the person gives later lifts it.
 5. Different channels: an opt-out in one channel does not switch off
    another, unless the person chose "all marketing" or the unsubscribe
    was to all channels [judgment]. A WhatsApp opt-in is not removed
@@ -60,10 +60,10 @@ A flow map is complete when every contact lands somewhere.
    buyer, repeat, lapsed) and status (member, guest, B2B, staff).
 2. For each cell write one of: the flow, "service messages only", or
    "none, because ...". A blank cell is a gap.
-3. Add a catch-all branch for anyone who matches no rule, owned by a
-   person. Guests are the usual missed segment: they have an order
-   and often no marketing consent, so they get service messages and
-   one opt-in invitation.
+3. Add a catch-all branch for anyone who matches no rule, owned by a person.
+   Guests are the usual missed segment: they have an order and often no
+   marketing consent, so they get service messages only, with no invitation to
+   opt in.
 4. Test with one synthetic contact per cell; each must exit once.
 5. Check that no contact can sit in two branches of the same class.
 
@@ -91,7 +91,7 @@ writing.
 - B2B: replies and meetings count; a downloaded guide alone is warm,
   not active.
 - Two records, same person, different consent per channel: keep both
-  histories, apply the later explicit action per channel. Not a single
+  histories, per channel, the opt-out wins until a new opt-in. Not a single
   blended flag.
 - A rule set from a client with no stated precedence: write the order
   (consent, transactional, service recovery, sales, promotion) and

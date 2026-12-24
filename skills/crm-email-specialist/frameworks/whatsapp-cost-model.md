@@ -214,8 +214,8 @@ Rates are symbols: `m`, `u`, `s`, read from the card on the day.
 Inputs from the campaign sheet: one number, AED billing, no Meta
 Business Agent. Month plan:
 
-- Marketing templates requested 2,400; 85 per cent delivered = 2,040
-  delivered, so 2,040 x `m`.
+- Marketing templates requested 2,400 (1,140 of them the laser campaign,
+  before exclusions); 85 per cent delivered = 2,040 delivered, so 2,040 x `m`.
 - Utility: 1,200 delivered (confirmation and reminder for 600
   bookings). 150 fall inside free entry-point windows, so 1,050
   charged x `u`.
@@ -258,9 +258,9 @@ answer costs less than a fresh marketing template) [S10].
   Budget the ceiling, report the actual.
 - The rest of the budget stays in reserve for the weeks after,
   utility order updates and a second wave: budget - 50,000`m`.
-- Ask for the tier rise early (see the ramp page) [S14]; provider
-  fees and seats come from the provider's own quote, added as their
-  own line and marked unverified until the quote is read.
+- Plan the days the tier takes to rise (see the ramp page) [S14]; provider
+  fees and seats come from the provider's own quote, added as their own line
+  and marked unverified until the quote is read.
 - Ramadan sends that carry a code are marketing, not utility; see
   section 5 [S76].
 

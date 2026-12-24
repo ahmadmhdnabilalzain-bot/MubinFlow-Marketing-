@@ -37,8 +37,7 @@ points to attached tables; I did not open the tables [unverified].
 ## 2. Alcohol
 
 Treat every alcohol promotion, by anyone, on any channel the client
-controls or pays for, as banned unless a person with authority
-confirms in writing that a specific, venue-licensed exception applies.
+controls or pays for, as banned: a venue licence is no exception.
 
 Why the standard move fails. The common agency move is "the bar is
 licensed, so it may advertise". Licensing lets a venue sell; the
@@ -134,11 +133,10 @@ Venue facts a marketer must not contradict:
 - Smoking-area rules and municipal bans in parks and beaches vary by
   emirate; I did not open those local instruments [unverified].
 
-What the venue's marketing may do: show the cafe's food, seating, view,
-hours, menu items that are not tobacco. It may not show a hose, coal,
-a flavour menu or a smoking scene. Name the venue neutrally; avoid
-names that are pure product words ("Flavoured Hookah Lounge")
-[judgment].
+What the venue's marketing may do: show the cafe's food, seating, view, hours
+as the permit states, menu items that are not tobacco. It may not show a hose,
+coal, a flavour menu or a smoking scene. Name the venue neutrally; avoid names
+that are pure product words ("Flavoured Hookah Lounge") [judgment].
 
 ## 5. Vaping and e-cigarettes
 
@@ -161,10 +159,9 @@ The article names only "an article" of the media executive regulation,
 with no number [S80]. The text that fits is Art. 33(9): promotion of
 "smoking" directly or indirectly [S73].
 
-Operating rule: no vape, pod, e-liquid or accessory content, owned or
-paid or influencer, including "we do not sell to minors" teasers. Retail
-price lists on the client's own site are a person's decision, not the
-agent's [judgment].
+Operating rule: no vape, pod, e-liquid or accessory content, owned or paid or
+influencer, including "we do not sell to minors" teasers. A retail price list
+of vape goods on the client's own site is left out too [judgment].
 
 Failure mode: a client says "vapes are legally sold, so we can post
 them". Sale and advertising are separate questions; the ban applies to

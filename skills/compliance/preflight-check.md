@@ -84,10 +84,10 @@ not become a note for later.
   state, or public morals? Read
   [media content standards](media-content-standards.md) and
   [online content](online-content-cybercrime.md).
-- Does the platform's own policy allow it, in the UAE, for this
-  category and targeting? Read
-  [Meta and Google](platform-ad-policies-meta-google.md) or
-  [other platforms](platform-ad-policies-other.md).
+- Does the platform's own policy allow it, in the UAE, for this category and
+  targeting? Read [Meta](platform-ad-policies-meta-google.md), [Google and
+  YouTube](platform-ad-policies-meta-google-more.md) or [other
+  platforms](platform-ad-policies-other.md).
 - Paid partnership or creator post: disclosure on, creator permit
   checked. Done when each platform toggle is recorded.
 

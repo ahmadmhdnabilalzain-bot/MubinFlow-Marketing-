@@ -90,7 +90,7 @@ A callback is a call; it is governed as a call.
 - A "Call on WhatsApp" button on a reminder (appointment, delivery) lets
   the customer reschedule by voice [S10103].
 - A phone line with an automated menu is a different build (a telephony
-  provider, paid, needs the managing-director agent); recommend it only where
+  provider, paid, needs the owner); recommend it only where
   callers are
   older, mobile data is weak, or the task is urgent [judgment].
 - Recording a call needs the notice at the start (Resolution 56 Art

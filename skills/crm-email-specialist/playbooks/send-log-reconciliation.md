@@ -47,16 +47,15 @@ error.
 
 ## Worked case (illustrative figures)
 
-A weekly newsletter log, seven days, about 40,000 sent a week. Six
-days sum to within 0.1 per cent. On one day 9,000 are sent and 8,100
-are delivered, bounced or queued across the columns: 900, or 10 per
-cent of that day, is in no column. Over the week it is 900 of 40,000,
-2.25 per cent. Finding one: a tenth of that day's mail is
-unaccounted. Request: deferral and block codes for those 900 ids, from
-the platform's support contact, by the specialist, by tomorrow noon.
-Reading: a rate limit or a reputation block at one provider is likely
-[judgment]. The dashboard shows 8,400 delivered against the log's
-8,100 in all its columns: finding two, a 300 gap, asked of the platform.
+A weekly newsletter log, seven days, about 40,000 sent a week. Six days sum to
+within 0.1 per cent. On one day 9,000 are sent and 8,100 are delivered,
+bounced or queued across the columns: 900, or 10 per cent of that day, is in
+no column. Over the week it is 900 of 40,000, 2.25 per cent. Finding one: a
+tenth of that day's mail is unaccounted. Request: deferral and block codes for
+those 900 ids, from the platform's support contact, by the specialist, by
+tomorrow noon. Reading: a rate limit or a reputation block at one provider is
+likely [judgment]. The dashboard shows 8,400 delivered that day against the
+log's 7,900 delivered: finding two, a 500 gap, asked of the platform.
 
 ## Output
 
@@ -75,8 +74,7 @@ Guidance for marketers, not legal advice.
 ## Choosing
 
 - Log adds up within rounding: record it and move on.
-- Gap under 1 per cent: ask the platform for codes before alarm.
-- Gap over 1 per cent or a missing day: a finding; stop growth until
-  it is explained.
+- Gap over 0.1 and under 1 per cent: a finding; ask for codes first.
+- Gap over 1 per cent or a missing day: also stop growth until it is explained.
 - Platform cannot give codes: the log is unreconciled; say so rather
   than estimate.

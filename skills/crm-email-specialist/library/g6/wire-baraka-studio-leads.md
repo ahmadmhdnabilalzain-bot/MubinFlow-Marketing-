@@ -38,9 +38,9 @@ first reply in 10 minutes and a branch owner assigned.
 
 ## Four-case test
 
-Normal lead: record, owner and template in 2 minutes. Duplicate
-(same phone): updated, no second message. Missing phone: email sent
-instead, flagged. Opted out: record kept, nothing sent.
+Normal lead: record, owner and template in 2 minutes. Duplicate (same phone):
+updated, no second message. Missing phone: flagged; no email without email
+consent. Opted out: record kept, nothing sent.
 
 ## Report at week one
 

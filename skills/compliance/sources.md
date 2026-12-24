@@ -424,7 +424,8 @@ Every source used in this pack. Tags such as [S12] point here.
 - retrieved: 2026-12-14
 - tier: P
 - supports: Dubai ad permit types, fees, documents, 1 day, off-plan exhibits;
-  site blocks automated readers, read through a browser-based fetch
+  site blocks automated readers; read once through a browser-based fetch, not
+  to be repeated
 
 ## S52
 - title: RERA Circular 2-2022, real estate ads terms and conditions

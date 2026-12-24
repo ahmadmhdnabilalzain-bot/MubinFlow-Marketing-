@@ -186,7 +186,7 @@ Resolution 56, Art 3(2) [S31].
 Example (fictional). Najm Dates wants a 20:00 Ramadan promotion to 6,000
 past buyers. Check: consent proof per number (none for 2,200); window
 fits (20:00 is inside 07:00 to 21:00 but outside the agency advice);
-sender ID not registered. Decision: register AD-NajmDates in the retail
+sender ID not registered. Decision: register AD-NajmDate in the retail
 class with an NOC; upload the 3,800 consents; send at 11:00; leave the
 2,200 out and collect their consent on the shop receipt QR code.
 

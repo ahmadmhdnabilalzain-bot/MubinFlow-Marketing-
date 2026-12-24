@@ -81,8 +81,7 @@ measured. The sheet replaces the benchmark table in every proposal.
   population is the vendor's.
 - **Peer comparison across client accounts** is not open: the agency
   runs no client email or WhatsApp (4uf), so it holds no such figures.
-- **A purchased benchmark report** needs the managing-director agent and a UAE
-  sample
+- **A purchased benchmark report** needs the owner and a UAE sample
   stated; skip when it does not state one.
 
 ## Quality gate

@@ -4,9 +4,8 @@
 
 Verified: 2026-12-13
 
-From a signed-off copy and design to a tested file the performance
-lead can release. It builds and proves the file; the client sends it
-with their own tool.
+From a signed-off copy and design to a tested file for the client to release.
+It builds and proves the file; the client sends it with their own tool.
 
 ## When to use, and when not
 

@@ -92,8 +92,8 @@ leaves the claim out until the client's lawyer answers in writing.
 
 ## Choosing
 
-- Under AED 5,000 for all tools: free or entry tier of one tool, one
-  welcome flow, one monthly send, one WhatsApp template.
+- Under AED 5,000 for all tools: free or entry tier of one tool, and only the
+  three builds of step 4.
 - Order value below AED 80 [judgment]: email only; WhatsApp message fees eat the
   margin.
 - Under 1,000 contacts: no A/B tests; use the clearer option.

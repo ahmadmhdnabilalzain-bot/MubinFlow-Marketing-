@@ -2,7 +2,7 @@
 
 Verified: 2026-12-14
 
-Five topic files, one playbook and one script. Each topic file holds
+Six topic files, one playbook and one script. Each topic file holds
 what the best practitioner knows, each method as rule, start, depart
 and trap, a "Choosing" part and a quality gate. Sources are S10100 to
 S10106 in the [sources](../../sources.md). Script:

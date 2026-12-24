@@ -37,9 +37,8 @@ input tax. Agency lines below apply only if it ever registers.
 - A non-resident that makes supplies in the State on which nobody else
   must account for tax registers whatever the amount (Art 13(2))
   [S30601]; the AED 375,000 line does not shelter it.
-- Penalty for late registration: not read for VAT today; see the
-  accountant [unverified]. The corporate tax figure is in the
-  managing-director pack.
+- Penalty for late registration: AED 10,000 (see the penalties below). The
+  corporate tax figure is in the managing-director pack.
 
 ## Date of supply (Decree-Law Art 25, 26)
 
@@ -135,7 +134,7 @@ input tax. Agency lines below apply only if it ever registers.
   and the tax on it in AED; a short reason; and details that identify
   the supply (Art 60(1)). With several notes on one invoice, later
   notes start from the adjusted value [S30600].
-- A kill fee or make-good discount after invoicing therefore needs a
+- A later cut to an invoice therefore needs a
   credit note inside 14 days, not a free-text adjustment on the next
   invoice.
 

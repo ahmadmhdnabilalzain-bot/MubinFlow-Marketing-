@@ -56592,8 +56592,8 @@
    "kinds": "website",
    "words": [
     "its copy and treat each rule as unread. Do not describe ",
-    "any creative ⏎ - Advertiser's licence: the advertiser's ",
-    "trade licence must name the"
+    "any creative ⏎ never decides what may be advertised; ",
+    "sector approval numbers go on the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -56604,7 +56604,7 @@
   },
   {
    "id": "skills/compliance/people-consent-in-media.md",
-   "rules": 19,
+   "rules": 18,
    "kinds": "all",
    "words": [
     "sections 3 and 4; do not restate it here. The labels for ",
@@ -56799,8 +56799,8 @@
    "kinds": "all",
    "words": [
     "Do not state a fine for an advertising breach. The ",
-    "resolution body ⏎ controls or pays for, as banned unless a ",
-    "person with authority"
+    "resolution body ⏎ controls or pays for, as banned: a venue ",
+    "licence is no exception."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63730,10 +63730,12 @@
   },
   {
    "id": "skills/crm-email-specialist/examples/fanar-micro-budget.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "social-campaigns",
    "words": [
-    "Exit: stop word; owner: Mariam; at most two a week."
+    "Exit: stop word; owner: Mariam; at most two a week. ⏎ ",
+    "yours to build. Expect at least 6 extra orders a month to ",
+    "cover the costs I"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64023,7 +64025,7 @@
   },
   {
    "id": "skills/crm-email-specialist/frameworks/email-authentication.md",
-   "rules": 18,
+   "rules": 20,
    "kinds": "social-campaigns",
    "words": [
     "Quote 9989, never 7489. ⏎ 2. There is no `pct` tag. RFC ",
@@ -64219,7 +64221,7 @@
   },
   {
    "id": "skills/crm-email-specialist/frameworks/metrics-after-mpp.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "social-campaigns",
    "words": [
     "Use before reporting, testing or triggering on opens. Do ",
@@ -64384,7 +64386,7 @@
   },
   {
    "id": "skills/crm-email-specialist/frameworks/volume-ramp.md",
-   "rules": 21,
+   "rules": 22,
    "kinds": "social-campaigns",
    "words": [
     "3. Add the next engagement tier only when the one before ",
@@ -64416,7 +64418,7 @@
   },
   {
    "id": "skills/crm-email-specialist/library/e3/arabic-merge-fields.md",
-   "rules": 12,
+   "rules": 11,
    "kinds": "social-campaigns",
    "words": [
     "Use for every template with a token in Arabic text. Do not ",
@@ -64819,12 +64821,12 @@
     "skills/crm-email-specialist/library/g6/transactional-and",
     "-newsletter.md"
    ],
-   "rules": 3,
+   "rules": 2,
    "kinds": "social-campaigns",
    "words": [
     "2. **Do not mix content.** Gmail says not to put ",
-    "promotions in sales ⏎ plain help link. Depart: a small ",
-    "\"you may also need\" line only if"
+    "promotions in sales receipt ⏎ stream has no unsubscribe ",
+    "but must hold only what the person"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -64925,8 +64927,8 @@
    "kinds": "social-campaigns",
    "words": [
     "welcome conversion [S25]: a sanity check, never a target. ",
-    "⏎ review page; route low scorers to service first. Never ",
-    "gate public"
+    "⏎ whatever the score; a low score also goes to service. ",
+    "Never gate public"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -65166,7 +65168,7 @@
   },
   {
    "id": "skills/crm-email-specialist/playbooks/upgrade-flow.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "social-campaigns",
    "words": [
     "31 January\"); never a pretend deadline. Peer proof must be ",

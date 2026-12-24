@@ -47,9 +47,9 @@ Financial services
   representative and an application [S103].
 - Prohibited in the general list: get-rich-quick offers, pyramid
   schemes, payday loans, credit repair, multi-level marketing [S103].
-- The page does not mention ADGM, DIFC or SCA. Whether a
-  free-zone licence satisfies TikTok is unclear. Ask the account
-  representative before building a campaign [judgment].
+- The page does not mention ADGM, DIFC or SCA. Whether a free-zone licence
+  satisfies TikTok is unclear. Unclear, so build no campaign on that licence
+  alone [judgment].
 
 Healthcare, pharmaceuticals, cosmetics
 - UAE entry: OTC medicines, devices,
@@ -68,10 +68,10 @@ Healthcare, pharmaceuticals, cosmetics
   food supplements. So that comparison is not allowed for the UAE.
   The same group's cosmetics row bars claims to remove or cure acne
   or wrinkles or treat hair loss, and promises of permanent change.
-- The page contradicts itself for the UAE group: a "medical-related
-  products" row bars supplements and family-planning goods, while the
-  supplements row says "may be allowed" with approval and 18+. Take
-  the stricter and ask the representative in writing [judgment].
+- The page contradicts itself for the UAE group: a "medical-related products"
+  row bars supplements and family-planning goods, while the supplements row
+  says "may be allowed" with approval and 18+. Take the stricter and record
+  the page date [judgment].
 
 Alcohol and gambling
 - Alcohol page (September 2025): based on local law; requires
@@ -178,7 +178,7 @@ Source: the advertising policies page, last revised 18 November 2025
   approvals; Snap needs 18+ for plastic surgery; LinkedIn limits
   treatments. Doctor sign-off first, then platform fit [judgment].
 - When two sources disagree (policy page vs account manager), take the
-  stricter and get the representative's answer in writing.
+  stricter and record the page date.
 - An approved ad is not a legal clearance. Approval means the platform
   accepted it; the regulator may still object.
 - When the policy page shows a market table you could not open, say
@@ -211,15 +211,14 @@ Pick the platform path by category, then by who files [judgment].
   that allows the activity; Snap wants prior approval; LinkedIn
   restricts [S103][S105][S106].
 - Gambling: Snap takes direct submissions only, never an agency's;
-  UAE treated as closed on all three until written proof [S105].
+  UAE treated as closed on all three [S105].
 - Alcohol, dating: closed for a UAE audience on Snap; assume closed
   on the others.
 - B2B advice (tax, bookkeeping): LinkedIn, education and no promised
   outcome; investment content becomes financial services [S106].
 - Creator post: TikTok Commercial Content Disclosure on; answer a
   notice within 24 hours or lose For You eligibility [S102].
-- Two sources disagree: take the stricter, get the rep's answer in
-  writing, record the page date.
+- Two sources disagree: take the stricter and record the page date.
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

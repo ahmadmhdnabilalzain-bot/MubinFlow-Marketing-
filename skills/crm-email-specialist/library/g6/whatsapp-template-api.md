@@ -7,8 +7,7 @@ to [S17930]
 The WhatsApp Business Platform sends business-started messages only as
 approved templates. This is the field reference behind the pack's
 [cost model](../../frameworks/whatsapp-cost-model.md); the API is free
-to call, each message has a cost, and a provider (BSP) contract is
-settled by the managing-director agent under the standing rules.
+to call, each message has a cost, and a provider (BSP) contract needs the owner.
 Meta moved its docs in 2026: read the current page.
 
 ## When to use, and when not
@@ -129,7 +128,7 @@ of 2026-12-13, with template fundamentals checked again on
 - **Utility template** fits order, booking or delivery updates; not
   a promotion in disguise.
 - **Marketing template** fits offers and launches to opted-in people;
-  not a person who last wrote more than 24 hours ago and asked a
+  not a person who last wrote less than 24 hours ago and asked a
   question: that is a free-form reply inside the service window.
 - **Authentication template** fits one-time codes only.
 

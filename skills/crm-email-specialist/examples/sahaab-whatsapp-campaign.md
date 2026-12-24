@@ -31,10 +31,10 @@
 - `marketing-strategy` v2; `copy-deliverable` v3 in English and Arabic;
   `design-deliverable` v1 (header image); `measurement-plan` v2 with the
   events booking confirmed and attended.
-- Notes: the clinic's healthcare advertising approval reference is on
-  the sheet as supplied by Faisal; copy cleared by Dr Reem; no
-  before-and-after images.
-- Missing: Not applicable: nothing is missing at this version.
+- Notes: the clinic's healthcare advertising approval reference is due on the
+  sheet from Faisal (open item; no batch goes without it); copy cleared by Dr
+  Reem; no before-and-after images.
+- Missing: the approval reference (open item); no batch goes without it.
 
 ## Audience
 - Segment: opted in on WhatsApp for offers and asked about laser or
@@ -99,7 +99,7 @@
 ## Measurement
 - Primary: confirmed bookings from the link and from replies; guardrails
   opt-out rate under 1.5 per cent and the quality rating; attribution
-  window 14 days; read date 2027-01-01; the report goes to
+  window 14 days; read date 2027-01-03; the report goes to
   `marketing-analyst`.
 - Source field: source `whatsapp`, campaign
   `sah_dxb_lgn_wa_laser-winter_202612`.
@@ -108,9 +108,9 @@
 | Item | Owner | Due |
 |---|---|---|
 | Approval reference on the sheet | Faisal (operations manager) | 2026-12-16 |
-| Pre-send evidence for each batch | `crm-email-specialist` | 2026-12-20 |
+| Pre-send evidence per batch | `crm-email-specialist` | before send |
 
 ## Hand-off
 | To | What they do next | By |
 |---|---|---|
-| `marketing-analyst` | Read bookings and source on day 15 | 2027-01-01 |
+| `marketing-analyst` | Read bookings and source on day 15 | 2027-01-03 |

@@ -32,10 +32,10 @@ with gender, and one Arabic chain of name parts [S10101].
    "Mohammed" gives several spellings and each person has one. Trap:
    a script that writes the Arabic name from the Latin one for the
    Arabic version of the same email.
-3. **Greeting by tier.** Use the greeting name when held; else a
-   neutral "عميلنا العزيز" or "Dear customer"; never "Dear ," and
-   never "Dear Customer Customer". Test with an empty value, a single
-   word, a name of five parts and a name with a title typed into it.
+3. **Greeting by tier.** Use the greeting name when held; else a neutral
+   "مرحباً" or "Dear customer"; never "Dear ," and never "Dear Customer
+   Customer". Test with an empty value, a single word, a name of five parts
+   and a name with a title typed into it.
 4. **Titles and honorifics are the person's, not yours.** Do not add
    "Mr", "Ms", "السيد" or "الأستاذ" from a gender field or a guess;
    add one only where the person typed it or the client's sheet says

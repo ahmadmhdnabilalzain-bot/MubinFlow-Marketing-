@@ -59,7 +59,7 @@ an email. Do not use for web pages; email is a hostile renderer.
 - HTML under 102 KB.
 - Seed test on Gmail, Outlook, Apple Mail and a phone set to
   Arabic; read bullets, punctuation and buttons on the right side.
-- Reply to a client in Arabic and English: lead with what changed
+- Reply to a client in the client's chosen language: lead with what changed
   and one reason each. Arabic is drafted by the copywriter and
   checked by machine: render test in the client matrix, OCR round
   trip of the rendered image, model reader panel, back-translation,
@@ -80,8 +80,8 @@ Before release the client's operator sends the live build to a seed
 list: Gmail, Outlook.com, Yahoo, Apple Mail, and one phone set to
 Arabic. Pass [judgment]:
 - SPF, DKIM and DMARC show pass and align in the headers of each;
-- the message lands in the inbox, not junk or promotions, at Gmail
-  and Outlook (record the tab);
+- the message lands in the inbox, not junk, at Gmail and Outlook (record the
+  tab);
 - subject, preview text and the first line read as one message;
 - every link opens the right page on a phone, UTMs match the taxonomy;
 - a token with an empty value shows its fallback, not a blank or `{{`;

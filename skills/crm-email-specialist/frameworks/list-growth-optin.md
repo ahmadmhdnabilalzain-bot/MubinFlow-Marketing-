@@ -105,9 +105,9 @@ the form endpoint and never see the widget.
   the exception only because it cannot receive replies.
 - In-store QR sign-up: single opt-in with a confirmation SMS or email
   the person can reply to; staff say what they join.
-- A list the client already holds with no proof of consent: do not
-  import. Run a permission request through the client's own channel,
-  or leave it out.
+- A list the client already holds with no proof of consent: do not import and
+  send nothing, not even to ask; the client asks at the form, the till or the
+  page.
 
 ## Quality gate
 

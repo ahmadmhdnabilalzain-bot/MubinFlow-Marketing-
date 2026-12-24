@@ -113,7 +113,7 @@ Set these in writing with the client before launch [judgment]:
    and the Streisand effect; platform reporting is the cleaner tool.
 4. Pin short house rules on the page and in the bio.
 5. Keep a moderation log: comment, time, action, reason, who.
-6. Any deletion in a crisis needs the client's written yes first.
+6. Any other deletion in a crisis needs the client's written yes first.
 
 Check first when comment quality is bad: whether an influencer or a
 paid ad pushed traffic from the wrong audience.
@@ -227,7 +227,8 @@ Pick the action by what the content is and who is named [judgment].
   review does not pause it (Art 62, 64).
 
 Traps
-- Deleting during a crisis without the client's written yes.
+- Deleting anything not on the remove-at-once list without the client's
+  written yes.
 - Replying that a patient "lied" or posting a consent form.
 - Paid placement on an account the authorities may see as offensive
   (Art 55).

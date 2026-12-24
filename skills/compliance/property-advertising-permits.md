@@ -194,18 +194,17 @@ licence and check that registry [unverified].
 
 Account manager message to the client "Noor Heights Realty" (invented):
 
-"We have the launch film and the three social posts for Noor Heights
-ready. To publish them we need: the trade licence; the RERA ORN for
-the company; the Trakheesi permit number and QR code for each of the
-three adverts, or your written note that you will obtain them and send
-them before we publish; and the project's escrow account reference.
-Until the permits are on the adverts, we hold the three posts. The
-brand post about your team's anniversary shows no property or price,
-so it can go ahead."
+"We have the launch film and the three social posts for Noor Heights ready. To
+publish them we need: the trade licence; the RERA ORN for the company; the
+Trakheesi permit number and QR code for the film and each post, or your
+written note that you will obtain them and send them before we publish; and
+the project's escrow account reference. Until the permits are on the adverts,
+we hold the film and the three posts. The brand post about your team's
+anniversary shows no property or price, so it can go ahead."
 
-Decision: the three property posts are held; the anniversary post is
-released. When the permits arrive, the designer adds the permit number,
-QR code and company name, the reviewer checks them against the permit,
+Decision: the film and the three property posts are held; the anniversary
+post is released. When the permits arrive, the designer adds the permit
+number, QR code and company name, the reviewer checks them against the permit,
 and only then are the posts scheduled.
 
 See also: [permit-chain-check.md](permit-chain-check.md),

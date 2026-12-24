@@ -94,9 +94,9 @@ the legal layer.
 - Site permit: the media owner or advertising company that holds the
   site applies and holds the number [S136][S139]. The agency does not
   apply for a third party's site; it collects the number and expiry.
-- Advertiser's licence: the advertiser's trade licence must name the
-  activity advertised; sector approval numbers go on the creative where
-  the sector file says so.
+- Advertiser's licence: the trade licence is taken for the invoice only and
+  never decides what may be advertised; sector approval numbers go on the
+  creative where the sector file says so.
 - Content approval: ask the owner for the route and its lead time.
 - Lead times read: RAK, 16 working days [S139]. Dubai and Abu Dhabi
   times were not read [unverified]; add five working days as a buffer

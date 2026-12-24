@@ -344,7 +344,7 @@
   ]},
   {"file":
    "governance-review.md",
-   "hash":"48ac822896",
+   "hash":"3a4941e9fc",
    "tags":[
    "every","last","seat","sends","across","cent","checklist","date"
   ],"sections":[
@@ -395,7 +395,7 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-renewal-email.md",
-   "hash":"3c45ecb460",
+   "hash":"fedfbb0e74",
    "tags":[
    "renewal","contract","date","email","cent","price","customer","renew"
   ],"sections":[
@@ -412,22 +412,22 @@
   ]},
   {"file":
    "fanar-micro-budget.md",
-   "hash":"467f5c333c",
+   "hash":"2ce54b5631",
    "tags":[
-   "month","order","whatsapp","three","budget","build","instead","mariam"
+   "month","order","three","whatsapp","budget","build","instead","mariam"
   ],"sections":[
    [1,1,"90-day plan: Fanar Tailoring, Ajman (fictional)"],
    [11,2,"Facts"],
    [22,2,"Budget, AED a month"],
-   [39,2,"First three builds"],
-   [53,2,"Measurement and tests"],
-   [64,2,"What is refused, and what instead"],
-   [74,2,"Break-even, honestly"],
-   [85,2,"Reply to Mariam"]
+   [40,2,"First three builds"],
+   [54,2,"Measurement and tests"],
+   [65,2,"What is refused, and what instead"],
+   [75,2,"Break-even, honestly"],
+   [86,2,"Reply to Mariam"]
   ]},
   {"file":
    "raha-kids-launch-send.md",
-   "hash":"973deaa110",
+   "hash":"ee1e6113c9",
    "tags":[
    "cent","batch","read","week","send","delivered","green","launch"
   ],"sections":[
@@ -442,25 +442,25 @@
   ]},
   {"file":
    "rimal-assessment-lifecycle.md",
-   "hash":"364e453bc9",
+   "hash":"72cc721bc1",
    "tags":[
-   "consent","read","record","evidence","pages","platform","button",
+   "consent","record","evidence","pages","read","platform","button",
    "example"
   ],"sections":[
    [1,1,"Lifecycle assessment (assessment-lifecycle)"],
    [12,2,"Looked at"],
    [24,2,"Coverage"],
-   [32,2,"Findings"],
-   [49,2,"Opportunities"],
-   [63,2,"Not assessed"],
-   [74,2,"Do not"],
-   [80,2,"Top three"],
-   [83,2,"Open items"],
-   [89,2,"Hand-off"]
+   [30,2,"Findings"],
+   [47,2,"Opportunities"],
+   [61,2,"Not assessed"],
+   [72,2,"Do not"],
+   [78,2,"Top three"],
+   [81,2,"Open items"],
+   [87,2,"Hand-off"]
   ]},
   {"file":
    "rimal-lifecycle-report.md",
-   "hash":"3c26120a2e",
+   "hash":"89725e6855",
    "tags":[
    "cent","order","rates","against","flows","leads","revenue","arabic"
   ],"sections":[
@@ -478,10 +478,10 @@
   ]},
   {"file":
    "rimal-roastery-flows.md",
-   "hash":"a93c91df85",
+   "hash":"4f3af3b2e9",
    "tags":[
-   "orders","email","crm-email-specialist","cent","contacts","flows",
-   "hours","shopify"
+   "orders","email","crm-email-specialist","hours","cent","contacts",
+   "flows","shopify"
   ],"sections":[
    [1,1,"Lifecycle map (lifecycle-map)"],
    [15,2,"Scope"],
@@ -497,10 +497,10 @@
   ]},
   {"file":
    "sahaab-whatsapp-campaign.md",
-   "hash":"5420048626",
+   "hash":"aaf124d456",
    "tags":[
-   "booking","laser","whatsapp","offer","contacts","approval","arabic",
-   "batches"
+   "booking","laser","whatsapp","batches","offer","open","approval",
+   "contacts"
   ],"sections":[
    [1,1,"Email or WhatsApp campaign build sheet"],
    [16,2,"Campaign"],
@@ -515,9 +515,9 @@
   ]},
   {"file":
    "tharwa-nurture-scoring.md",
-   "hash":"b5b08f5145",
+   "hash":"919859c1cb",
    "tags":[
-   "email","leads","booked","call","consent","business","arjun","days"
+   "email","booked","call","leads","consent","business","arjun","days"
   ],"sections":[
    [1,1,"Lifecycle map (lifecycle-map)"],
    [15,2,"Scope"],
@@ -526,16 +526,16 @@
    [61,2,"Timing and frequency"],
    [75,2,"Segments"],
    [87,2,"Lead scoring"],
-   [105,2,"Channels and consent"],
-   [116,2,"Data and tracking"],
-   [128,2,"Open items"],
-   [135,2,"Hand-off"]
+   [106,2,"Channels and consent"],
+   [117,2,"Data and tracking"],
+   [129,2,"Open items"],
+   [136,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
   {"file":
    "b2b-long-cycle-nurture.md",
-   "hash":"9e9fee95b6",
+   "hash":"4886f1f0f7",
    "tags":[
    "email","adviser","calendars","cycle","engagement","leads","proposal",
    "call"
@@ -564,7 +564,7 @@
   ]},
   {"file":
    "chatbots-ai-replies.md",
-   "hash":"f2d933dc3a",
+   "hash":"01bc8d7161",
    "tags":[
    "replies","approved","lists","answer","automation","discounts",
    "person","advice"
@@ -630,10 +630,10 @@
   ]},
   {"file":
    "crm-platforms-uae.md",
-   "hash":"413b9be8f5",
+   "hash":"2efd8c9a80",
    "tags":[
-   "data","portal","whatsapp","lead","unverified","accounts","client",
-   "model"
+   "data","portal","whatsapp","lead","unverified","accounts","model",
+   "page"
   ],"sections":[
    [1,1,"Framework: CRM platforms as used in the UAE"],
    [16,2,"1. The four platforms in brief"],
@@ -691,9 +691,9 @@
   ]},
   {"file":
    "dynamic-content.md",
-   "hash":"14bfab4a3e",
+   "hash":"0b34e689b0",
    "tags":[
-   "blocks","variants","test","default","rules","template","language",
+   "blocks","variants","test","default","language","rules","template",
    "show"
   ],"sections":[
    [1,1,"Framework: dynamic content"],
@@ -707,7 +707,7 @@
   ]},
   {"file":
    "email-authentication.md",
-   "hash":"7f3d5dc744",
+   "hash":"add63e7e4a",
    "tags":[
    "domain","dmarc","gmail","record","dkim","none","report","reject"
   ],"sections":[
@@ -723,7 +723,7 @@
   ]},
   {"file":
    "email-design.md",
-   "hash":"851e53bb8f",
+   "hash":"615f15829c",
    "tags":[
    "arabic","text","outlook","client","gmail","right","email","image"
   ],"sections":[
@@ -741,9 +741,10 @@
   ]},
   {"file":
    "engagement-merges-and-rule-checks.md",
-   "hash":"c8c5b48b98",
+   "hash":"320a1160cc",
    "tags":[
-   "rule","channel","records","consent","flows","window","checks","email"
+   "rule","channel","records","consent","flows","person","window",
+   "checks"
   ],"sections":[
    [1,1,"Engagement, merging records, complete flows and rule ch…"],
    [10,2,"Define engagement once"],
@@ -755,7 +756,7 @@
   ]},
   {"file":
    "flow-timing.md",
-   "hash":"3f34893178",
+   "hash":"860c9b460e",
    "tags":[
    "flow","hour","delays","times","days","message","window","step"
   ],"sections":[
@@ -856,10 +857,10 @@
   ]},
   {"file":
    "list-growth-optin.md",
-   "hash":"767a990c5d",
+   "hash":"49e3375038",
    "tags":[
-   "opt-in","list","confirmation","double","consent","single","address",
-   "form"
+   "opt-in","list","confirmation","double","consent","form","single",
+   "address"
   ],"sections":[
    [1,1,"Framework: list growth and the opt-in choice"],
    [7,2,"Single versus double (confirmed) opt-in"],
@@ -887,7 +888,7 @@
   ]},
   {"file":
    "metrics-after-mpp.md",
-   "hash":"94759d0d74",
+   "hash":"7c4ada52d6",
    "tags":[
    "opens","clicks","apple","rates","cent","false","site","testing"
   ],"sections":[
@@ -897,8 +898,8 @@
    [29,2,"Rules"],
    [43,2,"The platform fields (Klaviyo, read 2026-12-14)"],
    [71,2,"Worked mini-example"],
-   [82,2,"Choosing"],
-   [96,2,"Failure modes"]
+   [81,2,"Choosing"],
+   [95,2,"Failure modes"]
   ]},
   {"file":
    "platform-braze-moengage.md",
@@ -968,16 +969,16 @@
   ]},
   {"file":
    "rejection-codes.md",
-   "hash":"8fc10aa964",
+   "hash":"40920b78e0",
    "tags":[
    "dkim","codes","gmail","dmarc","domain","permanent","policy","sender"
   ],"sections":[
    [1,1,"Gmail and Yahoo rejection and deferral codes"],
    [10,2,"Rules first"],
-   [33,2,"Gmail codes [S37500]"],
-   [60,2,"Yahoo [S37502]"],
-   [87,2,"Outlook.com"],
-   [93,2,"Worked case: Gmail bounce after a platform change"]
+   [32,2,"Gmail codes [S37500]"],
+   [59,2,"Yahoo [S37502]"],
+   [86,2,"Outlook.com"],
+   [92,2,"Worked case: Gmail bounce after a platform change"]
   ]},
   {"file":
    "sales-marketing-sla.md",
@@ -999,9 +1000,9 @@
   ]},
   {"file":
    "stop-rules.md",
-   "hash":"f792cc8fea",
+   "hash":"1bde0d7ee8",
    "tags":[
-   "stop","complaints","rules","cent","rate","send","delivered","line"
+   "stop","complaints","rate","rules","cent","send","line","reads"
   ],"sections":[
    [1,1,"Framework: stop rules for complaints and bounces"],
    [7,2,"The numbers"],
@@ -1009,9 +1010,9 @@
    [30,2,"What a stop does"],
    [42,2,"When the standard move is wrong"],
    [53,2,"Where the checks live"],
-   [66,2,"Settings read today (2026-12-14)"],
-   [82,2,"Choosing"],
-   [97,2,"Traps"]
+   [65,2,"Settings read today (2026-12-14)"],
+   [81,2,"Choosing"],
+   [96,2,"Traps"]
   ]},
   {"file":
    "subject-lines.md",
@@ -1046,27 +1047,27 @@
   ]},
   {"file":
    "volume-ramp.md",
-   "hash":"1c7bd15ef7",
+   "hash":"dc8071d59e",
    "tags":[
-   "ramp","tier","read","cent","step","days","domain","sending"
+   "ramp","tier","cent","read","steps","days","domain","green"
   ],"sections":[
    [1,1,"Framework: the volume ramp for a new domain"],
-   [12,2,"The idea"],
-   [18,2,"The plan"],
-   [30,2,"Rules inside the ramp"],
-   [44,2,"When the standard move is wrong"],
-   [53,2,"Read points by mailbox provider"],
-   [75,2,"Launch-day batch pacing"],
-   [94,2,"Raising a WhatsApp tier: the 100,000 steps"],
-   [124,2,"Ramp table for 500,000 and more a day"],
-   [141,2,"Worked mini-example"],
-   [149,2,"What the three providers publish, read 2026-12-14"],
-   [176,2,"Choosing"],
-   [191,2,"Traps"]
+   [11,2,"The idea"],
+   [17,2,"The plan"],
+   [29,2,"Rules inside the ramp"],
+   [43,2,"When the standard move is wrong"],
+   [52,2,"Read points by mailbox provider"],
+   [74,2,"Launch-day batch pacing"],
+   [93,2,"Raising a WhatsApp tier: the 100,000 steps"],
+   [123,2,"Ramp table for 500,000 and more a day"],
+   [140,2,"Worked mini-example"],
+   [148,2,"What the three providers publish, read 2026-12-14"],
+   [174,2,"Choosing"],
+   [189,2,"Traps"]
   ]},
   {"file":
    "whatsapp-cost-model.md",
-   "hash":"abdd87761c",
+   "hash":"df82cbaff7",
    "tags":[
    "market","rates","messages","utility","free","cost","card","window"
   ],"sections":[
@@ -1087,7 +1088,7 @@
  {"dir":"library/e3","files":[
   {"file":
    "arabic-merge-fields.md",
-   "hash":"a4421b201d",
+   "hash":"8db32389a4",
    "tags":[
    "names","arabic","forms","gender","fields","never","test","categories"
   ],"sections":[
@@ -1103,7 +1104,7 @@
   ]},
   {"file":
    "chatbot-voice-callback.md",
-   "hash":"d5ddb9e0d3",
+   "hash":"70b1f8419d",
    "tags":[
    "call","need","number","person","callback","whatsapp","button","list"
   ],"sections":[
@@ -1135,7 +1136,7 @@
   ]},
   {"file":
    "crm-calendar-uae.md",
-   "hash":"3b67b52f37",
+   "hash":"6dc30310c6",
    "tags":[
    "hold","date","send","client","holidays","calendar","layers","rules"
   ],"sections":[
@@ -1144,14 +1145,14 @@
    [17,2,"1. The four layers"],
    [38,2,"2. Rules per layer"],
    [73,2,"3. Suppression table (copy per client)"],
-   [87,2,"4. The late-announcement drill"],
-   [100,2,"5. Build it in the CRM"],
-   [109,2,"Choosing"],
-   [124,2,"Quality gate"]
+   [88,2,"4. The late-announcement drill"],
+   [101,2,"5. Build it in the CRM"],
+   [110,2,"Choosing"],
+   [125,2,"Quality gate"]
   ]},
   {"file":
    "index.md",
-   "hash":"a9e3300a51",
+   "hash":"edd3302f8b",
    "tags":[
    "read","rules","script","sources","topic","arabic","callback",
    "channel"
@@ -1178,7 +1179,7 @@
   ]},
   {"file":
    "uae-benchmarks.md",
-   "hash":"1b0c140dec",
+   "hash":"e18252ec6f",
    "tags":[
    "rate","baseline","client","definition","benchmarks","date","four",
    "whatsapp"
@@ -1190,9 +1191,9 @@
    [53,2,"3. When a number from outside is unavoidable"],
    [65,2,"4. The sheet"],
    [73,2,"Choosing"],
-   [88,2,"Quality gate"],
-   [94,2,"Choosing"],
-   [105,2,"Traps"]
+   [87,2,"Quality gate"],
+   [93,2,"Choosing"],
+   [104,2,"Traps"]
   ]},
   {"file":
    "uae-content-rules-playbook.md",
@@ -1228,17 +1229,17 @@
   ]},
   {"file":
    "build-and-test-an-email.md",
-   "hash":"70baa20fec",
+   "hash":"e9fffec651",
    "tags":[
    "test","build","client","arabic","email","file","checked","layout"
   ],"sections":[
    [1,1,"Playbook: build, test and hand in an email"],
-   [11,2,"When to use, and when not"],
-   [17,2,"Inputs"],
-   [24,2,"Steps"],
-   [48,2,"Quality gate"],
-   [57,2,"Choosing"],
-   [66,2,"Traps"]
+   [10,2,"When to use, and when not"],
+   [16,2,"Inputs"],
+   [23,2,"Steps"],
+   [47,2,"Quality gate"],
+   [56,2,"Choosing"],
+   [65,2,"Traps"]
   ]},
   {"file":
    "build-najd-dates-eid-email.md",
@@ -1284,7 +1285,7 @@
   ]},
   {"file":
    "email-client-rendering.md",
-   "hash":"7cdb62294d",
+   "hash":"e478b15de6",
    "tags":[
    "client","outlook","gmail","tests","windows","builds","email","fits"
   ],"sections":[
@@ -1292,26 +1293,26 @@
    [9,2,"When to use, and when not"],
    [15,2,"The support table (run here)"],
    [55,2,"Rules: rule, start, depart, trap"],
-   [78,2,"Choosing"],
-   [94,2,"Quality gate"]
+   [76,2,"Choosing"],
+   [92,2,"Quality gate"]
   ]},
   {"file":
    "esp-and-ip-choice.md",
-   "hash":"5dadc4079c",
+   "hash":"422af5f08f",
    "tags":[
    "volume","sending","starting","dedicated","fits","reputation","trap",
    "mail"
   ],"sections":[
    [1,1,"Choosing a sending service and an IP"],
    [9,2,"When to use, and when not"],
-   [17,2,"IP types"],
-   [30,2,"Rules: rule, start, depart, trap"],
-   [51,2,"Choosing"],
-   [65,2,"Quality gate"]
+   [16,2,"IP types"],
+   [29,2,"Rules: rule, start, depart, trap"],
+   [50,2,"Choosing"],
+   [64,2,"Quality gate"]
   ]},
   {"file":
    "esp-reference.md",
-   "hash":"2344cb932f",
+   "hash":"f8de3cea67",
    "tags":[
    "read","fits","page","sending","braze","export","fields","klaviyo"
   ],"sections":[
@@ -1320,8 +1321,8 @@
    [20,2,"The twelve fields to read for every platform"],
    [38,2,"What was read here"],
    [49,2,"Rules: rule, start, depart, trap"],
-   [60,2,"Choosing"],
-   [73,2,"Quality gate"]
+   [59,2,"Choosing"],
+   [72,2,"Quality gate"]
   ]},
   {"file":
    "flow-holdouts.md",
@@ -1353,7 +1354,7 @@
   ]},
   {"file":
    "identity-and-cdp.md",
-   "hash":"bc5eb2e4ac",
+   "hash":"324c432ef9",
    "tags":[
    "email","merge","data","match","client","fits","number","platforms"
   ],"sections":[
@@ -1367,16 +1368,16 @@
   ]},
   {"file":
    "inbox-placement-tests.md",
-   "hash":"a3ece05d4f",
+   "hash":"9aa58150ed",
    "tags":[
    "seed","sends","mailboxes","header","read","start","tests","trap"
   ],"sections":[
    [1,1,"Inbox placement tests and seed lists"],
    [9,2,"When to use, and when not"],
    [16,2,"What can be run here"],
-   [29,2,"Rules: rule, start, depart, trap"],
-   [46,2,"Choosing"],
-   [58,2,"Quality gate"]
+   [28,2,"Rules: rule, start, depart, trap"],
+   [45,2,"Choosing"],
+   [57,2,"Quality gate"]
   ]},
   {"file":
    "index.md",
@@ -1394,17 +1395,17 @@
   ]},
   {"file":
    "integrations.md",
-   "hash":"a082eb58f7",
+   "hash":"9e398b0d23",
    "tags":[
    "fits","free","make","webhooks","client's","native","paid","plan"
   ],"sections":[
    [1,1,"Integrations playbook: Zapier, Make, n8n and webhooks"],
    [10,2,"When to use, and when not"],
    [18,2,"The tools, and what each costs"],
-   [34,2,"Steps"],
-   [58,2,"Rules: rule, start, depart, trap"],
-   [68,2,"Choosing"],
-   [81,2,"Quality gate"]
+   [35,2,"Steps"],
+   [59,2,"Rules: rule, start, depart, trap"],
+   [69,2,"Choosing"],
+   [82,2,"Quality gate"]
   ]},
   {"file":
    "mjml-build.md",
@@ -1436,7 +1437,7 @@
   ]},
   {"file":
    "push-and-rcs.md",
-   "hash":"2dcce878a0",
+   "hash":"4fa11388fc",
    "tags":[
    "push","channels","permission","consent","email","fits","whatsapp",
    "carriers"
@@ -1466,18 +1467,18 @@
   ]},
   {"file":
    "salesforce-reference.md",
-   "hash":"e1e1c48658",
+   "hash":"9ad9279381",
    "tags":[
    "rules","lead","account","salesforce","objects","calls","flows",
    "limits"
   ],"sections":[
    [1,1,"Salesforce reference: objects, limits, flows, when it i…"],
-   [12,2,"When to use, and when not"],
-   [17,2,"Objects (each object page read 2026-12-14)"],
-   [44,2,"Limits [S6114][S17919]"],
-   [63,2,"Build rules: rule, start, depart, trap"],
-   [91,2,"Choosing"],
-   [101,2,"Quality gate"]
+   [11,2,"When to use, and when not"],
+   [16,2,"Objects (each object page read 2026-12-14)"],
+   [43,2,"Limits [S6114][S17919]"],
+   [62,2,"Build rules: rule, start, depart, trap"],
+   [90,2,"Choosing"],
+   [100,2,"Quality gate"]
   ]},
   {"file":
    "send-time-method.md",
@@ -1511,32 +1512,32 @@
   ]},
   {"file":
    "transactional-and-newsletter.md",
-   "hash":"49a9067366",
+   "hash":"31db58c2e4",
    "tags":[
-   "message","receipt","streams","transactional","marketing",
-   "newsletters","rules","start"
+   "message","receipt","transactional","newsletters","rules","start",
+   "streams","trap"
   ],"sections":[
    [1,1,"Transactional mail and newsletters: two streams, two ru…"],
    [10,2,"When to use, and when not"],
    [18,2,"Rules: rule, start, depart, trap"],
-   [48,2,"Choosing"],
-   [62,2,"Quality gate"]
+   [46,2,"Choosing"],
+   [60,2,"Quality gate"]
   ]},
   {"file":
    "whatsapp-template-api.md",
-   "hash":"ede9699bd1",
+   "hash":"1d85eba8fe",
    "tags":[
    "template","marketing","limits","quality","sends","hours","messages",
    "paused"
   ],"sections":[
    [1,1,"WhatsApp template API: fields, limits, categories, erro…"],
-   [14,2,"When to use, and when not"],
-   [21,2,"Components [S6108]"],
-   [39,2,"Template fundamentals [S6109]"],
-   [98,2,"Rules: rule, start, depart, trap"],
-   [120,2,"Run here"],
-   [127,2,"Choosing"],
-   [138,2,"Quality gate"]
+   [13,2,"When to use, and when not"],
+   [20,2,"Components [S6108]"],
+   [38,2,"Template fundamentals [S6109]"],
+   [97,2,"Rules: rule, start, depart, trap"],
+   [119,2,"Run here"],
+   [126,2,"Choosing"],
+   [137,2,"Quality gate"]
   ]},
   {"file":
    "wire-a-crm-flow.md",
@@ -1554,9 +1555,9 @@
   ]},
   {"file":
    "wire-baraka-studio-leads.md",
-   "hash":"e88110e3f1",
+   "hash":"a3db7497a8",
    "tags":[
-   "lead","first","studio","branches","form","month","owner","credits"
+   "lead","first","studio","branches","form","month","owner","consent"
   ],"sections":[
    [1,1,"Example: Baraka Studio, a lead from form to first reply"],
    [10,2,"Brief"],
@@ -1615,7 +1616,7 @@
   ]},
   {"file":
    "core-flows.md",
-   "hash":"a581330b12",
+   "hash":"a568d76383",
    "tags":[
    "flows","orders","basket","review","trigger","cent","customers","hour"
   ],"sections":[
@@ -1660,7 +1661,7 @@
   ]},
   {"file":
    "dm-funnels.md",
-   "hash":"bef7032986",
+   "hash":"539aa79140",
    "tags":[
    "replies","comment","keyword","post","funnels","hour","done","link"
   ],"sections":[
@@ -1668,14 +1669,14 @@
    [30,2,"Steps"],
    [115,2,"Cost and limits"],
    [126,2,"Worked example: Rimal Roastery, a V60 reel"],
-   [142,2,"Worked example: Sahaab Skin Clinic"],
-   [151,2,"Quality gate"],
-   [157,2,"Output"],
-   [162,2,"Failure modes"]
+   [141,2,"Worked example: Sahaab Skin Clinic"],
+   [150,2,"Quality gate"],
+   [156,2,"Output"],
+   [161,2,"Failure modes"]
   ]},
   {"file":
    "lead-nurture-renewal.md",
-   "hash":"3892a4f31b",
+   "hash":"40c7c79511",
    "tags":[
    "renewal","days","email","lead","nurture","price","consent",
    "contracts"
@@ -1692,7 +1693,7 @@
   ]},
   {"file":
    "lead-scoring-routing.md",
-   "hash":"685273836f",
+   "hash":"ef37837681",
    "tags":[
    "lead","cent","score","flags","scoring","days","done","judgment"
   ],"sections":[
@@ -1708,7 +1709,7 @@
   ]},
   {"file":
    "lifecycle-map.md",
-   "hash":"d794279b23",
+   "hash":"60ccbb4f0d",
    "tags":[
    "flow","order","email","contacts","stored","dates","language","none"
   ],"sections":[
@@ -1838,21 +1839,21 @@
   ]},
   {"file":
    "send-log-reconciliation.md",
-   "hash":"c3b489721d",
+   "hash":"0da3e61d96",
    "tags":[
-   "codes","platform","sent","bounces","blocked","cent","column",
-   "delivered"
+   "codes","platform","sent","bounces","delivered","blocked","cent",
+   "finding"
   ],"sections":[
    [1,1,"Playbook: reconcile the send log"],
    [17,2,"Steps"],
    [48,2,"Worked case (illustrative figures)"],
-   [61,2,"Output"],
-   [67,2,"Failure modes"],
-   [75,2,"Choosing"]
+   [60,2,"Output"],
+   [66,2,"Failure modes"],
+   [74,2,"Choosing"]
   ]},
   {"file":
    "small-business-budget.md",
-   "hash":"883a729dce",
+   "hash":"1c951ea04b",
    "tags":[
    "order","budget","cent","contacts","monthly","testing","lists","read"
   ],"sections":[
@@ -1867,9 +1868,9 @@
   ]},
   {"file":
    "upgrade-flow.md",
-   "hash":"5c3650ffba",
+   "hash":"1f3d1d42ed",
    "tags":[
-   "plan","upgrade","done","cancel","marketing","usage","events","flow"
+   "plan","upgrade","done","cancel","usage","marketing","events","flow"
   ],"sections":[
    [1,1,"Playbook: upgrade and free-to-paid flow"],
    [17,2,"Steps"],

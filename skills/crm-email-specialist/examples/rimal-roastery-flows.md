@@ -31,7 +31,7 @@
 ## Stages
 | Stage | Entry | Exit | Time-out | Owner | Size |
 |---|---|---|---|---|---|
-| Subscriber | sign-up | order | 60 d | `crm-email-specialist` | 2,900 |
+| Subscriber | sign-up | order | 60 d | `crm-email-specialist` | 2,080 |
 | First buyer | first order | 2nd | 60 d | `crm-email-specialist` | 1,800 |
 | Repeat buyer | 2-3 orders | 4th | none | `crm-email-specialist` | 900 |
 | VIP | 4+ orders | cancels | none | `crm-email-specialist` | 420 |
@@ -41,7 +41,7 @@
   form; first buyer is a paid order; repeat buyer has 2 to 3 orders in
   12 months; VIP has 4 or more or a subscription; at-risk is no order
   for 1.5 times the median gap; lapsed is no order in 12 months (900
-  sendable of 2,400).
+  sendable of 2,400). At-risk is a flag on buyers, counted within them.
 
 ## Flows
 | Flow | Trigger | Steps | Goal |
@@ -79,10 +79,10 @@
   09:00 to 18:00; no promotional WhatsApp or SMS outside 09:00 to 18:00.
 - Frequency cap: 3 emails a week per contact, flows included; no
   WhatsApp marketing at launch.
-- Calendar: Ramadan is forecast to begin about 8 Feb 2027 (an estimate
-  until announced): move email sends to 20:30 to 22:30. Gifting peaks
-  before Eid and in December, so F2 and F6 run at the tighter cap two
-  weeks before Eid. The 14 per cent COD refusals are read weekly.
+- Calendar: Ramadan is forecast to begin about 8 Feb 2027 (an estimate until
+  announced): move email sends to 20:30 to 21:00, inside the release hours.
+  Gifting peaks before Eid and in December, so F2 and F6 run at the tighter
+  cap two weeks before Eid. The 14 per cent COD refusals are read weekly.
 
 ## Segments
 - Language: rule `language = ar|en`; decides the template version;

@@ -22,11 +22,9 @@ engineering and deliverability side. Consent rules are in
    addresses per category (sales receipts, promotions, notifications),
    and one IP per message type where IPs are yours [S6100]. Trap: a
    promotional spike lowering reputation for password resets.
-2. **Do not mix content.** Gmail says not to put promotions in sales
-   receipt messages [S6100]. Start: the receipt holds the order and a
-   plain help link. Depart: a small "you may also need" line only if
-   the client's adviser agrees and the stream is marked marketing.
-   Trap: a 40 per cent banner in a reset-code mail.
+2. **Do not mix content.** Gmail says not to put promotions in sales receipt
+   messages [S6100]. Start: the receipt holds the order and a plain help link.
+   No promotion in it. Trap: a 40 per cent banner in a reset-code mail.
 3. **Speed and reliability first.** A code that arrives in two
    minutes is a failed message. Start: send through the API, retry on
    a 4xx deferral with back-off, log the message id. Trap: queueing
