@@ -7,6 +7,7 @@ import { createRequire } from 'node:module';
 import { claudeAsk } from '../claude-ask.mjs';
 import { withUsage } from '../usage.mjs';
 import { generateWith } from '../gen-loop-ports.mjs';
+import { placeOpening } from '../place-opening.mjs';
 import { screenAssetsOf, screensOf } from '../preview-screens.mjs';
 import { wordmarkFile } from '../preview-image.mjs';
 import { dirOf, uae } from '../make-util.mjs';
@@ -149,6 +150,7 @@ export async function siteStep(ctx, concept, deps, gates) {
     const built = await buildInto(dir, ctx, concept, deps, gates, brand);
     if (!built.ok) return built;
     const { leftOut, faults } = leaveOut(dir);
+    faults.push(...await placeOpening(dir, dirOf(ctx.file)));
     faults.push(...mediaFaults(dir, siteMedia(ctx.order), ctx.order));
     if (deps.interaction && !faults.length) {
       faults.push(...await deps.interaction(path.join(dir, 'index.html'),

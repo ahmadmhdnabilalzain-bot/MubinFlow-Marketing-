@@ -2,11 +2,16 @@
 // (made first, when the site carries live 3D), its note for the builder,
 // the guides of a live scene and the browser check of the built page. A
 // site with no live 3D gets nothing and builds as before.
+import fs from 'node:fs';
+import path from 'node:path';
 import { interactionFaults } from './interaction-check.mjs';
 import { conceptOf } from './concept-of.mjs';
 import { hookFaults, hookNote, liveModel } from './interaction-media.mjs';
 import { checkWithModules } from './own-module-step.mjs';
 import { planNote } from './interaction-plan.mjs';
+import { dirOf } from './make-util.mjs';
+import { openingPanelFaults } from './opening-panels.mjs';
+import { openingData } from './place-opening.mjs';
 import { trialOf } from './interaction-trial.mjs';
 import { interactionStep, needsInteraction }
   from './website-interaction.mjs';
@@ -20,6 +25,16 @@ const nothing = (actions) => ({ actions, note: '', files: [],
  * check. A dry build plans nothing: it calls no model. */
 export async function openingFor(ctx, deps, actions) {
   if (!deps.live || !needsInteraction(ctx.order)) return nothing(actions);
+  // a directed opening is already on file: nothing is planned or paid, and
+  // the built page is held to its panels (5cb)
+  if (openingData(dirOf(ctx.file))) {
+    return { ...nothing(actions), check: async (file) => {
+      const home = path.join(path.dirname(file), 'en', 'index.html');
+      return /data-walk-in[\s\S]*data-mf-panel/.test(fs.readFileSync(home,
+        'utf8')) ? openingPanelFaults(home)
+        : ['interaction: the order\'s opening is not on the home page'];
+    } };
+  }
   const got = await (deps.interaction ?? interactionStep)(ctx, deps);
   if (!got.ok) return { refusal: got };
   const { plan, record } = got;
