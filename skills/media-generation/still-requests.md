@@ -88,8 +88,8 @@ fields; test on the first request only through judging. [judgment]
 - Edit requests say what stays: "keep the product exactly as in
   image 1: shape, colour, printed design, proportions". Nano Banana 3 takes
   up to 14 references.
-- Quality field: set it deliberately. Use `medium` unless the picture
-  is the final deliverable at large size. [judgment]
+- Fields: only those the model's own page lists
+  (`generation-specialist`, `frameworks/model-facts.md`).
 
 ### Food
 

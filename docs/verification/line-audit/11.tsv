@@ -6,14 +6,14 @@ docs/standards/judge-standards.md	2234	8bb5989fcf8b	-	11	Scores every piece: flo
 docs/standards/knowledge-pack.md	301	419c90f1b36b	d42e98a9f90b	2	Sets how every pack is built, sourced, evaluated and accepted
 docs/standards/logo-bans.md	381	094e2eeb95b5	-	3	Blacklists 150 logo faults that designers and judges must refuse
 docs/standards/product-policy.md	296	c9dc7cc33d5c	-	3	Says which agents act alone, standing, or need a person
-docs/standards/product-policy-2.md	287	b81bfdc6f758	-	2	Gives release classes for strategy, ops, social, performance, SEO
-docs/standards/product-policy-3.md	288	bf901fdd4bcc	-	1	Gives release classes for PPC, tests, CRM, web, logo
-docs/standards/product-policy-4.md	286	d8ad3fbe947b	-	2	Lists standing releases and actions never done automatically
-docs/standards/product-policy-5.md	286	2e515adfb7c2	-	4	Defines client settings, screens, services and conditional needs
-docs/standards/product-policy-6.md	286	637c058a02cf	-	1	Lists which documents each document needs, by condition
-docs/standards/product-policy-7.md	287	2f815c81b160	-	0	Lists conditions and lifecycle of client documents and releases
-docs/standards/product-policy-8.md	284	46ee3fb5893c	-	2	Lists lifecycle rows: cadence, approval, screen, needs
-docs/standards/product-policy-9.md	107	1e4a425246d0	-	1	Lists lifecycle rows for website, agency and logo documents
+docs/standards/product-policy-2.md	287	92ef20cde88c	-	0	look up which actions need whose release, part two
+docs/standards/product-policy-3.md	286	acf6f98b1f0d	-	0	look up campaign, test, email and web release classes
+docs/standards/product-policy-4.md	287	0bb738cf02e5	-	0	look up standing releases and actions never automatic
+docs/standards/product-policy-5.md	287	0ab30768b934	-	0	look up client screens, services and conditional needs
+docs/standards/product-policy-6.md	284	e5abdc0feb00	-	0	check which conditional needs hold for each document
+docs/standards/product-policy-7.md	287	df86b0c29c78	-	0	read cadence, approval and needs of early documents
+docs/standards/product-policy-8.md	284	dc654b3eb8b6	-	0	read cadence and needs of service documents
+docs/standards/product-policy-9.md	88	b2282e99043b	-	0	read lifecycle of agency-only and logo documents
 docs/standards/quality-bar.md	324	fb831920f08c	c91842279452	2	scores each finished piece against references, failures refuse it
 docs/standards/seo-geo-answer-blocks.md	32	fa537e81f39e	c8465f88d020	2	put a plain answer paragraph under every heading
 docs/standards/seo-geo-bans.md	493	7bb5e00734a4	df9f19515e0e	2	never break any of the owner's search bans

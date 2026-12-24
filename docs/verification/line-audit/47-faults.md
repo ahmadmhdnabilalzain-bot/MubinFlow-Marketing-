@@ -144,3 +144,9 @@ Line numbers are those of the text as read.
 - `skills/web-developer/templates/spatial-starter/README.md`:
   said every visual hero starts here; a brand page may take film or 3D made
   in advance (5bb)
+- skills/web-developer/playbooks/brief-to-build.md line 4: said: "map line
+  numbers one or two above the headings"; now: "numbers match the headings";
+  why: broken pointers.
+- skills/web-developer/playbooks/scope-and-estimate.md line 24: said: "once the
+  client has a host, we help link it up"; now: "later questions are answered in
+  the chat"; why: 4qt 4rz: our help with going live is guidance only.

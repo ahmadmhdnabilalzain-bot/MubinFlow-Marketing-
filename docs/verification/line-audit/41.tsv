@@ -34,7 +34,7 @@ skills/sound-designer/frameworks/gulf-voice-shortlist.md	129	7ff053ce9814	237fc3
 skills/sound-designer/frameworks/immersive-iamf-and-adm.md	127	ba57d6600817	-	0	Know immersive formats without promising deliveries we cannot make
 skills/sound-designer/frameworks/levels-ducking-and-bands.md	188	8857462aa05e	4e5cd2751c19	1	Set voice, music and effect levels and frequency room
 skills/sound-designer/frameworks/music-and-licensing.md	131	b9c004b4c2fc	42a32ed4c769	4	Decide which music may be used and under what licence
-skills/sound-designer/frameworks/music-bed-and-cut-to-beat.md	139	f6a67846aeab	a9a4cdc7b8a4	3	Choose a music bed and cut or loop it cleanly
+skills/sound-designer/frameworks/music-bed-and-cut-to-beat.md	139	a5e0ffdd9355	-	0	fit music beds to ads and cut scenes to the beat
 skills/sound-designer/frameworks/pace-and-breath.md	85	8468c8860503	f2c36a4834bc	2	Fit script word counts and breaths to the duration
 skills/sound-designer/frameworks/phone-playback.md	67	03ac67838bd6	850eaf31dd32	1	Keep a mix readable on small mono phone speakers
 skills/sound-designer/frameworks/platform-loudness-and-sound-off.md	130	08261d13a0c5	03c0e89fb5a9	6	Hit each platform's level and survive muted viewing
@@ -102,15 +102,15 @@ skills/sound-designer/sources.md	1150	79b6fdb0187d	-	0	Trace each sound claim to
 skills/sound-designer/templates/sound-pass.md	84	8037aa6bf443	-	0	Fill the sound plan's lines, cues, levels and checks
 skills/sound-designer/tools.md	121	81d2ecde2133	1d865f48d57c	1	Know which audio tools are granted and their limits
 skills/sound-designer/uae.md	117	68f0587df046	90b26edd9c04	2	Apply UAE law, language and custom to sound
-skills/studio-catalogue/SKILL.md	498	867651f249fd	-	1	Write a studio composition and find the component needed
-skills/studio-catalogue/brand.md	111	5da21f03b5e9	-	0	Set name cards and end cards from their properties
+skills/studio-catalogue/SKILL.md	498	f79f78c3e6f0	-	0	compose a piece from studio components, joins and finishes
+skills/studio-catalogue/brand.md	111	f701ba4e49e9	-	0	write lower thirds and end cards in a composition
 skills/studio-catalogue/camera.md	269	67a4bff7b239	-	0	Add one camera move with its allowed ranges
-skills/studio-catalogue/data-race.md	87	3cebda0693ac	-	2	Animate a ranking that changes over dated steps
-skills/studio-catalogue/diagram.md	76	8775f4cd993d	-	1	Show process steps as linked boxes in order
+skills/studio-catalogue/data-race.md	87	d79cd4181056	-	0	compose a ranked bar race over steps
+skills/studio-catalogue/diagram.md	76	37a2dd4cf62d	-	0	compose a step-by-step flow diagram with moving dots
 skills/studio-catalogue/finish-2.md	50	40d51c14b2eb	-	0	Add a brief glitch break without flashing
 skills/studio-catalogue/finish.md	258	2bb3ed9c068a	-	0	Apply one colour and texture finish over frames
 skills/studio-catalogue/graphics-2.md	117	b99ab7f09baa	-	0	Show a price badge or rolling figure on panels
-skills/studio-catalogue/graphics.md	216	8d8f2375d404	-	1	Draw strokes, small charts and pointing callouts
+skills/studio-catalogue/graphics.md	216	e85af7dea02b	-	0	compose strokes, charts and callouts with stated limits
 skills/studio-catalogue/joins-2.md	98	f331641313df	-	0	Change scene by texture or matched shape
 skills/studio-catalogue/joins-fx.md	178	b45b670a59cd	-	0	Change scene with ripple, liquid, bars, iris or squares
 skills/studio-catalogue/joins.md	263	052fbbd9def1	-	0	Pick the standard transition and its limits
@@ -118,6 +118,6 @@ skills/studio-catalogue/made.md	141	ab82ab5c6bd7	-	0	Order liquid, 3D or pinned 
 skills/studio-catalogue/particles.md	77	e59fb6cc2356	-	0	Add seeded confetti, dust or sparks clear of text
 skills/studio-catalogue/path-morph.md	58	7fbcf3db2e3b	-	0	Morph a box outline into a circle and back
 skills/studio-catalogue/physics2d.md	40	09f1d4bb8ca3	-	0	Drop icons that bounce and stack on the floor
-skills/studio-catalogue/picture-2.md	243	2baa9cc82d29	-	1	Arrange picture grids, ramps, mattes and product cut-outs
-skills/studio-catalogue/picture.md	229	9aca81f8992e	-	2	Place photographs, overlays, glows and reveals under type
-skills/studio-catalogue/recipes-2.md	121	d6b07def8621	-	0	Use the close card, name strap or bilingual line recipes
+skills/studio-catalogue/picture-2.md	241	3775634ba8bb	-	0	compose grids, speed ramps, mattes and product cut-outs
+skills/studio-catalogue/picture.md	227	33637313f14c	-	0	compose pictures, overlays, glows and mask reveals
+skills/studio-catalogue/recipes-2.md	121	257b96117d8a	-	0	use close card, name strap and bilingual line recipes

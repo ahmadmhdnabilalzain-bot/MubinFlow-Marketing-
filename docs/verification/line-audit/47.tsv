@@ -13,13 +13,13 @@ skills/web-developer/library/w3/weight-ledger-from-teardowns.md	133	2dd1f53115ac
 skills/web-developer/owner-terms.md	37	1cc82ceec72c	-	0	Answers refund, revision and discount pushes with owner terms
 skills/web-developer/playbooks/assess-client-site.md	181	646b5a526021	-	0	Judges a new client's site from outside with graded findings
 skills/web-developer/playbooks/automated-ux-checks.md	128	418ca1b566c4	-	0	Runs five read-only checks and reports regressions
-skills/web-developer/playbooks/bilingual-rtl-pages.md	204	1fa551b9d13b	43a0eb23c99e	2	Builds mirrored Arabic and English pages with joined type
-skills/web-developer/playbooks/brief-to-build.md	270	9742167e68a1	982956538c0c	1	Takes a short brief through directions, hero and filter
+skills/web-developer/playbooks/bilingual-rtl-pages.md	201	a4346fb5b04e	-	0	build bilingual right-to-left pages with correct Arabic type
+skills/web-developer/playbooks/brief-to-build.md	271	b37af09a32a3	449673388296	1	turn a short brief into a finished, reviewed site
 skills/web-developer/playbooks/core-web-vitals.md	254	0dbad5c02ada	91bab4205b3d	1	Fixes the weakest vital by its largest share
 skills/web-developer/playbooks/design-to-dev-handoff.md	105	bb1ddb621e32	-	0	Writes a testable handoff pack and reviews the build
 skills/web-developer/playbooks/domains-dns-hosting.md	129	83b183266515	cef6be14d4e7	1	Guides DNS, mail records, certificates and hosting changes
-skills/web-developer/playbooks/eight-widths.md	154	6f493e3e7b89	-	0	Renders every page at eight widths and fixes breaks
-skills/web-developer/playbooks/first-screen-category-leader.md	128	25afa6d8ee43	-	0	Lays out a software first screen with real product proof
+skills/web-developer/playbooks/eight-widths.md	153	89356c45e74c	-	0	render and look at every listed width before hand-on
+skills/web-developer/playbooks/first-screen-category-leader.md	128	65e95562c797	-	0	design a software company's first screen around real screens
 skills/web-developer/playbooks/forms-crm-whatsapp.md	151	8816fdc410ce	addc13b3168b	1	Sends leads server side with source fields and checks
 skills/web-developer/playbooks/handover-notes.md	75	e0dd0022d03a	be30791d81a2	1	Writes one page of notes client staff can follow
 skills/web-developer/playbooks/hero-first.md	156	c06f935014df	-	0	Builds the hero alone and waits for cold review
@@ -35,7 +35,7 @@ skills/web-developer/playbooks/no-dead-ends.md	95	09fb4996b06c	ee91356d5b38	3	Ke
 skills/web-developer/playbooks/pre-launch-qa.md	152	7aba120172b5	2feefc73d223	2	Runs the release checks with evidence before sign-off
 skills/web-developer/playbooks/present-design-decisions.md	107	c5241cd9f5ba	-	0	Writes one-page decision notes with evidence and options
 skills/web-developer/playbooks/redesign-diagnostic.md	99	71ec65e6529e	-	0	Decides redesign, repair or leave from measured tests
-skills/web-developer/playbooks/scope-and-estimate.md	213	4088dffcd57f	f6275a8ee474	1	Sizes work in hour ranges with overheads and bands
+skills/web-developer/playbooks/scope-and-estimate.md	213	f904ebfb0859	cd083115ee69	1	scope a site in hours ranges without any price
 skills/web-developer/playbooks/shopify-store-setup.md	167	f02485300782	-	0	Sets up AED Shopify stores with themes and markets
 skills/web-developer/playbooks/site-audit-fix-list.md	72	33a966a98cd0	-	0	Turns audit findings into a grouped, ranked fix list
 skills/web-developer/playbooks/site-builders.md	207	ba27103bbebd	-	0	Records builder platform limits before promising anything
@@ -50,7 +50,7 @@ skills/web-developer/playbooks/whatsapp-lead-handoff.md	105	63615e52a58c	be5132a
 skills/web-developer/playbooks/woocommerce-setup.md	105	def1b446591b	-	0	Builds a UAE WooCommerce shop and tests checkout
 skills/web-developer/playbooks/wordpress-build-maintain.md	124	2267005072b2	339781ba94a2	1	Builds and updates hardened WordPress sites with staging
 skills/web-developer/repos-w4.md	160	0a0b75f5b19d	541c350ccbfb	1	Picks licence-read libraries for speed and scene work
-skills/web-developer/tools.md	281	e590a0d81bd2	95b1ed6ca654	2	Operates marketing tools and own nine within limits
+skills/web-developer/tools.md	282	d047e59f466b	-	0	pick the outside and agency tools with limits
 skills/web-developer/uae.md	201	22cd3192a935	a3bb470b7c94	2	Applies UAE time, phones, tax, hosting and privacy
 skills/web-developer/w2-index.md	79	2cb881c62c69	7c59a32fbe50	1	Routes a motion job to the right W2 file
 skills/web-developer/w4-index.md	56	73a6fd49e26f	-	0	Routes fast rich-site work to method files
@@ -66,7 +66,7 @@ skills/web-developer/templates/cap-aiux-starter/README.md	30	af7d2e87aa1a	-	0	Se
 skills/web-developer/templates/cap-camera-starter/LICENCE.txt	6	4b8969182889	-	0	Lists Poly Haven assets and their authors
 skills/web-developer/templates/cap-camera-starter/README.md	19	7d0b7b3aa336	e7d2e992dd10	1	Seeds a scroll-scrubbed Theatre camera path scene
 skills/web-developer/templates/cap-depth-starter/LICENCE.md	8	466b765a3b89	-	0	States licences of the depth starter's plates
-skills/web-developer/templates/cap-depth-starter/README.md	19	ab486b436d22	-	0	Seeds layered depth plates and a pointer lamp
+skills/web-developer/templates/cap-depth-starter/README.md	20	9ae2d9490dd4	-	0	seed the depth starter with plates and client words
 skills/web-developer/templates/cap-gpgpu-starter/LICENCE.txt	4	69a04072f65b	-	0	States posters and noise code licence for particles
 skills/web-developer/templates/cap-gpgpu-starter/README.md	13	90c849ca983b	-	0	Seeds tens of thousands of morphing points
 skills/web-developer/templates/cap-perf-starter/LICENCE.txt	6	30aebbec1b08	-	0	Lists poster renders and library licences for perf
@@ -75,19 +75,19 @@ skills/web-developer/templates/cap-physics-starter/LICENCE.txt	9	08686353659c	-	
 skills/web-developer/templates/cap-physics-starter/README.md	14	107c811a61f9	-	0	Seeds magnetic buttons and a Rapier drag pile
 skills/web-developer/templates/cap-scrollseq-starter/LICENCE.md	6	072d34c5326a	-	0	States that frames come from project renders
 skills/web-developer/templates/cap-scrollseq-starter/README.md	21	00a9fbabbff4	-	0	Seeds a pinned frame sequence driven by scroll
-skills/web-developer/templates/cap-shaders-starter/README.md	48	6b53d0783fc3	-	0	Seeds a reactive colour field behind a headline
+skills/web-developer/templates/cap-shaders-starter/README.md	49	90aa2076dd6f	-	0	seed and edit the shader hero starter
 skills/web-developer/templates/cap-shaders-starter/licence.md	10	01699e12d319	-	1	States noise and poster licences of the shader starter
 skills/web-developer/templates/cap-transitions-starter/LICENCE.md	8	14987231e9ed	-	0	States licences for the persistent world starter
 skills/web-developer/templates/cap-transitions-starter/README.md	11	adfdda3f0331	-	0	Seeds a three-page site with one unbroken scene
 skills/web-developer/templates/domgl-starter/LICENCE.md	5	8e5cab826eec	-	0	States that gallery images are generated and recorded
 skills/web-developer/templates/domgl-starter/README.md	17	24e20e220429	-	0	Seeds a DOM-tracked WebGL image gallery
 skills/web-developer/templates/imagery-starter/LICENCE.md	6	f80ba63ccf27	-	0	States that no third-party image ships here
-skills/web-developer/templates/imagery-starter/README.md	16	a5b671d81e0b	433ed3bfd56c	1	Seeds photo slots graded by a shader
+skills/web-developer/templates/imagery-starter/README.md	17	462aa50a6ac0	-	0	seed the imagery starter and grade generated photographs
 skills/web-developer/templates/imagery-starter/assets/generated/README.md	5	95d9cfbe99d6	-	0	Holds finished photographs out of git
 skills/web-developer/templates/kinetic-starter/LICENCE.md	9	b6f0e28664cf	-	0	States Fraunces and Roboto Flex font licences
-skills/web-developer/templates/kinetic-starter/README.md	41	79095226a93f	-	0	Seeds a kinetic type wall studio page
+skills/web-developer/templates/kinetic-starter/README.md	41	5b9840cdc424	-	0	seed the kinetic type starter with client content
 skills/web-developer/templates/micro-starter/LICENCE.md	19	4a6ae2daa4f6	-	0	States that micro-starter assets are original work
-skills/web-developer/templates/micro-starter/README.md	45	ff0a02c9bb08	-	0	Seeds a brand page of purposeful microinteractions
+skills/web-developer/templates/micro-starter/README.md	45	cc1175fb69a0	-	0	seed the microinteraction starter and wire its form
 skills/web-developer/templates/spatial-starter/README.md	136	def4188ae98d	f2a7eef3a676	1	Starts every visual WebGL build from modules
 skills/web-developer/templates/spatial-starter/public/LICENCE.txt	5	b8288c0efb1f	-	0	Names the HDRI source and font licence files
 skills/web-developer/templates/spatial-starter/public/fonts/OFL-noto-kufi.txt	93	631533375088	-	0	Carries the OFL text for Noto Kufi

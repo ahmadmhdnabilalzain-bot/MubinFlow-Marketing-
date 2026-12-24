@@ -14,8 +14,8 @@ check settles any word.
 ## Map
 
 - What the sources support, 20; reading table, 34; counting
-  markers, 56; what to do with a marker, 68; untabled words, 91; a
-  word that is not on the table, 129.
+  markers, 60; what to do with a marker, 72; untabled words, 95; a
+  word that is not on the table, 134.
 
 ## What the sources support
 

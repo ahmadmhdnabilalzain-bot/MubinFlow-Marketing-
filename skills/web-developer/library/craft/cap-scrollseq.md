@@ -134,7 +134,7 @@ frame with target each rAF (`exact` means within 1 frame).
 Reading: all-keyframe video is as smooth as frames at 1.9x the
 bytes of AVIF frames and 1.4x of WebP, with one request instead of
 150. A normal GOP is 10x lighter but stutters on any scrub, forward
-or back. AVIF saves 26 to 36 percent over WebP but costs decode time
+or back. AVIF saves 6 to 26 percent over WebP but costs decode time
 and loses frames in a fast flick at 1440 wide; below 800 px wide it
 kept up. H.264 clips were not run: Playwright's Chromium has no
 H.264. Ship an mp4 source for Safari; unless an iPhone is held, say it

@@ -1,6 +1,6 @@
-skills/media-generation/still-requests.md	293	f59ecddfb9b0	72eb4bf20b94	2	Ask for still pictures that pass review
+skills/media-generation/still-requests.md	296	a6692d3e4f42	2e743213700b	1	write still picture requests by route, model and subject
 skills/media-generation/transformations.md	168	8376723199fb	-	0	Declare edits, upscales and transcripts as steps
-skills/media-generation/video-from-image.md	168	0897692ebe92	adb29a149be9	3	Animate an accepted still with one motion
+skills/media-generation/video-from-image.md	173	9c03d632884a	e80cefeb27cc	1	animate an accepted still and plan multi-shot sequences
 skills/media-generation/video-from-text.md	123	c4f957c4efa0	8edb6fb35f74	4	Ask for mood clips from words only
 skills/media-generation/voice-arabic.md	156	65ffcb2efb89	617123040951	3	Script Arabic and English speech for the ear
 skills/media-generation/voice.md	185	1a420fb7d950	96d7f68843d7	1	Request one consistent voice per series

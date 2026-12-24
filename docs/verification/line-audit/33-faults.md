@@ -521,3 +521,5 @@ One line a fault: file, line after mending, said, now, why.
 - `skills/motion-design/principles-as-numbers.md`:
   Worked line scaled to a 3840-wide frame, past what a film is made at. Now
   1920 wide.
+- skills/motion-design/SKILL.md line 6: said: "seventy-six studied pages and
+  websites"; now: "eighty-eight (35 plus 53 files)"; why: wrong count.

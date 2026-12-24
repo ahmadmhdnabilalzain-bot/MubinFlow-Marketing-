@@ -14,7 +14,7 @@ skills/quality-reviewer/frameworks/reference-sets.md	133	da53973dc3c3	571cd70497
 skills/quality-reviewer/frameworks/sampling-power.md	160	ddf2553e8990	-	0	state what a sample size can and cannot show
 skills/quality-reviewer/frameworks/severity-and-the-budget.md	142	05610e22f422	-	0	decide accept, range or refuse by fault tier
 skills/quality-reviewer/frameworks/the-bar-at-the-reviewers-desk.md	101	bc73f47c09fe	-	0	test each unit against leaders without rubber-stamping
-skills/quality-reviewer/frameworks/the-critique.md	169	c5d80269671a	-	0	give the eye verdict before running any measure
+skills/quality-reviewer/frameworks/the-critique.md	169	febf620162ac	-	0	judge by eye first, then run the mechanical checks
 skills/quality-reviewer/frameworks/voice-and-likeness-stop.md	103	a502ee51c83f	-	0	stop any imitated voice or face without consent
 skills/quality-reviewer/frameworks/website-standard.md	191	44749f805fa3	dc2d4b674f70	1	gate and score a website on ten lines
 skills/quality-reviewer/frameworks/words-on-screen-and-captions.md	244	6eca06ace3ad	cb5e25628fa3	3	check drawn words, captions and end-card hold times
@@ -52,13 +52,13 @@ skills/quality-reviewer/playbooks/accept-voice-effects-music.md	167	ed87f7b378a0
 skills/quality-reviewer/playbooks/audit-finished-film.md	163	ab9d114446cb	c04dd450e743	2	audit a film export line by line per destination
 skills/quality-reviewer/playbooks/beat-the-field-side-by-side.md	117	ad86c91deedc	-	0	fail a social piece that only equals the best
 skills/quality-reviewer/playbooks/check-contact-points.md	121	d93cb103d6bf	33834a9d31c6	2	hold any number, link or code not tested
-skills/quality-reviewer/playbooks/critique-rendered-work.md	132	5b6429a7a663	c01e7c35e446	1	judge a finished piece before any checklist runs
+skills/quality-reviewer/playbooks/critique-rendered-work.md	132	8e3aad3e8ce1	-	0	critique a finished piece and prescribe one or two moves
 skills/quality-reviewer/playbooks/first-attempt-share.md	108	a4c39b9199cb	-	0	report the first-attempt share with its interval
 skills/quality-reviewer/playbooks/hold-or-release.md	193	137629998b06	3f2ebf5d3c6a	1	hold only when a needed answer is missing
 skills/quality-reviewer/playbooks/hook-and-journey.md	130	b62e88aeed6a	-	0	judge whether a film moves the viewer to act
 skills/quality-reviewer/playbooks/label-the-piece.md	164	65ae7603b24e	5c104236b07e	1	record AI use and label each platform correctly
-skills/quality-reviewer/playbooks/review-a-page-film.md	130	655d8eef3af0	478875eab735	2	read page films without scoring what films cannot show
-skills/quality-reviewer/playbooks/review-a-website.md	97	0c5ab3c55a70	049ef572e26b	1	gate a website on the standard and return one fix
+skills/quality-reviewer/playbooks/review-a-page-film.md	131	ded512aa2799	74fc948ef874	1	judge films of a page through a model note and meters
+skills/quality-reviewer/playbooks/review-a-website.md	96	a96ffdf6efa6	c35a0bbc9e88	1	load, walk and score a site, then return a verdict
 skills/quality-reviewer/playbooks/review-cinema-frames.md	114	dd1226d0204b	-	0	review a cinema film shot by shot
 skills/quality-reviewer/playbooks/review-design-deliverable.md	153	7866e5f8ea5b	-	0	review design exports, print pixels and colour readings
 skills/quality-reviewer/playbooks/review-generation-plan.md	136	971dea9e395d	ad26d0396f00	1	check a generation plan before money is spent
@@ -73,7 +73,7 @@ skills/quality-reviewer/templates/review-attempt.md	66	b55432b0ffb7	-	0	record o
 skills/quality-reviewer/templates/review-design-deliverable.md	73	964858d81c91	-	0	write a design review by export
 skills/quality-reviewer/templates/review-finished-film.md	80	0b2ae18f0727	-	0	write a film audit by destination and timecode
 skills/quality-reviewer/templates/review-generation-plan.md	61	3b1a654b15f2	-	0	write the plan review with shares and fixes
-skills/quality-reviewer/tools.md	147	bdb570fb9c7c	a28b612662f8	2	know which tools and measures the reviewer may use
+skills/quality-reviewer/tools.md	147	57692f8e4d37	-	0	use viewer, slop checks, renders and host records
 skills/quality-reviewer/uae.md	169	aa8579ac0fb4	671392d5871b	1	run the four cultural questions on each asset
 skills/scrapecreators/SKILL.md	122	43a99882e34d	063275595c5e	4	held pack: rules before any paid public-data call
 skills/scrapecreators/ad-libraries.md	98	b51bb058cf3c	09c37674db4e	3	read a rival's running ads and their limits
