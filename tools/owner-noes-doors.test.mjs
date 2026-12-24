@@ -39,3 +39,14 @@ test('no 4us: the metered interface before go-live', async () => {
   assert.equal(chosen.mode, 'present');
   assert.match(chosen.why, /go-live/);
 });
+
+test('no 4pi: an intake reply that lists our sectors', async () => {
+  const { marketingChatApply } = await ts(
+    'packages/marketing/src/marketing/services/intake-chat-apply.ts');
+  const st = { client: 'demo', order: 'o', service: 'website', floor: [],
+    brief: [], turns: [] };
+  const r = marketingChatApply(st, { say: 'Are you in health, law, property'
+    + ' or software?' }, '2026-12-24T00:00:00.000Z');
+  assert.equal(r.ok, false);
+  assert.match(r.problems.join(), /never a list of sectors/);
+});

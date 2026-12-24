@@ -88,11 +88,11 @@
     "an open question"
    ],
    "block": {
-    "file": "packages/marketing/src/marketing/services/intake-chat-shown.ts",
-    "fn": "marketingSectorListShown"
+    "file": "packages/marketing/src/marketing/services/intake-chat-apply.ts",
+    "fn": "marketingChatApply"
    },
    "attempt": {
-    "file": "packages/marketing/tests/marketing/services/intake-chat-sector.test.ts",
+    "file": "tools/owner-noes-doors.test.mjs",
     "test": "no 4pi:"
    }
   },
