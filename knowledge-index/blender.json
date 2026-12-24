@@ -32,7 +32,7 @@
   ]},
   {"file":
    "b4-abstract-loops.md",
-   "hash":"b807c6a2be",
+   "hash":"a560931935",
    "tags":[
    "loops","frame","noise","fits","frames","grids","seam","point"
   ],"sections":[
@@ -45,33 +45,33 @@
    [94,2,"5. Satisfying physics loops"],
    [103,2,"6. Metaballs, morphing blobs and procedural forms"],
    [112,2,"7. Audio-reactive scenes"],
-   [133,2,"8. When a clip cannot be periodic"],
-   [143,2,"9. Look: expensive-looking, cheap to render"],
-   [155,2,"10. Cost and finish"],
-   [168,2,"11. Choosing: what fits, what does not (4gx)"]
+   [132,2,"8. When a clip cannot be periodic"],
+   [142,2,"9. Look: expensive-looking, cheap to render"],
+   [154,2,"10. Cost and finish"],
+   [167,2,"11. Choosing: what fits, what does not (4gx)"]
   ]},
   {"file":
    "b4-daily-production-line.md",
-   "hash":"f4e00e1a29",
+   "hash":"04ff2fb756",
    "tags":[
-   "fits","rendering","template","film","frame","cost","defaults",
+   "fits","frame","rendering","template","film","cost","defaults",
    "formats"
   ],"sections":[
    [1,1,"The daily production line: a new Blender film every day"],
-   [19,2,"Choosing (brief to method)"],
-   [35,2,"1. Why the fast creators are fast"],
-   [43,2,"2. The kit (build once, reuse)"],
-   [64,2,"3. A day, in order (target: under 90 agent minutes, 20 …"],
-   [86,2,"4. Settings that look expensive and cost little"],
-   [121,2,"5. Variation without sameness"],
-   [135,2,"6. Batch rendering and recovery"],
-   [152,2,"7. Quality gate (every film, every day)"],
-   [165,2,"8. What to improve each week"],
-   [172,2,"9. Choosing: what fits, what does not (4gx)"]
+   [24,2,"Choosing (brief to method)"],
+   [40,2,"1. Why the fast creators are fast"],
+   [48,2,"2. The kit (build once, reuse)"],
+   [69,2,"3. A day, in order (target: under 90 agent minutes, 20 …"],
+   [91,2,"4. Settings that look expensive and cost little"],
+   [126,2,"5. Variation without sameness"],
+   [140,2,"6. Batch rendering and recovery"],
+   [157,2,"7. Quality gate (every film, every day)"],
+   [170,2,"8. What to improve each week"],
+   [177,2,"9. Choosing: what fits, what does not (4gx)"]
   ]},
   {"file":
    "b4-generated-hybrid.md",
-   "hash":"f4cb5de690",
+   "hash":"7e949f46a1",
    "tags":[
    "generated","depth","fits","frame","move","camera","model","blender"
   ],"sections":[
@@ -79,13 +79,13 @@
    [14,2,"Choosing (brief to method)"],
    [31,2,"1. Rule of the ladder: real first"],
    [41,2,"2. Generated texture to material"],
-   [61,2,"3. Generated footage inside the scene"],
-   [88,2,"4. Depth from generated stills: 2.5D parallax"],
-   [112,2,"5. Blender as the director for generation"],
-   [131,2,"6. Temporal stability"],
-   [138,2,"7. Cost and record"],
-   [146,2,"8. Gate"],
-   [153,2,"9. Choosing: what fits, what does not (4gx)"]
+   [62,2,"3. Generated footage inside the scene"],
+   [89,2,"4. Depth from generated stills: 2.5D parallax"],
+   [113,2,"5. Blender as the director for generation"],
+   [132,2,"6. Temporal stability"],
+   [139,2,"7. Cost and record"],
+   [147,2,"8. Gate"],
+   [154,2,"9. Choosing: what fits, what does not (4gx)"]
   ]},
   {"file":
    "b4-index.md",
@@ -185,7 +185,7 @@
   ]},
   {"file":
    "b4-playbook-product.md",
-   "hash":"2cf5d84fb1",
+   "hash":"aeb2542f5e",
    "tags":[
    "product","hero","label","macro","turn","ffmpeg","finish","frames"
   ],"sections":[
@@ -200,7 +200,7 @@
   ]},
   {"file":
    "b4-product-films.md",
-   "hash":"5d981dc7ac",
+   "hash":"2ff1d36d31",
    "tags":[
    "light","product","frame","fits","turned","read","camera","judgment"
   ],"sections":[
@@ -252,7 +252,7 @@
   ]},
   {"file":
    "city-materials-at-scale.md",
-   "hash":"3ef95cb17e",
+   "hash":"7c1d9a9b2e",
    "tags":[
    "materials","towers","glass","judgment","buildings","reflections",
    "texture","trap"
@@ -270,19 +270,20 @@
   ]},
   {"file":
    "city-render-cost.md",
-   "hash":"e8997867e7",
+   "hash":"f5087d5048",
    "tags":[
-   "frame","judgment","city","rendering","memory","samples","fits","film"
+   "frame","judgment","city","rendering","memory","samples","fits",
+   "frames"
   ],"sections":[
    [1,1,"Rendering a city: settings, memory and the price of a f…"],
-   [14,2,"1. Start from these settings"],
-   [55,2,"2. Memory and tiling for a city frame"],
-   [78,2,"3. Denoising an animation"],
-   [97,2,"4. Where EEVEE serves"],
-   [112,2,"5. Costing a 15 s city flythrough"],
-   [151,2,"6. Failure modes"],
-   [162,2,"Which approach fits"],
-   [176,2,"Quality gate"]
+   [19,2,"1. Start from these settings"],
+   [60,2,"2. Memory and tiling for a city frame"],
+   [83,2,"3. Denoising an animation"],
+   [102,2,"4. Where EEVEE serves"],
+   [117,2,"5. Costing a 15 s city flythrough"],
+   [156,2,"6. Failure modes"],
+   [167,2,"Which approach fits"],
+   [181,2,"Quality gate"]
   ]},
   {"file":
    "city-scatter-and-instancing.md",
@@ -303,7 +304,7 @@
   ]},
   {"file":
    "city-sky-light-atmosphere.md",
-   "hash":"d042b1bae4",
+   "hash":"3971357343",
    "tags":[
    "lighting","city","judgment","windows","hdri","scattering","trap",
    "haze"
@@ -312,16 +313,16 @@
    [11,2,"1. The sky model"],
    [41,2,"2. Sun disc, sun light, and shadows"],
    [52,2,"3. HDRI against procedural sky"],
-   [68,2,"4. Distance, haze and aerial perspective"],
-   [85,2,"5. Fog and volumes at scale"],
-   [101,2,"6. Night cities"],
-   [137,2,"7. Light paths and fireflies"],
-   [151,2,"Which approach fits"],
-   [165,2,"Quality gate"]
+   [70,2,"4. Distance, haze and aerial perspective"],
+   [87,2,"5. Fog and volumes at scale"],
+   [103,2,"6. Night cities"],
+   [139,2,"7. Light paths and fireflies"],
+   [153,2,"Which approach fits"],
+   [167,2,"Quality gate"]
   ]},
   {"file":
    "city-streets-blocks-terrain.md",
-   "hash":"8712e5be66",
+   "hash":"e285feaf35",
    "tags":[
    "judgment","city","buildings","height","roads","districts","fits",
    "invented"
@@ -329,12 +330,12 @@
    [1,1,"Streets, blocks, districts, terrain and water"],
    [15,2,"1. Real map or invented city"],
    [30,2,"2. OpenStreetMap data"],
-   [73,2,"3. An invented street network"],
-   [101,2,"4. Terrain"],
-   [122,2,"5. Water"],
-   [140,2,"6. Roads"],
-   [153,2,"Which approach fits"],
-   [168,2,"Quality gate"]
+   [74,2,"3. An invented street network"],
+   [102,2,"4. Terrain"],
+   [123,2,"5. Water"],
+   [141,2,"6. Roads"],
+   [154,2,"Which approach fits"],
+   [169,2,"Quality gate"]
   ]},
   {"file":
    "city-traffic-and-crowds.md",
@@ -371,18 +372,18 @@
   ]},
   {"file":
    "compositor-keying-masks.md",
-   "hash":"ac9643a6e7",
+   "hash":"c2f537e92e",
    "tags":[
    "edge","subject","screen","colour","hair","masks","blurred","matte"
   ],"sections":[
    [1,1,"Keying, masks and rotoscoping"],
-   [16,2,"Decide first: key, roto or reshoot"],
-   [29,2,"The Keying node"],
-   [51,2,"Masks and rotoscoping"],
-   [65,2,"Compositing the keyed subject"],
-   [79,2,"Cheap tells"],
-   [88,2,"Failure modes"],
-   [98,2,"Checks the agent can run"]
+   [19,2,"Decide first: key, roto or reshoot"],
+   [32,2,"The Keying node"],
+   [54,2,"Masks and rotoscoping"],
+   [68,2,"Compositing the keyed subject"],
+   [82,2,"Cheap tells"],
+   [91,2,"Failure modes"],
+   [101,2,"Checks the agent can run"]
   ]},
   {"file":
    "compositor-nodes-alpha-math-filters.md",
@@ -637,17 +638,17 @@
   ]},
   {"file":
    "engine-support.md",
-   "hash":"00aa4e7736",
+   "hash":"73fca1baf3",
    "tags":[
    "engine","clips","effect","grade","layers","list","refused","sound"
   ],"sections":[
    [1,1,"What the finishing engine builds today"],
-   [17,2,"Built"],
-   [44,2,"Refused by name"],
-   [52,2,"Workarounds, in order"],
-   [68,2,"Device"],
-   [76,2,"What this means for planning"],
-   [85,2,"Choosing"]
+   [20,2,"Built"],
+   [47,2,"Refused by name"],
+   [55,2,"Workarounds, in order"],
+   [71,2,"Device"],
+   [79,2,"What this means for planning"],
+   [88,2,"Choosing"]
   ]},
   {"file":
    "headless-troubleshooting.md",
@@ -667,20 +668,20 @@
   ]},
   {"file":
    "judging-a-finish.md",
-   "hash":"8fef7d2c2f",
+   "hash":"d0c3004796",
    "tags":[
-   "render","check","quality","colour","against","agent","area","frame"
+   "render","check","quality","agent","colour","frame","against","area"
   ],"sections":[
    [1,1,"Judging a Blender finish"],
-   [14,2,"What the agent can and cannot judge"],
-   [29,2,"Procedure"],
-   [49,2,"Area table for a Blender finish"],
-   [74,2,"Cheap tells (any one is a finding)"],
-   [88,2,"Free checks before any paid or long render (ledger 4eb)"],
-   [101,2,"The report line"],
-   [109,2,"Worked mini-example"],
-   [122,2,"Quality gate"],
-   [127,2,"Choosing"]
+   [18,2,"What the agent can and cannot judge"],
+   [33,2,"Procedure"],
+   [53,2,"Area table for a Blender finish"],
+   [78,2,"Cheap tells (any one is a finding)"],
+   [92,2,"Free checks before any paid or long render (ledger 4eb)"],
+   [105,2,"The report line"],
+   [113,2,"Worked mini-example"],
+   [126,2,"Quality gate"],
+   [131,2,"Choosing"]
   ]},
   {"file":
    "lens-and-finish-effects.md",
@@ -703,24 +704,24 @@
   ]},
   {"file":
    "playbook-3d-routes.md",
-   "hash":"bf3b39097b",
+   "hash":"e8fb98ec6f",
    "tags":[
-   "models","count","size","frame","product","tower","turned","brief"
+   "models","count","frame","size","product","tower","turned","arabic"
   ],"sections":[
    [1,1,"Playbook: 3D routes (turntable, jewellery macro, tower …"],
-   [21,2,"Trigger"],
-   [29,2,"Engine today"],
-   [41,2,"Steps"],
-   [78,2,"Decision points"],
-   [91,2,"Quality gate"],
-   [102,2,"Output"],
-   [108,2,"Failure modes"],
-   [120,2,"Effort"],
-   [127,2,"Choosing"]
+   [26,2,"Trigger"],
+   [34,2,"Engine today"],
+   [46,2,"Steps"],
+   [83,2,"Decision points"],
+   [96,2,"Quality gate"],
+   [107,2,"Output"],
+   [113,2,"Failure modes"],
+   [125,2,"Effort"],
+   [132,2,"Choosing"]
   ]},
   {"file":
    "playbook-city-and-environment.md",
-   "hash":"c28282d9b8",
+   "hash":"813af39fcb",
    "tags":[
    "frame","step","tests","render","script","blender","city","buildings"
   ],"sections":[
@@ -743,24 +744,25 @@
   ]},
   {"file":
    "playbook-creator.md",
-   "hash":"4ab58bd88a",
+   "hash":"e4e01f207b",
    "tags":[
-   "captions","first","sound","vertical","clips","hook","reframe","check"
+   "captions","first","sound","vertical","client","clips","hook",
+   "reframe"
   ],"sections":[
    [1,1,"Playbook: creator-style film"],
-   [15,2,"Trigger"],
-   [20,2,"Engine today"],
-   [31,2,"Steps"],
-   [55,2,"Decision points"],
-   [66,2,"Quality gate"],
-   [72,2,"Output"],
-   [76,2,"Failure modes"],
-   [83,2,"Effort"],
-   [88,2,"Choosing"]
+   [18,2,"Trigger"],
+   [23,2,"Engine today"],
+   [34,2,"Steps"],
+   [58,2,"Decision points"],
+   [69,2,"Quality gate"],
+   [75,2,"Output"],
+   [79,2,"Failure modes"],
+   [86,2,"Effort"],
+   [91,2,"Choosing"]
   ]},
   {"file":
    "playbook-generated.md",
-   "hash":"8a8b7d0627",
+   "hash":"ade5335336",
    "tags":[
    "generated","clips","real","film","grade","layers","shot","text"
   ],"sections":[
@@ -777,20 +779,20 @@
   ]},
   {"file":
    "playbook-live-action.md",
-   "hash":"52c8bc0cc9",
+   "hash":"f943b308ff",
    "tags":[
-   "clips","film","camera","grade","look","frame","interviews","shot"
+   "clips","film","camera","grade","look","shot","frame","interviews"
   ],"sections":[
    [1,1,"Playbook: live-action film"],
-   [15,2,"Trigger"],
-   [20,2,"Engine today"],
-   [30,2,"Steps"],
-   [66,2,"Decision points"],
-   [78,2,"Quality gate"],
-   [86,2,"Output"],
-   [91,2,"Failure modes"],
-   [100,2,"Effort"],
-   [106,2,"Choosing"]
+   [18,2,"Trigger"],
+   [23,2,"Engine today"],
+   [33,2,"Steps"],
+   [69,2,"Decision points"],
+   [81,2,"Quality gate"],
+   [89,2,"Output"],
+   [94,2,"Failure modes"],
+   [103,2,"Effort"],
+   [109,2,"Choosing"]
   ]},
   {"file":
    "playbook-motion-led.md",
@@ -812,20 +814,20 @@
   ]},
   {"file":
    "playbook-product.md",
-   "hash":"8d64f8d162",
+   "hash":"f0f23db952",
    "tags":[
    "product","film","packshots","colour","hero","pack","brand","label"
   ],"sections":[
    [1,1,"Playbook: product film"],
-   [14,2,"Trigger"],
-   [21,2,"Engine today"],
-   [31,2,"Steps"],
-   [66,2,"Decision points"],
-   [78,2,"Quality gate"],
-   [86,2,"Output"],
-   [90,2,"Failure modes"],
-   [98,2,"Effort"],
-   [104,2,"Choosing"]
+   [18,2,"Trigger"],
+   [25,2,"Engine today"],
+   [35,2,"Steps"],
+   [70,2,"Decision points"],
+   [82,2,"Quality gate"],
+   [90,2,"Output"],
+   [94,2,"Failure modes"],
+   [102,2,"Effort"],
+   [108,2,"Choosing"]
   ]},
   {"file":
    "python-headless.md",
@@ -890,7 +892,7 @@
   ]},
   {"file":
    "repos-and-add-ons.md",
-   "hash":"1ea3f5cc38",
+   "hash":"80075af91b",
    "tags":[
    "licence","read","buildings","verdict","add-ons","files","blender",
    "cities"
@@ -900,14 +902,14 @@
    [39,2,"Map and terrain import"],
    [66,2,"Building and city generators"],
    [119,2,"Scatter, assets and pipelines"],
-   [152,2,"Rules for using a tool"],
-   [169,2,"Quality gate"],
-   [175,2,"Re-read 2026-12-14, and a render farm"],
-   [207,2,"Choosing"]
+   [154,2,"Rules for using a tool"],
+   [171,2,"Quality gate"],
+   [177,2,"Re-read 2026-12-14, and a render farm"],
+   [209,2,"Choosing"]
   ]},
   {"file":
    "repos-b4.md",
-   "hash":"6d43c748b3",
+   "hash":"f347ff80b3",
    "tags":[
    "last","licence","verdict","push","study","gives","add-ons","code"
   ],"sections":[
@@ -917,8 +919,8 @@
    [84,2,"Study only (no code copied)"],
    [100,2,"Reject"],
    [109,2,"Free libraries (assets, not code)"],
-   [120,2,"Install and pin"],
-   [130,2,"Re-read and Choosing (2026-12-14)"]
+   [122,2,"Install and pin"],
+   [132,2,"Re-read and Choosing (2026-12-14)"]
   ]},
   {"file":
    "sound-in-blender.md",
@@ -939,7 +941,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"d11c4fb7d8",
+   "hash":"9773061d0a",
    "tags":[
    "blender","manual","supports","https","published","publisher",
    "retrieved","tier"
@@ -1341,7 +1343,7 @@
   ]},
   {"file":
    "three-d-materials.md",
-   "hash":"897c413345",
+   "hash":"369402f96c",
    "tags":[
    "labels","render","roughness","glass","colour","brand","materials",
    "nodes"
@@ -1388,37 +1390,37 @@
   ]},
   {"file":
    "tracking-and-stabilisation.md",
-   "hash":"25e459b896",
+   "hash":"04eef5e8d4",
    "tags":[
    "tracking","solve","shot","camera","object","stabilising","point",
    "rotation"
   ],"sections":[
    [1,1,"Tracking and stabilising"],
-   [10,2,"Choose the move"],
-   [23,2,"2D stabilisation"],
-   [46,2,"Point tracks"],
-   [56,2,"Camera solve"],
-   [75,2,"Placing 3D and titles into footage"],
-   [87,2,"Failure modes"],
-   [96,2,"Quality gate"]
+   [13,2,"Choose the move"],
+   [26,2,"2D stabilisation"],
+   [49,2,"Point tracks"],
+   [59,2,"Camera solve"],
+   [78,2,"Placing 3D and titles into footage"],
+   [90,2,"Failure modes"],
+   [99,2,"Quality gate"]
   ]},
   {"file":
    "vse-cutting.md",
-   "hash":"9f8946f6e9",
+   "hash":"a878c2b43b",
    "tags":[
    "strips","joins","channels","frames","scene","ripple","sequencer",
    "retiming"
   ],"sections":[
    [1,1,"Cutting in the sequencer"],
-   [16,2,"The model"],
-   [33,2,"Retiming"],
-   [48,2,"Joins"],
-   [62,2,"Multicam"],
-   [73,2,"Ripple (new in 5.3)"],
-   [81,2,"Interchange"],
-   [88,2,"Failure modes"],
-   [98,2,"Quality gate"],
-   [103,2,"Choosing"]
+   [19,2,"The model"],
+   [36,2,"Retiming"],
+   [51,2,"Joins"],
+   [65,2,"Multicam"],
+   [76,2,"Ripple (new in 5.3)"],
+   [84,2,"Interchange"],
+   [91,2,"Failure modes"],
+   [101,2,"Quality gate"],
+   [106,2,"Choosing"]
   ]},
   {"file":
    "vse-proxies-sync-framerates.md",
@@ -1505,27 +1507,27 @@
   ]},
   {"file":
    "character-lipsync.md",
-   "hash":"9b09046ccb",
+   "hash":"59f9226845",
    "tags":[
    "mouth","arabic","lines","voice","cues","s728","english","rhubarb"
   ],"sections":[
    [1,1,"Characters: lip sync to an ElevenLabs voice"],
-   [19,2,"Choosing"],
-   [31,2,"Methods at a glance"],
-   [43,2,"The chain"],
-   [61,2,"Rhubarb, exactly"],
-   [92,2,"Arabic: be honest about the limit"],
-   [118,2,"Shape keys for the face"],
-   [149,2,"Mux and check"],
-   [160,2,"FFmpeg finish"],
-   [169,2,"Rights and disclosure"],
-   [179,2,"Cost"],
-   [188,2,"Failure modes"],
-   [196,2,"Quality gate"]
+   [23,2,"Choosing"],
+   [35,2,"Methods at a glance"],
+   [47,2,"The chain"],
+   [65,2,"Rhubarb, exactly"],
+   [96,2,"Arabic: be honest about the limit"],
+   [122,2,"Shape keys for the face"],
+   [153,2,"Mux and check"],
+   [164,2,"FFmpeg finish"],
+   [173,2,"Rights and disclosure"],
+   [183,2,"Cost"],
+   [192,2,"Failure modes"],
+   [200,2,"Quality gate"]
   ]},
   {"file":
    "character-looks-photoreal.md",
-   "hash":"456a3a63f8",
+   "hash":"fd72a05c40",
    "tags":[
    "skin","random","walk","light","s723","judgment","face","method"
   ],"sections":[
@@ -1563,27 +1565,27 @@
   ]},
   {"file":
    "character-mocap-retarget.md",
-   "hash":"39d46b6496",
+   "hash":"2e4a8a69c5",
    "tags":[
-   "frames","capture","hand","frame","pose","action","cycles","keys"
+   "frames","capture","frame","hand","pose","action","cycles","keys"
   ],"sections":[
    [1,1,"Characters: motion capture, retargeting and cycles"],
-   [24,2,"Choosing"],
-   [38,2,"Methods at a glance"],
-   [55,2,"Choose the source of motion"],
-   [72,2,"Markerless capture from video (open tools)"],
-   [104,2,"From landmarks to a clean action"],
-   [119,2,"Retarget without an add-on"],
-   [153,2,"Cycles: walk, run, idle"],
-   [168,2,"Stitch with the NLA"],
-   [182,2,"Cost on the rented GPU"],
-   [192,2,"FFmpeg finish"],
-   [204,2,"Failure modes"],
-   [211,2,"Quality gate"]
+   [28,2,"Choosing"],
+   [42,2,"Methods at a glance"],
+   [59,2,"Choose the source of motion"],
+   [76,2,"Markerless capture from video (open tools)"],
+   [108,2,"From landmarks to a clean action"],
+   [123,2,"Retarget without an add-on"],
+   [157,2,"Cycles: walk, run, idle"],
+   [172,2,"Stitch with the NLA"],
+   [186,2,"Cost on the rented GPU"],
+   [196,2,"FFmpeg finish"],
+   [208,2,"Failure modes"],
+   [215,2,"Quality gate"]
   ]},
   {"file":
    "character-modelling-retopo.md",
-   "hash":"21c152337b",
+   "hash":"5eebf384d0",
    "tags":[
    "sculpt","characters","blender","starting","body","edge","scale",
    "mesh"
@@ -1592,15 +1594,15 @@
    [23,2,"Choosing"],
    [38,2,"Methods at a glance"],
    [55,2,"Pick the route"],
-   [82,2,"Concept in 3D, then fix the line-up"],
-   [93,2,"Sculpt to production mesh"],
-   [113,2,"Topology that deforms"],
-   [136,2,"Scale, units and cleanup"],
-   [169,2,"Characters for a UAE audience"],
-   [190,2,"Cost on the rented GPU"],
-   [205,2,"FFmpeg finish"],
-   [212,2,"Failure modes"],
-   [220,2,"Quality gate"]
+   [81,2,"Concept in 3D, then fix the line-up"],
+   [92,2,"Sculpt to production mesh"],
+   [112,2,"Topology that deforms"],
+   [135,2,"Scale, units and cleanup"],
+   [168,2,"Characters for a UAE audience"],
+   [189,2,"Cost on the rented GPU"],
+   [204,2,"FFmpeg finish"],
+   [211,2,"Failure modes"],
+   [219,2,"Quality gate"]
   ]},
   {"file":
    "character-rigging-skinning.md",
@@ -1653,22 +1655,22 @@
   ]},
   {"file":
    "playbook-char-crowd-mocap.md",
-   "hash":"bf71328826",
+   "hash":"eb2ca0f67a",
    "tags":[
-   "hero","crowds","filmed","read","capture","clothes","extras","files"
+   "hero","crowds","filmed","file","read","capture","clothes","extras"
   ],"sections":[
    [1,1,"Playbook: captured motion and crowds"],
-   [17,2,"Choosing"],
-   [26,2,"Trigger"],
-   [33,2,"Steps"],
-   [58,2,"Decision points"],
-   [64,2,"Quality gate"],
-   [70,2,"Worked example: Rimal Roastery"],
-   [83,2,"Failure modes"]
+   [20,2,"Choosing"],
+   [29,2,"Trigger"],
+   [36,2,"Steps"],
+   [61,2,"Decision points"],
+   [67,2,"Quality gate"],
+   [73,2,"Worked example: Rimal Roastery"],
+   [86,2,"Failure modes"]
   ]},
   {"file":
    "playbook-char-lipsync-talker.md",
-   "hash":"55daf9ff92",
+   "hash":"21fd6d623c",
    "tags":[
    "voice","script","arabic","cues","line","viseme-keys","character",
    "file"
@@ -1676,11 +1678,11 @@
    [1,1,"Playbook: a talking character with an ElevenLabs voice"],
    [19,2,"Choosing"],
    [27,2,"Trigger"],
-   [34,2,"Steps"],
-   [60,2,"Decision points"],
-   [68,2,"Quality gate"],
-   [75,2,"Worked example: Sahaab Skin Clinic"],
-   [90,2,"Failure modes"]
+   [35,2,"Steps"],
+   [61,2,"Decision points"],
+   [69,2,"Quality gate"],
+   [76,2,"Worked example: Sahaab Skin Clinic"],
+   [91,2,"Failure modes"]
   ]},
   {"file":
    "playbook-char-mascot-3d.md",
@@ -1716,7 +1718,7 @@
   ]},
   {"file":
    "repos-b3.md",
-   "hash":"1f4bf63c66",
+   "hash":"7149e25cd9",
    "tags":[
    "licence","headless","last","activity","link","verdicts","gives",
    "https"
@@ -1811,7 +1813,7 @@
   ]},
   {"file":
    "playbook-car-film.md",
-   "hash":"d52e4fde85",
+   "hash":"8022ef181a",
    "tags":[
    "frames","shot","road","camera","done","ffmpeg","hero","note"
   ],"sections":[
@@ -1941,7 +1943,7 @@
   ]},
   {"file":
    "vehicle-materials-lighting.md",
-   "hash":"8b9e697da5",
+   "hash":"cf702c2006",
    "tags":[
    "light","coat","judgment","rough","s610","film","glass","read"
   ],"sections":[
@@ -1956,7 +1958,7 @@
   ]},
   {"file":
    "vehicle-modelling-rigs.md",
-   "hash":"d8bef10656",
+   "hash":"5c582d1e08",
    "tags":[
    "wheels","body","read","model","radius","fits","judgment","path"
   ],"sections":[
@@ -1964,9 +1966,9 @@
    [17,2,"Choosing"],
    [38,2,"Map"],
    [44,2,"Model or kit-bash"],
-   [68,2,"Wheels"],
-   [91,2,"Steering and body"],
-   [109,2,"Add-ons"]
+   [69,2,"Wheels"],
+   [92,2,"Steering and body"],
+   [110,2,"Add-ons"]
   ]},
   {"file":
    "vehicle-motion-paths.md",

@@ -1116,8 +1116,8 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: X
-- supports: BH and BY adjusted p-values; FDR definition (search excerpt only)
-  (read as a search excerpt only `[unverified]`)
+- supports: Benjamini-Hochberg and Benjamini-Yekutieli adjusted p-values;
+  definition of the false discovery rate; opened again 2026-12-24
 
 ## S6221
 - title: Synthetic control methods for comparative case studies

@@ -43,11 +43,11 @@ Spaces scale uses the closed set from the hierarchy framework.
    header, footer, carousel slide types, ad frames, story frames, quote
    card, stat card, logo lockups.
 4. Document each component's variants, states and do/do-not.
-5. Publish to the tool the team uses (Figma variables, Canva brand kit
-   and templates, a JSON export); see tools.
+5. Publish as files the client can load (a JSON export; Figma or
+   Canva kits are the client's own to build); see tools.
 6. Version the library with a changelog; breaking changes need the
    Creative Director's sign-off.
-Done when a second person can produce an on-brand asset using only the
+Done when a second agent can produce an on-brand asset using only the
 library.
 
 ## Worked mini-example

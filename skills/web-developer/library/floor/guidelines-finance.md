@@ -24,8 +24,8 @@ A changed study file makes this stale: rerun the step. Study hash:
   Gate: page-capture. Sites: stripe.com, wise.com.
 
 - **imagery-working-product** (imagery): The product is shown on the page as a
-  calculator, card, form or interface drawing, real enough to understand without
-  reading.
+  working calculator or form, or a supplied card or screen capture, real enough
+  to understand without reading.
   Gate: picture. Sites: wise.com, stripe.com.
 
 - **content-money-job-line** (content): The first screen states the money job in

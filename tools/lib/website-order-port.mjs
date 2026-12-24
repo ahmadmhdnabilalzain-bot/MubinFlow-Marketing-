@@ -8,6 +8,8 @@ import { buildable, SITE_APPROVAL, SITE_APPROVED, readInSite,
 import { requeueUnapproved } from './site-requeue.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
+import { answerFrom, askSenior } from './second-read.mjs';
+import { writeOrderFile } from './hand-edit.mjs';
 import { withUsage } from './usage.mjs';
 import { stateOf } from './website-state.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
@@ -146,6 +148,14 @@ export function websiteOrderPort(client, files, flow, dry = false,
     const locked = readJson(files[id]).picks?.[0]?.pick ?? null;
     await takeAdjustments(files[id], list, locked);
   };
+  /** The answer to a question the senior seat asked joins the order. */
+  const takeWords = async (c, id) => {
+    if (!picks?.words) return;
+    const order = readJson(files[id]);
+    if (answerFrom(order, await picks.words(c))) {
+      writeOrderFile(files[id], order);
+    }
+  };
   /** The client's approval and hosting choice join the order file
    * (WL-10), once the build stands. */
   const takeActs = async (c, id) => {
@@ -164,6 +174,7 @@ export function websiteOrderPort(client, files, flow, dry = false,
     state: async (c, id) => {
       const waiting = await lockPick(c, id);
       await takeAdjusts(c, id);
+      await takeWords(c, id);
       await takeActs(c, id);
       await watchLaunch({ file: files[id], deps: makers[LAUNCH],
         jobNumber: jobNumberOf(files[id], id) });
@@ -175,7 +186,9 @@ export function websiteOrderPort(client, files, flow, dry = false,
     judge: async (c, id, step) => (dry
       ? { ok: false, code: 'not-connected', message: 'dry: no judge' }
       : judgeStep({ file: files[id], step, flow,
-        deps: makers[JUDGE] && { ...makers[JUDGE], make: makers[step] },
+        deps: makers[JUDGE] && { secondRead: askSenior,
+          root: path.resolve(import.meta.dirname, '../..'), ...makers[JUDGE],
+          make: makers[step] },
         jobNumber: jobNumberOf(files[id], id) })),
     run: async (c, id, step) => {
       if (dry) return { ok: true, note: `dry: ${step} not run` };

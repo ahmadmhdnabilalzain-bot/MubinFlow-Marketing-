@@ -31,8 +31,8 @@ worst: joined letters break and dots move. [judgment]
 
 ## 2. Real people
 
-Never name, describe by resemblance, attach or clone a real person's
-face or voice without consent on file. Rules, consent forms and
+Never clone a real voice; never name, describe by resemblance or attach a
+  real person's face or voice without consent on file. Rules, consent forms and
 minors: `video-production/permits-and-consent.md` and `ai-video.md`,
 and [compliance](../compliance/SKILL.md). The providers say the same:
 ElevenLabs bars cloning or impersonating a living individual without

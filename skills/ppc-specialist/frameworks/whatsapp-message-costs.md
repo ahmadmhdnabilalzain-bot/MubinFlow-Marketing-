@@ -24,8 +24,8 @@ a month's notice for a rate change [S16900].
 Per delivered message in AED, +971 row, effective 1 October 2026
 [S16901]: marketing 0.2115; utility 0.0576; authentication 0.0576;
 service 0.0576. The 1 January 2027 card repeats them [S16902]. The
-costing analyst's rate card holds the same line, dated, for quotes. A quote
-still carries the date read and the rate as symbols (r_marketing and so
+costing analyst's rate card holds the same line, dated, for estimates. An
+estimate still carries the date read and the rate as symbols (r_marketing and so
 on), because the next change is on a quarter day [S16900].
 
 - Marketing costs about 3.7 times utility or service in the UAE
@@ -36,7 +36,8 @@ on), because the next change is on a quarter day [S16900].
   the UAE list rate holds to 100,000 a month, so a small client prices
   at the list rate [S16902].
 - Convert any USD figure at the Central Bank of the UAE rate read on
-  the day of the quote, and record that date [S830].
+  the day of
+  the estimate, and record that date [S830].
 - The marketing site (business.whatsapp.com) still says four categories,
   free service messages and 72 hours. It lags: the developer page, dated
   11 December 2026, and the AED workbook govern [S16900][S16903].

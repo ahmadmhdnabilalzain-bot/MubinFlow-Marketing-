@@ -56,8 +56,9 @@ the US. [S41] See [UAE](../uae.md) for `.ae` notes.
    but percent-encoded in links, so check how the CMS and sharing apps
    handle them, or use an English transliterated slug consistently
    [judgment].
-9. Same-language regional duplicates (en-AE and en-GB): choose a
-   preferred version with canonical plus hreflang. [S41]
+9. Same-language regional duplicates already on a site: country
+   variants are out of scope here; point the canonical at the one
+   `en` page. [S41]
 10. Verify with the [hreflang pairs](hreflang-pairs.md) check: crawl
     with hreflang extraction; every reciprocal pair must return 200;
     Search Console properties per language folder for separate
@@ -76,11 +77,11 @@ is not needed or works. Arabic is written, never machine translated.
 
 Machine translation to create pages at scale without review is a risk:
 Google's spam policies name scaled content abuse and mention translating
-as an obfuscation technique where users get little value. [S26] Use
-machine drafts only after the gulf-reader's attested-usage check
-(`../../gulf-reader/frameworks/attested-usage.md`) and with added local
-substance, and decline mass automated translation of a catalogue as the only
-plan.
+as an obfuscation technique where users get little value. [S26] So
+Arabic pages are written, never machine translated, pass the
+gulf-reader's attested-usage check
+(`../../gulf-reader/frameworks/attested-usage.md`) and carry local
+substance; decline mass automated translation of a catalogue.
 
 ## Decision points
 

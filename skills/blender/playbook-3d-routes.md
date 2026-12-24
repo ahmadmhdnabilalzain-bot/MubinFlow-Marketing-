@@ -1,6 +1,11 @@
 # Playbook: 3D routes (turntable, jewellery macro, tower reveal)
 
 Verified: 2026-12-10 (Blender 5.3.1, bpy; stand-in models, no client
+
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 work).
 
 Read for: a product turned on a plinth, a jewellery close-up where the

@@ -22,8 +22,9 @@ where one exists, consent on file for any real face or voice, the
 1. Decide who speaks. A real person (the client's founder, an employee)
    speaks only with consent on file, and then their own recording is better
    than any generated mouth: ask for the recording; generation is for a
-   person who does not exist, or an extension of a short recording the
-   person agreed to [judgment]. Done when the speaker is real with consent,
+   person who does not exist, never an extension of a real person's
+   recording: no real voice is cloned [judgment]. Done when the speaker is
+   real with consent,
    invented, or not on screen (voice-over over other shots).
 2. Prefer the safer shape: the voice over the next shot, hands out of
    frame, one person, mouth clear of hair and hands [judgment]. A voice-over
@@ -85,9 +86,8 @@ can be filmed, and removes every consent and lip-sync risk.
 
 ## Decision points
 
-- A real founder's recorded clip exists but is in the wrong language: the
-  film is a new asset only with their written consent to a generated voice
-  and translation; otherwise subtitles.
+- A real founder's recorded clip exists but is in the wrong language:
+  subtitles, or they record it again; their voice is never cloned.
 - More than 12 seconds of continuous speech: split into two clips at a
   natural pause and join in the edit; one long take of a generated mouth
   drifts [judgment].

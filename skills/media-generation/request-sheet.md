@@ -1,6 +1,11 @@
 # The request sheet
 
 Verified: 2026-12-14
+
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 One sheet per piece, opened before the first call and closed at
 accept or stop. The header is fixed before money moves; each step has
 its own attempt blocks. The sheet lets the operator see what was
@@ -16,8 +21,8 @@ asked, what came back and why a second attempt was or was not made.
   generation, illustration or graphics, or template.
 - `reference_sheet`: the named reference pieces and what was observed
   (reference-method.md), or "not observed: held".
-- `route`: plate and composite, client photo, still then motion,
-  text only, or template (with the reason; if template the sheet ends
+- `route`: plate and composite, client photo, still then motion, or template
+  (never text only) (with the reason; if template the sheet ends
   here with 0 calls).
 - `steps`: every step of the piece, including any edit, extend,
   upscale or section repair planned, each with its model. A step not

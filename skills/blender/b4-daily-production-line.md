@@ -1,6 +1,11 @@
 # The daily production line: a new Blender film every day
 
 Verified: 2026-12-14 (read in full; Blender 5.3 manual pages S809, S810
+
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 and the Poly Haven pages S814, S815 re-read; the overwrite and placeholder
 behaviour and the sampling
 defaults run on bpy 5.3.1 the same day; the line is a design, to be
@@ -53,8 +58,8 @@ variant, a check and a post.
    `Blender-NodeKit` groups are GPL (`repos-b4.md`) [S832].
 3. **Presets**: render, colour and encode presets as JSON files, named
    by format and tier (draft, final).
-4. **Libraries**: CC0 HDRIs, textures and models only [S814][S815];
-   each use recorded (`repos-b4.md`).
+4. **Libraries**: our own materials, skies and models; no
+   free-library HDRI, texture or model.
 5. **Variant file**: a JSON per film: format, object or text, palette
    (hex), camera preset, length, loop yes or no, music file, tier.
 6. **Scripts**: `build_variant.py` (open template, apply variant),

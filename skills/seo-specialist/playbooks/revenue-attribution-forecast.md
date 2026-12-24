@@ -85,8 +85,8 @@ export to BigQuery where the client has a cloud project. [S101][S109]
 2. Forecast leads from clicks: clicks x organic conversion rate x
    qualified share, with scenarios from the ranking forecast (low, base,
    high) and the 3 to 6 month delay for new content. [judgment]
-3. Show cost: package plus content, design and development hours;
-   payback = cost / monthly contribution from organic leads.
+3. Show no cost figure of ours (5ca): give the contribution from
+   organic leads by scenario; the client sets it against what they paid.
 4. State the lead lag: with a 30 to 60 day cycle, report revenue by
    cohort of enquiry month, not by close month.
 
@@ -96,11 +96,11 @@ average AED 30,000 a year; margin 52 per cent. One qualified lead is
 worth 0.22 x 30,000 = AED 6,600 first-year revenue, AED 3,432
 contribution. If organic adds 5 qualified leads a month in the base
 scenario, that is about AED 33,000 revenue and AED 17,160 contribution
-for each month's cohort, in the first year. Payback is the SEO cost of the order
-divided by that contribution; the fixture states no SEO cost, so the
-example stops at contribution. The low scenario of 2 leads gives 0.44 clients,
-about AED 6,864 contribution for each cohort. The report shows both scenarios
-and the leading indicators that would tell which one is happening.
+for each month's cohort, in the first year. The example stops at
+contribution: our cost is never in the report. The low scenario of 2
+leads gives 0.44 clients, about AED 6,864 contribution for each cohort.
+The report shows both scenarios and the leading indicators that would
+tell which one is happening.
 
 ## Decision points
 
@@ -115,8 +115,8 @@ and the leading indicators that would tell which one is happening.
 
 ## Tools and how this agent gets the result
 
-- Search Console and GA4: read through `platform_read` where the client
-  linked them; otherwise the client's team exports. [tools](../tools.md)
+- Search Console and GA4: no agent tool reads them; the client's team
+  exports. [tools](../tools.md)
 - CRM and call logs: the client's export or its team's entry; you do not
   log into the CRM.
 - Looker Studio: the client's team builds or edits it from the spec; you

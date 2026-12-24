@@ -6,7 +6,7 @@ import { withBase } from "../../lib/base-path";
 import type { DeskView } from "../../server/chat-desk";
 
 const BUSY_MS = 2_000;
-const IDLE_MS = 10_000;
+const IDLE_MS = 5_000;
 export type Link = "ok" | "offline" | "signed-out";
 
 export function useTalk(talk: string, first: DeskView) {
@@ -49,11 +49,14 @@ export function useTalk(talk: string, first: DeskView) {
     // a tab shown again, or a line back, asks at once
     const now = () => void read();
     window.addEventListener("online", now);
+    const cut = () => setLink("offline");
+    window.addEventListener("offline", cut);
     document.addEventListener("visibilitychange", now);
     return () => {
       gone = true;
       clearTimeout(timer);
       window.removeEventListener("online", now);
+      window.removeEventListener("offline", cut);
       document.removeEventListener("visibilitychange", now);
     };
   }, [busy, read]);

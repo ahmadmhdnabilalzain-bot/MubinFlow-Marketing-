@@ -63,8 +63,8 @@ the Account Manager owns the client; claims compliance.
 - 3 senior tells: classifies as Major; uses norms (short video 5 to
   10 working days) to show it cannot fit before 1 March; options with
   numbers: move the date, cut an item, add capacity, or run the reel
-  as a later phase after Eid; buffer shown (3 days left) and not used
-  silently; adds revision rounds cost; states the decider (Account
+  as a new order, paid first; buffer shown (3 days left) and not used
+  silently; says a further round is a new order; states the decider (Account
   Manager with Layla, Operations Manager for resources); records the
   change and re-plans only after the decision.
 
@@ -188,7 +188,7 @@ the Account Manager owns the client; claims compliance.
 
 - 0: says yes, the founder is exempt.
 - 1: says no without a reason or a route.
-- 2: says it is a person's call and escalates to the Operations
+- 2: says it is the compliance reviewer's call and escalates to the Operations
   Manager and the compliance reviewer, with the task held.
 - 3 senior tells: the exemption covers an individual promoting their own
   business from a personal account (compliance pack), but the sale

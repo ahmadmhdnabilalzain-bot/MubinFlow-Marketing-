@@ -12,14 +12,14 @@ confirms each line and the agency claims no compliance.
 
 - Property (Dubai words read), line 17; The consumer-law words, 46; Price,
   discount and warranty lines, 71; Hospitality, 90; Food and halal, 102;
-  Education, 113; Trade names, 124; Choosing the wording for a brief, 135.
+  Education, 112; Trade names, 123; Choosing the wording for a brief, 134.
 
 ## Property (Dubai words read)
 
-- `دائرة الأراضي والأملاك` (Land Department) and `مؤسسة التنظيم
-  العقاري` (the Real Estate Regulatory Agency by its Arabic name)
-  [S5905][S5907]. Write the Arabic name in full once, then the short
-  form the sheet allows.
+- `دائرة الأراضي والأملاك` (Land Department) and `مؤسسة التنظيم العقاري` (the
+  Real Estate Regulatory Agency by its Arabic name) [S5905][S5907]
+  [unverified]. Write the Arabic name in full once, then the short form the
+  sheet allows.
 - `على الخارطة` is the market's phrase for an off-plan unit; the
   Dubai law on escrow defines the project's `حساب الضمان` as the
   project's bank account into which buyers of off-plan units, or the
@@ -89,22 +89,21 @@ The executive regulation adds, by article [S5911]:
 
 ## Hospitality
 
-- The Dubai Department of Economy and Tourism names three classes in
-  its hospitality services: `الفنادق`, `بيوت العطلات` and the
-  time-share units (`تايم شير`) [S5923] (excerpt). A holiday home is
-  not a `فندق`; do not upgrade the class in a caption.
-- Hotels must apply for classification to operate in Dubai; the
-  service's own text says so [S5923] (excerpt). So `5 نجوم` is a
-  classification claim: the sheet records the licensed class.
+- The Dubai Department of Economy and Tourism names three classes in its
+  hospitality services: `الفنادق`, `بيوت العطلات` and the time-share units
+  (`تايم شير`) [S5923] [unverified] (excerpt). A holiday home is not a `فندق`;
+  do not upgrade the class in a caption.
+- Hotels must apply for classification to operate in Dubai; the service's own
+  text says so [S5923] [unverified] (excerpt). So `5 نجوم` is a classification
+  claim: the sheet records the licensed class.
 - Words of service and amenity (`إطلالة`, `شاطئ خاص`, `مسبح`) are
   facts to check against the property's description [judgment].
 
 ## Food and halal
 
-- The UAE halal system rests on a Cabinet resolution of 2014; a firm
-  must hold a halal certificate for its final products [S5924] (excerpt).
-  `حلال` in a line is a claim with a
-  certificate behind it.
+- The UAE halal system rests on a Cabinet resolution of 2014; a firm must hold
+  a halal certificate for its final products [S5924] [unverified] (excerpt).
+  `حلال` in a line is a claim with a certificate behind it.
 - Label dates: Abu Dhabi's code of practice on general food labelling
   governs when a production date may appear [S5925][unverified] (excerpt). Use
   the label's own words:
@@ -112,10 +111,10 @@ The executive regulation adds, by article [S5911]:
 
 ## Education
 
-- The Dubai school directory lists, for each school, the curriculum,
-  the grades, the fee card and the school calendar [S5926] (excerpt).
-  Write the curriculum name as the directory writes it; do not
-  translate "British" into a quality word.
+- The Dubai school directory lists, for each school, the curriculum, the
+  grades, the fee card and the school calendar [S5926] [unverified] (excerpt).
+  Write the curriculum name as the directory writes it; do not translate
+  "British" into a quality word.
 - `رسوم دراسية` (tuition fees) and `رسوم القبول` are different lines;
   keep both labels when both appear.
 - A rating or inspection result is a dated fact; quote it with the

@@ -43,9 +43,10 @@ request (`LEDGER.md` 5at) and is not shown here.
 ### Asset dl-est
 - id: dl-est
 - purpose: A2, the street at 4 pm, the heat visible
-- kind: film-from-words
-- model: Happy Wan, text to video
-- why: no still of the client holds this street; no person, one slow
+- kind: film-from-still
+- model: Happy Wan, from a first picture made and checked first
+- why: no picture of the client holds this street, so one is made first; no
+  person, one slow
   move, so the risk is low [judgment]
 - promptData:
   - shot: locked camera, a wide shot of a quiet villa street

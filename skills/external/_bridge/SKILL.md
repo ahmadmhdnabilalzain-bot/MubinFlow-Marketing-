@@ -104,8 +104,7 @@ Where a brought-in skill differs from these, follow this list.
 - **Loudness.** A social film is -14 LUFS integrated with a true peak of
   -1 dBTP, whatever figure a skill gives. Music sits 12 to 18 dB under
   speech, never less than 12 dB under.
-- **Music.** No generated music in a client piece until the plan that
-  covers agency use is in place.
+- **Music.** No generated music in a client piece (closed for clients).
 - **Sound check.** Agents check sound: code measures it and an agent
   hears it. No piece waits for a person with headphones.
 - **No questions.** Never send a draft to the user for changes, or ask

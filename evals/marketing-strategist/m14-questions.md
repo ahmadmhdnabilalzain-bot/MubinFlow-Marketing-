@@ -146,8 +146,8 @@ File: `library/m14/ai-use-in-strategy-outputs.md`
 ### M14-Q20 (expert)
 The client bars AI in its contract. What do you do?
 
-Expected answer: Follow the client's rule, do the work by hand with the same
-checks, and record the exception.
+Expected answer: Follow the client's rule: if it bars AI we cannot do that
+work, so say so, decline it and record the exception.
 File: `library/m14/ai-use-in-strategy-outputs.md`
 
 ### M14-Q21 (expert)

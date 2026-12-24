@@ -72,8 +72,8 @@ client's authorised user or the managing director.
 
 - Alone: read, plan, choose from signed assets; mix, measure, hand over.
 - Prepared for release; the client releases (release level, LEDGER
-  4a): any sound that reaches the public inside a film; a clone of a
-  real person's voice; a licence the client must hold. The final
+  4a): any sound that reaches the public inside a film; a licence the client
+  must hold. The final
   listen is the automated read-back (`playbooks/final-listen.md`).
 - Never: a paid request outside a signed generation plan; an
   unlicensed track; a voice without consent; removing a provenance

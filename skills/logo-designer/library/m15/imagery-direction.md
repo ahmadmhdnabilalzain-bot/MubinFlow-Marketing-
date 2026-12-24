@@ -36,7 +36,7 @@ mark. Write fewer rules, each testable.
    white shirt, a patterned fabric, a dark interior, a gold-lit hall.
    Use the contrast check and the one-colour variants
    ([variants](../j6/variants-by-background.md)). Done when each
-   picture has a variant, a panel or a stop.
+   picture has a variant, a calmer area or a stop.
 6. Write the access line: a picture that carries content needs a text
    alternative; a purely decorative one is marked so assistive
    technology skips it [S11418].
@@ -66,8 +66,8 @@ mark. Write fewer rules, each testable.
   gold mark erase it.
 - A picture of a landmark taken as free because the photo is free
   [S11404].
-- Stock that looks like every competitor; run the field study's
-  look-alike list over the picture set.
+- A picture set that looks like every competitor; run the field
+  study's look-alike list over it.
 - Rules written for photography only; much use is vertical video
   stills and cut-outs [judgment]. Add one line for each.
 
@@ -79,8 +79,8 @@ mark. Write fewer rules, each testable.
   commissions people and budget.
 - Five hard pictures: fits any brand with a hero image; fails a brand
   that will only ever use illustration.
-- Grade sentence: fits a brand that shoots its own pictures; does not
-  fit one that buys stock.
+- Grade sentence: fits a brand that shoots its own pictures; we add
+  no stock.
 Why not the nearest alternative (4gx): a mood board alone shows the
 look but sets no rule the mark can be tested against.
 

@@ -1370,8 +1370,9 @@
      "id": "nav-family-helper",
      "point": "navigation",
      "sentence": [
-      "The top menu lists no more than seven product families, with",
-      "search and a cart control always visible."
+      "The top menu has three or four links, with any further",
+      "product families behind a menu button, with search and a",
+      "cart control always visible."
      ],
      "sites": [
       "arcteryx.com",
@@ -1862,9 +1863,9 @@
      "id": "imagery-working-product",
      "point": "imagery",
      "sentence": [
-      "The product is shown on the page as a calculator, card, form",
-      "or interface drawing, real enough to understand without",
-      "reading."
+      "The product is shown on the page as a working calculator or",
+      "form, or a supplied card or screen capture, real enough to",
+      "understand without reading."
      ],
      "sites": [
       "wise.com",
@@ -2759,7 +2760,7 @@
      "id": "arch-short-menu",
      "point": "navigation",
      "sentence": [
-      "The top menu is short, with no more than six entries besides",
+      "The top menu is short, with three or four links besides",
       "search."
      ],
      "sites": [
@@ -3208,7 +3209,8 @@
      "sentence": [
       "The first screen shows the real product with believable",
       "sample content, cropped so it still reads on a phone, or a",
-      "film of it with real figures only."
+      "generated or supplied picture of the mechanism with real",
+      "figures set on it."
      ],
      "sites": [
       "granola.ai",
@@ -3779,6 +3781,61 @@
   {
    "date": "2026-12-24",
    "settled": [
+    "three or four links in a header"
+   ],
+   "changes": [
+    {
+     "at": "arch-short-menu",
+     "old": [
+      "with no more than six entries besides search"
+     ],
+     "new": [
+      "with three or four links besides search"
+     ]
+    },
+    {
+     "at": "nav-family-helper",
+     "old": [
+      "The top menu lists no more than seven product families,"
+     ],
+     "new": [
+      "The top menu has three or four links, with any further",
+      "product families behind a menu button,"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "What code may draw"
+   ],
+   "changes": [
+    {
+     "at": "software-product-in-first-screen",
+     "old": [
+      "or a drawn mechanism with figures on it"
+     ],
+     "new": [
+      "or a generated or supplied picture of the mechanism with",
+      "real figures set on it"
+     ]
+    },
+    {
+     "at": "imagery-working-product",
+     "old": [
+      "as a calculator, card, form or interface drawing"
+     ],
+     "new": [
+      "as a working calculator or form, or a supplied card or",
+      "screen capture"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
     "Liquid, smoke, scenes and objects are never drawn by code"
    ],
    "changes": [
@@ -3809,15 +3866,6 @@
      "new": [
       "The real product in the first screen, with its real figures",
       "on it."
-     ]
-    },
-    {
-     "at": "software-product-in-first-screen",
-     "old": [
-      "or a drawn mechanism with figures on it."
-     ],
-     "new": [
-      "or a film of it with real figures only."
      ]
     }
    ]

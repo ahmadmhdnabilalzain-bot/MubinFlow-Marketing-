@@ -5,35 +5,37 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-131 commits touched the pool's map, scope, cards or door in the last day:
-- Rule hunt, websites: mend header, card, depth and drop wording
-- Rule hunt, websites: mend depth, stock, naming and access wording
-- Film rules: grades and records after the second round
-- LEDGER 5cb: an entered opening ends on the product's own full page
-- Rule hunt, websites: mend pages that offer what was refused
-- Owner terms: no price is stated while none is set (5ca)
-- Rule cards under the digest limit; social report needs replies only with ads
-- Ledger 5ca: no selling price is set until the builds are done
-- Rule cards: no set first question in any service
-- Ledger 5bz: a client's chat is never silent, never gone
-- Line audit sweep 15: 15 changed files read whole, three packs mended
-- Joins: profile, call cost, pool reach, concept gates
+162 commits touched the pool's map, scope, cards or door in the last day:
+- Map the talk rules; the scene chat's quiet view; regenerate
+- A hero photo figure is an aim
+- Join six branches; handover, lead notes and chat record of 15:30Z
+- A client talk carries a small core; order service ids are filed
+- A rubric of its own kind for every deliverable
+- Regenerate after hunt-visuals, practice-clients and own-site-go
+- No business fact on the set-up screen; short films and scopes say what they
+  are
+- Copy: a run's pages share one retrieval, cached in the system text
+- Regenerate after hunt-content, red-tools-2, rule-order and real-material
+- Words rule hunt: invented fees and exam prices out; price check reads prices
+- maker-refusals in every service's rules; the lead pushes only after the
+  quick checks
+- Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 4708 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 5439 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
 
-5015 sources, 28727 KB.
+5015 sources, 28753 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 33 | 278 KB |
-| craft | 1720 | 10963 KB |
+| craft | 1720 | 10978 KB |
 | taste | 91 | 276 KB |
-| studies | 2826 | 15299 KB |
-| review-bar | 284 | 1490 KB |
-| order-steps | 61 | 420 KB |
+| studies | 2826 | 15308 KB |
+| review-bar | 284 | 1492 KB |
+| order-steps | 61 | 421 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -44,14 +46,14 @@ Ingest journal: 4708 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1796 sources (10653 KB) are common to every service and copied into this one;
-2410 (12632 KB) are shared with some services; 809 (5441 KB) are this
+1796 sources (10658 KB) are common to every service and copied into this one;
+2410 (12650 KB) are shared with some services; 809 (5445 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (74 KB)
-- skills/quality-reviewer/sources.md (67 KB)
+- skills/marketing-analyst/sources.md (67 KB)
 
 ## How an agent uses it
 
@@ -65,11 +67,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 472 KB | 120848 |
-| review | 299 KB | 76455 |
-| plan | 259 KB | 66203 |
-| study | 619 KB | 158448 |
-| all | 251 KB | 64286 |
+| make | 472 KB | 120888 |
+| review | 299 KB | 76486 |
+| plan | 259 KB | 66234 |
+| study | 619 KB | 158480 |
+| all | 251 KB | 64318 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 413102 | 103276 |
+| stable door prefix (cached) | 413104 | 103276 |
 | pack list after it | 462 | 116 |
 
 By size, 93.8 per cent of a call is the stable prefix, which a warm call reads

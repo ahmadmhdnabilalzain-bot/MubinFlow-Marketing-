@@ -169,10 +169,12 @@ next action. Keep surfaces apart; do not add impressions across them.
 - App Store Connect, Play Console, YouTube Studio, TikTok analytics:
   the client's logins; the client's team exports reports; the agent
   reads them.
-- Search Console, GA4 for the web side: read directly where access
-  exists. [tools](../tools.md)
-- The agent briefs and reviews store, video and social work against the
-  term sheet; the owning roles produce it.
+- Search Console, GA4 for the web side: from the exports the client sends;
+  the month report reads Search Console only where a link exists.
+  [tools](../tools.md)
+- The agent briefs and reviews video and social work against the term
+  sheet, and their roles produce it. Store points are advice to the
+  client's team (4vi).
 
 ## Worked mini-example: Rimal Roastery
 

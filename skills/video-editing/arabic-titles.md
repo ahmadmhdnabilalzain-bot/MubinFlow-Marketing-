@@ -1,5 +1,9 @@
 # Arabic and bilingual titles
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read when any title holds Arabic, or Arabic and Latin on one line or
 one screen. Caption wording and subtitle files are in video-production
 captions.md. Output: rows of the title sheet

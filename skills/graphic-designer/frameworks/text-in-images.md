@@ -20,9 +20,9 @@ Copywriter via the Creative Director; this file covers their setting.
    a text share [judgment].
 3. Contrast: body-size text needs at least 4.5:1 against what is behind
    it; large text 3:1 (see the colour framework) [S19702].
-4. Text over photographs needs a stable backing: a solid or gradient
-   scrim of 40 to 60% black or the brand dark, a blurred panel, or a
-   quiet image zone sampled at multiple points [judgment]. Measure the
+4. Text over photographs needs a stable backing: a quiet image zone,
+   or a soft gradient of 40 to 60% black or the brand dark, never a
+   floating plate (4ai), sampled at several points [judgment]. Measure the
    worst point behind the text, not the average.
 5. Size by placement, not taste (pixel values on a 1080 px canvas):
    headline 72 to 120 px; support line 40 to 56 px; legal or footnote
@@ -44,8 +44,8 @@ Disclaimers, licence numbers, terms and "ad" or "sponsored" labels come
 from compliance (see `compliance`). Set them at 24 px or more on a
 1080 px canvas, in a stable contrast pair, and never inside the
 platform overlay zones. Where a regulator requires the text to be
-legible, a 24 px line at 360 px preview is 8 px: check it on a real
-phone before you call it legible.
+legible, a 24 px line at 360 px preview is 8 px: check it at 360 px
+preview before you call it legible.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
@@ -95,7 +95,7 @@ focal point.
 
 - Photograph with a quiet area: place text in the quiet area, no scrim.
   Not a scrim "to be safe", which dulls the photograph.
-- Busy photograph: gradient scrim, or a solid panel in a brand colour.
+- Busy photograph: gradient scrim, or move the text to a quiet area.
   Not a drop shadow alone; shadows fail on mid-tones.
 - Offer or price on a web page: live text over the image. Not burned-in
   text, because it cannot be read aloud or translated.

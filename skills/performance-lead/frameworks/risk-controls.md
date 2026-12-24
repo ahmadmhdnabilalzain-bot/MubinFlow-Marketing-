@@ -26,7 +26,7 @@ more than one day of a stated limit.
    counts only spend made after it is set [S39009]
    ([spend cap rules](../library/l1/api-versions-and-spend-cap.md)).
    Set it at the plan
-   plus a margin, diarise a date to raise it, and read a sudden
+   itself, no margin added, diarise a date to raise it, and read a sudden
    zero-spend alert as a possible cap first.
 2. **Anomaly alerts.** Alert the Performance Lead when any of these
    happen (limits are starting points [judgment]):
@@ -62,8 +62,8 @@ more than one day of a stated limit.
    specialist for flows, and so on. The Performance Lead orders the
    stop (`order-safe-stop` first, then one urgent `stop-rule` escalation
    to the owner), and the channel agent stops or lowers the daily budget
-   and logs it. If the channel agent has not acted within 1 hour in
-   working hours (15 minutes when daily spend is above 200 per cent of
+   and logs it. If the channel agent has not acted within 1 hour
+   (15 minutes when daily spend is above 200 per cent of
    plan), the Performance Lead tells the Managing Director, who decides.
    A stop costs a day; a runaway costs the month. Starting again is a
    release (see the restart classes below).
@@ -95,7 +95,7 @@ allowed to make it. Each row is a step with its owner.
 - Order the containment (you, in the `optimisation-plan` channel and
   by direct message): the covering owner lowers the budget or stops
   the affected campaign. You never stop another role's channel.
-- No reply in 1 hour in working hours, 15 minutes when spend is
+- No reply in 1 hour, 15 minutes when spend is
   above 200 per cent of plan (you): tell the Managing Director, who
   decides.
 - Edit the tag or pixel (the covering owner, as a release item):
@@ -153,8 +153,8 @@ The change log records time, negatives added and the reason.
   shared-budget level.
 - Promotion or peak: temporary caps with an end date, logged.
 - Client card limits: set the platform cap under the card limit.
-- Unattended weekend: alerts routed to a named person with authority to
-  pause, per the hand-off table.
+- Weekend: alerts go to the channel agent, which makes the safe stop at
+  any hour, per the hand-off table.
 
 ## More traps
 

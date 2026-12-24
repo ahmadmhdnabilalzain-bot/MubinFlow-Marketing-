@@ -19,8 +19,9 @@ A changed study file makes this stale: rerun the step. Study hash:
   is never more than two taps away.
   Gate: page-capture. Sites: eng.polene-paris.com, arcteryx.com.
 
-- **nav-family-helper** (navigation): The top menu lists no more than seven
-  product families, with search and a cart control always visible.
+- **nav-family-helper** (navigation): The top menu has three or four links, with
+  any further product families behind a menu button, with search and a cart
+  control always visible.
   Gate: page-capture. Sites: arcteryx.com, unimaticwatches.com.
 
 - **content-cost-shipping-faq** (content): Price and delivery terms, or the

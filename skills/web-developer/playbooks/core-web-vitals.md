@@ -53,8 +53,9 @@ Runtime upkeep (listeners, re-renders, layers) is in
 3. **Pick the weakest vital** and use its decision list below. Do one
    change at a time; re-measure each. Done when the change moves the
    lab number.
-4. **Ship, then wait.** Field data lags 28 days; check Search Console's
-   validation. Done when the report reaches "good" or you have a reason.
+4. **Ship, then wait.** Field data lags 28 days; on our own site check
+   Search Console's validation, on a client's tell them to (4rz). Done when the
+   report reaches "good" or you have a reason.
 
 ## Field gaps
 

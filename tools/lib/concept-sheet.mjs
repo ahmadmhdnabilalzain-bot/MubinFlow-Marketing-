@@ -141,7 +141,7 @@ const FORMAT = ['Write four cards. Each has exactly seven fields, about '
 '- headline, lead: the words on the first screen',
 '- look: colour roles from the kept palette as `#RRGGBB on #RRGGBB`, '
   + 'type, material',
-'- motion: one signature movement',
+'- motion: the four moments of the opening, as asked below',
 '- sectorPattern: one pattern name from the list, a colon, why it fits'];
 
 /** The rivals section: one line each, dated; empty when none. */

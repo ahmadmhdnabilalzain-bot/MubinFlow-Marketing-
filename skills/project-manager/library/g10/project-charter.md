@@ -12,16 +12,16 @@ plan; the plan follows it ([project plan](../../playbooks/project-plan.md)).
 
 - A public-sector project standard (method source only) asks that there is
   continuing business justification, so that benefits can still be realised,
-  and that work no longer justified is stopped [S6503].
-- It asks that closure hands the tracking of benefits to a named owner
-  who accepts it [S6503] [S6504].
-- Its benefits guide says benefits are reassessed through the work,
-  because new ones appear and expectations change, and that once a
-  benefit is triggered the actual figure is tracked against the plan
-  [S6504].
-- It builds the business case in three stages for large projects:
-  outline of the strategy, outline case, full case [S6504]. A
-  marketing project needs one page, not three documents [judgment].
+  and that work no longer justified is stopped [S6503] [unverified].
+- It asks that closure hands the tracking of benefits to a named owner who
+  accepts it [S6503] [S6504] [unverified].
+- Its benefits guide says benefits are reassessed through the work, because
+  new ones appear and expectations change, and that once a benefit is
+  triggered the actual figure is tracked against the plan [S6504]
+  [unverified].
+- It builds the business case in three stages for large projects: outline of
+  the strategy, outline case, full case [S6504] [unverified]. A marketing
+  project needs one page, not three documents [judgment].
 
 ## The one-page charter
 

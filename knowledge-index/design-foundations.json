@@ -206,7 +206,7 @@
   ]},
   {"file":
    "senior-page-review.md",
-   "hash":"a7e433e7fd",
+   "hash":"5f4879dcc3",
    "tags":[
    "pass","page","arabic","phone","sizes","type","order","checks"
   ],"sections":[
@@ -218,7 +218,7 @@
    [51,2,"Interface"],
    [60,2,"Arabic"],
    [70,2,"Sign-off"],
-   [79,2,"Choosing"]
+   [81,2,"Choosing"]
   ]}
  ]},
  {"dir":"fonts","files":[
@@ -510,9 +510,9 @@
   ]},
   {"file":
    "grids-and-widths.md",
-   "hash":"0598eb5690",
+   "hash":"115592fe70",
    "tags":[
-   "columns","card","grids","widths","page","judgment","text","media"
+   "columns","card","grids","widths","judgment","page","text","media"
   ],"sections":[
    [1,1,"Grids, columns and content widths"],
    [12,2,"Columns"],

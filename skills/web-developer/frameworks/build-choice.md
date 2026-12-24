@@ -15,7 +15,7 @@ Pick the first row whose condition is true. [judgment]
 
 1. **Sells products with a basket**: a store platform (Shopify or
    WooCommerce). See the choice below.
-2. **One page or a few pages, changed by us only**: static HTML or a
+2. **One page or a few pages, changed only by a new order**: static HTML or a
    static generator on a CDN host.
 3. **Client staff must edit pages weekly, five to fifty pages**:
    WordPress on a block theme (design in `theme.json`) with few
@@ -109,7 +109,7 @@ justified; ask the SEO specialist for the migration plan first. See
 | WooCommerce | Higher | WordPress upkeep plus extensions | You own security |
 
 Read the table as "option: build, upkeep, risk". Quote no figure: every
-price is held except the two social content packages (4ro, 4vf).
+price is unset (5ca).
 
 ## Shopify or WooCommerce
 

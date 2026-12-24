@@ -7,7 +7,7 @@
 - Built from: `paid-media-plan` v1, `measurement-plan` v2
 - Reviews: `marketing-analyst`: agree, 2027-04-01
 - Sign-off: `performance-lead`, 2027-04-02
-- Release: Nadia Haddad (account manager), 2027-04-03, level 1
+- Release: Layla (client), 2027-04-03, level 1
 
 ## Headline
 Blended efficiency (all revenue over all marketing spend) was 4.40
@@ -103,7 +103,8 @@ needed from Layla: a funded subscription test.
 
 ## Next period
 - April media AED 35,000: Meta AED 17,500 (prospecting down 25%, to
-  AED 10,500), Google AED 17,500 including AED 3,000 for brewing-gear
+  AED 10,500, above the 20% step, so on Layla's release), Google AED 17,500
+  including AED 3,000 for brewing-gear
   Search, TikTok AED 0 (paused as a safe stop; restart is the client's release).
 - Targets: first-order return at or above 2.58 on prospecting, or an
   agreed funded repeat-order test; 3.47 for 10% profit

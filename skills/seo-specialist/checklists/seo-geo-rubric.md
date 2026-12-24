@@ -31,8 +31,8 @@ client's own; ours is "MubinFlow - Marketing" (4sv).
 - 27 Comparison pages. "X vs Y" and "best X in UAE" pages exist where
   buyers search them, objective, in a real HTML table (the gate checks
   the table is HTML; the judge checks the content is fair). Client copy
-  compares categories and never names a rival; a named comparison is an
-  owner question.
+  compares categories and never names a rival; a request for a named one is
+  declined, with the reason.
 - 29 No keyword stuffing. Read the page aloud: a phrase that repeats
   like a chant is broken.
 - 30 No doorway pages. No 200-word stub per area or per variant. The
@@ -108,8 +108,8 @@ approval in the app. Never fake accounts, reviews or comments (73, 58).
 - 92 Citation tests. Buyer prompts are run in assistants and the URLs
   cited instead of the client are recorded in the report.
 - 93 Quarterly refresh. The audit of AI visibility and the refresh of
-  core pages is booked every quarter; the gate on the dated llms files
-  fails a site left over 120 days.
+  core pages is dated within the order; after delivery we keep no watch, and
+  a later refresh is a new order.
 
 ## How a judge records it
 

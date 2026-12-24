@@ -81,7 +81,7 @@ night and rain, read from "Night and wet roads".
 
 - A car is a mirror: its look is its reflections. Light with large
   soft boxes and strip lights, plus a horizon line, not a few points.
-  A single HDRI from Poly Haven (CC0) gives the base [S615]. [judgment]
+  A built sky gives the base; no downloaded HDRI. [judgment]
 - Studio starting point: one large overhead softbox, two long strips at the
   sides (the strips draw the body lines), a dark floor with a
   gradient. Depart when: an outdoor film. Use the sky HDRI plus a
@@ -104,7 +104,7 @@ night and rain, read from "Night and wet roads".
 - Puddle mask: a low-frequency noise through a colour ramp, hard
   threshold. Wet streets stretch light into long vertical streaks;
   keep the camera low (under 1.2 m) and the lights large. [judgment]
-- Neon and signs: emission strength 5 to 50 on a mesh; they light
+- Lit signs: emission strength 5 to 50 on a mesh; they light
   the street in Cycles but add noise; add real lights behind
   the biggest signs. [judgment]
 - Headlight beams in air: a spot light plus world volume scatter or a

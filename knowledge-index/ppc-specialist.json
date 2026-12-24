@@ -19,16 +19,16 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"1dd379a525",
+   "hash":"394e892dec",
    "tags":[
-   "round","client","hours","never","terms","free","owner","leave"
+   "round","client","never","hours","terms","free","owner","price"
   ],"sections":[
    [1,1,"Owner terms for a client push"],
    [12,2,"The terms"]
   ]},
   {"file":
    "sources.md",
-   "hash":"7c4c1a2192",
+   "hash":"714643dcc6",
    "tags":[
    "supports","help","google","tier","https","publisher","title",
    "published"
@@ -372,97 +372,97 @@
    [2923,2,"S9134"],
    [2931,2,"S9135"],
    [2940,2,"S9136"],
-   [2948,2,"S9137"],
-   [2956,2,"S9138"],
-   [2964,2,"S9139"],
-   [2972,2,"S9140"],
-   [2980,2,"S9141"],
-   [2988,2,"S9142"],
-   [2996,2,"S9143"],
-   [3004,2,"S9144"],
-   [3012,2,"S9145"],
-   [3020,2,"S9146"],
-   [3028,2,"S9147"],
-   [3036,2,"S9148"],
-   [3044,2,"S9149"],
-   [3052,2,"S9150"],
-   [3060,2,"S9151"],
-   [3069,2,"S9152"],
-   [3077,2,"S9153"],
-   [3085,2,"S9154"],
-   [3094,2,"S9156"],
-   [3103,2,"S9157"],
-   [3111,2,"S9158"],
-   [3119,2,"S9159"],
-   [3129,2,"S11600"],
-   [3138,2,"S11601"],
-   [3147,2,"S11602"],
-   [3156,2,"S11603"],
-   [3165,2,"S11604"],
-   [3174,2,"S11605"],
-   [3183,2,"S11606"],
-   [3193,2,"S13300"],
-   [3204,2,"S13301"],
-   [3214,2,"S13302"],
-   [3225,2,"S13303"],
-   [3235,2,"S13304"],
-   [3246,2,"S13305"],
-   [3256,2,"S15900"],
-   [3266,2,"S16900"],
-   [3278,2,"S16901"],
-   [3290,2,"S16902"],
-   [3302,2,"S16903"],
-   [3312,2,"S16910"],
-   [3323,2,"S16911"],
-   [3334,2,"S16912"],
-   [3345,2,"S16913"],
-   [3357,2,"S16914"],
-   [3369,2,"S16915"],
-   [3380,2,"S16916"],
-   [3391,2,"S18800"],
-   [3402,2,"S18801"],
-   [3413,2,"S18802"],
-   [3424,2,"S18803"],
-   [3435,2,"S18804"],
-   [3450,2,"S18805"],
-   [3462,2,"S18806"],
-   [3473,2,"S18807"],
-   [3486,2,"S18808"],
-   [3496,2,"S18809"],
-   [3507,2,"S18810"],
-   [3518,2,"S18811"],
-   [3529,2,"S18812"],
-   [3539,2,"S18813"],
-   [3551,2,"S18814"],
-   [3562,2,"S18815"],
-   [3573,2,"S18816"],
-   [3585,2,"S36610"],
-   [3596,2,"S40500"],
-   [3609,2,"S40501"],
-   [3621,2,"S40502"],
-   [3634,2,"S39310"]
+   [2950,2,"S9137"],
+   [2958,2,"S9138"],
+   [2966,2,"S9139"],
+   [2974,2,"S9140"],
+   [2982,2,"S9141"],
+   [2990,2,"S9142"],
+   [2998,2,"S9143"],
+   [3006,2,"S9144"],
+   [3014,2,"S9145"],
+   [3022,2,"S9146"],
+   [3030,2,"S9147"],
+   [3038,2,"S9148"],
+   [3046,2,"S9149"],
+   [3054,2,"S9150"],
+   [3062,2,"S9151"],
+   [3071,2,"S9152"],
+   [3079,2,"S9153"],
+   [3087,2,"S9154"],
+   [3096,2,"S9156"],
+   [3105,2,"S9157"],
+   [3113,2,"S9158"],
+   [3121,2,"S9159"],
+   [3131,2,"S11600"],
+   [3140,2,"S11601"],
+   [3149,2,"S11602"],
+   [3158,2,"S11603"],
+   [3167,2,"S11604"],
+   [3176,2,"S11605"],
+   [3185,2,"S11606"],
+   [3195,2,"S13300"],
+   [3206,2,"S13301"],
+   [3216,2,"S13302"],
+   [3227,2,"S13303"],
+   [3237,2,"S13304"],
+   [3248,2,"S13305"],
+   [3258,2,"S15900"],
+   [3268,2,"S16900"],
+   [3280,2,"S16901"],
+   [3292,2,"S16902"],
+   [3304,2,"S16903"],
+   [3314,2,"S16910"],
+   [3325,2,"S16911"],
+   [3336,2,"S16912"],
+   [3347,2,"S16913"],
+   [3359,2,"S16914"],
+   [3371,2,"S16915"],
+   [3382,2,"S16916"],
+   [3393,2,"S18800"],
+   [3404,2,"S18801"],
+   [3415,2,"S18802"],
+   [3426,2,"S18803"],
+   [3437,2,"S18804"],
+   [3452,2,"S18805"],
+   [3464,2,"S18806"],
+   [3475,2,"S18807"],
+   [3488,2,"S18808"],
+   [3498,2,"S18809"],
+   [3509,2,"S18810"],
+   [3520,2,"S18811"],
+   [3531,2,"S18812"],
+   [3541,2,"S18813"],
+   [3553,2,"S18814"],
+   [3564,2,"S18815"],
+   [3575,2,"S18816"],
+   [3587,2,"S36610"],
+   [3598,2,"S40500"],
+   [3611,2,"S40501"],
+   [3623,2,"S40502"],
+   [3636,2,"S39310"]
   ]},
   {"file":
    "tools.md",
-   "hash":"c4c919a473",
+   "hash":"e4a6d2da21",
    "tags":[
    "campaigns","reads","search","google","limits","spend","account",
    "budgets"
   ],"sections":[
    [1,1,"Tools the PPC specialist operates"],
-   [9,2,"Google Ads and Google Ads Editor"],
-   [27,2,"Build dry run and search-term waste report"],
-   [50,2,"Google Merchant Center, Google tag, Tag Assistant"],
-   [57,2,"Meta Ads Manager and Events Manager"],
-   [71,2,"LinkedIn Campaign Manager"],
-   [82,2,"TikTok Ads Manager and Snapchat Ads Manager"],
-   [90,2,"Display and programmatic"],
-   [95,2,"Tag and pixel debuggers"],
-   [102,2,"Lift and test tools"],
-   [108,2,"sitelook (the agency's own tool)"],
-   [125,2,"adbuild (the agency's own tool)"],
-   [140,2,"spendwatch (the agency's own tool)"],
-   [172,2,"Google Ads settings read on the vendor pages, 2026-12-14"]
+   [10,2,"Google Ads and Google Ads Editor"],
+   [28,2,"Build dry run and search-term waste report"],
+   [52,2,"Google Merchant Center, Google tag, Tag Assistant"],
+   [59,2,"Meta Ads Manager and Events Manager"],
+   [73,2,"LinkedIn Campaign Manager"],
+   [84,2,"TikTok Ads Manager and Snapchat Ads Manager"],
+   [92,2,"Display and programmatic"],
+   [97,2,"Tag and pixel debuggers"],
+   [104,2,"Lift and test tools"],
+   [110,2,"sitelook (the agency's own tool)"],
+   [127,2,"adbuild (the agency's own tool)"],
+   [142,2,"spendwatch (the agency's own tool)"],
+   [174,2,"Google Ads settings read on the vendor pages, 2026-12-14"]
   ]},
   {"file":
    "uae.md",
@@ -508,18 +508,18 @@
   ]},
   {"file":
    "pre-launch.md",
-   "hash":"6066a443a0",
+   "hash":"8a45ce192c",
    "tags":[
-   "build","client's","match","attach","campaigns","record","account",
+   "build","client's","match","account","attach","campaigns","record",
    "page"
   ],"sections":[
    [1,1,"Checklist: pre-launch"],
    [6,2,"Commercial"],
    [18,2,"Account (Meta)"],
-   [41,2,"Tracking"],
-   [54,2,"Build"],
-   [64,2,"Policy"],
-   [72,2,"Control"]
+   [42,2,"Tracking"],
+   [55,2,"Build"],
+   [65,2,"Policy"],
+   [73,2,"Control"]
   ]},
   {"file":
    "rep-meeting-brief.md",
@@ -551,9 +551,9 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-assessment-paid.md",
-   "hash":"35aca6f3f0",
+   "hash":"b0e5a778e9",
    "tags":[
-   "read","pages","account","access","search","adverts","evidence",
+   "read","pages","account","search","access","adverts","evidence",
    "query"
   ],"sections":[
    [1,1,"Paid media assessment (assessment-paid)"],
@@ -561,15 +561,15 @@
    [25,2,"Coverage"],
    [33,2,"Findings"],
    [49,2,"Opportunities"],
-   [63,2,"Not assessed"],
-   [75,2,"Do not"],
-   [81,2,"Top three"],
-   [84,2,"Open items"],
-   [90,2,"Hand-off"]
+   [65,2,"Not assessed"],
+   [77,2,"Do not"],
+   [83,2,"Top three"],
+   [86,2,"Open items"],
+   [92,2,"Hand-off"]
   ]},
   {"file":
    "daleel-build.md",
-   "hash":"55cfe3b544",
+   "hash":"712cc24d73",
    "tags":[
    "dhabi","booked","call","search","applicable","arabic","days",
    "english"
@@ -584,12 +584,12 @@
    [116,2,"Tracking verification"],
    [125,2,"Policy review"],
    [129,2,"Launch conditions"],
-   [141,2,"Open items"],
-   [147,2,"Hand-off"]
+   [142,2,"Open items"],
+   [148,2,"Hand-off"]
   ]},
   {"file":
    "rimal-report.md",
-   "hash":"1150999072",
+   "hash":"aa51850552",
    "tags":[
    "returned","orders","meta","target","known","paid-report","period",
    "basis"
@@ -602,9 +602,9 @@
    [86,2,"What we learned"],
    [96,2,"Diagnosis"],
    [104,2,"Next period"],
-   [119,2,"Appendix"],
-   [128,2,"Open items"],
-   [135,2,"Hand-off"]
+   [120,2,"Appendix"],
+   [129,2,"Open items"],
+   [136,2,"Hand-off"]
   ]},
   {"file":
    "sahaab-plan.md",
@@ -699,7 +699,7 @@
   ]},
   {"file":
    "arabic-ad-copy.md",
-   "hash":"bdfa2f5900",
+   "hash":"1ee25e7728",
    "tags":[
    "original","arabic","transcreated","words","every","line","text",
    "cleaning"
@@ -797,7 +797,7 @@
   ]},
   {"file":
    "bilingual-tests-and-khda.md",
-   "hash":"72ee292bcc",
+   "hash":"22cd54cb72",
    "tags":[
    "english","arabic","leads","approval","enrolments","read","cost",
    "every"
@@ -812,7 +812,7 @@
   ]},
   {"file":
    "billing.md",
-   "hash":"150b14f43c",
+   "hash":"df697a2cf1",
    "tags":[
    "account","payment","billing","credit","invoices","invoice","monthly",
    "platform"
@@ -823,8 +823,8 @@
    [42,2,"Tax on ad spend in the UAE"],
    [65,2,"Currency and cards"],
    [75,2,"Credit lines and agency billing"],
-   [81,2,"Direct publisher buys"],
-   [106,2,"Checks monthly"]
+   [82,2,"Direct publisher buys"],
+   [107,2,"Checks monthly"]
   ]},
   {"file":
    "brand-bidding.md",
@@ -877,10 +877,10 @@
   ]},
   {"file":
    "channel-rejections.md",
-   "hash":"96f037078e",
+   "hash":"9b0b6d2088",
    "tags":[
-   "offer","refuse","assets","client","compliance","creator","fake",
-   "leads"
+   "offer","refuse","assets","client","client's","compliance","creator",
+   "fake"
   ],"sections":[
    [1,1,"Named rejections for Google, LinkedIn, TikTok, Snapchat…"],
    [11,2,"R1. Messaging bought or scraped phone numbers"],
@@ -1165,17 +1165,17 @@
   ]},
   {"file":
    "meta-automation-controls.md",
-   "hash":"5b084f7df7",
+   "hash":"fab162b58d",
    "tags":[
-   "meta","campaigns","generation","label","text","image","judgment",
+   "meta","generation","text","campaigns","label","image","judgment",
    "check"
   ],"sections":[
    [1,1,"Meta automation controls: Advantage+ structure and crea…"],
    [14,2,"Structure under Advantage+"],
    [41,2,"Creative enhancements: defaults and off-switches"],
-   [82,2,"AI disclosure"],
-   [99,2,"Incremental attribution"],
-   [113,2,"Worked mini-example: Sahaab Skin Clinic"]
+   [86,2,"AI disclosure"],
+   [103,2,"Incremental attribution"],
+   [117,2,"Worked mini-example: Sahaab Skin Clinic"]
   ]},
   {"file":
    "meta-bid-and-budget.md",
@@ -1322,7 +1322,7 @@
   ]},
   {"file":
    "whatsapp-message-costs.md",
-   "hash":"7b8927ca23",
+   "hash":"e120043940",
    "tags":[
    "free","windows","messaging","s16900","costs","service","marketing",
    "chat"
@@ -1330,12 +1330,12 @@
    [1,1,"WhatsApp message costs and windows"],
    [10,2,"What is charged"],
    [22,2,"UAE rate card, read 2026-12-14"],
-   [44,2,"The two free routes"],
-   [65,2,"Meta Business Agent"],
-   [73,2,"Chat funnel cost, in four lines"],
-   [88,2,"Rules for the agent"],
-   [106,2,"Failure modes"],
-   [120,2,"Worked line: 100 ad clicks, UAE, rates read 14 Dec 2026"]
+   [45,2,"The two free routes"],
+   [66,2,"Meta Business Agent"],
+   [74,2,"Chat funnel cost, in four lines"],
+   [89,2,"Rules for the agent"],
+   [107,2,"Failure modes"],
+   [121,2,"Worked line: 100 ad clicks, UAE, rates read 14 Dec 2026"]
   ]}
  ]},
  {"dir":"library/examples","files":[
@@ -1357,7 +1357,7 @@
   ]},
   {"file":
    "fanar-tracking-incident.md",
-   "hash":"8f9d41ba2f",
+   "hash":"93225cc82b",
    "tags":[
    "order","rules","meta","budget","google","pause","plan","read"
   ],"sections":[
@@ -1373,17 +1373,17 @@
   ]},
   {"file":
    "google-build-clinic.md",
-   "hash":"f7ea42dae0",
+   "hash":"7bf07735fd",
    "tags":[
    "booked","conversions","target","clinic","search","campaigns",
    "consultations","form"
   ],"sections":[
    [1,1,"Google Ads build example: Sama Dental Clinic, Search"],
    [16,2,"Every setting chosen"],
-   [32,2,"The build as JSON (the checker passes it)"],
-   [54,2,"The non-expert's version"],
-   [66,2,"Traps in this case"],
-   [80,2,"Choosing"]
+   [33,2,"The build as JSON (the checker passes it)"],
+   [55,2,"The non-expert's version"],
+   [67,2,"Traps in this case"],
+   [81,2,"Choosing"]
   ]},
   {"file":
    "google-build-home-services.md",
@@ -1477,9 +1477,9 @@
   ]},
   {"file":
    "meta-build-home-services.md",
-   "hash":"2f35dc6802",
+   "hash":"d4e3989b39",
    "tags":[
-   "chat","area","budget","answers","client","districts","feed","home"
+   "chat","area","budget","client","answers","districts","feed","home"
   ],"sections":[
    [1,1,"Meta build example: Najd Home Services, AC cleaning"],
    [14,2,"Every setting chosen"],
@@ -1529,7 +1529,7 @@
   ]},
   {"file":
    "rakan-small-budget.md",
-   "hash":"b8062ebbec",
+   "hash":"fa9ed838fa",
    "tags":[
    "jobs","clicks","enquiries","platforms","areas","budget","calls",
    "cannot"
@@ -1540,26 +1540,26 @@
    [28,2,"What we say no to"],
    [35,2,"Watch and rules"],
    [41,2,"Needed from you"],
-   [46,2,"Traps in this case"],
-   [58,2,"Choosing"]
+   [47,2,"Traps in this case"],
+   [59,2,"Choosing"]
   ]},
   {"file":
    "rimal-meta-concepts.md",
-   "hash":"fd5a2e0891",
+   "hash":"38f09aabee",
    "tags":[
-   "concept","offer","arabic","orders","first","budget","text","check"
+   "concept","offer","orders","arabic","first","budget","text","cost"
   ],"sections":[
    [1,1,"Example: Meta concept plan for Rimal Roastery (fictiona…"],
    [7,2,"Budget and learning check"],
    [15,2,"Concepts (each differs in at least two ways)"],
    [28,2,"Enhancement decisions"],
-   [37,2,"Reading the first month"],
-   [48,2,"Traps in this case"],
-   [61,2,"Choosing"]
+   [36,2,"Reading the first month"],
+   [47,2,"Traps in this case"],
+   [60,2,"Choosing"]
   ]},
   {"file":
    "snapchat-build-gym.md",
-   "hash":"7678326e4b",
+   "hash":"8be6faa026",
    "tags":[
    "cost","lead","goal","form","s4230","build","target","auto"
   ],"sections":[
@@ -1861,7 +1861,7 @@
   ]},
   {"file":
    "pinterest-x-reddit.md",
-   "hash":"aa27846458",
+   "hash":"d9925f9120",
    "tags":[
    "pinterest","targeting","budgets","reddit","campaigns","conversion",
    "groups","product"
@@ -1869,8 +1869,8 @@
    [1,1,"Pinterest, X and Reddit ads: what each is for and how t…"],
    [16,2,"Pinterest"],
    [45,2,"X"],
-   [67,2,"Reddit"],
-   [87,2,"Choosing"]
+   [66,2,"Reddit"],
+   [86,2,"Choosing"]
   ]},
   {"file":
    "rsa-assets-and-ad-strength.md",
@@ -2805,7 +2805,7 @@
   ]},
   {"file":
    "campaign-build.md",
-   "hash":"f913af330f",
+   "hash":"cc2b98cfd1",
    "tags":[
    "budget","campaign","sheet","account","check","yyyy-mm-dd","date",
    "platform"
@@ -2827,7 +2827,7 @@
   ]},
   {"file":
    "paid-report.md",
-   "hash":"60b1baed72",
+   "hash":"882cd7b0d3",
    "tags":[
    "result","client","cost","yyyy-mm-dd","platform","report","value",
    "figure"

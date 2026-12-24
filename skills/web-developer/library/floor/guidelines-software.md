@@ -11,7 +11,8 @@ A changed study file makes this stale: rerun the step. Study hash:
 
 - **software-product-in-first-screen** (imagery): The first screen shows the
   real product with believable sample content, cropped so it still reads on a
-  phone, or a film of it with real figures only.
+  phone, or a generated or supplied picture of the mechanism with real figures
+  set on it.
   Gate: picture. Sites: granola.ai, baseten.co, linear.app.
 
 - **software-working-action** (interaction): The first action does some work: a

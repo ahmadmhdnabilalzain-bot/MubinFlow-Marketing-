@@ -32,7 +32,7 @@ specification, and the font and asset list (`font-governance.md`).
      [FontForge](tools-fontforge.md)
    - Screens, kits, templates:
      [Figma](tools-figma-depth.md) or
-     [Canva](tools-canva-depth.md)
+     [Canva](tools-canva-depth.md), only if the client builds them
    - Batch resize and colour conversion: ImageMagick (`tools.md`)
    Done when no step names a paid tool without "needs the owner".
 3. Install and version-check each tool before use

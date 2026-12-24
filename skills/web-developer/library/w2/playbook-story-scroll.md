@@ -7,8 +7,8 @@ page whose job is a form or a price list: a story slows those.
 
 Trigger: a brief naming a launch or a hero product, with a story that
 has a beginning, a middle and a thing to buy or book.
-Inputs: the brief, brand files from the `graphic-designer`, Arabic and
-English copy, product images or a 3D model, the call to action and
+Inputs: the brief, brand files from the `graphic-designer`, copy in the
+chosen languages, product images or a 3D model, the call to action and
 its destination, the reports in
 [scroll and frame budgets](../../frameworks/scroll-and-frame-budgets.md).
 Output: a `landing-page-build`, a `qa-report`, and the motion spec.
@@ -29,7 +29,7 @@ stories with plain content between. [judgment]
 
 ## 2. Content first, in HTML, in order
 
-Write the page as plain sections with real text, Arabic and English,
+Write the page as plain sections with real text, in each chosen language,
 before any motion. Done when the page, with CSS and script off, reads
 as a complete page and every claim, price, phone and button is text.
 The scene is never the only carrier of a fact. See

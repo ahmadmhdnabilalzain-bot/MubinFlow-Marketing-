@@ -75,7 +75,7 @@ Key: Gatus (YAML in git); Uptime Kuma is a GUI with a data folder. File:
 library/m4/status-uptime.md.
 
 ### QM453 [selection]
-Q: Per-client public status pages on the client's domain in an hour.
+Q: Public status pages, one per own service on its own domain, in an hour.
 Which tool?
 Key: Uptime Kuma (status pages mapped to domains); Gatus is not built
 for that. File: library/m4/status-uptime.md.

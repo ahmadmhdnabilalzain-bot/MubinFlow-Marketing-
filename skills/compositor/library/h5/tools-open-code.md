@@ -76,8 +76,8 @@ ComfyUI runs inpainting, upscaling and depth models in a node graph.
 - Fits a draft or a one-off measure: FFmpeg or Python here. Not the
   deliverable.
 - Fits a batch of many stills: Python and OpenCV. Not by hand.
-- Fits a tricky removal: a model through ComfyUI, with the licence
-  checked. Not for text or faces.
+- Fits a tricky removal: a Nano Banana 3
+  edit; no other model. Not for text or faces.
 - Does not fit: a hero matte or a shot with long hair; use a matting
   service or change the shot.
 - The commands are what the tool's manual gives, not standards.

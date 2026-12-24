@@ -1,5 +1,9 @@
 # Worked decisions
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Ten decisions in the form a senior media director makes them: the
 situation as the agent holds it, the options, the senior choice and
 why, and what a junior would have done. All clients are fictional.
@@ -99,10 +103,8 @@ Junior: accepts because the transcript matches.
 Situation: the client wants the founder's voice, from a public
 interview clip.
 Options: clone from the clip; ask the founder; use a library voice.
-Senior: do not clone. A public clip is not consent; the consent forms
-are in the video-production pack and cloning is a paid step. Use a
-library voice chosen from free previews and ask the founder for
-consent in writing.
+Senior: do not clone. No real person's voice is cloned, consent or not.
+Use a library voice.
 Junior: clones and spends an attempt.
 
 ## 10. The third attempt

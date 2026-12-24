@@ -20,7 +20,7 @@ benchmarks. Method: [build playbook](../../playbooks/meta-campaign-build.md).
 - Audience: Advantage+, suggestion: past customers.
 - Exclusions: customers cleaned in 6 months (acquisition).
 - Age, gender: 18+, all (the decider varies).
-- Language: open; one Arabic ad, one English ad (bilingual).
+- Language: the client chose Arabic and English; one ad each.
 - Placements: Advantage+; 9:16 demo reel, 4:5 (no result claims).
 - Schedule: daily budget; ads run all day (chats answered 07:00 to 21:00).
 - Creative: 4: summer filter, van arrival, price card, checklist.

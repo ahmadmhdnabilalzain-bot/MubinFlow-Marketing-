@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10 (Blender 5.3).
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 Read for: removing a background, isolating a subject, garbage
 mattes, edge repair. The engine does not build a local grade or a
 `fix` step (engine-support.md), so a key is a separate compositor job

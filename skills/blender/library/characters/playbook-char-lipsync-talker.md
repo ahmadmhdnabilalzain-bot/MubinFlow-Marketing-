@@ -27,7 +27,8 @@ do not (LEDGER 4gx).
 ## Trigger
 
 An approved script (one voice, under 45 seconds), the language, a
-character and a voice choice. Refuse a cloned voice without the
+character and a voice choice. Refuse a cloned voice; no real person's voice is
+cloned, even with the
 speaker's consent, a real person's face, and any claim the client
 has not confirmed.
 

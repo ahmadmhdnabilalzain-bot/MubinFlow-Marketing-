@@ -81,13 +81,9 @@ in the motion-design pack for the method).
 
 ## Routes when a model is the cause
 
-If the same fault returns on the second attempt, the model is the
-cause, not the wording (second-attempt.md): change the model or the
-route. Examples: label melts in Happy Wan, try Muse Video 2.0 from the
-same still, or composite the cut-out (M3); liquid flickers in Happy
-Wan, try Muse Video 2.0 or a shorter shot; Muse Video 2.0 cannot hold
-a first and last frame, use Happy Wan with a last frame when a clean
-reveal is needed (choosing-models.md).
+If the same fault returns on the second attempt, do not fall back to
+a second film model that nobody asked for. The coded road: one remake,
+two rewrites, then another shot, or composite the cut-out (M3).
 
 ## The line plan: what a plan names
 

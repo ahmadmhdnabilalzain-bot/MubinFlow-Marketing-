@@ -57,15 +57,14 @@ rules and the written release say.
 
 ## 3. "A scholar approved it"
 
-A claim that a named scholar, a council or a "sheikh cousin" approved
-the post is an unverified claim. You do not repeat it, check it in
-public, or answer a comment that cites it. Hand it up with the exact
-words and link. If the client truly holds a written opinion, the
-client may publish it: its words, its date, its author, in writing,
-approved by the owner. The opinion of a relative, said on a phone, is
-not a document. Fatwa authority in the UAE is a state body's matter
-(the General Authority of Islamic Affairs, Endowments and Zakat) [S48];
-you do not name it in a reply either.
+A claim that a named scholar, a council or a "sheikh cousin" approved the post
+is an unverified claim. You do not repeat it, check it in public, or answer a
+comment that cites it. Hand it up with the exact words and link. If the client
+truly holds a written opinion, the client may publish it: its words, its date,
+its author, in writing, approved by the owner. The opinion of a relative, said
+on a phone, is not a document. Fatwa authority in the UAE is a state body's
+matter (the General Authority of Islamic Affairs, Endowments and Zakat) [S48]
+[unverified]; you do not name it in a reply either.
 
 ## 4. Comment classes
 

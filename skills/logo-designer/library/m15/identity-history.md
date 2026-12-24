@@ -35,10 +35,9 @@ below ends in a decision.
    Mobil, Chase, PBS and others [S11412][S19114]. Decision: a big institution
    can carry a plain mark only because the system around it is large.
    A small client with a plain mark and no system has a template.
-4. The consultancy. Wolff Olins began in London in 1965 as a
-   consultancy that specialises in corporate identity [S11413][S19115].
-   Decision: sell the thinking before the drawing; the pack's
-   positioning file does that
+4. The consultancy. Wolff Olins began in London in 1965 as a consultancy that
+   specialises in corporate identity [S11413]. Decision: sell the thinking
+   before the drawing; the pack's positioning file does that
    ([positioning](../j6/positioning-for-designers.md)).
 5. State and heritage emblems. The UAE emblem was adopted on 9
    December 1973 and modified in 2008 [S11406][S19109]; see
@@ -70,7 +69,7 @@ Add the lineage when a challenge arrives
 
 ## Choosing
 
-- One precedent, one decision: fits a client meeting; does not fit a
+- One precedent, one decision: fits a note to the client; does not fit a
   case-study write-up, which needs primary sources.
 - Lineage note in a challenge reply: fits a mark accused of copying;
   does not fit one with a real look-alike (apply the screen).

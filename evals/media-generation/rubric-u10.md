@@ -18,4 +18,4 @@ Criteria: As G2 for two odd parts of five; pace measured; one named change
 each.
 
 Senior tells: Same settings restored; join continuity fields; whole-series re-
-read only as the operator's option.
+read only as a listed option.

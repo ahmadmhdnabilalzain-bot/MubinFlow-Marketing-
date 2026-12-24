@@ -136,9 +136,8 @@ their own rules: ask at intake.
 
 - Target size: WCAG 2.2 AA (2.5.8) asks less than we do [S15715]. Ours, on a
   phone: 44 by 44 px for anything tapped, 48 for the main action; only a
-  link inside a running sentence is exempt. The 44 px used here for the main
-  action
-  is the agency's own bar [judgment].
+  link inside a running sentence is exempt. The 48 px for the main action is
+  our own bar [judgment].
 - Accessible authentication (3.3.8, AA): no step of sign-in may rely on a
   cognitive function test (remembering a password, solving a puzzle)
   unless an alternative exists, or a mechanism assists, or the test is

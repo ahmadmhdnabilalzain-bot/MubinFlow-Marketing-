@@ -94,10 +94,10 @@ make.
 17. **Record a stated budget as the client's own figure.** Pricing is
    parked (4qq, 4qy): the brief quotes no price. Done when the brief
    shows the client's figure and no price of ours.
-18. **Order the client's questions:** scope and what is being made
-   come first, then formats, then audience, then dates. Straight
-   questions (4gj), one each. Done when no question asks for
-   something an earlier answer settles.
+18. **Ask only what the work needs,** in open talk that follows the
+   client (5by). Where still open,
+   scope and what is being made come first; one straight question at a
+   time (4gj). Done when no question asks what an earlier answer settles.
 19. **Recommend each format with its reason** in the routes. Done when
    every route names its formats, each with a reason.
 20. **Run the pre-handoff list** ([pre-handoff](

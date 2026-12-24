@@ -162,7 +162,7 @@ small and far is hard [S817].
   the compositor (a near and a far focus) rather than closing the
   aperture, which loses the macro look.
 - **Surface detail** (brushed metal, grain, leather): real height
-  from a displacement or bump map from CC0 sets (`repos-b4.md`); the
+  from a displacement or bump map we build; the
   texture must be 4K for a close frame; check the memory
   (`render-engines-and-cost.md`, out of memory).
 - **Trap**: depth of field from the camera is expensive in noise;
