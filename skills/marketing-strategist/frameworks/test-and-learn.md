@@ -50,7 +50,7 @@ tests [S19603]:
   30,400 in total.
 - Rimal's case (2.5 per cent, 20 per cent relative lift): sigma = 0.156,
   delta = 0.005, so n is about 62,400 in total by this rule. The
-  16,800 per arm above comes from the measurement pack's own settings;
+  16,800 per arm below comes from the measurement pack's own settings;
   state which settings you used.
 - Analyse only the users who could see the change (those who reached
   checkout, for a checkout change); others add noise [S19603].

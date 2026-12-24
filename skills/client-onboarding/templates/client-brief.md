@@ -141,7 +141,7 @@ one of: stated | observed | assumed.
   from the client's material), the reason in one plain line, and
   for the client's own, quality and right to use checked (passed, failed
   or "Not known:"). We sell no shoots: never choose one. A reshoot is
-  never in the two revision rounds.
+  never in a free round.
 - Optional: reputation, what customers and reviews say, good and bad.
 - Optional: strategic priorities for the year (a list).
 - Optional: claims the client forbids, each with the reason (a list).

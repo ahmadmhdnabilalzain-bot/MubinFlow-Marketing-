@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"94030541d3",
+   "hash":"21c42ed0b3",
    "tags":[
    "reading","event","test","reports","tracking","intervals","rate",
    "reached"
@@ -40,7 +40,7 @@
   ]},
   {"file":
    "benchmarks.md",
-   "hash":"2315a2353e",
+   "hash":"893455fe91",
    "tags":[
    "benchmarks","weeks","baseline","date","definition","client","lines",
    "range"
@@ -52,11 +52,11 @@
    [54,2,"Ranges: what this pack gives"],
    [70,2,"How to cite a benchmark"],
    [86,2,"Worked example: reading a market-size benchmark"],
-   [107,2,"Building the client's own baseline"],
-   [133,2,"Survey figures: a worked caution"],
-   [144,2,"Choosing"],
-   [157,2,"What to say to a client who insists"],
-   [164,2,"Failure modes"]
+   [108,2,"Building the client's own baseline"],
+   [134,2,"Survey figures: a worked caution"],
+   [145,2,"Choosing"],
+   [158,2,"What to say to a client who insists"],
+   [165,2,"Failure modes"]
   ]},
   {"file":
    "choosing-a-method.md",
@@ -87,7 +87,7 @@
   ]},
   {"file":
    "consent-and-privacy.md",
-   "hash":"3bf93e277e",
+   "hash":"2a453ea2e0",
    "tags":[
    "consent","tracking","data","page","identifiers","judgment",
    "measurement","read"
@@ -159,7 +159,7 @@
   ]},
   {"file":
    "first-party-data-stack.md",
-   "hash":"44cff51165",
+   "hash":"0b9415a519",
    "tags":[
    "data","lists","customer","events","google","lines","match","records"
   ],"sections":[
@@ -354,7 +354,7 @@
   ]},
   {"file":
    "google-ads-upload-errors.md",
-   "hash":"457da7f94a",
+   "hash":"807926cadb",
    "tags":[
    "click","data","upload","conversion","action","events","hours",
    "errors"
@@ -411,7 +411,7 @@
   ]},
   {"file":
    "gtm-server-side.md",
-   "hash":"eba18711af",
+   "hash":"1665f97f29",
    "tags":[
    "server","event","client","tagging","preview","container","google",
    "bill"
@@ -421,10 +421,10 @@
    [18,2,"Decision"],
    [42,2,"How it works"],
    [57,2,"Hosting and cost"],
-   [81,2,"Domain and cookies"],
-   [97,2,"Clients, tags and transformations"],
-   [114,2,"Preview and release"],
-   [124,2,"Quality gate"],
+   [80,2,"Domain and cookies"],
+   [96,2,"Clients, tags and transformations"],
+   [113,2,"Preview and release"],
+   [123,2,"Quality gate"],
    [134,2,"Failure modes"],
    [144,2,"Read again on 2026-12-14"],
    [164,2,"Choosing"],
@@ -453,7 +453,7 @@
   ]},
   {"file":
    "incrementality.md",
-   "hash":"3ac8d6a520",
+   "hash":"2d54f1a796",
    "tags":[
    "test","conversions","lift","control","incremental","holdout",
    "percent","spend"
@@ -567,7 +567,7 @@
   ]},
   {"file":
    "ltv-and-cac-uncertainty.md",
-   "hash":"473d5fece7",
+   "hash":"7fe26a9db3",
    "tags":[
    "monthly","customers","percent","spend","churn","cost","cohorts",
    "discounting"
@@ -585,10 +585,10 @@
   ]},
   {"file":
    "naming-conventions.md",
-   "hash":"09b99d88fb",
+   "hash":"116c0754a6",
    "tags":[
    "names","campaigns","fields","lines","client","list","language",
-   "creative"
+   "pattern"
   ],"sections":[
    [1,1,"Naming conventions"],
    [10,2,"Map"],
@@ -693,10 +693,10 @@
   ]},
   {"file":
    "replay-and-heatmap-consent.md",
-   "hash":"38a4725d2b",
+   "hash":"1e18345ac2",
    "tags":[
    "mask","consent","page","recordings","settings","clarity","data",
-   "judgment"
+   "client"
   ],"sections":[
    [1,1,"Heatmap and session-recording: consent patterns"],
    [11,2,"What these tools collect"],
@@ -709,21 +709,21 @@
   ]},
   {"file":
    "reporting-cadence.md",
-   "hash":"8416779f69",
+   "hash":"b2713fb84e",
    "tags":[
-   "reporting","daily","monthly","weekly","days","lead","lines","client"
+   "reporting","daily","monthly","weekly","days","lead","lines","against"
   ],"sections":[
    [1,1,"Reporting cadence"],
    [14,2,"Map"],
    [25,2,"Principle"],
    [32,2,"Daily (analyst and channel specialist; ten minutes)"],
    [48,2,"Weekly (analyst, channel specialist, performance lead; …"],
-   [66,2,"Monthly (analyst, performance lead, account manager; cl…"],
+   [66,2,"Monthly (analyst, performance lead, account manager)"],
    [82,2,"Quarterly (strategist, performance lead, managing direc…"],
-   [100,2,"Seasonality rule"],
-   [108,2,"Report design rules"],
-   [119,2,"Failure modes"],
-   [132,2,"What the numbers can bear, read 2026-12-14"]
+   [99,2,"Seasonality rule"],
+   [107,2,"Report design rules"],
+   [118,2,"Failure modes"],
+   [131,2,"What the numbers can bear, read 2026-12-14"]
   ]},
   {"file":
    "server-side-and-dedup.md",
@@ -1354,7 +1354,7 @@
   ]},
   {"file":
    "tracking-build-shop.md",
-   "hash":"a53e9da731",
+   "hash":"d10d061b72",
    "tags":[
    "events","order","true","consent","days","page","server","checkout"
   ],"sections":[
@@ -1362,11 +1362,11 @@
    [5,2,"The business"],
    [10,2,"Decisions the numbers serve"],
    [16,2,"Events"],
-   [25,2,"Choices and why"],
-   [35,2,"Settings read 2026-12-14"],
-   [51,2,"Choosing"],
-   [60,2,"Plan and checker"],
-   [121,2,"Non-expert version"]
+   [26,2,"Choices and why"],
+   [36,2,"Settings read 2026-12-14"],
+   [52,2,"Choosing"],
+   [61,2,"Plan and checker"],
+   [122,2,"Non-expert version"]
   ]}
  ]},
  {"dir":"playbooks","files":[

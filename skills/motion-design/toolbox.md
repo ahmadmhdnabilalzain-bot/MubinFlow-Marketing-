@@ -136,7 +136,8 @@ Proof: proved here (rendered, frames looked at), in part, not proved.
 
 ### Canvas 2D, SVG, WebGL with GLSL [S65]
 - Best at: paths and shader transitions for lettering and figures, seeded
-  and frame-pure; no licence. No particles or backgrounds (lettering only).
+  and frame-pure; no licence. Particles only over a real picture; no
+  background picture (plain gradients and wipes are layout).
 - Cannot: blur or tone by itself; needs a host or a capture loop.
 - Arabic: canvas and SVG text correct; WebGL via a texture.
 - Speed: 19 s (HyperFrames) or 21 s (own loop) for 120 frames.
@@ -169,10 +170,10 @@ Proof: proved here (rendered, frames looked at), in part, not proved.
 - Licence: GPL build here (see the licence traps); editly MIT. Proof:
   both proved.
 
-### Blender: see the studio's 3D guide
+### Blender: see the blender pack
 Photoreal 3D with real simulation (falling, pouring, collisions), depth
-of field and motion blur is the job of Blender, proved by another unit.
-Do not install it from here; read that guide first. Not proved here.
+of field and motion blur is the job of Blender: read the
+[blender](../blender/SKILL.md) pack. Not proved here.
 
 ### Claude Motion: not a tool the agent drives (verified first-party)
 - What it is: Anthropic's beta feature, announced 8 October 2026, in the
@@ -207,11 +208,11 @@ Do not install it from here; read that guide first. Not proved here.
    tool, capture cut in FFmpeg (interface-animation.md).
 6. **Templated series**: HyperFrames variables and `--batch`; check every
    variant for overflow in both languages.
-7. **3D**: three inside HyperFrames (proved); Blender per the 3D guide.
+7. **3D**: three inside HyperFrames (proved); Blender per its pack.
 8. **Ready-made animation**: lottie-web or Rive with a recorded licence.
 9. **Draft to settle timing**: Revideo's in-browser exporter; never ship.
-10. **Shader backgrounds and transitions**: raw WebGL (own shaders only:
-    LYGIA is not free for commercial use [S66]).
+10. **Shader gradients, wipes and transitions**: raw WebGL (own shaders
+    only: LYGIA is not free for commercial use [S66]).
 
 ## Combining tools
 
@@ -240,9 +241,10 @@ decision) [judgment].
 
 ## When the table cannot be filled
 
-- A piece that must look real and has no real material: build it, and
-  judge it beside its references (light, weight, blur, depth); say what
-  is missing (code-or-generation.md) if it falls short.
+- A piece that must look real and has no real material: generate the
+  picture (never draw it in code), and judge it beside its references
+  (light, weight, blur, depth); say what is missing
+  (code-or-generation.md) if it falls short.
 - Two tools fit: the one the series already uses.
 - "Not proved" for the need: render a test frame before promising.
 
@@ -263,7 +265,8 @@ The decision rules above pick by capability; this picks by brief.
 - Forty or more variants from data rows: HyperFrames batch.
 - A scene explained as steps of a diagram: Motion Canvas or Revideo
   for a draft, then rebuilt in HTML if it ships.
-- A background or particles: not drawn by code; generate or supply them.
+- A background picture: generated or supplied, never drawn by code;
+  code may move particles over a real picture, never form one.
 - Footage with graphics over it: render the graphics with alpha, then
   assemble and mix with FFmpeg or the editor.
 - A designer's vector animation in a piece: Lottie in a page host with

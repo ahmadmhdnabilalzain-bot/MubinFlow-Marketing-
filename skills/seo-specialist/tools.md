@@ -240,7 +240,9 @@ tool it cannot run.
   findings, each with evidence and the pack that owns the fix.
 - Run for you, not by you: the two files, `audit.md` and `audit.json`,
   come in the task (command: `pnpm --filter ./packages/site-audit audit
-  <url> --out audit`). No files: use `site_survey` and `site_look`.
+  <url> --out audit`). You have no shell: use a supplied `audit.json` or
+  write `not run`. `site_survey` and `site_look` are separate reads,
+  never reported as the audit.
 - Reads: public pages only, by GET and HEAD. It asks `robots.txt`
   first and obeys it, makes 1 request a second to a host and reads 30
   pages at most. It measures the home page and up to four key pages in

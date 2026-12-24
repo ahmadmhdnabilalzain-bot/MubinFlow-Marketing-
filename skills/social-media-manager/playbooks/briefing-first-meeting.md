@@ -179,7 +179,7 @@ Know: who approves, how fast he answers, whether he wants every caption
 or only the first month, the hours his audience is awake, days his
 shop is shut, Friday and weekend habits, prayer-time sensitivity.
 Why: silence on a post approves it after 48 hours (4ry), except for a
-regulated trade, where a named person releases each piece; the client
+regulated trade, where the client's approver releases each piece; the client
 must know that, and decide to be fast or to delegate.
 Ask: "Who says yes to a post, and how fast can they usually answer?"
 Say plainly that one free round of changes per piece is included (5ba)

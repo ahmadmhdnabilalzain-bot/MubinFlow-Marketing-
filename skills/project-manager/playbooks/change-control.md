@@ -119,8 +119,8 @@ Work item by item:
 2. An item outside that person's authority waits for the right
    approver, in writing; the other items go on.
 3. Work the agency did wrongly is remade at the agency's cost.
-4. Two clear revision rounds are included. A third round, or a new direction
-   after the pick, is refused plainly (4qr, 4rk).
+4. A website or logo has two clear rounds, each social piece one free (5ba).
+   No further round, nor a new direction after the pick (4qr, 4rk).
 5. Answer in one reply that lists each item and its treatment.
 
 Worked case: [Fujairah batch](

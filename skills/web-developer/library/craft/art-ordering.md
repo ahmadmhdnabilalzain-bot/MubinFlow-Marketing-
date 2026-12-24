@@ -62,7 +62,6 @@ Which picture goes to which model, by case:
 | --- | --- | --- |
 | Photos, products, interiors | `need: site-imagery` | Nano Banana 3 |
 | Hero and mood pictures | `need: site-imagery` | Nano Banana 3 |
-| Pictures that carry words | `need: site-imagery` | Nano Banana 3 |
 | People and faces | `need: people` | Nano Banana 3 |
 
 Picture models are Nano Banana 3, Flux 3.1 and Muse Image 2, chosen
@@ -72,7 +71,8 @@ Banana 3. If the adapter is off, the call is refused: report it.
 1. List every art slot of the page first: name, size, wide and phone
    crop, light direction, palette, what sits over it. One list, all
    slots, before any call.
-2. The generation specialist writes and signs the generation plan.
+2. The generation specialist writes the generation plan and the
+   Creative Director signs it.
    Each site picture is an asset with the setting
    `need: site-imagery`; that setting sends it to Nano Banana 3, as
    does `need: people`. The site setting has no fallback: a plan that
@@ -83,10 +83,10 @@ Banana 3. If the adapter is off, the call is refused: report it.
    [GPU studio](gpu-studio.md), "Prompt rules for Nano Banana 3 site
    pictures": plain sentences, material, light, lens, palette from the
    client's brand, no words or logos in the picture.
-4. Before the plan goes to the lead or the owner, run the picture plan
-   through `check-picture-plan.mjs` and the
-   generation specialist's `checklists/plan-review.md`; a failing plan
-   is not sent.
+4. Before the plan goes to be signed, it passes
+   `check-picture-plan.mjs` (without commands, the check runs on its
+   text) and the generation specialist's
+   `checklists/plan-review.md`; a failing plan is not sent.
 5. Call `media_make` with `act: make`, one asset of the plan at a
    time, for your own piece only. Make the phone crop as its own
    asset, not a crop of the wide one.

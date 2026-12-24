@@ -65,12 +65,13 @@ the day.
 
 The sign-reading arithmetic ran in `scripts/craft-checks.mjs`
 (`legible`). No site visit was possible. A fit-out contractor, a
-lighting designer and a lux meter go to the managing-director agent.
+lighting designer and a lux meter are the client's to hire.
 
 ## Trap
 
 Designing the shop as a poster. People walk, turn, queue and carry
-bags: test the path on a floor plan with a stopwatch and a bag.
+bags: ask the client's team to walk the path on a floor plan with a
+stopwatch and a bag.
 
 ## When to depart
 

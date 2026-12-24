@@ -44,7 +44,7 @@ advertising in Dubai is permitted through Mada Media's platform [S3].
   static JPG or PNG at 72 ppi [S14]. A UAE reseller says typical
   digital screens take MOV or MP4 at native resolution, 30 fps, no
   audio, and mall LEDs need H.264 at exact panel size [S21].
-- Network ceilings vary widely: one Swedish list shows 2 Mbit/s with 15
+- Network ceilings vary widely: one non-UAE list shows 2 Mbit/s with 15
   MB video caps on some owners and 5 to 20 second spots on others
   [S15]. Never carry one owner's ceiling to another.
 

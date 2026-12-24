@@ -27,8 +27,8 @@ otherwise it is a [judgment] hypothesis with a test.
    ([jobs to be done][jtbd]), the barrier (price, trust, language,
    timing, family decision), and the proof that would move them.
 3. Test with the cheapest evidence: the client's own customer mix by
-   language, the search terms in each language, 6 to 10 interviews per
-   segment in the segment's preferred language, and an offer or
+   language, the search terms in each language, 6 to 10 client-run
+   interviews per segment in the segment's preferred language, and an offer or
    message test.
 4. Check the hypotheses against the visitor side: trip purpose,
    length of stay, who pays, when they decide, and where they
@@ -58,7 +58,7 @@ serve it.
 ## Depart when
 
 The client has under 100 customers a year or one segment: skip the
-segmentation and interview customers directly.
+segmentation and have the client interview customers directly.
 
 ## Choosing
 

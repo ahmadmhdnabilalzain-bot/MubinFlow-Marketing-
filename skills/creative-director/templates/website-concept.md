@@ -95,7 +95,7 @@ must differ from it. Empty otherwise.
 Written from the chosen concept, after it is chosen.
 | Page | Purpose | Main sections | Languages | Visitor action |
 |---|---|---|---|---|
-One row per page; languages: en and ar (every page has both); the action is the
+One row per page; languages: those the client chose (5bf); the action is the
 one thing the visitor does there.
 
 ## Look and motion

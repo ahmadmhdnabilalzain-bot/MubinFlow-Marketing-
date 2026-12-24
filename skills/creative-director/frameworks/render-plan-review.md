@@ -41,8 +41,8 @@ for the studio's version (`npx remotion versions`) [S32002].
   128 to 8192, default left to the encoder.
 - `--x264-preset` default medium (ultrafast to placebo, H.264
   only). `--gop` default is the encoder's choice; a platform that
-  asks for a keyframe interval needs it set: see [specs](../../
-  platform-specs/SKILL.md).
+  asks for a keyframe interval needs it set: see
+  [specs](../../platform-specs/SKILL.md).
 - Frames: `--image-format` default jpeg (no transparency); png for
   transparency or colour accuracy. `--jpeg-quality` 0 to 100.
   `--pixel-format` one of yuv420p, yuva420p, yuv422p, yuv444p and

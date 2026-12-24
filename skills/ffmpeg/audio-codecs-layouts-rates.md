@@ -123,8 +123,8 @@ Deepened on `ffmpeg 6.1.1-3ubuntu5`: the native `aac` encoder and
 true peak 0.2 to 0.3 dB above the PCM file's -1.1 dBTP; Opus at 96k
 stayed under it. Parameters from the codecs manual [S13902].
 
-- Encoders are not interchangeable at a bit rate: judge by ear and
-  by the peak after the encode; a speech file at 96k AAC is
+- Encoders are not interchangeable at a bit rate: judge with the
+  listening tool and by the peak after the encode; a speech file at 96k AAC is
   acceptable, a music file is not.
 - Opus runs at 48 kHz inside whatever the input; the probe line
   (`opus,48000,2`) is not evidence of a 48 kHz source.
@@ -135,8 +135,8 @@ stayed under it. Parameters from the codecs manual [S13902].
   downmix lowers the centre channel where the dialogue sits.
 
 Trap: a bit-rate argument. Use `-b:a 192k` for stereo music and
-`-b:a 96k` mono for speech only after listening to the file on
-earbuds and a phone speaker.
+`-b:a 96k` mono for speech only after the listening tool has
+heard the encoded file.
 
 ## Choosing
 

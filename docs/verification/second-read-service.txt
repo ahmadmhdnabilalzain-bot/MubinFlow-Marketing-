@@ -1,0 +1,130 @@
+SECOND READ, lane service (W-SECOND-READ), 2026-12-24
+Topics: service, owner-1, owner-2 (RULINGS.md) and the README rulings on
+prices, free changes, silence, language (5bf) and what is not sold.
+
+TOPIC FILE MENDED
+- org/settled/service.json S14: authority 4yz -> 5bf (5bf replaces 4yz).
+owner-2 has no settled questions: its RULINGS.md section is empty and
+owner-2.json holds chat items only. Nothing to check there.
+S06 still says "See owner question O1", while the README says nothing is
+open. owner-1.json still carries owner_to_decide notes. Not edited.
+
+QUESTIONS, WHERE THE OLD ANSWER WAS SOUGHT
+Searched skills, evals, org and docs/standards (not owner-terms.md, the
+ledger files or the generated pool). Words are the main patterns used.
+S01 rounds: "two revision rounds", "one revision", "free round". Mended.
+S02 pick window: "locked 5 minutes". Mended (website has none).
+S03/S04 silence: "by silence", "24 hours", "deemed approval". Mended.
+S05-S07 packages, price, scheduling: AED figures, "scheduling" as a
+  service, package piece counts. Mended.
+S08 hosting: "hosting". S09: "change order", "change request". Mended
+  where a price or order was implied.
+S10 calls: "call the client", "by phone", "meeting", "visit". Mended,
+  large class (see below).
+S11 reports: "weekly report", "weekly update". Mended: the weekly client
+  update no longer carries performance figures.
+S12 release: "a person releases", "release by the owner". Mended where
+  found.
+S13 reply speed: "within N minutes". Hit lines read; the 15 minutes
+  stands, other times are client staff or platform windows.
+S14 language: "Arabic and English", "EN and AR", "both languages". Mended.
+S15/S16 deposit and payment: "deposit", "net 30", "payment terms". Mended.
+S17 email/WhatsApp campaigns: "email campaign". Partly (see not reached).
+S18 VAT: "VAT on", "plus VAT". Mended one (pricing quality gate).
+o1-1 counts, o1-4 prices, o1-21 all-in-one: with S05-S07. Mended.
+o1-3 pick change: with S02.
+o1-5 shoot, o1-6 UGC money: "shoot", "refund". One exam scenario mended.
+o1-7/8 silence, Arabic: with S03 and S14.
+o1-13 AI on site: "say AI", "smart first". No hit to mend.
+o1-16 sectors: "22 sectors". No hit.
+o1-17 headline words: "N words". Mended two (website headlines).
+o1-18 GSAP: "GSAP". Lines already say never; client's own GSAP kept.
+o1-19 frames: "on twos", "12 fps". Mended two.
+o1-20 spend cap: "spend cap". No hit on the order cap.
+
+NOT REACHED OR ONLY SKIMMED
+- o1-2 picture models: other makers' names searched in packs; no hit
+  outside sources. No further wording tried.
+- o1-9 intake questions, o1-11 static site, o1-12 pay time beyond the
+  S16 search, o1-14 concept card path, o1-15 rival features: no search
+  of their own.
+- o1-10 rivals: ruled for websites only. competitor-analysis.md keeps
+  "sell in the UAE" rivals; left for the website lane.
+- S08, S09, S17: hits sampled, not all read in their paragraph. S13:
+  lines read, paragraphs not.
+- account-manager/examples/agency-recommendation not read.
+- marketing-strategist plan-for-a-non-marketer uses 12/8/4 pieces.
+
+OLD LINES FOUND (ten worst)
+ 1. Community packs: night and crisis escalation by phone call (4wd).
+ 2. account-health-metrics: calls, a face-to-face visit, "go to the
+    premises".
+ 3. Weekly client update carried performance figures (S11).
+ 4. md escalation-handling: managing director calls client and prospect,
+    with call scripts.
+ 5. standalone-service-orders: old service list with bundles and price.
+ 6. Preview clock and U8 exam: 24 h, AED 450 style extra round.
+ 7. bilingual-memo: shoot, AED 4,200 price, silence default (EN and AR).
+ 8. md pricing and contract files: net 30, deposit, milestones.
+ 9. Meetings written as steps: kick-off, weekly meeting, QBR.
+10. category-rivals.json: "Post in Arabic and English" about 17 times.
+Count: roughly 150 files changed. Lines were not counted one by one.
+
+RANDOM READ OF MENDED FILES
+First draw, 5 service + 5 owner-1 (all read whole). Faults in 4:
+  cover-hours-nadra-optics, incident-run-sheet (calls);
+  account-health-metrics (calls, visits, meetings);
+  pricing-and-packaging ("VAT on its own line", cost times five).
+  review-bar.md is generated: my edit there was reverted (code list).
+  Clean: rumour-response, impersonators (one "no call" word only),
+  first-screen, pitch-and-defend, b3-questions.
+Second draw of 10. Faults in 5: escalation-handling, commercial-basics
+  (calls, deposit, 15-90 day terms), positioning case (diagnostic,
+  email), review-gates (priced change), ai-production-chain (owner
+  releases). Clean: site-text, logo uae, onboarding variants,
+  scope-change, card-library.
+So about half of mended files read whole still held an old line. The
+pool is NOT clean on S10 (calls) and S16; a further full read is needed,
+above all of account-manager, managing-director and community-manager.
+
+JUDGEMENT CALLS FOR THE LEAD
+- Urgent safety escalation now goes by written alert, not phone (4wd,
+  S10). If the owner wants an exception for danger to people, say so.
+- The weekly status update stays; only its figures are tied to S11.
+
+CODE THAT MUST CHANGE (not touched; line numbers not re-verified)
+- Rounds 1 for logo and website (4qr says 2): org/services.json;
+  packages/contract/src/marketing-product.ts:303,351,400,411,427,443;
+  packages/contract/tests/marketing-routes.test.ts:21;
+  marketing-art-service-plan.ts:46; marketing-product-service-order.ts:38;
+  marketing-art-service-update.ts:46;
+  packages/marketing/src/marketing/services/billing-order.ts:87;
+  skills/document-shapes/service-plan.json:607 (roundsSold const 1).
+- org/services.json still lists all-in-one routes (not sold, 4vi).
+- App strings say two rounds on social posts: org/client-arabic/en.json
+  about 152,622,639,804; groups/social.json:41 (source in packages).
+- tools/lib/build-role.mjs about 280: "locked after 5 minutes".
+- packages/worker-service/src/logo-order.ts:89: logo lock (4rn) kept.
+- tools/lib/pool-audit-owner.mjs:19: picture-model probe words.
+- tools/lib/review-bar.mjs:36 and tools/lib/judge-standards.mjs: "a
+  headline of 8 words or more fails" with no website exception (4qm).
+- org/settled/owner-1.json lists further places.
+- tools/landed-managing-director.test.mjs:42 wants "first contact is a
+  call" (4wd); :112 wants "all in one plus full rework" (4rw, 4vi).
+- tools/landed-scheduling-bundles.test.mjs:72 wants the two all-in-one
+  names in four packs (4rw, 4vi). These three tests now FAIL.
+
+COUNT
+Questions: 40 (18 service, 22 owner-1). Not reached: 4 (o1-9, o1-11,
+o1-14, o1-15). Partly: S08, S09, S17, o1-2, o1-10, o1-12.
+
+CHECKS
+- node tools/check-lines.mjs: ok.
+- node tools/validate-pack.mjs: PASS for every pack touched.
+- node --import tsx --test tools/*.test.mjs, with the knowledge index
+  rebuilt locally: on the files that failed, 43 failures, 40 of which
+  fail the same way on the unchanged base. The 3 new ones are above.
+- npm run check: NOT completed. It stops on stale generated text, and
+  npm run gen:text ran past 30 minutes (one ingest per changed file)
+  and was stopped. Run it at integration. Generated files are not
+  committed.

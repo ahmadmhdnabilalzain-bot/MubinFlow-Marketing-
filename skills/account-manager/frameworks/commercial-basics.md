@@ -19,8 +19,8 @@ milestones).
   of hours. Predictable for both sides. Risk: over-servicing.
   Controls: stated scope, revision cap, hours report each period.
 - **Project fee**: a fixed price for a defined output. Risk: scope creep.
-  Controls: change control, milestone payments (for example 50 percent at start,
-  50 percent at delivery) [judgment].
+  Controls: change control. Our orders are paid in full in advance, with no
+  deposit or milestone (4qs).
 - **Performance fee** (a share of results, a bonus per lead): aligns incentives
   but needs a trusted metric. Agree the baseline, the data source (client's CRM
   wins), the cap, the period and the dispute route before work starts. Never
