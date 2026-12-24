@@ -17,6 +17,8 @@ import type { MakeRoute } from "./make-routes";
 import type { MarketingToolParts } from "./toolhost-parts-types";
 import type { FinishHost } from "./finish-types";
 import type { MarketingLessonStore } from "./lesson-store";
+import type { MarketingWalkHost } from "./toolhost-walk";
+import type { MarketingStoreHost } from "./toolhost-store";
 import type { MarketingWebTools } from "./toolhost-web-types";
 import type { MarketingWorkspaceHost } from "./toolhost-workspace-types";
 
@@ -117,6 +119,9 @@ export type MarketingToolOptions = {
    * packages' own if unset), and the calls one task may make of each;
    * the contract's if unset. */
   web?: MarketingWebTools;
+  /** `app_walk`: a test serves its own pages; the store page's fetch. */
+  walk?: MarketingWalkHost;
+  store?: MarketingStoreHost;
   webReads?: number;
   webCaptures?: number;
   /** `site_workspace` and the previews the tools may open; none: the

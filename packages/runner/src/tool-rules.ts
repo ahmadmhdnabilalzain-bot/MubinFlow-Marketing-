@@ -7,6 +7,7 @@ import {
   MARKETING_ADMATH_CALLERS, MARKETING_ALARM_CALLERS,
   MARKETING_CHECK_CALLERS, MARKETING_FINISH_CALLERS,
   MARKETING_INTAKE_READERS, MARKETING_MAKE_CALLERS,
+  MARKETING_MATERIAL_CALLERS,
   MARKETING_MEETING_CHAIRS, MARKETING_NOTE_CALLERS,
   MARKETING_PARTS_CALLERS, MARKETING_PUBLIC_READERS,
   MARKETING_RENDER_ARTIFACTS, MARKETING_REPORT_CALLERS,
@@ -77,6 +78,7 @@ export const RULES: Record<MarketingToolName, Rule> = {
   site_survey: { kinds: SEE },
   web_read: { kinds: SEE },
   web_capture: { kinds: SEE, roles: MARKETING_WEB_CAPTURE_CALLERS },
+  order_pictures: { kinds: MAKE, roles: MARKETING_MATERIAL_CALLERS },
   brand_kit: { kinds: MAKE, roles: MARKETING_PARTS_CALLERS.brand_kit },
   ad_build: { kinds: MAKE, roles: MARKETING_PARTS_CALLERS.ad_build },
   reply_send: { kinds: MAKE, roles: MARKETING_PARTS_CALLERS.reply_send },
@@ -103,7 +105,8 @@ export const RULES: Record<MarketingToolName, Rule> = {
  * concepts). A task names its loop by a step `loop-<name>`. */
 export const LOOPS: Record<string, readonly MarketingToolName[]> = {
   "intake-chat": ["intake_read", "site_survey", "site_look", "web_read",
-    "web_capture", "artifact_read", "artifact_submit", "artifact_check",
+    "web_capture", "order_pictures", "artifact_read",
+    "artifact_submit", "artifact_check",
     "escalate"],
   // What a council member really calls: the packet (`artifact_read`),
   // and the start and end (`task_update`, in ALWAYS). Its packs it

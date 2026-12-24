@@ -23,9 +23,13 @@ function pictures(o: Obj): Source[] {
     strict: true }));
 }
 
+const shot = (o: Obj): Source[] => str(o["picture"])
+  ? [{ ref: str(o["picture"])!, strict: false }] : [];
+
 const READERS: Record<string, (o: Obj) => Source[]> = {
   site_look: pictures,
   site_check: pictures,
+  order_pictures: shot,
   web_capture: (o) => list(o["files"]).map((f) => ({
     ref: str(obj(f)["id"]) ?? "", ...(str(obj(f)["name"]) ? { name:
       str(obj(f)["name"])! } : {}), strict: false })),
