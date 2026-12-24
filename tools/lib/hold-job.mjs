@@ -1,10 +1,12 @@
 // Which job a command's reference check runs in: the one named, else the
-// one already running, else (for a filing command) the order's own. The
+// one already running, else (for a filing or delivery command) the
+// order's own. The
 // judging hold reads the order from that job folder's record, never from
 // here.
 import { usageContext } from './usage.mjs';
 
-const FILES = ['step', 'build', 'signoff'];
+const FILES = ['step', 'build', 'signoff', 'hosting', 'adjust',
+  'live-check', 'launch', 'file-build'];
 
 export async function holdJob(cmd, argv, order, file) {
   const at = argv.indexOf('--job-number');
