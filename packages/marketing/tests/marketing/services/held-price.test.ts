@@ -1,7 +1,7 @@
 // A held price (4ro) is never shown to or paid by a live order: the
 // estimate and the payment answer "price not set yet", nothing charged.
 // A dry run or test order may use the figure.
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { MARKETING_COST_PARTS } from "@payroll/contract";
 import { marketingBilling } from "../../../src/marketing";
 import type { MarketingStoreOps } from "../../../src/marketing";
@@ -10,6 +10,10 @@ import { marketingPriceCheck, type PricedTier }
 import type { MarketingToolEnv }
   from "../../../src/marketing/services/toolhost-types";
 import { rig, uid } from "./kit";
+
+// the figures here are a frozen table: the real one holds none (5ca)
+vi.mock("../../../../../org/prices.json", () =>
+  import("../../../../engine/tests/marketing/frozen-prices.json"));
 
 const HASH = "a".repeat(64);
 const scope = { markName: "Demo", languages: ["en", "ar"],

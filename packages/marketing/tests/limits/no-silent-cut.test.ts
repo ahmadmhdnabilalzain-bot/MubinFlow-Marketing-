@@ -6,8 +6,12 @@
 // at a real maximum; only then list the file in `allowed-cuts.json`.
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import allowed from "./allowed-cuts.json";
+
+// the figures here are a frozen table: the real one holds none (5ca)
+vi.mock("../../../../org/prices.json", () =>
+  import("../../../engine/tests/marketing/frozen-prices.json"));
 
 const ROOT = resolve(import.meta.dirname, "../../../..");
 const PACKAGES = ["marketing", "client-api", "intake-reader", "signup",

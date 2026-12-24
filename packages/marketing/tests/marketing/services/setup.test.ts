@@ -41,23 +41,33 @@ describe("the set-up steps", () => {
         code: "bad-input" });
     }
   });
-  it("keeps the five choices and the Arabic box, one at a time", async () => {
+  it("keeps the choices and the Arabic box, one at a time", async () => {
     const r = await rigged();
     const save = (c: object) => r.setup.saveChoices({ session: r.owner,
       client: r.client, ...c });
-    expect(await save({ offers: "no", leads: "whatsapp",
-      considerArabic: true })).toMatchObject({ ok: true });
-    await save({ focus: "emirate" });
+    expect(await save({ messages: "client", considerArabic: true }))
+      .toMatchObject({ ok: true });
+    await save({ comments: "agency" });
     expect(await rec(r, "settings", r.client)).toMatchObject({
-      offers: "no", leads: "whatsapp", focus: "emirate",
+      messages: "client", comments: "agency",
       considerArabic: true, replies: null });
   });
   it("refuses a choice that is free text", async () => {
     const r = await rigged();
     expect(await r.setup.saveChoices({ session: r.owner,
-      client: r.client, offers: "maybe, ask me later" }))
+      client: r.client, messages: "maybe, ask me later" }))
       .toMatchObject({ ok: false, code: "bad-input" });
-    expect((await rec(r, "settings", r.client))?.offers).toBeUndefined();
+    expect((await rec(r, "settings", r.client))?.messages)
+      .toBeUndefined();
+  });
+  it("takes no business fact as a tick (5by)", async () => {
+    const r = await rigged();
+    for (const c of [{ offers: "no" }, { leads: "whatsapp" },
+      { focus: "uae" }]) {
+      expect(await r.setup.saveChoices({ session: r.owner,
+        client: r.client, ...c }))
+        .toMatchObject({ ok: false, code: "bad-input" });
+    }
   });
   it("writes no budget when no sum is given, else the sums", async () => {
     const r = await rigged();

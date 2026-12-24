@@ -84,12 +84,13 @@ export async function marketingOrderEstimate(e: Env, input: unknown):
     return marketingBillingRefuse("no-rate", "no rate today");
   }
   const price = marketingServicePrice({ ...i.sheet, route: i.route,
-    rate: rate.rate });
+    rate: rate.rate, practice: e.dryOrders === true });
   if (!price.ok) return marketingBillingRefuse(price.code === "no-price"
     ? "no-price" : "bad-amount", price.message);
   const rec = MarketingServiceOrder.safeParse({ id: i.id,
     client: i.client, route: i.route, state: "estimated",
-    inquiry: i.inquiry, openedAt: w.now, estimate: {
+    inquiry: i.inquiry, openedAt: w.now,
+    ...(price.priceFils === 0 ? { practice: true } : {}), estimate: {
       sheetDate: i.sheet.sheetDate, rateDate: day.date, price: price.price,
       roundsSold: MARKETING_REVISION_ROUNDS, lines: i.sheet.lines } });
   if (!rec.success) {
@@ -178,6 +179,7 @@ export async function marketingOrderPay(e: Env, input: unknown):
   if (!v.ok) return v;
   const kept = await keepTerms(e, i.client, held, v.terms, w);
   if (!kept.ok) return kept;
+  if (Number(o.estimate?.price) === 0) return payNothing(e, i.client, i.id);
   return marketingTake(e, { client: i.client, signer: w.signer,
     cardRef: i.cardRef, id: i.id,
     amount: (o.estimate as { price: string }).price,
@@ -187,6 +189,24 @@ export async function marketingOrderPay(e: Env, input: unknown):
     bind: (tx, chargeId, state) => bindOrder(tx, i.client, i.id, chargeId,
       state) }).then((r) => r.ok ? marketingOk({ charge: r.charge,
       already: r.already }) : r);
+}
+
+/** A practice order at 0 is paid at once: no provider is asked and no
+ * charge or paid record is made, since no money moved (5ca). */
+async function payNothing(e: Env, client: string, id: string):
+  Promise<MarketingBillingAnswer<{ charge: object; already: boolean }>> {
+  const held = await load(e, client, id);
+  if (!held.ok) return held;
+  if (held.record.paidAt) return marketingOk({ charge: {}, already: true });
+  const now = await marketingNow(e.ports);
+  if (!now.ok) return marketingBillingRefuse("no-clock", now.message);
+  const next = MarketingServiceOrder.safeParse({ ...held.record,
+    state: "paid", paidAt: now.instant });
+  if (!next.success) return marketingBillingRefuse("bad-input", "order");
+  const r = await e.ports.store.replace(client, COLLECTION, next.data,
+    held.version);
+  return r.ok ? marketingOk({ charge: {}, already: false })
+    : marketingBillingRefuse("store-failed", r.message);
 }
 
 async function keepTerms(e: Env, client: string, held: Held,

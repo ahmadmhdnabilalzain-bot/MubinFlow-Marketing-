@@ -90,5 +90,6 @@ export const MARKETING_CONCEPT_CARDS_SECTIONS = {
   "Cards": "kept",
 } as const;
 export const MARKETING_CONCEPT_CARDS_HEADER = ["mode", "rounds", "seats",
-  "drafted", "gateDropped", "readerDropped", "costUsd", "sheetBytes",
+  "drafted", "gateDropped", "readerDropped", "judgeDropped", "adjusted",
+  "replaced", "ruleReads", "costUsd", "sheetBytes",
   "status", "reasons", "shown", "spare", "asked", "at"] as const;
