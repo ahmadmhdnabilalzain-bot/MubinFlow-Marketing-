@@ -13,7 +13,7 @@ import { factsOf } from './lib/site-facts.mjs';
 import { englishOfScreen } from './lib/site-first-screen.mjs';
 
 const ORDER = JSON.parse(fs.readFileSync(
-  'jobs/mubinflow-ae-site/order.json', 'utf8'));
+  'jobs/fixtures-own-site/order.json', 'utf8'));
 
 test('5bi: the closing line of Projects is its walkthrough', () => {
   const closing = orderCardLines(ORDER).join(' ');

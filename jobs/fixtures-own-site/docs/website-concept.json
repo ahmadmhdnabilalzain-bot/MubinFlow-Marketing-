@@ -1,0 +1,212 @@
+{
+  "envelope": {
+    "artifact": "website-concept",
+    "client": "mubinflow-ae-site",
+    "version": 33,
+    "date": "2026-12-22",
+    "author": "creative-director",
+    "status": "in-review",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 9
+      },
+      {
+        "artifact": "assessment-website",
+        "version": 2
+      }
+    ],
+    "reviews": [],
+    "openItems": [
+      {
+        "item": "Client confirms the MubinFlow - Marketing client-app address so Start MubinFlow - Marketing can open it",
+        "owner": "client",
+        "due": "2026-12-29",
+        "point": "app-address"
+      }
+    ],
+    "handOff": [
+      {
+        "to": "copywriter",
+        "next": "Write finished English and Arabic copy for each section of the layout; facts only from the brief and product sources; smart leads, no prices."
+      },
+      {
+        "to": "graphic-designer",
+        "next": "Design every section around the placed screens and the dash device; text stays live; screens composited unaltered with the demo label beside them."
+      },
+      {
+        "to": "generation-specialist",
+        "next": "Plan the front-facing lit empty surfaces and the soft studio floor light for the screens; no lettering on the surfaces, no drawn interface, no reflection of a blank surface."
+      },
+      {
+        "to": "web-developer",
+        "next": "Build the scroll path, both languages, full right-to-left, header routes and actions as named, reduced-motion still view."
+      },
+      {
+        "to": "cro-specialist",
+        "next": "Check the two actions and the form route on the first screen and in the closing section."
+      }
+    ]
+  },
+  "body": {
+    "brand": {
+      "colours": [
+        "10151C",
+        "232B36",
+        "F4F6F8",
+        "434C59",
+        "5B6471",
+        "AEB7C4",
+        "F7C948"
+      ],
+      "files": [
+        "mubinflow-wordmark-ink.svg",
+        "mubinflow-wordmark-paper.svg",
+        "favicon.svg",
+        "app-icon-180.png"
+      ],
+      "logo": "mubinflow-wordmark-ink.svg"
+    },
+    "business": {
+      "reactionWanted": "A UAE owner or manager sees in seconds that MubinFlow is a world-class technology company with a complete system for their sector, sees that MubinFlow - Insurance Brokers and MubinFlow - Marketing are live, and starts Marketing or books an Insurance Brokers demo in one action.",
+      "sector": "software",
+      "software": true
+    },
+    "cardPick": {
+      "id": "card-s-3"
+    },
+    "conceptComments": [],
+    "conceptReview": {
+      "job": "agency-only"
+    },
+    "landingConcepts": [
+      {
+        "angle": "Show the working systems first: real screens as the architecture of the page.",
+        "centralIdea": "The Working Proof: the software itself is the architecture, shown at flagship scale before any promise is made.",
+        "corrections": [
+          {
+            "field": "heroTreatment",
+            "now": "Groups, headline breaks, front screens, reading order and demo label written out for both products; both at equal height; each action names its product.",
+            "rule": "Review 1 points 4 and 5; Review 2 change A; action names its product; real Marketing screens exactly as supplied",
+            "was": "Real broker home, company fleet, company medical and client claims screens rise in layered depth, with Book a demo; a finished photoreal campaign installation carries the placed mark for MubinFlow - Marketing, with Start Marketing."
+          },
+          {
+            "field": "layout",
+            "now": "The whole page in order, header to footer, then the Arabic first screen and the phone order; both products' screens carry the demo label.",
+            "rule": "4lj whole landing page; Amendments 6, 11, 12; Review 1 points 1, 2, 3, 10; Review 2 change A",
+            "was": "Header, first screen, footer and a short list of marks and actions."
+          },
+          {
+            "field": "lookAndFeel",
+            "now": "Live mark is a small accent dot with text-colour words; accent fills the main button only; one ownable device, the wordmark dash, runs through every section; surface roles named.",
+            "rule": "UI bans on status badges; one accent for the point that matters; brand distinctiveness",
+            "was": "Deep night studio with #F7C948 on #10151C status words and a polished dark floor reflecting each screen."
+          },
+          {
+            "field": "motion",
+            "now": "Both products move in their own turn on listed screens only; reduced-motion, phone and Arabic stated; horizonx.so for technique only.",
+            "rule": "4xr whole offer; Amendments 8 and 12; motion bans 103 and 107",
+            "was": "Scroll draws the camera along the screens: company overview, fleet, then claims come forward in turn and settle sharply for reading."
+          }
+        ],
+        "distinct": {
+          "differsFrom": "A single concept led by real product screens in layered depth rather than an object, a line, a still life or a globe.",
+          "heroDevice": "live-product-ui",
+          "idea": "The software itself is the architecture of the page.",
+          "name": "The Working Proof",
+          "paletteFamily": "brand-led",
+          "story": "Both live systems stand in view first; the visitor reads real screens, then chooses an action.",
+          "structure": "product-tour",
+          "visualWorld": "data-ui"
+        },
+        "elementFamily": "surfaces",
+        "elementMood": "calm",
+        "fit": "fit",
+        "fitBy": "creative-director",
+        "headline": "See complete business systems built for the work you do. / شاهد أنظمة أعمال متكاملة مبنية للعمل الذي تؤديه.",
+        "heroTreatment": "Left: MubinFlow - Insurance Brokers, broker-home in front, company-fleet, company-medical, client-claims behind. Middle: headline in four lines, lead, both actions. Right: MubinFlow - Marketing, marketing-content-calendar in front, marketing-concepts behind. Equal height. Each group: Live mark, label Example: demo with fictional data beside it. Read: headline, screens, actions.",
+        "id": "card-s-3",
+        "layout": [
+          "Header: mubinflow-wordmark-paper.svg, five menu words, language switch",
+          "Menu leads: Home; Products to the Home row; Marketing page; About; Contact",
+          "First screen: three equal columns, headline in four lines between the groups",
+          "Both products' screens carry Example: demo with fictional data beside them",
+          "What MubinFlow is: each product a complete system for its sector",
+          "MubinFlow - Insurance Brokers tour: four listed screens, Live mark",
+          "Book a MubinFlow - Insurance Brokers demo opens Contact with it chosen",
+          "MubinFlow - Marketing tour: two listed screens, Live mark",
+          "Start MubinFlow - Marketing opens the client app",
+          "Products row: each product's name, Live mark and own action, card to its page",
+          "Closing: Book a MubinFlow - Insurance Brokers demo; Start MubinFlow - Marketing",
+          "Footer: maker, licence, copyright, Privacy, Terms, language switch",
+          "Arabic first screen: mirrored; Insurance Brokers right, Marketing left, MSA",
+          "Phone: headline, actions, Insurance Brokers screen, then Marketing screen"
+        ],
+        "leadBelief": "the software itself is the architecture, shown at flagship scale before any promise is made.",
+        "logo": "mubinflow-wordmark-ink.svg",
+        "lookAndFeel": "Deep night studio: #F4F6F8 on #10151C headline, #AEB7C4 on #10151C lead, #F4F6F8 on #10151C status words with a 4 px #F7C948 dot, #10151C on #F7C948 main button only. Cards #232B36, hairlines #434C59, dash rule #5B6471. 128 px between sections. Device: the wordmark's dash drawn as a hairline ending in each section's product name. Inter Display, IBM Plex Sans Arabic.",
+        "message": "MubinFlow - Insurance Brokers brings every side of a brokerage into view. MubinFlow - Marketing covers your company's marketing needs from one place.",
+        "motion": "Scroll moves the camera in two turns: broker-home, company-fleet, company-medical, client-claims in turn; then marketing-content-calendar, marketing-concepts. Native scroll, words usable at once. Reduced motion: screens still in reading order. Phone: one column, each enters once. Arabic: mirrors, enters from the right. horizonx.so studied for scroll pacing only, technique not design.",
+        "pagePicture": {
+          "prompt": "Desktop landing page, photoreal render, whole page header to footer. Ground #10151C, never pure black or white; headline #F4F6F8 on #10151C, other text #AEB7C4 on #10151C. Screen surfaces carry no lettering. A #5B6471 hairline leads to each heading. Header: clear space for mubinflow-wordmark-paper.svg, placed afterwards, never redrawn; Home, Products, Marketing, About, Contact; switch 'EN/AR'. First screen: left, lit empty front-facing surfaces in layered depth at the ratios of the Insurance Brokers files; right, at equal height, two lit empty front-facing surfaces for the Marketing files; middle: headline 'See complete business systems built for the work you do.' in four lines, lead 'MubinFlow - Insurance Brokers brings every side of a brokerage into view. MubinFlow - Marketing covers your company's marketing needs from one place.' Button 'Book a MubinFlow - Insurance Brokers demo', #10151C on #F7C948; outlined 'Start MubinFlow - Marketing', #F4F6F8 on #10151C. Marks 'Live · MubinFlow - Insurance Brokers' and 'Live · MubinFlow - Marketing', #F4F6F8 on #10151C, each with a small #F7C948 dot. Label 'Example: demo with fictional data', #10151C on #F4F6F8, beside each group, outside the picture. What MubinFlow is: 'Each MubinFlow product is a complete system for one sector, covering everything a business in that sector needs.' Insurance Brokers section: heading 'MubinFlow - Insurance Brokers', four lit empty front-facing surfaces, same label beside them. Marketing section: heading 'MubinFlow - Marketing', two lit empty front-facing surfaces, same label. Products row: two cards on #232B36 with name, 'Live', action. Closing: both buttons. Footer: 'MubinFlow is made by QuotesDone Technologies, Dubai, United Arab Emirates.' / 'DET Dubai Trader Licence No. 1633275' / '© 2026 QuotesDone Technologies' / 'Privacy' / 'Terms'. Floor: soft pool of light only, no reflection of any blank surface. Files composited afterwards, unaltered, never upscaled. No people, no drawn interface.",
+          "target": "full landing page"
+        },
+        "palette": [
+          "10151C",
+          "232B36",
+          "F4F6F8",
+          "434C59",
+          "5B6471",
+          "AEB7C4",
+          "F7C948"
+        ],
+        "productAndWork": "MubinFlow - Insurance Brokers: broker-home, client-claims, company-fleet, company-medical, labelled 'Example: demo with fictional data' beside them, outside the picture. MubinFlow - Marketing: marketing-content-calendar and marketing-concepts exactly as supplied; same label beside them. No added screen content, no number in copy.",
+        "screenIds": [
+          "broker-home",
+          "client-claims",
+          "company-fleet",
+          "company-medical",
+          "marketing-content-calendar",
+          "marketing-concepts"
+        ],
+        "sectorPattern": "proof-wall",
+        "shows": "product",
+        "statement": "S1",
+        "status": "approved",
+        "suite": {
+          "coming": [],
+          "how": "Two live products. MubinFlow - Insurance Brokers carries a Live mark and Book a MubinFlow - Insurance Brokers demo, which opens Contact with the product chosen. MubinFlow - Marketing carries a Live mark and Start MubinFlow - Marketing, which opens the client app.",
+          "live": [
+            "MubinFlow - Insurance Brokers",
+            "MubinFlow - Marketing"
+          ],
+          "next": []
+        },
+        "type": {
+          "families": "Display: Inter Display with IBM Plex Sans Arabic. Text: Inter with IBM Plex Sans Arabic.",
+          "scale": "Latin display 48 px (phone 32), section 40 (28), body 18 (16), tracking -0.03em. Arabic display 44 (30), section 36 (26), body 18; line 1.3 display, 1.7 body, tracking 0."
+        }
+      }
+    ],
+    "lessonsShown": [],
+    "sourcesRead": [
+      {
+        "cited": "Brief v9, Amendments 1 to 12: two live products; Start MubinFlow - Marketing opens the client app; Insurance Brokers goes to Contact; footer as given. The brief records no Marketing screenshots; those screens were recorded on the order after the brief.",
+        "source": "client-brief"
+      },
+      {
+        "cited": "Version 2: the current home page is one long text page that sells HR and payroll, has no sector products on its first screen and no product choice on its form.",
+        "source": "assessment-website"
+      },
+      {
+        "cited": "Screens used: four for Insurance Brokers; marketing-content-calendar and marketing-concepts for Marketing. The Marketing screens were recorded on the order after the brief: real screens of the live app, demo with fictional data.",
+        "source": "product-screen-inventory"
+      }
+    ],
+    "theIdea": {
+      "bigIdea": "The Working Proof: the home of a global software company shows its real systems at flagship scale before it makes a single promise. MubinFlow - Insurance Brokers and MubinFlow - Marketing stand side by side, each as a working system for its sector.",
+      "swapTest": "Put another software maker's name on it and it no longer holds: it rests on the supplied MubinFlow - Insurance Brokers screens with demo data, the MubinFlow - Marketing screens on file, the two named live products, the dash line of the shared wordmark, the maker and DET licence line, and Arabic composed for UAE owners.",
+      "whyItFits": "The brief asks for an ultra-luxury, minimal, calm feel, the offer clear in seconds, in English and Arabic with full right-to-left layout. The assessment found a long text page with no sector products up front. This concept answers with the products themselves: a visitor sees both live systems at once and reaches the team or the client app in one step."
+    }
+  }
+}

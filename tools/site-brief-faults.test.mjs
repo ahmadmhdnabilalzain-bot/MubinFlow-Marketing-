@@ -15,7 +15,7 @@ import { websiteBrief } from './lib/site-brief-doc.mjs';
 import { revised } from './lib/site-revise.mjs';
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
-const order = () => read('jobs/mubinflow-ae-site/order.json');
+const order = () => read('jobs/fixtures-own-site/order.json');
 const V2 = read('lab/w-site-docs/test/website-brief-v2.json');
 const MARKETING = 'MubinFlow - Marketing';
 
