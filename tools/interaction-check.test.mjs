@@ -72,6 +72,15 @@ test('planted: no way back, motion under reduced motion, a part nobody has',
     assert.match(got, /no ready part does "a folding paper"/);
   });
 
+test('a target that never stops moving is judged, not a crash',
+  async (t) => {
+    const drift = GOOD + `\nlet n = 0; setInterval(() => {
+      document.querySelector('#s').style.marginTop = (n ^= 6) + 'px'; }, 50);`;
+    const got = await interactionFaults(built(t, drift), { ...PLAN,
+      behaviours: [PLAN.behaviours[1]] });
+    assert.deepEqual(got, []);
+  });
+
 test('planted: a target that is not there, and a page too heavy',
   async (t) => {
     const got = await interactionFaults(built(t, GOOD), {

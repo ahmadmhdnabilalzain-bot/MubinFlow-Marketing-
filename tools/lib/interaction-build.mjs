@@ -3,6 +3,7 @@
 // the guides of a live scene and the browser check of the built page. A
 // site with no live 3D gets nothing and builds as before.
 import { interactionFaults } from './interaction-check.mjs';
+import { checkWithModules } from './own-module-step.mjs';
 import { planNote } from './interaction-plan.mjs';
 import { interactionStep, needsInteraction }
   from './website-interaction.mjs';
@@ -19,9 +20,14 @@ export async function openingFor(ctx, deps, actions) {
   if (!got.ok) return { refusal: got };
   const { plan, record } = got;
   const check = deps.interact ?? interactionFaults;
+  // a part no one has yet is written by the web developer, then tried
+  const tryPage = plan.needsModule?.length
+    ? (file, root) => checkWithModules(ctx, { ...deps, interact: check },
+      plan, file, root)
+    : (file, root) => check(file, plan, { root });
   return { actions: [...actions, ...LIVE], note: planNote(plan),
     costUsd: (record?.calls ?? []).reduce((n, c) => n + (c.costUsd ?? 0), 0),
-    check: (file, root) => check(file, plan, { root }) };
+    check: tryPage };
 }
 
 /** The plan's calls are part of what the build cost. */

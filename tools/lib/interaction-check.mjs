@@ -56,7 +56,9 @@ async function frame(page, target) {
 
 /** The page at rest: { rest, idle, url }. */
 async function rest(page, target) {
-  await page.locator(target).first().scrollIntoViewIfNeeded({ timeout: 2000 });
+  // not scrollIntoViewIfNeeded: a target that drifts never "settles"
+  await page.locator(target).first().evaluate((e) => e.scrollIntoView(
+    { block: 'center', behavior: 'instant' }));
   await page.waitForTimeout(SETTLE);
   const one = await frame(page, target);
   await page.waitForTimeout(SETTLE);
@@ -109,11 +111,19 @@ async function back(page, b, was) {
     && page.url() === was.url) return 'the press before "back" does nothing';
   if (page.url() !== was.url) await page.goBack();
   else await page.keyboard.press('Escape');
-  await page.waitForTimeout(SETTLE);
-  const now = await frame(page, b.target);
-  return (now && page.url() === was.url
-    && await diff(base.rest, now) <= was.idle * 1.5 + CHANGE)
-    || 'no way back';
+  // a trip back takes its time: looked at until it is there, or given up
+  for (let i = 0; i < 6; i += 1) {
+    await page.waitForTimeout(SETTLE);
+    const now = await frame(page, b.target);
+    // restored: as it was before the press, hovered or not
+    if (now && page.url() === was.url) {
+      const least = was.idle * 1.5 + CHANGE;
+      for (const before of [base.rest, was.rest]) {
+        if (await diff(before, now) <= least) return true;
+      }
+    }
+  }
+  return 'no way back';
 }
 
 const ACTS = {

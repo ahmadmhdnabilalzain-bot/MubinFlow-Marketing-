@@ -3244,6 +3244,10 @@
    "why": "a copy of lines of pool files, checked by test"
   },
   {
+   "match": "org/own-modules.json",
+   "why": "the modules proven on earlier orders: a list the index reads"
+  },
+  {
    "match": "org/actions.json",
    "why": "the map of actions to guides, read by the door (4zn)"
   },

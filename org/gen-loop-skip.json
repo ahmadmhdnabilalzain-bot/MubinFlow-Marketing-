@@ -212,6 +212,10 @@
    "files": ["tools/lib/website-interaction.mjs"]
   },
   {
+   "why": "page code, judged by the browser check and an Opus review",
+   "files": ["tools/lib/own-module-step.mjs"]
+  },
+  {
    "why": "free voice list reads: names, traits and expiry",
    "files": [
     "tools/lib/voice-cast.mjs"

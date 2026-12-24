@@ -1,0 +1,11 @@
+{
+ "modules": [
+  {
+   "id": "walk-in",
+   "does": "a folio of real product screens; pick one to walk into its page",
+   "source": "packages/site-runtime/src/walk-in/build.ts",
+   "kind": "its own page, built from a data file (parseWalkIn)",
+   "note": "Behaviours pass; 6 fps in software (floor 10); no real GPU."
+  }
+ ]
+}

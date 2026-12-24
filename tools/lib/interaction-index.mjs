@@ -6,6 +6,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from './actions.mjs';
+import { catalogue } from './own-module.mjs';
 
 const STUDIES = 'skills/taste/library/websites';
 const LIBRARY = 'skills/web-library';
@@ -60,17 +61,25 @@ const guides = (root) => WHOLE.map(([name, file]) => ({ kind: 'guide',
   id: `guide:${name}`, line: 'which motion or 3D tool, lightest first',
   body: read(root, file).trim(), file }));
 
+// modules proven on an earlier order, ready to be chosen again
+const modules = (root) => catalogue(root).map((m) => {
+  const body = `${m.does}\nSource: ${m.source}. ${m.note ?? ''}`.trim();
+  return { kind: 'module', id: `module:${m.id}`, line: m.does,
+    file: m.source, body };
+});
+
 /** Every entry: { id, kind, line, body, file }. */
 export const entries = (root = ROOT) => [...studies(root),
-  ...techniques(root), ...parts(root), ...guides(root)];
+  ...techniques(root), ...parts(root), ...modules(root), ...guides(root)];
 
 /** The index as the selecting agent reads it: one line an entry. */
-export const indexText = (list) => ['study', 'technique', 'part', 'guide']
+const ORDER = ['study', 'technique', 'part', 'module', 'guide'];
+export const indexText = (list) => ORDER
   .map((k) => [`## ${k}`, ...list.filter((e) => e.kind === k)
     .map((e) => `${e.id} - ${e.line}`)].join('\n')).join('\n\n');
 
 export const LIMITS = { study: [2, 5], technique: [2, 6], part: [0, 5],
-  guide: [0, 1] };
+  module: [0, 2], guide: [0, 1] };
 
 export const SELECT_LIMIT_NOTE = 'Ids exactly as the index writes them.';
 
