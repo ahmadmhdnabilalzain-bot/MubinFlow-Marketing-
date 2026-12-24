@@ -154,9 +154,9 @@ repeats its occlusion work per modifier [S724]. Time three frames.
 - Render with a transparent background (PNG with alpha), then
   place over a plate or generated background:
   `ffmpeg -i bg.mp4 -framerate 30 -i char/%05d.png
-  -filter_complex "[1:v]fps=30[c];[0:v][c]overlay=shortest=1" out.mp4`
-  (the 12-in, 24-out form was run here; the 30 fps form is
-  our judgement).
+  -filter_complex "[0:v][1:v]overlay=shortest=1" out.mp4`
+  Render the character at 30 new frames a second; fewer drawings held or
+  repeated to reach the rate are never delivered (5ai).
 - Paper grain and a slight edge wobble give hand-made feel:
   `noise=alls=4:allf=t` on the final, at low strength.
 - Join and caption: see

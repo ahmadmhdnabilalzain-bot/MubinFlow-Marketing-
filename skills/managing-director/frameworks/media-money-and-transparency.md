@@ -17,8 +17,8 @@ bank account unless counsel has set up a client-money arrangement.
 ## Why
 
 - Cash: media is several times the package price. Floating AED 35,000 of
-  media on a AED 8,000 fee puts over four months of fee at risk on one
-  late payment. See [pipeline and cash flow](pipeline-and-cash-flow.md).
+  media on a fee a quarter of that size puts four months of fee at risk
+  on one late payment. See [pipeline and cash flow](pipeline-and-cash-flow.md).
 - Liability: the party billed by the platform is liable. TikTok's
   billing page says the billing party stays liable for the spend of the
   business it bills [S21]. Credit lines work the same way in practice.

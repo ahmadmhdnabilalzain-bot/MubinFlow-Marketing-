@@ -1,8 +1,8 @@
 # Plain-word intake: clients who are not marketers
 
-> Prices (4ro, 4vf): tell only the two content packages below. Every other
-> price is held. Payment is in full in advance, no deposit; nobody sets or
-> adjusts a price by hand.
+> Prices (5ca): no price is set yet. State no figure, no 0 and never
+> "free", the two content packages included. Asked, say at once that the
+> price is shown before anything is paid. Payment is in full in advance.
 
 Use when the client is a business owner, not a marketer (most are,
 LEDGER 4fy). Do not use to skip a number the work cannot start

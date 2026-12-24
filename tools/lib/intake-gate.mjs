@@ -92,6 +92,14 @@ function brandProblems(s) {
 }
 
 /** Why a signed intake is not one, as a list; [] when it stands. */
+/** A must-have still open keeps concepts from starting (LEDGER 5bw); a
+ * brief signed before needs were kept carries none and passes. */
+function openNeeds(s) {
+  return (Array.isArray(s.needs) ? s.needs : [])
+    .filter((n) => n?.must && n.status !== 'met')
+    .map((n) => `still needed before work starts: ${n.what} (${n.id})`);
+}
+
 export function signedIntakeProblems(s) {
   if (!s || typeof s !== 'object') return ['the intake is not an object'];
   const out = [];
@@ -121,6 +129,7 @@ export function signedIntakeProblems(s) {
   (Array.isArray(s.changeList) ? s.changeList : []).forEach((c, n) =>
     out.push(...changeProblems(c, n + 1)));
   if (set?.needs.brandSource) out.push(...brandProblems(s));
+  out.push(...openNeeds(s));
   const r = s.review;
   if (!r || r.enough !== true || r.by !== FIELDS.reviewer) {
     out.push('no recorded yes of the reviewer');

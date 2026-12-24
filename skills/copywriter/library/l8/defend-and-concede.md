@@ -69,8 +69,8 @@ and the sign-off route.
 
 - A client with a second approver: written rationale and the claims log
   with the copy.
-- A sensitive or high-risk piece: two rounds, with the adviser before
-  the client.
+- A sensitive or high-risk piece: two checks of our own, the adviser's
+  before the client sees it.
 - A quick social task: one line of reason.
 - A disagreement on taste only: test it, or the decider decides.
 

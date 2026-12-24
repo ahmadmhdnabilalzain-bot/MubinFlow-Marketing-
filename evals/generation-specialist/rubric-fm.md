@@ -130,8 +130,8 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
   attempts per shot class; one proof scene first, then prices the rest
   from its figures with a reserve for pickups; counts review time;
   every shot on the best model for its kind (no cheap pass, no draft
-  ladder); delivery size of the platform, no 4K or upscale unless the
-  brief asks in writing.
+  ladder); delivery size of the platform, no 4K film and no
+  generation upscaler, whatever the brief asks.
 
 ## Scenario M13: two prompts and the room
 

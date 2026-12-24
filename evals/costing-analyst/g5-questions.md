@@ -223,7 +223,8 @@ File: library/g5/production-budget-structure.md
 ### G5-Q30 (selection)
 Brief: client wants branded mugs with a stock photo. Which licence?
 
-Expected: Extended: resale products where the image is the value need it.
+Expected: We buy none; a picture is generated or is the client's own. If
+the client supplies a stock photo, resale products need extended.
 
 File: library/g5/stock-and-font-licence-costing.md
 

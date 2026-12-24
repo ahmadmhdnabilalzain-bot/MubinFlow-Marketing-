@@ -1,6 +1,7 @@
 // website-copy (W-SITE-DOCS): every confirmed page, English first, then
 // Arabic through the Arabic gate. Pages are written side by side from
 // one fact sheet, so they agree; each answer is checked and kept.
+import { pageFacts } from './site-product-page.mjs';
 import { conceptOf } from './website-makers.mjs';
 import { rivalsOf } from './concept-rivals.mjs';
 import { copyRecord } from './site-copy-record.mjs';
@@ -28,7 +29,9 @@ import { wants } from './scope-languages.mjs';
 
 export async function writePage(ctx, f, name, englishOnlyNow = false) {
   const step = stepOf(name);
-  const spec = { role: ROLE, system: RULES, facts: f };
+  // answers kept before pages had their own facts are still found (`was`)
+  const { productFacts: _own, ...was } = f;
+  const spec = { role: ROLE, system: RULES, facts: pageFacts(f, name), was };
   if (!wants(f, 'en')) return arabicPage(ctx, f, name, spec);
   const en = await seatRepaired(ctx, { ...spec, step: `${step}-en`,
     task: englishTask(name, f) }, englishFaults(name, f));

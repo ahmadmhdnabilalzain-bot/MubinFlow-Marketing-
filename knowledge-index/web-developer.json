@@ -1419,30 +1419,30 @@
   ]},
   {"file":
    "clinic-landing-page-build.md",
-   "hash":"0190426b35",
+   "hash":"776464e298",
    "tags":[
-   "page","analytics","clinic","event","laser","form","once","checks"
+   "page","laser","analytics","clinic","event","form","once","checks"
   ],"sections":[
    [1,1,"Built landing page with tracking (landing-page-build)"],
    [16,2,"Summary"],
-   [23,2,"Inputs used"],
-   [30,2,"Stack and reason"],
-   [37,2,"Performance"],
-   [49,2,"Accessibility and language"],
-   [57,2,"Form and leads"],
-   [74,2,"Tracking"],
-   [91,2,"Experiment hooks"],
-   [95,2,"Search basics"],
-   [103,2,"Restore point and rollback"],
-   [109,2,"Maintenance"],
-   [119,2,"Grade"],
-   [124,2,"Review loop"],
-   [128,2,"Open items"],
-   [134,2,"Hand-off"]
+   [24,2,"Inputs used"],
+   [31,2,"Stack and reason"],
+   [40,2,"Performance"],
+   [53,2,"Accessibility and language"],
+   [61,2,"Form and leads"],
+   [78,2,"Tracking"],
+   [95,2,"Experiment hooks"],
+   [99,2,"Search basics"],
+   [107,2,"Restore point and rollback"],
+   [113,2,"Maintenance"],
+   [123,2,"Grade"],
+   [132,2,"Review loop"],
+   [136,2,"Open items"],
+   [142,2,"Hand-off"]
   ]},
   {"file":
    "coffee-store-qa-report.md",
-   "hash":"7b7dbc29c8",
+   "hash":"5d6c2c4eb9",
    "tags":[
    "pass","none","tested","once","profile","fixed","links","sign-up"
   ],"sections":[
@@ -1482,7 +1482,7 @@
   ]},
   {"file":
    "najma-website-motion.md",
-   "hash":"93dc768243",
+   "hash":"626eadbad2",
    "tags":[
    "both-depth","motion","agree","cro-specialist","previews",
    "quality-reviewer","ring-drift","round"
@@ -1492,9 +1492,9 @@
    [19,2,"Previews"],
    [26,2,"Checks"],
    [34,2,"Choice"],
-   [40,2,"Apply"],
-   [45,2,"Open items"],
-   [50,2,"Hand-off"]
+   [44,2,"Apply"],
+   [49,2,"Open items"],
+   [54,2,"Hand-off"]
   ]},
   {"file":
    "site-migration-cutover-marsa.md",
@@ -1509,18 +1509,18 @@
   ]},
   {"file":
    "zahra-website-build.md",
-   "hash":"1b08075b3d",
+   "hash":"39e7408c31",
    "tags":[
    "pages","lang","round","build","checks","pass","tests","agree"
   ],"sections":[
    [1,1,"Built website, one record for each build round (website…"],
    [14,2,"Round"],
-   [26,2,"Build and tests"],
-   [39,2,"Tracking"],
-   [50,2,"Findings of the last round"],
-   [62,2,"What is left"],
-   [66,2,"Open items"],
-   [72,2,"Hand-off"]
+   [29,2,"Build and tests"],
+   [42,2,"Tracking"],
+   [53,2,"Findings of the last round"],
+   [65,2,"What is left"],
+   [69,2,"Open items"],
+   [75,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -6314,13 +6314,13 @@
   ]},
   {"file":
    "landing-page-build.md",
-   "hash":"7689827d37",
+   "hash":"bc0878073a",
    "tags":[
-   "yyyy-mm-dd","name","client","event","known","page","applicable",
+   "yyyy-mm-dd","name","client","event","page","known","applicable",
    "build"
   ],"sections":[
    [1,1,"Template: landing-page-build"],
-   [139,2,"Choosing"]
+   [143,2,"Choosing"]
   ]},
   {"file":
    "qa-report.md",
@@ -6334,13 +6334,13 @@
   ]},
   {"file":
    "website-build.md",
-   "hash":"e7ee7a433e",
+   "hash":"8f3adf7bfb",
    "tags":[
    "round","yyyy-mm-dd","build","applicable","signed","version","event",
    "name"
   ],"sections":[
    [1,1,"Template: website-build"],
-   [73,2,"Choosing"]
+   [75,2,"Choosing"]
   ]},
   {"file":
    "website-motion.md",
@@ -6556,13 +6556,13 @@
   ]},
   {"file":
    "README.md",
-   "hash":"a77e6ca870",
+   "hash":"d7c06b27cd",
    "tags":[
-   "wall","font","assets","every","generated","motion","prompts","public"
+   "wall","font","site","assets","every","generated","motion","prompts"
   ],"sections":[
    [1,1,"Kinetic starter"],
-   [9,2,"Use it"],
-   [29,2,"Files"]
+   [12,2,"Use it"],
+   [32,2,"Files"]
   ]}
  ]},
  {"dir":"templates/micro-starter","files":[
@@ -6576,15 +6576,15 @@
   ]},
   {"file":
    "README.md",
-   "hash":"6ba5e8bad8",
+   "hash":"6b712bfa82",
    "tags":[
-   "form","brief","checks","site","client's","copy","every","list"
+   "form","site","brief","checks","live","brand","client's","copy"
   ],"sections":[
    [1,1,"Micro-starter"],
-   [8,2,"What is in it"],
-   [20,2,"How the agent uses it"],
-   [28,2,"Where things live"],
-   [41,2,"Before it ships"]
+   [11,2,"What is in it"],
+   [23,2,"How the agent uses it"],
+   [31,2,"Where things live"],
+   [44,2,"Before it ships"]
   ]}
  ]},
  {"dir":"templates/spatial-starter","files":[
