@@ -18,8 +18,9 @@ import { linkCommerce } from "./commerce-site";
 import { receiveSite } from "./form-receiver";
 
 export type Deliver = (i: { client: string; job: string; version: number;
-  name: string; files: { path: string; bytes: Uint8Array }[] }) =>
-  Promise<{ ok: boolean; message?: string }>;
+  name: string; order: string;
+  files: { path: string; bytes: Uint8Array }[] }) =>
+  Promise<{ ok: boolean; code?: string; message?: string }>;
 
 type Made = { artifact?: string; loop?: { job?: string;
   render?: { model?: string; route?: string } } };
@@ -56,6 +57,14 @@ export function markDelivered(h: ProdHost, client: string, file: string,
       delivered: { at } }, null, 2)}\n`);
   });
 }
+
+const done = (h: ProdHost, key: string) => h.db.query("insert into "
+  + "host_kv values ('runner-done', $1, '1', $2) on conflict (area, key) "
+  + "do nothing", [key, h.time.iso()]);
+
+const shaOf = (files: { path: string; bytes: Uint8Array }[]) =>
+  files.reduce((s, f) => s.update(f.path).update(f.bytes),
+    createHash("sha256")).digest("hex");
 
 type Due = OrderDeps & { deliver: Deliver; builds: string };
 
@@ -101,14 +110,19 @@ async function deliverOne(h: ProdHost, d: Due, c: string, id: string,
     await tellHeld(h, c, job, sent.message);
     return null;
   }
+  // 5co: the reviewer is paid; files it has refused are not asked again
+  const looked = `look:${c}:${job}:${shaOf(sent.files)}`;
+  const refused = await h.db.query("select 1 from host_kv where area = "
+    + "'runner-done' and key = $1", [looked]);
+  if (refused.rows.length > 0) return null;
   const r = await d.deliver({ client: c, job, version: 1,
-    name: `${c}-site`, files: sent.files });
+    name: `${c}-site`, order: file, files: sent.files });
   if (!r.ok) {
+    if (r.code === "look-gate") await done(h, looked);
     await tellHeld(h, c, job, r.message ?? "the delivery was refused");
     return null;
   }
-  await h.db.query("insert into host_kv values ('runner-done', $1, "
-    + "'1', $2) on conflict (area, key) do nothing", [key, h.time.iso()]);
+  await done(h, key);
   await markDelivered(h, c, file, h.time.iso());
   return job;
 }

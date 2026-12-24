@@ -17,7 +17,7 @@ export const REPO = path.resolve(import.meta.dirname, "../../..");
 
 /** The job a door is metered under, the variable that sets its cap
  * in USD, and the service its generations are filed under. */
-export type AskOpts = { job?: string; capEnv?: string;
+export type AskOpts = { job?: string; capEnv?: string; cap?: string;
   service: string };
 /** A reader judges and names no service of its own (a read). */
 export type ReadOpts = Omit<AskOpts, "service">;
@@ -45,7 +45,7 @@ async function metered(env: Env, o: ReadOpts) {
   const dir = path.join(root, "internal", job);
   if (u.readCap(dir) === null) {
     u.writeCap(dir, Number(env[o.capEnv ?? "MARKETING_SEARCH_CAP_USD"]
-      ?? "1"));
+      ?? o.cap ?? "1"));
   }
   return { u, c, root, job };
 }
@@ -87,4 +87,21 @@ Promise<Ask | null> {
   return async ({ role, system, task }) => (await u.withUsage({
     job, step: role, role, root }, () => c.claudeAsk({
     model: "claude-sonnet-5-6", system, task }))).text;
+}
+
+type Seen = { step?: string };
+type Bar = { withOrderFile: <T>(file: string, fn: () => T) => T };
+
+/** The delivery's reviewer (5co): one metered call that sees pictures,
+ * under the order's file and a job of its own with a cap in USD. */
+export async function reviewerOf(env: Env) {
+  const m = await metered(env, { job: "INT-cheap-look",
+    capEnv: "MARKETING_LOOK_CAP_USD", cap: "10" });
+  if (!m) return null;
+  const { u, c, root, job } = m;
+  const bar = await load<Bar>("tools/lib/sector-bar-door.mjs");
+  return (order: string) => (r: object) => bar.withOrderFile(order, () =>
+    u.withUsage({ job, step: (r as Seen).step ?? "review",
+      role: "creative-director", service: "website", root }, () =>
+      c.claudeAsk(r as Parameters<Claude["claudeAsk"]>[0])));
 }

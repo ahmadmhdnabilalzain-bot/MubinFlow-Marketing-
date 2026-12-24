@@ -24,7 +24,9 @@ function world(clients: string[], page: (c: string) => string) {
       state: async () => ({ step: "hosting" }) }) };
   const h = { time: { iso: () => "" }, db: { query: async (q: string,
     p: string[]) => {
-    if (q.startsWith("select")) return { rows: [] };
+    if (q.startsWith("select")) {
+      return { rows: keys.has(p[0]!) ? [{}] : [] };
+    }
     // the order's lock: always free here
     if (p[0]!.startsWith("svc/")) return { rows: [{}] };
     const rows = keys.has(p[0]!) ? [] : [{}];
@@ -57,6 +59,18 @@ describe("a delivery that cannot go out", () => {
       expect(sent).toEqual(["J-b"]);
       expect(w.told).toEqual(["a"]);
     });
+  it("does not pay to review the same refused files twice", async () => {
+    const w = world(["a"], () => "index.html");
+    const seen: string[] = [];
+    const d = { ...w.d, builds: w.builds, deliver: async (
+      i: { order: string }) => {
+      seen.push(path.basename(i.order));
+      return { ok: false, code: "look-gate" };
+    } };
+    await deliverDue(w.h, d);
+    await deliverDue(w.h, d);
+    expect(seen).toEqual(["order.json"]);
+  });
   it("says on the order file that the files were handed over", async () => {
     const w = world(["a"], () => "index.html");
     await deliverDue(w.h, { ...w.d, builds: w.builds,

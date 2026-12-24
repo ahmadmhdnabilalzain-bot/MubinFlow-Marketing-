@@ -22,7 +22,7 @@ import { reportMail } from "./runner-mail";
 import { registerSchedule } from "./schedule-doors";
 import { adsDoorsOf } from "./ads-doors";
 import { adsMachine } from "./order-machines";
-import { askOf, REPO } from "./model-ask";
+import { askOf, REPO, reviewerOf } from "./model-ask";
 import { hostReadBack } from "./read-back-wiring";
 import { websiteMakers } from "./website-makers";
 import { siteLaunchDoors } from "./site-launch";
@@ -50,14 +50,17 @@ async function ordersOf(h: ProdHost, env: Env) {
 
 /** The app's own zip delivery, loaded from the app's source when the
  * app is there (the runner may run beside it). */
-async function deliverOf(h: ProdHost): Promise<RunnerWiring["deliver"]> {
+async function deliverOf(h: ProdHost, env: Env):
+Promise<RunnerWiring["deliver"]> {
   const file = path.resolve(import.meta.dirname,
     "../../../apps/web/src/server/zip-deliver.ts");
   if (!fs.existsSync(file)) return undefined;
   const m = await import(pathToFileURL(file).href) as {
     deliverSiteZip(k: unknown, i: never): Promise<{ ok: boolean }> };
+  const reviewer = await reviewerOf(env);
+  // without a reviewer the delivery refuses (5co) and our team is told
   return (i) => m.deliverSiteZip({ ports: { store: h.ports.store } },
-    i as never);
+    { ...i, ...(reviewer ? { ask: reviewer(i.order) } : {}) } as never);
 }
 
 /** The address of the support page, named in the note that asks what
@@ -168,7 +171,7 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
   const orders = await ordersOf(h, env).catch(() => undefined);
   const tools = env.MARKETING_ORDERS_DIR ? await loadTools()
     .catch(() => null) : null;
-  const deliver = tools ? await deliverOf(h).catch(() => undefined)
+  const deliver = tools ? await deliverOf(h, env).catch(() => undefined)
     : undefined;
   // the makers put a job's frame set among the client's own files
   const made = tools ? await websiteMakers(env,

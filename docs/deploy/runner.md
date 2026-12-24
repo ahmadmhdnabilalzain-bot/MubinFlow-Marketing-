@@ -61,6 +61,10 @@ sender takes; nothing is mailed from the runner.
 - `MARKETING_BUILDS_DIR`, `MARKETING_HOST_IP`: where built sites are
   kept, and the address a live site must point at; without them no live
   check runs.
+- `MF_CASE_SHEETS`: the folder of case sheet pictures, one folder a
+  site, that the delivery's reviewer compares the work with. With none,
+  or without `MF_JOBS_ROOT`, no zip is delivered and our team is told.
+- `MARKETING_LOOK_CAP_USD`: the cap on that reviewer's paid calls (10).
 - `MARKETING_ORDERS_DIR`: `<dir>/<client>/order.json`, the order files
   the order rules read; without it the order rules do not run, and the
   host's report says so by this name.
