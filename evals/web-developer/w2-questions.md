@@ -2,7 +2,8 @@
 
 Answer from the pack alone. Each shows the expected answer and file.
 Questions marked (expert) are at interviewer depth for the area. No
-hands-on task is set (LEDGER 4gs).
+hands-on task is set (LEDGER 4gs). GSAP is for reading a reference only:
+our build uses no GSAP.
 
 ### Q1
 What does the GSAP licence prohibit, and does a client's website fall under it?

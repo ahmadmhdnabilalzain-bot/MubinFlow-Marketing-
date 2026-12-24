@@ -132,8 +132,8 @@ pay later (Tabby, Tamara), cash on delivery, couriers.
 - Freeze non-security changes for stores in the week before Eid,
   White Friday and December gifting; see Rimal Roastery's pattern.
 - Friday is the half working day in many UAE businesses; do not leave a
-  release unattended into the weekend; weekend alerts need a named
-  owner (an agent or a client contact). [judgment]
+  release unattended into the weekend; on a client's site, weekend
+  alerts go to the client's own named person (4rz). [judgment]
 
 ## Privacy and consent
 

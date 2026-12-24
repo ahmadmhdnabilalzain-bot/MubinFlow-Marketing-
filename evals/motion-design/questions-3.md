@@ -10,7 +10,8 @@ what is judged, and how are the parts built if footage is used?
 
 Expected answer: The route is the agent's choice for the job (LEDGER 4ae):
 filmed footage, photographs, generated shots or a piece made wholly by
-code, which can be finished work; what is judged is the result beside
+code (type, data charts, flat repeats; code never draws pictures or
+objects), which can be finished work; what is judged is the result beside
 its references, and what reads as cheap is weightless movement, flat
 shapes, no blur or depth, stiff timing. With footage: cut, grade and
 finish the sound in FFmpeg; render lettering and graphics with alpha in

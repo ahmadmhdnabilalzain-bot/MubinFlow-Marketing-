@@ -36,8 +36,8 @@ images from "Astro: server islands and images"; Svelte from "Svelte
   the page. [S5415]
 - Starting point: one collection per content type (services, case
   studies, team), `glob` loader for Markdown, a schema with `z.string()`
-  for required fields, and a language field for Arabic and English
-  entries. [S5415][judgment]
+  for required fields, and a language field for the chosen
+  languages. [S5415][judgment]
 
 ## Svelte 5 state
 
@@ -110,6 +110,6 @@ that person already uses over the framework you prefer. [judgment]
 
 Done when every island has a stated directive and reason; the build
 output shows each island's size; content schemas fail the build on a
-missing field; Arabic and English entries share one schema; and the
+missing field; entries in each chosen language share one schema; and the
 page works with script disabled for everything except the named
 islands.

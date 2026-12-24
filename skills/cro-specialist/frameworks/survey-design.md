@@ -49,9 +49,10 @@ Open-ended, short, tied to the page and moment:
    no consensus on a number: five is often not enough; studies it cites
    put saturation at 12 interviews, 20 to 30 for 90 to 95% of customer
    needs, and a practical UX stop at about six, accepting that a theme
-   may be missed [S73][S18129]. Start with six and add more only while
-   new themes keep appearing; for on-site surveys aim for 50 or
-   more answers on one page before drawing themes [judgment].
+   may be missed [S73][S18129]. Where the client runs interviews itself,
+   start with six and add more only while new themes keep appearing; for
+   on-site surveys aim for 50 or more answers on one page before drawing
+   themes [judgment].
 2. Code each answer into themes (price, trust, clarity, delivery,
    missing information, technical error, fit). Two passes: first
    free, then merge.

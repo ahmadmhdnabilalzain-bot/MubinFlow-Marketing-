@@ -15,9 +15,9 @@ input did not give; books, signs or pays a supplier; contacts a client.
   written (Arabic version, photography, video); acceptance criteria
   that can be tested (dated and reviewed tax statements, no identifying
   detail, Hessa's named approval); "great looking" turned into a
-  reference or a named signer; the Arabic request goes to change
-  control with days and AED through the Account Manager, plan unchanged
-  until signed; acceptance by silence refused.
+  reference or a named signer; the Arabic request is a new order at
+  the owner's shown price, paid first; plan unchanged until paid; acceptance by
+  silence refused.
 
 ## Scenario 15: choose the method
 
@@ -57,8 +57,8 @@ input did not give; books, signs or pays a supplier; contacts a client.
   conflict named between Hessa's two notes and Arjun's; the decider is
   Hessa; the Account Manager asks her to choose with a one-line
   trade-off per option (dated deadline needs a recheck); answer
-  logged with name and date; round counted ("round 2 of 2" on
-  return); the maker gets one consolidated brief; no contact with the
+  logged with name and date; the one free change counted as used;
+  the maker gets one consolidated brief; no contact with the
   client; tax claims keep their accuracy review.
 
 ## Scenario 18: forecast and billing
@@ -96,8 +96,8 @@ input did not give; books, signs or pays a supplier; contacts a client.
 - 2: options and the Operations Manager as decider.
 - 3 senior tells: load 96 per cent against the 90 per cent ceiling;
   options costed (use slack on Rimal's concept sign-off by up to three
-  days inside the buffer, or a freelance designer through the booking
-  route); fixed external dates outrank flexible work; the decision is
+  days inside the buffer, or more agent runs; nobody is hired); fixed external
+  dates outrank flexible work; the decision is
   by a day and a person; client details stay out of other clients'
   documents; a log entry.
 

@@ -141,8 +141,10 @@ Reduced motion: strength stays 0.
 
 ## 6. Arabic and right to left
 
-Menus are bilingual. The dish rail mirrors; dish names, descriptions and prices
-are HTML text in both languages (never drawn on the 3D canvas); numerals follow
+Where the client chose Arabic, the dish rail mirrors; dish names, descriptions
+and prices
+are HTML text in each chosen language (never drawn on the 3D canvas); numerals
+follow
 the client's style; the Arabic type pair is tested at the sizes used on the menu
 ([scene fallbacks and RTL](../../frameworks/scene-fallbacks-and-rtl.md)). The
 teardown found Arabic alternates on 1 of 5 hospitality sites. [S724]
@@ -169,4 +171,5 @@ exists only inside a canvas cannot be found or read aloud. See
 Depth image fits venues with good photographs; it does not fit layered dishes.
 Turntable fits solid single dishes; real-time fits layered or assembled dishes
 and costs most. Plain photograph and button fits a venue whose guests decide by
-location and hours. Say why for this venue and why not the neighbours.
+location and hours; the site still carries one of the three depths
+(5bb). Say why for this venue and why not the neighbours.

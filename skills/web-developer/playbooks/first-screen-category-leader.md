@@ -43,7 +43,7 @@ From top to bottom, desktop first:
    never in a fake browser or app window frame (4jb), one hero screen
    and up to two supporting cards. On desktop it sits right or below
    the text; on phone below the buttons.
-8. **Suite row**: the products as a row of cards (icon, name,
+8. **Suite row**: the products as cards, one lead product larger (icon, name,
    one line, status tag), visible at the bottom of the first screen
    or just below the fold on a 1280 by 800 view. Done when at least
    the first four products are visible without scrolling on
@@ -55,8 +55,8 @@ brand names are isolated runs (see [bilingual pages](bilingual-rtl-pages.md)).
 
 ## Product visual rules
 
-- Use the supplied screens. If none exist, show the interface as a
-  clean rebuilt mock-up labelled as such in the brief, never stock
+- Use the supplied screens. If none exist, ask the client for
+  screenshots and never rebuild a screen (5bd, 5bv), and use no never stock
   photos of people at laptops.
 - One focal screen; supporting cards no more than two, offset, with
   a soft shadow. Floating glass data cards beside a centrepiece are

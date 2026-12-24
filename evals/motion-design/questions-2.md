@@ -107,7 +107,9 @@ Who chooses the route for a subject, what is judged, and what is the failure?
 Expected answer: The route is the agent's choice for the job: code (the studio,
 Canvas, SVG, Three.js, WebGL and GLSL, HyperFrames, Blender), filmed or
 photographed material, or generation; none is a sketch by nature, and a piece
-made wholly by code can be finished work. What is judged is the result beside
+made wholly by code (type, data charts, flat geometric repeats) can be
+finished work; code never draws pictures, objects, liquid or smoke. What
+is judged is the result beside
 its references: would the five leading companies of the client's field put it
 on their own page. The failure is cheap craft on any route: weightless
 movement, no light, shadow or material, no depth of field or motion blur, stiff
