@@ -14,12 +14,16 @@ import { jobLines, planOf } from './card-preview-plan.mjs';
 import { runCardPreviews, TRIES } from './card-preview-run.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { makeImage } from './preview-image.mjs';
+import { onRecord } from './prompt-write.mjs';
 import { gatewayFaults } from './preview-preflight.mjs';
 import { estimate, readPrices } from './preview-cost.mjs';
+import { choiceOf, gateProblems } from './screen-choice-command.mjs';
 import { withUsage } from './usage.mjs';
+import { suiteRecordOf } from './visual-flow-council.mjs';
 
 // what these calls make or judge, for the guides (4zn)
-const ACTIONS = ['judge:picture-product', 'judge:web-concept',
+const ACTIONS = ['website-guide', 'judge:picture-product',
+  'judge:web-concept',
   'judge:page-layout', 'judge:logo-mark'];
 
 const ROOT = new URL('../../', import.meta.url);
@@ -29,7 +33,7 @@ const USAGE = 'usage: node tools/visual-flow.mjs cards-preview '
 
 const json = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
 export const readerModel = () => json(new URL('org/runtime.json', ROOT))
-  .models['marketing-strategist'];
+  .models['generation-specialist'];
 
 /** The shown cards of the filed record, their slots filled; with the
  * job's usage `lines`, each with its plan call (or why it has none). */
@@ -40,7 +44,8 @@ export function shownCards(file, lines) {
   }
   return rec.shown.map((id) => {
     const kept = rec.kept.find((k) => k.id === id);
-    return { ...kept.filled, ...(lines ? planOf(kept, rec, lines) : {}) };
+    return { ...kept.filled, note: kept.scores?.why,
+      ...(lines ? planOf(kept, rec, lines) : {}) };
   });
 }
 
@@ -118,14 +123,22 @@ function inputsOf(orderFile, opts, order) {
   return { cards, i: { order, opts, out, facts: cardFacts(order) } };
 }
 
+// the prompt's writer is a picture maker: its action's rules and guides
+// (4zn), never actions found in the words of the guides it is sent
+const MAKER = ['picture-place', 'picture-product'];
+export const askOf = (ask) => (q) => ask(q.prompting
+  ? { ...q, actions: MAKER, actionText: q.system }
+  : { ...q, actions: ACTIONS });
+
 /** The paid run, every call on the job's spend line. */
 async function paidRun(cards, i, model) {
-  const ctx = { actions: ACTIONS,
+  const ctx = {
     job: i.opts['job-number'], step: 'cards-preview',
     service: 'website', role: 'generation-specialist',
     root: process.env.MF_JOBS_ROOT, spend: i.order.spend };
   return withUsage(ctx, () => runCardPreviews(cards, i,
-    { image: (a) => makeImage(a), ask: claudeAsk, model }));
+    { image: onRecord(i.out, (a) => makeImage(a)),
+      ask: askOf(claudeAsk), model }));
 }
 
 /** The command. `io`: { read } (the order's reader). */
@@ -138,6 +151,10 @@ export async function cardsPreviewCommand(orderFile, opts, io) {
   }
   const { cards, i } = inputsOf(orderFile, opts, io.read(orderFile));
   const model = readerModel();
+  const choice = choiceOf(orderFile);
+  const missing = gateProblems(choice, suiteRecordOf(i.order)?.live ?? []);
+  if (paid && missing.length) return refuse(`REFUSED: ${missing.join('; ')}`);
+  if (choice && !missing.length) i.opts = { ...opts, choice };
   if (opts.preflight) return preflight(cards, i, model);
   const s = paid ? await paidRun(cards, i, model) : await runCardPreviews(
     cards, i, { ...standIns(cards, i), model });

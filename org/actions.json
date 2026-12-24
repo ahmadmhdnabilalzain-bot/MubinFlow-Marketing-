@@ -822,6 +822,23 @@
     ["@account/frameworks/feedback-translation.md", "Rules", "Failure modes"]
    ]
   },
+  "website-guide": {
+    "is": "a making, planning or judging step of a website",
+    "makes": ["text", "website"],
+    "why": "the owner's website guide goes with every such call",
+    "guides": [
+      ["skills/website-guide/owner-guide.md"],
+      ["skills/website-guide/owner-guide-2.md"],
+      ["skills/website-guide/minimum-bar.md"],
+      ["skills/website-guide/concept-lessons.md"]
+    ],
+    "judgeGuides": [
+      ["skills/website-guide/owner-guide.md"],
+      ["skills/website-guide/owner-guide-2.md"],
+      ["skills/website-guide/minimum-bar.md"],
+      ["skills/website-guide/concept-lessons.md"]
+    ]
+  },
   "web-concept": {
    "sectorBar": true,
    "is": "a website concept: the idea of a whole page design",

@@ -20,7 +20,7 @@ measured.
 - Line sweep 8: seven changed files read whole, two faults mended
 - Regenerate after joining the integration branch
 
-Ingest journal: 877 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 859 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -59,7 +59,7 @@ service's own.
 The door: every call of the service carries 31 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 296 cards of 182 owner rules (28815 characters) bind this service;
+Rule cards: 296 cards of 182 owner rules (28849 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 299510 | 74878 |
+| stable door prefix (cached) | 299544 | 74886 |
 | pack list after it | 462 | 116 |
 
 By size, 91.6 per cent of a call is the stable prefix, which a warm call reads

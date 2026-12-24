@@ -83,7 +83,7 @@ const records = memoryRecords();
 const plans = [];
 const genPorts = async (c, o, dir) => {
   const real = await genFilmPorts({ job: `INT-social-${O}`,
-    jobsRoot: process.env.MF_JOBS_ROOT, dir, via: 'direct', capUsd: 6,
+    jobsRoot: process.env.MF_JOBS_ROOT, dir, via: 'loop', capUsd: 6,
     brief: { business: brief.business, order: o } });
   return { ...real, restyle: async (a) => {
     const op = planRestyleOp(m, check, a);

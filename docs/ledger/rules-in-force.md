@@ -727,9 +727,9 @@ replaced is left out. The full entry is in LEDGER.md
   test, on the agency's own website; then the owner shares material and tests
   the product as a normal customer with his own apps, which is the real test.
 - 4he: Before any proposal, study the client's site and accounts (last 30 posts,
-  what it sells, past strategy). Every agent the service needs takes part before
-  the proposal; any business comes in through the chat and picks a service.
-  (Replaced in part by 4re, 4qs.)
+  what it sells, past strategy). All agents the service needs join before the
+  proposal; any business enters by the chat and picks a service. (Replaced in
+  part by 4re, 4qs.)
 - 4hf: The agents reason; no fixed script, no timers (owner, 14 Dec) | -
   **Owner**: nothing in the agents' work is fixed in code; that is why the
   agency uses AI: reasoning, logic and the knowledge packs. No time limit

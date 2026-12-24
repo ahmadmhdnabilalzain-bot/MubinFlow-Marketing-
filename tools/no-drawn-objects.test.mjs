@@ -9,9 +9,9 @@ import { tsImport } from 'tsx/esm/api';
 import { assemble, placeable } from './lib/web-assemble.mjs';
 import { catalogue } from './lib/web-mounts.mjs';
 import { bundleInputs, runtimeSource } from './lib/web-bundle.mjs';
-import { DRAWN_BLOCKS, DRAWN_VALUES, LAND_WORLDS, drawnFaults, shapeHits }
+import { DRAWN_BLOCKS, DRAWN_VALUES, drawnFaults, shapeHits }
   from './lib/drawn-objects.mjs';
-import { SCENES, SCENE_WORLD } from './lib/site-build/design.mjs';
+import { SCENES } from './lib/site-build/design.mjs';
 import { loadPicker } from './lib/pick-catalogues.mjs';
 import { catalogueSummary, motionRefusal } from './lib/social-motion.mjs';
 
@@ -80,10 +80,11 @@ test('the withdrawn blocks and values are not offered', () => {
   }
   const stack = offered.find((d) => d.id === 'layer-stack').props
     .properties.layers.items.properties;
-  assert.deepEqual(stack.scene.enum, ['env-scene']);
-  const world = offered.find((d) => d.id === 'env-scene').props.properties;
-  assert.deepEqual(world.family.enum, LAND_WORLDS);
-  assert.deepEqual(stack.family.enum, LAND_WORLDS);
+  // no scene layer, no world, no path in particles is offered at all
+  assert.ok(!stack.kind.enum.includes('scene'));
+  assert.equal(stack.scene, undefined);
+  const particle = offered.find((d) => d.id === 'particle-form').props;
+  assert.equal(particle.properties.path, undefined);
 });
 
 const mount = (id, props, inner = '<p>x</p>') => `<html><head></head>`
@@ -94,9 +95,10 @@ const named = [...Object.keys(DRAWN_BLOCKS).map((id) => [id, {}]),
   ...Object.entries(DRAWN_VALUES).flatMap(([id, r]) => Object.keys(r.values)
     .map((v) => [id, { [r.prop]: v }])),
   ['fx-piece', { name: 'tunnel' }],
+  ['shader-ripples', { shader: 'pond-rings' }],
   ['layer-stack', { layers: [{ id: 'a', kind: 'scene' }] }],
   ['layer-stack', { layers: [{ id: 'a', kind: 'scene', scene: 'env-scene',
-    family: 'fort' }] }],
+    family: 'sky' }] }],
   ['particle-form', { path: 'M0 0L9 9' }]];
 
 test('the assembler refuses each by name, in plain words', async () => {
@@ -114,26 +116,20 @@ test('the client\'s own pictures and mark still pass', () => {
   fs.writeFileSync(path.join(dir, 'mark.svg'), '<path d="M0 0L9 9"/>');
   const ok = [{ id: 'fx-piece', propsText: '{"name":"tunnel"}',
     inner: '<img src="a.jpg">' }, { id: 'particle-form', inner: '',
-    propsText: '{"path":"M0 0L9 9"}' }];
-  const land = [{ id: 'env-scene', propsText: '{"family":"dunes"}',
-    inner: '' }, { id: 'layer-stack', inner: '', propsText: '{"layers":'
-    + '[{"id":"a","kind":"scene","scene":"env-scene"}]}' }];
-  assert.deepEqual(drawnFaults([...ok, ...land],
-    { dir, files: ['mark.svg'] }), []);
+    propsText: '{"word":"Dubai"}' }, { id: 'shader-ripples',
+    inner: '<img src="a.jpg">', propsText: '{}' }];
+  assert.deepEqual(drawnFaults(ok, { dir, files: ['mark.svg', 'a.jpg'] }),
+    []);
+  // ripples over a picture that is not the order's are over nothing real
+  assert.equal(drawnFaults([ok[2]], { dir, files: [] }).length, 1);
 });
 
 test('the design step and the pickers offer no drawn world', async () => {
-  const shut = Object.keys(DRAWN_VALUES['env-scene'].values);
-  assert.ok(SCENES.includes('env-scene'));
-  assert.ok(!shut.includes(SCENE_WORLD), SCENE_WORLD);
+  assert.ok(!SCENES.includes('env-scene'));
   const pick = await loadPicker();
   const m = await ts('packages/env-scenes/src/catalogue.ts');
   assert.ok(m.pick().some((e) => e.id === 'world.fort'), 'planted');
-  assert.ok(pick.registeredKinds().includes('scene'));
-  const rows = pick.pickForConcept({});
-  const ids = rows.picks.scene.map((e) => e.id);
-  assert.ok(ids.includes('world.dunes'));
-  for (const w of shut) assert.ok(!ids.includes(`world.${w}`), w);
+  assert.ok(!pick.registeredKinds().includes('scene'));
 });
 
 test('the film writer is not offered a drawn thing', async () => {

@@ -107,6 +107,10 @@ const seconds = (file) => spawnSync('ffprobe', ['-v', 'error',
   '-show_entries', 'format=duration', '-of', 'csv=p=0', file],
 { encoding: 'utf8' }).stdout.trim() * 1;
 
+/** The words every plate prompt holds (given to its writer). */
+const PLATE = 'Editorial photograph, natural light, no text, no letters, '
+  + 'no logos, no people\'s faces.';
+
 /** The fal operation of one shot, planned and priced, nothing sent:
  * the start frame, the end frame, the tagged pictures and the voice go
  * in as uploads and are checked against the endpoint's schema (`m` is
@@ -203,14 +207,16 @@ export async function genFilmPorts(o) {
     /** One picture of the order (a plate): the sanctioned proof path
      * when the order's own picture step is held (4ts). */
     async picture({ prompt, ratio = '9:16' }) {
-      const op = planned(m.planFalEndpoint(NB3, { prompt: `${prompt} `
-        + 'Editorial photograph, natural light, no text, no letters, no '
-        + 'logos, no people\'s faces.', aspect_ratio: ratio,
-      resolution: '2K', num_images: 1, output_format: 'png' },
-      { check, uploads: [] }));
-      const got = await send('social-film-plate', op);
-      return { bytes: Buffer.from(got.files[0]), standIn: false,
-        costUsd: got.cost / 1e6 };
+      const made = await loop('picture', prompt, async (text) => {
+        const op = planned(m.planFalEndpoint(NB3, { prompt: text,
+          aspect_ratio: ratio, resolution: '2K', num_images: 1,
+          output_format: 'png' }, { check, uploads: [] }));
+        const got = await send('social-film-plate', op);
+        const bytes = Buffer.from(got.files[0]);
+        return { content: bytes, bytes, files: [{ name: 'plate.png',
+          bytes }], note: 'the plate', costUsd: got.cost / 1e6 };
+      }, { model: 'nano_banana_3', fixed: [PLATE] });
+      return { bytes: made.bytes, standIn: false, costUsd: made.costUsd };
     },
     /** The speaker or the guest: a cast and judged person, on every
      * door (4zi). */
@@ -256,13 +262,14 @@ export async function genFilmPorts(o) {
           x.value} (${x.limit}) ${x.pass ? 'ok' : 'OUT'}`).join('; ') };
     },
     async shot(a) {
+      const filmModel = a.model ?? 'happy_wan';
       return loop('film', a.prompt, async (text) => {
         const op = planned(planShotOp(m, check, { ...a, prompt: text }));
         const got = await send('social-film-shot', op);
         return { content: Buffer.from(got.files[0]), files: [],
           note: 'the shot', costUsd: got.cost / 1e6,
           bytes: Buffer.from(got.files[0]) };
-      });
+      }, { model: filmModel });
     },
     /** A client's clip made again (f-restyle): Muse video-to-video for
      * a new look, Happy Wan with the clip as motion reference. */
@@ -273,7 +280,7 @@ export async function genFilmPorts(o) {
         return { content: Buffer.from(got.files[0]), files: [],
           note: 'the clip made again', costUsd: got.cost / 1e6,
           bytes: Buffer.from(got.files[0]) };
-      });
+      }, { model: a.mode === 'restyle' ? 'muse_video_2_0' : 'happy_wan' });
     },
     /** The retry ladder (takes-ladder): the next step for a shot's
      * takes; the ceiling per shot is one dollar of takes. */
@@ -300,7 +307,7 @@ export async function genFilmPorts(o) {
       let spent = 0;
       const made = async (text) => {
         const sheet = { sheet: 1, kind: 'music', instrumental: true,
-          prompt: `${text} Instrumental only, no voice.` };
+          prompt: text };
         const got = await metered('social-film-score', () => elevenMusic
           .generate({ ...ctx(), key }, req, sheet));
         if (got.ok === false) throw new Error(got.message);
@@ -311,7 +318,8 @@ export async function genFilmPorts(o) {
       // the music producer's seat writes the prompt, the maker's guide
       // before it and before its judge (5aw)
       const bed = await loop('sound', prompt, made, {
-        model: MUSIC_MODELS[0], actions: ['music-sound'] });
+        model: MUSIC_MODELS[0], actions: ['music-sound'],
+        fixed: ['Instrumental only, no voice.'] });
       return { bytes: bed.bytes, costUsd: spent };
     } })),
     /** The completed scene read through the media-gen film lint (free,

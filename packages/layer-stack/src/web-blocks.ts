@@ -23,7 +23,7 @@ const PKG = "@payroll/marketing-layer-stack";
 export const WEB_BLOCKS: WebBlockDescriptor[] = [
   { id: "layer-stack", package: PKG, family: "layers", kind: "mount",
     mount: "mountStack",
-    what: "Layers of picture, video, landscape, text or colour laid over " +
+    what: "Layers of picture, video, text or colour laid over " +
       "one canvas with blend modes, masks and effect passes.",
     props: obj({
       width: num(1280, 64, 4096, "Canvas width in pixels"),
@@ -34,13 +34,9 @@ export const WEB_BLOCKS: WebBlockDescriptor[] = [
           blend: "normal", opacity: 1 }],
         items: obj({
           id: str("layer", "Unique layer name"),
-          kind: pick("solid", ["image", "video", "text", "solid", "scene"],
+          kind: pick("solid", ["image", "video", "text", "solid"],
             "What the layer holds"),
           colour: str("#10151c", "Fill for a solid", { pattern: HEX }),
-          scene: pick("env-scene", ["env-scene"],
-            "For a scene layer: the landscape drawn in the same mount"),
-          family: pick("sky", ["sky", "coast", "dunes", "terrain"],
-            "Scene layer: which world"),
           effect: str("", "An effect id applied to this layer, such as " +
             "gaussian-blur or bloom; empty for none"),
           blend: pick("normal", BLEND_MODES, "Blend mode"),

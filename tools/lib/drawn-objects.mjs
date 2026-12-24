@@ -1,13 +1,10 @@
-// No agent places an object drawn in code (5ad, 4sf, 4tn). A thing a
-// visitor would name (an object, a building, a plant, a person, a
-// place) is a generated picture or film, the client's own picture, or
-// a generated, scanned or supplied 3D model. Light, colour, grain,
-// fluid, fabric and particles in a shader may stay. This file is the
-// one list of what is shut; the assembler, the pickers and the test
-// read it.
-import fs from 'node:fs';
-import path from 'node:path';
-import { DRAWN_CURSORS } from './own-pieces.mjs';
+// No agent places an object, a liquid, a smoke or a scene drawn in code
+// (5ad, 4sf, 4tn, 5bc). A thing a visitor would name is a generated
+// picture or film, the client's own picture, or a generated, scanned or
+// supplied 3D model. Light, colour, grain and particles may stay, and a
+// shader may light, bend or grade a real picture. This file is the one
+// list of what is shut; the assembler, the pickers and the tests read it.
+import { DRAWN_CURSORS, DRAWN_SHADERS } from './own-pieces.mjs';
 
 export const WHY = 'objects are never drawn in code: ask the picture '
   + 'seat for a generated picture or film, or use the client\'s own '
@@ -23,22 +20,28 @@ export const DRAWN_BLOCKS = {
     + 'shapes, not photographed',
   'mockup-screen-clip': 'its device is built from shapes, not '
     + 'photographed',
+  'bg-liquid': 'it draws liquid metal in a shader',
+  'fluid-ink': 'it draws flowing liquid in a shader',
+  'env-scene': 'it draws a whole world in code',
+  'shader-water': 'it draws water in a shader',
+  'shader-sky': 'it draws a sky and a horizon in a shader',
+  'shader-solid': 'it draws solid things in a shader',
 };
 
 const solid = 'it draws a solid object in a shader';
-/** Worlds of env-scene that stay: cloud, water and terrain. Every
- * other world is made of named objects built from shapes. */
-export const LAND_WORLDS = ['sky', 'coast', 'dunes', 'terrain'];
-const made = (what) => `its world is ${what} built from shapes`;
-const WORLDS = { abstract: made('faceted shapes'),
-  skyline: made('towers'), studio: made('a plinth and a vessel'),
-  arcade: made('arches'), oasis: made('palms'),
-  creek: made('dhows and houses'), fort: made('a fort'),
-  gallery: made('plinths and panels'), interior: made('a room and a lamp') };
+/** A shader named by DRAWN_SHADERS, with its reason. */
+function shaders(...ids) {
+  return Object.fromEntries(ids.filter((id) => DRAWN_SHADERS.includes(id))
+    .map((id) => [id, 'it draws a liquid, smoke or landscape itself']));
+}
 
 /** Values of a prop that draw an object, by block. */
 export const DRAWN_VALUES = {
-  'env-scene': { prop: 'family', values: WORLDS },
+  'shader-extra': { prop: 'shader', values: shaders('melt-metaballs',
+    'facet-gem-smoke') },
+  'shader-light': { prop: 'shader', values: shaders('ember-plume') },
+  'shader-waves': { prop: 'shader', values: shaders('swell-layers',
+    'dune-bands') },
   'fx-piece': { prop: 'name', values: { blob: solid, glass: solid,
     sculpt: solid, orb: solid, star: solid,
     glow: 'it draws arches in a shader' } },
@@ -46,6 +49,8 @@ export const DRAWN_VALUES = {
     DRAWN_CURSORS.map((c) => [c,
       'it draws an object or a creature in code'])) },
 };
+/** Ripples are light over a real picture only: the mount must hold one. */
+export const OVER_PICTURE = ['shader-ripples'];
 /** Pieces that hang pictures: without them the shader draws scenery. */
 const CARD_PIECES = ['tunnel', 'helix', 'tilt'];
 
@@ -59,16 +64,18 @@ const propsOf = (m) => {
   try { return plain(JSON.parse(m.propsText || '{}')); } catch { return {}; }
 };
 
-/** A particle path must be taken from an SVG file of the order. */
-function pathFaults(props, { files = [], dir }) {
-  const d = String(props.path ?? '').trim();
-  if (!d) return [];
-  const own = files.filter((f) => /\.svg$/i.test(f)).some((f) => {
-    const at = path.resolve(dir ?? '.', f);
-    return fs.existsSync(at) && fs.readFileSync(at, 'utf8').includes(d);
-  });
-  return own ? [] : ['particle-form: "path" refused, it is not a path '
-    + `of an SVG file of this order; ${WHY}`];
+/** A path is a symbol drawn in particles; only words are lettering. */
+const pathFaults = (props) => (String(props.path ?? '').trim()
+  ? [`particle-form: "path" refused, it draws a symbol in code; ${WHY}`]
+  : []);
+
+/** A light effect over nothing draws the scene itself. */
+function underFaults(m, files) {
+  if (!OVER_PICTURE.includes(m.id)) return [];
+  const own = [...m.inner.matchAll(/<img\b[^>]*\ssrc=["']([^"']+)["']/gi)]
+    .some((x) => files.includes(x[1]));
+  return own ? [] : [`${m.id}: refused without a real picture under it, `
+    + `an <img> of a file of the order in the mount; ${WHY}`];
 }
 
 function valueFaults(m, props) {
@@ -85,25 +92,23 @@ function valueFaults(m, props) {
 
 function layerFaults(m, props) {
   if (m.id !== 'layer-stack') return [];
-  const stays = (l) => l.scene === 'env-scene'
-    && LAND_WORLDS.includes(l.family ?? 'sky');
   const layers = Array.isArray(props.layers) ? props.layers : [];
-  return layers.filter((l) => l?.kind === 'scene' && !stays(l))
+  return layers.filter((l) => l?.kind === 'scene')
     .map((l) => `layer-stack: scene layer "${l.id ?? '?'}" refused, it `
-      + `draws objects in code; ${WHY}`);
+      + `draws a scene in code; ${WHY}`);
 }
 
-/** Plain reasons for every mount that would draw an object. */
+/** Plain reasons for every mount that would draw a thing. */
 export function drawnFaults(mounts, ctx = {}) {
   return mounts.flatMap((m) => {
     const block = blockReason(m.id);
     if (block) return [block];
     const props = propsOf(m);
     return [...valueFaults(m, props), ...layerFaults(m, props),
-      ...(m.id === 'particle-form' ? pathFaults(props, ctx) : [])];
+      ...underFaults(m, ctx.files ?? []),
+      ...(m.id === 'particle-form' ? pathFaults(props) : [])];
   });
 }
-
 /** Shape classes and solid maths: what builds an object in code. A
  * flat plane (a screen, a floor, a full frame) is not one. */
 export const SHAPE_CODE = new RegExp([

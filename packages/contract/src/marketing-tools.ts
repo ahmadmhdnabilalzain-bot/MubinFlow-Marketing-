@@ -401,7 +401,8 @@ export const MARKETING_TOOLS = {
       + "model or a scroll frame set; you get the measures and frames." },
   media_make: { input: MarketingMediaMakeInput,
     description: "Make the media an asset of your signed generation "
-      + "plan names (act make), or, as quality reviewer, accept or "
+      + "plan names (act make), file a film the film flow made (act "
+      + "film), or, as quality reviewer, accept or "
       + "refuse an attempt (act judge). The host picks the model, "
       + "checks money and attempts, keeps every try and has it "
       + "looked at." },

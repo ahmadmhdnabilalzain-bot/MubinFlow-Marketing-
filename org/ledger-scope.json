@@ -1304,8 +1304,8 @@
    "replies, separate from the review switch."
   ],
   "4t": [
-   "Judge work, not knowledge held: content beside the six agencies the",
-   "owner named, and better."
+   "Judge work, not knowledge held: content beside the owner's six named",
+   "agencies, and better."
   ],
   "4ai": [
    "Do not put a floating plate behind text over a picture."
@@ -1744,8 +1744,8 @@
    "services to their own chat."
   ],
   "4rl": [
-   "Make corrections to the client's own facts (phone, address, staff",
-   "names, prices, hours) on request; never a revision round."
+   "Correct the client's own facts (phone, address, staff names, prices,",
+   "hours) on request; never a revision round."
   ],
   "4rm": [
    "When 7 days pass after the last round with no approval, email the",
@@ -1792,8 +1792,8 @@
    "beyond us."
   ],
   "4so": [
-   "Only exceptions to 4sn: selling domains or hosting, non-UAE markets,",
-   "and UGC, influencer or shoots until talent registers."
+   "Only exceptions to 4sn: domain or hosting sales, non-UAE markets, and",
+   "UGC, influencer or shoots until talent registers."
   ],
   "4sp": [
    "Serve UAE businesses of every size; never narrow our own audience",
@@ -2091,8 +2091,8 @@
    "comments), each with source; every service reads it."
   ],
   "4zt": [
-   "Every seat call opens the guides of its step; shown work carries the",
-   "guides it was made and judged by, else it is not shown."
+   "Seat calls open their step's guides; shown work carries the guides",
+   "that made and judged it, else it is not shown."
   ],
   "4zx": [
    "Every step of a website order opens the guides of its own work;",
@@ -2119,8 +2119,8 @@
    "GIFs) runs 30 to 60 new frames a second; a cinematic film 24."
   ],
   "5ap": [
-   "All taken into the work is free for commercial use: no unlicensed",
-   "sample pack, font, model weights or named person's style."
+   "All used in the work is free for commercial use: no unlicensed sample",
+   "pack, font, model weights or named person's style."
   ],
   "5ar": [
    "Every film meets the bar of the reference films for quality,",
@@ -2167,7 +2167,7 @@
   ],
   "4ae": [
    "Judge render quality and smoothness too; use code tools (Three.js,",
-   "Blender, shaders) where they beat a video model."
+   "Blender, shaders) where they beat video models."
   ],
   "4az": [
    "Set up Meta campaigns fully, as a senior Meta expert would, with",
@@ -2305,7 +2305,7 @@
    "s; no timeline gap over 2 s; every section filled."
   ],
   "4oy": [
-   "Write each video's note as a sheet: opening and end frame, style,",
+   "Write each video note as a sheet: opening and end frame, style,",
    "time-coded action, camera and lens, type and assets, sound."
   ],
   "4oz": [
@@ -2313,8 +2313,8 @@
    "talent, performance, camera, timed action and speech, audio."
   ],
   "4pb": [
-   "Video models make live-action, UGC, cinematic and multi-shot work;",
-   "vector, UI and walkthrough motion is built with code tools."
+   "Video models make live-action, UGC, cinematic, multi-shot work; code",
+   "tools build vector, UI, walkthrough motion."
   ],
   "4se": [
    "If a viewer would guess AI made it in two minutes, remake it: every",
@@ -2392,12 +2392,12 @@
    "and dialect if he wants one, before work starts."
   ],
   "5bq": [
-   "An agent writes every picture prompt from the maker's guide, and it is",
-   "reviewed, before paying. Code never writes it."
+   "An agent writes each picture prompt from the maker's guide, reviewed",
+   "before paying. The pick of 5bp waits until he has seen them."
   ],
   "5br": [
-   "Rule check: an agent reads the whole pool section and judges by",
-   "meaning. A word found by code only notes, never drops a draft."
+   "Rule check: an agent reads by meaning; a word found by code is a note,",
+   "never a reason to drop. A mend is for every client, never one case."
   ],
   "5bs": [
    "An agent picks a product's screen so a stranger knows what it does,",
@@ -3433,8 +3433,8 @@
   ],
   "4he": [
    [
-    "Every agent the service needs takes part before the proposal; any",
-    "business comes in through the chat and picks a service."
+    "All agents the service needs join before the proposal; any business",
+    "enters by the chat and picks a service."
    ]
   ],
   "4hl": [
@@ -3545,8 +3545,8 @@
   ],
   "4cq": [
    [
-    "Emirati dress is for citizens only: no generated person wears kandura,",
-    "ghutra and agal, abaya or shayla, or is shown as Emirati."
+    "Emirati dress is for citizens only: no generated person is shown as",
+    "Emirati or in kandura, ghutra, agal, abaya or shayla."
    ],
    [
     "No generated voice speaks Emirati dialect in an ad; a client may",
@@ -3608,7 +3608,8 @@
   ],
   "5br": [
    [
-    "A mend is made for every client, never one case."
+    "A word found by code is only a note to the reader, never a reason to",
+    "drop; and a mend is made for every client, never one case."
    ]
   ],
   "5bs": [
