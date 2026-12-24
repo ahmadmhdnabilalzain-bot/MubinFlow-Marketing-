@@ -35,6 +35,14 @@ this file gives the rule for choosing the level.
   it moves to the 15-minute clock when others repost it, press asks
   or a regulator is named.
 
+## The urgent hand-over (levels 3 and 4): nobody phones
+
+Hand the matter over at once, marked urgent. The client's named person
+gets an alert in the app and an email in the same minute, repeated every
+15 minutes until answered. Our replies in that thread and the next
+planned posts wait. A person in danger is asked, in the public reply, to
+call the emergency number. The times of each level stay.
+
 ## Press watch: hostile post that tags the news
 
 A hostile or abusive post that tags news accounts, or is quoted by

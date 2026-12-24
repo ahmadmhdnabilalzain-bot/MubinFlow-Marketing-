@@ -13,7 +13,7 @@ for money, goods or services to remove them. [S45]
 ## Level
 
 Level 4 at once to the Account Manager and the client's named person,
-phone first: a demand for money is a threat ([escalation speed](
+urgent hand-over: a demand for money is a threat ([escalation speed](
 escalation-speed.md)). Re-rate every 30 minutes while it runs.
 
 ## Evidence first, before any flag

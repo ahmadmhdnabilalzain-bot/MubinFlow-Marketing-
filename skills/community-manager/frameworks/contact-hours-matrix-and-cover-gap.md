@@ -17,7 +17,7 @@ The hours that count are the hours of the contact list: the list that
 names who answers an app alert when a case must be decided (the
 client's named people). They are not the hours of the reception desk,
 the agency's agents or any other team. Each person on the list gives
-the hours they will pick up; write the union as one weekly figure.
+the hours they will answer; write the union as one weekly figure.
 
 1. Ask the client for the contact list and the hours each person
    answers. Done when every hour has a name against it or is marked

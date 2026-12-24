@@ -37,7 +37,7 @@ it with the [rules review](../checklists/community-rules-review.md).
 - Approved holding lines in Arabic and English for every platform in
   scope, built from [holding lines](../frameworks/holding-lines.md),
   reviewed by the Arabic Editor, with a "by" hour in Gulf time.
-- Out-of-hours route per platform and the night phone cover, from
+- Out-of-hours route per platform and the night alert cover, from
   [out-of-hours cover](../frameworks/out-of-hours-and-night-cover.md).
 - Holding statement owner for a level 3 or 4 incident.
 
@@ -67,7 +67,7 @@ questions are never a machine row.
 |---|---|---|---|
 
 Levels 1 to 4 as in the escalation speed framework: a named person's
-role, a phone route and a deadline each, and the out-of-hours rule.
+role, an alert route and a deadline each, and the out-of-hours rule.
 
 - Early review trigger: the incident level that reopens these rules.
 

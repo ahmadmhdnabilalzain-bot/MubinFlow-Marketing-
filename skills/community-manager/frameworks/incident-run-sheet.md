@@ -17,7 +17,7 @@ in `community-rules`.
 - **T0**: the minute the first sign reaches you (a message, an alert, a
   count). Not the minute the event happened. Write it in Gulf time.
 - **Mine**: one named person says "this is mine" for the incident. Until
-  a person says it, you keep calling down the list.
+  a person says it, the alert repeats every 15 minutes.
 - **Fact ledger**: a table of every statement the client may make, with
   who confirmed it, how and when. Only a row in the ledger can appear in
   a public line.

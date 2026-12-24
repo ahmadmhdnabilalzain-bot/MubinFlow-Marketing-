@@ -211,7 +211,7 @@ Worked case:
 
 ## Advanced method: the confusion check
 
-Every month sample 30 classified items and have a second person class
+Every month sample 30 classified items and have a second agent pass class
 them blind. Where the two disagree more than one time in ten, the
 class definition is rewritten with the signals that decided it. Keep
 a pair list of confusions (praise with a sting, buying intent in a
