@@ -123,7 +123,7 @@ a shot the film does not show returns the piece with that reason.
 
 Example: { "kind": "reel", "film": { "speaker": { "look": "A woman in her
 thirties in a long-sleeved blouse and headscarf, at a bakery counter",
-"voice": { "id": "EXAVITQu4vr4xnSDxMaL", "language": "en" } }, "shots": [ { "scene":
-"She stands at the counter in morning light and greets the camera",
-"seconds": 5, "line": "Fresh from the oven at seven, come by." }, {
-"scene": "The tray of loaves slides onto the counter", "seconds": 3 } ] } }
+"voice": { "id": "EXAVITQu4vr4xnSDxMaL", "language": "en" } }, "shots": [ {
+"scene": "She stands at the counter in morning light and greets the camera",
+"seconds": 5, "line": "Fresh from the oven at seven, come by." }, { "scene":
+"The tray of loaves slides onto the counter", "seconds": 3 } ] } }
