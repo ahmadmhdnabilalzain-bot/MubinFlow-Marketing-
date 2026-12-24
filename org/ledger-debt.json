@@ -1507,5 +1507,19 @@
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"
+ },
+ {
+  "id": "5ck",
+  "grade": "partial",
+  "unit": "w-picture-direction",
+  "plan": [
+   "A picture call without a filed direction and its studies is refused;",
+   "the takes are judged beside the studies; planted cases for both."
+  ],
+  "files": [
+   "docs/briefs/w-picture-direction.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
  }
 ]
