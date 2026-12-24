@@ -870,6 +870,9 @@
    ]
   },
   "order": {
+   "step.website-film-script": [
+    "read your film's script and approve it"
+   ],
    "step.hosting": ["get your finished files and hand-over guide ready"],
    "documents-wait": [
     "Your website documents are ready. Read them and approve ",

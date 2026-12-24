@@ -136,6 +136,7 @@ export async function runBound(step, ctx) {
   () => make({ step, order, file, jobNumber, limits: limitsOf(order),
     guidelines: guidelinesOf(ctx.premake ?? premakeConfig()) }));
   if (made?.ok === false) return made;
+  if (made?.waits) return { ok: true, note: made.message };
   if (step === 'floor-guidelines') return made?.ok === false ? made
     : { ok: true };
   // 5bb: the built folder's plan comes from the order's records, or the

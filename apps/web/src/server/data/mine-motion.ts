@@ -45,7 +45,7 @@ export type MotionCard = { open: boolean; chosen: Motion | null;
 
 /** The repository root: named by the environment, else the working
  * folder or the one above it that holds the flow's tools. */
-const repo = (env: Env) => [env["MARKETING_REPO_ROOT"], process.cwd(),
+export const repo = (env: Env) => [env["MARKETING_REPO_ROOT"], process.cwd(),
   path.resolve(process.cwd(), ".."), path.resolve(process.cwd(), "../..")]
   .find((d) => d && fs.existsSync(path.join(d,
     "tools/lib/visual-flow-moves.mjs"))) ?? process.cwd();
@@ -55,7 +55,7 @@ const fileOf = (env: Env, client: string) => env["MARKETING_ORDERS_DIR"]
   ? path.resolve(env["MARKETING_ORDERS_DIR"], client, "order.json") : null;
 
 /** The client's order file, when it is the job's own. */
-function orderOf(env: Env, client: string, job: string) {
+export function orderOf(env: Env, client: string, job: string) {
   const f = fileOf(env, client);
   if (!f || !fs.existsSync(f)) return null;
   let o: Order;

@@ -68,6 +68,17 @@ export function stateOf(order, floorReady = true) {
     step = order.approved ? (order.hosting && order.ownSite ? 'launch'
       : 'hosting') : matchDue(order) ? 'build-match' : 'approve';
   }
+  // 4xa: a film's script waits for the client; what they then say runs
+  // the maker again, each time as a new round
+  const script = order.filmScript;
+  if (step === 'website-motion' && script) {
+    const ahead = ['website-motion', ...aheadOf(order, 'website-motion')];
+    if (!script.approved && !script.change) {
+      return { step: 'website-film-script', ahead };
+    }
+    return { step, ahead: aheadOf(order, step),
+      round: 2 * script.n + (script.approved ? 1 : 0) };
+  }
   // a maker's work is filed but not judged: the judging is held (4sm)
   const round = list(order.records).filter((r) => r.artifact === step
     && r.kind === 'make').length;
