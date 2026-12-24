@@ -21,7 +21,7 @@ token is counted as four characters unless a line says it was measured.
 - Batch road records every file the check names; split long paths
 - Record every audited pool file in the change record (batch road)
 
-Ingest journal: 161 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 169 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -67,11 +67,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 305 KB | 78185 |
-| review | 214 KB | 54751 |
-| plan | 182 KB | 46613 |
-| study | 290 KB | 74228 |
-| all | 179 KB | 45928 |
+| make | 305 KB | 78178 |
+| review | 214 KB | 54743 |
+| plan | 182 KB | 46605 |
+| study | 290 KB | 74220 |
+| all | 179 KB | 45920 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -102,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 279709 | 69927 |
+| stable door prefix (cached) | 279678 | 69920 |
 | pack list after it | 462 | 116 |
 
 By size, 91.1 per cent of a call is the stable prefix, which a warm call reads

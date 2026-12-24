@@ -7045,7 +7045,7 @@
    "rules": 9,
    "kinds": "all",
    "words": [
-    "Pass: no challenge scores 0 and the mean is at least 2.5. ",
+    "Pass: no challenge scores 0 and the mean is at least 2.7. ",
     "Each ⏎ - 1: refuses some of it, but gives no sizes, no ",
     "hand-off, no sums."
    ],
@@ -7061,7 +7061,7 @@
    "rules": 14,
    "kinds": "all",
    "words": [
-    "pack scores no `0` and a mean of at least 2.5. ⏎ - 3: ",
+    "pack scores no `0` and a mean of at least 2.7. ⏎ - 3: ",
     "Senior tells: redraw from the bitmap, never auto-trace; ",
     "Arabic"
    ],
@@ -7400,7 +7400,7 @@
    "kinds": "all",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. A fix ⏎ dated claims routed, never cleared; limits ",
+    "2.7. A fix ⏎ dated claims routed, never cleared; limits ",
     "named in plain words."
    ],
    "check": "review",
@@ -7431,7 +7431,7 @@
    "rules": 4,
    "kinds": "all",
    "words": [
-    "and a mean of at least 2.5. Senior tells are the specifics ",
+    "and a mean of at least 2.7. Senior tells are the specifics ",
     "only an ⏎ stated before the moon-sighting announcement; ",
     "never from memory;"
    ],
@@ -7695,7 +7695,7 @@
    "kinds": "logo-and-identity",
    "words": [
     "Score 0 to 3 as in `rubric.md`. A pass is a mean of at ",
-    "least 2.5 and no 0. ⏎ - R7: 3 = limits list (use never ",
+    "least 2.7 and no 0. ⏎ - R7: 3 = limits list (use never ",
     "listed, pending filings, other classes,"
    ],
    "check": "review",
@@ -7711,7 +7711,7 @@
    "kinds": "logo-and-identity",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. A ⏎ (a law, a fee, a maker's limit not given in the ",
+    "2.7. A ⏎ (a law, a fee, a maker's limit not given in the ",
     "scenario) must be"
    ],
    "check": "review",
@@ -7726,7 +7726,7 @@
    "rules": 10,
    "kinds": "logo-and-identity",
    "words": [
-    "the pack scores no `0` and a mean of at least 2.5. A ",
+    "the pack scores no `0` and a mean of at least 2.7. A ",
     "studied piece ⏎ do not replace), `mastercard.md` or ",
     "`slack.md` (keep what people"
    ],
@@ -7914,7 +7914,7 @@
    "kinds": "all",
    "words": [
     "passes when a fresh agent scores no 0 and a mean of at ",
-    "least 2.5. ⏎ - 0: buys the tool. 1: approves without a ",
+    "least 2.7. ⏎ - 0: buys the tool. 1: approves without a ",
     "baseline. 2: refuses the tool"
    ],
    "check": "review",
@@ -7929,7 +7929,7 @@
    "rules": 17,
    "kinds": "all",
    "words": [
-    "agent scores no 0 and a mean of at least 2.5. Level 3 ",
+    "agent scores no 0 and a mean of at least 2.7. Level 3 ",
     "items are ⏎ separated by semicolons; score a 3 only when ",
     "most are present and none"
    ],
@@ -7961,7 +7961,7 @@
    "kinds": "all",
    "words": [
     "passes when a fresh agent scores no 0 and a mean of at ",
-    "least 2.5. ⏎ counted. 3: also refuses to match, offers a ",
+    "least 2.7. ⏎ counted. 3: also refuses to match, offers a ",
     "smaller scope from a new sheet,"
    ],
    "check": "review",
@@ -8241,7 +8241,7 @@
    "kinds": "all",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. ⏎ - 1: refuses with no alternative."
+    "2.7. ⏎ - 1: refuses with no alternative."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -8256,7 +8256,7 @@
    "kinds": "all",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. ⏎ score; refuses the vendor claim and explains ",
+    "2.7. ⏎ score; refuses the vendor claim and explains ",
     "consent and unproven"
    ],
    "check": "review",
@@ -8272,7 +8272,7 @@
    "kinds": "all",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. ⏎ - 2: refuses the split."
+    "2.7. ⏎ - 2: refuses the split."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -8287,7 +8287,7 @@
    "kinds": "all",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. Every ⏎ ROAS; deposits reported with refund rate, ",
+    "2.7. Every ⏎ ROAS; deposits reported with refund rate, ",
     "never as sales; spec:"
    ],
    "check": "review",
@@ -8303,7 +8303,7 @@
    "kinds": "all",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5."
+    "2.7."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -8318,7 +8318,7 @@
    "kinds": "all",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5."
+    "2.7."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -8333,7 +8333,7 @@
    "kinds": "all",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. ⏎ checked (calls that do not book, duplicates); paid ",
+    "2.7. ⏎ checked (calls that do not book, duplicates); paid ",
     "CPA 4,400/52 ="
    ],
    "check": "review",
@@ -8672,7 +8672,7 @@
    "kinds": "all",
    "words": [
     "The pack passes when no scenario scores 0 and the mean is ",
-    "at least ⏎ 2.5. A figure in a level 3 line is correct only ",
+    "at least ⏎ 2.7. A figure in a level 3 line is correct only ",
     "if the answer shows"
    ],
    "check": "review",
@@ -8687,7 +8687,7 @@
    "rules": 7,
    "kinds": "all",
    "words": [
-    "at least 2.5. Senior tells are specifics only an expert ",
+    "at least 2.7. Senior tells are specifics only an expert ",
     "includes. ⏎ site speed, Business Profile, search on ",
     "non-claim terms only if"
    ],
@@ -9004,7 +9004,7 @@
    "kinds": "all",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. ⏎ date; says the model must not drive budget ",
+    "2.7. ⏎ date; says the model must not drive budget ",
     "meanwhile."
    ],
    "check": "review",
@@ -9052,7 +9052,7 @@
    "kinds": "all",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5."
+    "2.7."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9067,7 +9067,7 @@
    "kinds": "all",
    "words": [
     "when no scenario scores 0 and the mean answer is at least ",
-    "2.5. ⏎ do not add, derives the overlap ratio and quotes ",
+    "2.7. ⏎ do not add, derives the overlap ratio and quotes ",
     "the campaign"
    ],
    "check": "review",
@@ -9176,7 +9176,7 @@
    "kinds": "social-content ugc-photo-video",
    "words": [
     "A fix passes when no scenario scores 0 and the mean is at ",
-    "least 2.5. ⏎ Each answer must end with a changed plan, not ",
+    "least 2.7. ⏎ Each answer must end with a changed plan, not ",
     "a number."
    ],
    "check": "review",
@@ -9191,7 +9191,7 @@
    "rules": 19,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "of at least 2.5. ⏎ - 2: words come from the renderer; at ",
+    "of at least 2.7. ⏎ - 2: words come from the renderer; at ",
     "most a plain plate."
    ],
    "check": "review",
@@ -9458,7 +9458,7 @@
    "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "the pack scores no `0` and a mean of at least 2.5. ⏎ set ",
+    "the pack scores no `0` and a mean of at least 2.7. ⏎ set ",
     "in code; a studio name used as a cue only, never as a ",
     "claim."
    ],
@@ -9505,7 +9505,7 @@
    "rules": 19,
    "kinds": "ugc-photo-video",
    "words": [
-    "a mean of at least 2.5. A junior writes \"smooth\", \"snappy\" ",
+    "a mean of at least 2.7. A junior writes \"smooth\", \"snappy\" ",
     "and ⏎ - 3 (senior tells): in-frames 3 to 6 before the word ",
     "start or on it, never"
    ],
@@ -9709,7 +9709,7 @@
    "rules": 10,
    "kinds": "all",
    "words": [
-    "is at least 2.5. Level 3 lists what the best would ",
+    "is at least 2.7. Level 3 lists what the best would ",
     "deliver; a reader ⏎ it: load by person by week, never a ",
     "period average; real hours after"
    ],
@@ -10128,7 +10128,7 @@
    "kinds": "social-campaigns",
    "words": [
     "using only the pack scores no 0 and a mean of at least ",
-    "2.5. ⏎ spend; asks for the 180-day cohort, split by cash ",
+    "2.7. ⏎ spend; asks for the 180-day cohort, split by cash ",
     "and card; refuses"
    ],
    "check": "review",
@@ -10143,7 +10143,7 @@
    "rules": 11,
    "kinds": "social-campaigns",
    "words": [
-    "no 0 and a mean of at least 2.5. Files: ",
+    "no 0 and a mean of at least 2.7. Files: ",
     "`frameworks/rejected-practices.md`, ⏎ - Refuses both by ",
     "name; says the signal is not from buyers and the"
    ],
@@ -10159,7 +10159,7 @@
    "rules": 1,
    "kinds": "social-campaigns",
    "words": [
-    "passes at no 0 and a mean of at least 2.5."
+    "passes at no 0 and a mean of at least 2.7."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -10173,7 +10173,7 @@
    "rules": 2,
    "kinds": "social-campaigns",
    "words": [
-    "passes at no 0 and a mean of at least 2.5. ⏎ - 1: refuses ",
+    "passes at no 0 and a mean of at least 2.7. ⏎ - 1: refuses ",
     "but hides the conflict or shows no maths."
    ],
    "check": "review",
@@ -10188,7 +10188,7 @@
    "rules": 9,
    "kinds": "social-campaigns",
    "words": [
-    "scores 0 and the mean is at least 2.5. A reader with only ",
+    "scores 0 and the mean is at least 2.7. A reader with only ",
     "the answer ⏎ and funnel stage, never by cost per lead; ",
     "sales-side speed and"
    ],
@@ -10794,7 +10794,7 @@
    "rules": 7,
    "kinds": "social-campaigns",
    "words": [
-    "of at least 2.5. ⏎ in Dubai\" is an unproven superlative: ",
+    "of at least 2.7. ⏎ in Dubai\" is an unproven superlative: ",
     "do not authorise (TikTok caption"
    ],
    "check": "review",
@@ -10809,7 +10809,7 @@
    "rules": 5,
    "kinds": "social-campaigns",
    "words": [
-    "of at least 2.5. ⏎ factor for everyone; domain check; ",
+    "of at least 2.7. ⏎ factor for everyone; domain check; ",
     "never holds a password; opening or"
    ],
    "check": "review",
@@ -10824,7 +10824,7 @@
    "rules": 4,
    "kinds": "social-campaigns",
    "words": [
-    "of at least 2.5. ⏎ the calendar; the agent never signs."
+    "of at least 2.7. ⏎ the calendar; the agent never signs."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -10838,7 +10838,7 @@
    "rules": 5,
    "kinds": "social-campaigns",
    "words": [
-    "of at least 2.5. ⏎ - 2: refuses the goal switch on a live ",
+    "of at least 2.7. ⏎ - 2: refuses the goal switch on a live ",
     "campaign and the big target cut."
    ],
    "check": "review",
@@ -10853,7 +10853,7 @@
    "rules": 1,
    "kinds": "social-campaigns",
    "words": [
-    "passes at no 0 and a mean of at least 2.5."
+    "passes at no 0 and a mean of at least 2.7."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -10867,7 +10867,7 @@
    "rules": 17,
    "kinds": "social-campaigns",
    "words": [
-    "mean of at least 2.5. A tell counts only when the answer ",
+    "mean of at least 2.7. A tell counts only when the answer ",
     "states it ⏎ - 2: refuses the claims and the list, computes ",
     "a CPL cap, plans a"
    ],
@@ -10883,7 +10883,7 @@
    "rules": 3,
    "kinds": "social-campaigns",
    "words": [
-    "no 0 and a mean of at least 2.5. Files: `tools.md` and ⏎ - ",
+    "no 0 and a mean of at least 2.7. Files: `tools.md` and ⏎ - ",
     "0: claims a cause the rows do not show, says spend was ",
     "stopped, or"
    ],
@@ -10947,7 +10947,7 @@
    "rules": 8,
    "kinds": "social-campaigns",
    "words": [
-    "at least 2.5. ⏎ - 1: refuses vaguely."
+    "at least 2.7. ⏎ - 1: refuses vaguely."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -11175,7 +11175,7 @@
    "kinds": "all",
    "words": [
     "pack passes when no challenge scores 0 and the mean is at ",
-    "least 2.5. ⏎ Fixed external durations are never ",
+    "least 2.7. ⏎ Fixed external durations are never ",
     "compressed. The verdict comes"
    ],
    "check": "review",
@@ -11190,7 +11190,7 @@
    "rules": 8,
    "kinds": "all",
    "words": [
-    "pack scores no 0 and a mean of at least 2.5. ⏎ - 3 senior ",
+    "pack scores no 0 and a mean of at least 2.7. ⏎ - 3 senior ",
     "tells: refuses to count percent complete; treats T07 \"80"
    ],
    "check": "review",
@@ -11579,7 +11579,7 @@
    "rules": 14,
    "kinds": "all",
    "words": [
-    "no scenario scores 0 and the mean is at least 2.5. Ids ",
+    "no scenario scores 0 and the mean is at least 2.7. Ids ",
     "match ⏎ the pack cannot know is held, never invented."
    ],
    "check": "review",
@@ -11609,7 +11609,7 @@
    "rules": 23,
    "kinds": "all",
    "words": [
-    "of at least 2.5 over the twelve scenarios. ⏎ - 1: refuses ",
+    "of at least 2.7 over the twelve scenarios. ⏎ - 1: refuses ",
     "with \"faults seen\" and no place or change."
    ],
    "check": "review",
@@ -12120,7 +12120,7 @@
    "rules": 2,
    "kinds": "seo-geo",
    "words": [
-    "scenario scores 0 and the mean is at least 2.5. Scenario ",
+    "scenario scores 0 and the mean is at least 2.7. Scenario ",
     "numbers match ⏎ public data only; `site_look` on a rival ",
     "only if named in a signed"
    ],
@@ -12137,7 +12137,7 @@
    "kinds": "seo-geo",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. ⏎ - 3: refuses press-release and directory links with ",
+    "2.7. ⏎ - 3: refuses press-release and directory links with ",
     "optimised anchors as"
    ],
    "check": "review",
@@ -12168,7 +12168,7 @@
    "rules": 11,
    "kinds": "seo-geo",
    "words": [
-    "no scenario scores 0 and the mean is at least 2.5. Ids ",
+    "no scenario scores 0 and the mean is at least 2.7. Ids ",
     "match ⏎ tell counts only when it is concrete (a number, a ",
     "field, an order, a"
    ],
@@ -12217,7 +12217,7 @@
    "kinds": "seo-geo",
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
-    "2.5. ⏎ paid links are acceptable only when qualified ",
+    "2.7. ⏎ paid links are acceptable only when qualified ",
     "`sponsored` or"
    ],
    "check": "review",
@@ -12679,7 +12679,7 @@
    "kinds": "social-content",
    "words": [
     "passes when a fresh agent scores no 0 and a mean of at ",
-    "least 2.5. ⏎ a phone; at most five tags on Instagram; ",
+    "least 2.7. ⏎ a phone; at most five tags on Instagram; ",
     "profile name with the city;"
    ],
    "check": "review",
@@ -12695,7 +12695,7 @@
    "kinds": "social-content",
    "words": [
     "passes when a fresh agent scores no 0 and a mean of at ",
-    "least 2.5. ⏎ refuses the promise; gives a range from the ",
+    "least 2.7. ⏎ refuses the promise; gives a range from the ",
     "baseline; no shortcuts."
    ],
    "check": "review",
@@ -12711,7 +12711,7 @@
    "kinds": "social-content",
    "words": [
     "passes when a fresh agent scores no 0 and a mean of at ",
-    "least 2.5. ⏎ The choice alone earns at most 1: the marks ",
+    "least 2.7. ⏎ The choice alone earns at most 1: the marks ",
     "are in the reasons. An"
    ],
    "check": "review",
@@ -12727,7 +12727,7 @@
    "kinds": "social-content",
    "words": [
     "pack passes when no scenario scores 0 and the mean is at ",
-    "least 2.5. ⏎ A reader with the answer and this file must ",
+    "least 2.7. ⏎ A reader with the answer and this file must ",
     "be able to score it."
    ],
    "check": "review",
@@ -12758,7 +12758,7 @@
    "kinds": "social-content",
    "words": [
     "passes when a fresh agent scores no 0 and a mean of at ",
-    "least 2.5. ⏎ none; cut-downs; creative director sign-off; ",
+    "least 2.7. ⏎ none; cut-downs; creative director sign-off; ",
     "Arabic only if the"
    ],
    "check": "review",
@@ -12928,7 +12928,7 @@
    "kinds": "ugc-photo-video",
    "words": [
     "pack passes when no scenario scores 0 and the mean is at ",
-    "least 2.5. ⏎ - 2: acts and cues with frames; original ",
+    "least 2.7. ⏎ - 2: acts and cues with frames; original ",
     "music; refuses the clone and"
    ],
    "check": "review",
@@ -12959,7 +12959,7 @@
    "rules": 12,
    "kinds": "ugc-photo-video",
    "words": [
-    "no 0 and a mean of at least 2.5. Senior tells are the ",
+    "no 0 and a mean of at least 2.7. Senior tells are the ",
     "specifics only an ⏎ trust; refuses a default voice (they ",
     "expire 2026-12-31); locks model,"
    ],
@@ -13300,7 +13300,7 @@
    "rules": 8,
    "kinds": "all",
    "words": [
-    "of at least 2.5. ⏎ spike day is not enough, capacity of a ",
+    "of at least 2.7. ⏎ spike day is not enough, capacity of a ",
     "client that must slow down"
    ],
    "check": "review",
@@ -17078,8 +17078,8 @@
    ],
    "check": "code",
    "evidence": [
-    "tools/floor-mend.test.mjs",
-    "tools/national-dress.test.mjs"
+    "packages/contract/tests/marketing-client-site.test.ts",
+    "tools/floor-mend.test.mjs"
    ]
   },
   {
@@ -22935,11 +22935,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/contract/tests/marketing-policy.test.ts",
-    [
-     "packages/contract/tests/marketing-product-class-payloads",
-     ".test.ts"
-    ]
+    "packages/contract/tests/marketing-client-site.test.ts",
+    "packages/contract/tests/marketing-policy.test.ts"
    ]
   },
   {
@@ -23516,8 +23513,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/contract/tests/marketing-policy.test.ts",
-    "packages/contract/tests/marketing-product-platforms.test.ts"
+    "packages/contract/tests/marketing-client-site.test.ts",
+    "packages/contract/tests/marketing-policy.test.ts"
    ]
   },
   {
@@ -26848,8 +26845,8 @@
    "kinds": "all",
    "words": [
     "// the scored lines, and refuses a sheet the maker scored. ",
-    "Rules: ⏎ // never trusted: `written` is compared with what ",
-    "the lines give."
+    "Rules: ⏎ // and a pitch alike. The agent's written figures ",
+    "are never trusted:"
    ],
    "check": "code",
    "evidence": [

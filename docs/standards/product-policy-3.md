@@ -279,3 +279,10 @@ Agent: community-manager. Kind: public. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none.
 Person: client.
+
+#### `moderate-comment-in-listed-classes`
+Hide or delete a comment of a class the rules list
+Agent: community-manager. Kind: live-change. In product: yes.
+Cells: level 0 person, level 1 standing, level 2 standing.
+Standing release: reply-rules.
+Person: client.

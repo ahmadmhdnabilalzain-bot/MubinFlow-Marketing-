@@ -888,7 +888,7 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 288764
+   "bytes": 288325
   },
   "ugc-photo-video/studies": {
    "files": 988,
@@ -900,15 +900,15 @@
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 262983
+   "bytes": 262951
   },
   "seo-geo/rules": {
    "files": 27,
-   "bytes": 211544
+   "bytes": 211513
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 227807
+   "bytes": 227775
   },
   "website/review-bar": {
    "files": 242,
@@ -936,11 +936,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 240676
+   "bytes": 240644
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 204553
+   "bytes": 204521
   },
   "website/taste": {
    "files": 95,
@@ -11795,58 +11795,58 @@
     "product-policy-2.md": [
      "The product policy map, part 2",
      "Overtime or extra capacity",
-     "b81bfdc6f758964a",
+     "7e20e70d26290322",
      "rules",
-     5872
+     5873
     ],
     "product-policy-3.md": [
      "The product policy map, part 3",
      "Run A/B tests inside the test reserve",
-     "bf901fdd4bcceabf",
+     "1a86156be5926326",
      "rules",
-     4519
+     4307
     ],
     "product-policy-4.md": [
      "The product policy map, part 4",
-     "Hide or delete a comment of a class the rules list",
-     "d8ad3fbe947b316c",
+     "A standing release with no base document is cre...",
+     "83156d24d3a9194d",
      "rules",
-     6713
+     6821
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",
-     "Options: on, off. Default: on.",
-     "2e515adfb7c24502",
+     "Performed by: the client.",
+     "0064e236b3a9f728",
      "rules",
-     9075
+     9358
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
-     "Row: agency-recommendation needs win-plan (sign...",
-     "637c058a02cfdf2f",
+     "Row: agency-recommendation needs assessment-con...",
+     "01f585e797549f36",
      "rules",
-     9908
+     9912
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
-     "Row: account-plan needs engagement-log (draft).",
-     "2f815c81b16018e8",
+     "Service: always. Cadence: once.",
+     "df86b0c29c781a4e",
      "rules",
-     8660
+     8606
     ],
     "product-policy-8.md": [
      "The product policy map, part 8",
-     "Service: always. Cadence: monthly.",
-     "46ee3fb5893c3c90",
+     "Service: always. Cadence: on-event.",
+     "dc654b3eb8b6c9ad",
      "rules",
-     8363
+     8390
     ],
     "product-policy-9.md": [
      "The product policy map, part 9",
-     "Service: website. Cadence: once.",
-     "1e4a425246d091e1",
+     "Service: agency-only. Cadence: once.",
+     "b2282e99043be4d0",
      "rules",
-     3091
+     2495
     ],
     "product-policy.md": [
      "The product policy map",

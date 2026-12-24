@@ -22,7 +22,7 @@ measured.
 - Batch road records every file the check names; split long paths
 - Record every audited pool file in the change record (batch road)
 
-Ingest journal: 733 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 741 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -68,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 435 KB | 111265 |
-| review | 271 KB | 69442 |
-| plan | 236 KB | 60402 |
-| study | 560 KB | 143261 |
-| all | 230 KB | 58788 |
+| make | 435 KB | 111257 |
+| review | 271 KB | 69434 |
+| plan | 236 KB | 60394 |
+| study | 560 KB | 143253 |
+| all | 230 KB | 58780 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -103,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 448231 | 112058 |
+| stable door prefix (cached) | 448199 | 112050 |
 | pack list after it | 462 | 116 |
 
 By size, 94.2 per cent of a call is the stable prefix, which a warm call reads

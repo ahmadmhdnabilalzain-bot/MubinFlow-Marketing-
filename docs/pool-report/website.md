@@ -19,7 +19,7 @@ token is counted as four characters unless a line says it was measured.
 - Review of the three video sources unit: wire the guides, fix faults
 - Rule cards: the rulings of the settled answers, carded whole
 
-Ingest journal: 3690 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 3698 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
@@ -65,11 +65,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 479 KB | 122567 |
-| review | 298 KB | 76260 |
-| plan | 262 KB | 67150 |
-| study | 617 KB | 157961 |
-| all | 255 KB | 65233 |
+| make | 478 KB | 122458 |
+| review | 297 KB | 76150 |
+| plan | 262 KB | 67040 |
+| study | 617 KB | 157851 |
+| all | 254 KB | 65123 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 415358 | 103840 |
+| stable door prefix (cached) | 414919 | 103730 |
 | pack list after it | 462 | 116 |
 
 By size, 93.8 per cent of a call is the stable prefix, which a warm call reads
