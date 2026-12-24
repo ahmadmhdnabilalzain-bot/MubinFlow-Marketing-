@@ -1,4 +1,4 @@
-# Rubric: no 4K unless asked
+# Rubric: no 4K
 
 Levels: `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 

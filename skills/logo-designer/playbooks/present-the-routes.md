@@ -95,9 +95,8 @@ Routes go to the client as soon as they are made.
 
 - Five routes, recommendation first: fits every logo order (4hm).
   Near alternative, a short list: why not, the order is five.
-- Live walk-through: fits a client whose approver decides in the
-  meeting. Sent pack with a short voice note: fits an approver in
-  another city; the same sheets, the same single question.
+- Sent pages with the single question: fits every client. We hold no
+  meeting and no call; updates go in writing in the app and email.
 - Scenes in place (card, sign, app icon, avatar): fits a client who
   cannot judge a mark on white. A plain-only sheet: fits a client who
   will be misled by a pretty scene.

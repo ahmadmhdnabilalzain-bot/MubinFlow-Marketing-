@@ -9,7 +9,8 @@ brochure, a shop wall. The mark is rarely seen alone; the pictures
 around it decide whether it reads as one brand. The logo designer
 writes the image rules that protect the mark; commissioning and
 directing a shoot belong to the creative director's photo direction
-file and the photographer's own pack (named, not linked here).
+file and the photographer's own pack (named, not linked here). We
+sell no shoot until talent signs up.
 
 ## The method
 

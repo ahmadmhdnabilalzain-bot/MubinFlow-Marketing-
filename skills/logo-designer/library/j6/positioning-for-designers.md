@@ -61,8 +61,8 @@ the word.
   does not fit a quick sale; the nearest alternative is the three
   words.
 - Full audience research: fits large budgets and new categories;
-  needs a person or a survey (send to the strategist; never run
-  a survey unasked).
+  needs a survey, which this order does not buy; no person is
+  recruited.
 
 ## Worked example (invented)
 

@@ -65,12 +65,12 @@ on the pages. Play foldable screenshots in custom listings: 3 to 8,
 
 ## Worked mini-example (fictional)
 
-Rimal Roastery runs Apple Ads on "coffee subscription". The ad group
-points to a CPP whose first screenshot shows the subscription flow;
-its keywords are the same terms. A second CPP serves an Eid gifting
-link used in email. The default page stays the general story.
-Conversion rate per page is read in App Analytics after five
-first-time downloads. [S2]
+Rimal Roastery runs Apple Ads on "coffee subscription". The ad group points
+to a CPP whose first screenshot shows the subscription flow; its keywords
+are the same terms. A second CPP serves an Eid gifting link the client
+shares in its own posts. The default page stays the general story.
+Conversion rate per page is read in App Analytics after five first-time
+downloads. [S2]
 
 ## Failure modes
 
@@ -113,7 +113,7 @@ date read before acting.
 - Same audience, unsure which first screenshot sells: PPO on Apple,
   experiment on Play. Not a custom page; custom pages target, they
   do not test.
-- Different audiences by link (Eid email, partner QR code): custom
+- Different audiences by link (Eid post, partner QR code): custom
   product page or custom store listing. Not a test.
 - Small app, under 100 visits a week to the page: test one dramatic
   asset for 90 days, or skip testing and use reviews. Not three
@@ -131,7 +131,7 @@ Pages cited here were fetched again on 2026-12-14 and the figures checked
 against the page text by script, with every mismatch read by hand: [S2] [S3]
 [S4] [S28] [S29] [S14431] [S9].
 Not readable today (bot check, script-only page or empty): [S21]. Lines resting
-only on them keep the earlier dated reading and are [unverified] until a person
-opens the page.
+only on them keep the earlier dated reading and are [unverified] until the
+page can be read again.
 Items tagged [judgment] are the pack's own methods; the vendor settings they
 rest on are the ones cited in the section above them.
