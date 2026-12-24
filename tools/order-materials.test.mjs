@@ -69,14 +69,14 @@ test('stripNames takes every listed name out', () => {
 
 test('a filed source adds the read-back fact; a page without it fails', () => {
   const need = sourceFacts([{ scope: 'insurance-brokers' },
-    { scope: 'projects-management' }]);
+    { scope: 'projects' }]);
   assert.equal(need.length, 2);
   const en = 'Insurance Brokers: Live; facts from the MubinFlow product '
-    + 'repository.\nProjects Management: Coming soon; facts from its '
+    + 'repository.\nProjects: Live; facts from its '
     + 'product repository.';
-  const ar = 'Insurance Brokers: متاح؛ من مستودع المنتج.\nProjects '
-    + 'Management: قريباً؛ من مستودع المنتج.';
+  const ar = 'Insurance Brokers: متاح؛ من مستودع المنتج.\nProjects: '
+    + 'متاح؛ من مستودع المنتج.';
   assert.deepEqual(missingFacts({ en, ar }, need, 0), []);
   const bad = missingFacts({ en: en.split('\n')[0], ar }, need, 0);
-  assert.ok(bad.some((b) => /source-projects-management/.test(b)));
+  assert.ok(bad.some((b) => /source-projects/.test(b)));
 });

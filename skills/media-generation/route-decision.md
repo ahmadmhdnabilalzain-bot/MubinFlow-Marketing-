@@ -106,8 +106,8 @@ Rules for use:
     leave the product's colour to the client photograph;
   - match depth of field and lens look (a macro beside a wide);
   - the analysis measures colour and exposure per shot; whether they
-    feel like one film is for the viewer if sure, otherwise a
-    person.
+    feel like one film is for the viewer if sure, otherwise the
+    reader panel.
 
 ## No usable picture of the client's product: the piece is not made
 

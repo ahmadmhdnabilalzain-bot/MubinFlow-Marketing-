@@ -73,7 +73,8 @@ function planWords(plan: AdsPlan, cs: AdsCreative[]) {
       daily: p.dailyAed, days: p.days, total: p.totalAed })[l]);
   // The closing full stop or question mark (Arabic ones as escapes).
   const ads = (l: "en" | "ar") => cs.map((c) => `${NAMES[c.platform][l]}: `
-    + quoted(c.text[l].replace(/[.!?\u061F]+$/, "")));
+    + quoted((c.text[l] || c.text.en || c.text.ar)
+      .replace(/[.!?\u061F]+$/, "")));
   const v = { total: plan.totalAed, start: plan.startDate };
   const w = adsLine("ads-preview.plan",
     { ...v, platforms: line("en").join("; "), ads: ads("en").join(" | ") },

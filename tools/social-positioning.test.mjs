@@ -115,7 +115,8 @@ test('what the buyer found wrong reaches the writer before a picture',
     let reads = 0;
     const seams = socialSeams({ base, platform: 'instagram',
       jobsRoot: path.join(base, 'jobs'), job: (o) => `INT-social-${o}`,
-      briefOf: async () => ({ business: 'K', sector: 'florist',
+      briefOf: async () => ({ languages: ['en'],
+          business: 'K', sector: 'florist',
         goals: 'orders', tone: 'warm', positioning: P }),
       agents: { write: async () => [post], seat: async () => ({ ok: true }),
         repair: async (_b, p, r) => { why.push(...r); order.push('repair');
@@ -142,11 +143,11 @@ test('the writer is told to start from the buyer', () => {
 test('our order takes up a brief that changed, nothing by hand',
   async () => {
     const records = memoryRecords(), key = `${OWN.client}/${OWN.order}`;
-    await openOwnOrder(records);
+    await openOwnOrder(records, ['en']);
     const f = await records.get('social-facts', key);
     const { positioning: _p, ...old } = f.brief;
     await records.put('social-facts', key, { ...f, brief: old });
-    await openOwnOrder(records);
+    await openOwnOrder(records, ['en']);
     const { brief } = await records.get('social-facts', key);
     assert.deepEqual(missingPositioning(brief.positioning), []);
     assert.ok(brief.claimRules.some((x) => /app store/.test(x)));

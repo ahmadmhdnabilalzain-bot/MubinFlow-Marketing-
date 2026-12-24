@@ -122,7 +122,7 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 - Proof task: run a change that adds a platform after kickoff and log
   it with its date and cost effect.
 - Measured by: change-control checklist; engine proposal tests.
-- Pass line: each change has a date effect; new pages and languages are
+- Pass line: every change has a date effect; new pages and languages are
   accepted in the order; other extra work starts only on a new paid
   order; register has owners.
 - Taught in: playbooks/change-control.md, frameworks/risk-register.md,

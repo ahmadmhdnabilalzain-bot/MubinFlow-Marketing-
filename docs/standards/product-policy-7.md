@@ -2,11 +2,6 @@
 
 Part 7 of 9.
 
-#### `agency-handles-replies`
-Row: account-plan needs engagement-log (draft).
-When: the agency handles the replies.
-Holds when in scope: the released plan says so.
-
 #### `logo-not-sold-alone`
 Row: arabic-brand-sheet needs marketing-strategy (signed-off).
 When: the client did not buy a logo alone.
@@ -285,3 +280,10 @@ Screen: none.
 Needs: paid-report (channel-runs-paid), social-report
 (channel-runs-organic-social), ranking-report (channel-runs-organic-search),
 lifecycle-report (channel-runs-lifecycle).
+
+#### `client-report`
+Service: always. Cadence: monthly.
+Client approval: none. Release: yes, by show.
+Screen: shown to the client.
+Needs: performance-report, arabic-brand-sheet (piece-carries-arabic),
+paid-report (channel-runs-paid), lifecycle-report (channel-runs-lifecycle).

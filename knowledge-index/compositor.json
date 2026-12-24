@@ -341,18 +341,18 @@
   ]},
   {"file":
    "cinema-delivery-exr-acescg.md",
-   "hash":"0972bff2d5",
+   "hash":"ba40667b62",
    "tags":[
-   "size","files","cinema","plate","colour","made","mastering","never"
+   "size","file","cinema","mastering","plate","colour","made","never"
   ],"sections":[
    [1,1,"Framework: cinema delivery, EXR and ACEScg"],
    [9,2,"When to use"],
-   [23,2,"Sizes (read 2026-12-11, DCI containers [S49])"],
-   [41,2,"The working files"],
-   [66,2,"The chain"],
-   [80,2,"What to say honestly"],
-   [91,2,"Tests before hand-off"],
-   [99,2,"Failure modes"]
+   [24,2,"Sizes (read 2026-12-11, DCI containers [S49])"],
+   [42,2,"The working files"],
+   [67,2,"The chain"],
+   [81,2,"What to say honestly"],
+   [92,2,"Tests before hand-off"],
+   [100,2,"Failure modes"]
   ]},
   {"file":
    "content-credentials-handback.md",
@@ -581,20 +581,20 @@
   ]},
   {"file":
    "safe-areas-and-bands.md",
-   "hash":"7ab5e2899e",
+   "hash":"247f55f690",
    "tags":[
-   "lines","areas","safe","cent","edge","graphic","broadcast","side"
+   "areas","cent","lines","edge","safe","broadcast","graphic","bands"
   ],"sections":[
    [1,1,"Framework: safe areas, broadcast and social"],
    [5,2,"When to use"],
    [12,2,"Broadcast: two areas (EBU R 95 [S48])"],
-   [46,2,"Social: the platform's own bands"],
-   [53,2,"One piece, two cuts"],
-   [63,2,"Failure modes"]
+   [42,2,"Social: the platform's own bands"],
+   [49,2,"One piece, two cuts"],
+   [59,2,"Failure modes"]
   ]},
   {"file":
    "vendor-package-form.md",
-   "hash":"8f7fcd71ca",
+   "hash":"ec34198d7e",
    "tags":[
    "vendor","return","master","shot","delivery","films","check",
    "composition"
@@ -605,8 +605,8 @@
    [42,2,"The return note (one per shot, per version)"],
    [54,2,"The integrity check (first on every return, before any …"],
    [69,2,"The delivery matrix (one row per delivery)"],
-   [95,2,"Choosing"],
-   [107,2,"Failure modes"]
+   [97,2,"Choosing"],
+   [109,2,"Failure modes"]
   ]},
   {"file":
    "who-does-the-work.md",

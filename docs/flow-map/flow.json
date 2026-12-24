@@ -8512,7 +8512,7 @@
       "rules": {
         "checklists": 9,
         "frameworks": 16,
-        "playbooks": 25,
+        "playbooks": 24,
         "named": {
           "count": 1,
           "files": [

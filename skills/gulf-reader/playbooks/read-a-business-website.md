@@ -161,7 +161,8 @@ Account Manager for the client's licence text.
 - Treating a government's preferred word list as law for a private firm, or
   ignoring it: use it as the respectful default and say which.
 - Giving a dialect rewrite when asked "make it more Emirati" on a site: decline
-  in one line unless the client asked for that dialect.
+  in one line unless the client asked for that dialect. A dialect asked
+  for is written only; no generated voice speaks Emirati.
 
 Guidance for marketers, not legal advice; confirm with the regulator or counsel
 before acting.

@@ -37,9 +37,10 @@ describe("a film that meets its profile", () => {
 
 describe("a film that breaks a published figure", () => {
   it("is refused for a frame rate under the minimum", async () => {
-    const d = await diffs(reelFile("1080x1920", 24));
-    expect(d.join()).toContain("frame rate is 24 fps; the profile needs "
-      + "at least 30");
+    // 24 is allowed (cinematic film); Instagram's floor is 23
+    const d = await diffs(reelFile("1080x1920", 20));
+    expect(d.join()).toContain("frame rate is 20 fps; the profile needs "
+      + "at least 23");
   });
 
   it("is refused for a size under the minimum", async () => {

@@ -11,7 +11,37 @@ reel. Do not answer it with a text `motion`: a text component cannot make a
 person speak. Use `motion` only when the reel is words or figures on the
 picture.
 
-`film` = { speaker?, shots, dub? }.
+`film` = { speaker?, shots, dub?, prepared }.
+
+`prepared` is the film's prepared list and every film carries it (the
+method is in `media-generation`, `film-method.md`). Settle the story
+before the shots. Write the parts that are words:
+
+- `beatSheet`: { kind: "social", pace } (a trailer or launch film: its
+  acts, each { act, shots, secondsAShot }), and `aspect`: "9:16"
+  (inside `prepared`; the film's own `shape` is the ad or short-film name).
+- `story`: scenes, each { line, place }.
+- `look`: { light, colour, lens, texture }, light from named sources.
+- `storyboard`: a frame per beat, { beat, who, size, camera }.
+- `clothes`: each { who, wear }, set against the room.
+- `shotList`: one line a shot: { shot: "s1", action, camera, lens, framing
+  ("close-up", "medium" or "wide"), person (true or false), placement,
+  sound: { music: "none", speech }, refs: [{ name, job }],
+  blender: { none: why }, model, reason }. Music is "none" and the film
+  has no `beat` or `score`; no Emirati dress or dialect; speech is words
+  or "none"; a shot under 3 s is made longer; a line runs at 2.5 words a
+  second at most; no words on screen.
+  People moving fast or a travelling camera need a Blender version, which
+  no seat can make yet: keep the camera still or slow.
+  The model is "muse_video_2_0" (the default; 4 s at least, no `endsOn`)
+  or "happy_wan"; the reason is written from the kept side-by-side results
+  (`org/film-model-results.json`), and the film's test take settles what
+  they do not.
+- `places`, `props`, `cast`: name each; their pictures and the `testTake`
+  are files made later. A film with no people writes { "none": "why" } for
+  `cast` and `clothes`, one with no product for `props`.
+
+No paid call is made until every part is on file: never invent a file name.
 
 - `shots`: one to twelve shots, each { scene, seconds, line? }. A scene is a
   place, a subject and the light, in English words, with no text on screen.
@@ -21,8 +51,8 @@ picture.
 - `speaker`: needed only when a shot has a `line`. { look, voice: { id,
   language } }. `look` is one sentence about an invented adult, 21 or
   older, in modest dress (no name, no likeness of a real person, no
-  police, military or official uniform, no kandura, ghutra, agal or
-  Emirati abaya and shayla, not presented as Emirati).
+  police, military or official uniform, no kandura, ghutra or agal, not
+  presented as Emirati).
   `voice.language` is "en" or "ar": the line is written in that language.
   The voice is bound to the speaker for every shot, so the person sounds
   the same throughout. Voices you may use: EXAVITQu4vr4xnSDxMaL (a woman),
@@ -49,8 +79,9 @@ is made then. A `script` carries no `shots`; one beat may carry the line.
 Hold a place and a second person across the shots. `film.place` says what
 to take from the reel's own picture (its layout and light: "the bakery
 counter and its marble top"); that picture is the place reference.
-`film.guest` is { look } for a second invented adult in modest dress, who
-does not speak. A shot's `with` lists the tagged pictures it holds, from
+`film.guest` is { look } for a second invented adult in modest dress (the
+same dress rule), who does not speak. A shot's
+`with` lists the tagged pictures it holds, from
 "speaker", "place" and "guest": a spoken shot holds all of those the film
 declares; a silent shot holds none unless `with` names them, and then it is
 made from those pictures and not from the last frame. `endsOn` ("plate" or

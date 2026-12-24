@@ -106,6 +106,8 @@ fields; test on the first request only through judging. [judgment]
 
 ### People
 
+- Read film-method.md first: any picture of a person follows it. No
+  generated person wears Emirati national dress.
 - No likeness on file: describe role, clothing and setting, never
   resemblance to anyone. If the person must repeat across pieces,
   see references-consistency.md.
@@ -114,8 +116,8 @@ fields; test on the first request only through judging. [judgment]
   safest, up to five if far enough apart to read; backs, silhouettes
   and side views hide small errors. [judgment]
 - Say plainly what is worn and where; models default to clichés.
-  Whether dress and setting are right for a UAE audience is for a
-  automated check (judging.md).
+  Whether dress and setting are right for a UAE audience is judged by
+  the reader panel's Gulf reader (judging.md).
 
 ### Abstract backgrounds
 

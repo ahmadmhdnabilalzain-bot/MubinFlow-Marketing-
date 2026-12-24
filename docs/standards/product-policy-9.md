@@ -2,12 +2,6 @@
 
 Part 9 of 9.
 
-#### `website-motion`
-Service: website. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: website-design, website-motion-choice.
-
 #### `website-build`
 Service: website. Cadence: once.
 Client approval: none. Release: no.

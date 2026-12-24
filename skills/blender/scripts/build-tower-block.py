@@ -2,13 +2,15 @@
 
 Headless, Blender 5.3 (bpy module or `blender -b -P`). One seed gives one
 block: a grid of towers whose footprint and height come from geometry
-nodes, a window grid and night glow from a shader, a Nishita sky.
+nodes, a window grid and night glow from a shader, a Nishita sky. The towers are
+shapes: for a camera plan or a test only (--use), never a client render.
 
-  python -I build-tower-block.py --out DIR [--seed 7] [--towers 5]
+  python -I build-tower-block.py --out DIR --use camera-plan|test
+      [--seed 7] [--towers 5]
       [--width 640] [--height 360] [--samples 16] [--night]
       [--engine CYCLES|EEVEE] [--dry-run]
 
-With `blender -b -P build-tower-block.py -- --out DIR` the arguments
+With `blender -b -P build-tower-block.py -- --out DIR --use test` the arguments
 after `--` are read. `--dry-run` builds the scene and the report but
 renders nothing. Writes DIR/block-<seed>.png and DIR/report.json.
 """
@@ -18,8 +20,6 @@ import math
 import os
 import sys
 import time
-
-import bpy
 
 SPACING = 36.0          # metres between tower centres
 HEIGHT_RANGE = (45.0, 230.0)
@@ -33,6 +33,7 @@ def parse(argv):
         argv = argv[1:]
     p = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     p.add_argument("--out", required=True)
+    p.add_argument("--use")
     p.add_argument("--seed", type=int, default=7)
     p.add_argument("--towers", type=int, default=5)
     p.add_argument("--width", type=int, default=640)
@@ -286,7 +287,13 @@ def configure_render(sc, args, path):
 
 
 def main():
+    global bpy
     args = parse(sys.argv)
+    if args.use not in ("camera-plan", "test"):
+        sys.exit("refused: these towers are built from shapes, for a camera "
+                 "plan or a test only (--use camera-plan or --use test); for "
+                 "a client render give a supplied, scanned or generated model")
+    import bpy
     os.makedirs(args.out, exist_ok=True)
     sc, block = build_scene(args)
     set_sky(sc, args.night)

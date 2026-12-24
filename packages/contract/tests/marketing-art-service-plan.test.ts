@@ -31,4 +31,9 @@ describe("service-plan", () => {
   it("a website plan names its host type", () => {
     expect(path("body.route", "website")).toBe("body.hostType");
   });
+  it("accepts a French order", () => {
+    expect(MarketingServicePlan.safeParse(withPath(good,
+      "body.scope.languages", ["fr"])).success)
+      .toBe(true);
+  });
 });

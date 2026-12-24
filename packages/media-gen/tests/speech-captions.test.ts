@@ -7,7 +7,7 @@ import {
 } from "../src/captions";
 import { fitScript, syncScenes, totalSeconds } from "../src/speech-fit";
 import {
-  calibrate, numberWords, speechSeconds, splitPauses, spokenWords,
+  PACE, calibrate, numberWords, speechSeconds, splitPauses, spokenWords,
   wordBudget,
 } from "../src/speech-timing";
 
@@ -30,6 +30,13 @@ describe("spoken words", () => {
     expect(speechSeconds("one two three four five", 150)).toBeCloseTo(2);
     expect(wordBudget(15, 1)).toBe(35);
     expect(calibrate(150, 60)).toBe(150);
+  });
+  it("plans a script for a set length at 2.5 words a second only", () => {
+    expect(wordBudget(10)).toBe(25);
+    expect(() => wordBudget(10, 0, 170)).toThrow(/2\.5 words a second/);
+    expect(() => fitScript([{ id: "a", seconds: 4, text: "hi" }], 180))
+      .toThrow(/2\.5 words a second/);
+    expect(Object.keys(PACE)).toEqual(["slow", "standard"]);
   });
 });
 

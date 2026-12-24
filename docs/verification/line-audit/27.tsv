@@ -50,7 +50,7 @@ skills/google-data/youtube-quota.md	136	5ad8a42428f3	88f0f423f039	3	cost a YouTu
 skills/google-data/youtube-recipes.md	100	8e27ae32b85a	d3fb77778157	3	benchmark channels without publishing derived figures
 skills/google-data/youtube-search-comments.md	149	a17baf7b5e63	679562e255a7	2	search videos and read comments within limits
 skills/google-data/youtube-terms-errors.md	150	9820bfbd1dfd	452668a1367b	2	keep figures thirty days and handle API errors
-skills/graphic-designer/SKILL.md	250	d883ebc91100	07ce6b64df5a	2	route a design task to the right playbook or framework
+skills/graphic-designer/SKILL.md	250	167602615c3d	264c979b7af2	3	route a design task to the right playbook or framework
 skills/graphic-designer/checklists/pre-handoff.md	83	5739ec29b128	-	0	pass or fail a finished pick before handing over
 skills/graphic-designer/checklists/review-check.md	91	09eede33c900	-	0	review a design, separating stops from mere notes
 skills/graphic-designer/examples/arabic-price-poster.md	25	31118ded37a1	-	0	isolate a price and phone in an Arabic line
@@ -92,9 +92,9 @@ skills/graphic-designer/frameworks/naming.md	104	fb0c79faa7bc	-	0	name exports s
 skills/graphic-designer/frameworks/packaging-and-finishing.md	228	74143df968b7	014e604365d2	1	prepare dielines, finishes and barcodes for packs
 skills/graphic-designer/frameworks/photo-release.md	69	7beb9370a68b	-	0	hold any picture of a person without release
 skills/graphic-designer/frameworks/photo.md	76	87a5ed929351	98dfe525ab5a	1	accept, crop and retouch photographs honestly
-skills/graphic-designer/frameworks/print-review.md	57	3c77ae21a2df	-	0	check uncoated ink limit and print review list
+skills/graphic-designer/frameworks/print-review.md	57	3c77ae21a2df	5d1206a2b574	1	check uncoated ink limit and print review list
 skills/graphic-designer/frameworks/print.md	300	5b16c79b1cf0	-	0	set bleed, profiles and resolution for print jobs
-skills/graphic-designer/frameworks/product-interface.md	130	bbc42c8e3511	-	0	show only real, approved product screens in designs
+skills/graphic-designer/frameworks/product-interface.md	130	bbc42c8e3511	babb36164b12	0	show only real, approved product screens in designs
 skills/graphic-designer/frameworks/register.md	94	811e6b5f55c6	-	0	pick polished or creator style per buyer
 skills/graphic-designer/frameworks/responsive-layout.md	151	737f45072026	-	0	hand over fluid or adaptive bands with behaviour tables
 skills/graphic-designer/frameworks/screens-at-distance.md	156	11065de21851	-	0	size slides and signage by distance and dwell
@@ -112,10 +112,10 @@ skills/graphic-designer/frameworks/tokens.md	98	5d84a22f9c78	-	0	define three-ti
 skills/graphic-designer/frameworks/type.md	100	eaf1adac738e	-	0	build a Latin type scale with real weights
 skills/graphic-designer/frameworks/ux-writing-and-hierarchy.md	130	ee6aff1343ec	a36a328c6b32	1	fit ranked copy into layouts with the copywriter
 skills/graphic-designer/frameworks/variations.md	97	27a0cf13d2d3	-	0	build single-variable test sets with creative ids
-skills/graphic-designer/frameworks/visual-language.md	166	66a96708cbd5	-	0	fix shape, icon, illustration and finish choices
+skills/graphic-designer/frameworks/visual-language.md	166	66a96708cbd5	80baf46c0c19	1	fix shape, icon, illustration and finish choices
 skills/graphic-designer/frameworks/wcag-22-design.md	143	5505ff20b841	12e6d79cb42f	1	run the design-side WCAG 2.2 tests honestly
 skills/graphic-designer/library/d13/index.md	21	a16912b4b8ac	-	0	point colour-critical print jobs to the depth files
-skills/graphic-designer/library/d13/print-inks-and-pdfx.md	132	81637790c15e	-	0	choose a PDF/X flavour and set blacks correctly
+skills/graphic-designer/library/d13/print-inks-and-pdfx.md	132	81637790c15e	0df248c8d892	1	choose a PDF/X flavour and set blacks correctly
 skills/graphic-designer/library/d39/adobe-express-depth.md	69	8af400d405fd	-	0	set up Express brands and know its limits
 skills/graphic-designer/library/d39/after-effects-depth.md	147	a4a76d93890b	-	0	build editor-safe After Effects templates and renders
 skills/graphic-designer/library/d39/index.md	18	7667a7a21fd4	-	0	choose the Express or After Effects depth file

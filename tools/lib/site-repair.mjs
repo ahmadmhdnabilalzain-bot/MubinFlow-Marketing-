@@ -4,12 +4,14 @@
 // are read, and the repairs are written as CSS for the page. The visuals
 // are never touched: no block, motion or film is removed or changed.
 import path from 'node:path';
+import { someWidths }
+  from '../../packages/contract/src/site-widths.mjs';
 import { launchQa } from './site-qa.mjs';
 import { serve } from './site-qa-serve.mjs';
 import { readFixes, readPictures, readText } from './site-qa-read.mjs';
 import { contrastMends } from './site-qa-more.mjs';
 
-const WIDTHS = [390, 1440];
+const WIDTHS = someWidths(390, 1440);
 
 /** { fixes, text, pictures, look } of one page file in the folder. */
 export async function measurePage(dir, file) {

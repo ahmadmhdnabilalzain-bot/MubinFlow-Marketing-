@@ -65,5 +65,33 @@ const MARKETING = {
     'Never sell it by a demo: a company opens it and uses it'),
 };
 
+// MubinFlow - Projects, in our own words from the owner's product
+// specification (docs/briefs/site-v3-client/projects.md, LEDGER 5bi);
+// booked as a walkthrough, never priced on the page (4yb)
+const SPEC = 'owner, LEDGER 5bi';
+const spec = (...says) => says.map((say) => ({ say, source: SPEC }));
+
+const PROJECTS = {
+  buyer: { who: 'A UAE developer or consultant running a building '
+    + 'project, with the main contractor on the same record',
+  decides: 'The developer or the consultant',
+  wants: 'The whole project in one live record, from design to handover',
+  source: SPEC },
+  today: spec('Drawings, approvals, site, quality, people and money are '
+    + 'kept apart from one another'),
+  cost: spec('Each party works from its own copy of the same project'),
+  difference: spec('One live record of the whole project, instead of '
+    + 'drawings, approvals, site, quality, people and money kept apart',
+  'Each party sees its own view of the same record, not its own copy',
+  'What was specified is set against what was submitted, clause by '
+    + 'clause',
+  'Every decision has a clock and is held by one company',
+  'Every screen in English and Arabic'),
+  proof: [],
+  notYet: spec('No compliance, certification or regulator acceptance is '
+    + 'claimed', 'The specification\'s example names and figures are '
+    + 'never shown as real'),
+};
+
 export const OWN_POSITIONING = { brand: BRAND,
-  'Insurance Brokers': BROKERS, Marketing: MARKETING };
+  'Insurance Brokers': BROKERS, Marketing: MARKETING, Projects: PROJECTS };

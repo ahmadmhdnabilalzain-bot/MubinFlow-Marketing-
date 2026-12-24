@@ -2,7 +2,7 @@
 // that states the content language, in either script, in any case.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { languagesAsked, requestedLanguages }
+import { filmLanguageFaults, languagesAsked, requestedLanguages }
   from './lib/social-languages.mjs';
 
 test('4yz: an answer says Arabic only, both or English', () => {
@@ -33,4 +33,11 @@ test('4yz: the form choice, then the chat, the brief, the voice', () => {
   assert.deepEqual(r({ voice: 'arabic' }), ['en', 'ar']);
   assert.deepEqual(r({ voice: 'عربي فقط' }), ['ar']);
   assert.equal(r({ voice: 'English' }), undefined);
+});
+
+test('5bf: a film in a third language the order lacks is refused', () => {
+  const w = { motion: { captions: { lang: 'fr' } } };
+  assert.match(filmLanguageFaults(w, ['en'])[0], /"fr" is not a language/);
+  assert.deepEqual(filmLanguageFaults(
+    { motion: { captions: { lang: 'en' } } }, ['en']), []);
 });

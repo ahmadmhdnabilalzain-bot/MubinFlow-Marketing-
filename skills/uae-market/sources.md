@@ -1,6 +1,6 @@
 # Sources
 
-Retrieved 2026-12-06. Quotes are at most 25 words.
+Each block gives its own retrieval date. Quotes are at most 25 words.
 ## S1
 - title: Public holidays
 - publisher: UAE government portal (u.ae)

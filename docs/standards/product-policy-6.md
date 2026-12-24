@@ -2,12 +2,6 @@
 
 Part 6 of 9.
 
-#### `win-plan-needed`
-Row: agency-recommendation needs win-plan (signed-off).
-When: the client bought more than social media.
-Holds when in scope: paid, paid-social, paid-search, search-optimisation,
-search-keywords, email-and-messaging, conversion, website.
-
 #### `assessment-search-sold`
 Row: agency-recommendation needs assessment-search (signed-off).
 When: the client bought search-optimisation.
@@ -284,3 +278,8 @@ Holds when in scope: paid-social, paid-search.
 Row: client-report needs lifecycle-report (signed-off).
 When: the client runs that channel.
 Holds when in scope: email-and-messaging.
+
+#### `agency-handles-replies`
+Row: account-plan needs engagement-log (draft).
+When: the agency handles the replies.
+Holds when in scope: the released plan says so.

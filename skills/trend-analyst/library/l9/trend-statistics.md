@@ -6,11 +6,12 @@ Read when a chart "looks like it is rising", before a client is told
 a trend is real, and when two platforms disagree. Unit L9 (T2).
 The pack's older noise rules stay in noise-and-tiny-base.
 
-Decision rule: call a signal rising only when four things hold: the
-base clears the floor, the last week sits at least 3 standard errors
-over a moving baseline, a smoothed line has crossed its control limit,
-and the rise is at least a quarter above the baseline. Otherwise say
-"watch" or "noise".
+Decision rule: a signal is rising only at a ratio of 2.0 or more with
+a second kind of source agreeing
+([what-rising-means](../../frameworks/what-rising-means.md)). From
+1.25, with z of 3 or more over a base above the floor and a smoothed
+line over its control limit, it is an "early sign": watched, never
+sold to a client as rising. Otherwise say "watch" or "noise".
 
 ## The moving baseline
 
@@ -52,11 +53,12 @@ the same weekday means as the baseline. Trap: smoothing a two-day
 event into a "trend" because the smoothed line stayed high.
 
 The check runs on your text (`scripts/check-trend-signal.mjs`): it
-gives the verdict, z, ratio, EWMA, limit and CUSUM. Own
-run on 2026-12-14, an invented series (28 days near 40, then 48 to
-66): rising, z 31, ratio 1.44. A last week of 44 to 47: watch, ratio
-1.12, which the ratio rule stopped from reading "rising". A series
-of 21 points or a base under 5: refused.
+gives the verdict, z, ratio, EWMA, limit and CUSUM; one series reads
+`sign` (2.0 or more), `early-sign` (1.25 or more), `watch` or `noise`,
+never rising. Own run on 2026-12-14, an invented series (28 days near
+40, then 48 to 66): z 31, ratio 1.44, so `early-sign`. A last week of
+44 to 47: watch, ratio 1.12. A series under 21 points or a base under
+5: refused.
 
 ## Cross-platform triangulation
 

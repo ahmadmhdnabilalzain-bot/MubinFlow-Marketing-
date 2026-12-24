@@ -2,11 +2,6 @@
 
 Part 5 of 9.
 
-#### `arabicCheck`
-Options: on, off. Default: on.
-On: a piece with Arabic is shown to the client before it goes public, even at
-level 2. No human at the company reads it.
-
 ## Screens
 
 #### `intake`
@@ -284,3 +279,9 @@ Holds when in scope: the released plan says so.
 Row: client-brief needs proposal-draft (draft).
 When: the client came by a proposal.
 Holds when in scope: the client's profile says so.
+
+#### `win-plan-needed`
+Row: agency-recommendation needs win-plan (signed-off).
+When: the client bought more than social media.
+Holds when in scope: paid, paid-social, paid-search, search-optimisation,
+search-keywords, email-and-messaging, conversion, website.

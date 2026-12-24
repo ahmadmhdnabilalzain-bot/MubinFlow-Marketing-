@@ -50,7 +50,7 @@ function rowsOf(p: MarketingPost, a: MarketingAction,
   content: { logId: id, formatAndLength: { format: kind, length: {
     value: count, unit: "count" } }, assets: p.media.length
     ? p.media.map((m) => String(m)) : ["words only"],
-  captionLanguages: languages(p.words) },
+  captionLanguages: p.language ?? languages(p.words) },
   tracking: { logId: id, notApplicable: "the post carries no tracked "
     + "link of its own" },
   released: { logId: id, signOff: { by: "social-media-manager",

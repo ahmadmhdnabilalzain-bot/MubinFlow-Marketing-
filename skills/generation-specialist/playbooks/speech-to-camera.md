@@ -32,10 +32,10 @@ where one exists, consent on file for any real face or voice, the
    front-facing and well lit: profiles go uncanny under lip sync [judgment].
    Done when the shape is written.
 3. Fix the words first. The script is final before any film: a changed word
-   is a new asset. Cut each line to what one breath carries; Arabic
-   runs about 2.5 to 3 words a second in speech, so 20 words fill about 7 to
-   8 seconds [judgment]. Done when each line fits its clip with a half
-   second of silence at each end.
+   is a new asset. Cut each line to what one breath carries; plan
+   Arabic at about 2 words a second, so 15 words fill about 7 to 8
+   seconds, then time the real take [judgment]. Done when each line
+   fits its clip with a half second of silence at each end.
 4. Choose the route.
    - Route A, voice first: make the speech as its own `voice` asset
      and accept it by its transcript (a transcript-diff against the

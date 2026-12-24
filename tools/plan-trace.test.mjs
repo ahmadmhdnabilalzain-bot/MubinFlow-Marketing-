@@ -231,7 +231,8 @@ test('retrieved: the writer keeps the sections of its own step record '
         reason: 'read' })) }) : JSON.stringify([POST]) }; };
   const write = loopWriter(ask, { config: { ...loopConfig(),
     reviewHold: { held: false, rule: '4ts' } } });
-  const [w] = await write({ business: 'K' }, ['2026-12-28'], 'ig');
+  const [w] = await write({ business: 'K', languages: ['en'] }, ['2026-12-28'],
+      'ig');
   assert.deepEqual(w.retrieved.map((r) => r.id), segs(carried));
   assert.ok(w.retrieved.length > 0 && w.retrieved.every((r) => r.sha));
   assert.deepEqual(retrievedOf({ sections: [{ id: 'a', sha: 'b' }] }),

@@ -151,8 +151,8 @@ and right-to-left in each.
   [S701] use it. Choose with the W1 pack's engine table.
 - **Spline**: a small accent by a designer who owns the plan; vendor
   runtime, study only for builds we ship (see [repos-w3](repos-w3.md)).
-- **OGL or PixiJS**: a shader image or a 2D effect without a scene
-  graph.
+- **three.js or PixiJS**: a shader image or a 2D effect without a
+  scene graph.
 - **CSS and video**: when the idea is flat. Prefer this first.
 
 ## Arabic and right to left

@@ -11,8 +11,8 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { LOUDNESS_TARGET, RATIOS, READING, captionsRefusal, ratioOf }
-  from './lib/captions-spec.mjs';
+import { LOUDNESS_TARGET, RATIOS, READING, captionsRefusal, fontOf,
+  ratioOf } from './lib/captions-spec.mjs';
 import { breakLines, groupWords, readingFaults }
   from './lib/captions-cues.mjs';
 import { gainPlan, normalise, parseLoudnorm, secondPassFilter }
@@ -36,6 +36,8 @@ test('the numbers equal the delivery profiles they are taken from', () => {
   assert.match(LOUDNESS_TARGET.source, /no platform states a target/);
   assert.deepEqual(RATIOS['9:16'].safe, { top: got.zone.top,
     bottom: got.zone.bottom, left: got.zone.left, right: got.zone.right });
+  // phone-first social film reads at 17 at most
+  assert.equal(READING.maxCharsPerSecond, 17);
   for (const l of ['en', 'ar']) {
     const t = got.tall[l];
     assert.deepEqual([READING.charsPerLine, READING.maxLines,
@@ -50,8 +52,6 @@ test('every bad captions ask is refused in words', () => {
   const ok = { lang: 'en', audio: 'voice.wav' };
   assert.deepEqual(captionsRefusal(ok, RATIOS['9:16']), []);
   assert.match(captionsRefusal(undefined)[0], /captions is \{ lang/);
-  assert.match(captionsRefusal({ ...ok, lang: 'fr' })[0],
-    /"en" or "ar"; no other language/);
   assert.match(captionsRefusal({ ...ok, audio: '../voice.wav' })[0],
     /plain file name/);
   assert.match(captionsRefusal({ ...ok, audio: 'voice.txt' })[0],
@@ -71,6 +71,23 @@ test('every bad captions ask is refused in words', () => {
   assert.deepEqual(captionsRefusal({ ...ok, ratio: '4:5', burn: false },
     RATIOS['9:16']), []);
   assert.equal(ratioOf(1080, 1350), '4:5');
+});
+
+test('5bf: any language the client chose is captioned or refused by '
+  + 'what is missing', () => {
+  const ok = { audio: 'voice.wav' };
+  for (const lang of ['fr', 'ru', 'ur', 'fa']) {
+    assert.deepEqual(captionsRefusal({ ...ok, lang }), [], lang);
+  }
+  assert.match(captionsRefusal({ ...ok, lang: 'hi' })[0],
+    /no caption font for the Deva script .*packages\/brand-kit\/fonts/);
+  assert.match(captionsRefusal({ ...ok, lang: 'zh' })[0], /Hans script/);
+  assert.match(captionsRefusal({ ...ok, lang: 'french' })[0],
+    /two-letter language code/);
+  assert.match(captionsRefusal({ ...ok, lang: 'fr',
+    model: 'small.en' })[0], /English only/);
+  assert.equal(fontOf('fr').family, 'Inter');
+  assert.equal(fontOf('ur').family, 'Noto Sans Arabic');
 });
 
 const talk = (n, per, gap = 0) => Array.from({ length: n }, (_, i) => ({

@@ -1,17 +1,22 @@
 // Orchestrates the bar checks: one pass per width, then the results.
 // The caller gives the browser (a locked one in production, a plain
 // one for the CLI); nothing here launches or closes it.
+import { DESK, isPhoneWidth, pageHeight, SITE_WIDTHS, someWidths }
+  from '../../../contract/src/site-widths.mjs';
 import { tour } from './tour.mjs';
 import { runStates } from './states.mjs';
 import { ensureArabic, fontCheck, bidiCheck } from './arabic.mjs';
 import { firstFrame } from './page-ui.mjs';
 import * as C from './checks.mjs';
 
-/** The eight widths of the never list (L8), narrow to wide. */
-export const WIDTHS = [320, 375, 414, 768, 1024, 1280, 1440, 1920];
+/** The settled widths, narrow to wide (never list L8). */
+export const WIDTHS = SITE_WIDTHS;
+// The quick form: one desktop and one phone.
+const TWO = someWidths(390, 1440);
 const PASSES_AT_ONCE = 3;
 
-export const viewportOf = (w) => ({ width: w, height: w < 768 ? 812 : 900 });
+export const viewportOf = (w) =>
+  ({ width: w, height: pageHeight(w, w < 768 ? 812 : 900) });
 
 const TIMING_INIT = () => {
   window.__bc = { lcp: null, cls: 0 };
@@ -28,7 +33,7 @@ const TIMING_INIT = () => {
 /** Where the one-time checks run: 1440 if asked, else the widest
  *  desktop width, else the widest. */
 export function extrasWidth(widths) {
-  if (widths.includes(1440)) return 1440;
+  if (widths.includes(DESK)) return DESK;
   const wide = widths.filter((w) => w >= 1024);
   return Math.max(...(wide.length ? wide : widths));
 }
@@ -36,7 +41,7 @@ export function extrasWidth(widths) {
 async function open(browser, opts, width) {
   const vp = viewportOf(width);
   const ctx = await browser.newContext({
-    viewport: vp, isMobile: width < 768, bypassCSP: true,
+    viewport: vp, isMobile: isPhoneWidth(width), bypassCSP: true,
     locale: opts.lang === 'ar' ? 'ar-AE' : 'en-AE', deviceScaleFactor: 1,
     ...(opts.context || {}),
   });
@@ -118,7 +123,7 @@ export function resultsOf(passes, widths, lang) {
 /** Runs every pass; returns `{ results, pictures }` where a picture is
  *  the first screen at one width (`bytes` and its `ext`). */
 export async function runBar(browser, opts) {
-  const widths = [...new Set(opts.widths || [1440, 375])]
+  const widths = [...new Set(opts.widths || TWO)]
     .sort((a, b) => a - b);
   const key = extrasWidth(widths);
   const helper = await browser.newPage();
@@ -138,7 +143,7 @@ export async function runChecks(opts) {
   const { chromium } = createRequire(import.meta.url)('playwright-core');
   const browser = await chromium.launch();
   try {
-    const widths = opts.widths || [1440, 375];
+    const widths = opts.widths || TWO;
     return (await runBar(browser, { ...opts, widths })).results;
   } finally {
     await browser.close();

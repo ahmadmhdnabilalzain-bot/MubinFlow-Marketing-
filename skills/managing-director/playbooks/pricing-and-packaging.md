@@ -1,9 +1,9 @@
 # Playbook: price and package services
 
-> Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is
-> held data, never quoted to a client; the amount is set later by the
-> owner, paid in full in advance with no deposit, and nobody sets or
-> adjusts a price by hand.
+> Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked, except the two
+> social content packages (4vf, 4wn). Any other price is held data,
+> never quoted to a client; the owner sets it later. All are paid in full
+> in advance with no deposit, and nobody sets or adjusts a price by hand.
 
 Verified: 2026-12-14 against [S15500] (blameless review), [S15501] (update
 time and templates) and [S15502] (risk against appetite).

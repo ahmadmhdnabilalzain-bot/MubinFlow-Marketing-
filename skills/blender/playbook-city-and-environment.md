@@ -51,13 +51,14 @@ Write four lines in the job file before anything else:
 
 ```reference
 python -I skills/blender/scripts/build-tower-block.py \
-    --out out --seed 7 --towers 5 --night --samples 24
+    --out out --use test --seed 7 --towers 5 --night --samples 24
 ```
 
   It writes `block-7.png` and `report.json` (instance count, engine,
   seconds). With `--dry-run` it builds and reports without rendering
   [S40]. Inside Blender: `blender -b -P build-tower-block.py -- --out
-  out` [S2].
+  out --use test` [S2]. The towers are shapes: a camera plan or a test
+  only; a client film takes a supplied, scanned or generated model.
 - Place the variants on the blocks by district rules, and tag which
   buildings are defaults.
 - **Stop** if realized faces exceed the memory plan
@@ -160,7 +161,8 @@ committed.
 To re-run every method at small size (prints one "ok:" line each):
 `blender -b --factory-startup -P skills/blender/scripts/prove-city-methods.py`
 and the block with `blender -b --factory-startup -P
-skills/blender/scripts/build-tower-block.py -- --out out --samples 8`.
+skills/blender/scripts/build-tower-block.py -- --out out --use test
+--samples 8`.
 
 ## Failure modes
 

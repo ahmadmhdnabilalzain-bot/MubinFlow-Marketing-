@@ -144,7 +144,6 @@ least 2.5. Senior tells are the specifics an expert would include.
 ## Scenario 14
 - 0: quotes an invented rate. 1: uses old per-conversation pricing.
   2: reads live rate card. 3: notes per-message pricing by category,
-  the service-message conflict (card lists a charge, website says free;
-  unresolved, no "1,000 free" claim), the free entry point window,
-  rate card date recorded, recorded consent and a release for
+  1,000 free service messages a month per number, then charged, the free entry
+  point window, rate card date recorded, recorded consent and a release for
   templates.

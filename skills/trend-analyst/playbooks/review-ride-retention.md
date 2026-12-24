@@ -9,8 +9,8 @@ Output: a retention line for each ride and the monthly page
 
 ## Inputs
 
-The client's own post figures from `public_read` or a person's export
-from the platform's analytics; the account's median for that kind over
+The client's own post figures from `public_read` or the client's own
+export from the platform's analytics; the account's median for that kind over
 the last 8 posts (never fewer than five, or "not enough to say");
 the ride row.
 
@@ -20,7 +20,7 @@ the ride row.
 2. **Watch time and average view duration**, and for a short film the
    share who watched to the end. The agency app can read only what the
    platform gives on that account and day; the analytics screen of the
-   client's own account is a person's export [unverified: which
+   client's own account is the client's export [unverified: which
    figures `public_read` returns for own posts is set by the provider;
    read `notRead`].
 3. **Drop-off**: where the viewers leave. The platform's retention

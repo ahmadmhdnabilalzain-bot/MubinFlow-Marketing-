@@ -1,10 +1,12 @@
 import { join } from "node:path";
 import type { Browser } from "playwright-core";
+import { isPhoneWidth, pageHeight, SITE_WIDTHS }
+  from "../../contract/src/site-widths.mjs";
 import { open } from "./browser";
 import { pageUrl, slug } from "./run";
 import type { Locale } from "./types";
 
-export const WIDTHS = [320, 375, 414, 768, 1024, 1280, 1440, 1920];
+export const WIDTHS = SITE_WIDTHS;
 
 export interface WidthRun { page: string; locale: Locale; width: number;
   overflowX: boolean; scrollWidth: number;
@@ -59,15 +61,16 @@ export const WIDTH_SCRIPT = String.raw`(() => {
     wide: wide.slice(0, 6), clipped: clipped.slice(0, 6) };
 })()`;
 
-/** Render one page at each of the eight widths; flag sideways scroll
+/** Render one page at each settled width; flag sideways scroll
  *  and clipped text; save a screenshot of each. */
 export async function widthSweep(b: Browser, base: string, page: string,
   l: Locale, o: { out: string; param: string; arPath?: string }):
   Promise<WidthRun[]> {
   const runs: WidthRun[] = [];
   for (const width of WIDTHS) {
-    const v = { name: width < 768 ? "phone" as const : "desktop" as const,
-      width, height: width < 768 ? 800 : 900, mobile: width < 768 };
+    const phone = isPhoneWidth(width);
+    const v = { name: phone ? "phone" as const : "desktop" as const,
+      width, height: pageHeight(width, phone ? 800 : 900), mobile: phone };
     const op = await open(b, v, l, {});
     await op.page.goto(pageUrl(base, page, l, o));
     await op.page.waitForLoadState("load");

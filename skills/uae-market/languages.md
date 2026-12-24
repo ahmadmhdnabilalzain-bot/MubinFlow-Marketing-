@@ -30,8 +30,8 @@ Read when choosing Arabic, English or both, or writing Arabic copy.
 - Arabic is the official language by Article 7 of the Constitution
   [S14207]. Planning consequence: advise the client to carry
   Arabic on public assets, since that is both the baseline above and
-  the likely direction (social pieces follow the brief); re-read when a text is
-  published.
+  the likely direction (each order follows the client's choice); re-read when a
+  text is published.
 
 ## When Arabic is made (owner rules)
 

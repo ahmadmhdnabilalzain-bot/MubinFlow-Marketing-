@@ -2,13 +2,6 @@
 
 Part 8 of 9.
 
-#### `client-report`
-Service: always. Cadence: monthly.
-Client approval: none. Release: yes, by show.
-Screen: shown to the client.
-Needs: performance-report, arabic-brand-sheet (piece-carries-arabic),
-paid-report (channel-runs-paid), lifecycle-report (channel-runs-lifecycle).
-
 #### `client-update`
 Service: always. Cadence: weekly.
 Client approval: none. Release: yes, by show.
@@ -282,3 +275,9 @@ Service: website. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.
 Needs: website-visuals, website-copy.
+
+#### `website-motion`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: website-design, website-motion-choice.

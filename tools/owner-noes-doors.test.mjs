@@ -72,7 +72,7 @@ test('no 4sf: a built site page with drawn art', async () => {
 });
 
 test('no 4zc: a built page with the headline as it was', async () => {
-  const { removedWords } = await import('./lib/website-build-maker.mjs');
+  const { removedWords } = await import('./lib/removed-words.mjs');
   for (const h of ['See complete business systems built for the work you do.',
     'شاهدوا أنظمة أعمال متكاملة مبنية للعمل الذي تؤدونه.']) {
     assert.match(removedWords(`<h1>${h}</h1>`).join(), /4zc/);
