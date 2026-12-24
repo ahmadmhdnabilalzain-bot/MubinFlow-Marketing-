@@ -498,3 +498,5 @@ One line a fault: file, line after mending, said, now, why.
   social packages the client approves each script before the video is made,
   within 2 UAE working days; no answer by then ..."; why: 4xa: the script
   approval step was missing from the chain.
+- skills/social-media-manager/playbooks/live-and-event-coverage.md: offered a
+  freelance crew as ours; now a crew the client hires.
