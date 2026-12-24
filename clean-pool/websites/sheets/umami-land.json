@@ -2,9 +2,9 @@
  "site": "umami-land",
  "sheets": [
   {"name": "visit", "cols": 2, "width": 918, "stills": [
-   {"video": "title.png", "t": 0},
-   {"video": "greet.png", "t": 0},
-   {"video": "rice.png", "t": 0},
+   {"video": "title.png"},
+   {"video": "greet.png"},
+   {"video": "rice.png"},
    {"video": "a.mp4", "t": 1.5},
    {"video": "b.mp4", "t": 3.5},
    {"video": "b.mp4", "t": 5.5},
@@ -13,7 +13,7 @@
    {"video": "a.mp4", "t": 6.5},
    {"video": "a.mp4", "t": 11.0},
    {"video": "a.mp4", "t": 17.5},
-   {"video": "gift.png", "t": 0}
+   {"video": "gift.png"}
   ]},
   {"name": "motion", "cols": 4, "width": 497, "stills": [
    {"video": "a.mp4", "t": 1.6},
