@@ -6,9 +6,10 @@ measured.
 
 ## What was upgraded (from git)
 
-86 commits touched the pool's map, scope, cards or door in the last day:
-- Regenerate after the merge
+117 commits touched the pool's map, scope, cards or door in the last day:
+- Keep the tested social rule; refresh generated files
 - Refresh generated files
+- Regenerate after the merge
 - Join the Muse Video 2 guide and the title kit
 - Refresh generated files; one card per rule
 - Refresh generated files; handover
@@ -16,9 +17,8 @@ measured.
 - Mend two links of the packs; a worker refreshes the row of what it edits
 - Record the edited files as ingested; refresh generated files
 - Handover rewritten whole; join the night's reviews
+- Ledger cards: end the clauses that contradicted later entries
 - Mend the red list: cards, product screens, limits, types, stand-ins
-- Ledger entries: rows for the rules a later entry replaced
-- Briefs for the rest of the language work; refresh generated files
 
 Ingest journal: 696 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
@@ -30,7 +30,7 @@ Ingest journal: 696 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 222 KB |
-| craft | 1700 | 10964 KB |
+| craft | 1700 | 10963 KB |
 | taste | 77 | 230 KB |
 | studies | 2704 | 13627 KB |
 | review-bar | 251 | 1248 KB |

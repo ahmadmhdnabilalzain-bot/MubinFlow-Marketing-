@@ -840,31 +840,31 @@
   },
   "website/craft": {
    "files": 1743,
-   "bytes": 11386901
+   "bytes": 11386717
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6264851
+   "bytes": 6264735
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10631064
+   "bytes": 10630948
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6705141
+   "bytes": 6705025
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11226691
+   "bytes": 11226575
   },
   "ugc-photo-video/craft": {
    "files": 1514,
-   "bytes": 10286691
+   "bytes": 10286575
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 428899
+   "bytes": 428855
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -33910,9 +33910,9 @@
      "ai-agent-operations.md": [
       "Operating AI agents",
       "Verified: 2026-12-06",
-      "329157055866db3c",
+      "90a950d991918bc2",
       "craft",
-      11278
+      11255
      ],
      "api-limits-and-errors.md": [
       "AI provider limits and errors (spend, ramp, size)",
@@ -34305,9 +34305,9 @@
      "sign-off-gates.md": [
       "Sign-off gates",
       "developer submits a `landing-page-build` or `qa...",
-      "c90901dd6cc18cc5",
+      "058f5506b0db308d",
       "craft",
-      5242
+      5149
      ],
      "sop-writing.md": [
       "Write and maintain an SOP",
@@ -44811,9 +44811,9 @@
     "SKILL.md": [
      "Web Developer",
      "You design and build client websites, landing p...",
-     "4201d99b2028d100",
+     "6e96f8d90ef460d7",
      "order-steps",
-     15199
+     15155
     ],
     "checklists": {
      "anti-patterns-2.md": [
@@ -46909,9 +46909,9 @@
      "automated-ux-checks.md": [
       "Playbook: run automated UX checks",
       "Verified: 2026-12-16",
-      "418ca1b566c4fd83",
+      "0b4df237efb309ec",
       "craft",
-      5790
+      5778
      ],
      "bilingual-rtl-pages.md": [
       "Playbook: bilingual and right-to-left pages",
@@ -47028,9 +47028,9 @@
      "monitor-and-maintain.md": [
       "Playbook: monitor and maintain live sites",
       "Verified: 2026-12-14 (certificate schedule read...",
-      "f06e28ca63c65093",
+      "83eacdb5271cfd36",
       "craft",
-      9454
+      9401
      ],
      "no-code-and-cms-builds.md": [
       "Playbook: building in a CMS or no-code platform",
@@ -47105,9 +47105,9 @@
      "technical-seo-changes.md": [
       "Playbook: apply a seo-change-set",
       "Verified: 2026-12-06",
-      "658897b5ee25e4a2",
+      "94cc48fe2f8b51ae",
       "craft",
-      6698
+      6686
      ],
      "tracking-implementation.md": [
       "Playbook: tracking implementation",
@@ -47161,9 +47161,9 @@
      "wordpress-build-maintain.md": [
       "Playbook: build and maintain on WordPress",
       "Verified: 2026-12-06",
-      "339781ba94a296dc",
+      "e369fdca27076751",
       "craft",
-      5601
+      5603
      ]
     },
     "repos-w4.md": [
@@ -47410,9 +47410,9 @@
      "landing-page-build.md": [
       "Template: landing-page-build",
       "Artifact id `landing-page-build`. Produced by t...",
-      "ec6e1488d4c328ce",
+      "f61b24b1f0464220",
       "craft",
-      5898
+      5905
      ],
      "micro-starter": {
       "LICENCE.md": [
