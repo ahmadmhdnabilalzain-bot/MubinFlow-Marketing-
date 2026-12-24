@@ -97,7 +97,8 @@ describe("walk", () => {
   });
 
   it("stops at a sign-in wall and at a bot check", async () => {
-    for (const [label, words] of [["My account", /"My account" is behind a sign-in: .*screenshot/],
+    for (const [label, words] of [
+      ["My account", /"My account" is behind a sign-in: .*screenshot/],
       ["Verify", /bot check/]] as const) {
       const { walk, view } = await open("/help");
       const v = await walk.act(find(view, label), "look");
