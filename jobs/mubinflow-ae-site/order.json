@@ -256,28 +256,29 @@
       "artifact": "website-concept",
       "role": "creative-director",
       "kind": "make",
-      "model": "claude-opus-5-6",
-      "round": 2,
+      "model": "unknown",
+      "round": 1,
       "files": [
         "jobs/mubinflow-ae-site/docs/website-concept.json"
       ],
       "findings": 0,
       "points": [],
-      "returns": 1,
+      "returns": 0,
       "decidedBy": null,
       "done": true,
-      "started": "2026-12-24T16:17:15.090+04:00",
-      "finished": "2026-12-24T16:26:11.362+04:00",
-      "costUsd": 9.642859999999999,
+      "started": "2026-12-24T18:34:48.093+04:00",
+      "finished": "2026-12-24T18:34:48.093+04:00",
+      "costUsd": 1.413438,
       "orderFileVersion": 1,
-      "reviewFile": "jobs/mubinflow-ae-site/docs/website-concept-review-2.md",
+      "reviewFile": "jobs/mubinflow-ae-site/docs/website-concept-review-4.md",
       "reviewFiles": [
         "jobs/mubinflow-ae-site/docs/website-concept-review-1.md",
-        "jobs/mubinflow-ae-site/docs/website-concept-review-2.md"
+        "jobs/mubinflow-ae-site/docs/website-concept-review-2.md",
+        "jobs/mubinflow-ae-site/docs/website-concept-review-4.md"
       ],
-      "docMark": "sha256:d3bd0a23d5d39603d1df0fdec292427dea396c0a730bd3dc810de80573c9c860",
+      "docMark": "sha256:02d313ae8c6d9e047a75a222037cc00c514674aa20a1b7af800d857e9057a7c5",
       "fingerprints": {
-        "docs/website-concept.json": "v2:fc856d67d07525f5f18a4182c87b940a2fb3d5d38bcad7694f622f1199940f45"
+        "docs/website-concept.json": "v2:08fecd48dd57ff9b27ca7db196bff913b548ee7e24521fea239131e32f22ebcb"
       }
     }
   ],
@@ -489,6 +490,13 @@
       "version": 1,
       "doc": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-57-209Z-website-concept-pictures.doc.json",
       "records": "jobs/mubinflow-ae-site/superseded/2026-12-24T10-20-57-209Z-website-concept-pictures.records.json"
+    },
+    {
+      "at": "2026-12-24T14:34:49.223Z",
+      "artifact": "website-concept",
+      "version": 1,
+      "doc": "jobs/mubinflow-ae-site/superseded/2026-12-24T14-34-49-223Z-website-concept.doc.json",
+      "records": "jobs/mubinflow-ae-site/superseded/2026-12-24T14-34-49-223Z-website-concept.records.json"
     }
   ],
   "amendments": [
@@ -1162,6 +1170,15 @@
       "via": "make",
       "at": "2026-12-24T16:26:11.362+04:00",
       "docMark": "sha256:d3bd0a23d5d39603d1df0fdec292427dea396c0a730bd3dc810de80573c9c860"
+    },
+    {
+      "kind": "approval",
+      "artifact": "website-concept",
+      "seat": "creative-director",
+      "decidedBy": "creative-director",
+      "via": "make",
+      "at": "2026-12-24T18:34:48.093+04:00",
+      "docMark": "sha256:02d313ae8c6d9e047a75a222037cc00c514674aa20a1b7af800d857e9057a7c5"
     }
   ],
   "standIn": {
