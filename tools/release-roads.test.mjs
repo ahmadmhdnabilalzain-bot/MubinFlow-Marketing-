@@ -17,8 +17,8 @@ test('4kv: no road sends a file without release()', () => {
 
 test('4kv: a planted road that sends the original is caught', () => {
   const planted = ['client/raw/[job]/route.ts',
-    'return new Response(await read(job));'];
-  assert.deepEqual(unblocked([...routeFiles(), planted]), [planted[0]]);
+    'return new Response(original);'];
+  assert.deepEqual(unblocked([planted]), [planted[0]]);
 });
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));

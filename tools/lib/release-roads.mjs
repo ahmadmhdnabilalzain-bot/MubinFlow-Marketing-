@@ -38,8 +38,9 @@ export const conceptsGated = () => /await release\(/.test(fs.readFileSync(
   path.join(ROOT, 'apps/web/src/server/data/mine-concepts.ts'), 'utf8'));
 
 /** Route files that send bytes and neither call release nor are named. */
-export const unblocked = (files) => files.filter(([name, text]) => SENDS.test(text)
-  && !GATED.test(text) && !NOT_WORK[name] && !OPEN.includes(name))
+export const unblocked = (files) => files
+  .filter(([name, text]) => SENDS.test(text) && !GATED.test(text)
+    && !NOT_WORK[name] && !OPEN.includes(name))
   .map(([name]) => name);
 
 export const routeFiles = () => routes(path.join(ROOT, APP)).map((f) =>
