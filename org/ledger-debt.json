@@ -1523,6 +1523,36 @@
   "added": "2026-12-24"
  },
  {
+  "id": "5cr",
+  "grade": "partial",
+  "unit": "w-clean-pool-making",
+  "plan": [
+   "The technical standard, measured and checked by code, and the hosting",
+   "guide for every company a client may use, in the clean pool."
+  ],
+  "files": [
+   "docs/briefs/w-clean-pool-making.md",
+   "docs/briefs/w-clean-pool-door.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cs",
+  "grade": "partial",
+  "unit": "w-clean-pool-entry",
+  "plan": [
+   "A check that refuses a clean pool file without its record: tried, used,",
+   "read by a second reader, unchanged since."
+  ],
+  "files": [
+   "docs/briefs/w-clean-pool-entry.md",
+   "docs/briefs/w-clean-pool-door.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
   "id": "5cq",
   "grade": "partial",
   "unit": "w-clean-pool-making",

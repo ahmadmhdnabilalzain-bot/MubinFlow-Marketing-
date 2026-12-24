@@ -5450,3 +5450,24 @@ The owner's words are in
   every other seat stays on Sonnet 5.6 and Opus 5.6 (5bm). The clean website
   pool also holds a security guide and a copywriting guide (words that read
   as a person wrote them), served to the seats that build and that write.
+- **5cr** (2026-12-24) Owner: "On the stuff that are technical, like the
+  loading time, buffer, caching, these stuff that are the standards for
+  high-end. Like, think of websites like Apple, Nike, Microsoft, Stripe ...
+  what settings in terms of the technical data that they will make sure it's
+  there, and the security, you need to consider it as well." And the PDF
+  guide, "which was basically the PDF guide that we will share with the
+  customers of how they can actually host their website on the domain that
+  they have. So whatever it is, Cloudflare, Etisalat, do any company that
+  they have ... we will give them the PDF, and after that they will handle
+  it."
+  Rule: the clean website pool holds the technical standard of the best
+  companies' sites (loading, streaming, caching, security), measured, and
+  checked by code before delivery; and the hosting guide for the client's
+  own company, given as a PDF with every website.
+- **5cs** (2026-12-24) Owner, on the clean pool: "make sure it's a rule ...
+  nothing goes in until it's tested and it's used and it's written in the
+  right way. We don't want to keep on adding stuff, then auditing and finding
+  errors, and the loop keeps on going."
+  Rule: nothing enters the clean pool unless it was tried for real, used by
+  an agent on a job with the result looked at, and read by a second reader;
+  a file without that record, or changed since, fails the check.

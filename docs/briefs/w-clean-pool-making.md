@@ -98,6 +98,33 @@ nothing twice, contradict nothing, point to them.
    review, award or promise. Ten worked before-and-after pieces for ten
    unlike UAE businesses.
 
+8. `make-fast.md`, branch claude/w-make-fast (5cr). The technical standard
+   of the best companies' sites. MEASURE it, politely and once each, on
+   apple.com, nike.com, microsoft.com, stripe.com and six of our cases'
+   own sites (never a site that refuses robots; a refusal is final):
+   response headers, caching by kind of file, compression, HTTP version,
+   preloads, fonts, picture formats and sizes, video streaming (ranges,
+   HLS, poster, buffering), script weight and splitting, third parties,
+   loading marks (LCP, INP, CLS), offline and slow lines, error and
+   health pages, search and share data. Then OUR standard for a client's
+   site: each setting, its value, the reason, the file it goes in for
+   each kind of host, and how it is checked. What code can tell joins the
+   site check before delivery with a test that fails. A heavy 3D or film
+   page must still pass: say how. Security headers belong to page 6: agree
+   one table with its worker's branch, never two values.
+9. `make-hosting.md`, branch claude/w-make-hosting (5cr). THE CLIENT'S PDF.
+   It exists: packages/domain-connect/src/guide*.ts, lab/w-guide-pdf/,
+   docs/benchmarks/web-hosting/. Open the maker's own help pages again and
+   check every step for each company held; add the ones UAE firms use and
+   we lack (e& / Etisalat, du, the .ae registrars, AEserver, Hostinger,
+   Microsoft 365 and Google mail kept working, and a road for "any other
+   company"). Company known: only its steps. It covers domain and files,
+   mail not broken, the padlock, a check that it is live, undo, and whom
+   to ask. The PDF is made for one invented client on four companies,
+   English and Arabic, and LOOKED AT: it is a paid product. We host no
+   client site and never ask a password (4qt, 4rz). The page tells the
+   seat when and how to make it, and delivery stops without it.
+
 The page an agent reads names no tool it cannot run: a test checks that
 every package and library named on a make- page is installed and loads.
 Worker 4 writes that test.
@@ -111,6 +138,9 @@ renders small). Look at what you made: if it looks cheap, the recipe is
 wrong. No picture or film model is called: nothing is generated now (5cm);
 say on the page which advice is from the maker and which we have tried.
 No GSAP, Remotion, Lenis, OGL. No new package except by page 4. No client names.
+
+Rule 5cs: nothing enters the clean pool untried. A recipe you did not run,
+a claim you could not check, is left out or marked as not in the pool yet.
 
 Done when a fresh reader (a sub-agent given only your page and one invented
 UAE business) produces a working result without asking anything; file that

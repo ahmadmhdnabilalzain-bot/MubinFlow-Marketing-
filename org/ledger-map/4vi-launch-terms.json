@@ -1741,13 +1741,31 @@
   "why": "the website part is being written; no agent reads it yet"
  },
  {
+  "id": "5cr",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-pool-making.md"
+  ],
+  "why": "the technical and hosting pages are being written"
+ },
+ {
+  "id": "5cs",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-pool-entry.md"
+  ],
+  "why": "the entry check is being built"
+ },
+ {
   "id": "5cq",
   "class": "rule",
   "grade": "partial",
   "evidence": [
    "docs/briefs/w-clean-pool-making.md"
   ],
-  "why": "the two guides and the raising are being written; the door will serve them"
+  "why": "the guides and the raising are being written"
  },
  {
   "id": "5cp",
