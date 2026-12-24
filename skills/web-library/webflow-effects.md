@@ -1,5 +1,9 @@
 # Webflow: single effects and interactions
 
+Our version of anything studied here uses a real or generated picture,
+film or model, or a plain ground: code draws no background, liquid,
+smoke, sky, land or particle field (5bc).
+
 Read from live sites with a browser: headings, libraries, media counts
 and weight. Effects inferred, not source. Technique only.
 
@@ -63,7 +67,9 @@ and weight. Effects inferred, not source. Technique only.
 - Phone: smaller canvas or static poster; no pointer effects on touch
 - Arabic: mirror the layout; the canvas is decoration, so keep Arabic copy in
   the DOM above it and drag direction mirrored
-- Use for: agency heroes and playful 404 or loading pages
+- Not ours: shapes drawn by code (5bc); the bodies are supplied
+  pictures or 3D models.
+- Use for: agency heroes and playful 404 pages
 
 ### how-it-works-scroll-hor (https://how-it-works-scroll-horizontal.webflow.io/)
 - Sector: effect demo

@@ -1240,6 +1240,34 @@
       "save": "Save",
       "saved": "Saved.",
       "none": "Connect Google Ads first."
+    },
+    "talk": {
+      "say": "Your message",
+      "send": "Send",
+      "sending": "Sending…",
+      "seen": "Seen. Writing a reply…",
+      "you": "You",
+      "us": "Us",
+      "fresh": "New",
+      "offline": "No connection. Your words are kept here; we will try again.",
+      "signedOut": "Your sign-in has run out. Your words are kept here.",
+      "signIn": "Sign in again",
+      "notSent": "That was not sent. Your words are still here.",
+      "start": "Start the chat",
+      "step": {
+        "studying": "I am studying what you told me.",
+        "reading-site": "I am reading your website.",
+        "reading-files": "I am reading the files you sent.",
+        "researching": "I am looking at your market.",
+        "checking-brief": "I am checking the brief."
+      },
+      "line": {
+        "still-here": "Yes, I am still with you.",
+        "still-working": "Still working on it. I will come back to you here.",
+        "failed": "Our fault. Your words are safe and our team knows.",
+        "refused": "I could not do that.",
+        "secret": "We left a password or secret out of your message."
+      }
     }
   },
   "services": {

@@ -1,3 +1,4 @@
+import { desk, placed } from "../../../../../server/chat-desk-host";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Check, Images } from "lucide-react";
 import { Badge, Button, Card, EmptyState, Textarea, Status }
@@ -29,6 +30,8 @@ export default async function Concepts({ params, searchParams }: {
   // has none until the pick is written out
   const cr = order && v && !v.cards && v.concepts.length > 0
     ? await conceptChatOf(seat, seat.client, order) : null;
+  const live = cr?.ok ? await (await desk()).view(seat.client,
+    `concept:${job}:${order}`) : null;
   return <div className={"app-scope rise mx-auto max-w-5xl px-4 pb-24 "
     + "pt-6 md:px-8"}>
     <h1 className="app-t-h1">{t("title")}</h1>
@@ -108,7 +111,9 @@ export default async function Concepts({ params, searchParams }: {
       <Button type="submit" variant="secondary" size="lg"
         data-testid="more">{t("more")}</Button>
     </form> : null}
-    {cr?.ok ? <ConceptChat job={job} chat={cr.value}
+    {cr?.ok && order && live ? <ConceptChat job={job} order={order}
+      live={live} chat={{ ...cr.value, turns: await placed(seat.client,
+        `concept:${job}:${order}`, cr.value.turns) }}
       canSay={seat.signer.role === "client-owner"} /> : null}
   </div>;
 }

@@ -2,6 +2,10 @@
 
 Verified: 2026-12-21
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read when the sold thing is the star of a shot made or helped by
 effects: a bottle, a watch, a ring, a handbag, a phone, a cake, a
 pack. Rules carry ids (P1, P2 ...). Method and route choice:

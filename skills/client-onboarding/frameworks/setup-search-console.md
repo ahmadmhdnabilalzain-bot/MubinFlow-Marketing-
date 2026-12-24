@@ -79,8 +79,10 @@ Methods and the rule that fails in practice:
 3. Verify by DNS where possible and add a second method. Done when
    the Ownership verification page lists both and shows verified.
 4. Add the client's second administrator as owner (delegated is
-   enough) and the agency as Full user. Done when Users and
-   permissions shows two owners and the agency line.
+   enough). We reach the property through the client's Connect
+   consent (4gm), so nobody adds us as a user; only where there is no
+   Connect button yet does the client add the agency as Full user.
+   Done when Users and permissions shows two owners.
 5. Run `sites.list` as the agency user (scope `webmasters.readonly`)
    [S37804]. For each `siteEntry` read `siteUrl` and `permissionLevel`
    [S37803]. Done when every property the plan needs appears with

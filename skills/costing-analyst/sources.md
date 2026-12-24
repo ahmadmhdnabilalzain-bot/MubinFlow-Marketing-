@@ -219,11 +219,9 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: scripted long-form location fee USD 681 for up to 30
-  days; fines USD 6,807 (no permission), 4,084 (no location
-  permission), 6,807 (activity differs from permit), converted from
-  the dirham. The page is
-  script-rendered: only the search excerpt was read, not the page
+- supports: processing fee AED 520; scripted long-form government location fee
+  AED 2,500 up to 30 days; fines AED 25,000, 15,000 and 25,000 (USD 681, 6,807,
+  4,084); licensed producer or broadcaster; opened again 2026-12-24
 
 ## S6001
 - title: Adobe Stock license information
@@ -255,9 +253,10 @@ Every volatile fact in this pack cites one of these.
 - published: 2026
 - retrieved: 2026-12-13
 - tier: S
-- supports: from 1 February 2026 an individual publishing advertising
-  content online from the UAE needs an advertiser permit. Excerpt
-  only; the regulator's own page returned no text
+- supports: nothing confirmed: on 2026-12-24 the page returned no text. Lines
+  cite it as [unverified] for: from 1 February 2026 an individual publishing
+  advertising content online from the UAE needs an advertiser permit.; the
+  regulator's own page returned no text
 
 ## S6004
 - title: UAE film tax credits and incentives
@@ -266,9 +265,9 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: S
-- supports: Abu Dhabi cash rebate on qualifying spend, applied for
-  online; one page says 30%, another a 35% baseline: the rate is
-  read from the film commission on the day. Excerpts only
+- supports: Abu Dhabi cash rebate of 30% on qualifying spend, applied for
+  online; the rate is read from the film commission on the day; page opened
+  2026-12-24 and its terms found
 
 ## S6005
 - title: How to calculate advertising agency commission rates
@@ -287,8 +286,8 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: X
-- supports: set-up, file preparation and make-ready are fixed, so unit
-  cost falls as the run grows. Excerpt only
+- supports: set-up, file preparation and make-ready are fixed, so unit cost
+  falls as the run grows; page opened 2026-12-24 and its terms found
 
 ## S10400
 - title: Cost Estimate Classification System, AACE Recommended Practice 18R-97

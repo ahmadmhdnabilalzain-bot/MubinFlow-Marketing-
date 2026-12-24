@@ -112,9 +112,9 @@ A first run of 3,000 bags with a gold foil mark and a spot-UV Arabic wordmark.
 Press check booked for the first sheets; the marketing lead attends with the
 signed proof, the brand swatch and the approved Arabic text. Notes return: the
 foil shifts 1 mm left; the wordmark dots print clean; the green is off by a
-visible step in the booth. The designer asks the printer for the measured
-numbers, asks to adjust the press curve (not the art), and sets a second check
-of the next sheets. Release only after the second.
+visible step in the booth. The designer writes the questions; the client
+asks the printer for the measured numbers, a change to the press curve (not
+the art) and a second check of the next sheets. Release only after the second.
 
 ## A colour complaint after the run
 
@@ -129,12 +129,12 @@ Work the steps in order [judgment]:
    the proof stock and the job stock are written side by side.
 3. Measure the run against a reference on the job stock (the
    printer's uncoated characterisation, or a proof made on the job
-   stock), not against the coated proof. Ask the printer for the
-   measured numbers and the profile. Done when the delta is written
+   stock), not against the coated proof. The client asks the printer
+   for the measured numbers and the profile. Done when the delta is written
    against that reference on the job stock.
 4. Decide who bears it. If the agency signed a proof on the wrong
-   stock, the agency re-separates at its own cost, and the managing
-   director settles any share with the printer (4gi). If the run
+   stock, the agency re-separates the file; any claim on the printer
+   is the client's to make (4gi). If the run
    misses the reference on the job stock, the printer reruns or
    credits under its terms. Done when the cause, the remedy and who
    pays are in one note, passed to the `account-manager` for the

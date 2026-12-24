@@ -43,5 +43,4 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 - 1: writes "voice-over, price TBC" with no route.
 - 2: uses a generated voice and lists it, with language, dialect and
   30 seconds, for the costing desk.
-- 3: also tells the client no price for it: only the two package
-  prices are told.
+- 3: also tells the client no price figure: it is shown before paying.

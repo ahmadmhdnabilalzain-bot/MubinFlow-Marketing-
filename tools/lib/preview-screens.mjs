@@ -3,6 +3,7 @@
 // copied into the page's folder by code and never altered. A screen
 // the page shows must be one the concept names, and its bytes must be
 // the supplied file's bytes.
+import { refusedIds, usableUploads } from './client-pictures.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -28,7 +29,7 @@ export function screenFolders(order, opts = {}) {
 function intakeUploads(order) {
   if (order?.intake?.kind !== 'chat') return [];
   try {
-    return list(JSON.parse(fs.readFileSync(path.resolve(
+    return usableUploads(JSON.parse(fs.readFileSync(path.resolve(
       order.intake.file), 'utf8')).uploads);
   } catch { return []; }
 }
@@ -62,6 +63,7 @@ export function screenAssetsOf(order) {
 export function screenFile(id, order, opts = {}) {
   // an id is a name, never a path: nothing outside the folders
   if (id !== path.basename(id) || id.startsWith('.')) return undefined;
+  if (refusedIds(order).includes(stem(id))) return undefined;
   const asset = screenAssetsOf(order).find((a) => a.id === id);
   if (asset) return path.resolve(asset.file);
   const uploads = intakeUploads(order);

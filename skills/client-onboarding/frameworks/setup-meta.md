@@ -32,9 +32,8 @@ choosing (9).
   needed; a person may wait a few days for all features. Only someone
   with full access can add people, and a partner's share limits what
   you can pass on [S12161].
-- Add the agency as a partner only if the client insists on the
-  partner route; the default is the app's Connect consent
-  ([access models](platform-access-models.md)). Never create the
+- We are not added as a partner: the default is the app's Connect consent
+  ([access models](platform-access-models.md), 4gm). Never create the
   client's assets inside the agency's own portfolio.
 Trap: a personal profile that is the sole admin. If that person leaves,
 the portfolio is stranded. Two admins from day one.

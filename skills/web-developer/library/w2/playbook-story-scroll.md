@@ -7,8 +7,8 @@ page whose job is a form or a price list: a story slows those.
 
 Trigger: a brief naming a launch or a hero product, with a story that
 has a beginning, a middle and a thing to buy or book.
-Inputs: the brief, brand files from the `graphic-designer`, Arabic and
-English copy, product images or a 3D model, the call to action and
+Inputs: the brief, brand files from the `graphic-designer`, copy in the
+chosen languages, product images or a 3D model, the call to action and
 its destination, the reports in
 [scroll and frame budgets](../../frameworks/scroll-and-frame-budgets.md).
 Output: a `landing-page-build`, a `qa-report`, and the motion spec.
@@ -29,7 +29,7 @@ stories with plain content between. [judgment]
 
 ## 2. Content first, in HTML, in order
 
-Write the page as plain sections with real text, Arabic and English,
+Write the page as plain sections with real text, in each chosen language,
 before any motion. Done when the page, with CSS and script off, reads
 as a complete page and every claim, price, phone and button is text.
 The scene is never the only carrier of a fact. See
@@ -125,7 +125,7 @@ The page ships only if every row holds. [judgment unless a source]
 
 - LCP 2.5 s or less, INP 200 ms or less, CLS 0.1 or less at the 75th
   percentile; the LCP element is not hidden by an animation. [S1][S2]
-- Script on the page at most 100 KB gzipped before the lazy scene.
+- Script on the page before the lazy scene: aim 100 KB gzipped.
 - No long task over 50 ms in the scroll trace.
 - Reduced motion: every beat visible, no movement, no smooth scroll.
 - No script: the page reads in full.
@@ -146,7 +146,7 @@ hive; the comb; the jar; the taste; the order.
 Route: reveals by CSS timelines; the pinned story is a 500 vh sticky
 wrapper with Motion `scroll()` (four screens of travel); headlines
 by the splitter (Arabic by word); native scroll; no 3D object (the
-jar is a rendered image sequence of 24 frames under 1.2 MB, switched
+jar is a rendered image sequence of 24 frames (aim 1.2 MB), switched
 by scroll progress). Weight: shell 38 KB script, Motion 32 KB gzipped,
 images AVIF. Stills: six, 90 to 130 KB each. Under reduce: six
 stills in order with finished headlines.

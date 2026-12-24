@@ -6,34 +6,36 @@ measured.
 
 ## What was upgraded (from git)
 
-131 commits touched the pool's map, scope, cards or door in the last day:
-- Rule hunt, websites: mend header, card, depth and drop wording
-- Rule hunt, websites: mend depth, stock, naming and access wording
-- Film rules: grades and records after the second round
-- LEDGER 5cb: an entered opening ends on the product's own full page
-- Rule hunt, websites: mend pages that offer what was refused
-- Owner terms: no price is stated while none is set (5ca)
-- Rule cards under the digest limit; social report needs replies only with ads
-- Ledger 5ca: no selling price is set until the builds are done
-- Rule cards: no set first question in any service
-- Ledger 5bz: a client's chat is never silent, never gone
-- Line audit sweep 15: 15 changed files read whole, three packs mended
-- Joins: profile, call cost, pool reach, concept gates
+162 commits touched the pool's map, scope, cards or door in the last day:
+- Map the talk rules; the scene chat's quiet view; regenerate
+- A hero photo figure is an aim
+- Join six branches; handover, lead notes and chat record of 15:30Z
+- A client talk carries a small core; order service ids are filed
+- A rubric of its own kind for every deliverable
+- Regenerate after hunt-visuals, practice-clients and own-site-go
+- No business fact on the set-up screen; short films and scopes say what they
+  are
+- Copy: a run's pages share one retrieval, cached in the system text
+- Regenerate after hunt-content, red-tools-2, rule-order and real-material
+- Words rule hunt: invented fees and exam prices out; price check reads prices
+- maker-refusals in every service's rules; the lead pushes only after the
+  quick checks
+- Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 935 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 973 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4552 sources, 25173 KB.
+4553 sources, 25199 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 33 | 256 KB |
-| craft | 1597 | 10266 KB |
+| rules | 34 | 258 KB |
+| craft | 1597 | 10277 KB |
 | taste | 77 | 230 KB |
-| studies | 2516 | 12573 KB |
-| review-bar | 279 | 1478 KB |
+| studies | 2516 | 12584 KB |
+| review-bar | 279 | 1479 KB |
 | order-steps | 50 | 370 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
@@ -45,18 +47,18 @@ Ingest journal: 935 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1795 sources (10652 KB) are common to every service and copied into this one;
-2436 (12832 KB) are shared with some services; 321 (1701 KB) are this
+1796 sources (10658 KB) are common to every service and copied into this one;
+2436 (12849 KB) are shared with some services; 321 (1704 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (74 KB)
-- skills/quality-reviewer/sources.md (67 KB)
+- skills/marketing-analyst/sources.md (67 KB)
 
 ## How an agent uses it
 
-The door: every call of the service carries 49 rule and order-step files
+The door: every call of the service carries 50 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
 Rule cards: 301 cards of 187 owner rules (29039 characters) bind this service;
@@ -66,11 +68,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 432 KB | 110622 |
-| review | 275 KB | 70523 |
-| plan | 235 KB | 60237 |
-| study | 556 KB | 142434 |
-| all | 229 KB | 58623 |
+| make | 434 KB | 111086 |
+| review | 277 KB | 70979 |
+| plan | 237 KB | 60693 |
+| study | 558 KB | 142889 |
+| all | 231 KB | 59079 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +103,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 447262 | 111816 |
+| stable door prefix (cached) | 449099 | 112275 |
 | pack list after it | 462 | 116 |
 
 By size, 94.2 per cent of a call is the stable prefix, which a warm call reads

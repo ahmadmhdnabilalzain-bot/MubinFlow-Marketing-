@@ -13,6 +13,7 @@ import { CARD_ART, CARD_GATES } from './gate-rules-card.mjs';
 import { gateLines } from './gate-rules.mjs';
 import { slotLines, slotTable } from './concept-slots.mjs';
 import { intakeOf } from './order-context.mjs';
+import { usableUploads } from './client-pictures.mjs';
 import { liveOnlyFaults } from './live-only.mjs';
 import { rivalsOf } from './concept-rivals.mjs';
 import { withInkAndGround } from './brand-pair.mjs';
@@ -107,14 +108,15 @@ export function clean(s, order, t) {
 
 /** The real files on file: marks, and product screens by name. */
 export function assetLines(order) {
-  const names = [...new Set(list(intakeOf(order).uploads).map((u) =>
+  const names = [...new Set(usableUploads(intakeOf(order).uploads).map((u) =>
     String(u.name)))];
   const mark = /wordmark|logo|favicon|app-icon/i;
   const marks = names.filter((n) => mark.test(n));
   const filed = list(order.screenAssets).map((a) => path.basename(a.file));
   const shots = [...new Set([...names, ...filed])].filter((n) =>
     /\.(png|jpe?g|webp)$/i.test(n) && !mark.test(n))
-    .map((n) => n.replace(/\.\w+$/, '').replace(/[-_]+/g, ' '));
+    .map((n) => n.replace(/\.\w+$/, '').replace(/[-_]+/g, ' '))
+    .filter((n, i, all) => all.indexOf(n) === i);
   return [marks.length ? `Brand marks on file: ${marks.length} (wordmark `
     + 'in ink and paper, icons); code places them, never draw one.'
     : 'No logo on file.',
@@ -139,7 +141,7 @@ const FORMAT = ['Write four cards. Each has exactly seven fields, about '
 '- headline, lead: the words on the first screen',
 '- look: colour roles from the kept palette as `#RRGGBB on #RRGGBB`, '
   + 'type, material',
-'- motion: one signature movement',
+'- motion: the four moments of the opening, as asked below',
 '- sectorPattern: one pattern name from the list, a colon, why it fits'];
 
 /** The rivals section: one line each, dated; empty when none. */

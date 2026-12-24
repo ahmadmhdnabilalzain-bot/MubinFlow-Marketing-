@@ -37,7 +37,8 @@ HTML, the QA report with the gate.
 4. **Build the home page**: type voice, one colour logic, the layer,
    the case list as links. Page transitions use view transitions where
    the browser has them. [S712]
-5. **Arabic and English**: separate URLs, mirrored layout, the layer
+5. **Where Arabic and English are both chosen**: separate URLs, mirrored
+   layout, the layer
    composed for both directions.
 6. **Fallbacks**: poster or still for the layer, reduced motion, the
    no-script reading of the home page.
@@ -46,7 +47,7 @@ HTML, the QA report with the gate.
 ## Quality gate
 
 - Home page inside its written budget (start at 3 MB on desktop), stage 0
-  500 KB or less.
+  aim 500 KB.
 - Every case is a crawlable page: heading, text and image alt in the
   server HTML; no shell without a heading.
 - Language set on the root; Arabic alternates declared both ways.

@@ -1,7 +1,8 @@
 # Funnel and CRO partnership: from paid result to page test
 
 Verified: 2026-12-14 (method file: ICE and PIE have no vendor page; the
-PIE page returned not found [S20909], so both stay [judgment]). Read when paid
+PIE page returned not found [S20909] [unverified], so both stay [judgment]).
+Read when paid
 results are flat and the page,
 not the ad, may be the cause, or before asking the CRO specialist
 for a test. The funnel diagnosis sits in the marketing-strategist

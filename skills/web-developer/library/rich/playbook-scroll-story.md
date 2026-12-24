@@ -33,7 +33,7 @@ launch record.
 ## Steps
 
 1. **Write the chapters as text first**: one heading and two to four
-   sentences each, in both languages, the action at the end. Done when
+   sentences each, in each chosen language, the action at the end. Done when
    the plain text reads as a complete page and the client approves it.
 2. **Choose the motion per chapter**, cheapest first: nothing; a CSS
    reveal; a CSS pinned section; a scrubbed clip; a scene. Write the
@@ -82,7 +82,7 @@ launch record.
 8. **Pause and skip**: any pinned autoplay over five seconds gets a
    pause button; a "skip to the action" link at the top. Done when both
    work by keyboard.
-9. **Measure and launch** as in [the configurator
+9. **Measure and hand over** as in [the configurator
    playbook](playbook-3d-configurator.md), steps 8 to 12, adding the share of
    visits that reach the last chapter and the action.
 
@@ -116,7 +116,7 @@ Al Wahat Date House, a date farm and shop near Al Ain. Invented.
   build file records this decision.
 - Budget: HTML 30 KB, CSS 20 KB, JavaScript 12 KB compressed (the
   beacon and the loop loader), photographs in AVIF with WebP, total
-  under 1.2 MB before the loop; the loop loads after `load`.
+  near a 1.2 MB aim before the loop; the loop loads after `load`.
 - Arabic page: mirrored layout, subset Arabic face with a measured
   fallback, reveal from the logical start edge.
 - Checks: the plain-text version reads; reduced motion shows every

@@ -70,15 +70,14 @@ with the verse marked pending.
 
 ## What is known about the form (read today)
 
-Verified: 2026-12-14. [S13713] The Abu Dhabi culture authority's page
-on Al-Azi, inscribed in 2017 on UNESCO's list of intangible heritage
-in need of urgent safeguarding, describes verses in call and
-response that are recited, not sung, with no drums. The UAE
-government's culture page describes Taghrooda as a poetry duel once
-used in rural areas to speed the search for a lost animal. Both facts
-were read through search summaries, not the pages; recheck before
-printing them. Consequences for the editor: a UAE heritage verse is a
-performance with a named form; calling it "a song" or "a poem" in
+Verified: 2026-12-14. [S13713] [unverified] The Abu Dhabi culture authority's
+page on Al-Azi, inscribed in 2017 on UNESCO's list of intangible heritage in
+need of urgent safeguarding, describes verses in call and response that are
+recited, not sung, with no drums. The UAE government's culture page describes
+Taghrooda as a poetry duel once used in rural areas to speed the search for a
+lost animal. Both facts were read through search summaries, not the pages;
+recheck before printing them. Consequences for the editor: a UAE heritage
+verse is a performance with a named form; calling it "a song" or "a poem" in
 the copy can be a wrong meaning. [judgment]
 
 ## Method for a line of verse

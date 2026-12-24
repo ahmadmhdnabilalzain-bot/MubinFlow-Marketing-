@@ -1,6 +1,11 @@
 # Pace review of a rough cut
 
 Verified: 2026-12-21 (tool run on rendered test films; the timing
+
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 trials are adopted from the idea source S17818)
 
 Read when a cut feels slow, before locking picture, and when two cuts
@@ -40,10 +45,11 @@ change it there, not in a note. [judgment]
    to its last frame.
 2. Run the tool with the tail you mean to hold. Done when the output
    names the film length and the tail left out.
-3. Read sampled frames of each `quiet` run and of the two `inspect`
-   windows, with the viewer's report for motion. Done when each has
-   one of the three verdicts in the next section written beside it.
-4. Compare frames of the `compare` window, the strongest, with the
+3. Read the code measures and the watching note for each `quiet` run and
+   the two `inspect` windows. Done when each has one of the three verdicts
+   in the next section written beside it.
+4. Compare the note and measures of the `compare` window, the strongest, with
+   the
    weakest.
    Done when you can say what the strong one gives that the weak
    one does not: a consequence, a change of composition, a new read.
@@ -58,7 +64,7 @@ change it there, not in a note. [judgment]
   rest is waiting. Cut there, start the next event underneath the read,
   or show a second consequence of the same action.
 - **Busy but empty**: a pan, noise or a pulsing ground raises the
-  numbers and adds nothing. The tool cannot tell; look at the frames.
+  numbers and adds nothing. The tool cannot tell; read the watching note.
 
 A stretch of three seconds or more with only a caret, a timer, a slow
 reveal, a camera drift or a decorative loop needs another cut, another

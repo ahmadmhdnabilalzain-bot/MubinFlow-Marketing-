@@ -77,7 +77,8 @@ Verified: 2026-12-11
 
 - Seen: Spline and Lottie in the network list, 418 KB, two mono faces
   (a pixel face and a sans mono), a stacked product story. [S236]
-- Open build: the same story with one R3F object and Lottie sprites.
+- Open build: the same story with one R3F object and short film-model loops
+  (5bd).
 
 ## 25. Web Elements 3D: a library page
 

@@ -4,8 +4,7 @@ Verified: 2026-12-10. Use in the scope check, after the terms are
 accepted and before the plan is approved. The aim: the brief, the
 proposal and the accepted terms say the same thing about what is
 delivered, how many times it may be revised, who approves it and from
-when. Legal wording and terms are never yours; only the two content package
-prices are told (see
+when. Legal wording and terms are never yours; no price figure is stated (see
 [the scope check](../playbooks/contract-scope-handoff.md)); you compare
 and report differences.
 

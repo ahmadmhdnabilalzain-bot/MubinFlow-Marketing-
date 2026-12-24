@@ -77,7 +77,8 @@ machine cannot read stays `not checked`.
 
 If the cure needs more than 12 dB of noise cut, or the transcript still
 misses a word, stop and ask for a re-record or [ADR](foley-and-adr-request.md).
-Do not make a clone of the speaker to hide a bad take (consent).
+Do not make a clone of the speaker to hide a bad take: no real
+voice is cloned.
 
 ## Worked example
 

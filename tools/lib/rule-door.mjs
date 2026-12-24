@@ -7,6 +7,7 @@
 import { jsonOf } from './gen-loop-record.mjs';
 import { FRESH_SYSTEM, freshTask } from './fresh-eyes.mjs';
 import { SYSTEM } from './rule-reader.mjs';
+import { promptsRead, rulesCarried } from './set-marks.mjs';
 import { sha16 } from './knowledge-pool.mjs';
 
 const DRAFT = /^--- (the draft|draft \S+) ---\n/;
@@ -27,13 +28,18 @@ export const isBlindRead = ({ system, task, files, guides }) =>
 const kindOf = (r) => (isRuleRead(r) ? 'rule-read'
   : isBlindRead(r) ? 'blind-read' : null);
 
+/** A reading of set prompts says which pool rules it was sent whole. */
+const marksOf = (kind, r) => (kind === 'rule-read'
+  && promptsRead(r.task).length ? { rules: rulesCarried(r.system),
+    read: promptsRead(r.task).map((p) => p.sha) } : {});
+
 /** For the gateway: what a rule read carries and what its line records.
  * Null when the call may not use the exemption. */
 export function ruleCall(spec) {
   const r = spec.ruleRead;
   const kind = spec.provider === 'anthropic' && r ? kindOf(r) : null;
   return kind ? { k: { prefix: '' }, door: { delivered: true, kind,
-    sectionsSha: sha16(r.system) } } : null;
+    sectionsSha: sha16(r.system), ...marksOf(kind, r) } } : null;
 }
 
 /** The answer, or a throw: a rule read returns findings, nothing else. */

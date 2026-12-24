@@ -6,6 +6,9 @@
   "Out-of-date pages have not been looked for."
  ],
  "groups": [
+  {"match": "docs/standards/maker-refusals.md",
+   "why": "read whole by a set's rule reading (tools/lib/set-rules.mjs)",
+   "count": 1},
   {
    "why": "worked examples: reached by retrieval, not a rule to follow",
    "match": "/examples/|/worked/",
@@ -26,6 +29,8 @@
    "match": "^docs/standards/app-look",
    "count": 4
   },
+  { "match": "^docs/standards/talk-rules\\.md$", "count": 1,
+    "why": "read whole on every client talk reply (tools/lib/talk-core.mjs)" },
   {
    "why": "standards: the door carries rules; the rest build standards",
    "match": "^docs/standards/",

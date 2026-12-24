@@ -114,8 +114,8 @@ finding a grid) and [music direction](../../video-editing/music-direction.md)
 
 ## Choosing
 
-- A bed for a built reel: a licensed instrumental bed (a generated one
-  only once the music plan covers client work), tempo measured. A client track:
+- A bed for a built reel: a licensed instrumental bed (never a generated one),
+  tempo measured. A client track:
   ask for the written
   licence; keep their tempo and fit the cut to it.
 - Cut-to-beat: when the track is chosen first, plan cuts on bars.

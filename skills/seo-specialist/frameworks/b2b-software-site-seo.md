@@ -63,7 +63,7 @@ Plan one page per intent, in both languages (see [multilingual SEO](
   best fit. A page that only praises does not rank or convert.
 - Name the category of alternative (spreadsheets, a generic accounting
   program), never a rival. A client who asks for a named comparison is
-  an owner question, raised before anything is written.
+  told no, with the reason, and offered the category one.
 
 ## Structured data that is true
 

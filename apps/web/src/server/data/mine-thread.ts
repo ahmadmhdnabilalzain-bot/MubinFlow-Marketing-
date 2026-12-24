@@ -8,21 +8,23 @@ import {
   marketingAdjustmentRefusal, marketingIntakeSet, marketingIsConfirmWord,
   marketingKeyedId,
 } from "@payroll/marketing/marketing";
-import { runChat } from "../chat";
+import { sayNow } from "../chat-desk-post";
 import { answerQuestion } from "../open-question";
 import type { HostKit } from "../kit";
 import type { Seat } from "../seat";
-import { buildThread, unreadOf, type ThreadEntry, type ThreadInput }
+import { buildThread, unreadOf, withAsides, type ThreadEntry, type ThreadInput }
   from "../../lib/thread";
 import {
   logoDelivery, replyReadBack, socialDeliveries, serviceMessages,
   socialDelivery, waitingReadBack,
 }
   from "../social-view";
+import { mayGoClean } from "../../../../../tools/lib/release.mjs";
+import { jobFacts, packageFacts } from "../release-facts";
+import { orderOfJob } from "./mine-concepts";
 import { readZip } from "../zip-store";
 import { releaseGate } from "../build-gate";
 import { no, seatFor, yes, type Result } from "./common";
-import { jobAct } from "./mine-job";
 
 const OWN = ["client-owner", "client-member"] as const;
 type To = { kind: "user"; userId: string;
@@ -142,11 +144,18 @@ async function gather(k: HostKit, seat: Seat, client: string,
 
 /** The client's thread, newest last, with where a reply may go. */
 export async function threadOf(seat: Seat, client: string,
-  service = "website"): Promise<Result<Thread>> {
+  service = "website", asidesOf: (talk: string) => Promise<{
+    base: number; text: string }[]> = async () => []):
+  Promise<Result<Thread>> {
   const s = await seatFor(seat, client, OWN);
   if (!s.ok) return s;
   const g = await gather(s.value, seat, client, service);
-  const entries = buildThread(g.input);
+  const intake = g.input.intake;
+  const entries = buildThread({ ...g.input,
+    intake: intake && { ...intake,
+      turns: withAsides(intake.turns, await asidesOf(service)) },
+    adjust: await Promise.all(g.input.adjust.map(async (a) => ({ ...a,
+      turns: withAsides(a.turns, await asidesOf(`adjust:${a.job}`)) }))) });
   const job = [...g.input.adjust].reverse().find((a) => a.open)?.job;
   const page = await waitingReadBack(client, s.value.records);
   const reply: ReplyTarget | null = g.chat?.status === "open"
@@ -201,14 +210,8 @@ export async function threadSay(seat: Seat, client: string,
   if (!r || r.chat !== to.chat || (r.chat !== "intake"
     && r.job !== to.job)) return no("not-open", NOT_HERE);
   if (r.chat === "readback") return confirmPage(seat, client, text);
-  if (r.chat === "intake") {
-    const d = await runChat({ kind: "reply", client, text, service });
-    return d.ok ? yes(true) : no(d.code ?? "refused",
-      d.message ?? "that was not accepted");
-  }
-  const f = new FormData();
-  f.set("words", text);
-  const d = await jobAct(seat, client, r.job, "adjustSay", f);
+  const d = await sayNow({ ...seat, client }, r.chat === "intake"
+    ? service : `adjust:${r.job}`, text);
   return d.ok ? yes(true) : no(d.code ?? "refused",
     d.message ?? "that was not accepted");
 }
@@ -242,6 +245,16 @@ export async function zipOf(seat: Seat, client: string, job: string,
       && await releaseGate(s.value, client, job)) {
       return no("final-check", "our final checks are not finished");
     }
+  }
+  // a zip cannot be marked: it leaves only once approved and paid (4kv)
+  const store = s.value.ports.store;
+  const facts = d.ok
+    ? await jobFacts(store, client, job,
+      await orderOfJob(seat, client, job), version)
+    : await packageFacts(store, client, job);
+  if (!mayGoClean(facts)) {
+    return no("not-released", "the download opens once you have approved "
+      + "the work and it is paid for");
   }
   const bytes = readZip(client, mine.ref);
   if (!bytes) return no("not-found", "the file is not kept any more");

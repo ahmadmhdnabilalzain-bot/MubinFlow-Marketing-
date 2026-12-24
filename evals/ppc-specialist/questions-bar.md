@@ -135,7 +135,8 @@ File: frameworks/regulated-ads-routing.md
 Where do marketplace ad set-up and outdoor buying live, and what does
 the PPC agent own?
 
-Expected: ecommerce pack and the UAE media buying pack; the agent owns
+Expected: ecommerce pack and, for outdoor (advice only, not a service of
+ours), the UAE media buying pack; the agent owns
 the pairing: one break-even sheet, brand-term overlap, tagged routes,
 the read.
 

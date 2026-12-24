@@ -206,7 +206,7 @@
   ]},
   {"file":
    "senior-page-review.md",
-   "hash":"a7e433e7fd",
+   "hash":"5f4879dcc3",
    "tags":[
    "pass","page","arabic","phone","sizes","type","order","checks"
   ],"sections":[
@@ -218,7 +218,7 @@
    [51,2,"Interface"],
    [60,2,"Arabic"],
    [70,2,"Sign-off"],
-   [79,2,"Choosing"]
+   [81,2,"Choosing"]
   ]}
  ]},
  {"dir":"fonts","files":[
@@ -434,9 +434,9 @@
   ]},
   {"file":
    "forms-and-keyboards.md",
-   "hash":"ebda8df922",
+   "hash":"aa21b57022",
    "tags":[
-   "field","forms","text","input","keyboards","errors","number","phone"
+   "field","forms","text","input","keyboards","phone","errors","number"
   ],"sections":[
    [1,1,"Forms, keyboards and one-hand flows on a phone"],
    [11,2,"Fields"],
@@ -445,7 +445,7 @@
    [65,2,"Flows"],
    [78,2,"UAE"],
    [91,2,"Read again (2026-12-14)"],
-   [103,2,"Choosing"]
+   [104,2,"Choosing"]
   ]},
   {"file":
    "safe-areas-and-viewport.md",
@@ -465,18 +465,18 @@
   ]},
   {"file":
    "thumb-zones-and-targets.md",
-   "hash":"d1f52029fe",
+   "hash":"5444ccdb46",
    "tags":[
    "targets","buttons","bottom","action","judgment","thumb","page",
-   "close"
+   "phone"
   ],"sections":[
    [1,1,"Thumb zones and tap targets"],
    [12,2,"Grip"],
    [22,2,"Zones"],
    [39,2,"Targets"],
-   [63,2,"Spacing"],
-   [79,2,"Traps"],
-   [93,2,"Choosing"]
+   [64,2,"Spacing"],
+   [80,2,"Traps"],
+   [94,2,"Choosing"]
   ]}
  ]},
  {"dir":"space","files":[
@@ -510,9 +510,9 @@
   ]},
   {"file":
    "grids-and-widths.md",
-   "hash":"0598eb5690",
+   "hash":"115592fe70",
    "tags":[
-   "columns","card","grids","widths","page","judgment","text","media"
+   "columns","card","grids","widths","judgment","page","text","media"
   ],"sections":[
    [1,1,"Grids, columns and content widths"],
    [12,2,"Columns"],

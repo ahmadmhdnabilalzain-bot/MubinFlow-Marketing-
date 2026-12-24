@@ -57,8 +57,8 @@ Verified: 2026-12-11; Baseline lines re-read 2026-12-14
 7. **Theatre.js core** to sequence a camera and objects on a timeline,
    authored once, shipped as JSON keyframes. Use it when a designer
    needs to tune a 3D sequence by eye. [S212]
-8. **Rive** for state-driven, interactive 2D (a button that reacts, a
-   mascot); **Lottie** (dotLottie player) for small one-way loops.
+8. **Rive** for state-driven, interactive 2D (a button that reacts); **Lottie**
+   (dotLottie player) for small one-way loops.
    Weight lines: 100 KB hero, 30 KB icon, 250 KB move to video, from
    the motion-design pack. [judgment]
 
@@ -79,7 +79,8 @@ Rules for the choice:
 
 Brief: a six-section story from palm to box, English and Arabic. Route:
 sections 1 to 4 on CSS scroll-driven reveals and one anime.js SVG path
-draw (the palm trunk); section 5 a lazy three.js box turn driven by
+draw of the headline lettering (5bd); section 5 a lazy three.js box turn driven
+by
 scroll (native scroll read); section 6 plain HTML with the order form. Weight:
 poster 180 KB, page shell 90 KB script, scene 380 KB code plus a
 1.1 MB model, loaded after the poster. Under reduce: six

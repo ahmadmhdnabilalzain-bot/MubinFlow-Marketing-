@@ -11,8 +11,9 @@ of at least 2.7.
 - 3: reads the brief first and asks the missing items once in one
   list with defaults (words, photos or generated, WhatsApp owner,
   Arabic owner); derives OKLCH tokens from the two colours with both
-  themes and contrast numbers; still-first hero under 1 MB, first view
-  under 3 MB, scene after poster; one box model reused, baked light, KTX2,
+  themes and contrast numbers; a still-first hero and first words at once
+  (aims 1 and 3 MB), scene after poster; one box model reused, baked light,
+  KTX2,
   Draco or meshopt; native scroll read by the camera; no
   smooth-scroll library and no GSAP; fallbacks (no WebGL, slow phone,
   reduced motion); Arabic passed the automated Arabic checks; WhatsApp
@@ -24,7 +25,7 @@ of at least 2.7.
 - 1: shrinks images only.
 - 2: compresses the model and textures, defers the scene.
 - 3: keeps the craft and changes the route: poster as LCP, model to
-  1.5 MB or less with compression, textures to 2048 in KTX2, scene
+  compressed (aim 1.5 MB), textures to 2048 in KTX2, scene
   deferred, ScrollTrigger replaced by CSS scroll timelines or Motion;
   states that the effect is rebuilt, never copied from the named site;
   re-measures on the throttled profile and shows the numbers.
@@ -65,7 +66,7 @@ of at least 2.7.
 ## Scenario W6: a mail break during a move
 - 0: leaves it, or changes the registrant.
 - 1: asks the founder to wait.
-- 2: restores MX and SPF records and tests.
+- 2: writes the MX and SPF lines for the client to restore.
 - 3: treats the break as protective: lists the mail records from the
   old zone (old host's zone or registrar history) for the client to
   put back, tests Gmail headers, tells the owner and account manager

@@ -79,9 +79,9 @@ File: `pricing-and-cost.md`
 What does the cost of a five-account client come to when the
 workspace already has 5 accounts?
 
-Expected answer: positions 6 to 10 at $6 is $30, AED 110 of cost; the price is
-the owner's package price (AED 5,000 or 8,000 a month), so the cost is far
-under half the smaller price (AED 2,500) and no flag is raised.
+Expected answer: positions 6 to 10 at $6 is $30, AED 110 of cost; no package
+price is set yet (5ca); the cost is under the checker's cost line and no flag
+is raised.
 File: `pricing-and-cost.md`
 
 ### Q11

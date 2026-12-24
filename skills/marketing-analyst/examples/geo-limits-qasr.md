@@ -40,4 +40,4 @@ in sales (interval 2,250 to 17,850), against AED 4,200 saved: near
 break-even. Limits 1 and 2 make this lower than search's true value;
 limit 3 makes the AED 13,000 version higher; limit 4 is of unknown
 direction. We do not recommend cutting or raising on this alone.
-Next: repeat in a second pair after Eid, owner Performance Lead."
+Next: repeat in a second pair after Eid, run by us."

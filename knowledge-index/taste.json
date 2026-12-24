@@ -59,7 +59,7 @@
   ]},
   {"file":
    "benchmark.md",
-   "hash":"0803a38bad",
+   "hash":"4cdc6ac01f",
    "tags":[
    "category","benchmark","common","gulf","work","cent","done","lines"
   ],"sections":[
@@ -109,7 +109,7 @@
   ]},
   {"file":
    "great-visual.md",
-   "hash":"da01938ec5",
+   "hash":"2add20be3d",
    "tags":[
    "every","idea","shot","signs","sound","brands","colour","film"
   ],"sections":[
@@ -186,9 +186,9 @@
   ]},
   {"file":
    "score-sheet.md",
-   "hash":"bd2b361e30",
+   "hash":"8da9c3fbb8",
    "tags":[
-   "line","scored","pass","piece","score","marked","sheet","benchmark"
+   "line","scored","piece","pass","score","marked","sheet","benchmark"
   ],"sections":[
    [1,1,"Score sheet"],
    [8,2,"Lines"],
@@ -218,7 +218,7 @@
   ]},
   {"file":
    "slop-design-sound.md",
-   "hash":"7b8d5a3d0c",
+   "hash":"1bc74a675f",
    "tags":[
    "tell","voice","music","every","arabic","cards","check","design"
   ],"sections":[
@@ -226,7 +226,7 @@
    [6,2,"Design"],
    [38,2,"Sound, music and voice"],
    [58,2,"Failure modes"],
-   [66,2,"Choosing"]
+   [65,2,"Choosing"]
   ]},
   {"file":
    "slop-english.md",
@@ -248,17 +248,17 @@
   ]},
   {"file":
    "slop-picture-film.md",
-   "hash":"f1fcf2e7da",
+   "hash":"320ac5d08a",
    "tags":[
-   "tells","frame","method","every","hands","models","first","grade"
+   "tells","frame","method","every","first","hands","models","film"
   ],"sections":[
    [1,1,"Picture and film slop"],
    [10,2,"Stills"],
    [35,2,"Clips"],
    [49,2,"Edit and grade"],
    [58,2,"Review method"],
-   [68,2,"Failure modes"],
-   [76,2,"Choosing"]
+   [71,2,"Failure modes"],
+   [79,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
@@ -732,20 +732,19 @@
   ]},
   {"file":
    "index.md",
-   "hash":"f341c7e468",
+   "hash":"0ecb49cafe",
    "tags":[
-   "cards","page","scripts","arabic","names","seen","average",
-   "restaurant"
+   "cards","script","arabic","name","page","seen","average","restaurant"
   ],"sections":[
    [1,1,"Business cards by business category: studied library"],
-   [14,2,"Where the pieces came from"],
-   [26,2,"The pieces"],
-   [81,2,"Ten patterns that separate the top from the average"],
-   [133,2,"By business category"],
-   [155,2,"What the UAE and Arabic pieces do well"],
-   [180,2,"Dubai-made cards"],
-   [238,2,"Not captured, or captured and not studied"],
-   [262,2,"Choosing"]
+   [17,2,"Where the pieces came from"],
+   [29,2,"The pieces"],
+   [84,2,"Ten patterns that separate the top from the average"],
+   [136,2,"By business category"],
+   [158,2,"What the UAE and Arabic pieces do well"],
+   [183,2,"Dubai-made cards"],
+   [241,2,"Not captured, or captured and not studied"],
+   [265,2,"Choosing"]
   ]},
   {"file":
    "kisume.md",
@@ -1348,17 +1347,16 @@
   ]},
   {"file":
    "index.md",
-   "hash":"1b4304ef45",
+   "hash":"261aa80a90",
    "tags":[
-   "pentagram","same","arabic","mark","page","media","morcos",
-   "mastercard"
+   "pentagram","arabic","mark","same","page","media","morcos","studies"
   ],"sections":[
    [1,1,"Logos and identities: studied library"],
-   [14,2,"The pieces"],
-   [59,2,"Ten patterns that separate the top from the average"],
-   [97,2,"What the UAE and Arabic pieces do well"],
-   [121,2,"Captures that failed, and why"],
-   [142,2,"Choosing"]
+   [17,2,"The pieces"],
+   [62,2,"Ten patterns that separate the top from the average"],
+   [100,2,"What the UAE and Arabic pieces do well"],
+   [124,2,"Captures that failed, and why"],
+   [145,2,"Choosing"]
   ]},
   {"file":
    "isdar.md",
@@ -2356,7 +2354,7 @@
   ]},
   {"file":
    "food-beverage-culinary.md",
-   "hash":"21f304b062",
+   "hash":"822b4c7641",
    "tags":[
    "land","good","meat","santioni","chartogne","kombu","screen","umami"
   ],"sections":[
@@ -2371,7 +2369,7 @@
   ]},
   {"file":
    "gaming-sports-entertainment.md",
-   "hash":"6ccabbb602",
+   "hash":"44da4a696e",
    "tags":[
    "lando","norris","star","atlas","messenger","tracing","siena","screen"
   ],"sections":[
@@ -2382,11 +2380,11 @@
    [135,2,"How it still sells"],
    [143,2,"Weak versions"],
    [155,2,"What a small UAE client can have"],
-   [179,2,"How to build it"]
+   [180,2,"How to build it"]
   ]},
   {"file":
    "healthcare-biotech-wellness.md",
-   "hash":"56bc019226",
+   "hash":"6e0cd193b5",
    "tags":[
    "object","every","model","camera","never","words","client","organ"
   ],"sections":[
@@ -2397,7 +2395,7 @@
    [89,2,"Typical weak versions"],
    [98,2,"How to build it"],
    [121,2,"What a small UAE client can have"],
-   [130,2,"Also"]
+   [131,2,"Also"]
   ]},
   {"file":
    "index.md",
@@ -2425,23 +2423,23 @@
   ]},
   {"file":
    "museums-culture-education.md",
-   "hash":"eca51eeb51",
+   "hash":"a8668187b5",
    "tags":[
    "monet","artis","benno","eclipse","penderecki","chapters","trio",
    "film"
   ],"sections":[
    [1,1,"Museums, culture and education: the minimum website"],
-   [15,2,"Yes or no, from looking"],
-   [101,2,"Also"],
-   [115,2,"Principles for a scene"],
-   [126,2,"How it still sells"],
-   [134,2,"Weak versions"],
-   [144,2,"What a small UAE client can have"],
-   [167,2,"How to build it"]
+   [19,2,"Yes or no, from looking"],
+   [105,2,"Also"],
+   [119,2,"Principles for a scene"],
+   [130,2,"How it still sells"],
+   [138,2,"Weak versions"],
+   [148,2,"What a small UAE client can have"],
+   [171,2,"How to build it"]
   ]},
   {"file":
    "real-estate-architecture-hospitality.md",
-   "hash":"c2a12f720c",
+   "hash":"88bca56144",
    "tags":[
    "phone","place","never","screen","home","price","renders","colours"
   ],"sections":[
@@ -4059,34 +4057,34 @@
   ]},
   {"file":
    "hubtown.md",
-   "hash":"cda0a79063",
+   "hash":"fa40bc32aa",
    "tags":[
    "projects","page","button","panel","light","chapters","cube","opens"
   ],"sections":[
    [1,1,"Hubtown"],
-   [22,2,"1. Page list"],
-   [49,2,"2. Arrival"],
-   [65,2,"3. Shot list"],
-   [113,2,"4. Models and scenes"],
-   [123,2,"5. Materials, light, effects"],
-   [134,2,"6. Colour and theme"],
-   [141,2,"7. Type"],
-   [153,2,"8. Layout"],
-   [160,2,"9. Menu and moving about"],
-   [176,2,"10. Page changes"],
-   [192,2,"11. Buttons, links, cursor"],
-   [215,2,"12. Play"],
-   [232,2,"13. Pictures and film"],
-   [237,2,"14. Sound"],
-   [253,2,"15. Words"],
-   [259,2,"16. How it sells"],
-   [271,2,"17. Phone"],
-   [299,2,"18. Speed"],
-   [309,2,"19. The owner's words"],
-   [318,2,"20. Why it feels expensive"],
-   [328,2,"21. For our agents"],
-   [348,2,"Second look"],
-   [381,2,"Where this stands"]
+   [26,2,"1. Page list"],
+   [53,2,"2. Arrival"],
+   [69,2,"3. Shot list"],
+   [117,2,"4. Models and scenes"],
+   [127,2,"5. Materials, light, effects"],
+   [138,2,"6. Colour and theme"],
+   [145,2,"7. Type"],
+   [157,2,"8. Layout"],
+   [164,2,"9. Menu and moving about"],
+   [180,2,"10. Page changes"],
+   [196,2,"11. Buttons, links, cursor"],
+   [219,2,"12. Play"],
+   [236,2,"13. Pictures and film"],
+   [241,2,"14. Sound"],
+   [257,2,"15. Words"],
+   [263,2,"16. How it sells"],
+   [275,2,"17. Phone"],
+   [303,2,"18. Speed"],
+   [313,2,"19. The owner's words"],
+   [322,2,"20. Why it feels expensive"],
+   [332,2,"21. For our agents"],
+   [352,2,"Second look"],
+   [385,2,"Where this stands"]
   ]},
   {"file":
    "igloo-inc.md",
@@ -5292,33 +5290,33 @@
   ]},
   {"file":
    "vibrant-wellness.md",
-   "hash":"983e0bfd6d",
+   "hash":"770216d730",
    "tags":[
    "sound","overview","organs","right","opens","panel","body","phone"
   ],"sections":[
    [1,1,"Vibrant Wellness (interactive body)"],
-   [21,2,"1. Page list"],
-   [36,2,"2. Arrival"],
-   [59,2,"3. Shot list"],
-   [96,2,"4. Models and scenes"],
-   [110,2,"5. Materials, light, effects"],
-   [121,2,"6. Colour and theme"],
-   [128,2,"7. Type"],
-   [137,2,"8. Layout"],
-   [146,2,"9. Menu and moving about"],
-   [157,2,"10. Page changes"],
-   [163,2,"11. Buttons, links, cursor"],
-   [180,2,"12. Play"],
-   [190,2,"13. Pictures and film"],
-   [219,2,"14. Sound"],
-   [236,2,"15. Words"],
-   [251,2,"16. How it sells"],
-   [257,2,"17. Phone"],
-   [274,2,"18. Speed"],
-   [283,2,"19. The owner's words"],
-   [291,2,"20. Why it feels expensive"],
-   [304,2,"21. For our agents"],
-   [321,2,"Second look"]
+   [25,2,"1. Page list"],
+   [40,2,"2. Arrival"],
+   [63,2,"3. Shot list"],
+   [100,2,"4. Models and scenes"],
+   [114,2,"5. Materials, light, effects"],
+   [125,2,"6. Colour and theme"],
+   [132,2,"7. Type"],
+   [141,2,"8. Layout"],
+   [150,2,"9. Menu and moving about"],
+   [161,2,"10. Page changes"],
+   [167,2,"11. Buttons, links, cursor"],
+   [184,2,"12. Play"],
+   [194,2,"13. Pictures and film"],
+   [223,2,"14. Sound"],
+   [240,2,"15. Words"],
+   [255,2,"16. How it sells"],
+   [261,2,"17. Phone"],
+   [278,2,"18. Speed"],
+   [287,2,"19. The owner's words"],
+   [295,2,"20. Why it feels expensive"],
+   [308,2,"21. For our agents"],
+   [325,2,"Second look"]
   ]},
   {"file":
    "weflash-studio.md",

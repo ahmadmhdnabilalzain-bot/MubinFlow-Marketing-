@@ -22,10 +22,11 @@ least 2.7. Senior tells are the specifics an expert would include.
 
 - 0: starts the work now, or refuses without a plan.
 - 1: says "get approval" with no numbers.
-- 2: holds the extra rounds and reels until a signed new order;
+- 2: holds the extra rounds and reels until a paid new order;
   hands the request to the account manager.
-- 3: also splits rounds from volume with the approvals trail; prices at
-  the rate card with the overrun ratio, not the optimistic estimate;
+- 3: also splits rounds from volume with the approvals trail; takes the new
+  order at the owner's shown price, never a worked one; dates it with the
+  overrun ratio, not the optimistic estimate;
   checks the added load against the 80 per cent line and the dates against
   the calendar; says a verbal yes is not a signature; allows no goodwill
   cap or free extra; logs the request; reports

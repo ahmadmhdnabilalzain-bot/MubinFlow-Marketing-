@@ -22,8 +22,9 @@ where one exists, consent on file for any real face or voice, the
 1. Decide who speaks. A real person (the client's founder, an employee)
    speaks only with consent on file, and then their own recording is better
    than any generated mouth: ask for the recording; generation is for a
-   person who does not exist, or an extension of a short recording the
-   person agreed to [judgment]. Done when the speaker is real with consent,
+   person who does not exist, never an extension of a real person's
+   recording: no real voice is cloned [judgment]. Done when the speaker is
+   real with consent,
    invented, or not on screen (voice-over over other shots).
 2. Prefer the safer shape: the voice over the next shot, hands out of
    frame, one person, mouth clear of hair and hands [judgment]. A voice-over
@@ -50,20 +51,11 @@ where one exists, consent on file for any real face or voice, the
      A start picture (image to video) and an audio reference (reference to
      video) are different calls [S31]. Accept by transcript and by lip
      check; do not promise word-exact lips.
-   - Route B, in the same pass: write the dialogue inside the film prompt in
-     braces, with the language and the manner reinforced before it [judgment].
-     Use only for a short, simple English line with no figures, when the
-     first render passes the transcript check.
-5. For Route B write: "Dialogue language: natural conversational English
-   with a neutral accent. The woman says calmly: {Fresh roast, at your door
-   in two days.}" [judgment]. If the language drifts, repeat the language and
-   the
-   regional variety before the line [judgment].
-6. Arabic lines: no page read states that Arabic speech in the film pass
+5. Arabic lines: no page read states that Arabic speech in the film pass
    is supported or how well [judgment]. Not found: so Arabic lines take Route A,
    or the film has no spoken line and the voice is laid in the edit
    [judgment].
-7. Set the face and the camera: front-facing, shoulders and head, a
+6. Set the face and the camera: front-facing, shoulders and head, a
    locked camera (no move on a lip-sync clip), eyes at the lens or
    just off it. Ask for observable cues: breath before the line, a
    small nod, a blink, not "natural" [judgment]. Keep a lip-sync clip to
@@ -72,7 +64,7 @@ where one exists, consent on file for any real face or voice, the
    [judgment, repository study; no maker page confirms the band].
    Name no room sound, ambience or music in the same prompt as the
    speech: the model fills the words with it. Lay those in the edit.
-8. Write accept rows: the transcript of the clip equals the script word for
+7. Write accept rows: the transcript of the clip equals the script word for
    word; the lips close on the plosives (b, p, m); the face is the same
    person at the first and last frame; no second voice; no on-screen text;
    the dress is as specified. The reviewer uses a timed transcript and
@@ -87,16 +79,15 @@ where one exists, consent on file for any real face or voice, the
   moves a mouth on a finished clip.
 - Route A2 (pacing from the sound): when the picture follows the
   sound's pace; never promise word-exact lips.
-- Route B (dialogue in the film prompt): English or a short casual line
-  in the same pass.
+- The model never invents the voice: speech is made in the shot with the
+  recorded voice, or the voice is off screen.
 Near alternative: a real recording of the person; fits a founder who
 can be filmed, and removes every consent and lip-sync risk.
 
 ## Decision points
 
-- A real founder's recorded clip exists but is in the wrong language: the
-  film is a new asset only with their written consent to a generated voice
-  and translation; otherwise subtitles.
+- A real founder's recorded clip exists but is in the wrong language:
+  subtitles, or they record it again; their voice is never cloned.
 - More than 12 seconds of continuous speech: split into two clips at a
   natural pause and join in the edit; one long take of a generated mouth
   drifts [judgment].
@@ -111,8 +102,7 @@ fitting; the route chosen with its reason; transcript check in `accept`.
 ## Output
 
 One `voice` asset, one `picture` and one silent `film-from-still`
-(Route A); or one `film-from-words` asset with the dialogue syntax
-(Route B). Film model and takes: the film method, two takes at most.
+(Route A). Film model and takes: the film method, two takes at most.
 
 ## Failure modes
 

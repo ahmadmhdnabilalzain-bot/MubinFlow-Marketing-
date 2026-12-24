@@ -91,7 +91,7 @@ written so that frame `n` renders the same image every time
 
 ## Checks
 
-From sampled frames:
+From code measures and the watching note:
 
 1. The product's silhouette bounding box height is constant within 3
    per cent across the turn (no pumping).

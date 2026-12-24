@@ -44,11 +44,11 @@ async function agentOf(): Promise<MarketingAdjustAgent> {
  * the order is recorded and answered with the plain line (LEDGER 4qy):
  * nothing is priced, quoted or paid. */
 export async function adjustSay(k: HostKit, seat: Seat, client: string,
-  job: string, f: FormData) {
+  job: string, f: FormData, heard = false) {
   const g = await guardChange(k, seat, client, job, text(f, "words"));
   if (g) return g;
   const chat = marketingAdjustChat({ ports: k.ports,
-    agent: await agentOf() });
+    agent: await agentOf(), heard });
   // the call names its job, step and role: the door (4sk) needs them
   return withUsage({ job, step: "adjust-chat", role: "account-manager",
     service: serviceOfJob(process.env["MF_JOBS_ROOT"], job) },
@@ -84,7 +84,7 @@ export const sceneReady = async () => (await sceneAgentOf()) !== null;
  * recorded in the order's own change path. The levers are the order's
  * tuner schema (colour, speed, density); nothing is priced here. */
 export async function sceneSay(k: HostKit, seat: Seat, client: string,
-  job: string, f: FormData) {
+  job: string, f: FormData, heard = false) {
   const words = text(f, "words");
   const g = await guardChange(k, seat, client, job, words);
   if (g) return g;
@@ -96,7 +96,7 @@ export async function sceneSay(k: HostKit, seat: Seat, client: string,
     message: "this order has no scene to move in a chat" };
   const chat = marketingSceneChat({ ports: k.ports, agent,
     schema: marketingOrderSchema(order),
-    state: marketingSceneStateStore(k.ports.store) });
+    state: marketingSceneStateStore(k.ports.store), heard });
   return withUsage({ job, step: "scene-chat", role: "account-manager",
     service: serviceOfJob(process.env["MF_JOBS_ROOT"], job) },
   () => chat.reply(client, job, words, byClient(seat)));

@@ -298,7 +298,7 @@
   ]},
   {"file":
    "digital-accessibility.md",
-   "hash":"99d502928d",
+   "hash":"5df0d64f03",
    "tags":[
    "text","wcag","judgment","page","accessibility","s154","building",
    "captions"
@@ -308,9 +308,9 @@
    [33,2,"What was not found"],
    [49,2,"The standard to build and audit against"],
    [59,2,"Marketing consequences, by criterion [S162]"],
-   [86,2,"Method for an audit [judgment]"],
-   [101,2,"Claims and escalation"],
-   [112,2,"Choosing"]
+   [87,2,"Method for an audit [judgment]"],
+   [102,2,"Claims and escalation"],
+   [113,2,"Choosing"]
   ]},
   {"file":
    "e-invoicing-agency-invoices.md",
@@ -688,20 +688,20 @@
   ]},
   {"file":
    "people-consent-in-media.md",
-   "hash":"8391fd3cc9",
+   "hash":"fbb72b97a3",
    "tags":[
-   "person","consent","voice","release","judgment","never","recorded",
-   "cloned"
+   "person","voice","consent","release","judgment","never","recorded",
+   "form"
   ],"sections":[
    [1,1,"People in media: releases, children, vulnerable adults,…"],
    [16,2,"1. Who is \"identifiable\", and does a release follow"],
    [39,2,"2. What a release must say"],
    [65,2,"3. Children and vulnerable adults"],
-   [118,2,"4. Voice and likeness: never cloned without written con…"],
-   [163,2,"5. An edit never changes what a person meant"],
-   [181,2,"6. Failure modes"],
-   [194,2,"7. Worked example (fictional)"],
-   [210,2,"Choosing"]
+   [118,2,"4. Voice and likeness: a real person's voice is never c…"],
+   [160,2,"5. An edit never changes what a person meant"],
+   [178,2,"6. Failure modes"],
+   [191,2,"7. Worked example (fictional)"],
+   [205,2,"Choosing"]
   ]},
   {"file":
    "permit-chain-check.md",

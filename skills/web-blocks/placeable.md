@@ -116,8 +116,8 @@ props.src is a .glb of the order (Draco and meshopt are unpacked by the build;
 KTX2 textures are refused), props.poster a picture; it adds about 200 KB gzip,
 so place few other 3D blocks. The mount's words must not speak of AR: its button
 shows only where the device has AR. Budget: 5.0 KB gzip. RTL: yes.
-- atmos-hero: Height fog, light shafts and smoke ribbons over a 3D hero. props:
-fog:boolean=true, rays:boolean=true, ribbons:boolean=true. Budget: 9.0 KB gzip.
+- atmos-hero: Height fog and light shafts over the model of a 3D hero. props:
+fog:boolean=true, rays:boolean=true, ribbons:boolean=false. Budget: 9.0 KB gzip.
 RTL: yes.
 - audio-bed: Sound that waits for a visible toggle: cues on scroll, hover and
 click over an ambient bed. props: lang:en|ar="en", bed:string="",
@@ -130,10 +130,6 @@ scroll, props.bed: "pad" for an ambient bed. Budget: 6.0 KB gzip. RTL: yes.
 is always full; one column on a phone, two on a tablet, four on a desktop.
 props: none three or more children, each one card; the first is the large one;
 give the cards no width of their own. Budget: 1.4 KB gzip. RTL: yes.
-- bg-retro: A retro screen behind the words: CRT glass, a radar scope, grey
-glyph columns or a dithered field that loops without a seam. props:
-kind:crt|radar|glyphs|dither="crt", intensity:number=0.8, cell:integer=3 draws
-behind the words; give the mount a min-height. Budget: 5.5 KB gzip. RTL: yes.
 - blur-lens-effects: Nine blur, glow and lens effects a layer of the stack may
 carry. props: <2 props in skills/web-blocks/enums.md#blur-lens-effects> the
 mount holds <img src=(a file of the order) alt=...>: that is its picture.
@@ -175,7 +171,7 @@ picture is burnt through to colour where the pointer passes. props: <7 props in
 skills/web-blocks/enums.md#cursor-image> the mount's own <img> files are the
 pictures (trail: up to 12; burn: the first one only). Budget: 4.5 KB gzip. RTL:
 yes.
-- cursor-piece: A cursor. props: cursor:<one of the 27 slugs in
+- cursor-piece: A cursor. props: cursor:<one of the 26 slugs in
 skills/web-blocks/enums.md#cursor-piece>="silky", tune:object={}. Budget: 42.0
 KB gzip. RTL: yes.
 - depth-relight: Gives a flat photo depth: pointer depth shift, point, window or
@@ -192,15 +188,6 @@ file of the order) alt=...>: that is its picture. Budget: 5.0 KB gzip. RTL: yes.
 props: <6 props in skills/web-blocks/enums.md#distort-feedback> the mount holds
 <img src=(a file of the order) alt=...>: that is its picture. Budget: 7.5 KB
 gzip. RTL: yes.
-- electric: A hairline bolt of light that strikes now and then behind the words,
-or a hairline border that ripples round the mount. One thin stroke, no glow.
-props: kind:bolt|border="bolt", seed:integer=7, amp:integer=3, radius:integer=16
-drawn behind the words in their own grey or paper colour; give the mount a
-min-height. Budget: 3.5 KB gzip. RTL: yes.
-- embed-target: One shader file of the order written for each target the target
-prop names, kept in the build's handoff folder for the client's developer; the
-page lists them. props: <9 props in skills/web-blocks/enums.md#embed-target>.
-Budget: 3.0 KB gzip. RTL: yes.
 - explode-product: A multi-part model whose named parts slide apart on scroll,
 each with a label and an optional outline. props: <7 props in
 skills/web-blocks/enums.md#explode-product>. Budget: 10.0 KB gzip. RTL: yes.
@@ -214,9 +201,9 @@ words; two to eight features, every picture a file of the order. props:
 reveal:scroll|none="scroll" children are <section data-feature=id> with <div
 class=fs-words> and <figure data-slot=id> holding one <img src alt width height>
 of the order; two to eight. Budget: 0.9 KB gzip. RTL: yes.
-- fx-piece: The order's pictures on moving cards, or falling light beams. props:
-name:tunnel|helix|tilt|beams="beams", colours:array=[]. Budget: 20.0 KB gzip.
-RTL: yes.
+- fx-piece: The order's pictures on moving cards. props:
+name:tunnel|helix|tilt="tunnel", colours:array=[]. Budget: 20.0 KB gzip. RTL:
+yes.
 - gallery-fx: A gallery from the mount's own children: a masonry that reflows,
 pictures that open large, or accordion panels. props: <6 props in
 skills/web-blocks/enums.md#gallery-fx> masonry: children each hold <img width
@@ -256,11 +243,10 @@ fallbackUrl:string="/models/product-plain.glb". Budget: 1.0 KB gzip. RTL: yes.
 with blend modes, masks and effect passes. props: <3 props in
 skills/web-blocks/enums.md#layer-stack> FALLBACK: one <img src="an order file"
 alt="..."> per image layer, one <video src="an order clip"> per video layer, one
-<p> per text layer (the client's words), in layer order; a scene layer (scene
-env-scene, with family) needs no markup but adds the 3D weight; a layer may name
-an effect id (gaussian-blur, bloom...); a layer has only id, kind, colour,
-blend, opacity, scene, family and effect: no src, its picture is the next <img>
-of the mount. Budget: 9.0 KB gzip. RTL: yes.
+<p> per text layer (the client's words), in layer order; no scene layer: a world
+is never drawn in code; a layer may name an effect id (gaussian-blur, bloom...);
+a layer has only id, kind, colour, blend, opacity and effect: no src, its
+picture is the next <img> of the mount. Budget: 9.0 KB gzip. RTL: yes.
 - live-cursors: Visitors on the same page see each other's pointers as small
 rings that glide; no storage, off until the order turns it on. props:
 on:boolean=false, relay:string="/mf-presence", max:integer=8, lang:en="en" wrap
@@ -333,9 +319,6 @@ specs:array=[{"kind":"appear", "param":"amount", "from":0, "to":1,
 "duration":400}] writes --mf-<param> on the mount (a number from "from" to
 "to"); style the mount's children with it, e.g.
 style="opacity:var(--mf-amount,1)". Budget: 4.0 KB gzip. RTL: yes.
-- scene-sequence: Two to four shader looks joined by a transition, their speed
-eased, baked into one H.264 MP4 clip the page plays. props: <6 props in
-skills/web-blocks/enums.md#scene-sequence>. Budget: 82.5 KB gzip. RTL: yes.
 - scene-variables: Named number, colour and switch variables with variants that
 drive a shader block from a page control, a clock or the microphone. props: <8
 props in skills/web-blocks/enums.md#scene-variables> writes --mf-v-<name> on the
@@ -350,29 +333,8 @@ folder:string="assets/seq", alt:string="Product". Budget: 3.0 KB gzip. RTL: yes.
 - scroll-hscroll: Sideways track. props: none. Budget: 1.5 KB gzip. RTL: yes.
 - scroll-pin: Pinned section. props: steps:boolean=false. Budget: 1.5 KB gzip.
 RTL: yes.
-- shader-author-loop: A shader written from the client's brief, compile-checked
-and drawn as a 12 second seamless loop baked into an H.264 MP4 the page plays;
-its GLSL source is kept in the build. props: brief:string="Warm light moving
-across desert dunes at dusk", colours:array=[]. Budget: 82.5 KB gzip. RTL: yes.
-- shader-extra: Full-frame WebGL2 shaders: colour panels, dot orbits and a
-pulsing border. props: <7 props in skills/web-blocks/enums.md#shader-extra>.
-Budget: 36.5 KB gzip. RTL: yes.
-- shader-fabric: A full-frame WebGL2 fabric shader. props: <8 props in
-skills/web-blocks/enums.md#shader-fabric>. Budget: 31.0 KB gzip. RTL: yes.
-- shader-light: A full-frame WebGL2 light shader. props: <8 props in
-skills/web-blocks/enums.md#shader-light>. Budget: 31.0 KB gzip. RTL: yes.
-- shader-lines: A full-frame WebGL2 lines shader. props: <9 props in
-skills/web-blocks/enums.md#shader-lines>. Budget: 31.0 KB gzip. RTL: yes.
-- shader-particles: A full-frame WebGL2 particles shader. props: <9 props in
-skills/web-blocks/enums.md#shader-particles>. Budget: 31.0 KB gzip. RTL: yes.
-- shader-pattern: A full-frame WebGL2 pattern shader. props: <8 props in
-skills/web-blocks/enums.md#shader-pattern>. Budget: 31.0 KB gzip. RTL: yes.
 - shader-ripples: A full-frame WebGL2 ripples shader. props: <9 props in
 skills/web-blocks/enums.md#shader-ripples>. Budget: 31.0 KB gzip. RTL: yes.
-- shader-vortex: A full-frame WebGL2 vortex shader. props: <8 props in
-skills/web-blocks/enums.md#shader-vortex>. Budget: 31.0 KB gzip. RTL: yes.
-- shader-waves: A full-frame WebGL2 waves shader. props: <9 props in
-skills/web-blocks/enums.md#shader-waves>. Budget: 31.0 KB gzip. RTL: yes.
 - shatter-shards: A model that bursts into shards as the page scrolls. props:
 glbUrl:string="/models/shards.glb", shards:integer=24, mode:pin|pass="pin".
 Budget: 9.0 KB gzip. RTL: yes.

@@ -29,7 +29,7 @@ review.
 - Live scroll-driven 3D in the browser: neither, use WebGL (see the 3D
   recipes).
 - A diagram, chart, logo, icon or any words: neither. Use HTML, an
-  SVG you can justify as a diagram, or the client's own file.
+  SVG chart of real figures, or the client's own file.
 - A real person's likeness is never generated: use the client's own
   photograph of them. A real brand's logo: the client's own file.
 

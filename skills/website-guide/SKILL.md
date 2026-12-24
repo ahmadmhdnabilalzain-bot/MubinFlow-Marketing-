@@ -17,9 +17,9 @@ Verified: 2026-12-16. One home for the owner's website rules (LEDGER
 4ix, 4iy, 4iz, 4jg, 4jh, 4lp) [S1]. The web developer, creative director,
 graphic designer, copywriter, generation specialist, marketing
 strategist, account manager and client onboarding agents all hold it,
-and so does every member of the concept council, whatever its model
-vendor: the council gives each member the never list and the minimum
-bar whole, and the master-guide sections that match the job.
+and so does every member of the concept council: the council gives each
+member the never list and the minimum bar whole, and the master-guide
+sections that match the job.
 
 ## What is here
 

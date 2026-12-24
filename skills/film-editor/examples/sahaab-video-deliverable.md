@@ -88,7 +88,7 @@ The covers carry no outcome claim and no face.
 
 - Manifest:
   - LIC-music-c-2027: licence; library music track, not generated
-    (no generated music until our plan covers client work);
+    (no generated music);
     holder music-provider-a; commercial use.
   - LIC-voice-ar-2027: licence; generated Arabic voice; holder
     voice-provider-a; commercial use; no person cloned.

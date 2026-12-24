@@ -40,6 +40,23 @@ export const downloadUrl = (job: string, version: number) =>
   `/client/messages/download/${encodeURIComponent(job)}/${version}`;
 
 /** An agent turn waits for an answer only while its chat takes one. */
+/** The record's turns with what was asked while we worked, each just
+ * before the answer that was being written (the record holds no copy). */
+export function withAsides<T extends { from: string; text: string }>(
+  turns: T[], asides: { base: number; text: string }[]): T[] {
+  const out = [...turns];
+  for (const [n, a] of asides.entries()) {
+    const found = turns.findIndex((t, i) => i >= a.base
+      && t.from === "agent");
+    // the neighbour lends its time and the rest of a turn's shape
+    const near = turns[found < 0 ? turns.length - 1 : found];
+    if (!near) continue;
+    out.splice((found < 0 ? turns.length : found) + n, 0,
+      { ...near, from: "client", text: a.text });
+  }
+  return out;
+}
+
 function turnsOf(kind: "intake" | "adjust", job: string | null,
   turns: Turn[], open: boolean): ThreadEntry[] {
   const last = turns.length - 1;

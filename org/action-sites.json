@@ -92,6 +92,8 @@
   "tools/scenes-judge.mjs": ["judge:picture-place"],
   "tools/effects-imagery-judge.mjs": ["judge:picture-place"],
   "apps/web/src/server/chat-people.ts": ["client-message", "client-question"],
+  "packages/e2e-agency/src/practice/sessions.ts": ["client-message",
+    "client-question"],
   "apps/web/scripts/w-briefs-run.ts": ["client-question"],
   "packages/host-prod/src/model-ask.ts": [
    "ad-copy",
@@ -124,6 +126,9 @@
   ]
  },
  "none": {
+  "it reads one chat message: it makes nothing for an order": [
+   "apps/web/src/server/chat-presence.ts"
+  ],
   "a dry run with stand-in seats: it makes nothing for an order": [
    "tools/lib/motion-model-kit.mjs"
   ],

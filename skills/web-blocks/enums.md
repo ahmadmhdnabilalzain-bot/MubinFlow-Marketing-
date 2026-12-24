@@ -58,11 +58,11 @@ takes. A value outside a list is refused.
 
 ## cursor-piece
 
-- cursor:string="silky", one of (27): aero-arrow, custom-pointer, bit-arrow,
+- cursor:string="silky", one of (26): aero-arrow, custom-pointer, bit-arrow,
   ghost, silky, swirl, stardust, pixel-trail, dot-trail, text-flag,
-  click-burst, shockwave, flashlight, particle-web, rope, squish, cloth,
-  ascii-field, magnet-lines, dot-grid-warp, crosshair, dot-ring, figma,
-  magnetic, liquid-glass, liquid-glass-trail, variable-type
+  click-burst, shockwave, flashlight, particle-web, rope, squish, ascii-field,
+  magnet-lines, dot-grid-warp, crosshair, dot-ring, figma, magnetic,
+  liquid-glass, liquid-glass-trail, variable-type
 
 ## depth-relight
 
@@ -92,18 +92,6 @@ takes. A value outside a list is refused.
 - inject:number=0.35
 - colour:string="#ffffff"
 - radius:number=0.05
-
-## embed-target
-
-- target:html | react | next | vue | svelte | framer | webflow | json="html"
-- scale:number=1
-- dpi:number=2
-- fps:number=60
-- lazyLoad:boolean=true
-- production:boolean=true
-- fragment:string="scene.frag"
-- fallback:string="#e9d3a6"
-- loop:number=8
 
 ## explode-product
 
@@ -223,15 +211,6 @@ takes. A value outside a list is refused.
 - bloom:boolean=true
 - dof:boolean=false
 
-## scene-sequence
-
-- looks:array=["jade-flute-glass-001", "ember-rays-011"]
-- shotSeconds:number=3
-- join:fade | dissolve | fadeblack | wipeleft | slideleft | zoomin="fade"
-- joinSeconds:number=0.8
-- ease:linear|in|out|inOut|outCubic|outBack="inOut"
-- width:number=640
-
 ## scene-variables
 
 - variant:string=""
@@ -253,79 +232,6 @@ takes. A value outside a list is refused.
 - poster:string="/media/screen.png"
 - sway:number=0
 
-## shader-extra
-
-- shader:slide-colour-panels | grid-dot-orbit |
-  frame-pulsing-border="slide-colour-panels"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- colour1:string="#2b3fff"
-- colour2:string="#7d8cff"
-
-## shader-fabric
-
-- shader:satin-silk | folded-silk | shell-nacre | brushed-disc="satin-silk"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- pointer:off|follow|hold="off"
-- colour1:string="#3a2f6b"
-- colour2:string="#d9822b"
-
-## shader-light
-
-- shader:searchlight-sweep | louver-laser | solar-flare="searchlight-sweep"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- pointer:off|follow|hold="off"
-- colour1:string="#3a2f6b"
-- colour2:string="#d9822b"
-
-## shader-lines
-
-- shader:contour-flow|thread-field|hatch-drift="contour-flow"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- pointer:off|follow|hold="off"
-- colour1:string="#3a2f6b"
-- colour2:string="#d9822b"
-- look:string="", one of (10): , contour-flow-lagoon, contour-flow-dune,
-  contour-flow-night, thread-field-cool, thread-field-rose, thread-field-dune,
-  hatch-drift-dune, hatch-drift-night, hatch-drift-lagoon
-
-## shader-particles
-
-- shader:ember-rise|star-drift|dust-motes="ember-rise"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- pointer:off|follow|hold="off"
-- colour1:string="#3a2f6b"
-- colour2:string="#d9822b"
-- look:string="", one of (10): , ember-rise-dune, ember-rise-rose,
-  ember-rise-night, star-drift-night, star-drift-cool, star-drift-lagoon,
-  dust-motes-rose, dust-motes-dune, dust-motes-lagoon
-
-## shader-pattern
-
-- shader:topo-contours | rosette-halftone | chladni-plate |
-  lissajous-scope="topo-contours"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- pointer:off|follow|hold="off"
-- colour1:string="#3a2f6b"
-- colour2:string="#d9822b"
-
 ## shader-ripples
 
 - shader:pond-rings|rain-glass|heat-shimmer="pond-rings"
@@ -339,30 +245,6 @@ takes. A value outside a list is refused.
 - look:string="", one of (10): , pond-rings-lagoon, pond-rings-night,
   pond-rings-rose, rain-glass-night, rain-glass-lagoon, rain-glass-warm,
   heat-shimmer-dune, heat-shimmer-warm, heat-shimmer-rose
-
-## shader-vortex
-
-- shader:spiral-vortex | bloom-vortex | kelvin-shear |
-  hyperdrive-tunnel="spiral-vortex"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- pointer:off|follow|hold="off"
-- colour1:string="#3a2f6b"
-- colour2:string="#d9822b"
-
-## shader-waves
-
-- shader:cymatic-plate="cymatic-plate"
-- speed:number=1
-- scale:number=1
-- intensity:number=1
-- maxDpr:number=1.5
-- pointer:off|follow|hold="off"
-- colour1:string="#3a2f6b"
-- colour2:string="#d9822b"
-- look: | cymatic-plate-cool | cymatic-plate-lagoon | cymatic-plate-dune=""
 
 ## site-film
 

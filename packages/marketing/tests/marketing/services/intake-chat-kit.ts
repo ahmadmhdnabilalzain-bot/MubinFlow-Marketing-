@@ -8,7 +8,8 @@ import {
   type MarketingIntakeVerdict,
 } from "../../../src/marketing";
 import { t9Rig } from "./t9-kit";
-import { withPositioning } from "./intake-positioning-fixture";
+import { NEEDS, withPositioning } from "./intake-positioning-fixture";
+export { NEEDS };
 import { ORIGIN, worldAnswers, worldPages } from "../site-world";
 
 export const CLIENT = "demo-bakery";
@@ -22,12 +23,6 @@ export type Script = (i: MarketingIntakeAgentInput) =>
  * turn that does not carry one, as the real agent does. */
 export const SECTOR = { words: "A home bakery selling custom cakes.",
   id: "food-drink" };
-
-/** A needs list with nothing open, which the real agent works out; the
- * scripts add it to a turn that asks for review (LEDGER 5bw). */
-export const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
-  why: "the page says it", without: "it is guessed", must: true,
-  way: "known" as const, status: "met" as const }];
 
 /** An agent that answers each call from the next script entry. */
 export function scripted(...steps: Script[]) {

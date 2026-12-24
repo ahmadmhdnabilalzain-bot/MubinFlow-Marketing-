@@ -98,8 +98,9 @@ decides.
    AED 1,500 a month; loses about 26 ad jobs a month (1,500 / 58.1) and
    must add more in Al Ain; 2026-04-14; client decides: yes.
 2. Add a response-time tile for emergency calls; `marketing-analyst`;
-   AED 0; measures time to answer; 2026-04-20; client decides: no.
-3. Agree the April to September capacity plan; `account-manager`; AED 0;
+   no added spend; measures time to answer; 2026-04-20; client decides: no.
+3. Agree the April to September capacity plan; `account-manager`; no added
+   spend;
    marketing can slow when technicians are full; 2026-04-30; client
    decides: yes.
 

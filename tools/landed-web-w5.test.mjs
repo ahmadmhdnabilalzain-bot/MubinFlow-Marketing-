@@ -66,7 +66,7 @@ test('the evals hold 40 or more questions, a third at expert depth', () => {
 test('the checker flags a bad stylesheet and passes a good one', () => {
   const bad = 'input { font-size: 13px; } .btn { height: 30px; margin: 13px; }';
   assert.deepEqual(checkCss(bad).map((x) => x.rule).sort(),
-    ['input-zoom', 'space-off-scale', 'target-small', 'type-off-scale']);
+    ['input-zoom', 'space-off-scale', 'target-fail', 'type-off-scale']);
   assert.deepEqual(checkCss('.btn { min-height: 44px; margin: 16px; }'), []);
   assert.ok(fs.existsSync(`${PACK}/scripts/check-scale.test.mjs`));
 });

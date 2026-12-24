@@ -18,7 +18,7 @@ Client: Rimal Roastery (fictional). Rate card read 2026-12-10.
 - Claude carousels x2: 8.76 (counted runs)
 - Claude films x4: 29.83 (counted runs)
 - Claude month: plan, report, direction: 4.55 (counted runs)
-- Nano Banana 3 stills x37 at 0.133 on fal, x1/0.9: 5.47
+- Nano Banana 3 stills x37 at 0.059 on fal, x1/0.9: 2.43
 - Film 120 s on Happy Wan at 1080p, 0.20 a second, x1/0.9: 26.67
 - Gemini film reads x4: 0.13 (Gemini 4 Carbon)
 - ElevenLabs voice 4002 chars at 0.08/1,000, x1/0.9: 0.36 (Eleven v4)
@@ -29,21 +29,20 @@ Client: Rimal Roastery (fictional). Rate card read 2026-12-10.
   (one generation a piece)
 - RunPod GPU time: none in this mix
 
-Total: USD 90.31.
+Total: USD 87.27.
 Price: none. Pricing is parked (4qq, 4qy): the owner sets it once the
 actual cost is known. The sheet shows the cost only.
 
 ## How the cost moves
-- All pictures and carousels (5 and 4): USD 48.86.
-- As assumed: USD 90.31.
-- All 9 films: USD 142.38.
+- All pictures and carousels (5 and 4): USD 46.80
+- As assumed: USD 87.27.
+- All 9 films: USD 137.95
 
 ## Apart, at cost, not multiplied
 - Ad spend: client's own. Permits, licences, printing: none.
 
 ## Unverified and assumptions
-- The music line is costed; no generated track goes to a client until
-  the agency holds the plan that covers it.
+- The music line is costed; no generated track goes to a client.
 - No `[unverified]` rate on this sheet.
 - Film basis: first-pass line only (one take a shot); a plan
   with stated shot classes adds the coverage line
@@ -54,4 +53,4 @@ actual cost is known. The sheet shows the cost only.
 
 ## Re-estimate when
 The mix, a rate, a playbook or the client count changes. Flag a
-month more than 20% over [judgment]: actual above USD 108.37
+month more than 20% over [judgment]: actual above USD 104.72

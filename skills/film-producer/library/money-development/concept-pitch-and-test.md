@@ -1,6 +1,10 @@
 # Concept pitch and testing the concept before spend
 
 Verified: 2026-12-14. T05. Methods are common practice of concept
+
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 research; no UAE panel result is quoted. Measurement rules (sample,
 significance, split results) are the `measurement` pack's
 (`choosing-a-method.md`, `reading-test-data.md`). [judgment]

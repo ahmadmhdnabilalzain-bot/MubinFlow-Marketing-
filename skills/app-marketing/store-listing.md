@@ -40,8 +40,8 @@ variants and tests are in
   inner display). The page says screenshots become required from
   April 2027 for apps built with the iOS 27.1 SDK or later; plan the
   capture before then and do not promise it to a client as final.
-- Images cannot carry an alpha channel or transparency. Flatten the
-  PNG from Figma before upload or the console rejects it.
+- Images cannot carry an alpha channel or transparency. Flatten the PNG
+  before upload or the console rejects it.
 - An app preview is a video of up to 30 seconds, captured on device;
   up to three per product page; it autoplays muted, so the first
   seconds must work without sound. [S10]
@@ -64,12 +64,12 @@ variants and tests are in
 
 ## Decisions
 
-1. **Which locale first.** Build English and Arabic listings together.
-   Each store indexes a localisation as its own text [judgment], so an
-   Arabic listing is a second chance to rank, not a translation of the
-   first. Write the Arabic from the user's search words
-   ([aso-keywords](aso-keywords.md)), not from the English title.
-   [judgment]
+1. **Which locale first.** Build a listing for each language the client
+   chose (5bf). Each store indexes a localisation as its own text
+   [judgment], so an Arabic listing, where chosen, is a second chance to
+   rank, not a translation of the first. Write the Arabic from the
+   user's search words ([aso-keywords](aso-keywords.md)), not from the
+   English title. [judgment]
 2. **Screenshots tell a story in the first three frames.** On Apple
    search results the first screenshots show beside the name; judge the
    first three as one ad. [judgment]
@@ -138,7 +138,7 @@ date read before acting.
   in Store settings restricts that.
 
 ## Choosing
-- Arabic-first utility app for UAE residents: Arabic and English
+- Arabic-first utility app, both languages chosen: Arabic and English
   listings from the start; screenshots from the Arabic build. Not a
   single English listing with Arabic text in the first screenshot.
 - Subscription app with a launch offer: put the offer in promotional

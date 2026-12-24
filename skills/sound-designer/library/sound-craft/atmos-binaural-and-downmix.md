@@ -21,14 +21,14 @@ renderer; it specifies, measures and hands over.
   current guide before quoting limits. [unverified]
 - Loudness of an Atmos master is measured on a 5.1 re-render of the
   full mix, not on the objects [S6941].
-- Headphones get a binaural render. It has four modes, Off, Near, Mid and
-  Far, set per bed channel or object; they act as the virtual distance
-  from the head and are stored as program-level metadata in the master
-  [S6942]. Mid is the neutral default; a dialogue object or the logo
+- Headphones get a binaural render. It has four modes, Off, Near, Mid and Far,
+  set per bed channel or object; they act as the virtual distance from the
+  head and are stored as program-level metadata in the master [S6942]
+  [unverified]. Mid is the neutral default; a dialogue object or the logo
   stays Near or Mid so it keeps its clarity. [judgment]
-- Masters are ADM BWF files or IMF with an IAB track [S6944]; Netflix
-  packages immersive sound with the IAB Level 0 plug-in
-  and a 6-channel or stereo track beside it [S6943].
+- Masters are ADM BWF files or IMF with an IAB track [S6944] [unverified];
+  Netflix packages immersive sound with the IAB Level 0 plug-in and a
+  6-channel or stereo track beside it [S6943].
 
 ## Method 1: a binaural cue in code
 
@@ -109,6 +109,6 @@ that dialogue is centred. Gate: each format measured against its own
 spec; fold within the stereo target; the delivery spec named and
 read; limits quoted only with their source version.
 
-Sources: [S6905][S6941][S6942][S6943][S6944].
+Sources: [S6905][S6941][S6942][S6943][S6944] [unverified].
 
 [spatial-and-delivery-formats]: ../../frameworks/spatial-and-delivery-formats.md

@@ -27,8 +27,9 @@ dated; no promise of a tax outcome; client names confidential.
 Value check: 17 extra qualified leads at 22% become about 3.7 clients a
 month. At AED 30,000 a year and a 52% margin on fees (no returns or
 fees to deduct) each adds about AED 15,600 of year-one contribution,
-about AED 58,000 per month's intake against AED 30,500 of fee and
-media a month. At AED 900 the media ceiling is AED 22,500; the budget
+about AED 58,000 per month's intake against the fee
+plus AED 12,000 of media a month. At AED 900 the media ceiling is AED 22,500;
+the budget
 buys about 13 leads, so the rest must come from LinkedIn and the
 client's own email list (email is the client's task; we do not send).
 
@@ -83,7 +84,7 @@ on cost per qualified lead against the AED 900 ceiling.
 
 ## Fees and billing
 Fee model: fixed fee.
-Fees: package AED 18,500 per period (invented); no VAT is charged, so
+Fees: no price is set yet (5ca): the fee line stays empty; no VAT is charged, so
 there is no VAT line.
 Billing: the full fee for each period before its work starts; no
 deposit, no payment term.

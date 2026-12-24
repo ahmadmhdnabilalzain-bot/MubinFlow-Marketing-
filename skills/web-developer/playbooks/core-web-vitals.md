@@ -53,8 +53,9 @@ Runtime upkeep (listeners, re-renders, layers) is in
 3. **Pick the weakest vital** and use its decision list below. Do one
    change at a time; re-measure each. Done when the change moves the
    lab number.
-4. **Ship, then wait.** Field data lags 28 days; check Search Console's
-   validation. Done when the report reaches "good" or you have a reason.
+4. **Ship, then wait.** Field data lags 28 days; on our own site check
+   Search Console's validation, on a client's tell them to (4rz). Done when the
+   report reaches "good" or you have a reason.
 
 ## Field gaps
 
@@ -141,7 +142,7 @@ write yours).
 
 The 96 KB is for the whole first load of the hero's dependencies
 after the round trip, so aim for a hero of about 60 KB (AVIF, sized
-to the slot), two font files of 30 KB at most, and inline critical
+to the slot), two subsetted font files (aim 30 KB each), and inline critical
 CSS. If a part misses, move the saving to it from another part and
 re-test. Done when the lab run shows the four parts and the sum is
 1.2 s or less on three runs; field data comes later. [judgment]

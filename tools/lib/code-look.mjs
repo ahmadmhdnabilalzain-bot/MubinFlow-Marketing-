@@ -42,6 +42,7 @@ function inlineFaults(html) {
 function htmlFaults(html, { icons = [] }) {
   const bare = html.replace(SCRIPT, '<script></script>');
   const out = [...svgFaults(bare, icons), ...inlineFaults(html)];
+  if (MESH_CSS.test(bare)) out.push(MESH_WHY);
   if (DATA_SVG.test(html)) out.push('it holds a picture in a data:svg '
     + 'address');
   if (/type\s*=\s*["']image\/svg/i.test(bare)) out.push('it embeds an SVG '
@@ -53,6 +54,12 @@ function htmlFaults(html, { icons = [] }) {
   }
   return out;
 }
+
+/** Two or more round or swept gradients laid in one background: a mesh
+ * of blobs drawn in a style sheet. */
+export const MESH_CSS =
+  /(radial|conic)-gradient\([^;{}]*\b(radial|conic)-gradient\(/i;
+const MESH_WHY = 'its style sheet draws a mesh of colour blobs';
 
 const JS = /\.(m?js|cjs|jsx|ts|tsx|mts|cts)$/i;
 
@@ -69,6 +76,7 @@ function fileFaults(f, opts) {
   if (/\.(glsl|frag|vert|wgsl)$/i.test(path)) {
     return shaderFaults(text).map((w) => `its shader draws ${w}`);
   }
+  if (/\.css$/i.test(path) && MESH_CSS.test(text)) return [MESH_WHY];
   if (DATA_SVG.test(text) || /<svg[\s>]/i.test(text)) {
     return ['it holds SVG or a data:svg address'];
   }

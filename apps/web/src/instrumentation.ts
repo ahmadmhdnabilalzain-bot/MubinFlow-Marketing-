@@ -6,6 +6,10 @@ export async function register(): Promise<void> {
   if (process.env.NEXT_RUNTIME !== "nodejs") return;
   const { stopIfPayRefused } = await import("./server/pay-start");
   stopIfPayRefused(process.env);
+  const { stopIfNoTalkStore } = await import("./server/talk-store-start");
+  stopIfNoTalkStore(process.env);
+  const { startChatDesk } = await import("./server/chat-desk-host");
+  startChatDesk();
   const { launchSettingsMissing } =
     await import("./server/launch-settings");
   const missing = launchSettingsMissing(process.env);

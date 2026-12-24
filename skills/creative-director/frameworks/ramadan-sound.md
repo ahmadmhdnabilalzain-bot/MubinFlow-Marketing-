@@ -24,7 +24,7 @@ edit it.
 5. **Licence.** Every track needs a cleared licence on file
    ([rights](../playbooks/rights-clearance.md)); trending platform
    sounds must be checked for commercial use. No ElevenLabs generated
-   music in a client piece before the Scale plan. Keep music 12 to 18
+   music in a client piece. Keep music 12 to 18
    dB under speech.
 6. **Silence is a tool.** The first second of a reflective film can
    be room tone; check that it still passes the muted-autoplay test

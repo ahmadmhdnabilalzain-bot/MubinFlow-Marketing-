@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"1e24a00045",
+   "hash":"c809f2c700",
    "tags":[
    "costing","read","frameworks","price","package","sheet","client",
    "line"
@@ -31,10 +31,10 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"4940a05eb6",
+   "hash":"75c40659ab",
    "tags":[
-   "pricing","tier","published","supports","title","https","publisher",
-   "retrieved"
+   "tier","pricing","published","supports","https","publisher",
+   "retrieved","title"
   ],"sections":[
    [1,1,"Sources"],
    [5,2,"S1"],
@@ -60,41 +60,41 @@
    [195,2,"S5828"],
    [205,2,"S5829"],
    [215,2,"S6000"],
-   [228,2,"S6001"],
-   [240,2,"S6002"],
-   [251,2,"S6003"],
-   [262,2,"S6004"],
-   [273,2,"S6005"],
-   [283,2,"S6006"],
-   [293,2,"S10400"],
-   [307,2,"S10401"],
-   [320,2,"S10403"],
-   [332,2,"S10404"],
-   [343,2,"S10405"],
-   [354,2,"S10406"],
-   [364,2,"S10407"],
-   [375,2,"S10408"],
-   [386,2,"S10409"],
-   [397,2,"S10410"],
-   [408,2,"S10411"],
-   [418,2,"S10412"],
-   [429,2,"S12600"],
-   [440,2,"S12601"],
-   [453,2,"S16900"],
-   [465,2,"S16901"],
-   [477,2,"S16902"],
-   [489,2,"S16903"],
-   [499,2,"S35490"],
-   [512,2,"S35491"],
-   [523,2,"S35492"],
-   [535,2,"S35494"],
-   [547,2,"S35495"],
-   [557,2,"S35496"],
-   [567,2,"S35497"],
-   [577,2,"S35498"],
-   [587,2,"S35499"],
-   [599,2,"S35500"],
-   [610,2,"S14624"]
+   [226,2,"S6001"],
+   [238,2,"S6002"],
+   [249,2,"S6003"],
+   [261,2,"S6004"],
+   [272,2,"S6005"],
+   [282,2,"S6006"],
+   [292,2,"S10400"],
+   [306,2,"S10401"],
+   [319,2,"S10403"],
+   [331,2,"S10404"],
+   [342,2,"S10405"],
+   [353,2,"S10406"],
+   [363,2,"S10407"],
+   [374,2,"S10408"],
+   [385,2,"S10409"],
+   [396,2,"S10410"],
+   [407,2,"S10411"],
+   [417,2,"S10412"],
+   [428,2,"S12600"],
+   [439,2,"S12601"],
+   [452,2,"S16900"],
+   [464,2,"S16901"],
+   [476,2,"S16902"],
+   [488,2,"S16903"],
+   [498,2,"S35490"],
+   [511,2,"S35491"],
+   [522,2,"S35492"],
+   [534,2,"S35494"],
+   [546,2,"S35495"],
+   [556,2,"S35496"],
+   [566,2,"S35497"],
+   [576,2,"S35498"],
+   [586,2,"S35499"],
+   [598,2,"S35500"],
+   [609,2,"S14624"]
   ]},
   {"file":
    "tools.md",
@@ -170,7 +170,7 @@
   ]},
   {"file":
    "package-daily.md",
-   "hash":"8b861491d9",
+   "hash":"8b5f5d84dd",
    "tags":[
    "films","cost","client","counted","rate","claude","lines","month"
   ],"sections":[
@@ -180,11 +180,11 @@
    [36,2,"How the cost moves"],
    [41,2,"Apart, at cost, not multiplied"],
    [44,2,"Unverified and assumptions"],
-   [55,2,"Re-estimate when"]
+   [54,2,"Re-estimate when"]
   ]},
   {"file":
    "package-four-times-a-week.md",
-   "hash":"dc94faf1ff",
+   "hash":"715576b466",
    "tags":[
    "films","cost","client","counted","rate","claude","lines","month"
   ],"sections":[
@@ -194,11 +194,11 @@
    [36,2,"How the cost moves"],
    [41,2,"Apart, at cost, not multiplied"],
    [44,2,"Unverified and assumptions"],
-   [55,2,"Re-estimate when"]
+   [54,2,"Re-estimate when"]
   ]},
   {"file":
    "package-twice-a-week.md",
-   "hash":"5644ae5d7a",
+   "hash":"9a9a584fe3",
    "tags":[
    "films","cost","client","counted","rate","claude","lines","month"
   ],"sections":[
@@ -208,7 +208,7 @@
    [36,2,"How the cost moves"],
    [41,2,"Apart, at cost, not multiplied"],
    [44,2,"Unverified and assumptions"],
-   [55,2,"Re-estimate when"]
+   [54,2,"Re-estimate when"]
   ]},
   {"file":
    "price-study-gulf-clinic.md",
@@ -255,10 +255,10 @@
   ]},
   {"file":
    "three-months-gym.md",
-   "hash":"cd4f03aba6",
+   "hash":"dfadf9224a",
    "tags":[
-   "periods","films","costed","client","method","three","lines",
-   "carousels"
+   "periods","films","costed","client","method","three","carousels",
+   "count"
   ],"sections":[
    [1,1,"Three periods: Sadaf Fitness, a new branch"],
    [11,2,"1. The mix by period"],
@@ -397,18 +397,18 @@
   ]},
   {"file":
    "deliverable-to-service-map.md",
-   "hash":"ffb390c52b",
+   "hash":"12c48d61a5",
    "tags":[
    "seconds","generation","film","post","line","still","read","client"
   ],"sections":[
    [1,1,"Deliverable to services"],
    [7,2,"Every post, any type"],
    [15,2,"By post type"],
-   [37,2,"Every month, any package"],
-   [44,2,"Rivals' films, once"],
-   [49,2,"Languages and platforms"],
-   [63,2,"When the standard move is wrong"],
-   [69,2,"Choosing"]
+   [36,2,"Every month, any package"],
+   [43,2,"Rivals' films, once"],
+   [48,2,"Languages and platforms"],
+   [62,2,"When the standard move is wrong"],
+   [68,2,"Choosing"]
   ]},
   {"file":
    "discount-ladder.md",
@@ -489,7 +489,7 @@
   ]},
   {"file":
    "method-and-formula.md",
-   "hash":"b80491b9c4",
+   "hash":"e2122604dd",
    "tags":[
    "line","sheet","cost","price","rate","package","film","never"
   ],"sections":[
@@ -506,17 +506,17 @@
   ]},
   {"file":
    "pass-through-lines.md",
-   "hash":"3be0abd627",
+   "hash":"2d4d32960c",
    "tags":[
    "lines","quote","costs","three","licence","apart","dated","figure"
   ],"sections":[
    [1,1,"Lines kept apart"],
    [11,2,"The three"],
-   [30,2,"Rules"],
-   [45,2,"Worked"],
-   [54,2,"Wrong lines to correct"],
-   [63,2,"When the standard move is wrong"],
-   [70,2,"Choosing"]
+   [31,2,"Rules"],
+   [46,2,"Worked"],
+   [55,2,"Wrong lines to correct"],
+   [64,2,"When the standard move is wrong"],
+   [71,2,"Choosing"]
   ]},
   {"file":
    "price-ladder-and-cuts.md",
@@ -573,37 +573,37 @@
   ]},
   {"file":
    "rate-card.md",
-   "hash":"b2ee1885c6",
+   "hash":"0842e785fc",
    "tags":[
    "read","page","free","rate","month","prices","second","account"
   ],"sections":[
    [1,1,"Rate card"],
    [15,2,"Claude (Anthropic API)"],
    [36,2,"Video, pictures and music: costing rates (LEDGER 4hi, 4…"],
-   [53,2,"Gemini (Google AI Studio, paid tier)"],
-   [64,2,"ElevenLabs (API)"],
-   [78,2,"Search visibility data fees, read 2026-12-14"],
-   [94,2,"Rivals' films read once"],
-   [99,2,"ScrapeCreators (called directly)"],
-   [106,2,"RunPod GPU time (Blender and other renders)"],
-   [115,2,"Cloudflare relays and hosting"],
-   [123,2,"Google APIs"],
-   [134,2,"Scheduling API (posting a client's content)"],
-   [149,2,"WhatsApp messages (Meta, UAE numbers)"],
-   [188,2,"Lines with no rate read"],
-   [198,2,"Choosing"],
-   [204,2,"Readings of 2026-12-14"]
+   [54,2,"Gemini (Google AI Studio, paid tier)"],
+   [65,2,"ElevenLabs (API)"],
+   [79,2,"Search visibility data fees, read 2026-12-14"],
+   [95,2,"Rivals' films read once"],
+   [100,2,"ScrapeCreators (called directly)"],
+   [107,2,"RunPod GPU time (Blender and other renders)"],
+   [116,2,"Cloudflare relays and hosting"],
+   [124,2,"Google APIs"],
+   [135,2,"Scheduling API (posting a client's content)"],
+   [150,2,"WhatsApp messages (Meta, UAE numbers)"],
+   [189,2,"Lines with no rate read"],
+   [199,2,"Choosing"],
+   [205,2,"Readings of 2026-12-14"]
   ]},
   {"file":
    "resolution-and-resizes.md",
-   "hash":"02ec85600a",
+   "hash":"79d7bfdca8",
    "tags":[
-   "films","line","landscape","priced","second","still","estimate","size"
+   "films","landscape","line","priced","second","size","still","estimate"
   ],"sections":[
    [1,1,"Resolution, 4K and resizes"],
    [6,2,"The rule (owner, LEDGER 4dc, 5ay)"],
-   [13,2,"Best upload size, read 2026-12-11 from the profiles"],
-   [22,2,"What counts as a written request"],
+   [14,2,"Best upload size, read 2026-12-11 from the profiles"],
+   [23,2,"What counts as a reason for 4K"],
    [28,2,"The 4K line"],
    [41,2,"A landscape version of a vertical master"],
    [58,2,"Still pictures"],
@@ -642,7 +642,7 @@
   ]},
   {"file":
    "service-costs-2.md",
-   "hash":"0b231e8f04",
+   "hash":"54b741645b",
    "tags":[
    "fable","month","one-off","runs","task","rework","arabic","estimate"
   ],"sections":[
@@ -655,7 +655,7 @@
   ]},
   {"file":
    "service-costs.md",
-   "hash":"11ca1b12a9",
+   "hash":"8ab4aa2e08",
    "tags":[
    "fable","month","logo","runs","card","one-off","count","estimate"
   ],"sections":[
@@ -687,7 +687,7 @@
   ]},
   {"file":
    "service-run-counts.md",
-   "hash":"6b0c6d4a04",
+   "hash":"a22cf242b9",
    "tags":[
    "counts","page","arabic","runs","stills","lines","build","copy"
   ],"sections":[
@@ -748,20 +748,20 @@
   ]},
   {"file":
    "two-part-costing.md",
-   "hash":"45c25d105c",
+   "hash":"a3ac464727",
    "tags":[
-   "costing","generation","rate","card","sheet","cinematic","seconds",
+   "generation","costing","rate","card","sheet","cinematic","seconds",
    "agents"
   ],"sections":[
    [1,1,"Two-part costing"],
    [9,2,"Part one, the agents' work"],
    [29,2,"Part two, generation, per piece by its kind"],
    [65,2,"Standard piece costs"],
-   [107,3,"Packages, a month"],
-   [117,3,"No price, no margin, no flag (LEDGER 4qq, 4qy)"],
-   [126,3,"Not on the card; read before use"],
-   [131,2,"Arithmetic, by a calculator tool"],
-   [142,2,"Checks before the sheet leaves"]
+   [106,3,"Packages, a month"],
+   [116,3,"No price, no margin, no flag (LEDGER 4qq, 4qy)"],
+   [125,3,"Not on the card; read before use"],
+   [130,2,"Arithmetic, by a calculator tool"],
+   [141,2,"Checks before the sheet leaves"]
   ]},
   {"file":
    "uae-benchmarks.md",
@@ -846,7 +846,7 @@
   ]},
   {"file":
    "example-bakehouse-creator.md",
-   "hash":"a03b175d94",
+   "hash":"e93dadab77",
    "tags":[
    "creator","quote","days","dollars","shoot","billboard","brief","card"
   ],"sections":[
@@ -908,17 +908,17 @@
   ]},
   {"file":
    "music-licence-costing.md",
-   "hash":"0bbeae04ac",
+   "hash":"e2bbf571dc",
    "tags":[
    "library","licence","rules","track","music","needs","tier","fits"
   ],"sections":[
    [1,1,"Music licence costing"],
    [5,2,"When to use, and when not"],
-   [14,2,"What a recording needs"],
-   [24,2,"Figures"],
-   [31,2,"Rules: rule, start, depart, trap"],
-   [50,2,"Choosing"],
-   [60,2,"Quality gate"]
+   [13,2,"What a recording needs"],
+   [23,2,"Figures"],
+   [30,2,"Rules: rule, start, depart, trap"],
+   [49,2,"Choosing"],
+   [59,2,"Quality gate"]
   ]},
   {"file":
    "ooh-press-net-from-card.md",
@@ -1185,7 +1185,7 @@
   ]},
   {"file":
    "generation-pricing-per-vendor.md",
-   "hash":"3e129380cf",
+   "hash":"43491e3e07",
    "tags":[
    "plan","costed","month","used","dollars","price","rate","unit"
   ],"sections":[

@@ -10,6 +10,7 @@
 // may add (4ox, 4na): a crop of each Arabic caption Gemini marked.
 import path from "node:path";
 import { spawnClaude } from "./claude-spawn.mjs";
+import { killOnStop, turnBeat } from "./turn-stop.mjs";
 import { takenFrom } from "./claude-pair.mjs";
 import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
@@ -89,9 +90,12 @@ function run(model, system, content, started = () => {}) {
       "--setting-sources", "local"];
     if (system) args.push("--system-prompt", system);
     const p = spawnClaude(args);
+    killOnStop(p);
+    const beat = turnBeat();
     let out = ""; let err = "";
     p.stdout.on("data", (d) => {
       out += d;
+      beat();
       if (out.includes('"type":"assistant"')) started();
     });
     p.stderr.on("data", (d) => (err += d));
@@ -123,7 +127,7 @@ function warmth(k, system, model) {
  * after stable-mark.mjs's mark is cached the same way, and is not read
  * for the call's actions. */
 export async function claudeAsk({ model, system = "", task, files = [],
-  step, actions, actionText, notesRoot, guides = [], maker }) {
+  step, actions, actionText, notesRoot, guides = [], maker, queries }) {
   const alias = aliasOf(model);
   // a rule read goes with its own rules only, a blind read with
   // nothing but its line (rule-door.mjs)
@@ -139,9 +143,12 @@ export async function claudeAsk({ model, system = "", task, files = [],
     return k.prefix ? `${k.prefix}\n${system}` : system;
   };
   const passages = (k) => (own ? task : withPassages(task, k));
-  return gatedCommand({ provider: "anthropic", model, query: task,
+  // a run of several pages reads one text for its actions, so each of
+  // its calls is given the same guides and passages
+  const acted = queries ? queries.join("\n") : task;
+  return gatedCommand({ provider: "anthropic", model, query: task, queries,
     actions, actionText: actionText ?? `${unstable(system)}
-${task}`,
+${acted}`,
     stepKind: ["review", "rank"].includes(step) ? "review" : "make",
     askStep: step, ruleRead, makerWrite,
     estimateUsd: (k) => { const full = systemOf(k);

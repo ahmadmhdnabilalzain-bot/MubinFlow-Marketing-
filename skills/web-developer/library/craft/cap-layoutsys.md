@@ -62,15 +62,12 @@ A damped spring per axis, not a lerp, so it overshoots slightly:
 clamped to .033. Pointer x maps to 1.1 rad, y to .8 rad across the
 screen. Idle drift adds a slow sine to height, tilt and roll.
 
-## Backdrop shader
+## Backdrop
 
-A full-screen quad in clip space with depth test off, drawn first, so
-the glass refracts it. Warm near-black ground (.02, .014, .013); haze
-from 4-octave noise warped once; a warm key at the cursor (core
-`exp(-d*d*14)`, bloom `exp(-d*3)`, angular shafts); a cool rim on the
-top-right; vignette; grain re-seeded every frame. Two nested noise calls
-cost too much on a phone; one warp is enough. Postprocess: bloom .55
-(threshold .62), noise .05, vignette, filmic tone mapping last.
+Not used: a haze or light drawn by a shader behind the glass is a picture
+drawn by code (5bc). Behind it stands a generated or real picture, or one
+plain warm near-black ground (.02, .014, .013), and the glass refracts
+that.
 
 ## The type
 
@@ -114,8 +111,8 @@ fades and rises 9vh over the first .28. Fragments: the supplied pieces,
 flat shaded, scaled .8 to 2.3, set at depth -5 to
 -45. Material: transmission 1, thickness .4, ior 1.52, dispersion .8,
 roughness .04, clearcoat 1, strong reflection, plus an additive
-edge-line pass (colour #d4e8ff, opacity .6) for crisp rims. Add six
-additive light shafts behind them and fog (exp, .03). Fade the layer in
+edge-line pass (colour #d4e8ff, opacity .6) for crisp rims. Add fog
+(exp, .03); code draws no light shaft (5bc). Fade the layer in
 from progress .03 to .23 by scaling, so the first screen stays clean.
 Keep point lights at depth faint: strong ones turned the shards into
 white paper.

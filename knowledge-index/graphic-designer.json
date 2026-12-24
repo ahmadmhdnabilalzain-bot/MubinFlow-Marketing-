@@ -25,7 +25,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"13bb0dfa6d",
+   "hash":"2ddd0c19ca",
    "tags":[
    "supports","title","published","tier","https","publisher","retrieved",
    "developer"
@@ -133,128 +133,128 @@
    [866,2,"S111"],
    [876,2,"S112"],
    [886,2,"S113"],
-   [897,2,"S114"],
-   [907,2,"S115"],
-   [917,2,"S116"],
-   [927,2,"S117"],
-   [938,2,"S118"],
-   [950,2,"S119"],
-   [962,2,"S120"],
-   [973,2,"S121"],
-   [985,2,"S5100"],
-   [996,2,"S5101"],
-   [1006,2,"S5102"],
-   [1017,2,"S5103"],
-   [1026,2,"S5104"],
-   [1035,2,"S5105"],
-   [1044,2,"S5106"],
-   [1054,2,"S5107"],
-   [1063,2,"S5108"],
-   [1072,2,"S5109"],
-   [1081,2,"S5110"],
-   [1091,2,"S5111"],
-   [1100,2,"S5112"],
-   [1110,2,"S5113"],
-   [1119,2,"S5114"],
-   [1129,2,"S5115"],
-   [1139,2,"S5116"],
-   [1149,2,"S5117"],
-   [1159,2,"S5118"],
-   [1169,2,"S5119"],
-   [1178,2,"S5120"],
-   [1188,2,"S5121"],
-   [1198,2,"S5122"],
-   [1207,2,"S5123"],
-   [1217,2,"S5124"],
-   [1227,2,"S5125"],
-   [1237,2,"S5126"],
-   [1248,2,"S8630"],
-   [1257,2,"S8631"],
-   [1266,2,"S8632"],
-   [1275,2,"S8633"],
-   [1285,2,"S8634"],
-   [1295,2,"S8635"],
-   [1305,2,"S8636"],
-   [1314,2,"S8637"],
-   [1323,2,"S8638"],
-   [1333,2,"S8639"],
-   [1342,2,"S8640"],
-   [1351,2,"S8641"],
-   [1360,2,"S8642"],
-   [1369,2,"S8643"],
-   [1378,2,"S8644"],
-   [1388,2,"S8645"],
-   [1398,2,"S8646"],
-   [1408,2,"S8647"],
-   [1418,2,"S8648"],
-   [1427,2,"S8649"],
-   [1436,2,"S10600"],
-   [1446,2,"S10601"],
-   [1456,2,"S10602"],
-   [1465,2,"S10603"],
-   [1474,2,"S10604"],
-   [1483,2,"S10605"],
-   [1493,2,"S10606"],
-   [1503,2,"S10608"],
-   [1512,2,"S10609"],
-   [1521,2,"S13200"],
-   [1532,2,"S13201"],
-   [1543,2,"S13202"],
-   [1553,2,"S13203"],
-   [1563,2,"S15800"],
-   [1573,2,"S15801"],
-   [1583,2,"S15802"],
-   [1593,2,"S15803"],
-   [1602,2,"S15804"],
-   [1612,2,"S15809"],
-   [1622,2,"S15810"],
-   [1632,2,"S15811"],
-   [1642,2,"S15812"],
-   [1652,2,"S17200"],
-   [1661,2,"S17201"],
-   [1670,2,"S17202"],
-   [1679,2,"S17203"],
-   [1689,2,"S17204"],
-   [1699,2,"S17205"],
-   [1709,2,"S18700"],
-   [1719,2,"S18701"],
-   [1728,2,"S18702"],
-   [1738,2,"S18703"],
-   [1748,2,"S18704"],
-   [1757,2,"S18705"],
-   [1766,2,"S18706"],
-   [1775,2,"S18707"],
-   [1785,2,"S19701"],
-   [1794,2,"S19702"],
-   [1803,2,"S19703"],
-   [1812,2,"S19704"],
-   [1822,2,"S19705"],
-   [1832,2,"S19706"],
-   [1843,2,"S19707"],
-   [1852,2,"S19708"],
-   [1862,2,"S19709"],
-   [1873,2,"S19710"],
-   [1883,2,"S19711"],
-   [1893,2,"S19712"],
-   [1904,2,"S19713"],
-   [1914,2,"S19714"],
-   [1924,2,"S19715"],
-   [1934,2,"S19716"],
-   [1943,2,"S33600"],
-   [1954,2,"S33601"],
-   [1965,2,"S33602"],
-   [1975,2,"S33603"],
-   [1989,2,"S33604"],
-   [2000,2,"S33605"],
-   [2012,2,"S33606"],
-   [2024,2,"S33607"],
-   [2036,2,"S33608"],
-   [2048,2,"S17630"],
-   [2057,2,"S17633"]
+   [896,2,"S114"],
+   [906,2,"S115"],
+   [916,2,"S116"],
+   [926,2,"S117"],
+   [937,2,"S118"],
+   [949,2,"S119"],
+   [961,2,"S120"],
+   [972,2,"S121"],
+   [984,2,"S5100"],
+   [995,2,"S5101"],
+   [1005,2,"S5102"],
+   [1016,2,"S5103"],
+   [1025,2,"S5104"],
+   [1034,2,"S5105"],
+   [1043,2,"S5106"],
+   [1053,2,"S5107"],
+   [1062,2,"S5108"],
+   [1071,2,"S5109"],
+   [1080,2,"S5110"],
+   [1090,2,"S5111"],
+   [1099,2,"S5112"],
+   [1109,2,"S5113"],
+   [1118,2,"S5114"],
+   [1128,2,"S5115"],
+   [1138,2,"S5116"],
+   [1148,2,"S5117"],
+   [1158,2,"S5118"],
+   [1168,2,"S5119"],
+   [1177,2,"S5120"],
+   [1187,2,"S5121"],
+   [1197,2,"S5122"],
+   [1206,2,"S5123"],
+   [1216,2,"S5124"],
+   [1226,2,"S5125"],
+   [1236,2,"S5126"],
+   [1247,2,"S8630"],
+   [1256,2,"S8631"],
+   [1265,2,"S8632"],
+   [1274,2,"S8633"],
+   [1284,2,"S8634"],
+   [1294,2,"S8635"],
+   [1304,2,"S8636"],
+   [1313,2,"S8637"],
+   [1322,2,"S8638"],
+   [1332,2,"S8639"],
+   [1341,2,"S8640"],
+   [1350,2,"S8641"],
+   [1359,2,"S8642"],
+   [1368,2,"S8643"],
+   [1377,2,"S8644"],
+   [1387,2,"S8645"],
+   [1397,2,"S8646"],
+   [1407,2,"S8647"],
+   [1417,2,"S8648"],
+   [1426,2,"S8649"],
+   [1435,2,"S10600"],
+   [1445,2,"S10601"],
+   [1455,2,"S10602"],
+   [1464,2,"S10603"],
+   [1473,2,"S10604"],
+   [1482,2,"S10605"],
+   [1492,2,"S10606"],
+   [1502,2,"S10608"],
+   [1511,2,"S10609"],
+   [1520,2,"S13200"],
+   [1531,2,"S13201"],
+   [1542,2,"S13202"],
+   [1552,2,"S13203"],
+   [1562,2,"S15800"],
+   [1572,2,"S15801"],
+   [1582,2,"S15802"],
+   [1592,2,"S15803"],
+   [1601,2,"S15804"],
+   [1611,2,"S15809"],
+   [1621,2,"S15810"],
+   [1631,2,"S15811"],
+   [1641,2,"S15812"],
+   [1651,2,"S17200"],
+   [1660,2,"S17201"],
+   [1669,2,"S17202"],
+   [1678,2,"S17203"],
+   [1688,2,"S17204"],
+   [1698,2,"S17205"],
+   [1708,2,"S18700"],
+   [1718,2,"S18701"],
+   [1727,2,"S18702"],
+   [1737,2,"S18703"],
+   [1747,2,"S18704"],
+   [1756,2,"S18705"],
+   [1765,2,"S18706"],
+   [1774,2,"S18707"],
+   [1784,2,"S19701"],
+   [1793,2,"S19702"],
+   [1802,2,"S19703"],
+   [1811,2,"S19704"],
+   [1821,2,"S19705"],
+   [1831,2,"S19706"],
+   [1842,2,"S19707"],
+   [1851,2,"S19708"],
+   [1861,2,"S19709"],
+   [1872,2,"S19710"],
+   [1882,2,"S19711"],
+   [1892,2,"S19712"],
+   [1903,2,"S19713"],
+   [1913,2,"S19714"],
+   [1923,2,"S19715"],
+   [1933,2,"S19716"],
+   [1942,2,"S33600"],
+   [1953,2,"S33601"],
+   [1964,2,"S33602"],
+   [1974,2,"S33603"],
+   [1988,2,"S33604"],
+   [1999,2,"S33605"],
+   [2011,2,"S33606"],
+   [2023,2,"S33607"],
+   [2035,2,"S33608"],
+   [2047,2,"S17630"],
+   [2056,2,"S17633"]
   ]},
   {"file":
    "tools.md",
-   "hash":"d389ff1889",
+   "hash":"ca6ecb5414",
    "tags":[
    "read","brand","colours","tools","export","text","limits","file"
   ],"sections":[
@@ -264,19 +264,19 @@
    [39,2,"Adobe Creative Cloud"],
    [60,2,"Image tools on the command line"],
    [82,2,"AI image models"],
-   [98,2,"Ad network specs (reference)"],
-   [104,2,"Script pattern for batch export"],
-   [112,2,"sitelook (the agency's own tool)"],
-   [129,2,"brandkit (the agency's own tool)"],
-   [147,2,"filmfinish, act export-picture (the host's finishing to…"],
-   [169,2,"Round-53 tools: when to use each and how to read it"],
-   [177,3,"Colour ramps and pairs (packages/brand-kit)"],
-   [202,3,"Token capture from a client's site (packages/brand-kit)"],
-   [216,3,"Raster to vector (packages/vectorise)"],
-   [234,3,"Shaped Arabic and kashida in print (packages/business-k…"],
-   [256,3,"Motion templates (packages/motion-html)"],
-   [265,2,"Choosing"],
-   [281,2,"Traps"]
+   [99,2,"Ad network specs (reference)"],
+   [105,2,"Script pattern for batch export"],
+   [113,2,"sitelook (the agency's own tool)"],
+   [130,2,"brandkit (the agency's own tool)"],
+   [148,2,"filmfinish, act export-picture (the host's finishing to…"],
+   [170,2,"Round-53 tools: when to use each and how to read it"],
+   [178,3,"Colour ramps and pairs (packages/brand-kit)"],
+   [203,3,"Token capture from a client's site (packages/brand-kit)"],
+   [217,3,"Raster to vector (packages/vectorise)"],
+   [235,3,"Shaped Arabic and kashida in print (packages/business-k…"],
+   [257,3,"Motion templates (packages/motion-html)"],
+   [266,2,"Choosing"],
+   [282,2,"Traps"]
   ]},
   {"file":
    "uae.md",
@@ -341,20 +341,20 @@
   ]},
   {"file":
    "assessment-design-tharwa.md",
-   "hash":"c2eaac66f2",
+   "hash":"2cfdbcf53d",
    "tags":[
-   "pages","read","gold","text","weight","evidence","grade","logo"
+   "page","read","gold","text","weight","evidence","grade","logo"
   ],"sections":[
    [1,1,"Design assessment (assessment-design)"],
-   [12,2,"Looked at"],
-   [41,2,"Coverage"],
-   [49,2,"Findings"],
-   [95,2,"Opportunities"],
-   [130,2,"Not assessed"],
-   [142,2,"Do not"],
-   [149,2,"Top three"],
-   [155,2,"Open items"],
-   [162,2,"Hand-off"]
+   [15,2,"Looked at"],
+   [44,2,"Coverage"],
+   [52,2,"Findings"],
+   [98,2,"Opportunities"],
+   [133,2,"Not assessed"],
+   [145,2,"Do not"],
+   [152,2,"Top three"],
+   [158,2,"Open items"],
+   [165,2,"Hand-off"]
   ]},
   {"file":
    "brochure-24-page.md",
@@ -366,22 +366,22 @@
   ]},
   {"file":
    "daleel-banners.md",
-   "hash":"f080ae5297",
+   "hash":"f6dea8e52e",
    "tags":[
-   "c0420","image","price","applicable","arabic","home","booked","button"
+   "c0420","price","video","applicable","arabic","home","booked","button"
   ],"sections":[
    [1,1,"Design deliverable (design-deliverable)"],
    [14,2,"Summary"],
    [28,3,"Choice note"],
    [41,2,"Attention case"],
    [51,2,"Assets"],
-   [73,2,"Variation matrix"],
-   [77,2,"Design specification"],
-   [101,2,"Rights"],
-   [117,2,"Checks"],
-   [127,2,"Changelog"],
-   [133,2,"Open items"],
-   [140,2,"Hand-off"]
+   [74,2,"Variation matrix"],
+   [78,2,"Design specification"],
+   [102,2,"Rights"],
+   [118,2,"Checks"],
+   [128,2,"Changelog"],
+   [134,2,"Open items"],
+   [141,2,"Hand-off"]
   ]},
   {"file":
    "fujairah-dive-leads.md",
@@ -394,9 +394,9 @@
   ]},
   {"file":
    "incident-qahwa.md",
-   "hash":"eb3c4d9079",
+   "hash":"d66d1b8cbb",
    "tags":[
-   "files","arabic","licence","banner","price","flyer","line","printer"
+   "files","arabic","licence","banner","price","flyer","printer","line"
   ],"sections":[
    [1,1,"Example: fault on live assets (Bayt Al Qahwa, invented)"],
    [5,2,"Report"],
@@ -410,7 +410,7 @@
   ]},
   {"file":
    "mazaya-sale-conflicts.md",
-   "hash":"99c2314cff",
+   "hash":"75f794a308",
    "tags":[
    "slide","arabic","step","claim","conflicts","sale","asks","client's"
   ],"sections":[
@@ -437,7 +437,7 @@
   ]},
   {"file":
    "rimal-carousel.md",
-   "hash":"208c692cc5",
+   "hash":"d93fa70c36",
    "tags":[
    "slide","c0201","carousel","cream","arabic","inter","coffee","dates"
   ],"sections":[
@@ -448,17 +448,17 @@
    [50,2,"Assets"],
    [75,2,"Variation matrix"],
    [79,2,"Design specification"],
-   [109,2,"Rights"],
-   [127,2,"Checks"],
-   [137,2,"Changelog"],
-   [143,2,"Open items"],
-   [151,2,"Hand-off"]
+   [110,2,"Rights"],
+   [129,2,"Checks"],
+   [139,2,"Changelog"],
+   [145,2,"Open items"],
+   [153,2,"Hand-off"]
   ]},
   {"file":
    "sahaab-variations.md",
-   "hash":"570d1ff01e",
+   "hash":"fac8c502e9",
    "tags":[
-   "image","arabic","consultation","clinic","question","c0310","file",
+   "image","arabic","consultation","clinic","question","c0311","file",
    "first"
   ],"sections":[
    [1,1,"Design deliverable (design-deliverable)"],
@@ -484,7 +484,7 @@
   ]},
   {"file":
    "tharwa-data-post.md",
-   "hash":"f62dca6b58",
+   "hash":"c4f8d30ebc",
    "tags":[
    "figure","source","client","arabic","line","applicable","first",
    "inter"
@@ -506,7 +506,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "accessibility.md",
-   "hash":"67968200bb",
+   "hash":"fd3aee4de5",
    "tags":[
    "text","contrast","image","captions","seconds","asset","motion","read"
   ],"sections":[
@@ -522,23 +522,23 @@
   ]},
   {"file":
    "arabic-in-motion.md",
-   "hash":"e1435318e9",
+   "hash":"89d74f09ae",
    "tags":[
-   "word","letters","arabic","tool","line","animated","join","shaping"
+   "word","arabic","letters","tool","line","animated","join","shaping"
   ],"sections":[
    [1,1,"Arabic in motion"],
-   [5,2,"When to use"],
-   [13,2,"Why Arabic breaks in animation"],
-   [22,2,"Safe and unsafe animation units"],
-   [42,2,"Settings to check in the tool"],
-   [61,2,"Kashida and stretch in motion"],
-   [77,2,"Marks, dots and numerals in motion"],
-   [88,2,"The tool test (run once per tool and version)"],
-   [110,2,"Worked mini-example"],
-   [120,2,"Failure modes"],
-   [127,2,"If results are bad, check first"],
-   [132,2,"Choosing"],
-   [145,2,"Traps"]
+   [9,2,"When to use"],
+   [17,2,"Why Arabic breaks in animation"],
+   [26,2,"Safe and unsafe animation units"],
+   [46,2,"Settings to check in the tool"],
+   [65,2,"Kashida and stretch in motion"],
+   [81,2,"Marks, dots and numerals in motion"],
+   [92,2,"The tool test (run once per tool and version)"],
+   [114,2,"Worked mini-example"],
+   [124,2,"Failure modes"],
+   [131,2,"If results are bad, check first"],
+   [136,2,"Choosing"],
+   [149,2,"Traps"]
   ]},
   {"file":
    "arabic-lettering-systems.md",
@@ -584,9 +584,9 @@
   ]},
   {"file":
    "brand-presence.md",
-   "hash":"0c8d9b8969",
+   "hash":"5bf89ce39c",
    "tags":[
-   "logo","brand","asset","signed","placement","first","name","posts"
+   "logo","brand","asset","signed","placement","first","name","quiet"
   ],"sections":[
    [1,1,"How strongly the brand shows, by platform and placement"],
    [5,2,"When to use"],
@@ -659,22 +659,22 @@
   ]},
   {"file":
    "covers-thumbnails.md",
-   "hash":"3206b8b084",
+   "hash":"ba69ef1d50",
    "tags":[
-   "covers","title","thumbnails","text","video","frame","sizes","face"
+   "covers","title","thumbnails","video","text","frame","sizes","face"
   ],"sections":[
    [1,1,"Covers and thumbnails as design"],
-   [6,2,"When to use"],
-   [15,2,"What the cover must do"],
-   [26,2,"The frame that earns the tap"],
-   [50,2,"Text in the cover"],
-   [65,2,"Faces and product"],
-   [78,2,"Variants for a test"],
-   [92,2,"Worked mini-example"],
-   [104,2,"Failure modes"],
-   [112,2,"If results are bad, check first"],
-   [118,2,"Choosing"],
-   [131,2,"Traps"]
+   [11,2,"When to use"],
+   [20,2,"What the cover must do"],
+   [31,2,"The frame that earns the tap"],
+   [55,2,"Text in the cover"],
+   [70,2,"Faces and product"],
+   [83,2,"Variants for a test"],
+   [97,2,"Worked mini-example"],
+   [109,2,"Failure modes"],
+   [117,2,"If results are bad, check first"],
+   [123,2,"Choosing"],
+   [136,2,"Traps"]
   ]},
   {"file":
    "cro-aware-layout.md",
@@ -732,7 +732,7 @@
   ]},
   {"file":
    "design-system-governance.md",
-   "hash":"d07f3be933",
+   "hash":"0b5aa72951",
    "tags":[
    "components","tokens","assets","versions","arabic","colour","date",
    "systems"
@@ -752,7 +752,7 @@
   ]},
   {"file":
    "dev-handoff.md",
-   "hash":"df8fb54ad3",
+   "hash":"81e1b7ba20",
    "tags":[
    "design","tokens","text","colour","focus","sizes","spec","developer"
   ],"sections":[
@@ -787,7 +787,7 @@
   ]},
   {"file":
    "formats.md",
-   "hash":"63cab74500",
+   "hash":"b1773221e9",
    "tags":[
    "jpeg","size","file","social","avif","compression","print","webp"
   ],"sections":[
@@ -825,7 +825,7 @@
   ]},
   {"file":
    "hierarchy.md",
-   "hash":"de407a8d2e",
+   "hash":"b11b0f18d7",
    "tags":[
    "margins","grids","block","weight","brief","canvas","first","items"
   ],"sections":[
@@ -845,29 +845,28 @@
   ]},
   {"file":
    "large-format-and-objects.md",
-   "hash":"72b59e9b40",
+   "hash":"4e764f0546",
    "tags":[
    "painted","sizes","colours","words","arabic","distance","height",
    "print"
   ],"sections":[
    [1,1,"Large format and objects"],
    [5,2,"When to use"],
-   [12,2,"The method: size by sight, then check by sum"],
-   [43,2,"Resolution and vector"],
-   [51,2,"A painted object (tail fin, vehicle, shopfront)"],
-   [70,3,"The painted-object hand-off sheet"],
-   [87,2,"A hero picture made by an image tool"],
-   [94,2,"A small card and a story from the same art"],
-   [105,2,"Worked example (Sahra Air, invented)"],
-   [114,2,"Traps and decision rules"],
-   [132,2,"Choosing"]
+   [13,2,"The method: size by sight, then check by sum"],
+   [44,2,"Resolution and vector"],
+   [52,2,"A painted object (tail fin, vehicle, shopfront)"],
+   [71,3,"The painted-object hand-off sheet"],
+   [88,2,"A hero picture made by an image tool"],
+   [95,2,"A small card and a story from the same art"],
+   [106,2,"Worked example (Sahra Air, invented)"],
+   [115,2,"Traps and decision rules"],
+   [133,2,"Choosing"]
   ]},
   {"file":
    "licensing.md",
-   "hash":"caf969e048",
+   "hash":"21e16a64d0",
    "tags":[
-   "fonts","licence","arabic","terms","asset","file","image",
-   "commercially"
+   "fonts","licence","arabic","terms","file","image","asset","client"
   ],"sections":[
    [1,1,"Licensing: stock, fonts, icons, AI output"],
    [5,2,"When to use"],
@@ -875,12 +874,12 @@
    [17,2,"Pictures"],
    [28,2,"Fonts"],
    [49,2,"Icons, illustrations, music, video"],
-   [56,2,"AI output"],
-   [69,2,"Worked mini-example"],
-   [76,2,"Failure modes"],
-   [83,2,"If results are bad, check first"],
-   [91,2,"Choosing"],
-   [104,2,"Traps"]
+   [58,2,"AI output"],
+   [71,2,"Worked mini-example"],
+   [78,2,"Failure modes"],
+   [85,2,"If results are bad, check first"],
+   [93,2,"Choosing"],
+   [106,2,"Traps"]
   ]},
   {"file":
    "make-then-filter.md",
@@ -904,7 +903,7 @@
   ]},
   {"file":
    "micro-interaction.md",
-   "hash":"142056a02b",
+   "hash":"8f90313c40",
    "tags":[
    "motion","lottie","arabic","judgment","loop","move","file","page"
   ],"sections":[
@@ -925,7 +924,7 @@
   ]},
   {"file":
    "naming.md",
-   "hash":"7dbfcaac16",
+   "hash":"1a6afc1f5e",
    "tags":[
    "file","name","client","version","join","creative","export",
    "measurement"
@@ -1009,9 +1008,9 @@
   ]},
   {"file":
    "print.md",
-   "hash":"904faecfe2",
+   "hash":"a401a05126",
    "tags":[
-   "printer","print","colour","foil","days","spot","working","proof"
+   "printer","print","colour","foil","days","proof","spot","working"
   ],"sections":[
    [1,1,"Print basics"],
    [10,2,"When to use"],
@@ -1035,21 +1034,21 @@
   ]},
   {"file":
    "product-interface.md",
-   "hash":"ccefa6bbac",
+   "hash":"f47d77e723",
    "tags":[
-   "screens","product","frame","labels","shows","design","live","real"
+   "screens","product","frame","labels","shows","capture","design","live"
   ],"sections":[
    [1,1,"Product interface in design: screens, labels, figures, …"],
    [5,2,"When to use"],
    [15,2,"The rule"],
    [22,2,"Method"],
-   [57,2,"Device frames"],
-   [80,2,"Dark mode, language, region"],
-   [89,2,"Worked mini-example"],
-   [101,2,"Failure modes"],
-   [109,2,"If results are bad, check first"],
-   [115,2,"Choosing"],
-   [126,2,"Traps"]
+   [58,2,"Device frames"],
+   [81,2,"Dark mode, language, region"],
+   [90,2,"Worked mini-example"],
+   [102,2,"Failure modes"],
+   [110,2,"If results are bad, check first"],
+   [116,2,"Choosing"],
+   [127,2,"Traps"]
   ]},
   {"file":
    "register.md",
@@ -1071,9 +1070,9 @@
   ]},
   {"file":
    "responsive-layout.md",
-   "hash":"949f1305b7",
+   "hash":"4afebd4005",
    "tags":[
-   "band","layout","page","arabic","width","design","fluid","judgment"
+   "band","layout","page","arabic","width","fluid","design","judgment"
   ],"sections":[
    [1,1,"Responsive and adaptive layout"],
    [5,2,"When to use"],
@@ -1081,9 +1080,9 @@
    [24,2,"Breakpoints: set by content, then checked on devices"],
    [38,2,"Fluid grid and type"],
    [54,2,"Touch targets"],
-   [67,2,"Right-to-left layouts"],
-   [80,2,"Method for one component"],
-   [91,2,"Tools"],
+   [66,2,"Right-to-left layouts"],
+   [79,2,"Method for one component"],
+   [90,2,"Tools"],
    [106,2,"Worked example (Sahaab Skin Clinic booking page)"],
    [115,2,"Failure modes"],
    [125,2,"If results are bad, check first"],
@@ -1092,7 +1091,7 @@
   ]},
   {"file":
    "screens-at-distance.md",
-   "hash":"fa0a3993de",
+   "hash":"bd6e33bc76",
    "tags":[
    "screens","read","slide","distance","panel","seconds","sizes","text"
   ],"sections":[
@@ -1130,7 +1129,7 @@
   ]},
   {"file":
    "sector-government.md",
-   "hash":"d7b7271a92",
+   "hash":"0a50207350",
    "tags":[
    "arabic","identity","form","frameworks","entity's","file","flag",
    "follows"
@@ -1148,24 +1147,24 @@
   ]},
   {"file":
    "sector-hospitality.md",
-   "hash":"e4c14c4041",
+   "hash":"9b069c4889",
    "tags":[
    "menu","room","guest","outlets","arabic","family","bookings","dates"
   ],"sections":[
    [1,1,"Hospitality: the designer's craft"],
-   [8,2,"What the client buys"],
-   [17,2,"What great work looks like here"],
-   [32,2,"The craft rules for this pack's discipline"],
-   [78,2,"Arabic and audience"],
-   [88,2,"What goes wrong"],
-   [97,2,"Rules to check"],
-   [108,2,"Hand-offs"],
-   [118,2,"Choosing"],
-   [131,2,"Traps"]
+   [11,2,"What the client buys"],
+   [20,2,"What great work looks like here"],
+   [35,2,"The craft rules for this pack's discipline"],
+   [81,2,"Arabic and audience"],
+   [91,2,"What goes wrong"],
+   [100,2,"Rules to check"],
+   [111,2,"Hand-offs"],
+   [121,2,"Choosing"],
+   [134,2,"Traps"]
   ]},
   {"file":
    "sector-luxury.md",
-   "hash":"6b8603c8ed",
+   "hash":"d5977734fb",
    "tags":[
    "frameworks","gift","gold","luxury","ramadan","arabic","brand",
    "capsule"
@@ -1183,9 +1182,9 @@
   ]},
   {"file":
    "small-screen.md",
-   "hash":"ce5167b13e",
+   "hash":"54383b8a2f",
    "tags":[
-   "frame","first","number","text","feed","preview","products","targets"
+   "frame","first","line","number","text","feed","preview","products"
   ],"sections":[
    [1,1,"Small-screen composition"],
    [5,2,"When to use"],
@@ -1196,7 +1195,7 @@
    [60,2,"Failure modes"],
    [69,2,"If results are bad, check first"],
    [75,2,"Sourced floors and traps"],
-   [90,2,"Choosing"]
+   [91,2,"Choosing"]
   ]},
   {"file":
    "stock-look.md",
@@ -1264,7 +1263,7 @@
   ]},
   {"file":
    "text-in-images.md",
-   "hash":"1c8fdf1af8",
+   "hash":"e546726a44",
    "tags":[
    "text","line","scrim","image","size","captions","gradient",
    "photographs"
@@ -1281,9 +1280,9 @@
   ]},
   {"file":
    "tokens.md",
-   "hash":"6db53351d9",
+   "hash":"8c5a032d05",
    "tags":[
-   "colour","tokens","assets","brand","component","libraries","card",
+   "colour","tokens","assets","component","libraries","brand","card",
    "design"
   ],"sections":[
    [1,1,"Design tokens and component libraries"],
@@ -1352,7 +1351,7 @@
   ]},
   {"file":
    "visual-language.md",
-   "hash":"d56fb33c1d",
+   "hash":"46efda35a4",
    "tags":[
    "icons","read","texture","illustration","metaphor","shadow","shape",
    "light"
@@ -1361,18 +1360,18 @@
    [5,2,"When to use"],
    [14,2,"Shape language"],
    [41,2,"Iconography"],
-   [61,2,"Illustration"],
-   [81,2,"Visual metaphor"],
-   [98,2,"Texture, light, material and finish"],
-   [121,2,"Worked mini-example"],
-   [132,2,"Failure modes"],
-   [141,2,"If results are bad, check first"],
-   [147,2,"Choosing"],
-   [159,2,"Traps"]
+   [60,2,"Illustration"],
+   [80,2,"Visual metaphor"],
+   [97,2,"Texture, light, material and finish"],
+   [120,2,"Worked mini-example"],
+   [131,2,"Failure modes"],
+   [140,2,"If results are bad, check first"],
+   [146,2,"Choosing"],
+   [158,2,"Traps"]
   ]},
   {"file":
    "wcag-22-design.md",
-   "hash":"1ac71dbd89",
+   "hash":"5aa2c0763f",
    "tags":[
    "text","order","contrast","focus","pages","part","state",
    "accessibility"
@@ -1380,14 +1379,14 @@
    [1,1,"WCAG 2.2 for the designer"],
    [6,2,"When to use"],
    [16,2,"What WCAG 2.2 added that a designer owns [S1]"],
-   [38,2,"The designer's tests, in order"],
-   [80,2,"What the designer cannot settle alone"],
-   [92,2,"Tools"],
-   [101,2,"Worked example (Tharwa Advisory enquiry form)"],
-   [111,2,"Failure modes"],
-   [119,2,"If results are bad, check first"],
-   [124,2,"Choosing"],
-   [138,2,"Traps"]
+   [39,2,"The designer's tests, in order"],
+   [81,2,"What the designer cannot settle alone"],
+   [93,2,"Tools"],
+   [102,2,"Worked example (Tharwa Advisory enquiry form)"],
+   [112,2,"Failure modes"],
+   [120,2,"If results are bad, check first"],
+   [125,2,"Choosing"],
+   [139,2,"Traps"]
   ]}
  ]},
  {"dir":"library/d13","files":[
@@ -1526,7 +1525,7 @@
   ]},
   {"file":
    "free-tool-route.md",
-   "hash":"c0eae58524",
+   "hash":"4ccd4339d0",
    "tags":[
    "tool","version","files","font","scribus","done","free","inkscape"
   ],"sections":[
@@ -1544,7 +1543,7 @@
   ]},
   {"file":
    "geometric-pattern.md",
-   "hash":"26c6bf7e2f",
+   "hash":"d64df7d50c",
    "tags":[
    "pattern","repeat","star","line","constructing","texture","unit",
    "edges"
@@ -1589,7 +1588,7 @@
   ]},
   {"file":
    "illustration.md",
-   "hash":"73de84b4c5",
+   "hash":"06d1d9719f",
    "tags":[
    "line","vector","building","checks","colour","palette","rights",
    "style"
@@ -1604,7 +1603,7 @@
   ]},
   {"file":
    "image-craft.md",
-   "hash":"b3cfd8d5cd",
+   "hash":"629060a32a",
    "tags":[
    "mockup","icon","done","photograph","retouch","files","sizes",
    "illustration"
@@ -1623,21 +1622,21 @@
   ]},
   {"file":
    "index.md",
-   "hash":"5d1e500d97",
+   "hash":"6d3059201d",
    "tags":[
    "read","email","stickers","brief","craft","grids","icons","image"
   ],"sections":[
    [1,1,"Unit F1 library: image craft, layout craft, tools witho…"],
-   [8,2,"Image craft"],
-   [23,2,"Layout craft"],
-   [40,2,"Tools without Adobe"],
-   [54,2,"Playbooks and examples"]
+   [11,2,"Image craft"],
+   [26,2,"Layout craft"],
+   [43,2,"Tools without Adobe"],
+   [57,2,"Playbooks and examples"]
   ]},
   {"file":
    "layout-craft.md",
-   "hash":"09f42296ef",
+   "hash":"696addd732",
    "tags":[
-   "grid","email","done","limits","format","read","share","document"
+   "grid","done","email","limits","format","read","share","document"
   ],"sections":[
    [1,1,"Playbook: layout craft, from grid to hand-in"],
    [7,2,"Trigger"],
@@ -1667,7 +1666,7 @@
   ]},
   {"file":
    "marjan-pattern-and-mockup.md",
-   "hash":"a4dd66458b",
+   "hash":"83e959c1de",
    "tags":[
    "mockup","pattern","foil","line","repeat","gift","illustration",
    "print"
@@ -1682,9 +1681,9 @@
   ]},
   {"file":
    "mockups.md",
-   "hash":"bd53148687",
+   "hash":"2787a5c702",
    "tags":[
-   "artwork","mockups","screen","checks","perspective","print","colour",
+   "artwork","mockups","screen","perspective","print","checks","colour",
    "flat"
   ],"sections":[
    [1,1,"Mockups and product rendering"],
@@ -1697,7 +1696,7 @@
    [58,3,"Colour and finish"],
    [64,2,"Choosing"],
    [76,2,"Honesty and checks"],
-   [87,2,"Running it here"]
+   [86,2,"Running it here"]
   ]},
   {"file":
    "photo-direction.md",
@@ -1737,7 +1736,7 @@
   ]},
   {"file":
    "rimal-share-sticker-email.md",
-   "hash":"bbe78af120",
+   "hash":"07122991cf",
    "tags":[
    "sticker","email","image","share","chat","pack","passed","bytes"
   ],"sections":[
@@ -1810,7 +1809,7 @@
   ]},
   {"file":
    "tools-canva-depth.md",
-   "hash":"64a31cb336",
+   "hash":"a49a0e0818",
    "tags":[
    "brand","canva","fonts","template","colours","plans","templates",
    "tools"
@@ -1825,19 +1824,19 @@
   ]},
   {"file":
    "tools-figma-depth.md",
-   "hash":"d352891b6a",
+   "hash":"1fd2f26b8c",
    "tags":[
-   "mode","components","variables","figma","auto","layout","plans",
+   "mode","components","figma","variables","auto","layout","plans",
    "tokens"
   ],"sections":[
    [1,1,"Figma depth: variables, auto layout, components and han…"],
    [11,2,"When to use"],
-   [18,2,"Plans"],
-   [29,2,"Variables"],
-   [55,2,"Auto layout"],
-   [70,2,"Components"],
-   [80,2,"Hand-off"],
-   [89,2,"Choosing"]
+   [20,2,"Plans"],
+   [31,2,"Variables"],
+   [57,2,"Auto layout"],
+   [72,2,"Components"],
+   [82,2,"Hand-off"],
+   [91,2,"Choosing"]
   ]},
   {"file":
    "tools-fontforge.md",
@@ -1992,18 +1991,19 @@
   ]},
   {"file":
    "stand-design.md",
-   "hash":"9ab01ce807",
+   "hash":"dc80fe5a2d",
    "tags":[
-   "print","stand","graphics","planning","read","show","approvals","rule"
+   "print","stand","graphics","planning","read","show","approvals",
+   "brief"
   ],"sections":[
    [1,1,"Exhibition stand design"],
    [15,2,"The brief"],
-   [31,2,"Plan"],
-   [49,2,"Graphics"],
-   [62,2,"Hand-off"],
-   [72,2,"Ran here"],
-   [79,2,"Choosing"],
-   [90,2,"Quality gate"]
+   [32,2,"Plan"],
+   [50,2,"Graphics"],
+   [63,2,"Hand-off"],
+   [73,2,"Ran here"],
+   [80,2,"Choosing"],
+   [91,2,"Quality gate"]
   ]},
   {"file":
    "waha-clinic-wayfinding.md",
@@ -2084,9 +2084,9 @@
   ]},
   {"file":
    "brief-to-handin.md",
-   "hash":"1b65593107",
+   "hash":"df61f19466",
    "tags":[
-   "done","format","image","sign","store","brief","design","files"
+   "format","done","files","image","sign","store","brief","design"
   ],"sections":[
    [1,1,"Playbook: from an open brief to a hand-in with a reason"],
    [5,2,"Trigger"],
@@ -2159,19 +2159,19 @@
   ]},
   {"file":
    "store-screenshots.md",
-   "hash":"ed389c1638",
+   "hash":"a3e01aeb88",
    "tags":[
-   "sizes","screens","arabic","screenshots","text","apple","listing",
+   "sizes","screens","screenshots","text","arabic","listings","apple",
    "google"
   ],"sections":[
    [1,1,"App store screenshots: sizes, layouts and rules"],
-   [15,2,"Sizes"],
-   [36,2,"Layouts"],
-   [61,2,"Arabic and listing language"],
-   [73,2,"Ran here"],
-   [80,2,"Worked example (invented)"],
-   [89,2,"Choosing"],
-   [99,2,"Quality gate"]
+   [17,2,"Sizes"],
+   [38,2,"Layouts"],
+   [63,2,"Arabic and listing language"],
+   [75,2,"Ran here"],
+   [82,2,"Worked example (invented)"],
+   [91,2,"Choosing"],
+   [101,2,"Quality gate"]
   ]},
   {"file":
    "uae-print-and-sign-market.md",
@@ -2205,7 +2205,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "ai-images.md",
-   "hash":"358c194585",
+   "hash":"8fddf63e22",
    "tags":[
    "image","picture","text","generation","prompts","label","real","tools"
   ],"sections":[
@@ -2225,10 +2225,9 @@
   ]},
   {"file":
    "art-direction-and-junior-review.md",
-   "hash":"e5121dd740",
+   "hash":"24db998396",
    "tags":[
-   "work","review","direction","arabic","brief","layers","note",
-   "director"
+   "work","review","direction","arabic","brief","layers","note","first"
   ],"sections":[
    [1,1,"Playbook: art direction and review of junior work"],
    [5,2,"Trigger"],
@@ -2238,11 +2237,11 @@
    [70,2,"Recurring faults and the fix [judgment]"],
    [82,2,"Developing the maker"],
    [95,2,"Escalate"],
-   [102,2,"Worked example (Daleel Home Care banners)"],
-   [117,2,"Failure modes"],
-   [125,2,"Effort"],
-   [129,2,"Choosing"],
-   [143,2,"Traps"]
+   [101,2,"Worked example (Daleel Home Care banners)"],
+   [116,2,"Failure modes"],
+   [124,2,"Effort"],
+   [128,2,"Choosing"],
+   [142,2,"Traps"]
   ]},
   {"file":
    "assess-new-client.md",
@@ -2267,9 +2266,9 @@
   ]},
   {"file":
    "banners.md",
-   "hash":"a80fb6973b",
+   "hash":"a314a2214b",
    "tags":[
-   "sizes","animated","read","networks","display","page","file","html5"
+   "sizes","animated","read","networks","display","file","page","small"
   ],"sections":[
    [1,1,"Playbook: display banner set, static and animated"],
    [6,2,"Trigger"],
@@ -2280,9 +2279,9 @@
    [75,2,"Quality gate"],
    [81,2,"Output"],
    [86,2,"Failure modes"],
-   [93,2,"Effort"],
-   [97,2,"Choosing"],
-   [108,2,"Traps"]
+   [94,2,"Effort"],
+   [98,2,"Choosing"],
+   [109,2,"Traps"]
   ]},
   {"file":
    "bilingual.md",
@@ -2324,29 +2323,28 @@
   ]},
   {"file":
    "deliver-and-check-a-video.md",
-   "hash":"48fb26d2eb",
+   "hash":"6427789088",
    "tags":[
-   "check","files","inputs","item","pack","cost","creative-director",
-   "failed"
+   "check","files","inputs","item","pack","video","arabic","caption"
   ],"sections":[
    [1,1,"Playbook: deliver and check a video"],
-   [5,2,"Trigger"],
-   [10,2,"Inputs"],
-   [17,2,"Steps"],
-   [50,2,"Decision points"],
-   [60,2,"Quality gate"],
-   [66,2,"Output"],
-   [70,2,"Failure modes"],
-   [77,2,"Effort"],
-   [81,2,"Choosing"],
-   [93,2,"Traps"]
+   [9,2,"Trigger"],
+   [14,2,"Inputs"],
+   [21,2,"Steps"],
+   [54,2,"Decision points"],
+   [64,2,"Quality gate"],
+   [70,2,"Output"],
+   [74,2,"Failure modes"],
+   [81,2,"Effort"],
+   [85,2,"Choosing"],
+   [97,2,"Traps"]
   ]},
   {"file":
    "export-handoff.md",
-   "hash":"1461c948ce",
+   "hash":"3591c0ff5c",
    "tags":[
-   "file","export","manifest","framework","size","check","director",
-   "every"
+   "file","export","manifest","framework","size","source","check",
+   "director"
   ],"sections":[
    [1,1,"Playbook: export, name and hand off"],
    [5,2,"Trigger"],
@@ -2361,7 +2359,7 @@
   ]},
   {"file":
    "flows-and-wireframes.md",
-   "hash":"6e9ae144b6",
+   "hash":"e38e122c8e",
    "tags":[
    "flow","screens","wireframe","action","done","form","phone","booking"
   ],"sections":[
@@ -2438,7 +2436,7 @@
   ]},
   {"file":
    "paid-ads.md",
-   "hash":"5380d65ae8",
+   "hash":"c8f32ea547",
    "tags":[
    "placement","count","offer","test","variant","creative","changed",
    "platform"
@@ -2479,22 +2477,22 @@
   ]},
   {"file":
    "plan-a-media-piece.md",
-   "hash":"b3b7613c83",
+   "hash":"0551d0a9af",
    "tags":[
    "plan","review","check","still","production-plan","arabic","done",
    "film-producer"
   ],"sections":[
    [1,1,"Playbook: review a media plan for a still piece"],
-   [9,2,"Trigger"],
-   [14,2,"Inputs"],
-   [19,2,"Steps"],
-   [27,2,"Decision points"],
-   [31,2,"Quality gate"],
-   [35,2,"Output"],
-   [39,2,"Failure modes"],
-   [43,2,"Effort"],
-   [47,2,"Choosing"],
-   [58,2,"Traps"]
+   [12,2,"Trigger"],
+   [17,2,"Inputs"],
+   [22,2,"Steps"],
+   [30,2,"Decision points"],
+   [34,2,"Quality gate"],
+   [38,2,"Output"],
+   [42,2,"Failure modes"],
+   [46,2,"Effort"],
+   [50,2,"Choosing"],
+   [61,2,"Traps"]
   ]},
   {"file":
    "prepare-print-files.md",
@@ -2518,7 +2516,7 @@
   ]},
   {"file":
    "present-and-defend-design.md",
-   "hash":"a946991ffc",
+   "hash":"b6b5ed5db4",
    "tags":[
    "brief","test","client's","logo","change","decision","show","evidence"
   ],"sections":[
@@ -2540,7 +2538,7 @@
   ]},
   {"file":
    "press-and-screen-on-site.md",
-   "hash":"2ef6e30659",
+   "hash":"20c57633e2",
    "tags":[
    "proof","colour","check","sheet","screen","stock","press","read"
   ],"sections":[
@@ -2561,7 +2559,7 @@
   ]},
   {"file":
    "release-unsigned-work.md",
-   "hash":"38549454a6",
+   "hash":"4795b0b62a",
    "tags":[
    "drafts","done","files","named","final","signed","claims","name"
   ],"sections":[
@@ -2581,25 +2579,25 @@
   ]},
   {"file":
    "scope-and-estimate-design.md",
-   "hash":"ac0d88c6de",
+   "hash":"08f8981a5b",
    "tags":[
-   "hours","check","tasks","work","arabic","rounds","days","review"
+   "hours","check","tasks","work","arabic","client","rounds","days"
   ],"sections":[
    [1,1,"Playbook: scope, estimate and phase design work"],
-   [10,2,"Trigger"],
-   [19,2,"Inputs"],
-   [25,2,"Method"],
-   [79,2,"Decisions and rules"],
-   [92,2,"Effort levels for the agent"],
-   [97,2,"Reconcile with the table"],
-   [107,2,"Scope floor"],
-   [127,2,"Output"],
-   [133,2,"Worked example (Rimal Roastery Ramadan set)"],
-   [167,2,"Worked example: a hard cap (Sidr Honey, invented)"],
-   [210,2,"Failure modes"],
-   [219,2,"If results are bad, check first"],
-   [224,2,"Choosing"],
-   [235,2,"Traps"]
+   [13,2,"Trigger"],
+   [22,2,"Inputs"],
+   [28,2,"Method"],
+   [83,2,"Decisions and rules"],
+   [96,2,"Effort levels for the agent"],
+   [101,2,"Reconcile with the table"],
+   [111,2,"Scope floor"],
+   [131,2,"Output"],
+   [137,2,"Worked example (Rimal Roastery Ramadan set)"],
+   [171,2,"Worked example: a hard cap (Sidr Honey, invented)"],
+   [213,2,"Failure modes"],
+   [222,2,"If results are bad, check first"],
+   [227,2,"Choosing"],
+   [238,2,"Traps"]
   ]},
   {"file":
    "self-check.md",
@@ -2657,7 +2655,7 @@
   ]},
   {"file":
    "social-carousel.md",
-   "hash":"45166265b5",
+   "hash":"7328206bbb",
    "tags":[
    "slide","carousel","done","post","steps","idea","checks","frames"
   ],"sections":[
@@ -2676,9 +2674,9 @@
   ]},
   {"file":
    "template-system.md",
-   "hash":"e7569b7efd",
+   "hash":"42accdd9b1",
    "tags":[
-   "fields","master","copy","files","template","owner","templates","work"
+   "fields","master","copy","template","files","owner","work","assets"
   ],"sections":[
    [1,1,"Playbook: brand template system"],
    [5,2,"Trigger"],
@@ -2715,7 +2713,7 @@
   ]},
   {"file":
    "web-brand-assets-and-icons.md",
-   "hash":"a946697cce",
+   "hash":"1040bf9701",
    "tags":[
    "icons","marks","files","arabic","logo","maskable","image","list"
   ],"sections":[

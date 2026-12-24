@@ -6,8 +6,9 @@ ask, a landscape version of a vertical master, a wall screen.
 ## The rule (owner, LEDGER 4dc, 5ay)
 Every piece is made at the best upload size of the network it goes
 to, from `packages/delivery-profiles`: no lower and no higher. Films
-are 1080p or 720p only, never 4K. A still may be larger when print or
-a crop needs it. LinkedIn, Instagram, TikTok and the rest compress an
+are 1080p or 720p only, never 4K. A still is 2K at most for screens and
+social; 4K only for print or a crop that truly needs it, reason on the job.
+LinkedIn, Instagram, TikTok and the rest compress an
 upload back down, so 4K there is money spent for nothing.
 
 ## Best upload size, read 2026-12-11 from the profiles
@@ -19,18 +20,17 @@ upload back down, so 4K there is money spent for nothing.
 - A wall, mall or cinema screen: the operator's own pixel size, asked
   for in writing; the profile row says "confirm with the operator".
 
-## What counts as a written request
-For a 4K still only: a line in the signed brief, an email or a message
-the client sent, quoted on the sheet with its date and sender role. A
-phone call, "perfect on the big wall" and "make it look premium" are
-not a spec.
+## What counts as a reason for 4K
+For a 4K still only: a print size, or a crop that truly needs the pixels,
+written on the job. A request for 4K on a screen, a phone call, "perfect
+on the big wall" and "make it look premium" are not reasons.
 
 ## The 4K line
 - A 4K film is not made (5ay). An ask for one goes back to the
   Account Manager with the answer: the film is delivered at 1080p. No
   4K video line is costed.
-- 4K applies to stills only, where Nano Banana 3 lists 4K (USD 0.133
-  an image on fal); the coverage ratios and the 0.9 apply as on any
+- 4K applies to stills for print only, where Nano Banana 3 lists 4K (USD
+  0.133 an image on fal); the coverage ratios and the 0.9 apply as on any
   film.
 
 Worked, a 30-second film (storyboard: three hero, one people, two
@@ -56,8 +56,8 @@ master needs a model to extend the picture sideways.
   and name the Account Manager who will confirm the host's price.
 
 ## Still pictures
-A still is Nano Banana 3 through fal, priced at 4K on the card (USD
-0.133). A still at another size is priced by the same rule, tagged.
+A still is Nano Banana 3 through fal, priced at 2K on the card (USD
+0.059). A still at another size is priced by the same rule, tagged.
 
 ## Failure modes
 - Pricing 4K from a phone call, then discovering no written line.

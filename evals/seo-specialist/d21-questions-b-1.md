@@ -86,7 +86,7 @@ File: seo-specialist/frameworks/executive-seo-communication.md
 ### Q11 (selection)
 A board meets after a traffic drop. What goes in the note?
 
-Expected: Known, unknown, cost range, decisions needed and next review date;
+Expected: Known, unknown, effort range, decisions needed and next review date;
   facts same day, no adjectives.
 
 File: seo-specialist/frameworks/executive-seo-communication.md

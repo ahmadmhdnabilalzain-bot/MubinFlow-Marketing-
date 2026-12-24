@@ -1,5 +1,9 @@
 # Inputs the agent needs
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read first. An agent cannot hear a file or watch it move. Every
 judgement rests on data someone or something supplied. Done when each
 decision you are about to make has its input in hand or a written
@@ -7,8 +11,8 @@ decision you are about to make has its input in hand or a written
 
 ## What a frame gives and does not give
 
-An agent can look at a sampled frame as a still picture: framing,
-exposure, focus, what is in shot, whether text is present and where.
+No agent looks at frames cut from a video (4ox). Framing, exposure,
+focus and text are read from the Gemini watching note and code figures.
 It cannot judge motion, sound, tone of voice or lip sync. Those are
 confirmed by the viewer's report (input 14) when one is given and sure
 about that item, otherwise by a measured check: write `viewer-or-check` at the
@@ -29,8 +33,9 @@ those two only.
   and the disagreement is written in the check report.
 - `viewer-or-check` is defined here once: the item is confirmed by the
   viewer's report when one is given and sure, otherwise held for machine
-  check. The viewer is `viewer-frames`, an automated read of sampled frames
-  reporting frame ids; never a person. "Sure" means at or above the confidence
+  check. The viewer's report is the written watching
+  note where a watch was allowed; never a person, and never frames read
+  by a Claude agent (4ox). "Sure" means at or above the confidence
   threshold the host sets for the viewer; below it the item is held. Elsewhere
   in the pack the marker points back here. The check report's statuses are
   `pass`, `fail`, `not checked: <input>`, `viewer confirmed`,
@@ -53,8 +58,9 @@ or `not checked`.
 
 1. **Timed transcript with speakers**: every word with in and out
    time, speaker label, confidence per line.
-2. **Sampled frames**: one per shot, plus first and last frame of each
-   shot and one every 2 seconds in shots over 6 seconds. [judgment]
+2. **Code measures and the watching note**: cuts, rate, size, loudness,
+   black or frozen parts and caption times. No Claude agent reads frames
+   of a video (4ox); only a cropped still of each on-screen Arabic caption.
 3. **Shot boundaries**: cut times from a detector, with its score.
 4. **Loudness per clip**: integrated loudness (LUFS), true peak (dBTP),
    loudness range (LU), measured to ITU-R BS.1770 with the gating of

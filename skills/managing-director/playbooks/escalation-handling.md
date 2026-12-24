@@ -195,14 +195,13 @@ scheduled item and will send you the revised plan today."
 Follow-up: "The post is unpublished (11:20). Fourteen items
 re-checked; five changed. Posting after sunset only until Eid."
 
-Case B: Dubai gym prospect sent an offer of AED 4,000 per period where the
-owner's price is AED 6,200.
+Case B: Dubai gym prospect sent an offer of a fee per period that the
+owner never set (no price is set yet, 5ca).
 1. Write the same day: "This is the managing director. The
-   offer you received was our mistake. The price for that scope is
-   AED 6,200 per period. I can offer the same scope with fewer
-   languages on a new sheet, or the full scope at AED 6,200."
+   offer you received was our mistake. No price for that scope is
+   set yet; you will see it before paying anything."
 2. Never say "the agent had no authority".
-3. Note: both options in writing, valid seven days. Agent's limit
+3. Note: the correction in writing. Agent's limit
    reset; thirty days of its offers read, two others checked clean.
 
 ### Release level and the 30-day look-back

@@ -1,6 +1,11 @@
 # The final check
 
 Verified: 2026-12-14 (ITU BT.1702-3 text, EBU R 95 and the YouTube page
+
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 re-read: S17661, S17656, S17650)
 
 Read before any edit goes to sign-off. Output: a check report
@@ -20,12 +25,14 @@ starting points [judgment] unless a source is cited.
 1. **Automated, from numbers** (cheapest, run first): 7, 9, 12, 11, 14,
    13, 10, 15, 16, 17, 18, 27, 28, 19 (string compare), 2, 3, 8, 24, 23,
    30, 31, 33, 34.
-2. **From sampled frames** (the agent looks at stills): 1, 4, 5, 6, 20,
+2. **From code measures and the watching note** (no Claude agent reads
+   frames of a video (4ox); only a cropped still of each on-screen
+   Arabic caption): 1, 4, 5, 6, 20,
    21, 25, 32.
 3. **Needs the viewer's report or a measured check** (ears, moving
    picture, `viewer-or-check`): 29, the sync of 25, the final file in
    24, and any such item above. The viewer is `viewer-frames`, an
-   automated read of sampled frames, never a person; no one is asked to
+   written watching note, never a person; no one is asked to
    watch or listen. Always `automated check` (OCR read-back
    and shaping by `arabic-check`, the three readers of `reader-panel`):
    the Arabic lettering in 21, the sense of 22 and 26 (law, through the creative
@@ -122,7 +129,7 @@ never delivered.
     screen for the time needed, and no claim exceeds the approved copy;
     a regulator's approval, where required, is on file.
 23. **Consent and licence ids**: every identifiable person, location,
-    music track, font and stock clip has an id on the delivery sheet.
+    music track and font has an id on the delivery sheet.
 24. **Flashing**: ITU guidance treats a sequence as harmful when over
     three flashes occur in any second and the flashing areas together
     cover over 25 per cent of the screen (re-read in BT.1702-3, 11/2023:

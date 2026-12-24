@@ -926,6 +926,19 @@
           "to": "I'm gonna bring in my mouse and press on any of those apps and it will be like a walk in, like it's zooming in inside the screen"
         }
       ]
+    },
+    {
+      "date": "2026-12-24",
+      "by": "MubinFlow owner",
+      "said": "keep all screens in english in terms of app screenshot",
+      "changes": [
+        {
+          "kind": "brand",
+          "action": "change",
+          "name": "guidelines",
+          "to": "All app screens shown on the product pages are in English, on the Arabic pages too (LEDGER 5ci). This says nothing about which languages the Brokers app is offered in."
+        }
+      ]
     }
   ],
   "spend": {
@@ -1999,7 +2012,8 @@
       "handover",
       "chat",
       "specified",
-      "specification"
+      "specification",
+      "method statement"
     ]
   },
   "productFacts": {
@@ -2010,20 +2024,32 @@
           "file": "apps/web/src/server/job-change.ts:1; apps/web/src/messages/en.json:10"
         },
         {
-          "fact": "The month's posts and films are made, shown to you and approved in the app, one touch to approve or a comment to say no.",
-          "file": "apps/web/src/messages/en.json:390"
+          "fact": "Social posts: you receive the month's posts and films in the app, approve each with one touch or say no with a comment; it then goes back to the maker and a new version comes, and one round of changes per social post is included.",
+          "file": "apps/web/src/messages/en.json (me.waiting.lead, me.piece.withMaker); packages/engine/src/marketing/revisions.ts:13"
         },
         {
-          "fact": "Nothing is posted that you have not approved.",
-          "file": "apps/web/src/messages/en.json:671; packages/piece-post/src/post.ts:14"
+          "fact": "Approved posts are published to the accounts you connect, and nothing is posted that you have not approved; each version you were shown and each approval stays on your record.",
+          "file": "apps/web/src/messages/en.json (me.connect.posts, me.waiting.version); packages/piece-post/src/post.ts:14"
         },
         {
-          "fact": "Each version you were shown and each approval stays on your record.",
-          "file": "apps/web/src/messages/en.json (me.waiting.version, me.job.approve.done)"
+          "fact": "Ads: you receive an ads plan for each platform and the ads; nothing is spent until you approve it; you approve each ad or ask for a change and a new version shows; a monthly page shows what each platform reports as spent and as results.",
+          "file": "apps/web/src/messages/en.json (me.adsPreview, me.adsFigures)"
         },
         {
-          "fact": "It does social posts, ads, the website, search (SEO and GEO), and logo and identity.",
-          "file": "apps/web/src/messages/en.json (services); signed brief v11"
+          "fact": "Website: it is built and tested on phones and computers, shown to you on a private link where you ask for changes, then set up in your own Cloudflare account; it comes in English and Arabic.",
+          "file": "apps/web/src/messages/en.json (me.jobProgress, me.launch.access, support.faq.languages)"
+        },
+        {
+          "fact": "Logo and identity: you receive logo ideas to pick from, can ask for one more set and for changes, then download the files: logo, business cards, email signature and stamp.",
+          "file": "org/client-arabic/held.json (app-logo)"
+        },
+        {
+          "fact": "Search (SEO and GEO): your pages are checked and you receive the findings with a fix for each, keyword themes and content briefs.",
+          "file": "org/client-arabic/held.json (search)"
+        },
+        {
+          "fact": "It works without a full team of your own, and one marketing manager can run it.",
+          "file": "signed brief v11"
         }
       ],
       "never": [
@@ -2031,7 +2057,55 @@
         "costs",
         "price",
         "prices",
-        "AED"
+        "AED",
+        "is enough",
+        "replace",
+        "replaces",
+        "live",
+        "free"
+      ]
+    },
+    "MubinFlow - Insurance Brokers": {
+      "say": [
+        {
+          "fact": "Online sale is for individuals and families: they can buy online; a company starts a quote from a vehicle list, staff census or site schedule.",
+          "file": "docs/briefs/site-v3-client/insurance-brokers.md"
+        },
+        {
+          "fact": "It keeps a full audit trail, client consent on every channel, and hides money amounts with one click.",
+          "file": "docs/briefs/site-v3-client/insurance-brokers.md (A back office that ties out)"
+        },
+        {
+          "fact": "Book a demo on the site form: it runs on your own lines of business, and the form opens with MubinFlow - Insurance Brokers already chosen.",
+          "file": "claude/w-walk-in tools/lib/site-cta.mjs, site-build/pages/client/contact.js"
+        }
+      ],
+      "never": [
+        "Arabic",
+        "English",
+        "language",
+        "languages",
+        "walkthrough",
+        "live"
+      ]
+    },
+    "MubinFlow - Projects": {
+      "say": [
+        {
+          "fact": "Each client has its own copy, hosted in the UAE with a provider agreed with them and never shared with another client.",
+          "file": "docs/briefs/site-v3-client/projects.md:130-131"
+        },
+        {
+          "fact": "Book a walkthrough: the site form opens with MubinFlow - Projects already chosen.",
+          "file": "docs/briefs/site-v3-client/projects.md:148-151"
+        },
+        {
+          "fact": "The main contractor submits drawings and new revisions, for itself and its subcontractors; the consultant reviews one queue with due dates, then decides, signs and stamps; the developer sees progress and what is holding it up.",
+          "file": "docs/briefs/site-v3-client/projects.md:28 and views"
+        }
+      ],
+      "never": [
+        "live"
       ]
     }
   },
@@ -2052,5 +2126,63 @@
       ],
       "text": "Screens: those chosen on record, from which a stranger says what each product does; a panel may show two views in turn, each whole or nearly whole. Motion: say what the visitor can do and what moves at rest, on hover, on press, on scroll, on a phone, with reduced motion and by keyboard. Pressing a panel walks in through its screen to that product's page, with a way back; the card's scroll that turns the leaves stays as the second way in. Depth: live 3D with the light baked in advance, and a lighter version for weak phones."
     }
+  ],
+  "textEdits": [
+    {
+      "applied": "2026-12-24",
+      "page": "Projects",
+      "from": "Samples and method statements wait",
+      "to": "Samples wait",
+      "why": "not producible today: the document kinds are material submittal and shop drawing only (project.management packages/contracts/src/document-control/submittals.ts, and its API test); the owner's document names method statements as planned, not done. Lead's order, 2026-12-24"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Projects",
+      "from": "drawings, samples and method statements in one queue",
+      "to": "drawings and samples in one queue",
+      "why": "not producible today: the document kinds are material submittal and shop drawing only (project.management packages/contracts/src/document-control/submittals.ts, and its API test); the owner's document names method statements as planned, not done. Lead's order, 2026-12-24"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Insurance Brokers",
+      "from": "Set that against this. Client records, renewal reminders, quotations from several insurers, premiums, commissions and claims, in one system for UAE insurance brokers.",
+      "to": "MubinFlow - Insurance Brokers keeps client records, renewal reminders, quotations from several insurers, premiums, commissions and claims in one system for UAE insurance brokers.",
+      "why": "lead's order after reading the rewrite, 2026-12-24"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Insurance Brokers",
+      "from": " With us, you approve every piece of work and see what was done and its cost.",
+      "to": "",
+      "why": "lead's order after reading the rewrite, 2026-12-24: that line belongs to our own services, not to a brokerage demo"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Projects",
+      "from": "leaving them to sit apart",
+      "to": "leaving them in separate places",
+      "why": "lead's order after reading the rewrite, 2026-12-24"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Insurance Brokers",
+      "from": "Our team answers every request, and the walkthrough",
+      "to": "The walkthrough",
+      "why": "no file shows that every request is answered; the words came from a review note handed to the writer, 2026-12-24"
+    },
+    {
+      "applied": "2026-12-24",
+      "page": "Marketing",
+      "from": "A rejected post goes back to its maker and a new version comes to you.",
+      "to": "A rejected post goes back to its maker and a new version comes to you; one round of changes per social post is included.",
+      "why": "lead's order, 2026-12-24: the same promise with no price word; the writer left the limit out"
+    }
+  ],
+  "reviewDecided": [
+    "The pages name no language for Insurance Brokers until the owner answers.",
+    "A social post: \"one round of changes per social post is included\"; no page says \"free\".",
+    "Insurance Brokers calls the meeting a \"demo\"; Projects calls it a \"walkthrough\".",
+    "Online purchase is for individuals and families only; companies start a quote.",
+    "No page says that a team answers every request: no file shows it."
   ]
 }

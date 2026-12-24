@@ -41,8 +41,9 @@ the creator can start without a call.
    whether raw files are included. Done when each right is yes or no.
 4. **Edits and re-use.** Only the client's editor may cut, crop,
    caption or re-voice a creator's or freelancer's footage, and only
-   within the usage rights agreed; no change of meaning, no new
-   voice or AI likeness of the creator without written consent. The
+   within the usage rights agreed; no change of meaning, no clone of the
+   creator's voice, and no AI likeness without written
+  consent. The
    brief carries the line: "The client may edit this footage for the
    agreed uses; the creator consents to those edits." [judgment]
 5. **Client approval before posting.** The client approves the draft in
@@ -72,7 +73,7 @@ writing; the
   or waived, according to law-firm commentary; the maker keeps the
   right to be credited and against distortion even after a licence.
   Confirm with counsel. [unverified]
-- Music, fonts, stock clips and logos inside the video carry their
+- Music, fonts and logos inside the video carry their
   own rights; the creator's warranty must cover them.
 
 ## Decision points

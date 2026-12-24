@@ -53,9 +53,8 @@ is the layout system the designer hands over.
 
 ## Touch targets
 
-- WCAG 2.2 floor: 24 x 24 CSS px, or a 24 px circle that touches no
-  other target (2.5.8, AA) [S95]. Enhanced: 44 x 44 px (2.5.5, AAA)
-  [S94].
+- WCAG 2.2 AA asks less than we do (2.5.8) [S95]; our line is its enhanced
+  44 x 44 px (2.5.5, AAA) [S94], 48 for the main action.
 - Design to 44 x 44 px for anything a thumb taps (judgment, matching
   the AAA text); Apple's guidance is 44 points and Material's is
   48 dp [unverified: pages need a script to read].
@@ -90,14 +89,15 @@ is the layout system the designer hands over.
 
 ## Tools
 
-- Figma: auto layout, constraints, variables for breakpoints, and
-  frames per band; variables work on all plans, publishing them to a
-  team library needs Professional or above [S101]. Component
+- Figma (the client's own; we hold no connection): auto layout, constraints,
+  variables for breakpoints, and frames per band; variables work on all plans,
+  publishing them to a team library needs Professional or above [S101].
+  Component
   variants hold the band changes.
 - Canva: no real breakpoints; make one template per ratio
   (`template-system.md`). Do not claim responsive behaviour in Canva.
-- The agent: writes the table and the frames' specification; a builder
-  runs the design tool; `site_look` (view `mobile`) reads
+- The agent: writes the table and the frames' specification; the site
+  build follows it; `site_look` (view `mobile`) reads
   a live page at phone width and reports weight, load and layout facts.
 - Not available: a real-device lab. Use `site_look` at phone, tablet
   and desktop widths and `packages/site-judge`; say the real-device

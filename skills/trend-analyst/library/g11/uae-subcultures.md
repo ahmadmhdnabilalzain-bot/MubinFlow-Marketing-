@@ -35,11 +35,10 @@ and on live listening, not a fact about "the UAE" [judgment].
 4. Gaming and esports: console and mobile, creators, local events.
 5. Modest and local fashion: abaya and kandura design, local labels,
    perfumes and oud. Traditional dress is identity, not costume.
-6. Heritage and desert: falconry, camel culture, majlis, Al Sadu
-   weaving. UNESCO lists majlis, falconry, Arabic coffee, Al Sadu,
-   Al-Ayyala and Arabic kohl for the UAE [S6600]. Insiders: Emiratis
-   and long-term residents; outsiders who borrow it look like
-   tourists.
+6. Heritage and desert: falconry, camel culture, majlis, Al Sadu weaving.
+   UNESCO lists majlis, falconry, Arabic coffee, Al Sadu, Al-Ayyala and Arabic
+   kohl for the UAE [S6600] [unverified]. Insiders: Emiratis and long-term
+   residents; outsiders who borrow it look like tourists.
 7. Resident community scenes: cricket and football leagues,
    language-community groups, nationality-led food and music
    scenes. These carry large audiences with their own platforms.

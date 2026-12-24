@@ -167,3 +167,110 @@ Each entry: file, line, what it said, what it says now, why.
 
 - `skills/logo-designer/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+## Page reading reading-7 (rows refreshed)
+
+Line numbers are those of the text as read.
+
+- skills/logo-designer/examples/hasad-challenge.md L65: was "Plan: draw on the
+  module,"; now "Plan, once a new order is paid: draw on the module,". Why:
+  full price paid before any concept or work.
+- skills/logo-designer/examples/hasad-challenge.md L68: was "220 mm seen from 3
+  m. Offered as a new route, a new order paid first."; now "220 mm seen from 3
+  m. It is offered to the client as a new route.". Why: full price paid before
+  any concept or work.
+- skills/logo-designer/examples/hasad-challenge.md L29: was "> Three. For
+  10:00, I will prepare the print file so the name is final > in both
+  script..."; now "> Three. For 10:00, your logo files carry the name final in
+  both > scripts, sized to a...". Why: logo service has no packaging; full
+  price before any work.
+- skills/logo-designer/examples/tamar-logo-routes.md L69: was "- Chosen: none
+  yet."; now "- Recommended: Date and loaf, shown first; it holds in one colour
+  and at small sizes, w...". Why: five routes shown with the recommendation
+  first (logo SKILL L55, pre-handoff L27).
+- skills/logo-designer/frameworks/arabic-latin-matching.md L86: was "so its
+  stem went to 11 units."; now "so its stem went to 11.5 units (within 5 per
+  cent of the Latin).". Why: pages must not contradict each other (minor).
+- skills/logo-designer/library/j6/fees.md L37: was "- A pitch: free pitching is
+  a business decision, not a design one; the Creative Directo..."; now "- A
+  pitch: no unpaid concept work; the full price is paid before any concept.".
+  Why: full price before any concept; nothing to owner but the listed cases.
+- skills/logo-designer/library/j6/refresh-or-replace.md L25: was "5. Fashion,
+  boredom or a new manager: not a reason; decline. An audit alone is not a
+  se..."; now "5. Fashion, boredom or a new manager: advise against a redraw
+  and offer a variant; take...". Why: never refuse a client outright, offer a
+  way.
+- skills/logo-designer/library/j6/refresh-or-replace.md L80: was "decline the
+  redraw and say why."; now "say why a redraw loses recognition and offer a
+  variant; take the order if they still wa...". Why: never refuse a client
+  outright, offer a way.
+- skills/logo-designer/library/j6/responsive-families.md L43: was "2. Stacked
+  to compact: drop the tagline and the secondary name; keep the symbol and
+  one..."; now "2. Stacked to compact: drop the tagline; keep the symbol and
+  both names, or the symbol...". Why: languages: none dropped / internal
+  contradiction.
+- skills/logo-designer/library/j6/run-a-refresh-audit.md L12: was "([refresh or
+  replace](refresh-or-replace.md)); refuse reason 5."; now "([refresh or
+  replace](refresh-or-replace.md)); for reason 5, advise against and offer
+  a...". Why: never refuse a client outright, offer a way.
+- skills/logo-designer/library/j6/run-a-refresh-audit.md L27: was "- One
+  reason, in one line; reason 5 is never accepted as a brief."; now "- One
+  reason, in one line; reason 5 is named to the client with the advice.". Why:
+  never refuse a client outright, offer a way.
+- skills/logo-designer/library/j6/semiotics.md L43: was "codes for different
+  readers; test with the real reader, not the room [judgment]."; now "codes for
+  different readers; test with automated readers prompted as that audience,
+  not...". Why: no person waited for, contacting real people.
+- skills/logo-designer/library/j6/variants-by-background.md L58: was "-
+  Photograph grounds: place the mark on a calm area, or on a plain panel; never
+  over a..."; now "- Photograph grounds: place the mark on a calm area in the
+  white or one-colour variant;...". Why: no floating plate behind text over a
+  picture.
+- skills/logo-designer/library/j6/variants-by-background.md L83: was "- Panel
+  behind a full-colour mark: fits photographs and mid grounds; a crude fix,
+  loses..."; now "- White or one-colour variant: fits photographs and mid
+  grounds; no floating plate behi...". Why: no floating plate behind text over
+  a picture.
+- skills/logo-designer/library/j7/mockups.md L35: was "- A free mock-up set
+  from a site: read its licence before use; many forbid use in clien..."; now
+  "- No downloaded mock-up set: a ready-made scene is a stock picture and a
+  template (4sg)...". Why: no stock photographs; designs made for the client.
+- skills/logo-designer/library/j7/naming-and-tagline-lockups.md L31: was "7.
+  Say it over a phone line: if it needs spelling twice, record that."; now "7.
+  The client says it over a phone line (their step): if it needs spelling
+  twice, recor...". Why: nobody of ours phones; no person waited for.
+- skills/logo-designer/library/j7/playbook-set-type-and-colour.md L21: was
+  "Done when the choice states why and what it costs."; now "Done when the
+  choice states why and what it takes.". Why: no page or agent states a price
+  for our service; client never sees costs.
+- skills/logo-designer/library/j7/playbook-set-type-and-colour.md L41: was "-
+  The type job is chosen with its cost and its reason."; now "- The type job is
+  chosen with its reason.". Why: no page or agent states a price for our
+  service; client never sees costs.
+- skills/logo-designer/library/m15/identity-history.md L72: was "- One
+  precedent, one decision: fits a client meeting;"; now "- One precedent, one
+  decision: fits a note to the client;". Why: nobody of ours meets or calls
+  anyone.
+- skills/logo-designer/library/m15/imagery-direction.md L39: was "picture has a
+  variant, a panel or a stop."; now "picture has a variant, a calmer area or a
+  stop.". Why: no floating plate behind text over a picture.
+- skills/logo-designer/library/m15/imagery-direction.md L69: was "- Stock that
+  looks like every competitor; run the field study's look-alike list over
+  th..."; now "- A picture set that looks like every competitor; run the field
+  study's look-alike list...". Why: no stock photographs or stock video.
+- skills/logo-designer/library/m15/imagery-direction.md L82: was "- Grade
+  sentence: fits a brand that shoots its own pictures; does not fit one that
+  buys..."; now "- Grade sentence: fits a brand that shoots its own pictures;
+  we add no stock.". Why: no stock photographs or stock video.
+- skills/logo-designer/library/m15/playbook-voice-and-image-rules.md L51: was
+  "(the mark gets a panel)."; now "(the mark moves to a calmer area).". Why: no
+  floating plate behind text over a picture.
+- skills/logo-designer/playbooks/open-the-job.md L24: was "3. Run the brief
+  form (brief and routes fields framework). Ask only what the `client-br...";
+  now "3. Fill the brief fields (brief and routes fields framework) from the
+  `client-brief` an...". Why: interview is open: no fixed list, no scripted
+  questions.
+- skills/logo-designer/playbooks/release-before-signature.md L95: was "A
+  release against a written purchase order: fits a client with a finance
+  process; the f..."; now "Full payment comes first (4qs); no purchase order
+  stands in for it.". Why: full price paid before any work; only Stripe.

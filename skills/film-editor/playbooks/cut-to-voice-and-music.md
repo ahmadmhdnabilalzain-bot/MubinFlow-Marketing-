@@ -79,7 +79,7 @@ the sound pass takes.
   sound trending in a platform's app is not a licence for a business
   film: TikTok points advertisers to its Commercial Music Library [S2].
   Ask the `sound-designer` for a licensed track; no generated music goes
-  into a client piece until the plan that covers agency use is in place. A
+  into a client piece. A
   sound played in the background of client footage is a track too.
 
 ## Effort

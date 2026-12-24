@@ -2,6 +2,13 @@
 
 Verified: 2026-12-14
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read when a subject must be separated from its background: a green or
 blue screen, a plain wall, or any shot with no screen at all. The
 agent cannot sit at a desk and pull a hard key; this file says what
@@ -128,7 +135,8 @@ the measures above.
 
 ## Checks
 
-From sampled frames (first, middle, last of each key shot, plus the
+From code measures and the watching note (first, middle, last of each key
+shot, plus the
 hardest frame):
 
 1. The measures above.

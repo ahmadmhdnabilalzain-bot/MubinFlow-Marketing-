@@ -361,9 +361,11 @@ those opened again for this pack are listed.
 - published: n.d.
 - retrieved: 2026-12-11
 - tier: S
-- supports: about 30 ft of reading distance per inch of letter height;
-  up to 40 ft per inch for good vision; the page itself was seen in a
-  search summary, not opened; the maker's table wins
+- supports: nothing confirmed: on 2026-12-24 robots.txt could not be read, so
+  nothing was read. Lines cite it as [unverified] for: about 30 ft of reading
+  distance per inch of letter height; up to 40 ft per inch for good vision;
+  the page itself was seen in a search summary, not opened; the maker's table
+  wins
 
 ## S79
 - title: Halal National Mark, MoIAT
@@ -372,9 +374,10 @@ those opened again for this pack are listed.
 - published: n.d.
 - retrieved: 2026-12-11
 - tier: S
-- supports: the national mark is licensed on top of a halal
-  certificate; seen in a search summary, the page did not open here;
-  the client's documents are what we read
+- supports: nothing confirmed: on 2026-12-24 robots.txt could not be read, so
+  nothing was read. Lines cite it as [unverified] for: the national mark is
+  licensed on top of a halal certificate; seen in a search summary, the page
+  did not open here; the client's documents are what we read
 
 ## S80
 - title: WhatsApp Business Messaging Policy
@@ -450,8 +453,8 @@ those opened again for this pack are listed.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: S
-- supports: laser printing usually runs best on long grain; fold
-  parallel to the grain (excerpt)
+- supports: laser printing usually runs best on long grain; fold parallel to
+  the grain; page opened 2026-12-24 and its terms found
 
 ## S5203
 - title: ECI offset colour standards
@@ -461,10 +464,10 @@ those opened again for this pack are listed.
 - retrieved: 2026-12-13
 - tier: P
 - supports: FOGRA51 PSO Coated v3 is first printing condition for ISO
-  12647-2:2013 paper type PC 1; FOGRA39 ISO Coated v2 is the 2009
-  profile (excerpt)
-  a coated profile version with maximum total ink 300 per cent
-  exists, for flexibility across sheet-fed and web
+  12647-2:2013 paper type PC 1; FOGRA39 ISO Coated v2 is the 2009 profile a
+  coated profile version with maximum total ink 300 per cent exists, for
+  flexibility across sheet-fed and web; page opened 2026-12-24 and its terms
+  found
 
 ## S5204
 - title: Characterisation data for relevant printing conditions
@@ -519,8 +522,9 @@ those opened again for this pack are listed.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: S
-- supports: CR80 is usually 30 mil (0.76 mm) thick and fits standard
-  holders, lanyards, slot punches and readers (excerpt)
+- supports: CR80 is usually 30 mil (0.76 mm) thick and fits standard holders,
+  lanyards, slot punches and readers; page opened 2026-12-24 and its terms
+  found
 
 ## S5209
 - title: UAE bans single-use plastic cups, straws, bags and food containers
@@ -530,9 +534,9 @@ those opened again for this pack are listed.
 - retrieved: 2026-12-13
 - tier: S
 - supports: from 1 January 2024 single-use bags of any material, paper
-  included, under 50 microns are banned; paper, wood, recycled
-  plastics are exempt as materials; exemptions include garbage,
-  medicine and fresh-food bags (excerpt)
+  included, under 50 microns are banned; paper, wood, recycled plastics are
+  exempt as materials; exemptions include garbage, medicine and fresh-food
+  bags; page opened 2026-12-24 and its terms found
 
 ## S5210
 - title: Abu Dhabi Emirate Single Use Plastic Policy
@@ -541,8 +545,8 @@ those opened again for this pack are listed.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: the emirate has its own single-use plastic policy; read
-  the current text before any bag spec (excerpt)
+- supports: the emirate has its own single-use plastic policy; read the current
+  text before any bag spec; page opened 2026-12-24 and its terms found
 
 ## S5211
 - title: Print FAQ: bleed, line weights, foil, letterpress, die cuts
@@ -564,8 +568,9 @@ those opened again for this pack are listed.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: S
-- supports: minimum line weight 0.5 pt positive and 1 pt reverse;
-  allow 1 mm clearance from die-cut and fold lines (excerpt)
+- supports: minimum line weight 0.5 pt positive and 1 pt reverse; allow 1 mm
+  clearance from die-cut and fold lines; page opened 2026-12-24 and its terms
+  found
 
 ## S5213
 - title: On product labels
@@ -608,8 +613,8 @@ those opened again for this pack are listed.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: S
-- supports: standard left-chest logo is 3.5 to 4 inches wide on polos
-  (excerpt)
+- supports: standard left-chest logo is 3.5 to 4 inches wide on polos; page
+  opened 2026-12-24 and its terms found
 
 ## S5217
 - title: Health and safety rules and regulations handbook, June 2024
@@ -675,9 +680,9 @@ those opened again for this pack are listed.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: a food code of practice exists; validity dates are not
-  written on the Arabic sticker but on the original label (excerpt
-  only; the client reads the full text)
+- supports: a food code of practice exists; validity dates are not written on
+  the Arabic sticker but on the original label (; the client reads the full
+  text); page opened 2026-12-24 and its terms found
 
 ## S5223
 - title: United Arab Emirates: labeling and marking requirements
@@ -708,8 +713,9 @@ those opened again for this pack are listed.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: S
-- supports: spine thickness is the caliper of one sheet times half the
-  page count; ask the printer for the stock's caliper (excerpt)
+- supports: spine thickness is the caliper of one sheet times half the page
+  count; ask the printer for the stock's caliper; page opened 2026-12-24 and
+  its terms found
 
 ## S5226
 - title: Saddle stitch books
@@ -749,8 +755,8 @@ those opened again for this pack are listed.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: S
-- supports: pad printing suits oddly shaped or rounded hard items such
-  as tumblers, glasses, pens (excerpt)
+- supports: pad printing suits oddly shaped or rounded hard items such as
+  tumblers, glasses, pens; page opened 2026-12-24 and its terms found
 
 ## S5230
 - title: The ultimate guide to roller banner dimensions and artwork setup
@@ -759,8 +765,8 @@ those opened again for this pack are listed.
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: S
-- supports: an 800 x 2000 mm banner is set up at 806 x 2006 mm, 3 mm
-  extra all round (excerpt)
+- supports: an 800 x 2000 mm banner is set up at 806 x 2006 mm, 3 mm extra all
+  round; page opened 2026-12-24 and its terms found
 
 ## S5231
 - title: Full-colour printed lanyards
@@ -947,10 +953,9 @@ those opened again for this pack are listed.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: S
-- supports: permit covers printed and outdoor adverts; permit number on the
-  advert; QR code for verification; page refused automated reads, so
-  only the search excerpt was read, and the live DLD terms must be
-  opened on the day
+- supports: the Dubai Land Department advertising permit covers newspaper,
+  outdoor, vehicle, printed, electronic and billboard adverts; fees; a QR code
+  is not on the page; opened again 2026-12-24
 
 ## S7916
 - title: Events and activations
@@ -959,9 +964,8 @@ those opened again for this pack are listed.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: S
-- supports: an event permit service and a ticketing registration for ticketed
-  events; page refused automated reads, so only the search excerpt was
-  read
+- supports: a DET event permit page exists; ticketing registration was not in
+  the text read; opened again 2026-12-24
 
 ## S7917
 - title: Create a template; Save a Word document as a template
@@ -970,9 +974,8 @@ those opened again for this pack are listed.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: S
-- supports: themes bundle colours, fonts and effects; save as .dotx, or .dotm
-  with macros; leave Normal.dotm alone for a look used only sometimes
-  (search excerpt read)
+- supports: how to save a Word file as a template; theme detail was not on the
+  page; opened again 2026-12-24
 
 ## S7918
 - title: Change the theme, background or layout in Google Slides
@@ -981,8 +984,8 @@ those opened again for this pack are listed.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: S
-- supports: themes and layouts are edited under Slide, Edit theme; fonts set in
-  the theme keep their link (search excerpt read)
+- supports: changing a Google Slides theme, background and layout; master
+  editing was not on the page; opened again 2026-12-24
 
 ## S7919
 - title: Navigating the SCA amendments
@@ -991,10 +994,11 @@ those opened again for this pack are listed.
 - published: 2024
 - retrieved: 2026-12-14
 - tier: S
-- supports: listed companies publish an annual report with board report and
-  audited IFRS statements, a governance report and a sustainability
-  report; rules change, so check the current ones (search excerpt
-  read)
+- supports: nothing confirmed: on 2026-12-24 the file did not parse. Lines
+  cite it as [unverified] for: listed companies publish an annual report with
+  board report and audited IFRS statements, a governance report and a
+  sustainability report; rules change, so check the current ones (search
+  excerpt read)
 
 ## S7920
 - title: SCA freshens up the corporate governance code for UAE listed companies
@@ -1003,9 +1007,9 @@ those opened again for this pack are listed.
 - published: 2024-02-07
 - retrieved: 2026-12-14
 - tier: S
-- supports: audit committee report is a separate part of the annual governance
-  report; the regulator is now the Capital Market Authority (search
-  excerpt read)
+- supports: the audit committee report is a separate document inside the annual
+  corporate governance report; integrated report timeline (SCA Decision 2/R.M
+  of 2024); opened again 2026-12-24
 
 ## S7921
 - title: Visual Identity Guidelines for UAE Federal Government Entities
@@ -1014,9 +1018,8 @@ those opened again for this pack are listed.
 - published: 2023-10-23
 - retrieved: 2026-12-14
 - tier: S
-- supports: federal emblem is paired with the entity logo; separate English and
-  Arabic editions (search excerpt read; the PDF link tried returned
-  not found)
+- supports: federal design guidelines exist for government entities; emblem and
+  language-edition rules were not in the text read; opened again 2026-12-24
 
 ## S7922
 - title: Dubai Brand Guidelines 2024
@@ -1025,9 +1028,10 @@ those opened again for this pack are listed.
 - published: 2024
 - retrieved: 2026-12-14
 - tier: S
-- supports: brandmark built from an English and an Arabic layer; typefaces named
-  for emails, letters and presentations (search excerpt read; the PDF
-  refused automated reads)
+- supports: nothing confirmed: on 2026-12-24 the address answered page not
+  found. Lines cite it as [unverified] for: brandmark built from an English
+  and an Arabic layer; typefaces named for emails, letters and presentations
+  (search excerpt read; the PDF refused automated reads)
 
 ## S7923
 - title: Madhmoun permit and QR code for Dubai real estate adverts
@@ -1036,8 +1040,9 @@ those opened again for this pack are listed.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: S
-- supports: adverts carry a QR code from the Madmoun service that lets a buyer
-  verify the permit (search excerpt read; secondary)
+- supports: nothing confirmed: on 2026-12-24 the site answered 403. Lines cite
+  it as [unverified] for: adverts carry a QR code from the Madmoun service
+  that lets a buyer verify the permit (search excerpt read; secondary)
 
 ## S10650
 - title: Ministerial Decision No. 243 of 2025 on the Electronic Invoicing System

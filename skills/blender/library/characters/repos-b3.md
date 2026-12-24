@@ -24,7 +24,8 @@ missing, all rights stay with the author: do not use the code.
 Verdicts: USE (commercial use is allowed), STUDY ONLY (method only,
 no code copied) or REJECT (with the reason).
 
-Free asset sources: Poly Haven (CC0 [S737]), MPFB2 assets (CC0 [S730]),
+Free asset sources, facts only, not used in client work: Poly Haven (CC0
+[S737]), MPFB2 assets (CC0 [S730]),
 Blender Studio characters (CC-BY [S736]). Check each page before use.
 
 # With a licence file read

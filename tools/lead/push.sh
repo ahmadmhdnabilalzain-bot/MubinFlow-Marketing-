@@ -3,12 +3,19 @@
 # file that is not in the pool's map never reaches GitHub's run.
 # The checks run side by side; one that fails is named, nothing is pushed.
 cd "$(dirname "$0")/../.." || exit 1
+# a commit made while regen.sh still writes carries half its files
+pgrep -f lead/regen.sh >/dev/null && { echo "REFUSED: regen runs"; exit 1; }
 T=$(mktemp -d)
 run() { "${@:2}" >"$T/$1.log" 2>&1; echo $? >"$T/$1.code"; }
 run pool npm run -s pool:chk &
+run ingests npm run -s pool:ing &
+run gentext npm run -s gen:text:chk &
 run lines node tools/check-lines.mjs &
 run names node tools/check-names.mjs &
 run weak node tools/weak-tests.mjs &
+# types: only the packages that differ from what GitHub already has
+base=origin/$(git rev-parse --abbrev-ref HEAD)
+run types pnpm -r --filter "[$base]" --if-present typecheck &
 wait
 bad=0
 for f in "$T"/*.code; do

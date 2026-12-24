@@ -1,5 +1,9 @@
 # Sound-off editing and test variants
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read when editing a piece that must work with the sound off, or making
 hook and opening variants of one cut for a test. Caption wording and
 files are a home in video-production `captions.md`; test design and
@@ -13,9 +17,9 @@ A viewer may have the sound off, so the piece must carry its message
 without it. Captions alone do not do that: the picture, the titles and the
 order of beats must carry it. Procedure; done when every step has its
 evidence.
-Who "the muted viewer" is: an automated read of sampled frames
-(`viewer-frames`), never a person. No one is asked to watch the piece. Its
-report names frame ids and the item it covers (inputs.md).
+Who "the muted viewer" is: the written watching note where a watch was
+allowed, never a person and never frames read by a Claude agent (4ox).
+The note names the times and the item it covers (inputs.md).
 1. **List what the sound carries.** From the transcript, list every claim,
    number, name, price, offer and call to action. Done when the list is
    complete.
@@ -30,8 +34,8 @@ report names frame ids and the item it covers (inputs.md).
    hooks are in `structure.md` of video-production.
 4. **No beat that depends on sound alone.** A joke, a sting, an effect or
    a music mood that carries the beat has a visual equivalent (a reaction,
-   a graphic, a text beat) or is cut. Judge each beat from frames and the
-   transcript; whether the muted result reads is `viewer-or-check`.
+   a graphic, a text beat) or is cut. Judge each beat from the watching note and
+   the transcript; whether the muted result reads is `viewer-or-check`.
 5. **Reading time.** Every text holds for its reading time
    (rhythm-by-format.md) and never sits under the platform interface
    (platform-specs).
@@ -42,9 +46,9 @@ report names frame ids and the item it covers (inputs.md).
    reading time of the longest text; a text that cannot be read in its
    shot lengthens the shot, not shrinks the font.
 8. **Mute test.** Write the piece's message as the muted viewer would
-   take it: from text and frames alone, read by `viewer-frames` on frames
-   sampled at the hook, each title change and the end. If it differs from
-   the story sentence, return the cut with notes (feedback-notes.md).
+   take it: from text and the watching note alone, at the hook, each title
+   change and the end. If it differs from the story sentence, return the cut
+   with notes (feedback-notes.md).
 9. **Element timing (mandatory).** The legal line, the price, the name and
    the call to action each stay on screen for their full reading time
    while muted. Compute each element's reading time first
@@ -55,7 +59,7 @@ report names frame ids and the item it covers (inputs.md).
    (never the claim's meaning) or lengthen the piece, and log the change.
    Never carry a mandatory element by voice alone. Done when every
    element has a measured on-screen time at or above its reading time,
-   from the title sheet timings and the sampled frames; a missing timing is
+   from the title sheet timings and the caption times; a missing timing is
    `not checked`, never `pass`.
 Failure modes: captions only (no hook in text); numbers spoken but not
 shown; effects that explain a joke; a mandatory element on screen for less

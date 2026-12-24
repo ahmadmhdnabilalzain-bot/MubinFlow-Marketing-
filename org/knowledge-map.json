@@ -12796,6 +12796,11 @@
    "segment": "rules"
   },
   {
+   "match": "docs/standards/talk-rules.md",
+   "services": "all",
+   "segment": "rules"
+  },
+  {
    "match": "skills/media-generation/references-consistency.md",
    "services": "all",
    "segment": "craft"

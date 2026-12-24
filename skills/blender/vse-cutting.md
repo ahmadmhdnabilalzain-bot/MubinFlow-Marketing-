@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10 (Blender 5.3).
 
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 Read for: building a timeline in the Video Sequencer: strips,
 retiming, joins, multicam, ripple. Cutting craft itself (rhythm, take
 choice) lives in [video-editing](../video-editing/SKILL.md)

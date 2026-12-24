@@ -16,8 +16,9 @@ Verified: 2026-12-13. Method files:
 let buyers choose colours, parts or wheels and see a live price.
 **Inputs**: the catalogue (options, prices in AED, what combines with
 what), the base model in CAD or photographs of the real product, the
-enquiry or order channel, brand files, Arabic and English copy.
-**Output**: a bilingual configurator page in the `landing-page-build`,
+enquiry or order channel, brand files, copy in the chosen languages.
+**Output**: a configurator page in the chosen languages in the
+`landing-page-build`,
 the render-route decision on file, the QA report with the gate.
 
 ## Steps
@@ -55,7 +56,7 @@ the render-route decision on file, the QA report with the gate.
 - Every valid configuration renders (test loop with screenshots);
   invalid ones cannot be reached.
 - Page price equals server price for each tested configuration.
-- Stage 0 500 KB or less; scene stage 5 MB or less on desktop, 3 MB on a
+- Aims: stage 0 500 KB; scene stage 5 MB on desktop, 3 MB on a
   phone; model near 1.5 MB (starting point, measured); self-hosted
   decoders. [judgment]
 - LCP 2.5 s or less, layout shift 0.1 or less, INP 200 ms or less on the

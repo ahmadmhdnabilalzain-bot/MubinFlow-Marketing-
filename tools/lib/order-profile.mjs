@@ -16,6 +16,7 @@ import {
 } from '../../packages/contract/src/marketing-dossier-intake.ts';
 import { changeDossier } from './client-dossier.mjs';
 import { writeAtomic } from './atomic-write.mjs';
+import { refusals, signedIntake } from './client-pictures.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const AM = 'account-manager';
@@ -94,10 +95,26 @@ const turnedDown = (order) => list(order.picks).flatMap((p) =>
         seat: AM });
   }));
 
-const materialFacts = (order) => list(order.materials).map((m) => fact(
+// each file the client handed over, as the reader saw it: a refused one
+// is named with why and never described
+function uploadFacts(order) {
+  const signed = signedIntake(order);
+  const ref = `the signed intake of order ${jobOf(order)}`;
+  return list(signed.uploads).filter((u) => u.look).map((u) => {
+    const why = refusals(u.look);
+    const say = why.length ? `Their file ${u.name} may not be used: ${
+      why.join(', ')}.` : `Their file ${u.name}: ${u.look.shows}. `
+      + 'May be used.';
+    return fact('answer', say, signed.signedAt,
+      { kind: 'form', ref, seat: ONBOARDING },
+      { key: `file-${u.name}`.slice(0, 60) });
+  }).filter((f) => !PRIVATE.test(f.say));
+}
+
+const materialFacts = (order) => [...list(order.materials).map((m) => fact(
   'link', `Source material (${m.scope}): ${m.path}`, undefined,
   { kind: 'link', ref: `material ${m.id} of order ${jobOf(order)}`,
-    seat: ONBOARDING }));
+    seat: ONBOARDING })), ...uploadFacts(order)];
 
 // the brand on the order, and the answers of its signed intake
 function intakeFacts(order) {

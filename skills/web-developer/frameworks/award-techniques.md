@@ -27,11 +27,11 @@ Pick the lightest option that carries the idea. [judgment]
 
 - **Rendered object turns as you scroll.** Blender image sequence on a
   canvas, or an AV1 loop scrubbed by `currentTime`. Done when it is 60
-  frames or fewer, under 1.5 MB, and the still is right with script off.
+  frames or fewer (aim 1.5 MB), and the still is right with script off.
 - **Product in a clean room.** Blender render, loop, poster. Done when
   the poster is the LCP and tells the story alone.
 - **Object behind big type.** R3F, one small glb, DOM text moved by
-  Motion. Done when the hero is under 1 MB before the lazy scene.
+  Motion. Done when the hero shows at once, before the lazy scene (aim 1 MB).
 - **Exploded view.** R3F, named nodes in the glb, Motion values. Done
   when each part has a label in HTML text.
 - **A world you move through.** R3F, a Theatre.js camera path, native
@@ -49,8 +49,8 @@ Pick the lightest option that carries the idea. [judgment]
 
 - Blender renders the realism; the browser only plays it. [S236]
 - Routes: AV1 and H.264 loops with poster; scrubbed image sequence;
-  dotLottie for flat artwork. [judgment]
-- A loop is 1.5 MB or less and muted with `playsinline`
+  film-model loops for artwork (5bd). [judgment]
+- A loop is compressed (aim 1.5 MB) and muted with `playsinline`
   ([fallbacks](scene-fallbacks-and-rtl.md)). Done when the loop starts
   on a throttled phone profile without a blank frame.
 
@@ -82,7 +82,8 @@ Pick the lightest option that carries the idea. [judgment]
 - Smooth scroll: not used (native). Text split: our splitter.
 - Path draw and morph: anime.js 4, or CSS `stroke-dashoffset`.
 - 3D: three.js, R3F and drei; sequencing with Theatre.js core.
-- Flat animation: dotLottie, Rive. [S212]
+- Moving artwork: film-model loops (5bd); dotLottie and Rive only for
+  lettering and menu icons. [S212]
 - Full map: [GSAP to open tools](gsap-to-open-map.md).
 
 ## 5. Loading and performance
@@ -269,7 +270,7 @@ only when it is wanted. Steps, in order. [judgment]
    `import()` fetch the scene code and the model.
 4. Host the model and textures where the store serves files with
    long cache headers (the theme assets or the store's files), as one
-   compressed model of 1.5 MB or less.
+   compressed model (aim 1.5 MB).
 5. On any failed gate, or an error, leave the poster and the stack of
    stills; never show a spinner over the hero.
 6. Unmount on leave; dispose geometry and textures.

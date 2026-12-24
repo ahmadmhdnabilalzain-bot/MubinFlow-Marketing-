@@ -34,6 +34,10 @@ async function agentOf(): Promise<MarketingConceptAgent> {
   return (slot.__mubinConcept = m.runnerConceptAgentOf(model));
 }
 
+/** Whether anyone holds the concept chat on this host. */
+export const conceptReady = () => slot.__mubinConcept !== undefined
+  || Boolean(process.env["MARKETING_CHAT_MODEL"]);
+
 type Body = { landingConcepts?: { id: string; headline: string;
   centralIdea: string; status: string }[];
   earlierSets?: { id: string; headline: string; centralIdea: string }[][] };
@@ -67,9 +71,10 @@ async function withOrder<T>(client: string, fn: () => Promise<T>) {
 
 /** The client says something in the concept chat. */
 export async function conceptSay(k: HostKit, seat: Seat, client: string,
-  job: string, words: string, body: Body, lockedTo?: string) {
+  job: string, words: string, body: Body, lockedTo?: string,
+  heard = false) {
   const chat = marketingConceptChat({ ports: k.ports,
-    agent: await agentOf() });
+    agent: await agentOf(), heard });
   // the call names its job, step and role: the door (4sk) needs them
   return withOrder(client, () => withUsage({ job, step: "concept-chat",
     role: "account-manager", service: "website" },

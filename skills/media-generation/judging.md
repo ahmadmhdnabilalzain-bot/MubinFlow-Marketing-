@@ -10,7 +10,8 @@ result before anything else is submitted.
 
 - Pictures: technical data (size, ratio, format) and a described
   read of the picture; comparison with the reference where used.
-- Video: sampled frames, shot boundaries, technical data (duration,
+- Video: the watching note where a watch was allowed (no Claude agent
+  reads frames of a video, 4ox), shot boundaries, technical data (duration,
   ratio, frame rate, resolution, audio track) and, where the product
   gives them, difference scores between consecutive frames at full
   frame rate. Scores show jumps and cuts, not whether motion looks
