@@ -2,6 +2,10 @@
 
 Verified: 2026-12-11
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 ## When to use it
 
 Use it when you direct, write or review a hero film of 30 seconds or
@@ -126,7 +130,8 @@ Cutdowns from the same plates: 30 s = 720 frames (shots 1, 2, 5, 7,
 11 trimmed to 144, 13 trimmed to 120, 14: 48+120+120+96+144+120+72);
 15 s = 360 (1, 7, 11 trimmed to 144, 14: 48+96+144+72); 6 s = 144
 (11 trimmed to 72, then 14: 72+72). Every film file is 720p or 1080p,
-cinema included unless the buyer's sheet asks otherwise.
+cinema included; a sheet that asks for 4K is told we do not supply it
+(5ay).
 
 ## Disagreeing stakeholders on a luxury hero
 

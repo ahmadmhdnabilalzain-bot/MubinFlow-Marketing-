@@ -63,8 +63,8 @@ through the host is neither.
    decides it. Actual cost may not pass twice the estimate. The
    reserve covers both attempts.
 7. Write `risks`: for each asset with `attempts` 2, or a risk point, what
-   may fail the first time and the fall-back (another
-   model, a composite, a changed shot), with the fall-back's own
+   may fail the first time and the fall-back (a
+   composite or a changed shot), with the fall-back's own
    estimate: the signed risk is what lets you use it without a new plan
    version. Done when each fall-back is a concrete action with the asset
    it affects and its cost.

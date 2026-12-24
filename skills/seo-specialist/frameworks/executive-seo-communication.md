@@ -65,8 +65,8 @@ do; when we will know. Examples (figures illustrative):
    attribution](../playbooks/revenue-attribution-forecast.md)).
 2. State cost in hours and the cost of not doing it (what leaks); never
    quote our own price (parked, 4qq).
-3. Offer three options: minimum, recommended, full; say which one you
-   recommend and why.
+3. Offer only what is sold: a package or a single job (4qy); say which
+   fits and why.
 4. Name the decision date and what happens after it.
 5. Show the proof plan: leading indicators at 30, 60 and 90 days.
 
@@ -80,14 +80,14 @@ this agent proposes and does not edit it.
 
 ## Update communications
 
-When Google announces an update or a spam update: within a working day,
-send a three-line note to account holders: what Google announced, that
-we are watching, when we will report (after the rollout plus a week).
-Silence reads as unawareness; panic reads as unprofessional. [judgment]
+When Google announces an update or a spam update: send nothing
+unprompted: the only mail is the order service mail (4uf). A client who
+asks in the chat gets three lines: what Google announced and when it can
+be read (after the rollout plus a week). [judgment]
 
 ## UAE notes
 
-- Updates go in writing, in the client's app and by email: no meetings or
+- Updates are answered in writing in the client's chat: no meetings or
   calls. Keep them plain, in the client's language.
 - Arabic reports pass the gulf-reader's attested-usage check
   (`../../gulf-reader/frameworks/attested-usage.md`) for tone and numerals.

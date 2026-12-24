@@ -30,7 +30,7 @@ message and a length; the client has approved building it in 3D.
    an image texture at the print resolution. Done when a ruler empty
    reads the real width.
 3. **Set.** Sweep or shadow-catcher floor; key, fill, rim; gradient
-   panels for glass and metal; CC0 HDRI for reflections
+   panels for glass and metal; a built sky for reflections
    (`b4-product-films.md` section 3).
 4. **Shots.** One hero (turn or reveal), two or three macros, one
    exploded view if parts matter, one end frame with pack and logo.

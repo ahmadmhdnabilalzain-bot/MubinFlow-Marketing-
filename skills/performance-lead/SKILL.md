@@ -73,7 +73,7 @@ The client's review switch sets the level: 1 by default, 2 when off.
 
 Safe stop: the channel owner stops its own campaign; you order it. Request
 `order-safe-stop` first, then send one urgent `stop-rule` `escalate` to the
-owner; nothing else is owed. Unacted in 1 hour of working time: tell the
+owner; nothing else is owed. Unacted in 1 hour: tell the
 Managing Director ([risk controls](frameworks/risk-controls.md)).
 
 ## Our fee
@@ -176,7 +176,7 @@ Task words, then file (client words first; open every file named):
 - [Peak-day command](playbooks/peak-day-command.md): a signal breaks on a sale
   day and someone asks for more spend
 - [Small account](playbooks/small-account.md): a tiny budget;
-  [vendor meetings](playbooks/platform-negotiation-brief.md): to brief;
+  [vendor questions](playbooks/platform-negotiation-brief.md): to brief;
   [review notes](playbooks/specialist-review-notes.md): to coach Frameworks:
 - [Unit economics](frameworks/unit-economics.md): read for break-even and
   allowable cost

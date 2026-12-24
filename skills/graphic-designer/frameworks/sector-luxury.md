@@ -65,8 +65,8 @@ Formats (see `frameworks/packaging-and-finishing.md`, `frameworks/print.md`)
   sparingly; one report of a gift box in black and gold arabesque
   shows the code but is a fashion-press description [unverified].
 - Boutique displays: viewing distance and light temperature set the
-  contrast; check the file under the shop's lighting before
-  printing the run. A hospitality case set its lighting at 2700K
+  contrast; ask the client to view a proof under the shop's
+  lighting before printing the run. A hospitality case set its lighting at 2700K
   for warm skin and material [S85]; use the boutique's actual value.
 
 ## Arabic and audience

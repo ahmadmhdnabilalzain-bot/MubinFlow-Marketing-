@@ -15,24 +15,46 @@ const HEAD = "Earlier talks with this client, their own words. Do not ask "
   + "again what they already told us; say so when you use it.";
 
 type Turn = { from: string; text: string };
+/** Picks, by meaning, the old lines the client's words ask about. */
+export type MarketingLineFinder = (asked: string, lines: string[],
+  client: string) => Promise<string[]>;
+// one seat for the process: the host names it, loaded or bundled
+const slot = globalThis as unknown as
+  { __mubinLineFinder?: MarketingLineFinder | undefined };
+export function marketingUseLineFinder(f: MarketingLineFinder | undefined) {
+  slot.__mubinLineFinder = f;
+}
+
 const lines = (turns: readonly Turn[]) => turns.map((t) =>
   `${t.from === "client" ? "client" : "us"}: ${t.text}`);
 
-/** Older lines sharing a word of four letters or more with `asked`. */
-function askedFor(turns: readonly Turn[], asked: string): string[] {
+/** The finder's choice; with none, the older lines sharing a word of
+ * four letters or more with `asked`. */
+async function askedFor(turns: readonly Turn[], asked: string,
+  client: string): Promise<string[]> {
+  const find = slot.__mubinLineFinder;
+  if (find && asked && turns.length > 0) {
+    try {
+      return (await find(asked, lines(turns), client))
+        .slice(0, ASKED_LINES);
+    } catch (e) {
+      console.warn(`earlier lines searched by words only: ${String(e)}`);
+    }
+  }
   const words = asked.toLowerCase().match(/\p{L}{4,}/gu) ?? [];
   return lines(turns.filter((t) => words.some((w) =>
     t.text.toLowerCase().includes(w)))).slice(-ASKED_LINES);
 }
 
-function told(title: string, turns: readonly Turn[],
-  brief: Record<string, string>, asked: string): string {
+async function told(title: string, turns: readonly Turn[],
+  brief: Record<string, string>, asked: string,
+  client: string): Promise<string> {
   const all = lines(turns).join("\n");
   if (all.length <= WHOLE) return `## ${title}\n${all}`;
   const kept = Object.entries(brief).map(([k, v]) => `${k}: ${v}`);
   return [`## ${title}`, ...kept,
     `(${turns.length - LAST_TURNS} earlier messages are kept on file)`,
-    ...askedFor(turns.slice(0, -LAST_TURNS), asked),
+    ...await askedFor(turns.slice(0, -LAST_TURNS), asked, client),
     ...lines(turns.slice(-LAST_TURNS))].join("\n");
 }
 
@@ -55,9 +77,9 @@ export async function marketingEarlierTalks(store: Store,
     const x = r.record;
     if (x.client !== c || (x.service === st.service
       && x.order === st.order)) continue;
-    out.push(told(`${x.service}, order ${x.order}`, x.turns,
+    out.push(await told(`${x.service}, order ${x.order}`, x.turns,
       { ...Object.fromEntries(Object.entries(x.floor).map(([k, v]) =>
-        [k, v.value])), ...x.brief }, asked));
+        [k, v.value])), ...x.brief }, asked, c));
   }
   for (const [name, got] of [["changes", adjust], ["concepts", concept],
     ["scene", scene]] as const) {
@@ -65,7 +87,7 @@ export async function marketingEarlierTalks(store: Store,
       const x = r.record;
       const title = `${name}, job ${x.jobNumber}`;
       if (x.client === c && x.turns.length > 0 && title !== st.own) {
-        out.push(told(title, x.turns, {}, asked));
+        out.push(await told(title, x.turns, {}, asked, c));
       }
     }
   }

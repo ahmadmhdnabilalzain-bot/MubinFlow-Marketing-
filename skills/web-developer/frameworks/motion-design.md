@@ -67,8 +67,8 @@ finished text under reduced motion and no layout shift (see
    - SVG or Lottie for small illustrated loops (icons, a success
      tick). dotLottie packs animations, themes and state machines
      into one compressed file. [S204]
-   - Rive for interactive, state-driven graphics (a product
-     configurator, a character); it ships a runtime whose size you add
+   - Rive for interactive, state-driven graphics (a product configurator dial);
+     it ships a runtime whose size you add
      to the page; read the runtime-size page for the platform. [S205]
    - Video only for real footage.
 3. **Animate only cheap properties.** `transform` and `opacity` run on
@@ -244,7 +244,8 @@ Pick by the brief's job, never by what looks current.
 ## Worked example: Rimal Roastery
 
 The Shopify store wants a steaming-cup loop in the hero. Job: none
-beyond decoration, so it moves to the empty-cart state (feedback) as a
-30 KB dotLottie that loads on first cart open. Add-to-cart gets a
+beyond decoration, so it leaves the
+hero. The empty cart gets a short loop from the film model, never vector
+steam (5bc), loaded on first cart open. Add-to-cart gets a
 120 ms button press and a polite "Added: Ethiopia 250 g" announcement.
 Under reduced motion, both fall back to a fade.

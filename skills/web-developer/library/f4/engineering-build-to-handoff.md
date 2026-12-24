@@ -82,9 +82,8 @@ write them into the workflow file and report what was not run.
    rollback ([staging and rollback](../../frameworks/staging-and-rollback.md)).
    Done when the rollback time is measured.
 10. **Hand in.** Write the engineering note, the hand-over notes and
-    the monitoring list. Going live is released by agent sign-off or a
-    code gate, never by a person of ours; the client approves its own
-    steps.
+    the monitoring list. Our own site goes live on the owner's yes; a client
+    gets the zip and guide and puts it live themselves (4rz).
 
 ## Decision points
 
@@ -97,7 +96,7 @@ write them into the workflow file and report what was not run.
   approval.
 - Cache or live: money, stock and personal data live; content caches.
 - Rewrite or repair an old build: repair when the defects are under about a
-  third of the pages; otherwise price a rebuild
+  third of the pages; otherwise rebuild as a new order
   ([scope and estimate](../../playbooks/scope-and-estimate.md)). [judgment]
 
 ## Engineering note (format)

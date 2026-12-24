@@ -32,9 +32,8 @@ Gzipped weight over GSAP core (27.3 KB), bundled with esbuild:
 - ScrollTrigger: +17.2 KB. ScrollSmoother adds a further 4.6 KB on top
   of ScrollTrigger.
 
-Rule: a plugin that adds under 4 KB for a job the page really has is
-cheap; MotionPath, MorphSVG and Draggable need a real feature to
-justify them. [judgment]
+Rule: we add none of them (4dx, 4ep): the weights only explain a
+reference site; build the open twin. [judgment]
 
 ## Draw, ride and morph
 

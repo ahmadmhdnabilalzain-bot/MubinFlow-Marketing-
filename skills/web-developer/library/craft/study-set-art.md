@@ -25,7 +25,7 @@ design or assets.
   [Video-led pages](../../frameworks/video-led-pages.md).
 - To match it, our agent needs: a consistent illustration set (generate
   one set and select one style, or use the client's own); transparent PNG
-  or SVG cut-outs; CSS drift and entrance keyframes with
+  cut-outs from a picture model; CSS drift and entrance keyframes with
   reduced-motion off-switch; muted looping screen recordings with
   posters; phone and right-to-left checks.
 - Grade: weekend, if the characters come from a generated, consistent
@@ -101,11 +101,11 @@ design or assets.
   [DOM-to-GL](cap-domgl.md), [Physics](cap-physics.md),
   [Micro](cap-micro.md), [Imagery](cap-imagery.md).
 - To match it, our agent needs: a set of 20 to 30 consistent
-  vector animal portraits (generate, then trace to SVG);
+  vector animal portraits (made by a picture model, kept as pictures);
   a crowd layout that thins on phones; hover and tap response with a
   touch fallback; a calm foreground card; frame-rate and weight checks.
-- Grade: weekend, if the portrait set can be generated and cleaned as
-  SVG; the interaction is small, but a unified set is the real cost.
+- Grade: weekend, if the portrait set can be generated and cleaned; the
+  interaction is small, but a unified set is the real cost.
 - Source: [S41104]
 
 ### Format (https://useformat.ai/podcasts)
@@ -127,8 +127,8 @@ design or assets.
   (generated video, graded to one palette); poster frame per loop;
   compressed mp4 under the page weight budget; a fallback still for
   reduced motion and slow links; text contrast check over every frame.
-- Grade: weekend, because it is only looped video plus flat vectors,
-  and generated clips graded to one palette cover it.
+- Grade: weekend, because it is only looped video and
+  generated clips graded to one palette cover it.
 - Source: [S41105]
 
 ### Paul Kalkbrenner (https://www.paulkalkbrenner.net)

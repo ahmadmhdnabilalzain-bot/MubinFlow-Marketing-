@@ -1,6 +1,11 @@
 # Clearance log: every third-party thing in the film
 
 Verified: 2026-12-14. Topic T65. Rules of clearance are in the
+
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 compliance pack (ip-and-likeness.md, licence-record.md,
 music-and-broadcast-rights.md); music is in
 `playbooks/clear-a-track.md`. This file is the producer's log and the

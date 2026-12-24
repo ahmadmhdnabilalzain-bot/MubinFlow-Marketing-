@@ -59,10 +59,11 @@ third-party tags, or to find what a change broke:
 
 1. Send `Content-Security-Policy-Report-Only` with the same value and a
    `report-to` endpoint. [S8600]
-2. Read the reports for a week of real traffic [judgment]; group by
+2. On a client's site the client reads the reports (4rz) [judgment]; group by
    blocked URL; most are extensions, which you ignore, and old tags,
    which you fix or remove.
-3. Switch to enforcing. Keep the report endpoint on. [S8603]
+3. Switch to enforcing. A report endpoint, where kept, is the client's own.
+   [S8603]
 - MDN's current advice: declare an endpoint with the
   `Reporting-Endpoints` header (`csp-endpoint="https://.../csp"`), name
   it in `report-to`, and keep the deprecated `report-uri` as well

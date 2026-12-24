@@ -1,6 +1,10 @@
 # Resizing and frame interpolation
 
 Verified: 2026-12-14. Topic T51. Generated footage and supplied clips
+
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 often arrive below the delivery size or at the wrong rate. This file
 gives the classic filters, a measured comparison and the rule for when
 to refuse the shot. In a film the only enlargement is a plain resize of

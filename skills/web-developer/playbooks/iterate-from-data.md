@@ -95,8 +95,9 @@ why. Do not change a design on a heatmap alone. [judgment]
 ## Worked example: Sahaab Skin Clinic
 
 Month two: bookings flat. Funnel: 3,400 visits, 410 form starts, 61
-submits. Segments: phone Arabic starts 80 and submits 4. Recordings
-of 20 sessions show the Arabic page's mobile number field opening a
+submits. Segments: phone Arabic starts 80 and submits 4. The field error
+counts and a blind run on test data show the Arabic page's mobile number field
+opening a
 text keyboard and rejecting `05` with a space. Fix: `type="tel"`, accept
 spaces, test again in Arabic; follow with two weeks of data.
 

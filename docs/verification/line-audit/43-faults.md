@@ -194,3 +194,16 @@ One entry a fault. Line numbers are those before the mend.
   the key step said a real background "needs a model", though the repo has a
   cut-out model for stills; now says the bench refuses it and to key a plain
   screen
+- `skills/uae-media-buying/SKILL.md` line 64: said "Outdoor adverts are advice
+  only"; now "outdoor, radio and press; client buys and runs"; 4vi outdoor,
+  radio and press are advice only.
+- `skills/uae-media-buying/audio-radio.md`: said "buying steps with no note";
+  now "advice-only note added"; 4vi outdoor, radio and press are advice only.
+- `skills/uae-media-buying/buying-procedure.md`: said "steps with no
+  advice-only note"; now "note added: client's steps"; 4vi outdoor, radio and
+  press are advice only.
+- `skills/uae-media-buying/buying-procedure.md` line 46: said "gaps raised to
+  the seller in writing"; now "client holds a draft to the seller"; 4vi
+  outdoor, radio and press are advice only.
+- `skills/uae-media-buying/dooh-proof-of-play.md`: said "clause with no note";
+  now "advice-only note added"; 4vi outdoor, radio and press are advice only.

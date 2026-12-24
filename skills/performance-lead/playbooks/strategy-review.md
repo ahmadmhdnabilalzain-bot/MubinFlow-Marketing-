@@ -61,7 +61,7 @@ starts after the strategy is signed off and client-approved.
 - Goal CPA above allowable CPA: object; the goal loses money.
 - Goal volume not buyable at allowable CPA with the budget: the
   strategy must name where the rest comes from (organic, referral,
-  CRM email, retention) or lower the goal. Do not stretch CPA.
+  the client's own CRM email, retention) or lower the goal. Do not stretch CPA.
 - More than five channels on a budget under AED 30,000 a month:
   send back; spread too thin to learn [judgment].
 - No test budget: add 10 to 15 per cent
@@ -82,7 +82,7 @@ each with its arithmetic:
    date, with the month-by-month ramp
    ([forecasting](../frameworks/forecasting-ranges.md)).
 3. **Change the mix:** keep budget and goal, and name where the
-   rest comes from (referrals, CRM email, organic, a higher
+   rest comes from (referrals, the client's own CRM email, organic, a higher
    conversion rate, faster follow-up) with a number and an owner for
    each.
 

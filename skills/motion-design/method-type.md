@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read when words are animated, in a hook, a quote, a figure, a spoken
 line shown word by word, or a title over footage. This file gives the
 reasoning; the recipes, sizes and Arabic rules stay where they are:

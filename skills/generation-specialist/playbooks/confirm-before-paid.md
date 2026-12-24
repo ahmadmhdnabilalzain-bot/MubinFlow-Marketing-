@@ -33,7 +33,7 @@ What each word promises, and the evidence you hold for it:
 
 ## Which needs each kind carries
 
-- picture, film from a still, film from words: all five.
+- picture, film from a still: all five.
 - voice: brief, words, rights.
 - music and effects: brief, sizes, rights.
 

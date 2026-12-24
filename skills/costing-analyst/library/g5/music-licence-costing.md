@@ -8,8 +8,7 @@ Use when a client asks for a named track, a library track for
 broadcast or paid media, or a re-recorded song. Do not use for the
 agency's own generated music: that is an API line
 ([ElevenLabs](../../../elevenlabs/SKILL.md)); its commercial terms
-are read there, not here. No generated music goes into a client piece
-until the plan that covers agency use is in place.
+are read there, not here. No generated music goes into a client piece.
 
 ## What a recording needs
 

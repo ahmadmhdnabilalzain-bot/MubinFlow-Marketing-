@@ -1,12 +1,12 @@
-skills/business-kit-designer/library/f2/make-certificates-and-vouchers.md	116	58698b1ff1b6	-	0	Builds certificates, vouchers and tickets with checked serial codes.
+skills/business-kit-designer/library/f2/make-certificates-and-vouchers.md	116	58698b1ff1b6	128281cfb0c1	1	Builds certificates, vouchers and tickets with checked serial codes.
 skills/business-kit-designer/library/f2/make-diaries.md	115	9e8e76f2b392	-	0	Plans diaries and notebooks by binding, week and Hijri dates.
 skills/business-kit-designer/library/f2/make-exhibition-graphics.md	122	7c41c1b6f468	-	0	Sizes stand graphics by venue rules and reading distance.
-skills/business-kit-designer/library/f2/make-id-and-passes.md	114	cd944c8ecaba	-	0	Lays out staff cards and lanyards to the supplier's template.
+skills/business-kit-designer/library/f2/make-id-and-passes.md	114	cd944c8ecaba	8c2155866484	1	Lays out staff cards and lanyards to the supplier's template.
 skills/business-kit-designer/library/f2/make-labels-and-bags.md	114	20715339d9d8	-	0	Chooses label stock and marks legal fields for client confirmation.
 skills/business-kit-designer/library/f2/make-promo-products.md	99	a0aadef193c1	-	0	Picks promo gifts and the decoration method per surface.
 skills/business-kit-designer/library/f2/make-uniform-marks.md	114	64edb739a02d	-	0	Specifies embroidery and print marks with minimum text sizes.
 skills/business-kit-designer/library/f2/najma-print-spec.md	75	98bd8e9cb8df	a4693e3e9393	0	Shows an invented opticians print spec with script outputs.
-skills/business-kit-designer/library/f2/paper-stocks.md	147	c3e96174c9c4	-	0	Chooses paper weight and grain before anything is written down.
+skills/business-kit-designer/library/f2/paper-stocks.md	143	aed613f5eb8a	d2e23016f23b	1	Chooses paper weight and grain before anything is written down.
 skills/business-kit-designer/library/f2/print-condition-data-sets.md	212	0fa1b8b76e5b	-	0	Picks the colour data set for coated, uncoated or laminated.
 skills/business-kit-designer/library/f2/print-processes.md	110	f24e184b303a	-	0	Chooses a print process from quantity quotes and needs.
 skills/business-kit-designer/library/f2/specify-the-print-job.md	120	bd0a9237dcb6	85352c2088be	0	Writes one spec per item before any hand-off to print.
@@ -15,13 +15,13 @@ skills/business-kit-designer/library/f2/uae-print-vendors.md	120	005e4b99c583	-	
 skills/business-kit-designer/library/j3/annual-report-structure.md	79	66ff226fc7d3	-	0	Structures annual reports while the client owns every figure.
 skills/business-kit-designer/library/j3/catalogue-structure.md	87	0cb319636093	-	0	Orders a catalogue by how buyers look things up.
 skills/business-kit-designer/library/j3/document-typography.md	88	5ac77e84b8d1	-	0	Sets type scale, measure, leading and tables for documents.
-skills/business-kit-designer/library/j3/image-rules.md	70	08ae9c06b0aa	-	0	Checks picture resolution, contrast and allowed image sources.
+skills/business-kit-designer/library/j3/image-rules.md	70	08ae9c06b0aa	8be38c257d9a	1	Checks picture resolution, contrast and allowed image sources.
 skills/business-kit-designer/library/j3/index.md	54	a98731864b88	-	0	Points to the document and sector files of this unit.
 skills/business-kit-designer/library/j3/make-the-document.md	85	132f592656bc	-	0	Runs document jobs from brief to checked hand-in.
 skills/business-kit-designer/library/j3/make-the-sector-kit.md	68	40d4247e4848	-	0	Runs sector kits with owners for every governed fact.
 skills/business-kit-designer/library/j3/menu-layout.md	79	566d3d710994	-	0	Lays out menus with calories from the client's own data.
-skills/business-kit-designer/library/j3/office-templates.md	96	75594563d2c5	-	0	Builds styled Word and slide templates clients can safely edit.
-skills/business-kit-designer/library/j3/sector-events.md	70	7ba97384aac3	-	0	Plans event print from the run sheet and permit.
+skills/business-kit-designer/library/j3/office-templates.md	96	75594563d2c5	e26bfee548b8	1	Builds styled Word and slide templates clients can safely edit.
+skills/business-kit-designer/library/j3/sector-events.md	69	bc2dd4141d00	065f6642bb9a	1	Plans event print from the run sheet and permit.
 skills/business-kit-designer/library/j3/sector-government.md	68	fa91cb9bd07e	-	0	Designs public-body pieces by the entity's own identity guide.
 skills/business-kit-designer/library/j3/sector-real-estate.md	70	025501c62cec	-	0	Reserves permit number and QR before property design starts.
 skills/business-kit-designer/library/j3/sector-retail.md	71	7259c9ceefb9	-	0	Shows prices and unit prices on shelf and promotion pieces.
@@ -30,7 +30,7 @@ skills/business-kit-designer/library/m7/arabic-in-office-tools.md	139	963b183b1d
 skills/business-kit-designer/library/m7/choosing-process-and-finish-by-item.md	98	b48cdefa651d	-	0	Picks process, stock and one finish for each kit item.
 skills/business-kit-designer/library/m7/digital-business-card.md	55	fe58385d776f	-	0	Writes offline digital card pages with vCard QR and tag.
 skills/business-kit-designer/library/m7/dtp-tools-and-dielines.md	74	0c6a17626b29	-	0	Uses Scribus or vendor dielines where clients lack Adobe.
-skills/business-kit-designer/library/m7/einvoice-layout.md	92	2f423b4d853b	-	0	Lays out invoice slots that the client's adviser confirms.
+skills/business-kit-designer/library/m7/einvoice-layout.md	92	2f423b4d853b	5757d1b1f233	1	Lays out invoice slots that the client's adviser confirms.
 skills/business-kit-designer/library/m7/email-client-feature-data-css.md	211	266ecf00374c	-	0	Tells which mail clients keep layout CSS like flex.
 skills/business-kit-designer/library/m7/email-client-feature-data-signature.md	129	19989218ceaf	-	0	Tells which clients keep spacing and links, plus Gmail signatures.
 skills/business-kit-designer/library/m7/email-client-feature-data.md	299	4870df4da4b5	-	0	Gives support for tables, direction and images per client.
@@ -45,35 +45,35 @@ skills/business-kit-designer/library/m7/preflight-profiles.md	94	4a507a9a29d5	-	
 skills/business-kit-designer/library/m7/vcard-property-registry.md	180	9c428df372fb	0ea18d0a5248	1	Writes correct vCard properties for names, addresses and languages.
 skills/business-kit-designer/library/m7/word-direction-elements.md	130	d8a32c21b350	57567fdc198e	1	Repairs right-to-left elements inside a Word file.
 skills/business-kit-designer/owner-terms.md	38	70357ee11de3	-	1	Refuses refunds and third rounds, and escalates threats.
-skills/business-kit-designer/playbooks/build-the-data-sheet.md	97	0e667c7990d2	-	0	Builds one signed data sheet that feeds every kit item.
+skills/business-kit-designer/playbooks/build-the-data-sheet.md	97	0e667c7990d2	aaad4ad7f519	1	Builds one signed data sheet that feeds every kit item.
 skills/business-kit-designer/playbooks/deliver-editable-sources.md	95	90f90c798b04	185d4876df8f	1	Hands over editable Office, SVG and font files that open.
-skills/business-kit-designer/playbooks/find-the-direction.md	141	4e632744f39d	89c01c2ce22b	1	Chooses one tested design direction before any layout starts.
+skills/business-kit-designer/playbooks/find-the-direction.md	141	89c01c2ce22b	8ba5131eb343	1	Chooses one tested design direction before any layout starts.
 skills/business-kit-designer/playbooks/hand-off-to-print.md	139	087f846fe062	-	0	Prepares print files, preflight and cover note for the printer.
 skills/business-kit-designer/playbooks/handle-a-printed-error.md	105	6a63d1abeb45	-	0	Compares every field of a misprint and costs each remedy.
 skills/business-kit-designer/playbooks/make-brochures-and-folders.md	101	5695733850e1	-	0	Cuts brochures, folders and roll-ups from approved profile copy.
 skills/business-kit-designer/playbooks/make-invoice-and-quotation.md	88	4da7e1a0cb03	-	0	Makes blank invoice and quotation layouts the accountant confirms.
 skills/business-kit-designer/playbooks/make-signage-artwork.md	105	966f39d3ea26	-	0	Produces sign and vehicle artwork on the maker's own template.
-skills/business-kit-designer/playbooks/make-social-and-whatsapp-kit.md	89	c68a71db7e3d	-	0	Builds social and WhatsApp profile assets the client posts.
+skills/business-kit-designer/playbooks/make-social-and-whatsapp-kit.md	89	c68a71db7e3d	eea382bd272a	1	Builds social and WhatsApp profile assets the client posts.
 skills/business-kit-designer/playbooks/make-the-business-card.md	216	a2a561580ea1	-	0	Designs cards from confirmed facts and a model reading panel.
 skills/business-kit-designer/playbooks/make-the-deck.md	97	1739e1e88aba	b9900ae16b98	1	Builds editable decks with a master per chosen language.
 skills/business-kit-designer/playbooks/make-the-email-signature.md	131	4fdb95bf0a0a	-	0	Builds text-based HTML signatures the client installs and checks.
 skills/business-kit-designer/playbooks/make-the-stamp-artwork.md	94	786090aba1d7	-	0	Draws licence-worded stamp artwork with no legal effect claimed.
 skills/business-kit-designer/playbooks/make-the-stationery.md	118	d0e1237a18d5	-	1	Makes letterhead, envelopes and slips from one colour recipe.
 skills/business-kit-designer/playbooks/make-the-vcard-and-qr.md	209	a029a05d4e48	a55a8381aeec	1	Writes vCard and QR and decodes them before release.
-skills/business-kit-designer/playbooks/open-the-kit-job.md	147	bda2d4a9c3f2	-	0	Opens kit jobs with items, languages, identity and client steps.
+skills/business-kit-designer/playbooks/open-the-kit-job.md	147	bda2d4a9c3f2	3d94d16d0085	1	Opens kit jobs with items, languages, identity and client steps.
 skills/business-kit-designer/playbooks/plan-large-format-and-fleet.md	133	313e61fd736a	-	0	Sizes van and facade lettering and back-times the fleet job.
 skills/business-kit-designer/playbooks/plan-the-book-print.md	147	2bd0b5472dad	-	0	Plans signatures, spine, dates and spend for a printed book.
 skills/business-kit-designer/playbooks/release-before-signature.md	100	6b60867b56bb	-	0	Holds print files until the named approver signs in writing.
 skills/business-kit-designer/playbooks/run-the-confirm-gate.md	97	e9547ae03946	-	0	Keeps unconfirmed licence facts and claims out of any file.
 skills/business-kit-designer/playbooks/set-the-bilingual-editions.md	102	4813c61c58d3	-	0	Builds Arabic and English as equal editions from one grid.
 skills/business-kit-designer/playbooks/take-changes-after-signoff.md	79	05732ab86701	-	0	Logs fact changes and revisions against two included rounds.
-skills/business-kit-designer/playbooks/triage-a-small-budget.md	115	41d92cf69316	3e9015fec8a4	2	Cuts a tiny budget to one object with free digital items.
+skills/business-kit-designer/playbooks/triage-a-small-budget.md	115	3e9015fec8a4	e4c6ffce84c8	6	Cuts a tiny budget to one object with free digital items.
 skills/business-kit-designer/playbooks/write-the-company-profile.md	142	106963235ca1	-	0	Paces a company profile so each spread makes one point.
 skills/business-kit-designer/sources.md	1705	ecc3a25dc605	-	0	Records every source tag behind the pack's claims.
 skills/business-kit-designer/templates/business-kit.md	46	414faa6512d4	-	0	Gives the business kit hand-off artifact its required fields.
 skills/business-kit-designer/templates/review-client-data-sheet.md	77	73422e9e7e5b	-	0	Gives the signed client data sheet its fields and statuses.
 skills/business-kit-designer/templates/review-kit-item-proof.md	52	e8b932cb977b	-	0	Gives each item proof pass or fail lines with evidence.
-skills/business-kit-designer/tools.md	157	e1f9d74fc031	bc8f049707b1	1	Tells which packages and programs the kit can run.
+skills/business-kit-designer/tools.md	158	bc8f049707b1	99aef05672c6	3	Tells which packages and programs the kit can run.
 skills/business-kit-designer/uae.md	106	e1244cbaaf53	-	0	Adds UAE licence, Arabic, calendar and sector angles.
 skills/client-onboarding/SKILL.md	249	daedaaa1acc2	06c57490b5a7	3	Routes intake into brief, access list and onboarding pack.
 skills/client-onboarding/checklists/onboarding-metrics.md	104	1973bb9bb1c3	-	0	Sets onboarding service levels, action log and day-30 review.

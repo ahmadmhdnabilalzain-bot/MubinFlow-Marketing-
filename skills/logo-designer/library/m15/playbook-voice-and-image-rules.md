@@ -48,8 +48,8 @@ chatty", "exact, not clever", "warm, not casual". Sample line for an
 error: a short, active sentence that names the next step. The imagery
 rule: real staff and real rooms only; no smile-on-white stock; hard
 pictures include a white coat (the mark's pale variant fails there, so
-the dark variant is set) and a gold-lit waiting room (the mark gets a
-panel). Claims such as "painless" are on the never-say list.
+the dark variant is set) and a gold-lit waiting room (the mark moves
+to a calmer area). Claims such as "painless" are on the never-say list.
 
 ## Choosing
 

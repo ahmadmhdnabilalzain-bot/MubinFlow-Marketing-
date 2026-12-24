@@ -42,7 +42,7 @@ technical sheet [judgment]:
 - Stage and exhibition screens: headline at least 5% of the screen
   height; no text below 2.5% of the screen height.
 - Signage seen in passing: one idea of at most 7 words, at least 8%
-  of the screen height; confirm the reading distance on site.
+  of the screen height; ask the client for the reading distance.
 
 Then test: stand at the real distance (or scale the layout to the
 equivalent on your own screen) and read the smallest line. If you
@@ -82,7 +82,7 @@ cannot, enlarge it or cut it.
   edge text is cut by bezels and frames.
 - QR codes: size so a phone reads it at the real distance; a QR code
   works at about one tenth of the reading distance in width [judgment].
-  Test with two phones before the event.
+  Ask the client to test it with two phones.
 
 ## Slides
 
@@ -129,8 +129,8 @@ uae-media-buying `public-space-rules.md`.
 
 ## If results are bad, check first
 
-Photograph the screen from the real distance. If a line cannot be read
-in the photograph, it cannot be read by the passer-by. Fix size and
+Ask the client for a photo of the screen from the real distance. If a
+line cannot be read in it, it cannot be read by the passer-by. Fix size and
 amount before colour or style.
 
 ## Choosing

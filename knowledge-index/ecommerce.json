@@ -287,22 +287,22 @@
   ]},
   {"file":
    "retention.md",
-   "hash":"2dc4f6f82c",
+   "hash":"6782ceffb2",
    "tags":[
-   "monthly","order","cent","subscriptions","judgment","churn","product",
+   "monthly","cent","order","subscriptions","judgment","churn","product",
    "repeat"
   ],"sections":[
    [1,1,"Retention for stores"],
    [14,2,"Know the baseline"],
    [23,2,"Levers in order of effort"],
-   [40,2,"The arithmetic"],
-   [59,2,"Advanced methods"],
-   [70,2,"Choosing"],
-   [79,2,"When the standard move is wrong"],
-   [86,2,"Failure modes"],
-   [92,2,"Checks"],
-   [101,2,"Traps"],
-   [106,2,"Read log 2026-12-14"]
+   [41,2,"The arithmetic"],
+   [60,2,"Advanced methods"],
+   [71,2,"Choosing"],
+   [80,2,"When the standard move is wrong"],
+   [87,2,"Failure modes"],
+   [93,2,"Checks"],
+   [102,2,"Traps"],
+   [107,2,"Read log 2026-12-14"]
   ]},
   {"file":
    "reviews-ugc.md",
@@ -326,7 +326,7 @@
   ]},
   {"file":
    "seasonal-playbooks.md",
-   "hash":"d625344f0b",
+   "hash":"d3331b9c2a",
    "tags":[
    "dates","dubai","gifting","march","ramadan","sale","last","calendar"
   ],"sections":[

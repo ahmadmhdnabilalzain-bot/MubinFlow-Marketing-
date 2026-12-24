@@ -47,9 +47,9 @@ media, font, fetch for models) and a phone column.
 - **Stage 2, later scenes**: each loads when the visitor is one screen
   away, and each fits the stage-1 limit. Done when no scene is fetched
   before it can be seen.
-- **Depart when**: the idea is the entrance and the client signs a
-  written cost line (weight, what waits, what the visitor sees while it
-  loads). **Trap**: counting stage 0 only; one story site's loader screen sat
+- **Depart when**: the idea is the entrance and it can be skipped
+  and holds nothing back: never a screen that makes the visitor wait. **Trap**:
+  counting stage 0 only; one story site's loader screen sat
   on a 67 MB total on the phone profile.
 
 ## 3. What the best sites actually weighed

@@ -131,8 +131,7 @@ explicit length.
 - Rule: levels in dB per track, `normalize=0`, duck by measured gap.
 - Default: music 12 to 18 dB below the voice, never under 12
   [judgment]; sidechain compress for variable lines, envelope for
-  scripted ones. No generated music goes into a client piece until a
-  plan covering agency use is in place.
+  scripted ones. No generated music goes into a client piece.
 - Depart when: dialogue-heavy film: ask the sound designer for a
   stem mix; FFmpeg sums, it does not mix.
 - Trap: judging the mix by the numbers alone: loudness shows level,

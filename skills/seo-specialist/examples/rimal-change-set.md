@@ -13,7 +13,7 @@
 - Site: `rimalroastery.example`
 - Classes: content, template, robots, indexing
 - Answers: F-03, F-05, K-02, K-05
-- Planned launch: 2026-12-14
+- Planned launch: one week after the January 2027 core update ends
 - Applied by: `web-developer`
 - Test or rollout: test
 
@@ -87,8 +87,8 @@
 ## Measurement
 - Metric and comparison set: non-brand clicks to 70 changed product
   pages against 70 matched control pages.
-- Window: from 2026-12-14 to 2027-01-25
-- Excluded dates: 2026-12-21 to 2026-12-27, the gifting peak week
+- Window: six weeks from launch
+- Excluded dates: any announced Google rollout and peak gifting weeks
 - Keep if: variant clicks are above forecast and the interval excludes
   zero.
 - Reverse if: non-brand clicks fall 15 per cent below forecast for two

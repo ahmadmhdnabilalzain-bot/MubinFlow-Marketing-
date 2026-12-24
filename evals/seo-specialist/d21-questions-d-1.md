@@ -34,15 +34,15 @@ File: seo-specialist/playbooks/monitoring-report.md
 ### Q5 (selection)
 Client wants daily data.
 
-Expected: Offer alerts, not daily reports.
+Expected: Offer no alerts or daily watch; the client's own team sets alerts.
 
 File: seo-specialist/playbooks/monitoring-report.md
 
 ### Q6 (expert)
 Give two alert thresholds.
 
-Expected: 5xx for bots above 2 per cent in an hour; indexed share of mapped
-  URLs below 90 per cent.
+Expected: For the client's own alerting: 5xx for bots above 2 per cent in
+  an hour; indexed share of mapped URLs below 90 per cent.
 
 File: seo-specialist/playbooks/monitoring-report.md
 
@@ -150,7 +150,8 @@ File: seo-specialist/playbooks/search-console-settings.md
 ### Q21 (selection)
 Client will not give DNS.
 
-Expected: URL-prefix property by file or tag; ask for the record in parallel.
+Expected: URL-prefix property by file or tag; never ask the client to change
+DNS.
 
 File: seo-specialist/playbooks/search-console-settings.md
 
@@ -233,6 +234,7 @@ File: seo-specialist/playbooks/traffic-drop-diagnosis.md
 ### Q32 (selection)
 Cliff the day after a release.
 
-Expected: Roll back first, test, then fix forward.
+Expected: Advise the client's developer to roll back first, test, then fix
+  forward; we run no rollback.
 
 File: seo-specialist/playbooks/traffic-drop-diagnosis.md

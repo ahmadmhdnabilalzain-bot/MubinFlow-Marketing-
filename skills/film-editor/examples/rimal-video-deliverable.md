@@ -109,7 +109,7 @@ different, smaller film with its own hook line, signed with the master.
 
 - Manifest:
   - LIC-music-b-2027: licence; library music track, not generated
-    (no generated music until our plan covers client work);
+    (no generated music);
     holder music-provider-a; commercial use, all destinations.
   - LIC-voice-ar-2027: licence; generated Arabic voice; holder
     voice-provider-a; commercial use, all destinations; no real person's

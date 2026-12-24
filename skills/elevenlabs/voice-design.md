@@ -96,7 +96,7 @@ dialect; leave effect words such as reverb or phone out [S17443].
   seed recorded; the description is the brief.
 - A voice that is nearly right: Remix at its lower default guidance
   of 2, one change at a time, not a fresh design.
-- A founder's own voice for their own channel: not design; a clone
-  with written consent ([voices](voices.md)).
+- A founder's own voice: their own recording, never a clone
+  ([voices](voices.md)).
 - A library voice that already fits: use it; design only when
   casting by listening has failed twice.

@@ -27,9 +27,9 @@ month) or more than one person or agent will produce on-brand work.
 5. Build one sibling template per chosen language (5bf), with the
    same fields; the Arabic is designed, not flipped (bilingual
    playbook).
-6. Build in the client's tool: Canva brand templates with data fields,
-   Figma components, or Adobe files with smart objects (see tools).
-   Where the tool allows data fill by API, keep field names stable.
+6. For the client's own tool (Canva, Figma or Adobe), give the field
+   specification; we hold no connection to it (see tools). Keep field
+   names stable.
 7. Test with five real pieces of copy at maximum and minimum length,
    including the longest Arabic line. Done when no field overflows.
 8. Write a one-page guide: when to use each template, field limits,

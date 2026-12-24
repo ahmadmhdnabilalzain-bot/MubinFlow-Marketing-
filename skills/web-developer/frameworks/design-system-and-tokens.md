@@ -157,7 +157,7 @@ Checked: valid JSON; structure follows the draft's `$type` and
 - A system with no Arabic mode: the Arabic page breaks line height.
   Catch: render every component in `ar` before sign-off.
 - A new token added in a page builder, never in the document. Catch:
-  quarterly audit against the live site with `site_look`.
+  audit with `site_look` before the handover (our own site: quarterly).
 
 ## Worked example: Sahaab Skin Clinic
 

@@ -18,8 +18,8 @@ English), UAE location, the question to answer, and the budget.
 
 1. Frame the question and write the tooling plan in the shape the
    checker reads (`plan.json`, see the script header).
-2. Access: Search Console property type
-   ([settings](search-console-settings.md)); read-only users only.
+2. Data: the client's export; Search Console property type
+   ([settings](search-console-settings.md)); no login taken (4rz).
 3. Crawl: configure first, crawl second
    ([crawl settings](crawl-audit-settings.md)).
 4. Data: keyword and competitor routes with cost

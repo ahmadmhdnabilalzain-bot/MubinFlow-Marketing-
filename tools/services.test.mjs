@@ -215,5 +215,6 @@ test('4lg: the priced search item carries the five-part name', () => {
   const item = prices.items.find((x) => x.id === 'seo-geo');
   const svc = DATA.services.find((x) => x.id === 'search-optimisation');
   assert.equal(item.name, svc.name);
-  assert.equal(item.price, 1500);
+  // 5ca: no selling price is set yet, so every price is 0
+  assert.equal(item.price, 0);
 });
