@@ -24,7 +24,7 @@ Ingest journal: 47 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-2094 sources, 12659 KB.
+2094 sources, 12664 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ Ingest journal: 47 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 | taste | 41 | 130 KB |
 | studies | 835 | 4493 KB |
 | review-bar | 215 | 1222 KB |
-| order-steps | 21 | 137 KB |
+| order-steps | 21 | 142 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -44,7 +44,7 @@ Ingest journal: 47 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## Common knowledge copied into it
 
-1787 sources (10627 KB) are common to every service and copied into this one;
+1787 sources (10640 KB) are common to every service and copied into this one;
 212 (1333 KB) are shared with some services; 95 (704 KB) are this service's
 own.
 - docs/standards/judge-standards.md (160 KB)
@@ -58,7 +58,7 @@ own.
 The door: every call of the service carries 29 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 109 cards of 80 owner rules (10185 characters) bind this service;
+Rule cards: 157 cards of 115 owner rules (15174 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
@@ -100,10 +100,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 264785 | 66196 |
+| stable door prefix (cached) | 270158 | 67540 |
 | pack list after it | 462 | 116 |
 
-By size, 90.6 per cent of a call is the stable prefix, which a warm call reads
+By size, 90.8 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

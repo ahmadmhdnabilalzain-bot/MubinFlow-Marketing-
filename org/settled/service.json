@@ -642,7 +642,7 @@
    "id": "S14",
    "question": "Which languages is a social piece made in?",
    "answer": "English alone, unless the client's brief asks for Arabic.",
-   "condition": "Websites keep their own rule: English and Arabic (4rs).",
+   "condition": "The same for every service (5bf).",
    "authority": "LEDGER.md 4yz",
    "date": "2026-12-22",
    "places": [

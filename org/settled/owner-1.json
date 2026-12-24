@@ -249,12 +249,11 @@
    "n": 8,
    "question": "When is Arabic made?",
    "answer": [
-    "Websites: English and Arabic always. Social pieces: English",
-    "only unless the brief asks for Arabic. Unchecked Arabic shows",
-    "English."
+    "When the client chose it for the order; language is always asked",
+    "(5bf). Unchecked Arabic is not shown."
    ],
-   "condition": "Website or social.",
-   "authority": "LEDGER 4rs, 4yz, 4wa",
+   "condition": "Every service.",
+   "authority": "LEDGER 5bf, 4wa",
    "date": "2026-12-22",
    "places": [
     {

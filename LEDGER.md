@@ -5024,3 +5024,11 @@ The owner's words are in
   against the picture, and set with the lettering code makes (5bd). This
   replaces "no image model touches a logo" and "no trace is ever a master"
   in our guides and tools.
+- **5bf** (2026-12-24) Owner, asked whether paid ads should carry an Arabic
+  line because UAE law asks for Arabic in adverts to consumers: "language is
+  always a question asked to the client. whatever he decides will apply".
+  Rule: every order of every service asks the client which language or
+  languages (and which dialect, where he wants one) before work starts; his
+  answer rules every piece, page, ad and message of that order, and nothing
+  of ours assumes, adds or drops a language. For ads the question also tells
+  him what the law says. Replaces the defaults of 4rs and 4yz.

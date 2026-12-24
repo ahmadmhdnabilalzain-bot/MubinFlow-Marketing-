@@ -20,9 +20,13 @@ the topic files.
 - **Headlines on a website**: aim for 2 to 4 words (4jh); words the client
   or the owner approved stand as they are (4zc). On a static ad or post
   picture: 7 at most.
-- **Arabic**: formal Modern Standard; a dialect only when the client asks,
-  then any dialect asked (4rh, 4um). Social pieces and ads are in English
-  unless the brief asks for Arabic (4yz); websites keep their own rule.
+- **Language** (5bf): asked of every client on every order, before work
+  starts; the answer rules the whole order, ads and websites too. No default
+  language, none added, none dropped. In an ads order the question says
+  plainly that Federal Law 15 of 2020, article 26, asks for Arabic in adverts
+  to consumers, with other languages beside it.
+- **Arabic**, where chosen: formal Modern Standard; a dialect only when the
+  client asks, then any dialect asked (4rh, 4um).
 - **Free changes**: one round on each social piece (5ba); two on a website
   or a logo (4qr).
 - **Prices**: only the two content packages are told (4ro, 4vf).
@@ -91,11 +95,7 @@ the topic files.
   letters are code (5bd). Every "no image model touches a logo" goes. We
   claim nothing about registering or owning a mark beyond our terms.
 - **Spotify audio** peaks at -2 dBTP, as its own sheet says; -1 elsewhere.
-- **Arabic in a paid ad to consumers**: Federal Law 15 of 2020, article 26,
-  says adverts to consumers are in Arabic, with other languages beside it.
-  The owner has been asked; until he answers, keep the line on telling the
-  client in writing, and change no gate.
 - **A no of the owner** (5bc) is not softened, given an exception or moved
   to another tool.
 
-Only the line on Arabic in paid ads waits for the owner.
+Nothing is open any more.

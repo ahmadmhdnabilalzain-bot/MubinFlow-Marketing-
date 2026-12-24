@@ -24,7 +24,7 @@ Ingest journal: 649 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## What it includes
 
-4933 sources, 27692 KB.
+4933 sources, 27705 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
@@ -33,7 +33,7 @@ Ingest journal: 649 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 | taste | 95 | 308 KB |
 | studies | 2766 | 14372 KB |
 | review-bar | 242 | 1289 KB |
-| order-steps | 61 | 401 KB |
+| order-steps | 61 | 414 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -44,7 +44,7 @@ Ingest journal: 649 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## Common knowledge copied into it
 
-1787 sources (10627 KB) are common to every service and copied into this one;
+1787 sources (10640 KB) are common to every service and copied into this one;
 2386 (12463 KB) are shared with some services; 760 (4602 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
@@ -58,7 +58,7 @@ service's own.
 The door: every call of the service carries 40 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 139 cards of 128 owner rules (12861 characters) bind this service;
+Rule cards: 258 cards of 207 owner rules (25368 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
@@ -100,10 +100,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 391665 | 97916 |
+| stable door prefix (cached) | 405123 | 101281 |
 | pack list after it | 462 | 116 |
 
-By size, 93.4 per cent of a call is the stable prefix, which a warm call reads
+By size, 93.7 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 
