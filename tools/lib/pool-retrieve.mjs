@@ -187,7 +187,7 @@ const otherCraft = (file, actions) => CRAFTS.some(([page, needs]) =>
  * (the call's actions and the packs of the guides they opened) another
  * craft's page is out. The seat's own pack (skills/<seat>/) is never
  * another craft: a question its own page answers must reach it. */
-function wanted(file, kind, opened, seat) {
+export function wanted(file, kind, opened, seat) {
   if (kind !== "study" && /(^|\/)sources\.md$/.test(file)) return false;
   if (!opened) return true;
   const pack = packOf(file);

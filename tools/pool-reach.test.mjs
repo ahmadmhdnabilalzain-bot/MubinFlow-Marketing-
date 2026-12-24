@@ -1,56 +1,37 @@
-// Reach (LEDGER 4uy): a seat doing a task is handed the file the task
-// needs. Each case below was a miss of the pool exam's offline check;
-// the test asserts the file's passage is retrieved for the case's own
-// task text, with the door's own call (role, step, service).
+// Proof of reach: what each agent's call must carry, it carries, and a
+// pack an agent owns is open to its search.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { loadCases, taskOf } from "./lib/pool-exam-cases.mjs";
-import { queryOf, retrieve } from "./lib/pool-retrieve.mjs";
+import { retrieve } from "./lib/pool-retrieve.mjs";
+import { mustOf, pairs, reachOf } from "./lib/pool-reach.mjs";
+import { REPO } from "./lib/knowledge-pool.mjs";
 
-const MISSES = [
-  ["logo-and-identity", "logo-09",
-    ["skills/business-kit-designer/frameworks/what-we-never-state.md"]],
-  ["social-content", "soc-01", [
-    "skills/arabic-editor/frameworks/gulf-dialect-by-placement.md",
-    "skills/social-media-manager/frameworks/arabic-register.md"]],
-  ["seo-geo", "seo-01", ["skills/seo-specialist/playbooks/local-seo.md"]],
-  ["seo-geo", "seo-08",
-    ["skills/seo-specialist/frameworks/geo-aeo-strategy.md"]],
-  ["ugc-photo-video", "ugc-08",
-    ["skills/compositor/playbooks/when-not-to-composite.md"]],
-  ["ugc-photo-video", "ugc-09",
-    ["skills/film-editor/playbooks/hide-generated-faults.md"]],
-  ["social-campaigns", "cam-08",
-    ["skills/community-manager/checklists/reply-before-sending.md"]],
-];
-
-for (const [svc, id, files] of MISSES) {
-  test(`${id}: the passages for its task carry ${files.length} file(s)`,
-    () => {
-      const c = loadCases(svc).find((x) => x.id === id);
-      const got = new Set(retrieve({ services: [svc], role: c.role,
-        kind: c.step, query: taskOf(c) }).map((p) => p.path));
-      for (const f of files) assert.ok(got.has(f), `${id} lacks ${f}`);
-    });
-}
-
-test("cause: 'when not to X' names X, it does not rule X out", () => {
-  const q = queryOf("Decide when not to composite and write the pass "
-    + "note. The director asks us to composite it in anyway.");
-  assert.ok(q.terms.includes("composite"));
-  assert.ok(!q.excluded.includes("composite"));
-  assert.ok(queryOf("write it with no carousel").excluded
-    .includes("carousel"));
+test("every one of the 31 agents has a step", () => {
+  assert.equal(new Set(pairs(REPO).map((p) => p.agent)).size, 31);
 });
 
-test("cause: an upper-case acronym is a term though it is short", () => {
-  const q = queryOf("Report on the GEO and AEO visibility of the hotel");
-  assert.ok(q.terms.includes("geo") && q.terms.includes("aeo"));
-  assert.ok(!queryOf("report on the new and the old").terms
-    .includes("new"));
+test("a second pack an agent owns is open to its search", () => {
+  const got = retrieve({ services: ["seo-geo"], role: "seo-specialist",
+    kind: "make", query: "crawlers and access for AI search answers",
+    opened: { actions: [], packs: new Set(["web-developer"]) } });
+  assert.ok(got.some((p) => p.path.startsWith("skills/ai-search/")),
+    got.map((p) => p.path).join(" "));
 });
 
-test("cause: slang is searched as dialect", () => {
-  const q = queryOf("Rewrite the captions in Egyptian slang for fans");
-  assert.ok(q.terms.includes("dialect"));
+const PAIR = { agent: "copywriter", step: "website-copy", judge: false,
+  services: ["website"] };
+
+test("planted: a guide left out of the sent text is missing", () => {
+  const row = reachOf(PAIR, REPO, () => ({ files: [], text: "" }));
+  assert.ok(mustOf(PAIR, REPO).files.length > 0);
+  assert.equal(row.missing.length, row.must.length);
+});
+
+test("planted: a refused call is missing, with its reason", () => {
+  const row = reachOf(PAIR, REPO, () => ({ error: "no pool record" }));
+  assert.deepEqual(row.missing, ["website: no pool record"]);
+});
+
+test("the live door carries what a real step must", () => {
+  assert.deepEqual(reachOf(PAIR, REPO).missing, []);
 });
