@@ -198,7 +198,11 @@ export interface SocialOrderPorts {
    * refused in words, else kept with the order and named by an id the
    * writer's reels use. Absent where the host keeps no files. */
   attachFile?(client: string, order: string, file: { name: string;
-    bytes: Uint8Array }): Promise<{ ok: true; file: SocialAttached }
+    bytes: Uint8Array;
+    /** What a photograph shows; a person's needs their consent. */
+    of?: "product" | "place" | "person";
+    consent?: { name: string; bytes: Uint8Array } }): Promise<
+  | { ok: true; file: SocialAttached }
   | { ok: false; reasons: string[] }>;
   facts(client: string, order: string): Promise<SocialFacts>;
   /** The parts of who buys that nobody has said yet. */

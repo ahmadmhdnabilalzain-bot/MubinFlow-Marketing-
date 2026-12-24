@@ -3,8 +3,6 @@
 // judged by people-judge), the test take's verdict by the film viewer and
 // judge seat, and Blender through packages/scene-kit. Every model call is
 // metered under the order's job, whose cap the usage gate holds.
-import fs from 'node:fs';
-import path from 'node:path';
 import { forCall } from './actions.mjs';
 import { PRICE } from './social-genfilm-price.mjs';
 import { filmJudges } from './social-genfilm-people.mjs';
@@ -12,8 +10,7 @@ import { judgeOf } from './people-verdict.mjs';
 import { pictureModel } from './people-render.mjs';
 import { seatOf, takeOf } from './people-take.mjs';
 import { QUESTION } from './people-judge.mjs';
-import { ffmpeg } from './social-genfilm-ffmpeg.mjs';
-import { FPS } from './social-genfilm-rules.mjs';
+import { renderBlocking } from './social-genfilm-block.mjs';
 
 const SIZE = { width: 1080, height: 1920 };
 const SHEET_QUESTION = 'This is a cast sheet: one person shown as a large '
@@ -34,19 +31,15 @@ async function scene(seat, a) {
     '../../packages/scene-kit/src/render/index.ts', import.meta.url).href);
   if (!kit.findBpyPython()) return { held: 'no render machine is on' };
   const r = await seat({ step: 'scene', model: (await models()).draft,
-    files: [], task: 'Write one scene-kit SceneSpec (version 1, canvas '
-      + '1080x1920) as a JSON object only: a grey blocking scene of this '
-      + 'shot, plain shapes, one pose view a step of the camera path. Shot: '
-      + `${a.action}. Camera: ${a.camera}. It must show: ${a.clip}.` });
-  const out = path.join(a.dir, `block-${a.shot}`);
-  const got = await kit.renderScene(json(r.text), out);
-  const file = `${a.id}-block-${a.shot}.mp4`;
-  const list = path.join(out, 'frames.txt');
-  fs.writeFileSync(list, got.manifest.frames.map((f) =>
-    `file '${path.join(out, f.files.beauty)}'\nduration 0.25\n`).join(''));
-  ffmpeg(['-f', 'concat', '-safe', '0', '-i', list, '-vf', `fps=${FPS}`,
-    '-pix_fmt', 'yuv420p', path.join(a.dir, file)]);
-  return { file };
+    files: [], task: 'Write the grey blocking of this shot as one JSON '
+      + 'object only: {"scene": {"shapes": [{"id", "color": a grey, "boxes": '
+      + '[[x, y, z, width, depth, height]]}]}, "from": '
+      + '{"position", "lookAt"}, "to": {"position", "lookAt"}, "seconds"}. '
+      + `Metres, z up. Shot: ${a.action}. Camera: ${a.camera}. It must `
+      + `show: ${a.clip}.` });
+  const got = await renderBlocking({ kit, move: json(r.text), dir: a.dir,
+    name: `${a.id}-block-${a.shot}.mp4` });
+  return { file: got.file };
 }
 
 /** The `parts` port of one order's film. `o`: { job, dir, ask? }. */

@@ -21,7 +21,8 @@ import { bedOf, beatCut, beatRecord, captioned }
   from './social-genfilm-assemble.mjs';
 import { bannedOf, filmRecords } from './social-genfilm-record.mjs';
 import { paidOnce } from './social-genfilm-paid.mjs';
-import { preparedGate } from './social-genfilm-prepared.mjs';
+import { madeFile, preparedGate, readMade }
+  from './social-genfilm-prepared.mjs';
 import { makeParts } from './social-genfilm-parts.mjs';
 import { judgeTake, makeTestTake } from './social-genfilm-testtake.mjs';
 import { looksOf } from './social-genfilm-look.mjs';
@@ -99,7 +100,10 @@ async function previs({ plan, plate, id, dir, d }) {
 
 async function speakerOf({ film, id, dir, d }) {
   if (!film.speaker) return undefined;
-  const p = await d.portrait({ look: film.speaker.look });
+  // a real person speaks as their own photograph, never a generated one
+  const real = readMade(madeFile(dir, id)).cast?.find?.((c) => c.real);
+  const p = real ? { bytes: fs.readFileSync(at(dir, real.sheet)) }
+    : await d.portrait({ look: film.speaker.look });
   const file = at(dir, `${id}-speaker.png`);
   fs.writeFileSync(file, p.bytes);
   // before the voice is made or bound: a picture that is not one face

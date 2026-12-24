@@ -66,7 +66,9 @@ export async function judgeTake({ id, dir, d }) {
     takes: take.files.map((f) => ({ model: f.model,
       bytes: read(f.file), file: path.join(dir, f.file) })),
     refs: [...(Array.isArray(made.cast) ? made.cast.map((c) => c.sheet)
-      : []), made.places?.[0]?.picture].filter(Boolean).map(read),
+      : []), made.places?.[0]?.picture,
+    ...(Array.isArray(made.props) ? made.props.filter((p) => p.client)
+      .map((p) => p.pictures?.[0]) : [])].filter(Boolean).map(read),
     shot: take.shot });
   if (typeof v?.pass !== 'boolean' || !v.judged) throw new Error(
     'the test take\'s verdict says no pass or no reason');

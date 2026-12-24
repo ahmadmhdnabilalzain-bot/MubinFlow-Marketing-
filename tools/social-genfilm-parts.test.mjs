@@ -14,6 +14,8 @@ import { RECORD } from './lib/social-genfilm-models.mjs';
 import { PREPARED, readMade, madeFile }
   from './lib/social-genfilm-prepared.mjs';
 import { partsCost } from './lib/social-genfilm-parts.mjs';
+import { blockingSpec, boxesObj }
+  from './lib/social-genfilm-block.mjs';
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'parts-'));
 const FILM = { ...SPOKEN, shots: SPOKEN.shots.map((s) => ({ ...s,
@@ -150,10 +152,20 @@ test('what was made is not made again', async () => {
 
 test('the parts of a 30 s film have a price', () => {
   const c = partsCost();
-  assert.ok(c.usd > 0 && c.pictures > 0);
+  assert.deepEqual(c, { pictures: 12, usd: 3.05, worstUsd: 7.7 });
 });
 
 test('film-prepare opens the film method', () => {
   const got = forCall({ declared: ['film-prepare'] });
   assert.match(got.block, /film-method/);
+});
+
+test('a blocking scene is boxes and a camera move, a pose a frame', () => {
+  const spec = blockingSpec({ scene: { name: 'b' }, seconds: 9,
+    from: { position: [0, -4, 2], lookAt: [0, 0, 1] },
+    to: { position: [0, -2, 2], lookAt: [0, 0, 1] } });
+  assert.equal(spec.camera.views.length, 4 * 24);
+  assert.deepEqual(spec.camera.views.at(-1).pose.position, [0, -2, 2]);
+  assert.match(boxesObj([[0, 0, 1, 1, 1, 2]]), /^v /);
+  assert.throws(() => boxesObj([[1, 2]]), /six numbers/);
 });

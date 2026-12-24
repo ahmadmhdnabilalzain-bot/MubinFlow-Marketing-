@@ -4,12 +4,13 @@
 // product and any real person come from their photograph only.
 import fs from 'node:fs';
 import path from 'node:path';
+import { ffmpeg } from './social-genfilm-ffmpeg.mjs';
 
 /** A part that cannot be made: the film waits and says why. */
 export class Held extends Error {}
 
-const AGAIN = 2;
-const LEAD_TAKES = 3;
+export const AGAIN = 2;
+export const LEAD_TAKES = 3;
 const PLAIN = 'Photographed, not drawn. No text, no logos, no national '
   + 'dress and no flag.';
 const SHEET = 'A cast sheet of one invented adult in one vertical picture '
@@ -42,12 +43,21 @@ const put = (k, name, bytes) => {
   return name;
 };
 
-/** The client's photograph of a real person or their own product. */
-function photograph(k, entry, what) {
-  const f = k.files?.[entry.photo];
-  if (f?.kind !== 'photo') throw new Held(`ask the client for a photograph `
-    + `of ${what}: it is never generated`);
-  return fs.readFileSync(f.path);
+/** The client's photograph that answers this part, set in the film's
+ * shape on grey (nothing cut off), or the words to ask for it with. */
+function photograph(k, entry, of, what) {
+  const mine = Object.values(k.files ?? {}).filter((f) => f.kind === 'photo'
+    && f.of === of);
+  const f = mine.find((x) => x.id === entry.photo)
+    ?? (mine.length === 1 ? mine[0] : undefined);
+  const consent = of === 'person' ? ' and their written consent' : '';
+  if (!f || (of === 'person' && !f.consent)) throw new Held('ask the client '
+    + `for a photograph of ${what}${consent}: it is never generated`);
+  const out = path.join(k.dir, `${k.id}-photo-${f.id}.png`);
+  ffmpeg(['-i', f.path, '-vf', 'scale=1080:1920:force_original_aspect_ratio='
+    + 'decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=0x808080',
+  '-frames:v', '1', out]);
+  return fs.readFileSync(out);
 }
 
 async function sheetFor(k, c, lead) {
@@ -73,7 +83,7 @@ export async function drawCast(k) {
   const lead = cast.findIndex((c) => c.lead === true);
   for (const [i, c] of cast.entries()) {
     if (onFile(k.dir, c.sheet)) continue;
-    const bytes = c.real ? photograph(k, c, c.role)
+    const bytes = c.real ? photograph(k, c, 'person', c.role)
       : await sheetFor(k, c, i === Math.max(lead, 0));
     c.sheet = put(k, `${k.id}-cast-${i + 1}.png`, bytes);
     k.keep();
@@ -83,8 +93,9 @@ export async function drawCast(k) {
 export async function drawPlaces(k) {
   for (const [i, p] of (k.made.places ?? []).entries()) {
     if (onFile(k.dir, p.picture)) continue;
-    const got = await judgedPicture(k, { kind: 'place', entry: p,
-      prompt: `${PLACE} ${p.name}. ${p.look ?? ''} ${PLAIN}` });
+    const got = p.client ? { bytes: photograph(k, p, 'place', p.name) }
+      : await judgedPicture(k, { kind: 'place', entry: p,
+        prompt: `${PLACE} ${p.name}. ${p.look ?? ''} ${PLAIN}` });
     if (!got.bytes) throw new Held(`place "${p.name}" was refused: ${got
       .why}`);
     p.picture = put(k, `${k.id}-place-${i + 1}.png`, got.bytes);
@@ -101,7 +112,7 @@ export async function drawProps(k) {
     const names = [];
     for (const [a, angle] of (p.client ? [''] : ANGLES).entries()) {
       let bytes;
-      if (p.client) bytes = photograph(k, p, p.name);
+      if (p.client) bytes = photograph(k, p, 'product', p.name);
       else {
         const got = await judgedPicture(k, { kind: 'prop', entry: p,
           prompt: `${p.name}, ${angle}: ${p.use}. ${p.look ?? ''} ${PLAIN}` });

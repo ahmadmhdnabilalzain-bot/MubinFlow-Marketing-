@@ -142,6 +142,14 @@ say(`soc-film live proof: one reel, writer ${writer}${dub ? `, dub ${dub}`
 say(`business ${brief.business}; start ${new Date(now).toISOString()}`);
 // the free run is a package order holding one film and a chosen first
 // day, so the first write is asked for a film and gets the film guide
+// `--photo <file>`: the client's product photograph, attached to the order
+const photo = process.argv[process.argv.indexOf('--photo') + 1];
+if (process.argv.includes('--photo')) {
+  const got = await wiring.ports.attachFile(C, O, { of: 'product',
+    name: path.basename(photo), bytes: fs.readFileSync(photo) });
+  if (!got.ok) throw new Error(got.reasons.join('; '));
+  say(`photograph on file: ${got.file.id} (${got.file.of})`);
+}
 await openSocialOrder(records, { client: C, order: O,
   business: brief.business, count: 1, regulated: false,
   ...(free ? { perPeriod: { static: 0, carousel: 0, motion: 0,
