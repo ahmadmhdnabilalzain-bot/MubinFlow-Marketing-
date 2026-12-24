@@ -6,7 +6,8 @@ measured.
 
 ## What was upgraded (from git)
 
-55 commits touched the pool's map, scope, cards or door in the last day:
+56 commits touched the pool's map, scope, cards or door in the last day:
+- Only social previews approve by silence; allow a later re-read date
 - Record the joined pool files
 - Batch road records every file the check names; split long paths
 - Record every audited pool file in the change record (batch road)
@@ -18,7 +19,6 @@ measured.
 - Ledger 5bg: the pool is audited line by line; units and brief
 - Brief: batch record; four rulings
 - Review of the three video sources unit: wire the guides, fix faults
-- Rule cards: the rulings of the settled answers, carded whole
 
 Ingest journal: 396 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.

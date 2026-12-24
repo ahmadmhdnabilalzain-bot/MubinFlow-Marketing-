@@ -633,27 +633,27 @@
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11378001
+   "bytes": 11377990
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6257467
+   "bytes": 6257409
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10619240
+   "bytes": 10619182
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6697620
+   "bytes": 6697562
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11216169
+   "bytes": 11216111
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10258206
+   "bytes": 10258148
   },
   "website/order-steps": {
    "files": 61,
@@ -705,27 +705,27 @@
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1326111
+   "bytes": 1326106
   },
   "logo-and-identity/review-bar": {
    "files": 208,
-   "bytes": 1210656
+   "bytes": 1210651
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1313641
+   "bytes": 1313636
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1257096
+   "bytes": 1257091
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1360658
+   "bytes": 1360653
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1286476
+   "bytes": 1286471
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -11637,9 +11637,9 @@
     "skill-matrix-account-manager.md": [
      "Skill matrix: the account manager",
      "Version 2, 2026-12-11 (round 58: \"Taught in\"...",
-     "0e818ee159841933",
+     "280098cc987f1fac",
      "craft",
-     14819
+     14760
     ],
     "skill-matrix-app-marketing.md": [
      "Skill matrix: app marketing",
@@ -11812,9 +11812,9 @@
     "skill-matrix-project-manager.md": [
      "Skill matrix: the project manager",
      "Version 1, 2026-12-11. Owner directions: `LEDGE...",
-     "1ca7ca1e9906f255",
+     "eb98061621a6e3db",
      "craft",
-     13558
+     13559
     ],
     "skill-matrix-quality-reviewer.md": [
      "Skill matrix: the quality reviewer",
@@ -33503,9 +33503,9 @@
      "signoff-website-launch.md": [
       "Checklist: sign off a website-launch",
       "For a whole site, in each order language. Evide...",
-      "86d00aac412065ca",
+      "59f0b0de34a81a85",
       "review-bar",
-      2325
+      2320
      ]
     },
     "examples": {
@@ -47235,9 +47235,9 @@
     "tools.md": [
      "Tools the web developer operates",
      "Verified: 2026-12-14 for Google Analytics, Tag...",
-     "6e06e57ad1dcdf5d",
+     "e590a0d81bd24c98",
      "craft",
-     13313
+     13360
     ],
     "uae.md": [
      "UAE specifics for the web developer",
