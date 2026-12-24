@@ -8,15 +8,39 @@ import {
 import * as say from "./ads-order-texts";
 import { type AdsMend, type AdsPlatform } from "./ads-ports";
 import { switchBuilt, want } from "./ads-switch";
+import type { AdsCreative } from "./ads-ports";
 import type { AdsGo } from "./ads-order-plan";
-import { lawCleared } from "./ad-law";
+import { mayGo } from "./ad-law";
 
-/** A regulated client's ad goes to a platform only once its words have
- * passed the law reading. */
-function heldByLaw(r: AdsRun, x: AdsPlatform): string[] | null {
-  const bad = r.cfg.regulated ? Object.entries(r.s.creatives).find(
-    ([, c]) => c.creative.platform === x && !lawCleared(c)) : undefined;
-  return bad ? r.s.held[bad[0]] ?? ["not read against the law yet"] : null;
+/** The platform's ads that may go to it now; the held ones wait alone.
+ * With none, the platform is built later, when one clears. */
+function adsFor(r: AdsRun, x: AdsPlatform): AdsCreative[] {
+  return Object.values(r.s.creatives).filter((c) =>
+    c.creative.platform === x && mayGo(r, c)).map((c) => c.creative);
+}
+
+function holdPlatform(r: AdsRun, x: AdsPlatform) {
+  const bad = Object.entries(r.s.creatives).find(([, c]) =>
+    c.creative.platform === x && !mayGo(r, c));
+  r.s.held[x] = (bad && r.s.held[bad[0]])
+    ?? ["no ad of this platform may go yet"];
+}
+
+/** No writer adds an ad to a campaign already built: an ad that clears
+ * after its platform was built is said so, never silently dropped. */
+async function leftOut(r: AdsRun) {
+  if (!r.cfg.regulated) return;
+  for (const [id, c] of Object.entries(r.s.creatives)) {
+    const x = c.creative.platform;
+    if (!r.s.built[x] || !mayGo(r, c) || r.s.carried?.includes(id)) continue;
+    r.s.held[id] = ["cleared, but its campaign was already built: it "
+      + "goes in the next one built for this platform"];
+    await tell(r, `left-out/${r.s.plan!.id}/${id}`, {
+      en: "Your number is in. That ad's campaign was already set up, so "
+        + "the ad joins the next one we set up on that platform.",
+      ar: "وصل الرقم. كانت حملة ذلك الإعلان جاهزة مسبقاً، لذا ينضم "
+        + "الإعلان إلى الحملة التالية على تلك المنصة." });
+  }
 }
 
 /** Every platform's campaign is built paused; a platform with no writer
@@ -25,8 +49,8 @@ export async function build(r: AdsRun): Promise<AdsGo> {
   let waiting = false;
   for (const pp of r.s.plan!.platforms) {
     if (r.s.built[pp.platform]) continue;
-    const held = heldByLaw(r, pp.platform);
-    if (held) { r.s.held[pp.platform] = held; waiting = true; continue; }
+    const ads = adsFor(r, pp.platform);
+    if (ads.length === 0) { holdPlatform(r, pp.platform); continue; }
     // a share under the platform's own minimum is refused: nothing is
     // built, and the client is told once to raise the budget or drop it
     const f = r.s.plan!.forecast?.platforms.find((x) =>
@@ -44,9 +68,7 @@ export async function build(r: AdsRun): Promise<AdsGo> {
     const a = await w.build(r.client, r.order, { ...pp,
       startDate: r.s.plan!.startDate, accountRef: r.s.linked.find((l) =>
         l.platform === pp.platform && l.accountId === pp.adAccountId)
-        ?.adAccountId ?? "" }, Object.values(
-      r.s.creatives).map((c) => c.creative).filter((c) =>
-      c.platform === pp.platform));
+        ?.adAccountId ?? "" }, ads);
     if (!a.ok) {
       r.s.held[pp.platform] = [a.why]; waiting = true;
       if (a.mend === "ended") { await renew(r, pp.platform); break; }
@@ -64,9 +86,12 @@ export async function build(r: AdsRun): Promise<AdsGo> {
     delete r.s.failures[`build-${pp.platform}`];
     await clearBuild(r, pp.platform);
     r.s.built[pp.platform] = b;
+    (r.s.carried ??= []).push(...ads.map((c) => c.id));
     await switchBuilt(r.e, r.client, r.order, b);
   }
-  return waiting ? "wait" : "next";
+  await leftOut(r);
+  // with nothing built at all there is nothing to ask money for
+  return waiting || Object.keys(r.s.built).length === 0 ? "wait" : "next";
 }
 
 const MENDS: AdsMend[] = ["words", "uae", "currency", "timezone",

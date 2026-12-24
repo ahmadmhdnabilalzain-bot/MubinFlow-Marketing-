@@ -8,6 +8,8 @@ const NEED = { verdict: "number", need: "medical-ad-permit",
   name: { en: "medical advertisement permit",
     ar: "تصريح الإعلان الطبي" },
   page: "healthcare-advertising.md", line: 1, quote: "q" } as const;
+const one = (p: string) => async (q: { platform: string }) =>
+  q.platform === p ? NEED : { verdict: "fine" as const };
 const NO = { verdict: "not-allowed", why: "it promises a cure",
   page: "healthcare-advertising.md", line: 2, quote: "q" } as const;
 
@@ -103,5 +105,37 @@ describe("an ordinary regulated ad", () => {
     await r.tick(at(1));
     await r.tick(at(2));
     expect(builds(r)).toEqual([]);
+  });
+});
+
+describe("a waiting ad holds only itself", () => {
+  const paid = async (r: Rig) => {
+    const s = (await r.records.get<{ plan: { id: string;
+      totalAed: number } }>("ads-order", `${C}/${ORDER}`))!;
+    r.act({ kind: "approve-money", plan: s.plan.id, at: at(2),
+      totalAed: s.plan.totalAed });
+  };
+
+  it("takes the payment and starts the others", async () => {
+    const r = rig({ regulated: true });
+    await toBuild(r, lawOf(one("meta")));
+    await r.tick(at(2));
+    await paid(r);
+    await r.tick(at(3));
+    expect(r.log).toContain("start:tiktok");
+    expect(r.log).not.toContain("start:meta");
+  });
+
+  it("builds and starts it when the number arrives later", async () => {
+    const r = rig({ regulated: true });
+    await toBuild(r, lawOf(one("meta")));
+    await r.tick(at(2));
+    await paid(r);
+    await r.tick(at(3));
+    r.act({ kind: "permit-number", need: NEED.need, number: "MOH-48213",
+      at: at(4) });
+    await r.tick(at(4));
+    expect(r.log).toContain("build:meta");
+    expect(r.log).toContain("start:meta");
   });
 });

@@ -33,6 +33,12 @@ export const wordsOf = (c: CreativeState["creative"]) => [c.text.en,
   c.text.ar, ...Object.values(c.search ?? {}).flat()].filter(Boolean);
 export const lawCleared = (c: CreativeState) => c.law?.ok !== undefined
   && c.law.ok === hash(wordsOf(c.creative));
+/** Held by the law reading: it waits alone, nothing else waits for it. */
+export const lawHeld = (r: AdsRun, c: CreativeState) =>
+  r.cfg.regulated && c.law !== undefined && !lawCleared(c);
+/** May this ad go to its platform now? */
+export const mayGo = (r: AdsRun, c: CreativeState) =>
+  !r.cfg.regulated || (lawCleared(c) && c.status === "approved");
 const hash = (w: string[]) => createHash("sha256")
   .update(JSON.stringify(w)).digest("hex").slice(0, 16);
 
