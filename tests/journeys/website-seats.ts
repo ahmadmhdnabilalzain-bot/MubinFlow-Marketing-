@@ -72,12 +72,15 @@ function filed(f: string, cmd: string, step?: string) {
   // 5bb: live 3D shows a real model; the client's product model is a
   // model of the starters, filed on the order as their own
   if (!o.productModel) {
-    const model = path.join(path.dirname(f), "product.glb");
+    // as the client's uploads, so each has its licence record
+    const uploads = path.join(path.dirname(f), "uploads");
+    fs.mkdirSync(uploads, { recursive: true });
+    const model = path.join(uploads, "product.glb");
     fs.copyFileSync(path.resolve("skills/web-developer/templates/"
       + "blender-products-starter/public/models/bottle.glb"), model);
     o.productModel = { file: model };
     // the model's poster: a picture of the product, filed the same way
-    const shot = path.join(path.dirname(f), "product-shot.jpg");
+    const shot = path.join(uploads, "product-shot.jpg");
     fs.copyFileSync(path.resolve("skills/web-developer/templates/"
       + "cap-shaders-starter/public/posters/hero-desktop.jpg"), shot);
     o.screenAssets = [{ id: "product-shot", product: "Demo cake",

@@ -1,0 +1,10 @@
+Live 3D shows a real model: website walk in en and ar, 24 December.
+Run: node tools/tmp.mjs npx vitest run -c vitest.journeys.config.ts \
+  website
+Result: 5 files, 21 tests passed.
+The client uploads a product picture in the intake chat; the order files
+a model from the starters; the built opening page shows it in a viewer.
+Built page opened in headless Chromium (software WebGL): the viewer
+loaded assets/product.glb and drew it, turnable.
+Stand-ins (4sm): the seats' answers, the references' recordings and the
+frame-rate measurement (no graphics card here).

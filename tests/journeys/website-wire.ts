@@ -2,6 +2,7 @@
 // chat run for real over the production store (its agent and reviewer
 // are recorded stand-ins, 4sm), confirmed by the client and handed over
 // as the signed intake the flow's `init` opens the order file from.
+import fs from "node:fs";
 import { marketingIntakeChat } from "../../packages/marketing/src/marketing";
 import type { Lang } from "./kit";
 import type { World } from "./world";
@@ -39,6 +40,8 @@ const BRAND = { kind: "existing", logo: { file: "logo.svg",
   from: "client-upload" }, colours: [{ hex: "C9A227",
   from: "client-upload" }], fonts: [], tone: [],
 confirmedByClient: true };
+const SHOT = "skills/web-developer/templates/cap-shaders-starter/"
+  + "public/posters/hero-desktop.jpg";
 const GUARD = { benchmarks: [{ url: "https://example.com/cakes",
   like: "calm layout" }], assets: { copy: true, photos: true,
   logo: true }, deliverables: LIST };
@@ -67,9 +70,11 @@ export async function briefChat(w: World, client: string, order: string,
     "Yes, that is everything. I like example.com/cakes."]) {
     said.push(await chat.reply(client, words));
   }
-  // the client sends the logo the brief names, as a client does
+  // the client sends the logo the brief names and a picture of the
+  // product, as a client does
   said.push(await chat.upload(client, [{ name: "logo.svg",
-    bytes: new TextEncoder().encode(LOGO) }], "Our logo."));
+    bytes: new TextEncoder().encode(LOGO) }, { name: "product-shot.jpg",
+    bytes: fs.readFileSync(SHOT) }], "Our logo and a product picture."));
   const confirmed = await chat.confirm(client, "yes");
   const handed = confirmed.ok ? await chat.handOver(client) : confirmed;
   return { said, confirmed, handed, chat };
