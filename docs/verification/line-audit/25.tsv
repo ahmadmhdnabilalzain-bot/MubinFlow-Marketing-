@@ -48,3 +48,43 @@ skills/external/blender-simulation/PROVENANCE.md	52	667fb3067d33	-	0	Records sou
 skills/external/blender-simulation/SKILL.md	49	17b9ec2b1a44	-	0	Sets up physics and bakes motion to keys
 skills/external/blender-video-editing/PROVENANCE.md	53	d7cb15dbe972	-	0	Records source, licence, vetting and changes of the copy
 skills/external/blender-video-editing/SKILL.md	55	a1eb8ac9db06	-	0	Assembles a cut and tracks a camera
+skills/external/_bridge/SKILL.md	121	71766ef6ff1b	-	0	Maps brought-in motion skills onto our render tool
+skills/external/cro/PROVENANCE.md	28	c184b6479a84	-	0	Record of where the CRO skill came from
+skills/external/cro/SKILL.md	204	f9395dc5fc68	-	0	Diagnose a page in seven steps, then recommend fixes
+skills/external/cro/references/form.md	439	8116d9efcd8c	-	0	Cut form fields, fix errors, test one change
+skills/external/cro/references/screen-simplification.md	39	a6004d76d56a	-	0	Count words, buttons and exits before and after
+skills/external/explainer-default/PROVENANCE.md	34	ac8011addb18	-	0	Record of the calm product demo skill source
+skills/external/explainer-default/SKILL.md	238	a86ad4d2328e	-	0	Build a calm product demo page filmed close
+skills/external/explainer-engaging/PROVENANCE.md	27	aab21a18328e	-	0	Record of the one-take explainer skill source
+skills/external/explainer-engaging/SKILL.md	260	762a7fd44142	-	0	Move one element through workflow stations in one take
+skills/external/explainer-high-energy/PROVENANCE.md	27	b12007509ca2	-	0	Record of the high-energy promo skill source
+skills/external/explainer-high-energy/SKILL.md	227	7cd57b407f5a	-	0	Build beat-locked promo scenes joined by carried shapes
+skills/external/lottiefiles-motion-design/PROVENANCE.md	37	cd1089e731aa	-	0	Record of the motion design skill source
+skills/external/lottiefiles-motion-design/SKILL.md	321	d62915451257	-	0	Choose motion personality, durations and easing before animating
+skills/external/lottiefiles-motion-design/director/choreography.md	93	c81257b56160	-	0	Lead with the hero and stagger the rest
+skills/external/lottiefiles-motion-design/director/context-adaptation.md	83	550e96a1c8c3	-	0	Scale motion for platform, accessibility and performance
+skills/external/lottiefiles-motion-design/director/core-philosophy.md	53	7aaa8a065d99	-	0	Set emotion, micro-story and three motion layers
+skills/external/lottiefiles-motion-design/director/decision-framework.md	91	4b6758da6742	-	0	Pick category, personality, direction, then properties
+skills/external/lottiefiles-motion-design/director/disney-principles.md	102	39024711890c	-	0	Apply the twelve animation principles to interfaces
+skills/external/lottiefiles-motion-design/director/emotion-mapping.md	71	a279e55a3f52	-	0	Map each emotion to path, easing and duration
+skills/external/lottiefiles-motion-design/director/motion-personality.md	89	66a3623b6654	-	0	Choose one of four motion styles per brand
+skills/external/lottiefiles-motion-design/director/narrative-structure.md	62	d49db19db404	-	0	Split a motion into anticipation, action, resolution
+skills/external/lottiefiles-motion-design/patterns/ambient-continuous.md	81	f9cfa00d3325	-	0	Keep background loops small and slow
+skills/external/lottiefiles-motion-design/patterns/entrance-exit.md	82	70b3fc3a8d58	-	0	Recipes for bringing elements in and out
+skills/external/lottiefiles-motion-design/patterns/multi-element.md	69	46c8da91843c	-	0	Stagger lists, grids and coordinated sequences
+skills/external/lottiefiles-motion-design/patterns/state-feedback.md	96	dac86388c2d8	-	0	Animate press, success, error and loading states
+skills/external/lottiefiles-motion-design/reference/property-selection.md	95	053d830795fc	-	0	Pick which property carries the meaning
+skills/external/lottiefiles-motion-design/reference/quality-checklist.md	67	c11bf193b700	-	0	Check motion quality by severity tier
+skills/external/lottiefiles-motion-design/reference/timing-easing-tables.md	106	e478f3b99c4c	-	0	Look up durations, easing curves and springs
+skills/external/lottiefiles-motion-design/reference/troubleshooting.md	73	69e5aaeee108	-	0	Fix robotic, slow, flat or noisy motion
+skills/external/product-launch-motion/PROVENANCE.md	40	21838c5d65b1	-	0	Record of the launch film skill source
+skills/external/product-launch-motion/SKILL.md	116	c4c0c727c8f5	-	0	Direct a one-shape launch film driven by cursor
+skills/external/product-launch-motion/references/prompts.md	74	19b5ca78da76	-	0	The source owner prompts that shaped the style
+skills/external/product-launch-motion/references/technique.md	97	14dbae92b07f	-	0	Build springs, blur swaps and pure seek rendering
+skills/external/risk-assessment/PROVENANCE.md	22	6d97e4327368	-	0	Record of the risk assessment skill source
+skills/external/risk-assessment/SKILL.md	40	82e29810a762	-	0	Rate risks by likelihood and impact, assign owners
+skills/external/status-report/PROVENANCE.md	23	8c34ac08fcca	-	0	Record of the status report skill source
+skills/external/status-report/SKILL.md	66	8af8835874cc	-	0	Report status, metrics, risks and decisions needed
+skills/external/sound-effects/LICENSES.md	132	4e917f4899db	-	0	Credits and licences of sounds left out
+skills/external/sound-effects/PROVENANCE.md	54	e75d82f7e2f5	-	0	Record of the sound pass skill source
+skills/external/sound-effects/SKILL.md	112	e621636ef2dc	-	0	Cue, beat-grid, place effects and measure loudness
