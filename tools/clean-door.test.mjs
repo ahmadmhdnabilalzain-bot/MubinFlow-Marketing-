@@ -5,17 +5,18 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { after, before, test } from "node:test";
-import { CleanRefusal, cutOld, familyOf, inCleanStep, usePoolRoot }
+import { CleanRefusal, cutOld, familyOf, inCleanStep, useCleanSeams }
   from "./lib/clean-door.mjs";
 import { casesFor, choiceFaults, sheetsOf } from "./lib/clean-cases.mjs";
 import { assemble } from "./lib/model-door.mjs";
 import { retrieve } from "./lib/pool-retrieve.mjs";
 import { gatedCommand, withUsage } from "./lib/usage.mjs";
-import { choice, plantPool, SITES, TAKEN } from "./lib/clean-testkit.mjs";
+import { choice, plantedLoad, plantPool, SITES, TAKEN, useTestPool }
+  from "./lib/clean-testkit.mjs";
 
 let pool;
-before(() => { pool = plantPool(); usePoolRoot(pool); });
-after(() => usePoolRoot(null));
+before(() => { pool = useTestPool(); });
+after(() => useCleanSeams({}));
 
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), "clean-job-"));
 const WEB = ["website"];
@@ -71,10 +72,10 @@ test("an old page's lines pasted into a task are cut", () => {
 test("a missing page of the pool stops the step", () => {
   const root = plantPool();
   fs.rmSync(path.join(root, "clean-pool/websites/finder.md"));
-  usePoolRoot(root);
+  useCleanSeams({ root, load: plantedLoad });
   assert.throws(() => assemble("creative-director", undefined,
     { service: "website", step: "website-design" }), /finder\.md is missing/);
-  usePoolRoot(pool);
+  useCleanSeams({ root: pool, load: plantedLoad });
 });
 
 test("the choice needs three to five cases, one of another trade", () => {
@@ -90,13 +91,14 @@ test("planted: a missing sheet stops the step", async () => {
   const root = plantPool();
   fs.rmSync(path.join(root,
     "clean-pool/websites/pictures/alpha/alpha-2-motion.webp"));
-  await assert.rejects(sheetsOf("alpha", false, { root,
-    fetch: async () => [] }), /alpha-2-motion\.webp is missing/);
+  await assert.rejects(sheetsOf("alpha", false, { root, dir: tmp(),
+    load: plantedLoad }), /alpha-2-motion\.webp is missing/);
 });
 
 test("the sheets are the visit and motion ones, the phone's when asked",
   async () => {
-    const names = async (p) => (await sheetsOf("alpha", p)).map((s) => s.name);
+    const names = async (p) => (await sheetsOf("alpha", p,
+      { dir: tmp(), load: plantedLoad })).map((s) => s.name);
     assert.deepEqual(await names(false), ["alpha-1-visit.webp",
       "alpha-2-motion.webp"]);
     assert.equal((await names(true)).length, 3);

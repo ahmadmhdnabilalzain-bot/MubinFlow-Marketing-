@@ -4,9 +4,9 @@
 // case named but not opened, or a line that names no part is refused.
 import fs from "node:fs";
 import path from "node:path";
-import { CleanRefusal, POOL, caseSites, caseText, isChoice,
+import { CleanRefusal, POOL, caseSites, caseText, cleanSeams, isChoice,
   rootOfPool } from "./clean-door.mjs";
-import { fetchSheets, readIndex, sha256 } from "../clean-pool-pictures.mjs";
+import { loadSheets } from "./clean-pool-sheets.mjs";
 
 export const COUNT = [3, 5];
 const PARTS = 9;
@@ -63,28 +63,29 @@ async function choose({ dir, family, task, ask, sites }) {
   return said;
 }
 
-/** The sheets of a case as pictures, each checked against the list;
- * a sheet missing from this machine is fetched from the store. */
-export async function sheetsOf(site, phone, o = {}) {
-  const root = o.root ?? rootOfPool();
-  const list = readIndex(root)[site]?.sheets ?? [];
-  const wanted = list.filter((s) => /-(visit|motion)\.webp$/.test(s.file)
+/** A case's sheets as files of the job, from the private store: the
+ * visit and motion ones, the phone's when the phone is worked on. */
+export async function sheetsOf(site, phone, { root = rootOfPool(), dir,
+  load = cleanSeams().load ?? loadSheets }) {
+  let all;
+  try {
+    all = await load(site, { root });
+  } catch (e) {
+    throw new CleanRefusal(e.message);
+  }
+  const wanted = all.filter((s) => /-(visit|motion)\.webp$/.test(s.file)
     || (phone && /-phone\.webp$/.test(s.file)));
   if (!wanted.some((s) => /-visit/.test(s.file))
     || !wanted.some((s) => /-motion/.test(s.file))) {
     throw new CleanRefusal(`${site} has no visit and motion sheet listed`);
   }
-  const at = (s) => path.join(root, POOL, "pictures", site, s.file);
-  if (wanted.some((s) => !fs.existsSync(at(s)))) {
-    await (o.fetch ?? fetchSheets)(site, "door", root);
-  }
+  const out = path.join(dir, "clean-cases", "sheets");
+  fs.mkdirSync(out, { recursive: true });
   return wanted.map((s) => {
-    if (!fs.existsSync(at(s)) || sha256(at(s)) !== s.sha256) {
-      throw new CleanRefusal(`sheet ${s.file} is missing or not the one `
-        + "pictures.json lists");
-    }
-    return { name: s.file, path: at(s), type: "image/webp",
-      mediaType: "image/webp", bytes: fs.readFileSync(at(s)) };
+    const file = path.join(out, s.file);
+    fs.writeFileSync(file, s.bytes);
+    return { name: s.file, path: file, type: "image/webp",
+      mediaType: "image/webp", bytes: s.bytes };
   });
 }
 
@@ -100,8 +101,9 @@ const casesBlock = (opened, root) => [
 const JUDGE = [
   "", "You judge. Hold the work against the blacklist by number and",
   "against these cases by picture. Add a second block, one line for each",
-  "broken blacklist line, or the word none:",
-  "<blacklist>", "B<number>: broken - <what you saw>", "</blacklist>",
+  "line of the blacklist or the cheap-look list broken, or none:",
+  "<blacklist>", "<B or C number>: broken - <what you saw>",
+  "</blacklist>",
 ].join("\n");
 
 const TAKEN = /\n?\s*<taken>([\s\S]*?)<\/taken>\s*/g;
@@ -137,10 +139,10 @@ export function brokenOf(said) {
   if (/^none\.?$/i.test(said)) return {};
   const out = {};
   for (const l of said.split("\n").filter((x) => x.trim())) {
-    const m = /^B(\d+)\s*:\s*broken\s*-\s*(.{8,})$/i.exec(l.trim());
+    const m = /^([BC]\d+)\s*:\s*broken\s*-\s*(.{8,})$/i.exec(l.trim());
     if (!m) throw new CleanRefusal(`the judge's line "${l}" names no `
       + "blacklist number");
-    out[`B${m[1]}`] = { yes: false, aspect: "concept", saw: m[2] };
+    out[m[1].toUpperCase()] = { yes: false, aspect: "concept", saw: m[2] };
   }
   return out;
 }
@@ -180,7 +182,7 @@ function takeAnswer({ a, dir, step, opened, judging }) {
 /** Opens the cases of a clean call: { into(k), take(a) }, or null for
  * the choice call itself. `ask(task)` makes the choice call. */
 export async function casesFor({ family, step, dir, task, judging, ask,
-  root = rootOfPool(), fetch }) {
+  root = rootOfPool(), load }) {
   if (!family || isChoice(step)) return null;
   const sites = caseSites(root);
   if (sites.length < COUNT[0]) {
@@ -191,7 +193,7 @@ export async function casesFor({ family, step, dir, task, judging, ask,
   const opened = [];
   const images = [];
   for (const x of said.cases) {
-    const got = await sheetsOf(x.site, phone, { root, fetch });
+    const got = await sheetsOf(x.site, phone, { root, dir, load });
     images.push(...got);
     opened.push({ site: x.site, why: x.why, sheets: got.map((s) => s.name) });
   }

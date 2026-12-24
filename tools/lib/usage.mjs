@@ -42,7 +42,7 @@ import { outsiderCall } from "./outsider-door.mjs";
 import { cardKnowledge, cardWriteCall } from "./card-write.mjs";
 import { isRender, planProblem } from "./render-plan.mjs";
 import { openingPlanProblem, openingProblem } from "./opening-guides.mjs";
-import { familyOf, inCleanStep } from "./clean-door.mjs";
+import { cleanSeams, familyOf, inCleanStep } from "./clean-door.mjs";
 import { casesFor } from "./clean-cases.mjs";
 import { takeRecord } from "./prompt-record.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
@@ -840,12 +840,12 @@ async function cleanCases(spec, c, k, dir) {
     task: k.cut(spec.query ?? ""),
     judging: c.stepKind === "review" || c.askStep === "review"
       || JUDGE_STEP.test(step),
-    ask: async (task) => {
+    ask: cleanSeams().ask ?? (async (task) => {
       const { claudeAsk } = await import("./claude-ask.mjs");
       return (await withUsage({ job: c.job, step: `${step}-case-choice`,
         role: c.role, services, root: c.root, spend: c.spend },
       () => claudeAsk({ model: spec.model, task, step: "draft" }))).text;
-    } });
+    }) });
 }
 
 /** A paid call that is not an HTTP request of ours (the Claude command

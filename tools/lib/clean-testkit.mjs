@@ -4,6 +4,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { useCleanSeams } from "./clean-door.mjs";
 
 export const SITES = ["alpha", "bravo", "charlie"];
 
@@ -16,7 +17,8 @@ const put = (root, f, text) => {
 export function plantPool() {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "clean-pool-"));
   const base = "clean-pool/websites";
-  for (const d of ["rules", "blacklist", "standard", "finder"]) {
+  for (const d of ["rules", "blacklist", "cheap-look", "standard",
+    "finder"]) {
     put(root, `${base}/${d}.md`, `# ${d}\nPlanted ${d} page.\n`);
   }
   const index = {};
@@ -41,3 +43,28 @@ export const choice = {
 
 export const TAKEN = "<taken>\nalpha | part 4 | the order of the arrival\n"
   + "</taken>";
+
+/** The planted sheets of a case, as the private store would give them:
+ * a missing or altered file throws. */
+export const plantedLoad = async (site, { root }) => {
+  const index = JSON.parse(fs.readFileSync(path.join(root,
+    "clean-pool/websites/pictures.json"), "utf8"));
+  return index[site].sheets.map((s) => {
+    const f = path.join(root, "clean-pool/websites/pictures", site, s.file);
+    if (!fs.existsSync(f)) throw new Error(`${s.file} is missing`);
+    const bytes = fs.readFileSync(f);
+    if (createHash("sha256").update(bytes).digest("hex") !== s.sha256) {
+      throw new Error(`${s.file} is altered`);
+    }
+    return { file: s.file, sha256: s.sha256, bytes };
+  });
+};
+
+/** A test file that runs website steps calls this once: the planted
+ * pool, its sheets and a true case choice, and nothing is paid. */
+export function useTestPool() {
+  const root = plantPool();
+  useCleanSeams({ root, load: plantedLoad,
+    ask: async () => JSON.stringify(choice) });
+  return root;
+}

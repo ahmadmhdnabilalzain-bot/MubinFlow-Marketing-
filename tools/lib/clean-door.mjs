@@ -11,7 +11,8 @@ import { baseOf } from "./action-steps.mjs";
 export const REPO = path.join(path.dirname(fileURLToPath(import.meta.url)),
   "..", "..");
 export const POOL = "clean-pool/websites";
-export const DOCS = ["rules", "blacklist", "standard", "finder"];
+export const DOCS = ["rules", "blacklist", "cheap-look", "standard",
+  "finder"];
 /** The maker's manual for the site's pictures: how to drive the tool,
  * not how a site should look. */
 export const NANO = "docs/benchmarks/makers/picture-nano-banana-3.md";
@@ -42,10 +43,12 @@ export function familyOf(step, services) {
   return FAMILIES.find(([, re]) => re.test(name))?.[0] ?? null;
 }
 
-let poolRoot = null;
-/** A test reads a planted pool; `null` restores the repository's. */
-export const usePoolRoot = (dir) => { poolRoot = dir; };
-export const rootOfPool = () => poolRoot ?? REPO;
+let seams = {};
+/** A test's planted pool (`root`), sheet loader (`load`) and answer to
+ * the case choice (`ask`); `{}` restores the real ones. */
+export const useCleanSeams = (s) => { seams = s ?? {}; };
+export const cleanSeams = () => seams;
+export const rootOfPool = () => seams.root ?? REPO;
 
 const whole = (root, f) => {
   const p = path.join(root, f);
