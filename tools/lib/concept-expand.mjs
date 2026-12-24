@@ -76,7 +76,7 @@ const PAGE_LAYOUT = (menu, products, f) => [
   'First screen: the picked card\'s scene, headline and actions',
   'What we are: the offer in one plain line from the brief',
   ...products.map((p) => `${p}: a tour of its own screens`),
-  'Products: each live product by name, its Live mark and its action',
+  'Products: each product by name and its action, with no status mark',
   'Footer: maker, licence, copyright, Privacy and Terms',
   ...(wants(f, 'ar') ? ['Arabic: the first screen mirrored, right to left']
     : []),
