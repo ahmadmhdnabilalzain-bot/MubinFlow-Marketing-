@@ -74,8 +74,8 @@ UAE Snapchat reach is in the [UAE angle](../../uae.md); the audience is
 young and mobile. Ads are in the language the client
 chose (5bf); for Arabic check right-to-left text on device. Use vertical
 9:16 creative with sound, text safe from the interface. Snapchat is
-strong for QSR, retail, events and beauty; regulated sectors follow [regulated ads
-routing](../../frameworks/regulated-ads-routing.md).
+strong for QSR, retail, events and beauty; regulated sectors follow
+[regulated ads routing](../../frameworks/regulated-ads-routing.md).
 
 ## Choosing
 
