@@ -58,8 +58,10 @@ test('the command records on the order, once, and spares the intake', () => {
   fs.writeFileSync(wrong, JSON.stringify([{ id: 'x' }]));
   assert.match(run(wrong), /REFUSED screens/);
   assert.equal(fs.readFileSync(file, 'utf8'), before);
-  assert.match(run(LIST), /SCREENS 8/);
-  assert.equal(screenAssetsOf(read(file)).length, 8);
+  // six: the English screens serve both languages (owner's order), so
+  // the two Arabic captures are no longer listed
+  assert.match(run(LIST), /SCREENS 6/);
+  assert.equal(screenAssetsOf(read(file)).length, 6);
   assert.match(run(LIST), /unchanged/);
   assert.equal(fs.readFileSync(read(file).intake.file, 'utf8'), intake);
 });
@@ -77,9 +79,9 @@ test('agency captures are recorded with source, date and permission', () => {
   assert.match(run(...flags), /REFUSED screens: captures need/);
   assert.match(run(...flags, '--allowed-by', 'someone'), /LEDGER|client:/);
   assert.equal(read(file).agencyCaptures, undefined);
-  assert.match(run(...flags, '--allowed-by', 'LEDGER 4pm'), /SCREENS 8/);
+  assert.match(run(...flags, '--allowed-by', 'LEDGER 4pm'), /SCREENS 6/);
   const kept = read(file).agencyCaptures;
-  assert.equal(kept.length, 8);
+  assert.equal(kept.length, 6);
   assert.match(kept[0].sha256, /^[0-9a-f]{64}$/);
   assert.deepEqual([kept[0].date, kept[0].allowedBy], ['2026-12-21',
     'LEDGER 4pm']);

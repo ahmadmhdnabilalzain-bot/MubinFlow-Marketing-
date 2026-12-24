@@ -1,8 +1,6 @@
 {
  "marketing-dashboard": {"text": 12, "scale": 2},
- "marketing-dashboard-ar": {"text": 12, "scale": 2},
  "marketing-order-timeline": {"text": 12, "scale": 2},
- "marketing-order-timeline-ar": {"text": 12, "scale": 2},
  "marketing-concepts": {"text": 13, "scale": 2},
  "marketing-content-calendar": {"text": 12, "scale": 2},
  "marketing-results-phone": {"text": 11, "scale": 3},

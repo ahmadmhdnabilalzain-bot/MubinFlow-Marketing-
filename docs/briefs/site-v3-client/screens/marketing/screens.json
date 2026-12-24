@@ -7,24 +7,10 @@
     "label": "Example: demo with fictional data"
   },
   {
-    "id": "marketing-dashboard-ar",
-    "file": "marketing-dashboard-ar.png",
-    "title": "Client dashboard (Arabic)",
-    "shows": "The same dashboard in Arabic, right to left.",
-    "label": "Example: demo with fictional data"
-  },
-  {
     "id": "marketing-order-timeline",
     "file": "marketing-order-timeline.png",
     "title": "Order timeline",
     "shows": "A website order, paid to live, with its private preview link.",
-    "label": "Example: demo with fictional data"
-  },
-  {
-    "id": "marketing-order-timeline-ar",
-    "file": "marketing-order-timeline-ar.png",
-    "title": "Order timeline (Arabic)",
-    "shows": "The same order timeline in Arabic, right to left.",
     "label": "Example: demo with fictional data"
   },
   {

@@ -1319,19 +1319,9 @@
       "file": "docs/briefs/site-v3-client/screens/marketing/marketing-dashboard.png"
     },
     {
-      "id": "marketing-dashboard-ar",
-      "product": "MubinFlow - Marketing",
-      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-dashboard-ar.png"
-    },
-    {
       "id": "marketing-order-timeline",
       "product": "MubinFlow - Marketing",
       "file": "docs/briefs/site-v3-client/screens/marketing/marketing-order-timeline.png"
-    },
-    {
-      "id": "marketing-order-timeline-ar",
-      "product": "MubinFlow - Marketing",
-      "file": "docs/briefs/site-v3-client/screens/marketing/marketing-order-timeline-ar.png"
     },
     {
       "id": "marketing-approvals",
