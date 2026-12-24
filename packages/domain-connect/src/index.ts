@@ -61,8 +61,10 @@ export type {
   GuideDrafterInput,
 } from "./guide-build";
 export {
-  marketingHostingPack, marketingHostingMissing, marketingPackArabicLines,
+  marketingHostingPack, marketingPackArabicLines,
   marketingPackCompany, marketingPackProblem,
 } from "./hosting";
 export type { PackOptions, PackResult } from "./hosting";
 export type { DomainCompany, FilesHost, PackInput } from "./hosting-types";
+// the delivery stop lives with the delivery (5cr)
+export { marketingHostingMissing } from "@payroll/marketing/marketing";

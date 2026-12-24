@@ -12,7 +12,7 @@ import {
 } from "../../src/marketing";
 import {
   agent, C, client, ready, readZip, recordSite, reportsFor, RIGHTS, SITE,
-  world, type W,
+  world, type W, PACK, readSite,
 } from "./zip-kit";
 
 type Rep = ReturnType<typeof reportsFor> | undefined;
@@ -30,7 +30,7 @@ const send = async (reports: Rep, o: { assets?: boolean;
   const kept = new Map<string, Buffer>();
   const d = await marketingDeliverZip(w.env, agent, { client: C,
     job: w.job, version: 1, name: "Rimal Cafe", files: o.files ?? SITE,
-    reports: reports as never, rights: o.rights ?? RIGHTS,
+    reports: reports as never, pack: PACK, rights: o.rights ?? RIGHTS,
     pageRate: async () => [],
     keep: (n, b) => { kept.set(n, b); return `d/${n}`; } });
   return { d, kept, w };
@@ -74,7 +74,7 @@ describe("WU-6: the reports in every website zip", () => {
   });
   it("a site with a reports folder of its own is refused", () => {
     expect(() => marketingBuildZip("X", [...SITE, { path: "reports/a.md",
-      bytes: Buffer.from("x") }])).toThrow(/reports/);
+      bytes: Buffer.from("x") }], PACK)).toThrow(/reports/);
   });
 });
 
@@ -165,9 +165,10 @@ describe("WU-6: the OFL text travels with our fonts", () => {
       files: FONT_SITE, before: fonts });
     expect(why(d)).toBe("");
     const zip = readZip(kept.get(`${w.job}-v1.zip`) as Buffer);
-    const names = [...zip.keys()].filter((k) => k.endsWith("-OFL.txt"));
+    const site = readSite(kept.get(`${w.job}-v1.zip`) as Buffer);
+    const names = [...site.keys()].filter((k) => k.endsWith("-OFL.txt"));
     expect(names).toEqual(["assets/fonts/Inter-OFL.txt"]);
-    expect(zip.get(names[0] as string)).toBe(RIGHTS.fontText("Inter"));
+    expect(site.get(names[0] as string)).toBe(RIGHTS.fontText("Inter"));
     expect(zip.get("reports/LICENCE.txt")).toContain("SIL Open Font");
   });
   it("planted: a font whose licence text is missing refuses the "

@@ -11,6 +11,8 @@ export type FilesHost = "cpanel" | "hostinger" | "cloudflare-pages"
 
 export type PackStep = {
   id: string; text: Text;
+  /** An explanation, not an action: it has no tick box. */
+  note?: true;
   /** A masked screen of ours and the red box on it. */
   pic?: { screen: string; mark: string };
 };
@@ -20,6 +22,10 @@ export type PackSection = {
   warn?: Text;
   /** A message the client copies and sends. */
   message?: Text;
+  /** No tick boxes at all (undo, who to ask). */
+  plain?: true;
+  /** The provider guide's steps shown here: opening, or adding. */
+  guide?: "open" | "add";
   sources: string[];
 };
 

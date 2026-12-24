@@ -9,7 +9,8 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { deliverSiteZip } from "../src/server/zip-deliver";
 import { marketingRecordAsset } from "@payroll/marketing/marketing";
-import { world, ready, readZip, C } from
+import { world, ready, readZip, readSite, C, PACK }
+  from
   "../../../packages/marketing/tests/marketing/zip-kit";
 
 process.env.MARKETING_ZIPS_DIR = mkdtempSync(path.join(tmpdir(), "zips-"));
@@ -79,7 +80,8 @@ await w.store.create(C, "job-hosting", { client: C, jobNumber: w.job,
   by: { kind: "client", id: "u-1" } });
 const k = { ports: { store: w.store } } as never;
 const t0 = Date.now();
-const d = await deliverSiteZip(k, { client: C, job: w.job, version: 1,
+const d = await deliverSiteZip(k, { pack: PACK, client: C, job: w.job,
+  version: 1,
   name: "Rimal Cafe", files });
 if (!d.ok) { console.log(`REFUSED ${d.code}: ${d.message}`); process.exit(1); }
 console.log(`delivered ${d.delivery.name} in ${Date.now() - t0} ms, `
@@ -90,7 +92,8 @@ const stored = path.join(process.env.MARKETING_ZIPS_DIR!, d.delivery.stored
   .replace(/^zips\//, ""));
 const zip = readZip(readFileSync(stored));
 console.log(execFileSync("unzip", ["-tq", stored]).toString().trim());
-const ofl = zip.get("assets/fonts/Inter-OFL.txt");
+const ofl = readSite(readFileSync(stored))
+  .get("assets/fonts/Inter-OFL.txt");
 console.log(`\nfont licence text beside the font: ${ofl ? "yes, "
   + `${ofl.length} chars, first line: ${ofl.split("\n")[0]}` : "MISSING"}`);
 for (const p of ["reports/LICENCE.txt", "reports/scan-report.md",

@@ -108,7 +108,7 @@ export async function hostingCommand(domain: string,
   const ns = f.get("ns")?.split(",");
   const input = { client: need(f, "client"), domain,
     company: need(f, "company"), files: files as FilesHost,
-    zip: need(f, "zip"), ...(ip ? { ip } : {}),
+    zip: f.get("zip") ?? "website.zip", ...(ip ? { ip } : {}),
     ...(ns ? { nameServers: ns } : {}) };
   const out = need(f, "out");
   mkdirSync(out, { recursive: true });

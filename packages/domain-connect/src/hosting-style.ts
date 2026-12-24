@@ -19,7 +19,14 @@ export const PACK_CSS = [
   ".rec th{background:#eaf3f4}",
   "h3{margin:14px 0 4px;font-size:12pt}",
   "section{margin-top:20px}",
-  "section:last-of-type{break-inside:avoid}",
+  // a short part stays whole; a long one keeps three lines each side
+  "section{break-inside:avoid}",
+  "section.long{break-inside:auto}",
+  ".long li:nth-child(-n+2){break-after:avoid}",
+  ".long li:nth-last-child(-n+2){break-before:avoid}",
+  ".warn,.msg{break-after:avoid}",
+  ".time{margin:0 0 10px;font-weight:600}",
+  ".done,footer{break-before:avoid}",
   "h2{font-size:15pt;margin:0 0 10px;color:#0f4c5c;display:flex;gap:10px;"
     + "align-items:center;break-after:avoid;border-bottom:2px solid #0f4c5c;"
     + "padding-bottom:5px}",

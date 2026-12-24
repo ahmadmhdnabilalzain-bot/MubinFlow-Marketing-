@@ -1,6 +1,6 @@
 // Where the site's files go, by the client's hosting. Each step is from
 // that maker's own help page, read 24 Dec 2026; we host nothing (4qt).
-import { step } from "./hosting-common";
+import { note, step } from "./hosting-common";
 import type { FilesHost, PackSection } from "./hosting-types";
 
 const CP = "https://docs.cpanel.net/cpanel/files/file-manager/";
@@ -11,12 +11,6 @@ const CF = "https://developers.cloudflare.com/pages/get-started/"
 
 const title = { en: "Put your site files online",
   ar: "ارفع ملفات موقعك" };
-// our zip also holds guide/, reports/ and README.txt, which must not be
-// left where the public can open them
-const tidy = step("tidy", "Delete guide, reports and README.txt from that "
-  + "folder.", "احذف guide وreports وREADME.txt من ذلك المجلد.");
-const private_ = step("private", "They are for you, not for visitors.",
-  "فهي لك أنت، وليست لزوار الموقع.");
 const keep = step("keep", "Save a copy of your old files first.",
   "احفظ نسخة من ملفاتك القديمة أولًا.");
 
@@ -24,14 +18,24 @@ export const FILES: Record<FilesHost, PackSection> = {
   cpanel: { id: "files-cpanel", sources: [CP], title, steps: [
     step("open", "Log in to cPanel. You will see its home page.",
       "سجّل الدخول إلى cPanel. ستظهر لك صفحته الرئيسية."),
+    step("server", "Check that cPanel shows the same server address as above.",
+      "تأكد أن cPanel يعرض عنوان الخادم نفسه المذكور أعلاه."),
+    note("other", "A different address? Stop and ask us.",
+      "عنوان مختلف؟ توقف واسألنا."),
     step("fm", "Under \"Files\", click \"File Manager\".",
       "ضمن «Files»، اضغط «File Manager»."),
     step("folder", "Open the folder public_html. It holds your website.",
       "افتح المجلد public_html. فهو يحوي موقعك."),
+    step("settings", "Click \"Settings\" in File Manager.",
+      "اضغط «Settings» في مدير الملفات."),
+    step("hidden", "Tick \"Show Hidden Files (dotfiles)\".",
+      "علّم «Show Hidden Files (dotfiles)»."),
     step("select", "Select the old files in that folder.",
       "حدد الملفات القديمة في ذلك المجلد."),
     step("copy", "Click \"Compress\" to keep a copy of them.",
       "اضغط «Compress» للاحتفاظ بنسخة منها."),
+    step("download", "Download that copy to your computer.",
+      "نزّل تلك النسخة إلى جهازك."),
     step("upload", "Click \"Upload\" in the top bar.",
       "اضغط «Upload» في الشريط العلوي."),
     step("file", "In the upload box, choose {zip}.",
@@ -40,7 +44,10 @@ export const FILES: Record<FilesHost, PackSection> = {
     step("extract", "Click \"Extract\".", "اضغط «Extract»."),
     step("top", "You should see index.html directly inside public_html.",
       "يجب أن ترى الملف index.html داخل public_html مباشرة."),
-    tidy, private_,
+    step("php", "An old index.php there? Rename it to old-index.php.",
+      "هل يوجد index.php قديم؟ غيّر اسمه إلى old-index.php."),
+    step("htaccess", "You should see .htaccess beside it too.",
+      "ويجب أن ترى الملف .htaccess بجانبه أيضًا."),
   ] },
   hostinger: { id: "files-hostinger", sources: [HG], title, steps: [
     step("login", "Log in to your Hostinger account.",
@@ -59,15 +66,16 @@ export const FILES: Record<FilesHost, PackSection> = {
     step("extract", "Click \"Extract here\".", "اضغط «Extract here»."),
     step("top", "You should see index.html in your website's folder.",
       "يجب أن ترى الملف index.html في مجلد موقعك."),
-    tidy, private_,
+    note("htaccess", "The file .htaccess is hidden on some screens. "
+      + "Leave it there.", "الملف .htaccess مخفي في بعض الشاشات. اتركه."),
     step("deploy", "If you see a \"Deploy\" button, click it.",
       "إن ظهر زر «Deploy» فاضغطه."),
   ] },
   "cloudflare-pages": { id: "files-pages", sources: [CF], title, steps: [
     step("unzip", "On your computer, unzip {zip} into a new folder.",
       "على جهازك، فك ضغط {zip} في مجلد جديد."),
-    step("clean", "Delete guide, reports and README.txt from that folder.",
-      "احذف guide وreports وREADME.txt من ذلك المجلد."),
+    note("headers", "Keep the file _headers in that folder.",
+      "أبقِ الملف _headers في ذلك المجلد."),
     step("menu", "In Cloudflare, open the \"Workers & Pages\" page.",
       "في Cloudflare، افتح صفحة «Workers & Pages»."),
     step("create", "Click \"Create application\", then \"Get started\".",
@@ -94,7 +102,8 @@ export const FILES: Record<FilesHost, PackSection> = {
       "استخدم «Extract» أو «Unzip» على الملف {zip}."),
     step("top", "index.html must sit directly in that folder.",
       "يجب أن يكون الملف index.html في ذلك المجلد مباشرة."),
-    tidy, private_,
+    note("htaccess", "Keep the file .htaccess beside index.html.",
+      "أبقِ الملف .htaccess بجانب index.html."),
   ] },
 };
 

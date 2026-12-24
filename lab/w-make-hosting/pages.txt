@@ -1,0 +1,44 @@
+== lab/w-make-hosting/pdf/aeserver (5 pages)
+ok  Before you start: p1:5
+ok  Open your domain's records: p2:6
+ok  Check your email before any change: p2:12
+ok  Put your site files online: p2:7 p3:10
+ok  Lines already there? Change them: p3:13
+ok  Add the lines that are missing: p4:7
+ok  Turn on the padlock: p4:4
+ok  Check that it is live: p4:7
+ok  If something goes wrong: undo: p4:3
+ok  Who to ask: p5:3
+== lab/w-make-hosting/pdf/cloudflare (4 pages)
+ok  Before you start: p1:5
+ok  Open your domain's records: p1:2
+ok  Check your email before any change: p2:12
+ok  Put your site files online: p2:9
+ok  Lines already there? Change them: p3:3
+ok  Connect your domain to the site: p3:5
+ok  The padlock: p3:2
+ok  Check that it is live: p3:7
+ok  If something goes wrong: undo: p3:3
+ok  Who to ask: p4:3
+== lab/w-make-hosting/pdf/du (4 pages)
+ok  Before you start: p1:5
+ok  Ask for your records first: p2:3
+ok  Check your email before any change: p2:12
+ok  Put your site files online: p2:6 p3:11
+ok  Then ask for the change: p3:2
+ok  Turn on the padlock: p3:4
+ok  Check that it is live: p4:7
+ok  If something goes wrong: undo: p4:3
+ok  Who to ask: p4:3
+== lab/w-make-hosting/pdf/etisalat (4 pages)
+ok  Before you start: p1:5
+ok  Open your domain's records: p1:4
+ok  Check your email before any change: p2:12
+ok  Put your site files online: p2:14 p3:3
+ok  Lines already there? Change them: p3:13
+ok  Add the lines that are missing: p3:6
+ok  Turn on the padlock: p3:4
+ok  Check that it is live: p4:7
+ok  If something goes wrong: undo: p4:3
+ok  Who to ask: p4:3
+all parts hold

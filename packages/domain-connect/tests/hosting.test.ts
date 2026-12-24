@@ -73,10 +73,14 @@ const order = (t: string, ...words: string[]) => {
 
 describe("mail cannot die unnoticed, old sites are expected", () => {
   it.each(ALL)("%s: MX check before any change", (company) => {
-    const t = html({ company }).html;
-    order(t, "Put your site files online",
-      "ending in noor-clay-example.ae", "stop here",
-      "Lines already there", "AAAA", "Check that it is live");
+    // pictures are base64 and would match short words
+    const t = html({ company }).html.replace(/<img[^>]*>/g, "");
+    const change = ["du", "Some Host"].includes(company)
+      ? "replace the present A and www" : "Lines already there";
+    // the stop comes before anything changes, the files included
+    order(t, "ending in noor-clay-example.ae", "stop here",
+      "Put your site files online", change, "AAAA",
+      "Check that it is live");
   });
   it("opens the records before it asks for a photo of them", () => {
     order(html({ company: "e&" }).html, "nic.ae", "Photograph every line",
@@ -90,6 +94,17 @@ describe("mail cannot die unnoticed, old sites are expected", () => {
   it.each(["du", "Some Host"])("%s message replaces old lines", (company) => {
     expect(html({ company }).html)
       .toContain("replace the present A and www records");
+  });
+});
+
+describe("an old site on the same server is not overwritten blind", () => {
+  it("checks the server, keeps a downloaded copy, spots index.php", () => {
+    const t = html({ company: "e&" }).html;
+    expect(t).toContain("same server address as above");
+    expect(t).toContain("Download");
+    expect(t).toContain("index.php");
+    expect(t).toContain("login for your web space");
+    expect(t).toContain("every box that applies");
   });
 });
 

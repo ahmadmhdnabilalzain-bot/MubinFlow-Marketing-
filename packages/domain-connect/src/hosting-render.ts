@@ -6,6 +6,7 @@ import type { PictureLoader, RenderedStep } from "./guide-render";
 import type { Lang } from "./guide-types";
 import { PACK_LABELS as L } from "./hosting-labels";
 import { PACK_CSS } from "./hosting-style";
+import { waitFor, WAIT_SOURCE } from "./hosting-wait";
 import type { PackInput, PackSection, PackStep } from "./hosting-types";
 
 export type RenderArgs = {
@@ -52,11 +53,14 @@ function picture(a: RenderArgs, screen: string, mark?: string) {
   return uri ? `<figure><img src="${esc(uri)}" alt=""></figure>` : "";
 }
 
-const li = (body: string, pic = "") =>
-  `<li><span class="box"></span><p>${body}</p>${pic}</li>`;
+const li = (body: string, pic = "", box = true) => `<li>`
+  + `<span${box ? " class=\"box\"" : ""}></span><p>${body}</p>${pic}</li>`;
+
+/** Where the provider guide turns from opening to adding. */
+const ADDING = /^(same-name|add-|host$)/;
 
 function steps(a: RenderArgs, s: PackSection): string {
-  if (s.steps.length === 0) {
+  if (s.guide) {
     // a picture is shown once: the second record would otherwise sit
     // beside a picture of the first record's type and name
     const seen = new Set<string>();
@@ -66,11 +70,15 @@ function steps(a: RenderArgs, s: PackSection): string {
       seen.add(k);
       return picture(a, x.screen, x.mark);
     };
-    return a.guideSteps.map((x) => li(a.lang === "en" ? esc(x.text)
+    const cut = a.guideSteps.findIndex((x) => ADDING.test(x.id));
+    const part = s.guide === "open" ? a.guideSteps.slice(0, cut)
+      : a.guideSteps.slice(cut);
+    return part.map((x) => li(a.lang === "en" ? esc(x.text)
       : isolate(x.text), once(x))).join("");
   }
   return s.steps.map((x: PackStep) => li(fill(x.text[a.lang], a.input,
-    a.lang), x.pic ? picture(a, x.pic.screen, x.pic.mark) : "")).join("");
+    a.lang), x.pic ? picture(a, x.pic.screen, x.pic.mark) : "",
+  !x.note && !s.plain)).join("");
 }
 
 function part(a: RenderArgs, s: PackSection, n: number): string {
@@ -79,13 +87,18 @@ function part(a: RenderArgs, s: PackSection, n: number): string {
   const msg = s.message
     ? `<pre class="msg" dir="auto">${fill(s.message[a.lang], a.input,
       a.lang)}</pre>` : "";
-  return `<section><h2><span class="n">${n}</span>`
+  const long = s.guide || s.steps.length > 7 ? " class=\"long\"" : "";
+  return `<section${long}><h2><span class="n">${n}</span>`
     + `${fill(s.title[a.lang], a.input, a.lang)}</h2>${warn}`
     + `<ol>${steps(a, s)}</ol>${msg}</section>`;
 }
 
 function glance(a: RenderArgs): string {
-  const { input: i, lang } = a;
+  const { input: given, lang } = a;
+  // Pages adds its own records: no server address, no lines to add
+  const { ip, ...rest } = given;
+  const i: PackInput = given.files === "cloudflare-pages" || !ip ? rest
+    : { ...rest, ip };
   const row = (k: string, v: string) =>
     `<tr><th>${esc(k)}</th><td><bdi>${esc(v)}</bdi></td></tr>`;
   const rows = [row(L.site[lang], i.domain),
@@ -109,13 +122,15 @@ export function renderPack(a: RenderArgs): string {
     : "";
   const stamp = a.draft ? `<div class="stamp">${L.draft[lang]}</div>` : "";
   const parts = a.sections.map((s, k) => part(a, s, k + 1)).join("\n");
-  const src = [...new Set(a.sections.flatMap((s) => s.sources))];
+  const src = [...new Set([...a.sections.flatMap((s) => s.sources),
+    WAIT_SOURCE(i.company)])];
   return `<!doctype html>\n<html lang="${lang}" dir="${dir}"><head>`
     + `<meta charset="utf-8"><title>${L.title[lang]}: ${esc(i.domain)}`
     + `</title><style>${face}${PACK_CSS}</style></head><body>${stamp}`
     + `<header><p class="for">${L.for[lang]} <bdi>${esc(i.client)}</bdi></p>`
     + `<h1>${L.title[lang]}</h1><p class="dom"><bdi>${esc(i.domain)}</bdi>`
     + `</p></header>${holding}<p class="lead">${L.lead[lang]}</p>`
+    + `<p class="time">${L.time[lang]} ${waitFor(i.company)[lang]}</p>`
     + `${glance(a)}${parts}<p class="done">${L.done[lang]}</p>`
     + `<footer><p>${L.sources[lang]}</p><ul dir="ltr">`
     + src.map((u) => `<li>${esc(u)}</li>`).join("")

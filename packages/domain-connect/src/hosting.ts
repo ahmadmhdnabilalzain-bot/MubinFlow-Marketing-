@@ -14,22 +14,27 @@ import { MARKETING_ARABIC_RECORDS } from "./guide-records";
 import { expandSteps, type PictureLoader } from "./guide-render";
 import type { Guide, GuideRecord, Lang } from "./guide-types";
 import {
-  BEFORE, CHECK, HELP, MAIL, PADLOCK_CPANEL, PADLOCK_OTHER, PADLOCK_PAGES,
-  UNDO,
+  BEFORE, CHECK, HELP, MAIL, MAIL_REPLY, PADLOCK_CPANEL, PADLOCK_OTHER,
+  PADLOCK_PAGES, UNDO,
 } from "./hosting-common";
 import {
-  DOMAIN_DU, DOMAIN_ETISALAT, DOMAIN_HOSTINGER, DOMAIN_OTHER,
+  ADD_TITLE, DOMAIN_AESERVER, DOMAIN_DU, DOMAIN_ETISALAT, DOMAIN_HOSTINGER,
+  DOMAIN_OTHER, OPEN_TITLE, type OwnSteps,
 } from "./hosting-domains";
+import { existing, EXISTING_PAGES, OPEN_PAGES } from "./hosting-existing";
 import { DOMAIN_PAGES, FILES } from "./hosting-files";
 import { renderPack } from "./hosting-render";
 import { PACK_LABELS } from "./hosting-labels";
+import { WAIT_TEXTS } from "./hosting-wait";
 import type { DomainCompany, PackInput, PackSection } from "./hosting-types";
 
 const KNOWN: readonly DomainCompany[] = ["cloudflare", "godaddy", "tasjeel",
   "aeserver", "hostinger", "etisalat", "du"];
-const OWN: Partial<Record<DomainCompany, PackSection>> = {
-  hostinger: DOMAIN_HOSTINGER, etisalat: DOMAIN_ETISALAT, du: DOMAIN_DU,
-  other: DOMAIN_OTHER };
+const OWN: Partial<Record<DomainCompany, OwnSteps>> = {
+  hostinger: DOMAIN_HOSTINGER, etisalat: DOMAIN_ETISALAT,
+  aeserver: DOMAIN_AESERVER };
+const ASKED: Partial<Record<DomainCompany, typeof DOMAIN_DU>> = {
+  du: DOMAIN_DU, other: DOMAIN_OTHER };
 
 /** "e& (Etisalat)" is read by either of its two names. */
 export const marketingPackCompany = (name: string): DomainCompany =>
@@ -61,35 +66,55 @@ export function marketingPackRecords(i: PackInput): GuideRecord[] {
 /** The provider guide used for the pointing steps, when we hold one. */
 function guideOf(i: PackInput): Guide | undefined {
   const id = marketingPackCompany(i.company);
-  if (OWN[id]) return undefined;
+  if (OWN[id] || ASKED[id]) return undefined;
   const byNs = id === "tasjeel"
     ? marketingGuideByNameServers(i.nameServers ?? []) : undefined;
   return byNs ?? MARKETING_GUIDES.find((g) => g.id === id);
 }
 
-/** The sections in order; a provider guide stands for its own point
- * section (the steps are expanded at render time). */
-export function marketingPackSections(i: PackInput): PackSection[] {
+const guidePart = (g: Guide | undefined, part: "open" | "add"):
+  PackSection => ({ id: `${part}-guide-${g?.id}`, steps: [], guide: part,
+  sources: (g?.sources ?? []).map((s) => s.url),
+  title: part === "open" ? OPEN_TITLE : ADD_TITLE });
+
+/** Opening the records, then the mail check, the old lines, the new. */
+function pointing(i: PackInput):
+  { check: PackSection[]; change: PackSection[] } {
   const id = marketingPackCompany(i.company);
-  const g = guideOf(i);
-  const point: PackSection = i.files === "cloudflare-pages" ? DOMAIN_PAGES
-    : OWN[id] ?? { id: `point-guide-${g?.id}`, steps: [], sources:
-      (g?.sources ?? []).map((s) => s.url),
-    title: DOMAIN_HOSTINGER.title };
-  const padlock = i.files === "cloudflare-pages" ? PADLOCK_PAGES
-    : i.files === "cpanel" ? PADLOCK_CPANEL : PADLOCK_OTHER;
-  // Cloudflare's own record list, masked, beside the photo step
-  const mail: PackSection = id !== "cloudflare" ? MAIL : { ...MAIL,
+  const pic: PackSection = id !== "cloudflare" ? MAIL : { ...MAIL,
     steps: MAIL.steps.map((s) => s.id !== "photo" ? s : { ...s,
       pic: { screen: "cloudflare.check-list", mark: "columns" } }) };
-  return [BEFORE, mail, FILES[i.files], point, padlock, CHECK, UNDO, HELP];
+  if (i.files === "cloudflare-pages") {
+    return { check: [OPEN_PAGES, pic],
+      change: [EXISTING_PAGES, DOMAIN_PAGES] };
+  }
+  const asked = ASKED[id];
+  if (asked) {
+    return { check: [asked.ask, MAIL_REPLY], change: [asked.change] };
+  }
+  const g = guideOf(i);
+  const own = OWN[id];
+  return { check: [own?.open ?? guidePart(g, "open"), pic],
+    change: [existing(id), own?.add ?? guidePart(g, "add")] };
+}
+
+/** The sections in order; a provider guide's steps are expanded at
+ * render time. */
+export function marketingPackSections(i: PackInput): PackSection[] {
+  const padlock = i.files === "cloudflare-pages" ? PADLOCK_PAGES
+    : i.files === "cpanel" ? PADLOCK_CPANEL : PADLOCK_OTHER;
+  const { check, change } = pointing(i);
+  return [BEFORE, ...check, FILES[i.files], ...change, padlock, CHECK, UNDO,
+    HELP];
 }
 
 /** The new Arabic lines of the pack, each with its English. */
 export function marketingPackArabicLines(): MarketingArabicLine[] {
-  const all: PackSection[] = [BEFORE, MAIL, ...Object.values(FILES),
-    DOMAIN_PAGES, DOMAIN_HOSTINGER, DOMAIN_ETISALAT, DOMAIN_DU,
-    DOMAIN_OTHER, PADLOCK_CPANEL, PADLOCK_OTHER, PADLOCK_PAGES, CHECK,
+  const all: PackSection[] = [BEFORE, MAIL, MAIL_REPLY,
+    ...Object.values(FILES), DOMAIN_PAGES, OPEN_PAGES, EXISTING_PAGES,
+    ...Object.values(OWN).flatMap((o) => [o.open, o.add]),
+    ...Object.values(ASKED).flatMap((o) => [o.ask, o.change]),
+    ...KNOWN.map(existing), PADLOCK_CPANEL, PADLOCK_OTHER, PADLOCK_PAGES, CHECK,
     UNDO, HELP];
   const seen = new Map<string, MarketingArabicLine>();
   const put = (id: string, t: { en: string; ar: string }) =>
@@ -101,6 +126,7 @@ export function marketingPackArabicLines(): MarketingArabicLine[] {
     for (const x of s.steps) put(`${s.id}.${x.id}`, x.text);
   }
   for (const [k, t] of Object.entries(PACK_LABELS)) put(`label.${k}`, t);
+  WAIT_TEXTS.forEach((t, n) => put(`wait.${n}`, t));
   return [...seen.values()];
 }
 
@@ -137,13 +163,4 @@ export function marketingHostingPack(
     ...(o.font ? { font: o.font } : {}) });
   return { ok: true, lang: shown, html, draft,
     arabicHeld: lang === "ar" && !passed ? lines.length : 0 };
-}
-
-/** The files a website delivery must hold before it goes out: the PDF
- * in every language the client chose. */
-export function marketingHostingMissing(
-  paths: readonly string[], languages: readonly Lang[] = ["en"],
-): string[] {
-  return languages.map((l) => `guide/hosting-${l}.pdf`)
-    .filter((p) => !paths.includes(p));
 }

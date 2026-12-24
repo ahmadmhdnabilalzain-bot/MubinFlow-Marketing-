@@ -206,6 +206,7 @@
   "host-backup.titleDone",
   "host-backup.unknown",
   "host-backup.untick",
+  "hosting.pack-link-up",
   "intake-conversion.q.annoys",
   "intake-conversion.q.buyer",
   "intake-conversion.q.notReady",
@@ -582,6 +583,11 @@
   "timeline.social-settled",
   "timeline.social-shown",
   "timeline.social-silence",
-  "timeline.title"
+  "timeline.title",
+  "zip.pack-guide",
+  "zip.pack-line",
+  "zip.pack-reports",
+  "zip.pack-site",
+  "zip.pack-upload"
  ]
 }

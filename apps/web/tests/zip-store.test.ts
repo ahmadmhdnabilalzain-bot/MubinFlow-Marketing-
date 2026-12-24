@@ -13,7 +13,7 @@ import { deliverSiteZip } from "../src/server/zip-deliver";
 import { clearLook } from "../../../tools/lib/cheap-look/site.mjs";
 import type { HostKit } from "../src/server/kit";
 import {
-  C, ready, readZip as readZipFiles, SITE, world,
+  C, ready, readSite, SITE, world, PACK,
 } from "../../../packages/marketing/tests/marketing/zip-kit";
 
 // A page as the build makes it: a head, a title and a description. The
@@ -76,7 +76,8 @@ describe("the host's delivery", () => {
         files: SITE, reports: { scan: "x".repeat(200),
           audit: "y".repeat(200) } };
       for (const n of [1, 2]) {
-        const d = await deliverSiteZip(k, { ...i, look: clearLook });
+        const d = await deliverSiteZip(k, { pack: PACK, ...i,
+          look: clearLook });
         expect(!d.ok && d.code, `try ${n}`).toBe("origin-unknown");
       }
       const sent = await w.store.list(C, "client-message");
@@ -93,7 +94,7 @@ describe("the host's delivery", () => {
         registrar: "not yet chosen", dnsHolder: "unknown", at: w.now(),
         by: { kind: "client", id: "u-1" } });
       const k = { ports: { store: w.store } } as unknown as HostKit;
-      const d = await deliverSiteZip(k, { look: clearLook,
+      const d = await deliverSiteZip(k, { pack: PACK, look: clearLook,
       client: C, job: w.job,
         version: 1, name: "Rimal Cafe", files: SITE,
         pageRate: async () => [],
@@ -120,7 +121,7 @@ describe("the host's delivery", () => {
       expect(hero.ok).toBe(true);
       expect(none.ok).toBe(true);
       const k = { ports: { store: w.store } } as unknown as HostKit;
-      const d = await deliverSiteZip(k, { look: clearLook,
+      const d = await deliverSiteZip(k, { pack: PACK, look: clearLook,
       client: C, job: w.job,
         version: 1, name: "Rimal Cafe", files: SITE_OK,
         pageRate: async () => [],
@@ -132,7 +133,7 @@ describe("the host's delivery", () => {
       const bytes = readZip(C, rec.stored)!;
       expect(sha(bytes)).toBe(rec.sha256);
       // the domain the client named is in the site that went out (4tc)
-      const sent = readZipFiles(Buffer.from(bytes));
+      const sent = readSite(Buffer.from(bytes));
       expect(sent.get("robots.txt")).toContain("rimal-cafe.ae");
       expect(sent.get("sitemap.xml")).toContain("https://rimal-cafe.ae/");
       expect(sent.get("index.html")).toMatch(new RegExp('og:image"\\s+'

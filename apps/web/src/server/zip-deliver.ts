@@ -5,7 +5,7 @@
 import { marketingClientLine } from "@payroll/contract";
 import {
   marketingDeliverZip, marketingZipOrigin, type AssetRightsContext,
-  type MarketingJobEnv,
+  type MarketingJobEnv, type MarketingPack,
 } from "@payroll/marketing/marketing";
 import { handoverSite } from "../../../../tools/lib/site-handover.mjs";
 import { bundleQaFaults }
@@ -53,6 +53,9 @@ async function addressed(env: MarketingJobEnv, client: string, job: string,
  * unless a test supplies them (WU-6). */
 export async function deliverSiteZip(k: HostKit, i: { client: string;
   job: string; version: number; name: string; files: Site;
+  /** 5cr: the client's hosting PDF and host; without the PDF the
+   * package refuses the delivery. The runner passes none yet. */
+  pack?: MarketingPack;
   rights?: AssetRightsContext;
   reports?: { scan: string; audit: string };
   /** Replaces the QA gate over the delivered bundle (tests). */
@@ -83,5 +86,6 @@ export async function deliverSiteZip(k: HostKit, i: { client: string;
   return marketingDeliverZip(env, { kind: "system", id: "delivery" },
     { ...rest, files: site.files, reports, rights: given ?? hostRights(),
       keep: (_name, bytes) => keepZip(i.client, bytes),
+      pack: i.pack ?? { host: "other", pdfs: [] },
       pageRate: (files) => (pageRate ?? filesRateProblems)([...files]) });
 }

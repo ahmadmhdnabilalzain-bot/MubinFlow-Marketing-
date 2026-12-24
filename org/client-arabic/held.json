@@ -158,8 +158,8 @@
     "We could not read your orders just now."
    ],
    "figure": [
-    "Now {actual} per 30 days · target {low} to ",
-    "{high} · plan since {date}"
+    "Now {actual} per 30 days \u00b7 target {low} to ",
+    "{high} \u00b7 plan since {date}"
    ],
    "figure-never": [
     "No daily figure is read for this one."
@@ -980,7 +980,9 @@
    "step.website-film-script": [
     "read your film's script and approve it"
    ],
-   "step.hosting": ["get your finished files and hand-over guide ready"],
+   "step.hosting": [
+    "get your finished files and hand-over guide ready"
+   ],
    "documents-wait": [
     "Your website documents are ready. Read them and approve ",
     "them once, so we can carry on."
@@ -1952,7 +1954,7 @@
    "notPaused": [
     "{name}: we could not pause your campaign. Please open your ",
     "{name} ads account, find the campaign whose name starts ",
-    "“MubinFlow - Marketing” and press Pause. Our team has been ",
+    "\u201cMubinFlow - Marketing\u201d and press Pause. Our team has been ",
     "told."
    ],
    "notStarted": [
@@ -1986,7 +1988,7 @@
    "mayRun": [
     "We could not reach your Google Ads account, so your campaigns ",
     "there may still run. In Google Ads, open Campaigns, choose ",
-    "each campaign whose name starts “MubinFlow - Marketing” and ",
+    "each campaign whose name starts \u201cMubinFlow - Marketing\u201d and ",
     "press Pause."
    ],
    "daysOver": [
@@ -2112,6 +2114,31 @@
    ],
    "slotMoved": [
     "The post \"{id}\" has a new time: {when} (Gulf time)."
+   ]
+  },
+  "zip": {
+   "pack-line": [
+    "This is your website. website.zip holds the site. The hosting ",
+    "guide beside it shows how to put it online with your own domain. ",
+    "For any question, contact support."
+   ],
+   "pack-site": [
+    "website.zip: your website, ready to upload"
+   ],
+   "pack-guide": [
+    "hosting-en.pdf: how to put it online, step by step"
+   ],
+   "pack-reports": [
+    "reports/: the licence note and two checks of your site"
+   ],
+   "pack-upload": [
+    "Open hosting-en.pdf first, then upload website.zip as it says."
+   ]
+  },
+  "hosting": {
+   "pack-link-up": [
+    "Your delivery holds a hosting guide as a PDF. You buy your own ",
+    "domain name and hosting, and the guide takes you through it."
    ]
   }
  }

@@ -6,7 +6,7 @@ import {
   marketingLaunchProblems, marketingRecordHosting,
 } from "../../src/marketing";
 import {
-  agent, C, client, ready, reportsFor, RIGHTS, SITE, V, W, world,
+  agent, C, client, ready, reportsFor, RIGHTS, SITE, V, W, world, PACK,
 } from "./zip-kit";
 
 const A = "a".repeat(64), B = "b".repeat(64);
@@ -25,7 +25,7 @@ const noHost = (w: W) => marketingRecordHosting(w.env, { client: C,
 
 const deliver = (w: W) => marketingDeliverZip(w.env, agent, { client: C,
   job: w.job, version: V, name: "Rimal Cafe", files: SITE,
-  reports: reportsFor(), rights: RIGHTS, pageRate: async () => [],
+  reports: reportsFor(), pack: PACK, rights: RIGHTS, pageRate: async () => [],
     keep: (n) => `deliveries/${n}` });
 
 async function approved(stands: () => string) {

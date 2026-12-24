@@ -1,12 +1,14 @@
 # Making the client's hosting PDF
 
 We host no client site (4qt). Every website goes out with a PDF that puts
-it on the client's own company and domain (5cr). Delivery stops without it.
+it on the client's own company and domain (5cr). The delivery step refuses
+to send anything without it (`hosting-guide-missing`).
 
 ## When
 
-At delivery, once the zip of the site is built. Not before: the PDF names
-the zip file.
+Before delivery: the delivery step takes the PDF as input and builds the
+pack: `website.zip` (only the site), beside it the PDF, the reports and a
+README.
 
 ## Ask the client first (in the chat, no passwords, ever)
 
@@ -26,14 +28,13 @@ the zip file.
 node tools/domain-connect.mjs hosting-pdf <domain> \
   --client "<name>" --company "<company>" \
   --files cpanel|hostinger|cloudflare-pages|other \
-  --zip <name>.zip [--ip <address>] [--ns <name servers>] --out <dir>
+  [--ip <address>] [--ns <name servers>] --out <dir>
 ```
 
 - The command tries both languages; there is no language option.
-- `<dir>` gets `hosting-en.pdf`. Add it to the zip:
-  `mkdir guide; cp <dir>/hosting-en.pdf guide/; zip <name>.zip guide/*.pdf`
-- The PDF tells the client to remove `guide`, `reports` and `README.txt`
-  from the web folder. Never cut those steps: the PDF holds their address.
+- `<dir>` gets `hosting-en.pdf`. Hand it to the delivery as `pack.pdfs`,
+  with `pack.host` set to the `--files` value: the site's `.htaccess` or
+  `_headers` then travels in `website.zip`, and the other is left out.
 - It refuses a missing server address, a bad domain, and Cloudflare Pages
   for a domain held elsewhere. Fix the input, never the message.
 
@@ -47,6 +48,6 @@ English PDF now, and is told in the chat that the Arabic is being prepared.
 
 ## Not yet built
 
-Delivery does not stop by code yet: `marketingHostingMissing` names a
-missing PDF but the delivery step does not call it. Until it does, check by
-hand that the zip holds `guide/hosting-en.pdf`.
+No automatic flow makes the PDF at delivery: the runner passes none, so a
+no-host order is held until a person makes it. A client with no web space
+yet has no server address, and the command refuses without one.

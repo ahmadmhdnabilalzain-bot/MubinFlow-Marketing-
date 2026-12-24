@@ -1,23 +1,26 @@
-$ hosting-pdf cloudflare --company Cloudflare --files cloudflare-pages
-lab/w-make-hosting/pdf/cloudflare/hosting-en.pdf
-lab/w-make-hosting/pdf/cloudflare/hosting-ar-draft.pdf
-$ hosting-pdf eand --company e& (Etisalat) --files cpanel --ip 192.0.2.10
-lab/w-make-hosting/pdf/eand/hosting-en.pdf
-lab/w-make-hosting/pdf/eand/hosting-ar-draft.pdf
-$ hosting-pdf du --company du --files other --ip 192.0.2.10
-lab/w-make-hosting/pdf/du/hosting-en.pdf
-lab/w-make-hosting/pdf/du/hosting-ar-draft.pdf
-$ hosting-pdf aeserver --company AEserver --files cpanel --ip 192.0.2.10 --ns dns1.aeserver.com
-lab/w-make-hosting/pdf/aeserver/hosting-en.pdf
-lab/w-make-hosting/pdf/aeserver/hosting-ar-draft.pdf
+Live run, 24 December 2026. Fictitious client "Al Noor Tailors",
+alnoortailors.ae, test address 192.0.2.10. Nothing was sent anywhere.
 
-Without --draft the command writes English only and prints how many
-Arabic lines wait for the gate.
+node --import tsx lab/w-make-hosting/build.mjs
+node lab/w-make-hosting/check-pages.mjs lab/w-make-hosting/pdf/*
+  -> pages.txt: every part on one page or three lines each side.
 
-Fresh reader (Sonnet sub-agent, only clean-pool/websites/hosting/, an
-invented tailor: GoDaddy domain, Hostinger space): made a 6-page English
-PDF from the page's command without asking. It found: CNAME steps showed
-the A-record pictures; guide, reports and README.txt would go live with
-the site; no step for an existing record; no Hostinger login step; unclear
-points in make.md and look.md. These were mended after its run; it was not
-run a second time.
+Delivery through marketingDeliverZip:
+packages/marketing/tests/marketing/zip-pack.test.ts and the live
+scenarios zip-scenario and zip-guide-scenario.
+
+Fresh reader 1 (Sonnet, the clean-pool pages only, GoDaddy and
+Hostinger): CNAME steps showed A pictures; our folders would go live; no
+step for an existing record; no Hostinger login. Mended.
+
+Fresh reader 2 (Sonnet, the e& PDF only, old site and cPanel mail on the
+same server). The mail stop worked and mail survived. It stumbled on:
+server address unexplained; no cPanel login in "Before you start"; files
+possibly on a different server from the address; "old files"; backup copy
+never downloaded; the stop came after the old site was overwritten;
+"chat" not named; "all boxes" while some lines do not apply.
+Mended after its run, not re-run: the records and mail check now come
+before the upload; server check; login line; download; old index.php;
+"every box that applies".
+Left: where the cPanel address is, which chat, and the Hostinger server
+check have no source to name them.

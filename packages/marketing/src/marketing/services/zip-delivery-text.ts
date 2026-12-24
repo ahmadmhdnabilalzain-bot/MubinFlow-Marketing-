@@ -5,35 +5,41 @@
 // passes, the zip carries the English only.
 import {
   marketingClientArabicShown, marketingClientLine,
+  marketingClientLineHeld,
 } from "@payroll/contract";
 export type ZipFile = { path: string; bytes: number };
 
 const line = (k: string) => marketingClientLine(`zip.${k}`);
-const EN_LINE = line("line").en;
-const AR_LINE = line("line").ar;
+const PACK_KEYS = ["pack-line", "inside", "pack-site", "pack-guide",
+  "pack-reports", "readme", "pack-upload"];
 
-/** README.txt: the line in both languages and what is inside. */
+/** README.txt: the line in both languages and what is inside. Arabic
+ * only once every line has passed its gate (4me, 4wa). */
 export function marketingZipReadme(name: string,
   files: readonly ZipFile[]): string {
   const list = files.map((f) => `  ${f.path}`).join("\n");
-  const english = [`${name}`, "", EN_LINE, "", line("inside").en,
-    `  ${line("index").en}`, `  ${line("assets").en}`,
-    `  ${line("guide").en}`, `  ${line("readme").en}`, "", "Files:", list,
-    "",
-    line("upload").en, ""];
-  if (!marketingClientArabicShown("zip")) return english.join("\n");
-  return [...english, "=".repeat(40), "", AR_LINE, "",
-    line("inside").ar, `  ${line("index").ar}`,
-    `  ${line("assets").ar}`, `  ${line("guide").ar}`,
-    `  ${line("readme").ar}`, "",
-    line("upload").ar, ""].join("\n");
+  const said = (l: "en" | "ar") => {
+    const [first, inside, ...rest] = PACK_KEYS.map((k) => line(k)[l]);
+    const upload = rest.pop() as string;
+    return { first: first as string, items: [inside as string,
+      ...rest.map((r) => `  ${r}`)], upload };
+  };
+  const e = said("en");
+  const english = [`${name}`, "", e.first, "", ...e.items, "", "Files:",
+    list, "", e.upload, ""];
+  const held = PACK_KEYS.some((k) => marketingClientLineHeld(`zip.${k}`));
+  if (!marketingClientArabicShown("zip") || held) return english.join("\n");
+  const a = said("ar");
+  return [...english, "=".repeat(40), "", a.first, "", ...a.items, "",
+    a.upload, ""].join("\n");
 }
 
 /** The message that carries the download. */
 export function marketingDeliveryText(name: string) {
+  const inside = line("pack-line");
   return {
-    en: marketingClientLine("zip.delivery", { name, line: EN_LINE }).en,
-    ar: marketingClientLine("zip.delivery", { name, line: AR_LINE }).ar };
+    en: marketingClientLine("zip.delivery", { name, line: inside.en }).en,
+    ar: marketingClientLine("zip.delivery", { name, line: inside.ar }).ar };
 }
 
 /** A friendly reminder that offers help with the link-up. */

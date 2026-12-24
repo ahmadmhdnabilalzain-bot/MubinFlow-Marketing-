@@ -12,7 +12,7 @@ import { deliverSiteZip } from "../src/server/zip-deliver";
 import { clearLook } from "../../../tools/lib/cheap-look/site.mjs";
 import type { HostKit } from "../src/server/kit";
 import {
-  C, ready, readZip as readZipFiles, world,
+  C, ready, readSite, world, PACK,
 } from "../../../packages/marketing/tests/marketing/zip-kit";
 
 const PAGE = Buffer.from("<!doctype html>\n<html lang=\"en\" dir=\"ltr\">"
@@ -47,21 +47,21 @@ describe("a delivered website order", () => {
   it("holds every handover file and passed the QA gate", async () => {
     const { w, k } = await set();
     const seen: string[] = [];
-    const d = await deliverSiteZip(k, { look: clearLook,
+    const d = await deliverSiteZip(k, { pack: PACK, look: clearLook,
       client: C, job: w.job, version: 1,
       name: "Rimal Cafe", files: SITE, reports: REPORTS, pageRate: NO_FAULT,
       qa: async (f) => { seen.push(path.basename(f)); return []; } });
     expect(d.ok ? "" : d.message).toBe("");
     if (!d.ok) return;
     expect(seen).toEqual(["index.html"]);
-    const sent = readZipFiles(Buffer.from(readZip(C, d.delivery.stored)!));
+    const sent = readSite(Buffer.from(readZip(C, d.delivery.stored)!));
     for (const f of ["robots.txt", "sitemap.xml", "llms.txt",
       "llms-full.txt", "404.html"]) expect(sent.has(f), f).toBe(true);
   });
   it("is not delivered when the QA gate finds a fault", async () => {
     const { w, k } = await set();
     const before = readdirSync(dir).length;
-    const d = await deliverSiteZip(k, { look: clearLook,
+    const d = await deliverSiteZip(k, { pack: PACK, look: clearLook,
       client: C, job: w.job, version: 1,
       name: "Rimal Cafe", files: SITE, reports: REPORTS, pageRate: NO_FAULT,
       qa: async () => ["390 px: control covered: <button>"] });
@@ -73,7 +73,7 @@ describe("a delivered website order", () => {
     const { w, k } = await set();
     const page = Buffer.from(PAGE.toString()
       .replace("</body>", "<a href=\"gone.html\">Menu</a></body>"));
-    const d = await deliverSiteZip(k, { look: clearLook,
+    const d = await deliverSiteZip(k, { pack: PACK, look: clearLook,
       client: C, job: w.job,
       version: 1, name: "Rimal Cafe", reports: REPORTS, pageRate: NO_FAULT,
       files: [{ path: "index.html", bytes: page }, ...SITE.slice(1)] });
@@ -82,7 +82,7 @@ describe("a delivered website order", () => {
   it("is held by the real page check without a graphics card",
     async () => {
       const { w, k } = await set();
-      const d = await deliverSiteZip(k, { look: clearLook,
+      const d = await deliverSiteZip(k, { pack: PACK, look: clearLook,
       client: C, job: w.job,
         version: 1, name: "Rimal Cafe", files: SITE, reports: REPORTS,
         qa: async () => [] });
@@ -91,7 +91,7 @@ describe("a delivered website order", () => {
     }, 120_000);
   it("runs the real QA gate when none is given", async () => {
     const { w, k } = await set();
-    const d = await deliverSiteZip(k, { look: clearLook,
+    const d = await deliverSiteZip(k, { pack: PACK, look: clearLook,
       client: C, job: w.job, version: 1,
       name: "Rimal Cafe", files: SITE, reports: REPORTS,
       pageRate: NO_FAULT });

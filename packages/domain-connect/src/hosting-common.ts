@@ -12,6 +12,8 @@ const SSL = "https://docs.cpanel.net/cpanel/security/ssl-tls-status/";
 
 export const step = (id: string, en: string, ar: string): PackStep =>
   ({ id, text: { en, ar } });
+export const note = (id: string, en: string, ar: string): PackStep =>
+  ({ id, text: { en, ar }, note: true });
 
 export const BEFORE: PackSection = {
   id: "before", sources: [],
@@ -21,6 +23,8 @@ export const BEFORE: PackSection = {
       "احفظ الملف {zip} على جهازك."),
     step("login", "Find your login for {company}.",
       "جهّز بيانات دخولك إلى {company}."),
+    step("space", "Find your login for your web space, where files go.",
+      "جهّز بيانات دخولك إلى مساحة الاستضافة حيث تُرفع الملفات."),
     step("never", "Keep your passwords to yourself. We never ask for them.",
       "لا تعطِ كلمات مرورك لأحد. نحن لا نطلبها أبدًا."),
     step("time", "Choose a quiet time, outside your busy hours.",
@@ -28,32 +32,53 @@ export const BEFORE: PackSection = {
   ],
 };
 
-export const MAIL: PackSection = {
-  id: "mail", sources: [MS, GO],
-  title: { en: "Keep your email working", ar: "حافظ على عمل بريدك" },
-  warn: { en: "Email stops if the wrong line is changed or deleted. "
-    + "Change only the lines this guide names.",
-  ar: "يتوقف البريد إذا غُيّر السطر الخطأ أو حُذف. لا تغيّر إلا الأسطر "
-    + "التي يذكرها هذا الدليل." },
-  steps: [
-    step("photo", "When your records are on screen, photograph every line.",
-      "عندما تظهر سجلاتك على الشاشة، صوّر كل أسطرها."),
-    step("old", "Already an A or www line? Ask us before changing it.",
-      "هل يوجد سطر A أو www؟ اسألنا قبل تغييره."),
-    step("mx", "A line of type MX means email delivery. Leave it alone.",
-      "السطر من النوع MX يعني توصيل البريد. اتركه كما هو."),
-    step("txt", "Leave every line of type TXT alone. Mail checks use them.",
-      "اترك كل سطر من النوع TXT كما هو. فهو يُستخدم للتحقق من البريد."),
-    step("ms", "Microsoft 365: leave lines ending in "
-      + "mail.protection.outlook.com.",
-      "مع Microsoft 365: اترك الأسطر المنتهية بـ "
-      + "mail.protection.outlook.com."),
-    step("auto", "Leave the line named autodiscover alone too.",
-      "اترك أيضًا السطر المسمى autodiscover."),
-    step("google", "Google mail: leave lines naming smtp.google.com alone.",
-      "مع بريد Google: اترك الأسطر التي تذكر smtp.google.com."),
-  ],
-};
+const MAIL_WARN = { en: "Email stops if the wrong line is changed or "
+  + "deleted. Change only the lines this guide names.",
+ar: "يتوقف البريد إذا غُيّر السطر الخطأ أو حُذف. لا تغيّر إلا الأسطر "
+  + "التي يذكرها هذا الدليل." };
+const MAIL_STEPS: PackStep[] = [
+  step("mx", "Look at each line of type MX.",
+    "انظر إلى كل سطر من النوع MX."),
+  note("means", "MX means email delivery.", "MX يعني توصيل البريد."),
+  step("same", "Is its value {domain}, or a name ending in {domain}?",
+    "هل قيمته {domain} أو اسم ينتهي بـ {domain}؟"),
+  step("stop", "If yes, stop here and change nothing.",
+    "إن كان كذلك، توقف هنا ولا تغيّر شيئًا."),
+  step("send", "Then send us your photo in the chat.",
+    "ثم أرسل لنا الصورة في المحادثة."),
+  note("why", "Your email would move away with the website.",
+    "وإلا انتقل بريدك مع الموقع."),
+  step("keep", "If no, leave every MX line as it is.",
+    "إن لم يكن، اترك كل سطر MX كما هو."),
+  step("txt", "Leave every line of type TXT alone.",
+    "اترك كل سطر من النوع TXT كما هو."),
+  step("ms", "Microsoft 365: leave lines ending in "
+    + "mail.protection.outlook.com.",
+    "مع Microsoft 365: اترك الأسطر المنتهية بـ "
+    + "mail.protection.outlook.com."),
+  step("auto", "Leave the line named autodiscover alone too.",
+    "اترك أيضًا السطر المسمى autodiscover."),
+  step("google", "Google mail: leave lines naming smtp.google.com alone.",
+    "مع بريد Google: اترك الأسطر التي تذكر smtp.google.com."),
+];
+const MAIL_TITLE = { en: "Check your email before any change",
+  ar: "افحص البريد قبل أي تغيير" };
+
+/** For a client who sees the records on their own screen. */
+export const MAIL: PackSection = { id: "mail", sources: [MS, GO],
+  title: MAIL_TITLE, warn: MAIL_WARN, steps: [
+    step("photo", "Photograph every line on the screen.",
+      "صوّر كل الأسطر الظاهرة على الشاشة."),
+    ...MAIL_STEPS,
+  ] };
+
+/** For a client whose company sends the records back to them. */
+export const MAIL_REPLY: PackSection = { id: "mail-reply",
+  sources: [MS, GO], title: MAIL_TITLE, warn: MAIL_WARN, steps: [
+    step("photo", "Save their reply. It is your copy of the old lines.",
+      "احفظ ردهم. فهو نسختك من الأسطر القديمة."),
+    ...MAIL_STEPS,
+  ] };
 
 export const PADLOCK_CPANEL: PackSection = {
   id: "padlock", sources: [SSL],
@@ -116,7 +141,7 @@ export const CHECK: PackSection = {
 };
 
 export const UNDO: PackSection = {
-  id: "undo", sources: [],
+  id: "undo", sources: [], plain: true,
   title: { en: "If something goes wrong: undo", ar: "إن حدث خطأ: تراجع" },
   steps: [
     step("records", "Put the old record lines back, using your photo.",
@@ -129,7 +154,7 @@ export const UNDO: PackSection = {
 };
 
 export const HELP: PackSection = {
-  id: "help", sources: [],
+  id: "help", sources: [], plain: true,
   title: { en: "Who to ask", ar: "من تسأل" },
   steps: [
     step("company", "For your account or password, ask {company}.",

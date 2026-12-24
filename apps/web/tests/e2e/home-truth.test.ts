@@ -15,6 +15,8 @@ import { REQUIRED_CHECKS } from "@payroll/marketing-site-check/bar";
 import { marketingFileSiteBar, marketingFinalApproval,
   marketingRecordAsset } from "@payroll/marketing/marketing";
 import { deliverSiteZip } from "../../src/server/zip-deliver";
+import { PACK }
+  from "../../../../packages/marketing/tests/marketing/zip-kit";
 import { clearLook } from "../../../../tools/lib/cheap-look/site.mjs";
 import { all, chromium, CLIENT, jobWorld, moveOn, save, walk,
   type World } from "./home-truth-kit";
@@ -80,7 +82,7 @@ async function deliver(k: Parameters<Parameters<typeof moveOn>[0]>[0]) {
     registrar: "not yet chosen", dnsHolder: "unknown",
     at: new Date().toISOString(),
     by: { kind: "client", id: "u-owner-9" } } as never);
-  const d = await deliverSiteZip(k, { look: clearLook,
+  const d = await deliverSiteZip(k, { pack: PACK, look: clearLook,
       client: CLIENT, job: world.job,
     // no graphics card where tests run: the page check has its own tests
     pageRate: async () => [],

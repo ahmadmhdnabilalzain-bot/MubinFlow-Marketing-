@@ -10,7 +10,7 @@ One PDF holds only the client's company. A name is read either way:
 | Cloudflare | its record steps, or custom domain for Pages | yes |
 | GoDaddy | its record steps | yes |
 | Tasjeel | client area; cPanel when `--ns` shows its hosting | some |
-| AEserver | its DNS Management steps | none |
+| AEserver | its DNS Management steps, one action each | none |
 | Hostinger | its Domains, DNS steps | none |
 | e& (Etisalat) | the nic.ae dashboard buttons | none |
 | du | a ready message: du changes records for the client | none |
@@ -29,11 +29,12 @@ mail, so talk it through first; do not improvise it.
 | `cloudflare-pages` | the client's own free or paid Cloudflare account |
 | `other` | anything else, or the panel is unknown |
 
-## Mail
+## Order, old lines and mail
 
-Every PDF says: photograph the records first, leave MX and TXT lines,
-and what Microsoft 365 and Google mail lines look like. It never tells a
-client to delete a mail line.
+Open the records, photograph, check the mail lines, then upload the files,
+then change. An MX value equal to or ending in the domain stops the client:
+nothing changes and they send us the photo. Old A or www lines are expected:
+the PDF says change, delete extras, delete AAAA, or add.
 
 ## What is only the maker's word
 
