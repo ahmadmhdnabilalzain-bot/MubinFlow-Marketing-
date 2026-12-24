@@ -9,7 +9,8 @@ const plan = (model: string, width: number, height: number,
   refs: Ref[] = [], more: object = {}) => planFal(
   request("image", { model, requestSheet: "unused",
     asked: { width, height, format: "png" } }),
-  { sheet: 1 as const, prompt: "a loaf", ...more },
+  { sheet: 1 as const, kind: "image" as const, prompt: "a loaf",
+    ...more },
   refs as never, refs.map((r) => r.role));
 const pic = { mime: "image/png", data: "iVBORw0KGgo=" };
 const body = (p: ReturnType<typeof plan>) => {

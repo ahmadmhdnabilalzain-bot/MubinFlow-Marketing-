@@ -15,7 +15,8 @@ import { holdsOf } from './lib/film-holds.mjs';
 import { fileApproval } from './lib/social-script-approval.mjs';
 import { register } from 'tsx/esm/api';
 import { motionMaker } from './lib/website-motion-maker.mjs';
-import { madeMedia } from './lib/rich-media-record.mjs';
+import { folderDigest, madeMedia }
+  from './lib/rich-media-record.mjs';
 import { LIMITS } from './lib/site-optimise.mjs';
 import { fileTestModel } from './lib/motion-model-testfile.mjs';
 import { makersFor, motionJoined } from './lib/website-makers.mjs';
@@ -24,7 +25,13 @@ import { stateOf } from './lib/website-state.mjs';
 
 register();
 /** The maker with the loop open and the stub as its draft seat. */
+// the stand-in renderer's frames are a tenth of the real size
+const shape = { desk: { min: 120, max: 150, width: 192, height: 108,
+  maxBytes: 8_000_000, small: { width: 72, height: 40 } },
+phone: { min: 60, max: 60, width: 44, height: 90, maxBytes: 2_500_000 } };
+
 const maker = (deps) => motionMaker({ loop: config(false),
+  frameShape: shape,
   // a stand-in renderer brings its own clean: no Blender is asked for
   ...(deps.motionRender ? { blenderClean: () => {} } : {}), ...deps,
   ...(deps.ask ? { ask: stepAsk(deps.ask) } : {}) });
@@ -136,6 +143,41 @@ test('made-3d: the scene is rendered and named as the source', async () => {
     counts: { desk: 150, phone: 60 } });
 });
 
+test('made-3d: the client files hold the source and the tar, and the '
+  + 'frame folder is made for the build', async () => {
+  const kept = new Map();
+  const clientFiles = { put: async (client, f) => {
+    const ref = `${client}/${f.purpose}/${kept.size}.${f.extension}`;
+    kept.set(ref, Buffer.from(f.bytes));
+    return { ok: true, ref };
+  } };
+  const order = orderOf('made-3d');
+  const r = await maker({ ask: writer, motionRender: fakeRender,
+    clientFiles })(ctxOf(order));
+  const [rec] = r.records ?? [];
+  assert.ok(rec, r.message);
+  const { source, tar } = rec.clientFiles;
+  assert.match(source, /^[^/]+\/media\/0\.json$/);
+  assert.match(tar, /\/media\/1\.tar$/);
+  const file = path.join(temp(), 'kept.tar');
+  fs.writeFileSync(file, kept.get(tar));
+  assert.equal(JSON.parse(execFileSync('tar', ['-xOf', file, 'set.json'])
+    .toString()).source, source);
+  const dir = path.resolve(rec.frameSet.dir);
+  assert.equal(path.basename(dir), 'seq');
+  assert.ok(fs.existsSync(path.join(dir, 'still/desk-0.webp')));
+  assert.equal(rec.frameSet.digest, folderDigest(dir));
+});
+
+test('made-3d: a client file that cannot be stored stops the step',
+  async () => {
+    const clientFiles = { put: async () => ({ ok: false,
+      message: 'the store is full' }) };
+    const r = await maker({ ask: writer, motionRender: fakeRender,
+      clientFiles })(ctxOf(orderOf('made-3d')));
+    assert.match(r.message, /the store is full/);
+  });
+
 test('a set where something but the subject reaches the side', async () => {
   edge = true;
   asked.length = 0;
@@ -180,7 +222,11 @@ test('made-3d: a real CPU Blender render', { skip: !bpy && 'no bpy' },
     const small = (width, height, count) => ({ width, height, count });
     const r = await maker({ ask: writer, motionSizes: {
       quick: small(480, 270, 2), desk: small(480, 270, 3),
-      phone: { ...small(225, 450, 2), fit: 2 } } })(ctxOf(order));
+      phone: { ...small(225, 450, 2), fit: 2 } }, frameShape: {
+      desk: { min: 3, max: 3, width: 480, height: 270,
+        maxBytes: 8_000_000, small: { width: 240, height: 136 } },
+      phone: { min: 2, max: 2, width: 225, height: 450,
+        maxBytes: 2_500_000 } } })(ctxOf(order));
     assert.ok(r.records, r.message);
     checkMade(order, r.records[0]);
   });

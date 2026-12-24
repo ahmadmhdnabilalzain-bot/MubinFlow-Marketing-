@@ -4,7 +4,7 @@
     "WEB_BLOCKS of each package. Do not edit. Text fields are",
     "lists of lines: join them with a space."
   ],
-  "count": 106,
+  "count": 107,
   "blocks": [
     {
       "id": "alpha-loop",
@@ -4159,6 +4159,50 @@
       "needs": [
         "model",
         "video",
+        "picture"
+      ]
+    },
+    {
+      "id": "scroll-film",
+      "package": "@payroll/marketing-site-runtime",
+      "family": "media",
+      "kind": "mount",
+      "mount": "mountSequence",
+      "what": [
+        "A product that turns as the page scrolls, from the",
+        "order's own rendered frame set: a phone set and two",
+        "desktop sets."
+      ],
+      "props": {
+        "type": "object",
+        "properties": {
+          "folder": {
+            "type": "string",
+            "default": "assets/seq"
+          },
+          "alt": {
+            "type": "string",
+            "default": "Product"
+          }
+        },
+        "additionalProperties": false
+      },
+      "budget": {
+        "gzipBytes": 3000
+      },
+      "reducedMotion": [
+        "One still; no frame follows the scroll."
+      ],
+      "rtl": {
+        "supported": true,
+        "how": [
+          "No text; the picture is direction free."
+        ]
+      },
+      "fallback": [
+        "<img> of the folder's still/desk-0.webp in the host."
+      ],
+      "needs": [
         "picture"
       ]
     },

@@ -159,7 +159,9 @@ export async function wiringOf(h: ProdHost, env: Env = process.env,
     .catch(() => null) : null;
   const deliver = tools ? await deliverOf(h).catch(() => undefined)
     : undefined;
-  const made = tools ? await websiteMakers(env, seams.website)
+  // the makers put a job's frame set among the client's own files
+  const made = tools ? await websiteMakers(env,
+    { clientFiles: h.ports.files, ...seams.website })
     .catch(() => null) : null;
   if (tools) h.setPart("runner:website-makers", made ? "on" : "not-connected",
     made ? `the makers run on the host's model door; motion is ${made.motion

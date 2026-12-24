@@ -7,6 +7,7 @@ import {
   encode, ShotRefused, threeRenderer, validateShot,
   type RenderOptions, type ShotInput, type ShotRenderer,
 } from "@payroll/marketing-studio-three-d";
+import { routeFrames } from "./route-frames";
 import { blenderWithModel, routeModel } from "./route-model";
 import { shotAssets } from "./shot-assets";
 import type { RouteInput, RouteMade, RouteRefused } from "./types";
@@ -103,6 +104,9 @@ Promise<RouteMade | RouteRefused> {
     + `available: ${av.reason ?? "no reason given"}` };
   try {
     if (i.mode === "model") return await routeModel(r, checked, i.work);
+    if (i.mode === "frames") {
+      return await routeFrames(i, r, checked, assets);
+    }
     if (i.mode === "stills") {
       return { ok: true, blocked: [],
         frames: await stills(r, checked, i, assets) };

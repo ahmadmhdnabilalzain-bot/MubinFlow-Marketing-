@@ -15,7 +15,7 @@ import { conceptOf } from './concept-of.mjs';
 import { dirOf, uae } from './make-util.mjs';
 import { motionAsk, motionSeat } from './motion-write.mjs';
 import { conceptText, WRITER } from './preview-prompt.mjs';
-import { designRich } from './rich-media-record.mjs';
+import { designRich, folderDigest } from './rich-media-record.mjs';
 import { LIMITS } from './site-optimise.mjs';
 import { blenderClean, fileModel } from './motion-model.mjs';
 import { approvedModels, safeScene, sceneTask } from './motion-scene.mjs';
@@ -83,6 +83,31 @@ async function modelsFor(ctx, deps, k, python) {
     costUsd: filed.costUsd };
 }
 
+/** A file of the job put among the client's own; its reference. */
+async function upload(files, client, file, extension) {
+  const got = await files.put(client, { purpose: 'media', extension,
+    bytes: fs.readFileSync(file) });
+  if (!got.ok) throw new Error(`the client's files: ${got.message}`);
+  return got.ref;
+}
+
+/** The set as a site holds it, for the build to copy: the same files the
+ * workspace door makes of the tar. */
+async function unpacked(tar, dir, shape) {
+  const door = await import(new URL(
+    '../../packages/site-workspace/src/frame-set.ts', import.meta.url).href);
+  const { files } = await door.frameFiles(fs.readFileSync(tar),
+    shape ?? door.FRAME_SHAPE);
+  fs.rmSync(dir, { recursive: true, force: true });
+  for (const f of files) {
+    const to = path.join(dir, f.path);
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    fs.writeFileSync(to, f.data);
+  }
+  return { dir: path.relative(process.cwd(), dir),
+    digest: folderDigest(dir) };
+}
+
 /** The quick look, then the desk set and the phone set, and the films
  * and the tar made from them. */
 async function allSets(spec, deps, k) {
@@ -104,11 +129,19 @@ async function allSets(spec, deps, k) {
   const phone = await set('phone');
   await checkEdges([...desk, ...phone]);
   const renderedFrom = path.relative(process.cwd(), at('desk/scene.json'));
-  return { renderedFrom, quickLook: path.relative(process.cwd(), look),
+  const source = deps.clientFiles
+    ? await upload(deps.clientFiles, k.client, at('desk/scene.json'), 'json')
+    : renderedFrom;
+  const packed = await packFrames({ desk, phone, source,
+    out: at(`${k.id}-site.frames.tar`) });
+  const client = deps.clientFiles && { source,
+    tar: await upload(deps.clientFiles, k.client, packed, 'tar') };
+  const frameSet = await unpacked(packed, at('seq'), deps.frameShape);
+  return { renderedFrom, frameSet, ...(client ? { clientFiles: client } : {}),
+    quickLook: path.relative(process.cwd(), look),
     source: joined(desk, at('desk'), 1 / 24),
     upright: joined(phone, at('phone'), 1 / 10),
-    frames: await packFrames({ desk, phone, source: renderedFrom,
-      out: at(`${k.id}-site.frames.tar`) }) };
+    frames: packed };
 }
 
 /** 3D made in advance: the writer's scene, rendered here on the CPU. */
@@ -158,7 +191,8 @@ export function motionMaker(deps = {}) {
     // the model road runs its own loop: it takes the seat, not motionAsk
     const seat = motionSeat(ctx, deps);
     const k = { ask, seat, concept: concept ?? { id: 'none', centralIdea: '' },
-      dir, id: `${ctx.jobNumber}-hero` };
+      dir, client: ctx.order.client,
+      id: `${ctx.jobNumber}-hero` };
     try {
       const made = kind === 'film' ? await filmed(ctx, deps, k)
         : await rendered(ctx, deps, k);
@@ -179,6 +213,8 @@ function record(ctx, made, started, files) {
     model: made.renderedFrom ? 'blender' : 'film', round: 1,
     ...(made.renderedFrom ? { renderedFrom: made.renderedFrom,
       quickLook: made.quickLook } : {}),
+    ...(made.frameSet ? { frameSet: made.frameSet } : {}),
+    ...(made.clientFiles ? { clientFiles: made.clientFiles } : {}),
     ...(made.holds?.length ? { holds: made.holds } : {}),
     files: files.map((f) => path.relative(process.cwd(), f)), findings: 0,
     points: [], returns: 0, decidedBy: null, done: true,
