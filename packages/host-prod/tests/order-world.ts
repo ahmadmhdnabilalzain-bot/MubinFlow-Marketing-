@@ -23,7 +23,8 @@ export async function world(service: string, wire: (dir: string,
 RunnerWiring | Promise<RunnerWiring>, deps: HostDeps = {},
   /** What the service's own pages file before payment is asked. */
   beforePay?: (w: { h: Awaited<ReturnType<typeof host>>; order: string;
-    s: ReturnType<typeof hostServices> }) => Promise<unknown>) {
+    s: Awaited<ReturnType<ReturnType<typeof hostServices>["signup"]>> })
+    => Promise<unknown>) {
   process.env["MARKETING_PRICES_FILE"] ??= PRICES;
   process.env["MARKETING_PAYMENTS"] = "1";
   const h = await host(await freshDb(), deps);
