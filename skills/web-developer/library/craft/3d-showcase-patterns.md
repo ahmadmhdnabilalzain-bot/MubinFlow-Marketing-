@@ -24,7 +24,7 @@ cards.forEach((c, i) => {
 });
 ```
 
-Cards are `roundedPlane` meshes with emissive canvas textures. Phone:
+Cards are `roundedPlane` meshes with emissive picture textures. Phone:
 2.35 spread becomes 1.4 and cards drop to three.
 
 ## 2. Spring-rotated bevelled books (Stripe Press), demo 12
@@ -42,6 +42,9 @@ Stiffness 70, damping 11 settles in about 0.6 s without overshoot
 no pointer, so tilt on `deviceorientation` with consent or on tap.
 
 ## 3. Generative wireframe sphere (Fabric), demo 13
+
+Not buildable today: the build refuses lines built from data in code
+(5ad). The notes below are the record of the lab.
 
 ```js
 // 40 meridians + 26 parallels as short segments on a unit sphere,

@@ -52,7 +52,7 @@ and bulk rules"; the choice from "Choosing".
   the call to action.
 - Ran here (MJML 5.4.1): a one-section order email (logo, one line of
   text, one button) compiled to about 5.6 KB of HTML with 6 tables and
-  5 Outlook conditional comments. A six-section newsletter will be
+  5 Outlook conditional comments. A six-section template will be
   several times that, so count the bytes against the clip limit.
 - Trap: editing the compiled HTML by hand. Change the MJML and
   recompile; keep both in the repository.
@@ -69,7 +69,7 @@ and bulk rules"; the choice from "Choosing".
   Read the list's open data first; in the Gulf, Gmail and Apple Mail
   usually dominate (check the client's own report). [judgment]
 - Starting point: a paid preview service shows 50 or more clients
-  (settled by the managing-director agent); the free route is real
+  (a new paid service needs the owner's yes); the free route is real
   accounts in Gmail and Outlook plus Apple Mail on a phone and a laptop.
 - Check: image-off view, dark mode, 320 px width, Arabic version,
   link targets (UTM and tracking), unsubscribe link, plain-text part.
@@ -105,8 +105,8 @@ and bulk rules"; the choice from "Choosing".
 
 ## Choosing
 
-- MJML: fits a brand template used across campaigns and
-  transactional mail; fast, tested output. Misfit: a team that edits
+- MJML: fits a brand template used across transactional
+  mail; fast, tested output. Misfit: a team that edits
   HTML in a visual builder only.
 - The email platform's drag-and-drop editor: fits a marketing person
   who edits weekly. Misfit: a pixel-exact, Arabic-first layout.
