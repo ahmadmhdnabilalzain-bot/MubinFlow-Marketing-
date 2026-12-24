@@ -164,8 +164,11 @@ export function faults({ root = ROOT, today = new Date(), models,
   const out = [];
   for (const { id, kind, endpoints } of models) {
     const rec = records.find((r) => r.model === id);
-    if (!rec && !pending[id]) out.push(`${id}: no coverage record`);
-    if (!rec) continue;
+    if (!rec) {
+      out.push(pending[id] ? `${id}: pending (${pending[id]})`
+        : `${id}: no coverage record`);
+      continue;
+    }
     if (pending[id]) {
       out.push(`${id}: listed as pending but has a record`);
     }

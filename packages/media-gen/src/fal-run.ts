@@ -5,6 +5,7 @@
 // the endpoint's schema and prices it, sending nothing; `runFalOp` sends
 // it through the queue and returns every file made. The caller supplies
 // the seconds of any input film, which fal bills (fal-cost.ts).
+import { paidRefusal } from "../../../tools/lib/guide-gate.mjs";
 import { premake, type Plan } from "../../../tools/lib/pre-make.mjs";
 import { refuseYoung } from "./adults";
 import { noPlan, refuse } from "./answer";
@@ -95,6 +96,9 @@ Promise<{ ok: true; files: Uint8Array[]; id: string; cost: number;
 | Failure> {
   const unplanned = noPlan(c.planId);
   if (unplanned) return unplanned;
+  const unrecorded = paidRefusal(op.model);
+  if (unrecorded) return { ok: false, code: "render-refused",
+    message: unrecorded };
   // the pre-make gate (LEDGER 4tp, 4tr): before any call, nothing spent
   const refused = premakeRefusals({ kind: noun(op.model) === "picture"
     ? "pictures" : "video", madeBy: "gateway", inputs: [],
