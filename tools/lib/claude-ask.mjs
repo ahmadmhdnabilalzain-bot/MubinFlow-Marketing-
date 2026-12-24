@@ -123,7 +123,8 @@ function warmth(k, system, model) {
  * after stable-mark.mjs's mark is cached the same way, and is not read
  * for the call's actions. */
 export async function claudeAsk({ model, system = "", task, files = [],
-  step, actions, actionText, notesRoot, guides = [], maker, queries }) {
+  step, actions, actionText, notesRoot, guides = [], maker, queries,
+  cardWrite }) {
   const alias = aliasOf(model);
   // a rule read goes with its own rules only, a blind read with
   // nothing but its line (rule-door.mjs)
@@ -143,6 +144,7 @@ export async function claudeAsk({ model, system = "", task, files = [],
   // its calls is given the same guides and passages
   const acted = queries ? queries.join("\n") : task;
   return gatedCommand({ provider: "anthropic", model, query: task, queries,
+    ...(cardWrite ? { cardWrite: { system, files, guides } } : {}),
     actions, actionText: actionText ?? `${unstable(system)}
 ${acted}`,
     stepKind: ["review", "rank"].includes(step) ? "review" : "make",

@@ -37,6 +37,7 @@ import { goReason } from "./picture-go.mjs";
 import { barDoor, barHttp } from "./sector-bar-door.mjs";
 import { ruleCall } from "./rule-door.mjs";
 import { makerWriteCall } from "./maker-write.mjs";
+import { cardKnowledge, cardWriteCall } from "./card-write.mjs";
 import { isRender, planProblem } from "./render-plan.mjs";
 import { openingPlanProblem, openingProblem } from "./opening-guides.mjs";
 import { takeRecord } from "./prompt-record.mjs";
@@ -844,10 +845,15 @@ export async function gatedCommand(spec, run) {
   const write = spec.makerWrite ? makerWriteCall(spec) : null;
   if (spec.makerWrite && !write) fail(`job ${c.job ?? "none"}: a maker `
     + "write carries the writer's own guides and nothing else");
+  // a card writer carries the rules in force, not the guides (5br)
+  const card = spec.cardWrite ? cardWriteCall(spec) : null;
+  if (spec.cardWrite && !card) fail(`job ${c.job ?? "none"}: only a card `
+    + "writer's call may carry the card writer's words");
   // the sector bar (5af): refused before any spend when it is not there
   const bar = rule ? null : barDoor(c);
   const own = write && bar ? bar.into(write.k) : (rule ?? write)?.k;
-  const k = own ?? await doorWords(c, dir, bar);
+  const packed = own ?? await doorWords(c, dir, bar);
+  const k = card ? cardKnowledge(packed) : packed;
   // the estimate may depend on what the door packed into the call
   const est = typeof spec.estimateUsd === "function"
     ? spec.estimateUsd(k) : spec.estimateUsd;
@@ -861,7 +867,8 @@ export async function gatedCommand(spec, run) {
   if (c.order) writeOrderId(dir, c.order);
   const order = readOrderId(dir);
   const callId = crypto.randomUUID();
-  const door = (rule ?? write)?.door ?? { ...recordOf(k), delivered: true };
+  const door = card ?? (rule ?? write)?.door
+    ?? { ...recordOf(k), delivered: true };
   append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
     callId, basis: "pending", door }));
   let a;
@@ -879,7 +886,7 @@ export async function gatedCommand(spec, run) {
   // call's record (4zn)
   const said = stripAnswer(a) ?? a?.followed;
   const followed = shaped(said);
-  if (followed && !write) door.pool = { ...door.pool,
+  if (followed && !write && !card) door.pool = { ...door.pool,
     guides: { ...door.pool.guides, followed } };
   noteWorked(door, said, [a?.text ?? a?.answer?.text, a?.wrote]
     .filter(Boolean).join("\n"),
