@@ -18,7 +18,7 @@ let g: Awaited<ReturnType<typeof jobWorld>>;
 let works: Work[];
 
 beforeAll(async () => {
-  g = await jobWorld({ business: "Loomwood Interiors" });
+  g = await jobWorld({ business: "Sample Client" });
   const records = fileRecords(path.join(
     process.env["MARKETING_RUN_FOLDER"] as string, "service"));
   await records.put("social-order", `${CLIENT}/social`, {
@@ -52,7 +52,7 @@ describe("the month on the client's home", () => {
     expect(r.ok).toBe(false);
   });
   it("reads the business name from the sign-up", async () => {
-    expect(await businessOf(g.owner, CLIENT)).toBe("Loomwood Interiors");
+    expect(await businessOf(g.owner, CLIENT)).toBe("Sample Client");
   });
   it("names the month of the newest piece", () => {
     expect(monthOfWorks("en", works)).toBe("December");

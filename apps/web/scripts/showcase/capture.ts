@@ -1,23 +1,22 @@
-// One command for the home screens: seeds each example client, starts
-// the app on it and captures its home at 2x, desktop and phone, in
-// English and Arabic, dark and light.
-//   npx tsx scripts/showcase/capture.ts <out-folder> [world ...]
+// One command for the home screens: seeds the neutral example client,
+// starts the app on it and captures its home at 2x, desktop and phone,
+// in English and Arabic, dark and light.
+//   npx tsx scripts/showcase/capture.ts <out-folder>
 import { spawnSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { chromium, signInAs, startApp } from "../../tests/e2e/kit";
-import { WORLDS } from "./worlds";
 
 const WEB = path.resolve(import.meta.dirname, "../..");
-const [out, ...only] = process.argv.slice(2);
-if (!out) throw new Error("usage: capture.ts <out-folder> [world ...]");
+const [out] = process.argv.slice(2);
+if (!out) throw new Error("usage: capture.ts <out-folder>");
 mkdirSync(out, { recursive: true });
 export const SIZES = { desktop: { width: 1440, height: 900 },
   laptop: { width: 1280, height: 800 },
   phone: { width: 390, height: 844 } };
 
-for (const w of WORLDS.filter((x) => !only.length || only.includes(x.id))) {
-  const r = spawnSync("npx", ["tsx", "scripts/showcase/seed.ts", w.id],
+{
+  const r = spawnSync("npx", ["tsx", "scripts/showcase/seed.ts"],
     { cwd: WEB, encoding: "utf8",
       env: { ...process.env, MARKETING_RUN_FOLDER: "" } });
   const folder = /^FOLDER (\S+)/m.exec(r.stdout)?.[1];
@@ -54,7 +53,7 @@ for (const w of WORLDS.filter((x) => !only.length || only.includes(x.id))) {
             .catch(() => { throw new Error(`no picture at ${i.src}`); })));
         });
         const file = (part: string) => path.join(out,
-          `${w.id}-home-${name}-${lang}${part}.png`);
+          `home-${name}-${lang}${part}.png`);
         // dark is the home's own; light is asked for by the page
         for (const theme of ["dark", "light"]) {
           await p.evaluate((t: string) => document.documentElement
