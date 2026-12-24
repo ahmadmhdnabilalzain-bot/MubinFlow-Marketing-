@@ -4,11 +4,13 @@ import { describe, expect, it } from "vitest";
 import { planFal } from "../src";
 import { request } from "./kit";
 
+type Ref = { mime: string; data: string; role?: string };
 const plan = (model: string, width: number, height: number,
-  refs: { mime: string; data: string; role?: string }[] = [],
-  more: object = {}) => planFal(request("image", { model,
-  requestSheet: "unused", asked: { width, height, format: "png" } }), { sheet: 1 as const, prompt: "a loaf", ...more },
-refs as never, refs.map((r) => r.role));
+  refs: Ref[] = [], more: object = {}) => planFal(
+  request("image", { model, requestSheet: "unused",
+    asked: { width, height, format: "png" } }),
+  { sheet: 1 as const, prompt: "a loaf", ...more },
+  refs as never, refs.map((r) => r.role));
 const pic = { mime: "image/png", data: "iVBORw0KGgo=" };
 const body = (p: ReturnType<typeof plan>) => {
   if (!("body" in p)) throw new Error(p.message);
