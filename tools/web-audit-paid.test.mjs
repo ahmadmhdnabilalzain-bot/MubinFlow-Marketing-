@@ -48,7 +48,8 @@ test('a held picture is paid for once, however often the step runs',
     assert.match(first.message, /held/);
     assert.match(again.message, /held/);
     assert.equal(count(log, 'ask'), 1);
-    assert.equal(count(log, 'image'), 1);
+    // turned (24 December): a held sheet buys no picture at all
+    assert.equal(count(log, 'image'), 0);
   });
 
 test('a picture model that failed once does not cost the draft twice',

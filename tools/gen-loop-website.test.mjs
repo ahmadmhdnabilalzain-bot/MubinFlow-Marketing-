@@ -32,7 +32,8 @@ test("every render names the plan call its prompt came from (4tz)",
       image: async (r) => { plans.push(r.planId);
         return { png: Buffer.from("x"), costUsd: 0 }; } })[
       "website-visuals"](ctx);
-    assert.equal(plans.length, 2);
+    // one paid make: the sheet is reviewed before it, nothing drafted
+    assert.equal(plans.length, 1);
     assert.ok(plans.every(Boolean), JSON.stringify(plans));
   });
 
@@ -109,22 +110,24 @@ function picture(loop) {
   return { log, run: () => m(ctx) };
 }
 
-test("a picture maker: prompt, render, Opus review, final render",
+test("a picture maker: prompt, Opus review, one render, judged",
   async () => {
     const { log, run } = picture(config(false));
     const out = await run();
-    assert.deepEqual(log, ["ask@claude-sonnet-5-6", "image:a prompt",
-      "review@claude-opus-5-6", "image:a prompt"]);
+    assert.deepEqual(log, ["ask@claude-sonnet-5-6",
+      "review@claude-opus-5-6", "image:a prompt",
+      "review@claude-opus-5-6"]);
     assert.equal(out.records[0].kind, "make");
     assert.equal(out.records[0].loop.status, "final");
-    assert.ok(Math.abs(out.cost - 0.5) < 1e-9, String(out.cost));
+    // one picture is bought, not two
+    assert.ok(Math.abs(out.cost - 0.3) < 1e-9, String(out.cost));
   });
 
-test("a picture maker under the hold: draft and its render only",
+test("a picture maker under the hold: the sheet only, no picture",
   async () => {
     const { log, run } = picture(config(true));
     const out = await run();
-    assert.deepEqual(log, ["ask@claude-sonnet-5-6", "image:a prompt"]);
+    assert.deepEqual(log, ["ask@claude-sonnet-5-6"]);
     assert.equal(out.ok, false);
     assert.match(out.message, /review held \(4ts\)/);
   });
