@@ -38,9 +38,9 @@ skills/crm-email-specialist/playbooks/core-flows.md	90	7cc428fdac30	1d372bad7489
 skills/crm-email-specialist/playbooks/crm-setup-clean.md	81	ec187c406c7d	ef4ffeb71015	1	Set up and clean CRM fields, stages and duplicates
 skills/crm-email-specialist/playbooks/deliverability.md	126	ad3cdd137ad9	bdb5422c49c5	3	Set up authentication and watch complaints to stay in inboxes
 skills/crm-email-specialist/playbooks/dm-funnels.md	172	682d03d7eef1	-	0	Specify comment and keyword DM funnels within platform windows
-skills/crm-email-specialist/playbooks/email-campaign.md	97	6bd0a3170ade	16980cf212b9	1	Plan, build and release one campaign with tests and gates
+skills/crm-email-specialist/playbooks/email-campaign.md	97	a9fab1f8e8b8	-	1	Plan, build and release one campaign with tests and gates
 skills/crm-email-specialist/playbooks/incident-misend-deliverability.md	289	5e856a075af5	42207f2f8c55	1	Stop, assess and correct a wrong send or delivery drop
-skills/crm-email-specialist/playbooks/launch-send.md	109	b45ad50066a7	-	0	Stage a product launch announcement to an engaged list
+skills/crm-email-specialist/playbooks/launch-send.md	108	351e9b1bbb82	-	0	Stage a product launch announcement to an engaged list
 skills/crm-email-specialist/playbooks/lead-nurture-renewal.md	108	4367eb257d11	13627eb0a3a5	2	Nurture leads and remind customers before a renewal date
 skills/crm-email-specialist/playbooks/lead-scoring-routing.md	129	1700cfa694ec	ca0d629421a0	1	Score leads by fit and engagement and route to owners
 skills/crm-email-specialist/playbooks/lifecycle-map.md	161	c8a0995f83dc	-	0	Draw the client's lifecycle stages, flows and owners
@@ -55,12 +55,11 @@ skills/crm-email-specialist/playbooks/send-log-reconciliation.md	82	c556b82d2200
 skills/crm-email-specialist/playbooks/small-business-budget.md	101	961c72b331f5	-	0	Fit the lifecycle plan to a small business's budget
 skills/crm-email-specialist/playbooks/sms-marketing.md	93	3794219caf83	acc884b58a6f	1	Run SMS within UAE hours, sender names and opt-out rules
 skills/crm-email-specialist/playbooks/upgrade-flow.md	98	1df56c2a2a88	e462ac69f999	3	Move existing customers to a higher plan at the right moment
-skills/crm-email-specialist/playbooks/whatsapp-marketing.md	177	3e0b41d4ea19	-	0	Plan WhatsApp templates, opt-in and costs as advice only
+skills/crm-email-specialist/playbooks/whatsapp-marketing.md	177	22e26ef96e06	-	0	Plan WhatsApp templates, opt-in and costs as advice only
 skills/crm-email-specialist/sources.md	2595	5548605cabeb	-	0	Trace every cited figure and rule to its recorded page
 skills/crm-email-specialist/templates/assessment-lifecycle.md	92	316c098ffaea	-	0	Fill the outside lifecycle assessment with graded findings
-skills/crm-email-specialist/templates/email-campaign.md	91	1563d5acc5fa	-	0	Fill one campaign build sheet with audience, gates and checks
 skills/crm-email-specialist/templates/lifecycle-map.md	121	187d8a172c61	692c159f8575	1	Fill the client lifecycle map with stages, flows and consent
-skills/crm-email-specialist/templates/lifecycle-report.md	76	78cdc9f61f19	-	0	Fill the monthly lifecycle report with reconciled tables
+skills/crm-email-specialist/templates/lifecycle-report.md	76	0048a1e6d0d5	-	0	Fill the monthly lifecycle report with reconciled tables
 skills/crm-email-specialist/tools.md	147	f75eb83aba1d	-	1	Choose and use CRM, email and WhatsApp tools within limits
 skills/crm-email-specialist/uae.md	131	b33acf698764	332479b45578	1	Adjust channels, language, calendar and hosting for UAE clients
 skills/cro-specialist/SKILL.md	249	5c41aba90d1a	-	0	Routes conversion work: audit, test, form or page-spec decisions.

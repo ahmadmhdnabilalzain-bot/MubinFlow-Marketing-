@@ -33,3 +33,9 @@ One line a fault: file, line after mending, said, now, why.
 - skills/taste/library/sector-bars/finance-commodities-web3.md line 96: said:
   "one shape from the mark for loader"; now: "for the opening"; why: Item 13
   and G36 rule a loader out.
+
+## Sweep 8
+
+- skills/taste/library/sector-bars/tech-ai-saas.md line 56: said: with
+  nothing holds the content; now: with nothing holding the content back;
+  why: the check could not be read as a sentence.
