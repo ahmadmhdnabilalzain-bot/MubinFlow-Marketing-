@@ -24,7 +24,7 @@ const GOOD = '<!doctype html><html lang="en" dir="ltr"><head><title>Ghaf '
 const planned = { ok: true, record: { calls: [] }, plan: {
   picked: 'i1', ideas: [{ id: 'i1', does: 'press the frame', answers:
     'the workshop opens', sources: [] }], plan: {}, tool: {}, parts: [],
-  blender: [], used: [], behaviours: [] } };
+  used: [], behaviours: [] } };
 const run = (t, extra) => {
   const { ctx } = scratch(t);
   const tasks = [];

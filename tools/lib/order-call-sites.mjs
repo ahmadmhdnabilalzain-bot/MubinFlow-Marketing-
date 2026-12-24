@@ -3,6 +3,8 @@
 // a test fails if a file asks Claude and is in neither list. `needle`:
 // the text that proves the site reads the context.
 export const ORDER_CALL_SITES = [
+  { file: 'tools/lib/website-interaction.mjs', call: 'interaction plan',
+    needle: 'orderContext(ctx.order)' },
   { file: 'tools/lib/make-concept-run.mjs', call: 'review and bench',
     needle: 'orderContext(order)' },
   { file: 'tools/lib/make-concept-run.mjs', call: 'blind bench',
@@ -57,6 +59,12 @@ export const ORDER_CALL_SITES = [
 
 const LIB = 'builds the library\'s own packs and pictures, not an order';
 export const NOT_ON_AN_ORDER = [
+  { file: 'tools/lib/interaction-trial.mjs',
+    why: 'the director sees filmed frames and the plan made from the '
+      + 'order context; it scores and writes nothing for the order' },
+  { file: 'tools/lib/own-module-step.mjs',
+    why: 'the writer is given one need and the plan, made from the '
+      + 'order context; the review sees only that need and its code' },
   { file: 'tools/lib/sector-bar-seats-testkit.mjs',
     why: 'a proof that the bar reaches the seats, its model a stand-in' },
   { file: 'tools/lib/bed-cast-seat.mjs',

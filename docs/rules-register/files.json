@@ -39316,6 +39316,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/site-runtime/tests/walk-in-core.test.ts",
     "packages/site-runtime/tests/web-b-keys.test.ts"
    ]
   },
@@ -39842,6 +39843,45 @@
    "check": "code",
    "evidence": [
     "packages/site-runtime/tests/units.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/walk-in/checks.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// What must hold inside a product page, asked of a ",
+    "running browser. Any"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/walk-in.browser.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/walk-in/flow.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// true only when this visit walked in itself, so going ",
+    "back is safe"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/walk-in-core.test.ts"
+   ]
+  },
+  {
+   "id": "packages/site-runtime/src/walk-in/pose.ts",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// scene must land exactly where the product page draws ",
+    "the same"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/site-runtime/tests/walk-in-core.test.ts"
    ]
   },
   {
