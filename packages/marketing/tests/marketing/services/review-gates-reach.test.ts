@@ -69,12 +69,17 @@ describe("review: gates that cannot be found are not a pass", () => {
 
 // Without these marks the web app's bundler puts a stub that always
 // throws in place of the import, and `next build` still succeeds.
+const LEFT_ALONE =
+  /import\(\s*\/\* turbopackIgnore: true \*\/\s*\/\* webpackIgnore/;
+const loader = () => readFileSync(path.join(import.meta.dirname,
+  "../../../src/marketing/services/toolhost-pack-gates.ts"), "utf8");
+
 describe("review: the bundler leaves the script import alone", () => {
   it("marks the import for both bundlers", () => {
-    const src = readFileSync(path.join(import.meta.dirname,
-      "../../../src/marketing/services/toolhost-pack-gates.ts"),
-    "utf8");
-    expect(src).toMatch(
-      /import\(\s*\/\* turbopackIgnore: true \*\/\s*\/\* webpackIgnore/);
+    const now = loader();
+    const bare = now.replace(/\/\* (turbopack|webpack)Ignore: true \*\//g,
+      "");
+    expect([now, bare].map((t) => LEFT_ALONE.test(t)))
+      .toEqual([true, false]);
   });
 });
