@@ -848,7 +848,7 @@
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10638940
+   "bytes": 10639100
   },
   "seo-geo/craft": {
    "files": 963,
@@ -971,9 +971,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "51f5967e5824be4f",
+   "bc7dea5bab393a96",
    "rules",
-   287500
+   288268
   ],
   "docs": {
    "benchmarks": {
@@ -11075,7 +11075,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "cd69b8181e2962f8",
+     "252eacf8d3ce4d27",
      "order-steps",
      30416
     ]
@@ -39655,9 +39655,9 @@
      "engagement-tactics.md": [
       "Engagement tactics and their honest limits",
       "Use when the client asks for more comments, sha...",
-      "db1e764c7d210959",
+      "786c857c45b7e2e0",
       "craft",
-      4043
+      4202
      ],
      "format-by-kpi.md": [
       "Format by KPI, and the promotion ceiling",
@@ -40274,9 +40274,9 @@
      "crisis.md": [
       "Playbook: negative feedback and social crisis",
       "A complaint is spreading, a post contains an er...",
-      "cecbfd909c4cad11",
+      "11f2e1f3e58a1437",
       "craft",
-      7872
+      7873
      ],
      "direct-the-video.md": [
       "Playbook: script, storyboard, shoot and edit a...",

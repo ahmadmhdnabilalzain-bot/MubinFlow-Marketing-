@@ -85,7 +85,8 @@ Nobody signs, types his words or adds a lift for him.
   scenes through the loop; every made thing paid once, twice at most;
   a website in English only, Arabic only or both; no fixed voice, a
   voice cast per film; speech straight to ElevenLabs; free licensed music
-  beds (the first eight are being taken out: their site refuses robots); captions from the approved script; no client password or
+  beds (the first eight are being taken out: their site refuses
+  robots); captions from the approved script; no client password or
   host key held; the road that sent to a client's customers deleted;
   sound effects really in the film; rendered 3D at 24 true frames;
   Lenis and Remotion out; the site film's script approved by the client;
