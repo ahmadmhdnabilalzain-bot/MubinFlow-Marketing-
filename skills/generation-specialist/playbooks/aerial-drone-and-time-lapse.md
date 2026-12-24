@@ -69,9 +69,8 @@ a real place.
 - The facade pull-back: start from a still of the facade from the
   client's pictures so signage and balconies are true; Arabic signage
   is composited ([Arabic text test](../frameworks/arabic-in-images.md)).
-- A second model for a hard move: choose by
-  [choose the model](choose-the-model.md); the start still is the
-  anchor for both.
+- A hard move that fails: change the shot; no second model is taken
+  unasked.
 - A rise over natural ground is the shown strength; a dense city is not
   shown. Test the city on the first shot before planning more.
 

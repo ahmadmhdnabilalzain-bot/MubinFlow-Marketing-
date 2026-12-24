@@ -84,6 +84,6 @@ thumbnail size side by side.
 - A commissioned artist keeps copyright unless assigned in writing;
   state the assignment or the licence scope.
 - AI-assisted illustration has uncertain rights; follow
-  `playbooks/ai-images.md` and `licensing.md` and say so to the client.
+  `playbooks/ai-images.md` and `licensing.md`.
 - Do not imitate a living artist's style by name.
 - Check faces for UAE-appropriate dress and gesture (`uae.md`).

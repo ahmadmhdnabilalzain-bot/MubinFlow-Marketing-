@@ -111,12 +111,9 @@ async function loopOf(d, file, dir, id, brand) {
     accentWords: hot, duration: 4 }), tok, { out: mp4,
     format: d.shape ?? '4:5', quality: 'looks',
     work: path.join(dir, `${id}-loop-work`) });
-  const gif = m.makeGif(mp4, path.join(dir, `${id}-loop.gif`),
-    { width: 1080 });
   fs.rmSync(path.join(dir, `${id}-loop-work`), { recursive: true,
     force: true });
-  return { mp4: path.basename(mp4), gif: path.basename(gif.out),
-    gifBytes: gif.bytes };
+  return { mp4: path.basename(mp4) };
 }
 
 /** Lays one post. `art` is the picture's bytes; `standIn` is true when
@@ -166,7 +163,7 @@ export async function makeDesign({ id, d, art, standIn, dir, brand, proof,
     }
     rec.loop = await loopOf(d, path.join(dir, `${id}.png`), dir, id,
       ctx.brand);
-    if (rec.loop) files.push(rec.loop.mp4, rec.loop.gif);
+    if (rec.loop) files.push(rec.loop.mp4);
     if (d.trend) rec.trend = d.trend.format;
     return { ok: true, files, design: rec };
   } catch (e) {

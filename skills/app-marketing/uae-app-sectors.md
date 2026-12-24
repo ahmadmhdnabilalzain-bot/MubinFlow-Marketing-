@@ -44,8 +44,8 @@ and repeat use. [judgment]
   [ecommerce](../ecommerce/SKILL.md) and the food and delivery file in
   [industry-playbooks](../industry-playbooks/SKILL.md).
 - **Mobility (ride, rental, scooters)**: demand is local and live;
-  geo-targeted campaigns, airport and tourist peaks, and an
-  Arabic and English listing. Safety and licence claims need
+  geo-targeted campaigns, airport and tourist peaks, and a listing
+  in each chosen language. Safety and licence claims need
   checking against the operator's licence.
 - **Fintech and banking**: ads and store text are regulated; claims
   are checked by automated readers against the compliance pack, and

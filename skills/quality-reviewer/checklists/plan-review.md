@@ -19,8 +19,8 @@ fails on evidence; write the asset id of any failure. One failed
   reserved; the worst case (each estimate times its `attempts`) is
   written and the plan says how it is met.
 - [ ] Every real product, person, place or logo has a reference.
-- [ ] Every real person's likeness has consent on file; a voice that
-  clones someone has consent on file.
+- [ ] Every real person's likeness has consent on file; no voice
+  clones a real person.
 - [ ] Every asset the plan calls risky has a fall-back that needs no
   new money, or a step already in the plan.
 - [ ] No claim in a request lacks a claims-log row.

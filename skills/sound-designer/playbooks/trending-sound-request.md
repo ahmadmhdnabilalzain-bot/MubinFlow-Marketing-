@@ -20,8 +20,7 @@ fashionable sound in a film.
    voice or song, a clip of a film: not for a brand's paid or business
    post. [unverified] See compliance for the law.
 4. If not allowed, offer the nearest cleared option: a library track of
-   the same tempo and mood; a generated track made in the same style
-   (not a copy, and only once our music plan covers client work, see
+   the same tempo and mood; never a generated track (see
    [music and licensing](../frameworks/music-and-licensing.md)); a bed
    and a timed cue.
 5. Check the date: a sound used a week late reads as late. Done when

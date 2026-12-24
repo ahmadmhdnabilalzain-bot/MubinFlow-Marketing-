@@ -28,6 +28,13 @@ stand-in never answers three times. Times in `hang.txt`.
 Picture 12 also shows the waiting sign still on between tries; that was
 fixed afterwards (`apps/web/tests/chat-desk-turns.test.ts`).
 
+The server gone: `npx tsx scripts/live-chat-offline.ts <folder>`.
+Times in `offline.txt`.
+
+- 14: the screen says there is no connection, keeps what was sent and
+  what is half typed
+- 15: back, signed in again, sent by itself and answered
+
 Real agent turn times (`apps/web/scripts/live-chat-measure.ts`): first
 turn 19.0 s, replies 28.8 s and 25.7 s, one model call each; the
 "are you there?" judge 4.2 to 4.5 s.

@@ -136,7 +136,7 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-production-plan.md",
-   "hash":"989867382e",
+   "hash":"e24cc7f228",
    "tags":[
    "filmed","vertical","evidence","hook","line","owner","technician",
    "titles"
@@ -145,21 +145,21 @@
    [11,2,"Piece"],
    [20,2,"Destinations"],
    [29,2,"Routes"],
-   [46,2,"Edit and motion"],
-   [52,2,"Title sheet"],
-   [56,2,"Mix sheet"],
-   [60,2,"Steps"],
-   [74,2,"Right size"],
-   [85,2,"Rights"],
-   [97,2,"Who does what"],
-   [106,2,"Shoots"],
-   [110,2,"Plan score"],
-   [143,2,"Open items"],
-   [149,2,"Hand-off"]
+   [45,2,"Edit and motion"],
+   [51,2,"Title sheet"],
+   [55,2,"Mix sheet"],
+   [59,2,"Steps"],
+   [73,2,"Right size"],
+   [84,2,"Rights"],
+   [96,2,"Who does what"],
+   [105,2,"Shoots"],
+   [109,2,"Plan score"],
+   [142,2,"Open items"],
+   [148,2,"Hand-off"]
   ]},
   {"file":
    "rimal-production-plan.md",
-   "hash":"134649373a",
+   "hash":"0c085571d3",
    "tags":[
    "layla","filmed","evidence","line","roaster","signed","pour","titles"
   ],"sections":[
@@ -167,17 +167,17 @@
    [11,2,"Piece"],
    [19,2,"Destinations"],
    [27,2,"Routes"],
-   [38,2,"Edit and motion"],
-   [44,2,"Title sheet"],
-   [48,2,"Mix sheet"],
-   [52,2,"Steps"],
-   [61,2,"Right size"],
-   [69,2,"Rights"],
-   [81,2,"Who does what"],
-   [90,2,"Shoots"],
-   [94,2,"Plan score"],
-   [126,2,"Open items"],
-   [132,2,"Hand-off"]
+   [37,2,"Edit and motion"],
+   [43,2,"Title sheet"],
+   [47,2,"Mix sheet"],
+   [51,2,"Steps"],
+   [60,2,"Right size"],
+   [68,2,"Rights"],
+   [80,2,"Who does what"],
+   [89,2,"Shoots"],
+   [93,2,"Plan score"],
+   [125,2,"Open items"],
+   [131,2,"Hand-off"]
   ]},
   {"file":
    "tharwa-production-plan.md",
@@ -223,24 +223,24 @@
   ]},
   {"file":
    "camera-and-lens-language.md",
-   "hash":"f60ac59ffd",
+   "hash":"e26419a29b",
    "tags":[
    "lens","judgment","sensor","frame","look","shot","depth","focus"
   ],"sections":[
    [1,1,"Camera and lens language"],
-   [13,2,"The order of decisions"],
-   [23,2,"Sensor size and what \"35 mm\" means"],
-   [42,2,"Horizontal field of view by focal length"],
-   [55,2,"What each focal length says (Super 35)"],
-   [95,2,"Lens families"],
-   [127,2,"Movement"],
-   [148,2,"Words a video model obeys"],
-   [174,2,"When the standard move is wrong"],
-   [183,2,"What to check first when a shot looks wrong"],
-   [190,2,"Camera settings, read from the maker today (2026-12-14)…"],
-   [218,2,"Traps"],
-   [228,2,"Choosing"],
-   [244,2,"Sources used in this file"]
+   [16,2,"The order of decisions"],
+   [26,2,"Sensor size and what \"35 mm\" means"],
+   [45,2,"Horizontal field of view by focal length"],
+   [58,2,"What each focal length says (Super 35)"],
+   [98,2,"Lens families"],
+   [130,2,"Movement"],
+   [151,2,"Words a video model obeys"],
+   [177,2,"When the standard move is wrong"],
+   [186,2,"What to check first when a shot looks wrong"],
+   [193,2,"Camera settings, read from the maker today (2026-12-14)…"],
+   [221,2,"Traps"],
+   [231,2,"Choosing"],
+   [247,2,"Sources used in this file"]
   ]},
   {"file":
    "camera-specs-and-flicker.md",
@@ -333,24 +333,24 @@
   ]},
   {"file":
    "light-design.md",
-   "hash":"ed309310d2",
+   "hash":"d85fbbb5d6",
    "tags":[
    "light","faces","shadows","window","colour","ratio","source","warm"
   ],"sections":[
    [1,1,"Light design"],
-   [12,2,"Light is chosen from the emotion, then the source"],
-   [21,2,"Quality, direction, ratio"],
-   [41,2,"Colour temperature"],
-   [68,2,"Exposure, contrast and the skin"],
-   [80,2,"Scene patterns (each a worked default)"],
-   [97,2,"Practical limits of generated light"],
-   [109,2,"Words a video model obeys"],
-   [128,2,"When the standard move is wrong"],
-   [136,2,"What to check first when the light is wrong"],
-   [144,2,"The sun over Dubai, computed (run 2026-12-14)"],
-   [177,2,"Traps"],
-   [185,2,"Choosing"],
-   [197,2,"Sources used in this file"]
+   [15,2,"Light is chosen from the emotion, then the source"],
+   [24,2,"Quality, direction, ratio"],
+   [44,2,"Colour temperature"],
+   [71,2,"Exposure, contrast and the skin"],
+   [83,2,"Scene patterns (each a worked default)"],
+   [100,2,"Practical limits of generated light"],
+   [112,2,"Words a video model obeys"],
+   [131,2,"When the standard move is wrong"],
+   [139,2,"What to check first when the light is wrong"],
+   [147,2,"The sun over Dubai, computed (run 2026-12-14)"],
+   [180,2,"Traps"],
+   [188,2,"Choosing"],
+   [200,2,"Sources used in this file"]
   ]},
   {"file":
    "short-film-concepts.md",
@@ -385,7 +385,7 @@
   ]},
   {"file":
    "takes-and-attempt-budget.md",
-   "hash":"d4e44820f6",
+   "hash":"340cbf7bef",
    "tags":[
    "step","plan","attempt","shot","ceiling","class","second","takes"
   ],"sections":[
@@ -431,18 +431,18 @@
   ]},
   {"file":
    "clearance-log.md",
-   "hash":"be76b3270e",
+   "hash":"0171ee7bbe",
    "tags":[
-   "item","script","date","film","fits","list","pass","terms"
+   "item","script","date","film","fits","list","pass","reads"
   ],"sections":[
    [1,1,"Clearance log: every third-party thing in the film"],
-   [10,2,"What goes in"],
-   [23,2,"The columns"],
-   [29,2,"Two passes"],
-   [43,2,"Rule of the log"],
-   [48,2,"Check the log with the script"],
-   [56,2,"Trap"],
-   [60,2,"Choosing"]
+   [15,2,"What goes in"],
+   [28,2,"The columns"],
+   [34,2,"Two passes"],
+   [48,2,"Rule of the log"],
+   [53,2,"Check the log with the script"],
+   [61,2,"Trap"],
+   [65,2,"Choosing"]
   ]},
   {"file":
    "dcp-delivery.md",
@@ -478,30 +478,30 @@
   ]},
   {"file":
    "hybrid-plan.md",
-   "hash":"a797f199d6",
+   "hash":"a5783a6dc2",
    "tags":[
    "shot","shoot","generation","film","generate","composite","fits",
    "light"
   ],"sections":[
    [1,1,"Hybrid plan: a shoot and generation in one film"],
-   [10,2,"The split, shot by shot"],
-   [26,2,"Schedule order"],
-   [41,2,"Budget and float"],
-   [50,2,"Trap"],
-   [56,2,"Choosing"]
+   [13,2,"The split, shot by shot"],
+   [29,2,"Schedule order"],
+   [44,2,"Budget and float"],
+   [53,2,"Trap"],
+   [59,2,"Choosing"]
   ]},
   {"file":
    "index.md",
-   "hash":"f61731d70b",
+   "hash":"e8cf158e9c",
    "tags":[
-   "film","plan","delivery","read","casting","hybrid","method","sources"
+   "film","plan","delivery","read","casting","file","hybrid","method"
   ],"sections":[
    [1,1,"Film producer, wave six: index (unit M10)"],
-   [9,2,"Methods"],
-   [24,2,"Playbooks"],
-   [29,2,"Script, questions"],
-   [35,2,"What was run here (14 Dec 2026)"],
-   [44,2,"Choosing"]
+   [13,2,"Methods"],
+   [28,2,"Playbooks"],
+   [33,2,"Script, questions"],
+   [39,2,"What was run here (14 Dec 2026)"],
+   [48,2,"Choosing"]
   ]},
   {"file":
    "playbook-event-and-animation-brief.md",
@@ -561,16 +561,15 @@
   ]},
   {"file":
    "voice-casting.md",
-   "hash":"d2dc4e8436",
+   "hash":"ee17e75f49",
    "tags":[
-   "voice","read","direction","casting","consent","fits","pack",
-   "recording"
+   "voice","direction","read","casting","pack","recording","brand","fits"
   ],"sections":[
    [1,1,"Voice casting and direction"],
    [11,2,"Method"],
-   [37,2,"Human or generated"],
-   [44,2,"Trap"],
-   [49,2,"Choosing"]
+   [38,2,"Human or generated"],
+   [45,2,"Trap"],
+   [50,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/money-development","files":[
@@ -591,19 +590,19 @@
   ]},
   {"file":
    "concept-pitch-and-test.md",
-   "hash":"69f206a24a",
+   "hash":"150258c2f8",
    "tags":[
    "testing","film","idea","rules","fits","question","cost","five"
   ],"sections":[
    [1,1,"Concept pitch and testing the concept before spend"],
-   [8,2,"When to use, and when not"],
-   [14,2,"The pitch form (five pages or five minutes)"],
-   [28,2,"Cheap tests before the shoot"],
-   [43,2,"Rules"],
-   [57,2,"Trap"],
-   [62,2,"Choosing"],
-   [74,2,"Worked example (invented)"],
-   [82,2,"Not run"]
+   [12,2,"When to use, and when not"],
+   [18,2,"The pitch form (five pages or five minutes)"],
+   [32,2,"Cheap tests before the shoot"],
+   [47,2,"Rules"],
+   [61,2,"Trap"],
+   [66,2,"Choosing"],
+   [78,2,"Worked example (invented)"],
+   [86,2,"Not run"]
   ]},
   {"file":
    "contingency-and-insurance.md",
@@ -667,7 +666,7 @@
   ]},
   {"file":
    "look-book.md",
-   "hash":"a218436fc8",
+   "hash":"f801ff5c60",
    "tags":[
    "film","book","generation","frames","look","rules","frame","client"
   ],"sections":[
@@ -741,19 +740,19 @@
   ]},
   {"file":
    "series-bible.md",
-   "hash":"2ecabc12be",
+   "hash":"9e32138609",
    "tags":[
-   "rules","block","episode","series","shoot","cast","episodes","grid"
+   "rules","shoot","block","episode","series","cast","episodes","grid"
   ],"sections":[
    [1,1,"The series bible: episodes, cast, cadence and continuity"],
-   [7,2,"When to use, and when not"],
-   [12,2,"Contents"],
-   [36,2,"Method: building it"],
-   [48,2,"Rules"],
-   [59,2,"Trap"],
-   [64,2,"Choosing"],
-   [75,2,"Worked example (invented)"],
-   [81,2,"Not run"]
+   [11,2,"When to use, and when not"],
+   [16,2,"Contents"],
+   [40,2,"Method: building it"],
+   [52,2,"Rules"],
+   [63,2,"Trap"],
+   [68,2,"Choosing"],
+   [79,2,"Worked example (invented)"],
+   [85,2,"Not run"]
   ]},
   {"file":
    "set-safety-and-offload.md",
@@ -805,19 +804,19 @@
   ]},
   {"file":
    "treatment.md",
-   "hash":"c8d2f7212e",
+   "hash":"f072468b26",
    "tags":[
    "film","client","line","beat","rule","treatment","fits","alternatives"
   ],"sections":[
    [1,1,"The treatment: form, method and the alternatives reject…"],
-   [8,2,"When to use, and when not"],
-   [13,2,"Form (one to three pages)"],
-   [32,2,"Method: writing it"],
-   [46,2,"Rules"],
-   [57,2,"Trap"],
-   [61,2,"Choosing"],
-   [73,2,"Worked example (invented)"],
-   [80,2,"Run here"]
+   [12,2,"When to use, and when not"],
+   [17,2,"Form (one to three pages)"],
+   [36,2,"Method: writing it"],
+   [50,2,"Rules"],
+   [61,2,"Trap"],
+   [65,2,"Choosing"],
+   [77,2,"Worked example (invented)"],
+   [84,2,"Run here"]
   ]},
   {"file":
    "uae-rate-table.md",
@@ -892,47 +891,47 @@
   ]},
   {"file":
    "design-coverage.md",
-   "hash":"c8eb41b3cb",
+   "hash":"a2d8e1d970",
    "tags":[
    "shot","close","film","scene","seconds","beats","every","line"
   ],"sections":[
    [1,1,"Playbook: design coverage"],
-   [5,2,"Trigger"],
-   [13,2,"Inputs"],
-   [23,2,"Steps"],
-   [56,2,"The patterns"],
-   [87,2,"Decision points"],
-   [107,2,"Quality gate"],
-   [117,2,"Output"],
-   [123,2,"Failure modes"],
-   [136,2,"Worked mini-example: Rimal Roastery, a reel the client …"],
-   [149,2,"Effort"],
-   [154,2,"Traps"],
-   [162,2,"Choosing"]
+   [8,2,"Trigger"],
+   [16,2,"Inputs"],
+   [26,2,"Steps"],
+   [59,2,"The patterns"],
+   [90,2,"Decision points"],
+   [110,2,"Quality gate"],
+   [120,2,"Output"],
+   [126,2,"Failure modes"],
+   [139,2,"Worked mini-example: Rimal Roastery, a reel the client …"],
+   [152,2,"Effort"],
+   [157,2,"Traps"],
+   [165,2,"Choosing"]
   ]},
   {"file":
    "dialogue-and-action-coverage.md",
-   "hash":"f99ce558d6",
+   "hash":"97c88dbd4b",
    "tags":[
    "lines","shots","speakers","voice","action","close","mouth","rows"
   ],"sections":[
    [1,1,"Playbook: dialogue and action coverage"],
-   [5,2,"Trigger"],
-   [14,2,"Inputs"],
-   [24,2,"Dialogue: steps"],
-   [73,2,"Action: steps"],
-   [100,2,"Decision points"],
-   [117,2,"Quality gate"],
-   [125,2,"Output"],
-   [130,2,"Failure modes"],
-   [141,2,"Worked mini-example: Sahaab Skin Clinic, a consultation"],
-   [152,2,"Effort"],
-   [156,2,"Traps"],
-   [164,2,"Choosing"]
+   [9,2,"Trigger"],
+   [18,2,"Inputs"],
+   [28,2,"Dialogue: steps"],
+   [77,2,"Action: steps"],
+   [104,2,"Decision points"],
+   [121,2,"Quality gate"],
+   [129,2,"Output"],
+   [134,2,"Failure modes"],
+   [145,2,"Worked mini-example: Sahaab Skin Clinic, a consultation"],
+   [156,2,"Effort"],
+   [160,2,"Traps"],
+   [168,2,"Choosing"]
   ]},
   {"file":
    "plan-a-cinema-trailer.md",
-   "hash":"e1710c1304",
+   "hash":"163246e179",
    "tags":[
    "shots","plan","done","versions","film","footage","trailer","card"
   ],"sections":[
@@ -940,15 +939,15 @@
    [5,2,"Trigger"],
    [12,2,"Inputs"],
    [19,2,"Steps"],
-   [92,2,"Versions from one master (2 min 08 s example)"],
-   [103,2,"Decision points"],
-   [114,2,"Quality gate"],
-   [120,2,"Output"],
-   [126,2,"Failure modes"],
-   [134,2,"Worked mini-example"],
-   [143,2,"Effort"],
-   [147,2,"Traps"],
-   [155,2,"Choosing"]
+   [91,2,"Versions from one master (2 min 08 s example)"],
+   [102,2,"Decision points"],
+   [113,2,"Quality gate"],
+   [119,2,"Output"],
+   [125,2,"Failure modes"],
+   [133,2,"Worked mini-example"],
+   [142,2,"Effort"],
+   [146,2,"Traps"],
+   [154,2,"Choosing"]
   ]},
   {"file":
    "plan-a-hero-film.md",
@@ -991,23 +990,22 @@
   ]},
   {"file":
    "plan-the-deliverables.md",
-   "hash":"c019a24133",
+   "hash":"dc52084d14",
    "tags":[
-   "plan","done","destinations","language","every","piece","shots",
-   "count"
+   "plan","done","destinations","language","shot","every","file","piece"
   ],"sections":[
    [1,1,"Playbook: plan the deliverables"],
-   [5,2,"Trigger"],
-   [11,2,"Inputs"],
-   [19,2,"Steps"],
-   [65,2,"Worked case: a foreign row (fictional)"],
-   [72,2,"Decision points"],
-   [87,2,"Quality gate"],
-   [94,2,"Output"],
-   [99,2,"Failure modes"],
-   [111,2,"Effort"],
-   [116,2,"Traps"],
-   [123,2,"Choosing"]
+   [8,2,"Trigger"],
+   [14,2,"Inputs"],
+   [22,2,"Steps"],
+   [68,2,"Worked case: a foreign row (fictional)"],
+   [75,2,"Decision points"],
+   [90,2,"Quality gate"],
+   [97,2,"Output"],
+   [102,2,"Failure modes"],
+   [114,2,"Effort"],
+   [119,2,"Traps"],
+   [126,2,"Choosing"]
   ]},
   {"file":
    "previs-and-storyboard.md",
@@ -1088,16 +1086,16 @@
   ]},
   {"file":
    "storage-and-disclosure.md",
-   "hash":"ed919c1176",
+   "hash":"7a2d65181a",
    "tags":[
-   "label","file","ascmhl","brand","content","generations","hash",
+   "file","label","ascmhl","brand","content","generations","hash",
    "copies"
   ],"sections":[
    [1,1,"Storage budget and paid-partnership disclosure"],
-   [8,2,"Storage budget from data rates"],
-   [37,2,"Checksum record with ascmhl"],
-   [80,2,"Disclosure on a paid partnership"],
-   [118,2,"Disclosure of AI-made media"]
+   [11,2,"Storage budget from data rates"],
+   [40,2,"Checksum record with ascmhl"],
+   [83,2,"Disclosure on a paid partnership"],
+   [121,2,"Disclosure of AI-made media"]
   ]},
   {"file":
    "write-the-production-plan.md",

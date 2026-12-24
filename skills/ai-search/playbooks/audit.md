@@ -5,9 +5,10 @@ drop in AI-sourced traffic. Effort: 1 to 2 days.
 
 ## Inputs
 
-Site access, Search Console and Bing Webmaster Tools access, analytics,
-log or CDN access, list of the client's top 10 products or services, and
-three named competitors.
+The public site; Search Console, Bing Webmaster Tools, analytics and
+log exports the client sends in the chat (no login is taken, 4rz); list
+of the client's top 10 products or services, and three named
+competitors.
 
 ## Steps
 

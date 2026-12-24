@@ -15,7 +15,7 @@ Verified: 2026-12-13. Method files:
 **Trigger**: a client wants a launch microsite, a brand story or a
 world-style scroll site; or a reference like the award sites is named.
 **Inputs**: the object or place, the one-sentence idea, a Blender
-model or the client's photographs or footage, copy in both languages, the
+model or the client's photographs or footage, copy in the chosen languages, the
 single action (pre-order, enquiry), the date, the budget.
 **Output**: the site in the `landing-page-build`, the staged ledger,
 the fallback set, the QA report.

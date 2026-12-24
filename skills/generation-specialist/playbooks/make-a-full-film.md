@@ -2,6 +2,10 @@
 
 Verified: 2026-12-10
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 ## Trigger
 
 A film of more than one take: a brand film, a story, a series of scenes,
@@ -159,8 +163,8 @@ the video. A one-line prompt gives generic output; add the elements.
 ### Start image, edit, then propagate
 
 - The start image defines identity: later frames drift toward it, so
-  make it clean, high quality and the right framing. Image first, then
-  video; text straight to video is for shots with no entity to hold.
+  make it clean, high quality and the right framing. Image first, then video;
+  no shot goes from text straight to video.
 - If the start frame is wrong in a detail (a face, a colour, a prop,
   a swapped subject), edit the first frame with an image editor and
   run the video again from it; do not repaint the moving frames.
@@ -251,10 +255,8 @@ a spotting list.
 - Model-switch rule: switch the model for that shot only, never
   for the film. When the first take shows a fault that the fault table
   ([fault causes](../frameworks/fault-causes-film.md)) puts in the
-  model's behaviour, not the prompt, the second take may go to the
-  other model, chosen by [choose the model](choose-the-model.md); never
-  a cheaper or draft tier. Log the switch and check the new take
-  against the design block, since the look may move. Take 2 is the
+  model's behaviour, not the prompt, the second take changes the shot;
+  no second film model is taken unasked. Take 2 is the
   last: no third exists and nobody signs one (`LEDGER.md` 4k); the shot
   is changed or held.
 
@@ -271,7 +273,7 @@ a spotting list.
   a shot-by-shot script and run as one multi-shot generation inside a
   scene; check it as any other shot, then cut it.
 - Face drifts in an otherwise good still: edit the still with a second
-  image model rather than starting over, then re-test.
+  edit on a named picture model rather than starting over, then re-test.
 - Two characters in one scene: a sheet each, each named in the prompt,
   plus the place; if they blend or swap dress, split the shot.
 - The reference is weak: replace it before shots are made; the

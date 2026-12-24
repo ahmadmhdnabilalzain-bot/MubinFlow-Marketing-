@@ -1,5 +1,9 @@
 # Motion judgement: the few rules, each with its reason
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read before any idea is written and again when a piece feels wrong
 and no number explains it. This file is how to decide; the numbers
 that carry a decision out live in

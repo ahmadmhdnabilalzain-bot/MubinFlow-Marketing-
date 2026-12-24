@@ -35,7 +35,8 @@ then like a crawler, and say which you were.
    language: the client's name, then three head terms for the money
    pages. Done when each query has a row (`how` is `read`), noting
    who ranks, which page type ranks, and whether an answer box, map
-   pack or advert sits above the organic results.
+   pack or advert sits above the organic results; what the
+   search tool cannot show is written "not seen".
 6. Estimate the indexed size with a `site:` search. Done when the row
    says it is a rough count from the engine, not a coverage report
    [judgment].

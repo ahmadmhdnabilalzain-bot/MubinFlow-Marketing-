@@ -1,5 +1,9 @@
 # Characters: motion capture, retargeting and cycles
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read: 2026-12-13 from the Blender 5.3 manual, MediaPipe and the
 repositories' own files; read again in full 2026-12-14. Re-read that day: the
 LICENSE files of FreeMoCap (AGPL-3.0), MediaPipe (Apache-2.0), Retarget and

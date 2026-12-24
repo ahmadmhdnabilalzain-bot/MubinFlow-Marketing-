@@ -212,3 +212,18 @@ describe("never gone", () => {
       .map((e) => e.text)).toEqual(["hello"]);
   });
 });
+
+describe("an old question in a later turn", () => {
+  it("is read from the record's place, not shown again", async () => {
+    const w = world();
+    await post(w, "m1", "hello");
+    await post(w, "m2", "are you there?");
+    await w.desk.run("c1", "website");
+    await post(w, "m3", "a second thing");
+    const live = (await view(w)).extras.map((e) => e.text);
+    expect(live).toContain("a second thing");
+    expect(live).not.toContain("are you there?");
+    expect((await w.desk.asides("c1", "website")).map((a) => a.text))
+      .toEqual(["are you there?"]);
+  });
+});

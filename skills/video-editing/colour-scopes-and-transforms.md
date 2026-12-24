@@ -5,6 +5,10 @@ work and tolerances are in colour-correction.md. Inputs: frames, scope readings
 (input 7), file data with colour tags (input 6). Looking at moving picture on a
 calibrated screen is `viewer-or-check`. Numbers are starting points. [judgment]
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 ## Matching a pair from readings: procedure
 
 Take shot A (the hero) and shot B. Read each at the same subject area.

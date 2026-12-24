@@ -12,7 +12,7 @@ import { approveScriptAction, changeScriptAction } from "./actions";
 import { requireClientPerson } from "../../../../server/seat";
 import { paymentsOn } from "../../../../server/flags";
 import { typedOf } from "../../../../server/job-typed";
-import { desk } from "../../../../server/chat-desk-host";
+import { desk, placed } from "../../../../server/chat-desk-host";
 import { JobProgress } from "../../../../components/client/job-progress";
 import { JobQuality } from "../../../../components/client/job-quality";
 import { JobStaging } from "../../../../components/client/job-staging";
@@ -54,6 +54,8 @@ export default async function JobPage({ params, searchParams }: {
   const motion = await motionCard(seat, seat.client, job);
   const script = await scriptCard(seat, seat.client, job);
   const scene = await sceneCard(seat, seat.client, job);
+  const sceneTurns = scene.ok
+    ? await placed(seat.client, `scene:${job}`, scene.value.turns) : [];
   // read only where the chat shows
   const sceneLive = scene.ok && scene.value.open
     ? await (await desk()).view(seat.client, `scene:${job}`) : undefined;
@@ -82,7 +84,8 @@ export default async function JobPage({ params, searchParams }: {
     <JobQuality checks={v.quality} />
     {pay ? <JobPay {...p} /> : null}
     <JobChanges {...p} typed={typed} />
-    {scene.ok ? <JobScene job={job} card={scene.value} lang={lang}
+    {scene.ok ? <JobScene job={job} card={{ ...scene.value,
+      turns: sceneTurns }} lang={lang}
       live={sceneLive}
       typed={typed} /> : null}
     <JobApproval {...p} />

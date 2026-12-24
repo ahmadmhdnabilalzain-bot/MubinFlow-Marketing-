@@ -103,8 +103,8 @@ and its market-availability help page did not open, so treat the market
 scope as relayed, not confirmed, and the Copilot placement as
 unconfirmed for the UAE [S17055]. Bing is a small share of UAE search
 page views (see [media and platforms](../uae-market/media-platforms.md)),
-so it is a footnote: ask the Microsoft account contact in writing
-before any budget is planned [judgment].
+so it is a footnote: plan no budget on it until Microsoft's own page
+confirms it [judgment].
 
 ## Decision rules [judgment]
 

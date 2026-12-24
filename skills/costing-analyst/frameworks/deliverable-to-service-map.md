@@ -24,8 +24,7 @@ platforms). Done when each run has a token budget
   shot of 5 seconds, so four for 20 seconds); Happy Wan seconds at
   1080p; one Gemini 4 Carbon read of the cut; ElevenLabs voice in each
   language at a minute per 1,000 characters; one music track (no
-  generated track goes to a client until the agency holds the music
-  plan that covers it).
+  generated track goes to a client).
   Generated film seconds are seconds generated: shots by class and
   takes ([coverage](coverage-and-film-seconds.md)); the 4 shots of
   5 seconds above are the first-pass line.

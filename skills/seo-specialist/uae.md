@@ -35,11 +35,12 @@ market facts are in the [uae-market pack](../uae-market/SKILL.md).
   Method per client [judgment]: (1) list the client's top 20 Arabic head terms;
   (2) write each in three plausible Latin spellings (for example ta7rir,
   tahrir, tahreer); (3) check each with `web_search` and in Search Console
-  queries (`platform_read` where linked); (4) note for each whether results are
-  English pages, Arabic pages or mixed (a phone check is the client's team's);
-  (5) keep a variant only if it shows impressions or a distinct results page.
-  If none do, do not build pages for it; mention the variants once in natural
-  body text where the English page fits.
+  queries (the client team's export; no tool reads it); (4) note for
+  each whether results are English pages, Arabic pages or mixed (a phone
+  check is the client's team's); (5) keep a variant only if it shows
+  impressions or a distinct results page. If none do, do not build pages
+  for it; mention the variants once in natural body text where the
+  English page fits.
 - English search terms with Arabic modifiers and the reverse are common;
   keep a mixed-script list.
 - Tools: language and location settings differ by tool; verify Arabic
@@ -136,7 +137,8 @@ announced; say so in client documents. What changes for SEO:
 - Summer travel and the April-to-September peak for air-conditioning
   work (Daleel): service content ready by March; capacity limits matter,
   so do not scale pages a business cannot fulfil.
-- Eid and December gifting (Rimal): gift pages indexed by October.
+- Gifting (Rimal): December gift pages indexed by October; Eid moves, so
+  work back six weeks from its forecast date.
 - National Day, Dubai Shopping Festival and Back to School periods move
   retail search; check last year's Search Console curve.
 
@@ -177,9 +179,9 @@ announced; say so in client documents. What changes for SEO:
 
 ## Choosing
 
-- Brief: expat-heavy consumer brand. English-first with Arabic for
-  the pages that show Arabic demand; keep mixed queries in the test
-  set.
+- Brief: expat-heavy consumer brand. every page in each language the
+  client chose (5bf); start Arabic keyword work where Arabic demand
+  shows, and keep mixed queries in the test set.
 - Brief: government-linked or local-language audience. Arabic first,
   formal Modern Standard Arabic (4rh), passed by the Arabic gate.
 - Brief: new business choosing a domain. .ae if the brand is UAE only

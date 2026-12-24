@@ -79,6 +79,10 @@ test('paid and approved, the original is released', () => {
   const o = JSON.parse(fs.readFileSync(order, 'utf8'));
   o.signed.push('website-concept-pictures');
   fs.writeFileSync(order, JSON.stringify(o));
+  assert.equal(send(PIC).status, 1, 'our own sign-off is not the yes');
+  o.records = [...(o.records ?? []), { artifact: 'website-concept-pictures',
+    role: 'client', kind: 'sign-off', verdict: 'approved' }];
+  fs.writeFileSync(order, JSON.stringify(o));
   const r = send(PIC);
   assert.match(r.stdout, /SENT owner-r1.jpg to client \(original\)/);
 });

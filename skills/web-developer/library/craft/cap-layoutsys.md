@@ -111,8 +111,8 @@ fades and rises 9vh over the first .28. Fragments: the supplied pieces,
 flat shaded, scaled .8 to 2.3, set at depth -5 to
 -45. Material: transmission 1, thickness .4, ior 1.52, dispersion .8,
 roughness .04, clearcoat 1, strong reflection, plus an additive
-edge-line pass (colour #d4e8ff, opacity .6) for crisp rims. Add six
-additive light shafts behind them and fog (exp, .03). Fade the layer in
+edge-line pass (colour #d4e8ff, opacity .6) for crisp rims. Add fog
+(exp, .03); code draws no light shaft (5bc). Fade the layer in
 from progress .03 to .23 by scaling, so the first screen stays clean.
 Keep point lights at depth faint: strong ones turned the shards into
 white paper.

@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read to judge an opening, a turn or an end against local evidence, not
 taste. The scout read twenty pieces from the Emirates, 2024 to 2026
 [S20]; the figures are the brands' own and none is audited. This file

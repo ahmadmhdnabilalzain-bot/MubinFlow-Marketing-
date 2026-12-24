@@ -1,7 +1,5 @@
 // The shape of a live-3D opening's interaction plan, its code gate and
 // what each agent of the step is asked. Pure: no model, no file.
-import { CLAIM_WORD } from './preview-prompt.mjs';
-
 export const PASS = 90;
 export const ROUNDS = 2;
 
@@ -12,9 +10,6 @@ export const TRIGGERS = ['pointer', 'press', 'back', 'scroll', 'key',
 export const EXPECT = ['change', 'address', 'still'];
 const NEEDED = ['pointer', 'press', 'back', 'key', 'phone', 'reduced'];
 
-/** The owner's rule: code never makes the picture itself. */
-export const CODE_PICTURE = new RegExp('\\b(liquid|fluid|smoke|aurora|blobs?|'
-  + 'particles?|procedural|generative|light patterns?)\\b', 'i');
 export const FROM = ['supplied', 'modelled', 'picture', 'film', 'lettering'];
 export const NO_CODE_PICTURE = 'Code never makes the picture itself '
   + '(liquid, smoke, aurora, landscape, light patterns, blobs), grounds '
@@ -77,7 +72,8 @@ export const REVIEW_TASK = 'You did not write this plan. Score it from 0 to '
   + 'the phone, keyboard or reduced-motion visitor gets a lesser story '
   + 'with nothing said. ' + NO_CODE_PICTURE + ' Score under 70 and name '
   + 'it when any picture, ground or object is made by code or has no '
-  + 'stated source. Answer JSON: {"score":0,"adjustments":[{"what",'
+  + 'stated source, or when it makes a claim nothing on file holds. '
+  + 'Answer JSON: {"score":0,"adjustments":[{"what",'
   + '"where","rule"}]}';
 
 export const ADJUST_TASK = 'Apply every adjustment to the plan. Answer the '
@@ -138,10 +134,6 @@ function pictureFaults(p) {
       out.push(`material "${m?.what}": from ${FROM.join(', ')}`);
     }
   }
-  const seen = JSON.stringify([p.ideas?.find((i) => i?.id === p.picked),
-    p.plan, rows]);
-  const made = CODE_PICTURE.exec(seen);
-  if (made) out.push(`code would make the picture ("${made[0]}")`);
   return out;
 }
 
@@ -164,7 +156,6 @@ export function planFaults(p, { open, own }) {
       out.push('the client asked for their idea: it wins');
     }
   }
-  if (CLAIM_WORD.test(JSON.stringify(p ?? {}))) out.push('a claim');
   return out;
 }
 

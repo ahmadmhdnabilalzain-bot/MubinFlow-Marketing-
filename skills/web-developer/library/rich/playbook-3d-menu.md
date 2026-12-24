@@ -39,7 +39,8 @@ beacon and a launch record.
    all, 3D only for the six dishes the client wants to sell. Done when
    each dish has its rung chosen and costed.
 3. **Generate one page per dish** (static generation): `/menu/<dish>/`
-   in English and `/ar/menu/<dish>/`, with title, description, `h1`,
+   in each chosen language (`/ar/menu/<dish>/`
+   for Arabic), with title, description, `h1`,
    canonical, text, price, allergens, links to the next and previous
    dish, and the JSON-LD `Menu` data. Done when `curl` on each URL
    shows all of that.
@@ -63,7 +64,7 @@ beacon and a launch record.
 8. **Order path**: a visible "Order on WhatsApp" link with the dish
    name filled in, in HTML; no step needs the scene. Done when the link
    works on the poster rung.
-9. **Beacon, checks, launch** as in [the configurator
+9. **Beacon, checks, handover** as in [the configurator
    playbook](playbook-3d-configurator.md), steps 8 to 12.
 
 ## Quality gate
@@ -100,7 +101,8 @@ Marsa Table, a Levantine restaurant in Abu Dhabi. Invented menu.
 - Budget (mid tier): 20,000 triangles and one 1024 square texture set
   per dish (starting points); the checker on a 3-texture manifest of 1024
   square RGBA is about 16 MiB, inside the 96 MB tier.
-- After two weeks, read: share of visits per rung, p75 INP on the
+- The client may read after two weeks (we keep no watch): share of visits per
+  rung, p75 INP on the
   scene rung, order-link taps per dish split by rung. No figures are
   given here; any would be invented. A high poster share is a finding
   for the client (in-app browsers of delivery and social apps show the

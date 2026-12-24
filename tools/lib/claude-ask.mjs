@@ -10,6 +10,7 @@
 // may add (4ox, 4na): a crop of each Arabic caption Gemini marked.
 import path from "node:path";
 import { spawnClaude } from "./claude-spawn.mjs";
+import { killOnStop, turnBeat } from "./turn-stop.mjs";
 import { takenFrom } from "./claude-pair.mjs";
 import { arabicCrops, isFilmName } from "./motion-crops.mjs";
 import { judgeText, noteFor } from "./motion-notes.mjs";
@@ -89,9 +90,12 @@ function run(model, system, content, started = () => {}) {
       "--setting-sources", "local"];
     if (system) args.push("--system-prompt", system);
     const p = spawnClaude(args);
+    killOnStop(p);
+    const beat = turnBeat();
     let out = ""; let err = "";
     p.stdout.on("data", (d) => {
       out += d;
+      beat();
       if (out.includes('"type":"assistant"')) started();
     });
     p.stderr.on("data", (d) => (err += d));

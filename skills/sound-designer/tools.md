@@ -42,8 +42,8 @@ brief; read the result.
 
 ## ElevenLabs music
 
-- Use: a bed or a track, but not in a client piece until the Scale plan
-  is in place (read 2026-12-24). Models `music_v2_5`, `music_v2`; the API
+- Use: a bed or a track, but never in a client piece. Models `music_v2_5`,
+  `music_v2`; the API
   default `music_v1` ends 2027-01-31, so always set the model. [S1][S9]
 - Settings: a prompt up to 4,100 characters, or a composition plan with
   section durations (enforced on v2 and v2.5); length 3 s to 5 min on

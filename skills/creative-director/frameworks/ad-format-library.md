@@ -64,14 +64,14 @@ Each entry: what it is; why it works [judgment]; make your own.
    the viewer sees themselves. Make: write the caption first, act one
    take, show the product only in the last two seconds.
 5. **Native look-alikes.** Chat, post, search or order-email styles.
-   Works because it borrows trusted layouts. Make: copy the interface
-   faithfully, keep it short with a twist, and let the product be the
+   Works because it borrows trusted layouts. Make: build a look of our own in
+   that style, keep it short with a twist, and let the product be the
    answer. Flag: a faked screenshot must never imply a real person
    said it ([rejections](ad-rejections.md)).
 6. **Handwritten notes and signs.** One line in thick marker on or
    near the product, shot on a phone in daylight. Works because it
-   looks human and is cheap to test. Arabic notes: write by a real
-   hand or a checked font; pass the Arabic editor's 4er checks.
+   looks human and is cheap to test. Arabic notes: code draws the
+   words in a checked font; pass the Arabic editor's 4er checks.
 7. **Memes.** A template the buyer already knows with the buyer's pain
    swapped in. Works for angle tests because it costs little. Make:
    keep the brand small; skip any meme that mocks religion, nationality

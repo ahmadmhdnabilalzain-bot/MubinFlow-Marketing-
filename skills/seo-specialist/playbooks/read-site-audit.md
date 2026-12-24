@@ -8,7 +8,7 @@ Trigger: the client's public site has been audited with
 Verified: 2026-12-14.
 
 Inputs: `audit.json` and `audit.md`; the client's goals and markets
-from `client-brief`; Search Console access if the client gave it.
+from `client-brief`; a Search Console export if the client sent one.
 
 ## What the audit tells you, and what it cannot
 

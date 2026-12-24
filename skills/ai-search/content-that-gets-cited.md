@@ -28,9 +28,9 @@ Verified: 2026-12-14. Evidence level is marked on every tactic: firm
   keyword stuffing showed no gain [S17005]. Academic, 2023-24, a
   simulated engine plus Perplexity; not a guarantee on today's
   products.
-- Pew found Wikipedia, YouTube and Reddit were the most cited sources in
-  both AI summaries and standard results, 15 per cent of sources in
-  summaries [S17002]. Be where those platforms discuss the brand.
+- Pew (a non-UAE sample) found Wikipedia, YouTube and Reddit were the
+  most cited sources in both AI summaries and standard results
+  [S17002]. Be where those platforms discuss the brand.
 
 ## Writing rules for a citable page
 

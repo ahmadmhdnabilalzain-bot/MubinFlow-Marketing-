@@ -18,9 +18,9 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"339821a0d2",
+   "hash":"912f2dc0ff",
    "tags":[
-   "orders","rounds","terms","work","client","hours","never","refund"
+   "orders","rounds","terms","work","client","never","hours","refund"
   ],"sections":[
    [1,1,"Owner terms: money, repeat orders and cancellation"],
    [12,2,"The terms"],
@@ -617,7 +617,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "ai-production.md",
-   "hash":"c03f2b9dde",
+   "hash":"2c79ceeee7",
    "tags":[
    "generation","tools","clips","production","agent","arabic","checks",
    "voice"
@@ -1204,7 +1204,7 @@
   ]},
   {"file":
    "sonic-branding.md",
-   "hash":"01ad4fbb14",
+   "hash":"fbb26149fc",
    "tags":[
    "tracks","music","voice","licence","checks","sound","account",
    "business"
@@ -1212,10 +1212,10 @@
    [1,1,"Audio and sonic branding, inside the licensing rules"],
    [3,2,"When to use"],
    [10,2,"The sonic identity, in four parts"],
-   [25,2,"Licensing: what a business account may use"],
-   [47,2,"Choosing and checking"],
-   [64,2,"Failure modes"],
-   [71,2,"Worked mini-example"]
+   [26,2,"Licensing: what a business account may use"],
+   [48,2,"Choosing and checking"],
+   [65,2,"Failure modes"],
+   [72,2,"Worked mini-example"]
   ]},
   {"file":
    "staff-authored-content.md",
@@ -2097,7 +2097,7 @@
   ]},
   {"file":
    "briefing-conduct.md",
-   "hash":"894eed7278",
+   "hash":"4c4d2ede4f",
    "tags":[
    "never","arabic","question","posting","asks","price","promise",
    "package"
@@ -2112,9 +2112,9 @@
    [129,2,"What the package is: say it right"],
    [170,2,"The price rule"],
    [193,2,"Limits: say it plainly, offer the nearest thing"],
-   [228,2,"Words the house rules refuse"],
-   [240,2,"Never"],
-   [257,2,"Ending the meeting"]
+   [229,2,"Words the house rules refuse"],
+   [241,2,"Never"],
+   [258,2,"Ending the meeting"]
   ]},
   {"file":
    "briefing-first-meeting.md",
@@ -2154,21 +2154,21 @@
   ]},
   {"file":
    "briefing-hard-cases.md",
-   "hash":"f9ffdc707c",
+   "hash":"6b42a6ca46",
    "tags":[
-   "offer","voice","never","price","client","asks","generated","music"
+   "offer","voice","never","price","client","asks","generated","piece"
   ],"sections":[
    [1,1,"Briefing: the odd asks, and how to be ready for any"],
    [11,2,"The method for an ask nobody listed"],
    [39,2,"His own material"],
-   [62,2,"Voice, music and look"],
-   [95,2,"People and privacy"],
-   [110,2,"What he wants said"],
-   [132,2,"Sectors with limits (no claim of approval, ever)"],
-   [156,2,"Setups that are different"],
-   [178,2,"Money, trust, and what he fears"],
-   [201,2,"Approval and speed: no exceptions to the terms"],
-   [231,2,"When the meeting goes wrong"]
+   [61,2,"Voice, music and look"],
+   [94,2,"People and privacy"],
+   [109,2,"What he wants said"],
+   [131,2,"Sectors with limits (no claim of approval, ever)"],
+   [155,2,"Setups that are different"],
+   [177,2,"Money, trust, and what he fears"],
+   [200,2,"Approval and speed: no exceptions to the terms"],
+   [230,2,"When the meeting goes wrong"]
   ]},
   {"file":
    "carousel-and-thumbnail-brief.md",
@@ -2314,7 +2314,7 @@
   ]},
   {"file":
    "direct-the-video.md",
-   "hash":"285873c3b8",
+   "hash":"d01f355bdc",
    "tags":[
    "second","shoot","shot","brief","hook","tools","captions","edit"
   ],"sections":[
@@ -2328,7 +2328,7 @@
    [99,2,"Platform facts for the direction (read 2026-12-14)"],
    [108,2,"Advanced method: the shot-list priority"],
    [116,2,"Traps"],
-   [124,2,"Choosing (additional)"]
+   [125,2,"Choosing (additional)"]
   ]},
   {"file":
    "generated-film-for-reels.md",

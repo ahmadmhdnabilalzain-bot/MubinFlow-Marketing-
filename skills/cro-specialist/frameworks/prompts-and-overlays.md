@@ -162,7 +162,7 @@ client's analytics. [judgment]
 
 ## More traps
 
-- A close button too small to tap (under 44 px on a phone; see
+- A close button too small to tap (under 48 px on a phone; see
   [accessibility](accessibility-for-conversion.md)).
 - Overlay shown again on every page after dismissal: store the choice.
 - Testing an overlay on conversion only: also read bounce, speed and
