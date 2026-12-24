@@ -60,7 +60,8 @@ from "Steering and body". For add-ons, read from "Add-ons".
   with a white-strip light before it gets paint, never in flat light.
 - Invented designs only. Do not copy a real maker's grille, badge,
   silhouette or livery; the brief and the licence rules forbid it.
-- Free parts: Poly Haven models, textures and HDRIs are CC0, any use
+- We take no free-library part; build what we need. For the record,
+  Poly Haven models, textures and HDRIs are CC0, any use
   including commercial, no credit needed [S615]; ambientCG assets are
   CC0 [S616]. Check each asset's own page before use. Cars on those
   sites may be real makes: use them for props, not as the hero.

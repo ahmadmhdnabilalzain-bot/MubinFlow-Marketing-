@@ -2,6 +2,10 @@
 
 Verified: 2026-12-21
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 The maker of a shot and the reviewer of a clip read this same file
 (LEDGER 4vc). Each sign names what is seen, the frame check that shows
 it, and the one change to try. A sampled still can show some signs; the

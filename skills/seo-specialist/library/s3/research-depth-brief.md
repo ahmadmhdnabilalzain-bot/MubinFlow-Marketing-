@@ -22,8 +22,8 @@ already under a manual action
 
 ## Inputs
 
-- `client-brief`, `keyword-map` if one exists, access to Search Console
-  and to the client's enquiry sources.
+- `client-brief`, `keyword-map` if one exists, the Search Console and
+  enquiry figures the client sends.
 - The calendar from `uae-market` for the months in question.
 - The list of facts the client can prove (prices, process, photos,
   licences held) with who confirmed each.

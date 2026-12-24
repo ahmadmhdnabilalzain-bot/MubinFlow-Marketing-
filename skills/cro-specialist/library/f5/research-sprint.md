@@ -9,14 +9,13 @@ Map: steps from "Steps"; the gate from "Quality gate"; the hand-in from
 
 ## Inputs
 
-Access to analytics and the search log, the client's existing call notes,
-chats and reviews from recent buyers (names removed), the list of pages and menu
-labels, the business
-question in one line ("why do paid visitors not book?"). Frameworks used:
-[research-led model](research-led-model.md),
-[JTBD](jtbd-and-language-mining.md), [site search](site-search-analysis.md),
-[segmentation](segmentation.md), [card and tree
-tests](card-sorting-and-tree-tests.md), [first-click and
+Analytics and search log exports sent in the chat, the client's existing
+call notes, chats and reviews from recent buyers (names removed), the
+list of pages and menu labels, the business question in one line ("why
+do paid visitors not book?"). Frameworks used: [research-led
+model](research-led-model.md), [JTBD](jtbd-and-language-mining.md),
+[site search](site-search-analysis.md), [segmentation](segmentation.md),
+[card and tree tests](card-sorting-and-tree-tests.md), [first-click and
 five-second](first-click-and-five-second.md).
 
 ## Steps

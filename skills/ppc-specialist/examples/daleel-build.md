@@ -87,8 +87,8 @@
   [S26]) "AC Repair Abu Dhabi, 2hr Visit" (30), "Technician Within 2
   Hours" (25), "Free Quote, Fixed Prices" (24), "Villa and Apartment
   AC Care" (27), "Rated 4.6 by 540 Customers" (26); description (limit
-  90) "Call or WhatsApp now. Licensed technicians across Abu Dhabi,
-  7am-10pm. Price before work." (89); assets Not applicable: text
+  90) "Call or WhatsApp now. Technicians across Abu Dhabi, 7am-10pm.
+  Price before work." (79); assets Not applicable: text
   ad; call to action: call or WhatsApp now; language English; from
   `copy-deliverable` v1.
 - Arabic RSA: final URL
@@ -134,7 +134,8 @@
   policy problem: the agent pauses its own campaigns as a safe stop and
   tells the performance lead and account manager. Capacity: Mariam
   sets a daily job cap; if bookings reach 90% of technician capacity
-  by 14:00 the agent cuts Search budgets by 50% as a safe stop.
+  by 14:00 the agent cuts Search budgets by 20% inside the standing release
+  and prepares any further cut for the client's release.
 - Seasonal rule: the summer peak, April to September, may raise budgets
   by at most 20% a week; each raise is prepared for release.
 

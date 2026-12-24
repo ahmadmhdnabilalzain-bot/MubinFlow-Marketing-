@@ -1,5 +1,9 @@
 # Storytelling judgement
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 Read when deciding what to cut, and when emotion and clarity pull
 apart. The agent uses frames, transcript and measurement; where it
 cannot feel a moment it says `viewer-or-check` and gives the

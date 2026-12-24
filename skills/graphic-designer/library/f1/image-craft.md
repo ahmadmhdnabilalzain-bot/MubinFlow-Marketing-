@@ -102,8 +102,8 @@ mockup: one hour [judgment].
 - A photograph to prepare: retouch honestly (see retouching). Not a
   change that alters what the product is.
 - An icon set: draw on one grid and one stroke. Not mixed sources.
-- A pattern: construct on a unit and test the repeat. Near
-  alternative: a licensed pattern; check the licence.
+- A pattern: construct on a unit and test the repeat. Near alternative: a
+  simpler pattern we build.
 - A mockup: only to show; mark it as a mockup (see mockups).
 - A client photo that is poor: say so and ask for a better one. Not a
   filter.

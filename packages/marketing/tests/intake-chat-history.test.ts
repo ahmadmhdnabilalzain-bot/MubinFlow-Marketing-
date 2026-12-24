@@ -1,7 +1,7 @@
 // Every talk of a client is one relationship (LEDGER 5bz): the agent
 // is told the earlier ones, only that client's own, never a reset.
 import { describe, expect, it } from "vitest";
-import { marketingEarlierTalks }
+import { marketingEarlierTalks, marketingUseLineFinder }
   from "../src/marketing/services/intake-chat-history";
 
 const chat = (client: string, order: string, turns: number,
@@ -61,4 +61,27 @@ describe("earlier talks", () => {
     expect(out).toContain("we open at nine 0");
     expect(out).not.toContain("bigger logo");
   });
+
+  it("takes the old lines the finder picks by meaning", async () => {
+    const long = chat("c1", "O-1", 40);
+    long.record.turns[3] = { from: "client",
+      text: "vans go out every Friday" };
+    marketingUseLineFinder(async (_asked, lines) =>
+      lines.filter((l) => l.includes("vans")));
+    const out = await marketingEarlierTalks(store([long]), now,
+      "when do you deliver?");
+    marketingUseLineFinder(undefined);
+    expect(out).toContain("client: vans go out every Friday");
+  });
+
+  it("falls back to shared words when the finder fails", async () => {
+    const long = chat("c1", "O-1", 40);
+    long.record.turns[3] = { from: "client",
+      text: "we deliver on Fridays only" };
+    marketingUseLineFinder(async () => { throw new Error("down"); });
+    const out = await marketingEarlierTalks(store([long]), now, "Fridays?");
+    marketingUseLineFinder(undefined);
+    expect(out).toContain("we deliver on Fridays only");
+  });
 });
+

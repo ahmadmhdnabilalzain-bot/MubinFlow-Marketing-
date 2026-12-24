@@ -34,7 +34,8 @@ for `agree`. The managing director signs; the client then chooses.
 - [ ] Days 1 to 30 hold the visible changes (titles, pages, forms,
   consent) and the connections that unlock later actions; reports
   come last.
-- [!] No lifecycle action sends to a list without consent on record.
+- [!] No lifecycle action is a send by us: a send is the client's own, and
+  only with consent on record.
 
 ## The tiers
 

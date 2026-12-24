@@ -71,8 +71,8 @@ Each rule has a starting threshold, when to depart, and the trap.
 5. Write the action for each alert: who reads it, what they check first,
    what they may do alone, what goes to the client. A safe stop is
    ordered to the channel owner ([Acting alone](../../SKILL.md#acting-alone)).
-   Done when each alert names an owner and a time (one working hour for
-   a stop).
+   Done when each alert names an owner and a time (one hour for a
+   stop).
 6. Hand in the sheet, the dry run and the test date. Done when the next
    weekly review ([weekly review](../../playbooks/weekly-review.md)) lists
    the alerts fired and the actions taken.

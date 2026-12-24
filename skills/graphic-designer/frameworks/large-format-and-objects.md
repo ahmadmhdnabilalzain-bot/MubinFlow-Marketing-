@@ -7,7 +7,8 @@ Verified: 2026-12-11
 One artwork that must live at very different sizes and on things, not
 only paper: a roadside bulletin, a facade, a vehicle, an aircraft tail,
 a uniform, a boarding pass. Print numbers for paper are in `print.md`;
-outdoor media and permits are in the out-of-home pack.
+outdoor media and permits are in the out-of-home pack. Outdoor adverts
+are advice only (4vi); an outdoor size is drawn inside an identity order.
 
 ## The method: size by sight, then check by sum
 
@@ -134,8 +135,8 @@ asked, registration and flag zones left empty and labelled.
 - Roadside bulletin or facade: size by distance and speed, seven
   words, floor figure then the media owner's table. Misfit: a
   pedestrian shelter read at 2 m, which allows more words.
-- Pedestrian poster or shelter: size from 2 to 3 m and allow 15 to 25
-  words [judgment]. Misfit: a driver's view.
+- Pedestrian poster or shelter: size from 2 to 3 m; the headline stays
+  at 7 words at most. Misfit: a driver's view.
 - Painted object: vector at scale, spot list, signed drawdown. Misfit:
   a printed wrap, which is a film job (see sign arithmetic in the
   business-kit pack and "One brand colour for vinyl" in print basics).

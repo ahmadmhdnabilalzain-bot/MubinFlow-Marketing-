@@ -1,6 +1,10 @@
 # The treatment: form, method and the alternatives rejected
 
 Verified: 2026-12-14. T03, T77. A treatment is the written film before
+
+We never shoot or reshoot: where this page says to, ask the client for
+another file, or generate the shot.
+
 it is made: the client reads it and says yes. Screenplay layout can
 be written in Fountain plain text, an open format whose rule is "make
 it look like a screenplay" [S7301]. The form below is the template.

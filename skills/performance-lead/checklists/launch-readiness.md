@@ -37,8 +37,8 @@ Blocking: ranks 1 to 3. Ranks 4 and 5 are notes and never hold launch.
   client's own business; billing is the client's; access came from
   the client's Connect and yes, never a partner add, admin invite or
   shared login.
-- [ ] Two-factor sign-in is on for every admin; roles are least
-  privilege; the domain is verified.
+- [ ] Roles are least privilege; two-factor sign-in is advised, never a
+  blocker; the domain is verified, or the reason it is not is written.
 - [ ] The optimisation event is the deepest one that fires often enough.
   Meta's developer page still names a limit of eight prioritised events [S38];
   a help page read 11 Dec 2026 said web events are no longer ranked, so see

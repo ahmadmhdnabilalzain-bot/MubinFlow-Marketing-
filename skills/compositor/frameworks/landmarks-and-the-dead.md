@@ -2,6 +2,10 @@
 
 Verified: 2026-12-11
 
+Frames of a video: no Claude agent reads them (4ox). Where this page says
+to look at a film's frame, read the Gemini watching note and the code
+figures instead; only a cropped on-screen Arabic caption is an exception.
+
 ## When to use
 
 Two requests the bench never grants on its own: damage, fire or

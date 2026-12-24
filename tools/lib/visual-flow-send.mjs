@@ -6,6 +6,7 @@ import path from 'node:path';
 import { floorSendProblems } from './floor-gate.mjs';
 import { orderIsPaid } from './order-wiring.mjs';
 import { sendProblems } from './step-loop.mjs';
+import { clientSignedOff } from './release.mjs';
 import { readMark } from './watermark.mjs';
 
 export async function send(file, picture, opts, { read, write }) {
@@ -17,7 +18,7 @@ export async function send(file, picture, opts, { read, write }) {
     concept: opts.concept, picture }),
     ...sendProblems({ to, marked, ownSite: own,
     paid: orderIsPaid(order),
-    approved: order.signed.includes('website-concept-pictures') })];
+    approved: clientSignedOff(order, 'website-concept-pictures') })];
   if (bad.length > 0) {
     for (const b of bad) console.log(`REFUSED ${b}`);
     process.exitCode = 1;

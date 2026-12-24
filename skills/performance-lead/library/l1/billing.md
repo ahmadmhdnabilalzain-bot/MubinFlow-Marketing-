@@ -17,10 +17,11 @@ support by the primary contact [S9005]. If an account has only one
 administrator the tag may be lost when that person leaves; add a
 second admin [S9005]. Rules:
 1. The client owns the ad account, the payments profile and the
-   Business Manager or equivalent; the agency is a linked manager or
-   partner with the lowest role that works. Never the reverse.
-2. Two admins on the client side, one of them not the day-to-day
-   contact; two-step sign-in on every person [judgment].
+   Business Manager or equivalent; the agency's access comes only
+   from the client's Connect button, at the lowest role that works. Never the
+   reverse.
+2. Advise two admins on the client side and two-step sign-in for every
+   person; never a condition of the work [judgment].
 3. A named person on each platform with the right to pay.
 4. Offboarding: remove the leaver's access on the day, rotate
    shared credentials and API tokens, record it in the change log.

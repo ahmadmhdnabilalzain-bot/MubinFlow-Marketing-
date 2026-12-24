@@ -18,7 +18,7 @@ Client: Sahaab Skin Clinic (fictional). Rate card read 2026-12-10.
 - Claude carousels x7: 30.65 (counted runs)
 - Claude films x15: 111.88 (counted runs)
 - Claude month: plan, report, direction: 4.55 (counted runs)
-- Nano Banana 3 stills x103 at 0.133 on fal, x1/0.9: 15.22
+- Nano Banana 3 stills x103 at 0.059 on fal, x1/0.9: 6.75
 - Film 300 s on Happy Wan at 1080p, 0.20 a second, x1/0.9: 66.67
 - Gemini film reads x15: 0.48 (Gemini 4 Carbon)
 - ElevenLabs voice 10005 chars at 0.08/1,000, x1/0.9: 0.89 (Eleven v4)
@@ -29,21 +29,20 @@ Client: Sahaab Skin Clinic (fictional). Rate card read 2026-12-10.
   (one generation a piece)
 - RunPod GPU time: none in this mix
 
-Total: USD 267.61.
+Total: USD 259.14.
 Price: none. Pricing is parked (4qq, 4qy): the owner sets it once the
 actual cost is known. The sheet shows the cost only.
 
 ## How the cost moves
-- All pictures and carousels (15 and 15): USD 151.08.
-- As assumed: USD 267.61.
-- All 30 films: USD 384.66.
+- All pictures and carousels (15 and 15): USD 143.68
+- As assumed: USD 259.14.
+- All 30 films: USD 374.79
 
 ## Apart, at cost, not multiplied
 - Ad spend: client's own. Permits, licences, printing: none.
 
 ## Unverified and assumptions
-- The music line is costed; no generated track goes to a client until
-  the agency holds the plan that covers it.
+- The music line is costed; no generated track goes to a client.
 - No `[unverified]` rate on this sheet.
 - Film basis: first-pass line only (one take a shot); a plan
   with stated shot classes adds the coverage line
@@ -54,4 +53,4 @@ actual cost is known. The sheet shows the cost only.
 
 ## Re-estimate when
 The mix, a rate, a playbook or the client count changes. Flag a
-month more than 20% over [judgment]: actual above USD 321.13
+month more than 20% over [judgment]: actual above USD 310.97

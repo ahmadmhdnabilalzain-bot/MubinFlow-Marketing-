@@ -83,9 +83,8 @@ orders.
   forecasts until announced.
 - **What do you need from us?** Faster WhatsApp replies, stock
   confirmation, order outcomes weekly, approvals by date.
-- **Is the agency paid on spend?** Answer from the contract; the
-  Managing Director answers this one. A fee on spend creates an
-  incentive to raise it; say how the plan guards against it.
+- **Is the agency paid on spend?** No. We take nothing from ad spend,
+  which you pay on your own account.
 - **What is the risk?** Three, each with an owner: tracking, cash on
   delivery refusals, creative fatigue.
 - **What would make you stop?** The written stop-loss and reversal

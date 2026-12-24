@@ -29,8 +29,8 @@ three words and the number. Side read from the next lane at 10 m: 83 to
 412 mm; the rear takes what the panel holds, name and number only.
 Facade: viewing point 60 m: 500 mm, or 750 mm moving. The band is 450 mm,
 so neither fits: we use 450 mm, which reads to about 54 m by the 8.33
-rule, and say that the last 6 m are short of it; ask the landlord if the
-band can grow. Judgment, written down.
+rule, and say that the last 6 m are short of it; have the client ask the
+landlord if the band can grow. Judgment, written down.
 
 ## Language placement
 
@@ -43,10 +43,10 @@ sides; the signed colour variants only.
 
 Method: ask what a "day" is; count in the maker's week; add the
 authority's days from the client's approval.
-Installer says "15 days"; asked in writing: working days, Saturday to
+Installer says "15 days"; the client asks in writing: working days, Saturday to
 Thursday. Approved Monday 2 August lands Thursday 19 August (Monday
 23 August on a Monday to Friday count). The facade: "30 days" after
 approval; if approvals arrive by Friday 20 August and the days are
 calendar days, it lands Sunday 19 September, one day ahead of the
-target; if they are working days it lands Friday 1 October. We ask,
-and never promise the date.
+target; if they are working days it lands Friday 1 October. The client
+asks; we never promise the date.

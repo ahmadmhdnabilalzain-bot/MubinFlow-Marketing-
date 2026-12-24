@@ -39,8 +39,8 @@ association is +0.2 per AED 1 with an interval of -0.6 to 1.0: not
 shown at this size. This is an association adjusted for controls, not
 a cause. We do not recommend cutting outdoor on this model, and we do
 not recommend raising it. Next: a four-week on-off test in two
-matched emirates outside Ramadan, Eid and sale weeks, owner
-Performance Lead, start date set in writing by 2027-01-15."
+matched emirates outside Ramadan, Eid and sale weeks, run by
+us, start date set in writing by 2027-01-15."
 
 ## What was ruled out
 Ruled out: the idea that the sign alone means loss. Not ruled out:

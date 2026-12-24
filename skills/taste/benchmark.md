@@ -65,8 +65,8 @@ the "common look, tone and sound" in step 3 for any Gulf social brief.
 - Arabic type shows in 13 per cent of pieces; a brand that sets true,
   signed Arabic type is already above most of the set.
 - Never copy a named person, a hit song or a licensed clip; invent an
-  AI character, keep a rights log, and use an original music bed (a
-  generated one only once the plan that covers client use is held).
+  AI character, keep a rights log, and use an original music bed (never a
+  generated one).
 - Counts are keyword counts on viewer records, not an audit. [judgment]
 
 ## Why this step is ours

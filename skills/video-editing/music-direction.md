@@ -61,9 +61,8 @@ rules are in the compliance pack and video-production `music-and-sound.md`):
   not cleared.
 - **Generated**: the tool, its terms for commercial and paid use, the
   prompt and the output file, any disclosure the platform or law
-  requires (video-production `ai-video.md`). No client piece carries
-  generated music until the Scale plan is in place; film, TV and radio
-  need enterprise terms (sound-designer music-and-licensing).
+  requires (video-production `ai-video.md`). No client piece carries generated
+  music (sound-designer music-and-licensing).
 - If the record is incomplete, the track does not go in.
 
 ## Sound inside the scene and outside it

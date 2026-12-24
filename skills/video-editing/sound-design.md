@@ -56,7 +56,7 @@ feels intentional are `viewer-or-check`. Numbers are starting points.
 
 - A sound on every cut or every title: more than one transition sound per
   10 seconds in an advert reads as noise.
-- Stock whooshes on premium, health, finance or heritage brands: use
+- No stock whooshes; on premium, health, finance or heritage brands use
   none, or a bed shift. [judgment]
 - A riser with nothing to reveal.
 - The same hit twice in one piece.

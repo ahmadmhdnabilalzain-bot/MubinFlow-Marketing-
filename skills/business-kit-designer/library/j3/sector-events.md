@@ -44,8 +44,8 @@ and one run sheet.
 ## When to depart
 
 A digital-only invitation: a sized image and a link; skip print and
-keep the same identity. A last-minute event: printer's template
-and a digital proof.
+keep the same identity. A last-minute event: one plain layout of
+ours and a digital proof.
 
 ## Trap
 

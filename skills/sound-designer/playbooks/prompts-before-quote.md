@@ -24,8 +24,8 @@ each piece: model, final prompt, length, settings, accept rows.
    family, the language rotation. Done when each is named once, with
    the pieces that use it.
 2. Cast the voice once for the set ([cast](cast-a-brand-voice.md),
-   [Arabic](spoken-arabic.md)). A real person's voice needs written
-   consent on file; without it the piece is planned with a generated
+   [Arabic](spoken-arabic.md)). A real person's voice is never cloned; where
+   they do not record, the piece is planned with a generated
    voice or none. Done when the cast and its right are written.
 3. Write each voice line as a prompt: the line from the final copy,
    language and dialect, pace in seconds against the planned length,
@@ -69,5 +69,5 @@ One run for a kind of piece.
 - A voice per series, not per piece: one cast, one prompt style.
 - Music per series when pieces share a mood; per piece only when the
   idea differs.
-Music prompts run only when the plan that covers agency use of generated
-music is in place ([music and licensing](../frameworks/music-and-licensing.md)).
+No music prompt runs for a client piece ([music and
+licensing](../frameworks/music-and-licensing.md)).

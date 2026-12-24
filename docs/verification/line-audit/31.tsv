@@ -1,7 +1,7 @@
-skills/marketing-analyst/frameworks/llm-assisted-analysis.md	119	272d019d8dc7	aada5844b96e	1	Numbers come from code; model text is checked first.
+skills/marketing-analyst/frameworks/llm-assisted-analysis.md	119	aada5844b96e	d41c5f92ba13	1	Numbers come from code; model text is checked first.
 skills/marketing-analyst/frameworks/media-mix-incrementality.md	140	7e9c3c80a4fe	-	0	Judge incremental effect by lift, geo test or mix model.
 skills/marketing-analyst/frameworks/mix-model-spec.md	143	cf20eaf111d7	7c018aa09acb	1	Specify a mix model and check it before showing results.
-skills/marketing-analyst/frameworks/opportunity-sizing.md	158	e329e632d6b5	e05eec4e8923	1	Size a prize in AED with range, confidence and score.
+skills/marketing-analyst/frameworks/opportunity-sizing.md	159	e05eec4e8923	4ee2335eb3a7	3	Size a prize in AED with range, confidence and score.
 skills/marketing-analyst/frameworks/personal-data-reports.md	125	73c41c4f5316	-	0	Keep personal data out of every report and export.
 skills/marketing-analyst/frameworks/platform-vs-analytics.md	102	76b1d0d0fe37	3f54a4a6904e	1	Reconcile platform, analytics and order counts in order.
 skills/marketing-analyst/frameworks/report-completeness.md	112	c53ce2d4972a	aee0452dd9a7	2	Answer every brief KPI, pacing and test in the report.

@@ -6,6 +6,10 @@ Read when moving from a plan to an order. The agent prepares each
 step; the client releases the order, the payment and the signature
 (release level, LEDGER 4a).
 
+Outdoor, radio and press are advice only, not services we sell
+(4vi): these are the client's steps; the agent drafts what the
+client asks for, and books and sends nothing.
+
 ## Steps
 
 1. **Brief.** Write goal, audience and language, emirate, dates, the
@@ -39,8 +43,8 @@ step; the client releases the order, the payment and the signature
 9. **Go-live check.** On day one compare photos, logs and the version
    shown. Done when each face is confirmed live.
 10. **Mid-flight check.** Week two: delivery against plan, faults,
-    calls and codes. Done when gaps are raised to the seller in
-    writing with the make-good claim.
+    calls and codes. Done when the client holds a draft to the seller
+    raising each gap with the make-good claim.
 11. **Close.** Collect proof of play, tear sheets, airtime logs and
     photos; file them. Write the one-page read
     ([measurement](measurement.md)). Done when invoices match

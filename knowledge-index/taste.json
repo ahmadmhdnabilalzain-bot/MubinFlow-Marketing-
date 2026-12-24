@@ -59,7 +59,7 @@
   ]},
   {"file":
    "benchmark.md",
-   "hash":"0803a38bad",
+   "hash":"4cdc6ac01f",
    "tags":[
    "category","benchmark","common","gulf","work","cent","done","lines"
   ],"sections":[
@@ -218,7 +218,7 @@
   ]},
   {"file":
    "slop-design-sound.md",
-   "hash":"7b8d5a3d0c",
+   "hash":"1bc74a675f",
    "tags":[
    "tell","voice","music","every","arabic","cards","check","design"
   ],"sections":[
@@ -226,7 +226,7 @@
    [6,2,"Design"],
    [38,2,"Sound, music and voice"],
    [58,2,"Failure modes"],
-   [66,2,"Choosing"]
+   [65,2,"Choosing"]
   ]},
   {"file":
    "slop-english.md",

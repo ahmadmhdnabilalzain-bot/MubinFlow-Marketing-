@@ -1,4 +1,4 @@
-import { desk } from "../../../../../server/chat-desk-host";
+import { desk, placed } from "../../../../../server/chat-desk-host";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Check, Images } from "lucide-react";
 import { Badge, Button, Card, EmptyState, Textarea, Status }
@@ -112,7 +112,8 @@ export default async function Concepts({ params, searchParams }: {
         data-testid="more">{t("more")}</Button>
     </form> : null}
     {cr?.ok && order && live ? <ConceptChat job={job} order={order}
-      live={live} chat={cr.value}
+      live={live} chat={{ ...cr.value, turns: await placed(seat.client,
+        `concept:${job}:${order}`, cr.value.turns) }}
       canSay={seat.signer.role === "client-owner"} /> : null}
   </div>;
 }

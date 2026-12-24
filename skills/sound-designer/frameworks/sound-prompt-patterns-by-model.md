@@ -39,8 +39,7 @@ fails. Lines carry ids (`PRM1`). [judgment]
 
 ## The music door (text to music)
 
-No generated music goes into a client piece until the plan covering agency
-use is in place (ElevenLabs Scale for under 10 staff, read 2026-12-24).
+No generated music goes into a client piece (closed for clients).
 
 - PRM9. Pattern: `<mood>, <genre or instruments>, <bpm>, <key if it
   matters>, <arrangement in order>, instrumental only, <length>`.

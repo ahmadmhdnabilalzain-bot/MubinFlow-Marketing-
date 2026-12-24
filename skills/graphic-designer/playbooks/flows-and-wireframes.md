@@ -83,8 +83,8 @@ from. If the landing-page-spec is missing, ask the Creative Director.
 
 - Figma (frames, components, prototype links, comments): the app does
   not give the agent Figma; the agent writes the screen list, wireframe
-  table and prototype map in the deliverable, and the client's
-  designer builds it. Say so in the cover note.
+  table and prototype map in the deliverable, and the site build
+  follows them.
 - Paper or the deliverable's table: a text wireframe (block, content,
   priority, behaviour per row) is a valid wireframe for review.
 - Miro or FigJam for flows: not available; use the table.

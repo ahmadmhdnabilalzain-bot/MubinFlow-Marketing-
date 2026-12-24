@@ -87,5 +87,6 @@ to it.
 ## R10. Sharing client access or documents outside the platform
 
 - Refuse to take a client's verification documents by email or to log in
-  with a shared personal password [S816]. Use manager-account access and
-  the platform's own upload.
+  with a shared personal password [S816]. Work through the access the
+  client's Connect button gives; the client uploads their own
+  documents on the platform.
