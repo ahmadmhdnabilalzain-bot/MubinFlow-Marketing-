@@ -39,6 +39,16 @@ test('a row of stills has no second to compare', () => {
   assert.deepEqual(run([['1', 'still'], ['2-3', 'still; film A 1.5']],
     0, 0, 1.5), []);
 });
+test('a picture stands in one row only', () => {
+  assert.match(run([['1-2', '1 to 2'], ['2', '2']], 1, 2).join(),
+    /picture 2 is in two rows.*\| 2 \| 2 \|/);
+});
+test('a picture with no time in the plan needs no second', () => {
+  assert.deepEqual(run([['1', 'still'], ['2-3', 'still; film A 1.5']],
+    undefined, undefined, 1.5), []);
+  assert.match(run([['1-2', 'still; film A 9']], undefined, 1.5).join(),
+    /picture 2 is at 1\.5 s/);
+});
 test('a row with no readable number or second is refused', () => {
   assert.match(run([['one', '1']], 1).join(), /no picture number/);
   assert.match(run([['1', 'walk']], 1).join(), /no second/);
