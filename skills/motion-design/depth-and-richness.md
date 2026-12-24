@@ -161,7 +161,7 @@ Pick how deep to go by the brand's style and the job. [judgment]
   brand style and any piece at restraint level 1. Does not fit a
   product film; it needs real light.
 - Four layered depths with parallax: fits a hero, a title scene or an
-  explainer opener drawn in code. Does not fit an interface walk-through,
+  explainer opener on supplied art. Does not fit an interface walk-through,
   where parallax fights the screen being read.
 - Full lighting (key, rim, contact shadow, grain): fits a premium
   object brief. Costs render time and a risk of a muddy palette; keep

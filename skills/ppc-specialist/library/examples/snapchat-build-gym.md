@@ -22,7 +22,8 @@ Figures are invented for teaching, not benchmarks. Method:
 - Audience: 18+, Abu Dhabi emirate, no interests, members excluded
   [S4236].
 - Placements: automatic, limited inventory; a family brand [S4230].
-- Creative: 4 vertical videos, 15 seconds, 1080 x 1920, subtitles in Arabic
+- Creative: 4 vertical videos, one per intake doubt (price, crowd, coach,
+  time), each from its script; 15 seconds, 1080 x 1920, subtitles in Arabic
   and English (the client's choice), offer in the first two seconds [S4240].
 - Pixel on the join page; CAPI with the same dedup id [S4234].
 

@@ -16,8 +16,8 @@ metric definitions in the [measurement pack](../../measurement/SKILL.md).
 2. Write the brief's figure beside it and do the sum.
 3. If the figure breaks the limit, the limit wins: change the build,
    never the limit, and tell the plan owner in one line.
-4. If no setting can meet the brief, say so and write the manual
-   check that covers the gap, with its hours and owner.
+4. If no setting can meet the brief, say so and write the agent's
+   check that covers the gap, with its hours.
 
 Worked: the brief gives a monthly cap of AED 3,000 and asks for "AED
 100 a day". A monthly limit is 30.4 times the average daily budget and

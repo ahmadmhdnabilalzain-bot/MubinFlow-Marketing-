@@ -26,7 +26,9 @@ The client chose Arabic and English for this order (5bf).
 - Language: open; two ads, Arabic and English.
 - Placements: Traffic keeps manual choice [S180]; Advantage+ used (Reels and
   Stories first).
-- Creative: 4 reels: class, coach, member story, offer (no body claims).
+- Creative: 4 reels from their scripts (no body claims): class (new: see
+  a session), coach (shy: trust who teaches), member story (doubters:
+  people like them stay), offer (followers: book a trial).
 - Next step: engagers retargeted with a WhatsApp offer (profile visit is not a
   lead).
 - Special category: none; a hiring ad would need employment [S177].

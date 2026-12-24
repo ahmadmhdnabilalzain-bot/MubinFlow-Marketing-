@@ -23,7 +23,9 @@ benchmarks. Method: [build playbook](../../playbooks/meta-campaign-build.md).
 - Language: the client chose Arabic and English; one ad each.
 - Placements: Advantage+; 9:16 demo reel, 4:5 (no result claims).
 - Schedule: daily budget; ads run all day (chats answered 07:00 to 21:00).
-- Creative: 4: summer filter, van arrival, price card, checklist.
+- Creative, from scripts: summer filter (owners: book before the heat),
+  van (doubters: we turn up), price card (wary: know the cost), checklist
+  (sceptics: see what gets cleaned).
 - Special category: none (a service offer is not one [S177]).
 
 Checker: no flags. Watch the answer rate; below 90% in working hours,

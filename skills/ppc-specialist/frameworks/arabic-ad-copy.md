@@ -151,6 +151,10 @@ words). No phone digits, no keyword insertion, no superlatives, no
 pairings; the Arabic is an illustration until the editor and the
 gulf-reader pass it. Format: id (count, label), then the text.
 
+Why these: the reader is a Dubai or Sharjah household wary of a surprise
+bill; the change is booking without phoning for a price. Every line comes
+from the brief's price-first script; a line that does not is cut.
+
 **English headlines**
 
 - H1 (22, original):
@@ -274,6 +278,9 @@ Method: write each
 placement for its reader, then count; never reuse the Search text.
 
 ## Worked example: Daleel Home Care
+
+Why: a home with a failed AC must know help is near and the price comes
+first; each line comes from that.
 
 Arabic Search set for Abu Dhabi and Al Ain: headlines "تصليح مكيفات
 أبوظبي" (19), "فني عندكم خلال ساعتين" (21); description "فنيون في

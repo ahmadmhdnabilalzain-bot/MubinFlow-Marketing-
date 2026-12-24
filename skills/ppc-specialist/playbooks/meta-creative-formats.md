@@ -55,6 +55,9 @@ Which fits depends on the job, not fashion:
 
 ## Idea bank: formats worth testing (paraphrased)
 
+Make none without a reason: whom it is for, what it must change in them,
+its scenario and script, and why this one.
+
 A swipe file of 409 live ads sorted into 21 formats shows what advertisers
 choose to run, not what converts; the Ad Library shows no results or spend
 [S171][judgment]. Use the list as input to test, never as evidence:

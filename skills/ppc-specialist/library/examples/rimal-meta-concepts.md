@@ -14,14 +14,17 @@ four concepts at AED 150 to 500 a day [judgment].
 
 ## Concepts (each differs in at least two ways)
 
-1. Morning ritual, a woman at home pours a drip bag; Arabic voice, 15
-   seconds; offer: starter set.
-2. Roaster at work in Al Quoz; English, 20 seconds; trust and freshness;
-   no offer.
-3. Gift for Ramadan evenings and Eid hosts (seasonal, in window only);
-   still carousel; offer: gift box.
-4. Subscription: "never run out"; a man tapping a phone; Arabic text on
-   screen; offer: first bag at a discount.
+1. For home drinkers without a machine, to see a good cup is easy (their
+   doubt in intake): a woman pours a drip bag; 15 s; offer: starter set.
+2. For buyers who doubt freshness, to trust the roast: the roaster at work
+   in Al Quoz; 20 s; no offer.
+3. For Eid hosts, to pick coffee as the gift: still carousel, in season
+   only; offer: gift box.
+4. For repeat buyers who run out, to subscribe: a man on his phone, "never
+   run out"; offer: first bag at a discount.
+
+Each comes from its approved script. The client chose Arabic and English
+for this order (5bf).
 
 Variants (headline, crop) sit inside a concept and do not count.
 

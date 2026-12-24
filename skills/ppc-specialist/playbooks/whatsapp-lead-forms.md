@@ -22,8 +22,8 @@ and data-use notes), the client's reply process
 
 ## Steps
 
-1. Test the reply process before buying: send a message at three
-   different hours and time the reply. Done when you have the median.
+1. Test the reply process before buying: ask the client for reply
+   times at three different hours. Done when you have the median.
    If over 5 minutes in working hours, escalate: the ad will pay for
    leads nobody answers [judgment].
 2. Choose the entry: click-to-WhatsApp ad (opens a chat), instant

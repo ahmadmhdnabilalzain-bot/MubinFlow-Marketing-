@@ -30,7 +30,8 @@ client's granted role (never a shared login), test device.
 5. Google: confirm auto-tagging is on and the click ID reaches the form
    and the CRM; offline import needs it [S37]. Check primary
    against secondary actions [S38].
-6. Calls and chats: place a test call and send a test message; confirm
+6. Calls and chats: the client places one test call
+   and sends one test message; confirm
    each lands as a conversion or a logged event.
 7. Match quality: record Meta's event match quality and add hashed
    email and phone where consent allows [S11]. Levers by Meta's priority:

@@ -28,7 +28,9 @@ The client chose Arabic and English for this order (5bf).
 - Age, gender: 18+, all (narrowing costs more).
 - Language: open; Arabic and English ads (bilingual readers).
 - Placements: Advantage+, 9:16, 4:5, 1:1 supplied (default for Leads [S180]).
-- Creative: 4 concepts: plate, view, group, offer (different, not recolours).
+- Creative: 4 concepts, each from its script: plate (locals: want
+  brunch), view (tourists: pick the beach), group (friends: book together),
+  offer (waverers: come this weekend).
 - Enhancements: on: fit to placement; off: text rewrite (brand voice).
 - Attribution: 7-day click, kept all month (one window).
 - Special category: none (a table offer is not one [S177]).

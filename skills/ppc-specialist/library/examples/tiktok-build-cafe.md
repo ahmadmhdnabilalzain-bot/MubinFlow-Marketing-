@@ -26,7 +26,9 @@ The client chose Arabic and English for this order (5bf).
 - Audience: broad, UAE, no interests, past bookers excluded [S4218].
 - Age, language: 18+, language open; Arabic and English ads [S4216].
 - Placements: TikTok only [S4271].
-- Creative: 4 concepts at 1080 x 1920: plate, view, group, offer;
+- Creative: 4 at 1080 x 1920, each from its script: plate (locals:
+  want brunch), view (tourists: pick the beach), group (friends: book),
+  offer (waverers: come this weekend);
   Arabic safe zone checked [S4212].
 
 ## The build as JSON (the checker passes it)

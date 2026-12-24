@@ -80,7 +80,7 @@ For each: what it does, its default, the control, and the Gulf risk.
   template with a static URL or an unusual `{lpurl}` pattern can send
   visitors to a 404; test one expanded URL before switching on [S116].
 
-## Defaults a person must see before launch
+## Defaults the client must see before launch
 
 Write these four lines in every `campaign-build` that uses AI Max:
 search term matching on or off, text customisation on or off, FUE on or

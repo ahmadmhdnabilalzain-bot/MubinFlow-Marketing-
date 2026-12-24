@@ -1,8 +1,8 @@
 # Guardrails: what an agent may do alone
 
 Use before any action that spends money, launches, pauses, or changes
-a bid, budget, target or audience. The limits below are defaults; a
-person's written limits in the plan override them if they are tighter.
+a bid, budget, target or audience. The limits below are defaults; the
+client's written limits in the plan override them if they are tighter.
 
 ## The rules
 

@@ -151,7 +151,7 @@
   day.
 - Largest single change: budget 20% and bid or target 15%, once per
   learning period each.
-- Above them the performance lead signs the change off and a person
+- Above them the performance lead signs the change off and the client
   releases it ([guardrails](../frameworks/guardrails.md)).
 
 ## Test plan
@@ -177,6 +177,6 @@
 ## Hand-off
 | To | What they do next | By |
 | --- | --- | --- |
-| `graphic-designer` | Make creatives in the chosen languages | 2027-01-08 |
+| `graphic-designer` | Make creatives: reader, aim, script each | 2027-01-08 |
 | `copywriter` | Write ads from the offer and claims | 2027-01-08 |
 | `marketing-analyst` | Build the tracking items | 2027-01-10 |

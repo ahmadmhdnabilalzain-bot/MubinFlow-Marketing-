@@ -151,6 +151,6 @@
 ## Hand-off
 | To | What they do next | By |
 | --- | --- | --- |
-| `graphic-designer` | Make document and image ads | 2027-01-08 |
+| `graphic-designer` | Make ads: reader, aim, script each | 2027-01-08 |
 | `copywriter` | Write dated, anonymised copy | 2027-01-08 |
 | `marketing-analyst` | Set up the CRM import | 2027-01-08 |

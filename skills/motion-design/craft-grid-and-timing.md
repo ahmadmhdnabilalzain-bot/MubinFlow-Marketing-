@@ -111,26 +111,33 @@ Frames at 30 fps: 1 s is 30, 2 s is 60, 3 s is 90.
 
 Layout only: words, picture and reason come from each job's own script.
 
-
 **Clinic, 15 s advert, Arabic and English.** Upper band: the English hook
 at 96 px, the Arabic line at 64 beside its 1.17 scale, 6 frames behind
 it. Middle band: a still plate, locked-off. Lower band, frame 150 to
 270: `lower-third` for the consultant, in 14 and out 10. Close: a 9-frame
 dissolve to the end card, mark held 36 frames.
 
+For: a new patient unsure who will see them; naming the doctor gets a booking.
+
 **Real estate, 30 s reel.** Upper band: `counter` for "42 floors" on
 frames 90 to 126, held until 210. Middle band: a plate of the tower at
 blue hour with a slow `push`. Lower band: the price from the approved
 copy, held still from frame 600, no animation beyond a 6 frame fade.
+
+For: a buyer comparing towers; height and price put this one on the list.
 
 **Café, 6 s bumper, loop.** The hook "Cardamom, slowly" in a line mask
 reveal (12 frames) in the upper band; the steam plate loops under it.
 The seam is checked, and the type is out of frame by 150 so the loop
 restarts clean.
 
+For: a passer-by who thinks coffee is all alike; cardamom makes them stop.
+
 **Retail offer, story card.** `recipe-offer-badge` in the middle band,
 held still; dates in 44 px in the lower band, held for their reading
 time; no motion on the dates or the price.
+
+For: a past buyer who is waiting; the end date brings them in this week.
 
 ## Checks
 

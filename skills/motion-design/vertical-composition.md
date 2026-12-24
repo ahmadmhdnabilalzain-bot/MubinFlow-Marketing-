@@ -77,7 +77,7 @@ than 3 per cent (a "content share"). A band under 3 per cent is empty.
    frame alone, weight each pixel by its difference from the median
    colour of its 96 px neighbourhood, which cancels large flat or
    gradual areas. The floor is tested by the empty-band test, not here.
-5. **Floor**: where the hero stands on something, draw the floor to the
+5. **Floor**: where the hero stands on something, run the floor to the
    bottom edge, with its horizon at 60 to 68 per cent of the height. The
    lower third then reads as a place, not a gap.
 6. **Ghost hero**: a large hero (60 to 90 per cent of the width) set in

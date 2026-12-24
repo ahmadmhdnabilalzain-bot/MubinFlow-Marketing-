@@ -3,7 +3,7 @@
 Verified: 2026-12-06
 
 Use when deciding what the agent can automate, and what must stay
-with a person. Access always comes from a person granting it; the
+with the client. Access always comes from a person granting it; the
 agent never asks for a login ([guardrails](guardrails.md)).
 
 ## Google Ads

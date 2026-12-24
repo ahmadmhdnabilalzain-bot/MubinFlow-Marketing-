@@ -62,8 +62,8 @@ held until the permit number, and the QR code where issued, are on file
   [S4266]. Best practice: fill every slot, up to 15 headlines, 5
   descriptions, 20 images and 5 videos [S4252].
 - Text customisation (formerly automatically created assets) can write
-  headlines and images [S4251]. Default: off for a clinic and any brand
-  with a fixed voice; on elsewhere, reviewed weekly.
+  headlines and images [S4251]. Default: off for every
+  client; no Google model writes our copy or makes our pictures.
 - Final URL expansion can send people to other pages on the domain
   [S4251]. Default: on for a shop; off for a clinic and any page with a
   claim or price that must stay exact.

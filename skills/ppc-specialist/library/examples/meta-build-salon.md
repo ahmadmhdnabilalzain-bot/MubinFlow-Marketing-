@@ -24,7 +24,8 @@ benchmarks. Method: [build playbook](../../playbooks/meta-campaign-build.md).
   women; a hard limit is not needed).
 - Age: 18+ (65 max is fixed) [S176] (open).
 - Language: open; the brief asks for both; Arabic first ad.
-- Placements: Advantage+; 9:16 transformation reel, 4:5 (3 ratios).
+- Placements: Advantage+; 9:16 and 4:5 (3 ratios). The reel shows
+  women comparing salons the real work, so they book; from its script.
 - Pixel: pixel and Conversions API on the booking page (event once [S12]).
 - UTM: campaign name = utm_campaign (site analytics).
 - Special category: none (a beauty offer is not one).

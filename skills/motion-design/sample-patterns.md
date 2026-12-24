@@ -115,8 +115,9 @@ product-motion templates) [S81][S82]:
 
 ## How to reach the bar
 
-1. Write the plan: format, length, beats, the style line, the colour that
-   leads, the design in visible parts.
+1. Write the plan: whom it is for, what it must change in them, the script
+   scene and why this one; then format, length, beats, style line, lead
+   colour and the design in visible parts.
 2. Decide what the model draws and what code draws: pictures and motion by
    the model, words, marks, numbers and callouts by code.
 3. Time the sound with the picture before the render; leave one beat of

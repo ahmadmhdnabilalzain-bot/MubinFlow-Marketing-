@@ -24,7 +24,7 @@ full points.
 - Tag and server events match, no duplicates (5).
 - Call and WhatsApp conversions tracked with a duration or reply rule
   (5).
-- Consent mode or consent state passed where the site shows a banner (5).
+- Tags fire only after an opt-in, and consent state is passed (5).
 
 ### Structure: 25 points
 
@@ -32,8 +32,7 @@ full points.
   ([structure](structure.md)) (8).
 - Brand and non-brand separated, brand exclusions on in automated
   campaigns (6).
-- Arabic and English ads in separate ad groups with page language to
-  match (5).
+- Each language the client chose has its own ad group and page (5).
 - No campaign limited by budget with a target above break-even (6).
 
 ### Creative supply: 20 points

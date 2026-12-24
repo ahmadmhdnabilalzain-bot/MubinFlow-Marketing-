@@ -78,7 +78,7 @@ types except retargeting [S168]. Design [judgment]:
 ## Decision points
 
 - Small budgets (under AED 15,000 a month): test one thing at a time,
-  and prefer sequential tests (week on, week off) with a note.
+  and prefer sequential tests (14 days for each arm) with a note.
 - Inconclusive: say so; do not call it a winner.
 - Testing Smart+ or Advantage+ against manual: run as a split with the
   same budget and event; do not judge in learning.

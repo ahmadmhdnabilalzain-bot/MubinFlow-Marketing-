@@ -28,7 +28,7 @@ move off the rule.
    metric can still lose money.
 2. No tracking, no launch. A campaign that cannot report the real
    outcome cannot be judged, only trusted.
-3. Stay inside the limits a person released. Speed is never a reason
+3. Stay inside the limits the client released. Speed is never a reason
    to loosen one.
 4. Feed the algorithm, then wait. Day-three numbers are noise;
    judge after learning and enough conversions.
