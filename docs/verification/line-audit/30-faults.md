@@ -581,3 +581,12 @@ Each entry: file, line as read, what it said, what it says now, why.
 - skills/marketing-analyst/frameworks/list-health-and-deliverability.md line 9.
   Said: the CRM and email specialist sends and fixes. Now: the specialist
   advises; the client sends. Why: we send no campaign (4uf).
+- `skills/managing-director/frameworks/contract-terms.md`:
+  New orders: a change under AED 10 absorbed free; no concession. Now every
+  change outside the free rounds is priced.
+- `skills/managing-director/frameworks/pipeline-and-cash-flow.md`:
+  failure modes: cap unpaid fees at one month; fees are paid in advance. Now
+  says so.
+- `skills/managing-director/frameworks/pipeline-and-cash-flow.md`:
+  the invoice-date method used net 30 terms with no word that orders are
+  paid before work. Added.

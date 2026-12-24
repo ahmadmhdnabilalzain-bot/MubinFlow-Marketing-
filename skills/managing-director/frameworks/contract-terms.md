@@ -140,10 +140,9 @@ Starting point, six steps:
    agreed.
 6. Log it; the monthly review counts new orders per client.
 
-When to depart: a change that costs less than AED 10 in sheet terms is
-absorbed and logged; say so, so it does not set a habit. Trap: the
-"quick favour" that becomes the baseline. A favour done twice is scope
-in the client's mind; the third request gets a new order.
+No change is absorbed, however small: only the free rounds (1 social,
+2 website or logo) carry no price (4no, 4ro). Trap: the "quick favour"
+that becomes the baseline; it is a new order the first time.
 
 Choosing: a **new order** fits any new output; an **amended SOW**
 fits a change of term, price basis or parties; a **new SOW** fits a new

@@ -85,7 +85,7 @@ skills/uae-market/dates-phones-print.md	92	651db4ffdb3e	-	0	Formats dates, phone
 skills/uae-market/digits-and-bidi.md	100	e8278a1cfcf3	-	0	Chooses digit sets and tests bidirectional numbers in Arabic layouts.
 skills/uae-market/dirham-sign.md	143	e677665e4c0e	-	0	Says where the dirham sign may appear and how.
 skills/uae-market/geography.md	80	8bb07e520b13	45f1dfb2fcfc	1	Names emirates, districts and address systems for targeting.
-skills/uae-market/languages.md	107	08021da02fed	-	0	Chooses Arabic, English or both within the owner's rules.
+skills/uae-market/languages.md	107	3f87338bb319	-	0	Chooses Arabic, English or both within the owner's rules.
 skills/uae-market/media-platforms.md	129	6e477a17cd47	-	0	Gives platform reach, search share and calling limits for channel choice.
 skills/uae-market/money.md	70	f7307662af6e	-	0	Shows prices, VAT and the dirham the right way.
 skills/uae-market/people.md	118	f389308b6510	-	0	Gives sourced population figures and working audience estimates by group.
@@ -131,7 +131,7 @@ skills/video-editing/diagnosis-picture.md	192	01e289ef9e8e	-	0	Traces picture an
 skills/video-editing/diagnosis-sound.md	161	1f8f4a533d49	-	0	Traces sound faults from measured inputs.
 skills/video-editing/dialogue-cleanup.md	192	1c1b35447035	-	0	Cleans speech in a set order with measures.
 skills/video-editing/edit-bench-steps.md	73	d3499cfa6ba9	99d198e32eae	1	Runs freeze, join, clean and key bench steps.
-skills/video-editing/export-and-delivery.md	220	b8a60e477f68	4362710aac6a	1	Exports one master, then each destination below ceiling.
+skills/video-editing/export-and-delivery.md	220	135b3566329f	-	1	Exports one master, then each destination below ceiling.
 skills/video-editing/export-review.md	101	ca3d8cc2a57c	a98c06d60188	1	Checks a rendered file with the export review tool.
 skills/video-editing/feedback-notes.md	147	78c3ab7fb72e	-	0	Writes timecoded, evidenced, prioritised notes on a cut.
 skills/video-editing/final-check.md	281	62aae813e791	066f7183ec58	2	Runs thirty-four evidenced checks before any sign-off.

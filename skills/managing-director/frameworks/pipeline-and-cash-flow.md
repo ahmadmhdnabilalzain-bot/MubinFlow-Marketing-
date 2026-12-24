@@ -85,6 +85,9 @@ and day 45 legal-route choice apply.
 
 ## Read the invoice dates before the cash plan
 
+Our own orders are paid before work (4qs): terms in days, as below, apply
+only to a payment that failed or a debt from before that rule.
+
 Before any cash plan or bank-limit view, read the invoices. A plan built
 on "the client is slow" without dates mixes money due now with money
 not due.
@@ -150,8 +153,8 @@ pipeline has a AED 20,000 proposal at 35% and a AED 30,000 verbal yes at
 ## Failure modes
 
 - Counting verbal yeses as signed: fix the weight by stage.
-- One late payer sinking cash: cap exposure per client at one month of
-  fees unpaid.
+- One late payer sinking cash: take every fee in advance (4qs), so no fee
+  is left unpaid; a failed payment stops the next work.
 - Forecasting revenue without invoice dates: cash arrives when invoices
   are paid, not when work is done.
 

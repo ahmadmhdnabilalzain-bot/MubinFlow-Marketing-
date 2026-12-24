@@ -266,6 +266,7 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
   packages/queue/src/budget.ts,
   packages/marketing/src/marketing/services/queue-batch.ts,
   skills/project-manager/frameworks/critical-path-and-buffers.md
-- Gap: queue (34 pass, 2 skipped) passes on fakes; no run at the aim
-  of 50 new clients a day; no estimate of the day's load before it
-  starts; the schedule code does not read the queue.
+- Gap: queue (34 pass, 2 skipped) passes on fakes; no run against live
+  providers at launch size, one to two new clients a day (4wo); no
+  estimate of the day's load before it starts; the schedule code does
+  not read the queue.

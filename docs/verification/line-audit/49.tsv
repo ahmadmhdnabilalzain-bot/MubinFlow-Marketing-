@@ -23,34 +23,34 @@ skills/generation-specialist/frameworks/arabic-in-images.md	30	8277679cb631	-	0	
 skills/generation-specialist/frameworks/automation-and-release-gate.md	112	24c46883f4ff	-	0	Automates queue and checks, never release or spend.
 skills/generation-specialist/frameworks/camera-and-motion-words.md	105	1bb6da2d0b96	-	0	Words a film move, speed and ending in prompts.
 skills/generation-specialist/frameworks/craft-camera-colour-index.md	87	b894fe24b9b1	-	0	Indexes numbered camera, light, colour and cut lines.
-skills/generation-specialist/frameworks/craft-camera-moves-by-model.md	127	d1793a05356b	-	0	Picks a camera move with a reason, worded per model.
+skills/generation-specialist/frameworks/craft-camera-moves-by-model.md	128	1f1cd55b83bd	-	0	Picks a camera move with a reason, worded per model.
 skills/generation-specialist/frameworks/craft-colour-and-looks.md	122	966b829d6a3d	-	0	Asks for gradable footage and matches shots to one look.
-skills/generation-specialist/frameworks/craft-continuity.md	116	2365288886c2	-	0	Keeps people, props and light the same across shots.
+skills/generation-specialist/frameworks/craft-continuity.md	116	4436d15ec70b	-	0	Keeps people, props and light the same across shots.
 skills/generation-specialist/frameworks/craft-cutting-rhythm.md	139	55901a053ba2	9c1dde90148b	1	Sets held seconds, cut points and end hold for reels.
 skills/generation-specialist/frameworks/craft-light-setups.md	119	9b212345f636	-	0	Words lighting set-ups and checks them on the clip.
-skills/generation-specialist/frameworks/craft-shot-size-and-lens.md	135	200601fda083	-	0	Picks shot size and lens look for each frame.
+skills/generation-specialist/frameworks/craft-shot-size-and-lens.md	135	525d4b72357d	-	0	Picks shot size and lens look for each frame.
 skills/generation-specialist/frameworks/cut-cues-and-carry-over.md	66	5dd6344b882d	-	0	Writes cut cues and carried elements into multi-shot prompts.
-skills/generation-specialist/frameworks/emirates-dress-settings.md	139	82163e4fe1ef	-	0	Sets dress, settings and gestures right for the Emirates.
+skills/generation-specialist/frameworks/emirates-dress-settings.md	139	82163e4fe1ef	5a066030c846	1	Sets dress, settings and gestures right for the Emirates.
 skills/generation-specialist/frameworks/fault-catalogue.md	123	1adf57337f4a	-	0	Names each generation fault with prevention and repair.
 skills/generation-specialist/frameworks/fault-causes-film.md	258	9ce6d0df964a	f51c727c16ef	1	Traces film fault codes to cause, repair and accept row.
 skills/generation-specialist/frameworks/fault-causes-pictures.md	180	ae4304ee517c	-	0	Traces still picture fault codes to layer and repair.
 skills/generation-specialist/frameworks/fault-causes.md	174	967e7769b7c9	-	0	Finds which of five layers caused a fault.
 skills/generation-specialist/frameworks/gulf-method-pictures.md	137	327c57285675	5b783ae0c4ab	2	Leaves clean space for Arabic and mirrors layout, not faces.
-skills/generation-specialist/frameworks/gulf-method-voice-calendar.md	173	6cb7f8e62913	5d5e56818d0e	1	Chooses Arabic voice and reshapes beats for Gulf dates.
+skills/generation-specialist/frameworks/gulf-method-voice-calendar.md	173	5d5e56818d0e	4c97eef4f2ee	3	Chooses Arabic voice and reshapes beats for Gulf dates.
 skills/generation-specialist/frameworks/gulf-method.md	148	fc5d1a096067	73f7a44d538b	2	Applies Gulf constraints at each of the prompt layers.
 skills/generation-specialist/frameworks/makers-finish-voice-sync.md	59	1994228cf8f9	f5187dcefa0d	2	Gives dubbing, voice changer and isolator limits.
 skills/generation-specialist/frameworks/makers-finish.md	31	2c94e7277e0b	-	0	Chooses a finishing tool and refuses accent promises.
 skills/generation-specialist/frameworks/makers-picture-nano-banana.md	134	579e295f70fd	c06fbe83cdc3	2	Lists Nano Banana 3 functions, fields and limits.
 skills/generation-specialist/frameworks/makers-picture.md	43	30c44380524e	d98300094b80	1	Chooses a picture job for Nano Banana 3.
-skills/generation-specialist/frameworks/makers-video.md	34	afd10300bfc1	4b7c6d2e3014	2	Chooses between the two film models per shot.
-skills/generation-specialist/frameworks/model-facts.md	67	528a2ca6c3c3	ebb8211887ed	2	Dated field table for the pictures and film models.
+skills/generation-specialist/frameworks/makers-video.md	36	cff9e2838d51	-	2	Chooses between the two film models per shot.
+skills/generation-specialist/frameworks/model-facts.md	67	d355bb98842f	-	2	Dated field table for the pictures and film models.
 skills/generation-specialist/frameworks/picture-lessons.md	200	8b02c454ba8c	cc075f48e2e7	1	Locks a still set's style and approves stills before motion.
 skills/generation-specialist/frameworks/picture-prompt-anatomy.md	101	e0098d11c398	-	0	Shapes a picture prompt as a described scene with references.
-skills/generation-specialist/frameworks/prompt-method-2.md	202	f28fee6c484d	73fbe0482c29	5	Turns a shot spec into grammar, dialect and lint.
+skills/generation-specialist/frameworks/prompt-method-2.md	202	3a3561608497	f4633b08e5c4	6	Turns a shot spec into grammar, dialect and lint.
 skills/generation-specialist/frameworks/prompt-method.md	228	a2e7ee4c8b86	360f0abd75e0	6	Builds intent, beats and shot spec before any prompt.
 skills/generation-specialist/frameworks/provenance-text-in-post.md	61	4c6fdced2187	-	0	Records provenance actions when text is set over a picture.
 skills/generation-specialist/frameworks/ramadan-back-schedule.md	66	af7987f2861a	2c0dca1ceff3	2	Counts production days back from the estimated first day.
-skills/generation-specialist/frameworks/recipe-happy-wan.md	140	c2a896b76c32	a8045a20dc93	2	Structures a long multi-shot Happy Wan prompt and joins.
+skills/generation-specialist/frameworks/recipe-happy-wan.md	140	f7a31cc000b7	-	2	Structures a long multi-shot Happy Wan prompt and joins.
 skills/generation-specialist/frameworks/recipes-cars-fashion.md	128	06d501950fd1	-	0	Keeps real cars and garments exact in generated scenes.
 skills/generation-specialist/frameworks/recipes-food-and-interiors.md	132	87910764bc14	-	0	Lists safe food and interior shots and when to composite.
 skills/generation-specialist/frameworks/recipes-fragrance.md	81	bd7ab09fadf7	-	0	Generates liquid and smoke around a real photographed bottle.
@@ -73,7 +73,7 @@ skills/media-generation/judging.md	258	0093082570db	4664967938cc	2	Accept, retry
 skills/media-generation/model-parameters.md	131	d5d7d43f3563	69468956f2e3	4	Fill every request field from a dated list
 skills/media-generation/muse-prompting.md	119	abc372aff197	75ec243da91b	1	Write and judge a Muse Video 2 prompt
 skills/media-generation/never-in-a-request.md	97	be6ec22315e3	f48cff6df727	1	Keep words, people, marks and claims out
-skills/media-generation/photographed-people.md	84	679e5ea162e6	-	0	Cast and light a person to read photographed
+skills/media-generation/photographed-people.md	83	1c4f91e103c4	-	0	Cast and light a person to read photographed
 skills/media-generation/preflight.md	116	6badf7e2c6a8	55553d2a80c8	3	Check 25 items before any paid attempt
 skills/media-generation/product-fidelity.md	105	30467f27dc02	61800563023b	2	Hold the client product true in generated media
 skills/media-generation/reference-method.md	81	3758e50563c3	-	0	Compare the piece beside named leading references
