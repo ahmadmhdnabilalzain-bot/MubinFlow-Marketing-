@@ -107391,7 +107391,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/art-ordering.md",
-   "rules": 18,
+   "rules": 19,
    "kinds": "website",
    "words": [
     "Placeholder art is banned (owner, 4iy): no CSS or SVG ",
@@ -107581,12 +107581,12 @@
   },
   {
    "id": "skills/web-developer/library/craft/cap-layoutsys.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "website",
    "words": [
     "only; the two references below are never copied. ",
-    "[S39524][S39525] No ⏎ 10 gave a smooth bead that read as ",
-    "plastic. Never use a sphere, torus"
+    "[S39524][S39525] No ⏎ logo and no lettering of ours: never ",
+    "build the letter from a font's"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -107757,7 +107757,7 @@
   },
   {
    "id": "skills/web-developer/library/craft/gpu-studio.md",
-   "rules": 16,
+   "rules": 17,
    "kinds": "website",
    "words": [
     "chose. You never see a key, an endpoint or a GPU: you ask ",
@@ -109620,7 +109620,7 @@
   },
   {
    "id": "skills/web-developer/library/tools/media-make.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "website",
    "words": [
     "signed generation plan names. You do not write the plan, ",
@@ -112044,7 +112044,7 @@
   },
   {
    "id": "skills/website-guide/anti-patterns-2.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "website",
    "words": [
     "# The web never list (part 2: Motion, Copy, Tech, 2D SaaS ",

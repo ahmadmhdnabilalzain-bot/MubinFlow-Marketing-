@@ -1676,27 +1676,27 @@
   ]},
   {"file":
    "award-techniques.md",
-   "hash":"6f6fdceec3",
+   "hash":"9b58688900",
    "tags":[
    "done","scene","page","scroll","beat","judgment","text","frame"
   ],"sections":[
    [1,1,"Award-level techniques, with open tools and a test of d…"],
    [12,2,"1. The idea comes first"],
    [24,2,"2. Ways to use 3D, lightest first"],
-   [48,2,"3. Offline render, light delivery"],
-   [57,2,"4. Motion"],
-   [78,2,"4a. Open tools for the effects the sites use"],
-   [90,2,"5. Loading and performance"],
-   [111,2,"6. Type and layout"],
-   [121,2,"7. Interaction details"],
-   [129,2,"8. Sound"],
-   [138,2,"9. The phone version"],
-   [147,2,"10. What an Arabic version needs"],
-   [165,2,"11. Access and fallbacks"],
-   [175,2,"12. The beat table for a scroll film"],
-   [221,2,"13. Triage of a faulty generated clip"],
-   [256,2,"14. A lazy WebGL island in a Shopify theme"],
-   [282,2,"Choosing"]
+   [49,2,"3. Offline render, light delivery"],
+   [58,2,"4. Motion"],
+   [79,2,"4a. Open tools for the effects the sites use"],
+   [91,2,"5. Loading and performance"],
+   [112,2,"6. Type and layout"],
+   [122,2,"7. Interaction details"],
+   [130,2,"8. Sound"],
+   [139,2,"9. The phone version"],
+   [148,2,"10. What an Arabic version needs"],
+   [166,2,"11. Access and fallbacks"],
+   [176,2,"12. The beat table for a scroll film"],
+   [222,2,"13. Triage of a faulty generated clip"],
+   [257,2,"14. A lazy WebGL island in a Shopify theme"],
+   [283,2,"Choosing"]
   ]},
   {"file":
    "brand-and-art-direction.md",
@@ -2706,7 +2706,7 @@
   ]},
   {"file":
    "art-ordering.md",
-   "hash":"17adf47063",
+   "hash":"a11fcd5a72",
    "tags":[
    "picture","plan","file","model","layers","page","sound","generated"
   ],"sections":[
@@ -2714,13 +2714,13 @@
    [15,2,"The rule"],
    [27,2,"Choose the route"],
    [50,2,"Pictures, loops and textures: mediamake"],
-   [102,2,"Modelled 3D: supplied models only"],
-   [115,2,"Sound"],
-   [130,2,"Bring each file into the site: siteworkspace act import"],
-   [154,2,"Check list before the art counts"],
-   [165,2,"Failure it prevents"],
-   [174,2,"Phone version"],
-   [181,2,"Layered art from one picture (read 21 Dec 2026)"]
+   [105,2,"Modelled 3D: supplied models only"],
+   [118,2,"Sound"],
+   [133,2,"Bring each file into the site: siteworkspace act import"],
+   [157,2,"Check list before the art counts"],
+   [168,2,"Failure it prevents"],
+   [177,2,"Phone version"],
+   [184,2,"Layered art from one picture (read 21 Dec 2026)"]
   ]},
   {"file":
    "cap-a11y.md",
@@ -2939,22 +2939,22 @@
   ]},
   {"file":
    "cap-layoutsys.md",
-   "hash":"610a087cda",
+   "hash":"aab907b96e",
    "tags":[
-   "lines","letter","glass","light","width","fonts","cursor","keep"
+   "letter","line","glass","light","width","cursor","keep","first"
   ],"sections":[
    [1,1,"Immersive hero: glass letter, big type, scroll flight"],
    [12,2,"What it is"],
-   [21,2,"The letter from a real outline (the client's own mark o…"],
-   [37,2,"Glass and light"],
-   [58,2,"Spring tilt"],
-   [65,2,"Backdrop"],
-   [72,2,"The type"],
-   [101,2,"Scroll flight"],
-   [120,2,"Bar and cursor"],
-   [130,2,"Intro (1.8 s, one clock)"],
-   [139,2,"Phone and reduced motion"],
-   [155,2,"Pitfalls hit"]
+   [21,2,"The letter: a real model or the approved logo"],
+   [30,2,"Glass and light"],
+   [51,2,"Spring tilt"],
+   [58,2,"Backdrop"],
+   [65,2,"The type"],
+   [94,2,"Scroll flight"],
+   [113,2,"Bar and cursor"],
+   [123,2,"Intro (1.8 s, one clock)"],
+   [132,2,"Phone and reduced motion"],
+   [148,2,"Pitfalls hit"]
   ]},
   {"file":
    "cap-micro.md",
@@ -3144,7 +3144,7 @@
   ]},
   {"file":
    "gpu-studio.md",
-   "hash":"b74357aca3",
+   "hash":"8430b6471f",
    "tags":[
    "picture","plan","blender","renders","shots","site","assets","need"
   ],"sections":[
@@ -3156,10 +3156,10 @@
    [85,2,"Blender with mediarender"],
    [102,2,"Where outputs go in a build"],
    [114,2,"Budget"],
-   [129,2,"Licence notes"],
-   [141,2,"Failure it prevents"],
-   [149,2,"Phone version"],
-   [155,2,"Sources"]
+   [131,2,"Licence notes"],
+   [143,2,"Failure it prevents"],
+   [151,2,"Phone version"],
+   [157,2,"Sources"]
   ]},
   {"file":
    "index.md",
@@ -4845,7 +4845,7 @@
   ]},
   {"file":
    "media-make.md",
-   "hash":"1950c800b7",
+   "hash":"c465b690cc",
    "tags":[
    "attempt","plan","make","next","asset","client","first","never"
   ],"sections":[

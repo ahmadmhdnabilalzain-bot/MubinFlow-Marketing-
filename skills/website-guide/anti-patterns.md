@@ -145,8 +145,8 @@ How each item is checked:
   primitive shapes as the subject, or label-only tiles. A modelled, lit,
   low-poly world made as one style is allowed.
 - Why: owner ruling 4iy: scored 1 out of 10; flat clip-art is no image.
-- Instead: generated photography, Blender render, crafted WebGL, a
-  real product interface, or strong type.
+- Instead: generated photography, Blender render, WebGL over a real
+  picture or model (5bd), a real product interface, or strong type.
 - Checked: mechanical: `lintNever` (an SVG of bare shapes with no
   image or text); by eye: every visual named with its source.
 

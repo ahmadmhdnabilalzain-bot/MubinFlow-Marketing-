@@ -91,8 +91,11 @@ Banana 3. If the adapter is off, the call is refused: report it.
 5. Call `media_make` with `act: make`, one asset of the plan at a
    time, for your own piece only. Make the phone crop as its own
    asset, not a crop of the wide one.
-6. Read the answer. A refusal names plan, money, attempt or route:
+6. Read the answer. A refusal names plan, attempt or route:
    report it and stop; do not split an ask to get round a limit.
+   There is no spending cap of ours. When the supplier refuses for lack
+   of money, the job stops at once, nothing is retried and the lead is
+   alarmed.
 7. The quality reviewer accepts or refuses each attempt; a redo needs
    its refusal and is limited to two attempts an asset.
 8. A loop or texture is ordered the same way when the plan lists it.

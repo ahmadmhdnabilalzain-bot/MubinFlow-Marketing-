@@ -274,3 +274,9 @@ wrong in each goes to the lead in the report.
   lines 83: mended to the owner's rules; see page-reading/reading-1.md.
 - skills/web-developer/frameworks/brand-and-art-direction.md
   lines 156: mended to the owner's rules; see page-reading/reading-1.md.
+
+## Page reading reading-1, the rulings
+
+- skills/web-developer/frameworks/award-techniques.md
+  lines 43, 241, 261, 272: mended to the owner's rules; see page-
+  reading/reading-1.md.

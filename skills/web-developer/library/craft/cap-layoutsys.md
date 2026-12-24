@@ -18,21 +18,14 @@ and a cursor follower sit on top. The Arabic version mirrors all of it.
 Fonts, both OFL and self-hosted: Bricolage Grotesque (weight, width,
 optical size) [S39527] and Noto Kufi Arabic (weight) [S39526].
 
-## The letter from a real outline (the client's own mark or font)
+## The letter: a real model or the approved logo
 
-Take the letter's outline from the brand's own font (a font parser
-gives lines and curves) as a typeface file, and build it with
-`TextGeometry`, scaled to one unit tall. The noon (ن) has two parts, a
-body and a dot, and no holes.
-
-```js
-{ depth: 70, bevelEnabled: true, bevelThickness: 34, bevelSize: 26,
-  bevelSegments: 2, curveSegments: 9 }   // font units
-```
-
-Few curve and bevel segments plus flat shading cut real facets; 28 and
-10 gave a smooth bead that read as plastic. Never use a sphere, torus
-or box as the subject.
+The subject is the supplied or generated model with its record, or the
+client's approved logo vector, loaded as it is. An extruded glyph is no
+logo and no lettering of ours: never build the letter from a font's
+outline, and never use a sphere, torus or box as the subject. A model
+of the noon (ن) has two parts, a body and a dot, and no holes; scale it
+to one unit tall.
 
 ## Glass and light
 

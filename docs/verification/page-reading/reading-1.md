@@ -1156,3 +1156,14 @@ no fault found. Pages not listed are not signed.
 - w4-index.md
 - skills/website-guide/master-guide-2.md
 - skills/website-guide/master-guide-3.md
+
+## The lead's rulings, 2026-12-24
+
+- cap-layoutsys: an extruded glyph letter; now a real model or the
+  approved logo vector (lead).
+- award-techniques: particles only out of a real picture or model (5bd);
+  Shopify steps in our own store, files in the zip (4rz); two attempts.
+- media-make, art-ordering, gpu-studio: "money refusal" reworded: no cap
+  of ours; a supplier's refusal for money stops the job (4xx, lead).
+- anti-patterns-2: no permission for equal cards (lead, D5).
+- anti-patterns: "crafted WebGL" only over a real picture or model (5bd).

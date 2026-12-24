@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15675817
+   "bytes": 15675986
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -840,7 +840,7 @@
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11249325
+   "bytes": 11249460
   },
   "logo-and-identity/craft": {
    "files": 900,
@@ -45476,9 +45476,9 @@
      "award-techniques.md": [
       "Award-level techniques, with open tools and a t...",
       "Use to plan or build a site that must reach the...",
-      "ccea78915c52cf83",
+      "9bfd447c241f39ad",
       "craft",
-      14818
+      14929
      ],
      "brand-and-art-direction.md": [
       "Brand stewardship and art direction",
@@ -45915,9 +45915,9 @@
       "art-ordering.md": [
        "Art ordering: how the page gets real art",
        "Verified: 2026-12-15",
-       "15def7b4fa087e87",
+       "1ebe7be31309611b",
        "studies",
-       9634
+       9782
       ],
       "cap-a11y.md": [
        "Accessible, light foundations under rich visuals",
@@ -46006,9 +46006,9 @@
       "cap-layoutsys.md": [
        "Immersive hero: glass letter, big type, scroll...",
        "Verified: 2026-12-14",
-       "81c0818653a3a912",
+       "d55e56ed9f88a5f3",
        "studies",
-       7700
+       7525
       ],
       "cap-micro.md": [
        "Purposeful microinteractions",
@@ -46083,9 +46083,9 @@
       "gpu-studio.md": [
        "GPU studio: generated photography and Blender r...",
        "Verified: 2026-12-15",
-       "d72b2ebdf538da1f",
+       "9fd7a5fde21134a2",
        "studies",
-       7261
+       7326
       ],
       "index.md": [
        "Craft: layout, type and motion recipes",
@@ -46965,9 +46965,9 @@
       "media-make.md": [
        "`media_make`: pictures and loops for the page",
        "Verified: 2026-12-15 against the contract and t...",
-       "2ba9a94a77c248af",
+       "7010cffdacf431af",
        "studies",
-       4157
+       4288
       ],
       "media-render.md": [
        "`media_render`: 3D shots as stills, film, model...",
@@ -48193,16 +48193,16 @@
     "anti-patterns-2.md": [
      "The web never list (part 2: Motion, Copy, Tech,...",
      "Verified: 2026-12-14",
-     "559bb70a89d4ecb8",
+     "671b6fc1742d9169",
      "craft",
-     10462
+     10459
     ],
     "anti-patterns.md": [
      "The web never list (part 1: Layout, Surface, Im...",
      "Verified: 2026-12-14",
-     "1d06b5ab7de1f031",
+     "2711db682152e373",
      "craft",
-     9201
+     9228
     ],
     "concept-lessons.md": [
      "Concept lessons",

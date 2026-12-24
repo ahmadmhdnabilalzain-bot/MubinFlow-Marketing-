@@ -13,7 +13,7 @@
   ]},
   {"file":
    "anti-patterns-2.md",
-   "hash":"1755dd6a6d",
+   "hash":"84563417ce",
    "tags":[
    "rules","checked","instead","motion","copy","page","scroll","arabic"
   ],"sections":[
@@ -52,7 +52,7 @@
   ]},
   {"file":
    "anti-patterns.md",
-   "hash":"6327783cdb",
+   "hash":"600dcdc57c",
    "tags":[
    "checked","instead","rule","fails","page","text","every","flat"
   ],"sections":[

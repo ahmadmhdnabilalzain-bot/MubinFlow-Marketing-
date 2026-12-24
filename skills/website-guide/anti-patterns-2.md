@@ -161,8 +161,8 @@ scroll that moves through it, and massive editorial type over it.
 
 ### D4. Rounded rectangular cards as the content unit
 - Rule: no rounded cards as the way a page holds its content. Glass
-  data cards in the owner's preview style (4qj) and cards that show the
-  same facts in the same order (judge floor) are allowed.
+  data cards in the owner's preview style (4qj) are allowed; a row of
+  three or more equal cards never is (anti-patterns D5).
 - Why: cards flatten every idea to the same box.
 - Instead: type on the canvas, depth, scale shifts, spatial sections.
 - Checked: by eye: three or more rounded boxes carrying a section.

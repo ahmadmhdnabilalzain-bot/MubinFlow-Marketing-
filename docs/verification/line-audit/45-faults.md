@@ -281,3 +281,12 @@ Line numbers are those of the text as read.
   lines 89, 131: mended to the owner's rules; see page-reading/reading-1.md.
 - skills/web-developer/library/f4/shopify-liquid-hydrogen.md
   lines 129: mended to the owner's rules; see page-reading/reading-1.md.
+
+## Page reading reading-1, the rulings
+
+- skills/web-developer/library/craft/art-ordering.md
+  lines 94, 95: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/library/craft/cap-layoutsys.md
+  lines 21: mended to the owner's rules; see page-reading/reading-1.md.
+- skills/web-developer/library/craft/gpu-studio.md
+  lines 59, 116: mended to the owner's rules; see page-reading/reading-1.md.

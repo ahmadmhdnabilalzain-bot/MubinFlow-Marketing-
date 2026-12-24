@@ -56,8 +56,8 @@ The real path, step by step:
 3. Inside your landing page build task, call `media_make` with
    `act: make` for an asset of that plan, for your own piece only. You
    never judge: the quality reviewer judges each attempt.
-4. Read the answer. A refusal names its reason: plan, money, attempt
-   or route. Report it; do not work round it.
+4. Read the answer. A refusal names its reason: plan, attempt or
+   route. Report it; do not work round it.
 5. The attempt is kept and looked at by the viewer; a redo needs the
    reviewer's refusal first and is limited to two attempts an asset.
 
@@ -113,10 +113,12 @@ recipes say.
 
 ## Budget
 
-- Every call has a price known before it is made. The plan's money
-  and attempt limits are the host's: when a call is refused for money,
-  stop and report it; do not split a picture into smaller asks to get
-  round the limit.
+- Every call has a price known before it is made. The attempt limits
+  are the host's; never split a picture into smaller asks to get round
+  one.
+  There is no spending cap of ours. When the supplier refuses for lack
+  of money, the job stops at once, nothing is retried and the lead is
+  alarmed.
 - A Blender render costs the seconds the worker ran, at a per-second
   GPU rate, and cold start is billed too [S39652]. So: plan all renders
   of a page in one pass and run them back to back.

@@ -207,3 +207,8 @@ Line numbers are those of the text as read.
   lines 126: mended to the owner's rules; see page-reading/reading-1.md.
 - skills/web-developer/library/w2/rive-lottie.md
   lines 8, 10: mended to the owner's rules; see page-reading/reading-1.md.
+
+## Page reading reading-1, the rulings
+
+- skills/web-developer/library/tools/media-make.md
+  lines 78, 91: mended to the owner's rules; see page-reading/reading-1.md.
