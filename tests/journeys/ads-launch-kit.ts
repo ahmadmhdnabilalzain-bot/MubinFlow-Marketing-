@@ -119,7 +119,7 @@ const FLOOR = [["contact", "Noor, 0500000001"], ["offer", "Custom cakes "
   + "and Arabic"], ["destination", "WhatsApp"], ["access", "Admin held"],
 ["launch", "Monday 21 December"], ["licence", "Trade licence shown as "
   + "given"]].map(([field, value]) => ({ field, value }));
-const DELIVER = ["3 platforms, AED 18000 a month", "ads shown first"];
+const DELIVER = ["3 platforms", "ads shown first"];
 
 /** The brief chat, for real, over the production store; the agent's
  * turns are recorded. Returns the chat's answers. */

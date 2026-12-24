@@ -26,7 +26,8 @@ handed to the performance lead and the PPC specialist. The files used:
    others, then pixels and tags, then events. Done when the order is
    dated per step, with the client's administrator named where only
    they can act.
-4. Where Connect covers the step, use it. Where it does not, write the
+4. Where Connect covers the step, use it. Where the platform offers no
+   such connection, say why the step is by hand, and write the
    click path from the framework files as numbered plain-word steps
    for the client's administrator, with the screen's name, what to
    press, and what they should see after. Done when each step ends on
@@ -78,11 +79,9 @@ Run with step 2 and step 5 above; each has its own file with values.
    content admin and the paid media roles the plan needs; the
    client keeps super admin). Done when the Manage admins screen shows
    each agency user once with one Page role.
-Worked case: the clinic in the Search Console file adds the agency
-as content admin and Sponsored Content poster on a Page whose super
-admin is the practice manager; the agency's second user fails to add
-with the admin-limit message, so the practice manager removes a
-former agency's analyst and the add succeeds.
+Worked case: the clinic in the Search Console file has a Page whose
+super admin is the practice manager. She presses Connect for LinkedIn,
+says yes and picks the Page; nobody is added as a Page admin (4gm).
 
 ## Decision points
 

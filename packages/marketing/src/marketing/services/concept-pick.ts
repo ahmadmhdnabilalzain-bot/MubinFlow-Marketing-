@@ -72,8 +72,8 @@ export function askGuide(): string {
     + `elements its first screens draw on: one of ${v.families.join(", ")})`
     + ` and \`elementMood\` (one of ${v.moods.join(", ")}), chosen from `
     + "its brief, in lower case."
-    + (extra.length === 0 ? "" : ` Where the order places a style system `
-      + `or a shader, it also names ${extra.join(" and ")}.`);
+    + (extra.length === 0 ? "" : ` Where the order places a style system, `
+      + `it also names ${extra.join(" and ")}.`);
 }
 
 /** Faults of a concept's fields, in words. `need`: the fields that must

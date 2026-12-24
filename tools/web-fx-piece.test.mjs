@@ -14,7 +14,7 @@ const said = async (props, inner) => {
   const b = await build(props, inner);
   return { ok: b.r.ok, text: String(b.r.faults ?? ''), b };
 };
-const NAMES = ['tunnel', 'helix', 'tilt', 'beams'];
+const NAMES = ['tunnel', 'helix', 'tilt'];
 const SOLID = ['blob', 'glass', 'sculpt', 'star', 'orb'];
 
 test('every solid piece is refused with the rule', async () => {
@@ -26,11 +26,14 @@ test('every solid piece is refused with the rule', async () => {
 });
 
 test('beige, purple and a missing palette are refused', async () => {
-  const beige = await said({ name: 'beams', colours: ['#f6efe0', '#10151c'] });
+  const own = imgs() + '<p>Words</p>';
+  const beige = await said({ name: 'tilt', colours: ['#f6efe0', '#10151c'] },
+    own);
   assert.match(beige.text, /beige or cream/);
-  const purple = await said({ name: 'beams', colours: ['#10151c', '#8a2be2'] });
+  const purple = await said({ name: 'tilt', colours: ['#10151c', '#8a2be2'] },
+    own);
   assert.match(purple.text, /saturated purple/);
-  const none = await said({ name: 'beams' });
+  const none = await said({ name: 'tilt' }, own);
   assert.match(none.text, /colours needs 2 to 6 hex/);
 });
 
@@ -107,9 +110,16 @@ test('the page keeps its words and pictures without script, and '
   }
 });
 
+test('the light beams are drawn by code and are refused', async () => {
+  const r = await said({ name: 'beams', colours: COLOURS });
+  assert.equal(r.ok, false);
+  assert.match(r.text, /fx-piece: name "beams" refused/);
+});
+
 test('slow frames give the piece up: the budget returns the flat '
   + 'ground', { skip: !chrome }, async () => {
-  const b = await build({ name: 'beams', colours: COLOURS });
+  const b = await build({ name: 'tilt', colours: COLOURS },
+    imgs() + '<p>Words</p>');
   const srv = keep(await serve(b.dir, b.r.html));
   const req = createRequire(path.resolve('packages/site-runtime/'
     + 'package.json'));

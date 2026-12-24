@@ -1,4 +1,4 @@
-# Custom GLSL shaders: gradient, liquid, fluid, glass
+# Custom GLSL shaders over real pictures: reveal and glass
 
 Verified: 2026-12-14
 
@@ -7,12 +7,10 @@ Verified: 2026-12-14
 A shader may light, bend or grade a real picture, film or model. It never
 draws the liquid, smoke, object or scene itself (5bc).
 
-One fullscreen quad, one `ShaderMaterial`, no textures unless the effect
-needs a real image. Starter code for the first pattern is in
-`templates/cap-shaders-starter/`: copy it with `site_workspace` act `seed`,
-then `install`, `build`, `preview`. It uses Vite, three r187 and native
-scroll, nothing else. Four patterns below: hero backdrop, hover reveal and
-transition, cursor fluid (a record only), glass over a real screen. Each has
+One fullscreen quad, one `ShaderMaterial`, always fed by a real or
+generated picture, film or model. Vite, three r187 and native scroll,
+nothing else. Patterns below: hover reveal and transition, cursor fluid (a
+record only), glass over a real screen. There is no starter. Each has
 a phone tier and a poster for reduced motion. Finish every shader with the
 same two lines: film grain, then triangular dither (`src/glsl/finish.glsl`).
 
@@ -24,7 +22,7 @@ scenes: iridescent pink, blue and orange films, heavy grain, near-black
 ground [S39301][S39217]. Both run WebGL2 with antialias off and cap
 resolution, so the look comes from the shader, not from MSAA.
 
-## Shared frame (all four)
+## Shared frame (all)
 
 ```js
 const stage = createStage(canvas, { lowScale: 0.7 }); // tier + resize
@@ -46,28 +44,6 @@ loop(stage, (t, dt) => { u.uTime.value = t; renderer.render(...); });
   tab is hidden. A `t` query value pins the clock so a capture
   is repeatable.
 - `window.__ready` flips after 3 frames; Playwright waits on it.
-
-## Hero backdrop: gradient field
-
-Two-pass domain warp (Quilez): `q = fbm(p)`, `r = fbm(p + 1.2 q)`,
-`h = fbm(p + 1.4 r)`. Ramp by `h` through ink, deep, electric, rose,
-coral, sand; mix a second weight from `r.x` so hue is not only height.
-Treat `h` as a height map: `dFdx/dFdy` give a normal, a light that
-follows the cursor gives the silk sheen. Simplex from webgl-noise
-[S39302], MIT.
-
-| Value | Desktop | Phone |
-| --- | --- | --- |
-| field scale | `p * 0.62` | `p * 0.5` |
-| octaves | 5 | 3 |
-| fbm gain | 0.42 (not 0.5) | same |
-| grain amount | 0.05 | 0.05 |
-| time | `t * 0.05` | same |
-
-Gain 0.5 with 5 octaves read as marble (first shot). Frequency 1.5 was
-worse. Low frequency plus gain 0.42 reads as silk. Keep the copy zone
-calm: mix toward ink by 0.62 behind text (left on desktop, bottom on
-phone). Grain is luminance weighted so shadows stay clean.
 
 ## Hover reveal and liquid transition
 
@@ -152,13 +128,12 @@ light screen under white copy is unreadable: use the dark screen or a
 scrim. A first version with spheres and a matcap was dropped: the
 owner's rule bans blob and primitive-sphere subjects.
 
-## Page chrome (all four)
+## Page chrome (all)
 
 `src/lib/chrome.js`, no GSAP. Native scroll feeds a scroll state
 `{p, v}`; `ease()` smooths it once per frame.
 
-- Scroll uniforms: the backdrop offsets the field and time; the transition
-  adds to the
+- Scroll uniforms: the transition adds scroll to the
   transition progress (button still flips it); the fluid turns scroll speed
   into three fluid jets; the glass tilts the slab and drifts the screen.
 - Entrance: `.copy > *` start at opacity 0, 26 px down, clip-path
@@ -175,7 +150,7 @@ owner's rule bans blob and primitive-sphere subjects.
 Palette: ink `#0a0c0d`, deep teal `#0e3b40`, turquoise `#2fb3a8`,
 coral `#ff6b4a`, peach `#ffb08a`, sand `#f6e9d6`. The first navy and
 electric blue palette read as the banned neon blue-purple; fluid dye
-also went lilac. Teal, coral and sand fixed the backdrop and the transition.
+also went lilac. Teal, coral and sand fixed the transition.
 
 ## Reduced motion, no GL, software GL
 
@@ -203,9 +178,6 @@ only for captures.
 
 Compared with the Lusion and Unicorn captures [S39300][S39301]:
 
-- Hero backdrop: closest to the Unicorn film look. Teal, coral and sand
-  with grain holds next to it; theirs has more white and fine
-  chromatic detail. Would sit on a studio page as a hero ground.
 - Hover reveal and transition: real screens, readable mid-transition,
   prismatic rim in
   the spirit of Lusion's streak. Strong.

@@ -38,12 +38,11 @@ export const CONCEPT = { id: 'c1', name: 'Thursday roast',
   centralIdea: 'Every bag is roasted on a Thursday and shipped fresh.',
   palette: ['1F1A17', 'F2E8DC', 'C9803A'], layout: ['header with the '
     + 'wordmark Marsa Roasters', 'hero', 'the roast', 'subscription',
-  'cupping'], heroTreatment: 'A calm, slowly moving field sits behind '
-    + 'the large headline: place the block shader-sky as the hero '
-    + 'background. In the roast section a slow ink field band: place '
-    + 'the block fluid-ink. The footer band carries the word Marsa '
-    + 'formed by particles: place the block particle-form with the word '
-    + 'Marsa. Each block holds its real text as the fallback.',
+  'cupping'], heroTreatment: 'The client\'s own picture of the roast '
+    + 'sits behind the large headline, and the roast section is a plain '
+    + 'ground. The footer band carries the word Marsa formed by '
+    + 'particles: place the block particle-form with the word Marsa. '
+    + 'Each block holds its real text as the fallback.',
   lookAndFeel: 'Warm paper tones, deep roast brown, one copper accent; '
     + 'quiet motion, large type. Dark text on light, light on dark.' };
 

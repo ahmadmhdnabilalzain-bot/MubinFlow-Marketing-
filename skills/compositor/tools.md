@@ -97,8 +97,9 @@ reflections, relight by normals. Briefs for each task are in
 
 ## Measures from frames
 
-The agent works from sampled frames, difference scores and luminance
-series (video-editing's inputs file); it does not watch. Use:
+The agent works from code measures (difference scores, luminance
+series) and the watching note, never from frames of a video (4ox)
+(video-editing's inputs file); it does not watch. Use:
 
 - Edge strips outside a matte against the plate (halo).
 - Luminance and colour statistics of flat patches (blacks, neutral,

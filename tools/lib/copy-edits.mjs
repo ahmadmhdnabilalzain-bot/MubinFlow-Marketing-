@@ -14,10 +14,11 @@ export function editedPage(page, edits) {
   return { ...page, en: its.reduce(swap, page.en) };
 }
 
-/** Filed pages with the edits in them; an edit that finds its words
- * neither there nor already replaced is refused. */
+/** Filed pages with the edits in them. A new edit that finds its words
+ * neither there nor already replaced is refused; one stamped `applied`
+ * may find them gone, as a rewrite of the page takes them. */
 export function editFiled(pages, edits) {
-  for (const e of edits ?? []) {
+  for (const e of (edits ?? []).filter((x) => !x.applied)) {
     const text = JSON.stringify(pages.find((p) => p.name === e.page)?.en
       ?? {});
     const bare = (s) => JSON.stringify(s).slice(1, -1);

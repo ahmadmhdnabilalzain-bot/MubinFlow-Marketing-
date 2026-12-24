@@ -10,10 +10,10 @@ identity guide governs.
 
 ## Rule: the entity's guide, then ours
 
-1. Ask for the guide and the approval route first. Federal entities
-   follow the federal visual identity guideline; Abu Dhabi and Dubai
-   entities follow their emirate's guides [S7921] [S7904] [S7922].
-   The designer applies the guide, never invents a variant.
+1. Ask for the guide and the approval route first. Federal entities follow the
+   federal visual identity guideline; Abu Dhabi and Dubai entities follow
+   their emirate's guides [S7921] [S7904] [S7922] [unverified]. The designer
+   applies the guide, never invents a variant.
 2. Bilingual identity: one Abu Dhabi guide sets the Arabic text first,
    then English, and fixes the distance between them from the
    English cap height to the Arabic baseline [S7904]. Read the live

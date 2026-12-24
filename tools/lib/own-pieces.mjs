@@ -33,11 +33,12 @@ export const COMPONENT_SHOWS = {
   'scene-3d': 'extruded type, or the order\'s own model file',
 };
 
-/** Cursors that draw an object, a hand, a creature or a liquid: no page
- * is offered them. Type and dot cursors stay. */
+/** Cursors that draw an object, a hand, a creature, liquid, smoke or
+ * cloth: no page is offered them. Type and dot cursors stay. */
 export const DRAWN_CURSORS = ['y2k-bunny', 'y2k-cherry', 'kitty', 'peepers',
   'butterfly', 'eyes', 'bit-pencil', 'spring-chain', 'y2k-arrow',
-  'bit-heart', 'y2k-heart-arrow', 'y2k-star', 'fluid-smoke', 'ink-fluid'];
+  'bit-heart', 'y2k-heart-arrow', 'y2k-star', 'fluid', 'fluid-smoke',
+  'ink-fluid', 'cloth'];
 
 /** Shaders that draw a liquid or a solid thing themselves (5bc). */
 export const DRAWN_SHADERS = ['melt-metaballs', 'facet-gem-smoke',

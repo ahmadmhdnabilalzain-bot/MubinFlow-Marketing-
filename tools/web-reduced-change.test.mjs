@@ -19,8 +19,8 @@ try {
 
 const PAGE = '<!doctype html><html lang="en" dir="ltr"><head>'
   + '<meta charset="utf-8"><title>T</title></head><body>'
-  + '<div data-mf-block="shader-vortex" style="min-height:240px">'
-  + '<p>Ink words stay readable.</p></div></body></html>';
+  + '<div data-mf-block="particle-form" style="min-height:240px">'
+  + '<p>Words stay readable.</p></div></body></html>';
 
 const serve = (dir) => new Promise((ok) => {
   const s = http.createServer((q, r) => {

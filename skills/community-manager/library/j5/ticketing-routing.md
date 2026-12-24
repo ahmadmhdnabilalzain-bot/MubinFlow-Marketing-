@@ -4,9 +4,8 @@ Use when enquiries from several channels (inbox, email, WhatsApp, web
 form) need an owner, a clock and a record. Not for a client with
 under 40 contacts a week; a shared sheet is enough.
 
-Decision rule: a ticket system earns its cost when two or more people
-answer and a missed reply has a price; below that, use a sheet
-[S8112].
+Decision rule: a ticket system earns its cost when two or more people answer
+and a missed reply has a price; below that, use a sheet [S8112] [unverified].
 
 Map: fields from "A ticket"; routing from "Routing"; clocks from
 "Clocks"; method choice from "Choosing".
@@ -41,11 +40,11 @@ reply, not the mean.
 
 - Free route: a shared sheet or board with the fields above; fits
   most UAE small clients.
-- Zendesk, Freshdesk: paid with free or low tiers; plan names and
-  prices change, so read them on the day [S8112]; needs the owner.
-  Not run here: no account was opened.
-- Meta Business Suite inbox covers Facebook and Instagram only, with no
-  clock or routing; fits one person [S8112].
+- Zendesk, Freshdesk: paid with free or low tiers; plan names and prices
+  change, so read them on the day [S8112] [unverified]; needs the owner. Not
+  run here: no account was opened.
+- Meta Business Suite inbox covers Facebook and Instagram only, with no clock
+  or routing; fits one person [S8112] [unverified].
 
 Failure modes: tickets per message; no owner on a matter; clocks never
 reported; personal data pasted into notes.

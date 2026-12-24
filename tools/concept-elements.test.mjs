@@ -31,17 +31,21 @@ test('the writer is told the valid values of both kinds', () => {
   for (const w of ['buttons', 'navigation', 'calm', 'bold']) {
     assert.match(n, new RegExp(w));
   }
-  // no family of scenes drawn in code is offered (5bc)
-  for (const w of ['world', 'lighting', 'finish']) {
+  // worlds, their lighting and finishes are drawn by code: not offered
+  for (const w of ['world', 'lighting', 'finish', 'lookFamily']) {
     assert.doesNotMatch(n, new RegExp(`\\b${w}\\b`), w);
   }
 });
 
-test('a scene family drawn in code picks nothing', async () => {
-  const r = await pickLines({ elementFamily: 'lighting',
-    elementMood: 'calm' });
-  assert.doesNotMatch(r.text ?? '', /scene\//);
-});
+test('a world drawn by code is not offered as an element family',
+  async () => {
+    const f = elementAskFaults([{ ...ok, elementFamily: 'lighting' }]);
+    assert.match(f.join(), /elementFamily "lighting" is not held/);
+    const r = await pickLines({ elementFamily: 'buttons',
+      elementMood: 'calm' });
+    assert.equal(r.ok, true);
+    assert.doesNotMatch(r.text, /scene\/|look\//);
+  });
 
 test('the maker input holds only the concept family', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ce-'));
@@ -57,51 +61,41 @@ test('the maker input holds only the concept family', async () => {
   const lines = r.plan.task.split('[DATA elements')[1].split('\n')
     .filter((l) => l.startsWith('- '));
   assert.ok(lines.length > 0);
-  for (const l of lines) assert.match(l, /\(buttons\)/);
+  for (const l of lines) assert.match(l, /^- ui-elements\/\S+ \(buttons\)/);
 });
 
-// the style and look kinds (gap-lib-style): optional unless the order
-// places a style system or a shader, then required
+// the style kind (gap-lib-style): optional unless the order places a
+// style system, then required. Shader looks are drawn by code: never
 import { neededFields } from './lib/concept-elements.mjs';
 
-test('style and look are required only where the order places one', () => {
+test('style is required only where the order places one; a shader look '
+  + 'is never asked', () => {
   assert.deepEqual(neededFields({}), ['elementFamily', 'elementMood']);
   assert.deepEqual(neededFields({ blocks: ['style-system'] }),
     ['elementFamily', 'elementMood', 'styleFamily']);
   assert.deepEqual(neededFields({ blocks: ['shader-ink', { id: 'hero' }] }),
-    ['elementFamily', 'elementMood', 'lookFamily']);
-  const both = neededFields({ blocks: ['style-system', 'shader-ink'] });
-  assert.deepEqual(both.slice(2), ['styleFamily', 'lookFamily']);
+    ['elementFamily', 'elementMood']);
 });
 
-test('a style or look family is checked, required when placed',
-  async () => {
-  const st = (await pickLines({})).ok;
-  assert.equal(st, true);
-  const none = elementAskFaults([ok], {});
-  assert.deepEqual(none, []);
-  const need = elementAskFaults([ok], { blocks: ['style-system',
-    'shader-ink'] }).join('\n');
+test('a style family is checked, required when placed', () => {
+  assert.deepEqual(elementAskFaults([ok], {}), []);
+  const need = elementAskFaults([ok], { blocks: ['style-system'] })
+    .join('\n');
   assert.match(need, /concept c1: name styleFamily, one of/);
-  assert.match(need, /concept c1: name lookFamily, one of/);
-  const bad = elementAskFaults([{ ...ok, styleFamily: 'zoos',
-    lookFamily: 'fog' }], {}).join('\n');
+  const bad = elementAskFaults([{ ...ok, styleFamily: 'zoos' }], {})
+    .join('\n');
   assert.match(bad, /styleFamily "zoos" is not held/);
-  assert.match(bad, /lookFamily "fog" is not held/);
 });
 
-test('a style and a look reach the maker input', async () => {
-  const sf = (await import(
-    '../packages/ui-library/src/style-catalogue.ts'));
-  const lf = (await import(
-    '../packages/shader-library/src/look-catalogue.ts'));
-  const styleFam = sf.marketingStyleFamilies()[0];
-  const lookFam = lf.lookFamilies()[0];
-  const r = await pickLines({ elementFamily: 'buttons', styleFamily:
-    styleFam, lookFamily: lookFam });
-  assert.equal(r.ok, true, r.message);
-  assert.match(r.text, /ui-elements\//);
-  assert.match(r.text, new RegExp(`style/\\S+ \\(${styleFam}\\)`));
-  assert.match(r.text, new RegExp(`look/\\S+ \\(${lookFam}\\)`));
-  assert.match(elementNote(), /styleFamily.*lookFamily/s);
-});
+test('a style reaches the maker input, and no shader look does',
+  async () => {
+    const sf = await import(
+      '../packages/ui-library/src/style-catalogue.ts');
+    const styleFam = sf.marketingStyleFamilies()[0];
+    const r = await pickLines({ elementFamily: 'buttons',
+      styleFamily: styleFam });
+    assert.equal(r.ok, true, r.message);
+    assert.match(r.text, /ui-elements\//);
+    assert.match(r.text, new RegExp(`style/\\S+ \\(${styleFam}\\)`));
+    assert.doesNotMatch(r.text, /look\//);
+  });

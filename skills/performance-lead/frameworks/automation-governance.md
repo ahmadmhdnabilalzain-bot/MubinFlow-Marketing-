@@ -81,15 +81,14 @@ off auto-apply for budgets, keywords and bids.
 
 ## Blend the machine with your own filters
 
-Let the system find reach; keep what only you know. Keep manual
-exclusions, customer-list suppression and warm lists as separate
-lines; keep a manual-interest or narrow control for a planned
-head-to-head test with a written pass rule (the automated audience
-wins if cost per qualified result is lower on equal budget for two
-reads) [judgment]. Judge any automated audience on conversion
-quality, never on click volume. Audience controls (age floor,
-locations, languages, exclusions) stay as hard limits where the
-platform offers them [S35].
+Let the system find reach; keep what only you know. Keep manual exclusions,
+customer-list suppression and warm lists as separate lines; keep a
+manual-interest or narrow control for a planned head-to-head test with a
+written pass rule (the automated audience wins if cost per qualified result is
+lower on equal budget for two reads) [judgment]. Judge any automated audience
+on conversion quality, never on click volume. Audience controls (age floor,
+locations, languages, exclusions) stay as hard limits where the platform
+offers them [S35] [unverified].
 
 ## Automated rules: allowed shapes
 

@@ -39,7 +39,8 @@ says why.
 ## What the agent can and cannot do
 
 An agent cannot watch or listen. It judges from what the product's
-analysis gives: sampled frames, shot boundaries, technical data,
+analysis gives: the watching note (never frames
+of a video, 4ox), shot boundaries, technical data,
 difference scores between frames, measured loudness, true peak and
 clipping, a timed transcript of generated speech and, when the
 product gives one, the viewer's report: a model that has taken the

@@ -79,7 +79,7 @@ is 1.78 times that); scale each by actual width over 1080
 
 ## Checks
 
-From sampled frames and the spec:
+From code measures and the watching note and the spec:
 
 1. Count of callouts present in any frame is at most 1 (a leader line
    and its label are one).

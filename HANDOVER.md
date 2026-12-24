@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T15:30Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T15:55Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -55,68 +55,67 @@ work and films (social is decided: 5 working days, 4xa and 4xb).
 
 ## Where each step stands (sessions: prefix session_013JoX)
 
-1. AUDIT, NOT DONE: 327 files wait for a reading of their present text (it
-   grows with every mend). Readers do not find the faults we hide: words
-   and social 3 of 5, pictures 0 of 5, service 0 of 5. New method, in the
-   hands of 2dakwh5asjG3Mb2v2x `w-hunt-service` and 2gM1nS9LG5xqCTht5z
-   `w-hunt-visuals`: parts of at most 40 pages, one fresh reader each, an
-   answer for every page. Then the same for the whole pool
-   (`docs/briefs/w-page-reading.md`). Never say "audited" before it
-   passes. Still to join: 2e4ZmXbEq8E6ZonMfs `w-code-backgrounds`,
-   2fWnNsPZe7eQ73aTQi `w-opened-sources` (nothing pushed yet).
-   2h15W48oRRzPv1Gu9j `w-rule-order`: unit A joined, unit B runs (every
-   client-facing piece gets a reviewer and a rubric).
-   2fsJuJ4wt18PDPqMjS `w-no-operator`: joined, goes on with the team
-   queue, regulated ad words, a second read for pictures and posts.
+1. AUDIT, NOT DONE. The method works at last: parts of at most 40 pages,
+   one fresh reader each, a line per page: 5 of 5 hidden faults found in
+   the visual pages, 4 of 5 in service. About 365 of 5,100 pages read so.
+   The rest runs since 15:50Z (`docs/briefs/w-page-reading.md`), branches
+   `claude/w-reading-1` to `-9`: 1 2cYTFCscbr2E4ucPRM web developer,
+   2 2eWRmhNfkH7PPhfbQG taste, 3 2eoUgwybSwkZRiLFGD strategy and copy,
+   4 2h7WxHfPn12mqUa2tE community and platforms, 5 2fQLRa32M8JVuQtsTd ads,
+   6 2gs5YUAmDoho8sovVo search and web library, 7 2cbixMsK2Wgc8wdqtT
+   design roles, 8 2gGrFAmGhzRRxm4o16 reviewer, standards, exams A to L,
+   9 2gjGjSDmQxdtjThhAn exams M to Z. Films and pictures:
+   2gM1nS9LG5xqCTht5z `w-hunt-visuals`; client roles, costing, law:
+   2dakwh5asjG3Mb2v2x `w-hunt-service` (f36c2cd38d not joined yet).
+   480 files then need their stamp (`node tools/line-audit.mjs status`).
 2. CONFLICTS. `org/settled/`: README.md = the lead's rulings, above all.
 3. STUDIES. 53 in the pool; design and build open them by meaning or are
    refused. 2dA6Ng8JydKWHCLXun `w-live-3d-step`: website-launch journey
-   (its stand-in could not answer the 3D planning), then join it first.
+   passes the design step, now in the build; join it first when green.
 4. PROOF that agents use the pool: waits for the site order's agents
    (reopen 2fBo7YJHWbfmeCbJSr).
 5. OWN SITE.
-   - 2cdbKbznsfPMquDmZo `w-own-site-go`: concept 36 signed; his movements
-     are on the order. Three product pages written and judged once:
-     Brokers 83, Marketing 69, Projects 86 (90 needed); 18.53 of 20
-     dollars spent. Two rewritten since, not judged again; the lead
-     reads them before more is spent.
-   - 2fSHW2wf5vguEizvWB `w-walk-in`: in the browser, composition is the
-     picked picture's. Still wrong: gold thread missing, metal too pale,
-     left screen washed out, a dark band during the walk, tea on the
-     middle screen. The owner has seen the recording of 15:06Z.
-   - 2h5B4HsvWVQB35i87b `w-marketing-showcase`: the new client home,
-     layout seen by the owner, frames still empty; 14 of the 31 "first"
-     points of his list met. Prompts written; the pay road for prompts
-     written in sets is being mended by 2grhxeC5FEeqwbHE8U.
+   - 2cdbKbznsfPMquDmZo `w-own-site-go`: pages judged Brokers 86,
+     Marketing 77, Projects 87 (90 needed), 19.70 dollars spent. Facts
+     per service are being filed first, then one more round, stop at 26.
+   - 2fSHW2wf5vguEizvWB `w-walk-in`: composition equal to the picture; the
+     lead's nine mends: engraved Projects plate at rest, cool graphite,
+     let-in hinges, notch, smooth edges, dark text, gold thread.
+   - 2h5B4HsvWVQB35i87b `w-marketing-showcase`: may buy its five pictures
+     now (pay road mended); stop at 8 dollars; then the pair to the lead.
    - 2en9pm8Py52AdNsojz `w-site-rehearsal-2`: amendments reader.
 
 ## Other sessions
 
-- INTERVIEW: practice clients 0 of 8 at 90. 2gYrgA66WX9FSCFbPf
-  `w-practice-clients` owns the rewrite; a chat reply carries 170,000 to
-  335,000 tokens of packs: core of 25,000 plus the pool search first.
-- CHAT: 2fugHNxiJibBiim1Rf `w-live-chat`: hung turns, order on screen,
-  the roads still outside the desk; not joined.
-- PRICES: 2cidvc2yT79PdCtRuQ `w-review-today`: figures judged by meaning;
-  the client's own ad budget may be read back (ads-launch journey red).
-- UPLOADS: 2fcmHqKT2ComYMwMTz `w-red-tools-2`: a client's files reach
-  concept and build; also GitHub's leftovers.
-- 2cecaUN1QdzffLB6bQ hunt-content, 2ciitCvbN4zt2nGcSD hunt-website:
-  joined, finished.
+- INTERVIEW: 2gYrgA66WX9FSCFbPf `w-practice-clients`: a reply went from
+  336,000 to 53,000 tokens (1.38 to 0.10 dollars); four of five chats
+  could not run at all, mended. Next: rules without stages, then four
+  practice clients (25 dollars). A paying client cannot start before one
+  round passes.
+- CHAT: 2fugHNxiJibBiim1Rf `w-live-chat` joined; goes on with a lost
+  server, order chats, really stopping a call, one live proof (3 dollars).
+- WATERMARK: 2ciitCvbN4zt2nGcSD `w-hunt-website`: concept, preview and
+  logo roads marked in code; seven roads still open.
+- NO CODE-DRAWN PICTURES: 2e4ZmXbEq8E6ZonMfs `w-code-backgrounds` joined;
+  last leftovers in shader catalogues.
+- NOBODY WAITS FOR A PERSON: 2fsJuJ4wt18PDPqMjS `w-no-operator` joined,
+  goes on: team queue, regulated ad words, second read everywhere.
+- RUBRICS: 2h15W48oRRzPv1Gu9j `w-rule-order` joined; the review step must
+  now score by them.
+- PRICES: 2cidvc2yT79PdCtRuQ `w-review-today`. UPLOADS AND RED LIST:
+  2fcmHqKT2ComYMwMTz `w-red-tools-2` joined; now the tools shards.
+- Finished, closed: hunt-content, prompt-door, opened-sources (62 source
+  entries stay marked unverified), real-material.
 
 ## Code
 
-- Pull request 69 is red: website-launch and ads-launch journeys; the
-  others were mended at 15:30Z. Merge to `main` when green (4bb).
-- Push only with `bash tools/lead/push.sh` (pool, lines, names, weak
-  tests and types run first). Each push cancels GitHub's running check.
-- OPEN: no code checks that a preview carries a watermark; stills are
-  priced at 4K in the costing though we make 2K; the social-briefing
-  check still expects a price; adsListen and adsCommerce joined nowhere; a
-      film's
-  music from the brief.
-- At the join of live-chat: practice-clients' step call goes before the
-  watch in its desk. Arabic of the payment messages is held.
+- Pull request 69 is red: website-launch journey and a few tools tests.
+  Merge to `main` when green (4bb).
+- Push only with `bash tools/lead/push.sh`. Each push cancels GitHub's
+  running check. Wait for END in the regen log before a commit.
+- OPEN: the social-briefing check still expects a price; adsListen and
+  adsCommerce joined nowhere; a film's music from the brief.
+- Arabic of the payment messages is held.
 - NOT joined on purpose: `claude/w-measured-costs` (public repository).
 
 ## HE WAITS FOR ONE CONFIRMATION (24 December, 13:44Z)
@@ -125,13 +124,12 @@ work and films (social is decided: 5 working days, 4xa and 4xb).
 green and merged". Tell him only when every line is on `main`:
 
 - [ ] order of rules in every agent's reading (joined, not on main)
-- [ ] examples and templates against the rules (unit A joined, B runs)
+- [ ] examples and templates against the rules (joined, not on main)
 - [ ] 4bq and 4br worded so 5by cannot be misread (same)
 - [ ] the page missing from the pool, linked from five (same)
 - [ ] every deliverable has a rubric that fits it (same)
 - [ ] no work waits for a person who is not there (`w-no-operator`)
-- [ ] claims stand on opened pages; connectors told truly
-      (`w-opened-sources`)
+- [ ] claims stand on opened pages; connectors told truly (joined)
 - [ ] no price figure anywhere (`w-review-today`, `w-hunt-service`)
 - [ ] no refused rule offered as active: hunts joined, page reading
       passed with its hidden faults found, line audit exits 0

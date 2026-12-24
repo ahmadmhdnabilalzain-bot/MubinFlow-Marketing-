@@ -8,6 +8,13 @@ import { pool } from './gates.mjs';
 
 const cssOnly = (faults) => faults.every((f) => f.startsWith('css:'));
 
+/** A system that chose "picture" gets one in the home hero, never an
+ * empty one. */
+const pictureFaults = (plan, page, system) => (page.key === 'home'
+  && system.scene === 'picture' && !plan?.heroScreen
+  ? ['heroScreen: the site system chose "picture"; name a supplied '
+    + 'screen'] : []);
+
 /** A unit's usable answer: the JSON, the JSON without its CSS, or null. */
 export function usable(unit) {
   if (!unit.faults.length) return unit.json;
@@ -27,7 +34,8 @@ export async function designOf(c, plan, deps) {
   // a legal page has one plain design: no seat is paid for it
   const planOf = (page) => seatDesign({ unit: `page-${page.key}`,
     task: pageTask({ ...c, system: brief }, page),
-    check: (j) => planFaults(j, page, c.screenIds, c.filed) }, deps);
+    check: (j) => [...planFaults(j, page, c.screenIds, c.filed),
+      ...pictureFaults(j, page, systemJson)] }, deps);
   // a review held part way stops the pages not yet started
   let held = false;
   const pages = await pool(plan.pages, 4, async (page) => {

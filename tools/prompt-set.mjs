@@ -1,13 +1,15 @@
 // Writes one job's prompts as a set (5bq): shows the estimate, then one
 // write and one reading, and files each prompt with its record.
 // node tools/prompt-set.mjs <set.json> [--model id] [--estimate]
+//   [--reread <records.json>]
 // set.json: {"job":"INT-x","maker":"google/nano-banana-3","brand":"",
 // "services":["social"],
 // "out":"dir","jobs":[{"id":"sofa","brief":""}]}. Pay for the pictures in
 // one process after `fileSet(records.prompts)` (lib/prompt-set.mjs).
 import fs from 'node:fs';
 import path from 'node:path';
-import { estimateSet, writeSet } from './lib/prompt-set.mjs';
+import { estimateSet, rereadSet, writeSet }
+  from './lib/prompt-set.mjs';
 import { seatAsk } from './lib/prompt-write.mjs';
 import { withUsage } from './lib/usage.mjs';
 
@@ -27,9 +29,13 @@ const est = estimateSet(alias, set.maker, set.jobs, set.brand,
 console.log(`estimate on ${model}: ${est.toFixed(2)} US dollars for ${
   set.jobs.length} prompts (${(est / set.jobs.length).toFixed(3)} each)`);
 if (!rest.includes('--estimate')) {
+  // --reread <records.json>: read written prompts again, write none
+  const from = rest.indexOf('--reread');
+  const records = from < 0 ? null
+    : JSON.parse(fs.readFileSync(rest[from + 1], 'utf8').trim());
   const got = await withUsage({ job: set.job, step: 'prompt-set' },
-    () => writeSet({ maker: set.maker, jobs: set.jobs, brand: set.brand,
-      services: set.services,
+    () => (records ? rereadSet : writeSet)({ maker: set.maker,
+      jobs: set.jobs, brand: set.brand, services: set.services, records,
       // the asked model writes; the rule reader is always the seat's Opus
       ask: (q) => seatAsk(q.maker ? { ...q, model } : q) }));
   fs.mkdirSync(set.out, { recursive: true });

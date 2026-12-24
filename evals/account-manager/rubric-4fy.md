@@ -37,6 +37,6 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
 ## F5
 - 0: gives a guessed total, or a line price.
 - 1: says "soon" with no reason.
-- 2: says only the two package prices are told, and no line is priced.
+- 2: states no figure and says the price is shown before paying.
 - 3: also answers in writing, names the package that holds the voice-over
   and never mentions a cost.
