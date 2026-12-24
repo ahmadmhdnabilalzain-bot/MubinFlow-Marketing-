@@ -10,6 +10,15 @@ const SAMPLE = 'This is stand-in text that only shows the shape of the '
   + 'picked concept when the order is paid and the run is live.';
 const AR_BLOCK = Array(12).fill('نرحب بكم في صفحتنا.').join(' ');
 
+const sections = (text) => text?.match(/^## /gm)?.length ?? 0;
+const asManySections = (arabic, english) => {
+  const [body, ...foot] = arabic.split('\n\n---\n');
+  const more = Array.from({ length: Math.max(0,
+    sections(english) - sections(body)) }, (_, i) =>
+    `## القسم ${i + 3}\n\n${AR_BLOCK}`);
+  return [[body, ...more].join('\n\n'), ...foot].join('\n\n---\n');
+};
+
 /** A page text in the shape the writer is told to keep. */
 import { partSaid } from './site-standins-parts.mjs';
 import { repaired, shortened } from './site-standins-repair.mjs';
@@ -62,9 +71,9 @@ export function standInSeat(log, dieAt = null) {
       ?.replace('تؤديه', 'تؤدونه').replace('شاهد ', 'شاهدوا ')
       ?? (page === 'Home' ? ar : AR.split('،')[0]);
     // a page written in Arabic first is sent no English
-    const under = task.includes('[ENGLISH]\n') ? JSON.parse(task
-      .split('[ENGLISH]\n')[1].split('\n[END ENGLISH]')[0])
-      .english.split('\n---\n')[1]
+    const sent = task.includes('[ENGLISH]\n') ? JSON.parse(task
+      .split('[ENGLISH]\n')[1].split('\n[END ENGLISH]')[0]).english : null;
+    const under = sent !== null ? sent.split('\n---\n')[1]
       : facts === null && /End with "---"/.test(task)
         ? (sheet.footer?.lines ?? []).join('\n') : '';
     const foot = under ? `\n\n---\n${under}` : '';
@@ -72,7 +81,8 @@ export function standInSeat(log, dieAt = null) {
     let arabic = pageText(h1, '', rich ?? AR_BLOCK, 'القسم') + foot;
     if (task.includes('## الرؤية')) arabic = arabic.replace('## القسم one',
       '## الرؤية');
-    return json({ arabic,
+    // as many sections as the English it was sent
+    return json({ arabic: asManySections(arabic, sent),
       gloss: 'A fixture line standing in.',
       ctaLabelAr: ar, ctaLabel2Ar: ar, ctaLabel3Ar: ar,
       titleAr: (rich?.[1] ?? ar).slice(0, 60),
