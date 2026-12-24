@@ -356,10 +356,14 @@ export function seats(w: World, c: Ctx) {
       for (let i = 0; i < max; i++) {
         // a tick that throws (a client line the owner terms refuse) is
         // kept for the story; the order file still says where it stands
-        await this.tick(1).catch((e: Error) => {
+        const ran = await this.tick(1).catch((e: Error) => {
           thrown.push(e.message);
           return [];
         });
+        // why a step stopped is part of the story, not only of the record
+        for (const r of ran) {
+          if (r.why) console.log(`${r.job} ${r.state}: ${r.why}`);
+        }
         const st = stateOf(readOrder(file)) as { step: string;
           of?: string; done?: boolean };
         steps.push(st.of ?? st.step);

@@ -82,22 +82,29 @@ test('planted: a seat with no true entry goes back', async (t) => {
   assert.match(got.refusal.message, /not in that study/);
 });
 
-const owned = Object.fromEntries(['arrival', 'pointer', 'hover-focus',
-  'press'].map((m) => [m, { does: 'the lid unfolds toward the visitor',
-  phone: 'the same on a tap of the lid', reduced: 'the lid stands open',
-  figure: '14 degrees' }]));
+const WORDS = 'The lid unfolds toward you.';
+const amended = { amendments: [{ changes: [{ kind: 'opening',
+  name: 'press', to: WORDS }] }] };
+const answers = (nothing) => Object.fromEntries(['arrival', 'pointer',
+  'hover-focus', 'press'].map((m) => [m, nothing === m
+  ? { nothing: true, reason: 'the page stands still here' }
+  : { does: 'our own movement of the lid', phone: 'on a tap of the lid',
+    reduced: 'the lid stands open', study: a, figure: figureOf(a) }]));
 
-test('the owner\'s own moments on the order stand, and no call writes '
-  + 'them', async (t) => {
-  const { dir, ctx, deps } = run(t, [taken(a), taken(b)]);
+test('the owner\'s words for a moment are what moves there, and the rest '
+  + 'is marked ours', async (t) => {
+  const { ctx, deps } = run(t, [taken(a), taken(b)]);
   await studiesFor(ctx, deps, 'build');
-  const mine = { ...ctx, order: { ...ctx.order, openingMoments: owned } };
-  const got = await momentsFor(mine, deps, 'build');
-  assert.deepEqual(got.moments, owned);
-  assert.equal(got.costUsd, 0);
-  assert.ok(fs.existsSync(path.join(dir, TAKEN_DOC)));
-  const short = { ...owned, press: undefined };
-  const bad = await momentsFor({ ...ctx, order: { ...ctx.order,
-    openingMoments: short } }, deps, 'build');
-  assert.match(bad.refusal.message, /"on press" moment is missing/);
+  const tasks = [];
+  const replies = [answers('press'), answers()];
+  const got = await momentsFor({ ...ctx, order: { ...ctx.order,
+    ...amended } }, { ...deps, studiesAsk: async (q) => {
+    tasks.push(q.task);
+    return { costUsd: 0, text: JSON.stringify({ moments: replies.shift() }) };
+  } }, 'build');
+  assert.equal(got.moments.press.does, WORDS);
+  assert.match(got.moments.press.by, /ours/);
+  assert.equal(got.moments.arrival.by, undefined);
+  assert.ok(tasks[0].includes(WORDS));
+  assert.match(tasks[1], /the owner says the "on press" moment moves/);
 });

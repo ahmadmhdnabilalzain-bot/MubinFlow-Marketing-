@@ -19,6 +19,7 @@ import { withOrderFile } from './sector-bar-door.mjs';
 import { withoutHousekeeping } from './sector-bar-studies.mjs';
 import { withUsage } from './usage.mjs';
 import { holds } from './study-lines.mjs';
+import { openingOf } from './visual-flow-amend.mjs';
 import { MOMENTS, momentFaults, MOMENTS_TASK, NAMES }
   from './opening-moments.mjs';
 
@@ -244,22 +245,24 @@ export async function momentsFor(ctx, deps, seat, plan = '') {
   const has = (study, figure) => Boolean(bodies.get(study))
     && holds(flat(bodies.get(study)), figure);
   const calls = [];
-  // the owner's own moments on the order stand in place of written ones
-  const owned = ctx.order.openingMoments;
-  let kept = owned ?? all.moments;
+  // the owner's own words for a moment are what moves there
+  const owned = openingOf(ctx.order);
+  const still = (m) => Object.keys(owned).filter((k) => m?.[k]?.nothing)
+    .map((k) => `the owner says the "${NAMES[k]}" moment moves`);
+  let kept = all.moments;
   try {
-    // their figures are the owner's: no study is asked to hold them
-    const bad = owned ? momentFaults(owned, () => true) : [];
-    if (bad.length) throw new Error(bad.join('; '));
-    if (!kept) {
+    if (!kept || still(kept).length) {
       const ask = caller(ctx, deps, seat, calls);
       const task = `${MOMENTS_TASK}\nOpened: ${ids.join(', ')}\n\n${data(
         'the concept', JSON.stringify(conceptOf(ctx.order, deps.read)
-          ?? null))}${plan}\n\n${[...bodies].map(([i, b]) =>
+          ?? null))}${plan}${Object.keys(owned).length
+        ? `\n\n${data('the owner\'s own words: they are the "does" of those '
+          + 'moments; write the phone and reduced-motion answers for them',
+        JSON.stringify(owned))}` : ''}\n\n${[...bodies].map(([i, b]) =>
         `### study:${i}\n${withoutHousekeeping(b)}`).join('\n\n')}`;
       const got = await withOrderFile(ctx.file, () => gated(ask, 'moments',
         ctx.models?.draft ?? 'claude-sonnet-5-6', task,
-        (x) => momentFaults(x.moments, has)));
+        (x) => [...momentFaults(x.moments, has), ...still(x.moments)]));
       kept = got.moments;
       writeAtomic(file, `${JSON.stringify({ ...all, moments: kept }, null,
         1)}\n`);
@@ -273,6 +276,11 @@ export async function momentsFor(ctx, deps, seat, plan = '') {
   } catch (e) {
     return { refusal: { ok: false, code: 'failed',
       message: `website-moments (${seat}): ${e.message}` } };
+  }
+  // verbatim, and the rest marked as ours so nothing is filed in their name
+  for (const [m, words] of Object.entries(owned)) {
+    kept = { ...kept, [m]: { ...kept[m], does: words,
+      by: 'does: the owner; phone, reduced motion and figure: ours' } };
   }
   return { costUsd: calls.reduce((n, c) => n + c.costUsd, 0),
     moments: kept, note: `\n\n${data('the four moments of the opening: '
