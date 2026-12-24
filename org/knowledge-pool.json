@@ -824,67 +824,67 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15666991
+   "bytes": 15667048
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11195454
+   "bytes": 11195511
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12873972
+   "bytes": 12874029
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13837721
+   "bytes": 13837778
   },
   "website/craft": {
    "files": 1724,
-   "bytes": 11251116
+   "bytes": 11251148
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6128537
+   "bytes": 6128596
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10512437
+   "bytes": 10512521
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6569054
+   "bytes": 6569113
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11154877
+   "bytes": 11154936
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10152744
+   "bytes": 10152803
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430328
+   "bytes": 430313
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 233672
+   "bytes": 233657
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 378627
+   "bytes": 378682
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 148331
+   "bytes": 148316
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 308338
+   "bytes": 308323
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 259770
+   "bytes": 259755
   },
   "website/rules": {
    "files": 32,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5425115
+   "bytes": 5425172
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4488169
+   "bytes": 4488226
   },
   "social-content/rules": {
    "files": 33,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 283,
-   "bytes": 1520287
+   "bytes": 1520345
   },
   "logo-and-identity/review-bar": {
    "files": 249,
-   "bytes": 1404253
+   "bytes": 1404311
   },
   "social-content/review-bar": {
    "files": 278,
-   "bytes": 1507694
+   "bytes": 1507752
   },
   "seo-geo/review-bar": {
    "files": 256,
-   "bytes": 1450853
+   "bytes": 1450911
   },
   "social-campaigns/review-bar": {
    "files": 292,
-   "bytes": 1554603
+   "bytes": 1554661
   },
   "ugc-photo-video/review-bar": {
    "files": 267,
-   "bytes": 1480495
+   "bytes": 1480553
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -12313,9 +12313,9 @@
      "onboarding-review.md": [
       "Checklist: onboarding review",
       "For `client-brief`, `access-checklist` and `onb...",
-      "e43d543f05627792",
+      "f23187420112bd2e",
       "review-bar",
-      3113
+      3171
      ],
      "recommendation-checks.md": [
       "Checklist: agency-recommendation before it goes...",
@@ -12878,9 +12878,9 @@
      "inherited-account-and-billing.md": [
       "Playbook: an inherited account, shared logins a...",
       "Verified: 2026-12-13. Trigger: a client comes f...",
-      "9c6bf207b6e48922",
+      "1d690f581b64ce6e",
       "craft",
-      4425
+      4421
      ],
      "integrated-campaign.md": [
       "Playbook: oversee an integrated campaign",
@@ -12976,16 +12976,16 @@
      "scope-change.md": [
       "Playbook: control scope and change",
       "We hold no meetings, calls or visits with clien...",
-      "c08399240d0a2572",
+      "ba52d8d2868e8681",
       "craft",
-      6372
+      6363
      ],
      "standalone-service-orders.md": [
       "Playbook: standalone service orders",
       "A client asks for a website, a logo or a compan...",
-      "a1da8c5d48251ce7",
+      "c5b27c9f40a1fecb",
       "order-steps",
-      3208
+      3193
      ],
      "team-leadership.md": [
       "Playbook: lead and mentor the account team",
@@ -13020,9 +13020,9 @@
      "agency-recommendation.md": [
       "Template: agency-recommendation",
       "Artifact id `agency-recommendation`. Made by th...",
-      "f026974af065ded6",
+      "cd445bb54efc4a2a",
       "craft",
-      6285
+      6255
      ],
      "client-update.md": [
       "Template: client-update",
@@ -15796,9 +15796,9 @@
      "platform-access-models.md": [
       "Platform access models",
       "Verified: 2026-12-06. Read before asking a clie...",
-      "27f99342dde6b3a5",
+      "d1ef90d14032029b",
       "craft",
-      8998
+      9226
      ],
      "property-in-notes.md": [
       "A property line in the client's notes",
@@ -15845,9 +15845,9 @@
      "setup-domain-email.md": [
       "Set-up: domain, DNS, email authentication, CMS...",
       "Verified: 2026-12-13; SPF, DMARC and WordPress...",
-      "3710618a8c30e617",
+      "6b169f89eda8cec2",
       "craft",
-      12885
+      12815
      ],
      "setup-ga4-bigquery.md": [
       "Set-up: GA4 to BigQuery at onboarding (daily or...",
@@ -15925,9 +15925,9 @@
       "staged-questions.md": [
        "Staged questions: the owner's set for each service",
        "Verified: 2026-12-18",
-       "a7cc97c016af1f20",
+       "94665f9fa1a11c4d",
        "studies",
-       2644
+       2701
       ],
       "upgrade.md": [
        "Discovery for an upgrade: the client has a site",
@@ -16133,9 +16133,9 @@
      "inherited-account-and-billing.md": [
       "Playbook: an inherited account, shared logins a...",
       "Verified: 2026-12-13. Trigger: a client moves f...",
-      "1e7cfeb602a04ae9",
+      "0813d70a0ec9c017",
       "craft",
-      5999
+      6041
      ],
      "kickoff-meeting.md": [
       "Playbook: the kick-off note",
@@ -16196,9 +16196,9 @@
      "welcome-and-setup.md": [
       "Playbook: welcome sequence and set-up walk-through",
       "Trigger: the terms are accepted and the scope a...",
-      "717a2cb405f3267f",
+      "7262e03c9b969b6a",
       "craft",
-      6726
+      6616
      ],
      "write-client-brief.md": [
       "Playbook: write the client brief",
@@ -37322,9 +37322,9 @@
      "tender-costing.md": [
       "Tender, RFP and bid costing",
       "tender, request for quotation or a new-business...",
-      "9fe910d847b7c678",
+      "5e8445cd6f08d112",
       "craft",
-      7889
+      7871
      ]
     },
     "sources.md": [
@@ -37352,9 +37352,9 @@
      "service-plan.md": [
       "Template: service-plan",
       "Artifact id `service-plan`. Producer: Project M...",
-      "84d0a57d185e4c63",
+      "cf0d15cf7be89617",
       "craft",
-      2052
+      2055
      ],
      "service-update.md": [
       "Template: service-update",
@@ -40246,9 +40246,9 @@
      "content-package-handoff.md": [
       "Playbook: content and scheduling hand-off (file...",
       "A client on the social media **content creation...",
-      "4f16e3abfee1d0b8",
+      "e60885ef82b64ae7",
       "order-steps",
-      4461
+      4531
      ],
      "content-system-and-batching.md": [
       "Playbook: a content system that runs without bu...",
@@ -40351,9 +40351,9 @@
      "platform-facebook.md": [
       "Playbook: Facebook Pages",
       "Verified: 2026-12-14",
-      "75f79c5e3745d199",
+      "c62e998cd051be08",
       "craft",
-      5013
+      5066
      ],
      "platform-gbp.md": [
       "Playbook: Google Business Profile posts",
@@ -40372,9 +40372,9 @@
      "platform-linkedin.md": [
       "Playbook: LinkedIn (company page and executive...",
       "Verified: 2026-12-14 (facts re-read from Linked...",
-      "a5099f897cb35d9a",
+      "38b740d35d2cfc7f",
       "craft",
-      9166
+      9138
      ],
      "platform-pinterest.md": [
       "Playbook: Pinterest",

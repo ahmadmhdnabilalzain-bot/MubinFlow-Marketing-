@@ -34,8 +34,8 @@ one figure and counts of pieces.
 - Document, who approves (client or client owner), what they approve
 
 ## Price
-- One of the two social packages: its price in AED, sheet date. Any other
-  service: "price not set yet", and the order waits (4ro, 4vf)
+- One of the two social packages: which one, with no figure (5ca). Any
+  other service: "price not set yet", and the order waits (4ro, 4vf)
 - Paid in full before any paid work, date the terms were shown (on or
   after the sheet date)
 

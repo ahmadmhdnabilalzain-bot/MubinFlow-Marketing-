@@ -261,15 +261,15 @@
   ]},
   {"file":
    "onboarding-review.md",
-   "hash":"027fdfea8c",
+   "hash":"0c7dfcd805",
    "tags":[
-   "client","never","brief","document","known","access","honest",
+   "client","never","access","brief","document","known","honest",
    "checklist"
   ],"sections":[
    [1,1,"Checklist: onboarding review"],
    [8,2,"Client brief"],
    [29,2,"Access checklist"],
-   [43,2,"Onboarding pack"]
+   [44,2,"Onboarding pack"]
   ]},
   {"file":
    "recommendation-checks.md",
@@ -1420,9 +1420,9 @@
   ]},
   {"file":
    "inherited-account-and-billing.md",
-   "hash":"927a855915",
+   "hash":"5cd5b04863",
    "tags":[
-   "client","card","account","agency","billing","list","logins","primary"
+   "client","card","agency","billing","list","logins","primary","shared"
   ],"sections":[
    [1,1,"Playbook: an inherited account, shared logins and movin…"],
    [12,2,"Steps"],
@@ -1647,7 +1647,7 @@
   ]},
   {"file":
    "scope-change.md",
-   "hash":"d103ad5883",
+   "hash":"9c06331f4d",
    "tags":[
    "scope","clients","orders","request","signed","swap","date","price"
   ],"sections":[
@@ -1665,7 +1665,7 @@
   ]},
   {"file":
    "standalone-service-orders.md",
-   "hash":"ed9af50845",
+   "hash":"9d617653d4",
    "tags":[
    "rounds","client","orders","service","asks","done","feedback",
    "inquiry"
@@ -1729,7 +1729,7 @@
   ]},
   {"file":
    "agency-recommendation.md",
-   "hash":"0d096f64b5",
+   "hash":"9705f6dc78",
    "tags":[
    "client","line","price","tiers","choice","name","reads","saying"
   ],"sections":[

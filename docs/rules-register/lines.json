@@ -46370,24 +46370,9 @@
    ]
   },
   {
-   "id": "skills/account-manager/checklists/onboarding-review.md:34",
+   "id": "skills/account-manager/checklists/onboarding-review.md:47",
    "file": "skills/account-manager/checklists/onboarding-review.md",
-   "line": 34,
-   "words": [
-    "granted to named agency users, never shared logins."
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/account-manager/checklists/onboarding-review.md:46",
-   "file": "skills/account-manager/checklists/onboarding-review.md",
-   "line": 46,
+   "line": 47,
    "words": [
     "client must supply."
    ],
@@ -46400,9 +46385,9 @@
    ]
   },
   {
-   "id": "skills/account-manager/checklists/onboarding-review.md:52",
+   "id": "skills/account-manager/checklists/onboarding-review.md:53",
    "file": "skills/account-manager/checklists/onboarding-review.md",
-   "line": 52,
+   "line": 53,
    "words": [
     "release (release level, LEDGER 4a); the agent never drafts ",
     "or changes"
@@ -46416,9 +46401,9 @@
    ]
   },
   {
-   "id": "skills/account-manager/checklists/onboarding-review.md:56",
+   "id": "skills/account-manager/checklists/onboarding-review.md:57",
    "file": "skills/account-manager/checklists/onboarding-review.md",
-   "line": 56,
+   "line": 57,
    "words": [
     "document to the Client Onboarding agent. The one thing ",
     "that never fails"
@@ -46432,9 +46417,9 @@
    ]
   },
   {
-   "id": "skills/account-manager/checklists/onboarding-review.md:62",
+   "id": "skills/account-manager/checklists/onboarding-review.md:63",
    "file": "skills/account-manager/checklists/onboarding-review.md",
-   "line": 62,
+   "line": 63,
    "words": [
     "answer is never sent up to a manager."
    ],

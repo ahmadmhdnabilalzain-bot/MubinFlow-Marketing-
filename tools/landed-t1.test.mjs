@@ -85,7 +85,7 @@ test('owner rules are in the pack', () => {
   }
   // 5ca: the page tells no figure
   assert.match(read('pricing-and-cost.md').replace(/[>\s]+/g, ' '),
-    /No price figure is told/);
+    /state no figure/);
   assert.doesNotMatch(read('pricing-and-cost.md'), /AED ?[58],000/);
 });
 

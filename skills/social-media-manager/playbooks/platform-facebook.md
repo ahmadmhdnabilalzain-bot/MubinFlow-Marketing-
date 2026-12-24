@@ -64,11 +64,12 @@ the response matrix.
   scheduled posts can be edited, duplicated, rescheduled, moved to
   drafts or deleted from the Planner; people with Facebook or Task
   access can create and edit them. [S148]
-- Give the agency Task access, not Facebook access: a task role can
-  schedule without owning the Page, and ends cleanly when the contract
-  does [judgment]. Trap: Meta's help says a person with Task access
-  cannot hide comments on Page posts, so a moderation duty needs
-  Facebook access or a client who hides. [S20308]
+- We connect by the Connect button and are given no hand-added role
+  (../../client-onboarding/frameworks/platform-access-models.md). For a
+  client's own staff: Task access schedules without owning the Page. Trap:
+  Meta's help says a person with Task access cannot hide comments on Page
+  posts, so a moderation duty needs Facebook access or a client who hides.
+  [S20308]
 
 ## Advanced methods
 

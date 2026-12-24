@@ -195,9 +195,8 @@ under about 1,000 sends a month that has one list.
   collaborator. On WordPress the yes issues an application password the
   client can revoke from their profile; it exists only over HTTPS
   [S12152]. The owner keeps full permission and billing.
-- Wix, Squarespace and other builders: we have no Connect button for
-  them, which is why this step is by hand: the client invites us through
-  the platform's own sharing screen, with the least role the job needs.
+- Wix, Squarespace and other builders have no Connect button, so this
+  step is by hand, on [the one rule for that](platform-access-models.md).
 - Always: two-step sign-in for every account, a user list review at
   hand-off, and the removal date written for temporary access.
 Never ask for or share the owner login.

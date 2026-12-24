@@ -31,10 +31,8 @@ client's release or sent through the account manager.
    the connected accounts, and shares each one as a story too. Done
    when each platform has its Connect step.
 3. Day 1: the draft brief for factual confirmation on the intake
-   screen, and two warm-up questions in the same message ("what would
-   make this a success by day 90", "what would worry you"), answered
-   by reply or on the screen. Done when the client has them at least
-   two working days before the set-up date.
+   screen. No new questions: the interview has closed (4fu). Done when
+   the client has it at least two working days before the set-up date.
 4. Every 24 hours while something is open: one reminder with the access
    status table to the sign-up email (the reminder message of the signed
    flow). Done when blockers have names. On day 7 the account manager is

@@ -641,16 +641,16 @@
   ]},
   {"file":
    "platform-access-models.md",
-   "hash":"96059dea9e",
+   "hash":"6ed4e2bbe7",
    "tags":[
-   "client","account","admin","manager","agency","owner","page","connect"
+   "client","account","admin","manager","page","agency","connect","owner"
   ],"sections":[
    [1,1,"Platform access models"],
    [7,2,"The rules that apply everywhere"],
    [30,2,"Per platform"],
-   [147,2,"When the portfolio belongs to someone else"],
-   [155,2,"When a client offers a password"],
-   [173,2,"Failure modes"]
+   [150,2,"When the portfolio belongs to someone else"],
+   [158,2,"When a client offers a password"],
+   [176,2,"Failure modes"]
   ]},
   {"file":
    "property-in-notes.md",
@@ -752,9 +752,9 @@
   ]},
   {"file":
    "setup-domain-email.md",
-   "hash":"a82e7d0215",
+   "hash":"6be39d7ba0",
    "tags":[
-   "domain","records","dmarc","sending","dkim","report","client","mail"
+   "domain","records","dmarc","sending","dkim","report","mail","sender"
   ],"sections":[
    [1,1,"Set-up: domain, DNS, email authentication, CMS and stor…"],
    [17,2,"1. Domain ownership"],
@@ -764,8 +764,8 @@
    [114,2,"5. DMARC"],
    [170,2,"6. What Gmail and Yahoo require of bulk senders"],
    [191,2,"7. CMS and store roles"],
-   [205,2,"8. Tests to run after each change"],
-   [214,2,"9. Choosing, in one place"]
+   [204,2,"8. Tests to run after each change"],
+   [213,2,"9. Choosing, in one place"]
   ]},
   {"file":
    "setup-ga4-bigquery.md",
@@ -912,9 +912,9 @@
   ]},
   {"file":
    "staged-questions.md",
-   "hash":"ee9c69ce01",
+   "hash":"41c78ec793",
    "tags":[
-   "client","questions","record","line","list","never","service","words"
+   "client","questions","never","record","words","line","list","service"
   ],"sections":[
    [1,1,"Staged questions: the owner's set for each service"],
    [10,2,"How you ask"],
@@ -1314,17 +1314,17 @@
   ]},
   {"file":
    "inherited-account-and-billing.md",
-   "hash":"2e6762f509",
+   "hash":"a16077fb09",
    "tags":[
    "client","account","card","method","agency","agency's","client's",
    "date"
   ],"sections":[
    [1,1,"Playbook: an inherited account, shared logins and movin…"],
    [11,2,"Steps"],
-   [70,2,"Decision points"],
-   [80,2,"Failure modes"],
-   [90,2,"Quality gate"],
-   [97,2,"Worked case: Najm Dental Supplies"]
+   [71,2,"Decision points"],
+   [81,2,"Failure modes"],
+   [91,2,"Quality gate"],
+   [98,2,"Worked case: Najm Dental Supplies"]
   ]},
   {"file":
    "kickoff-meeting.md",
@@ -1458,20 +1458,20 @@
   ]},
   {"file":
    "welcome-and-setup.md",
-   "hash":"b02809d6d3",
+   "hash":"6f47e7f8fc",
    "tags":[
    "client","welcome","account","set-up","connect","done","ends",
-   "message"
+   "client's"
   ],"sections":[
    [1,1,"Playbook: welcome sequence and set-up walk-through"],
    [12,2,"The welcome sequence"],
-   [45,2,"The set-up walk-through (Part B of the pack)"],
-   [69,2,"The Arabic welcome and the forward-ready summary"],
-   [92,2,"Relationship norms"],
-   [110,2,"Decision points"],
-   [119,2,"Quality gate"],
-   [124,2,"Failure modes"],
-   [133,2,"Choosing"]
+   [43,2,"The set-up walk-through (Part B of the pack)"],
+   [67,2,"The Arabic welcome and the forward-ready summary"],
+   [90,2,"Relationship norms"],
+   [108,2,"Decision points"],
+   [117,2,"Quality gate"],
+   [122,2,"Failure modes"],
+   [131,2,"Choosing"]
   ]},
   {"file":
    "write-client-brief.md",

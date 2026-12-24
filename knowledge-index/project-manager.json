@@ -1398,10 +1398,10 @@
   ]},
   {"file":
    "tender-costing.md",
-   "hash":"ad80d478bb",
+   "hash":"2c941e8d02",
    "tags":[
    "costing","days","work","managing","director","client","contingency",
-   "rounds"
+   "quote"
   ],"sections":[
    [1,1,"Tender, RFP and bid costing"],
    [16,2,"1. Read the document for traps (first pass, 60 to 90 mi…"],
@@ -1435,9 +1435,9 @@
   ]},
   {"file":
    "service-plan.md",
-   "hash":"97fc3b8b99",
+   "hash":"b04f685203",
    "tags":[
-   "yyyy-mm-dd","client","date","next","items","paid","price","counts"
+   "yyyy-mm-dd","client","next","date","items","paid","counts","name"
   ],"sections":[
    [1,1,"Template: service-plan"]
   ]},

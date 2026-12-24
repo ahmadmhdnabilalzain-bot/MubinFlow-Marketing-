@@ -41,9 +41,9 @@ of executives who will post, with their consent in writing.
 ## Settings reference (read 2026-12-14)
 
 - Page roles: super admin, content admin, analyst. Super and content
-  admins create and boost posts as the Page; analysts read. Give an
-  agency login the content admin role and keep the client as super
-  admin, so access outlives the contract. [S12016]
+  admins create and boost posts as the Page; analysts read [S12016].
+  We connect by the Connect button, and the client stays super admin
+  (../../client-onboarding/frameworks/platform-access-models.md).
 - Posting limits: LinkedIn may cap how many posts a member or Page
   makes in a period, depending on behaviour and authenticity signals,
   member blocks, and the verification of the profile, Page and admins.
@@ -81,8 +81,8 @@ of executives who will post, with their consent in writing.
   topic with a named reader; a subscriber is a notification, not a
   follower. Trap: a newsletter for a client who cannot publish
   monthly: a dead issue count is public.
-- Access hygiene. Every agency account is an admin of the Page, never a
-  shared login to a person's profile. [S12016][S12018]
+- Access hygiene. Never a shared login to a person's profile.
+  [S12016][S12018]
 
 ## Choosing
 

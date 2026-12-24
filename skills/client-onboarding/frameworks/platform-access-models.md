@@ -60,10 +60,13 @@ Content creation and scheduling service (posting)
 - A client with several orders connects once, with the rights each
   service needs and no more.
 
-Google, LinkedIn and TikTok, below: the named-user route is only for a
-platform with no Connect button yet, and the message to the client says
-that this is why. Where there is one, the client presses it and is asked
-to accept nothing and add nobody (4gm).
+**The one rule for adding us by hand** (4gm; other pages point here).
+The Connect button comes first wherever one exists, and then the client
+accepts nothing and adds nobody. Only for a platform, CMS or store with
+no Connect button does the client invite us by hand, with the smallest
+role, never a password; the message says that this is why, and the client
+takes the role away when the order ends. The named-user routes for
+Google, LinkedIn and TikTok below are for that case only.
 
 Google Ads
 - The agency manager account sends a link request to the client's

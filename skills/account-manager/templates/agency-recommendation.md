@@ -79,9 +79,9 @@ by the client: plain words. No result is guaranteed.
     line that prices follow.
   - Services apart from content (SEO and GEO, website, logo, paid
     ads): one line each with its plain name and,
-    as its price, `price not set yet`: only the two
-    social packages' prices may be told; every
-    other price is held, and scheduling is inside the content package.
+    as its price, `price not set yet`: no price
+    figure is told for any service (5ca), and
+    scheduling is inside the content package.
     We never host a site and never put it on a host: the client gets the zip
     and the guide, and we answer questions in the chat (4qt, 4rz).
     Email and WhatsApp campaigns are not offered.

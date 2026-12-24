@@ -28,10 +28,11 @@ Read on to the end.
    platform's user list, and the old agency's list of platforms and
    access held. Done when each list is dated and compared with the
    `access-checklist`.
-4. **Grant, verify, then remove.** The client adds our named users at the
-   least level; we log in and confirm what we see and cannot see; then the
-   client removes the old agency and any unknown user, last. Done when the
-   verified login is in the log before the first removal.
+4. **Grant, verify, then remove.** The client presses Connect (by hand only on
+   [the one rule](../frameworks/platform-access-models.md)); we confirm what we
+   see and cannot see; then the client removes the old agency and any unknown
+   user, last. Done when the verified login is in the log before the first
+   removal.
 5. **Move the billing, in this order.**
    a. Read-only: list running campaigns with daily and lifetime budgets,
       end dates and the payment method in use. Done when it is dated.

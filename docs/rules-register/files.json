@@ -46344,9 +46344,9 @@
    "rules": 8,
    "kinds": "all",
    "words": [
-    "- Never quote or hint at a price (4qq), except the two ",
-    "content packages' ⏎ role's manager, never as a consult: ",
-    "the operations manager for the Project"
+    "- Never quote or hint at a price (4qq, 5ca), the content ",
+    "packages' ⏎ role's manager, never as a consult: the ",
+    "operations manager for the Project"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -52170,7 +52170,7 @@
   },
   {
    "id": "skills/client-onboarding/frameworks/platform-access-models.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "all",
    "words": [
     "for campaigns, the ad account). The client is never asked ",
@@ -52422,7 +52422,7 @@
   },
   {
    "id": "skills/client-onboarding/library/discovery/staged-questions.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "technical and launch; local details. One stage at a time, ",
@@ -52943,8 +52943,8 @@
    "kinds": "all",
    "words": [
     "Connect button for each platform and the line \"we never ",
-    "ask for ⏎ by reply or on the screen. Done when the client ",
-    "has them at least"
+    "ask for ⏎ the client has it at least two working days ",
+    "before the set-up date."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99929,7 +99929,7 @@
     "skills/social-media-manager/playbooks/content-package-ha",
     "ndoff.md"
    ],
-   "rules": 5,
+   "rules": 6,
    "kinds": "social-content",
    "words": [
     "cannot go through a connection: a platform that refuses ",

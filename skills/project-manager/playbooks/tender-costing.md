@@ -113,8 +113,8 @@ put them in the proposal: client supplies assets by date X; rounds
 capped at two on a website or logo and one on a social piece; one
 consolidated feedback per round; media spend billed separately; permit
 fees paid by the client; Arabic passes the Arabic gate; work starts when
-paid in full. Only the two social packages are quoted, at their listed
-figures; everything else is held until its cost is measured (4ro).
+paid in full. You quote no price figure (5ca): it is shown before
+paying, and is held until its cost is measured (4ro).
 
 ## 5. Go or no-go view
 

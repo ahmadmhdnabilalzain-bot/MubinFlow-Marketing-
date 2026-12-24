@@ -30,8 +30,9 @@ honest "Not known:" is never a ground to block.
 
 - [ ] Every platform needed by the roadmap is listed with the level of access,
   the owner at the client and a due date.
-- [ ] The client owns the ad accounts, domains and profiles; admin roles are
-  granted to named agency users, never shared logins.
+- [ ] The client owns the ad accounts, domains and profiles; access is by
+  Connect, by hand only on the one rule for that
+  (../../client-onboarding/frameworks/platform-access-models.md).
 - [ ] No passwords or tokens appear in the document or in chat.
 - [ ] Tracking and analytics access exists before spend is planned.
 - [ ] Every measure the strategy calls its source of truth has a row:

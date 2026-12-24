@@ -59,7 +59,7 @@ by you), the contract, the old agency's hand-over note. Output: a signed
 ## Client wording, short
 
 "Thank you for the hand-over. We do not use shared logins; they hide who
-changed what. Please add Layla and Omar as admins from your account, and
+changed what. Please press Connect for each platform in the app, and
 add your company card as the primary payment method. When both are done,
 you can remove the old card. Which of the ads running to month end do you
 want to keep? We will confirm by email today."

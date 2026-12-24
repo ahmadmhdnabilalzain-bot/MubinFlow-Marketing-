@@ -42,7 +42,8 @@ booking route (Instagram or WhatsApp) from intake.
    time in the calendar. No tool is named. Done when a person who has
    never seen the zip can post from it.
 7. Zip it as one file and attach it to the client's dashboard for
-   download once payment shows. Done when a test unzip shows the
+   download once our payment service confirms payment, never on a
+   screenshot or the client's word. Done when a test unzip shows the
    folders, names and captions intact.
 8. Tell the client in the inbox that it is ready, in the client's
    language. Done when the message is sent.

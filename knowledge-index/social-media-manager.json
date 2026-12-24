@@ -2221,20 +2221,21 @@
   ]},
   {"file":
    "content-package-handoff.md",
-   "hash":"c62cbfe67b",
+   "hash":"b70c2ed648",
    "tags":[
-   "files","posted","client","caption","connected","done","item","packs"
+   "files","posted","client","caption","connected","done","item",
+   "client's"
   ],"sections":[
    [1,1,"Playbook: content and scheduling hand-off (files for wh…"],
    [3,2,"Trigger"],
    [16,2,"Inputs"],
    [22,2,"Steps"],
-   [50,2,"Quality gate"],
-   [56,2,"Failure modes"],
-   [67,2,"Platform facts to put in the pack (read 2026-12-14)"],
-   [79,2,"Advanced method: the cold-read test"],
-   [85,2,"Traps"],
-   [93,2,"Choosing (additional)"]
+   [51,2,"Quality gate"],
+   [57,2,"Failure modes"],
+   [68,2,"Platform facts to put in the pack (read 2026-12-14)"],
+   [80,2,"Advanced method: the cold-read test"],
+   [86,2,"Traps"],
+   [94,2,"Choosing (additional)"]
   ]},
   {"file":
    "content-system-and-batching.md",
@@ -2491,10 +2492,10 @@
   ]},
   {"file":
    "platform-facebook.md",
-   "hash":"d63c1139a2",
+   "hash":"eb055eb3d0",
    "tags":[
-   "pages","post","reels","business","facebook","scheduling","access",
-   "days"
+   "pages","post","reels","scheduling","business","days","facebook",
+   "meta"
   ],"sections":[
    [1,1,"Playbook: Facebook Pages"],
    [5,2,"Trigger"],
@@ -2503,12 +2504,12 @@
    [42,2,"Steps"],
    [54,2,"Automation"],
    [60,2,"Re-read 2026-12-14"],
-   [73,2,"Advanced methods"],
-   [83,2,"Choosing"],
-   [94,2,"Failure modes"],
-   [101,2,"Quality gate"],
-   [105,2,"Effort"],
-   [109,2,"Arabic and dialect: what the platform says (checked 202…"]
+   [74,2,"Advanced methods"],
+   [84,2,"Choosing"],
+   [95,2,"Failure modes"],
+   [102,2,"Quality gate"],
+   [106,2,"Effort"],
+   [110,2,"Arabic and dialect: what the platform says (checked 202…"]
   ]},
   {"file":
    "platform-gbp.md",
@@ -2559,9 +2560,9 @@
   ]},
   {"file":
    "platform-linkedin.md",
-   "hash":"9d7fe41ab7",
+   "hash":"7db6fd0459",
    "tags":[
-   "posts","page","executive","admin","comment","linkedin","document",
+   "posts","page","executive","comment","linkedin","admin","document",
    "member"
   ],"sections":[
    [1,1,"Playbook: LinkedIn (company page and executive profiles)"],
