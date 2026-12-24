@@ -304,3 +304,8 @@ Sweep 12 faults above are mended.
 
 Read: the 5bp row, the only lines added since the last reading,
 with 5bi, 5bl and 5bo. No fault.
+
+## Sweep 14
+
+Read: the 5bq row, the only lines added since the last reading,
+with 4ty, 4yh and 5bp. No fault.
