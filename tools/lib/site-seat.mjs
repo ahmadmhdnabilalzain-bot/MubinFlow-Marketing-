@@ -52,10 +52,14 @@ async function live(ctx, { step, role, system, message: task }, held) {
 /** A JSON answer, from the cache when this exact call was made.
  * `ctx.seat` (a test's stand-in) replaces the paid call. */
 export async function seatJson(ctx, spec, used = []) {
-  const file = path.join(ctx.cacheDir, `${spec.step}-${keyOf(
+  const at = (facts) => path.join(ctx.cacheDir, `${spec.step}-${keyOf(
     `${spec.system}\n${spec.task}\n${
-      JSON.stringify(spec.facts ?? null)}`)}.json`);
+      JSON.stringify(facts ?? null)}`)}.json`);
+  const file = at(spec.facts);
   used.push(file);
+  if (spec.was && !fs.existsSync(file) && fs.existsSync(at(spec.was))) {
+    fs.copyFileSync(at(spec.was), file);
+  }
   if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
   // the key leaves the context out: it grows as documents are filed
   const sent = { ...spec, message: sharedTask(ctx, spec) };

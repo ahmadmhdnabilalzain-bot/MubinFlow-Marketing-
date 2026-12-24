@@ -30,8 +30,11 @@ const stamp = (at) => (/^\d{4}-\d{2}-\d{2}$/.test(at ?? '')
   ? `${at}T00:00:00.000Z` : at);
 const jobOf = (o) => o.jobNumber ?? o.orderId ?? o.job ?? o.client;
 
-const fact = (area, say, at, source, more = {}) => ({ area, say,
-  at: stamp(at), source, ...more });
+// the profile takes no line break: a client's message is kept on one line
+const line = (t) => String(t).replace(/\s+/g, ' ').trim();
+const fact = (area, say, at, source, more = {}) => ({ area, say: line(say),
+  at: stamp(at), source: source.words
+    ? { ...source, words: line(source.words) } : source, ...more });
 
 // the products as the amendments leave them, and those taken out
 function productsOf(order) {

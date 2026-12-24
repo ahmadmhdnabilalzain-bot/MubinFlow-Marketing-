@@ -154,6 +154,7 @@ function signedFacts(order) {
   return { ...src, ...oneLanguage(order),
     // parts of a product that exist only as example pages (5cb)
     ...(order.unbuilt ? { unbuilt: order.unbuilt } : {}),
+    ...(order.productFacts ? { productFacts: order.productFacts } : {}),
     client: brandName(order, list(suite?.live)),
     legal: legalOf(order), versions: versionsOf(order),
     names: order.names, sector: order.sector,
@@ -188,7 +189,9 @@ function signedFacts(order) {
     sourced: mentionedIn(sourceText(order)),
     lead: goal.leadDefinition?.counts ?? '',
     metric: goal.metric ?? '', targetValue: goal.targetValue ?? null,
-    amendments: list(order.amendments).map((a) => a.said),
+    // movement is for the design, not for the words
+    amendments: list(order.amendments).filter((a) => !a.changes?.every((c) =>
+      c.kind === 'opening')).map((a) => a.said),
     host: hostOf(order),
     concept: concept ? { id: concept.id,
       headline: headlineOf(withWording(concept, order)),
