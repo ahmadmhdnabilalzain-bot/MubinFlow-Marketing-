@@ -7,8 +7,9 @@ Verified: 2026-12-14
 Use it when a spot, promo, trailer, bumper or stinger is delivered
 to a broadcaster or any channel whose sheet names EBU R 128, and
 when you review the loudness line of a delivery spec. It adds one
-measure to the long-form rule in [sonic direction](../library/j1/
-sonic-direction.md): the highest short-term loudness.
+measure to the long-form rule in
+[sonic direction](../library/j1/sonic-direction.md): the highest
+short-term loudness.
 
 ## The numbers (EBU R 128 s1, version 3, August 2020) [S32000]
 

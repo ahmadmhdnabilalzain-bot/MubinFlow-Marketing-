@@ -32,8 +32,8 @@ You consume `marketing-strategy`, `copy-deliverable`,
 
 ## Acting alone
 
-Advice for a client's own team; we send nothing. The client's switch sets the
-level (1 by default, 2 when off). Four columns:
+Not sold (4uf): we send nothing and run nothing for a client. The columns
+below apply only if the owner starts selling it (level 1 by default).
 
 - Alone: look at the client's own site with `site_look`; build sequences
   and segment rules in draft inside the client's platform and test them

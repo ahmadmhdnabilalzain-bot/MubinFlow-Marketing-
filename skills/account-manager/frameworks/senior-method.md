@@ -49,9 +49,11 @@ that governs the message into the message, in the client's language.
 5. For extra work, say it is a new order the client places and pays first.
 
 Worked case (fictional): Sahara Optics asks at 21:00 for another round
-"only the music". Reply: the round of changes is used; a new version is a new
-order, placed and paid first, with no price quoted; the date is set when the
-order is paid.
+"only the music", on a social piece. Reply: the free round is used; no
+further round is taken and no price is quoted. A new piece comes from
+what is left in the package or a new order; the piece as it stands is
+approved by 48 hours of silence (4ry; never for a regulated client).
+Next step: that reply sent by 09:00.
 
 ## 4. When two senior instructions pull apart
 

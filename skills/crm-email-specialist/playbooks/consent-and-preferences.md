@@ -58,7 +58,8 @@ suppression lists, `lifecycle-map`.
   checkout can receive order updates; marketing needs its own consent
   unless the client's lawyer confirms in writing another basis. [judgment]
 - Consent age: when proof is older than 24 months and there has been no
-  engagement, re-permission or retire the contact. [judgment]
+  engagement, send one "still want this?" mail or retire the contact.
+  [judgment] With no consent on file, send nothing, not even to ask.
 - Double opt-in is not legally required by the sources used here; see
   [list growth](../frameworks/list-growth-optin.md) for the trade-off.
 - Purchased, rented or scraped lists: do not send. Ask the client for their

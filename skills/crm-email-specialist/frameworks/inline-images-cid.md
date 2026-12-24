@@ -47,7 +47,8 @@ bracket pair" [S40300].
 6. The part sits inside `multipart/related` with the HTML as the
    first part, and the image part has `Content-Disposition: inline`
    [judgment].
-7. Send a seed to Gmail, Outlook and Apple Mail. An image that shows
+7. Have the client's operator send a seed to Gmail, Outlook and Apple
+   Mail. An image that shows
    in one and as an attachment in another has a mismatched id.
    Done when all three show the image in place.
 

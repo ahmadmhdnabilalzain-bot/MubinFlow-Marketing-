@@ -88,6 +88,6 @@ the aim is month three.
 and test subject lines on 150 people. Each would cost you more than
 it makes, or put your number at risk. Instead: a sign-up tick on
 every fitting form, a QR on the garment bag and a proper address on
-your own domain. I will build three messages. Expect about 8 extra
+your own domain. Three messages are yours to build. Expect about 8 extra
 orders a month to cover the costs I plan, and I would not expect that
 in month one. I would aim for month three."

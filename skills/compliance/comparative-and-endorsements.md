@@ -68,8 +68,8 @@ Consumer-law basics are in
   6. Hold a copy of the evidence for 12 months after the ad ends.
 - Default: compare against a category ("typical home service price in
   Abu Dhabi") or against the client's own past offer, not a named rival.
-- Name no rival in client copy (LEDGER 4ze): name the category. A
-  client asking for a named comparison is an owner question.
+- Name no rival in client copy (LEDGER 4ze): name the category, and
+  tell a client who asks for a named comparison that we name none.
 - Price comparisons are also price claims: Art 8 on price, and the
   rule against charging above the advertised price. [S11][S12]
 - Rival's counter-claim: if a competitor complains, pull the ad first,
@@ -173,7 +173,7 @@ permit proof attached.
 
 ## 8. Hold the item and ask the client in writing when
 
-- A client asks for a named comparison (never write it; owner asks).
+- A client asks for a named comparison (never write it; say so).
 - A rank claim has no independent source: not confirmed, so no
   claim is made (the safe default).
 - A testimonial from a patient or involves a medical, financial or

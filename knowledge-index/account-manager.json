@@ -606,10 +606,9 @@
   ]},
   {"file":
    "commercial-basics.md",
-   "hash":"12d15e2ef2",
+   "hash":"f32b19a7e1",
    "tags":[
-   "payments","client","report","agency","terms","invoice","notice",
-   "offered"
+   "payment","client","report","agency","terms","invoice","paid","notice"
   ],"sections":[
    [1,1,"Framework: commercial basics for the Account Manager"],
    [5,2,"When to use, and when not"],
@@ -691,16 +690,16 @@
   ]},
   {"file":
    "inside-an-order.md",
-   "hash":"ce11f23154",
+   "hash":"0cf996af24",
    "tags":[
-   "client","chat","concepts","logo","never","order","pick","text"
+   "client","concepts","chat","logo","never","pick","change","order"
   ],"sections":[
    [1,1,"Framework: what is inside an order, and how the chat st…"],
    [9,2,"Inside every order"],
    [24,2,"Outside this chat"],
-   [33,2,"The pick"],
-   [43,2,"After the second set: reason like a senior salesperson …"],
-   [60,2,"Traps"]
+   [34,2,"The pick"],
+   [44,2,"After the second set: reason like a senior salesperson …"],
+   [61,2,"Traps"]
   ]},
   {"file":
    "negotiation-scope.md",
@@ -736,19 +735,19 @@
   ]},
   {"file":
    "senior-method.md",
-   "hash":"15e0b594f8",
+   "hash":"ed93fae527",
    "tags":[
-   "rules","step","date","client","contract","give","instructions","name"
+   "rules","step","client","contract","date","next","reply","round"
   ],"sections":[
    [1,1,"Senior method: the closing moves"],
    [11,2,"1. End on the next step"],
    [16,2,"2. When the agency itself failed"],
    [35,2,"3. Carrying contract rules into the words you send"],
-   [56,2,"4. When two senior instructions pull apart"],
-   [68,2,"5. Working back from a target"],
-   [77,2,"6. When a rule bars a step"],
-   [90,2,"Choosing"],
-   [102,2,"Traps"]
+   [58,2,"4. When two senior instructions pull apart"],
+   [70,2,"5. Working back from a target"],
+   [79,2,"6. When a rule bars a step"],
+   [92,2,"Choosing"],
+   [104,2,"Traps"]
   ]},
   {"file":
    "shown-document.md",
@@ -1003,16 +1002,15 @@
   ]},
   {"file":
    "gulf-meeting-protocol.md",
-   "hash":"c45de5fbd2",
+   "hash":"806deac769",
    "tags":[
-   "clients","meeting","calls","culture","first","minutes","offer",
-   "client's"
+   "clients","meeting","calls","culture","first","minutes","offer","read"
   ],"sections":[
    [1,1,"Gulf meeting protocol"],
-   [18,2,"The run sheet"],
-   [47,2,"Departures"],
-   [57,2,"Choosing"],
-   [73,2,"Quality gate"]
+   [19,2,"The run sheet"],
+   [48,2,"Departures"],
+   [58,2,"Choosing"],
+   [74,2,"Quality gate"]
   ]},
   {"file":
    "index.md",
@@ -1089,15 +1087,15 @@
   ]},
   {"file":
    "negotiation-moves.md",
-   "hash":"7ea1c1f408",
+   "hash":"efca04071d",
    "tags":[
-   "moves","negotiation","price","scope","batna","first","never","trade"
+   "moves","negotiation","never","price","scope","batna","first","trade"
   ],"sections":[
    [1,1,"Negotiation moves"],
    [15,2,"Prepare (before the call)"],
    [24,2,"Moves"],
-   [42,2,"UAE practice notes"],
-   [49,2,"Choosing"]
+   [43,2,"UAE practice notes"],
+   [50,2,"Choosing"]
   ]},
   {"file":
    "numbers-storytelling.md",
@@ -1147,18 +1145,17 @@
   ]},
   {"file":
    "qbr.md",
-   "hash":"1aaddf841e",
+   "hash":"66f3fea956",
    "tags":[
-   "decision","deck","goals","plan","results","next","numbers",
-   "quarterly"
+   "decision","deck","goals","plan","results","clients","next","numbers"
   ],"sections":[
    [1,1,"Quarterly business review"],
-   [12,2,"Trigger"],
-   [17,2,"Steps"],
-   [31,2,"Order of the review"],
-   [40,2,"Deck outline"],
-   [46,2,"Quality gate"],
-   [52,2,"Choosing"]
+   [15,2,"Trigger"],
+   [20,2,"Steps"],
+   [34,2,"Order of the review"],
+   [43,2,"Deck outline"],
+   [49,2,"Quality gate"],
+   [55,2,"Choosing"]
   ]},
   {"file":
    "remote-meetings.md",
@@ -1403,10 +1400,10 @@
   ]},
   {"file":
    "feedback-rounds.md",
-   "hash":"e2ebb14125",
+   "hash":"054aa4fa7a",
    "tags":[
-   "rounds","brief","feedback","client","changes","client's","counted",
-   "items"
+   "rounds","brief","feedback","client","client's","counted","items",
+   "changes"
   ],"sections":[
    [1,1,"Playbook: handle feedback and revision rounds"],
    [3,2,"Trigger"],
@@ -1555,7 +1552,7 @@
   ]},
   {"file":
    "preview-clock.md",
-   "hash":"1a88f26c4f",
+   "hash":"967adf89a0",
    "tags":[
    "piece","client","window","approval","preview","rounds","final",
    "first"
@@ -1668,9 +1665,10 @@
   ]},
   {"file":
    "standalone-service-orders.md",
-   "hash":"493c793cb3",
+   "hash":"ed9af50845",
    "tags":[
-   "client","rounds","orders","service","asks","done","inquiry","logo"
+   "rounds","client","orders","service","asks","done","feedback",
+   "inquiry"
   ],"sections":[
    [1,1,"Playbook: standalone service orders"],
    [3,2,"Trigger"],
@@ -1702,21 +1700,21 @@
   ]},
   {"file":
    "weekly-meeting.md",
-   "hash":"9239ecb15e",
+   "hash":"fdd20d3073",
    "tags":[
-   "update","decisions","client","done","client-update","weekly",
+   "update","client","decisions","done","client-update","weekly",
    "working","actions"
   ],"sections":[
    [1,1,"Playbook: write the weekly update"],
    [3,2,"Trigger"],
-   [10,2,"Inputs"],
-   [20,2,"Steps"],
-   [42,2,"Decision points"],
-   [55,2,"Quality gate"],
-   [60,2,"Output"],
-   [64,2,"Failure modes"],
-   [76,2,"Effort"],
-   [80,2,"Choosing"]
+   [14,2,"Inputs"],
+   [24,2,"Steps"],
+   [46,2,"Decision points"],
+   [59,2,"Quality gate"],
+   [64,2,"Output"],
+   [68,2,"Failure modes"],
+   [80,2,"Effort"],
+   [84,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[
@@ -1739,14 +1737,14 @@
   ]},
   {"file":
    "client-update.md",
-   "hash":"3104dcc56d",
+   "hash":"3453993bdb",
    "tags":[
    "date","weekly","client","decisions","name","yyyy-mm-dd","line",
    "correction"
   ],"sections":[
    [1,1,"Template: client-update"],
-   [66,2,"Variant: integrated weekly status, several workstreams"],
-   [85,2,"Variant: correction notice"]
+   [69,2,"Variant: integrated weekly status, several workstreams"],
+   [88,2,"Variant: correction notice"]
   ]},
   {"file":
    "escalation.md",

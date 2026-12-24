@@ -46,9 +46,9 @@ route and the rest only trim it.
 | Many SKUs, one layout | Template plus data | hand cut per item |
 | Voice of a real person | Own photo or film, with consent | generated face |
 | Mood, rough, pitch | Generated stills, labelled | final media |
-| Roadside | Static, 3-second read | video loop with small text |
+| Roadside (advice only) | Static, 3-second read | small-text video |
 | Lobby, cinema | Sound and slow pace | a social cut projected |
-| Real product, impossible scene | Hybrid: their photo, built set | all words |
+| Real product, impossible scene | Their photo, generated set | all words |
 
 Each row names the nearest alternative and why not: the misfit column.
 We sell no shoot and no creator work until talent signs up. The hybrid and the
