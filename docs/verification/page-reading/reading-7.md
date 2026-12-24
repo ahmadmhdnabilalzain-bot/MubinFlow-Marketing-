@@ -40,7 +40,8 @@ point left for the lead or judged no fault. Clean: 385 pages.
 ## Checks
 
 - Line lengths: pass. Pack validator on the four packs: pass.
-- Tool tests that name a changed page: 201 pass, 0 fail.
+- Tool tests that name a changed page: 222 pass, 0 fail.
+- `regen.sh`, `npm run pool:chk` and `check-names.mjs`: pass.
 - Line-audit rows refreshed for every mended page; hashes and line counts
   checked by a script against the files. `tools/line-audit.mjs check`
   stops with "Cannot create a string longer than 0x1fffffe8 characters",

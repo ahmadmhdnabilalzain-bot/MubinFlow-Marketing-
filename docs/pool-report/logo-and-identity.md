@@ -23,7 +23,7 @@ measured.
 - Rule hunt, websites: mend depth, stock, naming and access wording
 - Film rules: grades and records after the second round
 
-Ingest journal: 557 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 601 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -33,7 +33,7 @@ Ingest journal: 557 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 30 | 236 KB |
-| craft | 900 | 5986 KB |
+| craft | 900 | 5985 KB |
 | taste | 141 | 393 KB |
 | studies | 2247 | 10936 KB |
 | review-bar | 250 | 1377 KB |
@@ -104,7 +104,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 384635 | 96159 |
+| stable door prefix (cached) | 384618 | 96155 |
 | pack list after it | 462 | 116 |
 
 By size, 93.3 per cent of a call is the stable prefix, which a warm call reads

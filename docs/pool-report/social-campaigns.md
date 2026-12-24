@@ -20,7 +20,7 @@ measured.
 - Line audit sweep 15: 15 changed files read whole, three packs mended
 - Joins: profile, call cost, pool reach, concept gates
 
-Ingest journal: 888 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 891 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -32,7 +32,7 @@ Ingest journal: 888 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | rules | 30 | 222 KB |
 | craft | 1693 | 10893 KB |
 | taste | 77 | 230 KB |
-| studies | 2685 | 13516 KB |
+| studies | 2685 | 13517 KB |
 | review-bar | 293 | 1524 KB |
 | order-steps | 45 | 301 KB |
 

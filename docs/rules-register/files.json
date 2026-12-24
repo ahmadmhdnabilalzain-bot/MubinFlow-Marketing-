@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 21,
+   "rules": 20,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -50008,7 +50008,7 @@
    "rules": 1,
    "kinds": "logo-and-identity",
    "words": [
-    "and never promise the date."
+    "asks; we never promise the date."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50255,7 +50255,7 @@
     "skills/business-kit-designer/frameworks/formats-and-libr",
     "aries.md"
    ],
-   "rules": 2,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
     "client bought a profile and kit and must be able to change ",
@@ -50386,7 +50386,7 @@
   },
   {
    "id": "skills/business-kit-designer/frameworks/sector-hospitality.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
     "confirmed, never a menu claim, a \"halal\" mark or a licence ",
@@ -50815,7 +50815,7 @@
    "kinds": "logo-and-identity",
    "words": [
     "A4) gave 68. A \"web\" file never goes to print. ⏎ with ",
-    "disclosure, never a person shown as their staff."
+    "disclosure, only for a setting or mood: never their real"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -51035,7 +51035,7 @@
   },
   {
    "id": "skills/business-kit-designer/library/m7/einvoice-layout.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "logo-and-identity",
    "words": [
     "- The invoice or credit note must contain all the data ",
@@ -51549,9 +51549,8 @@
    "rules": 10,
    "kinds": "logo-and-identity",
    "words": [
-    "fonts with licences. If none exists, the plan must say ",
-    "\"brand basics\" ⏎ first date the client must act. Done when ",
-    "the Creative Director has"
+    "never invent a mark. ⏎ first date the client must act. ",
+    "Done when the Creative Director has"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -51675,8 +51674,8 @@
    "rules": 9,
    "kinds": "logo-and-identity",
    "words": [
-    "free and digital, and refuse what the data cannot support. ",
-    "⏎ no stamp. Never invent a number."
+    "digital with no print cost, and refuse what the data ",
+    "cannot support. ⏎ no stamp. Never invent a number."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -51768,7 +51767,7 @@
   },
   {
    "id": "skills/business-kit-designer/tools.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "logo-and-identity",
    "words": [
     "- Pitfalls: CMYK values are a starting point, never exact; ",
@@ -61763,7 +61762,7 @@
   },
   {
    "id": "skills/creative-director/frameworks/ad-rejections.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "# Framework: tactics this agency refuses, with the ",
@@ -61845,12 +61844,11 @@
   },
   {
    "id": "skills/creative-director/frameworks/coaching-makers.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "compositor. They read their own pack and your brief; they ",
-    "do not ⏎ the client's own signed work, or an invented ",
-    "fixture; never a"
+    "do not ⏎ client's; you give a view on craft only if asked."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -61992,11 +61990,11 @@
     "skills/creative-director/frameworks/freelancers-studios-",
     "talent.md"
    ],
-   "rules": 13,
+   "rules": 11,
    "kinds": "all",
    "words": [
-    "## What you own and what you do not ⏎ inside the monthly ",
-    "cap. Ask them; do not decide them."
+    "## What you own and what you do not ⏎ name it, do not ",
+    "restate it)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -62024,7 +62022,7 @@
   },
   {
    "id": "skills/creative-director/frameworks/hero-film-craft.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "all",
    "words": [
     "more for a product that must look exact: a watch, a jewel, ",
@@ -62315,7 +62313,7 @@
     "skills/creative-director/frameworks/scope-and-automated-",
     "review.md"
    ],
-   "rules": 8,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "one line, do not price, plan, date, translate or test the ",
@@ -62379,7 +62377,7 @@
   },
   {
    "id": "skills/creative-director/frameworks/sector-luxury.md",
-   "rules": 9,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "houses make regional work, but the work must read as the ",
@@ -62603,7 +62601,7 @@
   },
   {
    "id": "skills/creative-director/library/j1/brief-a-craft-direction.md",
-   "rules": 10,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "A concept is approved and one or more crafts must be made: ",
@@ -62905,8 +62903,8 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "- Starting point: do not proceed below 6 of 9; any ",
-    "conflict of 3 ⏎ - Rule: send the legal text to the ",
+    "- Starting point: do not proceed below 6 of 9; freedom ",
+    "from conflict ⏎ - Rule: send the legal text to the ",
     "client's counsel; creative never"
    ],
    "check": "review",
@@ -63384,7 +63382,7 @@
   },
   {
    "id": "skills/creative-director/playbooks/review-decision.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "decline is \"changes requested\". The decision word never ",
@@ -75456,7 +75454,7 @@
   },
   {
    "id": "skills/graphic-designer/frameworks/large-format-and-objects.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "One artwork that must live at very different sizes and on ",
@@ -75471,12 +75469,11 @@
   },
   {
    "id": "skills/graphic-designer/frameworks/licensing.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "- Editorial-only images never appear in ads. ⏎ found ",
-    "[unverified]. Treat AI output as possibly unprotectable: ",
-    "do not"
+    "- Editorial-only images never appear in ads. ⏎ - Do not ",
+    "remove embedded Content Credentials [S32]."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -75816,12 +75813,12 @@
   },
   {
    "id": "skills/graphic-designer/frameworks/text-in-images.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "3. Contrast: body-size text needs at least 4.5:1 against ",
-    "what is behind ⏎ at least 24 px [judgment]. Smaller text ",
-    "goes in the caption."
+    "what is behind ⏎ or a soft gradient of 40 to 60% black or ",
+    "the brand dark, never a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -76020,7 +76017,7 @@
   },
   {
    "id": "skills/graphic-designer/library/f1/free-tool-route.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "against `inkscape --help`; Scribus pages refuse automated ",
@@ -78959,12 +78956,11 @@
   },
   {
    "id": "skills/logo-designer/library/j6/run-a-refresh-audit.md",
-   "rules": 3,
+   "rules": 1,
    "kinds": "logo-and-identity",
    "words": [
-    "([refresh or replace](refresh-or-replace.md)); refuse ",
-    "reason 5. ⏎ - One reason, in one line; reason 5 is never ",
-    "accepted as a brief."
+    "- Skip the audit: only when the mark is replaced because ",
+    "the business"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -79307,8 +79303,9 @@
    "rules": 2,
    "kinds": "logo-and-identity",
    "words": [
-    "write five \"shows\" and five \"never shows\" ⏎ panel). Claims ",
-    "such as \"painless\" are on the never-say list."
+    "write five \"shows\" and five \"never shows\" ⏎ to a calmer ",
+    "area). Claims such as \"painless\" are on the never-say ",
+    "list."
    ],
    "check": "review",
    "reasonKey": "guidance",
