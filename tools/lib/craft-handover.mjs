@@ -93,9 +93,11 @@ export function craftFor({ work, model, people = false, root = ROOT }) {
       `### from ${x.file}\n${x.body}`).join('\n\n') + '\n[END CRAFT]' };
 }
 
-const WORK = { picture: 'picture', film: 'film' };
+// speech, effects and music share one work: sound
+const WORK = { picture: 'picture', film: 'film', voice: 'sound',
+  sound: 'sound' };
 
-/** The work of a loop job, or null for a kind with no picture craft.
+/** The work of a loop job, or null for a kind with no media craft.
  * `verb` is write, edit or judge. */
 export function jobCraft(job, verb = 'write') {
   const kind = WORK[job.kind];
@@ -103,7 +105,7 @@ export function jobCraft(job, verb = 'write') {
   const v = verb === 'write' && job.edit && kind === 'picture'
     ? 'edit' : verb;
   return craftFor({ work: `${kind}-${v}`, model: job.model,
-    people: !!job.people });
+    people: !!job.people && kind !== 'sound' });
 }
 
 /** Web design bans go to web work only (LEDGER 4zi). */

@@ -242,13 +242,13 @@ A cheaper version uses stock yard video and an icon grid.
   proof and next step.
 - Principle: give one accent colour one job.
 - Recipe: a rendered scene (truck, yard) with a matched wire-and-point
-  version, cut as scroll-scrubbed video; typed words in the dark part;
-  grid and smoke layer as a bridge; page sections with notched cards; a
-  calculator with honest defaults. The client supplies the site layout,
-  real figures, logos with permission, one named quote.
-- A small client's site instead: one scene of its work that changes once on
-  scroll to show what the service adds, then proof, price or calculator, a
-  short form and answers.
+  version, cut as scroll-scrubbed video; typed words in the dark part; a grid
+  and a rendered smoke plate as a bridge (5bc); page sections with notched
+  cards; a calculator with honest defaults. The client supplies the site
+  layout, real figures, logos with permission, one named quote.
+- A small client's site instead: one filmed or rendered scene of its work
+  (5bb) that changes once on scroll to show what the service adds, then proof,
+  price or calculator, a short form and answers.
 - Use it as an idea to adapt, never a scene to copy.
 
 ## Second look

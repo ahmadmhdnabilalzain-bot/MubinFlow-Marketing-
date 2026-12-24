@@ -11,8 +11,8 @@ import { stampFiles } from './logo-stamp.mjs';
 import { extraFiles } from './logo-extras.mjs';
 import { deliveryFiles } from './logo-kit-files.mjs';
 import { cardBansGate, surfaceBansGate } from './card-bans.mjs';
+import { letteringGap } from './lettering-route.mjs';
 import { languagesOf } from './social-languages.mjs';
-import { letteringGap, namesOf } from './lettering-route.mjs';
 
 const BKK = await import(new URL(
   '../../packages/brand-kit/src/index.ts', import.meta.url).href);
@@ -66,7 +66,7 @@ export function identityOf(route, sheet) {
   return {
     name: sheet.tradeName.en, slug: slugOf(sheet.tradeName.en), palette,
     ink: 'ink', paper: 'paper', mark: { grid: logo.size[0], shapes },
-    wordmark: wordmarksOf(route, sheet),
+    wordmark: wordmarksOf(route, sheet, ar),
     clearSpace: { unit: 0.25, multiple: 1 },
     minSize: { printMm: 20, screenPx: 96, iconPx: 24 },
     lockups: { gap: 0.8, wordmarkHeight: 0.42 },
@@ -78,9 +78,10 @@ export function identityOf(route, sheet) {
 }
 
 /** A generated symbol's name is drawn (5bd), never typed; the other
- * routes set it in the brand kit's faces. */
-function wordmarksOf(route, sheet) {
-  const names = namesOf(sheet);
+ * routes set it in the brand kit's faces. `ar`: Arabic was chosen. */
+function wordmarksOf(route, sheet, ar) {
+  const names = { en: sheet.tradeName.en,
+    ...(ar ? { ar: sheet.tradeName.ar } : {}) };
   if (route.symbol) {
     const gap = letteringGap(route, names);
     if (gap) throw new KitRefused([gap]);
@@ -90,10 +91,9 @@ function wordmarksOf(route, sheet) {
   return {
     latin: drawn(route.lettering?.en) ?? { text: names.en,
       font: 'inter-bold', colour: 'primary' },
-    // an order without Arabic gets no Arabic wordmark (LEDGER 5bf)
-    ...(sheet.languages?.includes('ar') === false ? {} : {
-      arabic: drawn(route.lettering?.ar) ?? { text: names.ar ?? names.en,
-        font: 'ibm-plex-sans-arabic-bold', colour: 'primary' } }) };
+    ...(ar ? { arabic: drawn(route.lettering?.ar) ?? {
+      text: names.ar ?? names.en, font: 'ibm-plex-sans-arabic-bold',
+      colour: 'primary' } } : {}) };
 }
 
 export const slugOf = (s) => String(s).toLowerCase()

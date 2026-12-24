@@ -63,7 +63,8 @@ describe.each(LANGS)("social content journey (%s)", (lang: Lang) => {
     await openSocialOrder(rec, { client, order: order.id,
       business: "Demo Bakery", count: 2, regulated: false });
     await confirmSocialBrief(rec, client, order.id, { business: "Demo Bakery",
-      sector: "food", goals: "orders", tone: "warm", days: [] });
+      sector: "food", goals: "orders", tone: "warm", days: [],
+      languages: ["en", "ar"] });
     // the joined front: the form filed once, the briefing chat over
     // the form record, the profile study as the order's step (4um)
     const f = await fileForm(w, client, order.id);
@@ -72,7 +73,7 @@ describe.each(LANGS)("social content journey (%s)", (lang: Lang) => {
     const chat = await briefByChat(w, client, order.id);
     expect(chat.said.every((r) => r.ok)).toBe(true);
     expect(chat.answers).toMatchObject({ music: "calm", voiceover: {
-      dialect: "Emirati Arabic" } });
+      dialect: "Modern Standard Arabic" } });
     t.did("form-and-chat");
     const study = await studyByStep(w, client, order.id);
     expect(study.done.ok).toBe(true);

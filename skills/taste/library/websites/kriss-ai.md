@@ -254,9 +254,9 @@ list of features.
   room and eased dives; cards in the page over the scene; typed greeting; no
   loader. The client supplies room list, one short card per use, price, booking
   link.
-- A small client's site instead: a still cut-away picture of its own shop
-  with three tappable spots, each a short card, price line and a booking
-  button that works, readable without 3D.
+- A small client's site instead: a cut-away of its own shop rendered from a
+  model (5bb), with three tappable spots, each a short card, price line and a
+  booking button that works, readable without 3D.
 - Use it as an idea to adapt, never a scene to copy.
 
 ## Second look

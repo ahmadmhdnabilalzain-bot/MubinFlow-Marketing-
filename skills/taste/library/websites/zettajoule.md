@@ -306,8 +306,8 @@ question; much space. A cheaper version would use stock cooling towers.
 - Principle: compare on one plain chart in the buyer's own measure.
 - Recipe: a pre-rendered sequence moved by the scroll is enough; a live
   model is not needed for this effect.
-- A small client's site: one cutaway picture, three uses, one chart,
-  contact in one tap.
+- A small client's site: a short cutaway sequence rendered from their model
+  (5bb), three uses, one chart, contact in one tap.
 - Use it as an idea to adapt, never a scene to copy.
 
 ## Second look

@@ -292,12 +292,13 @@ brands as a logo grid.
   control one short answer to the pointer, in the same visual language.
 - Recipe: a terrain with four depth layers and haze; a hero built of separate
   pieces that can part and reassemble; an inner light; refractive crystals
-  round product models; a particle cloud that takes mesh shapes; a camera on a
-  fixed path per chapter, driven by native scroll; fog and edge colour fringes
-  as the change effect; a pointer-driven mesh on the product; text that decodes
-  from random letters; wind loop plus effects, played only when a sound control
-  is pressed. The client supplies product models or clean photographs, the
-  mission in one sentence, a short story per product and contact links.
+  round product models; particles that drift over a picture and never form one
+  (5bc); a camera on a fixed path per chapter, driven by native scroll; fog
+  and edge colour fringes as the change effect; a pointer-driven mesh on the
+  product; text that decodes from random letters; wind loop plus effects,
+  played only when a sound control is pressed. The client supplies product
+  models or clean photographs, the mission in one sentence, a short story per
+  product and contact links.
 - A small client's site would keep a visible menu, contact in one tap, text
   of 16 px or more, and a readable page without WebGL.
 - Use it as an idea to adapt, never a scene to copy.

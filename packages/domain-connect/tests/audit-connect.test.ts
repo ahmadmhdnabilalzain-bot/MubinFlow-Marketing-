@@ -1,48 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { marketingKeepLogin } from "../src/assisted-login";
-import { marketingRunAssisted } from "../src/assisted-run";
 import { marketingAuthorise, marketingOpenGrant } from "../src/grant";
 import { marketingDiscover } from "../src/discover";
-import { C, D, fakePage, PASS, RECS, USER, world } from "./assisted-kit";
 import { NOW } from "./kit";
 
-const START = "https://dash.cloudflare.com/login";
-const run = (page: ReturnType<typeof fakePage>) => marketingRunAssisted({
-  page, provider: "cloudflare", startUrl: START,
-  login: { user: USER, pass: PASS }, askCode: async () => null,
-  now: () => NOW, keepShot: async () => "s", openTicket: async () => {} },
-D, RECS);
-
-describe("the assisted runner", () => {
-  it("adds nothing beside an address record already there", async () => {
-    const page = fakePage(START);
-    page.rows = async () => [{ type: "A", name: D, value: "203.0.113.5" }];
-    const r = await run(page);
-    expect(r).toMatchObject({ done: false, added: [] });
-    expect(page.calls).not.toContain("click Save");
-  });
-  it("types no password on a page it was sent to", async () => {
-    const page = fakePage(START);
-    page.goto = async () => {};
-    page.url = () => "https://elsewhere.example/login";
-    await run(page);
-    expect(page.typed).toEqual([]);
-  });
-});
-
-describe("a login given again", () => {
-  it("destroys the first one", async () => {
-    const w = await world();
-    const input = { client: C, job: w.job, domain: D,
-      provider: "cloudflare", user: USER, pass: PASS };
-    const first = await marketingKeepLogin(w.deps(), input);
-    await marketingKeepLogin(w.deps(), input);
-    if (!first.ok) throw new Error(first.message);
-    const old = await w.secrets.open(C, first.grant.secretRef!,
-      w.deps().adapter);
-    expect(old.ok).toBe(false);
-  });
-});
+const C = "demo-bakery", D = "client-site.ae";
 
 describe("the certificate step", () => {
   it("writes no mail record", () => {

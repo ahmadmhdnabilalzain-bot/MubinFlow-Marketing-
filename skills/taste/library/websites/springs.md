@@ -245,16 +245,15 @@ map and a table of flats in another style.
   flat gets a page with plan, price, PDF and request.
 - Principle: redraw the map in the brand's colours and reveal places by
   travel time, near first.
-- Recipe: renders from the developer's 3D files graded to the palette; a
-  displacement shader for the change (noise or sine bands, about 1 s) and a
-  small flow-map ripple on background pictures only; masked line reveals; a
-  tilted picture grid that drifts; a drawn map with three zoom states; an
-  edge wipe over still pictures with an auto-advancing card; a facade with
-  clickable floors over a flat table. The client supplies renders, plans,
-  live availability and prices. A tower or plan that was not supplied cannot
-  be drawn by us.
-- A small client's site: a floor plan table with pictures, one palette, one
-  water change at the top, the map with times.
+- Recipe: renders from the developer's 3D files graded to the palette; a water
+  change of about 1 s from a rendered or generated plate (5bc), or a plain
+  wipe; masked line reveals; a tilted picture grid that drifts; a drawn map
+  with three zoom states; an edge wipe over still pictures with an
+  auto-advancing card; a facade with clickable floors over a flat table. The
+  client supplies renders, plans, live availability and prices. A tower or
+  plan that was not supplied cannot be drawn by us.
+- A small client's site: a floor plan table with pictures, one palette, a
+  short film or rendered turn of the building (5bb), the map with times.
 - Use these as ideas to adapt, never a scene to copy.
 
 ## Second look

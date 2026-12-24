@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2844,
-   "bytes": 15790389
+   "bytes": 15787851
   },
   "logo-and-identity/studies": {
    "files": 2269,
@@ -840,7 +840,7 @@
   },
   "website/craft": {
    "files": 1742,
-   "bytes": 11381674
+   "bytes": 11381923
   },
   "logo-and-identity/craft": {
    "files": 919,
@@ -912,7 +912,7 @@
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1244358
+   "bytes": 1244375
   },
   "logo-and-identity/review-bar": {
    "files": 208,
@@ -920,7 +920,7 @@
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1231733
+   "bytes": 1231750
   },
   "seo-geo/review-bar": {
    "files": 215,
@@ -928,11 +928,11 @@
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1278749
+   "bytes": 1278766
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1204572
+   "bytes": 1204589
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -944,7 +944,7 @@
   },
   "website/taste": {
    "files": 91,
-   "bytes": 282500
+   "bytes": 282626
   },
   "logo-and-identity/taste": {
    "files": 141,
@@ -32894,9 +32894,9 @@
     "cgi-vfx-review-bar.md": [
      "CGI and effects: the review bar, failures and gaps",
      "Verified: 2026-12-21",
-     "ebc3c9e3979277e3",
+     "db67baeef00addd6",
      "review-bar",
-     6581
+     6598
     ],
     "cgi-vfx-uae-briefs.md": [
      "Effects for UAE businesses: worked decisions",
@@ -42470,9 +42470,9 @@
       "finance-commodities-web3.md": [
        "Finance, commodities and Web3: the minimum website",
        "The owner's floor for this sector. No site of o...",
-       "ae8b9c3c1c0a7b45",
+       "cad977db1c704817",
        "studies",
-       11400
+       11404
       ],
       "food-beverage-culinary.md": [
        "Food, beverage and culinary: the minimum website",
@@ -42817,9 +42817,9 @@
       "artis-milky-way.md": [
        "ARTIS, from the Milky Way to a microbe",
        "and families. The site is an unofficial concept...",
-       "683c45b60d329edc",
+       "90997bf2f24dfe1a",
        "studies",
-       17014
+       17087
       ],
       "atlas-motion.md": [
        "Atlas (Instruments of Motion)",
@@ -42873,9 +42873,9 @@
       "casa-momo.md": [
        "Casa Momo",
        "film, warm photography, large type, one object...",
-       "06aa387049f08421",
+       "41b228fc9ad1624b",
        "studies",
-       11766
+       11802
       ],
       "cat-labs.md": [
        "Cat Labs",
@@ -42887,9 +42887,9 @@
       "chartogne-taillet.md": [
        "Chartogne-Taillet",
        "wine, history and contact pages",
-       "e424341a00f19d43",
+       "eb4177168e923436",
        "studies",
-       16050
+       16105
       ],
       "chef-masa.md": [
        "Chef Masa",
@@ -42922,9 +42922,9 @@
       "dior-dioriviera.md": [
        "Dioriviera (Christian Dior, collection world)",
        "NOT VISITED: the house's sites are barred to au...",
-       "036515767bdefc08",
+       "73f010162d1f28ee",
        "studies",
-       8458
+       8498
       ],
       "dior-rouge-dior.md": [
        "Rouge Dior (Christian Dior Parfums)",
@@ -42936,9 +42936,9 @@
       "esa-eclipse-trio.md": [
        "Eclipse Trio 2026-2028 (the ESA-backed outreach...",
        "support; the public, schools, teachers",
-       "881b1b2e0f1a2109",
+       "48e578888b771b0b",
        "studies",
-       8815
+       8906
       ],
       "estheet.md": [
        "Estheet",
@@ -42950,9 +42950,9 @@
       "everswap.md": [
        "EverSwap",
        "pools; liquidity providers, traders and borrowers",
-       "707aa3930a651ad4",
+       "3f5cbed6df9e9cf1",
        "studies",
-       13870
+       13907
       ],
       "explore-primland.md": [
        "Explore Primland",
@@ -42971,37 +42971,37 @@
       "floema.md": [
        "Floema",
        "and signage in recycled materials",
-       "21bc307e3cc731c9",
+       "a0be37a5816acd64",
        "studies",
-       16619
+       16610
       ],
       "forge-automotive.md": [
        "Forge Automotive",
        "(\"Powered by WRPD\"), both named in the menu",
-       "607b872c3346ae6c",
+       "dfe348009720982f",
        "studies",
-       20247
+       20340
       ],
       "general-fusion.md": [
        "General Fusion",
        "a 768-wide tablet",
-       "38adf21afbfcb69c",
+       "159e260e65fb406c",
        "studies",
-       12589
+       12664
       ],
       "good-meat.md": [
        "GOOD Meat",
        "Times below are seconds in the desktop recordin...",
-       "4c472a7f2e2cfc88",
+       "c9b863eb9aefa613",
        "studies",
-       14268
+       14282
       ],
       "google-cloud-healthcare.md": [
        "Google Cloud healthcare demos",
        "address listed on the award page, now redirects...",
-       "fdeca39afd13ba35",
+       "f93d7660aea806bd",
        "studies",
-       8460
+       8504
       ],
       "gucci-dive.md": [
        "Gucci Dive",
@@ -43104,23 +43104,23 @@
       "hubtown.md": [
        "Hubtown",
        "drawn city map of its projects, and ordinary co...",
-       "84257e10c61d1fff",
+       "4d06183b58b3ba26",
        "studies",
-       21440
+       21449
       ],
       "igloo-inc.md": [
        "Igloo Inc.",
        "OverpassIP); partners, investors and followers...",
-       "a7f0ce3e9706bc71",
+       "c093605323124d67",
        "studies",
-       17272
+       17295
       ],
       "index.md": [
        "Websites: studied library",
        "Live sites studied by eye on 2026-12-11, each f...",
-       "f86e4a4b69d69d87",
+       "97ce6d13419d6848",
        "studies",
-       18277
+       18340
       ],
       "ironflow.md": [
        "Ironflow",
@@ -43139,9 +43139,9 @@
       "kombu.md": [
        "Kombu",
        "frames a second; phone 390x844. Every sheet of...",
-       "25d40a5eda809db2",
+       "75ad9e78966a8713",
        "studies",
-       14040
+       14094
       ],
       "kpr.md": [
        "KPR",
@@ -43153,9 +43153,9 @@
       "kriss-ai.md": [
        "Kriss.ai",
        "3D clinic whose rooms are the product's uses",
-       "22ec104870dbe602",
+       "02aae9b12e74f721",
        "studies",
-       13513
+       13528
       ],
       "kvart-cafe.md": [
        "Kvart café",
@@ -43167,9 +43167,9 @@
       "landonorris.md": [
        "Lando Norris",
        "3D helmet, three inner pages and a store elsewhere",
-       "2969d6b5402529a6",
+       "2f550bec2c49c870",
        "studies",
-       21377
+       21395
       ],
       "lexis-world.md": [
        "Lexi's World",
@@ -43181,9 +43181,9 @@
       "lightship.md": [
        "Lightship",
        "(award pages; the maker does not say)",
-       "f1970ef35e1a42c6",
+       "0cb6b1fafb729f6f",
        "studies",
-       21255
+       21298
       ],
       "likuid-studio.md": [
        "Likuid Studio",
@@ -43223,23 +43223,23 @@
       "moncler-mondogenius.md": [
        "Moncler Mondogenius (nearest project found for...",
        "SEEN FROM THE MAKER'S FILMS ONLY. This is NOT a...",
-       "9ca1c60d66052411",
+       "c7104078bede9a67",
        "studies",
-       6473
+       6513
       ],
       "monet-100.md": [
        "100 Years Without Monet",
        "views, a catalogue of all works",
-       "cb889a77e60c937f",
+       "8dfd70227b9fd08a",
        "studies",
-       20975
+       21018
       ],
       "montfort.md": [
        "Montfort",
        "counterparties, banks, partners and recruits",
-       "3cbf1e932e60bcc1",
+       "f28f8c71e0e20899",
        "studies",
-       24252
+       24291
       ],
       "motive-one.md": [
        "Motive",
@@ -43251,9 +43251,9 @@
       "navigate.md": [
        "Navigate",
        "Site of the Day 16 April 2025",
-       "ceabb00d8626b05e",
+       "95f3a1fa3bbe6e34",
        "studies",
-       7477
+       7544
       ],
       "nether.md": [
        "Nether Inc.",
@@ -43272,16 +43272,16 @@
       "on-energy.md": [
        "ON.energy",
        "units for AI data centres",
-       "40810be3fdf859f2",
+       "81120b38be89155c",
        "studies",
-       26644
+       26685
       ],
       "one-grain.md": [
        "One Grain",
        "from rock to city; the general public and schools",
-       "65d31a88607d73c3",
+       "6a65c48571906ad0",
        "taste",
-       2711
+       2772
       ],
       "oryzo.md": [
        "Oryzo AI",
@@ -43293,23 +43293,23 @@
       "pebble.md": [
        "Pebble",
        "phone (520 x 1126 recorded), tablet (1024 x 136...",
-       "8920748cb9e7ec96",
+       "90ec00ab1d0b92ec",
        "studies",
-       17562
+       17613
       ],
       "pendereckis-garden.md": [
        "Penderecki's Garden",
        "Times are seconds in the desktop recording (172...",
-       "f7e680bbfd89b96d",
+       "c869d35fa642bfc8",
        "studies",
-       16045
+       16122
       ],
       "polestar.md": [
        "Polestar",
        "https://www.polestar.com/global/concept-cars/ a...",
-       "aa43c7754a777922",
+       "4c35363a9dc32530",
        "studies",
-       24506
+       24554
       ],
       "rasa-mantle.md": [
        "Rasa Orchestrator",
@@ -43321,9 +43321,9 @@
       "rivian.md": [
        "Rivian",
        "says (the maker's name is the list's)",
-       "ba180772389c4e2e",
+       "313a1c301e0705ad",
        "studies",
-       18165
+       18196
       ],
       "rspca-animal-futures.md": [
        "RSPCA, Animal Futures",
@@ -43349,16 +43349,16 @@
       "sea-shepherd-no-fishing-net.md": [
        "Sea Shepherd, no-fishing.net",
        "case page (makemepulse.com/case-study/no-fishin...",
-       "2518574e4320d68c",
+       "de916f96dc46027b",
        "studies",
-       16574
+       16621
       ],
       "seed.md": [
        "Seed",
        "who read the science before they buy",
-       "61c1ba37677cf0a9",
+       "73e20adc37dafdb3",
        "studies",
-       17194
+       17220
       ],
       "shaky.md": [
        "Shaky Lab",
@@ -43370,16 +43370,16 @@
       "siena-film.md": [
        "Siena Film Foundation",
        "partners, viewers",
-       "efa46d2b07ae5936",
+       "aab77543584957d6",
        "studies",
-       14474
+       14508
       ],
       "simetra-bio.md": [
        "Simetra Biosciences",
        "investors and pharma partners",
-       "9bf7bfd89b78fcae",
+       "ef1ae3b3e20276f2",
        "taste",
-       3052
+       3117
       ],
       "slx-management.md": [
        "SLX Management",
@@ -43391,9 +43391,9 @@
       "springs.md": [
        "Springs",
        "NOT VISITED: the site's robots file bars all au...",
-       "339a81e157eb9923",
+       "30b89f8d050d3d6a",
        "studies",
-       12561
+       12543
       ],
       "stanza27.md": [
        "Stanza27: A Developer's Odyssey",
@@ -43405,16 +43405,16 @@
       "star-atlas.md": [
        "Star Atlas",
        "a separate scroll flight in 3D (the \"Experien...",
-       "8bd1eb9c3e1b2eef",
+       "e9374fe1a8746424",
        "studies",
-       19196
+       19242
       ],
       "terminal-industries.md": [
        "Terminal Industries",
        "plain sales page",
-       "6e922b478ce3a191",
+       "dbe26c9e44fda10d",
        "studies",
-       12755
+       12799
       ],
       "the-great-harvest.md": [
        "The Great Harvest (La Grande Récolte)",
@@ -43426,9 +43426,9 @@
       "tracing-art.md": [
        "Tracing Art",
        "set in depth, ending in a moving map of thousan...",
-       "cd91169390d83e50",
+       "70b9c62944a315c5",
        "studies",
-       12489
+       12507
       ],
       "umami-land.md": [
        "Umami Land (studied from films, not visited)",
@@ -43517,16 +43517,16 @@
       "zentry.md": [
        "Zentry",
        "token holders, investors and partners",
-       "7821bf18264dd122",
+       "f14b08b6e5fbba38",
        "studies",
-       18274
+       18276
       ],
       "zettajoule.md": [
        "ZettaJoule",
        "hydrogen; industrial buyers, investors, recruits",
-       "043ec9adb5600b77",
+       "5222e411d9ce30ef",
        "studies",
-       17566
+       17603
       ]
      }
     },
@@ -45469,9 +45469,9 @@
      "award-techniques.md": [
       "Award-level techniques, with open tools and a t...",
       "Use to plan or build a site that must reach the...",
-      "9d45b034970fcebd",
+      "d598671c3e4d462f",
       "craft",
-      14665
+      14714
      ],
      "brand-and-art-direction.md": [
       "Brand stewardship and art direction",
@@ -45672,9 +45672,9 @@
      "scene-craft-techniques.md": [
       "Live scene craft: the techniques behind award-l...",
       "Use when the owner or a client asks for a live...",
-      "a2d945d7d3c32ad6",
+      "66771e5f5d23f2de",
       "craft",
-      7350
+      7373
      ],
      "scene-fallbacks-and-rtl.md": [
       "Scene fallbacks, reduced motion, and Arabic in...",
@@ -45962,11 +45962,11 @@
        7189
       ],
       "cap-gpgpu-assemble.md": [
-       "Assemble a lit picture from particles on scroll",
-       "Verified: 2026-12-14",
-       "a916da12d559d71a",
+       "Particles leaving a real picture",
+       "Verified: 2026-12-24",
+       "e12417138ddb82be",
        "studies",
-       5260
+       1326
       ],
       "cap-gpgpu-field.md": [
        "Instanced field: 10k+ lit objects with a spring...",
@@ -45978,9 +45978,9 @@
       "cap-gpgpu.md": [
        "GPU particles: FBO state, curl noise, morph tar...",
        "Verified: 2026-12-14",
-       "254a4616f8c39521",
+       "05d2d8a9a2810aa7",
        "studies",
-       8216
+       7922
       ],
       "cap-imagery.md": [
        "Art-directed imagery: generated photographs, gr...",
@@ -46041,9 +46041,9 @@
       "cap-shaders.md": [
        "Custom GLSL shaders: gradient, liquid, fluid, g...",
        "Verified: 2026-12-14",
-       "cf9b796f6de22a67",
+       "76a29e2552711d27",
        "studies",
-       10557
+       10794
       ],
       "cap-transitions-routers.md": [
        "Page transitions: code patterns for the four ro...",
@@ -46083,9 +46083,9 @@
       "index.md": [
        "Craft: layout, type and motion recipes",
        "Verified: 2026-12-15",
-       "e31b6af68950a7c9",
+       "6090392e8b2d4ec0",
        "studies",
-       7788
+       7790
       ],
       "layout-beats.md": [
        "Beat sheet: nine section archetypes and how to...",
@@ -47719,10 +47719,10 @@
       ],
       "README.md": [
        "Particle morph starter",
-       "Tens of thousands of points that morph between...",
-       "90c849ca983b2614",
+       "Tens of thousands of points that gather into a...",
+       "b4c5c682413f9bce",
        "craft",
-       597
+       633
       ]
      },
      "cap-perf-starter": {
@@ -48223,9 +48223,9 @@
     "master-guide-2.md": [
      "The master guide (part 2: layout, motion, loadi...",
      "Verified: 2026-12-14",
-     "2b5be052ffff78bd",
+     "f4d63de4068b8f5b",
      "craft",
-     10665
+     10806
     ],
     "master-guide-3.md": [
      "The master guide (part 3: copy, light, wayfindi...",

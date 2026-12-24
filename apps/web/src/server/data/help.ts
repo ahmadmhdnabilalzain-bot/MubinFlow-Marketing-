@@ -6,14 +6,12 @@ import { no, seatFor, yes, type Result } from "./common";
 
 type Help = typeof import("../help");
 
-/** Opens a ticket from the widget; says whether it offers the
- * assisted path. */
+/** Opens a ticket from the widget. */
 export async function helpRaise(seat: Seat, client: string,
-  f: FormData): Promise<Result<{ offers: "assisted-path" | null }>> {
+  f: FormData): Promise<Result<object>> {
   const s = await seatFor(seat, client, ["client-owner", "client-member"]);
   if (!s.ok) return s;
   const r = await (await loadServer<Help>("help.ts")).raiseHelp(s.value,
     client, f);
-  // LEDGER 4rz: nothing offers to sign in for the client
-  return r.ok ? yes({ offers: null }) : no(r.code, r.message);
+  return r.ok ? yes({}) : no(r.code, r.message);
 }
