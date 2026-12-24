@@ -25,7 +25,7 @@ touched a real visitor; the pages were local test pages.
 import { onLCP, onINP, onCLS }
   from '/nm/web-vitals/dist/web-vitals.attribution.js';
 const out = { rung: document.documentElement.dataset.tier, m: {},
-  loaf: [] };
+  loaf: [], taps: [] };
 const keep = (m) => { const a = m.attribution || {};
   out.m[m.name] = { v: Math.round(m.value * 1000) / 1000, r: m.rating,
     el: a.interactionTarget || a.target || a.largestShiftTarget,

@@ -65,7 +65,8 @@ scene rung, a beacon and a launch record.
    font, text in the scene drawn after the face loads, option names in
    both languages from the same data. Done when the Arabic page passes
    every check the English page passes.
-10. **Run the checks** (gate below) on the real phone and on emulated
+10. **Run the checks** (gate below) on a real phone where one is held,
+    else a throttled profile labelled "not a phone", and on the emulated
     low tier; record each in the `qa-report`.
 11. **Launch** behind the usual [staging and
     rollback](../../frameworks/staging-and-rollback.md); keep the previous page
@@ -81,13 +82,13 @@ All must hold; write the evidence beside each:
 - Poster rung: LCP 2.5 s or less at the 75th percentile in the field;
   layout shift 0.1 or less; every option, price and link in HTML.
 - Scene rung: INP 200 ms or less at the 75th percentile; median frame
-  time under 33 ms on the target phone; no `webglcontextlost` in a
-  ten-minute session; draw calls, triangles and texture MB inside the
-  tier row.
+  time under 33 ms on the target phone (or that profile); no
+  `webglcontextlost` in a ten-minute session; draw calls, triangles
+  and texture MB inside the tier row.
 - The rich-site rules (read `scripts/rich-site-check.mjs`) hold on
   every template, and on the scene manifest for each tier.
 - Keyboard only completes a quote request; reduced motion shows no
-  easing; a real screen reader pass is done or marked "not run".
+  easing; the screen reader line reads "not run".
 - Raw HTML of each URL names the product, the price from, the city and
   the call to action; JSON-LD parses and matches the page.
 - Both languages pass the same list.

@@ -64,10 +64,9 @@ Line numbers are those of the text as read.
 - skills/web-developer/library/m13/example-showroom-ar.md:24: said a paid AR
   service needs the managing-director; now the owner, since it is a new paid
   service.
--
-  skills/web-developer/library/m13/playbook-interactive-feature-to-handoff.md:44-45:
-  said name paid tools as settled by the managing-director; now needs the
-  owner.
+- skills/web-developer/library/m13/playbook-interactive-feature-to-handoff.md
+  lines 44-45: said name paid tools as settled by the
+  managing-director; now needs the owner.
 - skills/web-developer/library/m13/technique-choice.md:11: said a brand site
   starts at the top rung; now it has depth by one of live 3D, film or 3D
   made in advance (5bb).
@@ -77,3 +76,23 @@ Line numbers are those of the text as read.
   still is only the fallback; now film or a sequence are equal picks.
 - skills/web-developer/library/m13/technique-choice.md:65: said Unicorn paid
   tiers need the managing-director; now the owner.
+
+## Rich sites
+
+- skills/web-developer/library/rich/accessibility-3d-motion.md:163-165: said
+  to run a screen-reader pass where one is available; none exists here, so
+  it is recorded as not run.
+- skills/web-developer/library/rich/field-measurement.md:28: the beacon
+  object lacked the taps array that the later tap snippet pushes to; added.
+- skills/web-developer/library/rich/playbook-3d-configurator.md:68-69: said
+  run checks on the real phone; now one where held, else a labelled
+  throttled profile.
+- skills/web-developer/library/rich/playbook-3d-configurator.md:84: the gate
+  needed a target phone; now also accepts that profile.
+- skills/web-developer/library/rich/playbook-3d-configurator.md:90: said a
+  real screen-reader pass is done; now recorded as not run.
+- skills/web-developer/library/rich/playbook-scroll-story.md:41: a brand
+  story could ship with no depth; now one of live 3D, film or 3D made in
+  advance (5bb).
+- skills/web-developer/library/rich/playbook-scroll-story.md:95: the trace
+  needed a target phone; now a labelled profile when none is held.
