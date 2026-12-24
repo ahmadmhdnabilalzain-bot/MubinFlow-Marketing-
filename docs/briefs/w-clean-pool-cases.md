@@ -100,6 +100,9 @@ list of sites.
 
 ## Checks and report
 
+Checks per case: your sheets looked at, the tool's check, line length.
+Never the whole test suite.
+
 `node tools/check-lines.mjs`, `node tools/clean-pool-pictures.mjs check`,
 your tests. Branch `claude/w-clean-pool-<lane>`; push only there, often, no
 pull request. Report by send_message to
