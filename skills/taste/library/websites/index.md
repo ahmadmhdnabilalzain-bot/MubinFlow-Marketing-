@@ -276,3 +276,36 @@ heaviest 3D scenes under-represented; phones show layout, not touch.
 Each study's "Suits and does not suit" section says what the
 reference fits. They are ideas, not standards; check weight and
 contrast on a phone before borrowing.
+
+## Sector bar references
+
+Studied for the sector bar (org/sector-bar.json):
+
+[anduril](anduril.md), [anima-wellness](anima-wellness.md),
+[artis-milky-way](artis-milky-way.md), [autopilot](autopilot.md), [bbf](bbf.md),
+[bennos-light](bennos-light.md),
+[cartier-le-choeur-des-pierres](cartier-le-choeur-des-pierres.md),
+[cartier-watches-and-wonders](cartier-watches-and-wonders.md),
+[casa-momo](casa-momo.md), [chartogne-taillet](chartogne-taillet.md),
+[dior-dioriviera](dior-dioriviera.md), [dior-rouge-dior](dior-rouge-dior.md),
+[esa-eclipse-trio](esa-eclipse-trio.md), [everswap](everswap.md),
+[explore-primland](explore-primland.md), [floema](floema.md),
+[forge-automotive](forge-automotive.md), [general-fusion](general-fusion.md),
+[good-meat](good-meat.md),
+[google-cloud-healthcare](google-cloud-healthcare.md),
+[gucci-dive](gucci-dive.md), [hanwha-ocean](hanwha-ocean.md),
+[hubtown](hubtown.md), [kombu](kombu.md), [kpr](kpr.md),
+[kriss-ai](kriss-ai.md), [landonorris](landonorris.md),
+[lightship](lightship.md), [m2-clinic](m2-clinic.md),
+[messenger-abeto](messenger-abeto.md),
+[moncler-mondogenius](moncler-mondogenius.md), [montfort](montfort.md),
+[navigate](navigate.md), [on-energy](on-energy.md), [oryzo](oryzo.md),
+[pebble](pebble.md), [pendereckis-garden](pendereckis-garden.md),
+[polestar](polestar.md), [rivian](rivian.md),
+[rspca-animal-futures](rspca-animal-futures.md),
+[santioni-spirits](santioni-spirits.md),
+[sea-shepherd-no-fishing-net](sea-shepherd-no-fishing-net.md), [seed](seed.md),
+[siena-film](siena-film.md), [springs](springs.md), [star-atlas](star-atlas.md),
+[terminal-industries](terminal-industries.md), [tracing-art](tracing-art.md),
+[umami-land](umami-land.md), [vibrant-wellness](vibrant-wellness.md),
+[zentry](zentry.md), [zettajoule](zettajoule.md).

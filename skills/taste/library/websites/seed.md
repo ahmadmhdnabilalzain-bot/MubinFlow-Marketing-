@@ -122,6 +122,7 @@ section marks and labels. Measured on the letters at 1280 x 720: hero
 headline about 31 px (cap height 22 px, line 35 px), three lines; the
 line under it about 11 px (line 13 px); footnote marks smaller. Claims
 carry superscript marks. The footer words are a custom soft display form.
+[judgment]
 
 ## 8. Layout
 
@@ -242,7 +243,7 @@ a free travel vial and two bundle offers; a quiz and a pop-up trade a
 discount for attention or an email. On the return visit the product page
 showed $37.50 beside a struck $49.99 and a first-month code line, and the
 cart applied the code by itself. Two presses from the hero to the cart
-(shop link, then start). Checkout was not opened; nothing was sent.
+(shop link, then start). Checkout was not opened; nothing was sent. [judgment]
 
 ## 17. Phone
 

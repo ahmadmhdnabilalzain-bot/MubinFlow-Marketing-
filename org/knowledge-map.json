@@ -13902,6 +13902,22 @@
      "segment": "studies"
     }
    }
+  },
+  {
+   "match": "skills/taste/SKILL.md",
+   "services": [
+    "website",
+    "logo-and-identity",
+    "social-content",
+    "seo-geo",
+    "social-campaigns",
+    "ugc-photo-video"
+   ],
+   "in": {
+    "website": {
+     "segment": "studies"
+    }
+   }
   }
  ]
 }

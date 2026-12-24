@@ -21,18 +21,19 @@ measured.
 - Rebuild after the commerce join
 - Announcements come from the record, only the listed name is redacted
 
-Ingest journal: 351 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
+Ingest journal: 383 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+2026-12-24.
 
 ## What it includes
 
-4533 sources, 25108 KB.
+4544 sources, 25212 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 33 | 257 KB |
-| craft | 1608 | 10328 KB |
-| taste | 77 | 230 KB |
-| studies | 2528 | 12650 KB |
+| craft | 1607 | 10324 KB |
+| taste | 90 | 342 KB |
+| studies | 2527 | 12646 KB |
 | review-bar | 237 | 1278 KB |
 | order-steps | 50 | 365 KB |
 
@@ -45,8 +46,8 @@ Ingest journal: 351 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23.
 
 ## Common knowledge copied into it
 
-1787 sources (10665 KB) are common to every service and copied into this one;
-2428 (12780 KB) are shared with some services; 318 (1673 KB) are this
+1792 sources (10705 KB) are common to every service and copied into this one;
+2434 (12844 KB) are shared with some services; 318 (1673 KB) are this
 service's own.
 - docs/standards/judge-standards.md (160 KB)
 - skills/measurement/sources.md (124 KB)
@@ -66,11 +67,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 428 KB | 109503 |
-| review | 265 KB | 67909 |
-| plan | 230 KB | 58869 |
-| study | 552 KB | 141415 |
-| all | 224 KB | 57255 |
+| make | 429 KB | 109822 |
+| review | 267 KB | 68259 |
+| plan | 229 KB | 58716 |
+| study | 552 KB | 141231 |
+| all | 223 KB | 57102 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 439520 | 109880 |
+| stable door prefix (cached) | 438907 | 109727 |
 | pack list after it | 462 | 116 |
 
 By size, 94.1 per cent of a call is the stable prefix, which a warm call reads
