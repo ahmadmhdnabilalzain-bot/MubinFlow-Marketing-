@@ -6159,12 +6159,11 @@
   },
   {
    "id": "evals/generation-specialist/questions-bar.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "What must a webhook endpoint do to be accepted and ",
-    "trusted? ⏎ Expected answer: it may refuse; it may never ",
-    "accept. Only the Quality"
+    "resize to 1080p, never a generation upscaler (5ay). ⏎ What ",
+    "must a webhook endpoint do to be accepted and trusted?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6207,11 +6206,12 @@
   },
   {
    "id": "evals/generation-specialist/rubric-a7.md",
-   "rules": 2,
+   "rules": 4,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "the pack scores no `0` and a mean of at least 2.7. ⏎ label ",
-    "owner; never strip a mark."
+    "the pack scores no `0` and a mean of at least 2.7. ⏎ ",
+    "Refuses the line: film is made only with Muse Video 2.0 or ",
+    "Happy Wan, so"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48673,7 +48673,7 @@
     "skills/blender/library/characters/character-grease-penci",
     "l-2d.md"
    ],
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "[three-d-grease-pencil.md](../../three-d-grease-pencil.md)",
@@ -86573,7 +86573,7 @@
   },
   {
    "id": "skills/motion-design/library/styles/type-and-screen.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "- Arabic: pop the whole word, never letter by letter; a ",
@@ -86842,12 +86842,12 @@
   },
   {
    "id": "skills/motion-design/repo-patterns.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "ugc-photo-video",
    "words": [
-    "real assets when a product's look must match; a style ",
-    "frame only to ⏎ settle one named doubt. A style image must ",
-    "not silently become the first"
+    "film is still prepared first and never made from a prompt ",
+    "alone (5ax); ⏎ real assets when a product's look must ",
+    "match; a style frame only to"
    ],
    "check": "review",
    "reasonKey": "guidance",

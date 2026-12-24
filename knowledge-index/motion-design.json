@@ -700,21 +700,21 @@
   ]},
   {"file":
    "repo-patterns.md",
-   "hash":"e126f2beb5",
+   "hash":"254a27c30d",
    "tags":[
-   "film","frame","shots","page","generated","scroll","text","product"
+   "film","frame","shots","page","generated","prompts","scroll","text"
   ],"sections":[
    [1,1,"Repository patterns: generated film looks, scroll sites…"],
    [13,2,"1. The ten looks and how to adapt one"],
-   [45,2,"2. Shot map and the meaning test"],
-   [61,2,"3. Review against the brief"],
-   [80,2,"4. Fast versus smooth, storyboard sheet, code motion"],
-   [99,2,"5. Scroll-driven pages"],
-   [148,2,"6. One technique per page"],
-   [164,2,"7. Gated film production"],
-   [194,2,"8. Ad craft notes from prompt packs"],
-   [209,2,"What to leave"],
-   [220,2,"Choosing"]
+   [46,2,"2. Shot map and the meaning test"],
+   [62,2,"3. Review against the brief"],
+   [81,2,"4. Fast versus smooth, storyboard sheet, code motion"],
+   [100,2,"5. Scroll-driven pages"],
+   [149,2,"6. One technique per page"],
+   [165,2,"7. Gated film production"],
+   [195,2,"8. Ad craft notes from prompt packs"],
+   [210,2,"What to leave"],
+   [221,2,"Choosing"]
   ]},
   {"file":
    "restraint.md",
@@ -1613,7 +1613,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"fb51b38b91",
+   "hash":"a6201874f9",
    "tags":[
    "type","line","screen","type-and-screen","flat","information","paper",
    "depth"
@@ -1636,18 +1636,19 @@
   ]},
   {"file":
    "type-and-screen.md",
-   "hash":"b90fd72f4d",
+   "hash":"de2fd59bcc",
    "tags":[
-   "judgment","s50001","arabic","frames","line","build","fits","faults"
+   "judgment","s50001","arabic","frames","line","build","fits",
+   "lettering"
   ],"sections":[
    [1,1,"Styles: type, screens and eras"],
    [10,2,"Reaction captions"],
    [26,2,"Sticker explainer"],
    [43,2,"Retro neon"],
-   [61,2,"Pixel art"],
-   [76,2,"Interface overlay"],
-   [93,2,"Dark keynote"],
-   [108,2,"Swiss type grid"]
+   [64,2,"Pixel art"],
+   [79,2,"Interface overlay"],
+   [96,2,"Dark keynote"],
+   [111,2,"Swiss type grid"]
   ]}
  ]}
 ]}

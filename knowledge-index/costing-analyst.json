@@ -858,9 +858,9 @@
   ]},
   {"file":
    "example-surf-club-film.md",
-   "hash":"701e52769a",
+   "hash":"c44d531794",
    "tags":[
-   "talent","shoot","club's","dollars","film","licence","lines","music"
+   "talent","shoot","dollars","film","lines","music","printed","aerial"
   ],"sections":[
    [1,1,"Worked example: a shoot and licences for Marina Surf Cl…"],
    [10,2,"Brief"],
@@ -962,9 +962,10 @@
   ]},
   {"file":
    "stock-and-font-licence-costing.md",
-   "hash":"bb19f8429e",
+   "hash":"2e113bad28",
    "tags":[
-   "licence","font","rules","stock","client","extended","fits","needs"
+   "licence","font","rules","stock","client","client's","extended",
+   "needs"
   ],"sections":[
    [1,1,"Stock and font licence costing"],
    [5,2,"When to use, and when not"],

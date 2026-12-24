@@ -445,9 +445,9 @@
   ]},
   {"file":
    "licensed-element-log.md",
-   "hash":"48a20e971b",
+   "hash":"ce0f3bb515",
    "tags":[
-   "element","term","licence","generated","media","used","cinema",
+   "element","term","generated","simulated","used","licence","media",
    "record"
   ],"sections":[
    [1,1,"Framework: the licensed-element log"],
@@ -455,8 +455,8 @@
    [14,2,"Rules"],
    [35,2,"The form"],
    [56,2,"Choosing"],
-   [69,2,"Checks"],
-   [79,2,"Failure modes"]
+   [68,2,"Checks"],
+   [78,2,"Failure modes"]
   ]},
   {"file":
    "light-shadow-reflection.md",

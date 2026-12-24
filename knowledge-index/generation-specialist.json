@@ -1179,9 +1179,9 @@
   ]},
   {"file":
    "batch-variants-and-localisation.md",
-   "hash":"8d0100c9fb",
+   "hash":"063dc2a50d",
    "tags":[
-   "variants","arabic","anchor","accepted","ratio","assets","crop",
+   "variants","anchor","arabic","accepted","ratio","assets","crop",
    "first"
   ],"sections":[
    [1,1,"Playbook: variants, resizes and Arabic and English vers…"],

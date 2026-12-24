@@ -824,43 +824,43 @@
  "segments": {
   "website/studies": {
    "files": 2822,
-   "bytes": 15637597
+   "bytes": 15637645
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11194284
+   "bytes": 11194294
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12873141
+   "bytes": 12873189
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13836727
+   "bytes": 13836775
   },
   "website/craft": {
    "files": 1723,
-   "bytes": 11248023
+   "bytes": 11248270
   },
   "logo-and-identity/craft": {
    "files": 899,
-   "bytes": 6121904
+   "bytes": 6122065
   },
   "social-content/craft": {
    "files": 1595,
-   "bytes": 10502097
+   "bytes": 10502344
   },
   "seo-geo/craft": {
    "files": 944,
-   "bytes": 6562229
+   "bytes": 6562390
   },
   "social-campaigns/craft": {
    "files": 1692,
-   "bytes": 11147919
+   "bytes": 11148166
   },
   "ugc-photo-video/craft": {
    "files": 1494,
-   "bytes": 10145737
+   "bytes": 10145984
   },
   "website/order-steps": {
    "files": 61,
@@ -872,7 +872,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 381361
+   "bytes": 381463
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5424277
+   "bytes": 5424325
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4487534
+   "bytes": 4487544
   },
   "social-content/rules": {
    "files": 32,
@@ -14260,9 +14260,9 @@
       "character-grease-pencil-2d.md": [
        "Characters: 2D animation and 2D in a 3D scene",
        "Read: 2026-12-13 from the Blender 5.3 manual; r...",
-       "6bfb06a64f8bef75",
+       "ae7d8281cb6926dd",
        "studies",
-       8533
+       8572
       ],
       "character-hair-cloth-crowds.md": [
        "Characters: hair, fur, cloth and crowds",
@@ -14402,9 +14402,9 @@
       "playbook-shooter-style.md": [
        "Playbook: shooter-style action film, brief to F...",
        "Verified: 2026-12-14 (read in full; FFmpeg 6.1....",
-       "7770e2c2a36ea5ab",
+       "b64aa24b202a4f09",
        "studies",
-       5596
+       5595
       ],
       "repos-vehicles-action.md": [
        "Open repositories, add-ons and free assets: veh...",
@@ -18241,9 +18241,9 @@
      "licensed-element-log.md": [
       "Framework: the licensed-element log",
       "Verified: 2026-12-11",
-      "1f1de2985376ae2b",
+      "0a733c127274ebd3",
       "craft",
-      3203
+      3169
      ],
      "light-shadow-reflection.md": [
       "Light, shadow and reflection",
@@ -20195,7 +20195,7 @@
       "example-surf-club-film.md": [
        "Worked example: a shoot and licences for Marina...",
        "Fictional client. Follows the [shoot playbook](",
-       "1cc91d4c67fb718e",
+       "78585b20618fd8e9",
        "studies",
        1737
       ],
@@ -20251,9 +20251,9 @@
       "stock-and-font-licence-costing.md": [
        "Stock and font licence costing",
        "Verified: 2026-12-13",
-       "40aa65bd34f6e242",
+       "15b29c25275e877f",
        "studies",
-       2846
+       2856
       ],
       "talent-usage-and-buyouts.md": [
        "Talent, usage and buy-outs",
@@ -26708,9 +26708,9 @@
      "batch-variants-and-localisation.md": [
       "Playbook: variants, resizes and Arabic and Engl...",
       "Verified: 2026-12-10",
-      "46c068edbe3cc8c2",
+      "f1b2113469b8fec4",
       "craft",
-      4980
+      5024
      ],
      "blender-scene-then-render.md": [
       "Playbook: Blender builds the scene, the picture...",
@@ -33362,9 +33362,9 @@
       "index.md": [
        "Which style",
        "Read when a client asks for a different look, o...",
-       "fd2dc8d39edaaf82",
+       "96262db57bad02b8",
        "craft",
-       2879
+       2892
       ],
       "information.md": [
        "Styles: information",
@@ -33376,9 +33376,9 @@
       "type-and-screen.md": [
        "Styles: type, screens and eras",
        "Read when words, an interface or a period look...",
-       "f01bf28aa1f30699",
+       "ac0e020192b139d4",
        "craft",
-       5795
+       5943
       ]
      }
     },
@@ -33497,9 +33497,9 @@
     "repo-patterns.md": [
      "Repository patterns: generated film looks, scro...",
      "Verified: 2026-12-10, from repository files, in...",
-     "df7ffc782ff9ea32",
+     "53db9731a02c8bd4",
      "craft",
-     13425
+     13501
     ],
     "restraint.md": [
      "Restraint: what not to animate, and motion levels",
@@ -40176,9 +40176,9 @@
      "briefing-hard-cases.md": [
       "Briefing: the odd asks, and how to be ready for...",
       "Verified: 2026-12-20",
-      "b4c71d6258440ee2",
+      "688476ce09fb36eb",
       "order-steps",
-      12920
+      13022
      ],
      "carousel-and-thumbnail-brief.md": [
       "Playbook: brief and judge carousels, statics an...",

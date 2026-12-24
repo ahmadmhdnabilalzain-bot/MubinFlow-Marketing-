@@ -78,8 +78,9 @@ A static sticker is 120,000 bytes at 512 x 512. What does the script
 return, and what do you cut first for an animated one?
 
 Expected answer: Exit 1 with 'over 100 KB' for static; for animated cut frames
-or colours before cutting size, keeping a 1 to 2 second loop at 30 new frames a second
-[judgment]. File: `scripts/asset-spec-check.mjs`, `library/f1/stickers.md`
+or colours before cutting size, keeping a 1 to 2 second loop at 30 new frames
+a second [judgment].
+File: `scripts/asset-spec-check.mjs`, `library/f1/stickers.md`
 
 ### Q31 (selection)
 A clinic wants three doctor portraits for a booking page; the room had mixed
