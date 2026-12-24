@@ -19,8 +19,10 @@ test('the shipped records have no fault', () => {
 });
 
 test('an allowed model with no record and no reason fails', () => {
-  assert.match(mutate((a) => { delete a.pending.flux_3_1; }).join(),
-    /flux_3_1: no coverage record/);
+  assert.match(mutate((a) => {
+    delete a.pending.flux_3_1;
+    a.records = a.records.filter((r) => r.model !== 'flux_3_1');
+  }).join(), /flux_3_1: no coverage record/);
   assert.match(mutate((a) => { a.pending.happy_wan = 'x'; }).join(),
     /happy_wan: listed as pending but has a record/);
 });

@@ -23,12 +23,12 @@ const MODELS = [
 ];
 const records = loadRecords();
 
-async function calls({ model, title }, out) {
+async function calls({ model, title, kind = 'film', edit }, out) {
   const guide = records.find((r) => r.model === model).guide.map((g) => ({ g,
     text: fs.readFileSync(`${ROOT}/${g}`, 'utf8').trim() }));
   const log = [];
   await generate(job({ premakeConfig: openGate(), madeBy: 'gateway',
-    kind: 'film', model }), { config: config(false),
+    kind, model, edit }), { config: config(false),
     model: fakeModel({}, log), render: fakeRender() });
   for (const c of log) {
     out.push(`== call: ${c.step}, ${c.task.length} characters`);
@@ -67,6 +67,36 @@ for (const m of MODELS) {
     assert.equal(log.length, 3);
     assert.doesNotMatch(out.join('\n'), /: NO$/m);
     assert.equal(request(m, out).fields.audio, m.sound.audio);
+    const dir = process.env.GUIDE_PROOF_OUT;
+    if (dir) fs.writeFileSync(`${dir}/${m.file}`, `${out.join('\n')}\n`);
+  });
+}
+
+const PICTURES = [
+  { model: 'muse_image_2', title: '# Muse Image 2 (Meta)',
+    file: 'guide-calls-muse-image-2.txt' },
+  { model: 'flux_3_1', title: '# Flux 3.1 Image (Black Forest Labs)',
+    file: 'guide-calls-flux-3-1.txt' },
+];
+
+for (const m of PICTURES) {
+  test(`5aw: the whole guide reaches every call of ${m.model}`, async () => {
+    const out = [];
+    const log = await calls({ ...m, kind: 'picture' }, out);
+    out.push('== the same job as an edit');
+    const edit = await calls({ ...m, kind: 'picture', edit: true }, out);
+    assert.equal(log.length, 3);
+    assert.equal(edit.length, 3);
+    assert.doesNotMatch(out.join('\n'), /: NO$/m);
+    assert.ok(edit[0].task.includes(m.title));
+    for (const [fn, extra] of [['generate', {}],
+      ['edit', { image_urls: ['https://example.com/a.png'] }]]) {
+      const op = planFalOp(m.model, fn, { prompt: 'A baker in a white apron',
+        aspect_ratio: '4:5', ...extra },
+      { check: { notes: [], sections: [] }, uploads: [] });
+      assert.notEqual(op.ok, false, JSON.stringify(op));
+      out.push(`== fal plan ${JSON.stringify(op)}`);
+    }
     const dir = process.env.GUIDE_PROOF_OUT;
     if (dir) fs.writeFileSync(`${dir}/${m.file}`, `${out.join('\n')}\n`);
   });
