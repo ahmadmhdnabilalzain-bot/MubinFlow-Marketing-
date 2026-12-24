@@ -83,3 +83,24 @@
 - skills/film-editor/playbooks/ai-assisted-post.md line 7: "An smart tool" was
   broken English left by the smart-for-AI change.
 - skills/film-editor/playbooks/ai-assisted-post.md line 89: same fault.
+- skills/film-editor/playbooks/ai-assisted-post.md line 57: said the C2PA text
+  was not read; the pack has since read it.
+- skills/film-editor/playbooks/captions-by-shape.md line 125: pointed to a
+  cause "below" that stands above.
+- skills/film-editor/playbooks/change-after-lock.md line 45: 4qy was quoted as
+  "no new orders"; it says no change orders.
+- skills/film-editor/playbooks/cut-to-voice-and-music.md line 102: offered a
+  voice change on a finished face; speech is made in the shot or is off-screen
+  (lead ruling).
+- skills/film-editor/playbooks/fix-a-live-film.md line 21: linked a heading
+  that does not exist and told the editor to price it.
+- skills/film-editor/playbooks/hand-over-to-a-person.md line 27: promised
+  markers and colour; our FCPXML writes no markers and carries a grade only as
+  metadata.
+- skills/film-editor/playbooks/hand-over-to-a-person.md line 36: same fault.
+- skills/film-editor/playbooks/hand-over-to-a-person.md line 79: let a paid
+  person be taken on with the Director alone; new paid services need the owner.
+- skills/film-editor/playbooks/hand-over-to-a-person.md line 122: offered to
+  give back a project file; the pack cannot make one.
+- skills/film-editor/examples/wahat-batch-plan.md line 4: ran a price template
+  at 24 fps without saying why; 24 is for cinematic film only (5ai).

@@ -54,7 +54,8 @@ judged for fit and logged before it enters a cut or a file.
    public [S26]. Rules: never remove a manifest an asset carries; read the
    exported file for one and write the result (final audit item A12); an
    export that strips it is listed as an open item for the engine's owner,
-   not hidden. The text of the specification was not read here [S26].
+   not hidden. What the specification says for a cut is in
+   [content credentials](../library/m10/content-credentials-handoff.md).
 5. Label per destination: the platform's own AI label and the UAE rule
    come from [compliance](../../compliance/SKILL.md) (generated
    content, platform ad policies); state which label each destination
