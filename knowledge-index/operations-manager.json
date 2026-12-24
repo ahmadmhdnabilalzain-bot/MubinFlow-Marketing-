@@ -572,7 +572,7 @@
   ]},
   {"file":
    "ai-agent-operations.md",
-   "hash":"02e0478842",
+   "hash":"94370e733b",
    "tags":[
    "agents","levels","retries","spend","client","release","limits",
    "stopping"
@@ -1365,22 +1365,22 @@
   ]},
   {"file":
    "sign-off-gates.md",
-   "hash":"2be0db480c",
+   "hash":"b1787ded7b",
    "tags":[
-   "checklist","checks","signs","sign-off","gates","dates","manager",
+   "checklist","checks","sign-off","signs","gates","dates","manager",
    "failed"
   ],"sections":[
    [1,1,"Sign-off gates"],
    [14,2,"Who signs what (per org/artifacts.json)"],
-   [28,2,"project-plan"],
-   [44,2,"landing-page-build"],
-   [57,2,"qa-report"],
-   [66,2,"ops-review and sop (before the Managing Director signs …"],
-   [76,2,"Decision points"],
-   [87,2,"Quality gate"],
-   [92,2,"Failure modes"],
-   [103,2,"Choosing"],
-   [118,2,"Traps"]
+   [26,2,"project-plan"],
+   [42,2,"landing-page-build"],
+   [55,2,"qa-report"],
+   [64,2,"ops-review and sop (before the Managing Director signs …"],
+   [74,2,"Decision points"],
+   [85,2,"Quality gate"],
+   [90,2,"Failure modes"],
+   [101,2,"Choosing"],
+   [116,2,"Traps"]
   ]},
   {"file":
    "sop-writing.md",

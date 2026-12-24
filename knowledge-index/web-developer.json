@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"8bbf3270a7",
+   "hash":"f2a4a19eee",
    "tags":[
    "frameworks","playbooks","read","pages","sites","checklists","library",
    "build"
@@ -14,7 +14,7 @@
    [82,2,"Definition of done"],
    [91,2,"Escalate"],
    [103,2,"Acting alone (level 1: the client releases, LEDGER 4a)"],
-   [119,2,"Router"]
+   [118,2,"Router"]
   ]},
   {"file":
    "owner-terms.md",
@@ -5726,7 +5726,7 @@
   ]},
   {"file":
    "automated-ux-checks.md",
-   "hash":"0ee258f706",
+   "hash":"b146510441",
    "tags":[
    "checks","test","page","forms","links","path","change","live"
   ],"sections":[
@@ -5991,9 +5991,9 @@
   ]},
   {"file":
    "monitor-and-maintain.md",
-   "hash":"1018720374",
+   "hash":"d947310f2d",
    "tags":[
-   "alert","test","events","days","sites","judgment","cause","change"
+   "alert","test","events","sites","days","judgment","cause","change"
   ],"sections":[
    [1,1,"Playbook: monitor and maintain live sites"],
    [15,2,"Set up monitoring"],
@@ -6005,8 +6005,8 @@
    [140,2,"Sale-day comms plan"],
    [156,2,"Isolate a duplicate Purchase event"],
    [177,2,"Decision points"],
-   [189,2,"Failure modes"],
-   [195,2,"Effort"]
+   [188,2,"Failure modes"],
+   [194,2,"Effort"]
   ]},
   {"file":
    "no-code-and-cms-builds.md",
@@ -6170,7 +6170,7 @@
   ]},
   {"file":
    "technical-seo-changes.md",
-   "hash":"4702670b01",
+   "hash":"8e8fd181a0",
    "tags":[
    "pages","canonicals","crawl","robots","redirects","change","staging",
    "links"
@@ -6288,9 +6288,9 @@
   ]},
   {"file":
    "wordpress-build-maintain.md",
-   "hash":"de3b232c47",
+   "hash":"e85a2a091e",
    "tags":[
-   "plugins","staging","core","host","page","site","theme","updates"
+   "plugins","staging","site","core","host","page","theme","updates"
   ],"sections":[
    [1,1,"Playbook: build and maintain on WordPress"],
    [12,2,"Versions to know"],
@@ -6316,9 +6316,9 @@
   ]},
   {"file":
    "landing-page-build.md",
-   "hash":"107a964f33",
+   "hash":"7689827d37",
    "tags":[
-   "yyyy-mm-dd","name","event","client","known","page","applicable",
+   "yyyy-mm-dd","name","client","event","known","page","applicable",
    "build"
   ],"sections":[
    [1,1,"Template: landing-page-build"],
