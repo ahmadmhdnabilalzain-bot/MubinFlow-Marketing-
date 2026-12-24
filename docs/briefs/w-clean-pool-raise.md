@@ -42,6 +42,8 @@ marketing is". His standard is the 54 cases.
    invented, awkward business (no pretty product, small budget of photos);
    let it write one concept in words BEFORE your changes and one after.
    File both, and say honestly if the second is better.
+   Both are a trial of the pages, never a client's work: that is made
+   only through the coded flow (4lc).
 
 ## Do not
 Take out a rule, case or ban: propose it in raise.md with the reason.

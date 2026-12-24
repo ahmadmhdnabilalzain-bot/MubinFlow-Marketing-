@@ -1750,6 +1750,15 @@
   "why": "the technical and hosting pages are being written"
  },
  {
+  "id": "5cu",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-site-font-choice.md"
+  ],
+  "why": "the choice, the build and its check are being made"
+ },
+ {
   "id": "5ct",
   "class": "rule",
   "grade": "partial",

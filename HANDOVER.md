@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T22:42Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T23:14Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -12,36 +12,43 @@ Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
 Until PR 69 is green and merged only mends of the main check are joined;
 then the waiting branches a few at a time, each run whole first.
 
-## THE ORDER IN FORCE (5cn 19:12Z, 5co 21:03Z)
+## THE ORDER IN FORCE (5cn, 5co, widened 22:30-23:00Z: 5cp to 5ct)
 
 A NEW, CLEAN POOL beside the old one, `clean-pool/`, one subject at a time,
 WEBSITES FIRST. HE WAITS FOR THE LEAD'S CONFIRMATION: organised, done
 properly, "no way the agent will not use it", a blacklist with every
-cheap look that really stops work, and the merge. He was told: likely by
-his morning. He then picks the next subject. No new old-pool reading.
-- JOINED: blacklist.md, rules.md, Igloo, the picture tool. The rest below
-  waits on branches claude/w-clean-pool-<name>.
-- CASES: all 54 written, read against their pictures by a second reader,
-  about 160 faults mended; JOINED with finder, rules and store (da21f3367).
-- HOW-TO JOINED (129a50994): how-to-think, how-to-build, how-to-move; two
-  concepts for two unlike firms read whole by the lead and accepted.
-- STORE JOINED: sheets come from the app's own private storage; the lead
-  fills staging (docs/verification/clean-pool/store.md).
-- 5cp, his newest order: three working guides (brief w-clean-pool-making):
-  2cvSqbjkouBDFxWoxZ claude/w-make-3d (three.js), 2hBYo7KRZM45uJYybX
-  claude/w-make-blender, 2eb935Cr4Z9qFP4P54 claude/w-make-pictures (Nano
-  Banana 3, whole). The door serves each to its seat.
+cheap look that really stops work, and the merge. He was told: later in
+the day than his morning. He then picks the next subject.
+- JOINED: 54 cases read against their pictures by a second reader (160
+  faults mended), rules, finder, blacklist, three how-to pages, the store of
+  sheets (the lead fills staging: docs/verification/clean-pool/store.md).
+- 5ct SHAPE: one folder a subject, small files, MAP.md (brief
+  w-clean-pool-shape; 2h6vEg2TPHVr8PMwfr after the cheap list). 5cs: nothing
+  enters untried, unused or unread (w-clean-pool-entry, 2frjvC9Vsj5nDnysax).
+- 5cp, 5cq, 5cr GUIDES (brief w-clean-pool-making), branches claude/w-make-*:
+  3d 2cvSqbjkouBDFxWoxZ; blender eb1d78233 then fast 2hBYo7KRZM45uJYybX;
+  pictures d1facbbf3 (read, good) then words 2eb935Cr4Z9qFP4P54; toolkit
+  2g8WhSPJhMmAXdtwuQ; motion 2g7Vgvwjf1rd1QdhGq; materials
+  2fX2m6hhRoXxjGSoP8; secure 2exNjLwqZJhxYgDZXN; hosting PDF
+  2hKLrfyvKazbrxJKRR.
+- 5cq RAISE: the ONE Fable 5.2 session 2eidjGs1rxH3kY7Ezh, c1542f0e9: 17
+  findings accepted (raise.md); writes new files now, "compose the frame"
+  and "client photos made good" first. 5cu: the agent picks the client's
+  best font; code still forces Inter (w-site-font-choice mends it).
+  Studies wanted: a restaurant, an Arabic-first site.
 - DOOR 2gGuUdgGoSbJAAd6Tj: gate built, runner tests green, tool tests
-  running; owes door-tests.md (the lead reads each changed test), then the
-  live proof on two invented businesses, 10 Claude calls, on my word.
-- CHEAP LOOKS code 2fXQKsK8mej718dWpP dab102466: three rejected screens
-  stopped; closing three gaps (delivery, whole site, edits) and the cost
-  ($0.33 a look). The LIST is 2h6vEg2TPHVr8PMwfr, claude/w-cheap-list.
-  EXAM 2h8mbnDrnYyNx9sKv6: 47 pieces, runs once both are final.
-- REVIEWS (4vd): pool tools done, 13 holes mended, JOINED. meaning-check
-  d675f0f3c four faults mended, closing five more (2fvepiTLo27m64jyK7);
-  page-code 2dS25kaZgzUkARcjmB; rule-order, no-operator 2cuHdLbLvM5ngWkNJD.
-- TRIAL JOIN 2hFUgCaqgBywcKBgrd: the waiting branches on a side branch.
+  green (7ad926191), door-tests.md read and accepted; the live proof on two
+  invented businesses, 10 Claude calls, waits for the folders and my word.
+- CHEAP LOOKS: list final, claude/w-cheap-list 469f2c402 (132 lines). Code
+  2fXQKsK8mej718dWpP: by eye 45 of 131 lines are true of a good page and
+  three rejected pieces break none for sure, so the block gives two
+  answers: the lines, and the whole beside two case sheets, unlabelled,
+  by two fresh readers. EXAM 2h8mbnDrnYyNx9sKv6 (d7a00ad57e): r06, r08, r09
+  and three held-out good ones first, then the rest.
+- REVIEWS (4vd): meaning-check 59c1402d8 finished; open: page-code
+  140c81425, rule-order 77f916b5b, no-operator b257413a4.
+- TRIAL JOIN 2hFUgCaqgBywcKBgrd b549d83a0: review of meaning-check in,
+  rule-order next.
 - THEN the lead reads what the seats made, joins all (pictures.json: keys
   of both sides), settles a private place for the pictures, merges, tells him.
 Then, as 5cl: the look of the apps, then the website. NO PICTURE, FILM OR
@@ -50,7 +57,7 @@ PAUSED: walk-in, own-site-go, site-rehearsal-2, practice-clients,
 marketing-showcase, live 3D step. Claude is Sonnet 5.6 and Opus 5.6 only
 (5bm), account manager Sonnet (5bn). Nothing goes live before his yes.
 
-## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5co)
+## WHAT HE DECIDED TODAY, IN SHORT (LEDGER 5bk to 5ct)
 
 - Brief 11 confirmed; no "live" or "coming soon" mark; Projects leads to
   the contact form, its screens come from project.management (public, read
@@ -94,17 +101,15 @@ days promised for website, logo, search work, films (social: 4xa, 4xb).
      085cc15ab: strategy, plan, scenario, words, judge in social, ads,
      logo, website, search, on stand-ins only; holds picture-direction
      (no generation at all; no picture without its chain). RESTS.
-   - 2gQmW6yyiYjLi8YcB7 `w-meaning-check` bffb97676, not yet reviewed; one
-     reader by meaning for site pages, films, people being added; word
-     lists refuse until it is proved.
+   - 2gQmW6yyiYjLi8YcB7 `w-meaning-check`, reviewed (59c1402d8): one reader
+     by meaning; word lists refuse until it is proved.
    - 2e4ZmXbEq8E6ZonMfs `w-code-backgrounds` b20ccbfb5: no code-drawn
      pictures; generated block pages and trend posts now; then
      `w-families-out` deletes the 16 stock layouts, separately.
-   - 2dakwh5asjG3Mb2v2x `w-hunt-service` 3a746464a: final check.
    - 2fsJuJ4wt18PDPqMjS `w-no-operator` f6d005a07: cost shown before each
      call; reading 1 (2cYTFCscbr2E4ucPRM) still tests beside it.
-   - 2h15W48oRRzPv1Gu9j `w-rule-order` 37633fc305, not yet reviewed, rests.
-   - 2ciitCvbN4zt2nGcSD `w-page-code` 91b2ef62a: whole suite running.
+   - 2h15W48oRRzPv1Gu9j `w-rule-order`, reviewed (77f916b5b), rests.
+   - 2ciitCvbN4zt2nGcSD `w-page-code`: review open (140c81425).
    - 2fugHNxiJibBiim1Rf `w-live-chat` e8bdda9a5: chat never silent or
      lost, five planted faults stopped; rests.
 3. LOOK OF THE APPS, NOT STARTED. ASKED HIM 18:20Z: all three apps or
@@ -120,17 +125,13 @@ days promised for website, logo, search work, films (social: 4xa, 4xb).
 
 ## Code
 
-- PR 69: 07a9f9307 ran: reds are small and mended here (database version,
-  font server busy, two lists). journeys (2): the site check leaves the
-  page while the 3D model loads and calls it a fault; 2fcmHqKT2ComYMwMTz
-  mends it on claude/w-red-tools-2. Merge when green (4bb).
+- PR 69: all known reds mended and joined; the whole check runs on the
+  head pushed 23:09Z. Merge when green (4bb).
 - WAITING TO JOIN AFTER MAIN, a few at a time, each run whole first:
-  w-strategy-first 085cc15ab7 (holds picture-direction), w-page-code
-  (hunt-website, last hole of the payment gate open: an unpaid month's
-  post may go out on another month's payment), w-code-backgrounds
-  663b4eb520, w-rule-order 37633fc305, w-live-chat e8bdda9a5, w-no-operator
-  f6d005a07c, w-meaning-check bffb97676, hunt-visuals 76de35682,
-  hunt-service 96be34712, the readers below.
+  the trial join carries them in order; w-strategy-first 085cc15ab7 (holds
+  picture-direction), w-code-backgrounds 663b4eb520, w-live-chat e8bdda9a5,
+  hunt-visuals 76de35682, hunt-service 96be34712, the readers above, and
+  the reviewed branches.
 - LATER UNIT: design families out (docs/briefs/w-families-out.md on
   w-code-backgrounds), after social has its clean pool.
 - UNIT TO START after main: packages/site-deploy still publishes a client's
@@ -223,7 +224,7 @@ manager with our app in place of a full team.
 - A ledger entry needs: org/ledger-scope.json scope, a map entry in
   org/ledger-map/4vi-launch-terms.json ({id, class, grade, evidence,
   why}) and, when partial, a debt entry in org/ledger-debt.json.
-- Next ledger number: 5cp. A push of notes alone: [skip ci].
+- Next ledger number: 5cv. A push of notes alone: [skip ci].
 
 ## Services and keys (they do not move with the account)
 

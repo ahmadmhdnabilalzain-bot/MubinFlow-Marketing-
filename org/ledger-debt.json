@@ -1538,6 +1538,20 @@
   "added": "2026-12-24"
  },
  {
+  "id": "5cu",
+  "grade": "partial",
+  "unit": "w-site-font-choice",
+  "plan": [
+   "The agent's picked pair is a filed choice; the build ships it",
+   "and the check refuses any face that was not picked."
+  ],
+  "files": [
+   "docs/briefs/w-site-font-choice.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
   "id": "5ct",
   "grade": "partial",
   "unit": "w-clean-pool-shape",
