@@ -11,6 +11,9 @@ Built from three studied sites:
 
 ## Yes or no, from looking
 
+Times in brackets are what the studied sites did, not our pass mark: ours
+is main content within 2.5 s and no gate or counter.
+
 A reviewer answers each on desktop and on phone. Any "no" sends the site
 back. [judgment]
 
@@ -132,6 +135,10 @@ Floors that a tidy site can meet. They are not the bar. [judgment]
 - A sum that says nothing about what it buys (No Fishing Net's gap).
 
 ## What a small UAE client can have
+
+Shapes only: each piece names whom it is for, what changes in them, its
+scenario and why this one (5cm); a reason any business of the trade could
+use is refused.
 
 Kept at every budget: one object, the visitor's act that changes it, two
 states that differ at a glance, figures that can be checked, the action on

@@ -2,7 +2,7 @@
 
 The owner's floor for this sector. No site of ours may be weaker. It is a
 list of what to check and how to think, never a design to copy. Where a
-study and an older line of ours differ, the study wins.
+study and a line of ours differ, the higher standard holds (5bh).
 
 Built from five finished studies: [ON.energy](../websites/on-energy.md),
 [ZettaJoule](../websites/zettajoule.md),
@@ -104,6 +104,9 @@ back. All thresholds are our own bar. [judgment]
 
 ## How to build it
 
+Code draws no object, liquid or particle field (5bc, 5bd): where a recipe
+here does, that part is a film, a picture or a render.
+
 A recipe says how a studied site did it. Where it draws a picture, object or
 scene in code (lines, rings, discs, particle shapes), that is their choice,
 not ours: ours come from a real model, a picture model or the client, and
@@ -182,7 +185,7 @@ work, figures, customer quotes and permissions. We invent none.
 
 Floors that most sites pass, so they are not the bar:
 
-- Words readable within 4 s (ON about 2 s, ZJ 3.5 s, AN 1.3 s, GF 0.5 to
+- Words readable within 2.5 s (ON about 2 s, ZJ 3.5 s, AN 1.3 s, GF 0.5 to
   2.4 s; HO's loader runs 2 to 46 s).
 - 60 frames a second on a good machine (ON, ZJ, HO, GF; AN ran 14 to 33
   on film-heavy pages, so do not copy that weight).

@@ -354,7 +354,7 @@ grid.
   one hold gesture that reveals detail, with a tap fallback. Keep the first
   screen under a few MB and load later chapters on demand. The client
   supplies or signs off every picture, the story and the rights to them.
-- A small business would keep: a loader under 2 s or none, labels of 12 px
+- A small business would keep: no loader, labels of 12 px
   or more, sound off until asked, and a buy or contact step in view.
 - An idea to adapt, never a scene to copy.
 

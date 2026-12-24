@@ -50,7 +50,7 @@ Japanese cuisine" in a fake brush font.
 - Soften a cliché through material (vellum, a deboss) when it cannot be
   avoided.
 - Add one layer to open; the act of opening is part of the brand.
-- Commission real calligraphy for non-Latin scripts.
+- Set non-Latin scripts in a calligraphic typeface chosen for them.
 - Keep text tiny only when contrast and paper are good enough to read it.
 
 ## Suits and does not suit

@@ -42,7 +42,8 @@ file keeps the method. A yes on any item fails the piece (4se).
 - Tell: music mixed over dialogue. Fix: set the music 12 to 18 dB
   below the voice, never under 12; check on a phone speaker.
 - Tell: synthetic voice with flat pace, even stress and no breath.
-  Fix: rewrite the script for speech; set pace and pauses by hand.
+  Fix: rewrite the script for speech; set pace and pauses in the script and the
+  voice settings.
 - Tell: Arabic voice with misplaced stress, English name said with an Arabic
   stress or the reverse. Fix: the voice check in the gulf-reader's
   attested-usage check (`../gulf-reader/frameworks/attested-usage.md`).
@@ -59,8 +60,8 @@ file keeps the method. A yes on any item fails the piece (4se).
 
 - Replacing a tell with the current trend: next year's slop. [S4]
 - Deleting decoration and leaving a page with no hierarchy.
-- Accepting the first generation of music or voice. Make three,
-  keep one, say why. No generated music goes into a client piece.
+- Accepting the first take of a voice. Hear both takes, keep one, say
+  why. No generated music goes into a client piece.
 
 ## Choosing
 

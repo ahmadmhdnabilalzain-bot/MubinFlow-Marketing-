@@ -24,7 +24,7 @@ the Gulf reader and [uae-market](../uae-market/SKILL.md).
   job, write fresh Arabic.
 - Mega-scale "future city" visuals. Does: a small human moment that
   proves the claim.
-- Generic expatriate model casting. Does: cast faces from the
+- Generic expatriate model casting. Does: generate faces that match the
   audience; vary nationality and age with care.
 - Stiff press-notice Arabic on a youth product. Does: the dialect the
   client asked for; with none asked, plain spoken-sounding Modern

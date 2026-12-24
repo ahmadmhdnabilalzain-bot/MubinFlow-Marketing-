@@ -373,8 +373,8 @@ particle shaders."
 - Put one large sentence in the space between items; let it leave before
   the next item arrives.
 - A small client's site: one corridor, six framed products, a mirror
-  floor, one slow push at the start; or plain full-width plates with the
-  same three-column detail view.
+  floor, one slow push at the start; or a short film of the plates passing, with
+  the same detail view.
 - Recipe: a box corridor, image planes with frame meshes and lamp glows, a
   rendered mirror floor with ripples from a render or generated plate (5bc), a
   camera on the scroll; statements as text meshes with a noise dissolve; film

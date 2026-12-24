@@ -91,6 +91,9 @@ consent.
 
 ## How to build it
 
+Code draws no object, liquid or particle field (5bc, 5bd): where a recipe
+here does, that part is a film, a picture or a render.
+
 A recipe says how a studied site did it. Where it draws a picture, object or
 scene in code (lines, rings, discs, particle shapes), that is their choice,
 not ours: ours come from a real model, a picture model or the client, and

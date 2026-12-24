@@ -48,7 +48,8 @@ the directors.
 - Match the tone to the neighbourhood the client serves.
 - Initials with one coloured stroke make a fast monogram.
 - Edge paint plus one matching detail on the face is enough colour.
-- Hide a kind line of copy where the client will find it later.
+- Hide a small detail where the client will find it later, never a line
+  of copy.
 
 ## Suits and does not suit
 

@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15674239
+   "bytes": 15676755
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -840,7 +840,7 @@
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11246995
+   "bytes": 11247001
   },
   "logo-and-identity/craft": {
    "files": 900,
@@ -888,7 +888,7 @@
   },
   "website/rules": {
    "files": 33,
-   "bytes": 285749
+   "bytes": 285782
   },
   "ugc-photo-video/studies": {
    "files": 966,
@@ -900,15 +900,15 @@
   },
   "social-content/rules": {
    "files": 34,
-   "bytes": 264148
+   "bytes": 264181
   },
   "seo-geo/rules": {
    "files": 28,
-   "bytes": 212842
+   "bytes": 212875
   },
   "social-campaigns/rules": {
    "files": 30,
-   "bytes": 227503
+   "bytes": 227536
   },
   "website/review-bar": {
    "files": 284,
@@ -936,35 +936,35 @@
   },
   "logo-and-identity/rules": {
    "files": 30,
-   "bytes": 241973
+   "bytes": 242006
   },
   "ugc-photo-video/rules": {
    "files": 28,
-   "bytes": 205850
+   "bytes": 205883
   },
   "website/taste": {
    "files": 91,
-   "bytes": 282728
+   "bytes": 283073
   },
   "logo-and-identity/taste": {
    "files": 141,
-   "bytes": 403008
+   "bytes": 403438
   },
   "social-content/taste": {
    "files": 77,
-   "bytes": 235946
+   "bytes": 236288
   },
   "seo-geo/taste": {
    "files": 41,
-   "bytes": 133975
+   "bytes": 134324
   },
   "social-campaigns/taste": {
    "files": 77,
-   "bytes": 235946
+   "bytes": 236288
   },
   "ugc-photo-video/taste": {
    "files": 41,
-   "bytes": 133975
+   "bytes": 134324
   }
  },
  "tree": {
@@ -41489,9 +41489,9 @@
     "benchmark.md": [
      "The category-benchmark method",
      "The bar is work better than what a global brand...",
-     "f13cbd10c38e6ed4",
+     "a5dc2a1f82131f31",
      "taste",
-     4358
+     4379
     ],
     "defaults.md": [
      "Defaults: name the obvious choice, then leave i...",
@@ -41510,23 +41510,23 @@
     "great-visual.md": [
      "Great work: design, picture, film, colour, sound",
      "Signs are checkable on the file or the cut. Bra...",
-     "38862f7d647bb7fc",
+     "3ffa0384f1e675f9",
      "taste",
-     4029
+     4197
     ],
     "great-words.md": [
      "Great work: idea, English, Arabic, social post",
      "Each sign is checkable: pass or fail on what yo...",
-     "a7adabbbe5ccbaf3",
+     "4b46a1a54df68b9b",
      "taste",
-     4722
+     4875
     ],
     "gulf-cliches.md": [
      "Gulf clichés and what leading work does instead",
      "A cliché is an image or line that the whole cat...",
-     "5c32a77653261171",
+     "e5900a2280eee307",
      "rules",
-     3365
+     3375
     ],
     "library": {
      "cards": {
@@ -41603,9 +41603,9 @@
       "fox-real-estate.md": [
        "Fox Real Estate: \"The hunt is over.\"",
        "the audience is buyers tired of searching and s...",
-       "dbedccd3b4070f39",
+       "e1c70eb6beb6663b",
        "taste",
-       2556
+       2561
       ],
       "fracas.md": [
        "Fracas Productions: a hologram and a typewriter",
@@ -41694,9 +41694,9 @@
       "gulf-virgin-megastore.md": [
        "Virgin Megastore, Gulf: red set (an average one)",
        "suppliers and partners.",
-       "08f19313a2e2da2d",
+       "17a06e74882c1680",
        "taste",
-       1948
+       1957
       ],
       "gulf-wandersons.md": [
        "Wandersons: the card is a travel document",
@@ -41736,9 +41736,9 @@
       "index.md": [
        "Business cards by business category: studied li...",
        "Fifty-seven cards, each looked at in captured p...",
-       "391ee6ba9ba20ef4",
+       "9f9bd845bb1c24ba",
        "taste",
-       15775
+       15786
       ],
       "kisume.md": [
        "Kisumé: tone-on-tone that moves",
@@ -41792,9 +41792,9 @@
       "northzone.md": [
        "Northzone: a masthead and a sentence",
        "who have heard every investor boast.",
-       "a6dd9de74d07b653",
+       "0272db956bee19b3",
        "taste",
-       2640
+       2691
       ],
       "nota-bene.md": [
        "Nota Bene: paper colours and ink textures",
@@ -41806,9 +41806,9 @@
       "omakase-room.md": [
        "Omakase Room by Tatsu: a card in a veil",
        "Seen in a BP&O review.",
-       "d1fa1de408a42b6b",
+       "cf3fe9f74135f4d5",
        "taste",
-       2515
+       2530
       ],
       "on-rye.md": [
        "On Rye: a card you could eat",
@@ -41841,9 +41841,9 @@
       "philip-attar.md": [
        "Philip Attar: engraved name, blind Arabic mark",
        "collaborators in design.",
-       "7ba998fbfae98001",
+       "234bdd18f863b4ae",
        "taste",
-       2802
+       2798
       ],
       "rock-bushari.md": [
        "Bushari: a silver name on black suede",
@@ -41883,9 +41883,9 @@
       "seegno.md": [
        "Seegno: black on black, then one clear line",
        "production details.",
-       "337c6863ac276e6a",
+       "7c0270148f6bfb6e",
        "taste",
-       2703
+       2681
       ],
       "shoparound.md": [
        "ShopAround: the price sticker as a card",
@@ -41904,9 +41904,9 @@
       "stow-brothers.md": [
        "The Stow Brothers: stencil and yellow edge",
        "crowd of buyers and renters.",
-       "5e2ff9b1ec82ad73",
+       "f7b339934176d0f2",
        "taste",
-       2335
+       2354
       ],
       "summerhill-market.md": [
        "Summerhill Market: grocery pastels",
@@ -41918,9 +41918,9 @@
       "talor-jorgen.md": [
        "Talor&Jørgen: characters at a party",
        "in a BP&O review.",
-       "721a6e4cb1d5f59c",
+       "4a0af0cce77eab83",
        "taste",
-       2333
+       2325
       ],
       "varnom-ross.md": [
        "Varnom Ross: a square meets a circle",
@@ -41941,9 +41941,9 @@
       "atletico-dallas.md": [
        "Atletico Dallas: a crest with a story under it",
        "a new football club.",
-       "f29116456796ae19",
+       "360263be3f1bc2fc",
        "taste",
-       2773
+       2778
       ],
       "blor.md": [
        "BLO*R: an asterisk in the name",
@@ -42398,9 +42398,9 @@
       "ry-pernod-ricard.md": [
        "Pernod Ricard integrated annual report (Radley...",
        "covers. Studio: Radley Yeldar. Illustrations by...",
-       "4dc9416f552024da",
+       "e049ab9a52742bc3",
        "taste",
-       2676
+       2664
       ],
       "ry-rs-group.md": [
        "RS Group reporting suite (Radley Yeldar)",
@@ -42449,51 +42449,51 @@
       "any-site.md": [
        "Any website: the minimum we make",
        "The floor for every website we make, whatever t...",
-       "13fcd5c7ea2ab503",
+       "ade252d313cbee2d",
        "studies",
-       9788
+       9812
       ],
       "automotive-mobility.md": [
        "Sector bar: automotive and mobility",
        "The least a website of ours may be in this sect...",
-       "d8adc928794b4821",
+       "1bc072dbfbeb1917",
        "studies",
-       7663
+       7791
       ],
       "climate-sustainability-non-profit.md": [
        "Climate, sustainability and non-profit: the min...",
        "The owner's floor for this sector. No site of o...",
-       "8fba21a4578395c5",
+       "42857f17526ad505",
        "studies",
-       9997
+       10288
       ],
       "energy-industrial-engineering.md": [
        "Energy, industrial and engineering: the minimum...",
        "The owner's floor for this sector. No site of o...",
-       "0012555b12022e25",
+       "698c89f71cc7045f",
        "studies",
-       9889
+       10031
       ],
       "finance-commodities-web3.md": [
        "Finance, commodities and Web3: the minimum website",
        "The owner's floor for this sector. No site of o...",
-       "484178913aeb1f41",
+       "ff80da6c42062483",
        "studies",
-       11409
+       11677
       ],
       "food-beverage-culinary.md": [
        "Food, beverage and culinary: the minimum website",
        "The owner's floor for this sector. No site of o...",
-       "ca80f6b364c6f453",
+       "e0e5bf05753eb8f4",
        "studies",
-       12608
+       12870
       ],
       "gaming-sports-entertainment.md": [
        "Gaming, sports and entertainment: the minimum w...",
        "The owner's floor for this sector. No site of o...",
-       "9fbc30fbc481b75c",
+       "29f819f275b92e70",
        "studies",
-       12194
+       12605
       ],
       "healthcare-biotech-wellness.md": [
        "Sector bar: healthcare, biotech and wellness",
@@ -42519,23 +42519,23 @@
       "museums-culture-education.md": [
        "Museums, culture and education: the minimum web...",
        "Our version of anything studied here uses a rea...",
-       "9ee4c234a735548d",
+       "b4f3275f1ff62d58",
        "studies",
-       11127
+       11534
       ],
       "real-estate-architecture-hospitality.md": [
        "Sector bar: real estate, architecture and hospi...",
        "The least a website of ours may be in this sect...",
-       "173dcd53d7e1ef18",
+       "75bd57a859e3863c",
        "studies",
-       7889
+       8019
       ],
       "tech-ai-saas.md": [
        "Tech, AI and SaaS: the minimum website",
        "The owner's floor for this sector. No site of o...",
-       "175301c1a96d4d04",
+       "6cfe196d85c0e627",
        "studies",
-       10499
+       10637
       ]
      },
      "social": {
@@ -42619,9 +42619,9 @@
       "costa-ae-our-coffees.md": [
        "Costa Coffee UAE: our coffees page",
        "customers unsure of the difference between them.",
-       "265da4c4827c318c",
+       "d6cf3af24cd35279",
        "taste",
-       2341
+       2336
       ],
       "damas-festive-collection.md": [
        "Damas: festive collection listing (UAE)",
@@ -42661,9 +42661,9 @@
       "etihad-arena-events.md": [
        "Etihad Arena: events listing",
        "already wants a night out and is choosing which.",
-       "c9a5729ca519b216",
+       "3a8a3adbe204ee29",
        "taste",
-       2082
+       2071
       ],
       "etihad-arena-home.md": [
        "Etihad Arena: home page",
@@ -42682,9 +42682,9 @@
       "index.md": [
        "Studied library: social posts and brand campaigns",
        "Seen: 2026-12-11. Thirty-five studies of the pu...",
-       "2df33c1e55915ab4",
+       "feb7cb98f1b46844",
        "taste",
-       8869
+       8854
       ],
       "nike-ae-aj3-shillitna.md": [
        "Nike UAE: Air Jordan 3 \"Shillitna\" collection...",
@@ -42717,9 +42717,9 @@
       "papajohns-ae-offers.md": [
        "Papa Johns UAE: special offers page",
        "catering; price-led buyers.",
-       "1d0ea1e2ba10db85",
+       "9bb4d4ee41007ec4",
        "taste",
-       2167
+       2191
       ],
       "papajohns-ae-rewards.md": [
        "Papa Johns UAE: rewards page",
@@ -42810,9 +42810,9 @@
       "anima-wellness.md": [
        "Anima (therapy practice world)",
        "no-code 3D builder, with invented practice content",
-       "f06688bae4589c18",
+       "3ec38b637410ff93",
        "studies",
-       12594
+       12641
       ],
       "arcord.md": [
        "Arcord Web Studio",
@@ -42894,9 +42894,9 @@
       "chartogne-taillet.md": [
        "Chartogne-Taillet",
        "wine, history and contact pages",
-       "eb4177168e923436",
+       "ece162948387915e",
        "studies",
-       16105
+       16150
       ],
       "chef-masa.md": [
        "Chef Masa",
@@ -42943,9 +42943,9 @@
       "esa-eclipse-trio.md": [
        "Eclipse Trio 2026-2028 (the ESA-backed outreach...",
        "support; the public, schools, teachers",
-       "709609019b61800c",
+       "278f9d764ec6a0c4",
        "studies",
-       8902
+       8912
       ],
       "estheet.md": [
        "Estheet",
@@ -43111,9 +43111,9 @@
       "hubtown.md": [
        "Hubtown",
        "Our version of anything studied here uses a rea...",
-       "31e30d56d9487153",
+       "e5c234c2be68bce7",
        "studies",
-       21627
+       21612
       ],
       "igloo-inc.md": [
        "Igloo Inc.",
@@ -43125,9 +43125,9 @@
       "index.md": [
        "Websites: studied library",
        "Live sites studied by eye on 2026-12-11, each f...",
-       "97ce6d13419d6848",
+       "7865c7fdd2b20ea6",
        "studies",
-       18340
+       18543
       ],
       "ironflow.md": [
        "Ironflow",
@@ -43153,9 +43153,9 @@
       "kpr.md": [
        "KPR",
        "fiction; collectors, fans, partners and recruits",
-       "8b9bbae4aa23f82a",
+       "93c916b1245b492b",
        "studies",
-       20794
+       20777
       ],
       "kriss-ai.md": [
        "Kriss.ai",
@@ -43237,9 +43237,9 @@
       "monet-100.md": [
        "100 Years Without Monet",
        "views, a catalogue of all works",
-       "782cc6ddf96fb38d",
+       "a86535360a41104a",
        "studies",
-       21012
+       21011
       ],
       "montfort.md": [
        "Montfort",
@@ -43265,9 +43265,9 @@
       "nether.md": [
        "Nether Inc.",
        "planning, production, direction, consulting and...",
-       "6739686e649a83c4",
+       "ed76b034eabb4172",
        "taste",
-       3020
+       3016
       ],
       "nova-pharmaceuticals.md": [
        "Nova Pharmaceuticals",
@@ -43547,9 +43547,9 @@
     "routine.md": [
      "The routine",
      "Use on every piece that goes to a client or the...",
-     "a754f09bb9cedb66",
+     "cb1b07ad91deb96d",
      "taste",
-     3646
+     3665
     ],
     "score-sheet.md": [
      "Score sheet",
@@ -43568,9 +43568,9 @@
     "slop-design-sound.md": [
      "Design and sound slop",
      "The owner's list is in `docs/standards/ui-bans-...",
-     "ae3524ee036cf3ff",
+     "6196beca877f9cda",
      "rules",
-     3721
+     3744
     ],
     "slop-english.md": [
      "English writing slop",
@@ -46863,9 +46863,9 @@
       "technique-choice.md": [
        "Choosing the 3D or motion technique for a brief",
        "Verified: 2026-12-14 (links checked; Spline lic...",
-       "6b4703c426c036ff",
+       "8f3e759c9e5f1b5b",
        "studies",
-       4507
+       4550
       ],
       "web-audio.md": [
        "Sound on the web: Web Audio, autoplay and cues",
@@ -48256,9 +48256,9 @@
     "premium-brand-site.md": [
      "Premium brand site checklist",
      "Run for a brand or agency site that sells a pre...",
-     "943768f8f8737b0b",
+     "84751f53895e534f",
      "craft",
-     3668
+     3674
     ],
     "sources.md": [
      "Sources",

@@ -4631,7 +4631,7 @@
   ]},
   {"file":
    "technique-choice.md",
-   "hash":"e1b2ed3e2a",
+   "hash":"4af2fab1e6",
    "tags":[
    "rungs","fallback","frameworks","motion","traps","first","live",
    "never"
@@ -4639,8 +4639,8 @@
    [1,1,"Choosing the 3D or motion technique for a brief"],
    [17,2,"The ladder"],
    [45,2,"Choosing"],
-   [74,2,"Misfits and traps"],
-   [88,2,"Quality gate"]
+   [75,2,"Misfits and traps"],
+   [89,2,"Quality gate"]
   ]},
   {"file":
    "web-audio.md",

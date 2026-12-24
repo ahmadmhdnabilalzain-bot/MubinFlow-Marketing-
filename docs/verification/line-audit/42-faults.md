@@ -200,3 +200,27 @@ row shows 0 faults although it has these (mended).
 - `skills/taste/benchmark.md` line 13: said "Use platform ad libraries and
   public feeds."; now "Use platform ad libraries and public feeds. The visual
   bar is also set from the biggest in the field worldwide (4ax)."; 4ax.
+- `skills/taste/benchmark.md`: mended: missed kinds 3.
+- `skills/taste/great-visual.md`: mended: missed kinds 12, 3.
+- `skills/taste/great-words.md`: mended: missed kinds 12.
+- `skills/taste/gulf-cliches.md`: mended: missed kinds 1.
+- `skills/taste/library/cards/fox-real-estate.md`: mended: missed kinds 8.
+- `skills/taste/library/cards/gulf-virgin-megastore.md`: mended: missed kinds 8.
+- `skills/taste/library/cards/index.md`: mended: missed kinds 8.
+- `skills/taste/library/cards/northzone.md`: mended: missed kinds 8.
+- `skills/taste/library/cards/omakase-room.md`: mended: missed kinds 3.
+- `skills/taste/library/cards/philip-attar.md`: mended: missed kinds 3.
+- `skills/taste/library/cards/seegno.md`: mended: missed kinds 8.
+- `skills/taste/library/cards/stow-brothers.md`: mended: missed kinds 8.
+- `skills/taste/library/cards/talor-jorgen.md`: mended: missed kinds 3.
+- `skills/taste/library/logos/atletico-dallas.md`: mended: missed kinds 3.
+- `skills/taste/library/profiles/ry-pernod-ricard.md`: mended: missed kinds 3.
+- `skills/taste/library/social/costa-ae-our-coffees.md`: mended: missed kinds 1.
+- `skills/taste/library/social/etihad-arena-events.md`: mended: missed kinds 11.
+- `skills/taste/library/social/index.md`: mended: missed kinds 10.
+- `skills/taste/library/social/papajohns-ae-offers.md`: mended: missed kinds 1.
+- `skills/taste/routine.md`: mended: missed kinds 11, 5.
+- `skills/taste/slop-design-sound.md`: mended: missed kinds 3, 6,11.
+- `skills/taste/library/websites/index.md`: mended: missed kinds 11, 12.
+- `skills/taste/library/websites/monet-100.md`: mended: missed kinds 11.
+- `skills/taste/library/websites/nether.md`: mended: missed kinds 12.

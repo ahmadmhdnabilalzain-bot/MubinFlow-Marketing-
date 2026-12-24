@@ -57,8 +57,8 @@ Eight identical white cups from the side, with ratio pie charts.
 
 ## Suits and does not suit
 
-- Suits: a range of similar products explained by photographing the difference
-  in macro
+- Suits: a range of similar products explained by macro pictures of the
+  difference
 - Does not suit: a range of different products; macro texture does not explain
   unlike items
 - Use it as an idea to adapt, not a standard to copy; the look came from one

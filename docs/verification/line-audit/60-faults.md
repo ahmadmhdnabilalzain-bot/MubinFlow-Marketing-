@@ -76,3 +76,26 @@ One line a fault: file, line after mending, said, now, why.
 - `skills/taste/library/sector-bars/museums-culture-education.md`: found, not
   mended: this study is mended only by floor-guidelines --mend, which makes a
   paid call.
+- `skills/taste/library/sector-bars/any-site.md`: mended: depth ruling.
+- `skills/taste/library/sector-bars/food-beverage-culinary.md`: mended: 4rb,
+  5bb, 5bc: liquid never by code, sound only after a press.
+- `skills/taste/library/sector-bars/museums-culture-education.md`: mended: 4rb,
+  5bd.
+- `skills/taste/library/sector-bars/any-site.md`: mended: missed kinds 11.
+- `skills/taste/library/sector-bars/automotive-mobility.md`: mended: missed
+  kinds 11.
+- `skills/taste/library/sector-bars/climate-sustainability-non-profit.md`:
+  mended: missed kinds 11, 12.
+- `skills/taste/library/sector-bars/energy-industrial-engineering.md`: mended:
+  missed kinds 11.
+- `skills/taste/library/sector-bars/finance-commodities-web3.md`: mended: missed
+  kinds 11.
+- `skills/taste/library/sector-bars/food-beverage-culinary.md`: mended: missed
+  kinds 12, 6.
+- `skills/taste/library/sector-bars/gaming-sports-entertainment.md`: mended:
+  missed kinds 10, 11, 12, 6,11.
+- `skills/taste/library/sector-bars/museums-culture-education.md`: mended:
+  missed kinds 11, 12.
+- `skills/taste/library/sector-bars/real-estate-architecture-hospitality.md`:
+  mended: missed kinds 11.
+- `skills/taste/library/sector-bars/tech-ai-saas.md`: mended: missed kinds 11.

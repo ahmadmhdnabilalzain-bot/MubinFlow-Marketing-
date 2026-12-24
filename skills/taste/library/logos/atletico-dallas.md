@@ -55,8 +55,8 @@ year, like a franchise logo.
 
 ## Lessons for our agent
 
-- For a crest, research real local history and commission or
-  imitate proper drawing craft; then simplify in stages.
+- For a crest, research real local history and hold our picture models to proper
+  drawing craft; then simplify in stages.
 - Check the category's colours in the same city before choosing.
 - Give each typeface one job.
 - Write the motto with the mark; fans need words too.

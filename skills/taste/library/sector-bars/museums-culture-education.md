@@ -18,6 +18,9 @@ unofficial concept, not the institution's own site),
 
 ## Yes or no, from looking
 
+Times in brackets are what the studied sites did, not our pass mark: ours
+is main content within 2.5 s and no gate or counter.
+
 A reviewer answers each on desktop and on phone. Any "no" sends the site
 back. [judgment]
 
@@ -147,13 +150,18 @@ Floors that a tidy site can meet. They are not the bar. [judgment]
 
 ## What a small UAE client can have
 
+Shapes only: each piece names whom it is for, what changes in them, its
+scenario and why this one (5cm); a reason any business of the trade could
+use is refused.
+
 Kept at every budget: one visual idea, a designed arrival, named chapters,
 one signature change, something to do, the facts as text, a phone version.
-Made smaller: the number of chapters (3), the scale of the scene (one scan,
-one corridor, one film), the catalogue. Never dropped to a plain page.
+Only the scope follows the order
+(chapters, catalogue), never the bar (4rb). Never dropped to a plain page.
 [judgment]
 
-- A venue, garden or farm: one phone scan drawn as points, five marker
+- A venue, garden or farm: one phone scan shown as the real
+  place, five marker
   stops, one recording each (Penderecki's idea).
 - A gallery or maker: one corridor of six framed pieces with a mirror floor,
   or plain full-width plates with the same three-column detail view (Monet's
@@ -169,6 +177,9 @@ Every one takes the languages the client chooses when asked (Arabic right
 to left where chosen); ticket prices in AED. [judgment]
 
 ## How to build it
+
+Code draws no object, liquid or particle field (5bc, 5bd): where a recipe
+here does, that part is a film, a picture or a render.
 
 A recipe says how a studied site did it. Where it draws a picture, object or
 scene in code (lines, rings, discs, particle shapes), that is their choice,
@@ -202,6 +213,6 @@ Recipes are our reading of what the screen shows, not the studios' code.
   back to the exact same spot in 1.5 s (Monet). Our reading of the timing.
 - Light: a dark room with one warm lamp per work, or one dim ground with
   light only in the object. Our reading.
-- A continuous flight through seven worlds is beyond a small budget: do
-  three, and do them well.
+- Build only as many worlds as can each be done at full craft; never a
+  weaker scene for a smaller client (4rb).
 - Every move has a reduced-motion version.

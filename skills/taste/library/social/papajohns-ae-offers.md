@@ -48,8 +48,8 @@ buried in a paragraph.
 
 ## Lessons for our agent
 
-- For bundles, photograph or render the exact contents from
-  above on one surface and keep it constant across the set.
+- For bundles, show the exact contents from above, from the client's own
+  product pictures on one surface and keep it constant across the set.
 - Name offers by who they feed.
 - In a carousel, order slides from smallest to largest bundle.
 

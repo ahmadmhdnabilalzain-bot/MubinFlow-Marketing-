@@ -54,8 +54,7 @@ glasses, and one cover for every reader.
 ## Lessons for our agent
 
 - Borrow the form of the client's most loved object.
-- Replace stock lifestyle scenes with one consistent hand-made
-  illustration style.
+- Replace stock lifestyle scenes with one consistent illustration style.
 - Offer cover variants when the print run allows it.
 
 ## Suits and does not suit

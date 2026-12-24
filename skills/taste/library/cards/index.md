@@ -84,7 +84,7 @@ but ordinary"; `rock-demir-energy.md` says so plainly.
 ## Ten patterns that separate the top from the average
 
 1. **One idea, taken from the name or the trade, said once.** The card
-   is a fabric swatch, a price sticker, a record button, a pun. Seen in
+   is a fabric swatch, a price sticker, a record button, a visual pun. Seen in
    `oteyza`, `shoparound`, `capt`, `fox-real-estate`, `golden-hour`,
    `varnom-ross`, `rock-woods-strategy`. The average card has a logo and
    no idea.
@@ -137,13 +137,13 @@ but ordinary"; `rock-demir-energy.md` says so plainly.
 
 - **Law, finance, advice:** one or two inks, heavy uncoated stock, a
   drawn name or monogram, a single unexpected colour (`messina-law`,
-  `erik-penser-bank`, `lux-capital`). Start-up money can be bolder in
-  copy (`northzone`) or pattern (`echo-capital`), never in clutter.
+  `erik-penser-bank`, `lux-capital`). Start-up money can be bolder in colour
+  (`northzone`) or pattern (`echo-capital`), never in clutter.
 - **Clinics:** warmth through stock colour and soft shapes; the card
   doubles as an appointment card (`doctors-studio`, `partick-dental`).
-- **Property, interiors and fit-out:** one owned colour or one line of
-  wit, carried from sign to card (`henshaw-fox`, `fox-real-estate`,
-  `stow-brothers`, `cooke-curtis`).
+- **Property, interiors and fit-out:** one owned colour or one touch of wit,
+  carried from sign to card (`henshaw-fox`, `fox-real-estate`, `stow-brothers`,
+  `cooke-curtis`).
 - **Cafés, restaurants, hospitality:** the card is a piece of the room
   or the food (`mere`, `on-rye`, `nota-bene`, `golden-hour`); formats
   change for the bar (`broadview-hotel`).
@@ -152,7 +152,7 @@ but ordinary"; `rock-demir-energy.md` says so plainly.
   (`oteyza`).
 - **Beauty:** black, white and one product colour, or near-empty white
   (`lov`, `aka-hair`, `francina-models`).
-- **Tech:** one clear sentence or one interface shape on warm paper
+- **Tech:** one clear word mark or one interface shape on warm paper
   (`seegno`, `capt`, `stevenson-systems`).
 
 ## What the UAE and Arabic pieces do well

@@ -16,6 +16,9 @@ both language pages were seen; any scroll video is of the English page.
 
 ## Pieces
 
+Every "small client" line in a study is a shape only: a piece names whom
+it is for, what changes in them, its scenario and why this one (5cm).
+
 | Piece | Kind | Seen |
 |---|---|---|
 | [The Great Harvest](the-great-harvest.md) | exhibition site | D P V, door |
@@ -145,8 +148,9 @@ What the strong ones share:
    name).
    Seen in: gulf-emaar, gulf-jumeirah, gulf-mashreq-neo.
 4. **The first screen is a tool.** A property search strip, a loan
-   calculator, four task cards, a "patient who needs" line with a search.
-   Seen in: gulf-emaar, gulf-emirates-nbd, gulf-ccad, gulf-mediclinic.
+   calculator, four task links (never a row of equal cards), a "patient who
+   needs" line with a search. Seen in: gulf-emaar, gulf-emirates-nbd, gulf-ccad,
+   gulf-mediclinic.
 5. **Price and proof in figures on the picture.** From-price, units left,
    rate beside the result.
    Seen in: gulf-emaar, gulf-emirates-nbd.
@@ -189,8 +193,8 @@ is trust built or lost. None is without a fault.
 
 What the better ones share:
 
-1. **Tasks on the first screen, as checks that need no account:** five
-   cards, a search field, a planner (gulf-rta).
+1. **Tasks on the first screen, as checks that need no account:** five tasks
+   (not a row of equal cards), a search field, a planner (gulf-rta).
 2. **Each service says what it is** in two plain lines before "start"
    (gulf-mohre).
 3. **Sorted by the citizen, not the department:** audience tabs, "most

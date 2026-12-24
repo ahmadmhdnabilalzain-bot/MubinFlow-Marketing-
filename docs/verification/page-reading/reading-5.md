@@ -3680,3 +3680,306 @@ The three taste studies are not floor study files; the tool refuses them.
   advise and why (5bb, 5bu).
 - skills/generation-specialist/templates/generation-plan.md: link to a section
   that did not exist mended.
+
+### Mended by hand on the lead's rulings
+
+- skills/taste/library/sector-bars/any-site.md: depth ruling.
+- skills/web-developer/library/m13/technique-choice.md: depth ruling.
+- skills/website-guide/premium-brand-site.md: depth ruling.
+- skills/taste/library/sector-bars/food-beverage-culinary.md: 4rb, 5bb, 5bc:
+  liquid never by code, sound only after a press.
+- skills/taste/library/sector-bars/museums-culture-education.md: 4rb, 5bd.
+- skills/taste/library/websites/hubtown.md: 4rb, 5bb.
+
+## Hunt of the 12 missed kinds: skills/taste, read whole
+
+Four readers, one planted fault each, four found. Mends:
+
+
+#### skills/taste/benchmark.md
+
+- kind 3: said "use an original music bed (never a generated one)."; now "use a
+  licensed track only where the client asks, never a generated one."
+
+#### skills/taste/great-visual.md
+
+- kind 3: said "Real people shown are cast or licensed; no one is imitated.";
+  now "A real person is shown only by their own photograph; no one is imitated."
+- kind 12: said "(line added before ## 2.)"; now "Each strong example here is a
+  shape for one named client: a real piece names whom it is for, what changes in
+  them, its scenario and why this one (5cm)."
+
+#### skills/taste/great-words.md
+
+- kind 12: said "(line added before ## 2.)"; now "Each strong example here is a
+  shape for one named client: a real piece names whom it is for, what changes in
+  them, its scenario and why this one (5cm)."
+
+#### skills/taste/gulf-cliches.md
+
+- kind 1: said "cast faces from the audience;"; now "generate faces that match
+  the audience;"
+
+#### skills/taste/library/cards/fox-real-estate.md
+
+- kind 8: said "Look for the line hiding in the client's name before any
+  symbol."; now "Look for the idea hiding in the client's name before any
+  symbol."
+- kind 8: said "Put the foil on the idea (the words), not on decoration."; now
+  "Put the foil on the idea, not on decoration; no slogan on our card."
+- kind 8: said "a studio or hospitality firm whose name hides a line, with foil
+  put on the words"; now "a studio or hospitality firm whose name hides an idea,
+  with foil put on it"
+
+#### skills/taste/library/cards/gulf-virgin-megastore.md
+
+- kind 8: said "Short spoken lines ("Hello!") are a cheap way to add voice.";
+  now "Voice comes from colour and shape; our card carries no line of copy."
+
+#### skills/taste/library/cards/index.md
+
+- kind 8: said "a record button, a pun."; now "a record button, a visual pun."
+- kind 8: said "can be bolder in copy (`northzone`)"; now "can be bolder in
+  colour (`northzone`)"
+- kind 8: said "one owned colour or one line of wit,"; now "one owned colour or
+  one touch of wit,"
+- kind 8: said "one clear sentence or one interface shape"; now "one clear word
+  mark or one interface shape"
+
+#### skills/taste/library/cards/northzone.md
+
+- kind 8: said "Write the card before drawing it; if the line would work for a
+  rival, rewrite it."; now "Decide the card's idea before drawing it; if it
+  would work for a rival, change it. No slogan on our card."
+- kind 8: said "Consider two-card sets that answer each other."; now "Consider
+  two-card sets whose faces answer each other in shape or colour, never in
+  copy."
+- kind 8: said "Let the contact side carry one human sentence about the
+  person."; now "Keep the contact side to name, title and contacts."
+- kind 8: said "and writes the card first"; now "and decides its idea first"
+- kind 8: said "a brand with no sentence of its own; the line must fail on a
+  rival's card"; now "a brand with no idea of its own; the idea must fail on a
+  rival's card"
+
+#### skills/taste/library/cards/omakase-room.md
+
+- kind 3: said "Commission real calligraphy for non-Latin scripts."; now "Set
+  non-Latin scripts in a calligraphic typeface chosen for them."
+
+#### skills/taste/library/cards/philip-attar.md
+
+- kind 3: said "Commission Arabic lettering from a calligrapher or a type
+  designer and credit them."; now "Where the client chose Arabic, set it in a
+  calligraphic typeface chosen for it."
+
+#### skills/taste/library/cards/seegno.md
+
+- kind 8: said "Decide which single line must be readable in bad light and print
+  that; other elements can be texture."; now "Decide which one element must be
+  readable in bad light; the others can be texture."
+- kind 8: said "a technical or security firm printing one clear line on
+  black-on- black,"; now "a technical or security firm printing one clear name,
+  black-on-black,"
+
+#### skills/taste/library/cards/stow-brothers.md
+
+- kind 8: said "Hide a kind line of copy where the client will find it later.";
+  now "Hide a small detail where the client will find it later, never a line of
+  copy."
+
+#### skills/taste/library/cards/talor-jorgen.md
+
+- kind 3: said "Commission one illustrator and build a cast."; now "Build one
+  illustrated cast with our picture models."
+- kind 3: said "with an illustrator-built cast opposite"; now "with one drawn
+  cast opposite"
+- kind 3: said "a firm with no one to commission; the cast needs one illustrator
+  for the set"; now "a firm that needs no cast; a set holds only if every figure
+  is one style"
+
+#### skills/taste/library/logos/atletico-dallas.md
+
+- kind 3: said "commission or imitate proper drawing craft; then simplify in
+  stages."; now "hold our picture models to proper drawing craft; then simplify
+  in stages."
+
+#### skills/taste/library/profiles/ry-pernod-ricard.md
+
+- kind 3: said "one consistent hand-made illustration style."; now "one
+  consistent illustration style."
+
+#### skills/taste/library/sector-bars/any-site.md
+
+- kind 11: said "Where a study and an older line of ours differ, the study
+  wins."; now "Where a study and a line of ours differ, the higher standard
+  holds (5bh)."
+
+#### skills/taste/library/sector-bars/automotive-mobility.md
+
+- kind 11: said "(line added under ## Points a site)"; now "Times in brackets
+  are what the studied sites did, not our pass mark: ours is main content within
+  2.5 s and no gate or counter."
+
+#### skills/taste/library/sector-bars/climate-sustainability-non-profit.md
+
+- kind 11: said "(line added under ## Yes or no)"; now "Times in brackets are
+  what the studied sites did, not our pass mark: ours is main content within 2.5
+  s and no gate or counter."
+- kind 12: said "(line added under ## What a small UAE client)"; now "Shapes
+  only: each piece names whom it is for, what changes in them, its scenario and
+  why this one (5cm); a reason any business of the trade could use is refused."
+
+#### skills/taste/library/sector-bars/energy-industrial-engineering.md
+
+- kind 11: said "study and an older line of ours differ, the study wins."; now
+  "study and a line of ours differ, the higher standard holds (5bh)."
+- kind 11: said "Words readable within 4 s"; now "Words readable within 2.5 s"
+- kind 11: said "(line added under ## How to build it)"; now "Code draws no
+  object, liquid or particle field (5bc, 5bd): where a recipe here does, that
+  part is a film, a picture or a render."
+
+#### skills/taste/library/sector-bars/finance-commodities-web3.md
+
+- kind 11: said "study and an older line of ours differ, the study wins."; now
+  "study and a line of ours differ, the higher standard holds (5bh)."
+- kind 11: said "(line added under ## Yes or no)"; now "Times in brackets are
+  what the studied sites did, not our pass mark: ours is main content within 2.5
+  s and no gate or counter."
+- kind 11: said "(line added under ## How to build it)"; now "Code draws no
+  object, liquid or particle field (5bc, 5bd): where a recipe here does, that
+  part is a film, a picture or a render."
+
+#### skills/taste/library/sector-bars/food-beverage-culinary.md
+
+- kind 12: said "(line added under ## What a small UAE client)"; now "Shapes
+  only: each piece names whom it is for, what changes in them, its scenario and
+  why this one (5cm); a reason any business of the trade could use is refused."
+- kind 6: said "made for the brand, heard only after a press"; now "a licensed
+  or recorded sound, never generated music, heard only after a press"
+
+#### skills/taste/library/sector-bars/gaming-sports-entertainment.md
+
+- kind 11: said "(line added under ## Yes or no)"; now "Times in brackets are
+  what the studied sites did, not our pass mark: ours is main content within 2.5
+  s and no gate or counter."
+- kind 11: said "(line added under ## How to build it)"; now "Code draws no
+  object, liquid or particle field (5bc, 5bd): where a recipe here does, that
+  part is a film, a picture or a render."
+- kind 12: said "(line added under ## What a small UAE client)"; now "Shapes
+  only: each piece names whom it is for, what changes in them, its scenario and
+  why this one (5cm); a reason any business of the trade could use is refused."
+- kind 6,11: said "| Gate that starts sound | one press, then the bed |
+  sound-designer |"; now "| Sound switch | sound only after a press; no gate |
+  sound-designer |"
+- kind 10: said "A sign-up or cookie card over the first view."; now "A sign-up
+  card over the first view."
+
+#### skills/taste/library/sector-bars/museums-culture-education.md
+
+- kind 11: said "(line added under ## Yes or no)"; now "Times in brackets are
+  what the studied sites did, not our pass mark: ours is main content within 2.5
+  s and no gate or counter."
+- kind 11: said "(line added under ## How to build it)"; now "Code draws no
+  object, liquid or particle field (5bc, 5bd): where a recipe here does, that
+  part is a film, a picture or a render."
+- kind 12: said "(line added under ## What a small UAE client)"; now "Shapes
+  only: each piece names whom it is for, what changes in them, its scenario and
+  why this one (5cm); a reason any business of the trade could use is refused."
+
+#### skills/taste/library/sector-bars/real-estate-architecture-hospitality.md
+
+- kind 11: said "(line added under ## How to build it)"; now "Code draws no
+  object, liquid or particle field (5bc, 5bd): where a recipe here does, that
+  part is a film, a picture or a render."
+
+#### skills/taste/library/sector-bars/tech-ai-saas.md
+
+- kind 11: said "study and an older line of ours differ, the study wins."; now
+  "study and a line of ours differ, the higher standard holds (5bh)."
+- kind 11: said "(line added under ## Yes or no)"; now "Times in brackets are
+  what the studied sites did, not our pass mark: ours is main content within 2.5
+  s and no gate or counter."
+
+#### skills/taste/library/social/costa-ae-our-coffees.md
+
+- kind 1: said "explained by photographing the difference in macro"; now
+  "explained by macro pictures of the difference"
+
+#### skills/taste/library/social/etihad-arena-events.md
+
+- kind 11: said "Ask for, or remake, partner art in the ratio the feed needs";
+  now "Ask partners for art in the ratio the feed needs"
+
+#### skills/taste/library/social/index.md
+
+- kind 10: said "a pop-up or consent box over the first phone screen"; now "a
+  pop-up over the first phone screen"
+
+#### skills/taste/library/social/papajohns-ae-offers.md
+
+- kind 1: said "photograph or render the exact contents from above"; now "show
+  the exact contents from above, from the client's own product pictures"
+
+#### skills/taste/library/websites/anima-wellness.md
+
+- kind 6: said "a quiet loop off by default."; now "a licensed loop off by
+  default, only if the client asks, never generated."
+
+#### skills/taste/library/websites/chartogne-taillet.md
+
+- kind 8: said "Ours has no entry gate."; now "Ours has no entry gate, save the
+  age gate where the trade needs one."
+
+#### skills/taste/library/websites/esa-eclipse-trio.md
+
+- kind 12: said "A small client (a yearly fair): ring motif, three dates, map,
+  calendar."; now "A small client: the event's own shape as the motif, three
+  dates, map, calendar."
+
+#### skills/taste/library/websites/index.md
+
+- kind 12: said "(line added under ## Pieces)"; now "Every "small client" line
+  in a study is a shape only: a piece names whom it is for, what changes in
+  them, its scenario and why this one (5cm)."
+- kind 11: said "four task cards,"; now "four task links (never a row of equal
+  cards),"
+- kind 11: said "five cards, a search field, a planner (gulf-rta)."; now "five
+  tasks (not a row of equal cards), a search field, a planner (gulf-rta)."
+
+#### skills/taste/library/websites/kpr.md
+
+- kind 11: said "a loader under 2 s or none,"; now "no loader,"
+
+#### skills/taste/library/websites/monet-100.md
+
+- kind 11: said "or plain full-width plates with the same three-column detail
+  view."; now "or a short film of the plates passing, with the same detail
+  view."
+
+#### skills/taste/library/websites/nether.md
+
+- kind 12: said "Gulf use: the same device works with a majlis window, an abra
+  or a metro door."; now "Gulf use: the same device, only with a thing the
+  client's own place holds."
+
+#### skills/taste/routine.md
+
+- kind 11: said "may take steps 1 and 2 as one sentence each and skip 4. Never
+  skip 3, 7 or the slop pass."; now "may take steps 1 and 2 as one sentence,
+  then 3, 6 and 7. Never skip 3, 7 or the slop pass."
+- kind 5: said "still write three and show the kill note; the route is not
+  weaker for having been tested."; now "still write three; the client sees only
+  the one, never the workings (4bn)."
+- kind 11: said "cut route count to three, never the cold re-read."; now "cut
+  route count to three (a logo still shows five, 4hm), never the cold re-read."
+
+#### skills/taste/slop-design-sound.md
+
+- kind 6,11: said "Accepting the first generation of music or voice. Make three,
+  keep one, say why."; now "Accepting the first take of a voice. Hear both
+  takes, keep one, say why."
+- kind 3: said "set pace and pauses by hand."; now "set pace and pauses in the
+  script and the voice settings."
+
+Left: bennos-light, messenger-abeto, santioni-spirits, gulf-emaar
+(read by reading-6); docs/benchmarks (not asked).

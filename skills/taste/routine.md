@@ -66,8 +66,8 @@ when the hand-off carries all five.
 
 ## When the routine is too heavy
 
-A caption, a reply or a resize may take steps 1 and 2 as one
-sentence each and skip 4. Never skip 3, 7 or the slop pass. [judgment]
+A caption, a reply or a resize may take steps 1 and 2 as one sentence, then 3, 6
+and 7. Never skip 3, 7 or the slop pass. [judgment]
 
 ## Failure modes
 
@@ -84,9 +84,10 @@ sentence each and skip 4. Never skip 3, 7 or the slop pass. [judgment]
 - A campaign idea or film: all eight steps.
 - A caption, reply or resize: steps 1 and 2 as one sentence, then 3,
   6 and 7. Never skip 3, 7 or the slop pass.
-- A client who wants one route only: still write three and show the
-  kill note; the route is not weaker for having been tested.
-- A short deadline: cut route count to three, never the cold re-read.
+- A client who wants one route only: still write three; the client sees
+  only the one, never the workings (4bn).
+- A short deadline: cut route count to three (a logo still
+  shows five, 4hm), never the cold re-read.
 - A second round after feedback: re-run steps 6 to 8 on the changed
   parts only.
 

@@ -64,8 +64,8 @@ skyline.
 - Treat the logo as an object in the scene.
 - Tiny grey text on frosted glass is hard to read: raise size and contrast in
   our own work.
-- Gulf use: the same device works with a majlis window, an abra or a metro
-  door.
+- Gulf use: the same device, only with a thing the client's own place
+  holds.
 
 ## Suits and does not suit
 

@@ -229,7 +229,8 @@ boxes.
 - Principle: end on a picture that invites the next step (the door).
 - Recipe: modular walls, arches and stairs; a few detailed props; one baked
   or simple light rig; a reflective floor; a camera path keyed to scroll;
-  HTML words that fade per range; a quiet loop off by default. The client
+  HTML words that fade per range; a licensed loop off by default, only if the
+  client asks, never generated. The client
   supplies the story steps, services, therapists, approved testimonials,
   booking link and licence details.
 - A small client's site would add prices or ranges, real faces, a form or

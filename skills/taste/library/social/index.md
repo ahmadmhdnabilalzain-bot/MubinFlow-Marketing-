@@ -105,9 +105,8 @@ Limits, stated plainly:
 Many messages per frame; a new style for every post; stock
 skylines; gradients and sparkle effects; four buttons; points
 instead of rewards; "luxury redefined" lines with no figure; a
-price hidden behind a click; a pop-up or consent box over the
-first phone screen (seen on Nike, Starbucks, BMW, Puma and
-Etihad Arena captures).
+price hidden behind a click; a pop-up over the first phone screen (seen on Nike,
+Starbucks, BMW, Puma and Etihad Arena captures).
 
 ## What the Gulf and Arabic pieces do well
 

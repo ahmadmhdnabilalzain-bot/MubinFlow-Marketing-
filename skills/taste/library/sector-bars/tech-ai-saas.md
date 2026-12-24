@@ -2,7 +2,7 @@
 
 The owner's floor for this sector. No site of ours may be weaker. It is a
 list of what to check and how to think, never a design to copy. Where a
-study and an older line of ours differ, the study wins.
+study and a line of ours differ, the higher standard holds (5bh).
 
 Built from five finished studies: [Oryzo](../websites/oryzo.md),
 [Kriss.ai](../websites/kriss-ai.md),
@@ -13,6 +13,9 @@ and N. N was read from the studio's clips only (its site was down), so it
 is cited only for what the clips show.
 
 ## Yes or no, from looking
+
+Times in brackets are what the studied sites did, not our pass mark: ours
+is main content within 2.5 s and no gate or counter.
 
 A reviewer answers each on desktop and on phone. Any "no" sends the site
 back. All thresholds are our own bar. [judgment]

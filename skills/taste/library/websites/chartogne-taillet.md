@@ -48,7 +48,7 @@ About 8 to 9 s from Enter to the village on both desktop entries (23.5 to
 32 s, and 325 to 333 s).
 
 Their choice, not ours: a gate that must be passed before the page. Ours has no
-entry gate.
+entry gate, save the age gate where the trade needs one.
 
 Their choice, not ours: an opening or loader that makes the visitor wait. Ours
 is short, skippable and holds nothing back (4jg).

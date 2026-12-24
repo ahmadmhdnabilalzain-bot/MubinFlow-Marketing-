@@ -12,6 +12,9 @@ so no point asks for either from the sites alone.
 
 ## Points a site must meet
 
+Times in brackets are what the studied sites did, not our pass mark: ours
+is main content within 2.5 s and no gate or counter.
+
 1. Subject: a full-screen picture or film of the client's vehicle or work
    fills the view within the first three screens (F stitching photo grows
    to full bleed; R and S film on screen one; L film; P film grows to full).

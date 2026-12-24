@@ -18,7 +18,7 @@ traps from "Traps".
 
 - Rule: a brand or agency site that must sell a premium service takes
   one of live 3D (rungs 7 and 8), film or 3D made in advance (rung 4),
-  picked for the idea and recorded (5bb), with 3 for scroll and a
+  the client picks it, we advise one and say why (5bb), with 3 for scroll and a
   designed fallback. A client asking for 3D or "advanced" gets it;
   never downgrade on taste. Content-heavy or form-heavy
   work starts at the first rung that meets the brief and climbs only
@@ -46,7 +46,8 @@ traps from "Traps".
 
 - "Make the hero feel premium": for a brand or sales site, a live
   three.js or R3F scene, a film, or a sequence made from real models,
-  picked for the idea, lazy, over a designed poster. A still plus CSS
+  the client picks it, we advise one and say why,
+  lazy, over a designed poster. A still plus CSS
   reveal is only the fallback or the pick for restrained cases above.
 - "Show the product from all sides": model-viewer. Not R3F unless the
   page around it is also 3D.

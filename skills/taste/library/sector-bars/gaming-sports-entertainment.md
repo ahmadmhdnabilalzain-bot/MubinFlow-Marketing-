@@ -13,6 +13,9 @@ Built from five studied sites:
 
 ## Yes or no, from looking
 
+Times in brackets are what the studied sites did, not our pass mark: ours
+is main content within 2.5 s and no gate or counter.
+
 A reviewer answers each on desktop and on phone, with what they saw. Any
 "no" sends the site back. [judgment]
 
@@ -143,7 +146,7 @@ Floors that a tidy site can meet. They are not the bar. [judgment]
 ## Weak versions
 
 - A full-screen trailer with a logo and nothing to do.
-- A sign-up or cookie card over the first view.
+- A sign-up card over the first view.
 - A 3D model that turns, tied to neither pointer nor story.
 - Screens of empty scrolling between chapters.
 - Tiny spaced captions that cannot be read.
@@ -153,6 +156,10 @@ Floors that a tidy site can meet. They are not the bar. [judgment]
 - A toy with no way to reach the maker.
 
 ## What a small UAE client can have
+
+Shapes only: each piece names whom it is for, what changes in them, its
+scenario and why this one (5cm); a reason any business of the trade could
+use is refused.
 
 Kept at every budget: one physical idea, a signature act, a brand opening
 that holds nothing back, designed changes, a count or proof, the action in
@@ -178,6 +185,9 @@ Prices in AED, the languages the client chooses when asked (Arabic right to
 left where chosen), booking by WhatsApp or call. [judgment]
 
 ## How to build it
+
+Code draws no object, liquid or particle field (5bc, 5bd): where a recipe
+here does, that part is a film, a picture or a render.
 
 A recipe says how a studied site did it. Where it draws a picture, object or
 scene in code (lines, rings, discs, particle shapes), that is their choice,
@@ -207,7 +217,7 @@ Recipes are our reading of what the screen shows, not the studios' code.
 | Reel and globe (Siena) | video textures on curved planes, | web-blocks, |
 | | sliced titles, grain overlay, | shaders |
 | | a sphere of thumbnails | |
-| Gate that starts sound | one press, then the bed | sound-designer |
+| Sound switch | sound only after a press; no gate | sound-designer |
 
 - Camera and light: on Lando Norris the page is the camera (flat layers at
   different speeds) and the helmet has a soft studio box light with no cast

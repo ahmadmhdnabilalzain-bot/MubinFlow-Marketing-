@@ -54,8 +54,8 @@ stretched to fit, plus a gold swoosh.
 
 ## Lessons for our agent
 
-- Commission Arabic lettering from a calligrapher or a type designer and
-  credit them.
+- Where the client chose Arabic, set it in a calligraphic typeface chosen
+  for it.
 - Consider one script per side, each with its own finish.
 - An emblem with no ink is a dignified way to carry a second language or a
   family name.

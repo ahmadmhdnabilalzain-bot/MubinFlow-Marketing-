@@ -20,6 +20,10 @@ equal cards, stock sofa icon.
 Strong: one oversized photo of a worn sofa arm, the line set left in
 a condensed serif, a single ochre accent used once.
 
+Each strong example here is a shape for one named client: a real piece
+names whom it is for, what changes in them, its scenario and why this
+one (5cm).
+
 ## 2. Photo and AI picture
 
 Signs:
@@ -29,7 +33,8 @@ Signs:
 - Texture is uneven where real life is: pores, fabric, dust, wear.
 - Every readable word is right, in the right language and script.
 - It looks like a frame from a day, not a render of a prompt.
-- Real people shown are cast or licensed; no one is imitated.
+- A real person is shown only by their own photograph; no one is
+  imitated.
 
 Weak, Mizan Dental: a symmetrical smiling model, glossy skin,
 floating lens flare.

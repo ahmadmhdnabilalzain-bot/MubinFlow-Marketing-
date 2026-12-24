@@ -53119,7 +53119,7 @@
    "file": "skills/taste/library/cards/index.md",
    "line": 141,
    "words": [
-    "copy (`northzone`) or pattern (`echo-capital`), never in ",
+    "(`northzone`) or pattern (`echo-capital`), never in ",
     "clutter."
    ],
    "kinds": "logo-and-identity",
@@ -53241,12 +53241,27 @@
    ]
   },
   {
-   "id": "skills/taste/library/cards/northzone.md:63",
+   "id": "skills/taste/library/cards/northzone.md:57",
    "file": "skills/taste/library/cards/northzone.md",
-   "line": 63,
+   "line": 57,
    "words": [
-    "- Does not suit: a brand with no sentence of its own; the ",
-    "line must fail on a"
+    "colour, never in copy."
+   ],
+   "kinds": "logo-and-identity",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/cards/northzone.md:64",
+   "file": "skills/taste/library/cards/northzone.md",
+   "line": 64,
+   "words": [
+    "- Does not suit: a brand with no idea of its own; the idea ",
+    "must fail on a"
    ],
    "kinds": "logo-and-identity",
    "check": "review",
@@ -53308,8 +53323,8 @@
    "file": "skills/taste/library/cards/seegno.md",
    "line": 55,
    "words": [
-    "- Decide which single line must be readable in bad light ",
-    "and print that; other"
+    "- Decide which one element must be readable in bad light; ",
+    "the others can"
    ],
    "kinds": "logo-and-identity",
    "check": "review",
@@ -53335,12 +53350,44 @@
    ]
   },
   {
+   "id": "skills/taste/library/cards/stow-brothers.md:51",
+   "file": "skills/taste/library/cards/stow-brothers.md",
+   "line": 51,
+   "words": [
+    "- Hide a small detail where the client will find it later, ",
+    "never a line"
+   ],
+   "kinds": "logo-and-identity",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
    "id": "skills/taste/library/cards/summerhill-market.md:34",
    "file": "skills/taste/library/cards/summerhill-market.md",
    "line": 34,
    "words": [
     "- Illustration is light line work that never competes with ",
     "the name."
+   ],
+   "kinds": "logo-and-identity",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/cards/talor-jorgen.md:58",
+   "file": "skills/taste/library/cards/talor-jorgen.md",
+   "line": 58,
+   "words": [
+    "- Does not suit: a firm that needs no cast; a set holds ",
+    "only if every figure is"
    ],
    "kinds": "logo-and-identity",
    "check": "review",
@@ -53870,8 +53917,8 @@
    "file": "skills/taste/library/sector-bars/any-site.md",
    "line": 6,
    "words": [
-    "think, never a design to copy. Where a study and an older ",
-    "line of ours"
+    "think, never a design to copy. Where a study and a line of ",
+    "ours differ, the"
    ],
    "kinds": "website",
    "check": "review",
@@ -54120,9 +54167,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/automotive-mobility.md:21",
+   "id": "skills/taste/library/sector-bars/automotive-mobility.md:24",
    "file": "skills/taste/library/sector-bars/automotive-mobility.md",
-   "line": 21,
+   "line": 24,
    "words": [
     "3. Journey: at least 5 chapters, each with its own picture ",
     "or ground, not a"
@@ -54136,9 +54183,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/automotive-mobility.md:38",
+   "id": "skills/taste/library/sector-bars/automotive-mobility.md:41",
    "file": "skills/taste/library/sector-bars/automotive-mobility.md",
-   "line": 38,
+   "line": 41,
    "words": [
     "(mask, wipe, slide or grow), never only a plain jump (F ",
     "menu shrinks the"
@@ -54152,9 +54199,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/automotive-mobility.md:46",
+   "id": "skills/taste/library/sector-bars/automotive-mobility.md:49",
    "file": "skills/taste/library/sector-bars/automotive-mobility.md",
-   "line": 46,
+   "line": 49,
    "words": [
     "10. Buttons: at least 3 controls change more than their ",
     "shade on hover or"
@@ -54168,9 +54215,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/automotive-mobility.md:53",
+   "id": "skills/taste/library/sector-bars/automotive-mobility.md:56",
    "file": "skills/taste/library/sector-bars/automotive-mobility.md",
-   "line": 53,
+   "line": 56,
    "words": [
     "12. Type: a name or headline at least 5% of screen height ",
     "that changes with"
@@ -54184,9 +54231,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/automotive-mobility.md:68",
+   "id": "skills/taste/library/sector-bars/automotive-mobility.md:71",
    "file": "skills/taste/library/sector-bars/automotive-mobility.md",
-   "line": 68,
+   "line": 71,
    "words": [
     "at least one real price or \"from\" figure is written where ",
     "the buyer"
@@ -54200,9 +54247,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/automotive-mobility.md:72",
+   "id": "skills/taste/library/sector-bars/automotive-mobility.md:75",
    "file": "skills/taste/library/sector-bars/automotive-mobility.md",
-   "line": 72,
+   "line": 75,
    "words": [
     "## Principles for a scene (never a scene to copy)"
    ],
@@ -54215,9 +54262,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/automotive-mobility.md:122",
+   "id": "skills/taste/library/sector-bars/automotive-mobility.md:125",
    "file": "skills/taste/library/sector-bars/automotive-mobility.md",
-   "line": 122,
+   "line": 125,
    "words": [
     "- Never dropped to a plain page: the journey in chapters, ",
     "the look-around and"
@@ -54231,9 +54278,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/automotive-mobility.md:123",
+   "id": "skills/taste/library/sector-bars/automotive-mobility.md:126",
    "file": "skills/taste/library/sector-bars/automotive-mobility.md",
-   "line": 123,
+   "line": 126,
    "words": [
     "the pinned action stay. A vehicle is never invented by a ",
     "picture maker."
@@ -54247,9 +54294,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/automotive-mobility.md:130",
+   "id": "skills/taste/library/sector-bars/automotive-mobility.md:133",
    "file": "skills/taste/library/sector-bars/automotive-mobility.md",
-   "line": 130,
+   "line": 133,
    "words": [
     "- Body text at least 16 px; labels never under 12 px."
    ],
@@ -54286,38 +54333,16 @@
   {
    "id": [
     "skills/taste/library/sector-bars/climate-sustainability-",
-    "non-profit.md:27"
+    "non-profit.md:30"
    ],
    "file": [
     "skills/taste/library/sector-bars/climate-sustainability-",
     "non-profit.md"
    ],
-   "line": 27,
+   "line": 30,
    "words": [
     "3. Chapters: does the visitor travel through at least 4 ",
     "distinct states of"
-   ],
-   "kinds": "all",
-   "check": "review",
-   "reasonKey": "judge",
-   "reason": [
-    "a judging criterion: a held judge scores it (judging hold, ",
-    "4ts), so it is read, not computed"
-   ]
-  },
-  {
-   "id": [
-    "skills/taste/library/sector-bars/climate-sustainability-",
-    "non-profit.md:62"
-   ],
-   "file": [
-    "skills/taste/library/sector-bars/climate-sustainability-",
-    "non-profit.md"
-   ],
-   "line": 62,
-   "words": [
-    "11. Controls: do at least 3 kinds of control have their ",
-    "own state, seen in"
    ],
    "kinds": "all",
    "check": "review",
@@ -54338,6 +54363,28 @@
    ],
    "line": 65,
    "words": [
+    "11. Controls: do at least 3 kinds of control have their ",
+    "own state, seen in"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": [
+    "skills/taste/library/sector-bars/climate-sustainability-",
+    "non-profit.md:68"
+   ],
+   "file": [
+    "skills/taste/library/sector-bars/climate-sustainability-",
+    "non-profit.md"
+   ],
+   "line": 68,
+   "words": [
     "12. Type: is the title in the site's own face at least ",
     "about 4% of screen"
    ],
@@ -54352,13 +54399,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/climate-sustainability-",
-    "non-profit.md:110"
+    "non-profit.md:113"
    ],
    "file": [
     "skills/taste/library/sector-bars/climate-sustainability-",
     "non-profit.md"
    ],
-   "line": 110,
+   "line": 113,
    "words": [
     "- Keep the scene behind panels, so the place is never ",
     "lost."
@@ -54374,13 +54421,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/climate-sustainability-",
-    "non-profit.md:121"
+    "non-profit.md:124"
    ],
    "file": [
     "skills/taste/library/sector-bars/climate-sustainability-",
     "non-profit.md"
    ],
-   "line": 121,
+   "line": 124,
    "words": [
     "leaves the site; where giving must go through a licensed ",
     "body, name it."
@@ -54396,13 +54443,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/climate-sustainability-",
-    "non-profit.md:122"
+    "non-profit.md:125"
    ],
    "file": [
     "skills/taste/library/sector-bars/climate-sustainability-",
     "non-profit.md"
    ],
-   "line": 122,
+   "line": 125,
    "words": [
     "- Words stay readable if the scene never loads."
    ],
@@ -54417,13 +54464,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/climate-sustainability-",
-    "non-profit.md:138"
+    "non-profit.md:145"
    ],
    "file": [
     "skills/taste/library/sector-bars/climate-sustainability-",
     "non-profit.md"
    ],
-   "line": 138,
+   "line": 145,
    "words": [
     "every view. Made smaller: the number of worlds, the ",
     "models, the film. Never"
@@ -54439,13 +54486,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/climate-sustainability-",
-    "non-profit.md:143"
+    "non-profit.md:150"
    ],
    "file": [
     "skills/taste/library/sector-bars/climate-sustainability-",
     "non-profit.md"
    ],
-   "line": 143,
+   "line": 150,
    "words": [
     "Net's idea). Film only if they have their own."
    ],
@@ -54460,13 +54507,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/climate-sustainability-",
-    "non-profit.md:160"
+    "non-profit.md:167"
    ],
    "file": [
     "skills/taste/library/sector-bars/climate-sustainability-",
     "non-profit.md"
    ],
-   "line": 160,
+   "line": 167,
    "words": [
     "Their libraries are their choice too: we never use GSAP, ",
     "and we keep"
@@ -54570,13 +54617,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/energy-industrial-engin",
-    "eering.md:176"
+    "eering.md:179"
    ],
    "file": [
     "skills/taste/library/sector-bars/energy-industrial-engin",
     "eering.md"
    ],
-   "line": 176,
+   "line": 179,
    "words": [
     "Never dropped to: a hero photograph, three boxes and a ",
     "form."
@@ -54592,13 +54639,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/energy-industrial-engin",
-    "eering.md:188"
+    "eering.md:191"
    ],
    "file": [
     "skills/taste/library/sector-bars/energy-industrial-engin",
     "eering.md"
    ],
-   "line": 188,
+   "line": 191,
    "words": [
     "on film-heavy pages, so do not copy that weight)."
    ],
@@ -54629,10 +54676,10 @@
   {
    "id": [
     "skills/taste/library/sector-bars/finance-commodities-web",
-    "3.md:28"
+    "3.md:31"
    ],
    "file": "skills/taste/library/sector-bars/finance-commodities-web3.md",
-   "line": 28,
+   "line": 31,
    "words": [
     "at least 5 chapters that each look different? (M: 5 ",
     "chapters over about"
@@ -54648,10 +54695,10 @@
   {
    "id": [
     "skills/taste/library/sector-bars/finance-commodities-web",
-    "3.md:67"
+    "3.md:70"
    ],
    "file": "skills/taste/library/sector-bars/finance-commodities-web3.md",
-   "line": 67,
+   "line": 70,
    "words": [
     "11. Light and ground: does the light or ground turn at ",
     "least 3 times down"
@@ -54667,10 +54714,10 @@
   {
    "id": [
     "skills/taste/library/sector-bars/finance-commodities-web",
-    "3.md:73"
+    "3.md:76"
    ],
    "file": "skills/taste/library/sector-bars/finance-commodities-web3.md",
-   "line": 73,
+   "line": 76,
    "words": [
     "12. Proof in the world: is at least one proof staged in ",
     "the scene or in"
@@ -54686,10 +54733,10 @@
   {
    "id": [
     "skills/taste/library/sector-bars/finance-commodities-web",
-    "3.md:190"
+    "3.md:196"
    ],
    "file": "skills/taste/library/sector-bars/finance-commodities-web3.md",
-   "line": 190,
+   "line": 196,
    "words": [
     "Kept: one world or object made for them, self-motion, at ",
     "least 5 chapters"
@@ -54705,10 +54752,10 @@
   {
    "id": [
     "skills/taste/library/sector-bars/finance-commodities-web",
-    "3.md:199"
+    "3.md:205"
    ],
    "file": "skills/taste/library/sector-bars/finance-commodities-web3.md",
-   "line": 199,
+   "line": 205,
    "words": [
     "Never dropped to: a single film or photograph over ",
     "ordinary sections."
@@ -54724,10 +54771,10 @@
   {
    "id": [
     "skills/taste/library/sector-bars/finance-commodities-web",
-    "3.md:213"
+    "3.md:219"
    ],
    "file": "skills/taste/library/sector-bars/finance-commodities-web3.md",
-   "line": 213,
+   "line": 219,
    "words": [
     "references fall short here, so ours must not copy that."
    ],
@@ -54742,10 +54789,10 @@
   {
    "id": [
     "skills/taste/library/sector-bars/finance-commodities-web",
-    "3.md:214"
+    "3.md:220"
    ],
    "file": "skills/taste/library/sector-bars/finance-commodities-web3.md",
-   "line": 214,
+   "line": 220,
    "words": [
     "- Every screen size served: never refuse a tablet (K ",
     "does)."
@@ -54871,11 +54918,12 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/food-beverage-culinary.md:141",
+   "id": "skills/taste/library/sector-bars/food-beverage-culinary.md:117",
    "file": "skills/taste/library/sector-bars/food-beverage-culinary.md",
-   "line": 141,
+   "line": 117,
    "words": [
-    "- The words stay readable if the scene never loads."
+    "- Where sound plays: a licensed or recorded sound, never ",
+    "generated music,"
    ],
    "kinds": "all",
    "check": "review",
@@ -54890,6 +54938,21 @@
    "file": "skills/taste/library/sector-bars/food-beverage-culinary.md",
    "line": 142,
    "words": [
+    "- The words stay readable if the scene never loads."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/sector-bars/food-beverage-culinary.md:143",
+   "file": "skills/taste/library/sector-bars/food-beverage-culinary.md",
+   "line": 143,
+   "words": [
     "- Never make the product wait behind a long story: give a ",
     "one-press way."
    ],
@@ -54902,9 +54965,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/food-beverage-culinary.md:153",
+   "id": "skills/taste/library/sector-bars/food-beverage-culinary.md:154",
    "file": "skills/taste/library/sector-bars/food-beverage-culinary.md",
-   "line": 153,
+   "line": 154,
    "words": [
     "- A basket or button that opens and never loads (Kombu's ",
     "cart did not fill in"
@@ -54918,12 +54981,27 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/food-beverage-culinary.md:163",
+   "id": "skills/taste/library/sector-bars/food-beverage-culinary.md:168",
    "file": "skills/taste/library/sector-bars/food-beverage-culinary.md",
-   "line": 163,
+   "line": 168,
    "words": [
-    "(4 to 6 screens), the products (3), the length of any ",
-    "story. Never dropped"
+    "(chapters, products, length of story), never the bar ",
+    "(4rb). Never dropped"
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/sector-bars/food-beverage-culinary.md:221",
+   "file": "skills/taste/library/sector-bars/food-beverage-culinary.md",
+   "line": 221,
+   "words": [
+    "never fails."
    ],
    "kinds": "all",
    "check": "review",
@@ -54958,13 +55036,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
-    "ment.md:19"
+    "ment.md:22"
    ],
    "file": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
     "ment.md"
    ],
-   "line": 19,
+   "line": 22,
    "words": [
     "1. Subject alive: with the pointer still, do at least two ",
     "separate things on"
@@ -54980,13 +55058,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
-    "ment.md:26"
+    "ment.md:29"
    ],
    "file": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
     "ment.md"
    ],
-   "line": 26,
+   "line": 29,
    "words": [
     "two or more speeds, across at least 3 chapters? (Lando ",
     "Norris layers at"
@@ -55002,13 +55080,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
-    "ment.md:53"
+    "ment.md:56"
    ],
    "file": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
     "ment.md"
    ],
-   "line": 53,
+   "line": 56,
    "words": [
     "7. Controls: do at least 4 controls have their own state ",
     "or small motion, about"
@@ -55024,13 +55102,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
-    "ment.md:58"
+    "ment.md:61"
    ],
    "file": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
     "ment.md"
    ],
-   "line": 58,
+   "line": 61,
    "words": [
     "8. Ground by chapter: are there at least 3 grounds or ",
     "moods that change with"
@@ -55046,13 +55124,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
-    "ment.md:63"
+    "ment.md:66"
    ],
    "file": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
     "ment.md"
    ],
-   "line": 63,
+   "line": 66,
    "words": [
     "9. Type: does a line of display type stand at least about ",
     "4% of screen height,"
@@ -55068,13 +55146,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
-    "ment.md:74"
+    "ment.md:77"
    ],
    "file": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
     "ment.md"
    ],
-   "line": 74,
+   "line": 77,
    "words": [
     "treated one way, never stock? (Lando Norris own portraits, ",
     "race photographs"
@@ -55090,13 +55168,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
-    "ment.md:87"
+    "ment.md:90"
    ],
    "file": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
     "ment.md"
    ],
-   "line": 87,
+   "line": 90,
    "words": [
     "14. Length of story: are there at least 5 screens or ",
     "scenes where what is"
@@ -55112,13 +55190,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
-    "ment.md:141"
+    "ment.md:144"
    ],
    "file": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
     "ment.md"
    ],
-   "line": 141,
+   "line": 144,
    "words": [
     "- Words stay readable if the scene never loads."
    ],
@@ -55133,13 +55211,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
-    "ment.md:161"
+    "ment.md:168"
    ],
    "file": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
     "ment.md"
    ],
-   "line": 161,
+   "line": 168,
    "words": [
     "Never dropped to a plain page. [judgment]"
    ],
@@ -55154,13 +55232,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
-    "ment.md:220"
+    "ment.md:230"
    ],
    "file": [
     "skills/taste/library/sector-bars/gaming-sports-entertain",
     "ment.md"
    ],
-   "line": 220,
+   "line": 230,
    "words": [
     "drop it, never the act that answers the visitor."
    ],
@@ -55732,10 +55810,10 @@
   {
    "id": [
     "skills/taste/library/sector-bars/museums-culture-educati",
-    "on.md:39"
+    "on.md:42"
    ],
    "file": "skills/taste/library/sector-bars/museums-culture-education.md",
-   "line": 39,
+   "line": 42,
    "words": [
     "4. Chapters: are there at least 3 distinct places, rooms ",
     "or chapters to"
@@ -55751,10 +55829,10 @@
   {
    "id": [
     "skills/taste/library/sector-bars/museums-culture-educati",
-    "on.md:72"
+    "on.md:75"
    ],
    "file": "skills/taste/library/sector-bars/museums-culture-education.md",
-   "line": 72,
+   "line": 75,
    "words": [
     "12. Controls: do at least 3 kinds of control have their ",
     "own state, seen in"
@@ -55770,10 +55848,10 @@
   {
    "id": [
     "skills/taste/library/sector-bars/museums-culture-educati",
-    "on.md:76"
+    "on.md:79"
    ],
    "file": "skills/taste/library/sector-bars/museums-culture-education.md",
-   "line": 76,
+   "line": 79,
    "words": [
     "be art, at least about 4% of screen height? (Benno name ",
     "32%; Monet"
@@ -55789,10 +55867,10 @@
   {
    "id": [
     "skills/taste/library/sector-bars/museums-culture-educati",
-    "on.md:115"
+    "on.md:118"
    ],
    "file": "skills/taste/library/sector-bars/museums-culture-education.md",
-   "line": 115,
+   "line": 118,
    "words": [
     "- First picture within about 2 s; first load under about ",
     "30 MB only if it"
@@ -55808,10 +55886,10 @@
   {
    "id": [
     "skills/taste/library/sector-bars/museums-culture-educati",
-    "on.md:122"
+    "on.md:125"
    ],
    "file": "skills/taste/library/sector-bars/museums-culture-education.md",
-   "line": 122,
+   "line": 125,
    "words": [
     "letters, a specimen. Scan it, film it, frame it; never ",
     "invent evidence."
@@ -55827,13 +55905,32 @@
   {
    "id": [
     "skills/taste/library/sector-bars/museums-culture-educati",
-    "on.md:153"
+    "on.md:160"
    ],
    "file": "skills/taste/library/sector-bars/museums-culture-education.md",
-   "line": 153,
+   "line": 160,
    "words": [
-    "one corridor, one film), the catalogue. Never dropped to a ",
-    "plain page."
+    "(chapters, catalogue), never the bar (4rb). Never dropped ",
+    "to a plain page."
+   ],
+   "kinds": "all",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": [
+    "skills/taste/library/sector-bars/museums-culture-educati",
+    "on.md:216"
+   ],
+   "file": "skills/taste/library/sector-bars/museums-culture-education.md",
+   "line": 216,
+   "words": [
+    "- Build only as many worlds as can each be done at full ",
+    "craft; never a"
    ],
    "kinds": "all",
    "check": "review",
@@ -56108,13 +56205,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/real-estate-architectur",
-    "e-hospitality.md:98"
+    "e-hospitality.md:101"
    ],
    "file": [
     "skills/taste/library/sector-bars/real-estate-architectur",
     "e-hospitality.md"
    ],
-   "line": 98,
+   "line": 101,
    "words": [
     "Their libraries are their choice too: we never use GSAP, ",
     "and we keep"
@@ -56130,13 +56227,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/real-estate-architectur",
-    "e-hospitality.md:125"
+    "e-hospitality.md:128"
    ],
    "file": [
     "skills/taste/library/sector-bars/real-estate-architectur",
     "e-hospitality.md"
    ],
-   "line": 125,
+   "line": 128,
    "words": [
     "- Never dropped to a plain grid. A building, plan or view ",
     "that was not"
@@ -56152,13 +56249,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/real-estate-architectur",
-    "e-hospitality.md:126"
+    "e-hospitality.md:129"
    ],
    "file": [
     "skills/taste/library/sector-bars/real-estate-architectur",
     "e-hospitality.md"
    ],
-   "line": 126,
+   "line": 129,
    "words": [
     "supplied is never drawn as real."
    ],
@@ -56173,13 +56270,13 @@
   {
    "id": [
     "skills/taste/library/sector-bars/real-estate-architectur",
-    "e-hospitality.md:133"
+    "e-hospitality.md:136"
    ],
    "file": [
     "skills/taste/library/sector-bars/real-estate-architectur",
     "e-hospitality.md"
    ],
-   "line": 133,
+   "line": 136,
    "words": [
     "- Body text at least 16 px on a solid backing over ",
     "pictures."
@@ -56209,9 +56306,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:26",
+   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:29",
    "file": "skills/taste/library/sector-bars/tech-ai-saas.md",
-   "line": 26,
+   "line": 29,
    "words": [
     "2. One thread: does that thing or its world run through at ",
     "least 3"
@@ -56225,9 +56322,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:116",
+   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:119",
    "file": "skills/taste/library/sector-bars/tech-ai-saas.md",
-   "line": 116,
+   "line": 119,
    "words": [
     "Their libraries are their choice too: we never use GSAP, ",
     "and we keep"
@@ -56241,9 +56338,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:187",
+   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:190",
    "file": "skills/taste/library/sector-bars/tech-ai-saas.md",
-   "line": 187,
+   "line": 190,
    "words": [
     "Never dropped to: one video at the top with rows of cards ",
     "below."
@@ -56257,9 +56354,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:200",
+   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:203",
    "file": "skills/taste/library/sector-bars/tech-ai-saas.md",
-   "line": 200,
+   "line": 203,
    "words": [
     "- Body text readable; never draw it across a pale subject ",
     "(O does on phone)."
@@ -56273,9 +56370,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:202",
+   "id": "skills/taste/library/sector-bars/tech-ai-saas.md:205",
    "file": "skills/taste/library/sector-bars/tech-ai-saas.md",
-   "line": 202,
+   "line": 205,
    "words": [
     "once on A); never block a tablet held upright (A does)."
    ],
@@ -56566,9 +56663,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/social/index.md:177",
+   "id": "skills/taste/library/social/index.md:176",
    "file": "skills/taste/library/social/index.md",
-   "line": 177,
+   "line": 176,
    "words": [
     "use what the client supplies or what we make. Never ",
     "generate a person"
@@ -56773,9 +56870,40 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/anima-wellness.md:237",
+   "id": "skills/taste/library/websites/anima-wellness.md:232",
    "file": "skills/taste/library/websites/anima-wellness.md",
-   "line": 237,
+   "line": 232,
+   "words": [
+    "HTML words that fade per range; a licensed loop off by ",
+    "default, only if the"
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/websites/anima-wellness.md:233",
+   "file": "skills/taste/library/websites/anima-wellness.md",
+   "line": 233,
+   "words": [
+    "client asks, never generated. The client"
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/websites/anima-wellness.md:238",
+   "file": "skills/taste/library/websites/anima-wellness.md",
+   "line": 238,
    "words": [
     "- Use it as an idea to adapt, never a scene to copy."
    ],
@@ -58599,9 +58727,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/index.md:101",
+   "id": "skills/taste/library/websites/index.md:104",
    "file": "skills/taste/library/websites/index.md",
-   "line": 101,
+   "line": 104,
    "words": [
     "short, skippable and holds nothing back. Three candidates ",
     "never got past"
@@ -58615,9 +58743,25 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/index.md:259",
+   "id": "skills/taste/library/websites/index.md:151",
    "file": "skills/taste/library/websites/index.md",
-   "line": 259,
+   "line": 151,
+   "words": [
+    "calculator, four task links (never a row of equal cards), ",
+    "a \"patient who"
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
+   "id": "skills/taste/library/websites/index.md:263",
+   "file": "skills/taste/library/websites/index.md",
+   "line": 263,
    "words": [
     "Limits of the method: the tool reads and scrolls but never ",
     "clicks, so gated"
@@ -58631,9 +58775,9 @@
    ]
   },
   {
-   "id": "skills/taste/library/websites/index.md:265",
+   "id": "skills/taste/library/websites/index.md:269",
    "file": "skills/taste/library/websites/index.md",
-   "line": 265,
+   "line": 269,
    "words": [
     "- A site people must complete a task on (hospital, ",
     "authority, bank): the Gulf"

@@ -323,5 +323,9 @@
   site would do less: one scene that loads in under 5 s or a still of it at
   once,"; now "For any client, large or small: a still of the scene at once,
   the scene after it,"; 4rb, 5bb.
-- `skills/taste/library/websites/hubtown.md`: found, not mended: this study is
-  mended only by floor-guidelines --mend, which makes a paid call.
+- `skills/taste/library/websites/hubtown.md`: mended by hand on the lead's
+  ruling.
+- `skills/taste/library/websites/anima-wellness.md`: mended: missed kinds 6.
+- `skills/taste/library/websites/chartogne-taillet.md`: mended: missed kinds 8.
+- `skills/taste/library/websites/esa-eclipse-trio.md`: mended: missed kinds 12.
+- `skills/taste/library/websites/kpr.md`: mended: missed kinds 11.

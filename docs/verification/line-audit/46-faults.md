@@ -220,3 +220,4 @@ Line numbers are those of the text as read.
   this study is mended only by floor-guidelines --mend, which makes a paid call.
 - `skills/web-developer/library/floor/food-drink.md`: found, not mended: this
   study is mended only by floor-guidelines --mend, which makes a paid call.
+- `skills/web-developer/library/m13/technique-choice.md`: mended: depth ruling.

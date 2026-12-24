@@ -46,7 +46,7 @@ formats and "learn more" before "buy".
 
 ## Lessons for our agent
 
-- Ask for, or remake, partner art in the ratio the feed needs
+- Ask partners for art in the ratio the feed needs
   before posting; never crop through a title.
 - Write dates one way across a whole calendar.
 - A listing carousel needs no cover slide; start with item one.

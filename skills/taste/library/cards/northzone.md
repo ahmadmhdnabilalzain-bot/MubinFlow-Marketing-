@@ -49,18 +49,19 @@ mountain logo and the partner's title in capitals.
 
 ## Lessons for our agent
 
-- Write the card before drawing it; if the line would work for a rival,
-  rewrite it.
+- Decide the card's idea before drawing it; if it would work for a
+  rival, change it. No slogan on our card.
 - Borrow a visual code from another trade (press, post, pharmacy) to stand
   apart in a dull category.
-- Consider two-card sets that answer each other.
-- Let the contact side carry one human sentence about the person.
+- Consider two-card sets whose faces answer each other in shape or
+  colour, never in copy.
+- Keep the contact side to name, title and contacts.
 
 ## Suits and does not suit
 
 - Suits: a fund or advisor in a dull category that borrows a code from another
-  trade (the press) and writes the card first
-- Does not suit: a brand with no sentence of its own; the line must fail on a
+  trade (the press) and decides its idea first
+- Does not suit: a brand with no idea of its own; the idea must fail on a
   rival's card
 - Use it as an idea to adapt, not a standard to copy; the look came from one
   client, one budget and one market.

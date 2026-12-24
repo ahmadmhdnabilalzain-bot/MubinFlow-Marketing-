@@ -3,8 +3,8 @@
 The floor for every website we make, whatever the client's sector. No site
 of ours may be weaker. A sector guide asks for more; where one covers the
 client, the site passes both. It is a list of what to check and how to
-think, never a design to copy. Where a study and an older line of ours
-differ, the study wins.
+think, never a design to copy. Where a study and a line of ours differ, the
+higher standard holds (5bh).
 
 Built from the finished website studies of every sector. Each point names
 some of the sites it was seen on, and where a finished study shows an
@@ -17,8 +17,8 @@ and any studied site. Where a studied site does otherwise, it is their
 choice, not ours.
 
 - Depth (5bb): one of live 3D, film, or 3D made in advance (stills or a
-  sequence from real models), picked for the idea and recorded. No point
-  asks for more than one; a sequence or film meets a point that speaks of
+  sequence from real models), the client picks it, we advise one and say why. No
+  point asks for more than one; a sequence or film meets a point that speaks of
   turning, opening or travelling. A flat page fails.
 - Code draws lettering only, at top craft (5bd). "Drawn" in a point means
   drawn by hand or made by a picture model, never drawn by code.

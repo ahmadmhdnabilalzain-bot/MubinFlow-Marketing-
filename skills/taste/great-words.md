@@ -25,6 +25,10 @@ Strong: "Fifteen minutes. Long enough for a karak." Charge time as
 a tea break, shown at the real forecourt stops where the chargers
 stand. It belongs to a fast-charge network and a Gulf habit.
 
+Each strong example here is a shape for one named client: a real piece
+names whom it is for, what changes in them, its scenario and why this
+one (5cm).
+
 ## 2. English copy
 
 Signs:

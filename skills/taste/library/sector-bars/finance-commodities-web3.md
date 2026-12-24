@@ -2,7 +2,7 @@
 
 The owner's floor for this sector. No site of ours may be weaker. It is a
 list of what to check and how to think, never a design to copy. Where a
-study and an older line of ours differ, the study wins.
+study and a line of ours differ, the higher standard holds (5bh).
 
 Built from five finished studies: [Montfort](../websites/montfort.md),
 [Zentry](../websites/zentry.md), [Igloo Inc.](../websites/igloo-inc.md),
@@ -11,6 +11,9 @@ points below they are M, Z, I, K and E. Figures are from desktop
 recordings unless "phone" is said.
 
 ## Yes or no, from looking
+
+Times in brackets are what the studied sites did, not our pass mark: ours
+is main content within 2.5 s and no gate or counter.
 
 A reviewer answers each on desktop and on phone. Any "no" sends the site
 back. All thresholds are our own bar. [judgment]
@@ -118,6 +121,9 @@ back. All thresholds are our own bar. [judgment]
 - A main button that only says "Coming soon" (seen on E).
 
 ## How to build it
+
+Code draws no object, liquid or particle field (5bc, 5bd): where a recipe
+here does, that part is a film, a picture or a render.
 
 A recipe says how a studied site did it. Where it draws a picture, object or
 scene in code (lines, rings, discs, particle shapes), that is their choice,

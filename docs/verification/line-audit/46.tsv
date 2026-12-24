@@ -69,7 +69,7 @@ skills/web-developer/library/m13/fluid-type-and-fonts.md	73	7ff99d03ae0f	-	0	Siz
 skills/web-developer/library/m13/playbook-interactive-feature-to-handoff.md	64	1efeb227b3c4	2e8904840dfe	1	Walks a feature from brief through fallback to note
 skills/web-developer/library/m13/js-modules-and-client-data.md	157	6a726fc5b12a	-	0	Keeps scripts modular and caches server data correctly
 skills/web-developer/library/m13/physics-on-the-web.md	76	7868eb553f5e	-	0	Uses Rapier only when the visitor moves objects
-skills/web-developer/library/m13/technique-choice.md	88	187f18aea57f	fb3176cb5433	3	Picks the cheapest or depth technique a brief needs
+skills/web-developer/library/m13/technique-choice.md	88	187f18aea57f	8f3e759c9e5f	4	Picks the cheapest or depth technique a brief needs
 skills/web-developer/library/m13/web-audio.md	99	c37924655a17	-	0	Plays cues only after a press, silent first
 skills/web-developer/library/rich/index.md	16	5922f460bc75	-	0	Sends rich-site loading, font and playbook questions to files
 skills/web-developer/library/rich/accessibility-3d-motion.md	193	2dd10831403f	2dd10831403f	0	Keeps canvas actions in HTML, keyboard and reduced motion
