@@ -48,8 +48,9 @@ government: ask which guide covers it.
 
 ## Trap
 
-Using the emblem or an official logo without written authority. If the
-client cannot show the guide, stop; do not copy from a web page.
+Using the emblem or an official logo without written authority. If the client
+cannot show the guide, ask for it and design meanwhile with no emblem or
+official logo; never copy one from a web page.
 
 ## Choosing
 

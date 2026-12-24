@@ -15,10 +15,10 @@ languages, the tools available.
 
 ## Steps
 
-1. Decide the type job: lettering of the name, adapted licensed face,
-   custom display font, or licensed face as is
-   ([custom typeface](custom-typeface.md)).
-   Done when the choice states why and what it takes.
+1. Decide the type job: lettering of the name, adapted licensed face, or custom
+   display font; a name merely typed in a face fails ([custom
+   typeface](custom-typeface.md)). Done when the choice states why and what it
+   takes.
 2. Pick or build the type in the tools named ([tools](tools-open-vector.md)).
    For a font: build, run `validate()`, correct, generate, read back.
 3. Pair Arabic and Latin for weight and height

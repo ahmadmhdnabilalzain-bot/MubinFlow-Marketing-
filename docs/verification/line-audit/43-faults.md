@@ -207,3 +207,8 @@ One entry a fault. Line numbers are those before the mend.
   outdoor, radio and press are advice only.
 - `skills/uae-media-buying/dooh-proof-of-play.md`: said "clause with no note";
   now "advice-only note added"; 4vi outdoor, radio and press are advice only.
+
+## Lead rulings after reading-7
+
+- skills/uae-market/tone-imagery.md Ramadan greeting allowed before the month;
+  now once the month is announced, never before.

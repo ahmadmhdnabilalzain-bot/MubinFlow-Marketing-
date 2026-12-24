@@ -409,21 +409,21 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-film-audit.md",
-   "hash":"b5634f6dfa",
+   "hash":"77a5296680",
    "tags":[
    "caption","pass","arabic","clean","findings","holds","opening","dbtp"
   ],"sections":[
    [1,1,"Film review"],
    [10,2,"Summary"],
-   [19,2,"The file"],
-   [23,2,"Delivery by destination"],
-   [33,2,"Viewer"],
-   [43,2,"Opening, pace, sound, words, end"],
-   [59,2,"Shots"],
-   [66,2,"Against the references"],
-   [71,2,"Findings"],
-   [81,2,"Held items"],
-   [87,2,"Hand-off"]
+   [18,2,"The file"],
+   [22,2,"Delivery by destination"],
+   [32,2,"Viewer"],
+   [42,2,"Opening, pace, sound, words, end"],
+   [58,2,"Shots"],
+   [65,2,"Against the references"],
+   [70,2,"Findings"],
+   [80,2,"Held items"],
+   [86,2,"Hand-off"]
   ]},
   {"file":
    "daleel-picture-attempt.md",
@@ -444,7 +444,7 @@
   ]},
   {"file":
    "disclosure-record-film.md",
-   "hash":"42665d10dc",
+   "hash":"6e5a2fdd4b",
    "tags":[
    "label","organic","assumed","check","reels","rules","version","line"
   ],"sections":[
@@ -481,7 +481,7 @@
   ]},
   {"file":
    "disclosure-record-voice.md",
-   "hash":"960b1cd50f",
+   "hash":"24c535ed05",
    "tags":[
    "voice","line","arabic","record","version","checks","generated","pass"
   ],"sections":[
@@ -995,26 +995,26 @@
   ]},
   {"file":
    "rubric-by-deliverable.md",
-   "hash":"69aff69109",
+   "hash":"3c74a62f3c",
    "tags":[
-   "client","colour","voice","answer","arabic","brand","brief","checked"
+   "checked","hold","client","once","colour","first","voice","arabic"
   ],"sections":[
    [1,1,"Rubric by deliverable"],
    [7,2,"website"],
    [15,2,"social-piece"],
    [21,2,"film"],
-   [31,2,"logo"],
-   [40,2,"brand-deck"],
-   [49,2,"business-kit"],
-   [58,2,"pictures"],
-   [67,2,"copy"],
-   [76,2,"proposal"],
-   [86,2,"plan"],
-   [99,2,"audit"],
-   [111,2,"change-set"],
-   [119,2,"report"],
-   [131,2,"reply"],
-   [139,2,"brief"]
+   [33,2,"logo"],
+   [44,2,"brand-deck"],
+   [53,2,"business-kit"],
+   [62,2,"pictures"],
+   [71,2,"copy"],
+   [80,2,"proposal"],
+   [92,2,"plan"],
+   [105,2,"audit"],
+   [117,2,"change-set"],
+   [125,2,"report"],
+   [141,2,"reply"],
+   [151,2,"brief"]
   ]},
   {"file":
    "sampling-power.md",
@@ -1087,19 +1087,19 @@
   ]},
   {"file":
    "voice-and-likeness-stop.md",
-   "hash":"296d478cdf",
+   "hash":"1458a3552a",
    "tags":[
-   "consent","voice","stop","file","person","like","name","record"
+   "consent","voice","stop","file","person","record","like","name"
   ],"sections":[
    [1,1,"A voice or face that stands for a real person: the cons…"],
    [10,2,"The stop"],
    [20,2,"How the stop is found"],
-   [37,2,"The consent row"],
-   [56,2,"What the return says"],
-   [70,2,"What does not clear it"],
-   [79,2,"Failure modes"],
-   [85,2,"Choosing"],
-   [99,2,"Traps"]
+   [38,2,"The consent row"],
+   [57,2,"What the return says"],
+   [71,2,"What does not clear it"],
+   [80,2,"Failure modes"],
+   [86,2,"Choosing"],
+   [100,2,"Traps"]
   ]},
   {"file":
    "website-standard.md",
@@ -1184,7 +1184,7 @@
   ]},
   {"file":
    "design-print-qa.md",
-   "hash":"34fa6b2f17",
+   "hash":"e469e932f8",
    "tags":[
    "judgment","size","text","print","line","read","test","arabic"
   ],"sections":[
@@ -1295,9 +1295,9 @@
   ]},
   {"file":
    "web-qa.md",
-   "hash":"8c23381b23",
+   "hash":"bdddfe32d3",
    "tags":[
-   "page","here","judgment","site","test","blocking","field","pass"
+   "page","here","judgment","site","test","field","blocking","fonts"
   ],"sections":[
    [1,1,"Web QA: measured rows for a page or a site"],
    [11,2,"1. Core Web Vitals, and what \"pass\" means"],

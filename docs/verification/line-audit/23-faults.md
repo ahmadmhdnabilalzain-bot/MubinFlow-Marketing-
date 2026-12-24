@@ -301,3 +301,8 @@ Line numbers are those of the text as read.
 
 - skills/cro-specialist/library/f5/experiment-qa.md
   - mended after the fresh read (reading-6)
+
+## Page reading, part D
+
+- skills/cro-specialist/frameworks/page-speed-and-mobile.md a fix was priced in
+  our developer days and dirhams.

@@ -167,3 +167,11 @@ Files mended:
 
 - skills/compliance/people-consent-in-media.md
   - mended after the fresh read (reading-6, part C)
+
+## Page reading, part D
+
+- skills/compositor/library/h5/tools-open-code.md the page briefed work to an
+  open model after saying we use none.
+- skills/compositor/library/m9/comfyui-repair.md an open model and an upscaler
+  were offered for paid work (4pa).
+- skills/compositor/tools.md work waited on an outside operator.

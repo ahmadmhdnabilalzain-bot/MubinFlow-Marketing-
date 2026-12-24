@@ -9,7 +9,6 @@ import {
 } from '../packages/media-gen/tests/kit.ts';
 import { fetchHttp } from '../packages/media-gen/src/http.ts';
 import { guidelinesOf } from './lib/plan-guidelines.mjs';
-import { injectGate, openGate } from './lib/pre-make.mjs';
 import { standInReading } from './lib/prompt-write.mjs';
 import { standInCalls } from './lib/prompt-record-testkit.mjs';
 import { jobDir, USAGE_FILE, withUsage, writeCap } from './lib/usage.mjs';
@@ -23,7 +22,6 @@ fs.appendFileSync(path.join(dir, USAGE_FILE), `${JSON.stringify({
   callId: 'plan-call-1', outcome: 'ok', delivered: true,
   pool: { segments: ['s1'] } })}\n`);
 standInCalls(dir, ['draft', 'stand-in-review']);
-injectGate(openGate());
 
 // fal's queue, stood in behind the platform's fetch
 const fal = falQueue();

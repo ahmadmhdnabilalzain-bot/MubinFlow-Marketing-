@@ -55,11 +55,11 @@ Blender through its engine. Behaviour of a version not read is
 [hand off to Nuke and After Effects](
 playbooks/hand-off-to-nuke-and-after-effects.md).
 
-- **Nuke** (Foundry): node graph. Roto (shapes only) and RotoPaint
-  (shapes and paint, for rig removal and dustbusting) [S36]. Choose
-  for clean plates, multi-pass inputs and studio pipelines. Gets: a
-  repeatable graph (`.nk`). This agent gets the same by a written
-  package, a returned project file and its own measures.
+- **Nuke** (Foundry): node graph. Roto (shapes only) and RotoPaint (shapes and
+  paint, for rig removal and dustbusting) [S36]. Choose for clean plates,
+  multi-pass inputs and studio pipelines. Gets: a repeatable graph (`.nk`).
+  This agent runs no Nuke and waits for no one to run it: it works with its own
+  tools and measures.
 - **Fusion** (DaVinci Resolve's node page [S26]): hard keys, hand roto,
   planar and camera tracks, clean plates, reflections; comp beside the
   grade and delivery.

@@ -116,10 +116,10 @@ The proof must simulate the paper; ask for paper simulation on.
 
 ## Across processes
 
-The same orange on a card (offset), a polo (embroidery thread), a van
-(vinyl) and a screen will differ. Starting point: name one master (a
-Pantone number), have the client buy a physical swatch, ask each maker for the
-nearest thread, vinyl or ink to the swatch, approve each maker's sample against
+The same orange on a card (offset), a polo (embroidery thread), a van (vinyl)
+and a screen will differ. Starting point: name one master (a Pantone number),
+have the client buy a physical swatch, ask each maker for the nearest thread,
+vinyl or ink to the swatch, have the client approve each maker's sample against
 the swatch under D50, and write the accepted difference in the brief. A brand
 with a bold colour accepts a near match across materials; one
 with a narrow tolerance needs the offset card as the reference.

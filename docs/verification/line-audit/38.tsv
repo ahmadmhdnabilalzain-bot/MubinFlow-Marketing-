@@ -15,12 +15,12 @@ skills/quality-reviewer/frameworks/sampling-power.md	160	ddf2553e8990	-	0	state 
 skills/quality-reviewer/frameworks/severity-and-the-budget.md	142	05610e22f422	-	0	decide accept, range or refuse by fault tier
 skills/quality-reviewer/frameworks/the-bar-at-the-reviewers-desk.md	101	bc73f47c09fe	-	0	test each unit against leaders without rubber-stamping
 skills/quality-reviewer/frameworks/the-critique.md	169	febf620162ac	-	0	judge by eye first, then run the mechanical checks
-skills/quality-reviewer/frameworks/voice-and-likeness-stop.md	103	a502ee51c83f	-	0	stop any imitated voice or face without consent
-skills/quality-reviewer/frameworks/website-standard.md	191	44749f805fa3	dc2d4b674f70	1	gate and score a website on ten lines
+skills/quality-reviewer/frameworks/voice-and-likeness-stop.md	103	fbda834ef7f4	c9f9db688e4f	1	stop any imitated voice or face without consent
+skills/quality-reviewer/frameworks/website-standard.md	194	be2382dbb027	-	0	gate and score a website on ten lines
 skills/quality-reviewer/frameworks/words-on-screen-and-captions.md	244	6eca06ace3ad	cb5e25628fa3	3	check drawn words, captions and end-card hold times
 skills/quality-reviewer/library/film-review/side-by-side-films.md	105	9dfd20f41fba	-	0	judge a scroll film beside reference films, or hold
 skills/quality-reviewer/library/measured-qc/artefact-guide.md	179	f87fa8adfc37	-	0	name a picture fault and send it to its fixer
-skills/quality-reviewer/library/measured-qc/design-print-qa.md	193	eb9f6e4853dc	47948febd8b4	4	run type, layout, squint and print preflight rows
+skills/quality-reviewer/library/measured-qc/design-print-qa.md	195	9c6600b16ca2	de89570c8fbc	1	run type, layout, squint and print preflight rows
 skills/quality-reviewer/library/measured-qc/index.md	53	60f4a64188c3	-	0	route a measured check to the right file
 skills/quality-reviewer/library/measured-qc/measured-qc-run.md	100	923c84970485	f1a5a2409c6b	1	run a film's measured checks from brief to hand-in
 skills/quality-reviewer/library/measured-qc/measured-qc.md	240	7c24e6929264	18c37c96104f	1	measure a film file's faults with exact commands
@@ -28,7 +28,7 @@ skills/quality-reviewer/library/measured-qc/qc-tools-register.md	119	32ecbe401bf
 skills/quality-reviewer/library/measured-qc/timed-text-conformance.md	149	05c1138abc9d	68b6f6171511	2	check a subtitle file's limits and fix list
 skills/quality-reviewer/library/measured-qc/video-metrics.md	144	956756c60f62	a2405def408e	1	compare two encodes and pick the right metric
 skills/quality-reviewer/library/measured-qc/web-qa-run.md	72	b753ded9a79c	c5f7ec940a59	3	run a page's measured rows from brief to hand-in
-skills/quality-reviewer/library/measured-qc/web-qa.md	207	be1dea2c8cfe	8e9165bc48ea	3	score speed, matrix, diff, access, links and data
+skills/quality-reviewer/library/measured-qc/web-qa.md	210	1b79406d4a9a	d0442078899e	1	score speed, matrix, diff, access, links and data
 skills/quality-reviewer/library/review-method/acceptance-sampling.md	141	2f6983327431	54399ba97a83	1	choose a sample plan from two risk points
 skills/quality-reviewer/library/review-method/approach-fit.md	108	42bb8de127e5	2c7b1337d7f6	1	test a plan's approach and its rejected alternatives
 skills/quality-reviewer/library/review-method/arabic-proof-rows.md	145	63e302b0bfd7	09240c74e84f	2	proofread Arabic in four passes before release

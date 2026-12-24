@@ -57,8 +57,8 @@ follows the page's setting, so also set a class for a manual toggle.
 - Gradients: flatten to one stop or move to the light end.
 - Photograph grounds: place the mark on a calm area in the white or
   one-colour variant; never over a busy face or text, on no plate.
-- Mid grounds (grey 40 to 60 per cent luminance) fail both black and
-  white; use a panel or the brand's dark.
+- Mid grounds (grey 40 to 60 per cent luminance) fail both black and white;
+  move the mark to a lighter or darker area, or grade the ground.
 
 ## When to depart
 

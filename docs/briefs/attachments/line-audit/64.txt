@@ -1,0 +1,6 @@
+docs/standards/app-look-2.md
+docs/standards/app-look-owner-2.md
+docs/standards/app-look-owner.md
+docs/standards/app-look.md
+docs/standards/maker-refusals.md
+skills/client-onboarding/frameworks/needs-method.md

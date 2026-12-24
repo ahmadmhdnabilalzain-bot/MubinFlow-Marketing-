@@ -15,9 +15,13 @@ function section(id, kind) {
       + ` director's rubric (org/cd-rubric.json): ${kind.cdRubric.join(', ')}`
       + '.', '')];
   }
+  const also = [
+    kind.gate && `Checked by code first: \`${kind.gate}\`.`,
+    kind.never && `Return at once if it holds ${kind.never}.`,
+  ].filter(Boolean).flatMap((line) => ['', ...wrap(line, '')]);
   return [`## ${id}`, '', ...list, '', ...kind.aspects.flatMap(
     ([weight, name, test]) => wrap(`${name} (${weight}): ${test}.`,
-      '- ', '  '))];
+      '- ', '  ')), ...also];
 }
 
 export function build(root = '.') {

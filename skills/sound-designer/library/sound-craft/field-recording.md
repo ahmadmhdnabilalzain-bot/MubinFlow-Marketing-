@@ -67,9 +67,9 @@ medium distance, a wide stereo ambience, and 30 to 60 s of room tone.
    ([UAE angle](../../uae.md)).
 4. Name: `place_sound_take_date.wav`, no spaces or Arabic script in the
    file name so every tool opens it.
-5. Catalogue line: file, place, date, who recorded it, rights (a
-   release in writing, or "recorded by the agency's own person under
-   work-for-hire"), tags, and the licence if it is shared.
+5. Catalogue line: file, place, date, who recorded it, rights (a release in
+   writing, or "the client's own recording, with their release"), tags, and the
+   licence if it is shared.
 6. Metadata: write the description and date into the file's
    [bext chunk](file-metadata.md); check it survives the
    edit.

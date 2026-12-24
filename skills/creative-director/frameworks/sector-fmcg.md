@@ -56,11 +56,10 @@ https://lovethework.com/work-awards/campaigns/lunar-treats-1593584
    cultural rules ([Ramadan phases](ramadan-phases.md)); show the
    preparation, the table at dusk, the sharing.
 5. **Many languages.** Residents shop in Arabic, English, Hindi, Urdu,
-   Malayalam, Tagalog and more. Pack: Arabic and English as a rule;
-   local-language shelf talkers and social where the data shows the community
-   buys the product. Test comprehension per language by the attested-usage
-   method: two blind reads, a back-translation and two dated public sources per
-   phrase.
+   Malayalam, Tagalog and more. Pack and social: the languages the client chose
+   (5bf); suggest a community language where the data shows that community buys
+   the product. Test comprehension per language by the attested-usage method:
+   two blind reads, a back-translation and two dated public sources per phrase.
 6. **Sampling and in-store activation.** A sampling idea earns its
    cost if it creates a purchase on the spot: a clear offer, a
    trained promoter, a stand that shows the pack from the aisle.

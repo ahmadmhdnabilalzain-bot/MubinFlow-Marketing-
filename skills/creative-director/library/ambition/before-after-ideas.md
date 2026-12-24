@@ -69,7 +69,7 @@ Second pass: status shown in small marked places, never the headline.
 ## 6. Payments app
 
 Before: "Pay with confidence."
-After: "From the first dirham to the millionth." A counter that climbs
+After: "Every sale counted, big or small." A counter that climbs
 across the page with real merchant moments (a market stall, a cafe, a
 showroom), each at its own size, each treated with the same craft.
 Picture: the counter and the merchants.

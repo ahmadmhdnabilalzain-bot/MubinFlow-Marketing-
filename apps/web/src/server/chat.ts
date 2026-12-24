@@ -67,6 +67,24 @@ async function profileFor(k: Awaited<ReturnType<typeof kit>>,
     sheets: (client: string) => m.sheetOldUploads(h, client) };
 }
 
+const ADS_FORM = "../../../../packages/host-prod/src/ads-form.ts";
+
+/** The budget the client typed into the ads form, so the chat may read
+ * it back as theirs (5ca). */
+async function adsStated(prod: Awaited<ReturnType<typeof kit>>["prod"]):
+  Promise<ChatPeople["form"]> {
+  if (!prod) return undefined;
+  const m = await loadServer<{ adsFormStore(db: unknown,
+    now: () => string): { read(order: string): Promise<{ client: string;
+    adBudget: { monthlyAed: number } } | undefined> } }>(ADS_FORM);
+  const forms = m.adsFormStore(prod.db, prod.time.iso);
+  return async (client, order) => {
+    const r = await forms.read(order);
+    return r?.client === client
+      ? [`AED ${r.adBudget.monthlyAed} a month`] : [];
+  };
+}
+
 /** Every real host of a chat gates a paying client; the browser walks'
  * stand-in (development only) has no real client to gate. */
 async function releaseGate() {
@@ -94,12 +112,15 @@ export async function runChat(a: ChatAct,
       const profile = await profileFor(k, p);
       if (a.kind === "start") await profile.sheets(a.client);
       const release = await releaseGate();
+      const form = (a as { service?: string }).service === "paid-social"
+        ? await adsStated(k.prod) : undefined;
       return chatAct(k.ports, { profile: profile.port, agent: p.agent
         ?? noChatAgent, reviewer: p.reviewer ?? noChatReviewer,
       ...(p.reader ? { reader: p.reader } : {}),
       ...(p.looker ? { looker: p.looker } : {}),
       ...(social ? { social } : {}),
       ...(release ? { release } : {}),
+      ...(form ? { form } : {}),
       records: await records(), ...(step ? { step } : {}) }, a);
     });
 }

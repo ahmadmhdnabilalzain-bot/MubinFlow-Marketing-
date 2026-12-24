@@ -558,3 +558,12 @@ Line numbers are those of the text as read.
 
 - skills/seo-specialist/examples/tharwa-assessment-search.md
   - mended after the fresh read (reading-6)
+
+## Page reading, part D
+
+- skills/quality-reviewer/frameworks/voice-and-likeness-stop.md a consent row
+  cleared a clone that the rest of the pages stop.
+- skills/quality-reviewer/library/measured-qc/design-print-qa.md an agent
+  approved spending money.
+- skills/quality-reviewer/library/measured-qc/web-qa.md a pass waited on the
+  owner.

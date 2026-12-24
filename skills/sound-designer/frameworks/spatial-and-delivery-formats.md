@@ -69,8 +69,8 @@ File and metadata facts for IAMF, BW64 and ADM are in
 - A cinema booking: the 5.1 print master, or Atmos only if the
   booking says so. A venue showroom with a known array: a mix to
   that array, tested in the room.
-- A client who wants it "because it sounds premium": offer a careful
-  stereo mix and state the price of the second mix.
+- A client who wants it "because it sounds premium": offer a careful stereo
+  mix; a piece has one mix (4df).
 
 ## Delivery formats by destination (summary)
 

@@ -12,8 +12,8 @@ page that must follow a grid and stay consistent across versions.
 
 ## Inputs
 
-`creative-brief`, `creative-direction`, `brand-guidelines`,
-`copy-deliverable` in both languages, `content-calendar`, and the
+`creative-brief`, `creative-direction`, `brand-guidelines`, `copy-deliverable`
+in each chosen language, `content-calendar`, and the
 formats and limits from `platform-specs`.
 
 ## Steps
@@ -37,10 +37,9 @@ formats and limits from `platform-specs`.
    three-second test passes at real size.
 5. Set the styles, masters and tokens (`tokens.md`). Done when no
    element has a local override.
-6. Build the pieces with the copy in both languages at the longest
-   real length; mirror the grid for Arabic
-   (`playbooks/bilingual.md`). Done when both versions share
-   the grid lines.
+6. Build the pieces with the copy in each chosen language at the longest real
+   length; mirror the grid for Arabic (`playbooks/bilingual.md`). Done when
+   both versions share the grid lines.
 7. Check the limits: size, weight, ratio, safe centre
    (`scripts/asset-spec-check.mjs` where it covers the kind). Done
    when it exits 0.
@@ -66,7 +65,7 @@ formats and limits from `platform-specs`.
 - A page read by its title and first line alone tells the story.
 - Limits met for each format, shown by the script or the file's
   checks.
-- Both languages checked with real text, not placeholders.
+- Each chosen language checked with real text, not placeholders.
 - No local overrides; styles named.
 
 ## Output

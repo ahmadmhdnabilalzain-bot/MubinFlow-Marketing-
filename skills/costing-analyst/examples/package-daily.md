@@ -7,9 +7,9 @@ Client: Sahaab Skin Clinic (fictional). Rate card read 2026-12-10.
 
 ## Assumed mix (change here only)
 - 30 posts in the period: 8 pictures, 7 carousels (5 slides),
-  15 short films of 20 seconds, 1080p.
+  15 short films of 30 seconds, 1080p.
 - Arabic and English; up to three platforms; monthly report.
-- Stills priced at fal's 4K rate, Nano Banana 3. Films: 4 start stills each,
+- Stills priced at fal's 4K rate, Nano Banana 3. Films: 6 start stills each,
   voice in both languages, one music track. No Blender, no licence; one free
   round a piece (5ba). 90% of generations pass first time.
 
@@ -18,25 +18,25 @@ Client: Sahaab Skin Clinic (fictional). Rate card read 2026-12-10.
 - Claude carousels x7: 30.65 (counted runs)
 - Claude films x15: 111.88 (counted runs)
 - Claude month: plan, report, direction: 4.55 (counted runs)
-- Nano Banana 3 stills x103 at 0.059 on fal, x1/0.9: 6.75
-- Film 300 s on Happy Wan at 1080p, 0.20 a second, x1/0.9: 66.67
+- Nano Banana 3 stills x133 at 0.059 on fal, x1/0.9: 8.72
+- Film 450 s on Happy Wan at 1080p, 0.20 a second, x1/0.9: 100.00
 - Gemini film reads x15: 0.48 (Gemini 4 Carbon)
-- ElevenLabs voice 10005 chars at 0.08/1,000, x1/0.9: 0.89 (Eleven v4)
-- ElevenLabs music 300 s at 0.15/min, x1/0.9: 0.83
+- ElevenLabs voice 15008 chars at 0.08/1,000, x1/0.9: 1.33 (Eleven v4)
+- ElevenLabs music 450 s at 0.15/min, x1/0.9: 1.25
 - ScrapeCreators 200 credits at 0.00188: 0.38
 - Cloudflare share, USD 5 over 10 clients: 0.50
 - Resizes to other platforms: plain crops by own tools, none paid
   (one generation a piece)
 - RunPod GPU time: none in this mix
 
-Total: USD 259.14.
+Total: USD 295.30.
 Price: none. Pricing is parked (4qq, 4qy): the owner sets it once the
 actual cost is known. The sheet shows the cost only.
 
 ## How the cost moves
 - All pictures and carousels (15 and 15): USD 143.68
-- As assumed: USD 259.14.
-- All 30 films: USD 374.79
+- As assumed: USD 295.30.
+- All 30 films: USD 447.11
 
 ## Apart, at cost, not multiplied
 - Ad spend: client's own. Permits, licences, printing: none.
@@ -49,8 +49,8 @@ actual cost is known. The sheet shows the cost only.
   ([coverage](../frameworks/coverage-and-film-seconds.md)).
 - Assumptions: 90% first-time pass rate (owner); the mix; 200
   research requests; 10 active clients; 3 characters
-  a token; a 20-second film is 4 shots of 5 seconds.
+  a token; a 30-second film is 6 shots of 5 seconds.
 
 ## Re-estimate when
 The mix, a rate, a playbook or the client count changes. Flag a
-month more than 20% over [judgment]: actual above USD 310.97
+month more than 20% over [judgment]: actual above USD 354.36

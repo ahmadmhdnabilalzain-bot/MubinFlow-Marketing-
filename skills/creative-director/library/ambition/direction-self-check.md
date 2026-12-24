@@ -30,7 +30,7 @@ step 3 of [the method](make-big-then-check.md).
 ## Scoring against the ten moves
 
 Mark each of the ten in [how the best direct](how-the-best-direct.md);
-seven passes is the floor.
+nine passes is the floor (90 of 100, 4uc).
 
 ## The second pass
 

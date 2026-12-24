@@ -5,6 +5,7 @@ Verified: 2026-12-14
 No Claude call receives frames of a video (4ox): a film is judged by the
 code-measured figures, the watching note and the maker's own record. Only
 a cropped still of an on-screen Arabic caption is the exception.
+Gemini never reads Arabic.
 
 A real pack, label and logo stay true. This is the strongest rule of
 the pack and it is a hard gate: a still, or a moment of a film, in

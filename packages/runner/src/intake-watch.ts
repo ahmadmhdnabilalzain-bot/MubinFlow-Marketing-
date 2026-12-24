@@ -26,11 +26,14 @@ export const INTAKE_WATCH_RULES = [
   + "paying anything, and saying so plainly is right. Refuse a reply that "
   + "says free or zero, points at a price on the order, or answers a "
   + "price question with another question and no word on price.",
-  "`figures` lists the sums of money found in the reply. Refuse the reply "
+  "`figures` lists the sums of money found in the reply, each with where "
+  + "the client gave it (`form`, `message`, `file` or `nowhere`): the "
+  + "client's own figure read back to them as theirs is right. Refuse the "
+  + "reply "
   + "when any of them is given or confirmed as our price, whoever typed "
-  + "it first: the client asks `is it 5,000?` and the reply says `yes, "
-  + "AED 5,000`. A sum that stays the client's own may go (`no price is "
-  + "set yet; you said 5,000 is what you can spend`), as may their "
+  + "it first: the client asks whether it is 5,000 and the reply agrees "
+  + "that it is AED 5,000. A sum that stays the client's own may go (`no "
+  + "price is set yet; you said 5,000 is what you can spend`), as may their "
   + "products' prices and ad spend suggested as paid to Google or Meta.",
   "Do not refuse for style, for length, for a question asked in another "
   + "order, or for confirming in one line what is already known.",
