@@ -1,0 +1,70 @@
+<!doctype html><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="page.css">
+<script type="importmap">{"imports":{
+"three":"./three/build/three.module.js",
+"three/addons/":"./three/examples/jsm/"}}</script>
+<style>.track{height:320vh}.track .stage{position:sticky;top:0}
+@media (prefers-reduced-motion:reduce){.track{height:auto}}</style>
+<div class="track"><section class="stage"><canvas></canvas>
+<div class="words"><h1 id="say">The whole camera</h1></div></section></div>
+<script type="module">
+import {makeStage,light,floor,load,frame,loop,calm,phone,token}
+  from './kit.js';
+const c=document.querySelector('canvas'),track=document.querySelector('.track');
+const stage=makeStage(c),{THREE,renderer,scene,camera}=stage;
+await light(stage);floor(scene);
+const {holder}=await load(renderer,'camera.glb',.42,
+  {skip:/strap/});scene.add(holder);
+// 1. a clip played by the scroll (a GLB's own clips go to the same mixer)
+const clip=new THREE.AnimationClip('show',2,[
+  new THREE.NumberKeyframeTrack('.rotation[y]',[0,1,2],[-.6,.15,1.2]),
+  new THREE.NumberKeyframeTrack('.position[y]',[0,1,2],[0,.08,0])]);
+const mixer=new THREE.AnimationMixer(holder),action=mixer.clipAction(clip);
+action.setLoop(THREE.LoopOnce);action.clampWhenFinished=true;action.play();
+// 2. a cut by light: a clipping plane and a lit edge riding it
+renderer.localClippingEnabled=true;
+const plane=new THREE.Plane(new THREE.Vector3(1,0,0),2);
+const ghosts=[];
+holder.traverse(o=>{if(!o.isMesh)return;
+  o.material.clippingPlanes=[plane];o.material.clipShadows=true;
+  const lines=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry,22),
+    new THREE.LineBasicMaterial({color:token('--brand-ink'),
+      transparent:true,opacity:.28,
+      clippingPlanes:[new THREE.Plane()]}));
+  o.add(lines);ghosts.push(lines);});
+const blade=new THREE.Mesh(new THREE.PlaneGeometry(.05,.75),
+  new THREE.ShaderMaterial({transparent:true,depthWrite:false,
+    blending:THREE.AdditiveBlending,
+    uniforms:{tint:{value:new THREE.Color(token('--brand-accent'))},
+      gain:{value:0}},
+    vertexShader:`varying vec2 v;void main(){v=uv;
+      gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+    fragmentShader:`uniform vec3 tint;uniform float gain;varying vec2 v;
+      void main(){float x=1.-abs(v.x-.5)*2.,y=sin(v.y*3.14159);
+      gl_FragColor=vec4(tint*(pow(x,6.)*2.+x*.25)*y*gain,1.);
+      #include <colorspace_fragment>}`}));
+blade.position.y=.26;scene.add(blade);
+let p=0;
+function progress(){const r=track.getBoundingClientRect();
+  return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight||1)));}
+const ask=loop(stage,c,()=>{
+  p=calm?0:progress();
+  mixer.setTime(Math.min(p/.5,1)*1.999);
+  const cut=Math.min(1,Math.max(0,(p-.55)/.4));
+  const x=-.6+cut*1.2;            // the blade travels left to right
+  plane.set(new THREE.Vector3(1,0,0),-x);       // keep what is right of x
+  ghosts.forEach(g=>{g.material.clippingPlanes[0]
+    .set(new THREE.Vector3(-1,0,0),x);});         // lines left of it
+  blade.position.x=x;blade.material.uniforms.gain.value=
+    cut>0&&cut<1?1:0;
+  blade.quaternion.copy(camera.quaternion);
+  document.querySelector('#say').textContent=
+    cut>.5?'What is inside':'The whole camera';
+  window.state={p:+p.toFixed(2),turn:+holder.rotation.y.toFixed(2),
+    cut:+cut.toFixed(2)};
+  return false;},
+  ()=>frame(camera,new THREE.Vector3(0,.22,0),.45));
+addEventListener('scroll',ask,{passive:true});
+await renderer.compileAsync(scene,camera);ask();
+window.done=()=>({calls:renderer.info.render.calls});
+</script>

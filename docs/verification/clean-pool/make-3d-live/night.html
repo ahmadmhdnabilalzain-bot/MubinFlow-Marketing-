@@ -1,0 +1,64 @@
+<!doctype html><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="page.css">
+<script type="importmap">{"imports":{
+"three":"./three/build/three.module.js",
+"three/addons/":"./three/examples/jsm/"}}</script>
+<section class="stage"><canvas></canvas>
+<div class="words"><h1>Lit for the night</h1></div></section>
+<script type="module">
+import {makeStage,light,floor,load,frame,loop,phone,calm} from './kit.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass}
+  from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+const c=document.querySelector('canvas');
+const stage=makeStage(c,{fov:30}),{THREE,renderer,scene,camera}=stage;
+await light(stage,{env:.25,key:.7,at:[-2,3,2]});floor(scene,.55);
+const {holder}=await load(renderer,'lantern.glb',.55);
+holder.updateMatrixWorld(true);
+// one model, many places: one draw call for each of its materials
+const places=[[0,0,0,0],[-.62,0,-.7,.9],[.66,0,-.9,-.6],[-1.15,0,-1.8,2],
+  [1.2,0,-2,.4],[.1,0,-2.4,1.4],[-.55,0,-3.1,.2],[.7,0,-3.6,2.4]];
+const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),
+  up=new THREE.Vector3(0,1,0),one=new THREE.Vector3(1,1,1);
+let meshes=0;
+holder.traverse(o=>{if(!o.isMesh)return;meshes++;
+  const inst=new THREE.InstancedMesh(o.geometry,o.material,places.length);
+  if(o.material.emissiveIntensity&&o.material.emissive.getHex())
+    o.material.emissiveIntensity=1.7;
+  places.forEach(([x,y,z,r],i)=>{
+    m4.compose(new THREE.Vector3(x,y,z),q.setFromAxisAngle(up,r),one)
+      .multiply(o.matrixWorld);
+    inst.setMatrixAt(i,m4);});
+  inst.castShadow=inst.receiveShadow=true;scene.add(inst);});
+// a warm pool of light from the near lanterns
+for(const [x,,z] of places.slice(0,3)){
+  const p=new THREE.PointLight(0xff9a3c,.35,2.2,2);p.position.set(x,.25,z);
+  scene.add(p);}
+scene.fog=new THREE.Fog(scene.background,2.6,6.5);
+// bloom only where something truly shines: threshold above 1
+const composer=new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene,camera));
+const bloom=new UnrealBloomPass(new THREE.Vector2(1,1),.22,.35,1);
+composer.addPass(bloom);composer.addPass(new OutputPass());
+const useBloom=!location.search.includes('plain');
+if(useBloom)stage.draw=()=>composer.render();
+const ask=loop(stage,c,null,(w,h)=>{
+  composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(w,h);
+  const mid=new THREE.Vector3(0,.25,-.5);
+  frame(camera,mid,phone?.55:.75,{lift:.35});
+  // fog is measured from the camera: move it when the camera moves
+  const d=camera.position.distanceTo(mid);
+  scene.fog.near=d-.2;scene.fog.far=d+3.4;});
+await renderer.compileAsync(scene,camera);ask();
+window.cost=()=>{const gl=renderer.getContext(),px=new Uint8Array(4);
+  const t=performance.now();
+  for(let i=0;i<10;i++){(stage.draw??(()=>renderer.render(scene,camera)))();
+    gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);}
+  renderer.info.autoReset=false;renderer.info.reset();
+  (stage.draw??(()=>renderer.render(scene,camera)))();
+  const out={msPerFrame:Math.round((performance.now()-t)/11),
+    calls:renderer.info.render.calls,meshes,copies:places.length};
+  renderer.info.autoReset=true;return out;};
+</script>

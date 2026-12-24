@@ -1,0 +1,86 @@
+<!doctype html><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="page.css">
+<script type="importmap">{"imports":{
+"three":"./three/build/three.webgpu.js",
+"three/webgpu":"./three/build/three.webgpu.js",
+"three/tsl":"./three/build/three.tsl.js",
+"three/addons/":"./three/examples/jsm/"}}</script>
+<section class="stage"><canvas></canvas>
+<div class="words"><h1>Out of the dark</h1></div></section>
+<script type="module">
+import * as THREE from 'three/webgpu';
+import {uniform,positionWorld,normalWorld,cameraPosition,mx_noise_float,
+  float,color,smoothstep,fog,rangeFogFactor} from 'three/tsl';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
+import {HDRLoader} from 'three/addons/loaders/HDRLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {phone,calm,token} from './kit.js';
+const c=document.querySelector('canvas');
+// falls back to WebGL 2 by itself where WebGPU is missing
+const renderer=new THREE.WebGPURenderer({canvas:c,antialias:true,
+  forceWebGL:location.search.includes('webgl')});
+await renderer.init();               // nothing may be asked before this
+renderer.setPixelRatio(Math.min(devicePixelRatio,phone?1.5:2));
+renderer.toneMapping=THREE.AgXToneMapping;
+const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(28,1,.01,50);
+scene.background=new THREE.Color(token('--brand-ground'));
+const near=uniform(1),far=uniform(9); // set from the camera on resize
+scene.fogNode=fog(color(token('--brand-ground')),rangeFogFactor(near,far));
+const hdr=await new HDRLoader().loadAsync('studio.hdr');
+hdr.mapping=THREE.EquirectangularReflectionMapping;
+scene.environment=hdr;scene.environmentIntensity=.9;
+const sun=new THREE.DirectionalLight(0xffe4c4,2.2);sun.position.set(-1.2,2.6,
+  1.4);
+scene.add(sun);
+const ktx2=new KTX2Loader()
+  .setTranscoderPath('three/examples/jsm/libs/basis/').detectSupport(renderer);
+const gltf=await new GLTFLoader().setKTX2Loader(ktx2)
+  .setMeshoptDecoder(MeshoptDecoder).loadAsync('camera.glb');
+const thing=gltf.scene;thing.scale.setScalar(3.6);
+let box=new THREE.Box3();thing.updateMatrixWorld(true);
+thing.traverse(o=>{if(o.isMesh&&!/strap/.test(o.material.name))
+  box.expandByObject(o);});
+const mid=box.getCenter(new THREE.Vector3()),
+  size=box.getSize(new THREE.Vector3());
+thing.position.sub(mid);
+const s=.62/size.x;thing.scale.multiplyScalar(s);
+  thing.position.multiplyScalar(s);
+// one number drives the whole transition
+const shown=uniform(0);
+const n=mx_noise_float(positionWorld.mul(14)).mul(.5).add(.5);
+const reach=shown.mul(1.2).sub(.1);
+const edge=float(1).sub(smoothstep(0,.06,reach.sub(n)));
+const view=cameraPosition.sub(positionWorld).normalize();
+const rim=float(1).sub(normalWorld.dot(view).abs()).pow(4);
+thing.traverse(o=>{if(!o.isMesh)return;
+  const from=o.material,m=new THREE.MeshStandardNodeMaterial();
+  for(const k of ['map','normalMap','metalnessMap','roughnessMap','roughness',
+    'metalness','name','side'])m[k]=from[k];
+  m.color.copy(from.color);
+  if(from.name==='Camera_01_lens'){m.color.set(0x0a0d14);m.roughness=.03;}
+  m.maskNode=n.lessThan(reach);                 // not there yet: not drawn
+  m.emissiveNode=color(token('--brand-accent')).mul(edge.mul(3))
+    .add(color(token('--brand-accent')).mul(rim.mul(.25)));
+  o.material=m;from.dispose();});
+const turn=new THREE.Group();turn.add(thing);turn.rotation.y=-.55;
+  scene.add(turn);
+function size_(){const w=c.clientWidth,h=c.clientHeight;renderer.setSize(w,h,
+  false);
+  camera.aspect=w/h;const v=THREE.MathUtils.degToRad(14),
+    d=.46/Math.sin(Math.min(v,Math.atan(Math.tan(v)*camera.aspect)));
+  near.value=d-.2;far.value=d+1.4;
+  camera.position.set(0,d*.2,d);camera.lookAt(0,0,0);
+  camera.updateProjectionMatrix();sun.position.set(-1.2,2.6,1.4);}
+new ResizeObserver(()=>{size_();draw();}).observe(c);
+size_();
+const draw=()=>renderer.render(scene,camera);
+await renderer.compileAsync(scene,camera);
+window.at=async(v)=>{shown.value=v;draw();
+  await new Promise(requestAnimationFrame);};
+let t0=null;
+if(calm||location.search.includes('still')){shown.value=1;draw();}
+else renderer.setAnimationLoop(t=>{t0??=t;shown.value=Math.min(1,(t-t0)/1800);
+  draw();if(shown.value===1)renderer.setAnimationLoop(null);});
+window.done=()=>({backend:renderer.backend.isWebGPUBackend?'webgpu':'webgl2'});
+</script>

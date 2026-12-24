@@ -1,0 +1,57 @@
+<!doctype html><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="page.css">
+<script type="importmap">{"imports":{
+"three":"./three/build/three.module.js",
+"three/addons/":"./three/examples/jsm/"}}</script>
+<style>@font-face{font-family:Plex;src:url(ar600.woff2);font-weight:600}
+@font-face{font-family:Plex;src:url(ar400.woff2);font-weight:400}
+.words{left:auto;right:5vw;font-family:Plex,sans-serif;text-align:start}
+.words h1{line-height:1.4;font-weight:600}
+.words p{line-height:1.8;font-size:1.25rem}
+.tag{position:absolute;left:0;top:0;font:600 1rem/1.8 Plex,sans-serif;
+  padding:.1em .8em;
+  background:color-mix(in srgb,var(--brand-ground,#f0f) 80%,transparent);
+  white-space:nowrap;pointer-events:none}
+.tag::before{content:"";position:absolute;left:50%;bottom:100%;height:3.2rem;
+  border-left:1px solid var(--brand-accent,#f0f)}</style>
+<section class="stage" dir="rtl" lang="ar"><canvas></canvas>
+<span class="tag" data-at="Camera_01_lens">العدسة</span>
+<div class="words"><h1>ما زالت تصوّر</h1><p>اسحب لتدوير الكاميرا</p></div>
+</section>
+<script type="module">
+import {makeStage,light,floor,load,frame,loop,phone} from './kit.js';
+await document.fonts.load('600 1rem Plex','العدسة');
+const c=document.querySelector('canvas'),tag=document.querySelector('.tag');
+const stage=makeStage(c),{THREE,renderer,scene,camera}=stage;
+await light(stage);floor(scene);
+const {holder}=await load(renderer,'camera.glb',.42,{skip:/strap/});
+scene.add(holder);holder.rotation.y=-.4;
+// a label that stays on its part: real text, placed from a 3D point
+let part;holder.traverse(o=>{if(o.material?.name===tag.dataset.at)part=o;});
+holder.updateMatrixWorld(true);
+const pos=part.geometry.attributes.position,all=[];
+for(let i=0;i<pos.count;i++)all.push(new THREE.Vector3()
+  .fromBufferAttribute(pos,i).applyMatrix4(part.matrixWorld));
+const front=Math.max(...all.map(q=>q.z));
+const glass=new THREE.Box3().setFromPoints(all.filter(q=>q.z>front-.015));
+const point=glass.getCenter(new THREE.Vector3());point.y=glass.min.y;
+holder.worldToLocal(point);
+const v=new THREE.Vector3();
+function place(){holder.localToWorld(v.copy(point)).project(camera);
+  const x=(v.x+1)/2*c.clientWidth,y=(1-v.y)/2*c.clientHeight;
+  tag.style.transform=`translate(${x}px,${y}px) translate(-50%,3.2rem)`;}
+// words take the right-hand side: push the picture left on wide screens
+stage.draw=()=>{renderer.render(scene,camera);place();};
+let held=null;c.style.touchAction='pan-y';
+const ask=loop(stage,c,null,(w,h)=>{
+  frame(camera,new THREE.Vector3(0,.19,0),.42);
+  if(!phone)camera.setViewOffset(w,h,w*.14,0,w,h);
+  else camera.clearViewOffset();});
+c.onpointerdown=e=>{held=e.clientX;c.setPointerCapture(e.pointerId);};
+c.onpointermove=e=>{if(held===null)return;
+  holder.rotation.y+=(e.clientX-held)*.008;held=e.clientX;ask();};
+c.onpointerup=c.onpointercancel=()=>held=null;
+await renderer.compileAsync(scene,camera);ask();
+window.done=()=>({tag:tag.getBoundingClientRect().toJSON(),
+  font:document.fonts.check('600 1rem Plex','ع')});
+</script>

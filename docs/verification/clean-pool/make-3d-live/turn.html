@@ -1,0 +1,65 @@
+<!doctype html><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="page.css">
+<script type="importmap">{"imports":{
+"three":"./three/build/three.module.js",
+"three/addons/":"./three/examples/jsm/"}}</script>
+<section class="stage"><canvas aria-label="The camera, turn it by hand"
+  tabindex="0" role="img"></canvas>
+<div class="poster"><p>Loading the camera <span id="pc">0</span>%</p></div>
+<div class="words"><h1>Still shooting</h1><p id="part">Drag to turn</p></div>
+</section>
+<script type="module">
+import {makeStage,light,floor,load,frame,loop,dispose,calm}
+  from './kit.js';
+const c=document.querySelector('canvas'),
+  poster=document.querySelector('.poster');
+try{
+const stage=makeStage(c),{THREE,renderer,scene,camera}=stage;
+await light(stage);floor(scene);
+const {holder}=await load(renderer,'camera.glb',.42,{
+  skip:/strap/,onProgress:e=>{if(e.total)
+    document.querySelector('#pc').textContent=
+      Math.round(e.loaded/e.total*100);}});
+scene.add(holder);
+const centre=new THREE.Vector3(0,.19,0);
+let turn=-.55,speed=0,held=null,hover=null,size=0;
+const ask=loop(stage,c,()=>{
+  if(held===null){turn+=speed;speed*=calm?0:.93;}
+  holder.rotation.y=turn;
+  return held===null&&Math.abs(speed)>.0005;},
+  ()=>frame(camera,centre,.42));
+await renderer.compileAsync(scene,camera);
+ask();
+// picking: what is under the pointer, by its own name
+const ray=new THREE.Raycaster(),at=new THREE.Vector2();
+const names={Camera_01:'Body and lens',Camera_01_strap:'Leather strap'};
+function pick(e){
+  const r=c.getBoundingClientRect();
+  at.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+  ray.setFromCamera(at,camera);
+  const hit=ray.intersectObject(holder,true)[0];
+  let o=hit?.object;while(o&&!names[o.name])o=o.parent;
+  hover=o?.name??null;
+  document.querySelector('#part').textContent=names[hover]??'Drag to turn';
+  c.style.cursor=hover?'grab':'default';window.picked=hover;}
+c.style.touchAction='pan-y';
+c.onpointerdown=e=>{held=e.clientX;speed=0;c.setPointerCapture(e.pointerId);
+  pick(e);ask();};
+c.onpointermove=e=>{if(held===null)return pick(e);
+  const d=(e.clientX-held)*.008;turn+=d;held=e.clientX;
+  speed=Math.max(-.12,Math.min(.12,d));window.turn=turn;ask();};
+c.onpointerup=c.onpointercancel=()=>{held=null;ask();};
+c.onkeydown=e=>{const k={ArrowLeft:-.25,ArrowRight:.25}[e.key];
+  if(k){turn+=k;window.turn=turn;ask();}};
+c.addEventListener('webglcontextlost',()=>{poster.hidden=false;
+  poster.textContent='The 3D view stopped. Reload to see it again.';});
+poster.hidden=true;
+window.done=()=>({calls:renderer.info.render.calls,
+  tris:renderer.info.render.triangles,
+  textures:renderer.info.memory.textures});
+window.free=()=>{dispose(stage);return renderer.info.memory;};
+window.turn=turn;
+}catch(err){ // no WebGL or a failed file: say it, keep the words
+  console.error(err);
+  poster.textContent='A picture of the camera stands here.';}
+</script>

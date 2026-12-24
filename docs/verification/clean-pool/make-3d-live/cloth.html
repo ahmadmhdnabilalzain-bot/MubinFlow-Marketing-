@@ -1,0 +1,46 @@
+<!doctype html><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="page.css">
+<script type="importmap">{"imports":{
+"three":"./three/build/three.module.js",
+"three/addons/":"./three/examples/jsm/"}}</script>
+<section class="stage"><canvas></canvas>
+<div class="words"><h1>Linen and brass</h1></div></section>
+<script type="module">
+import {makeStage,light,floor,load,frame,loop,phone} from './kit.js';
+const c=document.querySelector('canvas');
+const stage=makeStage(c,{fov:22}),{THREE,renderer,scene,camera}=stage;
+await light(stage,{env:.55,key:2.6,at:[-1.8,1.4,1]});floor(scene);
+const {holder}=await load(renderer,'lantern.glb',.6);scene.add(holder);
+const found={};
+holder.traverse(o=>{if(!o.isMesh)return;const m=o.material;
+  found[m.name]=m.type;
+  if(m.name==='LinenShade'){ // cloth: rough, soft rim, weave in the normal
+    const weave=document.createElement('canvas');weave.width=weave.height=64;
+    const g=weave.getContext('2d');g.fillStyle='#808080';g.fillRect(0,0,64,64);
+    for(let i=0;i<64;i+=4){g.fillStyle='#b0b0b0';g.fillRect(i,0,2,64);
+      g.fillStyle='rgba(60,60,60,.6)';g.fillRect(0,i,64,2);}
+    const bump=new THREE.CanvasTexture(weave);
+    bump.wrapS=bump.wrapT=THREE.RepeatWrapping;
+      const uv=o.geometry.attributes.uv,range=new THREE.Box2();
+    for(let i=0;i<uv.count;i++)range.expandByPoint(
+      new THREE.Vector2().fromBufferAttribute(uv,i));
+    found.uvSpan=range.getSize(new THREE.Vector2()).toArray();
+    // about 50 threads round the shade, whatever span its UVs have
+    bump.repeat.set(3/found.uvSpan[0],2/found.uvSpan[1]);
+    bump.anisotropy=renderer.capabilities.getMaxAnisotropy();
+    bump.colorSpace=THREE.NoColorSpace;
+    const tone=bump.clone();tone.colorSpace=THREE.SRGBColorSpace;
+    m.bumpMap=bump;m.bumpScale=4;m.roughness=.92;
+    if(!m.map){m.map=tone;m.color.multiplyScalar(1.7);}
+    m.sheen=1;m.sheenRoughness=.6;m.sheenColor.set(0xfff2dc);
+    m.emissiveIntensity=.12;m.needsUpdate=true;
+      found.uv=!!o.geometry.attributes.uv;}
+  if(/Brass/.test(m.name)){m.metalness=1;m.roughness=.28;}});
+const ask=loop(stage,c,null,(w,h)=>{
+  frame(camera,new THREE.Vector3(0,.3,0),.34,{lift:.2});
+  // keep the words clear: slide the picture, do not turn the camera
+  if(!phone)camera.setViewOffset(w,h,-w*.18,0,w,h);
+  else camera.clearViewOffset();});
+await renderer.compileAsync(scene,camera);ask();
+window.done=()=>({calls:renderer.info.render.calls,found});
+</script>

@@ -1,0 +1,33 @@
+<!doctype html><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="page.css">
+<script type="importmap">{"imports":{
+"three":"./three/build/three.module.js",
+"three/addons/":"./three/examples/jsm/"}}</script>
+<section class="stage"><canvas></canvas>
+<div class="words"><h1>Poured today</h1></div></section>
+<script type="module">
+import {makeStage,light,floor,load,frame,loop,phone} from './kit.js';
+const c=document.querySelector('canvas');
+const stage=makeStage(c,{fov:24}),{THREE,renderer,scene,camera}=stage;
+await light(stage,{env:1,key:1.6,at:[1.6,2.2,-1.2]});floor(scene,.5);
+// glass shows what is behind it: give it something with light and dark
+const card=document.createElement('canvas');card.width=4;card.height=256;
+const g=card.getContext('2d'),grad=g.createLinearGradient(0,0,0,256);
+grad.addColorStop(0,'#17130f');grad.addColorStop(.62,'#6a5138');
+grad.addColorStop(.8,'#2a2119');grad.addColorStop(1,'#17130f');
+g.fillStyle=grad;g.fillRect(0,0,4,256);
+const sweep=new THREE.CanvasTexture(card);sweep.colorSpace=THREE.SRGBColorSpace;
+scene.background=sweep;
+const {holder}=await load(renderer,'bottle.glb',.8);
+holder.rotation.y=-.35;scene.add(holder);
+holder.traverse(o=>{if(!o.isMesh)return;const m=o.material;
+  if(m.name==='Glass'){m.thickness=.04;m.roughness=.04;m.ior=1.5;
+    m.attenuationColor=new THREE.Color('#bfe3da');m.attenuationDistance=.6;
+    o.castShadow=false;}
+  if(m.name==='Water'){m.thickness=.25;m.ior=1.33;o.castShadow=true;}});
+const ask=loop(stage,c,null,()=>frame(camera,new THREE.Vector3(0,.4,0),.46,
+  {lift:.12}));
+await renderer.compileAsync(scene,camera);ask();
+window.done=()=>({calls:renderer.info.render.calls,
+  tris:renderer.info.render.triangles});
+</script>

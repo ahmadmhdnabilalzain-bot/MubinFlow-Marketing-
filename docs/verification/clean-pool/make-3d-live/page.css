@@ -1,0 +1,9 @@
+*{box-sizing:border-box;margin:0}
+body{background:var(--brand-ground,#f0f);color:var(--brand-ink,#0f0);
+  font:400 1.0625rem/1.5 system-ui,sans-serif}
+.stage{position:relative;height:100svh}
+canvas,.poster{position:absolute;inset:0;width:100%;height:100%}
+.words{position:absolute;left:5vw;bottom:6svh;pointer-events:none}
+.words h1{font-size:clamp(2rem,6vw,5rem);line-height:1}
+.poster{display:grid;place-content:center;text-align:center;padding:5vw}
+.poster[hidden]{display:none}
