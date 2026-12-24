@@ -159,6 +159,51 @@ def measure(reference: str, videos: list, folder: str, n: int,
     return out
 
 
+def pair_faces(det, rec, refs: list, img) -> list:
+    """Each face of a frame paired with one sheet, the closest pair first.
+    Only the largest faces are paired, as many as there are sheets: smaller
+    ones are background. Returns (sheet index, distance) pairs."""
+    rows = faces_in(det, img)
+    big = sorted(rows, key=lambda r: -r[2] * r[3])[:len(refs)]
+    embs = [rec.feature(rec.alignCrop(img, r)) for r in big]
+    pairs = sorted((distance(rec, ref, e), i, j)
+                   for i, ref in enumerate(refs)
+                   for j, e in enumerate(embs))
+    used_ref, used_face, out = set(), set(), []
+    for d, i, j in pairs:
+        if i not in used_ref and j not in used_face:
+            used_ref.add(i)
+            used_face.add(j)
+            out.append((i, d))
+    return out
+
+
+def measure_cast(references: list, video: str, folder: str, n: int) -> dict:
+    for p in [*references, video]:
+        if not os.path.exists(p):
+            raise ValueError(f"no such file: {p}")
+    det, rec = load(folder)
+    refs, faces = [], []
+    for p in references:
+        img = cv2.imread(p)
+        if img is None:
+            raise ValueError(f"cannot read image: {p}")
+        emb, count_ = embed(det, rec, img)
+        refs.append(emb)
+        faces.append(count_)
+    out = {"engine": "opencv-sface", "file": video, "referenceFaces": faces,
+           "frames": []}
+    if any(f != 1 for f in faces):
+        return out
+    cap, fps, frames = clip_info(video)
+    for t, img in sample(cap, fps, frames, (0.0, frames / fps), n):
+        out["frames"].append({"time": t, "pairs": [
+            {"sheet": i, "distance": d}
+            for i, d in pair_faces(det, rec, refs, img)]})
+    cap.release()
+    return out
+
+
 def count(reference: str, folder: str) -> dict:
     """How many faces one picture shows (the speaker must show one)."""
     img = cv2.imread(reference)
@@ -178,6 +223,11 @@ def main() -> int:
     m.add_argument("--samples", type=int, default=7)
     m.add_argument("--split", action="store_true")
     m.add_argument("--models")
+    g = sub.add_parser("cast")
+    g.add_argument("video")
+    g.add_argument("references", nargs="+")
+    g.add_argument("--samples", type=int, default=7)
+    g.add_argument("--models")
     c = sub.add_parser("count")
     c.add_argument("reference")
     c.add_argument("--models")
@@ -188,6 +238,8 @@ def main() -> int:
         folder = model_dir(a.models)
         if a.cmd == "fetch-models":
             out = fetch_models(folder)
+        elif a.cmd == "cast":
+            out = measure_cast(a.references, a.video, folder, a.samples)
         elif a.cmd == "count":
             out = count(a.reference, folder)
         else:

@@ -2,6 +2,7 @@
 # and bevelled; this adds the material, the lights, the camera push and
 # renders the seen frames over a transparent ground.
 import json
+import os
 import sys
 
 import bpy
@@ -112,6 +113,15 @@ r.use_persistent_data = True
 scene.view_settings.view_transform = "Standard"
 r.motion_blur_shutter = J["shutter"]
 
+# only the box the letters can reach is rendered (the rest of the frame is
+# transparent either way): same pixels, about five times quicker
+half_w = J["width"] * J["px"] * 1.12 / W / 2 + 0.02
+half_h = J["height"] * J["px"] * 1.12 / H / 2 + 0.03
+mid = 1 - J["cy"] / H
+r.use_border, r.use_crop_to_border = True, False
+r.border_min_x, r.border_max_x = max(0, 0.5 - half_w), min(1, 0.5 + half_w)
+r.border_min_y, r.border_max_y = max(0, mid - half_h), min(1, mid + half_h)
+
 frames = J["frames"]
 scene.frame_start, scene.frame_end = 1, len(frames)
 for i, f in enumerate(frames):
@@ -123,9 +133,12 @@ for i, f in enumerate(frames):
     sweep.keyframe_insert("location", frame=i + 1)
 
 for i, f in enumerate(frames):
-    if not f["seen"]:
+    done = f"{out}/f{i + 1:04d}.png"
+    # a frame already on disk is from an earlier run of this same job
+    if not f["seen"] or os.path.exists(done):
         continue
     scene.frame_set(i + 1)
     r.use_motion_blur = f["fast"]
-    r.filepath = f"{out}/f{i + 1:04d}.png"
+    r.filepath = f"{out}/part-{i + 1:04d}.png"
     bpy.ops.render.render(write_still=True)
+    os.replace(r.filepath, done)

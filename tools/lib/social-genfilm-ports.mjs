@@ -198,6 +198,7 @@ export async function genFilmPorts(o) {
   return {
     parts: partsPorts(o),
     ...titlePorts(),
+    brief: o.brief,
     animatic: (shots, out, s = REEL) => vt.animatic(shots, out,
       { width: s.width / 2, height: Math.round(s.height / 4) * 2 }),
     seconds: async (f) => seconds(f),
@@ -347,5 +348,7 @@ export async function genFilmPorts(o) {
       fs.writeFileSync(png, ref);
       return vt.faceHold(png, files, { python: o.python });
     },
+    faceCast: (sheets, file) => vt.faceHoldCast(sheets, file,
+      { python: o.python }),
   };
 }
