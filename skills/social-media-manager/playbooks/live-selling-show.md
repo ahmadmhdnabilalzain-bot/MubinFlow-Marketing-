@@ -36,8 +36,8 @@ or counsel before acting.
 The offer and stock count (client contact), the price list in AED
 with VAT as the client shows it, the checkout link or WhatsApp number
 chosen at intake, the host, the approved claims list, the
-[live settings](live-and-event-coverage.md), a moderator from the
-community-manager pack.
+[live settings](live-and-event-coverage.md), the client's own
+moderator, working to the community-manager pack's rules.
 
 ## Steps
 
@@ -67,9 +67,9 @@ community-manager pack.
 7. Run the show. Stop selling a product the moment its stock number
    reaches zero and say so on screen. Never state a price, stock or
    delivery promise that is not on the sheet.
-8. Within an hour: post the replay or clip, reply to every question,
-   send every WhatsApp order to the client with the order text, and
-   log orders by source code.
+8. Within an hour the client posts the replay or clip, replies to
+   every question and takes the WhatsApp orders; log orders by source
+   code.
 9. Report within two working days: viewers at peak, orders by code,
    revenue, items sold out, questions we could not answer, and what
    changes for the next show.
