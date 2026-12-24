@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"4dd87a22c9",
+   "hash":"48e9021b94",
    "tags":[
    "frameworks","trend","playbooks","ride","read","rising","weekly",
    "client"
@@ -19,7 +19,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"41c668f3ec",
+   "hash":"f5eea29888",
    "tags":[
    "support","https","publisher","title","published","retrieved","tier",
    "read"
@@ -103,8 +103,7 @@
    [782,2,"S38502"],
    [792,2,"S38503"],
    [802,2,"S38504"],
-   [811,2,"S38505"],
-   [821,2,"S17641"]
+   [811,2,"S38505"]
   ]},
   {"file":
    "tools.md",
@@ -356,15 +355,6 @@
    [136,2,"Unequal windows"],
    [148,2,"Failure modes"],
    [155,2,"Choosing"]
-  ]},
-  {"file":
-   "outlier-study.md",
-   "hash":"15ba0fc38f",
-   "tags":[
-   "posts","account","bars","judgment","read","skeleton","view","above"
-  ],"sections":[
-   [1,1,"Outlier study: learn from what beat its own account"],
-   [10,2,"Method"]
   ]},
   {"file":
    "ramadan-hours.md",

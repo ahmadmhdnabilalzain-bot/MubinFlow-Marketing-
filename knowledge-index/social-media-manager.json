@@ -935,9 +935,9 @@
   ]},
   {"file":
    "hooks.md",
-   "hash":"3644f048a0",
+   "hash":"7b9258b005",
    "tags":[
-   "hooks","first","case","creative","list","post","promise","short"
+   "hooks","first","post","case","open","creative","judgment","list"
   ],"sections":[
    [1,1,"Hooks: the first second and the first line"],
    [3,2,"When to use"],
@@ -948,7 +948,8 @@
    [95,2,"Test it"],
    [104,2,"Carousel order"],
    [113,2,"Worked mini-example"],
-   [127,2,"Choosing"]
+   [127,2,"Choosing"],
+   [144,2,"Learn hooks from posts that beat their own account"]
   ]},
   {"file":
    "launch-sequence.md",

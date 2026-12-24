@@ -60826,21 +60826,6 @@
    ]
   },
   {
-   "id": "skills/creative-director/library/ambition/three-lenses.md",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "- Do not name the lenses in client work; it is the work ",
-    "that shows them."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/creative-director/library/j1/brief-a-craft-direction.md",
    "rules": 10,
    "kinds": "all",
@@ -96880,7 +96865,7 @@
   },
   {
    "id": "skills/social-media-manager/frameworks/hooks.md",
-   "rules": 6,
+   "rules": 8,
    "kinds": "social-content",
    "words": [
     "Use for every short video, carousel cover and text post. ",
@@ -100948,22 +100933,6 @@
     "5. **Second source**: a thin series is never one of the ",
     "two kinds of ⏎ source. It may be a sign; the second kind ",
     "must be posts or a list"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/trend-analyst/frameworks/outlier-study.md",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "2. Keep a post only if it clears both bars: well above its ",
-    "own median, ⏎ product, words and footage. Never reuse ",
-    "another account's footage,"
    ],
    "check": "review",
    "reasonKey": "guidance",

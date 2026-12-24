@@ -817,12 +817,3 @@ author. A tag in the pack points to a block here.
 - tier: P
 - supports: max_results 10 to 100; start_time within 7 days;
   sort_order; granularity minute, hour, day
-
-## S17641
-- title: Instagram viral reels research, a skill for Claude Code
-- publisher: w-avw on GitHub
-- url: https://github.com/w-avw/instagram-viral-reels-research-claude-skill
-- published: n.d.
-- retrieved: 2026-12-24
-- tier: X
-- supports: reported: the two bars that define an outlier

@@ -13146,52 +13146,6 @@
      "segment": "craft"
     }
    }
-  },
-  {
-   "match": "skills/trend-analyst/sources.md",
-   "services": [
-    "social-content"
-   ],
-   "in": {
-    "social-content": {
-     "segment": "craft"
-    }
-   }
-  },
-  {
-   "match": [
-    "skills/creative-director/library/ambition/three-le",
-    "nses.md"
-   ],
-   "services": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ],
-   "in": {
-    "social-content": {
-     "segment": "craft"
-    }
-   }
-  },
-  {
-   "match": "skills/creative-director/library/ambition/index.md",
-   "services": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ],
-   "in": {
-    "social-content": {
-     "segment": "craft"
-    }
-   }
   }
  ]
 }

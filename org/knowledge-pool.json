@@ -616,44 +616,44 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2766,
-   "bytes": 14705482
+   "files": 2765,
+   "bytes": 14703980
   },
   "logo-and-identity/studies": {
-   "files": 2261,
-   "bytes": 11281817
+   "files": 2260,
+   "bytes": 11280315
   },
   "social-content/studies": {
-   "files": 2526,
-   "bytes": 12916209
+   "files": 2528,
+   "bytes": 12943953
   },
   "social-campaigns/studies": {
-   "files": 2698,
-   "bytes": 13885029
+   "files": 2697,
+   "bytes": 13883527
   },
   "website/craft": {
    "files": 1738,
-   "bytes": 11319353
+   "bytes": 11320031
   },
   "logo-and-identity/craft": {
    "files": 911,
-   "bytes": 6194091
+   "bytes": 6194769
   },
   "social-content/craft": {
-   "files": 1612,
-   "bytes": 10586087
+   "files": 1608,
+   "bytes": 10556835
   },
   "seo-geo/craft": {
    "files": 956,
-   "bytes": 6633198
+   "bytes": 6633876
   },
   "social-campaigns/craft": {
    "files": 1694,
-   "bytes": 11153841
+   "bytes": 11154519
   },
   "ugc-photo-video/craft": {
    "files": 1504,
-   "bytes": 10190801
+   "bytes": 10191479
   },
   "website/order-steps": {
    "files": 61,
@@ -684,12 +684,12 @@
    "bytes": 289311
   },
   "ugc-photo-video/studies": {
-   "files": 989,
-   "bytes": 5539864
+   "files": 988,
+   "bytes": 5538362
   },
   "seo-geo/studies": {
-   "files": 836,
-   "bytes": 4602505
+   "files": 835,
+   "bytes": 4601003
   },
   "social-content/rules": {
    "files": 33,
@@ -20306,9 +20306,9 @@
     "ambition-index.md": [
      "Ambition first: direction that aims at the best",
      "Verified: 2026-12-20",
-     "5e7cb152bc238ac1",
+     "3acf9f45bbfd593b",
      "craft",
-     1103
+     983
     ],
     "checklists": {
      "cultural-review.md": [
@@ -20818,9 +20818,9 @@
       "index.md": [
        "Ambition first (direction): files",
        "The index with \"which file for which job\" is",
-       "8f056b43e9a575d6",
+       "98ceadd3c2cc0f09",
        "studies",
-       378
+       327
       ],
       "make-big-then-check.md": [
        "Make big, then check: the order of work",
@@ -20828,13 +20828,6 @@
        "c722ed50c50d2c47",
        "studies",
        2472
-      ],
-      "three-lenses.md": [
-       "Three lenses before you start: higher, deeper,...",
-       "Verified: 2026-12-24",
-       "45a48d6e60bd26d5",
-       "studies",
-       1451
       ]
      },
      "j1": {
@@ -21177,9 +21170,9 @@
      "creative-direction.md": [
       "Playbook: develop campaign concepts and creativ...",
       "A signed-off `creative-brief` for a campaign, a...",
-      "bcc9f112d331e3c0",
+      "89e7377e57aa1add",
       "craft",
-      4793
+      5591
      ],
      "creative-testing.md": [
       "Playbook: plan creative testing and read the re...",
@@ -39374,9 +39367,9 @@
      "hooks.md": [
       "Hooks: the first second and the first line",
       "Use for every short video, carousel cover and t...",
-      "9cce3513f0ed47c8",
+      "3ac582d8e5fd1a38",
       "craft",
-      6678
+      7650
      ],
      "launch-sequence.md": [
       "Launch sequence and war room",
@@ -42825,9 +42818,9 @@
     "SKILL.md": [
      "Trend and Culture Analyst",
      "You tell the agency what is rising in the Emira...",
-     "9590b2f9f097c0f0",
+     "2c2f1ea9d5f9025e",
      "craft",
-     11951
+     11876
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -42938,13 +42931,6 @@
       "b1121f538de26d5e",
       "craft",
       7198
-     ],
-     "outlier-study.md": [
-      "Outlier study: learn from what beat its own acc...",
-      "Verified: 2026-12-24",
-      "3d8319a14c14f416",
-      "craft",
-      1290
      ],
      "ramadan-hours.md": [
       "Ramadan hours: dayparts, timetables and the \"b...",
@@ -43357,9 +43343,9 @@
     "sources.md": [
      "Sources",
      "Every source below was opened and read on 2026-...",
-     "5a0bee31762ba420",
-     "craft",
-     27708
+     "706aac600f2e108a",
+     "studies",
+     27417
     ],
     "templates": {
      "trend-watch.md": [
