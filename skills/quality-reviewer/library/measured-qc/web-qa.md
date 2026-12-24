@@ -119,8 +119,8 @@ fallback test; Baseline says whether the feature is widely available.
 Do not test old browsers the analytics show nobody uses.
 
 Trap: a screenshot that looks right at 1440 px and breaks at 390 px with
-Arabic. The Arabic string is usually 15 to 25 per cent longer in a button
-and flips icon order [judgment]; test the longest string.
+Arabic. An Arabic string is often longer in a button, short labels most of
+all, and icon order flips [judgment]; test the longest set string.
 
 ## 4. Visual regression and screenshot diff
 

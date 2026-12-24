@@ -49,8 +49,9 @@ is made then. A `script` carries no `shots`; one beat may carry the line.
 Hold a place and a second person across the shots. `film.place` says what
 to take from the reel's own picture (its layout and light: "the bakery
 counter and its marble top"); that picture is the place reference.
-`film.guest` is { look } for a second invented adult in modest dress, who
-does not speak. A shot's `with` lists the tagged pictures it holds, from
+`film.guest` is { look } for a second invented adult in modest dress (the
+same dress rule), who does not speak. A shot's
+`with` lists the tagged pictures it holds, from
 "speaker", "place" and "guest": a spoken shot holds all of those the film
 declares; a silent shot holds none unless `with` names them, and then it is
 made from those pictures and not from the last frame. `endsOn` ("plate" or
