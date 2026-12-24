@@ -25,8 +25,8 @@ Character animation is the most expensive kind of motion. Ask:
 
 - Work pose to pose: extremes first, then breakdowns, then
   in-betweens by curve.
-- No "on twos": drawn characters show 30 to 60 new frames a second too
-  (24 in a cinematic film). A held twos style shows 12 and breaks it.
+- Drawn characters show 30 to 60 new frames a second too (24 in a
+  cinematic film). Holding each drawing for two frames shows 12.
 - Holds: a held pose of 4 to 12 frames keeps a character alive; a
   frozen one over 24 frames reads as a freeze. Keep a small
   secondary movement (blink, breath at 1 per cent scale) on any hold

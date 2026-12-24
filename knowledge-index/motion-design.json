@@ -48,9 +48,9 @@
   ]},
   {"file":
    "character-and-rigs.md",
-   "hash":"a160c31fa1",
+   "hash":"5205a2caaa",
    "tags":[
-   "frames","character","poses","frame","holds","loops","lottie",
+   "frames","character","poses","holds","frame","loops","lottie",
    "limited"
   ],"sections":[
    [1,1,"Two-dimensional character and object animation, and rigs"],
@@ -275,7 +275,7 @@
   ]},
   {"file":
    "feedback-notes.md",
-   "hash":"bd2b6cd9b4",
+   "hash":"2789425871",
    "tags":[
    "notes","change","render","cent","frames","observed","input","faults"
   ],"sections":[
@@ -566,9 +566,9 @@
   ]},
   {"file":
    "principles-as-numbers.md",
-   "hash":"c7d1057374",
+   "hash":"f2f6d7c64e",
    "tags":[
-   "frame","frames","move","blur","cent","interface","pixels","type"
+   "frames","frame","move","blur","cent","interface","motion","pixels"
   ],"sections":[
    [1,1,"Principles of motion as numbers"],
    [11,2,"Time in frames"],
