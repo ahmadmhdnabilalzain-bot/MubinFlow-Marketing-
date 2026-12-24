@@ -71,11 +71,11 @@ read it as a direction, and get the sponsor in the room.
 
 Risk signals: slow replies, a new marketing head, approvals going to
 procurement, requests for a "proposal comparison", payment slowing,
-silence in meetings. Responses:
-1. Meet the sponsor in person within a week.
+silence in the app. Responses:
+1. Write to the sponsor within a week.
 2. Ask: "what would have to be true for you to renew?".
 3. Fix the named gap with a dated plan; do not discount first.
-4. If price is the issue, trade scope or term for price; see
+4. If price is the issue, trade scope for price; see
    [negotiation moves](negotiation-moves.md).
 5. If the decision is already made, ask for a clean handover and an
    exit meeting ([offboarding](../../playbooks/offboarding.md)); a
@@ -84,7 +84,7 @@ silence in meetings. Responses:
 ## Save plays
 
 - Quick win: a visible result inside 30 days.
-- Executive reset: meet the new sponsor with a one-page plan.
+- Executive reset: send the new sponsor a one-page plan.
 - Scope reshape: smaller scope at the same margin to keep the seat.
 - Timing or format trade: a later start, a different payment
   schedule or a different report format; never a lower rate.
@@ -100,7 +100,7 @@ price). Scope, timing or format moves; the price floor stays.
 | Situation | Play | Why not the others |
 | --- | --- | --- |
 | Happy, auto-renew | Early review and rate note | Silence hides drift |
-| New sponsor | Reset meeting | A renewal letter is cold |
+| New sponsor | Reset note | A renewal letter is cold |
 | Price-led rival bid | Trade term or scope | Matching price erodes margin |
 | Large buyer | Treat as a bid | A letter will not do |
 

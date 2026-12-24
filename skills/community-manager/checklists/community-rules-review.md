@@ -13,14 +13,15 @@ Run before sending `community-rules` to the Account Manager.
       are never a machine row.
 - [ ] Windows are inside what the client can staff, with hours in Gulf
       Standard Time and Ramadan hours stated.
-- [ ] Emergencies have a phone route; no promise of 24-hour cover the
+- [ ] Emergencies have an alert route (app and email); no promise of 24-hour
+  cover the
       client cannot keep.
 - [ ] Hide, delete, block and report rules each have a number, a criterion
       and who may act.
 - [ ] Keyword lists exist in Arabic, English and transliterated forms,
       are loaded into each platform's filter, and have a review date.
-- [ ] Escalation levels 1 to 4 have a named person, a phone route and a
-      deadline; one test call was answered.
+- [ ] Escalation levels 1 to 4 have a named person, an alert route and a
+      deadline; one test alert was answered.
 - [ ] The out-of-hours rule is written, and so is the early review trigger.
 - [ ] Each machine class has its text limit, platforms, owner and an end
       date no later than the next review.

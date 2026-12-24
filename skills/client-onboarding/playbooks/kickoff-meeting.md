@@ -1,4 +1,4 @@
-# Playbook: the kick-off note and the client's optional call
+# Playbook: the written kick-off note
 
 Verified: 2026-12-24. Trigger: paid, terms accepted and the three
 onboarding documents signed off, before the first deliverable. There is no

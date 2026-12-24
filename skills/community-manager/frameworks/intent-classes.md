@@ -30,8 +30,8 @@ Windows are set in [response windows](response-windows.md).
   worse off. Never machine. draft, then client if money, safety or a
   repeat customer. Acknowledge in 15 minutes.
 - **emergency**: harm to a person or property happening now: a water
-  leak, no cooling for an elderly person, a person unwell now. client
-  by phone at once. 15 minutes, any hour. A reaction already over
+  leak, no cooling for an elderly person, a person unwell now. urgent
+  hand-over to the client at once. 15 minutes, any hour. A reaction already over
   ("I had a rash last week") is a safety report: level 2, or level 3
   on a second report; see [escalation](escalation-speed.md).
 - **suggestion**: "why not offer X". draft. 48 hours; goes to the
@@ -210,7 +210,7 @@ Worked case:
 
 ## Advanced method: the confusion check
 
-Every month sample 30 classified items and have a second person class
+Every month sample 30 classified items and have a second agent pass class
 them blind. Where the two disagree more than one time in ten, the
 class definition is rewritten with the signals that decided it. Keep
 a pair list of confusions (praise with a sting, buying intent in a

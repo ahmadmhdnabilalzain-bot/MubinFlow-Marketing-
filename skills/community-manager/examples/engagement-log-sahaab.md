@@ -58,10 +58,10 @@
 
 | log id | to | route | time | outcome |
 |---|---|---|---|---|
-| sah-2705-007 | Dr Reem | phone | 16:52 | she wrote to them 19:10 |
-| sah-2705-009 | Faisal | phone | 19:41 | call 09:30, visit rebooked |
+| sah-2705-007 | Dr Reem | alert | 16:52 | she wrote to them 19:10 |
+| sah-2705-009 | Faisal | alert | 19:41 | call 09:30, visit rebooked |
 | sah-2705-010 | Faisal | message | 10:40 | policy line sent |
-| sah-2705-011 | Dr Reem | phone | 20:11 | she called 20:20 |
+| sah-2705-011 | Dr Reem | alert | 20:11 | she called 20:20 |
 
 ## Weekly summary
 

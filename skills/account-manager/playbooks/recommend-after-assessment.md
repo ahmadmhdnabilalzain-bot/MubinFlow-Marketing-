@@ -25,13 +25,14 @@ the only acceptance; it also approves the strategy, the guidelines and the
 calendar.
 
 This is the first thing the client sees of the whole agency, and it
-is a quote, not a promise of more planning to come. Everything is
+is an offer at fixed prices, not a promise of more planning to
+come. Everything is
 already planned, down to the final generation prompts; after the
 client accepts the agency only presses generate. Say so in the
 summary, in one line. There is no `proposal` and no `win-plan` on
 this path.
 
-## Social-media quote: two packages from one plan
+## Social-media offer: two packages from one plan
 
 The calendar was planned once, for the 30-piece month. You do not
 re-plan. You offer two packages, counted per month, at fixed prices

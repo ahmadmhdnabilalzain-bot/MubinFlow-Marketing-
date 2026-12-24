@@ -69,9 +69,9 @@ for the batch and date by private message and gives no cause.
 | level | who | route | deadline |
 |---|---|---|---|
 | 1 | Omar | message | window |
-| 2 | Layla; account manager | phone | 2 hours |
-| 3 | Layla; account manager | phone | 30 minutes |
-| 4 | Layla; account manager | phone | 15 minutes |
+| 2 | Layla; account manager | alert | 2 hours |
+| 3 | Layla; account manager | alert | 30 minutes |
+| 4 | Layla; account manager | alert | 15 minutes |
 
 Out of hours, an allergy report wakes Layla; everything else waits for
 09:00. A second report on one product inside seven days is level 3: the

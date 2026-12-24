@@ -18,7 +18,7 @@ draft; at night it does not post, whoever wrote it.
 
 1. 23:12 stop automatic replies and the countdown story; pause paid
    promotion of the reel (PPC Specialist); hold tomorrow's posts.
-2. 23:15 phone the Account Manager and the Social Media Manager; rate
+2. 23:15 hand to the Account Manager and Social Media Manager, urgent; rate
    level 3: the reel is the error and a large account quotes it.
 3. 23:25 save the reel and the top 20 comments with times.
 4. 23:35 the Account Manager reaches the owner; the owner writes "take

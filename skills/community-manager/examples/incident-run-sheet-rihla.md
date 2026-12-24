@@ -12,10 +12,10 @@ The trap in this file: the family helpline exists but nobody staffs it
 yet. Method line: a route is named in public only after a person has
 answered a test call on it; until then the post gives a clock time.
 
-## Facts, from the duty manager's call at 21:10 (ledger)
+## Facts, from the duty manager's message at 21:10 (ledger)
 
 - 1 (Fact: Coach SC 17 stopped on the hard shoulder at 19:40; By: Maitha,
-  duty operations manager, phone; Time: 21:10)
+  duty operations manager, message; Time: 21:10)
 - 2 (Fact: All 34 passengers are out of the coach with the driver; By:
   same; Time: 21:10)
 - 3 (Fact: A replacement coach is due at 22:30; By: same; Time: 21:10)
@@ -35,19 +35,20 @@ T0 is 20:50, when 260 comments arrived in ten minutes.
 - 20:55 (Action: Rate 3 on the highest fact; Owner: you; Level: 3; Route: log)
 - 21:01 (Action: Re-rate 4: a commenter with reach names the roads
   authority; Owner: you; Level: 4; Route: log)
-- 21:02 (Action: Phone the Account Manager; then Maitha; Owner: you; Level:
-  4; Route: phone)
+- 21:02 (Action: Urgent hand-over to the Account Manager; alert Maitha; Owner:
+  you; Level:
+  4; Route: alert)
 - 21:05 (Action: Run sheet sent, ledger open; Owner: you; Level: 4; Route:
   message)
-- 21:07 (Action: Maitha: "mine"; Owner: Maitha; Level: 4; Route: phone)
+- 21:07 (Action: Maitha: "mine"; Owner: Maitha; Level: 4; Route: alert)
 - 21:08 (Action: Hold the 22:00 weekend-deals post; pause the paid reel;
-  Owner: Social, PPC; Level: 4; Route: phone)
+  Owner: Social, PPC; Level: 4; Route: alert)
 - 21:12 (Action: Evidence saved: post, 20 comments, 3 reposts, times; ledger
   rows 1 to 3 written; Owner: you; Level: 4; Route: store)
 - 21:20 (Action: Statement drafted, English first; Arabic drafted from
   meaning, marked unreviewed; Owner: you; Level: 4; Route: draft)
 - 21:25 (Action: Test call on the helpline: no answer; no number in public;
-  Owner: you; Level: 4; Route: phone)
+  Owner: Maitha; Level: 4; Route: alert)
 - 21:35 (Action: Owner approves the English statement in writing; client
   posts it with the approved Arabic night line beside it; the fresh Arabic
   stays a draft; Owner: client; Level: 4; Route: post)

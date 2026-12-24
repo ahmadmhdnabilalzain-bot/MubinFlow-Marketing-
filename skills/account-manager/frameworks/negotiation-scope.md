@@ -33,7 +33,7 @@ first price was padded.
 - No discount for term or any other give: the price stays the owner's fixed
   price.
 - Scope for price: fewer deliverables, each package at its own fixed price.
-- Speed for premium: rush work is priced from its own fixed price.
+- Speed: no rush is sold; offer fewer deliverables at the same date.
 - Extra channel for budget: a new channel gets budget or an equal-size swap.
 - Payment: paid in full before work; no extension, deposit or instalments.
 - Goodwill for a testimonial or a review, only if offered freely.
@@ -126,16 +126,16 @@ Never say "that is not in the contract" first. Lead with the path.
 
 ## Worked mini-example
 
-Tharwa's partner asks for a weekly LinkedIn newsletter on top of the agreed
-monthly one, at no extra cost. Interest: stay visible through tax season.
-Options: weekly during the filing weeks only (swap with two blog posts), or a
-paid new order for the newsletter (not a service we sell). She picks the
-for two periods;
-the review decides after.
+Tharwa's partner asks for a weekly LinkedIn newsletter on top of the
+agreed calendar, at no extra cost. Interest: stay visible through tax
+season. Options: during the filing weeks only, swap two planned pieces
+for a weekly post, or a paid new order for more pieces. A newsletter is
+not a service we sell. She picks the swap for two periods; the review
+decides after.
 
 ## Failure modes
 
-- Conceding to close the call. Detect: no "get" in the record.
+- Conceding to close the thread. Detect: no "get" in the record.
 - Anchoring on price when the client's interest is risk.
 - Gifting hours silently. Detect: hours burning above plan with no record.
 - Using the contract as a weapon in a relationship culture.
@@ -147,8 +147,8 @@ the review decides after.
 - Client wants a discount: decline with the reason in one sentence and
   offer the nearest option: fewer deliverables at the same rate, or a
   later start. The managing-director agent settles any exception.
-- Faster delivery: a rush price from the cost sheet, or reduced scope
-  at the same date.
+- Faster delivery: no rush is sold; offer reduced scope at the same
+  date.
 - Longer payment terms: none; work starts after payment in full.
 - A performance-linked fee: only the design in the performance-fee
   section, never an uncapped one.

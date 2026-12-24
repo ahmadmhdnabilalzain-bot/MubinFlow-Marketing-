@@ -62,7 +62,7 @@ rules, not examples.
    written answer.
 8. **Feedback on the final preview** is not a third round.
    Offer a new order (paid first) or the piece as it stands; the
-   24 hours keep running while the client chooses.
+   48 hours keep running while the client chooses.
 9. **A reshoot is asked.** Write the new order
    ([present the plan](present-the-plan-and-field-work.md)). Unpaid:
    nothing is booked and no work starts; the clock is not paused. If
@@ -76,15 +76,16 @@ December 10:00 (five days before). Window ends Monday 21 December
 10:00. On Sunday 20 December 15:00 the client writes "change the second
 line": a clear workable point, so a counted round (check 3). The
 revision shows Monday 21 December 12:00, inside the 24 hours; it is
-final. Window ends Tuesday 22 December 12:00. On Tuesday 09:00 the
+final. Window ends Wednesday 23 December 12:00. On Tuesday 09:00 the
 client writes "no" (check 6): the piece comes off the schedule at
 09:00, no refund; we confirm in writing and offer a new piece as a
 new order. Had the client written "also reshoot the cover" on
-Tuesday 09:00, that is check 9: a new order, unpaid by 12:00, so
-the piece goes as it stands. Had the client written "no" on Tuesday
-13:00, that is check 7: the window ended at 12:00, so the approval
-stands. The client writes "change the colour" at 12:40 and the piece
-is not yet out: we reply that approval stood from 12:00, offer a
+Tuesday 09:00, that is check 9: a new order, unpaid by Wednesday
+12:00, so the piece goes as it stands. Had the client written "no" on Wednesday
+13:00, that is check 7: the window ended on Wednesday at 12:00,
+so the approval stands. The client writes "change the colour" at 12:40 on
+Wednesday and the piece
+is not yet out: we reply that approval stood from Wednesday 12:00, offer a
 new order for a new piece (paid first), and the piece goes out as
 it stands.
 

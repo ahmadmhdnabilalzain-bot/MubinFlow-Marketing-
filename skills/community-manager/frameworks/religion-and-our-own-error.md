@@ -27,7 +27,7 @@ Decide first, because the answer sets every move.
   ([matters of law](matters-of-law.md)).
 
 When the post is the error: tell the Account Manager and the Social
-Media Manager by phone at level 3 (a wrong or offensive post under
+Media Manager urgently at level 3 (a wrong or offensive post under
 sustained criticism, a large account quoting it); save screenshots of
 the post and the 20 top comments with times; stop paid promotion of the
 post; hold other posts. Then the **client decides in writing**: edit
@@ -38,7 +38,8 @@ quotes anyway.
 
 ## 2. Who may say what
 
-- Rate level 3, call (Who: you; Notes: within 30 minutes, at night too)
+- Rate level 3, hand over urgent (Who: you; Notes: within 30 minutes, at
+  night too)
 - Edit or take down (Who: client owner, in writing; Notes: the message is the
   record)
 - One public line (Who: Account Manager's wording, owner approves; Notes: at
@@ -46,7 +47,7 @@ quotes anyway.
 - Arabic of that line (Who: Arabic Editor; at night the approved line only;
   Notes: a fresh draft is marked unreviewed and is never posted until read)
 - Hide insult to faith (Who: you, by rule, on sight; Notes: Account Manager
-  told in this call)
+  told in that hand-over)
 
 The owner's own words ("answer everyone", "delete everything") are
 direction to the Account Manager; you carry out only what the written
@@ -73,7 +74,7 @@ you do not name it in a reply either.
 - "Shame on you" in mixed script (Class: criticism; Move: leave, no reply)
 - Insult to the faith or its people ("all Muslims are ...") (Class: insult;
   Move: hide on sight, no reply, report, tell the Account Manager (60 minutes;
-  in a call already open, at once))
+  in an open hand-over, at once))
 - A price or product question (Class: buying intent; Move: not answered under
   this post; private route or hold; logged in its window)
 - A delivery complaint (a crushed box) (Class: complaint; Move: private
@@ -98,8 +99,8 @@ apology or a refusal; answer a greeting only in kind
 Clock times are set from the moment of the call, not of the post.
 
 1. **T0 to +15**: stop automatic replies and the sale reminder; hold
-   the next posts; pause paid promotion of the post. Phone the Account
-   Manager and Social Media Manager; both numbers.
+   the next posts; pause paid promotion of the post. Hand to the Account
+   Manager and Social Media Manager marked urgent; alert the owner.
 2. **+15 to +30**: save the post and comments with times; start the log;
    rate level 3; count the languages.
 3. **+30**: Account Manager reaches the owner; the owner's decision on

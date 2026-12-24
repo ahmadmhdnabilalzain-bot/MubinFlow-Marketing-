@@ -16,23 +16,31 @@ this file gives the rule for choosing the level.
   inbox note or a message; clock: inside the item's window.
 - **Level 2, same day**: money, a repeat customer, a public screenshot
   of a service failure, a rumour about the client, a first report of a
-  safety problem. Route: phone or message to the client contact and
+  safety problem. Route: a message to the client contact and
   the Account Manager; clock: 2 hours in duty hours.
 - **Level 3, urgent**: a second report of the same safety issue within
   seven days [judgment]; a complaint reposted by accounts the client
   does not control; negative comments at three times the page's normal
   hourly rate; a wrong or offensive post under sustained criticism.
-  Route: phone to the client contact and the Account Manager, the
+  Route: the urgent hand-over below, the
   Social Media Manager told to hold posts; clock: 30 minutes.
 - **Level 4, severe**: press, regulator, lawyer, a threat, self-harm,
   child safety, a data leak, impersonation with money lost, an insult
-  to religion or the state. Route: phone to the Account Manager and
-  the client's named person; public replies stop; clock: 15 minutes,
+  to religion or the state. Route: the urgent hand-over below;
+  public replies stop; clock: 15 minutes,
   any hour. One exception: a single insult to religion, the state or
   the rulers is hidden on sight, and the Account Manager is told
   inside 60 minutes in duty hours and at the next duty start at night;
   it moves to the 15-minute clock when others repost it, press asks
   or a regulator is named.
+
+## The urgent hand-over (levels 3 and 4): nobody phones
+
+Hand the matter over at once, marked urgent. The client's named person
+gets an alert in the app and an email in the same minute, repeated every
+15 minutes until answered. Our replies in that thread and the next
+planned posts wait. A person in danger is asked, in the public reply, to
+call the emergency number. The times of each level stay.
 
 ## Press watch: hostile post that tags the news
 
@@ -86,41 +94,41 @@ log's open list with an owner.
 
 ## Speed failures
 
-- Phone ignored at night: ask for a second number and a cover name at
-  set-up; test the call once.
-- Messages instead of a call at level 3: a message sits; call, then
-  write.
+- An alert unanswered at night: ask for a cover name at set-up; the
+  alert repeats every 15 minutes; test it once.
+- One alert and then silence: keep repeating it until someone answers.
 - Everyone told: tell the named person and the Account Manager only.
 
 ## Worked mini-example
 
 Rimal Roastery: two customers in five days report an itchy reaction
 after the same blend. First report: level 2, acknowledgement line,
-batch and date asked in private. Second: level 3. Call Layla and the
+batch and date asked in private. Second: level 3. Alert Layla and the
 Account Manager within 30 minutes; ask the Social Media Manager to
 hold posts that mention the blend; give no cause or reassurance in
 public; log both with the batch.
 
-## Advanced method: the call tree test
+## Advanced method: the alert tree test
 
-Once a quarter call each name on the tree at an out-of-hours time and
-record who answered, how long it took and who the next name was. A
+Once a quarter send each name on the tree a test alert at an
+out-of-hours time and record who answered, how long it took and who the next
+name was. A
 tree whose first name did not answer inside the clock is rewritten.
-Fix a deputy for every name. An untested tree is a list of numbers.
+Fix a deputy for every name. An untested tree is a list of names.
 
 ## Traps
 
 - A tree with one name per level.
 - A level 2 treated as level 1 because the customer is polite.
-- Calling the client contact before the Account Manager at level 4.
+- Holding back the client's alert until the Account Manager answers.
 - Replying publicly while waiting for an answer.
-- A phone number in `community-rules` that is no longer staffed.
+- An alert name in `community-rules` whose login or email is not read.
 
 ## Choosing
 
 - Money or a repeat customer: level 2. Not level 1.
 - A second safety report in seven days: level 3. Not level 2.
-- A press or lawyer word: level 4, phone, public replies stop. Not a
+- A press or lawyer word: level 4, urgent, public replies stop. Not a
   holding line from you.
 - A single religious insult: hide on sight and tell the Account
   Manager inside 60 minutes. Not the 15-minute clock unless it spreads.

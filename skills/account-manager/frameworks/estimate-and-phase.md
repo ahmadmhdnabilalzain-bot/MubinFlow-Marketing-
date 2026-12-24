@@ -93,8 +93,8 @@ gate; Phase 2 only if Phase 1 lifts booked jobs from 380.
   review.
 - Client wants a fixed price on unknown scope: offer a discovery phase
   first at the cost sheet price.
-- Rush: priced by the cost sheet's own rule for faster delivery; not
-  absorbed.
+- Rush: no rush is sold and no amount is invented; offer reduced scope
+  at the same date.
 
 ## Traps
 

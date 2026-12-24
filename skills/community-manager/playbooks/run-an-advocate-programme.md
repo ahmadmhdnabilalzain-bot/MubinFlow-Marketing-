@@ -41,7 +41,8 @@ Social Media Manager's calendar, the client's budget for thanks, the
    contact, consent scope, any gift. Done when it is in the client's
    system, not the public repository or the public thread.
 8. Review each quarter: who went quiet, who asked for more, who
-   became a creator (hand to a paid brief). Done when the list is
+   became a creator (paid creator work is held
+   (4so): tell the Account Manager). Done when the list is
    re-dated.
 
 ## Decision points
@@ -113,8 +114,8 @@ use that day.
 
 - A fan with three positives in 60 days: public thanks and a private
   line. Not a contract.
-- A fan with a large audience who wants money: hand to a paid creator
-  brief. Not this programme.
+- A fan with a large audience who wants money: not this programme;
+  paid creator work is held (4so), so tell the Account Manager.
 - A client with no budget: early sight and a named contact cost
   nothing. Not a discount.
 - Regulated clients: advocates may not talk outcomes. Not testimonials
