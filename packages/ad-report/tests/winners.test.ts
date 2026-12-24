@@ -120,7 +120,8 @@ describe("briefSeeds", () => {
   });
   it("skips a tired winner and rows with no traits", () => {
     const s = briefSeeds(rankAds([base({ adId: "t", frequency: 5,
-      costPerResultBefore: 10, traits: { hook: "offer" } }), base({ adId: "e" })]));
+      costPerResultBefore: 10, traits: { hook: "offer" } }),
+      base({ adId: "e" })]));
     expect(s).toEqual([]);
   });
 });
