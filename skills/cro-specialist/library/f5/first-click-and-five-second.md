@@ -1,5 +1,9 @@
 # First-click and five-second tests
 
+Our runs: the people below are blind `task-visitor` runs, a lead until
+a second source agrees. We recruit no one; the head counts come from
+research with people.
+
 Verified: 2026-12-14. Re-read that day: Optimal Workshop reports task
 success of 87% after a correct first click against 46% after a wrong one
 in the original study, and 70% against 24% in its tree-test data [S5504];
@@ -62,8 +66,9 @@ treating liking as understanding.
   not a page with no single target.
 - Five-second: fits a landing page or hero where the point is whether
   the message lands; not for a multi-step flow.
-- Both are unmoderated and cheap; for why, follow with 5 moderated
-  tests ([usability tests](../../playbooks/usability-tests-and-interviews.md)).
+- Both are unmoderated and cheap; for why, follow with 5
+  task-visitor runs ([usability
+  tests](../../playbooks/usability-tests-and-interviews.md)).
 - For a live page with 5,000 or more visits per arm a month, skip them
   and run the A/B test ([test statistics](../../frameworks/test-statistics.md)).
 

@@ -1,5 +1,9 @@
 # Card sorting and tree testing: fix the menu before the page
 
+Our runs: the people below are blind `task-visitor` runs, a lead until
+a second source agrees. We recruit no one; the head counts come from
+research with people.
+
 Use when visitors cannot find a service, product or page, when a menu is
 being redesigned, or when a site search log shows people hunting for
 things that exist. Not for a one-page site or under about 15 pages; read

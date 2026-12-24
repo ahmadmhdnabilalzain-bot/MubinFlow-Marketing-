@@ -1,5 +1,9 @@
 # Jobs to be done and customer-language mining
 
+We contact and interview no one (no recruiting). Apply the interview
+steps to what the client already holds (call notes, chats, reviews); a
+interview the client runs itself may be coded the same way.
+
 Verified: 2026-12-14. The four-forces model re-read on the Jobs to Be
 Done site [S5507]: two forces push a buyer toward a switch (the push of
 the situation, the pull of the new option) and two hold them back
@@ -90,7 +94,8 @@ Done when the phrase list names its count per phrase.
   home service, B2B). Does not fit a 30-dirham impulse buy, where
   reviews and on-site polls are cheaper.
 - Review and chat mining: fits any client with 50 or more lines and no
-  time to interview; blind to people who never wrote, so add three calls.
+  time to interview; blind to people who never wrote, so read the
+  client's call notes too.
 - Outcome-driven job statements (the other JTBD school [S5508]): fits
   a product team ranking features by importance and satisfaction with a
   survey of 100 or more; it is wrong for a page copy brief, which needs

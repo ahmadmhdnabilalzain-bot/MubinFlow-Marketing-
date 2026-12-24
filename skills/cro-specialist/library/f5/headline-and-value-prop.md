@@ -15,7 +15,8 @@ writing](../../frameworks/microcopy-and-ux-writing.md)); this file is the craft
 and the test.
 
 Decision rule: the headline names the outcome for the buyer, in their
-words, in about 8 to 12 words; the sub-line names who it is for and
+words, as long as that takes (no word count refuses it; 2 to 4 words
+is an aim at most); the sub-line names who it is for and
 the proof.
 
 Map: reading behaviour from "How people read"; the build from "The
