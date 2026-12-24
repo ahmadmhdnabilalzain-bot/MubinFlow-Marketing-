@@ -840,27 +840,27 @@
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11246097
+   "bytes": 11246322
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6127032
+   "bytes": 6127257
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10520512
+   "bytes": 10520737
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6568107
+   "bytes": 6568332
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11164313
+   "bytes": 11164538
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10170698
+   "bytes": 10170923
   },
   "website/order-steps": {
    "files": 61,
@@ -29807,9 +29807,9 @@
      "ai-agency-pricing.md": [
       "Pricing an agency run by agents",
       "Verified: 2026-12-10",
-      "3bcaa179ef55bd52",
+      "2522a714c5ed2ec2",
       "craft",
-      11270
+      11495
      ],
      "ai-operated-agency.md": [
       "Running an agency of AI agents",

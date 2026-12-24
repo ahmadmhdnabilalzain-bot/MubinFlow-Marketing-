@@ -273626,6 +273626,45 @@
     "seo-geo",
     "ugc-photo-video"
    ]
+  },
+  {
+   "file": "skills/managing-director/frameworks/ai-agency-pricing.md",
+   "sha": "2522a714c5ed2ec2",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 20,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 20,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": [
+    "logo-and-identity",
+    "ugc-photo-video"
+   ]
   }
  ]
 }
