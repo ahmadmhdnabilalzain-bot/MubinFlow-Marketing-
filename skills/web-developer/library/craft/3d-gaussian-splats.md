@@ -22,6 +22,9 @@ Read the weight budget and the fallback before you promise it.
 
 ## Two renderers, one choice
 
+Our builder lists neither Spark nor three's splat addons today (5ad):
+report that to the operations-manager before promising a splat page.
+
 1. Spark (`@sparkjsdev/spark`): a splat renderer built for three.js
    on WebGL2. Licence MIT [S41129]. It needs `three` 0.180 or later
    [S41130]. It reads `.ply`, `.spz`, `.splat`, `.ksplat` and `.sog`

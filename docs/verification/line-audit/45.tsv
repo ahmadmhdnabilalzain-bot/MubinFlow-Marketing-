@@ -41,7 +41,7 @@ skills/web-developer/library/bar/atlas-eleken-2.md	253	c363ca2b723b	-	0	Records 
 skills/web-developer/library/bar/atlas-lapa.md	261	cd170c4a7c13	-	0	Records craft and faults of Lapa sites two to thirty-one
 skills/web-developer/library/bar/atlas-lapa-2.md	263	b89ef68cac8d	-	0	Records craft and faults of Lapa sites thirty-two to sixty-six
 skills/web-developer/library/craft/index.md	153	64287085e052	be91382f5e7b	6	Routes a layout, type, motion or 3D problem to its recipe
-skills/web-developer/library/craft/3d-gaussian-splats.md	110	0264bcfbaadf	ceffe94e91e9	1	Decides when splat walk-throughs fit and sets their weight budget
+skills/web-developer/library/craft/3d-gaussian-splats.md	110	0264bcfbaadf	ceff9a70b734	2	Decides when splat walk-throughs fit and sets their weight budget
 skills/web-developer/library/craft/3d-gltf-animation.md	43	34ea01e062f1	-	0	Plays model clips with one mixer, reduced motion and cleanup
 skills/web-developer/library/craft/3d-gltf-assets.md	62	c4a25dac07ea	-	0	Loads and normalises openly licensed models with licence records
 skills/web-developer/library/craft/3d-materials.md	80	679b85ec3f89	-	0	Uses one material set so glass, metal and paper match
@@ -52,7 +52,7 @@ skills/web-developer/library/craft/3d-poster-fallback.md	62	55331250dc83	-	0	Ser
 skills/web-developer/library/craft/3d-postprocessing.md	71	e14eb1bd174e	1eeb2c95ba88	1	Adds budgeted bloom, depth of field, grain and vignette
 skills/web-developer/library/craft/3d-product-screens.md	71	fd9151fd183b	-	0	Keeps real screenshots readable on 3D devices at both widths
 skills/web-developer/library/craft/3d-scroll-scene.md	81	1ffc2c2e9660	-	0	Drives a camera from native scroll without blanking panels
-skills/web-developer/library/craft/3d-showcase-patterns.md	95	287378500315	-	0	Recreates fanned cards, spring books, wire sphere and clay grids
+skills/web-developer/library/craft/3d-showcase-patterns.md	95	287378500315	a93a792ef880	2	Recreates fanned cards, spring books, wire sphere and clay grids
 skills/web-developer/library/craft/3d-studio-look.md	86	4aa2d840e24b	-	0	Lights scenes with one HDRI, key, rim and soft floor
 skills/web-developer/library/craft/art-ordering.md	203	3f2b6b9e9c63	0efa5a8beccc	3	Orders every picture, loop, model and sound before building
 skills/web-developer/library/craft/review-loop.md	145	6407ae2bc91b	-	0	Runs three filmed critique rounds on premium pages
@@ -86,3 +86,13 @@ skills/web-developer/library/craft/cap-gpgpu-assemble.md	128	a916da12d559	-	0	As
 skills/web-developer/library/craft/cap-gpgpu-field.md	140	05df1d53af3a	95259fcde1e8	1	Springs thousands of lit supplied objects around the pointer
 skills/web-developer/library/craft/cap-gpgpu.md	180	1d396608330a	4feda01c19d1	2	Morphs tens of thousands of particles between target shapes
 skills/web-developer/library/craft/cap-imagery.md	174	e78b3bf28253	ea34572637a3	1	Grades generated photographs in shaders under one art sheet
+skills/web-developer/library/craft/cap-kinetic.md	213	3c82c23afc66	6e3a7e16f6ae	2	Builds type walls, masked lines, marquees and page morphs
+skills/web-developer/library/craft/cap-layoutsys.md	165	f6fe0c81465a	ffc4632ed68f	3	Builds a glass-letter hero with fitted type and flight
+skills/web-developer/library/craft/cap-micro.md	251	d082975b3c37	7068941582bd	2	Times and springs hover, press, result and route states
+skills/web-developer/library/craft/cap-perf.md	206	69931aa00bed	ff6667f0ec16	1	Loads a heavy hero poster-first with pixel and time budgets
+skills/web-developer/library/craft/cap-physics.md	275	242eb4309b87	61acded2e67f	3	Drops and throws supplied models with a fixed-step engine
+skills/web-developer/library/craft/cap-scrollseq-webcodecs.md	101	41c18b835587	fe5d96dd5bee	2	Decodes exact video frames under scroll where the browser allows
+skills/web-developer/library/craft/cap-scrollseq.md	197	8656fe40ca4c	a6b6af350da5	2	Scrubs pre-rendered frames or keyframe video by scroll
+skills/web-developer/library/craft/cap-shaders.md	226	d9c6d4261b7c	699a296a3020	3	Writes backdrop, reveal, fluid and glass shader patterns
+skills/web-developer/library/craft/cap-transitions-routers.md	182	6a21e92b019a	0555ae7c9c4c	1	Codes page transitions for four kinds of router
+skills/web-developer/library/craft/cap-transitions.md	157	d3ddbb9aa621	9ca369066ada	2	Moves one camera through a persistent world between pages

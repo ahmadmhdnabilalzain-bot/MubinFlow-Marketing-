@@ -106,3 +106,33 @@ Line numbers are those of the text as read.
 - skills/web-developer/library/craft/cap-imagery.md: read as if the web
   developer writes the generation plan (the generation specialist does, the
   Creative Director signs).
+- skills/web-developer/library/craft/cap-kinetic.md: offered spiral text as
+  inline SVG, which the build refuses; said an empty picture slot stays a
+  dark box (it is removed).
+- skills/web-developer/library/craft/cap-layoutsys.md: did not say the build
+  refuses the starter; its fragments are code-built hulls; its intro was a
+  black veil (preloader curtain).
+- skills/web-developer/library/craft/cap-micro.md: did not say the build
+  refuses the starter (SVG in code) or that agent 2D canvas code is refused.
+- skills/web-developer/library/craft/cap-perf.md: offered a 2D
+  OffscreenCanvas without saying the builder refuses 2D canvas code.
+- skills/web-developer/library/craft/cap-physics.md: did not say the build
+  refuses the starter; gave code-built lathe accessories; said to turn a
+  screenshot into jpg with media_render, which takes only models and type.
+- skills/web-developer/library/craft/cap-scrollseq-webcodecs.md: taught
+  mp4box.js, which the builder does not list; ordered tests on a real
+  iPhone.
+- skills/web-developer/library/craft/cap-scrollseq.md: asked media_make to
+  re-encode frames; ordered a test on a real iPhone.
+- skills/web-developer/library/craft/cap-shaders.md: did not say the build
+  refuses the starter; taught a ray-marched glass slab and SVG turbulence
+  grain, both refused.
+- skills/web-developer/library/craft/cap-transitions.md: did not say the
+  build refuses the starter (code-built floor); used an SVG noise tile.
+- skills/web-developer/library/craft/cap-transitions-routers.md: gave Astro
+  and Next variants without saying the builder lists neither.
+- skills/web-developer/library/craft/3d-gaussian-splats.md: made Spark the
+  default though the builder lists neither Spark nor the three splat addons.
+- skills/web-developer/library/craft/3d-showcase-patterns.md: taught
+  emissive canvas textures and a code-built wire sphere, which the build
+  refuses.
