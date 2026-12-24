@@ -1,6 +1,12 @@
 # Movement: pointer, hover and press
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 ## M3. Pointer: one panel leans, its middle stands forward
+
+M3 and M4 are for panels that carry app screens (the owner's opening),
+not a recipe for every row of things.
 
 1. Only the lead panel answers (C76). At most 8 degrees each way.
 2. The middle panel stands 30 px forward (`translateZ`), perspective 1200.

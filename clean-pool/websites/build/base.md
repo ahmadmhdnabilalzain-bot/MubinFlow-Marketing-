@@ -1,5 +1,8 @@
 # Building: the base for every page
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 ## Base for every page
 The colours are NAMES. No value is given here: each comes from the client,
 and with none set the page shows magenta, lime and yellow, so it cannot

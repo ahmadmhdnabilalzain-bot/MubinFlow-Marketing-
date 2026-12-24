@@ -71,6 +71,11 @@ test('the figures name the cases at both ends', (t) => {
   assert.deepEqual(problems(root), []);
 });
 
+test('5cq: the block makes no claim of what no case shows', (t) => {
+  // word matching is not proof of absence: cases do carry customers' words
+  assert.doesNotMatch(computed(load(pool(t).root)), /In no case/);
+});
+
 test('a case that stands in no table fails', (t) => {
   const { root } = pool(t, FINDER.replace(/two, /, '').replace(/, two/, ''));
   assert.ok(problems(root).some((p) => /two stands under twice/.test(p)));

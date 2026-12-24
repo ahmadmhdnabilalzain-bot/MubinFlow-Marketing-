@@ -1,5 +1,8 @@
 # Building: hover, press, focus, loading, errors
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 ## H9. States: hover, press, focus, loading, empty, error
 ```css
 button,input{font:inherit;min-height:48px;padding:0 1.25rem}

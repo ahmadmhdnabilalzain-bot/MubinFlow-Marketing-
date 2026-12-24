@@ -1,5 +1,8 @@
 # Movement: alive at rest
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 ## M13. One slow loop while nothing is touched
 
 When: the first screen, and any scene the visitor may stop on. B25
@@ -15,17 +18,20 @@ bounce, spin and pulse. This is the loop that satisfies all three.
    them and never covers the action.
 4. It stops while the visitor scrolls or holds something (M1.2).
 ```css
-.pass{position:relative;overflow:hidden}
-.pass::after{content:"";position:absolute;inset:-20% auto -20% -40%;
-  width:30%;transform:skewX(-12deg);mix-blend-mode:soft-light;
-  background:linear-gradient(90deg,transparent,rgb(255 255 255/.5),
-  transparent);animation:pass 6s linear infinite;pointer-events:none}
-@keyframes pass{to{left:120%}}
+.pass::after{content:"";position:absolute;inset:-10% auto -10% 0;
+  width:18%;pointer-events:none;mix-blend-mode:soft-light;
+  background:linear-gradient(90deg,transparent,#fff,transparent);
+  transform:translateX(-120%) skewX(-8deg);
+  animation:pass 6s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes pass{0%{transform:translateX(-120%) skewX(-8deg)}
+  15%,100%{transform:translateX(680%) skewX(-8deg)}}
 .drift{animation:drift 24s ease-in-out infinite alternate}
 @keyframes drift{to{transform:scale(1.03)}}
 @media (prefers-reduced-motion:reduce){
   .pass::after{display:none}.drift{animation:none}}
 ```
+The parent of `.pass` is `position:relative;overflow:hidden`. The band
+crosses in 0.9 s and rests 5.1 s.
 The band lights a real picture; it is not a drawn thing (B14).
 Phone: the same loop, or the drift alone. Reduced motion: the still.
 Measured: pass 6 s and drift 24 s running, headline opacity 1

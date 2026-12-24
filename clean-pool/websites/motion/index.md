@@ -1,5 +1,8 @@
 # Movement: the index
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 For whoever designs or builds movement. Scroll scenes, masks, walking into
 a panel, film and 3D loading are in `build/index.md` (H2-H6). Colours are
 the brand's names from its base. Every figure here ran at 1440 x 900 and

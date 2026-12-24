@@ -1,5 +1,8 @@
 # Movement: words in the scene and the travelling mark
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 ## M9. Words as part of the scene
 
 1. Put words at a depth inside a room (`translateZ(120px)`): the camera

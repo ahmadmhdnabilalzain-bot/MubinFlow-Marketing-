@@ -1,5 +1,8 @@
 # Building: the composed first screen
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 ## H13. One subject, two sizes, one edge
 
 When: the first screen, from the frame the concept composed (T12 in

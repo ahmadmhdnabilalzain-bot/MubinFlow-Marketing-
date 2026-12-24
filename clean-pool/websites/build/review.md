@@ -1,5 +1,8 @@
 # Building: how to look at the work, side by side
 
+First: the idea and the frame (`concept/idea.md`, `concept/frame.md`).
+A tool page alone makes a template.
+
 R17 says beat the cases side by side; R24 gives a score. This is how
 the looking is done, by a reviewer who did not make the work.
 
