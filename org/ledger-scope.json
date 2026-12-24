@@ -1642,7 +1642,22 @@
   ],
   "4nt": [
    "Never make anything whose visuals fall below the reference list;",
-   "think like an expert, not a beginner."
+   "think like an expert, not a beginner.",
+   "The floor is the whole reference list, not three sites: every rival",
+   "and reference site the owner has named (website design, SEO, logo and",
+   "business kit, social, HorizonX), grouped by the kind of work.",
+   "Every visual piece we make (page, concept, logo, kit file, card page,",
+   "post, story, ad, report, deck, guide, email) is judged beside the",
+   "references of its kind and must be at or above every one of them (4mg",
+   "rules: every point at least the best reference; aesthetics, usability",
+   "and originality above it by the margin).",
+   "Nothing visual is shown to the owner or a client, or delivered,",
+   "without a passing verdict; this holds for the lead too.",
+   "Every agent that makes or reviews visual work thinks and checks as the",
+   "senior practitioner the references show: it names the references it is",
+   "measured against before it starts, compares its draft to them before",
+   "hand-off, and rejects its own beginner-level work (plain lists,",
+   "default type, stock layouts, no imagery, weak hierarchy)."
   ],
   "4og": [
    "Make every piece make sense: each picture shows the business and",
@@ -2322,7 +2337,21 @@
   ],
   "4ty": [
    "Every generation, of any kind: open the service's pool, make, have",
-   "it reviewed, apply the changes, then make the final version."
+   "it reviewed, apply the changes, then make the final version.",
+   "One loop in code: (1) the seat opens its service's pool segments",
+   "(4tt-4tx) and the call carries them;",
+   "(2) Sonnet writes the draft, or for media the full plan and prompt the",
+   "media model renders from, then the render;",
+   "(3) Opus reviews the draft or render against the same segments and",
+   "returns a list of adjustments;",
+   "(4) Sonnet applies every adjustment;",
+   "(5) the final version is made from the adjusted draft or plan.",
+   "No step can be skipped; a generation that did not pass all five is",
+   "refused and not delivered.",
+   "Media models stay as approved per kind (Nano Banana 3 for pictures,",
+   "4sg);",
+   "the pre-make gate (4tp) runs before any spend; the 4tr pause and the",
+   "4ts judging hold stay until the owner lifts them."
   ],
   "4vc": [
    "A reviewer or judge of a piece holds the same knowledge as its",
