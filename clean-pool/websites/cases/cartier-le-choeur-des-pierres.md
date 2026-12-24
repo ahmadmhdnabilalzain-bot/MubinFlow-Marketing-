@@ -55,8 +55,8 @@ second of its recording.
 | Dive to necklace | click | about 2.5 s; name 4 s | rush, then soft | timed |
 | Drawing patches | scroll | about 4 s here | follows the hand | timed |
 | Colour flood | scroll | about 10 s here | follows the hand | timed |
-| Necklace X to chooser | click | 0.5 s out, 0.5 s in | even | study |
-| Chapter I to II | click | about 1.9 s | out and in, diagonal | study |
+| Necklace X to chooser | click | 0.5 s out, 0.5 s in | even | timed |
+| Chapter I to II | click | about 1.9 s | out and in, diagonal | timed |
 | Scroll settling | hand stops | about 1 s | eases to rest | study |
 The two scroll rows depend on how fast the visitor scrolls. "Study" means
 timed in our earlier study; easing curves were not measured.

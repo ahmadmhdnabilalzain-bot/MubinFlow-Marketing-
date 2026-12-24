@@ -47,12 +47,12 @@ shows its number and the second of the walk.
 |------------|------------|----------|----------------|--------|
 | Letters drop, title builds | Enter | about 3 s | random order | timed |
 | Tiles make the village | by itself | about 1.5 s | blocks pop in | timed |
-| Camera to straight down | Map | 2.4 s | eases | study |
+| Camera to straight down | Map | about 2.4 s | eases | timed |
 | Drawing fades to paper | plot choice | about 2 s | soft | timed |
 | Colour dots bloom | by itself | about 1.5 s | fast, settles | timed |
 | Painting blows away | Discover | about 1.2 s | speeds up | timed |
-| Menu assembles | menu word | 1.1 s | letter by letter | study |
-| Bottle swaps | list press | 0.9 s | fade | study |
+| Menu assembles | menu word | about 1.1 s | letter by letter | timed |
+| Bottle swaps | list press | about 1.2 s | out, then in | timed |
 | Plot tour steps (tablet) | by itself | about 9 s | line fills | study |
 "Timed" from our sheets; "study" from our study of the same walk. About 8 s
 passes from Enter to a usable village.
@@ -83,10 +83,11 @@ passes from Enter to a usable village.
 
 ## 8. Pointer, sound, phone, load
 - Pointer: a dot trailed by a red square that shrinks into what you pick.
-- Sound: a note control; sound plays on the map and plot views, unasked.
+- Sound: a note control, but sound starts after "Enter", unasked, and is
+  heard from 25 to 139 s and on the plot page, not on menu or wines.
 - Phone: same pieces stacked upright; the red square sits over the logo
   (stills 26-29); labels overlap text on reading pages.
-- Load: full load 6.6 s on phone, 17 s on desktop in a software browser.
+- Load (study): full load 6.6 s on phone, 17 s on desktop in a software browser.
 
 ## 9. Take this, go further, not ours
 Take this:

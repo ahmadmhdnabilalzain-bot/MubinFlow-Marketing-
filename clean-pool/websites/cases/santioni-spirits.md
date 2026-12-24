@@ -44,14 +44,14 @@ shows its number and the second of the walk.
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
-| Gate lines part | by itself | 0.65 s | soft | study |
-| Title draws | YES | about 1.4 s | stroke by stroke | study |
+| Gate lines part | by itself | about 0.9 s | soft | timed |
+| Title draws | YES | about 1.6 s | stroke by stroke | timed |
 | Liquid to panel | scroll | follows hand | reverses | film |
-| Caption types | panel arrives | 0.4 s | even | study |
+| Caption types | panel arrives | about 0.4 s | even | timed |
 | Robe turns blue | scroll | 1.8 s of scroll | even, hem up | timed |
 | Eyes turn blue | scroll | 1.5 s of scroll | soft | timed |
 | Hold prompt | hold | 0.5 s | grows | study |
-| Jump to bottle | menu word | about 3 s | fast replay | study |
+| Jump to bottle | menu word | about 3 s | fast replay | timed |
 "Timed" from our sheets; "study" or "film" from the same walk. Scroll-driven
 times are those of our walk, not the site's own.
 
@@ -85,7 +85,8 @@ times are those of our walk, not the site's own.
 - Sound: starts with YES; the bars switch it off.
 - Phone: the same panels stacked tall; captions pass under the fixed menu and
   are half hidden (still 27). Held presses answer.
-- Load: about 7 s to the gate; about 8 MB; 60 frames a second on our machine.
+- Load (study): about 7 s to the gate; about 8 MB; 60 frames a
+  second on our machine.
 
 ## 9. Take this, go further, not ours
 Take this:

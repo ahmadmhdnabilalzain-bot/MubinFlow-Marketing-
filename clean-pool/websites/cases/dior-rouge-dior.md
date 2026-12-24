@@ -54,10 +54,10 @@ different sizes and speeds; a row of shades slides left.
 | Card ring, one turn | scroll | about 0.9 s | eases into place | timed |
 | Front card holds | by itself | 2 to 5 s | still | film |
 | Card name label | arrival | 0.3 to 0.6 s | fade | study |
-| Ring back and leave | scroll back | about 0.6 s | quick | study |
-| Cap drops on | scroll back | about 0.5 s | soft end | study |
+| Ring back and leave | scroll back | about 0.8 s | quick | timed |
+| Cap drops on | scroll back | about 0.5 s | soft end | timed |
 | Red cloud | scroll | about 1 s | rolls evenly | film |
-| "68 shades" in / out | scroll | 0.7 s / 0.2 s | fade | study |
+| "68 shades" in / out | scroll | 0.7 s / 0.2 s | fade | timed |
 "Timed" read off our sheets; "film" or "study" from the maker's films. How
 far the live page eases after the hand stops was not measured.
 

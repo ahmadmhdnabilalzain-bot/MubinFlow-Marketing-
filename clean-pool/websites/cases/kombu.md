@@ -44,15 +44,15 @@ second of the walk.
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
 | Flavour change | scroll step | about 2 s | eases, then still | timed |
-| Words out, words in | the change | about 0.5 s each | fade | study |
+| Words out, words in | the change | about 0.6 s each | fade | timed |
 | Home leaves | "discover" | about 0.5 s | quick | timed |
 | Blank between pages | page change | about 0.7 s | still | timed |
 | Colour page arrives | page change | about 0.75 s | soft end | timed |
-| Button fill drains | hover | 0.17 s | quick | study |
-| Cart panel | cart press | 0.35 s | slides | study |
-| Menu drops (phone) | badge tap | about 0.6 s | eases | study |
-| Phone flavour swipe | swipe | about 1.7 s | eases | study |
-"Timed" from our sheets; "study" from our study of the same walk.
+| Button fill drains | hover | about 0.25 s | quick | timed |
+| Cart panel | cart press | about 0.35 s | slides | timed |
+| Menu drops (phone) | badge tap | about 0.7 s | eases | timed |
+| Phone flavour swipe | swipe | about 1.9 s | eases | timed |
+All timed from our recordings of the two walks.
 
 ## 6. Effects, and how each is made
 - **Bending band.** The diagonal band waves as it travels, then lies flat.
@@ -82,8 +82,8 @@ second of the walk.
 - Sound: none.
 - Phone: can centred under "01/04", price and button below, no name, text or
   fruit; the menu is one grey list that drops from the top.
-- Load: first picture 0.6 to 1.6 s, load 1.7 to 2.7 s, about 5 MB; 60 frames
-  a second on our machine.
+- Load (study, not timed here): first picture
+  0.6 to 1.6 s, load 1.7 to 2.7 s, about 5 MB; 60 frames a second.
 
 ## 9. Take this, go further, not ours
 Take this:
