@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tsImport } from 'tsx/esm/api';
+import { servedFiles } from './clean-pool-entry.mjs';
 
 export const REPO = path.resolve(
   path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -96,14 +97,27 @@ async function readSheet(store, site, row) {
 
 const seen = new Map();
 
+/** Stored pictures pass the gate of the pool's files (5cs): the list of
+ * sheets and the site's case must both be served. Draft until the pool
+ * is confirmed: the lead removes `draft` with the confirmation. */
+function admitted(root, site) {
+  const served = [...servedFiles(root, { draft: true })];
+  const listed = served.includes('clean-pool/websites/pictures.json');
+  if (!listed || !served.some((f) => f.endsWith(`/cases/${site}.md`))) {
+    throw new Error(`${site}: not admitted to the clean pool, so it has `
+      + 'no pictures (clean-pool/entries.json)');
+  }
+}
+
 /** Every sheet of a case, in pictures.json order, or an error. Kept in
  * memory after the first read. */
 export async function loadSheets(site, { root = REPO, env = process.env,
   open = openSheetStore } = {}) {
-  const key = `${root}\n${site}`;
-  if (seen.has(key)) return seen.get(key);
   const rows = readPictures(root)[site]?.sheets;
   if (!rows?.length) throw new Error(`no sheets are listed for ${site}`);
+  admitted(root, site);
+  const key = `${root}\n${site}`;
+  if (seen.has(key)) return seen.get(key);
   const store = await open(env);
   try {
     const got = [];

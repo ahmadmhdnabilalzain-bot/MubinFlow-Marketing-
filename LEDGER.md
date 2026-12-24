@@ -5485,3 +5485,12 @@ The owner's words are in
   Rule: the clean pool is one folder a subject, small files of one matter
   each, with one map at the front; nothing stands in two places; a file that
   is not on the map, too long or in the wrong folder fails the check.
+- **5cu** (2026-12-24) Owner, asked whether agents may choose the lettering
+  of a client who has no font of their own, in place of Inter for everybody:
+  "The agent picks the best font for the client".
+  Rule: for a client with no font of their own the agent picks the faces
+  that suit that client best, English and Arabic together, files the reason,
+  and uses only faces tried in a real headline whose licence allows it; Inter
+  and IBM Plex Sans Arabic are a choice, never the default (replaces that
+  part of 4sd). A client's own font is kept; two families at most; Arial,
+  Roboto and bare system type stay out.

@@ -96,7 +96,7 @@ Read from the films; the maker calls it real-time 3D.
 - Sound: page films silent; the campaign film has dense sound (not heard).
 - Phone (sheet 4): the lipstick fills the upright screen under its shade
   number; notes "signature case" and "cannage motif" come over dark fades;
-  the pill stays at the foot.
+  the pill sits at the foot, though not on those two note screens.
 - Load and frame rate: not measured (the site was not opened).
 
 ## 9. Take this, go further, not ours

@@ -85,8 +85,9 @@ not re-timed. Easing curves were not measured.
   (study).
 - Sound: none on the recordings; the team film speaks once its play
   button is pressed (study).
-- Phone (sheet 3): headline above the vessel, one column, chart and cards
-  stack, the menu is a white sheet with a full-width "Get in Touch".
+- Phone (sheet 3): headline above the vessel, one column, the chart
+  stacks, industry cards slide with arrows, and the menu is a white sheet
+  with a full-width "Get in Touch".
 - Load (study): home 3.95 MB, 123 requests, first picture 0.67 s; 60 frames
   a second.
 ## 9. Take this, go further, not ours
