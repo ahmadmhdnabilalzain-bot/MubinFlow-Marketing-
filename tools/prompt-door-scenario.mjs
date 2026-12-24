@@ -11,6 +11,8 @@ import { buildRecord, fileRecord, requiredGuides, speechRecord }
   from './lib/prompt-record.mjs';
 import { onRecord, standInReading, writeForMaker }
   from './lib/prompt-write.mjs';
+import { DIRECTOR_CALLS, directorSays, standDirection }
+  from './lib/picture-direction-testkit.mjs';
 import { approvedScript, standInCalls }
   from './lib/prompt-record-testkit.mjs';
 // the gateway, written as usage-conflicts.test.mjs reads it: every call
@@ -30,7 +32,7 @@ fs.appendFileSync(path.join(dir, USAGE_FILE), `${JSON.stringify({
   pool: { segments: ['s1'] } })}\n`);
 // the writers' calls as the job's usage lines would show them
 standInCalls(dir, ['draft', 'stand-in-review', 'loop-draft',
-  'loop-review', 'w', 'r']);
+  'loop-review', 'w', 'r', ...DIRECTOR_CALLS]);
 const ctx = { job: JOB, step: 'gen', role: 'generation-specialist',
   service: 'logo-and-identity', root, planId: 'plan-1',
   checklist: guidelinesOf().files };
@@ -56,12 +58,16 @@ async function outcome(road, pay) {
 
 const followed = () => JSON.parse(standInReading({ draft: 'x',
   maker: NANO }).text).followed;
-const writer = async (q) => (q.review ? standInReading(q)
-  : { callId: 'draft', text: 'A clay pot on a walnut table, low sun.' });
+const writer = async (q) => {
+  if (q.director) return directorSays(q);
+  return q.review ? standInReading(q)
+    : { callId: 'draft', text: 'A clay pot on a walnut table, low sun.' };
+};
 
 async function loopRoad() {
   const model = fakeModel();
-  await generate(job({ kind: 'picture', model: 'nano_banana_3' }), {
+  await generate(job({ kind: 'picture', model: 'nano_banana_3',
+    direction: standDirection() }), {
     config: config(false),
     model: async (c) => {
       // a real call always carries its id; the testkit's does not
@@ -88,7 +94,8 @@ await outcome('card road (record filed beside the card)', async () => {
   fs.mkdirSync(path.join(out, 'card-1'));
   fs.writeFileSync(path.join(out, 'card-1', 'prompt-record.json'),
     JSON.stringify(buildRecord({ prompt, model: NANO, writerCallId: 'w',
-      reviewCallId: 'r', followed: followed() })));
+      reviewCallId: 'r', followed: followed(),
+      direction: standDirection() })));
   await onRecord(out, (a) => picture(a.prompt))({ prompt });
 });
 await outcome('a second payment on the same record (retry, remake)',

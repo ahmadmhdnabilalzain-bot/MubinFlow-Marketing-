@@ -147,7 +147,7 @@ async function paidRun(cards, i, model) {
     root: process.env.MF_JOBS_ROOT, spend: i.order.spend };
   return withUsage(ctx, () => runCardPreviews(cards, i,
     { image: onRecord(i.out, (a) => makeImage(a)),
-      ask: askOf(claudeAsk), model }));
+      ask: askOf(claudeAsk), direct: true, model }));
 }
 
 /** The command. `io`: { read } (the order's reader). */

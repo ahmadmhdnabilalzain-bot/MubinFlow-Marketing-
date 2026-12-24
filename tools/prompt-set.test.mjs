@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { standDirection } from './lib/picture-direction-testkit.mjs';
 import { estimateSet, writeSet } from './lib/prompt-set.mjs';
 import { seatAsk, SYSTEM, writeForMaker } from './lib/prompt-write.mjs';
 import { recordFaults } from './lib/prompt-record.mjs';
@@ -16,7 +17,8 @@ import { gatedCommand, withUsage } from './lib/usage.mjs';
 const MAKER = 'google/nano-banana-3';
 const JOBS = [{ id: 'sofa', brief: 'An oak sofa by a window.' },
   { id: 'desk', brief: 'A walnut desk in a study.' },
-  { id: 'lamp', brief: 'A brass lamp on a shelf.' }];
+  { id: 'lamp', brief: 'A brass lamp on a shelf.' }]
+  .map((j) => ({ ...j, direction: standDirection() }));
 const BRAND = 'Warm oak, soft daylight, Dubai homes.';
 const words = (id) => `${id}: photographed in soft daylight.`;
 const REFUSALS = 'docs/standards/maker-refusals.md';
@@ -130,7 +132,8 @@ test('a single prompt with a bad quote is not paid anew', async () => {
       prompt: q.draft, followed: ['not a guide line at all'] }) }
       : { callId: n, costUsd: 0, text: words('one') };
   };
-  const got = await writeForMaker({ ask, maker: MAKER, brief: 'x' });
+  const got = await writeForMaker({ ask, maker: MAKER, brief: 'x',
+    direction: standDirection() });
   assert.equal(got.prompt, words('one'));
   assert.equal(seen.length, 3);
 });
@@ -143,7 +146,7 @@ test('the writer carries its guides in the cached text, not the task',
       return { text: words('a'), costUsd: 0, callId: 'c' };
     };
     await writeForMaker({ ask: (q) => seatAsk(q, ask), maker: MAKER,
-      brief: 'An oak sofa.' });
+      brief: 'An oak sofa.', direction: standDirection() });
     assert.equal(heard[0].system, writerSystem(MAKER));
     assert.equal(heard[0].maker, MAKER);
     assert.ok(!heard[0].task.includes('## Guide '));

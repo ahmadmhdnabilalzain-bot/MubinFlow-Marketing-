@@ -5,6 +5,7 @@ import { ROLES } from './people-cast.mjs';
 import { meteredAsk } from './people-read.mjs';
 import { enlarge } from './people-size.mjs';
 import { renderPeople, SIZES } from './people-render.mjs';
+import { directs } from './picture-direction-check.mjs';
 
 /** The seat's call, metered under the job. */
 export const seatOf = (job, d) => meteredAsk(job, d.ask);
@@ -37,6 +38,7 @@ export async function takeOf(o, { task, uploads, people = true,
   };
   const r = await generateWith({ id: `${job}:people`, kind: 'picture',
     service: 'social', madeBy: 'gateway', premakeConfig: d.premake, task,
+    directs: directs(d),
     people, model, edit: uploads.length > 0, planCheck: d.planCheck,
     // the role words of the references stand in the reviewed prompt, and
     // a banned word goes back to the writer: code edits nothing after

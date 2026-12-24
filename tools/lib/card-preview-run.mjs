@@ -46,7 +46,7 @@ async function written(card, k, d, fix) {
     path.extname(k.screenFiles[n])}`,
     bytes: fs.readFileSync(k.screenFiles[n]) }));
   const got = await writePrompt(card, briefOf(card, k.facts, k.ids), {
-    ask: d.ask, cost: (c) => { k.cost += c; },
+    ask: d.ask, direct: d.direct, cost: (c) => { k.cost += c; },
     keep: (e) => fs.appendFileSync(path.join(k.dir, 'drafts.jsonl'),
       `${JSON.stringify(e)}\n`) }, screens, fix);
   if (got.faults) return got;

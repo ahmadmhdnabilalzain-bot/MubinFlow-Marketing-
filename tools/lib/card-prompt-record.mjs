@@ -33,7 +33,8 @@ export const cardRecord = (final, calls) => ({ seat: WRITER_SEAT,
   reviewCallId: calls.reviewCallId,
   guides: guideText().map((g) => ({ file: g.file, sha256: sha(g.text) })),
   followed: final.followed, adjustments: calls.adjustments,
-  crops: list(final.crops), promptSha: sha(final.prompt) });
+  crops: list(final.crops), promptSha: sha(final.prompt),
+  ...(calls.direction ? { direction: calls.direction } : {}) });
 
 /** Why a picture may not be paid: its prompt has no record of a writer
  * and a second reading on the guides. */

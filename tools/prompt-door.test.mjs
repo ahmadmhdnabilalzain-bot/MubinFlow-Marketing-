@@ -14,8 +14,14 @@ import { gatedFetch, jobDir, USAGE_FILE, withUsage, writeCap }
 import { buildRecord, fileRecord, makerCall, recordFaults, requiredGuides,
   RECORD_FILE,
   speechRecord, takeRecord } from './lib/prompt-record.mjs';
+import { DIRECTOR_CALLS, standDirection }
+  from './lib/picture-direction-testkit.mjs';
 import { approvedScript, standInCalls }
   from './lib/prompt-record-testkit.mjs';
+import { AUDIT_OPEN } from './lib/audit-hold.mjs';
+import { config } from './lib/pre-make.mjs';
+// the audit hold (5cm) opened in code: a stand-in is paid
+const OPEN = { ...config(), [AUDIT_OPEN]: true };
 
 const NANO = 'google/nano-banana-3';
 const PROMPT = 'A tin of dates on a linen cloth in soft window light.';
@@ -24,9 +30,10 @@ const line = () => fs.readFileSync(new URL('../docs/benchmarks/makers/'
   .map((l) => l.replace(/^[-*#\s]+/, '')).find((l) => l.length > 40);
 const good = (over = {}) => buildRecord({ prompt: PROMPT, model: NANO,
   writerCallId: 'w1', reviewCallId: 'r1', followed: [line()],
-  adjustments: [], ...over });
-// the two calls good() names, as the job's usage lines show them
-const CALLS = ['w1', 'r1'].map((callId) => ({ callId, outcome: 'ok' }));
+  adjustments: [], direction: standDirection(), ...over });
+// the calls good() names, as the job's usage lines show them
+const CALLS = ['w1', 'r1', ...DIRECTOR_CALLS].map((callId) => ({ callId,
+  outcome: 'ok' }));
 const call = (provider, p, json) => ({ provider, method: 'POST', path: p,
   json });
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'door-'));
@@ -162,12 +169,13 @@ test('the scan catches a new file that pays a maker itself', () => {
 
 test('the gateway refuses, before it pays, what has no record', async () => {
   const root = tmp();
-  const ctx = { job: 'INT-door-test', step: 'gen',
+  const ctx = { job: 'INT-door-test', step: 'gen', premake: OPEN,
     role: 'generation-specialist',
     service: 'logo-and-identity', root, checklist: guidelinesOf().files,
     planId: 'plan-1' };
   writeCap(jobDir(root, 'INT-door-test'), 100);
-  standInCalls(jobDir(root, 'INT-door-test'), ['w1', 'r1']);
+  standInCalls(jobDir(root, 'INT-door-test'),
+    ['w1', 'r1', ...DIRECTOR_CALLS]);
   // the plan call a render names, as the loop's writer leaves it (4tz)
   fs.appendFileSync(path.join(jobDir(root, 'INT-door-test'), USAGE_FILE),
     `${JSON.stringify({ callId: 'plan-1', outcome: 'ok', delivered: true,

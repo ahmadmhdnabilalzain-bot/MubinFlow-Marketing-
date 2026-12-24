@@ -1,0 +1,6 @@
+writer call: system 760 lines, task 4 lines
+### TASK
+## The brief
+Make: the product alone, one chair against a plain wall
+
+Answer with the prompt alone, as plain text.

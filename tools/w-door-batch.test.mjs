@@ -28,6 +28,7 @@ function job(service = "social-content") {
   plantBrief(root, "o-wdoor");
   writeCap(dir, 5);
   const ctx = { job: "INT-wdoor", step: "s", role: "copywriter", root,
+    premake: OPEN,
     order: "o-wdoor", service };
   return { dir, run: (fn) => withUsage(ctx, fn) };
 }
@@ -258,7 +259,8 @@ function render(j, planId) {
   globalThis.fetch = async () => { sent += 1; return new Response(
     new Uint8Array([73, 68, 51]), { status: 200, headers: {
       "content-type": "audio/mpeg", "character-cost": "19" } }); };
-  const go = withUsage({ job: "INT-wdoor", step: "voice", role:
+  const go = withUsage({ premake: OPEN,
+    job: "INT-wdoor", step: "voice", role:
     "copywriter", root: j.root, service: "social-content",
   ...(planId ? { planId } : {}) }, () => gatedFetch(VOICE, { method:
     "POST", body: say() }));
@@ -310,6 +312,10 @@ test("a render naming a call that carried no pool is refused", async () => {
 
 import { renderPortProblems, scanRenderPorts, RENDER_PORTS } from
   "./lib/door-scan-pool.mjs";
+import { AUDIT_OPEN } from './lib/audit-hold.mjs';
+import { config } from './lib/pre-make.mjs';
+// the audit hold (5cm) opened in code: a stand-in is paid
+const OPEN = { ...config(), [AUDIT_OPEN]: true };
 
 test("the render ports are listed with a reason, and demand a plan id",
   () => {

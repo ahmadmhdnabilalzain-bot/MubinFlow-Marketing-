@@ -11,6 +11,9 @@ import { mendRound } from './rule-reader.mjs';
 import { passedOf, textSha } from './set-marks.mjs';
 import { readingSections, rulesHeld } from './set-rules.mjs';
 import { estimateSeatUsd, PRICE } from './seat-cost.mjs';
+import { directionBlock, directPicture, setBlock }
+  from './picture-direction.mjs';
+import { studyList } from './studies-choice.mjs';
 
 export const SET_LIMIT = 20;
 /** Tokens one prompt and its line numbers come to, held high. */
@@ -29,8 +32,28 @@ const rows = (answer, key) => new Map((Array.isArray(answer?.[key])
 
 const sheet = (jobs) => jobs.map((j) => `[${j.id}] ${j.brief}`).join('\n');
 const writeTask = (jobs, brand) => `## Brand\n${brand}\n\n## The pictures`
-  + `\n${sheet(jobs)}\n\nWrite one prompt for each. Answer JSON only: `
-  + '{"prompts":[{"id":"","prompt":"","followed":[1]}]}';
+  + `\n${sheet(jobs)}${jobs.some((j) => j.direction)
+    ? `\n\n${setBlock(jobs)}` : ''}\n\nWrite one prompt for each. `
+  + 'Answer JSON only: {"prompts":[{"id":"","prompt":"","followed":[1]}]}';
+
+/** 5ck: each picture is directed before any prompt; a leading picture
+ * (the default) is written in two takes, `id` and `id~2`. */
+async function directed({ ask, jobs, brand }) {
+  const items = [];
+  let costUsd = 0;
+  for (const j of jobs) {
+    const direction = j.direction ?? await directPicture({ ask,
+      brief: `Brand: ${brand}\nPicture: ${j.brief}`,
+      leading: j.leading ?? true });
+    costUsd += direction.costUsd ?? 0;
+    const takes = direction.leading ? Math.min(direction.takes.length, 2) : 1;
+    for (let take = 0; take < takes; take += 1) {
+      items.push({ ...j, id: take ? `${j.id}~${take + 1}` : j.id,
+        direction, take });
+    }
+  }
+  return { items, costUsd };
+}
 /** What a set is expected to cost: the write on `alias`, then the one
  * reading (on Opus, cold: the worst). */
 export function estimateSet(alias, maker, jobs, brand = '',
@@ -40,7 +63,9 @@ export function estimateSet(alias, maker, jobs, brand = '',
   const read = readingSections(services, maker).flatMap((x) => x.files)
     .map((f) => f.text).join('');
   return estimateSeatUsd(alias, system, writeTask(jobs, brand), 0,
-    { prefix: system }) + estimateSeatUsd('opus', read,
+    { prefix: system }) + jobs.length * 2 * estimateSeatUsd(alias,
+    studyList().map((s) => s.line).join('\n'), sheet(jobs), 0)
+    + estimateSeatUsd('opus', read,
     sheet(jobs), 0, { prefix: read })
     + (jobs.length * OUT_PER_PROMPT * 1.5 * out) / 1e6;
 }
@@ -65,11 +90,17 @@ const draftOf = (job, brand, prompt) => `Brief: ${job.brief}\nBrand: ${
 const promptOf = (text) => text.slice(text.indexOf(MARK) + MARK.length)
   .trim();
 
+const direct = (jobs, id) => {
+  const j = jobs.find((x) => x.id === id);
+  return j?.direction ? `\n\n${directionBlock(j.direction, j.take)}` : '';
+};
+
 /** The writer mends one prompt the reading sent back. */
 const mender = (o, system) => async (text, found, id) => {
   const r = await o.ask({ system, maker: o.maker, mend: id,
-    task: `${text}\n\nThe reader sent this prompt back:\n${found.map((f) =>
-      `- ${f.why ?? f.answer}: ${f.fix ?? ''}`).join('\n')}\n\nMend it. `
+    task: `${text}${direct(o.jobs, id)}\n\nThe reader sent this prompt back:`
+      + `\n${found.map((f) => `- ${f.why ?? f.answer}: ${f.fix ?? ''}`)
+        .join('\n')}\n\nMend it. `
       + 'Answer JSON only: {"prompt":""}' });
   o.costs.push(r.costUsd ?? 0);
   const got = json(r.text)?.prompt;
@@ -107,11 +138,13 @@ export async function writeSet({ ask, maker, jobs, brand = '',
       + 'each with its own id');
   }
   const system = writerSystem(maker);
-  const first = await ask({ system, maker, task: writeTask(jobs, brand),
-    set: jobs.map((j) => j.id) });
+  const { items, costUsd } = await directed({ ask, jobs, brand });
+  const first = await ask({ system, maker, task: writeTask(items, brand),
+    set: items.map((j) => j.id) });
   const drafts = rows(json(first.text), 'prompts');
-  const o = { ask, maker, jobs, brand, services, hold,
-    costs: [first.costUsd ?? 0], ids: { writerCallId: first.callId } };
+  const o = { ask, maker, jobs: items, brand, services, hold,
+    costs: [costUsd, first.costUsd ?? 0],
+    ids: { writerCallId: first.callId } };
   return finish(o, system, drafts);
 }
 
@@ -120,7 +153,11 @@ export async function writeSet({ ask, maker, jobs, brand = '',
  * `records`: what writeSet returned for these jobs. */
 export async function rereadSet({ ask, maker, jobs, brand = '',
   services = ['social'], hold = () => [], records }) {
-  const had = jobs.filter((j) => records.prompts[j.id]);
+  // a take keeps the direction its record was written to
+  const had = jobs.flatMap((j) => [j.id, `${j.id}~2`].flatMap((id, take) => {
+    const record = records.prompts[id]?.record;
+    return record ? [{ ...j, id, take, direction: record.direction }] : [];
+  }));
   const writers = new Set(had.map((j) => records.prompts[j.id].record
     .writerCallId));
   if (!had.length || writers.size !== 1) {
@@ -144,6 +181,7 @@ async function finish(o, system, drafts) {
     const prompt = got ? promptOf(got.draft) : '';
     return { id: j.id, prompt, reviewCallId: passedBy.get(textSha(prompt)),
       followed: quoted(maker, drafts.get(j.id)?.followed),
+      direction: j.direction,
       adjustments: found.map((f) => f.why),
       open: got && got.record.status !== 'clear'
         ? [`the reading does not pass it: ${got.record.reason
@@ -154,7 +192,7 @@ async function finish(o, system, drafts) {
 
 const recordFor = (maker, m, ids, held) => ({ ...buildRecord({
   prompt: m.prompt, model: maker, followed: m.followed,
-  adjustments: m.adjustments, ...ids,
+  adjustments: m.adjustments, direction: m.direction, ...ids,
   reviewCallId: m.reviewCallId ?? ids.reviewCallId }), rulesHeld: held });
 
 /** True when the lines quoted are all that is wrong with a record. */

@@ -5,6 +5,7 @@
 import { ruleAnswer } from "./rule-read-standin.mjs";
 import { standInBar } from "./sector-bar-standin.mjs";
 import { readFileSync } from "node:fs";
+import { answerDirector } from "./picture-direction-testkit.mjs";
 import { EventEmitter } from "node:events";
 import { PassThrough } from "node:stream";
 
@@ -20,6 +21,9 @@ export function withFixed(task, text) {
 }
 
 export function stepOf(system) {
+  // the creative director's direction of a picture, and their judging
+  if (/You direct one picture/.test(system)) return "director";
+  if (/You judge takes/.test(system)) return "takes";
   if (String(system).includes("Rule read. You did not write")) return "rules";
   // (the sections follow it in the system text, after the stable mark)
   if (/Review (against the same segments|this reply)/.test(system)) {
@@ -37,7 +41,15 @@ const passed = (t) => JSON.stringify({ adjustments: [], checked:
 const saidIn = (t) => [JSON.parse(t.trim()).message.content].flat()
   .map((c) => c.text ?? c).join("");
 
+/** Every take stands: the fake judge of the takes. */
+const stands = (t) => JSON.stringify({ differ: true, takes:
+  [...t.matchAll(/(take-\d+) \(/g)].map((m) => ({ id: m[1], stands: true,
+    ordinary: "", machine: "", change: "" })) });
+const words = (t) => (t.startsWith("{") ? saidIn(t) : t);
+
 const ANSWER = {
+  director: (t) => answerDirector(words(t)),
+  takes: (t) => stands(words(t)),
   rules: (t) => ruleAnswer(saidIn(t)),
   draft: (t) => `DRAFT v1 for: ${t.slice(-60).replace(/\s+/g, " ")}`,
   // a made thing passes its judge; a written sheet gets two changes

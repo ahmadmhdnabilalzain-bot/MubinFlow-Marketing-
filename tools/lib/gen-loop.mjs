@@ -19,6 +19,7 @@ import { guidelinesOf } from "./plan-guidelines.mjs";
 import { isWeb, jobCraft } from "./craft-handover.mjs";
 import { isOpus, isSonnet, kindInfo, loopConfig, LoopRefusal, loopModels,
   reviewHeld } from "./gen-loop-config.mjs";
+import { directionBlock } from "./picture-direction.mjs";
 import { openPool } from "./gen-loop-pool.mjs";
 import { PieceBlocked, readsRules, ruleStep } from "./gen-loop-rules.mjs";
 import { makeJudged } from "./gen-loop-make.mjs";
@@ -80,7 +81,9 @@ const handed = (ctx, verb, task) => {
 };
 
 /** The job as every step reads it: its task and its fixed words. */
-const jobWords = (ctx) => `${ctx.job.task}${fixedWords(ctx.job.fixed)}`;
+const jobWords = (ctx) => `${ctx.job.task}${fixedWords(ctx.job.fixed)}${
+  ctx.job.direction ? `\n\n${directionBlock(ctx.job.direction,
+    ctx.job.take ?? 0)}` : ''}`;
 
 const mark = (r, name, status) => r.steps.push({ name, status });
 

@@ -11,6 +11,8 @@ import { fetchHttp } from '../packages/media-gen/src/http.ts';
 import { guidelinesOf } from './lib/plan-guidelines.mjs';
 import { injectGate, openGate } from './lib/pre-make.mjs';
 import { standInReading } from './lib/prompt-write.mjs';
+import { DIRECTOR_CALLS, directorSays }
+  from './lib/picture-direction-testkit.mjs';
 import { standInCalls } from './lib/prompt-record-testkit.mjs';
 import { jobDir, USAGE_FILE, withUsage, writeCap } from './lib/usage.mjs';
 
@@ -22,7 +24,7 @@ writeCap(dir, 100);
 fs.appendFileSync(path.join(dir, USAGE_FILE), `${JSON.stringify({
   callId: 'plan-call-1', outcome: 'ok', delivered: true,
   pool: { segments: ['s1'] } })}\n`);
-standInCalls(dir, ['draft', 'stand-in-review']);
+standInCalls(dir, ['draft', 'stand-in-review', ...DIRECTOR_CALLS]);
 injectGate(openGate());
 
 // fal's queue, stood in behind the platform's fetch
@@ -36,7 +38,8 @@ globalThis.fetch = async (url, init = {}) => {
     headers: got.headers });
 };
 
-const writer = (words) => async (q) => (q.review
+const writer = (words) => async (q) => (q.director ? directorSays(q)
+  : q.review
   ? standInReading(q, words)
   : { callId: 'draft', costUsd: 0, text: words });
 const ctx = { job: JOB, step: 'gen', role: 'generation-specialist',

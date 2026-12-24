@@ -26,6 +26,7 @@ import { conceptText, promptOf, WRITER }
   from './preview-prompt.mjs';
 import { inSlot } from './paid-job.mjs';
 import { imageSeam } from './preview-run.mjs';
+import { directPicture, directs } from './picture-direction.mjs';
 import { wordmarkFile, wordmarkPng } from './preview-image.mjs';
 import { withUsage } from './usage.mjs';
 import { generateWith } from './gen-loop-ports.mjs';
@@ -82,9 +83,9 @@ const SYSTEM = 'You write one image prompt for a picture model. Answer '
 
 /** The words that are paid for: the draft read a second time against
  * the maker's pages, and its record filed for the gateway (5bq). */
-async function reviewed(draft, planId, brief, ask, model) {
+async function reviewed(draft, planId, brief, ask, model, direction) {
   const got = await secondReading({ ask, prompt: draft, brief,
-    writerCallId: planId, maker: model ?? ENDPOINT });
+    writerCallId: planId, maker: model ?? ENDPOINT, direction });
   if (!got.prompt) throw new Error(got.faults.join('; '));
   return got.prompt;
 }
@@ -144,10 +145,17 @@ function pictureMaker(step, deps) {
     // model renders it, Opus reviews the render, Sonnet adjusts the
     // prompt, the final is rendered from it
     let pics = 0;
+    // 5ck: the director files the direction before any prompt
+    const direction = directs(deps) ? await directPicture({ brief: task,
+      order: ctx.order, ask: (q) => withUsage({ job: ctx.jobNumber,
+        step: `${step}-direction`, role: 'creative-director',
+        service: 'website', root: deps.jobsRoot, spend: ctx.order.spend },
+      () => ask(q)) }) : undefined;
     const made = (asked, id) => generateWith({ actions: ACTIONS,
       id:
       `${ctx.jobNumber}:${id}`, kind: 'picture', service: 'website',
     madeBy: 'gateway', premakeConfig: deps.premake, task: asked,
+    direction,
     // a re-run of the step takes what is filed for this picture
     shelf: { dir: path.join(dirOf(ctx.file), 'shelf'), take: true,
       refs: [ctx.model ?? null, ...refsKey(refs)] } },
@@ -159,7 +167,7 @@ function pictureMaker(step, deps) {
       const pic = await paid.render([id, stage, draft, ctx.model,
         refsKey(refs)], () => inSlot(ctx.file, `${id}-${stage}`, async () => {
         const prompt = await reviewed(draft, planId, asked, (q) => meter(
-          () => ask(q), `${id}-reading-${stage}`), ctx.model);
+          () => ask(q), `${id}-reading-${stage}`), ctx.model, direction);
         return meter(() => image({ prompt, refs, planId,
           model: ctx.model }), `${id}-render-${stage}`);
       }));

@@ -1397,9 +1397,14 @@
           "calledBy": [
             "tools/lib/card-ban-surface.mjs",
             "tools/lib/concept-wire.mjs",
+            "tools/lib/picture-direction-check.mjs",
+            "tools/lib/prompt-record.mjs",
             "tools/lib/social-direct.mjs"
           ],
-          "runners": []
+          "runners": [
+            "tools/profile-pictures.mjs",
+            "tools/prompt-door-scenario.mjs"
+          ]
         },
         {
           "file": "tools/lib/concept-wire.mjs",
@@ -8547,10 +8552,6 @@
         "tools/visual-flow.mjs does not run this step",
         "through the step loop; only static checks apply"
       ]
-    },
-    {
-      "step": "concepts",
-      "gap": "directionFaults is run by no tool"
     },
     {
       "step": "concepts",

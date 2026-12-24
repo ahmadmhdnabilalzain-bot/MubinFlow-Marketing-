@@ -5,6 +5,7 @@
 // (4ty). Every call is under the order's job and its usage gateway.
 // While judging or picture making is held the port refuses: nothing
 // answers in its place. `d` replaces the network seams (tests).
+import { directs } from './picture-direction-check.mjs';
 import './logo-tsx.mjs';
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -180,6 +181,7 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
   let n = 0;
   // the loop writes one prompt for an idea; each candidate is drawn of it
   const passed = new Map();
+  // 5ck: a symbol candidate is directed like any paid picture
   return async (request) => {
     n += 1;
     const seed = n;
@@ -228,7 +230,7 @@ export function picturePort({ job, dir, maxUsd, model, d = {} }) {
       return { bytes: again.content, costUsd };
     }
     const r = await made({ job, d, dir }, { kind: 'picture',
-      madeBy: 'gateway', id: `${job}:logo-symbol:${seed}`,
+      directs: directs(d), madeBy: 'gateway', id: `${job}:logo-symbol:${seed}`,
       // each candidate is one seed of the one reviewed prompt
       draws: ROUNDS.candidates,
       premakeConfig: d.premake, model, task: request.body.prompt },

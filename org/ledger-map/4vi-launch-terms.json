@@ -1735,21 +1735,23 @@
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "docs/briefs/w-picture-direction.md",
+   "tools/audit-hold.test.mjs",
+   "tools/chain-gate.test.mjs",
    "tools/social-chain.test.mjs",
    "tools/ads-chain.test.mjs",
    "tools/brief-chain.test.mjs"
   ],
-  "why": "search files no strategy; the gateway block is open"
+  "why": "held; no media without a chain; only social files a passing one"
  },
  {
   "id": "5ck",
   "class": "rule",
   "grade": "partial",
   "evidence": [
-   "docs/briefs/w-picture-direction.md"
+   "tools/picture-direction.test.mjs",
+   "docs/verification/w-picture-direction/README.md"
   ],
-  "why": "the picture's writer still gets no idea, study or example"
+  "why": "no direction, no paid picture; judge only on social posts"
  },
  {
   "id": "5cj",

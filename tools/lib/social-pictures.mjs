@@ -17,6 +17,7 @@ import { AgeRefused } from './people-age.mjs';
 import { admit, makeReader } from './people-read.mjs';
 import { MODELS, needOf, SIZES } from './people-render.mjs';
 import { enlarge, pictureFor } from './people-size.mjs';
+import { directs } from './picture-direction-check.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['picture-person', 'picture-place', 'picture-product'];
@@ -131,11 +132,17 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
   }
   let tooYoung;
   try {
+    // loaded here: the director's imports reach back to the gate rules
+    const { directPicture } = await import('./picture-direction.mjs');
+    const { judgedTakes } = await import('./social-takes.mjs');
     const { claudeAsk } = await import('./claude-ask.mjs');
     const { withUsage } = await import('./usage.mjs');
     const { generateWith } = await import('./gen-loop-ports.mjs');
     const { assetRecordOf } = await import('./gen-loop.mjs');
+    const { withFiledChain } = await import('./social-takes.mjs');
     const { orderAsk } = await import('./order-context.mjs');
+    // 5cm: director, writer and judge read the piece's whole filed chain
+    const about = withFiledChain(prompt, dir);
     // the seat is given the order context first when the order is named
     const seat = d.order ? orderAsk(claudeAsk, d.order) : claudeAsk;
     const ask = d.ask ?? ((c) => withUsage({ actions: ACTIONS,
@@ -151,17 +158,28 @@ export async function makePicture({ prompt, ratio = '4:5', job, dir,
         planId, people: d.people, read: d.read })
         .catch((e) => { if (e.underAge) tooYoung = e; throw e; });
     };
-    const r = await generateWith({ actions: ACTIONS,
+    const loop = (direction, take) => generateWith({ actions: ACTIONS,
       id: `${job}:picture`, kind: 'picture',
       service: 'social', madeBy: 'gateway', premakeConfig: d.premake,
-      planCheck: d.planCheck,
+      planCheck: d.planCheck, direction, take,
       fixed: [d.people ? PEOPLE_TAIL : TAIL],
-      shelf: { dir, take: true, refs: [ratio, d.people ?? null] },
+      shelf: { dir, take: true, refs: [ratio, d.people ?? null, take] },
       task: 'Write the full prompt of one picture for this art direction. '
-        + `Answer with the prompt only.\n\n${prompt}` }, ask,
+        + `Answer with the prompt only.\n\n${about}${direction
+          ? `\n\nTake: ${direction.takes[take].idea}` : ''}` }, ask,
     { config: d.config,
       render: ({ plan, stage, planId }) => shot(plan, stage, planId) });
+    // 5ck: a leading picture is directed, made in two takes of two ideas
+    // and judged beside the studies; a test's stand-in seat asks neither
+    const direction = d.direction ?? (directs(d) ? await directPicture({
+      brief: about, ask: (c) => ask({ ...c, step: 'direction', files: [] })
+    }) : undefined);
+    const got = direction ? await judgedTakes({ loop, direction, about,
+      ask: (c) => ask({ ...c, step: 'takes-judge' }) })
+      : { r: await loop(undefined, 0) };
     if (tooYoung) throw tooYoung;
+    if (got.why) return { ok: false, why: got.why };
+    const r = got.r;
     // the made picture is looked at for age too (not a test's stand-in)
     if (!d.render && !r.held) await adultPicture({ job, dir,
       d: { ...d, ask }, bytes: r.content });

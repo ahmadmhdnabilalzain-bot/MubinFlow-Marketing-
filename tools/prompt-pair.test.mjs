@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
+import { standDirection } from './lib/picture-direction-testkit.mjs';
 import { standInAsk } from './lib/prompt-pair-testkit.mjs';
 import { guideLines } from './lib/maker-write.mjs';
 import { rereadSet, writeSet } from './lib/prompt-set.mjs';
@@ -21,7 +22,8 @@ const written = async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'pair-'));
   process.env.MF_SPEND_ROOT = path.join(root, 'spend');
   const got = await writeSet({ maker: MAKER,
-    jobs: [{ id: 'sofa', brief: 'An oak sofa by a window.' }],
+    jobs: [{ id: 'sofa', brief: 'An oak sofa by a window.',
+      direction: standDirection() }],
     ask: standInAsk({ job: JOB, root }, () => ({ prompts: [{ id: 'sofa',
       prompt: WORDS, followed: [1] }] })) });
   const lines = () => readUsage(jobDir(root, JOB));
