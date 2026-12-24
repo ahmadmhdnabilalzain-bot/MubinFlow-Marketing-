@@ -27,11 +27,11 @@ Use: set the transition into a clip by name, or take it off with
 `kind: null`. `{ op: "join", clip, kind, seconds }`.
 - The kinds are the studio's own: dissolve, whip-blur-push, shape-wipe,
   zoom-through, cover-reveal-slide, flash-and-leak, luma-matte-wipe,
-  shape-match, checker, iris, liquid, ripple, slices. A name not in the
+  shape-match, checker, iris, ripple, slices. A name not in the
   list is refused and the list is returned.
 - Each kind reads well in a window of frames, refused outside it: whip
   5 to 14, flash 8 to 14, cover-reveal 9 to 18, shape-wipe 9 to 24,
-  zoom-through 12 to 20, luma 12 to 24, liquid 14 to 36. Seconds times
+  zoom-through 12 to 20, luma 12 to 24. Seconds times
   the film's rate gives frames.
 - Limits: the first clip has no clip before it. A join overlaps the two
   clips by its length.
