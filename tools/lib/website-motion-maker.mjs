@@ -16,6 +16,7 @@ import { conceptText, WRITER } from './preview-prompt.mjs';
 import { designRich } from './rich-media-record.mjs';
 import { LIMITS } from './site-optimise.mjs';
 import { motionOf } from './order-wiring.mjs';
+import { chain, END_709 } from './rec709.mjs';
 import { withUsage } from './usage.mjs';
 import { siteFilm } from './website-motion-film.mjs';
 
@@ -39,8 +40,8 @@ function under(out, limit, tries, encode) {
 export function compressed(source, dir, name) {
   const at = (end) => path.join(dir, `${name}${end}`);
   const clip = (out, width, tries) => under(out, LIMITS.film, tries, (crf) =>
-    ff(['-i', source, '-vf', `scale='min(${width},iw)':-2`, '-c:v',
-      'libx264', '-crf', String(crf), '-pix_fmt', 'yuv420p', '-an',
+    ff(['-i', source, '-vf',
+      chain(`scale='min(${width},iw)':-2`, END_709), '-c:v', 'libx264', '-crf', String(crf), '-pix_fmt', 'yuv420p', '-an',
       '-movflags', '+faststart', out]));
   const desk = clip(at('.mp4'), 1280, [26, 30, 36, 42]);
   const phone = clip(at('-phone.mp4'), 540, [30, 36, 42]);
@@ -93,7 +94,7 @@ function joined(got, out) {
     .join(''));
   const clip = path.join(out, 'source.mp4');
   ff(['-f', 'concat', '-safe', '0', '-i', list, '-vf',
-    'fps=24,pad=ceil(iw/2)*2:ceil(ih/2)*2', '-pix_fmt', 'yuv420p', clip]);
+    chain('fps=24,pad=ceil(iw/2)*2:ceil(ih/2)*2', END_709), '-pix_fmt', 'yuv420p', clip]);
   return clip;
 }
 
