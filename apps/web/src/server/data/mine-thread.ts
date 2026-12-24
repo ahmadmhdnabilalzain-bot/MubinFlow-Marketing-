@@ -8,7 +8,7 @@ import {
   marketingAdjustmentRefusal, marketingKeyedId,
 } from "@payroll/marketing/marketing";
 import { runChat } from "../chat";
-import { logoDo, orderAskingFact } from "../logo-view";
+import { answerQuestion } from "../open-question";
 import type { HostKit } from "../kit";
 import type { Seat } from "../seat";
 import { buildThread, unreadOf, type ThreadEntry, type ThreadInput }
@@ -27,7 +27,7 @@ type To = { kind: "user"; userId: string;
   role: "client-owner" | "client-member" };
 type Mark = { to: To; id: string };
 export type ReplyTarget = { chat: "intake"; job: null }
-  | { chat: "adjust" | "facts"; job: string };
+  | { chat: "adjust"; job: string };
 export type Thread = { entries: ThreadEntry[]; unread: number;
   reply: ReplyTarget | null; intake: { status: string; ready: boolean;
     notice: string | null } | null };
@@ -144,12 +144,9 @@ export async function threadOf(seat: Seat, client: string,
   const g = await gather(s.value, seat, client, service);
   const entries = buildThread(g.input);
   const job = [...g.input.adjust].reverse().find((a) => a.open)?.job;
-  // a logo order waiting for a fact of the client's takes it here
-  const asking = await orderAskingFact(seat, client);
   const reply: ReplyTarget | null = g.chat?.status === "open"
     ? { chat: "intake", job: null }
-    : asking ? { chat: "facts", job: asking }
-      : job ? { chat: "adjust", job } : null;
+    : job ? { chat: "adjust", job } : null;
   return yes({ entries, unread: unreadOf(entries), reply,
     intake: g.chat ? { status: g.chat.status, ready: g.chat.ready,
       notice: g.chat.notice ?? null } : null });
@@ -170,17 +167,19 @@ const NOT_HERE = "that chat is not open to a reply now";
 
 /** The client answers in a chat where an answer is allowed. */
 export async function threadSay(seat: Seat, client: string,
-  to: { chat: ReplyTarget["chat"]; job?: string | undefined },
+  to: { chat: ReplyTarget["chat"] | "facts";
+    job?: string | undefined },
   text: string, service = "website"): Promise<Result<true>> {
+  // a question is answered beside a chat that is open, never through it
+  if (to.chat === "facts") {
+    const code = await answerQuestion(seat, client, to.job ?? "", text);
+    return code === "ok" ? yes(true) : no(code, "that was not accepted");
+  }
   const t = await threadOf(seat, client, service);
   if (!t.ok) return t;
   const r = t.value.reply;
-  if (!r || r.chat !== to.chat || (r.chat !== "intake"
+  if (!r || r.chat !== to.chat || (r.chat === "adjust"
     && r.job !== to.job)) return no("not-open", NOT_HERE);
-  if (r.chat === "facts") {
-    const code = await logoDo(seat, client, r.job, { kind: "facts", text });
-    return code === "ok" ? yes(true) : no(code, "that was not accepted");
-  }
   if (r.chat === "intake") {
     const d = await runChat({ kind: "reply", client, text, service });
     return d.ok ? yes(true) : no(d.code ?? "refused",
