@@ -42,7 +42,8 @@ export const HELD = [
       + '\\bon twos\\b', 'i') },
   { id: '4k-on-request', says: 'no written ask opens 4K (5ay, 4wf)',
     exams: true, forbids: true, bad: new RegExp('\\b4K\\b[^.;]{0,50}'
-      + '\\b(asks?( for it)? in writing|written (brief|ask|request))\\b', 'i') },
+      + '\\b(asks?( for it)? in writing|'
+      + 'written (brief|ask|request))\\b', 'i') },
   { id: 'copy-reference', says: 'a reference is studied, never copied (4pk)',
     bad: /\b(start from|reuse)\b[^.;]{0,50}\b(original|full) prompt\b/i },
   { id: 'neon-look', says: 'a neon look is banned (4sd)',
