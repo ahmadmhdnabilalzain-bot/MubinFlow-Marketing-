@@ -115,3 +115,21 @@ says the new words.
 - ig1-b 231: repeated "not read". Removed.
 - ig1-b 332-333: quote integrations from the rate card. Only the two
   package prices are told. Mended.
+
+## words
+
+- ws1-ws5 "What our packs lack": stated as present fact; now dated, to be
+  checked against the pack. I did not re-check each gap.
+- ws3 185-204: US and UK regulator items with no UAE-only limit. Marked
+  background.
+- ws4 81, 229-232: "start in Arabic", "white" pan-Gulf register, dialect by
+  country. Now MSA unless asked, languages asked, UAE only.
+- ws4 122, 235-236: needs "a Gulf native writer"; none exists. Now a source
+  and the Arabic gate.
+- ws4 180-182: captions in spoken register by default. Now MSA.
+- ws4 253-257, 283-285: asks packs for Saudi and other Gulf copy and KSA
+  pacing. Withdrawn or cut to the UAE.
+- ws5 92-97, 258: FTC as craft standard. Now background only.
+- ws5 178, 213-215: Gulf script and "do not write MSA" as default. Now only
+  when the client asks.
+- ws5 200, 296: review "by a person". Now the claims check.

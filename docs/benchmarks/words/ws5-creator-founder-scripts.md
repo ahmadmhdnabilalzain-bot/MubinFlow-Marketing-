@@ -93,8 +93,8 @@ listed under "Not found".
   in a video should be in the video, not only in the description; one
   shown in both picture and sound is more likely to be clear; for a
   long live stream a continuous disclosure is the safe route. FTC
-  pages, read 2026-12-11. Use as a craft standard for wording and
-  placement only.
+  pages, read 2026-12-11. Background only: not a rule for our work
+  (UAE only).
 
 ## 2. What the creator-ad studies say
 
@@ -175,8 +175,8 @@ Our craft view, tested against the sources above where they speak.
 - **Variants a brief should ask for:** greeting-first cut, result-first
   cut, comment-reply cut. `[judgment]`
 
-Worked contrast (fictional, Rimal Roastery, Gulf Arabic, for the 4cx
-check). Weak, brand-voiced hook: "نقدّم لكم رمال، قهوة محمّصة بعناية".
+Worked contrast (fictional, Rimal Roastery; Gulf Arabic, used only
+when the client asks for it; for the 4cx check). Weak, brand-voiced hook: "نقدّم لكم رمال، قهوة محمّصة بعناية".
 (We present Rimal, carefully roasted coffee.) Better, creator-owned:
 "شوفوا التاريخ على الكيس — هذا اللي غيّر رأيي." (Look at the date on
 the bag; this changed my mind.) Why: the face and the object are in
@@ -197,7 +197,8 @@ card, and nothing is claimed that the date does not show.
   mistake, a number they changed their mind on, a customer who was
   right and they were wrong. `[judgment]`
 - **Do not let the founder make the claims lawyers must own.** A
-  founder's off-the-cuff line is a claim; a person reads the take.
+  founder's off-the-cuff line is a claim; the claims check reads
+  every take.
 - **Own-product exemption.** In the UAE a person promoting their own or
   their company's product from a personal account is exempt from the
   Advertiser Permit (Rasma Legal, 2026); the platform label still
@@ -211,8 +212,9 @@ card, and nothing is claimed that the date does not show.
   say to boost posts that already earn organic engagement
   `[judgment]`, not to prop up weak ones.
 - **Arabic founder voice.** Gulf founders often speak a Khaleeji mix
-  with English business words. Do not write MSA for them to read.
-  Capture a voice note first, then edit it `[judgment]`.
+  with English business words. Capture a voice note first and keep
+  their own words; anything we write for them is MSA unless the
+  client asks for a dialect.
 
 ### 3.3 Talking head and explainers
 
@@ -254,8 +256,8 @@ card, and nothing is claimed that the date does not show.
   disagree (about 60% in one guide, 70% or more in others): claimed,
   not shown. Compare a channel with its own last ten videos.
 - **Sponsor reads in long form.** YouTube auto-shows a disclosure at the
-  start of any video marked paid. FTC advice for a long live stream is
-  a continuous disclosure (US benchmark).
+  start of any video marked paid. On a long live stream keep the label
+  on screen throughout `[judgment]`.
 - **Clips.** Cut 20 to 60 second clips that make sense alone; the
   pack's "podcast-clip" variant needs a clip hook written, not just
   cut `[judgment]`.
@@ -293,8 +295,10 @@ card, and nothing is claimed that the date does not show.
 
 ## 6. What our packs lack
 
+These gaps are as found on the date above; read the pack before acting.
+
 - `skills/copywriter/playbooks/creator-scripts.md`: No founder-led script
-  playbook (beats, story types, Arabic voice capture, review by a person).
+  playbook (beats, story types, Arabic voice capture, claims review).
 - `same`: Brand-early rule is absent and the failure list says "product name
   first" only; add System1's recognition gap and the integrated-brand answer.
 - `same`: Hook menu has no greeting, "you" or face-in-two-seconds type, though
