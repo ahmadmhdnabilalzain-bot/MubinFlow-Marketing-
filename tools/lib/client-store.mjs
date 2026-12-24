@@ -5,10 +5,13 @@
 // the groups of ar.json and en.json are both read.
 import { existsSync, readFileSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const DIR = '../../org/client-arabic/';
-const url = (f, dir) => (dir ? path.join(dir, f)
-  : new URL(DIR + f, import.meta.url));
+// a path, not a URL object: inside the web app's server bundle a URL
+// object is refused by the file system calls
+const DIR = path.join(path.dirname(fileURLToPath(import.meta.url)),
+  '../../org/client-arabic');
+const url = (f, dir) => path.join(dir ?? DIR, f);
 const read = (f, dir) => JSON.parse(readFileSync(url(f, dir), 'utf8'));
 const join = (v) => (Array.isArray(v) ? v.join('') : v);
 

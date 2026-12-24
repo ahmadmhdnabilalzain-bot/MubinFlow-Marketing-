@@ -25,8 +25,11 @@ export const dayOf = (locale: string, iso: string) =>
 
 export function PiecePicture({ w, words, lead = false }: { w: Work;
   words: PieceWords; lead?: boolean }) {
-  return <Link href={w.href} className="app-focus home-frame block"
-    data-view={w.key} style={{ aspectRatio: RATIO[w.shape],
+  // on a phone a leading page is cropped tall, to fill half the screen
+  return <Link href={w.href} className={"app-focus home-frame block "
+    + "aspect-[var(--ratio)]" + (lead && w.shape === "page"
+      ? " home-lead-page" : "")}
+    data-view={w.key} style={{ ["--ratio" as string]: RATIO[w.shape],
       backgroundImage: w.blur ? `url(${w.blur})` : undefined }}>
     {lead ? // eslint-disable-next-line @next/next/no-img-element
       <img src={withBase(w.src)} alt="" aria-hidden
@@ -38,7 +41,7 @@ export function PiecePicture({ w, words, lead = false }: { w: Work;
         sizes={lead ? "(min-width: 1024px) 60vw, 92vw" : "20rem"}
         loading={lead ? "eager" : "lazy"}
         className="size-full object-cover object-top" /></span>
-    {w.shape === "film" ? <span aria-label={words.film} role="img"
+    {w.film ? <span aria-label={words.film} role="img"
         lang={words.held}
       className={"home-glass absolute end-2 bottom-2 grid size-9 "
         + "place-items-center rounded-full"}>

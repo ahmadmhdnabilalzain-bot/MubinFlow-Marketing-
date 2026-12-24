@@ -34,7 +34,7 @@ export function HomeMonth({ works, words, locale }: { works: Work[];
       {works.map((w, i) => <li key={w.key} data-testid="home-piece"
         data-shape={w.shape} className="home-arrive min-w-0"
         style={{ flex: `${RATIO[w.shape]} 1 calc(${RATIO[w.shape]} * `
-          + "var(--row))", maxWidth: `calc(${RATIO[w.shape]} * 16rem)`,
+          + "var(--row))", maxWidth: `calc(${RATIO[w.shape]} * 22rem)`,
           ["--i" as string]: i + 1 }}>
         <PiecePicture w={w} words={words} />
         <PieceNote w={w} words={words} locale={locale} />

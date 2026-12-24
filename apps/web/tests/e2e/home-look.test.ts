@@ -9,7 +9,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { chromium, signInAs, startApp, type Server } from "./kit";
 
 const WEB = path.resolve(import.meta.dirname, "../..");
-const FILM = "loom-chair";
+const FILM = "maker";
 type Held = { continue(): Promise<void> };
 const PIECES = /\/client\/messages\/piece\//;
 let server: Server;
@@ -228,6 +228,35 @@ describe("the home's surfaces and motion", () => {
     expect(await page.locator("[data-testid=home-piece] img")
       .last().getAttribute("loading")).toBe("eager");
     await page.setViewportSize({ width: 1440, height: 900 });
+  });
+  it("leads with at least half a phone's screen", async () => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await home();
+    const lead = await page.locator("[data-testid=home-lead] a")
+      .boundingBox();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    expect(lead!.height).toBeGreaterThanOrEqual(422);
+  });
+  it("shows the figure's digits whole and in order in Arabic", async () => {
+    await page.goto(`${server.url}/client?lang=ar`);
+    await page.waitForSelector(".home-digit");
+    const digit = ".home-digit";
+    expect(await style(digit, "line-height", "::before"))
+      .toBe(await style(digit, "font-size", "::before"));
+    const lefts = await page.locator(".home-digits").first()
+      .evaluate((el: Element) => [...el.children]
+        .map((c) => c.getBoundingClientRect().left));
+    expect(lefts).toEqual([...lefts].sort((x, y) => x - y));
+    await page.goto(`${server.url}/client?lang=en`);
+  });
+  it("sets a phone's month two by two, none twice the width", async () => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await home();
+    const widths = await page.locator("[data-testid=home-piece]")
+      .evaluateAll((all: Element[]) => all.map((e) =>
+        Math.round(e.getBoundingClientRect().width)));
+    await page.setViewportSize({ width: 1440, height: 900 });
+    expect(new Set(widths).size).toBe(1);
   });
   it("waits in the home's own shape", async () => {
     await home();

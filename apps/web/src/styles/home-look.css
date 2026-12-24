@@ -87,10 +87,18 @@ a.home-frame:hover img { transform: scale(1.02); }
 .home-row { --row: 9.5rem; display: flex; flex-wrap: wrap;
   gap: 1.25rem 0.75rem; }
 @media (min-width: 768px) { .home-row { --row: 10rem; } }
+/* two by two on a phone, so no piece is left over at twice the size */
+@media (max-width: 767px) {
+  .home-row { display: grid; grid-template-columns: 1fr 1fr;
+    align-items: start; }
+  .home-row > li { max-width: none !important; }
+}
 @media (min-width: 1024px) {
-  /* no wider than lets the lead and the month share the first screen */
+  /* no wider than lets the lead (16:9) and the month's row, as high as
+     its column is wide over the sum of its ratios, share one screen */
   .home-wide { margin-inline: calc(50% - min(50vw - 2.5rem, 44rem,
-    max(32rem, (100dvh - 26rem) * 0.889 + 12.25rem))); }
+    max(32rem, (100dvh - 15rem) / (0.5625 + 1 / var(--row-sum, 4)) / 2
+      + 12.25rem))); }
   .home-top { display: grid; gap: 1.25rem 2.5rem;
     grid-template-columns: minmax(0, 1fr) 22rem; }
   .home-side { grid-column: 2; grid-row: 1; }
@@ -99,10 +107,14 @@ a.home-frame:hover img { transform: scale(1.02); }
 }
 .home-bone { display: block; width: 100%; min-width: 0;
   border-radius: 14px; background: var(--app-sunken); }
-.home-digits { display: inline-flex; line-height: 1em; }
+/* left to right in both languages; each rolled line exactly 1em, or the
+   Arabic line height shifts the column and shows the wrong digit */
+.home-digits { display: inline-flex; direction: ltr; line-height: 1em; }
+.home-digits > span { line-height: 1em !important; }
 .home-digit { display: inline-block; height: 1em; overflow: hidden; }
 .home-digit::before { content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
   display: block; white-space: pre; text-align: center;
+  line-height: 1em !important;
   transform: translateY(calc(var(--d) * -1em));
   animation: home-roll 300ms var(--app-ease-out) both; }
 @keyframes home-roll { from { transform: translateY(0); } }
@@ -133,3 +145,7 @@ a.home-frame:hover img { transform: scale(1.02); }
   padding: 0.25rem 0.75rem 0.25rem 0.25rem; border-radius: 999px; }
 .home-seek { flex: 1; min-width: 0; accent-color: var(--app-mark); }
 .home-time { font-size: 0.875rem; white-space: nowrap; }
+@media (max-width: 767px) {
+  .home-frame.home-lead-page { aspect-ratio: 4 / 5; }
+  .home-frame.home-lead-page img[data-fade] { object-position: 50% top; }
+}

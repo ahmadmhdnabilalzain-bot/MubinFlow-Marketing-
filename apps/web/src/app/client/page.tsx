@@ -1,6 +1,7 @@
 import "../../styles/home-look.css";
 import { HomeViewer } from "../../components/client/home-viewer";
 import { HomeMotion } from "../../components/client/home-motion";
+import { RATIO } from "../../components/client/home-piece";
 import { viewItems } from "../../components/client/home-items";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Refusal } from "../../components/refusal";
@@ -113,7 +114,11 @@ export default async function ClientHome() {
     held: shownLang(lang, "social.month.film") };
   const ui = (id: string) => appLine("ui-words", id, lang);
   // the home is wider than the other pages' column
-  return <div className="home-look home-wide">
+  // the home's width follows how wide the month's row is
+  const row = works.filter((w) => w !== lead)
+    .reduce((sum, w) => sum + RATIO[w.shape], 0);
+  return <div className="home-look home-wide"
+    style={row ? { ["--row-sum" as string]: row } : undefined}>
     <HomeMotion />
     <HomeViewer words={{ close: ui("close"), previous: ui("previous"),
       next: ui("next"), play: ui("play"), pause: ui("pause") }}

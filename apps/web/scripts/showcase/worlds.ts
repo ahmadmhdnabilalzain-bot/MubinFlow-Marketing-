@@ -13,19 +13,15 @@ const s = (art: string, kind: Slide["kind"], platform: string,
   ({ art, kind, platform, day, time, caption, waits });
 
 export const WORLDS: World[] = [
-  { id: "loomwood", business: "Loomwood Interiors", page: "loom-showroom",
+  { id: "loomwood", business: "Loomwood Interiors", page: "site",
     month: [
-      s("loom-table", "post", "instagram", 3, "18:30",
-        "The walnut table, set for a long lunch."),
-      s("loom-chair", "reel", "tiktok", 6, "19:00",
-        "Turning the chair frame, start to finish."),
-      s("loom-shelves", "post", "facebook", 9, "12:00",
-        "Shelving fitted to the wall it lives on."),
-      s("loom-workshop", "reel", "instagram", 12, "20:00",
-        "A morning in the workshop.", true),
-      s("loom-hands", "post", "instagram", 16, "18:00",
-        "Sanded by hand, edge by edge.", true),
-      s("loom-bedroom", "post", "pinterest", 19, "11:00",
-        "A low oak bed for quiet rooms.", true),
+      s("chair", "post", "instagram", 3, "18:30",
+        "The lounge chair, walnut and boucle."),
+      s("joint", "post", "facebook", 9, "12:00",
+        "A dovetail, fitted by hand."),
+      s("maker", "reel", "instagram", 12, "20:00",
+        "Oiling the back of an oak chair.", true),
+      s("lettered", "post", "instagram", 16, "18:00",
+        "Made by hand in Dubai.", true),
     ] },
 ];
