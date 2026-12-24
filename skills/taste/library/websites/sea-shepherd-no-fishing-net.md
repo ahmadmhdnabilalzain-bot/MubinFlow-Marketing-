@@ -46,6 +46,12 @@ and blue wipes up through it (+4.9 to 5.1). The button arrives last.
 No gate and no number. The browser reports first picture 0.7 s, so the
 five seconds are choreography.
 
+Their choice, not ours: a gate that must be passed before the page. Ours has no
+entry gate.
+
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 There is no scroll: the page is the height of the screen. Chapters are
@@ -240,6 +246,9 @@ One sound bed, under the film only (A 68.1 to 84.1; B 77.8 to 93.8;
 P 17.4 to 33.5). Globe, fleet, panels and donation scene are silent; no
 sound switch was seen. Read from the drawn spectrum, not heard: broad,
 low-heavy noise, as of weather or water.
+
+Their choice, not ours: sound that begins without a press on a sound control.
+Ours plays only when one is pressed.
 
 ## 15. Words
 

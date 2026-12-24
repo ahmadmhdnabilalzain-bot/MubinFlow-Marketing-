@@ -56,6 +56,12 @@ the bottle screen, a stockists line, the footer. Nothing else was found.
 About 7 s to the gate; about 4 s more (desktop) or 13 s (phone) from YES to
 a finished first screen.
 
+Their choice, not ours: a gate that must be passed before the page. Ours has no
+entry gate.
+
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 Idle title (38 to 54 s; phone 33 to 47 s): the liquid boils as drawn
@@ -219,6 +225,9 @@ press onward a rhythmic piece that repeats about every 8 s through the
 bottle screen and footer, changing when EXPERIENCE is pressed. The phone
 file has sound from 4 s. Not heard by ear; drawn and measured only.
 
+Their choice, not ours: sound that begins without a press on a sound control.
+Ours plays only when one is pressed.
+
 ## 15. Words
 
 A short third-person tale, one to three sentences a panel, starting "In an
@@ -297,9 +306,10 @@ header that covers captions, and a first-time gate of about 7 s.
 - Highlight a caption word by word on the phone, clear of the header.
 - Always give a one-press way from the story to the product.
 - A small client: five panels and a product screen, with a skip to buy.
-- Recipe: layered line illustrations, sprite loops, a scroll timeline,
-  letters drawn as paths, one 3D product at the end, a sound bed with a
-  visible off switch. The client supplies the story and the product model.
+- Recipe: layered line illustrations, sprite loops, a scroll timeline, letters
+  drawn as paths, one 3D product at the end, a sound bed that plays only when
+  its visible switch is pressed. The client supplies the story and the product
+  model.
 
 ## Second look
 

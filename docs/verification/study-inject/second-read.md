@@ -38,3 +38,13 @@ gate, unasked sound or taken-over scroll; no private name or contact.
 | montfort | added sound, scroll; recipe mended |
 | navigate | ok (clips only, and says so) |
 | on-energy | ok |
+| oryzo | added loader; principle mended |
+| pebble | ok |
+| pendereckis-garden | added gate, loader, sound |
+| polestar | ok |
+| rivian | ok |
+| rspca-animal-futures | added gate, loader, sound |
+| santioni-spirits | added gate, loader, sound; recipe mended |
+| sea-shepherd-no-fishing-net | added gate, loader, sound |
+| seed | ok |
+| siena-film | added gate, loader, sound, scroll; section 21 mended |

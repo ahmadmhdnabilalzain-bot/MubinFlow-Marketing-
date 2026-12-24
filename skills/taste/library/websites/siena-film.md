@@ -47,6 +47,12 @@ lines empty.
   "Explore" for a case study) and a close cross. It slides down and away
   after about 24 s.
 
+Their choice, not ours: a gate that must be passed before the page. Ours has no
+entry gate.
+
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 Home: a vertical strip of wide frames with rounded, slightly bent corners;
@@ -89,6 +95,9 @@ work" card beside the next film, the footer.
 
 The reel is loose on the second visit too: a press on a film's "Explore"
 fills the button and the film page fades up in about 1 s.
+
+Their choice, not ours: a scroll that is eased, snapped or taken over. Ours is
+read, never captured (4sh).
 
 ## 4. Models and scenes
 
@@ -196,6 +205,9 @@ sound switch on the site itself. Short sounds of under half a second come
 with some presses (seven stretches on r3, one on rec-117). The trailer
 carries its own track and its own switch. The phone recordings are silent.
 
+Their choice, not ours: sound that begins without a press on a sound control.
+Ours plays only when one is pressed.
+
 ## 15. Words
 
 Very short: a title, three facts, three press quotes. About in one line (a
@@ -257,15 +269,15 @@ tiny labels, a gate before anything, empty lines on the Cookie page.
 
 ## 21. For our agents
 
-- Take one object from the client's trade and let it shape loader, buttons,
-  header and error page.
+- Take one object from the client's trade and let it shape buttons, header and
+  error page.
 - Put each item's proof on its picture.
 - Let a titled item fill the screen; one action on it.
 - Keep labels 12 px or more; offer the site without a gate.
-- Recipe: curved planes with video textures in a looping scroll; a slice
-  offset effect on titles; grain overlay; a sphere of instanced thumbnails;
-  a notched button shape; split-flap digits. The client supplies footage,
-  stills, facts and real quotes with their sources.
+- Recipe: curved planes with video textures in a loop that native scroll
+  drives; a slice offset effect on titles; grain overlay; a sphere of instanced
+  thumbnails; a notched button shape; split-flap digits. The client supplies
+  footage, stills, facts and real quotes with their sources.
 - A small client: full-width stills with a title table and one action.
 - Use it as an idea to adapt, never a scene to copy.
 

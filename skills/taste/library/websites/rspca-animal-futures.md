@@ -51,6 +51,12 @@ not-found page.
   nothing else moves (A 11 to 40, T 20 to 33).
 - Refusing cookies lifts the dim in about 0.3 s (A 10.9 to 11.2).
 
+Their choice, not ours: a gate that must be passed before the page. Ours has no
+entry gate.
+
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 **Intro and title** (A 0 to 40). Flat colour, centred type; then a
@@ -291,6 +297,9 @@ D does the same: sound from 12.6, the click on the link at 13.4. So
 "enter without audio" does not give a silent visit on these runs. On D a
 short tick comes about 1 s before each turn (64, 80, 96, 112, 128) and a
 chime with it. E has sound from 0.4.
+
+Their choice, not ours: sound that begins without a press on a sound control.
+Ours plays only when one is pressed.
 
 ## 15. Words
 

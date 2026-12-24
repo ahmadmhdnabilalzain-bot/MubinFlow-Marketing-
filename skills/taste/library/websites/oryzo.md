@@ -39,6 +39,9 @@ walk are the recorder's own blank page):
 - Ready at about 7 s on desktop, 3 to 4 s on the phone. No button, gate or
   sound question. The loader is the coaster's outline, and becomes it.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 Shares are estimates from the walk's steady scroll (161 s top to foot).
@@ -310,7 +313,8 @@ sent.
 
 - Principle: carry one hero thing through the story. Fits any single
   product or flagship service.
-- Principle: make the loader the object's own shape.
+- Principle: if there is an opening, keep it short and skippable and draw it as
+  the object's own shape.
 - Principle: keep words beside the scene and turn a chapter by changing
   the ground, not the subject.
 - Principle: give one chapter a surprise that needs no click.

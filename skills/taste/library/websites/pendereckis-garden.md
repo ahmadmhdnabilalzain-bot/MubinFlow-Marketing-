@@ -41,6 +41,12 @@ Manor's title screen, and every other room.
   flower ground, green and teal trees, a white blossom arch, the manor far
   off. Press to finished scene about 4 s; the name is readable at 1.7 s.
 
+Their choice, not ours: a gate that must be passed before the page. Ours has no
+entry gate.
+
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 There is no scroll. The page is one screen; rooms change by menu or arrow.
@@ -197,6 +203,9 @@ on the desktop track, not heard: silent until the press at 10.2 s, sound
 from 11.4 s; short silences at 58 to 59, 126 to 128 and 149 to 151 s, which
 coincide with room changes; in the Labyrinth it comes in bursts with gaps of
 1 to 4 s (153 to 172 s); under the lightbox it goes on.
+
+Their choice, not ours: sound that begins without a press on a sound control.
+Ours plays only when one is pressed.
 
 ## 15. Words
 
