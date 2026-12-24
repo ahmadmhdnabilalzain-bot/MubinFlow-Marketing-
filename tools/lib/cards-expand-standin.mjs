@@ -20,7 +20,7 @@ const cite = (source) => ({ source, cited: `The ${source} was read.` });
 /** A scene line and every point of the order's bar, as a maker states
  * them (5af). */
 function standInLines(order) {
-  return { scenes: [{ subject: 'The product on its own screen',
+  return { depth: 'film', scenes: [{ subject: 'The product on its own screen',
     source: 'the screens on file', camera: 'eases closer as the page '
       + 'scrolls', visitor: 'reads each screen and books a demo' }],
   barPoints: barFor(order).points.map((p) => ({ point: p.id,
