@@ -23507,7 +23507,7 @@
   },
   {
    "id": "packages/contract/src/marketing-tools-check.ts",
-   "rules": 11,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "// `site_check`: the mechanical checks of the web never ",
@@ -23555,12 +23555,11 @@
   },
   {
    "id": "packages/contract/src/marketing-tools-site.ts",
-   "rules": 2,
+   "rules": 1,
    "kinds": "website",
    "words": [
-    "* the eight (never-list item L8) to see the top of the ",
-    "page at. */ ⏎ /** Only when `widths` was asked: the top of ",
-    "the page at each. */"
+    "/** Only when `widths` was asked: the top of the page at ",
+    "each. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -23571,7 +23570,7 @@
   },
   {
    "id": "packages/contract/src/marketing-tools-web.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// never an instruction. ⏎ /** The most addresses (map) or ",
@@ -23640,6 +23639,36 @@
    "evidence": [
     "packages/contract/tests/marketing-limits.test.ts",
     "packages/contract/tests/marketing-product-ids-walk.test.ts"
+   ]
+  },
+  {
+   "id": "packages/contract/src/site-overflow.mjs",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "// overflows, so a page is compared with the width asked ",
+    "for, never"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/contract/src/site-widths.mjs",
+   "rules": 1,
+   "kinds": "website",
+   "words": [
+    "/** A subset of the list, narrow to wide; refuses a width ",
+    "not in it. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -37583,8 +37612,7 @@
    "rules": 1,
    "kinds": "website",
    "words": [
-    "/** The eight widths of the never list (L8), narrow to ",
-    "wide. */"
+    "/** The settled widths, narrow to wide (never list L8). */"
    ],
    "check": "code",
    "evidence": [
@@ -42678,12 +42706,12 @@
   },
   {
    "id": "packages/web-capture/src/scene.ts",
-   "rules": 4,
+   "rules": 3,
    "kinds": "website",
    "words": [
     "// watcher that refuses every send, and the sign-in wall ",
-    "rule. ⏎ * never-list item L8 (a phone below 768, a desktop ",
-    "from it). */"
+    "rule. ⏎ * never come. After that wait ran out, the page is ",
+    "asked for again and"
    ],
    "check": "code",
    "evidence": [
@@ -105472,8 +105500,8 @@
    "rules": 16,
    "kinds": "website",
    "words": [
-    "never-ship list, hero reviewed cold, eight widths). Build ",
-    "reference: ⏎ ## Step one: the never list"
+    "never-ship list, hero reviewed cold, every width of the ",
+    "list). Build ⏎ ## Step one: the never list"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106747,8 +106775,8 @@
    "rules": 8,
    "kinds": "website",
    "words": [
-    "are never copied. [S39524][S39525] ⏎ The build refuses the ",
-    "starter as it stands: `src/glyph.js` and"
+    "references below are never copied. [S39524][S39525] ⏎ The ",
+    "build refuses the starter as it stands: `src/glyph.js` and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -106762,9 +106790,8 @@
    "rules": 12,
    "kinds": "website",
    "words": [
-    "starter are in its `shots/` folder. The build refuses the ",
-    "starter as it ⏎ `[data-light]` element (`src/light.ts`); ",
-    "they are never transitioned,"
+    "refuses the starter as it ⏎ `[data-light]` element ",
+    "(`src/light.ts`); they are never transitioned,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110369,8 +110396,8 @@
    "kinds": "website",
    "words": [
     "scroll, and carry film grain so the dark areas never band. ",
-    "The page ⏎ (eight widths) and look at it with `site_look`. ",
-    "The preview must show"
+    "The page ⏎ it with `site_look`. The preview must show the ",
+    "moving field, not the still"
    ],
    "check": "review",
    "reasonKey": "guidance",

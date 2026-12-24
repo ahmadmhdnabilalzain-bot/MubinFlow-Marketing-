@@ -5,33 +5,35 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-55 commits touched the pool's map, scope, cards or door in the last day:
+73 commits touched the pool's map, scope, cards or door in the last day:
+- Name the stock-word list in the map; refresh generated files
+- Settle which pages carry the depth; refresh generated files
+- Brief for the second half of the red list; refresh generated files
+- Refresh generated files
+- Join unit 43 and the platforms lane; refresh generated files
+- Join the sweep of the leftovers; refresh generated files [skip ci]
+- Handover, lead notes and chat record, 03:30Z; refresh generated files [skip
+  ci]
+- Join the record mends and the noes; refresh generated files
+- Join unit 4, the mend road, the review of the noes and the record mends;
+  refresh generated files
 - Record the joined pool files
-- Batch road records every file the check names; split long paths
 - Record every audited pool file in the change record (batch road)
 - Settle three community answers; mend a stale line of the pool's map
-- Refresh generated files [skip ci]
-- Record 5bj; briefs for the website studies and the third product [skip ci]
-- Record 5bh and 5bi: order of work, Projects as third product
-- Refuse a generated abaya or shayla too; the pack says so
-- Ledger 5bg: the pool is audited line by line; units and brief
-- Brief: batch record; four rulings
-- Review of the three video sources unit: wire the guides, fix faults
-- Rule cards: the rulings of the settled answers, carded whole
 
-Ingest journal: 3399 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 3451 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
 
-4941 sources, 27743 KB.
+4941 sources, 27746 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 32 | 282 KB |
-| craft | 1745 | 11113 KB |
+| craft | 1745 | 11114 KB |
 | taste | 95 | 309 KB |
-| studies | 2766 | 14407 KB |
+| studies | 2766 | 14408 KB |
 | review-bar | 242 | 1215 KB |
 | order-steps | 61 | 418 KB |
 
@@ -45,7 +47,7 @@ Ingest journal: 3399 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 ## Common knowledge copied into it
 
 1795 sources (10642 KB) are common to every service and copied into this one;
-2384 (12483 KB) are shared with some services; 762 (4619 KB) are this
+2384 (12483 KB) are shared with some services; 762 (4621 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -65,7 +67,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 473 KB | 121031 |
+| make | 473 KB | 121034 |
 | review | 292 KB | 74647 |
 | plan | 256 KB | 65537 |
 | study | 610 KB | 156176 |
@@ -100,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 407689 | 101922 |
+| stable door prefix (cached) | 407737 | 101934 |
 | pack list after it | 462 | 116 |
 
 By size, 93.7 per cent of a call is the stable prefix, which a warm call reads

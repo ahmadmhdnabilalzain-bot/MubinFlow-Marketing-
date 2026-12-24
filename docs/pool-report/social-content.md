@@ -35,7 +35,7 @@ Ingest journal: 703 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | craft | 1614 | 10374 KB |
 | taste | 77 | 230 KB |
 | studies | 2528 | 12678 KB |
-| review-bar | 237 | 1202 KB |
+| review-bar | 237 | 1203 KB |
 | order-steps | 50 | 369 KB |
 
 - rules: Ban lists, standards and owner rules binding every output

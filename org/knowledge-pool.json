@@ -617,7 +617,7 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14752501
+   "bytes": 14753605
   },
   "logo-and-identity/studies": {
    "files": 2261,
@@ -633,31 +633,31 @@
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11379994
+   "bytes": 11381041
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6257784
+   "bytes": 6257860
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10622770
+   "bytes": 10622846
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6698069
+   "bytes": 6698145
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11218359
+   "bytes": 11218435
   },
   "ugc-photo-video/craft": {
    "files": 1513,
-   "bytes": 10272810
+   "bytes": 10272886
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 427827
+   "bytes": 427875
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -705,27 +705,27 @@
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1243810
+   "bytes": 1244006
   },
   "logo-and-identity/review-bar": {
    "files": 208,
-   "bytes": 1128065
+   "bytes": 1128091
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1231340
+   "bytes": 1231385
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1174568
+   "bytes": 1174613
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1278357
+   "bytes": 1278402
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1204175
+   "bytes": 1204220
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -19817,9 +19817,9 @@
      "service-costs-2.md": [
       "Service costs, part 2",
       "Sections 4 to 6b of [service costs](service-cos...",
-      "554fe8f6b42b0412",
+      "8582e199d792738b",
       "craft",
-      8387
+      8463
      ],
      "service-costs.md": [
       "Service costs, full scope, dearest model",
@@ -37240,9 +37240,9 @@
      "website-sheet.md": [
       "Website sheet: score before a verdict",
       "Use for any website, landing page or app interf...",
-      "6574e661e0f41b01",
+      "a81d4ccc54eaf330",
       "review-bar",
-      3033
+      3031
      ]
     },
     "examples": {
@@ -37517,9 +37517,9 @@
      "the-critique.md": [
       "The critique: the eye first, the meters second",
       "Read before judging any finished piece a person...",
-      "c5d80269671a7105",
+      "febf620162acee1e",
       "review-bar",
-      8324
+      8322
      ],
      "voice-and-likeness-stop.md": [
       "A voice or face that stands for a real person:...",
@@ -37793,7 +37793,7 @@
      "critique-rendered-work.md": [
       "Playbook: critique rendered work",
       "A finished piece a person will look at arrives...",
-      "c01e7c35e4465ec9",
+      "8e3aad3e8ce1ad2b",
       "review-bar",
       5767
      ],
@@ -37828,16 +37828,16 @@
      "review-a-page-film.md": [
       "Playbook: judge a film of a page",
       "Verified: 2026-12-16",
-      "478875eab7351dc4",
+      "ded512aa279998b5",
       "review-bar",
-      6962
+      6960
      ],
      "review-a-website.md": [
       "Review a website against the minimum standard",
       "Read when a landing page, site or app interface...",
-      "049ef572e26bd531",
+      "a96ffdf6efa67478",
       "review-bar",
-      4752
+      4771
      ],
      "review-cinema-frames.md": [
       "Playbook: review a film for the big screen, fra...",
@@ -37943,9 +37943,9 @@
     "tools.md": [
      "Tools the Quality Reviewer uses",
      "Verified: 2026-12-06. Features, limits and pric...",
-     "a28b612662f89999",
+     "57692f8e4d37bb74",
      "review-bar",
-     7357
+     7389
     ],
     "uae.md": [
      "The UAE angle for the Quality Reviewer",
@@ -44548,9 +44548,9 @@
     "SKILL.md": [
      "Web Developer",
      "You design and build client websites, landing p...",
-     "3f86d3c2de087aaa",
+     "41d82b652b8b7f55",
      "order-steps",
-     15161
+     15199
     ],
     "checklists": {
      "anti-patterns-2.md": [
@@ -44577,9 +44577,9 @@
      "design-review.md": [
       "Design review checklist",
       "Run on rendered work only: a hero, a staging pa...",
-      "c239035c63705371",
+      "28feb551807f820d",
       "review-bar",
-      5736
+      5812
      ],
      "master-guide-2.md": [
       "Moved",
@@ -44612,9 +44612,9 @@
      "pre-handoff.md": [
       "Pre-handoff checklist",
       "Run before sending a build to the operations-ma...",
-      "3fb11e727fb34f77",
+      "b32eea6a387e6a5c",
       "review-bar",
-      8169
+      8244
      ],
      "premium-brand-site.md": [
       "Moved",
@@ -44805,9 +44805,9 @@
      "cro-page-design.md": [
       "Conversion-focused page design",
       "Use when a page must produce sign-ups, leads or...",
-      "56139e577c60da14",
+      "0fa83c58a3b77a39",
       "craft",
-      12404
+      12479
      ],
      "delivery-pipeline-policy.md": [
       "Delivery pipeline policy: secrets, environments...",
@@ -44896,9 +44896,9 @@
      "never-ship-may-bend.md": [
       "Never ship, and may bend for a reason",
       "Use after something has been made: on a rendere...",
-      "a08cb4e5955b94df",
+      "dd6b266e48c93e3c",
       "craft",
-      11119
+      11167
      ],
      "open-motion-stack.md": [
       "The open motion stack: which tool, when",
@@ -44910,9 +44910,9 @@
      "page-patterns-from-teardown.md": [
       "Page patterns from the teardowns: layout and ty...",
       "Use when a design asks for the layout moves see...",
-      "ed6c529aabaff1e5",
+      "93c8c9af491cb939",
       "craft",
-      6477
+      6549
      ],
      "performance-budget.md": [
       "Performance budget",
@@ -44945,9 +44945,9 @@
      "responsive-layout.md": [
       "Responsive and adaptive layout",
       "Use when designing or reviewing layouts across...",
-      "de951a6f2501ffbc",
+      "bb8ba3c25cd053e6",
       "craft",
-      9761
+      9849
      ],
      "scene-craft-techniques.md": [
       "Live scene craft: the techniques behind award-l...",
@@ -45001,9 +45001,9 @@
      "studied-sites.md": [
       "The studied sites: which to open, and the ten p...",
       "Use at the start of any site or landing page, t...",
-      "6ce6d3115a24f70c",
+      "69b30b7033f043ca",
       "craft",
-      10872
+      10948
      ],
      "style-materials.md": [
       "A style is its materials",
@@ -45167,7 +45167,7 @@
       "3d-scroll-scene.md": [
        "Scroll-driven scene: native scroll plus our own...",
        "Verified: 2026-12-14",
-       "1ffc2c2e9660d574",
+       "d05a2aee481094a4",
        "studies",
        2467
       ],
@@ -45202,9 +45202,9 @@
       "cap-aiux.md": [
        "AI UX: streaming assistant, generative UI, voice",
        "Verified: 2026-12-14",
-       "b780e2df766ef18a",
+       "16fd58aa180981df",
        "studies",
-       13114
+       13190
       ],
       "cap-blender-export.md": [
        "Load a supplied product model on the web",
@@ -45251,58 +45251,58 @@
       "cap-gpgpu-field.md": [
        "Instanced field: 10k+ lit objects with a spring...",
        "Verified: 2026-12-14",
-       "95259fcde1e81850",
+       "daa05ce582cd49f8",
        "studies",
-       6018
+       6092
       ],
       "cap-gpgpu.md": [
        "GPU particles: FBO state, curl noise, morph tar...",
        "Verified: 2026-12-14",
-       "4feda01c19d184f0",
+       "254a4616f8c39521",
        "studies",
-       8143
+       8216
       ],
       "cap-imagery.md": [
        "Art-directed imagery: generated photographs, gr...",
        "Verified: 2026-12-14. Starter: `templates/image...",
-       "ea34572637a3bf9f",
+       "4964e5286d97437a",
        "studies",
-       7989
+       7973
       ],
       "cap-kinetic.md": [
        "Kinetic type and page transitions",
        "Verified: 2026-12-14",
-       "6e3a7e16f6ae69d2",
+       "be0dfb8c7978f112",
        "studies",
-       9472
+       9542
       ],
       "cap-layoutsys.md": [
        "Immersive hero: glass letter, big type, scroll...",
        "Verified: 2026-12-14",
-       "ffc4632ed68fa60b",
+       "406347f4f95642ab",
        "studies",
-       8221
+       8295
       ],
       "cap-micro.md": [
        "Purposeful microinteractions",
        "Verified: 2026-12-14",
-       "7068941582bd4c8c",
+       "978e4a274b80b86e",
        "studies",
-       12050
+       12131
       ],
       "cap-perf.md": [
        "Performance and loading choreography for a heav...",
        "Verified: 2026-12-14",
-       "ff6667f0ec16ceea",
+       "c5b2fa67d375ea3d",
        "studies",
-       9877
+       9950
       ],
       "cap-physics.md": [
        "Physics and tactile interaction: Rapier pile, p...",
        "Verified: 2026-12-14",
-       "61acded2e67f1bb4",
+       "7967f6c7a6979f8a",
        "studies",
-       13891
+       13965
       ],
       "cap-scrollseq-webcodecs.md": [
        "Scroll-scrubbed video with WebCodecs: exact fra...",
@@ -45314,16 +45314,16 @@
       "cap-scrollseq.md": [
        "Scroll sequence: pre-rendered frames or video u...",
        "Verified: 2026-12-14",
-       "a6b6af350da50567",
+       "b6e6403cad754469",
        "studies",
-       9262
+       9339
       ],
       "cap-shaders.md": [
        "Custom GLSL shaders: gradient, liquid, fluid, g...",
        "Verified: 2026-12-14",
-       "699a296a302005e0",
+       "5b30cf6701c07afa",
        "studies",
-       10572
+       10648
       ],
       "cap-transitions-routers.md": [
        "Page transitions: code patterns for the four ro...",
@@ -45335,9 +45335,9 @@
       "cap-transitions.md": [
        "Page transitions: one world, the camera travels",
        "Verified: 2026-12-14",
-       "9ca369066ada45f8",
+       "cec36b1c922f0f31",
        "studies",
-       7758
+       7831
       ],
       "css-anchor-positioning.md": [
        "Anchor positioning: tooltips, menus and mega-na...",
@@ -45377,7 +45377,7 @@
       "layout-bidi.md": [
        "Bidi and RTL: Latin names inside Arabic",
        "Verified: 2026-12-14",
-       "f5cb6abf41e26850",
+       "c1e85e3343baa38c",
        "studies",
        2518
       ],
@@ -45391,7 +45391,7 @@
       "layout-phone.md": [
        "Phone: recompose each beat at 375",
        "Verified: 2026-12-14",
-       "2a1b6e7d7c791171",
+       "59d6ac7d93149c3a",
        "studies",
        2360
       ],
@@ -45440,16 +45440,16 @@
       "review-loop.md": [
        "The review loop: films, references, critique, fix",
        "Verified: 2026-12-15",
-       "6407ae2bc91b454e",
+       "e15932cbdc34365d",
        "studies",
-       6519
+       6595
       ],
       "spatial-starter.md": [
        "Spatial starter: where every visual web build b...",
        "Verified: 2026-12-14",
-       "009ebb3b93f2a632",
+       "ba065533929da0c6",
        "studies",
-       4966
+       5043
       ],
       "study-set-3d.md": [
        "Study set: shader, 3D, sound and engine sites",
@@ -45533,9 +45533,9 @@
       "engineering-build-to-handoff.md": [
        "Playbook: engineering build, brief to hand-in",
        "Verified: 2026-12-13",
-       "8f964face01b0de4",
+       "1528c5b0a3a559b5",
        "studies",
-       8385
+       8458
       ],
       "file-upload.md": [
        "File upload: formats, limits, checks, storage",
@@ -45603,16 +45603,16 @@
       "shopify-liquid-hydrogen.md": [
        "Shopify themes in code: Liquid, sections, Hydrogen",
        "Verified: 2026-12-13 (Shopify developer documen...",
-       "a5de01f2bdba34d7",
+       "ae6ee28702634b38",
        "studies",
-       6830
+       6900
       ],
       "testing-and-ci.md": [
        "Testing and CI for sites",
        "Verified: 2026-12-13 and again 2026-12-14 (Play...",
-       "3efc0a6244887f28",
+       "a05a5874ed514b2f",
        "studies",
-       7617
+       7689
       ],
       "typescript-for-sites.md": [
        "TypeScript for client sites",
@@ -46259,16 +46259,16 @@
       "site-check.md": [
        "`site_check`: the mechanical checks",
        "Verified: 2026-12-15 against the contract, the...",
-       "c8d046b3e9e0a6ed",
+       "c114366d665a7759",
        "studies",
-       4549
+       4407
       ],
       "site-look.md": [
        "`site_look`: see one page, with measured facts",
        "Verified: 2026-12-15 against the contract and t...",
-       "29cef73eacc7a409",
+       "960e80ef616843af",
        "studies",
-       2782
+       2800
       ],
       "site-speed.md": [
        "`site_speed`: the speed test of one page",
@@ -46294,9 +46294,9 @@
       "web-capture.md": [
        "`web_capture`: pictures of an allowed page",
        "Verified: 2026-12-15 against the contract and t...",
-       "2b8c683b47b96fff",
+       "f1c3689be8f4d6ad",
        "studies",
-       2207
+       2209
       ],
       "web-read.md": [
        "`web_read`: a public page as text",
@@ -46466,9 +46466,9 @@
       "playbook-story-scroll.md": [
        "Playbook: a story-scroll landing page",
        "Use when a client wants a landing page that tel...",
-       "d78821e6abd05b51",
+       "c7db07bbc436a9f2",
        "studies",
-       7044
+       7097
       ],
       "repos-w2.md": [
        "Open-source libraries for motion, scroll and tr...",
@@ -46653,16 +46653,16 @@
      "bilingual-rtl-pages.md": [
       "Playbook: bilingual and right-to-left pages",
       "Decision rule: set `dir` in the HTML, write log...",
-      "43a0eb23c99e0cdb",
+      "a4346fb5b04ed613",
       "craft",
-      11191
+      11265
      ],
      "brief-to-build.md": [
       "Playbook: from a short brief to a finished site",
       "Map: read the brief and discovery sheet, 24; th...",
-      "982956538c0c7ead",
+      "b37af09a32a3b41a",
       "order-steps",
-      13102
+      13112
      ],
      "core-web-vitals.md": [
       "Playbook: improve Core Web Vitals",
@@ -46686,18 +46686,18 @@
       6892
      ],
      "eight-widths.md": [
-      "Playbook: render and look at eight widths",
+      "Playbook: render and look at every width of the...",
       "and handed on; or any change to layout, type or...",
-      "6f493e3e7b894aff",
+      "89356c45e74c7098",
       "craft",
-      7704
+      7625
      ],
      "first-screen-category-leader.md": [
       "Playbook: the first screen of a category leader",
       "When you need the parts in order, read from \"A...",
-      "25afa6d8ee43d3b6",
+      "65e95562c79735f8",
       "craft",
-      5551
+      5631
      ],
      "forms-crm-whatsapp.md": [
       "Playbook: forms to CRM and WhatsApp",
@@ -46807,9 +46807,9 @@
      "scope-and-estimate.md": [
       "Playbook: scope, estimate and prioritise a web...",
       "Decision rule: estimate in hours as a range, sh...",
-      "f6275a8ee47456a9",
+      "f904ebfb085903b1",
       "craft",
-      9973
+      9984
      ],
      "shopify-store-setup.md": [
       "Playbook: set up and customise a Shopify store",
@@ -46984,9 +46984,9 @@
       "README.md": [
        "Depth starter",
        "A page with two scenes: a camera that travels t...",
-       "ab486b436d2230f3",
+       "9ae2d9490dd45223",
        "craft",
-       875
+       951
       ]
      },
      "cap-gpgpu-starter": {
@@ -47057,9 +47057,9 @@
       "README.md": [
        "Shader hero starter",
        "A full-screen animated colour field behind the...",
-       "6b53d0783fc39487",
+       "90aa2076dd6febc1",
        "craft",
-       2244
+       2317
       ],
       "licence.md": [
        "Licences in this lab",
@@ -47112,9 +47112,9 @@
       "README.md": [
        "Hero starter: a glass letter, big type, a camer...",
        "A full-screen first screen for a studio site: o...",
-       "7f672ee917310c6f",
+       "2f9f5649d1dbbe10",
        "craft",
-       2045
+       2119
       ]
      },
      "imagery-starter": {
@@ -47128,9 +47128,9 @@
       "README.md": [
        "Imagery starter",
        "A Vite page whose image slots grade generated p...",
-       "433ed3bfd56cdc00",
+       "462aa50a6ac0e25a",
        "craft",
-       640
+       717
       ],
       "assets": {
        "generated": {
@@ -47155,9 +47155,9 @@
       "README.md": [
        "Kinetic starter",
        "A one-page studio site built on kinetic type: a...",
-       "79095226a93f2da6",
+       "5b9840cdc4249140",
        "craft",
-       1944
+       2014
       ]
      },
      "landing-page-build.md": [
@@ -47178,9 +47178,9 @@
       "README.md": [
        "Micro-starter",
        "A one-page brand site with purposeful microinte...",
-       "ff0a02c9bb0862a0",
+       "cc1175fb69a06159",
        "craft",
-       1965
+       2035
       ]
      },
      "qa-report.md": [
@@ -47242,9 +47242,9 @@
     "tools.md": [
      "Tools the web developer operates",
      "Verified: 2026-12-14 for Google Analytics, Tag...",
-     "e590a0d81bd24c98",
+     "50563147c8216aaa",
      "craft",
-     13360
+     13368
     ],
     "uae.md": [
      "UAE specifics for the web developer",
@@ -47505,9 +47505,9 @@
     "anti-patterns.md": [
      "The web never list (part 1: Layout, Surface, Im...",
      "Verified: 2026-12-14",
-     "30ad278c57e02f61",
+     "7e9327430f0890bb",
      "craft",
-     9109
+     9187
     ],
     "concept-lessons.md": [
      "Concept lessons",
