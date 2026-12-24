@@ -250,6 +250,11 @@
                           "phone": "tall", "load": "8.4 MB", "first": "",
                           "head": "", "body": ""
                          },
+           "terminal-industries": {
+                                   "theme": "m", "product": 1, "made": "3f",
+                                   "phone": "tall", "load": "4.5 MB",
+                                   "first": "336 ms", "head": "", "body": ""
+                                  },
            "tracing-art": {
                            "theme": "l", "product": 1, "made": "p",
                            "phone": "col", "load": "6.2 MB", "first": "",

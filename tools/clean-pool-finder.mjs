@@ -149,8 +149,7 @@ function countLines(data) {
       do not say).`.replace(/\s+/g, ' '),
     quoted(data, 'load', 'Desktop load, MB'),
     quoted(data, 'first', 'First picture, seconds'),
-    quoted(data, 'head', 'Largest type named, px'),
-    quoted(data, 'body', 'Body or small text named, px'),
+    '- Type sizes: held back while the cases are measured again.',
     `- In no case's sections 4 to 8: ${data.facts.absent.join(', ')}.`,
   ];
 }

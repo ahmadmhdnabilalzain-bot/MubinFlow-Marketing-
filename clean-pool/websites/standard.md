@@ -1,6 +1,6 @@
 # Websites: what the cases share
 
-Numbers from the 53 cases in `cases/`, by `tools/clean-pool-finder.mjs`.
+Numbers from the 54 cases in `cases/`, by `tools/clean-pool-finder.mjs`.
 "timed" was measured on our recordings; "study" was timed earlier and not
 again: the two are never mixed. A * is under a third of the cases: a
 range to know, not a standard. Seconds, lowest, middle, highest.
@@ -10,34 +10,33 @@ range to know, not a standard. Seconds, lowest, middle, highest.
 |---|---|---|---|---|
 | Loader, timed* | 13 | 1.8 igloo-inc | 5 | 31 kpr |
 | Loader, study* | 5 | 2 cartier-watches-and-wonders | 3.7 | 14 artis-milky-way |
-| Page change, timed* | 11 | 0.45 on-energy | 1.35 | 4.5 zentry |
+| Page change, timed* | 12 | 0.45 on-energy | 1.4 | 4.5 zentry |
 | Page change, study* | 3 | 0.6 floema | 2.6 | 4.5 autopilot |
-| Scene change, timed | 36 | 0.2 lightship | 1.85 | 5.5 igloo-inc |
+| Scene change, timed | 37 | 0.2 lightship | 1.9 | 5.5 igloo-inc |
 | Scene change, study* | 3 | 0.5 vibrant-wellness | 1.3 | 1.9 monet-100 |
 | Hover, timed* | 7 | 0.07 lightship | 0.3 | 0.75 pebble |
 | Hover, study* | 12 | 0.1 floema | 0.35 | 1.5 landonorris |
 | Text in, timed | 30 | 0.15 zettajoule | 0.8 | 4 igloo-inc |
 | Text in, study* | 7 | 0.1 zentry | 0.4 | 1.4 star-atlas |
-| Menu, timed* | 13 | 0.2 rivian | 0.43 | 1.8 pendereckis-garden |
+| Menu, timed* | 14 | 0.2 rivian | 0.45 | 1.8 pendereckis-garden |
 | Menu, study* | 9 | 0.25 seed | 0.5 | 1.1 montfort |
 
-- 53 cases. Product or subject on the first screen: 32.
-- Ground: dark 15, light 18, both 20.
-- Live 3D 28, prepared film 28, photographs 24 (a case may hold several).
-- Phone: one column 26, scene recomposed 22, not seen 5.
+- 54 cases. Product or subject on the first screen: 33.
+- Ground: dark 15, light 18, both 21.
+- Live 3D 29, prepared film 29, photographs 24 (a case may hold several).
+- Phone: one column 26, scene recomposed 23, not seen 5.
 - One idea to a screen, said outright: 12 (the rest do not say).
-- Desktop load, MB, 44 cases: 0.7 (forge-automotive), 8.2, 59
+- Desktop load, MB, 45 cases: 0.7 (forge-automotive), 8, 59
   (cartier-watches-and-wonders).
-- First picture, seconds, 24 cases: 0.17 (autopilot), 0.6, 8.8 (hanwha-ocean).
-- Largest type named, px, 22 cases: 30 (montfort), 80, 464 (bennos-light).
-- Body or small text named, px, 11 cases: 13 (hubtown), 18, 24 (on-energy).
+- First picture, seconds, 25 cases: 0.17 (autopilot), 0.6, 8.8 (hanwha-ocean).
+- Type sizes: held back while the cases are measured again.
 - In no case's sections 4 to 8: testimonial, logo wall, price tier, sparkle,
   purple gradient, stock photo, pop-up, drop shadow.
 <!-- end computed -->
 
 ## What this means
 - A scene change takes about 2 s and text comes in under 1 s. Those two,
-  with the product early (32 of 53), are what the cases truly share.
+  with the product early (33 of 54), are what the cases truly share.
 - Loaders, page changes, hover and menus are timed in too few cases to set
   a number: take the case nearest your job.
 - One idea to a screen is said outright by under a third: a good habit,

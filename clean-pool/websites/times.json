@@ -178,6 +178,10 @@
                 "text": ["Title sharpens", "Scene words"],
                 "menu": ["Menu disc"]
                },
+ "terminal-industries": {
+                         "page": ["Page change"], "scene": ["Fast rewind"],
+                         "menu": ["Menu panel"]
+                        },
  "tracing-art": {
                  "loader": ["Wordmark"], "scene": ["Rings regroup"],
                  "text": ["Sentence change"]

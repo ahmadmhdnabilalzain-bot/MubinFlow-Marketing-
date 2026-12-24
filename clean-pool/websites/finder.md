@@ -39,6 +39,7 @@ A case is borrowed for how it works, never copied (B2).
 | Defence or hardware | anduril, zettajoule, general-fusion | large, dark |
 | Software for businesses | kriss-ai, google-cloud-healthcare | rooms, steps |
 |  | hubtown |  |
+|  | terminal-industries |  |
 | Finance or investment | montfort, autopilot, everswap | one journey |
 | Group of companies | igloo-inc, montfort, hubtown | one world for all |
 | Web3 or crypto | zentry, everswap, kpr | brand as a world |
@@ -60,7 +61,8 @@ A case is borrowed for how it works, never copied (B2).
 | Law firm or consultancy | montfort, hubtown | none close: by scale and calm |
 | Gym or fitness studio | landonorris, lightship | none close: a person |
 | Travel or desert tours | explore-primland, casa-momo | none close: place |
-| Shipping and logistics | montfort, hanwha-ocean | none close: journey |
+| Shipping and logistics | terminal-industries, montfort | yards, journey |
+|  | hanwha-ocean |  |
 | Interior fit-out | floema, casa-momo | none close: material |
 | Shop with many goods | floema, seed | none close: sorting |
 | Home cleaning, repair, AC | m2-clinic, casa-momo | none close: booking |
@@ -145,3 +147,4 @@ Time is the case's own figure; pictures are its sheet numbers.
 | Doors part on the scroll | anduril | follows wheel | 19-24 |
 | Season spreads on a map | explore-primland | about 1.5 s | 21-28 |
 | Camera circles a model at sea | hanwha-ocean | with the hand | 7 |
+| Real place turns into data | terminal-industries | about 80 s of hand | 19-24 |
