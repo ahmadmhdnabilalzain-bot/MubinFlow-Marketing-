@@ -138,6 +138,12 @@ const PAGE = [`<!doctype html>`,
   ...SECTIONS.map(([h, t]) => `<h2>${h}</h2>\n<p>${t}</p>\n<p>${MORE}</p>`),
   `</main><footer>Demo Bakery, Dubai</footer></body></html>`].join("\n");
 
+/** The design seat's recorded answer to which depth the site carries
+ * (5bb): live 3D, which its design unit then asks the build for. */
+const RICH = JSON.stringify({ routes: [{ kind: "live-3d",
+  why: "warm light behind the cakes answers the visitor's cursor" }],
+  references: ["https://example.com/"] });
+
 /** What a tick threw while the walk went on, kept for the story. */
 export const thrown: string[] = [];
 /** What the flow's own `step` and `build` refused: none now (WL-5). */
@@ -169,7 +175,8 @@ export function websiteSeams(card?: { order(): string;
     ask: stepAsk(async (r: { system: string; unit?: string;
       task: string }) => (r.unit ? designSaid({ unit: r.unit, task: r.task,
       model: "claude-sonnet-5-6" }) : {
-        text: /Web Developer/.test(r.system) ? PAGE : "a prompt",
+        text: /"routes"/.test(r.task) ? RICH
+          : /Web Developer/.test(r.system) ? PAGE : "a prompt",
         costUsd: 0, model: "claude-sonnet-5-6" })),
     clip: async () => [],
     image: async () => ({ png, costUsd: 0 }) };
