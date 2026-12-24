@@ -65,3 +65,9 @@ test('the client\'s filed line is not judged by our copy rules', () => {
   assert.deepEqual(copyFaults({ english: filed }, F), []);
   assert.ok(copyFaults({ heading: 'AI first' }, F).length > 0);
 });
+
+test('approvals that are the product\'s own work are not its line', () => {
+  const faults = productFaults(F, 'Marketing', 'Drawings are approved in '
+    + 'one register. Authority approvals are tracked. You approve it.');
+  assert.deepEqual(faults, []);
+});

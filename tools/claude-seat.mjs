@@ -131,9 +131,10 @@ async function generated(a, system, task, d = {}) {
 
 /** Why a seat's draft may not be shown, or null. A reply is client-
  * facing: it must keep the owner terms (tools/lib/owner-terms-gate.mjs). */
-export function draftRefusal(work, text) {
+export function draftRefusal(work, text, given = []) {
   if (work !== "reply") return null;
-  try { gateClientText(text, "reply"); return null; } catch (e) {
+  // what the call was given is where the client's own sums are (5ca)
+  try { gateClientText(text, "reply", given); return null; } catch (e) {
     if (e instanceof OwnerTermsRefusal) return e.message;
     throw e;
   }
@@ -142,7 +143,9 @@ export function draftRefusal(work, text) {
 /** Writes a draft to `--out`; a refused draft is never written: the
  * out file is removed and only the refusal is kept beside it. */
 export function showDraft(a, text) {
-  const why = draftRefusal(a.work, text);
+  const given = a.task && fs.existsSync(a.task)
+    ? [fs.readFileSync(a.task, "utf8")] : [];
+  const why = draftRefusal(a.work, text, given);
   if (!why) { fs.writeFileSync(a.out, text); return; }
   fs.rmSync(a.out, { force: true });
   fs.writeFileSync(`${a.out}.refused.txt`, `${why}\n`);

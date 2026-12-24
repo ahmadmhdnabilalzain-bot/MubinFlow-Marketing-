@@ -24,11 +24,11 @@ Ingest journal: 300 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## What it includes
 
-2102 sources, 12690 KB.
+2103 sources, 12691 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 26 | 205 KB |
+| rules | 27 | 206 KB |
 | craft | 944 | 6409 KB |
 | taste | 41 | 131 KB |
 | studies | 814 | 4383 KB |
@@ -44,7 +44,7 @@ Ingest journal: 300 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1792 sources (10640 KB) are common to every service and copied into this one;
+1793 sources (10641 KB) are common to every service and copied into this one;
 215 (1357 KB) are shared with some services; 95 (707 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
@@ -55,7 +55,7 @@ own.
 
 ## How an agent uses it
 
-The door: every call of the service carries 29 rule and order-step files
+The door: every call of the service carries 30 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
 Rule cards: 186 cards of 122 owner rules (17539 characters) bind this service;
@@ -65,11 +65,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 302 KB | 77311 |
-| review | 217 KB | 55669 |
-| plan | 181 KB | 46319 |
-| study | 286 KB | 73273 |
-| all | 178 KB | 45634 |
+| make | 303 KB | 77474 |
+| review | 218 KB | 55832 |
+| plan | 182 KB | 46482 |
+| study | 287 KB | 73436 |
+| all | 179 KB | 45796 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 279521 | 69880 |
+| stable door prefix (cached) | 280211 | 70053 |
 | pack list after it | 462 | 116 |
 
 By size, 91.1 per cent of a call is the stable prefix, which a warm call reads

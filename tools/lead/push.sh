@@ -1,0 +1,23 @@
+#!/bin/bash
+# push.sh: pushes the lead's branch only when the quick checks pass, so a
+# file that is not in the pool's map never reaches GitHub's run.
+# The checks run side by side; one that fails is named, nothing is pushed.
+cd "$(dirname "$0")/../.." || exit 1
+T=$(mktemp -d)
+run() { "${@:2}" >"$T/$1.log" 2>&1; echo $? >"$T/$1.code"; }
+run pool npm run -s pool:chk &
+run lines node tools/check-lines.mjs &
+run names node tools/check-names.mjs &
+run weak node tools/weak-tests.mjs &
+wait
+bad=0
+for f in "$T"/*.code; do
+  [ "$(cat "$f")" = 0 ] && continue
+  bad=1
+  echo "REFUSED: $(basename "$f" .code)"
+  tail -5 "${f%.code}.log"
+done
+rm -rf "$T"
+[ $bad = 1 ] && exit 1
+[ -n "$(git status --porcelain)" ] && { echo "REFUSED: not committed"; exit 1; }
+git push -q origin HEAD && git status -sb | head -1
