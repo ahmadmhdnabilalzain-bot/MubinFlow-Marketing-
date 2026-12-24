@@ -84,16 +84,13 @@ const facts2text = (card, b) => `## The card\n${['idea', 'firstScreen',
     + 'picture whatever in it is about the picture; the idea, headline and '
     + 'lead stay.' : ''}`;
 
-const guides = () => guideText().map((g) => `## Guide ${g.file}\n${g.text}`)
-  .join('\n\n');
-
 /** The writer's task; `fix`: faults of the last prompt or picture. */
-export const writeTask = (card, b, fix = []) => `${guides()}\n\n${
+export const writeTask = (card, b, fix = []) => `${
   facts2text(card, b)}\n\n## How\n${HOW}${fix.length ? `\n\nCorrect exactly `
   + `these faults of the last attempt: ${fix.join('; ')}.` : ''}\n\n`
   + `Answer JSON only: ${shape(b)}`;
 
-export const reviewTask = (card, b, draft) => `${guides()}\n\n${
+export const reviewTask = (card, b, draft) => `${
   facts2text(card, b)}\n\n## How\n${HOW}\n\n## The draft\n${
   JSON.stringify(draft)}\n\n${STRIKE}\nRead the draft against the guides and `
   + 'the card. '
@@ -161,6 +158,7 @@ export function recordFaults(record, prompt) {
 /** One recorded call of the writer; its answer is kept as it came. */
 async function call(card, b, d, prompting, task, files) {
   const r = await d.ask({ model: writerModel(), system: SYSTEM, task, files,
+    guides: GUIDES,
     step: prompting === 'review' ? 'review' : 'preview-prompt', prompting,
     card: card.id, brief: b });
   d.cost(r.costUsd ?? 0);

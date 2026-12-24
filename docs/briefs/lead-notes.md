@@ -701,3 +701,10 @@ outfits; then film. Modest dress stays.
 - Archive a finished session in the same turn its branch is joined: a
   finished one shows to the owner as waiting for input.
 - A worker closes on the tests of its own files; GitHub runs the whole.
+
+## 24 December, 11:15Z
+
+- When the owner stops a call, check with `list_sessions` whether any of it
+  went through before saying what runs; then wait for a yes, do not resend.
+- Before telling the owner a mend is permanent, name the roads it covers,
+  the ones it does not, and the test that fails if the gap returns.

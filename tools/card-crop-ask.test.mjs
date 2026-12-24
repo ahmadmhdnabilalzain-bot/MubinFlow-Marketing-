@@ -2,7 +2,7 @@
 // reading strikes lettering from drawn props (LEDGER 4yh).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { briefOf, promptFaults, reviewTask, standInWriter, writePrompt,
+import { briefOf, GUIDES, promptFaults, reviewTask, standInWriter, writePrompt,
   writeTask } from './lib/card-prompt-write.mjs';
 
 const card = { id: 'card-p-4', headline: 'Work in one place',
@@ -56,4 +56,15 @@ test('the fault names the box, and the writer is told the limits', () => {
 test('the second reading strikes lettering from drawn props', () => {
   assert.match(reviewTask(card, b, {}),
     /Strike every callout, dimension and note/);
+});
+
+test('every writer call asks for the guides in the cached system', async () => {
+  const w = writer('marketing-results');
+  const seen = [];
+  await writePrompt(card, b, { ...w.d, ask: (q) => {
+    seen.push(q.guides);
+    return w.d.ask(q);
+  } }, []);
+  assert.equal(seen.length, 3);
+  for (const g of seen) assert.deepEqual(g, GUIDES);
 });

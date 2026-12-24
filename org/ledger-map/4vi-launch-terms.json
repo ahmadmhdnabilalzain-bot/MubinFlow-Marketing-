@@ -1576,5 +1576,14 @@
    "tools/lib/card-preview.mjs"
   ],
   "why": "the prompt step is being built; the five are made again after it"
+ },
+ {
+  "id": "5br",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "tools/lib/cards-run.mjs"
+  ],
+  "why": "code still drops a card by a word; the reader is not built"
  }
 ]
