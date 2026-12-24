@@ -71,8 +71,8 @@ async function one({ client, kept }: Filed) {
   const t0 = Date.now();
   const side = newSpend();
   const judges = newSpend();
-  const { interview, stats, notices } = todaysInterview(cfg, client,
-    a.watch!);
+  const { interview, stats, notices, watchMs } = todaysInterview(cfg,
+    client, a.watch!);
   const record = await converse({ ask, playerModel: PLAYER_MODEL,
     spend: side, client, interview });
   const { reading, stranger } = await judge(ask, JUDGE_MODEL, judges,
@@ -80,7 +80,7 @@ async function one({ client, kept }: Filed) {
   const score = Object.values(reading.marks).reduce((x, y) => x + y, 0);
   const pass = conversationPass({ ending: record.ending, score,
     guesses: stranger.guesses });
-  const spend = { interview: stats.perCall, client: side, judges,
+  const spend = { interview: stats.perCall, client: side, judges, watchMs,
     seconds: Math.round((Date.now() - t0) / 1000) };
   save(path.join(DIR, `${client.id}.json`), { record, reading, stranger,
     notices, spend });

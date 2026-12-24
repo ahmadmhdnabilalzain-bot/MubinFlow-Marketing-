@@ -3,7 +3,7 @@
 import { marketingChatKey, type MarketingIntakeService }
   from "@payroll/contract";
 import {
-  marketingIntakeChat, marketingMemoryHost,
+  marketingIntakeChat, marketingIntakeRelease, marketingMemoryHost,
   type MarketingSocialAnswers, type MarketingWatchNotice,
 } from "@payroll/marketing/marketing";
 import {
@@ -21,13 +21,22 @@ export function todaysInterview(cfg: IntakeAgentsConfig,
   const host = marketingMemoryHost({ start: new Date().toISOString() });
   const social = new Map<string, MarketingSocialAnswers>();
   const notices: MarketingWatchNotice[] = [];
+  // how long each reading of the watch took
+  const watchMs: number[] = [];
+  const read = runnerIntakeWatch(cfg, stats);
+  const timed: typeof read = async (i) => {
+    const t0 = Date.now();
+    try { return await read(i); } finally { watchMs.push(Date.now() - t0); }
+  };
   const chat = marketingIntakeChat({ ports: host.ports,
     agent: runnerIntakeAgent(cfg, stats),
     reviewer: runnerIntakeReviewer(cfg, stats),
+    release: marketingIntakeRelease({ kindOf: () => "practice",
+      problems: async () => [] }),
     reader: createIntakeReader({ see: sdkSee(cfg.model) }).reader,
     social: { read: async (_c, o) => social.get(o),
       write: async (_c, o, a) => { social.set(o, a); return { ok: true }; } },
-    ...(watched ? { watch: { read: runnerIntakeWatch(cfg, stats),
+    ...(watched ? { watch: { read: timed,
       notify: async (n: MarketingWatchNotice) => { notices.push(n); } } }
       : {}) });
   const service = client.service as MarketingIntakeService;
@@ -62,5 +71,5 @@ export function todaysInterview(cfg: IntakeAgentsConfig,
         assetsMissing: s.assetsMissing, social: social.get(s.order) } };
     },
   };
-  return { interview, stats, notices };
+  return { interview, stats, notices, watchMs };
 }
