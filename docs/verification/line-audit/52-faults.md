@@ -90,3 +90,43 @@
   partner; now a recording Hessa makes, or text (no calls).
 - `evals/compliance/scenarios-w3.md` line 17: a chat platform "the agency
   proposes"; now a vendor's (we sell no platforms).
+- `evals/compositor/d12-questions-2.md` line 183: a director or account
+  manager "runs the room" with a client; now no meeting, written notes.
+- `evals/compositor/d12-questions-3.md` line 93: face repair is "a person's
+  task"; now a new take or the client's footage (no person works a shot).
+- `evals/compositor/d35-questions.md` line 94: matte held by "hand"; now
+  model or held for check.
+- `evals/compositor/d35-questions.md` line 124: "Hand roto the held frames";
+  now cut or change the shot (no person works a shot).
+- `evals/compositor/h5-questions.md` line 59: "a hand fix at the rim"; now
+  check the rim and hold what fails.
+- `evals/compositor/h5-questions-2.md` line 163: hand over to a Nuke artist;
+  now none is ours.
+- `evals/compositor/m9-questions.md` line 196: "paint by hand"; now cut or
+  change the shot.
+- `evals/compositor/questions-bar.md` line 102: manager attends a client
+  review; now no meeting (4wd).
+- `evals/compositor/rubric.md` line 163: "a person's frame-by-frame warp" as
+  an option; now said to be no tool of ours.
+- `evals/compositor/rubric-bar.md` line 81: "or a retoucher"; removed (no
+  person works on a piece).
+- `evals/compositor/rubric-bar.md` line 110: "cannot attend" with a room
+  script; now no meeting, written note.
+- `evals/compositor/scenarios-bar.md` line 41: "A desk compositor returns";
+  now a matte service.
+- `evals/compositor/scenarios-bar.md` line 57: "done by a freelancer"; now
+  the client's own studio (no freelancer works for us).
+- `evals/compositor/scenarios-bar.md` lines 63-67: a client review at the
+  agency; now written notes (no meetings).
+- `evals/compositor/rubric-stretch.md` line 57: elements licensed "by a
+  person"; removed.
+- `evals/compositor/rubric-stretch.md` line 130: "a physical shoot"; now the
+  client's own footage or decline (we shoot nothing).
+- `evals/compositor/scenarios-stretch.md` line 37: "two people" of desk
+  time; now 120 desk hours.
+- `evals/compositor/scenarios-stretch.md` line 51: "One desk freelancer";
+  now 10 desk hours.
+- Outside this unit: `skills/compositor/playbooks/put-a-product-in-a-scene.md`
+  line 77 "(a person's task)", `playbooks/where-a-cut-out-runs.md` line 89
+  "hand roto of the held frames", `library/h5/qamar-matte-and-clean.md`
+  lines 16, 42, 60, 62, 89 (hand fix, hand roto): no person works a shot.
