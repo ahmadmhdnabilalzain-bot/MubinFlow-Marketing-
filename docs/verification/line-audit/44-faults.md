@@ -66,3 +66,17 @@ Line numbers are those of the text as read.
   account manager asked the customer, and a learner trial was a required
   check; now the client asks, and the agent walks the steps (learner trial
   optional). Why: we contact no one and no step waits for a person.
+- skills/video-production/worked-decisions.md 154-155: "shoot it"; now the
+  client films it. Why: we sell no shoot.
+- skills/video-production/formats-and-trends.md 141-142: compared brands
+  "outside the UAE"; now UAE brands. Why: UAE only.
+- skills/video-production/light.md 146-148: avoid midday all year; now a
+  summer rule, matching light-numbers.md and the same file's choosing list.
+- skills/video-production/performance-creative.md 10-11: planned shoot days
+  as ours; now says shoots are the client's or concepts are generated.
+- skills/video-production/performance-creative.md 61: a "creator voice"
+  customer, which we do not sell; now the client's own customer.
+- skills/video-production/performance-creative.md 228: a fatigued concept
+  got a new hook and cover; line 180 says ship a new concept. Aligned.
+- skills/video-production/performance-rights-and-screens.md 117: "a clear
+  UAE register"; now formal Modern Standard Arabic, as line 102 says.
