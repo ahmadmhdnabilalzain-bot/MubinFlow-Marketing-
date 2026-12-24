@@ -1,0 +1,14 @@
+[
+  {
+    "screen": "broker-home",
+    "matches": true,
+    "badShare": 0,
+    "blocks": 1281
+  },
+  {
+    "screen": "marketing-approvals",
+    "matches": true,
+    "badShare": 0,
+    "blocks": 182
+  }
+]

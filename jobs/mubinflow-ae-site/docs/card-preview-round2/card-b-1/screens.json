@@ -1,0 +1,14 @@
+[
+  {
+    "screen": "broker-home",
+    "matches": true,
+    "badShare": 0,
+    "blocks": 1441
+  },
+  {
+    "screen": "marketing-dashboard",
+    "matches": true,
+    "badShare": 0,
+    "blocks": 1394
+  }
+]
