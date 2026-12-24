@@ -42,6 +42,9 @@ colour fields, gradients, wipes and bars of real figures may be code.
 
 ## Retro neon
 
+**Study only: a neon look is banned (4sd) and is never offered.** Take the
+timing and the finish; the lettering is lit quietly, with no tube glow.
+
 - Fits: a gaming lounge, a car wash, a nostalgia night, a fitness
   class. Not for: banking, health or family services. [judgment]
 - Recognised by: a grid running to the horizon, a striped sun, chrome

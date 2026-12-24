@@ -51,9 +51,10 @@ File: `queues-and-limits.md`
 What route does an Arabic spoken line take?
 
 Expected answer: Route A: a voice asset made first and accepted by transcript,
-then a front-facing still, a silent clip from it, and Lipsync Studio on the
-clip and the voice (duration-mismatch mode cut-off or silence) [S23]; the
-maker's guide shows no Arabic dialogue examples [S7].
+then a front-facing still, a silent clip from it, and the voice laid in the
+edit with the mouth out of frame or closed on the cut; no lip-sync tool
+moves a mouth on a finished clip. The maker's guide shows no Arabic
+dialogue examples [S7].
 File: `speech-to-camera.md`
 
 ### Q16

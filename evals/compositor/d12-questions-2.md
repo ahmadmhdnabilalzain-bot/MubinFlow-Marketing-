@@ -39,8 +39,8 @@ platform tail; the shot is held. File: `frameworks/licensed-element-log.md`.
 Brief: a spark plate is needed tonight. Free web clip, stock licence or vendor
 simulation? Why not the others?
 
-Expected answer: Stock or vendor, with the licence read for media and term. A
-free web clip has no provable right and is never used. File:
+Expected answer: A simulation made in Blender, or a generated plate the plan
+holds. No stock clip is bought, and a free web clip is never used. File:
 `frameworks/licensed-element-log.md`.
 
 ### CD25 (core)
