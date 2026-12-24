@@ -105,7 +105,7 @@ async function makeShot({ s, film, start, speaker, voice, guest, plate,
   if (t.faults.length) throw new Error(t.faults.join('; '));
   if (s.bound) call = boundCall({ s, call, plate, speaker });
   count?.(`shot ${s.id}`, shotUsd(s.model ?? 'happy_wan', s.seconds,
-    call.video));
+    call.video, film.size));
   const got = await d.shot({ fn: s.fn, seconds: s.seconds, shot: s.id,
     ...(s.model ? { model: s.model } : {}), size: film.size, ...call,
     ...(s.spoken ? { audio: voice.bytes } : {}) });
