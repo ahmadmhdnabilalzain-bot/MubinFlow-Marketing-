@@ -134,15 +134,6 @@ Client approval: always. Release: yes, by client.
 Screen: plan.
 Needs: marketing-strategy, measurement-plan, access-checklist.
 
-#### `email-campaign`
-Service: email-and-messaging. Cadence: per-campaign.
-Client approval: unless-standing, waived by approved-message-flow. Release: yes,
-by client.
-Screen: queue, with the action it feeds.
-Needs: marketing-strategy, measurement-plan, lifecycle-map, usage-report,
-copy-deliverable (email-carries-copy), design-deliverable
-(email-carries-designs), arabic-brand-sheet (piece-carries-arabic).
-
 #### `lifecycle-report`
 Service: email-and-messaging. Cadence: monthly.
 Client approval: none. Release: no.
@@ -282,3 +273,15 @@ Service: website. Cadence: once.
 Client approval: always. Release: yes, by client.
 Screen: queue, with the action it feeds.
 Needs: website-build, qa-report, usage-report.
+
+#### `proposal`
+Service: agency-only. Cadence: once.
+Client approval: always. Release: yes, by client.
+Screen: not in the product.
+Needs: cost-model.
+
+#### `proposal-draft`
+Service: agency-only. Cadence: once.
+Client approval: none. Release: no.
+Screen: not in the product.
+Needs: none.

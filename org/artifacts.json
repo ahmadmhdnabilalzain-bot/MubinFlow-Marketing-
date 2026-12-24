@@ -1181,7 +1181,7 @@
       "id": "email-campaign",
       "name": "Email or WhatsApp campaign build sheet",
       "stage": "execution",
-      "inProduct": true,
+      "inProduct": false,
       "producer": "crm-email-specialist",
       "consumers": [
         "marketing-analyst"
