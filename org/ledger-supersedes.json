@@ -1610,6 +1610,15 @@
     "AED 8,000"
    ],
    "why": "no price is set until the builds are done"
+  },
+  "5cf": {
+   "by": [
+    "5cl"
+   ],
+   "gone": [
+    "as a whole, later"
+   ],
+   "why": "the app look comes after the audit and before the website"
   }
  },
  "noRule": {

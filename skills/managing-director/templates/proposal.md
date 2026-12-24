@@ -22,11 +22,10 @@ pieces only ([pricing playbook](../playbooks/pricing-and-packaging.md)).
   where VAT-registered ("Not known:" when not given)
 - Version: v<n>, <YYYY-MM-DD> issued
 - Author: `managing-director`
-- Status: draft | in review | signed off | released | superseded
+- Status: draft | in review | released | superseded
 - Built from: `client-brief` v<n> if one exists; else discovery notes
 - Client approval: signer's name and role, <YYYY-MM-DD>, where the
   signed copy is kept
-- Sign-off: `account-manager`, <YYYY-MM-DD>
 - Release: who sent it, <YYYY-MM-DD>, level <0 | 1 | 2>; a price or
   contract term is never a standing release
 

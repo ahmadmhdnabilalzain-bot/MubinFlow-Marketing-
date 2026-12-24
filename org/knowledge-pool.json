@@ -824,19 +824,19 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15676683
+   "bytes": 15676641
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11199376
+   "bytes": 11199289
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885329
+   "bytes": 12885242
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13847923
+   "bytes": 13847836
   },
   "website/craft": {
    "files": 1722,
@@ -864,7 +864,7 @@
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431505
+   "bytes": 431359
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433330
+   "bytes": 5433243
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491436
+   "bytes": 4491349
   },
   "social-content/rules": {
    "files": 34,
@@ -971,9 +971,9 @@
   "LEDGER.md": [
    "Project Ledger",
    "The owner's decisions and standing instructions...",
-   "716aaf20742b95f9",
+   "7123623c37ed7251",
    "rules",
-   305425
+   306618
   ],
   "docs": {
    "benchmarks": {
@@ -11075,7 +11075,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "8478f100e808922d",
+     "a62354303a12727b",
      "order-steps",
      32243
     ]
@@ -29749,9 +29749,9 @@
      "draft-tharwa.md": [
       "Proposal draft (`proposal-draft`)",
       "Goal: 25 qualified leads a month (a company wit...",
-      "8c1979973041a985",
+      "c533da5af50a6a33",
       "order-steps",
-      3414
+      3369
      ],
      "field-work-signoff-case.md": [
       "Example: sign-off of a plan with field work (in...",
@@ -29777,9 +29777,9 @@
      "proposal-tharwa-advisory.md": [
       "Proposal (`proposal`)",
       "the client folder",
-      "44ef776b3e97c7f1",
+      "6b353ac4ab35b529",
       "studies",
-      6049
+      6007
      ],
      "scorecard-example.md": [
       "Agency scorecard (`agency-scorecard`)",
@@ -30372,16 +30372,16 @@
      "proposal-draft.md": [
       "Template: proposal draft",
       "Artifact `proposal-draft`. Producer: Managing D...",
-      "e4dc6e2f28c954d7",
+      "07714607d17cd663",
       "order-steps",
-      1949
+      1905
      ],
      "proposal.md": [
       "Template: proposal",
       "Artifact `proposal`, the costed one that goes t...",
-      "98716fc04c45cf55",
+      "2eb128d97c41cd9a",
       "order-steps",
-      5200
+      5143
      ]
     },
     "tools.md": [

@@ -11,6 +11,7 @@ import { chatStandIn } from "./chat-standin";
 import { chatSocialPort, SOCIAL_SERVICE }
   from "./data/social-form-write";
 import { loadServer } from "./load";
+import { marketingKeyedId } from "@payroll/marketing/marketing";
 import {
   chatAct, chatView, noChatAgent, noChatReviewer, type ChatAct,
   type ChatPeople,
@@ -23,7 +24,8 @@ const slot = globalThis as unknown as { __mubinChat?: Partial<ChatPeople>;
 
 /** The host sets who holds the chats. */
 export function setChatPeople(p: { agent: MarketingIntakeAgent;
-  reviewer: MarketingIntakeReviewer; reader?: MarketingIntakeReader }) {
+  reviewer: MarketingIntakeReviewer; reader?: MarketingIntakeReader;
+  watch?: ChatPeople["watch"] }) {
   slot.__mubinChat = p;
 }
 
@@ -36,9 +38,21 @@ async function people(): Promise<Partial<ChatPeople>> {
   if (!model) return {};
   const m = await loadServer<typeof import("./chat-people")>(
     "chat-people.ts");
-  const { agent, reviewer, reader, looker } =
+  const { agent, reviewer, reader, looker, watch } =
     m.runnerChatPeople(model);
-  return (slot.__mubinChat = { agent, reviewer, reader, looker });
+  return (slot.__mubinChat = { agent, reviewer, reader, looker,
+    watch: { read: watch.read, notify: tellSafeRoad } });
+}
+
+/** Our team is told that a conversation left the normal road. */
+async function tellSafeRoad(n: { client: string; order: string;
+  turn: number }) {
+  const k = await kit();
+  const r = await k.ports.notify.put(n.client, { to: { kind: "operator" },
+    kind: "to-read", refersTo: ["team-queue", "intake-safe-road"],
+    idempotencyKey: marketingKeyedId("intake-safe-road", n.client,
+      `${n.order}/${n.turn}`) });
+  if (!r.ok) throw new Error(`safe-road notice not sent: ${r.message}`);
 }
 
 /** The service's records: the host's database on the production host,
@@ -97,6 +111,10 @@ async function releaseGate() {
 export async function runChat(a: ChatAct,
   step?: ChatPeople["step"], wanted?: () => boolean) {
   const p = await people();
+  // the app lacks no check the practice harness has (5ca)
+  if (p.agent && !p.watch && !chatStandIn()) {
+    throw new Error("the intake chat has no watch: no interview runs");
+  }
   // the call names its job, step and role: the door (4sk) needs them
   const job = `INT-intake-${String(a.client ?? "chat").toLowerCase()
     .replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "chat"}`;
@@ -118,6 +136,7 @@ export async function runChat(a: ChatAct,
         ?? noChatAgent, reviewer: p.reviewer ?? noChatReviewer,
       ...(p.reader ? { reader: p.reader } : {}),
       ...(p.looker ? { looker: p.looker } : {}),
+      ...(p.watch ? { watch: p.watch } : {}),
       ...(social ? { social } : {}),
       ...(release ? { release } : {}),
       ...(form ? { form } : {}),

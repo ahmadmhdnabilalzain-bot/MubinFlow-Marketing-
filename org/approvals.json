@@ -79,7 +79,7 @@
       ],
       "about": "What goes to the client, and the client brief.",
       "artifacts": [
-        "proposal-draft", "proposal", "social-report",
+        "social-report",
         "performance-report", "service-update", "engagement-log",
         "client-brief", "access-checklist", "onboarding-pack",
         "assessment-social", "content-calendar", "community-rules",
@@ -145,7 +145,7 @@
     "scope-change": "money-scope",
     "refund-request": "money-scope"
   },
-  "noApproval": [ "resource-confirmation",
+  "noApproval": [ "proposal-draft", "proposal", "resource-confirmation",
         "status-report", "task-log",
         "work-request", "creative-brief", "review-decision",
         "disclosure-record", "grade-pass", "sound-pass", "composite-pass",

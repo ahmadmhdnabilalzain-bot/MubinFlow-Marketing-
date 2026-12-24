@@ -822,3 +822,25 @@ He asked. The causes, so the next lead does not repeat them:
 - The interview seat did too much in one call; it is split into a talker
   and a silent recorder. Patching single replies did not converge.
 - Local rivals: real Google places read for 0.044 dollars a study.
+
+## 24 December, 18:46Z
+
+- No order ever filed a strategy, pillars or a plan, though the pool and
+  the contract define them. Knowledge that no step calls for is not used:
+  after a rule or a method is taught, look for the step that makes it.
+- Swapping word lists for a reader removes a check when the reader is
+  switched off. Build the reader first, prove it, then take the list out.
+- Two sessions mended one fault in two ways: name one owner per red file.
+- The client picks the depth of a website; we advise one and say why.
+- "Most are mended" is no report: found, mended, left, each a number.
+
+## 24 December, 19:40Z
+
+- He called it an endless loop, and he was right: 5,042 pages cannot be
+  kept clean, and only about 850 are named in any record of work. The
+  answer is a small new pool, not more reading of the old one.
+- A search for faults under-reads; a page counts only when read whole.
+- push.sh checks the types of every package when tools/lib changed: 15
+  minutes with another load beside it. Never run a second one.
+- regen.sh during a merge drops the other branch's spend rows: commit the
+  merge first (mended on w-no-operator).

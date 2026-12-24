@@ -65,3 +65,25 @@ describe("the publishing worker's connector", () => {
     expect(got.r).toMatchObject({ ok: false, code: "not-permitted" });
   });
 });
+
+// The monthly calendar is no job: its order is the client's sign-up
+// order for that period (4nr).
+describe("a post built from the monthly calendar", () => {
+  const monthly = [{ period: "2026-12-07-30d", envelope: {
+    status: "released", artifact: "content-calendar", version: 1 } }];
+  const order = (start: string) => ({ id: `c-${start}-30d`, client: "c",
+    period: { start, end: start, days: 30 } });
+  const run = (start: string, state: string) => send(store({
+    action: person, document: monthly, "signup-order": [order(start)] },
+  theirs, state, `c-${start}-30d`));
+
+  it("goes out when that period's order is paid", async () => {
+    expect((await run("2026-12-07", "paid")).sent).toBe(1);
+  });
+  it("planted, that order not paid: nothing is sent", async () => {
+    expect((await run("2026-12-07", "awaiting-payment")).sent).toBe(0);
+  });
+  it("planted, only another period paid: nothing is sent", async () => {
+    expect((await run("2027-01-06", "paid")).sent).toBe(0);
+  });
+});

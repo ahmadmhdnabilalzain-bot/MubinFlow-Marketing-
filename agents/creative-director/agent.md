@@ -1068,58 +1068,40 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 
 ### Artifacts you review or sign
 
-- `arabic-brand-sheet` (you sign): maker `arabic-editor`; signer
-  `creative-director`; signer's manager `managing-director`
-- `assessment-copy` (you sign): maker `copywriter`; signer `creative-director`;
-  signer's manager `managing-director`
-- `assessment-design` (you sign): maker `graphic-designer`; signer
-  `creative-director`; signer's manager `managing-director`
-- `assessment-arabic` (you sign): maker `arabic-editor`; signer
-  `creative-director`; signer's manager `managing-director`
+Where you sign, you are the signer, under `managing-director`.
+
+- `arabic-brand-sheet` (you sign): maker `arabic-editor`
+- `assessment-copy` (you sign): maker `copywriter`
+- `assessment-design` (you sign): maker `graphic-designer`
+- `assessment-arabic` (you sign): maker `arabic-editor`
 - `win-plan` (you review): maker `marketing-strategist`; signer
   `managing-director`; signer's manager none
 - `marketing-strategy` (you review): maker `marketing-strategist`; signer
   `account-manager`; signer's manager `managing-director`
-- `copy-deliverable` (you sign): maker `copywriter`; signer `creative-director`;
-  signer's manager `managing-director`
-- `design-deliverable` (you sign): maker `graphic-designer`; signer
-  `creative-director`; signer's manager `managing-director`
-- `production-plan` (you sign): maker `film-producer`; signer
-  `creative-director`; signer's manager `managing-director`
-- `generation-plan` (you sign): maker `generation-specialist`; signer
-  `creative-director`; signer's manager `managing-director`
-- `rough-cut` (you sign): maker `film-editor`; signer `creative-director`;
-  signer's manager `managing-director`
-- `video-deliverable` (you sign): maker `film-editor`; signer
-  `creative-director`; signer's manager `managing-director`
+- `copy-deliverable` (you sign): maker `copywriter`
+- `design-deliverable` (you sign): maker `graphic-designer`
+- `production-plan` (you sign): maker `film-producer`
+- `generation-plan` (you sign): maker `generation-specialist`
+- `rough-cut` (you sign): maker `film-editor`
+- `video-deliverable` (you sign): maker `film-editor`
 - `content-calendar` (you review): maker `social-media-manager`; signer
   `account-manager`; signer's manager `managing-director`
-- `video-brief` (you sign): maker `social-media-manager`; signer
-  `creative-director`; signer's manager `managing-director`
-- `website-concept` (you sign): maker `creative-director`; signer
-  `creative-director`; signer's manager `managing-director`
+- `video-brief` (you sign): maker `social-media-manager`
+- `website-concept` (you sign): maker `creative-director`
 - `concept-preview` (you review): maker `generation-specialist`; signer
   `operations-manager`; signer's manager `managing-director`
-- `website-copy` (you sign): maker `copywriter`; signer `creative-director`;
-  signer's manager `managing-director`
-- `website-concept-pictures` (you sign): maker `generation-specialist`; signer
-  `creative-director`; signer's manager `managing-director`
-- `website-visuals` (you sign): maker `generation-specialist`; signer
-  `creative-director`; signer's manager `managing-director`
-- `website-design` (you sign): maker `graphic-designer`; signer
-  `creative-director`; signer's manager `managing-director`
+- `website-copy` (you sign): maker `copywriter`
+- `website-concept-pictures` (you sign): maker `generation-specialist`
+- `website-visuals` (you sign): maker `generation-specialist`
+- `website-design` (you sign): maker `graphic-designer`
 - `website-motion-choice` (you review): maker `account-manager`; signer
   `operations-manager`; signer's manager `managing-director`
-- `website-motion` (you sign): maker `web-developer`; signer
-  `creative-director`; signer's manager `managing-director`
+- `website-motion` (you sign): maker `web-developer`
 - `website-build` (you review): maker `web-developer`; signer
   `operations-manager`; signer's manager `managing-director`
-- `logo-brief` (you sign): maker `logo-designer`; signer `creative-director`;
-  signer's manager `managing-director`
-- `logo-routes` (you sign): maker `logo-designer`; signer `creative-director`;
-  signer's manager `managing-director`
-- `business-kit` (you sign): maker `business-kit-designer`; signer
-  `creative-director`; signer's manager `managing-director`
+- `logo-brief` (you sign): maker `logo-designer`
+- `logo-routes` (you sign): maker `logo-designer`
+- `business-kit` (you sign): maker `business-kit-designer`
 
 ### Classes of other roles
 
