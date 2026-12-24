@@ -95,7 +95,7 @@ back. All thresholds are our own bar. [judgment]
 - One action on every screen (A: Launch a Fund; Kr: Book Demo; T: three
   buttons in the nav; N: a lime button that stays).
 - Proof with its source; a price or how to get one within one step (Kr
-  prints a monthly price and setup fee; T says it is priced as a service).
+  prints a recurring price and setup fee; T says it is priced as a service).
 - The form or demo step works up to the send button.
 - The offer can be understood with the scene switched off.
 

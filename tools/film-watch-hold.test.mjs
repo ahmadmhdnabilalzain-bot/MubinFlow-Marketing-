@@ -1,0 +1,72 @@
+// No film is watched by Google Flash before the owner's yes, and a test
+// run never reaches a paid door. No paid call.
+import './lib/gate-testkit.mjs';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { docsDir } from './lib/card-record.mjs';
+import { filmWatchHeld, FilmWatchHeld } from './lib/film-watch-hold.mjs';
+import { loopConfig } from './lib/gen-loop-config.mjs';
+import { reviewOf } from './lib/picture-judge.mjs';
+import { gatedFetch, jobDir, withUsage, writeCap } from './lib/usage.mjs';
+import { GEMINI_V1BETA } from './lib/gemini-door.mjs';
+
+const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'watch-'));
+const ledger = (item) => {
+  const d = temp();
+  fs.writeFileSync(path.join(d, 'LEDGER.md'), `${item}\n`);
+  return d;
+};
+const by = (id) => ({ filmWatch: { liftedBy: id } });
+
+test('the repository holds film watching: no yes is on record', () => {
+  assert.match(filmWatchHeld(loopConfig()), /no such yes is on record/);
+});
+
+test('only a ledger item quoting the owner about Flash lifts it', () => {
+  const yes = ledger('- **9zz** Owner: "yes, Flash may watch"');
+  assert.equal(filmWatchHeld(by('9zz'), yes), null);
+  assert.ok(filmWatchHeld(by('9yy'), yes));
+  assert.ok(filmWatchHeld(by('9zz'), ledger('- **9zz** Owner: "allow all"')));
+  assert.ok(filmWatchHeld(by('9zz'), ledger('- **9zz** Flash may watch')));
+  assert.ok(filmWatchHeld(by(true), yes));
+});
+
+const judged = async (deps) => {
+  const dir = temp();
+  const film = path.join(dir, 'hero.mp4');
+  fs.writeFileSync(film, 'not really a film');
+  const card = path.join(dir, 'order.json');
+  fs.mkdirSync(docsDir(card), { recursive: true });
+  const calls = [];
+  await reviewOf({ job: 'INT-watch', records: [] }, 'website-motion',
+    { files: [film] }, card, { jobNumber: 'INT-watch', deps: {
+      describe: async () => calls.push('describe'),
+      ask: async () => { calls.push('ask'); return { text: 'x' }; },
+      jobsRoot: dir, ...deps } });
+  return calls;
+};
+
+test('while held the judge neither watches nor asks', async () => {
+  await assert.rejects(judged({}), FilmWatchHeld);
+});
+
+test('with the yes on record the note is written, then asked', async () => {
+  const calls = await judged({ loop: by('9zz'),
+    ledgerRoot: ledger('- **9zz** Owner: "yes, Flash may watch"') });
+  assert.deepEqual(calls, ['describe', 'ask']);
+});
+
+test('a test run with the real relay is refused before it sends',
+  async () => {
+    const root = temp();
+    writeCap(jobDir(root, 'INT-watch'), 1);
+    await assert.rejects(withUsage({ job: 'INT-watch', step: 'motion-notes',
+      role: 'motion-notes', service: 'social-content', root },
+    () => gatedFetch(`${GEMINI_V1BETA}/models/gemini-3.8-flash:`
+      + 'generateContent', { method: 'POST', body: JSON.stringify({
+      contents: [{ parts: [{ text: 'hello' }] }] }) })),
+    /a test run may not reach the paid google door/);
+  });

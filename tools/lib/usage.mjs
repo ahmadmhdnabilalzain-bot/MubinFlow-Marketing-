@@ -569,6 +569,11 @@ function textOfAnswer(provider, buf) {
   } catch { return null; }
 }
 
+// the network's own door, before any test puts a stand-in in its place
+const NETWORK = globalThis.fetch;
+const realFromTest = () => globalThis.fetch === NETWORK
+  && Boolean(process.env.NODE_TEST_CONTEXT || process.env.VITEST);
+
 /** `fetch`, with the paid calls metered. A call to any other address
  * (or a free route of a paid host) goes straight through. */
 export async function gatedFetch(url, init = {}) {
@@ -625,6 +630,8 @@ export async function gatedFetch(url, init = {}) {
       : { delivered: false, exempt: put.exempt };
   const e = estimateCall(r);
   checkCap(c, dir, e, r.provider);
+  if (realFromTest()) fail(`a test run may not reach the paid ${r.provider} `
+    + 'door: give the test a stand-in fetch');
   if (c.order) writeOrderId(dir, c.order);
   const order = readOrderId(dir);
   let callId = crypto.randomUUID();

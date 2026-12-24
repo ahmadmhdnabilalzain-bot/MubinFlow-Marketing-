@@ -335,7 +335,7 @@ sent.
 ## Second look
 
 23 December 2026, by the closing checker. Every kept recording was opened
-whole, at most eight sheets a turn, counted with tools/sheets-seen.mjs.
+whole, at most eight sheets a turn, counted with the sheet counter.
 The first two walks were cut at 10 a second, the rest at one a second.
 
 - desktop-walk (the stepped first walk): 317 of 317 sheets, desktop.
@@ -373,5 +373,5 @@ what the newsletter field does on sending (nothing was sent).
 
 ## Where this stands
 
-Sheets seen of made (tools/sheets-seen.mjs): desktop walk 317 of 317,
+Sheets seen of made (the sheet counter): desktop walk 317 of 317,
 phone walk 131 of 131. Nothing is open. The lead marks it studied.

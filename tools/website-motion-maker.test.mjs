@@ -240,8 +240,12 @@ test('the judge gets a film as its note, never as frames (4ox)', async () => {
   let sent;
   const tar = path.join(dir, 'a.frames.tar');
   fs.writeFileSync(tar, 'set');
+  // the owner's yes, planted: without it no film is watched
+  fs.writeFileSync(path.join(dir, 'LEDGER.md'),
+    '- **9zz** Owner: "yes, Flash may watch"\n');
   await reviewOf(order, 'website-motion', { files: [file, tar] }, card, {
-    jobNumber: 'J-1', deps: { jobsRoot: dir,
+    jobNumber: 'J-1', deps: { jobsRoot: dir, ledgerRoot: dir,
+      loop: { filmWatch: { liftedBy: '9zz' } },
       describe: async (f, o) => noted.push([f, o.root]),
       ask: async (q) => { sent = q;
         return { text: 'VERDICT: approved', model: q.model, costUsd: 0 }; } },

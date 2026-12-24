@@ -106,6 +106,9 @@ function signedCreditsOf(order) {
   }
 }
 
+/** Whether the sector bar judges this run: a sign-off or a review. */
+export const barJudged = (spec) => ['sign-off', 'review'].includes(spec.kind);
+
 /** Whether a for-review submit needs a clean `artifact_check` (am-40).
  * Only a test run (node's own test runner sets NODE_TEST_CONTEXT) may
  * turn it off with MAKE_TEST_UNCHECKED=1: a real run never does, even
@@ -180,7 +183,7 @@ export function metered(inner, spec, deps, lc) {
       query: String(r.first ?? ''), estimateUsd: estimateUsdOf(limits),
       // judged by the sector bar only: the door's own review rules and
       // the judging hold are `stepKind`'s
-      barJudge: ['sign-off', 'review'].includes(spec.kind) },
+      barJudge: barJudged(spec) },
     async (k) => {
       const said = [];
       const end = await barless(guideless(inner), said).run({ ...r, model,

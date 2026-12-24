@@ -13,6 +13,10 @@
   "draft": "claude-sonnet-5-6",
   "review": "claude-opus-5-6"
  },
+ "filmWatch": {
+  "note": "The owner's yes to Google Flash watching a film: a LEDGER id",
+  "liftedBy": null
+ },
  "reviewHold": {
   "held": true,
   "rule": "4ts",

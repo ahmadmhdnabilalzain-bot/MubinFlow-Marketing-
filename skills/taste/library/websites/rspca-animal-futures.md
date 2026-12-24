@@ -393,7 +393,7 @@ By check-12 and then r21, 2026-12-23. The lead sets `studied`.
 - Sheets of the third visit: desktop 88 of 88 and tablet 31 of 31, ten a
   second, with both sound pictures.
 
-Counted by the rule of `tools/sheets-seen.mjs` (no sheet opened with
+Counted by the rule of the sheet counter (no sheet opened with
 more than eight others); this session's record is past Node's string
 limit, so the tool's own counting functions read it line by line. Hover
 and press states were read from close-ups of single frames.

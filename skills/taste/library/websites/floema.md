@@ -325,7 +325,7 @@ specifications.
 Second look by check-12, finished by w-study-close (r21), 2026-12-23.
 Not marked `studied`.
 
-Sheets seen of made, counted by `tools/sheets-seen.mjs`, at most eight
+Sheets seen of made, counted by the sheet counter, at most eight
 opened at once (counts include the sound pictures): main walk desktop
 98 of 98 sheets, phone 7 of 7 sheets; return desktop 30 of 30 sheets,
 phone 4 of 4 sheets, tablet 1 of 1 sheets; second visit desktop 31 of 31

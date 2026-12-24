@@ -239,10 +239,10 @@ boxes.
 ## Second look
 
 Walk sheets opened, at ten pictures a second: desktop 80 of 80 sheets and
-phone 16 of 16 sheets (tools/sheets-seen.mjs, sound picture too).
+phone 16 of 16 sheets (the sheet counter, sound picture too).
 
 Every kept recording past the two walks was cut at one picture a second
-(standing pictures dropped) and every sheet opened (tools/sheets-seen.mjs):
+(standing pictures dropped) and every sheet opened (the sheet counter):
 
 - rec-052 desktop: 34 of 34 sheets
 - rec-095 phone: 7 of 7 sheets

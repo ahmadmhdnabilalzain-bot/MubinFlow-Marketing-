@@ -146,11 +146,14 @@ export function ungated(name, text) {
 const UNPAID = ['agent/cdp', 'agent/copier', 'agent/end', 'agent/push',
   'client', 'kept', 'robots'].map((f) => `tools/lib/visit/${f}.mjs`);
 
+// wraps fetch only to refuse paid hosts in a proof; it sends nothing
+const WRAPS = ['tools/lib/sector-bar-ab-testkit.mjs'];
+
 test('4md: no tool sends a paid call except through the gateway', () => {
   // claude-spawn.mjs only starts the process; its callers are checked
   const bad = files(['tools'], ['.mjs'])
     .filter((f) => f !== 'tools/lib/claude-spawn.mjs'
-      && !UNPAID.includes(f))
+      && !UNPAID.includes(f) && !WRAPS.includes(f))
     .flatMap((f) => ungated(f, rd(f)));
   assert.deepEqual(bad, []);
   // only our machine's or a site's own address, never a paid host

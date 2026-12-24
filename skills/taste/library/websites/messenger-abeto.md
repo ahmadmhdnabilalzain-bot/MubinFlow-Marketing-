@@ -299,7 +299,7 @@ all opened by r3. Return visits by both (r3 021-desktop, 030-tablet).
 
 ## Where this stands
 
-Sheets seen of made (tools/sheets-seen.mjs): main walk 61 of 61, phone 17
+Sheets seen of made (the sheet counter): main walk 61 of 61, phone 17
 of 17 and 20 of 20, each count with its sound picture. All opened by worker
 r3, at most eight at once. The last return was read as one frame in two
 seconds plus close-ups of the outfit button, arrows and gesture tray.
