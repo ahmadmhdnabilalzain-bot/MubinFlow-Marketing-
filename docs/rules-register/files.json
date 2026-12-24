@@ -54870,38 +54870,6 @@
    ]
   },
   {
-   "id": "skills/community-manager/playbooks/write-community-rules.md",
-   "rules": 5,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "limits, owner and end date; what it never does; how an ",
-    "automated ⏎ or fraud event never waits for a duty start: ",
-    "app alert and e-mail to the"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/community-manager/playbooks/write-community-rules.md",
-   "rules": 5,
-   "kinds": "social-content social-campaigns",
-   "words": [
-    "limits, owner and end date; what it never does; how an ",
-    "automated ⏎ or fraud event never waits for a duty start: ",
-    "app alert and e-mail to the"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": [
     "skills/community-manager/playbooks/write-reply-sets-and-",
     "holding-line.md"
@@ -71684,38 +71652,6 @@
    ]
   },
   {
-   "id": "skills/film-producer/playbooks/dialogue-and-action-coverage.md",
-   "rules": 7,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "in which something moves fast enough that the cut must ",
-    "carry it: a ⏎ These are the two scene types that fail ",
-    "first, because a model must"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/film-producer/playbooks/dialogue-and-action-coverage.md",
-   "rules": 7,
-   "kinds": "ugc-photo-video",
-   "words": [
-    "in which something moves fast enough that the cut must ",
-    "carry it: a ⏎ These are the two scene types that fail ",
-    "first, because a model must"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/film-producer/playbooks/plan-a-cinema-trailer.md",
    "rules": 9,
    "kinds": "ugc-photo-video",
@@ -76118,38 +76054,6 @@
     "colour values (Lab or CMYK, never RGB alone), and the ",
     "approved Arabic text ⏎ unless another tolerance is agreed ",
     "in writing [judgment]); never nudge the"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/graphic-designer/playbooks/release-unsigned-work.md",
-   "rules": 7,
-   "kinds": "all",
-   "words": [
-    "note counts only when the approver confirms its words in ",
-    "writing. ⏎ as a controlled draft, never as final files. ",
-    "Final files, anything"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/graphic-designer/playbooks/release-unsigned-work.md",
-   "rules": 7,
-   "kinds": "all",
-   "words": [
-    "note counts only when the approver confirms its words in ",
-    "writing. ⏎ as a controlled draft, never as final files. ",
-    "Final files, anything"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94403,44 +94307,6 @@
    ]
   },
   {
-   "id": [
-    "skills/quality-reviewer/library/review-method/acceptance",
-    "-sampling.md"
-   ],
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "A reviewer who must say \"ISO 2859-1 level II\" in a client ",
-    "paper needs ⏎ convention (accept at least 95 in 100) ",
-    "[S7501][judgment]."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "skills/quality-reviewer/library/review-method/acceptance",
-    "-sampling.md"
-   ],
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "A reviewer who must say \"ISO 2859-1 level II\" in a client ",
-    "paper needs ⏎ convention (accept at least 95 in 100) ",
-    "[S7501][judgment]."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/quality-reviewer/library/review-method/approach-fit.md",
    "rules": 1,
    "kinds": "all",
@@ -94628,44 +94494,6 @@
    "words": [
     "destination's price must match the ad. ⏎ 5. Write the ",
     "decision: send, fix then send, or do not send; and the one"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "skills/quality-reviewer/library/review-method/provenance",
-    "-check.md"
-   ],
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "claim; they can almost never prove it. Verified: ",
-    "2026-12-14. ⏎ Rule: find, validate, record, and never ",
-    "over-read."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": [
-    "skills/quality-reviewer/library/review-method/provenance",
-    "-check.md"
-   ],
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "claim; they can almost never prove it. Verified: ",
-    "2026-12-14. ⏎ Rule: find, validate, record, and never ",
-    "over-read."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -96573,38 +96401,6 @@
    ]
   },
   {
-   "id": "skills/seo-specialist/library/l6/technical-recipes-brief.md",
-   "rules": 2,
-   "kinds": "seo-geo",
-   "words": [
-    "script-set canonical must equal the HTML one ",
-    "[S14026][S14027]. ⏎ - Lazy-loaded content must load ",
-    "without scroll or click [S14046]."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/seo-specialist/library/l6/technical-recipes-brief.md",
-   "rules": 2,
-   "kinds": "seo-geo",
-   "words": [
-    "script-set canonical must equal the HTML one ",
-    "[S14026][S14027]. ⏎ - Lazy-loaded content must load ",
-    "without scroll or click [S14046]."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/seo-specialist/library/l6/uae-citation-directories.md",
    "rules": 2,
    "kinds": "seo-geo",
@@ -97203,38 +96999,6 @@
     "qualified lead in writing first (Tharwa: a company with at ",
     "least AED ⏎ visibility; never revenue claimed from ",
     "sessions alone."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/seo-specialist/playbooks/search-console-settings.md",
-   "rules": 8,
-   "kinds": "seo-geo",
-   "words": [
-    "- Search types: web (text and multimodal), image, video, ",
-    "news. Never ⏎ accounts to avoid limits is forbidden ",
-    "[S17052]. Quota is 200 publish"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "skills/seo-specialist/playbooks/search-console-settings.md",
-   "rules": 8,
-   "kinds": "seo-geo",
-   "words": [
-    "- Search types: web (text and multimodal), image, video, ",
-    "news. Never ⏎ accounts to avoid limits is forbidden ",
-    "[S17052]. Quota is 200 publish"
    ],
    "check": "review",
    "reasonKey": "guidance",
