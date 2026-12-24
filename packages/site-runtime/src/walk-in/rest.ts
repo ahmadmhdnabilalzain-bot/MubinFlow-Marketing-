@@ -15,11 +15,13 @@ export function restCamera(calm: boolean, view: View) {
     const [x, y, wide, high] = view.box;
     // where the faced screen rests, behind where the walk meets it
     const home = leaf.centre.map((c, k) => c - leaf.normal[k]! * FORWARD);
-    const goal = one ? home[0]! : x;
+    // off the middle a little, so that the next panel shows itself
+    const aside = (home[0]! > 0 ? -1 : 1) * leaf.height * 0.165;
+    const goal = one ? home[0]! + aside : x;
     pan = pan === null || calm ? goal : pan + (goal - pan) * 0.09;
     // a phone sees one leaf and the edges of its neighbours
     // the panel is nearer square than leaf.width, which is the page shape
-    const w = one ? leaf.height * 1.38 : wide;
+    const w = one ? leaf.height * 1.65 : wide;
     const h = one ? leaf.height * 1.35 : high;
     // a side panel stands nearer than the middle one: aim at its depth
     const deep = one ? home[2]! : 0;

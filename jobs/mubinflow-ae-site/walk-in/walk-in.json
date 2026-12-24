@@ -57,9 +57,9 @@
    "screen": {
     "file": "screens/projects-project-home.webp",
     "focus": [
-     0.19,
-     0.075,
-     0.47
+     0.02,
+     0,
+     0.96
     ]
    }
   }

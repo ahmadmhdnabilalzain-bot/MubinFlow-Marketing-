@@ -15,25 +15,30 @@ sys.path.append(HERE)
 from hero_parts import (THICK, RIM, fit, hinge, place, screen,  # noqa: E402
                         slab)
 from hero_light import light, material, shine  # noqa: E402
-from hero_light import graze  # noqa: E402
+from hero_light import etched  # noqa: E402
 from hero_relief import plate  # noqa: E402
 
 def detail(i, spec, plan, w, h, mats):
-    """The finger slot in an outer frame, the notch under the middle."""
+    """The finger slot in an outer frame."""
     out = []
     if i in plan["slots"]:
         slot = slab(f"slot{i}", 0.075, 1.3, 0.035, 0, 0.02, 0.006,
                     mats["dark"])
         side = -1 if i == plan["slots"][0] else 1
         out.append((slot, (side * (w / 2 - RIM / 2 + 0.01), 0, 0)))
-    if i == plan["notch"]:
-        lip = slab("notch", 1.9, 0.2, 0.08, 0, 0.09, 0.025,
-                   mats["metal"], edge=mats["edge"])
-        out.append((lip, (0, -0.06, -h / 2 + 0.02)))
-        gap = slab("notchgap", 1.55, 0.045, 0.02, 0, 0.02, 0.006,
-                   mats["dark"])
-        out.append((gap, (0, 0, -h / 2 + 0.17)))
     return [(o, (x, -THICK / 2 - 0.006 + y, z)) for o, (x, y, z) in out]
+
+
+def notch(tray, q, h, mats):
+    """A thumb notch cut into the lower frame of a tray."""
+    cutter = slab("cutter", 1.7, 0.2, 0.09, 0, 0.2, 0.02, mats["dark"])
+    place(cutter, q, (0, -THICK / 2 - 0.1, -h / 2))
+    cut = tray.modifiers.new("notch", "BOOLEAN")
+    cut.object, cut.operation = cutter, "DIFFERENCE"
+    cut.material_mode = "TRANSFER"
+    bpy.context.view_layer.objects.active = tray
+    bpy.ops.object.modifier_apply(modifier=cut.name)
+    bpy.data.objects.remove(cutter)
 
 
 def leaf(i, plan, q, mats, shots):
@@ -43,6 +48,8 @@ def leaf(i, plan, q, mats, shots):
                 mats["metal"], rim=RIM, well=0.11, edge=mats["edge"])
     parts = [tray]
     place(tray, q)
+    if i == plan["notch"]:
+        notch(tray, q, h, mats)
     for obj, at in detail(i, spec, plan, w, h, mats):
         place(obj, q, at)
         parts.append(obj)
@@ -86,10 +93,10 @@ def build(shots, samples, width):
 
     def unit(p):
         return ((p[0] - size[0] / 2) / 100, (size[1] / 2 - p[1]) / 100)
-    mats = {"metal": material("metal", (0.12, 0.128, 0.14), 0.4),
-            "edge": material("edge", (0.5, 0.52, 0.55), 0.3),
+    mats = {"metal": material("metal", (0.13, 0.134, 0.14), 0.42),
+            "edge": material("edge", (0.66, 0.66, 0.66), 0.2),
             "hinge": material("hinge", (0.24, 0.25, 0.27), 0.36),
-            "plate": material("plate", (0.085, 0.08, 0.076), 0.34),
+            "plate": etched("plate", (0.18, 0.19, 0.193)),
             "dark": material("dark", (0.012, 0.014, 0.018), 0.7)}
     made = []
     for i, spec in enumerate(plan["leaves"]):
@@ -105,9 +112,6 @@ def build(shots, samples, width):
                                   mats["dark"])
     low = min(unit(c)[1] for s in plan["leaves"] for c in s["corners"])
     light(low - 0.04)
-    plates = [o for m in made for o in m["parts"]
-              if o.name.startswith("plate")]
-    graze(plates)
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.samples = samples

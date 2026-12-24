@@ -3,6 +3,9 @@ import { ease, mixPose } from "./rig";
 import type { Pose } from "./pose";
 
 export const TRAVEL_MS = 900;
+/** The page opens here: the screen is all but full, and its words come
+ * with it rather than after a bare frame. */
+const LANDED = 0.9;
 
 export interface Trip {
   leaf: number;
@@ -20,5 +23,5 @@ export function step(trip: Trip, dt: number, rest: Pose): {
   // is on from the first moment
   return { pose: mixPose(rest, trip.end, ease(trip.t),
     1 - (1 - trip.t) ** 3),
-    over: trip.t === (trip.dir === 1 ? 1 : 0) };
+    over: trip.dir === 1 ? trip.t >= LANDED : trip.t === 0 };
 }

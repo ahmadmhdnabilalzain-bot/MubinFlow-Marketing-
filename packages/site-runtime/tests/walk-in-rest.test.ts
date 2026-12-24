@@ -24,9 +24,12 @@ describe("a phone at rest", () => {
     const pose = at(slot, window, leaf);
     const seen = (dx: number) => projectPoint([-7 + dx, 0, 0], pose, window,
       view.fov)[0];
-    expect(seen(0)).toBeCloseTo(195, 0);
+    // a little off the middle, towards the next one
+    expect(seen(0)).toBeLessThan(175);
     const screen = seen(6.25 / 2) - seen(-6.25 / 2);
-    expect(screen).toBeGreaterThan(320);
-    expect(screen).toBeLessThan(370);
+    expect(screen).toBeGreaterThan(250);
+    // the next panel (0.8 beyond this screen) shows a fifth of itself
+    expect(seen(6.25 / 2 + 0.8 + 1.1)).toBeLessThan(390);
+    expect(seen(-6.25 / 2)).toBeGreaterThan(0);
   });
 });

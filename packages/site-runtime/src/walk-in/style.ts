@@ -31,7 +31,7 @@ rgba(150,110,52,.42),transparent 70%),${room("var(--ink)")}}
 .wi-3d .wi-pin::before{content:"";position:absolute;pointer-events:none;
 left:calc(50% - var(--u)*1150);width:calc(var(--u)*2300);
 top:calc(50% + var(--u)*500);height:calc(var(--u)*200);
-background:radial-gradient(closest-side,rgba(130,148,176,.2),
+background:radial-gradient(closest-side,rgba(132,154,190,.38),
 transparent)}
 .wi-3d .wi-intro{display:block}
 .wi-3d h1{font-size:calc(var(--u)*80);font-weight:600;line-height:1.11;

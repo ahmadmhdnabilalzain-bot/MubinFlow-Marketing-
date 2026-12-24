@@ -11,7 +11,7 @@
     "crop": [0.09, 0.0, 0.82]},
   {"corners": [[1622, 712], [2252, 583], [2327, 1205], [1645, 1290]],
    "turn": -20, "screen": "projects/projects-project-home.png",
-    "crop": [0.19, 0.075, 0.47], "rest": "engraved"}
+    "crop": [0.02, 0.0, 0.96], "rest": "engraved"}
  ],
  "slots": [0, 2],
  "notch": 1,

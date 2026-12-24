@@ -166,30 +166,34 @@ def screw(name, mat, dark, turn):
                 (2 * math.pi * i / 32 for i in range(32))]
     profile = [(0.062, 0.0), (0.064, -0.01), (0.056, -0.021),
                (0.03, -0.027), (0.008, -0.028)]
-    head = loft(name, [(circle(r), y) for r, y in profile], mat)
-    slot = slab(name + "s", 0.1, 0.022, 0.006, -0.031, 0.008, 0.002, dark)
+    head = loft(name, [(circle(r * 0.5), y * 0.4) for r, y in profile], mat)
+    slot = slab(name + "s", 0.05, 0.011, 0.003, -0.013, 0.004, 0.001, dark)
     slot.rotation_euler = (0, turn, 0)
     return [head, slot]
 
 
 def hinge(name, x, z, y, metal, dark):
-    """Two rounded plates let into the frames and a knuckled barrel."""
+    """Two plates sunk in cut pockets, a thin shadow line round each,
+    and a knuckled barrel."""
     parts = []
     for side in (-1, 1):
-        plate = slab(f"{name}p{side}", 0.22, 0.72, 0.085, 0, 0.03, 0.012,
+        pocket = slab(f"{name}o{side}", 0.19, 0.7, 0.075, 0, 0.012, 0.003,
+                      dark)
+        pocket.location = (x + side * 0.12, y + 0.012, z)
+        plate = slab(f"{name}p{side}", 0.16, 0.67, 0.065, 0, 0.012, 0.005,
                      metal)
-        plate.location = (x + side * 0.145, y - 0.012, z)
-        parts.append(plate)
+        plate.location = (x + side * 0.12, y + 0.006, z)
+        parts += [pocket, plate]
         for n, k in enumerate((-0.24, 0.24)):
             for piece in screw(f"{name}s{side}{n}", metal, dark,
                                0.5 + 0.7 * side + n):
-                piece.location.x += x + side * 0.155
-                piece.location.y += y - 0.014
+                piece.location.x += x + side * 0.13
+                piece.location.y += y + 0.005
                 piece.location.z += z + k
                 parts.append(piece)
     for k in range(5):
-        pin = cylinder(f"{name}k{k}", 0.062, -0.38 + k * 0.154,
+        pin = cylinder(f"{name}k{k}", 0.048, -0.38 + k * 0.154,
                        -0.38 + k * 0.154 + 0.142, metal)
-        pin.location = (x, y - 0.04, z)
+        pin.location = (x, y - 0.012, z)
         parts.append(pin)
     return parts
