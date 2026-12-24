@@ -1,4 +1,4 @@
-# Example: Nakhla Nursery, a 24-second reel against six
+# Example: Nakhla Nursery, a 36-second reel against six
 
 Invented baby-furniture shop in the UAE. Package: 16 pieces a month.
 The piece under review: reel 3 of week 1, a cot turning from day bed
@@ -12,8 +12,8 @@ are written in any file that leaves the review. File facts measured on
 all seven: length, frame rate, resolution, loudness.
 
 ## Stills at the same marks
-0, 10, 25, 50, 75 and 100 per cent of each film (24 s: 00:00, 02.4,
-06.0, 12.0, 18.0, 24.0), the product moment (the rail clicking into
+0, 10, 25, 50, 75 and 100 per cent of each film (36 s: 00:00, 03.6,
+09.0, 18.0, 27.0, 36.0), the product moment (the rail clicking into
 place) and the first frame of each cut. Same size, same background.
 
 ## Ratings, ours alone then each alone, then beside, swapped
@@ -32,20 +32,20 @@ place) and the first frame of each cut. Same size, same background.
 | End | 4.0 | 3.5 (`C-07`) | pass |
 
 Each rating cites a mark. The motion row: at the 50 per cent and 75
-per cent stills (00:12, 00:18) the rail's edge in ours smears for the
+per cent stills (00:18, 00:27) the rail's edge in ours smears for the
 span of the turn; `D-08` is a filmed assembly with a clean edge and
 rates 3.5 as well, because its pace is slow. Rated alone, then beside
 it, then swapped, ours stays 3.5: no mark shows a difference in our
 favour, so it is equal, and equal fails.
 
 ## Measured facts (not rated)
-Length 24 s against 18 to 31 s on the list; frame rate equal;
+Length 36 s against 30 to 44 s on the list; frame rate equal;
 loudness read against the destination's line in platform-specs; the
 brand cue at 00:01. These pass or fail by their numbers.
 
 ## Verdict: `return` for one dimension
 Failed pair: motion, against `D-08`. Named move: clarify. Target: the
-rail turn, 00:09 to 00:13. Keep: the cut on the click, the voice, the
+rail turn, 00:16 to 00:28. Keep: the cut on the click, the voice, the
 captions. Owner: generation specialist (attempt 1 of 2: one is left)
 or the film editor, who may cut to another accepted take if the host's
 record has one. The reviewer does not re-prompt, regrade or trim. The

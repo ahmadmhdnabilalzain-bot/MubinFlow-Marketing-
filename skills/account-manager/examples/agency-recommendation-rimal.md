@@ -116,9 +116,10 @@
   16 videos), with scheduling. Holds: every action in the first 60 days.
   Leaves out: the lighter home page.
 - Other services (SEO and GEO, website, logo, paid ads) are separate orders;
-  their prices are not quoted here. We never host a site: with a host you
-  connect it there; with none yet you get the site as a zip and we connect
-  it when you have one (4qt). Email and WhatsApp campaigns are not offered.
+  their prices are not quoted here. We never host a site or put it on a
+  host (4qt, 4rz): you get the zip and a set-up guide, connect it yourself,
+  and we answer questions in the chat. Email and WhatsApp campaigns are
+  not offered.
 - Targets are aimed at and not guaranteed: unpaid reach, paid reach and
   profile visits, each from the shop's own readings, with the working shown.
   A measure with no reading yet says so and is read first.
