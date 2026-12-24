@@ -498,3 +498,5 @@ Each entry: file, line as read, what it said, what it says now, why.
   bought in. Now: removed. Why: no voice actor is hired.
 - skills/costing-analyst/playbooks/cost-field-work.md line 25. Said: voice-over
   talent +20%. Now: removed. Why: no voice actor is hired.
+- skills/creative-director/frameworks/coaching-makers.md: said a maker may be
+  a freelancer; now an agent role only. We have no freelancers.

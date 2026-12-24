@@ -62,7 +62,7 @@ skills/operations-manager/library/g12/g12-example-restore.md	33	cd77db067f6d	8aa
 skills/operations-manager/library/g12/index.md	16	14651c3596f8	-	0	list of unit G12 files
 skills/operations-manager/library/g12/month-end-close.md	58	99d96b122d98	-	0	ten close steps and quality gate
 skills/operations-manager/library/g12/procure-to-pay.md	60	eed6f795661e	-	0	purchase approval limits, payables and receivables
-skills/operations-manager/library/g12/prompt-and-eval-ops.md	72	8c1b535139a1	-	0	versioning prompts and regression tests with gates
+skills/operations-manager/library/g12/prompt-and-eval-ops.md	72	8c1b535139a1	3bdf8d515042	0	versioning prompts and regression tests with gates
 skills/operations-manager/library/g12/restore-and-recovery-drill.md	89	cf303d71659e	-	0	restic commands run and quarterly drill steps
 skills/operations-manager/library/g12/secrets-and-devices.md	79	a0b5d66c2b86	-	0	password vaults, keys, laptops and leavers
 skills/operations-manager/library/g12/security-controls.md	127	7095b1a01d23	-	0	twenty-five security controls and test intake

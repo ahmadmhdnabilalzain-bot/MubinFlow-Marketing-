@@ -4,12 +4,12 @@ Advice only: not a service we sell. We send no campaign or bulk email
 and no WhatsApp marketing; this reads a list the client sends itself.
 
 ## When to use
-Weekly for any client that sends email or keeps a CRM list, and
-before any email result enters a report. The CRM and email specialist
-sends and fixes; the analyst reads the numbers, judges the trend and
-says what the data cannot see. Method for sending lives in the
-crm-email-specialist pack (deliverability playbook, metrics after mail
-privacy protection).
+Weekly for any client that sends email or keeps a CRM list, and before
+any email result enters a report. The CRM and email specialist advises
+the fixes and the client sends; the analyst reads the numbers, judges
+the trend and says what the data cannot see. Method for sending lives in
+the crm-email-specialist pack (deliverability playbook, metrics after
+mail privacy protection).
 
 ## What a senior does, in order
 1. **Pull the send table** by send: sent, delivered, hard and soft
