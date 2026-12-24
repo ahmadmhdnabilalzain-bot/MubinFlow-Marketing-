@@ -119,7 +119,7 @@ creative-director/library/j9/sector-codes-retail.md | whole | 3/3
 creative-director/library/j9/studio-capacity.md | whole | no change needed
 creative-director/library/j9/uae-season-codes.md | whole | 7/5
 creative-director/library/m15/asset-libraries-and-ai.md | whole | 6/5
-creative-director/library/m15/copy-direction.md | whole | 4/1
+creative-director/library/m15/copy-direction.md | whole | 5/1
 creative-director/library/m15/design-and-whiteboard-tools.md | whole | 3/2
 creative-director/library/m15/index.md | whole | no change needed
 creative-director/library/m15/playbook-line-review.md | whole | no change needed
@@ -170,8 +170,8 @@ creative-director/templates/creative-brief.md | whole | 3/2
 creative-director/templates/creative-direction.md | whole | no change needed
 creative-director/templates/review-decision.md | whole | no change needed
 creative-director/templates/website-concept.md | whole | 10/7
-creative-director/tools.md | whole | 7/7
-creative-director/uae.md | whole | 13/5
+creative-director/tools.md | whole | 13/7
+creative-director/uae.md | whole | 15/5
 uae-market/SKILL.md | whole | 2/2
 uae-market/arabic-address-forms.md | whole | no change needed
 uae-market/arabic-web-typography.md | whole | 3/0
