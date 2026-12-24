@@ -216,6 +216,30 @@ describe("WLA-01: the creative maker of a paid order", () => {
     expect(keys).toContain(`ads-preview/${c.order.id}/p1/advice`);
     expect(keys).toContain(`ads-preview/${c.order.id}/p1/shown`);
   });
+  it("runs the order in each chosen language and no other (5bf)",
+    async () => {
+      const en = "Fresh bread, baked at dawn in Dubai";
+      const ar = "خبز طازج يُخبز كل فجر في دبي";
+      const runs = [[["english"], { en, ar: "" }],
+        [["modern-standard-arabic"], { en: "", ar }],
+        [["english", "modern-standard-arabic"], { en, ar }]] as const;
+      for (const [languages, text] of runs) {
+        const w = await world();
+        const c = await w.choose("2026-12-21");
+        await w.forms.save(CLIENT, c.order.id, { ...FORM, languages });
+        await signBrief(w.h, c.job!);
+        const answer = JSON.stringify({ ads: [{ platform: "meta",
+          ...text }] });
+        const ads = await adsDoorsOf(w.h, { ask: async () => answer,
+          read: async () => '{"verdict":"clear","why":"plain"}' });
+        const shown = await ads.ports.preview.show(CLIENT, c.order.id,
+          PLAN);
+        expect(shown.creatives.map((x) => x.text)).toEqual([text]);
+        if (process.env["PROOF"]) console.log("PROOF",
+          JSON.stringify({ languages, shown: shown.creatives[0]!.text }));
+        await w.h.close();
+      }
+    }, 120_000);
   it("holds an ad the readers stop, last and named, never silently clear",
     async () => {
       const w = await world();
