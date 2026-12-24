@@ -6,7 +6,7 @@ An example for the fixture client Rimal Roastery. Fictional.
 - Author: `copywriter`
 - Reviewer: `gulf-reader`
 - Sheet: `arabic-brand-sheet` v2, signed off (register on social:
-  white-dialect, asked for by the client; digits: Arabic-Indic in
+  Gulf, asked for by the client; digits: Arabic-Indic in
   captions)
 - Reader: Emirati woman, 30, Dubai, phone, evening scroll
 - Market: the UAE
@@ -25,9 +25,9 @@ Arabic as sent:
 - Line: `وايد طازجة` (caption, line 1)
 - Reader: an Emirati reader holding the sheet
 - Reason: `وايد` is a dialect word and the sheet's social register is
-  white dialect with no Gulf word listed: a register wobble. [S1]
+  Gulf with no Gulf word listed: a register wobble. [S1]
 - Level: 4
-- Fix: `طازجة تمامًا`, "completely fresh", white dialect.
+- Fix: `طازجة تمامًا`, "completely fresh", Modern Standard.
 - Settled by: the automated checks
 
 ### F2

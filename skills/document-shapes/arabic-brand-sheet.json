@@ -725,7 +725,7 @@
           },
           "register": {
             "type": "string",
-            "enum": ["msa", "white-dialect", "gulf", "emirati"]
+            "enum": ["msa", "gulf", "emirati"]
           },
           "whereAndWhy": {
             "type": "string",
