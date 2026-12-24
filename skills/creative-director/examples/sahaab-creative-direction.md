@@ -75,12 +75,11 @@
 
 ## Arabic and English
 
-Arabic leads for the Arabic-speaking audience, written by the
-`copywriter`, checked by the Arabic gate, and its claims by Dr Reem; English versions are separate
-writes. Lockups: the Arabic-first clinic mark on Arabic assets and the
-Latin-first mark on English ones. Digits are Western numerals in
-both. No letter-spacing on
-Arabic; subtitles at a 1.7 line height.
+Arabic leads for the Arabic-speaking audience, written by the `copywriter`,
+checked by the Arabic gate, and its claims by Dr Reem; English versions are
+separate writes. Lockups: the Arabic-first clinic mark on Arabic assets and
+the Latin-first mark on English ones. Digits are Western numerals in both.
+No letter-spacing on Arabic; subtitles at a 1.7 line height.
 
 ## Look and sound
 
