@@ -58,3 +58,38 @@
   person's ear checks sound; now the listening tool
 - skills/ffmpeg/audio-codecs-layouts-rates.md line 138: required a listen on
   earbuds and phone, which no agent can do; now the listening tool
+- skills/film-editor/checklists/rights-scope-check.md line 35: allowed stock
+  footage under a licence; settled: no stock video or photograph; now replaced
+- skills/film-editor/examples/daleel-rough-cut.md line 17: end card held 2 s
+  for a two-word line and a number; settled: reading time of all on it plus 1 s
+  (3.4 s); shots re-timed, end card 3.5 s
+- skills/film-editor/examples/daleel-rough-cut.md line 20: end card held 2 s
+  for a two-word line and a number; settled: reading time of all on it plus 1 s
+  (3.4 s); shots re-timed, end card 3.5 s
+- skills/film-editor/examples/daleel-rough-cut.md line 22: end card held 2 s
+  for a two-word line and a number; settled: reading time of all on it plus 1 s
+  (3.4 s); shots re-timed, end card 3.5 s
+- skills/film-editor/examples/daleel-rough-cut.md line 23: end card held 2 s
+  for a two-word line and a number; settled: reading time of all on it plus 1 s
+  (3.4 s); shots re-timed, end card 3.5 s
+- skills/film-editor/examples/daleel-rough-cut.md line 25: end card held 2 s
+  for a two-word line and a number; settled: reading time of all on it plus 1 s
+  (3.4 s); shots re-timed, end card 3.5 s
+- skills/film-editor/examples/daleel-rough-cut.md line 27: end card held 2 s
+  for a two-word line and a number; settled: reading time of all on it plus 1 s
+  (3.4 s); shots re-timed, end card 3.5 s
+- skills/film-editor/examples/daleel-rough-cut.md line 34: end card held 2 s
+  for a two-word line and a number; settled: reading time of all on it plus 1 s
+  (3.4 s); shots re-timed, end card 3.5 s
+- skills/film-editor/examples/daleel-rough-cut.md line 35: end card held 2 s
+  for a two-word line and a number; settled: reading time of all on it plus 1 s
+  (3.4 s); shots re-timed, end card 3.5 s
+- skills/film-editor/examples/daleel-rough-cut.md line 37: end card held 2 s
+  for a two-word line and a number; settled: reading time of all on it plus 1 s
+  (3.4 s); shots re-timed, end card 3.5 s
+- skills/film-editor/examples/daleel-rough-cut.md line 49: end card held 2 s
+  for a two-word line and a number; settled: reading time of all on it plus 1 s
+  (3.4 s); shots re-timed, end card 3.5 s
+- skills/film-editor/examples/daleel-rough-cut.md line 51: end card held 2 s
+  for a two-word line and a number; settled: reading time of all on it plus 1 s
+  (3.4 s); shots re-timed, end card 3.5 s

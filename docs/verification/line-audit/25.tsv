@@ -16,50 +16,50 @@ skills/elevenlabs/voice-settings.md	102	b55d6455600f	d144981443e8	2	Sets and cor
 skills/elevenlabs/voices.md	102	88b708335342	93d40f6d399e	2	Chooses a voice and keeps clone consent
 skills/elevenlabs/worked-examples.md	140	23b76634aab7	-	0	Shows three complete voice jobs with costs and checks
 skills/external/_blender-bridge/SKILL.md	117	17e0d978db1e	a6477e27a682	1	Fits the Blender skills to our jobs and rules
-skills/external/blender-animation/PROVENANCE.md	52	f5bbf27a1f69	-	0	Records source, licence, vetting and changes of the copy
+skills/external/blender-animation/PROVENANCE.md	52	f5bbf27a1f69	-	0	blender-animation: record source, licence and file hashes
 skills/external/blender-animation/SKILL.md	60	1db9d286127e	-	0	Keys, retargets and checks animation clips
-skills/external/blender-asset-qa/PROVENANCE.md	53	3c7470381dbf	-	0	Records source, licence, vetting and changes of the copy
+skills/external/blender-asset-qa/PROVENANCE.md	53	3c7470381dbf	-	0	blender-asset-qa: record source, licence and file hashes
 skills/external/blender-asset-qa/SKILL.md	54	9cb0a903481c	-	0	Measures mesh defects and renders review sheets
-skills/external/blender-camera-framing/PROVENANCE.md	50	d20d8b6f55cf	-	0	Records source, licence, vetting and changes of the copy
+skills/external/blender-camera-framing/PROVENANCE.md	50	d20d8b6f55cf	-	0	blender-camera-framing: record source, licence and file hashes
 skills/external/blender-camera-framing/SKILL.md	54	67525faafe6c	-	0	Checks a camera crop across frames
-skills/external/blender-compositing/PROVENANCE.md	50	d91e95b10ef4	-	0	Records source, licence, vetting and changes of the copy
+skills/external/blender-compositing/PROVENANCE.md	50	d91e95b10ef4	-	0	blender-compositing: record source, licence and file hashes
 skills/external/blender-compositing/SKILL.md	45	442b7fc0cf51	-	0	Grades a render and composites a plate
-skills/external/blender-core/PROVENANCE.md	64	6abd2da852a2	-	0	Records source, licence, vetting and changes of the copy
+skills/external/blender-core/PROVENANCE.md	64	6abd2da852a2	-	0	blender-core: record source, licence and file hashes
 skills/external/blender-core/SKILL.md	95	e4e0b1a2f5a6	-	0	Runs Blender tools and routes to specialists
 skills/external/blender-core/references/api-changes-5x.md	132	c66bb03897a4	-	0	Looks up renamed bpy calls in Blender 5.x
 skills/external/blender-core/references/bpy-patterns.md	187	db076119575c	-	0	Copies working bpy snippets for job scripts
 skills/external/blender-core/references/workflows.md	46	a710ca48cfdd	-	0	Orders checks across multi-stage Blender work
 skills/external/blender-core/scripts/skill_aliases.txt	4	8eb684272aed	-	0	Maps old skill names for the runner
-skills/external/blender-export/PROVENANCE.md	61	27c47d2e5b59	-	0	Records source, licence, vetting and changes of the copy
+skills/external/blender-export/PROVENANCE.md	61	27c47d2e5b59	-	0	blender-export: record source, licence and file hashes
 skills/external/blender-export/SKILL.md	57	a751f2aaba78	-	0	Exports a model and re-imports to verify
 skills/external/blender-export/references/godot-web.md	22	c9efd058d902	-	0	Sets glTF export budgets for web delivery
 skills/external/blender-export/references/roblox.md	44	6f0f207c484d	-	0	Lists Roblox limits, unused by the product
 skills/external/blender-export/references/unity.md	27	6ed7fbaa57f6	-	0	Lists Unity export settings, unused by the product
 skills/external/blender-export/references/unreal.md	32	426ee74fd6ea	-	0	Lists Unreal export settings, unused by the product
 skills/external/blender-export/references/verify-delivery.md	53	a7ce665d311b	-	0	Compares a delivered model with its source
-skills/external/blender-geometry-nodes/PROVENANCE.md	51	d154cff2c265	-	0	Records source, licence, vetting and changes of the copy
+skills/external/blender-geometry-nodes/PROVENANCE.md	51	d154cff2c265	-	0	blender-geometry-nodes: record source, licence and file hashes
 skills/external/blender-geometry-nodes/SKILL.md	57	c49a76ba0cb1	-	0	Builds and debugs procedural node trees
 skills/external/blender-geometry-nodes/references/recipes.md	66	9c2438db79ca	-	0	Gives tested node tree specifications
-skills/external/blender-lighting-lookdev/PROVENANCE.md	51	cb2997ffcaf1	-	0	Records source, licence, vetting and changes of the copy
+skills/external/blender-lighting-lookdev/PROVENANCE.md	51	cb2997ffcaf1	-	0	blender-lighting-lookdev: record source, licence and file hashes
 skills/external/blender-lighting-lookdev/SKILL.md	48	a02c94462ffa	-	0	Lights a product and orbits a turntable
-skills/external/blender-rendering/PROVENANCE.md	51	bfd792dfea2c	-	0	Records source, licence, vetting and changes of the copy
+skills/external/blender-rendering/PROVENANCE.md	51	bfd792dfea2c	-	0	blender-rendering: record source, licence and file hashes
 skills/external/blender-rendering/SKILL.md	66	799bf39d443c	-	0	Renders stills, frames and previews, reads results
-skills/external/blender-simulation/PROVENANCE.md	52	667fb3067d33	-	0	Records source, licence, vetting and changes of the copy
+skills/external/blender-simulation/PROVENANCE.md	52	667fb3067d33	-	0	blender-simulation: record source, licence and file hashes
 skills/external/blender-simulation/SKILL.md	49	17b9ec2b1a44	-	0	Sets up physics and bakes motion to keys
-skills/external/blender-video-editing/PROVENANCE.md	53	d7cb15dbe972	-	0	Records source, licence, vetting and changes of the copy
+skills/external/blender-video-editing/PROVENANCE.md	53	d7cb15dbe972	-	0	blender-video-editing: record source, licence and file hashes
 skills/external/blender-video-editing/SKILL.md	55	a1eb8ac9db06	-	0	Assembles a cut and tracks a camera
 skills/external/_bridge/SKILL.md	121	71766ef6ff1b	-	0	Maps brought-in motion skills onto our render tool
-skills/external/cro/PROVENANCE.md	28	c184b6479a84	-	0	Record of where the CRO skill came from
+skills/external/cro/PROVENANCE.md	28	c184b6479a84	-	0	cro: record source, licence and file hashes
 skills/external/cro/SKILL.md	204	f9395dc5fc68	-	0	Diagnose a page in seven steps, then recommend fixes
 skills/external/cro/references/form.md	439	8116d9efcd8c	-	0	Cut form fields, fix errors, test one change
 skills/external/cro/references/screen-simplification.md	39	a6004d76d56a	-	0	Count words, buttons and exits before and after
-skills/external/explainer-default/PROVENANCE.md	34	ac8011addb18	-	0	Record of the calm product demo skill source
+skills/external/explainer-default/PROVENANCE.md	34	ac8011addb18	-	0	explainer-default: record source, licence and file hashes
 skills/external/explainer-default/SKILL.md	238	a86ad4d2328e	-	0	Build a calm product demo page filmed close
-skills/external/explainer-engaging/PROVENANCE.md	27	aab21a18328e	-	0	Record of the one-take explainer skill source
+skills/external/explainer-engaging/PROVENANCE.md	27	aab21a18328e	-	0	explainer-engaging: record source, licence and file hashes
 skills/external/explainer-engaging/SKILL.md	260	762a7fd44142	-	0	Move one element through workflow stations in one take
-skills/external/explainer-high-energy/PROVENANCE.md	27	b12007509ca2	-	0	Record of the high-energy promo skill source
+skills/external/explainer-high-energy/PROVENANCE.md	27	b12007509ca2	-	0	explainer-high-energy: record source, licence and file hashes
 skills/external/explainer-high-energy/SKILL.md	227	7cd57b407f5a	-	0	Build beat-locked promo scenes joined by carried shapes
-skills/external/lottiefiles-motion-design/PROVENANCE.md	37	cd1089e731aa	-	0	Record of the motion design skill source
+skills/external/lottiefiles-motion-design/PROVENANCE.md	37	cd1089e731aa	-	0	lottiefiles-motion-design: record source, licence and file hashes
 skills/external/lottiefiles-motion-design/SKILL.md	321	d62915451257	-	0	Choose motion personality, durations and easing before animating
 skills/external/lottiefiles-motion-design/director/choreography.md	93	c81257b56160	-	0	Lead with the hero and stagger the rest
 skills/external/lottiefiles-motion-design/director/context-adaptation.md	83	550e96a1c8c3	-	0	Scale motion for platform, accessibility and performance
@@ -77,16 +77,16 @@ skills/external/lottiefiles-motion-design/reference/property-selection.md	95	053
 skills/external/lottiefiles-motion-design/reference/quality-checklist.md	67	c11bf193b700	-	0	Check motion quality by severity tier
 skills/external/lottiefiles-motion-design/reference/timing-easing-tables.md	106	e478f3b99c4c	-	0	Look up durations, easing curves and springs
 skills/external/lottiefiles-motion-design/reference/troubleshooting.md	73	69e5aaeee108	-	0	Fix robotic, slow, flat or noisy motion
-skills/external/product-launch-motion/PROVENANCE.md	40	21838c5d65b1	-	0	Record of the launch film skill source
+skills/external/product-launch-motion/PROVENANCE.md	40	21838c5d65b1	-	0	product-launch-motion: record source, licence and file hashes
 skills/external/product-launch-motion/SKILL.md	116	c4c0c727c8f5	-	0	Direct a one-shape launch film driven by cursor
 skills/external/product-launch-motion/references/prompts.md	74	19b5ca78da76	-	0	The source owner prompts that shaped the style
 skills/external/product-launch-motion/references/technique.md	97	14dbae92b07f	-	0	Build springs, blur swaps and pure seek rendering
-skills/external/risk-assessment/PROVENANCE.md	22	6d97e4327368	-	0	Record of the risk assessment skill source
+skills/external/risk-assessment/PROVENANCE.md	22	6d97e4327368	-	0	risk-assessment: record source, licence and file hashes
 skills/external/risk-assessment/SKILL.md	40	82e29810a762	-	0	Rate risks by likelihood and impact, assign owners
-skills/external/status-report/PROVENANCE.md	23	8c34ac08fcca	-	0	Record of the status report skill source
+skills/external/status-report/PROVENANCE.md	23	8c34ac08fcca	-	0	status-report: record source, licence and file hashes
 skills/external/status-report/SKILL.md	66	8af8835874cc	-	0	Report status, metrics, risks and decisions needed
 skills/external/sound-effects/LICENSES.md	132	4e917f4899db	-	0	Credits and licences of sounds left out
-skills/external/sound-effects/PROVENANCE.md	54	e75d82f7e2f5	-	0	Record of the sound pass skill source
+skills/external/sound-effects/PROVENANCE.md	54	e75d82f7e2f5	-	0	sound-effects: record source, licence and file hashes
 skills/external/sound-effects/SKILL.md	112	e621636ef2dc	-	0	Cue, beat-grid, place effects and measure loudness
 skills/ffmpeg/SKILL.md	224	79ff8363c5c2	-	0	load before FFmpeg work; probe, map, tag, measure, judge output
 skills/ffmpeg/alpha-and-sequences.md	159	651d50fa1ba4	-	0	keep alpha in ProRes 4444, PNG or VP9, verify data
@@ -134,3 +134,14 @@ skills/ffmpeg/test-bench.md	73	1188b31b932a	-	0	reproduce commands on generated 
 skills/ffmpeg/timestamps-and-variable-frame-rate.md	162	eacea162db64	-	0	make VFR sources constant before editing
 skills/ffmpeg/transitions-xfade-acrossfade.md	182	540791164612	f3d77be44757	1	normalise, compute offsets, set d on fades
 skills/ffmpeg/troubleshooting.md	118	a626778aef6a	a7b2275a8d09	1	read first error, isolate on short sample
+skills/film-editor/checklists/rights-scope-check.md	59	6091df365679	aae9c373b12c	1	record what each rights row permits before cutting
+skills/film-editor/examples/daleel-rough-cut.md	88	7a5fe2b5bfd9	e255e865eb37	11	worked rough cut: shots, beats, length, rhythm, hand-offs
+skills/film-editor/SKILL.md	250	bea8d551e319	-	0	cut every film, lock at signature, deliver versions
+skills/film-editor/checklists/caption-check.md	102	f09b245dc1be	-	0	check Arabic and English caption timing and shaping
+skills/film-editor/checklists/final-film-audit.md	59	2eb51314cc71	-	0	audit delivered files with evidence before review
+skills/film-editor/checklists/passes-and-lock-check.md	47	207b44bbba6f	-	0	take in passes against the locked frame list
+skills/film-editor/checklists/rough-cut-check.md	67	f8e527faf4b4	-	0	pass rough cut on evidence before Director
+skills/film-editor/examples/najd-trailer-cut.md	129	d2d21b4ec2c6	-	0	count clean frames, cut trailer on the beat
+skills/film-editor/examples/rahaal-live-fix.md	85	0750bbde958a	-	0	swap a script fault in a live film
+skills/film-editor/examples/reference-the-fall-cut.md	70	f564473e7bf6	-	0	study action joins of one reference film
+skills/ffmpeg/sources.md	508	29f5ceba3bb0	-	0	look up the page behind each FFmpeg fact
