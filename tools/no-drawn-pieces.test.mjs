@@ -42,3 +42,15 @@ test('every effect name is listed or refused', async () => {
   assert.deepEqual(unlisted([...fx.FX_PIECE_NAMES],
     Object.keys(EFFECT_SHOWS)), []);
 });
+
+test('the page assembler and the library shut the same effects',
+  async () => {
+    const { EFFECT_SHOWS } = await import('./lib/own-pieces-web.mjs');
+    const fx = await ts('packages/site-shaders/src/index.ts');
+    const shut = fx.MARKETING_EFFECT_NAMES.filter(
+      (n) => !fx.MARKETING_OFFERED_EFFECTS.includes(n));
+    assert.deepEqual(shut.sort(), [...refused('fx-piece')].sort());
+    const cards = Object.keys(EFFECT_SHOWS)
+      .filter((n) => /cards/.test(EFFECT_SHOWS[n]));
+    assert.deepEqual(cards.sort(), [...fx.MARKETING_CARD_EFFECTS].sort());
+  });

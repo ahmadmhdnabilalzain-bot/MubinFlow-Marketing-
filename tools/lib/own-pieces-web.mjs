@@ -57,10 +57,9 @@ export const WORLD_SHOWS = all('sky, water and land', 'sky coast dunes '
 
 /** Effect names by what each may show; the drawn ones are refused. */
 export const EFFECT_SHOWS = {
-  ...all('the order\'s own pictures as cards', 'gallery tunnel tilt '
-    + 'marquee carousel helix'),
-  ...all('light, colour and texture', 'grain mesh noise chroma film '
-    + 'beams wobble glow'),
+  ...all('the order\'s own pictures as cards', 'gallery chroma tunnel '
+    + 'film tilt marquee wobble carousel helix'),
+  ...all('light, colour and texture', 'grain mesh noise beams'),
 };
 
 /** Style sheets are layout, type and colour only; by folder. */

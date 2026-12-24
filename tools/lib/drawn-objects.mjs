@@ -40,7 +40,8 @@ const WORLDS = { abstract: made('faceted shapes'),
 export const DRAWN_VALUES = {
   'env-scene': { prop: 'family', values: WORLDS },
   'fx-piece': { prop: 'name', values: { blob: solid, glass: solid,
-    sculpt: solid, orb: solid, star: solid } },
+    sculpt: solid, orb: solid, star: solid,
+    glow: 'it draws arches in a shader' } },
   'cursor-piece': { prop: 'cursor', values: Object.fromEntries(
     DRAWN_CURSORS.map((c) => [c,
       'it draws an object or a creature in code'])) },

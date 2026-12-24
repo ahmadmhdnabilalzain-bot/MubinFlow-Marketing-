@@ -6,6 +6,7 @@ import { geometryFaults } from './code-look-geometry.mjs';
 import { shaderFaults } from './shader-look.mjs';
 import { importFaults, threeSpaces } from './code-look-imports.mjs';
 import { walk, nameOf } from './code-walk.mjs';
+import { CONTROL_ICONS } from './control-icons.mjs';
 
 const SVG_TEXT = /<svg[\s>/]|svg\+xml|w3\.org\/2000\/svg|PHN2Zy/i;
 const DATA_SHAPE = /data:\s*(model\/|application\/(octet-stream|json))/i;
@@ -35,6 +36,27 @@ function stringFaults(text) {
     out.push(...shaderFaults(text).map((w) => `its shader draws ${w}`));
   }
   return out;
+}
+
+/** The text of a string written whole or in joined pieces, or null. */
+function joined(n) {
+  if (n?.type === 'StringLiteral') return n.value;
+  if (n?.type !== 'BinaryExpression' || n.operator !== '+') return null;
+  const [a, b] = [joined(n.left), joined(n.right)];
+  return a === null || b === null ? null : a + b;
+}
+
+/** The pieces of our own control icons, each written as exactly one
+ * whole icon. */
+function iconPieces(root) {
+  const found = new Set();
+  walk(root, (n, parents) => {
+    const up = parents.at(-1);
+    if (up?.type === 'BinaryExpression' || !CONTROL_ICONS.includes(
+      joined(n))) return;
+    walk(n, (piece) => found.add(piece));
+  });
+  return found;
 }
 
 function canvas2d(n, parent) {
@@ -85,7 +107,9 @@ export function scriptFaults(text, path, { config = false } = {}) {
   }
   const found = new Set(importFaults(ast, { config }));
   const spaces = threeSpaces(ast);
+  const icons = iconPieces(ast.program);
   walk(ast.program, (n, parents) => {
+    if (icons.has(n)) return;
     for (const f of nodeFaults(n, parents.at(-1))) found.add(f);
   });
   for (const f of geometryFaults(ast, text, spaces)) found.add(f);

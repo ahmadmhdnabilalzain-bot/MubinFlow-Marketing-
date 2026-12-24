@@ -1,0 +1,21 @@
+Independent review, scope no-drawn: live run, 2026-12-24.
+Real stdio library server, the build check, Chromium (software WebGL).
+The card pages were given a picture file that does not exist: the cards
+stayed flat colour.
+
+export orb: drawn_object - orb: refused, it draws a globe with orbit rings
+export blob: drawn_object - blob: refused, it draws an orrery of solid bodies
+export glass: drawn_object - glass: refused, it draws a glass star
+export sculpt: drawn_object - sculpt: refused, it draws a satin sculpture
+export star: drawn_object - star: refused, it draws a cut star and its frame
+export glow: drawn_object - glow: refused, it draws nested glass arches
+export gallery without atlas: atlas_needed
+export carousel without atlas: atlas_needed
+export marquee without atlas: atlas_needed
+export film without atlas: atlas_needed
+build check of exported beams: []
+build check of exported gallery: []
+build check of exported carousel: []
+beams in Chromium (picture file missing for the card ones): state=live
+gallery in Chromium (picture file missing for the card ones): state=live
+carousel in Chromium (picture file missing for the card ones): state=live
