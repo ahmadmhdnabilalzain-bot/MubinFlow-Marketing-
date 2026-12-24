@@ -43,7 +43,7 @@ skills/operations-manager/examples/usage-report-nakhla.md	87	3c824127ea3a	-	0	pa
 skills/operations-manager/frameworks/access-management.md	160	85af5af71393	-	0	joiners, leavers, client roles and urgent recovery
 skills/operations-manager/frameworks/ad-account-risk.md	96	3f542cc96dfd	-	0	preventing and appealing ad account restrictions
 skills/operations-manager/frameworks/agency-financials.md	291	567711fc1b2c	20a65caf39bf	5	margin, realisation, forecast and board numbers
-skills/operations-manager/frameworks/ai-agent-operations.md	232	c5c440f0fb4f	-	0	run logs, caps, retries, release levels and audit
+skills/operations-manager/frameworks/ai-agent-operations.md	232	c5c440f0fb4f	329157055866	1	run logs, caps, retries, release levels and audit
 skills/operations-manager/frameworks/api-limits-and-errors.md	129	a0eec837374b	-	0	Claude API spend, ramp and size errors
 skills/operations-manager/frameworks/auto-adjust-ladder.md	126	8c0743c854e0	-	0	four rungs of what may change without release
 skills/operations-manager/frameworks/business-continuity.md	83	f453ce93d7fc	-	0	backup targets and single points of failure
@@ -81,3 +81,36 @@ skills/operations-manager/library/m4/index.md	18	049bfe809df6	-	0	list of unit M
 skills/operations-manager/library/m4/m4-example-backup-status.md	40	a00ed9992511	-	0	choosing backup and status tools for a studio
 skills/operations-manager/library/m4/status-uptime.md	99	c7240a64e60d	-	0	Uptime Kuma and Gatus settings and choice
 skills/operations-manager/library/m4/workflow-open-source.md	98	91cf8cbdb40a	6e7efaac81b3	1	licence reading for Activepieces and n8n
+skills/operations-manager/playbooks/automation-management.md	99	87fc80413ac5	-	0	How we build, shadow, run and retire an automation safely
+skills/operations-manager/playbooks/bottleneck.md	71	1ff4afc8dce5	-	0	Finding the constrained stage and acting on it first
+skills/operations-manager/playbooks/capacity-planning.md	239	e87cd662a9ad	8fa0a581966a	1	Weekly load arithmetic, the eighty per cent line and fixes
+skills/operations-manager/playbooks/client-offboarding.md	159	8027b2589e9d	-	0	Handing back client assets, access removal and the deletion list
+skills/operations-manager/playbooks/client-service-levels.md	199	c8768420599f	a7310041789b	1	Triage tiers, response targets, escalation and monthly breach report
+skills/operations-manager/playbooks/confirm-resources.md	159	538c354562d3	b7503dfda0fb	1	Confirming hours, seats, access and start date for new clients
+skills/operations-manager/playbooks/cost-control.md	79	a5219e3e4d37	-	0	Monthly cost per client, model spend and saving levers
+skills/operations-manager/playbooks/cost-per-piece-and-messages.md	73	6f9aa6de2c5b	cb5f0ac0567e	1	Cost per approved piece and WhatsApp send pricing advice
+skills/operations-manager/playbooks/hiring-onboarding.md	156	5b62173e86f4	-	0	Role requests, onboarding steps and UAE employment facts
+skills/operations-manager/playbooks/incident-response.md	275	89332e5a082a	cd2860c9dfd7	1	Containment, recovery order, replay, wrong posts and review record
+skills/operations-manager/playbooks/meeting-retro.md	171	6865cb4d06ef	-	0	Chairing a blameless retrospective with at most three changes
+skills/operations-manager/playbooks/ops-review.md	106	f19b4562ca61	17a6cbac9202	1	Four-weekly operations review steps, metrics and risks
+skills/operations-manager/playbooks/quality-system.md	93	5ab77d26a8aa	70194dc9213d	1	Review gates, error log, agreement check and corrective action
+skills/operations-manager/playbooks/retention-schedule.md	118	693025ab800f	-	0	How long each class of client data is kept and removed
+skills/operations-manager/playbooks/reviews-in-the-room.md	163	e2c13853827e	a88a9409bb7f	4	Preparing review packs, hard questions and standards by influence
+skills/operations-manager/playbooks/scope-and-new-orders.md	223	631bc525a007	e48c30df47f3	2	Detecting creep from hours and approvals; new paid orders
+skills/operations-manager/playbooks/service-levels-arabic.md	80	8aafe719ed82	-	0	Arabic service level lines and the editor hand-off note
+skills/operations-manager/playbooks/sign-off-gates.md	124	c90901dd6cc1	-	0	What operations checks before accepting plans, builds and reports
+skills/operations-manager/playbooks/sop-writing.md	95	8ed9c86dcaa4	-	0	When an SOP is right and how to write and test it
+skills/operations-manager/playbooks/team-leadership.md	191	0aab8daf7e83	-	0	Objectives, one-to-ones, coaching, cover and UAE disciplinary rules
+skills/operations-manager/playbooks/tool-governance.md	77	8c8d7be8bc09	-	0	Inventory, renewals, access reviews and retirement of tools
+skills/operations-manager/playbooks/usage-recording.md	78	36f09a87f502	449710b705e7	1	Writing the usage report from the metered gateway record
+skills/operations-manager/playbooks/vendors-freelancers.md	94	47b9a042d343	5d7aaa126b08	2	Selecting, contracting, briefing and paying vendors and freelancers
+skills/operations-manager/playbooks/watch-rules.md	114	1371ca779d60	4d36e4187168	2	Alert rules, budget lines, who is told and hard stops
+skills/operations-manager/playbooks/website-launch-signoff.md	97	e303e6854d98	78a4c97fde20	1	Operations gate before a client releases a whole website
+skills/operations-manager/sources.md	1366	576de40b53d8	-	0	Numbered source list behind the operations pack with dates read
+skills/operations-manager/templates/ops-review.md	101	e4a3ebef7849	-	0	Shape of the monthly operations review artifact and its tables
+skills/operations-manager/templates/resource-confirmation.md	65	daf07b4ed55a	-	0	Shape of the resource confirmation with people, tools and date
+skills/operations-manager/templates/security-questionnaire-answers.md	91	bb9451a79cb9	-	0	Shape of answers to a buyer's security questionnaire
+skills/operations-manager/templates/sop.md	84	b56eabb9d50e	-	0	Shape of a standard operating procedure with test record
+skills/operations-manager/templates/usage-report.md	90	de6f1c146039	-	0	Shape of the usage report built from paid call records
+skills/operations-manager/tools.md	96	32e11a3c971c	-	0	Task, time, vault and automation tools and their limits
+skills/operations-manager/uae.md	120	839e43a4f2f9	3b39cc5950ba	1	UAE working week, freelancers, invoices, tax and data notes

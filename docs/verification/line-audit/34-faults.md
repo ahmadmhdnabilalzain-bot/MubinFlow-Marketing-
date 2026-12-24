@@ -263,3 +263,131 @@ Line numbers are those of the text as read.
   Now: - Activepieces fits an agency that wants a free community build under MIT
   for its own flows, many ready pieces and a sandboxed code step.
   Why: offered running it for clients; a client automation service is not sold
+- skills/operations-manager/playbooks/capacity-planning.md, line 116.
+  Said: Added work for a client is priced by a the owner's fixed price (4ml); no
+  discount.
+  Now: Added work for a client is priced at the owner's fixed price (4ml); no
+  discount.
+  Why: garbled words about who sets the price
+- skills/operations-manager/playbooks/confirm-resources.md, line 124.
+  Said: The price is the formula and is not renegotiated (4ch); the Managing
+  Director settles whether to take the client.
+  Now: The price is the set price (4qy) and is not renegotiated; the Managing
+  Director settles whether to take the client.
+  Why: said the price is a formula; it comes from the set price list
+- skills/operations-manager/playbooks/cost-per-piece-and-messages.md, line 29.
+  Said: The managing director uses this figure for pricing; hand it over, do not
+  price.
+  Now: The figure may be read when the owner sets prices (4qq); hand it over, do
+  not price.
+  Why: said the managing director prices from this figure; pricing is parked and
+  the owner's
+- skills/operations-manager/playbooks/incident-response.md, line 26.
+  Said: Level 4 means a phone call to the Managing Director at any hour, as in
+  step 4 below.
+  Now: Level 4 means telling the Managing Director at once, at any hour, as in
+  step 4 below.
+  Why: required a phone call to the Managing Director, an agent; no calls
+- skills/operations-manager/playbooks/client-service-levels.md, line 137.
+  Said: - A tier 1 promise outside service hours exists only with a named
+  on-call rota: a primary and a secondary, a phone number each, and paging
+  response times agreed in advance (typically minutes for a user-facing
+  system) [S89].
+  Now: - A tier 1 promise outside service hours exists only with a named on-call
+  rota: a primary and a secondary who get the app alert and email, and paging
+  response times agreed in advance (typically minutes for a user-facing
+  system) [S89].
+  Why: on-call rota relied on phone numbers; nobody phones
+- skills/operations-manager/playbooks/reviews-in-the-room.md, line 10.
+  Said: A person presents: the Managing Director for the agency's own or board
+  review; a client gets the written report (operations supplies the delivery
+  and service-level section); an agency director for a staff or supplier
+  meeting.
+  Now: Only the owner presents, at meetings the owner holds; a client gets the
+  written report (operations supplies the delivery and service-level section).
+  Why: had the Managing Director (an agent) and an agency director present as
+  people
+- skills/operations-manager/playbooks/reviews-in-the-room.md, line 19.
+  Said: **Trigger:** the quarterly review is due; the Managing Director or a
+  client asks for a meeting;
+  Now: **Trigger:** the quarterly review is due; the owner asks for a meeting,
+  or a client asks for a review (answered in writing);
+  Why: offered client meetings we do not hold
+- skills/operations-manager/playbooks/reviews-in-the-room.md, line 63.
+  Said: 7. **Hand the pack** to the presenter 48 hours before, with a call to
+  walk through it.
+  Now: 7. **Hand the pack** to the presenter 48 hours before, with a short note
+  on how to read it.
+  Why: planned a walk-through call
+- skills/operations-manager/playbooks/reviews-in-the-room.md, line 134.
+  Said: The agency director will present at Thursday's meeting. The agent's
+  pack:
+  Now: The owner will take it at Thursday's review. The agent's pack:
+  Why: an agency director presenting does not exist
+- skills/operations-manager/playbooks/ops-review.md, line 81.
+  Said: **Effort:** two to four hours of agent time and one hour of a person's
+  reading.
+  Now: **Effort:** two to four hours of agent time and one hour of the Managing
+  Director's reading.
+  Why: said a person reads the review; the Managing Director agent does
+- skills/operations-manager/playbooks/quality-system.md, line 79.
+  Said: - Repeated error from one person: coach privately; a process fix will
+  not help.
+  Now: - Repeated error from one person: check the process first (step 2), then
+  coach privately.
+  Why: said a process fix will not help, against the blameless rule in the same
+  file
+- skills/operations-manager/playbooks/usage-recording.md, line 32.
+  Said: such a call at its estimate until a person resolves it.
+  Now: such a call at its estimate until it is settled (step 3).
+  Why: said a person settles unknown costs
+- skills/operations-manager/playbooks/scope-and-new-orders.md, line 166.
+  Said: creator network or one shooter, the day it fails, and the
+  Now: creator network or one freelancer, the day it fails, and the
+  Why: named a shooter as a supplier line; no shoots are sold
+- skills/operations-manager/playbooks/scope-and-new-orders.md, line 220.
+  Said: - Never grant a discount to settle it; trade scope or term by a new
+  sheet (4ch).
+  Now: - Never grant a discount to settle it; more scope is a new order the
+  client places and pays first (4qy).
+  Why: offered a new price sheet traded by hand
+- skills/operations-manager/playbooks/watch-rules.md, line 87.
+  Said: monthly model budget uses 70): pages a named on-call phone, the primary,
+  with a secondary if there is no acknowledgement in 5 minutes for a spend
+  alert [S89].
+  Now: monthly model budget uses 70): pages a named primary by app alert and
+  email, with a secondary if there is no acknowledgement in 5 minutes for a
+  spend alert [S89].
+  Why: paged an on-call phone; nobody phones
+- skills/operations-manager/playbooks/watch-rules.md, line 97.
+  Said: For each rota, name the primary and secondary, their phone numbers and
+  the hours covered,
+  Now: For each rota, name the primary and secondary, how the alert reaches them
+  and the hours covered,
+  Why: rota kept phone numbers
+- skills/operations-manager/frameworks/ai-agent-operations.md, line 127.
+  Said: - Alerts at 70 per cent go to a named on-call phone, not a shared
+  Now: - Alerts at 70 per cent go to a named on-call agent by app alert and
+  email, not a shared
+  Why: sent budget alerts to a phone
+- skills/operations-manager/playbooks/vendors-freelancers.md, line 49.
+  Said: verify any change of bank details by a call-back.
+  Now: verify any change of bank details through a channel already on file,
+  never the one the request came by.
+  Why: required a call-back; we make no calls
+- skills/operations-manager/playbooks/vendors-freelancers.md, line 78.
+  Said: - Payment fraud by changed bank details: call-back verification.
+  Now: - Payment fraud by changed bank details: verify on a channel already on
+  file, never the one that asked.
+  Why: required a call-back; we make no calls
+- skills/operations-manager/playbooks/website-launch-signoff.md, line 92.
+  Said: - Launching on a Thursday evening with nobody watching the weekend.
+  Now: - Launching on a Friday afternoon with nobody watching the weekend.
+  Why: old Friday-Saturday weekend; the UAE weekend is Saturday and Sunday
+- skills/operations-manager/uae.md, line 68.
+  Said: vendor's legal name and a call-back verification of any change of bank
+  details (a standard fraud route) [judgment].
+  Now: vendor's legal name, and verify any change of bank details on a channel
+  already on file, never the one that asked (a standard fraud route)
+  [judgment].
+  Why: required a call-back; we make no calls

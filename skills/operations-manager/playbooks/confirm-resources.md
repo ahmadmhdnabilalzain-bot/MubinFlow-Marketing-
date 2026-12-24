@@ -121,8 +121,8 @@ by the Managing Director in writing.
 - The client needs a tool that fails the data check: propose an
   alternative before the kickoff, not after.
 - Onboarding hours exceed the proposal: tell the Managing Director
-  before the start. The price is the formula and is not renegotiated
-  (4ch); the Managing Director settles whether to take the client.
+  before the start. The price is the set price (4qy) and is not
+  renegotiated; the Managing Director settles whether to take the client.
 
 ## Failure modes
 
