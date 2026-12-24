@@ -21,8 +21,8 @@
 
 | Destination id | Placement | Language |
 |---|---|---|
-| D1 | LinkedIn feed video, square, 20 s, 1:1 (master) | en |
-| D2 | LinkedIn feed video, square, 20 s, 1:1 | ar |
+| D1 | LinkedIn feed video, square, 30 s, 1:1 (master) | en |
+| D2 | LinkedIn feed video, square, 30 s, 1:1 | ar |
 | D3 | Instagram Reels, vertical, 8 s loop, 9:16 | en |
 
 ## Routes
@@ -98,8 +98,8 @@ Not applicable: nothing is filmed; no shoot is booked.
   - hook, 9. Evidence: three hooks: A the days left in large numerals
     (chosen: read in one glance), B "Is your VAT return ready?", C the
     filing date on a calendar. B is tested on D3 by 3-second hold.
-  - story, 9. Evidence: D1 and D2: second 0 the days left; 5 the date; 10
-    what is at stake, filing on time; 15 the turn, "Book a call"; 20 hold.
+  - story, 9. Evidence: D1 and D2: second 0 the days left; 7 the date; 15
+    what is at stake, filing on time; 23 the turn, "Book a call"; 30 hold.
     D3 turns at second 5. First frame: a count; pay-off: the booked day.
   - message, 9. Evidence: "Book a call before the filing date" is the
     pay-off line in both languages; no other claim on screen or caption.

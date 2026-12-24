@@ -59,21 +59,50 @@ test('a logo routes page says how its symbol is made', () => {
   }
 });
 
-// A reel runs 30 to 45 s as standard, up to 60 (LEDGER 4wi).
-const REELS = {
-  'skills/quality-reviewer/examples/nakhla-reel-beats-field.md':
-    /a (\d+)-second reel/,
-  'skills/trend-analyst/examples/budget-trend-bahar.md':
-    /a weekly (\d+)-second reel/,
-  'skills/social-media-manager/examples/video-brief-sahaab.md':
-    /- Length: (\d+) seconds/,
+// The one table of example film lengths, in seconds (LEDGER 4wi: a reel
+// runs 30 to 45 s; the retimed examples sit at 30 to 36). Change a length
+// here and in its example together.
+const FILMS = {
+  'quality-reviewer/examples/nakhla-reel-beats-field':
+    [36, /a (\d+)-second reel/],
+  'trend-analyst/examples/budget-trend-bahar':
+    [30, /a weekly (\d+)-second reel/],
+  'social-media-manager/examples/video-brief-sahaab':
+    [36, /- Length: (\d+) seconds/],
+  'quality-reviewer/examples/daleel-film-audit': [36, /Length (\d+) s,/],
+  'quality-reviewer/examples/disclosure-record-film': [36, /(\d+)-second/],
+  'quality-reviewer/examples/disclosure-record-voice':
+    [30, /(\d+)-second reel/],
+  'sound-designer/examples/sound-pass-rimal-film':
+    [33, /(\d+)-second roast/],
+  'film-editor/examples/sahaab-video-deliverable': [33, /(\d+)-second reel/],
+  'film-editor/examples/rimal-rough-cut': [30, /Seconds: (\d+)\.0 \(/],
+  'film-editor/examples/rimal-video-deliverable':
+    [30, /the (\d+)-second drip-bag/],
+  'film-producer/examples/tharwa-production-plan':
+    [30, /square, (\d+) s, 1:1 \(master\)/],
+  'copywriter/examples/daleel-video-script':
+    [32, /9x16 video, (\d+) seconds/],
+  'costing-analyst/examples/variance-split-no-coverage':
+    [30, /8 films of (\d+) s\./],
 };
 
-test('a reel in these examples has the settled length', () => {
-  for (const [file, pattern] of Object.entries(REELS)) {
-    const seconds = Number(read(file).match(pattern)?.[1]);
-    assert.ok(seconds >= 30 && seconds <= 60, `${file}: ${seconds}`);
+test('each example film has the length the table gives it', () => {
+  for (const [file, [seconds, how]] of Object.entries(FILMS)) {
+    assert.ok(seconds >= 30 && seconds <= 36, `${file}: ${seconds}`);
+    const stated = Number(read(`skills/${file}.md`).match(how)?.[1]);
+    assert.equal(stated, seconds, file);
   }
+});
+
+test('the Rimal drip-bag cut list adds up to its length', () => {
+  const cut = read('skills/film-editor/examples/rimal-rough-cut.md');
+  const shots = [...cut.matchAll(/- s\d\d: asset \S+ in (\d+), out (\d+)/g)];
+  const frames = shots.map((m) => Number(m[2]) - Number(m[1]));
+  // s03 runs at 120 per cent: 108 source frames make 90 on the timeline.
+  frames[2] /= 1.2;
+  assert.equal(shots.length, 11);
+  assert.equal(frames.reduce((a, b) => a + b, 0), 30 * 24);
 });
 
 test('a starter for a brand site says it is not the whole depth', () => {
@@ -86,19 +115,7 @@ test('a starter for a brand site says it is not the whole depth', () => {
   assert.deepEqual(starters.filter((f) => !read(f).includes('5bb')), []);
 });
 
-// 4wi: a reel film is 30 to 45 s, up to 60; an ad keeps its own length.
-test('the retimed film chains are reel length', () => {
-  const films = {
-    'quality-reviewer/examples/daleel-film-audit': /Length (\d+) s,/,
-    'quality-reviewer/examples/disclosure-record-film': /(\d+)-second/,
-    'quality-reviewer/examples/disclosure-record-voice': /(\d+)-second reel/,
-    'sound-designer/examples/sound-pass-rimal-film': /(\d+)-second roast/,
-    'film-editor/examples/sahaab-video-deliverable': /(\d+)-second reel/,
-  };
-  for (const [file, how] of Object.entries(films)) {
-    const n = Number(read(`skills/${file}.md`).match(how)?.[1]);
-    assert.ok(n >= 30 && n <= 60, `${file}: ${n}`);
-  }
+test('the sweets ad keeps its own length (4wi)', () => {
   assert.match(read('skills/generation-specialist/examples/'
     + 'dar-al-hilwa-sweets-film.md'), /Reels ad, 20 s/);
 });

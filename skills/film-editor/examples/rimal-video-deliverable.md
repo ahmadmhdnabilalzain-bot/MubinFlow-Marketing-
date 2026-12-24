@@ -18,7 +18,7 @@
 
 ## Summary
 - Piece id: c0171
-- Job: the 18-second drip-bag morning film, cut for Instagram Reels in
+- Job: the 30-second drip-bag morning film, cut for Instagram Reels in
   Arabic, a 6-second Stories cut and an English version for the site.
 - Leading piece: no
 
@@ -36,23 +36,23 @@ The case is in the `creative-brief`; this document adds its own part.
 
 - D1: rim_c0171_vid_9x16_ar_v1.mp4; Instagram Reels, vertical short;
   right size per platform-specs, delivery-ceilings (row: vertical
-  short); 1080 x 1920; 18.0 s; 24 fps; -14.1 LUFS, -1.5 dBTP; 17200 KB.
+  short); 1080 x 1920; 30.0 s; 24 fps; -14.1 LUFS, -1.5 dBTP; 28700 KB.
 - D2: rim_c0171_vid_9x16_ar_s6_v1.mp4; Instagram Stories, 6-second cut;
   right size per platform-specs, delivery-ceilings (row: vertical
   short); 1080 x 1920; 6.0 s; 24 fps; -14.0 LUFS, -1.4 dBTP; 6100 KB.
 - D3: rim_c0171_vid_9x16_en_v1.mp4; landing page, vertical embed; right
   size per platform-specs, delivery-ceilings (row: vertical short);
-  1080 x 1920; 18.0 s; 24 fps; -14.2 LUFS, -1.5 dBTP; 17400 KB.
+  1080 x 1920; 30.0 s; 24 fps; -14.2 LUFS, -1.5 dBTP; 29000 KB.
 - D4: rim_c0171_vid_clean_9x16_ar_v1.mov; internal file, no titles; right
-  size none, internal file; 1080 x 1920; 18.0 s; 24 fps; -14.1 LUFS,
-  -1.5 dBTP; 168000 KB.
+  size none, internal file; 1080 x 1920; 30.0 s; 24 fps; -14.1 LUFS,
+  -1.5 dBTP; 280000 KB.
 
 Versions and covers:
 | Destination id | Cut from | Length | Cover |
 |---|---|---|---|
-| D1 | master, lock list v1 | 18.0 s | s01 frame 24 |
-| D2 | master frames 0-45, 195-240, 378-432 | 6.0 s | s01 frame 24 |
-| D3 | master, English titles | 18.0 s | s01 frame 24 |
+| D1 | master, lock list v1 | 30.0 s | s01 frame 24 |
+| D2 | master frames 0-45, 195-240, 666-720 | 6.0 s | s01 frame 24 |
+| D3 | master, English titles | 30.0 s | s01 frame 24 |
 
 D3's English hook needs its own hold. "Your morning starts with a cup"
 is 6 words (0.3 + 6 x 0.25 = 1.8 s = 43.2, so 44 frames) and 30
@@ -83,7 +83,7 @@ different, smaller film with its own hook line, signed with the master.
 - Item A3: input 2; pass. Evidence: the faults noted at s01 frame 70 and
   s02 frame 71 are outside the cut; none visible at phone size.
 - Item A4: input 2; pass. Evidence: the box in s07 is the composited real
-  box; its label read in frame 410 matches the reference.
+  box; its label read in frame 700 matches the reference.
 - Item A5: input 2; pass. Evidence: no generated lettering in any frame
   of the 18 listed in the stills.
 - Item A10: input 2; pass. Evidence: cover read at 120 pixels wide and
@@ -93,7 +93,7 @@ different, smaller film with its own hook line, signed with the master.
 
 - Lines:
   - hook, 8. Subject and motion by frame 3; the line at frame 12.
-  - story, 7. One pour, one turn, one offer; the turn lands at 315.
+  - story, 7. One pour, one turn, one offer; the turn lands at 600.
   - pacing, 7. Longest stretch 90 frames, with a speed change.
   - clarity, 8. One message and one call to action.
   - picture, 7. The faults at s01, s02 and s03 are cut out.
@@ -122,7 +122,7 @@ different, smaller film with its own hook line, signed with the master.
 
 | Part | Provider | Model | Step |
 |---|---|---|---|
-| Shots s01 to s06 | video-provider-a | video-model-1 | shots |
+| Shots s01 to s11 bar s07 | video-provider-a | video-model-1 | shots |
 | Voice | voice-provider-a | voice-model-1 | voice-ar |
 | Music bed | music-provider-a | music-model-1 | music-bed |
 
@@ -139,8 +139,8 @@ Content Credentials of the generated assets are kept in the export.
 
 ## Cost
 - Piece record: c0171
-- Estimate: 2100000
-- Actual: 1650000
+- Estimate: 3300000
+- Actual: 2700000
 - Operator release: none
 
 ## Still to confirm
