@@ -90,15 +90,15 @@
            "forge-automotive": {
                                 "theme": "d", "product": 0, "made": "fp",
                                 "phone": "col", "load": "0.7 MB",
-                                "first": "1.0 s", "head": "115 px",
-                                "body": "21 px", "one": "one car a screen",
-                                "cap": 1, "at": 2560
+                                "first": "1.0 s", "head": "86 px",
+                                "body": "16 px", "one": "one car a screen",
+                                "cap": 1
                                },
            "general-fusion": {
                               "theme": "m", "product": 1, "made": "fp",
                               "phone": "col", "load": "32 MB",
-                              "first": "0.35 s", "head": "72 px",
-                              "body": "16 px", "cap": 1, "at": 2560
+                              "first": "0.35 s", "head": "54 px",
+                              "body": "12 px", "cap": 1
                              },
            "good-meat": {
                          "theme": "m", "product": 1, "made": "fp",
@@ -119,8 +119,7 @@
            "hanwha-ocean": {
                             "theme": "l", "product": 1, "made": "3f",
                             "phone": "col", "load": "3 MB", "first": "8.8 s",
-                            "head": "98 px", "body": "25 px", "cap": 1,
-                            "at": 2560
+                            "head": "74 px", "body": "19 px", "cap": 1
                            },
            "hubtown": {
                        "theme": "d", "product": 0, "made": "3", "phone": "tall",
@@ -157,7 +156,7 @@
            "lightship": {
                          "theme": "l", "product": 1, "made": "fp",
                          "phone": "col", "load": "16.9 MB", "first": "0.6 s",
-                         "head": "77 px", "body": "", "cap": 1, "at": 2560
+                         "head": "58 px", "body": "", "cap": 1
                         },
            "m2-clinic": {
                          "theme": "d", "product": 1, "made": "3",
@@ -193,7 +192,7 @@
            "on-energy": {
                          "theme": "m", "product": 1, "made": "3f",
                          "phone": "col", "load": "13.4 MB", "first": "0.6 s",
-                         "head": "83 px", "body": "17 px", "cap": 1, "at": 2560
+                         "head": "62 px", "body": "13 px", "cap": 1
                         },
            "oryzo": {
                      "theme": "d", "product": 1, "made": "", "phone": "tall",
@@ -213,7 +212,7 @@
            "polestar": {
                         "theme": "m", "product": 1, "made": "fp",
                         "phone": "col", "load": "1.4 MB", "first": "0.37 s",
-                        "head": "107 px", "body": "", "cap": 1, "at": 2560
+                        "head": "80 px", "body": "", "cap": 1
                        },
            "rivian": {
                       "theme": "l", "product": 1, "made": "fp", "phone": "col",
@@ -260,8 +259,8 @@
            "terminal-industries": {
                                    "theme": "m", "product": 1, "made": "3f",
                                    "phone": "tall", "load": "4.5 MB",
-                                   "first": "336 ms", "head": "105 px",
-                                   "body": "18 px", "cap": 1, "at": 2560
+                                   "first": "336 ms", "head": "79 px",
+                                   "body": "14 px", "cap": 1
                                   },
            "tracing-art": {
                            "theme": "l", "product": 1, "made": "p",
@@ -286,8 +285,7 @@
            "zettajoule": {
                           "theme": "l", "product": 1, "made": "fp",
                           "phone": "col", "load": "3.95 MB", "first": "0.67 s",
-                          "head": "190 px", "body": "24 px", "cap": 1,
-                          "at": 2560
+                          "head": "143 px", "body": "18 px", "cap": 1
                          }
           },
  "absent": [
