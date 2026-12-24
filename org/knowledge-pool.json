@@ -848,7 +848,7 @@
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10621008
+   "bytes": 10620958
   },
   "seo-geo/craft": {
    "files": 964,
@@ -43099,9 +43099,9 @@
     "SKILL.md": [
      "Trend and Culture Analyst",
      "You tell the agency what is rising in the Emira...",
-     "2c2f1ea9d5f9025e",
+     "1737c4585c947775",
      "craft",
-     11876
+     11866
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -43244,9 +43244,9 @@
      "sensitivity-screen.md": [
       "The sensitivity screen",
       "Read before any row enters `rising` as a ride,...",
-      "bc9a29954a235b1f",
+      "0c7ccb00303bdbe7",
       "craft",
-      8619
+      8599
      ],
      "series-join-and-post-mortem.md": [
       "Read a changed series, time the join, learn fro...",
@@ -43469,9 +43469,9 @@
      "brand-pile-on.md": [
       "Playbook: the brand is the pile-on",
       "The morning scan, or any read, finds the client...",
-      "4e64350886b48314",
+      "b0f9ab682c408993",
       "craft",
-      5185
+      5175
      ],
      "brief-sites-72-hours.md": [
       "Playbook: brief several sites in 72 hours",
@@ -43504,9 +43504,9 @@
      "daily-scan.md": [
       "Playbook: the daily scan",
       "Every morning Gulf time, and again when news br...",
-      "71c7e4901de504d3",
+      "d9cbd486f14a4536",
       "craft",
-      3897
+      3887
      ],
      "listen-to-replies.md": [
       "Playbook: listen to comments, replies and creat...",
