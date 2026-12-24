@@ -113,3 +113,92 @@ Line numbers are those of the text as read.
 - skills/crm-email-specialist/uae.md, line 94: said "Zoho opened UAE data
   centres (no residency caveat)"; now "CRM data residency there not confirmed,
   promise none". Two UAE data centres announced, CRM residency not confirmed.
+- skills/cro-specialist/examples/experiment-plan-rimal-roastery.md, line 96:
+  said "runs three more weeks if guardrails are healthy"; now "the extension
+  also needs the calendar to allow it (Ramadan)". Three more weeks from 1
+  February would run into Ramadan, which the plan excludes.
+- skills/cro-specialist/examples/landing-page-spec-rawda-open-day.md, line 71:
+  said "10 words"; now "13 words". Wrong count.
+- skills/cro-specialist/examples/landing-page-spec-rawda-open-day.md, line 73:
+  said "14 words"; now "15 words". Wrong count.
+- skills/cro-specialist/examples/landing-page-spec-rawda-open-day.md, line 193:
+  said "no mention that the open day falls in Ramadan"; now "Ramadan note added
+  to the launch plan". 20 February 2027 falls inside Ramadan and calendar
+  conflicts must be listed.
+- skills/cro-specialist/examples/landing-page-spec-sahaab-skin-clinic.md, line
+  12: said "released 2026-12-06"; now "released 2026-12-07". The release was
+  dated before the client approval of 2026-12-07.
+- skills/cro-specialist/examples/landing-page-spec-sahaab-skin-clinic.md, line
+  53: said "headline up to 12 words"; now "2 to 4 words is the aim; no count
+  refuses an approved headline". Settled: no word count alone refuses a
+  headline.
+- skills/cro-specialist/examples/landing-page-spec-sahaab-skin-clinic.md, line
+  103: said "headline limit 12 (both languages)"; now "no headline limit".
+  Settled: headlines carry no word limit.
+- skills/cro-specialist/examples/landing-page-spec-sahaab-skin-clinic.md, line
+  105: said "11 words"; now "10 words". Wrong count.
+- skills/cro-specialist/examples/landing-page-spec-sahaab-skin-clinic.md, line
+  152: said "Arabic-Indic digits in the thank-you line"; now "Western digits".
+  The same spec sets Western digits on both pages.
+- skills/cro-specialist/examples/low-traffic-plan-falak-pottery.md, line 91:
+  said "no Arabic-only page without a reader"; now "recording only after opt-in
+  (Arabic is read by the agents)". No person reads Arabic for us; recording
+  needs opt-in first.
+- skills/cro-specialist/examples/low-traffic-plan-tharwa-advisory.md, line 11:
+  said "16 bookings a month across the site; this page 16 of 900"; now "16 a
+  month from this page". The two figures could not both be true.
+- skills/cro-specialist/examples/low-traffic-plan-tharwa-advisory.md, line 55:
+  said "note text with a missing opening quote"; now "quote closed properly".
+  Broken quotation the developer would copy.
+- skills/cro-specialist/examples/switchback-plan-bayt-fix.md, line 11: said
+  "3,300 active providers at 3.0 each, with 900 bookings a day"; now "300
+  providers". 3,300 x 3.0 is 9,900, not 900.
+- skills/cro-specialist/frameworks/accessibility-for-conversion.md, line 157:
+  said ""the right-to-left checks of the next file""; now "a link to the Arabic
+  and RTL file". There is no next file to follow.
+- skills/cro-specialist/frameworks/behaviour-models-and-evidence.md, line 44:
+  said "about 80% chose to repeat the trial"; now "most chose to repeat it". The
+  share had no source; a round figure invented is worse than none.
+- skills/cro-specialist/frameworks/form-design-evidence.md, line 44: said "one
+  page of 4 to 6; multi-step when branching or easy first step"; now "one page
+  up to 7, steps with progress from 8". Settled: one page up to 7 fields, steps
+  from 8.
+- skills/cro-specialist/frameworks/form-design-evidence.md, line 52: said "long
+  means six or more"; now "long means 8 or more". Same settled line.
+- skills/cro-specialist/frameworks/form-design-evidence.md, line 115: said "do
+  not split under five fields"; now "one page up to 7 fields". Same settled
+  line.
+- skills/cro-specialist/frameworks/message-match-and-first-screen.md, line 69:
+  said "show the screen to five people from the audience"; now "five blind
+  task-visitor runs". The agent recruits nobody and cannot show a screen to
+  people.
+- skills/cro-specialist/frameworks/microcopy-and-ux-writing.md, line 169: said
+  ""Add 9 digits after 05""; now "05 and 8 more digits". A UAE mobile is 05 plus
+  8 digits.
+- skills/cro-specialist/frameworks/motion-and-3d-hero-testing.md, line 95: said
+  "belongs to "the owner""; now "belongs to the client's authorised user". For
+  client work the client releases, not the agency owner.
+- skills/cro-specialist/frameworks/offers-and-dark-patterns.md, line 30: said
+  "price including VAT"; now "including VAT where charged". Client prices follow
+  the client's tax position.
+- skills/cro-specialist/frameworks/offers-and-dark-patterns.md, line 126: said
+  "price in AED incl. VAT"; now "VAT included where charged". Same VAT rule.
+- skills/cro-specialist/frameworks/page-speed-and-mobile.md, line 67: said
+  "range 104 to 184"; now "range 106 to 182". 9,600 x 1.1 and 1.9 points is 106
+  and 182.
+- skills/cro-specialist/frameworks/page-speed-and-mobile.md, line 70: said "AED
+  8,200 to 17,900"; now "AED 8,400 to 17,700". Follows from the corrected lead
+  range at 36 and 44 per cent.
+- skills/cro-specialist/frameworks/prompts-and-overlays.md, line 52: said
+  "banner or sticky bar with no first-screen limit"; now "never over the first
+  screen". Settled: no banner or sales pop-up over the first screen.
+- skills/cro-specialist/frameworks/prompts-and-overlays.md, line 98: said "dated
+  2026 price list example"; now "undated". The year is about to pass.
+- skills/cro-specialist/frameworks/ratio-metrics-delta-method.md, line 63: said
+  ""a order""; now ""an order"". Typing error.
+- skills/cro-specialist/frameworks/seo-split-tests.md, line 130: said "under
+  about 20 comparable pages"; now "under about 30". The same file sets the limit
+  at 30.
+- skills/cro-specialist/frameworks/survey-design.md, line 115: said "five to six
+  users per group"; now "five to six task-visitor runs, no recruiting". The user
+  research playbook rules out recruiting.

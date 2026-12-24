@@ -63,3 +63,42 @@ skills/crm-email-specialist/templates/lifecycle-map.md	121	187d8a172c61	692c159f
 skills/crm-email-specialist/templates/lifecycle-report.md	76	78cdc9f61f19	-	0	Fill the monthly lifecycle report with reconciled tables
 skills/crm-email-specialist/tools.md	146	b841ebcc6e39	3654d4e0875d	1	Choose and use CRM, email and WhatsApp tools within limits
 skills/crm-email-specialist/uae.md	131	b33acf698764	332479b45578	1	Adjust channels, language, calendar and hosting for UAE clients
+skills/cro-specialist/SKILL.md	249	7120f83f5d8c	-	0	Routes conversion work: audit, test, form or page-spec decisions.
+skills/cro-specialist/checklists/pre-handoff.md	54	c4a0c3b13636	-	0	Gate a conversion deliverable before it leaves the agent.
+skills/cro-specialist/checklists/test-readout-review.md	153	959470e096d3	-	0	Check a test result for validity before calling a winner.
+skills/cro-specialist/examples/cro-audit-daleel-home-care.md	207	456d4766902f	-	0	Shows a ranked home-service page audit with evidence grades.
+skills/cro-specialist/examples/experiment-plan-rimal-roastery.md	130	63e8f0a64c37	4d91bb35ee56	1	Shows how to plan a checkout A/B test with dates.
+skills/cro-specialist/examples/landing-page-spec-rawda-open-day.md	207	4792f3d0f4f2	8cb06b54475f	3	Specifies a bilingual school open-day registration page for builders.
+skills/cro-specialist/examples/landing-page-spec-sahaab-skin-clinic.md	228	b32a15e7cbd0	7c6e60a12ac4	5	Specifies a clinic consultation landing page with release conditions.
+skills/cro-specialist/examples/low-traffic-plan-falak-pottery.md	141	3824a9f2bb9b	a9d4c4408564	1	Plans improvements for a tiny studio that cannot test.
+skills/cro-specialist/examples/low-traffic-plan-tharwa-advisory.md	93	1067ef9fb8e2	1c15b778931b	2	Plans before-and-after changes for a low-traffic advisory firm.
+skills/cro-specialist/examples/sahaab-assessment-conversion.md	93	a42cba04324b	-	0	Decides what a clinic assessment page should ask and show.
+skills/cro-specialist/examples/switchback-plan-bayt-fix.md	75	c6a7c0b60500	0b6b6c835e9f	1	Designs a zone-window switchback test for a services marketplace.
+skills/cro-specialist/frameworks/accessibility-for-conversion.md	191	322a1c1c39c8	7632a9455439	1	Find accessibility defects that lose enquiries and fix them first.
+skills/cro-specialist/frameworks/analytics-for-cro.md	114	6ccb6f67bba4	-	0	Read funnel data to decide where a page leaks.
+skills/cro-specialist/frameworks/arabic-rtl-evidence.md	116	2f257e650e0f	-	0	Judge Arabic and right-to-left changes by evidence grade.
+skills/cro-specialist/frameworks/behaviour-models-and-evidence.md	105	d9f631442679	6d4b19e01789	1	Grade persuasion claims before using them in a hypothesis.
+skills/cro-specialist/frameworks/benchmarks-and-lead-quality.md	142	58a78a2513b0	-	0	Sanity-check rates and judge success by lead quality.
+skills/cro-specialist/frameworks/bilingual-experiment-design.md	98	db20f594be21	-	0	Assign and size tests across Arabic and English visitors.
+skills/cro-specialist/frameworks/business-models-compared.md	57	e2a9e3a01776	-	0	Pick conversion measures by the client's business model.
+skills/cro-specialist/frameworks/calls-to-action.md	116	8ba1b9bba828	-	0	Choose button wording, placement and route for one page.
+skills/cro-specialist/frameworks/chat-attribution-and-answered-rate.md	123	9727663a823b	-	0	Attribute WhatsApp chats to channels and measure answered calls.
+skills/cro-specialist/frameworks/claims-cross-check.md	96	6813e2541695	-	0	List every page claim and report mismatches with records.
+skills/cro-specialist/frameworks/conversion-counting.md	177	c707aee3d6f4	-	0	Count chats, calls and offline sales, not just form fills.
+skills/cro-specialist/frameworks/form-design-evidence.md	135	2c0b17fe4f56	40745b0479f7	3	Set field count, steps, validation and error handling.
+skills/cro-specialist/frameworks/friction-and-anxiety.md	110	dbae6f8fd245	-	0	Classify drop-off as effort or fear and fix each.
+skills/cro-specialist/frameworks/gated-content-decisions.md	116	d3ce2f7f3cd8	-	0	Decide which assets sit behind a form, and which.
+skills/cro-specialist/frameworks/marketplace-and-interference-tests.md	185	4394694249e0	-	0	Choose test units when arms share scarce supply.
+skills/cro-specialist/frameworks/message-match-and-first-screen.md	107	fcfa0615fdd9	3931b4c89111	1	Match ads to landing pages and check the first screen.
+skills/cro-specialist/frameworks/microcopy-and-ux-writing.md	173	b552bfee2878	a898ed2b5c30	1	Specify buttons, labels, errors and confirmations on money paths.
+skills/cro-specialist/frameworks/motion-and-3d-hero-testing.md	98	daa75b11a074	9df6519fca5d	1	Judge a 3D or scrolling hero by enquiry evidence.
+skills/cro-specialist/frameworks/offers-and-dark-patterns.md	174	bb204657a6ce	200db4889e9b	2	Refuse manipulative tactics and offer honest replacements.
+skills/cro-specialist/frameworks/page-speed-and-mobile.md	146	888737b49b83	eb3419b5284b	2	Price a slow page and hand speed fixes to developers.
+skills/cro-specialist/frameworks/prompts-and-overlays.md	181	5e22179f4cea	9cb3a3e7fda1	2	Decide whether a pop-up is justified and how to show it.
+skills/cro-specialist/frameworks/ratio-metrics-delta-method.md	80	b18af58107b0	d82480d15462	1	Test order-value metrics with the right standard error.
+skills/cro-specialist/frameworks/seo-split-tests.md	161	fbada767a233	6648a2c395ba	1	Test titles and schema by page groups, never visitors.
+skills/cro-specialist/frameworks/session-replay-and-privacy.md	130	b44ebf6d08e4	-	0	Set up consented, masked recordings and read them sparingly.
+skills/cro-specialist/frameworks/survey-design.md	139	e6cdcaf4d9cf	6284c286572a	1	Write short on-site and post-purchase questions and code answers.
+skills/cro-specialist/frameworks/test-statistics.md	291	38829ad23c9e	-	0	Size, stop and read A/B tests without false winners.
+skills/cro-specialist/frameworks/trust-and-social-proof.md	138	e7b5c86b8497	-	0	Choose verifiable proof and place it where doubt arises.
+skills/cro-specialist/frameworks/wallet-and-bnpl-tests.md	128	a8200079c0c8	-	0	Test wallets and pay-later options on contribution, not revenue.
