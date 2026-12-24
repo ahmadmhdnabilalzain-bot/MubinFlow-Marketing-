@@ -757,6 +757,18 @@
 "line": 35,
 "says": "Noto Kufi and Alexandria with no brand face.",
 "becomes": "Default is Inter and IBM Plex Sans Arabic."
+},
+{
+"file": "packages/business-kit/src/signature.ts",
+"line": 17,
+"says": "Signature falls back to Noto Sans.",
+"becomes": "Name IBM Plex Sans Arabic first."
+},
+{
+"file": "skills/graphic-designer/examples/daleel-banners.md",
+"line": 82,
+"says": "Banner set in Cairo.",
+"becomes": "No change if the brand uses Cairo."
 }
 ],
 "ownerDecides": [
@@ -2343,6 +2355,61 @@
 "line": 34,
 "says": "Never claim a person checked.",
 "becomes": "No change."
+}
+]
+},
+{
+"question": "How large must a touch target be?",
+"answer": [
+"On a phone, 44 x 44 px or more for anything tapped; 48 px",
+"preferred for icon-only buttons. 24 x 24 px is the WCAG 2.2 AA",
+"floor, not the target."
+],
+"condition": "Desktop-only controls may sit at the 24 px floor.",
+"authority": "Owner UI ban 4sh, rule 133, held by the tap-target gate",
+"date": "2026-12",
+"places": [
+{
+"file": "tools/lib/ui-bans-rules-c.mjs",
+"line": 178,
+"says": "The gate fails under 44 px.",
+"becomes": "No change."
+},
+{
+"file": "docs/standards/ui-bans-3.md",
+"line": 257,
+"says": "Never under 44 px on mobile.",
+"becomes": "No change."
+},
+{
+"file": "skills/design-foundations/scripts/check-scale.mjs",
+"line": 11,
+"says": "Fails under 24, only warns under 44.",
+"becomes": "Fail under 44 for phone layouts."
+},
+{
+"file": "skills/design-foundations/space/breakpoints-and-containers.md",
+"line": 61,
+"says": "24 minimum, 44 target.",
+"becomes": "On phones 44 is the minimum."
+},
+{
+"file": "skills/design-foundations/phone/thumb-zones-and-targets.md",
+"line": 105,
+"says": "48 for icon-only buttons.",
+"becomes": "No change; 48 preferred."
+},
+{
+"file": "skills/design-foundations/interface/buttons-and-forms.md",
+"line": 30,
+"says": "Icon-only at 44 px.",
+"becomes": "No change."
+},
+{
+"file": "skills/graphic-designer/frameworks/accessibility.md",
+"line": 41,
+"says": "24 floor, aim 44.",
+"becomes": "On phones 44 is the minimum."
 }
 ]
 }
