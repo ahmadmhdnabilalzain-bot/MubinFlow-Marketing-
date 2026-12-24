@@ -12,11 +12,11 @@ import path from 'node:path';
 import { claudeAsk } from './claude-ask.mjs';
 import { conceptOf } from './concept-of.mjs';
 import { dirOf, uae } from './make-util.mjs';
-import { WRITER } from './preview-prompt.mjs';
+import { conceptText, WRITER } from './preview-prompt.mjs';
 import { designRich } from './rich-media-record.mjs';
 import { LIMITS } from './site-optimise.mjs';
-import { approvedModels, MODEL_PATH, safeScene, sceneTask }
-  from './motion-scene.mjs';
+import { blenderClean, fileModel } from './motion-model.mjs';
+import { approvedModels, safeScene, sceneTask } from './motion-scene.mjs';
 import { motionOf } from './order-wiring.mjs';
 import { chain, END_709 } from './rec709.mjs';
 import { withUsage } from './usage.mjs';
@@ -67,16 +67,31 @@ function joined(got, out) {
   return clip;
 }
 
+/** The order's models; with none yet, the one road files one (5ad). */
+async function modelsFor(ctx, deps, k, python) {
+  const have = approvedModels(ctx.order);
+  if (have.length) return { models: have, costUsd: 0 };
+  const filed = await fileModel({ what: conceptText(k.concept), ask: k.ask,
+    dir: path.join(k.dir, 'model'), job: ctx.jobNumber, deps,
+    root: deps.jobsRoot, spend: ctx.order.spend,
+    clean: deps.blenderClean ?? blenderClean(python) });
+  if (filed.message) return filed;
+  return { models: approvedModels(ctx.order, [filed.file]),
+    costUsd: filed.costUsd };
+}
+
 /** 3D made in advance: the writer's scene, rendered here on the CPU. */
 async function rendered(ctx, deps, k) {
-  if (!deps.motionRender && !(deps.findBpy ?? (await kit()).findBpyPython)()) {
+  // the render and the clean need Blender: asked before anything is paid
+  const stood = deps.motionRender && deps.blenderClean;
+  const python = !stood
+    && (deps.findBpy ?? (await kit()).findBpyPython)();
+  if (!stood && !python) {
     return { message: 'no render machine is on: install Blender (bpy)' };
   }
-  const models = approvedModels(ctx.order);
-  if (!models.length) {
-    return { message: `made in advance needs a model made for this order by `
-      + `${MODEL_PATH}: invented shapes are code-drawn (4tn, 5bc)` };
-  }
+  const filed = await modelsFor(ctx, deps, k, python);
+  if (filed.message) return filed;
+  const { models } = filed;
   const said = await k.ask({ step: 'draft', model: 'claude-sonnet-5-6',
     task: sceneTask(k.concept, models), files: [] });
   const told = JSON.parse(/\{[\s\S]*\}/.exec(said.text ?? '')?.[0] ?? 'null');
@@ -88,7 +103,8 @@ async function rendered(ctx, deps, k) {
   fs.writeFileSync(specFile, JSON.stringify(spec, null, 1));
   const render = deps.motionRender ?? (await kit()).renderScene;
   const got = await render(spec, out);
-  return { source: joined(got, out), costUsd: said.costUsd ?? 0,
+  return { source: joined(got, out),
+    costUsd: (said.costUsd ?? 0) + filed.costUsd,
     renderedFrom: path.relative(process.cwd(), specFile) };
 }
 

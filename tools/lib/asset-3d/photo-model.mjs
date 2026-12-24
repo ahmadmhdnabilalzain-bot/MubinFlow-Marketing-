@@ -4,8 +4,9 @@
 // cap, a usage line with the price row). The mesh is cleaned in Blender
 // (blender-clean.py) and checked (glb-check.mjs). Needs
 // NODE_USE_ENV_PROXY=1 where a proxy adds the fal key.
-import { gatedFetch } from "../../lib/usage.mjs";
+import { gatedFetch, withUsage, usageContext } from "../../lib/usage.mjs";
 import { generateWith } from "../gen-loop-ports.mjs";
+import { guidelinesOf } from "../plan-guidelines.mjs";
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ["picture-product"];
@@ -77,23 +78,32 @@ export async function download(url) {
  * the pre-make gate asks first), Opus reviews the picture and the model
  * against the segments, Sonnet adjusts the plan, and the final is made
  * from it. `d`: { ask, config, premake, call, get } replace the seams
- * (tests). Returns { held, content (the raw glb), record }; the mesh is
- * cleaned in Blender after, as before. */
+ * (tests). Returns { held, content (the raw glb), record, prompt }; the
+ * mesh is cleaned in Blender after, as before. */
 export async function makeModel3d(what, job, d) {
   const call = d.call ?? falCall;
   const get = d.get ?? download;
-  const render = async ({ plan }) => {
-    const pic = await makePicture(plan, call);
-    const glb = await get(await makeMesh(pic, call));
+  let prompt = null;
+  // the two renders name the plan call that wrote their words (4tz)
+  const render = async ({ plan, planId }) => {
+    const paid = () => makePicture(plan, call);
+    const at = usageContext();
+    const checklist = guidelinesOf().files;
+    const inPlan = (fn) => (at.job && planId
+      ? withUsage({ ...at, planId, checklist }, fn) : fn());
+    prompt = productPrompt(plan);
+    const pic = await inPlan(paid);
+    const glb = await get(await inPlan(() => makeMesh(pic, call)));
     return { content: glb, files: [{ name: 'picture.png',
       bytes: await get(pic) }], note: 'the picture and its model',
     model: 'hunyuan-3d-v3.1', route: 'fal' };
   };
-  return generateWith({ actions: ACTIONS,
+  const made = await generateWith({ actions: ACTIONS,
     id: job, kind: '3d', service: d.service,
     madeBy: 'gateway-picture+image-to-3d+blender-clean',
     premakeKind: 'models-3d', premakeConfig: d.premake,
     task: 'Write the description of one product for a studio picture '
       + `that a 3D model is made from. Answer with it only.\n\n${what}` },
   d.ask, { config: d.config, render });
+  return { ...made, prompt };
 }

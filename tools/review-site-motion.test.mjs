@@ -9,6 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { seenFiles } from './lib/motion-frames.mjs';
 import { motionMaker } from './lib/website-motion-maker.mjs';
+import { openGate } from './lib/pre-make.mjs';
 import { planFromRecords } from './lib/rich-media-record.mjs';
 
 const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'review-motion-'));
@@ -77,12 +78,13 @@ const order = (kind, more = []) => ({ job: 'INT-review',
       references: ['https://example.com/'] } }, ...more] });
 
 test('made 3D of invented shapes is refused as code-drawn', async () => {
-  let asked = 0;
+  // turned: an order with no model used to stop here. Now the one road
+  // files it (picture tool, image-to-3D); no shape is ever invented
   const r = await motionMaker({ motionRender: () => assert.fail('rendered'),
-    ask: async () => { asked += 1; return { text: '{}' }; } })(
-    ctx(order('made-3d')));
-  assert.match(r.message, /invented shapes are code-drawn/);
-  assert.equal(asked, 0);
+    blenderClean: () => assert.fail('cleaned'), premake: openGate(),
+    modelCall: async () => { throw new Error('the picture tool is asked'); },
+    ask: async () => ({ text: 'a bread basket' }) })(ctx(order('made-3d')));
+  assert.match(r.message, /the picture tool is asked/);
 });
 
 test('a film starts only from a signed-off picture', async () => {
