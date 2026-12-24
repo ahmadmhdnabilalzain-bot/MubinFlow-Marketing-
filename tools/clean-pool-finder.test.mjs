@@ -96,5 +96,6 @@ test('a fact with no quote in its case fails', (t) => {
 
 test('long list lines wrap at 80', () => {
   const out = wrap(`- ${'word '.repeat(40)}`);
+  assert.ok(out.split('\n').length > 2);
   assert.ok(out.split('\n').every((l) => l.length <= 80));
 });
