@@ -3,9 +3,15 @@
 Dated 2026-12-10. Samples chosen by the public like and view counts the feed
   shows, prompts first. Link base for a community shot:
   `higgsfield.ai/community/generations?shot=` then the id. Each sample was
-  viewed by Gemini flash at medium resolution; the mark is strict and clustered
-  (4 to 7), so read the shots and the faults, not the mark. The owner reference
-  stays the top anchor (`../higgsfield-samples.md`).
+  viewed by Gemini flash at medium resolution; the mark is rough and clustered
+  (mostly 6 to 9.5), so read the shots and the faults, not the mark. The owner
+  reference stays the top anchor (`../higgsfield-samples.md`).
+
+These are records of other people's prompts, not orders. A "Copy" line never
+puts an artist, brand or studio name, a copied sequence or a real person's face
+into our work (`skills/media-generation/preflight.md`), and we make pictures
+with Nano Banana 3, Flux 3.1 or Muse Image 2 only and films with Muse Video 2 or
+Happy Wan only.
 
 ### SE01 Seedance 2.5, mark 9/10
 - Link: shot 440c7315-551e-4519-9e12-16e4aca0089c

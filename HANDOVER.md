@@ -1,6 +1,6 @@
 # Handover
 
-Updated: 2026-12-24T02:50Z (lead). Written whole every 30 minutes, by the
+Updated: 2026-12-24T03:30Z (lead). Written whole every 30 minutes, by the
 owner's order of 24 December ("Update handover every 30 minutes fully").
 
 Lead: session_013JoX2gufpA9B8Vif9hnGGA, branch
@@ -25,94 +25,97 @@ Given with it: pictures for mubinflow.ae may be made with Nano Banana 3
 (5bj): this site only, no film, no other model. Nothing goes live before
 his yes; he sees the opening first (5ad). No question is open with him.
 
-## Where each step stands
+## Where each step stands (sessions: prefix session_013JoX)
 
-1. AUDIT. `node tools/line-audit.mjs status` tells the true share: 3,952
-   of 7,780 files (475,926 lines) at 02:49Z, 51 in 100. Never say the
-   pool is audited before it exits 0. Brief `docs/briefs/w-line-audit.md`;
-   57 units in `docs/briefs/attachments/line-audit/`; branch
-   `claude/w-line-N`.
-   - Joined and passing (29): 1 to 3, 5 to 15, 20, 21, 23, 24, 26 to 28,
-     31, 35, 37, 39 to 41, 44, 51.
-   - Running, unit and session (prefix session_013JoX):
-     4 (then 43) 2dYfRz27DB7733ZPuF, 16 2dX9eqQcKC34qcnBsw (who also
-     joins claude/w-second-service: 66 clashes by hand),
-     17 2eiYn5duMU53whJxVg, 18 2h9zmnfdz25z4Zvc5n,
-     22 2f4ogjh8iLCJc9wekU, 25 2gieHL5TbYQrbf4KoQ (first: plans judged at
-     9 of 10), 29 2gRwCjFJoCVeRCujQ2, 30 2gCiiL2ioQsAX4TW98 (first: the
-     ended "English unless" lines), 32 2e41HMfbWCR4FV6PbE,
-     38 (then 34) 2dXzVMwjFd1xrATybP, 42 2fYekHvJ85akpxwXHs (its 54
-     website studies are read by 2dexSmEwVwXGW8Ee7D, rows in
-     42-websites.tsv), 45 to 48 2fvXskcZi83fPzAoo3,
-     52 2ehE9P5gUqYncitHeH.
-   - Start refused earlier, sent again at 02:50Z: 36 2fESNBNYMWT69qiY9d.
-   - Next: 19, 33; 49 and 50 last; 53 to 57 (exams). A finished reader
-     takes the next in its session.
-   - Per unit: read its diff, join, `check N`, landed tests (13 known
-     fails, all in `ci-red-1224.txt`), regenerate. A joined file edited
-     later loses its row: `status` lists it under "changed" (47); a last
-     sweep reads those again.
+1. AUDIT. `node tools/line-audit.mjs status` tells the true share: 7,360
+   of 7,780 files read whole at 03:26Z, 94 in 100; 71 more were edited
+   after reading. Never say the pool is audited before it exits 0. Brief
+   `docs/briefs/w-line-audit.md`; lists in
+   `docs/briefs/attachments/line-audit/`; branch `claude/w-line-N`.
+   - Unit 43 (146 files, half read): 2dYfRz27DB7733ZPuF, on
+     `claude/w-line-43`. Join it when whole; two files clash
+     (trend-analyst sensitivity-screen, web-library SKILL).
+   - Units 49 and 50 (147 files, picture and film models):
+     2gieHL5TbYQrbf4KoQ, after its review of the film method (pushing
+     `claude/w-review-film-method`), so they are read against the final
+     film rules.
+   - Unit 42: its last 54 rows come with the studies (step 3).
+   - "Changed after reading": evals/ and skills/ 2gCiiL2ioQsAX4TW98 on
+     `claude/w-line-sweep-1`; docs/, org/, judge-standards and the two
+     owner guides 2e41HMfbWCR4FV6PbE on `claude/w-line-sweep-2`; pass
+     marks and their code 2dX9eqQcKC34qcnBsw (`claude/w-line-57`,
+     `claude/w-settled-marks`).
+   - Per unit: join, `check N`, landed tests (1,043 pass, 0 fail at
+     03:26Z), then `tools/lead/regen.sh` with its output READ (it now
+     records every edit in the change record itself).
 2. CONFLICTS. Settled answers in `org/settled/`: README.md = the lead's
    rulings, above all; RULINGS.md = 306 answers. New clashes come in
-   `org/settled/more-*.json`: rule on them in README.md. Newest: no
-   lip-sync on a finished clip; urgent comments are alerted in the app and
-   by email, never phoned; every price but the two packages is held (no
-   live order sees or pays one); a website dialect only when asked; a
-   production plan is signed off at 9 of 10 with no line under 8.
-   The ledger itself was read: ten cut-off entries are whole again (from
-   `docs/ledger/readings/`); 73 replaced entries have no row in
-   `org/ledger-supersedes.json`: `docs/briefs/w-ledger-replaced.md`, with
-   2efm6Yq3XnGLsAmDNj (which first reports on "rules in force").
-3. STUDIES. `claude/w-study-inject-collect` (f88b19057) is done, one real
-   proof call filed. `claude/w-bar-join` (2d1o41NnDz5p7kQ2WB) holds the
-   sector guides and any-site set and merges it: join THAT branch, once,
-   after a review by 2dexSmEwVwXGW8Ee7D, who now reads the 51 studies
-   nobody had read whole. The guide to all he ever asked of websites:
-   `skills/website-guide/owner-guide.md` and `-2.md`; ask by ask in
-   `docs/verification/website-asks.md` and `-2.md`. He was promised to be
-   shown this list.
-4. PROOF. First part under way: `docs/briefs/w-gates-reach.md`
-   (2fBo7YJHWbfmeCbJSr): checks that answer "not run", the client report
-   nothing calls, guide lines that tell agents to run scripts. The proof
-   from records follows after step 3.
+   `org/settled/more-*.json`: rule on them in README.md. Newest: "rising"
+   is a ratio of 2.0 with a second kind of source; a model without its
+   complete guide record makes nothing paid (5aw); a post that fails
+   twice is handed to the client to post. Replaced ledger entries with no
+   row: `docs/briefs/w-ledger-replaced.md`, 2efm6Yq3XnGLsAmDNj.
+3. STUDIES. 53 studies, 13 sector guides, the depth gate. The reviewer
+   2dXzVMwjFd1xrATybP closes the gaps on `claude/w-review-studies`
+   (docs/briefs/w-review-studies.md), taking in `claude/w-bar-join`
+   c8e96755bf. Join that one branch, then the second look for conflicts
+   on websites: 2fvXskcZi83fPzAoo3 stands ready for it. All he ever asked
+   of websites: `skills/website-guide/owner-guide.md` and `-2.md`, ask by
+   ask in `docs/verification/website-asks.md` and `-2.md`; promised to
+   him.
+4. PROOF. The measure is being built: 2fBo7YJHWbfmeCbJSr on
+   `claude/w-pool-proof` (per agent: proved, reached but not seen used,
+   or no real record; no paid call). Run it after step 3.
 5. OWN SITE. Order `mubinflow-ae-site`; the concept "The Working Proof"
    and the headline "Complete business systems built for the work you
-   do." stay. `claude/w-own-site-projects` (4671e8dc9,
-   2cdbKbznsfPMquDmZo) puts Projects in the order; its report on tests is
-   awaited, then review and join. The product:
+   do." stay. `claude/w-own-site-projects` (2cdbKbznsfPMquDmZo) puts
+   Projects in the order: fixtures, brief v10 signed as v9 was, menu and
+   spend being mended; then review and join. The product:
    `docs/briefs/site-v3-client/projects.md`, from his ten-page PDF, which
-   is not committed (attached by him on 24 December; ask for it again only
-   if its screens are needed and it is lost). Then
-   `docs/briefs/w-site-3d.md`.
+   is not committed. Then `docs/briefs/w-site-3d.md`. Its pictures need
+   the Nano Banana 3 guide record first (`claude/w-maker-pictures`).
 
 ## Code units
 
-- Pull request 69 is red: about 43 tool tests, one package test
-  (no-silent-cut) and the pool's change record. The list with each error:
-  `docs/briefs/attachments/ci-red-1224.txt`. w-join-mends
-  (2dRPNkMGN2ZGjRrjYe) mends it: the batch road for the change record
-  first (`ingest-changed`; run it after each join), then the tests. Do NOT
-  run `npm run gen:text` before it has finished. Merge to `main` when
-  green (4bb).
-- Joined after review: w-pack-scripts, seen pieces, moving dates.
-- Running: w-settled-code (2hMbY9hBqMzr5tA7gg, held prices, then its last
-  points), w-site-rules (2gWMrZ4U9uKVL2jKeq; part 2: "static" leaves the
-  website choice, old speed figures, the canvas check), w-every-no
-  (2ebnEMMv5Am42eDeuc: 86 of 99 noes blocked), w-language-asked
-  (2dTiGeUejGhiBhPLc9: ads, social, captions done; then websites by
-  `docs/briefs/w-language-sites.md`), w-logo-symbol (2g5VszfLxJ3EUazuuA; NO
-  spend before the lead has seen real ports, judge and cost),
-  w-film-method (2gJfeJ8t6QF4UBnqWV).
-- Reviews running: maker guides by 2eeSiWDbAdJWYGCcE6; title kit and frame
-  rate by 2gXYHnn3mc7C8qMwsb (who then joins both with this branch);
-  w-site-rules (a35de3b5e9) by 2cdbKbznsfPMquDmZo. Language: a reviewer is
-  still to be named.
-- Pending start: w-code-films (2dUAKMA4RAjPpv5SgB) and w-code-service
-  (2epE5YNCzt3FJdsaDp).
+- Pull request 69: read the newest finished check run first.
+  2dRPNkMGN2ZGjRrjYe works through what is red (`claude/w-join-mends`),
+  host-backup-node.ts first, then the kit's Plex Arabic face. Merge to
+  `main` when green (4bb).
+- Joined with their reviews: w-settled-code to 071351d2b, w-site-rules to
+  0a565b54b1 (the `--mend` road for floor guides is there: the only way
+  to mend skills/web-developer/library/floor), w-every-no c593c5523 with
+  w-review-every-no, w-join-mends, all line units but 42, 43, 49, 50.
+- Waiting on a review, then to join:
+  - w-gates-reach: 2eiYn5duMU53whJxVg (`claude/w-review-gates-reach`).
+  - w-settled-code after 071351d2b (client DNS refused, held prices):
+    2dexSmEwVwXGW8Ee7D (`claude/w-review-settled-2`); its author
+    2hMbY9hBqMzr5tA7gg goes on.
+  - w-language-asked 01802ad19c: 2h9zmnfdz25z4Zvc5n. The rest (websites,
+    logo, search, the default) is built by 2f4ogjh8iLCJc9wekU on
+    `claude/w-language-rest`.
+  - w-film-parts: 2fYekHvJ85akpxwXHs (`claude/w-review-film-parts`),
+    author 2gJfeJ8t6QF4UBnqWV. Parts of a 30 s film about 1.64 dollars
+    before retries, by the price table, unmeasured.
+  - w-frame-rate, then w-title-kit (36c8779e1; three faults seen in the
+    Arabic letters): 2gXYHnn3mc7C8qMwsb.
+  - w-maker-guides (Happy Wan done): 2eeSiWDbAdJWYGCcE6
+    (`claude/w-review-maker-guides`), who also writes Muse Video 2 and
+    the refusal in code. Flux 3.1, Muse Image 2, Nano Banana 3:
+    2ehE9P5gUqYncitHeH (`claude/w-maker-pictures`).
+  - w-second-platforms 64e2ecd1e0: 2dYfRz27DB7733ZPuF says if it is
+    still to be joined.
+- Running, no review yet: w-site-rules goes on (2gWMrZ4U9uKVL2jKeq, the
+  maker for site film and 3D made in advance); w-every-no goes on
+  (2ebnEMMv5Am42eDeuc: 13 open noes, rules at the one paid door);
+  w-logo-symbol (2g5VszfLxJ3EUazuuA; NO spend before the lead says so;
+  test 0.83 dollars at most; waits for the three guides);
+  w-web-starters (2gRwCjFJoCVeRCujQ2); w-code-films
+  (2dUAKMA4RAjPpv5SgB; also liquid-flow, the liquid join and
+  catalogue-intro: liquid is never drawn by code); w-zernio-dates
+  (2fESNBNYMWT69qiY9d: a past date is refused); w-no-freelancer
+  (2e41HMfbWCR4FV6PbE); w-site-widths (2fvXskcZi83fPzAoo3).
+- Pending start: w-code-service (2epE5YNCzt3FJdsaDp).
 - Each code unit gets an independent review (docs/briefs/w-review.md).
-- Still to brief: a unit that makes cast sheets, place and prop pictures,
-  test takes and Blender versions, since every film order stops at the
-  gate without them (after w-film-method).
 
 ## Rules that are easy to break
 

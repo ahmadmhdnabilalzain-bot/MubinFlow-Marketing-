@@ -12,7 +12,7 @@ cap-camera.md. No GSAP.
 - Swap the objects in `src/rig/objects.js` (`SET`) and the matching
   `subject` names in the chapters. The four CC0 Poly Haven models and
   the CC0 studio HDRI are in `public/` for a first run; licences in
-  `public/LICENCE.txt`.
+  `LICENCE.txt`.
 - Replace the placeholder copy with the client's words.
 - Reduced motion: pin chapter 1 (done). Add rendered stills per
   chapter and fill `.stills` for the full still-per-chapter version.

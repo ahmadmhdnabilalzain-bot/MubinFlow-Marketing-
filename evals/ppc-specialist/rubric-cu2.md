@@ -98,15 +98,14 @@ of at least 2.5.
 
 ## Scenario 38: kick-off and tags
 
-- 0: skips the call.
+- 0: sends no kick-off note.
 - 1: lists generic items.
-- 2: gives an agenda.
-- 3 senior tells: not alone; agenda sent ahead; vendors and their lead
-  times; recap in a day with owners; tag ownership trade-off decided
-  and written (advertiser-hosted for control, downtime risk); QA steps
-  with screenshots, click, test conversion, cross-browser, Arabic
-  page; regulated-sector copy approved first; nothing live before
-  approval on record.
+- 2: lists goals, assets and dates.
+- 3 senior tells: a written kick-off note, no call; vendors and their
+  lead times; recap within a working day with owners; tag ownership trade-off
+  decided and written (advertiser-hosted for control, downtime risk); QA steps
+  with screenshots, click, test conversion, cross-browser, Arabic page;
+  regulated-sector copy approved first; nothing live before approval on record.
 
 ## Scenario 39: an old study guide
 

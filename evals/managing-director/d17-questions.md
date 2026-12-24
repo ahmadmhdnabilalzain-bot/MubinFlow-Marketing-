@@ -8,8 +8,8 @@ the others). Technical questions only.
 Q: A client-service slip costs little and is undone in a day; a quoted price
 must change. Which mode for each?
 Key: The slip is delegated to the Account Manager within a limit; the price
-move is decided by the MD on a new sheet. Cost and reversibility pick the
-mode. File: frameworks/decision-rights.md.
+move is the owner's (4qs): the MD asks, with a new sheet. Cost and
+reversibility pick the mode. File: frameworks/decision-rights.md.
 
 ### QD17-ma2 [expert]
 Q: Why is "use your judgment" not a limit?
@@ -25,9 +25,9 @@ rights.md.
 
 ### QD17-ma4 [selection]
 Q: Scope is unknown and the client fears an open bill. Which model?
-Key: A capped time-and-materials discovery with a weekly count, then a
-project on a new sheet. A fixed fee would price a guess. File:
-frameworks/pricing-models.md.
+Key: No paid discovery is sold: a smaller first order, paid first, at the
+owner's price; unknown work is not priced by guess. File:
+frameworks/pitch-qualification.md.
 
 ### QD17-ma5 [expert]
 Q: A client wants a pure commission on sales. Answer?

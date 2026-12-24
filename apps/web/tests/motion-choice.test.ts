@@ -38,32 +38,32 @@ describe("the client's choice of motion", () => {
     expect(await motionOffered(env)).toBe(false);
     const c = await motionCard(w.owner, CLIENT, w.job, env);
     expect(c).toMatchObject({ ok: true, value: { open: true,
-      offered: ["static"], motionOffered: false } });
-    const no = await chooseMotion(w.owner, CLIENT, w.job, "animated", env);
+      offered: ["live-3d"], motionOffered: false } });
+    const no = await chooseMotion(w.owner, CLIENT, w.job, "film", env);
     expect(no).toMatchObject({ ok: false, code: "not-offered" });
     expect(read(o.file).motion).toBeUndefined();
   });
   it("writes a static choice to the order file, once", async () => {
     const o = ordersDir(w.job);
     const env = { MARKETING_ORDERS_DIR: o.dir };
-    const r = await chooseMotion(w.owner, CLIENT, w.job, "static", env);
-    expect(r).toMatchObject({ ok: true, value: { motion: "static" } });
+    const r = await chooseMotion(w.owner, CLIENT, w.job, "live-3d", env);
+    expect(r).toMatchObject({ ok: true, value: { motion: "live-3d" } });
     const f = read(o.file);
-    expect(f.motion.motion).toBe("static");
+    expect(f.motion.motion).toBe("live-3d");
     expect(f.motion.by.role).toBe("client");
     expect(f.signed).toContain("website-motion-choice");
-    expect(await chooseMotion(w.owner, CLIENT, w.job, "static", env))
+    expect(await chooseMotion(w.owner, CLIENT, w.job, "live-3d", env))
       .toMatchObject({ ok: false, code: "chosen" });
     const c = await motionCard(w.owner, CLIENT, w.job, env);
     expect(c).toMatchObject({ ok: true, value: { open: false,
-      chosen: "static" } });
+      chosen: "live-3d" } });
   });
   it("files it as the owner's on our own site (4xu)", async () => {
     const o = ordersDir(w.job);
     const own = { ...read(o.file), job: "agency-only", ownSite: true };
     fs.writeFileSync(o.file, JSON.stringify(own));
     const env = { MARKETING_ORDERS_DIR: o.dir };
-    expect(await chooseMotion(w.owner, CLIENT, w.job, "static", env))
+    expect(await chooseMotion(w.owner, CLIENT, w.job, "live-3d", env))
       .toMatchObject({ ok: true });
     expect(read(o.file).motion.by).toEqual({ role: "owner",
       name: w.owner.signer.name });
@@ -74,10 +74,10 @@ describe("the client's choice of motion", () => {
       MARKETING_MOTION_MAKER: "on" };
     const c = await motionCard(w.owner, CLIENT, w.job, env, JOINED);
     expect(c).toMatchObject({ ok: true, value: {
-      offered: ["static", "3d", "animated"], motionOffered: true } });
-    expect(await chooseMotion(w.owner, CLIENT, w.job, "animated", env,
+      offered: ["live-3d", "film", "made-3d"], motionOffered: true } });
+    expect(await chooseMotion(w.owner, CLIENT, w.job, "film", env,
       JOINED)).toMatchObject({ ok: true });
-    expect(read(o.file).motion.motion).toBe("animated");
+    expect(read(o.file).motion.motion).toBe("film");
   });
   it("never offers motion from the switch alone: it would stall", async () => {
     const o = ordersDir(w.job);
@@ -85,9 +85,9 @@ describe("the client's choice of motion", () => {
       MARKETING_MOTION_MAKER: "on" };
     expect(await motionOffered(env)).toBe(false);
     const c = await motionCard(w.owner, CLIENT, w.job, env);
-    expect(c).toMatchObject({ ok: true, value: { offered: ["static"],
+    expect(c).toMatchObject({ ok: true, value: { offered: ["live-3d"],
       motionOffered: false } });
-    expect(await chooseMotion(w.owner, CLIENT, w.job, "3d", env))
+    expect(await chooseMotion(w.owner, CLIENT, w.job, "made-3d", env))
       .toMatchObject({ ok: false, code: "not-offered" });
     expect(read(o.file).motion).toBeUndefined();
   });
@@ -101,16 +101,16 @@ describe("the client's choice of motion", () => {
       ok: true, value: { open: true, canChoose: false } });
     expect(await motionCard(w.owner, CLIENT, w.job, env)).toMatchObject({
       ok: true, value: { canChoose: true } });
-    expect(await chooseMotion(w.member, CLIENT, w.job, "static", env))
+    expect(await chooseMotion(w.member, CLIENT, w.job, "live-3d", env))
       .toMatchObject({ ok: false });
     expect(read(o.file).motion).toBeUndefined();
   });
   it("refuses before the pick and for another job's file", async () => {
     const o = ordersDir(w.job, false);
     const env = { MARKETING_ORDERS_DIR: o.dir };
-    expect(await chooseMotion(w.owner, CLIENT, w.job, "static", env))
+    expect(await chooseMotion(w.owner, CLIENT, w.job, "live-3d", env))
       .toMatchObject({ ok: false, code: "refused" });
-    expect(await chooseMotion(w.owner, CLIENT, "C-9999-J009", "static",
+    expect(await chooseMotion(w.owner, CLIENT, "C-9999-J009", "live-3d",
       env)).toMatchObject({ ok: false, code: "no-order" });
   });
 });

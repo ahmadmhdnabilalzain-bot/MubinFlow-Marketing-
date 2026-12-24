@@ -107,7 +107,8 @@ and your recommendation.
 
 Input: Rimal Roastery's checkout returns an error since 09:10; a theme
 change went live at 08:40; orders have stopped; the founder is
-travelling. Task: say what you do, in order, who is told, and what the
+travelling and asks in the chat. You hold no access. Task: write the
+steps their own people run, in order, who they tell, and what their
 incident note holds.
 
 ## Scenario B16: security basics on a marketing site
@@ -121,4 +122,5 @@ you refuse to do on day one.
 
 Input: Daleel's site is live. Uptime checks only the home page, alerts
 go to one mailbox nobody reads, backups are "on" but never restored.
-Task: set up monitoring and prove the backups work.
+The client asks in the chat. You hold no access and keep no watch. Task:
+write how their own people set up monitoring and prove the backups work.

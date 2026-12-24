@@ -50,6 +50,26 @@ the topic files.
 - **A client's website is never put on its host by us** (4qt, 4rx, 4rz): we
   deliver the zip and the guide and answer questions in the chat. Only our
   own site goes live through our tools, on the owner's yes.
+- **Words in time with speech**: a word or title enters 0.1 to 0.2 s before
+  its spoken word or on it, never after (at 30 fps, 3 to 6 frames early at
+  most; `skills/video-editing/motion-and-titles.md` is the home).
+- **Liquid, smoke, scenes and objects are never drawn by code** (5bc, 5bd):
+  not by shader, canvas or shapes. The studio's liquid and 3D templates take
+  a supplied model, a Blender render or a generated plate, or are refused.
+- **No 4K anywhere** (his word: 1080p and 720p): where a guide names a
+  screen owner's 4K file, it is their fact, marked "we do not supply it".
+- **Pass mark**: 90 of 100 everywhere (4uc), exams included: a rubric scored
+  0 to 3 passes at a mean of 2.7, not 2.5, with no hard fail.
+- **After a website is delivered** we hold no access and keep no watch: no
+  monitoring, maintenance mandate, live rollback or incident duty on a
+  client's site (4qt, 4rz). Help is given in the chat; a change is an order.
+- **A trend is "rising"** at a ratio of 2.0 or more with a second kind of
+  source agreeing. A ratio from 1.25 with z of 3 or more is an "early
+  sign": it is watched, never sold to a client as rising.
+- **A model without its complete guide record** makes no paid picture or
+  film (5aw, newer than 4zo): the make is refused in code with the reason
+  and the record is written first; the order goes on with a model whose
+  record is complete.
 - **Arabic**, where chosen: formal Modern Standard; a dialect only when the
   client asks, then any dialect asked (4rh, 4um).
 - **Free changes**: one round on each social piece (5ba); two on a website

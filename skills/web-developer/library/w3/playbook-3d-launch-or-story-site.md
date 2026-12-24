@@ -65,7 +65,8 @@ Oud Atelier Dubai, an invented perfume house launching a limited bottle,
 - Kind: one object. Screens: 6 (bottle, material, scent notes, craft,
   edition, pre-order). One glb of 1.2 MB (glass, brass, a smoked-glass
   cap) with one 1024 KTX2 set; a 90 KB poster per width.
-- Stack: Astro shell, React Three Fiber on the first screen only, Motion
+- Stack: static HTML shell built with
+  Vite, React Three Fiber on the first screen only, Motion
   for type, CSS scroll timelines for reveals (the camera is not
   scroll-driven).
 - Staging: stage 0 about 350 KB; the scene loads on idle; screens 3 to 6

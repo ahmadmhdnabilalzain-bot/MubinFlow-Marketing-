@@ -186,9 +186,9 @@
   ]},
   {"file":
    "score-sheet.md",
-   "hash":"76cb78fdcf",
+   "hash":"bd2b361e30",
    "tags":[
-   "line","scored","piece","score","pass","sheet","benchmark","brand"
+   "line","scored","pass","piece","score","marked","sheet","benchmark"
   ],"sections":[
    [1,1,"Score sheet"],
    [8,2,"Lines"],

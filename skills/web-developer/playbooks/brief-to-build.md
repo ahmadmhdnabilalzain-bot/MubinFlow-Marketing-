@@ -212,9 +212,10 @@ owner approves go-live; the client releases (release level, LEDGER 4a); then
 The price includes two revision rounds. Feedback must be specific
 points on the delivered work, inside the signed brief. The account
 manager checks it before the round starts and asks for any vague
-point to be made exact. A new direction after the pick is refused: the pick is
-locked (4rk), paid before work starts. [judgment on the check; the
-terms are the owner's]
+point to be made exact. The client may pick another concept within the
+day; there is no lock window (4yc). A new direction after that is
+refused (4rk). Payment is before work starts. [judgment on the check;
+the terms are the owner's]
 
 ## Worked example: Wadi Falcon Tours (fictional)
 

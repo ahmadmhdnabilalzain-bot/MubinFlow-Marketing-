@@ -122,10 +122,10 @@ render matches. Each filter costs render time: count them
   contact shadow and one offset shadow, and no gradients on the logo.
 - Never add depth to the logo: it is used as supplied.
 
-## Worked example (an illustration or a layout animatic)
+## Worked example (a layout animatic, never delivered)
 
-The bean below is drawn: use it for an illustrated brand, or as the
-first pass that a lit model or photograph of the product finishes.
+The bean below is drawn, so it is a layout animatic only; a delivered
+piece uses supplied or generated artwork.
 
 Rimal Roastery, the case's bean (a flat sage ellipse). Rebuilt as a
 layered hero, 880 x 1200 px, key light top left at 35 degrees:

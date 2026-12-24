@@ -53,7 +53,15 @@ export type RouteUse = {
 
 const BARRED = /(^|[^a-z0-9])(flash|lite|mini|draft)([^a-z0-9]|$)/i;
 const SIZE_480 = /(^|[^0-9])480p?([^0-9]|$)/i;
-const SIZE_4K = /(^|[^a-z0-9])4k([^a-z0-9]|$)/i;
+const SIZE_4K = /(^|[^a-z0-9])(4k|8k|uhd)([^a-z0-9]|$)/i;
+const PIXELS = /(\d{3,5})\s*[x*\u00d7]\s*(\d{3,5})/i;
+
+/** 4K by name, or by a pixel size whose long side reaches it. */
+function is4k(text: string): boolean {
+  const px = PIXELS.exec(text);
+  return SIZE_4K.test(text)
+    || (px !== null && Math.max(Number(px[1]), Number(px[2])) >= 3840);
+}
 
 /** Refuses Flash, Lite, Mini, draft and 480p rows for client work
  * (ledger 4db), a film in any size but 1080p or 720p (5ay), and any 4K
@@ -67,9 +75,9 @@ export function clientWorkGuard(u: RouteUse) {
   if (SIZE_480.test(text)) return refuse(
     `480p is not used for client work: ${u.model}`);
   const why = u.film ? filmSizeNameProblem(u.size ?? "")
-    ?? (SIZE_4K.test(text) ? filmSizeNameProblem("4K") : null) : null;
+    ?? (is4k(text) ? filmSizeNameProblem("4K") : null) : null;
   if (why) return refuse(`${why}: ${u.model}`);
-  if (SIZE_4K.test(text)) return refuse(
+  if (is4k(text)) return refuse(
     `4K is not made until the owner says so (5ay, 4vz): ${u.model}`);
   return undefined;
 }

@@ -34,8 +34,8 @@ makes the pieces and schedules and publishes them through the client's
 connected accounts, each piece also as a story (LEDGER 4ul, 4un); the
 ads management service owns comment and DM replies (4uo); client
 content is released by the client first (48 hours of silence approves,
-4ry); prices are the owner's (4uk); nothing goes to the owner, the
-managing director settles (4gi).
+4ry; a regulated client gives their own yes); prices are the owner's
+(4uk); nothing goes to the owner, the managing director settles (4gi).
 
 ## How to use it
 

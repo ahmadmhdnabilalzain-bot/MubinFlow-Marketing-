@@ -30,8 +30,8 @@ drop the GPU bill. [S701]
   and 3 fixed angles, so 40 to 300 images in WebP or AVIF [judgment]. Cost: low;
   loads fastest; works on every phone. Default for a shop with a short
   catalogue.
-- **Route B, real-time WebGL**: 3 or more independent options, or free
-  orbit, or parts that move. One glb with named nodes, material swaps,
+- **Route B, real-time WebGL**: more than 3 independent options, or
+  free orbit, or parts that move. One glb with named nodes, material swaps,
   instanced wheels, a poster set behind it. Default for a bike or car
   workshop that sells parts. Budget: stage limits of the
   [weight ledger](weight-ledger-from-teardowns.md).
@@ -141,8 +141,8 @@ the route, why it fits this option count, and why the other two do not.
 - **Image set (route A)**: a shop with up to three independent options
   and fixed angles; works on every phone and is the cheapest to keep.
   Does not fit: free orbit or moving parts.
-- **Real-time WebGL (route B)**: a workshop selling parts, with three
-  or more independent options or parts that move. Does not fit: low-end
+- **Real-time WebGL (route B)**: a workshop selling parts, with more
+  than three independent options or parts that move. Does not fit: low-end
   target phones; use route D.
 - **Hybrid (route D)**: the default for phones; images complete the
   enquiry, "Rotate in 3D" loads the scene on tap.

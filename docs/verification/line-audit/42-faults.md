@@ -53,3 +53,7 @@ row shows 0 faults although it has these (mended).
 - skills/studio-catalogue/track-pin.md line 47: says: "<756 characters of path
   data>" in the worked example; wrong because: an agent cannot copy a
   placeholder as the track input.
+- skills/taste/score-sheet.md
+  line 41. Said: pass mark mean 2.5 of 3.
+  Now: mean 2.7 of 3.
+  Why: one pass mark, 90, everywhere (4uc).

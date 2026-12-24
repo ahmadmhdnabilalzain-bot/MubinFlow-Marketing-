@@ -284,9 +284,9 @@
   ]},
   {"file":
    "signoff-website-launch.md",
-   "hash":"f4abfbcc52",
+   "hash":"d5c863f607",
    "tags":[
-   "every","arabic","both","date","steps","fail","launch","link"
+   "every","date","steps","client","fail","launch","link","owner"
   ],"sections":[
    [1,1,"Checklist: sign off a website-launch"]
   ]}
@@ -626,7 +626,7 @@
   ]},
   {"file":
    "business-continuity.md",
-   "hash":"c53ff7df51",
+   "hash":"ea81b3f155",
    "tags":[
    "admins","client","recovery","owner","asset","account","backup",
    "manager"
@@ -841,7 +841,7 @@
   ]},
   {"file":
    "prompt-and-eval-ops.md",
-   "hash":"3e13791c35",
+   "hash":"90df74b260",
    "tags":[
    "model","cases","test","prompt","against","change","changes","check"
   ],"sections":[
@@ -1476,16 +1476,16 @@
   ]},
   {"file":
    "website-launch-signoff.md",
-   "hash":"d7d399978c",
+   "hash":"13137ad126",
    "tags":[
-   "records","site","step","page","data","launch","client's","consent"
+   "records","site","step","page","data","order","launch","client"
   ],"sections":[
    [1,1,"Playbook: sign off a website launch"],
    [5,2,"Trigger"],
    [16,2,"Inputs"],
    [25,2,"Steps"],
-   [85,2,"Failure modes"],
-   [94,2,"Effort"]
+   [84,2,"Failure modes"],
+   [93,2,"Effort"]
   ]}
  ]},
  {"dir":"templates","files":[

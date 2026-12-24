@@ -24,7 +24,8 @@ export async function main(argv) {
     return 2;
   }
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'site-vitals-'));
-  const problems = await checkSiteVitals({ root: dir,
+  const notes = [];
+  const problems = await checkSiteVitals({ root: dir, notes,
     paths: j >= 0 ? argv[j + 1].split(',') : ['/'],
     bin: process.env.LIGHTHOUSE_BIN ?? 'lighthouse',
     chrome: process.env.CHROME_PATH ?? CHROME, tmp,
@@ -32,6 +33,7 @@ export async function main(argv) {
     runs: Number(process.env.LIGHTHOUSE_RUNS) || 3,
     ignore: (process.env.LIGHTHOUSE_IGNORE ?? '').split(',')
       .filter(Boolean) });
+  if (notes.length) console.log(notes.join('\n'));
   console.log(problems.length ? problems.join('\n') : 'vitals: pass');
   return problems.length ? 1 : 0;
 }

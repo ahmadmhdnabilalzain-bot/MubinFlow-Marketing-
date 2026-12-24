@@ -25,7 +25,9 @@ Manager's statement when there is one.
    every 30 minutes.
 3. Tell the Account Manager and the client contact (levels 3 and 4: app
    alert and e-mail at once, again every 15 minutes until answered; the
-   next planned posts wait). Done when one has said "mine".
+   next planned posts and our replies in that thread wait;
+   one holding line may stand, in the client's released wording). Done when one
+   has said "mine".
 4. Save evidence: the post, the top 20 comments, the reposts, with times.
    Done when stored in the client's system.
 5. Use one voice and one line from the Account Manager. Reply once

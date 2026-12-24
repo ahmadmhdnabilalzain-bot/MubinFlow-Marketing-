@@ -19,12 +19,12 @@ damping 10), stagger 3 frames.
 
 **Senior.** Two lines in clipped boxes; each rises 77 px in 12 frames
 on the standard decelerate curve, the second 3 frames after the first,
-in frame at word start minus 2 (f4 and f7). Rest at f16 and f19.
+in frame at word start minus 3 (f3 and f6). Rest at f15 and f18.
 
 **Why the junior is worse.** The default spring overshoots 16.3 per cent
 and takes 27 frames to settle within 1 per cent, so the last word
-(in at frame 4 + 18 = 22) is still moving at frame 49, and the
-reading time (62 frames) starts there, not at frame 19 [S2]. Seven
+(in at frame 3 + 18 = 21) is still moving at frame 48, and the
+reading time (62 frames) starts there, not at frame 18 [S2]. Seven
 words at 3 per second are a flicker. Energy comes from speed and
 clarity here, not wobble.
 

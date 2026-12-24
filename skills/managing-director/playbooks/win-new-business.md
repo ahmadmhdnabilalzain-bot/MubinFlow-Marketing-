@@ -38,14 +38,14 @@ Inputs: the enquiry, any brief, catalogue and price list, capacity view,
 5. **Send in writing** through the client's app and email; no live
    presentation. Done when objections are logged.
 6. **Handle objections.** Price: restate value and scope, offer the
-   lower tier, never shave margin. Timing: agree the first dated step.
+   smaller scope, never cut the price. Timing: agree the first dated step.
    Trust: offer a reference (with permission) or a small first
    engagement.
 7. **Close.** Ask for the decision date and the signer. Follow up on the
    date; after two unanswered follow-ups mark it cold and stop. Done
    when a signed contract and the first invoice exist.
 8. **Hand over.** Brief the Account Manager and Operations Manager the
-   same day with the proposal, call notes, promises made and risks.
+   same day with the proposal, message notes, promises made and risks.
    Done when the onboarding artifacts have an owner.
 
 ## Decision points
@@ -54,8 +54,8 @@ Inputs: the enquiry, any brief, catalogue and price list, capacity view,
   quality, and registration is in place (see [UAE angle](../uae.md)).
   Method, contact rules and the clarification letter:
   [tender response](tender-response.md).
-- Government-linked clients: expect longer cycles and payment terms
-  than private clients; price the financing cost.
+- Government-linked clients: expect longer cycles; the full price is
+  still paid before work (4qs), never re-priced for financing.
 - Referral partners: reply to the partner within a day and tell them
   the outcome either way.
 
@@ -69,7 +69,7 @@ use your own history after 20 proposals.
 ## Quality gate
 
 No proposal without complete intake, a named decision maker and a dated
-next step. No work before signature or a signed letter of intent.
+next step. No work before signature and full payment (4qs).
 
 ## Output
 
@@ -97,7 +97,8 @@ Pick the route by where the buyer is [judgment].
 - **A published tender**: The tender playbook. Why not the others: A pitch
   deck ignores their scoring.
 - **A buyer you want but who has not asked**: A short note of one useful
-  finding. Why not the others: Mass outreach contacts people without cause.
+  finding, once the owner agrees. Why not the others: Mass outreach
+  contacts people without cause.
 
 - Referral fits an account in good standing. It does not fit one with
   an open dispute.

@@ -13,8 +13,9 @@ Verified: 2026-12-11
   support. [S213] Its licence page, read the same day, lists permitted
   uses on any site, bars tools that let people build animations with
   no code and compete with Webflow, and lets the licensor end the
-  licence at its discretion. [S214] The terms can change; the owner
-  chose to keep it out of what we ship. [judgment]
+  licence at its discretion if the terms are broken. [S214] The
+  terms can change; the owner chose to keep it out of what we ship.
+  [judgment]
 - A client's site that already runs GSAP keeps it, under the client's
   own licence, until we rebuild it; a rebuild moves it to the open
   tools here (owner's rule, LEDGER 4dx and 4ep). Before that, do not

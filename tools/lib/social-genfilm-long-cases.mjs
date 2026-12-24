@@ -112,7 +112,7 @@ const out = {};
 }
 { // 6. a spoken beat: its line is on the beat's first shot only
   const sp = { speaker: { look: 'A woman in her thirties in a plain '
-    + 'abaya at a bakery counter', voice: { id: 'v-en-1',
+    + 'blouse at a bakery counter', voice: { id: 'v-en-1',
     language: 'en' } }, seconds: 45, script: [
     { scene: 'She greets the camera at the counter', seconds: 12,
       line: 'Fresh from the oven at seven, come by.' },

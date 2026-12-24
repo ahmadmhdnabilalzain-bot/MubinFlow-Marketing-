@@ -166,7 +166,7 @@ targets with their basis, never as a promise.
 ## Quality gate
 
 Calendar review checklist all pass; no unsigned claim; every Arabic
-post (only where the brief asks Arabic) has a caption that passed the
+post (only where the client chose Arabic) has a caption that passed the
 Arabic gate.
 
 ## Failure modes

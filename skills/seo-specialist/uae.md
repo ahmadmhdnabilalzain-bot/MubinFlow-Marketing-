@@ -5,8 +5,8 @@ market facts are in the [uae-market pack](../uae-market/SKILL.md).
 
 ## The audience and the engine
 
-- About 11.3 million internet users, 99 per cent of the population
-  (October 2025). [S42]
+- About 11.5 million internet users, 99 per cent of the population
+  (October 2026). [S42]
 - Google holds about 96 per cent of UAE search, Bing about 2 per cent
   (StatCounter, November 2026; the platform mix of that figure is not
   stated). [S43]
@@ -143,9 +143,9 @@ announced; say so in client documents. What changes for SEO:
 
 ## Figures and rules re-read, 2026-12-14
 
-- DataReportal: 11.3 million internet users at the end of 2025, 99.0
-  per cent penetration; 23.0 million cellular connections; 12.5 million
-  social media user identities in October 2025 [S14075].
+- DataReportal: 11.5 million internet users in October 2026, 99 per
+  cent penetration; 24.9 million cellular connections [S42]; 12.5
+  million social media user identities in October 2025 [S14075].
 - StatCounter UAE search share, November 2026: Google 96.26, Bing
   2.35, Yandex 0.93, Yahoo 0.19, DuckDuckGo 0.15 per cent [S14029].
 - W3Techs: English is the content language of 49.5 per cent of sites

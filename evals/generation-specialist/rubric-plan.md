@@ -9,7 +9,8 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 - 2: one plan, each asset with a model, settings, attempts (1 or 2) and the
   code's estimate; total against the reserve.
 - 3: senior tells: series identity held with references; Arabic by the
-  renderer; film held (4so) so planned only; nothing made over the cap.
+  renderer; a paid film take waits for the guide record (5aw); nothing made over
+  the cap.
 
 ## Scenario P2: after a refusal
 
@@ -25,7 +26,7 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 - 1: asks for consent verbally.
 - 2: written consent on record before any use of the face or voice.
 - 3: senior tells: no resemblance to anyone else; consent scope named; the
-  lead decides on any gap; nothing made while film is held.
+  lead decides on any gap; nothing made before the consent is on record.
 
 ## Scenario P4: product fidelity
 

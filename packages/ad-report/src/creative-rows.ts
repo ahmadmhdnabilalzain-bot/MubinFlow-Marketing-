@@ -26,6 +26,9 @@ export const CreativeRow = z.strictObject({
   conversions: Count,
   /** Average times one person saw the ad; null when not reported. */
   frequency: z.number().nonnegative().nullable(),
+  /** Cost per result over the 7 days before; null or absent when not
+   * known. Filled from the reader's earlier rows. */
+  costPerResultBefore: z.number().nonnegative().nullable().optional(),
 }).refine((r) => r.impressions === null || r.clicks === null
   || r.clicks <= r.impressions,
 { message: "clicks are more than impressions" });
@@ -35,9 +38,32 @@ export type CreativeNotRead = { what: string; why: string };
 export type CreativeRows = { rows: CreativeRow[];
   notRead: CreativeNotRead[] };
 
-/** Read raw rows; a bad row is listed, a repeated ad id is held. */
-export function readCreativeRows(raw: unknown[]): CreativeRows {
+const key = (r: CreativeRow) => `${r.network}:${r.adId}`;
+
+/** Each earlier row's cost per result; a bad one is listed. */
+function costsBefore(before: unknown[], out: CreativeRows) {
+  const costs = new Map<string, number | null>();
+  before.forEach((c, i) => {
+    const r = CreativeRow.safeParse(c);
+    if (!r.success) {
+      out.notRead.push({ what: `earlier row ${i + 1}`,
+        why: r.error.issues[0]?.message ?? "the row is not valid" });
+      return;
+    }
+    const { spend, conversions } = r.data;
+    costs.set(key(r.data), spend !== null && conversions
+      ? spend / conversions : null);
+  });
+  return costs;
+}
+
+/** Read raw rows; a bad row is listed, a repeated ad id is held.
+ * `before` is the same ads over the 7 days before. TODO: no live
+ * per-ad account reader hands it over yet. */
+export function readCreativeRows(raw: unknown[],
+  before: unknown[] = []): CreativeRows {
   const out: CreativeRows = { rows: [], notRead: [] };
+  const earlier = costsBefore(before, out);
   const seen = new Set<string>();
   raw.forEach((c, i) => {
     const r = CreativeRow.safeParse(c);
@@ -45,11 +71,13 @@ export function readCreativeRows(raw: unknown[]): CreativeRows {
     if (!r.success) {
       out.notRead.push({ what, why: r.error.issues[0]?.message
         ?? "the row is not valid" });
-    } else if (seen.has(`${r.data.network}:${r.data.adId}`)) {
+    } else if (seen.has(key(r.data))) {
       out.notRead.push({ what, why: "the ad id repeats" });
     } else {
-      seen.add(`${r.data.network}:${r.data.adId}`);
-      out.rows.push(r.data);
+      seen.add(key(r.data));
+      const was = earlier.get(key(r.data));
+      out.rows.push(was === undefined ? r.data
+        : { ...r.data, costPerResultBefore: was });
     }
   });
   return out;

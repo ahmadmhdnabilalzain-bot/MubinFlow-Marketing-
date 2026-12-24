@@ -14,12 +14,13 @@ import {
 } from '../packages/site-check/src/bar/report.mjs';
 import {
   voidsResult, ratioResult, statesResult, sizesResult, firstFrameResult,
-  canvasResult, staticFallbackResult, pureColourResult, preloaderResult,
+  staticFallbackResult, pureColourResult, preloaderResult,
   cursorResult,
 } from '../packages/site-check/src/bar/checks.mjs';
+import { richMediaResult } from '../packages/site-check/src/bar/rich-media.mjs';
 import {
   siteCheckProblems, coldScoreProblems, buildGateProblems, REQUIRED_CHECKS,
-  BAR_ITEMS,
+  BAR_ITEMS, LCP_BUDGET,
 } from '../packages/site-check/src/bar/index.mjs';
 
 function image(w, h, paint) {
@@ -257,12 +258,39 @@ test('firstFrameResult fails when a panel covers over 15 percent', () => {
 const scan = (over = {}) => ({ canvases: [{ w: 900, gl: true }], stills: 1,
   running: 0, draws: 0, ...over });
 
-test('4in: a brand page without a WebGL canvas fails', () => {
-  assert.equal(canvasResult(scan()).status, 'PASS');
-  assert.equal(canvasResult(scan({ canvases: [] })).status, 'FAIL');
-  const flat = scan({ canvases: [{ w: 900, gl: false }] });
-  assert.equal(canvasResult(flat).status, 'FAIL');
-  assert.equal(canvasResult(scan({ canvases: [] }), false).status, 'INFO');
+const rich = (routes, loaded = []) => ({ loaded,
+  plan: routes === null ? null : JSON.stringify({ routes }) });
+const film = { kind: 'film', why: 'the product moves', from: 'order film 1',
+  files: ['assets/hero.mp4'] };
+const got = (r, s = scan({ canvases: [] })) => richMediaResult(r, s);
+
+test('5bb: one of live 3D, film or made 3D, named with why', () => {
+  const live = { kind: 'live-3d', why: 'the client turns it' };
+  assert.equal(got(rich([live]), scan()).status, 'PASS');
+  assert.equal(got(rich([film], ['/assets/hero.mp4'])).status, 'PASS');
+  const stills = { kind: 'made-3d', why: 'the model, turned', from: 'm.glb',
+    files: ['assets/a.webp', 'assets/b.webp'] };
+  const seen = ['/assets/a.webp', '/assets/b.webp'];
+  assert.equal(got(rich([stills], seen)).status, 'PASS');
+  assert.match(got(rich([film, stills], [...seen, '/assets/hero.mp4']))
+    .evidence, /film and made-3d/);
+});
+
+test('5bb: none, a bad plan or a stand-in fails', () => {
+  for (const [r, why] of [[rich(null), /no rich-media/],
+    [rich([]), /names no route/],
+    [{ loaded: [], plan: '{' }, /not JSON/],
+    [rich([{ ...film, why: '' }], ['/assets/hero.mp4']), /no why/],
+    [rich([{ ...film, from: '' }], ['/assets/hero.mp4']), /made from/],
+    [rich([film]), /does not load/],
+    [rich([{ ...film, files: ['https://cdn.example/x.mp4'] }]), /not the/],
+    [rich([{ ...film, files: ['a.svg'] }]), /not a made file/],
+    [rich([{ kind: 'live-3d', why: 'x' }]), /no large WebGL/]]) {
+    const out = got(r);
+    assert.equal(out.status, 'FAIL', out.evidence);
+    assert.match(out.evidence, why);
+  }
+  assert.equal(richMediaResult(rich(null), scan(), false).status, 'INFO');
 });
 
 test('4gv: reduced motion needs the scene stopped and a still', () => {
@@ -276,9 +304,14 @@ test('4gv: reduced motion needs the scene stopped and a still', () => {
   assert.equal(staticFallbackResult(scan(), empty).status, 'FAIL');
 });
 
+test('5bb: the opening is judged at the 2.5 s main content line', () => {
+  assert.equal(LCP_BUDGET, 2500);
+  assert.match(preloaderResult(['intro'], LCP_BUDGET).evidence, /2500 ms/);
+});
+
 test('4jg: pure colour, a late preloader and a cursor fail', () => {
   assert.equal(pureColourResult([]).status, 'PASS');
-  assert.equal(pureColourResult(['black fill on body']).status, 'FAIL');
+  assert.equal(pureColourResult(['white text on p']).status, 'FAIL');
   assert.equal(preloaderResult([]).status, 'PASS');
   assert.equal(preloaderResult(['preloader']).status, 'FAIL');
   const ok = { hidden: 0, followers: 0 };

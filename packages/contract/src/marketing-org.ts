@@ -1441,7 +1441,7 @@ export const MARKETING_ARTIFACTS = [
   },
   {
     id: "website-motion-choice",
-    name: "Website motion choice: static, 3D or animated",
+    name: "Website motion choice: live 3D, film or made 3D",
     stage: "production",
     producer: "account-manager",
     inProduct: true,

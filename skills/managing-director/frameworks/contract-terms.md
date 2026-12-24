@@ -95,7 +95,7 @@ read it against the agency [S5801]; the short plain page protects more.
 References are ideas; the brief decides. Pick, then write why the near
 alternatives do not fit.
 
-- **One SOW, no MSA**: a one-off service (a logo, a site, a shoot).
+- **One SOW, no MSA**: a one-off service (a logo, a site).
   Fits: no repeat work expected. Misfit: any client likely to return;
   each new paper reopens every term.
 - **MSA plus SOWs**: a client buying two or more services or any
@@ -121,8 +121,8 @@ Why not the others, in one line each, goes into the deal memo.
 ## New orders
 
 Rule: any work outside the counted scope, or a change to the signed
-brief, is a new order. It is quoted from the owner's price, rounded up
-to AED 10, and paid before work starts (4ch, 4qr).
+brief, is a new order. It takes the owner's set price, never rounded or
+adjusted by hand, and is paid before work starts (4qy, 4qr).
 
 Starting point, six steps:
 

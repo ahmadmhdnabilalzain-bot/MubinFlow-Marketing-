@@ -105,9 +105,8 @@ File: `ad-libraries.md`
 ### Q13
 What is the TikTok Commercial Content Library's coverage?
 
-Expected answer: the help page does not describe UAE coverage, so treat it
-as none. This pack tags it [unverified] (help page refused
-scraping).
+Expected answer: none. The help page names the EEA, the United Kingdom,
+Turkey and Switzerland only [S14612].
 File: `ad-libraries.md`
 
 ### Q14

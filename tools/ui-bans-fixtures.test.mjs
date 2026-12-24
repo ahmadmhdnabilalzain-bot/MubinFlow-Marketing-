@@ -23,11 +23,12 @@ test('an unlisted SVG still fails', () => {
 });
 
 test('a fixture exempts svg-art only, not other rules', () => {
-  const bad = '<svg width="320" height="200"><rect style="background:#000"/>'
+  const bad = '<svg width="320" height="200">'
+    + '<rect style="box-shadow:0 0 20px #00ff66"/>'
     + '</svg>';
   const got = rules('lab/x/logo.svg', bad, listed);
   assert.ok(!got.includes('svg-art'));
-  assert.ok(got.includes('pure-black'));
+  assert.ok(got.includes('neon-glow'));
 });
 
 test('a listed fixture that no run uses fails', () => {
@@ -72,12 +73,13 @@ test('a vendored entry that does not exist fails', () => {
 // LEDGER 4tn: a lab study folder is exempt from the register's gates only.
 const study = [{ kind: 'lab-study', path: 'lab/s', reason: 'a study' }];
 test('a lab study folder is exempt from register gates, not W-K5 gates', () => {
-  const css = '<style>\nsection{padding-bottom:13px}\nx{background:#000}\n'
+  const css = '<style>\nsection{padding-bottom:13px}\n'
+    + 'x{box-shadow:0 0 20px #00ff66}\n'
     + '</style>';
   assert.ok(rules('lab/s/a.html', css, []).includes('spacing-scale'));
   const got = rules('lab/s/a.html', css, study);
   assert.ok(!got.includes('spacing-scale'));
-  assert.ok(got.includes('pure-black'));
+  assert.ok(got.includes('neon-glow'));
   assert.ok(rules('lab/other/a.html', css, study).includes('spacing-scale'));
 });
 
@@ -94,13 +96,14 @@ test('a lab study entry with no reason fails; the real list is sound', () => {
 // output path and any other lab folder are still scanned.
 const cap = [{ kind: 'lab-capture', path: 'lab/c', reason: 'a capture' }];
 test('a lab capture folder is exempt from all gates, nothing else is', () => {
-  const css = '<style>\nsection{padding-bottom:13px}\nx{background:#000}\n'
+  const css = '<style>\nsection{padding-bottom:13px}\n'
+    + 'x{box-shadow:0 0 20px #00ff66}\n'
     + '</style>';
   const got = rules('lab/c/a.html', css, cap);
-  assert.ok(!got.includes('spacing-scale') && !got.includes('pure-black'));
+  assert.ok(!got.includes('spacing-scale') && !got.includes('neon-glow'));
   for (const p of ['lab/other/a.html', 'apps/web/src/a.html',
     'lab/cc/a.html', 'lab/c.html']) {
-    assert.ok(rules(p, css, cap).includes('pure-black'), p);
+    assert.ok(rules(p, css, cap).includes('neon-glow'), p);
   }
   assert.equal(fixtureProblems([{ kind: 'lab-capture', path: 'lab/c' }],
     () => null).length, 1);

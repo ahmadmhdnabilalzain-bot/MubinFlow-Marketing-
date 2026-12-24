@@ -1,0 +1,128 @@
+skills/web-developer/library/floor/index.md	64	064043c200cd	-	0	Sends the builder to the sector floor before designing
+skills/web-developer/library/floor/guidelines-general.md	170	f3783ac3f124	e40dc258dd51	1	Sets the type, speed and control floor for every page
+skills/web-developer/library/floor/guidelines-automotive.md	52	9176b47cab59	0116bdb94e55	0	Floors vehicle blocks, rental search and two fixed actions
+skills/web-developer/library/floor/guidelines-beauty-salons.md	42	dd98304eff01	ce90d4b28226	0	Floors booking reach, named stylists and real rooms
+skills/web-developer/library/floor/guidelines-construction.md	47	41d2afc6c06f	185be7f0755d	0	Floors real projects, plain trade name and core menu
+skills/web-developer/library/floor/guidelines-consultancy.md	45	d9fb63c5aa9c	3a777e6029de	0	Floors one large idea, proof figures and people faces
+skills/web-developer/library/floor/guidelines-consumer.md	49	a4a3ea04f8f2	0f73436f7f39	0	Floors product hero, cart tools and shipping terms shown
+skills/web-developer/library/floor/guidelines-education.md	45	9eb3e1913397	246095ad56d9	0	Floors next-step panel, fee route and real learners
+skills/web-developer/library/floor/guidelines-events.md	57	b426f437a1c9	6ee06c9b55b2	0	Floors dates, venue, one action and sound off default
+skills/web-developer/library/floor/guidelines-fashion-jewellery.md	47	6d9193f0cd03	3b10e2e43942	0	Floors signature type, worn pieces and delivery line
+skills/web-developer/library/floor/guidelines-finance.md	44	100319a9bcd6	de5ddf8672c6	0	Floors huge headline, money job line and fee examples
+skills/web-developer/library/floor/guidelines-fitness-wellness.md	37	711916d6fc26	984fd6f5d907	0	Floors dark ground, booking strip and club finder
+skills/web-developer/library/floor/guidelines-food-drink.md	46	f7f465bc8d1f	cf27ba160599	0	Floors food first, place finder and product facts
+skills/web-developer/library/floor/guidelines-hardware.md	54	5b91655f81fa	cd637fd0062a	0	Floors product edge-to-edge, signal colour and order bar
+skills/web-developer/library/floor/guidelines-health.md	58	a944c7a10318	29f67e520b30	0	Floors sourced figures, real clinicians and no first film
+skills/web-developer/library/floor/guidelines-home-services.md	38	67c702f54227	1a4d331d5efd	1	Floors call bar, price check and own staff photos
+skills/web-developer/library/floor/guidelines-hotels-hospitality.md	47	7bde88d58198	b33663a85e65	0	Floors reserve bar, owned hero scene and no accent
+skills/web-developer/library/floor/guidelines-industrial.md	45	317d5731f59e	d679cb3f16cd	0	Floors real plant, two-step product finding and search
+skills/web-developer/library/floor/guidelines-interiors-architecture.md	41	85dffbee2b00	db5bd82eaf8d	0	Floors large project pictures, neutral ground, short menu
+skills/web-developer/library/floor/guidelines-law.md	57	4f81bc55a88e	45a1cda66695	0	Floors firm identity, lawyer portraits and contrast
+skills/web-developer/library/floor/guidelines-logistics.md	54	5cd495c4a450	f358138c8a1f	0	Floors sourced scale figures, tracking route and map
+skills/web-developer/library/floor/guidelines-property.md	43	feee64cf7b29	a57d68e0176b	0	Floors search first, selling path and pinned contact
+skills/web-developer/library/floor/guidelines-software.md	57	00c4e9e6d9be	4c82fe583928	0	Floors real product shown, working action and logo proof
+skills/web-developer/library/floor/guidelines-travel-tourism.md	23	b17a8b773fb5	357ccb49560c	0	Floors destination rails and pale rounded hero
+skills/web-developer/library/floor/automotive.md	169	0e49cd9c78b0	-	0	Raises vehicle pages with price blocks and rental search
+skills/web-developer/library/floor/beauty-salons.md	188	86557d0f10ae	-	0	Requires booking controls, faces and price lists for salons
+skills/web-developer/library/floor/construction.md	134	6b545e8db42d	-	0	Demands real project pictures and dated proof from contractors
+skills/web-developer/library/floor/consultancy.md	130	cf86fa98f26c	-	0	Asks one confident idea, specific figures and leaders' faces
+skills/web-developer/library/floor/consumer.md	244	204b2875f795	3f952be1ec03	1	Sets one picture, one line, one action for goods
+skills/web-developer/library/floor/consumer-2.md	198	af9bae4bd941	-	0	Records four more goods sites and what not to copy
+skills/web-developer/library/floor/education.md	184	64330de24409	-	0	Leads students to apply, fees and programmes immediately
+skills/web-developer/library/floor/events.md	222	ad4380736b05	-	0	Puts date, venue and one action on first screen
+skills/web-developer/library/floor/fashion-jewellery.md	123	26d5c1debffd	-	0	Shows worn product, signature type and calm product grid
+skills/web-developer/library/floor/finance.md	130	41e3f238fde0	-	0	States the money job, trust marks and product shown
+skills/web-developer/library/floor/fitness-wellness.md	186	130413860d36	dd6b951b205b	2	Dark photography, fixed booking bar and enquiry dialog rules
+skills/web-developer/library/floor/food-drink.md	258	5fbe1ee54c41	-	0	Keeps food as first picture and order button always
+skills/web-developer/library/floor/hardware.md	255	4ca6870c912e	db6b57bb1e2c	1	Makes the hardware product fill the screen, one action
+skills/web-developer/library/floor/health.md	272	d1e425b96e7b	-	0	Sets who, what, how to start for health pages
+skills/web-developer/library/floor/home-services.md	177	82b623d8de2c	88f53a4f0de8	2	Shows phone, quote button and ratings for tradespeople
+skills/web-developer/library/floor/hotels-hospitality.md	174	e7245b5732c7	-	0	Keeps Reserve constant with owned scene and calm type
+skills/web-developer/library/floor/industrial.md	136	59fb7034a4b2	-	0	Gets buyers to products or people within two steps
+skills/web-developer/library/floor/interiors-architecture.md	121	3121f8a4e07f	-	0	Lets large project work carry pages with little text
+skills/web-developer/library/floor/law.md	216	7a24a2aed563	-	0	Shows firm, place, lawyers and call button at once
+skills/web-developer/library/floor/logistics.md	125	47e1182da4ce	-	0	Names service, proof numbers and tracking route clearly
+skills/web-developer/library/floor/property.md	222	884c5fb79675	-	0	Offers search, real homes and selling path up front
+skills/web-developer/library/floor/software.md	240	c14da98d8f06	8b4d7939b33a	1	Merged floor for software pages with proof and product
+skills/web-developer/library/floor/software-2.md	271	b61cf7d2403b	-	0	Studies Harvey, Glean, Clay, Linear and Decagon craft
+skills/web-developer/library/floor/software-3.md	251	58b55004176e	-	0	Studies Sierra, Lindy, Relevance, Dust and LangChain
+skills/web-developer/library/floor/software-4.md	205	6f89cf651b56	-	0	Studies Raycast, Gorgias, Attio and Cal.com pages
+skills/web-developer/library/floor/travel-tourism.md	180	c5250279f8d7	-	0	Requires persistent booking action, ratings and from prices
+skills/web-developer/library/j10/index.md	34	c72cfdae2de9	-	0	Routes hardening, caching, secrets and award work
+skills/web-developer/library/j10/award-jury-model.md	87	e86482785015	-	0	Self-reviews a site before entering gallery awards
+skills/web-developer/library/j10/csp-and-hardening.md	145	89d8f03ea3bf	-	0	Enforces a nonce or hash policy and audits dependencies
+skills/web-developer/library/j10/edge-caching.md	149	b3287749ebfb	-	0	Sets cache headers and Cloudflare rules per route
+skills/web-developer/library/j10/screen-reader-tests.md	123	cdb9a288586e	233135d8e3e4	3	Judges reader reports; agents do tree and keyboard checks
+skills/web-developer/library/j10/secrets-and-config.md	113	6133fcf3c276	-	0	Keeps keys out of code and rotates leaked ones
+skills/web-developer/library/j10/web-quality-to-handoff.md	57	eb13307e7415	287af62a8182	3	Runs hardening steps from inventory to engineering note
+skills/web-developer/library/j10/souq-launch-hardening.md	51	e3a4cf2c9656	4d9bfd0ab4b7	1	Shows a fictional shop hardening with fixes listed
+skills/web-developer/library/j10/nakheel-gallery-entry.md	46	f9e025dfc593	ee77f1832809	0	Shows a fictional gallery entry fixed after scoring
+skills/web-developer/library/legal/index.md	17	97b7c25abbf4	-	0	Points at the three starting legal pages for sites
+skills/web-developer/library/legal/cookies.md	32	6dc56cd60e45	-	0	Lists only the cookies a site really sets
+skills/web-developer/library/legal/privacy.md	52	c5b5e6e9aa8e	-	0	Gives a plain starting privacy notice to fill
+skills/web-developer/library/legal/terms.md	47	9876eb261f01	-	0	Gives plain starting terms of use to fill
+skills/web-developer/library/m13/index.md	27	24f5e04593e1	-	0	Sends AR, sound, type and data work to files
+skills/web-developer/library/m13/ar-and-model-viewer.md	107	0d232e462089	-	0	Places one product in a visitor's room by phone
+skills/web-developer/library/m13/example-gallery-sound.md	37	04fee05da6b4	-	0	Shows a fictional gallery using opt-in sound cues
+skills/web-developer/library/m13/example-showroom-ar.md	34	8e02d4a2d588	bbe61f24d400	1	Shows a fictional sofa maker using AR placement
+skills/web-developer/library/m13/fluid-type-and-fonts.md	73	7ff99d03ae0f	-	0	Sizes headings with clamp and chooses font display values
+skills/web-developer/library/m13/playbook-interactive-feature-to-handoff.md	64	1efeb227b3c4	2e8904840dfe	1	Walks a feature from brief through fallback to note
+skills/web-developer/library/m13/js-modules-and-client-data.md	157	6a726fc5b12a	-	0	Keeps scripts modular and caches server data correctly
+skills/web-developer/library/m13/physics-on-the-web.md	76	7868eb553f5e	-	0	Uses Rapier only when the visitor moves objects
+skills/web-developer/library/m13/technique-choice.md	88	187f18aea57f	fb3176cb5433	3	Picks the cheapest or depth technique a brief needs
+skills/web-developer/library/m13/web-audio.md	99	c37924655a17	-	0	Plays cues only after a press, silent first
+skills/web-developer/library/rich/index.md	16	5922f460bc75	-	0	Sends rich-site loading, font and playbook questions to files
+skills/web-developer/library/rich/accessibility-3d-motion.md	194	51f1c9c871ea	4492bb6e6751	1	Keeps canvas actions in HTML, keyboard and reduced motion
+skills/web-developer/library/rich/field-measurement.md	204	44220dc7002c	cc239d149aa5	1	Beacons vitals, frame rate and rung from real visits
+skills/web-developer/library/rich/fonts-arabic-english.md	249	04adf84bb483	-	0	Subsets Arabic and Latin faces and tunes fallbacks
+skills/web-developer/library/rich/loading-order.md	269	ee4fe12bf125	-	0	Paints poster and text before any scene byte loads
+skills/web-developer/library/rich/playbook-3d-configurator.md	152	46bae449258f	0ca2692da777	3	Builds a priced configurator that sells without its scene
+skills/web-developer/library/rich/playbook-3d-menu.md	137	28314b593e2b	-	0	Gives each dish a real page beneath the 3D view
+skills/web-developer/library/rich/playbook-scroll-story.md	152	b87122f45fd6	c5e275eccb74	2	Tells a story by native scroll with chapters in HTML
+skills/web-developer/library/rich/search-visibility.md	181	fbf0728188b3	-	0	Puts prices and states on real crawlable URLs
+skills/web-developer/library/rich/threads-and-budgets.md	226	adf309dbc417	-	0	Caps pixels, draw calls and texture memory for phones
+skills/web-developer/library/tools/index.md	90	a505d1228522	-	0	Lists the nine tools and their per-task call counts
+skills/web-developer/library/tools/install-allowlist.md	64	dfed3e3aeefe	-	0	Limits installs to listed packages at exact versions
+skills/web-developer/library/tools/media-make.md	92	ccf03ba603e4	2ba9a94a77c2	1	Calls make for planned art, two attempts at most
+skills/web-developer/library/tools/media-render.md	85	9ff10a7e0bd0	-	0	Renders 3D stills, drafts, finals and GLB models
+skills/web-developer/library/tools/shot-source.md	130	d591297fef87	-	0	Writes the 3D shot JSON the renderer accepts
+skills/web-developer/library/tools/site-check.md	100	c8d046b3e9e0	-	0	Runs mechanical page checks at widths with pictures
+skills/web-developer/library/tools/site-look.md	65	29cef73eacc7	-	0	Looks at one page and reports measured facts
+skills/web-developer/library/tools/site-speed.md	45	86831231c0ea	-	0	Reads lab and field speed of a live page
+skills/web-developer/library/tools/site-survey.md	43	26dd9b308022	-	0	Reads what intake already saw of a client site
+skills/web-developer/library/tools/site-workspace.md	108	0d585659dc6e	-	0	Writes, installs, builds and previews the site
+skills/web-developer/library/tools/web-capture.md	51	2b8c683b47b9	-	0	Captures allowed pages at phone and desktop sizes
+skills/web-developer/library/tools/web-read.md	53	ec649bc35a13	-	0	Reads public pages as text, maps or crawls them
+skills/web-developer/library/w3/first-frame-and-gates.md	254	55125c3ee0fb	-	0	Makes the first screen a usable poster before scenes
+skills/web-developer/library/w3/bilingual-and-crawlable-rich-sites.md	159	aa6aec702339	0e94449feee2	2	Keeps words in HTML for both languages above canvas
+skills/web-developer/library/w3/food-and-hospitality-3d.md	172	e0899648e510	-	0	Decides whether a dish needs depth, turntable or 3D
+skills/web-developer/library/w1/3d-camera-and-picking.md	172	01ac8c73e559	8050cab5aa40	1	Picks camera owner, scroll rail and fast part picking
+skills/web-developer/library/w1/3d-compression-2026.md	188	86957d9457af	-	0	Chooses meshopt, Draco and texture modes for viewers
+skills/web-developer/library/w1/3d-configurator-site.md	154	c21913556d17	f7b5a74daa67	2	Takes a vehicle configurator from option data to launch
+skills/web-developer/library/w1/3d-engine-choice.md	194	406aa1b7d0e2	-	0	Picks the 3D engine by who maintains the scene
+skills/web-developer/library/w1/3d-gltf-pipeline.md	229	e5c9323b6389	-	0	Turns Blender models into compressed measured web files
+skills/web-developer/library/w1/3d-menu-site.md	146	80fd80b8d151	5f09dc67ad9f	1	Builds a turning dish menu over an HTML list
+skills/web-developer/library/w1/3d-post-and-budgets.md	211	a565aebdf848	31d8fcb824c9	1	Adds effects one at a time under measured budgets
+skills/web-developer/library/w1/3d-r3f-patterns.md	293	38541ad54f4f	b9c69e93875f	1	Writes scroll menus and URL-state configurators in React
+skills/web-developer/library/w1/3d-shaders-glsl-tsl.md	243	3ffa3da53cf9	75a57f5e3b37	2	Patches materials or writes shaders for reveals and glows
+skills/web-developer/library/w1/3d-three-core.md	299	734c801285e5	185e2f79e954	1	Writes plain three.js loaders, light, shadows and cleanup
+skills/web-developer/library/w1/index.md	134	a8afd19606be	8f9280b55c19	2	Routes 3D work to the matching method or playbook
+skills/web-developer/library/w1/our-effects-library.md	39	4e6cd510d93b	b792daa5c2a8	1	Takes galleries and beams from our own effects package
+skills/web-developer/library/w1/repos-w1.md	143	ba4f92a1e9d0	7cf1b884c815	1	Gives licence verdicts on 3D libraries before install
+skills/web-developer/library/w1/shadcn-base-layer.md	30	a1bc408c4a12	105bf96e4389	1	Starts React pages from copied shadcn components
+skills/web-developer/library/w2/css-scroll-vt.md	243	9198d399de69	27f55e44d069	1	Writes CSS scroll reveals and view transitions before script
+skills/web-developer/library/w2/cursor-micro.md	181	83e75adf4db1	-	0	Adds press, hover and cursor feedback safe for touch
+skills/web-developer/library/w2/gsap-core.md	248	996a31fdc277	cfbdd87971f4	1	Reads GSAP pins and reflows, then rebuilds without GSAP
+skills/web-developer/library/w2/gsap-plugins.md	239	fb7f5f8123d7	-	0	Judges GSAP plugin effects and picks the open twin
+skills/web-developer/library/w2/index.md	28	af7bbe98350e	-	0	Points to each motion, scroll and transition file
+skills/web-developer/library/w2/open-twins.md	169	c915787dbf76	378db9874991	1	Builds pinned and sideways stories with Motion and sticky
+skills/web-developer/library/w2/page-transitions.md	187	84ee5538fee4	c8f0927db18f	1	Climbs the page transition ladder, keeping scenes alive
+skills/web-developer/library/w2/playbook-case-study.md	133	98e2096868aa	c9d5787b0575	1	Builds a portfolio whose card grows into the next page
+skills/web-developer/library/w2/playbook-story-scroll.md	155	f2ff3a5f6235	d78821e6abd0	1	Builds a beat-by-beat launch story, static layout first
+skills/web-developer/library/w2/repos-w2.md	134	2b9f77a69af6	d3b046762b9a	2	Judges motion libraries by licence and upkeep
+skills/web-developer/library/w2/rive-lottie.md	191	8bee2c77314f	6ba05f99de8c	2	Chooses and mounts Lottie or Rive by weight and state
+skills/web-developer/library/w2/scroll-recipes.md	164	3915336b505d	d412cbc273f5	1	Turns stacked panels into sideways rows and reveal waves
+skills/web-developer/library/w2/scroll-sequence.md	132	849da2cead6f	81dabedadf0f	1	Draws a scroll-scrubbed frame sequence with a poster fallback
+skills/web-developer/library/w2/smooth-scroll.md	85	8b509cc9beff	-	0	Keeps native scroll and moves focus on anchor jumps
+skills/web-developer/library/w2/timing-easing.md	154	85809ad185f9	-	0	Sets durations, curves, springs and staggers for review
+skills/web-developer/library/w2/type-and-arabic.md	193	c32b3cc9adb0	119f6eae0fb9	1	Splits headlines by word so Arabic stays joined

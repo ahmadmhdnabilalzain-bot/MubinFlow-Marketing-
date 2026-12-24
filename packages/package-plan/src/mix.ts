@@ -2,15 +2,14 @@ import { KINDS, type Mix, type PackageId, type StudyFindings }
   from "./types";
 
 export const POSTS: Record<PackageId, number> = {
-  "twice-a-week": 9, "four-a-week": 17, daily: 30,
+  "four-a-week": 16, daily: 30,
 };
 
-/** Starting mixes, from skills/costing-analyst/examples/package-*.md
- * (films there are split into reels and motion graphics). */
+/** The sold mixes (org/packages.json `perPeriod`): a reel is the
+ * book's cinematic video, a picture its static post. */
 export const BASE_MIX: Record<PackageId, Mix> = {
-  "twice-a-week": { reel: 3, motion: 1, carousel: 2, picture: 3 },
-  "four-a-week": { reel: 6, motion: 2, carousel: 4, picture: 5 },
-  daily: { reel: 11, motion: 4, carousel: 7, picture: 8 },
+  "four-a-week": { reel: 4, motion: 4, carousel: 4, picture: 4 },
+  daily: { reel: 8, motion: 8, carousel: 8, picture: 6 },
 };
 
 export const FILM_SECONDS = 20;
