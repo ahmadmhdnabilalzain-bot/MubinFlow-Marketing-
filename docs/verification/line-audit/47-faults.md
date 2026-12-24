@@ -185,3 +185,6 @@ Line numbers are those of the text as read.
   Now: record the client's own care.
   Why: after delivery we hold no access and offer no maintenance
   mandate.
+
+- `skills/web-developer/owner-terms.md` line 17: states two prices,
+  while 5ca sets every price to 0 and forbids stating a figure.

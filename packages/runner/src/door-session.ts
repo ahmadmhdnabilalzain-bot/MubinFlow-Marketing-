@@ -16,7 +16,8 @@ import type { ModelSession } from "./types";
  * the step's guides, the call's own system, then the pack list. */
 export const knowledgeSystem = (system: string,
   k: { prefix: string; tail: string; order?: string; guides?: string;
-    barBlock?: string; stepGuides?: boolean }): string => systemWith(k, system);
+    barBlock?: string; stepGuides?: boolean;
+    passageBlock?: string }): string => systemWith(k, system);
 
 /** The call's own message with this task's passages in front. */
 export const knowledgeMessage = (text: string,

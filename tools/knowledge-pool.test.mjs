@@ -361,7 +361,12 @@ test("retrieval: top passages of the service for the task, with ids", () => {
   for (const p of got) {
     assert.match(p.id, /^skills\/.+#L\d+-\d+$/);
     assert.match(p.sha, /^[0-9a-f]{16}$/);
-    assert.match(p.segment, /^logo-and-identity\/(craft|taste|studies)$/);
+    // makers also search the order steps: the playbooks only
+    assert.match(p.segment,
+      /^logo-and-identity\/(craft|taste|studies|order-steps)$/);
+    if (p.segment.endsWith('/order-steps')) {
+      assert.match(p.path, /\/playbooks\//);
+    }
   }
   assert.ok(got.some((p) => p.path.startsWith("skills/logo-designer/")));
   assert.deepEqual(retrieve({ services: ["seo-geo"], role: "copywriter",

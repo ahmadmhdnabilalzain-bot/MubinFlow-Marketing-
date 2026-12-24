@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 19,
+   "rules": 21,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -100236,11 +100236,12 @@
   },
   {
    "id": "skills/social-media-manager/playbooks/weekly-report.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "social-content",
    "words": [
-    "change on a platform date must be noted in the report ",
-    "before any"
+    "week's report, the calendar; `engagement-log` only when ",
+    "the order has ⏎ change on a platform date must be noted in ",
+    "the report before any"
    ],
    "check": "review",
    "reasonKey": "guidance",

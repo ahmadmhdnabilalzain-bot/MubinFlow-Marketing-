@@ -18,18 +18,18 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"fde35ddb72",
+   "hash":"57c871d07d",
    "tags":[
    "orders","rounds","terms","work","client","hours","never","refund"
   ],"sections":[
    [1,1,"Owner terms: money, repeat orders and cancellation"],
    [12,2,"The terms"],
-   [40,2,"What to do instead of conceding"],
-   [50,2,"Worked case (fictional)"],
-   [65,2,"How to use the terms in a live exchange"],
-   [76,2,"Advanced method: the written restatement"],
-   [83,2,"Traps"],
-   [91,2,"Choosing"]
+   [41,2,"What to do instead of conceding"],
+   [51,2,"Worked case (fictional)"],
+   [66,2,"How to use the terms in a live exchange"],
+   [77,2,"Advanced method: the written restatement"],
+   [84,2,"Traps"],
+   [92,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
@@ -424,7 +424,7 @@
   ]},
   {"file":
    "report-review.md",
-   "hash":"c7acae4f9b",
+   "hash":"3055ed102d",
    "tags":[
    "weekly","posts","verdict","every","metric","report","account","angle"
   ],"sections":[
@@ -3002,23 +3002,23 @@
   ]},
   {"file":
    "weekly-report.md",
-   "hash":"d3b1cf26c7",
+   "hash":"18097da1c3",
    "tags":[
    "weekly","report","change","metric","posts","date","platform","read"
   ],"sections":[
    [1,1,"Playbook: write the weekly performance report and act o…"],
    [8,2,"Trigger"],
    [14,2,"Inputs"],
-   [19,2,"Steps"],
-   [50,2,"What to check first when results are bad"],
-   [60,2,"Decision points"],
-   [67,2,"Quality gate"],
-   [71,2,"Failure modes"],
-   [78,2,"Effort"],
-   [82,2,"Platform reading rules (read 2026-12-14)"],
-   [100,2,"Advanced method: the changes ledger"],
-   [107,2,"Traps"],
-   [114,2,"Choosing"]
+   [20,2,"Steps"],
+   [51,2,"What to check first when results are bad"],
+   [61,2,"Decision points"],
+   [68,2,"Quality gate"],
+   [72,2,"Failure modes"],
+   [79,2,"Effort"],
+   [83,2,"Platform reading rules (read 2026-12-14)"],
+   [101,2,"Advanced method: the changes ledger"],
+   [108,2,"Traps"],
+   [115,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[
@@ -3049,7 +3049,7 @@
   ]},
   {"file":
    "social-report.md",
-   "hash":"8dbf454b0e",
+   "hash":"2dabe2ab61",
    "tags":[
    "date","weekly","client","metric","numbers","report","angle","names"
   ],"sections":[
