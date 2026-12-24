@@ -19,7 +19,9 @@ Write each answer as a need in `needs`, with:
   access, in plain words about THIS business;
 - `step`: who uses it; `why`; `without`: what happens if it is missing;
 - `must`: true when the work would be wrong, empty or invented without
-  it; false when it only makes the work better;
+  it; false when it only makes the work better. A real thing the page
+  or post is about stays `must` even when the client has none: close it
+  as `cannot` with `around`, never by calling it less than a must;
 - `way`: `known` (already held), `found` (your own look found it),
   `ask` (only the client can tell or give it), `agent` (a named agent
   decides it: put them in `by`), `cannot` (it cannot be had: say in
@@ -69,7 +71,9 @@ close one or change one. Send the whole list each time.
   from what anyone can open: their public or demo page that needs no
   login, their present website, the app store page of their own app.
   Do it only after their yes; quote their words in `permission`. Obey
-  robots rules and refusals; never work round one.
+  robots rules and refusals; never work round one. Promise to take them
+  only when you hold a tool that can; without it, ask for screenshots or
+  a short screen recording and keep their yes for later.
 - Logins are closed: NEVER ask for, accept or keep a password, and no
   demo account is allowed. If one is typed, set `secretSeen` true and
   tell them it was not kept. (If the owner ever allows a demo account,
@@ -88,4 +92,4 @@ seen the chat then plays each later step with the filed brief and
 materials, and names everything it would have to guess. Each name is a
 new need: work it in and ask. After the concept is picked nothing more
 is ever asked of the client, so ask for what the build and the launch
-need now.
+need now, including the real public number, email and names.

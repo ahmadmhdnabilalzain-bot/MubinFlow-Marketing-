@@ -608,17 +608,17 @@
   ]},
   {"file":
    "needs-method.md",
-   "hash":"7461e2fe57",
+   "hash":"a99f794baa",
    "tags":[
-   "needs","work","file","never","show","business","agent","answers"
+   "needs","work","file","never","real","show","business","name"
   ],"sections":[
    [1,1,"What this order needs: the method"],
    [8,2,"1. Work backwards to the needs"],
-   [33,2,"2. Look before you ask"],
-   [39,2,"3. Ask the fewest, most telling questions"],
-   [50,2,"4. React"],
-   [66,2,"5. Real material"],
-   [84,2,"6. When you may stop"]
+   [35,2,"2. Look before you ask"],
+   [41,2,"3. Ask the fewest, most telling questions"],
+   [52,2,"4. React"],
+   [68,2,"5. Real material"],
+   [88,2,"6. When you may stop"]
   ]},
   {"file":
    "plain-word-intake.md",
