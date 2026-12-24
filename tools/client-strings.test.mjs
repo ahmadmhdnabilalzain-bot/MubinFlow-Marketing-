@@ -59,7 +59,7 @@ test('the client pages of the web are clean in both languages', () => {
     const m = json(`${MSG}${f}.json`);
     const { operator, ...rest } = m;
     const rows = walk(rest).filter(([p]) =>
-      !/^(signup\.operator|me\.assisted\.askWords)/.test(p));
+      !/^signup\.operator/.test(p));
     assert.deepEqual(bad(rows), [], f);
   }
 });
