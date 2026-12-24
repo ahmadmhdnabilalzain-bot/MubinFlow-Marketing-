@@ -32,7 +32,7 @@ function subjectOf(p: Piece): string {
 function tagsOf(p: Piece): string[] {
   const own = [...p.brandTags, placeOf(p), subjectOf(p), p.spec.kind]
     .map(tag).filter((t) => t.length > 1);
-  const max = getCopyLimit(LIMIT[p.network])?.hashtagsMax ?? 30;
+  const max = getCopyLimit(LIMIT[p.network])?.hashtagsMax ?? 5;
   return [...new Set(own)].slice(0, max);
 }
 
