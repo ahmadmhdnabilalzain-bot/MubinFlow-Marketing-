@@ -1,6 +1,6 @@
 # Fault kinds the first readers missed
 
-Proof sample: 20 of 60 pages. Each kind: rule (ledger id or settled
+Proof sample 20 of 60. Each kind: rule (ledger id or settled
 answer), example (under skills/), search words, NOT a fault. Judge by meaning.
 
 1. Run only services we sell (4rw, 4uf).
@@ -37,7 +37,8 @@ answer), example (under skills/), search words, NOT a fault. Judge by meaning.
 11. A page never fights itself (5bh).
    e.g. spam folder: weekly against each shift. Words: weekly, daily, only,
    never, always. Not: two cases told apart.
-
+12. No piece without its reason (5cm): for whom, what changes in them, its
+   scenario, why this one. Words: example, scene, picture of. Not: law.
 ## Five parts of skills/ (whole packs, external left out)
 - Part 1 (925 pages, 132964 lines): film-producer, gulf-reader, measurement,
   operations-manager, quality-reviewer, sound-designer, studio-catalogue,

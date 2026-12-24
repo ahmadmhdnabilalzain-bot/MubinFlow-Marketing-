@@ -91,21 +91,19 @@ catalogue only, paid in advance.
 Valid until: 2026-12-18.
 
 ## Change control
-Extra work is raised in writing by `account-manager`, quoted as a new order
+Extra work is raised in writing by our account lead, quoted as a new order
 from a new sheet (the catalogue's price), approved by Arjun, business
 development, and paid first, before it starts.
 
 ## Governance and smart-tool use
-Contacts: `account-manager`, account lead for the agency; Hessa,
+Contacts: our account lead for the agency; Hessa,
 managing partner, and Arjun, business development, for the client.
 Updates: written, in the client's app and email, after each monthly
 report; no meetings.
 Report date and escalation: fifth working day; escalation to
-`managing-director` after two missed deadlines.
-Smart-tool use: smart agents draft posts and reports; automated
-readers check every item before it goes out and Hessa, the client,
-approves every tax statement. Release level 1.
-No person in the loop; the client may hold any item before release.
+our managing director after two missed deadlines.
+Smart-tool use: the work is made and checked by our smart system; nothing
+goes out before your approval where you approve.
 
 ## Terms
 Term: six months, fixed, no auto-renewal; payment in advance is final and there

@@ -74122,7 +74122,7 @@
   },
   {
    "id": "skills/generation-specialist/playbooks/after-a-refusal.md",
-   "rules": 14,
+   "rules": 16,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "figures instead. Gemini never reads Arabic (a cropped ",
@@ -74555,7 +74555,7 @@
   },
   {
    "id": "skills/generation-specialist/playbooks/queues-and-limits.md",
-   "rules": 11,
+   "rules": 13,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "and stills first, because they gate the rest through ",
@@ -85955,11 +85955,11 @@
   },
   {
    "id": "skills/media-generation/cgi-vfx-review-bar.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "(M20); never a third try. ⏎ If the same fault returns on ",
-    "the second attempt, do not fall back to"
+    "(M20); never a third try. ⏎ before the first make. The ",
+    "second make uses the other only if the director"
    ],
    "check": "review",
    "reasonKey": "guidance",

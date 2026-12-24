@@ -107,7 +107,7 @@
   ]},
   {"file":
    "cgi-vfx-review-bar.md",
-   "hash":"6a040511fa",
+   "hash":"5824448984",
    "tags":[
    "shot","change","effects","cause","checks","plate","single","typical"
   ],"sections":[
@@ -116,9 +116,9 @@
    [45,2,"Scoring in four bands"],
    [58,2,"Failures and fixes, in one index"],
    [82,2,"Routes when a model is the cause"],
-   [88,2,"The line plan: what a plan names"],
-   [103,2,"Gaps: tools and models we lack"],
-   [133,2,"Sources"]
+   [90,2,"The line plan: what a plan names"],
+   [105,2,"Gaps: tools and models we lack"],
+   [135,2,"Sources"]
   ]},
   {"file":
    "cgi-vfx-uae-briefs.md",

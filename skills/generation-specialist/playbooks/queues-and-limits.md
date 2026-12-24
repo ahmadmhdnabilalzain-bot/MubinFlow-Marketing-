@@ -47,7 +47,7 @@ The request's status and error from the host, the asset row, the plan's
 5. On a blocked model or a server error: wait with backoff; if a model stays
    blocked past the
    day, record that the model was blocked and tell the Creative Director
-   the same day. No second film model is taken unasked.
+   the same day. No switch of film model for a queue or an error.
 6. On `nsfw`: read it as a signal that the input or output tripped
    moderation. Do not reword to evade it, do not split a prompt to slip
    through, and do not move the request to another model to bypass a
@@ -65,9 +65,12 @@ The request's status and error from the host, the asset row, the plan's
 - Batch by dependency level: many assets and low concurrency; tell the
   project manager a time, never a duration no page states.
 - One at a time: a first asset whose acceptance decides the rest.
-- No fall-back to a second film model that nobody asked for. A refused
-  shot follows the coded road: one remake, two rewrites, then another
-  shot. A model that is retired is replaced by plan amendment.
+- Film model: the director names Muse Video 2 or Happy Wan for each shot,
+  with the reason, before the first make; the other is used only if the
+  director writes why the first result calls for it. Never automatic: no
+  switch for a queue, an error or a refusal. A refused shot follows the coded
+  road: one remake, two rewrites, then another shot. A model that is retired
+  is replaced by plan amendment.
 Near alternative: a second account to widen concurrency; never, since
 the limits are the host's.
 

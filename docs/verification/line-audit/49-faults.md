@@ -490,3 +490,14 @@ One entry a fault. Line numbers are those before the mend.
   an unnamed person.
 - skills/generation-specialist/frameworks/provenance-text-in-post.md a person
   of ours was recorded as typing the text.
+
+## Page reading, the lead's rulings
+
+- skills/generation-specialist/playbooks/after-a-refusal.md a film model rule
+  read as a switch or a ban (ruling).
+- skills/generation-specialist/playbooks/make-a-full-film.md a film model rule
+  read as a switch or a ban (ruling).
+- skills/generation-specialist/playbooks/queues-and-limits.md a film model rule
+  read as a switch or a ban (ruling).
+- skills/media-generation/cgi-vfx-review-bar.md a film model rule read as a
+  switch or a ban (ruling).

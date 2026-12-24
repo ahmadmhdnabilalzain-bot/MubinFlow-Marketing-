@@ -1124,22 +1124,22 @@
   ]},
   {"file":
    "after-a-refusal.md",
-   "hash":"4653c281cd",
+   "hash":"fe4a316a3b",
    "tags":[
-   "shot","attempt","change","failing","fault","model","refusal","cause"
+   "shot","attempt","change","failing","refusal","fault","first","model"
   ],"sections":[
    [1,1,"Playbook: after a refused attempt"],
    [9,2,"Trigger"],
    [16,2,"Inputs"],
    [24,2,"Steps"],
-   [54,2,"Stop numbers from the rate in the failure"],
-   [82,2,"When to change the shot instead of trying again"],
-   [91,2,"Choosing"],
-   [103,2,"Decision points"],
-   [114,2,"Quality gate"],
-   [119,2,"Output"],
-   [124,2,"Failure modes"],
-   [131,2,"Effort"]
+   [56,2,"Stop numbers from the rate in the failure"],
+   [84,2,"When to change the shot instead of trying again"],
+   [93,2,"Choosing"],
+   [105,2,"Decision points"],
+   [116,2,"Quality gate"],
+   [121,2,"Output"],
+   [126,2,"Failure modes"],
+   [133,2,"Effort"]
   ]},
   {"file":
    "ai-characters-across-shots.md",
@@ -1395,9 +1395,9 @@
   ]},
   {"file":
    "make-a-full-film.md",
-   "hash":"78f2d9bacb",
+   "hash":"75c0997231",
    "tags":[
-   "shots","still","film","take","scene","characters","first","model"
+   "shots","still","film","scene","take","first","characters","model"
   ],"sections":[
    [1,1,"Playbook: make a full film"],
    [8,2,"Trigger"],
@@ -1415,10 +1415,10 @@
    [209,3,"Sound"],
    [220,2,"How long a film can run"],
    [232,2,"Past 30 seconds, and one shot that fails"],
-   [262,2,"Decision points"],
-   [281,2,"Output"],
-   [288,2,"Failure modes"],
-   [297,2,"Effort"]
+   [260,2,"Decision points"],
+   [279,2,"Output"],
+   [286,2,"Failure modes"],
+   [295,2,"Effort"]
   ]},
   {"file":
    "mascot-held-across-clips.md",
@@ -1576,7 +1576,7 @@
   ]},
   {"file":
    "queues-and-limits.md",
-   "hash":"4ac5ba9b90",
+   "hash":"4c4938e8f6",
    "tags":[
    "request","wave","time","judgment","minutes","model","rounds","asset"
   ],"sections":[
@@ -1586,13 +1586,13 @@
    [17,2,"What the queue does"],
    [31,2,"Steps"],
    [63,2,"Choosing"],
-   [74,2,"Decision points"],
-   [81,2,"A model blocked or retired"],
-   [86,2,"Time for a batch"],
-   [113,2,"Quality gate"],
-   [119,2,"Output"],
-   [123,2,"Failure modes"],
-   [130,2,"Effort"]
+   [77,2,"Decision points"],
+   [84,2,"A model blocked or retired"],
+   [89,2,"Time for a batch"],
+   [116,2,"Quality gate"],
+   [122,2,"Output"],
+   [126,2,"Failure modes"],
+   [133,2,"Effort"]
   ]},
   {"file":
    "read-the-tool-first.md",

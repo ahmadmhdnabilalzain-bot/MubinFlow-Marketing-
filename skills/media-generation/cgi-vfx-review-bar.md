@@ -81,9 +81,11 @@ in the motion-design pack for the method).
 
 ## Routes when a model is the cause
 
-If the same fault returns on the second attempt, do not fall back to
-a second film model that nobody asked for. The coded road: one remake,
-two rewrites, then another shot, or composite the cut-out (M3).
+The director names Muse Video 2 or Happy Wan for each shot, with the reason,
+before the first make. The second make uses the other only if the director
+writes why the first result calls for it. Never automatic: no switch for a
+queue, an error or a refusal. Then the coded road: one remake, two rewrites,
+another shot, or composite the cut-out (M3).
 
 ## The line plan: what a plan names
 

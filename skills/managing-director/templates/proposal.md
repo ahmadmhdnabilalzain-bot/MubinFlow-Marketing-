@@ -89,14 +89,14 @@ first; the client's named approver.
 
 ## Governance and smart-tool use
 Contacts: named person and role on each side, one per line; the role is
-the job (an agent id or a title), never how often they act.
+the job title, never an agent id or how often they act.
 Updates: written, in the client's app and email, and how often. No
 meetings or calls.
 Report date and escalation route.
-Smart-tool use: which work smart agents do, that automated readers check it
-(the `reader-panel` package), the release level for this client, and
-that no person works in the loop: the client may hold any item
-before release.
+Smart-tool use, one line only: "The work is made and checked by our smart
+system; nothing goes out before your approval where you approve." No agents,
+automated readers, package names, counts or release level: those stay in our
+own file (4bn).
 
 ## Terms
 Term in months; no auto-renewal; no cancellation or client notice

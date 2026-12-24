@@ -251,13 +251,11 @@ a spotting list.
 - Take log: one row for every take, the failed ones too, with the
   one change made from the take before. A take without a row is
   not counted in the attempts.
-- Model-switch rule: switch the model for that shot only, never
-  for the film. When the first take shows a fault that the fault table
-  ([fault causes](../frameworks/fault-causes-film.md)) puts in the
-  model's behaviour, not the prompt, the second take changes the shot;
-  no second film model is taken unasked. Take 2 is the
-  last: no third exists and nobody signs one (`LEDGER.md` 4k); the shot
-  is changed or held.
+- Film model: the director names Muse Video 2 or Happy Wan for each shot,
+  with the reason, before the first make. The second make uses the other only
+  if the director writes why the first result calls for it. Never automatic:
+  no switch for a queue, an error or a refusal. Take 2 is the last: no third
+  exists and nobody signs one (`LEDGER.md` 4k); the shot is changed or held.
 
 ## Decision points
 

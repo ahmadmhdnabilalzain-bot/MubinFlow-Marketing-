@@ -38,8 +38,10 @@ rules for the second attempt:
    - Shot: change the shot (split it, hide the weak part, composite). This
      is the right move whenever the same fault would recur: hands, text,
      fast action, crowds, a long take, an exact count.
-   - Model: no fall-back to a second film model that nobody asked for.
-     The coded road is one remake, two rewrites, then another shot.
+   - Model: the second make uses the other film model (Muse Video 2 or Happy
+     Wan) only if the director writes why the first result calls for it.
+     Never automatic: no switch for a queue, an error or a refusal. The coded
+     road is one remake, two rewrites, then another shot.
 4. Say what you changed and why in the asset's note. Done when the reviewer
    can see the hypothesis: "the product slid because the camera moved
    and the product was not named as fixed; now: locked frame, product

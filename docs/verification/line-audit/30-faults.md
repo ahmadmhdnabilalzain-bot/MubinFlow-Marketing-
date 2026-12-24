@@ -684,3 +684,10 @@ Line numbers are those of the text as read.
 - skills/managing-director/examples/proposal-tharwa-advisory.md work started
   before payment. a price was changed by hand. a price was set by hand. our own
   lawyer was waited for. monthly upkeep of a client's page was in scope.
+
+## Page reading, the lead's rulings
+
+- skills/managing-director/examples/proposal-tharwa-advisory.md the client's
+  copy named how work was made (ruling).
+- skills/managing-director/templates/proposal.md the client's copy named how
+  work was made (ruling).

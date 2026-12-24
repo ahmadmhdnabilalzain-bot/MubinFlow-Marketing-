@@ -421,10 +421,9 @@
   ]},
   {"file":
    "proposal-tharwa-advisory.md",
-   "hash":"6cc94ecb26",
+   "hash":"3d0c101791",
    "tags":[
-   "month","client","leads","linkedin","work","emailed","report",
-   "account-manager"
+   "month","client","leads","linkedin","work","emailed","managing","cost"
   ],"sections":[
    [1,1,"Proposal (proposal)"],
    [16,2,"Situation"],
@@ -436,9 +435,9 @@
    [85,2,"Fees and billing"],
    [93,2,"Change control"],
    [98,2,"Governance and smart-tool use"],
-   [110,2,"Terms"],
-   [120,2,"Open items"],
-   [126,2,"Hand-off"]
+   [108,2,"Terms"],
+   [118,2,"Open items"],
+   [124,2,"Hand-off"]
   ]},
   {"file":
    "scorecard-example.md",
@@ -1662,9 +1661,9 @@
   ]},
   {"file":
    "proposal.md",
-   "hash":"dfe278c873",
+   "hash":"26b409c549",
    "tags":[
-   "client","date","yyyy-mm-dd","never","work","proposal","client's",
+   "client","date","yyyy-mm-dd","never","proposal","work","client's",
    "costed"
   ],"sections":[
    [1,1,"Template: proposal"]

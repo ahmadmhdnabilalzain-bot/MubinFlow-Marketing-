@@ -65,7 +65,7 @@ skills/media-generation/cgi-compositing-and-plates.md	207	debb11cee123	-	0	Join 
 skills/media-generation/cgi-product-shots.md	172	d910ae762042	-	0	Light, frame and check a product hero shot
 skills/media-generation/cgi-simulation-looks.md	194	8b7a5385a315	f86adc516fa9	1	Ask for believable liquid, smoke, cloth and particles
 skills/media-generation/cgi-vfx-method.md	147	06d931e323c4	c652658eba51	3	Pick the cheapest effect route that reads real
-skills/media-generation/cgi-vfx-review-bar.md	139	db67baeef00a	-	2	Pass or fail an effect shot on ten checks
+skills/media-generation/cgi-vfx-review-bar.md	135	15bbf2a224ca	94b1989e3e72	1	Pass or fail an effect shot on ten checks
 skills/media-generation/cgi-vfx-uae-briefs.md	173	2a1a0e023247	83f84368822d	3	Copy worked effect decisions for UAE client briefs
 skills/media-generation/choosing-models.md	142	c98d34c6493e	4c7e4a0cecfe	2	pick route, picture or film model and mode per shot
 skills/media-generation/fallbacks.md	95	fd936abec7db	-	0	Fall back without a paid retry and tell client
@@ -93,7 +93,7 @@ skills/generation-specialist/library/d35/vector-animation-lottie.md	132	8e8c2166
 skills/generation-specialist/library/open-generation/generation-metrics.md	98	9d76c744b3b9	-	0	Read model benchmark metrics with care before trusting a score
 skills/generation-specialist/owner-terms.md	38	70357ee11de3	-	1	Apply the generated owner terms that bind this seat
 skills/generation-specialist/playbooks/aerial-drone-and-time-lapse.md	92	c13800157aef	f86f3efe7a2d	2	Make aerial and time-lapse shots from client plates, never invented landmarks
-skills/generation-specialist/playbooks/after-a-refusal.md	134	efd29c8621d3	-	0	Recover from a refused asset within two attempts and stop numbers
+skills/generation-specialist/playbooks/after-a-refusal.md	133	dbe7cee61c46	8fb748c3e1cb	1	Recover from a refused asset within two attempts and stop numbers
 skills/generation-specialist/playbooks/ai-characters-across-shots.md	143	cdfa8a3a4024	-	0	Keep one generated character identical across shots with a sheet
 skills/generation-specialist/playbooks/audit-first-attempt.md	104	33c12f961ce9	98c1cf176025	1	Measure monthly first-attempt acceptance and find the failing causes
 skills/generation-specialist/playbooks/batch-variants-and-localisation.md	104	46c068edbe3c	-	0	Produce language and size variants of one accepted asset in batches
@@ -108,7 +108,7 @@ skills/generation-specialist/playbooks/design-a-shot.md	92	c964807de0ca	2ce77b52
 skills/generation-specialist/playbooks/film-from-a-still.md	102	30041911c545	81fe49bb0014	2	Turn one accepted still into a short moving shot
 skills/generation-specialist/playbooks/film-from-words.md	94	dfd68c8dbbb6	bbf2aa4133a4	2	Make a text-to-video shot inside a prepared film only
 skills/generation-specialist/playbooks/layered-poster.md	56	49828b6f26f2	-	0	Split a flat poster into layers, keeping words and logos exact
-skills/generation-specialist/playbooks/make-a-full-film.md	300	7a3e84f48ac6	a7d0c7f04083	1	Plan and shoot a multi-shot film with held identity and place
+skills/generation-specialist/playbooks/make-a-full-film.md	300	a7d0c7f04083	3fa78784e0fa	1	Plan and shoot a multi-shot film with held identity and place
 skills/generation-specialist/playbooks/mascot-held-across-clips.md	108	cc98e163f690	-	0	Hold a client mascot identical across clips and languages
 skills/generation-specialist/playbooks/match-generated-to-live.md	104	afc69ea78bd3	-	0	Match a generated shot to live footage in light and grain
 skills/generation-specialist/playbooks/match-reencoded-delivery.md	118	a17b2020fd65	-	0	Show a re-encoded live file matches the delivered master
@@ -118,7 +118,7 @@ skills/generation-specialist/playbooks/picture-prompt.md	90	0cb4e32817e5	-	0	Wri
 skills/generation-specialist/playbooks/place-same-room-and-walkthrough.md	91	cd4c17ec12ab	-	0	Keep one room consistent across shots and walk-throughs
 skills/generation-specialist/playbooks/plan-a-month-in-one-run.md	81	e8c6ebbf611e	-	0	Plan a month of one kind of piece in one run
 skills/generation-specialist/playbooks/product-and-place-fidelity.md	143	6239c6981747	bdfe7d9bf5ed	2	Keep real products, labels and places true in every frame
-skills/generation-specialist/playbooks/queues-and-limits.md	134	e1a5f6ef5971	-	0	Handle queued, rejected, moderated and limited paid requests
+skills/generation-specialist/playbooks/queues-and-limits.md	132	9ecb6440c605	c3bcc725ff16	1	Handle queued, rejected, moderated and limited paid requests
 skills/generation-specialist/playbooks/read-the-tool-first.md	49	3837c686ea80	-	0	Read tool minimums and defaults before any command or render
 skills/generation-specialist/playbooks/references-and-consistency.md	189	cbb837f8276d	-	0	Build anchor references so products and characters stay the same
 skills/generation-specialist/playbooks/series-identity-drift.md	110	105bdfc48f12	-	0	Measure and fix a character drifting across a series

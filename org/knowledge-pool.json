@@ -824,23 +824,23 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15676378
+   "bytes": 15676241
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11199883
+   "bytes": 11199746
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885784
+   "bytes": 12885647
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13848235
+   "bytes": 13848098
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11249094
+   "bytes": 11249454
   },
   "logo-and-identity/craft": {
    "files": 900,
@@ -848,7 +848,7 @@
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10523527
+   "bytes": 10523887
   },
   "seo-geo/craft": {
    "files": 945,
@@ -856,15 +856,15 @@
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11167464
+   "bytes": 11167824
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173527
+   "bytes": 10173848
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431354
+   "bytes": 431370
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433740
+   "bytes": 5433603
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4492041
+   "bytes": 4491904
   },
   "social-content/rules": {
    "files": 34,
@@ -912,7 +912,7 @@
   },
   "website/review-bar": {
    "files": 284,
-   "bytes": 1527913
+   "bytes": 1528058
   },
   "logo-and-identity/review-bar": {
    "files": 250,
@@ -920,7 +920,7 @@
   },
   "social-content/review-bar": {
    "files": 279,
-   "bytes": 1515149
+   "bytes": 1515294
   },
   "seo-geo/review-bar": {
    "files": 257,
@@ -928,11 +928,11 @@
   },
   "social-campaigns/review-bar": {
    "files": 293,
-   "bytes": 1562251
+   "bytes": 1562396
   },
   "ugc-photo-video/review-bar": {
    "files": 268,
-   "bytes": 1487950
+   "bytes": 1488095
   },
   "logo-and-identity/rules": {
    "files": 30,
@@ -26736,9 +26736,9 @@
      "after-a-refusal.md": [
       "Playbook: after a refused attempt",
       "Verified: 2026-12-06",
-      "dbe7cee61c46173e",
+      "8fb748c3e1cb9adf",
       "craft",
-      6139
+      6286
      ],
      "ai-characters-across-shots.md": [
       "Playbook: generated characters held across shots",
@@ -26841,9 +26841,9 @@
      "make-a-full-film.md": [
       "Playbook: make a full film",
       "Verified: 2026-12-10",
-      "a7d0c7f0408310a7",
+      "3fa78784e0fabe07",
       "craft",
-      15167
+      15128
      ],
      "mascot-held-across-clips.md": [
       "Playbook: a mascot held across clips",
@@ -26911,9 +26911,9 @@
      "queues-and-limits.md": [
       "Playbook: queues, refusals and limits",
       "Verified: 2026-12-20",
-      "9ecb6440c605489f",
+      "c3bcc725ff1687dc",
       "craft",
-      5803
+      6016
      ],
      "read-the-tool-first.md": [
       "Playbook: read the tool's minimums and defaults...",
@@ -29777,9 +29777,9 @@
      "proposal-tharwa-advisory.md": [
       "Proposal (`proposal`)",
       "the client folder",
-      "6af709857edaeddc",
+      "611a879e44364f9b",
       "studies",
-      5925
+      5788
      ],
      "scorecard-example.md": [
       "Agency scorecard (`agency-scorecard`)",
@@ -30379,9 +30379,9 @@
      "proposal.md": [
       "Template: proposal",
       "Artifact `proposal`, the costed one that goes t...",
-      "98716fc04c45cf55",
+      "f2805df155cd5057",
       "order-steps",
-      5200
+      5216
      ]
     },
     "tools.md": [
@@ -32894,9 +32894,9 @@
     "cgi-vfx-review-bar.md": [
      "CGI and effects: the review bar, failures and gaps",
      "Verified: 2026-12-21",
-     "15bbf2a224ca48d0",
+     "94b1989e3e72f39f",
      "review-bar",
-     6351
+     6496
     ],
     "cgi-vfx-uae-briefs.md": [
      "Effects for UAE businesses: worked decisions",
