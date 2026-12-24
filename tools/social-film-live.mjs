@@ -105,7 +105,11 @@ const jobOf = (o) => `INT-social-${String(o).toLowerCase()
 const reached = [];
 const shut = (ports) => ({ ...ports, ...Object.fromEntries(['picture',
   'portrait', 'speech', 'shot', 'restyle', 'music', 'dubRelip'].map((n) => [n,
-  async () => { reached.push(n); throw new Error(`paid door ${n}`); }])) });
+  async () => { reached.push(n); throw new Error(`paid door ${n}`); }])),
+  parts: { ...ports.parts, picture: async (a) => {
+    reached.push(`parts.picture ${a.kind}`);
+    throw new Error('paid door: parts picture');
+  } } });
 const portsFor = (job, dir) => genFilmPorts({ job,
   jobsRoot: process.env.MF_JOBS_ROOT, dir, via: 'direct', python,
   faceModel, capUsd: 12, brief: { business: brief.business, order: O } });

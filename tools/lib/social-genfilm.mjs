@@ -22,7 +22,8 @@ import { bedOf, beatCut, beatRecord, captioned }
 import { bannedOf, filmRecords } from './social-genfilm-record.mjs';
 import { paidOnce } from './social-genfilm-paid.mjs';
 import { preparedGate } from './social-genfilm-prepared.mjs';
-import { makeTestTake } from './social-genfilm-testtake.mjs';
+import { makeParts } from './social-genfilm-parts.mjs';
+import { judgeTake, makeTestTake } from './social-genfilm-testtake.mjs';
 import { looksOf } from './social-genfilm-look.mjs';
 import { soundPlan } from './social-genfilm-sound.mjs';
 import { callOf, guestOf, personText }
@@ -31,6 +32,28 @@ import { shotsLookMade } from './social-genfilm-people.mjs';
 import { anchorsOf, extendCall, extensionRecord, settle }
   from './social-genfilm-extend.mjs';
 import { promptTrace } from './plan-prompt.mjs';
+
+/** What the film still lacks is made, then the gate: a test take that
+ * was judged opens the gate again; an unjudged one waits. */
+async function readied({ film, id, dir, d, files, approved }) {
+  const plan = planShots(film).shots;
+  if (d.parts && approved) {
+    const parts = await makeParts({ film, plan, id, dir, d, files });
+    if (parts.held) return { refused: { unprepared: true, error:
+      `the film is not prepared: ${parts.held}` } };
+  }
+  for (;;) {
+    const gate = preparedGate({ film, id, dir, check: d.prepared, plan,
+      approved, record: d.modelRecord });
+    if (!gate.test) return gate;
+    const taken = await makeTestTake({ film, id, dir, d, ...gate.test });
+    if (!taken.testTake || !d.parts) return { ...gate, taken };
+    try { await judgeTake({ id, dir, d }); } catch (e) {
+      return { refused: { unprepared: true, error: 'the test take was not '
+        + `judged: ${e.message}` } };
+    }
+  }
+}
 
 /** `{ error }` when the order cannot be made; the film record else. */
 export async function makeGenFilm({ w, plate, id, dir, d: doors, files,
@@ -45,11 +68,10 @@ export async function makeGenFilm({ w, plate, id, dir, d: doors, files,
   const ex = await expandFilm(w.film);
   if (ex.faults.length) return { error: ex.faults.join('; ') };
   try {
-    const gate = preparedGate({ film: ex.film, id, dir, check: d.prepared,
-      plan: planShots(ex.film).shots, approved, record: d.modelRecord });
+    const gate = await readied({ film: ex.film, id, dir, d, files,
+      approved });
     if (gate.refused) return gate.refused;
-    if (gate.test) return await makeTestTake({ film: ex.film, id, dir, d,
-      ...gate.test });
+    if (gate.test) return gate.taken;
     return await run({ film: ex.film, cut: ex.cut, plate, id, dir, d,
       models: gate.models });
   } catch (e) {

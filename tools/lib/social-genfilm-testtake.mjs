@@ -55,3 +55,22 @@ export async function makeTestTake({ film, id, dir, d, list, takes, pair,
       + 'the rest waits for its verdict (pass, judged, and moreReal for a '
       + 'pair) in the made-parts file' };
 }
+
+/** The film judge sees the last take beside the cast sheet and place and
+ * its verdict is filed with the take, where the gate reads it. */
+export async function judgeTake({ id, dir, d }) {
+  const made = readMade(madeFile(dir, id));
+  const take = made.testTake.at(-1);
+  const read = (f) => fs.readFileSync(path.join(dir, f));
+  const v = await d.parts.verdict({
+    takes: take.files.map((f) => ({ model: f.model,
+      bytes: read(f.file), file: path.join(dir, f.file) })),
+    refs: [...(Array.isArray(made.cast) ? made.cast.map((c) => c.sheet)
+      : []), made.places?.[0]?.picture].filter(Boolean).map(read),
+    shot: take.shot });
+  if (typeof v?.pass !== 'boolean' || !v.judged) throw new Error(
+    'the test take\'s verdict says no pass or no reason');
+  Object.assign(take, { pass: v.pass, judged: v.judged,
+    ...(take.files.length > 1 ? { moreReal: v.moreReal } : {}) });
+  fs.writeFileSync(madeFile(dir, id), `${JSON.stringify(made, null, 1)}\n`);
+}

@@ -12,6 +12,8 @@ import { keptThenLetGo, paidJobsDir }
   from './paid-jobs.mjs';
 import { END_709 } from './rec709.mjs';
 import { FPS } from './social-genfilm-rules.mjs';
+import { partsPorts } from './social-genfilm-parts-ports.mjs';
+import { ffmpeg } from './social-genfilm-ffmpeg.mjs';
 import { judgedPortrait } from './social-genfilm-portrait.mjs';
 import { filmJudges, looksRealDoor } from './social-genfilm-people.mjs';
 import fs from 'node:fs';
@@ -42,11 +44,6 @@ export function planIdOf(jobsRoot, job) {
   return hit?.callId;
 }
 
-const ffmpeg = (args) => {
-  const r = spawnSync('ffmpeg', ['-y', '-v', 'error', ...args],
-    { encoding: 'utf8' });
-  if (r.status !== 0) throw new Error(`ffmpeg: ${r.stderr.slice(0, 300)}`);
-};
 const probe = (file) => {
   const r = spawnSync('ffprobe', ['-v', 'error', '-count_frames',
     '-select_streams', 'v:0', '-show_entries', 'stream=width,height,'
@@ -167,6 +164,7 @@ export async function genFilmPorts(o) {
     return { bytes: r.content, costUsd: r.costUsd };
   };
   return {
+    parts: partsPorts(o),
     /** A dub's price by seconds, for the film's recorded estimate. */
     budget: async () => ({
       dubMicros: (secs) => m.dubEstimate('dubbing_v2', secs, 1) }),

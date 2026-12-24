@@ -1,0 +1,141 @@
+// The flow makes what a film must have before it is shot (W-FILM-PARTS):
+// after the client approves the script the film producer writes the
+// prepared list (action film-prepare), the picture road makes and judges
+// the cast sheets, places and props, and Blender is asked for the grey
+// blocking a shot needs. Each part is filed as it is made, so nothing is
+// made twice. Every door is a port of `d.parts`; nothing is sent here.
+import fs from 'node:fs';
+import path from 'node:path';
+import { madeFile, preparedRefusal, readMade }
+  from './social-genfilm-prepared.mjs';
+import { PRICE, PAIR_TAKE_USD } from './social-genfilm-price.mjs';
+import { drawCast, drawPlaces, drawProps, Held }
+  from './social-genfilm-draw.mjs';
+
+/** One repair after the first ask, and one more. */
+const REPAIRS = 2;
+const LIST = ['beatSheet', 'story', 'look', 'storyboard', 'cast',
+  'clothes', 'places', 'props', 'shotList', 'aspect'];
+
+const obj = (x) => x && typeof x === 'object' && !Array.isArray(x);
+const rows = (x) => Array.isArray(x) ? x.filter(obj) : [];
+
+/** What the writer may not file: pictures, takes and blocking files. */
+function textOnly(got) {
+  const list = Object.fromEntries(LIST.filter((k) => got?.[k] !== undefined)
+    .map((k) => [k, got[k]]));
+  for (const c of rows(list.cast)) delete c.sheet;
+  for (const p of rows(list.places)) delete p.picture;
+  for (const p of rows(list.props)) delete p.pictures;
+  for (const s of rows(list.shotList)) {
+    if (obj(s.blender)) delete s.blender.file;
+  }
+  return list;
+}
+
+/** The gate's faults on the words alone: what is made later is left out,
+ * and a shot that asks for blocking is not faulted for its missing file. */
+function textFaults(list, { film, plan, dir }) {
+  const asked = rows(list.shotList).filter((s) => s.blender?.clip)
+    .map((s) => `shot ${s.shot}: `);
+  return preparedRefusal(film, { dir, plan, list }).filter((f) =>
+    !/testTake|is not on file$|has no (sheet|picture|pictures)$/.test(f)
+    && !(asked.some((a) => f.startsWith(a)) && /Blender|blender/.test(f)));
+}
+
+const task = ({ film, plan }) => 'Write the prepared list of this film, '
+  + 'as film-method.md sets it. The client has approved the script: change '
+  + 'no scene and no line. Answer with one JSON object only, with these '
+  + 'keys: aspect ("9:16"), beatSheet {kind, pace}, story [{line, place}], '
+  + 'look {light, colour, lens, texture}, storyboard [{beat, who, size, '
+  + 'camera}], cast [{role, look, lead, expressions}], clothes [{who, '
+  + 'wear}], places [{name, look}], props [{name, use, look}], shotList '
+  + '[{shot, action, camera, framing, person, placement, model, reason, '
+  + 'lens, sound: {music, speech}, blender, refs: [{name, job}]}]. '
+  + '`blender` is {"clip": what the grey blocking shows} where the camera '
+  + 'path, the geography or the product\'s shape must hold, else {"none": '
+  + 'why}. A part with nobody or no product is {"none": why}. The client\'s '
+  + 'own product has "client": true and a real or named person "real": '
+  + 'true. Music is "none". No national dress and no flag.\n\n'
+  + `Shots: ${plan.map((p) => `${p.id} (${p.seconds} s)`).join(', ')}.\n`
+  + `The approved film:\n${JSON.stringify(film)}`;
+
+function parsed(text) {
+  const body = String(text).match(/\{[\s\S]*\}/)?.[0];
+  try { return body ? JSON.parse(body) : {}; } catch { return {}; }
+}
+
+const save = (file, made) => fs.writeFileSync(file,
+  `${JSON.stringify(made, null, 1)}\n`);
+
+async function writeList({ film, plan, dir, d }) {
+  let ask = task({ film, plan });
+  let why = [];
+  for (let n = 0; n <= REPAIRS; n += 1) {
+    const list = textOnly(parsed(await d.parts.write(ask)));
+    why = textFaults(list, { film, plan, dir });
+    if (!why.length) return list;
+    ask = `${task({ film, plan })}\n\nYour last list was refused. Mend `
+      + `these and answer with the whole object again:\n- ${why.join('\n- ')}`
+      + `\nYour last list:\n${JSON.stringify(list)}`;
+  }
+  throw new Held(`the prepared list was refused ${REPAIRS + 1} times: ${why
+    .join('; ')}`);
+}
+
+/** Refuses a paid part that would pass the order's cap, before it. */
+export function capped(d) {
+  let spent = 0;
+  return async (price, what) => {
+    const b = await d.budget?.();
+    if (b?.capUsd !== undefined
+      && (b.spentUsd ?? 0) + spent + price > b.capUsd) throw new Held(
+      `${what} would pass the order's cap of ${b.capUsd} USD, so it was `
+      + 'not made');
+    spent += price;
+  };
+}
+
+async function block({ made, id, dir, d, keep }) {
+  for (const s of rows(made.shotList)) {
+    if (!s.blender?.clip || s.blender.file) continue;
+    const got = await d.parts.scene({ id, dir, shot: s.shot,
+      clip: s.blender.clip, action: s.action, camera: s.camera });
+    if (got.held) throw new Held(`shot ${s.shot} is held: ${got.held}`);
+    s.blender.file = got.file;
+    keep();
+  }
+}
+
+/** Makes what is missing of the film's prepared list. `{ held }` when a
+ * part cannot be made, else `{}`. */
+export async function makeParts({ film, plan, id, dir, d, files }) {
+  fs.mkdirSync(dir, { recursive: true });
+  const file = madeFile(dir, id);
+  const made = readMade(file);
+  const keep = () => save(file, made);
+  try {
+    if (!made.shotList && !obj(film.prepared)) {
+      Object.assign(made, await writeList({ film, plan, dir, d }));
+      keep();
+    }
+    if (!made.shotList) return {};
+    const k = { film, made, id, dir, d, files, keep, pay: capped(d) };
+    await drawCast(k);
+    await drawPlaces(k);
+    await drawProps(k);
+    await block(k);
+    return {};
+  } catch (e) {
+    // no fault here is the script writer's to mend: the film waits
+    return { held: String(e?.message ?? e) };
+  }
+}
+
+/** The price of one film's parts at the table in code: a lead and one
+ * other part, two places, two props, and one test take of both models. */
+export function partsCost({ cast = 2, places = 2, props = 2 } = {}) {
+  const pictures = 3 + (cast - 1) + places + 3 * props;
+  return { pictures, usd: Math.round((pictures * PRICE.picture
+    + PAIR_TAKE_USD) * 100) / 100 };
+}

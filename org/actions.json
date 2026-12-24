@@ -133,6 +133,11 @@
     }
    ]
   },
+  "film-prepare": {
+   "is": "the prepared list of a film before it is shot",
+   "makes": ["text", "film", "social"],
+   "why": "a film is never made from a prompt only",
+   "guides": [["skills/media-generation/film-method.md"]]},
   "film-shot": {
    "is": "the prompt for one film shot",
    "makes": ["text", "film", "social"],
