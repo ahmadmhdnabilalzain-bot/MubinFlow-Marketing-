@@ -12,19 +12,14 @@ import { bindShot } from './social-genfilm-shotrefs.mjs';
 
 /** At most 5 s; Muse makes 4 s at least. */
 export const TEST_SECONDS = 4;
-/** The shot the writer marked hardest is the one to prove. */
-const tested = (list, plan) => list.shotList.find((e) => e.hardest)
-  ?? list.shotList.find((e) => e.person)
-  ?? list.shotList.find((e) => e.shot === plan[0].id);
-
-export async function makeTestTake({ film, id, dir, d, list, takes, pair,
+export async function makeTestTake({ film, id, dir, d, list, takes, shot, pair,
   name }) {
   const plan = planShots(film).shots;
-  const shot = tested(list, plan);
   const s = plan.find((p) => p.id === shot.shot);
   const models = pair ? MODELS : [shot.model ?? DEFAULT_MODEL];
   const n = takes.length + 1;
-  const last = takes.at(-1);
+  // only this framing's own refusal goes back with the request
+  const last = takes.filter((t) => t.shot?.framing === shot.framing).at(-1);
   const files = [];
   let costUsd = 0;
   for (const model of models) {
@@ -32,7 +27,7 @@ export async function makeTestTake({ film, id, dir, d, list, takes, pair,
     const b = bindShot({ list, entry: shot, dir, s: { ...s, extends: false },
       model });
     const prompt = `${b.words} ${s.scene} No music. Vertical film, no text `
-      + `on screen.${last?.judged ? ` The last take was refused: ${
+      + `on screen.${last?.pass === false ? ` The last take was refused: ${
         last.judged}. Mend that.` : ''}`;
     const got = await d.shot({ fn: b.fn, shot: `test${n}`,
       seconds: TEST_SECONDS, model, prompt, refs: b.refs, names: b.names,
@@ -52,6 +47,19 @@ export async function makeTestTake({ film, id, dir, d, list, takes, pair,
     error: `test take ${n} is made (${files.map((f) => f.file).join(', ')}); `
       + 'the rest waits for its verdict (pass, judged, and moreReal for a '
       + 'pair) in the made-parts file' };
+}
+
+/** The shots of the judged framing are made with the model the judge
+ * found more real: a shot left naming the other could never be backed. */
+function follow(made, { shot, moreReal }) {
+  const shots = Array.isArray(made.shotList) ? made.shotList : [];
+  for (const e of shots) {
+    if (e.framing !== shot.framing || e.model === moreReal) continue;
+    if (!e.person && e.model === DEFAULT_MODEL) continue;
+    e.model = moreReal;
+    e.reason = `the judged test take of this framing found ${moreReal} more `
+      + 'real';
+  }
 }
 
 /** The film judge sees the last take beside the cast sheet and place and
@@ -77,5 +85,6 @@ export async function judgeTake({ id, dir, d }) {
     'the pair\'s verdict names no model of the two');
   Object.assign(take, { pass: v.pass, judged: v.judged,
     ...(take.files.length > 1 ? { moreReal: v.moreReal } : {}) });
+  if (v.pass && take.files.length > 1) follow(made, take);
   fs.writeFileSync(madeFile(dir, id), `${JSON.stringify(made, null, 1)}\n`);
 }

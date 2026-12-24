@@ -140,3 +140,27 @@ test('the film file is under 300 lines', () => {
     import.meta.url), 'utf8');
   assert.ok(text.split('\n').length <= 300);
 });
+
+test('no shot is left that nothing can back', async () => {
+  const list = textList(tmp());
+  // s1 names the model the judge does not pick; s2 is another framing
+  Object.assign(list.shotList[0], { person: true, model: 'happy_wan',
+    framing: 'medium' });
+  Object.assign(list.shotList[1], { person: true, framing: 'medium' });
+  list.shotList.push({ ...list.shotList[1], shot: 's3', hardest: false,
+    framing: 'close-up', blender: { none: 'locked' } });
+  const film = { ...FILM, shots: [...FILM.shots, { scene: 'A hand sets a '
+    + 'loaf on the counter', seconds: 4 }] };
+  const { r, real, made, shots } = await make({ list, film,
+    doors: { verdict: () => ({ pass: true, judged: 'ok',
+      moreReal: 'muse_video_2_0' }) } });
+  assert.equal(r.error, undefined);
+  assert.equal(real.length, 3);
+  assert.equal(made.shotList[0].model, 'muse_video_2_0');
+  assert.match(made.shotList[0].reason, /test take/);
+  assert.equal(made.testTake.length, 2);
+  assert.equal(shots.filter((s) => String(s.shot) === 'test2').length, 2);
+  // a take that passed is not told back as a refusal
+  assert.ok(shots.filter((s) => s.shot === 'test2').every((s) =>
+    !s.prompt.includes('refused')));
+});
