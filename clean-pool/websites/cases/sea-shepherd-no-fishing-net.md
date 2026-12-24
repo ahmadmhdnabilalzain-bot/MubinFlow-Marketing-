@@ -51,7 +51,7 @@ Return visit, from navigation:
 | Ring drag to fleet | a drag | about 1.4 s | follows the hand | timed |
 | Ship panel slides | a press | 1.1 s, 2.4 full | from the right | timed |
 | Clear patch grows | a slider stop | about 1 s | camera eases out | timed |
-| Fleet cards slide in | a press | about 1.3 s | middle first | study |
+| Fleet cards slide in | a press | about 1.4 s | middle first | timed |
 | Button fills from pointer | pointer | 0.35 s | grows outwards | study |
 | Ring handle springs back | letting go | 0.6 s | soft | study |
 "Study" means timed in our earlier study and not re-timed here. Exact

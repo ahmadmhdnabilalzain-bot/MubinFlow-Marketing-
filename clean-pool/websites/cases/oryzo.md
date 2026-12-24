@@ -46,10 +46,10 @@ First walk for the arrival, then the steady walk:
 | Desk fades to dark | scroll | about 2 s of walk | follows scroll | timed |
 | Coaster turning | scroll | holds when still | eases, no bounce | timed |
 | Packet tears away | scroll | about 2 s of walk | halves fly out | timed |
-| Film card wipe | scroll | about 0.8 s | sideways | study |
+| Film card wipe | scroll | about 1.1 s of walk | sideways | timed |
 | Screen glow | by itself | 2 s a cycle | steady | study |
 | Link hover, page dims | pointer | 0.17 s | lifts in 0.15 s | study |
-| Card grows full screen | scroll | about 1.5 s | smooth | study |
+| Card grows full screen | scroll | about 1 s of walk | smooth | timed |
 Scroll times come from a steady scroll of about 430 px a second. "Study"
 means timed in our earlier study and not re-timed here. Exact easing curves
 were not measured.

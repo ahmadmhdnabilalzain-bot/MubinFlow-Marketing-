@@ -46,11 +46,10 @@ Desktop recording, from the first frame:
 | Net folds and turns | by itself | without end | slow, smooth | timed |
 | Card turns to full screen | scroll | about 10 s of walk | follows | timed |
 | Page change | a link | about 4.5 s | the loader again | timed |
-| Statement, word by word | scroll | 0.1 s a word | tilt, settle | study |
-| List item hands over | scroll | about 0.35 s | swaps | study |
-| Ground turns black | scroll | 0.25 s | fade | study |
-The card's time depends on the hand on the wheel. "Study" means timed in our
-earlier study and not re-timed here. Exact easing curves were not measured.
+| Statement, word by word | scroll | 0.6 s, 9 words | tilt, settle | timed |
+| List item hands over | scroll | about 0.45 s | swaps | timed |
+| Ground turns black | scroll | 0.25 s | fade | timed |
+The card's time depends on the hand on the wheel. Exact easing curves were not measured.
 ## 6. Effects, and how each is made
 - **The living net.** A fine triangle net in violet, cyan and pink folds like
   cloth under water, bright where folds cross. A real mesh made in a 3D

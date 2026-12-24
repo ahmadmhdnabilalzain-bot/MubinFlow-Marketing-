@@ -46,10 +46,10 @@ Desktop main walk:
 | Window to page | loader end | about 0.2 s | a cut | timed |
 | Helmet slices off face | by itself | about 3 s a go | wavy edges | timed |
 | Mask under pointer | pointer | 0.5 to 1.5 s | pieces fade out | study |
-| Lime bar wipes on text | scroll | 0.3 to 0.8 s | quick, then stops | study |
-| Menu sheet drops | a press | 0.5 s | curved edge | study |
-| Menu names and photos | the sheet | 1 s to 1.45 s | unfold in order | study |
-| Page change | a click | about 2.8 s | grow, hold, burst | study |
+| Lime bar wipes on text | scroll | 0.5 s | quick, then stops | timed |
+| Menu sheet drops | a press | 0.5 s | curved edge | timed |
+| Menu names and photos | the sheet | 0.9 s | unfold in order | timed |
+| Page change | a click | 2.7 s | grow, hold, burst | timed |
 | Square button fill | pointer | 0.35 s | lime pours in | study |
 | Pointer columns | pointer | 1.9 s to rest | fast, long tail | study |
 | Signature draws | scroll | as far as you go | tied to scroll | timed |

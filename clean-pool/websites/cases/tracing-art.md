@@ -44,13 +44,12 @@ Desktop recording, from the first frame:
 | Wordmark, ribbon, burst | page load | about 6 s | one after another | timed |
 | Ribbon waving | by itself | about 1.5 s | smooth wave | timed |
 | Burst into headline | by itself | about 2 s | spreads, fades in | timed |
-| Sentence change | scroll | about 1 s | cross-fade | study |
+| Sentence change | scroll | about 1 s | cross-fade | timed |
 | Dive into the paint | scroll | about 5 s | follows the scroll | timed |
 | Rings regroup to disc | scroll | about 2 s | specks glide | timed |
-| Closing word changes | by itself | every 2 s | fade | study |
-| About panel unrolls | a press | 0.8 s | from the button | study |
-Scroll speeds depend on the hand; these are from our walk. "Study" means
-timed in our earlier study and not re-timed here. Exact easing curves were
+| Closing word changes | by itself | every 2 s | fade | timed |
+| About panel unrolls | a press | 0.8 s | from the button | timed |
+Scroll speeds depend on the hand; these are from our walk. Exact easing curves were
 not measured.
 ## 6. Effects, and how each is made
 - **The ribbon and the burst.** Small artworks stand in a wave, then fly out
