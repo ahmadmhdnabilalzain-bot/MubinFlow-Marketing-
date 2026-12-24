@@ -31,6 +31,7 @@ import { paidOnce, refsKey } from './website-paid.mjs';
 import { buildMaker } from './website-build-maker.mjs';
 import { loadPicker } from './pick-catalogues.mjs';
 import { JUDGE } from './judge-seat.mjs';
+import { askRich } from './rich-ask.mjs';
 import { ARABIC_GATE, liveGate } from './arabic-headlines.mjs';
 import { CARDS, cardDeps } from './card-deps.mjs';
 
@@ -155,10 +156,16 @@ function pictureMaker(step, deps) {
       tiles.push(path.join(out, `${s.id}.png`));
       fs.writeFileSync(tiles.at(-1), t.content);
     }
-    const cost = loops + pics;
+    // 5bb: the design says which of the three the site carries
+    const chosen = step === 'website-design' ? await askRich(c, (q) =>
+      meter(() => ask(q), `${step}-rich-media`)) : {};
+    if (chosen.refusal) return { ok: false, code: 'failed',
+      message: chosen.refusal };
+    const cost = loops + pics + (chosen.costUsd ?? 0);
     // every step after the pick builds the picked design (order-wiring)
     return { records: [{ artifact: step, role: WRITER, kind: 'make',
       design: c.id, model: r.record.draftModel, loop: r.record, round: 1,
+      ...(chosen.richMedia ? { richMedia: chosen.richMedia } : {}),
       files: [png, ...tiles].map((f) => path.relative(process.cwd(), f)),
       findings: 0, points: [], returns: 0,
       decidedBy: null, done: true, started: uae(started),

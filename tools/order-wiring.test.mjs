@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { loadLifecycle } from './lib/split.mjs';
 import { signedIntake } from './lib/intake-testkit.mjs';
 import { goodFiles, today, writeSite } from './lib/seo-geo-fixture.mjs';
+import { addLive3d } from './lib/rich-media-fixture.mjs';
 import { intakeProblems } from './lib/intake-gate.mjs';
 import {
   councilProblems, designBuildProblems, heldNeeds, jobConditions,
@@ -169,6 +170,7 @@ test('the flow tool refuses the build until paid, then records it', () => {
   fs.writeFileSync(brief, '# the lead\'s written brief');
   flow(['init', order, '--signed', signed.join(','), '--job', 'client',
     '--intake', intake]);
+  addLive3d(order, site);
   assert.match(flow(['build', order, rec]),
     /REFUSED website-build: order o-1 is not paid/);
   receiveEvent(order, 'bolt-site');
@@ -191,6 +193,7 @@ test('the flow tool refuses the build until paid, then records it', () => {
   assert.match(flow(['build', order, rec]), /RECORDED website-build/);
   flow(['init', order, '--signed', signed.join(','), '--job',
     'agency-only', '--stand-in', brief, '--sector', 'consultancy']);
+  addLive3d(order, site);
   assert.match(flow(['build', order, rec]), /RECORDED website-build/);
   fs.rmSync(order);
   // our own site without a recorded stand-in does not even open (4lm)
