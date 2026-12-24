@@ -133,6 +133,8 @@ describe("one stand-in order of each service", () => {
     // one plain message at payment, and nothing is called ready while
     // only stand-ins could have made it
     expect(last.told.filter((t) => t.startsWith(RECEIVED))).toHaveLength(1);
+    expect(last.told.filter((t) => /payment (is )?received/i.test(t)))
+      .toEqual([]);
     expect(last.told.filter((t) => MADE_READY.test(t))).toEqual([]);
     if (service === "logo-identity") {
       expect(last.team).toContain("maker-paused (open)");

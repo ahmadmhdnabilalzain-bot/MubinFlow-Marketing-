@@ -580,11 +580,11 @@
     "remove it on your list."
    ],
    "lines.making-one": [
-    "Payment received. We are writing and designing your ",
+    "We are writing and designing your ",
     "first {count} posts now."
    ],
    "lines.month-making": [
-    "Payment received. We are making your whole month, ",
+    "We are making your whole month, ",
     "{count} posts, now. It will be ready within 24 hours, by ",
     "{by}, and your first post is planned for {first}."
    ],
@@ -759,7 +759,7 @@
     "approved, so this change was not used."
    ],
    "lines.month-making-plan": [
-    "Payment received. We are making your month plan now: ",
+    "We are making your month plan now: ",
     "every post with its day, time, hook, caption and hashtags, and ",
     "the script of every video. Posts without a video will be ready ",
     "within 24 hours, by {by}. Each video is made only after you ",
