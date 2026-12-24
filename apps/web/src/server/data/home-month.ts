@@ -104,6 +104,8 @@ export function monthOfWorks(lang: "en" | "ar", works: Work[]): string {
 }
 
 export type Trend = { measure: string;
+  /** The same standing the figures below show for this measure. */
+  actual: number;
   series: { actual: number | null }[] };
 
 /** The first figure of the last 30 days that has two days to join. */
@@ -111,6 +113,11 @@ export async function homeTrend(seat: Seat, client: string):
 Promise<Result<Trend | null>> {
   const r = await figuresOf(seat, client, 30);
   if (!r.ok) return r;
-  return yes(r.value.targets.find((t) =>
-    t.series.filter((d) => d.actual !== null).length > 1) ?? null);
+  for (const { measure, actual, series } of r.value.targets) {
+    if (typeof actual === "number"
+      && series.filter((d) => d.actual !== null).length > 1) {
+      return yes({ measure, actual, series });
+    }
+  }
+  return yes(null);
 }

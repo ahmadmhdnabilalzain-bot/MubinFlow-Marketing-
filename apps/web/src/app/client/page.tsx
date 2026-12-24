@@ -136,19 +136,23 @@ export default async function ClientHome() {
             owed={owed} one={one} client={seat.client} step={step}
             steps={steps.length} closed={closed} waitingUs={waitingUs}
             posts={posts} />}
+      </div>
+      {lead ? <div className="order-first min-w-0 lg:order-none
+        lg:col-start-1 lg:row-start-1">
+        <HomeLead w={lead} words={words} locale={locale} /></div> : null}
+      <div className="home-beside min-w-0">
         {!trend.ok ? <Refusal code={trend.code} message={trend.message} />
           : trend.value ? <HomeTrend trend={trend.value} locale={lang}
             name={f.has(`measure.${trend.value.measure}`)
               ? f(`measure.${trend.value.measure}`)
               : trend.value.measure} /> : null}
       </div>
-      {lead ? <div className="order-first min-w-0 lg:order-none
-        lg:col-start-1 lg:row-start-1">
-        <HomeLead w={lead} words={words} locale={locale} /></div> : null}
-    </div>
+      <div className="home-under min-w-0">
     {month.ok ? <HomeMonth works={works.filter((w) => w !== lead)}
       words={words} locale={locale} />
       : <Refusal code={month.code} message={month.message} />}
+      </div>
+    </div>
     <div className="home-scroll">
     <HomeFigures targets={targets} locale={lang} words={{
       title: t("figures"),

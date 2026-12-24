@@ -28,17 +28,17 @@ export function HomeMonth({ works, words, locale }: { works: Work[];
   words: MonthWords; locale: string }) {
   if (works.length === 0) return null;
   return <section data-testid="home-month" aria-labelledby="month-h"
-    className="mt-6">
+    className="min-w-0">
     <h2 id="month-h" className="sr-only">{words.title}</h2>
     <ul className="home-row m-0 list-none p-0">
       {works.map((w, i) => <li key={w.key} data-testid="home-piece"
         data-shape={w.shape} className="home-arrive min-w-0"
         style={{ flex: `${RATIO[w.shape]} 1 calc(${RATIO[w.shape]} * `
-          + "var(--row))", ["--i" as string]: i + 1 }}>
+          + "var(--row))", maxWidth: `calc(${RATIO[w.shape]} * 16rem)`,
+          ["--i" as string]: i + 1 }}>
         <PiecePicture w={w} words={words} />
         <PieceNote w={w} words={words} locale={locale} />
       </li>)}
-      <li aria-hidden style={{ flex: "99 1 0" }} />
     </ul>
   </section>;
 }

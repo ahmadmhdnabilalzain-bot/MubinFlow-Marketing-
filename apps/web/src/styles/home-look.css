@@ -58,7 +58,7 @@ html[lang="ar"] .home-look h1 { letter-spacing: 0; line-height: 1.4; }
 .home-glass { color: #fff; background: rgb(12 14 19 / 0.55);
   backdrop-filter: blur(16px) saturate(1.5);
   box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.18); }
-.home-label { letter-spacing: 0.08em; text-transform: uppercase; }
+.home-label { letter-spacing: 0.08em; }
 /* Arabic letters join: no tracking */
 html[lang="ar"] .home-label { letter-spacing: 0; }
 .home-pull { translate: var(--pull-x, 0) var(--pull-y, 0); }
@@ -88,10 +88,14 @@ a.home-frame:hover img { transform: scale(1.02); }
   gap: 1.25rem 0.75rem; }
 @media (min-width: 768px) { .home-row { --row: 10rem; } }
 @media (min-width: 1024px) {
-  .home-wide { margin-inline: calc(50% - min(50vw - 2.5rem, 44rem)); }
-  .home-top { display: grid; gap: 2.5rem;
+  /* no wider than lets the lead and the month share the first screen */
+  .home-wide { margin-inline: calc(50% - min(50vw - 2.5rem, 44rem,
+    max(32rem, (100dvh - 26rem) * 0.889 + 12.25rem))); }
+  .home-top { display: grid; gap: 1.25rem 2.5rem;
     grid-template-columns: minmax(0, 1fr) 22rem; }
   .home-side { grid-column: 2; grid-row: 1; }
+  .home-under { grid-column: 1; grid-row: 2; }
+  .home-beside { grid-column: 2; grid-row: 2; }
 }
 .home-bone { display: block; width: 100%; min-width: 0;
   border-radius: 14px; background: var(--app-sunken); }
@@ -100,7 +104,7 @@ a.home-frame:hover img { transform: scale(1.02); }
 .home-digit::before { content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
   display: block; white-space: pre; text-align: center;
   transform: translateY(calc(var(--d) * -1em));
-  animation: home-roll 700ms var(--app-ease-out) both; }
+  animation: home-roll 300ms var(--app-ease-out) both; }
 @keyframes home-roll { from { transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) {
   .home-digit::before { animation: none; }

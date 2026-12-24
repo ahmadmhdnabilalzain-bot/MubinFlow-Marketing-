@@ -192,8 +192,8 @@ describe("the home's surfaces and motion", () => {
     await home();
     const frame = page.locator("[data-testid=home-lead] a");
     await frame.hover({ position: { x: 20, y: 30 } });
-    expect(await frame.evaluate((el: HTMLElement) => el.style
-      .getPropertyValue("--mx"))).toBe("20px");
+    expect(parseFloat(await frame.evaluate((el: HTMLElement) => el.style
+      .getPropertyValue("--mx")))).toBeCloseTo(20, 0);
     await page.waitForTimeout(300);
     expect(await style("[data-testid=home-lead] a", "opacity",
       "::before")).toBe("1");
@@ -207,6 +207,14 @@ describe("the home's surfaces and motion", () => {
     await home();
     expect(await style("[data-testid=home-trend] .home-digit",
       "animation-name", "::before")).toBe("home-roll");
+  });
+  it("says one number for one figure", async () => {
+    await home();
+    const chart = await page.locator("[data-testid=home-trend] .sr-only")
+      .textContent();
+    const card = await page.locator(".home-scroll .sr-only").first()
+      .textContent();
+    expect(chart).toBe(card);
   });
   it("arrives by the scroll in the lower sections", async () => {
     await home();

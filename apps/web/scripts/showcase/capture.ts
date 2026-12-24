@@ -29,6 +29,8 @@ for (const w of WORLDS.filter((x) => !only.length || only.includes(x.id))) {
   try {
     for (const [name, viewport] of Object.entries(SIZES)) {
       const ctx = await browser.newContext({ viewport,
+        // at rest: nothing caught mid-roll, nothing still to scroll in
+        reducedMotion: "reduce",
         deviceScaleFactor: 2, isMobile: name === "phone",
         hasTouch: name === "phone" });
       const p = await ctx.newPage();

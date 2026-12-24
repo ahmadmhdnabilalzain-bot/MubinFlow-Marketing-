@@ -49,3 +49,11 @@ it stops for people who ask for less movement.
 From `apps/web`:
 `npx tsx scripts/showcase/capture.ts <out-folder> [world...]`
 A picture missing from `scripts/showcase/art/` shows as a plain plate.
+
+## Added with the viewer
+
+- A press opens the picture full screen: arrows, swipe, Escape; a film
+  has its own glass bar.
+- One grid: the month row ends where the leading piece ends; the figure
+  with its line sits beside the row.
+- Waiting is said once beside the month; pieces carry a yellow dot.

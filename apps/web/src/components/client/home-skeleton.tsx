@@ -13,17 +13,19 @@ function HomeShape({ label }: { label: string }) {
       <div className="home-side">
         <span className="home-bone h-24" />
         <span className="home-bone h-28" />
+      </div>
+      <div className="home-beside">
         <span className="home-bone h-28" />
       </div>
       <div className="order-first min-w-0 lg:order-none lg:col-start-1
         lg:row-start-1">
         <span className="home-bone" style={{ aspectRatio: 16 / 9 }} />
       </div>
-    </div>
-    <div className="home-row mt-6">
-      {ROW.map((r, i) => <span key={i} className="home-bone"
-        style={{ aspectRatio: r,
-          flex: `${r} 1 calc(${r} * var(--row))` }} />)}
+      <div className="home-under home-row">
+        {ROW.map((r, i) => <span key={i} className="home-bone"
+          style={{ aspectRatio: r,
+            flex: `${r} 1 calc(${r} * var(--row))` }} />)}
+      </div>
     </div>
   </div>;
 }
