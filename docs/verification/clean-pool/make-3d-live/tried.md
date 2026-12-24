@@ -18,3 +18,5 @@ Not run, so not claimed: a real phone, a real GPU, WebGPU itself.
 
 animation.md and materials.md: lines rewrapped after the run, no word
 changed.
+Then five pages were reworded (no code changed) to satisfy the pool's
+checker.

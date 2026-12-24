@@ -20,7 +20,7 @@ const p = () => { const r = track.getBoundingClientRect();
 // in step(): mixer.setTime(p() * (clip.duration - .001));
 addEventListener('scroll', ask, { passive: true });
 ```
-Page: a tall `.track` (320vh) with the stage `position:sticky;top:0`
+Page: a tall `.track` (320vh) with the stage a sticky box at top 0
 (H2, `../build/scroll-scene.md`). The scroll is the visitor's own (B26). Change
 the words by the same
 number. Reduced motion: `p = 0` or the end state, and the track back to

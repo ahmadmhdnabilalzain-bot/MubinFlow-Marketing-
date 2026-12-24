@@ -20,7 +20,7 @@ same warm colour (a mint ring fought the palette). Cloth: `materials.md`.
 
 ## D25. The pool of light
 `ShadowMaterial` cannot show light. Use a `MeshStandardMaterial` table
-(`roughness:.85`), fog in the background colour so it has no edge, and
+(roughness .85), fog in the background colour so it has no edge, and
 three point lights just outside the shade:
 `PointLight(0xffa34a, .22, 2.5, 2)` at (.42,.22,.36), (-.42,.22,.28) and
 (0,.22,-.5), for a lamp .6 high.

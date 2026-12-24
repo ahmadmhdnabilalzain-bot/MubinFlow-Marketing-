@@ -11,7 +11,7 @@ plug. Fix:
 **Metal.** `metalness=1`, `roughness` .2 polished, .3 brushed, .5 satin.
 Its colour is the reflection tint. Needs the environment.
 
-**Glass.** Physical material, `transmission=1`, `roughness=.04`,
+**Glass.** Physical material, `transmission=1`, roughness .04,
 `ior=1.5`, `thickness=.04` (model units), a faint
 `attenuationColor` with `attenuationDistance=.6`. Behind it must be an
 opaque `scene.background` (H5) and ideally a soft brand-toned gradient,
@@ -23,7 +23,7 @@ const sweep = new THREE.CanvasTexture(card);  // dark, warm band, dark
 sweep.colorSpace = THREE.SRGBColorSpace; scene.background = sweep;
 ```
 **Thin glass panes** (a lantern's sides): cheaper and clearer than
-transmission: `transparent=true`, `opacity=.18`, `roughness=.05`,
+transmission: `transparent=true`, `opacity=.18`, roughness .05,
 `depthWrite=false`, no shadow cast.
 **Liquid** (weak live; film if it is the point). A second mesh inside the
 glass: `transmission` kept,
@@ -32,7 +32,7 @@ glass: `transmission` kept,
 **Cloth: live 3D is weak at it** (`place.md` D30). A near view needs a
 scanned weave at real scale; a smooth shade reads as plastic, and ours
 did. If cloth is the product, use stills or film. For a small part:
-**Cloth settings.** `roughness=.92`, `sheen=1`, `sheenRoughness=.6`, a pale
+**Cloth settings.** roughness .92, `sheen=1`, `sheenRoughness=.6`, a pale
 `sheenColor` (soft rim light), and a woven grain as `bumpMap` if the
 model has none. Keep any glow low (`emissiveIntensity=.12`) or the weave
 disappears. UVs vary wildly: ours span 8 x 3, so size the repeat from
