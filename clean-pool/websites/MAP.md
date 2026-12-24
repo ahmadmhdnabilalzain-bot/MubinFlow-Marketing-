@@ -30,7 +30,9 @@ names has no page yet.
 - Nano Banana 3: prompts, edits, people:
   `pictures/` client-photos
 - copywriting, English and Arabic:
-  `words/`
+  `words/` index arabic beside-pictures buttons-forms case-words
+  first-screen length machine-marks machine-marks-arabic one-thing
+  product-pages sections small-print voice worked-1 worked-2
 - tools, libraries, ready materials:
   `kit/`
 - loading, caching, streaming:
