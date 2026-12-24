@@ -128,7 +128,7 @@ fix that breaks the idea. Do not defend; diagnose.
   [honest picture](../frameworks/honest-picture.md)).
 - Say what the smart version cannot show (real product, real person,
   real result). Quote no price.
-- Name the risk: a client who loves an smart frame that cannot be
+- Name the risk: a client who loves a smart frame that cannot be
   produced to that quality is a worse problem than a rough sketch.
 - Disclosure rules for published work: `ai-generated-content.md` in
   [compliance](../../compliance/SKILL.md).
@@ -175,8 +175,8 @@ recorded. No new catalogued artifact.
 - Five routes. Detect: the client picks the safest.
 - Defending by seniority. Detect: "in my experience" appears in your
   reply.
-- Pricing silently including production. Detect: the margin is
-  invisible to the client.
+- A price or production cost slipping into a proposal. Detect: any
+  figure of ours (4qq, 4qy).
 
 ## Effort
 
@@ -216,5 +216,5 @@ and what it costs") is untouched.
 ## More traps
 
 - Defending an idea by authority.
-- A pitch with no cost.
+- A pitch that never shows the cost of the wrong idea.
 - Showing five routes.

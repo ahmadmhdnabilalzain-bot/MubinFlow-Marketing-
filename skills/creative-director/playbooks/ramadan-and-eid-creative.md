@@ -80,9 +80,9 @@ Dates are estimates until announced; take them from
 
 ## Quality gate
 
-Sign off only if the brief has the phase table, the sound plan, the
-Eid handover owner and the review record, and the Arabic was written
-by the copywriter and checked by the arabic-editor, not translated.
+Sign off only if the brief has the phase table, the sound plan, the Eid
+handover owner and the review record, and any Arabic the client chose was
+written by the copywriter and checked by the arabic-editor, not translated.
 
 ## Output
 
