@@ -288,6 +288,81 @@
    },
    "questions": [
     {
+     "id": "legalName",
+     "field": "legalName",
+     "required": false,
+     "source": "logo-designer/playbooks/open-the-job.md",
+     "en": [
+      "What is the exact name on your trade licence, in the",
+      "languages you chose? Skip it if it is the same."
+     ]
+    },
+    {
+     "id": "publicAddress",
+     "field": "publicAddress",
+     "required": false,
+     "source": "logo-designer/playbooks/open-the-job.md",
+     "en": [
+      "What address should your cards and documents show?"
+     ]
+    },
+    {
+     "id": "publicPhone",
+     "field": "publicPhone",
+     "required": false,
+     "source": "logo-designer/playbooks/open-the-job.md",
+     "en": [
+      "Which phone and WhatsApp numbers should customers see?"
+     ]
+    },
+    {
+     "id": "publicEmail",
+     "field": "publicEmail",
+     "required": false,
+     "source": "logo-designer/playbooks/open-the-job.md",
+     "en": [
+      "Which email address should customers use?"
+     ]
+    },
+    {
+     "id": "website",
+     "field": "website",
+     "required": false,
+     "source": "logo-designer/playbooks/open-the-job.md",
+     "en": [
+      "Do you have a website? Send the link, or skip."
+     ]
+    },
+    {
+     "id": "about",
+     "field": "about",
+     "required": false,
+     "source": "logo-designer/playbooks/open-the-job.md",
+     "en": [
+      "In one or two sentences, how should we describe your",
+      "business on your cards page and profile?"
+     ]
+    },
+    {
+     "id": "services",
+     "field": "services",
+     "required": false,
+     "source": "logo-designer/playbooks/open-the-job.md",
+     "en": [
+      "List your services, separated by commas."
+     ]
+    },
+    {
+     "id": "licenceNumber",
+     "field": "licenceNumber",
+     "required": false,
+     "source": "logo-designer/playbooks/open-the-job.md",
+     "en": [
+      "If your cards or stamp should show your licence: what",
+      "is its number and which authority issued it?"
+     ]
+    },
+    {
      "id": "licence",
      "field": "licence",
      "required": false,
