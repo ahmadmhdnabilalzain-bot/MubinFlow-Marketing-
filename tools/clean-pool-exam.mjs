@@ -13,7 +13,7 @@ const ROOT = fileURLToPath(new URL('..', import.meta.url));
 export const EXAM = path.join(ROOT, 'docs/verification/clean-pool/exam');
 // a sheet's own layout (floating phones, frames) and what a press or
 // partner line on a master's page may be read as: never counted
-export const SHEET_DOUBT = ['C54', 'C55', 'C56', 'C85', 'C87', 'C127', 'C128'];
+export const SHEET_DOUBT = ['C54', 'C55', 'C56', 'C85', 'C87', 'C122', 'C127'];
 
 const join = (v) => (Array.isArray(v) ? v.join('') : v);
 

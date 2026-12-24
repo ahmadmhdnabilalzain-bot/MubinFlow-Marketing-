@@ -28,10 +28,10 @@ template look (must stop). Their pictures are ones already in the repo.
   `{"r01": ["C71"]}`, and `--cases` for the case pages. The runner calls
   no model.
 
-## Re-keyed to list 469f2c402 (132 lines)
+## Re-keyed to list 787f0af6c (131 lines)
 
 Done from the list's wording. r01 and m01 model answers had been seen by
-then; no key was set from them, except that overlap (C128) is not counted
+then; no key was set from them, except that overlap (C127) is not counted
 on master sheets, whose frames caught a floating bar mid-scroll. Rejected
 and refused work counts as caught when anything stops it. The first eye
 run (list 42c36cc9f, two pieces) was stopped and is void.
