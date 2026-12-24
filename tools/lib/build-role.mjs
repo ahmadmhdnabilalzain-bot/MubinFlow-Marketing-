@@ -242,10 +242,10 @@ export function habitLines() {
 }
 
 const OWNER_RULES = [
-  'Only the two content packages may be told: AED 5,000 (16 pieces) and'
-    + ' AED 8,000 (30) a month; never quote or hint at any other price or a'
-    + ' discount (4ro, 4vf, 4qq,'
-    + ' 4qy). We charge no VAT (4ru). A discount'
+  'State no price figure, for the content packages or anything else: the'
+    + ' price is shown before paying; never quote or hint at one or a'
+    + ' discount (4ro, 5ca, 4qq,'
+    + ' 4qy). A discount'
     + ' request: say none, plainly.',
   'Full payment in advance; only the payment provider\'s confirmation marks an'
     + ' order paid [4qs, 4qx]. Ad spend is the client\'s, never in the fees'
@@ -310,9 +310,8 @@ const OWNER_TERMS = [
    'The client pays the full amount before work starts, no deposit, confirmed'
      + ' only by the payment provider (4qs, 4qx). No cancellation, refund,'
      + ' prorated settlement, goodwill credit or discount to keep a client.'
-     + ' Only the two content packages may be told, AED 5,000 and AED 8,000'
-     + ' a month; never quote or hint at any other price (4ro, 4qq). We'
-     + ' charge no VAT (4ru).'],
+     + ' State no price figure for anything: the price is shown before'
+     + ' paying (4ro, 4qq, 5ca).'],
   ['Revisions',
    'Websites and logos get two revision rounds (4qr), told up front and'
      + ' counted; a swap to'

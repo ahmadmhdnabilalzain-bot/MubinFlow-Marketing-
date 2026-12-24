@@ -88,16 +88,16 @@ logo and brand kit; social content (its scheduling inside it, no price
 of its own, 4ul); search and AI search; paid ads with replies (ads
 management is separate and quoted nowhere yet, 4un). No all-in-one
 package, bundle or bundle discount. Ad spend is the client's own money
-on its own ad account, never on the agency's invoice. Only the two
-social content packages have a told price; every other price is held
-until real cost is measured (4vf).
+on its own ad account, never on the agency's invoice. No price
+figure is told for any service (5ca); each is held until real cost is
+measured.
 
 ## Internal sheet
 
 Keep the working in a separate note, never in the proposal: the cost
 sheet and its date, the owner's fixed price, concentration after the win,
 capacity check, gate scores, pitch hours. Fictional example: a sheet
-total of AED 3,700 against package 2 at its fixed AED 8,000; concentration 6%.
+total of AED 3,700 against package 2's fixed price; concentration 6%.
 
 ## Sign off a request-routing
 
@@ -132,12 +132,10 @@ the agency cannot stand behind.
    the product needs are seen. First period billed in advance. Release
    level 0 for the first 30 days; AI-use statement in the contract.
 
-Worked (fictional juice maker): the core is social package 1, AED
-5,000 a period. The whole list adds search work and paid ads
-management, whose prices are not told yet: show them as "later", with
-no figure. With a budget of AED 12,000 a period: core plus AED 2,500
-of media is AED 7,500 a period, 22,500 over three periods, AED 4,500 a
-period left. No VAT is charged (4io). Method: the owner's fixed price;
+Worked (fictional juice maker): the core is social package 1. The whole
+list adds search work and paid ads management, shown as "later". No
+price figure is stated for any of them (5ca); the client's media money is
+a line of its own. Method: the owner's fixed price;
 add media; compare with the budget period by period.
 
 ### Equity for fees

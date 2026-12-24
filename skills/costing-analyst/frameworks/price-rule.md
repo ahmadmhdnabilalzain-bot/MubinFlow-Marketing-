@@ -5,14 +5,13 @@
 > actual cost of making is known; the client pays it in full in advance,
 > with no deposit.
 
-## The only prices told (4ro, 4vf)
-The two social packages have set prices: AED 5,000 for 16 pieces (4
-static, 4 carousel, 4 motion, 4 cinematic) and AED 8,000 for 30 (6
-static, 8 carousel, 16 video). No other price is told: each is held
-until the real cost per order is measured and reported to the owner.
-Paid ads: AED 3,000 a month is the agreed figure (4hq), shown only
-once its cost is measured. No VAT; ad spend is the client's own.
-The agency sends no quote; the price is shown and paid in full.
+## No price figure told (4ro, 5ca)
+The two social packages are 16 pieces (4 static, 4 carousel, 4 motion,
+4 cinematic) and 30 (6 static, 8 carousel, 16 video). No price figure is
+stated for them or for anything else: the owner names each price, held
+until the real cost per order is measured and reported. Ad spend is the
+client's own. The agency sends no quote; the price is shown before
+paying and paid in full.
 
 ## What this pack does
 

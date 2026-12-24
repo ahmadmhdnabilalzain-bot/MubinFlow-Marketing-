@@ -55,10 +55,9 @@ with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
   until real cost is measured (4vf).
   A generation line carries at most 1 / 0.9 of its unit cost (4de).
 - Social media has two packages at fixed prices (4hi, 4hj): 16 pieces
-  a period, AED 5,000 (4 posts, 4 carousels, 4 motion-graphics reels,
-  4 cinematic reels), and 30 pieces, AED 8,000 (6 posts, 8 carousels
-  and 16 videos, 8 motion and 8 cinematic unless the client picks
-  otherwise); no VAT charged. The price is not worked
+  a period (4 posts, 4 carousels, 4 motion-graphics reels, 4 cinematic
+  reels), and 30 pieces (6 posts, 8 carousels and 16 videos, 8 motion and
+  8 cinematic unless the client picks otherwise). The price is not worked
   out per client; the cost sheet shows the margin, and a discount or
   change is the owner's. One piece is defined in the Costing
   Analyst's sheet.
@@ -158,12 +157,12 @@ serve (review-heavy packages, many rounds, Arabic checks).
    propose only a change of scope or count (a new sheet).
 
 Worked case (fictional): a bakery chain's package of 30 pieces in three
-languages. Sheet API cost AED 2,100, price AED 8,000 (the 30-piece
-package). The automated
+languages, price P (the owner's, for the 30-piece package). Sheet API
+cost AED 2,100. The automated
 reader panels and OCR round trips on the Arabic pieces are not on the
 sheet: about AED 8,300 for the period at the volume the package triggers, plus
-re-runs of AED 1,900. Cost to serve AED 12,300 against a price of
-AED 8,000: a gap of AED 4,300 for the period. Flag it, record it, propose
+re-runs of AED 1,900. Cost to serve AED 12,300 is above P: the
+gap for the period is 12,300 less P. Flag it, record it, propose
 the 16-piece package in three languages on a new sheet. No fee for
 checks is added; no hours are costed at a person's rate. [judgment]
 

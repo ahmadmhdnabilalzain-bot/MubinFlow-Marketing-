@@ -27,8 +27,8 @@ Run it yourself first. Each item passes or fails on evidence.
       what its sum buys.
 - [ ] Pieces are named as a client reads them; no price per piece; no
       model, provider or tool is named.
-- [ ] Only the two social packages carry a price (AED 5,000 for 16 pieces,
-      AED 8,000 for 30); every other price is held.
+- [ ] No price figure anywhere, the two social packages included: the
+      price is shown before paying (5ca).
 - [ ] Nothing not sold is offered; extra work is a new order, paid first.
 - [ ] Each tier holds different actions and leaves out something.
 - [ ] Days 1 to 30 hold a foundations track and a growth track; growth

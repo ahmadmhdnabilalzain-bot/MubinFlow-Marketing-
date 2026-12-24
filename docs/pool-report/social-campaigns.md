@@ -20,17 +20,17 @@ measured.
 - Line sweep 8: seven changed files read whole, two faults mended
 - Regenerate after joining the integration branch
 
-Ingest journal: 856 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 892 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4819 sources, 26672 KB.
+4819 sources, 26670 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 220 KB |
-| craft | 1692 | 10887 KB |
+| craft | 1692 | 10886 KB |
 | taste | 77 | 230 KB |
 | studies | 2685 | 13512 KB |
 | review-bar | 292 | 1518 KB |
@@ -66,7 +66,7 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 407 KB | 104180 |
+| make | 407 KB | 104188 |
 | review | 241 KB | 61648 |
 | plan | 198 KB | 50748 |
 | study | 545 KB | 139553 |
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 302494 | 75624 |
+| stable door prefix (cached) | 302435 | 75609 |
 | pack list after it | 462 | 116 |
 
 By size, 91.7 per cent of a call is the stable prefix, which a warm call reads

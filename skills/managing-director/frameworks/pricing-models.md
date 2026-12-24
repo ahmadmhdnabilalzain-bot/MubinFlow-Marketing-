@@ -75,11 +75,10 @@ for the next renewal, so none is given.
 
 ## Worked mini-example
 
-Fictional: Rimal Roastery asks for a package of AED 8,000 for the
-full scope, and the owner's fixed price gives AED 11,000. Offer a smaller
-scope (no film, one report) at the owner's price of AED 8,000 or
-less, or the full scope at AED 11,000 with a three-month term; do not
-accept the full scope at AED 8,000.
+Fictional: Rimal Roastery has a budget B for the full scope, and the
+owner's fixed price is above B. Offer a smaller scope (no film, one
+report) whose price fits B, or the full scope at the owner's price with a
+three-month term; do not accept the full scope at B.
 
 ## Choosing
 

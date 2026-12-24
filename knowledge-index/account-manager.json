@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"e2f216ff26",
+   "hash":"ae379a5dc3",
    "tags":[
    "read","client","playbooks","frameworks","checklist","work","review",
    "briefs"
@@ -273,9 +273,9 @@
   ]},
   {"file":
    "recommendation-checks.md",
-   "hash":"dbd478fdb8",
+   "hash":"0ba366ea93",
    "tags":[
-   "client","action","names","pieces","claim","first","month","package"
+   "client","action","names","claim","first","month","package","piece"
   ],"sections":[
    [1,1,"Checklist: agency-recommendation before it goes to the …"]
   ]},
@@ -325,7 +325,7 @@
   ]},
   {"file":
    "agency-recommendation-rimal.md",
-   "hash":"0d88448304",
+   "hash":"fae097f2b7",
    "tags":[
    "pages","arabic","client","product","store","order","version","owner"
   ],"sections":[
@@ -1582,19 +1582,19 @@
   ]},
   {"file":
    "recommend-after-assessment.md",
-   "hash":"4d1431dff9",
+   "hash":"fe3ce06a77",
    "tags":[
    "client","tiers","assessments","price","never","done","holds","line"
   ],"sections":[
    [1,1,"Playbook: the agency recommends, after assessing a clie…"],
    [33,2,"Social media: two packages from one plan"],
    [54,2,"Steps"],
-   [185,2,"Two tracks from day one"],
-   [209,2,"Decision points"],
-   [232,2,"Quality gate"],
-   [246,2,"Failure modes"],
-   [265,2,"Effort"],
-   [270,2,"Choosing"]
+   [179,2,"Two tracks from day one"],
+   [203,2,"Decision points"],
+   [226,2,"Quality gate"],
+   [240,2,"Failure modes"],
+   [259,2,"Effort"],
+   [264,2,"Choosing"]
   ]},
   {"file":
    "regulated-launch.md",
@@ -1729,9 +1729,9 @@
   ]},
   {"file":
    "agency-recommendation.md",
-   "hash":"79ea31f325",
+   "hash":"7e6bbe491d",
    "tags":[
-   "client","line","tiers","choice","name","price","reads","saying"
+   "client","line","tiers","price","choice","name","reads","saying"
   ],"sections":[
    [1,1,"Template: agency-recommendation"]
   ]},

@@ -123,8 +123,8 @@
    "kinds": "all",
    "words": [
     "Factual questions an agent must answer from the pack. ⏎ ",
-    "one calendar planned for 30, never planned again; the ",
-    "price is fixed, not worked"
+    "piece ids from the one calendar planned for 30, never ",
+    "planned again; the price"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -45966,7 +45966,7 @@
   },
   {
    "id": "skills/account-manager/playbooks/recommend-after-assessment.md",
-   "rules": 31,
+   "rules": 30,
    "kinds": "all",
    "words": [
     "The calendar was planned once, for the 30-piece month. You ",
@@ -50969,12 +50969,12 @@
   },
   {
    "id": "skills/business-kit-designer/owner-terms.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "logo-and-identity",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "silence approves a piece, never for a regulated client ",
+    "(4ry). Feedback must ⏎ hours) is free and never a round ",
+    "(4rl). A website pick has no lock window:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -51927,8 +51927,8 @@
    "rules": 12,
    "kinds": "all",
    "words": [
-    "when. Legal wording and terms are never yours; only the ",
-    "two content package ⏎ ## What a senior does, and refuses"
+    "when. Legal wording and terms are never yours; no price ",
+    "figure is stated (see ⏎ ## What a senior does, and refuses"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -55191,12 +55191,12 @@
   },
   {
    "id": "skills/community-manager/owner-terms.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-content social-campaigns",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "silence approves a piece, never for a regulated client ",
+    "(4ry). Feedback must ⏎ hours) is free and never a round ",
+    "(4rl). A website pick has no lock window:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -59424,12 +59424,12 @@
   },
   {
    "id": "skills/copywriter/owner-terms.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "website social-content seo-geo",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "silence approves a piece, never for a regulated client ",
+    "(4ry). Feedback must ⏎ hours) is free and never a round ",
+    "(4rl). A website pick has no lock window:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70838,12 +70838,12 @@
   },
   {
    "id": "skills/film-editor/owner-terms.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "silence approves a piece, never for a regulated client ",
+    "(4ry). Feedback must ⏎ hours) is free and never a round ",
+    "(4rl). A website pick has no lock window:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -73605,12 +73605,12 @@
   },
   {
    "id": "skills/generation-specialist/owner-terms.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "silence approves a piece, never for a regulated client ",
+    "(4ry). Feedback must ⏎ hours) is free and never a round ",
+    "(4rl). A website pick has no lock window:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -79024,12 +79024,12 @@
   },
   {
    "id": "skills/logo-designer/owner-terms.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "logo-and-identity",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "silence approves a piece, never for a regulated client ",
+    "(4ry). Feedback must ⏎ hours) is free and never a round ",
+    "(4rl). A website pick has no lock window:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -89558,12 +89558,12 @@
   },
   {
    "id": "skills/performance-lead/owner-terms.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-campaigns",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "silence approves a piece, never for a regulated client ",
+    "(4ry). Feedback must ⏎ hours) is free and never a round ",
+    "(4rl). A website pick has no lock window:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -92157,12 +92157,12 @@
   },
   {
    "id": "skills/ppc-specialist/owner-terms.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "social-campaigns",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "silence approves a piece, never for a regulated client ",
+    "(4ry). Feedback must ⏎ hours) is free and never a round ",
+    "(4rl). A website pick has no lock window:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -95168,12 +95168,12 @@
   },
   {
    "id": "skills/quality-reviewer/owner-terms.md",
-   "rules": 7,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "silence approves a piece, never for a regulated client ",
+    "(4ry). Feedback must ⏎ hours) is free and never a round ",
+    "(4rl). A website pick has no lock window:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -97179,12 +97179,12 @@
   },
   {
    "id": "skills/seo-specialist/owner-terms.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "seo-geo",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "silence approves a piece, never for a regulated client ",
+    "(4ry). Feedback must ⏎ hours) is free and never a round ",
+    "(4rl). A website pick has no lock window:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99427,12 +99427,12 @@
   },
   {
    "id": "skills/social-media-manager/owner-terms.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "social-content",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "silence approves a piece, never for a regulated client ",
+    "(4ry). Feedback must ⏎ hours) is free and never a round ",
+    "(4rl). A website pick has no lock window:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -101175,11 +101175,11 @@
   },
   {
    "id": "skills/sound-designer/owner-terms.md",
-   "rules": 8,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
-    "invention and is never made. ⏎ 8,000 a month; never quote ",
-    "or hint at any other price (4ro, 4qq). We charge"
+    "invention and is never made. ⏎ silence approves a piece, ",
+    "never for a regulated client (4ry). Feedback must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110004,12 +110004,12 @@
   },
   {
    "id": "skills/web-developer/owner-terms.md",
-   "rules": 5,
+   "rules": 4,
    "kinds": "website",
    "words": [
-    "8,000 a month; never quote or hint at any other price ",
-    "(4ro, 4qq). We charge ⏎ silence approves a piece, never ",
-    "for a regulated client (4ry). Feedback must"
+    "silence approves a piece, never for a regulated client ",
+    "(4ry). Feedback must ⏎ hours) is free and never a round ",
+    "(4rl). A website pick has no lock window:"
    ],
    "check": "review",
    "reasonKey": "guidance",

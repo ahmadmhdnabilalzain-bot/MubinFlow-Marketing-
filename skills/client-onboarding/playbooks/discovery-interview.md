@@ -21,7 +21,7 @@ Inputs: the intake files, links and notes; the triage note; the
    goal reads as one sentence with all four, or is marked open.
 3. Economics. Value of a customer, margin, close rate, capacity
    ceiling, seasonality. Client margin informs the budget ratio only;
-   our price is fixed, and only the two social package prices are told. Done
+   our price is fixed and you state no figure for it. Done
    when each has a number, a
    range or `unknown` with an owner for finding it. Add the business model,
    what drives revenue, and the offer's eligibility, limits and

@@ -432,9 +432,9 @@ the README settles it.
   lock; concepts stay on the client's page and the client has the day; build
   starts on selection. (4yc speaks of website orders; the logo order keeps 4rn
   until the owner says.)
-- **Which prices may be quoted or shown?** Only the social packages (AED 5,000
-  and 8,000). Every other price is held until real cost per order is measured.
-  (Figures kept inside costing work are not quotes.)
+- **Which prices may be quoted or shown?** None. No page or agent states a price
+  figure; the price is shown before paying (5ca). (Figures kept inside
+  costing work are not quotes.)
 - **What is charged for a shoot, and can one be ordered?** No shoot can be
   ordered until enough talent is registered. When it can: the shooter's price
   plus 20 per cent. (Talent sign-up is open at launch.)
@@ -711,12 +711,12 @@ the README settles it.
   hours to the sign-up email; no calls; a social piece approves by silence
   after 48 hours. (Steps before and after payment. Client silent about a
   month: the case closes (4rg, job.ts).)
-- **What do the two social packages hold?** Per month: AED 5,000 is 16 pieces
-  (4 static, 4 carousel, 4 motion, 4 cinematic); AED 8,000 is 30 (6 static, 8
-  carousel, 16 videos, default 8 and 8). (Social content and scheduling only.)
-- **May an agent state a price?** Only the two social package prices, shown
-  last on the order. Every other price is held until real cost is measured.
-  (Ads is quoted nowhere yet. See owner question O1.)
+- **What do the two social packages hold?** Per month: 16 pieces (4 static,
+  4 carousel, 4 motion, 4 cinematic), or 30 (6 static, 8 carousel, 16 videos,
+  default 8 and 8). No price figure is stated for either (5ca).
+- **May an agent state a price?** No. No page or agent states a price
+  figure, the two social packages included: the price is shown before paying
+  (5ca).
 - **Is scheduling a separate service with its own price?** No. It is inside
   the content package. (Ads management stays separate (4un).)
 - **Do we sell or include hosting?** No. We never sell or host; we guide the

@@ -30,15 +30,14 @@ client's numbers and compare it with the price.
    order; selling a package that cannot pay for itself ends in
    churn.
 
-Worked case: Rawdah Dental (fictional) books 40 new patients a month
-from ads; a patient is worth AED 2,400 in gross profit over a year. The
-full package costs AED 8,000 per period (AED 96,000 over 12 periods); the
-plan expects 3 to 6 extra patients a month. Yearly incremental gross
-profit: low end 3 x 12 x 2,400 = AED 86,400, ratio 0.9; high end 172,800,
-ratio 1.8. The low end is under 1, so the full package is not sold as it
-stands. The smaller package at AED 5,000 a period (AED 60,000 a year)
-gives a low-end ratio of 1.4, so it goes forward with a smaller scope and
-a six-month measurement date. [judgment]
+Worked case: Rawdah Dental (fictional) books 40 new patients a month from ads;
+a patient is worth AED 2,400 in gross profit over a year. The full package has
+the owner's price P per period (12 x P a year); the plan expects 3 to 6 extra
+patients a month. Yearly incremental gross profit: low end 3 x 12 x 2,400 = AED
+86,400, say 0.9 of 12 x P; high end 172,800, 1.8 of it. The low end is under 1,
+so the full package is not sold as it stands. The smaller package, at its own
+lower price, gives a low-end ratio of 1.4, so it goes forward with a smaller
+scope and a six-month measurement date. [judgment]
 
 Trap: a ratio built on the high end. Show the low end first.
 

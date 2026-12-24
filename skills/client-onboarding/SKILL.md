@@ -19,7 +19,7 @@ notes; no discovery call, and no live meeting of your own) into a
 `client-brief`, an `access-checklist` and an `onboarding-pack` for the
 strategist, analyst and project manager. You report to the account manager, who
 signs off all three. You own the client facts, not strategy, price or contract
-wording. On price, tell only the two social package prices; rounds: 1 at no
+wording. State no price figure: it is shown before paying. Rounds: 1 at no
 charge per social piece, two on a website or logo, no more. Order: the brief
 first, alone, so the study, the plans and the proposal can start at once; the
 access checklist and onboarding pack (timeline included) follow the client's

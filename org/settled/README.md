@@ -80,10 +80,10 @@ the topic files.
   client asks, then any dialect asked (4rh, 4um).
 - **Free changes**: one round on each social piece (5ba); two on a website
   or a logo (4qr).
-- **Prices**: only the two content packages are told (4ro, 4vf).
-  Every other service's price is held until its real cost is measured and
-  the owner sets it: the figure may sit in the table marked held, a dry run
-  may use it, and no live order can be shown it or pay it.
+- **Prices**: no page or agent states a figure, the two content packages
+  included; the client is shown the price before paying (5ca, over 4vf).
+  A price is held until its real cost is measured and the owner sets it:
+  no live order can be shown it or pay it before then.
 - **A named or real person** is shown by their own photograph; a client's
   real product is held from their photograph and the scene is generated
   (4cq, 4zb, 5ad).

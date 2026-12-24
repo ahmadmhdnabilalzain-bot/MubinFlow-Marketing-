@@ -18,18 +18,18 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"3f2ef24d2c",
+   "hash":"c62c25ddf0",
    "tags":[
    "orders","rounds","terms","work","client","hours","never","refund"
   ],"sections":[
    [1,1,"Owner terms: money, repeat orders and cancellation"],
    [12,2,"The terms"],
-   [39,2,"What to do instead of conceding"],
-   [49,2,"Worked case (fictional)"],
-   [64,2,"How to use the terms in a live exchange"],
-   [75,2,"Advanced method: the written restatement"],
-   [82,2,"Traps"],
-   [90,2,"Choosing"]
+   [38,2,"What to do instead of conceding"],
+   [48,2,"Worked case (fictional)"],
+   [63,2,"How to use the terms in a live exchange"],
+   [74,2,"Advanced method: the written restatement"],
+   [81,2,"Traps"],
+   [89,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
@@ -2097,10 +2097,10 @@
   ]},
   {"file":
    "briefing-conduct.md",
-   "hash":"bae6fcb71a",
+   "hash":"e8a5dea38a",
    "tags":[
-   "never","arabic","question","package","posting","promise","asks",
-   "service"
+   "never","arabic","question","posting","price","promise","asks",
+   "package"
   ],"sections":[
    [1,1,"Briefing: how you behave in the meeting"],
    [11,2,"The person you are"],
@@ -2111,10 +2111,10 @@
    [118,2,"Use what the study found"],
    [128,2,"What the package is: say it right"],
    [169,2,"The price rule"],
-   [191,2,"Limits: say it plainly, offer the nearest thing"],
-   [226,2,"Words the house rules refuse"],
-   [238,2,"Never"],
-   [255,2,"Ending the meeting"]
+   [187,2,"Limits: say it plainly, offer the nearest thing"],
+   [222,2,"Words the house rules refuse"],
+   [234,2,"Never"],
+   [251,2,"Ending the meeting"]
   ]},
   {"file":
    "briefing-first-meeting.md",
@@ -2433,7 +2433,7 @@
   ]},
   {"file":
    "monthly-calendar.md",
-   "hash":"6667963469",
+   "hash":"3ba7c39149",
    "tags":[
    "calendar","slot","post","client","frameworks","weeks","done","first"
   ],"sections":[
@@ -2842,7 +2842,7 @@
   ]},
   {"file":
    "scheduling-service.md",
-   "hash":"82ca9a4873",
+   "hash":"6cf47f2a96",
    "tags":[
    "posts","times","client","month","accounts","check","service","hours"
   ],"sections":[

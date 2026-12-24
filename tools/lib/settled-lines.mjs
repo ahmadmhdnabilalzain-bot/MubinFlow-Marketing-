@@ -33,6 +33,11 @@ export const HELD = [
   { id: 'own-account', says: 'screenshots, never an account (5by)',
     bad: new RegExp('\\buse the product yourself\\b|\\b(ask for|send us|'
       + 'give us)\\b[^.;]{0,20}\\b(demo|test) account\\b', 'i') },
+  { id: 'our-price', says: 'no page states a price figure (5ca)',
+    forbids: true, bad: new RegExp('\\bpackage ?[12]?\\b[^.;|]{0,30}'
+      + '\\bAED ?[58],000\\b|\\bAED ?5,000\\b[^.;|]{0,20}\\b(16 pieces|'
+      + 'and\\s+(AED ?)?8,000)\\b|\\btwo (content |social )?package prices'
+      , 'i') },
   // the answer here is that there is no such ban, so "never" is the fault
   { id: 'pure-black', says: 'pure black is not banned (5bb)', forbids: true,
     bad: /\b(never|avoid|banned?|no)\b[^.;]{0,20}\bpure black\b/i },

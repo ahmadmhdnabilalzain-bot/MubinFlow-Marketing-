@@ -7,7 +7,7 @@ and pays on the order page (the one acceptance). Built from the signed
 `client-brief`, `research-dossier`, `cost-model`, strategy, calendar
 and the signed assessments chosen for this client, all listed in
 `Built from`. A social-media client is offered two packages (16 and 30
-pieces, AED 5,000 and 8,000 a period, no VAT charged), taken from the one
+pieces; no price figure, it is shown before paying), taken from the one
 planned calendar. Read
 by the client: plain words. No result is guaranteed.
 

@@ -52,9 +52,9 @@ appointment" as the measure.
 Five services, each at the owner's price: website, logo and brand kit,
 social content (scheduling inside it), search and AI search, and paid
 ads with replies. Email and CRM is not sold: advice only. Social
-content is sold as the two packages (16 pieces AED 5,000, 30 pieces
-AED 8,000, no VAT charged), one free round per piece. No diagnostic,
-bundle or tier. Only those two packages have a told price.
+content is sold as the two packages (16 and 30 pieces), one free round
+per piece. No diagnostic, bundle or tier. No price figure is stated
+(5ca).
 
 Check: every item has counts, hours and an owner; capacity covers
 twice the expected volume; the Account Manager explains each in two

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"9db82bce93",
+   "hash":"e8fbbb3c04",
    "tags":[
    "frameworks","read","playbooks","client","access","brief","client's",
    "examples"
@@ -608,7 +608,7 @@
   ]},
   {"file":
    "plain-word-intake.md",
-   "hash":"221090f99c",
+   "hash":"6ec710b234",
    "tags":[
    "clients","know","line","never","questions","don't","answer","plain"
   ],"sections":[
@@ -619,11 +619,11 @@
    [42,2,"\"I don't know\" and wrong answers"],
    [53,2,"A clear request wins"],
    [60,2,"The package offer (LEDGER 4hi, 4hj)"],
-   [78,2,"The plan is what is costed"],
-   [83,2,"Worked"],
-   [90,2,"Failure modes"],
-   [96,2,"Choosing"],
-   [105,2,"Traps"]
+   [79,2,"The plan is what is costed"],
+   [84,2,"Worked"],
+   [91,2,"Failure modes"],
+   [97,2,"Choosing"],
+   [106,2,"Traps"]
   ]},
   {"file":
    "platform-access-models.md",
@@ -717,24 +717,24 @@
   ]},
   {"file":
    "scope-and-rounds.md",
-   "hash":"1536ce7aa9",
+   "hash":"2f9181c62e",
    "tags":[
-   "rounds","client","accounts","counts","brief","manager","order",
-   "proposal"
+   "rounds","client","accounts","counts","brief","manager","proposal",
+   "order"
   ],"sections":[
    [1,1,"Framework: scope, deliverables and revision rounds"],
-   [12,2,"What a senior does, and refuses"],
-   [30,2,"The scope grid"],
-   [51,2,"Revision rounds: definitions to confirm"],
-   [84,2,"Price and revision rules (owner rules; you state them, …"],
-   [103,3,"A new decision-maker reopens a signed brief"],
-   [118,2,"Regulated-sector rounds"],
-   [126,2,"Deliverable acceptance"],
-   [135,2,"Scope changes: pointer"],
-   [152,2,"Common failures and how to catch them"],
-   [163,2,"Worked example: Daleel Home Care"],
-   [174,2,"Choosing"],
-   [184,2,"Traps"]
+   [11,2,"What a senior does, and refuses"],
+   [29,2,"The scope grid"],
+   [50,2,"Revision rounds: definitions to confirm"],
+   [83,2,"Price and revision rules (owner rules; you state them, …"],
+   [102,3,"A new decision-maker reopens a signed brief"],
+   [117,2,"Regulated-sector rounds"],
+   [125,2,"Deliverable acceptance"],
+   [134,2,"Scope changes: pointer"],
+   [151,2,"Common failures and how to catch them"],
+   [162,2,"Worked example: Daleel Home Care"],
+   [173,2,"Choosing"],
+   [183,2,"Traps"]
   ]},
   {"file":
    "setup-domain-email.md",
@@ -1285,7 +1285,7 @@
   ]},
   {"file":
    "discovery-interview.md",
-   "hash":"3bd72a4fdb",
+   "hash":"a30b274ed5",
    "tags":[
    "client","questions","intake","done","answer","brief","client's",
    "accounts"

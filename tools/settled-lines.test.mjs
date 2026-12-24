@@ -18,6 +18,7 @@ const WRONG = {
   'stock-video': 'Buy stock footage for the street.',
   'no-shoot': 'Services the agency arranges (a shoot) are not at cost.',
   'own-account': 'Ask for a demo account to film in.',
+  'our-price': 'Package 1 costs AED 5,000 a month.',
   'pure-black': 'Never use pure black as a ground.',
 };
 

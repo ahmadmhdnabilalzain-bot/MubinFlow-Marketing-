@@ -4,8 +4,7 @@ Verified: 2026-12-10. Use in the scope check, after the terms are
 accepted and before the plan is approved. The aim: the brief, the
 proposal and the accepted terms say the same thing about what is
 delivered, how many times it may be revised, who approves it and from
-when. Legal wording and terms are never yours; only the two content package
-prices are told (see
+when. Legal wording and terms are never yours; no price figure is stated (see
 [the scope check](../playbooks/contract-scope-handoff.md)); you compare
 and report differences.
 
@@ -83,9 +82,9 @@ additions to it [judgment].
 
 ## Price and revision rules (owner rules; you state them, you never set them)
 
-- Prices (4ro, 4vf): tell only the two content packages, AED 5,000 and
-  AED 8,000 a month. Every other price is held until its real cost per order
-  is measured. Nobody sets or adjusts one by hand (4qy). The client pays the
+- Prices (4ro, 5ca): state no figure, for the content packages or any
+  other service; the price is shown before paying. Nobody sets or adjusts
+  one by hand (4qy). The client pays the
   full amount once the intake is complete, before any concept, with no
   deposit (4qs); payment is confirmed automatically by the provider and
   nobody marks an order paid (4qx).
