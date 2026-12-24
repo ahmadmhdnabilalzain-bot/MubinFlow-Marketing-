@@ -1,0 +1,101 @@
+// Builds one example client's world as real records in a run folder:
+// a paid website order with its page idea, a social order whose posts
+// and films were shown, and a month of read figures. Nothing is called
+// and nothing is bought. Prints the folder.
+//   npx tsx scripts/showcase/seed.ts <world-id>
+import { copyFileSync, existsSync, mkdirSync, readFileSync } from
+  "node:fs";
+import path from "node:path";
+import { marketingStanding } from "@payroll/engine/marketing";
+import { fileRecords } from "../../src/server/social-test-kit";
+import { loadFixture } from
+  "../../../../packages/contract/tests/marketing-fixture";
+import { CLIENT, jobWorld } from "../../tests/job-world";
+import { payByEvent } from "../../tests/pay-by-event";
+import { chosenRows, dayRecords, today } from "../figures-data";
+import { WORLDS, type World } from "./worlds";
+
+const ART = path.join(import.meta.dirname, "art");
+const STAND_IN = path.resolve(import.meta.dirname,
+  "../../../../lab/w-app-visual-2/art");
+const DAY = 86_400_000;
+
+function artOf(name: string, n: number): string {
+  const own = path.join(ART, `${name}.jpg`);
+  if (existsSync(own)) return own;
+  console.error(`stand-in picture for ${name}`);
+  return path.join(STAND_IN, `0${(n % 4) + 1}.jpg`);
+}
+
+type Ground = Awaited<ReturnType<typeof jobWorld>>;
+
+async function page(g: Ground, w: World) {
+  await payByEvent(g.w, CLIENT, g.orderId);
+  const put = await g.kit.ports.files.put(CLIENT, { purpose: "preview",
+    bytes: readFileSync(artOf(w.page, 0)), extension: "jpg" });
+  if (!put.ok) throw new Error(put.message);
+  const base = loadFixture("concept-preview")["envelope"] as object;
+  const r = await g.kit.ports.store.create(CLIENT, "document", {
+    client: CLIENT, jobNumber: g.job, envelope: { ...base,
+      client: CLIENT, version: 40, status: "signed-off" },
+    body: { fingerprint: "3f9a1c07d2b84e55", costUsd: 0, previews: [
+      { concept: "idea-1", headline: `${w.business} | ${w.business}`,
+        image: put.ref, prompt: "p", verdict: "v", outcome: "passed",
+        reasons: [], rounds: 1, costUsd: 0 }] } } as never);
+  if (!r.ok) throw new Error(r.message);
+}
+
+async function social(folder: string, w: World, start: number) {
+  const pieces = path.join(folder, "pieces", CLIENT, "social");
+  mkdirSync(pieces, { recursive: true });
+  const at = new Date().toISOString();
+  const rows = w.month.map((x, i) => {
+    const file = `${x.art}.jpg`;
+    copyFileSync(artOf(x.art, i), path.join(pieces, file));
+    const day = new Date(start + x.day * DAY).toISOString().slice(0, 10);
+    return { id: `p${i + 1}`, kind: x.kind, platform: x.platform, day,
+      time: x.time, caption: { en: x.caption }, files: [file],
+      standIn: false, status: x.waits ? "waiting" : "approved",
+      shownAt: at, stage: "final", reminded: false, revised: 0,
+      ...(x.waits ? {} : { approvedBy: "client", approvedAt: at }) };
+  });
+  await fileRecords(path.join(folder, "service")).put("social-order",
+    `${CLIENT}/social`, { step: "review", since: at, pieces: rows });
+}
+
+async function figures(g: Ground) {
+  const t = today();
+  const startsOn = new Date(Date.parse(`${t}T00:00:00Z`) - 29 * DAY)
+    .toISOString().slice(0, 10);
+  const rows = chosenRows();
+  const put = async (c: string, r: object) => {
+    const x = await (g.kit.ports.store as never as { create(a: string,
+      b: string, c: object): Promise<{ ok: boolean; message?: string }> })
+      .create(CLIENT, c, { ...r, client: CLIENT });
+    if (!x.ok) throw new Error(`${c}: ${x.message}`);
+  };
+  await put("targets", { period: `${startsOn}-30d`, version: 1, startsOn,
+    chosen: "standard", computedAt: `${t}T05:00:00Z`,
+    tiers: [{ tier: "standard", rows, noBasisYet: [] }] });
+  const days = dayRecords(t).map((d) => ({ ...d, client: CLIENT }));
+  for (const d of days) await put("daily-reading", d);
+  for (const r of rows) {
+    const s = marketingStanding(r as never, startsOn, t, days as never);
+    await put("standing", { platform: r.platform, measure: r.measure,
+      day: t, standing: s.standing, actual: s.actual,
+      pathLow: s.pathLow, pathHigh: s.pathHigh, reason: s.reason });
+  }
+}
+
+const w = WORLDS.find((x) => x.id === process.argv[2]);
+if (!w) throw new Error("usage: seed.ts <world-id>");
+const g = await jobWorld({ business: w.business });
+const folder = process.env["MARKETING_RUN_FOLDER"] as string;
+const now = new Date();
+const start = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 0);
+await page(g, w);
+await social(folder, w, start);
+await figures(g);
+await g.kit.close();
+console.log(`FOLDER ${folder}`);
+process.exit(0);

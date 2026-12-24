@@ -1,7 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
 import { ArrowRight, Bell, CheckCircle2, CircleHelp } from "lucide-react";
-import { Button, Card } from "../app";
+import { Button } from "../app";
 import { bannerOf, type OwedOrder } from "../../lib/home-waits";
 import { appLine } from "../../lib/app-lines";
 import { shownDir, shownLang }
@@ -15,7 +15,7 @@ export type OneThing = { title: string; lead?: string | undefined;
  * only several together read "something waits", and are counted. */
 export async function HomeStatus({ waiting, openQuestions, docs = null,
   owed = [], one = null, client = "", step = null, steps, closed = null,
-  waitingUs = false }:
+  waitingUs = false, posts = null }:
   { waiting: number; openQuestions: number;
     docs?: { title: string; action: string } | null;
     owed?: OwedOrder[]; one?: OneThing | null; client?: string;
@@ -27,7 +27,9 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
     closed?: { title: string; go: { href: string; label: string } }
       | null;
     /** An order is placed and we have not started on it. */
-    waitingUs?: boolean }) {
+    waitingUs?: boolean;
+    /** Posts of the month waiting for a yes, and where they are. */
+    posts?: { n: number; href: string } | null }) {
   const a = await getTranslations("app.home");
   const q = await getTranslations("me.questions");
   const s = await getTranslations("me.plan.orderState");
@@ -44,7 +46,11 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
     step: Boolean(step), ...(steps ? { steps } : {}),
     closed: Boolean(closed), waitingUs });
   const all = { href: "/client/waiting", label: a("needsAction") };
-  const view = {
+  // posts wait on the month's own page: said before mere questions
+  const month = posts && ["ask", "clear", "waiting-us"].includes(kind)
+    ? { title: a("needsTitle"), lead: held("count", { n: posts.n }),
+      go: { href: posts.href, label: a("needsAction") } } : null;
+  const view = month ?? {
     several: () => ({ title: a("needsTitle"),
       lead: held("count", { n: things }), go: all }),
     pay: () => ({ title: s(owed[0]!.failed ? "payment-failed"
@@ -67,22 +73,26 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
     clear: () => ({ title: a("clearTitle"), lead: a("clearLead"),
       go: null }),
   }[kind]();
-  const state = kind === "ask" || kind === "clear" ? kind
+  const state = month ? "needs" : kind === "ask" || kind === "clear" ? kind
     : kind === "waiting-us" ? "clear" : "needs";
   const Icon = { needs: Bell, ask: CircleHelp,
     clear: CheckCircle2 }[state];
-  return <Card className="mt-5 flex flex-col gap-4 sm:flex-row
-    sm:items-center sm:justify-between" data-testid="home-status"
-  data-state={state}>
-    <div className="flex min-w-0 items-start gap-3.5">
-      <span aria-hidden className={"grid size-10 shrink-0 place-items-center "
-        + "rounded-full " + (view.go ? "bg-app-warn-wash text-app-warn"
+  const needs = state === "needs" || state === "ask";
+  return <div className={"mt-5 flex flex-col gap-3 rounded-app-sheet p-4 "
+    + "sm:flex-row sm:items-center sm:justify-between md:px-7 md:py-4 "
+    + (needs ? "bg-app-mark text-[oklch(0.2_0_0)] [&_*]:!text-inherit "
+      + "[&_a.home-go]:!text-app-on-ink" : "bg-app-sunken")}
+  data-testid="home-status" data-state={state}>
+    <div className="flex min-w-0 items-start gap-4">
+      <span aria-hidden className={"hidden size-12 shrink-0 sm:grid "
+        + "place-items-center rounded-full " + (needs ? "bg-black/10"
           : "bg-app-ok-wash text-app-ok")}>
-        <Icon size={20} strokeWidth={1.75} /></span>
+        <Icon size={26} strokeWidth={1.75} /></span>
       <div className="min-w-0">
-        <h2 className="app-t-h3 first-letter:uppercase">{view.title}</h2>
-        {view.lead ? <p className="app-t-small mt-0.5">{view.lead}</p>
-          : null}
+        <h2 className={"m-0 text-[1.25rem] font-semibold leading-tight "
+          + "first-letter:uppercase md:text-[2rem]"}>{view.title}</h2>
+        {view.lead ? <p className={"m-0 mt-1 text-[1rem] "
+          + "md:text-[1.25rem]"}>{view.lead}</p> : null}
         {closed && kind !== "closed" ? <p className="app-t-small mt-1">
           {closed.title}{" "}<Link className={"inline-flex min-h-11 "
             + "items-center underline"} href={closed.go.href}>
@@ -93,9 +103,10 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
             {docs.action}</Link></p> : null}
       </div>
     </div>
-    {view.go ? <Button asChild className="w-full shrink-0 sm:w-auto">
+    {view.go ? <Button asChild className={"home-go w-full shrink-0 "
+      + "sm:w-auto md:!h-14 md:!px-8 md:!text-[1.25rem]"}>
       <Link href={view.go.href}>{view.go.label}
-        <ArrowRight size={16} aria-hidden className="app-dir" /></Link>
+        <ArrowRight size={18} aria-hidden className="app-dir" /></Link>
     </Button> : null}
-  </Card>;
+  </div>;
 }

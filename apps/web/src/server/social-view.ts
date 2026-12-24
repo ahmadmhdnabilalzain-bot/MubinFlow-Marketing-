@@ -44,6 +44,12 @@ export const logoDelivery = async (client: string, order: string) =>
 export const socialDeliveries = async (client: string) =>
   (await node()).socialDeliveries(client);
 
+/** The shown pieces of the seat's own client, across its orders. */
+export async function monthWorkOf(seat: Seat, client: string) {
+  const s = await seatFor(seat, client, OWN);
+  return s.ok ? yes(await (await node()).monthWork(client)) : s;
+}
+
 /** One piece of an order of the seat's own client. */
 export async function pieceOf(seat: Seat, client: string, order: string,
   piece: string): Promise<Result<PieceState>> {

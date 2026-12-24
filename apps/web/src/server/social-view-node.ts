@@ -146,3 +146,13 @@ export async function lessonsToMend() {
   const r = serviceRecords();
   return r ? openLessons(r) : [];
 }
+
+/** Every order's pieces the client has been shown, for the home. */
+export async function monthWork(client: string) {
+  const r = serviceRecords();
+  if (!r) return [];
+  const rows = await r.list<SocialRecord>("social-order", `${client}/`);
+  return rows.flatMap(({ key, value }) => value.pieces
+    .filter((p) => p.shownAt)
+    .map((piece) => ({ order: key.slice(client.length + 1), piece })));
+}

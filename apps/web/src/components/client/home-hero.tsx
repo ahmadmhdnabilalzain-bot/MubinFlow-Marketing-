@@ -12,51 +12,49 @@ export type HeroWords = { hello: string; title: string; lead: string;
   orderTitle: string; stages: Record<string, string>; open: string;
   emptyTitle: string; emptyLead: string; emptyAction: string };
 
-/** The first thing on the home: a dark hero with the greeting in large
- * type, and either where the latest order is (four stages, the current
- * one in the brand yellow) or a warm start for a first order. */
-export function HomeHero({ w, order }: { w: HeroWords;
-  order: HeroOrder | null }) {
+/** The top of the home: the greeting and the business in large type,
+ * and either where the latest order is (four stages, the current one in
+ * the brand yellow) or a warm start for a first order. */
+export function HomeHero({ w, order, business = null }: { w: HeroWords;
+  order: HeroOrder | null; business?: string | null }) {
   const at = order ? STAGES.indexOf(order.stage as never) : -1;
-  return <section data-testid="home-hero" className={cn(
-    "relative overflow-hidden rounded-app-sheet bg-app-ink p-6 "
-    + "text-app-on-ink shadow-app-float md:p-9")}>
-    <p className="app-t-small relative !text-app-on-ink opacity-75">
-      {w.hello}</p>
-    <h1 className="app-t-display relative mt-1 !text-app-on-ink">
-      {w.title}</h1>
-    {order ? <div className="relative mt-7">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-        <h2 className="app-t-label !text-app-on-ink">{w.orderTitle}</h2>
-        <p className="app-t-small !text-app-on-ink opacity-75" dir="auto">
-          {order.tier}{"\u00a0·\u00a0"}<bdi>{order.period}</bdi></p>
-      </div>
+  return <section data-testid="home-hero" className={
+    "flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between"}>
+    <div className="min-w-0">
+      <p className={"m-0 text-[1.0625rem] text-app-text-2 "
+        + "md:text-[1.5rem]"}>{w.hello}
+        {business ? <>{"\u00a0·\u00a0"}<bdi>{business}</bdi></> : null}</p>
+      <h1 className={"m-0 mt-2 text-[2.25rem] font-semibold leading-none "
+        + "tracking-tight md:text-[4rem] ar:leading-[1.3]"}>{w.title}</h1>
+    </div>
+    {order ? <div className="w-full lg:max-w-lg">
+      <h2 className="sr-only">{w.orderTitle}</h2>
+      <p className="m-0 text-[1.0625rem] md:text-[1.25rem]" dir="auto">
+        {order.tier}{"\u00a0·\u00a0"}<bdi>{order.period}</bdi></p>
       <ol className="m-0 mt-3 grid list-none grid-cols-4 gap-1.5 p-0">
         {STAGES.map((s, i) => <li key={s}
           aria-current={i === at ? "step" : undefined}>
-          <span aria-hidden className={cn("block h-1.5 rounded-full",
-            i < at ? "bg-app-on-ink" : i === at ? "bg-app-mark"
-              : "bg-app-on-ink/25")} />
-          <span className={cn("mt-2 block text-[0.75rem] leading-4 "
-            + "ar:text-[0.875rem] ar:leading-[1.7]", i === at
-            ? "font-semibold" : "opacity-65")}>{w.stages[s]}</span></li>)}
+          <span aria-hidden className={cn("block h-2 rounded-full",
+            i < at ? "bg-app-ink" : i === at ? "bg-app-mark"
+              : "bg-app-ink/10")} />
+          <span className={cn("mt-2 block text-[0.8125rem] leading-4 "
+            + "md:text-[0.9375rem] ar:text-[0.9375rem] "
+            + "ar:leading-[1.7]", i === at
+            ? "font-semibold" : "text-app-text-3")}>{w.stages[s]}</span>
+        </li>)}
       </ol>
       {order.action || order.job ? <Button asChild className={
-        "mt-6 w-full bg-app-on-ink !text-app-ink hover:opacity-90 "
-        + "sm:w-auto"}>
+        "mt-3"} variant="secondary">
         <Link href={order.action?.href ?? `/client/job/${order.job}`}>
           {order.action?.label ?? w.open}
           <ArrowRight size={16} aria-hidden className="app-dir" /></Link>
       </Button> : null}
-    </div> : <div className="relative mt-6 max-w-md">
-      <p className="flex items-center gap-2 app-t-h3 !text-app-on-ink">
-        <Layers size={18} aria-hidden className="text-app-mark" />
+    </div> : <div className="max-w-md">
+      <p className="flex items-center gap-2 app-t-h3">
+        <Layers size={18} aria-hidden className="text-app-mark-ink" />
         {w.emptyTitle}</p>
-      <p className="app-t-small mt-1 !text-app-on-ink opacity-80">
-        {w.emptyLead}</p>
-      <Button asChild className={
-        "mt-5 w-full bg-app-mark !text-[oklch(0.2_0_0)] hover:opacity-90 "
-        + "sm:w-auto"}>
+      <p className="app-t-small mt-1">{w.emptyLead}</p>
+      <Button asChild className="mt-4 w-full sm:w-auto">
         <Link href="/client/plan">{w.emptyAction}
           <ArrowRight size={16} aria-hidden className="app-dir" /></Link>
       </Button>

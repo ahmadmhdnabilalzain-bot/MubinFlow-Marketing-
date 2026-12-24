@@ -1,14 +1,14 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { BarChart3, Bell, CircleHelp, ListChecks, Receipt, Tags }
-  from "lucide-react";
 import { Refusal } from "../../components/refusal";
-import { Badge, Status, type Tone } from "../../components/app";
-import { Tile } from "../../components/client/tile";
-import { marketingFigureOfMeasure } from "@payroll/engine/marketing";
+import { Badge } from "../../components/app";
 import { home as homeOf, orderNow, type Home }
   from "@payroll/marketing-client-api";
-import { FigureLine, figureRow } from
-  "../../components/client/figure-line";
+import { HomeFigures } from "../../components/client/home-figures";
+import { HomeMonth } from "../../components/client/home-month";
+import { HomePlaces } from "../../components/client/home-places";
+import { businessOf, homeMonth, monthOfWorks }
+  from "../../server/data/home-month";
+import { appLine } from "../../lib/app-lines";
 import { isPayStep } from "../../lib/step-action";
 import { StepWords } from "../../components/client/step-words";
 import { moreWaiting } from "../../components/client/owed-cards";
@@ -27,9 +27,6 @@ import { count } from "../../lib/format";
 import { isLocale } from "../../i18n/config";
 import { adsShownFor } from "../../server/ads-figures";
 import { docLine } from "../../components/client/doc-words";
-
-const TONE: Record<string, Tone> = { ahead: "ok", "on-the-path": "ok",
-  behind: "warn", "not-read": "neutral" };
 
 export default async function ClientHome() {
   const seat = await requireClientPerson();
@@ -90,10 +87,23 @@ export default async function ClientHome() {
   job: latest.job, action: now.next === "pay" ? { label: tOrders("pay"),
     href: `/checkout/${seat.client}?order=${latest.id}` } : null,
   period: range(locale, latest.period.start, latest.period.end) } : null;
-  return <div className="app-rise">
+  const month = await homeMonth(seat, seat.client, rows);
+  const business = await businessOf(seat, seat.client);
+  const setup = await getTranslations("me.setup");
+  const monthName = monthOfWorks(lang, month.ok ? month.value : []);
+  const due = month.ok ? month.value.filter((w) => w.waits
+    && w.shape !== "page") : [];
+  const posts = due[0] ? { n: due.length, href: due[0].href } : null;
+  const badge = (tone: "warn" | "neutral" | "ok", text: string,
+    more: Record<string, string> = {}) => <Badge tone={tone}
+    className="figure" {...more}>{text}</Badge>;
+  // the home is wider than the other pages' column: a wall of pictures
+  return <div className={"app-rise "
+    + "lg:mx-[calc(50%-min(50vw-2.5rem,40rem))]"}>
     {unread ? <><h1 className="app-t-h1">{t("title")}</h1>
       <OrdersUnread again="/client" /></>
-      : <HomeHero order={order} w={{ hello: t("hello", { name: first }),
+      : <HomeHero order={order} business={business} w={{
+        hello: t("hello", { name: first }),
         title: t("title"), lead: a("heroLead"),
         orderTitle: a("orderTitle"), stages, open: ao("openJob"),
         emptyTitle: a("noOrderTitle"), emptyLead: a("noOrderLead"),
@@ -101,47 +111,32 @@ export default async function ClientHome() {
     {unread && waiting === 0 && !docs ? null
       : <HomeStatus waiting={waiting} openQuestions={open} docs={docs}
         owed={owed} one={one} client={seat.client} step={step}
-        steps={steps.length} closed={closed} waitingUs={waitingUs} />}
-    <h2 className="app-t-h2 mb-3 mt-8">{a("places")}</h2>
-    <div className="grid items-start gap-3 md:grid-cols-2">
-      <Tile href="/client/waiting" Icon={Bell} title={t("waiting")}
-        tone={onTiles > 0 ? "alert" : "quiet"}
-        {...(unread ? {} : { badge: <Badge
-          tone={onTiles > 0 ? "warn" : "neutral"}
-          className="figure">{n(onTiles)}</Badge> })} />
-      <Tile href="/client/chat" Icon={CircleHelp}
-        title={t("questions")} tone={open > 0 ? "alert" : "quiet"}
-        badge={<Badge tone={open > 0 ? "warn" : "neutral"}
-          data-testid="questions-count" className="figure">{n(open)}</Badge>}
-      />
-      <Tile href="/client/setup" Icon={ListChecks} title={t("setup")}
-        badge={<Badge tone={done === 6 ? "ok" : "warn"}
-          className="figure" dir="ltr">{`${n(done)} / ${n(6)}`}</Badge>} />
-      <Tile href="/client/figures" Icon={BarChart3} title={t("figures")}>
-        {targets.length > 0
-          ? <ul className="m-0 mt-3 grid list-none gap-2.5 p-0 pt-3
-            shadow-[0_-1px_0_var(--app-line)]">
-            {targets.map((c) => {
-              const m = marketingFigureOfMeasure(c.measure);
-              const read = figureRow(c, locale).read;
-              return <li key={c.key}>
-                <span className="flex items-center justify-between gap-2">
-                  <span className="app-t-small">{m
-                    && f.has(`measure.${m}`) ? f(`measure.${m}`)
-                    : c.measure}</span>
-                  {read ? <Status tone={TONE[c.standing] ?? "neutral"}>
-                    {f(`standing.${c.standing}` as never)}</Status>
-                    : null}</span>
-                <FigureLine facts={c} locale={locale} /></li>;
-            })}</ul> : null}
-      </Tile>
-      {adsShown ? <Tile href="/client/ads-figures" Icon={BarChart3}
-        title={t("adsFigures")} /> : null}
-      <Tile href="/client/plan" Icon={Tags}
-        title={t(pay ? "plan" : "planFree")} />
-      <Tile href="/client/orders" Icon={Receipt}
-        title={t(pay ? "orders" : "ordersFree")} />
-    </div>
+        steps={steps.length} closed={closed} waitingUs={waitingUs}
+        posts={posts} />}
+    {month.ok ? <HomeMonth works={month.value} locale={locale} words={{
+      title: monthName, website: setup("website"),
+      waiting: appLine("social", "month.status.waiting", lang),
+      film: appLine("social", "month.film", lang) }} />
+      : <Refusal code={month.code} message={month.message} />}
+    <HomeFigures targets={targets} locale={lang} words={{
+      title: t("figures"),
+      name: (m) => f.has(`measure.${m}`) ? f(`measure.${m}`) : m,
+      standing: (x) => f(`standing.${x}` as never) }} />
+    <HomePlaces title={a("places")} places={[
+      { href: "/client/waiting", title: t("waiting"),
+        ...(unread || (posts && onTiles === 0) ? {} : {
+          badge: badge(onTiles > 0 ? "warn" : "neutral", n(onTiles)) }) },
+      { href: "/client/chat", title: t("questions"),
+        badge: badge(open > 0 ? "warn" : "neutral", n(open),
+          { "data-testid": "questions-count" }) },
+      { href: "/client/setup", title: t("setup"),
+        badge: <span dir="ltr">{badge(done === 6 ? "ok" : "warn",
+          `${n(done)} / ${n(6)}`)}</span> },
+      ...adsShown ? [{ href: "/client/ads-figures",
+        title: t("adsFigures") }] : [],
+      { href: "/client/plan", title: t(pay ? "plan" : "planFree") },
+      { href: "/client/orders", title: t(pay ? "orders" : "ordersFree") },
+    ]} />
     {timeline.ok ? [timeline.value, ...timeline.value.also ? [
       timeline.value.also] : []].map(({ also: _, order: id, job: _j,
       ended: _e, ...one }) => <OrderTimeline key={one.half ?? "one"}
