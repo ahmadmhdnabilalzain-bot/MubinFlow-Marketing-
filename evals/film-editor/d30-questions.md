@@ -98,8 +98,8 @@ children, 5/6 s minimum and 7 s maximum.
 
 ### D17 (selection) A short vertical Arabic film: use the 20 characters a
   second ceiling?
-No: it is a television ceiling. Hold at 14 characters a second or less
-for a phone with sound off.
+No: it is a television ceiling. On a phone aim at 14 characters a
+second and never pass 17.
 `film-editor/frameworks/reading-time.md` [S12701]
 
 ### D18 (expert) A crop of a generated clip made at 720 pixels, delivered at

@@ -168,8 +168,8 @@ Check, input used, what it showed, verdict.
 4. Voice transcript reads "three hundred and fifty" for "three
    hundred and fifteen": ask for the viewer's report or the reader panel on
    what was said. If confirmed, the script already had words, so the
-   cause is the model: attempt 2 on Multilingual v2, script unchanged
-   (voice.md).
+   cause is the model's reading: attempt 2 on v4 with the figure
+   split or added to the pronunciation dictionary (voice.md).
 5. A music file with true peak over the limit: gate fail, however
    good it sounds; and a file only too quiet passes the gate and is
    levelled in the edit.

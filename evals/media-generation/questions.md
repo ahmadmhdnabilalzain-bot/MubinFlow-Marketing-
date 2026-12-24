@@ -215,7 +215,7 @@ sheet.
 File: `second-attempt.md`
 
 ### Q25
-What are the five routes, and who chooses one?
+What are the four routes, and who chooses one?
 
 Expected answer: Client footage; client photographs animated or composited into
 generated scenes; generated shots built on the client's product pictures;

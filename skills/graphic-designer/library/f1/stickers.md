@@ -53,13 +53,13 @@ the day and add it to `../platform-specs/SKILL.md` (not verified here).
 
 ## Animated
 
-- Rule: fewer frames, fewer colours. A looping 1 to 2 second
-  animation at 8 to 12 frames per second is a start [judgment].
+- Rule: fewer colours, short loops. A looping 1 second animation at
+  30 frames a second (5ai) is a start [judgment].
 - Start: design on 512 px, a limited palette, no gradients that band,
   no full-frame motion; export WebP and check weight; if over 500 KB
-  cut frames or colours before cutting size.
+  cut length or colours before cutting size; never the rate.
 - Depart when: the animation carries a joke that needs timing; then
-  accept more frames and shorten the loop.
+  accept a longer loop and fewer colours.
 - Trap: motion that never settles; the loop must end where it began.
 - Reduced-motion users cannot be reached in a chat app; keep
   flashing to zero (`accessibility.md`).

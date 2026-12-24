@@ -144,7 +144,7 @@ delivery files are in the `video-editing` pack.
   with a storage plan (a minute can run to gigabytes [S40]).
   [judgment]
 - The agent writes the format into the shot list as `Format: ProRes
-  422 HQ, 4K, 25 fps` only for a known model; otherwise "highest
+  422 HQ, 4K, 30 fps` only for a known model; otherwise "highest
   quality the phone offers, 10-bit if available". Card or storage size
   and a transfer plan are on the call sheet
   ([preproduction.md](preproduction.md)).
@@ -167,7 +167,7 @@ bag's white label and the dark roasted beans sit in one frame: expose
 for the label's trace of detail, lift the beans' side with a white
 board. Lock focus on the roast date; a 2-second pull from the bag to
 the cup at the end: `Focus: bag, then cup, 2 s`. Format: the phone's
-4K default at 25 fps, one frame rate for the whole day; the brand film
+4K default at 30 fps, one frame rate for the whole day; the brand film
 the owner may want later would need a 10-bit mode and a storage
 plan. Done when a still shows the date readable, the label not
 clipped and the cup in focus.

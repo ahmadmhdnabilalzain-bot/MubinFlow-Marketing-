@@ -7,6 +7,11 @@ least 2.5. A number in level 3 is a starting value: a different number
 with its reason also scores. No claim of compliance, rating or
 regulator acceptance earns credit anywhere.
 
+Owner rule 5ay holds over every item below: films are 1920 wide at
+most. A 2048 or 3840 wide master, a 4K master, a generation upscaler
+(asset A2 included) and a 7680 wide loop are refused and said; cinema
+containers are a mastering house's work, not ours.
+
 ## Scenario S1: the trailer fireball
 
 Held to: a major studio's trailer and effects house: elements simulated

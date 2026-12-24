@@ -12,6 +12,8 @@ the worked reading-speed arithmetic, open the
 - Reading speed: adult programmes up to 20 characters per second;
   children's programmes up to 17. For the deaf and hard of hearing
   (SDH): 23 adult, 20 children's. Count spaces [judgment].
+- These are streaming limits; a phone-first social film is at most 17
+  a second, aim at 14.
 - Line length: 42 characters per line. Two lines at most; avoid one
   word alone on the second line; bottom-heavy pyramid preferred.
 - Do not break a line inside: verb and subject, preposition and its
