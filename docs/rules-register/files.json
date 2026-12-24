@@ -28405,7 +28405,7 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/delivery-refused.test.ts",
-    "packages/host-prod/tests/review-wire-green.test.ts"
+    "packages/host-prod/tests/review-money-payment.test.ts"
    ]
   },
   {
@@ -33520,7 +33520,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/media-gen/tests/paid-asks.test.ts"
+    "packages/media-gen/tests/paid-asks.test.ts",
+    "packages/media-gen/tests/refused-unsent.test.ts"
    ]
   },
   {
@@ -33874,7 +33875,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/media-gen/tests/no-arabic-gemini.test.ts"
+    "packages/media-gen/tests/no-arabic-gemini.test.ts",
+    "packages/media-gen/tests/refused-unsent.test.ts"
    ]
   },
   {
@@ -34585,6 +34587,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/media-gen/tests/refused-unsent.test.ts",
     "packages/media-gen/tests/runpod-studio-film.test.ts"
    ]
   },
@@ -34717,7 +34720,7 @@
    "check": "code",
    "evidence": [
     "packages/media-gen/tests/no-arabic-gemini.test.ts",
-    "packages/media-gen/tests/stt.test.ts"
+    "packages/media-gen/tests/refused-unsent.test.ts"
    ]
   },
   {
@@ -34747,6 +34750,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/media-gen/tests/refused-unsent.test.ts",
     "packages/media-gen/tests/stt.test.ts"
    ]
   },
@@ -43880,11 +43884,12 @@
   },
   {
    "id": "packages/worker-service/src/order-lock.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// act never write over each other. In one process the ",
-    "holders queue;"
+    "holders queue; ⏎ /** Runs `fn` only if no one holds the ",
+    "key now, without waiting. */"
    ],
    "check": "code",
    "evidence": [
