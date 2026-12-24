@@ -1,5 +1,9 @@
 # ComfyUI for repair: inpaint, upscale and fill on a frame or a still
 
+> Advice only: not a service we sell.
+> ComfyUI and open image models are not our tools: pictures come only
+> from Nano Banana 3, Flux 3.1 or Muse Image 2 (5ay, 4pa).
+
 Verified: 2026-12-14
 
 When you need X, read from the line of Y:
