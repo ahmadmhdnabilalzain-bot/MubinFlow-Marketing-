@@ -172,6 +172,8 @@ export const RULES = [
   S('tools/lib/social-order-seams-cases.mjs', 'test cases'),
   S('tools/lib/social-carousel-cases.mjs', 'test cases'),
   S('tools/lib/social-carousel-path-cases.mjs', 'test cases'),
+  M(['tools/lib/national-dress.mjs', 'tools/lib/social-genfilm-rules.mjs'],
+    'Emirati dress and dialect words looked for to refuse; never shown'),
   S('tools/lib/social-rehearsal-standins.mjs',
     'rehearsal stand-in, no client'),
   S('tools/arabic-image-check.mjs',
