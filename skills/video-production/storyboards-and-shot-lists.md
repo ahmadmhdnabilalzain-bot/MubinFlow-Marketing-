@@ -23,6 +23,10 @@ throughout.
 - One shot id links them: `S01` in the storyboard is `S01` in the
   shot list. Never renumber after sign-off; add `S04a` instead.
 
+For a generated film the storyboard is a cheap frame per beat (who,
+how large, where the camera is), for framing and staging only and never
+the first frame: the `media-generation` pack's `film-method.md`.
+
 ## Storyboard format (text frames)
 
 One block per frame, every field filled; write "none" rather than

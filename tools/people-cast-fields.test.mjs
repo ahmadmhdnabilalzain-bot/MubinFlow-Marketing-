@@ -14,8 +14,8 @@ import { personOf } from './lib/people-casting.mjs';
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'cf-'));
 const who = characterOf({ business: 'Kestrel Bakery', order: 'o1' })
   .character;
-const HIM = { who: 'the baker', sex: 'man', age: 50, dress: 'kandura' };
-const HER = { who: 'the client', sex: 'woman', age: 31, dress: 'abaya' };
+const HIM = { who: 'the baker', sex: 'man', age: 50, dress: 'apron' };
+const HER = { who: 'the client', sex: 'woman', age: 31, dress: 'apron' };
 const seat = (a, log) => async (c) => (log.push(c.task),
   { text: JSON.stringify(a) });
 
@@ -38,7 +38,7 @@ for (const [main, other] of [[HIM, 'a woman colleague in a headscarf'],
 test('a missing field is asked once and written ones are kept', async () => {
   const dir = tmp();
   const log = [];
-  const ask = seat({ ...HER, sex: 'man', age: 44, dress: 'kandura' }, log);
+  const ask = seat({ ...HER, sex: 'man', age: 44, dress: 'smart-modest' }, log);
   const args = { character: who, scene: 'At the counter', dir, ask,
     fields: { dress: 'apron' } };
   const a = await castFor(args);
@@ -84,7 +84,7 @@ test('two people of one job never share their looks', async () => {
   const looks = [];
   for (let age = 25; age < 40; age++) {
     const p = await castFor({ character: base, fields: { who: 'owner',
-      sex: 'woman', age, dress: 'abaya' } });
+      sex: 'woman', age, dress: 'casual-modest' } });
     assert.doesNotMatch(p.sheet, /grey/);
     looks.push(p.sheet.replace(/^.*?aged \d+, /, ''));
   }

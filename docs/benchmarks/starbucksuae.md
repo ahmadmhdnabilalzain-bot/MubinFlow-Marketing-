@@ -44,8 +44,8 @@ plays and likes, not reach, saves or shares.
   cups, menus and signs rather than set as video type.
 - Sound: upbeat instrumental or pop; female voice-over in English for
   brand films; no voice on short product reels.
-- Edit pace: from a single take to about 38 cuts; reels run 5 to 54
-  seconds, median 15 seconds.
+- Edit pace: 10 to 40 cuts in 10 to 53 seconds; median length 15
+  seconds; short reels sit at 10 to 14 seconds.
 - Hook (first 2 s): a person on camera (GRWM, barista, creator),
   or a macro food shot; a price or offer is never the hook.
 - Aspect: 9:16 for film; 4:5 for pictures and carousels.
@@ -91,26 +91,22 @@ plays and likes, not reach, saves or shares.
 - Hand-drawn doodles, badges, NEW stickers, logo end-card, festive end-card.
   Agent and tool: motion-design, compositor, studio composition. Verdict: Can
   today.
-- Bilingual caption and tagline twin (English, Arabic; formal MSA unless the
-  client asks for a dialect). Agent and tool: copywriter, arabic-editor.
-  Verdict: Can today.
+- Bilingual caption and tagline twin (English, Gulf Arabic). Agent and tool:
+  copywriter, arabic-editor. Verdict: Can today.
 - Burned-in English and Arabic subtitles in a real font. Agent and tool:
   film-editor, arabic-editor. Verdict: Can today.
 - English female voice-over and an upbeat instrumental bed. Agent and tool:
-  sound-designer on ElevenLabs voice and music. Verdict: Can today for the
-  voice; no generated music in a client piece until the agency music plan is
-  in place.
-- Gulf Arabic voice-over, when the client asks for the dialect (never an
-  Emirati voice in an ad). Agent and tool: sound-designer on ElevenLabs,
-  checked by the Arabic gate. Verdict: Close (delivery not proven).
+  sound-designer on ElevenLabs voice and music. Verdict: Can today.
+- Gulf Arabic voice-over. Agent and tool: sound-designer on ElevenLabs.
+  Verdict: Close (Gulf delivery needs a native review before it ships).
 - Macro food or drink reel, 10 to 15 seconds, warm light. Agent and tool:
-  generation-specialist on Muse Video 2 or Happy Wan from the real product
+  generation-specialist on Higgsfield Seedance 2.5 from the real product
   still; colourist. Verdict: Close (glossy detail and cup logo legibility need
   a review pass).
 - Single-character reel such as a get-ready-with-me, one invented young woman,
   voice-over only. Agent and tool: generation-specialist: character still,
-  then a Muse Video 2 or Happy Wan clip opened on it in 8 to 12 second
-  shots; film-editor; ElevenLabs voice. Verdict: Close (see people section).
+  then Seedance 2.5 start image in 8 to 12 second shots; film-editor;
+  ElevenLabs voice. Verdict: Close (see people section).
 - 40-shot anthem film with 20 different faces and local scenes. Agent and
   tool: generation-specialist, film-editor. Verdict: Gap (cast continuity and
   crowd realism are not proven at this quality).
@@ -121,32 +117,28 @@ plays and likes, not reach, saves or shares.
 ## People as AI characters (owner, 4cq)
 
 Pieces with people: the get-ready-with-me reel (one young woman, Gulf
-Arabic voice-over with English terms, about 14 cuts), the anthem films
-(about 20 different faces, baristas, hijabi women, gamers), the barista and
+and English voice-over, about 13 cuts), the anthem films (about 20
+different faces, baristas, hijabi women, gamers), the barista and
 named-cups reels, a fashion POV reel. Each is judged as made with an
 AI character.
 
 - Face and identity: one invented lead must keep the same face and
-  outfit across 14 shots; solved by one character still reused as the
+  outfit across 13 shots; solved by one character still reused as the
   start image in short shots. Ensemble pieces need 20 faces that stay
   distinct; not proven.
 - Hands: held cups with legible names, pouring, handing over a bag.
-  Small products held in hands are a known risk for a film model
-  [judgment], so cups are composited or kept in wide shots.
+  Seedance 2.5 is weak on hands holding small products, so cups are
+  composited or kept in wide shots.
 - Body and motion: walking, driving POV, dancing; fluid motion is a
   strength, long continuous action past about 15 seconds is not.
-- Lip-sync: the creator, product and anthem reels use voice-over or music,
-  which is the safe shape for generation; the National Day sponsored pieces
-  carry on-camera Arabic dialogue that needs it.
+- Lip-sync: none of the Starbucks reels depends on it (voice-over
+  or music only), which is the safe shape for generation.
 - Continuity: outfit, room, cup and light across shots; held by one
   reference set per scene.
 
 Verdict: Close for one-character voice-over reels; Gap for the
 ensemble anthem. No Starbucks piece needs a real person that an AI
-character cannot stand in for, once the client accepts a character, with
-one exception: a generated person never wears Emirati national dress or
-speaks Emirati dialect in an ad, so the National Day pieces would need the
-client's own Emirati people.
+character cannot stand in for, once the client accepts a character.
 
 ## What still needs the client's real product or venue
 
