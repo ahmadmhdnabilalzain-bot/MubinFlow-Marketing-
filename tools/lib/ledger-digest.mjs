@@ -116,7 +116,7 @@ function inForce(r, inputs) {
   if (sup?.gone === "all") return "";
   // the whole rule is the entry's own, unless part of it is replaced
   const text = sup ? joined(sup.stands ?? "") || cardsOf(r.id, inputs)
-    : fullRuleOf(r.body) || cardsOf(r.id, inputs);
+    || fullRuleOf(r.body) : fullRuleOf(r.body) || cardsOf(r.id, inputs);
   if (!text) return "";
   if (sup) return `${text} (Replaced in part by ${sup.by.join(", ")}.)`;
   return r.derived || text === r.title ? text : `${r.title} | ${text}`;
