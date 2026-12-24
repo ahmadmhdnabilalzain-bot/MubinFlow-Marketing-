@@ -836,7 +836,7 @@
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13841312
+   "bytes": 13841326
   },
   "website/craft": {
    "files": 1722,
@@ -17270,9 +17270,9 @@
       "platform-choice.md": [
        "Framework: choosing the platform for an owned c...",
        "Verified: 2026-12-14",
-       "e0ced3c32b65e188",
+       "c0c18a7c3f64c2cd",
        "studies",
-       4337
+       4351
       ],
       "playbook-launch-an-owned-community.md": [
        "Playbook: plan and launch an owned community",

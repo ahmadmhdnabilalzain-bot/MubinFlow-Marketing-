@@ -56,7 +56,7 @@ first number to fall.
   [forums](../j5/forums-discourse.md)); threads are searchable and kept.
   Fits support and how-to communities. Not for quick chat; it needs
   seeded content before it looks alive. Self-hosting is the client's own
-  arrangement; we host nothing (4qt).
+  arrangement, set up and paid by the client (4qt).
 - **Slack**: guests on paid plans only, single-channel guests free up
   to 5 per paid member [S19804]; fits working professionals.
 - **WhatsApp Channel and group**: Channel is one-way, private for
