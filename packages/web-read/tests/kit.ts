@@ -41,6 +41,9 @@ export async function site(): Promise<{ server: Server; base: string }> {
       res.writeHead(s, { "content-type": t }); res.end(b); };
     const base = `http://127.0.0.1:${(server.address() as AddressInfo)
       .port}`;
+    const md = "# Index\n\n- [A](https://x.test/a.md)\n";
+    if (p === "/page.md") return ok("text/markdown", md);
+    if (p === "/llms.txt") return ok("text/plain; charset=utf-8", md);
     if (p === "/robots.txt") return ok("text/plain",
       `User-agent: *\nDisallow: /private\nSitemap: ${base}/sm.xml\n`);
     if (p === "/sm.xml") return ok("application/xml",
