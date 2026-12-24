@@ -59,13 +59,20 @@ export function loadViewer(doc: Document, url: string,
   });
 }
 
+/** A poster below the first screen waits; one on it loads at once. */
+const loadingOf = (host: HTMLElement): string => {
+  const view = host.ownerDocument.defaultView?.innerHeight ?? 0;
+  return host.getBoundingClientRect().top < view ? "eager" : "lazy";
+};
+
 // The still form: a poster, and one native link when the device has a
 // path that needs no viewer. Quick Look wants an anchor holding one
 // image, so the poster is that anchor and the button presses it.
 function stillBlock(o: ArOptions, plan: ArPlan, w: Words,
   root: HTMLElement): void {
   const d = root.ownerDocument;
-  const img = el(d, "img", "", { src: o.poster, alt: o.alt });
+  const img = el(d, "img", "",
+    { src: o.poster, alt: o.alt, loading: loadingOf(o.host) });
   const box = el(d, "div", "mf-ar__still");
   const ql = plan.modes[0] === "quick-look" && o.iosSrc;
   if (ql) {
@@ -88,7 +95,8 @@ function wireViewer(o: ArOptions, plan: ArPlan, w: Words, form: Form,
   const d = root.ownerDocument;
   // The poster is a plain picture under the viewer, so the block is
   // never empty: before the viewer is defined, and if it never is.
-  const floor = el(d, "img", "mf-ar__floor", { src: o.poster, alt: o.alt });
+  const floor = el(d, "img", "mf-ar__floor",
+    { src: o.poster, alt: o.alt, loading: loadingOf(o.host) });
   root.appendChild(floor);
   const v = d.createElement("model-viewer") as Viewer;
   const spec = { src: o.src, poster: o.poster, alt: o.alt, form, plan,
