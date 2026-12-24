@@ -59,4 +59,31 @@ describe("the search on a real order", () => {
     expect(k.dense?.used).toBe(false);
     expect(k.rerank?.warning).toMatch(/switched off/);
   });
+  it("puts the reader's choice first, by meaning", async () => {
+    const a = readAgentFile(ROOT, "project-manager");
+    const k = new Knowledge(ROOT, a.packs, a.body);
+    let third = "";
+    k.readWith(async (_system, prompt) => {
+      if (!prompt.startsWith("Question:")) return '["go-live approval"]';
+      let file = "";
+      for (const line of prompt.split("\n")) {
+        if (line.startsWith(" 3 ")) third = file;
+        else if (!line.startsWith(" ")) file = line;
+      }
+      return "[3]";
+    });
+    const text = await k.searchRanked("who signs off a go-live");
+    expect(third).not.toBe("");
+    expect(text.split("\n")[0]).toContain(`1. ${third}:`);
+  });
+  it("says so when the reader cannot be had", async () => {
+    const a = readAgentFile(ROOT, "project-manager");
+    const k = new Knowledge(ROOT, a.packs, a.body);
+    let calls = 0;
+    k.readWith(async () => { calls += 1; throw new Error("overloaded"); });
+    const text = await k.searchRanked("who signs off a go-live");
+    expect(calls).toBe(2);
+    expect(text).toMatch(/^1\. /);
+    expect(k.dense?.warning).toMatch(/meaning reader not used: overloaded/);
+  });
 });

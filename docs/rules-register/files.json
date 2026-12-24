@@ -11680,6 +11680,22 @@
    ]
   },
   {
+   "id": "evals/retrieval/meaning-unseen.json",
+   "rules": 3,
+   "kinds": "all",
+   "words": [
+    "\"q\": \"how quickly must the main picture appear before ",
+    "visitors give up\", ⏎ \"q\": \"how much empty room must be ",
+    "kept around the mark\","
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "evals/retrieval/meaning.json",
    "rules": 4,
    "kinds": "all",

@@ -6,6 +6,8 @@ import {
   MARKETING_LIFECYCLE, MarketingAgentRun, MarketingTask,
 } from "@payroll/contract";
 import { withUsage } from "../../../tools/lib/usage.mjs";
+import { READER_MODEL } from "../../../tools/lib/meaning-pick.mjs";
+import { sdkAsk, type AskModel } from "./sorter";
 import { documentActions, judging } from "../../../tools/lib/actions.mjs";
 import {
   marketingGuard, marketingOk, marketingParse, marketingRefuse,
@@ -45,6 +47,9 @@ export type RunnerConfig = {
   /** Set by every host that runs real orders: a making or reviewing
    * step stops when the knowledge search cannot run in full. */
   strictSearch?: boolean;
+  /** The model that chooses passages by meaning; a host whose sessions
+   * are real (strictSearch) has one by default. */
+  reader?: AskModel;
   /** The repository root that holds `agents/` and `skills/`. */
   root: string; session: ModelSession; sink: RunSink;
   /** Client material every agent of the client shares (brand source,
@@ -226,6 +231,9 @@ async function one(cfg: RunnerConfig, stamp: () => Promise<string>,
   const know = new Knowledge(cfg.root, agent.packs, agent.body,
     orderCache(t.jobNumber ?? t.id));
   know.setScope(scopeOf(services, t));
+  const reader = cfg.reader ?? (cfg.strictSearch
+    ? sdkAsk(READER_MODEL, undefined, false) : undefined);
+  if (reader) know.readWith(reader);
   know.setStepContext({ artifact: t.artifact,
     name: artifactInfo(cfg.root, t.artifact)?.name ?? "", step: t.step,
     sector: t.sector ?? "" });

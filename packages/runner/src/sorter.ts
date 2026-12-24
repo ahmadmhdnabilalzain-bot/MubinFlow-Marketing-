@@ -77,13 +77,16 @@ export function modelSorter(ask: AskModel): MarketingIntakeSorter {
 }
 
 /** An `AskModel` over the signed-in headless client: one turn, no
- * tools, no settings, no memory, a clean environment. */
-export function sdkAsk(model = "claude-haiku-5-5", exe?: string):
-  AskModel {
+ * tools, no settings, no memory, a clean environment. `passages` false
+ * keeps the door from adding passages to the call (the search's own
+ * reader). */
+export function sdkAsk(model = "claude-haiku-5-5", exe?: string,
+  passages = true): AskModel {
   // through the knowledge door (LEDGER 4sk): the call names its job, step
   // and role with `withUsage`; its rules and brief go into the system
   return async (system, prompt) => (await gatedCommand({
-    provider: "anthropic", model, query: prompt, estimateUsd: 0.03 },
+    provider: "anthropic", model, ...(passages ? { query: prompt } : {}),
+    estimateUsd: passages ? 0.03 : 0.1 },
   async (k) => {
     const got = await askOnce(knowledgeSystem(system, k),
       knowledgeMessage(prompt, k));

@@ -1,5 +1,6 @@
 // The search finds by meaning and never weakens in silence on a real
 // order (w-meaning-search). The live proof is tools/meaning-proof.mjs.
+import { hybridCandidates } from './lib/hybrid.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -75,4 +76,17 @@ test('a passing fault is retried, a lasting one fails loudly', () => {
   assert.equal(n, 2);
   assert.throws(() => step('x', ['y'], () => ({ status: 1 })),
     /search setup failed at: x y/);
+});
+
+test("the agent's own role file is not counted as missing", async () => {
+  const store = { rows: new Map([['a', 0]]), mat: new Int8Array(384) };
+  const kit = { store, key: 'e5',
+    embedder: { embed: async () => [new Float32Array(384)] } };
+  const docs = [{ path: 'p/f.md', esha: 'a' }, { path: 'my-role/role.md' }];
+  const bm = { search: () => [] };
+  const r = await hybridCandidates('q', { docs, bm, kit });
+  assert.deepEqual(r.dense, { used: true });
+  const short = await hybridCandidates('q', { bm, kit,
+    docs: [...docs, { path: 'p/g.md', esha: 'b' }] });
+  assert.match(short.dense.warning, /1 of 2 sections have no stored vector/);
 });
