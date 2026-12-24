@@ -15,11 +15,14 @@
    "instead": [
     "1080p or 720p"
    ],
-   "gap": [
-    "4K goes round on a written ask (route-guard)"
-   ],
-   "due": "2026-12-28",
-   "blockToBe": "claude/w-film-sizes"
+   "block": {
+    "file": "packages/media-gen/src/route-guard.ts",
+    "fn": "clientWorkGuard"
+   },
+   "attempt": {
+    "file": "packages/media-gen/tests/film-sizes.test.ts",
+    "test": "no 4vz: refuses a 4K film"
+   }
   },
   {
    "id": "5ai",
@@ -31,10 +34,11 @@
     "the right rate"
    ],
    "gap": [
-    "makers and checks being brought to it"
+    "the frame-rate unit is not merged: no maker or delivery check",
+    "refuses a wrong rate yet"
    ],
    "due": "2026-12-28",
-   "blockToBe": "claude/w-film-sizes"
+   "blockToBe": "claude/w-frame-rate"
   },
   {
    "id": "5at",
@@ -80,6 +84,24 @@
    ],
    "due": "2026-12-28",
    "blockToBe": "claude/w-film-method"
+  },
+  {
+   "id": "4wf",
+   "no": "4wf",
+   "words": [
+    "clients cant select 4k"
+   ],
+   "instead": [
+    "1080p or 720p"
+   ],
+   "block": {
+    "file": "packages/media-gen/src/route-guard.ts",
+    "fn": "clientWorkGuard"
+   },
+   "attempt": {
+    "file": "packages/media-gen/tests/film-sizes.test.ts",
+    "test": "no 4wf: refuses a 4K still"
+   }
   }
  ]
 }

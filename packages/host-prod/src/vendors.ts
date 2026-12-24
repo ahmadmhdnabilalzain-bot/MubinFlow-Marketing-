@@ -183,7 +183,7 @@ export function buildVendors(d: VendorDeps): Vendors {
   const model = c.vendors.model;
   const found: { maps?: Source; speed?: unknown } = {};
   const locks = lockBook(pgKeyValue(d.db, "asset-locks", d.time.iso));
-  const firstShot = hostFirstShot(locks, undefined, {
+  const firstShot = hostFirstShot(locks, {
     store: d.ports.store, ...(d.shotDeps ? { deps: d.shotDeps } : {}) });
   const out: Vendors = { publicFigures: figures(d, found), firstShot,
     locks,
