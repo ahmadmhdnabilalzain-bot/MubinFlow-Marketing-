@@ -658,3 +658,24 @@ Line numbers are those of the text as read.
 - skills/creative-director/frameworks/ad-format-library.md
   lines 49, 72 as read: brought to the rules on frames, real voices and
   likenesses, filming and music, or a plain error put right.
+
+## Read whole again after the repair branch was merged
+
+- skills/costing-analyst/examples/fit-to-budget-bakehouse.md
+  lines 31, 33, 35, 41, 43 as read: brought to the settled rules, or a plain
+  error put right.
+- skills/costing-analyst/examples/hybrid-shoot-surf.md
+  lines 47 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/costing-analyst/examples/package-daily.md
+  lines 43 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/costing-analyst/examples/package-four-times-a-week.md
+  lines 43 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/costing-analyst/examples/package-twice-a-week.md
+  lines 43 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/costing-analyst/examples/three-months-gym.md
+  lines 27, 33, 35, 39, 42, 51, 56 as read: brought to the settled rules, or
+  a plain error put right.

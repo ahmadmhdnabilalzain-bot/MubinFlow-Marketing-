@@ -95,3 +95,9 @@
 - skills/media-generation/voice.md
   lines 79, 139, 167 as read: brought to the rules on frames, real voices
   and likenesses, filming and music, or a plain error put right.
+
+## Read whole again after the repair branch was merged
+
+- skills/media-generation/worked-decisions.md
+  lines 73 as read: brought to the settled rules, or a plain error put
+  right.

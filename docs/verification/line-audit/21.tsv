@@ -7,12 +7,9 @@ skills/copywriter/uae.md	165	7b349f4f3b71	254bd644f5be	2	Set UAE language, seaso
 skills/costing-analyst/SKILL.md	250	4c58599d492a	50bbc43b7ed2	6	Cost a clients exact package in USD, set no price.
 skills/costing-analyst/checklists/cost-sheet-checks.md	88	0f24f22c3160	3a6883f2799d	2	Pass or fail a cost sheet line by line.
 skills/costing-analyst/examples/field-work-restaurant-jewellery.md	35	2bf51291c3cb	0494689042f6	5	Cost a venue shoot, voice-over and product set, advice.
-skills/costing-analyst/examples/fit-to-budget-bakehouse.md	70	6d4319fd2aba	da304cc2b19b	7	Fit a named budget by shaping the package.
-skills/costing-analyst/examples/hybrid-shoot-surf.md	69	5e55f14805c8	8d93fcdc77a0	1	Cost two months of plates and generated film, advice.
 skills/costing-analyst/examples/price-study-gulf-clinic.md	69	dbc4f4a7d717	4eec45f7bc13	4	Test a price with survey and log, advise owner.
 skills/costing-analyst/examples/scheduling-four-times-a-week.md	40	886ee26e5955	-	0	Cost scheduling inside the 16-piece package.
 skills/costing-analyst/examples/tamar-cost-model.md	53	f43b7d09b194	-	0	Sample signed cost model, cost only.
-skills/costing-analyst/examples/three-months-gym.md	67	d8990328f8dd	-	0	Cost three periods, keep 4K unpriced, note changes.
 skills/costing-analyst/examples/variance-part-month.md	39	015833f25cf6	-	0	Phase a part month and give a range.
 skills/costing-analyst/examples/variance-split-no-coverage.md	68	b4af63c52b8b	2a366e5c4a13	1	Split a month over its old sheet into parts.
 skills/costing-analyst/frameworks/arabic-client-line.md	96	63fe66debac5	7c8aeb4c3e99	3	Word the client line in Arabic and English, counts only.
@@ -150,9 +147,12 @@ skills/creative-director/frameworks/minimum-line-widths.md	169	c5d179cd5b07	-	0	
 skills/creative-director/frameworks/ownable-idea-and-hero-story.md	114	2a2b0dcb1086	f1bc9628b5c3	1	Test an idea for ownership and story.
 skills/creative-director/frameworks/platform-native-creative.md	190	142b92bbdffa	-	0	Compose once for every ratio and hook window.
 skills/creative-director/frameworks/pre-testing.md	167	149d64d3c1bd	-	0	Test creative before big spend, decide yourself.
-skills/costing-analyst/examples/package-daily.md	56	02324696d81f	-	0	Worked cost sheet for a 30-post daily package.
-skills/costing-analyst/examples/package-four-times-a-week.md	56	6d9b977f459d	-	0	Illustrative cost sheet for a 17-post month.
-skills/costing-analyst/examples/package-twice-a-week.md	56	7140e0b48e33	-	0	Illustrative cost sheet for a nine post package.
-skills/creative-director/examples/rimal-review-decision.md	124	df5c14fca02f	-	0	Worked review decision signing off a Rimal reel.
 skills/creative-director/frameworks/ad-format-library.md	115	5f3047a5dcb2	f37fb941810f	2	Library of paid social ad formats 1 to 11.
-skills/creative-director/frameworks/hero-film-craft.md	207	5d2db5cd7d37	-	0	Frame arithmetic and craft rules for luxury hero films.
+skills/costing-analyst/examples/fit-to-budget-bakehouse.md	68	0e12dfd73598	72ab4505dcfc	5	Example of costing a brief against a stated budget.
+skills/costing-analyst/examples/hybrid-shoot-surf.md	73	4a448a312180	e55130ef12a4	1	Illustrative costing of a two-month hybrid shoot, advice only.
+skills/costing-analyst/examples/package-daily.md	58	d202042e6594	778a32137b6b	1	Example cost sheet for 30 posts in a month.
+skills/costing-analyst/examples/package-four-times-a-week.md	58	144aac4a25c2	76ea444b3fde	1	Shows an illustrative cost sheet for a 17-post period.
+skills/costing-analyst/examples/package-twice-a-week.md	58	224e1bce5e13	e592b4f1ca02	1	Illustrates a cost sheet for a nine-post month.
+skills/costing-analyst/examples/three-months-gym.md	67	399228e64e6d	7c7eb663a662	7	Example cost sheets over three periods for a gym.
+skills/creative-director/examples/rimal-review-decision.md	124	df5c14fca02f	-	0	Worked sign-off review decision for a roastery reel.
+skills/creative-director/frameworks/hero-film-craft.md	207	5d2db5cd7d37	-	0	Craft and frame arithmetic for directing a luxury hero film.

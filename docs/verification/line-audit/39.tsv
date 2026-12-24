@@ -103,7 +103,6 @@ skills/seo-specialist/templates/assessment-search.md	101	7e9aff678856	-	0	Lay ou
 skills/seo-specialist/templates/keyword-map.md	77	5b2359836a58	-	0	Lay out clusters, targets and hand-offs as a keyword map
 skills/seo-specialist/templates/ranking-report.md	96	73c42368ea6d	-	0	Lay out the monthly ranking and traffic report
 skills/seo-specialist/templates/seo-audit.md	102	dbc6521915ca	-	0	Lay out the audit document with findings and verdicts
-skills/seo-specialist/templates/seo-change-set.md	97	6119d184313f	-	0	Lay out change rows, checks and rollback for releases
 skills/seo-specialist/tools.md	264	8638ddff55cc	7be80575ca73	11	List which tools this role holds and how to use them
 skills/seo-specialist/uae.md	213	e1511832d026	fadfef0c9265	6	Adapt search work to UAE language, places, calendar and rules
 skills/social-design/SKILL.md	114	373f42373dea	70de8f3253a1	1	Design a social post with families, looks, sizes and people
@@ -113,3 +112,4 @@ skills/social-listening/arabic-query-variants.md	125	e2260c5389f0	-	0	Catch Arab
 skills/social-listening/arabic-sentiment-research.md	71	48051fa7d997	-	0	Cite Arabic language studies only as priors, not results
 skills/social-listening/crisis-thresholds.md	113	9252fb4f7e5a	0f6cbe101b6a	1	Set alert thresholds and escalate spikes by severity
 skills/social-listening/labelling-guide.md	124	6ce686952ea9	-	0	Label Gulf posts by one set of sentiment rules
+skills/seo-specialist/templates/seo-change-set.md	101	3bfe129321e3	-	0	Template for on-page and technical SEO changes.

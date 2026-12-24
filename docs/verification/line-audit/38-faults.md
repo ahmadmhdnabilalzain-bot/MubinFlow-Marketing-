@@ -555,3 +555,9 @@ Line numbers are those of the text as read.
 
 - `skills/quality-reviewer/owner-terms.md` line 19: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+## Read whole again after the repair branch was merged
+
+- skills/seo-specialist/examples/rimal-change-set.md
+  lines 79, 109 as read: brought to the settled rules, or a plain error put
+  right.

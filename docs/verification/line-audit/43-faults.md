@@ -207,3 +207,15 @@ One entry a fault. Line numbers are those before the mend.
   outdoor, radio and press are advice only.
 - `skills/uae-media-buying/dooh-proof-of-play.md`: said "clause with no note";
   now "advice-only note added"; 4vi outdoor, radio and press are advice only.
+
+## Read whole again after the repair branch was merged
+
+- skills/video-editing/colour-scopes-and-transforms.md
+  lines 21 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/video-editing/cutting-craft.md
+  lines 68 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/video-editing/final-check.md
+  lines 34, 178, 261 as read: brought to the settled rules, or a plain error
+  put right.

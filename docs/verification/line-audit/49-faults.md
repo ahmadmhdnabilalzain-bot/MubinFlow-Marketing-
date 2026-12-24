@@ -498,3 +498,45 @@ One entry a fault. Line numbers are those before the mend.
 - skills/media-generation/muse-prompting.md
   lines 103 as read: brought to the rules on frames, real voices and
   likenesses, filming and music, or a plain error put right.
+
+## Read whole again after the repair branch was merged
+
+- skills/generation-specialist/examples/qahwa-pictures.md
+  lines 98, 131 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/generation-specialist/examples/sidra-court-programme.md
+  lines 27, 29, 53 as read: brought to the settled rules, or a plain error
+  put right.
+- skills/generation-specialist/frameworks/recipe-happy-wan.md
+  lines 32, 63 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/generation-specialist/frameworks/recipes-cars-fashion.md
+  lines 16, 88 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/generation-specialist/playbooks/after-a-refusal.md
+  lines 42, 99, 116 as read: brought to the settled rules, or a plain error
+  put right.
+- skills/generation-specialist/playbooks/ai-characters-across-shots.md
+  lines 12, 32, 78, 102, 122 as read: brought to the settled rules, or a
+  plain error put right.
+- skills/generation-specialist/playbooks/make-a-full-film.md
+  lines 52, 57, 254 as read: brought to the settled rules, or a plain error
+  put right.
+- skills/generation-specialist/playbooks/references-and-consistency.md
+  lines 73 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/media-generation/cgi-simulation-looks.md
+  lines 18 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/media-generation/request-sheet.md
+  lines 27, 62 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/media-generation/scoring-sheet.md
+  lines 58, 68 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/media-generation/shot-library-places.md
+  lines 25, 49 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/media-generation/shot-library-products.md
+  lines 65, 88 as read: brought to the settled rules, or a plain error put
+  right.

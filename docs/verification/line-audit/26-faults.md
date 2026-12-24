@@ -420,3 +420,45 @@
 - skills/film-producer/playbooks/dialogue-and-action-coverage.md
   lines 73, 95, 115, 171, 174 as read: brought to the rules on frames, real
   voices and likenesses, filming and music, or a plain error put right.
+
+## Read whole again after the repair branch was merged
+
+- skills/film-editor/frameworks/action-cut-rules.md
+  lines 93 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/film-editor/frameworks/generated-faults.md
+  lines 106, 119 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/film-editor/library/h9/playbook-scripted-cutdown.md
+  lines 40 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/film-editor/playbooks/build-the-rough-cut.md
+  lines 92 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/film-editor/playbooks/close-out-and-archive.md
+  lines 7, 71 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/film-editor/playbooks/cut-creator-style.md
+  lines 24, 135 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/film-editor/playbooks/review-claims-and-samples.md
+  lines 13 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/film-editor/playbooks/sacred-script-in-frame.md
+  lines 25 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/film-editor/playbooks/take-in-from-generation.md
+  lines 62 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/film-editor/playbooks/take-in-the-passes.md
+  lines 45 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/film-producer/frameworks/camera-specs-and-flicker.md
+  lines 39 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/film-producer/library/m10/playbook-event-and-animation-brief.md
+  lines 40 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/film-producer/playbooks/dialogue-and-action-coverage.md
+  lines 154 as read: brought to the settled rules, or a plain error put
+  right.

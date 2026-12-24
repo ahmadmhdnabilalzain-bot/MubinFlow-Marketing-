@@ -63,14 +63,12 @@ skills/graphic-designer/examples/tea-tin-barcode.md	25	c07e0b323c18	-	0	hold a f
 skills/graphic-designer/examples/tharwa-data-post.md	133	1330a57d97cf	34efea6f7bf5	4	make one figure carry a LinkedIn data post
 skills/graphic-designer/f1-index.md	46	dbf80ab48a03	-	0	find the image, layout and free-tool craft files
 skills/graphic-designer/frameworks/accessibility.md	100	804df7289d6b	-	0	write alt text and limit motion and flashing
-skills/graphic-designer/frameworks/arabic-in-motion.md	150	d7b8caf231b3	-	0	animate Arabic by word and test each tool
 skills/graphic-designer/frameworks/arabic-lettering-systems.md	191	876ad5d886e5	2342449f2088	1	choose a route and build an Arabic wordmark
 skills/graphic-designer/frameworks/arabic-type.md	255	47b335305b3b	-	0	set Arabic faces, numerals and mixed lines correctly
 skills/graphic-designer/frameworks/brand-presence.md	140	b1eb62a41d6e	4a905e936ef5	1	choose how loudly the brand shows per placement
 skills/graphic-designer/frameworks/callouts-comparisons.md	128	41954dd1e4d9	-	0	label features and compare two options fairly
 skills/graphic-designer/frameworks/colour.md	150	775e12060a08	-	0	measure contrast and fix a failing colour pair
 skills/graphic-designer/frameworks/consent-and-disclosure-design.md	148	59af81f20608	c7dbf002a53a	1	draw consent banners and disclosure labels honestly
-skills/graphic-designer/frameworks/covers-thumbnails.md	136	77b82cc7ce0c	-	0	design a cover that earns a truthful tap
 skills/graphic-designer/frameworks/cro-aware-layout.md	139	2bb826eff2e8	-	0	lay out one-action pages and read evidence first
 skills/graphic-designer/frameworks/cutouts-and-masters.md	164	52c5967ca606	9fbadad1b101	3	cut subjects out and derive sizes from masters
 skills/graphic-designer/frameworks/data-charts.md	103	14fe93672299	-	0	pick a chart form and run Arabic time rightward
@@ -138,8 +136,10 @@ skills/graphic-designer/library/f1/share-image-matrix.md	90	58d7ba6a90e2	8396db0
 skills/graphic-designer/library/f1/slide-design.md	93	25de2e1eec46	573adef1355f	1	structure decks with one idea per slide
 skills/graphic-designer/library/f1/stickers.md	86	ba8366f0eb8b	6d61cd4179c7	1	make sticker packs within messenger limits
 skills/graphic-designer/library/f1/tools-canva-depth.md	86	ca1d08d83975	a50572dc26ea	2	specify Canva templates for a client's staff
-skills/film-producer/playbooks/plan-a-hero-film.md	155	41deef67b62c	275138cfa8c5	2	Planning a flagship 45 to 60 second hero film.
 skills/film-producer/playbooks/review-gates.md	111	f104af4dc886	ab088033b148	1	Client review gates and attempt triage for generated films.
 skills/film-producer/playbooks/write-the-production-plan.md	169	5d68c1dc8507	d811261084e3	3	Steps to write a production plan before paid calls.
 skills/film-producer/templates/production-plan.md	140	ddf1dc8cc406	ae87a6fd6832	1	The production-plan template and its fields.
 skills/graphic-designer/frameworks/sector-luxury.md	132	627a02dd9f44	9f0fdaba32a9	1	Design craft for luxury and mass-premium brands.
+skills/film-producer/playbooks/plan-a-hero-film.md	156	275138cfa8c5	a5e3b0a09316	1	Planning a flagship 45 to 60 second hero film.
+skills/graphic-designer/frameworks/arabic-in-motion.md	154	d0a8100875fb	-	0	Keeps Arabic letters joined when text is animated.
+skills/graphic-designer/frameworks/covers-thumbnails.md	141	16e2083bc903	4de4d40cc11a	1	Designs and tests video covers and thumbnails.

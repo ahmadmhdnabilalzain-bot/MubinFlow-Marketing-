@@ -370,3 +370,12 @@ Line numbers are those of the text as read.
 - skills/graphic-designer/frameworks/sector-luxury.md
   lines 46 as read: brought to the rules on frames, real voices and
   likenesses, filming and music, or a plain error put right.
+
+## Read whole again after the repair branch was merged
+
+- skills/film-producer/playbooks/plan-a-hero-film.md
+  lines 126 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/graphic-designer/frameworks/covers-thumbnails.md
+  lines 103 as read: brought to the settled rules, or a plain error put
+  right.

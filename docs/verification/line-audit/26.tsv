@@ -6,7 +6,6 @@ skills/film-editor/frameworks/after-effects-and-capcut-routes.md	86	c21e96bae455
 skills/film-editor/frameworks/cinema-master-route.md	72	85f8bdfc29e8	ba01c1ce2041	1	Advises on cinema files; we sell no cinema master
 skills/film-editor/frameworks/code-rendered-video.md	77	e19f01447893	-	0	Chooses code rendering or a timeline, using HyperFrames
 skills/film-editor/frameworks/cut-point-rule.md	146	35df5cc4d866	-	0	Names one cut driver per sequence and caps exceptions
-skills/film-editor/frameworks/cycles-render-checks.md	71	423df583a0d3	-	0	Checks merged Cycles renders and motion blur faults
 skills/film-editor/frameworks/effects-request.md	50	e799497ef5f7	2038c0a4db7d	1	Lists what the compositor makes after the cut is locked
 skills/film-editor/frameworks/film-brief-structure.md	77	0555d0aefb17	0f2ca68ed16e	1	One page film brief with timecode table and tests
 skills/film-editor/frameworks/nle-seats-and-routes.md	132	a5ec2bdfda00	-	0	Says what to do without Premiere, Resolve or Final Cut
@@ -57,26 +56,13 @@ skills/film-editor/playbooks/change-after-lock.md	130	26ef7ab502ba	6543c3c89f6b	
 skills/film-editor/playbooks/clean-frames-and-shot-request.md	73	3ce5fd46ede6	-	0	Counts clean frames before asking for new shots
 skills/film-editor/playbooks/cut-a-recitation.md	105	01c1cf5168a0	-	0	Cuts a film to an unchanged recited text
 skills/film-editor/playbooks/cut-a-trailer.md	111	5812e71f659e	-	0	Fits a trailer to whole bars and clean frames
-skills/film-editor/playbooks/cut-an-action-sequence.md	99	7019b288d234	-	0	Cuts fights and crashes with carried elements and hits
-skills/film-editor/playbooks/cut-creator-style.md	252	32622f876248	-	0	Turns a creator look into frames and keeps disclosures
-skills/film-editor/playbooks/cut-for-continuity.md	131	a950a0f8d558	-	0	Checks each entity across cuts for drift
 skills/film-editor/playbooks/cut-to-voice-and-music.md	103	944c5ab8c2fa	e4ec263c7b97	1	Places cuts on voice phrases and music beats
 skills/film-editor/playbooks/deliver-the-film.md	99	a55caf48ca12	-	0	Exports, audits and submits each destination file
-skills/film-editor/playbooks/drive-the-edit-suite.md	74	23c6c4eadbba	-	0	Looks, tries and renders inside suite budgets
-skills/film-editor/playbooks/fine-cut-and-lock.md	85	ce3eadfbdc6a	-	0	Rolls and trims the cut, then locks it
-skills/film-editor/playbooks/fix-a-live-film.md	86	53573724bfb2	ed38a60f793e	1	Lists, classes and re-renders a fault in a live film
 skills/film-editor/playbooks/hand-over-to-a-person.md	125	8ba61761e864	d17565c148ea	4	Packages a cut for a person's editor and checks returns
-skills/film-editor/playbooks/hide-generated-faults.md	82	f2defc3d6e45	-	0	Chooses to cut, cover, expose or return a fault
 skills/film-editor/playbooks/keep-generated-sources.md	125	8420d77f7913	1647b1d10991	0	Keeps used sources and proposes deletion with numbers
-skills/film-editor/playbooks/one-source-many-angles.md	78	dbd707ebe505	-	0	Builds variety from few clips without upscaling
 skills/film-editor/playbooks/review-and-brief-another-editor.md	116	6a50c6f5da7a	49927728c1c5	1	Reviews a cut with frames and briefs an editor
-skills/film-editor/playbooks/review-claims-and-samples.md	132	99f1846497fe	-	0	Tests fully generated claims and limits from samples
-skills/film-editor/playbooks/sacred-script-in-frame.md	68	f6efec02b481	-	0	Removes holy script from a shot, never blurs it
 skills/film-editor/playbooks/same-day-event-edit.md	134	780c9a3f7006	74702ab67f3e	2	Plans and cuts an event film on the day
 skills/film-editor/playbooks/split-a-two-language-brief.md	85	ae4ec462442c	-	0	Makes two versions from two conflicting briefs
-skills/film-editor/playbooks/take-in-from-generation.md	91	305576cf81e7	-	0	Checks generated clips and sends faults back
-skills/film-editor/playbooks/take-in-the-assets.md	99	dfa733e5b7f1	fc8d2fee60a1	1	Probes, windows and conforms every asset before cutting
-skills/film-editor/playbooks/take-in-the-passes.md	99	0b8b09092eef	-	0	Lays grade, sound and composite on the locked frames
 skills/film-editor/playbooks/versions-and-cover.md	147	e64445ed19eb	ecc6fda8bcd4	1	Makes length, ratio and language versions with safe names
 skills/film-editor/playbooks/words-and-captions.md	189	83191890c4ee	a19054630eaf	0	Times and draws on-screen words and checks digits
 skills/film-editor/playbooks/write-a-film-brief.md	94	fbb1b1472e82	6f0d1fbbdd1b	1	Writes or returns a film brief with timed blocks
@@ -99,7 +85,6 @@ skills/film-producer/frameworks/short-film-concepts.md	78	6cf07c94ec64	-	0	Shape
 skills/film-producer/frameworks/takes-and-attempt-budget.md	186	373e301ee5fc	cefc35ce7602	11	Budgets attempts and takes per shot class
 skills/film-producer/library/m10/animation-planning.md	59	506eae282e99	a40104599b6d	5	Stages and gates a 2D or 3D animation
 skills/film-producer/library/m10/chain-of-title.md	57	ce6a8367b5a2	5e6c1d75fc44	1	Records who granted what, brief to delivery
-skills/film-producer/library/m10/clearance-log.md	68	a3cf081153d9	0f5a0661bb71	1	Logs every third-party item and clears it
 skills/film-producer/library/m10/dcp-delivery.md	91	7983dcbe7c70	63117a7db083	2	Explains cinema packages we advise on, never make
 skills/film-producer/library/m10/event-and-documentary-plan.md	63	8142e6defd98	-	0	Plans multi-camera events and documentary days
 skills/film-producer/library/m10/hybrid-plan.md	65	ffc00c8e1fa5	-	0	Splits shots between filming and generation and schedules
@@ -130,28 +115,43 @@ skills/film-producer/playbooks/clear-a-track.md	127	01ff515c501c	d359c2a3b141	1	
 skills/film-producer/playbooks/compress-the-chain.md	160	e963bccdc0c6	40735e1107ed	1	Fits a schedule and back-plans permit dates
 skills/film-producer/playbooks/design-coverage.md	171	4910f55211bc	f3461834f99c	6	Designs a scene's shots from its beats
 skills/film-producer/playbooks/plan-a-cinema-trailer.md	162	e7571650c39c	1405b47171e3	7	Plans a trailer's acts, sound, versions and delivery
-skills/film-editor/examples/sahaab-video-deliverable.md	149	5fdb814b9076	-	0	Worked video deliverable for a Sahaab clinic teaser.
-skills/film-editor/frameworks/action-cut-rules.md	164	07bc2293bbc6	-	0	Six cutting rules for action sequences.
-skills/film-editor/frameworks/attention-in-the-emirates.md	79	1d1e6547791e	-	0	What holds attention in Emirates pieces, for cutting.
-skills/film-editor/frameworks/cover-frame.md	86	c59e151e2a6b	-	0	Choosing and testing a cover still.
-skills/film-editor/frameworks/cuts-and-joins.md	127	6e310a4314c8	581d627d8862	1	Choosing and checking cuts, dissolves and other joins.
-skills/film-editor/frameworks/generated-faults.md	194	6e7648ade8fb	-	0	Faults of generated footage and the edit answer to each.
-skills/film-editor/frameworks/sound-off.md	90	4c231d04cdaa	-	0	Testing and cutting a film so it works muted.
 skills/film-editor/frameworks/voice-handover-elevenlabs.md	115	b722a62abaaf	25b729ba3f4c	1	Editor hand-over of voice to and from ElevenLabs.
-skills/film-editor/library/h9/playbook-auto-assembly.md	52	064188fe62d2	-	0	First assembly from detected shots.
-skills/film-editor/library/h9/playbook-scripted-cutdown.md	51	c453e2a0324e	-	0	Scripted cut-downs from one master with checks.
-skills/film-editor/library/h9/scene-and-shot-detection.md	80	22e1d32c0b70	3a0303598c9f	1	Finding shot boundaries by program and trusting the list.
-skills/film-editor/library/m10/photosensitivity-check.md	68	76e6da35a7f8	e96eba03a01d	2	Measuring flashes against the WCAG limit in an edit.
 skills/film-editor/library/m10/upscale-and-interpolate.md	81	1874dc8beead	a6d99b90ab06	1	Resizing and frame interpolation with measured comparisons.
-skills/film-editor/playbooks/ai-assisted-post.md	119	7f01079450a7	4e8fe5c5ea11	1	Reviewing and logging AI-made parts of post.
-skills/film-editor/playbooks/build-the-rough-cut.md	96	2931aee231f9	-	0	Playbook for building the rough cut.
-skills/film-editor/playbooks/captions-by-shape.md	162	a2a817c99b16	-	0	Captions per aspect ratio and language in a locked cut, with Arabic.
-skills/film-editor/playbooks/choose-takes.md	85	85923eac6f8f	-	0	Rules for choosing between takes of generated footage.
-skills/film-editor/playbooks/close-out-and-archive.md	135	1c0f446ea184	-	0	Closing out, archiving, hashing and handing over a film.
 skills/film-editor/playbooks/read-a-films-style.md	77	9755851773db	-	0	Reading a reference film editing style by code and notes.
 skills/film-editor/tools.md	171	e0ea54550034	156ecd48e7ff	1	Edit suite, finishing engines and their limits.
 skills/film-producer/checklists/plan-check.md	75	d104fe62b57b	496625835fda	2	Checklist for a production plan.
-skills/film-producer/frameworks/camera-specs-and-flicker.md	179	46a6d592af5f	b0de550dc8fa	6	ARRI camera rates, codecs, drives, temperatures and licences.
 skills/film-producer/frameworks/studio-standards.md	160	a65f072e5f86	-	0	Eight gates and studio numbers for hero film plans.
-skills/film-producer/library/m10/playbook-event-and-animation-brief.md	51	3ce997a2aa92	-	0	Planning an event, documentary or animated film.
-skills/film-producer/playbooks/dialogue-and-action-coverage.md	177	6bbe4889dc81	2cda2a2cd6f2	5	Coverage for dialogue and action scenes.
+skills/film-editor/examples/sahaab-video-deliverable.md	148	f2fbfcc9fbfc	-	0	Shows a worked video deliverable for a clinic reel.
+skills/film-editor/frameworks/action-cut-rules.md	164	a69f127f5018	ce0362c1bfcc	1	Gives six cutting rules for action sequences from a measured reference.
+skills/film-editor/frameworks/attention-in-the-emirates.md	80	114b570785b8	-	0	Draws editing rules from local pieces that held attention.
+skills/film-editor/frameworks/cover-frame.md	86	c59e151e2a6b	-	0	Chooses and tests a film cover still.
+skills/film-editor/frameworks/cuts-and-joins.md	128	581d627d8862	-	0	Says which join to use between shots and how to check it.
+skills/film-editor/frameworks/cycles-render-checks.md	71	423df583a0d3	-	0	Editor's checks on Cycles sample subsets and motion blur.
+skills/film-editor/frameworks/generated-faults.md	194	6e7648ade8fb	183c26bf269a	2	Catalogues generated-footage faults and whether to cut, hide or return.
+skills/film-editor/frameworks/sound-off.md	90	4c231d04cdaa	-	0	Test that a film works muted.
+skills/film-editor/library/h9/playbook-auto-assembly.md	53	44170b96a838	-	0	Builds a first assembly from detected shots.
+skills/film-editor/library/h9/playbook-scripted-cutdown.md	51	c453e2a0324e	85f78d990c92	1	Makes cut-downs from one master by script.
+skills/film-editor/library/h9/scene-and-shot-detection.md	80	3a0303598c9f	-	0	Shot detection tools and when to trust their lists.
+skills/film-editor/library/m10/photosensitivity-check.md	67	e96eba03a01d	-	0	Measures flashes per second in a cut for photosensitivity.
+skills/film-editor/playbooks/ai-assisted-post.md	119	4e8fe5c5ea11	-	0	Checks and logs AI-made parts of post before they ship.
+skills/film-editor/playbooks/build-the-rough-cut.md	96	2931aee231f9	769b2439551d	1	Playbook for assembling and submitting a rough cut.
+skills/film-editor/playbooks/captions-by-shape.md	162	a2a817c99b16	-	0	Fits captions per shape and language inside a locked cut.
+skills/film-editor/playbooks/choose-takes.md	85	85923eac6f8f	-	0	Chooses between takes by ordered rules.
+skills/film-editor/playbooks/close-out-and-archive.md	135	1c0f446ea184	17d84800277c	2	Archives a finished film with a manifest and hand-over note.
+skills/film-editor/playbooks/cut-an-action-sequence.md	103	8a343867dac2	-	0	Playbook for cutting an action sequence.
+skills/film-editor/playbooks/cut-creator-style.md	256	50ef89d2d376	efd303f64629	2	Turns a creator-style look into frame-level editing decisions and duty checks.
+skills/film-editor/playbooks/cut-for-continuity.md	135	9c04a8461fe3	-	0	Checks continuity by entity across generated shots before lock.
+skills/film-editor/playbooks/drive-the-edit-suite.md	78	c70b73001e90	-	0	How to use the edit suite tools within budgets.
+skills/film-editor/playbooks/fine-cut-and-lock.md	89	c9adba09aab5	-	0	Takes the working cut to a locked rough cut.
+skills/film-editor/playbooks/fix-a-live-film.md	90	a4133fd30ac3	-	0	Fixes a reported fault in a released film.
+skills/film-editor/playbooks/hide-generated-faults.md	86	71b4c218ec99	-	0	Decides whether to cut, hide, show or return a generated fault.
+skills/film-editor/playbooks/one-source-many-angles.md	82	302e9c48ad82	-	0	Gets variety from few clips by crops, windows and matching.
+skills/film-editor/playbooks/review-claims-and-samples.md	136	5eb186b8779d	7fc542a14308	1	Checks a fully-generated claim and limits drawn from small samples.
+skills/film-editor/playbooks/sacred-script-in-frame.md	72	fc7a6c5ce98f	0cfc764dbdf8	1	Removes or replaces holy script found in a shot.
+skills/film-editor/playbooks/take-in-from-generation.md	95	9ef9b81aaab8	9a49d8f3346a	1	Intake of generated clips and how faults go back.
+skills/film-editor/playbooks/take-in-the-assets.md	104	714672096313	-	0	Logs, checks and conforms accepted assets before cutting.
+skills/film-editor/playbooks/take-in-the-passes.md	103	a8dc157c91f8	dedc34751c06	1	Conforms grade, sound and composite passes onto the signed cut.
+skills/film-producer/frameworks/camera-specs-and-flicker.md	182	b0de550dc8fa	3262e1dfde07	1	ARRI camera rates, codecs, drives, temperatures and licences.
+skills/film-producer/library/m10/clearance-log.md	73	13d50495323e	-	0	Sets out the clearance log for third-party items in a film.
+skills/film-producer/library/m10/playbook-event-and-animation-brief.md	51	3ce997a2aa92	5504e323f1c2	1	Planning an event, documentary or animated film.
+skills/film-producer/playbooks/dialogue-and-action-coverage.md	179	74b8d89b2277	2247f9a798fa	1	Plans coverage rows for dialogue and action scenes.

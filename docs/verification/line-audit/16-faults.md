@@ -192,3 +192,9 @@ Line numbers are those of the text as read.
   the required parts; not yet opened in InDesign itself, so ope..."; now
   "Opened here as a zip with the required parts; not yet opened in InDesign
   itself, so sen...". Why: no person waited for; no templates.
+
+## Read whole again after the repair branch was merged
+
+- skills/client-onboarding/SKILL.md
+  lines 247 as read: brought to the settled rules, or a plain error put
+  right.

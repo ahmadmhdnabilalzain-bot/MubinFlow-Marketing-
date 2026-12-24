@@ -532,3 +532,15 @@ One line a fault: file, line after mending, said, now, why.
 - `skills/measurement/utm-convention.md` line 142: said "WhatsApp broadcast
   (opted-in list)"; now "the client's own; we run no bulk sends"; 4uf we send
   no campaign.
+
+## Read whole again after the repair branch was merged
+
+- skills/motion-design/interface-animation.md
+  lines 159 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/motion-design/library/styles/flat-and-line.md
+  lines 42, 77 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/motion-design/scoring-sheet.md
+  lines 41 as read: brought to the settled rules, or a plain error put
+  right.

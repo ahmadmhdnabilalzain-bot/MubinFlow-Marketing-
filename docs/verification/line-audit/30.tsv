@@ -15,11 +15,9 @@ skills/managing-director/checklists/signoff-recommendation.md	89	77621e529549	-	
 skills/managing-director/checklists/strategy-approval-checks.md	88	b402a1e39168	-	0	Test a strategy against stock, arithmetic, economics and risk.
 skills/managing-director/checklists/uae-hiring-and-exit-steps.md	78	b55815893cdf	-	0	Draft UAE hiring and exit paperwork steps for a person.
 skills/managing-director/examples/decline-note-sahaab.md	42	e5d5c54cc4e4	-	0	Show how to reshape and decline a free pitch request.
-skills/managing-director/examples/draft-tharwa.md	76	b83b29fc0c8e	8d5fe645b318	1	Show a finished proposal draft with scope and exclusions.
 skills/managing-director/examples/field-work-signoff-case.md	30	545879c346bf	10584dd176d3	1	Show returning and signing plans with field work evidence.
 skills/managing-director/examples/msa-negotiation-case.md	82	7f26ae98936a	51e5712df7aa	2	Show how to answer an enterprise supplier agreement clause by clause.
 skills/managing-director/examples/positioning-and-catalogue-case.md	69	a7ef34fbe979	9bfb77ea5bae	1	choose a position and catalogue from twelve months of margins
-skills/managing-director/examples/proposal-tharwa-advisory.md	131	880ad5c6794e	918a20a2c6fc	3	Show a finished fixed-fee proposal with terms and open items.
 skills/managing-director/examples/scorecard-example.md	106	cb3c81432b4b	7b9b638de6d0	1	produce the monthly agency scorecard with red lines and actions
 skills/managing-director/examples/tender-response-bahar.md	57	f2266f6acc71	0f1db94bb860	3	Show pricing, float and concentration tests deciding a tender bid.
 skills/managing-director/frameworks/agency-economics.md	195	1f62e3eef0e3	ecb1a1fbeb31	0	Read margin, concentration, late payers and savings without moving price.
@@ -102,8 +100,6 @@ skills/managing-director/playbooks/tender-response.md	143	e1623b1d93f4	c6da5ce5f
 skills/managing-director/playbooks/win-new-business.md	108	2a33f8134958	-	5	Qualify, intake, propose and close a new enquiry.
 skills/managing-director/sources.md	1278	d0a5d1d4382f	-	0	Look up the source behind any cited identifier.
 skills/managing-director/templates/agency-scorecard.md	83	0d2c2953a620	-	0	Fill the monthly agency scorecard artifact.
-skills/managing-director/templates/proposal-draft.md	56	2217ba1779ed	07714607d17c	1	Write a scope-only proposal draft without money.
-skills/managing-director/templates/proposal.md	118	b39034389adb	2eb128d97c41	3	Write the costed proposal the client signs.
 skills/managing-director/tools.md	69	8f33e493e0f2	ad0543cad382	1	Set up finance, time, pipeline and dashboard tools.
 skills/managing-director/uae.md	125	1287180c6b69	0ceaa71f72b6	1	Check UAE licence, tax, payment and registration facts.
 skills/marketing-analyst/SKILL.md	249	89ce2dfd3265	dcd373beefb5	0	Own measurement, dashboards and monthly client reports.
@@ -123,7 +119,6 @@ skills/marketing-analyst/examples/launch-funnel-marsa.md	59	a782b4778d08	-	0	Wor
 skills/marketing-analyst/examples/learning-log-rimal.md	85	19f75de5318d	b4f8d145cc06	1	Record tests, findings and withdrawn learnings.
 skills/marketing-analyst/examples/measurement-plan-sahaab.md	152	eeb6467536d4	88a00d1cad6c	4	Show a complete clinic measurement plan.
 skills/marketing-analyst/examples/mix-model-brief-hadiya.md	62	edad0ce17b69	-	0	Refuse a confounded regression and size a city test.
-skills/marketing-analyst/examples/performance-report-rimal.md	93	5ff94f332f3c	-	0	Show a weekly analysis with bridge and caveats.
 skills/marketing-analyst/examples/quality-tile-rihla.md	59	8c475c7b8155	47a90b2461eb	0	Show a data-quality tile with one test per rule.
 skills/marketing-analyst/examples/report-bridge-dibba.md	39	c9c23e6315ee	29d4f3519ba9	1	Bridge a corrected figure from the one quoted.
 skills/marketing-analyst/examples/setting-change-bayan.md	61	d15c46b96799	-	0	Separate a window change from page effect.
@@ -145,3 +140,8 @@ skills/marketing-analyst/frameworks/escalation-record.md	59	25f56a38ccac	-	0	Esc
 skills/marketing-analyst/frameworks/incident-note-format.md	86	c6590c61e3ba	-	0	Write the hourly incident note from orders.
 skills/marketing-analyst/frameworks/insight-writing.md	116	7389ea2a2168	-	0	Write findings as what, why, so what, now what.
 skills/marketing-analyst/frameworks/list-health-and-deliverability.md	168	a1df6c87ead3	b77d76998c3f	5	Read a client-sent email list and advise.
+skills/managing-director/examples/draft-tharwa.md	80	8c1979973041	7fbd1f5fc9d8	3	Example scope-only proposal for a fictional advisory firm.
+skills/managing-director/examples/proposal-tharwa-advisory.md	136	44ef776b3e97	5f14a35b41f7	4	Worked proposal for a fictional advisory firm.
+skills/managing-director/templates/proposal-draft.md	57	e4dc6e2f28c9	ebdb36107e3b	1	Is the scope-only proposal draft template.
+skills/managing-director/templates/proposal.md	119	98716fc04c45	2b3cfa160ead	1	Template for the costed client proposal.
+skills/marketing-analyst/examples/performance-report-rimal.md	94	690411bef64a	-	0	Shows a worked weekly performance analysis for a roastery.

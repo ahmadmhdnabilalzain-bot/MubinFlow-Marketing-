@@ -20,7 +20,6 @@ skills/business-kit-designer/library/j3/index.md	54	a98731864b88	-	0	Points to t
 skills/business-kit-designer/library/j3/make-the-document.md	85	132f592656bc	-	0	Runs document jobs from brief to checked hand-in.
 skills/business-kit-designer/library/j3/make-the-sector-kit.md	68	40d4247e4848	-	0	Runs sector kits with owners for every governed fact.
 skills/business-kit-designer/library/j3/menu-layout.md	79	566d3d710994	-	0	Lays out menus with calories from the client's own data.
-skills/business-kit-designer/library/j3/office-templates.md	96	75594563d2c5	e26bfee548b8	1	Builds styled Word and slide templates clients can safely edit.
 skills/business-kit-designer/library/j3/sector-events.md	69	bc2dd4141d00	065f6642bb9a	1	Plans event print from the run sheet and permit.
 skills/business-kit-designer/library/j3/sector-government.md	68	fa91cb9bd07e	-	0	Designs public-body pieces by the entity's own identity guide.
 skills/business-kit-designer/library/j3/sector-real-estate.md	70	025501c62cec	-	0	Reserves permit number and QR before property design starts.
@@ -75,7 +74,6 @@ skills/business-kit-designer/templates/review-client-data-sheet.md	77	73422e9e7e
 skills/business-kit-designer/templates/review-kit-item-proof.md	52	e8b932cb977b	-	0	Gives each item proof pass or fail lines with evidence.
 skills/business-kit-designer/tools.md	158	bc8f049707b1	99aef05672c6	3	Tells which packages and programs the kit can run.
 skills/business-kit-designer/uae.md	106	e1244cbaaf53	-	0	Adds UAE licence, Arabic, calendar and sector angles.
-skills/client-onboarding/SKILL.md	249	bd0ded2963fa	34b5bff4a19d	2	Routes intake into brief, access list and onboarding pack.
 skills/client-onboarding/checklists/onboarding-metrics.md	104	1973bb9bb1c3	-	0	Sets onboarding service levels, action log and day-30 review.
 skills/client-onboarding/checklists/pre-handoff.md	48	b83cdb704c0c	-	0	Gates the three onboarding artifacts before account manager sees them.
 skills/client-onboarding/checklists/signoff-review.md	49	7815e1e9b9ac	-	0	Tells account manager what to pass or return on sign-off.
@@ -150,3 +148,5 @@ skills/client-onboarding/playbooks/baseline-snapshot.md	154	2b588433c72a	f49188e
 skills/client-onboarding/playbooks/blocked-account-recovery.md	134	5d05ebaabe1d	-	0	Recovers disabled ad accounts without taking over ownership.
 skills/client-onboarding/playbooks/collect-access-assets.md	150	6d02a3a1640a	caa692152763	1	Collects access through Connect and takes reply-sheet answers.
 skills/client-onboarding/playbooks/contract-scope-handoff.md	116	af5d32e3b6b3	-	0	Checks terms, scope and approval before work starts.
+skills/business-kit-designer/library/j3/office-templates.md	97	fabb93a622f1	-	0	Tells how to build Word, Docs and slide templates a client can type into.
+skills/client-onboarding/SKILL.md	249	d9a66be89c9d	591bfc363e0f	1	Routes the intake agent from the client's files to brief, access list and welcome.

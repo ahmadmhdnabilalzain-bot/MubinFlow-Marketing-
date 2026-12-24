@@ -572,3 +572,15 @@ Line numbers are those of the text as read.
 - skills/creative-director/library/j1/sonic-direction.md
   lines 71 as read: brought to the rules on frames, real voices and
   likenesses, filming and music, or a plain error put right.
+
+## Read whole again after the repair branch was merged
+
+- skills/creative-director/frameworks/reference-analysis.md
+  lines 97 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/creative-director/library/j1/set-and-suite-practice.md
+  lines 40 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/creative-director/playbooks/review-decision.md
+  lines 106, 113 as read: brought to the settled rules, or a plain error put
+  right.

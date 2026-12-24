@@ -137,3 +137,9 @@ Line numbers are those of the text as read.
 - `skills/zernio/playbook-schedule-a-month.md`:
   Safe-stop resumed on the managing director go; a restart is the client
   release. Now says so.
+
+## Read whole again after the repair branch was merged
+
+- skills/zernio/pricing-and-cost.md
+  lines 73 as read: brought to the settled rules, or a plain error put
+  right.

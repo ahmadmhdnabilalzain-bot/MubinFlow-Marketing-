@@ -4,23 +4,17 @@ skills/video-editing/motion-numbers.md	126	48ebc832dfde	a4dc9660e1a6	1	Gives eas
 skills/video-editing/music-direction.md	108	cc0801599a55	3cde8fccec37	1	Chooses licensed or generated music and records the source.
 skills/video-editing/music-editing.md	98	0d419652e4fe	-	0	Cuts, loops and ends a track on whole bars.
 skills/video-editing/music-led-and-synthesised-sound.md	117	611dfc7233ea	-	0	Mixes pieces without voice and records sound synthesised in code.
-skills/video-editing/pace-review.md	133	0b134f397e00	-	0	Runs the pace tool and judges each quiet stretch of a cut.
 skills/video-editing/performance-action.md	112	f3f3097fba0a	-	0	Prompts sport, dance and stunt movement in four counted beats.
 skills/video-editing/performance-faces.md	154	48c0d6bbb36d	-	0	Names face, gaze, blink and breath cues for generated people.
-skills/video-editing/performance-failures.md	88	902614633a37	-	0	Fails generated clips showing named face, body or prop faults.
 skills/video-editing/performance-prompts.md	88	4c5aa29e6084	-	0	Writes the performance and action fields of a shot request.
 skills/video-editing/problem-solving.md	194	e39ba930e72a	-	0	Picks the cheapest honest fix for thin footage or bad audio.
-skills/video-editing/reframe-and-beat-cuts.md	63	a290404d5cff	-	0	Crops one master into three shapes and snaps cuts to beats.
 skills/video-editing/rhythm-by-format.md	141	2017c11ddc32	58e807dc7838	1	Sets shot length, speech pace and text hold for each format.
 skills/video-editing/scoring-sheet.md	156	296e4fabc172	-	0	Scores a finished cut on eleven lines before sign-off.
 skills/video-editing/sound-design.md	175	1ef1a5ea6ee5	-	0	Places ambience, effects, transitions and silence on the mix sheet.
 skills/video-editing/sound-finishing.md	113	57ab09969efb	-	0	De-esses, converts rate, builds stems and matches two microphones.
 skills/video-editing/sources.md	680	b584b5406d06	-	0	Lists the sources behind each sound, colour and delivery figure.
-skills/video-editing/storytelling.md	103	f2fb14b43cab	-	0	Decides what to cut and protects claims and emotion.
-skills/video-editing/structure.md	94	a0e6fe51a260	-	0	Builds a paper edit from selects with one story sentence.
 skills/video-editing/sync-and-multicam.md	105	a39f8fa750d9	59a2e5c5554b	1	Syncs separate sound and several cameras within one frame.
 skills/video-editing/tool-map.md	215	9f5d751e2d42	-	0	Finds each editing control in the client's editing application.
-skills/video-editing/variants-and-sound-off.md	114	8505d588ee10	-	0	edit for sound off and build clean hook test variants
 skills/video-editing/worked-decisions-2.md	90	b7f859ede9d5	-	0	Shows senior choices for HDR, brand colour, names and ceilings.
 skills/video-editing/worked-decisions.md	86	95d564c314e7	c6ecf130b8d1	1	Shows senior choices for takes, claims, pacing and loudness.
 skills/video-production/accessibility.md	126	6c3c83967511	34f386701cac	3	Checks captions, contrast, flashing and audio description before release.
@@ -117,5 +111,11 @@ skills/web-developer/frameworks/colour-modes-and-status.md	105	1f7d9cfebeb7	-	0	
 skills/web-developer/frameworks/colour-tokens-oklch.md	110	ebb422639193	-	0	Derives light and dark token ramps from client colours.
 skills/web-developer/frameworks/consent-and-data-layer.md	125	d406107df627	-	0	Holds tags until consent and shapes data layer events.
 skills/video-production/SKILL.md	164	a7f0d8b52d2b	dbf4b9219d54	3	Entry page and router of the video production pack.
-skills/video-production/capture-fundamentals.md	190	7361da8afe55	1a2acb1eea4c	7	Exposure, sensor, focus, dynamic range and codec at capture.
 skills/video-production/continuity.md	185	21d1a0573660	0eecf2c94680	2	Continuity sheet and method for shoots and generated shots.
+skills/video-editing/pace-review.md	139	ba08fc2c1d60	-	0	Finds quiet runs in a rough cut and how to judge them.
+skills/video-editing/performance-failures.md	92	a0163b0495ac	8df30e7071a9	2	Review signs of failed generated performances.
+skills/video-editing/reframe-and-beat-cuts.md	70	685afba3d8d1	e52069890dea	1	Reframes a master edit, snaps cuts to beats and hands off.
+skills/video-editing/storytelling.md	107	a46d596f9c76	-	0	Judgement on finding the story and what to cut.
+skills/video-editing/structure.md	98	dbc4ad0500a1	71c762f50636	1	Builds a narrative from selects and rescues a broken script.
+skills/video-editing/variants-and-sound-off.md	118	f492c9e37934	938d17b8a886	1	Covers muted-viewing edits and hook variants for tests.
+skills/video-production/capture-fundamentals.md	191	1a2acb1eea4c	2b5fd171b43e	1	Exposure, sensor, focus, dynamic range and codec at capture.

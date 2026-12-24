@@ -127,21 +127,21 @@ skills/elevenlabs/voice-design.md	102	390f4e19e994	-	0	Designing and remixing a 
 skills/elevenlabs/voice-job-router.md	96	7fa12f131050	35b651f609b6	5	Choosing isolation, voice changer or dubbing.
 skills/elevenlabs/voice-settings.md	103	ddf1599525fd	-	0	Voice setting fields, v4 limits and how to correct a take.
 skills/elevenlabs/worked-examples.md	141	ec8aa66534a8	7cbb2e09cd8c	3	Three voice job specifications for fixture clients.
-skills/ffmpeg/analysis-filters-detectors.md	173	08d6afb5ac6b	-	0	FFmpeg detectors for black, freeze, silence, scenes and levels.
-skills/ffmpeg/analysis-quality-metrics.md	141	f8ed0628b958	-	0	PSNR, SSIM, VMAF and choosing a CRF.
-skills/ffmpeg/cutting-and-stream-copy.md	215	c852722a6cb0	5616a4895865	1	Stream copy versus re-encode and frame-accurate cuts.
-skills/ffmpeg/judging-an-ffmpeg-output.md	130	bb32ba4decd8	-	0	Hand-off check of an FFmpeg output, measured versus judged.
-skills/ffmpeg/overlays-and-logos.md	153	501d4f7749ba	a94e55ffdee5	1	Logo overlays, lower thirds and safe areas.
-skills/ffmpeg/platform-handoff.md	134	77dc9dcfda1d	-	0	Making files to hand to each social platform.
-skills/ffmpeg/playbook-ad-versions.md	123	78074b92e606	-	0	Making and checking ad versions per platform from one master.
 skills/ffmpeg/playbook-bilingual-captioned-master.md	133	6291d44c2c60	5467827dc26e	1	Making Arabic and English captioned masters.
-skills/ffmpeg/prores-data-rates.md	126	1e83ce97b3b6	3bc55c999f68	3	ProRes flavours, data rates and storage budgeting.
-skills/ffmpeg/reframing-social-ratios.md	161	c2d40c95c5ce	-	0	FFmpeg reframing of 16:9 film to social ratios.
-skills/ffmpeg/scaling-and-aspect.md	162	6c24e550388d	-	0	Scaling, aspect ratio, padding and cropping.
-skills/ffmpeg/stills-and-contact-sheets.md	141	e89014f3abf6	-	0	Frame grabs, posters and contact sheets.
-skills/ffmpeg/subtitles-soft-and-burned.md	170	18ca6181235e	-	0	Soft and burned subtitle mechanics.
-skills/film-editor/checklists/caption-check.md	102	7ea128cbe443	15ee2bd05a87	1	Checklist for Arabic and English caption files.
-skills/film-editor/checklists/final-film-audit.md	60	f8864884c5ae	-	0	Fourteen-item audit of a finished film before review.
-skills/film-editor/checklists/passes-and-lock-check.md	47	1e2f8582e2a7	-	0	Checklist for taking in grade, sound and composite passes.
-skills/film-editor/checklists/rough-cut-check.md	68	7820cee50a7a	-	0	Checklist for a rough cut before the Creative Director.
-skills/film-editor/examples/rahaal-live-fix.md	87	50c80ee0109e	-	0	Worked fix of a live film with suspect script.
+skills/ffmpeg/analysis-filters-detectors.md	173	08d6afb5ac6b	2916e3e31635	3	Uses FFmpeg detectors for black, freeze, silence, scenes and levels.
+skills/ffmpeg/analysis-quality-metrics.md	141	f8ed0628b958	3d7027778c43	2	Shows how to measure encode quality with PSNR, SSIM and VMAF.
+skills/ffmpeg/cutting-and-stream-copy.md	214	5616a4895865	-	0	Compares stream copy with re-encode and how exact each cut is.
+skills/ffmpeg/judging-an-ffmpeg-output.md	130	7dde05e75f6e	-	0	Hand-off checks separating measured from judged in FFmpeg outputs.
+skills/ffmpeg/overlays-and-logos.md	152	a94e55ffdee5	-	0	Puts logos, lower thirds and end cards on film within safe areas.
+skills/ffmpeg/platform-handoff.md	134	77dc9dcfda1d	97fbf7685ddb	1	Makes the upload file for each social platform and checks it.
+skills/ffmpeg/playbook-ad-versions.md	123	78074b92e606	-	0	Turns one approved ad into the files each placement needs.
+skills/ffmpeg/prores-data-rates.md	125	3bc55c999f68	-	0	Gives ProRes data rates and storage budgeting.
+skills/ffmpeg/reframing-social-ratios.md	161	c2d40c95c5ce	ee0e8cd630c0	1	Reframes a film to vertical, square and portrait with FFmpeg.
+skills/ffmpeg/scaling-and-aspect.md	162	6c24e550388d	-	0	Covers scaling, sample aspect ratio, padding and cropping.
+skills/ffmpeg/stills-and-contact-sheets.md	141	e89014f3abf6	-	0	Makes stills, thumbnails and contact sheets with FFmpeg.
+skills/ffmpeg/subtitles-soft-and-burned.md	170	18ca6181235e	-	0	How to add soft or burned captions with FFmpeg.
+skills/film-editor/checklists/caption-check.md	102	15ee2bd05a87	-	0	Checklist for Arabic and English caption and sidecar files.
+skills/film-editor/checklists/final-film-audit.md	60	f8864884c5ae	-	0	Fourteen-item audit of a finished generated film.
+skills/film-editor/checklists/passes-and-lock-check.md	47	1e2f8582e2a7	-	0	Checklist for taking grade, sound and composite passes onto a locked cut.
+skills/film-editor/checklists/rough-cut-check.md	68	7820cee50a7a	-	0	Lists the pass or fail checks for a rough cut.
+skills/film-editor/examples/rahaal-live-fix.md	87	50c80ee0109e	-	0	Example same-length shot swap on a live film with suspect script.

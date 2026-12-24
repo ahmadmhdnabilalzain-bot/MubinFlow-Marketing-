@@ -672,3 +672,18 @@ Line numbers are those of the text as read.
   emirate's authority for the page of the day;"; now "have the client ask their
   landlord or the emirate's authority for the page of the day;". Why: nobody of
   ours contacts real people.
+
+## Read whole again after the repair branch was merged
+
+- skills/managing-director/examples/draft-tharwa.md
+  lines 65, 67, 74 as read: brought to the settled rules, or a plain error
+  put right.
+- skills/managing-director/examples/proposal-tharwa-advisory.md
+  lines 80, 82, 107, 130 as read: brought to the settled rules, or a plain
+  error put right.
+- skills/managing-director/templates/proposal-draft.md
+  lines 32 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/managing-director/templates/proposal.md
+  lines 91 as read: brought to the settled rules, or a plain error put
+  right.

@@ -7,7 +7,6 @@ skills/social-media-manager/sources.md	3002	ebe547c9a580	-	0	Trace each social c
 skills/social-media-manager/templates/assessment-social.md	112	0510e2838924	-	0	Fill the social section of a new client's assessment
 skills/social-media-manager/templates/content-calendar.md	147	6ec7a042b4d0	-	0	Lay out dated posts with format, owner, status and sign-off
 skills/social-media-manager/templates/publishing-log.md	75	f2fdfdd08869	-	0	Record what went live, when, where and who approved
-skills/social-media-manager/templates/social-report.md	84	9b9abb82ccc9	-	0	Shape the client's periodic social report with its figures
 skills/social-media-manager/templates/video-brief.md	134	688fdbf6a2af	-	0	Fill in the fields a video order must carry
 skills/social-media-manager/tools.md	244	d99a18687173	e54cf36d7e3f	2	Know which social tools exist and what needs asking
 skills/social-media-manager/uae.md	303	d51e9bb3c4e4	c52834c45fad	3	Apply UAE law, language, calendar and custom to social work
@@ -19,7 +18,6 @@ skills/sound-designer/examples/cinema-trailer-sound-example.md	55	ab89402cd1dc	-
 skills/sound-designer/examples/live-failure-incident-example.md	58	7c9a3caffd50	-	0	See a broken live sound file handled step by step
 skills/sound-designer/examples/peak-ledger-showroom.md	78	faaeaec5bd19	9ce9fa414806	0	See true peaks tracked per cue on a showroom film
 skills/sound-designer/examples/sound-pass-daleel-arabic.md	116	df793ef15460	-	0	See a full Arabic sound pass for a care service
-skills/sound-designer/examples/sound-pass-rimal-film.md	128	2806cbbffed5	-	0	See a full property film sound pass with measures
 skills/sound-designer/examples/worked-decisions.md	58	d1dcb6aefa7e	-	0	Copy how hard sound calls were reasoned and settled
 skills/sound-designer/frameworks/ad-mix-recipes-and-ducking.md	118	dbc7c3f56fd5	25b4b992f7f1	1	Mix voice over music with set ducking and phone check
 skills/sound-designer/frameworks/beat-grid-and-sync.md	122	e148fbbac1ca	-	0	Lay cuts and hits on a frame accurate beat grid
@@ -32,7 +30,6 @@ skills/sound-designer/frameworks/gulf-and-standard-arabic.md	94	325fc750c00c	6af
 skills/sound-designer/frameworks/immersive-iamf-and-adm.md	127	ba57d6600817	-	0	Know immersive formats without promising deliveries we cannot make
 skills/sound-designer/frameworks/levels-ducking-and-bands.md	188	8857462aa05e	4e5cd2751c19	1	Set voice, music and effect levels and frequency room
 skills/sound-designer/frameworks/music-and-licensing.md	131	b9c004b4c2fc	42a32ed4c769	4	Decide which music may be used and under what licence
-skills/sound-designer/frameworks/music-bed-and-cut-to-beat.md	139	a5e0ffdd9355	-	0	fit music beds to ads and cut scenes to the beat
 skills/sound-designer/frameworks/pace-and-breath.md	85	8468c8860503	f2c36a4834bc	2	Fit script word counts and breaths to the duration
 skills/sound-designer/frameworks/phone-playback.md	67	03ac67838bd6	850eaf31dd32	1	Keep a mix readable on small mono phone speakers
 skills/sound-designer/frameworks/platform-loudness-and-sound-off.md	130	08261d13a0c5	03c0e89fb5a9	6	Hit each platform's level and survive muted viewing
@@ -121,3 +118,6 @@ skills/sound-designer/library/sound-craft/adr-session.md	154	7f1ce30cd50c	7c4e32
 skills/sound-designer/playbooks/brand-sound-system.md	155	f8273c5bbb5b	719116250ab9	4	Advice-only brand sonic identity: logo, voice, palette, usage.
 skills/sound-designer/tools.md	120	d08ae9c1f1ad	4beb1fc5167f	1	ElevenLabs, sound engine and edit suite tool notes.
 skills/sound-designer/uae.md	118	1bbd0eba038a	-	0	UAE angle for sound: Arabic voice, maqam, calendar, rights.
+skills/social-media-manager/templates/social-report.md	85	96dabaa15c12	-	0	Is the weekly internal social report template.
+skills/sound-designer/examples/sound-pass-rimal-film.md	128	701eab7d84a1	ee53b84964a3	2	Example sound pass with voice, effects, music and mix.
+skills/sound-designer/frameworks/music-bed-and-cut-to-beat.md	141	6f8f3176acad	56f9e4b0e1d1	3	Music tempo, structure and cut-to-beat rules.

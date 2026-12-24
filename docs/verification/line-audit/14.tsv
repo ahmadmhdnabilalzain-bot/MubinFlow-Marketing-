@@ -111,6 +111,6 @@ skills/blender/cycles-settings-measured.md	85	70e05afef182	bb045f368315	2	Pick s
 skills/blender/cycles-settings.md	295	e769d77bbf35	-	0	Look up every Cycles property with default and range
 skills/blender/delivery-and-export.md	136	9f569b4fdf2d	-	0	Choose codec and tags and check the exported file
 skills/blender/SKILL.md	212	8f66bad042f3	-	0	Rules, router and limits for finishing films in Blender.
-skills/blender/b4-daily-production-line.md	184	f949082cab1c	412e7a7eb4d0	1	Daily Blender film line: templates, kit, settings, batch rendering, gate.
-skills/blender/city-render-cost.md	182	4e2491011ee7	-	0	City render settings, memory and costed flythrough examples.
 skills/blender/compositor-keying-masks.md	111	401c0decb9cd	bba3db548e54	1	Keying, roto and compositing a keyed subject.
+skills/blender/b4-daily-production-line.md	186	db961cd052c1	-	0	Sets out a template-and-variant line for making a short Blender film each day.
+skills/blender/city-render-cost.md	182	4e2491011ee7	-	0	Gives Cycles settings and costs a 15-second city flythrough on a rented GPU.

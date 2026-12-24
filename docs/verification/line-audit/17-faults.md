@@ -224,3 +224,15 @@
 - skills/colourist/library/h3/day-for-night.md
   lines 111 as read: brought to the rules on frames, real voices and
   likenesses, filming and music, or a plain error put right.
+
+## Read whole again after the repair branch was merged
+
+- skills/colourist/playbooks/version-and-hand-off.md
+  lines 47 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/community-manager/examples/engagement-log-rimal.md
+  lines 72 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/community-manager/examples/engagement-log-sahaab.md
+  lines 74 as read: brought to the settled rules, or a plain error put
+  right.

@@ -267,3 +267,20 @@ wrong in each goes to the lead in the report.
 - skills/video-production/continuity.md
   lines 118, 126 as read: brought to the rules on frames, real voices and
   likenesses, filming and music, or a plain error put right.
+
+## Read whole again after the repair branch was merged
+
+- skills/video-editing/performance-failures.md
+  lines 83, 88 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/video-editing/reframe-and-beat-cuts.md
+  lines 65 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/video-editing/structure.md
+  lines 61 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/video-editing/variants-and-sound-off.md
+  lines 9 as read: brought to the settled rules, or a plain error put right.
+- skills/video-production/capture-fundamentals.md
+  lines 169 as read: brought to the settled rules, or a plain error put
+  right.

@@ -305,3 +305,23 @@ skills/project-manager/library/worked-examples/sharjah-furniture-earned-value.md
   "Access comes from the client's Connect button and yes (the access checklist
   lists what is covered); never an invite or shared login."; 4gm Connect only,
   no invite or settings asked of the client.
+
+## Read whole again after the repair branch was merged
+
+- skills/project-manager/examples/maktab-website-launch.md
+  lines 6, 29, 50 as read: brought to the settled rules, or a plain error
+  put right.
+- skills/project-manager/examples/tamar-service-update.md
+  lines 4 as read: brought to the settled rules, or a plain error put right.
+- skills/project-manager/templates/service-update.md
+  lines 46 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/project-manager/templates/website-launch.md
+  lines 39 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/quality-reviewer/examples/disclosure-record-film.md
+  lines 69 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/quality-reviewer/examples/disclosure-record-voice.md
+  lines 27 as read: brought to the settled rules, or a plain error put
+  right.

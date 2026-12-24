@@ -76,7 +76,6 @@ skills/community-manager/playbooks/write-community-rules.md	140	9095b5174432	44a
 skills/community-manager/playbooks/write-reply-sets-and-holding-line.md	79	e379929ff955	bdf17b7c04b3	1	Writes every reply set and Arabic holding line before launch.
 skills/community-manager/sources.md	1364	792ea5b8b31b	-	0	Records every source, tier and what each one supports.
 skills/community-manager/templates/community-rules.md	106	b98fd97d6dda	-	6	Gives the fill-in shape of a client's community rules.
-skills/community-manager/templates/engagement-log.md	87	c3166f4790eb	aaf6f8beb68a	1	Gives the fill-in shape of the weekly engagement log.
 skills/community-manager/tools.md	117	86d043d97d7a	74108c378e60	1	Lists the connector, platform tools and their limits.
 skills/community-manager/uae.md	108	51e5e634a796	137a7568d587	1	Holds UAE language, manners, calendar and legal referral notes.
 skills/compliance/SKILL.md	247	f80420b2c75b	-	0	Routes a compliance task and states the stop-first principles.
@@ -119,3 +118,4 @@ skills/compliance/minors-capacity-and-age-rules.md	136	3ba193175c59	-	0	Sets age
 skills/compliance/music-and-broadcast-rights.md	148	2994db686312	-	0	Picks a cleared music route by where it is heard.
 skills/compliance/national-symbols-and-sacred-text.md	93	ed05fdd9ca35	edeb47fb1e05	1	Keeps flags, emblems, leaders and sacred text out of ads.
 skills/compliance/online-content-cybercrime.md	236	e7f29e9409b9	-	0	Sets comment removal, rumour and crisis rules for brand pages.
+skills/community-manager/templates/engagement-log.md	88	339dcb488ce1	-	0	Template for the community manager's shift and weekly engagement log.

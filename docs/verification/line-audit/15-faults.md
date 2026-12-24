@@ -567,3 +567,16 @@ Line numbers are those of the text as read.
 - skills/blender/playbook-product.md
   lines 12 as read: brought to the rules on frames, real voices and
   likenesses, filming and music, or a plain error put right.
+
+## Read whole again after the repair branch was merged
+
+- skills/blender/library/characters/playbook-char-crowd-mocap.md
+  lines 51, 75 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/blender/playbook-creator.md
+  lines 7 as read: brought to the settled rules, or a plain error put right.
+- skills/blender/playbook-live-action.md
+  lines 7 as read: brought to the settled rules, or a plain error put right.
+- skills/blender/playbook-product.md
+  lines 85 as read: brought to the settled rules, or a plain error put
+  right.

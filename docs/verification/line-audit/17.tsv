@@ -106,8 +106,6 @@ skills/community-manager/examples/conflicting-orders-night-delivery.md	41	d2ca37
 skills/community-manager/examples/copied-post-surge-zahra.md	46	ff3c8b776ae4	cc98eff411b2	0	Shows counting a surge by class.
 skills/community-manager/examples/cover-budget-hibr.md	46	499d8d7d7097	5eac64bd22d9	1	Shows splitting a few cover hours.
 skills/community-manager/examples/cover-hours-nadra-optics.md	60	01f683fe2a99	9830645de772	1	Shows counting contact hours and the gap.
-skills/community-manager/examples/engagement-log-rimal.md	94	1491376667a1	f926b7c15800	2	Shows a shop's weekly engagement log.
-skills/community-manager/examples/engagement-log-sahaab.md	99	ba49a29b5a97	87ac9c869af0	2	Shows a clinic's weekly engagement log.
 skills/community-manager/examples/incident-run-sheet-rihla.md	77	b5ef31580911	7590ae3a8e6a	1	Shows a minute-by-minute coach incident.
 skills/community-manager/examples/religion-error-post-nahla.md	69	13ca4012fc2e	11a9053db06d	1	Shows handling our own religious error.
 skills/community-manager/examples/replies-worked-tharwa.md	104	a5ea3702f8c3	69b72f9e7ff0	1	Shows replies for an advisory firm.
@@ -138,4 +136,6 @@ skills/community-manager/frameworks/patient-enquiries-and-privacy.md	110	29c3ab7
 skills/colourist/library/h3/chroma-and-illuminants.md	94	e3a2143508e0	-	0	Chroma subsampling, colour temperature, mired gaps and light quality scores.
 skills/colourist/library/h3/day-for-night.md	117	651c035b5c69	6b776f120b05	1	Day-for-night recipe and time-of-day grade shifts.
 skills/colourist/playbooks/prove-consistency.md	134	b6d37d516a4d	-	0	Proving grade consistency with sheet, readings and preference tests.
-skills/colourist/playbooks/version-and-hand-off.md	87	ecc326796b2f	-	0	Naming, versioning and handing off grade files, and what to re-review.
+skills/colourist/playbooks/version-and-hand-off.md	87	ecc326796b2f	cab3ae6db68b	1	Versions and hands off grade files and counts what to re-review.
+skills/community-manager/examples/engagement-log-rimal.md	95	eb780bba90a5	b49168de59e8	1	Example week of handled comments and escalations for a roastery.
+skills/community-manager/examples/engagement-log-sahaab.md	100	6f5d171206ba	dc872711db05	1	Worked engagement log for a fictional skin clinic week.

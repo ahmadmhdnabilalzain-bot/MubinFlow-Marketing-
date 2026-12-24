@@ -39,7 +39,6 @@ skills/compositor/frameworks/openexr-compression-and-metadata.md	159	60c8c852ff7
 skills/compositor/frameworks/owner-reply-in-arabic.md	93	e61502bbd586	-	0	both Arabic replies and English copy read
 skills/compositor/frameworks/perspective-scale-and-lens.md	130	d1c2a5880aa6	-	0	blur-disc worked case recomputed
 skills/compositor/frameworks/product-truth-and-honest-edits.md	134	3d1d47803b21	2c6f10c71237	1	offered a later shoot
-skills/compositor/frameworks/safe-areas-and-bands.md	67	6b99816e9c99	1239625c5d1d	1	safe-area pixel figures recomputed
 skills/compositor/frameworks/vendor-package-form.md	112	66746712c7f2	26271ba4b8dc	0	advice-only package form read
 skills/compositor/library/h5/ai-matting.md	104	d24282c273a6	-	0	model licences and choosing read
 skills/compositor/library/h5/index.md	63	210888d82396	-	0	unit H5 links read
@@ -89,14 +88,6 @@ skills/copywriter/examples/daleel-video-script.md	202	73fccbe2220e	91a81a56712c	
 skills/copywriter/examples/fragrance-test-rule.md	56	1bec37b9914c	1651cba43533	1	cost compared with the wrong figure
 skills/copywriter/examples/furniture-offer-vat.md	33	483fbddd8a45	0dd154e57214	0	price-base rerun, figures match
 skills/copywriter/examples/gym-promise-check.md	38	8b56b940bc20	-	0	promise check and new first screen read
-skills/compositor/SKILL.md	243	0471bafb7664	-	0	The compositor role: principles, limits, escalation and file router.
-skills/compositor/checklists/review-check.md	53	4ce45fdee760	-	0	Checklist for reviewing a composite.
-skills/compositor/examples/daleel-composite-pass.md	98	e95e525c3cf6	-	0	Worked composite pass for a home care film.
-skills/compositor/examples/rimal-composite-pass.md	109	df8c79926166	-	0	Worked composite pass for a coffee roaster film.
-skills/compositor/frameworks/enlargement-and-added-frames.md	89	22c1348952fa	-	0	What resize, model enlargement and added frames do, with checks.
-skills/compositor/frameworks/landmarks-and-the-dead.md	105	1a7f24d24e54	3939e47d696a	2	Declining landmark damage and likenesses of the dead.
-skills/compositor/frameworks/phone-and-encode-test.md	76	c5e1e10b39e7	-	0	Code-measured encode test and phone rendering check per platform.
-skills/compositor/frameworks/who-does-the-work.md	114	9c5dbc5f5e5f	-	0	Routing compositing tasks to bench, service or changed shot.
 skills/compositor/library/h5/camera-match.md	133	27e1ac1f02bd	-	0	Matching lens distortion, defocus, motion blur, shutter and haze.
 skills/compositor/library/h5/camera-solve-and-screens.md	100	42faf860deb9	33f23aa9f6b3	1	Camera solve, screen replacement and face tracking.
 skills/compositor/library/h5/clean-and-screen-job.md	57	026d50503d75	-	0	Playbook for clean plate, screen replacement and camera solve jobs.
@@ -105,24 +96,33 @@ skills/compositor/library/h5/element-library.md	93	9081c615812c	-	0	Haze, partic
 skills/compositor/library/h5/integration-match-job.md	60	6e743d83f10c	-	0	Playbook for lens and light integration of an element.
 skills/compositor/library/h5/matte-craft-2.md	124	064e496211df	-	0	Despill, core and edge mattes, roto and hard edges.
 skills/compositor/library/h5/matte-job.md	62	627ee0b868fa	cf0718237c3c	1	Playbook for a matte job from brief to hand-in.
-skills/compositor/library/h5/nakhil-screen-and-solve.md	93	0a4adbf2d2ef	-	0	Worked example: app screen replacement and 3D title.
-skills/compositor/library/h5/qamar-matte-and-clean.md	89	0ff9428d7ce0	-	0	Worked example of a model matte and clean plate.
 skills/compositor/library/h5/relight-with-depth.md	89	a299a0b8d7ed	-	0	Relighting with depth and normals, light wrap and spill.
-skills/compositor/library/h5/set-and-elements-job.md	57	fa6d2c4558fc	be1675d12b3f	1	Playbook for set, sky and element jobs.
 skills/compositor/library/h5/set-extension.md	92	8f1e7af1595b	-	0	Sky replacement, set extension and matte painting.
 skills/compositor/library/m9/alternatives-rejected.md	65	adbf9e96ccfd	-	0	How a composite pass records rejected routes.
 skills/compositor/library/m9/capture-to-comp.md	87	e8e81f4a338f	-	0	Photogrammetry and splats from capture to plate element.
 skills/compositor/library/m9/glow-bloom-flare.md	79	1ded64f06f66	-	0	Bloom, flare and glow from screens and signs.
-skills/compositor/playbooks/accept-returned-work.md	94	e6c7b76b4207	fcd2a30b90d9	1	How to check and accept or return work from a service or bench.
-skills/compositor/playbooks/brief-enlarge-and-repair.md	74	0bf6e9305a21	b7e0ecfbd21a	1	Enlargement and generated footage repair briefs.
-skills/compositor/playbooks/clean-up-and-remove.md	101	6192f157458c	-	0	Ladder of ways to remove something from a shot.
-skills/compositor/playbooks/cut-out-a-subject.md	93	d9928da07d6c	ae9ec48a7a87	1	Playbook for cutting a subject from its plate.
-skills/compositor/playbooks/deadline-clock.md	123	c472e8e13f17	0f0173c9642e	1	Planning a composite pass backward from air time.
-skills/compositor/playbooks/glass-caustics-and-hero-finish.md	143	158df2bb0bc9	3c94a16c3b72	1	Placing a real bottle or glass into a hero plate with caustics.
-skills/compositor/playbooks/graphics-over-film.md	95	afe75eee7016	-	0	Graphics married to moving picture, screen and scene space.
-skills/compositor/playbooks/open-the-job.md	95	39b42e3e225c	40be30ba5f06	1	Opening a compositing job and ordering the work.
-skills/compositor/playbooks/put-a-product-in-a-scene.md	107	922a25327bba	5f4dc9c2243d	1	Placing a real product photograph into a scene.
 skills/compositor/playbooks/relight-a-shot.md	93	a91bcabdc6ed	-	0	Basic relighting playbook and bench limits.
 skills/compositor/playbooks/repair-generated-faults.md	93	411ac008ea7a	38dfffd4651d	1	Repairing flicker, boiling, banding and other generated faults.
-skills/compositor/playbooks/track-and-attach.md	165	6bde7b999996	4d0c5d6070f2	3	Tracking and attaching elements, tolerances by size and track reports.
+skills/compositor/SKILL.md	243	0471bafb7664	cb6e4f7d4a1c	2	Defines the compositor role, limits, escalations and file router.
+skills/compositor/checklists/review-check.md	53	4ce45fdee760	-	0	Checklist for reviewing a composite shot.
+skills/compositor/examples/daleel-composite-pass.md	98	e95e525c3cf6	f977463a533b	2	Shows a worked composite pass for three shots of a fictional home-care film.
+skills/compositor/examples/rimal-composite-pass.md	109	df8c79926166	3c2bf8763ad3	4	Example composite pass placing a pack, removing a cup and fixing banding.
+skills/compositor/frameworks/enlargement-and-added-frames.md	89	22c1348952fa	3985e39b0cae	1	Explains resize, model enlargement and frame interpolation, and what we allow.
+skills/compositor/frameworks/landmarks-and-the-dead.md	102	3939e47d696a	-	0	Tests and declines damage to real landmarks and likenesses of the dead.
+skills/compositor/frameworks/phone-and-encode-test.md	76	c5e1e10b39e7	-	0	Gives a code and watching-note test of a composite after platform encode.
+skills/compositor/frameworks/safe-areas-and-bands.md	63	1239625c5d1d	-	0	Gives broadcast safe areas and social bands for compositing.
+skills/compositor/frameworks/who-does-the-work.md	114	9c5dbc5f5e5f	-	0	Routes each shot task to the bench, a service or a change of shot.
+skills/compositor/library/h5/nakhil-screen-and-solve.md	93	0a4adbf2d2ef	366efebc18b7	1	Worked example: app screen replacement and 3D title.
+skills/compositor/library/h5/qamar-matte-and-clean.md	91	de62bdcbde1b	f9a1431b70bb	4	Worked matte and clean-plate example for a cafe ad.
+skills/compositor/library/h5/set-and-elements-job.md	57	be1675d12b3f	-	0	Playbook for sky, set-extension and element jobs.
+skills/compositor/playbooks/accept-returned-work.md	95	fcd2a30b90d9	-	0	Checks returned composite work by measures and decides accept or return.
+skills/compositor/playbooks/brief-enlarge-and-repair.md	75	b7e0ecfbd21a	-	0	Briefs enlargement and generated-footage repair without upscalers.
+skills/compositor/playbooks/clean-up-and-remove.md	101	6192f157458c	-	0	Removes unwanted objects from a shot by the cheapest route.
+skills/compositor/playbooks/cut-out-a-subject.md	92	ae9ec48a7a87	-	0	Pulls and checks a matte to lift a subject from its plate.
+skills/compositor/playbooks/deadline-clock.md	123	0f0173c9642e	d6928fd528e3	1	Plans a compositing pass backward from air time.
+skills/compositor/playbooks/glass-caustics-and-hero-finish.md	143	3c94a16c3b72	-	0	Sets a photographed bottle into a plate with shadow, reflection and caustics.
+skills/compositor/playbooks/graphics-over-film.md	95	afe75eee7016	-	0	Places type and graphics over moving picture, on screen or in the scene.
+skills/compositor/playbooks/open-the-job.md	95	40be30ba5f06	ee1180bbf3c5	1	Triages a locked cut into a compositing work list.
+skills/compositor/playbooks/put-a-product-in-a-scene.md	108	5f4dc9c2243d	-	0	Playbook for placing a real product into a plate.
+skills/compositor/playbooks/track-and-attach.md	166	4d0c5d6070f2	-	0	Attaches elements to moving features and reports track error.
 skills/compositor/templates/composite-pass.md	76	76794142bbf8	-	0	Template for the composite-pass document.

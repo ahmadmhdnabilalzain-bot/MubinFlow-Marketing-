@@ -131,3 +131,18 @@
 - skills/film-editor/checklists/caption-check.md
   lines 19 as read: brought to the rules on frames, real voices and
   likenesses, filming and music, or a plain error put right.
+
+## Read whole again after the repair branch was merged
+
+- skills/ffmpeg/analysis-filters-detectors.md
+  lines 22, 61, 162 as read: brought to the settled rules, or a plain error
+  put right.
+- skills/ffmpeg/analysis-quality-metrics.md
+  lines 81, 108 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/ffmpeg/platform-handoff.md
+  lines 72 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/ffmpeg/reframing-social-ratios.md
+  lines 85 as read: brought to the settled rules, or a plain error put
+  right.

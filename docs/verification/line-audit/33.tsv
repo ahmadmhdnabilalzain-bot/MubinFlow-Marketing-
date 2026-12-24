@@ -32,33 +32,24 @@ skills/motion-design/compositing-basics.md	158	b54f277a8d26	-	0	Stack layers wit
 skills/motion-design/craft-faults-and-fixes.md	154	59705c24ed5a	e2d34799bfa9	2	Match a named craft fault to its fix
 skills/motion-design/craft-grid-and-timing.md	140	1a9466a71610	-	0	Set the grid, margins and timing before building
 skills/motion-design/craft-lines.md	214	db73cd1fbe2f	23e19ae3520d	1	Check a piece against numbered motion craft lines
-skills/motion-design/craft-plates-by-model.md	189	1e9476efe05c	-	0	prompt picture and film models for plates with empty zones
 skills/motion-design/depth-and-richness.md	179	4d0320588960	b070f09da473	2	Judge whether a frame has enough depth and tone
 skills/motion-design/device-frames.md	138	2832e1cd153f	d9fb2c100824	7	Show a client's screen capture inside a phone or laptop
 skills/motion-design/easing-and-springs.md	133	dc535f1f92b6	-	0	Choose a curve or spring and compute its progress
 skills/motion-design/end-cards.md	156	d0c1f3d92e8a	9907d6b5532d	1	Build a last card with time enough to read it
-skills/motion-design/faults-and-diagnosis.md	167	4a4bb6ddea67	ee58d5a79d09	1	Trace a fault seen in frames to its cause
 skills/motion-design/feedback-notes.md	138	4039deb5d459	-	2	Write review notes a maker can act on by timecode
 skills/motion-design/holds-and-ambient-motion.md	148	c533f62213da	fefcc7a483e0	2	Keep a held frame alive with one slow element
 skills/motion-design/ideas-then-builds.md	126	c7a57c631241	-	0	Find motion ideas first, then choose how to build each
 skills/motion-design/in-code.md	241	834a3b07d100	f31b70ae6ccb	1	Write scenes that render the same frame every time
-skills/motion-design/interface-animation.md	174	f48fc192d6e3	1c32b67cdf74	1	Animate a captured app screen, cursor and taps honestly
-skills/motion-design/keying-and-roto.md	177	c000d4b80d17	d09c6c57f6da	4	Cut a subject from its background and check edges
 skills/motion-design/kinetic-type.md	159	4f8ac0f2df55	b141788b7a82	4	Time animated words to speech, music or reading
 skills/motion-design/library/styles/depth-and-material.md	91	748003deb582	4b292e3d4785	2	Build a look with volume, liquid, glass or miniatures
 skills/motion-design/library/styles/drawn-and-paper.md	96	58fabac640d6	16f92536d2dd	5	Build a hand-drawn, paper or printed look
-skills/motion-design/library/styles/flat-and-line.md	96	9703b293a8af	-	0	Build a look from flat shapes and lines
 skills/motion-design/library/styles/index.md	56	c5e41d0b5e55	fd2dc8d39eda	1	Pick a visual style by the client's trade
 skills/motion-design/library/styles/information.md	54	6c1871803f6d	-	0	Build a look that teaches a part, figure or place
 skills/motion-design/library/styles/type-and-screen.md	122	b5499dd97a35	f01bf28aa1f3	1	Build a look led by words, screens or an era
 skills/motion-design/logo-reveals.md	135	92aa99dfe414	-	0	Animate a mark without breaking its brand rules
 skills/motion-design/measuring-a-render.md	207	d5419f558b25	-	0	Judge a render from scores and frames, not by watching
 skills/motion-design/method-arabic-and-gulf.md	180	4b5bb2d2d9e9	68e6d2872671	3	Adapt motion for Arabic reading direction and joined script
-skills/motion-design/method-routes-and-faults.md	175	7cc0c2bc8594	1025c043965b	4	Choose who makes each element and trace faults back
-skills/motion-design/method-type.md	210	98972eac99af	8ad7767ff986	1	Work out unit, rest frame and timing for animated words
 skills/motion-design/method.md	165	18e87e2b1262	-	0	Close five layers in order before polishing a piece
-skills/motion-design/motion-html-templates.md	192	c2358261ee3c	5e6fa72a3fe1	1	Choose a studio template or build the piece instead
-skills/motion-design/motion-judgement.md	185	d10a42c35c81	-	0	Decide the feeling first, then what may move
 skills/motion-design/motion-specification.md	181	b0b803be743b	a81fed549a85	18	Write every motion event as numbered rows with reasons
 skills/motion-design/principles-as-numbers.md	161	03b7dcffbdbe	1fb36805e882	1	Turn animation principles into frames, pixels and speed limits
 skills/motion-design/product-and-hook-frame.md	154	c847baf494f1	-	0	Show the real product large in the opening seconds
@@ -69,9 +60,18 @@ skills/motion-design/recipes.md	95	00c68e40feda	-	0	Pick a shot recipe by the jo
 skills/motion-design/reduced-motion-and-lottie-weight.md	130	83a9551dbe5d	-	0	Give a calm variant and keep animation files light
 skills/motion-design/repo-patterns.md	238	697808f12c62	df7ffc782ff9	1	Borrow public repository patterns for generated and scroll films
 skills/motion-design/restraint.md	161	6b4dd17c4a1a	-	0	Set a motion level and keep the rest still
-skills/motion-design/sample-patterns.md	140	498312b183d9	-	1	Avoid faults seen in sampled generated animation
-skills/motion-design/scoring-sheet.md	230	7591f9f9ce49	7ba57d4b94f3	1	Score motion work line by line with hard gates
 skills/motion-design/sources.md	1583	8e300d88732b	-	0	Look up the source behind each motion fact
 skills/motion-design/studied-motion.md	222	c6a3c83d4947	-	0	Learn from studied pages how restraint and proof move
 skills/motion-design/templates-and-systems.md	134	b0afadbca4f3	-	0	Make a reusable motion system with tokens and fields
 skills/motion-design/three-d-literacy.md	139	2d8a7931c60a	453270043f4d	1	Specify camera, light and material for a shot in depth
+skills/motion-design/craft-plates-by-model.md	195	03179d2905bb	-	0	Prompt patterns for plates and elements by model.
+skills/motion-design/faults-and-diagnosis.md	171	6f514a613be6	-	0	Diagnoses render faults from data and scores and gives fixes.
+skills/motion-design/interface-animation.md	179	8d4c75c72b30	ca463e622b00	1	Rules for animating app and site walkthroughs.
+skills/motion-design/keying-and-roto.md	184	dcf89cd1d151	-	0	Sets key, matte and roto targets and when to push back.
+skills/motion-design/library/styles/flat-and-line.md	100	663300c8ee86	7621d88d4d0c	2	Recipes for five flat, line and geometry motion styles.
+skills/motion-design/method-routes-and-faults.md	180	8edc8146b55e	-	0	Routes each motion element and traces faults to a cause layer.
+skills/motion-design/method-type.md	214	a6e203346dc7	-	0	Gives the reasoning for timing and laying out kinetic type.
+skills/motion-design/motion-html-templates.md	196	e9f758efe9c1	-	0	Says when to use the motion templates and how to read a render.
+skills/motion-design/motion-judgement.md	189	fd456c2f704d	-	0	Gives judgement rules for what should move and how.
+skills/motion-design/sample-patterns.md	144	5b409a8ccd55	-	0	Summarises patterns and faults seen in animation samples.
+skills/motion-design/scoring-sheet.md	234	465bfc01d856	2e7623fde14d	1	Twelve-line scoring sheet for motion work.

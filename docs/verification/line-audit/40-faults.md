@@ -577,3 +577,9 @@ One line a fault: file, line after mending, said, now, why.
 
 - `skills/social-media-manager/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+## Read whole again after the repair branch was merged
+
+- skills/social-media-manager/examples/social-report-daleel.md
+  lines 74 as read: brought to the settled rules, or a plain error put
+  right.

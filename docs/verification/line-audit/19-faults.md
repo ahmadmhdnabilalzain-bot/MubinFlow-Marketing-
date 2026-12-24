@@ -206,3 +206,30 @@ Files mended:
 - skills/compositor/playbooks/track-and-attach.md
   lines 14, 31, 113 as read: brought to the rules on frames, real voices and
   likenesses, filming and music, or a plain error put right.
+
+## Read whole again after the repair branch was merged
+
+- skills/compositor/SKILL.md
+  lines 173, 177 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/compositor/examples/daleel-composite-pass.md
+  lines 38, 48 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/compositor/examples/rimal-composite-pass.md
+  lines 8, 35, 46, 56 as read: brought to the settled rules, or a plain
+  error put right.
+- skills/compositor/frameworks/enlargement-and-added-frames.md
+  lines 36 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/compositor/library/h5/nakhil-screen-and-solve.md
+  lines 12 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/compositor/library/h5/qamar-matte-and-clean.md
+  lines 18, 44, 62, 64 as read: brought to the settled rules, or a plain
+  error put right.
+- skills/compositor/playbooks/deadline-clock.md
+  lines 70 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/compositor/playbooks/open-the-job.md
+  lines 73 as read: brought to the settled rules, or a plain error put
+  right.

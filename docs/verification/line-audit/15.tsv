@@ -98,13 +98,13 @@ skills/business-kit-designer/library/f2/finishes-reference.md	105	6e33d7b4a06d	0
 skills/business-kit-designer/library/f2/imposition.md	122	b220d5481843	ce21bd9db363	1	Fit items on press sheets and prepare imposable files
 skills/business-kit-designer/library/f2/index.md	57	cbcade3d0c11	-	0	Route print production questions to the right file
 skills/blender/engine-support.md	98	88d8a71bfdac	-	0	What the finishing engine builds, refuses and works around.
-skills/blender/judging-a-finish.md	136	44d33a3ee70b	-	0	How to review and score a finished Blender render.
-skills/blender/library/characters/character-lipsync.md	202	78d7d4c13288	32a9bcbebed8	2	Lip sync of invented characters to ElevenLabs voice, English and Arabic.
-skills/blender/library/characters/character-mocap-retarget.md	216	66758718984d	-	0	Motion capture, retargeting and cycles for invented characters.
-skills/blender/library/characters/playbook-char-crowd-mocap.md	88	db76718a2d10	aa0dd5c4938c	1	Captured motion and crowd scene playbook with worked example.
-skills/blender/playbook-3d-routes.md	142	b7cae3d97d90	-	0	Turntable, jewellery macro and tower reveal playbook.
-skills/blender/playbook-creator.md	100	52fb5f564992	0e4284e33147	1	Vertical creator-style film playbook with captions.
-skills/blender/playbook-live-action.md	124	26f34708d8f1	179522729d57	1	Playbook for finishing filmed brand films.
-skills/blender/playbook-product.md	117	26226a352517	b075125a01a2	1	Playbook for a product film with 3D, client or generated shots.
 skills/blender/tracking-and-stabilisation.md	101	fe81aa6b01b3	-	0	2D stabilising, point tracks and camera solves.
 skills/blender/vse-cutting.md	116	61b485e40a85	-	0	Building and retiming a timeline in Blender's Video Sequencer.
+skills/blender/judging-a-finish.md	136	44d33a3ee70b	-	0	Sets how a finished Blender render is reviewed against the quality bar.
+skills/blender/library/characters/character-lipsync.md	202	32a9bcbebed8	-	0	Makes an invented character speak an approved script in 3D or 2D.
+skills/blender/library/characters/character-mocap-retarget.md	216	66758718984d	-	0	Explains motion capture, retargeting and walk cycles for invented characters.
+skills/blender/library/characters/playbook-char-crowd-mocap.md	88	aa0dd5c4938c	cd937399a783	2	Captured motion and crowd scene playbook with worked example.
+skills/blender/playbook-3d-routes.md	142	b7cae3d97d90	-	0	Runs the three 3D templates: turntable, jewellery macro and tower reveal.
+skills/blender/playbook-creator.md	100	0e4284e33147	cc7bde7031f1	1	Vertical creator-style film playbook with captions.
+skills/blender/playbook-live-action.md	124	179522729d57	f9876f1096b5	1	Playbook for finishing filmed brand films.
+skills/blender/playbook-product.md	120	94dda8453d05	56a328372e64	1	Plans and assembles a product film from 3D, client footage or generated shots.

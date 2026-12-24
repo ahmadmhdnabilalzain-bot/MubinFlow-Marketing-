@@ -422,3 +422,12 @@ file `photosensitivity-and-contrast.md` line 38: said: "cent or more per
 - skills/sound-designer/tools.md
   lines 65 as read: brought to the rules on frames, real voices and
   likenesses, filming and music, or a plain error put right.
+
+## Read whole again after the repair branch was merged
+
+- skills/sound-designer/examples/sound-pass-rimal-film.md
+  lines 68, 70 as read: brought to the settled rules, or a plain error put
+  right.
+- skills/sound-designer/frameworks/music-bed-and-cut-to-beat.md
+  lines 5, 101, 130 as read: brought to the settled rules, or a plain error
+  put right.

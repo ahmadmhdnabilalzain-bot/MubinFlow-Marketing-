@@ -386,3 +386,9 @@ Each entry: file, line as read, what it said, what it says now, why.
 
 - `skills/copywriter/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+## Read whole again after the repair branch was merged
+
+- skills/copywriter/frameworks/ad-script-fields.md
+  lines 38 as read: brought to the settled rules, or a plain error put
+  right.
