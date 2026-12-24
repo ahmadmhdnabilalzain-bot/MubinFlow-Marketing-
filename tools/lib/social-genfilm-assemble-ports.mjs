@@ -4,6 +4,7 @@
 // faster-whisper words -> pysubs2 ASS -> burned in by ffmpeg, the film's
 // own sound copied). `o.words` replaces the transcription by a saved
 // word list (tests and offline proofs only). Run under tsx.
+import { FPS } from './social-genfilm-rules.mjs';
 import { chain, END_709 } from './rec709.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -66,7 +67,7 @@ export function assemblePorts(o = {}) {
     async cutTimes(file) {
       const ed = await import(new URL('packages/edit/src/beat-check.ts',
         root).href);
-      return (await ed.cutFrames(file, 30)).map((f) => f / 30);
+      return (await ed.cutFrames(file, FPS)).map((f) => f / FPS);
     },
     async captions({ source, start, lang, film, out, dir, id }) {
       const got = await wordsOf({ source, lang, o, dir });
