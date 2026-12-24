@@ -197,3 +197,15 @@ row shows 0 faults although it has these (mended).
   line 391; why: a guide must not name a tool an agent cannot run.
   Said: tools/sheets-seen.mjs
   Now: the sheet counter
+
+- skills/taste/great-visual.md:
+  said Arabic and English in one system without condition; now only where the
+  client chose both (5bf). Record: docs/verification/page-reading/reading-2.md.
+
+- skills/taste/library/logos/index.md:
+  no note that Arabic-mark studies apply only to the chosen language (5bf).
+  Record: docs/verification/page-reading/reading-2.md.
+
+- skills/taste/slop-picture-film.md:
+  asked for frames cut from a film; now written watch and measured figures
+  (4ox). Record: docs/verification/page-reading/reading-2.md.

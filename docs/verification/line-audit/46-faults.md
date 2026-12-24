@@ -186,3 +186,19 @@ Line numbers are those of the text as read.
   when the browser shapes it, then offered an MSDF atlas and
   troika-three-text for it. Now neither is used for Arabic. Why:
   scene-craft-techniques.md holds troika for Latin only.
+
+- skills/web-developer/library/floor/guidelines-consumer.md:
+  floor lines mended with tools/floor-guidelines.mjs --mend.
+  Record: docs/verification/page-reading/reading-2.md.
+
+- skills/web-developer/library/floor/guidelines-finance.md:
+  floor lines mended with tools/floor-guidelines.mjs --mend.
+  Record: docs/verification/page-reading/reading-2.md.
+
+- skills/web-developer/library/floor/guidelines-interiors-architecture.md:
+  floor lines mended with tools/floor-guidelines.mjs --mend.
+  Record: docs/verification/page-reading/reading-2.md.
+
+- skills/web-developer/library/floor/guidelines-software.md:
+  floor lines mended with tools/floor-guidelines.mjs --mend.
+  Record: docs/verification/page-reading/reading-2.md.

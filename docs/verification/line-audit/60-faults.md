@@ -39,3 +39,7 @@ One line a fault: file, line after mending, said, now, why.
 - skills/taste/library/sector-bars/tech-ai-saas.md line 56: said: with
   nothing holds the content; now: with nothing holding the content back;
   why: the check could not be read as a sentence.
+
+- skills/taste/library/sector-bars/gaming-sports-entertainment.md:
+  a brand loader at every budget; now the settled page-opening wording.
+  Record: docs/verification/page-reading/reading-2.md.
