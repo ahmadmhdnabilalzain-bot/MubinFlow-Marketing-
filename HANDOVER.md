@@ -100,7 +100,6 @@ To ask with the prices: what a social piece costs after its free round.
    `claude/w-walk-in`: the opening in live 3D with real screens; phone
    and the way back were mended at 12:51Z, final recording running. The
    lead looks at laptop and phone against the picked picture, then he
-   lead looks at laptop and phone against the picked picture, then he
    tries it, before anything more is built. The first version was sent
    back (metal, one folio, screens fill the glass, real product pages,
    smaller script); mending since 13:12Z. Its real frame rate cannot be
@@ -159,6 +158,25 @@ To ask with the prices: what a social piece costs after its free round.
 - NOT joined on purpose: `claude/w-measured-costs` (the repository is
   public; he is told the costs directly).
 - Each code unit gets an independent review (docs/briefs/w-review.md).
+
+## HE WAITS FOR ONE CONFIRMATION (24 December, 13:44Z)
+
+"confirm once all fixes that came from audit report are done, tested,
+green and merged". Tell him only when every line is on `main`:
+
+- [ ] order of rules in every agent's reading (`w-rule-order`)
+- [ ] examples and templates against the rules, 5bb first (same)
+- [ ] 4bq and 4br worded so 5by cannot be misread (same)
+- [ ] the page missing from the pool, linked from five (same)
+- [ ] every deliverable has a rubric that fits it (same)
+- [ ] no work waits for a person who is not there (`w-no-operator`)
+- [ ] claims stand on opened pages; connectors told truly
+      (`w-opened-sources`)
+- [ ] no price figure anywhere (`w-review-today`, `w-hunt-service`)
+- [ ] no refused rule offered as active: hunts joined, page reading
+      passed with its hidden faults found, line audit exits 0
+- [ ] pull request 69 green and merged
+- [ ] he has the second-supplier proposal and a fresh pool file
 
 ## Rules that are easy to break
 
