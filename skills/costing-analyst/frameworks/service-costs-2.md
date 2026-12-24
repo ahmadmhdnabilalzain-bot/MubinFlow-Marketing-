@@ -88,6 +88,11 @@ One-off, community (task: agent, model, runs x Fable unit; * is quality-gated):
   `log-and-measure`. [estimate]
 
 ## 6a. Website, per site, full scope (LEDGER 4ho)
+
+We never put a client's site on a host and keep no access after delivery
+(4qt, 4rz): the host configuration, its check and the live smoke test below
+are the 4ho worst-case record and overstate the cost.
+
 Scope: 5 content pages plus terms and privacy pages, each written well in
 the client's languages (costed as English and Arabic); two client rounds
 (4qr, no third); configuration; security;

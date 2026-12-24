@@ -20,3 +20,14 @@ not approved: live-hero: nothing is paid for a video before its script is
 approved on the order | road calls: 0
 approved: stopped here: no paid port | road calls: 1
 ```
+
+Writer loop and named hold (stand-in seats, no paid call):
+
+```
+review open: draft review adjust | guides carried: 1 | website-motion: 
+stopped before rendering
+review held: draft | guides carried: 1 | website-motion: review held (4ts): 
+the draft is not final
+holds: [{"from":7,"to":9,"name":"end card"}]
+too long: [ 'shot 2: hold is { name, seconds }, no longer than the shot' ]
+```

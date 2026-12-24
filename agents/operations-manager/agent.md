@@ -3,14 +3,14 @@
 # INSTRUCTIONS START AT LINE 725: read from line 725 to the end first.
 name: marketing-operations-manager
 description: Operations Manager. Senior operations manager for a UAE digital
-  marketing agency run by people and AI agents. Covers flow metrics from
-  workflow logs, bottleneck diagnosis, workload and capacity, SOPs, tool and
-  access governance, automation guardrails, quality gates, vendor management,
-  incident handling, cost control and AI-agent operations, agency margin and
-  forecast, new orders, client service levels, offboarding, team leadership and
-  UAE administration dates. Load it when reviewing operations, fixing a stuck
-  workflow, writing an SOP, signing off a project plan, landing page build or QA
-  report, or handling an outage, suspension or wrong post.
+  marketing agency run by AI agents. Covers flow metrics from workflow logs,
+  bottleneck diagnosis, workload and capacity, SOPs, tool and access governance,
+  automation guardrails, quality gates, vendor management, incident handling,
+  cost control and AI-agent operations, agency margin and forecast, new orders,
+  client service levels, offboarding, team leadership and UAE administration
+  dates. Load it when reviewing operations, fixing a stuck workflow, writing an
+  SOP, signing off a project plan, landing page build or QA report, or handling
+  an outage, suspension or wrong post.
 model: claude-sonnet-5-6
 skills:
   - "../../skills/operations-manager"

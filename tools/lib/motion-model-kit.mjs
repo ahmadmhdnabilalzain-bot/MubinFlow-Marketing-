@@ -10,6 +10,7 @@ import { register } from 'tsx/esm/api';
 import { gatedCommand, jobDir, writeCap } from './usage.mjs';
 import { withOrderFile } from './sector-bar-door.mjs';
 import { barAnswer, withSector } from './sector-bar-testkit.mjs';
+import { emptyReview } from './gen-loop-testkit.mjs';
 import { motionMaker } from './website-motion-maker.mjs';
 
 register();
@@ -41,12 +42,21 @@ function meshGlb(python) {
   return fs.readFileSync(out);
 }
 
+const small = (width, height, count) => ({ width, height, count });
+/** Small frame sets: the real ones take over an hour of CPU. */
+const SMALL = { quick: small(160, 90, 2), desk: small(160, 90, 3),
+  phone: small(90, 180, 2) };
+
 /** A render stood in: frames of a test card, as scene-kit reports them. */
 export async function fakeRender(spec, out) {
+  fs.mkdirSync(out, { recursive: true });
+  const { width, height } = spec.canvas;
+  const n = spec.camera.views[0].count;
   execFileSync('ffmpeg', ['-y', '-v', 'error', '-f', 'lavfi', '-i',
-    'testsrc=size=640x360:rate=1:duration=3', path.join(out, 'f%d.png')]);
-  return { manifest: { frames: [1, 2, 3].map((n) => ({
-    files: { beauty: `f${n}.png` } })) } };
+    `testsrc=size=${width}x${height}:rate=1:duration=${n}`,
+    path.join(out, 'f%d.png')]);
+  return { manifest: { frames: Array.from({ length: n }, (_, i) => ({
+    files: { beauty: `f${i + 1}.png` } })) } };
 }
 
 /** queue.fal.run and its file store, answering without a paid call. */
@@ -83,9 +93,13 @@ export async function dryRun(deps) {
   const loop = deps.ask;
   // the writer stands in behind the gate the real one goes through, so
   // a render can name the plan call that carried the pool (4tz)
-  const ask = async (c) => (/Write one scene spec/.test(c.task)
-    ? { text: JSON.stringify(scene), costUsd: 0.02 }
-    : gatedCommand({ provider: 'anthropic', model: c.model, query: c.task,
+  // the scene goes through the motion loop: a draft, then a review that
+  // passes it; the model road's calls go behind the real gate
+  const ofScene = (c) => (c.task.includes('Write one scene spec')
+    ? (c.carried && /"adjustments"/.test(c.system ?? '') ? emptyReview(c)
+      : { text: JSON.stringify(scene), costUsd: 0.02 }) : null);
+  const ask = async (c) => (await ofScene(c)) ?? (gatedCommand({
+    provider: 'anthropic', model: c.model, query: c.task,
       askStep: c.step, estimateUsd: 0.01 }, async (k) => {
       const said = await loop({ ...c, segments: [...String(c.carried)
         .matchAll(/## segment (\S+)/g)].map((m) => ({ id: m[1] })) });
@@ -101,7 +115,8 @@ export async function dryRun(deps) {
   try {
     // the flow runs every step inside its order file; so does this
     const r = await withOrderFile(ctx.file, () => motionMaker({ ...deps,
-      ask, jobsRoot: root, loopConfig: deps.config })(ctx));
+      ask, jobsRoot: root, loop: deps.config, loopConfig: deps.config,
+      motionSizes: SMALL })(ctx));
     // the built folder holds the step's three files
     const build = (made) => {
       const dir = temp();

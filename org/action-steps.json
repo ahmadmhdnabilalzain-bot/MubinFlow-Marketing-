@@ -147,6 +147,14 @@
    "artefact": "picture",
    "add": true,
    "actions": ["picture-place", "picture-product"]},
+  "film-prepare": {
+   "does": "make",
+   "artefact": "words",
+   "actions": ["film-prepare"]},
+  "scene": {
+   "does": "make",
+   "artefact": "scenes",
+   "actions": ["motion-script"]},
   "website-motion": {
    "does": "call",
    "artefact": "motion",

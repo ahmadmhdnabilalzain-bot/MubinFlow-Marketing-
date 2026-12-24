@@ -161,8 +161,8 @@ one corridor, one film), the catalogue. Never dropped to a plain page.
 - A museum workshop for children: one object that changes form through three
   scales, real photo beside it (ARTIS's idea).
 
-the languages the client chooses when asked (Arabic right to left where
-chosen); ticket prices in AED. [judgment]
+Every one takes the languages the client chooses when asked (Arabic right
+to left where chosen); ticket prices in AED. [judgment]
 
 ## How to build it
 

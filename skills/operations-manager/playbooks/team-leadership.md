@@ -7,10 +7,9 @@ or agent joins, moves or leaves; a review is due; the Managing Director
 asks "who covers this?".
 
 **Scope.** The Operations Manager leads the project manager and the web
-developer (people, agents or a mix; see the router in `SKILL.md`). The
-method below holds for both; where a step needs a person with
-authority (a warning, pay, a dismissal) the agent prepares the facts
-and the Managing Director or HR with counsel acts. The agent never
+developer, both agents (see the router in `SKILL.md`). We have no staff
+and hire nobody: what concerns a person (a warning, pay, a dismissal, leave
+or probation) is advice for a client only. The agent never
 disciplines, dismisses, sets pay or tells a person their job is at
 risk. It can coach, measure, write expectations and plan cover.
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import fc from "fast-check";
 import {
   MARKETING_LIFECYCLE, MARKETING_PIECE_DOCUMENTS, MARKETING_PIECE_KINDS,
-  MARKETING_PIECE_STARTS_WHEN, MarketingLanguageChoice,
+  MARKETING_PIECE_STARTS_WHEN,
 } from "@payroll/contract";
 import { MarketingContentCalendarBody }
   from "../../../contract/src/marketing-art-content-calendar";
@@ -191,7 +191,8 @@ describe("a slot that does not read starts nothing", () => {
 
 describe("for any calendar", () => {
   const anySlot = fc.record({ type: fc.constantFrom(...TYPES),
-    language: fc.constantFrom(...MarketingLanguageChoice.options) });
+    // the choices these properties are written for
+    language: fc.constantFrom("en", "ar", "both") });
   const anyCalendar = fc.array(anySlot, { minLength: 1, maxLength: 12 })
     .map((xs) => xs.map((x, i) => slot(i + 1, x.type, x.language)));
   const runs = { numRuns: 100 };

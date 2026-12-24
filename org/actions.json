@@ -217,6 +217,7 @@
     ["@motion/method.md"],
     ["@motion/holds-and-ambient-motion.md"],
     ["@motion/recipes-hook-product.md"],
+    ["@motion/film-titles.md"],
     ["@motion/library/styles/index.md"]
    ],
    "signals": ["\\b(motion[- ]graphics?|kinetic type|motion spec)"],
@@ -358,7 +359,8 @@
     ["@media/sound-and-music.md"],
     ["@sound/playbooks/music-for-the-piece.md"],
     ["@sound/frameworks/sound-prompt-patterns-by-model.md"],
-    ["@sound/playbooks/tie-sound-to-picture.md"]
+    ["@sound/playbooks/tie-sound-to-picture.md"],
+    ["@bench/makers/sound-elevenlabs.md"]
    ],
    "signals": ["\\b(music|sound effects?|sfx) (prompt|brief|bed)\\b"],
    "judgeGuides": [["@sound/checklists/sound-craft-review-bar.md"]]

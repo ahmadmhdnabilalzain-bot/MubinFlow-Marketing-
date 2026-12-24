@@ -1,19 +1,15 @@
-// The help widget and the assisted path on the client's pages
-// (LEDGER 4np). Planted faults, each seen failing then removed: the
-// widget taken out of the client layout; the `offers` rule in
-// `marketingOffersAssisted` always false; a complaint stored without
-// being held for a person; the password written into the job view.
+// The help widget on the client's pages (LEDGER 4np). Planted faults,
+// each seen failing then removed: the widget taken out of the client
+// layout; a complaint stored without being held for a person.
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { afterAll, beforeAll, describe, expect, it, vi } from "vitest";
 import { prerender } from "react-dom/static";
 import { marketingTicketsOf } from "@payroll/marketing/marketing";
-import { jobAct, jobOf } from "../src/server/data/mine-job";
 import { helpRaise } from "../src/server/data/help";
 import { servedArabic } from "../src/i18n/arabic-gate";
 import ar from "../src/messages/ar.json";
 import en from "../src/messages/en.json";
-import { payByEvent } from "./pay-by-event";
 import { CLIENT, jobWorld } from "./job-world";
 
 vi.mock("next/navigation", () => ({ usePathname: () => "/client/plan",
@@ -37,7 +33,6 @@ const files = (dir: string): string[] => readdirSync(dir).flatMap((n) => {
 });
 const ask = (o: Record<string, string>) => helpRaise(w.owner, CLIENT,
   form({ lang: "en", ...o }));
-const PASS = "Hunter2-Zebra!pass";
 
 describe("the help widget is on every client page", () => {
   const client = files(join(SRC, "app", "client"));
@@ -56,7 +51,7 @@ describe("the help widget is on every client page", () => {
       "../src/components/client/help-widget");
     const labels = { open: "Need help?", title: "Help", stuck: "I'm stuck",
       complaint: "Raise a complaint", words: "Words", send: "Send",
-      sent: "Sent", assisted: "More", failed: "No", card: "Card",
+      sent: "Sent", failed: "No", card: "Card",
       lang: "en" as const };
     const { prelude } = await prerender(HelpWidget({ labels }));
     const html = await new Response(prelude).text();
@@ -73,7 +68,6 @@ describe("a ticket is opened on the job with page, step and words", () => {
     async () => {
       const r = await ask({ kind: "complaint", words: "The logo is wrong",
         page: `/client/job/${w.job}` });
-      expect(r.ok && r.value.offers).toBeNull();
       const t = await marketingTicketsOf(w.kit.ports.store, CLIENT, w.job);
       expect(t).toHaveLength(1);
       expect(t[0]).toMatchObject({ kind: "complaint", heldForPerson: true,
@@ -84,27 +78,14 @@ describe("a ticket is opened on the job with page, step and words", () => {
       expect(inbox.ok && inbox.items.some((i) =>
         i.refersTo.includes((t[0] as { id: string }).id))).toBe(true);
     });
-  it("a stuck ticket before hosting does not offer the assisted path",
-    async () => {
-      const r = await ask({ kind: "stuck", words: "I cannot pay",
-        page: `/client/job/${w.job}` });
-      expect(r.ok && r.value.offers).toBeNull();
-      const v = await jobOf(w.owner, CLIENT, w.job);
-      expect(v.ok && v.value.paths.map((p) => p.id))
-        .toEqual(["grant", "guide"]);
-    });
-  it("a stuck ticket at the hosting step offers no login path (4rz)",
-    async () => {
-      await payByEvent(w.w, CLIENT, w.orderId);
-      await jobAct(w.owner, CLIENT, w.job, "saveHosting", form({
-        host: "godaddy", registrar: "GoDaddy", domain: "kestrel.example" }));
-      const r = await ask({ kind: "stuck", words: "I am lost here",
-        page: `/client/job/${w.job}` });
-      expect(r.ok && r.value.offers).toBeNull();
-      const v = await jobOf(w.owner, CLIENT, w.job);
-      if (!v.ok) throw new Error(v.message);
-      expect(v.value.paths.map((p) => p.id)).toEqual(["grant", "guide"]);
-    });
+  it("a stuck ticket is opened and not held for a person", async () => {
+    const r = await ask({ kind: "stuck", words: "I cannot pay",
+      page: "/client/plan" });
+    expect(r.ok).toBe(true);
+    const all = await w.kit.ports.store.list(CLIENT, "help-ticket");
+    expect(all.ok && all.records.map((x) => x.record)).toContainEqual(
+      expect.objectContaining({ kind: "stuck", heldForPerson: false }));
+  });
   it("a page outside the client's own is refused", async () => {
     const r = await ask({ kind: "stuck", words: "x", page: "/owner" });
     expect(r.ok).toBe(false);
@@ -114,29 +95,13 @@ describe("a ticket is opened on the job with page, step and words", () => {
   });
 });
 
-describe("no client password is asked, taken or stored (4rz)", () => {
-  it("no 4rz: a password sent to the job page is refused", async () => {
-    for (const act of ["keepLogin", "startAssisted", "sendCode"] as const) {
-      const r = await jobAct(w.owner, CLIENT, w.job, act,
-        form({ user: "baker@example.test", pass: PASS, code: "123456" }));
-      expect(r).toMatchObject({ ok: false, code: "withdrawn" });
-    }
-    const v = await jobOf(w.owner, CLIENT, w.job);
-    expect(JSON.stringify(v)).not.toContain(PASS);
-    const grants = await w.kit.ports.store.list(CLIENT, "job-grant");
-    expect(JSON.stringify(grants)).not.toContain("assisted-login");
-  });
-});
-
 describe("the Arabic of the new parts needs its record (LEDGER 4me)",
   () => {
     it("shows Arabic with a passing record, English without", () => {
       const g = servedArabic(ar, en) as typeof ar;
       expect(g.me.help).toEqual(ar.me.help);
-      expect(g.me.assisted).toEqual(ar.me.assisted);
       expect(ar.me.help.stuck).not.toBe(en.me.help.stuck);
       const none = servedArabic(ar, en, {}) as typeof ar;
       expect(none.me.help).toEqual(en.me.help);
-      expect(none.me.assisted).toEqual(en.me.assisted);
     });
   });

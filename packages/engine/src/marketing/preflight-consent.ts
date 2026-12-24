@@ -17,6 +17,7 @@ import type {
 
 const EM = "skills/compliance/electronic-marketing.md";
 const TDRA = "S35 TDRA FAQs (SMS window)";
+const CALLS = "Cabinet Resolution 56 of 2024, art 5(3)";
 const Channel = z.enum(["email", "sms", "whatsapp", "push", "call",
   "other"]);
 const Input = z.strictObject({
@@ -80,19 +81,22 @@ function basisHolds(f: z.infer<typeof Input>, hold: Hold): void {
     `The consent was given for ${given}, not for ${f.channel}.`);
 }
 
-/** SMS and WhatsApp promotion: the agency default 09:00 to 18:00, the
- * TDRA outer limit 07:00 to 21:00 only when the client confirmed the
- * wider window in writing (org/settled/uae.json). */
+/** Calls, SMS and WhatsApp promotion: the agency default 09:00 to
+ * 18:00; the TDRA outer limit 07:00 to 21:00 is open to messages only,
+ * and only when the client confirmed it in writing
+ * (org/settled/uae.json). */
 function sendWindow(f: z.infer<typeof Input>, hold: Hold): void {
-  if (f.channel !== "sms" && f.channel !== "whatsapp") return;
-  const [from, to] = f.widerWindowConfirmed
+  if (!["sms", "whatsapp", "call"].includes(f.channel)) return;
+  const call = f.channel === "call";
+  const [from, to] = f.widerWindowConfirmed && !call
     ? ["07:00", "21:00"] : ["09:00", "18:00"];
+  const source = call ? CALLS : TDRA;
   if (f.sendTime === undefined) {
-    hold("send-time-missing", "No send time is given for the message.",
-      TDRA);
+    hold("send-time-missing", call ? "No time is given for the call."
+      : "No send time is given for the message.", source);
   } else if (f.sendTime < from! || f.sendTime >= to!) hold(
     "outside-send-window", `${f.sendTime} is outside ${from} to ${to}.`,
-    TDRA);
+    source);
 }
 
 /** Checks a send against the list's basis and the channel's rules. */

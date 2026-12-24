@@ -65,7 +65,8 @@ export async function briefByChat(w: World, client: string,
     { say: "Photos, music or a voice?", sector: SECTOR },
     { say: "Anything else I should know?", social: {
       material: ["shop photos"], music: "calm", voiceover: { voice:
-        "female", language: "Arabic", dialect: "Emirati" } } },
+        "female", language: "Arabic", dialect:
+        "Modern Standard Arabic" } } },
     { say: `We deliver: ${LIST.join(", ")}. Shall I send?`,
       floor: FLOOR, brief: [{ heading: "The business",
         text: "A home bakery in Dubai." }], deliverables: LIST,
@@ -82,8 +83,8 @@ export async function briefByChat(w: World, client: string,
   const ref = `${client}/organic-social`;
   const st = await chat.start({ client, order, service: "organic-social" });
   const said = [];
-  for (const w2 of ["We bake cakes.", "Our own photos, calm music, an "
-    + "Emirati woman's voice. I like @flourandfig.", "Nothing else."]) {
+  for (const w2 of ["We bake cakes.", "Our own photos, calm music, a "
+    + "woman's voice in Arabic. I like @flourandfig.", "Nothing else."]) {
     said.push(await chat.reply(ref, w2));
   }
   return { st, said, answers: (await readSocialForm(rec, client, order))

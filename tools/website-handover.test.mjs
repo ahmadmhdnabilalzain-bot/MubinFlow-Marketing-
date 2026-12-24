@@ -23,3 +23,10 @@ test('our own site still goes on to its launch', () => {
   const own = client({ ownSite: true, hosting: { host: 'cloudflare' } });
   assert.equal(stateOf(own).step, 'launch');
 });
+
+test('before payment, no launch lies ahead of a client either', () => {
+  const at = stateOf({ orderId: 'D-1', brand: { kind: 'own' }, intake: {},
+    signed: ['client-brief'], records: [] });
+  assert.equal(at.step, 'brief-confirm');
+  assert.ok(!at.ahead.includes('launch'), at.ahead.join());
+});

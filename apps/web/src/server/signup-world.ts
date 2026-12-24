@@ -68,8 +68,8 @@ function payRefs(k: HostKit, env: NodeJS.ProcessEnv) {
     webhookRef: s.on ? p.vault.ref(s.webhookSecret) : undefined };
 }
 
-type Dialect = typeof import(
-  "../../../../packages/host-prod/src/social-dialect");
+type Holds = typeof import(
+  "../../../../packages/host-prod/src/checkout-holds");
 
 async function open(k: HostKit) {
   const env = process.env;
@@ -89,14 +89,15 @@ async function open(k: HostKit) {
   const prices = loadPriceTable(env.MARKETING_PRICES_FILE
     ?? path.join(process.cwd(), "..", "..", "packages", "signup",
       "texts", "prices.json"));
+  // the holds and the carry-forward are the host's own (5bf, 4un)
+  const holds = (await loadServer<Holds>(
+    "../../../../packages/host-prod/src/checkout-holds.ts"))
+    .checkoutHolds(k.ports.store, k.prod);
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
     supplier: SUPPLIER, texts, now,
     tiers: tiersOf(k, now), studyFee, prices,
     briefConfirmed: briefConfirmed(k), paymentsOn: () => paymentsOn(),
-    // 5bf: a dialect the client asked for holds the order, unpaid
-    readyToPay: async (c, o) => (await loadServer<Dialect>(
-      "../../../../packages/host-prod/src/social-dialect.ts"))
-      .socialDialectWait(k.ports.store, c, o) });
+    ...holds });
   // LEDGER 4rp: a verified payment puts a unit that starts the order
   // at once (the host's queue), so the concept run waits for no tick
   const onPaid = async (order: { client: string; id: string;

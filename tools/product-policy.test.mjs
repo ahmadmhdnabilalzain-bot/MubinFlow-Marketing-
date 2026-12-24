@@ -143,3 +143,17 @@ test('the real data is up to date', () => {
   const out = run(real, '--check');
   assert.equal(out.status, 0, out.stderr);
 });
+
+test('a screen with no gesture prints no "undefined"', () => {
+  const d = data();
+  d.product.screens.switch = { person: 'client', on: 1, off: 2,
+    default: 'on', level0: 'No plan.' };
+  const text = render(d).map(([, t]) => t).join('\n');
+  assert.doesNotMatch(text, /undefined/);
+});
+
+test('S11: no screen tells the client of a weekly update', () => {
+  const product = JSON.parse(fs.readFileSync(fileURLToPath(
+    new URL('../org/product.json', import.meta.url)), 'utf8'));
+  assert.doesNotMatch(JSON.stringify(product.screens), /weekly/i);
+});

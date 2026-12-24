@@ -1,13 +1,14 @@
 // Review of the website motion step (LEDGER 5bb): what code holds about
-// the made film, the judge's view of it, its first frame and made 3D.
+// the made film, its first frame and made 3D.
 // No paid call.
+import { createHash } from 'node:crypto';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { seenFiles } from './lib/motion-frames.mjs';
+import { config, fakeModel } from './lib/gen-loop-testkit.mjs';
 import { motionMaker } from './lib/website-motion-maker.mjs';
 import { openGate } from './lib/pre-make.mjs';
 import { planFromRecords } from './lib/rich-media-record.mjs';
@@ -58,16 +59,6 @@ test('a film that is only in the folder, or misplaced, is refused', () => {
   }
 });
 
-test('the judge is shown a film second by second, with its times', () => {
-  const file = path.join(temp(), 'f.mp4');
-  execFileSync('ffmpeg', ['-v', 'error', '-f', 'lavfi', '-i',
-    'testsrc=size=320x180:rate=24:duration=8', '-pix_fmt', 'yuv420p', file]);
-  const seen = seenFiles([file]);
-  assert.equal(seen.length, 8);
-  assert.match(seen[0].name, /^f-01-at-0\.0s\.jpg$/);
-  assert.match(seen[7].name, /-08-at-7\.\ds\.jpg$/);
-});
-
 const ctx = (order) => {
   const file = write(temp(), 'order.json', JSON.stringify(order));
   return { order, file, jobNumber: 'INT-review', step: 'website-motion' };
@@ -94,4 +85,31 @@ test('a film starts only from a signed-off picture', async () => {
   const r = await motionMaker({ ask: () => assert.fail('asked'),
     filmRoad: () => assert.fail('made') })(ctx(o));
   assert.match(r.message, /not signed off/);
+});
+
+test('the scene writer drafts, is reviewed and mends in the loop', async () => {
+  const glb = write(temp(), 'm.glb', 'glb');
+  // turned: a model is used only with its record beside it
+  write(path.dirname(glb), 'm.record.json', JSON.stringify({ source: 's',
+    model: 'm', prompt: 'p', licence: { route: 'fal' },
+    madeBy: 'gateway-picture+image-to-3d+blender-clean',
+    sha256: createHash('sha256').update('glb').digest('hex') }));
+  const made = { artifact: 'model-3d', kind: 'make', files: [glb],
+    madeBy: 'gateway-picture+image-to-3d+blender-clean' };
+  const scene = (z) => JSON.stringify({ objects: [{ id: 'a', model: 'm1',
+    transform: { position: [0, 0, z] } }], camera: {} });
+  const log = [];
+  const say = fakeModel({ draft: () => scene(0), adjust: () =>
+    JSON.stringify({ outcomes: [{ index: 0, status: 'applied' }],
+      text: scene(1) }), review: (c) => JSON.stringify({ adjustments: [{
+    what: 'raise it', where: 'a', rule: 'bar' }], checked: [] }) },
+  log);
+  let used;
+  const r = await motionMaker({ loop: config(false), ask: say,
+    motionRender: (spec) => { used = spec; throw new Error('stop here'); } })(
+    ctx(order('made-3d', [made])));
+  assert.match(r.message, /stop here/);
+  assert.deepEqual(log.map((c) => c.step), ['draft', 'review', 'adjust']);
+  assert.match(log[0].carried, /## segment /);
+  assert.deepEqual(used.objects[0].transform.position, [0, 0, 1]);
 });

@@ -25,21 +25,8 @@ export interface MarketingBrandKitPart {
     replayed: boolean }>;
 }
 
-/** One send to people who gave consent. */
-export type MarketingSendRequest = { key: string;
-  channel: "email" | "whatsapp"; campaign: string; audience: string[];
-  subject?: string; template?: string; body: string };
-
-/** Email and WhatsApp behind one door. The sender keeps the one-time
- * claim by `key`: a second call answers as the first, `replayed`. */
-export interface MarketingMessagePart {
-  send(client: string, request: MarketingSendRequest): R<{
-    sent: number; unknown: number; replayed: boolean }>;
-}
-
 /** The parts a host gives the tool host; unset ones are not connected. */
-export type MarketingToolParts = {
-  brandKit?: MarketingBrandKitPart; messages?: MarketingMessagePart };
+export type MarketingToolParts = { brandKit?: MarketingBrandKitPart };
 
 const none = () => marketingRefuse("not-connected" as const,
   "this part is not connected in this version");
@@ -47,10 +34,6 @@ const none = () => marketingRefuse("not-connected" as const,
 /** A brand kit part that is not connected. */
 export const marketingBrandKitOff = (): MarketingBrandKitPart =>
   ({ build: async () => none() });
-/** A sender that is not connected. */
-export const marketingMessagesOff = (): MarketingMessagePart =>
-  ({ send: async () => none() });
-
 /** A scripted kit: files named from the identity, once for a key. */
 export function marketingBrandKitScripted(): MarketingBrandKitPart & {
   calls: number } {
@@ -69,20 +52,6 @@ export function marketingBrandKitScripted(): MarketingBrandKitPart & {
       return marketingOk({ files: (had ?? files) as MarketingKitFile[],
         manifest: "manifest.json", checks: ["contrast", "clear-space"],
         replayed: had !== undefined });
-    } };
-  return part;
-}
-
-/** A scripted sender: records each request, once for a key. */
-export function marketingMessagesScripted(): MarketingMessagePart & {
-  log: MarketingSendRequest[] } {
-  const done = new Set<string>();
-  const part = { log: [] as MarketingSendRequest[],
-    send: async (client: string, r: MarketingSendRequest) => {
-      const id = `${client}/${r.key}`;
-      const replayed = done.has(id);
-      if (!replayed) { done.add(id); part.log.push(r); }
-      return marketingOk({ sent: r.audience.length, unknown: 0, replayed });
     } };
   return part;
 }

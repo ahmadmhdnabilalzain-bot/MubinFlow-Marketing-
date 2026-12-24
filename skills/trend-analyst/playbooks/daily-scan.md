@@ -41,7 +41,7 @@ When UAE or regional news breaks, read the news the same hour with the
 queries in the [social-listening](../../social-listening/SKILL.md) pack,
 file `arabic-news-monitoring`, and thresholds in `crisis-thresholds`.
 Run the [sensitivity screen](../frameworks/sensitivity-screen.md) first;
-a tragedy starts the hold-and-phone route there. Lists with a public
+a tragedy starts the hold route there. Lists with a public
 page (ad libraries by Page or domain) are read by the agent with
 `web_read` and recorded with the day. Lists with
 none (the TikTok Creative Center industry list, sounds for the

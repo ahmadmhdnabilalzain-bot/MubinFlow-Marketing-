@@ -61,8 +61,10 @@ you report each G id. Every item binds.
   lists transform, opacity, clip-path or a registered property.
 
 ### G28. Custom shaders and GPU effects
-- Do: liquid distortion, ripples, custom lighting or particles written
-  in GLSL through three (`ShaderMaterial`) or R3F; WebGPU only as an
+- Do: a shader may light, bend or grade a real picture, film or model
+  (a displacement over a photograph is fine). It never draws the liquid,
+  smoke, object or scene itself (5bc). Particles move over a real
+  picture, never form one. GLSL through three or R3F; WebGPU only as an
   upgrade over a WebGL path; every scene has its poster fallback (T5,
   fallbacks (`skills/web-developer/frameworks/scene-fallbacks-and-rtl.md`)).
 - Check: shader code compiles with no console error in the capture;

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"8bbf3270a7",
+   "hash":"f2a4a19eee",
    "tags":[
    "frameworks","playbooks","read","pages","sites","checklists","library",
    "build"
@@ -14,7 +14,7 @@
    [82,2,"Definition of done"],
    [91,2,"Escalate"],
    [103,2,"Acting alone (level 1: the client releases, LEDGER 4a)"],
-   [119,2,"Router"]
+   [118,2,"Router"]
   ]},
   {"file":
    "owner-terms.md",
@@ -1678,27 +1678,27 @@
   ]},
   {"file":
    "award-techniques.md",
-   "hash":"234077096a",
+   "hash":"ccf9b82ea9",
    "tags":[
    "done","scene","page","scroll","beat","judgment","text","frame"
   ],"sections":[
    [1,1,"Award-level techniques, with open tools and a test of d…"],
    [12,2,"1. The idea comes first"],
    [24,2,"2. Ways to use 3D, lightest first"],
-   [47,2,"3. Offline render, light delivery"],
-   [56,2,"4. Motion"],
-   [77,2,"4a. Open tools for the effects the sites use"],
-   [87,2,"5. Loading and performance"],
-   [108,2,"6. Type and layout"],
-   [118,2,"7. Interaction details"],
-   [126,2,"8. Sound"],
-   [135,2,"9. The phone version"],
-   [144,2,"10. What an Arabic version needs"],
-   [162,2,"11. Access and fallbacks"],
-   [172,2,"12. The beat table for a scroll film"],
-   [218,2,"13. Triage of a faulty generated clip"],
-   [253,2,"14. A lazy WebGL island in a Shopify theme"],
-   [279,2,"Choosing"]
+   [48,2,"3. Offline render, light delivery"],
+   [57,2,"4. Motion"],
+   [78,2,"4a. Open tools for the effects the sites use"],
+   [88,2,"5. Loading and performance"],
+   [109,2,"6. Type and layout"],
+   [119,2,"7. Interaction details"],
+   [127,2,"8. Sound"],
+   [136,2,"9. The phone version"],
+   [145,2,"10. What an Arabic version needs"],
+   [163,2,"11. Access and fallbacks"],
+   [173,2,"12. The beat table for a scroll film"],
+   [219,2,"13. Triage of a faulty generated clip"],
+   [254,2,"14. A lazy WebGL island in a Shopify theme"],
+   [280,2,"Choosing"]
   ]},
   {"file":
    "brand-and-art-direction.md",
@@ -2152,9 +2152,9 @@
   ]},
   {"file":
    "scene-craft-techniques.md",
-   "hash":"2669d882b1",
+   "hash":"7e8cf6f968",
    "tags":[
-   "pages","done","tool","scene","text","tier","canvas","reads"
+   "pages","done","tool","scene","text","canvas","tier","reads"
   ],"sections":[
    [1,1,"Live scene craft: the techniques behind award-level 3D …"],
    [9,2,"First, the failures to avoid"],
@@ -2261,7 +2261,7 @@
   ]},
   {"file":
    "studied-sites.md",
-   "hash":"f29675ccf2",
+   "hash":"3cd03edb27",
    "tags":[
    "open","first","studies","decisions","decide","hero","patterns",
    "sites"
@@ -2852,20 +2852,17 @@
   ]},
   {"file":
    "cap-gpgpu-assemble.md",
-   "hash":"a153ab43d4",
+   "hash":"9636681174",
    "tags":[
-   "picture","scroll","image","assemble","cells","left","page","read"
+   "picture","points","canvas","particles","real","recipe","capture",
+   "look"
   ],"sections":[
-   [1,1,"Assemble a lit picture from particles on scroll"],
+   [1,1,"Particles leaving a real picture"],
    [10,2,"Technique"],
-   [23,2,"Who uses it"],
-   [30,2,"Minimal code"],
-   [74,2,"Settings that matter"],
-   [94,2,"Phone version, reduced motion, poster"],
-   [103,2,"Pitfalls hit"],
-   [114,2,"Test"],
-   [121,2,"Failure it prevents"],
-   [126,2,"Sources"]
+   [20,2,"Settings that matter"],
+   [25,2,"Phone version, reduced motion, poster"],
+   [30,2,"Test"],
+   [35,2,"Failure it prevents"]
   ]},
   {"file":
    "cap-gpgpu-field.md",
@@ -2887,22 +2884,22 @@
   ]},
   {"file":
    "cap-gpgpu.md",
-   "hash":"8696c4923f",
+   "hash":"506d3600cd",
    "tags":[
-   "targets","points","noise","tier","seed","float","poster","high"
+   "targets","points","noise","tier","float","poster","seed","high"
   ],"sections":[
    [1,1,"GPU particles: FBO state, curl noise, morph targets"],
    [16,2,"Technique"],
    [28,2,"Who uses it"],
    [40,2,"Minimal code"],
-   [103,2,"Settings that matter"],
-   [125,2,"Tiers, DPR, pause"],
-   [136,2,"Phone version and low tier"],
-   [145,2,"Reduced motion and poster"],
-   [153,2,"Pitfalls hit"],
-   [165,2,"Test"],
-   [174,2,"Failure it prevents"],
-   [180,2,"Sources"]
+   [97,2,"Settings that matter"],
+   [119,2,"Tiers, DPR, pause"],
+   [130,2,"Phone version and low tier"],
+   [139,2,"Reduced motion and poster"],
+   [147,2,"Pitfalls hit"],
+   [159,2,"Test"],
+   [168,2,"Failure it prevents"],
+   [174,2,"Sources"]
   ]},
   {"file":
    "cap-imagery.md",
@@ -3012,26 +3009,26 @@
   ]},
   {"file":
    "cap-physics.md",
-   "hash":"d06a0aba13",
+   "hash":"d3e7d94628",
    "tags":[
-   "bodies","step","cards","pile","page","every","motion","pointer"
+   "bodies","step","cards","pile","pages","motion","every","pointer"
   ],"sections":[
    [1,1,"Physics and tactile interaction: Rapier pile, pointer f…"],
    [8,2,"Technique"],
-   [23,2,"Who uses it"],
-   [37,2,"Decision: main thread, not a worker"],
-   [51,2,"Minimal code"],
-   [84,2,"Pile you can throw"],
-   [112,2,"Pointer-repelled cluster"],
-   [133,2,"Magnetic buttons and custom cursor"],
-   [150,2,"Cards that fall into place"],
-   [171,2,"Weight without an engine (no physics library)"],
-   [205,2,"Settings that matter"],
-   [229,2,"Phone and low-tier versions"],
-   [247,2,"Pitfalls hit"],
-   [260,2,"Never-list check"],
-   [270,2,"Verify"],
-   [278,2,"Sources"]
+   [25,2,"Who uses it"],
+   [39,2,"Decision: main thread, not a worker"],
+   [53,2,"Minimal code"],
+   [86,2,"Pile you can throw"],
+   [114,2,"Pointer-repelled cluster"],
+   [135,2,"Magnetic buttons and custom cursor"],
+   [152,2,"Cards that fall into place"],
+   [173,2,"Weight without an engine (no physics library)"],
+   [207,2,"Settings that matter"],
+   [231,2,"Phone and low-tier versions"],
+   [249,2,"Pitfalls hit"],
+   [262,2,"Never-list check"],
+   [272,2,"Verify"],
+   [280,2,"Sources"]
   ]},
   {"file":
    "cap-scrollseq-webcodecs.md",
@@ -3051,42 +3048,42 @@
   ]},
   {"file":
    "cap-scrollseq.md",
-   "hash":"1a67d8f8cc",
+   "hash":"77d6556c91",
    "tags":[
-   "frame","frames","video","phone","avif","render","scroll","seeked"
+   "frames","frame","video","phone","avif","render","scroll","seeked"
   ],"sections":[
    [1,1,"Scroll sequence: pre-rendered frames or video under scr…"],
    [10,2,"Technique"],
    [18,2,"What the reference does [S39360][S39361]"],
    [31,2,"Pipeline"],
-   [54,2,"Runtime (code pattern)"],
-   [85,2,"Video variant"],
-   [109,2,"Numbers (lab, software rendering, 1440x900) [S39362]"],
-   [143,2,"Choosing"],
-   [153,2,"Text beats"],
-   [164,2,"Phone and reduced motion"],
-   [176,2,"Pitfalls we hit"],
-   [190,2,"Honest comparison with the reference"]
+   [59,2,"Runtime (code pattern)"],
+   [90,2,"Video variant"],
+   [114,2,"Numbers (lab, software rendering, 1440x900) [S39362]"],
+   [148,2,"Choosing"],
+   [158,2,"Text beats"],
+   [169,2,"Phone and reduced motion"],
+   [181,2,"Pitfalls we hit"],
+   [195,2,"Honest comparison with the reference"]
   ]},
   {"file":
    "cap-shaders.md",
-   "hash":"3cc09a8529",
+   "hash":"359d04ef99",
    "tags":[
-   "screen","fluid","phone","pointer","real","scroll","grain","pages"
+   "screen","fluid","phone","real","pointer","scroll","grain","pages"
   ],"sections":[
    [1,1,"Custom GLSL shaders: gradient, liquid, fluid, glass"],
    [5,2,"Technique"],
-   [17,2,"Who uses it"],
-   [25,2,"Shared frame (all four)"],
-   [48,2,"Hero backdrop: gradient field"],
-   [70,2,"Hover reveal and liquid transition"],
-   [92,2,"Cursor fluid"],
-   [123,2,"Glass over a real screen"],
-   [150,2,"Page chrome (all four)"],
-   [175,2,"Reduced motion, no GL, software GL"],
-   [186,2,"Pitfalls hit"],
-   [197,2,"Honest side by side"],
-   [229,2,"Sources"]
+   [19,2,"Who uses it"],
+   [27,2,"Shared frame (all four)"],
+   [50,2,"Hero backdrop: gradient field"],
+   [72,2,"Hover reveal and liquid transition"],
+   [94,2,"Cursor fluid"],
+   [128,2,"Glass over a real screen"],
+   [155,2,"Page chrome (all four)"],
+   [180,2,"Reduced motion, no GL, software GL"],
+   [191,2,"Pitfalls hit"],
+   [202,2,"Honest side by side"],
+   [234,2,"Sources"]
   ]},
   {"file":
    "cap-transitions-routers.md",
@@ -3170,7 +3167,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"c427e230ff",
+   "hash":"7e5cc13000",
    "tags":[
    "read","starter","page","scroll","hero","model","motion","type"
   ],"sections":[
@@ -4936,17 +4933,17 @@
   ]},
   {"file":
    "site-workspace.md",
-   "hash":"dd44864c7c",
+   "hash":"0bd80db746",
    "tags":[
-   "files","build","next","install","preview","answer","names","write"
+   "files","build","next","install","preview","answer","names","path"
   ],"sections":[
    [1,1,"siteworkspace: write, build and preview a site"],
    [15,2,"One call, one act"],
    [40,2,"What a workspace holds"],
    [56,2,"Install and build"],
    [69,2,"import: only for the page's own art"],
-   [81,2,"Films: the 8 MB cap"],
-   [89,2,"Refusals"]
+   [85,2,"Films: the 8 MB cap"],
+   [93,2,"Refusals"]
   ]},
   {"file":
    "web-capture.md",
@@ -5726,7 +5723,7 @@
   ]},
   {"file":
    "automated-ux-checks.md",
-   "hash":"0ee258f706",
+   "hash":"b146510441",
    "tags":[
    "checks","test","page","forms","links","path","change","live"
   ],"sections":[
@@ -5756,7 +5753,7 @@
   ]},
   {"file":
    "brief-to-build.md",
-   "hash":"6b26272141",
+   "hash":"12402271e0",
    "tags":[
    "pages","site","default","brand","hero","build","client","client's"
   ],"sections":[
@@ -5991,9 +5988,9 @@
   ]},
   {"file":
    "monitor-and-maintain.md",
-   "hash":"1018720374",
+   "hash":"d947310f2d",
    "tags":[
-   "alert","test","events","days","sites","judgment","cause","change"
+   "alert","test","events","sites","days","judgment","cause","change"
   ],"sections":[
    [1,1,"Playbook: monitor and maintain live sites"],
    [15,2,"Set up monitoring"],
@@ -6005,8 +6002,8 @@
    [140,2,"Sale-day comms plan"],
    [156,2,"Isolate a duplicate Purchase event"],
    [177,2,"Decision points"],
-   [189,2,"Failure modes"],
-   [195,2,"Effort"]
+   [188,2,"Failure modes"],
+   [194,2,"Effort"]
   ]},
   {"file":
    "no-code-and-cms-builds.md",
@@ -6082,22 +6079,22 @@
   ]},
   {"file":
    "scope-and-estimate.md",
-   "hash":"d4c8b55719",
+   "hash":"c8f5b09154",
    "tags":[
    "hours","page","work","client","price","content","order","base"
   ],"sections":[
    [1,1,"Playbook: scope, estimate and prioritise a web project"],
-   [44,2,"Steps"],
-   [69,2,"A sizing scale, in hours, a senior starts from"],
-   [86,2,"A flagship build calendar with a gate day"],
-   [123,2,"Contingency base and price against cost"],
-   [149,2,"The usual bottlenecks"],
-   [162,2,"Prioritise features (MVP vs later)"],
-   [168,2,"Extra work a client asks for"],
-   [176,2,"How this agent gets the result"],
-   [182,2,"Choosing"],
-   [198,2,"Failure modes"],
-   [205,2,"Worked example: Rimal Roastery"]
+   [45,2,"Steps"],
+   [70,2,"A sizing scale, in hours, a senior starts from"],
+   [87,2,"A flagship build calendar with a gate day"],
+   [124,2,"Contingency base and price against cost"],
+   [150,2,"The usual bottlenecks"],
+   [163,2,"Prioritise features (MVP vs later)"],
+   [169,2,"Extra work a client asks for"],
+   [177,2,"How this agent gets the result"],
+   [183,2,"Choosing"],
+   [199,2,"Failure modes"],
+   [206,2,"Worked example: Rimal Roastery"]
   ]},
   {"file":
    "shopify-store-setup.md",
@@ -6170,7 +6167,7 @@
   ]},
   {"file":
    "technical-seo-changes.md",
-   "hash":"4702670b01",
+   "hash":"8e8fd181a0",
    "tags":[
    "pages","canonicals","crawl","robots","redirects","change","staging",
    "links"
@@ -6288,9 +6285,9 @@
   ]},
   {"file":
    "wordpress-build-maintain.md",
-   "hash":"de3b232c47",
+   "hash":"e85a2a091e",
    "tags":[
-   "plugins","staging","core","host","page","site","theme","updates"
+   "plugins","staging","site","core","host","page","theme","updates"
   ],"sections":[
    [1,1,"Playbook: build and maintain on WordPress"],
    [12,2,"Versions to know"],
@@ -6316,9 +6313,9 @@
   ]},
   {"file":
    "landing-page-build.md",
-   "hash":"107a964f33",
+   "hash":"7689827d37",
    "tags":[
-   "yyyy-mm-dd","name","event","client","known","page","applicable",
+   "yyyy-mm-dd","name","client","event","known","page","applicable",
    "build"
   ],"sections":[
    [1,1,"Template: landing-page-build"],
@@ -6426,10 +6423,10 @@
  {"dir":"templates/cap-gpgpu-starter","files":[
   {"file":
    "README.md",
-   "hash":"ba23dc2d6c",
+   "hash":"84c3711075",
    "tags":[
-   "morph","points","poster","public","shapes","brand","cap-gpgpu",
-   "capture"
+   "points","poster","public","word","brand","cap-gpgpu","capture",
+   "colors"
   ],"sections":[
    [1,1,"Particle morph starter"]
   ]}
@@ -6471,9 +6468,9 @@
   ]},
   {"file":
    "README.md",
-   "hash":"5111366074",
+   "hash":"540c234a57",
    "tags":[
-   "frame","stills","webp","beats","ranges","scroll","avif","canvas"
+   "frame","stills","avif","phone","beats","desk","ranges","scroll"
   ],"sections":[
    [1,1,"Scroll sequence starter"]
   ]}

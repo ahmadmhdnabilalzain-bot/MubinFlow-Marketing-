@@ -2,7 +2,8 @@
 // the tight mark, favicon, app icon, share image, the two wordmarks on
 // one line box, the near-square stacked lockups in English and Arabic,
 // and the versioned manifest. All are code over the identity's own
-// shapes and shaped text: no picture model draws a letter.
+// shapes (the symbol's clean master included, 5be) and shaped text: no
+// picture model draws a letter.
 import './logo-tsx.mjs';
 import { sha } from './logo-ban-kit.mjs';
 

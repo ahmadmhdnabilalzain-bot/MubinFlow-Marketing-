@@ -125,3 +125,17 @@ test("a part-replaced entry with no stands or card keeps its rule", () => {
   assert.match(listed(r),
     /^- 5bb: six workers run and briefs stay short\. \(Replaced in part/m);
 });
+
+test("a quoted aside alone gives way to the card", () => {
+  const text = `${LEDGER}
+### 6aa. The first run (2026-12-11)
+
+The owner's words are in \`docs/x.md\`.
+- **Owner, also**: "let the expert decide"
+`;
+  const list = (o) => digestOf(text, ruleInputs(root(o)));
+  assert.match(list(), /^- 6aa:.*expert decide/m);
+  assert.match(list({ scope: { "6aa": "all" },
+    card: { "6aa": "The expert decides." } }),
+  /^- 6aa: The first run.*\| The expert decides\.$/m);
+});

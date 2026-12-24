@@ -13,6 +13,7 @@ import {
   type ServiceRecords,
 } from "@payroll/marketing-worker-service";
 import packages from "../../../org/packages.json";
+import { dialectTyped } from "../../../tools/lib/social-dialect.mjs";
 import { languagesOf, type Lang }
   from "../../../tools/lib/social-languages.mjs";
 import type { ProdHost } from "./build";
@@ -36,6 +37,8 @@ export type SocialForm = {
   answers: {
     /** Asked by the client; none means English alone (4yz). */
     languages?: Lang[];
+    /** An Arabic dialect asked for on the form (5bf, 4rh). */
+    dialect?: string;
     /** The client's own photos and material, by name. */
     material?: string[];
     music?: "none" | "no-lyrics" | "calm" | { other: string };
@@ -90,7 +93,9 @@ export type SocialFormInput = {
   /** Package 2: motion and cinematic reels of the 16 videos (4wn). */
   videoSplit?: { motion: number; cinematic: number };
   /** `["en"]` when left out; `["ar"]` or `["en", "ar"]` if asked. */
-  languages?: string[] };
+  languages?: string[];
+  /** An Arabic dialect for words on screen and captions, if any. */
+  dialect?: string };
 
 export type FormCheck =
   | { ok: true; form: SocialForm }
@@ -167,10 +172,15 @@ export function checkSocialForm(i: SocialFormInput,
         "languages");
     }
   }
+  if ((i.dialect?.trim().length ?? 0) > 40) {
+    return bad("bad-language", "name the dialect in a few words", "dialect");
+  }
+  const dialect = dialectTyped(i.dialect);
   return { ok: true, form: { platforms, goal: i.goal,
     package: i.package, ...(i.firstDay ? { firstDay: i.firstDay } : {}),
     ...(i.videoSplit ? { videoSplit: { ...i.videoSplit } } : {}),
-    answers: languages ? { languages } : {} } };
+    answers: { ...(languages ? { languages } : {}),
+      ...(dialect ? { dialect } : {}) } } };
 }
 
 /** Records that can file a key only when it is absent, in one step
@@ -229,9 +239,10 @@ export function socialChatPort(r: ServiceRecords): SocialChatPort {
       if (!f) return { ok: false, message: "the order's form is not "
         + "filed yet" };
       // the chat does not ask for them, so it never drops them
-      const { languages } = f.answers;
+      const { languages, dialect } = f.answers;
       await r.put(FORM_COLLECTION, `${c}/${o}`, { ...f, answers: {
-        ...(languages ? { languages } : {}), ...answers } });
+        ...(languages ? { languages } : {}),
+        ...(dialect ? { dialect } : {}), ...answers } });
       return { ok: true };
     },
   };

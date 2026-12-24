@@ -23,7 +23,7 @@ async function order(revise) {
       repair: async (_b, w) => w, revise },
     pictures: async () => { bought += 1;
       return { bytes: standInPng(), standIn: false }; },
-    briefOf: async () => ({ business: 'K', sector: 'bakery',
+    briefOf: async () => ({ languages: ['en'], business: 'K', sector: 'bakery',
       goals: 'orders', tone: 'warm' }) });
   const set = await seams.makeSet('c', 'o-resume', 1,
     '2026-12-21T08:00:00Z');

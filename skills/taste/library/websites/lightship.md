@@ -393,12 +393,12 @@ white-background render, with a spinner for a page change.
 - Preload every paint so a choice answers within 0.3 s; theirs did not.
 - Do not set body text in pale grey.
 
-Recipe: photographs or film of the product in use; one set of rendered
-or photographed states from one camera for each choice; a ring of views
-for the turn; a frame sequence for a mechanical move; a mark used as a
-mask; one accent; a price bar. The client supplies the product, its
-states and real photographs. A small client can do it with photographs,
-a two-state switch and pinned dots, and no 3D.
+Recipe: photographs or film of the product in use; one set of rendered or
+photographed states from one camera for each choice; a ring of views for the
+turn; a frame sequence for a mechanical move; a mark used as a mask; one
+accent; a price bar. The client supplies the product, its states and real
+photographs. A small client can do it with photographs, a short film or
+rendered turn (5bb), a two-state switch and pinned dots, without live 3D.
 
 ## Second look
 

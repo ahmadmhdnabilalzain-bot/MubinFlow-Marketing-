@@ -147,12 +147,7 @@ export const MARKETING_SERVICES = [
     id: "email-and-messaging",
     name: "Email and messaging",
     available: false,
-    artifacts: [
-      "assessment-lifecycle",
-      "lifecycle-map",
-      "email-campaign",
-      "lifecycle-report",
-    ],
+    artifacts: ["assessment-lifecycle", "lifecycle-map", "lifecycle-report"],
   },
   {
     id: "conversion",
@@ -203,6 +198,7 @@ export const MARKETING_SERVICES = [
       "agency-scorecard",
       "account-plan",
       "effectiveness-case",
+      "email-campaign",
     ],
   },
   {
@@ -550,7 +546,6 @@ export const MARKETING_SCREENS = {
     ],
     standing: [
       "released-content-calendar",
-      "approved-message-flow",
       "reply-rules",
       "budget-and-bid-limits",
       "budget-move-limits",
@@ -652,7 +647,7 @@ export const MARKETING_SCREENS = {
   },
   status: {
     person: "client",
-    gesture: "Read the weekly update on a paid order.",
+    gesture: "Read the written update on a paid order.",
     shows: ["service-update"],
   },
 } as const;

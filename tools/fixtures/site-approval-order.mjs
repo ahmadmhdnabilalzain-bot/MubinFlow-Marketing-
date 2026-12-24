@@ -46,7 +46,8 @@ export async function approvalOrder(client = 'demo-bakery') {
   fs.mkdirSync(path.join(home, 'docs'), { recursive: true });
   const file = path.join(home, 'order.json');
   const intake = path.join(home, 'intake.json');
-  fs.writeFileSync(intake, JSON.stringify({ floor: {} }));
+  fs.writeFileSync(intake, JSON.stringify({ floor: {
+    language: { value: 'English and Arabic' } } }));
   const order = { client, orderId: `${client}-site`, records: [],
     payments: [], signed: ['measurement-plan'], awaiting: [],
     names: { en: 'Demo Bakery', ar: '' },
