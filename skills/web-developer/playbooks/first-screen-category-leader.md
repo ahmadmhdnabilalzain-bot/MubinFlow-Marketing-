@@ -67,7 +67,9 @@ brand names are isolated runs (see [bilingual pages](bilingual-rtl-pages.md)).
 
 ## Coming soon, without weakening the hero
 
-The hero shows what the company makes and what is live. Products
+The hero shows what the company makes and what is live. Our own site
+shows live products only, no coming-soon ones (4ya). On a client's site,
+products
 that are not live yet sit in the suite row, with a status tag:
 1. Live products first, with a "Live" tag and a link to the product
    page.

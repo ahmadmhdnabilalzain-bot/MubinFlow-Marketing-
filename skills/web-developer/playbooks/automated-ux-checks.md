@@ -2,8 +2,9 @@
 
 Verified: 2026-12-16
 
-**Trigger**: a build is on staging, a live page changed, a weekly
-routine, or a client reports "something is wrong on mobile".
+**Trigger**: a build is on staging, our own site changed or its weekly
+routine, or a client reports "something is wrong on mobile" (an
+answer in the chat: no watch on their site after delivery, 4rz).
 **Inputs**: `landing-page-build` or the live URL list, `landing-page-spec`
 (the main action), `measurement-plan` (events to expect), and the
 latest `qa-report` to compare against.

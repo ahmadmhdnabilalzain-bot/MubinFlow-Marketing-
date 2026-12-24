@@ -28,7 +28,7 @@ access, so it enters the brief as its next version. No step asks for a later
 document. Assessments follow the services in scope once the client's budget is
 entered: none is made for a service not bought, and a proposal may name one only
 as an upsell, marked as such, from the services we sell (website, logo and brand
-kit, social content, search and AI search, paid ads with replies). Ask the
+kit, social content, SEO and GEO, paid ads with replies). Ask the
 client once for what blocks work, through the account manager's inbox item;
 assume the rest, label it.
 

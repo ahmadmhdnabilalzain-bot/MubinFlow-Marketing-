@@ -63,7 +63,8 @@ when they exist, `cro-audit`, `experiment-plan` (variants to hook),
 
 - **Spec asks for a feature outside budget** (video background, three
   chat tools): show the milliseconds it costs and ask the cro-specialist
-  to choose; default to dropping it.
+  to choose; keep the film and optimise it, and drop third-party extras
+  first (4xp).
 - **Client wants the landing page inside their WordPress site**: use
   a lightweight template or a custom page template; disable the theme's
   global scripts for that page where the plugin allows; measure.

@@ -30478,6 +30478,31 @@
    "kinds": "all"
   },
   {
+   "id": "L-5cc",
+   "source": {
+    "ledger": "5cc",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"but it looks extremely outaed. i saw it in the sub ",
+    "session and didnt like it all\""
+   ],
+   "applies": [
+    "3D",
+    "picture",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The folio is modelled in Blender and put beside the picked ",
+    "picture; a test refuses an opening shown without that ",
+    "comparison on file."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

@@ -9,7 +9,8 @@ the render order, "Critical path in four lines".
 **Trigger**: a field report shows a vital outside "good", a client
 complains of slowness (Sahaab's mobile site), or an ad page's bounce is high.
 **Inputs**: URL list, analytics, field data (Search Console, PageSpeed
-Insights), hosting access (`access-checklist`), the latest
+Insights), the client's host settings as they report them (we take no
+hosting access, 4qt), the latest
 `optimisation-plan` when it names pages to speed up, `cro-audit`
 when a page's conversion is the reason.
 **Output**: before and after measurements and a change list, in the

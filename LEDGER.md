@@ -5303,3 +5303,25 @@ The owner's words are in
   what the product is, who it is for, what it does and what to do next; it
   never ends on a bare screen or a short summary. This holds for every
   client's website, with every page or product an opening leads to.
+- **5cc** (2026-12-24) Owner, on the live 3D build of concept 1: "but it looks
+  extremely outaed. i saw it in the sub session and didnt like it all", and
+  "also i selected concept 1 already so what is going on now?" Rule: a pick is
+  final and is not opened again by anyone but him; what is built must be the
+  picture that was picked, piece by piece, and a build that falls short goes
+  back to the maker, never to him. For mubinflow.ae the folio is modelled,
+  lit and shown as in the picture of card-b-1 before he sees it again; his
+  later words on the screens (5bp, 5bs) and the product pages (5cb) stand.
+- **5cd** (2026-12-24) Owner, giving the movement of the opening himself
+  (the whole piece tilts a few degrees with the pointer, its middle nearer;
+  the outer leaves unfold on arrival on a spring; the leaf under the pointer
+  turns to face the visitor, grows a little and brightens while the others
+  dim), then: "why didnt the agent think of any of these?" Rule: a website
+  concept says what the opening does on arrival, as the pointer moves, on
+  hover and on press, with the phone's answer to each, and the build
+  receives that plan whole. On mubinflow.ae his three movements are built
+  before the walk in of 5bs.
+- **5ce** (2026-12-24) Owner, of the Marketing screen in the opening: "why
+  the screenshot from app looks very cheap. just a normal card with a
+  picture inside and its all about f&b." Rule: a product is shown by its
+  strongest real screen, one that would look well made to a stranger; and
+  our own examples come from several trades, never food alone.
