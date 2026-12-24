@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { rowProblems } from './lib/clean-pool-rows.mjs';
 import { outDir } from './lib/visit/client.mjs';
 import { keep, keepCommand, store } from './lib/visit/keep-cli.mjs';
 import { fetchKept } from './lib/visit/kept.mjs';
@@ -124,6 +125,25 @@ export async function keepSheets(site, lane, root = REPO,
   }
 }
 
+/** A machine that has just started may answer 404 for a short while:
+ * ask again for up to a minute, then fail. */
+async function patient(d, s, which, dir) {
+  const clock = d.clock ?? Date.now;
+  const sleep = d.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
+  const end = clock() + 60_000;
+  for (;;) {
+    try {
+      return await d.fetchKept(s, which, dir);
+    } catch (e) {
+      if (!/answered 404/.test(e.message)) throw e;
+      if (clock() >= end) {
+        throw new Error(`${e.message}, still after 60 s: ${which}`);
+      }
+      await sleep(5000);
+    }
+  }
+}
+
 /** Brings every listed sheet back, sha256 checked, on one machine. */
 export async function fetchSheets(site, lane, root = REPO,
   d = { store, fetchKept, stop: stopStore }) {
@@ -139,7 +159,7 @@ export async function fetchSheets(site, lane, root = REPO,
     const temp = outDir(`${lane}-sheets`);
     const got = [];
     for (const x of rows) {
-      const from = await d.fetchKept(s, `${STORE_SITE}/${x.stored}`, temp);
+      const from = await patient(d, s, `${STORE_SITE}/${x.stored}`, temp);
       if (sha256(from) !== x.sha256) {
         throw new Error(`${x.file}: sha256 differs from pictures.json`);
       }
@@ -160,8 +180,9 @@ const part = (text, n) => text.split(/^## /m)
 const dataRows = (text) => text.split('\n')
   .filter((l) => l.startsWith('|')).length - 2;
 
-/** What is wrong with one case; empty when nothing is. */
-export function caseProblems(text, sheetList = []) {
+/** What is wrong with one case; empty when nothing is. With the sheet
+ * plan, part 3's numbers and seconds are compared with it. */
+export function caseProblems(text, sheetList = [], spec) {
   const lines = text.replace(/\n$/, '').split('\n');
   const found = [];
   if (lines.length < 60 || lines.length > 130) {
@@ -184,6 +205,10 @@ export function caseProblems(text, sheetList = []) {
       found.push(`part 3 does not name ${s.file}`);
     }
   }
+  if (spec) {
+    found.push(...rowProblems(part(text, 3), spec)
+      .map((p) => `part 3: ${p}`));
+  }
   return found;
 }
 
@@ -193,9 +218,16 @@ export function check(root = REPO) {
     ? fs.readdirSync(dir).filter((f) => f.endsWith('.md')) : [];
   if (!cases.length) throw new Error('no cases to check');
   const all = readIndex(root);
-  return cases.flatMap((f) => caseProblems(
-    fs.readFileSync(path.join(dir, f), 'utf8'),
-    all[f.slice(0, -3)]?.sheets).map((p) => `${f}: ${p}`));
+  return cases.flatMap((f) => {
+    const site = f.slice(0, -3);
+    const plan = path.join(base(root), 'sheets', `${site}.json`);
+    const spec = fs.existsSync(plan)
+      ? JSON.parse(fs.readFileSync(plan, 'utf8')) : undefined;
+    const found = caseProblems(fs.readFileSync(path.join(dir, f), 'utf8'),
+      all[site]?.sheets, spec);
+    if (!spec) found.push('no sheet plan to compare part 3 with');
+    return found.map((p) => `${f}: ${p}`);
+  });
 }
 
 export async function main(argv, root = REPO) {

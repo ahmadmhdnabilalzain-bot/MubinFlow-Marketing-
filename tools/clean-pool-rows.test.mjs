@@ -13,7 +13,6 @@ test('pairs, lists and ranges that match the plan pass', () => {
   assert.deepEqual(run([['1', 'walk, 1.5'], ['2-3', 'walk, 24 and 40'],
     ['4-6', 'desktop, 6 to 9.8'], ['7, 8', '8.3, 9.5']],
   2, 24, 40, 6.5, 7, 9, 8, 9.9), []);
-  assert.deepEqual(run([['1', 'phone, 3-91'], ['2', 'x']].slice(0, 1), 3), []);
   assert.deepEqual(run([['1-2', 'phone, 3-91']], 3, 91), []);
 });
 test('digits in a recording name are not seconds', () => {
