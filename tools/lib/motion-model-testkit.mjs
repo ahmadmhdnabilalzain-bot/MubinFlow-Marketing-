@@ -43,10 +43,11 @@ function meshGlb(python) {
 }
 
 const small = (width, height, count) => ({ width, height, count });
-/** Small frame sets: the real ones take over an hour of CPU; not tiny,
- * or a soft shadow steps as hard as an edge between two pixels. */
-const SMALL = { quick: small(480, 270, 2), desk: small(480, 270, 3),
-  phone: { ...small(225, 450, 2), fit: 2 } };
+/** The frame set's own sizes and counts (frame-set.ts), as the build
+ * check reads them; only the quick look is small. Stand-in frames are flat,
+ * so they stay cheap. */
+const SIZED = { quick: small(480, 270, 2), desk: small(1920, 1080, 120),
+  phone: { ...small(450, 900, 60), fit: 2 } };
 
 /** A render stood in: a box clear of the frame's edges on a dark
  * ground, reported as scene-kit reports frames. */
@@ -100,7 +101,7 @@ export async function dryRun(deps) {
     // the flow runs every step inside its order file; so does this
     const r = await withOrderFile(ctx.file, () => motionMaker({ ...deps,
       ask, jobsRoot: root, loop: deps.config, loopConfig: deps.config,
-      motionSizes: SMALL })(ctx));
+      motionSizes: SIZED })(ctx));
     // the built folder holds the step's three files
     const build = (made) => {
       const dir = temp();

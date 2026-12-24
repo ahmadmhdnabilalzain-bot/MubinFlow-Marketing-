@@ -18,6 +18,8 @@ function seams(log) {
 }
 
 // turned (24 December): no draft is bought; one picture and one mesh
+const views = async () => [{ name: "f1.png", bytes: Buffer.from("v") }];
+
 test("sheet, review on Opus, adjusted, then one picture and mesh",
   async () => {
     const log = [];
@@ -27,7 +29,7 @@ test("sheet, review on Opus, adjusted, then one picture and mesh",
       c.carried).matchAll(/## segment (\S+)/g)].map((m) => ({
         id: m[1] })) });
     const r = await makeModel3d("a baby cot", "J-3d:1", {
-    service: "website", ...seams(log),
+    service: "website", ...seams(log), views,
       ask, config: config(false), premake: openGate() });
     assert.equal(r.held, false);
     assert.equal(r.record.status, "final");
@@ -47,7 +49,7 @@ test("held (4ts): nothing is bought, no model is final",
   async () => {
     const log = [];
     const r = await makeModel3d("a baby cot", "J-3d:2", {
-    service: "website", ...seams(log),
+    service: "website", ...seams(log), views,
       ask: async (c) => fakeModel()({ ...c, segments: [] }),
       config: config(true), premake: openGate() });
     assert.equal(r.held, true);
@@ -59,7 +61,8 @@ test("the pre-make pause refuses before any render call", async () => {
   const log = [];
   await assert.rejects(() => makeModel3d("a baby cot", "J-3d:3", {
     service: "website",
-    ...seams(log), ask: async (c) => fakeModel()({ ...c, segments: [] }),
+    ...seams(log), views,
+    ask: async (c) => fakeModel()({ ...c, segments: [] }),
     config: config(false),
     premake: { ...openGate(), visualMaking: { paused: true } } }),
   /paused/);

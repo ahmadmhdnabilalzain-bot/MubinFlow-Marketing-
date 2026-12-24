@@ -147,6 +147,18 @@ test('a cap holds no part back before launch; each is counted', async () => {
   assert.equal(pictures.length, count('picture'));
 });
 
+test('a take whose judge did not answer is judged again, not bought',
+  async () => {
+    const first = await make({ doors: { verdict: () => {
+      throw new Error('the judge timed out'); } } });
+    assert.match(first.r.error, /not judged: the judge timed out/);
+    const again = await make({ dir: first.dir });
+    assert.equal(first.count('shot') > 0, true);
+    assert.equal(again.count('verdict'), 1);
+    assert.ok(!again.log.some((l) => l.name === 'shot'
+      && /^test/.test(l.arg.shot)));
+  });
+
 test('what was made is not made again', async () => {
   const first = await make({ doors: { verdict: () => (
     { pass: false, judged: 'x' }) } });
