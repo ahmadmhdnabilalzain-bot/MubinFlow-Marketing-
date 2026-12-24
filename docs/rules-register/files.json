@@ -43715,7 +43715,7 @@
   },
   {
    "id": "packages/worker-service/src/logo-client.ts",
-   "rules": 2,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
     "// approve it, never for a regulated client; the delivery ",
@@ -44412,6 +44412,21 @@
    "evidence": [
     "packages/worker-service/tests/review-cap-social-pipe.test.ts",
     "packages/worker-service/tests/social-picture-pipe.test.ts"
+   ]
+  },
+  {
+   "id": "packages/worker-service/src/social-month.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** A stand-in never counts as made: it is neither shown ",
+    "nor told. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {

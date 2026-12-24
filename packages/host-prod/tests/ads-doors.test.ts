@@ -85,7 +85,7 @@ describe("an order without its form record", () => {
     expect(await records.get("ads-order", `${CLIENT}/${ORDER}`))
       .toBeUndefined();
     expect((await queuedMessages(records, CLIENT)).map((x) => x.key))
-      .toEqual([`ads/${ORDER}/no-form`, `ads/${ORDER}/paid`]);
+      .toEqual([`ads/${ORDER}/no-form`]);
   });
   it("nothing starts before payment: the order list is empty", async () => {
     const { ads } = await rig();
