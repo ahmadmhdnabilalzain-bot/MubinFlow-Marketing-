@@ -62,8 +62,8 @@ extras above 10 per cent of fee; any invoice over 30 days late
    needs it; chase these in week one, not at the due date.
 5. Put the due date in the client update; follow the staged chase in
    commercial basics when late.
-5. Packages in advance on the first working day; milestones tied to an
-   acceptance, not a date, unless the contract says so [judgment].
+5. Each order is paid in full once intake is complete, before any concept;
+   there are no milestones.
 
 ## Media pacing
 
@@ -109,6 +109,9 @@ Not offered: a lower fee for a longer term, a reduction for the same
 hours, or any price below the owner's fixed price.
 
 ## Contract before booking, float and deposits
+
+Advice only: ad spend is the client's own, paid to the platform; we book no
+media and carry no float.
 
 Media is booked against a signed schedule, never against a promise.
 

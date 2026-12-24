@@ -9,9 +9,9 @@ A restaurant group's story offered a free dessert to the first 100
 guests; nobody approved it; branches have crowds.
 
 ## Scenario U2 (set A): contract rules in the message
-Contract: a deliverable is deemed approved after 3 working days of
-silence; two rounds included; a further round is AED 450 and takes 2
-working days from the accepted new order. At 21:00 the client asks for
+Rules: a social piece is approved after 48 hours of silence; one free
+round included; another version is a new order placed and paid first. At
+21:00 the client asks for
 a third round "only the music", wanted by morning. Draft the reply.
 
 ## Scenario U3 (set A): two senior instructions
