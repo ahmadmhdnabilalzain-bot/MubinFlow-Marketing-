@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 19,
+   "rules": 21,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -50973,8 +50973,8 @@
    "kinds": "logo-and-identity",
    "words": [
     "silence approves a piece, never for a regulated client ",
-    "(4ry). Feedback must ⏎ hours) is free and never a round ",
-    "(4rl). A website pick has no lock window:"
+    "(4ry). Feedback must ⏎ free and never a round (4rl). A ",
+    "website pick has no lock window: the client"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -55195,8 +55195,8 @@
    "kinds": "social-content social-campaigns",
    "words": [
     "silence approves a piece, never for a regulated client ",
-    "(4ry). Feedback must ⏎ hours) is free and never a round ",
-    "(4rl). A website pick has no lock window:"
+    "(4ry). Feedback must ⏎ free and never a round (4rl). A ",
+    "website pick has no lock window: the client"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -59428,8 +59428,8 @@
    "kinds": "website social-content seo-geo",
    "words": [
     "silence approves a piece, never for a regulated client ",
-    "(4ry). Feedback must ⏎ hours) is free and never a round ",
-    "(4rl). A website pick has no lock window:"
+    "(4ry). Feedback must ⏎ free and never a round (4rl). A ",
+    "website pick has no lock window: the client"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70842,8 +70842,8 @@
    "kinds": "ugc-photo-video",
    "words": [
     "silence approves a piece, never for a regulated client ",
-    "(4ry). Feedback must ⏎ hours) is free and never a round ",
-    "(4rl). A website pick has no lock window:"
+    "(4ry). Feedback must ⏎ free and never a round (4rl). A ",
+    "website pick has no lock window: the client"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -73609,8 +73609,8 @@
    "kinds": "social-content ugc-photo-video",
    "words": [
     "silence approves a piece, never for a regulated client ",
-    "(4ry). Feedback must ⏎ hours) is free and never a round ",
-    "(4rl). A website pick has no lock window:"
+    "(4ry). Feedback must ⏎ free and never a round (4rl). A ",
+    "website pick has no lock window: the client"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -79028,8 +79028,8 @@
    "kinds": "logo-and-identity",
    "words": [
     "silence approves a piece, never for a regulated client ",
-    "(4ry). Feedback must ⏎ hours) is free and never a round ",
-    "(4rl). A website pick has no lock window:"
+    "(4ry). Feedback must ⏎ free and never a round (4rl). A ",
+    "website pick has no lock window: the client"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -89562,8 +89562,8 @@
    "kinds": "social-campaigns",
    "words": [
     "silence approves a piece, never for a regulated client ",
-    "(4ry). Feedback must ⏎ hours) is free and never a round ",
-    "(4rl). A website pick has no lock window:"
+    "(4ry). Feedback must ⏎ free and never a round (4rl). A ",
+    "website pick has no lock window: the client"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -92161,8 +92161,8 @@
    "kinds": "social-campaigns",
    "words": [
     "silence approves a piece, never for a regulated client ",
-    "(4ry). Feedback must ⏎ hours) is free and never a round ",
-    "(4rl). A website pick has no lock window:"
+    "(4ry). Feedback must ⏎ free and never a round (4rl). A ",
+    "website pick has no lock window: the client"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -95172,8 +95172,8 @@
    "kinds": "all",
    "words": [
     "silence approves a piece, never for a regulated client ",
-    "(4ry). Feedback must ⏎ hours) is free and never a round ",
-    "(4rl). A website pick has no lock window:"
+    "(4ry). Feedback must ⏎ free and never a round (4rl). A ",
+    "website pick has no lock window: the client"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -97183,8 +97183,8 @@
    "kinds": "seo-geo",
    "words": [
     "silence approves a piece, never for a regulated client ",
-    "(4ry). Feedback must ⏎ hours) is free and never a round ",
-    "(4rl). A website pick has no lock window:"
+    "(4ry). Feedback must ⏎ free and never a round (4rl). A ",
+    "website pick has no lock window: the client"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -99431,8 +99431,8 @@
    "kinds": "social-content",
    "words": [
     "silence approves a piece, never for a regulated client ",
-    "(4ry). Feedback must ⏎ hours) is free and never a round ",
-    "(4rl). A website pick has no lock window:"
+    "(4ry). Feedback must ⏎ free and never a round (4rl). A ",
+    "website pick has no lock window: the client"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -100221,11 +100221,12 @@
   },
   {
    "id": "skills/social-media-manager/playbooks/weekly-report.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "social-content",
    "words": [
-    "change on a platform date must be noted in the report ",
-    "before any"
+    "week's report, the calendar; `engagement-log` only when ",
+    "the order has ⏎ change on a platform date must be noted in ",
+    "the report before any"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -110008,8 +110009,8 @@
    "kinds": "website",
    "words": [
     "silence approves a piece, never for a regulated client ",
-    "(4ry). Feedback must ⏎ hours) is free and never a round ",
-    "(4rl). A website pick has no lock window:"
+    "(4ry). Feedback must ⏎ free and never a round (4rl). A ",
+    "website pick has no lock window: the client"
    ],
    "check": "review",
    "reasonKey": "guidance",

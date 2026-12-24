@@ -214997,8 +214997,152 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/client-onboarding/frameworks/platform-access-models.md",
-   "sha": "19d4db0411f3ea65",
+   "file": "docs/standards/product-policy-6.md",
+   "sha": "3f0acaa5cf638cb8",
+   "service": "website",
+   "segment": "rules",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "docs/standards/product-policy-7.md",
+   "sha": "3f97b54beca81411",
+   "service": "website",
+   "segment": "rules",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/business-kit-designer/owner-terms.md",
+   "sha": "5ec184e914bca222",
+   "service": "logo-and-identity",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/community-manager/owner-terms.md",
+   "sha": "5ec184e914bca222",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/copywriter/owner-terms.md",
+   "sha": "5ec184e914bca222",
    "service": "website",
    "segment": "craft",
    "date": "2026-12-24",
@@ -215007,13 +215151,13 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 1,
+    "5": 0,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -215021,20 +215165,56 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 1,
+    "5": 0,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "prefixChanged": []
   },
   {
-   "file": "skills/client-onboarding/frameworks/setup-google.md",
-   "sha": "28e4ca09421a7f6c",
+   "file": "skills/film-editor/owner-terms.md",
+   "sha": "5ec184e914bca222",
+   "service": "ugc-photo-video",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/generation-specialist/owner-terms.md",
+   "sha": "5ec184e914bca222",
    "service": "website",
    "segment": "craft",
    "date": "2026-12-24",
@@ -215043,13 +215223,13 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 1,
+    "5": 0,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -215057,20 +215237,164 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 1,
+    "5": 0,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "prefixChanged": []
   },
   {
-   "file": "skills/client-onboarding/frameworks/setup-search-console.md",
-   "sha": "e7fc7f693e477cc6",
+   "file": "skills/logo-designer/owner-terms.md",
+   "sha": "5ec184e914bca222",
+   "service": "logo-and-identity",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/performance-lead/owner-terms.md",
+   "sha": "5ec184e914bca222",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/ppc-specialist/owner-terms.md",
+   "sha": "5ec184e914bca222",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/quality-reviewer/owner-terms.md",
+   "sha": "3a24d4c24ab681bb",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/seo-specialist/owner-terms.md",
+   "sha": "5ec184e914bca222",
    "service": "seo-geo",
    "segment": "craft",
    "date": "2026-12-24",
@@ -215079,13 +215403,13 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 1,
+    "5": 0,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -215093,128 +215417,20 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 1,
+    "5": 0,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "prefixChanged": []
   },
   {
-   "file": "skills/costing-analyst/frameworks/pass-through-lines.md",
-   "sha": "2ccd6ca3fa53c668",
-   "service": "website",
-   "segment": "craft",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 1,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 2,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 1,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 2,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/graphic-designer/frameworks/product-interface.md",
-   "sha": "471f576382c97f8f",
-   "service": "website",
-   "segment": "craft",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 1,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 2,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 1,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 2,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/quality-reviewer/checklists/logo-sheet.md",
-   "sha": "8132c617db35bd0a",
-   "service": "website",
-   "segment": "review-bar",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 1,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 2,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 1,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 2,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/quality-reviewer/checklists/social-post-sheet.md",
-   "sha": "a8a0911331a913bd",
+   "file": "skills/social-media-manager/checklists/report-review.md",
+   "sha": "160986388d58f5b5",
    "service": "social-content",
    "segment": "review-bar",
    "date": "2026-12-24",
@@ -215223,13 +215439,13 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 1,
+    "5": 0,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -215237,22 +215453,202 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 1,
+    "5": 0,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "prefixChanged": []
   },
   {
-   "file": "skills/quality-reviewer/frameworks/website-standard.md",
-   "sha": "dcdbe9140f1b317b",
+   "file": "skills/social-media-manager/owner-terms.md",
+   "sha": "407dac62c8545c2a",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/social-media-manager/playbooks/weekly-report.md",
+   "sha": "9327a260c57a7dc4",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/social-media-manager/templates/social-report.md",
+   "sha": "9b9abb82ccc9ed3a",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/sound-designer/owner-terms.md",
+   "sha": "dfcb919c0c856a09",
    "service": "website",
-   "segment": "review-bar",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/web-developer/owner-terms.md",
+   "sha": "5ec184e914bca222",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/business-kit-designer/owner-terms.md",
+   "sha": "70357ee11de3da1e",
+   "service": "logo-and-identity",
+   "segment": "craft",
    "date": "2026-12-24",
    "before": {
     "1": 0,
@@ -215265,7 +215661,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -215279,14 +215675,86 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "prefixChanged": []
   },
   {
-   "file": "skills/video-production/software-demos.md",
-   "sha": "be2584bbd9c471a3",
+   "file": "skills/community-manager/owner-terms.md",
+   "sha": "70357ee11de3da1e",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/copywriter/owner-terms.md",
+   "sha": "70357ee11de3da1e",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/film-editor/owner-terms.md",
+   "sha": "70357ee11de3da1e",
    "service": "ugc-photo-video",
    "segment": "craft",
    "date": "2026-12-24",
@@ -215301,7 +215769,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -215315,50 +215783,14 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "prefixChanged": []
   },
   {
-   "file": "skills/web-developer/checklists/design-review.md",
-   "sha": "2ea61d8d1d0c1b4e",
-   "service": "website",
-   "segment": "review-bar",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 1,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 2,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 1,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 2,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/web-developer/playbooks/monitor-and-maintain.md",
-   "sha": "195a1624ec1ac2b5",
+   "file": "skills/generation-specialist/owner-terms.md",
+   "sha": "70357ee11de3da1e",
    "service": "website",
    "segment": "craft",
    "date": "2026-12-24",
@@ -215373,7 +215805,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -215387,7 +215819,295 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/logo-designer/owner-terms.md",
+   "sha": "70357ee11de3da1e",
+   "service": "logo-and-identity",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/performance-lead/owner-terms.md",
+   "sha": "70357ee11de3da1e",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/ppc-specialist/owner-terms.md",
+   "sha": "70357ee11de3da1e",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/quality-reviewer/owner-terms.md",
+   "sha": "c9004dbf2f6a6f06",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/seo-specialist/owner-terms.md",
+   "sha": "70357ee11de3da1e",
+   "service": "seo-geo",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/social-media-manager/owner-terms.md",
+   "sha": "fb84256ee047e49a",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/sound-designer/owner-terms.md",
+   "sha": "3163022472dddb7d",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/web-developer/owner-terms.md",
+   "sha": "70357ee11de3da1e",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
     "12": 0
    },
    "prefixChanged": []
@@ -215409,7 +216129,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -215423,17 +216143,10 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/account-manager/checklists/recommendation-checks.md",
@@ -215452,7 +216165,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -215466,17 +216179,10 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/account-manager/examples/agency-recommendation-rimal.md",
@@ -215495,7 +216201,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -215509,17 +216215,10 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/account-manager/playbooks/recommend-after-assessment.md",
@@ -215538,7 +216237,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -215552,17 +216251,10 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/account-manager/templates/agency-recommendation.md",
@@ -215581,7 +216273,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -215595,21 +216287,14 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/business-kit-designer/owner-terms.md",
-   "sha": "4f48913be602c84b",
+   "sha": "d3419dd8dd4d83c2",
    "service": "logo-and-identity",
    "segment": "craft",
    "date": "2026-12-24",
@@ -215624,7 +216309,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -215638,17 +216323,10 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/client-onboarding/SKILL.md",
@@ -215667,7 +216345,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -215681,17 +216359,10 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/client-onboarding/frameworks/plain-word-intake.md",
@@ -215710,7 +216381,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -215724,17 +216395,46 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/client-onboarding/frameworks/platform-access-models.md",
+   "sha": "19d4db0411f3ea65",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
   },
   {
    "file": "skills/client-onboarding/frameworks/scope-and-rounds.md",
@@ -215753,7 +216453,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -215767,17 +216467,82 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/client-onboarding/frameworks/setup-google.md",
+   "sha": "28e4ca09421a7f6c",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/client-onboarding/frameworks/setup-search-console.md",
+   "sha": "e7fc7f693e477cc6",
+   "service": "seo-geo",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
   },
   {
    "file": "skills/client-onboarding/playbooks/discovery-interview.md",
@@ -215796,7 +216561,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -215810,21 +216575,14 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/community-manager/owner-terms.md",
-   "sha": "4f48913be602c84b",
+   "sha": "d3419dd8dd4d83c2",
    "service": "social-campaigns",
    "segment": "studies",
    "date": "2026-12-24",
@@ -215839,7 +216597,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -215853,21 +216611,14 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/copywriter/owner-terms.md",
-   "sha": "4f48913be602c84b",
+   "sha": "d3419dd8dd4d83c2",
    "service": "website",
    "segment": "craft",
    "date": "2026-12-24",
@@ -215882,7 +216633,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -215896,17 +216647,10 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/costing-analyst/checklists/cost-sheet-checks.md",
@@ -215925,7 +216669,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -215939,17 +216683,46 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/costing-analyst/frameworks/pass-through-lines.md",
+   "sha": "2ccd6ca3fa53c668",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
   },
   {
    "file": "skills/costing-analyst/frameworks/price-rule.md",
@@ -215968,7 +216741,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -215982,21 +216755,14 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/film-editor/owner-terms.md",
-   "sha": "4f48913be602c84b",
+   "sha": "d3419dd8dd4d83c2",
    "service": "ugc-photo-video",
    "segment": "craft",
    "date": "2026-12-24",
@@ -216011,7 +216777,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -216025,21 +216791,14 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/generation-specialist/owner-terms.md",
-   "sha": "4f48913be602c84b",
+   "sha": "d3419dd8dd4d83c2",
    "service": "website",
    "segment": "craft",
    "date": "2026-12-24",
@@ -216054,7 +216813,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -216068,21 +216827,50 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/graphic-designer/frameworks/product-interface.md",
+   "sha": "471f576382c97f8f",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
   },
   {
    "file": "skills/logo-designer/owner-terms.md",
-   "sha": "4f48913be602c84b",
+   "sha": "d3419dd8dd4d83c2",
    "service": "logo-and-identity",
    "segment": "craft",
    "date": "2026-12-24",
@@ -216097,7 +216885,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -216111,17 +216899,10 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/managing-director/checklists/signoff-recommendation.md",
@@ -216140,7 +216921,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -216154,17 +216935,10 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file":
@@ -216184,7 +216958,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -216198,17 +216972,10 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/managing-director/frameworks/ai-agency-pricing.md",
@@ -216227,7 +216994,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -216241,17 +217008,10 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/managing-director/frameworks/liability-and-insurance.md",
@@ -216270,7 +217030,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -216284,17 +217044,10 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/managing-director/frameworks/pricing-models.md",
@@ -216313,7 +217066,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -216327,17 +217080,10 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/managing-director/frameworks/value-pricing-and-rises.md",
@@ -216356,7 +217102,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -216370,17 +217116,10 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/managing-director/playbooks/pricing-and-packaging.md",
@@ -216399,7 +217138,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -216413,17 +217152,10 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/operations-manager/checklists/review-recommendation.md",
@@ -216442,7 +217174,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -216456,21 +217188,14 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/performance-lead/owner-terms.md",
-   "sha": "4f48913be602c84b",
+   "sha": "d3419dd8dd4d83c2",
    "service": "social-campaigns",
    "segment": "craft",
    "date": "2026-12-24",
@@ -216485,7 +217210,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -216499,21 +217224,14 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/ppc-specialist/owner-terms.md",
-   "sha": "4f48913be602c84b",
+   "sha": "d3419dd8dd4d83c2",
    "service": "social-campaigns",
    "segment": "craft",
    "date": "2026-12-24",
@@ -216528,7 +217246,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -216542,21 +217260,14 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
-   "file": "skills/quality-reviewer/owner-terms.md",
-   "sha": "c5bc281fe87f0029",
+   "file": "skills/quality-reviewer/checklists/logo-sheet.md",
+   "sha": "8132c617db35bd0a",
    "service": "website",
    "segment": "review-bar",
    "date": "2026-12-24",
@@ -216571,7 +217282,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -216585,21 +217296,122 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/quality-reviewer/checklists/social-post-sheet.md",
+   "sha": "a8a0911331a913bd",
+   "service": "social-content",
+   "segment": "review-bar",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/quality-reviewer/frameworks/website-standard.md",
+   "sha": "dcdbe9140f1b317b",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/quality-reviewer/owner-terms.md",
+   "sha": "af55ffd42786ed90",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
   },
   {
    "file": "skills/seo-specialist/owner-terms.md",
-   "sha": "4f48913be602c84b",
+   "sha": "d3419dd8dd4d83c2",
    "service": "seo-geo",
    "segment": "craft",
    "date": "2026-12-24",
@@ -216614,7 +217426,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -216628,21 +217440,14 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/social-media-manager/owner-terms.md",
-   "sha": "724107588faa7713",
+   "sha": "c0883448c81fd88a",
    "service": "social-content",
    "segment": "craft",
    "date": "2026-12-24",
@@ -216657,7 +217462,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -216671,17 +217476,10 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/social-media-manager/playbooks/briefing-conduct.md",
@@ -216700,7 +217498,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -216714,17 +217512,10 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/social-media-manager/playbooks/monthly-calendar.md",
@@ -216743,7 +217534,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -216757,17 +217548,10 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/social-media-manager/playbooks/scheduling-service.md",
@@ -216786,7 +217570,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -216800,21 +217584,14 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   },
   {
    "file": "skills/sound-designer/owner-terms.md",
-   "sha": "039ebc4ad9a34222",
+   "sha": "6588339d2d84695b",
    "service": "website",
    "segment": "craft",
    "date": "2026-12-24",
@@ -216829,7 +217606,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -216843,21 +217620,86 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/video-production/software-demos.md",
+   "sha": "be2584bbd9c471a3",
+   "service": "ugc-photo-video",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/web-developer/checklists/design-review.md",
+   "sha": "2ea61d8d1d0c1b4e",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
   },
   {
    "file": "skills/web-developer/owner-terms.md",
-   "sha": "4f48913be602c84b",
+   "sha": "d3419dd8dd4d83c2",
    "service": "website",
    "segment": "craft",
    "date": "2026-12-24",
@@ -216872,7 +217714,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -216886,17 +217728,46 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/web-developer/playbooks/monitor-and-maintain.md",
+   "sha": "195a1624ec1ac2b5",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 1,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
   },
   {
    "file": "skills/zernio/pricing-and-cost.md",
@@ -216915,7 +217786,7 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -216929,17 +217800,10 @@
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 2,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": [
-    "website",
-    "logo-and-identity",
-    "social-content",
-    "seo-geo",
-    "social-campaigns",
-    "ugc-photo-video"
-   ]
+   "prefixChanged": []
   }
  ]
 }
