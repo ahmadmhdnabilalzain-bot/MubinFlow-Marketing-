@@ -1,0 +1,45 @@
+{
+ "site": "good-meat",
+ "sheets": [
+  {"name": "visit", "cols": 2, "width": 998, "stills": [
+   {"video": "good-meat-desktop.mp4", "t": 4},
+   {"video": "good-meat-desktop.mp4", "t": 12},
+   {"video": "good-meat-desktop.mp4", "t": 27},
+   {"video": "good-meat-desktop.mp4", "t": 33},
+   {"video": "good-meat-desktop.mp4", "t": 45},
+   {"video": "good-meat-desktop.mp4", "t": 57},
+   {"video": "good-meat-desktop.mp4", "t": 72},
+   {"video": "good-meat-desktop.mp4", "t": 177},
+   {"video": "good-meat-desktop.mp4", "t": 207},
+   {"video": "good-meat-desktop.mp4", "t": 262}
+  ]},
+  {"name": "motion", "cols": 3, "width": 664, "stills": [
+   {"video": "good-meat-desktop.mp4", "t": 19.4},
+   {"video": "good-meat-desktop.mp4", "t": 19.7},
+   {"video": "good-meat-desktop.mp4", "t": 20.0},
+   {"video": "good-meat-desktop.mp4", "t": 20.3},
+   {"video": "good-meat-desktop.mp4", "t": 20.6},
+   {"video": "good-meat-desktop.mp4", "t": 21.0},
+   {"video": "good-meat-desktop.mp4", "t": 172.6},
+   {"video": "good-meat-desktop.mp4", "t": 172.9},
+   {"video": "good-meat-desktop.mp4", "t": 173.2},
+   {"video": "good-meat-desktop.mp4", "t": 173.4},
+   {"video": "good-meat-desktop.mp4", "t": 173.7},
+   {"video": "good-meat-desktop.mp4", "t": 174.3},
+   {"video": "good-meat-desktop.mp4", "t": 202},
+   {"video": "good-meat-desktop.mp4", "t": 204},
+   {"video": "good-meat-desktop.mp4", "t": 205.5},
+   {"video": "good-meat-desktop.mp4", "t": 207},
+   {"video": "good-meat-desktop.mp4", "t": 208.5},
+   {"video": "good-meat-desktop.mp4", "t": 210.5}
+  ]},
+  {"name": "phone", "cols": 3, "width": 520, "stills": [
+   {"video": "good-meat-phone.mp4", "t": 4},
+   {"video": "good-meat-phone.mp4", "t": 20},
+   {"video": "good-meat-phone.mp4", "t": 36},
+   {"video": "good-meat-phone.mp4", "t": 39},
+   {"video": "good-meat-phone.mp4", "t": 45},
+   {"video": "good-meat-phone.mp4", "t": 47}
+  ]}
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "site": "artis-milky-way",
+ "sheets": [
+  {"name": "visit", "cols": 2, "width": 998, "stills": [
+   {"video": "artis-milky-way-desktop.mp4", "t": 10},
+   {"video": "artis-milky-way-desktop.mp4", "t": 152},
+   {"video": "artis-milky-way-desktop.mp4", "t": 164},
+   {"video": "artis-milky-way-desktop.mp4", "t": 196},
+   {"video": "artis-milky-way-desktop.mp4", "t": 228},
+   {"video": "artis-milky-way-desktop.mp4", "t": 252},
+   {"video": "artis-milky-way-desktop.mp4", "t": 276},
+   {"video": "artis-milky-way-desktop.mp4", "t": 300},
+   {"video": "artis-milky-way-desktop.mp4", "t": 308},
+   {"video": "artis-milky-way-desktop.mp4", "t": 364},
+   {"video": "artis-milky-way-desktop.mp4", "t": 393},
+   {"video": "artis-milky-way-desktop.mp4", "t": 428}
+  ]},
+  {"name": "motion", "cols": 3, "width": 664, "stills": [
+   {"video": "artis-milky-way-desktop.mp4", "t": 169.5},
+   {"video": "artis-milky-way-desktop.mp4", "t": 171.25},
+   {"video": "artis-milky-way-desktop.mp4", "t": 172.25},
+   {"video": "artis-milky-way-desktop.mp4", "t": 173.25},
+   {"video": "artis-milky-way-desktop.mp4", "t": 174.25},
+   {"video": "artis-milky-way-desktop.mp4", "t": 175.5},
+   {"video": "artis-milky-way-desktop.mp4", "t": 243.5},
+   {"video": "artis-milky-way-desktop.mp4", "t": 244.25},
+   {"video": "artis-milky-way-desktop.mp4", "t": 244.75},
+   {"video": "artis-milky-way-desktop.mp4", "t": 245.0},
+   {"video": "artis-milky-way-desktop.mp4", "t": 245.25},
+   {"video": "artis-milky-way-desktop.mp4", "t": 246},
+   {"video": "artis-milky-way-desktop.mp4", "t": 390.2},
+   {"video": "artis-milky-way-desktop.mp4", "t": 390.6},
+   {"video": "artis-milky-way-desktop.mp4", "t": 390.8},
+   {"video": "artis-milky-way-desktop.mp4", "t": 391.0},
+   {"video": "artis-milky-way-desktop.mp4", "t": 391.3},
+   {"video": "artis-milky-way-desktop.mp4", "t": 392}
+  ]},
+  {"name": "phone", "cols": 3, "width": 520, "stills": [
+   {"video": "artis-milky-way-phone.mp4", "t": 4},
+   {"video": "artis-milky-way-phone.mp4", "t": 36},
+   {"video": "artis-milky-way-phone.mp4", "t": 46},
+   {"video": "artis-milky-way-phone.mp4", "t": 59},
+   {"video": "artis-milky-way-phone.mp4", "t": 73}
+  ]}
+ ]
+}
