@@ -156,7 +156,7 @@
     "packages"
    ],
    "block": {
-    "file": "tools/lib/period-model-scan.mjs",
+    "file": "tools/period-model-scan.mjs",
     "fn": "hits"
    },
    "attempt": {
