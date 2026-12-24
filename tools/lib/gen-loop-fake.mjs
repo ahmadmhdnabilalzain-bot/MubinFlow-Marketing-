@@ -7,9 +7,6 @@ import { readFileSync } from "node:fs";
 import { EventEmitter } from "node:events";
 import { PassThrough } from "node:stream";
 
-const FULL = { sonnet: "claude-sonnet-5-6", opus: "claude-opus-5-6",
-  haiku: "claude-haiku-5-5" };
-
 export function stepOf(system) {
   if (/Review (against the same segments|this reply)/.test(system)) {
     return "review";
@@ -46,7 +43,7 @@ export function fakeClaude(log) {
     p.stdin.on("data", (d) => (task += d));
     p.stdin.on("end", () => {
       const alias = args[args.indexOf("--model") + 1];
-      const model = FULL[alias];
+      const model = alias;
       const at = args.indexOf("--system-prompt");
       const file = args.indexOf("--system-prompt-file");
       const sys = file >= 0 ? readFileSync(args[file + 1], "utf8")

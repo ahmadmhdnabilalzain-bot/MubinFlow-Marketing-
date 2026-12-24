@@ -26,7 +26,7 @@ export const costLine = (kind, usd, expected = EXPECTED[kind]) => ({
 
 function plainRun(system, task) {
   return new Promise((resolve, reject) => {
-    const p = spawnClaude(["-p", "--model", "sonnet", "--output-format",
+    const p = spawnClaude(["-p", "--model", MODEL, "--output-format",
       "json", "--tools", "", "--no-session-persistence",
       "--system-prompt", system]);
     let out = ""; let err = "";

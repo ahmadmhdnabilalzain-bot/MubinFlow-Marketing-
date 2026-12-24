@@ -44,12 +44,14 @@ const run = (args) => new Promise((resolve, reject) => {
 
 test('a prompt over the argument limit reaches the command in a file',
   async () => {
-    const r = await run(['-p', '--system-prompt', BIG]);
+    const r = await run(['-p', '--model', 'claude-sonnet-5-6',
+      '--system-prompt', BIG]);
     assert.deepEqual({ via: r.via, n: r.n }, { via: 'file', n: 400_000 });
   });
 
 test('a small prompt stays an argument', async () => {
-  const r = await run(['-p', '--system-prompt', 'short']);
+  const r = await run(['-p', '--model', 'claude-sonnet-5-6',
+    '--system-prompt', 'short']);
   assert.deepEqual({ via: r.via, n: r.n }, { via: 'arg', n: 5 });
 });
 
@@ -71,7 +73,8 @@ test('the file is removed once the call ends', async () => {
     seen.push(args[args.indexOf('--system-prompt-file') + 1]);
     return { on: (e, f) => { if (e === 'close') setImmediate(f); } };
   };
-  spawnClaude(['-p', '--system-prompt', BIG], {}, fake);
+  spawnClaude(['-p', '--model', 'claude-sonnet-5-6',
+    '--system-prompt', BIG], {}, fake);
   await new Promise((r) => setTimeout(r, 20));
   assert.ok(seen[0] && !fs.existsSync(seen[0]));
 });

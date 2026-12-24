@@ -52,7 +52,7 @@ const say = (s = '') => { lines.push(s); console.log(s); };
 
 const { sdkSession, doorSession, runnerSocialAgents } = await import(
   '../packages/runner/src/index.ts');
-const model = 'sonnet';
+const model = 'claude-sonnet-5-6';
 const real = runnerSocialAgents({ root: repo, model,
   session: doorSession(sdkSession(), { model, estimateUsd: 0.12 }),
   limits: { maxTurns: 12, maxSeconds: 300, maxCostMicros: 600_000 } });

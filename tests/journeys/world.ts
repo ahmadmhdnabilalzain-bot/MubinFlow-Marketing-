@@ -235,7 +235,7 @@ async function socialWiring(h: Awaited<ReturnType<typeof host>>,
   // no picture model in a journey: its stand-ins are files (4sm)
   return (await socialOrderWiring({ arabicGate: standInArabic,
   standIns: true, pictures: noPicture, records: pgRecords(h.db, h.time.iso),
-    model: "sonnet", base: path.join(dir, "social"),
+    model: "claude-sonnet-5-6", base: path.join(dir, "social"),
     jobsRoot: path.join(dir, "jobs"), agents })).ports;
 }
 

@@ -26,7 +26,7 @@ vi.mock("../src/sdk-session", () => ({ sdkSession: () => ({
   } }) }));
 vi.mock("@anthropic-ai/claude-agent-sdk", () => ({
   query: (o: { options: { abortController: AbortController;
-    systemPrompt?: unknown } }) =>
+    model: string; systemPrompt?: unknown } }) =>
     (async function* () {
       if (hangs) {
         await new Promise((_, no) => o.options.abortController.signal
@@ -34,7 +34,7 @@ vi.mock("@anthropic-ai/claude-agent-sdk", () => ({
       }
       yield { type: "result", subtype: "success",
         result: `{"v":1}${barLines(flat(o.options.systemPrompt))}`,
-        total_cost_usd: 0.01 };
+        total_cost_usd: 0.01, modelUsage: { [o.options.model]: {} } };
     })() }));
 
 const JOB = "INT-meter-test";

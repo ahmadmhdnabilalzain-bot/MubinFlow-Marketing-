@@ -13,7 +13,7 @@ import { gatedFetch, readUsageRaw, withUsage, writeCap } from
 import { isPaid, readRequest } from "./lib/usage-meter.mjs";
 
 const BATCH = "https://api.anthropic.com/v1/messages/batches";
-const params = (system) => ({ model: "claude-sonnet-5-5", max_tokens: 50,
+const params = (system) => ({ model: "claude-sonnet-5-6", max_tokens: 50,
   ...(system ? { system } : {}),
   messages: [{ role: "user", content: "hi" }] });
 const batchBody = (system) => JSON.stringify({ requests: [
@@ -97,7 +97,7 @@ test("reading a batch's results files no pool: none was carried",
   async () => {
     const j = job();
     const line = JSON.stringify({ custom_id: "step", result: { type:
-      "succeeded", message: { model: "claude-sonnet-5-5", content: [],
+      "succeeded", message: { model: "claude-sonnet-5-6", content: [],
         usage: { input_tokens: 100, output_tokens: 10 } } } });
     const real = globalThis.fetch;
     globalThis.fetch = async () => new Response(line, { status: 200,
@@ -243,7 +243,7 @@ async function plan(j) {
   let id;
   await j.run(async () => {
     const a = await gatedCommand({ provider: "anthropic", model:
-      "claude-sonnet-5-5", estimateUsd: 0.01 }, async () => ({ costUsd:
+      "claude-sonnet-5-6", estimateUsd: 0.01 }, async () => ({ costUsd:
       0.001, units: {}, requestId: "r", text: "Fresh bread, daily." }));
     id = a.callId;
   });
