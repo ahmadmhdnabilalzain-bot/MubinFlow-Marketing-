@@ -16,7 +16,7 @@ skills/industry-playbooks/website-order.md	265	4828b4e15353	-	0	Run a website or
 skills/judge-standards/SKILL.md	42	909c6696fe05	-	0	Point makers to the judge's standards files before making
 skills/judge-standards/guidelines.md	594	a5d3ee27e656	-	0	check a piece against every floor guideline by id
 skills/judge-standards/reference-notes.md	631	96dc80119522	-	0	Study only filed reference sites; never describe unseen ones
-skills/judge-standards/standards-ad.md	82	f64404bafc21	-	0	make an advert to the judge's aspects and floor
+skills/judge-standards/standards-ad.md	82	f64404bafc21	3df1fa15f7be	1	make an advert to the judge's aspects and floor
 skills/judge-standards/standards-card-page.md	147	0feccbc9b01c	-	0	make a digital card page to the judge's standards
 skills/judge-standards/standards-concept.md	124	68d7911decbb	-	0	make a concept to what the judge will score
 skills/judge-standards/standards-deck.md	47	47f4e283a5c3	-	1	Score a deck on copy, type, layout and templates
@@ -24,10 +24,10 @@ skills/judge-standards/standards-email.md	57	945c7ed3dd58	-	0	make an email to t
 skills/judge-standards/standards-guide.md	46	87b52b51b222	-	0	make a client guide to the judge's standards
 skills/judge-standards/standards-kit.md	46	cd083570284f	-	1	Score a brand kit on type, colour and texture
 skills/judge-standards/standards-logo.md	43	deb4b99651fd	-	1	Score a logo on type, colour, layout and texture
-skills/judge-standards/standards-page.md	162	0c0b69e50d43	-	0	build a web page to the judge's full standards
-skills/judge-standards/standards-post.md	81	2cc5210f8a8c	-	3	Score a social post beside social agency sites
+skills/judge-standards/standards-page.md	162	0c0b69e50d43	f9a1e17392cb	1	build a web page to the judge's full standards
+skills/judge-standards/standards-post.md	81	2cc5210f8a8c	6ae4b124cdd0	4	Score a social post beside social agency sites
 skills/judge-standards/standards-report.md	46	547817b2372e	-	0	write a report that meets the judge's standards
-skills/judge-standards/standards-story.md	82	36b04eda29e2	-	3	Score a story frame or film beside owner films
+skills/judge-standards/standards-story.md	82	36b04eda29e2	8a012fab293a	4	Score a story frame or film beside owner films
 skills/judge-standards/standards-ui-component.md	44	17b07fa68eda	-	0	build an interface component the judge would pass
 skills/logo-designer/SKILL.md	249	8cd3aa037d98	9739431ae047	3	Run a logo order: field, concepts, five routes, sign-off, hand-over.
 skills/logo-designer/checklists/pre-handoff.md	61	f643ac9c0b05	9517e119bfd0	1	Prove every item before the logo goes to the Creative Director.

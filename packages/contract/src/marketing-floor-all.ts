@@ -136,6 +136,8 @@ const shape = {
    * each reference's score, by aspect. */
   aspects: z.partialRecord(MarketingExtraAspect, z.strictObject({
     ours: Score, refs: z.record(z.string(), Score) })).default({}),
+  /** False: the order holds no Arabic, so that aspect is not scored. */
+  arabic: z.boolean().optional(),
   aspectFalls: z.array(z.strictObject({ aspect: z.string(),
     ours: z.number(), floor: z.number() })).default([]),
   /** Motion, interaction, speed and phone are judged from recordings,
@@ -261,7 +263,7 @@ export const marketingVisualKey = (v: { kind: string; subject: string;
 /** Why a verdict does not cover the references that have pictures now:
  * each must be judged, each without pictures must be named not seen. */
 export function marketingVisualCoverageProblems(v: Pick<Shape, "kind"
-  | "references" | "notSeen" | "ours" | "aspects">,
+  | "references" | "notSeen" | "ours" | "aspects" | "arabic">,
 evidence: MarketingVisualEvidence,
 unreachable?: readonly string[],
 scope?: { sector?: string | undefined; raw?: unknown }): string[] {

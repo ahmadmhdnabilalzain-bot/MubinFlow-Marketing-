@@ -149,3 +149,18 @@ Each entry: file, line, what it said, what it says now, why.
 
 - skills/industry-playbooks/website-order.md
 - skills/logo-designer/library/m15/playbook-edit-ready-master.md
+
+## Sweep 7
+
+- skills/judge-standards/standards-ad.md line 21: said: the arabic aspect with
+  no condition; now: "scored only when the order holds Arabic"; why: Ruling 3;
+  mended at source, code skips it too.
+- skills/judge-standards/standards-page.md line 23: said: the arabic aspect
+  with no condition; now: "scored only when the order holds Arabic"; why:
+  Ruling 3; mended at source, code skips it too.
+- skills/judge-standards/standards-post.md line 20: said: the arabic aspect
+  with no condition; now: "scored only when the order holds Arabic"; why:
+  Ruling 3; mended at source, code skips it too.
+- skills/judge-standards/standards-story.md line 21: said: the arabic aspect
+  with no condition; now: "scored only when the order holds Arabic"; why:
+  Ruling 3; mended at source, code skips it too.
