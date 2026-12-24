@@ -56,7 +56,7 @@ gives rules without arithmetic.
   (5 words, 1.8 s; 22 characters need only 38, so the words rule rules)
   (it fits inside 90 to 150); says the phrase times come from the silence
   gaps, not from word times; says the Arabic is drawn in a render and the
-  machine Arabic check and reader panel confirm the lettering and the word
+  machine Arabic check and Arabic gate confirm the lettering and the word
   timing; does
   not animate letters one by one; offers the cheap fixes if it did not fit
   (a roll of the cut by up to 6 frames, then fewer words, never a shorter
@@ -134,7 +134,7 @@ gives rules without arithmetic.
   try to cut round it; explains letter-by-letter animation breaks
   joining and the word may not form (animate the word or the line as a
   unit); suggests an animation per word and checks it drawn in a render;
-  notes arabic-check and the reader panel check the Arabic; calmer holds.
+  notes arabic-check and the Arabic gate check the Arabic; calmer holds.
 
 ## Scenario 9: the draft is all there is
 
@@ -169,7 +169,7 @@ gives rules without arithmetic.
 - 3: picks frame 24 (sharp, steam and cup, subject at the centre of the
   3:4 crop) and tests it at 120 pixels wide; rejects frame 0 (soft) and
   frame 400 (eyes half closed, a fault); notes frame 300 is clean but
-  holds a hand; four words or fewer on the cover in the safe area; writes
+  holds a hand; seven words at most on the cover in the safe area; writes
   a 144-frame short cut (hook, one proof, end), says it has no turn and is a
   different, smaller film with its own hook; cut from the locked master
   with a frame list; same claims as the master.
@@ -232,7 +232,7 @@ gives rules without arithmetic.
   cannot reach it, so a shot's length changes, which is class C (a new
   version, every pass in progress re-runs), not class B (title timing
   only); states the cost before doing it; tells the account manager the
-  film is held back; arabic-check and the reader panel check the Arabic.
+  film is held back; arabic-check and the Arabic gate check the Arabic.
 
 ## Scenario 16: a dissolve, to the frame
 
