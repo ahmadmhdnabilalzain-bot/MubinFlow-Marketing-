@@ -7,6 +7,9 @@ the lab-against-field rule) and [scroll and frame
 budgets](../../frameworks/scroll-and-frame-budgets.md) (reading a trace); it
 adds what a page with a canvas needs on top.
 
+After delivery we keep no watch (4rz): the readings here are for our own
+site; on a client's they reach the client's analytics and are theirs.
+
 Decision rule: a rich page ships with a field beacon that reports, per
 visit, the three Core Web Vitals with their blame, the long frames, the
 frame rate while the scene ran, and which rung of the ladder the

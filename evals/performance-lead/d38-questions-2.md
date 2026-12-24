@@ -100,9 +100,10 @@ entry.
 File: `frameworks/platform-rep-advice.md`
 
 ### D38-Q51 (expert)
-Why answer a rep in writing after a meeting?
+Why answer a platform rep only in writing?
 
-Expected answer: To state conditions and avoid verbal agreements to changes.
+Expected answer: To state conditions and avoid verbal agreements to
+changes; we hold no meeting with a rep.
 File: `frameworks/platform-rep-advice.md`
 
 ### D38-Q52 (core)

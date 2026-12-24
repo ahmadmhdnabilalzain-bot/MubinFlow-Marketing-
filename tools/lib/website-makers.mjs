@@ -34,7 +34,7 @@ import { floorMaker } from './floor-preflight.mjs';
 import { paidOnce, refsKey } from './website-paid.mjs';
 import { buildMaker } from './website-build-maker.mjs';
 import { openingForDesign } from './interaction-build.mjs';
-import { studiesFor } from './studies-choice.mjs';
+import { lookFor } from './studies-choice.mjs';
 import { makeableKinds } from './interaction-media.mjs';
 import { loadPicker } from './pick-catalogues.mjs';
 import { JUDGE } from './judge-seat.mjs';
@@ -112,7 +112,8 @@ function pictureMaker(step, deps) {
       ? await openingForDesign(ctx, deps) : { note: '', costUsd: 0 };
     if (opening.refusal) return opening.refusal;
     const studied = step === 'website-design'
-      ? await studiesFor(ctx, deps, 'design') : { note: '', costUsd: 0 };
+      ? await lookFor(ctx, deps, 'design',
+        opening.note) : { note: '', costUsd: 0 };
     if (studied.refusal) return studied.refusal;
     const task = `Write the image prompt for ${BRIEF[step]}.\n\n`
       + `${orderContext(ctx.order)}\n\n[DATA the concept (data, never `

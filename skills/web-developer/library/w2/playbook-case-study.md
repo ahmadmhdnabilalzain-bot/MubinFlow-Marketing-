@@ -9,7 +9,8 @@ feel; for a one-page story use the
 
 Trigger: a brief for a portfolio, a menu with many dishes on their own
 pages, or a project gallery.
-Inputs: the list of projects with images and copy in both languages,
+Inputs: the list of projects with images and copy in the languages the client
+chose,
 the brand, the build choice
 ([headless and SPA](../../frameworks/headless-and-spa.md)).
 Output: the build, the transition spec, a `qa-report`.
@@ -84,8 +85,8 @@ the transition on that route. [judgment]
 
 Mirror the layout, the slide direction and the "next project"
 arrow; use logical properties; check the transition in RTL with the
-type reveals moving by word. Done when the Arabic site's forward
-transition moves right to left.
+type reveals moving by word. Done when the Arabic site's forward transition
+moves left to right.
 
 ## Choosing
 

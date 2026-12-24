@@ -185,6 +185,6 @@ A crawl that lists 140 issues is not a plan. Reduce it in four steps.
    client sees it was weighed. Typical keep for a small service site:
    phone as text with click to call, title and heading on the main
    pages, one page per service, speed on the main page if poor, and
-   profile categories and hours (including the Friday closure).
+   profile categories and hours (Friday hours as the client gives them).
 
 Say what you did not fix and why. The 135 left are a backlog, not a debt.

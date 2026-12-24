@@ -138,13 +138,13 @@ Use for any Arabic display line, a kinetic headline or a verse.
    between joined letters of a cursive script, and Arabic stretching
    is done by elongating the joins, unevenly. [S242][S241] Reveal by
    word or line instead: a mask or clip wipe along the reading
-   direction, a weight or blur change on the whole word, a pen stroke
-   drawn under or behind the verse, a staggered word fade. Done when
+   direction, a weight or blur change on the whole word,  a staggered word fade.
+   Done when
    a screenshot mid-animation shows no broken join.
 5. **What to tell a client who wants letter-by-letter.** Courteous and
    plain: "In Arabic the letters join, so spacing or moving them one
-   by one breaks the word. Here is the same drama done by word, with
-   a drawn line under the verse." Show the alternative as a clip; no
+   by one breaks the word. Here is the same drama done by word." Show the
+   alternative as a clip; no
    claim that a native reader approved it, only that automated
    shaping and read-back checks passed.
 6. **Mirrored icon versus logo.** Mirror what shows direction: arrows,

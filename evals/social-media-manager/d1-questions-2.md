@@ -96,8 +96,8 @@ File: playbooks/platform-facebook.md
 ### D1B-Q12 (selection)
 How should an agency be given access to schedule Page posts, and why?
 
-Expected: A task role, not full Facebook access, so it can schedule without
-owning the Page and ends cleanly.
+Expected: By the one Connect button, never asking the client to add a role;
+posting tasks only, not full access, so it ends cleanly.
 
 File: playbooks/platform-facebook.md
 
