@@ -81,3 +81,15 @@ skills/web-developer/library/rich/playbook-3d-menu.md	137	28314b593e2b	-	0	Gives
 skills/web-developer/library/rich/playbook-scroll-story.md	152	b87122f45fd6	d831ebfc679c	2	Tells a story by native scroll with chapters in HTML
 skills/web-developer/library/rich/search-visibility.md	181	fbf0728188b3	-	0	Puts prices and states on real crawlable URLs
 skills/web-developer/library/rich/threads-and-budgets.md	226	adf309dbc417	-	0	Caps pixels, draw calls and texture memory for phones
+skills/web-developer/library/tools/index.md	90	a505d1228522	-	0	Lists the nine tools and their per-task call counts
+skills/web-developer/library/tools/install-allowlist.md	64	dfed3e3aeefe	-	0	Limits installs to listed packages at exact versions
+skills/web-developer/library/tools/media-make.md	92	ccf03ba603e4	2ba9a94a77c2	1	Calls make for planned art, two attempts at most
+skills/web-developer/library/tools/media-render.md	85	9ff10a7e0bd0	-	0	Renders 3D stills, drafts, finals and GLB models
+skills/web-developer/library/tools/shot-source.md	130	d591297fef87	-	0	Writes the 3D shot JSON the renderer accepts
+skills/web-developer/library/tools/site-check.md	100	c8d046b3e9e0	-	0	Runs mechanical page checks at widths with pictures
+skills/web-developer/library/tools/site-look.md	65	29cef73eacc7	-	0	Looks at one page and reports measured facts
+skills/web-developer/library/tools/site-speed.md	45	86831231c0ea	-	0	Reads lab and field speed of a live page
+skills/web-developer/library/tools/site-survey.md	43	26dd9b308022	-	0	Reads what intake already saw of a client site
+skills/web-developer/library/tools/site-workspace.md	108	0d585659dc6e	-	0	Writes, installs, builds and previews the site
+skills/web-developer/library/tools/web-capture.md	51	2b8c683b47b9	-	0	Captures allowed pages at phone and desktop sizes
+skills/web-developer/library/tools/web-read.md	53	ec649bc35a13	-	0	Reads public pages as text, maps or crawls them

@@ -96,3 +96,9 @@ Line numbers are those of the text as read.
   advance (5bb).
 - skills/web-developer/library/rich/playbook-scroll-story.md:95: the trace
   needed a target phone; now a labelled profile when none is held.
+
+## Tool guides
+
+- skills/web-developer/library/tools/media-make.md:18-20: said only the web
+  developer may use the tool; other callers exist, so the line now says when
+  this role calls it.
