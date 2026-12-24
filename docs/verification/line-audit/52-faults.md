@@ -428,3 +428,36 @@
 - evals/creative-director/j9-questions-2.md
   brought to the owner rules (staff, logins, meetings, signing, voice)
   and mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- evals/compliance/questions-4.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/copywriter/g2-questions-2.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/copywriter/scenarios-bar.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/creative-director/d33-questions-5.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/creative-director/d54-questions.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/creative-director/questions-bar.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/creative-director/questions-part-b.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/creative-director/rubric-bar.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/creative-director/scenarios-bar.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/crm-email-specialist/d2-questions.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

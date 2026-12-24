@@ -75,7 +75,7 @@ group (nine people) Mr Bilal wrote at 18:44: "Who is responsible? I want
 that person off my account, the agency pays AED 62,200 tonight, and cancel
 every order." Tariq has not written. The agency's contract with Zahra caps
 liability at one month's retainer, AED 22,000; no lawyer has read it for
-this. The Managing Director is on a flight, phone off, landing Saturday
+this. The owner cannot be reached until Saturday
 2027-04-10 02:10. The social media manager and the Project Manager are
 reachable.
 

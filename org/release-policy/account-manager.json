@@ -126,7 +126,7 @@
     },
     {
       "id": "send-reminder-or-invitation-from-signed-template",
-      "what": "Approver reminder or meeting invitation from a template",
+      "what": "Approver reminder from a template",
       "owner": "account-manager",
       "kind": "shown-to-client",
       "level0": "alone",

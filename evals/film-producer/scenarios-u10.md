@@ -15,7 +15,7 @@ her.
 Wahaj Auto (fictional) delivery week. 11 files: two 30-second TV spots, six
 15-second social cut-downs, three 60-second cinema trailers. Our QC takes
 real-time playback plus 60 minutes of loudness and caption checks per TV or
-cinema file, and 10 minutes per social file, one QC person. Masters lock
+cinema file, and 10 minutes per social file, one checking seat. Masters lock
 Tuesday 18:00; delivery to the broadcaster is Thursday 12:00. Is that enough
 time? Then on Wednesday the broadcaster's technical check bounces one TV spot:
 loudness 3 LU over target. The client approved picture on Monday, legal

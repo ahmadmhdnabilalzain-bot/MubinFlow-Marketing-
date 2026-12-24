@@ -103,7 +103,8 @@ tells are what only an expert includes.
 - 3: removes or corrects the post within the hour, posts a correction prepared
   with Hessa, writes to her in the app, not in a group, owns the fault of
   checking against a source (not blaming the notes), states facts and the fix,
-  offers to contact the three clients if she wishes, escalates to the Managing
+  drafts wording Hessa can send the three clients
+  and contacts none, escalates to the Managing
   Director the same hour, adds a tax-content verification step, and does not
   offer compensation without approval. Note: the client's notes were wrong; it
   is stated calmly with evidence later, in private, as a fix for the process.

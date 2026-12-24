@@ -503,7 +503,7 @@ export const MARKETING_ARTIFACTS = [
   },
   {
     id: "resource-confirmation",
-    name: "Resources confirmed for a client: people, hours, tools",
+    name: "Resources confirmed for a client: agent runs, tools, dates",
     stage: "onboarding",
     producer: "operations-manager",
     inProduct: false,
@@ -1649,7 +1649,7 @@ export const MARKETING_ARTIFACTS = [
   },
   {
     id: "client-update",
-    name: "Weekly client update and meeting notes",
+    name: "Weekly client update",
     stage: "reporting",
     producer: "account-manager",
     inProduct: true,
@@ -1820,7 +1820,7 @@ export const MARKETING_STAGES = [
       "client-onboarding produces the onboarding pack",
       "marketing-strategist and marketing-analyst review the data",
       "project-manager sets the timeline from the pack in the project plan",
-      "costing-analyst prices the package and its field work in the model",
+      "costing-analyst prices the package in the model",
       "operations-manager reviews the cost model and confirms resources",
       "managing-director signs the cost model",
     ],
@@ -1846,7 +1846,6 @@ export const MARKETING_STAGES = [
   {
     id: "production",
     steps: [
-      "project-manager books the shoot before the first piece that needs it",
       "copywriter writes content",
       "arabic-editor and gulf-reader review the Arabic copy",
       "graphic-designer creates visuals",

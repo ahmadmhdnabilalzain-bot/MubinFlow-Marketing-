@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"59d383b6db",
+   "hash":"a64839ff62",
    "tags":[
    "playbooks","frameworks","film","read","shots","editing","generated",
    "lock"
@@ -1684,20 +1684,20 @@
   ]},
   {"file":
    "review-and-brief-another-editor.md",
-   "hash":"39c1242aac",
+   "hash":"f834cabe5a",
    "tags":[
    "review","brief","change","frames","holds","frame","against","editor"
   ],"sections":[
    [1,1,"Playbook: review another editor's cut and brief an edit…"],
    [5,2,"Trigger"],
    [16,2,"Who covers leadership"],
-   [30,2,"Review a cut: steps"],
-   [59,2,"Brief an editor: steps"],
-   [78,2,"Judging smart-assisted or generated rough cuts"],
-   [85,2,"Fixture example"],
-   [95,2,"Failure modes"],
-   [102,2,"Effort"],
-   [105,2,"Choosing"]
+   [29,2,"Review a cut: steps"],
+   [58,2,"Brief an editor: steps"],
+   [77,2,"Judging smart-assisted or generated rough cuts"],
+   [84,2,"Fixture example"],
+   [94,2,"Failure modes"],
+   [101,2,"Effort"],
+   [104,2,"Choosing"]
   ]},
   {"file":
    "review-claims-and-samples.md",

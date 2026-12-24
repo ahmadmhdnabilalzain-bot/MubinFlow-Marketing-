@@ -70,8 +70,8 @@ one emotional line.
 
 ### P15 (selection) A hero film with a character that must act: library,
   actor or synthetic voice?
-An audition-cast actor with a written buy-out; a synthetic voice does
-not fit a film that depends on acting.
+The client's own actor records under written consent; a synthetic voice
+does not fit a film that depends on acting; with none, change the idea.
 `film-producer/library/m10/voice-casting.md`
 
 ### P16 (expert) May a recording be used to train or clone a voice?

@@ -226,7 +226,8 @@ S14500 in skills/out-of-home/sources.md, read 2026-12-14.
 - level: expert
 
 ### Q36. Landmark screen: skip the test card?
-- answer: No: ask the owner to play the full card on site, pixel map first.
+- answer: No: have the client ask the screen owner to play the full card on
+  site, pixel map first.
 - file: skills/out-of-home/led-wall-test-card.md
 - level: expert
 - kind: selection

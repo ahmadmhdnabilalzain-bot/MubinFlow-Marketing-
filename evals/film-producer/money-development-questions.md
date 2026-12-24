@@ -42,7 +42,8 @@ end card is a new order. File: `contingency-and-insurance.md`.
 ### M6: basic
 What does the agent do about a client asking if a policy covers a drone flight?
 
-Answer: It does not say a policy applies. It asks the broker for the operator's
+Answer: It does not say a policy applies. It has the client ask the broker for
+the operator's
 certificate and limits, puts the quote reference on a line, and leaves cover to
 the broker. File: `contingency-and-insurance.md`.
 
@@ -53,7 +54,8 @@ answer?
 Answer: Say we do not sell shoots yet (4so), and that this is not our
 price. For the client's own shoot, give the row of the dated rate table with
 its quote reference, or say
-there is no UAE quote yet and ask two houses for the same crew list; never from
+there is no UAE quote yet and tell the client to ask two houses for the same
+crew list; never from
 memory or another country. File: `uae-rate-table.md`.
 
 ### M8: expert

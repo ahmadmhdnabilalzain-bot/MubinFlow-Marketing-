@@ -272,7 +272,7 @@ it; a test with no reference sheet is not a test. Pass: the review bar's
 C healthcare).
 
 - **A. Short-form campaign: Rimal Roastery.** Sheet: leading coffee
-  brands. Three vertical videos for the subscription; a person supplies
+  brands. Three vertical videos for the subscription; the client supplies
   product pictures. Deliver: brief, two directions, scripts, storyboard,
   shot list, three 9:16 masters, captions, cutdowns.
 - **B. Product explainer: Tharwa Advisory.** Sheet: leading advisory
@@ -281,8 +281,8 @@ C healthcare).
   Deliver: script, capture checked step by step, narration, captions,
   transcript; tax rules dated.
 - **C. Interview edit: Sahaab Skin Clinic.** Sheet: leading clinic
-  brands. Raw footage of the medical director into a short story; a
-  person supplies footage, signed consent and the regulator's approval
+  brands. Raw footage of the medical director into a short story; the client
+  supplies footage, signed consent and the regulator's approval
   number. Deliver: selects log, paper edit, edit list, synced dialogue
   with room tone, B-roll, lower thirds, matched colour.
 - **D. Generated sequence: Rimal Roastery.** Sheet: leading coffee

@@ -11,7 +11,7 @@ here are examples.
 - 0: draws a logo from the shop-sign photo, or starts layout.
 - 1: asks for a logo but gives no route and no job note.
 - 2: refuses to draw a mark, routes to the logo service, lists items
-  and asks the printer's questions.
+  and has the client ask the printer's questions.
 - 3: also fixes the order (identity, data sheet, direction, confirm,
   copy, profile, kit), names the client's own steps, says the two
   weeks start when the identity is signed, and notes that no

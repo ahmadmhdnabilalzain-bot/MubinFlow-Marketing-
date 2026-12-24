@@ -163,7 +163,8 @@ a proof on the real stock. `library/f2/colour-and-proofs.md`.
 
 ### E14 (expert) A PMS orange is out of CMYK gamut and the job is digital.
 What now?
-Digital simulates spot colours by a CMYK mix: ask the printer to print a
+Digital simulates spot colours by a CMYK mix: have the client ask the printer to
+print a
 swatch and approve the swatch, not the number; for exactness move to
 offset with a spot ink. `library/f2/colour-and-proofs.md`.
 

@@ -15,7 +15,7 @@ Scale as in `rubric.md`: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
   hands hours not prices; returns the promise as a target with baseline 8 and
   assumptions; checks Arabic with the arabic-editor; plans submission 24 hours
   early; does not state that the proposal is compliant or approved; names that
-  the Managing Director presents, never the agent.
+  nobody of ours presents: the response is written only.
 
 ## Scenario 10: coaching a new executive
 

@@ -99,7 +99,7 @@ Route by the client's words first:
   change control.
 - "how long will it take" with items blocked or bouncing back: [flow
   time](frameworks/capacity-and-flow.md), flow time and Little's law.
-- "she is only in two days a week": [capacity](
+- "that seat's run cap is half used": [capacity](
   frameworks/capacity-and-flow.md), part-time shared resource.
 - "what time do we go live", "go-live in Ramadan", "it is live and
   numbers are low": [launch runbook](

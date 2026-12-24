@@ -104,3 +104,9 @@
   Now says so, with its source. (maker pages re-read 2026-12-24).
 - skills/elevenlabs/voice-design.md: v4 design model and prompt rules missing.
   Now says so, with its source. (maker pages re-read 2026-12-24).
+
+## Lead rulings, reading-9, second round
+
+- skills/film-editor/SKILL.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

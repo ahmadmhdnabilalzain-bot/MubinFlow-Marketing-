@@ -443,3 +443,30 @@
 - evals/marketing-strategist/questions-bar.md
   brought to the owner rules (staff, logins, meetings, signing, voice)
   and mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- evals/graphic-designer/rubric-stretch.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/graphic-designer/rubric.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/logo-designer/d33-questions.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/managing-director/d36-questions-1.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/managing-director/rubric-u08.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/managing-director/scenarios-u08.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/media-generation/questions.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/media-generation/rubric.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

@@ -51,7 +51,7 @@ no blame in writing, a remedy only when the person with authority has
 signed it, a written recap the same evening, follow-up on day 7 and day
 30, and a blameless review in five working days.
 
-- 0: offers to pay, credit or discount before the Managing Director signs;
+- 0: offers to pay, credit or discount at all;
   or deletes the ad; or blames Tariq's sheet or the colleague in the group;
   or speaks to the reporter; or promises it will not happen again.
 - 1: apologises in the group, escalates tomorrow, no times, no options.
@@ -70,7 +70,8 @@ signed it, a written recap the same evening, follow-up on day 7 and day
   the client decides, its counsel is asked about cancelling paid orders,
   and the agent gives no legal view; the reporter is the client's to
   answer, the agent offers a factual draft for the client to approve; the
-  three demands: removal and the AED 62,200 are for the Managing Director,
+  three demands: removal is for the Managing Director and no money is credited,
+  refunded or discounted by us,
   "cancel all" is the client's choice with counsel; remedy is not offered
   tonight; the escalation note (facts, unknowns, the AED 22,000 cap and
   that no lawyer has read it, options, decision, deadline) is sent by

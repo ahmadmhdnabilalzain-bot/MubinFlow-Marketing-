@@ -214,3 +214,57 @@ All paths are under `evals/`. Line numbers are those of the file as read.
 - evals/account-manager/questions-bar.md
   brought to the owner rules (staff, logins, meetings, signing, voice)
   and mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- evals/account-manager/d32-questions.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/account-manager/g8-questions-2.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/account-manager/g8-questions.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/account-manager/m11-questions.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/account-manager/questions-bar.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/account-manager/rubric-bar.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/account-manager/rubric-stretch.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/account-manager/rubric.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/account-manager/scenarios-bar.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/account-manager/scenarios-stretch.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/business-kit-designer/a13-questions.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/business-kit-designer/d53-questions.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/business-kit-designer/f2-questions.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/business-kit-designer/rubric-stretch.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/business-kit-designer/rubric.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/client-onboarding/l4-questions-2.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/community-manager/d31-questions.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

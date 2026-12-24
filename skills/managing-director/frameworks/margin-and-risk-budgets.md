@@ -9,36 +9,32 @@ under a budget, section 2.
 
 ## 1. Margin when the time records disagree
 
-Typical sources for one account and one month: the timesheet (hours
-worked), the project tool (hours booked to tasks), payroll (cost per
-hour) and the AI usage bill. Delivery margin is fees minus the cost of
-the people and agents who worked on the account, over fees
-([agency economics](agency-economics.md)).
+Typical sources for one account and one month: the run log (runs used and
+their cost), the supplier and maker bills, and the run plan. Delivery
+margin is fees minus the cost of the agents, makers and tools used on the
+account, over fees ([agency economics](agency-economics.md)).
 
-1. Cost the work from the record nearest to the hours actually worked:
-   the timesheet. The project tool shows scoped work only; the gap is
-   unscoped work or booking errors, not a saving.
-2. Compute both margins and show them side by side: timesheet hours and
-   project-tool hours, each x blended hourly cost, plus the AI bill.
+1. Cost the work from the record nearest to what was actually used: the
+   run log against the bills. The run plan shows planned work only; the
+   gap is unplanned work or logging errors, not a saving.
+2. Compute both margins and show them side by side.
 3. Report the lower margin as the figure and the higher as the best
-   case. Mark it "provisional" while the gap is over 20% of timesheet
-   hours [judgment].
-4. Name the person who reconciles (the Operations Manager), the record
+   case. Mark it "provisional" while the gap is over 20% of logged runs
+   [judgment].
+4. Name the seat that reconciles (the Operations Manager), the record
    that will hold the answer, and the date. Ask first whether the data is
-   right (cut-off, wrong client, missing bookings) before looking at
-   price, scope or quality.
+   right (cut-off, wrong client, missing runs) before looking at price,
+   scope or quality.
 5. Change nothing in price or scope on one month. Act when the margin is
    red on the account two months running.
 
-Worked case (fictional): Al Rawda, fee F (no price set, 5ca); timesheet 140 h,
-project tool 105 h, AED 120 an hour, AI bill AED 3,100. Timesheet:
-16,800 + 3,100 = 19,900, margin (F - 19,900) / F. Project tool: 12,600 + 3,100 =
-15,700, margin (F - 15,700) / F. Report the timesheet's margin provisional (35
-hours, 25% of
-timesheet hours, unreconciled); the tool's is the best case. Next step:
-Operations
-reconciles the 35 hours by Thursday, in the account's time export; any
-unscoped work goes to the Account Manager for a new order.
+Worked case (fictional): Al Rawda, fee F (no price set, 5ca); run log 140
+runs, bills imply 105, AED 120 a run, model bill AED 3,100. Log: 16,800 +
+3,100 = 19,900, margin (F - 19,900) / F. Bills: 12,600 + 3,100 = 15,700,
+margin (F - 15,700) / F. Report the log's margin provisional (35 runs, 25%
+of logged runs, unreconciled); the other is the best case. Next step:
+Operations reconciles the 35 runs by Thursday; any unplanned work goes to
+the Account Manager for a new order.
 
 ## 2. A risk portfolio under a hard budget
 

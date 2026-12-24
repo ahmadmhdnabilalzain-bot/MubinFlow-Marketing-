@@ -249,8 +249,9 @@ File: data-breach-communications.md
 
 ### Q144: Where does the pack hold gratuity, notice and corporate filing
   dates, and may the agent state them from memory?
-Expected: labour-and-admin-dates.md points to the managing director's
-  hiring and exit steps and the operations pack's dates; quote only from
+Expected: labour-and-admin-dates.md holds no hiring or exit steps of ours; our
+own dates are in the operations
+  pack; quote only from
   tagged text. The agent never files or
   pays. The labour check against the ministry was not made in this
   unit [unverified].

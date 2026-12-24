@@ -126,8 +126,9 @@ File: `fonts/licences-in-practice.md`
 
 ### Q20
 Name Arabic and Latin picks for a government-style site.
-Expected answer: Arabic Noto Sans Arabic, Mada or Tajawal; Latin Public Sans or
-Source Sans 3. Body 18 px, leading 1.6, three sizes.
+Expected answer: Inter and IBM Plex Sans Arabic (Roboto only for a government
+client
+that must follow the UAE design system). Body 18 px, leading 1.6, three sizes.
 File: `fonts/choose-by-register.md`
 
 ### Q21

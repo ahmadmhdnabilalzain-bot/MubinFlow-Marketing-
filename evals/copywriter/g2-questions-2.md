@@ -86,7 +86,7 @@ Open or weakly proved, wanted by the buyer, and provable by the client
 at proof rung 1 to 3; fail one and it is a hole. File:
 library/g2/competitor-message-map.md.
 
-### QG38 [core]: when do you stop interviewing?
+### QG38 [core]: when does the client stop interviewing?
 Five to eight interviews; stop when the fifth adds no new objection.
 File: library/g2/objection-mining.md.
 

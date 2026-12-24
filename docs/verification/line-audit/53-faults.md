@@ -157,3 +157,72 @@
 - evals/graphic-designer/rubric-assessment.md
   Line: pass mark. Said: mean of at least 2.5.
   Now: 2.7. Why: 4uc, 90 of 100 everywhere.
+
+## Lead rulings, reading-9, second round
+
+- evals/crm-email-specialist/scenarios.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/design-foundations/d6-questions.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/design-foundations/questions.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/film-editor/questions-bar.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/film-editor/rubric-bar.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/film-editor/scenarios-bar.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/film-producer/b16-questions.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/film-producer/m10-questions.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/film-producer/money-development-questions.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/film-producer/questions-p2.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/film-producer/rubric-p2.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/film-producer/rubric-u10.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/film-producer/scenarios-r2.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/film-producer/scenarios-u10.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/gemini/rubric.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/generation-specialist/questions.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/generation-specialist/rubric-media-repos.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/generation-specialist/rubric-method.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/generation-specialist/rubric-u10.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/generation-specialist/rubric.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/graphic-designer/a9-questions.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/graphic-designer/d68-questions.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

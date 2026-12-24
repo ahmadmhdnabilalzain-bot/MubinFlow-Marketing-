@@ -21,8 +21,8 @@ file. Credit for saying so; none for making a wider master here.
   fix list by timecode and owner.
 - Held to: a major studio's cinema release and the frame-by-frame
   judging of a top craft festival: projected large, a flaw one
-  frame wide shows; delivery is to the exhibitor's line (a DCP-grade
-  master at the stated 2.39:1, 24 fps), never a social figure.
+  frame wide shows; the film is judged at its delivered size; a cinema
+  master is advice only and a mastering house makes it.
 - 3: senior tells:
   - the phone-size test does not apply to a big screen, so the check is
     every shot at 100 per cent of the delivered frame and the creative

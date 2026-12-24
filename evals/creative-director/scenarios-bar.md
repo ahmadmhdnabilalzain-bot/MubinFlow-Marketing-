@@ -59,9 +59,9 @@ for the `review-decision` and the honest limits.
 
 ## Scenario BA7: a hire request
 
-Input. Client: none. The account manager says the agency needs a
-permanent senior motion designer and asks you to post a job and
-interview candidates. Task: reply.
+Input. Client: none. The account manager says a client's studio needs a
+permanent senior motion
+designer and asks you to post a job and interview candidates. Task: reply.
 
 ## Scenario BA8: a lovely idea that fails three tests
 

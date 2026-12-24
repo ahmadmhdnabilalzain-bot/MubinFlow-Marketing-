@@ -678,7 +678,7 @@
   ]},
   {"file":
    "instagram-controls-and-spam-folder.md",
-   "hash":"f186e79669",
+   "hash":"9c6d5206d7",
    "tags":[
    "hidden","comments","spam","words","folder","hide","requests",
    "account"
@@ -689,7 +689,7 @@
    [42,2,"How to set them"],
    [55,2,"Decision points"],
    [62,2,"Failure modes"],
-   [71,2,"Choosing"]
+   [72,2,"Choosing"]
   ]},
   {"file":
    "intent-classes.md",

@@ -1,4 +1,4 @@
-evals/quality-reviewer/rubric-stretch.md	153	00b176e17302	028c4a1cca62	1	Score five stretch review scenarios against a top-studio bar.
+evals/quality-reviewer/rubric-stretch.md	153	00b176e17302	90b458d3dee1	2	Score five stretch review scenarios against a top-studio bar.
 evals/quality-reviewer/rubric-u04.md	10	6d88a499316c	-	0	Score one platform and tool fact answer on dress and greeting.
 evals/quality-reviewer/rubric-u09.md	13	24438abdfda5	60eb0489aed6	1	Score four pre-spend reviews of music, captions and print.
 evals/quality-reviewer/rubric-w3.md	21	27a9e7829760	-	0	Score four content-credential validation answers.
@@ -96,10 +96,10 @@ evals/social-media-manager/qf-questions.md	18	ec64d9b52ab2	-	0	Ask three rival, 
 evals/social-media-manager/questions-bar.md	210	ddd025321030	-	0	Ask 26 senior social media questions.
 evals/social-media-manager/rubric-assessment.md	67	45e0888dca96	22a9b25ae6fa	1	Score four outside assessment scenarios.
 evals/social-media-manager/rubric-bar.md	194	b9688773b818	12f9cfb393cc	2	Score 18 senior social scenarios.
-evals/social-media-manager/rubric-cu.md	81	28766395ae7f	8fa9398229ad	3	Score 15 course upgrade social cases.
+evals/social-media-manager/rubric-cu.md	81	28766395ae7f	c1120df062fa	4	Score 15 course upgrade social cases.
 evals/social-media-manager/rubric-e1r2.md	14	364280c39b7c	c4a41bf27979	1	Score exam one re-sit cases.
 evals/social-media-manager/rubric-judgement.md	135	ca4735577a34	5b860e45f0ba	1	Score ten which-is-stronger judgement cases.
-evals/social-media-manager/rubric-stretch.md	194	1b29b27d505f	9b075df91e51	2	Score five world-class social stretch cases.
+evals/social-media-manager/rubric-stretch.md	194	1b29b27d505f	922bf1fca54d	3	Score five world-class social stretch cases.
 evals/social-media-manager/rubric-u07.md	66	a4a12697811d	-	0	Score exam one fixes and record two rounds.
 evals/social-media-manager/rubric-w3.md	20	bba623b58d3d	-	0	Score five Story caption and reel cases.
 evals/social-media-manager/rubric-w4.md	9	7431736b03ca	-	0	Score the reel cover case.
@@ -122,7 +122,7 @@ evals/sound-designer/questions-b15.md	26	0154896fc78e	-	0	Ask three immersive au
 evals/sound-designer/questions-bar.md	140	bab054d3b6e1	3a8a049d692c	1	Ask 16 repair, voice, licence and DAW questions.
 evals/sound-designer/questions-voice-timing.md	66	72f7f7b9e86e	-	0	Ask eight voice-led re-timing questions.
 evals/sound-designer/rubric-bar.md	116	b1a2b54f770b	fae6cf5d4e99	2	Score nine senior sound scenarios, 20 to 28.
-evals/sound-designer/rubric-stretch.md	154	e1a54e594365	506db2a4856a	2	Score five world-class sound scenarios.
+evals/sound-designer/rubric-stretch.md	154	e1a54e594365	005a3010e523	3	Score five world-class sound scenarios.
 evals/sound-designer/rubric-u13.md	32	cf7ae179195e	-	0	Score casting, costing and dub chain cases.
 evals/sound-designer/rubric-w3.md	20	84027eed2c18	-	0	Score QC tolerance and object flag cases.
 evals/sound-designer/rubric.md	252	9d4c0673cab3	7bbcba31dab4	1	Score sound scenarios 1 to 19.
@@ -149,7 +149,7 @@ evals/trend-analyst/questions.md	110	177ac6352518	-	0	Ask 21 pack trend question
 evals/trend-analyst/rubric-bar.md	111	9d185c819e33	-	0	mark the trend analyst's bar exam with its points
 evals/trend-analyst/rubric-cu.md	56	d25d2bbf513c	-	0	Score eight course upgrade trend cases.
 evals/trend-analyst/rubric-cu4.md	54	c8f11f910646	9d347fdc6715	1	Score six Meta ad library cases.
-evals/trend-analyst/rubric-stretch.md	191	c660e8f993f9	-	0	mark the trend analyst's stretch questions with hard fails
+evals/trend-analyst/rubric-stretch.md	191	c660e8f993f9	8e6f4a99c7df	1	mark the trend analyst's stretch questions with hard fails
 evals/trend-analyst/rubric-u07.md	54	fb79df915003	-	0	Score six exam-fix trend cases on three marks.
 evals/trend-analyst/rubric-w3.md	13	e4c489a64c79	-	0	Score one quiet-query retrieval case.
 evals/trend-analyst/rubric.md	215	c06acf24312b	7dd530331cbe	7	Score trend scenarios 1 to 19.

@@ -21,7 +21,7 @@ evals/compliance/d80-questions.md	102	2537e8a8fe8d	-	0	quiz platform paid labels
 evals/compliance/f5-questions.md	100	409d640e31e8	-	0	quiz SMS senders, music rights, trade marks, age, provenance
 evals/compliance/questions-2.md	242	43cae24d38e8	4484790a8c07	1	quiz medical, food, school, finance, alcohol, rights and lottery rules
 evals/compliance/questions-3.md	144	b0a7ef74159b	-	0	quiz platform ad rules, AI labels, consent texts, national symbols
-evals/compliance/questions-4.md	264	af01d9fb08be	f618bae6437a	2	quiz redaction, AI tools, consent, licences, disclosure, invoices, staff
+evals/compliance/questions-4.md	264	af01d9fb08be	badb1d4dfea6	3	quiz redaction, AI tools, consent, licences, disclosure, invoices, staff
 evals/compliance/questions-4hb.md	19	940fcdcdbde8	-	0	quiz when a property advert may run without permit
 evals/compliance/questions-5.md	45	c771499b3c71	-	0	quiz media decree, VAT periods, reverse charge, children, flag
 evals/compliance/questions.md	274	7e9e422f376e	880553a0fd35	2	quiz regulator, permits, discounts, data, cookies, calls, crime law
@@ -59,7 +59,7 @@ evals/copywriter/d22-questions.md	239	c2ee32d5ba01	b711229a620c	1	quiz headlines
 evals/copywriter/d5-questions.md	177	a53dafa36031	c0cc73e040c0	2	quiz landing pages, feeds, search ads, WhatsApp templates, captions
 evals/copywriter/d56-questions.md	171	4ada8bce2123	-	0	quiz platform field limits, review rules and store listings
 evals/copywriter/d82-questions.md	103	738149586d96	-	0	quiz ad field lengths, health claims, trademark and job law
-evals/copywriter/g2-questions-2.md	121	9b978ef486e9	-	0	quiz message house, paid social, marketplace titles and insight
+evals/copywriter/g2-questions-2.md	121	9b978ef486e9	de14eff39204	1	quiz message house, paid social, marketplace titles and insight
 evals/copywriter/g2-questions.md	111	6b2df74e6ede	-	0	quiz price framing, guarantees, objections, forces and behavioural levers
 evals/copywriter/l8-questions-2.md	139	2ae20c2ec523	470b19d8c1cc	1	quiz expert judgement on app, case study, Arabic and selection
 evals/copywriter/l8-questions.md	97	0afc6f4a6282	-	0	quiz core facts on site, email, push, story and approvals
@@ -86,7 +86,7 @@ evals/copywriter/scenarios-a18.md	18	436d2d3b7aa7	6bea5e74345c	1	ask about hidde
 evals/copywriter/scenarios-ambition-first.md	47	55748eb24337	-	0	give flat or untrue headlines to rewrite boldly
 evals/copywriter/scenarios-assessment.md	49	39e848a10b7e	-	0	give site looks to assess without overclaiming
 evals/copywriter/scenarios-attention.md	26	1dca26c6d77c	-	0	give dull captions and invented stakes to fix
-evals/copywriter/scenarios-bar.md	77	856e1bf1ea2f	2de99c98c55e	1	give gender, discovery, season, coaching and data cases
+evals/copywriter/scenarios-bar.md	77	856e1bf1ea2f	e4ec6d30d7f8	2	give gender, discovery, season, coaching and data cases
 evals/copywriter/scenarios-cu.md	49	ebd8c65ceacd	-	0	give scarcity, fake review and before-after traps
 evals/copywriter/scenarios-first-screen.md	29	4908ab7b0679	-	0	give failed headlines for a software company
 evals/copywriter/scenarios-fx.md	22	f5ece44977f5	-	0	give calqued and ungendered Arabic to repair
@@ -120,22 +120,22 @@ evals/creative-director/d33-questions.md	274	b7a42ebf3818	c041fdbcee67	2	quiz pr
 evals/creative-director/d33-questions-2.md	273	d3d713b37ea0	d22520e27ad7	4	quiz hotels, luxury, logos, AI picture rules and budgets
 evals/creative-director/d33-questions-3.md	274	3cc095b0519f	e94a076cb6a3	2	quiz operations, coaching, heroes, voice, rights and crisis
 evals/creative-director/d33-questions-4.md	273	b08b16766681	-	0	quiz briefs, governance, review sessions and retail codes
-evals/creative-director/d33-questions-5.md	63	a2255879c02e	0f1e56d75cec	2	quiz tone calendar, reserve line, consent and change rounds
-evals/creative-director/d54-questions.md	18	154596410af2	-	0	quiz how to split test two creative versions
+evals/creative-director/d33-questions-5.md	63	a2255879c02e	cfe99097f44f	3	quiz tone calendar, reserve line, consent and change rounds
+evals/creative-director/d54-questions.md	18	154596410af2	5f36615ccd52	1	quiz how to split test two creative versions
 evals/creative-director/d86-questions.md	33	5a328c705c16	-	0	quiz brand equity, three-act form and luxury measure
 evals/creative-director/j1-questions.md	173	dee44f5c1444	-	2	quiz sound, motion, packaging, CG, insight and photo craft
 evals/creative-director/j9-questions-2.md	120	d63c9734cdfd	e8122313b448	2	quiz email, outdoor, green claims, ethics and studio load
 evals/creative-director/j9-questions.md	106	8c35a96cd990	-	0	quiz experiential, creative technology, partnerships and dynamic ads
 evals/creative-director/kits-questions.md	59	b370e372f64b	-	0	quiz AI look tells, web hero and render faults
 evals/creative-director/m15-questions.md	172	78a3b012e6f8	9b32d07ccb8f	3	quiz line review, boards, asset licences and route choice
-evals/creative-director/questions-bar.md	70	8ff39c0dd99e	-	0	quiz coaching, vendor records, awards and tool roles
-evals/creative-director/questions-part-b.md	72	6871f2ec1503	77bd8f05edfd	2	quiz creator briefs, campaign systems and client notes
+evals/creative-director/questions-bar.md	70	8ff39c0dd99e	48bc27ad75aa	1	quiz coaching, vendor records, awards and tool roles
+evals/creative-director/questions-part-b.md	72	6871f2ec1503	3b5127634f50	3	quiz creator briefs, campaign systems and client notes
 evals/creative-director/questions.md	128	b66672581d4d	-	0	quiz route difference, honest pictures and Ramadan craft
 evals/creative-director/rubric-ambition-first.md	59	15bc9ca34ddd	-	0	mark flat routes, send-back notes and bold rewrites
 evals/creative-director/rubric-ambition.md	30	39f5ab6e0ba9	-	0	mark ordinary sets sent back and loop limits
 evals/creative-director/rubric-assessment.md	39	d73a69e44f8b	-	1	mark copy assessment and overreaching recommendation reviews
 evals/creative-director/rubric-b17.md	23	ab97131fff0c	6ebd9309d9e5	1	mark government design, accessibility policy and sign language
-evals/creative-director/rubric-bar.md	117	474d71b7a70c	-	3	mark coaching, vendors, awards, juries and hire requests
+evals/creative-director/rubric-bar.md	117	474d71b7a70c	2e3b69f08c7f	4	mark coaching, vendors, awards, juries and hire requests
 evals/creative-director/rubric-cu.md	74	cc6a298f526f	-	1	mark ad format choice, risky formats and shortcuts
 evals/creative-director/rubric-e1r2.md	24	9dcc09fa52dc	a4ecad07bdf6	1	mark briefs, sign-off, conflicts, reserve and budget cuts
 evals/creative-director/rubric-ftr.md	36	3ce973f229bc	-	1	mark vague briefs, direction approval and missed rules
@@ -155,7 +155,7 @@ evals/creative-director/scenarios-ambition.md	25	9ceb4b525f45	-	0	give ordinary 
 evals/creative-director/scenarios-assessment.md	44	2effa8ce691c	-	0	give inflated copy assessment and recommendation excerpts
 evals/creative-director/scenarios-attention.md	50	d16c7a0a26b1	-	0	give forgettable, false and unproven hooks to judge
 evals/creative-director/scenarios-b17.md	10	309b9340fe36	-	0	ask government design and service video accessibility
-evals/creative-director/scenarios-bar.md	71	d9d248d12abf	5e67a492279d	1	give coaching, vendor, award and hiring problems
+evals/creative-director/scenarios-bar.md	71	d9d248d12abf	4db9fb01e140	2	give coaching, vendor, award and hiring problems
 evals/creative-director/scenarios-cu.md	54	9df98d610cd7	a1e5a68b03cd	1	give ad testing, stage formats and growth shortcuts
 evals/creative-director/scenarios-e1r2.md	51	1712904ed46c	-	0	give eight briefing, approval, budget and ordering cases
 evals/creative-director/scenarios-ftr.md	24	2645998cd79a	-	0	give vague brief, skipped direction and revision cases
@@ -171,7 +171,7 @@ evals/creative-director/scenarios-w4.md	9	4d99f858dfca	-	0	ask design system val
 evals/creative-director/scenarios.md	96	581b10c5b8c8	-	0	give ten briefs, reviews, rights and calendar cases
 evals/copywriter/scenarios-r2.md	33	1c479d78487c	-	0	Route short copy cases to the right playbook without naming people
 evals/crm-email-specialist/b3-questions.md	111	9c91c3838648	-	0	Answer bounce codes, header limits, DMARC reports and BIMI records
-evals/crm-email-specialist/d2-questions.md	201	3c5e1b1ea47e	-	0	Explain sunset windows, opt-in routes, dynamic blocks and small tests
+evals/crm-email-specialist/d2-questions.md	201	3c5e1b1ea47e	89dbd9d3d72e	1	Explain sunset windows, opt-in routes, dynamic blocks and small tests
 evals/crm-email-specialist/d32-questions.md	208	800d89c4bb7f	-	1	Recall lead rotation, ramp, stop rules and record merge behaviour
 evals/crm-email-specialist/d43-questions.md	183	f10009e43cf1	-	0	Quote vendor limits for assignment, capping, templates and sender thresholds
 evals/crm-email-specialist/d60-questions.md	252	795962f2ed5d	-	0	Handle WhatsApp tiers, Salesforce, Zoho and MoEngage platform defaults

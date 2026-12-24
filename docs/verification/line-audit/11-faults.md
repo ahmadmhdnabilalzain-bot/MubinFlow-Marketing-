@@ -378,3 +378,12 @@ not edited. Faults to mend at source:
 - docs/standards/skill-matrix-marketing-strategist.md
   brought to the owner rules (staff, logins, meetings, signing, voice)
   and mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- docs/standards/product-policy.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- docs/standards/quality-bar.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

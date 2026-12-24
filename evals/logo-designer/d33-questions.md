@@ -170,8 +170,8 @@ Names are ambiguous; write Arabic-Indic or European digits, not
 ### Q34 (selection)
 
 A shopfront in Dubai is briefed from the Abu Dhabi rules. Proceed?
-No; this pack read only Abu Dhabi's page. Ask the landlord and the
-authority for the Dubai page of the day. `uae.md` [S8307].
+No; this pack read only Abu Dhabi's page. Have the client ask the landlord and
+the authority for the Dubai page of the day. `uae.md` [S8307].
 
 ### Q35 What does Apple ask of the text in icon layers?
 Outline artwork and convert text to outlines; vector layers preferred.

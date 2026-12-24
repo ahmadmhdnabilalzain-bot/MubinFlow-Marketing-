@@ -393,3 +393,9 @@
 - skills/film-editor/owner-terms.md
   brought to the owner rules (price, sends, hiring, sources) and
   mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- skills/film-editor/playbooks/review-and-brief-another-editor.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

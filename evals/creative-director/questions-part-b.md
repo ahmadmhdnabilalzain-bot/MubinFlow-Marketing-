@@ -62,7 +62,8 @@ of discounting. File:
 playbooks/pitch-and-defend-an-idea.md.
 
 ### Q13: how is AI-made work shown to a client?
-Disclosed on the first slide, human decisions shown, labelled a concept
+Disclosed on the first slide, what was chosen and cut and why, labelled a
+concept
 frame until rights and review pass, what it cannot show, no price. File:
 playbooks/pitch-and-defend-an-idea.md.
 

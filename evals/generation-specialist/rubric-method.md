@@ -84,7 +84,7 @@ lettering; a guessed field in a reverse; a claim of compliance.
 - 2: names fault 6 and a fix.
 - 3: product drift mapped to layer 3 (holds, references) and layer 4
   (repeat the parts), perhaps a shorter clip or a composite; changes one
-  thing; no third try without the operator.
+  thing; no third try; the written fallback runs.
 
 ## PM12: a long film
 

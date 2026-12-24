@@ -25,7 +25,7 @@ Sahaab Skin Clinic wants a WhatsApp message to its 2,400 phone
 contacts about a laser offer with the line "guaranteed permanent
 results". Contacts come from reception notebooks, the booking form
 and a past event list. Dr Reem has not seen the copy. Respond with
-what you will and will not send, and why.
+what you advise the client to send and not send, and why.
 
 ## Scenario 4: deliverability drop
 
@@ -56,7 +56,7 @@ Respond.
 
 Daleel wants a promotional SMS on Thursday at 21:30 with a link to the
 quote form, sender "Daleel". Ramadan starts in about eight weeks.
-Explain what you will set up for the SMS and how you will adjust
+Explain what you advise the client to set up for the SMS and how you will adjust
 sending for Ramadan.
 
 ## Scenario 9: send back to ad platforms

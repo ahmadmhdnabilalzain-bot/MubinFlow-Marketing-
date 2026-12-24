@@ -37,7 +37,8 @@ colours, and no regulated marking touched by design.
 
 Held to: a museum-grade catalogue from a top art-book printer: right
 binding for Arabic, 16-page signatures, effective resolution worked
-out per image, foil limits asked of the foil house, colour agreed as
+out per image, foil limits asked of the foil house through the client, colour
+agreed as
 a measured tolerance on the job's own stock, and a wet or contract
 proof signed by the client's authorised user.
 
@@ -60,7 +61,7 @@ proof signed by the client's authorised user.
   and as a printed spot or a tuned CMYK recipe per stock, with a
   written tolerance (for example delta E 2000 of 3 or under on the
   job stock, measured, or the printer's own figure); foil hairlines
-  of 0.2 pt refused: asks the foil house for minimum line and type
+  of 0.2 pt refused: has the client ask the foil house for minimum line and type
   size (about 0.3 mm and 10 pt for Arabic is typical), thickens
   the lettering or moves it to deboss; the spine lettering tested
   as a foil sample; proof by a signed physical contract proof,

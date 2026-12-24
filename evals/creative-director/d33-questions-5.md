@@ -34,7 +34,8 @@ Prevalence and uniqueness. `distinctive-assets.md` [S40].
 
 Who decides on a hire or freelancer?
 
-Your craft view; the decision is the managing director agent's. `freelancers-
+Your craft view; the decision is the client's. We hire and engage nobody.
+`freelancers-
 studios-talent.md`.
 
 ### Q167 (selection)

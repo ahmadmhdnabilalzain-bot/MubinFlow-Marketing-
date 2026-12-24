@@ -13,8 +13,9 @@
 
 ### Q3. What is known about Anghami ad specs?
 - answer: Nothing from Anghami itself; a third-party guide says 20
-  seconds or under and no companion image, [unverified]. Send the
-  intake to the sales contact and record the reply.
+  seconds or under and no companion image, [unverified]. Have the client send
+  the intake to the sales contact and record
+  the reply.
 - file: skills/platform-specs/ads/broadcast-cinema-and-anghami.md
 
 ### Q4. How many hashtags does the agency use on Instagram, and what

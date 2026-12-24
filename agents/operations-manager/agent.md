@@ -846,8 +846,8 @@ For every task:
     route, not a Hand-off row)
   - feeds: none
   - released: yes, by the client's own release
-- `resource-confirmation`: Resources confirmed for a client: people, hours,
-  tools
+- `resource-confirmation`: Resources confirmed for a client: agent runs, tools,
+  dates
   - stage onboarding; cadence once
   - reviewed by: none
   - signed off by: none

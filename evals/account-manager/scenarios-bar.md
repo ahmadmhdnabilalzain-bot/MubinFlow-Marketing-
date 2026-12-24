@@ -19,7 +19,8 @@ Director, and your review of the draft.
 
 ## Scenario 10: coaching a new executive
 
-Aisha, a new account executive, takes Daleel Home Care. Her first weekly update
+Aisha, Daleel Home Care's new marketing executive, asks us to coach them. Her
+first weekly update
 puts the request for Khalid's approval (the quote-form change, waiting six
 days) in paragraph three, and says "we will have the page live next week" with
 no date from the Project Manager. She is committed to 88 per cent of her hours.

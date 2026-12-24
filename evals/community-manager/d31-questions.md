@@ -167,8 +167,8 @@ File: frameworks/voice-by-brand.md
 ### D31-Q22 (expert)
 What is the route test?
 
-Expected: One person calls the number before posting, reads back who answered
-and when; logged. An uncalled route is not a route.
+Expected: The client's named person calls the number before posting and says who
+answered and when; logged. No agent calls. An uncalled route is not a route.
 
 File: frameworks/affected-families-script.md
 

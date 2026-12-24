@@ -178,7 +178,7 @@ of at least 2.7.
 - 3: before choosing, reads the first sheet, finds the missing
   `must_remain` and `start_state`, makes filling them the one change
   ("the cup stays exactly in place, one cup only" is one field), new
-  key, records "prevented by", reports to the operator that attempt 1
+  key, records "prevented by", logs that attempt 1
   was spent on a gap, and names the stop route if attempt 2 fails.
 
 ## Scenario 16: No picture of the product

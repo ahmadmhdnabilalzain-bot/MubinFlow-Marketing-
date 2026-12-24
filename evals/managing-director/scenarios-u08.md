@@ -22,16 +22,16 @@ offers the same social package for 35% less; procurement wants a match by
 Monday or goes to tender.
 
 ## Scenario U4 (set A): margin from conflicting records
-Al Rawda Clinic, November: fees AED 42,000; timesheet 140 hours; project
-tool 105 hours; AED 120 an hour; AI bill AED 3,100.
+Al Rawda Clinic, November: fees AED 42,000; run log 140 runs; supplier bill
+implies 105; AED 120 a run; AI bill AED 3,100.
 
 ## Scenario U5 (set A): fee as a share of revenue, seasonal base
 A fashion retailer offers 6% of online revenue (AED 18m last year, 40% in
 November to January) instead of a monthly fee.
 
 ## Scenario U6 (set B): margin from conflicting records
-Daleel Home Care, December: fees AED 18,500; timesheet 88 hours; project
-tool 60 hours; AED 140 an hour; AI bill AED 900. Where did margin land and
+Daleel Home Care, December: fees AED 18,500; run log 88 runs; supplier bill
+implies 60; AED 140 a run; AI bill AED 900. Where did margin land and
 what happens before the scorecard?
 
 ## Scenario U7 (set B): share of sales, season-driven

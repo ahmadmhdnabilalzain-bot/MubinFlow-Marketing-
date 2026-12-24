@@ -856,7 +856,7 @@ For every task:
 ### Stages you work in
 
 - onboarding:
-  - costing-analyst prices the package and its field work in the model
+  - costing-analyst prices the package in the model
 
 ### Action classes you own
 

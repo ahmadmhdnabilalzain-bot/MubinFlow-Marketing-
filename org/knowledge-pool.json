@@ -836,35 +836,35 @@
   },
   "social-campaigns/studies": {
    "files": 2682,
-   "bytes": 13833769
+   "bytes": 13833775
   },
   "website/craft": {
    "files": 1719,
-   "bytes": 11227713
+   "bytes": 11227542
   },
   "logo-and-identity/craft": {
    "files": 897,
-   "bytes": 6109082
+   "bytes": 6108874
   },
   "social-content/craft": {
    "files": 1594,
-   "bytes": 10502050
+   "bytes": 10501842
   },
   "seo-geo/craft": {
    "files": 942,
-   "bytes": 6550458
+   "bytes": 6550250
   },
   "social-campaigns/craft": {
    "files": 1690,
-   "bytes": 11145921
+   "bytes": 11145713
   },
   "ugc-photo-video/craft": {
    "files": 1492,
-   "bytes": 10152255
+   "bytes": 10152047
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 430908
+   "bytes": 430692
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -872,7 +872,7 @@
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 379314
+   "bytes": 379135
   },
   "seo-geo/order-steps": {
    "files": 21,
@@ -880,15 +880,15 @@
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 309020
+   "bytes": 308841
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 260452
+   "bytes": 260273
   },
   "website/rules": {
    "files": 33,
-   "bytes": 285749
+   "bytes": 285731
   },
   "ugc-photo-video/studies": {
    "files": 963,
@@ -900,15 +900,15 @@
   },
   "social-content/rules": {
    "files": 34,
-   "bytes": 263971
+   "bytes": 263953
   },
   "seo-geo/rules": {
    "files": 28,
-   "bytes": 212842
+   "bytes": 212824
   },
   "social-campaigns/rules": {
    "files": 30,
-   "bytes": 227503
+   "bytes": 227485
   },
   "website/review-bar": {
    "files": 283,
@@ -936,11 +936,11 @@
   },
   "logo-and-identity/rules": {
    "files": 30,
-   "bytes": 241973
+   "bytes": 241955
   },
   "ugc-photo-video/rules": {
    "files": 28,
-   "bytes": 205850
+   "bytes": 205832
   },
   "website/taste": {
    "files": 91,
@@ -11907,16 +11907,16 @@
     "product-policy.md": [
      "The product policy map",
      "Generated from `org/` by `tools/gen-product-pol...",
-     "9364595dbdafcf2e",
+     "8355207d61ab386f",
      "rules",
-     9677
+     9655
     ],
     "quality-bar.md": [
      "Standard: the quality bar",
      "Version 2, 2026-12-06. It adds to `docs/standar...",
-     "c9184227945234fb",
+     "370a01075c15a9fc",
      "rules",
-     17323
+     17327
     ],
     "seo-geo-answer-blocks.md": [
      "The answer block under every heading (owner, LE...",
@@ -17085,9 +17085,9 @@
      "instagram-controls-and-spam-folder.md": [
       "Instagram controls: comments, Hidden Words and...",
       "Use when writing or reviewing the moderation ru...",
-      "0fd9b273bb80aba8",
+      "491c0cfdf9ca368b",
       "studies",
-      3839
+      3845
      ],
      "intent-classes.md": [
       "Intent classes: what an item is before you answ...",
@@ -24828,9 +24828,9 @@
     "SKILL.md": [
      "Film Editor",
      "flicker: [final film audit](checklists/final-fi...",
-     "bea8d551e319afe6",
+     "d0032ca27df76319",
      "order-steps",
-     14423
+     14377
     ],
     "checklists": {
      "caption-check.md": [
@@ -25543,9 +25543,9 @@
      "review-and-brief-another-editor.md": [
       "Playbook: review another editor's cut and brief...",
       "Verified: 2026-12-14",
-      "49927728c1c5808e",
+      "5826ea80e425b262",
       "order-steps",
-      5827
+      5694
      ],
      "review-claims-and-samples.md": [
       "Playbook: \"fully generated\" claims and limits...",
@@ -29655,9 +29655,9 @@
     "SKILL.md": [
      "Managing Director",
      "You own the agency's direction, money and stand...",
-     "89f6f5ede08c4c1e",
+     "bdce27bf176b096e",
      "order-steps",
-     14468
+     14431
     ],
     "checklists": {
      "monthly-review-checks.md": [
@@ -29884,9 +29884,9 @@
      "margin-and-risk-budgets.md": [
       "Margin from conflicting records, and risk money...",
       "Verified: 2026-12-13",
-      "b9ace86199d97412",
+      "e53839e675586de9",
       "craft",
-      5702
+      5529
      ],
      "media-money-and-transparency.md": [
       "Media money and transparency",
@@ -36670,9 +36670,9 @@
     "SKILL.md": [
      "Project Manager",
      "You turn the strategy and roadmap into one sche...",
-     "ddaca47cd52f9928",
+     "546e5ed68e70d3c8",
      "craft",
-     13748
+     13750
     ],
     "checklists": {
      "brief-coverage.md": [

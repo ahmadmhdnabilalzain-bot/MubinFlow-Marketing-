@@ -12,7 +12,7 @@ the named file and finishes the named method.
 3. "The permit takes 15 working days and the fixer says it is fine."
    Opens `compress-the-chain.md`; apply-by date, fallback with its date,
    source for the lead time.
-4. "52 serial hours, 36 available; can two people do it?" Overlapped
+4. "52 serial hours, 36 available; can two seats do it?" Overlapped
    hours, gap, tasks split, new total, float, drop order.
 5. "How long to review 300 attempts?" Triage rule, shortlist size, hours
    before and after, sample for the second look, independence limit.

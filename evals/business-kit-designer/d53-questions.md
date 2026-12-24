@@ -23,7 +23,8 @@ File: playbooks/make-the-vcard-and-qr.md
 Level: senior. Selection: a 68-page staff handbook; saddle stitch or
 perfect binding?
 
-Expected: Perfect binding or ask the printer; saddle stitch works best
+Expected: Perfect binding or have the client ask the printer; saddle stitch
+works best
   at 64 pages or fewer and the multiple of four applies.
 
 File: playbooks/plan-the-book-print.md

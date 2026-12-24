@@ -132,8 +132,9 @@ File: `fonts/licences-in-practice.md`
 
 ### Q22 (selection)
 A bilingual product UI with a small budget: one family or two?
-Expected answer: One family that carries both scripts (for example Noto Sans
-and Noto Sans Arabic); it halves the file budget.
+Expected answer: One family that carries both scripts (for example Inter with
+IBM Plex Sans
+Arabic); it halves the file budget.
 File: `fonts/choose-by-register.md`
 
 ### Q23 (expert)

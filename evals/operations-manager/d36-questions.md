@@ -99,7 +99,7 @@ Key: As a forecast.
 File: playbooks/service-levels-arabic.
 
 ### QD36-om19 [selection]
-Q: A project plan has one person at 85% with no decision.
+Q: A project plan has one seat at 85% with no decision.
 Key: Decline; above 80% needs a stated decision.
 File: playbooks/sign-off-gates.
 

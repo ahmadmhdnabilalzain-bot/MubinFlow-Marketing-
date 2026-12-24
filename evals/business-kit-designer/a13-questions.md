@@ -83,7 +83,8 @@ conversion, embeds all fonts and flattens transparency.
 ### A13
 Which Ghostscript manual lines disagree on PDF/X versions, and what do you do?
 One line says versions 1, 3 and 4; a warning says only 1 and 3. Treat
-X-4 as unproven and ask the printer. `library/m7/ghostscript-pdfx-switches.md`
+X-4 as unproven and have the client ask the printer.
+`library/m7/ghostscript-pdfx-switches.md`
 [S34409].
 
 ### A14 A 90 by 55 mm card, 3 mm bleed on the MediaBox. What TrimBox offsets?

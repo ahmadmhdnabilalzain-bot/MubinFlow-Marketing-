@@ -78,7 +78,7 @@
     },
     {
       "id": "resource-confirmation",
-      "name": "Resources confirmed for a client: people, hours, tools",
+      "name": "Resources confirmed for a client: agent runs, tools, dates",
       "stage": "onboarding",
       "inProduct": false,
       "producer": "operations-manager",
@@ -1324,7 +1324,7 @@
     },
     {
       "id": "client-update",
-      "name": "Weekly client update and meeting notes",
+      "name": "Weekly client update",
       "stage": "reporting",
       "inProduct": true,
       "producer": "account-manager",

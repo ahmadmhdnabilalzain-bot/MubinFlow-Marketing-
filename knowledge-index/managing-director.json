@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"553c0d7b93",
+   "hash":"ae09afe714",
    "tags":[
    "frameworks","playbook","agency","read","proposals","client","price",
    "pricing"
@@ -13,7 +13,7 @@
    [88,2,"Operating principles"],
    [112,2,"Definition of done"],
    [120,2,"Acting alone"],
-   [144,2,"Escalation"],
+   [143,2,"Escalation"],
    [154,2,"Router"],
    [155,3,"Playbooks"],
    [174,3,"Frameworks"],
@@ -696,16 +696,16 @@
   ]},
   {"file":
    "margin-and-risk-budgets.md",
-   "hash":"1abc2435f1",
+   "hash":"b689302036",
    "tags":[
-   "work","hours","margin","cost","records","risk","loss","mitigations"
+   "margin","work","records","risk","cost","loss","mitigations","month"
   ],"sections":[
    [1,1,"Margin from conflicting records, and risk money under a…"],
    [10,2,"1. Margin when the time records disagree"],
-   [43,2,"2. A risk portfolio under a hard budget"],
-   [70,2,"3. A target the budget cannot reach, and a lost source"],
-   [88,2,"Choosing"],
-   [105,2,"Traps"]
+   [39,2,"2. A risk portfolio under a hard budget"],
+   [66,2,"3. A target the budget cannot reach, and a lost source"],
+   [84,2,"Choosing"],
+   [101,2,"Traps"]
   ]},
   {"file":
    "media-money-and-transparency.md",

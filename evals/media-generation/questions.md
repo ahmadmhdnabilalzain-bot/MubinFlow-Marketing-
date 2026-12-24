@@ -210,8 +210,8 @@ DECISION: The second attempt fixes an object that moved, which a must_remain
 line would have prevented. What is the one change?
 
 Expected answer: Fill the missing field (must_remain) and record 'prevented
-by: must_remain'; say to the operator that attempt 1 was spent on a gap in the
-sheet.
+by: must_remain'; log that attempt 1 was spent on a
+gap in the sheet.
 File: `second-attempt.md`
 
 ### Q25

@@ -16,9 +16,8 @@ frameworks/coaching-makers.md.
 Five; rung 3 is the exemplar pair (failing frame beside passing one).
 File: frameworks/coaching-makers.md.
 
-### Q4: who decides to hire staff or a freelancer over 90 days?
-The managing director; short freelancers inside the monthly cap are
-the operations manager's. File:
+### Q4: who decides a hire for a client's own studio?
+The client. We advise; we hire and engage nobody. File:
 frameworks/freelancers-studios-talent.md.
 
 ### Q5: how many candidates, from how many sources, and what do you ask

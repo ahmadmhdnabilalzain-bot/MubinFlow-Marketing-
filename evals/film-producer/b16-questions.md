@@ -75,8 +75,8 @@ Answer: ARRIRAW 4K 16:9 is 55 fps on a 1 TB drive, 120 on 2 TB: write a
 The house lists a High Speed licence "available". Does 120 fps stay in
 the plan?
 
-Answer: only a licence installed on the hired body counts; ask the house
-to confirm, add a hire line (7 or 30 days) or plan 60 fps on the base
+Answer: only a licence installed on the hired body counts; have the client ask
+the house to confirm, add a hire line (7 or 30 days) or plan 60 fps on the base
 body. File: `frameworks/camera-specs-and-flicker.md`.
 
 ### B16-Q9: short-form loudness

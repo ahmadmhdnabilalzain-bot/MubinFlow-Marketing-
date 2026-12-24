@@ -67,8 +67,8 @@ manifest, three copies and a restore test, a one-page note. File:
 Who leads a team of editors in this app, and what do you do instead?
 
 Expected: you lead none; the Creative Director holds the editorial voice,
-the `quality-reviewer` judges, specialists own passes, the
-`managing-director` hires; you review cuts and brief editors. File:
+the `quality-reviewer` judges, specialists own passes, we hire nobody; you
+review cuts and brief editors. File:
 `SKILL.md`; `playbooks/review-and-brief-another-editor.md`.
 
 ### Q10

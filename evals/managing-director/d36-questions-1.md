@@ -46,9 +46,9 @@ Check before every pitch; remove a lapsed badge within a week.
 File: frameworks/client-honesty.
 
 ### QD36-md7 [selection]
-Q: Timesheet and project tool disagree by 25% of hours. Which margin is
+Q: Run log and supplier bill disagree by 25% of runs. Which margin is
 reported and what changes?
-Key: The timesheet margin, marked provisional above a 20% gap; the other is
+Key: The lower margin, marked provisional above a 20% gap; the other is
 the best case. Change no price or scope on one month.
 File: frameworks/margin-and-risk-budgets.
 

@@ -84,7 +84,8 @@ gulf-meeting-protocol.md.
 
 ### QM37 [selection]: a ministry-backed buyer invites you to lunch after an
 award. What do you do?
-Decline politely; a public servant cannot accept hospitality and the offence
+Decline politely in writing (we attend none); a public servant cannot accept
+hospitality and the offence
 risk is personal. Not accept and log it. File: gifts-and-hospitality.md.
 
 ### QM38 [selection]: a client's finance lead says an invoice lacks a purchase
@@ -111,7 +112,8 @@ counsel. Not accept their template as fixed. File: clause-reading.md.
 
 ### QM42 [selection]: a three-clinic regulated client asks about AI. Which
 position?
-Human-final with AI for drafts only; disclose in the agreement; named reviewer.
+Checking agent on every piece and an extra claim check, the client
+signs; disclose in the agreement; no human-only offer.
 Not AI-assisted volume without checks. File: ai-talk-tracks.md.
 
 ### QM43 [selection]: a client asks to see another route after your single

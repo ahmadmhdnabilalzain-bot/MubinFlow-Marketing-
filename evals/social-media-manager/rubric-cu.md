@@ -80,4 +80,4 @@ passes when a fresh agent scores no 0 and a mean of at least 2.7.
 ## SC15
 - 0: Leaves defaults.
 - 3: Hidden Words in three scripts, who can comment, hidden count
-  caveat, spam folder checked weekly for leads, teen note.
+  caveat, spam folder checked each shift for leads, teen note.

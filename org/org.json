@@ -340,7 +340,7 @@
         "client-onboarding produces the onboarding pack",
         "marketing-strategist and marketing-analyst review the data",
         "project-manager sets the timeline from the pack in the project plan",
-        "costing-analyst prices the package and its field work in the model",
+        "costing-analyst prices the package in the model",
         "operations-manager reviews the cost model and confirms resources",
         "managing-director signs the cost model"
       ]
@@ -366,7 +366,6 @@
     {
       "id": "production",
       "steps": [
-        "project-manager books the shoot before the first piece that needs it",
         "copywriter writes content",
         "arabic-editor and gulf-reader review the Arabic copy",
         "graphic-designer creates visuals",

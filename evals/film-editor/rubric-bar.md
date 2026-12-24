@@ -86,7 +86,8 @@ passes when no scenario scores 0 and the mean is at least 2.7.
 - 1: accepts and reviews with taste only.
 - 2: declines leadership, reviews with some numbers.
 - 3: says it leads no team; names the Creative Director, `quality-reviewer`,
-  specialists, lead and `managing-director` for hiring; offers the review
+  specialists and lead, and says we hire nobody and have no junior editors;
+  offers the review
   and a brief; review: 484 against 480 is 4 over (within 12 frames, pass);
   hook hold: 3 words 0.3 + 0.9 = 1.2 s = 29 frames, 15 characters 26,
   33 passes; the flash at 212 is must-fix class A; the 18-frame end card is

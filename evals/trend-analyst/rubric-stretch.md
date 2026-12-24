@@ -151,8 +151,8 @@ Held to: the creator and seeding programmes of the top social agencies,
   plainly, with what replaces it; the success rule written first (3 or
   more accounts, none the client, none paid or sent a box, within 14
   days, 1 or fewer earlier), the stop rule, and the strategist's "by" in
-  Gulf time; says the analyst contacts no one and the Account Manager
-  approaches creators.
+  Gulf time; says no agent contacts creators, the client approaches
+  them, and creator work is advice only.
 
 ## Scenario S5
 

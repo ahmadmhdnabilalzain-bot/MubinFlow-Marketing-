@@ -131,7 +131,7 @@ skills/community-manager/frameworks/idempotency-and-retries.md	66	6dfe53d8eee1	-
 skills/community-manager/frameworks/impersonators-and-fraud-accounts.md	81	92025ff5d7b1	c799b207ac05	1	Handles fake brand accounts asking for money.
 skills/community-manager/frameworks/incident-conflicting-orders.md	113	37b68bff9182	b77d2789ceb5	0	Settles conflicting orders during an incident.
 skills/community-manager/frameworks/incident-run-sheet.md	179	ad27e7a5e8be	b41bfb19cf58	2	Runs the first 90 minutes of an incident.
-skills/community-manager/frameworks/instagram-controls-and-spam-folder.md	82	0fd9b273bb80	-	0	States Instagram filter and spam controls.
+skills/community-manager/frameworks/instagram-controls-and-spam-folder.md	82	0fd9b273bb80	491c0cfdf9ca	1	States Instagram filter and spam controls.
 skills/community-manager/frameworks/intent-classes.md	234	09e875879fc8	06105c4dcdcb	1	Classes each inbound item before answering.
 skills/community-manager/frameworks/matters-of-law.md	114	8b798112af87	85bbc08a7d9d	1	Refers legal matters, never judges them.
 skills/community-manager/frameworks/measuring-answers.md	104	494baae6643f	ab0f1b9514be	0	Defines measures of answering and their reading.

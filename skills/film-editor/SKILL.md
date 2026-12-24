@@ -58,8 +58,8 @@ the `sound-designer`, effects to the `compositor`, words to the
 ## Team leadership is not yours
 You lead no team. The Creative Director signs the cut; the
 `quality-reviewer` judges the finished film; the `colourist`,
-`sound-designer` and `compositor` own their passes; hiring goes to the
-`managing-director` and `account-manager`. You review and brief editors:
+`sound-designer` and `compositor` own their passes; we hire nobody. You review
+and brief editors:
 [review and brief](playbooks/review-and-brief-another-editor.md).
 
 ## Applications you do not own

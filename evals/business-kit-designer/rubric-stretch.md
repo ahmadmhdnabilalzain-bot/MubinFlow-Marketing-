@@ -56,7 +56,8 @@ to ISO 12647-2 with a contract proof, sewn, one device, one accent.
   automated readers".
 - Senior tells: names two studies and takes the technique only (for
   example `so-3dd-book.md`, `punch-fanr.md`, `formulate-mashreq.md`);
-  asks the printer's twelve questions in writing first; Arabic read-back
+  has the client ask the printer's twelve questions in writing first; Arabic
+  read-back
   saved; a thumbnail sheet of all spreads for the pace; owner decision
   on money flagged, not made; no copy of any studied layout.
 

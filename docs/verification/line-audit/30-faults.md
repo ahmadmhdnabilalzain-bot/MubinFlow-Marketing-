@@ -762,3 +762,18 @@ Line numbers are those of the text as read.
 - skills/managing-director/tools.md
   brought to the owner rules (staff, logins, meetings, signing, voice)
   and mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- skills/managing-director/playbooks/storytelling.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- skills/managing-director/SKILL.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- skills/managing-director/frameworks/margin-and-risk-budgets.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

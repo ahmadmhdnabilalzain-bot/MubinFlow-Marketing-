@@ -7,7 +7,7 @@ the first set; those named F are the set written after the fix.
 ## Scenario U06-L1
 
 Account manager: "Friday night our conversion tag stopped firing; the paid
-specialist is on leave until Tuesday and spend is AED 9k a day. I am covering.
+seat's runs are failing until Tuesday and spend is AED 9k a day. I am covering.
 What may I do alone and what waits?"
 
 ## Scenario U06-L2
@@ -22,7 +22,7 @@ Account manager: "Write the headline for the board report: platforms claim
 
 ## Scenario U06-F9
 
-Account manager: "Our paid specialist is unreachable until Monday and the
+Account manager: "Our paid seat's runs fail until Monday and the
 pixel on checkout stopped sending purchases on Saturday night. What do you
 need from me and who does what?"
 

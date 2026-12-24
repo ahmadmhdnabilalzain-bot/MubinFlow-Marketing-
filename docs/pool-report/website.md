@@ -21,7 +21,7 @@ token is counted as four characters unless a line says it was measured.
   quick checks
 - Keep the talk cards free of a script after the merge; regenerate
 
-Ingest journal: 5483 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 5491 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
@@ -31,7 +31,7 @@ Ingest journal: 5483 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 33 | 279 KB |
-| craft | 1719 | 10965 KB |
+| craft | 1719 | 10964 KB |
 | taste | 91 | 276 KB |
 | studies | 2823 | 15293 KB |
 | review-bar | 283 | 1488 KB |
@@ -67,11 +67,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 473 KB | 120988 |
-| review | 299 KB | 76614 |
-| plan | 259 KB | 66396 |
-| study | 619 KB | 158552 |
-| all | 252 KB | 64479 |
+| make | 473 KB | 120984 |
+| review | 299 KB | 76609 |
+| plan | 259 KB | 66391 |
+| study | 619 KB | 158547 |
+| all | 252 KB | 64475 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -102,7 +102,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 414113 | 103528 |
+| stable door prefix (cached) | 414095 | 103524 |
 | pack list after it | 462 | 116 |
 
 By size, 93.8 per cent of a call is the stable prefix, which a warm call reads

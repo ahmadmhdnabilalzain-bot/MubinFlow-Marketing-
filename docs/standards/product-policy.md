@@ -138,7 +138,7 @@ Standing release: none.
 Person: none.
 
 #### `send-reminder-or-invitation-from-signed-template`
-Approver reminder or meeting invitation from a template
+Approver reminder from a template
 Agent: account-manager. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
 Standing release: none.

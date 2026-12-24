@@ -17,12 +17,13 @@ check when the 6 second cut comes back.
 
 The Creative Director says: "Grade the Sahaab film in Resolve Studio and
 use magic mask on the skin." The shoot files are 10-bit UHD at 50 fps. The
-agency has no Resolve Studio seat. A freelancer owns the free version.
-Say whether the freelancer can do it, what Studio adds, and what you do.
+agency has no Resolve Studio seat. The client's own freelancer owns the free
+version. Say whether they can do it, what Studio adds, and what you do.
 
 ## Scenario B3: the same-day Mac turnaround
 
-A freelancer with Final Cut Pro on a Mac will cut a 15 second Daleel Home
+The client's own editor with Final Cut Pro on a Mac will cut a 15 second Daleel
+Home
 Care story the same afternoon from your locked 360-frame timeline at 24
 fps. The sound-designer has made stems. Write the package, what travels
 and what does not, and the check on the return, which arrives at 359

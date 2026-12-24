@@ -218,3 +218,9 @@
   wait, with no holding line, and a second paragraph repeating the
   hand-over with one. Now one section: one holding line may stand. Why:
   org/settled/README.md, replies at an urgent matter.
+
+## Lead rulings, reading-9, second round
+
+- skills/community-manager/frameworks/instagram-controls-and-spam-folder.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

@@ -62,7 +62,8 @@ a comment on a collab post is hidden by its owner only
 ## Failure modes
 
 - Filters set once and forgotten: slang and new scams slip through.
-- A genuine complaint lost in the Spam folder: check weekly.
+- A genuine complaint lost in the Spam folder: check each
+  shift.
 - Hand-hiding on a desktop: the step exists only in the mobile app, so
   a rota that says "hide from the laptop" fails. [S19300]
 - Restricting someone you meant to block: they keep posting, unseen by

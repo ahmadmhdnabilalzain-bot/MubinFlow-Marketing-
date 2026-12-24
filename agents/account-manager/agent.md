@@ -912,7 +912,7 @@ For every task:
     the sign-off route, not a Hand-off row)
   - feeds: `website-motion`, `website-build`
   - released: yes, by the client's own release
-- `client-update`: Weekly client update and meeting notes
+- `client-update`: Weekly client update
   - stage reporting; cadence weekly
   - reviewed by: none
   - signed off by: none
@@ -1022,8 +1022,8 @@ the person named for the class makes the release.
   included (shown-to-client)
   - level 0: alone; level 1: alone; level 2: alone
   - standing release: none covers it
-- `send-reminder-or-invitation-from-signed-template`: Approver reminder or
-  meeting invitation from a template (shown-to-client)
+- `send-reminder-or-invitation-from-signed-template`: Approver reminder from a
+  template (shown-to-client)
   - level 0: alone; level 1: alone; level 2: alone
   - standing release: none covers it
 - `release-offer-or-claim`: Release an offer or a claim (public)

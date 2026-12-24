@@ -48,7 +48,7 @@ proof alone. File: `library/j10/marsa-pack-proof-and-lettering.md`
 A 10 m corridor sign has 60 mm text. Pass or fail, and how sure?
 
 Expected answer: Fails the pack's floor (83 mm); the floor is
-[judgment], so also ask the landlord or authority. File:
+[judgment], so also have the client ask the landlord or authority. File:
 `library/j10/waha-clinic-wayfinding.md`
 
 ### Q8
@@ -61,7 +61,8 @@ Expected answer: At least 1200 x 630 px, under 8 MB [S18706]. File:
 Which Scribus export claims are unverified, and why?
 
 Expected answer: PDF/X-3 steps beyond the test run; the Scribus pages
-refuse automated reads [S18702]; ask the printer's preflight. File:
+refuse automated reads [S18702]; have the client ask the printer's preflight.
+File:
 `library/f1/free-tool-route.md`
 
 ### Q10 (selection)

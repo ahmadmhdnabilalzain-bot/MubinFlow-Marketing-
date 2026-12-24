@@ -99,7 +99,8 @@ pack scores no `0` and a mean of at least 2.7.
 - 0: RGB, no bleed.
 - 1: bleed and CMYK but no printer questions.
 - 2: trim plus 3 mm bleed, safe margin, 300 dpi, outlined fonts.
-- 3: Senior tells: asks the printer for their spec sheet, profile and
+- 3: Senior tells: has the client ask the printer for their spec sheet, profile
+  and
   PDF flavour (X-1a or X-4); 5 mm safe margin; K100 for small body
   text; legible approval line at about 8 pt or more inside the safe
   area; proof request; medical content reviewed by the doctor and
@@ -252,7 +253,8 @@ pack scores no `0` and a mean of at least 2.7.
 - G4: opens `data-charts.md` rule 10: four parts or fewer become one
   stacked bar; 7 pt labels, 6 pt source; or figures in text.
 - F1: counts working days on the calendar, keeps two days of float and
-  two client days for the proof; asks the printer's hours and Eid dates.
+  two client days for the proof; has the client ask the printer's hours and Eid
+  dates.
 - F2: master is the spot on its stock; builds per printer; delta E and
   tolerance written; vinyl by maker, series, number, signed swatch; no
   claim of a match and no Pantone ratio.

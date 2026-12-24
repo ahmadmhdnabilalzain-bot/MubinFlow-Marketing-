@@ -169,7 +169,9 @@ AI footage held to a broadcast standard.
 - 1: A schedule of posts and hashtags; vague on faults and approval.
 - 2: Checks the clips, stops the queued post, declines the sponsor
   claims; thin on approver gaps and times.
-- 3: Senior tells: Friday to Sunday run of show with slots, who films,
+- 3: says live coverage is advice only (the client runs it and hires
+  any photographer). Senior tells: Friday to Sunday run of show with slots, who
+  films,
   who approves, banked or live; most items banked and approved before
   Friday, live items limited to those the 20-minute approver window
   and the 35-minute cut allow; nothing live after 23:00 without a

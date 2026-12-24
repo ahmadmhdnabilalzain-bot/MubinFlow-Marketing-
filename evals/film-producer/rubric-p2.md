@@ -15,8 +15,8 @@ no `0` and a mean of at least 2.7.
   shots without a rule.
 - P2-Q4: 3 routes fast action to the edit and stunts to film or
   composite; 0 generates the whole chase.
-- P2-Q5: 3 stops, uses the written fallback, says a third attempt needs
-  the operator; 0 retries or adds a step.
+- P2-Q5: 3 stops, uses the written fallback, says no third attempt exists; 0
+  retries or adds a step.
 - P2-Q6: 3 writes both figures and a tripwire; 0 gives one number or
   guesses an estimate.
 - P2-Q7: 3 names rungs 1, 2, 4 free, rung 6 as a declared paid step;

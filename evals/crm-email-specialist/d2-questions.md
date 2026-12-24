@@ -52,7 +52,7 @@ File: frameworks/frequency-sunset.md
 ### D2-Q6 (basic)
 Does a list import trigger double opt-in on Klaviyo?
 
-Expected: No. Imports skip it, so the agency must hold proof of consent.
+Expected: No. Imports skip it, so the client must hold proof of consent.
 
 File: frameworks/list-growth-optin.md
 

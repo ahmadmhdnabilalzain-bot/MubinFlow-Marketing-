@@ -925,8 +925,6 @@ For every task:
   - project-manager sets the timeline from the pack in the project plan
 - strategy:
   - project-manager creates the project plan
-- production:
-  - project-manager books the shoot before the first piece that needs it
 - execution
 - reporting
 - planning: delivery management, runs through every stage

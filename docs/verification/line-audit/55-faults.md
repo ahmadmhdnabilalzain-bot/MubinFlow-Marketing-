@@ -835,3 +835,24 @@ One line a fault: file, line after mending, said, now, why.
 - evals/operations-manager/questions-bar.md
   brought to the owner rules (staff, logins, meetings, signing, voice)
   and mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- evals/operations-manager/d36-questions.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/operations-manager/questions-bar.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/operations-manager/scenarios-e1r2.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/out-of-home/d26-questions.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/performance-lead/scenarios-u06.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/platform-specs/questions-gaps.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

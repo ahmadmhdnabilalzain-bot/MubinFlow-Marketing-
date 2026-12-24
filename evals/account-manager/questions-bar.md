@@ -11,8 +11,8 @@ File: playbooks/pitch-support.md
 
 ### Q2
 Who presents a pitch, and what can the agent not do?
-Expected: the owner or the Account Manager attends; the agent cannot attend,
-read a room or phone a buyer.
+Expected: nobody of ours attends; the answer is written only. The agent
+cannot attend, read a room or phone a buyer.
 File: playbooks/pitch-support.md
 
 ### Q3
@@ -23,8 +23,9 @@ File: playbooks/pitch-support.md
 
 ### Q6
 Who owns PR in an integrated campaign, and what do you do?
-Expected: no PR specialist on the roster; the client's PR person, a firm or a
-named agency person owns it; you write the integration brief and check releases.
+Expected: no PR specialist on the roster; the client's PR person, a firm or
+person of the client owns it; you write the integration brief and check
+releases.
 File: playbooks/integrated-campaign.md
 
 ### Q7

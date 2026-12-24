@@ -79,7 +79,8 @@ cause, next step). File: numbers-storytelling.md.
 The recommendation and the decision needed, with its date. File:
 executive-notes.md.
 
-### QM17 [core]: what must you do at the start of a recorded call?
+### QM17 [core]: what must a client do at the start of its own
+recorded call (we hold none)?
 Say you will record, ask for consent, store the recording with the project,
 delete it on the promised schedule. File: remote-meetings.md.
 

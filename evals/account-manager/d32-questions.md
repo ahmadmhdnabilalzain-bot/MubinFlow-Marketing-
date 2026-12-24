@@ -88,7 +88,7 @@ File: playbooks/escalation-talks.md
 ### D32-Q12 (expert)
 Who approves deleting live data on offboarding?
 
-Expected: The managing-director agent approves; the client confirms what is
+Expected: The owner approves; the client confirms what is
   theirs.
 
 File: playbooks/offboarding.md

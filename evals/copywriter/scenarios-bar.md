@@ -46,7 +46,7 @@ asset, what you write instead, and who holds the pause.
 
 Input. A junior sends four captions whose first lines begin "We are
 proud to...", one claims "the freshest in Dubai", and the Arabic
-mirrors the English word order. A freelance translator has returned an
+mirrors the English word order. The client's own translator has returned an
 Arabic hook with no back-gloss. Task: say the level of edit, the order
 of faults, what you send back, what you log and who gets the Arabic
 faults.

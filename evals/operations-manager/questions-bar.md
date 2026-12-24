@@ -151,8 +151,8 @@ File: reviews-in-the-room.md
 ### Q23
 Name three operations-side kick-off tasks.
 
-Expected: Any three of: project and fields in the task tool; time codes with
-mandatory task id; the portal login working and the Connect
+Expected: Any three of: project and fields in the task tool;  the portal login
+working and the Connect
 button links made, no password taken; signed service-level sheet;
 change log and burn baseline; backups named; first review date; asset
 inventory started.

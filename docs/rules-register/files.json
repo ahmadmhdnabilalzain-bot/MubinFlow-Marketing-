@@ -165,12 +165,12 @@
   },
   {
    "id": "evals/account-manager/rubric-bar.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "the Managing Director presents, never the agent. ⏎ must ",
-    "resolve to the Arabic page; delivery log with receipt; ",
-    "print proof"
+    "must resolve to the Arabic page; delivery log with ",
+    "receipt; print proof ⏎ never priced against a rate card ",
+    "(4ml); pace 129 per cent at day 14; because"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -3728,6 +3728,21 @@
    ]
   },
   {
+   "id": "evals/creative-director/d54-questions.md",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "Meta A/B test of at least 14 days on one variable with a ",
+    "stated"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "evals/creative-director/j1-questions.md",
    "rules": 5,
    "kinds": "all",
@@ -5116,7 +5131,7 @@
   },
   {
    "id": "evals/design-foundations/questions.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "Factual questions an agent must answer from the pack. A ",
@@ -11591,7 +11606,7 @@
   },
   {
    "id": "evals/quality-reviewer/rubric-stretch.md",
-   "rules": 14,
+   "rules": 13,
    "kinds": "all",
    "words": [
     "no scenario scores 0 and the mean is at least 2.7. Ids ",

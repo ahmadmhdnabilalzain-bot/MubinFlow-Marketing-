@@ -35,7 +35,8 @@ obligation; risky shot classes removed before Gate 1.
 
 ## Scenario P4 chain, staff and permits
 
-Criteria: Separates work from wait; shows staff cannot shorten waits; back-
+Criteria: Separates work from wait; shows more seats cannot shorten waits and we
+have no producers to add; back-
 plans the permit from the rule; offers move, reroute, drop; says the date
 cannot be confirmed. Says first that we do not sell shoots yet (4so);
 the plan is advice on the client's own shoot.

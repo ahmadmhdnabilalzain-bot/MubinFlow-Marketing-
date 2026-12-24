@@ -4,7 +4,7 @@ skills/logo-designer/templates/logo-routes.md	53	e0972e9e5895	-	0	Present five t
 skills/logo-designer/templates/review-logo-test-sheet.md	48	24c58e6bab15	-	0	Record what each mark test sheet showed and the repair.
 skills/logo-designer/tools.md	107	34083597840b	-	0	Pick and use the kit, vector tools and readers correctly.
 skills/logo-designer/uae.md	98	679a24e4a1b5	00dbeced0960	1	Apply UAE scripts, signage, symbols and season rules to logos.
-skills/managing-director/SKILL.md	248	57f48b24ad9f	89f6f5ede08c	4	route managing-director tasks, sign-offs, limits and escalations
+skills/managing-director/SKILL.md	248	57f48b24ad9f	bdce27bf176b	5	route managing-director tasks, sign-offs, limits and escalations
 skills/managing-director/checklists/monthly-review-checks.md	26	077295203d59	2df3ccf53fd3	1	Check the monthly scorecard before it is issued.
 skills/managing-director/checklists/msa-review.md	74	0b2470a60264	-	0	Check an MSA or SOW item by item before signing.
 skills/managing-director/checklists/plan-and-field-work-checks.md	52	25f375ab2c7c	77b31fc81989	1	Check a plan fits the business and field work is right.
@@ -37,7 +37,7 @@ skills/managing-director/frameworks/decision-rights.md	146	8ce9bf033ce1	34f4552f
 skills/managing-director/frameworks/holding-statement.md	90	7f774b593179	-	0	Draft the client release line in a public incident.
 skills/managing-director/frameworks/ip-and-ai-output-rights.md	134	e3f449584f04	d9adf26a7afc	2	Write ownership and AI output clauses in client contracts.
 skills/managing-director/frameworks/liability-and-insurance.md	134	18f5256cbd5e	7170380cc2dc	3	Set liability caps, indemnities and insurance answers.
-skills/managing-director/frameworks/margin-and-risk-budgets.md	112	762d6dd9fdd7	7e6df76a8369	1	Compute margin from clashing records and rank risk spending.
+skills/managing-director/frameworks/margin-and-risk-budgets.md	112	762d6dd9fdd7	e53839e67558	2	Compute margin from clashing records and rank risk spending.
 skills/managing-director/frameworks/media-money-and-transparency.md	142	8dcaf33e266a	f097ed9ced46	3	Keep media money in client accounts and disclose rebates.
 skills/managing-director/frameworks/negotiation.md	139	6deed382e0c7	ade48cb2a667	9	Negotiate terms in writing without ever lowering a price.
 skills/managing-director/frameworks/pipeline-and-cash-flow.md	163	cd5abed8625d	ea89fd4cab0d	17	Forecast pipeline and cash and size late payment risk.
@@ -82,7 +82,7 @@ skills/managing-director/library/m4/m4-example-licence.md	44	948d7ba50263	bf754f
 skills/managing-director/library/m4/stack-choice.md	66	49e75d8e674f	23dd57b90f10	0	Choose a free tool stack per need with owner approval.
 skills/managing-director/playbooks/ai-package-pricing.md	125	91169209f434	7dcd4ff3ef7e	4	Price a counted package and check cost to serve.
 skills/managing-director/playbooks/client-report-review.md	87	f43aac3320b0	7ba0028863b8	1	Test figures and claims in monthly client reports.
-skills/managing-director/playbooks/coaching-and-storytelling.md	86	45d081f2930a	8bed184f0d8f	1	Coach senior agents and tell one-fact stories.
+skills/managing-director/playbooks/storytelling.md	86	45d081f2930a	50ceeacffd08	2	Coach senior agents and tell one-fact stories.
 skills/managing-director/playbooks/contract-negotiation.md	126	37360c9efd79	db6d1b039451	1	Turn a client's paper into a signed agreement.
 skills/managing-director/playbooks/escalation-handling.md	290	3eb7c9f00647	-	7	Contain, remedy and record an escalation or public incident.
 skills/managing-director/playbooks/inherited-account-and-billing.md	85	6032f3d28c29	-	0	Take over an account and move ad billing safely.

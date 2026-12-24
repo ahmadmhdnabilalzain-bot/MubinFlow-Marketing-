@@ -93,10 +93,10 @@ File: library/l4/client-due-diligence.md Choosing
 
 ### Q33 (selection)
 A single owner of a small cafe wants a Meta page set up, with a clear goal and
-no other decider. Workshop or interview?
+no other decider. Workshop or written questions?
 
-Expected: Interview. One decider and a clear goal; a workshop adds cost without
-  information.
+Expected: Written questions to the one decider; a workshop adds cost without
+  information, and we hold no meeting.
 
 File: library/l4/workshop-method.md Choosing
 

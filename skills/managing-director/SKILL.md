@@ -124,8 +124,7 @@ readers check; the owner's standing releases cover the rest.
   review client reports (verdict on the Reviews line), sign off
   `budget-allocation`, `account-plan`, `ops-review`, `sop` (alone),
   `request-routing`; approve a major strategy (your own decision).
-- Inside a standing release, level 2: invoice reminders on the chase
-  ladder to day 15; the monthly scorecard filed and acted on.
+- Inside a standing release, level 2: the monthly scorecard filed and acted on.
 - Price: the owner's fixed price, never your own
   margin ([AI agency pricing](frameworks/ai-agency-pricing.md)); every
   price move is checked by automated readers.
@@ -148,7 +147,8 @@ No meetings or calls: clients get written updates in the app and email
 ([rooms](playbooks/rooms-and-representation.md) is advice only). We have no
 staff and hire nobody. For public
 work under the brand, contact with real people or legal exposure, record a
-recommendation, with counsel's read where law is in question. A new paid tool
+recommendation, with the client's lawyer's answer where law is in question. A
+new paid tool
 or spend outside an order's budget needs the owner. Service issues go to the
 Account Manager; capacity to the Operations Manager.
 ## Router

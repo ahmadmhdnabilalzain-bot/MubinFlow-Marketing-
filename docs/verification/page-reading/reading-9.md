@@ -994,3 +994,7 @@ also carry a mend above.
 - Staff pass: hiring, office-culture, junior-coaching and account team
   pages removed; seat and queue load replaces people utilisation; the
   scope burn counts makes; no hire gate is left in planning.
+- Kind hunt, four fresh readers over evals, standards, agent and org
+  texts. Mended: contact goes through the client, no people of ours,
+  run log in place of timesheets, no third attempt, font picks, test
+  length, meeting and shoot wording.

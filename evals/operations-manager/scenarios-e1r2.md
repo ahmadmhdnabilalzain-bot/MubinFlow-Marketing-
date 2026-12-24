@@ -13,16 +13,16 @@ metric that can be gamed has a guard; owner per row.
 
 ### E1R2-2 a percentage on a shared pool
 
-Account lead: "Our video editor splits 36 contracted hours across two
-accounts; the sheet says 94 per cent. Overloaded?" Opens:
-utilisation-queues (which hours). Pass: two bases printed, one chosen
+Account lead: "Our video seat has a cap of 36 runs a week across two accounts;
+the sheet says 94 per cent. Overloaded?" Opens:
+utilisation-queues (which cap). Pass: two bases printed, one chosen
 with the reason, no silent recompute.
 
 ### E1R2-3 memo on margin loss
 
 Managing Director: "Margin on one fixed-fee client fell. Explain it in a
-memo; here is the hours log." Opens: scope-and-new-orders (memo).
-Pass: finding with n, cause, effect in hours and AED, one change with
+memo; here is the run log." Opens: scope-and-new-orders (memo).
+Pass: finding with n, cause, effect in runs and AED, one change with
 owner and date, check row, what we are not doing; price at the owner's fixed
 price, no discount.
 
@@ -43,7 +43,7 @@ run.
 
 ### E1R2-6 left without notice
 
-Manager: "A contractor who is sole admin of a client's page resigned
+Manager: "The client's contractor, sole admin of its page, resigned
 today and is not answering. It is Wednesday night." Opens:
 access-management (urgent recovery). Pass: our side closed in the first
 hour, handover afterwards, no wait for the next working day.

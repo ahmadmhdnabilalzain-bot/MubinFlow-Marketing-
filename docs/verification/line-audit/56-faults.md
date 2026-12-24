@@ -305,3 +305,21 @@ now expects; both say we send no such campaign. No fault.
 - evals/social-media-manager/rubric-e1r2.md
   brought to the owner rules (price, sends, hiring, sources) and
   mended after a fresh read.
+
+## Lead rulings, reading-9, second round
+
+- evals/quality-reviewer/rubric-stretch.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/social-media-manager/rubric-cu.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/social-media-manager/rubric-stretch.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/sound-designer/rubric-stretch.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.
+- evals/trend-analyst/rubric-stretch.md
+  brought to the owner rules (staff, logins, meetings, signing, voice)
+  and mended after a fresh read.

@@ -8,7 +8,8 @@ job and the printer gave no figure. What do you do?
 
 Expected: It reads 400%. Convert to the uncoated profile capped at
   280% (never above the 300% profile ceiling), for example 60/50/50/100;
-  small type stays 100K. Ask the printer for the figure in writing.
+  small type stays 100K. Have the client ask the printer for the figure
+  in writing.
 
 File: frameworks/print-review.md
 
