@@ -12,6 +12,23 @@
       "inProduct": true
     },
     {
+      "id": "approved-message-flow",
+      "name": "Approved message flow",
+      "owner": "crm-email-specialist",
+      "basedOn": "lifecycle-map",
+      "mustState": [
+        "audience",
+        "trigger",
+        "hours",
+        "frequency cap",
+        "stop rules",
+        "owner",
+        "end date"
+      ],
+      "fromLevel": 1,
+      "inProduct": false
+    },
+    {
       "id": "onboarding-message-flow",
       "name": "Onboarding message flow",
       "owner": "client-onboarding",

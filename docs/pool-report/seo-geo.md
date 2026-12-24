@@ -5,10 +5,9 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-97 commits touched the pool's map, scope, cards or door in the last day:
+96 commits touched the pool's map, scope, cards or door in the last day:
 - Settle client-host classes, hiring exams and the 4K still price
 - Refresh generated files
-- Handover, chat record, two types and refreshed files
 - Join languages, dates and the film's own approval; refresh
 - Pool proof: claims are listed only; unreachable files given a road
 - Mend ten found faults, each with a test that fails if it returns
@@ -18,6 +17,7 @@ token is counted as four characters unless a line says it was measured.
 - Refresh generated files; one card per rule
 - Refresh generated files; handover
 - Two rule cards keep every clause in short lines
+- Mend two links of the packs; a worker refreshes the row of what it edits
 
 Ingest journal: 267 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
@@ -44,7 +44,7 @@ Ingest journal: 267 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1793 sources (10637 KB) are common to every service and copied into this one;
+1793 sources (10638 KB) are common to every service and copied into this one;
 215 (1357 KB) are shared with some services; 95 (707 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
@@ -65,11 +65,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 305 KB | 78047 |
-| review | 213 KB | 54651 |
-| plan | 182 KB | 46512 |
-| study | 290 KB | 74136 |
-| all | 179 KB | 45827 |
+| make | 305 KB | 78107 |
+| review | 214 KB | 54711 |
+| plan | 182 KB | 46572 |
+| study | 290 KB | 74196 |
+| all | 179 KB | 45887 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,10 +100,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 279234 | 69809 |
+| stable door prefix (cached) | 279474 | 69869 |
 | pack list after it | 462 | 116 |
 
-By size, 91.0 per cent of a call is the stable prefix, which a warm call reads
+By size, 91.1 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

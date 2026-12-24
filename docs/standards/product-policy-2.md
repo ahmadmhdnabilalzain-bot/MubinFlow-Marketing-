@@ -122,6 +122,13 @@ Cells: level 0 person, level 1 person, level 2 standing.
 Standing release: released-content-calendar.
 Person: client.
 
+#### `write-copy-inside-approved-flow`
+Copy that matches an approved message flow
+Agent: copywriter. Kind: internal. In product: no.
+Cells: level 0 person, level 1 person, level 2 standing.
+Standing release: none.
+Person: client.
+
 #### `write-copy-inside-released-paid-plan`
 Release finished advert copy that the released plan names
 Agent: copywriter. Kind: internal. In product: yes.
@@ -277,11 +284,4 @@ Run A/B tests inside the test reserve
 Agent: ppc-specialist. Kind: paid. In product: yes.
 Cells: level 0 person, level 1 standing, level 2 standing.
 Standing release: budget-and-bid-limits.
-Person: client.
-
-#### `launch-or-unpause-campaign`
-Launch or unpause a campaign
-Agent: ppc-specialist. Kind: paid. In product: yes.
-Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: released-paid-plan.
 Person: client.

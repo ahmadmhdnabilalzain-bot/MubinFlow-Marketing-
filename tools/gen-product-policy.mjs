@@ -9,6 +9,21 @@ import { render } from './lib/policy-doc.mjs';
 
 export const DIR = 'docs/standards';
 const STALE = /^product-policy(-\d+)?\.md$/;
+// We send no list e-mail for clients (org/settled/README.md, 4uf): the
+// host still holds these rows, the map of what we do leaves them out.
+const NOT_DONE = ['send-in-approved-flow', 'send-one-off-campaign',
+  'go-live-flow', 'send-above-release-gate', 'restart-sends-or-flows',
+  'use-new-segment-for-send', 'approved-message-flow'];
+
+/** `x` without any row or name of what is not done. */
+function done(x) {
+  if (Array.isArray(x)) return x.filter((v) => !NOT_DONE.includes(v?.id
+    ?? v?.standing ?? v)).map(done);
+  if (NOT_DONE.includes(x)) return null;
+  if (!x || typeof x !== 'object') return x;
+  return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, done(v)]));
+}
+
 function readDir(root, dir) {
   const full = path.join(root, 'org', dir);
   return fs.readdirSync(full).filter((f) => f.endsWith('.json')).sort()
@@ -23,10 +38,10 @@ export function build(root) {
   const pick = (key) => files.flatMap((f) => f[key] ?? []);
   const life = { artifacts: Object.assign({}, ...readDir(root, 'lifecycle')
     .map((s) => s.artifacts ?? {})) };
-  return render({ agents: read('org.json').agents.map((a) => a.id),
+  return render(done({ agents: read('org.json').agents.map((a) => a.id),
     classes: pick('classes'), standing: pick('standingReleases'),
     never: pick('never'), product: read('product.json'),
-    services: read('services.json').services, life });
+    services: read('services.json').services, life }));
 }
 
 export function staleFiles(root, keep) {

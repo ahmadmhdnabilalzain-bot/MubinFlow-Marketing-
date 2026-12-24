@@ -2,6 +2,13 @@
 
 Part 5 of 9.
 
+#### `library`
+Performed by: the client.
+Look through approved media not yet posted.
+Shows: preview, piece, destination, due.
+Filters: month, platform, kind.
+A piece leaves when: posted on every destination it was made for.
+
 #### `flagged`
 Performed by: the person the held item names.
 Release or refuse one held item, as the named person.
@@ -276,14 +283,4 @@ Holds when in scope: standalone.
 #### `site-is-upgrade`
 Row: council-record needs assessment-website (signed-off).
 When: the job upgrades an existing website.
-Holds when in scope: the client's profile says so.
-
-#### `site-is-upgrade`
-Row: website-concept needs assessment-website (signed-off).
-When: the job upgrades an existing website.
-Holds when in scope: the client's profile says so.
-
-#### `brand-is-none`
-Row: website-concept needs logo-routes (signed-off).
-When: the client has no brand, so the logo job comes first.
 Holds when in scope: the client's profile says so.

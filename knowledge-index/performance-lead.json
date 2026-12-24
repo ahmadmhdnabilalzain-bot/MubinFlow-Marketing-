@@ -780,7 +780,7 @@
   ]},
   {"file":
    "risk-controls.md",
-   "hash":"57aa5d4946",
+   "hash":"5ca40d6506",
    "tags":[
    "budget","spend","daily","cent","times","account","alerts","stops"
   ],"sections":[
@@ -788,12 +788,12 @@
    [11,2,"The five controls"],
    [56,2,"Responding to a spend anomaly"],
    [80,2,"Hand-off table: a fault found while the channel owner i…"],
-   [122,2,"Worked example: Daleel Home Care"],
-   [133,2,"Platform limits that shape the caps, read 2026-12-14"],
-   [147,2,"Choosing"],
-   [158,2,"More traps"],
-   [163,2,"When the standard move is wrong"],
-   [170,2,"Failure modes"]
+   [123,2,"Worked example: Daleel Home Care"],
+   [134,2,"Platform limits that shape the caps, read 2026-12-14"],
+   [148,2,"Choosing"],
+   [159,2,"More traps"],
+   [164,2,"When the standard move is wrong"],
+   [171,2,"Failure modes"]
   ]},
   {"file":
    "seasonality-auction.md",

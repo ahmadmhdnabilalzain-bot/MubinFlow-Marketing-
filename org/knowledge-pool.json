@@ -856,7 +856,7 @@
   },
   "social-campaigns/craft": {
    "files": 1699,
-   "bytes": 11221600
+   "bytes": 11221657
   },
   "ugc-photo-video/craft": {
    "files": 1513,
@@ -888,7 +888,7 @@
   },
   "website/rules": {
    "files": 32,
-   "bytes": 287522
+   "bytes": 287762
   },
   "ugc-photo-video/studies": {
    "files": 988,
@@ -900,15 +900,15 @@
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 262579
+   "bytes": 262819
   },
   "seo-geo/rules": {
    "files": 27,
-   "bytes": 211141
+   "bytes": 211381
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 225802
+   "bytes": 226042
   },
   "website/review-bar": {
    "files": 242,
@@ -936,11 +936,11 @@
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 240272
+   "bytes": 240512
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 204149
+   "bytes": 204389
   },
   "website/taste": {
    "files": 91,
@@ -11823,58 +11823,58 @@
     "product-policy-2.md": [
      "The product policy map, part 2",
      "Overtime or extra capacity",
-     "1d5eb95879fda1c2",
+     "c3779524f7423c16",
      "rules",
-     5390
+     5620
     ],
     "product-policy-3.md": [
      "The product policy map, part 3",
-     "Auto-created ads and auto-set targeting",
-     "e0cc376c2c05ed2f",
+     "Launch or unpause a campaign",
+     "5ecb458bd8dd1863",
      "rules",
-     4991
+     4807
     ],
     "product-policy-4.md": [
      "The product policy map, part 4",
-     "Reminder and invitation templates.",
-     "15e84107dd2729e2",
+     "Queue and WIP rules.",
+     "7d1e424813f2feca",
      "rules",
-     8103
+     8063
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",
-     "Performed by: the person the held item names.",
-     "433122149efe9c80",
+     "Performed by: the client.",
+     "0ed26f8524669d2c",
      "rules",
-     9639
+     9499
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
-     "Row: website-concept needs brand-guidelines (si...",
-     "227ce7fb820090ef",
+     "Row: website-concept needs assessment-website (...",
+     "c9010241f8c80026",
      "rules",
-     9489
+     9557
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
-     "Service: always. Cadence: quarterly.",
-     "bcdb4d8dc5ca52e9",
+     "Service: always. Cadence: monthly.",
+     "f858b4e8ec859254",
      "rules",
-     8409
+     8342
     ],
     "product-policy-8.md": [
      "The product policy map, part 8",
-     "Service: paid. Cadence: per-campaign.",
-     "fa49b9241ccbf3fc",
+     "Service: paid. Cadence: once.",
+     "e40c91d97187f2a5",
      "rules",
-     8480
+     8463
     ],
     "product-policy-9.md": [
      "The product policy map, part 9",
-     "Service: standalone. Cadence: weekly.",
-     "4b3664a9b2f39e3b",
+     "Service: logo-identity. Cadence: once.",
+     "b68a1a7da7ae87b9",
      "rules",
-     218
+     608
     ],
     "product-policy.md": [
      "The product policy map",
@@ -34779,9 +34779,9 @@
      "risk-controls.md": [
       "Risk controls: caps, alerts and the change log",
       "Verified: 2026-12-14 (Google bidding pages read...",
-      "78adf34fca67f91d",
+      "bd778d00eb46ed97",
       "craft",
-      8901
+      8958
      ],
      "seasonality-auction.md": [
       "Seasonality adjustments and auction dynamics",

@@ -379,6 +379,7 @@
       "clientApproval": "unless-standing",
       "waivedBy": [
         "released-content-calendar",
+        "approved-message-flow",
         "released-paid-plan"
       ],
       "release": true,

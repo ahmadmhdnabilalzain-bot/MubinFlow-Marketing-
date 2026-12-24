@@ -16,6 +16,19 @@
       "from": ["skills/copywriter/SKILL.md"]
     },
     {
+      "id": "write-copy-inside-approved-flow",
+      "what": "Copy that matches an approved message flow",
+      "owner": "copywriter",
+      "kind": "internal",
+      "level0": "person",
+      "level1": "person",
+      "level2": "standing",
+      "standing": "approved-message-flow",
+      "person": "client",
+      "inProduct": false,
+      "from": ["skills/copywriter/SKILL.md"]
+    },
+    {
       "id": "write-copy-inside-released-paid-plan",
       "what": "Release finished advert copy that the released plan names",
       "owner": "copywriter",

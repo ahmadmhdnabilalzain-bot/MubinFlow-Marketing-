@@ -5,10 +5,9 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-97 commits touched the pool's map, scope, cards or door in the last day:
+96 commits touched the pool's map, scope, cards or door in the last day:
 - Settle client-host classes, hiring exams and the 4K still price
 - Refresh generated files
-- Handover, chat record, two types and refreshed files
 - Join languages, dates and the film's own approval; refresh
 - Pool proof: claims are listed only; unreachable files given a road
 - Mend ten found faults, each with a test that fails if it returns
@@ -18,8 +17,9 @@ token is counted as four characters unless a line says it was measured.
 - Refresh generated files; one card per rule
 - Refresh generated files; handover
 - Two rule cards keep every clause in short lines
+- Mend two links of the packs; a worker refreshes the row of what it edits
 
-Ingest journal: 4040 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 4027 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
@@ -44,7 +44,7 @@ Ingest journal: 4040 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 
 ## Common knowledge copied into it
 
-1793 sources (10637 KB) are common to every service and copied into this one;
+1793 sources (10638 KB) are common to every service and copied into this one;
 2393 (12523 KB) are shared with some services; 826 (5566 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
@@ -65,11 +65,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 477 KB | 122118 |
-| review | 296 KB | 75846 |
-| plan | 261 KB | 66839 |
-| study | 624 KB | 159772 |
-| all | 254 KB | 64922 |
+| make | 477 KB | 122178 |
+| review | 297 KB | 75906 |
+| plan | 261 KB | 66899 |
+| study | 624 KB | 159832 |
+| all | 254 KB | 64982 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 414049 | 103512 |
+| stable door prefix (cached) | 414289 | 103572 |
 | pack list after it | 462 | 116 |
 
 By size, 93.8 per cent of a call is the stable prefix, which a warm call reads

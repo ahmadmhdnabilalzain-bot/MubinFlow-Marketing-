@@ -343,7 +343,8 @@
         }
       ],
       "cadence": "per-campaign",
-      "clientApproval": "always",
+      "clientApproval": "unless-standing",
+      "waivedBy": ["approved-message-flow"],
       "release": true,
       "releasedBy": "client"
     }
