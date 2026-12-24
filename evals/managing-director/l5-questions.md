@@ -2,7 +2,9 @@
 
 A grader scores each answer against the file named. Tags: [core],
 [expert] (a third of the set), [selection] (given a brief, which
-approach and why not the others). Technical questions only.
+approach and why not the others). Technical questions only. The agency
+hires nobody and pays no staff: an answer on hiring, pay or people is about
+a client's own team.
 
 ### QL51 [core]
 Q: How many rivals does the watch follow and in what groups?
@@ -95,7 +97,7 @@ library/l5/scenarios.md.
 
 ### QL517 [expert]
 Q: Client A is 37 percent of billings. What actions did the example agree?
-Key: Cap any client at 30 percent; 50 percent invoice on signing for new work;
+Key: Cap any client at 30 percent; payment in full before new work starts;
 overdraft line before need; a scorecard line for receivables over 45 days. File:
 library/l5/l5-example-scenarios.md.
 

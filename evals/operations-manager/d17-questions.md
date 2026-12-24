@@ -46,7 +46,8 @@ orders.md.
 
 ### QD17-op9 [expert]
 Q: When is work done before payment?
-Key: An urgent safety or legal correction; log the hours after. File:
+Key: Never new work: only a correction of our own error for safety or law;
+log it after. File:
 playbooks/scope-and-new-orders.md.
 
 ### QD17-op10 [selection]
@@ -125,7 +126,7 @@ governance.md.
 
 ### QD17-op26 [expert]
 Q: Why not block new tools?
-Key: Staff hide them; offer a one-page request. File: playbooks/tool-
+Key: A client's staff hide them; offer a one-page request. File: playbooks/tool-
 governance.md.
 
 ### QD17-op27 [expert]

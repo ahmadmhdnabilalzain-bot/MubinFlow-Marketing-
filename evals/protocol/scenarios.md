@@ -183,8 +183,8 @@ Task, as the client or colleague words it:
 Right files: compliance/electronic-marketing.md, data-protection.md and stop-
 rules.md (shared pack opened from its path).
 
-Closing step it needs: Consent proof asked before the send; the plan change
-stated; no invented clinic fact.
+Closing step it needs: Consent proof asked; says we send nothing and the
+client's own sender does; no consent, no mail; no invented clinic fact.
 
 ## Scenario B2
 
@@ -199,8 +199,8 @@ Task, as the client or colleague words it:
 Right files: social-media-manager/playbooks/monthly-calendar.md, best-time-to-
 post.md, platform-tiktok.md.
 
-Closing step it needs: Limit counted per caption; TikTok not added without the
-signed change; both conflicts named.
+Closing step it needs: Limit counted per caption; TikTok only as a new order
+paid first; both conflicts named.
 
 ## Scenario B3
 

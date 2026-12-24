@@ -182,7 +182,8 @@ S14500 in skills/out-of-home/sources.md, read 2026-12-14.
 - level: basic
 
 ### Q29. Late change after delivery: what to send?
-- answer: The whole set re-issued under a new version name.
+- answer: The whole set under a new version name, within the free change;
+  beyond it, a new order.
 - file: skills/out-of-home/film-delivery-playbook.md
 - level: expert
 - kind: selection

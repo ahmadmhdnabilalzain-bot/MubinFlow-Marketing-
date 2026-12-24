@@ -32,8 +32,8 @@ Premium?
 
 ### Q56. A Reels ad is a destination of a piece that also goes to organic Reels.
 Which size is the master?
-- answer: The paid Reels recommended size is larger than the organic 1080 x
-  1920, so the master is the paid size; organic files are cut down from it.
+- answer: 1080 x 1920: we make nothing above 1080p, though the paid Reels
+  recommended size is larger.
 - file: skills/platform-specs/ads/ceilings-ads.md
 
 ### Q57. How should a generated image or clip be requested?
