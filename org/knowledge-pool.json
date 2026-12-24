@@ -843,8 +843,8 @@
    "bytes": 11383072
   },
   "logo-and-identity/craft": {
-   "files": 919,
-   "bytes": 6266809
+   "files": 918,
+   "bytes": 6259363
   },
   "social-content/craft": {
    "files": 1614,
@@ -11075,7 +11075,7 @@
     "rules-in-force.md": [
      "Rules in force: the owner's ledger, one entry each",
      "Generated from LEDGER.md by tools/build-pool.mj...",
-     "ba15008bc2c755f3",
+     "ee5325aacbe6535d",
      "order-steps",
      30416
     ]
