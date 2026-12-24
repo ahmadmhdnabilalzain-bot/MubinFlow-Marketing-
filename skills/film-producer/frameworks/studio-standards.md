@@ -77,9 +77,8 @@ failed gate returns the plan; no gate is traded against another.
   rate; a Scope frame is cut from a wider master or composed inside
   the model's frame with the safe area written in the shot row.
   `frameworks/format-and-look.md` says how to choose.
-- 4K is made only when the client asks in writing (4dc). A cinema
-  master for a screen is such a request; a trailer shown only online
-  is made at the destination's best upload size (the delivery profile).
+- No 4K and no 2K cinema package is made (5ay): films are 1920 wide at
+  most, 1080p or 720p. The DCI sizes above are knowledge only.
 - The cinema colour space and light level belong to the colourist:
   `colourist` pack, `cinema-and-hdr-finishing.md`.
 
@@ -128,8 +127,8 @@ failed gate returns the plan; no gate is traded against another.
 Mizan Pictures (invented) asks for a 2 min 08 s trailer for "Salt
 Road". Gate 1: log line "A courier carries water across a salt flat
 that is burning." Gate 4: a 2 min 08 s master first, then 30 s, 15 s,
-6 s. Gate 5: the cinema file is a DCP only if the client's order
-says so; the social cuts are 1080x1920 and 1920x1080 profile sizes.
+6 s. Gate 5: no DCP is made (5ay); the social cuts are 1080x1920 and
+1920x1080 profile sizes.
 Gate 8: 38 declared shots, 2 attempts at most each, total under 2x
 the estimate. Verdict: pass if the sum and the rights table exist.
 

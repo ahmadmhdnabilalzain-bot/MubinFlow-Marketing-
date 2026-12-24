@@ -76,8 +76,8 @@ records what a plan must know of each tool so a shot row is possible.
   AED 18 a clip and the film needs 10 kept shots. At the 0.9 first-pass
   aim each kept shot costs 18 / 0.9 = AED 20, so the line is
   10 x 20 = AED 200 on the sheet; the price is the owner's. No
-  discount. If the client asks for a cheaper variant after paying the
-  first instalment: the payment is final, the variant is a new order
+  discount. If the client asks for a cheaper variant after paying: the
+  payment is final, the variant is a new order
   costed the same way (sheet / 0.9), priced by the owner and paid
   first. A shoot is the shooter's price + 20% (4gc): see "A shoot"
   below.
@@ -131,13 +131,11 @@ shoot.
 
 ## The finishing and mixing tools
 
-- Grade and cinema master: the `colourist` pack (DaVinci Resolve where
-  the host passes it; Blender by default). A cinema master is its own
-  render (`cinema-and-hdr-finishing.md`).
+- Grade: the `colourist` pack (DaVinci Resolve where the host passes
+  it; Blender by default). No cinema master above 1920 wide (5ay).
 - Sound: the `sound-designer` pack; `packages/audio-check` reads a
   voice back against its script and measures loudness against the
-  profile's target. A DCP's picture is JPEG 2000 and its audio 24-bit
-  PCM [S5]; the Film Editor builds the package.
+  profile's target. We build no DCP package (5ay).
 - Pitfall: a plan that makes the cinema file first and the social
   versions from it: the social versions are made from the master at
   the destination's size.
