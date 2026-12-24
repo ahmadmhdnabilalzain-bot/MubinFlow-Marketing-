@@ -51,7 +51,7 @@ import { leaveOut } from './site-build/prune.mjs';
 import { paidOnce } from './website-paid.mjs';
 import { isolateLatin } from './site-build/html.mjs';
 import { openingFor, withPlanCost } from './interaction-build.mjs';
-import { lookFor } from './studies-choice.mjs';
+import { momentsFor } from './studies-choice.mjs';
 import { momentsCheck } from './moments-check.mjs';
 
 // what these calls make or judge, for the guides (4zn)
@@ -238,8 +238,8 @@ export function buildMaker(deps = {}) {
     // a live-3D site is planned before anything is built (24 December)
     const opening = await openingFor(ctx, deps, ACTIONS);
     if (opening.refusal) return opening.refusal;
-    // the studied moves reach the builder and, with it, its review
-    const studied = await lookFor(ctx, deps, 'build', opening.note);
+    // the four moments reach the builder and, with it, its review
+    const studied = await momentsFor(ctx, deps, 'build', opening.note);
     if (studied.refusal) return studied.refusal;
     const tried = withMoments(opening.check, studied.moments, deps);
     const { actions } = opening;

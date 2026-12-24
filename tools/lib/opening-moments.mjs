@@ -62,9 +62,10 @@ export const cardExactFaults = (card, studies) => [
 
 export const MOMENTS_TASK = 'Name the four moments of this opening for '
   + 'the picked concept. Each: "does" (what moves and how far), "phone", '
-  + '"reduced" (reduced motion), "study" (one of the opened ids) and '
-  + '"figure" (an angle, distance or time, copied exactly as that study '
-  + 'writes it). Where nothing moves: {"nothing":true,"reason":"..."}. '
+  + '"reduced" (reduced motion), "study" (the id of one of the cases '
+  + 'opened for you, as its heading writes it) and "figure" (an angle, '
+  + 'distance or time, copied exactly as that case writes it). Where '
+  + 'nothing moves: {"nothing":true,"reason":"..."}. '
   + 'Answer {"moments":{"arrival":{...},"pointer":{...},"hover-focus":'
   + '{...},"press":{...}}}';
 

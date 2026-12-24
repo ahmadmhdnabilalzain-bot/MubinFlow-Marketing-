@@ -35,7 +35,8 @@ const FAMILIES = [
     + "cards?-preview|bar-fresh|bar-judge|concept-(cards|new|judge|preview|"
     + "select|card-pick|create|edit|distinct|bench|independent|fresh|"
     + "adjust|adjustment))$")],
-  ["design", /^website-((design|visuals)|build-(system|design-pass))$/],
+  ["design", new RegExp("^website-((design|design-moments|visuals)|"
+    + "build-(system|design-pass))$")],
   ["motion", /^(website-motion|website-film-script|film-prepare|scene)$/],
   ["build", new RegExp("^(website-build(-.*)?|build-match|bar-compare|"
     + "screen-choice)$")],

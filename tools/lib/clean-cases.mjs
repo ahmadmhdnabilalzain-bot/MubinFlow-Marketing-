@@ -182,6 +182,7 @@ function takeAnswer({ a, dir, step, opened, judging }) {
     + "<blacklist> block");
   const broken = judging ? brokenOf(banned) : {};
   record(dir, step, opened, rows, Object.keys(broken));
+  a.opened = opened.map((x) => x.site);
   if (!agent && holder) holder.text = t2;
   if (judging && Object.keys(broken).length) {
     a.barAnswers = { ...a.barAnswers, ...broken };
