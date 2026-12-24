@@ -6,6 +6,7 @@ import type { ServiceRecords } from "@payroll/marketing-worker-service";
 import {
   addLine, DESK, edit, fresh, HUNG_MS, LEASE_MS, MAX_RESTARTS, pending,
   STEP_AFTER_MS, talkKey,
+  TOLD_AFTER_FAILS,
   WORD_AFTER_MS, type LineCode, type Msg, type Step, type Talk,
 } from "./chat-desk-state";
 import { runTalk } from "./chat-desk-run";
@@ -57,7 +58,9 @@ export type Extra = { id: string; at: number; from: "client" | "agent";
   text: string; code?: LineCode; step?: Step; said?: string };
 export type DeskView = { version: number; busy: boolean;
   /** What is truly being done, once the wait is long. */
-  step: Step | null; extras: Extra[] };
+  step: Step | null; extras: Extra[];
+  /** It failed for now and nothing runs: no waiting sign. */
+  quiet: boolean };
 
 /** Keeps the message; the same id again changes nothing. */
 async function post(d: DeskDeps, client: string, service: string,
@@ -159,8 +162,11 @@ async function view(d: DeskDeps, client: string,
     .map((l) => ({ ...l, from: "agent" as const, text: "" }))];
   extras.sort((a, b) => a.at - b.at);
   const busy = open;
-  return { version: t.version, busy, extras, step: busy && t.run
-    && d.now() - t.run.since >= STEP_AFTER_MS ? t.run.step : null };
+  const running = busy && t.lease !== null;
+  return { version: t.version, busy, extras,
+    quiet: busy && !running && t.fails >= TOLD_AFTER_FAILS,
+    step: running && t.run && d.now() - t.run.since >= STEP_AFTER_MS
+      ? t.run.step : null };
 }
 
 /** The answered questions of a talk, for the page to place. */

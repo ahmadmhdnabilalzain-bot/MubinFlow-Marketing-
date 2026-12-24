@@ -75,7 +75,7 @@ export function LiveTalk({ talk, first, page, lastWords, compose, button,
     : [w.line[e.code], e.step && e.code !== "secret" ? w.step[e.step]
       : ""].filter(Boolean).join(" ");
   const unseen = going && !view.extras.some((e) => e.id === going.id);
-  const waiting = view.busy || going
+  const waiting = (view.busy && !view.quiet) || going
     ? view.step ? w.step[view.step] : w.seen : null;
   return <div className="grid gap-3" data-testid="live-talk">
     {changed > 0 ? <TalkRefresh key={changed} /> : null}

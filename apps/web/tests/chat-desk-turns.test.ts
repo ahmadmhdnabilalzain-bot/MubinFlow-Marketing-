@@ -76,7 +76,10 @@ describe("a turn with no sign of life", () => {
       await w.pass(181_000);
       await w.pass(180_000);
     }
-    expect((await w.view()).extras.map((e) => e.code)).toContain("failed");
+    const v = await w.view();
+    expect(v.extras.map((e) => e.code)).toContain("failed");
+    // nothing runs until the next try: no sign that something does
+    expect([v.busy, v.step, v.quiet]).toEqual([true, null, true]);
     expect(w.team).toEqual(["told"]);
   });
 });
