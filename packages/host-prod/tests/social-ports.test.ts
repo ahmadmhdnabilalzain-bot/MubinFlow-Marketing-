@@ -30,6 +30,7 @@ const piece = (id: string): SocialPiece => ({ id, kind: "post",
 function seams() {
   const calls = { make: 0, revise: [] as string[], deliver: 0 };
   const s: SocialSeams = {
+    law: { read: async () => ({ verdict: "fine" }), road: async () => "" },
     makeSet: async (_c, _o, n) => { calls.make++; return { ok: true,
       pieces: Array.from({ length: n }, (_x, i) => piece(`p${i + 1}`)) }; },
     senior: async () => ({ ok: true }),

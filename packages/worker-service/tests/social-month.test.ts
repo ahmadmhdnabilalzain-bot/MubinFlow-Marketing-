@@ -137,6 +137,8 @@ describe("a piece not approved by its slot moves", () => {
     // a regulated client: silence never approves (4ry)
     const r = monthRig({ mix: MIX1, firstDay: "2026-12-28" });
     r.facts.regulated = true;
+    r.ports.law = { read: async () => ({ verdict: "fine" }),
+      road: async () => "" };
     await r.tick();
     const first = (await r.state())!.pieces[0]!;
     const was = first.publishAt!;

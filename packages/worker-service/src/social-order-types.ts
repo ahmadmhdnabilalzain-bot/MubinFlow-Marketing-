@@ -2,6 +2,7 @@
 // record the job keeps of an order, and the doors it needs of the rest
 // of the product. The real doors are made over the flow's own
 // functions (the maker, the senior approvals, the zip); tests stand in.
+import type { AdLawPort } from "./ad-law";
 import type { CaptionRules } from "./social-caption-gate";
 import type { Words } from "./social-order-lines";
 import type { Best, Mix } from "./social-calendar";
@@ -85,6 +86,8 @@ export type PieceState = SocialPiece & { status: PieceStatus;
   check?: "todo" | "passed" | "returned" | "script"
     | "unprepared";
   reasons?: string[]; checkedAt?: string;
+  /** The permit number this piece waits for. */
+  need?: string;
   /** What we answered to the client's comments on this piece (4zh). */
   answers?: Words[];
   /** A video only (4xa): where its script stands. The video is made
@@ -183,12 +186,16 @@ export type SocialFacts = {
 export type ClientAct = { id: string; piece: string; at: string } & (
   | { kind: "approve" } | { kind: "comment"; text: string }
   | { kind: "script-approve" } | { kind: "script-edit"; text: string }
-  | { kind: "direction"; text: string });
+  | { kind: "direction"; text: string }
+  /** The permit or licence number the client was asked for. */
+  | { kind: "permit-number"; need: string; text: string });
 
 /** The seat's answer: passed (with the piece as it was made good, when
  * the seat had it fixed on the way), or returned with reasons. */
 export type SeniorAnswer = { ok: true; piece?: SocialPiece }
-  | { ok: false; reasons: string[] };
+  | { ok: false; reasons: string[];
+    /** Refused by the law reading, or waiting for a number. */
+    refused?: boolean; need?: string };
 
 /** A file the client attached to the order: what was kept of it. */
 export type SocialAttached = { id: string; kind: "glb" | "lottie" | "rive"
@@ -197,6 +204,8 @@ export type SocialAttached = { id: string; kind: "glb" | "lottie" | "rive"
   rights: { licence: string; holder: string } };
 
 export interface SocialOrderPorts {
+  /** Reads a regulated post against the law pages. */
+  law?: AdLawPort;
   orders(client: string): Promise<string[]>;
   /** The order form's door for a client's own file (a 3D model, a
    * Lottie, a Rive file, a clip of their film): read by its bytes,

@@ -11,6 +11,7 @@ import {
 import { makingLine, socialLine } from "./social-order-lines";
 import { calendarize } from "./social-month";
 import { captionFaults } from "./social-caption-gate";
+import { lawOfPiece } from "./social-law";
 import {
   announceScripts, planned, scripted, scriptWindow,
 } from "./social-script";
@@ -35,7 +36,7 @@ export const plain = (p: SocialPiece): SocialPiece => ({ id: p.id, kind: p.kind,
   ...(p.left ? { left: [...p.left] } : {}) });
 
 type Verdict = { piece: SocialPiece }
-  | { reasons: string[]; unprepared?: boolean };
+  | { reasons: string[]; unprepared?: boolean; need?: string };
 
 /** The gates of words first, then the senior seat; a piece the seat
  * mends is read by the gates again. */
@@ -44,9 +45,12 @@ async function judge(c: Ctx, p: SocialPiece): Promise<SeniorAnswer> {
   const before = await captionFaults(p, rules);
   if (before.length) return { ok: false, reasons: before };
   const a = await c.p.senior(c.client, c.order, p);
-  if (!a.ok || !a.piece) return a;
-  const after = await captionFaults(a.piece, rules);
-  return after.length ? { ok: false, reasons: after } : a;
+  if (!a.ok) return a;
+  if (a.piece) {
+    const after = await captionFaults(a.piece, rules);
+    if (after.length) return { ok: false, reasons: after };
+  }
+  return lawOfPiece(c, a.piece ?? p);
 }
 
 /** The senior seat judges a piece before the client sees it; a piece
@@ -62,13 +66,23 @@ export async function vetted(c: Ctx, piece: SocialPiece): Promise<Verdict> {
     if (no) return no;
     const a = await judge(c, cur);
     if (a.ok) return { piece: a.piece ?? cur };
+    if (a.need) return { reasons: a.reasons, need: a.need };
     cur = await c.p.repair(c.client, c.order, cur, a.reasons);
   }
   const no = held();
   if (no) return no;
-  const last = await judge(c, cur);
-  return last.ok ? { piece: last.piece ?? cur }
-    : { reasons: last.reasons };
+  let last = await judge(c, cur);
+  // two rewrites did not do it: the managing director picks the road
+  if (!last.ok && last.refused && c.p.law) {
+    const road = await c.p.law.road({ client: c.client,
+      platform: cur.platform, words: [cur.caption.en ?? ""],
+      reasons: last.reasons.join("; ") });
+    cur = await c.p.repair(c.client, c.order, cur, [`Take another road, `
+      + `chosen by the managing director: ${road}`, ...last.reasons]);
+    last = await judge(c, cur);
+  }
+  return last.ok ? { piece: last.piece ?? cur } : { reasons: last.reasons,
+    ...(last.need ? { need: last.need } : {}) };
 }
 
 const queueKey = (c: Ctx, p: PieceState) =>
@@ -102,7 +116,7 @@ export async function carry(c: Ctx, p: PieceState) {
     if ("piece" in v) Object.assign(p, v.piece, { check: "passed" });
     else Object.assign(p, { check: v.unprepared ? "unprepared"
       : "returned", reasons: v.reasons,
-      checkedAt: c.at });
+      checkedAt: c.at, ...(v.need ? { need: v.need } : {}) });
     await save(c);
   }
   if (p.left) await tellLeft(c, p);
@@ -112,7 +126,8 @@ export async function carry(c: Ctx, p: PieceState) {
     // shown by itself
     if (c.rec.making?.shownAt) await show(c, p);
     await save(c);
-  } else if (p.check === "returned" || p.check === "unprepared") {
+  } else if (!p.need
+    && (p.check === "returned" || p.check === "unprepared")) {
     await tellHold(c, p);
   }
 }
@@ -191,6 +206,7 @@ export async function releaseHeld(c: Ctx) {
     p.checkedAt = c.at;
     if (!a.ok) p.reasons = a.reasons;
     else {
+      delete p.need;
       Object.assign(p, a.piece ?? {}, { check: "passed" });
       keepStory(c.rec, p);
       if (c.rec.making?.shownAt) await show(c, p);

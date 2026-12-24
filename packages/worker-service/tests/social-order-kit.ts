@@ -53,6 +53,10 @@ export function stub(h: Hooks = {}, facts0: Partial<SocialFacts> = {}) {
     settle: async (_c, _o, id) => { settled.push(id); },
     deliver: async () => { calls.deliver++;
       return { ok: true, ref: "zips/c/x.zip", sha256: "a".repeat(64) }; } };
+  if (facts.regulated) {
+    ports.law = { read: async () => ({ verdict: "fine" }),
+      road: async () => "" };
+  }
   return { ports, facts, calls, acts, settled, seen };
 }
 
