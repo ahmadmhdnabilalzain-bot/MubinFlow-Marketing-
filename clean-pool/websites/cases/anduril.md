@@ -1,6 +1,6 @@
 # Anduril
 ## 1. What it is
-https://www.anduril.com/ is the company site of a United States maker of
+https://www.anduril.com/ is the company site of a maker of
 defence hardware and software, for government buyers and for recruits. A
 buyer is meant to press "Partner With Us" or write to the company; a
 recruit is meant to open the list of jobs.

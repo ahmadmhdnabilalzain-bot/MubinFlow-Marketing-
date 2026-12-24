@@ -1,6 +1,6 @@
 # Autopilot
 ## 1. What it is
-https://launch.joinautopilot.com/ is the launch page of a United States
+https://launch.joinautopilot.com/ is the launch page of an
 investing app. A "pilot" publishes trades and followers copy them. The page
 is pitched to people who would run such a fund; at the end they press
 "Launch a Fund" and give a phone number.
