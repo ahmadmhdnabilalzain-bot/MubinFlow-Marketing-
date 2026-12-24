@@ -1,12 +1,11 @@
 {
  "ownerLift": {
-  "ledger": "4yq",
-  "words": "allow all"
+  "ledger": "5bl",
+  "words": "Allow all site reviews"
  },
- "docVersion": 33,
+ "docVersion": 35,
  "reviews": [
   "jobs/mubinflow-ae-site/docs/website-concept-review-1.md",
-  "jobs/mubinflow-ae-site/docs/website-concept-review-2.md",
-  "jobs/mubinflow-ae-site/docs/website-concept-review-3.md"
+  "jobs/mubinflow-ae-site/docs/website-concept-review-2.md"
  ]
 }

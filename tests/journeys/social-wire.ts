@@ -128,7 +128,7 @@ export async function useBookBrief(w: World) {
   // no picture model in a journey: its stand-ins are files (4sm)
   w.wiring.social = (await socialOrderWiring({ arabicGate: standInArabic,
   standIns: true, pictures: noPicture, records: pgRecords(w.db,
-    w.h.time.iso), model: "sonnet", base: `${w.ordersDir}/social`,
+    w.h.time.iso), model: "claude-sonnet-5-6", base: `${w.ordersDir}/social`,
   jobsRoot: `${w.ordersDir}/jobs`, agents, briefOf: briefOfBook(w.h) }))
     .ports;
 }

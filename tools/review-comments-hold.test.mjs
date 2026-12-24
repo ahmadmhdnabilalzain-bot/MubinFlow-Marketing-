@@ -21,10 +21,8 @@ function standIn(text) {
     + '"output_tokens":1},"total_cost_usd":0.01}';
   fs.writeFileSync(path.join(dir, 'claude'), `#!/usr/bin/env node
 const at = process.argv.indexOf('--model');
-const full = { opus: 'claude-opus-5-6', sonnet: 'claude-sonnet-5-6',
-  haiku: 'claude-haiku-5-5' };
 process.stdin.resume().on('end', () => process.stdout.write(
-  ${JSON.stringify(reply)}.replace('MODEL', full[process.argv[at + 1]])));
+  ${JSON.stringify(reply)}.replace('MODEL', process.argv[at + 1])));
 `, { mode: 0o755 });
   process.env.PATH = `${dir}${path.delimiter}${process.env.PATH}`;
 }

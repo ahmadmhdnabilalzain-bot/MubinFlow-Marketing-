@@ -46,7 +46,7 @@ useSpawn((_cmd, args) => {
       p.stdout.emit('data', `${JSON.stringify({ type: 'result',
         result: '[]', session_id: 's', total_cost_usd: 0,
         usage: { input_tokens: 1, output_tokens: 1 },
-        modelUsage: { [`claude-${alias}-5-6`]: {} } })}\n`);
+        modelUsage: { [alias]: {} } })}\n`);
       p.emit('close', 0);
     });
   } };

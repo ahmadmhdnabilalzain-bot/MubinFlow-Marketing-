@@ -4,7 +4,7 @@
 // fal); the web application and a real browser are the client, in
 // another process, on the same folder. Stripe is a signed test event
 // through the real verify path. Run:
-//   NODE_USE_ENV_PROXY=1 MARKETING_CHAT_MODEL=sonnet \
+//   NODE_USE_ENV_PROXY=1 MARKETING_CHAT_MODEL=claude-sonnet-5-6 \
 //     npx tsx scripts/shoot-social.ts <screens-folder> | tee <log>
 import { paymentRecord } from "@payroll/marketing-signup";
 import fs from "node:fs";
@@ -41,7 +41,7 @@ async function main() {
     goals: "more orders through WhatsApp before 3 pm",
     tone: "warm and local" };
   const wired = await socialOrderWiring({ records: rec, model:
-    process.env["MARKETING_CHAT_MODEL"] ?? "sonnet", base: folder,
+    process.env["MARKETING_CHAT_MODEL"] ?? "claude-sonnet-5-6", base: folder,
   jobsRoot: process.env["MF_JOBS_ROOT"] });
   const ports = wired.ports, agents = wired.agents;
   let now = Date.now();

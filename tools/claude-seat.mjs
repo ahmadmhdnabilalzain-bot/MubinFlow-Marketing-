@@ -7,6 +7,7 @@
 //   node tools/claude-seat.mjs --model claude-opus-5-6 --system s.md
 //     --task t.md --out answer.md --job INT-w-arabic --step gate-x
 import { LEAN, spawnClaude } from "./lib/claude-spawn.mjs";
+import { takenFrom } from "./lib/claude-pair.mjs";
 export { LEAN };
 import fs from "node:fs";
 import path from "node:path";
@@ -49,16 +50,16 @@ export function parse(argv) {
 }
 
 /** The command's arguments for one call. */
-export function claudeArgs(alias, system) {
-  const args = ["-p", "--model", alias, "--output-format", "json",
+export function claudeArgs(model, system) {
+  const args = ["-p", "--model", model, "--output-format", "json",
     "--tools", "", "--no-session-persistence"];
   if (system) args.push("--system-prompt", system);
   return args;
 }
 
-function claude(alias, system, task) {
+function claude(model, system, task) {
   return new Promise((resolve, reject) => {
-    const args = claudeArgs(alias, system);
+    const args = claudeArgs(model, system);
     const p = spawnClaude(args);
     let out = ""; let err = "";
     p.stdout.on("data", (d) => (out += d));
@@ -92,13 +93,12 @@ async function oneCall(a, { model, system, task, step }) {
     expectTokensIn: (k) => estimateSeatTokens(withKnowledge(system, k),
       task) }, async (k) => {
     const full = withKnowledge(system, k);
-    const j = JSON.parse(await claude(alias, full,
+    const j = JSON.parse(await claude(model, full,
       withPassages(task, k)));
     if (j.is_error) throw new Error(`claude failed: ${j.result}`);
     markWarm(k.prefix, Date.now(), model);
     const served = Object.keys(j.modelUsage ?? {});
-    const at = served.find((m) => m.startsWith(model.replace(/\[.*$/, "")));
-    if (!at) throw new Error(`asked for ${model}, served by ${served}`);
+    const at = takenFrom(model, served);
     return { costUsd: j.total_cost_usd ?? 0, requestId: j.session_id,
       units: { tokensIn: j.usage?.input_tokens
         + (j.usage?.cache_creation_input_tokens ?? 0)

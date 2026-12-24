@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 17,
+   "rules": 18,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -28377,32 +28377,6 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/review-pay-start.test.ts"
-   ]
-  },
-  {
-   "id": "packages/host-prod/src/read-back-order.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// one client's fault never stops the next client's order"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/read-back-order.test.ts",
-    "packages/host-prod/tests/review-today-page-once.test.ts"
-   ]
-  },
-  {
-   "id": "packages/host-prod/src/read-back-order.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// one client's fault never stops the next client's order"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/host-prod/tests/read-back-order.test.ts",
-    "packages/host-prod/tests/review-today-page-once.test.ts"
    ]
   },
   {

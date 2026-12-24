@@ -54,10 +54,14 @@ a phone, once the lead has found it equal to the picture he picked.
 
 ## Where each step stands (sessions: prefix session_013JoX)
 
-1. AUDIT. Sweep 15 joined; 3 files changed since. The second reader
-   (in-session agent a6c4c776aa515ec30) shortens the rule cards (digests
-   over 33000 bytes) and reads them, `claude/w-line-sweep-16`. Done when `node
-   tools/line-audit.mjs status` exits 0.
+1. AUDIT, NOT DONE. The line audit read every file whole but passed pages
+   that offer what he refused (code-drawn liquid backgrounds, seen by him
+   on 24 Dec). Told to him plainly. Now rule by rule over the whole pool,
+   `docs/briefs/w-rule-hunt.md`: branches `claude/w-hunt-visuals`,
+   `-website`, `-content`, `-service`. Code-drawn pictures in builder and
+   pool: 2e4ZmXbEq8E6ZonMfs `claude/w-code-backgrounds`. The second reader
+   (a6c4c776aa515ec30) still shortens rule cards and stamps changed files,
+   `claude/w-line-sweep-16`. Never say "audited" before the hunts pass.
 2. CONFLICTS. `org/settled/`: README.md = the lead's rulings, above all;
    RULINGS.md generated; new clashes in `org/settled/more-*.json`.
 3. STUDIES. Joined. Left: scenes drawn by code out of the site builder,

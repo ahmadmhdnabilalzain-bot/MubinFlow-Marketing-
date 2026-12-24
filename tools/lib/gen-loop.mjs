@@ -10,6 +10,7 @@
 // record says "review held (4ts)"; nothing becomes final. Every call
 // goes through `ports.model`, which the call sites wire to the usage
 // gateway, so the Opus review shares the run budget with every seat.
+import { promptOf } from './preview-prompt.mjs';
 import { withActions } from "./actions.mjs";
 import { readAnswer } from "./gen-loop-answer.mjs";
 import { fitPlan } from "./gen-loop-plan.mjs";
@@ -22,6 +23,8 @@ import { openPool } from "./gen-loop-pool.mjs";
 import { PieceBlocked, readsRules, ruleStep } from "./gen-loop-rules.mjs";
 import { makeJudged } from "./gen-loop-make.mjs";
 import { claimGeneration } from "./generation-lift.mjs";
+import { FOLLOWED, fixedWords, followedOf, recordPlan, sendable, unsendable }
+  from "./loop-record.mjs";
 import { assertDeliverable, assetRecordOf, parseAdjust, parseReview, sha,
   STEPS } from "./gen-loop-record.mjs";
 
@@ -45,7 +48,8 @@ async function ask(ctx, step, model, task, files = []) {
   // the segments ride in the message, not the system argument: the
   // command line's argument limit is already near the door's size
   const seg = carried(ctx.pool.segments);
-  const system = FORM[step];
+  const system = step === "review" && ctx.media ? FORM[step] + FOLLOWED
+    : FORM[step];
   const want = step === "review" ? isOpus : isSonnet;
   if (!want(model)) throw new LoopRefusal(`${step} runs on ${model}`);
   // the job's actions reach the door whichever seam the site wired
@@ -59,6 +63,11 @@ async function ask(ctx, step, model, task, files = []) {
   // a render made from this text names this call as its plan (4tz)
   // (a review writes no prompt: the draft's call stays the plan)
   if (step !== "review") ctx.planId = a.callId;
+  if (step === "draft") ctx.prompt.writer = a.callId;
+  if (step === "review") {
+    ctx.prompt.review = a.callId;
+    ctx.prompt.followed = followedOf(a.text);
+  }
   ctx.record.calls.push({ step, model: a.model ?? model,
     segments: ctx.pool.segments.map((s) => s.sha) });
   return a.text;
@@ -69,6 +78,9 @@ const handed = (ctx, verb, task) => {
   const craft = jobCraft(ctx.job, verb);
   return craft ? `${craft.text}\n\n${task}` : task;
 };
+
+/** The job as every step reads it: its task and its fixed words. */
+const jobWords = (ctx) => `${ctx.job.task}${fixedWords(ctx.job.fixed)}`;
 
 const mark = (r, name, status) => r.steps.push({ name, status });
 
@@ -84,8 +96,8 @@ async function draftStep(ctx, media) {
   const g = media ? guidelinesOf(ctx.job.premakeConfig ?? current())
     : { files: [], text: "" };
   const bans = isWeb(ctx.job) ? g.text : "";
-  const task = bans ? `${bans}\n\n--- job ---\n${ctx.job.task}`
-    : ctx.job.task;
+  const job = jobWords(ctx);
+  const task = bans ? `${bans}\n\n--- job ---\n${job}` : job;
   const first = await readAnswer((t) => ask(ctx, "draft",
     ctx.models.draft, t, ctx.job.files ?? []), handed(ctx, "write", task),
   (text) => text);
@@ -99,7 +111,7 @@ const judged = (ctx, task, files) => readAnswer((t) => ask(ctx, "review",
   parseReview(text, ctx.pool.segments));
 
 async function reviewStep(ctx, draft, media) {
-  const task = handed(ctx, "judge", `${ctx.job.task}\n\n--- draft ---\n${
+  const task = handed(ctx, "judge", `${jobWords(ctx)}\n\n--- draft ---\n${
     draft.text}`);
   // the reviewer sees what the job brings, or, for text that is a page,
   // the page shot by the port (fix-seat-sees); a made thing is judged
@@ -119,14 +131,21 @@ async function reviewStep(ctx, draft, media) {
 async function applied(ctx, draft, adjustments) {
   const list = JSON.stringify(adjustments);
   const a = await readAnswer((t) => ask(ctx, "adjust", ctx.models.draft,
-    t), handed(ctx, "write", `${ctx.job.task}\n\n--- draft ---\n${
-    draft}\n\n--- adjustments ---\n${list}`), (text) =>
-    parseAdjust(text, adjustments.length));
+    t), handed(ctx, "write", `${jobWords(ctx)}\n\n--- draft ---\n${
+    draft}\n\n--- adjustments ---\n${list}`), (text) => {
+    const got = parseAdjust(text, adjustments.length);
+    if (ctx.media) sendable(ctx.job, got.text);
+    return got;
+  });
   return { text: a.text, rows: adjustments.map((x, i) => ({ ...x,
     ...a.rows[i] })) };
 }
 
 async function adjustStep(ctx, draft, review) {
+  // a draft that may not be sent is mended like any finding (5bq)
+  const why = ctx.media ? unsendable(ctx.job, draft.text) : [];
+  review.adjustments.push(...why.map((what) => ({ what,
+    where: "the prompt", rule: "5bq" })));
   if (review.adjustments.length === 0) {
     mark(ctx.record, "adjust", "none-needed");
     return draft.text;
@@ -146,7 +165,11 @@ function noteRender(record, r) {
 const makeSteps = (ctx) => ({
   fit: (text) => fitted(ctx, text,
     guidelinesOf(ctx.job.premakeConfig ?? current()).files),
-  render: async (plan) => {
+  render: async (answer) => {
+    // the bare words, so a road that strips a fence sends what is filed
+    const plan = promptOf(answer);
+    sendable(ctx.job, plan);
+    recordPlan(ctx, plan);
     const r = await ctx.ports.render({ plan, stage: "final",
       job: ctx.job, planId: ctx.planId });
     noteRender(ctx.record, r);
@@ -181,7 +204,7 @@ export async function generate(job, ports) {
     draftModel: models.draft,
     reviewModel: models.review, steps: [], calls: [], adjustments: [],
     status: "open" };
-  const ctx = { job, ports, models, pool, record };
+  const ctx = { job, ports, models, pool, record, media, prompt: {} };
   const draft = await draftStep(ctx, media);
   // the owner's one-use lift for this very step (4yv), else held
   const lift = reviewHeld(cfg)

@@ -18,11 +18,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** The prompt of a product picture: one object, plain light backdrop, no
  * words, no logo, a three-quarter view the 3D model can read. */
-export const productPrompt = (what) => `Studio product photograph of ${
-  what}. One single object, centred, three-quarter view, soft even studio `
-  + 'light, plain light grey seamless backdrop, no shadow on the floor '
-  + 'plane, sharp focus, premium finish. No text, no logo, no hands, no '
-  + 'other objects.';
+export const PRODUCT_SHOT = 'One single object, centred, three-quarter '
+  + 'view, soft even studio light, plain light grey seamless backdrop, no '
+  + 'shadow on the floor plane, sharp focus, premium finish. No text, no '
+  + 'logo, no hands, no other objects.';
 
 async function json(res, what) {
   const t = await res.text();
@@ -47,9 +46,13 @@ export async function falCall(model, input, { every = 4000,
   throw new Error(`${model} did not finish in time`);
 }
 
-/** A product picture: its address on fal's file store. */
-export async function makePicture(what, call = falCall) {
-  const out = await call(PICTURE, { prompt: productPrompt(what),
+/** What the writer of a product picture is asked for. */
+export const productPrompt = (what) =>
+  `Studio product photograph of ${what}. ${PRODUCT_SHOT}`;
+
+/** A product picture of the reviewed prompt: its address on fal. */
+export async function makePicture(prompt, call = falCall) {
+  const out = await call(PICTURE, { prompt,
     aspect_ratio: '1:1', resolution: '2K', num_images: 1,
     output_format: 'png' });
   const url = out.images?.[0]?.url;
@@ -91,7 +94,7 @@ export async function makeModel3d(what, job, d) {
     const checklist = guidelinesOf().files;
     const inPlan = (fn) => (at.job && planId
       ? withUsage({ ...at, planId, checklist }, fn) : fn());
-    prompt = productPrompt(plan);
+    prompt = plan;
     const pic = await inPlan(paid);
     const glb = await get(await inPlan(() => makeMesh(pic, call)));
     return { content: glb, files: await d.views(glb),
@@ -101,10 +104,12 @@ export async function makeModel3d(what, job, d) {
   const made = await generateWith({ actions: ACTIONS,
     id: job, kind: '3d', service: d.service,
     madeBy: 'gateway-picture+image-to-3d+blender-clean',
+    model: 'nano_banana_3', makerKind: 'picture', fixed: [PRODUCT_SHOT],
     premakeKind: 'models-3d', premakeConfig: d.premake,
     ...(d.shelf ? { shelf: d.shelf } : {}),
-    task: 'Write the description of one product for a studio picture '
-      + `that a 3D model is made from. Answer with it only.\n\n${what}` },
+    task: 'Write the full prompt of one studio product photograph that a '
+      + `3D model is made from. Answer with the prompt only.\n\n${
+        productPrompt(what)}` },
   d.ask, { config: d.config, render });
   return { ...made, prompt };
 }
