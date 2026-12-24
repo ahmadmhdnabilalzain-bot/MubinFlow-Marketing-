@@ -79,7 +79,7 @@ export function fetchClone(m, run = git, root = materialsRoot()) {
   } catch (e) {
     fs.rmSync(dir, { recursive: true, force: true });
     throw new Error(`no local clone of ${m.repo}, and it could not be `
-      + `cloned: ${String(e.stderr ?? e.message).trim().slice(0, 200)}`);
+      + `cloned: ${String(e.stderr ?? e.message).trim()}`);
   }
   return dir;
 }
