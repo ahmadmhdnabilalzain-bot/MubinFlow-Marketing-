@@ -11,11 +11,12 @@ as the specs that the product's prompt builder takes
 (`packages/media-gen`), so the builder checks the words, the camera
 vocabulary and the ending.
 
-Verified: 2026-12-21 against the three prompt dialects in the product.
-Muse Video 2.0 and Happy Wan are written in the shared film form; their
-makers' own prompting guides were not read, so each dialect is marked
-unverified and the patterns below are starting points to test, not
-promises. Nano Banana 3 follows its maker's page, read 2026-12-11.
+Verified: 2026-12-23 against the three prompt dialects in the product.
+Muse Video 2.0 and Happy Wan are written in the shared film form. Happy
+Wan's maker guide was read 2026-12-23 (`docs/benchmarks/makers/
+video-happy-wan.md`); Meta's was read 2026-12-22 (`video-muse.md`).
+The patterns below are starting points to test, not promises.
+Nano Banana 3 follows its maker's page, read 2026-12-11.
 
 Fits: briefing the model that makes the ground for a motion piece.
 
@@ -133,10 +134,10 @@ mark ([MG-P4](craft-lines.md)).
 
 ## Happy Wan: plates that move, with one fault to respect
 
-Duration is 2 to 45 s, aspect ratio as a field, `generate_audio` on
-only when sound is set. The maker's page names two faults: liquid and
-dust particles flicker, and faces drift in close-ups after a cut. The
-builder flags both.
+Duration is 2 to 45 s, aspect ratio as a field, `audio` on only when
+sound is set. Reported from our tests, not on the maker's pages: liquid
+and dust particles flicker, and faces drift in close-ups after a cut.
+The builder flags both.
 
 **Pattern F: texture or cloth plate (6 s)**
 

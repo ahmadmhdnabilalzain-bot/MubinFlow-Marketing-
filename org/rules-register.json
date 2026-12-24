@@ -29705,6 +29705,9 @@
     "allowed model; a check fails when a page, a line or its ",
     "hand-over is missing."
    ],
+   "also": [
+    "tools/guide-coverage.test.mjs"
+   ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {

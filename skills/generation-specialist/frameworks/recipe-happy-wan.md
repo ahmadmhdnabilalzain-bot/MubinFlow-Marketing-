@@ -1,6 +1,9 @@
 # Recipe: Happy Wan
 
-Verified: 2026-12-10
+Verified: 2026-12-23
+
+The maker's whole guide is `docs/benchmarks/makers/video-happy-wan.md`
+and `-road.md`; they win over this recipe.
 
 Use when one pass must carry 20 to 45 s and many shots with one cast
 (the owner's reference is Happy Wan [judgment]). Facts: [model
@@ -10,9 +13,10 @@ Example details are not defaults.
 
 ## Settings
 
-- `mode` `generate` (also `video_edit`, `video_extend`); `duration` 2 to
-  45 s; `resolution` 1080p for delivery (720p default; no 480p test);
-  audio on; `aspect_ratio` set in the field: the viewed 21:9 clip
+- the endpoint is the task (text, image, reference, edit, extend: no
+  `mode` field on fal); `duration` 2 to 45 s (fal default 5);
+  `resolution` 1080p for delivery (1080p default); audio on;
+  `aspect_ratio` set in the field: the viewed 21:9 clip
   (2016 by 864) shows the field works and the reference shows the prompt
   line does not [judgment].
 - 45 s is the ceiling, not a target: a film needs the length its
@@ -75,8 +79,8 @@ Layer 4 turns the design block into one block read first and the shot
 fields into numbered lines of 80 to 220 words, repeating the drum's
 features in every shot that shows it (rule 4.7).
 
-Layer 5, the Happy Wan dialect, supplies: `mode` `generate`;
-`duration` up to 45 s; 1080p; ratio in `aspect_ratio`, not in words;
+Layer 5, the Happy Wan dialect, supplies: `duration` up to 45 s; 1080p; ratio in
+`aspect_ratio`, not in words;
 audio on; up to 50 image references. Nothing else differs.
 
 Layer 6: a one-shot proof first; check each shot's first and last
@@ -85,9 +89,9 @@ Changing the product, the room or the length changes the spec only.
 
 ## Reference route for a stitched 45 s (read 2026-12-11)
 
-- Fields: `mode` `generate`, `image_references` (up to 50) and no
-  `start_image`; 1080p; `aspect_ratio` set; `generate_audio` false
-  per shot when voice and bed are laid in post [S31].
+- Fields: `reference_image_urls` (up to 50) and no `start_image_url`;
+  1080p; `aspect_ratio` set; `audio` false per
+  shot when voice and bed are laid in post [S31].
 - Where kept results do not settle the model, one small test of both, never
   delivered (5av, 5at); read which model served each clip.
 - The join: open each shot on its accepted still (references
@@ -107,10 +111,10 @@ Changing the product, the room or the length changes the spec only.
 - More faults a clip than other models (2.6 to 3.3): expect to redo a
   shot; regenerate one shot, not the sequence [judgment].
 
-## Joining clips: `video_extend`
+## Joining clips: `extend-video`
 
-- `mode` `video_extend` continues the first reference video; any other
-  video references are references only. A first frame cannot join
+- `extend-video` continues `video_url` and returns only the new piece;
+  extra reference films are references only. A first frame cannot join
   reference media, so a clip opened on a start image carries no
   references [S31].
 - Beyond 45 s, or when one shot fails, extend from the accepted clip

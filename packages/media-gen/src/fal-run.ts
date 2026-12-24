@@ -5,6 +5,7 @@
 // the endpoint's schema and prices it, sending nothing; `runFalOp` sends
 // it through the queue and returns every file made. The caller supplies
 // the seconds of any input film, which fal bills (fal-cost.ts).
+import { paidRefusal } from "../../../tools/lib/guide-gate.mjs";
 import { refuseEmirati, refuseYoung } from "./adults";
 import { noPlan, refuse } from "./answer";
 import { falSpec } from "./adapter-fal";
@@ -93,6 +94,9 @@ Promise<{ ok: true; files: Uint8Array[]; id: string; cost: number;
 | Failure> {
   const unplanned = noPlan(c.planId);
   if (unplanned) return unplanned;
+  const unrecorded = paidRefusal(op.model);
+  if (unrecorded) return { ok: false, code: "render-refused",
+    message: unrecorded };
   const got = await runQueued({ ...c, inputs: [...c.inputs ?? [],
     ...op.uploads.map((u) => ({ source: u.label }))] },
   falSpec(op.endpoint, op.body, noun(op.model)), "fal");
