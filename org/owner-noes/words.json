@@ -87,10 +87,14 @@
    "instead": [
     "an open question"
    ],
-   "gap": [
-    "the order test does not try a shown list"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "packages/marketing/src/marketing/services/intake-chat-shown.ts",
+    "fn": "marketingSectorListShown"
+   },
+   "attempt": {
+    "file": "packages/marketing/tests/marketing/services/intake-chat-sector.test.ts",
+    "test": "no 4pi:"
+   }
   },
   {
    "id": "4ya",
