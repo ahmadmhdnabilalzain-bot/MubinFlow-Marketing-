@@ -30139,6 +30139,28 @@
    "kinds": "all"
   },
   {
+   "id": "L-5bp",
+   "source": {
+    "ledger": "5bp",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Which concept should we build the opening from?\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "File the pick with his words; a round of concepts cannot ",
+    "be shown until a reader's check against the rules is on ",
+    "record."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

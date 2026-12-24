@@ -1264,7 +1264,8 @@
   "5bm": "lead",
   "5bn": "lead",
   "5bo": "lead",
-  "5bf": "all"
+  "5bf": "all",
+  "5bp": "lead"
  },
  "card": {
   "3g": [
@@ -4184,6 +4185,7 @@
   "4zn": "its rule stands in the card of 4zt: every call opens its guides",
   "4ap": "the same bar stands in the card of 4qo, for every agent",
   "4hm": "the same bar stands in the card of 4qo, for every agent",
-  "4sh": "the patterns stand in the guidelines; the card of 4sd binds them"
+  "4sh": "the patterns stand in the guidelines; the card of 4sd binds them",
+  "5bp": "one order's pick and the check of its round"
  }
 }
