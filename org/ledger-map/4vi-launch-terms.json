@@ -1736,9 +1736,11 @@
   "grade": "partial",
   "evidence": [
    "docs/briefs/w-picture-direction.md",
-   "tools/social-chain.test.mjs"
+   "tools/social-chain.test.mjs",
+   "tools/ads-chain.test.mjs",
+   "tools/brief-chain.test.mjs"
   ],
-  "why": "social content only; other services and the gateway are open"
+  "why": "search files no strategy; the gateway block is open"
  },
  {
   "id": "5ck",
