@@ -12,12 +12,17 @@ const list = (v) => (Array.isArray(v) ? v : []);
 
 export const cardPickOf = (order) => order?.ownerPick?.card;
 
+/** The app's picks that still count: not those of a round set aside
+ * for new concepts (`pastPicks`). */
+const livePicks = (order) => list(order?.picks).filter((p) => !list(
+  order.pastPicks).some((o) => o.card?.id === p.pick && o.at === p.at));
+
 /** The one reader of the pick. A card order stores it as the card pick
  * (`ownerPick.card`); an app order filed before that form holds only
  * `picks`, read here as the older form. */
 export const pickedIdOf = (order) => cardPickOf(order)?.id
   ?? (order?.conceptPath === 'cards'
-    ? list(order.picks).at(-1)?.pick ?? null : null);
+    ? livePicks(order).at(-1)?.pick ?? null : null);
 
 /** Whether a bench of five is judged: never on our own site's owner
  * path, never for a picked card, which is one concept. */
@@ -83,7 +88,7 @@ export function cardDesignFaults(order, rec) {
 /** Why `card` may not be picked over what the order already holds. */
 export function repickFaults(order, card) {
   // five concepts signed with no card: no card is picked over them
-  const had = list(order?.picks).at(-1)?.pick
+  const had = livePicks(order).at(-1)?.pick
     ?? (list(order?.signed).includes('website-concept')
       ? pickedIdOf(order) ?? 'a concept of five' : null);
   return had && had !== card ? [`owner-pick: ${had} is already picked and `

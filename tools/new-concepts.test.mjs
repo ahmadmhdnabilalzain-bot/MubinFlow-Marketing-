@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { pickedIdOf, repickFaults } from './lib/concept-set.mjs';
 import { newConceptsCommand } from './lib/visual-flow-new-concepts.mjs';
 import { existsProblems } from './lib/make-rules.mjs';
 import { readOrderFile, writeOrderFile } from './lib/hand-edit.mjs';
@@ -16,6 +17,14 @@ const file = path.join(dir, 'order.json');
 const deps = { read: readOrderFile, write: writeOrderFile };
 const run = (opts) => newConceptsCommand(file, opts, deps);
 const NEW = ['council-record', 'website-concept'];
+// the live order moves on, so the copy is given an old round of its own
+const seed = readOrderFile(file);
+fs.writeFileSync(path.join(dir, 'old-concept.json'), '{"body":{}}');
+writeOrderFile(file, { ...seed, councilRun: { id: 'old' },
+  ownerPick: { ids: ['card-old'], by: 'owner' },
+  signed: [...new Set([...seed.signed, 'website-concept'])],
+  records: [...seed.records, ...NEW.map((artifact) => ({ artifact,
+    version: 1, files: [path.join(dir, 'old-concept.json')] }))] });
 
 test('no words of the owner, no new round', async () => {
   const before = fs.readFileSync(file, 'utf8');
@@ -48,4 +57,15 @@ test('the signed brief stays signed through a new round', async () => {
     before.signed.includes('client-brief'));
   assert.deepEqual(now.records.filter((r) => r.artifact === 'client-brief'),
     before.records.filter((r) => r.artifact === 'client-brief'));
+});
+
+test('the old round\'s app pick no longer counts once set aside', () => {
+  const at = '2026-12-21T20:45:25.032Z';
+  const order = { conceptPath: 'cards', picks: [{ pick: 'card-s-3', at }],
+    pastPicks: [{ at, card: { id: 'card-s-3' } }] };
+  assert.deepEqual(repickFaults(order, 'card-b-1'), []);
+  assert.equal(pickedIdOf(order), null);
+  const again = { ...order, picks: [...order.picks,
+    { pick: 'card-b-1', at: '2026-12-24T11:00:00.000Z' }] };
+  assert.equal(pickedIdOf(again), 'card-b-1');
 });

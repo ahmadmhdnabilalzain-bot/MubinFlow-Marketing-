@@ -299,3 +299,8 @@ around it.
 
 Read again at 3669fb1d04: the reworded 5bo lines; both
 Sweep 12 faults above are mended.
+
+## Sweep 13
+
+Read: the 5bp row, the only lines added since the last reading,
+with 5bi, 5bl and 5bo. No fault.
