@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 15,
+   "rules": 14,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ makers' guides. Never say the pool is audited ",
-    "before the tool exits 0."
+    "(4zr). ⏎ (`claude/w-line-sweep-7`) reads until the tool ",
+    "exits 0. Never say the"
    ],
    "check": "review",
    "reasonKey": "guidance",
