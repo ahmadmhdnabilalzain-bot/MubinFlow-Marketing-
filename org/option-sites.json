@@ -122,8 +122,20 @@
   {
    "dir": "tools/lib",
    "file": "scope-languages.mjs",
-   "export": "languageOptionProblems",
-   "why": "checks the command's --languages value; no set is shown to anyone"
+   "export": "chosenOf",
+   "why": "keeps the languages the client already chose; no set is shown"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "voice-cast-seat.mjs",
+   "export": "pickVoice",
+   "why": "a seat casts one voice for a film; no set is shown to a client"
+  },
+  {
+   "dir": "tools/lib",
+   "file": "bed-cast-seat.mjs",
+   "export": "pickBed",
+   "why": "a seat picks one licensed track; no set is shown to a client"
   },
   {
    "dir": "packages/marketing/src/marketing/services",

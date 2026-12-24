@@ -58,7 +58,6 @@ skills/crm-email-specialist/playbooks/upgrade-flow.md
 skills/crm-email-specialist/playbooks/whatsapp-marketing.md
 skills/crm-email-specialist/sources.md
 skills/crm-email-specialist/templates/assessment-lifecycle.md
-skills/crm-email-specialist/templates/email-campaign.md
 skills/crm-email-specialist/templates/lifecycle-map.md
 skills/crm-email-specialist/templates/lifecycle-report.md
 skills/crm-email-specialist/tools.md

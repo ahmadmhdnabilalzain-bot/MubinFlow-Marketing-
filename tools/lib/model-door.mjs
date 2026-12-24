@@ -18,8 +18,8 @@ import { SKILL_REF, open as openSegment, poolRecord, mapAt, PoolRefusal,
   SERVICES } from "./knowledge-pool.mjs";
 import { loadMap } from "./pool-map.mjs";
 import { packOf, retrieve, passageBlock } from "./pool-retrieve.mjs";
-import { isLean, leanRules } from "./rule-binding.mjs";
-import { forCall, judging } from "./actions.mjs";
+import { isLean, leanRules, stepBlocks } from "./rule-binding.mjs";
+import { forCall, judging, actionContext } from "./actions.mjs";
 import { cacheMark, cacheMarkProblems, systemWith } from "./prompt-cache.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -282,10 +282,12 @@ export function assemble(role, root = REPO, opts = {}) {
   const blocks = [...files.map((f) => [f.path, f.text]),
     ...mods.filter((x) => x.text && !x.dup).map((x) => [x.m.id, x.text])];
   const notice = poolNotice(services, root);
+  // a flow step with its own row (the concept) is sent that step's rules
+  const bound = stepBlocks(blocks, actionContext().ruleStep, root);
   const prefix = lean ? leanRules(blocks, act.ids, opts.actionText
     ?? opts.query ?? "", root)
     : ["## Rules that bind you on every call", "",
-      ...blocks.flatMap(([name, body]) => [`### ${name}`, body, ""]),
+      ...bound.flatMap(([name, body]) => [`### ${name}`, body, ""]),
       notice, ""].join("\n");
   // the order's brief comes after the role's own words (stable first:
   // the service's pool, the role, the order, the message; W-CACHE)

@@ -45,7 +45,7 @@ type Shot = { scene: string; seconds?: number | undefined;
   endsOn?: "plate" | "speaker" | undefined;
   extends?: boolean | undefined };
 export type FilmAsk = { speaker?: { look: string;
-  voice: { id: string; language: "en" | "ar" };
+  voice: { language: "en" | "ar" };
   bible?: Record<string, string> | undefined } | undefined;
   place?: string | undefined;
   guest?: { look: string; bible?: Record<string, string> | undefined }
@@ -122,8 +122,9 @@ const FILM = { type: "object", description: "A reel or a story only, "
       seconds: { type: "number" }, line: str, applied: APPLIED } }] } },
   seconds: { type: "number" }, speaker: { type: "object", required: ["look",
     "voice"], properties: { look: str, bible: { type: "object" },
-    voice: { type: "object", required: ["id", "language"],
-      properties: { id: str, language: { enum: ["en", "ar"] } } } } },
+    voice: { type: "object", required: ["language"],
+      additionalProperties: false,
+      properties: { language: { enum: ["en", "ar"] } } } } },
   place: str, guest: { type: "object", required: ["look"],
     properties: { look: str, bible: { type: "object" } } },
 dub: { enum: ["en", "ar"] }, retry: { type: "boolean" },
@@ -202,8 +203,9 @@ const Film = z.object({ shots: z.array(Take).min(1).optional(),
 shape: z.string().optional(), length: z.number().optional(),
 beats: z.array(z.object({ beat: z.string(), shots: z.array(z.string()),
   applied: Applied.optional() })).optional(),
-speaker: z.object({ look: z.string().min(1), voice: z.object({
-  id: z.string().min(1), language: z.enum(["en", "ar"]) }),
+speaker: z.object({ look: z.string().min(1), voice: z.strictObject({
+  // the voice is cast for each film from the live list: no id is asked
+  language: z.enum(["en", "ar"]) }),
 bible: Bible.optional() }).optional(),
 place: z.string().min(1).optional(),
 guest: z.object({ look: z.string().min(1), bible: Bible.optional() })

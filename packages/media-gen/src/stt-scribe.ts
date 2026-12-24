@@ -9,6 +9,7 @@
 // and `words`, each with `text`, `start`, `end`, `type` (word,
 // spacing or audio_event), `speaker_id` and `logprob`. The page names
 // no Gulf form of Arabic: `ar` is asked and the service decides.
+import { limited } from "./ask-limit";
 import {
   errorWords, keyRefused, providerWords, refuse, unknownCharge,
 } from "./answer";
@@ -85,24 +86,30 @@ export async function scribeTranscribe(c: SttContext, audio: SttAudio,
   if (o.language) fields.push(["language_code", o.language]);
   for (const t of o.terms ?? []) fields.push(["keyterms", t]);
   const boundary = `----mf${Math.random().toString(36).slice(2)}`;
-  let res;
-  try {
-    res = await c.http({ method: "POST",
-      url: `${ELEVEN_BASE}/v1/speech-to-text`,
-      headers: { "xi-api-key": c.key,
-        "content-type": `multipart/form-data; boundary=${boundary}` },
-      bytes: multipart(boundary, fields, audio) });
-  } catch {
-    return unknownCharge("elevenlabs: the call went out and no answer "
-      + "came; whether money was taken is not known");
-  }
-  if (res.status === 401 || res.status === 403) {
-    return keyRefused("elevenlabs", "the elevenlabs key");
-  }
-  if (res.status < 200 || res.status > 299) {
-    return providerWords(`elevenlabs ${errorWords(res, c.key)}`);
-  }
-  return read(res.body, o);
+  const send = async (): Promise<SttResult> => {
+    let res;
+    try {
+      res = await c.http({ method: "POST",
+        url: `${ELEVEN_BASE}/v1/speech-to-text`,
+        headers: { "xi-api-key": c.key,
+          "content-type": `multipart/form-data; boundary=${boundary}` },
+        bytes: multipart(boundary, fields, audio) });
+    } catch {
+      return unknownCharge("elevenlabs: the call went out and no answer "
+        + "came; whether money was taken is not known");
+    }
+    if (res.status === 401 || res.status === 403) {
+      return keyRefused("elevenlabs", "the elevenlabs key");
+    }
+    if (res.status < 200 || res.status > 299) {
+      return providerWords(`elevenlabs ${errorWords(res, c.key)}`);
+    }
+    return read(res.body, o);
+  };
+  return limited({ jobs: c.jobs, client: c.client,
+    url: "speech-to-text", body: [fields, audio.bytes] }, send,
+  (why): SttResult => ({
+    ok: false, code: "render-refused", message: `elevenlabs: ${why}` }));
 }
 
 function read(body: Uint8Array, o: SttOptions): SttResult {

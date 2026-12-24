@@ -23,7 +23,8 @@ import {
 } from "../../packages/contract/src";
 import { readZip } from "../../apps/web/src/server/zip-store";
 import { ARABIC, LANGS, Trail, appHasRoute, type Lang } from "./kit";
-import { payAndStart, signUp, world, type World } from "./world";
+import { confirmLogoBrief, payAndStart, signUp, world, type World }
+  from "./world";
 import { withPositioning } from
 "../../packages/marketing/tests/marketing/services/intake-positioning-fixture";
 
@@ -161,6 +162,8 @@ const walk = (lang: Lang) => async () => {
     say(`+${min} min ${label}: ${ran.map((r) => `${r.slot.split(":")
       .pop()}:${r.state}`).join(", ")}`);
   };
+  await confirmLogoBrief(w, client, order.id);
+  say("the client confirmed the logo brief");
   // 4. the concepts shown, each mailed with its page
   const work = await logoWorkOf(rec, client, order.id);
   expect(work.sets[0]!.concepts).toHaveLength(5);

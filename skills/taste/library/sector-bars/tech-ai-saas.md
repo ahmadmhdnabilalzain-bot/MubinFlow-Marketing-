@@ -53,7 +53,7 @@ back. All thresholds are our own bar. [judgment]
    tint a room; N: one flat colour a chapter.)
 8. Arrival: is it a built sequence (a mark or subject assembling, words
     landing) that runs while the content is already usable, with nothing
-    holds the content: no loader, counter or gate?
+    holding the content back: no loader, counter or gate?
     (O: the coaster's outline sweeps and becomes it, about 7 s; T: the mark,
     then a slot opens, about 7 s; A: about 5.7 s with a counter and
     portrait; Kr: typed greeting, then the house rises, 3 to 5 s.)
