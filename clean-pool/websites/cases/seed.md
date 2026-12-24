@@ -94,7 +94,7 @@ Take this:
 - Open the product and name its parts: the visitor sees why it costs more.
 - Hold one colour family from pack to footer: the whole site reads as brand.
 - Keep price and button in sight while reading: no scroll back to buy.
-- Put the proof next to the claim (stages, table, advisers): doubt is met
+- Put the proof next to the claim (stages, table): doubt is met
   where it starts.
 Go further: let the scroll open the capsule, so the visitor's hand runs the
 explanation instead of watching a loop.

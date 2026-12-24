@@ -73,7 +73,8 @@ No 3D model and no canvas on the home page; photographs and film do the work.
 - Type: Sharp Grotesk wide for claims, about 145 px on 150 px line; hero 70
   px; phone 46 to 57 px; text in Haas Grotesk about 20 px.
 - Layout: one left column 285 px from the edge on a 1920 screen (15%), the
-  mark bottom left, one idea per screen.
+  mark bottom left on desktop, top left on the phone; one idea
+  per screen.
 ## 8. Pointer, sound, phone, load
 - Pointer: system pointer; menu words turn orange; a play disc follows it on
   films.

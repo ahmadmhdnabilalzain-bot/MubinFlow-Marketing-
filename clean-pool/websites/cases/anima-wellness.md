@@ -40,15 +40,18 @@ replays it. The camera eases behind the hand. In order:
 3. Method: a warm niche with a big black key that turns by itself.
 4. Gains: river stones on a rock; small ones sink into one stack.
 5. Who it helps: white pawn, black knight and rook on tiles.
-6. Quote: an open shell with pearls (picture 33).
+6. Quote: an open shell with pearls on the phone (33); chess pieces and a
+   warm arch on desktop (10).
 7. Passage: pale stairs and columns, no words.
-8. End: a dark door on still water, "Ready to begin?" and one button.
-"Read more" under the quote cross-fades back to the hero.
+8. End (study): a dark door on still water, "Ready to begin?", one button.
+"Read more" under the quote cross-fades back to the hero. "Book session"
+leaves for a booking tool's front page; "About" and "Blog" do nothing
+(study).
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------|------------|----------|----------------|--------|
-| Loader | page load | 3.6 to 7 s | steady | timed |
-| Headline, text, button | load | about 1.2 s | fade and rise | timed |
+| Loader | page load | 3.6 s | steady | timed |
+| Headline, text, button | load | about 1.5 s | fade and rise | timed |
 | Camera along the path | scroll | settles in 1 s | eases behind | est. |
 | Old words out | scroll | about 0.3 s | fade | timed |
 | New words in | scroll | about 1 s | label first | timed |
@@ -92,7 +95,7 @@ Their code was not read; this is read from the pictures.
 - Phone (sheet 3): the rooms recomposed tall; cards one per row. In some
   chapters the object is cut off at the screen edge.
 - Load: 141 requests, 8.5 MB, first picture 0.3 s, 60 frames a second; the
-  loader is what the visitor feels, about 7 s cold.
+  loader is what the visitor feels, about 7 s cold (study).
 ## 9. Take this, go further, not ours
 Take this:
 - Give each step of a service one room and one object: a visitor remembers

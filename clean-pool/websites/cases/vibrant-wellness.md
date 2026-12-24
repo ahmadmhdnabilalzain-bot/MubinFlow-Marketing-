@@ -30,8 +30,8 @@ picture shows its number and the second of its recording.
 | 23-28 | take, 274 to 278 | double helix gives way to the cell |
 | 29-34 | phone, 1 to 36 | loader, head, then body with dots |
 ## 4. What happens, second by second
-- 0 to about 5 s: a soft blue disc on white, rings pulsing outwards.
-- About 6 s: the glass figure forms from blobs in about 0.6 s; letters of
+- 0 to about 6 s: a soft blue disc on white, rings pulsing outwards.
+- About 7 s: the glass figure forms from blobs in about 0.6 s; letters of
   the headline rise from a mask, four proof points slide in.
 - The visitor must press "Start Experience"; this also turns sound on.
 After that nothing scrolls; every change is a click:
@@ -104,4 +104,4 @@ Not ours:
 - A start button that gates the content and switches on sound (B27, B30).
 - No way to silence sound on the phone (B30).
 - Twelve-pixel pale notes and long clinical text (B11).
-- A sky drawn by code; ours is a made picture or film (B14).
+- A plain gradient sky; ours is a made picture or film (B14).

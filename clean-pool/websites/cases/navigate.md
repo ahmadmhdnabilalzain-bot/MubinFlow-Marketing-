@@ -46,7 +46,7 @@ The first load is unseen. Inside the clips:
 | Sentence gathering | by itself | about 1.6 s | words slot in | timed |
 | Sentence loop | by itself | about 3.4 s | restarts | timed |
 | Leap to landing | by itself | about 2 s | fast, hard landing | timed |
-| Guide loop | by itself | about 5 s | restarts | timed |
+| Guide loop | by itself | about 4 s | restarts | timed |
 These are the clips' loops; what starts them on the live site, and their
 easing, are unseen and not measured.
 ## 6. Effects, and how each is made
@@ -71,7 +71,8 @@ Drawn 2D art with flat shading and black lines; no 3D model is seen.
   claims centred, or text on the left with the guide filling the right.
 ## 8. Pointer, sound, phone, load
 - Pointer: unseen.
-- Sound: an "Off" switch sits bottom right; the clips are silent.
+- Sound: on the Navigators page an "Off" switch sits bottom right; the
+  clips are silent.
 - Phone: unseen; only stills of app cards exist.
 - Load: unseen; the live site did not answer.
 ## 9. Take this, go further, not ours
@@ -85,4 +86,4 @@ kit, so the avatar is theirs before they sign up.
 Not ours:
 - Flat empty colour fields with no depth (B7).
 - Loops that restart on a hard cut to an empty screen (B19).
-- A menu and small copy too small to read on a phone (B11).
+- A menu and small copy too small to read (B11).

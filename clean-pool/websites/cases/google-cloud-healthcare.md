@@ -31,8 +31,8 @@ are cropped to the film window; the second is the second of our recording.
 ## 4. What happens, second by second
 - The world builds in about 2.5 s: clouds, stacks, icons, labels, headline.
 - Then all but one demo grey out in turn, about 3 s each.
-- A click picks a demo: the scene fades to near white in about 1 s.
-- Intro: two-line headline left, the machine right, "Let's get solving".
+- A click picks a demo: the scene fades to near white in about 0.5 s.
+- Intro: three-line headline left, the machine right, "Let's get solving".
 - Steps: the view moves along the machine to numbered dots. A card slides
   in with the challenge; a button gives the solution; the pipe fills and
   the dot turns into a tick.
@@ -74,7 +74,7 @@ Whether the models are live 3D or baked is not known.
   per demo (read by eye).
 - Type: a rounded geometric sans; headline 2 to 3 lines, first line in the
   accent colour; small grey body in cards; step label "01 - Challenge".
-- Layout: words on the left third, cards docked bottom right, home button
+- Layout: words on the left half, cards docked bottom right, home button
   top right, much white.
 ## 8. Pointer, sound, phone, load
 - Pointer: a button gains a thin outline in the accent colour.
