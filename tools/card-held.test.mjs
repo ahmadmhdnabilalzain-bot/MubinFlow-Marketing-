@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
+import { MEND } from './lib/card-meaning.mjs';
 import { runCardStep } from './lib/card-steps.mjs';
 import { FRESH_SYSTEM } from './lib/fresh-eyes.mjs';
 import { rankSystem } from './lib/concept-select.mjs';
@@ -13,6 +14,7 @@ const step = (file, deps) => runCardStep('concept-cards', { file, deps,
   jobNumber: 'job-1' });
 const partOf = (q) => (q.system === FRESH_SYSTEM ? 'reader'
   : q.system === rankSystem ? 'ranker'
+    : q.system.startsWith('Rule read.') || MEND.test(q.task) ? 'rules'
     : /Your lens: ([\w-]+)\./.exec(q.system)[1]);
 
 /** A run whose answers `spoil` may change; `asked` lists the parts. */
@@ -22,13 +24,18 @@ function scripted(spoil) {
   const real = deps.ask;
   const asked = [];
   const state = { bad: true };
+  // a retry that carries the reasons is told apart from a first writing
+  const first = [];
   deps.ask = async (q) => {
-    asked.push(partOf(q));
     const r = await real(q);
+    // the rule reader is not a part these tests spoil or count
+    if (partOf(q) === 'rules') return r;
+    asked.push(partOf(q));
+    if (!/## Turned away/.test(q.task ?? '')) first.push(partOf(q));
     return state.bad ? { ...r, text: await spoil(q, r.text, real) }
       : r;
   };
-  return { file, deps, asked, state };
+  return { file, deps, asked, first, state };
 }
 
 test('refused writers are asked again, the standing one is not',
@@ -41,9 +48,10 @@ test('refused writers are asked again, the standing one is not',
     assert.equal((await step(t.file, t.deps)).ok, false);
     t.state.bad = false;
     t.asked.length = 0;
+    t.first.length = 0;
     const r = await step(t.file, t.deps);
     assert.equal(r.ok, true, r.message);
-    assert.deepEqual(t.asked.filter((p) => p.endsWith('-led')).sort(),
+    assert.deepEqual(t.first.filter((p) => p.endsWith('-led')).sort(),
       ['brand-led', 'sector-led']);
     const doc = JSON.parse(fs.readFileSync(path.join(path.dirname(
       t.file), 'docs', 'concept-cards.json'), 'utf8'));
@@ -54,7 +62,8 @@ test('a ranking that scored too few is asked again, alone', async () => {
   const t = scripted(async (q, text) => {
     if (partOf(q) !== 'ranker') return text;
     const all = JSON.parse(text).scores;
-    return JSON.stringify({ scores: Object.fromEntries(Object.entries(all)
+    return JSON.stringify({ ...JSON.parse(text),
+      scores: Object.fromEntries(Object.entries(all)
       .slice(0, 2)) });
   });
   assert.equal((await step(t.file, t.deps)).ok, false);
@@ -62,7 +71,8 @@ test('a ranking that scored too few is asked again, alone', async () => {
   t.asked.length = 0;
   const r = await step(t.file, t.deps);
   assert.equal(r.ok, true, r.message);
-  assert.deepEqual(t.asked, ['ranker']);
+  // one ranking for each writing, and no writer again
+  assert.deepEqual(t.asked, ['ranker', 'ranker']);
 });
 
 test('a reader that left cards out is asked again, not the writers',
@@ -72,8 +82,9 @@ test('a reader that left cards out is asked again, not the writers',
     assert.equal((await step(t.file, t.deps)).ok, false);
     t.state.bad = false;
     t.asked.length = 0;
+    t.first.length = 0;
     const r = await step(t.file, t.deps);
     assert.equal(r.ok, true, r.message);
-    assert.deepEqual(t.asked.filter((p) => p.endsWith('-led')), []);
+    assert.deepEqual(t.first.filter((p) => p.endsWith('-led')), []);
     assert.equal(t.asked[0], 'reader');
   });

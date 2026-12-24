@@ -33,10 +33,10 @@ async function isWebsite(h: ProdHost, client: string, order: string) {
 /** What the client has told us of the order, for the writer. */
 async function factsOf(h: ProdHost, client: string, order: string) {
   const o = await h.ports.store.get(client, "signup-order", order);
-  const record = o.ok ? o.record : undefined;
+  if (!o.ok || !o.record.service) return null;
   const chat = await h.ports.store.get(client, "intake-chat",
-    marketingChatKey(client, record?.service ?? "website"));
-  return { order: record, ...(chat.ok
+    marketingChatKey(client, o.record.service));
+  return { order: o.record, ...(chat.ok
     ? { answers: (chat.record as { floor?: unknown }).floor } : {}) };
 }
 
@@ -49,11 +49,15 @@ async function makePage(h: ProdHost, make: ReadBack, client: string,
   const site = make.orders && await isWebsite(h, client, order)
     ? await websitePage(make.orders.dir, client, make.orders.seat())
     : undefined;
-  const page = site !== undefined ? site : await make.page({ client, order,
-    corrections, facts: await factsOf(h, client, order) });
+  const facts = site === undefined
+    ? await factsOf(h, client, order) : undefined;
+  const page = site !== undefined ? site : facts
+    ? await make.page({ client, order, corrections, facts }) : null;
   if (!page) {
     await fileMatter(env, matter, { client, kind: "read-back-waiting", at,
-      reasons: ["no read-back page can be made: the review is held"] });
+      reasons: [facts === null
+        ? "no read-back page: the paid order's record cannot be read"
+        : "no read-back page can be made: the review is held"] });
     await records.put(ORDER_READ_BACK, `${client}/${order}`,
       { order, status: "held", version: version - 1, corrections });
     return false;

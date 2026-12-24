@@ -17,7 +17,7 @@ import {
   syncBuild, tellDiffers, tellWaits, type Doc,
 } from "./build-record";
 import { fileCardDocs } from "./card-filing";
-import { orderProfile } from "./client-profile";
+import { fileOrder, orderProfile, profileHold } from "./client-profile";
 import { eachClient } from "./each-client";
 import { ensureJobFolder } from "./job-usage";
 import { pgRecords } from "./kv";
@@ -123,13 +123,18 @@ WebsiteOrderPorts {
   return { orders: (c) => of(c).orders(c),
     state: (c, id) => alone(c, async () => {
       const s = await of(c).state(c, id);
+      // a pick or approval just taken onto the order (4zq)
+      const file = d.files(c)[id];
+      if (file) await fileOrder(h, c, file);
       await fileCards(c, id);
       await built(c, id);
       return s;
     }),
     maySpend: async (c, id, step) => {
       // an order waits for a tool this host lacks, never fails on it
-      const why = await toolsHold(h, "website");
+      const file = d.files(c)[id];
+      const why = await toolsHold(h, "website")
+        ?? (file ? profileHold(file) : null);
       return why ? { ok: false, reason: why }
         : of(c).maySpend(c, id, step);
     },

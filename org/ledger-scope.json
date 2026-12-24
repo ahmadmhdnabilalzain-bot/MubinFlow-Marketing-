@@ -1267,7 +1267,14 @@
   "5bf": "all",
   "5bp": "lead",
   "5bq": "all",
-  "5br": "all"
+  "5br": "all",
+  "5bs": "all",
+  "5bt": "lead",
+  "5bu": "all",
+  "5bv": "all",
+  "5bw": "all",
+  "5bx": "all",
+  "5by": "all"
  },
  "card": {
   "3g": [
@@ -1664,8 +1671,8 @@
    "never refuse an order for being outside it."
   ],
   "4pj": [
-   "Ask each service's order questions in stages; show licence and",
-   "permit numbers as given, never as a compliance claim."
+   "Show licence and permit numbers as the client gives them, never",
+   "as a compliance claim."
   ],
   "4pu": [
    "Never translate a logo or wordmark into Arabic."
@@ -2400,6 +2407,30 @@
   "5br": [
    "The rule check is an agent reading the whole pool section by",
    "meaning. One word found by code never drops a draft."
+  ],
+  "5bs": [
+   "A product's screen must show a stranger what it does, never a bare",
+   "crop; a site concept names what the visitor does and what moves."
+  ],
+  "5bu": [
+   "After the client's pick never ask or wait for their ideas: decide",
+   "from the brief, the pick and the pool, and record the reason."
+  ],
+  "5bv": [
+   "Get the client's real material before concepts (an app: its real",
+   "screens): ask, or capture public pages with a yes; never invent."
+  ],
+  "5bw": [
+   "Work out what to ask from what the finished work needs, for this",
+   "client; look first; done when a stranger has nothing to guess."
+  ],
+  "5bx": [
+   "No payment page while a later step would have to guess something",
+   "only the client knows; the agent plans its talk before it starts."
+  ],
+  "5by": [
+   "The interview is an open conversation led by the agent: no stages,",
+   "fixed order or script; it ends when the agent is sure it can build."
   ]
  },
  "more": {
@@ -3720,6 +3751,56 @@
     "Never say an email or WhatsApp campaign service is coming soon; a",
     "strategy may name it as the client's own task, in one line."
    ]
+  ],
+  "5br": [
+   [
+    "A word found by code is only a note to the reader, never a reason to",
+    "drop; and a mend is made for every client, never one case."
+   ]
+  ],
+  "5bs": [
+   [
+    "A screen shown for a product is chosen by an agent because a",
+    "stranger would know from it what the product does."
+   ],
+   [
+    "On mubinflow.ae each panel is pressed and the visitor goes in",
+    "through its screen to that product."
+   ]
+  ],
+  "5bu": [
+   [
+    "Every choice still open after the pick is made by a named agent,",
+    "with its reason on record; the depth of 5bb is chosen with the pick."
+   ]
+  ],
+  "5bw": [
+   [
+    "An interview is worked out from what the finished work and its later",
+    "steps need, for this client, never from a list by kind of business."
+   ],
+   [
+    "Look before you ask; the interview ends when an agent who reads only",
+    "the brief has nothing left to guess."
+   ],
+   [
+    "Every step has a tool its agent can reach, checked by code."
+   ]
+  ],
+  "5bx": [
+   [
+    "No real client until the interview, as it stands that day, passed a",
+    "round of practice clients judged by agents who took no part."
+   ],
+   [
+    "In real talks a second agent reads each reply before it is sent."
+   ]
+  ],
+  "5by": [
+   [
+    "An independent check by meaning agrees before the interview ends;",
+    "behind a sign-in ask the client for screenshots, never an account."
+   ]
   ]
  },
  "first": [
@@ -4196,6 +4277,7 @@
   "4ap": "the same bar stands in the card of 4qo, for every agent",
   "4hm": "the same bar stands in the card of 4qo, for every agent",
   "4sh": "the patterns stand in the guidelines; the card of 4sd binds them",
-  "5bp": "one order's pick and the check of its round"
+  "5bp": "one order's pick and the check of its round",
+  "5bt": "one order: the lead carries it to the own-site session"
  }
 }

@@ -223,18 +223,18 @@
   ]},
   {"file":
    "muse-prompting.md",
-   "hash":"ee113e5acb",
+   "hash":"6428bfff9b",
    "tags":[
    "official","shots","clip","keep","take","prompting","first","words"
   ],"sections":[
    [1,1,"Muse Video 2.0: what the maker says and what is only re…"],
    [16,2,"Writing the prompt"],
    [38,2,"Length"],
-   [57,2,"Sound"],
-   [72,2,"People, props and continuity"],
-   [90,2,"Realism habits"],
-   [102,2,"Modes"],
-   [118,2,"Review"]
+   [58,2,"Sound"],
+   [73,2,"People, props and continuity"],
+   [91,2,"Realism habits"],
+   [103,2,"Modes"],
+   [119,2,"Review"]
   ]},
   {"file":
    "never-in-a-request.md",
@@ -635,10 +635,10 @@
   ]},
   {"file":
    "worked-decisions.md",
-   "hash":"b6e1dd17f9",
+   "hash":"b010b236d0",
    "tags":[
-   "senior","junior","options","situation","words","attempt","clip",
-   "generate"
+   "senior","junior","options","situation","words","attempt","generate",
+   "calls"
   ],"sections":[
    [1,1,"Worked decisions"],
    [9,2,"1. A printed coffee pack in a Reel"],
@@ -647,11 +647,11 @@
    [45,2,"4. First result: one wrong thing, one change"],
    [54,2,"5. A model failure, not a wording failure"],
    [64,2,"6. The 15-second sequence"],
-   [74,2,"7. The voice-over that is too long"],
-   [84,2,"8. A name said wrongly"],
-   [96,2,"9. A clone without consent"],
-   [107,2,"10. The third attempt"],
-   [119,2,"Choosing"]
+   [75,2,"7. The voice-over that is too long"],
+   [85,2,"8. A name said wrongly"],
+   [97,2,"9. A clone without consent"],
+   [108,2,"10. The third attempt"],
+   [120,2,"Choosing"]
   ]}
  ]}
 ]}

@@ -555,9 +555,9 @@
   ]},
   {"file":
    "escalation-speed.md",
-   "hash":"4e06665e49",
+   "hash":"7d34722fba",
    "tags":[
-   "levels","account","alert","line","manager","public","minutes","names"
+   "levels","account","alert","line","manager","person","minutes","names"
   ],"sections":[
    [1,1,"Escalation: who is told, in what time, by what route"],
    [5,2,"When to use"],
@@ -567,12 +567,12 @@
    [70,2,"Rule for choosing the level"],
    [77,2,"What a hand-up contains"],
    [85,2,"Holding lines in public"],
-   [96,2,"Closing the loop"],
-   [103,2,"Speed failures"],
-   [111,2,"Worked mini-example"],
-   [121,2,"Advanced method: the alert tree test"],
-   [129,2,"Traps"],
-   [137,2,"Choosing"]
+   [97,2,"Closing the loop"],
+   [104,2,"Speed failures"],
+   [112,2,"Worked mini-example"],
+   [122,2,"Advanced method: the alert tree test"],
+   [130,2,"Traps"],
+   [138,2,"Choosing"]
   ]},
   {"file":
    "holding-lines.md",
