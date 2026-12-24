@@ -39008,6 +39008,20 @@
    ]
   },
   {
+   "id": "org/knowledge-pool.json:10281",
+   "file": "org/knowledge-pool.json",
+   "line": 10281,
+   "words": [
+    "\"Note (2026-12-24): dated study. We never sell o...\","
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "tools/line-audit.test.mjs",
+    "tools/model-door.test.mjs"
+   ]
+  },
+  {
    "id": "org/knowledge-pool.json:10673",
    "file": "org/knowledge-pool.json",
    "line": 10673,

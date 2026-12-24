@@ -617,19 +617,19 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14723992
+   "bytes": 14731523
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11300030
+   "bytes": 11307561
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12961008
+   "bytes": 12968539
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13900706
+   "bytes": 13908237
   },
   "website/craft": {
    "files": 1745,
@@ -8820,9 +8820,9 @@
        "Df4vmK_DUnN.md": [
         "pumame Df4vmK_DUnN: Gemini answer (full)",
         "https://www.instagram.com/p/Df4vmK_DUnN/",
-        "1f7b16bbea6a2e69",
+        "8786aebdee0a8186",
         "studies",
-        2372
+        2463
        ],
        "Df5JArxxZTC.md": [
         "pumame Df5JArxxZTC: Gemini answer (full)",
@@ -8883,9 +8883,9 @@
        "DfnOdJtDDz2.md": [
         "pumame DfnOdJtDDz2: Gemini answer (full)",
         "https://www.instagram.com/p/DfnOdJtDDz2/",
-        "0aac30de5434fdb1",
+        "b2b9f7639568f4fb",
         "studies",
-        2246
+        2337
        ],
        "DfoifIVght-.md": [
         "pumame DfoifIVght-: Gemini answer (full)",
@@ -9180,11 +9180,11 @@
        ]
       },
       "pending.md": [
-       "sony: pieces not yet viewed",
-       "Retry when Gemini calls succeed again; large fi...",
-       "d90b2761495756a8",
+       "sony: pending",
+       "None. Every pulled piece was viewed.",
+       "0b314898789df125",
        "studies",
-       98
+       54
       ]
      },
      "starbucksuae": {
@@ -9756,9 +9756,9 @@
        "DgxA-U3iInv.md": [
         "ufcmena DgxA-U3iInv: Gemini answer (full)",
         "https://www.instagram.com/p/DgxA-U3iInv/",
-        "318d87b732b97afe",
+        "70a0cf92e261807e",
         "studies",
-        2641
+        2732
        ],
        "Dgxyka_o0Tk.md": [
         "ufcmena Dgxyka_o0Tk: Gemini answer (full)",
@@ -9918,9 +9918,9 @@
      "AtlasCloudAI-awesome-seedance-2.5-prompts-skills.md": [
       "AtlasCloudAI/awesome-seedance-2.5-prompts-skills",
       "Read: 2026-12-11, by unit RP1. Source: the repo...",
-      "09c9988048c9f4fd",
+      "ef5d1f9bb62dbe4b",
       "studies",
-      7011
+      7153
      ],
      "ChrisChen667788-wind-comic.md": [
       "ChrisChen667788/wind-comic",
@@ -9932,9 +9932,9 @@
      "Evolink-AI-GPT-Image-2-Seedance-2.5-Workflow.md": [
       "Evolink-AI/GPT-Image-2-Seedance-2.5-Workflow",
       "Read on 2026-12-11 from a shallow clone of the...",
-      "6d30a3edb4e11f7b",
+      "f3b21c647ed56f5f",
       "studies",
-      5668
+      5810
      ],
      "Heroesjouney-AIMovieStudiov2.md": [
       "Heroesjouney/AIMovieStudiov2",
@@ -9946,9 +9946,9 @@
      "LearnPrompt-awesome-seedance.md": [
       "LearnPrompt/awesome-seedance",
       "Read: 2026-12-11, by unit RP1. Source: the repo...",
-      "9aedabf631504c96",
+      "b71859617b5483ca",
       "studies",
-      6143
+      6285
      ],
      "OpenMontageInc-OpenMontage.md": [
       "OpenMontageInc/OpenMontage",
@@ -9988,16 +9988,16 @@
      "blendi-remade-sprite-sheet-creator.md": [
       "blendi-remade/sprite-sheet-creator",
       "Read 2026-12-11 from the repository on GitHub (...",
-      "6a5517c991b23867",
+      "d8272efa44b2dc71",
       "studies",
-      4170
+      4277
      ],
      "buluslan-gpt-image2-ecommerce.md": [
       "buluslan/gpt-image2-ecommerce",
       "Read on 2026-12-11 from a shallow clone of the...",
-      "664b4991b5d907a5",
+      "0cb3c7d522b6fe09",
       "studies",
-      6743
+      6850
      ],
      "fujc683-awesome-seedance-2-5-flash-prompts.md": [
       "fujc683/awesome-seedance-2-5-flash-prompts",
@@ -10016,9 +10016,9 @@
      "fujc683-seedance-2-5-flash-reference-video.md": [
       "fujc683/seedance-2-5-flash-reference-video",
       "Read: 2026-12-11 (README, LICENSE and git log o...",
-      "d3178516d87dc3c0",
+      "2f40f987f85d84af",
       "studies",
-      3956
+      4098
      ],
      "mfahsold-montage-ai.md": [
       "mfahsold/montage-ai",
@@ -10030,30 +10030,30 @@
      "sirioberati-ai-filmmaking-camera-control-seedance-2-5.md": [
       "sirioberati/ai-filmmaking-camera-control-seedan...",
       "Read: 2026-12-11. A shallow clone, read as text...",
-      "1b29b5188dd790f6",
+      "75ad8117b71babc7",
       "studies",
-      10403
+      10545
      ],
      "smixs-visual-skills.md": [
       "smixs/visual-skills",
       "Read 2026-12-11 from the repository on GitHub (...",
-      "c4dbed5a1fd14063",
+      "4d81d8cdcf65ee52",
       "studies",
-      5451
+      5593
      ],
      "summary-rp1.md": [
       "Summary, unit RP1: three Seedance prompt lists",
       "Read: 2026-12-11. One note per repository in th...",
-      "66123c2f31723036",
+      "1445eb482c57a56b",
       "studies",
-      2592
+      2734
      ],
      "summary-rp2.md": [
       "Summary, unit RP2 (three Seedance repositories)",
       "Read 2026-12-11. Brief: `docs/briefs/round-12.m...",
-      "938b754c021c04b1",
+      "97871e237f31d9ed",
       "studies",
-      2263
+      2405
      ],
      "summary-rp3.md": [
       "Repository study RP3: summary",
@@ -10086,25 +10086,25 @@
      "wuyoscar-GPT-Image2-Skill.md": [
       "wuyoscar/GPT-Image2-Skill",
       "Read on 2026-12-11 from a shallow clone of the...",
-      "17049fb9d3d87ef9",
+      "5bb822d045f4b93e",
       "studies",
-      5956
+      6063
      ]
     },
     "routes": {
      "README-gc1.md": [
       "Routes for gaps 1 to 10 (GC1)",
-      "Dated 2026-12-10. Routes were made from free re...",
-      "9bb24edd4e472819",
+      "Note (2026-12-24): dated study. Film is now mad...",
+      "212738840c7457e6",
       "studies",
-      3129
+      3330
      ],
      "README-gc2.md": [
       "Routes, GC2: gaps 11 to 20 and the items listed...",
-      "Dated 2026-12-10. Verdicts are set on samples w...",
-      "b914c05ecff6a975",
+      "Note (2026-12-24): dated study. Film is now mad...",
+      "1130a2231c3a49a2",
       "studies",
-      2592
+      2831
      ],
      "a1-named-real-people.md": [
       "Named real people",
@@ -10116,72 +10116,72 @@
      "a2-licensed-and-third-party-footage.md": [
       "Licensed and third-party footage and music",
       "Verdict: **Route found**",
-      "d77f1ff5a36c2898",
+      "b243f47d951a8575",
       "studies",
-      1572
+      1542
      ],
      "a3-client-product-venue-property-inputs.md": [
       "The client real product, venue and property inputs",
-      "Verdict: **Route found**",
-      "888413a881865e99",
+      "Note (2026-12-24): dated study. Film is now mad...",
+      "7dc2dbc6bfa3d0c6",
       "studies",
-      1687
+      1888
      ],
      "g01-product-held-true.md": [
       "G01. Real product, venue and property held true",
-      "Dated 2026-12-10. Free reads only; nothing was...",
-      "7e6183cbdb3da5f4",
+      "Note (2026-12-24): dated study. Film is now mad...",
+      "3323726909750b00",
       "studies",
-      3342
+      3543
      ],
      "g02-cards-and-stamps.md": [
       "G02. Cards, carousels, end cards and date or pr...",
-      "Dated 2026-12-10. Free reads only; nothing was...",
-      "470a5cb2da572d12",
+      "Note (2026-12-24): dated study. Film is now mad...",
+      "8eadd5dbfd655b77",
       "studies",
-      3974
+      4213
      ],
      "g03-music-bed.md": [
       "G03. Original music bed cut on the beat",
-      "Dated 2026-12-10. Free reads only; nothing was...",
-      "e0df2a9cff75c734",
+      "Note (2026-12-24): dated study. No generated mu...",
+      "a55cafe3f40f1e7a",
       "studies",
-      2531
+      2659
      ],
      "g04-ai-character.md": [
       "G04. One AI character that holds across shots",
-      "Dated 2026-12-10. Free reads only; nothing was...",
-      "fb4e33446f9cf8fd",
+      "Note (2026-12-24): dated study. Film is now mad...",
+      "fa28d6cd12ae896a",
       "studies",
-      2638
+      2839
      ],
      "g05-captions.md": [
       "G05. Burned-in captions and kinetic type on sup...",
-      "Dated 2026-12-10. Free reads only; nothing was...",
-      "a8744d03606d6a30",
+      "Note (2026-12-24): dated study. Gemini no longe...",
+      "8e11bb53dadd7bfb",
       "studies",
-      3849
+      3920
      ],
      "g06-edit-craft.md": [
       "G06. Edit craft on the beat (whip, ramp, glitch...",
-      "Dated 2026-12-10. Free reads only; nothing was...",
-      "f18ce60daec1cc76",
+      "Note (2026-12-24): dated study. Film is now mad...",
+      "cececf46738d339f",
       "studies",
-      3809
+      4010
      ],
      "g07-macro-shots.md": [
       "G07. Macro product, food and jewellery shots",
-      "Dated 2026-12-10. Free reads only; nothing was...",
-      "28f54994c12941fe",
+      "Note (2026-12-24): dated study. Film is now mad...",
+      "2f78d4c6caf08221",
       "studies",
-      4889
+      5090
      ],
      "g08-talking-head.md": [
       "G08. Talking head with lip-sync (English first)",
-      "Dated 2026-12-10. Free reads only; nothing was...",
-      "72359a609b221ff8",
+      "Note (2026-12-24): dated study. Film is now mad...",
+      "89af1cf02244c9e9",
       "studies",
-      3804
+      4005
      ],
      "g09-english-voiceover.md": [
       "G09. English voice-over",
@@ -10192,140 +10192,140 @@
      ],
      "g10-cgi-3d.md": [
       "G10. CGI, 3D, towers and animated looks",
-      "Dated 2026-12-10. Free reads only; nothing was...",
-      "7c7f410919725b94",
+      "Note (2026-12-24): dated study. Film is now mad...",
+      "c6677e71d017023b",
       "studies",
-      5601
+      5802
      ],
      "g11-handheld-selfie-pov.md": [
       "Creator-style handheld, selfie and POV footage",
-      "Verdict: **Route with a limit**",
-      "62b6ed9423fdb207",
+      "Note (2026-12-24): dated study. Film is now mad...",
+      "c47df2d06b529bf4",
       "studies",
-      3474
+      3675
      ],
      "g12-same-room-across-shots.md": [
       "Same room or property across shots and angles",
-      "Verdict: **No route yet**",
-      "14fcd66ca16f92ee",
+      "Note (2026-12-24): dated study. Film is now mad...",
+      "375a3395da28d7ab",
       "studies",
-      3405
+      3606
      ],
      "g13-sound-effects-and-mix.md": [
       "Sound effects and the final mix",
-      "Verdict: **Route found**",
-      "175d0bb741b5c2c2",
+      "Note (2026-12-24): dated study. No generated mu...",
+      "85e5a5d83760637b",
       "studies",
-      2256
+      2384
      ],
      "g14-vocal-and-trending-music.md": [
       "Vocal, hit and trending music",
-      "Verdict: **Route with a limit**",
-      "b3f1abb3b299884f",
+      "Note (2026-12-24): dated study. No generated mu...",
+      "db914b481bdc0ec4",
       "studies",
-      2706
+      2834
      ],
      "g15-arabic-type-in-stills-and-video.md": [
       "Arabic type on screen and in stills",
-      "Verdict: **Route found**",
-      "ae0c2e721f165b6e",
+      "Note (2026-12-24): dated study. Film is now mad...",
+      "b21a8b808554d47c",
       "studies",
-      3756
+      3995
      ],
      "g16-aerial-drone-and-timelapse.md": [
       "Aerial, drone and time-lapse",
-      "Verdict: **Route with a limit**",
-      "47f9599d605beb7c",
+      "Note (2026-12-24): dated study. Film is now mad...",
+      "dd3a7a23f17e4464",
       "studies",
-      3850
+      4051
      ],
      "g17-two-to-five-people-contact-crowds.md": [
       "Two to five people, contact and crowds",
-      "Verdict: **Route with a limit**",
-      "79bbc0fe0b9e90f5",
+      "Note (2026-12-24): dated study. Film is now mad...",
+      "a1cf2efd518e4a94",
       "studies",
-      4086
+      4287
      ],
      "g18-mascot-across-clips.md": [
       "Mascot that stays the same across clips",
-      "Verdict: **No route yet**",
-      "197367a734bc8efd",
+      "Note (2026-12-24): dated study. Film is now mad...",
+      "5c86621c6a6e0a24",
       "studies",
-      3666
+      3867
      ],
      "g19-long-films-60s-or-more.md": [
       "Long films of 60 s or more",
-      "Verdict: **Route with a limit**",
-      "78812c67e45c871f",
+      "Note (2026-12-24): dated study. Film is now mad...",
+      "f962b43844fc4d59",
       "studies",
-      2752
+      2947
      ],
      "g20-arabic-gulf-voice-and-lipsync.md": [
       "Arabic and Gulf voice-over and lip-sync",
-      "Verdict: **Split, see file**",
-      "467f58658985ee9a",
+      "Note (2026-12-24): dated study. Gemini no longe...",
+      "6388efcf023f579b",
       "studies",
-      5659
+      5730
      ]
     },
     "service-routes": {
      "build-changes.md": [
       "What the build changes, exactly",
-      "Nothing is changed by this study. Paths below w...",
-      "69f55c0ea823305b",
+      "Note (2026-12-24): dated study. There is no cha...",
+      "f01da34b58981d7c",
       "studies",
-      10633
+      10939
      ],
      "host-access-flow.md": [
       "Website: the host access flow",
-      "Owner direction (`LEDGER.md` 4dv): the agent as...",
-      "934dfcc6bd2bbb9c",
+      "Note (2026-12-24): dated study. We never sell o...",
+      "53e8860234507872",
       "studies",
-      10973
+      11157
      ],
      "inquiry-and-payment.md": [
       "Addition (LEDGER 4dw): inquiry, estimate, pay f...",
-      "Lead's message to SV3, 2026-12-11. Applies to w...",
-      "11c2890f464bb1ed",
+      "Note (2026-12-24): dated study. There is no cha...",
+      "7aaf3b9cd14e6b3f",
       "studies",
-      7538
+      7441
      ],
      "logo-route.md": [
       "Route: logo and identity, sold alone",
-      "Read `overview.md` first. Facts read 2026-12-11...",
-      "e9b979ceb2d86487",
+      "Note (2026-12-24): dated study. Pictures come o...",
+      "091323989e39c8d4",
       "studies",
-      5998
+      6270
      ],
      "overview.md": [
       "Service routes: standalone services in our mode...",
-      "Study for round 29 (`docs/briefs/round-29.md`,...",
-      "bdc8c1b6de2f7e88",
+      "Note (2026-12-24): dated study. Pictures come o...",
+      "7ac169c9a66230dc",
       "studies",
-      11535
+      11950
      ],
      "profile-kit-route.md": [
       "Route: company profile and business kit, sold a...",
-      "Read `overview.md` first. Facts read 2026-12-11...",
-      "044252739e838925",
+      "Note (2026-12-24): dated study. Pictures come o...",
+      "50cc6057cc338093",
       "studies",
-      5188
+      5450
      ],
      "website-route.md": [
       "Route: website, sold alone",
-      "Read `overview.md` first. Facts read 2026-12-11...",
-      "5c7f1a33a2cad60b",
+      "Note (2026-12-24): dated study. Pictures come o...",
+      "c23024dfa22ce5e7",
       "studies",
-      7200
+      7622
      ]
     },
     "site-teardown": {
      "inventory-b.md": [
       "Inventory, part two",
       "Continues `inventory.md` (unit IN1, round 30, r...",
-      "e78128f6d79d8410",
+      "555ab5f03becfdc3",
       "studies",
-      6487
+      6488
      ],
      "inventory.md": [
       "Inventory: what we already have for creative web",
@@ -10351,9 +10351,9 @@
      "ts1-d.md": [
       "Teardown TS1, part 4: libraries, technique cata...",
       "Continues `ts1.md`, `ts1-b.md` and `ts1-c.md` (...",
-      "d8e858efe0522ec9",
+      "aa3cfbc83fdcf253",
       "studies",
-      8557
+      8616
      ],
      "ts1.md": [
       "Teardown TS1: landonorris, igloo, abeto, lusion...",
