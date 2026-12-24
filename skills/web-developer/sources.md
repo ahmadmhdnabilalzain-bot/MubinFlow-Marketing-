@@ -977,7 +977,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - published: 2026-05
 - retrieved: 2026-12-06
 - tier: P
-- supports: DMARC syntax, obsoletes RFC 7489. (RFC 9989 read to character
+- supports: DMARC syntax, obsoletes RFC 7489
 ## S114
 - title: Understanding the Risk Scale: 6-month SSL/TLS validity starts
 - publisher: Sectigo
@@ -985,7 +985,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: S
-- supports: SC-081v3 schedule. Also opened: https://cabforum.org/working-
+- supports: SC-081v3 schedule
 ## S115
 - title: FAQ
 - publisher: Let's Encrypt
@@ -1017,7 +1017,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - published: n.d.
 - retrieved: 2026-12-06
 - tier: S
-- supports: TTL definition. Also
+- supports: TTL definition
 ## S119
 - title: AWS service endpoints
 - publisher: Amazon Web Services
