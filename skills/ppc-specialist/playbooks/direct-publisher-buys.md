@@ -59,7 +59,8 @@ brand-safety list, tracking plan.
 
 - We hold no calls or meetings. Send the IO and the note in writing;
   the account manager is copied.
-- The note covers: goals and KPI, assets and deadlines, timeline and launch date,
+- The note covers: goals and KPI, assets and deadlines, timeline and
+  launch date,
   brand restrictions, site tagging limits, third parties and their lead
   times, reporting cadence, escalation contacts.
 - List every party, including verification and creative vendors, and

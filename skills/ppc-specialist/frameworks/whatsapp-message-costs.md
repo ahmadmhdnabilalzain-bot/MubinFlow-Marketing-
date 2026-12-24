@@ -127,4 +127,5 @@ service message (free while the number is under 1,000 a month), booking
 and reminder are 2 utility messages each, 20 x 2 x 0.0576 = AED 2.30.
 A marketing follow-up to all 100 after the window would cost 100 x
 0.2115 = AED 21.15, nine times the whole utility cost; the funnel
-stops at utility, and we send no campaign message [S16901][judgment]. A third-party bot would add its own fee.
+stops at utility, and we send no campaign message [S16901][judgment].
+A third-party bot would add its own fee.

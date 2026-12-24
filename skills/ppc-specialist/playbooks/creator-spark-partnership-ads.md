@@ -66,7 +66,8 @@ permits file).
    - Must say and must not say: the claims file, price form, any
      disclosure line; no outcome claim the client cannot prove.
    - Format: vertical 9:16, sound on, burned-in subtitles in the ad's
-     language (English unless the brief asks for Arabic); length 15 to 30 seconds for the first cut.
+     language (English unless the brief asks for Arabic); length 15 to 30
+     seconds for the first cut.
    - Three hook variants per concept, same body, so the paid team
      can test openings without a reshoot.
    - The creator's own words and setting stay; the brief fixes the
