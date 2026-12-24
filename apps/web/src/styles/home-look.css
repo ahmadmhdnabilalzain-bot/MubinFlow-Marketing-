@@ -59,16 +59,17 @@ html[lang="ar"] .home-look h1 { letter-spacing: 0; line-height: 1.4; }
   backdrop-filter: blur(16px) saturate(1.5);
   box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 0.18); }
 .home-label { letter-spacing: 0.08em; white-space: nowrap; }
-/* a tall tile is narrow: its caption steps down to keep to one line */
-.home-row > li { container-type: inline-size; }
-@container (max-width: 9rem) {
-  .home-label { font-size: 0.75rem; gap: 0.25rem; } }
+/* the row's tiles are narrow: its captions share one smaller size */
+.home-row .home-label { font-size: 0.75rem; gap: 0.25rem; }
 /* Arabic letters join: no tracking */
 html[lang="ar"] .home-label { letter-spacing: 0; }
 /* one radius, one clip: each layer of a picture takes its corner shape */
 .home-frame::before, .home-frame::after, .home-frame > .home-clip {
   corner-shape: inherit; }
 .home-pull { translate: var(--pull-x, 0) var(--pull-y, 0); }
+/* a step's title can be long: the button wraps, it never runs out */
+.home-pull { max-width: 100%; height: auto; white-space: normal;
+  text-align: start; padding-block: 0.625rem; }
 a.home-frame:hover img { transform: scale(1.02); }
 /* the leading picture lights the ground behind it */
 .home-glow { position: absolute; inset: 6% 4% -4%; z-index: -1;
@@ -115,10 +116,13 @@ a.home-frame:hover img { transform: scale(1.02); }
   /* spread on the picture's height: the last line ends with it (the
      margin is the caption under the picture) */
   .home-side { grid-column: 2; grid-row: 1; justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.5rem;
     margin-bottom: 1.625rem; }
   .home-under { grid-column: 1; grid-row: 2; }
-  .home-beside { grid-column: 2; grid-row: 2; }
+  /* the reach runs to the row's bottom edge */
+  .home-beside { grid-column: 2; grid-row: 2; display: flex; }
+  .home-beside > a { display: flex; flex: 1; flex-direction: column; }
+  .home-beside svg { flex: 1 1 4rem; height: auto; min-height: 4rem; }
 }
 .home-bone { display: block; width: 100%; min-width: 0;
   border-radius: 14px; background: var(--app-sunken); }

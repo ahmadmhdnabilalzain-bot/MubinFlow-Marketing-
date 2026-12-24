@@ -9,7 +9,7 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { chromium, signInAs, startApp, type Server } from "./kit";
 
 const WEB = path.resolve(import.meta.dirname, "../..");
-const FILM = "maker";
+const FILM = "reel";
 type Held = { continue(): Promise<void> };
 const PIECES = /\/client\/messages\/piece\//;
 let server: Server;
@@ -23,8 +23,8 @@ function seeded(): string {
     "-c:v", "libvpx-vp9", "-f", "mp4", path.join(art, `${FILM}.mp4`)],
   { encoding: "utf8" });
   if (clip.status !== 0) throw new Error(clip.stderr);
-  const r = spawnSync("npx", ["tsx", "scripts/showcase/seed.ts",
-    "loomwood"], { cwd: WEB, encoding: "utf8",
+  const r = spawnSync("npx", ["tsx", "scripts/showcase/seed.ts"], {
+    cwd: WEB, encoding: "utf8",
     env: { ...process.env, SHOWCASE_ART: art } });
   const folder = /^FOLDER (.+)$/m.exec(r.stdout)?.[1];
   if (!folder) throw new Error(r.stderr || r.stdout);
@@ -298,6 +298,16 @@ describe("the home's surfaces and motion", () => {
       const side = await box("[data-testid=home-status]");
       const picture = await box("[data-testid=home-lead] a");
       expect(Math.abs(side.bottom - picture.bottom)).toBeLessThan(3);
+      // a long action wraps inside its column
+      const right = (sel: string) => page.locator(sel).first()
+        .evaluate((el: Element) => el.getBoundingClientRect().right);
+      expect(await right(".home-pull"))
+        .toBeLessThanOrEqual(await right('[data-testid="home-status"]'));
+      // and the reach shares the bottom edge of the month's row
+      const bottom = (sel: string) => page.locator(sel).first()
+        .evaluate((el: Element) => el.getBoundingClientRect().bottom);
+      expect(Math.abs(await bottom('[data-testid="home-trend"]')
+        - await bottom(".home-row .home-label"))).toBeLessThan(3);
       await page.setViewportSize({ width: 1440, height: 900 });
     });
   it("waits in the home's own shape", async () => {
