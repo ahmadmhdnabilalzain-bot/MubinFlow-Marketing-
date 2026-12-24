@@ -80,3 +80,14 @@ Each entry: file, line, what it said, what it says now, why.
   "merging the two Ls"; "Rimal Roastery" has none. Now the dot of the i.
 - skills/logo-designer/frameworks/monograms.md, line 116: told the agent to
   check trade mark classes, while we run no register search. Now field and web.
+- skills/logo-designer/library/j6/choose-and-sketch-routes.md, lines 23, 38:
+  "No generated picture or traced bitmap in any mark". Now the 5be route.
+- skills/logo-designer/library/j6/mascots.md, lines 16, 35: did not say who
+  draws a mascot, and fixed its voice to Arabic and English. Now picture
+  models (5bd), and the client's languages (5bf).
+- skills/logo-designer/library/j6/refresh-or-replace.md, line 80: "the audit
+  is the deliverable", against line 26 (an audit alone is not sold). Now
+  decline the redraw and say why.
+- skills/logo-designer/library/j6/sketching-method.md, lines 63-70: "No image
+  model touches a logo" and symbol thumbnails drawn as vectors by code. Now
+  letters by code, symbol ideas to a picture model (5bd, 5be).

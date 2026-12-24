@@ -61,13 +61,13 @@ which hides what fails small.
 ## Choosing
 
 - Paper thumbnails: why not: no person sketches for us.
-- Vector thumbnails: fits geometric marks, monograms and wordmarks;
-  poor for figurative or character work, where the line has life.
-- Scanned sketches into vector: fits when a person drew them; trace
-  by hand, never by auto-trace for a final mark
-  (the pack rule on traced bitmaps).
-- Generated pictures as stimulus: never. No image model touches a
-  logo, not even as sketch input (4r, 4k, 4qg).
+- Vector thumbnails: fits lettering, monograms and wordmarks (5bd);
+  a symbol, figure or character idea is written and sent to a picture
+  model (5be).
+- Scanned sketches into vector: fits when a person drew them; redraw
+  letters by hand, never deliver a raw trace.
+- A generated symbol: made from our written idea, without letters,
+  then cleaned to a vector master (5be).
 
 ## Worked example (invented)
 
