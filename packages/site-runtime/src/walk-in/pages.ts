@@ -36,6 +36,9 @@ object-fit:cover;object-position:0 0}
 main>*:not(img){margin:6vh 7vw}
 article{max-width:70ch;line-height:1.6}
 h2{margin-top:2.2em}
+table{border-collapse:collapse}
+th,td{text-align:start;vertical-align:top;padding:.4em .8em .4em 0;
+border-bottom:1px solid ${s.colours.slate}}
 a{color:${s.colours.paper}}
 a:hover{color:${s.colours.accent}}</style></head><body><main>
 ${body}
@@ -67,6 +70,15 @@ export function wordsFor(filed: unknown, product: string):
   return { heading, english, ctaLabel };
 }
 
+const row = (line: string, cell: "td" | "th"): string =>
+  `<tr>${line.slice(2).split(" | ").map((c) =>
+    `<${cell}>${esc(c)}</${cell}>`).join("")}</tr>`;
+
+const table = ([head, ...rows]: string[]): string => `<table>
+${row(head!, "th")}
+${rows.map((l) => row(l, "td")).join("\n")}
+</table>`;
+
 const block = (text: string): string => {
   if (text.startsWith("# ")) return "";
   const head = /^(##+) (.*)$/.exec(text);
@@ -75,7 +87,9 @@ const block = (text: string): string => {
     return `<h${n}>${esc(head[2]!)}</h${n}>`;
   }
   if (!text.startsWith("- ")) return `<p>${esc(text)}</p>`;
-  const items = text.split("\n").map((l) => `<li>${esc(l.slice(2))}</li>`);
+  const lines = text.split("\n");
+  if (lines.every((l) => l.includes(" | "))) return table(lines);
+  const items = lines.map((l) => `<li>${esc(l.slice(2))}</li>`);
   return `<ul>\n${items.join("\n")}\n</ul>`;
 };
 

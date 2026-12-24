@@ -175,6 +175,12 @@ describe("a trial page with a product's filed words", () => {
     expect(page).not.toContain(UNWRITTEN);
     expect(page.match(/<h1>/g)).toHaveLength(1);
   });
+  it("shows a filed comparison as a table", () => {
+    const page = stubPage(s, s.leaves[0]!,
+      { ...words, english: "- At | Apart | Together\n- Files | Two | One" });
+    expect(page).toContain("<tr><th>At</th><th>Apart</th>");
+    expect(page).toContain("<tr><td>Files</td><td>Two</td>");
+  });
   it("finds a product's words in the filed copy, by its name", () => {
     const filed = { pages: [{ name: "Marketing", en: words }] };
     expect(wordsFor(filed, "Brand - Marketing")).toEqual(words);
