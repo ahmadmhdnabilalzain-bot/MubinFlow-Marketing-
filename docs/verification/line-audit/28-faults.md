@@ -140,3 +140,22 @@
   said a site never carries dialect. 4rh (newer than 4ke) lets a client ask for
   one. Now "unless asked". The website playbook also demanded parity for
   languages the client did not choose (5bf).
+- skills/industry-playbooks/b2b-professional-services.md, "Regulatory
+  flags": said "Ask a person"; no person reviews our work. Now ask the client.
+- skills/industry-playbooks/choosing-a-playbook.md, Noor case: claimed two of
+  three comparisons differed when only one was shown. Now rests on cost per
+  order alone.
+- skills/industry-playbooks/food-and-delivery.md, "What a monthly budget
+  buys": AED 12,000 to 30,000 at AED 35 gives 340 to 860 orders, not 400 to
+  800.
+- skills/industry-playbooks/fmcg.md, "Sampling and in-store activation":
+  read as our service and said "the agency quotes"; we sell no activation and
+  send no quote. Now the client's own work.
+- skills/industry-playbooks/government.md: set Arabic as the default language
+  (5bf asks every order, no default).
+- skills/industry-playbooks/government.md, "Accessibility": told a person of
+  ours to test with readers. Now check the width and ask the entity.
+- skills/industry-playbooks/government.md, "National occasions": said the
+  Commemoration Day date was unconfirmed; uae-market holds it (30 November).
+- skills/graphic-designer/sources.md: kept S37 (US copyright) and S51
+  (Firefly), cited nowhere once those lines were mended. Entries removed.

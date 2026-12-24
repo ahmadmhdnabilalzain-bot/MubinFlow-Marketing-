@@ -20,7 +20,7 @@ the report limits; never say a voice "sounds right".
 - The script with time codes if it has them, the English or brief, the
   signed sheet, the reader and the channel (feed, TV, radio, in-store).
 - For audio: the generated voice's name and locale tag (`ar-AE` is the
-  UAE tag); a voice without it is a limit to name, not a fault.
+  UAE locale tag [S9907]); a voice without it is a limit to name, not a fault.
 - Any on-screen text as its own list, with the frame it sits in.
 
 ## Steps

@@ -52,7 +52,7 @@ skills/graphic-designer/playbooks/template-system.md	101	4bd81b10e63b	c4ce81e360
 skills/graphic-designer/playbooks/usability-check.md	139	1535c041fe0f	-	0	run a heuristic review and blind visitor test
 skills/graphic-designer/playbooks/web-brand-assets-and-icons.md	105	486442ad5e43	-	0	build favicons, lockups, icons and share images
 skills/graphic-designer/playbooks/web-visuals.md	92	fd45f8082cca	18ecd7ba4762	1	design landing page visuals mobile first
-skills/graphic-designer/sources.md	2080	b59c356aadf8	-	0	record every source behind the pack's tags
+skills/graphic-designer/sources.md	2080	b59c356aadf8	c96ab6f1f0c1	1	record every source behind the pack's tags
 skills/graphic-designer/templates/assessment-design.md	97	60ee37682d57	-	0	fill the design assessment fields
 skills/graphic-designer/templates/design-deliverable.md	130	187ef8448b19	-	0	fill the hand-off record for a job
 skills/graphic-designer/templates/website-design.md	56	a99df7506933	-	0	fill the page design record
@@ -84,7 +84,7 @@ skills/gulf-reader/library/g11/index.md	29	5a56c0e2ce15	-	0	find the right cultu
 skills/gulf-reader/library/g11/playbook-read-a-culture-line.md	57	2b58877467fb	-	0	run heritage, values and date cue sweep
 skills/gulf-reader/library/g4/heritage-and-identity.md	209	68f03e5defb0	e938953ee1a6	2	read heritage, majlis and identity references
 skills/gulf-reader/library/g4/index.md	34	e7edf5088157	3a7f0da53197	1	route a sector or culture read
-skills/gulf-reader/library/g4/islamic-calendar-tone.md	198	c35a1627cfde	6abad8bd48a4	1	check Hijri season dates and tone
+skills/gulf-reader/library/g4/islamic-calendar-tone.md	198	c35a1627cfde	a45af65636cc	1	check Hijri season dates and tone
 skills/gulf-reader/library/g4/read-a-sector-line.md	100	75c706ac3f72	-	0	step through a claim-bearing sector read
 skills/gulf-reader/library/g4/sector-and-culture-reads.md	107	79110a0976d4	e47c588e917f	1	see four worked sector reads
 skills/gulf-reader/library/g4/sector-word-lists-1.md	181	c203cc6f08c0	85adce23c51a	1	flag property, finance, health and food words
@@ -92,7 +92,7 @@ skills/gulf-reader/library/g4/sector-word-lists-2.md	169	263355c3baa8	-	0	flag r
 skills/gulf-reader/library/g4/values-and-imagery.md	197	0f2805f11977	c70fa6d69215	1	judge image and caption cues together
 skills/gulf-reader/library/l10/index.md	29	9649ae6f8a21	-	0	find voice, slang and evidence playbooks
 skills/gulf-reader/library/l10/panel-and-split-verdicts.md	94	e31f086abace	a2d988b3dc23	1	resolve split verdicts without adding readers
-skills/gulf-reader/library/l10/read-a-voice-over.md	100	481516a6a1a5	5b011f71560b	1	read scripts, subtitles and lockups
+skills/gulf-reader/library/l10/read-a-voice-over.md	100	481516a6a1a5	d2b59df30355	1	read scripts, subtitles and lockups
 skills/gulf-reader/library/l10/read-hashtags-and-handles.md	74	c231b46fd2db	-	0	test hashtag word cuts and handles
 skills/gulf-reader/library/l10/slang-table.md	89	57074751c768	fff519c446c8	1	record slang only with dated attestations
 skills/gulf-reader/library/l10/translated-and-light-fixes.md	69	46e51359cf35	-	0	fix translated-sounding lines without rewriting
@@ -108,4 +108,15 @@ skills/gulf-reader/templates/review-read-report.md	49	d6f55aeb4b32	-	0	fill the 
 skills/gulf-reader/tools.md	101	1e1d7b71a870	8d6777a325bc	1	know each tool's reach and blind spots
 skills/gulf-reader/uae.md	71	d7475fadad5a	-	0	apply UAE calendar and language facts
 skills/gulf-reader/playbooks/read-a-business-website.md	167	580f07822f8e	6ab4086f5c34	2	read a website's Arabic pages for trust
-skills/gulf-reader/sources.md	971	59e363bb3548	-	0	record sources behind gulf-reader tags
+skills/gulf-reader/sources.md	971	59e363bb3548	59e363bb3548	0	record sources behind gulf-reader tags
+skills/industry-playbooks/SKILL.md	103	1f6468ee493d	-	0	route a client to their sector playbook
+skills/industry-playbooks/automotive.md	228	f45108551ae6	-	0	price an enquiry for dealers, rentals, service centres
+skills/industry-playbooks/b2b-professional-services.md	260	6028e1a45a17	c02497e850ad	1	sell accounting and advisory with a deadline-led funnel
+skills/industry-playbooks/beauty-spa-fitness.md	233	60f6374e53e9	-	0	cap booking and join costs for salons and gyms
+skills/industry-playbooks/choosing-a-playbook.md	161	28b26958eeea	474c0a1e24c4	1	combine or adapt playbooks for mixed or odd clients
+skills/industry-playbooks/education-training.md	269	71b475905c28	-	0	plan admissions campaigns against cost per enrolment
+skills/industry-playbooks/events-entertainment.md	234	c8874b8c2339	-	0	sell tickets after permits, along a sell-through curve
+skills/industry-playbooks/financial-services.md	213	e39dd200df20	-	0	plan regulated finance acquisition on cost per funded account
+skills/industry-playbooks/fmcg.md	167	9cadfcd9f6d6	31b018d0a7ae	1	plan packaged goods for shelf, retail media and Ramadan
+skills/industry-playbooks/food-and-delivery.md	234	c134b28ac6f9	5b0ae74a83b5	1	move delivery customers to direct orders, time Ramadan
+skills/industry-playbooks/government.md	184	ef13d68fb052	61027c47f3dd	3	run a public-sector campaign through procurement and approvals
