@@ -6,6 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { PAIR } from './lib/claude-pair.mjs';
 
 const OLD = /(claude-)?(sonnet|opus)[- ]5[-.]5(?!\d)/i;
 /** Where a model is decided: agent files, config and source code. */
@@ -75,4 +76,37 @@ test('every Opus or Sonnet default in the app is that pair (4yr)', () => {
   assert.deepEqual(offPair('a claude-opus-4-1 b', ok), ['claude-opus-4-1']);
   assert.deepEqual(files().flatMap((f) =>
     offPair(fs.readFileSync(f, 'utf8'), ok).map((m) => `${f}: ${m}`)), []);
+});
+
+// The owner, 24 December 2026: a new run calls Sonnet 5.6 or Opus 5.6
+// and nothing else, so code that calls names no other Claude model and
+// no bare alias. A price class ("sonnet" in an estimate table) is no
+// call and is not matched.
+const OTHER_ID = /claude-(opus|sonnet|haiku|fable|mythos)-\d+(-\d+)*/g;
+const ALIAS = new RegExp('(--model["\']?(\\)\\s*\\?\\?|,)\\s*|model\\w*'
+  + '["\'\\]]*\\s*(:|=(?!=)|\\?\\?)\\s*)["\'](sonnet|opus|haiku|fable)'
+  + '["\']', 'gi');
+
+export const otherNames = (text) => [
+  ...[...text.matchAll(OTHER_ID)].map((m) => m[0])
+    .filter((id) => !PAIR.includes(id)),
+  ...[...text.matchAll(ALIAS)].map((m) => `alias ${m[4]}`)];
+
+test('planted: fable, haiku, 5.5 and a bare alias are each caught', () => {
+  for (const [text, found] of [
+    ["model: 'claude-fable-5-2'", 'claude-fable-5-2'],
+    ['const M = "claude-haiku-5-5";', 'claude-haiku-5-5'],
+    ["m = 'claude-sonnet-5-5'", 'claude-sonnet-5-5'],
+    ['["-p", "--model", "sonnet"]', 'alias sonnet'],
+    ["const model = 'opus';", 'alias opus'],
+    ['flag("--model") ?? "haiku"', 'alias haiku'],
+    ['env["MARKETING_CHAT_MODEL"] ?? "sonnet"', 'alias sonnet'],
+  ]) assert.deepEqual(otherNames(text), [found], text);
+  assert.deepEqual(otherNames("model: 'claude-opus-5-6', ESTIMATE = "
+    + "{ sonnet: 1 }; aliasOf(model) === 'opus'"), []);
+});
+
+test('no code that calls names another Claude model or an alias', () => {
+  assert.deepEqual(files().flatMap((f) =>
+    otherNames(fs.readFileSync(f, 'utf8')).map((n) => `${f}: ${n}`)), []);
 });

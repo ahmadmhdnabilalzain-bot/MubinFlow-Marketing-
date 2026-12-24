@@ -37,18 +37,18 @@ export const SYSTEM = 'You are the generation specialist of a UAE '
 
 const HOW = 'Describe the scene as a photographer would: subject, place, '
   + 'light, lens, material, composition and mood, in flowing sentences. '
-  + 'Say each reference\'s job, naming it "Reference N". Use few and large '
-  + 'letters. For each device choose a close, legible crop of the real '
-  + 'screen with a handful of big words: a whole dashboard shrunk to a '
-  + 'corner cannot survive. Drawings are fine lines without text. Say what '
+  + 'Say each reference\'s job, naming it "Reference N". Each device shows '
+  + 'its screen whole or nearly whole, with real work in it, large enough '
+  + 'that a stranger says what the system does. Drawings are fine '
+  + 'lines without text. Say what '
   + 'is wanted; keep "never" and "no" out. The card\'s idea, headline and '
   + 'lead stay as they are. One 16:9 first screen, scene, layout and text '
   + 'designed together, ending at the foot of the hero, in Latin script.';
 
 const LIMITS = '"box" is the crop of that screen file in fractions of its '
-  + 'width and height, [left, top, width, height]: at least 0.15 wide and '
-  + '0.1 high, inside the file, and width or height at most 0.8. Code cuts '
-  + 'it from the real file and sends it as the reference.';
+  + 'width and height, [left, top, width, height]: the screen whole or '
+  + 'nearly whole, at least 0.7 wide and 0.7 high, inside the file. Code '
+  + 'cuts it from the real file and sends it as the reference.';
 const shape = (b) => '{"prompt":"...","crops":[{"screen":"<id>","box":'
   + '[x,y,w,h],"words":["..."]}],"followed":["a guide line quoted word for '
   + `word"]}. ${LIMITS} "crops" holds one crop for each of: ${
@@ -105,15 +105,15 @@ const json = (text) => {
 };
 
 const boxOk = ([x, y, w, h] = []) => [x, y, w, h].every(Number.isFinite)
-  && x >= 0 && y >= 0 && w >= 0.15 && h >= 0.1 && x + w <= 1.001
-  && y + h <= 1.001 && (w <= 0.8 || h <= 0.8);
+  && x >= 0 && y >= 0 && w >= 0.7 && h >= 0.7 && x + w <= 1.001
+  && y + h <= 1.001;
 
 /** The screens whose crop is missing or out of the limits, and why. */
 export function cropFaults(written, b) {
   return b.screenIds.flatMap((id) => {
     const box = list(written?.crops).find((c) => c.screen === id)?.box;
-    return boxOk(box) ? [] : [{ id, fault: `the screen ${id} has no close `
-      + `crop: ${box ? `its box ${JSON.stringify(box)} is outside the `
+    return boxOk(box) ? [] : [{ id, fault: `the screen ${id} has no nearly `
+      + `whole view: ${box ? `its box ${JSON.stringify(box)} is outside the `
       + 'limits' : 'no box was given'}` }];
   });
 }
@@ -232,6 +232,6 @@ export function standInWriter({ brief: b, prompting }) {
     text: JSON.stringify({ prompt: ['A desk in soft window light, seen '
       + 'through a 50mm lens.', ...b.refs.map((r, i) => `Reference ${i + 1} `
       + `is ${r}.`), ...b.lettering.map((l) => `It reads "${l}".`)].join(' '),
-    crops: b.screenIds.map((screen) => ({ screen, box: [0, 0, 0.5, 0.5],
+    crops: b.screenIds.map((screen) => ({ screen, box: [0, 0, 1, 1],
       words: [] })), followed: lines.slice(0, 3), adjustments: [] }) };
 }

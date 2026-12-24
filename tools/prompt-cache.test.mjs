@@ -118,7 +118,8 @@ test("every Claude process starts with the 1 hour cache on", () => {
     got = opts;
     return { on() {}, stdout: { on() {} }, stderr: { on() {} } };
   });
-  try { spawnClaude(["-p"], {}); } finally { useSpawn(null); }
+  try { spawnClaude(["-p", "--model",
+    "claude-sonnet-5-6"], {}); } finally { useSpawn(null); }
   assert.equal(got.env.ENABLE_PROMPT_CACHING_1H, "1");
   assert.deepEqual(CACHE_ENV, { ENABLE_PROMPT_CACHING_1H: "1" });
 });

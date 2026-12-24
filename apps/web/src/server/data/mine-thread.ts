@@ -173,14 +173,15 @@ const NOT_HERE = "that chat is not open to a reply now";
 
 /** The client's own reply to the read-back page: a confirming word
  * starts the order, anything else is kept as a correction. */
-async function confirmPage(seat: Seat, client: string, order: string,
+async function confirmPage(seat: Seat, client: string,
   text: string): Promise<Result<true>> {
   const s = await seatFor(seat, client, OWN);
   if (!s.ok) return s;
   const set = marketingIntakeSet("website");
-  const said = await replyReadBack(client, order, { text,
+  const said = await replyReadBack(client, { text,
     by: seat.signer.userId, at: new Date().toISOString(),
-    isWord: (t) => marketingIsConfirmWord(set, t) }, s.value.records);
+    isWord: (t) => marketingIsConfirmWord(set, t) }, s.value.ports,
+  s.value.records);
   return said ? yes(true) : no("not-open", NOT_HERE);
 }
 
@@ -199,7 +200,7 @@ export async function threadSay(seat: Seat, client: string,
   const r = t.value.reply;
   if (!r || r.chat !== to.chat || (r.chat !== "intake"
     && r.job !== to.job)) return no("not-open", NOT_HERE);
-  if (r.chat === "readback") return confirmPage(seat, client, r.job, text);
+  if (r.chat === "readback") return confirmPage(seat, client, text);
   if (r.chat === "intake") {
     const d = await runChat({ kind: "reply", client, text, service });
     return d.ok ? yes(true) : no(d.code ?? "refused",

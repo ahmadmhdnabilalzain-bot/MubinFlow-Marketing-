@@ -7,6 +7,7 @@
 // (the brand name).
 // The seat runs it on every reply it drafts (tools/claude-seat.mjs).
 
+import { readFileSync } from 'node:fs';
 import { unheld } from './site-build/names.mjs';
 
 // A pattern written as alternatives, one per string.
@@ -47,9 +48,16 @@ const COME_BACK = alt([
   '(أعود|نعود|نوافيكم|أوافيكم)']);
 const FIGURE = alt(['\\b\\d[\\d,.]*\\s*(%|percent|aed|dirhams?)',
   '\\b(aed|usd)\\s*\\d', '[٠-٩]+\\s*%']);
-// the two content packages are the only prices ever told (4ro, 4vf)
-const PACKAGE_PRICE = new RegExp('\\baed\\s*(?:5|8),?000\\b|'
-  + '\\b(?:5|8),?000\\s*(?:aed|dirhams?)\\b', 'gi');
+// the two content packages are the only prices ever told (4ro, 4vf),
+// and only at the figure org/prices.json holds; at 0 there is none (5ca)
+// (the same file override the host takes, for a test's frozen table)
+const SET = JSON.parse(readFileSync(process.env.MARKETING_PRICES_FILE
+  ?? new URL('../../org/prices.json', import.meta.url), 'utf8')).items
+  .filter((x) => x.price > 0 && x.id.startsWith('social-package-'))
+  .map((x) => String(x.price).replace(/(?=\d{3}$)/, ',?'));
+const PACKAGE_PRICE = SET.length === 0 ? /(?!)/g : new RegExp(
+  `\\baed\\s*(?:${SET.join('|')})\\b|\\b(?:${SET.join('|')})`
+  + '\\s*(?:aed|dirhams?)\\b', 'gi');
 const PACKAGE_WORD = new RegExp('\\b(pieces?|content|package)\\b.{0,60}'
   + '\\bmonth(ly)?\\b|\\bmonth(ly)?\\b.{0,60}\\b(pieces?|content|'
   + 'package)\\b|\\bpackage\\b.{0,40}\\bpieces?\\b', 'i');
@@ -106,7 +114,7 @@ const BRAND = /mubin\s*flow(?![\w@/-]|\.[a-z])/gi;
  * TypeScript copy (tools/gen-owner-terms.mjs writes it). */
 export const PATTERNS = Object.fromEntries(Object.entries({
   NEG_EN, NEG_AR, AI, AI_OK, POST, TOPIC, COME_BACK, FIGURE, DISCOUNT,
-  PACKAGE_PRICE, PACKAGE_WORD,
+  PACKAGE_WORD,
   HEDGE, HINT, MONEY, VAT, VAT_FACT, HOST, HOST_OFFER, NO_HOST, QUOTE,
   TRANSLIT, BRAND,
 }).map(([k, re]) => [k, { source: re.source, flags: re.flags }]));
@@ -139,7 +147,7 @@ function brandFaults(l) {
 const TERMS = [
   ['4gl', 'the agency does not post: never offer to post or publish',
     postFault],
-  ['4qq/4qy', 'no price but the two packages: no figure, no "come back"',
+  ['4qq/4qy', 'no figure but a set package price: none other, no "come back"',
     priceFault],
   ['4ru', 'no VAT: no rate and no tax invoice', vatFault],
   ['4qt', 'we never host: no hosting offer or cost', hostFault],

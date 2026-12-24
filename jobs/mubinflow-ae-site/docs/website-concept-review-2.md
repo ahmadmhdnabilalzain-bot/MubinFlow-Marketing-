@@ -1,88 +1,50 @@
-VERDICT: changes-asked
+VERDICT: approved
 
-Nine of the eleven earlier points are fixed, and point 9 is fixed in its own
-field. Point 6 is still open, and the revision introduced one new mismatch.
-Both are wording changes on concept `card-s-3` and in `sourcesRead`. The
-picked idea stands, and the page is now a whole page.
+Concept judged: card-b-1, "The dash that opens". All three points from the
+last review are fixed. The revision adds no new fault and breaks no signed fact.
 
-## Earlier points
+## The earlier points
 
-1. **Whole page in `layout`: fixed.** It runs from header to footer, one job
-   per section, with both product tours and the Products row.
-2. **Header routes: fixed.** Products leads to the Home row, and each card
-   leads to its product's page. Marketing keeps its own page and link.
-3. **Logo on the dark ground: fixed.** The paper wordmark is named, and the
-   picture leaves clear space for the official file.
-4. **Hero composition: fixed.** There are three equal columns, a four-line
-   headline, named front screens and a stated reading order. At 48 px the
-   headline fits its column.
-5. **Insurance Brokers demo label: fixed.** It is in `heroTreatment`,
-   `layout` and `pagePicture.prompt`, outside the image.
-6. **Marketing screens, origin and label: not fixed.** See change A.
-7. **Motion: fixed.** Both products move in turn, on listed screens only.
-   Reduced motion, phone and Arabic are stated, and scroll stays native.
-8. **Yellow doing two jobs: fixed.** It is now a small dot on the Live mark
-   and the fill of the main button.
-9. **Ownable device: fixed in `lookAndFeel`.** The wordmark's dash is a real
-   brand idea, and the surface roles and spacing are set. The picture does
-   not show it yet: see change B.
-10. **Arabic and phone: fixed.** Sizes, line height, mirrored sides and phone
-    order are stated. Font weights and the Arabic wording belong to the page
-    design and site copy.
-11. **Picture prompt: fixed.** The lettering ban covers screen surfaces only,
-    the lead is word for word, and blank surfaces cast no reflection. Every
-    section is drawn.
+1. **Arabic lettering in `pagePicture.prompt`: fixed.**
+   - The header and the footer now ask for empty clear space for the language
+     switch, placed afterwards and never drawn.
+   - The prompt also asks for Latin letters only.
+   - The two `layout` lines still name the switch, so that gate still holds.
 
-## Changes asked
+2. **Row actions in section six: fixed.**
+   - The three row actions are now plain text links, #10151C on #F4F6F8, with
+     no fill, no outline and no yellow.
+   - `lookAndFeel` and the Products line in `layout` say the same.
+   - The prompt limits yellow to five named buttons, and the count is right:
+     first screen, sections three, four and five, and the closing.
 
-**A. Label the Marketing screens as demo data (earlier point 6, still open).**
+3. **The change between chapters in `motion`: fixed.**
+   - **Between products:** the hinge turn is now the change on the shared
+     #232B36 ground. The dash opens only where the ground changes.
+   - **Folio exit and return:** it folds edge-on into the dash and stays away
+     while "What is MubinFlow?" is read. It then unfolds into the first
+     product section.
+   - **After Projects:** the same fold leads into Products and "Our aim",
+     which run on as one chapter. The folio returns on ink for the closing.
+   - **Matching fields:** scenes 2 and 5, the `motion` correction and points
+     any-5, tech-ai-saas-2 and tech-ai-saas-9 all tell this same story.
 
-The order already answers what the document leaves open. It records the
-Marketing screens, after the brief, as "real screens of the live app, demo
-with fictional data". The document calls their origin an open item and makes
-the label conditional. The first screen would then label one product's data as
-fictional and leave the other's looking real.
+## The changed fields against the signed facts
 
-- `sourcesRead`, client-brief entry: replace "those screens come from the
-  owner's pick" with "those screens were recorded on the order after the
-  brief".
-- `sourcesRead`, product-screen-inventory entry: replace the open-item
-  sentence with "The Marketing screens were recorded on the order after the
-  brief: real screens of the live app, demo with fictional data."
-- `productAndWork`: end the Marketing sentence at "same label beside them".
-  Delete "if the inventory records example data".
-- `layout`, line 4: "Both products' screens carry Example: demo with
-  fictional data beside them".
-- `heroTreatment`: this version stays under 400 characters:
+- **Names:** the three product names match the suite record exactly.
+- **Status and price:** there is no status mark, price, roadmap or count of
+  further products.
+- **Actions:** Insurance Brokers and Projects open Contact with the product
+  chosen. Marketing opens the client app.
+- **Brand:** the colours are the kept palette, and the wordmark is the
+  client's own file, placed afterwards.
 
-  > Left: MubinFlow - Insurance Brokers, broker-home in front,
-  > company-fleet, company-medical, client-claims behind. Middle: headline
-  > in four lines, lead, both actions. Right: MubinFlow - Marketing,
-  > marketing-content-calendar in front, marketing-concepts behind. Equal
-  > height. Each group: Live mark, label Example: demo with fictional data
-  > beside it. Read: headline, screens, actions.
+## New points
 
-- `pagePicture.prompt`: change "beside the Insurance Brokers group" to
-  "beside each group". In the Marketing section, add "same label" after the
-  two surfaces.
+None.
 
-**B. Draw the dash device in the picture (new, introduced by the revision).**
-
-`lookAndFeel` now says the wordmark's dash runs through every section as a
-hairline ending in the product name. `pagePicture.prompt` never asks for it,
-so the picture would leave out the one device that makes the page ours.
-
-- `pagePicture.prompt`: add "#5B6471 hairline leads to each heading."
-- The prompt is close to its 2000-character limit. Make room by cutting
-  "fine grain, ", "of any blank surface" and "again".
-
-## Staying inside the gates
-
-- Leave the idea fields, `statement`, `screenIds`, `status`, `logo`, `id` and
-  `palette` untouched.
-- Keep the `corrections` entries for `heroTreatment` and `layout` in step
-  with the new wording.
-- Neither change adds a product, a figure, a price or a claim.
+The bar points below are judged from the written concept. No built page or
+picture was seen, so each is checked again on the built page.
 
 ---
 
@@ -90,5 +52,5 @@ Files sent (2):
 - skills/creative-director/SKILL.md
 - jobs/mubinflow-ae-site/docs/business-read.md
 Model: claude-opus-5-6
-Tokens: 207385 in, 5456 out, 0 thinking
-Cost: USD 0.4587
+Tokens: 256214 in, 2175 out, 0 thinking
+Cost: USD 0.9261

@@ -39,10 +39,10 @@ package and pays. You do not rewrite another discipline's content.
        version, and each is signed; the recommendation does not
        repeat what an assessment says as if newly found.
 9. [!] No result is guaranteed; no claim of compliance.
-10. [!] For a social-media client: two packages, 16 pieces at AED 5,000
-       and 30 at AED 8,000 per period, no VAT charged (package 1 listed as piece
-       ids of package 2); the prices are fixed, not worked out per
-       client, and the signed `cost-model` shows the margin (a plan
+10. [!] For a social-media client: two packages, 16 and 30 pieces per
+       period, no VAT charged (package 1 listed as piece ids of package 2);
+       each price is the table's, or `price not set yet`, never worked out
+       per client, and the signed `cost-model` shows the margin (a plan
        whose cost passes half its price is flagged to the MD).
 11. [!] The strategy, calendar and plans it rests on are signed; the
        quote promises nothing a plan does not hold.

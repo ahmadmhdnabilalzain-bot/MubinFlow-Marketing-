@@ -13,6 +13,9 @@ import {
 import {
   productOfOrder, storeOlder,
 } from "../../../tools/lib/client-dossier-store.mjs";
+import {
+  keepOrder, profileRefusals,
+} from "../../../tools/lib/order-profile.mjs";
 import type { ProdHost } from "./build";
 import { pgRecords } from "./kv";
 
@@ -39,14 +42,32 @@ export async function profiled<B extends ProfileBrief>(
 
 const SNAPSHOT = "client-profile.json";
 
+type Held = { profile?: { file?: string; snapshot?: boolean } };
+
+/** What the order holds of the client (amendments, picks, approvals)
+ * goes to the app's one store. An order naming a profile file of its own
+ * had it filed there as it was written. */
+export async function fileOrder(h: ProdHost, client: string,
+  file: string, env: Env = process.env): Promise<void> {
+  const order = JSON.parse(fs.readFileSync(file, "utf8")) as Held;
+  if (order.profile && !order.profile.snapshot) return;
+  await keepOrder(profileRecords(h, env), client, order);
+}
+
+/** Why a paid step of this order is refused (4zq); null when it may. */
+export function profileHold(file: string): string | null {
+  const why = profileRefusals(JSON.parse(fs.readFileSync(file, "utf8")));
+  return why.length ? why.join("; ") : null;
+}
+
 /** A website order's tools run over its folder, not this host's store:
  * before each step the client's profile is written beside the order file
  * and named in it. An order that names a profile of its own (our own
  * site's) keeps it. */
 export async function orderProfile(h: ProdHost, client: string,
   file: string, env: Env = process.env): Promise<void> {
-  const order = JSON.parse(fs.readFileSync(file, "utf8")) as {
-    profile?: { file?: string; snapshot?: boolean } };
+  await fileOrder(h, client, file, env);
+  const order = JSON.parse(fs.readFileSync(file, "utf8")) as Held;
   if (order.profile && !order.profile.snapshot) return;
   const d = await readDossier(profileRecords(h, env), client,
     { older: storeOlder(h.ports.store) });

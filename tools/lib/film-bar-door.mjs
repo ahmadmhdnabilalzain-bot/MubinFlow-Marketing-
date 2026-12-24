@@ -1,0 +1,31 @@
+// The real watch of our own finished film against the bar: the video
+// viewer writes what it sees under each line of the bar, judging nothing,
+// and the judge seat weighs those words against the line.
+import { judged } from './people-shoot.mjs';
+import { watchPeople } from './motion-people.mjs';
+
+export const viewerPrompt = (aspects) => 'You watch a finished short film '
+  + 'for a colleague who cannot watch it. Judge nothing. Under each of these '
+  + `headings write exactly what you see and hear: ${aspects.map((a) => a.id)
+    .join(', ')}. Cover every shot. Answer with JSON only: {"seen":{"<id>":`
+  + '"..."}}.';
+
+const TASK = (aspects, seen) => 'You did not see the film. A viewer who did '
+  + 'wrote down what it shows; it judged nothing. Weigh those words against '
+  + 'each line of the bar. Answer one JSON object only: {"aspects":{"<id>":'
+  + '{"pass":true|false,"seen":"the words that decide it"}}}.\n\nTHE BAR:\n'
+  + aspects.map((a) => `- ${a.id}: ${a.bar}`).join('\n')
+  + `\n\nWHAT WAS SEEN:\n${JSON.stringify(seen)}`;
+
+/** The port: `compareBar(file, aspects)`. `watch(file, prompt)` is the
+ * viewer; `ask` the judge seat, on `model`. */
+export const compareBarDoor = ({ watch, ask, model }) => async (file,
+  aspects) => {
+  const got = await judged((f) => watch(f, viewerPrompt(aspects)), file);
+  if (!got?.seen || aspects.some((a) => !String(got.seen[a.id] ?? '')
+    .trim())) throw new Error('the viewer did not write of every line of '
+    + 'the bar');
+  const r = await ask({ step: 'judge', model, task: TASK(aspects, got.seen),
+    files: [] });
+  return JSON.parse(/\{[\s\S]*\}/.exec(String(r.text))[0]);
+};

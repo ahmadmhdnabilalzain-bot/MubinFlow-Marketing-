@@ -14,7 +14,7 @@ import { MARKETING_CONCEPT_COUNT } from "./marketing-landing-concepts";
  * at most. A council that ran longer is refused as a record. */
 export const MARKETING_COUNCIL_TARGET_SECONDS = 120;
 export const MARKETING_COUNCIL_LIMIT_SECONDS = 300;
-/** At least three members, on at least two model vendors. */
+/** At least three members, on at least two models (one vendor may do). */
 export const MARKETING_COUNCIL_MIN_MEMBERS = 3;
 export const MARKETING_COUNCIL_MIN_MODELS = 2;
 export const MARKETING_COUNCIL_VENDORS =

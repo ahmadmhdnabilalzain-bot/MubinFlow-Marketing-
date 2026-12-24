@@ -1,20 +1,20 @@
-// Rehearsal of the whole mubinflow-ae-site order with brief v10
-// approved: run it ONLY in a scratch copy of the repository (it edits
-// the order). Stand-in seats and stand-in paid doors; real gates, real
-// filing, real builder. No paid call, nothing live.
+// Rehearsal of the whole mubinflow-ae-site order from a stand-in pick:
+// run it ONLY in a scratch copy of the repository (it edits the order).
+// Stand-in seats, paid doors, Lighthouse and owner verdicts; real gates,
+// filing and builder. No paid call, nothing live.
 //   node --import tsx lab/w-own-rehearsal/tests/rehearse.mjs <scratch-repo>
 import '../../../tools/lib/gate-testkit.mjs';
 import '../../../tools/lib/sector-bar-testkit.mjs';
 import '../../../tools/lib/gen-loop-open-testkit.mjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { config as loopOf, stepAsk }
   from '../../../tools/lib/gen-loop-testkit.mjs';
 import { standInSeat, reviewingSession }
   from '../../../tools/lib/site-standins-testkit.mjs';
-import { signs } from '../../../tools/lib/make-testkit.mjs';
 import { standInAsk } from '../../../tools/lib/site-build-fixture.mjs';
 import { standInPageGate } from '../../../tools/lib/site-arabic-gate.mjs';
 import { standInGate } from '../../../tools/lib/arabic-headlines.mjs';
@@ -27,6 +27,16 @@ import { stateOf } from '../../../tools/lib/website-state.mjs';
 import { motionMaker } from '../../../tools/lib/website-motion-maker.mjs';
 import { approveFilmScript, filmScriptOf }
   from '../../../tools/lib/website-film-script.mjs';
+import { cardConcept, pickedCard }
+  from '../../../tools/lib/concept-expand.mjs';
+import { brandHeader } from '../../../tools/lib/make-concept.mjs';
+import { docOf } from '../../../tools/lib/make-host.mjs';
+import { openMakeHost } from '../../../tools/lib/make-util.mjs';
+import * as stand from '../../../tools/lib/cards-expand-standin.mjs';
+import * as rule from '../../../packages/contract/src/index.ts';
+import { expandViaFlow }
+  from '../../../tools/lib/card-expand-live.mjs';
+import { buildRecordOf } from '../../../tools/lib/build-folder.mjs';
 import * as vf from '../../../tools/visual-flow.mjs';
 
 const here = path.resolve(import.meta.dirname, '..', '..', '..');
@@ -52,7 +62,8 @@ const picture = async ({ prompt, model }) => {
     + '</svg>';
   return { png: await sharp(Buffer.from(svg)).png().toBuffer(), costUsd: 0 };
 };
-const RICH = { routes: [{ kind: 'film', why: 'it shows the work' }],
+// live 3D: the one choice the builder places itself; the owner's to make
+const RICH = { routes: [{ kind: 'live-3d', why: 'it shows the work' }],
   pages: [], references: ['https://lusion.co/'] };
 const SHOTS = { size: '720p', shots: [{ seconds: 4,
   scene: 'papers on a desk settle into one tidy stack' }] };
@@ -81,7 +92,10 @@ const planOf = (task) => {
 };
 const design = async (r) => (/^page-/.test(r.unit)
   ? { text: JSON.stringify(planOf(r.task)), model: r.model, costUsd: 0 }
-  : fixture(r));
+  : noCodeBackground(await fixture(r)));
+// no picture drawn by code, backgrounds included: the scene is none
+const noCodeBackground = (a) => ({ ...a,
+  text: a.text?.replace(/("scene":\s*)"[^"]+"/g, '$1"none"') });
 const ask = stepAsk(async (r) => {
   note('seat', r.unit ?? r.step ?? 'ask');
   if (r.unit !== undefined) return design(r);
@@ -114,6 +128,7 @@ const flow = { ...vf, main: async (argv) => {
   const [cmd, file, artifact] = argv;
   if (cmd !== 'make') return vf.main(argv);
   const order = read(file);
+  if (artifact === 'website-concept') return expand(file, order);
   return makeDispatch('make', file, artifact, { 'job-number': JOB,
     'jobs-root': DIR }, { ...base, seat: standInSeat([]), loop: config,
     pageGate: standInPageGate, session: reviewingSession(order.client, {
@@ -121,9 +136,25 @@ const flow = { ...vf, main: async (argv) => {
       open: (by, kind) => openOf(artifact, by, kind) }, []) });
 } };
 
+/** The picked card written out, the maker and review as stand-ins. */
+async function expand(file, order) {
+  const concept = cardConcept(order, pickedCard(order), brandHeader(order),
+    rule);
+  const w = await openMakeHost(file, order);
+  const had = await docOf(w, 'website-concept');
+  await w.close();
+  const next = (had?.record.envelope.version ?? 0) + 1;
+  await makeDispatch('make', file, 'website-concept', { 'job-number': JOB,
+    'jobs-root': DIR }, { ...vf.makeDeps(), ask: stand.standInReview(concept.id),
+    captureProbe: async () => [], ensure: async () => {},
+    session: stand.standInSession(stand.submission(order, concept,
+      brandHeader(order), next)) });
+}
+
 const makers = makersFor({ live: true, ask, image: picture, loop: config,
-  jobsRoot: DIR, arabicGate: standInGate(),
-  'website-motion': motionMaker({ ...film, ask }) });
+  jobsRoot: DIR, arabicGate: standInGate,
+  'website-motion': motionMaker({ ...film, ask }),
+  cards: { live: false, ask, expand: expandViaFlow, jobsRoot: DIR } });
 
 /** The client's moves of the rehearsal, made only on the scratch copy. */
 async function clientMove(step) {
@@ -141,48 +172,51 @@ async function clientMove(step) {
     await approveFilmScript(F, s.n);
     return true;
   }
+  // on our own site the owner gives both verdicts (4xe): stand-in yes
+  if (step === 'build-match' || step === 'bar-compare') {
+    const rec = buildRecordOf(read(F));
+    process.exitCode = 0;
+    await vf.main([step, F, '--version', String(rec.rec.version ?? rec.n),
+      '--by', 'Owner', '--verdict',
+      step === 'build-match' ? 'match' : 'passes']);
+    const ok = !process.exitCode;
+    process.exitCode = 0;
+    console.log(`OWNER ${step} ${ok ? 'given' : 'refused'}`);
+    return ok;
+  }
   return false;
 }
 
-async function approveBrief() {
-  process.exitCode = 0;
-  await makeDispatch('make', F, 'client-brief', { 'job-number': JOB,
-    'jobs-root': DIR }, { ...base,
-    session: signs(ID, 'client-brief', 'pass', 10) });
-  await makeDispatch('signoff', F, 'client-brief', { typed: 'approved' },
-    base);
-}
+// no clone of the private product repository here: the scratch order
+// drops its materials; a stand-in seat reads none of their text
+write(F, { ...read(F), materials: [] });
+// Lighthouse is no dependency of the repository: a stand-in writes a good
+// reading, so the build's own path runs. The real run needs the real one.
+const lighthouse = path.join(os.tmpdir(), 'rehearsal-lighthouse.mjs');
+fs.writeFileSync(lighthouse, `#!${process.execPath}
+import fs from 'node:fs';
+const out = process.argv.find((a) => a.startsWith('--output-path='))
+  .split('=')[1];
+fs.writeFileSync(out, JSON.stringify({ audits: {
+  'largest-contentful-paint': { numericValue: 1500 },
+  'cumulative-layout-shift': { numericValue: 0.01 },
+  'total-blocking-time': { numericValue: 20 },
+  'first-contentful-paint': { numericValue: 900 } }, categories: {
+  performance: { score: 0.99 }, seo: { score: 1 },
+  accessibility: { score: 1 } } }));
+`, { mode: 0o755 });
+Object.assign(process.env, { LIGHTHOUSE_BIN: lighthouse,
+  LIGHTHOUSE_RUNS: '1', CHROME_PATH: '/opt/pw-browsers/chromium' });
+// a stand-in model for the live scene: the order holds none yet
+write(F, { ...read(F), productModel: { file: path.resolve(
+  'lab/cap-blender/public/models/bottle.ktx2.glb') } });
 
 const CLIENT = ['pick', 'payment', 'brief-confirm', 'approve',
-  'website-motion-choice', 'website-film-script', 'hosting'];
+  'website-motion-choice', 'website-film-script', 'hosting',
+  'build-match', 'bar-compare'];
 const port = websiteOrderPort(ID, { [ID]: F }, flow, false, makers);
 
-// The order holds no picture of the Projects product's screens (see the
-// report): grey stand-ins let the rehearsal go on past that stop.
-async function standInScreens() {
-  if (process.env.REHEARSE_NO_SCREENS) return;
-  const dir = `${DIR}/rehearsal-screens`;
-  fs.mkdirSync(dir, { recursive: true });
-  const assets = [];
-  for (const n of ['overview', 'site', 'quality']) {
-    const file = `${dir}/projects-${n}.png`;
-    fs.writeFileSync(file, (await picture({ prompt: n })).png);
-    assets.push({ id: `projects-${n}`, product: 'MubinFlow - Projects',
-      file });
-  }
-  fs.writeFileSync(`${dir}/record.json`, JSON.stringify({ madeBy:
-    'the agency', bringer: 'web-developer', on: '2026-12-24' }));
-  fs.writeFileSync(`${dir}/screens.json`, JSON.stringify(assets.map((x) => ({
-    id: x.id, file: path.basename(x.file), title: 'Stand-in',
-    shows: 'A stand-in screen.',
-    label: 'STAND-IN with fictional data' }))));
-  const o = read(F);
-  write(F, { ...o, screenAssets: [...o.screenAssets ?? [], ...assets] });
-}
-
-await approveBrief();
-await standInScreens();
-for (let n = 0, last = ''; n < 20; n += 1) {
+for (let n = 0, last = ''; n < 40; n += 1) {
   const st = await port.state(ID, ID);
   const key = `${st.step}:${st.round ?? ''}`;
   if (CLIENT.includes(st.step) && await clientMove(st.step)) continue;

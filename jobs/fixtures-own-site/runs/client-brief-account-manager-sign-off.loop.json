@@ -1,0 +1,29 @@
+{
+ "version": 1,
+ "job": "INT-mubinflow-ae-site:client-brief",
+ "kind": "text",
+ "service": "website",
+ "stage": "review",
+ "step": "sign-off",
+ "pool": {
+  "segments": [
+   {
+    "id": "website/rules",
+    "sha": "ba1b14529445df14"
+   },
+   {
+    "id": "website/order-steps",
+    "sha": "b0d06645c666dd54"
+   }
+  ]
+ },
+ "draftModel": "claude-sonnet-5-5",
+ "reviewModel": "claude-opus-5-5",
+ "model": "claude-opus-5-5",
+ "status": "signed-off",
+ "ownerLift": {
+  "ledger": "4ym",
+  "words": "Okay, fine, but what's the point if the account manager"
+ },
+ "docVersion": 9
+}

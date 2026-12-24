@@ -18,7 +18,7 @@ function writer(bad) {
     calls.push(q.prompting);
     if (q.prompting === 'crop') {
       return { callId: 'c', text: JSON.stringify({ crops: b.screenIds
-        .map((screen) => ({ screen, box: [0, 0, 0.4, 0.4] })) }) };
+        .map((screen) => ({ screen, box: [0, 0, 0.9, 0.9] })) }) };
     }
     const r = standInWriter({ brief: b, prompting: q.prompting });
     const got = JSON.parse(r.text);
@@ -35,9 +35,9 @@ test('a faulty crop is asked for alone, not the whole write', async () => {
   const out = await writePrompt(card, b, w.d, []);
   assert.deepEqual(w.calls, ['write', 'review', 'crop']);
   assert.deepEqual(out.crops.find((c) => c.screen === 'marketing-results')
-    .box, [0, 0, 0.4, 0.4]);
+    .box, [0, 0, 0.9, 0.9]);
   assert.deepEqual(out.crops.find((c) => c.screen === 'broker-renewals')
-    .box, [0, 0, 0.5, 0.5]);
+    .box, [0, 0, 1, 1]);
   assert.deepEqual(w.kept.map((k) => k.call), ['write', 'review', 'crop']);
 });
 
@@ -49,7 +49,8 @@ test('the fault names the box, and the writer is told the limits', () => {
   assert.match(faults, /broker-renewals.*\[0,0,0\.1,0\.5\]/);
   assert.match(faults, /marketing-results.*no box was given/);
   const task = writeTask(card, b);
-  assert.match(task, /at least 0\.15 wide and 0\.1 high/);
+  assert.match(task, /at least 0\.7 wide and 0\.7 high/);
+  assert.doesNotMatch(task, /handful of big words/);
   assert.match(task, /one crop for each of: broker-renewals, marketing-r/);
 });
 

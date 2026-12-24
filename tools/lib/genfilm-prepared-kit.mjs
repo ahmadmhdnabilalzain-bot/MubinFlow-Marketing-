@@ -2,6 +2,17 @@
 // beside the piece. Stand-in bytes: the gate checks that a file is there.
 import fs from 'node:fs';
 import path from 'node:path';
+import { readRecord } from './social-genfilm-models.mjs';
+
+/** A copy of the model record with a kept result for the whole list's
+ * medium shots, which every shot needs (5av). Never the repository's. */
+export function keptRecord(file) {
+  const rec = readRecord();
+  rec.entries.push({ id: 'kit-medium', shot: { framing: 'medium' },
+    models: ['muse_video_2_0', 'happy_wan'], moreReal: 'muse_video_2_0',
+    judge: 'a stand-in', clips: 1, real: [], fake: [] });
+  fs.writeFileSync(file, `${JSON.stringify(rec, null, 1)}\n`);
+}
 
 /** A PNG header of that size: all the gate reads. */
 export function header(w, h) {

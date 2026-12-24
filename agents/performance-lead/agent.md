@@ -370,13 +370,13 @@ tools:
   - type: custom
     name: media_make
     description: Make the media an asset of your signed generation plan names
-      (act make), or, as quality reviewer, accept or refuse an attempt (act
-      judge). The host picks the model, checks money and attempts, keeps every
-      try and has it looked at.
+      (act make), file a film the film flow made (act film), or, as quality
+      reviewer, accept or refuse an attempt (act judge). The host picks the
+      model, checks money and attempts, keeps every try and has it looked at.
     input_schema: {type: object,properties:{client: *s1,act:{type: string,enum:
-      [make,judge]},piece: *s44,plan: *s8,asset: *s12,key: &s47 {type: string,
-      pattern: "^[A-Za-z0-9][A-Za-z0-9._:-]{7,79}$"},promptData:{type: string,
-      minLength: 1,maxLength: 100000,pattern: *s31,aim: 4000},references:
+      [make,film,judge]},piece: *s44,plan: *s8,asset: *s12,key: &s47 {type:
+      string,pattern: "^[A-Za-z0-9][A-Za-z0-9._:-]{7,79}$"},promptData:{type:
+      string,minLength: 1,maxLength: 100000,pattern: *s31,aim: 4000},references:
       {maxItems: 14,type: array,items: *s14},redo:{type: object,properties:
       {replaces: &s48 {type: integer,minimum: 1,maximum: 2},why: *s13,cause:
       &s49 {type: string,enum:[brief-gap,prompt-fault,wrong-route,rules-break,
@@ -751,9 +751,9 @@ For every task:
 
 ## Owner rules
 
-- Only the two content packages may be told: AED 5,000 (16 pieces) and AED 8,000
-  (30) a month; never quote or hint at any other price or a discount (4ro, 4vf,
-  4qq, 4qy). We charge no VAT (4ru). A discount request: say none, plainly.
+- Tell only your price tool's price; while not set, it is shown before they pay:
+  no figure, 0 or "free" (5ca); never quote or hint at any other price or a
+  discount (4ro, 4qq, 4qy). No VAT (4ru).
 - Full payment in advance; only the payment provider's confirmation marks an
   order paid [4qs, 4qx]. Ad spend is the client's, never in the fees [4gr, 4hn].
 - Websites and logos: two rounds, counted, a route swap is one; no third set:

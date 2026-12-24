@@ -3,6 +3,7 @@
 // director's sign-off gate (no person of ours gives a go, LEDGER 4qp).
 // The writer, the image call and the judge are fakes; the order and the
 // gates of the flow are the real ones.
+import { standInReading } from './lib/prompt-write.mjs';
 import './lib/open-hold-for-tests.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -64,11 +65,14 @@ async function filed(name) {
 function fakes(ids, table = {}) {
   const seen = { ask: 0, image: 0, floor: 0, subjects: [] };
   const tag = { current: '' };
-  return { seen, ask: async ({ task }) => {
+  return { seen, ask: async (q) => {
+    if (q.review) return standInReading(q);
+    const { task } = q;
     seen.ask += 1;
     const hex = /Palette hex values to name: (.*)/.exec(task)[1];
     return { text: `A 16:9 desktop shot, header and hero, with `
-      + `a language switch EN / AR and a hero in ${hex}.`, costUsd: 0.05 };
+      + `a language switch EN / AR and a hero in ${hex}.`, costUsd: 0.05,
+      callId: `writer-${seen.ask}` };
   }, image: async () => {
     seen.image += 1;
     return { png: PNG, costUsd: 0.07 };
@@ -291,11 +295,12 @@ test('am-34: RECORDED and the record count every usage line of the '
   };
   const pv = await realMake(f, { ...k, ask });
   assert.equal(pv.code, 0, pv.out);
-  assert.match(pv.out, /RECORDED concept-preview .*\(USD 2\.2000\)/);
+  // ten prompt calls: each of five concepts is written and read again
+  assert.match(pv.out, /RECORDED concept-preview .*\(USD 4\.4000\)/);
   const rec = read(f.w.file).records.findLast((r) => r.artifact
     === 'concept-preview');
-  assert.equal(rec.costUsd, 2.2);
-  assert.equal(read(rec.files[0]).body.costUsd, 2.2);
+  assert.equal(rec.costUsd, 4.4);
+  assert.equal(read(rec.files[0]).body.costUsd, 4.4);
 });
 
 /** Runs `fn` with MF_JUDGING_HOLD_FILE a held file; `allow` the order. */

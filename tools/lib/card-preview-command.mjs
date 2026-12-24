@@ -14,9 +14,12 @@ import { jobLines, planOf } from './card-preview-plan.mjs';
 import { runCardPreviews, TRIES } from './card-preview-run.mjs';
 import { claudeAsk } from './claude-ask.mjs';
 import { makeImage } from './preview-image.mjs';
+import { onRecord } from './prompt-write.mjs';
 import { gatewayFaults } from './preview-preflight.mjs';
 import { estimate, readPrices } from './preview-cost.mjs';
+import { choiceOf, gateProblems } from './screen-choice-command.mjs';
 import { withUsage } from './usage.mjs';
+import { suiteRecordOf } from './visual-flow-council.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = ['website-guide', 'judge:picture-product',
@@ -134,7 +137,8 @@ async function paidRun(cards, i, model) {
     service: 'website', role: 'generation-specialist',
     root: process.env.MF_JOBS_ROOT, spend: i.order.spend };
   return withUsage(ctx, () => runCardPreviews(cards, i,
-    { image: (a) => makeImage(a), ask: askOf(claudeAsk), model }));
+    { image: onRecord(i.out, (a) => makeImage(a)),
+      ask: askOf(claudeAsk), model }));
 }
 
 /** The command. `io`: { read } (the order's reader). */
@@ -147,6 +151,10 @@ export async function cardsPreviewCommand(orderFile, opts, io) {
   }
   const { cards, i } = inputsOf(orderFile, opts, io.read(orderFile));
   const model = readerModel();
+  const choice = choiceOf(orderFile);
+  const missing = gateProblems(choice, suiteRecordOf(i.order)?.live ?? []);
+  if (paid && missing.length) return refuse(`REFUSED: ${missing.join('; ')}`);
+  if (choice && !missing.length) i.opts = { ...opts, choice };
   if (opts.preflight) return preflight(cards, i, model);
   const s = paid ? await paidRun(cards, i, model) : await runCardPreviews(
     cards, i, { ...standIns(cards, i), model });

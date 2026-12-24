@@ -70,6 +70,8 @@ export function proofPorts(log, { shot, voiceSeconds = 3.2, face,
     prepared: () => [],
     castVoice: async () => ({ voiceId: 'v-en-1', name: 'Test Voice',
       reason: 'fits the character' }),
+    compareBar: async (_f, aspects) => ({ aspects: Object.fromEntries(
+      aspects.map((x) => [x.id, { pass: true, seen: 'fake door' }])) }),
     // the order's spend cap and what it has spent (not a logged call)
     budget: async () => ({ capUsd: cap, spentUsd: 0 }),
     animatic: async (shots, out) => { note('animatic'); fs.writeFileSync(

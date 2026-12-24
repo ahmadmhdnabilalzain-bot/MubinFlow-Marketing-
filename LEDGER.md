@@ -5199,3 +5199,107 @@ The owner's words are in
   by an agent that reads the service's whole pool section line by line
   and judges by meaning; a word found by code is only a note to it, never
   a reason to drop, and a mend is made for every client, never one case.
+- **5bs** (2026-12-24) Owner, having seen old against new: "I like concept
+  one. Still, it's my favorite concept out of them all." On its screens:
+  "is not the right picture, honestly ... there are many screenshots that
+  can be taken from the system or stuff like that that would represent the
+  system in a better way than just saying your work and one loader bar and
+  that's it". On its movement: "I'm gonna bring in my mouse and press on
+  any of those apps and it will be like a walk in, like it's zooming in
+  inside the screen ... as if I'm entering inside. That sort of effect
+  would be really nice", and "we don't do just pictures. There need to be
+  an animation". Concept 2 is fine too. Rule: a screen shown for a
+  product is chosen by an agent because a stranger would know from it
+  what the product does, never a near-empty crop; and a website concept
+  names what the visitor can do in its opening and what then moves. On
+  mubinflow.ae each panel is pressed and the visitor goes in through its
+  screen to that product.
+- **5bt** (2026-12-24) Owner, asked which of the three depths of 5bb
+  mubinflow.ae uses, with the difference explained: "live 3d". Rule: the
+  opening of mubinflow.ae is live 3D, its light made in advance, with a
+  lighter version for weak phones; the owner tries it on an ordinary
+  laptop and phone before the rest of the site is built.
+- **5bu** (2026-12-24) Owner: "I was the one who told you about the 3D.
+  Customers will not be chatting with you that far because at that part
+  already you would have taken the payments from them, and then the agents
+  will continue the rest of the process till they deliver the website ...
+  they have collected all the information they want, they showed the
+  concept, the client selected. So after that, it's purely the agents
+  working with each other. So definitely, this has to be thought of and
+  programmed properly with the right steps." Rule: after the client's
+  pick no step asks or waits for the client's ideas; every choice still
+  open is made by a named agent, from the brief, the pick and the pool,
+  with its reason on record; the depth of 5bb is chosen with the pick.
+- **5bv** (2026-12-24) Owner, on another tech company as the client: "Are
+  you sure the agent would have asked him for actual screenshots of the app
+  itself? If he doesn't, would the agent be able to access his app and take
+  screenshots? As I said, the agents need to know what to ask and how to
+  act and everything because I'm not gonna be there. It's fully automated."
+  Rule: before the concepts, the account manager gets from each client the
+  real material its kind of business must show (for an app, its screens),
+  by asking, or by capturing what is public with the client's yes; it is
+  checked, filed on the order and used; what is missing is asked for again
+  by name, and never invented.
+- **5bw** (2026-12-24) Owner: "It's not only about a tech company. You have
+  to generalize. I cannot keep on giving you example by example ... Every
+  client will be different. Every business will be different. So how would
+  the agent actually figure out what he needs to ask? And how will he
+  react? How he will take actions? What tools he has to actually go and
+  take screenshots and stuff like that? Is there any missing tool? These
+  are stuff you really need to confirm. And if they're not there, you need
+  to build them." Rule: an interview is worked out from what the finished
+  work and its later steps need, for this client, never from a list by
+  kind of business; it looks before it asks, and ends when an agent who
+  reads only the brief has nothing left to guess; every step has a tool
+  its agent can reach, checked by code.
+- **5bx** (2026-12-24) Owner: "It depends on the business ... imagine now we
+  run the app, everything is fine. Next day, a customer comes in and he starts
+  using the service, and the agent is messing up the whole conversation, and
+  we use the order. So we need to make sure that he is acting like a real
+  human in terms of the logic, reasoning, and what to ask, what is missing.
+  Uh, it needs to plan properly because there's no coming back after the
+  client pays." Rule: the payment page does not open while a later step would
+  have to guess something only the client knows; the module takes no real
+  client until the interview, as it stands that day, has passed a round of
+  practice clients it has never met, judged by agents who took no part; in
+  real talks a second agent reads each reply before it is sent.
+- **5by** (2026-12-24) Owner: "if his app requires a sign in, then we'll ask
+  him for screenshots ... It's not a rule, yes or no. It's a conversation,
+  open ended questions." And: "the same way I talk to you always. Our agent
+  need to be that flexible. So that's why we're using a language model, AI.
+  That's why it's not just coded answers. So it needs to be an open-ended
+  conversation. It carries on all the way to the step where the agent is
+  confident that this business, we have collected all the required stuff from
+  him and now we can build." Rule: the interview is an open conversation led
+  by the agent, with no stages, no fixed order and no scripted question (this
+  replaces the staged questions of 4pj); it ends when the agent is confident
+  the work can be built and an independent check by meaning agrees; behind a
+  sign-in the client is asked for screenshots, never for an account.
+- **5bz** (2026-12-24) Owner: "just make sure that there is a sign of a loader
+  or something in the conversation, or the agent will tell the customer, can
+  you hold up with me for some time? ... such things should happen in maximum
+  2-3 minutes ... never, never, ever a chat gets refreshed or gone or
+  something. It stays even for 1 day ... The moment he texts, it carries on
+  straight away ... The agent will tell him, yes, I'm still with you ... It
+  has to be programmed ... all those need to be archived in his profile
+  properly. So the agent will always know the history of this client." Rule: a
+  client's chat is never silent, a sign shows what is truly being done and the
+  agent speaks again within 3 minutes; a client who writes meanwhile is
+  answered at once; no chat is ever reset, lost or started again by itself;
+  every chat is kept in the client's profile and the agent knows it.
+- **5ca** (2026-12-24) Owner, asked whether clients may be told the earlier
+  prices: "i cant finalize prices because i dont have the actual costing."
+  And: "keep everything as 0 for now until we are done fully from the
+  builds". Rule: every selling price is 0, meaning not set yet, until the
+  builds are finished and the owner has the real costs and names the prices
+  (this replaces the figures of 4uk, 4vf and 4wn; what the packages hold
+  stays). While a price is 0 no client is charged or served for nothing, and
+  no page, message or agent states a figure, a zero or "free": the client is
+  told the price is shown before paying.
+- **5cb** (2026-12-24) Owner, of the opening of his site: "yea but the walk in
+  leads where now? i am afraid it doesnt take to the product page where it
+  explains about what is the app about." Rule: an opening that is entered ends
+  on that product's own full page, at its own address, where a stranger learns
+  what the product is, who it is for, what it does and what to do next; it
+  never ends on a bare screen or a short summary. This holds for every
+  client's website, with every page or product an opening leads to.

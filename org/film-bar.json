@@ -1,0 +1,19 @@
+{
+ "ledger": "5ar",
+ "note": [
+  "The written bar every finished film is compared with. These lines come",
+  "from the owner's own words (5ar, 5as) only. No audit of the 21 films is",
+  "in the repository yet: their lines are added here when one exists."
+ ],
+ "fromFilms": false,
+ "aspects": [
+  { "id": "quality", "bar": "No part reads as unfinished or cheap." },
+  { "id": "editing", "bar": "Every cut and hold has a reason and pace." },
+  { "id": "vfx", "bar": "No effect or join gives itself away." },
+  { "id": "sfx", "bar": "Voice, music and effects fit what is seen." },
+  { "id": "people", "bar": [
+    "An ordinary viewer takes every person for real: face,",
+    "skin, eyes, hands, movement, acting and voice; the same person in",
+    "every shot."] }
+ ]
+}

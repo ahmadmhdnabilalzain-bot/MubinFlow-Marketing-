@@ -396,3 +396,14 @@ file `photosensitivity-and-contrast.md` line 38: said: "cent or more per
 - skills/sound-designer/uae.md line 75: Sweep 9 clash now mended on the
   lead's ruling: a calm, soft bed is allowed; party, dance and hard
   beats are refused (org/settled/more-ramadan-bed.json).
+
+## Sweep 15
+
+- skills/social-media-manager/uae.md: said: "Article 26" with no law named;
+  now Federal Law 15 of 2020, article 26. Why: the compliance pack has
+  another article 26.
+- skills/social-media-manager/uae.md: 303 lines failed the pack length
+  check; paragraphs rewrapped to 300, no words changed.
+
+- `skills/sound-designer/owner-terms.md` line 18: states two prices,
+  while 5ca sets every price to 0 and forbids stating a figure.

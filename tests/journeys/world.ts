@@ -23,6 +23,7 @@ import { keepLogoZip } from "../../packages/host-prod/src/logo-zip";
 import { jobsEnv } from "../../packages/host-prod/src/runner-steps";
 import { logoAct, logoEvents, runJobs, standInMakers, type JobEnv }
   from "../../packages/worker-service/src";
+import { asMade } from "./made-logos";
 import { noPicture } from "./no-picture";
 import { confirmPage } from "./read-back";
 import { signedPaid } from "./kit";
@@ -31,10 +32,9 @@ import { uaeDay } from "../../packages/signup/src";
 export const SECRET = "whsec_0001";
 const PRICES = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "wj-")),
   "prices.json");
-// the owner's own file prices the two content packages (LEDGER 4vf);
-// the other services have test prices only here
+// frozen test prices: the real table holds none (LEDGER 5ca)
 const OWN = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "..",
-  "packages", "signup", "texts", "prices.json"), "utf8"));
+  "packages", "signup", "tests", "fixtures", "prices.json"), "utf8"));
 fs.writeFileSync(PRICES, JSON.stringify({ ...OWN, website: "2500.00",
   "logo-identity": "1500.00", "search-optimisation": "1200.00",
   "paid-social": "1100.00" }));
@@ -64,7 +64,9 @@ export async function world(o: { social?: boolean; ads?: AdsSeams;
   website?: object; bar?: WiringSeams["bar"];
   /** The concept path: the older council one unless a walk names the
    * cards, which every order the app opens takes. */
-  conceptPath?: "cards" | "council" } = {}) {
+  conceptPath?: "cards" | "council";
+  /** Logo work the client is told of (see made-logos.ts). */
+  madeLogos?: boolean } = {}) {
   process.env["MARKETING_PRICES_FILE"] = PRICES;
   process.env["MARKETING_PAYMENTS"] = "1";
   const db = await freshDb();
@@ -92,6 +94,8 @@ export async function world(o: { social?: boolean; ads?: AdsSeams;
   // the flow's tools read the jobs root from the worker's environment
   if (o.website) process.env["MF_JOBS_ROOT"] = jobsRoot;
   const records = pgRecords(h.db, h.time.iso);
+  const standIns = standInMakers(records, logoEvents(records).list,
+    keepLogoZip);
   const wiring = await wiringOf(h, { MARKETING_ORDERS_DIR: ordersDir,
     ...(o.website ? { MF_JOBS_ROOT: jobsRoot, MARKETING_BUILDS_DIR:
       fs.mkdtempSync(path.join(os.tmpdir(), "wl-builds-")) } : {}) },
@@ -100,8 +104,7 @@ export async function world(o: { social?: boolean; ads?: AdsSeams;
   { conceptPath: o.conceptPath ?? "council",
     // while judging is held (4ts) a real logo order only waits, so the
     // walks give the stand-ins the host itself never imports
-    logoMakers: standInMakers(records, logoEvents(records).list,
-      keepLogoZip),
+    logoMakers: o.madeLogos ? asMade(records, standIns) : standIns,
     ...(o.website ? { website: o.website } : {}),
     ...(o.bar ? { bar: o.bar } : {}) });
   const social = o.social ? await socialWiring(h, ordersDir) : undefined;
@@ -237,7 +240,7 @@ async function socialWiring(h: Awaited<ReturnType<typeof host>>,
   // no picture model in a journey: its stand-ins are files (4sm)
   return (await socialOrderWiring({ arabicGate: standInArabic,
   standIns: true, pictures: noPicture, records: pgRecords(h.db, h.time.iso),
-    model: "sonnet", base: path.join(dir, "social"),
+    model: "claude-sonnet-5-6", base: path.join(dir, "social"),
     jobsRoot: path.join(dir, "jobs"), agents })).ports;
 }
 

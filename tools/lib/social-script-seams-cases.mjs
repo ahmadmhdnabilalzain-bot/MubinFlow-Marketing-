@@ -74,7 +74,9 @@ ports.join = async (files, o) => { fs.writeFileSync(o, 'film'); };
 const wired = await socialOrderWiring({ arabicGate: standInArabic,
   records: recs, model: 'fake',
   base: folder, jobsRoot: path.join(folder, 'jobs'), agents,
-  pictures: dry.picture, motion: { refusal: REAL.refusal, render },
+  // the pictures play made ones: a marked stand-in is never shown
+  pictures: async (a) => ({ ...await dry.picture(a), standIn: false }),
+  motion: { refusal: REAL.refusal, render },
   catalogue: 'CATALOGUE', describe: async () => ({ text: 'DESCRIPTION' }),
   genPorts: async () => ports });
 let setCalls = 0;
