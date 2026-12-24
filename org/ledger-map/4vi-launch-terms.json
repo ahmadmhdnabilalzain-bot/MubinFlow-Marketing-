@@ -1630,5 +1630,23 @@
    "packages/runner/src/tool-rules.ts"
   ],
   "why": "the method and the missing tools are being built"
+ },
+ {
+  "id": "5bx",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "packages/runner/src/intake-agents.ts"
+  ],
+  "why": "a reviewer reads the brief; practice clients are being built"
+ },
+ {
+  "id": "5by",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "packages/runner/src/intake-agents.ts"
+  ],
+  "why": "an agent leads the talk; the stages in code are coming out"
  }
 ]

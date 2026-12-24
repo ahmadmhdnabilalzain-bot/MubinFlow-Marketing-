@@ -1293,19 +1293,21 @@
   "4pj": {
    "by": [
     "4um",
-    "4vk"
+    "4vk",
+    "5by"
    ],
    "gone": [
     "\\bTRN\\b",
-    "asks set questions"
+    "asks set questions",
+    "order questions in stages"
    ],
-   "why": "questions follow the business; no TRN",
+   "why": "an open conversation, no set stages; no TRN",
    "stands": [
-    "Each service's order chat asks in stages, adding what the business",
-    "needs. Show permit numbers as given, never as a compliance claim;",
-    "offer three style directions when no sites are named, flag missing",
-    "assets, and wait for the client's \"Confirmed\" on the deliverable",
-    "list before building."
+    "Each service's order chat is an open talk led by the agent, asking",
+    "what this business needs. Show permit numbers as given, never as a",
+    "compliance claim; offer three style directions when no sites are",
+    "named, flag missing assets, and wait for the client's \"Confirmed\" on",
+    "the deliverable list before building."
    ]
   },
   "4ax": {

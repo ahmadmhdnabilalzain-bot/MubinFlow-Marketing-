@@ -1435,11 +1435,11 @@ replaced is left out. The full entry is in LEDGER.md
   sector is added to the list for that order (its guidelines and references are
   gathered then), and the order is never refused for being outside our list. The
   sector list is open, not fixed at 22.
-- 4pj: Each service's order chat asks in stages, adding what the business needs.
-  Show permit numbers as given, never as a compliance claim; offer three style
-  directions when no sites are named, flag missing assets, and wait for the
-  client's "Confirmed" on the deliverable list before building. (Replaced in
-  part by 4um, 4vk.)
+- 4pj: Each service's order chat is an open talk led by the agent, asking what
+  this business needs. Show permit numbers as given, never as a compliance
+  claim; offer three style directions when no sites are named, flag missing
+  assets, and wait for the client's "Confirmed" on the deliverable list before
+  building. (Replaced in part by 4um, 4vk, 5by.)
 - 4pk: Google's video reports are references for how our agents think about
   motion, never templates. A maker never copies a reference's timeline, captions
   or wording into a client's piece; each client is treated on its own. A check
@@ -2728,3 +2728,13 @@ replaced is left out. The full entry is in LEDGER.md
   steps need, for this client, never from a list by kind of business; it looks
   before it asks, and ends when an agent who reads only the brief has nothing
   left to guess; every step has a tool its agent can reach, checked by code.
+- 5bx: the payment page does not open while a later step would have to guess
+  something only the client knows; the module takes no real client until the
+  interview, as it stands that day, has passed a round of practice clients it
+  has never met, judged by agents who took no part; in real talks a second agent
+  reads each reply before it is sent.
+- 5by: the interview is an open conversation led by the agent, with no stages,
+  no fixed order and no scripted question (this replaces the staged questions of
+  4pj); it ends when the agent is confident the work can be built and an
+  independent check by meaning agrees; behind a sign-in the client is asked for
+  screenshots, never for an account.

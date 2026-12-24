@@ -30359,6 +30359,59 @@
    "kinds": "all"
   },
   {
+   "id": "L-5bx",
+   "source": {
+    "ledger": "5bx",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"It depends on the business ... imagine now we run the ",
+    "app, everything is fine. Next day, a customer comes in and ",
+    "he starts using the service, and the agent is messing up ",
+    "the whole conversation, and we use the order. So we need ",
+    "to make sure that he is acting like a real human in terms ",
+    "of the logic, reasoning, and what to ask, what is missing. ",
+    "Uh, it needs to plan properly because there's no coming ",
+    "back after the client pays.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Practice clients, blind judges, a release gate on the last ",
+    "round, and a second reader on each reply; the stranger ",
+    "before payment."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5by",
+   "source": {
+    "ledger": "5by",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"if his app requires a sign in, then we'll ask him for ",
+    "screenshots ... It's not a rule, yes or no. It's a ",
+    "conversation, open ended questions.\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Take the stages, fixed order and set wordings out of the ",
+    "interview in every service; the agent ends it, a second ",
+    "check agrees."
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

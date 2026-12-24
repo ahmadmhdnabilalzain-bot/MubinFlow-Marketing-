@@ -1272,7 +1272,9 @@
   "5bt": "lead",
   "5bu": "all",
   "5bv": "all",
-  "5bw": "all"
+  "5bw": "all",
+  "5bx": "all",
+  "5by": "all"
  },
  "card": {
   "3g": [
@@ -1669,8 +1671,8 @@
    "never refuse an order for being outside it."
   ],
   "4pj": [
-   "Ask each service's order questions in stages; show licence and",
-   "permit numbers as given, never as a compliance claim."
+   "Show licence and permit numbers as the client gives them, never",
+   "as a compliance claim."
   ],
   "4pu": [
    "Never translate a logo or wordmark into Arabic."
@@ -2421,6 +2423,14 @@
   "5bw": [
    "Work out what to ask from what the finished work needs, for this",
    "client; look first; done when a stranger has nothing to guess."
+  ],
+  "5bx": [
+   "No payment page while a later step would have to guess something",
+   "only the client knows; the agent plans its talk before it starts."
+  ],
+  "5by": [
+   "The interview is an open conversation led by the agent: no stages,",
+   "fixed order or script; it ends when the agent is sure it can build."
   ]
  },
  "more": {
@@ -3775,6 +3785,21 @@
    ],
    [
     "Every step has a tool its agent can reach, checked by code."
+   ]
+  ],
+  "5bx": [
+   [
+    "No real client until the interview, as it stands that day, passed a",
+    "round of practice clients judged by agents who took no part."
+   ],
+   [
+    "In real talks a second agent reads each reply before it is sent."
+   ]
+  ],
+  "5by": [
+   [
+    "An independent check by meaning agrees before the interview ends;",
+    "behind a sign-in ask the client for screenshots, never an account."
    ]
   ]
  },

@@ -1381,5 +1381,33 @@
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"
+ },
+ {
+  "id": "5bx",
+  "grade": "partial",
+  "unit": "w-practice-clients",
+  "plan": [
+   "Practice clients, blind judges, a release gate on the last round,",
+   "and a second reader on each reply; the stranger before payment."
+  ],
+  "files": [
+   "packages/runner/src/intake-agents.ts"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5by",
+  "grade": "partial",
+  "unit": "w-real-material",
+  "plan": [
+   "Take the stages, fixed order and set wordings out of the interview",
+   "in every service; the agent ends it, a second check agrees."
+  ],
+  "files": [
+   "packages/runner/src/intake-agents.ts"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
  }
 ]

@@ -708,3 +708,12 @@ outfits; then film. Modest dress stays.
   went through before saying what runs; then wait for a yes, do not resend.
 - Before telling the owner a mend is permanent, name the roads it covers,
   the ones it does not, and the test that fails if the gap returns.
+
+## 24 December, 12:00Z
+
+- Tests that load TypeScript run as `node --import tsx --test`; without
+  it whole files fail on a missing module and look like a bad join.
+- Before adding a row to a JSON table, look whether the id is there:
+  writing 4pj anew in org/ledger-supersedes.json lost its text once.
+- `card` holds one rule card, `more` the further ones; the card fidelity
+  test names every clause that no card carries.

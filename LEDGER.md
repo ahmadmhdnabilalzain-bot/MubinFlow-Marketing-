@@ -5252,3 +5252,26 @@ The owner's words are in
   kind of business; it looks before it asks, and ends when an agent who
   reads only the brief has nothing left to guess; every step has a tool
   its agent can reach, checked by code.
+- **5bx** (2026-12-24) Owner: "It depends on the business ... imagine now we
+  run the app, everything is fine. Next day, a customer comes in and he starts
+  using the service, and the agent is messing up the whole conversation, and
+  we use the order. So we need to make sure that he is acting like a real
+  human in terms of the logic, reasoning, and what to ask, what is missing.
+  Uh, it needs to plan properly because there's no coming back after the
+  client pays." Rule: the payment page does not open while a later step would
+  have to guess something only the client knows; the module takes no real
+  client until the interview, as it stands that day, has passed a round of
+  practice clients it has never met, judged by agents who took no part; in
+  real talks a second agent reads each reply before it is sent.
+- **5by** (2026-12-24) Owner: "if his app requires a sign in, then we'll ask
+  him for screenshots ... It's not a rule, yes or no. It's a conversation,
+  open ended questions." And: "the same way I talk to you always. Our agent
+  need to be that flexible. So that's why we're using a language model, AI.
+  That's why it's not just coded answers. So it needs to be an open-ended
+  conversation. It carries on all the way to the step where the agent is
+  confident that this business, we have collected all the required stuff from
+  him and now we can build." Rule: the interview is an open conversation led
+  by the agent, with no stages, no fixed order and no scripted question (this
+  replaces the staged questions of 4pj); it ends when the agent is confident
+  the work can be built and an independent check by meaning agrees; behind a
+  sign-in the client is asked for screenshots, never for an account.
