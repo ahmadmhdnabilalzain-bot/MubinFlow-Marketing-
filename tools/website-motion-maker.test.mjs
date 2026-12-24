@@ -28,7 +28,7 @@ register();
 // the stand-in renderer's frames are a tenth of the real size
 const shape = { desk: { min: 120, max: 150, width: 192, height: 108,
   maxBytes: 8_000_000, small: { width: 72, height: 40 } },
-phone: { min: 60, max: 60, width: 44, height: 90, maxBytes: 2_500_000 } };
+phone: { min: 60, max: 60, width: 45, height: 90, maxBytes: 2_500_000 } };
 
 const maker = (deps) => motionMaker({ loop: config(false),
   frameShape: shape,
@@ -101,7 +101,9 @@ const fakeRender = async (s, out) => {
   const size = `${width / 10}x${height / 10}`;
   const n = s.camera.views[0].count;
   // a box on the ground; with `edge`, something also reaches the side
-  ff(['-f', 'lavfi', '-i', `color=c=0x101010:size=${size}:rate=1:duration=${n}`,
+  // rgb in the source: 4:2:0 crops an odd width on some ffmpeg
+  ff(['-f', 'lavfi', '-i',
+    `color=c=0x101010:size=${size}:rate=1:duration=${n},format=rgb24`,
     '-vf', 'drawbox=x=iw/3:y=ih/3:w=iw/3:h=ih/3:color=white:t=fill'
       + (edge ? ',drawbox=x=0:y=ih/2:w=iw/4:h=4:color=white:t=fill' : ''),
     path.join(out, 'f%d.png')]);
