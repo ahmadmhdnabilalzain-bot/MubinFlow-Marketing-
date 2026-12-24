@@ -100,5 +100,93 @@
     "stored": "20261224-201834-c-cartier-watches-and-wonders-3-phone.webp"
    }
   ]
+ },
+ "dior-dioriviera": {
+  "sheets": [
+   {
+    "file": "dior-dioriviera-1-visit.webp",
+    "stills": [
+     1,
+     10
+    ],
+    "sha256": "e6060f8a895889fde45c0be3ce80630df62892d32de4941a9b2f738b4c9d637e",
+    "bytes": 534344,
+    "stored": "20261224-202325-c-dior-dioriviera-1-visit.webp"
+   },
+   {
+    "file": "dior-dioriviera-2-motion.webp",
+    "stills": [
+     11,
+     28
+    ],
+    "sha256": "4e6aaf7626756d8226b7d46f17ced403ba9a0ba65ed6ba029f58daeb65be64c0",
+    "bytes": 669360,
+    "stored": "20261224-202329-c-dior-dioriviera-2-motion.webp"
+   },
+   {
+    "file": "dior-dioriviera-3-print.webp",
+    "stills": [
+     29,
+     34
+    ],
+    "sha256": "fb173de7b77b834a648dccfbd3dddac9af8d40b634f8c5a656ad8e51f23b90e8",
+    "bytes": 182904,
+    "stored": "20261224-202331-c-dior-dioriviera-3-print.webp"
+   },
+   {
+    "file": "dior-dioriviera-4-phone.webp",
+    "stills": [
+     35,
+     40
+    ],
+    "sha256": "1e5dba280aaa32c77e0bf7f3ae62db29f854378c7ac9639f3c69006d64297d62",
+    "bytes": 190670,
+    "stored": "20261224-202332-c-dior-dioriviera-4-phone.webp"
+   }
+  ]
+ },
+ "dior-rouge-dior": {
+  "sheets": [
+   {
+    "file": "dior-rouge-dior-1-visit.webp",
+    "stills": [
+     1,
+     10
+    ],
+    "sha256": "dbb8a78827b4dc0b19c2a744a46e1e15f9039d5e827febf799b33666b89912ff",
+    "bytes": 136068,
+    "stored": "20261224-202428-c-dior-rouge-dior-1-visit.webp"
+   },
+   {
+    "file": "dior-rouge-dior-2-motion.webp",
+    "stills": [
+     11,
+     28
+    ],
+    "sha256": "d86f4a65f56ae8c451363f5ef32e16cf4e4fcf5ba2907f7ea05a2426a4fc1b7c",
+    "bytes": 103716,
+    "stored": "20261224-202433-c-dior-rouge-dior-2-motion.webp"
+   },
+   {
+    "file": "dior-rouge-dior-3-gallery.webp",
+    "stills": [
+     29,
+     34
+    ],
+    "sha256": "35e13049e9a89cf8515d70c1d402ddc18e1fb9c25581c820b952248aa7bbae4e",
+    "bytes": 106108,
+    "stored": "20261224-202435-c-dior-rouge-dior-3-gallery.webp"
+   },
+   {
+    "file": "dior-rouge-dior-4-phone.webp",
+    "stills": [
+     35,
+     40
+    ],
+    "sha256": "afa224be2731f7c4fc55c80cdbeba57303f6043e4f418322952e83864a66e443",
+    "bytes": 98460,
+    "stored": "20261224-202436-c-dior-rouge-dior-4-phone.webp"
+   }
+  ]
  }
 }
