@@ -64,7 +64,7 @@ test('an Arabic gate rewrite keeps the page whole', async () => {
   const { document } = await websiteCopy(ORDER, FACTS,
     ctxOf(tmp(), rewriting(seen)));
   assert.equal(document.envelope.handOff[0]?.to, 'web-developer');
-  const ar = document.body.pages[1].arabic;
+  const ar = document.body.pages[1].text.ar.body;
   assert.ok(ar.startsWith('# عنوان\n\n'));
   assert.match(ar, /\n\n## قسم\n\n/);
   assert.match(ar, /لفظة/);
@@ -126,7 +126,7 @@ test('a page past the old field size is written whole, never cut', async () => {
     : seat(s)) };
   const { body } = (await websiteCopy(ORDER, FACTS, ctx)).document;
   assert.ok(long.length > 2000);
-  assert.equal(body.pages[1].english, long);
+  assert.equal(body.pages[1].text.en.body, long);
 });
 
 test('an order with no stocked products can still be written', async () => {

@@ -8,6 +8,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { LEGAL, slugOf } from './site-facts.mjs';
 import { enquiryAt } from './site-cta.mjs';
+import { textOf as pageText } from './site-page-text.mjs';
+import { byCode, wants } from './scope-languages.mjs';
 
 /** A filed text as it was filed; a changed one is refused. */
 function read(entry) {
@@ -96,16 +98,19 @@ export function legalRow(f, name, lines) {
     return line;
   };
   const about = ABOUT[keyOf(name)];
+  const arabic = wants(f, 'ar');
   return { heading: EN_NAME[keyOf(name)] ?? name, path: slugOf(name),
     purpose: `The client's own ${name} text, word for word.`,
-    english: en.trim(), arabic: ar ? ar.trim() : said('notice'),
-    gloss: ar ? en.trim() : ONLY,
-    ...(ar ? {} : { englishOnly: true }),
-    callsToAction: [{ label: { en: 'Contact', ar: said('cta') },
-      destination: enquiryAt(f) }],
-    seo: { titleEn: titled(f, EN_NAME[keyOf(name)] ?? name),
+    text: pageText({ english: en.trim(),
+      titleEn: titled(f, EN_NAME[keyOf(name)] ?? name),
       descriptionEn: about?.en ?? `The ${name} page.`,
-      titleAr: titled(f, said('title')),
-      descriptionAr: said(about ? 'description' : 'title') },
+      ...(arabic ? { arabic: ar ? ar.trim() : said('notice'),
+        titleAr: titled(f, said('title')),
+        descriptionAr: said(about ? 'description' : 'title') } : {}) }),
+    ...(arabic ? { gloss: ar ? en.trim() : ONLY } : {}),
+    ...(arabic && !ar ? { englishOnly: true } : {}),
+    callsToAction: [{ label: byCode(f, 'Contact',
+      arabic ? said('cta') : undefined),
+      destination: enquiryAt(f) }],
     evidence: [] };
 }

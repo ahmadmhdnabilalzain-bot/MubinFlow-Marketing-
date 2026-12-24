@@ -912,7 +912,6 @@ the person named for the class makes the release.
   - standing release: `approved-message-flow` covers it, owned by
     `crm-email-specialist`
   - where a person releases: client
-  - not in the product: do not request it
 - `write-copy-inside-released-paid-plan`: Release finished advert copy that the
   released plan names (internal)
   - level 0: person; level 1: person; level 2: standing
@@ -927,11 +926,13 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 - `released-content-calendar`: Released content calendar
   - based on `content-calendar`; from level 2
   - it must state: platforms, slots, limits, owner, end date
+- `approved-message-flow`: Approved message flow
+  - based on `lifecycle-map`; from level 2
+  - it must state: audience, trigger, hours, frequency cap, stop rules, owner,
+    end date
 - `released-paid-plan`: Released paid plan
   - based on `paid-media-plan`; from level 2
   - it must state: platforms, campaigns, limits, owner, end date
-
-Not in the product, so never request them: `approved-message-flow`.
 
 ### Artifacts you review or sign
 

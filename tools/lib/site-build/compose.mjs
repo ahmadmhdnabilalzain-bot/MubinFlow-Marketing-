@@ -122,20 +122,20 @@ export function productIn(page, ctx, lang, description) {
 /** The technical layer spec of the whole site. */
 export function siteSpec(ctx, list) {
   const pages = list.map(({ page, lang, file }) => {
-    const seo = page.copy.seo;
+    const seo = page.copy.text[lang];
     const ar = lang === 'ar';
     // privacy and terms are not what an assistant is asked to read
     // markup may only say what the page shows (SEO gate 51): its own
     // first paragraph, not the separate meta description
     const description = page.doc[lang].lead.find((n) => n.k === 'p')?.t
-      ?? (ar ? seo.descriptionAr : seo.descriptionEn);
+      ?? seo.seoDescription;
     return { path: urlOf(file), lang, core: kindOf(page, ctx) !== 'legal',
       ...faqIn(ctx, file),
-      title: ar ? seo.titleAr : seo.titleEn,
+      title: seo.seoTitle,
       description, ...productIn(page, ctx, lang, description),
       ...(page.key === 'home' ? { home: true, homeLabel: ctx.brand }
         : { crumbs: [[ctx.brand, urlOf(ctx.pages[0].files[lang])],
-          [ar ? seo.titleAr : page.name, urlOf(file)]] }),
+          [ar ? seo.seoTitle : page.name, urlOf(file)]] }),
       // the page's own share card (share.mjs)
       ...shareOf(page, lang, ctx),
       ...(ctx.languages.length > 1 && !page.englishOnly

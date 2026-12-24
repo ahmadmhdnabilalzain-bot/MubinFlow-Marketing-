@@ -22230,7 +22230,8 @@
    ],
    "check": "code",
    "evidence": [
-    "packages/contract/tests/marketing-art-website-copy.test.ts"
+    "packages/contract/tests/marketing-art-website-copy.test.ts",
+    "packages/contract/tests/website-copy-by-code.test.ts"
    ]
   },
   {
@@ -23814,14 +23815,16 @@
   },
   {
    "id": "packages/contract/src/marketing-website-copy-languages.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "// value: the stored record, and so its approvals, never ",
-    "change."
+    "change. ⏎ // a page in neither shape is left for the ",
+    "schema to refuse"
    ],
    "check": "code",
    "evidence": [
+    "packages/contract/tests/website-copy-by-code.test.ts",
     "packages/contract/tests/website-copy-languages.test.ts"
    ]
   },

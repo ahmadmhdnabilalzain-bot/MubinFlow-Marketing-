@@ -8,6 +8,7 @@ import { copyFaults, faultLines } from './site-copy-gates.mjs';
 import { gateOnce } from './site-gate-lines.mjs';
 import { seatRepaired } from './site-seat.mjs';
 import { pairedFaults } from './site-engine-check.mjs';
+import { byCode, wants } from './scope-languages.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 /** The length a tour line aims at. */
@@ -103,16 +104,18 @@ export async function turnsDraft(ctx, f, concept) {
   const screens = turnScreens(concept, f.products);
   if (screens.length === 0) return undefined;
   const en = await englishOf(ctx, f, screens);
-  return { group: await arabicOf(ctx, f, en), build: (gated) =>
+  const group = wants(f, 'ar') ? await arabicOf(ctx, f, en) : undefined;
+  return { group, build: (gated = []) =>
     screens.map((s, i) => ({ product: s.product, screen: s.screen,
-      line: { en: en[i], ar: gated.find((g) => g.id === `turn-${i + 1}`)
-        .ar.trim() } })) };
+      line: byCode(f, en[i], gated.find((g) => g.id === `turn-${i + 1}`)
+        ?.ar.trim()) })) };
 }
 
 /** The `turns` field, gated on its own. */
 export async function turnLines(ctx, f, concept) {
   const draft = await turnsDraft(ctx, f, concept);
   if (!draft) return undefined;
+  if (!draft.group) return draft.build();
   const { key, lines, check } = draft.group;
   return draft.build(await gateOnce(ctx, key, lines, check));
 }

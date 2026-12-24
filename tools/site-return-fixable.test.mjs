@@ -60,8 +60,8 @@ test('a point about the home sections changes both languages', async () => {
 test('one button, one label; the contact page has the app\'s too', () => {
   const app = 'client-app: SITE_APP_URL';
   const act = (en, destination) => ({ label: both(en, en), destination });
-  const page = (p, callsToAction) => ({ path: p, heading: p, english: 'x',
-    arabic: 'x', evidence: [], callsToAction });
+  const page = (p, callsToAction) => ({ path: p, heading: p, text: {
+    en: { body: 'x' }, ar: { body: 'x' } }, evidence: [], callsToAction });
   const out = withFixed(F, { claimsList: [], pages: [
     page('/', [act('Book', '/contact?product=a#form'), act('Start A', app)]),
     page('/marketing', [act('Start', app)]),

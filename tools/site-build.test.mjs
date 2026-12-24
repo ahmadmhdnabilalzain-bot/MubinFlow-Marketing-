@@ -37,7 +37,8 @@ test('a brief page with no copy stops the plan; "later" is skipped', () => {
 test('words repeated across pages are refused before any spend', () => {
   const p = planned();
   assert.deepEqual(repeatFaults(p.pages, p.languages), []);
-  p.pages[1].copy.seo.descriptionEn = p.pages[0].copy.seo.descriptionEn;
+  p.pages[1].copy.text.en.seoDescription
+    = p.pages[0].copy.text.en.seoDescription;
   assert.match(repeatFaults(p.pages, p.languages)[0], /description repeats/);
 });
 

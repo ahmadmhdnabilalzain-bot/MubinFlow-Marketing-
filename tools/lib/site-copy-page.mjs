@@ -20,6 +20,7 @@ import { productFaults, productTask } from './site-product-page.mjs';
 import { resultFaults } from './site-claims.mjs';
 import { BLOCK, H1_WORDS } from './aims.mjs';
 import { BLOCK_SHAPES } from './site-build/blocks/index.mjs';
+import { textOf } from './site-page-text.mjs';
 
 export const ROLE = 'copywriter';
 export const RULES = 'Write website copy for a UAE business. Use only '
@@ -176,9 +177,11 @@ export function pageRow({ name, en, ar }, f) {
   const t = (v) => String(v).trim();
   return { heading: t(en.heading), path: slugOf(name),
     purpose: `The ${name} page of the signed brief.`,
-    english: t(en.english), arabic: t(ar.arabic), gloss: t(ar.gloss),
+    text: textOf({ english: t(en.english), titleEn: t(en.titleEn),
+      descriptionEn: t(en.descriptionEn), ...(ar ? { arabic: t(ar.arabic),
+        titleAr: t(ar.titleAr), descriptionAr: t(ar.descriptionAr) }
+        : {}) }),
+    ...(ar ? { gloss: t(ar.gloss) } : {}),
     callsToAction: callsOf(name, f, en, ar),
-    seo: { titleEn: t(en.titleEn), descriptionEn: t(en.descriptionEn),
-      titleAr: t(ar.titleAr), descriptionAr: t(ar.descriptionAr) },
     evidence: home && f.concept.message ? ['c1'] : [] };
 }

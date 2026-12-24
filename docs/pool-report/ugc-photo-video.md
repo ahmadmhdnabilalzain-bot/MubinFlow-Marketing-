@@ -20,7 +20,7 @@ measured.
 - Handover rewritten whole; join the night's reviews
 - Ledger cards: end the clauses that contradicted later entries
 
-Ingest journal: 398 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 402 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 360 KB | 92087 |
-| review | 208 KB | 53298 |
-| plan | 177 KB | 45256 |
-| study | 302 KB | 77409 |
-| all | 172 KB | 44132 |
+| make | 360 KB | 92092 |
+| review | 208 KB | 53304 |
+| plan | 177 KB | 45262 |
+| study | 302 KB | 77414 |
+| all | 172 KB | 44138 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 355054 | 88764 |
+| stable door prefix (cached) | 355076 | 88769 |
 | pack list after it | 462 | 116 |
 
 By size, 92.8 per cent of a call is the stable prefix, which a warm call reads
