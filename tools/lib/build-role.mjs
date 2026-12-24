@@ -281,9 +281,9 @@ const OWNER_RULES = [
     + ' (4rk). UGC, influencer, photo, video shoots are held (4so). No monthly'
     + ' plans (4nr). A website pick locks nothing:'
     + ' re-pick that day (4yc).',
-  'Social is two services: content creation and scheduling (16 or 30 a'
-    + ' month, stories too) and ads management (no organic posts).'
-    + ' [4uk, 4ul, 4un, 4uo]',
+  'Social: content (16 or 30 a month, each with a story,'
+    + ' via connected accounts) and ads management (no organic '
+    + 'posts). [4uk, 4ul, 4un, 4uo]',
 
   'No TikTok data purchase, Meta set-up step or reminder about either;'
     + ' competitor research uses public pages only (4ic). Name products'
