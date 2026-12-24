@@ -250,7 +250,8 @@ by scroll rather than live 3D.
 - A rendered film can do what looks like 3D and hold 60 frames.
 - Let one control switch between "how" and "why it matters".
 - Keep the accent colour for controls and headings only.
-- Put a frosted band where text must sit over busy film.
+- Keep headline text off busy film: set it beside the picture or on a calm
+  part of the frame, with no soft plate behind it (4ai).
 
 Unseen: the about, contact and legal pages (the short visits' time went
 to the machine story and inner pages); single paper, article and profile

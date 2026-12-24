@@ -39,6 +39,4 @@ identically on the base commit eeefac0e4; not from this branch.
   register undefined: msa
   register levantine: levantine
   register white dialect: refused
-  email-campaign inProduct: false
-  approved-message-flow inProduct: false
   shoot source: opening: no source

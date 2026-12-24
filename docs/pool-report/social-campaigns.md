@@ -20,19 +20,19 @@ measured.
 - Ledger entries: rows for the rules a later entry replaced
 - Briefs for the rest of the language work; refresh generated files
 
-Ingest journal: 793 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 797 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4807 sources, 26598 KB.
+4807 sources, 26599 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 221 KB |
-| craft | 1699 | 10958 KB |
+| craft | 1699 | 10959 KB |
 | taste | 77 | 230 KB |
-| studies | 2706 | 13638 KB |
+| studies | 2706 | 13639 KB |
 | review-bar | 251 | 1249 KB |
 | order-steps | 45 | 301 KB |
 
@@ -46,7 +46,7 @@ Ingest journal: 793 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 ## Common knowledge copied into it
 
 1793 sources (10638 KB) are common to every service and copied into this one;
-2477 (12980 KB) are shared with some services; 537 (2986 KB) are this
+2477 (12981 KB) are shared with some services; 537 (2986 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)

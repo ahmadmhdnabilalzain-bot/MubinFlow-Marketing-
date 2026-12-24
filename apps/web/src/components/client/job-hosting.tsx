@@ -6,7 +6,6 @@ import type { JobView } from "../../server/data/mine-job";
 import { Badge, Card, CardHeader, Field, Input, Status } from "../app";
 import { Select } from "./select";
 import { Submit } from "./submit";
-import { AssistedPaths } from "./assisted-paths";
 import type { Typed } from "../../server/job-typed";
 import { checkConnected, connectCloudflare, saveHosting } from
   "../../app/client/job/[job]/actions";
@@ -44,8 +43,7 @@ export async function JobHosting({ v, job, typed }: {
         {s.id === "zip" && v.delivery ? ` (${v.delivery.name})` : ""}</li>)}
     </ol> : null}
     {next
-      ? <Connect user={typed?.user} v={v} job={job} next={next}
-        lang={lang} /> : null}
+      ? <Connect v={v} job={job} next={next} lang={lang} /> : null}
     <form action={saveHosting} className="mt-4 grid gap-4"
       key={JSON.stringify(typed ?? {})}>
       <Hidden job={job} />
@@ -74,8 +72,8 @@ function Records({ next }: { next: Extract<NonNullable<JobView["next"]>,
     <li>CNAME www.{next.domain} {next.records.cname}</li></ol>;
 }
 
-async function Connect({ v, job, next, lang, user }: { v: JobView;
-  job: string; user?: string | undefined;
+async function Connect({ v, job, next, lang }: { v: JobView;
+  job: string;
   next: Extract<NonNullable<JobView["next"]>, { kind: "connect" }>;
   lang: "en" | "ar" }) {
   const t = await getTranslations("me.job");
@@ -94,10 +92,10 @@ async function Connect({ v, job, next, lang, user }: { v: JobView;
           {t("connect.picture")}</span></li>)}</ol>
       : <p data-testid="guide" className="app-t-small mt-2">
         {t("connect.guideNeeded", { provider: next.provider })}</p>}
-    {route?.agentActs
-      // the client adds the records; we hold no access (4rz)
-      ? <Records next={next} />
-      : <>{route?.url ? <a href={route.url} dir="ltr" data-testid="grant-link"
+    {/* the client adds the records; we hold no access (4rz) */}
+    <Records next={next} />
+    {route?.agentActs ? null : <>{route?.url ? <a href={route.url}
+        dir="ltr" data-testid="grant-link"
         target="_blank" rel="noopener noreferrer" className={
           "app-focus app-t-label mt-2 flex min-h-11 items-center gap-1.5 "
           + "underline underline-offset-4"}>
@@ -107,7 +105,6 @@ async function Connect({ v, job, next, lang, user }: { v: JobView;
     {v.grant?.state === "ended" ? <p data-testid="token-delete"
       className="app-t-small mt-3">{t("token.deleted")}
       {" "}{v.grant.advice}</p> : null}
-    <AssistedPaths v={v} job={job} user={user} />
     <form action={checkConnected} className="mt-4">
       <Hidden job={job} />
       <input type="hidden" name="lang" value={lang} />

@@ -211,7 +211,8 @@ async function run(o: SearchOrder, s: Step, p: SearchPorts, at: string,
     // after a failed page read never adds its findings twice
     const got = await p.audit(s.id, o.site);
     const geo = s.id === "audit-geo" && p.geoRead
-      ? geoFilesOf(await p.geoRead(o.site), o.brief, at) : {};
+      ? geoFilesOf(await p.geoRead(o.site), o.brief, at,
+        o.languages) : {};
     o.findings.push(...got);
     if (Object.keys(geo).length > 0) o.geo = geo;
   } else if (s.id === "themes") {

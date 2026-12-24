@@ -59,6 +59,6 @@ export async function raiseHelp(k: HostKit, client: string,
       : {})) };
   const r = await marketingRaiseTicket({ store: k.ports.store,
     notify: k.ports.notify, now }, client, input);
-  return r.ok ? { ok: true as const, offers: r.ticket.offers ?? null }
+  return r.ok ? { ok: true as const }
     : { ok: false as const, code: r.code, message: r.message };
 }

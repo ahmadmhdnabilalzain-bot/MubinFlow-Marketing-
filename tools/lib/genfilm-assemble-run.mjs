@@ -51,7 +51,7 @@ function shotOf(a, n, speech) {
 }
 
 export const FILM = { speaker: { look: 'A baker in a plain apron at a '
-  + 'counter', voice: { id: 'v-en', language: 'en' } }, shots: [
+  + 'counter', voice: { language: 'en' } }, shots: [
   { scene: 'The baker greets the camera', seconds: 5, line: LINE },
   { scene: 'A tray of loaves on the counter', seconds: 4 },
   { scene: 'The shop door opens at dawn', seconds: 4 },

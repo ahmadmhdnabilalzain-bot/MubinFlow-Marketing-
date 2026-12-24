@@ -333,12 +333,12 @@ the return visit the loader took about 6 s.
   beside it, each row with type, status and city. Fits more than about five
   projects.
 - Principle: keep contact one tap away on every screen.
-- Recipe: a night scene of low-detail ridges and a rippling mirror plane; one
-  self-lit hero block with bloom; per chapter a camera move on a fixed path
-  that follows native scroll or a press; tile-dissolve between chapters;
-  decoded headlines; a road map as lines that glow, with zoom and drag; one
-  looping track, off until asked. The client supplies project names, places,
-  status, renderings, registration numbers and figures.
+- Recipe: a night scene of low-detail ridges and a rendered or filmed water
+  plate; one self-lit hero block with bloom; per chapter a camera move on a
+  fixed path that follows native scroll or a press; tile-dissolve between
+  chapters; decoded headlines; a road map as lines that glow, with zoom and
+  drag; one looping track, off until asked. The client supplies project names,
+  places, status, renderings, registration numbers and figures.
 - A small client's site would do less: one scene that loads in under 5 s or a
   still of it at once, readable body text on a solid backing, free scrolling
   instead of locked pushes, words on screen within a second of any tap, and a

@@ -368,16 +368,17 @@ change and a bright gradient button.
   happens next.
 - Keep labels at 12 px or more; do not gate any page.
 
-For a small client: eight to twelve good photos, the two-colour ground,
-the serif, scroll reveals and one signature wipe; skip the gate.
+For a small client: eight to twelve good photos, the two-colour ground, the
+serif, scroll reveals, one signature wipe and a short film of one build; skip
+the gate.
 
-Recipe: 20 to 30 retouched photos from the client (details, service
-work, whole cars on a dark floor, the same cars outdoors); a display
-serif and a sans; scroll-bound move, mask and opacity steps; words and
-letters split for reveals; a flare-and-beam overlay bound to scroll; a
-page change that scales the old view into the menu (tiles clipped at
-the edges). No 3D is needed. The client supplies the photos, the
-builds' facts and the prices.
+Recipe: 20 to 30 retouched photos from the client (details, service work,
+whole cars on a dark floor, the same cars outdoors); a display serif and a
+sans; scroll-bound move, mask and opacity steps; words and letters split for
+reveals; a flare-and-beam overlay bound to scroll; a page change that scales
+the old view into the menu (tiles clipped at the edges). No live 3D is needed:
+the client's film or a rendered sequence is the depth (5bb). The client
+supplies the photos, the builds' facts and the prices.
 
 ## Second look
 

@@ -145,9 +145,10 @@ A cheaper version would be one video embed with a countdown.
 - Principle: give each chapter a world and keep the controls still.
 - Principle: name the journey and keep its words everywhere.
 - Principle: let viewers change something while they watch.
-- Recipe: stylised low scenes per chapter, large extruded names, a wipe
-  shader, drag control, a ticker, a shareable pass made on a canvas. The
-  client supplies places, names, the film and the date.
+- Recipe: stylised low scenes per chapter from supplied or Blender models
+  (5bc), large extruded names, a wipe shader, drag control, a ticker, a
+  shareable pass made on a canvas. The client supplies places, names, the film
+  and the date.
 - A small client's site would use two or three chapters and one share card.
 - Use it as an idea to adapt, never a scene to copy.
 

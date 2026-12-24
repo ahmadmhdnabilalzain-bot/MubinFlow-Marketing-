@@ -262,9 +262,9 @@ cards.
 - Principle: one action, always in the same corner.
 - Principle: give each audience its own screen and one sentence.
 - Recipe: a modelled terrain with painted textures; a scroll-driven camera
-  path; instanced trees; animated water and additive light ribbons; diamond
-  mask transitions; letter-by-letter serif. The client supplies the
-  metaphor's facts and the legal wording.
+  path; instanced trees; water from a rendered or generated plate (5bc),
+  additive light ribbons over it; diamond mask transitions; letter-by-letter
+  serif. The client supplies the metaphor's facts and the legal wording.
 - A small business in finance would keep: what it does in words on the first
   screen, risk and licence text, contact, and a still image where 3D cannot
   run.

@@ -414,12 +414,13 @@ A cheaper version: a stock mountain photo, gradient cards, four icons.
   one button; alternate sides; no card grid.
 - Principle: let marks flip colour with the chapter, and bring a solid header
   back as soon as the reader turns round.
-- Recipe: a detailed terrain seen from one eye; layered cloud planes that drift
-  alone and thicken at chapter changes; one vehicle model on a water plane with
-  a wake; a globe with office points; a looped film of light through leaves for
-  the last chapter; native scroll driving the camera; line by line text fade; a
-  white footer sheet wiping over the last scene. The client supplies
-  statements, office list, partner logos and real photographs.
+- Recipe: a detailed terrain seen from one eye; rendered or generated cloud
+  and water plates (5bc) that drift and thicken at chapter changes; one
+  vehicle model on the water plate with its rendered wake; a globe with office
+  points; a looped film of light through leaves for the last chapter; native
+  scroll driving the camera; line by line text fade; a white footer sheet
+  wiping over the last scene. The client supplies statements, office list,
+  partner logos and real photographs.
 - A small business would keep: contact and phone on the first screen, body
   text of 16 px or more with real contrast over pictures, a picture that
   stands without WebGL, fewer chapters and a designed not-found page.

@@ -33,6 +33,8 @@ const doors = { // stand-in shots: a lavfi colour clip, 9:16, per shot
   animatic: async (shots, out) => { fs.writeFileSync(out, 'animatic');
     return { seconds: shots.reduce((a, s) => a + s.seconds, 0) }; },
   seconds: async () => 3, portrait: async () => ({ bytes: standInPng() }),
+  castVoice: async () => ({ voiceId: 'v-en-1', name: 'Test Voice',
+    reason: 'fits the character' }),
   faces: async () => 1, speech: async () => ({ bytes: Buffer.from('x') }),
   shot: async (a) => { log.push(`${a.fn} ${a.seconds} s`);
     const f = path.join(tmp, `stand-in-${++n}.mp4`);

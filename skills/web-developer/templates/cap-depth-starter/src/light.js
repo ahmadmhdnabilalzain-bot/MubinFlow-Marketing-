@@ -39,7 +39,7 @@ export async function startLight(canvas, section, t) {
   renderer.setPixelRatio(t.dpr);
   const load = new TextureLoader();
   const [color, normal] = await Promise.all(
-    ['/art/full.webp', '/art/normal.webp'].map((u) => load.loadAsync(u)));
+    [`${import.meta.env.BASE_URL}art/full.webp`, `${import.meta.env.BASE_URL}art/normal.webp`].map((u) => load.loadAsync(u)));
   color.colorSpace = SRGBColorSpace; // the normal map stays linear
   const lamp = new Vector2(0.3, 0.45);
   const mat = new ShaderMaterial({

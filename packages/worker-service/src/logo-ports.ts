@@ -76,8 +76,11 @@ function said(list: LogoEvent[], of: "feedback" | "taste" | "fact") {
   return asked.slice(list.filter((e) => e.kind === done).length);
 }
 
+// an answered fact opens a new round of the routes: a run that stopped
+// to ask is not a run that failed
 const madeBefore = (step: string, list: LogoEvent[]) =>
-  list.filter((e) => e.kind === LEAVES[step]).length;
+  list.filter((e) => e.kind === LEAVES[step]
+    || (step === "routes" && e.kind === "facts-given")).length;
 
 function work(m: LogoMakers, step: string, c: string, o: string,
   list: LogoEvent[]): Promise<Made & { languages?: string[] }> {

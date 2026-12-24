@@ -164,7 +164,8 @@ export function makers({ st, ask, seatAsk, readBack, profile, symbols }) {
     async deliver() {
       const files = listKit(st.dir);
       // every file is opened and looked at before the client gets it
-      const faults = await openFaults(st.get('sheet.json'), files);
+      const faults = await openFaults(st.get('sheet.json'), files,
+        pickedRoute(st));
       if (faults.length) return fail(faults.join('; '));
       const sheet = st.get('sheet.json');
       const z = buildLogoZip(sheet.tradeName.en, files,
@@ -176,10 +177,11 @@ export function makers({ st, ask, seatAsk, readBack, profile, symbols }) {
   };
 }
 
-async function openFaults(sheet, files) {
+async function openFaults(sheet, files, route) {
   const ar = languagesOf(sheet).includes('ar') && sheet.tradeName.ar;
   return [...await kitFileFaults(files), ...ar ? await arabicFaults(files,
-    slugOf(sheet.tradeName.en), ar) : []];
+    slugOf(sheet.tradeName.en), ar, { drawn: Boolean(route.lettering?.ar) })
+    : []];
 }
 
 export function listKit(dir) {

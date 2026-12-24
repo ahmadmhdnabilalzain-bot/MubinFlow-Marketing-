@@ -336,7 +336,7 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
     ...(d.http?.media ? { http: d.http.media } : {}) });
   if (film) ports.film = film;
   const queue = buildQueue({ config, db, ports, cap: pg.capabilities,
-    tools: { ...toolParts(config, d, db, ports, pg, vendors),
+    tools: { ...toolParts(d, ports, vendors),
       ...(ws ? { workspace: ws.host } : {}) },
     alerts, settings: operator.read, session: model.session,
     ...(d.root ? { root: d.root } : {}), ids: pg.ids, parts,

@@ -278,7 +278,8 @@ tiny labels, a gate before anything, empty lines on the Cookie page.
   drives; a slice offset effect on titles; grain overlay; a sphere of instanced
   thumbnails; a notched button shape; split-flap digits. The client supplies
   footage, stills, facts and real quotes with their sources.
-- A small client: full-width stills with a title table and one action.
+- A small client: one short film or rendered sequence (5bb), stills with a
+  title table and one action.
 - Use it as an idea to adapt, never a scene to copy.
 
 ## Second look

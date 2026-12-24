@@ -121,7 +121,8 @@ async function noted(at, order, notesRoot, ctx) {
  * door shows the judge that note and the measured figures. */
 async function sentFiles(order, made, notesRoot, ctx) {
   const sent = [];
-  for (const f of made.files) {
+  // a frame set (.tar) is not a picture: its films stand for it
+  for (const f of made.files.filter((x) => !/\.tar$/i.test(x))) {
     const at = path.resolve(f);
     if (isFilmName(at)) await noted(at, order, notesRoot, ctx);
     sent.push({ name: path.basename(at), bytes: fs.readFileSync(at) });

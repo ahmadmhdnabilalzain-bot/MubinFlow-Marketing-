@@ -46,10 +46,10 @@ describe("the logo order on the production host", () => {
     const src = path.join(import.meta.dirname, "../src");
     const files = fs.readdirSync(src, { recursive: true, encoding: "utf8" })
       .filter((f) => f.endsWith(".ts"));
-    expect(files.length).toBeGreaterThan(0);
-    const bad = files
-      .filter((f) => fs.readFileSync(path.join(src, f), "utf8")
-        .includes("standInMakers"));
+    // the search reached the host's source, so an empty answer means none
+    expect(files).toContain("build.ts");
+    const bad = files.filter((f) =>
+      fs.readFileSync(path.join(src, f), "utf8").includes("standInMakers"));
     expect(bad).toEqual([]);
   });
 });

@@ -288,7 +288,7 @@ export async function sendHelp(f: FormData) {
   const r = await helpRaise(seat, seat.client, f);
   const to = page.startsWith("/client") ? page : "/client";
   const u = new URL(to, "http://x");
-  u.searchParams.set("help", r.ok ? (r.value.offers ? "assisted" : "sent")
+  u.searchParams.set("help", r.ok ? "sent"
     : r.code === "card-number-refused" ? "card" : "failed");
   redirect(local(u));
 }

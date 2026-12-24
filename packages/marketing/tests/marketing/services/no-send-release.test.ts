@@ -7,7 +7,7 @@ describe("a send to a list", () => {
   it("has no pass, hold or release that could carry it", () => {
     const names = Object.keys(marketing).filter((n) =>
       /^marketing(CarrySend|HoldSend|Send(Pass|End|Of|Class|Done))/
-        .test(n) || n === "marketingSendReleased");
+        .test(n) || /^marketing(SendReleased|Messages)/.test(n));
     expect(names).toEqual([]);
   });
 });

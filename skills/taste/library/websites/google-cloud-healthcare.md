@@ -175,10 +175,11 @@ A cheaper version would use an icon row and a flow chart.
 - Principle: a three-step challenge and solution gives the sales argument a
   shape.
 - Principle: one accent per service and the same white world.
-- Recipe: simple solids rendered in an isometric camera; per step, an
-  animated state change (colour fill, turning part); HTML cards; fade to
-  white between scenes; pre-rendered loops where real-time is not needed.
-  The client supplies the three problems, the three answers and evidence.
+- Recipe: a supplied or Blender-made machine, never code primitives (5bc), in
+  an isometric camera; per step, an animated state change (colour fill,
+  turning part); HTML cards; fade to white between scenes; pre-rendered loops
+  where real-time is not needed. The client supplies the three problems, the
+  three answers and evidence.
 - A small client's site would use one such machine for its main process and
   plain cards for the rest, with contact at the end.
 - Use it as an idea to adapt, never a scene to copy.

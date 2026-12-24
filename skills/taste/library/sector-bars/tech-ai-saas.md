@@ -113,6 +113,8 @@ A recipe says how a studied site did it. Where it draws a picture, object or
 scene in code (lines, rings, discs, particle shapes), that is their choice,
 not ours: ours come from a real model, a picture model or the client, and
 code only moves and lights them (5bd). Lettering may be code, at top craft.
+Their libraries are their choice too: we never use GSAP, and we keep
+native scroll with no smooth-scroll library.
 
 "Seen" is from the study; "our reading" is how we would make it.
 

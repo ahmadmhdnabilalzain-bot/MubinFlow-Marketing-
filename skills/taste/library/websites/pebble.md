@@ -340,8 +340,9 @@ A cheaper version uses white and blue, one stock clip and rows of icons.
   reading.
 - On an order page keep the picture still and let the choices scroll.
 
-For a small client: three tiers as cards, one render or photo per
-colour, a tour or visit panel, a plain form.
+For a small client: the tiers in one list with one marked (no row of equal
+cards), one render per colour from a model (5bb), a tour or visit panel, a
+plain form.
 
 Recipe: ten 1 to 2 s films of real use, studio renders of each option
 from one camera, one rounded type, sand with one accent, fade-up

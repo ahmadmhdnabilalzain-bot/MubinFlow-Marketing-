@@ -5,6 +5,7 @@
 // found and the cap is set low enough that detail is not lost.
 // A host that learns a maker's real limit changes the row here and
 // nowhere else.
+import { falChoices } from "./fal-ops";
 import type { Family } from "./prompt-types";
 
 export type Limit = {
@@ -49,8 +50,9 @@ export const LIMITS: Record<Family, Limit> = {
     refs: { image: 14, video: 0, audio: 0, all: 14 } },
   // fal's two endpoint pages (2026-12-24); no prompt cap is stated
   "flux": { softWords: 300, hardChars: 4000, basis: "ours",
-    aspects: ["auto", "21:9", "2:1", "16:9", "3:2", "7:5", "4:3", "5:4",
-      "1:1", "4:5", "3:4", "5:7", "2:3", "9:16", "1:2"],
+    // the one list: fal's schema, which the sizing reads through here
+    aspects: falChoices("blackforestlabs/flux-3.1/text-to-image",
+      "aspect_ratio"),
     refs: { image: 10, video: 0, audio: 0, all: 10 } },
   // the maker's page and fal's (2026-12-24); no prompt cap is stated
   "muse-image": { softWords: 300, hardChars: 4000, basis: "ours",

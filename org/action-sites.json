@@ -14,6 +14,7 @@
    "picture-place",
    "picture-product"
   ],
+  "tools/lib/voice-cast-seat.mjs": ["voice-over"],
   "tools/lib/social-genfilm-ports.mjs": [
    "film-shot",
    "talking-person",
@@ -21,6 +22,8 @@
    "music-sound"
   ],
   "tools/lib/website-makers.mjs": ["picture-place", "picture-product"],
+  "tools/lib/motion-write.mjs": ["motion-script"],
+  "tools/lib/logo-symbol-ports.mjs": ["logo-mark"],
   "tools/lib/website-build-maker.mjs": [
    "page-layout",
    "web-copy",

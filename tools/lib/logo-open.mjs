@@ -151,18 +151,21 @@ const alike = (a, b) => {
 
 /** The Arabic names: in the Arabic lockup the mark is to the right of
  * the name; the drawn name is the shaped name itself (a mirrored or cut
- * one does not overlay it) and it stays inside the artboard. */
-export async function arabicFaults(files, slug, arabicName) {
+ * one does not overlay it) and it stays inside the artboard. `drawn`:
+ * the name was drawn as lettering, so it is laid over the name shaped
+ * in the lettering's face, not the face a typed name is set in. */
+export async function arabicFaults(files, slug, arabicName,
+  { drawn = false } = {}) {
   const BKK = await import(new URL(
     '../../packages/brand-kit/src/index.ts', import.meta.url).href);
   const G = await import(new URL(
     '../../packages/brand-kit/src/geometry.ts', import.meta.url).href);
   const by = new Map(files.map((f) => [f.path, f.bytes]));
-  // as the kit sets it typed, or as code draws it from the face (5bd)
-  const { draw } = await import('./lettering-draw.mjs');
-  const written = [await inked(G, [G.toD(BKK.shape('ibm-plex-sans-arabic-bold',
-    arabicName).cmds)]),
-  await inked(G, [draw('arabic', arabicName, null).d])];
+  const written = drawn
+    ? (await import('./lettering-draw.mjs'))
+      .draw('arabic', arabicName, null).d
+    : G.toD(BKK.shape('ibm-plex-sans-arabic-bold', arabicName).cmds);
+  const shaped = await inked(G, [written]);
   const out = [], lockup = `logo/svg/${slug}-arabic-colour.svg`;
   for (const p of [lockup, 'logo/wordmark-ar.svg', 'logo/stacked-ar.svg']) {
     if (!by.has(p)) { out.push(`${p}: missing`); continue; }
@@ -172,8 +175,7 @@ export async function arabicFaults(files, slug, arabicName) {
     const all = G.union(boxes);
     if (all.x0 < -0.5 || all.y0 < -0.5 || all.x1 > vb.w + 0.5
       || all.y1 > vb.h + 0.5) out.push(`${p}: cut at the edge`);
-    const seen = await inked(G, [paths.at(-1)]);
-    if (written.every((w) => alike(seen, w) < 0.8)) {
+    if (alike(await inked(G, [paths.at(-1)]), shaped) < 0.8) {
       out.push(`${p}: not the name as it is written`);
     }
     if (p === lockup && !(boxes.at(-1).x1 < G.union(boxes.slice(0, -1)).x0)) {

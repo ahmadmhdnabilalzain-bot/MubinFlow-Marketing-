@@ -34,12 +34,12 @@
     "order mail only"
    ],
    "block": {
-    "file": "packages/host-prod/src/messages-part.ts",
-    "fn": "campaignRefused"
+    "file": "packages/marketing/src/marketing/services/toolhost-message.ts",
+    "fn": "marketingToolMessage"
    },
    "attempt": {
-    "file": "packages/host-prod/tests/parts.test.ts",
-    "test": "no 4uf:"
+    "file": "tools/owner-noes-product.test.mjs",
+    "test": "no 4uf: an email campaign service or sender"
    }
   },
   {
@@ -286,12 +286,12 @@
     "the picture guide, or access given at the provider"
    ],
    "block": {
-    "file": "apps/web/src/server/data/mine-job.ts",
-    "fn": "loginRefused"
+    "file": "tools/no-client-password.test.mjs",
+    "fn": "faultsIn"
    },
    "attempt": {
-    "file": "apps/web/tests/help-assisted.test.ts",
-    "test": "no 4rz:"
+    "file": "tools/no-client-password.test.mjs",
+    "test": "the check names each way a password could come back"
    }
   }
  ]

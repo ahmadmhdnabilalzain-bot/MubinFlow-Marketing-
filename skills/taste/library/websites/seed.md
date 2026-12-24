@@ -300,7 +300,8 @@ walls of claims.
   packaging model, ingredients and test reports, approved claims and a
   review source.
 - A small client's site would keep a product page, price, a simple order or
-  WhatsApp button, a short how-it-works picture and real reviews.
+  WhatsApp button, a short how-it-works film or rendered sequence (5bb) and
+  real reviews.
 - Never carry a health claim over; it must come from the client and be
   checked for the UAE market.
 - Use it as an idea to adapt, never a scene to copy.

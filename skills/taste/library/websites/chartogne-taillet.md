@@ -303,8 +303,9 @@ to buy.
 - One signature reveal (drawing to colour), used once per visit.
 - A small client (a date farm, a honey maker): one illustrated map with four
   stops and a facts page each.
-- Recipe: flat line-art landscape, a dot reveal, SVG letter assembly, plain
-  reading pages. The client supplies plot facts, photographs and a map.
+- Recipe: flat line-art landscape, a dot reveal, SVG letter assembly, one
+  short film or rendered sequence for depth (5bb), plain reading pages. The
+  client supplies plot facts, photographs and a map.
 
 ## Second look
 

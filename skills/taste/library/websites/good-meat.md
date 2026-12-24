@@ -282,7 +282,7 @@ A cheap version would be a three-column feature grid with stock food.
 - A process page as numbered steps over one subject on black.
 - Page change: dark field, a brand line drawn, new page wiped in.
 - Keep the first screen's action (where to buy) in the first screen.
-- Small client: colour-block hero, three claims, where to buy.
+- Small client: a filmed or rendered hero (5bb), three claims, where to buy.
 - Recipe: photography, two short videos, CSS wipes and SVG lines; no 3D.
 
 Unseen:

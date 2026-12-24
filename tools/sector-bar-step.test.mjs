@@ -94,6 +94,7 @@ test('blind: letters only, the same sheets of every walk, then every '
   const check = asked.at(-1);
   assert.ok(asked.length > 1);
   assert.equal(ranks.length, STUDIES.length);
+  assert.equal(asked.length, STUDIES.length + 1);
   assert.ok(asked.every((q) => q.files.length <= 20));
   const [rank] = ranks;
   const sent = `${rank.task} ${rank.files.map((f) => f.name).join(' ')}`;

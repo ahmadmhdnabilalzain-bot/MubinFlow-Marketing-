@@ -275,7 +275,8 @@ Faults a visitor meets: the cart does not load and the blog link is broken.
 
 - For three or four products: a screen each, own colour, price, button.
 - Design the change between products as one motion of about 2 s.
-- A small client: this structure with three products and no 3D.
+- A small client: this structure with three products, each with a short film
+  or a turn rendered from a model (5bb).
 - Recipe: product photos on transparent ground, fruit or ingredient cut-outs, a
   band layer distorted by a short wave shader or SVG filter, text fade, arrows
   and dots that change the flavour while scroll stays native, a shop cart. The

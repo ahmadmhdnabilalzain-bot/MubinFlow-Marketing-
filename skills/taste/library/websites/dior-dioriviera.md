@@ -183,10 +183,11 @@ A cheaper version would put cut-outs on a beach photograph.
 - Principle: let the pointer reveal the brand's pattern on the world.
 - Principle: give each product a plinth, a name, one line and the shop link.
 - Recipe: sketch each room and its plan first; block it in grey; a few
-  textured rocks and simple white forms; a water shader; a trail mask drawn
-  from pointer positions that mixes the print into white materials; a camera
-  on a path driven by scroll; 360 on the hero product. The client supplies
-  product scans or photographs and the print.
+  textured rocks and simple white forms; a water plate from a render or a
+  picture model (5bc); a trail mask drawn from pointer positions that mixes
+  the print into white materials; a camera on a path driven by scroll; 360 on
+  the hero product. The client supplies product scans or photographs and the
+  print.
 - A small client's site: one place, three products with prices, the pattern
   trail on the floor.
 - Use these as ideas to adapt, never a scene to copy.
