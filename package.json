@@ -86,6 +86,7 @@
     "check:ts": "npm run gen:check && npm run typecheck && npm run test:ts",
     "assets": "node tools/ensure-assets.mjs",
     "intake:check": "node tools/rival-gaps-intake.mjs --check",
+    "release:intake": "node tools/check-practice-round.mjs",
     "skips": "node tools/skip-line.mjs",
     "check:size": "npm run noes && node tools/check-large-files.mjs",
     "noes": "node tools/check-owner-noes.mjs",

@@ -914,6 +914,9 @@ importers:
       '@payroll/marketing':
         specifier: workspace:*
         version: link:../marketing
+      '@payroll/marketing-intake-reader':
+        specifier: workspace:*
+        version: link:../intake-reader
       '@payroll/marketing-pilot':
         specifier: workspace:*
         version: link:../pilot
