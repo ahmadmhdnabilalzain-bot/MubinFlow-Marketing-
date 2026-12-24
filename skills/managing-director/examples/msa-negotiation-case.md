@@ -4,8 +4,8 @@ Context: Al Noor Medical Group (fictional, three clinics in Dubai and
 Sharjah) sends its standard supplier agreement for a 12-month social,
 content and lead-form package. Agreed scope from the `proposal`: 20
 posts and 4 films each period, lead forms into the clinics' CRM, a report
-each period. Costing sheet AED 6,420 per period, price AED 32,100 per
-period,
+each period. Costing sheet AED 6,420 per period; price AED 32,100
+per period (invented: the owner sets it, never cost times a number);
 no VAT charged. Signed on 14 December 2026, after 1 June 2026, so the new
 civil law applies [S5800][S5801].
 
@@ -17,8 +17,8 @@ civil law applies [S5800][S5801].
   assignment on payment, moral rights to the extent allowed [S5813].
 - **7 unlimited liability and indemnity**: decline; cap at 12 months,
   data cap.
-- **8.3 termination for convenience on 30 days**: decline; fixed
-  fixed term of 12 months.
+- **8.3 termination for convenience on 30 days**: decline; a fixed
+  term of 12 months.
 - **9 audit on site** (clinic's team in the agency's systems): redraft;
   yearly questionnaire and a controls report.
 - **11 exclusivity for medical aesthetics** (no rival in Dubai):

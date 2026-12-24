@@ -20,14 +20,14 @@ dated; no promise of a tax outcome; client names confidential.
 
 ## Approach
 Moves: 1. Fix the lead definition and tracking (measure: leads counted).
-2. Email the 1,900 contacts a dated, reviewed tax-update series
-(measure: calls booked from email). 3. Run LinkedIn lead-generation ads
-to finance managers and founders above the turnover line (measure: cost
-per qualified lead). 4. Turn Hessa's monthly posts into a reviewed
-twice-weekly series (measure: inbound calls). 5. Publish two anonymised
-case notes with consent (measure: calls citing them).
-Why this: the sector has few buyers and search keywords are costly, so
-a search test in month three decides whether to add it.
+2. The client emails its 1,900 contacts a dated tax update itself (not sold
+   by us) (measure: calls booked from email). 3. Run LinkedIn
+   lead-generation ads to finance managers and founders above the turnover
+   line (measure: cost per qualified lead). 4. Turn Hessa's monthly posts
+   into a reviewed twice-weekly series (measure: inbound calls). 5. Publish
+   two anonymised case notes with consent (measure: calls citing them). Why
+   this: the sector has few buyers and search keywords are costly, so a
+   search test in month three decides whether to add it.
 
 ## Scope of work
 Deliverables:

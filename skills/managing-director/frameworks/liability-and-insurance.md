@@ -2,7 +2,7 @@
 
 Verified: 2026-12-13. Read when a client asks for unlimited liability,
 an indemnity, a penalty for delay, proof of insurance, or "what
-happens if your AI gets it wrong". The agency's its own fixed price
+happens if your AI gets it wrong". The agency's fixed price
 (4ch) carries no risk premium, so the limit and the checks, not a
 higher price, are the protection.
 
@@ -103,8 +103,8 @@ hold. Tie the cap to fees, and to cover only if cover is held.
   whether contractual liability beyond the law is covered; cyber
   cover for a processor's breach; sub-limits for regulatory fines;
   whether the insurer needs the client contracts' caps.
-- **Purchase**: a policy spends money and is bought by the agency's
-  operator outside these packs. The managing director states the
+- **Purchase**: a policy is a new paid service, so it needs the owner's
+  approval. The managing director states the
   cover to ask for, records the gap in the [risk register](
   risk-register.md), and answers every buyer's questionnaire truthfully
   ("no policy held" is an acceptable answer; a false "yes" is not).
@@ -127,8 +127,8 @@ hold. Tie the cap to fees, and to cover only if cover is held.
   nearest alternative: a higher cap.
 
 Worked case: Bayt Al Ward Interiors (fictional) asks for unlimited
-liability on a AED 11,000 per period social package. Twelve months'
-fees are AED 132,000. Counter: cap 132,000, consequential loss waived,
+liability on a AED 8,000 per period social package. Twelve months'
+fees are AED 96,000. Counter: cap 96,000, consequential loss waived,
 carve-out for fraud and gross fault, replace-or-remove in 2 working
 days for a claimed infringement, and a clause that the client confirms
 every claim about its products.
