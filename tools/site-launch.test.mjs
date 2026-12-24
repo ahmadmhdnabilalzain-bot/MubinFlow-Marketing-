@@ -30,8 +30,10 @@ test('staging comes first, live only after that build is approved', () => {
   assert.strictEqual(launchDue(order(staged), env), null);
   assert.strictEqual(launchDue(order({ ...staged,
     approved: { stamp: '0|old|t0' } }), env), null);
-  assert.strictEqual(launchDue(order({ ...staged,
-    approved: { stamp: STAMP } }), env), 'site-live');
+  const yes = { approved: { stamp: STAMP, at: 't2' } };
+  assert.strictEqual(launchDue(order({ ...staged, ...yes }), env), null);
+  assert.strictEqual(launchDue(order({ ...staged, ...yes, ownSite: true,
+    orderId: 'mubinflow-ae-site' }), env), 'site-live');
 });
 
 test('a build taken down by hand is not put up again', () => {

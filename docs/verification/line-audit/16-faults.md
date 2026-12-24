@@ -98,3 +98,11 @@ Line numbers are those of the text as read.
   line 17. Said: set 14 months now.
   Now: once the plan is approved.
   Why: same rule.
+
+## gates-reach single-line mends
+
+- skills/business-kit-designer/library/f2/najma-print-spec.md
+- skills/business-kit-designer/library/f2/specify-the-print-job.md
+- skills/client-onboarding/frameworks/platform-access-models.md
+- skills/client-onboarding/frameworks/scope-and-rounds.md
+- skills/client-onboarding/frameworks/setup-domain-email.md

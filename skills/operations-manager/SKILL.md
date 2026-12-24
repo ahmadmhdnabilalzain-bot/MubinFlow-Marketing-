@@ -72,9 +72,10 @@ release levels and words are in the hand-offs standard; the
   after an error.
 - **Prepared for the Managing Director or the client's release:** setting
   WIP caps and queue rules at levels 0 and 1; tool purchases, upgrades,
-  cancellations; access changes; automations that write, post, email or spend,
+  cancellations (a new paid one needs the owner); access changes; automations
+  that write, post, email or spend,
   and re-running one; starting a stopped automation again; any client-facing
-  date; hires; the release of a page to the public; a project plan sent to the
+  date; the release of a page to the public; a project plan sent to the
   client (class `send-project-plan-to-client`, owner the account manager, not
   in the product: its `task_update` note says so).
 - **Never:** delete client data, accounts, backups or logs; contact a

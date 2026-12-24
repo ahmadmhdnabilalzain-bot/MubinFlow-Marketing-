@@ -16,9 +16,9 @@ Properties:
 
 - `values` (text, required): One line of numbers for each step, in the order
   of labels; numbers split by commas, steps by semicolons.
-- `labels` (list of text {text, lang}, 1 or 2, required): One name for each
+- `labels` (list of text {text, lang}, 2 or more, required): One name for each
   row (2 or more), same language.
-- `stepLabels` (list of text {text, lang}, 1 or 2, required): One title for
+- `stepLabels` (list of text {text, lang}, 2 or more, required): One title for
   each step, such as a week.
 - `max` (number, 0.0001 to 1000000000, optional): Top of the one scale; the
   largest value in the data when left out. Never below the data.

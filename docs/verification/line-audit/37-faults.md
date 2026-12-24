@@ -272,3 +272,21 @@ One line a fault: file, line after mending, said, now, why.
 - `skills/project-manager/playbooks/supplier-booking.md`:
   Step 6 sent spend above the limit to the owner. Now the managing director
   (4gi).
+  line 9: offered booking a freelancer though we hire nobody; freelancer
+  taken out
+- `skills/project-manager/playbooks/supplier-booking.md`:
+  line 15: the managing director settled any spend above the limit, and line
+  66 said the owner; now one rule
+## gates-reach single-line mends
+
+- skills/project-manager/frameworks/critical-path-and-buffers.md
+- skills/project-manager/library/g10/index.md
+- skills/project-manager/library/g10/lead-times-uae.md
+- skills/project-manager/library/g10/schedule-risk-simulation.md
+- skills/project-manager/library/worked-examples/alain-launch-independence.md
+skills/project-manager/library/worked-examples/sharjah-furniture-earned-value.md
+- skills/project-manager/playbooks/change-control.md
+- skills/project-manager/playbooks/estimate-and-schedule.md
+- skills/project-manager/templates/service-plan.md
+- skills/quality-reviewer/SKILL.md
+- skills/quality-reviewer/checklists/creator-piece.md

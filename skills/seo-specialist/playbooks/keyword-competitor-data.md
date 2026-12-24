@@ -36,8 +36,8 @@ competitors named by the client, the budget for paid data calls.
 ## 2. Search Console as the truth for the client's own queries
 
 - Decision rule: for a site with traffic, its own queries beat any
-  estimate. Pull queries by page with the API ([settings](search-console-
-settings.md)).
+  estimate. Pull queries by page with the API ([settings](
+search-console-settings.md)).
 - Default: 16 months, UAE, group near-duplicate spellings.
 - Trap: using anonymised totals as if each query were listed [S19].
 

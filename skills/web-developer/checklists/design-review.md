@@ -89,10 +89,10 @@ the page unscored, so build to them:
       measurement beside it. This file carries no copy of the items.
 - [ ] The reviewer opened the closest atlas reference at the same
       viewport and judged the work beside it (I3).
-- [ ] Eight-width pictures in each order language: zero sideways scroll,
-      no clipped text, headline and action in the first paint with
-      the scene and film blocked ([eight widths](
-      ../playbooks/eight-widths.md)).
+- [ ] Pictures at every width of the list (320, 390, 768, 1024, 1440, 1920 px
+  and a phone held sideways) in each order language: zero sideways scroll, no
+  clipped text, headline and action in the first paint with the scene and film
+  blocked ([every width of the list](../playbooks/eight-widths.md)).
 - [ ] A test lead arrived; Arabic passed the automated checks.
 
 ## Bends (each needs its reason on file)

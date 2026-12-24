@@ -1,0 +1,54 @@
+// Review of W-GATES-REACH: a page check that fails must stop the piece,
+// a file nobody read must not read as a pass, and another search
+// network is not held to Google's rules.
+import { mkdtempSync, writeFileSync } from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import { describe, expect, it } from "vitest";
+import {
+  marketingPackGateCheck, marketingRunPackGates, marketingRunSiteGates,
+} from "../../../src/marketing/services/toolhost-pack-gates";
+import { readBuilt } from "../../../../site-workspace/src/built-files";
+
+type Check = typeof marketingPackGateCheck;
+// Only the fields the check reads are stood in for, hence the casts.
+const env = (files: { path: string; content: string }[]) => ({
+  run: { client: "c", task: { id: "t" } },
+  opts: { workspace: { builtFiles: async () => files } },
+}) as unknown as Parameters<Check>[0];
+const submit = { document: { envelope: { artifact: "landing-page-build" },
+  body: {} } } as unknown as Parameters<Check>[2];
+const tx = {} as Parameters<Check>[1];
+
+describe("review: the page checks hold at submit", () => {
+  it("refuses a build whose pages fail", async () => {
+    const no = await marketingPackGateCheck(env([{ path: "index.html",
+      content: "<html><body></body></html>" }]), tx, submit);
+    expect(JSON.stringify(no)).toMatch(/Content-Security-Policy/);
+  });
+  it("says nothing where the task built nothing", async () => {
+    expect(await marketingPackGateCheck(env([]), tx, submit)).toBeNull();
+  });
+});
+
+describe("review: a file too big to read is not a pass", () => {
+  it("is refused by name", async () => {
+    const dist = mkdtempSync(path.join(os.tmpdir(), "dist-"));
+    writeFileSync(path.join(dist, "big.html"), "x".repeat(3 * 1024 * 1024));
+    const r = await marketingRunSiteGates(readBuilt(dist));
+    expect(r.faults.join()).toMatch(/big\.html: over 2 MB, not checked/);
+  });
+});
+
+describe("review: Google's rules are for Google", () => {
+  it("another search network is not refused by them", async () => {
+    for (const platform of ["Apple Search Ads", "Microsoft Search Ads"]) {
+      const r = await marketingRunPackGates("campaign-build", {
+        account: { platform }, campaigns: { campaigns: [{ name: "c",
+          bidStrategy: "Manual", dailyBudget: "300.00" }] },
+        targeting: { keywords: [{ matchTypes: ["broad"] }], negatives: [] },
+        ads: { ads: [] } });
+      expect(r.faults, platform).toEqual([]);
+    }
+  });
+});

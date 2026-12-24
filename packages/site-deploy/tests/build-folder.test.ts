@@ -10,7 +10,8 @@ import {
   type Resolver,
 } from "../src";
 import type { GoLiveInput, PreLaunch } from "../src/golive";
-import { file, hostRef, on, opts, reply, scripted, vercelHost,
+import {
+  file, hostRef, on, opts, reply, scripted, vercelHost, OWN,
 } from "./kit";
 
 const pass: PreLaunch = Object.fromEntries(PRE_LAUNCH.map((c) =>
@@ -27,6 +28,7 @@ const input = (build?: { root: string; name: string }): GoLiveInput => ({
     liveRef: "dpl_old", rehearsal: { state: "platform-rollback" } },
   release: { classId: "publish-page-or-site-change", by: "client-owner",
     at: "t", planHash: fingerprintOf(files, null) },
+  own: OWN,
   preLaunch: pass, stagingProved: true,
   now: Date.parse("2026-12-12T21:00:00Z"),
   smoke: { base: "https://demobakery.example", pages: ["/"],

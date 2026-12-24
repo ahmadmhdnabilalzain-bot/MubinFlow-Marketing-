@@ -5,33 +5,31 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-68 commits touched the pool's map, scope, cards or door in the last day:
-- Brief for the second half of the red list; refresh generated files
+86 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after the merge
 - Refresh generated files
-- Join unit 43 and the platforms lane; refresh generated files
-- Join the sweep of the leftovers; refresh generated files [skip ci]
-- Handover, lead notes and chat record, 03:30Z; refresh generated files [skip
-  ci]
-- Clear the hosting, waiting and matrix checks
-- Join the record mends and the noes; refresh generated files
-- Only social previews approve by silence; allow a later re-read date
-- Join unit 4, the mend road, the review of the noes and the record mends;
-  refresh generated files
-- Record the joined pool files
-- Batch road records every file the check names; split long paths
-- Record every audited pool file in the change record (batch road)
+- Join the Muse Video 2 guide and the title kit
+- Refresh generated files; one card per rule
+- Refresh generated files; handover
+- Two rule cards keep every clause in short lines
+- Mend two links of the packs; a worker refreshes the row of what it edits
+- Record the edited files as ingested; refresh generated files
+- Handover rewritten whole; join the night's reviews
+- Mend the red list: cards, product screens, limits, types, stand-ins
+- Ledger entries: rows for the rules a later entry replaced
+- Briefs for the rest of the language work; refresh generated files
 
-Ingest journal: 161 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 170 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-2103 sources, 12675 KB.
+2104 sources, 12692 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 26 | 200 KB |
-| craft | 964 | 6538 KB |
+| rules | 27 | 207 KB |
+| craft | 964 | 6548 KB |
 | taste | 41 | 131 KB |
 | studies | 836 | 4516 KB |
 | review-bar | 215 | 1147 KB |
@@ -46,7 +44,7 @@ Ingest journal: 161 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1795 sources (10639 KB) are common to every service and copied into this one;
+1796 sources (10655 KB) are common to every service and copied into this one;
 213 (1344 KB) are shared with some services; 95 (707 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
@@ -57,21 +55,21 @@ own.
 
 ## How an agent uses it
 
-The door: every call of the service carries 29 rule and order-step files
+The door: every call of the service carries 30 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 172 cards of 112 owner rules (16580 characters) bind this service;
+Rule cards: 172 cards of 112 owner rules (16540 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 299 KB | 76445 |
-| review | 207 KB | 53005 |
-| plan | 175 KB | 44867 |
-| study | 283 KB | 72482 |
-| all | 173 KB | 44182 |
+| make | 305 KB | 78174 |
+| review | 214 KB | 54743 |
+| plan | 182 KB | 46605 |
+| study | 290 KB | 74220 |
+| all | 179 KB | 45920 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -102,10 +100,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 272699 | 68175 |
+| stable door prefix (cached) | 279638 | 69910 |
 | pack list after it | 462 | 116 |
 
-By size, 90.9 per cent of a call is the stable prefix, which a warm call reads
+By size, 91.1 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

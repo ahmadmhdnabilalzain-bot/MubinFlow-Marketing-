@@ -139,3 +139,13 @@
 - `skills/marketing-strategist/examples/launch-uncertain-date-marjan-dunes.md`
   line 58: said all three completion dates are in Ramadan; 7 February is the day
   before it
+
+## gates-reach single-line mends
+
+- skills/marketing-analyst/playbooks/measurement-method.md
+- skills/marketing-strategist/examples/calendar-shift-nujum-tutoring.md
+- skills/marketing-strategist/examples/forecast-gates-tamr-meal-box.md
+- skills/marketing-strategist/examples/odds-and-reach-badiya-tours.md
+- skills/marketing-strategist/examples/replan-lamsa-pilates.md
+- skills/marketing-strategist/examples/test-sums-safar-luggage.md
+- skills/marketing-strategist/frameworks/decide-under-uncertainty.md

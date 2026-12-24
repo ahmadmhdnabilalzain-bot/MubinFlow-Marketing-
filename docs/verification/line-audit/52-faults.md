@@ -409,3 +409,6 @@
 - evals/copywriter/rubric-stretch.md line 103. Said: talent brief with an
   Emirati or Gulf accent. Now: Emirati only as the client's own file. Why: no
   voice actor is hired; no generated Emirati voice in an ad.
+- `evals/costing-analyst/scenarios.md`:
+  packages of 9 and 17 posts read as ours; a line now says they illustrate
+  the method and we sell 16 or 30 pieces

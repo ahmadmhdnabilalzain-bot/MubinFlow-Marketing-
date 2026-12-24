@@ -13,8 +13,8 @@ layer: whether to enter, on what terms, and what to tell the client.
 ## What a senior does and refuses
 
 - Chooses sectors from the win list, margin and the team's proof, not
-  from market size ([positioning](../playbooks/positioning-and-
-  catalogue.md)).
+  from market size ([positioning](
+  ../playbooks/positioning-and-catalogue.md)).
 - Enters a regulated sector only with the `compliance` pack's automated checks
   and a written
   stop rule; the client confirms licence facts.

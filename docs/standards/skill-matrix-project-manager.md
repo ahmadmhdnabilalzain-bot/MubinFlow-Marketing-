@@ -133,8 +133,8 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 - Backed by: skills/project-manager/playbooks/change-control.md,
   skills/project-manager/frameworks/risk-register.md,
   packages/engine/tests/marketing/proposal.test.ts
-- Gap: sums proven; no live change run. `marketingChangeOrderPrice`
-  is reached by no service or tool, only by tests.
+- Gap: sums proven; no live change run. There are no change orders
+  (4qy): extra work is a new order.
 
 ### PM06. Client input chasing
 

@@ -129,9 +129,9 @@ desktop and 261 KB phone.
 
 ## Test
 
-Capture two states with `site_look`: pointer swept across for 70
-ticks, and rest. Check eight widths with `site_check`. Real GPU timing
-not measured.
+Capture two states with `site_look`: pointer swept across for 70 ticks, and
+rest. Check every width of the list (320, 390, 768, 1024, 1440, 1920 px and a
+phone held sideways) with `site_check`. Real GPU timing not measured.
 
 ## Failure it prevents
 

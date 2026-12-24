@@ -26,6 +26,12 @@ export const MARKETING_FIXED_PRICES = {
 } as const;
 export type MarketingFixedItem = keyof typeof MARKETING_FIXED_PRICES;
 
+/** Whether the item's price is held until its cost is measured (4ro):
+ * a live order is never shown it and never pays it. Only the two
+ * content packages are told. Mirrors `held` in org/prices.json. */
+export const marketingPriceHeld = (item: string): boolean =>
+  item in MARKETING_FIXED_PRICES && !item.startsWith("social-package-");
+
 /** Services the agency does not sell (4ho, 4hq). */
 export const MARKETING_NOT_OFFERED = [
   "email-marketing", "whatsapp-marketing",

@@ -3,7 +3,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { problem, unfenced } from './util.mjs';
 
-const LINK = /\[[^\]]*\]\(\s*([^)\s]*)(?:\s+"[^"]*")?\)/g;
+// The target is everything up to ")" less a title: a path broken by a
+// line end keeps its space, so it is reported as missing.
+const LINK = /\[[^\]]*\]\(\s*([^)]*?)(?:\s+"[^"]*")?\s*\)/g;
 
 /** The whole text is searched, so a link whose label or target wraps
  * onto the next line is checked too; `n` is the line it starts on. */

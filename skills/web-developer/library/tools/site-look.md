@@ -17,8 +17,8 @@ to nothing, sends no form and keeps no cookie.
   that is not your work. A social platform's page only where the
   client gave the link. Private and local addresses are refused.
 - `view`: `desktop` or `mobile`. Required.
-- `widths`: optional, any of 320, 375, 414, 768, 1024, 1280, 1440,
-  1920. Each gives one more picture of the top of the page and says
+- `widths`: optional, any of 320, 390, 768, 844 (a phone held sideways), 1024,
+  1440, 1920. Each gives one more picture of the top of the page and says
   whether the page scrolls sideways there (`overflowX`).
 
 ## Limits

@@ -39,13 +39,13 @@ describe("choosing", () => {
     expect(pick({ seconds: 5, roles: ["first-frame"] })).toBe("happy_wan");
     expect(pick({ seconds: 5, roles: ["last-frame"] })).toBe("happy_wan");
   });
-  it("takes Happy Wan for 1080p, by the short edge", () => {
-    expect(pick({ seconds: 5, width: 1080, height: 1920, roles: [] }))
-      .toBe("happy_wan");
-    expect(pick({ seconds: 5, width: 1920, height: 1080, roles: [] }))
-      .toBe("happy_wan");
-    expect(pick({ seconds: 5, width: 1280, height: 720, roles: [] }))
-      .toBe("muse_video_2_0");
+  // a 1080p ask never picks Happy Wan: the shot picks, the export resizes
+  it("keeps Muse for a 1080p ask and says it is resized at export", () => {
+    for (const [width, height] of [[1080, 1920], [1920, 1080]] as const) {
+      const c: any = chooseVideo({ seconds: 5, width, height, roles: [] });
+      expect(c.model).toBe("muse_video_2_0");
+      expect(c.why).toMatch(/720p and resized to 1080p at the export/);
+    }
   });
   it("takes Happy Wan for more than 30 s, and Muse at exactly 30", () => {
     expect(pick({ seconds: 31, roles: [] })).toBe("happy_wan");
@@ -60,6 +60,16 @@ describe("choosing", () => {
 describe("through the Media form", () => {
   const auto = (ref: string, o: object = {}) => request("video", {
     requestSheet: ref, provider: "fal", model: "auto", ...o });
+  it("makes a 1080p ask on Muse at 720p", async () => {
+    const s = falQueue("video");
+    const r = await rig({ http: s.http });
+    const ref = await sheet(r, { kind: "video", prompt: "a baker" });
+    const g: any = await r.media.generate(CLIENT, auto(ref,
+      { asked: { lengthSeconds: 5, width: 1080, height: 1920 } }));
+    expect(g.ok).toBe(true);
+    expect(s.seen[0]!.url).toContain("muse-video-2");
+    expect(JSON.stringify(s.seen[0]!.body)).not.toMatch(/1080p/);
+  });
   it("routes 'auto' to Muse and prices it on fal: USD 0.08 a second",
     async () => {
       const s = falQueue("video");
@@ -73,15 +83,14 @@ describe("through the Media form", () => {
       expect(s.seen[0]!.url).toBe("https://queue.fal.run/meta/"
         + "muse-video-2/text-to-video");
     });
-  it("routes 'auto' with a 1080p ask to Happy Wan and prices it",
-    async () => {
-      const r = await rig();
-      const ref = await sheet(r, { kind: "video", prompt: "a baker" });
-      const e: any = await r.media.estimate(CLIENT, auto(ref, { asked: {
-        width: 1080, height: 1920, lengthSeconds: 5, format: "mp4" } }));
-      // 5 s at USD 0.20 a second.
-      expect(e).toEqual({ ok: true, estimate: 1_000_000 });
-    });
+  it("prices a 1080p ask as Muse at 720p", async () => {
+    const r = await rig();
+    const ref = await sheet(r, { kind: "video", prompt: "a baker" });
+    const e: any = await r.media.estimate(CLIENT, auto(ref, { asked: {
+      width: 1080, height: 1920, lengthSeconds: 5, format: "mp4" } }));
+    // 5 s at USD 0.08 a second.
+    expect(e).toEqual({ ok: true, estimate: 400_000 });
+  });
   it("refuses a model off the list, however it is named", async () => {
     const r = await rig();
     const ref = await sheet(r, { kind: "video", prompt: "a baker" });

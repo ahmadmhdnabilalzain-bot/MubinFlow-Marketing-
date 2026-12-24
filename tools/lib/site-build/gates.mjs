@@ -3,6 +3,8 @@
 // budget (LEDGER 4tc) on a phone width. Free: no model.
 import { PHONE, SIDEWAYS, SITE_WIDTHS, someWidths }
   from '../../../packages/contract/src/site-widths.mjs';
+import { sideways }
+  from '../../../packages/contract/src/site-overflow.mjs';
 import { all } from '../site-all.mjs';
 import { launchQa } from '../site-qa.mjs';
 import { serve } from '../site-qa-serve.mjs';
@@ -25,24 +27,24 @@ e.value}).observe({type:'layout-shift',buffered:true})}catch(e){}`;
 
 /** How far the page scrolls sideways, and the innermost elements that
  * reach past its edge: a fault that names its cause can be mended. */
-async function overflowOf(page, width) {
-  await page.setViewportSize({ width, height: 900 });
+async function overflowOf(page, width, height = 900) {
+  await page.setViewportSize({ width, height });
   await page.waitForTimeout(80);
-  return page.evaluate(() => {
+  const { by: over } = await page.evaluate(sideways, width);
+  return page.evaluate(({ over, width }) => {
     const root = document.documentElement;
-    const over = root.scrollWidth - root.clientWidth;
     if (over <= 1) return { over, by: [] };
     const rtl = getComputedStyle(root).direction === 'rtl';
     const past = [...document.querySelectorAll('body *')].filter((e) => {
       const b = e.getBoundingClientRect();
       return b.width && (rtl ? b.left < -1 - scrollX
-        : b.right > root.clientWidth + 1 - scrollX);
+        : b.right > width + 1 - scrollX);
     });
     const inner = past.filter((e) => !past.some((x) => x !== e
       && e.contains(x)));
     return { over, by: inner.slice(0, 3).map((e) =>
       `${e.localName}.${e.getAttribute('class') ?? ''}`) };
-  });
+  }, { over, width });
 }
 
 async function readPage(browser, url, known) {
@@ -72,6 +74,9 @@ async function readPage(browser, url, known) {
         faults.push(...small.map((s) => `${w} px: ${s}`));
       }
     }
+    const side = await overflowOf(page, SIDEWAYS.width, SIDEWAYS.height);
+    if (side.over > 1) faults.push(`sideways phone: scrolls sideways by ${
+      side.over} px (${side.by.join(', ')})`);
     const screens = await pageScreens(page, known);
     return { lab, faults: [...faults, ...screens.faults], ids: screens.ids };
   } finally { await ctx.close(); }

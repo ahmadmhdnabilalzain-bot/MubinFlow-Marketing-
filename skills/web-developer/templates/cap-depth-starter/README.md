@@ -13,7 +13,8 @@ Seed it with `site_workspace` (act `seed`), then:
 2. Replace the headline and sentence in `index.html` with the
    client's own words. The sample plates are neutral desert renders.
 3. `site_workspace` install, then build and preview, then check with
-   `site_check` (eight widths) and look with `site_look`.
+   `site_check` (every width of the list: 320, 390, 768, 1024, 1440, 1920 px and
+   a phone held sideways) and look with `site_look`.
 
 Phone: scroll only, no focus blur, smaller textures. Reduced motion:
 flat plates, no canvas.

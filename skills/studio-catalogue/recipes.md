@@ -145,7 +145,7 @@ Languages: en and ar.
 
 Properties:
 
-- `items` (list of text {text, lang}, 1 or 2, required): The facts, one
+- `items` (list of text {text, lang}, 1 to 4, required): The facts, one
   language each (1 to 4).
 - `y` (number, 0 to 1, default 0.45): Vertical centre in the safe zone, 0 to
   1.

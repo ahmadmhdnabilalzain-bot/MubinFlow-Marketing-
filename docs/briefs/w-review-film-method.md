@@ -2,6 +2,8 @@
 
 ROLE: WORKER
 
+Read `docs/briefs/attachments/lean-rules.md` first and follow it.
+
 Follow `docs/briefs/w-review.md`. Subject: `claude/w-film-method`
 (ac13b5251 or later), brief `docs/briefs/w-film-method.md`. Report branch:
 `claude/w-review-film-method`.

@@ -838,3 +838,8 @@ joined across line breaks and cut short where long.
   Said: religion question or complaint gets an English line. Now: gets the
   approved Arabic holding line. Why: the file it cites forbids an English-only
   line.
+## gates-reach single-line mends
+
+- skills/community-manager/library/j5/code-and-report-comments.md
+- skills/community-manager/library/j5/comment-coding.md
+- skills/community-manager/playbooks/run-an-advocate-programme.md

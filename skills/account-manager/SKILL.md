@@ -90,8 +90,8 @@ Open the file the client's words point to, and read it to its end:
   client, in the app's inbox, a routine update, a report cover note, a reply to
   feedback, a `request-routing`, a presentation, a signed strategy or content
   plan, and a reminder or invitation from a template. Showing is not a release,
-  is allowed at every level, adds no message ([shown](frameworks/
-  shown-document.md)); only you write to the client.
+  is allowed at every level, adds no message ([shown](
+  frameworks/shown-document.md)); only you write to the client.
 - Inside a standing release: none. Released by the client (LEDGER 4a),
   never automatic: a change of date or scope; an offer or claim.
 - Never: legal terms; any price but the two social packages (AED 5,000 and
