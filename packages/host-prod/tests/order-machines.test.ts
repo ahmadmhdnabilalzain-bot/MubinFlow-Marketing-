@@ -10,11 +10,11 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { workRound } from "@payroll/marketing-queue";
 import {
-  hostServices, loadTools, filesIn, machinesOf, orderStarter,
+  loadTools, filesIn, machinesOf, orderStarter,
   type OrderMachine, type RunnerWiring,
 } from "../src";
 import {
-  confirmSocialBrief, openSocialOrder, recordsPorts,
+  recordsPorts,
 } from "@payroll/marketing-worker-service";
 import { pgRecords } from "../src/kv";
 import { logoWiring } from "../src/logo-wiring";
@@ -22,6 +22,7 @@ import { writeSocialForm } from "../src/social-form";
 import { recordSearchStep, startSearchOrder }
   from "@payroll/marketing-worker-service";
 import { CLIENT, freshDb, host } from "./kit";
+import { world } from "./order-world";
 // the pre-make pause (LEDGER 4tr) holds every visual step; no variable
 // lifts it, so a test that makes with fakes opens the gate in code
 import "../../../tools/lib/gate-testkit.mjs";
@@ -30,59 +31,6 @@ import { hashOf, headlineLines }
   from "../../../tools/lib/arabic-headlines.mjs";
 
 const OID = "00000000-0000-4000-8000-0000000000a1";
-const PRICES = path.join(fs.mkdtempSync(path.join(os.tmpdir(), "pr-")),
-  "prices.json");
-fs.writeFileSync(PRICES, JSON.stringify({ website: "2500.00",
-  social: "900.00", search: "1200.00", logo: "600.00" }));
-
-async function world(service: string, wire: (dir: string,
-  tools: NonNullable<Awaited<ReturnType<typeof loadTools>>>) =>
-RunnerWiring) {
-  process.env["MARKETING_PRICES_FILE"] = PRICES;
-  process.env["MARKETING_PAYMENTS"] = "1";
-  const h = await host(await freshDb());
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "om-"));
-  const tools = (await loadTools())!;
-  const wiring = wire(dir, tools);
-  h.useStartOrder(orderStarter(h, await machinesOf(h, wiring, "w")));
-  const s = await hostServices(h).signup();
-  const store = h.ports.store, at = new Date().toISOString();
-  await store.create("operator-own", "client-number", { client:
-    "operator-own", n: 12, owner: CLIENT, at });
-  await store.create(CLIENT, "client-file", { client: CLIENT,
-    number: "C-0012", strict: false, createdAt: at });
-  await store.create(CLIENT, "signup-account", { client: CLIENT,
-    business: "Demo Bakery", email: "o@demo.example",
-    mobile: "+971500000000", createdAt: at });
-  const { giveRecommendation } = await import("../../signup/tests/kit");
-  await giveRecommendation({ host: { ports: { store } } } as never,
-    CLIENT);
-  const c = await s.flow.choose(CLIENT, "standard",
-    { start: "2026-12-20", days: 45 }, service);
-  if (!c.ok) throw new Error(c.message);
-  const { loadFixture } = await import(
-    "../../contract/tests/marketing-fixture");
-  const f = loadFixture("client-brief");
-  const { release: _r, ...base } = f["envelope"] as { release?: unknown };
-  await store.create(CLIENT, "document", { client: CLIENT,
-    jobNumber: c.job, envelope: { ...base, client: CLIENT, version: 1,
-      status: "signed-off", signOff: { by: "account-manager",
-        date: "2026-12-20" }, clientApproval: { name: "Noor",
-        role: "client-owner", date: "2026-12-20", proof: "chat" } },
-    body: f["body"] } as never);
-  const asked = await s.flow.pay(CLIENT, c.order.id,
-    { success: "/ok", cancel: "/no" });
-  expect(asked.ok).toBe(true);
-  const o = (await s.book.order(CLIENT, c.order.id))!;
-  const input = s.pending.get(o.session!)!;
-  const ev = s.callPending({ id: "evt-1", kind: "paid", session: o.session!,
-    client: CLIENT, period: input.period, amount: input.amount,
-    currency: "AED" });
-  const round = () => workRound({ db: h.db, now: h.time.ms, handlers:
-    h.queue.handlers, id: "w", slots: 1, settings: h.queue.settings });
-  return { h, s, ev, round, order: c.order.id, dir };
-}
-
 /** The orders that sign-up does not open yet (only the website is): the
  * unit the verified call-back puts for an order is put here directly;
  * each machine says by its own records whether the order is its. */
