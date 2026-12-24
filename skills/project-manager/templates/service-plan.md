@@ -21,7 +21,7 @@ one figure and counts of pieces.
 - Host type: website plans only (shared, managed WordPress, own server, other)
 
 ## Scope
-- Languages: ar, en or both
+- Languages: those the client chose (5bf)
 - Deliverables: kind, count, note; counts only
 - Rounds sold: 2 on a website or logo, 1 on each social piece
 - Exclusions: what is not sold; no further round; a new piece or route

@@ -345,3 +345,9 @@ Each entry: file, line as read, what it said, what it says now, why.
   test to a person; now a fresh reader agent.
 - `skills/copywriter/playbooks/website-order-copy-run.md` line 93 said the
   reader never reads dialect; now reads one asked for.
+
+## Final sweep
+
+- skills/copywriter/playbooks/website-order-copy-run.md line 15. Said: map line
+  numbers 29, 66, 83, 98, 107. Now: 31, 69, 86, 102, 111. Why: headings had
+  moved.

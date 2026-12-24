@@ -166,3 +166,11 @@
 - `skills/graphic-designer/SKILL.md` line 29 said 46 cards; the index holds 57.
 - `skills/graphic-designer/frameworks/studied-cards.md` line 8 said 46 cards;
   the folder holds 57.
+
+## Final sweep
+
+- skills/film-producer/templates/production-plan.md line 138. Said: a later
+  step is a priced change of scope. Now: no step added; extra work is a new
+  order. Why: 4qy: no change orders.
+- skills/graphic-designer/SKILL.md line 15. Said: title and Role heading run
+  into one line. Now: two headings. Why: broken headings.

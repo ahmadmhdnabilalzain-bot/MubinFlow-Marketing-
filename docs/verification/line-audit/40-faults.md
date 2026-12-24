@@ -532,3 +532,12 @@ One line a fault: file, line after mending, said, now, why.
   ours reads or runs it.
 - skills/social-listening/voice-of-customer-synthesis.md line 17: said: "hand
   reading"; now: "close reading"; why: no person of ours reads.
+
+## Final sweep
+
+- skills/social-media-manager/frameworks/staff-authored-content.md line 43.
+  Said: sentence lacked its noun. Now: "realistic generated media". Why:
+  unreadable.
+- skills/social-media-manager/playbooks/briefing-first-meeting.md line 13.
+  Said: the client is talking to a person. Now: talking to someone. Why: an
+  agent must not claim to be a person.

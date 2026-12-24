@@ -440,3 +440,11 @@ Each entry: file, line as read, what it said, what it says now, why.
   Said: "an smart character". Now: "a smart character". Why: grammar.
 - `skills/costing-analyst/library/m5/quote-validity-and-new-orders.md` lines
   6-7, 57 kept a "client quote" and re-quote text; now none.
+
+## Final sweep
+
+- skills/costing-analyst/SKILL.md line 26. Said: owner signs each proposal.
+  Now: MD signs it off; owner sets price. Why: no person of ours releases
+  (RULINGS).
+- skills/costing-analyst/SKILL.md line 81. Said: owner decides on any proposal.
+  Now: MD signs it off. Why: no person of ours releases.
