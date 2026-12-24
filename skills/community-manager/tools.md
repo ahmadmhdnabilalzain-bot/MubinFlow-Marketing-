@@ -19,8 +19,8 @@ not quoted. Windows and limits are in
   release, or after the client's release of that reply. A replay says so;
   the platform was not called again.
 - `moderate`: hide, delete or report one comment. Block is not an
-  operation of the connector: block by hand in the app after the client's
-  yes, and log it.
+  operation of the connector: the client blocks by hand in the app, and
+  you log it.
 - `handleCallback`: platform call-backs are signed; a bad or stale
   signature is refused. Use call-backs for new comments instead of
   polling where the platform advises it. [S1]

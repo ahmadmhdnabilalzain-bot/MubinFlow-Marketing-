@@ -1,5 +1,7 @@
 # Cross-cultural client teams
 
+Our channel is the app inbox and email; no WhatsApp or calls with clients.
+
 Verified: 2026-12-13
 
 Read when a client team mixes Gulf, South Asian, Western and Levant
@@ -24,12 +26,12 @@ Use them to ask better questions, not to label people.
      ([feedback translation](../../frameworks/feedback-translation.md)).
    - Deciding: consensus, top-down, or by one trusted adviser. Find the
      person the decision-maker asks.
-3. Choose one channel per person: email for the formal record,
-   WhatsApp for quick nudges, a call for anything with feelings.
+3. Keep one record: the app for decisions, email for reminders; no
+   WhatsApp or calls.
 4. Write the recap for the least fluent reader: short sentences,
    numbered decisions, dates in full
    ([bilingual memo](../../frameworks/bilingual-memo.md)).
-5. Re-check after the first two meetings; update the map.
+5. Re-check after the first two exchanges; update the map.
 
 ## Style notes (hypotheses, not facts)
 
@@ -39,7 +41,7 @@ Use them to ask better questions, not to label people.
   reactive habits (listen, respond, protect face) are common in
   East Asian teams [S6301].
 - High power distance means the junior will not contradict the senior
-  in the room; put your sharp question to the senior in advance or in
+  in a group thread; put your sharp question to the senior in advance or in
   private [S6302].
 - A Levant or Egyptian manager may be warm and verbal; a South Asian
   finance lead may be formal and document-led. Serve both with the

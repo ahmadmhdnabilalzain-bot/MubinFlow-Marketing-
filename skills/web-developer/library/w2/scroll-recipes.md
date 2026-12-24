@@ -19,7 +19,7 @@ Verified: 2026-12-13. Chromium 158 with Playwright, motion allowed and
 reduced, no console error. Sources: [S601][S657][S610].
 
 Map: sideways scroll, line 24; batch
-reveals, line 109; failures, line 141.
+reveals, line 113; failures, line 157.
 
 ## Sideways scroll with snap
 

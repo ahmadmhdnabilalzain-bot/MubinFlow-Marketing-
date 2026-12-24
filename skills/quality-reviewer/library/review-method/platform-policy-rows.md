@@ -11,7 +11,7 @@ Tags: [S#] source; [judgment] pack rule; [unverified] not read.
 
 ## What was read and not read
 
-- Read today: the Google Ads policy overview page (four broad areas,
+- Read 2026-12-14: the Google Ads policy overview page (four broad areas,
   enforcement, appeals) [S7507]; the TikTok advertising policies index
   (the page is dated "Last updated: August 2025" and lists 20 policy areas
   (and two Pangle sets) and the resource articles) [S7508].

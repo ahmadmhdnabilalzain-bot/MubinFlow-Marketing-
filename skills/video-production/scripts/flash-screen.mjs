@@ -4,8 +4,8 @@
 // it into approximate relative luminance, counts changes of 0.10 or more
 // where the darker frame is below 0.80, and reports the worst count of
 // flashes (a pair of opposing changes) in any one second. A screen, not a
-// certification: a person with a proper tool checks any film that is
-// flagged or that shows fast flashing, strobes or saturated red.
+// certification: a film that is flagged, or shows fast flashing, strobes
+// or saturated red, is remade without them and screened again.
 import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 

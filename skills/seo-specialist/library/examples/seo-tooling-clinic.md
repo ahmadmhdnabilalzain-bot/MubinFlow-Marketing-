@@ -46,7 +46,7 @@ Verified: 2026-12-13
 The clinic's new site may hide its booking pages from Google. We set
 up the free Google reports properly, crawl the site as Google sees
 it, and check speed on the four page types. We change nothing on the
-live site until the managing director signs off.
+live site until the client releases it.
 
 ## Settings read again, 2026-12-14
 

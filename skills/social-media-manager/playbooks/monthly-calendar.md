@@ -65,7 +65,10 @@ approved offers and events, `copy-deliverable` and
    slot has a day and time with the reason in the header.
 9. Mark dependencies: copy due, visual due, client approval of
    claims, permit; each with a date five working days before
-   publication. [judgment]
+   publication [judgment]. The first publishing day is at least 5 UAE
+   working days after payment (4xb). The client has 2 UAE working days
+   on each video script before the video is made (4xa): place no video
+   before that deadline plus making and content review.
 10. Add two reserve posts and a safe-stop note. Done when the client
    has approved the reserve posts.
 11. Run the [calendar review checklist](../checklists/calendar-review.md)
@@ -163,7 +166,7 @@ targets with their basis, never as a promise.
 ## Quality gate
 
 Calendar review checklist all pass; no unsigned claim; every Arabic
-post (only where the brief asks Arabic) has a caption that passed the
+post (only where the client chose Arabic) has a caption that passed the
 Arabic gate.
 
 ## Failure modes

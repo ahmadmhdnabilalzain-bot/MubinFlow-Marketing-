@@ -17,14 +17,25 @@ test('contrast: gold on white fails text, order does not matter', () => {
   assert.throws(() => contrast('#fff', '#000'));
 });
 
-test('letter: 4 mm per metre, and a different factor', () => {
-  assert.equal(letter(10).heightMm, 40);
-  assert.equal(letter(10, 2.8).heightMm, 28);
+test('letter: 25 mm per 3 m near, 3 mm per metre on a billboard', () => {
+  for (const use of ['shop', 'site', 'vehicle']) {
+    assert.equal(letter(3, { use }).heightMm, 25);
+  }
+  assert.equal(letter(30, { use: 'billboard' }).heightMm, 90);
+  assert.equal(letter(3).heightMm, 25);
+  assert.equal(letter(10, { mmPerM: 2.8 }).heightMm, 28);
+});
+
+test('letter: Arabic is a fifth larger', () => {
+  assert.equal(letter(3, { arabic: true }).heightMm, 30);
+  assert.equal(run(['letter', '30', '--use', 'billboard', '--arabic'])
+    .heightMm, 108);
 });
 
 test('letter: zero or negative distance is refused', () => {
   assert.throws(() => letter(0));
-  assert.throws(() => letter(5, -1));
+  assert.throws(() => letter(5, { mmPerM: -1 }));
+  assert.throws(() => letter(5, { use: 'poster' }));
 });
 
 test('glance: 50 km/h for 3 s is 41.7 m, a standstill is 0', () => {

@@ -1,5 +1,9 @@
 # Checks: vendors, coaching and craft standard
 
+> Advice only: shoots, talent and creators are not a service we sell
+> until talent registers (4wc). Use this to advise the client; a paid
+> trial is the client's spend or needs the owner.
+
 Use before a vendor starts, at each gate, and before any case is
 written. Each line is pass or fail; a fail is named in the note.
 

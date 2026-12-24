@@ -5,8 +5,8 @@
 // first picture and no end frame; Happy Wan from 2 up to 45 s, 1080p).
 // Muse takes every other job because it is the cheaper per second
 // (fal's pages, read 2026-12-18: Muse USD 0.08 a second; Happy Wan USD
-// 0.10 at 720p and 0.20 at 1080p). Pictures are Nano Banana 3 only, so
-// no choice is made.
+// 0.10 at 720p and 0.20 at 1080p). Pictures are chosen by kind in
+// gen-models.ts, not here.
 import { chooseForShot, type ShotNeedIn, type SwapRecord }
   from "./catalogue-switch";
 

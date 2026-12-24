@@ -11,7 +11,7 @@
 - Release: `account-manager`, 2027-06-09, level 0
 
 ## Choice
-- Motion: animated
+- Motion: film
 - Job: client
 - Decided by: Dr Najma, client
 - Date: 2027-06-08
@@ -25,5 +25,5 @@
 | To | What they do next | By |
 |----|-------------------|----|
 | `web-developer` | plans the build for the choice | - |
-| `creative-director` | makes the motion if 3D or animated | - |
+| `creative-director` | makes the film or made 3D | - |
 | `graphic-designer` | keeps the design to the choice | - |

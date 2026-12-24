@@ -12,7 +12,7 @@ link)
 Figures are invented for teaching (a fictional client), not
 benchmarks. Method: [build playbook](../../playbooks/meta-campaign-build.md).
 
-The client in this case chose Arabic and English (5bf).
+The client chose Arabic and English for this order (5bf).
 
 ## Every setting chosen
 

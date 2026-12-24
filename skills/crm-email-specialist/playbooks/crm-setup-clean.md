@@ -37,10 +37,10 @@ Inputs: current lists, sales process, forms, access, `access-checklist`
    amount, contacts with no owner, bounced emails.
 8. Train users: a one-page guide and a 30-minute session; owners log
    activity in the CRM, not in WhatsApp threads alone.
-9. Plan data residency: the Zoho UAE data centre exists (Dubai
-   primary) [S33]; check that the CRM region and the API domain match
-   (Zoho uses a `location` value from authorisation for its domain)
-   [S53]. Done when the region is written in the data map.
+9. Plan data residency: Zoho has UAE data centres [S33], but no page
+   read says CRM runs there; promise no residency until Zoho confirms in
+   writing ([Zoho](../library/g6/zoho-reference.md)). The API domain must
+   match the account's data centre [S53]. Done when the data map says it.
 
 ## Decision points
 

@@ -23,7 +23,7 @@ reviews on the store, marketplaces and Google.
 Google's product ratings page still says an aggregator or direct feed
 can supply product reviews, with at least 50 product reviews collected
 before signing up. The Amazon.ae community-guideline page returned
-no text today, so the compensation rule stands as read on 2026-12-06
+no text that day, so the compensation rule stands as read on 2026-12-06
 and should be re-read before a client brief.
 
 ## Collect
@@ -49,17 +49,17 @@ and should be re-read before a client brief.
 
 ## Respond
 
-- Reply to every review under 4 stars within two business days, in the
-  language written: acknowledge, name the issue, offer a fix, move to
-  private channel.
+- Draft a reply to every review under 4 stars for the client to
+  release within two business days, in the language written: acknowledge, name
+  the issue, offer a fix, move to private channel.
 - Do not argue in public or reveal personal details.
 - Feed insight back: tag themes (damage, taste, delivery, size) and
   send a monthly summary to the product owner.
 
 ## User content
 
-- Ask permission in writing before reposting a customer photo; credit
-  by first name or handle.
+- Have the client get written permission before reposting a customer photo;
+  credit by first name or handle.
 - Keep a record of consent for each use; remove on request.
 - Buyer videos and paid creators are not sold until talent signs up:
   advice only. A client that runs its own labels them as advertising
@@ -90,10 +90,10 @@ date read before acting.
 ## Choosing
 - High-volume consumables: automatic request at day 5 to 7 with one
   tap rating.
-- High-ticket durable: a personal request after use, by WhatsApp
-  with consent.
-- New product with no reviews: honest sampling with disclosure; not
-  incentives on Amazon.ae.
+- High-ticket durable: the client's own personal request after use,
+  by WhatsApp with consent.
+- New product with no reviews: off the marketplaces, sampling with the
+  gift disclosed; on Amazon.ae no free product for a review.
 - Marketplace seller: follow the marketplace's request tool; not
   your own incentives.
 

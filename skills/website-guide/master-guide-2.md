@@ -98,7 +98,7 @@ you report each G id. Every item binds.
 
 ### G32. Seamless page transitions
 - Do: intercept link clicks so the browser never hard-reloads: client
-  routing (Next.js App Router or an SPA router) with the View
+  routing (an SPA router in the Vite build) with the View
   Transitions API (`document.startViewTransition`, or cross-document
   `@view-transition`); the 3D canvas and any audio sit outside the
   routed content and persist. Move focus to the new `h1`, update the
@@ -117,8 +117,9 @@ you report each G id. Every item binds.
   condition, set by script when the custom cursor is live. Never on
   touch or under reduced motion; the native cursor stays on form
   fields and links.
-- Check: read the CSS (no `site_check` id): every `cursor: none` sits
-  inside the media condition; phone picture shows no custom cursor.
+- Check: `site_check` `cursor` (native pointer on touch and reduced
+  motion); read the CSS: every `cursor: none` sits inside the media
+  condition; phone picture shows no custom cursor.
 
 ### G34. Magnetic controls
 - Do: primary buttons and nav links pull toward the pointer inside a
@@ -207,7 +208,7 @@ Guide item: never-list id.
 - No generic SaaS templates: 3-column icon grid L1; centred headline
   with two buttons over a static image L2; alternating rows L3.
 - No default UI styling: default shadows S1; neon purple and blue
-  gradients S2; pure `#000` and `#fff` S7 (new).
+  gradients S2; pure `#fff` S7 (new).
 - No static motion: static scroll M1; lazy `transition: all` fades M7
   (new) and M2; animated layout properties M4.
 

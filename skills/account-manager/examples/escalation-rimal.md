@@ -27,8 +27,8 @@ moving the ads back in-house. Severity: red.
 
 ## Known and unknown
 
-- Known: the `ppc-specialist` changed the link in a late edit; no second person
-  checked; the Account Manager signed off the copy but not the final URLs.
+- Known: the `ppc-specialist` changed the link in a late edit; no second check
+  ran; the Account Manager signed off the copy but not the final URLs.
 - Unknown: whether other ad sets used the same link. Found out by
   `performance-lead` by 2026-11-10 (16:00).
 
@@ -37,7 +37,7 @@ moving the ads back in-house. Severity: red.
 Words: "We found the wrong page on the gift ads since 21:00. They were paused at
 11:40 by the ad owner. We are checking the rest and you will have a written
 recap by 14:00." Said by: `account-manager`. When: 2026-11-10 11:50. Channel:
-phone call to Layla. Written recap: sent 2026-11-10 13:45 by email.
+message in the app. Written recap: sent 2026-11-10 13:45 by email.
 
 ## Options
 
@@ -49,8 +49,8 @@ phone call to Layla. Written recap: sent 2026-11-10 13:45 by email.
   working each morning.
 - c) Fix only, no new check. Cost: none. Risk: high chance of losing the
   account. Effect on the client: feels unheard.
-No credit, refund or free work is offered; the price stays the owner's fixed
-price.
+No credit or refund is offered and the price stays; work lost to our own fault
+is done again at no charge, said in writing.
 
 ## Recommendation
 
@@ -66,7 +66,7 @@ manager`, from 2026-11-11), plus the final-URL check before launch.
 | 2026-11-09 21:00 | Campaign live with the wrong link | Platform report |
 | 2026-11-10 11:20 | Client notices the page | Layla's message |
 | 2026-11-10 11:40 | Ads paused by the ad owner | Platform log |
-| 2026-11-10 11:50 | Call to the client | Call note in ticket |
+| 2026-11-10 11:50 | Message to the client | Message in ticket |
 | 2026-11-10 13:45 | Written recap sent | Email in ticket |
 
 ## Open items
@@ -74,12 +74,12 @@ manager`, from 2026-11-11), plus the final-URL check before launch.
 | Item | Owner | Due |
 |---|---|---|
 | Decide the prevention step: a, b or c | `managing-director` | 2026-11-10 |
-| Call Layla by 17:00 if b | `managing-director` | 2026-11-10 |
+| Write to Layla by 17:00 if b | `managing-director` | 2026-11-10 |
 | Check other ad sets by 16:00 | `performance-lead` | 2026-11-10 |
-| Add two-person check to the SOP | `operations-manager` | 2026-11-13 |
+| Add a second-agent check to the SOP | `operations-manager` | 2026-11-13 |
 
 ## Hand-off
 
 | To | What they do next | By |
 |---|---|---|
-| `managing-director` | Decide; call Layla | 2026-11-10 |
+| `managing-director` | Decide; write to Layla | 2026-11-10 |

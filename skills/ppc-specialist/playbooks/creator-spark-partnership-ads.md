@@ -17,8 +17,8 @@ film from and a performance team can scale.
 
 - The agent writes the brief, the paid set-up and the read of results.
 - A creator, the client's own face, or a generated presenter films
-  (the agent cannot be on camera). Sourcing and contracting a creator
-  sit with the account manager and the social-media-manager.
+  (the agent cannot be on camera). We source and contract no
+  creator; the client arranges their own creator or founder.
 - The creator (or the client) gives the authorisation, in the app.
   The agent never asks for a login ([SKILL](../SKILL.md)).
 - Editing craft belongs to the film-editor; the agent briefs and

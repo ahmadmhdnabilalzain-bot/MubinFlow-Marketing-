@@ -1,5 +1,9 @@
 # Playbook: running many vendors
 
+> Advice only: not a service we sell.
+> We use no outside vendor and no step waits for a person. Kept for
+> tiering, money and package checks on our own shots.
+
 Verified: 2026-12-11
 
 ## When to use
@@ -22,9 +26,8 @@ checks every return and reports to the Creative Director. Read after
    quote. Count them.
 3. Tier by what the work demands, not by the brief's label: a removal
    of something that rotates or reflects is hard. Scale hours by
-   duration. Review rounds: two rounds on clear, workable
-   feedback (4qr); later rounds are new orders priced from the
-   the owner's fixed price (4ml), paid first; hours are never the price (see
+   duration. Free rounds: one on a social piece (5ba), two on a
+   website or logo (4qr), none after; hours are never the price (see
    [estimating a list of shots](brief-the-desk.md)).
 4. Check each quote for sense: price per shot is quote / shots. If
    the background price per shot is more than half the mid price per
@@ -109,7 +112,7 @@ vendor and shot; "Not known" until a verifier reads the file.
   package, one return rhythm.
 - Several vendors: fits a set that is large or split by kind of work;
   needs the package, the delivery matrix and the weekly rhythm above.
-- Bench and person in the agency: fits mid shots after the ladder;
+- The bench alone: fits mid shots after the ladder;
   cheaper than any quote when the hours are known.
 - Near alternative: a single vendor for everything; right when the
   quotes are fair alone but sum over the estimate (step 2), since

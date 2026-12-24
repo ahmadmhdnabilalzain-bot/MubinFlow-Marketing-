@@ -22,8 +22,9 @@ of 120 new members in the quarter.
 ## Plan
 
 Fix the trial-to-membership path first (a first-week plan, a
-booked second session, the studio's own WhatsApp); then spend on search
-and social retargeting. Review at 4 weeks on cost per member, with
+booked second session, the studio's own WhatsApp); then spend on search,
+paid social and the client's own creators, with the retargeting
+test. Review at 4 weeks on cost per member, with
 the trial conversion rate as the clock.
 
 ## Choosing, written down

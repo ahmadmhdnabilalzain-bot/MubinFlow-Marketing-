@@ -85,8 +85,9 @@ same order buttons. Test by opening the page with the canvas blocked.
 - Every model meets the scene's written budget (1.5 MB and 100,000
   triangles is the starting point for one object, not a ceiling) and is
   measured; models load after the first words, behind a poster.
-- 30 frames a second on the low-tier phone, 60 on the laptop, measured
-  with `requestAnimationFrame` timing; the adaptive pixel ratio logs.
+- 30 frames a second on the emulated low-tier phone, 60 on the laptop,
+  measured with `requestAnimationFrame` timing; the adaptive pixel
+  ratio logs.
 - Arabic page: ring direction, labels, price format (`ar-AE`, AED) and
   numerals rendered, read back and passed through the Arabic gate.
 - Keyboard: arrow keys or buttons move between dishes; every order

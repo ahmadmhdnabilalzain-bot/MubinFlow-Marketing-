@@ -63,8 +63,8 @@ delivery capacity at minus 2, brief customer service at minus 1.
   Thursday 4 March; last safe order Wednesday 3 March at 2 pm. Roast to
   door is at most 4 days. Show the date on the product page and in the
   cart.
-- Messages: warm, no hard-sell tone. Every piece
-  carries the languages the client chose (5bf).
+- Messages: warm, no hard-sell tone. Ads, social and websites are in
+  the language or languages the client chose.
 - Rimal Roastery: shift ad bids to 9 pm to 1 am; launch an
   Eid gift box; subscribers get a pause option for travel.
 
@@ -110,7 +110,7 @@ date read before acting.
    growth; check packing, carrier pickups and customer service
    against it, and set a stop-sell threshold.
 3. **Creative waves.** Teaser, launch, last call, post-event thanks;
-   each wave with its own copy in the chosen languages (5bf).
+   each wave with its own copy, in the client's chosen languages.
 4. **Debrief metric set.** Orders, contribution, new customers,
    return and service rate, stock-outs by day; store in a template
    for next year.

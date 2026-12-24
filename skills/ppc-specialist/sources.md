@@ -3124,6 +3124,8 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: audience exclusions by campaign type; first-party data only
+
+
 ## S11600
 - title: Manage access to your Google Ads account
 - publisher: Google Ads Help

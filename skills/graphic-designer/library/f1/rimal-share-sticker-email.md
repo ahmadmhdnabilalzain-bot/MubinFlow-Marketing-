@@ -65,8 +65,8 @@ The pack's script (`scripts/asset-spec-check.mjs`, ran 2026-12-13):
 
 ## Open items
 
-- A person releases the email and the pack to the public channel
-  (`../compliance/SKILL.md`).
+- The client releases the email and the pack to its channels
+  (`../../../compliance/SKILL.md`).
 - Platform limits for messengers other than WhatsApp are not
   confirmed here; check before building for them.
 

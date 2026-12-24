@@ -1,5 +1,9 @@
 # Playbook: hand off to Nuke, Fusion and After Effects
 
+> Advice only: not a service we sell.
+> Nuke and After Effects are not ours and no step waits for a person.
+> Kept to read a tool's settings or a returned project.
+
 Verified: 2026-12-10
 
 ## Trigger

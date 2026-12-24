@@ -120,7 +120,7 @@ Silence reads as unawareness; panic reads as unprofessional. [judgment]
 4. Cost of delay. Put the monthly money at risk beside each ask, as a
    labelled estimate.
 5. Decision log. Record each decision, owner, date and the metric to
-   review; open it at the next meeting.
+   review; open it in the next report.
 6. Bad-news rule: same day, facts first, then what is known and not,
    then the plan; no adjectives.
 

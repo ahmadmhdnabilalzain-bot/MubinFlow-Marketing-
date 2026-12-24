@@ -105,8 +105,8 @@ offer uses the regulated-content flag
 - Decision rule: locations are categories or point radius circles
   [S4236]; a multi-country spec needs a languages entry [S4236]. UAE
   only: one country entry, then emirates or districts.
-- Default: UAE or the emirate, 18+, all genders; ads in the client's chosen
-  languages (5bf), separate ads for each ([Arabic
+- Default: UAE or the emirate, 18+, all genders; ads in the languages
+  the client chose (5bf), one per ad ([Arabic
   copy](../frameworks/arabic-ad-copy.md)).
 - Depart when: a women-only class or a sector age limit; write why.
 - Trap: a 1 km radius around a villa area; no pool.
@@ -157,8 +157,8 @@ offer uses the regulated-content flag
 ## 9. Lead forms and the reply process
 
 - The Leads objective takes forms or clicks to a site [S4238]. A clinic
-  form asks name and phone only. Leads go to the client's CRM inside the
-  hour; an unanswered lead after 5 minutes is wasted media [judgment].
+  form asks name and phone only. Leads go to the client's CRM at once;
+  an unanswered lead after 5 minutes is wasted media [judgment].
 - Trap: a long form; cheap leads that never answer.
 
 ## 10. Naming, launch checks and the first 72 hours

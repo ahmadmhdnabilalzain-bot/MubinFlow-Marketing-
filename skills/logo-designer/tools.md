@@ -14,9 +14,11 @@ relying on a limit.
   and a print path with a CMYK PDF marked PDF/X-3 through Ghostscript.
 - Checks: palette, WCAG AA contrast, size legibility, clear space,
   Arabic joined and right to left, ink coverage, preflight.
-- Refuses: a logo as a bitmap, a traced picture, live text, an
+- Refuses: an embedded bitmap, live text, an
   embedded image, a gradient or transform in a mark file, a colour
   outside the palette, an AA failure, a Latin face for Arabic.
+- It cannot tell that a shape came from a trace: no raw trace is
+  delivered (5be), and that check is yours.
 - Round 32 adds EPS, JPG, WebP, an SVG favicon with
   `site.webmanifest`, Android and iOS layers, avatar sets and PDF/X-4.
   Read `manifest.json` of each build to see what was written.

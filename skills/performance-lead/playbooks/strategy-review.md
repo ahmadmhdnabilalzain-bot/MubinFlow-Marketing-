@@ -5,18 +5,15 @@ platform learning guides it relies on were re-read today: Google [S18202]
 (30 conversions, 50 for Target ROAS), Meta [S18201] (about 50 results),
 TikTok [S18213] (about 25 results or 7 days).
 
-**Trigger.** A `marketing-strategy` is in review (the performance lead
-is a listed reviewer, for channels), or a client goal changes.
-**Inputs.** `marketing-strategy`, `research-dossier`,
-`measurement-plan` v1, the client's margin and volume data, the last
-three months of `performance-report`.
-**Output.** Your verdict on the strategy's `Reviews` line:
-`performance-lead`: agree, change or object, with the date; plus a row
-in its Open items for each required change, with owner and due date.
-The numbers behind the verdict go in the same rows. A review does not
-pass or block the strategy; the Account Manager signs it off. It
-feeds `budget-allocation`, which starts after the strategy is signed
-off and client-approved.
+**Trigger.** A `marketing-strategy` reaches the performance lead as its consumer
+(the Creative Director is its only listed reviewer), or a client goal changes.
+**Inputs.** `marketing-strategy`, `research-dossier`, `measurement-plan` v1, the
+client's margin and volume data, the last three months of `performance-report`.
+**Output.** A note to the marketing strategist: agree, change or object, with
+the date, and each required change with owner and due date, the numbers behind
+it beside it. It is not a `Reviews` line. The note does not pass or block the
+strategy; the Account Manager signs it off. It feeds `budget-allocation`, which
+starts after the strategy is signed off and client-approved.
 
 ## Choosing
 
@@ -56,12 +53,12 @@ off and client-approved.
    extra demand (technicians, stock, doctors' diary)? Does a sector
    rule restrict the ads (healthcare, finance)? See the shared
    compliance pack; the Account Manager raises it with the client.
-7. **Record the verdict** on the `Reviews` line and put the three
-   biggest risks and the change needed for each into Open items.
+7. **Send the verdict** to the strategist with the three biggest
+   risks and the change needed for each.
 
 ## Decision rules
 
-- Goal CPA above allowable CPA: reject; the goal loses money.
+- Goal CPA above allowable CPA: object; the goal loses money.
 - Goal volume not buyable at allowable CPA with the budget: the
   strategy must name where the rest comes from (organic, referral,
   CRM email, retention) or lower the goal. Do not stretch CPA.

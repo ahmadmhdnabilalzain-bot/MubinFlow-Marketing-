@@ -138,8 +138,8 @@ numbers are in [cinema and HDR finishing](cinema-and-hdr-finishing.md).
   an SDR derived or separately graded. A film whose pictures are
   mostly SDR has no HDR source to analyse: analysis of a stretched
   8-bit picture reports a false peak and the trims fix nothing.
-- Rule: with 16 of 22 shots model-made SDR, promise no Dolby Vision
-  and no HDR10 master. Say why in one line: "16 of 22 shots are 8-bit
+- Rule: with model-made SDR shots (say 16 of 22), promise no Dolby
+  Vision and no HDR10 master. Say why in one line: "16 of 22 shots are 8-bit
   BT.709; stretching them shows banding, not range."
 - Tools and licence for trims are the client's and the facility's;
   never promise a certified or "Dolby approved" file.
@@ -164,7 +164,7 @@ numbers are in [cinema and HDR finishing](cinema-and-hdr-finishing.md).
 - SDR short films (the default): BT.709, limited range. Not HDR for
   its own sake.
 - A camera HDR source with a verified platform row: an HDR master with
-  metadata, checked by a person. Not an SDR master with an HDR tag.
+  metadata, checked by measure. Not an SDR master with an HDR tag.
 - A phone HLG clip in a generated film: convert once to SDR and match
   the others. Not an HDR delivery with mixed sources.
 - A wide-gamut source going to SDR: map the gamut yourself. Not the

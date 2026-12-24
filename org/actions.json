@@ -173,7 +173,7 @@
     ["@copy/frameworks/hook-starter-bank.md"],
     [
      "@copy/frameworks/ad-script-craft.md",
-     "4. The hook (about 1.5 seconds)",
+     "4. The hook (landed by 2 seconds)",
      "5. The lead and the stakes",
      "6. The body loop",
      "7. The call to action",
@@ -460,6 +460,8 @@
    "why": "layout is where a page looks machine-made",
    "guides": [
     ["skills/website-guide/minimum-bar.md"],
+    ["skills/website-guide/owner-guide.md"],
+    ["skills/website-guide/owner-guide-2.md"],
     ["@web/frameworks/page-patterns-from-teardown.md"],
     ["@design/space/grids-and-widths.md"],
     [

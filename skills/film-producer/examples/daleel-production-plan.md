@@ -40,7 +40,8 @@
   the number are set by the renderer, never asked of a model.
 - Voice-over in Arabic and in English: generated. One step each, one
   read each, two scripts timed separately.
-- Music bed: generated. One licensed-for-commercial-use track.
+- Music bed: one licensed library track. No generated music until the
+  music plan covers client work.
 
 ## Edit and motion
 
@@ -58,7 +59,7 @@ Mix sheet of c0231, rows M1 to M3.
 
 ## Steps
 
-- Piece estimate: 5500000
+- Piece estimate: 5000000
 - Steps:
 
 | Step id | Kind | Provider | Estimate | Request sheet |
@@ -69,7 +70,6 @@ Mix sheet of c0231, rows M1 to M3.
 | hook-b | generate | video-provider-a | 800000 | RS-c0231-hookb |
 | voice-ar | generate | voice-provider-a | 300000 | RS-c0231-var |
 | voice-en | generate | voice-provider-a | 300000 | RS-c0231-ven |
-| music-bed | generate | music-provider-a | 500000 | RS-c0231-music |
 
 ## Right size
 
@@ -88,9 +88,9 @@ Mix sheet of c0231, rows M1 to M3.
   the account folder. Reference: CONSENT-tech-2027-03.
 - The flat where the technician is filmed: release. Khalid arranges the
   tenant's release. Reference: Not known: signed on 2027-03-08.
-- Generated voices and music bed: licence. The providers' commercial
-  licences cover paid use; the plan holds their terms. Reference:
-  LIC-voice-a-2027, LIC-music-a-2027.
+- Generated voices and library music bed: licence. The providers'
+  commercial licences cover paid use; the plan holds their terms.
+  Reference: LIC-voice-a-2027, LIC-music-a-2027.
 - Brand typeface in the titles: licence. Held by the client. Reference:
   LIC-font-daleel.
 
@@ -100,7 +100,7 @@ Mix sheet of c0231, rows M1 to M3.
 |---|---|---|
 | Film the technician plate | person | Khalid, owner |
 | Cut, titles and mix | agent | `film-editor` |
-| Read the Arabic titles and voice script | person | Mariam, dispatcher |
+| Read the Arabic titles and voice script | agent | `arabic-editor` |
 | Release the finished files | person | Khalid, owner |
 
 ## Shoots
@@ -112,25 +112,32 @@ Not applicable: the owner films the plate; no shoot is booked.
 - Gate 0: passed. One change is named: more April bookings for AC
   service before the peak; a film beats a still because the cool-down is
   the proof.
+- History: first scored 7.4 and returned. The lines below are the score
+  after the changes they quote.
 - Lines:
-  - hook, 8. Evidence: frame one shows the stuffy room with a fanned
-    hand; hook B is written for D2. Raise it: test hook B first.
-  - story, 7. Evidence: the last frame (the cool room) differs from the
-    first; the turn is the technician's arrival at second 12. Raise it:
-    mark the turn on the storyboard.
-  - message, 8. Evidence: one message and one call, book a check for
-    April. Raise it: none.
-  - brand, 7. Evidence: the uniform and the van are in frames 6 to 9 on
-    the filmed plate. Raise it: add the logo to the end card sooner.
-  - platform, 8. Evidence: one 9:16 master, three nested cuts, sizes by
-    pointer; first frame has a subject in every cut. Raise it: none.
-  - cost, 7. Evidence: price is the owner's fixed price, in AED, with no
-    discount and no margin floor; the figure comes from the host's
-    estimate, not from this plan.
-    Raise it: get the quote for the filming half day.
-  - risk, 7. Evidence: consent, release and a spare filming date listed.
-    Raise it: name the fallback if the tenant withdraws.
-- Average: 7.4
+  - hook, 9. Evidence: three hooks: A "Your living room at 3 pm" over the
+    fanned hand (chosen: a moment the household knows), B the hand alone,
+    C "Book before June". B is tested on D2 against D1 by 3-second hold.
+  - story, 9. Evidence: second 0 stuffy room; 3 thermostat high; 8 vent
+    weak; 12 the turn, the technician arrives; 18 unit checked; 24 room
+    cool. First frame: fan in hand; pay-off: hand at rest, same sofa.
+  - message, 9. Evidence: "Book your AC check in April" is the pay-off
+    line in both languages; titles and caption repeat it and add nothing.
+  - brand, 9. Evidence: title T1 puts Daleel's name on frame 1 of all four
+    files; uniform and van on the filmed plate; the service claim is the
+    line in `video-brief` v1.
+  - platform, 9. Evidence: D1 30 s Arabic master, D2 15 s Arabic with hook
+    B, D3 15 s English for English readers, D4 the D2 cut; all 9:16,
+    titles inside the safe zone, readable with sound off.
+  - cost, 9. Evidence: the six step lines sum to the estimate of 5000000;
+    each AED 1,000 of production needs 1,000 / 121.80, about 9 extra
+    one-off jobs; a still was cheaper and cannot show the cool-down.
+  - risk, 9. Evidence, each with owner, signal, fallback and date:
+    tenant withdraws (Khalid; no release on 03-08; film the technician at
+    a unit on Daleel's own premises, 03-09); a generated shot fails twice
+    (`film-editor`; second call rejected; hold the filmed plate longer,
+    same day). Minimum cut: D2 from the plate and titles.
+- Average: 9.0
 - Verdict: to sign-off
 
 ## Open items
@@ -138,12 +145,10 @@ Not applicable: the owner films the plate; no shoot is booked.
 | Item | Owner | Due |
 |---|---|---|
 | Tenant signs the location release | Khalid, owner | 2027-03-08 |
-| Re-score the cost line on the quote | `creative-director` | 2027-03-04 |
 
 ## Hand-off
 
 | To | What they do next | By |
 |----|-------------------|----|
 | `social-media-manager` | Hold four Reels and Shorts slots | 2027-03-04 |
-| `creative-director` | Re-score the cost line | 2027-03-04 |
 | `account-manager` | Tell Khalid the filming day | 2027-03-04 |

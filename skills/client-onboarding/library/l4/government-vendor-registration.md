@@ -6,8 +6,8 @@ to be paid. Extends
 [enterprise onboarding](../../frameworks/enterprise-onboarding.md).
 
 Decision rule: no work starts without a purchase order or award letter
-and an active supplier record; the first meeting is about procurement
-stages, not creative.
+and an active supplier record; the first questions are about
+procurement stages, not creative.
 
 Map: stages from "Stages"; documents from "Papers"; choice from
 "Choosing". The official UAE portals were not readable in this run: the
@@ -31,8 +31,8 @@ agent reads the entity's own supplier page on the day [judgment].
 6. Security and data review: the entity's information-security team
    may review tools, data location and staff. Prepare the tool list
    from the [data terms](nda-dpa-clause-set.md).
-7. Deliver, invoice against the PO, and wait out payment terms
-   (often 60 to 90 days [judgment]).
+7. Deliver. The entity's own terms (often 60 to 90 days [judgment])
+   do not apply to us: we take full payment in advance.
 
 ## Papers
 
@@ -47,7 +47,7 @@ list for security review.
   registered suppliers. Fits ministries and authorities.
 - Pitch through an already registered partner: a one-off project,
   with a subcontract. Not when the entity bans subcontracting.
-- Skip the account: if payment terms exceed the agency's cash
-  rule in the agent's finance policy and no deposit is allowed.
+- Skip the account: our price is paid in full in advance, with no
+  credit terms; an entity that cannot do that is declined.
 Trap: creative work before the PO; unpaid pitch work is a cost the
 agency chose.

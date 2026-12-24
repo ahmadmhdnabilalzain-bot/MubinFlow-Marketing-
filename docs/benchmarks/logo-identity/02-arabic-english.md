@@ -56,11 +56,12 @@ framework). Check register against positioning before showing routes.
 ## Route choice
 
 Apply the framework's decision rule: lowest route that passes the 24
-px test; move up only when a blind test of five people confuses the
-mark with another brand. Custom calligraphy is a commission to a
-calligrapher; we have none, and we cannot claim one reviewed it
-(4cx). So our custom route means drawn letterforms checked by
-the attested-usage steps, not a calligrapher's approval. Say so in
+px test; move up only when a render-and-read check confuses the mark
+with another brand (no people are recruited for a design test). Custom
+calligraphy is a commission to a calligrapher; we have none, and we
+cannot claim one reviewed it (4cx). So our custom route means drawn
+letterforms checked by the attested-usage steps, not a calligrapher's
+approval. Say so in
 the proposal. [judgment: offer typeset and customised first.]
 
 ## The attested-usage check as a stage (4cx)
@@ -80,6 +81,9 @@ one; the choice is the client's, with the variants shown. An Arabic
 name that spells a different word when dots shift is flagged.
 
 ## Fonts
+
+The Arabic face of a logo kit is IBM Plex Sans Arabic unless the brand
+has its own.
 
 Only fonts whose licence allows commercial use, outlining and logo
 use, with the licence text kept (the package rule; registry read

@@ -27,6 +27,8 @@ import {
 } from "./runner-orders";
 import { pgRecords } from "./kv";
 import { tellTeam } from "./team-notice";
+import { hostBackupStore } from "./sealed-backups";
+import { watchService } from "./service-watch";
 import { allOrderWatch } from "./order-watch";
 import { outboxChannel, queueTeamAlert } from "./runner-outbox";
 import { commerceSweep } from "./commerce-shop";
@@ -279,6 +281,13 @@ export function runnerSteps(h: ProdHost, w: RunnerWiring = {},
     mailStep(h, w),
     { id: "commerce-release", everyMs: MIN, run: () => commerceSweep(h) },
     renewalStep(h), paymentsStep(h),
+    // kept copies past their 30 days are deleted; apart from the
+    // notices, so that neither's fault silences the other
+    { id: "backup-sweep", everyMs: 60 * MIN, run: async () =>
+      hostBackupStore(h, process.env,
+        h.config.database.secretsKeyEnv)?.sweep() },
+    { id: "service-watch", everyMs: 5 * MIN, run: () =>
+      watchService(pgRecords(h.db, h.time.iso), h.time.iso()) },
     { id: "notify-watch", everyMs: 5 * MIN, run: async () => {
       // the team hears of each new job matter on its queue, once
       await tellTeam(pgRecords(h.db, h.time.iso), h.ports.notify,

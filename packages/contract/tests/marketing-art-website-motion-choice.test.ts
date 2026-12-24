@@ -12,10 +12,10 @@ describe("website-motion-choice", () => {
     const r = MarketingWebsiteMotionChoice.safeParse(good);
     expect(r.success ? [] : r.error.issues).toEqual([]);
   });
-  it("says only 3D and animated are moving", () => {
-    expect(marketingMotionIsMoving("static")).toBe(false);
-    expect(marketingMotionIsMoving("3d")).toBe(true);
-    expect(marketingMotionIsMoving("animated")).toBe(true);
+  it("5bb: a film and made 3D are made apart, live 3D is not", () => {
+    expect(marketingMotionIsMoving("live-3d")).toBe(false);
+    expect(marketingMotionIsMoving("made-3d")).toBe(true);
+    expect(marketingMotionIsMoving("film")).toBe(true);
   });
   it.each([
     ["a motion that is not offered", "body.choice.motion", "parallax",

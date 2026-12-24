@@ -28,11 +28,12 @@ the second page.
 
 ## Production
 
-- Viewed: 33 pieces (24 films, 9 stills or carousels). Warm, high-contrast
-  grade (25 of 33 warm), pink interiors, bold sans-serif Latin type, Arabic in
+- Viewed: 32 pieces (23 films, 9 stills or carousels); one more film was
+  not seen. Warm, high-contrast
+  grade (24 of 32 warm), pink interiors, bold sans-serif Latin type, Arabic in
   2 records.
-- Sound: electronic dance (12), pop (5), hip-hop (5); a licensed pop track
-  named by the viewer; 15 of 24 films have no voice-over, 7 a male voice and 6
+- Sound: electronic dance (12), pop (5), hip-hop (4); a licensed pop track
+  named by the viewer; 15 of 23 films have no voice-over, 6 a male voice and 6
   a female.
 - Pace: 2 to 10 cuts per 10 s; class montages cut fast, explainers slower.
 - People: groups of women in activewear, instructors with headsets, individual
@@ -69,9 +70,9 @@ Capability: agent and tool: verdict.
 
 - Class montage reel, women in groups: generation-specialist: Gap
 - Single stylish woman in a styled interior: generation-specialist, Nano
-  Banana: Close
+  Banana 3: Close
 - Trainer explainer, voice and text: generation-specialist, ElevenLabs: Close
-- Equipment how-to carousel: graphic-designer, Nano Banana: Close
+- Equipment how-to carousel: graphic-designer, Nano Banana 3: Close
 - Warm grade and pink brand look: colourist: Close
 - Electronic music edit on the beat: film-editor, sound-designer: Close
 - Hashtag-heavy caption copy: copywriter: Can today
@@ -80,14 +81,14 @@ Capability: agent and tool: verdict.
 What closes each Gap or Close:
 
 - Groups: many women exercising together with matching kit break continuity;
-  shoot real class footage and let the app edit.
-- Equipment how-to: needs correct machine use; a person checks the exercise.
+  the client supplies real class footage and the app edits it.
+- Equipment how-to: needs correct machine use; the client confirms it.
 - Booking CTA: needs the client's booking link; a tracking test closes it.
 
-## Needs real filming, people or products
+## Needs the client's real footage, people or products
 
-- The real gyms, machines and classes: filmed; a generated gym is not the
-  client's venue.
+- The real gyms, machines and classes: the client supplies footage; a
+  generated gym is not the client's venue.
 - Real trainers and members: consented. AI characters may not pose as real
   trainers.
 - Licensed pop tracks: rights; use cleared music only.

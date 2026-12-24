@@ -32,7 +32,8 @@ use complies.
   no such approval.
 - When a user revokes consent, authorised data must be deleted as
   soon as possible and within 7 or 30 calendar days depending on
-  the case [S24]; relevant only if OAuth is added later.
+  the case [S24]; this applies to a client's connected channel
+  (`packages/connect-youtube`).
 
 The pages read do not address training a model on API data; do
 not train on it, and ask counsel. API data is YouTube's; the product
@@ -124,7 +125,7 @@ this file had not said:
   refresh; the page's example is a subscriber count [S14337].
 - Embeds: look up the Made For Kids status of each embedded video and
   turn off tracking for those designated so [S14337].
-- If OAuth is ever added: delete a user's stored data within 7 days of
+- For a signed-in (OAuth) user: delete their stored data within 7 days of
   a request or account deletion, and within 7 days of revoked consent
   for authorised data, 30 for related API data [S14337].
 

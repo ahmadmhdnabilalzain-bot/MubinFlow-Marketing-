@@ -210,14 +210,10 @@ split a small budget across two automated types.
 
 ## Bid strategy statuses, read 2026-12-14 [S15717][S15718]
 
-- The learning-phase discipline above is the other platform's rule [S4004];
-  Google's own page differs, as below. Name the platform in every plan.
-- Learning never lasts more than 7 days and appears only after a new or
-  reactivated strategy, a change in the campaigns, ad groups or keywords
-  attached, or a significant change in the conversion goals [S15717].
-  Changes to budgets, targets, creatives or targeting (location, audience)
-  never remove history or trigger it [S15717]: do not blame a learning
-  period for a drop after a budget or target edit.
+- What restarts learning on each platform is listed above; name the
+  platform in every plan. On Google, budget, target, creative and targeting
+  edits do not trigger it [S15717]: do not blame a learning period for a
+  drop after such an edit.
 - Limited names the cause: inventory (search volume), bid limits (for
   example 95 per cent of spend held back by the maximum bid), budget, or
   bidding strategy [S15717]. Read the cause before touching anything:

@@ -15,7 +15,7 @@ price.
 - [Analogy and parametric](analogy-and-parametric.md): read for a
   first range from past packages.
 - [Contingency sizing](contingency-sizing.md): read for apart
-  budgets and margin at risk.
+  shoot budgets.
 - [Learning curves](learning-curves.md): read for repeat-output cost.
 
 ## Vendor and price mechanics
@@ -38,7 +38,7 @@ price.
 ## Control and reporting
 
 - [Standard costing and mix](standard-costing-and-mix.md).
-- [Margin bridge and dashboards](margin-bridge-and-dashboards.md).
+- [Cost bridge and dashboards](margin-bridge-and-dashboards.md).
 - [Forecast and anomalies](forecast-and-anomalies.md).
 - [Savings ranking](savings-ranking.md).
 - [Audit trail](audit-trail-and-sign-off.md).
@@ -48,7 +48,7 @@ price.
 ## Playbooks and examples
 
 - [Build an estimate with a range](build-an-estimate-with-range.md)
-- [Forecast and margin report](month-forecast-and-margin-report.md)
+- [Forecast and cost report](month-forecast-and-margin-report.md)
 - [Dental clinic range](example-clinic-range.md)
 - [Gym month](example-month-forecast.md)
 

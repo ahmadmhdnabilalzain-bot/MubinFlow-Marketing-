@@ -2,7 +2,8 @@
 
 ## Trigger
 
-A `content-calendar` row, campaign brief or lifecycle flow lands on
+A `content-calendar` row, campaign brief or a client's own lifecycle
+flow (advice only) lands on
 Ramadan, Eid al-Fitr, Eid al-Adha, National Day (Eid Al Etihad), Flag
 Day, Commemoration Day or a Hijri new year, or on the working week
 (Monday to Friday timing, Friday prayer, summer). Dates, hours and
@@ -77,9 +78,9 @@ working week and tone-and-imagery page
    fasting, so no daytime food or drink invitation in image notes or
    in lines meant to be read by day; evening copy may speak of iftar
    and suhoor [judgment]. Time offers to "after iftar", not a clock
-   time that moves. Social posts and email go out after iftar; SMS and
-   WhatsApp promotion stays 09:00 to 18:00. For B2B, working hours are shorter
-   in Ramadan
+   time that moves. Social posts go out after iftar. Advise a client's
+   own email after iftar and SMS or WhatsApp 09:00 to 18:00; we send none. For
+   B2B, working hours are shorter in Ramadan
    (see the working week page): promise answers by a day, not by "this morning".
 6. **Check the working week.** The federal week is Monday to Thursday
    full days and a half day on Friday; Saturday and Sunday are the
@@ -88,8 +89,8 @@ working week and tone-and-imagery page
    delivers; write delivery promises as working days, and say
    whether the weekend counts. Keep Friday 12:30 to 14:00 clear of
    sends and asks.
-7. **Bilingual and Arabic.** A social piece carries the
-   languages the client chose (5bf). Write Arabic as its own piece, formal MSA
+7. **Languages.** Write the languages the client chose when asked (5bf):
+   no default, none added or dropped. Write Arabic as its own piece, formal MSA
    unless the client asked for a dialect ([Arabic
    craft](../frameworks/arabic-craft.md)); set the address
    rule ([address and gender](../frameworks/arabic-address-gender.md)); every
@@ -156,8 +157,9 @@ Brief: Ramadan and Eid gifting; subscription push; evening focus.
 
 - Date status: Ramadan "estimate, about 8 February 2027"; Eid asset
   `date-free`.
-- Job per asset: post 1 (week before): "Give: a box for the family
-  table"; email 1 (evening): "Coffee after iftar, at your door by
+- Job per asset (email and WhatsApp are advice for Rimal's own sends):
+  post 1 (week before): "Give: a box for the family table"; email 1
+  (evening): "Coffee after iftar, at your door by
   Thursday" (working days stated, cut-off added only once the Eid date
   is confirmed); WhatsApp template: delivery cut-off after the
   announcement.

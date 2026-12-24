@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"871f1a9cd9",
+   "hash":"f3944cf8ee",
    "tags":[
    "read","frameworks","playbooks","reports","examples","data","limits",
    "dashboards"
@@ -14,11 +14,11 @@
    [63,2,"Definition of done"],
    [70,2,"Acting alone"],
    [86,2,"Escalate"],
-   [98,2,"Router"]
+   [97,2,"Router"]
   ]},
   {"file":
    "sources.md",
-   "hash":"7bc5f49ed8",
+   "hash":"32180937e3",
    "tags":[
    "support","google","retrieved","tier","https","published","publisher",
    "title"
@@ -272,7 +272,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"7df527707d",
+   "hash":"5e8c6e41b7",
    "tags":[
    "dates","days","report","forecasts","year","data","client","ramadan"
   ],"sections":[
@@ -281,20 +281,20 @@
    [19,2,"The calendar that distorts comparisons"],
    [40,2,"The 2022 weekend change"],
    [52,2,"Languages and layout"],
-   [63,2,"Two shops or two lines in one report"],
-   [76,2,"Leads analytics does not see"],
-   [87,2,"Platforms and market behaviour"],
-   [95,2,"Data protection"],
-   [106,2,"Calendar page re-read 2026-12-14 [S14141]"],
-   [117,2,"Decision rules"],
-   [129,2,"Traps"],
-   [136,2,"Choosing"]
+   [64,2,"Two shops or two lines in one report"],
+   [77,2,"Leads analytics does not see"],
+   [88,2,"Platforms and market behaviour"],
+   [96,2,"Data protection"],
+   [107,2,"Calendar page re-read 2026-12-14 [S14141]"],
+   [118,2,"Decision rules"],
+   [130,2,"Traps"],
+   [137,2,"Choosing"]
   ]}
  ]},
  {"dir":"checklists","files":[
   {"file":
    "pre-handoff.md",
-   "hash":"022ce862b6",
+   "hash":"c6c203bc5d",
    "tags":[
    "numbers","rate","total","arabic","checklist","client","comparison",
    "data"
@@ -307,7 +307,7 @@
   ]},
   {"file":
    "report-review.md",
-   "hash":"e5e75e070c",
+   "hash":"0ad638b82c",
    "tags":[
    "client","report","result","owner","page","review","appendix",
    "campaign"
@@ -317,24 +317,24 @@
    [11,2,"Are the numbers sound?"],
    [26,2,"Is the reasoning sound?"],
    [32,2,"Is it usable?"],
-   [40,2,"Is it safe?"]
+   [41,2,"Is it safe?"]
   ]},
   {"file":
    "review-and-coaching.md",
-   "hash":"75ee7e6281",
+   "hash":"d56dd86aa6",
    "tags":[
-   "review","note","data","number","time","coach","change","checks"
+   "review","note","data","number","time","coach","work","change"
   ],"sections":[
    [1,1,"Checklist: review a junior's work and coach the method"],
    [3,2,"When to use"],
-   [11,2,"Order of review"],
-   [21,2,"Review checks"],
-   [32,2,"Coaching method"],
-   [42,2,"Levels, as a guide [judgment]"],
-   [48,2,"Review depth by risk [judgment]"],
-   [52,2,"Governance (living standards)"],
-   [65,2,"Failure modes"],
-   [71,2,"Worked example"]
+   [9,2,"Order of review"],
+   [19,2,"Review checks"],
+   [30,2,"Coaching method"],
+   [40,2,"Levels, as a guide [judgment]"],
+   [46,2,"Review depth by risk [judgment]"],
+   [50,2,"Governance (living standards)"],
+   [63,2,"Failure modes"],
+   [69,2,"Worked example"]
   ]},
   {"file":
    "review-recommendation.md",
@@ -374,7 +374,7 @@
   ]},
   {"file":
    "client-report-daleel.md",
-   "hash":"a79b0a6097",
+   "hash":"586b63aeac",
    "tags":[
    "jobs","cost","source","monthly","against","days","booked","client"
   ],"sections":[
@@ -475,18 +475,18 @@
   ]},
   {"file":
    "learning-log-rimal.md",
-   "hash":"9fdc6679bf",
+   "hash":"0ca05790f4",
    "tags":[
-   "line","clicks","date","arabic","opens","post","reel","t-0202"
+   "clicks","date","line","arabic","opens","post","reel","t-0202"
   ],"sections":[
    [1,1,"Learning log (learning-log)"],
    [12,2,"Tests"],
    [29,2,"Findings"],
    [45,2,"Recurring corrections"],
    [56,2,"Next period"],
-   [64,2,"Withdrawn"],
-   [70,2,"Open items"],
-   [76,2,"Hand-off"]
+   [65,2,"Withdrawn"],
+   [71,2,"Open items"],
+   [77,2,"Hand-off"]
   ]},
   {"file":
    "measurement-plan-sahaab.md",
@@ -551,7 +551,7 @@
   ]},
   {"file":
    "report-bridge-dibba.md",
-   "hash":"40f76ada9b",
+   "hash":"e1e3167d10",
    "tags":[
    "booking","client","date","figure","page","bridge","hotel","line"
   ],"sections":[
@@ -805,7 +805,7 @@
   ]},
   {"file":
    "data-cleaning-decisions.md",
-   "hash":"a19f6b374f",
+   "hash":"d5dc9b6f9f",
    "tags":[
    "lead","outlier","fill","source","cleaning","order","phone","real"
   ],"sections":[
@@ -827,7 +827,7 @@
   ]},
   {"file":
    "data-quality-checks.md",
-   "hash":"5df1d8efe5",
+   "hash":"98b03976a9",
    "tags":[
    "tests","pass","orders","same","checks","fail","data","listed"
   ],"sections":[
@@ -901,27 +901,27 @@
   ]},
   {"file":
    "list-health-and-deliverability.md",
-   "hash":"f8197698b8",
+   "hash":"ddbd22c3e4",
    "tags":[
-   "send","rates","read","clicks","cent","list","report","email"
+   "send","rates","read","clicks","mail","cent","list","report"
   ],"sections":[
    [1,1,"Framework: email and CRM list health, read as an analyst"],
    [6,2,"When to use"],
    [14,2,"What a senior does, in order"],
    [34,2,"The lines a senior holds"],
-   [57,2,"Trend reading"],
-   [63,2,"UAE and Gulf specifics"],
-   [78,2,"Tools"],
-   [87,2,"Common failures and how to catch them"],
-   [96,2,"Worked example: Rimal Roastery newsletter, week 48"],
+   [58,2,"Trend reading"],
+   [64,2,"UAE and Gulf specifics"],
+   [79,2,"Tools"],
+   [88,2,"Common failures and how to catch them"],
+   [97,2,"Worked example: Rimal Roastery newsletter, week 48"],
    [109,2,"Re-read 2026-12-14: what the Gmail guideline page says …"],
    [132,2,"Decision rules"],
-   [145,2,"Traps"],
-   [155,2,"Choosing"]
+   [146,2,"Traps"],
+   [156,2,"Choosing"]
   ]},
   {"file":
    "llm-assisted-analysis.md",
-   "hash":"557dc792a6",
+   "hash":"c9340526d2",
    "tags":[
    "model","rules","check","numbers","query","report","review","table"
   ],"sections":[
@@ -956,9 +956,9 @@
   ]},
   {"file":
    "mix-model-spec.md",
-   "hash":"8781d986b8",
+   "hash":"506fe5c43f",
    "tags":[
-   "channel","priors","test","week","data","model","control","default"
+   "channel","priors","test","week","data","model","control","spend"
   ],"sections":[
    [1,1,"Framework: writing a mix-model specification"],
    [5,2,"When to use"],
@@ -975,10 +975,10 @@
   ]},
   {"file":
    "opportunity-sizing.md",
-   "hash":"2f5bc83110",
+   "hash":"8daa7cfab3",
    "tags":[
-   "share","demand","month","booking","cent","click","impression",
-   "searches"
+   "share","demand","month","booking","cent","searches","click",
+   "impression"
   ],"sections":[
    [1,1,"Framework: size the prize before you chase it"],
    [3,2,"When to use"],
@@ -990,10 +990,10 @@
    [76,2,"Tools"],
    [86,2,"Common failures and how to catch them"],
    [94,2,"Worked example: Sahaab Skin Clinic"],
-   [118,2,"Impression share, read 2026-12-14 [S14118]"],
-   [128,2,"Decision rules"],
-   [139,2,"Traps"],
-   [146,2,"Choosing"]
+   [119,2,"Impression share, read 2026-12-14 [S14118]"],
+   [129,2,"Decision rules"],
+   [140,2,"Traps"],
+   [147,2,"Choosing"]
   ]},
   {"file":
    "personal-data-reports.md",
@@ -1014,7 +1014,7 @@
   ]},
   {"file":
    "platform-vs-analytics.md",
-   "hash":"c4e0b839d5",
+   "hash":"8d2956d207",
    "tags":[
    "order","event","platforms","meta","check","analytics","counts",
    "click"
@@ -1030,9 +1030,9 @@
   ]},
   {"file":
    "report-completeness.md",
-   "hash":"c16e64e34f",
+   "hash":"39144a829b",
    "tags":[
-   "report","plan","against","test","figure","table","brief's","list"
+   "report","plan","against","test","figure","table","brief's","line"
   ],"sections":[
    [1,1,"A report that answers the brief"],
    [8,2,"Every KPI, by market"],
@@ -1163,7 +1163,7 @@
   ]},
   {"file":
    "staged-budget-format.md",
-   "hash":"2a655efb95",
+   "hash":"32fb390ce0",
    "tags":[
    "order","spend","break-even","cost","margin","stage","test","budget"
   ],"sections":[
@@ -1181,7 +1181,7 @@
   ]},
   {"file":
    "stakeholder-challenge.md",
-   "hash":"5715c40d7c",
+   "hash":"c15ca2e3db",
    "tags":[
    "figure","call","date","account","counting","line","manager","tested"
   ],"sections":[
@@ -1269,7 +1269,7 @@
   ]},
   {"file":
    "bayesian-reading.md",
-   "hash":"fb7ee1c102",
+   "hash":"2fa284b3f3",
    "tags":[
    "prior","percent","loss","tests","beta","expected","probability",
    "rates"
@@ -1317,9 +1317,9 @@
   ]},
   {"file":
    "example-rfm-najm-pharmacy.md",
-   "hash":"fec90dc042",
+   "hash":"1fabda07cd",
    "tags":[
-   "percent","members","holdout","listed","reminder","days","groups",
+   "percent","holdout","members","listed","reminder","days","groups",
    "invented"
   ],"sections":[
    [1,1,"Example: customer groups, Najm Pharmacy (invented)"]
@@ -1335,17 +1335,17 @@
   ]},
   {"file":
    "index.md",
-   "hash":"7f92c92d76",
+   "hash":"97807a13d5",
    "tags":[
    "read","tests","customer","statistics","list","readout","scripts",
    "analytics"
   ],"sections":[
    [1,1,"Statistics depth and customer analytics: index (unit G7)"],
-   [8,2,"Statistics core"],
-   [28,2,"Customer and commerce analytics"],
-   [47,2,"Playbooks (brief to hand-in, each with a quality gate)"],
-   [56,2,"Worked examples (invented UAE businesses)"],
-   [62,2,"Script"]
+   [7,2,"Statistics core"],
+   [27,2,"Customer and commerce analytics"],
+   [46,2,"Playbooks (brief to hand-in, each with a quality gate)"],
+   [55,2,"Worked examples (invented UAE businesses)"],
+   [61,2,"Script"]
   ]},
   {"file":
    "multiple-comparisons.md",
@@ -1434,7 +1434,7 @@
   ]},
   {"file":
    "promotion-lift.md",
-   "hash":"a4bde16e29",
+   "hash":"bf24805346",
    "tags":[
    "price","lift","promotion","baseline","elasticity","unit","fits",
    "margin"
@@ -1460,7 +1460,7 @@
   ]},
   {"file":
    "regression.md",
-   "hash":"8adb110ef0",
+   "hash":"614b351329",
    "tags":[
    "coefficient","week","fitted","interval","price","questions","spend",
    "against"
@@ -1513,7 +1513,7 @@
   ]},
   {"file":
    "social-influencer-lift.md",
-   "hash":"c9e2f94b52",
+   "hash":"d8b5f4c85b",
    "tags":[
    "creator","sales","code","cost","lift","post","reads","against"
   ],"sections":[
@@ -1608,7 +1608,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"97fb9d5c20",
+   "hash":"1fdc351f62",
    "tags":[
    "read","reporting","export","data","file","script","table","analysis"
   ],"sections":[
@@ -1695,7 +1695,7 @@
   ]},
   {"file":
    "python-recipes.md",
-   "hash":"48bc18c53d",
+   "hash":"e5a478f5f5",
    "tags":[
    "weeks","date","python","rows","starting","check","fits","robyn"
   ],"sections":[
@@ -1722,7 +1722,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "anomaly-alerts.md",
-   "hash":"5c411de448",
+   "hash":"ff21b46cd1",
    "tags":[
    "alerts","rule","fault","false","platform","hours","daily","limits"
   ],"sections":[
@@ -1743,7 +1743,7 @@
    [167,2,"Base rate, recomputed"],
    [176,2,"Decision rules"],
    [188,2,"Traps"],
-   [195,2,"Choosing"]
+   [196,2,"Choosing"]
   ]},
   {"file":
    "attribution-incrementality.md",
@@ -1768,7 +1768,7 @@
   ]},
   {"file":
    "dashboard-build.md",
-   "hash":"29be365689",
+   "hash":"0c24dc5127",
    "tags":[
    "tiles","page","done","join","dashboard","blends","data","frameworks"
   ],"sections":[
@@ -1850,7 +1850,7 @@
   ]},
   {"file":
    "experiment-analysis.md",
-   "hash":"e412aa88e8",
+   "hash":"ebf2cb33a5",
    "tags":[
    "test","metric","read","interval","looks","planned","sample","stop"
   ],"sections":[
@@ -1944,7 +1944,7 @@
   ]},
   {"file":
    "monthly-client-report.md",
-   "hash":"d8c6ca13ae",
+   "hash":"964abe3720",
    "tags":[
    "monthly","client","report","decision","figure","summary","date",
    "done"
@@ -1962,12 +1962,12 @@
    [102,2,"Effort"],
    [105,2,"Methods from the reading record (read 2026-12-14)"],
    [131,2,"Decision rules"],
-   [145,2,"Traps"],
-   [155,2,"Choosing"]
+   [146,2,"Traps"],
+   [156,2,"Choosing"]
   ]},
   {"file":
    "monthly-learning-log.md",
-   "hash":"a7c97b16ff",
+   "hash":"79fe0ae8b9",
    "tags":[
    "test","monthly","corrections","client","learning","adopt","change",
    "code"
@@ -2053,7 +2053,7 @@
  {"dir":"templates","files":[
   {"file":
    "client-report.md",
-   "hash":"87d6d6d907",
+   "hash":"db23c27299",
    "tags":[
    "client","yyyy-mm-dd","line","figure","dates","units","arabic",
    "monthly"

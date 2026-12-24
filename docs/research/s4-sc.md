@@ -1,5 +1,10 @@
 # S4 scout SC: trends, moments and what rivals publish
 
+Since ruled: Apify is not used (4bu) and no agency step waits for a
+person (4er); where this note has a person read or confirm, an agent
+does it within the sources' terms or it is left out. Trend rivals come
+from the client's dossier first, then the sector list.
+
 Read 2026-12-06 by a worker. Research only: nothing was signed up
 for, no key entered, no vendor code run. No claim here says
 anything is compliant, certified or accepted by a regulator; where

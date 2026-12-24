@@ -1,5 +1,9 @@
 # Framework: the vendor package
 
+> Advice only: not a service we sell.
+> We use no outside vendor. Films are 1080p at most (1920 wide): no
+> 4K, 2K cinema or broadcast master (5ay).
+
 Verified: 2026-12-11
 
 ## When to use

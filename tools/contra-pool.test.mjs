@@ -197,6 +197,10 @@ test('4qr: the free-revision check sees the old rule, not a quote', () => {
   assert.deepEqual(oneFreeFaults('the owner: "a one free revision" and '
     + 'the rule beside it: two rounds (4qr)'), []);
   assert.deepEqual(oneFreeFaults('two revision rounds (4qr)'), []);
+  // 5ba: one free round is the rule for a social piece, and only there
+  assert.deepEqual(oneFreeFaults('one free round per social piece (5ba)'),
+    []);
+  assert.equal(oneFreeFaults('A website has one free round.').length, 1);
 });
 
 test('4qr: the code counts two rounds, and a third is refused', () => {

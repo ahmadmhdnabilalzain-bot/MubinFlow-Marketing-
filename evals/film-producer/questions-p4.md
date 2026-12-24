@@ -35,11 +35,11 @@ Answer: 2K 2048x1080; 4K 4096x2160; Flat 1998x1080 (3996x2160 in
 `frameworks/studio-standards.md`.
 
 ### P4-Q5: when the cinema file is made
-When is a cinema file made, and is a 4K film ever made?
+Is a cinema package or 4K made, and what is made instead?
 
-Answer: a cinema file only when the client asks in writing (4dc);
-no 4K film is ever made (5ay). Otherwise each destination gets its best
-upload size. File: `frameworks/studio-standards.md`,
+Answer: no 4K or cinema package (5ay); films are 1920 wide at most,
+each destination at its best upload size. File:
+`frameworks/studio-standards.md`,
 `playbooks/plan-a-hero-film.md`.
 
 ### P4-Q6: the hero film's order of work

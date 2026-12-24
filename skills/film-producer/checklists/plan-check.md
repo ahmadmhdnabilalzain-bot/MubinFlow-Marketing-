@@ -52,8 +52,10 @@ written in Open items.
     Evidence: the light rows (`flicker-and-tlci.md`).
 13. Rates are ratios with a slow factor; conforms name the runtime
     change. Evidence: the rate rows (`frame-rate-arithmetic.md`).
-14. Short-form masters carry -23.0 LUFS, short-term max -18.0, true
-    peak -1 dBTP with the QC tolerances; offload copies carry an
+14. A social film carries -14 LUFS, true peak -1 dBTP, within 2 LU;
+    broadcast takes the buyer's sheet, else -23 LUFS, short-term max
+    -18.0 and the QC tolerances; cinema takes the exhibitor's sheet, else
+    stop and ask (`studio-standards.md`); offload copies carry an
     ascmhl generation; each deliverable has a synthetic-elements and
     a label cell. Evidence: the QC and disclosure rows.
 
@@ -65,9 +67,8 @@ written in Open items.
 
 ## Choosing
 
-- **Return the plan** when the average is under the bar or any line is at
-  3 or below; the pass mark is 90 for every piece, and the recorded score is the
-  `creative-director`'s.
+- **Return the plan** when the average is under 9 of 10 or any line is
+  under 8; the recorded score is the `creative-director`'s.
 - **Run the money and rights items before the frame items**: a plan with
   no estimate or no consent row is stopped, whatever its frames.
 - **A regulated client** adds the client's release; the check never says

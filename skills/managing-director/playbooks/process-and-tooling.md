@@ -5,8 +5,8 @@ Verified: 2026-12-10
 Trigger: first-time approval under 75%, a recurring late delivery,
 over-plan hours on three accounts, a request for a new tool, or a
 quarterly review of how work moves. Use with the Operations Manager,
-who owns the workflow; you decide what is changed and which tool is
-bought. For tool settings see [tools](../tools.md).
+who owns the workflow; you decide what is changed. A new paid tool
+needs the owner. For tool settings see [tools](../tools.md).
 
 ## What a senior does and refuses
 

@@ -30,8 +30,8 @@ the `generation-plan` (for a generated shot, a re-take may be cheaper).
       from a frame where the object was elsewhere, placed by the track;
    4. fill from surrounding pixels, patch by patch (inpainting uses
       the area around the hole [S13]); a still object on a still plate;
-   5. a video inpainting model, which fills the hole consistently
-      across frames: a service the bench does not have;
+   5. a video inpainting model: not used (only Muse Video 2 and Happy
+      Wan make video, 4pa);
    6. a new generated shot.
    Done when you have written the rung and the reason for not going
    lower.
@@ -61,10 +61,7 @@ Go by the object, from the cheapest rung up:
   Editor (rung 2).
 - A still object on a locked shot: patch from other frames (rung 3).
 - A small still object on a still plate: fill (rung 4).
-- A moving object over a moving plate: a video inpainting service
-  (rung 5; an `effects` asset) or a new shot (rung 6).
-Near alternative: paint it out by hand frame by frame; never over about
-2 seconds, where a rung 3 patch or a new shot costs less.
+- A moving object over a moving plate: a new shot (rung 6).
 
 ## Decision points
 
@@ -100,5 +97,5 @@ before and after.
 
 A still-plate patch: the patch itself 20 to 40 minutes; with the
 grain match, the 100 per cent check and a preview encode, 1 to 2
-hours, which is the figure to plan and quote. A moving-plate removal
-by a person: 2 to 6 hours a 5-second shot. [judgment]
+hours, which is the figure to plan. A moving-plate removal by hand
+would be 2 to 6 hours a 5-second shot [judgment]; we do not do it.

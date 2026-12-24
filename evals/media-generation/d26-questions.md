@@ -102,7 +102,7 @@ skills/media-generation/sources.md), read 2026-12-14.
 - kind: selection
 
 ### Q17. Brief: a street, sky or kitchen with no client product. Route?
-- answer: Filmed stock with the licence read and recorded.
+- answer: A generated shot; no stock footage is used.
 - file: skills/media-generation/route-decision.md
 - level: basic
 - kind: selection
@@ -172,7 +172,7 @@ skills/media-generation/sources.md), read 2026-12-14.
 - kind: selection
 
 ### Q29. Fashion on a body: generated model?
-- answer: No: likeness and fit claims; client shoot or stock with a release.
+- answer: No: likeness and fit claims; the client's own shoot.
 - file: skills/media-generation/shot-library-products.md
 - level: expert
 

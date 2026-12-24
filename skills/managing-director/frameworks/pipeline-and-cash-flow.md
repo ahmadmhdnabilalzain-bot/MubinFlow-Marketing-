@@ -63,9 +63,9 @@ steps add weeks (see [UAE angle](../uae.md)).
 
 - Forecast cash weekly for 6 weeks, and review receivables against
   payables weekly; chase anything past 60 days and treat 45 as the
-  trigger for a first call [S5]. [judgment]
-- Invoice on the first working day; packages in advance; projects at
-  50% start, balance on delivery; milestones for larger work.
+  trigger for a first written chase [S5]. [judgment]
+- Clients pay the full price before work (4qs), so there is no 50% start
+  and no balance. The ageing steps below serve failed payments only.
 - Reserve: three months of fixed costs in cash. Below two, stop
   discretionary hiring. [judgment]
 - UAE context: in a 2026 credit-insurer survey, about three in five
@@ -80,10 +80,10 @@ steps add weeks (see [UAE angle](../uae.md)).
 ## Chase ladder
 
 1. Day 1 overdue: friendly reminder with invoice copy.
-2. Day 7: call the finance contact; confirm payment date in writing.
+2. Day 7: write to the finance contact; confirm the payment date.
 3. Day 15: Account Manager involves the client's sponsor.
 4. Day 30: written notice that non-contractual work is held from day 45.
-5. Day 45: Operations holds that work; you call the signer.
+5. Day 45: Operations holds that work; you write to the signer.
 6. Day 60: counsel letter; consider terminating per contract.
 
 ## Read the invoice dates before the cash plan
@@ -104,9 +104,8 @@ not due.
    time, a month late, two months late. Put cash after each month-end
    against any bank limit or facility. Done when the lowest cash and
    the share of the limit used are written for each case.
-5. Offer no longer terms in return for paying what is already due.
-   Longer terms are priced only by the owner's fixed price (see net 90
-   below).
+5. Offer no terms in return for paying what is already due: the next
+   order is paid in full in advance (4qs; see net 90 below).
 6. Media is paid direct to the platform by the client; it is not in the
    agency's cash and never drawn on the facility.
 
@@ -114,7 +113,7 @@ Worked (invented): an Ajman trading client, AED 42,000 for the period, net 30.
 On 13 December 2026: A101 (30 September) 44 days overdue, A102
 (31 October) 13 days overdue, A103 (13 November) due today. Overdue
 AED 84,000; not yet overdue AED 42,000. Chase now: day 30 notice for
-A101, day 7 call for A102. The agency's other inflows are AED 110,000
+A101, day 7 note for A102. The agency's other inflows are AED 110,000
 a month, outgoings AED 150,000, cash AED 60,000, facility limit
 AED 80,000.
 - On time: 31 December cash 60 + 110 + 126 - 150 = AED 146,000;
@@ -122,8 +121,8 @@ AED 80,000.
 - A month late: 31 December AED 20,000; 31 January AED 106,000.
 - Two months late: 31 December AED 20,000; 31 January AED -20,000, so
   AED 20,000 (25%) of the limit is used.
-Reply to the client: pay A101 and A102 this week; then a 45-day term
-can be quoted on a new sheet. The facility holds in every case, so no
+Reply to the client: pay A101 and A102 this week; the next order is
+paid in full in advance (4qs). The facility holds in every case, so no
 hire is delayed on this client alone.
 
 ## Fee receivable at net 90
@@ -135,9 +134,8 @@ takes to invoice to d. Method: compare it with cash in the bank and
 with a third of a year's fee. Worked: AED 1,260,000 a year is
 105,000 a month; net 90 leaves 3 x 105,000, AED 315,000 unpaid;
 net 60, AED 210,000; net 30, AED 105,000. Financing 315,000 at 8%
-costs AED 25,200 a year. Offer net 30, or a month in advance, or
-price the cost into a new sheet. A fee paid in advance leaves nothing
-unpaid.
+costs AED 25,200 a year. Our term is the full price in advance (4qs),
+which leaves nothing unpaid.
 
 ## Pass-through and float
 

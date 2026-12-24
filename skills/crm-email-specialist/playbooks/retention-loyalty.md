@@ -101,7 +101,7 @@ One week for design; ongoing review.
 
 ## Choosing
 
-- Repeat rate under 20 per cent and no programme: fix post-purchase
+- Repeat rate under 20 per cent [judgment] and no programme: fix post-purchase
   and replenishment before points.
 - Points with an AED credit: run the break-even; do not launch a credit
   that scales above margin.

@@ -80,8 +80,8 @@ Alcohol and gambling
   lists no UAE entry [unverified for the UAE].
 - Gambling page (December 2026): allowed only in specified markets
   with TikTok certification; the market table was not on the text read.
-  UAE position: [unverified]. Treat as not allowed until the client in writing
-  confirms with TikTok in writing.
+  UAE position: [unverified]. Treat as not allowed until the client
+  confirms in writing what TikTok told them.
 - UAE law restricts both; see the alcohol and gaming files.
 
 Branded content and disclosure

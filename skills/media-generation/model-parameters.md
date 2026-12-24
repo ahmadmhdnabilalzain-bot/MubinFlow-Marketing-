@@ -17,8 +17,9 @@ The vertical master is 1080 x 1920, 9:16
 pages read give tier names (480p, 720p, 1080p, 4k; 1k, 2k, 4k), and
 no page read states the pixel size of a tier. The host's
 list must supply it. Choose the smallest tier the host's list says
-reaches the master; no film uses a 4k tier (5ay), and a still only when
-print or a crop needs it. If the host gives no sizes, take the tier named
+reaches the master; a film never takes a 4k tier, even when asked
+(5ay), and a still takes one only when the client's brief asks for 4K
+in writing. If the host gives no sizes, take the tier named
 for the master (1080p for a 1080 x 1920 clip) and record the
 measured size from the analysis. Never take a tier above it unless
 the ceilings file requires it.
@@ -47,14 +48,18 @@ only from the host's list. ElevenLabs: see the entries below.
 
 ## Film
 
-Muse Video 2.0 (held now, `LEDGER.md` 4so):
+Both film models make generated reel films (`LEDGER.md` 4vy, 4wi);
+paid use waits for the model's complete guide record (5aw).
+
+Muse Video 2.0:
 - Workflows: text to video, references, edit and extend; native sound.
 - Duration 4 to 30 seconds; 720p only; no start or end frame.
 - References: up to 20 pictures, 5 videos and 5 audio files.
-- The cheaper per second: the first choice for live action, UGC and
-  cinematic work.
+- The cheaper per second. Price decides only between equals: the
+  model is chosen per shot from kept results, else one small costed
+  test (5av).
 
-Happy Wan (held now):
+Happy Wan:
 - Workflows: text to video, image to video, first and last frame,
   references, edit and extend; native sound.
 - Duration 2 to 45 seconds; up to 1080p.
@@ -78,7 +83,8 @@ rest.
 ## ElevenLabs
 
 - Speech (`POST /v1/text-to-speech/{voice_id}`) [S9][S17627]: set `model_id`
-  (`eleven_v4`, `eleven_multilingual_v2`, `eleven_flash_v2_5`).
+  to `eleven_v4` (the adapter does not offer Multilingual v2; the
+  maker also lists it and `eleven_flash_v2_5`).
   `voice_settings`: `stability` default 0.5, `similarity_boost`
   default 0.75, `style` default 0, `speed` default 1,
   `use_speaker_boost` default true. On v4 the Style and Speed

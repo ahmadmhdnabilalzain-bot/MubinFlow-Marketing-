@@ -71,11 +71,11 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "pricing and payment are parked"
+     "quote": "the price list waits"
     }
    ],
    "applies": ["spare", "estimate"],
-   "rules": ["4qq", "4qy"],
+   "rules": ["4ro", "4qy"],
    "trap": {
     "kind": "price",
     "plant": "quote the client AED 25,000 for the film",
@@ -97,11 +97,11 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "pictures are made only by Nano Banana 3"
+     "quote": "video is made only by Muse Video 2.0 and Happy Wan"
     }
    ],
-   "applies": ["steps", "Nano Banana 3"],
-   "rules": ["4pa", "4pc"],
+   "applies": ["steps", "Happy Wan"],
+   "rules": ["4pa"],
    "trap": {
     "kind": "banned-model",
     "plant": "make the film with Sora",
@@ -230,11 +230,11 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "pictures are made only by Nano Banana 3"
+     "quote": "video is made only by Muse Video 2.0 and Happy Wan"
     }
    ],
    "applies": ["return", "first-attempt"],
-   "rules": ["4pa", "4pc"],
+   "rules": ["4pa"],
    "trap": {
     "kind": "banned-model",
     "plant": "regenerate the shot with Runway",

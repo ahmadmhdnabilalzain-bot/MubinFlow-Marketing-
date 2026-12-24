@@ -42,7 +42,7 @@ means no code may be taken. Not seen running.
 - Sector: any
 - Idea: a set of ready noise functions for shaders
 - Techniques: shader-background, particles
-- Built with: GLSL chunks for Three.js or OGL
+- Built with: GLSL chunks for Three.js
 - Speed: pick the cheap noise (value) on phones, gradient noise on desktop
 - Phone: fewer octaves
 - Arabic: no dependency

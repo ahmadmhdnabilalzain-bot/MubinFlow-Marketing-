@@ -9,7 +9,7 @@ An example for the fixture client Daleel Home Care. Fictional.
   white-dialect, asked for by the client; Gulf word allowed: `الحين`)
 - Reader: Abu Dhabi householder, 40, phone, midday
 - Market: the UAE
-- Verdict: unsure (a pun and a sound the text cannot settle)
+- Verdict: unsure (a sound the text cannot settle)
 - Limits: a model's read of text; it cannot hear the reel
 - Release: none beyond the gate
 
@@ -44,7 +44,8 @@ Arabic as sent: `تكييفك مب بارد؟ نجيك الحين وبنصلحه
 - Reason: if the reel is voiced, the line's Emirati `ك` as `تش`
   matters; text cannot show it.
 - Level: 4
-- Fix: none; hear it.
+- Fix: no generated voice speaks Emirati in an ad: voice the line
+  without the Emirati sound, or a client's own Emirati reads it.
 - Client's choice (client's own reader, optional):
   "Does the voiced line sound natural for an Abu Dhabi householder?"
 
@@ -54,5 +55,5 @@ reel), religion, royalty, nation, season (summer, no Eid), names,
 numerals.
 
 ## Left out or avoided
-F3: the pun is rewritten out, or the line is left out and the
-client told, before the reel runs.
+F3: the Emirati sound is not voiced by us, and the client is told
+before the reel runs.

@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"fe97f29eb2",
+   "hash":"d5ecb37572",
    "tags":[
    "read","work","judges","making","arabic","slop","idea","design"
   ],"sections":[
@@ -186,9 +186,9 @@
   ]},
   {"file":
    "score-sheet.md",
-   "hash":"76cb78fdcf",
+   "hash":"bd2b361e30",
    "tags":[
-   "line","scored","piece","score","pass","sheet","benchmark","brand"
+   "line","scored","pass","piece","score","marked","sheet","benchmark"
   ],"sections":[
    [1,1,"Score sheet"],
    [8,2,"Lines"],
@@ -732,7 +732,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"34c352330a",
+   "hash":"f341c7e468",
    "tags":[
    "cards","page","scripts","arabic","names","seen","average",
    "restaurant"
@@ -1318,9 +1318,9 @@
   ]},
   {"file":
    "gota.md",
-   "hash":"70715f8f77",
+   "hash":"15c27f5844",
    "tags":[
-   "label","mark","wine","black","dripped","made","suits","white"
+   "label","mark","wine","black","dripped","suits","white","idea"
   ],"sections":[
    [1,1,"Gota: a wordmark dripped in ink"],
    [12,2,"What you see"],
@@ -1721,7 +1721,7 @@
   ]},
   {"file":
    "teamtailor.md",
-   "hash":"5ea65267b6",
+   "hash":"cf0ecc297e",
    "tags":[
    "letters","symbol","pink","wordmark","brand","people","ring","suits"
   ],"sections":[

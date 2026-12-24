@@ -7,7 +7,8 @@
 - Built from: `rough-cut` v1 (signed off), `generation-plan` v1 (signed
   off, all assets accepted), `production-plan` v1 (signed off),
   `brand-guidelines` v1
-- Engine: DaVinci Resolve Studio, colour-managed project; the
+- Engine: DaVinci Resolve Studio where the host passes it (tools.md),
+  else film_finish (Blender); colour-managed project; the
   before-and-after sheet is a final-engine render, not a draft
 - Piece id: c0155
 
@@ -24,8 +25,8 @@
   +6 per cent on the product only, 0 elsewhere; shadows pushed toward
   brown at 4 per cent, highlights untouched.
 - Carrier: `rimal_warm-roast_rec709_to_rec709_v2.cube` (33 points),
-  strength 85 per cent, skin protection on; shot CDLs first, look
-  second.
+  strength 85 per cent, skin protection on (Resolve only); shot CDLs
+  first, look second.
 - Reference frames: face s3 at 50 per cent; product s2 at 25 per
   cent; dark shot s1 at 75 per cent (stored in the grade folder).
 - Delivery checks: peak 92 per cent, floor 3 per cent, clipped share
@@ -54,7 +55,7 @@ All three shots take the look LUT after their CDL.
 ## Skin
 - Woman on the rooftop (s3), MST 6: skin angle 121 degrees (line near
   123), level 41 per cent (band for darker skin 25 to 50), chroma 27
-  per cent. The abaya floor held at 5 per cent so its edge stays
+  per cent. The dark coat floor held at 5 per cent so its edge stays
   against the dusk; her face was left alone by the look through the
   protection. Waxy skin on her cheeks: fine grain at 1.5 per cent, skin
   saturation -4 per cent, local contrast +4 on the face at a small

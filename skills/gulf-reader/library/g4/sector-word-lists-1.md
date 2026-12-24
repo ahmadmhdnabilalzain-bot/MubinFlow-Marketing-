@@ -167,7 +167,7 @@ why-not field.
 Raseef Realty (invented): `بيت العمر بملكية حرة وعائد مضمون، ببركة
 الله.` Grid: cell 2 yes (title and return claims), cell 4 yes (a
 blessing as a sales tag), cell 5 no, cell 6 cannot say. Verdict:
-`unsure`, claim named; level 2 finding for the blessing. Fix:
+`refused-risky`, level 1 for the blessing; claim named too. Fix:
 `مشاريع على الخارطة بحساب ضمان مسجّل.` The editor takes or leaves it.
 
 ## Failure modes

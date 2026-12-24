@@ -41,8 +41,9 @@ Map: tactics from "Tactics"; order from "First hour"; choice from
 Starting point: for the client's two or three pillar posts a month,
 read comments at 5, 15 and 60 minutes after posting [judgment]; for
 other posts, the normal shift. When to depart: a post about a launch,
-a price or a sensitive subject gets a person at the desk for the first
-hour and a named escalation contact. Trap: rushing a reply that is
+a price or a sensitive subject is watched through the first
+hour, with the client's named person as the escalation contact. Trap: rushing a
+reply that is
 wrong; the rule in
 [reply before sending](../../checklists/reply-before-sending.md)
 still applies.

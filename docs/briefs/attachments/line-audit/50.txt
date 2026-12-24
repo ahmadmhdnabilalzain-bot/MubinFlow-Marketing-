@@ -1,0 +1,7 @@
+skills/media-generation/still-requests.md
+skills/media-generation/transformations.md
+skills/media-generation/video-from-image.md
+skills/media-generation/video-from-text.md
+skills/media-generation/voice-arabic.md
+skills/media-generation/voice.md
+skills/media-generation/worked-decisions.md

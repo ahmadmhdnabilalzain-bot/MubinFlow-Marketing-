@@ -62,7 +62,7 @@ A device is filmed; its screen should show something else.
    area is clean (no live data). If it shows a secret, replace the
    whole shot, not just cover it.
 2. **Track**: four corners of the screen, by planar tracking, or
-   re-shoot where the tracker slips (no hand work; the agent
+   ask for a new take where the tracker slips (no hand work; the agent
    specifies the frames and checks the result).
 3. **Corner pin**: the new content is pinned to the tracked corners.
    In code, the four points give a projective transform (a 3 by 3
@@ -117,22 +117,22 @@ From sampled frames:
 
 Pick by the brief; the picks are judgment. [judgment]
 
-- Drawn flat frame: fits an explainer or a hook where the screen is
-  the point and the brand is graphic. Does not fit a premium hardware
+- Plain screen with no frame: fits an explainer or a hook where the
+  screen is the point and the brand is graphic. Does not fit a premium hardware
   brief, where edges, glass and reflection sell the device.
-- Drawn frame with turn (perspective, 12 to 25 degrees): fits a
+- Screen or pictured device turned (12 to 25 degrees): fits a
   reveal of two screens or a side view. Does not fit a walk-through
   that needs the text legible; keep the screen face-on.
 - Screen replacement on filmed footage: fits a real hand holding a real
   phone. Needs tracking and reflections kept on top; does not fit a
-  wobbling or occluded screen without a manual fix. Near alternative:
-  a drawn frame with a hand overlay.
-- Generic phone against a named model: use a generic outline unless the
+  wobbling or occluded screen. Near alternative:
+  a generated picture of a hand holding the device, screen set in.
+- Generic phone against a named model: use a generic device picture unless the
   client owns the product or has permission for the device's look;
   trademarks and trade dress are a rights question, not a craft one.
 - Right-to-left products: mirror the screen content and the gesture
   arrows, never the device frame or the hardware buttons.
 
 Traps: a frame that matches no real aspect ratio (a 9:16 screen in a
-9:19.5 body); text on the screen under 24 px at the canvas size; a
+9:19.5 body); text on the screen under 32 px at the canvas size; a
 screen that is brighter than the room it sits in, with no glow.

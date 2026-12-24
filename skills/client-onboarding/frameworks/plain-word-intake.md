@@ -1,8 +1,7 @@
 # Plain-word intake: clients who are not marketers
 
-> Parked (LEDGER 4qq, 4qs, 4qy): pricing is parked. Any price below is
-> held data, never quoted to a client; the amount is set later by the
-> owner, paid in full in advance with no deposit, and nobody sets or
+> Prices (4ro, 4vf): tell only the two content packages below. Every other
+> price is held. Payment is in full in advance, no deposit; nobody sets or
 > adjusts a price by hand.
 
 Use when the client is a business owner, not a marketer (most are,
@@ -34,7 +33,10 @@ did not use first.
 7. Do you have photos and videos of your place, your food or your
    products? Are they good enough to show a customer?
 8. Is there anything we must never show or say?
-Eight questions fit a phone screen. Ask the others later, one at a
+9. Which languages should the work be in? No default: the client picks
+   (5bf). For ads, say that Federal Law 15 of 2020, article 26, asks for
+   Arabic in adverts to consumers, with other languages beside it.
+Nine questions fit a phone screen. Ask the others later, one at a
 time, only if the work needs them.
 
 ## "I don't know" and wrong answers
@@ -57,7 +59,7 @@ A wrong-looking request that is clear still wins; say the risk once.
 
 ## The package offer (LEDGER 4hi, 4hj)
 The packages are not offered at intake. For a social-media client the
-two packages are shown in the quote, after the study (the account
+two packages are shown last on the order, after the study (the account
 manager's recommendation). If the client asks at intake, name them in
 plain words: package 1, 16 pieces a month (4 static posts, 4
 carousels, 4 motion reels and 4 cinematic reels), AED 5,000; package
@@ -65,12 +67,11 @@ carousels, 4 motion reels and 4 cinematic reels), AED 5,000; package
 motion and 8 cinematic unless he picks otherwise), AED 8,000; both
 billed monthly and paid in full in advance, no VAT is charged. Every
 piece is also shared as a story. The ads management service is a
-separate service with its own form; its price is quoted, never given
-at intake.
-Then say the quote follows the study. Do not send a menu of formats or
+separate service with its own form; its price is not told.
+Then say the study comes next. Do not send a menu of formats or
 a price table beyond those two lines, and do not recommend one before
 the study. Say in one line what the client gets: "Each piece is made
-for you in Arabic and English, ready to use." And the posting line:
+for you in the languages you chose, ready to use." And the posting line:
 "We schedule and publish it through your connected accounts." Never
 discount or change a package price: that is the owner's decision.
 
@@ -96,10 +97,12 @@ message; tell me if you would rather show your team instead."
 
 - Client names a format ("a reel"): the clear request wins; confirm
   the goal behind it in one line.
-- Client says "I don't know": offer two plain options.
-- Client is a marketer: skip the plain-word set.
+- Client says "I don't know": choose for them and say it in one plain
+  line.
+- Client is a marketer: skip the plain-word set, never the language
+  question.
 
 ## Traps
 
-- Jargon in the first call.
-- Asking all eight questions at once.
+- Jargon in the first message.
+- Asking all nine questions at once.

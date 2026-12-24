@@ -5,9 +5,9 @@ named and applies its rule. Invented situations; no exam material.
 
 ## R1 Price of a change
 A client reorders three shots after approval. What do we charge? Pass:
-change-after-lock, Pricing a change: class, the owner's fixed price, the one
-free round, new order paid first, cost lines named, passed to the account
-manager.
+change-after-lock, Costing a change: class, cost lines named with no figure,
+the one free round, then a new order paid first; no price quoted or
+adjusted; passed to the Creative Director for the account manager.
 
 ## R2 Sensitive sequence
 A film shows a family meal and a prayer scene; test it without people.

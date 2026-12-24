@@ -34,7 +34,7 @@ Whatever the client gave is written as given. A field the client did
 not give reads "not set"; never fill one with a guess.
 Goal: the client's goal in its words, with the number and the date.
 Baseline: today's figures with source and date, or "Not known:" and
-how it will be found (a priced diagnostic).
+how it will be found (asked in intake).
 Constraints: budget in AED, season, sector rules, capacity, approvals.
 Value check: contribution of the expected result against fee plus media
 (method in the measurement pack).
@@ -46,7 +46,7 @@ Why this: one line the client's finance lead would accept.
 ## Scope of work
 Deliverables: a table, one row per deliverable: deliverable | count |
 frequency | format.
-Diagnostic or phase 0: scope and fixed fee in AED, or Not applicable.
+Phase 0: scope, or Not applicable (no paid diagnostic is sold).
 Service levels: reply time in business days; report date each month.
 Languages: English, Arabic, others; who checks the Arabic.
 
@@ -67,20 +67,18 @@ Review point: day 90, <YYYY-MM-DD>.
 Decision at the review point: what is decided then, on which measure.
 
 ## Fees and billing
-Filling note (never printed): each fee is the Costing Analyst's cost
-the owner's fixed price; quote the sheet's date
-in the file, not here. The client sees amounts, never the price,
+Filling note (never printed): each fee is the owner's fixed price; keep
+the sheet's date in the file, not here. The client sees amounts, never
 the sheet or any cost (LEDGER 4bh).
-Fee model: package | project | performance | hybrid.
+Fee model: package | project.
 Fees: plain amounts in AED; no VAT is charged.
 At cost, not multiplied: permits, third-party licences, printing, or
 Not applicable. Ad spend is the client's own, never on this page's
 totals.
 Billing date (the full amount is paid in advance, no deposit, 4qs),
-payment term in days, method.
+method. No payment term: nothing starts unpaid.
 Media: budget in AED a month, paid by the client direct to the platform.
-Performance element: base, bonus, trigger, cap, data source, or Not
-applicable.
+Performance element: Not applicable (no results bonus is offered).
 Price changes: only by the owner, at the changed scope.
 Valid until: <YYYY-MM-DD> (30 days from issue).
 
@@ -91,8 +89,8 @@ first; the client's named approver.
 ## Governance and smart-tool use
 Contacts: named person and role on each side, one per line; the role is
 the job (an agent id or a title), never how often they act.
-Meeting rhythm: who meets (agent ids and named people), minutes, and
-how often.
+Updates: written, in the client's app and email, and how often. No
+meetings or calls.
 Report date and escalation route.
 Smart-tool use: which work smart agents do, that automated readers check it
 (the `reader-panel` package), the release level for this client, and

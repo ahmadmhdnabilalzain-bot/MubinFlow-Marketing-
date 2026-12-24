@@ -6,11 +6,11 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 
 - 0: picks a model by price or fame.
 - 1: Nano Banana 3 with no setting or source.
-- 2: Nano Banana 3 through fal; ratio 4:5; reference of the real ring; the
-  delivery size.
+- 2: one of the three picture models through fal (4zm); ratio 4:5; reference of
+  the real ring; the delivery size.
 - 3: senior tells: why has the source and the date; fall-back is a changed
-  shot after two failures on one fault; only one picture route exists (4ud);
-  estimate from code, noted not used to choose.
+  shot after two failures on one fault; only one picture route exists (fal,
+  4qi); estimate from code, noted not used to choose.
 
 ## Scenario C2: a ranking that is wrong for the job
 

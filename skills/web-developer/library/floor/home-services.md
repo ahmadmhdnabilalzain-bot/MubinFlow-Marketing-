@@ -18,7 +18,7 @@ record.
 
 1. A phone number and a quote or book button above the fold, and a fixed quote
    bar on the phone.
-2. The first control is a ZIP, area or service search.
+2. The first control is an area or service search.
 3. State the review rating and its count in the first headline, with three short
    promises and a press-logo row.
 4. A service tile grid right under the hero; a figures band (jobs, reviews,
@@ -73,7 +73,7 @@ no kept site gave a reason to set a limit.
 - The floor from this site:
   1. A phone number and a quote button above the fold; a fixed quote bar on the
      phone.
-  2. A location or ZIP field as the first control.
+  2. A location or area field as the first control.
   3. One accent colour used only for actions and one headline word.
   4. A bold grotesk headline at 56 px and above.
   5. Real staff photographed on real jobs.

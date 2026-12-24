@@ -8,8 +8,8 @@ the others). Technical questions only.
 Q: A client-service slip costs little and is undone in a day; a quoted price
 must change. Which mode for each?
 Key: The slip is delegated to the Account Manager within a limit; the price
-move is decided by the MD on a new sheet. Cost and reversibility pick the
-mode. File: frameworks/decision-rights.md.
+move is the owner's (4qs): the MD asks, with a new sheet. Cost and
+reversibility pick the mode. File: frameworks/decision-rights.md.
 
 ### QD17-ma2 [expert]
 Q: Why is "use your judgment" not a limit?
@@ -25,14 +25,14 @@ rights.md.
 
 ### QD17-ma4 [selection]
 Q: Scope is unknown and the client fears an open bill. Which model?
-Key: A capped time-and-materials discovery with a weekly count, then a
-project on a new sheet. A fixed fee would price a guess. File:
-frameworks/pricing-models.md.
+Key: No paid discovery is sold: a smaller first order, paid first, at the
+owner's price; unknown work is not priced by guess. File:
+frameworks/pitch-qualification.md.
 
 ### QD17-ma5 [expert]
 Q: A client wants a pure commission on sales. Answer?
-Key: Decline the pure form; offer a base from the owner's fixed price plus a
-capped tiered bonus, with the definition, window and data source locked.
+Key: Decline; no commission or bonus on top. Offer the catalogue price and
+a report on the client's own sales data.
 File: frameworks/pricing-models.md.
 
 ### QD17-ma6 [expert]
@@ -60,9 +60,9 @@ moved. File: frameworks/pricing-under-pressure.md.
 
 ### QD17-ma10 [selection]
 Q: A client already has a strong agency for social posts and wants
-campaigns. Which package?
-Key: Sell the campaign service alone, not the all-in-one; a bundle suits a
-client without a team. File: playbooks/pricing-and-packaging.md.
+campaigns. Which service?
+Key: Sell paid ads management alone; no all-in-one or bundle is sold. File:
+playbooks/pricing-and-packaging.md.
 
 ### QD17-ma11 [expert]
 Q: Where does the client's ad spend appear on the agency invoice?

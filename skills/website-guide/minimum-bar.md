@@ -90,6 +90,26 @@ This file holds no never items of its own.
     cannot finish in 120 seconds fails here. Sets: lesson from
     Lusion, Pitch, Appwrite captures that timed out.
 
+## Rich media (5bb): one of three, and fast
+
+A brand site carries at least one: **live 3D** (a WebGL scene), **film**,
+or **3D made in advance** (a sequence or stills rendered from real
+models). More is fine. Film and stills are made assets of the order,
+never a stock clip or a code-drawn shape. Write `rich-media.json` at the
+root of the built site:
+`{"routes":[{"kind":"film","why":"...","from":"<order asset or model>",
+"files":["assets/hero.mp4"]}]}`; `kind` is `live-3d`, `film` or
+`made-3d`, and live 3D needs no `from` or `files`.
+
+Optimise as far as it goes; `tools/site-vitals.mjs` checks:
+pictures in WebP or AVIF at the size shown; films compressed (5 MB at
+most), with a still first and loaded only when near (`poster`,
+`preload="none"`, no autoplaying `src`); 3D files compressed (Draco or
+Meshopt); no blocking script before the first screen; scripts split, so
+no more than 200 KB loads with the page. The loading limits are fails;
+a speed score under 90 is reported with what was optimised and what
+weighs most.
+
 ## Scoring rule
 
 Pick three showcase sites closest in kind to the candidate (for
@@ -104,12 +124,13 @@ instruction.
 ## Gates in code
 
 `site_check` runs these in code, so a miss is a FAIL, not a view:
-`canvas` (a brand page needs a large WebGL canvas, 4in), `static
-fallback` (reduced motion stops the scene and a still stays, 4gv),
-`pure black or white` (opaque CSS fills, text and WebGL clear
-colours, 4jg), `preloader` (nothing covers the page, 4jg, 4sh; a
-short opening that can be skipped and holds nothing back is allowed, a
-loading screen that makes the visitor wait is not)
+`rich media` (a brand page carries live 3D, film or 3D made in advance,
+named with why in `rich-media.json`, 5bb), `static fallback` (reduced
+motion stops the scene and a still stays, 4gv), `pure white` (opaque
+CSS fills, text and WebGL clear colours, 4jg; black is free, 5bb),
+`preloader` (nothing covers the page, 4jg, 4sh; a short opening that can
+be skipped and holds nothing back is allowed, a loading screen that
+makes the visitor wait is not)
 and `cursor` (the native pointer stays on touch and under reduced
 motion, 4jg).
 

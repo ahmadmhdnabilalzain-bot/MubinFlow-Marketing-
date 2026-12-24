@@ -24,9 +24,8 @@ whether it is the right piece [judgment].
    chain from the piece to the goal has no leap; misfit when the goal is
    named only in the title.
 2. **Audience.** Is it made for the person the brief names, in their
-   language, their channel, their hour? A Gulf-register Arabic line for a
-   mixed audience, or an English-only cut for an Arabic-first audience, is
-   a misfit.
+   language, their channel, their hour? A dialect the client did not ask
+   for, or a cut that drops a language the brief names, is a misfit.
 3. **Constraint.** Does it fit the budget, the time and the spend rules?
    An approach that needs a third attempt on every shot when the budget
    allows 1.4 average ([expected spend](../../frameworks/expected-spend.md))

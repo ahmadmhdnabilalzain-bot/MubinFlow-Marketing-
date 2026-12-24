@@ -12,9 +12,9 @@ and the spend already seen, inside the weekly `paid-report`.
 ## The idea
 
 Money leaks where the searcher's meaning and the offer part ways. The
-report finds three leaks and proposes a negative for each; a person
-decides. It cannot judge value, only spend and conversions, so you
-bring the judgement.
+report finds three leaks and proposes a negative for each; you
+decide and the client releases. It cannot judge value, only spend
+and conversions, so you bring the judgement.
 
 The three leaks: terms that cost money and never converted, terms
 whose words show intent the offer cannot meet (jobs, free, course),
@@ -64,7 +64,7 @@ campaign.
   junk, fix the signal first and rerun.
 - **Block narrow before wide.** An exact negative removes one search; a
   broad negative can remove a whole market. Prefer exact, then phrase;
-  broad needs a second person's eye.
+  broad needs a reviewer's check.
 - **Do not chase small money.** A term with AED 12 spent on a daily
   budget of AED 600 is noise. The line in step 2 exists so the list
   stays short enough to read.

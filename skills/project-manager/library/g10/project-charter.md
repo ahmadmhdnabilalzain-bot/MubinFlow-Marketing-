@@ -114,13 +114,13 @@ Depart from the grid when the client is one person: there is nothing
 to grid. Use the decider and delegate fields of the charter only.
 
 Trap: leaving the person who holds payment or the licence off the
-list because they never join calls. They stop projects.
+list because they never write. They stop projects.
 
 ## Communications matrix
 
 | Audience | What | How | When | From |
 |-|-|-|-|-|
-| decider | red items, decisions | call, then note | same day | PM |
+| decider | red items, decisions | written note | same day | PM |
 | approvers | what needs approval | board or email | at the gate | PM |
 | client team | status | report | weekly | PM |
 | agents | task changes | task board | on change | PM |

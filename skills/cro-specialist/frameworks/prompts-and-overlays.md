@@ -49,9 +49,10 @@ If one fails, fix the page and do not add the overlay. [judgment]
 ## Format by job
 
 - **Small banner or sticky bar**: for an announcement, a Ramadan hours
-  change, a delivery cut-off. Takes a small fraction of the screen, so
-  content stays readable. Google's guidance prefers small banners to
-  full-page interstitials. [S117]
+  change, a delivery cut-off. Never over the first screen: it sits in
+  the page flow or clear of headline and main action. Takes a small
+  fraction of the screen, so content stays readable. Google's guidance
+  prefers small banners to full-page interstitials. [S117]
 - **Slide-in from a corner**: for a soft ask after engagement
   (newsletter, WhatsApp channel). It must not cover the sticky call
   or WhatsApp bar.
@@ -94,7 +95,7 @@ If one fails, fix the page and do not add the overlay. [judgment]
 
 ## Copy that earns the interruption
 
-- Headline names the gain in the visitor's words: "Get the 2026
+- Headline names the gain in the visitor's words: "Get the
   price list on WhatsApp" beats "Join our newsletter". [judgment]
 - Ask for the least data that does the job: a phone number for
   WhatsApp, or an email for a PDF; never both and a name too

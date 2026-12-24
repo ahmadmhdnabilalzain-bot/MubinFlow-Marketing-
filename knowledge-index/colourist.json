@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"3d33546c4f",
+   "hash":"18435ce13f",
    "tags":[
    "reading","looks","grade","playbooks","frameworks","shot","colour",
    "skin"
@@ -19,9 +19,9 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"b8df8090e8",
+   "hash":"cc6639914a",
    "tags":[
-   "supports","title","https","published","publisher","tier","retrieved",
+   "supports","title","published","publisher","tier","https","retrieved",
    "itu-r"
   ],"sections":[
    [1,1,"Sources"],
@@ -120,12 +120,12 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"1fcabf0644",
+   "hash":"cd003dad53",
    "tags":[
-   "engine","render","files","space","edit","grade","colour","draft"
+   "engine","render","files","space","edit","colour","draft","grade"
   ],"sections":[
    [1,1,"Tools"],
-   [7,2,"DaVinci Resolve Studio (finishing engine)"],
+   [7,2,"DaVinci Resolve Studio (not bought, LEDGER 4bv)"],
    [30,2,"Which engine does what here"],
    [38,2,"Blender (second engine)"],
    [53,2,"The edit suite (the editor's eyes and its draft engine)"],
@@ -136,17 +136,17 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"2e96294ef4",
+   "hash":"2bbc765e36",
    "tags":[
    "warm","colour","skin","grade","look","cent","changes","check"
   ],"sections":[
    [1,1,"The UAE angle"],
    [10,2,"Light"],
    [25,2,"People and dress"],
-   [38,2,"Colour and symbols"],
-   [54,2,"Screens"],
-   [64,2,"Language and graphics"],
-   [71,2,"Failure modes"]
+   [42,2,"Colour and symbols"],
+   [58,2,"Screens"],
+   [68,2,"Language and graphics"],
+   [75,2,"Failure modes"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -170,39 +170,39 @@
  {"dir":"examples","files":[
   {"file":
    "grade-pass-rimal.md",
-   "hash":"8631e6a89a",
+   "hash":"dc85dcd1fc",
    "tags":[
    "cent","skin","shot","crema","face","brightness","full","hero"
   ],"sections":[
    [1,1,"Grade pass (grade-pass)"],
-   [14,2,"Look"],
-   [43,2,"Per shot"],
-   [54,2,"Skin"],
-   [65,2,"Consistency"],
-   [78,2,"Open issues"],
-   [85,2,"Open items"],
-   [90,2,"Hand-off"]
+   [15,2,"Look"],
+   [44,2,"Per shot"],
+   [55,2,"Skin"],
+   [66,2,"Consistency"],
+   [79,2,"Open issues"],
+   [86,2,"Open items"],
+   [91,2,"Hand-off"]
   ]},
   {"file":
    "grade-pass-sahaab.md",
-   "hash":"9fcc7e644f",
+   "hash":"0910203ee8",
    "tags":[
    "cent","shot","skin","face","grade","look","frames","graded"
   ],"sections":[
    [1,1,"Grade pass (grade-pass)"],
-   [12,2,"Look"],
-   [32,2,"Per shot"],
-   [41,2,"Skin"],
-   [50,2,"Consistency"],
-   [62,2,"Open issues"],
-   [72,2,"Open items"],
-   [77,2,"Hand-off"]
+   [13,2,"Look"],
+   [33,2,"Per shot"],
+   [42,2,"Skin"],
+   [51,2,"Consistency"],
+   [63,2,"Open issues"],
+   [73,2,"Open items"],
+   [78,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
   {"file":
    "arabic-and-bilingual.md",
-   "hash":"f2f176b011",
+   "hash":"90cb3f8328",
    "tags":[
    "arabic","colour","text","grade","type","wall","frame","plate"
   ],"sections":[
@@ -211,7 +211,7 @@
    [21,2,"Steps"],
    [42,2,"Failure modes"],
    [48,2,"Worked example (fixture)"],
-   [57,2,"Arabic-first replies"],
+   [57,2,"Replies in the client's languages"],
    [84,2,"Checking Arabic title letterforms"],
    [109,2,"Title contrast, solved from the ratio"],
    [126,2,"Candle flicker against a fault"],
@@ -236,18 +236,18 @@
   ]},
   {"file":
    "cinema-and-hdr-finishing.md",
-   "hash":"af3b8681ef",
+   "hash":"400301a688",
    "tags":[
-   "cinema","master","render","spec","ceiling","screen","sheet","film"
+   "cinema","mastering","render","sheet","spec","ceiling","film","screen"
   ],"sections":[
    [1,1,"Cinema and HDR finishing"],
-   [8,2,"What a cinema master is"],
-   [22,2,"Make it as its own render"],
-   [41,2,"Cinema checks that differ from a phone"],
-   [54,2,"The spec sheet and the screen"],
-   [66,2,"Worked arithmetic"],
-   [80,2,"Failure modes"],
-   [88,2,"Choosing"]
+   [12,2,"What a cinema master is"],
+   [26,2,"Make it as its own render"],
+   [45,2,"Cinema checks that differ from a phone"],
+   [58,2,"The spec sheet and the screen"],
+   [71,2,"Worked arithmetic"],
+   [85,2,"Failure modes"],
+   [93,2,"Choosing"]
   ]},
   {"file":
    "colour-pipeline.md",
@@ -287,7 +287,7 @@
   ]},
   {"file":
    "hdr-and-wide-gamut.md",
-   "hash":"24b9d511c0",
+   "hash":"5cf6f95311",
    "tags":[
    "mastering","clip","phone","shots","films","wall","check","converted"
   ],"sections":[
@@ -340,7 +340,7 @@
   ]},
   {"file":
    "masters-and-spec.md",
-   "hash":"10c3cd66a9",
+   "hash":"ed454e4592",
    "tags":[
    "masters","file","spec","cinema","film","range","copy","grade"
   ],"sections":[
@@ -379,7 +379,7 @@
   ]},
   {"file":
    "photosensitivity-flash-tests.md",
-   "hash":"67953376d3",
+   "hash":"8cf6f4549b",
    "tags":[
    "flash","s35802","tests","frame","areas","cent","harmful","rules"
   ],"sections":[
@@ -395,7 +395,7 @@
   ]},
   {"file":
    "platform-re-encoding.md",
-   "hash":"59081fada1",
+   "hash":"f5813797b8",
    "tags":[
    "platform","read","upload","converts","grade","page","range","tags"
   ],"sections":[
@@ -411,7 +411,7 @@
   ]},
   {"file":
    "reading-scopes.md",
-   "hash":"ba3385a31c",
+   "hash":"79ced541ed",
    "tags":[
    "cent","reading","type","coloured","frame","line","clipping","wall"
   ],"sections":[
@@ -446,7 +446,7 @@
   ]},
   {"file":
    "tool-fluency.md",
-   "hash":"7fea422fd7",
+   "hash":"e4c8bf260f",
    "tags":[
    "tool","send","back","baselight","capcut","exported","hand-off",
    "space"
@@ -461,7 +461,7 @@
   ]},
   {"file":
    "two-engines.md",
-   "hash":"a761a50fdf",
+   "hash":"d0ab78da19",
    "tags":[
    "blender","resolve","space","engine","colour","grade","look","same"
   ],"sections":[
@@ -564,9 +564,9 @@
   ]},
   {"file":
    "daleel-night-call-film.md",
-   "hash":"bdf806666b",
+   "hash":"51c6a4f7c7",
    "tags":[
-   "shot","night","sand","three","setting","skin","value","cent"
+   "night","shot","sand","three","setting","skin","value","cent"
   ],"sections":[
    [1,1,"Worked example: Daleel Home Care \"late call\" film, day …"],
    [9,2,"Brief"],
@@ -580,7 +580,7 @@
   ]},
   {"file":
    "day-for-night.md",
-   "hash":"4a54dafefc",
+   "hash":"eee45e1132",
    "tags":[
    "night","lights","hour","shot","sand","stops","blue","darkens"
   ],"sections":[
@@ -648,7 +648,7 @@
   ]},
   {"file":
    "look-and-time-of-day.md",
-   "hash":"2c91f43d01",
+   "hash":"4e66beb2c2",
    "tags":[
    "look","colour","beats","shot","words","done","skin","frame"
   ],"sections":[
@@ -656,10 +656,10 @@
    [5,2,"Trigger"],
    [11,2,"Inputs"],
    [18,2,"Steps"],
-   [45,2,"Quality gate"],
-   [58,2,"Output"],
-   [64,2,"Failure modes"],
-   [74,2,"Choosing"]
+   [46,2,"Quality gate"],
+   [59,2,"Output"],
+   [65,2,"Failure modes"],
+   [75,2,"Choosing"]
   ]},
   {"file":
    "looks-catalogue.md",
@@ -691,9 +691,9 @@
   ]},
   {"file":
    "phone-screens-and-peaks.md",
-   "hash":"1573a7c84c",
+   "hash":"81c8172485",
    "tags":[
-   "peak","nits","brightness","grade","light","phone","dark","screens"
+   "peak","nits","grade","brightness","screens","light","phone","check"
   ],"sections":[
    [1,1,"Phone screens: peak brightness, surround, how to judge …"],
    [12,2,"When to use"],
@@ -751,7 +751,7 @@
   ]},
   {"file":
    "rimal-phone-launch-pipeline.md",
-   "hash":"4c32370df9",
+   "hash":"9177e04e85",
    "tags":[
    "clips","colour","gold","aces","render","step","read","three"
   ],"sections":[
@@ -824,7 +824,7 @@
   ]},
   {"file":
    "example-rimal-recut-handoff.md",
-   "hash":"1833e9f0ed",
+   "hash":"c5a60af188",
    "tags":[
    "shots","pass","clip","cube","grade","post","hand","house"
   ],"sections":[
@@ -1016,22 +1016,22 @@
   ]},
   {"file":
    "brief-the-shooter.md",
-   "hash":"98b36456ff",
+   "hash":"93134f8dec",
    "tags":[
-   "brief","frame","sends","balance","shoots","shot","white","footage"
+   "frame","brief","sends","balance","footage","shoots","white","light"
   ],"sections":[
    [1,1,"Playbook: brief the shooter so the grade starts clean"],
-   [9,2,"Trigger"],
-   [14,2,"Inputs"],
-   [19,2,"Steps"],
-   [34,2,"The brief (send as written)"],
-   [57,2,"Decision points"],
-   [64,2,"Quality gate"],
-   [69,2,"Output"],
-   [74,2,"Failure modes"],
-   [80,2,"Effort"],
-   [84,2,"Worked example (fixture)"],
-   [93,2,"Choosing"]
+   [11,2,"Trigger"],
+   [15,2,"Inputs"],
+   [20,2,"Steps"],
+   [35,2,"The brief (send as written)"],
+   [58,2,"Decision points"],
+   [65,2,"Quality gate"],
+   [70,2,"Output"],
+   [75,2,"Failure modes"],
+   [81,2,"Effort"],
+   [85,2,"Worked example (fixture)"],
+   [94,2,"Choosing"]
   ]},
   {"file":
    "build-a-look.md",
@@ -1053,7 +1053,7 @@
   ]},
   {"file":
    "calibration-and-viewing.md",
-   "hash":"bf2c9a139a",
+   "hash":"c559a81bcf",
    "tags":[
    "read","screen","brightness","checks","grade","master","measured",
    "skin"
@@ -1073,9 +1073,9 @@
   ]},
   {"file":
    "client-review-session.md",
-   "hash":"beeb282a8a",
+   "hash":"afc3f8aa71",
    "tags":[
-   "notes","look","client","record","version","account","asks","client's"
+   "notes","look","client","record","version","account","asks","chat"
   ],"sections":[
    [1,1,"Playbook: look review with the client"],
    [13,2,"Trigger"],
@@ -1083,34 +1083,34 @@
    [22,2,"Steps (prepare)"],
    [38,2,"Steps (after)"],
    [54,2,"After approval"],
-   [77,2,"Decision points"],
-   [85,2,"When two stakeholders give opposite colour notes"],
-   [109,2,"Quality gate"],
-   [114,2,"Failure modes"],
-   [120,2,"Worked example (fixture)"],
-   [128,2,"Choosing"]
+   [79,2,"Decision points"],
+   [87,2,"When two stakeholders give opposite colour notes"],
+   [111,2,"Quality gate"],
+   [116,2,"Failure modes"],
+   [122,2,"Worked example (fixture)"],
+   [130,2,"Choosing"]
   ]},
   {"file":
    "deliver-for-platforms.md",
-   "hash":"72ab08ae14",
+   "hash":"c50d6f6686",
    "tags":[
-   "platforms","grade","film","master","check","range","limited","editor"
+   "platforms","grade","film","check","master","range","limited","editor"
   ],"sections":[
    [1,1,"Playbook: deliver for platforms"],
    [3,2,"Trigger"],
    [8,2,"Inputs"],
    [13,2,"Steps"],
    [30,2,"Decision points"],
-   [39,2,"Quality gate"],
-   [44,2,"Output"],
-   [49,2,"Failure modes"],
-   [55,2,"Effort"],
-   [59,2,"Settings and numbers to check (read 2026-12-14)"],
-   [79,2,"Choosing"]
+   [40,2,"Quality gate"],
+   [45,2,"Output"],
+   [50,2,"Failure modes"],
+   [56,2,"Effort"],
+   [60,2,"Settings and numbers to check (read 2026-12-14)"],
+   [80,2,"Choosing"]
   ]},
   {"file":
    "deliver-hdr-or-not.md",
-   "hash":"1a85356492",
+   "hash":"9dec91a4f5",
    "tags":[
    "master","grade","platform","shot","clip","film","verified","done"
   ],"sections":[
@@ -1121,12 +1121,12 @@
    [38,2,"Rule: deliver SDR only"],
    [54,2,"Decision points"],
    [67,2,"Tone-mapping failures"],
-   [80,2,"Quality gate"],
-   [86,2,"Output"],
-   [92,2,"Failure modes"],
-   [99,2,"Effort expected"],
-   [107,2,"HDR and photosensitivity checks"],
-   [129,2,"Choosing"]
+   [81,2,"Quality gate"],
+   [87,2,"Output"],
+   [93,2,"Failure modes"],
+   [100,2,"Effort expected"],
+   [108,2,"HDR and photosensitivity checks"],
+   [130,2,"Choosing"]
   ]},
   {"file":
    "grade-a-film.md",
@@ -1259,7 +1259,7 @@
   ]},
   {"file":
    "resolve-node-finishing.md",
-   "hash":"3cb37b66b2",
+   "hash":"38b92d114d",
    "tags":[
    "node","clips","edition","look","inputs","resolve","space","output"
   ],"sections":[
@@ -1267,14 +1267,14 @@
    [11,2,"Trigger"],
    [16,2,"Inputs"],
    [21,2,"Steps"],
-   [66,2,"ACES set-up (when a pipeline is ACES)"],
-   [99,2,"Decision points"],
-   [108,2,"Quality gate"],
-   [114,2,"Output"],
-   [119,2,"Failure modes"],
-   [127,2,"Effort"],
-   [131,2,"Worked example (fixture)"],
-   [141,2,"Choosing"]
+   [67,2,"ACES set-up (when a pipeline is ACES)"],
+   [100,2,"Decision points"],
+   [109,2,"Quality gate"],
+   [115,2,"Output"],
+   [120,2,"Failure modes"],
+   [128,2,"Effort"],
+   [132,2,"Worked example (fixture)"],
+   [142,2,"Choosing"]
   ]},
   {"file":
    "rework-after-refusal.md",
@@ -1315,7 +1315,7 @@
   ]},
   {"file":
    "skin-and-dress.md",
-   "hash":"2ae71c3c69",
+   "hash":"46f0908a8a",
    "tags":[
    "face","window","cloth","band","readings","light","line","cent"
   ],"sections":[
@@ -1324,19 +1324,20 @@
    [8,2,"Inputs"],
    [13,2,"Steps"],
    [40,2,"Decision points"],
-   [62,2,"White dress and the clip rule"],
-   [80,2,"Face and cloth in one frame: worked arithmetic"],
-   [96,2,"Mixed light with an LED: worked case"],
-   [111,2,"Refusals that stay inside the grade"],
-   [143,2,"Quality gate"],
-   [148,2,"Output"],
-   [152,2,"Failure modes"],
-   [158,2,"Effort"],
-   [162,2,"Choosing"]
+   [62,2,"Generated people and Emirati dress"],
+   [69,2,"White dress and the clip rule"],
+   [87,2,"Face and cloth in one frame: worked arithmetic"],
+   [103,2,"Mixed light with an LED: worked case"],
+   [118,2,"Refusals that stay inside the grade"],
+   [150,2,"Quality gate"],
+   [155,2,"Output"],
+   [159,2,"Failure modes"],
+   [165,2,"Effort"],
+   [169,2,"Choosing"]
   ]},
   {"file":
    "variants-and-same-day.md",
-   "hash":"77b99fe268",
+   "hash":"fc1f1e75dc",
    "tags":[
    "clip","hours","grade","master","check","minutes","look","shots"
   ],"sections":[
@@ -1378,7 +1379,7 @@
  {"dir":"templates","files":[
   {"file":
    "grade-pass.md",
-   "hash":"1a154643e5",
+   "hash":"ae950a03cd",
    "tags":[
    "shot","space","version","checking","clipped","film","item","list"
   ],"sections":[

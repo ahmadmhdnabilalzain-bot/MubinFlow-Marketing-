@@ -14,11 +14,11 @@ film; say so in the plan.
 ## Who does the in-person part
 
 - Host: the client's own face (founder, doctor with approval, chef), a
-  creator under contract (see the
-  [creator playbook](creator-collaboration.md)), or an agency person.
+    creator under contract (see the
+  [creator playbook](creator-collaboration.md)).
   A generated presenter is not a live host.
 - Camera and sound: the client's person with a phone and a lavalier
-  microphone, or a freelance crew (see
+  microphone, or a crew the client hires (see
   [vendors and budget](production-vendors-and-budget.md)).
 - Moderator: a second person watches chat, with the
   [response matrix](../frameworks/response-matrix.md) and a stop word.

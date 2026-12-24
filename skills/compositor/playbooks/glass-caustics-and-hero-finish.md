@@ -35,7 +35,8 @@ bottle to define its edges, camera height as the plate's, same
 distance. Pick the supplied photograph whose camera angle is within
 10 degrees of the plate's; with a plate at 8 degrees above, the 10
 degree photograph is 2 degrees off and passes, the 0 degree one is 8
-off and is a second choice. If none passes, a reshoot is the answer,
+off and is a second choice. If none passes, ask the client for a new
+photograph,
 not a key.
 
 ## Step 2: track and scale together
@@ -48,7 +49,7 @@ last and worst frames to within 1 px.
 
 ## Step 3: the layers, bottom to top
 
-1. Plate (enlarged by the generation plan's asset, if so; see step 5).
+1. Plate (resized to 1080p at most; see step 5).
 2. Contact shadow: blur 4 to 8 per cent of the bottle's width, 35 to
    55 per cent opacity, tight to the base.
 3. Cast shadow: away from the window; length from a plate object (an
@@ -76,16 +77,17 @@ the bottle:
 - Slow: it moves with the push and with a drifting cloud or a
   curtain, not like water in a pool, at a few pixels a second.
 - Never on the product, and never the same patch on every frame.
-- Made on the desk by a person with a caustic render of a plain glass
+- Made with a Blender caustic render of a plain glass
   model of similar size, or by a service; held for machine check.
 
-## Step 5: when the plate was enlarged
+## Step 5: when the plate was resized
 
-A plate enlarged by 2 times (a generation asset, here A2) is past the
-1.5 that survives. Do not sharpen the product to meet it:
+A 720p plate in a 1080p film is a plain resize; no upscaler makes it
+sharper and nothing goes past 1080p (5ay, 4pa). Do not sharpen the
+product to meet it:
 - Match the product's edge width to the plate's within 0.5 px.
 - Blur the product 0.3 to 0.6 px.
-- Recommend a re-generation at size and read the asset's result.
+- Ask the Generation Specialist for a new take if the plate is too soft.
 
 ## Step 6: the cap, the label, the liquid
 
@@ -95,11 +97,9 @@ A plate enlarged by 2 times (a generation asset, here A2) is past the
   divided out [S32].
 - The label is compared character for character at 100 per cent on the
   first, middle and last frames; Arabic and Latin both.
-- A swirl in the liquid needs real footage of the real bottle on a
-  slider, with real liquid. If no such shoot exists, decline and say so
-  to the Creative Director with the cost class: a shoot (a day, a
-  slider, a handler, a set) that no generation-plan asset covers, so it
-  needs an amendment with a quote.
+- A swirl in the liquid needs real footage of the real bottle. We book
+  no shoot (4so): ask the client for their own footage; without it,
+  decline and say so to the Creative Director.
 
 ## Step 7: pipeline and delivery
 
@@ -121,7 +121,7 @@ example:
 - Caustic light through the glass: yes, on the marble, motivated by
   the window; 2 to 4 hours, held.
 - The liquid swirling: no, unless the real bottle is filmed with real
-  liquid; a shoot, needing an amendment and a quote.
+  liquid; only the client's own footage gives it.
 - The cap richer: not by hue; a harder specular, 1 hour, cap within
   delta E 2000 of 3.
 

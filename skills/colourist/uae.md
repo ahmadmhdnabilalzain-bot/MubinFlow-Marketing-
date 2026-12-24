@@ -19,7 +19,7 @@ colour. Figures are starting points [judgment].
 - Interiors mix daylight with warm LED (2,700 to 3,000 K) in malls,
   majlis and cafés. Balance for the face; let the room run warm by up
   to 1,000 to 1,500 K.
-- Dusk is short; evening shoots for Ramadan are warm and low. Protect
+- Dusk is short; evening footage for Ramadan is warm and low. Protect
   skin from being pushed to orange by the warm look.
 
 ## People and dress
@@ -29,7 +29,11 @@ colour. Figures are starting points [judgment].
 - White national dress for men (kandura, ghutra) and black abaya and
   sheyla for women are common in frame. Detail in white at 85 to 93
   per cent and in black at 3 to 8 per cent keeps folds and edges
-  (skin-and-dress).
+  (skin-and-dress). These are real people in a client's own
+  footage or photographs. No generated person wears or is presented
+  in Emirati national dress (kandura, ghutra, agal, or abaya with
+  shayla): send such a shot back to generation-specialist (agency
+  reading until the official text is found).
 - Do not lighten or darken a person's skin to suit a market's idea of
   an ideal; it changes the person and reads badly on a phone.
 - Modest-dress edges (hijab, sheyla, ghutra) are clean cut-outs when

@@ -26,7 +26,8 @@ What changes in this role in the UAE. General market facts live in the
 
 ## Language and direction
 
-- Most clients need English and Arabic; Hindi and Urdu appear on
+- Ask which languages (5bf); English and Arabic are the usual answer,
+  and Hindi and Urdu appear on
   service trades (Daleel Home Care customers). Arabic is a separate URL
   and a separate test pass: [bilingual RTL](playbooks/bilingual-rtl-pages.md).
 - Use `lang="ar" dir="rtl"`. `lang` does not set direction. [S13]
@@ -95,8 +96,8 @@ What changes in this role in the UAE. General market facts live in the
   Google Cloud's locations page names no UAE region. [S121][S16118]
 - Cloudflare lists a Dubai city location, so a CDN can
   serve from in country; Shopify's own CDN is also backed by
-  Cloudflare. [S122][S16104] Test time to first byte from a UAE mobile
-  network, not just from a lab in Europe. [S3]
+  Cloudflare. [S122][S16104] Ask the client to check time to first byte
+  from a UAE mobile network; a lab in Europe is not enough. [S3]
 - Plan limits of UAE web hosts (shared hosting storage, inodes, mail
   caps): the pack names no host plan, so none is stated. Read the
   client's plan page the same day before promising a size or a
@@ -132,7 +133,7 @@ pay later (Tabby, Tamara), cash on delivery, couriers.
   White Friday and December gifting; see Rimal Roastery's pattern.
 - Friday is the half working day in many UAE businesses; do not leave a
   release unattended into the weekend; weekend alerts need a named
-  owner (an agent or a client contact).
+  owner (an agent or a client contact). [judgment]
 
 ## Privacy and consent
 

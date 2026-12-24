@@ -10,8 +10,11 @@ Verified: 2026-12-16. No client is named here. The flow is defined in
   dialect only when the client asks for it. The arabic-editor checks
   it and it passes the Arabic gate (4me). The gulf-reader reads
   `website-copy` for the cultural read only, never for grammar.
-- The client chooses the languages (5bf); a third one is inside
-  the order (4rk). New pages are inside the order.
+- Every order asks the client which language or languages (and which
+  dialect, where they want one) before work starts; the answer rules
+  every page and no language is assumed, added or dropped (5bf, in
+  place of 4rs). A language added later is inside the order (4rk), and
+  so are new pages.
 - Another service (logo, social, search) is answered with a link to
   that service's own chat, never handled here (4rk). We sell no
   templates, theme packs or ready-made sector sites (4tj), make no game
@@ -40,7 +43,8 @@ Each step needs the one before it signed off. Nothing starts early.
    refused (4ph, 4pi). The stages: business and goal; brand taste (two
    or three liked sites become the order's benchmarks, or three style
    directions when none are named); scope and tools; launch logistics;
-   local details. Missing assets are flagged and filled with
+   local details, and
+   the language question (5bf). Missing assets are flagged and filled with
    placeholder copy and Nano Banana 3 pictures; the deliverable list is
    confirmed by the client's word "Confirmed" before building (4pj). An
    upgrade records a change list against the current site, each page,
@@ -101,8 +105,8 @@ Each step needs the one before it signed off. Nothing starts early.
    (4re). A rejected look is retired, not polished: words, logic and
    legal text carry over.
 4. **Copy and the picture set**, both from what is signed.
-   - `website-copy`: the copywriter writes every page in English and
-     Modern Standard Arabic, from the signed concept. Reviewers:
+   - `website-copy`: the copywriter writes every page in the
+     languages the client chose (5bf), from the signed concept. Reviewers:
      arabic-editor (language), gulf-reader (culture). Sign-off:
      creative-director.
    - `website-visuals`: the generation-specialist plans the pictures from
@@ -132,7 +136,8 @@ Each step needs the one before it signed off. Nothing starts early.
 9. **Delivery.** The project-manager prepares `website-launch`. The
    operations-manager signs off. We never host and never sell or
    register a domain (4qt, 4rz): the client gets the finished site as
-   a zip with plain English and Arabic instructions and a set-up guide
+   a zip with plain instructions in the client's language (5bf) and a
+   set-up guide
    for every common registrar and host, written for the least
    technical reader (4rx, 4nf); the order is delivered and closed on
    our side, and when the client has a host we help them link up by

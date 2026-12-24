@@ -1,4 +1,3 @@
-# sony: pieces not yet viewed
+# sony: pending
 
-Retry when Gemini calls succeed again; large files via Files API.
-
+None. Every pulled piece was viewed.

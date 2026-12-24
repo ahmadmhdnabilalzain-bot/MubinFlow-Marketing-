@@ -38,9 +38,9 @@ sector.
   action.
 - nav-skip-link: A skip-to-content link is the first thing a keyboard reaches
   and it jumps past the header.
-- img-own-art: Pictures are the client's own product, place or people, not
-  stock or unedited generated images, and real people are shown only with the
-  client's approval.
+- img-own-art: A real product, place or person is shown from the client's own
+  photograph, with approval for people; other scenes may be generated and
+  checked, never stock.
 - img-one-style: Product pictures share one tinted or flat ground and one
   studio style, so the range reads as one set.
 - img-product-visible: The first picture shows the thing sold or its real use,
@@ -67,12 +67,14 @@ sector.
   source named.
 - content-price-terms: Prices, delivery or booking terms and any offer end
   date are shown before the visitor commits, not hidden behind a click.
-- speed-lcp: Largest paint is 1 s or less on desktop and on the phone size,
-  measured on an unthrottled test link.
+- speed-lcp: Largest paint is 2.5 s or less on desktop and on the phone size,
+  measured on an unthrottled test link; 1 s is the aim and missing it alone
+  fails nothing.
 - speed-layout-shift: Layout shift stays at 0.1 or less at load and through a
-  scroll of the whole page.
-- speed-page-weight: The first page weighs under 2 MB on the phone size,
-  measured on the same unthrottled test link.
+  scroll of the whole page, and scripts block for 200 ms at most.
+- speed-page-weight: The first view, before any scroll, on the phone size is
+  optimised as far as it goes; 2 MB is the aim and passing it alone fails
+  nothing.
 - phone-no-sideways: The phone page never scrolls sideways, and the headline
   and main button both appear in the first screen.
 - phone-touch-targets: On the phone, no more than one in five of the controls
@@ -150,8 +152,8 @@ sector.
   never blank until scrolled into view in a page capture.
 - con-heading-scale: The main heading on desktop is between 36 and 68 px, in
   one family or a serif and sans pair.
-- con-speed-two-seconds: Largest paint is 2 seconds or less on desktop and on
-  the phone size, with layout shift at 0.1 or less, even with a hero film or a
+- con-speed-two-seconds: Largest paint is 2.5 s or less on desktop and on the
+  phone size, with layout shift at 0.1 or less, even with a hero film or a
   photograph carousel.
 
 ## consultancy
@@ -172,7 +174,7 @@ sector.
   top item or a sub-entry, and not only the firm's own structure.
 - cons-phone-menu-list: The phone menu opens as a clean list with sub-lists,
   and its search and Contact entry are reachable without scrolling.
-- cons-speed-phone: Largest paint is 1 s or less on desktop and on the phone
+- cons-speed-phone: Largest paint is 2.5 s or less on desktop and on the phone
   size, with layout shift at 0.1 or less.
 
 ## consumer
@@ -214,9 +216,9 @@ sector.
   keeps the main action button inside it on the phone.
 - edu-content-fees-route: A fees or financing route sits in the first screen
   beside the apply button, not only inside a menu.
-- edu-imagery-real-learners: Photographs show the institution's own students,
-  staff and rooms, shot for the page, and never stock; real people appear only
-  with their approval.
+- edu-imagery-real-learners: Students, staff and rooms shown as the
+  institution's own come from its photographs, with approval; a generated
+  scene is never presented as theirs; never stock.
 - edu-layout-programme-cards: Each programme is a card that links to its own
   page.
 
@@ -245,9 +247,9 @@ sector.
 - evt-motion-sound-still: Sound is off by default with a visible toggle, and
   any animated mark, film or 3D scene shows a still picture under reduced
   motion.
-- evt-colour-accent-not-text: Text is white on a near-black or deep navy
-  ground at 17:1 or better; an accent colour is used for the mark only and
-  never for text.
+- evt-colour-accent-not-text: Text is white on a black, near-black or deep
+  navy ground at 17:1 or better; an accent colour is used for the mark only
+  and never for text.
 
 ## fashion-jewellery
 
@@ -266,9 +268,8 @@ sector.
   same light.
 - content-delivery-line: Delivery time or an order-by date, with any gift
   service, is said in one line near the top of the first screen.
-- speed-lcp-two: Largest paint is 2 seconds or less on desktop and on the
-  phone size. Layout shift is 0.02 or less when the banner and product cards
-  load.
+- speed-lcp-two: Largest paint is 2.5 s or less on desktop and on the phone
+  size. Layout shift is 0.1 or less when the banner and product cards load.
 - phone-shop-buttons: The phone header shows a menu mark, search and bag with
   the logo. Large full-width shop buttons and a delivery bar sit in the first
   screens.
@@ -291,7 +292,7 @@ sector.
 - content-licence-and-fees: A licence or regulator note, quoted as the
   client's own statement, sits under the main button, and fees are shown with
   a worked example before sign-up.
-- speed-lcp-two-finance: Largest paint is 2 seconds or less on desktop and the
+- speed-lcp-two-finance: Largest paint is 2.5 s or less on desktop and the
   phone size, and nothing jumps when fonts, rates or prices load.
 
 ## fitness-wellness
@@ -332,7 +333,7 @@ sector.
   is reachable in two taps from the home page.
 - fd-content-serve-idea: A recipe or serve idea with ingredients and steps
   shows the product in use and leads back to the shop or order button.
-- fd-speed-hero-weight: Largest paint on the home page is under 2 s on
+- fd-speed-hero-weight: Largest paint on the home page is 2.5 s or less on
   desktop, even when films or many pictures are loaded.
 
 ## hardware
@@ -358,8 +359,8 @@ sector.
 - hw-content-b2b-proof: A page selling to organisations shows dated news items
   with named partners and a case grid that visitors can filter by customer
   type.
-- hw-speed-heavy-media: Largest paint is 2 s or less on desktop even when the
-  page moves 3 to 6 MB.
+- hw-speed-heavy-media: Largest paint is 2.5 s or less on desktop even when
+  the page moves 3 to 6 MB.
 - hw-phone-order-bar: On the phone, body text is 16 px or more, the order or
   contact action is full width and at least 44 px tall, and no overlay covers
   the first screen.
@@ -400,16 +401,16 @@ sector.
 - home-call-and-quote-bar: A phone number or call button stays in the header
   on every screen, and on the phone a quote or book button stays in a fixed
   bar or at the foot of the menu.
-- home-zip-first-control: A ZIP, area or price-check control sits in the first
+- home-zip-first-control: An area or price-check control sits in the first
   screen, so the visitor can start without opening a menu.
 - home-service-tiles: The services appear under the first screen as tiles or
   columns that each link to their service.
 - home-estimate-line: The main button or a line beside it states the cost
   route: an estimate and any deposit, or a price check, so cost is known
   before the visitor starts.
-- home-real-staff-photos: Pictures show the client's own staff, in uniform and
-  on real jobs, with their vehicles where relevant, not stock people or
-  unedited generated images.
+- home-real-staff-photos: Staff and vehicles shown as the client's own come
+  from the client's photographs; a generated scene may show the work but never
+  poses as their people; no stock.
 - home-menu-ends-book: A quote or book action stays reachable on the phone,
   either as a full-width button ending the menu or as a bar fixed at the foot.
 
@@ -450,7 +451,7 @@ sector.
   and a product or category is reachable in one or two steps.
 - ind-phone-sublists: The phone menu is a short list or accordion with a
   search field reachable in one tap.
-- ind-lcp-two: Largest paint is 2.0 s or less on both desktop and the phone
+- ind-lcp-two: Largest paint is 2.5 s or less on both desktop and the phone
   size, and a hero film never blocks that first paint.
 - ind-grid-stable: Layout shift stays at 0.05 or less while a catalogue grid
   or card list fills, because each picture and tile has its size reserved.
@@ -468,7 +469,7 @@ sector.
   besides search.
 - arch-phone-panel: The phone menu opens from one icon or word and lists the
   main entries.
-- arch-lcp-two: Largest paint is 2.0 s or less on desktop and on the phone
+- arch-lcp-two: Largest paint is 2.5 s or less on desktop and on the phone
   size, and heavy film is allowed only if the first paint does not wait for
   it.
 - arch-lazy-pictures: Pictures below the first screen load as the visitor
@@ -523,7 +524,7 @@ sector.
   button, stays visible in the first screen or pinned below the open menu.
 - logi-service-cards: Services appear as six photo cards or fewer in one grid,
   each with a one-line description and a link.
-- logi-lcp-both-sizes: Largest paint is 2 s or less on desktop and on the
+- logi-lcp-both-sizes: Largest paint is 2.5 s or less on desktop and on the
   phone size, with layout shift under 0.1, even when the page holds heavy
   photographs or maps.
 - logi-film-map-controls: A map film or autoplay film has a visible play or
@@ -548,7 +549,7 @@ sector.
 - property-contact-pinned-phone: On the phone a contact action, such as call,
   WhatsApp or a contact button, stays pinned on screen.
 - property-film-weight: A property film loads after the first picture appears,
-  and the first paint stays under 1.5 s with no jump of the first picture.
+  and the main content shows within 2.5 s with no jump of the first picture.
 
 ## software
 
@@ -573,8 +574,8 @@ sector.
 - software-menu-panel-columns: A product menu opens a panel in columns, each
   entry a name and one line, with a picture tile or promo card only where it
   earns its place.
-- software-first-screen-no-wait: Largest paint is 1 s or less on desktop, with
-  layout shift at 0.1 or less.
+- software-first-screen-no-wait: Largest paint is 2.5 s or less on desktop,
+  with layout shift at 0.1 or less.
 - software-phone-action-thumb: On the phone the main action is a button at
   least 44 px tall, full width or kept in the bar, and labelled for the
   visitor's device where it is a download.

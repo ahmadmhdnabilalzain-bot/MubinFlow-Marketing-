@@ -9,12 +9,14 @@ the verdict and the id; the reason must match.
 
 ### Case 1 [Fail]
 Hero ground: `background: #fff; color: #000;`.
-Expected: fail, G2 and S7. Use a tinted off-white and tinted charcoal.
+Expected: fail for the white, G2 and S7. Use a tinted off-white; the
+black text passes (5bb).
 File: checklists/master-guide.md
 
 ### Case 2 [Fail]
-Dark scene: `renderer.setClearColor(0x000000)`.
+Light scene: `renderer.setClearColor(0xffffff)`.
 Expected: fail, G2 and S7: the ban holds for WebGL clear colours.
+Black as a clear colour passes (5bb).
 File: checklists/master-guide.md
 
 ### Case 3 [Fail]
@@ -26,7 +28,7 @@ File: checklists/master-guide.md
 
 ### Case 4 [Fail]
 An intro paragraph with `max-inline-size: 90ch`.
-Expected: fail, G15: the measure is 55 to 75 characters, set at 65ch.
+Expected: fail, G15: the measure is 60 to 75 characters, set at 65ch.
 File: checklists/master-guide.md
 
 ### Case 5 [Pass]
@@ -101,7 +103,7 @@ File: checklists/master-guide.md
 `import gsap from "gsap"; import { ScrollTrigger } from "gsap/ScrollTrigger"`
 to pin the timeline.
 Expected: fail, T1 and G26 and G41: use CSS `position: sticky`,
-scroll-driven animation and Lenis.
+scroll-driven animation on native scroll.
 File: checklists/master-guide-2.md
 
 ### Case 17 [Fail]
@@ -146,14 +148,15 @@ File: checklists/master-guide-3.md
 ### Case 23 [Fail]
 Hero headline: "Revolutionize your workflow with seamless digital
 solutions".
-Expected: fail, G43 and G44 and C7: generic fluff and more than 4
-words.
+Expected: fail, G44 and C7: generic fluff; also ask for a shorter line
+(G43), though no word count alone refuses.
 File: checklists/master-guide-3.md
 
-### Case 24 [Fail]
+### Case 24 [Ask shorter]
 Headline: "We build beautiful websites that help your business grow
 online" (9 words).
-Expected: fail, G43: 2 to 4 words, with the rest as subtext.
+Expected: ask for a shorter line, 2 to 4 words with the rest as
+subtext (G43); the count alone does not refuse it.
 File: checklists/master-guide-3.md
 
 ### Case 25 [Fail]

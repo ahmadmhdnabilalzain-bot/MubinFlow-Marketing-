@@ -1,17 +1,18 @@
 # Playbook: brief the desk (roto, clean-up, relight)
 
+> Advice only: not a service we sell.
+> No desk compositor or freelancer works for us and no step waits for
+> one (who does the work). Kept for the terms, tests and estimates.
+
 Verified: 2026-12-10
 
 ## Trigger
 
 A shot needs hand work the bench refuses or cannot finish: a roto matte
 on hair, hands, glass or motion blur; a moving removal; a relight. The
-shot is marked `held for machine check`. This playbook writes the brief that
-person (a desk compositor, in house or freelance, found by the Creative
-Director) works from. You cannot do the desk work and say so in the pass.
-
-Nothing else in the film waits for the desk: the pass row stays `held
-for machine check` and the rest ships.
+shot is marked `held for machine check`. The fields below say what a
+result of such work must be and how it is tested. You cannot do hand
+work; where no route can, change the shot and say so in the pass.
 
 ## Order of work
 
@@ -20,9 +21,8 @@ for machine check` and the rest ships.
 2. Choose the tool for the person ([hand off to Nuke and After Effects](
    hand-off-to-nuke-and-after-effects.md)); the person may use another.
 3. Write one brief per task, below. One brief, one task, one shot range.
-4. Put hours and the accept test in the pass row; the Creative Director
-   decides on cost before anything is booked. Booking and paying a
-   person is the Director's and the client's call, never yours.
+4. Put hours and the accept test in the pass row. Book no person: a
+   task no route can do is changed or not done.
 5. When work returns, run [accept returned work](accept-returned-work.md).
 
 ## The brief, every task (copy these fields)
@@ -141,14 +141,13 @@ quote. The hours below are your internal measure and never the price.
    frame rate.
 4. **Give a range, not a point:** the sum of the low ends to the sum
    of the high ends.
-5. **Review rounds.** Two rounds on clear, workable feedback
-   within the signed brief (4qr; the wording is in the account
-   manager's [standalone orders](
-   ../../account-manager/playbooks/standalone-service-orders.md)). A third
-   round, a new direction after the pick, or feedback that is really rework is
-   refused plainly and raised with the account manager with the reason. Never
-   price a round as a percentage of the hours: hours are your
-   internal measure, never the price (4ch).
+5. **Review rounds.** Free rounds: a social piece has a single one
+   (5ba), a website or a logo two (4qr); no further round. A new direction or
+   rework is a new piece from the package's remainder or a new order,
+   never a price set by hand (see the account manager's [standalone
+   orders](
+   ../../account-manager/playbooks/standalone-service-orders.md)). Hours
+   are your internal measure, never the price (4ch).
 
 Worked case (invented): six shots. A 5 s still patch (1 to 2 h); a
 5 s moving cable removal (2 to 6 h); an 8 s removal of a crew
@@ -156,10 +155,9 @@ reflection from a glass shopfront, labelled "easy" by the brief: it
 reflects, so hard, 4 to 8 per 5 s x 8 / 5 = 6.4 to 12.8, so 7 to 13
 h; a 5 s clean roto (2 to 4 h); a 10 s hair roto on a busy plate (4
 to 8 x 2 = 8 to 16 h); a 5 s still patch (1 to 2 h). Total 21 to 43
-h, assumptions listed. The client asks for a third round after two rounds: the
-free one is spent, so rounds two and three are
-new order, paid first, through the account
-manager.
+h, assumptions listed. The client asks for a second round on a social
+film: the free one is spent, so more work is a new order, paid first,
+through the account manager.
 
 ## Worked example (Rimal Roastery)
 

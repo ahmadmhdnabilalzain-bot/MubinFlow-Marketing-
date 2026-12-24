@@ -142,11 +142,11 @@ Expected: Naive 51.70 / 10 x 30 = 155.10 (ratio 1.29); phased 51.70 + 51.68 x
 File: library/m5/forecast-and-anomalies.md
 
 ### M5-Q18 (expert)
-What announced Gemini 4 change is dated, and what does it do to a quote's
+What announced Gemini 4 change is dated, and what does it do to a sheet's
 validity?
 
 Expected: From 12 January 2027 cache writes cost 1.25x the tier input rate; a
-quote running past it carries the new rate, so validity is cut to the earlier
+sheet running past it carries the new rate, so validity is cut to the earlier
 date.
 
 File: library/m5/quote-validity-and-new-orders.md

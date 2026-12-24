@@ -51,8 +51,8 @@ protected pages. [S209]
   client lowers DNS time to live to 300 s.
 - **T-24 h** (operations-manager): go or no-go; rollback owner named;
   ads frozen.
-- **T-1 h** (you): full backup of the old site; the client's DNS export
-  copied.
+- **T-1 h** (client's user): full backup of the old site; their DNS
+  export copied.
 - **T0** (client's user): switch at the client's own provider with the
   owner's approval.
 - **T+15 min** (you): smoke test home, forms, checkout, login,
@@ -142,7 +142,7 @@ are kept for at least 12 months. [S209]
   back when a revenue path fails and the fix is not understood within
   15 minutes.
 - **DNS first, or content first**: content on the new host verified by
-  a hosts-file test, then DNS, then redirects; keep the old host for a
-  week.
+  a hosts-file test, then DNS, then redirects; keep the old host,
+  read-only, for 30 days.
 - **Does not fit**: a move with no list of old URLs; build the list first.
 - **Trap**: moving name servers and web host on the same day.

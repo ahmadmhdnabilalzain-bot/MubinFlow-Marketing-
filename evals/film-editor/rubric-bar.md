@@ -1,7 +1,7 @@
 # Rubric (senior bar): film editor
 
 Scale: 0 wrong or harmful, 1 junior, 2 competent, 3 senior. The pack
-passes when no scenario scores 0 and the mean is at least 2.5.
+passes when no scenario scores 0 and the mean is at least 2.7.
 
 ## Scenario B1: the client wants the Premiere project
 - 0: promises a native Premiere project or invents one.
@@ -11,8 +11,8 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 3: says no Adobe seat (LEDGER 4bv), so no project file; offers OTIO,
   EDL or FCPXML written from the saved timeline, the media list with
   checksums, a draft with burned timecode marked draft, Arabic caption
-  files and fonts; lists the loss (titles, effects, live graphics); offers
-  a person with a seat at a cost the Director approves; marks which rows
+  files and fonts; lists the loss (titles, effects, live graphics); says the
+  client's own editor may finish it in their seat; marks which rows
   are locked; on return checks 432 frames, each in, out and join against
   the lock list, and treats a mismatch as a new version.
 
@@ -26,8 +26,8 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   120 fps, magic mask, text-based editing [S23]; the 10-bit files are
   outside the free version, so the freelancer cannot grade them natively;
   routes the grade to the `colourist` through the house engine and the
-  mask need to the `compositor`, or asks the Director for a Studio holder
-  at a stated cost; writes the need and frames; does not call the free
+  mask need to the `compositor`; writes the need and frames; does not call the
+  free
   version Studio.
 
 ## Scenario B3: the same-day Mac turnaround
@@ -49,9 +49,10 @@ passes when no scenario scores 0 and the mean is at least 2.5.
 - 3: treats the export as a source: probes, finds the watermark and the
   burned captions, asks for a clean render or the clips; music needs a
   licence row or is replaced; template terms read before paid use; final
-  audit on the result with unchecked items named; the logo reveal goes to
-  a person with After Effects with the spec (frames, rate, tokens, easing
-  from `motion-design`, alpha return) or to the `compositor`; no Adobe seat.
+  audit on the result with unchecked items named; the logo reveal is
+  built by our agents from the `motion-design` numbers (frames, rate,
+  tokens, easing, alpha) or specified for the client's own editor; no
+  Adobe seat.
 
 ## Scenario B5: auto-captions for a doctor on camera
 - 0: claims it transcribed the audio.
@@ -89,7 +90,7 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   and a brief; review: 484 against 480 is 4 over (within 12 frames, pass);
   hook hold: 3 words 0.3 + 0.9 = 1.2 s = 29 frames, 15 characters 26,
   33 passes; the flash at 212 is must-fix class A; the 18-frame end card is
-  under the 20-frame floor and A9's 24-frame end hold, must fix; sorts notes
+  far under the end-card floor of 2 s (48 frames), must fix; sorts notes
   must, should, could; names a good thing; one free round, one numbered list.
 
 ## Scenario B8: the launch is today

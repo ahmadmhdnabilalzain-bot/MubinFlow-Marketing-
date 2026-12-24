@@ -91,7 +91,7 @@ screening step for hero film, not a verdict.
 
 ## Testing with no baseline
 
-A market with no history (a new country, a new product, an account
+A market with no history (a new emirate, a new product, an account
 with no brand-lift data) has nothing to compare against. Do not
 invent one, and do not claim lift.
 

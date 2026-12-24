@@ -19,7 +19,7 @@ Tools named here:
 - **A test**: a vitest test in the package named. Run in round 56:
   business-kit 108 pass, 1 skipped (11 files).
 - **The studied library**: `skills/taste/library/profiles/` (29
-  profiles) and `skills/taste/library/cards/` (46 cards), read through
+  profiles) and `skills/taste/library/cards/`, read through
   `frameworks/studied-profiles.md` and `frameworks/studied-cards.md`.
 - **A reference set**: the studied library above, read for technique
   only (4eh); it replaces the ten works named in version 1.
@@ -32,8 +32,7 @@ row has had that last step.
 
 Every row was re-marked against code run in this audit: `pnpm
 install`, Ghostscript added to the host, OCR data fetched for
-arabic-check, then the named package tests (see
-`docs/assessment/audit-49/brand.md` for the runs). Where a row names
+arabic-check, then the named package tests. Where a row names
 a second reader, reviewer or panel of people, read automated model
 readers (`LEDGER.md` 4er): they run on recorded answers until the key
 (4eg), so a pass line that needs them is at most `partly built`. A
@@ -335,22 +334,21 @@ Built: 3 rows. Partly built: 12. Not built: 4. Rows: 19.
   calls neither on every file, and rasterising a PDF page for arabic-check
   is done by hand (Ghostscript). Size M.
 
-### K14. Stock, finish and a costed print quote
+### K14. Stock, finish and the printer request
 
 - Mastery: Chooses paper, weight and finish (spot UV, foil, emboss) for the
-  use, and gives a quote a UAE printer would confirm.
+  use, and writes a request the client sends a UAE printer for a price; we
+  give no quote and state no printer's price.
 - Proof task: Spec the fixture card and letterhead with two finishes each and
-  cost both runs.
-- Measured by: A costing function over a printer rate sheet (none exists).
-- Pass line: Each spec names stock, finish and quantity; the quote shows
-  its workings for all lines and states it is a request for the printer
-  to confirm.
+  write the request for both runs.
+- Measured by: the kit spec table, read line by line (no tool).
+- Pass line: Every spec names stock, finish and quantity; the request states
+  no price of ours and asks the printer to give one.
 - State: not built
 - Backed by: skills/business-kit-designer/playbooks/hand-off-to-print.md,
   skills/business-kit-designer/frameworks/kit-spec-table.md,
   skills/business-kit-designer/frameworks/card-library.md
-- Gap: Pack text only. No printer rate sheet and no quote code in
-  business-kit. Size M, and a printer connection.
+- Gap: Pack text only; no request writer in business-kit. Size M.
 
 ### K15. Changes after sign-off
 

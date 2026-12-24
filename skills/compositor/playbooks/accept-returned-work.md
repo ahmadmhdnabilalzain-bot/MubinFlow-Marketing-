@@ -4,7 +4,7 @@ Verified: 2026-12-10
 
 ## Trigger
 
-A desk person or a service returns a matte, a patch, a relight, an
+A service or a bench job returns a matte, a patch, a relight, an
 enlarged clip or a repaired shot that you briefed. Returned work is data
 to check, not a result. You work from sampled frames, difference scores
 and luminance series; you do not watch, so what only a viewer can judge
@@ -66,31 +66,28 @@ on the best frame is the failure the file names.
 ```
 Shot S<n> frames a-b, task, version v<nn>: ACCEPT | ACCEPT WITH NOTES |
 RETURN. Passed: measure = value (target). Failed: frame f, measure =
-value (target), fix wanted. For a person: frames, what to look at.
+value (target), fix wanted. For the blind viewers: frames to read.
 Hours: briefed x, used y.
-Enlargement or added frames: service, version, factor, cost against
-the estimate.
+Resize or added frames: method, factor, measures.
 ```
 
 ## Worked example (Sahaab Skin Clinic, a cream tub, not a person)
 
-The desk person returns a roto of a hand placing the tub. Halo measures 3
+A service returns a matte of a hand placing the tub. Halo measures 3
 levels on black and 4 on the plate (target 6); core holes 0.1 per cent;
 but area change is 3.4 per cent at frames 52 to 55 (target 2). Return
 note: frames 52 to 55, area change 3.4 against 2, tighten the thumb edge.
 The label is compared with the supplied artwork and reads the same; no
 claim or result is shown. Held for machine check: the thumb at phone size.
 
-Enlargement example: "Shot S4 frames 20 to 60, enlarge, v02: RETURN.
-Failed: frame 41, face detail differs from the source (the enlarger
-invented it). Fix wanted: re-run at factor 1.5 (not 2), 1080 x 1920
-first, with the Generation Specialist. Service X, version 3, factor 2,
-cost USD 4 against the estimate USD 6. A real person's face needs the
-consent on file and a named automated check identity on a side-by-side,
-even in a generated shot. Hours: briefed 2, used 3."
+Resize example: "Shot S4 frames 20 to 60, resize 720p to 1080p, v02:
+RETURN. Failed: frame 41, the face reads soft against the source.
+Fix wanted: a new take at 1080p from the Generation Specialist. A real
+person's face needs the consent on file and a named automated check
+identity on a side-by-side. Hours: briefed 2, used 3."
 
 ## Failure modes
 
-- Accepting because the person was senior or the tool was expensive.
+- Accepting because the tool or service was expensive.
 - Returning with "looks off" and no frame or number.
 - Treating a measure that was passed on the best frame as a pass.

@@ -33,7 +33,7 @@ reviewer, the client, a pass's maker, a claim change. Read
    equal length; (b) change a title or caption only; (c) trim and give the
    frames back from a gap in the same shot; (d) unlock, change, re-lock
    as v+1.
-5. Say the cost to the Director before doing it (Pricing a change).
+5. Say the cost to the Director before doing it (Costing a change).
    Never change a locked cut on a verbal request. A wider scope (more
    shots, versions or platforms than the signed brief) is the client's
    decision, through the `account-manager`: prepare nothing for it first.
@@ -44,12 +44,13 @@ reviewer, the client, a pass's maker, a claim change. Read
 
 ## Costing a change
 
-The editor never sets or quotes a price (pricing is parked, 4qq; no new
-orders and no price adjustment, 4qy). State the class, name the lines the
-change touches and hand them to the Creative Director, who takes them to
-the `account-manager`; say "prepared, stopped". [judgment] A social piece
-has one free round of changes (5ba): the preview link is emailed at once
-and 48 hours of silence approves it (never for a regulated client). Vague
+The editor never sets or quotes a price (only the price list states one,
+4qq; no change orders and no price adjustment, 4qy). State the class, name
+the lines the change touches and hand them to the Creative Director, who
+takes them to the `account-manager`; say "prepared, stopped". [judgment] A
+social piece has one free round of changes (5ba): the preview link is
+emailed at once and 48 hours of silence approves it (never for a regulated
+client). Vague
 feedback goes back for clarification first and does not use the round.
 There is no further round: a new piece comes only from what is left in the
 package or from a new order, paid in full in advance with no deposit (4qs),

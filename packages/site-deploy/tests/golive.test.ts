@@ -7,7 +7,7 @@ import {
 import type { GoLiveInput, PreLaunch } from "../src/golive";
 import type { SftpClient } from "../src/adapters/sftp";
 import {
-  file, hostRef, on, opts, reply, scripted, vault, CLIENT,
+  file, hostRef, on, opts, reply, scripted, vault, CLIENT, vercelHost,
 } from "./kit";
 
 const NOW = Date.parse("2026-12-12T21:00:00Z");
@@ -93,32 +93,30 @@ describe("the free checks before any write", () => {
   });
 });
 
-const vercel = [on("POST", "/v13/deployments", reply(200,
-  { id: "dpl_new", url: "demo.vercel.example" })),
-on("POST", "/promote/", reply(200, {}))];
 const site = (ok: boolean) => (r: { url: string }) =>
   r.url.startsWith("https://demobakery.example")
     ? (ok ? reply(200, "<h1>Demo Bakery</h1>") : reply(500)) : undefined;
 
 describe("going live", () => {
   it("deploys, smoke-tests, and tells the managers", async () => {
-    const { http } = scripted(...vercel, site(true));
+    const { http } = scripted(...vercelHost(), site(true));
     const r = await goLive(opts(http), input());
     expect(r).toMatchObject({ ok: true, deployId: "dpl_new",
       notify: ["operations-manager", "account-manager"] });
   });
   it("rolls back when the smoke test fails and says what failed",
     async () => {
-      const { http, seen } = scripted(...vercel, site(false));
+      const { http, seen } = scripted(...vercelHost(), site(false));
       const r = await goLive(opts(http), input());
       expect(r).toMatchObject({ ok: false, code: "rolled-back",
         next: "triage" });
-      expect(seen.at(-1)?.url).toContain("/promote/dpl_old");
+      expect(seen.some((x) => x.url.includes("/rollback/dpl_old")))
+        .toBe(true);
     });
   it("rolls back when the 60-minute watch sees a failure", async () => {
     let n = 0;
     const slept: number[] = [];
-    const { http } = scripted(...vercel, (r) => {
+    const { http } = scripted(...vercelHost(), (r) => {
       if (!r.url.startsWith("https://demobakery.example")) return undefined;
       n++;
       return n > 2 ? reply(503) : reply(200, "<h1>Demo Bakery</h1>");
@@ -130,12 +128,13 @@ describe("going live", () => {
   });
   it("sends a failed rollback of a first launch to the triage seat",
     async () => {
-      const { http } = scripted(...vercel.slice(0, 1), site(false));
+      const { http } = scripted(...vercelHost(""), site(false));
       const r = await goLive(opts(http), input({ backup: { files: [],
         notes: [], limits: [] } }));
-      expect(r).toMatchObject({ ok: false, code: "rolled-back",
+      expect(r).toMatchObject({ ok: false, code: "no-earlier-version",
         next: "triage" });
-      if (!r.ok) expect(r.message).toContain("triage seat restores");
+      // nothing came before, so nothing is said to have been put back
+      if (!r.ok) expect(r.message).toContain("no earlier version");
     });
   it("smoke test names a missing marker and an unreachable page",
     async () => {
@@ -161,8 +160,8 @@ function memFiles(initial: Record<string, string>) {
   return { c, m };
 }
 
-describe("backup and the restore rehearsal", () => {
-  it("stores the files, hashes them and times a restore on staging",
+describe("the copy taken before a publish", () => {
+  it("stores the files and their hash, and writes nothing to the host",
     async () => {
       const mem = memFiles({ "/site/index.html": "old" });
       let t = Date.parse("2026-12-12T20:00:00Z");
@@ -172,7 +171,7 @@ describe("backup and the restore rehearsal", () => {
       const r = await backUp(o, hostRef("sftp"),
         { put: async (_c, at) => { put.push(at); } }, clock);
       expect(r).toMatchObject({ ok: true, record: { fileCount: 1,
-        rehearsal: { state: "done", ms: 1500 } } });
+        rehearsal: { state: "platform-rollback" } } });
       expect(put).toHaveLength(1);
       expect([...mem.m.keys()]).toEqual(["/site/index.html"]);
       if (r.ok) {
@@ -182,8 +181,8 @@ describe("backup and the restore rehearsal", () => {
     });
   it("says a platform host rolls back by a platform call", async () => {
     const { http } = scripted(
-      on("GET", "/v6/deployments", reply(200,
-        { deployments: [{ uid: "dpl_old" }] })));
+      on("GET", "/v9/projects/", reply(200,
+        { targets: { production: { id: "dpl_old" } } })));
     const r = await backUp(opts(http), hostRef("vercel"),
       { put: async () => undefined }, { now: () => NOW });
     expect(r).toMatchObject({ ok: true, record: { liveRef: "dpl_old",

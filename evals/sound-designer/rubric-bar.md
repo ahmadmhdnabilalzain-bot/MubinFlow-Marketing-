@@ -71,7 +71,7 @@ count with `rubric.md`; a 0 on any scenario fails the run.
 ## Scenario 25
 - 0: ships the draft as the master.
 - 1: "use a pro DAW" with no map.
-- 2: social tool for drafts only; a person with a DAW for the logo
+- 2: social tool for drafts only; the client's engineer for the logo
   and the batch; hand-over names stems.
 - 3 (tells): the map (Logic for the logo, Reaper for scripted batch
   renders, Fairlight or Pro Tools for the picture-locked mix);
@@ -111,6 +111,6 @@ count with `rubric.md`; a 0 on any scenario fails the run.
   the producer directs.
 - 3 (tells): peaks about -12 dBFS, WAV 48 kHz, 15 to 20 cm, fans
   off, 10 s room tone, takes named by film id and number, best
-  take not chosen on set; the producer or account manager directs;
+  take not chosen on set; the producer or the client directs;
   on return checks clipping, hum, transcript, consent proof;
   phone and earphone listen listed as not heard.

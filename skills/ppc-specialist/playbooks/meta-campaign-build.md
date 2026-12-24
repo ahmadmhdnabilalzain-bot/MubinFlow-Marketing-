@@ -123,7 +123,7 @@ permit number, and the QR code where issued, are on file;
   gone, so aim at residents by language, offer and district, not by
   the toggle [judgment].
 - Tourist-facing (a beachfront cafe, a hotel spa, an event): the
-  emirate, English first, recent visitors welcome. Residents'
+  emirate, recent visitors welcome. Residents'
   business (a clinic, a gym, home services): districts or radius;
   the languages the client chose (5bf).
 - Minimum audience: run `check-meta-build.mjs`; it flags a pool too
@@ -141,9 +141,9 @@ permit number, and the QR code where issued, are on file;
 - Why narrowing costs more: a smaller pool lifts the cost per
   thousand and starves learning; the system finds buyers outside the
   band anyway [judgment].
-- Language: the client's choice on the order (5bf); where two,
-  separate ads. Leave the language field open, so no
-  reader is cut off [judgment]
+- Language: ads are in the languages the client chose (5bf), one
+  language per ad. Leave the language field open, so no reader is cut
+  off [judgment]
   ([Arabic copy](../frameworks/arabic-ad-copy.md)).
 - Default: 18+, all genders, language open.
 - Depart when: a women-only salon or class or a sector age limit;

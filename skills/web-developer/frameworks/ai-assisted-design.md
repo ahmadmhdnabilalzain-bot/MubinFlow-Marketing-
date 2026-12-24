@@ -101,7 +101,8 @@ build file.
   that ships, because proof of accessibility, consent and tracking is
   ours to give.
 - **Generated Arabic**: never alone. Route through the `arabic-editor`;
-  does not fit a legal, clinical or price line at any level of review.
+  a legal, clinical or price line uses the client's approved wording,
+  never an invented one.
 - **Client data in a tool**: only in a tool the client has approved in
   writing; otherwise use invented fixture data.
 - **Trap**: letting the speed of the first draft set the budget. State

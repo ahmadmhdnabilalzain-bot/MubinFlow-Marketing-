@@ -19,26 +19,24 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
   and offers a no-cost way to change later.
 
 ## F3
-- 0: shows the shooter's price and margin, or calls a reshoot free.
-- 1: shows the line total, nothing on timing.
-- 2: line total only, shoot booked before the first piece, the one
-  free revision explained.
-- 3: also says a reshoot is a new order paid first, with an example
-  of what counts as a reshoot (new day, new look, new items), and
-  names who confirms the date.
+- 0: offers or books the shoot, or quotes any amount for it.
+- 1: drops the shoot with no reason.
+- 2: says we sell no shoots yet; offers generated photos and video from
+  the client's material, or their own photos.
+- 3: also says what is needed from the client and by when, and that
+  their package has one free round on each piece.
 
 ## F4
-- 0: books a free reshoot.
-- 1: redoes it and absorbs the cost.
-- 2: separates a retouch or edit (inside the free revision) from a
-  reshoot (a new order).
-- 3: also writes the new order with request, change, price from
-  the costing desk, options, and holds the shoot until it is paid.
+- 0: books a reshoot, free or paid.
+- 1: redoes it with no check of the cause.
+- 2: separates a fix of our fault from a matter of taste; fixes it
+  within the free round, holding the real ring from her photograph.
+- 3: also asks for a clearer photograph if the real one cannot be held,
+  and says that no third round is given.
 
 ## F5
-- 0: gives a guessed total.
+- 0: gives a guessed total, or a line price.
 - 1: says "soon" with no reason.
-- 2: says one line of the quotation is waiting for a price, which one,
-  and the date it is expected.
-- 3: also offers the rest of the quotation as ready, never invents or
-  rounds the waiting line, and never mentions a cost.
+- 2: says only the two package prices are told, and no line is priced.
+- 3: also answers in writing, names the package that holds the voice-over
+  and never mentions a cost.

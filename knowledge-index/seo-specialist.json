@@ -2,30 +2,30 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"db40057991",
+   "hash":"bde42eafa8",
    "tags":[
-   "read","playbooks","frameworks","page","site","indexing","links",
-   "audits"
+   "read","playbooks","frameworks","page","site","audits","indexing",
+   "links"
   ],"sections":[
    [14,1,"SEO Specialist"],
    [16,2,"Role"],
    [29,2,"How to judge"],
    [53,2,"Make first, filter after"],
    [66,2,"The agency's tools (use them, then judge)"],
-   [80,2,"Definition of done"],
-   [85,2,"Escalate"],
-   [108,2,"Acting alone"],
-   [131,2,"Router"],
-   [132,3,"Playbooks"],
-   [181,3,"Frameworks"],
-   [224,3,"Templates"],
-   [230,3,"Examples"],
-   [236,3,"Checklists"],
-   [244,3,"Reference"]
+   [81,2,"Definition of done"],
+   [86,2,"Escalate"],
+   [109,2,"Acting alone"],
+   [130,2,"Router"],
+   [131,3,"Playbooks"],
+   [180,3,"Frameworks"],
+   [223,3,"Templates"],
+   [229,3,"Examples"],
+   [235,3,"Checklists"],
+   [243,3,"Reference"]
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"a9d3d98064",
+   "hash":"2aee8340d5",
    "tags":[
    "round","client","hours","never","terms","owner","leave","payment"
   ],"sections":[
@@ -34,7 +34,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"7342143b14",
+   "hash":"43b114f329",
    "tags":[
    "google","search","supports","title","https","published","publisher",
    "retrieved"
@@ -87,296 +87,296 @@
    [396,2,"S40"],
    [404,2,"S41"],
    [412,2,"S42"],
-   [420,2,"S43"],
-   [428,2,"S44"],
-   [436,2,"S45"],
-   [444,2,"S46"],
-   [452,2,"S47"],
-   [460,2,"S48"],
-   [468,2,"S49"],
-   [476,2,"S50"],
-   [484,2,"S51"],
-   [492,2,"S52"],
-   [500,2,"S53"],
-   [508,2,"S55"],
-   [516,2,"S59"],
-   [524,2,"S60"],
-   [532,2,"S61"],
-   [540,2,"S63"],
-   [548,2,"S64"],
-   [556,2,"S71"],
-   [564,2,"S72"],
-   [572,2,"S73"],
-   [580,2,"S74"],
-   [588,2,"S75"],
-   [596,2,"S76"],
-   [604,2,"S77"],
-   [612,2,"S78"],
-   [620,2,"S79"],
-   [628,2,"S80"],
-   [636,2,"S81"],
-   [644,2,"S82"],
-   [652,2,"S83"],
-   [660,2,"S84"],
-   [668,2,"S85"],
-   [676,2,"S86"],
-   [684,2,"S87"],
-   [692,2,"S88"],
-   [700,2,"S89"],
-   [708,2,"S90"],
-   [716,2,"S91"],
-   [724,2,"S92"],
-   [732,2,"S93"],
-   [740,2,"S94"],
-   [748,2,"S95"],
-   [756,2,"S96"],
-   [764,2,"S98"],
-   [772,2,"S99"],
-   [780,2,"S100"],
-   [788,2,"S101"],
-   [796,2,"S102"],
-   [804,2,"S103"],
-   [812,2,"S104"],
-   [820,2,"S105"],
-   [828,2,"S106"],
-   [836,2,"S107"],
-   [844,2,"S108"],
-   [852,2,"S109"],
-   [860,2,"S110"],
-   [868,2,"S111"],
-   [876,2,"S112"],
-   [884,2,"S113"],
-   [892,2,"S114"],
-   [900,2,"S115"],
-   [908,2,"S116"],
-   [916,2,"S117"],
-   [924,2,"S118"],
-   [932,2,"S119"],
-   [940,2,"S120"],
-   [948,2,"S121"],
-   [956,2,"S122"],
-   [964,2,"S123"],
-   [974,2,"S124"],
-   [983,2,"S125"],
-   [992,2,"S126"],
-   [1001,2,"S127"],
-   [1010,2,"S128"],
-   [1019,2,"S129"],
-   [1028,2,"S130"],
-   [1037,2,"S131"],
-   [1046,2,"S132"],
-   [1055,2,"S133"],
-   [1064,2,"S134"],
-   [1073,2,"S135"],
-   [1082,2,"S136"],
-   [1091,2,"S137"],
-   [1100,2,"S138"],
-   [1109,2,"S139"],
-   [1118,2,"S140"],
-   [1127,2,"S141"],
-   [1136,2,"S142"],
-   [1145,2,"S143"],
-   [1154,2,"S144"],
-   [1164,2,"S145"],
-   [1174,2,"S146"],
-   [1184,2,"S147"],
-   [1194,2,"S4001"],
-   [1205,2,"S4101"],
-   [1217,2,"S4102"],
-   [1228,2,"S4201"],
-   [1238,2,"S4202"],
-   [1249,2,"S4203"],
-   [1259,2,"S4204"],
-   [1269,2,"S4205"],
-   [1279,2,"S4206"],
-   [1289,2,"S4207"],
-   [1299,2,"S4208"],
-   [1309,2,"S4209"],
-   [1319,2,"S4210"],
-   [1329,2,"S4211"],
-   [1339,2,"S4212"],
-   [1349,2,"S4213"],
-   [1359,2,"S4214"],
-   [1370,2,"S4215"],
-   [1380,2,"S4216"],
-   [1389,2,"S4217"],
-   [1399,2,"S4218"],
-   [1408,2,"S4219"],
-   [1417,2,"S4220"],
-   [1427,2,"S4221"],
-   [1437,2,"S4222"],
-   [1447,2,"S4223"],
-   [1456,2,"S8900"],
-   [1465,2,"S9500"],
-   [1475,2,"S9501"],
-   [1485,2,"S9502"],
-   [1496,2,"S9503"],
-   [1506,2,"S9504"],
-   [1517,2,"S9505"],
-   [1527,2,"S9506"],
-   [1538,2,"S9507"],
-   [1547,2,"S9508"],
-   [1557,2,"S9509"],
-   [1566,2,"S9510"],
-   [1575,2,"S9511"],
-   [1584,2,"S9512"],
-   [1593,2,"S9513"],
-   [1602,2,"S9514"],
-   [1611,2,"S9515"],
-   [1620,2,"S9516"],
-   [1629,2,"S9517"],
-   [1638,2,"S9518"],
-   [1647,2,"S10200"],
-   [1658,2,"S10201"],
-   [1669,2,"S10202"],
-   [1679,2,"S10203"],
-   [1689,2,"S10204"],
-   [1699,2,"S10205"],
-   [1710,2,"S10206"],
-   [1721,2,"S10207"],
-   [1731,2,"S10208"],
-   [1741,2,"S10209"],
-   [1751,2,"S10210"],
-   [1761,2,"S12200"],
-   [1773,2,"S12201"],
-   [1785,2,"S12202"],
-   [1796,2,"S12203"],
-   [1808,2,"S12204"],
-   [1820,2,"S12205"],
-   [1831,2,"S12206"],
-   [1841,2,"S12207"],
-   [1855,2,"S12208"],
-   [1867,2,"S12209"],
-   [1879,2,"S12210"],
-   [1890,2,"S12211"],
-   [1901,2,"S12212"],
-   [1912,2,"S12213"],
-   [1923,2,"S12214"],
-   [1933,2,"S14000"],
-   [1945,2,"S14001"],
-   [1956,2,"S14002"],
-   [1967,2,"S14003"],
-   [1978,2,"S14004"],
-   [1988,2,"S14005"],
-   [1999,2,"S14006"],
-   [2010,2,"S14007"],
-   [2021,2,"S14008"],
-   [2033,2,"S14009"],
-   [2043,2,"S14010"],
-   [2054,2,"S14011"],
-   [2065,2,"S14012"],
-   [2076,2,"S14013"],
-   [2086,2,"S14014"],
-   [2097,2,"S14015"],
-   [2108,2,"S14016"],
-   [2118,2,"S14017"],
-   [2129,2,"S14018"],
-   [2140,2,"S14019"],
-   [2151,2,"S14061"],
-   [2163,2,"S14020"],
-   [2174,2,"S14021"],
-   [2185,2,"S14022"],
-   [2196,2,"S14056"],
-   [2207,2,"S14057"],
-   [2219,2,"S14058"],
-   [2229,2,"S14023"],
-   [2240,2,"S14024"],
-   [2251,2,"S14025"],
-   [2262,2,"S14026"],
-   [2273,2,"S14027"],
-   [2283,2,"S14028"],
-   [2295,2,"S14029"],
-   [2305,2,"S14030"],
-   [2316,2,"S14031"],
-   [2327,2,"S14032"],
-   [2337,2,"S14033"],
-   [2347,2,"S14034"],
-   [2357,2,"S14035"],
-   [2366,2,"S14036"],
-   [2377,2,"S14037"],
-   [2387,2,"S14038"],
-   [2397,2,"S14050"],
-   [2409,2,"S14051"],
-   [2420,2,"S14052"],
-   [2430,2,"S14062"],
-   [2441,2,"S14053"],
-   [2452,2,"S14054"],
-   [2463,2,"S14039"],
-   [2474,2,"S14040"],
-   [2484,2,"S14041"],
-   [2496,2,"S14042"],
-   [2507,2,"S14043"],
-   [2517,2,"S14044"],
-   [2526,2,"S14045"],
-   [2536,2,"S14046"],
-   [2547,2,"S14047"],
-   [2557,2,"S14048"],
-   [2569,2,"S14049"],
-   [2580,2,"S14063"],
-   [2592,2,"S14064"],
-   [2603,2,"S14065"],
-   [2613,2,"S14066"],
-   [2623,2,"S14067"],
-   [2633,2,"S14068"],
-   [2643,2,"S14069"],
-   [2654,2,"S14070"],
-   [2664,2,"S14071"],
-   [2675,2,"S14072"],
-   [2686,2,"S14073"],
-   [2696,2,"S14074"],
-   [2706,2,"S14075"],
-   [2717,2,"S14076"],
-   [2727,2,"S14077"],
-   [2737,2,"S14078"],
-   [2747,2,"S14079"],
-   [2757,2,"S17023"],
-   [2768,2,"S17024"],
-   [2778,2,"S17025"],
-   [2788,2,"S17026"],
-   [2798,2,"S17027"],
-   [2807,2,"S17028"],
-   [2817,2,"S17029"],
-   [2827,2,"S17030"],
-   [2836,2,"S17031"],
-   [2845,2,"S17032"],
-   [2854,2,"S17033"],
-   [2864,2,"S17034"],
-   [2873,2,"S17035"],
-   [2883,2,"S17036"],
-   [2893,2,"S17037"],
-   [2902,2,"S17038"],
-   [2912,2,"S17039"],
-   [2922,2,"S17040"],
-   [2931,2,"S17041"],
-   [2942,2,"S17042"],
-   [2952,2,"S17043"],
-   [2963,2,"S17044"],
-   [2973,2,"S17045"],
-   [2983,2,"S17046"],
-   [2994,2,"S17050"],
-   [3005,2,"S17051"],
-   [3016,2,"S17052"],
-   [3027,2,"S17053"],
-   [3037,2,"S17054"],
-   [3047,2,"S32600"],
-   [3059,2,"S32601"],
-   [3070,2,"S32602"],
-   [3082,2,"S32603"],
-   [3092,2,"S32604"],
-   [3104,2,"S32605"],
-   [3116,2,"S32606"],
-   [3128,2,"S32607"],
-   [3140,2,"S32608"],
-   [3152,2,"S32609"],
-   [3162,2,"S38920"],
-   [3172,2,"S38921"],
-   [3183,2,"S38922"]
+   [421,2,"S43"],
+   [429,2,"S44"],
+   [437,2,"S45"],
+   [445,2,"S46"],
+   [453,2,"S47"],
+   [461,2,"S48"],
+   [469,2,"S49"],
+   [477,2,"S50"],
+   [485,2,"S51"],
+   [493,2,"S52"],
+   [501,2,"S53"],
+   [509,2,"S55"],
+   [517,2,"S59"],
+   [525,2,"S60"],
+   [533,2,"S61"],
+   [541,2,"S63"],
+   [549,2,"S64"],
+   [557,2,"S71"],
+   [565,2,"S72"],
+   [573,2,"S73"],
+   [581,2,"S74"],
+   [589,2,"S75"],
+   [597,2,"S76"],
+   [605,2,"S77"],
+   [613,2,"S78"],
+   [621,2,"S79"],
+   [629,2,"S80"],
+   [637,2,"S81"],
+   [645,2,"S82"],
+   [653,2,"S83"],
+   [661,2,"S84"],
+   [669,2,"S85"],
+   [677,2,"S86"],
+   [685,2,"S87"],
+   [693,2,"S88"],
+   [701,2,"S89"],
+   [709,2,"S90"],
+   [717,2,"S91"],
+   [725,2,"S92"],
+   [733,2,"S93"],
+   [741,2,"S94"],
+   [749,2,"S95"],
+   [757,2,"S96"],
+   [765,2,"S98"],
+   [773,2,"S99"],
+   [781,2,"S100"],
+   [789,2,"S101"],
+   [797,2,"S102"],
+   [805,2,"S103"],
+   [813,2,"S104"],
+   [821,2,"S105"],
+   [829,2,"S106"],
+   [837,2,"S107"],
+   [845,2,"S108"],
+   [853,2,"S109"],
+   [861,2,"S110"],
+   [869,2,"S111"],
+   [877,2,"S112"],
+   [885,2,"S113"],
+   [893,2,"S114"],
+   [901,2,"S115"],
+   [909,2,"S116"],
+   [917,2,"S117"],
+   [925,2,"S118"],
+   [933,2,"S119"],
+   [941,2,"S120"],
+   [949,2,"S121"],
+   [957,2,"S122"],
+   [965,2,"S123"],
+   [975,2,"S124"],
+   [984,2,"S125"],
+   [993,2,"S126"],
+   [1002,2,"S127"],
+   [1011,2,"S128"],
+   [1020,2,"S129"],
+   [1029,2,"S130"],
+   [1038,2,"S131"],
+   [1047,2,"S132"],
+   [1056,2,"S133"],
+   [1065,2,"S134"],
+   [1074,2,"S135"],
+   [1083,2,"S136"],
+   [1092,2,"S137"],
+   [1101,2,"S138"],
+   [1110,2,"S139"],
+   [1119,2,"S140"],
+   [1128,2,"S141"],
+   [1137,2,"S142"],
+   [1146,2,"S143"],
+   [1155,2,"S144"],
+   [1165,2,"S145"],
+   [1175,2,"S146"],
+   [1185,2,"S147"],
+   [1195,2,"S4001"],
+   [1206,2,"S4101"],
+   [1218,2,"S4102"],
+   [1229,2,"S4201"],
+   [1239,2,"S4202"],
+   [1250,2,"S4203"],
+   [1260,2,"S4204"],
+   [1270,2,"S4205"],
+   [1280,2,"S4206"],
+   [1290,2,"S4207"],
+   [1300,2,"S4208"],
+   [1310,2,"S4209"],
+   [1320,2,"S4210"],
+   [1330,2,"S4211"],
+   [1340,2,"S4212"],
+   [1350,2,"S4213"],
+   [1360,2,"S4214"],
+   [1371,2,"S4215"],
+   [1381,2,"S4216"],
+   [1390,2,"S4217"],
+   [1400,2,"S4218"],
+   [1409,2,"S4219"],
+   [1418,2,"S4220"],
+   [1428,2,"S4221"],
+   [1438,2,"S4222"],
+   [1448,2,"S4223"],
+   [1457,2,"S8900"],
+   [1466,2,"S9500"],
+   [1476,2,"S9501"],
+   [1486,2,"S9502"],
+   [1497,2,"S9503"],
+   [1507,2,"S9504"],
+   [1518,2,"S9505"],
+   [1528,2,"S9506"],
+   [1539,2,"S9507"],
+   [1548,2,"S9508"],
+   [1558,2,"S9509"],
+   [1567,2,"S9510"],
+   [1576,2,"S9511"],
+   [1585,2,"S9512"],
+   [1594,2,"S9513"],
+   [1603,2,"S9514"],
+   [1612,2,"S9515"],
+   [1621,2,"S9516"],
+   [1630,2,"S9517"],
+   [1639,2,"S9518"],
+   [1648,2,"S10200"],
+   [1659,2,"S10201"],
+   [1670,2,"S10202"],
+   [1680,2,"S10203"],
+   [1690,2,"S10204"],
+   [1700,2,"S10205"],
+   [1711,2,"S10206"],
+   [1722,2,"S10207"],
+   [1732,2,"S10208"],
+   [1742,2,"S10209"],
+   [1752,2,"S10210"],
+   [1762,2,"S12200"],
+   [1774,2,"S12201"],
+   [1786,2,"S12202"],
+   [1797,2,"S12203"],
+   [1809,2,"S12204"],
+   [1821,2,"S12205"],
+   [1832,2,"S12206"],
+   [1842,2,"S12207"],
+   [1856,2,"S12208"],
+   [1868,2,"S12209"],
+   [1880,2,"S12210"],
+   [1891,2,"S12211"],
+   [1902,2,"S12212"],
+   [1913,2,"S12213"],
+   [1924,2,"S12214"],
+   [1934,2,"S14000"],
+   [1946,2,"S14001"],
+   [1957,2,"S14002"],
+   [1968,2,"S14003"],
+   [1979,2,"S14004"],
+   [1989,2,"S14005"],
+   [2000,2,"S14006"],
+   [2011,2,"S14007"],
+   [2022,2,"S14008"],
+   [2034,2,"S14009"],
+   [2044,2,"S14010"],
+   [2055,2,"S14011"],
+   [2066,2,"S14012"],
+   [2077,2,"S14013"],
+   [2087,2,"S14014"],
+   [2098,2,"S14015"],
+   [2109,2,"S14016"],
+   [2119,2,"S14017"],
+   [2130,2,"S14018"],
+   [2141,2,"S14019"],
+   [2152,2,"S14061"],
+   [2164,2,"S14020"],
+   [2175,2,"S14021"],
+   [2186,2,"S14022"],
+   [2197,2,"S14056"],
+   [2208,2,"S14057"],
+   [2220,2,"S14058"],
+   [2230,2,"S14023"],
+   [2241,2,"S14024"],
+   [2252,2,"S14025"],
+   [2263,2,"S14026"],
+   [2274,2,"S14027"],
+   [2284,2,"S14028"],
+   [2296,2,"S14029"],
+   [2306,2,"S14030"],
+   [2317,2,"S14031"],
+   [2328,2,"S14032"],
+   [2338,2,"S14033"],
+   [2348,2,"S14034"],
+   [2358,2,"S14035"],
+   [2367,2,"S14036"],
+   [2378,2,"S14037"],
+   [2388,2,"S14038"],
+   [2398,2,"S14050"],
+   [2410,2,"S14051"],
+   [2421,2,"S14052"],
+   [2431,2,"S14062"],
+   [2442,2,"S14053"],
+   [2453,2,"S14054"],
+   [2464,2,"S14039"],
+   [2475,2,"S14040"],
+   [2485,2,"S14041"],
+   [2497,2,"S14042"],
+   [2508,2,"S14043"],
+   [2518,2,"S14044"],
+   [2527,2,"S14045"],
+   [2537,2,"S14046"],
+   [2548,2,"S14047"],
+   [2558,2,"S14048"],
+   [2570,2,"S14049"],
+   [2581,2,"S14063"],
+   [2593,2,"S14064"],
+   [2604,2,"S14065"],
+   [2614,2,"S14066"],
+   [2624,2,"S14067"],
+   [2634,2,"S14068"],
+   [2644,2,"S14069"],
+   [2655,2,"S14070"],
+   [2665,2,"S14071"],
+   [2676,2,"S14072"],
+   [2687,2,"S14073"],
+   [2697,2,"S14074"],
+   [2707,2,"S14075"],
+   [2718,2,"S14076"],
+   [2728,2,"S14077"],
+   [2738,2,"S14078"],
+   [2748,2,"S14079"],
+   [2758,2,"S17023"],
+   [2769,2,"S17024"],
+   [2779,2,"S17025"],
+   [2789,2,"S17026"],
+   [2799,2,"S17027"],
+   [2808,2,"S17028"],
+   [2818,2,"S17029"],
+   [2828,2,"S17030"],
+   [2837,2,"S17031"],
+   [2846,2,"S17032"],
+   [2855,2,"S17033"],
+   [2865,2,"S17034"],
+   [2874,2,"S17035"],
+   [2884,2,"S17036"],
+   [2894,2,"S17037"],
+   [2903,2,"S17038"],
+   [2913,2,"S17039"],
+   [2923,2,"S17040"],
+   [2932,2,"S17041"],
+   [2943,2,"S17042"],
+   [2953,2,"S17043"],
+   [2964,2,"S17044"],
+   [2974,2,"S17045"],
+   [2984,2,"S17046"],
+   [2995,2,"S17050"],
+   [3006,2,"S17051"],
+   [3017,2,"S17052"],
+   [3028,2,"S17053"],
+   [3038,2,"S17054"],
+   [3048,2,"S32600"],
+   [3060,2,"S32601"],
+   [3071,2,"S32602"],
+   [3083,2,"S32603"],
+   [3093,2,"S32604"],
+   [3105,2,"S32605"],
+   [3117,2,"S32606"],
+   [3129,2,"S32607"],
+   [3141,2,"S32608"],
+   [3153,2,"S32609"],
+   [3163,2,"S38920"],
+   [3173,2,"S38921"],
+   [3184,2,"S38922"]
   ]},
   {"file":
    "tools.md",
-   "hash":"ac59d297b7",
+   "hash":"18e0e3bb2e",
    "tags":[
-   "read","search","pages","site","data","agent","console","links"
+   "read","search","site","pages","data","agent","console","links"
   ],"sections":[
    [1,1,"Tools the SEO specialist operates"],
    [7,2,"Google Search Console"],
@@ -390,20 +390,20 @@
    [91,2,"Business Profile management"],
    [100,2,"Structured data testers"],
    [105,2,"Automation pattern"],
-   [114,2,"Limits this pack owns"],
-   [127,2,"Limits and settings read again, 2026-12-14"],
-   [149,2,"Choosing a tool"],
-   [164,2,"Traps"],
-   [174,2,"sitelook (the agency's own tool)"],
-   [191,2,"How this agent gets each senior tool's result"],
-   [235,2,"site-audit (the agency's own tool)"]
+   [115,2,"Limits this pack owns"],
+   [128,2,"Limits and settings read again, 2026-12-14"],
+   [150,2,"Choosing a tool"],
+   [165,2,"Traps"],
+   [175,2,"sitelook (the agency's own tool)"],
+   [192,2,"How this agent gets each senior tool's result"],
+   [237,2,"site-audit (the agency's own tool)"]
   ]},
   {"file":
    "uae.md",
-   "hash":"8d3ec9b5a5",
+   "hash":"a7575abc83",
    "tags":[
-   "arabic","language","pages","search","folder","check","content",
-   "english"
+   "arabic","language","pages","search","folder","check","english",
+   "judgment"
   ],"sections":[
    [1,1,"SEO in the UAE"],
    [6,2,"The audience and the engine"],
@@ -414,9 +414,9 @@
    [125,2,"Calendar and behaviour"],
    [144,2,"Figures and rules re-read, 2026-12-14"],
    [161,2,"Advanced methods"],
-   [176,2,"Choosing"],
-   [191,2,"More traps"],
-   [197,2,"Regulation touching SEO"]
+   [178,2,"Choosing"],
+   [193,2,"More traps"],
+   [199,2,"Regulation touching SEO"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -531,7 +531,7 @@
   ]},
   {"file":
    "tharwa-ranking-report.md",
-   "hash":"2c09f44a05",
+   "hash":"cb7f4c7111",
    "tags":[
    "clicks","known","pages","guide","month","november","search","console"
   ],"sections":[
@@ -551,7 +551,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "ai-overviews-ai-mode.md",
-   "hash":"f533d87b1c",
+   "hash":"e00374d93c",
    "tags":[
    "page","answers","linked","query","search","site","s46130","generated"
   ],"sections":[
@@ -559,15 +559,15 @@
    [17,2,"How Google picks sources"],
    [48,2,"What can be influenced and what cannot"],
    [65,2,"Method (in order)"],
-   [97,2,"Measurement"],
-   [119,2,"Decisions a senior makes"],
-   [133,2,"Choosing"],
-   [144,2,"Failure modes"],
-   [153,2,"Worked mini-example: Daleel Home Care"]
+   [98,2,"Measurement"],
+   [120,2,"Decisions a senior makes"],
+   [134,2,"Choosing"],
+   [145,2,"Failure modes"],
+   [154,2,"Worked mini-example: Daleel Home Care"]
   ]},
   {"file":
    "answer-engine-optimisation.md",
-   "hash":"0a6b138cf9",
+   "hash":"dd080d0346",
    "tags":[
    "page","answer","question","blocks","arabic","word","query","date"
   ],"sections":[
@@ -580,14 +580,14 @@
    [98,2,"Voice and assistant answers"],
    [110,2,"Arabic and English"],
    [123,2,"Measuring"],
-   [135,2,"Decisions a senior makes"],
-   [148,2,"Choosing"],
-   [159,2,"Failure modes"],
-   [171,2,"Worked mini-example: Sahaab Skin Clinic"]
+   [136,2,"Decisions a senior makes"],
+   [149,2,"Choosing"],
+   [160,2,"Failure modes"],
+   [172,2,"Worked mini-example: Sahaab Skin Clinic"]
   ]},
   {"file":
    "arabic-english-search-craft.md",
-   "hash":"1c650d019c",
+   "hash":"c000b1fff4",
    "tags":[
    "arabic","pages","claims","search","results","briefs","word","console"
   ],"sections":[
@@ -600,7 +600,7 @@
    [89,2,"Choosing"],
    [102,2,"Failure modes"],
    [110,2,"Worked mini-example: Sahaab Skin Clinic"],
-   [117,2,"Two Arabic markets, kept as separate rows"],
+   [117,2,"Two Arabic registers, kept as separate rows"],
    [131,2,"Regulated services: the claims list"],
    [157,2,"Thin pair pages: merge by rule"],
    [173,2,"The first 30 days, with the compliance wait"],
@@ -657,7 +657,7 @@
   ]},
   {"file":
    "core-web-vitals.md",
-   "hash":"cf66b10442",
+   "hash":"b2fd3ea79c",
    "tags":[
    "data","time","first","field","poor","s17025","delay","good"
   ],"sections":[
@@ -671,7 +671,7 @@
    [87,2,"Choosing"],
    [103,2,"Reading vitals in one visit with our own tool"],
    [114,2,"UAE notes"],
-   [121,2,"Worked mini-example"]
+   [122,2,"Worked mini-example"]
   ]},
   {"file":
    "crawl-render-index.md",
@@ -716,9 +716,9 @@
   ]},
   {"file":
    "executive-seo-communication.md",
-   "hash":"4811b39003",
+   "hash":"ac58e0b87e",
    "tags":[
-   "lead","update","decision","range","date","month","pages","need"
+   "lead","update","decision","range","date","month","pages","report"
   ],"sections":[
    [1,1,"Framework: explaining SEO and algorithm change to leade…"],
    [11,2,"What a senior does"],
@@ -738,7 +738,7 @@
   ]},
   {"file":
    "forecasting-testing.md",
-   "hash":"e40e0d191c",
+   "hash":"4b0c951b12",
    "tags":[
    "page","control","testing","change","variant","traffic","forecasting",
    "weeks"
@@ -748,13 +748,13 @@
    [36,2,"Testing SEO changes"],
    [68,2,"Settings read 2026-12-14"],
    [80,2,"Advanced methods"],
-   [102,2,"Choosing"],
-   [115,2,"Failure modes"],
-   [122,2,"Worked mini-example"]
+   [105,2,"Choosing"],
+   [118,2,"Failure modes"],
+   [125,2,"Worked mini-example"]
   ]},
   {"file":
    "geo-aeo-strategy.md",
-   "hash":"bae99d8338",
+   "hash":"889c3b0924",
    "tags":[
    "page","prompt","answers","fact","ai-search","arabic","cited","client"
   ],"sections":[
@@ -769,8 +769,8 @@
    [193,2,"Facts re-read 2026-12-14"],
    [208,2,"Advanced methods"],
    [226,2,"Choosing"],
-   [239,2,"Failure modes"],
-   [249,2,"Worked mini-example: Sahaab Skin Clinic"]
+   [240,2,"Failure modes"],
+   [250,2,"Worked mini-example: Sahaab Skin Clinic"]
   ]},
   {"file":
    "google-updates-december-2026.md",
@@ -791,7 +791,7 @@
   ]},
   {"file":
    "html-css-basics.md",
-   "hash":"442e57e7bf",
+   "hash":"c60b35a783",
    "tags":[
    "rendered","html","link","canonical","headers","robots","title","head"
   ],"sections":[
@@ -801,10 +801,10 @@
    [36,2,"CSS that matters to SEO"],
    [51,2,"Writing a change instruction"],
    [65,2,"Checks you run yourself"],
-   [72,2,"Settings read from Google, 2026-12-14"],
-   [89,2,"Advanced methods"],
-   [107,2,"Choosing"],
-   [119,2,"Failure modes"]
+   [74,2,"Settings read from Google, 2026-12-14"],
+   [91,2,"Advanced methods"],
+   [109,2,"Choosing"],
+   [121,2,"Failure modes"]
   ]},
   {"file":
    "indexing-triage.md",
@@ -869,44 +869,44 @@
   ]},
   {"file":
    "locale-redirect-testing.md",
-   "hash":"f7e973cf66",
+   "hash":"eac4e97e76",
    "tags":[
-   "language","rule","testing","page","redirects","version","crawler",
+   "language","rule","page","testing","redirects","version","crawler",
    "every"
   ],"sections":[
    [1,1,"Testing language and location redirects"],
    [11,2,"What Google says that shapes the test"],
    [31,2,"The test matrix"],
-   [51,2,"Pass lines"],
-   [67,2,"Reading failures"],
-   [78,2,"Settings read from Google, 2026-12-14"],
-   [90,2,"Advanced methods"],
-   [108,2,"Choosing"],
-   [120,2,"More traps"],
-   [126,2,"Output"]
+   [53,2,"Pass lines"],
+   [69,2,"Reading failures"],
+   [80,2,"Settings read from Google, 2026-12-14"],
+   [92,2,"Advanced methods"],
+   [110,2,"Choosing"],
+   [122,2,"More traps"],
+   [128,2,"Output"]
   ]},
   {"file":
    "multi-channel-search-alignment.md",
-   "hash":"f8b9fe0fc9",
+   "hash":"336bc059c6",
    "tags":[
-   "search","store","surface","video","name","terms","channel","youtube"
+   "store","search","surface","video","name","terms","channel","youtube"
   ],"sections":[
    [1,1,"Framework: aligning web search with app stores, video, …"],
    [14,2,"What a senior does"],
    [21,2,"Step 1: the demand map"],
-   [34,2,"Step 2: one vocabulary"],
-   [43,2,"Step 3: app stores (alignment, not the craft)"],
-   [68,2,"Step 4: YouTube and video"],
-   [76,2,"Step 5: social search"],
-   [85,2,"Step 6: marketplaces and maps"],
-   [93,2,"Step 7: report one line per surface"],
-   [99,2,"Decisions"],
-   [110,2,"Surface limits read 2026-12-14"],
-   [125,2,"Advanced methods"],
-   [143,2,"Choosing"],
-   [154,2,"Failure modes"],
-   [165,2,"Tools and how this agent gets the result"],
-   [174,2,"Worked mini-example: Rimal Roastery"]
+   [35,2,"Step 2: one vocabulary"],
+   [44,2,"Step 3: app stores (alignment, not the craft)"],
+   [70,2,"Step 4: YouTube and video"],
+   [78,2,"Step 5: social search"],
+   [87,2,"Step 6: marketplaces and maps"],
+   [95,2,"Step 7: report one line per surface"],
+   [101,2,"Decisions"],
+   [112,2,"Surface limits read 2026-12-14"],
+   [127,2,"Advanced methods"],
+   [145,2,"Choosing"],
+   [156,2,"Failure modes"],
+   [167,2,"Tools and how this agent gets the result"],
+   [177,2,"Worked mini-example: Rimal Roastery"]
   ]},
   {"file":
    "other-engines.md",
@@ -1021,27 +1021,27 @@
   ]},
   {"file":
    "search-intent-serp.md",
-   "hash":"980aa10b8c",
+   "hash":"2a1dd33ff1",
    "tags":[
    "page","intent","term","results","service","features","type","guide"
   ],"sections":[
    [1,1,"Framework: search intent and reading the results page"],
    [6,2,"The method (do for every cluster head term)"],
-   [26,2,"Rules"],
-   [43,2,"Intent pattern table (UAE examples)"],
-   [56,2,"Featured snippets: what you can and cannot do"],
-   [63,2,"Choosing the page type from what the results show"],
-   [84,2,"Settings read 2026-12-14"],
-   [95,2,"Advanced methods"],
-   [114,2,"Choosing"],
-   [125,2,"Failure modes"],
-   [132,2,"Worked mini-example"]
+   [29,2,"Rules"],
+   [46,2,"Intent pattern table (UAE examples)"],
+   [59,2,"Featured snippets: what you can and cannot do"],
+   [66,2,"Choosing the page type from what the results show"],
+   [87,2,"Settings read 2026-12-14"],
+   [98,2,"Advanced methods"],
+   [117,2,"Choosing"],
+   [128,2,"Failure modes"],
+   [135,2,"Worked mini-example"]
   ]},
   {"file":
    "seo-for-3d-and-scroll-sites.md",
-   "hash":"e2001e65ea",
+   "hash":"59eb8cef43",
    "tags":[
-   "pages","text","scene","content","html","rendering","same","linked"
+   "pages","text","scene","content","rendering","html","same","linked"
   ],"sections":[
    [1,1,"SEO for a 3D, scroll-driven or script-heavy site"],
    [12,2,"What search sees"],
@@ -1049,11 +1049,11 @@
    [61,2,"Tiers and cloaking"],
    [75,2,"Speed is part of the same brief"],
    [85,2,"Tests before launch"],
-   [104,2,"Failure modes"]
+   [107,2,"Failure modes"]
   ]},
   {"file":
    "seo-test-designs.md",
-   "hash":"1435fe6220",
+   "hash":"b4997417a6",
    "tags":[
    "tests","pages","change","clicks","week","split","variant","effects"
   ],"sections":[
@@ -1068,14 +1068,14 @@
    [78,3,"Schema variations"],
    [85,3,"Template content (headings, intro, FAQ, price table)"],
    [92,2,"Analysis"],
-   [106,2,"The test register (one row per test)"],
-   [112,2,"Judging a test case on one screen"],
-   [132,2,"Who implements"],
-   [142,2,"Settings read 2026-12-14"],
-   [152,2,"Advanced methods"],
-   [170,2,"Choosing"],
-   [179,2,"Failure modes"],
-   [188,2,"Worked mini-example: Rimal Roastery"]
+   [109,2,"The test register (one row per test)"],
+   [115,2,"Judging a test case on one screen"],
+   [135,2,"Who implements"],
+   [145,2,"Settings read 2026-12-14"],
+   [155,2,"Advanced methods"],
+   [173,2,"Choosing"],
+   [182,2,"Failure modes"],
+   [191,2,"Worked mini-example: Rimal Roastery"]
   ]},
   {"file":
    "structured-data-entity-graph.md",
@@ -1123,24 +1123,24 @@
   ]},
   {"file":
    "titles-media.md",
-   "hash":"3b95cb5272",
+   "hash":"f81e8aeafe",
    "tags":[
-   "title","page","arabic","width","video","brand","characters","google"
+   "title","page","arabic","video","width","brand","google","main"
   ],"sections":[
    [1,1,"Framework: titles, descriptions, images and video"],
    [8,2,"Titles"],
    [34,2,"Title width in pixels"],
-   [67,2,"Descriptions and snippets"],
-   [82,2,"Headings and body"],
-   [90,2,"Images"],
-   [104,2,"Video"],
-   [119,2,"Failure modes"],
-   [128,2,"What Google reads to build the title link (read 2026-12…"],
-   [141,2,"Choosing"]
+   [68,2,"Descriptions and snippets"],
+   [83,2,"Headings and body"],
+   [91,2,"Images"],
+   [105,2,"Video"],
+   [120,2,"Failure modes"],
+   [129,2,"What Google reads to build the title link (read 2026-12…"],
+   [142,2,"Choosing"]
   ]},
   {"file":
    "youtube-and-video-seo.md",
-   "hash":"32aa44f7b5",
+   "hash":"a9d3eb43d7",
    "tags":[
    "video","pages","youtube","s112","title","arabic","description",
    "indexes"
@@ -1151,13 +1151,13 @@
    [56,2,"Key moments, and the Arabic gap"],
    [73,2,"YouTube: what the platform documents"],
    [100,2,"Arabic and English titles"],
-   [121,2,"Video upload API facts"],
-   [128,2,"Link with Google data"],
-   [140,2,"When the standard move is wrong"],
-   [150,2,"Read again, 2026-12-14"],
-   [162,2,"Advanced methods"],
-   [178,2,"Choosing"],
-   [191,2,"Checks before hand-off"]
+   [122,2,"Video upload API facts"],
+   [129,2,"Link with Google data"],
+   [141,2,"When the standard move is wrong"],
+   [151,2,"Read again, 2026-12-14"],
+   [163,2,"Advanced methods"],
+   [179,2,"Choosing"],
+   [192,2,"Checks before hand-off"]
   ]},
   {"file":
    "zero-click-ai.md",
@@ -1181,7 +1181,7 @@
  {"dir":"library/d21","files":[
   {"file":
    "case-study-evidence.md",
-   "hash":"952446462b",
+   "hash":"235f30e7ff",
    "tags":[
    "page","figure","case","claim","consent","date","results","change"
   ],"sections":[
@@ -1189,7 +1189,7 @@
    [11,2,"Why the rules come before the page"],
    [18,2,"The evidence rules"],
    [48,2,"Steps"],
-   [63,2,"Mistakes to avoid"]
+   [65,2,"Mistakes to avoid"]
   ]},
   {"file":
    "case-study-template.md",
@@ -1257,22 +1257,22 @@
   ]},
   {"file":
    "seo-tooling-cafe.md",
-   "hash":"8fc59d67bc",
+   "hash":"e68785c839",
    "tags":[
-   "pages","branch","cafe","profile","tooling","crawl","false","keyword"
+   "pages","branch","cafe","profile","tooling","false","keyword","plan"
   ],"sections":[
    [1,1,"SEO tooling plan: Qahwa Corner Cafe (fictional)"],
    [9,2,"Plan (read by the checker)"],
    [26,2,"Why each setting"],
-   [36,2,"Non-expert version"],
-   [42,2,"Settings read again, 2026-12-14"],
-   [54,2,"What would change the plan"],
-   [62,2,"Choosing"],
-   [73,2,"Traps"]
+   [37,2,"Non-expert version"],
+   [43,2,"Settings read again, 2026-12-14"],
+   [55,2,"What would change the plan"],
+   [63,2,"Choosing"],
+   [74,2,"Traps"]
   ]},
   {"file":
    "seo-tooling-clinic.md",
-   "hash":"63c71456af",
+   "hash":"a009e4a52b",
    "tags":[
    "pages","true","urls","booking","crawl","indexing","clinic","redesign"
   ],"sections":[
@@ -1287,24 +1287,24 @@
   ]},
   {"file":
    "seo-tooling-home-services.md",
-   "hash":"5c58013cbb",
+   "hash":"72e932d33a",
    "tags":[
    "pages","area","true","crawl","plan","template","indexing","limit"
   ],"sections":[
    [1,1,"SEO tooling plan: Mahir Home Fix (fictional)"],
    [9,2,"Plan (read by the checker)"],
    [28,2,"Why each setting"],
-   [38,2,"Non-expert version"],
-   [43,2,"Settings read again, 2026-12-14"],
-   [56,2,"What would change the plan"],
-   [63,2,"Choosing"],
-   [73,2,"Traps"]
+   [39,2,"Non-expert version"],
+   [44,2,"Settings read again, 2026-12-14"],
+   [57,2,"What would change the plan"],
+   [64,2,"Choosing"],
+   [74,2,"Traps"]
   ]}
  ]},
  {"dir":"library/l6","files":[
   {"file":
    "arabic-url-design.md",
-   "hash":"ea2ee7baf2",
+   "hash":"8ff0f4ebb5",
    "tags":[
    "arabic","slugs","form","s9503","case","encodes","link","strings"
   ],"sections":[
@@ -1313,11 +1313,11 @@
    [29,2,"Slug options"],
    [40,2,"Build"],
    [59,2,"Check"],
-   [69,2,"Choosing"]
+   [71,2,"Choosing"]
   ]},
   {"file":
    "brand-mentions.md",
-   "hash":"d911389e81",
+   "hash":"5a7be10c63",
    "tags":[
    "link","mentions","brand","search","facts","page","fits","finding"
   ],"sections":[
@@ -1327,8 +1327,8 @@
    [37,2,"Use"],
    [56,2,"Rules read from Google, 2026-12-14"],
    [66,2,"Advanced methods"],
-   [82,2,"More traps"],
-   [87,2,"Choosing"]
+   [83,2,"More traps"],
+   [88,2,"Choosing"]
   ]},
   {"file":
    "category-page-craft.md",
@@ -1349,16 +1349,16 @@
   ]},
   {"file":
    "devtools-rich-results-workflow.md",
-   "hash":"22e405a601",
+   "hash":"e6f232395b",
    "tags":[
-   "page","markup","checking","devtools","results","rich","view","curl"
+   "page","devtools","markup","checking","curl","results","rich","html"
   ],"sections":[
    [1,1,"DevTools and Rich Results workflow"],
    [17,2,"Workflow"],
-   [31,2,"Panels"],
-   [46,2,"Rich Results Test"],
-   [55,2,"Run"],
-   [69,2,"Choosing"]
+   [34,2,"Panels"],
+   [49,2,"Rich Results Test"],
+   [58,2,"Run"],
+   [72,2,"Choosing"]
   ]},
   {"file":
    "discover-and-news.md",
@@ -1376,7 +1376,7 @@
   ]},
   {"file":
    "edge-seo.md",
-   "hash":"374bd146a9",
+   "hash":"bcb4e84830",
    "tags":[
    "edge","rules","header","pages","caching","redirects","etag","google"
   ],"sections":[
@@ -1386,11 +1386,11 @@
    [41,2,"Edge jobs"],
    [58,2,"Risks"],
    [67,2,"Run"],
-   [86,2,"Choosing"]
+   [88,2,"Choosing"]
   ]},
   {"file":
    "image-font-script-recipes.md",
-   "hash":"c3d94ecc59",
+   "hash":"365a74036e",
    "tags":[
    "image","s9504","font","images","pages","script","swap","fallback"
   ],"sections":[
@@ -1399,7 +1399,7 @@
    [33,2,"Image search"],
    [49,2,"Fonts"],
    [64,2,"Scripts"],
-   [75,2,"Choosing"]
+   [76,2,"Choosing"]
   ]},
   {"file":
    "index.md",
@@ -1443,7 +1443,7 @@
   ]},
   {"file":
    "local-pack-weighting.md",
-   "hash":"ff2bed1607",
+   "hash":"20d0932146",
    "tags":[
    "pack","client","reviews","factors","categories","market","distance",
    "points"
@@ -1451,15 +1451,15 @@
    [1,1,"Local pack ranking: what is known and how to test the r…"],
    [17,2,"What Google says"],
    [29,2,"Market test"],
-   [58,2,"Reading the table"],
-   [72,2,"Settings read from Google, 2026-12-14"],
-   [80,2,"Advanced methods"],
-   [96,2,"More traps"],
-   [101,2,"Choosing"]
+   [60,2,"Reading the table"],
+   [74,2,"Settings read from Google, 2026-12-14"],
+   [82,2,"Advanced methods"],
+   [98,2,"More traps"],
+   [103,2,"Choosing"]
   ]},
   {"file":
    "mobile-first-parity.md",
-   "hash":"f8837481d4",
+   "hash":"72b3e318d2",
    "tags":[
    "page","s9505","urls","content","mobile","same","separate","parity"
   ],"sections":[
@@ -1467,7 +1467,7 @@
    [16,2,"Parity"],
    [41,2,"Separate URLs"],
    [47,2,"Test"],
-   [62,2,"Choosing"]
+   [65,2,"Choosing"]
   ]},
   {"file":
    "open-graph-and-sharing.md",
@@ -1485,7 +1485,7 @@
   ]},
   {"file":
    "pagination-and-urls.md",
-   "hash":"74b0271da4",
+   "hash":"19de68ef72",
    "tags":[
    "pages","link","s9502","item","list","load","numbered","pattern"
   ],"sections":[
@@ -1494,11 +1494,11 @@
    [31,2,"Rules"],
    [50,2,"Sort and filter"],
    [64,2,"Check"],
-   [84,2,"Choosing"]
+   [85,2,"Choosing"]
   ]},
   {"file":
    "rank-tracking-design.md",
-   "hash":"9d568ebd95",
+   "hash":"9fabc7462b",
    "tags":[
    "positions","search","terms","console","report","grids","rows",
    "sample"
@@ -1529,9 +1529,9 @@
   ]},
   {"file":
    "screaming-frog-reference.md",
-   "hash":"fbe1b083b7",
+   "hash":"f08affb77a",
    "tags":[
-   "crawl","pages","linked","extracting","read","setting","canonical",
+   "crawl","pages","linked","read","extracting","setting","canonical",
    "compare"
   ],"sections":[
    [1,1,"Screaming Frog configuration reference"],
@@ -1561,30 +1561,31 @@
   ]},
   {"file":
    "technical-example-souq-basma.md",
-   "hash":"3b6f86e687",
+   "hash":"5b744677d5",
    "tags":[
-   "arabic","links","page","phone","canonical","crawl","invented","shop"
+   "phone","arabic","crawls","links","page","canonical","devtools",
+   "invented"
   ],"sections":[
    [1,1,"Worked case: Souq Basma (invented), technical brief"],
-   [10,2,"Findings (invented)"],
-   [22,2,"Why not"],
-   [29,2,"Check after release"],
-   [34,2,"Non-expert version"]
+   [12,2,"Findings (invented)"],
+   [24,2,"Why not"],
+   [31,2,"Check after release"],
+   [36,2,"Non-expert version"]
   ]},
   {"file":
    "technical-recipes-brief.md",
-   "hash":"7e83edcfb0",
+   "hash":"8eed1330e7",
    "tags":[
    "crawl","list","header","urls","rules","brief","changes","done"
   ],"sections":[
    [1,1,"Playbook: technical recipes brief"],
    [11,2,"Steps"],
-   [34,2,"Quality gate"],
-   [41,2,"Failure modes"],
-   [48,2,"Settings read from Google, 2026-12-14"],
-   [58,2,"Advanced methods"],
-   [72,2,"More traps"],
-   [78,2,"Choosing"]
+   [35,2,"Quality gate"],
+   [42,2,"Failure modes"],
+   [49,2,"Settings read from Google, 2026-12-14"],
+   [59,2,"Advanced methods"],
+   [73,2,"More traps"],
+   [79,2,"Choosing"]
   ]},
   {"file":
    "uae-citation-directories.md",
@@ -1605,19 +1606,19 @@
   ]},
   {"file":
    "vendor-scorecard.md",
-   "hash":"3bf03fe3cf",
+   "hash":"2367bcf35a",
    "tags":[
-   "vendor","google","link","rankings","access","audit","reporting",
-   "review"
+   "vendor","google","link","rankings","tool","access","audit",
+   "reporting"
   ],"sections":[
    [1,1,"Agency and vendor SEO evaluation: scorecard"],
-   [15,2,"Stop at once"],
-   [29,2,"Ask"],
-   [42,2,"Scorecard"],
-   [63,2,"Google's own guidance on hiring, read 2026-12-14"],
-   [78,2,"Advanced methods"],
-   [92,2,"More traps"],
-   [98,2,"Choosing"]
+   [16,2,"Stop at once"],
+   [30,2,"Ask"],
+   [43,2,"Scorecard"],
+   [64,2,"Google's own guidance on hiring, read 2026-12-14"],
+   [79,2,"Advanced methods"],
+   [93,2,"More traps"],
+   [99,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/s3","files":[
@@ -1639,7 +1640,7 @@
   ]},
   {"file":
    "demand-forecasting.md",
-   "hash":"fd4778f313",
+   "hash":"445a3056fe",
    "tags":[
    "months","index","trend","forecasting","data","terms","backtest",
    "search"
@@ -1647,20 +1648,20 @@
    [1,1,"Search demand forecasting and seasonality"],
    [19,2,"Data"],
    [38,2,"Method"],
-   [68,3,"Own run on 2026-12-14"],
-   [80,2,"Moving dates"],
-   [103,2,"Backtest"],
-   [112,2,"Reading a forecast with the AI-answer discount"],
-   [119,2,"Output"],
-   [127,2,"Settings read 2026-12-14"],
-   [140,2,"Advanced methods"],
-   [155,2,"Choosing"]
+   [69,3,"Own run on 2026-12-14"],
+   [81,2,"Moving dates"],
+   [104,2,"Backtest"],
+   [113,2,"Reading a forecast with the AI-answer discount"],
+   [120,2,"Output"],
+   [128,2,"Settings read 2026-12-14"],
+   [141,2,"Advanced methods"],
+   [156,2,"Choosing"]
   ]},
   {"file":
    "google-trends-craft.md",
-   "hash":"ad6d16cf30",
+   "hash":"4976853a64",
    "tags":[
-   "term","search","trends","read","traps","arabic","groups","queries"
+   "term","search","trends","read","traps","arabic","groups","page"
   ],"sections":[
    [1,1,"Google Trends craft for UAE search work"],
    [16,2,"What the numbers are"],
@@ -1671,10 +1672,9 @@
   ]},
   {"file":
    "index.md",
-   "hash":"813f02150c",
+   "hash":"880ec9ef7e",
    "tags":[
-   "read","monthly","demand","question","tool","case","file",
-   "forecasting"
+   "read","monthly","demand","question","series","tool","case","file"
   ],"sections":[
    [1,1,"Research depth: index (unit M3)"],
    [7,2,"Methods"],
@@ -1683,48 +1683,48 @@
   ]},
   {"file":
    "log-analyser-tools.md",
-   "hash":"3311171fe1",
+   "hash":"926d7f6857",
    "tags":[
-   "tools","crawl","crawler","report","counts","file","logs","playbook"
+   "tools","crawl","crawler","report","logs","counts","file","playbook"
   ],"sections":[
    [1,1,"Log analyser tools: GoAccess, command line, ELK"],
-   [17,2,"The tools"],
-   [38,2,"Run"],
-   [49,3,"Own run on 2026-12-14"],
-   [64,2,"Limits"],
-   [82,2,"Settings read 2026-12-14"],
-   [95,2,"Advanced methods"],
-   [109,2,"Choosing"]
+   [20,2,"The tools"],
+   [41,2,"Run"],
+   [52,3,"Own run on 2026-12-14"],
+   [67,2,"Limits"],
+   [85,2,"Settings read 2026-12-14"],
+   [98,2,"Advanced methods"],
+   [112,2,"Choosing"]
   ]},
   {"file":
    "python-for-seo.md",
-   "hash":"281c986f27",
+   "hash":"8201596da5",
    "tags":[
    "rows","query","python","traps","exports","console","date","join"
   ],"sections":[
    [1,1,"Python for SEO work"],
-   [18,2,"Set-up"],
-   [34,2,"Recipes"],
-   [68,3,"Own run on 2026-12-14"],
-   [78,2,"Traps"],
-   [93,2,"Choosing"]
+   [21,2,"Set-up"],
+   [37,2,"Recipes"],
+   [71,3,"Own run on 2026-12-14"],
+   [81,2,"Traps"],
+   [96,2,"Choosing"]
   ]},
   {"file":
    "question-mining.md",
-   "hash":"fb35ddded7",
+   "hash":"a0eb7f6fb0",
    "tags":[
    "question","page","groups","queries","search","answering","list",
    "real"
   ],"sections":[
    [1,1,"Question mining at scale"],
    [18,2,"Sources"],
-   [41,2,"Pull at scale"],
-   [58,3,"Own run on 2026-12-14"],
-   [68,2,"Group"],
-   [85,2,"Place"],
-   [103,2,"API settings read 2026-12-14"],
-   [114,2,"Advanced methods"],
-   [128,2,"Choosing"]
+   [43,2,"Pull at scale"],
+   [60,3,"Own run on 2026-12-14"],
+   [70,2,"Group"],
+   [87,2,"Place"],
+   [105,2,"API settings read 2026-12-14"],
+   [116,2,"Advanced methods"],
+   [130,2,"Choosing"]
   ]},
   {"file":
    "research-depth-brief.md",
@@ -1774,30 +1774,30 @@
  {"dir":"playbooks","files":[
   {"file":
    "assess-from-outside.md",
-   "hash":"f7ea73347c",
+   "hash":"2888d3c59b",
    "tags":[
    "pages","read","look","site","count","money","search","done"
   ],"sections":[
    [1,1,"Playbook: assess a new client from outside"],
    [17,2,"Steps"],
    [68,2,"Figures: what the host reads for you"],
-   [86,2,"What you look at, in this order [judgment]"],
-   [102,2,"Decision rules"],
-   [119,2,"Never claim without access"],
-   [127,2,"Fixed notAssessed lines"],
-   [138,2,"Coverage: the whole site"],
-   [155,2,"Quality gate"],
-   [161,2,"Failure modes"],
-   [172,2,"Facts to read from outside, 2026-12-14"],
-   [186,2,"Advanced methods"],
-   [201,2,"Choosing"],
-   [212,2,"More traps"]
+   [84,2,"What you look at, in this order [judgment]"],
+   [100,2,"Decision rules"],
+   [117,2,"Never claim without access"],
+   [125,2,"Fixed notAssessed lines"],
+   [136,2,"Coverage: the whole site"],
+   [153,2,"Quality gate"],
+   [159,2,"Failure modes"],
+   [170,2,"Facts to read from outside, 2026-12-14"],
+   [184,2,"Advanced methods"],
+   [199,2,"Choosing"],
+   [210,2,"More traps"]
   ]},
   {"file":
    "competitive-gap-analysis.md",
-   "hash":"55a6c98cba",
+   "hash":"c7d7f09013",
    "tags":[
-   "rival","pages","client","tool","link","data","type","ranked"
+   "rival","pages","client","link","tool","data","type","ranked"
   ],"sections":[
    [1,1,"Playbook: competitive gap and market analysis"],
    [10,2,"What a senior decides"],
@@ -1819,7 +1819,7 @@
   ]},
   {"file":
    "content-gap-brief.md",
-   "hash":"ab804fd063",
+   "hash":"3a831a4b84",
    "tags":[
    "page","brief","clusters","list","content","existing","links",
    "results"
@@ -1838,7 +1838,7 @@
   ]},
   {"file":
    "content-refresh-decay.md",
-   "hash":"2842ce3c27",
+   "hash":"7b85ac64d3",
    "tags":[
    "page","refresh","dates","decay","fact","impressions","brief","change"
   ],"sections":[
@@ -1847,42 +1847,42 @@
    [18,2,"Step 1: find decay (monthly query, quarterly review)"],
    [45,2,"Step 2: choose the action (apply in order)"],
    [61,2,"Step 3: refresh method"],
-   [83,2,"Step 4: measure"],
-   [93,2,"Cadence"],
-   [101,2,"UAE notes"],
-   [112,2,"Settings read from Google, 2026-12-14"],
-   [125,2,"Advanced methods"],
-   [141,2,"Choosing"],
-   [151,2,"Failure modes"],
-   [162,2,"Worked example: Tharwa Advisory"],
-   [173,2,"Effort"]
+   [84,2,"Step 4: measure"],
+   [94,2,"Cadence"],
+   [102,2,"UAE notes"],
+   [113,2,"Settings read from Google, 2026-12-14"],
+   [126,2,"Advanced methods"],
+   [142,2,"Choosing"],
+   [152,2,"Failure modes"],
+   [163,2,"Worked example: Tharwa Advisory"],
+   [174,2,"Effort"]
   ]},
   {"file":
    "crawl-audit-settings.md",
-   "hash":"92cbe8f594",
+   "hash":"671f15a7e6",
    "tags":[
-   "crawl","urls","site","rendering","s4214","limit","list","page"
+   "crawl","urls","site","rendering","page","s4214","threads","audit"
   ],"sections":[
    [1,1,"Playbook: crawl audit settings (Screaming Frog and a fr…"],
    [5,2,"Trigger"],
-   [13,2,"Inputs"],
-   [18,2,"1. Crawl total, depth and storage"],
-   [29,2,"2. Rendering"],
-   [41,2,"3. Robots, speed and politeness"],
-   [52,2,"4. Scope: include, exclude, parameters"],
-   [61,2,"5. What to extract"],
-   [73,2,"6. API connections"],
-   [84,2,"7. Free alternative"],
-   [94,2,"Read again 2026-12-14"],
-   [112,2,"Sizing a crawl of a client-rendered site"],
-   [130,2,"Advanced methods"],
-   [147,2,"Choosing"],
-   [160,2,"Quality gate"],
-   [167,2,"Hand-off"]
+   [14,2,"Inputs"],
+   [19,2,"1. Crawl total, depth and storage"],
+   [30,2,"2. Rendering"],
+   [42,2,"3. Robots, speed and politeness"],
+   [53,2,"4. Scope: include, exclude, parameters"],
+   [62,2,"5. What to extract"],
+   [74,2,"6. API connections"],
+   [85,2,"7. Free alternative"],
+   [95,2,"Read again 2026-12-14"],
+   [113,2,"Sizing a crawl of a client-rendered site"],
+   [131,2,"Advanced methods"],
+   [148,2,"Choosing"],
+   [161,2,"Quality gate"],
+   [169,2,"Hand-off"]
   ]},
   {"file":
    "cross-functional-alignment.md",
-   "hash":"b5c514c52a",
+   "hash":"8862f01390",
    "tags":[
    "tickets","brief","links","review","staging","text","pages","content"
   ],"sections":[
@@ -1903,7 +1903,7 @@
   ]},
   {"file":
    "digital-pr-data-studies.md",
-   "hash":"6e64ea2e2a",
+   "hash":"a393ed563d",
    "tags":[
    "links","data","page","studies","client","list","method","arabic"
   ],"sections":[
@@ -1926,7 +1926,7 @@
   ]},
   {"file":
    "first-90-days.md",
-   "hash":"ad018bf91b",
+   "hash":"a7c56db516",
    "tags":[
    "pages","first","days","done","links","change","client","hours"
   ],"sections":[
@@ -1946,7 +1946,7 @@
   ]},
   {"file":
    "governance-and-training.md",
-   "hash":"968ce9156f",
+   "hash":"dfe4da50b2",
    "tags":[
    "owner","change","review","check","client","redirect","edits","pages"
   ],"sections":[
@@ -1958,18 +1958,18 @@
    [81,2,"Part 4: mentoring and review"],
    [97,2,"UAE notes"],
    [105,2,"Tools and how this agent gets the result"],
-   [118,2,"Settings read from Google, 2026-12-14"],
-   [131,2,"Advanced methods"],
-   [149,2,"Choosing"],
-   [159,2,"Failure modes"],
-   [167,2,"Worked example: Daleel Home Care"],
-   [178,2,"Effort"]
+   [119,2,"Settings read from Google, 2026-12-14"],
+   [132,2,"Advanced methods"],
+   [150,2,"Choosing"],
+   [160,2,"Failure modes"],
+   [168,2,"Worked example: Daleel Home Care"],
+   [179,2,"Effort"]
   ]},
   {"file":
    "hreflang-pairs.md",
-   "hash":"73c184bf99",
+   "hash":"1047afc465",
    "tags":[
-   "page","arabic","language","tags","english","s12200","sitemap","urls"
+   "page","arabic","language","tags","english","s12200","check","sitemap"
   ],"sections":[
    [1,1,"Playbook: English and Arabic pairs with hreflang"],
    [11,2,"What hreflang is for"],
@@ -1984,7 +1984,7 @@
   ]},
   {"file":
    "javascript-rendering-diagnostics.md",
-   "hash":"bf8bbb2bfa",
+   "hash":"50e050e5ba",
    "tags":[
    "rendering","html","scripts","pages","test","content","index",
    "template"
@@ -1996,70 +1996,70 @@
    [103,2,"Tools and how this agent gets the result"],
    [119,2,"Settings read from Google, 2026-12-14"],
    [132,2,"Advanced methods"],
-   [148,2,"Choosing"],
-   [157,2,"Quality gate"],
-   [163,2,"Failure modes"],
-   [173,2,"Worked example: Rimal Roastery (fictional)"],
-   [184,2,"Effort"]
+   [149,2,"Choosing"],
+   [158,2,"Quality gate"],
+   [164,2,"Failure modes"],
+   [174,2,"Worked example: Rimal Roastery (fictional)"],
+   [185,2,"Effort"]
   ]},
   {"file":
    "keyword-competitor-data.md",
-   "hash":"26be4e54bd",
+   "hash":"2656c37f3d",
    "tags":[
-   "search","keyword","terms","competitor","read","console","data","page"
+   "search","keyword","terms","competitor","console","read","data","page"
   ],"sections":[
    [1,1,"Playbook: keyword and competitor data routes"],
-   [5,2,"Trigger"],
-   [11,2,"Inputs"],
-   [16,2,"1. Google Keyword Planner"],
-   [32,2,"2. Search Console as the truth for the client's own que…"],
-   [40,2,"3. Google data routes in the pack"],
-   [50,2,"4. ScrapeCreators routes"],
-   [59,2,"5. SERP and competitor read without a paid tool"],
-   [69,2,"Settings read from Google, 2026-12-14"],
-   [89,2,"Advanced methods"],
-   [107,2,"Choosing"],
-   [120,2,"More traps"],
-   [126,2,"Quality gate"],
-   [133,2,"Hand-off"]
+   [9,2,"Trigger"],
+   [15,2,"Inputs"],
+   [20,2,"1. Google Keyword Planner"],
+   [36,2,"2. Search Console as the truth for the client's own que…"],
+   [44,2,"3. Google data routes in the pack"],
+   [54,2,"4. ScrapeCreators routes"],
+   [63,2,"5. SERP and competitor read without a paid tool"],
+   [73,2,"Settings read from Google, 2026-12-14"],
+   [93,2,"Advanced methods"],
+   [111,2,"Choosing"],
+   [124,2,"More traps"],
+   [130,2,"Quality gate"],
+   [137,2,"Hand-off"]
   ]},
   {"file":
    "keyword-research.md",
-   "hash":"466e96d528",
+   "hash":"0ca2c571e1",
    "tags":[
    "search","page","variant","arabic","clustering","term","console",
    "intent"
   ],"sections":[
    [1,1,"Playbook: keyword research and clustering"],
    [14,2,"Steps"],
-   [45,2,"When Search Console is silent on a variant"],
-   [73,2,"Tool settings that change the numbers (read 2026-12-14)"],
-   [92,2,"Choosing the source of demand"],
-   [108,2,"Decision points"],
-   [122,2,"Quality gate"],
-   [127,2,"Failure modes"],
-   [138,2,"Effort"]
+   [46,2,"When Search Console is silent on a variant"],
+   [74,2,"Tool settings that change the numbers (read 2026-12-14)"],
+   [93,2,"Choosing the source of demand"],
+   [109,2,"Decision points"],
+   [123,2,"Quality gate"],
+   [128,2,"Failure modes"],
+   [139,2,"Effort"]
   ]},
   {"file":
    "link-building.md",
-   "hash":"4575dca07b",
+   "hash":"6ff66ba13d",
    "tags":[
    "link","pages","anchors","assets","sponsored","client","local","paid"
   ],"sections":[
    [1,1,"Playbook: link building and digital PR"],
    [12,2,"What is allowed"],
    [25,2,"Steps"],
-   [48,2,"Link attributes: what to set and when"],
-   [64,2,"Choosing the tactic"],
-   [77,2,"UAE angle"],
-   [85,2,"Decision points"],
-   [95,2,"Quality gate"],
-   [101,2,"Failure modes"],
-   [110,2,"Effort"]
+   [49,2,"Link attributes: what to set and when"],
+   [65,2,"Choosing the tactic"],
+   [78,2,"UAE angle"],
+   [86,2,"Decision points"],
+   [96,2,"Quality gate"],
+   [102,2,"Failure modes"],
+   [111,2,"Effort"]
   ]},
   {"file":
    "local-seo-multi-location.md",
-   "hash":"030314f122",
+   "hash":"24d8f2a187",
    "tags":[
    "locations","profile","page","branch","hours","name","reviews",
    "judgment"
@@ -2084,7 +2084,7 @@
   ]},
   {"file":
    "local-seo.md",
-   "hash":"5b505735ab",
+   "hash":"4712e5407e",
    "tags":[
    "review","profile","address","name","local","pages","business",
    "location"
@@ -2105,25 +2105,25 @@
   ]},
   {"file":
    "log-file-analysis.md",
-   "hash":"16fe8f090a",
+   "hash":"3a9418b4c7",
    "tags":[
-   "pages","crawl","cent","indexed","list","crawler","file","logs"
+   "pages","crawl","cent","indexed","list","file","logs","request"
   ],"sections":[
    [1,1,"Playbook: log-file analysis"],
    [10,2,"Trigger"],
    [26,2,"Inputs"],
    [34,2,"Steps"],
-   [89,2,"Decision points and thresholds"],
-   [121,2,"AI-crawler traffic: reading it"],
-   [141,2,"Worked example (fictional: Rimal Roastery store)"],
-   [161,2,"Quality gate"],
-   [169,2,"Output"],
-   [177,2,"Failure modes"],
-   [190,2,"Effort"],
-   [195,2,"Verify that the hits are Googlebot"],
-   [210,2,"Read and run, methods and Choosing"],
-   [216,2,"Edge (CDN) ruleset design"],
-   [254,2,"Sitemap design for a very large listing site"]
+   [92,2,"Decision points and thresholds"],
+   [124,2,"AI-crawler traffic: reading it"],
+   [144,2,"Worked example (fictional: Rimal Roastery store)"],
+   [164,2,"Quality gate"],
+   [172,2,"Output"],
+   [180,2,"Failure modes"],
+   [193,2,"Effort"],
+   [198,2,"Verify that the hits are Googlebot"],
+   [213,2,"Read and run, methods and Choosing"],
+   [219,2,"Edge (CDN) ruleset design"],
+   [257,2,"Sitemap design for a very large listing site"]
   ]},
   {"file":
    "marketplace-and-feed-seo.md",
@@ -2143,7 +2143,7 @@
   ]},
   {"file":
    "migration-protection.md",
-   "hash":"b1da2fd66f",
+   "hash":"5becbddac1",
    "tags":[
    "redirects","week","crawl","launch","links","stops","change","move"
   ],"sections":[
@@ -2160,32 +2160,32 @@
    [161,2,"The old domain's robots.txt stays open"],
    [172,2,"Numeric rollback triggers"],
    [192,2,"Launch runbook by clock time"],
-   [213,2,"Forecast as ranges by phase"],
-   [250,2,"The board paragraph"],
-   [260,2,"Settings, methods and choosing"]
+   [215,2,"Forecast as ranges by phase"],
+   [252,2,"The board paragraph"],
+   [262,2,"Settings, methods and choosing"]
   ]},
   {"file":
    "monitoring-report.md",
-   "hash":"03e951b1d7",
+   "hash":"e5ce5a9797",
    "tags":[
    "report","clicks","week","pages","alerts","brief","changed","check"
   ],"sections":[
    [1,1,"Playbook: monitoring and the ranking report"],
    [10,2,"Setup (once)"],
-   [24,2,"Weekly (30 minutes)"],
-   [32,2,"Report (steps)"],
-   [57,2,"Decision points"],
-   [69,2,"Tone for the client"],
-   [75,2,"Failure modes"],
-   [81,2,"Effort"],
-   [88,2,"Settings read 2026-12-14"],
-   [102,2,"Advanced methods"],
-   [118,2,"More Choosing"],
-   [125,2,"Choosing the cadence"]
+   [25,2,"Weekly (30 minutes)"],
+   [33,2,"Report (steps)"],
+   [58,2,"Decision points"],
+   [70,2,"Tone for the client"],
+   [76,2,"Failure modes"],
+   [82,2,"Effort"],
+   [89,2,"Settings read 2026-12-14"],
+   [103,2,"Advanced methods"],
+   [119,2,"More Choosing"],
+   [126,2,"Choosing the cadence"]
   ]},
   {"file":
    "multilingual-seo.md",
-   "hash":"0b3e1a5252",
+   "hash":"91648a8280",
    "tags":[
    "page","arabic","language","hreflang","translations","pair","english",
    "links"
@@ -2222,7 +2222,7 @@
   ]},
   {"file":
    "penalty-security-recovery.md",
-   "hash":"b2ea25e8d5",
+   "hash":"2054e7e319",
    "tags":[
    "links","request","pages","report","site","manual","review","action"
   ],"sections":[
@@ -2230,16 +2230,16 @@
    [13,2,"What a senior does first"],
    [29,2,"Manual action: steps"],
    [67,2,"Hacked site: steps"],
-   [94,2,"Negative SEO and spam attacks"],
-   [112,2,"Decision points"],
-   [123,2,"UAE notes"],
-   [133,2,"Quality gate"],
-   [140,2,"Settings read from Google, 2026-12-14"],
-   [162,2,"Advanced methods"],
-   [179,2,"Choosing"],
-   [193,2,"Failure modes"],
-   [202,2,"Worked example: Daleel Home Care (fictional)"],
-   [214,2,"Effort"]
+   [93,2,"Negative SEO and spam attacks"],
+   [111,2,"Decision points"],
+   [122,2,"UAE notes"],
+   [132,2,"Quality gate"],
+   [139,2,"Settings read from Google, 2026-12-14"],
+   [161,2,"Advanced methods"],
+   [178,2,"Choosing"],
+   [192,2,"Failure modes"],
+   [201,2,"Worked example: Daleel Home Care (fictional)"],
+   [213,2,"Effort"]
   ]},
   {"file":
    "read-site-audit.md",
@@ -2261,7 +2261,7 @@
   ]},
   {"file":
    "revenue-attribution-forecast.md",
-   "hash":"89b4ac6f84",
+   "hash":"23331bd66e",
    "tags":[
    "leads","revenue","month","clicks","events","organic","report",
    "search"
@@ -2283,52 +2283,51 @@
   ]},
   {"file":
    "search-console-settings.md",
-   "hash":"980c847826",
+   "hash":"4aad562d1f",
    "tags":[
-   "indexed","pages","property","request","crawl","report","urls",
-   "google"
+   "indexed","pages","property","request","crawl","report","urls","reads"
   ],"sections":[
    [1,1,"Playbook: Google Search Console, report by report"],
    [5,2,"Trigger"],
-   [14,2,"Inputs"],
-   [19,2,"1. Property type and verification"],
-   [33,2,"2. Performance report (Search results)"],
-   [52,2,"3. URL Inspection"],
-   [67,2,"4. Request indexing and recrawl"],
-   [83,2,"5. Page indexing report"],
-   [98,2,"6. Sitemaps"],
-   [108,2,"7. Removals"],
-   [118,2,"8. Crawl Stats"],
-   [126,2,"9. Data, API and export"],
-   [140,2,"10. URL Inspection API: what it can and cannot do"],
-   [156,2,"11. Translated results (Search appearance filter)"],
-   [179,2,"Read again from Google, 2026-12-14"],
-   [198,2,"Advanced methods"],
-   [215,2,"Choosing"],
-   [227,2,"Quality gate"],
-   [232,2,"Hand-off"]
+   [16,2,"Inputs"],
+   [21,2,"1. Property type and verification"],
+   [35,2,"2. Performance report (Search results)"],
+   [54,2,"3. URL Inspection"],
+   [69,2,"4. Request indexing and recrawl"],
+   [85,2,"5. Page indexing report"],
+   [100,2,"6. Sitemaps"],
+   [110,2,"7. Removals"],
+   [120,2,"8. Crawl Stats"],
+   [128,2,"9. Data, API and export"],
+   [142,2,"10. URL Inspection API: what it can and cannot do"],
+   [158,2,"11. Translated results (Search appearance filter)"],
+   [181,2,"Read again from Google, 2026-12-14"],
+   [200,2,"Advanced methods"],
+   [217,2,"Choosing"],
+   [229,2,"Quality gate"],
+   [234,2,"Hand-off"]
   ]},
   {"file":
    "seo-audit-run.md",
-   "hash":"3292f5d0e5",
+   "hash":"be64303ceb",
    "tags":[
    "frameworks","urls","finding","done","pages","audit","brief","check"
   ],"sections":[
    [1,1,"Playbook: technical and content audit"],
    [14,2,"Steps"],
-   [66,2,"Prioritisation rule"],
-   [75,2,"Decision points"],
-   [85,2,"Quality gate"],
-   [91,2,"Failure modes"],
-   [101,2,"Effort"],
-   [108,2,"Settings read 2026-12-14"],
-   [122,2,"Advanced methods"],
-   [136,2,"More Choosing"],
-   [144,2,"Choosing the audit depth"]
+   [67,2,"Prioritisation rule"],
+   [76,2,"Decision points"],
+   [86,2,"Quality gate"],
+   [92,2,"Failure modes"],
+   [102,2,"Effort"],
+   [109,2,"Settings read 2026-12-14"],
+   [123,2,"Advanced methods"],
+   [138,2,"More Choosing"],
+   [146,2,"Choosing the audit depth"]
   ]},
   {"file":
    "seo-tool-build.md",
-   "hash":"c8f547560e",
+   "hash":"3ad23597f7",
    "tags":[
    "tooling","property","crawl","data","plan","reads","brief","domain"
   ],"sections":[
@@ -2346,24 +2345,24 @@
   ]},
   {"file":
    "site-move-redirects.md",
-   "hash":"75eb208a28",
+   "hash":"1fdb60a0ec",
    "tags":[
    "pages","rules","redirect","list","site","link","urls","domain"
   ],"sections":[
    [1,1,"Playbook: a site move and the redirect map"],
    [12,2,"Why the map is judgement, not a lookup"],
    [25,2,"Steps"],
-   [59,2,"What Google says about the move itself (read 2026-12-14)"],
-   [87,2,"Choosing the move shape"],
-   [103,2,"Decision points"],
-   [116,2,"Failure modes"],
-   [125,2,"Effort"],
-   [130,2,"At a million URLs: rules, not rows"],
-   [174,2,"Expired listings: 410 or the parent"]
+   [60,2,"What Google says about the move itself (read 2026-12-14)"],
+   [88,2,"Choosing the move shape"],
+   [104,2,"Decision points"],
+   [117,2,"Failure modes"],
+   [126,2,"Effort"],
+   [131,2,"At a million URLs: rules, not rows"],
+   [175,2,"Expired listings: 410 or the parent"]
   ]},
   {"file":
    "site-order-seo-brief.md",
-   "hash":"ae667ced66",
+   "hash":"0022768659",
    "tags":[
    "page","language","arabic","frameworks","plan","sitemap","launch",
    "rule"
@@ -2380,7 +2379,7 @@
   ]},
   {"file":
    "speed-schema-bing-tools.md",
-   "hash":"88ddb1e75b",
+   "hash":"5d81e87f18",
    "tags":[
    "data","field","tests","bing","page","template","check","crux"
   ],"sections":[
@@ -2390,12 +2389,12 @@
    [16,2,"1. PageSpeed Insights and Lighthouse"],
    [34,2,"2. Structured data tests"],
    [51,2,"3. Bing Webmaster Tools"],
-   [67,2,"Read again 2026-12-14"],
-   [82,2,"Advanced methods"],
-   [98,2,"Choosing"],
-   [109,2,"Quality gate"],
-   [114,2,"Hand-off"],
-   [119,2,"IndexNow for Bing, as specified"]
+   [68,2,"Read again 2026-12-14"],
+   [83,2,"Advanced methods"],
+   [99,2,"Choosing"],
+   [110,2,"Quality gate"],
+   [116,2,"Hand-off"],
+   [121,2,"IndexNow for Bing, as specified"]
   ]},
   {"file":
    "store-seo.md",
@@ -2415,7 +2414,7 @@
   ]},
   {"file":
    "traffic-drop-diagnosis.md",
-   "hash":"f47c9a5738",
+   "hash":"f31f636a52",
    "tags":[
    "page","update","clicks","segment","drop","cent","date","loss"
   ],"sections":[

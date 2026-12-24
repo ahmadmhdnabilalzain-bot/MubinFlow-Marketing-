@@ -125,7 +125,7 @@ Guidance for marketers, not legal advice.
 
 ## Choosing the set size
 
-- Brief: pilot or a pitch. 10 intents, five forms each, one run per
+- Brief: pilot. 10 intents, five forms each, one run per
   prompt, labelled "pilot, not a baseline".
 - Brief: retained client. 30 to 60 intents, three runs on separate
   days, monthly report per form.

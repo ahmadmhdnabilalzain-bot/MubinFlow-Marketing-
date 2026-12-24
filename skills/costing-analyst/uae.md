@@ -8,8 +8,8 @@
   ([client price](frameworks/client-price-and-vat.md)).
 - **Arabic and English**: both languages double the copy, edit and
   read runs and the voice tracks; Arabic text takes more tokens
-  [unverified]. A single-language package prices lower, and that is
-  a package change, not a discount.
+  [unverified]. A single-language package costs less; the told price of a
+  social package does not move.
 - **Arabic briefs**: figures may be Arabic-Indic digits and the
   thousands mark ٬; read them as written and write the client line
   in the client's digits ([Arabic line](

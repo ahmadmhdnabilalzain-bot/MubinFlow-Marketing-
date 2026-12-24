@@ -67,12 +67,14 @@ the second page.
 
 Capability: agent and tool: verdict.
 
-- Regional lifestyle film 30-60 s: generation-specialist, Seedance: Close
+- Regional lifestyle film 30-60 s: generation-specialist, Muse Video 2 or
+  Happy Wan: Close
 - Landmark location plates: generation-specialist: Close
 - Product reveal, canister and shoe: generation-specialist, compositor: Close
 - Regional casting as AI characters: generation-specialist: Close
 - Group of youth in motion: generation-specialist: Gap
-- Beat-cut trap and Arabic sample mix: sound-designer: Close
+- Beat-cut trap and Arabic sample mix: sound-designer: Close (no generated
+  music in a client piece until the covering plan is in place)
 - Event carousel and hashtags: graphic-designer, social-media-manager: Close
 - Insider caption voice: copywriter: Can today
 

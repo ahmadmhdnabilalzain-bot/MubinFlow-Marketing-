@@ -165,15 +165,17 @@ it('4in: a WebGL canvas is seen, a plain canvas is not WebGL', async () => {
   assert.equal((await scanned(scanCanvas)).canvases[0].gl, false);
 });
 
-it('4jg: opaque pure black or white and a pure clear colour', async () => {
-  await loadGl('<div style="background:#000;height:20px">x</div>');
-  assert.match((await scanned(scanColours)).join(), /black fill on div/);
+it('4jg: pure white and a white clear fail; black passes', async () => {
+  await loadGl('<div style="background:#000;color:#eee">x</div>');
+  assert.deepEqual(await scanned(scanColours), []);
   await loadGl('<p style="color:#fff;background:#14161a">x</p>');
   assert.match((await scanned(scanColours)).join(), /white text on p/);
   await loadGl(`<p style="color:#222;background:#eee">x</p>
     <div style="background:rgb(255 255 255 / 15%);color:#222">y</div>`);
   assert.deepEqual(await scanned(scanColours), []);
   await loadGl(GL.replace('.1,.1,.12,1', '0,0,0,1'));
+  assert.deepEqual(await scanned(scanColours), []);
+  await loadGl(GL.replace('.1,.1,.12,1', '1,1,1,1'));
   assert.match((await scanned(scanColours)).join(), /clear colour/);
 });
 

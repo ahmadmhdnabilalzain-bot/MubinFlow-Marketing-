@@ -41,17 +41,18 @@ Whether to gate the asset at all comes first:
    two qualifying questions that change the reply (service type,
    emirate or area). Judge by qualified-lead rate, not form
    completions [judgment].
-3. Prefer one page of 4 to 6 fields on mobile; use multiple steps only
-   when logic branches (service-specific questions) or when the first
-   step is easy and builds commitment. Evidence is vendor-grade (D):
-   one Instapage A/B test of a demo-request form (25,500+ visitors
-   per variation, about nine weeks) found the multi-step form ahead
-   by roughly 21% relative, and the page states the gap was small
-   [S80]. Popular "86% higher" figures come from self-reported
-   surveys, not tests. Design rule: multi-step helps most when the
-   form is long (six or more fields), the first step asks something
-   easy, and the step that asks for email or phone comes last
-   [judgment]. Never split a short form just to look shorter.
+3. One page up to 7 fields (4 to 6 is a good mobile target); steps with
+   progress from 8. Below 8, use steps only when logic branches
+   (service-specific questions) or when the first step is easy and
+   builds commitment. Evidence is vendor-grade (D): one Instapage A/B
+   test of a demo-request form (25,500+ visitors per variation, about
+   nine weeks) found the multi-step form ahead by roughly 21% relative,
+   and the page states the gap was small [S80]. Popular "86% higher"
+   figures come from self-reported surveys, not tests. Design rule:
+   multi-step helps most when the form is long (8 or more fields), the
+   first step asks something easy, and the step that asks for email or
+   phone comes last [judgment]. Never split a short form just to look
+   shorter.
 4. Mark required fields; do not mark optional fields as "optional"
    everywhere. Mark the few optional ones.
 5. Phone field: accept formats the customer types. See [uae.md](../uae.md).
@@ -112,7 +113,7 @@ test candidate if traffic allows, a fix otherwise.
   can raise lead quality; judge by qualified-lead rate, not completions.
 - A returning customer base on WhatsApp: replace the form with a
   pre-filled WhatsApp message and count taps as the conversion.
-- A form under five fields: do not split into steps.
+- A form of 7 fields or fewer: one page unless its logic branches.
 
 ## Choosing
 

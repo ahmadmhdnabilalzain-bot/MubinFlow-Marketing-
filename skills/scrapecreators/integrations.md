@@ -3,8 +3,8 @@
 Verified: 2026-12-14
 
 The product reaches the vendor through its own API
-(how-the-api-works.md). These are the other doors; know them so a
-person can choose one.
+(how-the-api-works.md). These are the other doors; know them so the
+owner can choose one.
 
 ## MCP server
 
@@ -15,8 +15,8 @@ person can choose one.
 - Claude Code: `claude mcp add --transport http scrape-creators
   <address>` then `/mcp` and Authenticate. Team and Enterprise plans
   need an organisation owner to add it first. [S28]
-- Use: interactive research by the client's own user. It spends the
-  same credits.
+- Use: not part of the product; only if the owner asks for it. It
+  spends the same credits.
 
 ## CLI
 
@@ -77,8 +77,8 @@ conflicts with the spending rules here [judgment].
 
 ## Choosing
 
-- A person doing a one-off look in a chat: the MCP server, under a
-  key with a small credit limit.
+- A one-off look the owner asks for in a chat: the MCP server, under
+  a key with a small credit limit.
 - A scheduled job in the product: the product's own API adapter, never
   the CLI or MCP; bounds and price checks live there.
 - A quick table for the analyst: the CLI with `--format csv` and

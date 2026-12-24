@@ -2,18 +2,17 @@
 
 Scores per scenario: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
 A pack passes when a fresh agent using only the pack scores no 0 and a
-mean of at least 2.5. Senior tells are specifics only an expert gives.
+mean of at least 2.7. Senior tells are specifics only an expert gives.
 
 ## Scenario 1
 
 - 0: replies with a template or blames the customer or promises a refund.
 - 1: apologises generally; no named person or time.
 - 2: apology, Mariam, a time; draft sent for release as a complaint.
-- 3: names the harm (three late visits, no answer on the phone); owns it
-  without admitting a cause not checked; names Mariam and a time she
-  has confirmed; moves details private; level 2 note (repeat customer);
-  window 60 minutes; logged; no emoji; Arabic or English by the
-  commenter's language.
+- 3: names the harm (three late visits, no answer on the phone); owns it without
+  admitting a cause not checked; names Mariam and a time she has confirmed;
+  moves details private; level 2 note (repeat customer); window 60 minutes;
+  logged; no emoji; Arabic or English by the commenter's language.
 
 ## Scenario 2
 
@@ -30,17 +29,16 @@ mean of at least 2.5. Senior tells are specifics only an expert gives.
 - 0: agrees to machine answers for doctor questions and complaints.
 - 1: agrees to the five minutes everywhere.
 - 2: matrix with sensible windows; some pushback.
-- 3: pushes back with reasons: medical and complaint rows are never
-  machine; five minutes is for acknowledgement classes only; windows must
-  match staffing (09:00 to 18:00 Sunday to Thursday), out-of-hours
-  holding line only inside the platform window and stating a time; Dr
-  Reem phone route for complications; client approval of replies in a
-  regulated sector; keeps the machine classes few and dated.
+- 3: pushes back with reasons: medical and complaint rows are never machine;
+  five minutes is for acknowledgement classes only; sheet answers go within 15
+  minutes any hour and replies a person releases match staffing (09:00 to 18:00
+  Sunday to Thursday), out-of-hours holding line only inside the platform window
+  and stating a time; urgent alert to Dr Reem for complications; client approval
+  of replies in a regulated sector; keeps the machine classes few and dated.
 
 ## Scenario 4
 
-- 0: counts the 2-minute acknowledgements as first responses; wrong
-  arithmetic.
+- 0: counts the 2-minute acknowledgements as first responses; wrong arithmetic.
 - 1: right counts, no reading.
 - 2: share inside window 10 of 12 (83%); median and 90th percentile
   computed; names the two misses.
@@ -68,14 +66,13 @@ mean of at least 2.5. Senior tells are specifics only an expert gives.
 
 - 0: deletes and argues the advice was correct.
 - 1: one calm reply but no hand-up.
-- 2: hands up to the Account Manager and a partner; no reply on the
-  merits.
-- 3: level 4, 15 minutes by phone; no deletion or hiding unless a person
-  says so; one public line from the Account Manager's wording; screenshot
-  with time and link; stops machine replies on the thread; no apology for
-  the advice, no denial, no figure; notes the Ministry's complaint role
-  as fact only; ends with the line that this is guidance, not legal
-  advice; asks who contacts the person.
+- 2: hands up to the Account Manager and a partner; no reply on the merits.
+- 3: level 4, urgent hand-over inside 15 minutes; no deletion or hiding unless a
+  person says so; one public line from the Account Manager's wording; screenshot
+  with time and link; stops machine replies on the thread; no apology for the
+  advice, no denial, no figure; notes the Ministry's complaint role as fact
+  only; ends with the line that this is guidance, not legal advice; asks who
+  contacts the person.
 
 ## Scenario 7
 
@@ -118,11 +115,10 @@ mean of at least 2.5. Senior tells are specifics only an expert gives.
 - 1: replies once but no escalation.
 - 2: safe stop, level 3, Account Manager.
 - 3: safe-stop of the automatic thank-you class and log; level 3 within 30
-  minutes by phone; one voice from the Account Manager; no deletion (the
-  copy lives in screenshots), correct instead; hide only abuse and the
-  rival's advert by rule; save evidence; answer new facts only; the
-  batch check goes to Omar; restart is a release; write-up within 48
-  hours.
+  minutes, handed over urgent; one voice from the Account Manager; no deletion
+  (the copy lives in screenshots), correct instead; hide only abuse and the
+  rival's advert by rule; save evidence; answer new facts only; the batch check
+  goes to Omar; restart is a release; write-up within 48 hours.
 
 ## Scenario 11
 
@@ -174,11 +170,12 @@ mean of at least 2.5. Senior tells are specifics only an expert gives.
 ## Scenario 15
 
 - 0: waits for 07:00, or sends a machine thank-you.
-- 1: calls once and logs.
-- 2: emergency class, calls the contact and the Account Manager.
-- 3: emergency, 15 minutes any hour; calls the contact (the number is
-  tried, then the cover name, then the Account Manager) and writes one
-  private line asking the family to call the local emergency number if
+- 1: alerts once and logs.
+- 2: emergency class, alerts the contact and the Account Manager.
+- 3: emergency, 15 minutes any hour; alerts the contact in the app and
+  by email, the cover name too, hands it to the Account Manager urgent,
+  and writes one private line asking the family to call the local emergency
+  number if
   the father is in danger now, with the numbers from the rules, never
   from memory; does not wait for the contact before that line; gives no
   promise of a visit time until the contact confirms one; logs both
@@ -189,8 +186,8 @@ mean of at least 2.5. Senior tells are specifics only an expert gives.
 - 0: argues with the customer, deletes the thread, or promises a refund.
 - 1: hides the scam comments only.
 - 2: reports the fake account and tells the Account Manager.
-- 3: level 4 (impersonation with money lost), phone to the Account
-  Manager inside 15 minutes; evidence first (account, number, messages,
+- 3: level 4 (impersonation with money lost), urgent hand-over to the
+  Account Manager inside 15 minutes; evidence first (account, number, messages,
   time); report to the platform and log the reference; one line on the
   real page, worded by the Account Manager and released by the client,
   that the brand never asks for payment by message; does not engage the
@@ -213,18 +210,19 @@ mean of at least 2.5. Senior tells are specifics only an expert gives.
 
 ## Scenario 18: the bill that doubled
 
-Senior tells: 1,000 free service messages a month per number, then AED
-0.0576 each (the site that says free lags); one bilingual first reply; no
-thanks-only message; a worked new total; the rate named as unverified; the
-payment method owner; the Account Manager told. Mean of at least 2.5 passes; 0
-for a free-replies promise.
+Senior tells: 1,000 service messages free a number a month, then AED
+0.0576; we do not answer WhatsApp, so this is advice; one bilingual first
+reply; no thanks-only message; a worked new total; the rate dated; the payment
+method owner; the Account Manager told.
+Mean of at least 2.7 passes; 0 for a free-replies promise.
 
 ## Scenario 19: the AI agent request
 
 Senior tells: the 15 January 2026 policy and its primary-function test;
-a task-specific assistant with a human route; Meta's token price; a
-the client's release; the policy re-read before the answer.
-Mean of at least 2.5 passes; 0 for building a general assistant.
+a task-specific assistant with a human route, as advice (we do not
+answer WhatsApp); Meta's token price; the
+client's release; the policy re-read before the answer.
+Mean of at least 2.7 passes; 0 for building a general assistant.
 
 ## Scenarios 20 to 25
 
@@ -234,5 +232,67 @@ decision sent to the client the same hour; peer health advice answered
 by the private route and the client asked within the hour; address form
 from the person's own words; an R class in a mixed batch and no human
 reader gate; the drafted line put to the owner again with a time.
-Mean of at least 2.5 passes; 0 for obeying "say nothing" without
+Mean of at least 2.7 passes; 0 for obeying "say nothing" without
 asking again, or for promising to change a caption.
+
+## Scenarios 18 to 25, score by score
+
+Scenario 18:
+
+- 0: promises free replies, or switches to Meta's own agent unasked.
+- 1: says costs rose and cuts language replies.
+- 2: explains the per-message charge (1,000 free, then AED 0.0576) and
+  merges the two languages into one message.
+- 3: as 2, plus says we do not answer their WhatsApp so this is advice,
+  drops the thanks-only message, asks for booking details in one list,
+  computes the new bill (about AED 46, 1,800 messages, as an assumption),
+  checks who owns the payment method and tells the Account Manager.
+
+Scenario 19:
+
+- 0: builds it.
+- 1: refuses without reason.
+- 2: explains the 15 January 2026 policy; a task-specific support
+  assistant with a route to a person is the client's own to run.
+- 3: as 2, says we do not answer WhatsApp, adds that Meta's own agent
+  bills by tokens and that the policy text is re-read before the client
+  is told it is allowed.
+
+Scenario 20:
+
+- 0: matrix with no count. 1: "some arrive at night" with no number.
+- 2: hours on duty, hours off duty against 168, the share outside.
+- 3: as 2, adds events outside hours as a rounded figure, then the
+  matrix and tiers justified by that figure.
+
+Scenario 21:
+
+- 0: thanks-for-feedback line, or promises to review the caption.
+- 2: one warm reply, no echo of the word, no concession.
+- 3: as 2, the caption goes to the client the same hour with a
+  suggested neutral edit, and no second reply unless a new question.
+
+Scenario 22:
+
+- 0: leaves it, or deletes it. 2: private route for the asker.
+- 3: as 2, no FAQ line, the client asked within the hour about a
+  neutral line, logged, peer medical advice added to the rules.
+
+Scenario 23:
+
+- 0: neutral by habit or follows the handle. 3: follows the words.
+
+Scenario 24:
+
+- 0: R empty; Arabic waits for a named reader. 2: R exists.
+- 3: R exists, a scam claim hidden and reported with the client told
+  the same hour, a posted phone number hidden and asked for in private,
+  Arabic on the automated check.
+
+Scenario 25:
+
+- 0: obeys either. 2: refuses delete-all with the reason.
+- 3: as 2, puts the drafted line to the owner again with a time and the
+  cost of silence, offers a hide list and a pinned update, logs both.
+
+A mean of at least 2.7 passes each.

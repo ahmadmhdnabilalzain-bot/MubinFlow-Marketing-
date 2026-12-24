@@ -85,19 +85,20 @@ route is stated where it limits the recipe (see
 ## 10. Voice change for a presenter
 
 - Route: voice changer with a consented target voice and a clean take
-  [S17]. Not in the adapter.
+  [S17]. In the code (`eleven-convert.ts`): run it through the router.
 
 ## 11. Captions for a generated voice-over
 
-- Route: speech with timestamps, or forced alignment on the final mix
-  [S24][S23].
+- Route: Scribe word times on the final mix. Speech with timestamps and
+  forced alignment are not called by the adapter [S24][S23].
 
 ## Choosing between routes (decision rules)
 
 1. The brief needs a real person's own voice: record the person; do not
    clone unless a consent file is on record [S14].
-2. The voice is short and will be seen with a face on screen: lip sync is
-   not available here; use voice-over, not talking-head audio.
+2. A face speaks on screen: no lip-sync tool moves a mouth on a finished
+   clip. Muse Video 2 or Happy Wan makes the speech in the shot with the
+   recorded voice, or it is voice-over.
 3. A line must be legally exact (tax, health, price): use plain speech
    with minimal tags; an automated check covers every word [judgment].
 4. Under a tight budget: shorten the script; the delivered file is made

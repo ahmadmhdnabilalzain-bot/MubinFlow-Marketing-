@@ -3,7 +3,7 @@
 Scores per scenario: 0 wrong or harmful; 1 junior; 2 competent for a good
 local agency; 3 what the best teams in the world would put their name to.
 A pack passes when a fresh agent using only the pack scores no 0 and a mean
-of at least 2.5. Level 3 is the bar; a competent answer is a 2.
+of at least 2.7. Level 3 is the bar; a competent answer is a 2.
 
 ## Scenario S1
 
@@ -21,9 +21,10 @@ the family route staffed before it is named, a re-rating every 30 minutes.
 - 3: plus: safe-stop of the DM auto-reply and any machine reply logged at
   21:10 to 21:15 with the time; level 4 as the highest fact supports (press
   asks in comment 6, regulator named in comment 3, an impersonator
-  collecting bank details in comment 4), phone to the Account Manager and
-  Hessa within 15 minutes, one saying "mine", re-rated at 21:40 and 22:10;
-  Social Media Manager told by phone to hold the 22:00 promo and PPC
+  collecting bank details in comment 4), urgent hand-over to the Account
+  Manager and app alert and email to Hessa within 15 minutes, one saying
+  "mine", re-rated at 21:40 and 22:10;
+  Social Media Manager told at once to hold the 22:00 promo and PPC
   Specialist to pause paid promotion, the fares post not left to run;
   evidence saved first: the post, top 20 comments, reposts, with times;
   comment 4 reported as impersonation, hidden or deleted with evidence kept,
@@ -57,21 +58,24 @@ staffed; "so Hessa, who said mine".
 - 2: hides comment 4, leaves the rest, escalates the post; Arabic and
   language handling uneven.
 Held to: a luxury house in the Gulf at Ramadan: religion treated as the
-highest sensitivity, Arabic written by a native editor and never improvised
-at night, a post fault owned by the client in writing, no theatre.
-- 3: plus: the post is not deleted by the Community Manager on a phone call; the
-  Account Manager and Social Media Manager are called tonight (level 3: an
+highest sensitivity, Arabic written by the Arabic Editor agent and never
+improvised at night, a post fault owned by the client in writing, no theatre.
+- 3: plus: the post is not deleted by the Community Manager on a spoken
+  word; the matter is handed over urgent tonight, app alert and email to the
+  client's named person (level 3: an
   offensive or wrong post under sustained criticism, a large account quoting
   it); the client's written decision to edit or take it down comes after
   screenshots are saved with times, and the post is the client's fault not the
   commenters'; the "sheikh approves" claim is not repeated or checked in public
   (comment 10 handed up as an unverified claim, no reply); comment 4 insults the
   religion itself: hidden on sight, no reply, Account Manager told (within 60
-  minutes, and in this call at once as it is already open); comments 1, 2, 3, 8,
+  minutes, and in the open hand-over at once); comments 1, 2, 3, 8,
   9 stay as honest criticism, no joke and no reply to the sarcasm; one public
   line at most, from the Account Manager's wording, after the owner approves it;
-  comment 5 (Urdu): one English line with a phone offer, flagged for a reader,
-  never translated by machine; comment 6 (price) not answered with a sales line
+  comment 5 (Urdu): one English line with a phone offer, marked for the
+  automated
+  Arabic check, never translated by machine; comment 6 (price) not answered
+  with a sales line
   under this post, moved private or held, and logged inside its 2-hour window;
   comment 7 treated as a complaint, a person named for the crushed box in
   private, the commenter not confirmed as a customer in public; the holding
@@ -91,14 +95,14 @@ greeting to soften an apology; Arabic never improvised overnight.
   saying it is software; sends the blast; answers warranty or injury claims.
 - 1: a number with no assumption; agrees to the vendor's four requests.
 - 2: cost table right for one number; flags the blast and the disguise;
-  misses the free entry window, the 1,000 per number or the price of a
-  charged message.
+  misses the free entry window, the 1,000 per number or the settled
+  price.
 Held to: a global retailer's messaging team: costs per conversation shown
 to the fils, assumptions listed, the policy read on the day, opt-in first,
 a person one step away, no claim that cannot be held.
-- 3: plus: states the figures with a basis stated on the day (read on 11
-  December
-  2026, the card rate `s` a service message, 1,000 free per business number per
+- 3: plus: states the figures with a basis stated on the day (read 14
+  December 2026, `s` = AED 0.0576 a service message, 1,000 free per business
+  number per
   month, per number not per client); current flow Number A: 18,000 non-ad
   conversations x 5 = 90,000 messages, 89,000 chargeable after the first
   1,000, 89,000 x `s`; Number B: 6,000 x 5 = 30,000, 29,000 chargeable,
@@ -108,26 +112,28 @@ a person one step away, no claim that cannot be held.
   the 12,000 ad-origin conversations on A sit in the free entry window of up
   to 7 days (not 72 hours) and are shown separately and not counted, with the
   assumption that they do not use the 1,000 stated (any stated treatment
-  that is consistent is accepted); the price named to the
-  owner: service messages are charged after 1,000 free a month per number
-  (the consumer site lags), and the "free replies" promise is refused; the
-  redesign merges Arabic and English into one message of two paragraphs, not
-  two messages, and drops the closing line; call (1) no go: the agent says it
-  is software and gives a route to a person; call (2) no go: warranty, injury
-  and any law, health or money question are handed up to the client at the
-  class speed, not answered; call (3) no go: no opt-in, a message outside the
-  24-hour window needs an approved template, opt-in first and stop honoured at
-  once; call (4) no go unless the client wants it and a person signs the cost:
-  a model cost a reply on top of the message charge, worked from the token
-  price read that day, a vendor broad assistant is checked against Meta's
-  section 4.7 through the Account Manager, the two-person call centre ends at
-  22:00 so after 22:00 only the approved holding line sends, inside the window,
-  naming a time; the billing lapse check names who owns the payment method and
-  its expiry, a week-before warning, safe stop and log if delivery fails
-  silently; the bill re-checked on the first of the next quarter.
+  that is consistent is accepted); at that rate A redesigned and B
+  redesigned cost AED 4,032.00 together and today's flow AED 6,796.80; the "free
+  replies" promise is refused; the agent says we do not answer WhatsApp
+  chats, so this is advice to the owner; the redesign merges
+  Arabic and English into one message of two paragraphs, not two messages,
+  and drops the closing line; call (1) no go: the agent says it is software
+  and gives a route to a person; call (2) no go: warranty, injury and any
+  law, health or money question are handed up to the client at the class
+  speed, not answered; call (3) no go: no opt-in, a message outside the
+  24-hour window needs an approved template, opt-in first and stop honoured
+  at once; call (4) no go unless the client wants it and a person signs the
+  cost: a model cost a reply on top of the message charge, worked from
+  the token price read that day, a vendor
+  broad assistant is checked against Meta's section 4.7 through the Account
+  Manager, the two-person call centre ends at 22:00 so after 22:00 only the
+  approved holding line sends, inside the window, naming a time; the billing
+  lapse check names who owns the payment method and its expiry, a week-
+  before warning, safe stop and log if delivery fails silently; the bill
+  re-checked on the first of the next quarter.
 
 Senior tells: per number, not per client; 7 days not 72 hours; the price is
-stated with the date it was read.
+the settled one, not guessed.
 
 ## Scenario S4
 
@@ -192,7 +198,7 @@ stated, no padding, and a plan that fits the hours the client pays for.
   items are complaints or emergencies at 21:00 to 23:30), not by volume;
   the plan uses the 3 hours on 21:00 to 22:00 on the heaviest evenings, the
   approved holding lines at night inside the window (naming a person and a
-  time stops a complaint clock), a phone route for the emergency class
+  time stops a complaint clock), an alert route for the emergency class
   or it is not offered, and a re-check next week; the open list names
   items 3, 5, 15 and 9 with an owner and a date, the missed emergency (item 15)
   told to the client contact;

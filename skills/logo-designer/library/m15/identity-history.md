@@ -19,7 +19,7 @@ below ends in a decision.
 1. Identity as a system. A corporate identity is a title, a logo and
    supporting devices gathered in guidelines that fix palettes,
    typefaces and layouts [S11409][S19115]. Decision: a logo job without those
-   rules is half a job; offer the short guidelines
+   rules is half a job; the package includes the short guidelines
    ([short guidelines](../../playbooks/short-guidelines.md)).
 2. The modernist corporate mark. Paul Rand's IBM logo (1956) was "not
    just an identity but a basic design philosophy" for the company; in

@@ -46,7 +46,7 @@ people answer [judgment].
   ladder level 2; a second report of the same product or place within
   seven days is level 3; a child, a hospital visit, or a press,
   regulator or lawyer word is level 4 [judgment]. Minutes from the
-  first report (T0): safe-stop your posts and paid at T0+5; call the
+  first report (T0): safe-stop your posts and paid at T0+5; alert the
   client contact and the Account Manager inside 2 hours at level 2,
   30 minutes at level 3, 15 minutes at level 4 (then also the managing
   director); details are asked privately, never in public; no cause,

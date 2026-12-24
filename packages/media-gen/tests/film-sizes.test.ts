@@ -7,7 +7,7 @@ import { request } from "./kit";
 const said = (x: unknown) => (x as { message?: string }).message ?? "";
 
 describe("the request to the maker", () => {
-  it("refuses a 4K film even with a written ask", () => {
+  it("no 4vz: refuses a 4K film", () => {
     for (const size of ["4K", "2160p", "1440p"]) {
       const g = clientWorkGuard({ model: "happy_wan", size, film: true },
         true);
@@ -16,9 +16,9 @@ describe("the request to the maker", () => {
     expect(clientWorkGuard({ model: "happy_wan", size: "720p",
       film: true })).toBeUndefined();
   });
-  it("still allows a 4K still with the written ask", () => {
-    expect(clientWorkGuard({ model: "nano_banana_3", size: "4K" }, true))
-      .toBeUndefined();
+  it("no 4wf: refuses a 4K still too", () => {
+    expect(clientWorkGuard({ model: "nano_banana_3", size: "4K" })
+      ?.ok).toBe(false);
   });
   const plan = (width: number, height: number) => planFal(
     request("video", { requestSheet: "x",

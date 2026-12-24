@@ -48,8 +48,8 @@ The case is in the `creative-brief`; this document adds its own part.
 - Resolution and frame rate: 1080 x 1920 pixels, filmed by the
   clinic at 30 fps (the Instagram API takes 23 to 60); every cut-down
   keeps 30 fps.
-- Cut-down derivation: TikTok 15 seconds lifts beats 1, 3 and 6 of
-  the master, re-cut with a new end card; story frames are stills
+- Cut-down derivation: TikTok 15 seconds lifts beats 1, 2 and 3 of
+  the master, then a new 2-second end card; story frames are stills
   from beats 2, 4 and 5.
 - Deliverables: master, TikTok cut, three story frames, cover frame,
   caption in each language, alt text.

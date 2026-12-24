@@ -11,28 +11,26 @@ the copywriter's craft and points to the home for the rest.
 
 ## Language
 
-1. Write each language of the order as a separate piece. The client chooses the
-   languages of each order, websites too (5bf). Arabic is read by Emiratis,
-   other Arabs and many expatriates, English by everyone else. Pick the
-   register per [Arabic craft](frameworks/arabic-craft.md).
+1. Write each language of the order as a separate piece. Every order
+   asks the client which language or languages; the answer rules every
+   piece and page, and none is assumed, added or dropped (LEDGER 5bf).
+   Arabic is read by Emiratis, other Arabs and many expatriates,
+   English by everyone else. Pick the register per
+   [Arabic craft](frameworks/arabic-craft.md).
 2. Arabic is required in some consumer-facing material (invoices,
    e-commerce product information); the rule and its limits are in
-   `consumer-protection.md` of the compliance pack. For a client
-   selling to consumers, assume Arabic is needed and confirm with
-   counsel.
+   `consumer-protection.md` of the compliance pack. Where it applies,
+   tell the client in the language question; the client still decides.
 3. Many audiences are multilingual (Hindi, Urdu, Tagalog, Russian,
-   Chinese). Ask the strategist whether the plan includes them. This
-   pack checks English and Arabic only. Outside-language rule: write no
-   Urdu, Hindi or other language for publication in social or other
-   copy; say it is not offered and tell the account manager
-   ([micro budget](playbooks/micro-budget-business.md)). The one
-   exception: a website order that asks for another language gets it,
-   marked "not Arabic-checked".
+   Chinese). Any language the client chooses is written (LEDGER 5bf,
+   4rk); one other than English or Arabic is delivered marked "not
+   Arabic-checked" ([micro budget](playbooks/micro-budget-business.md)).
 4. Bilingual layouts: Arabic leads on Arabic-led accounts; each
    language has its own block and CTA. Allow for Arabic's greater
    width [S69].
 
-5. ## Work for another country
+## Work for another country
+
    Copy for another country is outside the agency's scope. Decline in
    one line and pass it to the account manager, who tells the client.
    Name no other country's dialect word, limit, spelling, law or
@@ -59,8 +57,9 @@ Greetings (craft, not dates):
 
 - **Ramadan**: "Ramadan Kareem" and "Ramadan Mubarak" are both used; in
   Arabic رمضان كريم، رمضان مبارك [judgment]. Greet from the day the
-  month is announced. Release offers in social posts and email after
-  iftar; SMS and WhatsApp promotion stays 09:00 to 18:00. Evenings
+  month is announced. Release offers in social posts after iftar;
+  advise a client's own email after iftar and its SMS or WhatsApp for
+  09:00 to 18:00 (we send none). Evenings
   carry more buying and engagement, so schedule with the Social Media
   Manager; keep daytime food imagery
   out of creative and keep offers about generosity, family and gifting
@@ -135,9 +134,10 @@ pack; this file does not carry its own. Consequences for copy:
   email are in `electronic-marketing.md` and `data-protection.md` of
   the compliance pack. Marketing texts and messages on social apps are
   covered there; read it before you write a template.
-- Confirm consent records before any send: for Rimal, 6,100 of the 9,400
+- We send no campaign. Advise the client to confirm consent records
+  before any send: for Rimal, 6,100 of the 9,400
   addresses have consent on record.
-- Send times: promotions 09:00 to 18:00 UAE time (wider only with the
+- Send times to advise: promotions 09:00 to 18:00 UAE time (wider only with the
   client's written confirmation, never beyond 07:00 to 21:00); keep
   Friday 12:30 to 14:00 clear.
 

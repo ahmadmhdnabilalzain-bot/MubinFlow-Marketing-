@@ -1,0 +1,43 @@
+docs/standards/creative-director-matrix-part-2.md	189	fd57e15fb22d	7c2dc2d133e0	2	Grades the creative director agent on rows CD10 to CD18
+docs/standards/external-skills.md	49	1a85af7e8e22	-	0	Governs importing public skills: licence, strip, record, check
+docs/standards/fixture-clients.md	130	b36216945ecb	-	0	Gives the four invented clients' figures for examples and sums
+docs/standards/hand-offs.md	388	be5fd2304160	601d0aff27c0	4	Decides who signs off, releases, and what never happens automatically
+docs/standards/judge-standards.md	2886	be52b00b45cf	-	10	Scores every piece: floor guidelines, rubric weights and references per kind
+docs/standards/knowledge-pack.md	301	419c90f1b36b	d42e98a9f90b	2	Sets how every pack is built, sourced, evaluated and accepted
+docs/standards/logo-bans.md	381	094e2eeb95b5	-	3	Blacklists 150 logo faults that designers and judges must refuse
+docs/standards/product-policy.md	296	9fd2f012b39f	-	3	Says which agents act alone, standing, or need a person
+docs/standards/product-policy-2.md	287	3d97e92308c4	-	2	Gives release classes for strategy, ops, social, performance, SEO
+docs/standards/product-policy-3.md	288	f7de44994260	-	1	Gives release classes for PPC, tests, CRM, web, logo
+docs/standards/product-policy-4.md	289	fc85ddcd23a2	-	2	Lists standing releases and actions never done automatically
+docs/standards/product-policy-5.md	289	3afb5cd20b24	-	4	Defines client settings, screens, services and conditional needs
+docs/standards/product-policy-6.md	286	771fdcc0eaf8	-	1	Lists which documents each document needs, by condition
+docs/standards/product-policy-7.md	283	4a211cc63f2c	-	0	Lists conditions and lifecycle of client documents and releases
+docs/standards/product-policy-8.md	288	c625f8329739	-	2	Lists lifecycle rows: cadence, approval, screen, needs
+docs/standards/product-policy-9.md	132	d349cbdced25	-	1	Lists lifecycle rows for website, agency and logo documents
+docs/standards/quality-bar.md	324	fb831920f08c	c91842279452	2	scores each finished piece against references, failures refuse it
+docs/standards/seo-geo-answer-blocks.md	32	fa537e81f39e	c8465f88d020	2	put a plain answer paragraph under every heading
+docs/standards/seo-geo-bans.md	493	7bb5e00734a4	df9f19515e0e	2	never break any of the owner's search bans
+docs/standards/skill-matrix-account-manager.md	301	f0aae2a43047	0e818ee15984	3	turn requests into briefs, keep scope, report, escalate
+docs/standards/skill-matrix-app-marketing.md	224	4e859f26cc74	9e5992ee4956	1	prove app listing, ads, retention and launch skills
+docs/standards/skill-matrix-app.md	499	81e475a5d38b	f38d1df2b925	4	prove each client and operator screen works, safely, well
+docs/standards/skill-matrix-arabic-editor.md	360	0cf26bdac7f0	87ab4c6308d2	2	find and fix Arabic faults before anything leaves
+docs/standards/skill-matrix-business-kit-designer.md	441	4827b08d3c85	69b70fe1b8db	3	build the client's cards, profile, deck and print kit
+docs/standards/skill-matrix-colourist.md	477	a3d67873ac10	40df41268cb5	2	match, grade and deliver film colour, proven by measures
+docs/standards/skill-matrix-community-manager.md	369	2263edba8865	bc4877871632	4	answer, triage, moderate comments and messages, pass matters up
+docs/standards/skill-matrix-compositor.md	432	f325bb2d5c8c	-	1	composite, matte, track and check shots honestly
+docs/standards/skill-matrix-client-onboarding.md	291	5d5c4cc16dd2	be1b7bfcc2cf	3	qualify, take intake, flag risk, hand a clean pack on
+docs/standards/skill-matrix-costing-analyst.md	278	61cfcb8c93b2	f4218bb2f62f	3	cost each piece from dated rates, show margin, variance
+docs/standards/skill-matrix-crm-email-specialist.md	330	045a227e03ed	5bd4aee772d7	3	keep consent, sending rules, CRM records and reporting honest
+docs/standards/skill-matrix-creative-director.md	248	1bfe6306be18	86b44b73ccbb	4	set one proposition, routes, taste and culture, then judge
+docs/standards/skill-matrix-cro-specialist.md	376	12d55ddf7882	302de6ee81da	2	audit pages, size tests, read results, lift conversion honestly
+docs/standards/skill-matrix-film-editor.md	542	751f39031193	-	0	choose takes, cut, caption, check and deliver finished films
+docs/standards/skill-matrix-generation-specialist.md	437	450b83c1434e	d396f1508561	3	plan, prompt, gate, retry and record every generated piece
+docs/standards/skill-matrix-copywriter.md	445	d60adc6547dc	-	6	write copy with proof, to limits, Arabic and English
+docs/standards/skill-matrix-graphic-designer.md	411	c73b1d6c2bde	62fddf740da0	4	lay out, brand and check designs for screen and print
+docs/standards/skill-matrix-gulf-reader.md	280	546b034e77e2	ce830638cf95	2	read Arabic as a UAE reader, mark faults and doubts
+docs/standards/skill-matrix-logo.md	361	3ae1981df403	15dd121458e2	2	design logo routes, lockups and files, check each
+docs/standards/skill-matrix-managing-director.md	285	922a154a86bd	2cf49214cefd	4	price, read margin, qualify, sign off and escalate
+docs/standards/skill-matrix-marketing-analyst.md	436	b6396bbade0a	1ee2e83e050e	4	track, read, forecast, test and report figures honestly
+docs/standards/skill-matrix-marketing-strategist.md	472	00bbce4f1e31	26708916a2dd	5	research, position, target, budget and write the plan
+docs/standards/skill-matrix-operations-manager.md	304	9c9f9105ab58	27a6647de7d6	1	run capacity, gates, spend, rights, alerts and vendors
+docs/standards/skill-matrix-performance-lead.md	411	12042d316589	78852c90fe8b	2	plan, forecast, test, watch and sign off paid media

@@ -98,8 +98,9 @@ them in the destination's safe zone (platform-specs).
 
 ## Quality gate
 
-Every Arabic frame is a layer made outside Blender and reviewed by a
-person; the job note lists the text, gloss and font id.
+Every Arabic frame is a layer made outside Blender and passed by the
+Arabic gate with its Opus second check (4me, 4mn); no step waits for a
+person. The job note lists the text, gloss and font id.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

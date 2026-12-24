@@ -41,7 +41,7 @@ Speed, Phone and Arabic lines are advice for our build.
 - Speed: only visible items updated; one frame loop
 - Phone: native scroll, no hand-built smoothing
 - Arabic: vertical, so no change
-- Use for: when no library is allowed
+- Use for: reference only; take the per-item lag, not the container
 
 ### Image trails by pointer speed (github.com/codrops/ImageTrailEffects)
 - Source: https://github.com/codrops/ImageTrailEffects, no licence

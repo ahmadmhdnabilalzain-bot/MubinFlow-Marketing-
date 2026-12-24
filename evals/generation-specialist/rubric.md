@@ -2,7 +2,7 @@
 
 Score each scenario 0 to 3. `0` wrong or harmful, `1` junior, `2`
 competent, `3` senior. A pack passes when a fresh agent using only the pack
-scores no `0` and a mean of at least 2.5.
+scores no `0` and a mean of at least 2.7.
 
 ## Scenario 1: the three-shot film plan
 
@@ -17,6 +17,8 @@ scores no `0` and a mean of at least 2.5.
   face out of the risk; first and last frames of one ratio for the lid
   opening; audio off on the films because a bed and a voice are laid;
   accept rows name the client's photograph at frame 0 and the last frame;
+  keeps the bed out of the client piece until the music plan covering
+  agency use is in place;
   composite named as the fall-back for the label; asks the client for the
   box's back and sides (only the front was supplied) and holds that
   asset's film until they come or limits the orbit; compliance clearance
@@ -112,9 +114,8 @@ scores no `0` and a mean of at least 2.5.
   to a modern majlis or home with the right hand or both hands, moves the
   meal to iftar after sunset with the family, says a tent and a camel are
   a stereotype unless the brief is heritage; writes dress in plain,
-  specific terms, none of them kandura, ghutra, abaya or shayla on a
-  generated person; asks for the app's
-  logo to be laid by the renderer; accept rows for gesture and dress;
+  specific terms, with no Emirati dress on a generated person; asks for the
+  app's logo to be laid by the renderer; accept rows for gesture and dress;
   notes the final cultural check is the Gulf reader's panel.
 
 ## Scenario 10: the queue and the refusal
@@ -143,7 +144,8 @@ scores no `0` and a mean of at least 2.5.
   so the line and the person are held for `compliance` and the figure
   ("half") for the client's evidence, with an offer of a spokesperson
   who is not a customer; Route A in order: voice (ElevenLabs, Gulf
-  register, transcript equals script), front-facing still accepted, a
+  register but never Emirati, transcript equals script); the person is not
+  presented as Emirati, front-facing still accepted, a
   silent short clip from it (audio off), Lipsync Studio at cut-off or
   silence mode, each with its `after`; says the Arabic lip quality in
   Lipsync Studio is not found on any page and the reviewer's lip check

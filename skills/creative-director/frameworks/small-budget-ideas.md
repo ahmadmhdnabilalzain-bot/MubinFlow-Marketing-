@@ -22,7 +22,7 @@ advice only: we sell neither.
    [never copy a big brand's film smaller](reference-analysis.md):
    take the principle (warmth from real people), leave the staging.
 3. **Make once, cut many.** The client films one half-day; six to ten
-   pieces. Arabic first where the brief asks for Arabic.
+   pieces. Arabic first where the client chose Arabic.
 4. **Cap production at about a fifth of the budget** and keep a 10
    per cent reserve. Spend the rest where a buyer is, with a code that
    counts orders.
@@ -63,8 +63,8 @@ Idea: "This Eid every tray leaves with a tag: the minute it came out
 of Sara's oven." Real oven, real minute; a rival cannot copy it
 without Sara's kitchen.
 
-1. Reel, 30 s, Arabic first (brief asks for Arabic): the tray leaving the oven,
-   the clock on the wall. "Out of the oven at 14:20."
+1. Reel, 30 s, Arabic first (the client chose Arabic): the tray leaving the
+   oven, the clock on the wall. "Out of the oven at 14:20."
 2. Reel, 30 s: the tag written and tied on. "The minute, in her hand."
 3. Carousel, 5 slides: a tray cooled, cut, packed. "Packed by Sara."
 4. Story set, 6 frames: the order deadline, true date only. "Orders
@@ -91,12 +91,12 @@ shots ordered by the day's real work, so nothing is staged.
 Method: production at most a fifth, a 10 per cent reserve, the rest
 where buyers are; add the shares and say the sum.
 
-- Production, one half-day, one camera operator, editing: 30 per cent.
-- Paid media, Instagram and WhatsApp click-to-chat: 40 per cent.
+- Production, one half-day, one camera operator, editing: 20 per cent.
+- Paid media, Instagram and WhatsApp click-to-chat: 50 per cent.
 - One micro creator (advice only: the client's own arrangement) with
   the paid-partnership label on and the gift named: 10 per cent.
 - Printed tags and lid inserts: 10 per cent.
-- Reserve: 10 per cent. Sum: 30+40+10+10+10 = 100.
+- Reserve: 10 per cent. Sum: 20+50+10+10+10 = 100.
 
 Refuse to spend on: a creator with 300,000 followers for the whole
 budget; a boosted post with no target; stock footage; smart faces.
@@ -129,7 +129,7 @@ after Eid week. Keep the price the same in both windows: no discount
 in either, so the effect is the idea's. Write the result as "from 640
 to N trays over four weeks against the same four weeks last year",
 and report whether N reached 790 (the capacity-capped target) or
-only the break-even of 112 extra. Claim no more than the codes show.
+only break-even (the spend / m extra trays). Claim no more than the codes show.
 
 ## Failure modes
 

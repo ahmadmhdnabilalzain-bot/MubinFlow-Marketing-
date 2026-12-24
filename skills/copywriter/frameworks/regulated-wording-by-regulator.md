@@ -179,7 +179,7 @@ is the issue date; the effective date is 3 October 2022.
 3. **Consent record.** Each person, image or quote has a consent line:
    scope, period, signed date; expired consent removes the asset.
 4. **Placeholder discipline.** Licence numbers come from the client as
-   text; the script lists any placeholder left in a live file.
+   text; a search of the text lists any placeholder left in a live file.
 5. **Next revision date.** Note the standard's revision date in the log
    and re-read before it.
 

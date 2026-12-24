@@ -35,9 +35,11 @@ Read when choosing Arabic, English or both, or writing Arabic copy.
 
 ## When Arabic is made (owner rules)
 
-- Every order asks the client the language, websites and ads too (5bf).
-  Nothing is assumed, added or dropped. The ads question says that
-  Federal Law 15 of 2020, article 26, asks for Arabic.
+- Every service: the client is asked the language before work starts and
+  the answer rules the whole order; no default, none added (5bf).
+- An ads order's question says plainly that Federal Law 15 of 2020,
+  article 26, asks for Arabic in adverts to consumers, with other
+  languages beside it.
 - Written Arabic is formal unless the client asks for a dialect; a
   voiceover uses the dialect asked for, never a generated Emirati
   voice. The rules below choose language where Arabic is made.

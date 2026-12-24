@@ -32,8 +32,8 @@ everywhere, voice included, unless the client asked for a dialect.
 - **Government, legal, health, finance, tax**: Modern Standard. A Gulf
   word reads as careless to the reader and may read as a promise.
 - **Website body and formal print**: Modern Standard as an Arabic
-  newspaper writes it; no dialect, no accent (ledger 4ke). Dialect is
-  each client's social media decision. On a website page a dialect
+  newspaper writes it; no dialect, no accent (ledger 4ke), unless the
+  client asked for one (4rh). On a website page an unasked dialect
   marker is a finding, and the read is for culture, not dialect: see
   [read a business website](../playbooks/read-a-business-website.md).
 - **Social caption, reel text**: Modern Standard; white dialect or

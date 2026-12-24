@@ -15,7 +15,7 @@ When you need X, read from the line of Y:
 Use when the designer makes the look of an email: newsletter,
 promotion, welcome, invoice, confirmation. The sending platform,
 list and consent are the email and lifecycle packs and `compliance`;
-sizes and limits shared across channels are `../platform-specs/email.md`.
+sizes and limits shared across channels are `../../../platform-specs/email.md`.
 
 ## Layout and limits
 
@@ -56,8 +56,8 @@ sizes and limits shared across channels are `../platform-specs/email.md`.
   essential (hidden content is not reliably supported).
 - Animated GIF: first frame must carry the message; some clients
   show only the first frame.
-- Test: send a real message to a Gmail and an Outlook account, a phone
-  and a web client; a testing service is paid (owner) [judgment].
+- Test: the client sends a real message to a Gmail and an Outlook
+  account, a phone and a web client; we send none [judgment].
 
 ## Right to left
 
@@ -88,5 +88,5 @@ sizes and limits shared across channels are `../platform-specs/email.md`.
   on; test with images blocked and in dark mode.
 - Run `scripts/asset-spec-check.mjs` for the size and weight limits.
 - Size of HTML under the limit, alt text on every image, a plain-text
-  part, working unsubscribe, links tagged (`../measurement/SKILL.md`),
+  part, working unsubscribe, links tagged (`../../../measurement/SKILL.md`),
   test sends done, the preheader read in an inbox list view.

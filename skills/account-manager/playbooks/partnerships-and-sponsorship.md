@@ -1,5 +1,8 @@
 # Playbook: sponsorship and government programmes
 
+Advice only: not a service we sell (PR, creators, outdoor, events and
+sponsorship).
+
 Verified: 2026-12-13. Laws and contracts: guidance for marketers, not
 legal advice; counsel reads every contract.
 
@@ -80,7 +83,7 @@ legal advice.
 
 - **Managing Director** (decides, in writing): any booking or deposit
   over the client's float limit; the agency's signature on any
-  schedule; the fee and cost of local partners; any remedy or credit.
+  schedule; the fee and cost of local partners; any remedy (no credit is given).
   Send exposure in AED, the options and the hour the hold lapses.
 - **Counsel** (reads, advises): every contract and schedule before
   signature; the sponsorship terms (exclusivity, termination, payment,
@@ -104,9 +107,9 @@ legal advice.
    emblems, titles or imagery without written permission; the
    entity's guidelines override agency preference [judgment].
 4. **Protocol**: titles, seniority and gifting etiquette as in
-   [UAE considerations](../uae.md); the owner or the Account Manager
-   attends official meetings; the agent prepares the agenda, the briefing note
-   and the follow-up in both languages.
+   [UAE considerations](../uae.md); no one of ours attends
+   meetings; the agent prepares the client's agenda, briefing note and
+   follow-up in both languages.
 5. **Timing**: national and Islamic calendar dates, Friday prayers
    and Ramadan hours decide the run; add a week for approvals.
 6. **Reporting**: measures agreed up front; plain bilingual

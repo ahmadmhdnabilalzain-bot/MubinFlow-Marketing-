@@ -17,8 +17,8 @@ words from "Read twice"; method choice from "Choosing".
 
 ## Common forms
 
-Spoken forms seen in UAE comments, tagged [judgment]; confirm each on
-the day against the reader pack, as no dictionary was opened here:
+Spoken forms seen in UAE comments, tagged [judgment]; no dictionary was
+opened here, so no action rests on one word alone:
 - شو (what), وين (where), ليش (why), الحين or هالحين (now),
   وايد (a lot), مب (not), زين (good, fine), ياي (came), أبا (I want).
 - Greetings and thanks: هلا, حياك الله, الله يعطيك العافية,
@@ -50,8 +50,8 @@ personal data. See [digits and bidi](../../../uae-market/digits-and-bidi.md).
 
 - Word lists fit abuse in a known spelling; they fail on Arabizi
   variants. Add variants after each sample.
-- The Arabic gate (4me) reads any item that decides a hide, a block
-  or a level 3. No person of ours reads; none is claimed.
+- An unclear item that would decide a hide, a block or a level 3 goes to
+  the Arabic Editor. No person of ours reads; none is claimed.
 - A model reading fits first sorting; spot-check 30 items a week
   ([coding](comment-coding.md)).
 
@@ -61,9 +61,8 @@ guessing a person's background; one spelling per word in a list.
 ## What was read (2026-12-14)
 
 No dictionary or authority page was opened for this file; the forms are
-tagged judgment and each is confirmed on the day with the Arabic
-Editor and the reader pack. A form the reader pack does not attest is
-not used in a reply.
+tagged judgment. A reply is in formal Arabic unless the client asked for
+dialect (4rh), and passes the Arabic gate (4me).
 
 ## Advanced method: the variant list
 

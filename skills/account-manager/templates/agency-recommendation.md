@@ -3,7 +3,7 @@
 Artifact id `agency-recommendation`. Made by the account-manager, after
 `cost-model` is signed. One reviewer: marketing-strategist. Signed by
 the managing-director; then the client reads it, chooses a package
-and accepts (the one acceptance). Built from the signed
+and pays on the order page (the one acceptance). Built from the signed
 `client-brief`, `research-dossier`, `cost-model`, strategy, calendar
 and the signed assessments chosen for this client, all listed in
 `Built from`. A social-media client is offered two packages (16 and 30
@@ -27,9 +27,9 @@ by the client: plain words. No result is guaranteed.
   `assessment-website` v<n>
 - Reviews: `marketing-strategist`: agree | change | object, <date>
 - Sign-off: `managing-director`, <YYYY-MM-DD>
-- Client choice: <name and role>, <YYYY-MM-DD>, "Tier chosen: lean |
-  standard | ambitious | none." and where the proof is
-- Release: <person>, <YYYY-MM-DD>, level <n> (made by the choice itself)
+- Client choice: <name and role>, <YYYY-MM-DD>, "Package chosen: 16 | 30 |
+  none." and where the proof is
+- Release: the client's own choice, <YYYY-MM-DD>
 
 ## Summary
 - Three or four sentences: what we looked at, what we think, what we
@@ -70,28 +70,19 @@ by the client: plain words. No result is guaranteed.
     stories | creator-style films> a week, each made once and
     published on every platform the tier uses, in that platform's
     size; name those platforms once. Give the length of a film in
-    seconds and the price of one piece in AED (the product's, five
-    times its cost), with the resizes at their own unit price, because
+    seconds, never a price per piece, because
     <what it is for, one line>. A tier that holds no publishing action names no
     piece; it says in one line what its sum buys.
   - Where the product says a cost is not yet set by the operator or
     measured: the plan with its reasons and counts, no price, and one
     line that prices follow.
-  - Services apart from content (SEO and GEO, website,
-    conversion, email, messaging): one line each with its plain name
-    and its own period price in AED, never inside the content sum.
-    Fixed prices (LEDGER 4ho to 4hv), plain AED, no VAT: SEO (search
-    engine optimisation) and GEO (generative engine optimisation,
-    being named and cited in smart answers) 1,500 a period; scheduling
-    800; paid ads management 3,000 a period with daily replies to
-    comments and direct messages on the client's yes (4hr), ad spend
-    apart; logo package 1,500 once: the logo, three
-    business card drafts (the client picks one) and the company stamp
-    in blue and black as vector files for a stamp maker; printing and
-    making the stamp are not included; website 2,000 once. We never
-    host a site: a client with a host has it connected there; one with
-    none yet gets the site as a zip and we connect it later (4qt).
-    We do not offer email or WhatsApp marketing.
+  - Services apart from content (SEO and GEO, website, logo, paid
+    ads): one line each with its plain name and
+    no price: only the two social packages' prices may be told; every
+    other price is held, and scheduling is inside the content package.
+    We never host a site: a client with a host has it connected there; one
+    with none yet gets the site as a zip and we connect it later (4qt).
+    Email and WhatsApp campaigns are not offered.
   - Other work: work that makes no piece (set up, a claims sheet) is
     priced by the operator's price screen; the sum is not forced to
     equal pieces.

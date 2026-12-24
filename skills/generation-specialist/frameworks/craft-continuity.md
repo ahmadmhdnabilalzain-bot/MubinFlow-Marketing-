@@ -49,8 +49,9 @@ Continuity is therefore planned before the first call, not fixed after.
 - Reference pictures: both film models take references by role; the
   person or product reference is attached to every shot that shows
   them ([reference roles](reference-roles.md)) [S31].
-- Muse Video 2.0 has no start frame; carry continuity by reference
-  and by identical wording, and plan the cut on a different size
+- Muse Video 2.0 has no start frame field (a still can be named as
+  the opening keyframe); carry continuity by reference and by
+  identical wording, and plan the cut on a different size
   [S31].
 - Nano Banana 3: make all key stills from one subject description in
   one session, with the same references, then use them as first
@@ -59,16 +60,16 @@ Continuity is therefore planned before the first call, not fixed after.
 ## Prompt patterns per model
 
 Muse Video 2.0: repeat the sheet label and facts in every prompt:
-"Layla, a woman in her thirties in a navy long coat and cream scarf, ..."
-(dress per [Emirates dress](emirates-dress-settings.md)). Never
-change one detail "for variety".
+"Layla, a woman in her thirties in a navy long-sleeved dress and cream scarf,
+..." (dress per [Emirates dress](emirates-dress-settings.md)). Never change one
+detail "for variety".
 
 Happy Wan: in the world block, write the sheet once and the carried
 elements once ("Warm light from the window carries across cuts");
 per shot write the head (what is in frame first) and the tail (what
 is still moving) so the next shot can start inside it.
 
-Nano Banana 3: "Same woman, same coat, same room, now from a
+Nano Banana 3: "Same woman, same dress, same room, now from a
 low angle" with the first still attached as a reference, the same
 seed where the field allows [S31].
 

@@ -57,7 +57,8 @@ What are blackdetect's defaults and which values do you use for a one-frame
 flash?
 
 Expected answer: `d` 2.0 s and `pic_th` 0.98 (and `pix_th` 0.10). For a flash
-use `d=0.1`; the detector gives times, a person judges.
+use `d=0.1`; the detector gives times, a reviewing agent
+judges.
 File: `analysis-filters-detectors.md`
 
 ### Q41
@@ -131,8 +132,8 @@ is not.
 File: `platform-handoff.md`
 
 ### Q49
-Which items in an output check can the agent measure and which must a person
-judge?
+Which items in an output check can the agent measure and which are judged by
+a reviewing agent?
 
 Expected answer: Measured: probe fields, counts, tags, GOP, loudness,
 detections, caption times, size. Judged: look, Arabic shaping and order, lip

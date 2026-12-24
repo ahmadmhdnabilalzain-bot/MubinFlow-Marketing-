@@ -164,7 +164,7 @@ Effort: about two hours; six to eight looks. Stop at three opportunities.
 ## Choosing
 
 - Outside assessment: fits a signed client with no ad account shared
-  yet, or a prospect's first call. Does not fit a client who can
+  yet, or a prospect before any access. Does not fit a client who can
   share exports; use the [audit](audit.md), which sees spend.
 - Ad library read: fits finding who else buys the client's queries
   on Meta [S18813]. It cannot show the client's own spend; an empty
