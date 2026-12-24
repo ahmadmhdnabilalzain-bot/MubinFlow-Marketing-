@@ -72,6 +72,6 @@ export async function captionFaults(p: SocialPiece,
 
 /** What code noticed in the words, for the reader to judge. */
 export async function captionNotes(p: SocialPiece): Promise<string[]> {
-  const claim = wordsWhy(posted(p), []);
+  const claim = wordsWhy([...posted(p), ...p.onPicture ?? []], []);
   return [...await packFaults(p, true), ...(claim ? [claim] : [])];
 }

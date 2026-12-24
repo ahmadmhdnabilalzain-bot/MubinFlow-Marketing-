@@ -51,6 +51,7 @@ export function keepingDoors(k) {
     files: film ? filesOf(id, film) : r.files ?? filesOf(id),
     standIn: r.standIn,
     ...(designOf(w, r) ? { design: designOf(w, r) } : {}),
+    ...(r.onPicture ? { onPicture: r.onPicture } : {}),
     ...(film ? { film } : {}),
     ...(w.left?.length ? { left: w.left } : {}) });
   // the month written and vetted, before anything is made

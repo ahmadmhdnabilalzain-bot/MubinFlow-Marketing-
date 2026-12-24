@@ -65,3 +65,12 @@ before the last duplicate rows were removed:
 one was that table (passes now); the other 7 need espeak-ng,
 hunspell or font files this machine does not have
 meaning-check-scenario: exit 0
+
+Words drawn on static pictures (24 December 2026).
+Added: tests/review-law-picture.test.ts (worker-service),
+tools/review-picture-words.test.mjs.
+worker-service: vitest ad- ads social review: 80 files passed,
+1 skipped; 617 tests passed, 1 skipped
+worker-service and apps/web typecheck: no errors
+tools: social-order, design, layout, senior, review, meaning:
+522 tests, 521 passed, 1 skipped

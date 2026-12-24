@@ -43,6 +43,8 @@ export type SocialPiece = {
   film?: PieceFilm;
   /** A post only: the design the step laid, or why it did not. */
   design?: PieceDesign;
+  /** Every word drawn on a designed picture, for the law read. */
+  onPicture?: string[];
   /** The package form the writer made it as (4wm): the film record
    * of a reel does not say whether it was a motion or a cinematic. */
   form?: "static" | "carousel" | "motion" | "cinematic";

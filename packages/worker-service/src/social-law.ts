@@ -12,12 +12,21 @@ import { isVideo } from "./social-script";
 import type { ClientAct, SeniorAnswer, SocialPiece }
   from "./social-order-types";
 
-// a video is read with what it says and writes on screen, too
+// a video is read with what it says and writes on screen, a designed
+// picture with the words drawn on it
 const wordsOf = (p: SocialPiece) => [...new Set([p.caption.en,
-  p.caption.ar, ...p.hashtags ?? [], p.script?.en, p.script?.ar])]
+  p.caption.ar, ...p.hashtags ?? [], p.script?.en, p.script?.ar,
+  ...p.onPicture ?? []])]
   .filter((w): w is string => !!w);
-const unread = (p: SocialPiece) => isVideo(p)
-  && !(p.script?.en && p.script.ar);
+// why it cannot be judged: words of its own are not with it
+const unread = (p: SocialPiece) => {
+  if (isVideo(p)) {
+    return p.script?.en && p.script.ar ? null
+      : "the video's spoken and on-screen words are not with it: not judged";
+  }
+  return p.design && !p.design.skipped && !p.onPicture?.length
+    ? "the words on the picture are not with it: not judged" : null;
+};
 
 const askOf = (c: Ctx, p: SocialPiece, notes: string[]) => ({
   client: c.client, platform: p.platform, words: wordsOf(p),
@@ -40,10 +49,8 @@ export async function lawOfPiece(c: Ctx, p: SocialPiece):
   Promise<SeniorAnswer> {
   const notes = await captionNotes(p);
   if (!c.regulated && !notes.length) return { ok: true, piece: p };
-  if (unread(p)) {
-    return { ok: false, reasons: ["the video's spoken and on-screen words "
-      + "are not with it: not judged"] };
-  }
+  const why = unread(p);
+  if (why) return { ok: false, reasons: [why] };
   // with no law reader, an unregulated post stands on the senior seat's
   // reading of its meaning: a word alone refuses nothing
   if (!c.p.law) {
