@@ -74,7 +74,7 @@ skills/web-developer/templates/cap-perf-starter/README.md	75	73c7f52fb324	-	0	Se
 skills/web-developer/templates/cap-physics-starter/LICENCE.txt	9	08686353659c	-	0	States grain asset and physics library licences
 skills/web-developer/templates/cap-physics-starter/README.md	14	107c811a61f9	-	0	Seeds magnetic buttons and a Rapier drag pile
 skills/web-developer/templates/cap-scrollseq-starter/LICENCE.md	6	072d34c5326a	-	0	States that frames come from project renders
-skills/web-developer/templates/cap-scrollseq-starter/README.md	21	00a9fbabbff4	-	0	Seeds a pinned frame sequence driven by scroll
+skills/web-developer/templates/cap-scrollseq-starter/README.md	30	bf6ef3b4c97c	-	0	Seeds a pinned frame sequence driven by scroll
 skills/web-developer/templates/cap-shaders-starter/README.md	49	90aa2076dd6f	-	0	seed and edit the shader hero starter
 skills/web-developer/templates/cap-shaders-starter/licence.md	10	01699e12d319	-	1	States noise and poster licences of the shader starter
 skills/web-developer/templates/cap-transitions-starter/LICENCE.md	8	14987231e9ed	-	0	States licences for the persistent world starter

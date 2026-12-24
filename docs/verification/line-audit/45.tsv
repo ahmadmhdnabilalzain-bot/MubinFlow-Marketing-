@@ -92,7 +92,7 @@ skills/web-developer/library/craft/cap-micro.md	253	efdaea8dc42c	-	0	give every 
 skills/web-developer/library/craft/cap-perf.md	208	c5b2fa67d375	-	0	load a heavy 3D hero poster first and budget pixels
 skills/web-developer/library/craft/cap-physics.md	280	6ec8839ae4fc	4157450e3825	1	add physics piles and weighted motion that sleep at rest
 skills/web-developer/library/craft/cap-scrollseq-webcodecs.md	101	41c18b835587	fe5d96dd5bee	2	Decodes exact video frames under scroll where the browser allows
-skills/web-developer/library/craft/cap-scrollseq.md	200	b6e6403cad75	5289ffdb495f	1	scrub pre-rendered frames or video under native scroll
+skills/web-developer/library/craft/cap-scrollseq.md	205	eed450f5c270	-	1	scrub pre-rendered frames or video under native scroll
 skills/web-developer/library/craft/cap-shaders.md	236	76a29e255271	-	0	write custom shaders with phone tiers and posters
 skills/web-developer/library/craft/cap-transitions-routers.md	182	6a21e92b019a	0555ae7c9c4c	1	Codes page transitions for four kinds of router
 skills/web-developer/library/craft/cap-transitions.md	160	3007fadf237e	-	0	keep one 3D world running across page changes
