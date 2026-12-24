@@ -58,7 +58,7 @@ export const ADAPTERS = {
   // the media group (R2B-media): the order's own models and films
   'alpha-loop': ['media/film.ts', 'alpha'],
   'hls-film': ['media/film.ts', 'hls'],
-  'site-film': ['media/film.ts', 'siteFilm'],
+  'site-film': ['media/site-film.ts', 'siteFilm'],
   'scroll-film': ['media/sequence.ts', 'scrollFilm'],
   'explode-product': ['media/scene.ts', 'explode'],
   'clip-scrub': ['media/scene.ts', 'clip'],

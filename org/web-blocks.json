@@ -5768,7 +5768,7 @@
     },
     {
       "id": "site-film",
-      "package": "@payroll/marketing-site-runtime",
+      "package": "tools/web-runtime",
       "family": "media",
       "kind": "mount",
       "mount": "siteFilm",

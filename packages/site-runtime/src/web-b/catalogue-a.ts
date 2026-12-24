@@ -56,7 +56,8 @@ export const WEB_B_A: WebBlockDescriptor[] = [
     rtl: { supported: true, how: "No text; the picture is direction free." },
     fallback: "<img> of the folder's still/desk-0.webp in the host.",
     needs: ["picture"] },
-  { id: "site-film", package: PKG, family: "media", kind: "mount",
+  { id: "site-film", package: "tools/web-runtime",
+    family: "media", kind: "mount",
     mount: "siteFilm",
     what: "The order's own film with a desk file and a phone file, shown " +
       "as its still until it is near and on screen.",

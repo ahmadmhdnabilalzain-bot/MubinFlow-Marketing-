@@ -126,7 +126,7 @@ Props (JSON):
 The order's own film with a desk file and a phone file, shown as its
 still until it is near and on screen.
 
-**Package:** `@payroll/marketing-site-runtime`, `siteFilm` (mount)
+**Package:** `tools/web-runtime`, `siteFilm` (mount)
 **Needs:** video, picture
 **Budget:** 1500 bytes gzip
 **Reduced motion:** The still; the film plays only when pressed.
