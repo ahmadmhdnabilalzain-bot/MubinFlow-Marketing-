@@ -44,11 +44,12 @@ const model = (seen, { bad = [], breaks = {}, keeps = false } = {}) =>
 /** A stand-in for the rule reader: it finds the planted breaks, citing
  * the refusals page it was sent. */
 const standInRead = (q, breaks) => {
-  const ids = [...q.task.matchAll(/^--- draft (.+) ---$/gm)].map((m) => m[1]);
-  const parts = q.task.split(/^--- (?:the draft|draft .+) ---$/m).slice(1);
-  const found = (part) => Object.values(breaks).filter((b) => part
   const ids = [...q.task.matchAll(/^--- draft (.+) ---$/gm)]
     .map((m) => m[1]);
+  const parts = q.task.split(/^--- (?:the draft|draft .+) ---$/m).slice(1);
+  const found = (part) => Object.values(breaks).filter((b) => part
+    .split('--- your earlier')[0].includes(b)).map((b) => ({
+    file: REFUSALS, line: 10, words: b,
     why: 'it asks for an invented mark', fix: 'take the mark out' }));
   const row = (part) => ({ findings: found(part), notes: [],
     setAside: null });
