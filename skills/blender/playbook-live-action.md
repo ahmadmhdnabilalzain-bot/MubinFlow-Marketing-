@@ -4,8 +4,10 @@ Verified: 2026-12-10 (engine note read the same day).
 
 Read for: brand films, testimonials, interviews and event films shot
 on a camera. Example client: Daleel Home Care, a 60-technician
-maintenance firm; a 90-second testimonial of an annual-contract
-customer, 16:9 master with a 9:16 cut.
+maintenance firm; a 90-second testimonial of an annual-contract customer, for
+building managers who call only after a breakdown, to get them to ask for a
+contract visit because this customer's planned visit caught a fault early, 16:9
+master with a 9:16 cut.
 
 Fits: brand films, testimonials, interviews and event films shot on a camera.
 

@@ -47,6 +47,7 @@ walk-through of a villa with 60 clips on one file. The editor ran
 `ContentDetector` with a minimum of 2 s at 25 fps and got 71 scenes; the
 watching note showed 9 false cuts at light flicker, which the editor
 struck,
-leaving 62. A script picked the 12 longest steady shots, 2 to 5 s each,
-for a 45 s film; the first draft ran 44 s. A dissolve between two rooms
+leaving 62. For villa owners who doubt the joinery finish, to win a site visit,
+a script picked the 12 longest steady joinery shots, 2 to 5 s each, for a 45 s
+film; the first draft ran 44 s. A dissolve between two rooms
 was logged as a range of 25 frames, not as a cut.

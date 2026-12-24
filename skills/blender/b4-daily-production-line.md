@@ -64,7 +64,9 @@ variant, a check and a post.
 
 ## 3. A day, in order (target: under 90 agent minutes, 20 of compute)
 
-1. **Brief** (5 min): format, subject, one change from yesterday,
+1. **Brief** (5 min): the filed reason first (buyer, change wanted, scenario
+   and script, why this one; none, no film), then format, subject, one change
+   from yesterday,
    the hook for the first second. The brand and rights check first
    (`../compliance/SKILL.md`): no real brand, no real person.
 2. **Variant** (5): write the JSON; pick HDRI and palette.

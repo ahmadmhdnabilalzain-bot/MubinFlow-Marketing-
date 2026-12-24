@@ -93,8 +93,10 @@ in a white room.
 - Rhythm: slow cuts, 4 to 6 seconds. Principle.
 - The white room with a floating gold ring and the closing line: signature.
   Not borrowed.
-- Brief line: "soft side light, warm neutrals, slow cuts, a real treatment
-  room and the real doctor". The route passes the recognition test; and
+- Brief line: "soft side light, warm neutrals, slow cuts, a real treatment room
+  and the real doctor", for first-time patients afraid of being oversold: the
+  doctor shows when she advises no treatment; aim: a consultation booked. The
+  route passes the recognition test; and
   the doctor's claims go through the review process, not the reference.
 
 ## Using the Meta Ad Library as a reference source

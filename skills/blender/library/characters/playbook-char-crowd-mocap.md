@@ -72,7 +72,10 @@ delivery size; consent on file; tool licences listed.
 
 An invented 20-second film for Rimal Roastery (fixture client): the
 December gifting pop-up, 60 shoppers, eight of them hero figures
-taking bags from a gift wall, the rest as walking extras. The client
+taking bags from a gift wall, the rest as walking extras. It is for office
+managers who order staff gifts late: Rimal packs named bags while the buyer
+waits, and the film must bring them to the pop-up instead of ordering vouchers,
+so the hero figures leave with named bags. The client
 sends a video of a consenting staff member for the walk and the "pick up
 a bag" gesture.
 - 1920 x 1080, 30 fps, 600 frames, Cycles at an example 45 seconds a

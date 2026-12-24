@@ -3,8 +3,9 @@
 Verified: 2026-12-10.
 
 Read for: a product shown as a hero, in macro detail and in use, with
-3D packshots, filmed product or both. Example client: Rimal Roastery,
-a 20-second film for a new capsule pack, 16:9 and 9:16.
+3D packshots, filmed product or both. Example client: Rimal Roastery, a
+20-second film for a new capsule pack, 16:9 and 9:16, for office buyers who
+think capsules taste stale, to win a first trial box on its dated roast.
 
 Fits: a product shown as a hero, in macro detail and in use, with 3D
 packshots, filmed product or both.
@@ -14,7 +15,8 @@ the method.
 
 ## Trigger
 
-Pack artwork and dimensions, the brand colour sheet, a hero
+The filed brief and storyboard (buyer, change wanted, scenario, script, why
+this film), pack artwork and dimensions, the brand colour sheet, a hero
 message, and either filmed product footage or a 3D model of the
 product. A client piece's model is supplied, scanned or generated from
 the client's own photographs, never built by script (`LEDGER.md` 5bd).

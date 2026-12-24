@@ -166,7 +166,9 @@ delivery files are in the `video-editing` pack.
 Window to the left, white wall right, LED ceiling lights off. The
 bag's white label and the dark roasted beans sit in one frame: expose
 for the label's trace of detail, lift the beans' side with a white
-board. Lock focus on the roast date; a 2-second pull from the bag to
+board. For buyers who cannot tell how old their shop coffee is (aim: they check
+the date and order), lock focus on the roast date; a 2-second pull from the bag
+to
 the cup at the end: `Focus: bag, then cup, 2 s`. Format: 1080p at 30 fps on the
 client's phone, one frame rate for the whole day; the brand film
 the owner may want later would need a 10-bit mode and a storage

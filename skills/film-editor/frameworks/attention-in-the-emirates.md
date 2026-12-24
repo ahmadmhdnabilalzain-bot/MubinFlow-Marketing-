@@ -39,8 +39,9 @@ copied.
 
 ## Rules for the cut
 
-1. Open on the thing the story is about. A film about a coffee opens on
-   coffee in motion, not on the roastery's door.
+1. Open on the thing the story is about. A film to show hotel buyers that a
+   roast is days old opens on the dated bag being poured out, not on the
+   roastery's door.
 2. The first reason to stay is visible, not spoken.
 3. One place for the payoff, in the last third.
 4. Never end on a face a generated model has drifted on; end on the

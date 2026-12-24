@@ -4,8 +4,8 @@ Verified: 2026-12-10.
 
 Read for: vertical, fast, talking-head or hands-on films with
 captions, as made for Instagram, TikTok and YouTube Shorts. Example
-client: Rimal Roastery; a 30-second 9:16 piece on brewing a drip bag,
-with a founder on camera.
+client: Rimal Roastery; office buyers think drip bags taste flat, so a
+30-second 9:16 piece has the founder brew one at a desk, to win a trial order.
 
 Fits: vertical, fast, talking-head or hands-on films with captions, as made
 for Instagram, TikTok and YouTube Shorts.

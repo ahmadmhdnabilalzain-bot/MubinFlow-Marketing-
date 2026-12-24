@@ -9,7 +9,9 @@ figure is meant.
 
 A 20 s launch film. A hand holds a phone at a cafe table; the screen
 must show the app's real home screen; a 3D title sits on the table
-beside the cup. Camera: handheld phone, a slow arc round the table.
+beside the cup. It is for cafe owners who doubt they can see the day's takings
+before closing; the home screen shows that total; aim: a sign-up. Camera:
+handheld phone, a slow arc round the table.
 
 ## Reading the brief
 

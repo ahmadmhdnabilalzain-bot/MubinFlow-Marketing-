@@ -123,7 +123,9 @@ the previs frames. Inside the agency until the client releases.
 
 Rimal Roastery (invented) wants a 60 s film for the Ramadan
 campaign: "The First Pour". Spine: a night baker waits for the
-first light to roast; the roast arrives; the cup is shared. Scope
+first light to roast; the roast arrives; the cup is shared. It is for families
+who buy supermarket coffee for Ramadan visits: Rimal roasts before dawn to
+order; aim: a dated bag pre-ordered. Scope
 2.39:1 for the screen version, 16:9 for the page, 24 fps. 20 shots:
 14 generated plates, 4 inserts from the client's own product clips,
 2 composited title shots. One test shot for each of hero, people and

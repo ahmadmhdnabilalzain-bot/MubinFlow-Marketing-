@@ -37,8 +37,10 @@ and gates), the sector fields, the permits list and the delivery plan.
 A clinic open day, filmed by the client or their supplier: we receive their
 camera files and house feed,
 a same-day 60 s cut and a longer film in a week. An animated 20 s
-explainer is planned by stages with the animatic locked after the
-client's one free round (5ba).
+explainer is planned by stages with the animatic locked after the client's one
+free round (5ba). Both are for parents whose child fears the dentist: Marsa
+lets a child try the chair before any treatment; the films must get the parent
+to book that trial visit.
 
 Failure modes: one camera per person and none wide; no sync plan;
 animation built before the animatic is locked; a health claim implied

@@ -9,7 +9,9 @@ or figure is meant.
 
 A 12 s ad: the barista, shot in front of a busy window, is to be placed
 on a plain warm wall for a 9:16 story; a stray sign and a passing
-customer must come out of the cafe plate.
+customer must come out of the cafe plate. It is for nearby office staff who
+think specialty coffee is slow: this barista serves a pour-over ordered ahead;
+aim: a pre-order.
 
 ## Reading the brief
 

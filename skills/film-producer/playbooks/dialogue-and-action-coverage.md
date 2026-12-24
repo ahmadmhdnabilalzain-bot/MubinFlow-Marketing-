@@ -145,7 +145,8 @@ route and the action rows.
 
 ## Worked mini-example: Sahaab Skin Clinic, a consultation
 
-A 20-second scene: the doctor and a patient, two lines each. Shape:
+A 20-second scene for adults who fear being sold treatment, to get them to book
+a consultation: the doctor asks before advising; two lines each. Shape:
 two-person exchange, and no clinical claim is spoken (health claims
 need the health authority's approval). Rows: master (3 s, wide, both seated, the
 doctor screen-left); over-the-shoulder pair (2 rows); a close insert of
