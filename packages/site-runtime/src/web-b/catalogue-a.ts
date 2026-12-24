@@ -73,11 +73,11 @@ export const WEB_B_A: WebBlockDescriptor[] = [
     needs: ["video", "picture"] },
   { id: "atmos-hero", package: PKG, family: "scene", kind: "mount",
     mount: "mountAtmos",
-    what: "Height fog, light shafts and smoke ribbons over a 3D hero.",
+    what: "Height fog and light shafts over the model of a 3D hero.",
     props: obj({
       fog: bool(true, "Height fog"),
       rays: bool(true, "Light shafts; a phone drops them"),
-      ribbons: bool(true, "Smoke ribbons"),
+      ribbons: bool(false, "Smoke ribbons: refused, smoke drawn by code"),
     }),
     budget: { gzipBytes: 9000, frameMs: 16 },
     reducedMotion: "The clock stands still on one frame.",

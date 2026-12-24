@@ -29,14 +29,14 @@ test('the four enums offer the new modes and nothing else new', () => {
   assert.ok(enumOf('site-utils', 'mode').includes('exit'));
 });
 
-test('glyph columns are placed; a kind outside the list is refused',
+test('glyph columns behind the words are drawn by code: refused',
   async () => {
-    const ok = await run(pageOf([], mountOf('bg-retro', { kind: 'glyphs' })));
-    assert.equal(ok.ok, true, JSON.stringify(ok.faults));
-    assert.match(ok.html, /"kind":"glyphs"/);
+    const no = await run(pageOf([], mountOf('bg-retro', { kind: 'glyphs' })));
+    assert.equal(no.ok, false);
+    assert.match(no.faults.join(' '), /bg-retro: refused, code draws/);
     const bad = await run(pageOf([], mountOf('bg-retro', { kind: 'rain' })));
     assert.equal(bad.ok, false);
-    assert.match(bad.faults.join(' '), /bg-retro\.props\.kind/);
+    assert.match(bad.faults.join(' '), /bg-retro(\.props\.kind|: refused)/);
   });
 
 test('the glyph palette is grey and paper, never a hue', async () => {
@@ -50,20 +50,14 @@ test('the glyph palette is grey and paper, never a hue', async () => {
   }
 });
 
-test('metal paint is placed when the mount holds words, refused when not',
-  async () => {
-    const ok = await run(pageOf([], swap('bg-liquid', { kind: 'metal' },
+test('the liquid block is refused, whatever its kind', async () => {
+  for (const kind of ['metaballs', 'ferro', 'metal']) {
+    const r = await run(pageOf([], swap('bg-liquid', { kind },
       '<h2>Dorata</h2>')));
-    assert.equal(ok.ok, true, JSON.stringify(ok.faults));
-    assert.ok(ok.html.includes('Dorata'), 'the words stay');
-    const arabic = await run(pageOf([], swap('bg-liquid', { kind: 'metal' },
-      '<h2>دورا</h2>')));
-    assert.equal(arabic.ok, true, JSON.stringify(arabic.faults));
-    const none = await run(pageOf([], swap('bg-liquid', { kind: 'metal' },
-      '<div></div>')));
-    assert.equal(none.ok, false);
-    assert.match(none.faults.join(' '), /metal paints the mount's own words/);
-  });
+    assert.equal(r.ok, false, kind);
+    assert.match(r.faults.join(' '), /bg-liquid: refused, code draws/);
+  }
+});
 
 test('squish needs a checkbox and scrub needs a range', async () => {
   const box = '<label>Send me the monthly note</label>'

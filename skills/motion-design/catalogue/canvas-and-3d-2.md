@@ -1,6 +1,6 @@
 # Three dimensions and canvas (2)
 
-Techniques 70 to 75 of the [catalogue](index.md): noise gradient, turntable
+Techniques 70 to 75 of the [catalogue](index.md): 70 (not used), turntable
 orbit, depth layers, burst, path morph, follower.
 
 Verified: 2026-12-13
@@ -10,63 +10,21 @@ Code draws no pictures: the shapes and textures in these snippets are
 test stand-ins. A real piece takes the client's or generated artwork.
 
 When you need one of these, read from its line:
-- noise gradient background: line 20
+- noise gradient background (not used): line 20
 - turntable with drag orbit: line 71
 - depth layers follow cursor: line 112
 - burst on success: line 146
 - svg path morph: line 181
 - cursor follower: line 209
 
-## 70. Noise gradient background
+## 70. Noise gradient background (not used in client work)
 
-- Looks: Soft colour fields flow slowly behind the content.
-- Fits: A hero ground for brand or tech pages; one colour family.
-- Not for: Behind body text; full-screen on low-end phones.
-- Near alternative: a static gradient image, with no animation. [judgment]
-- Numbers: Scroll-linked: no duration; the scroll sets the pace.
-  [judgment][S917]
-- Reduced motion: Render one still frame. [S903][S904]
-- Phone cost: Render at half size and scale up; 30 fps is enough. [judgment]
-- RTL: Scene is neutral; mirror labels and controls, not the model.
-- Checked: Chromium, 2026-12-13: console clean, 60 fps (worst frame 16.8 ms),
-  mid-state read, reduced state still, RTL overflow 0 px.
+Not used: flowing colour fields made by a shader are a picture drawn by
+code (5bc). Use a generated loop from the client's own idea, or one plain
+ground of one or two colours.
 
-```html
-<canvas id="gl" width="240" height="150"></canvas>
-```
-```css
-canvas{width:480px;height:300px;position:fixed;inset:0}
-```
-```js
-const c=document.getElementById('gl'),gl=c.getContext('webgl');
-const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);
-gl.compileShader(o);return o};const pr=gl.createProgram();
-const VS='attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;'+
-'gl_Position=vec4(a,0,1);}';
-function init(FS){gl.attachShader(pr,sh(gl.VERTEX_SHADER,VS));
-gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pr);
-gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
-gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),
-gl.STATIC_DRAW);const l=gl.getAttribLocation(pr,'a');
-gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,0,0,0)}
-function tex(){const s=document.createElement('canvas');s.width=s.height=256;
-const x=s.getContext('2d');for(let i=0;i<8;i++)for(let j=0;j<8;j++){
-x.fillStyle=(i+j)%2?'#e8b04a':'#c4572e';x.fillRect(i*32,j*32,32,32)}
-const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);
-gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,s);
-gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
-gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}
-const U=n=>gl.getUniformLocation(pr,n);
-init('precision mediump float;varying vec2 v;uniform float t;'+
-'void main(){vec2 p=v*3.;float a=sin(p.x+t)+sin(p.y*1.3-t*.7)'+
-'+sin((p.x+p.y)*.8+t*.5);vec3 c=mix(vec3(.07,.09,.11),vec3(.91,.69,.29),'+
-'.5+.5*sin(a));gl_FragColor=vec4(c*.55,1.);}');
-const T=U('t');const red=matchMedia('(prefers-reduced-motion:reduce)')
-.matches;function f(n){gl.uniform1f(T,red?2:n/3000);
-gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(!red)requestAnimationFrame(f)}
-requestAnimationFrame(f)
-```
+- Near alternative: a plain two-colour ground, with no animation.
+  [judgment]
 
 ## 71. Turntable with drag orbit
 

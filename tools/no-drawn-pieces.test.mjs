@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { tsImport } from 'tsx/esm/api';
-import { DRAWN_VALUES } from './lib/drawn-objects.mjs';
+import { DRAWN_BLOCKS, DRAWN_VALUES } from './lib/drawn-objects.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const ts = (p) => tsImport(path.join(ROOT, p), import.meta.url);
@@ -27,10 +27,10 @@ test('every environment world is listed or refused', async () => {
   const { WORLD_SHOWS } = await import('./lib/own-pieces-web.mjs');
   const { FAMILY_IDS } = await ts('packages/env-scenes/src/types.ts');
   const { PAGE_WORLDS } = await ts('packages/env-scenes/src/web-blocks.ts');
-  assert.deepEqual(unlisted([...FAMILY_IDS], Object.keys(WORLD_SHOWS),
-    refused('env-scene')), []);
-  assert.deepEqual(unlisted([...PAGE_WORLDS], Object.keys(WORLD_SHOWS)),
-    []);
+  // no page gets a world: the whole block is refused (5bc)
+  assert.ok(DRAWN_BLOCKS['env-scene']);
+  assert.ok(Object.keys(WORLD_SHOWS).every((w) => FAMILY_IDS.includes(w)
+    || PAGE_WORLDS.includes(w)));
 });
 
 test('every effect name is listed or refused', async () => {
@@ -49,7 +49,9 @@ test('the page assembler and the library shut the same effects',
     const fx = await ts('packages/site-shaders/src/index.ts');
     const shut = fx.MARKETING_EFFECT_NAMES.filter(
       (n) => !fx.MARKETING_OFFERED_EFFECTS.includes(n));
-    assert.deepEqual(shut.sort(), [...refused('fx-piece')].sort());
+    // the page assembler also shuts the four grounds drawn by code
+    assert.deepEqual([...shut, 'beams', 'grain', 'mesh', 'noise'].sort(),
+      [...refused('fx-piece')].sort());
     const cards = Object.keys(EFFECT_SHOWS)
       .filter((n) => /cards/.test(EFFECT_SHOWS[n]));
     assert.deepEqual(cards.sort(), [...fx.MARKETING_CARD_EFFECTS].sort());

@@ -147,8 +147,7 @@
       "kind": "mount",
       "mount": "mountAtmos",
       "what": [
-        "Height fog, light shafts and smoke ribbons over a 3D",
-        "hero."
+        "Height fog and light shafts over the model of a 3D hero."
       ],
       "props": {
         "type": "object",
@@ -163,7 +162,7 @@
           },
           "ribbons": {
             "type": "boolean",
-            "default": true
+            "default": false
           }
         },
         "additionalProperties": false
@@ -992,9 +991,6 @@
               "particle-web",
               "rope",
               "squish",
-              "cloth",
-              "fluid-smoke",
-              "ink-fluid",
               "ascii-field",
               "magnet-lines",
               "dot-grid-warp",
@@ -1734,8 +1730,7 @@
       "kind": "mount",
       "mount": "mount",
       "what": [
-        "The order's pictures on moving cards, or falling light",
-        "beams."
+        "The order's pictures on moving cards."
       ],
       "props": {
         "type": "object",
@@ -1743,12 +1738,11 @@
         "properties": {
           "name": {
             "type": "string",
-            "default": "beams",
+            "default": "tunnel",
             "enum": [
               "tunnel",
               "helix",
-              "tilt",
-              "beams"
+              "tilt"
             ]
           },
           "colours": {

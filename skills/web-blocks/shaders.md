@@ -40,423 +40,104 @@ Props (JSON):
 
 ## shader-aurora
 
-**Not on client pages:** blob, mesh or aurora filler background
-(blob-bg, docs/standards/ui-bans-2.md). The assembler refuses this
-block; do not place it.
-
-A full-frame WebGL2 aurora shader.
-
-**Package:** `@payroll/marketing-shader-library`,
-`marketingMountShader` (mount)
-**Needs:** none
-**Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time); the
-pointer is not read.
-**Right to left:** yes; No text; the picture is direction free.
-**No-script fallback:** A CSS gradient or SVG still of the same
-palette in the box.
-
-Props (JSON):
-
-- `shader` (string, default `curtain-aurora`): Which aurora shader.
-  values: curtain-aurora, veil-aurora, dome-aurora, barcode-curtain
-- `speed` (number, default `1`): Animation speed. values: 0 to 4
-- `scale` (number, default `1`): Pattern scale. values: 0.25 to 4
-- `intensity` (number, default `1`): Brightness of the effect. values: 0
-  to 2
-- `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
-  pixel. values: 1 to 3
-- `pointer` (string, default `off`): Lean toward the visitor's pointer:
-  follow it while it is over the block, or hold its last place; a touch tap
-  leans for a moment. Fits a hero or a card with a shader behind its words;
-  the still frame never moves. values: off, follow, hold
-- `colour1` (string, default `#3a2f6b`): Second palette colour
-- `colour2` (string, default `#d9822b`): Third palette colour
+**Not on client pages:** its shader draws an aurora from code alone
+and takes no picture, film or model; objects are never drawn in code,
+nor any picture or background: use a generated picture or film from
+the client's own idea, the client's own material or a supplied 3D
+model, or a plain ground. Withdrawn.
 
 ## shader-extra
 
-Full-frame WebGL2 shaders: metaballs, colour panels, dot orbits, a
-pulsing border and faceted smoke.
-
-**Package:** `@payroll/marketing-shader-extra`, `extraMountShader`
-(mount)
-**Needs:** none
-**Budget:** 36500 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time).
-**Right to left:** yes; No text; the picture is direction free.
-**No-script fallback:** A CSS gradient or SVG still of the same
-palette in the box.
-
-Props (JSON):
-
-- `shader` (string, default `melt-metaballs`): Which extra shader. values:
-  melt-metaballs, slide-colour-panels, grid-dot-orbit, frame-pulsing-border,
-  facet-gem-smoke
-- `speed` (number, default `1`): Animation speed. values: 0 to 4
-- `scale` (number, default `1`): Pattern scale. values: 0.25 to 4
-- `intensity` (number, default `1`): Brightness of the effect. values: 0
-  to 2
-- `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
-  pixel. values: 1 to 3
-- `colour1` (string, default `#2b3fff`): Second palette colour
-- `colour2` (string, default `#7d8cff`): Third palette colour
+**Not on client pages:** its shader draws blobs, panels, dots and
+smoke from code alone and takes no picture, film or model; objects are
+never drawn in code, nor any picture or background: use a generated
+picture or film from the client's own idea, the client's own material
+or a supplied 3D model, or a plain ground. Withdrawn.
 
 ## shader-fabric
 
-A full-frame WebGL2 fabric shader.
-
-**Package:** `@payroll/marketing-shader-library`,
-`marketingMountShader` (mount)
-**Needs:** none
-**Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time); the
-pointer is not read.
-**Right to left:** yes; No text; the picture is direction free.
-**No-script fallback:** A CSS gradient or SVG still of the same
-palette in the box.
-
-Props (JSON):
-
-- `shader` (string, default `satin-silk`): Which fabric shader. values:
-  satin-silk, folded-silk, shell-nacre, brushed-disc
-- `speed` (number, default `1`): Animation speed. values: 0 to 4
-- `scale` (number, default `1`): Pattern scale. values: 0.25 to 4
-- `intensity` (number, default `1`): Brightness of the effect. values: 0
-  to 2
-- `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
-  pixel. values: 1 to 3
-- `pointer` (string, default `off`): Lean toward the visitor's pointer:
-  follow it while it is over the block, or hold its last place; a touch tap
-  leans for a moment. Fits a hero or a card with a shader behind its words;
-  the still frame never moves. values: off, follow, hold
-- `colour1` (string, default `#3a2f6b`): Second palette colour
-- `colour2` (string, default `#d9822b`): Third palette colour
+**Not on client pages:** its shader draws cloth from code alone and
+takes no picture, film or model; objects are never drawn in code, nor
+any picture or background: use a generated picture or film from the
+client's own idea, the client's own material or a supplied 3D model,
+or a plain ground. Withdrawn.
 
 ## shader-light
 
-A full-frame WebGL2 light shader.
-
-**Package:** `@payroll/marketing-shader-library`,
-`marketingMountShader` (mount)
-**Needs:** none
-**Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time); the
-pointer is not read.
-**Right to left:** yes; No text; the picture is direction free.
-**No-script fallback:** A CSS gradient or SVG still of the same
-palette in the box.
-
-Props (JSON):
-
-- `shader` (string, default `searchlight-sweep`): Which light shader.
-  values: searchlight-sweep, louver-laser, solar-flare, ember-plume
-- `speed` (number, default `1`): Animation speed. values: 0 to 4
-- `scale` (number, default `1`): Pattern scale. values: 0.25 to 4
-- `intensity` (number, default `1`): Brightness of the effect. values: 0
-  to 2
-- `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
-  pixel. values: 1 to 3
-- `pointer` (string, default `off`): Lean toward the visitor's pointer:
-  follow it while it is over the block, or hold its last place; a touch tap
-  leans for a moment. Fits a hero or a card with a shader behind its words;
-  the still frame never moves. values: off, follow, hold
-- `colour1` (string, default `#3a2f6b`): Second palette colour
-- `colour2` (string, default `#d9822b`): Third palette colour
+**Not on client pages:** its shader draws beams, flares and plumes of
+light from code alone and takes no picture, film or model; objects are
+never drawn in code, nor any picture or background: use a generated
+picture or film from the client's own idea, the client's own material
+or a supplied 3D model, or a plain ground. Withdrawn.
 
 ## shader-lines
 
-A full-frame WebGL2 lines shader.
-
-**Package:** `@payroll/marketing-shader-library`,
-`marketingMountShader` (mount)
-**Needs:** none
-**Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time); the
-pointer is not read.
-**Right to left:** yes; No text; the picture is direction free.
-**No-script fallback:** A CSS gradient or SVG still of the same
-palette in the box.
-
-Props (JSON):
-
-- `shader` (string, default `contour-flow`): Which lines shader. values:
-  contour-flow, thread-field, hatch-drift
-- `speed` (number, default `1`): Animation speed. values: 0 to 4
-- `scale` (number, default `1`): Pattern scale. values: 0.25 to 4
-- `intensity` (number, default `1`): Brightness of the effect. values: 0
-  to 2
-- `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
-  pixel. values: 1 to 3
-- `pointer` (string, default `off`): Lean toward the visitor's pointer:
-  follow it while it is over the block, or hold its last place; a touch tap
-  leans for a moment. Fits a hero or a card with a shader behind its words;
-  the still frame never moves. values: off, follow, hold
-- `colour1` (string, default `#3a2f6b`): Second palette colour
-- `colour2` (string, default `#d9822b`): Third palette colour
-- `look` (string, default ``): A named look of the shader (its palette and
-  slider); it wins over colours. values: , contour-flow-lagoon,
-  contour-flow-dune, contour-flow-night, thread-field-cool,
-  thread-field-rose, thread-field-dune, hatch-drift-dune, hatch-drift-night,
-  hatch-drift-lagoon
+**Not on client pages:** its shader draws line fields from code alone
+and takes no picture, film or model; objects are never drawn in code,
+nor any picture or background: use a generated picture or film from
+the client's own idea, the client's own material or a supplied 3D
+model, or a plain ground. Withdrawn.
 
 ## shader-particles
 
-A full-frame WebGL2 particles shader.
-
-**Package:** `@payroll/marketing-shader-library`,
-`marketingMountShader` (mount)
-**Needs:** none
-**Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time); the
-pointer is not read.
-**Right to left:** yes; No text; the picture is direction free.
-**No-script fallback:** A CSS gradient or SVG still of the same
-palette in the box.
-
-Props (JSON):
-
-- `shader` (string, default `ember-rise`): Which particles shader. values:
-  ember-rise, star-drift, dust-motes
-- `speed` (number, default `1`): Animation speed. values: 0 to 4
-- `scale` (number, default `1`): Pattern scale. values: 0.25 to 4
-- `intensity` (number, default `1`): Brightness of the effect. values: 0
-  to 2
-- `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
-  pixel. values: 1 to 3
-- `pointer` (string, default `off`): Lean toward the visitor's pointer:
-  follow it while it is over the block, or hold its last place; a touch tap
-  leans for a moment. Fits a hero or a card with a shader behind its words;
-  the still frame never moves. values: off, follow, hold
-- `colour1` (string, default `#3a2f6b`): Second palette colour
-- `colour2` (string, default `#d9822b`): Third palette colour
-- `look` (string, default ``): A named look of the shader (its palette and
-  slider); it wins over colours. values: , ember-rise-dune, ember-rise-rose,
-  ember-rise-night, star-drift-night, star-drift-cool, star-drift-lagoon,
-  dust-motes-rose, dust-motes-dune, dust-motes-lagoon
+**Not on client pages:** its shader draws embers, stars and dust from
+code alone and takes no picture, film or model; objects are never
+drawn in code, nor any picture or background: use a generated picture
+or film from the client's own idea, the client's own material or a
+supplied 3D model, or a plain ground. Withdrawn.
 
 ## shader-pattern
 
-A full-frame WebGL2 pattern shader.
-
-**Package:** `@payroll/marketing-shader-library`,
-`marketingMountShader` (mount)
-**Needs:** none
-**Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time); the
-pointer is not read.
-**Right to left:** yes; No text; the picture is direction free.
-**No-script fallback:** A CSS gradient or SVG still of the same
-palette in the box.
-
-Props (JSON):
-
-- `shader` (string, default `topo-contours`): Which pattern shader.
-  values: topo-contours, rosette-halftone, chladni-plate, lissajous-scope
-- `speed` (number, default `1`): Animation speed. values: 0 to 4
-- `scale` (number, default `1`): Pattern scale. values: 0.25 to 4
-- `intensity` (number, default `1`): Brightness of the effect. values: 0
-  to 2
-- `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
-  pixel. values: 1 to 3
-- `pointer` (string, default `off`): Lean toward the visitor's pointer:
-  follow it while it is over the block, or hold its last place; a touch tap
-  leans for a moment. Fits a hero or a card with a shader behind its words;
-  the still frame never moves. values: off, follow, hold
-- `colour1` (string, default `#3a2f6b`): Second palette colour
-- `colour2` (string, default `#d9822b`): Third palette colour
+**Not on client pages:** its shader draws patterns from code alone and
+takes no picture, film or model; objects are never drawn in code, nor
+any picture or background: use a generated picture or film from the
+client's own idea, the client's own material or a supplied 3D model,
+or a plain ground. Withdrawn.
 
 ## shader-ripples
 
-A full-frame WebGL2 ripples shader.
-
-**Package:** `@payroll/marketing-shader-library`,
-`marketingMountShader` (mount)
-**Needs:** none
-**Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time); the
-pointer is not read.
-**Right to left:** yes; No text; the picture is direction free.
-**No-script fallback:** A CSS gradient or SVG still of the same
-palette in the box.
-
-Props (JSON):
-
-- `shader` (string, default `pond-rings`): Which ripples shader. values:
-  pond-rings, rain-glass, heat-shimmer
-- `speed` (number, default `1`): Animation speed. values: 0 to 4
-- `scale` (number, default `1`): Pattern scale. values: 0.25 to 4
-- `intensity` (number, default `1`): Brightness of the effect. values: 0
-  to 2
-- `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
-  pixel. values: 1 to 3
-- `pointer` (string, default `off`): Lean toward the visitor's pointer:
-  follow it while it is over the block, or hold its last place; a touch tap
-  leans for a moment. Fits a hero or a card with a shader behind its words;
-  the still frame never moves. values: off, follow, hold
-- `colour1` (string, default `#3a2f6b`): Second palette colour
-- `colour2` (string, default `#d9822b`): Third palette colour
-- `look` (string, default ``): A named look of the shader (its palette and
-  slider); it wins over colours. values: , pond-rings-lagoon,
-  pond-rings-night, pond-rings-rose, rain-glass-night, rain-glass-lagoon,
-  rain-glass-warm, heat-shimmer-dune, heat-shimmer-warm, heat-shimmer-rose
+**Not on client pages:** its shader draws water and rain from code
+alone and takes no picture, film or model; objects are never drawn in
+code, nor any picture or background: use a generated picture or film
+from the client's own idea, the client's own material or a supplied 3D
+model, or a plain ground. Withdrawn.
 
 ## shader-sky
 
-A full-frame WebGL2 sky shader.
-
-**Package:** `@payroll/marketing-shader-library`,
-`marketingMountShader` (mount)
-**Needs:** none
-**Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time); the
-pointer is not read.
-**Right to left:** yes; No text; the picture is direction free.
-**No-script fallback:** A CSS gradient or SVG still of the same
-palette in the box.
-
-Props (JSON):
-
-- `shader` (string, default `dawn-sky`): Which sky shader. values:
-  dawn-sky, stellar-sky, mist-horizon, arc-horizon
-- `speed` (number, default `1`): Animation speed. values: 0 to 4
-- `scale` (number, default `1`): Pattern scale. values: 0.25 to 4
-- `intensity` (number, default `1`): Brightness of the effect. values: 0
-  to 2
-- `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
-  pixel. values: 1 to 3
-- `pointer` (string, default `off`): Lean toward the visitor's pointer:
-  follow it while it is over the block, or hold its last place; a touch tap
-  leans for a moment. Fits a hero or a card with a shader behind its words;
-  the still frame never moves. values: off, follow, hold
-- `colour1` (string, default `#3a2f6b`): Second palette colour
-- `colour2` (string, default `#d9822b`): Third palette colour
+**Not on client pages:** its shader draws a sky from code alone and
+takes no picture, film or model; objects are never drawn in code, nor
+any picture or background: use a generated picture or film from the
+client's own idea, the client's own material or a supplied 3D model,
+or a plain ground. Withdrawn.
 
 ## shader-solid
 
-A full-frame WebGL2 solid shader.
-
-**Package:** `@payroll/marketing-shader-library`,
-`marketingMountShader` (mount)
-**Needs:** none
-**Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time); the
-pointer is not read.
-**Right to left:** yes; No text; the picture is direction free.
-**No-script fallback:** A CSS gradient or SVG still of the same
-palette in the box.
-
-Props (JSON):
-
-- `shader` (string, default `crystal-hopper`): Which solid shader. values:
-  crystal-hopper, origami-fold, fresnel-lens, frost-glaze
-- `speed` (number, default `1`): Animation speed. values: 0 to 4
-- `scale` (number, default `1`): Pattern scale. values: 0.25 to 4
-- `intensity` (number, default `1`): Brightness of the effect. values: 0
-  to 2
-- `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
-  pixel. values: 1 to 3
-- `pointer` (string, default `off`): Lean toward the visitor's pointer:
-  follow it while it is over the block, or hold its last place; a touch tap
-  leans for a moment. Fits a hero or a card with a shader behind its words;
-  the still frame never moves. values: off, follow, hold
-- `colour1` (string, default `#3a2f6b`): Second palette colour
-- `colour2` (string, default `#d9822b`): Third palette colour
+**Not on client pages:** its shader draws crystals, paper and glass
+from code alone and takes no picture, film or model; objects are never
+drawn in code, nor any picture or background: use a generated picture
+or film from the client's own idea, the client's own material or a
+supplied 3D model, or a plain ground. Withdrawn.
 
 ## shader-vortex
 
-A full-frame WebGL2 vortex shader.
-
-**Package:** `@payroll/marketing-shader-library`,
-`marketingMountShader` (mount)
-**Needs:** none
-**Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time); the
-pointer is not read.
-**Right to left:** yes; No text; the picture is direction free.
-**No-script fallback:** A CSS gradient or SVG still of the same
-palette in the box.
-
-Props (JSON):
-
-- `shader` (string, default `spiral-vortex`): Which vortex shader. values:
-  spiral-vortex, bloom-vortex, kelvin-shear, hyperdrive-tunnel
-- `speed` (number, default `1`): Animation speed. values: 0 to 4
-- `scale` (number, default `1`): Pattern scale. values: 0.25 to 4
-- `intensity` (number, default `1`): Brightness of the effect. values: 0
-  to 2
-- `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
-  pixel. values: 1 to 3
-- `pointer` (string, default `off`): Lean toward the visitor's pointer:
-  follow it while it is over the block, or hold its last place; a touch tap
-  leans for a moment. Fits a hero or a card with a shader behind its words;
-  the still frame never moves. values: off, follow, hold
-- `colour1` (string, default `#3a2f6b`): Second palette colour
-- `colour2` (string, default `#d9822b`): Third palette colour
+**Not on client pages:** its shader draws a vortex or a tunnel from
+code alone and takes no picture, film or model; objects are never
+drawn in code, nor any picture or background: use a generated picture
+or film from the client's own idea, the client's own material or a
+supplied 3D model, or a plain ground. Withdrawn.
 
 ## shader-water
 
-A full-frame WebGL2 water shader.
-
-**Package:** `@payroll/marketing-shader-library`,
-`marketingMountShader` (mount)
-**Needs:** none
-**Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time); the
-pointer is not read.
-**Right to left:** yes; No text; the picture is direction free.
-**No-script fallback:** A CSS gradient or SVG still of the same
-palette in the box.
-
-Props (JSON):
-
-- `shader` (string, default `caustic-lagoon`): Which water shader. values:
-  caustic-lagoon, depth-lagoon, wave-tank, ribbon-wave, mercury-pool,
-  oil-film, lava-lamp, ink-marble
-- `speed` (number, default `1`): Animation speed. values: 0 to 4
-- `scale` (number, default `1`): Pattern scale. values: 0.25 to 4
-- `intensity` (number, default `1`): Brightness of the effect. values: 0
-  to 2
-- `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
-  pixel. values: 1 to 3
-- `pointer` (string, default `off`): Lean toward the visitor's pointer:
-  follow it while it is over the block, or hold its last place; a touch tap
-  leans for a moment. Fits a hero or a card with a shader behind its words;
-  the still frame never moves. values: off, follow, hold
-- `colour1` (string, default `#3a2f6b`): Second palette colour
-- `colour2` (string, default `#d9822b`): Third palette colour
+**Not on client pages:** its shader draws water, liquid metal, oil and
+ink from code alone and takes no picture, film or model; objects are
+never drawn in code, nor any picture or background: use a generated
+picture or film from the client's own idea, the client's own material
+or a supplied 3D model, or a plain ground. Withdrawn.
 
 ## shader-waves
 
-A full-frame WebGL2 waves shader.
-
-**Package:** `@payroll/marketing-shader-library`,
-`marketingMountShader` (mount)
-**Needs:** none
-**Budget:** 31000 bytes gzip, 8 ms a frame
-**Reduced motion:** One still frame (the shader's own still time); the
-pointer is not read.
-**Right to left:** yes; No text; the picture is direction free.
-**No-script fallback:** A CSS gradient or SVG still of the same
-palette in the box.
-
-Props (JSON):
-
-- `shader` (string, default `swell-layers`): Which waves shader. values:
-  swell-layers, dune-bands, cymatic-plate
-- `speed` (number, default `1`): Animation speed. values: 0 to 4
-- `scale` (number, default `1`): Pattern scale. values: 0.25 to 4
-- `intensity` (number, default `1`): Brightness of the effect. values: 0
-  to 2
-- `maxDpr` (number, default `1.5`): Ceiling on device pixels per CSS
-  pixel. values: 1 to 3
-- `pointer` (string, default `off`): Lean toward the visitor's pointer:
-  follow it while it is over the block, or hold its last place; a touch tap
-  leans for a moment. Fits a hero or a card with a shader behind its words;
-  the still frame never moves. values: off, follow, hold
-- `colour1` (string, default `#3a2f6b`): Second palette colour
-- `colour2` (string, default `#d9822b`): Third palette colour
-- `look` (string, default ``): A named look of the shader (its palette and
-  slider); it wins over colours. values: , swell-layers-rose,
-  swell-layers-lagoon, swell-layers-dune, dune-bands-dune, dune-bands-rose,
-  dune-bands-night, cymatic-plate-cool, cymatic-plate-lagoon,
-  cymatic-plate-dune
+**Not on client pages:** its shader draws waves and dunes from code
+alone and takes no picture, film or model; objects are never drawn in
+code, nor any picture or background: use a generated picture or film
+from the client's own idea, the client's own material or a supplied 3D
+model, or a plain ground. Withdrawn.

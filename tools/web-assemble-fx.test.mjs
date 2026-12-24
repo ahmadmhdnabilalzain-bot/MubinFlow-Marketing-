@@ -216,10 +216,10 @@ test('a block offers Arabic only once the gate has attested its words',
 test('a mount may be any element', async () => {
   const html = pageOf([], '<nav data-mf-block="nav-fx" data-mf-props='
     + '\'{"mode":"dock"}\'><a href="#a">The roast</a></nav>'
-    + mountOf('bg-liquid'));
+    + mountOf('glow-surfaces'));
   const a = await run(html);
   assert.equal(a.ok, true, JSON.stringify(a.faults));
-  assert.deepEqual([...a.blocks].sort(), ['bg-liquid', 'nav-fx']);
+  assert.deepEqual([...a.blocks].sort(), ['glow-surfaces', 'nav-fx']);
   for (const id of a.blocks) {
     assert.match(a.html, new RegExp(`<[a-z0-9]+[^>]*data-mf-block="${id}"`
       + '[^>]*\\sdata-mf-at'), `${id} was not placed`);
@@ -229,9 +229,9 @@ test('a mount may be any element', async () => {
 
 test('a mount inside another mount fallback is refused in words',
   async () => {
-    const html = pageOf([], mountOf('bg-liquid').replace(
-      '<h2>Roasted on Thursday</h2>',
-      '<h2 data-mf-block="text-cycle">Roasted on Thursday</h2>'));
+    const html = pageOf([], mountOf('glow-surfaces').replace(
+      '<h3>Saturday cupping</h3>',
+      '<h3 data-mf-block="text-cycle">Saturday cupping</h3>'));
     const a = await run(html);
     assert.equal(a.ok, false, 'a nested mount must be refused');
     assert.match(JSON.stringify(a.faults),

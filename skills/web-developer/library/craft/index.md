@@ -103,8 +103,8 @@ then replace every copy string and image slot before building.
   or must react to scroll and pointer; starter `kinetic-starter`.
 - [Microinteractions](cap-micro.md): read for button, form, filter
   and route states that give feedback; starter `micro-starter`.
-- [Custom shaders](cap-shaders.md): read for a live shader backdrop,
-  hover reveal over a real picture; starter `cap-shaders-starter`.
+- [Custom shaders](cap-shaders.md): read for a hover reveal or a
+  transition over a real picture; no shader draws a ground.
 - [Art-directed imagery](cap-imagery.md): read when site images must
   share one grade and crop; starter `imagery-starter`.
 - [Spatial hero](spatial-starter.md): read for a 3D spatial hero in

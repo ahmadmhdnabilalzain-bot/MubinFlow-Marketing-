@@ -9,9 +9,11 @@ import { BLOCKS, blockFits, blockGuide }
 import { FOOTER_RULE, FOOTERS } from './blocks/footer.mjs';
 import { DIRECTION_RULE, DIRECTIONS } from './blocks/direction.mjs';
 
-export const SCENES = ['shader-light', 'env-scene', 'none'];
-/** The world env-scene places behind a home hero. */
-export const SCENE_WORLD = 'dunes';
+/** What may stand behind the home hero: the order's own picture, or a
+ * plain ground. Code draws no scene (5bc). */
+export const SCENES = ['picture', 'none'];
+export const SCENE_WHY = 'no scene is drawn by code: "picture" puts the '
+  + 'order\'s own picture or film behind the words, "none" is a plain ground';
 export const HEROES = ['stage', 'split', 'type'];
 
 export const SYSTEM = 'You are the Web Developer of a UAE marketing '
@@ -42,8 +44,8 @@ export function systemTask(c) {
     'JSON: {"direction":"precision"|"editorial"|"cinematic",'
     + '"footer":"plain"|"index","ground":"dark"|"light",'
     + '"accent":"#hex of the palette",'
-    + `"scene":one of ${SCENES.join('|')} (the light or landscape behind `
-    + 'the home hero),"css":"site-wide CSS that gives '
+    + `"scene":one of ${SCENES.join('|')} (${SCENE_WHY}),`
+    + '"css":"site-wide CSS that gives '
     + 'this concept its own character over the base classes .hero '
     + '.hero-stage .hero-split .hero-type .lede .sec .prose .show .rows '
     + '.steps .faq .statement .band .frame .device .btn .top .foot"}']
@@ -104,8 +106,8 @@ export function jsonOf(text) {
 export function systemFaults(s) {
   if (!s) return ['the answer is not one JSON object'];
   const out = [...cssFaults(s.css)];
-  if (!SCENES.includes(s.scene ?? 'none')) out.push(`scene: one of ${
-    SCENES.join(', ')}`);
+  if (!SCENES.includes(s.scene ?? 'none')) out.push(`scene "${s.scene
+  }" refused: ${SCENE_WHY}`);
   if (s.ground && !['dark', 'light'].includes(s.ground)) out.push(
     'ground: dark or light');
   if (s.direction && !DIRECTIONS.includes(s.direction)) out.push(

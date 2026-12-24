@@ -1018,20 +1018,20 @@
   ]},
   {"file":
    "tool-canvas-svg-webgl.md",
-   "hash":"2265d0719e",
+   "hash":"decff87494",
    "tags":[
-   "const","vec2","canvas","webgl","page","shader","time","drawing"
+   "const","canvas","webgl","page","drawing","shader","await","loop"
   ],"sections":[
    [1,1,"Canvas 2D, SVG and WebGL with GLSL: drawing frames by h…"],
-   [25,2,"The one rule"],
-   [34,2,"What was proved"],
-   [52,2,"Canvas 2D, SVG: the shape of the code"],
-   [81,2,"WebGL with GLSL: a helper, a background, a transition"],
-   [163,2,"A capture loop with no framework (30 lines)"],
-   [202,2,"What makes the output look expensive or cheap here"],
-   [244,2,"Failure modes met"],
-   [256,2,"Checks on the output"],
-   [262,2,"Choosing"]
+   [24,2,"The one rule"],
+   [33,2,"What was proved"],
+   [51,2,"Canvas 2D, SVG: the shape of the code"],
+   [80,2,"WebGL with GLSL: a helper and a transition"],
+   [150,2,"A capture loop with no framework (30 lines)"],
+   [189,2,"What makes the output look expensive or cheap here"],
+   [231,2,"Failure modes met"],
+   [243,2,"Checks on the output"],
+   [249,2,"Choosing"]
   ]},
   {"file":
    "tool-ffmpeg-assembly.md",
@@ -1312,9 +1312,9 @@
  {"dir":"catalogue","files":[
   {"file":
    "canvas-and-3d-1.md",
-   "hash":"fd0d8a7784",
+   "hash":"42b744563c",
    "tags":[
-   "const","judgment","texture","height","width","canvas","reduced",
+   "const","judgment","texture","height","width","reduced","canvas",
    "card"
   ],"sections":[
    [1,1,"Three dimensions and canvas (1)"],
@@ -1322,27 +1322,27 @@
    [50,2,"64. Card flip"],
    [82,2,"65. CSS 3D carousel"],
    [116,2,"66. Cursor spotlight"],
-   [147,2,"67. Particle field"],
-   [184,2,"68. Shader hover warp"],
-   [238,2,"69. Ripple displacement"]
+   [147,2,"67. Particle field (not used in client work)"],
+   [156,2,"68. Shader hover warp"],
+   [210,2,"69. Ripple displacement"]
   ]},
   {"file":
    "canvas-and-3d-2.md",
-   "hash":"f63621fb7e",
+   "hash":"c9f7c10ed0",
    "tags":[
-   "const","judgment","canvas","reduced","width","drag","height","still"
+   "judgment","const","drag","reduced","width","canvas","still","three"
   ],"sections":[
    [1,1,"Three dimensions and canvas (2)"],
-   [20,2,"70. Noise gradient background"],
-   [71,2,"71. Turntable with drag orbit"],
-   [112,2,"72. Depth layers follow cursor"],
-   [146,2,"73. Burst on success"],
-   [181,2,"74. SVG path morph"],
-   [209,2,"75. Cursor follower"]
+   [20,2,"70. Noise gradient background (not used in client work)"],
+   [29,2,"71. Turntable with drag orbit"],
+   [70,2,"72. Depth layers follow cursor"],
+   [104,2,"73. Burst on success"],
+   [139,2,"74. SVG path morph"],
+   [167,2,"75. Cursor follower"]
   ]},
   {"file":
    "choosing.md",
-   "hash":"0294baed3a",
+   "hash":"e94e47c51f",
    "tags":[
    "reveal","line","move","page","motion","arabic","read","scroll"
   ],"sections":[
@@ -1357,7 +1357,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"a58161bac4",
+   "hash":"ecccc8cd6d",
    "tags":[
    "scroll","motion","card","word","moves","fades","start","cent"
   ],"sections":[
@@ -1376,13 +1376,13 @@
    [163,3,"[Type motion (2)](type-2.md)"],
    [177,3,"[Three dimensions and canvas (1)](canvas-and-3d-1.md)"],
    [193,3,"[Three dimensions and canvas (2)](canvas-and-3d-2.md)"],
-   [206,3,"[Video motion for posts and ads (1)](video-1.md)"],
-   [221,3,"[Video motion for posts and ads (2)](video-2.md)"],
-   [239,2,"The checker"],
-   [255,2,"Not in the catalogue, and why"],
-   [266,2,"Related files"],
-   [280,2,"Licences to know before shipping"],
-   [291,2,"Choosing"]
+   [205,3,"[Video motion for posts and ads (1)](video-1.md)"],
+   [220,3,"[Video motion for posts and ads (2)](video-2.md)"],
+   [238,2,"The checker"],
+   [254,2,"Not in the catalogue, and why"],
+   [265,2,"Related files"],
+   [279,2,"Licences to know before shipping"],
+   [290,2,"Choosing"]
   ]},
   {"file":
    "interface-controls-1.md",
@@ -1529,10 +1529,10 @@
   ]},
   {"file":
    "vendor-reads.md",
-   "hash":"07154203f0",
+   "hash":"e5bb15c495",
    "tags":[
-   "available","widely","newly","s17812","transform","pointer","s17814",
-   "s17815"
+   "available","widely","newly","s17812","transform","pointer","s17815",
+   "s17806"
   ],"sections":[
    [1,1,"Catalogue: vendor reads for every kind"],
    [14,2,"Correction read today"],

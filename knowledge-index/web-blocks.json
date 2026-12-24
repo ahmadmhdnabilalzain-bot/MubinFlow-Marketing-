@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"3ceef01066",
+   "hash":"fdd9eca801",
    "tags":[
-   "page","block","client","props","budget","every","json","kind"
+   "page","client","block","props","budget","every","json","kind"
   ],"sections":[
    [11,1,"Web blocks"],
    [18,2,"How a block is placed"],
@@ -12,14 +12,15 @@
   ]},
   {"file":
    "background.md",
-   "hash":"1584b71214",
+   "hash":"615105c306",
    "tags":[
-   "default","values","words","frame","bolt","border","integer","mount's"
+   "client's","code","picture","background","generated","behind","client",
+   "drawn"
   ],"sections":[
    [1,1,"Web blocks: background"],
    [5,2,"bg-liquid"],
-   [26,2,"bg-retro"],
-   [48,2,"electric"]
+   [12,2,"bg-retro"],
+   [20,2,"electric"]
   ]},
   {"file":
    "camera.md",
@@ -33,20 +34,20 @@
   ]},
   {"file":
    "embed.md",
-   "hash":"3d0ed59af3",
+   "hash":"1d82b7c860",
    "tags":[
-   "default","values","number","file","string","target","boolean",
-   "canvas"
+   "picture","client's","generated","background","blocks","client","code",
+   "drawn"
   ],"sections":[
    [1,1,"Web blocks: embed"],
    [5,2,"embed-target"]
   ]},
   {"file":
    "enums.md",
-   "hash":"3cd3e87603",
+   "hash":"0933990ccd",
    "tags":[
-   "number","string","integer","scale","colour1","colour2","intensity",
-   "maxdpr"
+   "string","number","integer","mode","product","boolean","media",
+   "colour"
   ],"sections":[
    [1,1,"Web block props and enums"],
    [7,2,"alpha-loop"],
@@ -59,41 +60,26 @@
    [67,2,"depth-relight"],
    [81,2,"distort-effects"],
    [87,2,"distort-feedback"],
-   [96,2,"embed-target"],
-   [108,2,"env-scene"],
-   [117,2,"explode-product"],
-   [127,2,"gallery-fx"],
-   [136,2,"glow-surfaces"],
-   [144,2,"hls-film"],
-   [152,2,"image-look"],
-   [175,2,"layer-stack"],
-   [182,2,"mark-3d"],
-   [189,2,"msdf-text"],
-   [199,2,"paper-fx"],
-   [208,2,"particle-form"],
-   [220,2,"portal-scene"],
-   [228,2,"post-grade"],
-   [236,2,"scene-sequence"],
-   [245,2,"scene-variables"],
-   [257,2,"screen-device"],
-   [266,2,"shader-extra"],
-   [277,2,"shader-fabric"],
-   [288,2,"shader-light"],
-   [300,2,"shader-lines"],
-   [314,2,"shader-particles"],
-   [328,2,"shader-pattern"],
-   [340,2,"shader-ripples"],
-   [354,2,"shader-sky"],
-   [365,2,"shader-solid"],
-   [377,2,"shader-vortex"],
-   [389,2,"shader-water"],
-   [401,2,"shader-waves"],
-   [415,2,"site-film"],
-   [421,2,"site-utils"],
-   [428,2,"style-system"],
-   [434,2,"text-marks"],
-   [442,2,"text-preset"],
-   [450,2,"ui-motion-piece"]
+   [96,2,"explode-product"],
+   [106,2,"gallery-fx"],
+   [115,2,"glow-surfaces"],
+   [123,2,"hls-film"],
+   [131,2,"image-look"],
+   [154,2,"layer-stack"],
+   [161,2,"mark-3d"],
+   [168,2,"msdf-text"],
+   [178,2,"paper-fx"],
+   [187,2,"particle-form"],
+   [199,2,"portal-scene"],
+   [207,2,"post-grade"],
+   [215,2,"scene-variables"],
+   [227,2,"screen-device"],
+   [236,2,"site-film"],
+   [242,2,"site-utils"],
+   [249,2,"style-system"],
+   [255,2,"text-marks"],
+   [263,2,"text-preset"],
+   [271,2,"ui-motion-piece"]
   ]},
   {"file":
    "form.md",
@@ -106,7 +92,7 @@
   ]},
   {"file":
    "interact.md",
-   "hash":"8dffaa23e2",
+   "hash":"493b703056",
    "tags":[
    "default","values","string","bytes","motion","package","budget",
    "fallback"
@@ -114,13 +100,13 @@
    [1,1,"Web blocks: interact"],
    [5,2,"audio-bed"],
    [30,2,"cursor-piece"],
-   [54,2,"glow-surfaces"],
-   [77,2,"lanyard"],
-   [84,2,"live-cursors"],
-   [110,2,"loader-intro"],
-   [131,2,"micro-tactile"],
-   [153,2,"paper-fx"],
-   [179,2,"scene-events"]
+   [53,2,"glow-surfaces"],
+   [76,2,"lanyard"],
+   [83,2,"live-cursors"],
+   [109,2,"loader-intro"],
+   [130,2,"micro-tactile"],
+   [152,2,"paper-fx"],
+   [178,2,"scene-events"]
   ]},
   {"file":
    "layers.md",
@@ -160,9 +146,10 @@
   ]},
   {"file":
    "pictures.md",
-   "hash":"9db98b90c9",
+   "hash":"4e522740f9",
    "tags":[
-   "default","values","picture","number","string","needs","props","left"
+   "default","picture","values","number","string","client's","props",
+   "integer"
   ],"sections":[
    [1,1,"Web blocks: pictures"],
    [5,2,"cloth-layer"],
@@ -172,15 +159,15 @@
    [124,2,"image-look"],
    [163,2,"mark-3d"],
    [189,2,"mockup-screen-clip"],
-   [196,2,"mockup-still"],
-   [203,2,"scene-sequence"],
-   [232,2,"shader-author-loop"],
-   [252,2,"stylise-picture"],
-   [271,2,"video-fx-clip"]
+   [197,2,"mockup-still"],
+   [205,2,"scene-sequence"],
+   [212,2,"shader-author-loop"],
+   [219,2,"stylise-picture"],
+   [238,2,"video-fx-clip"]
   ]},
   {"file":
    "placeable.md",
-   "hash":"997067be0d",
+   "hash":"c91ba1c8a0",
    "tags":[
    "props","item","gzip","budgets","page","order","enums","skills"
   ],"sections":[
@@ -191,25 +178,25 @@
   ]},
   {"file":
    "scene.md",
-   "hash":"fe3e4a170b",
+   "hash":"c6e5a8070c",
    "tags":[
-   "default","string","model","values","frame","needs","picture","text"
+   "default","model","string","values","picture","needs","frame","page"
   ],"sections":[
    [1,1,"Web blocks: scene"],
    [5,2,"atmos-hero"],
-   [23,2,"clip-scrub"],
-   [47,2,"env-scene"],
-   [74,2,"explode-product"],
-   [101,2,"fluid-ink"],
-   [122,2,"fx-piece"],
-   [142,2,"globe"],
-   [149,2,"ktx2-model"],
-   [168,2,"msdf-text"],
-   [198,2,"portal-scene"],
-   [223,2,"post-grade"],
-   [245,2,"sdf-solid"],
-   [252,2,"shatter-shards"],
-   [273,2,"strands-hair"]
+   [24,2,"clip-scrub"],
+   [48,2,"env-scene"],
+   [55,2,"explode-product"],
+   [82,2,"fluid-ink"],
+   [89,2,"fx-piece"],
+   [109,2,"globe"],
+   [117,2,"ktx2-model"],
+   [136,2,"msdf-text"],
+   [166,2,"portal-scene"],
+   [191,2,"post-grade"],
+   [213,2,"sdf-solid"],
+   [220,2,"shatter-shards"],
+   [241,2,"strands-hair"]
   ]},
   {"file":
    "scroll.md",
@@ -250,26 +237,26 @@
   ]},
   {"file":
    "shaders.md",
-   "hash":"19ecdb4216",
+   "hash":"f00074a7c9",
    "tags":[
-   "default","values","shaders","string","number","still","palette",
-   "frame"
+   "picture","client's","code","film","model","shaders","pages",
+   "background"
   ],"sections":[
    [1,1,"Web blocks: shaders"],
    [5,2,"scene-variables"],
    [41,2,"shader-aurora"],
-   [76,2,"shader-extra"],
-   [104,2,"shader-fabric"],
-   [135,2,"shader-light"],
-   [166,2,"shader-lines"],
-   [202,2,"shader-particles"],
-   [237,2,"shader-pattern"],
-   [268,2,"shader-ripples"],
-   [303,2,"shader-sky"],
-   [334,2,"shader-solid"],
-   [365,2,"shader-vortex"],
-   [396,2,"shader-water"],
-   [428,2,"shader-waves"]
+   [49,2,"shader-extra"],
+   [57,2,"shader-fabric"],
+   [65,2,"shader-light"],
+   [73,2,"shader-lines"],
+   [81,2,"shader-particles"],
+   [89,2,"shader-pattern"],
+   [97,2,"shader-ripples"],
+   [105,2,"shader-sky"],
+   [113,2,"shader-solid"],
+   [121,2,"shader-vortex"],
+   [129,2,"shader-water"],
+   [137,2,"shader-waves"]
   ]},
   {"file":
    "style.md",

@@ -20,17 +20,17 @@ measured.
 - Line sweep 8: seven changed files read whole, two faults mended
 - Regenerate after joining the integration branch
 
-Ingest journal: 856 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 883 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4819 sources, 26671 KB.
+4819 sources, 26668 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 28 | 220 KB |
-| craft | 1692 | 10887 KB |
+| craft | 1692 | 10883 KB |
 | taste | 77 | 230 KB |
 | studies | 2685 | 13512 KB |
 | review-bar | 292 | 1518 KB |
@@ -46,7 +46,7 @@ Ingest journal: 856 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 ## Common knowledge copied into it
 
 1792 sources (10640 KB) are common to every service and copied into this one;
-2496 (13097 KB) are shared with some services; 531 (2940 KB) are this
+2496 (13093 KB) are shared with some services; 531 (2940 KB) are this
 service's own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)

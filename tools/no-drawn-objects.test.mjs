@@ -11,7 +11,7 @@ import { catalogue } from './lib/web-mounts.mjs';
 import { bundleInputs, runtimeSource } from './lib/web-bundle.mjs';
 import { DRAWN_BLOCKS, DRAWN_VALUES, LAND_WORLDS, drawnFaults, shapeHits }
   from './lib/drawn-objects.mjs';
-import { SCENES, SCENE_WORLD } from './lib/site-build/design.mjs';
+import { SCENES } from './lib/site-build/design.mjs';
 import { loadPicker } from './lib/pick-catalogues.mjs';
 import { catalogueSummary, motionRefusal } from './lib/social-motion.mjs';
 
@@ -45,7 +45,8 @@ const shaped = (files) => files.filter((f) =>
   over(rel(f), shapeHits(fs.readFileSync(f, 'utf8')))).map(rel);
 
 test('no block an agent can pick builds a thing from shapes', async () => {
-  assert.ok(placeable().length > 80);
+  // 80 are left once the drawn blocks are refused
+  assert.ok(placeable().length >= 80);
   for (const d of placeable()) {
     const files = await bundleInputs(runtimeSource([d.id]));
     assert.deepEqual(shaped(files), [], d.id);
@@ -78,12 +79,9 @@ test('the withdrawn blocks and values are not offered', () => {
     assert.deepEqual(bad, [], id);
     assert.ok(!(list[rule.prop].default in rule.values), id);
   }
-  const stack = offered.find((d) => d.id === 'layer-stack').props
-    .properties.layers.items.properties;
-  assert.deepEqual(stack.scene.enum, ['env-scene']);
-  const world = offered.find((d) => d.id === 'env-scene').props.properties;
-  assert.deepEqual(world.family.enum, LAND_WORLDS);
-  assert.deepEqual(stack.family.enum, LAND_WORLDS);
+  // the landscape block and scene layers are drawn worlds (5bc)
+  assert.deepEqual(LAND_WORLDS, []);
+  assert.ok(!offered.some((d) => d.id === 'env-scene'));
 });
 
 const mount = (id, props, inner = '<p>x</p>') => `<html><head></head>`
@@ -109,31 +107,32 @@ test('the assembler refuses each by name, in plain words', async () => {
   }
 });
 
-test('the client\'s own pictures and mark still pass', () => {
+test('the client\'s own pictures and mark still pass, a drawn world '
+  + 'does not', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'drawn-'));
   fs.writeFileSync(path.join(dir, 'mark.svg'), '<path d="M0 0L9 9"/>');
   const ok = [{ id: 'fx-piece', propsText: '{"name":"tunnel"}',
     inner: '<img src="a.jpg">' }, { id: 'particle-form', inner: '',
     propsText: '{"path":"M0 0L9 9"}' }];
+  assert.deepEqual(drawnFaults(ok, { dir, files: ['mark.svg'] }), []);
   const land = [{ id: 'env-scene', propsText: '{"family":"dunes"}',
     inner: '' }, { id: 'layer-stack', inner: '', propsText: '{"layers":'
     + '[{"id":"a","kind":"scene","scene":"env-scene"}]}' }];
-  assert.deepEqual(drawnFaults([...ok, ...land],
-    { dir, files: ['mark.svg'] }), []);
+  const faults = drawnFaults(land, { dir, files: [] });
+  assert.match(faults.join(' '), /env-scene: refused/);
+  assert.match(faults.join(' '), /layer-stack: .*world drawn in code/);
 });
 
 test('the design step and the pickers offer no drawn world', async () => {
-  const shut = Object.keys(DRAWN_VALUES['env-scene'].values);
-  assert.ok(SCENES.includes('env-scene'));
-  assert.ok(!shut.includes(SCENE_WORLD), SCENE_WORLD);
+  assert.deepEqual(SCENES, ['picture', 'none']);
   const pick = await loadPicker();
   const m = await ts('packages/env-scenes/src/catalogue.ts');
   assert.ok(m.pick().some((e) => e.id === 'world.fort'), 'planted');
-  assert.ok(pick.registeredKinds().includes('scene'));
+  assert.ok(!pick.registeredKinds().includes('scene'));
+  assert.ok(!pick.registeredKinds().includes('look'));
   const rows = pick.pickForConcept({});
-  const ids = rows.picks.scene.map((e) => e.id);
-  assert.ok(ids.includes('world.dunes'));
-  for (const w of shut) assert.ok(!ids.includes(`world.${w}`), w);
+  assert.equal(rows.picks.scene, undefined);
+  assert.equal(rows.picks.look, undefined);
 });
 
 test('the film writer is not offered a drawn thing', async () => {

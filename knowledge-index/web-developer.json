@@ -2694,7 +2694,7 @@
   ]},
   {"file":
    "3d-studio-look.md",
-   "hash":"6c96f71e0d",
+   "hash":"482b84ac1e",
    "tags":[
    "floor","objects","shadows","blurred","judgment","scene","tone","code"
   ],"sections":[
@@ -2884,22 +2884,22 @@
   ]},
   {"file":
    "cap-gpgpu.md",
-   "hash":"506d3600cd",
+   "hash":"7f81e95336",
    "tags":[
    "targets","points","noise","tier","float","poster","seed","high"
   ],"sections":[
    [1,1,"GPU particles: FBO state, curl noise, morph targets"],
    [16,2,"Technique"],
-   [28,2,"Who uses it"],
-   [40,2,"Minimal code"],
-   [97,2,"Settings that matter"],
-   [119,2,"Tiers, DPR, pause"],
-   [130,2,"Phone version and low tier"],
-   [139,2,"Reduced motion and poster"],
-   [147,2,"Pitfalls hit"],
-   [159,2,"Test"],
-   [168,2,"Failure it prevents"],
-   [174,2,"Sources"]
+   [29,2,"Who uses it"],
+   [41,2,"Minimal code"],
+   [98,2,"Settings that matter"],
+   [120,2,"Tiers, DPR, pause"],
+   [131,2,"Phone version and low tier"],
+   [140,2,"Reduced motion and poster"],
+   [148,2,"Pitfalls hit"],
+   [160,2,"Test"],
+   [169,2,"Failure it prevents"],
+   [175,2,"Sources"]
   ]},
   {"file":
    "cap-imagery.md",
@@ -2942,22 +2942,22 @@
   ]},
   {"file":
    "cap-layoutsys.md",
-   "hash":"8f5432379b",
+   "hash":"723f1a060b",
    "tags":[
-   "lines","letter","width","glass","light","cursor","fonts","first"
+   "lines","letter","glass","light","width","fonts","cursor","keep"
   ],"sections":[
    [1,1,"Immersive hero: glass letter, big type, scroll flight"],
    [12,2,"What it is"],
    [21,2,"The letter from a real outline (the client's own mark o…"],
    [37,2,"Glass and light"],
    [58,2,"Spring tilt"],
-   [65,2,"Backdrop shader"],
-   [75,2,"The type"],
-   [104,2,"Scroll flight"],
-   [123,2,"Bar and cursor"],
-   [133,2,"Intro (1.8 s, one clock)"],
-   [142,2,"Phone and reduced motion"],
-   [158,2,"Pitfalls hit"]
+   [65,2,"Backdrop"],
+   [72,2,"The type"],
+   [101,2,"Scroll flight"],
+   [120,2,"Bar and cursor"],
+   [130,2,"Intro (1.8 s, one clock)"],
+   [139,2,"Phone and reduced motion"],
+   [155,2,"Pitfalls hit"]
   ]},
   {"file":
    "cap-micro.md",
@@ -3067,23 +3067,22 @@
   ]},
   {"file":
    "cap-shaders.md",
-   "hash":"359d04ef99",
+   "hash":"50beb32dc0",
    "tags":[
-   "screen","fluid","phone","real","pointer","scroll","grain","pages"
+   "screen","real","scroll","fluid","pointer","phone","poster","glass"
   ],"sections":[
-   [1,1,"Custom GLSL shaders: gradient, liquid, fluid, glass"],
+   [1,1,"Custom GLSL shaders over real pictures: reveal and glass"],
    [5,2,"Technique"],
-   [19,2,"Who uses it"],
-   [27,2,"Shared frame (all four)"],
-   [50,2,"Hero backdrop: gradient field"],
-   [72,2,"Hover reveal and liquid transition"],
-   [94,2,"Cursor fluid"],
-   [128,2,"Glass over a real screen"],
-   [155,2,"Page chrome (all four)"],
-   [180,2,"Reduced motion, no GL, software GL"],
-   [191,2,"Pitfalls hit"],
-   [202,2,"Honest side by side"],
-   [234,2,"Sources"]
+   [17,2,"Who uses it"],
+   [25,2,"Shared frame (all)"],
+   [48,2,"Hover reveal and liquid transition"],
+   [70,2,"Cursor fluid"],
+   [104,2,"Glass over a real screen"],
+   [131,2,"Page chrome (all)"],
+   [155,2,"Reduced motion, no GL, software GL"],
+   [166,2,"Pitfalls hit"],
+   [177,2,"Honest side by side"],
+   [206,2,"Sources"]
   ]},
   {"file":
    "cap-transitions-routers.md",
@@ -3167,7 +3166,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"7e5cc13000",
+   "hash":"7129f932eb",
    "tags":[
    "read","starter","page","scroll","hero","model","motion","type"
   ],"sections":[
@@ -3372,19 +3371,20 @@
   ]},
   {"file":
    "study-set-3d.md",
-   "hash":"b0d79bfcdc",
+   "hash":"2d7a47a6d6",
    "tags":[
-   "sound","shader","nearest","recipe","scroll","audio","authored","hero"
+   "sound","shader","nearest","recipe","scroll","audio","authored",
+   "agent"
   ],"sections":[
    [1,1,"Study set: shader, 3D, sound and engine sites"],
-   [14,3,"Stripe (https://stripe.com)"],
-   [39,3,"Max Milkin (https://www.maxmilkin.com)"],
-   [63,3,"Igloo Inc (https://igloo.inc)"],
-   [90,3,"Scale & Form (https://scfo.de)"],
-   [114,3,"Connected Earth (https://www.connected.earth)"],
-   [137,3,"Active Theory (https://activetheory.net)"],
-   [159,3,"Bruno Simon (https://bruno-simon.com)"],
-   [184,3,"Trionn (https://trionn.com)"]
+   [18,3,"Stripe (https://stripe.com)"],
+   [43,3,"Max Milkin (https://www.maxmilkin.com)"],
+   [67,3,"Igloo Inc (https://igloo.inc)"],
+   [94,3,"Scale & Form (https://scfo.de)"],
+   [118,3,"Connected Earth (https://www.connected.earth)"],
+   [141,3,"Active Theory (https://activetheory.net)"],
+   [163,3,"Bruno Simon (https://bruno-simon.com)"],
+   [188,3,"Trionn (https://trionn.com)"]
   ]},
   {"file":
    "study-set-art.md",
@@ -6473,28 +6473,6 @@
    "frame","stills","avif","phone","beats","desk","ranges","scroll"
   ],"sections":[
    [1,1,"Scroll sequence starter"]
-  ]}
- ]},
- {"dir":"templates/cap-shaders-starter","files":[
-  {"file":
-   "README.md",
-   "hash":"ce0fedb8f4",
-   "tags":[
-   "colour","poster","field","keep","noise","button","check","copy"
-  ],"sections":[
-   [1,1,"Shader hero starter"],
-   [9,2,"Seed and build"],
-   [18,2,"What to edit"],
-   [34,2,"Budgets"],
-   [45,2,"Keep"]
-  ]},
-  {"file":
-   "licence.md",
-   "hash":"18c6c72b71",
-   "tags":[
-   "code","glsl","grain","noise","public","repository","written","arts"
-  ],"sections":[
-   [1,1,"Licences in this lab"]
   ]}
  ]},
  {"dir":"templates/cap-transitions-starter","files":[

@@ -1,7 +1,7 @@
 # Three dimensions and canvas (1)
 
 Techniques 63 to 69 of the [catalogue](index.md): tilt, flip, carousel,
-spotlight, particles, shader distortion.
+spotlight, shader distortion (no particle backgrounds).
 
 Verified: 2026-12-13
 Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
@@ -12,7 +12,7 @@ test stand-ins. A real piece takes the client's or generated artwork.
 When you need one of these, read from its line:
 - pointer tilt card, card flip: line 18
 - css 3d carousel, cursor spotlight: line 82
-- particle field, shader hover warp: line 147
+- particle field (not used), shader hover warp: line 147
 - ripple displacement: line 238
 
 ## 63. Pointer tilt card
@@ -144,42 +144,14 @@ s.style.setProperty('--x',e.clientX-r.left+'px');
 s.style.setProperty('--y',e.clientY-r.top+'px')}
 ```
 
-## 67. Particle field
+## 67. Particle field (not used in client work)
 
-**Not used in client work:** a field of dots is a picture drawn by code.
+Not used: a field of dots is a picture drawn by code (5bc). Use a
+generated or real film of the subject; particles may only move over such
+a picture and never form one.
 
-- Looks: Eighty dots drift and link when near each other.
-- Fits: A quiet hero background for tech and data brands.
-- Not for: Food, luxury and anything warm; it reads as generic.
-- Near alternative: a few CSS dots or a still texture, for low phones.
+- Near alternative: a still picture from the order, with no motion.
   [judgment]
-- Numbers: Scroll-linked: no duration; the scroll sets the pace.
-  [judgment][S917]
-- Reduced motion: Draw one still frame. [S903][S904]
-- Phone cost: Cap at 50 dots; skip links; devicePixelRatio 1. [judgment]
-- RTL: Scene is neutral; mirror labels and controls, not the model.
-- Checked: Chromium, 2026-12-13: console clean, 60 fps (worst frame 16.8 ms),
-  mid-state read, reduced state still, RTL overflow 0 px.
-
-```html
-<canvas id="cv" width="480" height="300"></canvas>
-```
-```css
-canvas{background:#12161b}
-```
-```js
-const g=cv.getContext('2d'),N=80;const P=[...Array(N)].map(()=>({
-x:Math.random()*480,y:Math.random()*300,vx:Math.random()-.5,
-vy:Math.random()-.5}));
-function draw(){g.clearRect(0,0,480,300);g.fillStyle='#e8b04a';
-for(const p of P){p.x=(p.x+p.vx+480)%480;p.y=(p.y+p.vy+300)%300;
-g.fillRect(p.x,p.y,2,2)}
-g.strokeStyle='#e8b04a33';for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){
-const a=P[i],b=P[j];if(Math.hypot(a.x-b.x,a.y-b.y)<60){g.beginPath();
-g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}}}
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)draw();
-else(function f(){draw();requestAnimationFrame(f)})()
-```
 
 ## 68. Shader hover warp
 

@@ -35,19 +35,18 @@ test('the catalogue lists the four landscapes, six rigs, six finishes',
     assert.deepEqual(prop('finish').enum, FINISHES);
   });
 
-test('an order reaches every family, rig and finish', async () => {
-  for (const family of FAMILIES) {
-    const r = await run({ family });
-    assert.equal(r.ok, true, `${family}: ${JSON.stringify(r.faults)}`);
-  }
-  for (const rig of RIGS) {
-    const r = await run({ family: 'dunes', rig });
-    assert.equal(r.ok, true, `${rig}: ${JSON.stringify(r.faults)}`);
-    assert.match(r.html, new RegExp(`"rig":"${rig}"`));
-  }
-  for (const finish of FINISHES) {
-    const r = await run({ family: 'terrain', finish });
-    assert.equal(r.ok, true, `${finish}: ${JSON.stringify(r.faults)}`);
+// code draws no landscape or world (5bc): whatever the order asks of
+// env-scene, the assembler refuses it by name
+const REFUSED = /env-scene: refused, it builds a landscape or a world/;
+
+test('a landscape drawn by code is refused for every family, rig and '
+  + 'finish', async () => {
+  for (const props of [...FAMILIES.map((family) => ({ family })),
+    ...RIGS.map((rig) => ({ family: 'dunes', rig })),
+    ...FINISHES.map((finish) => ({ family: 'terrain', finish }))]) {
+    const r = await run(props);
+    assert.equal(r.ok, false, JSON.stringify(props));
+    assert.match(r.faults.join(), REFUSED);
   }
 });
 
@@ -59,24 +58,21 @@ test('a world built of objects is refused in words', async () => {
   }
 });
 
-test('a word outside the library is refused in words', async () => {
+test('a word outside the library is refused', async () => {
   for (const bad of [{ family: 'moon' }, { rig: 'neon' },
     { finish: 'plastic' }]) {
     const r = await run(bad);
     assert.equal(r.ok, false);
-    assert.match(r.faults.join(), /not one of the listed values/);
+    assert.match(r.faults.join(), /refused|not one of the listed values/);
   }
 });
 
-test('the runtime carries the new options through to the renderer',
-  async () => {
-    const dir = tmp();
-    await assemble(page({ family: 'dunes', rig: 'golden' }),
-      { dir, files: FILES });
-    const code = fs.readFileSync(path.join(dir, 'mf-runtime.js'), 'utf8');
-    for (const w of ['studio', 'skyline', 'arcade', 'dunes', 'lamplit',
-      'frosted']) assert.ok(code.includes(w), `${w} not in the runtime`);
-  });
+test('no runtime is written for a page that asks for one', async () => {
+  const dir = tmp();
+  await assemble(page({ family: 'dunes', rig: 'golden' }),
+    { dir, files: FILES });
+  assert.equal(fs.existsSync(path.join(dir, 'mf-runtime.js')), false);
+});
 
 test('the renderer fits the gzip budget the block declares', async () => {
   const { build } = createRequire(path.resolve(

@@ -14,7 +14,7 @@ import { docOf, sitePlanOf } from './inputs.mjs';
 import { uiWords } from './ui-words.mjs';
 import { orgFacts } from './org.mjs';
 import { themeOf } from './theme.mjs';
-import { SYSTEM, SCENE_WORLD } from './design.mjs';
+import { SYSTEM } from './design.mjs';
 import { designOf, plansOf } from './design-stage.mjs';
 import { formPageKey, linkFaults, placedOn } from './render.mjs';
 import { gateRounds, HELD } from './gate-rounds.mjs';
@@ -102,16 +102,6 @@ export function copyFaults(pages, checks) {
       .map((f) => `website-copy page "${p.name}" ${k}: ${f}`);
   }));
 }
-
-const sceneOf = (json, theme) => {
-  const s = json?.scene ?? 'none';
-  if (s === 'shader-light') return { block: s, props: { shader:
-    'searchlight-sweep', speed: 0.5, intensity: 0.7, colour1: theme.glow,
-    colour2: theme.accent } };
-  if (s === 'env-scene') return { block: s, props: { family: SCENE_WORLD,
-    time: 'night', accent: theme.accent, rig: 'moonlit', finish: 'matte' } };
-  return null;
-};
 
 /** The staged screens trimmed to content, each with its crops and,
  * where one is filed, its phone twin. */
@@ -205,9 +195,6 @@ export async function buildSite(d) {
     base.screens, audienceOf(brief));
   const state = { cost, design, fallbacks, ctx: { ...base, theme,
     direction, model: d.files.find((f) => /\.glb$/i.test(f.to))?.to,
-    // one signature scene per page: the staged first screen, when the
-    // signed copy gives one, replaces the WebGL scene
-    scene: base.first ? null : sceneOf(design.systemJson, theme),
     systemCss: design.systemJson.css ?? '',
     footer: design.systemJson.footer, plans } };
   const result = await gateRounds(state, plan, c, d, deps);
