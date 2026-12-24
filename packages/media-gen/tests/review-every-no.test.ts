@@ -4,7 +4,8 @@ import { planFal, planFalOp } from "../src";
 import { clientWorkGuard } from "../src/route-guard";
 import { request } from "./kit";
 
-const said = (x: unknown) => (x as { message?: string } | undefined)?.message ?? "";
+type Said = { message?: string } | undefined;
+const said = (x: unknown) => (x as Said)?.message ?? "";
 const CK = { check: { notes: [], sections: [] } };
 const picture = (width: number, height: number) => planFal(
   request("image", { model: "nano_banana_3", requestSheet: "x",
