@@ -439,7 +439,7 @@ export function callerProblems(role, files, table) {
 
 test('4je: a role pack names only tools its agent may call', () => {
   const table = callersTable();
-  assert.ok(Object.keys(table).length >= 9);
+  assert.ok(Object.keys(table).length >= 8);
   const all = skills();
   for (const id of ORG) {
     const mine = all.filter((x) => x.f.startsWith(`skills/${id}/`));

@@ -836,7 +836,7 @@
   },
   "social-campaigns/studies": {
    "files": 2706,
-   "bytes": 13966152
+   "bytes": 13966108
   },
   "website/craft": {
    "files": 1742,
@@ -855,8 +855,8 @@
    "bytes": 6699653
   },
   "social-campaigns/craft": {
-   "files": 1699,
-   "bytes": 11222048
+   "files": 1698,
+   "bytes": 11218161
   },
   "ugc-photo-video/craft": {
    "files": 1513,
@@ -21599,9 +21599,9 @@
     "SKILL.md": [
      "Email, CRM and Automation Specialist",
      "campaign is offered or sent (4uf); only order s...",
-     "fb97c7f99c51c502",
+     "86f670298809ae6e",
      "craft",
-     14736
+     14658
     ],
     "checklists": {
      "flow-go-live.md": [
@@ -21672,9 +21672,9 @@
      "rimal-lifecycle-report.md": [
       "Lifecycle report (`lifecycle-report`)",
       "AED 210,000 monthly revenue; flows made AED 30,...",
-      "72ae4752904e3dcb",
+      "6317f3baaff31f7d",
       "studies",
-      3753
+      3732
      ],
      "rimal-roastery-flows.md": [
       "Lifecycle map (`lifecycle-map`)",
@@ -22235,9 +22235,9 @@
      "email-campaign.md": [
       "Playbook: plan, build, check and send an email...",
       "is planned, quoted or sent for anyone.",
-      "16980cf212b95757",
+      "a9fab1f8e8b842e8",
       "craft",
-      4448
+      4403
      ],
      "incident-misend-deliverability.md": [
       "Playbook: mis-send and deliverability incidents",
@@ -22249,9 +22249,9 @@
      "launch-send.md": [
       "Playbook: the flagship launch send on a new pla...",
       "Verified: 2026-12-11",
-      "b45ad50066a79ad3",
+      "351e9b1bbb82006e",
       "craft",
-      5253
+      5207
      ],
      "lead-nurture-renewal.md": [
       "Playbook: lead nurture and renewal reminders",
@@ -22354,9 +22354,9 @@
      "whatsapp-marketing.md": [
       "Playbook: WhatsApp marketing",
       "is planned, quoted or sent for anyone.",
-      "3e0b41d4ea193c6d",
+      "22e26ef96e06d66b",
       "craft",
-      9306
+      9261
      ]
     },
     "sources.md": [
@@ -22374,13 +22374,6 @@
       "studies",
       3461
      ],
-     "email-campaign.md": [
-      "Template: email-campaign",
-      "Artifact `email-campaign`: a build sheet for on...",
-      "1563d5acc5fa5db0",
-      "craft",
-      3673
-     ],
      "lifecycle-map.md": [
       "Template: lifecycle-map",
       "Artifact `lifecycle-map`, produced by this role...",
@@ -22391,9 +22384,9 @@
      "lifecycle-report.md": [
       "Template: lifecycle-report",
       "Artifact `lifecycle-report`: the monthly email,...",
-      "78cdc9f61f1960b8",
+      "0048a1e6d0d58c68",
       "studies",
-      2708
+      2685
      ]
     },
     "tools.md": [

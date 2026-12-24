@@ -79,8 +79,7 @@ forecast range with assumptions marked; release named.
 
 ## Output
 
-An `email-campaign` build sheet ([template](
-../templates/email-campaign.md)) for each launch send, a ramp table
+An `email-campaign` build sheet for each launch send, a ramp table
 and the reply to each stakeholder. Worked case: [Raha Kids launch](
 ../examples/raha-kids-launch-send.md).
 
