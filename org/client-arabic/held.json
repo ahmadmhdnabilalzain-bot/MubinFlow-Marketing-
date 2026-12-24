@@ -1220,6 +1220,13 @@
    ]
   },
   "search": {
+   "form.err.arabic-not-ready": [
+    "Arabic only is not ready yet: some findings have no checked ",
+    "Arabic words. Choose English and Arabic, or wait."
+   ],
+   "form.language": [
+    "Language of the work"
+   ],
    "title.cro-cta-missing": [
     "No call to action found"
    ],

@@ -10,7 +10,8 @@ const ev = [{ url: "https://client.example/", element: "title" }];
 const f = (id: string, level: FindingIn["level"] = "high"): FindingIn =>
   ({ id, level, owner: "seo-specialist", count: 1, evidence: ev });
 const audit = () => changeSetOf("https://client.example/", "2026-12-20",
-  [f("title-missing"), f("desc-missing", "medium"), f("h1-missing")]);
+  [f("title-missing"), f("desc-missing", "medium"), f("h1-missing")],
+    undefined, ["en", "ar"]);
 const T = (to: string, id = 1): Want => ({ kind: "title", type: "page", id,
   to, finding: "title-missing" });
 
