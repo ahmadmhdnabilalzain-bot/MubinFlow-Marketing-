@@ -82,8 +82,7 @@ Each step needs the one before it signed off. Nothing starts early.
    references (4mw). Reviewer: marketing-strategist. Sign-off:
    creative-director. No third set (4rq): if the client likes none, a
    second set of five is made, is not a revision round and is the last;
-   then the chat agent asks for feedback and adjusts one concept. On our own
-   site the five are shown to the owner with a recorded go (4ld).
+   then the chat agent asks for feedback and adjusts one concept.
 3. **Concept pictures** (LEDGER 4kp, 4qf, 4qj). No picture call before
    five concepts are approved. The generation-specialist, who makes them
    and does not sign, turns each approved concept into one prompt that
@@ -188,7 +187,8 @@ Every step runs the review loop of `docs/standards/hand-offs.md`,
 2. The maker fixes each point or **answers with a reason**.
 3. The reviewer **closes** the point or **holds** it.
 4. The step closes only when every reviewer has closed every blocking
-   point. A note never blocks.
+   point. A fault blocks sign-off until mended; a note (taste, an idea)
+   never blocks.
 5. Each trip back to the maker is a **return**. After two returns the signer
    decides; a further return goes to the signer's lead, then to the next senior
    seat on the org chart (4rd). A new blocking point after the first return must
@@ -215,8 +215,7 @@ open blocking point is never marked done.
   maker's own checks pass, and the report says so with evidence.
 - A reviewer is done when each finding is written with where, what
   and the fix, and a verdict is given.
-- A step is done when the sign-off agent has signed it off. A finding
-  left open blocks sign-off.
+- A step is done when the sign-off agent has signed it off.
 - A build round is done when its four reviews are in and every
   finding is fixed or answered.
 
@@ -247,8 +246,9 @@ in USD, and the number of findings a reviewer raised (0 for a maker).
 - Redrawing an approved picture from zero instead of editing it: the
   layers drift off the base.
 - Showing the client, for approval, anything but the five concept
-  pictures; the set, the motion and the build are the creative
-  director's to approve.
+  pictures: on the set, the motion and the build the creative-director
+  approves the look, the reviewers score and the operations-manager
+  signs the hand-over.
 - Making a concept before the order is paid (4re), or going past the
   second set (4rq).
 - Counting a correction of the client's phone, address or hours as a

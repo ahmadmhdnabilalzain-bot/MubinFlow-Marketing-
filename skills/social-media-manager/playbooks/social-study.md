@@ -6,8 +6,8 @@ A social package client is about to have a plan made (4ez, 4fa).
 Before any plan, the study reads the client's own account (the last 30
 posts) in full, against the five rivals the agency already
 holds for the client's category. You do not search for rivals: they
-come from the stored file `org/category-rivals.json`, Dubai being the
-bar for every emirate. The assessment is the first look; this is the
+come from the stored file `org/category-rivals.json`, the entry for the
+client's own city. The assessment is the first look; this is the
 whole read. Output: the study sheet, the visual report with stills,
 and the bar the new work must beat.
 
@@ -20,9 +20,10 @@ public read of accounts and its video reader, the sizing.
 ## Take the five rivals from the stored list
 
 1. Read the entry for the client's category in
-   `org/category-rivals.json`: five accounts in Dubai, each with its
-   handle, site, why it works and the post ids already studied. Dubai
-   is the bar even for a client in another emirate.
+   `org/category-rivals.json` for the client's city: five accounts, each
+   with its handle, site, why it works and the post ids already studied.
+   None for that city: write "no entry for this city yet" and ask for it
+   to be built; another city's list never stands in.
 2. Check `asOf`. An entry older than 45 days is stale: ask the
    trend-analyst to refresh it (its playbook `refresh-category-rivals`)
    and wait for the strategist's signature before you use it. A

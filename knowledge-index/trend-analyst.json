@@ -1022,19 +1022,19 @@
   ]},
   {"file":
    "new-client-baseline.md",
-   "hash":"180db0ed23",
+   "hash":"b5bf2ca3e0",
    "tags":[
-   "first","client's","accounts","read","client","done","leaders","list"
+   "client's","first","accounts","read","client","done","leaders","list"
   ],"sections":[
    [1,1,"Playbook: set up the watch for a new client"],
    [3,2,"Trigger"],
    [9,2,"Inputs"],
    [15,2,"Steps"],
-   [36,2,"Decision points"],
-   [43,2,"Failure modes"],
-   [48,2,"Effort"],
-   [52,2,"Traps"],
-   [58,2,"Choosing"]
+   [37,2,"Decision points"],
+   [44,2,"Failure modes"],
+   [49,2,"Effort"],
+   [53,2,"Traps"],
+   [59,2,"Choosing"]
   ]},
   {"file":
    "ramadan-quarter.md",
@@ -1107,19 +1107,19 @@
   ]},
   {"file":
    "refresh-category-rivals.md",
-   "hash":"bcccea5bb8",
+   "hash":"229a0ddc52",
    "tags":[
-   "accounts","entry","read","category","five","posts","city","done"
+   "accounts","entry","read","category","five","city","posts","done"
   ],"sections":[
    [1,1,"Playbook: refresh the stored top five of a category"],
    [5,2,"Trigger"],
    [13,2,"Inputs"],
    [22,2,"What an entry holds"],
-   [29,2,"Steps"],
-   [56,2,"Decision points"],
-   [66,2,"Failure modes"],
-   [73,2,"Effort"],
-   [78,2,"Choosing"]
+   [30,2,"Steps"],
+   [57,2,"Decision points"],
+   [67,2,"Failure modes"],
+   [74,2,"Effort"],
+   [79,2,"Choosing"]
   ]},
   {"file":
    "replay-a-query.md",

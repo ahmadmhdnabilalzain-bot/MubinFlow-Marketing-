@@ -1,5 +1,6 @@
-// Checks of org/category-rivals.json: the stored top five accounts of
-// each category in Dubai. An entry is fresh for `staleAfterDays` from
+// Checks of org/category-rivals.json: the stored top five accounts
+// of each category, one entry per city (today's were read for Dubai
+// and, for legal services, for each emirate).
 // the day it was read, or it is marked pending (no accounts yet).
 
 const DAY = 86400000;
@@ -86,6 +87,7 @@ function entryProblems(e, root, now) {
       ...(accounts.length ? [`${at}: pending but holds accounts`] : []),
     ];
   }
+  if (!text(e.city)) where.push(`${at}: has no city`);
   const out = [...where, ...accountProblems(at, accounts),
     ...studyProblems(at, e.study)];
   // Unsigned is allowed: the strategist's review comes later (4vx).
@@ -94,6 +96,18 @@ function entryProblems(e, root, now) {
     out.push(`${at}: signedBy must be ${root.signedBy}`);
   }
   return [...out, ...freshProblems(at, e, root, now)];
+}
+
+const cityKey = (city) => String(city ?? '').trim().toLowerCase();
+
+/** The entry of a category for the client's own city, or a plain note.
+    Another city's entry never stands in for it. */
+export function pickRivals(file, category, city) {
+  if (!cityKey(city)) throw new Error('pickRivals: the client city is empty');
+  const entry = (file.categories ?? []).find((e) => e.category === category
+    && cityKey(e.city) === cityKey(city));
+  return entry ? { entry }
+    : { entry: null, note: 'no entry for this city yet' };
 }
 
 export function checkRivals(file, now = Date.now()) {
@@ -109,7 +123,7 @@ export function checkRivals(file, now = Date.now()) {
   if (!cats.length) out.push('category-rivals: no categories');
   const seen = new Set();
   for (const e of cats) {
-    const key = `${e.category}/${e.emirate ?? ''}`;
+    const key = `${e.category}/${e.emirate ?? ''}/${cityKey(e.city)}`;
     if (seen.has(key)) {
       out.push(`category-rivals ${e.category}: listed twice`);
     }

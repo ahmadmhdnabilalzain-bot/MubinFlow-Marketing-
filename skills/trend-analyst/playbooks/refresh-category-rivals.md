@@ -21,10 +21,11 @@ This list is social: it is read for the client's city, named in
 
 ## What an entry holds
 
-`category`; `asOf` (the date of the read); five `accounts`, each with
-`handle`, `site`, why it works (two plain sentences) and the ids of
-the posts studied; `source` (how the five were found). Nothing the
-client sees: the file is the agency's own working paper.
+`category`; `city` (one entry per city); `asOf` (the date of the read);
+five `accounts`, each with `handle`, `site`, why it works (two plain
+sentences) and the ids of the posts studied; `source` (how the five were
+found). Nothing the client sees: the file is the agency's own working
+paper.
 
 ## Steps
 

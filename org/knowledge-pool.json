@@ -828,43 +828,43 @@
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11200388
+   "bytes": 11200404
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12887224
+   "bytes": 12887240
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13849076
+   "bytes": 13849092
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11250072
+   "bytes": 11250142
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6131246
+   "bytes": 6131316
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10525277
+   "bytes": 10525522
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6572308
+   "bytes": 6572378
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11168671
+   "bytes": 11168741
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10174896
+   "bytes": 10174966
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431007
+   "bytes": 431023
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5434646
+   "bytes": 5434662
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4492567
+   "bytes": 4492583
   },
   "social-content/rules": {
    "files": 34,
@@ -28868,9 +28868,9 @@
     "website-order.md": [
      "The website order: who makes, who reviews, what...",
      "Verified: 2026-12-16. No client is named here....",
-     "9855cd07e7b73ee6",
+     "17c3d7d44767719c",
      "order-steps",
-     15289
+     15305
     ]
    },
    "judge-standards": {
@@ -32237,9 +32237,9 @@
      "competitor-watch.md": [
       "Playbook: competitor watch",
       "Verified: 2026-12-14 (Meta Ad Library help re-r...",
-      "7892ac0befd4beb8",
+      "4e9af0cf073cf088",
       "craft",
-      12053
+      12123
      ],
      "content-pillars-campaigns.md": [
       "Playbook: content pillars and campaign ideas",
@@ -40505,9 +40505,9 @@
      "social-study.md": [
       "Playbook: the social study, the client and five...",
       "A social package client is about to have a plan...",
-      "e5dd6369293015e7",
+      "49fcdb32557be0d6",
       "craft",
-      8125
+      8204
      ],
      "stories.md": [
       "Playbook: Instagram Stories",
@@ -44024,9 +44024,9 @@
      "new-client-baseline.md": [
       "Playbook: set up the watch for a new client",
       "A client's `research-dossier` is signed. Output...",
-      "e1f828a7a85812e7",
+      "47756daa7d802909",
       "craft",
-      2383
+      2450
      ],
      "ramadan-quarter.md": [
       "Playbook: the Ramadan quarter",
@@ -44059,9 +44059,9 @@
      "refresh-category-rivals.md": [
       "Playbook: refresh the stored top five of a cate...",
       "Verified: 2026-12-14",
-      "cabd3c1d68c74fbf",
+      "43e965905b676fc3",
       "craft",
-      3651
+      3680
      ],
      "replay-a-query.md": [
       "Playbook: replay a draft query before it goes live",

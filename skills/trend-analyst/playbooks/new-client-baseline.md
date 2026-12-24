@@ -14,12 +14,13 @@ languages); the first month's
 
 ## Steps
 
-1. Write the watch set: platforms the client uses; the rivals
-   in the client's own dossier first, then the stored leaders of the
-   sector (`org/category-rivals.json`) to fill gaps, and two
-   nearest-field accounts; the terms in Arabic and English
-   ([search interest](read-search-interest.md)). Done when each is
-   named with the reason it is there.
+1. Write the watch set: platforms the client uses; the rivals in the
+   client's own dossier first, then the stored leaders of the sector for
+   the client's city (`org/category-rivals.json`; none: write "no entry
+   for this city yet") to fill gaps, and two nearest-field accounts; the
+   terms in Arabic and English ([search
+   interest](read-search-interest.md)). Done when each is named with the
+   reason it is there.
 2. Read the client's own account for 90 days. Done when its median
    views over followers by kind is known, with the count.
 3. Take a baseline reading of the leaders; mark the date. Done when

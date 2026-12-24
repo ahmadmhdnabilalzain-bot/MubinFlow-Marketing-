@@ -1,5 +1,5 @@
 {
-  "note": "Top five accounts per category in Dubai; the bar for every emirate.",
+  "note": "Top five accounts per category and city; read by the client's city.",
   "market": "Dubai",
   "staleAfterDays": 45,
   "refreshedBy": "trend-analyst",
@@ -11,6 +11,7 @@
   "categories": [
     {
       "category": "restaurants-and-cafes",
+      "city": "Dubai",
       "accounts": [
         {
           "handle": "@zumadubai",
@@ -86,6 +87,7 @@
     },
     {
       "category": "real-estate",
+      "city": "Dubai",
       "accounts": [
         {
           "handle": "@emaar",
@@ -159,6 +161,7 @@
     },
     {
       "category": "clinics-and-dental",
+      "city": "Dubai",
       "accounts": [
         {
           "handle": "@mediclinicme",
@@ -233,6 +236,7 @@
     },
     {
       "category": "beauty-and-salons",
+      "city": "Dubai",
       "accounts": [
         {
           "handle": "@tipsandtoesme",
@@ -309,6 +313,7 @@
     },
     {
       "category": "fitness-and-wellness",
+      "city": "Dubai",
       "accounts": [
         {
           "handle": "@binousgym_",
@@ -384,6 +389,7 @@
     },
     {
       "category": "fashion-and-retail",
+      "city": "Dubai",
       "accounts": [
         {
           "handle": "@bambah",
@@ -457,6 +463,7 @@
     },
     {
       "category": "hotels-and-hospitality",
+      "city": "Dubai",
       "accounts": [
         {
           "handle": "@jumeirah",
@@ -528,6 +535,7 @@
     },
     {
       "category": "automotive",
+      "city": "Dubai",
       "accounts": [
         {
           "handle": "@zigwheels_uae",
@@ -602,6 +610,7 @@
     },
     {
       "category": "education-and-training",
+      "city": "Dubai",
       "accounts": [
         {
           "handle": "@gems_education",
@@ -674,6 +683,7 @@
     },
     {
       "category": "professional-services",
+      "city": "Dubai",
       "accounts": [
         {
           "handle": "@virtuzone",
@@ -747,6 +757,7 @@
     },
     {
       "category": "legal-services",
+      "city": "Abu Dhabi",
       "emirate": "abu-dhabi",
       "accounts": [
         {
@@ -825,6 +836,7 @@
     },
     {
       "category": "legal-services",
+      "city": "Dubai",
       "emirate": "dubai",
       "accounts": [
         {
@@ -893,13 +905,14 @@
         "guessed. Instagram pages could not be read by our tools, so",
         "posts, counts and dates are not read. Read on 2026-12-21.",
         "Dubai: Hadef, Clyde & Co and Al Rowaad sites show no linked",
-        "handle. Dubai is the bar for every emirate."
+        "handle."
       ],
       "readOn": "2026-12-21",
       "signedBy": null
     },
     {
       "category": "legal-services",
+      "city": "Sharjah",
       "emirate": "sharjah",
       "accounts": [
         {
@@ -978,6 +991,7 @@
     },
     {
       "category": "legal-services",
+      "city": "Ajman",
       "emirate": "ajman",
       "accounts": [
         {
@@ -1054,6 +1068,7 @@
     },
     {
       "category": "legal-services",
+      "city": "Umm Al Quwain",
       "emirate": "umm-al-quwain",
       "accounts": [
         {
@@ -1131,6 +1146,7 @@
     },
     {
       "category": "legal-services",
+      "city": "Ras Al Khaimah",
       "emirate": "ras-al-khaimah",
       "accounts": [
         {
@@ -1207,6 +1223,7 @@
     },
     {
       "category": "legal-services",
+      "city": "Fujairah",
       "emirate": "fujairah",
       "accounts": [
         {
