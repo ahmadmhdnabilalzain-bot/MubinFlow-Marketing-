@@ -1,0 +1,721 @@
+Lane web-1: web-developer pack without library/.
+Each file: path under skills/web-developer, read whole or not, mended
+lines (added/removed against the base branch) or no change.
+owner-terms.md is generated and was not edited.
+Files: 581; read whole: 490; not read (binary, lock, model): 91.
+
+[.]
+  SKILL.md | whole | mended +2 -2
+[checklists]
+  anti-patterns-2.md | whole | no change
+  anti-patterns.md | whole | no change
+  assessment-checks.md | whole | no change
+  design-review.md | whole | no change
+  master-guide-2.md | whole | no change
+  master-guide-3.md | whole | no change
+  master-guide.md | whole | no change
+  minimum-bar.md | whole | no change
+  pre-handoff.md | whole | mended +12 -6
+  premium-brand-site.md | whole | no change
+  review.md | whole | no change
+[examples]
+  assessment-website-sahaab.md | whole | no change
+  clinic-landing-page-build.md | whole | mended +4 -3
+  coffee-store-qa-report.md | whole | mended +10 -10
+  home-care-tracking-repair.md | whole | no change
+  najma-website-motion.md | whole | no change
+  site-migration-cutover-marsa.md | whole | no change
+  zahra-website-build.md | whole | no change
+[frameworks]
+  3d-asset-rules.md | whole | mended +9 -5
+  ab-test-hooks.md | whole | mended +2 -2
+  accessibility-aa.md | whole | mended +10 -11
+  accessible-design.md | whole | mended +8 -7
+  ai-assisted-design.md | whole | mended +6 -5
+  auto-fix-limits.md | whole | mended +3 -2
+  award-teardown-a.md | whole | mended +2 -2
+  award-teardown-b.md | whole | no change
+  award-teardown-c.md | whole | mended +3 -2
+  award-techniques.md | whole | mended +14 -11
+  brand-and-art-direction.md | whole | mended +8 -7
+  brand-design-references.md | whole | no change
+  build-choice.md | whole | mended +5 -3
+  colour-modes-and-status.md | whole | no change
+  colour-tokens-oklch.md | whole | mended +3 -2
+  consent-and-data-layer.md | whole | mended +8 -8
+  consent-and-trust-design.md | whole | no change
+  cro-page-design.md | whole | mended +7 -4
+  delivery-pipeline-policy.md | whole | mended +5 -4
+  design-system-and-tokens.md | whole | mended +5 -5
+  form-spam-controls.md | whole | no change
+  frontend-feasibility.md | whole | mended +3 -2
+  gsap-to-open-map.md | whole | no change
+  gulf-commerce.md | whole | no change
+  headless-and-spa.md | whole | no change
+  html-css-foundations.md | whole | mended +1 -1
+  locale-routing-and-i18n.md | whole | mended +5 -3
+  media-and-fonts.md | whole | no change
+  motion-design.md | whole | no change
+  navigation-speed-and-field-data.md | whole | no change
+  never-ship-may-bend.md | whole | mended +9 -10
+  open-motion-stack.md | whole | mended +4 -4
+  page-patterns-from-teardown.md | whole | no change
+  performance-budget.md | whole | mended +8 -5
+  platform-limits.md | whole | no change
+  premium-brand-sites.md | whole | mended +3 -4
+  prerender-and-passkeys.md | whole | mended +3 -0
+  responsive-layout.md | whole | mended +10 -6
+  scene-craft-techniques.md | whole | mended +9 -6
+  scene-fallbacks-and-rtl.md | whole | mended +1 -1
+  scroll-and-frame-budgets.md | whole | no change
+  security-basics.md | whole | no change
+  server-side-and-dedup.md | whole | no change
+  staging-and-rollback.md | whole | no change
+  structured-data-redirects.md | whole | no change
+  studied-sites.md | whole | no change
+  style-materials.md | whole | no change
+  token-governance.md | whole | mended +2 -1
+  ux-writing-and-content.md | whole | mended +2 -1
+  video-led-pages.md | whole | no change
+[.]
+  owner-terms.md | whole | no change
+[playbooks]
+  assess-client-site.md | whole | no change
+  automated-ux-checks.md | whole | mended +5 -4
+  bilingual-rtl-pages.md | whole | mended +5 -4
+  brief-to-build.md | whole | no change
+  core-web-vitals.md | whole | mended +3 -2
+  design-to-dev-handoff.md | whole | mended +4 -3
+  domains-dns-hosting.md | whole | mended +2 -3
+  eight-widths.md | whole | mended +2 -1
+  first-screen-category-leader.md | whole | no change
+  forms-crm-whatsapp.md | whole | no change
+  handover-notes.md | whole | mended +1 -1
+  hero-first.md | whole | no change
+  host-and-domain-setup.md | whole | no change
+  integrations-more.md | whole | mended +4 -3
+  integrations.md | whole | no change
+  iterate-from-data.md | whole | mended +3 -2
+  landing-page-build.md | whole | no change
+  measure-in-sandbox.md | whole | no change
+  monitor-and-maintain.md | whole | no change
+  no-code-and-cms-builds.md | whole | no change
+  no-dead-ends.md | whole | mended +5 -5
+  pre-launch-qa.md | whole | mended +7 -4
+  present-design-decisions.md | whole | no change
+  redesign-diagnostic.md | whole | no change
+  scope-and-estimate.md | whole | mended +18 -14
+  shopify-store-setup.md | whole | no change
+  site-audit-fix-list.md | whole | no change
+  site-builders.md | whole | no change
+  site-migration-cutover.md | whole | mended +6 -5
+  technical-seo-changes.md | whole | no change
+  tracking-implementation.md | whole | no change
+  user-research-and-usability.md | whole | mended +7 -4
+  ux-architecture.md | whole | mended +2 -2
+  vendor-control-slow-interaction.md | whole | no change
+  vet-app-or-plugin.md | whole | no change
+  whatsapp-lead-handoff.md | whole | mended +2 -1
+  woocommerce-setup.md | whole | no change
+  wordpress-build-maintain.md | whole | no change
+[.]
+  repos-w4.md | whole | no change
+[scripts]
+  audit-slots.test.mjs | whole | no change
+  check-glb-budget.mjs | whole | mended +20 -6
+  check-glb-budget.test.mjs | whole | mended +13 -1
+  csp-check.mjs | whole | no change
+  csp-check.test.mjs | whole | no change
+  detect-stack.mjs | whole | no change
+  detect-stack.test.mjs | whole | no change
+  fluid-type.mjs | whole | no change
+  fluid-type.test.mjs | whole | no change
+  motion-audit.mjs | whole | no change
+  motion-audit.test.mjs | whole | no change
+  review-spatial-field.test.mjs | whole | no change
+  review-starter-form.test.mjs | whole | no change
+  rich-site-check.mjs | whole | mended +9 -2
+  rich-site-check.test.mjs | whole | mended +9 -0
+  webhook-check.mjs | whole | no change
+  webhook-check.test.mjs | whole | no change
+[.]
+  sources.md | whole | mended +3 -3
+[templates]
+  assessment-website.md | whole | no change
+[templates/blender-products-starter]
+  LICENCE.md | whole | no change
+  README.md | whole | no change
+[templates/blender-products-starter/blender]
+  bake.py | whole | no change
+  bottle.py | whole | no change
+  build.py | whole | no change
+  common.py | whole | no change
+  export_baked.py | whole | no change
+  lantern.py | whole | no change
+  phone.py | whole | no change
+  stills.py | whole | no change
+  textures.py | whole | no change
+[templates/blender-products-starter]
+  index.html | whole | no change
+  package.json | whole | no change
+[templates/blender-products-starter/public/hdr]
+  studio_small_09_1k.hdr | not text (binary asset): not read | no change
+[templates/blender-products-starter/public/models]
+  bottle.glb | not text (binary asset): not read | no change
+  bottle.light.webp | not text (binary asset): not read | no change
+  lantern.glb | not text (binary asset): not read | no change
+  lantern.light.webp | not text (binary asset): not read | no change
+  phone.glb | not text (binary asset): not read | no change
+  phone.light.webp | not text (binary asset): not read | no change
+[templates/blender-products-starter/public/posters]
+  bottle.jpg | not text (binary asset): not read | no change
+  lantern.jpg | not text (binary asset): not read | no change
+  phone.jpg | not text (binary asset): not read | no change
+[templates/blender-products-starter/src/lib]
+  contact-shadows.js | whole | no change
+  run.js | whole | no change
+  stage.js | whole | no change
+  tier.js | whole | no change
+  viewer.js | whole | no change
+[templates/blender-products-starter/src]
+  main.js | whole | no change
+  style.css | whole | no change
+[templates/blender-products-starter]
+  vite.config.js | whole | no change
+[templates/cap-aiux-starter]
+  .gitignore | whole | no change
+  LICENCE.md | whole | no change
+  README.md | whole | no change
+  index.html | whole | no change
+  package-lock.json | generated or model data: not read | no change
+  package.json | whole | no change
+[templates/cap-aiux-starter/public]
+  grain.svg | whole | no change
+[templates/cap-aiux-starter/server]
+  ai-sdk-route.example.js | whole | no change
+  sse-plugin.js | whole | no change
+[templates/cap-aiux-starter/src]
+  adapter.js | whole | no change
+  cards.js | whole | no change
+  chat.js | whole | no change
+  composer.js | whole | no change
+  field.js | whole | no change
+  i18n.js | whole | no change
+  kinetic.js | whole | no change
+  listen.js | whole | no change
+  main.js | whole | no change
+[templates/cap-aiux-starter/src/mock]
+  copy.js | whole | mended +2 -4
+  script.js | whole | mended +3 -4
+  stream.js | whole | no change
+  turn.js | whole | no change
+[templates/cap-aiux-starter/src]
+  sse.js | whole | no change
+  style.css | whole | mended +5 -3
+  view.js | whole | no change
+  voice.js | whole | no change
+[templates/cap-aiux-starter]
+  vite.config.js | whole | no change
+[templates/cap-camera-starter]
+  LICENCE.txt | whole | no change
+  README.md | whole | no change
+  author.mjs | whole | no change
+  index.html | whole | no change
+  package-lock.json | generated or model data: not read | no change
+  package.json | whole | no change
+[templates/cap-camera-starter/public/hdr]
+  studio_small_09_1k.hdr | not text (binary asset): not read | no change
+[templates/cap-camera-starter/public/models/brass_diya_lantern]
+  brass_diya_lantern.bin | not text (binary asset): not read | no change
+  brass_diya_lantern_1k.gltf | generated or model data: not read | no change
+[templates/cap-camera-starter/public/models/brass_diya_lantern/textures]
+  brass_diya_lantern_arm_1k.jpg | not text (binary asset): not read | no change
+  brass_diya_lantern_diff_1k.jpg | not text (binary asset): not read | no change
+  brass_diya_lantern_nor_gl_1k.jpg
+    | not text (binary asset): not read | no change
+[templates/cap-camera-starter/public/models/brass_vase_03]
+  brass_vase_03.bin | not text (binary asset): not read | no change
+  brass_vase_03_1k.gltf | generated or model data: not read | no change
+[templates/cap-camera-starter/public/models/brass_vase_03/textures]
+  brass_vase_03_arm_1k.jpg | not text (binary asset): not read | no change
+  brass_vase_03_diff_1k.jpg | not text (binary asset): not read | no change
+  brass_vase_03_nor_gl_1k.jpg | not text (binary asset): not read | no change
+[templates/cap-camera-starter/public/models/ceramic_vase_02]
+  ceramic_vase_02.bin | not text (binary asset): not read | no change
+  ceramic_vase_02_1k.gltf | generated or model data: not read | no change
+[templates/cap-camera-starter/public/models/ceramic_vase_02/textures]
+  ceramic_vase_02_diff_1k.jpg | not text (binary asset): not read | no change
+  ceramic_vase_02_nor_gl_1k.jpg | not text (binary asset): not read | no change
+  ceramic_vase_02_rough_1k.jpg | not text (binary asset): not read | no change
+[templates/cap-camera-starter/public/models/marble_bust_01]
+  marble_bust_01.bin | not text (binary asset): not read | no change
+  marble_bust_01_1k.gltf | generated or model data: not read | no change
+[templates/cap-camera-starter/public/models/marble_bust_01/textures]
+  marble_bust_01_diff_1k.jpg | not text (binary asset): not read | no change
+  marble_bust_01_nor_gl_1k.jpg | not text (binary asset): not read | no change
+  marble_bust_01_rough_1k.jpg | not text (binary asset): not read | no change
+[templates/cap-camera-starter/public/state]
+  camera.json | generated or model data: not read | no change
+[templates/cap-camera-starter/src]
+  chrome.css | whole | mended +1 -1
+[templates/cap-camera-starter/src/lib]
+  contact-shadows.js | whole | no change
+  fit.js | whole | no change
+  floor.js | whole | no change
+  scene-kit.js | whole | no change
+  stage.js | whole | no change
+  tier.js | whole | no change
+  timeline.js | whole | no change
+[templates/cap-camera-starter/src]
+  main.js | whole | no change
+  path.css | whole | no change
+[templates/cap-camera-starter/src/rig]
+  author.js | whole | no change
+  chapters.js | whole | no change
+  chrome.js | whole | no change
+  frame.js | whole | no change
+  lights.js | whole | no change
+  objects.js | whole | no change
+  path.js | whole | no change
+  post.js | whole | no change
+  scene.js | whole | no change
+  scroll.js | whole | no change
+  theatre.js | whole | no change
+[templates/cap-camera-starter/src]
+  style.css | whole | no change
+[templates/cap-camera-starter]
+  vite.config.js | whole | no change
+[templates/cap-depth-starter]
+  .gitignore | whole | no change
+  LICENCE.md | whole | no change
+  README.md | whole | no change
+  index.html | whole | no change
+  package-lock.json | generated or model data: not read | no change
+  package.json | whole | no change
+[templates/cap-depth-starter/public/art]
+  far.webp | not text (binary asset): not read | no change
+  fore.webp | not text (binary asset): not read | no change
+  full.webp | not text (binary asset): not read | no change
+  mid.webp | not text (binary asset): not read | no change
+  mount.webp | not text (binary asset): not read | no change
+  near.webp | not text (binary asset): not read | no change
+  normal.webp | not text (binary asset): not read | no change
+  sky.webp | not text (binary asset): not read | no change
+[templates/cap-depth-starter/src]
+  config.js | whole | no change
+  light.js | whole | no change
+  main.js | whole | no change
+  plates.js | whole | no change
+  stage.js | whole | no change
+  style.css | whole | no change
+  tier.js | whole | no change
+[templates/cap-gpgpu-starter]
+  .gitignore | whole | no change
+  LICENCE.txt | whole | no change
+  README.md | whole | no change
+  index.html | whole | no change
+  package.json | whole | no change
+[templates/cap-gpgpu-starter/public]
+  grain.svg | whole | no change
+  poster-phone.jpg | not text (binary asset): not read | no change
+  poster.jpg | not text (binary asset): not read | no change
+[templates/cap-gpgpu-starter/src/lib]
+  fit.js | whole | no change
+  gpgpu.js | whole | no change
+  loop.js | whole | no change
+  particles.js | whole | no change
+  pointer.js | whole | no change
+  stage.js | whole | no change
+  targets.js | whole | no change
+  tier.js | whole | no change
+[templates/cap-gpgpu-starter/src]
+  main.js | whole | no change
+[templates/cap-gpgpu-starter/src/shaders]
+  noise.glsl | whole | no change
+  points.frag.glsl | whole | no change
+  points.vert.glsl | whole | no change
+  sim-position.glsl | whole | no change
+  sim-velocity.glsl | whole | no change
+[templates/cap-gpgpu-starter/src]
+  style.css | whole | mended +2 -2
+[templates/cap-gpgpu-starter]
+  vite.config.js | whole | no change
+[templates/cap-perf-starter]
+  .gitignore | whole | no change
+  LICENCE.txt | whole | no change
+  README.md | whole | no change
+  copy-basis.mjs | whole | no change
+  index.html | whole | no change
+  package-lock.json | generated or model data: not read | no change
+  package.json | whole | no change
+[templates/cap-perf-starter/public/env]
+  room.bin | not text (binary asset): not read | no change
+[templates/cap-perf-starter/public]
+  poster-tall.webp | not text (binary asset): not read | no change
+  poster-wide.webp | not text (binary asset): not read | no change
+[templates/cap-perf-starter/src]
+  assets.js | whole | no change
+[templates/cap-perf-starter/src/lib]
+  budget.js | whole | no change
+  env.js | whole | no change
+  lcp.js | whole | no change
+  lifecycle.js | whole | no change
+  preload.js | whole | no change
+[templates/cap-perf-starter/src]
+  main.js | whole | no change
+  scene.js | whole | no change
+  style.css | whole | no change
+  tier.js | whole | no change
+[templates/cap-perf-starter/tools]
+  bake-env.mjs | whole | no change
+  bake.html | whole | no change
+  bake.js | whole | no change
+[templates/cap-perf-starter]
+  vite.config.js | whole | no change
+[templates/cap-physics-starter]
+  LICENCE.txt | whole | no change
+  README.md | whole | no change
+  index.html | whole | no change
+  package-lock.json | generated or model data: not read | no change
+  package.json | whole | no change
+[templates/cap-physics-starter/public]
+  grain.svg | whole | no change
+[templates/cap-physics-starter/src]
+  cards.css | whole | mended +1 -1
+  cards.js | whole | no change
+[templates/cap-physics-starter/src/lib]
+  cursor.js | whole | no change
+  dropper.js | whole | no change
+  field.js | whole | no change
+  grab.js | whole | no change
+  items.js | whole | no change
+  magnetic.js | whole | no change
+  motion.js | whole | no change
+  physics.js | whole | no change
+  spring.js | whole | no change
+  stage.js | whole | no change
+  tier.js | whole | no change
+  util.js | whole | no change
+[templates/cap-physics-starter/src]
+  magnetic.css | whole | mended +2 -2
+  main.js | whole | no change
+  pile-example.js | whole | no change
+  style.css | whole | mended +1 -1
+[templates/cap-physics-starter]
+  vite.config.js | whole | no change
+[templates/cap-scrollseq-starter]
+  LICENCE.md | whole | no change
+  README.md | whole | no change
+  index.html | whole | no change
+  package-lock.json | generated or model data: not read | no change
+  package.json | whole | no change
+[templates/cap-scrollseq-starter/public]
+  grain.svg | whole | no change
+[templates/cap-scrollseq-starter/src]
+  beats.js | whole | no change
+  draw.js | whole | no change
+  main.js | whole | no change
+  scroll.js | whole | no change
+  seq.js | whole | no change
+  stills.js | whole | no change
+  style.css | whole | no change
+[templates/cap-scrollseq-starter]
+  vite.config.js | whole | no change
+[templates/cap-shaders-starter]
+  README.md | whole | no change
+  index.html | whole | mended +1 -1
+  licence.md | whole | no change
+  package.json | whole | no change
+[templates/cap-shaders-starter/public/posters]
+  hero-desktop.jpg | not text (binary asset): not read | no change
+  hero-phone.jpg | not text (binary asset): not read | no change
+[templates/cap-shaders-starter/src/glsl]
+  finish.glsl | whole | no change
+  hero.frag | whole | no change
+  noise.glsl | whole | no change
+[templates/cap-shaders-starter/src/lib]
+  chrome.js | whole | no change
+  palette.js | whole | no change
+  stage.js | whole | no change
+  tier.js | whole | no change
+[templates/cap-shaders-starter/src]
+  main.js | whole | no change
+  style.css | whole | mended +1 -1
+[templates/cap-transitions-starter]
+  .gitignore | whole | no change
+  LICENCE.md | whole | no change
+  README.md | whole | no change
+  contact.html | whole | no change
+  index.html | whole | no change
+  package-lock.json | generated or model data: not read | no change
+  package.json | whole | no change
+[templates/cap-transitions-starter/public]
+  grain.svg | whole | no change
+[templates/cap-transitions-starter/src]
+  a11y.js | whole | no change
+  config.js | whole | no change
+  magnet.js | whole | no change
+  main.js | whole | no change
+  motion.js | whole | no change
+  router.js | whole | no change
+  scene.js | whole | no change
+  smooth.js | whole | no change
+  style.css | whole | mended +2 -2
+  tier.js | whole | no change
+  world.js | whole | no change
+[templates/cap-transitions-starter]
+  vite.config.js | whole | no change
+  work.html | whole | no change
+[templates/domgl-starter]
+  .gitignore | whole | no change
+  LICENCE.md | whole | no change
+  README.md | whole | no change
+[templates/domgl-starter/assets/generated]
+  .gitignore | whole | no change
+[templates/domgl-starter]
+  index.html | whole | no change
+  package-lock.json | generated or model data: not read | no change
+  package.json | whole | no change
+[templates/domgl-starter/src]
+  engine.js | whole | no change
+  gallery.js | whole | no change
+  grain.svg | whole | no change
+[templates/domgl-starter/src/lib]
+  hero.js | whole | no change
+  planes.js | whole | no change
+  scroll.js | whole | no change
+  shaders.js | whole | no change
+  support.js | whole | no change
+  sync.js | whole | no change
+  tween.js | whole | no change
+[templates/domgl-starter/src]
+  main.js | whole | no change
+  style.css | whole | mended +1 -1
+[templates/domgl-starter]
+  vite.config.js | whole | no change
+[templates/hero-glass-starter]
+  LICENCE.md | whole | no change
+  README.md | whole | no change
+  index.html | whole | no change
+  package-lock.json | generated or model data: not read | no change
+  package.json | whole | no change
+[templates/hero-glass-starter/src]
+  App.jsx | whole | no change
+  Backdrop.jsx | whole | no change
+  Cursor.jsx | whole | no change
+  Fragments.jsx | whole | no change
+  Glyph.jsx | whole | no change
+  Headline.jsx | whole | no change
+  Nav.jsx | whole | no change
+  Scene.jsx | whole | no change
+  clock.js | whole | no change
+  copy.js | whole | no change
+  glyph.js | whole | no change
+  hero.css | whole | mended +2 -2
+  magnet.js | whole | no change
+  main.jsx | whole | no change
+  noon.json | whole | no change
+  params.js | whole | no change
+  scroll.js | whole | no change
+  shaders.js | whole | no change
+[templates/hero-glass-starter]
+  vite.config.js | whole | no change
+[templates/imagery-starter]
+  .gitignore | whole | no change
+  LICENCE.md | whole | no change
+  README.md | whole | no change
+[templates/imagery-starter/assets/generated]
+  README.md | whole | no change
+[templates/imagery-starter]
+  index.html | whole | no change
+  package-lock.json | generated or model data: not read | no change
+  package.json | whole | no change
+[templates/imagery-starter/src]
+  looks.js | whole | no change
+  main.js | whole | no change
+  shader.js | whole | no change
+  slot.js | whole | no change
+  slots.json | whole | no change
+  style.css | whole | mended +1 -1
+[templates/imagery-starter]
+  vite.config.js | whole | no change
+[templates/kinetic-starter]
+  .gitignore | whole | no change
+  LICENCE.md | whole | no change
+  README.md | whole | no change
+  index.html | whole | no change
+  jobs.json | whole | no change
+  package-lock.json | generated or model data: not read | no change
+  package.json | whole | no change
+[templates/kinetic-starter/public/fonts]
+  fraunces.woff2 | not text (binary asset): not read | no change
+  roboto-flex.woff2 | not text (binary asset): not read | no change
+[templates/kinetic-starter/public]
+  grain.svg | whole | no change
+[templates/kinetic-starter/src/css]
+  base.css | whole | mended +1 -1
+  fonts.css | whole | no change
+  sections.css | whole | no change
+  wall.css | whole | no change
+[templates/kinetic-starter/src/lib]
+  env.js | whole | no change
+  loop.js | whole | no change
+  marquee.js | whole | no change
+  reveal.js | whole | no change
+  split.js | whole | no change
+[templates/kinetic-starter/src]
+  main.js | whole | no change
+  wall.js | whole | no change
+[templates/kinetic-starter]
+  vite.config.js | whole | no change
+[templates]
+  landing-page-build.md | whole | no change
+[templates/micro-starter]
+  .gitignore | whole | no change
+  LICENCE.md | whole | no change
+  README.md | whole | no change
+  index.html | whole | no change
+  package-lock.json | generated or model data: not read | no change
+  package.json | whole | no change
+[templates/micro-starter/public]
+  grain.svg | whole | no change
+[templates/micro-starter/shots]
+  detail-1440.jpg | not text (binary asset): not read | no change
+  done-1440.jpg | not text (binary asset): not read | no change
+  done-375.jpg | not text (binary asset): not read | no change
+  error-1440.jpg | not text (binary asset): not read | no change
+  field-invalid-1440.jpg | not text (binary asset): not read | no change
+  filter-mid-1440.jpg | not text (binary asset): not read | no change
+  home-1440.jpg | not text (binary asset): not read | no change
+  home-375.jpg | not text (binary asset): not read | no change
+  loading-1440.jpg | not text (binary asset): not read | no change
+  route-mid-1440.jpg | not text (binary asset): not read | no change
+  route-mid-375.jpg | not text (binary asset): not read | no change
+  team-hover-1440.jpg | not text (binary asset): not read | no change
+[templates/micro-starter/src]
+  base.css | whole | mended +1 -1
+  brief.ts | whole | no change
+  button.ts | whole | no change
+  controls.css | whole | no change
+  controls2.css | whole | no change
+  cursor.css | whole | no change
+  cursor.ts | whole | no change
+  enter.ts | whole | no change
+  field.ts | whole | no change
+  inputs.ts | whole | no change
+  light.ts | whole | no change
+  main.ts | whole | no change
+  motion.ts | whole | no change
+  page.css | whole | mended +1 -1
+  submit.ts | whole | no change
+  team-view.ts | whole | no change
+  team.ts | whole | no change
+  tokens.css | whole | no change
+  vt.css | whole | no change
+  vt.ts | whole | no change
+[templates/micro-starter]
+  tsconfig.json | whole | no change
+  vite.config.ts | whole | no change
+[templates]
+  qa-report.md | whole | no change
+[templates/spatial-starter]
+  .gitignore | whole | no change
+  README.md | whole | mended +4 -3
+  index.html | whole | no change
+  package-lock.json | generated or model data: not read | no change
+  package.json | whole | no change
+[templates/spatial-starter/public]
+  LICENCE.txt | whole | no change
+[templates/spatial-starter/public/fonts]
+  OFL-noto-kufi.txt | third-party font licence text: not read | no change
+  OFL-playfair.txt | third-party font licence text: not read | no change
+  arabic-variable.woff2 | not text (binary asset): not read | no change
+  display.woff2 | not text (binary asset): not read | no change
+  glyph-display.typeface.json | generated or model data: not read | no change
+[templates/spatial-starter/public/hdr]
+  studio_small_09_1k.hdr | not text (binary asset): not read | no change
+[templates/spatial-starter/public/stills]
+  hero-desktop.jpg | not text (binary asset): not read | no change
+  hero-phone.jpg | not text (binary asset): not read | no change
+[templates/spatial-starter/shots]
+  1440-0.jpg | not text (binary asset): not read | no change
+  1440-100.jpg | not text (binary asset): not read | no change
+  1440-50.jpg | not text (binary asset): not read | no change
+  375-0.jpg | not text (binary asset): not read | no change
+  375-100.jpg | not text (binary asset): not read | no change
+  375-50.jpg | not text (binary asset): not read | no change
+  mode-no-webgl.jpg | not text (binary asset): not read | no change
+  mode-reduced.jpg | not text (binary asset): not read | no change
+  mode-rtl.jpg | not text (binary asset): not read | no change
+[templates/spatial-starter/src]
+  App.tsx | whole | no change
+  config.ts | whole | no change
+  copy.ts | whole | no change
+[templates/spatial-starter/src/glyph]
+  extrudeGlyph.ts | whole | no change
+  suspend.ts | whole | no change
+  useGlyph.ts | whole | no change
+[templates/spatial-starter/src/interaction]
+  Cursor.tsx | whole | no change
+  Magnetic.tsx | whole | no change
+  pointer.ts | whole | no change
+  useTilt.ts | whole | no change
+[templates/spatial-starter/src/lighting]
+  Lights.tsx | whole | no change
+[templates/spatial-starter/src]
+  main.tsx | whole | no change
+[templates/spatial-starter/src/materials]
+  displace.ts | whole | no change
+  glass.tsx | whole | no change
+  metal.tsx | whole | no change
+  noise.glsl.ts | whole | no change
+[templates/spatial-starter/src/motion]
+  reduced.ts | whole | no change
+[templates/spatial-starter/src/post]
+  Post.tsx | whole | no change
+[templates/spatial-starter/src/scene]
+  FragmentField.tsx | whole | no change
+  GlassShards.tsx | whole | no change
+  GlyphSubject.tsx | whole | no change
+  Scene.tsx | whole | no change
+  random.ts | whole | no change
+  safeZone.ts | whole | no change
+  shardGeometry.ts | whole | no change
+[templates/spatial-starter/src/scroll]
+  scrollStore.ts | whole | no change
+  stops.ts | whole | no change
+  useCameraRail.ts | whole | no change
+  useScrollClock.ts | whole | no change
+[templates/spatial-starter/src/shell]
+  CanvasShell.tsx | whole | no change
+  ErrorBoundary.tsx | whole | no change
+  Fallback.tsx | whole | no change
+  quality.ts | whole | no change
+  useTabVisible.ts | whole | no change
+  webgl.ts | whole | no change
+[templates/spatial-starter/src]
+  store.ts | whole | no change
+  styles.css | whole | no change
+[templates/spatial-starter/src/type]
+  Overlay.tsx | whole | no change
+  SplitLines.tsx | whole | no change
+  useFitWidth.ts | whole | no change
+[templates/spatial-starter/src]
+  types.ts | whole | no change
+  vite-env.d.ts | whole | no change
+[templates/spatial-starter/tools]
+  browser.mjs | whole | no change
+  check-modes.mjs | whole | no change
+  fps.mjs | whole | no change
+  shoot.mjs | whole | no change
+[templates/spatial-starter]
+  tsconfig.json | whole | no change
+  vite.config.ts | whole | no change
+[templates]
+  website-build.md | whole | no change
+  website-motion.md | whole | no change
+[.]
+  tools.md | whole | mended +2 -2
+  uae.md | whole | mended +6 -5
+  w2-index.md | whole | mended +5 -2
+  w4-index.md | whole | no change
