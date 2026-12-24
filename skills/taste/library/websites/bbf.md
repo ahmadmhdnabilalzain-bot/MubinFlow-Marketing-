@@ -46,6 +46,9 @@
   button, no sound switch. One can scroll from about 3 s.
 - A reload replays the whole loader; moving between pages does not.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 A scrolling page, not a world. Chapters, top to bottom on home:
@@ -77,6 +80,9 @@ A scrolling page, not a world. Chapters, top to bottom on home:
 The scroll is smooth and eased; scrolling back retraces it. Home is not
 pinned; the services page holds one picture column still while the next
 picture slides up over it.
+
+Their choice, not ours: a scroll that is eased, snapped or taken over. Ours is
+read, never captured (4sh).
 
 ## 4. Models and scenes
 
@@ -268,7 +274,7 @@ several button colours, and hide prices behind a form.
 - Principle: test every section heading under the floating header on
   the phone; remove a price when a project is sold out.
 - Recipe: a cut film of 10 to 15 short shots (about 1.2 s each), muted,
-  with a poster; eased scrolling with two or three parallax speeds; a
+  with a poster; native scroll with two or three parallax speeds; a
   mark-based wipe between pages; a filtered project grid; a plain form.
   The client supplies photography or film, project facts, prices and
   status. Without those this look cannot be made: our makers can grade

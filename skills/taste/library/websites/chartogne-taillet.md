@@ -47,6 +47,12 @@ Les Heurtes Bises, then "Avize →".
 About 8 to 9 s from Enter to the village on both desktop entries (23.5 to
 32 s, and 325 to 333 s).
 
+Their choice, not ours: a gate that must be passed before the page. Ours has no
+entry gate.
+
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 First screen, nobody touching: 4 to 19 s desktop (15 s), 0 to 12 s phone.
@@ -206,6 +212,9 @@ A note control top right. The desktop track has sound from 25 to 139 s and
 pages; phone 22 to 45 s. From the sound picture: a low drone below 2 kHz with
 repeated pulses reaching 16 kHz, and a full-band hit near 95 s and 345 s,
 when a plot was chosen. Judged from the picture, not by ear.
+
+Their choice, not ours: sound that begins without a press on a sound control.
+Ours plays only when one is pressed.
 
 ## 15. Words
 

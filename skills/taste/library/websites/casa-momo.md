@@ -40,6 +40,9 @@ Desktop, counted from the first white frame (t 1.4):
   up and down 4.6 to 5.2, a capsule window 5.2 to 5.9, ready at about
   6.5 s.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 1. Hero film, full screen, muted: a car, a couple with cases, cushion
@@ -54,7 +57,7 @@ Desktop, counted from the first white frame (t 1.4):
 4. "Apartments" with a count chip "9"; two columns of photographs of
    uneven height. Name, m², guests and, on some, free parking rise in
    under each card (0.3 s).
-5. The host: "Hi, I'm Moritz", a portrait in a rounded window that
+5. The host: a greeting by first name, a portrait in a rounded window that
    squares off as it grows, three short paragraphs revealed line by
    line, "Book Your Stay".
 6. Dark scene (t 130 to 185): a moment of empty dark, then chair, lamp,

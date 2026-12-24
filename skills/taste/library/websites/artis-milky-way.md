@@ -52,6 +52,12 @@ site.
 
 First action at once. About 50 s to the galaxy if the voice is heard out.
 
+Their choice, not ours: a gate that must be passed before the page. Ours has no
+entry gate.
+
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 First screen, nobody touching: 44 to 142 s (the introduction, fully read).
@@ -167,6 +173,9 @@ tonal bed from 322 s. Return: short ticks, then a birdsong-like park
 ambience from about 9 s and a two-note chime with the badge (about 20 s).
 Phone: the voice from 0 to 13 s and 34 to 57 s. Kinds are told from levels
 and spectrograms.
+
+Their choice, not ours: sound that begins without a press on a sound control.
+Ours plays only when one is pressed.
 
 ## 15. Words
 

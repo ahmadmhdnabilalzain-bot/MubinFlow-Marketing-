@@ -71,6 +71,9 @@ One campaign address. Visited:
   7.3 and the chapter buttons at 8.3.
 - Once the boxes are closed the visitor can act at once; no start button.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 No free scroll on the chooser. On a necklace page the scroll drives the
@@ -126,6 +129,9 @@ white blots paint the drawing over the photograph (R 5:33 to 5:42, 7:58
 to 8:04).
 
 Scroll eases and settles about 1 s after the hand stops.
+
+Their choice, not ours: a scroll that is eased, snapped or taken over. Ours is
+read, never captured (4sh).
 
 ## 4. Models and scenes
 
@@ -236,6 +242,9 @@ stills that move only with the scroll.
 "Sound" bottom right; a loader line asks for one click to enable it.
 Measured on the tracks, not heard: A has sound from 33 s (the boxes
 closed) until "Sound" was pressed off at 71 s; P from 27 to 52 s.
+
+Their choice, not ours: sound that begins without a press on a sound control.
+Ours plays only when one is pressed.
 
 ## 15. Words
 

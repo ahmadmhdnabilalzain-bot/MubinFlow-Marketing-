@@ -59,6 +59,9 @@ Timed on A (the recorder's previous page fills the first 1.3 s):
 - No start button. A country box also appears for some visitors; once it
   showed unfilled template text in place of the country name.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 Scroll does not move a room: one push starts a timed change that runs by
@@ -136,6 +139,9 @@ showed about 4 s on arriving and left (R 5:47 to 5:50); presses on its
 place afterwards opened nothing.
 
 Scroll share: not scroll-linked; each room is one push.
+
+Their choice, not ours: a scroll that is eased, snapped or taken over. Ours is
+read, never captured (4sh).
 
 ## 4. Models and scenes
 
@@ -271,6 +277,9 @@ at 64 s on the hall (A), a loop of about 65.5 s with a 0.7 s gap, mostly
 under 2 kHz; silent from the switch at 3:52. Story and listening views ask
 for sound ("turn on your sound to listen") and offer the text instead.
 
+Their choice, not ours: sound that begins without a press on a sound control.
+Ours plays only when one is pressed.
+
 ## 15. Words
 
 Calm and short. Room names of two to five words; stories of about six lines
@@ -363,16 +372,16 @@ and a fade, and put a buy button on every screen.
   six hero items.
 - Principle: keep the furniture (name, object, one link, progress dots) in
   the same place on every screen; let only the world change.
-- Principle: make the loader and the page change out of the brand's own
-  shape.
+- Principle: make the short opening and the page change out of the
+  brand's own shape.
 - Principle: give a sound story a written version and an off switch.
 - Principle: end the story page with a named person to contact, not a cart.
-- Recipe: a low-poly room per chapter with baked light; a few detailed
-  product models (under 7 MB each, lighter phone versions); silhouettes as
-  flat or low-detail figures; a film on a curved plane; floor caustics as a
-  moving texture; a push-triggered timed camera and fade; an outline-morph
-  loader; a mask in the product's outline from scene to page; an item page
-  that scrolls with photographs, a film, cards and a contact button.
+- Recipe: a low-poly room per chapter with baked light; a few detailed product
+  models (under 7 MB each, lighter phone versions); silhouettes as flat or low-
+  detail figures; a film on a curved plane; floor caustics as a moving texture;
+  a timed camera and fade on a press; an outline-morph opening that holds
+  nothing back; a mask in the product's outline from scene to page; an item
+  page that scrolls with photographs, a film, cards and a contact button.
   The client supplies product models or a shoot, a film, room themes and
   one short story per product, with voice audio if wanted.
 - A small client's site would use three rooms of still renders with soft

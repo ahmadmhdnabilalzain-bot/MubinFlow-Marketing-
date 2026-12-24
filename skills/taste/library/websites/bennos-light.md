@@ -42,6 +42,12 @@ Unseen: the end screen (it follows watching every chapter to its end).
   photo of young eyes rises from below; blank sheets settle behind it.
 Press to a settled title screen about 3.7 s.
 
+Their choice, not ours: a gate that must be passed before the page. Ours has no
+entry gate.
+
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 No camera; a fixed frame whose content changes.
@@ -188,6 +194,9 @@ screen (125 to 131 s), sound again in chapter 3. Bars bottom right move
 while sound plays. On the return recording the track stayed above silence
 through a pause. Unseen: sound by ear, so music and effects are not told
 apart (nobody listens; the track is only measured).
+
+Their choice, not ours: sound that begins without a press on a sound control.
+Ours plays only when one is pressed.
 
 ## 15. Words
 

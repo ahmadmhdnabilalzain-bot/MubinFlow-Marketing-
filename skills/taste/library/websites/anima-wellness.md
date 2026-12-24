@@ -41,6 +41,9 @@ list, item, about, contact, legal or not-found page exists to visit.
 - Untouched, the hero hardly moves: a very slight sway of the view.
 - No gate. One can scroll as soon as the room shows.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 The page scroll drives one camera along a fixed path through connected
@@ -166,6 +169,9 @@ A soft looping track starts by itself on the first press or touch anywhere
 while it plays; a press stops the track and flattens the bars to a line, the
 next press brings it back (both confirmed on the sound track). Not
 listened to, so no effects are told apart. Same button on the phone.
+
+Their choice, not ours: sound that begins without a press on a sound control.
+Ours plays only when one is pressed.
 
 ## 15. Words
 

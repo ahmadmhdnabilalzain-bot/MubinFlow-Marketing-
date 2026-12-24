@@ -41,6 +41,9 @@
 - No gate, no sound question. Inner pages opened by address or by a
   link replay the loader.
 
+Their choice, not ours: an opening or loader that makes the visitor wait. Ours
+is short, skippable and holds nothing back (4jg).
+
 ## 3. Shot list
 
 1. Hero. A man in black, turned a little, centre. Two tiers of glass
@@ -70,6 +73,9 @@
 
 Scrolling back plays the changes in reverse (283 to 302 s). Passing a
 second time shows the same changes.
+
+Their choice, not ours: a scroll that is eased, snapped or taken over. Ours is
+read, never captured (4sh).
 
 ## 4. Models and scenes
 
