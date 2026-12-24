@@ -82,9 +82,9 @@ Read when choosing Arabic, English or both, or writing Arabic copy.
 - Stories and reels: the same test decides (see above).
 - Voiceover: the register comes from the `arabic-brand-sheet`; never
   auto-translated.
-- WhatsApp: reply in the language the customer used; offer the other
-  with a one-line switch. Reason: replies in the wrong language lose
-  trust fast.
+- WhatsApp (the client's own replies; we answer none): use the
+  language the customer used; offer the other with a one-line switch.
+  Reason: replies in the wrong language lose trust fast.
 
 ## Choosing
 

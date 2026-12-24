@@ -342,3 +342,5 @@ not edited. Faults to mend at source:
 - docs/standards/product-policy-7.md: 0 (generated file).
 - docs/standards/product-policy-8.md: 2, (generated file).
 - docs/standards/product-policy-9.md: 1, (generated file).
+- docs/standards/judge-standards.md: links reference-notes.md, which is not
+  beside it in docs/standards (generated, not edited).
