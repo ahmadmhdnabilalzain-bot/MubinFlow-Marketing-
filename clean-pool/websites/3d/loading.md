@@ -22,3 +22,6 @@ canvas.addEventListener('webglcontextlost', () => {
 ```
 Ran with WebGL switched off: the words stayed and the poster spoke. The
 poster is a real photograph or a render of the same model, with `alt`.
+
+The poster: screenshot your own finished scene, once at each size, and
+again for Arabic, whose layout is mirrored.

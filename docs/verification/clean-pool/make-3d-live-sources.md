@@ -10,7 +10,7 @@ THREE_DIR=<that>/package node \
   docs/verification/clean-pool/make-3d-live/run.cjs <empty folder>
 ```
 `ONLY=turn,gpu` runs some. Screenshots land in the work folder. The last
-full run: 18 checks (9 at each of 1440 x 900 and 390 x 844), 0 failed.
+full run: all 10 probes at each of 1440 x 900 and 390 x 844, 0 failed.
 Chromium with SwiftShader (no graphics chip).
 
 ## Sources
@@ -60,3 +60,14 @@ lost in fog (the checks passed; only looking showed it).
 - Draco and KTX2 lantern files were sized, not loaded; KTX2 loading ran
   on the camera. `BokehPass`, `GTAOPass`, `composer.dispose()` not run.
 - No real phone or iOS Safari.
+
+## Fresh reader
+
+A sub-agent with only the two 3D pages, `how-to-build.md`,
+`how-to-move.md`, three.js and the assets built "Ghaf Terrace Lamps" (an
+invented Ras Al Khaimah business) in English and Arabic in about 11
+minutes without asking: turning, dusk to night by scroll, reduced motion,
+no-WebGL fallback; 11 calls, 37,022 triangles. Its files were scratch and
+are not kept; `seen/reader.jpg` is its screenshots (phone x 4, wide x 4).
+It found the night lamp unconvincing from the pages alone. Added since,
+run and looked at: `3d/evening.md` (`dusk.html`, `seen/dusk.jpg`).

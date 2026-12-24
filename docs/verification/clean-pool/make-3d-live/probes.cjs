@@ -90,6 +90,18 @@ module.exports = {
     return p.evaluate(() => ({ ...window.state,
       pageHeights: +(document.body.scrollHeight / innerHeight).toFixed(2) }));
   },
+  dusk: async (p, base, file) => {
+    await p.goto(`${base}dusk.html`);
+    await ready(p, 'done');
+    const out = {};
+    for (const [k, v] of [['day', 0], ['night', 1.5], ['back', 0]]) {
+      await p.evaluate((s) => scrollTo(0, s * innerHeight), v);
+      await p.waitForTimeout(1800);
+      out[k] = await p.evaluate(() => window.level);
+      if (k !== 'back') await shot(p, file, `-${k}`);
+    }
+    return { ...out, ...await p.evaluate(() => window.done()) };
+  },
   scroll: async (p, base, file) => {
     await p.goto(`${base}scroll.html`);
     await ready(p, 'done');

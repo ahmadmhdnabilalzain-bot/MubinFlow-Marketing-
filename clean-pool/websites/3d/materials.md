@@ -35,5 +35,5 @@ a real surface; it is not a drawing of a thing.
 **Leather, rubber, painted parts.** Trust the maps in the file
 (`map`, `normalMap`, `roughnessMap`); do not override roughness.
 
-**Screens and lamps.** `emissive` plus `emissiveIntensity` 1 to 2. Over
+**Screens and lamps** (a cloth shade needs more: `evening.md`). `emissive` plus `emissiveIntensity` 1 to 2. Over
 that they burn to white.

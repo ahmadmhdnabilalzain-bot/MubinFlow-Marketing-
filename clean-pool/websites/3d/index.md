@@ -15,6 +15,7 @@ phones, then only what the idea needs, then done.
 - [setup.md](setup.md): Setting three.js up with no build step (D2)
 - [camera.md](camera.md): Scene, camera, lens, framing and redraw (D3)
 - [light.md](light.md): Light: environment, key and contact shadow (D4, D5)
+- [evening.md](evening.md): A lit lamp, dusk to night by scroll (D24-D26)
 - [materials.md](materials.md): Real materials: metal, glass, liquid, cloth, lamps (D6)
 - [models.md](models.md): GLB models: loading and compression (D7)
 - [textures.md](textures.md): Textures you add to a model (D8)

@@ -18,3 +18,11 @@ function pick(e) {
 }
 ```
 Offer the same parts as real buttons: hover is not on a phone (B29).
+
+Keys, on the focused canvas (`tabindex="0"`):
+```js
+canvas.onkeydown = e => {
+  const k = { ArrowLeft: -.25, ArrowRight: .25 }[e.key];
+  if (k) { e.preventDefault(); holder.rotation.y += k; ask(); }
+};
+```

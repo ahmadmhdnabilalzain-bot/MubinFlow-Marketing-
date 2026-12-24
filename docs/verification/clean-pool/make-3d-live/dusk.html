@@ -1,0 +1,71 @@
+<!doctype html><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="brand.css"><link rel="stylesheet" href="page.css">
+<script type="importmap">{"imports":{
+"three":"./three/build/three.module.js",
+"three/addons/":"./three/examples/jsm/"}}</script>
+<style>.track{height:250vh}.track .stage{position:sticky;top:0}
+@media (prefers-reduced-motion:reduce){.track{height:auto}}</style>
+<div class="track"><section class="stage"><canvas></canvas>
+<div class="words"><h1>From dusk to night</h1></div></section></div>
+<script type="module">
+import {makeStage,light,load,frame,loop,calm,phone,token} from './kit.js';
+const c=document.querySelector('canvas'),track=document.querySelector('.track');
+const stage=makeStage(c,{fov:24}),{THREE,renderer,scene,camera}=stage;
+const key=await light(stage);
+const {holder}=await load(renderer,'lantern.glb',.6);scene.add(holder);
+// glow that is brightest near the lamp inside and fades to the ends
+function falloff(geometry){
+  const uv=geometry.attributes.uv,box=new THREE.Box2();
+  for(let i=0;i<uv.count;i++)box.expandByPoint(
+    new THREE.Vector2().fromBufferAttribute(uv,i));
+  const g=document.createElement('canvas').getContext('2d');
+  g.canvas.width=4;g.canvas.height=256;
+  const down=g.createLinearGradient(0,0,0,256);
+  [[0,'#3a2c20'],[.35,'#a8875f'],[.62,'#fff'],[1,'#5a422c']]
+    .forEach(([at,v])=>down.addColorStop(at,v));
+  g.fillStyle=down;g.fillRect(0,0,4,256);
+  const t=new THREE.CanvasTexture(g.canvas);t.colorSpace=THREE.SRGBColorSpace;
+  const size=box.getSize(new THREE.Vector2()); // stretch once over the part
+  t.repeat.set(1/size.x,1/size.y);
+  t.offset.set(-box.min.x/size.x,-box.min.y/size.y);
+  t.flipY=false;return t;}
+const lamps=[];
+holder.traverse(o=>{if(!o.isMesh)return;const m=o.material;
+  if(m.name==='LinenShade'){m.emissive.set(0xffc27a);
+    m.emissiveMap=falloff(o.geometry);m.needsUpdate=true;
+    lamps.push([m,.03,1.25]);}
+  if(m.name==='WarmCore')lamps.push([m,.04,2]);
+  if(m.name==='StatusRing'){m.emissive.set(0xffb45e);lamps.push([m,.1,.8]);}});
+// the table receives the pool of light: a ShadowMaterial cannot
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(40,40),
+  new THREE.MeshStandardMaterial({roughness:.85}));
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const spill=[[.42,.22,.36],[-.42,.22,.28],[0,.22,-.5]].map(at=>{
+  const l=new THREE.PointLight(0xffa34a,0,2.5,2);l.position.set(...at);
+  scene.add(l);return l;});
+const day=new THREE.Color(token('--brand-ground')),night=day.clone()
+  .multiplyScalar(.25),dayTable=day.clone().multiplyScalar(5),
+  nightTable=day.clone().multiplyScalar(1.6);
+scene.fog=new THREE.Fog(day.clone(),2,5);
+const mix=THREE.MathUtils.lerp;
+function time(p){const t=p*p*(3-2*p);      // eased, both ways
+  scene.background.copy(day).lerp(night,t);
+  scene.fog.color.copy(scene.background);
+  floor.material.color.copy(dayTable).lerp(nightTable,t);
+  scene.environmentIntensity=mix(.75,.2,t);key.intensity=mix(2.2,.5,t);
+  spill.forEach(l=>l.intensity=mix(0,.22,t));
+  lamps.forEach(([m,a,b])=>m.emissiveIntensity=mix(a,b,t));}
+const progress=()=>{const r=track.getBoundingClientRect();
+  return Math.min(1,Math.max(0,-r.top/(r.height-innerHeight||1)));};
+const ask=loop(stage,c,()=>{const p=calm?1:progress();time(p);
+  window.level=+p.toFixed(2);return false;},(w,h)=>{
+  const mid=new THREE.Vector3(0,.3,0);
+  frame(camera,mid,phone?.3:.38,{lift:.22});
+  const d=camera.position.distanceTo(mid);
+  scene.fog.near=d+.3;scene.fog.far=d+2.6;
+  if(phone)camera.setViewOffset(w,h,0,h*.04,w,h);
+  else camera.setViewOffset(w,h,-w*.18,0,w,h);});
+addEventListener('scroll',ask,{passive:true});
+await renderer.compileAsync(scene,camera);ask();
+window.done=()=>({calls:renderer.info.render.calls});
+</script>

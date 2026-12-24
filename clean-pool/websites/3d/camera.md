@@ -45,3 +45,15 @@ new ResizeObserver(() => {
   camera.aspect = w / h; camera.updateProjectionMatrix(); ask();
 }).observe(canvas);
 ```
+
+Radius and target that framed well (`fov` 22 to 30):
+
+| Thing, height | radius | target y |
+|---|---|---|
+| camera body .42 | .42 | .19 |
+| bottle .8 | .46 | .40 |
+| lantern .6 | .38 (phone .30) | .30 |
+
+`setViewOffset(w,h,x,y,w,h)`: x negative puts the thing right (English),
+positive left (Arabic); .14 to .2 of the width. y positive lifts it, to
+leave room for words below on a phone (`h*.04`).

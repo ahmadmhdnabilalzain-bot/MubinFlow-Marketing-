@@ -1,6 +1,13 @@
 # 3D: Post effects and what they cost
 
 ## D16. Effects after drawing, and their cost
+All four passes come from `three/addons/postprocessing/`: files
+`EffectComposer.js`, `RenderPass.js`, `UnrealBloomPass.js`,
+`OutputPass.js`.
+With `OutputPass` the background is tone mapped too, so it no longer
+matches the same colour in CSS (it went darker). Bloom also catches
+bright metal and can ring a handle with a halo; look, or leave it out.
+
 `EffectComposer` with `RenderPass`, the effect, then `OutputPass` (it
 applies tone mapping and colour; without it the picture is wrong).
 `composer.setPixelRatio` and `setSize` in the resize step.
