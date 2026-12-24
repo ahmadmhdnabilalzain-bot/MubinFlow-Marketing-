@@ -1,6 +1,6 @@
 // The camera at rest: square on, as the folio was pictured. A wide
 // window sees it whole; a phone sees one leaf and glides to the faced one.
-import { arrivalPose, type Pose, type Rect, type Surface, type Viewport }
+import { arrivalPose, FORWARD, type Pose, type Rect, type Surface, type Viewport }
   from "./pose";
 import type { View } from "./model";
 
@@ -12,14 +12,20 @@ export function restCamera(calm: boolean, view: View) {
   return (slot: Rect, window: Viewport, leaf: Surface): Pose => {
     const one = oneLeaf(window);
     const [x, y, wide, high] = view.box;
-    const goal = one ? leaf.centre[0] : x;
+    // where the faced screen rests, behind where the walk meets it
+    const home = leaf.centre.map((c, k) => c - leaf.normal[k]! * FORWARD);
+    const goal = one ? home[0]! : x;
     pan = pan === null || calm ? goal : pan + (goal - pan) * 0.09;
     // a phone sees one leaf and the edges of its neighbours
-    const w = one ? leaf.width * 1.16 : wide, h = high;
+    // the panel is nearer square than leaf.width, which is the page shape
+    const w = one ? leaf.height * 1.38 : wide;
+    const h = one ? leaf.height * 1.35 : high;
+    // a side panel stands nearer than the middle one: aim at its depth
+    const deep = one ? home[2]! : 0;
     const k = Math.min(slot.w / w, slot.h / h);
     const rect = { x: slot.x + (slot.w - w * k) / 2,
       y: slot.y + (slot.h - h * k) / 2, w: w * k, h: h * k };
-    return arrivalPose({ centre: [pan, y, 0], right: [1, 0, 0],
+    return arrivalPose({ centre: [pan, y, deep], right: [1, 0, 0],
       up: [0, 1, 0], normal: [0, 0, 1], width: w, height: h },
     rect, window, view.fov);
   };

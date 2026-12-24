@@ -13,6 +13,8 @@ export interface Surface {
 export interface Rect { x: number; y: number; w: number; h: number }
 export interface Viewport { width: number; height: number }
 export interface Pose { position: Vec3; target: Vec3; up: Vec3 }
+/** How far in front of its resting place a screen is walked into. */
+export const FORWARD = 1.42;
 
 const add = (a: Vec3, b: Vec3, k: number): Vec3 =>
   [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];

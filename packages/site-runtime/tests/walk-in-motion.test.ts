@@ -42,3 +42,24 @@ describe("a chosen outer leaf", () => {
       expect(side * (inner(leaf, side) - rest)).toBeGreaterThanOrEqual(0);
     });
 });
+
+describe("the arrival", () => {
+  const still = { facing: 1, hovered: null, travelling: null,
+    inside: false, middle: false };
+
+  it("holds the folded pose a beat, then opens within 1.2 s", () => {
+    const leaf = outer(1);
+    const move = leafMotion([leaf], false, true);
+    const run = (ms: number) => {
+      for (let t = 0; t < ms; t += 16) move(16, still);
+      return { turn: leaf.group.quaternion.angleTo(leaf.turned),
+        drop: -leaf.group.position.y };
+    };
+    const seen = run(192);
+    expect(seen.turn).toBeGreaterThan(0.5);
+    expect(seen.drop).toBeGreaterThan(0.6);
+    const open = run(1200 - 192);
+    expect(open.turn).toBeLessThan(0.03);
+    expect(Math.abs(open.drop)).toBeLessThan(0.05);
+  });
+});

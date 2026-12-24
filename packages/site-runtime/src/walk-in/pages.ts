@@ -29,6 +29,8 @@ const frame = (s: WalkInSpec, title: string, body: string): string =>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
 <style>@view-transition{navigation:auto}
+::view-transition-group(root),::view-transition-old(root),
+::view-transition-new(root){animation-duration:1ms}
 body{margin:0;background:${s.colours.ink};color:${s.colours.paper};
 font-family:system-ui,sans-serif}
 img{display:block;width:100%;aspect-ratio:16/10;max-height:62vh;

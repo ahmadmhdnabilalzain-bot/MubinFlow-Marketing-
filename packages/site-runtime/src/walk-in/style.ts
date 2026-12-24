@@ -46,6 +46,8 @@ calc(var(--u)*130)}}`;
 export function styleSheet(s: WalkInSpec): string {
   const c = s.colours;
   return `@view-transition{navigation:auto}
+::view-transition-group(root),::view-transition-old(root),
+::view-transition-new(root){animation-duration:1ms}
 ${fontFaces(s)}
 :root{--ink:${c.ink};--paper:${c.paper};--accent:${c.accent};
 --slate:${c.slate}}
@@ -118,7 +120,8 @@ ${WIDE}
 .wi-head{padding-inline:6vw}
 .wi-intro{grid-template-columns:1fr;gap:.8rem}
 .wi-lead{margin-bottom:.9rem}
-.wi-head{padding-top:3.5vh}
+.wi-head{padding-top:4.5vh}
+h1{font-size:clamp(2rem,9.4vw,3rem)}
 .wi-brand{margin-bottom:2vh}
 .wi-links{gap:.5rem;flex-wrap:nowrap;justify-content:space-between;
 font-size:clamp(.7rem,3.1vw,.9rem);white-space:nowrap}

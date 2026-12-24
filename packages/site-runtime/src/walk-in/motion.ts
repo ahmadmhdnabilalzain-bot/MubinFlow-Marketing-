@@ -16,6 +16,10 @@ export interface Attention {
 
 const FOLD = (35 * Math.PI) / 180;
 const UP = new Vector3(0, 1, 0);
+/** The folded pose is held this long, so that the opening is seen. */
+const HOLD_MS = 220;
+/** How far below a shut leaf starts, as a part of its width. */
+const RISE = 0.11;
 
 function goals(i: number, a: Attention): { lift: number; light: number } {
   // on the way in the others fall away
@@ -51,6 +55,7 @@ function pose(l: Leaf, up: number, fold: number): void {
     .add(new Vector3(side * Math.max(0, up) * l.surface.width * 0.09, 0, 0))
     .addScaledVector(new Vector3(...l.surface.normal),
       up * l.surface.width * 0.08);
+  if (side) l.group.position.y -= Math.max(0, fold) * l.surface.width * RISE;
   l.group.quaternion.setFromAxisAngle(UP, spin).multiply(l.turned);
   l.group.scale.setScalar(1 + 0.04 * Math.max(0, up));
 }
@@ -59,9 +64,10 @@ export function leafMotion(leaves: Leaf[], calm: boolean, folded: boolean) {
   const lift = leaves.map(() => 0), dim = leaves.map(() => 1);
   const through = leaves.map((l) => l.engraved ? 0 : 1);
   const fold = { x: folded && !calm ? 1 : 0, v: 0 };
+  let held = 0;
   const move = (dt: number, a: Attention): void => {
     const k = calm ? 1 : 1 - Math.exp(-dt / 140);
-    spring(fold, 0, dt);
+    if ((held += dt) > HOLD_MS) spring(fold, 0, dt);
     leaves.forEach((l, i) => {
       const goal = goals(i, a);
       lift[i]! += (goal.lift - lift[i]!) * k;

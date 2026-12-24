@@ -7,14 +7,14 @@ import {
   TextureLoader, Vector3, type Object3D, type Texture,
 } from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
-import { cropOf, type Surface } from "./pose";
+import { cropOf, FORWARD, type Surface } from "./pose";
 import type { Focus } from "./spec";
 
 /** The shape of the picture at the top of a product page. */
 export const PAGE_ASPECT = 1.6;
 
 /** How far the glass comes forward on the way in: past the hinges. */
-const CLEAR = 1.4;
+const CLEAR = FORWARD - 0.02;
 
 export interface Leaf {
   group: Object3D;

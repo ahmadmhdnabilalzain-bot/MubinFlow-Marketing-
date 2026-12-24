@@ -163,6 +163,7 @@ export async function createStage(o: StageOptions) {
     state: () => ({ inside: s.inside, frames: s.frames,
       travelling: s.trip !== null, facing: s.facing, hovered: s.hovered,
       memory: { ...b.renderer.info.memory },
+      drawn: { ...b.renderer.info.render },
       leaves: b.leaves.map((l, i) => ({ scale: l.group.scale.x,
         turn: l.group.quaternion.angleTo(l.turned),
         screen: through(i) })) }),

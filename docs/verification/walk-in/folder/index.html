@@ -3,6 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MubinFlow</title>
 <style>@view-transition{navigation:auto}
+::view-transition-group(root),::view-transition-old(root),
+::view-transition-new(root){animation-duration:1ms}
 @font-face{font-family:wi;font-weight:400;font-display:swap;
 src:url("brand/inter-400.woff2")}
 @font-face{font-family:wi;font-weight:500;font-display:swap;
@@ -110,7 +112,8 @@ calc(var(--u)*130)}}
 .wi-head{padding-inline:6vw}
 .wi-intro{grid-template-columns:1fr;gap:.8rem}
 .wi-lead{margin-bottom:.9rem}
-.wi-head{padding-top:3.5vh}
+.wi-head{padding-top:4.5vh}
+h1{font-size:clamp(2rem,9.4vw,3rem)}
 .wi-brand{margin-bottom:2vh}
 .wi-links{gap:.5rem;flex-wrap:nowrap;justify-content:space-between;
 font-size:clamp(.7rem,3.1vw,.9rem);white-space:nowrap}
