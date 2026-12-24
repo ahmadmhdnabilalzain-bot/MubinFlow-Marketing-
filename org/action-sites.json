@@ -14,6 +14,7 @@
    "picture-place",
    "picture-product"
   ],
+  "tools/lib/bed-cast-seat.mjs": ["music-sound"],
   "tools/lib/voice-cast-seat.mjs": ["voice-over"],
   "tools/lib/social-genfilm-ports.mjs": [
    "film-shot",

@@ -227,6 +227,11 @@ export async function genFilmPorts(o) {
       return castVoice({ want: wantOf(film, list), list: o.voiceList,
         pick: (rows, want) => pickVoice({ o, rows, want }) });
     },
+    /** The sound seat picks the bed from the licensed library. */
+    async castBed({ film, rows }) {
+      const { pickBed } = await import('./bed-cast-seat.mjs');
+      return pickBed({ o, film, rows });
+    },
     async speech(line) {
       const { voicePlan } = await import('./voice-cast.mjs');
       await voicePlan({ read: o.account });

@@ -1,0 +1,30 @@
+Film bed from the licensed library: live run, 24 December 2026
+Command: node --import tsx tools/genfilm-sound-proof.mjs small
+Real: ffmpeg, the beat grid, grade, loudness, captions, the prepared
+gate. Stood in: every paid door, the seat that picks the bed.
+
+error: null
+seat text: Measured by code, not seen: 4 shots. mouth against sound: pass 
+(fake door). face against the speaker picture: pass. Finish: s2 brought to 
+the first shot (colour distance 2.5 to 2.8); s3 brought to the first shot 
+(colour distance 3 to 2.6); s4 brought to the first shot (colour distance 
+2.9 to 2.6). Loudness set from -22.2 to -14.7 LUFS. Bed: "Fetch Dance" by 
+Komiku (Loyalty Freak Music) (CC0 1.0), 15 dB under the speech; the film 
+with its bed measures -18 LUFS. Effects laid: whoosh at 6.0 s, riser at 
+11.8 s, impact at 14.3 s, sting at 17.4 s. 3 of 3 cuts sit within 40 ms of 
+a beat (100 bpm). Captions burned in (en, 2 cues from 12 words). Too fast 
+to read: caption 1 (0-1.64s): 17.1 characters a second, at most 17; caption 
+2 (2.16-3.74s): 17.1 characters a second, at most 17.
+file: 
+{"duration":"18.416667","streams":[{"codec_name":"h264","width":1080,"height
+":1920,"r_frame_rate":"24/1","nb_read_frames":"442"},{"codec_name":"aac","r_
+frame_rate":"0/0","nb_read_frames":"859"}],"loud":["I: -18.0 LUFS","Peak: 
+-1.9 dBFS"]}
+
+RMS in the finished film: speech (0.2 to 3.7 s) -16.9 dB; bed alone
+(7 to 11 s) -31.8 dB.
+
+p1-licences.txt, first line:
+Music: "Fetch Dance" by Komiku (Loyalty Freak Music). CC0 1.0 (public 
+domain dedication). Source: 
+https://opengameart.org/content/poupis-incredible-adventures-full-album
