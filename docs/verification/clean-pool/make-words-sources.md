@@ -171,3 +171,129 @@ it read; not run again. Its copy, as written:
     الخطأ: يرجى إدخال رقم هاتف متحرك إماراتي، مثل 050 123 4567.
 
     بعد الإرسال: رسالتكم جاهزة في WhatsApp. يرجى الضغط على زر الإرسال هناك.
+
+## Third fresh reader, on the final text
+
+The pages changed after the second reader, so the register refused three.
+A new Sonnet 5.6 sub-agent read the sixteen pages as they are filed, with
+one invented business (a laundry in Ras Al Khaimah), also mended one weak
+line, and wrote everything without asking. No page was edited after it.
+Still open, as it reported: the rules it is sent to lie outside `words/`;
+`worked-1.md` uses the plural imperative where `arabic.md` prefers neutral
+until the client chooses; `length.md` says an error is one sentence and an
+example has two; no sample labels for a form that opens WhatsApp. Its
+copy, as written (wrapped to fit):
+
+    # English
+
+    ## First screen
+    Headline: Back tomorrow evening
+    Line: We collect your laundry from home in the morning, then wash, iron
+    and fold it, here in Ras Al Khaimah.
+    Button: Order on WhatsApp
+    Cue: Priced by item
+
+    ## Service page
+    Page title: Laundry collection in Ras Al Khaimah | [CLIENT]
+    Description: We collect your laundry from home in the morning, wash,
+    iron
+    and fold it, and return it the next evening. Order on WhatsApp.
+
+    # Collect-and-return wash
+    For homes in Ras Al Khaimah that want laundry washed, ironed and folded
+    without taking it anywhere.
+
+    ## What you get
+    - Collection from your home in the morning
+    - Washing
+    - Ironing
+    - Folding
+    - Return the next evening
+
+    ## What it costs
+    We price by item. Price list: [CLIENT]
+
+    ## Before you order
+    Areas we collect from: [CLIENT]
+    Days and times: [CLIENT]
+    What to have ready: [CLIENT]
+
+    Button: Order on WhatsApp
+    First message: Hello, I would like a laundry collection from my home in
+    [area].
+
+    ## Pickup form
+    - Your name
+    - Mobile (050 123 4567)
+    - Area, so we know where to collect
+    - Home address
+    - Collection day
+    - Note about your laundry (optional)
+
+    Button: Prepare my WhatsApp order
+    Consent: By sending this you let us contact you about this request.
+
+    Error: Enter a UAE mobile, such as 050 123 4567.
+
+    Sent: Your message is ready in WhatsApp. Press send there.
+
+    ## Mended line
+    Weak: "Elevate your wardrobe with our seamless, premium care — because
+    you
+    deserve the best."
+    Mended: Collected in the morning, washed, ironed and folded, back the
+    next
+    evening.
+
+    # العربية
+
+    ## الشاشة الأولى
+    العنوان: غسيلكم مساء الغد
+    السطر: نستلم غسيلكم من المنزل صباحًا في رأس الخيمة، ثم نغسله ونكويه
+    ونطويه.
+    الزر: الطلب عبر WhatsApp
+    المعلومة: السعر حسب القطعة
+
+    ## صفحة الخدمة
+    عنوان الصفحة: استلام الغسيل في رأس الخيمة | [CLIENT]
+    الوصف: نستلم الغسيل من المنزل صباحًا، ونغسله ونكويه ونطويه، ثم نعيده
+    مساء اليوم التالي. الطلب عبر WhatsApp.
+
+    # غسيل مع الاستلام والتوصيل
+    لمنازل رأس الخيمة: غسيل وكي وطي، من دون الحاجة إلى الخروج.
+
+    ## ما تشمله الخدمة
+    - الاستلام من المنزل صباحًا
+    - الغسيل
+    - الكي
+    - الطي
+    - الإعادة مساء اليوم التالي
+
+    ## السعر
+    حسب القطعة. قائمة الأسعار: [CLIENT]
+
+    ## قبل الطلب
+    مناطق الاستلام: [CLIENT]
+    الأيام والمواعيد: [CLIENT]
+    المطلوب تجهيزه: [CLIENT]
+
+    الزر: الطلب عبر WhatsApp
+    الرسالة الأولى: مرحبًا، أرغب في استلام الغسيل من منزلي في [المنطقة].
+
+    ## نموذج الاستلام
+    - الاسم
+    - رقم الهاتف المتحرك (050 123 4567)
+    - المنطقة، لنعرف مكان الاستلام
+    - عنوان المنزل
+    - يوم الاستلام
+    - ملاحظة عن الغسيل (اختياري)
+
+    الزر: تجهيز الطلب في WhatsApp
+    الموافقة: بإرسال هذا الطلب توافقون على تواصلنا معكم بشأنه.
+
+    الخطأ: يرجى إدخال رقم هاتف متحرك إماراتي، مثل 050 123 4567.
+
+    بعد الإرسال: رسالتكم جاهزة في WhatsApp. يرجى الضغط على زر الإرسال هناك.
+
+    ## السطر المعدّل
+    نستلم الغسيل صباحًا، ونغسله ونكويه ونطويه، ثم نعيده مساء اليوم التالي.
