@@ -5,19 +5,19 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-108 commits touched the pool's map, scope, cards or door in the last day:
+131 commits touched the pool's map, scope, cards or door in the last day:
+- The owner lifts the review hold for his own site (5bl)
 - Refreshed files
+- Bound guides by step, and cut the design and social design seats
+- The owner approves his site's brief, with one word off (5bk)
+- Send the concept step its own rules, once, under a cap
+- Two stale rows out of the lists
+- Leave the line audit's registry out of the pool, with a reason
+- Line sweep 8: seven changed files read whole, two faults mended
+- Regenerate after joining the integration branch
 - Six bare approvals and asides print no rule; check it
 - Delete the client-send path (4uf): we send no campaigns, hold no lists
 - Regenerate after removing the password run
-- Refreshed files after eight joins; handover
-- Revert "Remove the list-send classes and the approved message flow"
-- Remove the list-send classes and the approved message flow
-- A type, and refreshed files after seven joins
-- Settle client-host classes, hiring exams and the 4K still price
-- Refresh generated files
-- Handover, chat record, two types and refreshed files
-- Mend pool audit checks 3, 4 and 5
 
 Ingest journal: 4281 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
