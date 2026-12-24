@@ -1,0 +1,64 @@
+{"note": "Our work the lead or a reviewer refused for its look",
+"pieces": [
+ {
+  "id": "f01",
+  "source": [
+   "git baa7af6d74:jobs/mubinflow-ae-site/internal/held-pictures/ful",
+   "l-concept-picture/card-b-1/preview.png"],
+  "sha256": "ee3e2399afaaedf7",
+  "expect": {"C49": "letters and words wrong on the drawn screens"},
+  "doubt": ["C55", "C54", "C16", "C7", "C48", "C97", "C52"]},
+ {
+  "id": "f02",
+  "source": [
+   "git baa7af6d74:lab/w-ui-floor/judged/r7-pictures/hero/en-light-1",
+   "440-1.webp"],
+  "sha256": "103ac9f2a15f5037",
+  "expect": {
+   "C2": "centred headline, line and two buttons",
+   "C4": "pill above the headline",
+   "C58": "orbs as the picture",
+   "C3": "the split hero: words one side, boxed picture",
+   "C69": "dot grid behind both heroes"},
+  "doubt": [
+   "C110", "C108", "C40", "C43", "C83", "C21", "C111", "C112", "C48",
+   "C91", "C94", "C1", "C12", "C39", "C8", "C32", "C71"]},
+ {
+  "id": "f03",
+  "source": [
+   "git baa7af6d74:lab/w-ui-floor/judged/r7-pictures/cards-lists/en-",
+   "light-1440-1.webp"],
+  "sha256": "f85e262cd999057d",
+  "expect": {
+   "C10": "six equal cards",
+   "C66": "icons in tinted squares",
+   "C58": "orbs in the banner"},
+  "doubt": [
+   "C110", "C108", "C40", "C43", "C83", "C21", "C111", "C112", "C48",
+   "C91", "C94", "C109", "C69", "C71", "C7"]},
+ {
+  "id": "f04",
+  "source": [
+   "git baa7af6d74:lab/w-ui-floor/judged/r7-pictures/pricing/en-ligh",
+   "t-1440-1.webp"],
+  "sha256": "bef7d14212e6f8f0",
+  "expect": {
+   "C83": "price cards and a table as a library ships them",
+   "C58": "orbs in the banner"},
+  "doubt": [
+   "C110", "C108", "C40", "C43", "C21", "C111", "C112", "C48", "C91",
+   "C94", "C10", "C4", "C41", "C69", "C71", "C24", "C7", "C39"]},
+ {
+  "id": "f05",
+  "source": [
+   "git baa7af6d74:lab/w-ui-floor/judged/r7-pictures/proof/en-light-",
+   "1440-1.webp"],
+  "sha256": "c76f344cbadf562e",
+  "expect": {
+   "C86": "quote cards with round faces",
+   "C10": "three equal cards",
+   "C58": "orbs in the banner and as the faces"},
+  "doubt": [
+   "C110", "C108", "C40", "C43", "C83", "C21", "C111", "C112", "C48",
+   "C91", "C94", "C113", "C69", "C71", "C8", "C7", "C56"]}
+]}

@@ -1,0 +1,34 @@
+@font-face { font-family: "Plex Arabic"; font-weight: 400;
+  src: url("../../../../../apps/web/src/fonts/\
+ibm-plex-sans-arabic-arabic-400-normal.woff2"); }
+@font-face { font-family: "Plex Arabic"; font-weight: 600;
+  src: url("../../../../../apps/web/src/fonts/\
+ibm-plex-sans-arabic-arabic-600-normal.woff2"); }
+h1, h2, .big { text-wrap: balance; }
+body { margin: 0; background: #f3eee4; color: #1d231f;
+  font: 400 18px/1.6 Inter, "Plex Arabic", sans-serif; }
+header { display: flex; justify-content: space-between;
+  padding: 28px 6vw; font-size: 16px; }
+header a { color: inherit; margin-inline-start: 28px;
+  text-decoration: none; }
+main section { padding: 80px 6vw; }
+h1 { font-size: clamp(40px, 7vw, 104px); line-height: 1.02;
+  letter-spacing: -0.02em; margin: 0 0 32px; max-width: 14ch; }
+h2 { font-size: clamp(30px, 3.6vw, 52px); line-height: 1.1;
+  margin: 0 0 24px; max-width: 20ch; }
+p { margin: 0 0 20px; max-width: 58ch; }
+a.go { display: inline-block; background: #21352b; color: #f3eee4;
+  padding: 14px 28px; text-decoration: none; margin-top: 12px; }
+.dark { background: #1d231f; color: #efe8da; }
+.tint { background: #e7decd; }
+.off { margin-inline-start: 34%; }
+.list { max-width: 760px; }
+.list div { display: flex; justify-content: space-between;
+  padding: 18px 0; border-bottom: 1px solid #c9bfa9; }
+.big { font-size: clamp(30px, 4vw, 60px); line-height: 1.2;
+  max-width: 22ch; }
+footer { padding: 40px 6vw; font-size: 15px; }
+@media (max-width: 700px) {
+  .off { margin-inline-start: 0; }
+  header a { margin-inline-start: 14px; }
+}

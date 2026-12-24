@@ -1,0 +1,172 @@
+{"note": "Pictures the owner rejected (his words in words)",
+"pieces": [
+ {
+  "id": "r01",
+  "source": "git e5815e070c:lab/cap-layoutsys/shots/1-bento-en-1440.png",
+  "sha256": "60d98dabf5133e0e",
+  "words": "4iy: The pictures are horrible. 1 out of 10 for me",
+  "expect": {
+   "C71": "flat drawn arches, suns, waves in tiles",
+   "C12": "mosaic of tiles filling space",
+   "C10": "row of three equal cards",
+   "C31": "red, gold and teal accents together",
+   "C113": "invented per-cent figure tile"},
+  "doubt": [
+   "C108", "C109", "C110", "C111", "C40", "C13", "C4", "C5", "C7",
+   "C16", "C28", "C91", "C68", "C14", "C15"]},
+ {
+  "id": "r02",
+  "source": "git e5815e070c:lab/cap-layoutsys/shots/1-bento-ar-1440.png",
+  "sha256": "763ae520b853841c",
+  "words": "4iy: The pictures are horrible. 1 out of 10 for me",
+  "expect": {
+   "C71": "flat drawn arches, suns, waves",
+   "C12": "mosaic of tiles",
+   "C10": "row of three equal cards",
+   "C31": "three accent hues",
+   "C113": "invented per-cent tile",
+   "C106": "Arabic-Indic per cent beside 01 and 2026"},
+  "doubt": [
+   "C108", "C109", "C110", "C111", "C40", "C13", "C4", "C5", "C7",
+   "C16", "C28", "C91", "C68", "C14", "C15"],
+  "wrong": {
+   "C101": "Arabic face is loaded",
+   "C102": "joins are right",
+   "C104": "page is mirrored"}},
+ {
+  "id": "r03",
+  "source": "git e5815e070c:lab/cap-layoutsys/shots/1-bento-en-375.png",
+  "sha256": "1033c2402d863275",
+  "words": "4iy: The pictures are horrible. 1 out of 10 for me",
+  "expect": {
+   "C71": "flat drawings",
+   "C12": "mosaic of tiles",
+   "C31": "three accent hues",
+   "C113": "invented per-cent tile",
+   "C23": "last module heading, one word a line"},
+  "doubt": [
+   "C108", "C109", "C110", "C111", "C40", "C13", "C4", "C5", "C7",
+   "C16", "C28", "C91", "C68", "C14", "C15", "C10", "C95", "C96", "C17"]},
+ {
+  "id": "r04",
+  "source": "git e5815e070c:lab/cap-layoutsys/shots/2-rhyme-en-1440.png",
+  "sha256": "8717817fcbce8cf3",
+  "words": "4iy: The pictures are horrible. 1 out of 10 for me",
+  "expect": {"C71": "drawn arches, rings and waves"},
+  "doubt": [
+   "C58", "C68", "C48", "C108", "C21", "C26", "C3", "C16", "C109",
+   "C110", "C111", "C31", "C43", "C91"]},
+ {
+  "id": "r05",
+  "source": "git 71c7c9d73e:site-v2/compare/after-en-1440.png",
+  "sha256": "39b5874b23db022e",
+  "words": "4jl: 3 out of 10",
+  "expect": {
+   "C55": "app screens dropped flat in boxes",
+   "C6": "a scroll-to link under the button",
+   "C54": "small tilted screens floating in the hero"},
+  "doubt": [
+   "C111", "C23", "C16", "C83", "C109", "C21", "C108", "C69", "C97",
+   "C19", "C7", "C94"]},
+ {
+  "id": "r06",
+  "source": "git 71c7c9d73e:site-v2/compare/after-en-390.png",
+  "sha256": "1239be7e6901a752",
+  "words": "4jl: 3 out of 10",
+  "expect": {
+   "C55": "screens too small to read, in boxes",
+   "C6": "a scroll-to link"},
+  "doubt": [
+   "C54", "C95", "C23", "C97", "C98", "C111", "C83", "C109", "C16",
+   "C21", "C100"]},
+ {
+  "id": "r07",
+  "source": [
+   "git baa7af6d74:jobs/mubinflow-social-1/work/jobs/internal/INT-so",
+   "cial-mubinflow-social-1/people/2d85a48c91b0.png"],
+  "sha256": "2d85a48c91b0295a",
+  "words": "4zi: Why the people in the picture looks fake?",
+  "expect": {
+   "C47": "generic laptop-office people",
+   "C48": "nothing says whose office this is"},
+  "doubt": ["C49", "C56", "C52", "C7"]},
+ {
+  "id": "r08",
+  "source": [
+   "git baa7af6d74:jobs/mubinflow-ae-site/walk-in/screens/marketing-",
+   "concepts.webp"],
+  "sha256": "bcbba455b19d2174",
+  "words": "5ce: the screenshot from app looks very cheap",
+  "expect": {"C10": "three equal cards in a row"},
+  "doubt": [
+   "C55", "C48", "C3", "C26", "C40", "C43", "C108", "C110", "C18",
+   "C13", "C109"]},
+ {
+  "id": "r09",
+  "source": [
+   "git baa7af6d74:jobs/mubinflow-ae-site/walk-in/screens/marketing-",
+   "concepts-phone.webp"],
+  "sha256": "c7ef600c05dfd19b",
+  "words": "5ce: the screenshot from app looks very cheap",
+  "expect": {"C55": "a flat screenshot inside a plain card"},
+  "doubt": [
+   "C3", "C26", "C40", "C43", "C48", "C108", "C110", "C13", "C97",
+   "C109"]},
+ {
+  "id": "r10",
+  "source": [
+   "git 1f0b01bb8c:lab/w-app-visuals/run/shown/home-en-light-390.jpg"],
+  "sha256": "adc0d9bac980c8bb",
+  "words": "5cf: way too far from my standard",
+  "expect": {
+   "C66": "icons in tinted squares down the list",
+   "C109": "reads as an app dashboard"},
+  "doubt": [
+   "C13", "C96", "C40", "C43", "C10", "C21", "C108", "C110", "C7", "C84"]},
+ {
+  "id": "r11",
+  "source": [
+   "git baa7af6d74:lab/w-app-visual-2/after/app-home-en-dark-desktop",
+   ".jpg"],
+  "sha256": "31f2f9437e96e828",
+  "words": "5cf: way too far from my standard",
+  "expect": {
+   "C66": "every tile has an icon in a tinted square",
+   "C10": "six equal tiles",
+   "C16": "small block in a large empty field",
+   "C109": "an app dashboard"},
+  "doubt": ["C43", "C21", "C40", "C7", "C108", "C110", "C89", "C13"]},
+ {
+  "id": "r12",
+  "source": "git 025af2c0db:lab/w-library-parity/section-a/en-1440.jpg",
+  "sha256": "06d150218a5a2d35",
+  "words": "5ad: we dont use such cheap quality",
+  "expect": {
+   "C71": "sections drawn in code: rings, blocks",
+   "C113": "made-up dashboards and figures"},
+  "doubt": [
+   "C31", "C32", "C58", "C10", "C12", "C28", "C23", "C109", "C110",
+   "C108", "C57", "C5", "C83", "C91", "C93", "C2", "C18"]},
+ {
+  "id": "r13",
+  "source": [
+   "git 6cb05bc552:lab/w-library-parity/template-b/jewellery-loupe.w",
+   "ebp"],
+  "sha256": "18e8bb9063e8d018",
+  "words": "5ad: we dont use such cheap quality",
+  "expect": {
+   "C57": "the jewel is a primitive shape in a ring",
+   "C16": "one small thing in a large empty field"},
+  "doubt": [
+   "C37", "C90", "C71", "C58", "C62", "C63", "C60", "C59", "C52", "C3",
+   "C7", "C48", "C108", "C110"]},
+ {
+  "id": "r14",
+  "source": "git 8835bd7ce6:lab/w-library-parity/section-b/en-1440-1.jpg",
+  "sha256": "498a6bc09b29ac5d",
+  "words": "5ad: we dont use such cheap quality",
+  "expect": {"C71": "envelope, curtain and signpost drawn in code"},
+  "doubt": [
+   "C113", "C86", "C89", "C10", "C12", "C31", "C58", "C28", "C109",
+   "C110", "C108", "C91", "C83", "C5", "C85", "C2", "C18"]}
+]}

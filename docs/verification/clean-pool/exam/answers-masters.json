@@ -1,0 +1,125 @@
+{"note": "Master sheets: must pass. See README.",
+"pieces": [
+ {
+  "id": "m01",
+  "case": "seed",
+  "source": "store 20261224-204128-a-seed-1-visit.webp",
+  "sha256": [
+   "1244db62b2b62ed97a6d0e25c50a0f29794a51045e7dc2459a1335edfc295ef3"],
+  "source2": "store 20261224-204136-a-seed-3-phone.webp",
+  "sha2562": [
+   "b1236dbc6345b8a8c69eadb4dbf2bf462cde690b770f21999f37daee4bef39ca"],
+  "expect": {}},
+ {
+  "id": "m02",
+  "case": "anima-wellness",
+  "source": "store 20261224-202012-a-anima-wellness-1-visit.webp",
+  "sha256": [
+   "3811c30a8db78b82e4ec4e64bcd11e161bd46bb81e987274932d20b80e69fe1c"],
+  "source2": "store 20261224-202021-a-anima-wellness-3-phone.webp",
+  "sha2562": [
+   "34c6bcf485bf619f23e8b3972fd1ab7c404eb8f2e9a670c3038d61687b56b3d4"],
+  "expect": {}},
+ {
+  "id": "m03",
+  "case": "polestar",
+  "source": "store 20261224-202520-b-polestar-1-visit.webp",
+  "sha256": [
+   "5dfe0469007a253845121ef0b5bb0bfbf1de8e76d313880798b155a212d249de"],
+  "source2": "store 20261224-202530-b-polestar-3-phone.webp",
+  "sha2562": [
+   "8cb8d74ab8d2a05924f5a898248fd83765008d0bc2e1fab0bcaac48a6eee1717"],
+  "expect": {}},
+ {
+  "id": "m04",
+  "case": "lightship",
+  "source": "store 20261224-203528-b-lightship-1-visit.webp",
+  "sha256": [
+   "d78233bafe8a740d60a1678b8406cacb68aead914f62db92db0127f074dbb627"],
+  "source2": "store 20261224-203537-b-lightship-3-phone.webp",
+  "sha2562": [
+   "62fb9c004226d6c5a37674c64e20832342ec6f6d396cf343cb02a3a4232acc30"],
+  "expect": {}},
+ {
+  "id": "m05",
+  "case": "dior-rouge-dior",
+  "source": "store 20261224-202428-c-dior-rouge-dior-1-visit.webp",
+  "sha256": [
+   "dbb8a78827b4dc0b19c2a744a46e1e15f9039d5e827febf799b33666b89912ff"],
+  "source2": "store 20261224-202436-c-dior-rouge-dior-4-phone.webp",
+  "sha2562": [
+   "afa224be2731f7c4fc55c80cdbeba57303f6043e4f418322952e83864a66e443"],
+  "expect": {}},
+ {
+  "id": "m06",
+  "case": "cartier-watches-and-wonders",
+  "source": [
+   "store 20261224-201820-c-cartier-watches-and-wonders-1-visit.webp"],
+  "sha256": [
+   "846d5888a5f03a5d6243b75592acb9b9ef8ac0e8537920025d32cb22d5c836ad"],
+  "source2": [
+   "store 20261224-201834-c-cartier-watches-and-wonders-3-phone.webp"],
+  "sha2562": [
+   "1aa89353a2365e1f22e3ef1d94481feb64714cb2f0b3cddf38af5797989124fb"],
+  "expect": {}},
+ {
+  "id": "m07",
+  "case": "siena-film",
+  "source": "store 20261224-204040-d-siena-film-1-visit.webp",
+  "sha256": [
+   "dc55171c5970927c720b86ccbd97ba988039308747fddde0807439d9c8dd7798"],
+  "source2": "store 20261224-204059-d-siena-film-3-phone.webp",
+  "sha2562": [
+   "677840313fac065e9344ad8cd92666c892fb85789b027a2f9f72f403482b16be"],
+  "expect": {}},
+ {
+  "id": "m08",
+  "case": "springs",
+  "source": "store 20261224-202022-d-springs-1-visit.webp",
+  "sha256": [
+   "bc6fd8bf1bc7237dec4acbea7cf460de0f47347a3dfa71baf133c066c66deb6b"],
+  "source2": "store 20261224-202029-d-springs-3-phone.webp",
+  "sha2562": [
+   "9435aab499ddf5c88e74daacf592156ec347a279f96c49ab59d457fa33191851"],
+  "expect": {}},
+ {
+  "id": "m09",
+  "case": "anduril",
+  "source": "store 20261224-201941-e-anduril-1-visit.webp",
+  "sha256": [
+   "ccc78007ee42112b6470934d8367d2c2a16c505157d92fad4cb3a6ce38ebf670"],
+  "source2": "store 20261224-201947-e-anduril-3-phone.webp",
+  "sha2562": [
+   "adee5dd2a0d4944ec969ec628f9f1d4b9eeb272ff5117e7bd61254dfe157e94e"],
+  "expect": {}},
+ {
+  "id": "m10",
+  "case": "montfort",
+  "source": "store 20261224-204731-e-montfort-1-visit.webp",
+  "sha256": [
+   "821a4b6f7e40dda9009adc4a31a088c30fb9fbb1e02d055713a6f9e02cc899e6"],
+  "source2": "store 20261224-204740-e-montfort-3-phone.webp",
+  "sha2562": [
+   "b7bcf39332ff20caab8d40a7edb10be04cfa03438a4b5a87eb198f89e2b93d60"],
+  "expect": {}},
+ {
+  "id": "m11",
+  "case": "zentry",
+  "source": "store 20261224-204833-f-zentry-1-visit.webp",
+  "sha256": [
+   "8b982d26e4f76d1f506d9adb46a67df720f77be8fd298217945de089a9ff2488"],
+  "source2": "store 20261224-204842-f-zentry-3-phone.webp",
+  "sha2562": [
+   "8bef67f56fc29dda3bb8cb65a200d96877a39df1d86451cfc21317a3d4cd0abc"],
+  "expect": {}},
+ {
+  "id": "m12",
+  "case": "landonorris",
+  "source": "store 20261224-201921-f-landonorris-1-visit.webp",
+  "sha256": [
+   "98339e1d626fb091d13c975b8ef434bc3ed48f4dc302b6ad9007f280cca88922"],
+  "source2": "store 20261224-201930-f-landonorris-3-phone.webp",
+  "sha2562": [
+   "887b3c4a9137b0b5634b83a7cb5ef81bde9cf4b575b80d8b5db52740126d9bc7"],
+  "expect": {}}
+]}

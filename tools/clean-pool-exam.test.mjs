@@ -1,0 +1,78 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { test } from 'node:test';
+import { bToC, EXAM, loadPieces, mark, masterAllow, namedIn, notOurs,
+  runCode, totals } from './clean-pool-exam.mjs';
+
+const pieces = loadPieces();
+const piece = (id) => pieces.find((p) => p.id === id);
+
+test('every piece has a known group, a source and real C ids', () => {
+  assert.equal(pieces.length, 43);
+  assert.equal(new Set(pieces.map((p) => p.id)).size, pieces.length);
+  for (const p of pieces) {
+    assert.ok(p.source, p.id);
+    for (const id of [...Object.keys(p.expect), ...(p.doubt ?? [])]) {
+      assert.match(id, /^C([1-9]|[1-9]\d|10\d|11[0-3])$/, `${p.id} ${id}`);
+    }
+    const both = (p.doubt ?? []).filter((id) => id in p.expect);
+    assert.deepEqual(both, [], `${p.id}: counted and doubtful`);
+  }
+});
+
+test('masters must pass; every other bad piece must stop', () => {
+  for (const p of pieces) {
+    const pass = p.group === 'masters' || /^g\d/.test(p.id);
+    assert.equal(Object.keys(p.expect).length === 0, pass, p.id);
+  }
+});
+
+test('every page piece is on disk', () => {
+  const pages = pieces.filter((p) => p.source.startsWith('page '));
+  assert.equal(pages.length, 12);
+  for (const p of pages) {
+    assert.ok(fs.existsSync(path.join(EXAM, p.source.slice(5))), p.source);
+  }
+});
+
+test('caught, missed, eye only, passed and wrongly stopped', () => {
+  const tags = { C14: 'eye', C15: 'eye', C21: 'code' };
+  assert.equal(mark(piece('h1'), ['C21']).verdict, 'caught');
+  assert.equal(mark(piece('h1'), []).verdict, 'missed');
+  assert.equal(mark(piece('h5'), [], { tags }).verdict, 'eye only');
+  assert.equal(mark(piece('g01'), ['C7']).verdict, 'passed');
+  const bad = mark(piece('g01'), ['C10', 'C10']);
+  assert.deepEqual([bad.verdict, bad.wrong], ['wrongly stopped', ['C10']]);
+  assert.equal(totals([bad]).wrongLines, 1);
+});
+
+test('a master is allowed only what its case page refuses', () => {
+  const map = bToC([{ id: 'C21', text: 'x [code] (B11)' },
+    { id: 'C10', text: 'x [code] (B3)' }]);
+  const md = '# x\n\nTake:\n- y (B3)\n\nNot ours:\n- faint text (B11).\n';
+  assert.deepEqual(notOurs(md), ['B11']);
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'exam-'));
+  fs.writeFileSync(path.join(dir, 'seed.md'), md);
+  const allow = masterAllow({ case: 'seed' }, dir, map);
+  fs.rmSync(dir, { recursive: true, force: true });
+  const m = { id: 'm01', expect: {} };
+  assert.equal(mark(m, ['C21'], { allow }).verdict, 'passed');
+  assert.equal(mark(m, ['C10'], { allow }).verdict, 'wrongly stopped');
+});
+
+test('the block is given the pages and its words are read', async () => {
+  assert.deepEqual(namedIn(['cheap look C2 at 1440 px: a; instead b',
+    'cheap look C2 at 390 px: a; instead b']), ['C2']);
+  const seen = [];
+  const look = async (f) => {
+    seen.push(path.basename(f));
+    return f.endsWith('hard-1.html')
+      ? ['cheap look C21 at 390 px: p; instead q'] : [];
+  };
+  const marks = await runCode(pieces, look, {});
+  assert.equal(seen.length, 12);
+  assert.equal(marks.find((m) => m.id === 'h1').verdict, 'caught');
+  assert.equal(marks.find((m) => m.id === 'g01').verdict, 'passed');
+});

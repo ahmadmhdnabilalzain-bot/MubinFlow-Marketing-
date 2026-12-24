@@ -1,0 +1,26 @@
+# The exam of the cheap-look block (LEDGER 5co)
+
+Set by a worker who did not build the block. Answers written before any
+run, from each picture seen at full size. The block's builder is not to
+read this folder.
+
+43 pieces: 14 pictures the owner rejected (`answers-rejected.json`, his
+words beside each), 5 refused by the lead or a reviewer
+(`answers-refused.json`), 12 master sheets that must pass
+(`answers-masters.json`), 12 pages written by hand (`pages/`,
+`answers-pages.json`): 4 that must pass, 5 with one or two faults, a
+squeezed phone page, a wrong Arabic page and a theme-shop page.
+
+- `expect`: lines broken, and where. `doubt`: never counted. Any other
+  line named is wrong; `wrong` notes traps.
+- A master may be named only for the lines its own case page lists as
+  "Not ours" (read at run time, B number to C line), plus the sheet's own
+  layout lines. No list of a site's faults is copied here.
+- Master sheets are not in git: fetch with
+  `node tools/clean-pool-pictures.mjs fetch <site> --lane exam`.
+  Only the visit and phone sheets were seen and are to be given.
+- Run the code half (free): `node tools/clean-pool-exam.mjs --block <tree
+  of the block's branch>`. An [eye] line is not missed by it.
+- Mark an eye reviewer's answers: add `--named answers.json`, shaped
+  `{"r01": ["C71"]}`, and `--cases` for the case pages. The runner calls
+  no model.

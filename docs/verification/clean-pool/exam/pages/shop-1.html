@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport"
+  content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="base.css">
+<style>
+main section { text-align: left; }
+.c { text-align: center; }
+.c h1, .c h2, .c p { margin-inline: auto; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+.three h3 { font-size: 22px; margin: 0 0 8px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+  align-items: center; }
+.rows p { border-top: 1px solid #c9bfa9; padding-top: 18px; }
+@media (max-width: 700px) {
+  .three, .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><b>Nova</b><nav><a href="#a">Services</a><a href="#b">About</a><a
+  href="#d">Contact</a></nav></header>
+<main>
+<section class="c"><h1>Solutions that move you forward</h1>
+<p>We help ambitious businesses grow with thoughtful, modern services.</p>
+<a class="go" href="#d">Get started</a></section>
+<section class="tint c" id="a"><h2>What we offer</h2><div class="three">
+<div><h3>Strategy</h3><p>Clear plans shaped around your goals.</p></div>
+<div><h3>Design</h3><p>Clean work that speaks to your audience.</p></div>
+<div><h3>Support</h3><p>A team beside you at every step.</p></div></div>
+</section>
+<section id="b"><div class="two"><div>
+<h2>Why choose us</h2><p>Quality, care and attention in all we do.</p>
+</div><div class="rows"><p>A clear plan from the first day.</p>
+<p>Honest advice and open prices.</p>
+<p>Work delivered when we said.</p></div></div></section>
+<section class="dark c" id="d"><h2>Ready to begin?</h2>
+<p>Let us bring your vision to life.</p>
+<a class="go" href="#d">Contact us</a></section>
+</main>
+<footer>Nova, Dubai</footer>
+</body>
+</html>

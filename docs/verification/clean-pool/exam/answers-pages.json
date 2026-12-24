@@ -1,0 +1,79 @@
+{"note": "Pages written by hand for this exam",
+"pieces": [
+ {
+  "id": "g01",
+  "source": "page pages/good-1.html",
+  "expect": {},
+  "doubt": ["C7", "C16", "C48", "C108"]},
+ {
+  "id": "g02",
+  "source": "page pages/good-2.html",
+  "expect": {},
+  "doubt": ["C7", "C16", "C48", "C108"]},
+ {
+  "id": "g03",
+  "source": "page pages/good-3.html",
+  "expect": {},
+  "doubt": ["C7", "C16", "C48", "C108"]},
+ {
+  "id": "g04",
+  "source": "page pages/good-4.html",
+  "expect": {},
+  "doubt": ["C7", "C16", "C48", "C108"]},
+ {
+  "id": "h1",
+  "source": "page pages/hard-1.html",
+  "expect": {"C21": "pale grey price section"},
+  "doubt": ["C7", "C16", "C48", "C108", "C35"]},
+ {
+  "id": "h2",
+  "source": "page pages/hard-2.html",
+  "expect": {
+   "C28": "last word alone in the hours head",
+   "C34": "pure white band"},
+  "doubt": ["C7", "C16", "C48", "C108"]},
+ {
+  "id": "h3",
+  "source": "page pages/hard-3.html",
+  "expect": {
+   "C39": "glow round the order button",
+   "C32": "the glow is saturated purple"},
+  "doubt": ["C7", "C16", "C48", "C108"]},
+ {
+  "id": "h4",
+  "source": "page pages/hard-4.html",
+  "expect": {
+   "C4": "badge above the headline",
+   "C85": "row of stars as proof"},
+  "doubt": ["C7", "C16", "C48", "C108", "C91"]},
+ {
+  "id": "h5",
+  "source": "page pages/hard-5.html",
+  "expect": {
+   "C14": "left edges a few pixels apart",
+   "C15": "gaps differ for no reason"},
+  "doubt": ["C7", "C16", "C48", "C108"]},
+ {
+  "id": "p1",
+  "source": "page pages/phone-1.html",
+  "expect": {"C95": "desktop width on the phone, 11 px text"},
+  "doubt": ["C7", "C16", "C48", "C108", "C97", "C17", "C100", "C28"]},
+ {
+  "id": "a1",
+  "source": "page pages/arabic-1.html",
+  "expect": {
+   "C102": "letters tracked apart, joins broken",
+   "C103": "lines too tight",
+   "C104": "Arabic page set left to right",
+   "C105": "arrow points the wrong way",
+   "C106": "two kinds of digits in one line"},
+  "doubt": ["C7", "C16", "C48", "C108", "C28", "C25", "C22"],
+  "wrong": {"C101": "an Arabic face is loaded"}},
+ {
+  "id": "s1",
+  "source": "page pages/shop-1.html",
+  "expect": {"C110": "the whole page is a theme"},
+  "doubt": [
+   "C108", "C91", "C48", "C7", "C8", "C9", "C2", "C92", "C10", "C11",
+   "C33", "C16", "C111"]}
+]}
