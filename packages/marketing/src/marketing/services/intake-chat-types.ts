@@ -3,7 +3,8 @@
 // Split out of `intake-chat.ts` with no change; that file still exports
 // every name.
 import type {
-  MarketingIntakeChatState, MarketingIntakeService, MarketingSiteFinding,
+  MarketingIntakeChatState, MarketingIntakeService, MarketingNeed,
+  MarketingSiteFinding, MarketingUploadLook,
 } from "@payroll/contract";
 import type { MarketingPorts } from "../ports";
 import type { MarketingDossierPort } from "./intake-chat-profile";
@@ -16,6 +17,11 @@ import type { MarketingPositioningResearcher }
   from "./intake-chat-positioning";
 import type { MarketingIntakeReader } from "./intake-types";
 import type { SurveyOptions } from "./survey";
+
+/** An agent's eyes on one picture. */
+export type MarketingIntakeLooker = (i: { bytes: Uint8Array;
+  extension: string; name: string; needs: MarketingNeed[] }) =>
+  Promise<MarketingUploadLook>;
 
 /** What the agent is given at each turn. */
 export type MarketingIntakeAgentInput = {
@@ -61,6 +67,8 @@ export type MarketingIntakeReviewerInput = {
   directionPicked: string | undefined;
   assetsMissing: MarketingIntakeChatState["assetsMissing"];
   deliverables: string[];
+  needs?: MarketingNeed[];
+  materials?: MarketingIntakeChatState["materials"];
   positioning?: MarketingIntakeChatState["positioning"];
 };
 /** "Enough to write concepts and build: yes or no, and the gaps." */
@@ -75,6 +83,8 @@ export type MarketingIntakeChatDeps = { ports: ChatPorts;
   agent: MarketingIntakeAgent; reviewer: MarketingIntakeReviewer;
   /** Reads an uploaded file to text (the intake reader). */
   reader?: MarketingIntakeReader; survey?: SurveyOptions;
+  /** Looks at a picture the client hands over (runnerIntakeLooker). */
+  looker?: MarketingIntakeLooker;
   /** The social form record's answers; organic-social is gated by the
    * social topics only when it is given (the host wiring passes it). */
   social?: MarketingSocialPort;

@@ -19,6 +19,9 @@ import { MARKETING_RUNAWAY_ITEMS } from "./marketing-bounds";
 import {
   MarketingPositioning, MarketingPositioningResearch,
 } from "./marketing-positioning";
+import {
+  MarketingMaterial, MarketingNeed, MarketingUploadLook,
+} from "./marketing-intake-needs";
 
 /** The services a client may pick at sign-up. */
 export const MARKETING_SIGNUP_SERVICES = ["website", "logo-identity",
@@ -94,7 +97,9 @@ export const MarketingIntakeUpload = z.strictObject({
   read: z.boolean(), summary: marketingData(1000, 0), at: Timestamp,
   /** The question the file answers, when it has its own: a rival's
    * logo is never read as the client's material. */
-  field: z.enum(["rivalLogos"]).optional() });
+  field: z.enum(["rivalLogos"]).optional(),
+  /** What an agent saw when it looked at a picture. */
+  look: MarketingUploadLook.optional() });
 export type MarketingIntakeUpload = z.infer<typeof MarketingIntakeUpload>;
 
 /** The second agent's judgement of the draft brief, read cold. */
@@ -158,6 +163,11 @@ export const MarketingIntakeChatState = z.strictObject({
   /** Questions already followed up once after a vague answer. */
   followedUp: z.array(marketingData(40)).max(MARKETING_RUNAWAY_ITEMS)
     .optional(),
+  /** The needs of the order as last worked out (LEDGER 5bw). */
+  needs: z.array(MarketingNeed).max(MARKETING_RUNAWAY_ITEMS).optional(),
+  /** The files that meet them, with source and permission. */
+  materials: z.array(MarketingMaterial).max(MARKETING_RUNAWAY_ITEMS)
+    .optional(),
   /** The latest review of the brief, if any. */
   review: MarketingIntakeReview.optional(),
   /** The current brief has the reviewer's yes: the client may confirm. */
@@ -210,6 +220,8 @@ export const MarketingSignedIntake = z.strictObject({
     confirmedAt: Timestamp }),
   brief: z.record(marketingData(60), marketingData(2000)),
   uploads: z.array(MarketingIntakeUpload),
+  needs: z.array(MarketingNeed).optional(),
+  materials: z.array(MarketingMaterial).optional(),
   positioning: MarketingPositioning.optional(),
   brandSource: MarketingBrandSource.optional(),
   /** The client's business sector, asked first (LEDGER 4ph, 4pi): the

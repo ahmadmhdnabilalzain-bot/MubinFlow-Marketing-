@@ -54,6 +54,8 @@ MarketingIntakeReviewerInput {
     benchmarks: st.benchmarks, directionPicked: st.directionPicked,
     assetsMissing: st.assetsMissing,
     deliverables: st.deliverables?.list ?? [],
+    ...(st.needs ? { needs: st.needs } : {}),
+    ...(st.materials ? { materials: st.materials } : {}),
     positioning: st.positioning,
     floor: Object.fromEntries(Object.entries(st.floor).map(([k, v]) =>
       [k, v.value])), brief: st.brief, study: st.study,

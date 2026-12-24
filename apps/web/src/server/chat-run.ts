@@ -46,6 +46,8 @@ export const noChatReviewer: MarketingIntakeReviewer = async () => {
 /** Who holds a chat: the agent, the reviewer, the file reader. */
 export type ChatPeople = { agent: MarketingIntakeAgent;
   reviewer: MarketingIntakeReviewer; reader?: MarketingIntakeReader;
+  /** Looks at the pictures a client hands over. */
+  looker?: NonNullable<MarketingIntakeChatDeps["looker"]>;
   /** The service's records: the search order is filed here. */
   records?: ServiceRecords;
   /** The social form record's answers (the content order's chat is

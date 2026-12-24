@@ -166,6 +166,7 @@ export * from "./marketing-host-access";
 export * from "./marketing-host-grant";
 export * from "./marketing-id";
 export * from "./marketing-intake-chat";
+export * from "./marketing-intake-needs";
 export * from "./marketing-intake-stages";
 export * from "./marketing-knowledge";
 export * from "./marketing-landing-concepts";

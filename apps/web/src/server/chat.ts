@@ -35,8 +35,9 @@ async function people(): Promise<Partial<ChatPeople>> {
   if (!model) return {};
   const m = await loadServer<typeof import("./chat-people")>(
     "chat-people.ts");
-  const { agent, reviewer, reader } = m.runnerChatPeople(model);
-  return (slot.__mubinChat = { agent, reviewer, reader });
+  const { agent, reviewer, reader, looker } =
+    m.runnerChatPeople(model);
+  return (slot.__mubinChat = { agent, reviewer, reader, looker });
 }
 
 /** The service's records: the host's database on the production host,
@@ -82,6 +83,7 @@ export async function runChat(a: ChatAct) {
       return chatAct(k.ports, { profile: profile.port, agent: p.agent
         ?? noChatAgent, reviewer: p.reviewer ?? noChatReviewer,
       ...(p.reader ? { reader: p.reader } : {}),
+      ...(p.looker ? { looker: p.looker } : {}),
       ...(social ? { social } : {}),
       records: await records() }, a);
     });
