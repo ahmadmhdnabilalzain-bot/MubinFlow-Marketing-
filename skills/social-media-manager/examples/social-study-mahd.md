@@ -2,7 +2,8 @@
 
 Invented client. Beds, cots and changing units sold online in the UAE.
 Plan: the 30-piece package, planned once (the
-16-piece package is its subset). The client asked for Arabic. Read on 2026-12-11.
+16-piece package is its subset). The client asked for Arabic. Read on
+2026-12-11.
 
 ## The five rivals (from the stored list of the category)
 

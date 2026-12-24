@@ -45,7 +45,8 @@ master is 9:16. The same cut goes to Instagram Reels, TikTok and
 Facebook Reels at 9:16, to YouTube Shorts, and as a cropped 4:5 feed
 version where the picture allows. The caption keeps one message in
 English (Arabic too only if the brief asks); the Instagram tag set is
-five tags, the other platforms take fewer. Cover frames are set so the Instagram grid
+five tags, the other platforms take fewer. Cover frames are set so the
+Instagram grid
 square reads. One video, one idea, one calendar id, one log line per
 platform.
 

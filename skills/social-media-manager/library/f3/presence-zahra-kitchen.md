@@ -4,6 +4,10 @@ Fictional client. Follows the
 [build-platform-presence playbook](build-platform-presence.md).
 Dated 2027-03-01. Every figure is invented for the example.
 
+**Advice only: not a service we sell.** Group moderation is the client's; where
+the plan below names the agency's manager as moderator, read a person
+of the client.
+
 ## Brief
 
 Zahra Kitchen is a home-cooking brand in Sharjah selling weekly

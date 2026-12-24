@@ -25,7 +25,8 @@
 - Package: 16 pieces (the rows below are an extract); each piece goes
   to every ticked platform.
 - Platforms and cadence: Instagram and TikTok, the same 4 pieces a
-  week, plus daily Instagram stories; reels 19:30 and carousels 12:30, moving to 21:30 and 20:30
+  week, plus daily Instagram stories; reels 19:30 and carousels 12:30, moving
+  to 21:30 and 20:30
   from 8 Feb [judgment]; WhatsApp
   Channel, 1 post a week at 12:30. Gulf Standard Time.
 - Pillar mix target: brewing craft 45%, the roastery 30%,

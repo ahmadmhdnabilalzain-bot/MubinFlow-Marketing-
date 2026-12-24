@@ -69,7 +69,7 @@ seconds, then fit the seconds.
 ## Music and pace
 
 Cut on the beat of the track for A and D; let a voice-over lead for B
-and C and keep the music 12 to 15 dB below it. [judgment] Rights
+and C and keep the music 12 to 18 dB below it. [judgment] Rights
 follow [sonic branding](../../frameworks/sonic-branding.md).
 
 ## Diagnosing a clip

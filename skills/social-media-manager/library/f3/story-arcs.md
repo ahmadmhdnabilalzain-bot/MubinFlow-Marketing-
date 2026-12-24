@@ -63,7 +63,8 @@ file shapes what follows them. Pacing is in
 - **A turn** is a visible event, not a line of narration.
 - **The ending** is a feeling or an image, then the one action. Do
   not close on the logo card.
-- **Voice**: Gulf Arabic and English tell the same beats, not the
+- **Voice**: Arabic (formal unless the client asks for a dialect) and
+  English tell the same beats, not the
   same words; see [bilingual posting](../../frameworks/bilingual-posting.md).
 - **Ramadan and Eid** arcs follow the
   [calendar pairs](../../examples/ramadan-eid-pairs-habbat.md); family,

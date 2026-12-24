@@ -34,7 +34,8 @@ lays out a post when both are asked.
 - Write Arabic for the Gulf: Modern Standard Arabic with a warm tone, or
   a dialect only when the client asks for it (4um) and the
   gulf-reader's attested-usage check
-  (`../../gulf-reader/frameworks/attested-usage.md`) attests it. Never machine-translate then publish.
+  (`../../gulf-reader/frameworks/attested-usage.md`) attests it. Never
+  machine-translate then publish.
 - Put each language in its own paragraph; mixed-direction lines break
   punctuation and hashtags. Hashtags go at the end, one script per
   line.
