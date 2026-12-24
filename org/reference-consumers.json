@@ -97,7 +97,8 @@
    ],
    "call": "ensureReferences",
    "before": [
-    "claudeAsk"
+    "routeWriter",
+    "symbolPorts"
    ]
   },
   {
