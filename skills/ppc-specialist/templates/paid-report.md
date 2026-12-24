@@ -3,9 +3,10 @@
 The client gets one written report a month beside the live dashboard
 (LEDGER 4wz); a weekly summary is an internal read and is not sent.
 Same structure, different depth. The account manager prepares the
-monthly report for release. Fill every field: a value, or "Not known:" and how it will be
-found, or "Not applicable:" and why. A repeated item (figure, change,
-test) gets every field on every item. The structure is the fenced block.
+monthly report for release. Fill every field: a value, or "Not known:"
+and how it will be found, or "Not applicable:" and why. A repeated
+item (figure, change, test) gets every field on every item. The
+structure is the fenced block.
 
 ```
 # Paid report (`paid-report`)
