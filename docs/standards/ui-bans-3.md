@@ -425,8 +425,9 @@ The 200 agree with 4sd to 4sg almost everywhere. Where they touch:
   related items; never the same fade-up on every block of a page.
 - 131 and 4rk: the link to another service's chat opens in the same
   tab.
-- 135 and 4rn: the concept pick asks for a clear confirmation, then
-  the 5-minute change window is the undo, then it locks.
+- 135, 4rn and 4yc: the concept pick asks for a clear confirmation. A
+  website has no change window: the client picks within the day and the
+  build starts; elsewhere the 5-minute window is the undo, then locks.
 - 160, UAE: the week starts on Monday (Saturday and Sunday weekend);
   dates as "2 Feb 2026" in English and Arabic month names in Arabic;
   amounts always with AED; phone numbers in +971 format.
