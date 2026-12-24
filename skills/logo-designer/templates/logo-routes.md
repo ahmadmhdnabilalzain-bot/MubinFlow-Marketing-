@@ -2,7 +2,8 @@
 
 Artifact id `logo-routes`. Producer: Logo Designer. Sign-off: `creative-
 director`. Five routes built and shown, each on the test sheet, for
-the client to choose from.
+the client to choose from. A route's symbol comes from a picture model,
+without letters; all lettering is set by code (5bd).
 
 ```
 # Logo routes (`logo-routes`)

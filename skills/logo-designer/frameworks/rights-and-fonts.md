@@ -41,8 +41,8 @@ Without it the face is a reference for proportion only, and the mark is
 drawn from new shapes. An open-licence face is read for what it allows
 and for conditions on modified versions before it is used. Tell the
 client: a mark is drawn, not set, and a licence for print does not cover
-an altered logo. Write one licence line for each face used; a face used
-only as proportion reference is named as such.
+an altered logo. Write one licence line for each face used; a face
+used only as proportion reference is named as such.
 
 ## What the open licence says, read 14 Dec 2026
 

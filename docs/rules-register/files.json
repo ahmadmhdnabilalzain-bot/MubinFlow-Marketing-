@@ -23451,11 +23451,12 @@
   },
   {
    "id": "packages/contract/src/marketing-product-operator.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "* one; a transcript passes only when it is the script word ",
-    "for word. */"
+    "/** LEDGER 4k: two paid makes of a take at most; nothing ",
+    "allows a third. */ ⏎ * one; a transcript passes only when ",
+    "it is the script word for word. */"
    ],
    "check": "code",
    "evidence": [
@@ -28479,6 +28480,20 @@
    "check": "code",
    "evidence": [
     "packages/host-prod/tests/review-pay-start.test.ts"
+   ]
+  },
+  {
+   "id": "packages/host-prod/src/publish-gate.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "* versions, so a document of a period counts only when the ",
+    "post's day is ⏎ // every order behind it must be paid, not ",
+    "any one"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/host-prod/tests/publish-gate.test.ts"
    ]
   },
   {
@@ -94233,7 +94248,7 @@
   },
   {
    "id": "skills/project-manager/playbooks/launch-runbook.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
     "written: one line per item, go only if no red. The Account ",

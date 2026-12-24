@@ -59302,6 +59302,21 @@
    ]
   },
   {
+   "id": "skills/taste/library/websites/messenger-abeto.md:280",
+   "file": "skills/taste/library/websites/messenger-abeto.md",
+   "line": 280,
+   "words": [
+    "presence (we never host). The client would"
+   ],
+   "kinds": "website",
+   "check": "review",
+   "reasonKey": "judge",
+   "reason": [
+    "a judging criterion: a held judge scores it (judging hold, ",
+    "4ts), so it is read, not computed"
+   ]
+  },
+  {
    "id": "skills/taste/library/websites/messenger-abeto.md:284",
    "file": "skills/taste/library/websites/messenger-abeto.md",
    "line": 284,

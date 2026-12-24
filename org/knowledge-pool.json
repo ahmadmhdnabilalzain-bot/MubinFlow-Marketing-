@@ -824,43 +824,43 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15676641
+   "bytes": 15676633
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11199289
+   "bytes": 11199283
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885242
+   "bytes": 12885236
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13847836
+   "bytes": 13847830
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11250050
+   "bytes": 11250048
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6129304
+   "bytes": 6129400
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10524303
+   "bytes": 10524301
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6565947
+   "bytes": 6565945
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11168838
+   "bytes": 11168836
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10174046
+   "bytes": 10174044
   },
   "website/order-steps": {
    "files": 61,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433243
+   "bytes": 5433237
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491349
+   "bytes": 4491343
   },
   "social-content/rules": {
    "files": 34,
@@ -27751,9 +27751,9 @@
       "free-tool-route.md": [
        "Playbook: the free-tool route for a design deli...",
        "Verified: 2026-12-14 (Inkscape current stable 1...",
-       "6523c2e817ad3780",
+       "c462a95c56018949",
        "studies",
-       4801
+       4795
       ],
       "geometric-pattern.md": [
        "Pattern, texture and Islamic geometry",
@@ -29213,7 +29213,7 @@
      "rights-and-fonts.md": [
       "Framework: rights, fonts and generated images",
       "Verified: 2026-12-14",
-      "49d4797b1b876ab3",
+      "9fe7f776c673e56d",
       "craft",
       4706
      ],
@@ -29638,9 +29638,9 @@
      "logo-routes.md": [
       "Template: logo-routes",
       "Artifact id `logo-routes`. Producer: Logo Desig...",
-      "935573c27c538b1e",
+      "5427b28cac726fcb",
       "craft",
-      1926
+      2024
      ],
      "review-logo-test-sheet.md": [
       "Template: record of a mark's test sheet",
@@ -37231,9 +37231,9 @@
      "launch-runbook.md": [
       "Coordinate a launch",
       "Verified: 2026-12-14. Updates are prepared and...",
-      "cbf1634d54341bde",
+      "76a16892f357c63d",
       "craft",
-      7837
+      7835
      ],
      "meeting-kickoff.md": [
       "Playbook: chair the internal kickoff",
@@ -43223,9 +43223,9 @@
       "messenger-abeto.md": [
        "Messenger (Abeto)",
        "with other visitors",
-       "ff99e1a3aab12883",
+       "c3ef03ce64d825c9",
        "studies",
-       15086
+       15084
       ],
       "moncler-mondogenius.md": [
        "Moncler Mondogenius (nearest project found for...",

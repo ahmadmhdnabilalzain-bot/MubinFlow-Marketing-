@@ -72,8 +72,8 @@ Tracks the status of (does not read): `campaign-build`,
    5. No channel starts in the audience's quietest hours. The
       agency's working window for messages is a limit, not a target.
 7. **Launch hour: production check on the live address.** For a website
-   these are the client's own checks, listed in the guide (we host
-   nothing); for ads the Marketing Analyst checks. Staging
+   these are the client's own checks, listed in the guide (we never
+   host); for ads the Marketing Analyst checks. Staging
    passing is not the live site passing. The web developer's `qa-report`
    and `landing-page-build` are staging evidence; they are not this
    check. On the live URL, in this order: the page loads in every
