@@ -79,13 +79,14 @@ export type RouteChoice = {
  * undefined when no allowed route exists. */
 export function cheapestRoute(job: Job, model: string,
   hostEstimates: Readonly<Record<string, number>> = {},
-  opts: { clientWork?: boolean; /** Rows to choose from; the held table when left out. */
+  opts: { clientWork?: boolean;
+    /** Rows to choose from; the held table when left out. */
     rows?: readonly RouteRow[] } = {}): RouteChoice | undefined {
   const client = opts.clientWork !== false;
   const ranked = [...(opts.rows ?? routeTable())]
     .filter((r) => r.job === job && r.model === model)
     .filter((r) => !client
-      || clientWorkGuard({ ...r, film: r.job.startsWith("film-") }) === undefined)
+      || !clientWorkGuard({ ...r, film: r.job.startsWith("film-") }))
     .sort((a, b) => a.micros - b.micros);
   const best = ranked[0];
   if (!best) return undefined;
