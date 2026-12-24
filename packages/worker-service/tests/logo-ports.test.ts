@@ -13,7 +13,8 @@ import type { JobPorts } from "../src/types";
 const T0 = Date.parse("2026-12-20T06:00:00Z");
 const iso = (ms: number) => new Date(ms).toISOString();
 
-function rig(start: LogoEvent[], o: { spend?: boolean; fail?: string } = {}) {
+function rig(start: LogoEvent[], o: {
+  spend?: boolean; fail?: string; noBrief?: boolean } = {}) {
   let now = T0;
   const events = [...start];
   const ran: string[] = [];
@@ -33,6 +34,7 @@ function rig(start: LogoEvent[], o: { spend?: boolean; fail?: string } = {}) {
     deliver: ok("delivery"),
     maySpend: async () => o.spend === false ? { ok: false,
       reason: "unpaid" } : { ok: true } };
+  if (o.noBrief) delete (m as Partial<LogoMakers>).brief;
   const records = memoryRecords();
   const ports = logoOrderPorts(ev, m, () => iso(now));
   const e = { records, settings: SERVICE_DEFAULTS, owner: "t",
@@ -204,5 +206,21 @@ describe("the signed brief comes before any design call", () => {
       expect(await say("yes")).toEqual({ ok: true });
       await r.tick();
       expect(r.ran).toEqual(["brief", "routes"]);
+    });
+});
+
+describe("a host whose makers cannot write the brief", () => {
+  it("tells the team once, names the step and never tries it",
+    async () => {
+      const r = rig(paid, { noBrief: true });
+      await r.tick();
+      await r.tick();
+      expect(r.ran).toEqual([]);
+      const matter = await r.records.get<{ status: string;
+        reasons: string[] }>("senior-queue", "logo-brief/cafe/L1");
+      expect(matter?.status).toBe("open");
+      expect(matter?.reasons.join()).toContain("`brief`");
+      expect(await r.records.get("job-state", "cafe/logo-order:L1"))
+        .toBeUndefined();
     });
 });
