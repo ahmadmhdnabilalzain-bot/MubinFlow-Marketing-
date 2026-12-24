@@ -199,3 +199,11 @@ not edited. Faults to mend at source:
   `packages/signup/src/tiers.ts` and `money.ts` still price tiers; "quote
   check" name. Pack: `frameworks/client-price-and-vat.md` to check.
 - Same file K12: "for the Gulf", "Gulf price ranges". Now UAE. Why: 4fq.
+- docs/standards/skill-matrix-creative-director.md: linked
+  `docs/assessment/audit-49/brand.md`, not there. Removed.
+- Same file CD05: briefs "a photographer". Now the client for their own
+  photographs. Why: 4so. Pack: `playbooks/production-direction.md` to check.
+- Same file CD07: 24 px floor without the Story size. Added 40 px. Why:
+  settled, and part 2 CD16.
+- Same file CD08: "a second person" makes the seventh piece. Now a second
+  automated maker. Why: 4er.

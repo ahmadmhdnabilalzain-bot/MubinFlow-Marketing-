@@ -33,8 +33,7 @@ has seen the proof work (4en). Today no row has had that step.
 
 Every row was re-marked against code run in this audit: `pnpm
 install`, Ghostscript added to the host, OCR data fetched for
-arabic-check, then the named package tests (see
-`docs/assessment/audit-49/brand.md` for the runs). Where a row names
+arabic-check, then the named package tests. Where a row names
 a second reader, reviewer or panel of people, read automated model
 readers (`LEDGER.md` 4er): they run on recorded answers until the key
 (4eg), so a pass line that needs them is at most `partly built`. A
@@ -140,7 +139,8 @@ All 18 rows: Built: 2. Partly built: 15. Not built: 1.
 
 ### CD05. Art direction of generated images
 
-- Mastery: briefs a generator or photographer so the frames share one
+- Mastery: briefs a generator, or the client for their own photographs
+  (we book no shoot, 4so), so the frames share one
   light, lens, palette and grain, and rejects off-look frames.
 - Proof task: direct six frames for one campaign and reject any that
   break the look.
@@ -192,7 +192,7 @@ All 18 rows: Built: 2. Partly built: 15. Not built: 1.
   weight, size and line height.
 - Measured by: studio layout check and the brand-kit pairing code.
 - Pass line: no cut or colliding words; text at or above 24 px on a
-  1080 px canvas; stroke weight within 10 percent between scripts.
+  1080 px canvas (40 px for running text in a Story); stroke weight within 10 percent between scripts.
   Reference: the Latin and Arabic pairing practice of Type Network
   and Khatt Foundry, technique only.
 - State: partly built
@@ -212,8 +212,8 @@ All 18 rows: Built: 2. Partly built: 15. Not built: 1.
 - Proof task: build the system for the daleel campaign across six
   formats and add a seventh from the rules alone.
 - Measured by: the Arabic gate (4me) and the pre-hand-off checklist.
-- Pass line: the seventh piece, made by a second person from the rules
-  alone, is called one of the set by 3 of 3 readers.
+- Pass line: the seventh piece, made by a second automated maker from the
+  rules alone, is called one of the set by 3 of 3 readers.
   Reference: the Cannes Lions integrated campaign shortlist, technique.
 - State: partly built
 - Backed by: skills/creative-director/frameworks/campaign-systems.md,
