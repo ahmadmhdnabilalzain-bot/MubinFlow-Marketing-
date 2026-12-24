@@ -72,7 +72,8 @@ line of its own captions. The 148 is a sample, not the audience.
 
 ## Recipe 5: creator comment health
 
-Advice only: not a service we sell. For influencer vetting: sample 100 comments across five posts; share
+Advice only: not a service we sell. For influencer vetting:
+sample 100 comments across five posts; share
 that are generic ("nice", emoji only) and repeated across posts;
 distinct commenters. A high generic share is a lead, not proof of
 fake engagement [judgment]. Do not use audience age or gender

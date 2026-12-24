@@ -1,8 +1,10 @@
 # Playbook: write the monthly client report
 
 ## Trigger
-Working day three to five of the month (as the plan says), after the
-month's lagged outcomes have mostly landed.
+Content package: once per period, 48 hours after the period ends,
+compared with the period before the start. Ads management: a written
+report each month beside the live dashboard. Lagged outcomes still open
+are marked provisional.
 
 ## Inputs
 Four weekly `performance-report`s, the month's clean table, `paid-report`,

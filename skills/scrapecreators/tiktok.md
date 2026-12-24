@@ -85,7 +85,8 @@ Verified: 2026-12-14
 
 ## When to pay for audience countries
 
-26 credits is the price of 26 profile reads. Buy it only when a client decision turns on the
+26 credits is the price of 26 profile reads. Buy it only when a
+client decision turns on the
 follower country split, for example an Arabic-first brand whose
 rival may reach mostly non-UAE followers; one read per rival per
 quarter, cached at 30 days [judgment]. Otherwise infer from comment

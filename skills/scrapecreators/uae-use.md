@@ -84,7 +84,8 @@ Verified: 2026-12-14
 - Which `region` to try for a UAE read: `AE`, then the creator's own
   country, one at a time, kept fixed through a cursor chain; accept
   that coverage is partial and say so.
-- Which source for UAE rivals' ads: the Meta Ad Library website; the API libraries do not return UAE commercial ads and
+- Which source for UAE rivals' ads: the Meta Ad Library website;
+  the API libraries do not return UAE commercial ads and
   TikTok's library does not list the UAE.
 - Which language handling: store raw text, match on normalised text,
   and have the Arabic gate (4me) check a Khaleeji sample before trusting
