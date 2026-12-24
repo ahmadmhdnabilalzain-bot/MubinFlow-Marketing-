@@ -87,13 +87,24 @@ export function scopeFaults(scope, ledgerText, services) {
     for (const s of list ?? []) {
       if (!services.includes(s)) out.push(`${at}: unknown service ${s}`);
     }
-    out.push(...cardFaults(r, sc, scope, at));
+    out.push(...cardFaults(r, sc, scope, at),
+      ...reasonFaults(r, sc, scope, at));
   }
   for (const id of scope.first ?? []) {
     if (!ids.has(id) || scope.scope[id] === "lead") out.push(
       `${SCOPE_FILE} first ${id}: not a rule that reaches a door`);
   }
   return out;
+}
+
+/** A lead entry says why no seat hears it; no other entry does. */
+function reasonFaults(r, sc, scope, at) {
+  const why = scope.why?.[r.id];
+  if (sc === "lead") {
+    return why?.trim() ? [] : [`${at}: filed lead with no reason (why)`];
+  }
+  return why === undefined ? []
+    : [`${at}: has a lead reason but reaches a door`];
 }
 
 function cardFaults(r, sc, scope, at) {

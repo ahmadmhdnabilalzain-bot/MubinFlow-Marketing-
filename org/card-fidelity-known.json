@@ -6,7 +6,8 @@
   "that the card now carries (remove it). The list only shrinks:",
   "`node tools/pool.mjs fidelity` lists the clauses behind it for the",
   "lead; fix the card, then drop the row. `noise` holds the hits that",
-  "are only fragments of a split owner quote: id, fingerprint, reason."
+  "are only fragments of a split owner quote, the lead's own work, one",
+  "own order's detail or a clause carded in other words: id, print, why."
  ],
  "known": {
   "4gv": [
@@ -99,6 +100,209 @@
   },
   "4nt": {
    "yiyoci": "empty list marker in the ledger text, no rule"
+  },
+  "4wj": {
+   "1jvir46": "carded; the rest is the code's state then",
+   "1og0zog": "the lead's build or study work, no seat acts on it"
+  },
+  "4wl": {
+   "7h4r2u": "the lead's build or study work, no seat acts on it"
+  },
+  "4wy": {
+   "n7wxpu": "the lead's build or study work, no seat acts on it"
+  },
+  "4xb": {
+   "1k0n2l": "carded; 72 hours is replaced"
+  },
+  "4xn": {
+   "14o3cxx": "the lead's build or study work, no seat acts on it",
+   "olzj0v": "a file pointer"
+  },
+  "4xq": {
+   "hm3nhj": "one own order only"
+  },
+  "4xr": {
+   "f33th2": "one own order only",
+   "3846q1": "one own order only"
+  },
+  "4xs": {
+   "7gl1cu": "carded; quote joined to rule"
+  },
+  "4xt": {
+   "1vsl33r": "owner's quote, no rule of its own",
+   "1chrt5s": "owner's quote, no rule of its own"
+  },
+  "4yg": {
+   "pp3b60": "the lead's build or study work, no seat acts on it"
+  },
+  "4yj": {
+   "m8wsqo": "owner's quote, no rule of its own",
+   "1lhmrwm": "one own order only"
+  },
+  "4zm": {
+   "ac0pbz": "owner's quote, no rule of its own",
+   "1mpwhy2": "owner's quote, no rule of its own",
+   "15w2rex": "owner's quote, no rule of its own",
+   "1e8lyi2": "owner's quote, no rule of its own"
+  },
+  "4zo": {
+   "1ig314e": "owner's quote, no rule of its own",
+   "1ipoptn": "the lead's build or study work, no seat acts on it"
+  },
+  "4zt": {
+   "7mog8e": "the lead's build or study work, no seat acts on it"
+  },
+  "4zx": {
+   "1yfa4pe": "one own order only"
+  },
+  "5af": {
+   "1bd4823": "carded; fails on a list number, date or id of the entry"
+  },
+  "5ag": {
+   "1xf3ios": "the lead's build or study work, no seat acts on it",
+   "9815vd": "the lead's build or study work, no seat acts on it",
+   "aauomq": "carded; fails on a list number, date or id of the entry",
+   "zjeu2j": "carded; fails on a list number, date or id of the entry"
+  },
+  "5ah": {
+   "cbjqrb": "the lead's build or study work, no seat acts on it",
+   "1ueix6w": "the lead's build or study work, no seat acts on it"
+  },
+  "5ai": {
+   "1jnnt3j": "carded; fails on a list number, date or id of the entry",
+   "vp3ujy": "carded; fails on a list number, date or id of the entry",
+   "1m0tdib": "carded; fails on a list number, date or id of the entry",
+   "l2r9nl": "carded; fails on a list number, date or id of the entry"
+  },
+  "5ap": {
+   "zx5c59": "owner's quote, no rule of its own",
+   "1ycb3s1": "the lead's build or study work, no seat acts on it",
+   "amcl5p": "the lead's build or study work, no seat acts on it"
+  },
+  "5ar": {
+   "18tf549": "owner's quote, no rule of its own",
+   "8kiqfs": "owner's quote, no rule of its own"
+  },
+  "5as": {
+   "pbgbq6": "owner's quote, no rule of its own"
+  },
+  "5at": {
+   "1bq47ts": "owner's quote, no rule of its own"
+  },
+  "5av": {
+   "14gwbwk": "owner's quote, no rule of its own",
+   "1mbf0uw": "owner's quote, no rule of its own",
+   "5544sz": "owner's quote, no rule of its own"
+  },
+  "5aw": {
+   "197d5ww": "owner's quote, no rule of its own"
+  },
+  "4e": {
+   "1j6k7z": "owner's quote or a pointer, no rule of its own"
+  },
+  "4az": {
+   "zp6jv1": "owner's quote or a pointer, no rule of its own"
+  },
+  "4bh": {
+   "dg1o7l": "owner's quote or a pointer, no rule of its own"
+  },
+  "4bl": {
+   "1rnb2i0": "owner's quote or a pointer, no rule of its own"
+  },
+  "4cq": {
+   "1ukjnb8": "carded in other words"
+  },
+  "4da": {
+   "ocdtxy": "owner's quote or a pointer, no rule of its own"
+  },
+  "4dv": {
+   "1qqrva1": "replaced or met by a later entry; listed in org/settled"
+  },
+  "4en": {
+   "ekzt9d": "carded in other words"
+  },
+  "4gj": {
+   "1h18yw5": "carded in other words"
+  },
+  "4gk": {
+   "1t8xzra": "replaced or met by a later entry; listed in org/settled"
+  },
+  "4gq": {
+   "117i09j": "a price, replaced by 4ro",
+   "jw2662": "a price, replaced by 4ro"
+  },
+  "4gu": {
+   "1jn04ep": "owner's quote or a pointer, no rule of its own",
+   "bjzyjh": "owner's quote or a pointer, no rule of its own"
+  },
+  "4gw": {
+   "5hwzz2": "carded in other words"
+  },
+  "4he": {
+   "75sm5r": "carded in other words"
+  },
+  "4hl": {
+   "16aj4dr": "the lead's build or study work, no seat acts on it"
+  },
+  "4ho": {
+   "19ogsm2": "a price, replaced by 4ro",
+   "1790mk": "a price, replaced by 4ro",
+   "5c3thd": "a price, replaced by 4ro",
+   "23tj88": "a price, replaced by 4ro",
+   "11zuzln": "a price, replaced by 4ro"
+  },
+  "4iz": {
+   "1msnc3o": "one own order only"
+  },
+  "4ld": {
+   "14hv6ty": "owner's quote or a pointer, no rule of its own",
+   "k7a33s": "owner's quote or a pointer, no rule of its own",
+   "11aq21y": "owner's quote or a pointer, no rule of its own",
+   "1gzd5n1": "owner's quote or a pointer, no rule of its own"
+  },
+  "4lo": {
+   "1nrocm9": "replaced or met by a later entry; listed in org/settled",
+   "wayjtp": "replaced or met by a later entry; listed in org/settled",
+   "13krbir": "replaced or met by a later entry; listed in org/settled"
+  },
+  "4ne": {
+   "85coqg": "the lead's build or study work, no seat acts on it"
+  },
+  "4nl": {
+   "55u8q": "the lead's build or study work, no seat acts on it"
+  },
+  "4nu": {
+   "b11p8t": "the lead's build or study work, no seat acts on it"
+  },
+  "4oy": {
+   "1nivcuw": "carded in other words"
+  },
+  "4se": {
+   "1vjp5vg": "the lead's build or study work, no seat acts on it"
+  },
+  "4ty": {
+   "1bghw7y": "carded in other words"
+  },
+  "4vc": {
+   "erb68m": "owner's quote or a pointer, no rule of its own"
+  },
+  "4vi": {
+   "u1jfbu": "the lead's build or study work, no seat acts on it",
+   "ehf2ew": "the lead's build or study work, no seat acts on it",
+   "1xstp1b": "the lead's build or study work, no seat acts on it",
+   "mwyy98": "the lead's build or study work, no seat acts on it",
+   "o4yoh8": "the lead's build or study work, no seat acts on it",
+   "72stok": "the lead's build or study work, no seat acts on it",
+   "qpq7qc": "the lead's build or study work, no seat acts on it",
+   "69j5mb": "the lead's build or study work, no seat acts on it",
+   "2fp07e": "the lead's build or study work, no seat acts on it"
+  },
+  "4vy": {
+   "1gv9hfc": "the lead's build or study work, no seat acts on it",
+   "a0ulvy": "the lead's build or study work, no seat acts on it"
+  },
+  "4wa": {
+   "1f0jqfk": "carded in other words"
   }
  }
 }

@@ -1,0 +1,298 @@
+[
+ [
+  "4ov",
+  "2026-12-18",
+  "gpt astra video is a very good reference for..",
+  "-",
+  5,
+  "apps/web/src/server/visual-evidence.ts",
+  "test"
+ ],
+ [
+  "4ow",
+  "2026-12-18",
+  "this one is also good for test with google a..",
+  "-",
+  0,
+  "",
+  "n/a"
+ ],
+ [
+  "4ox",
+  "2026-12-18",
+  "since google is used for videos study, make ..",
+  "-",
+  14,
+  "skills/creative-director/frameworks/ai-asset-direction.md",
+  "test"
+ ],
+ [
+  "4oy",
+  "2026-12-18",
+  "actually this way better even",
+  "-",
+  3,
+  "skills/social-media-manager/templates/video-brief.md",
+  "test"
+ ],
+ [
+  "4oz",
+  "2026-12-18",
+  "for motion graphics. and these could also be..",
+  "-",
+  2,
+  "skills/film-editor/templates/video-deliverable.md",
+  "test"
+ ],
+ [
+  "4pa",
+  "2026-12-18",
+  "the only models for videos that we will use ..",
+  "SCU",
+  25,
+  "skills/costing-analyst/frameworks/two-part-costing.md",
+  "test"
+ ],
+ [
+  "4pb",
+  "2026-12-18",
+  "for ugc / cinematic / live action videos / m..",
+  "-",
+  5,
+  "packages/media-gen/src/prompt-dialect-sheet-b.ts",
+  "n/a"
+ ],
+ [
+  "4pc",
+  "2026-12-18",
+  "and for images just nano banana 3. anything ..",
+  "WLSCU",
+  10,
+  "skills/costing-analyst/frameworks/rate-card.md",
+  "test"
+ ],
+ [
+  "4pd",
+  "2026-12-18",
+  "(no quote) Owner: each generation model is reached thro..",
+  "-",
+  2,
+  "packages/media-gen/src/fal-upload.ts",
+  "test"
+ ],
+ ["4pe","2026-12-18","why generate a useless clip","-",0,"","n/a"],
+ [
+  "4pf",
+  "2026-12-18",
+  "(no quote) Owner: the reference library is not describe..",
+  "-",
+  2,
+  "tools/lib/ensure-references.mjs",
+  "test"
+ ],
+ [
+  "4pg",
+  "2026-12-18",
+  "general",
+  "all",
+  3,
+  "packages/contract/src/marketing-reference-index.ts",
+  "test"
+ ],
+ [
+  "4ph",
+  "2026-12-18",
+  "(no quote) Owner: the agent who takes a client's order ..",
+  "all",
+  7,
+  "skills/industry-playbooks/website-order.md",
+  "test"
+ ],
+ [
+  "4pi",
+  "2026-12-18",
+  "(no quote) Owner, amends 4ph: the intake agent never sh..",
+  "all",
+  4,
+  "skills/client-onboarding/library/discovery/staged-questions.md",
+  "test"
+ ],
+ [
+  "4pj",
+  "2026-12-18",
+  "Confirmed",
+  "all",
+  12,
+  "skills/client-onboarding/library/discovery/index.md",
+  "test"
+ ],
+ [
+  "4pk",
+  "2026-12-18",
+  "(no quote) Owner: Google's video reports are references..",
+  "SCU",
+  10,
+  "packages/contract/src/marketing-note-overlap.ts",
+  "test"
+ ],
+ ["4pl","2026-12-18","proceed","-",0,"","n/a"],
+ [
+  "4pm",
+  "2026-12-18",
+  "(no quote) Owner: the mubinflow.ae upgrade has no spend..",
+  "-",
+  0,
+  "",
+  "n/a"
+ ],
+ [
+  "4pn",
+  "2026-12-18",
+  "(no quote) Owner: judging opens for the mubinflow.ae or..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4po",
+  "2026-12-18",
+  "(no quote) Owner: package prices are reviewed later. Th..",
+  "-",
+  0,
+  "",
+  "n/a"
+ ],
+ [
+  "4pq",
+  "2026-12-18",
+  "(no quote) Owner: proceed with the mubinflow.ae upgrade..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ ["4pr","2026-12-18","Confirmed","-",2,"tools/lib/visual-flow-args.mjs","n/a"],
+ ["4ps","2026-12-18","Start","-",0,"","n/a"],
+ [
+  "4pt",
+  "2026-12-18",
+  "make sure any mistake the agent makes get fi..",
+  "-",
+  8,
+  "packages/marketing/src/marketing/services/intake-chat-facts.ts",
+  "test"
+ ],
+ [
+  "4pu",
+  "2026-12-18",
+  "logos shouldnt be translated i believe. i ha..",
+  "L",
+  15,
+  "skills/arabic-editor/frameworks/transliteration-of-names.md",
+  "test"
+ ],
+ [
+  "4pv",
+  "2026-12-18",
+  "once he fix it consider the brief confirmed...",
+  "-",
+  0,
+  "",
+  "n/a"
+ ],
+ ["4pw","2026-12-18","proceed directly to strategies","-",0,"","n/a"],
+ [
+  "4px",
+  "2026-12-18",
+  "it should be in the code that the brief for ..",
+  "all",
+  13,
+  "skills/web-developer/library/craft/layout-bidi.md",
+  "test"
+ ],
+ [
+  "4py",
+  "2026-12-18",
+  "in regular case scenario, the conversation i..",
+  "-",
+  8,
+  "skills/industry-playbooks/website-order.md",
+  "test"
+ ],
+ [
+  "4pz",
+  "2026-12-18",
+  "there's no need to run another client now be..",
+  "-",
+  0,
+  "",
+  "n/a"
+ ],
+ [
+  "4qa",
+  "2026-12-18",
+  "Mention live",
+  "-",
+  2,
+  "tools/lib/concept-card-lines.mjs",
+  "test"
+ ],
+ ["4qb","2026-12-18","No cap","-",2,"tools/lib/spend-rule.mjs","test"],
+ ["4qc","2026-12-18","Yea contact page is better","-",0,"","n/a"],
+ ["4qd","2026-12-18","Yea of course","-",0,"","n/a"],
+ [
+  "4qf",
+  "2026-12-19",
+  "Previews are not codes. Basically each conce..",
+  "-",
+  8,
+  "skills/media-generation/judging.md",
+  "test"
+ ],
+ [
+  "4qg",
+  "2026-12-19",
+  "No need for arabic in images.",
+  "W",
+  18,
+  "skills/creative-director/frameworks/ai-asset-direction.md",
+  "test"
+ ],
+ [
+  "4qh",
+  "2026-12-19",
+  "The preview will basically help the customer..",
+  "W",
+  28,
+  "skills/industry-playbooks/website-order.md",
+  "test"
+ ],
+ [
+  "4qi",
+  "2026-12-19",
+  "Stay on fal",
+  "-",
+  9,
+  "skills/generation-specialist/SKILL.md",
+  "n/a"
+ ],
+ [
+  "4qj",
+  "2026-12-19",
+  "The concepts preview should be in similar st..",
+  "W",
+  7,
+  "skills/industry-playbooks/website-order.md",
+  "test"
+ ],
+ [
+  "4qk",
+  "2026-12-19",
+  "(no quote) Owner: \"Yea\" to the lead starting the paid p..",
+  "-",
+  0,
+  "",
+  "n/a"
+ ]
+]
