@@ -158,5 +158,39 @@
     "stored": "20261224-203003-d-explore-primland-3-phone.webp"
    }
   ]
+ },
+ "casa-momo": {
+  "sheets": [
+   {
+    "file": "casa-momo-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "620ef8a81128c5100ebf75d35e5c33eb58aed1b901409783961703d1c8728454",
+    "bytes": 432084,
+    "stored": "20261224-203451-d-casa-momo-1-visit.webp"
+   },
+   {
+    "file": "casa-momo-2-motion.webp",
+    "stills": [
+     13,
+     36
+    ],
+    "sha256": "4c359478c2eed9556a1804f63f611e5267d8c474a15d1c2d4872dbd4c14ff79d",
+    "bytes": 193862,
+    "stored": "20261224-203503-d-casa-momo-2-motion.webp"
+   },
+   {
+    "file": "casa-momo-3-phone.webp",
+    "stills": [
+     37,
+     42
+    ],
+    "sha256": "825af65c072b3d9825bff47cba88f3c94a56dffd6abea89da2c4f2e47ee1b89c",
+    "bytes": 326130,
+    "stored": "20261224-203506-d-casa-momo-3-phone.webp"
+   }
+  ]
  }
 }
