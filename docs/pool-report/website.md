@@ -5,20 +5,19 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-129 commits touched the pool's map, scope, cards or door in the last day:
+131 commits touched the pool's map, scope, cards or door in the last day:
 - Rule hunt, websites: mend header, card, depth and drop wording
 - Rule hunt, websites: mend depth, stock, naming and access wording
 - Film rules: grades and records after the second round
 - LEDGER 5cb: an entered opening ends on the product's own full page
 - Rule hunt, websites: mend pages that offer what was refused
+- Owner terms: no price is stated while none is set (5ca)
+- Rule cards under the digest limit; social report needs replies only with ads
 - Ledger 5ca: no selling price is set until the builds are done
 - Rule cards: no set first question in any service
 - Ledger 5bz: a client's chat is never silent, never gone
 - Line audit sweep 15: 15 changed files read whole, three packs mended
 - Joins: profile, call cost, pool reach, concept gates
-- Joins: checks settled, whole cards for 5br to 5bw
-- Ledger 5bw: an interview worked out for each client; tools confirmed [skip
-  ci]
 
 Ingest journal: 4403 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
