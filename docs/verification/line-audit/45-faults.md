@@ -40,3 +40,15 @@ Line numbers are those of the text as read.
   is the dead page, so 38 were judged.
 - skills/web-developer/library/bar/atlas-findings.md:180: asked for a link
   from SKILL.md that SKILL.md now carries; line removed.
+
+## Web developer craft library
+
+- skills/web-developer/library/craft/3d-gaussian-splats.md:92: told the
+  agent to report to "the lead", which no roster seat is; now the
+  operations-manager.
+- skills/web-developer/library/craft/3d-performance-tier.md:55: said to
+  verify on a real mid-range phone before release, which the agent cannot
+  do; now a held phone, else a labelled throttled profile, as
+  scroll-and-frame-budgets says.
+- skills/web-developer/library/craft/3d-postprocessing.md:66: the same
+  real-phone order; same mend.

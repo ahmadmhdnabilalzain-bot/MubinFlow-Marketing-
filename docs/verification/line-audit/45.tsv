@@ -33,10 +33,24 @@ skills/web-developer/frameworks/token-governance.md	90	0a1ed2edc3ea	-	0	Reviews,
 skills/web-developer/frameworks/ux-writing-and-content.md	148	941cc5d1629f	-	0	Structures page hierarchy and microcopy for copy and Arabic owners
 skills/web-developer/frameworks/video-led-pages.md	127	218c57870109	-	0	Builds loops, scrubbed clips and sequences with still fallbacks
 skills/web-developer/library/bar/index.md	13	89c7f712f6b7	-	0	Index to the showcase study and the two site atlases
-skills/web-developer/library/bar/atlas-findings.md	180	4346fe7d3ebf	ee4cbebeb738	2	Ranks showcase sites by tier and names exemplars per bar item
+skills/web-developer/library/bar/atlas-findings.md	180	4346fe7d3ebf	e7cdf57f975a	2	Ranks showcase sites by tier and names exemplars per bar item
 skills/web-developer/library/bar/showcase-study.md	153	a28c2634a713	-	0	Records what fifteen showcase sites do that basic ones skip
 skills/web-developer/library/bar/atlas-lapa-3.md	65	6a346a6eb66a	-	0	Studies four last Lapa sites and lists the unreachable ones
 skills/web-developer/library/bar/atlas-eleken.md	267	36653e3a8019	-	0	Records craft, phone behaviour and faults of Eleken sites one
 skills/web-developer/library/bar/atlas-eleken-2.md	253	c363ca2b723b	-	0	Records craft, phone behaviour and faults of Eleken sites two
 skills/web-developer/library/bar/atlas-lapa.md	261	cd170c4a7c13	-	0	Records craft and faults of Lapa sites two to thirty-one
 skills/web-developer/library/bar/atlas-lapa-2.md	263	b89ef68cac8d	-	0	Records craft and faults of Lapa sites thirty-two to sixty-six
+skills/web-developer/library/craft/index.md	153	64287085e052	-	0	Routes a layout, type, motion or 3D problem to its recipe
+skills/web-developer/library/craft/3d-gaussian-splats.md	110	0264bcfbaadf	4ceb87c249cd	1	Decides when splat walk-throughs fit and sets their weight budget
+skills/web-developer/library/craft/3d-gltf-animation.md	43	34ea01e062f1	-	0	Plays model clips with one mixer, reduced motion and cleanup
+skills/web-developer/library/craft/3d-gltf-assets.md	62	c4a25dac07ea	-	0	Loads and normalises openly licensed models with licence records
+skills/web-developer/library/craft/3d-materials.md	80	679b85ec3f89	-	0	Uses one material set so glass, metal and paper match
+skills/web-developer/library/craft/3d-object-craft.md	50	0665d913fa4d	-	0	Lights and grounds supplied models, never building objects in code
+skills/web-developer/library/craft/3d-performance-tier.md	61	3fc7bda590cc	326534506f8c	1	Tiers devices, caps pixels and loads three after LCP
+skills/web-developer/library/craft/3d-portrait-fit.md	65	de7f1594931c	-	0	Frames 3D objects for phones from their bounding boxes
+skills/web-developer/library/craft/3d-poster-fallback.md	62	55331250dc83	-	0	Serves rendered stills when motion, GL or hardware fails
+skills/web-developer/library/craft/3d-postprocessing.md	71	e14eb1bd174e	1eeb2c95ba88	1	Adds budgeted bloom, depth of field, grain and vignette
+skills/web-developer/library/craft/3d-product-screens.md	71	fd9151fd183b	-	0	Keeps real screenshots readable on 3D devices at both widths
+skills/web-developer/library/craft/3d-scroll-scene.md	81	1ffc2c2e9660	-	0	Drives a camera from native scroll without blanking panels
+skills/web-developer/library/craft/3d-showcase-patterns.md	95	287378500315	-	0	Recreates fanned cards, spring books, wire sphere and clay grids
+skills/web-developer/library/craft/3d-studio-look.md	86	4aa2d840e24b	-	0	Lights scenes with one HDRI, key, rim and soft floor
