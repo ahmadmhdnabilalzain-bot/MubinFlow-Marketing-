@@ -72,7 +72,7 @@ TimelineIn {
     ...j("whip", 0.4, { direction: "left" }) }),
     c("c5", "cool", 0.5, 3, { reverse: true, grade: { temperature: 0.18 },
       ...j("dip", 0.6, { color: [0, 0, 0] }) }),
-    c("c6", "a3", 1, 2, { hold: 1.2, ...j("slide", 0.4,
+    c("c6", "a3", 1, 2, { hold: 1.2, effect: "freeze", ...j("slide", 0.4,
       { direction: "right" }) }),
     c("c7", "a1", 0.5, 3, { reframe: { x: 0.3, y: 0.5, zoom: 1.5 },
       ...j("light-leak", 0.6) }),

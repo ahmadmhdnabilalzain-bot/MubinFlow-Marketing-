@@ -16,3 +16,7 @@ script line is held to 2.5 (tests/review-code-films.test.ts).
 Joined with the author's last work, same day:
 beat at 4.5 s, next shot from last-frame: cut at 4 s
 beat at 4.5 s, next shot from speaker: cut at 4.5 s
+
+A freeze, through the edit door, same day:
+unnamed hold: a hold is a chosen effect named in the shot list (effect), never padding for a short shot
+named hold: rendered
