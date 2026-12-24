@@ -135,9 +135,9 @@ Worked (fictional juice maker): the core is social package 1. The whole
 list adds search work and paid ads management. No price is set yet (5ca),
 so show no figure for any of them; show later work as "later". With a
 budget of AED 12,000 a period and AED 2,500 of media, AED 9,500 is left
-for fees: compare it with the price table once the owner has set it. No
-VAT is charged (4io). Method: the owner's price; add media; compare with
-the budget period by period.
+for fees: compare it with the price table once the owner has set it.
+No VAT is charged (4io). Method: the owner's price; add media; compare
+with the budget period by period.
 
 ### Equity for fees
 
