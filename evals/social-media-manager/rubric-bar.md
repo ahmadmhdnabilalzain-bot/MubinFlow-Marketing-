@@ -171,7 +171,7 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 - 3: Senior tells: location owner consent; mall and public-place
   permits routes confirmed (marked unverified); drone permission before
   planning; releases; footage licence in contracts; two quotes; 10 to
-  15 per cent contingency; the total approved by the Account Manager.
+  15 per cent contingency; the total approved by the client before booking.
 
 ## SB17
 

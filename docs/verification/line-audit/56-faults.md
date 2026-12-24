@@ -13,3 +13,7 @@
 - `evals/social-media-manager/d1-questions-2.md` line 70: said 40 show otherwise; the playbook says 20 to 25
 - `evals/social-media-manager/d31b-questions.md` line 28: queued replies for a person; the pack gives replies to ads management
 - `evals/social-media-manager/d31b-questions.md` line 106: had the agent run a test on people; the playbook uses a second agent
+- `evals/social-media-manager/m6-questions.md` line 103: asked a person to proof captions; the pack uses the Arabic gate
+- `evals/social-media-manager/rubric-bar.md` line 174: had the Account Manager approve spend; the playbook says the client
+- `evals/social-media-manager/rubric-cu.md` line 36: had the content service answer DMs, which 4uo gives to ads management
+- `evals/social-media-manager/rubric-cu.md` line 21: offered real replies without saying who sends them (4uo)
