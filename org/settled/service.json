@@ -100,8 +100,8 @@
    "id": "S02",
    "question": "Is there a change window after a website concept is picked?",
    "answer": [
-    "No window. The client may pick again within the day; the build",
-    "starts at once."
+    "No change window and no time limit. The concepts stay on the client's",
+    "page for the day and after; the build starts when one is picked."
    ],
    "condition": "Website orders (4yc replaces 4rn there).",
    "authority": "LEDGER.md 4yc",
