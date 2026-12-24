@@ -205,7 +205,7 @@ Props (JSON):
   screen
 - `recording` (string, default `recording.mp4`): The screen recording
 - `longEdge` (number, default `1280`): Longest edge in pixels. values: 320
-  to 3840
+  to 1920
 
 ## mockup-still
 
