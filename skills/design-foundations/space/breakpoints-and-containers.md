@@ -26,7 +26,9 @@ device. Resize slowly from 320 px to 1600 px and note each width where
 a line wraps badly, a card is under 256 px or a gap collapses; those are
 the breakpoints. Defaults are for the first pass.
 
-Test widths: 320, 360, 390, 430, 768, 1024, 1280, 1440. Check heights
+Test widths: 320, 360, 390, 430, 768, 1024, 1280, 1440, 1920. The release
+check always covers 320, 390, 768, 1024, 1440, 1920 and a phone held
+sideways. Check heights
 256 and 700 for landscape phones and short windows [S7].
 
 ## Containers

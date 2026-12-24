@@ -30,8 +30,8 @@ clean console. UAE only: Arabic and English, right-to-left, the dirham.
 1. Start from the scales: type 12 to 72 px list, space on a 4 px base
    ([type scales](type/type-scales.md), [spacing](
    space/spacing-scale.md)).
-2. Body is 16 px or more on a phone, at 60 to 75 characters a line,
-   with Arabic leading 0.2 taller and tracking 0 ([measure](
+2. Body is 16 px or more on a phone; lines hold 60 to 75 characters
+   (Arabic 40 to 70), Arabic leading 1.6 to 1.8, tracking 0 ([measure](
    type/measure-leading-tracking.md)).
 3. Choose fonts only from the catalogue, whose licences were read; record
    the licence line in the job notes ([licences](
