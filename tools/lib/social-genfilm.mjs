@@ -8,6 +8,7 @@
 // fails is recorded, never hidden; a measure that cannot run says so.
 // Every call is a port of `d` (tests replace them; ./social-genfilm-
 // ports.mjs holds the real ones). Nothing here judges how a film looks.
+import { holdsOf } from './film-holds.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { DUB_MIN, fitSeconds, handleOf, LIMITS, planShots, shotPrompt }
@@ -27,8 +28,7 @@ import { boundCall } from './social-genfilm-shotrefs.mjs';
 import { paidCalls } from './social-genfilm-calls.mjs';
 import { looksOf } from './social-genfilm-look.mjs';
 import { soundPlan } from './social-genfilm-sound.mjs';
-import { callOf, guestOf, personText }
-  from './social-genfilm-refs.mjs';
+import { callOf, guestOf, personText } from './social-genfilm-refs.mjs';
 import { shotsLookMade } from './social-genfilm-people.mjs';
 import { anchorsOf, extendCall, extensionRecord, settle }
   from './social-genfilm-extend.mjs';
@@ -71,8 +71,8 @@ const tried = async (fn) => {
     return { verdict: 'not run', reason: String(e?.message ?? e) };
   }
 };
-const usd = (...xs) => Math.round(xs.reduce((a, x) => a + (x ?? 0), 0)
-  * 1e6) / 1e6;
+const usd = (...xs) => Math.round(1e6 * xs.reduce((a, x) =>
+  a + (x ?? 0), 0)) / 1e6;
 
 async function previs({ plan, plate, id, dir, d }) {
   const still = at(dir, `${id}-plate.png`);
@@ -253,7 +253,7 @@ async function recordOf({ r, film, cut, budget, id, dir, out, d }) {
       seconds: voice.seconds, file: `${id}-voice.mp3`,
       ...(voice.check ? { check: voice.check } : {}) } } : {}),
     ...(guest ? { guest: { file: `${id}-guest.png` } } : {}),
-    ...(extension ? { extension } : {}),
+    ...(extension ? { extension } : {}), holds: holdsOf(film),
     ...(dub ? { dub } : {}), ...await longRecord(film, cut, budget),
     checks: r.checks, ...(fin ? { finish: fin } : {}), spendUsd: spend };
 }

@@ -9,9 +9,9 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
-import { claudeAsk } from './claude-ask.mjs';
 import { conceptOf } from './concept-of.mjs';
 import { dirOf, uae } from './make-util.mjs';
+import { motionAsk } from './motion-write.mjs';
 import { WRITER } from './preview-prompt.mjs';
 import { designRich } from './rich-media-record.mjs';
 import { LIMITS } from './site-optimise.mjs';
@@ -19,7 +19,6 @@ import { approvedModels, MODEL_PATH, safeScene, sceneTask }
   from './motion-scene.mjs';
 import { motionOf } from './order-wiring.mjs';
 import { chain, END_709 } from './rec709.mjs';
-import { withUsage } from './usage.mjs';
 import { siteFilm } from './website-motion-film.mjs';
 
 const kit = () => import(new URL(
@@ -96,7 +95,7 @@ async function filmed(ctx, deps, k) {
   const make = deps.motionFilm ?? siteFilm(deps);
   const got = await make({ ...k, order: ctx.order, jobNumber: ctx.jobNumber });
   return got.refusal ? { message: got.refusal }
-    : { source: got.file, costUsd: got.costUsd ?? 0 };
+    : { source: got.file, costUsd: got.costUsd ?? 0, holds: got.holds };
 }
 
 /** The maker of `website-motion`, as runBound calls it. */
@@ -113,9 +112,7 @@ export function motionMaker(deps = {}) {
     const concept = conceptOf(ctx.order, deps.read);
     const dir = path.join(dirOf(ctx.file), 'motion');
     fs.mkdirSync(dir, { recursive: true });
-    const ask = (q) => withUsage({ job: ctx.jobNumber, step: 'website-motion',
-      role: WRITER, service: 'website', root: deps.jobsRoot,
-      spend: ctx.order.spend }, () => (deps.ask ?? claudeAsk)(q));
+    const ask = motionAsk(ctx, deps);
     const k = { ask, concept: concept ?? { id: 'none', centralIdea: '' },
       dir, id: `${ctx.jobNumber}-hero` };
     try {
@@ -136,6 +133,7 @@ function record(ctx, made, started, files) {
     design: made.design,
     model: made.renderedFrom ? 'blender' : 'film', round: 1,
     ...(made.renderedFrom ? { renderedFrom: made.renderedFrom } : {}),
+    ...(made.holds?.length ? { holds: made.holds } : {}),
     files: files.map((f) => path.relative(process.cwd(), f)), findings: 0,
     points: [], returns: 0, decidedBy: null, done: true,
     started: uae(started), finished: uae(Date.now()),
