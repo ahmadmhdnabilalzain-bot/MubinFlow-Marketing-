@@ -1,11 +1,12 @@
 Film code review, 2026-12-24. Free local runs, no paid call.
 
 Real doors (ffmpeg test pattern as the shot):
-studio 4K: composition refused:
-sandbox render 4K: a 3840x2160 film is not made: films are made in 1080p or 
+studio 4K: a 3840x2160 film is not made: films are made in 1080p or 720p only
+(short side 1080 at most, long side 1920 at most); nothing was spent
+sandbox render 4K: a 3840x2160 film is not made: films are made in 1080p or
 720p only (short side 1080 at most, long side 1920 at most); nothing was spent
-24 fps shot on a 30 fps canvas: 24 frames a second at 100% speed gives 24, 
-under the canvas's 30: a frame is never repeated; use footage made at the 
+24 fps shot on a 30 fps canvas: 24 frames a second at 100% speed gives 24,
+under the canvas's 30: a frame is never repeated; use footage made at the
 higher rate
 24 fps shot on a 24 fps canvas: rendered
 
