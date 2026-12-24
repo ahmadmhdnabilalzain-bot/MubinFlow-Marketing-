@@ -16,7 +16,8 @@
    ],
    "condition": [
     "Advice only: the agency sends nothing (4uf). SMS is already",
-    "barred (compliance, sms-sender-ids-and-opt-out)."
+    "barred (compliance, sms-sender-ids-and-opt-out).",
+    "Also in the Klaviyo and Mailchimp framework file, line 54."
    ],
    "authority": "none yet",
    "date": "2026-12-24",
@@ -38,12 +39,6 @@
      "file": "skills/crm-email-specialist/examples/raha-kids-launch-send.md",
      "line": 36,
      "says": "a send once to ask is a marketing message; ask at checkout",
-     "becomes": "open"
-    },
-    {
-     "file": "skills/crm-email-specialist/frameworks/platform-klaviyo-mailchimp.md",
-     "line": 54,
-     "says": "hold marketplace contacts until the re-permission series",
      "becomes": "open"
     }
    ]
