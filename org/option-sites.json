@@ -765,6 +765,9 @@
    "why": "the creative director's own choice; no client sees options"},
   {"dir": "tools/lib", "file": "screen-choice.mjs",
    "export": "choiceProblems",
-   "why": "a check of the filed record; shows nothing"}
+   "why": "a check of the filed record; shows nothing"},
+  {"dir": "tools/lib", "file": "rivals.mjs",
+   "export": "pickRivals",
+   "why": "finds the rival list for a city; shows no options"}
  ]
 }

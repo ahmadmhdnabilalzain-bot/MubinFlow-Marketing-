@@ -1018,7 +1018,7 @@
   ]},
   {"file":
    "sampling-power.md",
-   "hash":"6e6cad09d3",
+   "hash":"b1639d9925",
    "tags":[
    "cent","sample","drawing","critical","fault","share","assets","groups"
   ],"sections":[
@@ -1029,11 +1029,11 @@
    [53,2,"Clusters beat the formula"],
    [76,2,"What time pressure may cut"],
    [83,2,"Cost of a miss against the cost of a read"],
-   [98,2,"Failure modes"],
-   [105,2,"Exact bounds and which interval to use (run 2026-12-14)"],
-   [131,2,"Small lots: draw without replacement"],
-   [141,2,"Choosing the interval"],
-   [153,2,"Traps"]
+   [99,2,"Failure modes"],
+   [106,2,"Exact bounds and which interval to use (run 2026-12-14)"],
+   [132,2,"Small lots: draw without replacement"],
+   [142,2,"Choosing the interval"],
+   [154,2,"Traps"]
   ]},
   {"file":
    "severity-and-the-budget.md",

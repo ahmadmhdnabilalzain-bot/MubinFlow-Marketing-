@@ -53,8 +53,8 @@ they own; every delivered file is derived from it, never the reverse.
    selection into another tool; export is open to all plans if the
    file's owner allows copying [S11417]. Whether text is outlined on
    SVG export was not on the page: export, then run the script.
-8. Illustrator and Glyphs are paid: the Creative Director puts it to the
-   owner. Their help pages were refused or empty from here, so this file
+8. Illustrator and Glyphs are paid and need the owner; the Creative Director
+   asks. Their help pages were refused or empty from here, so this file
    teaches no setting of either as read; use the checks above on what they
    export.
 
