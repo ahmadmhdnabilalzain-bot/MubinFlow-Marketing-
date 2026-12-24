@@ -90,14 +90,14 @@ is a slogan with no verb; trap, treating the accusative `ًا` after
 The ال in a name is part of the name. Four rules:
 
 1. **Keep it where the name has it:** `الشارقة`, `العين`, `الفجيرة`,
-   `الدوحة`. An emirate or city that has no ال does not take one:
+   `الذيد`. An emirate or city that has no ال does not take one:
    `دبي`، `عجمان`، `أبوظبي`. Do not add ال to a name to look formal.
 2. **In construct the first term loses it:** `مركز الشارقة` not
    `المركز الشارقة`; `شارع الشيخ زايد` keeps ال on the second noun.
 3. **After ل the alif drops:** `للشارقة`, `للعين`; see the ل before ال note in
    [machine and translated](../../frameworks/machine-and-translated-arabic.md).
 4. **A trade or family name that starts with ال keeps it as printed:**
-   `المراعي`, `الفطيم`. The client's licence spelling decides; the
+   `الفردان`, `الفطيم`. The client's licence spelling decides; the
    editor does not add or drop it to fit a pattern.
 
 Searching and sorting: ال is not a letter of the name for a list or

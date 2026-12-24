@@ -80,7 +80,7 @@ Controls:
    one client's wording into another's copy).
 
 Trap: a memory that holds the machine's first draft because it was
-fast; the match then feeds the draft to a human who trusts it.
+fast; every later file then takes the draft as approved.
 
 ## Choosing: memory, term base or neither
 
