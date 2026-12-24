@@ -130,3 +130,43 @@ yes is on record
 
 Not run live: the shot audit (it needs a paid watch) and the settled check
 against an agent writing a new line.
+
+## Round two (the lead's four rulings, 24 December 2026)
+
+These rows replace the 5ar, 5as, 5au and 5ax rows above.
+
+| Rule | Proposed grade | Proposed date |
+|---|---|---|
+| 5ar | partial | when the films are audited |
+| 5as | partial | first real film |
+| 5au | enforced | 2026-12-24 |
+| 5ax | partial | 2026-12-27 |
+
+Each line below names the test that fails when the rule is broken.
+
+- 5as: `tools/social-genfilm-takes.test.mjs` ("5as replaces ...", "5as:
+  ...") and `tools/review-film.test.mjs` ("5as replaces ..."). A shot that
+  shows one person is compared before the next shot is paid. It is taken
+  again once, then the film is held. "Approved cost" is read as the
+  film's shot lines made twice: the lead may set another figure. A silent
+  shot with two people is not compared (the measure takes one face). A
+  silent shot with no face in view is let through. Left: real footage.
+- 5ax: `tools/social-genfilm-shape.test.mjs` and
+  `tools/social-genfilm-title.test.mjs`. The shape comes from the platform
+  and kind; 4:5 is made at 3:4 and cropped. The hero title is checked
+  before any payment and laid over the last seconds. Left: the writer is
+  not yet told to ask for a title, the deep hit on landing is not laid,
+  and the kit's other pieces (mark, cards, closing) are not wired.
+- 5au: `tools/film-watch-hold.test.mjs` ("5au: ..."). `org/film-audits.json`
+  lists the studied films paid for; `filmWatch.firstShownBy` must name the
+  owner's word on the first before a second is paid. The list is a file in
+  the checkout: it holds only if it is committed after a study run.
+- 5ar: `tools/film-bar.test.mjs`. A film is delivered only with a passing
+  compare record for that file. `org/film-bar.json` holds the owner's own
+  lines only: no audit of the 21 films is in the repository. Tests use
+  stand-ins; the real watch and judge have never run.
+
+`npm run -s pool:chk` needs two `leftOut` entries in
+`org/knowledge-map.json`: `org/film-audits.json` ("the list of studied
+films paid for: data a gate reads") and `org/film-bar.json` ("the bar a
+finished film is compared with: data the film flow reads").
