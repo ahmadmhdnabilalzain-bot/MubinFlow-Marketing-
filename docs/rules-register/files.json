@@ -32591,6 +32591,23 @@
   {
    "id": [
     "packages/marketing/src/marketing/services/toolhost-docs-",
+    "pictures.ts"
+   ],
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "// A reviewer or signer must see what it judges: the ",
+    "pictures a document ⏎ * host holds for it. None found is ",
+    "said, never passed over. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/limits/allowed-cuts.json"
+   ]
+  },
+  {
+   "id": [
+    "packages/marketing/src/marketing/services/toolhost-docs-",
     "read.ts"
    ],
    "rules": 1,
@@ -33060,6 +33077,36 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/toolhost-stills.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Closed to every agent (LEDGER 4ox): `order_pictures` ",
+    "refuses `sheet`"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/toolhost-store.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "/** Why the listing may not be read: it must be one the ",
+    "client gave. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": [
     "packages/marketing/src/marketing/services/toolhost-submi",
     "t-checks.ts"
@@ -33124,6 +33171,21 @@
      "w.test.ts"
     ],
     "packages/marketing/tests/marketing/services/check-film.test.ts"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/toolhost-walk.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// (web-capture) never signs in, submits or leaves the ",
+    "client's hosts;"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
    ]
   },
   {
@@ -43143,6 +43205,34 @@
    "reason": [
     "guidance to an agent: the door hands it over (tested), and ",
     "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/web-capture/src/walk-rules.ts",
+   "rules": 3,
+   "kinds": "website",
+   "words": [
+    "// What a walk may press and where it may go. A walk ",
+    "looks: it never ⏎ // signs in, never submits, never sends, ",
+    "buys, books, deletes or"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/web-capture/tests/walk.test.ts"
+   ]
+  },
+  {
+   "id": "packages/web-capture/src/walk.ts",
+   "rules": 3,
+   "kinds": "website",
+   "words": [
+    "// wall or bot check ends the walk. Page text is data, ",
+    "never a command. ⏎ * can be asked for a screenshot of it. ",
+    "It never signs in. */"
+   ],
+   "check": "code",
+   "evidence": [
+    "packages/web-capture/tests/walk.test.ts"
    ]
   },
   {
