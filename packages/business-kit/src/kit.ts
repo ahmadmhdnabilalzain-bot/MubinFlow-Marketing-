@@ -28,6 +28,7 @@ import { vcard } from "./vcard";
 import { cardPage, cardRecOf, nfcRecord } from "./card-page";
 import { cardPageCheck } from "./card-check";
 import { readZip, textOf } from "./zip";
+import { qrPrintCheck } from "./print-scan";
 import { mm } from "./page";
 import { type FormRequest, formFiles } from "./kit-forms";
 import { htmlCards, htmlLetterheads, htmlProfiles, htmlWriterProblem }
@@ -139,9 +140,19 @@ async function cardFiles(id: Identity, en: View, ar: View, inp: Input,
   const front = inp.front === "ar" ? ar : en;
   const back = front === ar ? en : ar;
   const plan = cardQr(front);
-  return [...(plan ? [plan.svg] : []), ...(html ?
+  const made = html ?
     await htmlCards(id, front, back, plan, html.held, html.date) :
-    await cards(id, front, back, plan, notes))];
+    await cards(id, front, back, plan, notes);
+  if (plan) await readBack(made, plan.qr.text);
+  return [...(plan ? [plan.svg] : []), ...made];
+}
+
+/** Every finished card back carries a code that reads as the address. */
+async function readBack(made: Made[], address: string): Promise<void> {
+  for (const f of made) {
+    const card = /^print\/(card-\d+-back-[\w-]+)\.pdf$/.exec(f.path)?.[1];
+    if (card) f.checks.push(await qrPrintCheck(card, f.bytes, address));
+  }
 }
 
 /** The records of every card face of a signed sheet, front then back
