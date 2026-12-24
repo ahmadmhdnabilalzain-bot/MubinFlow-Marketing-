@@ -824,19 +824,19 @@
  "segments": {
   "website/studies": {
    "files": 2774,
-   "bytes": 14783525
+   "bytes": 14783805
   },
   "logo-and-identity/studies": {
    "files": 2269,
-   "bytes": 11346912
+   "bytes": 11347192
   },
   "social-content/studies": {
    "files": 2536,
-   "bytes": 13012981
+   "bytes": 13013261
   },
   "social-campaigns/studies": {
    "files": 2705,
-   "bytes": 13958000
+   "bytes": 13958280
   },
   "website/craft": {
    "files": 1742,
@@ -2545,9 +2545,9 @@
      "picture-nano-banana-3-road.md": [
       "Nano Banana 3 on fal: fields, outputs and prices",
       "Read 2026-12-24 (5aw). Sources: fal's eight end...",
-      "829a746922d32023",
+      "354c2f70442d7e63",
       "studies",
-      3771
+      4051
      ],
      "picture-nano-banana-3.md": [
       "Nano Banana 3 (Google): the maker's guide, pict...",

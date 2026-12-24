@@ -32923,12 +32923,12 @@
     "packages/marketing/src/marketing/services/toolhost-pack-",
     "gates.ts"
    ],
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "// one runner. A fault refuses the document with the ",
-    "finding in plain ⏎ * or throws is the caller's error: it ",
-    "is never read as a pass. */"
+    "finding in plain ⏎ // The scripts are read from the ",
+    "repository at run time, never bundled."
    ],
    "check": "code",
    "evidence": [
