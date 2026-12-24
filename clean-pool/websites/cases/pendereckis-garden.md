@@ -42,35 +42,31 @@ There is no scroll: the page is one screen.
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------------|------------|--------------|------------------|--------|
-| ENTER squash | press | 0.27 s | to a line | study |
-| Story text wipes | press | 0.6 s | line by line | study |
-| Scene forms | room | 1 to 2 s | dust settles | study |
-| Press to scene | ENTER | about 4 s | settles | study |
-| Menu slides in | menu press | 0.4 s | rows from left | study |
-| Menu row parts | pointer | about 0.2 s | rules open | study |
-| Park markers pop | arrival | about 1 s | one by one | study |
-| Salon view turns | by itself | 6 s | slow pan | study |
-| Room change | menu/arrow | 1.5 to 4 s | via flat ground | study |
-| Lightbox opens | marker | 0.55 s | photo unrolls | study |
-| Phone room change| arrow | 2.5 s | name, coin flip | study |
-Frame rate on the return visit: 60 on desktop and phone.
+| ENTER squash | press | about 0.3 s | to a line | timed |
+| Story text wipes | press | about 0.5 s | line by line | timed |
+| Scene forms | room | about 2 s | dust settles | timed |
+| Press to scene | ENTER | about 4 s | settles | timed |
+| Menu to Park | menu press | about 1.8 s | via flat ground | timed |
+| Park markers pop | arrival | about 1 s | one by one | timed |
+| Salon builds | menu press | about 2 s | dust, markers | timed |
+Menu rows, lightbox, view turn and phone room change: not timed.
+Frame rate measured in the study: 60 on desktop and phone.
 ## 6. Effects, and how each is made
 - **Garden in points.** A scan of the garden, shown as soft dots that grow
   as they come near, so depth comes from size alone. We would render the scan
   in Blender as a picture or film, never dots drawn by code.
 - **Arrival from dust.** Sparse dots drift, then settle into the shape; the
   same move for every room.
-- **Markers in space.** Round icons sit at fixed places; when the view pans
-  near ones slide faster than far ones.
+- **Markers in space.** Round icons of many sizes sit on the place itself,
+  large ones reading as near.
 - **Stave menu.** Five thin lines like music paper; opening dims the scene
   and seven names slide in; the pointed row pulls its rules apart.
-- **Coin button.** ENTER flips to the next room's colour on a room change.
-- **Rising names, wiping text.** Titles rise out of a mask; story text leaves
-  by lines.
+- **Appearing names, wiping text.** Room names rise in with the dust; story
+  text leaves by lines.
 ## 7. Light, material, colour, type, layout
 - Light: none on the points; size and colour carry depth; photos are dim.
-- Colour: ground #352832, text #dfd4cf, ENTER #667d98 then #587f85,
-  cookie bar #d3d3d0; markers teal, blue, pink, cream, leaf green.
+- Colour: dark aubergine ground, pale warm text, ENTER blue then teal, a
+  pale grey cookie bar; markers teal, blue, pink, cream, leaf green.
 - Type: a sharp-wedged serif for names and menu (capitals 62 px high); a
   light geometric sans for story and labels (about 20 px and less).
 - Layout: one centred axis; logo and map position top right; menu top left;
@@ -81,7 +77,8 @@ Frame rate on the return visit: 60 on desktop and phone.
   switch there; inside, a small play and track list bottom left.
 - Phone: names wrap; cloud thinner and the house does not read; the cookie
   bar covers about a quarter until accepted (37-42).
-- Load: first picture about 1.2 s; 28.3 MB desktop, 25.1 MB phone.
+- Load (measured in the study, not seen in pictures): 28.3 MB desktop, 25.1
+  MB phone.
 ## 9. Take this, go further, not ours
 Take this:
 - Use the client's real place as the map of its story: people remember where

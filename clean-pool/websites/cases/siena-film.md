@@ -35,27 +35,20 @@ in the recording; stills show 0.0 s.
 - Press: logo fades (68 to 68.4), the reel of films spins down in blur
   (68.9 to 69.8) and settles; words and header card arrive by 70.6.
 - A small hint card sits low for about 24 s, then slides away.
-- The wheel rolls the reel; each frame settles in about 1 s, picture first,
-  then title, then header card. Nine films, then round again.
+- The wheel rolls the reel, one film to a screen.
 - "Explore" opens the film page: the still, then cream with title on rules,
   trailer, credits, gallery, reviews, the next film.
-- Work is a poster row or two rows of dim stills. About holds a turning
+- Work is a poster row or two rows of dim stills. About holds a
   globe of stills. Contact is one red screen.
 ## 5. Speed of motion
 | What moves | Started by | How long | Start and stop | Figure |
 |------------------|------------|--------------|------------------|--------|
-| Shutter bars | load | about 2.2 s | widen, stop | study |
-| Enter to reel | press | about 2.5 s | blur, settle | study |
-| Reel to next | wheel | about 1 s | settles | study |
-| Title slices | by itself | 2 s each 6 s | slide, mend | study |
-| Menu panel | press | about 0.9 s | drops, rows rise | study |
-| Menu close | press | about 0.5 s | back up | study |
-| Poster mode | press | about 0.8 s | posters shrink | study |
-| Page change | link | about 1.3 s | black, fade up | study |
-| 404 digits | arrival | about 1 s | flap, stop | study |
-| Button fill | hover | 0.3-0.4 s | label rolls | study |
-Frame rate measured: 36 on the reel on the first visit, 60 on the last, 60
-on phone.
+| Shutter bars | load | about 2.2 s | widen, stop | timed |
+| Enter to reel | press | about 2.5 s | blur, settle | timed |
+| Title slices | by itself | about 2 s | slide, mend | timed |
+| Page change | link | about 1.2 s | black, then page | timed |
+| 404 digits | arrival | about 0.9 s | flap, stop | timed |
+Reel, menu, poster mode and hover speeds: not timed.
 ## 6. Effects, and how each is made
 - **Shutter arrival.** Thirty tall bars grow sideways until they join; the
   name is the gap that stays cream. We would make it as one short layer
@@ -67,8 +60,8 @@ on phone.
   apart and back, on a timer.
 - **Ticket controls.** Buttons and header are cream cards with notched edges
   and a perforation line, the arrow in its own stub.
-- **Stills globe.** Dozens of small film stills placed on a sphere that turns
-  with scroll; instanced planes in three.js.
+- **Stills globe.** Dozens of small film stills set on a sphere; we would
+  make it with instanced planes in three.js.
 - **Split-flap 404.** Three cards roll digits and stop, under a "Director's
   note" line. Also a film-grain layer over the dark ground.
 ## 7. Light, material, colour, type, layout
@@ -87,8 +80,8 @@ on phone.
   trailer has its own "Sound on" switch.
 - Phone: tall crop, two press columns above, title and table low, solid
   "Explore"; square menu button (37-42).
-- Load: first picture about 3 s, "Enter" about 5 s; 7.4 MB desktop, 12.6 MB
-  phone, about 45 requests.
+- Load (measured in the study, not seen in pictures): 7.4 MB desktop,
+  12.6 MB phone.
 ## 9. Take this, go further, not ours
 Take this:
 - Borrow one object from the client's trade and let it shape buttons, header
