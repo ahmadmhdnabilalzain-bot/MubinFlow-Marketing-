@@ -1052,18 +1052,18 @@
  {"dir":"library/d35","files":[
   {"file":
    "code-rendered-video-remotion.md",
-   "hash":"5dcb9710d8",
+   "hash":"59578613ac",
    "tags":[
    "render","code","remotion","licence","text","frame","exact","pricing"
   ],"sections":[
    [1,1,"Code-rendered video: Remotion"],
-   [19,2,"What it is"],
-   [32,2,"Licence"],
-   [49,2,"Rules of the code"],
-   [66,2,"Rendering"],
-   [84,2,"Choosing"],
-   [104,2,"Traps"],
-   [111,2,"Decision rule"]
+   [18,2,"What it is"],
+   [31,2,"Licence"],
+   [48,2,"Rules of the code"],
+   [65,2,"Rendering"],
+   [83,2,"Choosing"],
+   [103,2,"Traps"],
+   [110,2,"Decision rule"]
   ]},
   {"file":
    "index.md",

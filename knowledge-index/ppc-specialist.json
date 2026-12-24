@@ -28,7 +28,7 @@
   ]},
   {"file":
    "sources.md",
-   "hash":"19103a5f3d",
+   "hash":"0cec6901bf",
    "tags":[
    "supports","help","google","tier","https","publisher","title",
    "published"
@@ -440,7 +440,8 @@
    [3596,2,"S40500"],
    [3609,2,"S40501"],
    [3621,2,"S40502"],
-   [3634,2,"S39310"]
+   [3634,2,"S39310"],
+   [3645,2,"S39311"]
   ]},
   {"file":
    "tools.md",
@@ -1710,17 +1711,17 @@
   ]},
   {"file":
    "google-assets-reference.md",
-   "hash":"bca6680daf",
+   "hash":"f6c7b5828f",
    "tags":[
    "assets","sitelinks","account","level","campaign","group","offers",
-   "page"
+   "starting"
   ],"sections":[
    [1,1,"Google ad assets: sitelinks, callouts, snippets, images…"],
    [17,2,"Limits"],
    [34,2,"Levels"],
    [42,2,"Per type"],
-   [84,2,"Disapprovals and reading"],
-   [92,2,"Choosing"]
+   [82,2,"Disapprovals and reading"],
+   [90,2,"Choosing"]
   ]},
   {"file":
    "google-editor-and-planners.md",
