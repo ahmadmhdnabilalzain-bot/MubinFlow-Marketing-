@@ -121,7 +121,7 @@ evals/gemini/scenarios-4k.md	9	304a2a64bca4	-	0	Pose a silent resolution film an
 evals/gemini/scenarios.md	63	691ba2313df7	-	0	Pose ten Gemini misuse and configuration cases
 evals/generation-specialist/blender-route-questions.md	47	65e8c2c1cc02	-	0	Choose Blender scene routes for camera held pictures
 evals/generation-specialist/d12-questions-2.md	146	9c13dc7eb297	-	0	Recall model choice, cost, consent and crowd rules
-evals/generation-specialist/d12-questions-3.md	275	34882cd57a5f	-	0	Recall film writing, risk screen and series rules
+evals/generation-specialist/d12-questions-3.md	275	34882cd57a5f	043d076ff06e	0	Recall film writing, risk screen and series rules
 evals/generation-specialist/d12-questions.md	112	be6ec74b1299	fac71b9fbaad	1	Recall identity drift, composite and fidelity choices
 evals/generation-specialist/d35-questions-5.md	30	7bb7a692dcd2	-	0	Recall tool limits, sector holds and vehicle sources
 evals/generation-specialist/qf-questions.md	14	0809c2d445e1	1d8b64c990dc	1	Answer when prompts are written before generation
@@ -132,20 +132,20 @@ evals/generation-specialist/rubric-a7.md	34	d2117091e5ce	24d1918d9c9e	1	Mark ref
 evals/generation-specialist/rubric-bar.md	90	7887363464de	-	0	Mark chain, variant, automation and audit answers
 evals/generation-specialist/rubric-bg3.md	12	256cf49ae29f	-	0	Mark talking head takes, figures and consent
 evals/generation-specialist/rubric-bg4.md	14	0c0be0b36f16	-	0	Mark places, mascots, aerials and crowd handling
-evals/generation-specialist/rubric-bt.md	54	dada7e9ccfc8	2fe73f8441e3	1	Mark best model, voice, music and size choices
-evals/generation-specialist/rubric-choose.md	76	ee4a04d719d4	-	0	Mark model choice, samples, caps and stock
+evals/generation-specialist/rubric-bt.md	54	dada7e9ccfc8	65cc45aaa458	1	Mark best model, voice, music and size choices
+evals/generation-specialist/rubric-choose.md	76	ee4a04d719d4	6015a0136c5e	0	Mark model choice, samples, caps and stock
 evals/generation-specialist/rubric-e1r2.md	71	74aa3410958c	-	0	Mark batch clock, odds and sample intervals
 evals/generation-specialist/rubric-film.md	142	71d3368c6cfe	6e2ad3e9692f	2	Mark Muse and Happy Wan film plans
 evals/generation-specialist/rubric-fm.md	228	45f3140d5e48	-	0	Mark full film continuity and reference planning
 evals/generation-specialist/rubric-fx4.md	34	19c200d63374	-	0	Mark one person and real box fidelity
-evals/generation-specialist/rubric-media-repos.md	77	90168162ee18	-	0	Mark avatar testimonials, walking shots and pins
+evals/generation-specialist/rubric-media-repos.md	77	90168162ee18	5a6df813c311	0	Mark avatar testimonials, walking shots and pins
 evals/generation-specialist/rubric-method.md	96	8a44e1f22828	eb50bf91107b	1	Mark derived prompts across six layers
 evals/generation-specialist/rubric-nb3.md	132	cc4d928f5736	36689bad1750	1	Mark Nano Banana picture hand-overs and refusals
 evals/generation-specialist/rubric-plan.md	55	36010e47fcec	e4d3d801ce00	2	Mark month plans, refusals and drifting series
 evals/generation-specialist/rubric-stretch.md	108	d7c8c8e434fe	04e67567a48f	2	Mark bottle, showroom and tower stretch cases
 evals/generation-specialist/rubric-u10.md	54	e3f6e9d38fec	87d76665ba55	1	Mark drift, voice and delivery matching answers
 evals/generation-specialist/rubric-watch.md	38	a7d3744d2884	-	0	Mark Gemini note handling and verdict discards
-evals/generation-specialist/rubric.md	183	280f56c6f141	4dece1659384	3	Mark three shot plans, refusals and audits
+evals/generation-specialist/rubric.md	183	280f56c6f141	9de36793c140	3	Mark three shot plans, refusals and audits
 evals/generation-specialist/scenarios-a7.md	26	75c9fd6f05b7	-	0	Pose tool failures, list price and join cases
 evals/generation-specialist/scenarios-bar.md	62	8bc4bb6ec1a3	-	0	Pose launch chain, variants and automation cases
 evals/generation-specialist/scenarios-bg3.md	40	eb1d2d0d6fdf	-	0	Pose talking head length, figure and consent cases
