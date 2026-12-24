@@ -7,7 +7,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { digestOf, ruleInputs, DIGEST_FILE }
   from "./lib/ledger-digest.mjs";
-import { listFaults } from "./lib/rules-list-faults.mjs";
+import { emptyOfInstruction, listFaults, listLines }
+  from "./lib/rules-list-faults.mjs";
 import { loadSupersedes, mapFaults } from "./lib/ledger-supersedes.mjs";
 import { ledgerRows } from "./lib/ledger-digest.mjs";
 import { fixtureRoot } from "./lib/ledger-fixture.mjs";
@@ -152,4 +153,19 @@ test("an entry ruled to be no rule is left out; a stray id is a fault", () => {
   const faults = mapFaults(r);
   assert.ok(faults.some((x) => /noRule 9zz: not in LEDGER/.test(x)));
   assert.ok(faults.some((x) => /noRule 5cc: no reason/.test(x)));
+});
+
+test("no printed rule is empty of an instruction", () => {
+  for (const t of ['"Approve both".', '"Approve both", then "skip them".',
+    '"10 usd recharged".', '"at least something like this".',
+    "it joins the reference floor for every video kind."]) {
+    assert.ok(emptyOfInstruction(t), t);
+  }
+  for (const t of ['"proceed directly to strategies".', "no shared section.",
+    '"no cap for judging since you are using claude models here".']) {
+    assert.ok(!emptyOfInstruction(t), t);
+  }
+  const list = fs.readFileSync(path.join(REPO, DIGEST_FILE), "utf8");
+  assert.deepEqual(listLines(list).filter((l) => emptyOfInstruction(l.text))
+    .map((l) => l.id), []);
 });
