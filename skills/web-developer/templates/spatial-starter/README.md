@@ -1,10 +1,11 @@
 # Spatial starter
 
-A Vite + React + TypeScript project for spatial WebGL pages. Start every
-web build that has a visual hero from here, never from a blank HTML
-page. The demo floats one supplied 3D model (ours is a stand-in that the
-build refuses until you replace it), with native scroll driving the
-camera along Z. No object is built from shapes.
+A Vite + React + TypeScript project for spatial WebGL pages. Start a
+live 3D hero from here, never from a blank HTML page (a brand page
+may instead take film or 3D made in advance, 5bb). The demo floats one
+supplied 3D model (ours is a stand-in that the build refuses until you
+replace it), with native scroll driving the camera along Z. No object
+is built from shapes.
 
 Stack, exact pins: three 0.187.0, @react-three/fiber 9.8.2,
 @react-three/drei 10.7.9, @react-three/postprocessing 3.2.2,

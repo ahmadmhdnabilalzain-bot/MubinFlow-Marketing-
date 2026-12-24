@@ -141,3 +141,6 @@ Line numbers are those of the text as read.
 - `skills/web-developer/tools.md`:
   testers "for scheduled checks"; after delivery we watch nothing. Now
   before hand-over.
+- `skills/web-developer/templates/spatial-starter/README.md`:
+  said every visual hero starts here; a brand page may take film or 3D made
+  in advance (5bb)
