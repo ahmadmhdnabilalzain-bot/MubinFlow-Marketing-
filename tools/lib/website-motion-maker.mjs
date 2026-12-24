@@ -111,15 +111,19 @@ async function allSets(spec, deps, k) {
       out: at(`${k.id}-site.frames.tar`) }) };
 }
 
+/** A test's render and clean stand in for Blender. */
+const stands = (deps) => Boolean(deps.motionRender && deps.blenderClean);
+const bpyOf = async (deps) =>
+  (deps.findBpy ?? (await kit()).findBpyPython)();
+
+/** True where 3D made in advance can be rendered: Blender (bpy) is
+ * found on this host (it renders and cleans the models). */
+export const canRender = async (deps = {}) => stands(deps)
+  || Boolean(await bpyOf(deps));
+
 /** 3D made in advance: the writer's scene, rendered here on the CPU. */
 async function rendered(ctx, deps, k) {
-  // the render and the clean need Blender: asked before anything is paid
-  const stood = deps.motionRender && deps.blenderClean;
-  const python = !stood
-    && (deps.findBpy ?? (await kit()).findBpyPython)();
-  if (!stood && !python) {
-    return { message: 'no render machine is on: install Blender (bpy)' };
-  }
+  const python = !stands(deps) && await bpyOf(deps);
   const filed = await modelsFor(ctx, deps, k, python);
   if (filed.message) return filed;
   const { models } = filed;
@@ -149,6 +153,13 @@ export function motionMaker(deps = {}) {
     if (!route || kind === 'live-3d') {
       return stop(`website-motion: the design names no ${kind}: the order `
         + 'goes back to the design');
+    }
+    // asked before anything is paid; the step waits, never fails, so the
+    // lead is told and the client is not the one waited for
+    if (kind === 'made-3d' && !await canRender(deps)) {
+      return { ok: false, code: 'not-connected', message: 'website-motion: '
+        + 'made 3D waits for a host that can render it: no Blender (bpy) '
+        + 'was found here' };
     }
     const started = Date.now();
     const concept = conceptOf(ctx.order, deps.read);
