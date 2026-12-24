@@ -1,0 +1,28 @@
+<!doctype html><meta name="viewport" content="width=device-width">
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="base.css"><style>
+.track{height:250vh}.stage{position:sticky;top:0;height:100svh}
+.under,.over{position:absolute;inset:0;display:grid;place-items:center}
+.over{background:var(--deep);color:var(--ground);
+  clip-path:circle(calc(6% + var(--p,0)*79%) at 50% 60%)}
+.tail{height:100vh}
+@media (prefers-reduced-motion:reduce){.track{height:auto}
+  .stage{position:static;height:auto}
+  .under,.over{position:static;min-height:80svh;clip-path:none}}
+</style>
+<div class="track"><div class="stage">
+<div class="under"><h1>Before</h1></div>
+<div class="over"><h1>After</h1></div></div></div><div class="tail"></div>
+<script>
+const track=document.querySelector('.track');
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+let queued=false;
+function draw(){queued=false;if(calm.matches)return;
+  const r=track.getBoundingClientRect();
+  const p=Math.min(1,Math.max(0,-r.top/
+    (r.height-track.firstElementChild.offsetHeight)));
+  track.style.setProperty('--p',p.toFixed(4));}
+function ask(){if(!queued){queued=true;requestAnimationFrame(draw);}}
+addEventListener('scroll',ask,{passive:true});
+addEventListener('resize',ask);draw();
+</script>
