@@ -8,21 +8,21 @@ made by script and may be a few off.
 
 | Case | Statements | Held | Found | Mended | Open |
 |------|-----------:|-----:|------:|-------:|-----:|
-| bennos-light | 68 | 62 | 6 | 5 | 1 |
+| bennos-light | 68 | 62 | 6 | 6 | 0 |
 | landonorris | 66 | 62 | 4 | 4 | 0 |
 | messenger-abeto | 65 | 64 | 1 | 1 | 0 |
 | rspca-animal-futures | 63 | 62 | 2 | 2 | 0 |
 | sea-shepherd-no-fishing-net | 64 | 61 | 3 | 3 | 0 |
-| tracing-art | 62 | 59 | 3 | 2 | 1 |
+| tracing-art | 62 | 59 | 3 | 3 | 0 |
 | zentry | 66 | 66 | 0 | 0 | 0 |
-| oryzo | 69 | 66 | 3 | 2 | 1 |
+| oryzo | 69 | 66 | 3 | 3 | 0 |
 | igloo-inc | 75 | 73 | 2 | 2 | 0 |
-| all | 598 | 575 | 24 | 21 | 3 |
+| all | 598 | 575 | 24 | 24 | 0 |
 
 Re-read at 2a5f57d3d4: the 21 faults first found are mended. The mends'
 new type sizes were held against the sheets and gave three more (B6, T3,
-O3). Re-timed speeds were not re-timed by this reader. The lines below are
-kept as first found.
+O3), mended and re-read at 1a634dd98b. Re-timed speeds were not re-timed
+by this reader. The lines below are kept as first found.
 
 ## bennos-light
 - B1, part 4, "warning screen about noise and gunfire, one button."
