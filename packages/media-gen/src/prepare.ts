@@ -16,7 +16,7 @@ import { elevenVoice } from "./eleven-voice";
 import { falAdapter } from "./adapter-fal";
 import { falVoice, FAL_VOICE_MODEL } from "./fal-speech";
 import { chooseVideo } from "./video-routing";
-import { whyNotAllowed } from "./gen-models";
+import { pictureModelFor, whyNotAllowed } from "./gen-models";
 import type {
   GeneratingMediaOptions, Kind, MediaAdapter, Purpose,
 } from "./types";
@@ -37,12 +37,12 @@ MediaAdapter | "render" | "none" {
 
 export type ChosenBy = "setting" | "request" | "route";
 
-/** Where a model name goes (LEDGER 4pa, 4pc): "auto" for a picture is
- * Nano Banana 3; "auto" for a film takes the routing rule
- * (video-routing.ts). Any other picture or film model is refused here,
- * whoever named it: a host setting, a sheet or a caller. Both models
- * and the picture model are made on fal. Lip-sync is removed: only
- * Muse and Happy Wan make or change film. */
+/** Where a model name goes (LEDGER 4pa, 4zm): "auto" for a picture is
+ * chosen by its kind (gen-models.ts); "auto" for a film takes the
+ * routing rule (video-routing.ts). Any model off the allow-list is
+ * refused here, whoever named it: a host setting, a sheet or a caller.
+ * Every one is made on fal. Lip-sync is removed: only Muse and Happy
+ * Wan make or change film. */
 async function route(r: MarketingMediaRequest,
   sheet: import("./sheet").Sheet) {
   if ((r.kind !== "image" && r.kind !== "video"))
@@ -50,7 +50,7 @@ async function route(r: MarketingMediaRequest,
   const kind = r.kind === "image" ? "picture" : "video";
   let model = r.model, routed = false;
   if (model === "auto" && kind === "picture") {
-    model = "nano_banana_3"; routed = true;
+    model = pictureModelFor(sheet.job, r.asked); routed = true;
   } else if (model === "auto") {
     const roles = (sheet.references ?? []).map((x) => x.role);
     const c = chooseVideo({ roles,
