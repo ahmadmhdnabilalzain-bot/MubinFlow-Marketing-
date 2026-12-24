@@ -1,0 +1,386 @@
+{
+ "projects-contracts-ar-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-contracts-ar-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-contracts-ar-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-contracts-ar": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-contracts-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-contracts-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-contracts-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-contracts": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-drawing-sheet-ar-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-drawing-sheet-ar-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-drawing-sheet-ar-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-drawing-sheet-ar": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-drawing-sheet-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-drawing-sheet-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-drawing-sheet-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-drawing-sheet": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-drawings-ar-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-drawings-ar-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-drawings-ar-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-drawings-ar": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-drawings-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-drawings-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-drawings-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-drawings": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-meeting-record-ar-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-meeting-record-ar-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-meeting-record-ar-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-meeting-record-ar": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-meeting-record-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-meeting-record-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-meeting-record-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-meeting-record": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-my-work-ar-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-my-work-ar-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-my-work-ar-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-my-work-ar": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-my-work-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-my-work-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-my-work-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-my-work": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-organisation-ar-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-organisation-ar-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-organisation-ar-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-organisation-ar": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-organisation-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-organisation-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-organisation-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-organisation": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-project-home-ar-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-project-home-ar-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-project-home-ar-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-project-home-ar": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-project-home-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-project-home-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-project-home-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-project-home": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-review-ar-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-review-ar-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-review-ar-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-review-ar": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-review-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-review-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-review-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-review": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-rfi-ar-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-rfi-ar-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-rfi-ar-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-rfi-ar": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-rfi-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-rfi-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-rfi-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-rfi": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-signature-ar-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-signature-ar-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-signature-ar-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-signature-ar": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-signature-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-signature-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-signature-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-signature": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-site-weather-ar-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-site-weather-ar-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-site-weather-ar-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-site-weather-ar": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-site-weather-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-site-weather-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-site-weather-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-site-weather": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-submittals-ar-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-submittals-ar-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-submittals-ar-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-submittals-ar": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-submittals-dark-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-submittals-dark": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-submittals-phone": {
+  "text": 12,
+  "scale": 2
+ },
+ "projects-submittals": {
+  "text": 12,
+  "scale": 2
+ }
+}

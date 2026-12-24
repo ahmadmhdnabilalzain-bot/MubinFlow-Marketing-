@@ -219289,8 +219289,378 @@
    "prefixChanged": []
   },
   {
+   "file": "docs/standards/app-design.md",
+   "sha": "941476544055280d",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 2,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "docs/standards/app-look-2.md",
+   "sha": "e163526b61df20b3",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 2,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "docs/standards/app-look-owner-2.md",
+   "sha": "47ef4c279762af98",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 2,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "docs/standards/app-look-owner.md",
+   "sha": "d34ed0de05100044",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 2,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "docs/standards/app-look.md",
+   "sha": "2ffa53a3123e6ee8",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 2,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": [
+    "website"
+   ]
+  },
+  {
+   "file": "skills/account-manager/SKILL.md",
+   "sha": "4f388c864c1bb471",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/account-manager/checklists/recommendation-checks.md",
+   "sha": "d7d365b994404812",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/account-manager/examples/agency-recommendation-rimal.md",
+   "sha": "11d7cf733cfed1f9",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/account-manager/playbooks/recommend-after-assessment.md",
+   "sha": "8cba84e089d03d69",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/account-manager/templates/agency-recommendation.md",
+   "sha": "f026974af065ded6",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
    "file": "skills/business-kit-designer/owner-terms.md",
-   "sha": "1e09e252813c10e3",
+   "sha": "1fd6557921b6e229",
    "service": "logo-and-identity",
    "segment": "craft",
    "date": "2026-12-24",
@@ -219325,10 +219695,10 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/community-manager/owner-terms.md",
-   "sha": "1e09e252813c10e3",
-   "service": "social-campaigns",
-   "segment": "studies",
+   "file": "skills/client-onboarding/frameworks/plain-word-intake.md",
+   "sha": "5409921dd54d4495",
+   "service": "website",
+   "segment": "craft",
    "date": "2026-12-24",
    "before": {
     "1": 0,
@@ -219361,10 +219731,46 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/compliance/digital-accessibility.md",
-   "sha": "adc23f75ec5cef3c",
+   "file": "skills/client-onboarding/frameworks/scope-and-rounds.md",
+   "sha": "fdd445af0bf12c71",
    "service": "website",
-   "segment": "craft",
+   "segment": "order-steps",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/community-manager/owner-terms.md",
+   "sha": "1fd6557921b6e229",
+   "service": "social-campaigns",
+   "segment": "studies",
    "date": "2026-12-24",
    "before": {
     "1": 0,
@@ -219398,7 +219804,7 @@
   },
   {
    "file": "skills/copywriter/owner-terms.md",
-   "sha": "1e09e252813c10e3",
+   "sha": "1fd6557921b6e229",
    "service": "website",
    "segment": "craft",
    "date": "2026-12-24",
@@ -219433,10 +219839,10 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/creative-director/library/j9/email-web-app-direction.md",
-   "sha": "837ca76cdbce4451",
+   "file": "skills/costing-analyst/checklists/cost-sheet-checks.md",
+   "sha": "1fb4dfe6707b4f34",
    "service": "website",
-   "segment": "studies",
+   "segment": "review-bar",
    "date": "2026-12-24",
    "before": {
     "1": 0,
@@ -219469,296 +219875,8 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/crm-email-specialist/library/g6/accessible-email.md",
-   "sha": "e996ee9a13ab4d34",
-   "service": "social-campaigns",
-   "segment": "studies",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/cro-specialist/frameworks/accessibility-for-conversion.md",
-   "sha": "5579c701df4f393c",
-   "service": "website",
-   "segment": "craft",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/cro-specialist/frameworks/calls-to-action.md",
-   "sha": "1bbe92a837ba4a33",
-   "service": "website",
-   "segment": "craft",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/cro-specialist/frameworks/page-speed-and-mobile.md",
-   "sha": "25e7619c77d566dd",
-   "service": "website",
-   "segment": "craft",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/cro-specialist/frameworks/prompts-and-overlays.md",
-   "sha": "d2a619b35181bf9f",
-   "service": "website",
-   "segment": "craft",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/cro-specialist/library/f5/video-on-page.md",
-   "sha": "0eb324abaade49ac",
-   "service": "website",
-   "segment": "studies",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/cro-specialist/playbooks/wireframe-and-component-rules.md",
-   "sha": "553ea5f47be8efee",
-   "service": "website",
-   "segment": "craft",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/design-foundations/phone/forms-and-keyboards.md",
-   "sha": "757763c5f1c89ba6",
-   "service": "website",
-   "segment": "craft",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/design-foundations/phone/thumb-zones-and-targets.md",
-   "sha": "c5a34134eb64cce5",
+   "file": "skills/costing-analyst/frameworks/price-rule.md",
+   "sha": "d9bb491e4ee77a28",
    "service": "website",
    "segment": "craft",
    "date": "2026-12-24",
@@ -219794,7 +219912,7 @@
   },
   {
    "file": "skills/film-editor/owner-terms.md",
-   "sha": "1e09e252813c10e3",
+   "sha": "1fd6557921b6e229",
    "service": "ugc-photo-video",
    "segment": "craft",
    "date": "2026-12-24",
@@ -219830,261 +219948,9 @@
   },
   {
    "file": "skills/generation-specialist/owner-terms.md",
-   "sha": "1e09e252813c10e3",
+   "sha": "1fd6557921b6e229",
    "service": "website",
    "segment": "craft",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/graphic-designer/frameworks/accessibility.md",
-   "sha": "5f04804a8b970913",
-   "service": "website",
-   "segment": "craft",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/graphic-designer/frameworks/dev-handoff.md",
-   "sha": "a175b275d88a3784",
-   "service": "website",
-   "segment": "order-steps",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/graphic-designer/frameworks/responsive-layout.md",
-   "sha": "38f1e8f7731b5ce4",
-   "service": "website",
-   "segment": "craft",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/graphic-designer/frameworks/small-screen.md",
-   "sha": "0c315e7ffe44c9d4",
-   "service": "website",
-   "segment": "craft",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/graphic-designer/frameworks/wcag-22-design.md",
-   "sha": "20e584e457ffdec6",
-   "service": "website",
-   "segment": "craft",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/graphic-designer/playbooks/web-brand-assets-and-icons.md",
-   "sha": "3132ce6991b62834",
-   "service": "website",
-   "segment": "craft",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/industry-playbooks/website-order.md",
-   "sha": "72791bad5d26ae82",
-   "service": "website",
-   "segment": "order-steps",
    "date": "2026-12-24",
    "before": {
     "1": 0,
@@ -220118,7 +219984,7 @@
   },
   {
    "file": "skills/logo-designer/owner-terms.md",
-   "sha": "1e09e252813c10e3",
+   "sha": "1fd6557921b6e229",
    "service": "logo-and-identity",
    "segment": "craft",
    "date": "2026-12-24",
@@ -220153,8 +220019,8 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/motion-design/catalogue/choosing.md",
-   "sha": "7716847224feccef",
+   "file": "skills/managing-director/frameworks/liability-and-insurance.md",
+   "sha": "54b7416c78e41f41",
    "service": "website",
    "segment": "craft",
    "date": "2026-12-24",
@@ -220189,10 +220055,46 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/motion-design/reduced-motion-and-lottie-weight.md",
-   "sha": "f782c8c3b377824f",
+   "file": "skills/managing-director/playbooks/pricing-and-packaging.md",
+   "sha": "85e87cfd2754ec36",
    "service": "website",
    "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/operations-manager/checklists/review-recommendation.md",
+   "sha": "498e4c089fa8fa7a",
+   "service": "website",
+   "segment": "review-bar",
    "date": "2026-12-24",
    "before": {
     "1": 0,
@@ -220226,7 +220128,7 @@
   },
   {
    "file": "skills/performance-lead/owner-terms.md",
-   "sha": "1e09e252813c10e3",
+   "sha": "1fd6557921b6e229",
    "service": "social-campaigns",
    "segment": "craft",
    "date": "2026-12-24",
@@ -220262,7 +220164,7 @@
   },
   {
    "file": "skills/ppc-specialist/owner-terms.md",
-   "sha": "1e09e252813c10e3",
+   "sha": "1fd6557921b6e229",
    "service": "social-campaigns",
    "segment": "craft",
    "date": "2026-12-24",
@@ -220297,152 +220199,8 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/quality-reviewer/frameworks/accessibility-rows.md",
-   "sha": "9022eefe3b314800",
-   "service": "website",
-   "segment": "review-bar",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/quality-reviewer/frameworks/website-standard.md",
-   "sha": "18942a8ff47f70bf",
-   "service": "website",
-   "segment": "review-bar",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/quality-reviewer/library/measured-qc/design-print-qa.md",
-   "sha": "9c6600b16ca22b80",
-   "service": "website",
-   "segment": "review-bar",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/quality-reviewer/library/measured-qc/web-qa.md",
-   "sha": "1b79406d4a9aac0d",
-   "service": "website",
-   "segment": "review-bar",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
    "file": "skills/quality-reviewer/owner-terms.md",
-   "sha": "b87201767b2b8837",
+   "sha": "2cccf20e936c7212",
    "service": "website",
    "segment": "review-bar",
    "date": "2026-12-24",
@@ -220478,7 +220236,7 @@
   },
   {
    "file": "skills/seo-specialist/owner-terms.md",
-   "sha": "1e09e252813c10e3",
+   "sha": "1fd6557921b6e229",
    "service": "seo-geo",
    "segment": "craft",
    "date": "2026-12-24",
@@ -220514,7 +220272,79 @@
   },
   {
    "file": "skills/social-media-manager/owner-terms.md",
-   "sha": "43d6645079ed79b1",
+   "sha": "d5f19a098fd4f80d",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/social-media-manager/playbooks/briefing-conduct.md",
+   "sha": "d2b428753e05c1bd",
+   "service": "social-content",
+   "segment": "order-steps",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/social-media-manager/playbooks/scheduling-service.md",
+   "sha": "449b599fb2bcc210",
    "service": "social-content",
    "segment": "craft",
    "date": "2026-12-24",
@@ -220550,7 +220380,7 @@
   },
   {
    "file": "skills/sound-designer/owner-terms.md",
-   "sha": "88bddc8333074cfc",
+   "sha": "898bb9fb815a1eaa",
    "service": "website",
    "segment": "craft",
    "date": "2026-12-24",
@@ -220585,80 +220415,8 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/taste/library/sector-bars/food-beverage-culinary.md",
-   "sha": "ca80f6b364c6f453",
-   "service": "website",
-   "segment": "studies",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/web-developer/checklists/pre-handoff.md",
-   "sha": "496f9428b545aa82",
-   "service": "website",
-   "segment": "review-bar",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/web-developer/frameworks/accessibility-aa.md",
-   "sha": "2b100810a7498993",
+   "file": "skills/web-developer/owner-terms.md",
+   "sha": "1fd6557921b6e229",
    "service": "website",
    "segment": "craft",
    "date": "2026-12-24",
@@ -220693,9 +220451,9 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/web-developer/frameworks/award-teardown-a.md",
-   "sha": "89082ec2f4aa7e39",
-   "service": "website",
+   "file": "skills/app-marketing/push-and-in-app-messages.md",
+   "sha": "c07a901b82b00997",
+   "service": "social-content",
    "segment": "craft",
    "date": "2026-12-24",
    "before": {
@@ -220729,9 +220487,9 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/web-developer/frameworks/award-techniques.md",
-   "sha": "1dd236b6c119870e",
-   "service": "website",
+   "file": "skills/app-marketing/uae-app-sectors.md",
+   "sha": "985b324db5bb67d5",
+   "service": "social-content",
    "segment": "craft",
    "date": "2026-12-24",
    "before": {
@@ -220765,549 +220523,9 @@
    "prefixChanged": []
   },
   {
-   "file": "skills/web-developer/frameworks/brand-and-art-direction.md",
-   "sha": "1ef94298307685e7",
-   "service": "website",
-   "segment": "craft",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/web-developer/frameworks/design-system-and-tokens.md",
-   "sha": "57cd5fa9b3b0bad0",
-   "service": "website",
-   "segment": "craft",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/web-developer/frameworks/frontend-feasibility.md",
-   "sha": "31c02c7cdeefbf2c",
-   "service": "website",
-   "segment": "craft",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/web-developer/frameworks/media-and-fonts.md",
-   "sha": "1d991fbca6cbfaac",
-   "service": "website",
-   "segment": "craft",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/web-developer/frameworks/performance-budget.md",
-   "sha": "5413cb4cbb1a2c88",
-   "service": "website",
-   "segment": "craft",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/web-developer/frameworks/scene-craft-techniques.md",
-   "sha": "19aa0c836f84021a",
-   "service": "website",
-   "segment": "craft",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/web-developer/frameworks/scene-fallbacks-and-rtl.md",
-   "sha": "de788a1140c9f1ff",
-   "service": "website",
-   "segment": "craft",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/web-developer/frameworks/video-led-pages.md",
-   "sha": "3d3381352b7fbca5",
-   "service": "website",
-   "segment": "craft",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/web-developer/library/craft/cap-a11y.md",
-   "sha": "036e904249ab42b3",
-   "service": "website",
-   "segment": "studies",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/web-developer/library/craft/spatial-starter.md",
-   "sha": "83910ef5631d56f5",
-   "service": "website",
-   "segment": "studies",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/web-developer/library/rich/accessibility-3d-motion.md",
-   "sha": "2dd10831403f5457",
-   "service": "website",
-   "segment": "studies",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/web-developer/library/rich/playbook-scroll-story.md",
-   "sha": "9b314cf1a72ca7ae",
-   "service": "website",
-   "segment": "studies",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/web-developer/library/w1/3d-post-and-budgets.md",
-   "sha": "86a1238b7f0659af",
-   "service": "website",
-   "segment": "studies",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/web-developer/library/w2/playbook-story-scroll.md",
-   "sha": "5a598d6e044f53e6",
-   "service": "website",
-   "segment": "studies",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/web-developer/library/w2/rive-lottie.md",
-   "sha": "1c96386a054df847",
-   "service": "website",
-   "segment": "studies",
-   "date": "2026-12-24",
-   "before": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "after": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0,
-    "7": 0,
-    "8": 0,
-    "9": 0,
-    "10": 0,
-    "11": 1,
-    "12": 0
-   },
-   "prefixChanged": []
-  },
-  {
-   "file": "skills/web-developer/library/w3/idea-patterns-from-the-best.md",
-   "sha": "feadc62bc32f600c",
-   "service": "website",
+   "file": "skills/community-manager/frameworks/voice-by-brand.md",
+   "sha": "32885d670298e096",
+   "service": "social-campaigns",
    "segment": "studies",
    "date": "2026-12-24",
    "before": {
@@ -221342,8 +220560,116 @@
   },
   {
    "file":
-    "skills/web-developer/library/w3/playbook-3d-launch-or-story-site.md",
-   "sha": "b717fc03a4fbbf7f",
+    "skills/community-manager/frameworks/whatsapp-message-count-design.md",
+   "sha": "d515e241caa3f3fa",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/compliance/comparative-and-endorsements.md",
+   "sha": "e2818e23ced580be",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/copywriter/frameworks/sector-government.md",
+   "sha": "db1e37a5e618b14e",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/copywriter/library/l8/push-and-chatbot-copy.md",
+   "sha": "50462f0a04d67ce7",
    "service": "website",
    "segment": "studies",
    "date": "2026-12-24",
@@ -221378,11 +220704,298 @@
    "prefixChanged": []
   },
   {
-   "file":
-    "skills/web-developer/library/w3/playbook-restaurant-3d-menu-site.md",
-   "sha": "a62792dc7c58bc23",
+   "file": "skills/costing-analyst/frameworks/arabic-client-line.md",
+   "sha": "a0057350b9edb302",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/costing-analyst/library/m5/analogy-and-parametric.md",
+   "sha": "8a1b58fecea9f9b1",
    "service": "website",
    "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/costing-analyst/library/m5/example-clinic-range.md",
+   "sha": "eeb4d1ed6f104e8b",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/creative-director/examples/sahaab-creative-direction.md",
+   "sha": "8e514570e1b38652",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/graphic-designer/playbooks/build-a-modular-kit.md",
+   "sha": "d9774878f2eae688",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/graphic-designer/playbooks/piece-with-pages.md",
+   "sha": "7caf38f2f3a26ff8",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/graphic-designer/playbooks/social-carousel.md",
+   "sha": "c4e5a72799ade37b",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/graphic-designer/playbooks/template-system.md",
+   "sha": "bc45e7409e3df825",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/graphic-designer/playbooks/web-visuals.md",
+   "sha": "335e92c0dbd2ce64",
+   "service": "website",
+   "segment": "craft",
    "date": "2026-12-24",
    "before": {
     "1": 0,
@@ -221417,6 +221030,2471 @@
   {
    "file": {
     "join": [
+     "skills/marketing-strategist/examples/plan-for-a-non-marketer",
+     "-noor-bakery.md"
+    ]
+   },
+   "sha": "8c9d23b85bfbc34e",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/ppc-specialist/examples/sahaab-plan.md",
+   "sha": "0b5176d8cfab2d6b",
+   "service": "seo-geo",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/seo-specialist/playbooks/local-seo-multi-location.md",
+   "sha": "5de9d5d14f8933e4",
+   "service": "seo-geo",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/seo-specialist/playbooks/site-order-seo-brief.md",
+   "sha": "c27b15b0b5d3d7df",
+   "service": "website",
+   "segment": "order-steps",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/social-media-manager/examples/assessment-social-sahaab.md",
+   "sha": "175409ac1cfa4df2",
+   "service": "social-content",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 1,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "docs/standards/maker-refusals.md",
+   "sha": "7aaa4518afb243f1",
+   "service": "website",
+   "segment": "rules",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": []
+  },
+  {
+   "file": "skills/business-kit-designer/owner-terms.md",
+   "sha": "486be29da63d26f4",
+   "service": "logo-and-identity",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/community-manager/owner-terms.md",
+   "sha": "486be29da63d26f4",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/compliance/digital-accessibility.md",
+   "sha": "adc23f75ec5cef3c",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/copywriter/owner-terms.md",
+   "sha": "486be29da63d26f4",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/creative-director/library/j9/email-web-app-direction.md",
+   "sha": "837ca76cdbce4451",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/crm-email-specialist/library/g6/accessible-email.md",
+   "sha": "e996ee9a13ab4d34",
+   "service": "social-campaigns",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/cro-specialist/frameworks/accessibility-for-conversion.md",
+   "sha": "5579c701df4f393c",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/cro-specialist/frameworks/calls-to-action.md",
+   "sha": "1bbe92a837ba4a33",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/cro-specialist/frameworks/page-speed-and-mobile.md",
+   "sha": "25e7619c77d566dd",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/cro-specialist/frameworks/prompts-and-overlays.md",
+   "sha": "d2a619b35181bf9f",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/cro-specialist/library/f5/video-on-page.md",
+   "sha": "0eb324abaade49ac",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/cro-specialist/playbooks/wireframe-and-component-rules.md",
+   "sha": "553ea5f47be8efee",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/design-foundations/phone/forms-and-keyboards.md",
+   "sha": "757763c5f1c89ba6",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/design-foundations/phone/thumb-zones-and-targets.md",
+   "sha": "c5a34134eb64cce5",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/film-editor/owner-terms.md",
+   "sha": "486be29da63d26f4",
+   "service": "ugc-photo-video",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/generation-specialist/owner-terms.md",
+   "sha": "486be29da63d26f4",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/graphic-designer/frameworks/accessibility.md",
+   "sha": "5f04804a8b970913",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/graphic-designer/frameworks/dev-handoff.md",
+   "sha": "a175b275d88a3784",
+   "service": "website",
+   "segment": "order-steps",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/graphic-designer/frameworks/responsive-layout.md",
+   "sha": "38f1e8f7731b5ce4",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/graphic-designer/frameworks/small-screen.md",
+   "sha": "0c315e7ffe44c9d4",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/graphic-designer/frameworks/wcag-22-design.md",
+   "sha": "20e584e457ffdec6",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/graphic-designer/playbooks/web-brand-assets-and-icons.md",
+   "sha": "3132ce6991b62834",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/industry-playbooks/website-order.md",
+   "sha": "72791bad5d26ae82",
+   "service": "website",
+   "segment": "order-steps",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/logo-designer/owner-terms.md",
+   "sha": "486be29da63d26f4",
+   "service": "logo-and-identity",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/motion-design/catalogue/choosing.md",
+   "sha": "7716847224feccef",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/motion-design/reduced-motion-and-lottie-weight.md",
+   "sha": "f782c8c3b377824f",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/performance-lead/owner-terms.md",
+   "sha": "486be29da63d26f4",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/ppc-specialist/owner-terms.md",
+   "sha": "486be29da63d26f4",
+   "service": "social-campaigns",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/quality-reviewer/frameworks/accessibility-rows.md",
+   "sha": "9022eefe3b314800",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/quality-reviewer/frameworks/website-standard.md",
+   "sha": "18942a8ff47f70bf",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/quality-reviewer/library/measured-qc/design-print-qa.md",
+   "sha": "9c6600b16ca22b80",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/quality-reviewer/library/measured-qc/web-qa.md",
+   "sha": "1b79406d4a9aac0d",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/quality-reviewer/owner-terms.md",
+   "sha": "8afbf9272c79f48d",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/seo-specialist/owner-terms.md",
+   "sha": "486be29da63d26f4",
+   "service": "seo-geo",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/social-media-manager/owner-terms.md",
+   "sha": "6dc85ab4cbaa234f",
+   "service": "social-content",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/sound-designer/owner-terms.md",
+   "sha": "357ff715467f49ad",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/taste/library/sector-bars/food-beverage-culinary.md",
+   "sha": "ca80f6b364c6f453",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/web-developer/checklists/pre-handoff.md",
+   "sha": "496f9428b545aa82",
+   "service": "website",
+   "segment": "review-bar",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/web-developer/frameworks/accessibility-aa.md",
+   "sha": "2b100810a7498993",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/web-developer/frameworks/award-teardown-a.md",
+   "sha": "89082ec2f4aa7e39",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/web-developer/frameworks/award-techniques.md",
+   "sha": "1dd236b6c119870e",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/web-developer/frameworks/brand-and-art-direction.md",
+   "sha": "1ef94298307685e7",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/web-developer/frameworks/design-system-and-tokens.md",
+   "sha": "57cd5fa9b3b0bad0",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/web-developer/frameworks/frontend-feasibility.md",
+   "sha": "31c02c7cdeefbf2c",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/web-developer/frameworks/media-and-fonts.md",
+   "sha": "1d991fbca6cbfaac",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/web-developer/frameworks/performance-budget.md",
+   "sha": "5413cb4cbb1a2c88",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/web-developer/frameworks/scene-craft-techniques.md",
+   "sha": "19aa0c836f84021a",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/web-developer/frameworks/scene-fallbacks-and-rtl.md",
+   "sha": "de788a1140c9f1ff",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/web-developer/frameworks/video-led-pages.md",
+   "sha": "3d3381352b7fbca5",
+   "service": "website",
+   "segment": "craft",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/web-developer/library/craft/cap-a11y.md",
+   "sha": "036e904249ab42b3",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/web-developer/library/craft/spatial-starter.md",
+   "sha": "83910ef5631d56f5",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/web-developer/library/rich/accessibility-3d-motion.md",
+   "sha": "2dd10831403f5457",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/web-developer/library/rich/playbook-scroll-story.md",
+   "sha": "9b314cf1a72ca7ae",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/web-developer/library/w1/3d-post-and-budgets.md",
+   "sha": "86a1238b7f0659af",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/web-developer/library/w2/playbook-story-scroll.md",
+   "sha": "5a598d6e044f53e6",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/web-developer/library/w2/rive-lottie.md",
+   "sha": "1c96386a054df847",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": "skills/web-developer/library/w3/idea-patterns-from-the-best.md",
+   "sha": "feadc62bc32f600c",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file":
+    "skills/web-developer/library/w3/playbook-3d-launch-or-story-site.md",
+   "sha": "b717fc03a4fbbf7f",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file":
+    "skills/web-developer/library/w3/playbook-restaurant-3d-menu-site.md",
+   "sha": "a62792dc7c58bc23",
+   "service": "website",
+   "segment": "studies",
+   "date": "2026-12-24",
+   "before": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "after": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 4,
+    "6": 0,
+    "7": 0,
+    "8": 0,
+    "9": 0,
+    "10": 0,
+    "11": 0,
+    "12": 0
+   },
+   "prefixChanged": [
+    "seo-geo"
+   ]
+  },
+  {
+   "file": {
+    "join": [
      "skills/web-developer/library/w3/playbook-showroom-configurat",
      "or-site.md"
     ]
@@ -221430,13 +223508,13 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 0,
+    "5": 4,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 1,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -221444,16 +223522,18 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 0,
+    "5": 4,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 1,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "seo-geo"
+   ]
   },
   {
    "file": "skills/web-developer/library/w3/playbook-studio-showcase-site.md",
@@ -221466,13 +223546,13 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 0,
+    "5": 4,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 1,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -221480,16 +223560,18 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 0,
+    "5": 4,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 1,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "seo-geo"
+   ]
   },
   {
    "file": "skills/web-developer/library/w3/playbook-tech-product-page.md",
@@ -221502,13 +223584,13 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 0,
+    "5": 4,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 1,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -221516,16 +223598,18 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 0,
+    "5": 4,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 1,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "seo-geo"
+   ]
   },
   {
    "file": "skills/web-developer/library/w3/recurring-stacks-by-site-kind.md",
@@ -221538,13 +223622,13 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 0,
+    "5": 4,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 1,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -221552,16 +223636,18 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 0,
+    "5": 4,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 1,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "seo-geo"
+   ]
   },
   {
    "file": "skills/web-developer/library/w3/weight-ledger-from-teardowns.md",
@@ -221574,13 +223660,13 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 0,
+    "5": 4,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 1,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -221588,20 +223674,22 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 0,
+    "5": 4,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 1,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "seo-geo"
+   ]
   },
   {
    "file": "skills/web-developer/owner-terms.md",
-   "sha": "1e09e252813c10e3",
+   "sha": "486be29da63d26f4",
    "service": "website",
    "segment": "craft",
    "date": "2026-12-24",
@@ -221610,13 +223698,13 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 0,
+    "5": 4,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 1,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -221624,16 +223712,18 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 0,
+    "5": 4,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 1,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "seo-geo"
+   ]
   },
   {
    "file": "skills/web-developer/playbooks/core-web-vitals.md",
@@ -221646,13 +223736,13 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 0,
+    "5": 4,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 1,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -221660,16 +223750,18 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 0,
+    "5": 4,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 1,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "seo-geo"
+   ]
   },
   {
    "file": "skills/web-developer/playbooks/wordpress-build-maintain.md",
@@ -221682,13 +223774,13 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 0,
+    "5": 4,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 1,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -221696,16 +223788,18 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 0,
+    "5": 4,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 1,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "seo-geo"
+   ]
   },
   {
    "file": "skills/website-guide/minimum-bar.md",
@@ -221718,13 +223812,13 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 0,
+    "5": 4,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 1,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -221732,16 +223826,18 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 0,
+    "5": 4,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 1,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "seo-geo"
+   ]
   },
   {
    "file": "skills/website-guide/owner-guide-2.md",
@@ -221754,13 +223850,13 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 0,
+    "5": 4,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 1,
+    "11": 0,
     "12": 0
    },
    "after": {
@@ -221768,16 +223864,18 @@
     "2": 0,
     "3": 0,
     "4": 0,
-    "5": 0,
+    "5": 4,
     "6": 0,
     "7": 0,
     "8": 0,
     "9": 0,
     "10": 0,
-    "11": 1,
+    "11": 0,
     "12": 0
    },
-   "prefixChanged": []
+   "prefixChanged": [
+    "seo-geo"
+   ]
   }
  ]
 }

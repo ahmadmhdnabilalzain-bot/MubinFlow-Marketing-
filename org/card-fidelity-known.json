@@ -78,8 +78,29 @@
   ]
  },
  "noise": {
+  "4az": {
+   "zp6jv1": "owner's quote or a pointer, no rule of its own"
+  },
+  "4bh": {
+   "dg1o7l": "owner's quote or a pointer, no rule of its own"
+  },
+  "4bl": {
+   "1rnb2i0": "owner's quote or a pointer, no rule of its own"
+  },
+  "4cq": {
+   "1ukjnb8": "carded in other words"
+  },
+  "4da": {
+   "ocdtxy": "owner's quote or a pointer, no rule of its own"
+  },
   "4dq": {
    "uvm9ml": "fragment of a split owner quote; card has it whole"
+  },
+  "4dv": {
+   "1qqrva1": "replaced or met by a later entry; listed in org/settled"
+  },
+  "4e": {
+   "1j6k7z": "owner's quote or a pointer, no rule of its own"
   },
   "4eb": {
    "gkpa5j": "tail of one owner quote; scope all applies it"
@@ -87,11 +108,98 @@
   "4ec": {
    "3jy8u3": "fragment of a split owner quote"
   },
+  "4en": {
+   "ekzt9d": "carded in other words"
+  },
   "4fu": {
    "6g9y6u": "closing words of one owner sentence"
   },
+  "4gj": {
+   "1h18yw5": "carded in other words"
+  },
+  "4gk": {
+   "1t8xzra": "replaced or met by a later entry; listed in org/settled"
+  },
+  "4gq": {
+   "117i09j": "a price, replaced by 4ro",
+   "jw2662": "a price, replaced by 4ro"
+  },
+  "4gu": {
+   "1jn04ep": "owner's quote or a pointer, no rule of its own",
+   "bjzyjh": "owner's quote or a pointer, no rule of its own"
+  },
+  "4gw": {
+   "5hwzz2": "carded in other words"
+  },
+  "4he": {
+   "75sm5r": "carded in other words"
+  },
+  "4hl": {
+   "16aj4dr": "the lead's build or study work, no seat acts on it"
+  },
+  "4ho": {
+   "19ogsm2": "a price, replaced by 4ro",
+   "1790mk": "a price, replaced by 4ro",
+   "5c3thd": "a price, replaced by 4ro",
+   "23tj88": "a price, replaced by 4ro",
+   "11zuzln": "a price, replaced by 4ro"
+  },
+  "4iz": {
+   "1msnc3o": "one own order only"
+  },
+  "4ld": {
+   "14hv6ty": "owner's quote or a pointer, no rule of its own",
+   "k7a33s": "owner's quote or a pointer, no rule of its own",
+   "11aq21y": "owner's quote or a pointer, no rule of its own",
+   "1gzd5n1": "owner's quote or a pointer, no rule of its own"
+  },
+  "4lo": {
+   "1nrocm9": "replaced or met by a later entry; listed in org/settled",
+   "wayjtp": "replaced or met by a later entry; listed in org/settled",
+   "13krbir": "replaced or met by a later entry; listed in org/settled"
+  },
+  "4ne": {
+   "85coqg": "the lead's build or study work, no seat acts on it"
+  },
+  "4nl": {
+   "55u8q": "the lead's build or study work, no seat acts on it"
+  },
   "4nt": {
    "yiyoci": "empty list marker in the ledger text, no rule"
+  },
+  "4nu": {
+   "b11p8t": "the lead's build or study work, no seat acts on it"
+  },
+  "4oy": {
+   "1nivcuw": "carded in other words"
+  },
+  "4ry": {},
+  "4se": {
+   "1vjp5vg": "the lead's build or study work, no seat acts on it"
+  },
+  "4ty": {
+   "1bghw7y": "carded in other words"
+  },
+  "4vc": {
+   "erb68m": "owner's quote or a pointer, no rule of its own"
+  },
+  "4vi": {
+   "u1jfbu": "the lead's build or study work, no seat acts on it",
+   "ehf2ew": "the lead's build or study work, no seat acts on it",
+   "1xstp1b": "the lead's build or study work, no seat acts on it",
+   "mwyy98": "the lead's build or study work, no seat acts on it",
+   "o4yoh8": "the lead's build or study work, no seat acts on it",
+   "72stok": "the lead's build or study work, no seat acts on it",
+   "qpq7qc": "the lead's build or study work, no seat acts on it",
+   "69j5mb": "the lead's build or study work, no seat acts on it",
+   "2fp07e": "the lead's build or study work, no seat acts on it"
+  },
+  "4vy": {
+   "1gv9hfc": "the lead's build or study work, no seat acts on it",
+   "a0ulvy": "the lead's build or study work, no seat acts on it"
+  },
+  "4wa": {
+   "1f0jqfk": "carded in other words"
   },
   "4wj": {
    "1jvir46": "carded; the rest is the code's state then",
@@ -189,114 +297,6 @@
   "5aw": {
    "197d5ww": "owner's quote, no rule of its own"
   },
-  "4e": {
-   "1j6k7z": "owner's quote or a pointer, no rule of its own"
-  },
-  "4az": {
-   "zp6jv1": "owner's quote or a pointer, no rule of its own"
-  },
-  "4bh": {
-   "dg1o7l": "owner's quote or a pointer, no rule of its own"
-  },
-  "4bl": {
-   "1rnb2i0": "owner's quote or a pointer, no rule of its own"
-  },
-  "4cq": {
-   "1ukjnb8": "carded in other words"
-  },
-  "4da": {
-   "ocdtxy": "owner's quote or a pointer, no rule of its own"
-  },
-  "4dv": {
-   "1qqrva1": "replaced or met by a later entry; listed in org/settled"
-  },
-  "4en": {
-   "ekzt9d": "carded in other words"
-  },
-  "4gj": {
-   "1h18yw5": "carded in other words"
-  },
-  "4gk": {
-   "1t8xzra": "replaced or met by a later entry; listed in org/settled"
-  },
-  "4gq": {
-   "117i09j": "a price, replaced by 4ro",
-   "jw2662": "a price, replaced by 4ro"
-  },
-  "4gu": {
-   "1jn04ep": "owner's quote or a pointer, no rule of its own",
-   "bjzyjh": "owner's quote or a pointer, no rule of its own"
-  },
-  "4gw": {
-   "5hwzz2": "carded in other words"
-  },
-  "4he": {
-   "75sm5r": "carded in other words"
-  },
-  "4hl": {
-   "16aj4dr": "the lead's build or study work, no seat acts on it"
-  },
-  "4ho": {
-   "19ogsm2": "a price, replaced by 4ro",
-   "1790mk": "a price, replaced by 4ro",
-   "5c3thd": "a price, replaced by 4ro",
-   "23tj88": "a price, replaced by 4ro",
-   "11zuzln": "a price, replaced by 4ro"
-  },
-  "4iz": {
-   "1msnc3o": "one own order only"
-  },
-  "4ld": {
-   "14hv6ty": "owner's quote or a pointer, no rule of its own",
-   "k7a33s": "owner's quote or a pointer, no rule of its own",
-   "11aq21y": "owner's quote or a pointer, no rule of its own",
-   "1gzd5n1": "owner's quote or a pointer, no rule of its own"
-  },
-  "4lo": {
-   "1nrocm9": "replaced or met by a later entry; listed in org/settled",
-   "wayjtp": "replaced or met by a later entry; listed in org/settled",
-   "13krbir": "replaced or met by a later entry; listed in org/settled"
-  },
-  "4ne": {
-   "85coqg": "the lead's build or study work, no seat acts on it"
-  },
-  "4nl": {
-   "55u8q": "the lead's build or study work, no seat acts on it"
-  },
-  "4nu": {
-   "b11p8t": "the lead's build or study work, no seat acts on it"
-  },
-  "4oy": {
-   "1nivcuw": "carded in other words"
-  },
-  "4se": {
-   "1vjp5vg": "the lead's build or study work, no seat acts on it"
-  },
-  "4ty": {
-   "1bghw7y": "carded in other words"
-  },
-  "4vc": {
-   "erb68m": "owner's quote or a pointer, no rule of its own"
-  },
-  "4vi": {
-   "u1jfbu": "the lead's build or study work, no seat acts on it",
-   "ehf2ew": "the lead's build or study work, no seat acts on it",
-   "1xstp1b": "the lead's build or study work, no seat acts on it",
-   "mwyy98": "the lead's build or study work, no seat acts on it",
-   "o4yoh8": "the lead's build or study work, no seat acts on it",
-   "72stok": "the lead's build or study work, no seat acts on it",
-   "qpq7qc": "the lead's build or study work, no seat acts on it",
-   "69j5mb": "the lead's build or study work, no seat acts on it",
-   "2fp07e": "the lead's build or study work, no seat acts on it"
-  },
-  "4vy": {
-   "1gv9hfc": "the lead's build or study work, no seat acts on it",
-   "a0ulvy": "the lead's build or study work, no seat acts on it"
-  },
-  "4wa": {
-   "1f0jqfk": "carded in other words"
-  },
-  "4ry": {},
   "5bb": {
    "1g4z25u": "carded; the rest tells the lead which checks to mend"
   },
@@ -312,6 +312,9 @@
   },
   "5bq": {
    "1f4uep4": "a one-time hold on one pick, not a rule for later cards"
+  },
+  "5cd": {
+   "139xd6p": "one order's own build work; held on that order as an amendment"
   }
  }
 }

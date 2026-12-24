@@ -43,8 +43,16 @@ function fileOf(root, page, ref) {
 const size = (f) => fs.statSync(f).size;
 const kb = (n) => `${Math.ceil(n / KB)} KB`;
 
+/** Whether a <picture> offers every screen a WebP or AVIF in sizes: then
+ * the <img> behind it is only the fallback and never loads. */
+const offers = (body) => (body.match(/<source\b[^>]*>/gi) ?? [])
+  .some((t) => /image\/(avif|webp)/i.test(attr(t, 'type') ?? '')
+    && attr(t, 'srcset') && !has(t, 'media'));
+const unloaded = (html) => html.replace(/<picture\b[\s\S]*?<\/picture>/gi,
+  (p) => (offers(p) ? p.replace(/<img\b[^>]*>/gi, '') : p));
+
 function pictures(root, page, html, out) {
-  for (const tag of html.match(/<(img|source)\b[^>]*>/gi) ?? []) {
+  for (const tag of unloaded(html).match(/<(img|source)\b[^>]*>/gi) ?? []) {
     const set = attr(tag, 'srcset');
     const refs = [attr(tag, 'src'), ...(set ?? '').split(',')
       .map((s) => s.trim().split(/\s+/)[0])];

@@ -5,32 +5,32 @@ token is counted as four characters unless a line says it was measured.
 
 ## What was upgraded (from git)
 
-132 commits touched the pool's map, scope, cards or door in the last day:
+135 commits touched the pool's map, scope, cards or door in the last day:
 - Lead rulings 24 December: no size ceiling, concept watermark words, 44 px
   phone targets, pick is final; settled lines and checks
+- Ledger 5cc to 5ce, brief for the Marketing screens, joins regenerated
+- Live 3D: new model calls listed; register rows keep their line numbers
 - Rule hunt, websites: mend header, card, depth and drop wording
 - Rule hunt, websites: mend depth, stock, naming and access wording
 - Film rules: grades and records after the second round
 - LEDGER 5cb: an entered opening ends on the product's own full page
 - Rule hunt, websites: mend pages that offer what was refused
 - Owner terms: no price is stated while none is set (5ca)
+- Live 3D: the web developer can write a module; walk-in filed as first
 - Rule cards under the digest limit; social report needs replies only with ads
 - Ledger 5ca: no selling price is set until the builds are done
-- Rule cards: no set first question in any service
-- Ledger 5bz: a client's chat is never silent, never gone
-- Line audit sweep 15: 15 changed files read whole, three packs mended
 
-Ingest journal: 298 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 369 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-2102 sources, 12690 KB.
+2103 sources, 12691 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 26 | 205 KB |
-| craft | 944 | 6409 KB |
+| rules | 27 | 206 KB |
+| craft | 944 | 6410 KB |
 | taste | 41 | 131 KB |
 | studies | 814 | 4383 KB |
 | review-bar | 256 | 1417 KB |
@@ -45,7 +45,7 @@ Ingest journal: 298 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1792 sources (10639 KB) are common to every service and copied into this one;
+1793 sources (10641 KB) are common to every service and copied into this one;
 215 (1357 KB) are shared with some services; 95 (707 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
@@ -56,7 +56,7 @@ own.
 
 ## How an agent uses it
 
-The door: every call of the service carries 29 rule and order-step files
+The door: every call of the service carries 30 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
 Rule cards: 187 cards of 122 owner rules (17607 characters) bind this service;
@@ -66,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 302 KB | 77311 |
-| review | 217 KB | 55669 |
-| plan | 181 KB | 46319 |
-| study | 286 KB | 73273 |
-| all | 178 KB | 45634 |
+| make | 303 KB | 77474 |
+| review | 218 KB | 55832 |
+| plan | 182 KB | 46482 |
+| study | 287 KB | 73436 |
+| all | 179 KB | 45796 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 279595 | 69899 |
+| stable door prefix (cached) | 280287 | 70072 |
 | pack list after it | 462 | 116 |
 
 By size, 91.1 per cent of a call is the stable prefix, which a warm call reads

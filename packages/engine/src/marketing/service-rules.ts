@@ -39,6 +39,8 @@ function costOf(micros: number, rate: Rate):
  * route not in the fixed table is refused `no-price`. */
 export function marketingServicePrice(input: {
   route: string; workMicros: number; roundMicros: number; rate: Rate;
+  /** A dry run takes a price not set yet as 0 (5ca). */
+  practice?: boolean;
 }): { ok: true; price: string; priceFils: number; costFils: number;
   marginFils: number; flag: boolean }
   | MarketingRefusal<Why> {
@@ -48,7 +50,7 @@ export function marketingServicePrice(input: {
   const item = MARKETING_ROUTE_ITEM[input.route];
   if (item === undefined) return marketingRefuse("no-price",
     `${input.route}: ${MARKETING_NO_PRICE_TEXT}.`);
-  const fixed = marketingFixedPriceFils(item);
+  const fixed = marketingFixedPriceFils(item, input.practice);
   if (!fixed.ok) return marketingRefuse("no-price", fixed.message);
   const cost = costOf(input.workMicros + input.roundMicros, input.rate);
   if (!cost.ok) return cost;
@@ -56,7 +58,8 @@ export function marketingServicePrice(input: {
   if (!price) return marketingRefuse("too-large",
     "The price cannot be money.");
   return { ok: true, price, priceFils: fixed.fils, costFils: cost.fils,
-    marginFils: fixed.fils - cost.fils, flag: cost.fils * 2 > fixed.fils };
+    marginFils: fixed.fils - cost.fils,
+    flag: fixed.fils > 0 && cost.fils * 2 > fixed.fils };
 }
 
 /** The price of work beyond the estimate (a new order, 4ea): open,

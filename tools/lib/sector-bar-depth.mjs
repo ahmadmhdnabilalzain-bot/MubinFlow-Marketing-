@@ -9,6 +9,7 @@ import path from 'node:path';
 import { buildOf } from './build-folder.mjs';
 import { conceptOf } from './concept-of.mjs';
 import { liveModel } from './rich-media-record.mjs';
+import { motionOf } from './order-wiring.mjs';
 
 const FILM = /\.(mp4|webm|mov)$/i;
 const CODE = /\.(m?js|html)$/i;
@@ -37,16 +38,19 @@ const MISSING = {
   },
 };
 
-/** Why the newest build lacks its concept's declared depth; [] when it
- * carries it, or when no concept or build is filed yet. */
+/** Why the newest build lacks the order's treatment (the one chosen, else
+ * the concept's own); [] when it carries it, or when no concept or build
+ * is filed yet. */
 export function builtDepthProblems(order, orderFile) {
   const build = orderFile && buildOf(order, orderFile);
   if (!build) return [];
   const base = path.dirname(orderFile);
   // filed paths are from the working folder, not the order's (make-util)
-  const concept = conceptOf(order);
-  const missing = MISSING[concept?.depth]
+  // the choice names advance 3D `made-3d`, a concept `pre-made-3d`
+  const chosen = motionOf(order)?.replace(/^made-3d$/, 'pre-made-3d');
+  const depth = chosen ?? conceptOf(order)?.depth;
+  const missing = MISSING[depth]
     ?.(walk(path.resolve(base, build.dir)), order, base);
-  return missing ? [`sector bar: the concept declares ${concept.depth} and `
-    + `the build holds ${missing} (5bb)`] : [];
+  return missing ? [`sector bar: the ${chosen ? 'order chose'
+    : 'concept declares'} ${depth} and the build holds ${missing} (5bb)`] : [];
 }

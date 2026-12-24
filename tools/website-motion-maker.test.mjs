@@ -293,7 +293,8 @@ test('the judge gets a film as its note, never as frames (4ox)', async () => {
       loop: { filmWatch: { liftedBy: '9zz' } },
       describe: async (f, o) => noted.push([f, o.root]),
       ask: async (q) => { sent = q;
-        return { text: 'VERDICT: approved', model: q.model, costUsd: 0 }; } },
+        return { text: 'VERDICT: approved\nSCORE: 95/100',
+          model: q.model, costUsd: 0 }; } },
   });
   assert.deepEqual(noted, [[file, docsDir(card)]]);
   assert.equal(sent.notesRoot, docsDir(card));

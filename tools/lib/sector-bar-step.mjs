@@ -19,6 +19,7 @@ import { heldWhy } from './picture-judge.mjs';
 import { seatModel } from './floor-run.mjs';
 import { barFor } from './sector-bar.mjs';
 import { builtDepthProblems } from './sector-bar-depth.mjs';
+import { pageReviewDue, pageReviewStep } from './page-review.mjs';
 import { barDue, blindSet, combineDuels, compareTask, enough, oursAlone,
   POINTS_TASK, readPoints, readRanking, verdictOf }
   from './sector-bar-compare.mjs';
@@ -134,6 +135,22 @@ async function sendBack(ctx, entry) {
     ...(again.doc ? { doc: again.doc } : {}) };
 }
 
+/** Past the comparison, in a run of its own, the reviewer judges the
+ * page and files the verdict approval needs; what falls short goes to
+ * the builder. */
+async function reviewed(ctx) {
+  const why = blocked(readOrder(ctx.file), ctx.deps);
+  if (!pageReviewDue(readOrder(ctx.file))) {
+    return { ok: true, note: `${BAR}: not due` };
+  }
+  if (why) return wait(why);
+  const done = await pageReviewStep(ctx);
+  if (done.ok || !done.returns) return done;
+  return sendBack(ctx, { why: `the reviewer refused the page: ${
+    done.returns.join(' | ')}`, returns: done.returns.map((r) => ({
+    seat: BUILD_SEATS[0], why: r })) });
+}
+
 /** `ctx`: { file, flow, jobNumber, deps, maker }. */
 export async function barCompareStep(ctx) {
   const { file, deps = {} } = ctx;
@@ -144,7 +161,7 @@ export async function barCompareStep(ctx) {
     return sendBack(ctx, { why: flat.join('; '), returns: [
       { seat: BUILD_SEATS[0], why: flat.join('; ') }] });
   }
-  if (!barDue(order, file)) return { ok: true, note: `${BAR}: not due` };
+  if (!barDue(order, file)) return reviewed(ctx);
   const bar = barFor(order);
   if (!bar.ok) return wait(bar.why);
   const why = blocked(order, deps);
@@ -162,5 +179,6 @@ export async function barCompareStep(ctx) {
   note(file, 'compare');
   const entry = await compare(ctx, got);
   writeOrder(file, fileCompare(readOrder(file), entry));
+  // the reviewer's look is the next run of this step
   return entry.weaker ? sendBack(ctx, entry) : { ok: true };
 }

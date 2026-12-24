@@ -73,6 +73,8 @@ export type QueueDeps = { config: HostConfig; db: SqlRunner;
   /** The profile study step of a content order (see `Work.study`). */
   study?: (client: string, order: string) =>
   Promise<{ ok: boolean; message?: string }>;
+  /** A real host: a making or reviewing step needs the full search. */
+  strictSearch?: boolean;
   /** The real parts the tools reach: brand kit, senders, finishing,
    * the speed test. */
   tools?: Pick<Parameters<typeof marketingToolHost>[2], "parts" | "finish"
@@ -140,6 +142,7 @@ function agentOf(d: QueueDeps, inner: Inner): Handler {
     limits: { maxTurns: 60, maxSeconds: 900, maxCostMicros:
       d.config.queue.runCeilingMicros }, clock: d.ports.clock, ids: d.ids,
     session: d.session, sink: { event: () => undefined },
+    strictSearch: d.strictSearch === true,
     services: storedServices(d.ports.store),
     ...(jobsRoot ? { jobsRoot } : {}) });
   const real = jobsRoot ? withJobCap(made, d.ports.store, jobsRoot) : made;

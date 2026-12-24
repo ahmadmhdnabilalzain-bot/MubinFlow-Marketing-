@@ -11,7 +11,7 @@ components for a page.
 ## Inputs
 
 `creative-brief`, `brand-guidelines`, `landing-page-spec` and `cro-audit`
-(goal, structure, findings), `copy-deliverable` in both languages,
+(goal, structure, findings), `copy-deliverable` in the chosen languages,
 `lifecycle-map` when the visuals are for email or message flows the
 client runs,
 `review-decision`. Page goal and the one action come from the spec.
@@ -41,7 +41,7 @@ client runs,
    playbook; avoid carousels in the hero (they hide the message).
 9. Spec hand-off per the developer hand-off framework. Include
    image sizes, density variants, `alt` text, motion and states.
-10. Review the build at 360, 768 and 1440 in both languages. Done when
+10. Review the build at 360, 768 and 1440 in each chosen language. Done when
     deviations are listed.
 
 ## Decision points
@@ -57,7 +57,7 @@ client runs,
 
 ## Quality gate
 
-Contrast table, alt text, token use, image weights, both languages,
+Contrast table, alt text, token use, image weights, chosen languages,
 no raster text in the hero, spec sheet attached.
 
 ## Output

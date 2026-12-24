@@ -19,7 +19,8 @@ import { pageHeight, SITE_WIDTHS }
 import { CONTROLS, a11yRead, clickAll, focusProbe, readControls,
   readForms, readTraits } from './site-qa-dom.mjs';
 import { serve } from './site-qa-serve.mjs';
-import { readLoader, readPictures, readText } from './site-qa-read.mjs';
+import { readEdges, readLoader, readPictures, readText }
+  from './site-qa-read.mjs';
 import { contrastFaults, gapFaults, loaderFaults, motionFaults,
   pictureFaults } from './site-qa-more.mjs';
 import { motionRead } from './site-qa-motion.mjs';
@@ -133,6 +134,19 @@ function watch(page, base, icons = []) {
   return out;
 }
 
+/** From this width the page's grid is narrower than the window, so
+ * nothing stands closer to a side than its margin, or WIDE_GUTTER. */
+const WIDE = 1440;
+const WIDE_GUTTER = 48;
+
+export function gutterFaults({ grid, out }, width) {
+  if (width < WIDE) return [];
+  const least = Math.min(grid, WIDE_GUTTER);
+  return out.filter((e) => e.gap < least).map((e) => `layout: `
+    + `${e.what} stands ${e.gap} px from the edge; keep the page's grid `
+    + 'margin');
+}
+
 /** One width: every check on the page as a visitor meets it. */
 async function checkWidth(browser, base, file, width, d, hrefs) {
   const ctx = await browser.newContext({ viewport: viewportOf(width),
@@ -161,6 +175,7 @@ async function checkWidth(browser, base, file, width, d, hrefs) {
     const more = [...loaderFaults([...new Set([...early,
       ...await page.evaluate(readLoader)])]),
     ...contrastFaults(await page.evaluate(readText)),
+    ...gutterFaults(await page.evaluate(readEdges), width),
     ...pictureFaults(await page.evaluate(readPictures))];
     await page.evaluate(clickAll);
     await page.waitForTimeout(100);

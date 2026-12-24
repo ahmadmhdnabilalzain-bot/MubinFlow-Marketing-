@@ -4,6 +4,14 @@
 const stays = (why, at) => at.map(([file, has]) => ({ file, has, why }));
 
 export const ALLOW = [
+  ...stays('the passage budget a call carries, as retrieve() holds it', [
+    ['picked-pages.mjs', 'MAX_CHARS'],
+  ]),
+  ...stays('the search reader path carries no pool: a short list out and '
+    + 'its own prompts in keep it from making or judging', [
+    ['reader-prompts.mjs', 'list.length > 12'],
+    ['usage.mjs', 'PROMPT_MAX'],
+  ]),
   ...stays('provider maximum', [
     ['fal-scribe.mjs', 'MAX_AUDIO_BYTES'],
     ['rerank-client.mjs', 'slice(0, 1500)'],
