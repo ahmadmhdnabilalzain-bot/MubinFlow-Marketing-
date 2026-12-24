@@ -4,7 +4,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { sharedOf } from './lib/make-text.mjs';
-import { orderContext, contextParts } from './lib/order-context.mjs';
+import { orderContext, contextParts, talkNamed }
+  from './lib/order-context.mjs';
+import { gateBrief } from './lib/gate-rules.mjs';
 import { amendmentsText } from './lib/visual-flow-amend.mjs';
 
 const order = JSON.parse(fs.readFileSync(
@@ -29,4 +31,29 @@ test('the lean block keeps what only the intake holds', () => {
   for (const u of intake.uploads.filter((x) => x.summary)) {
     assert.ok(lean.includes(JSON.stringify(u.summary).slice(1, -1)), u.name);
   }
+});
+
+test('a talk line an amendment holds whole is named, not written twice',
+  () => {
+    const said = 'The footer names the maker and links the privacy page.';
+    const planted = 'A planted line nobody else holds: the door is teal.';
+    const talk = `**Client:** ${said}\n**Client:** ${planted}`;
+    const got = talkNamed(talk, [said], []);
+    assert.equal(got, `**Client:** (Amendment 1)\n**Client:** ${planted}`);
+    assert.equal(talkNamed(talk, [], [`- add page "x" ${said}`]),
+      `**Client:** (Change 1)\n**Client:** ${planted}`);
+    assert.equal(talkNamed('**Client:** yes', ['yes'], []),
+      '**Client:** yes');
+  });
+
+test('a card order\'s maker is told only the gates that can fail it, '
+  + 'each list once', () => {
+  const brief = gateBrief('website-concept', { order });
+  assert.ok(!brief.includes('[distinct,'), 'one concept: nothing to differ');
+  assert.ok(!brief.includes('[bench,'));
+  assert.ok(brief.includes('[card-pick,'));
+  const name = 'MubinFlow - Insurance Brokers, MubinFlow - Marketing';
+  assert.equal(brief.split(name).length - 1, 1);
+  const other = gateBrief('website-concept', { order: {} });
+  assert.ok(other.includes('[distinct,') && other.includes('[bench,'));
 });

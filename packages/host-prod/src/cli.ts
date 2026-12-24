@@ -113,7 +113,8 @@ if (cmd === "app") {
 } else if (cmd === "runner") {
   await ticker(hostId("runner"));
 } else {
-  await serveWorker(host, stop.signal, { log: (l) => console.log(l) });
+  await serveWorker(host, stop.signal,
+    { wiring, log: (l) => console.log(l) });
 }
 await health.close();
 await host.close();

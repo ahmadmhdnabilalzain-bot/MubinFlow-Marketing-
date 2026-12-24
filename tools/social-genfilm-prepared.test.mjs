@@ -225,3 +225,17 @@ test('the loop\'s film craft pages carry the method', () => {
     assert.match(craftFor({ work, people: true }).text, METHOD, work);
   }
 });
+
+test('takes are made of three framings at most, and the count is shown',
+  async () => {
+    const { dir, list } = whole();
+    Object.assign(list.shotList[0], { person: true, framing: 'wide',
+      placement: 'centre' });
+    fs.writeFileSync(path.join(dir, 'p1-made-parts.json'), JSON.stringify({
+      testTake: ['medium', 'close-up', 'detail'].map((framing) => ({
+        files: [], shot: { framing } })) }));
+    const { r, paid } = await make(list, { dir, approved: true,
+      take: false });
+    assert.match(r.error, /3 framings at most, and 3 are used/);
+    assert.deepEqual(paid, []);
+  });

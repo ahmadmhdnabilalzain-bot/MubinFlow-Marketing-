@@ -31,6 +31,8 @@ export type FinishOutput = {
   measures: Record<string, unknown>; device: string; machineMs: number;
   /** The delivery profile the file passed, for an export. */
   delivered?: string;
+  /** The named stills of the exported timeline. */
+  holds?: { from: number; to: number; name: string }[];
   /** The files of a picture export, each through its own profile. */
   pictures?: FinishPicture[];
 };

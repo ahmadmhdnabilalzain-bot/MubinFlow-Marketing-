@@ -9,7 +9,7 @@ import { MarketingId } from "./marketing-id";
 import { MarketingPeriod } from "./marketing-fields";
 import { MarketingWasteCause } from "./marketing-tools-make";
 import {
-  MarketingClientId, MarketingFileRef, MarketingHash,
+  MarketingClientId, MarketingFileRef, MarketingHash, MarketingHolds,
   MarketingMediaKind, MarketingUsdMicros,
 } from "./marketing-product-ids";
 import { boundedText } from "./marketing-bounds";
@@ -148,6 +148,8 @@ export const MarketingFinishingAct = z.strictObject({
   /** The frame-rate class an export named (rule 5ai); the post made
    * from the file carries it. */
   rateClass: z.enum(["animation", "cinematic", "film"]).optional(),
+  /** The named stills the exported timeline holds. */
+  holds: MarketingHolds.optional(),
   outcome: z.enum(["done", "refused", "failed"]),
   reason: text(1, 300).optional(),
   /** The key of the job that made the act: an act that ran again after

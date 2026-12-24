@@ -66,6 +66,9 @@ export async function marketingToolMake(env: MarketingToolEnv,
     : make(env, i, plan.view);
 }
 
+const FILM_ELSEWHERE = "a film is made in the film flow, with its "
+  + "prepared list (cast, places, shot list, judged test take), not here";
+
 async function make(env: MarketingToolEnv, i: Input,
   view: MarketingGenerationPlanView): Promise<MarketingToolAnswer> {
   const { attempts, routes } = makeKit(env);
@@ -80,6 +83,10 @@ async function make(env: MarketingToolEnv, i: Input,
   if (!asset) {
     return marketingToolNo("plan-refused", "not-in-plan: the plan has "
       + "no such asset");
+  }
+  // one road for films: the film flow checks the prepared list first
+  if (asset.kind.startsWith("film-")) {
+    return marketingToolNo("plan-refused", FILM_ELSEWHERE);
   }
   const need = settingOf(asset, "need") ?? "any";
   const row = marketingMakeRoute(routes, asset.kind, need);

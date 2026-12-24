@@ -94,7 +94,7 @@ const KINDS = ["text", "image", "carousel", "infographic",
 /** Publishes one post; resumes from the steps noted. */
 export async function liPublish(ctx: LiCtx, client: string, s: Session,
   p: MarketingPost, x: Extra, steps: Steps): Ans<Done> {
-  ctx = classed(ctx, p.rateClass);
+  ctx = classed(ctx, p.rateClass, p.holds);
   if (!KINDS.includes(p.kind)) return no(`LinkedIn: no page read shows `
     + `how to publish "${p.kind}"`);
   if (p.platformFields.privacy !== undefined

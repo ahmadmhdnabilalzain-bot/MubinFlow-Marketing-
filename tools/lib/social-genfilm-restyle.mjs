@@ -89,7 +89,8 @@ export async function restyleFilm({ film, files, plate, id, dir, d }) {
     return { ...recordOf({ film, clip, got, probe, seconds, out, d }),
       ...kept };
   } catch (e) {
-    return { error: String(e?.message ?? e) };
+    return { ...(e?.unprepared ? { unprepared: true } : {}),
+      error: String(e?.message ?? e) };
   }
 }
 

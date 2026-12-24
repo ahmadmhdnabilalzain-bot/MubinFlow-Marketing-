@@ -1975,7 +1975,7 @@
   "evidence": [
    "tools/logo-bans.test.mjs",
    "tools/logo-bans-b.test.mjs",
-   "tools/logo-bans-order.test.mjs"
+   "tools/logo-live-run.test.mjs"
   ],
   "why": "standard carried by every seat; order gate step runs the bans"
  },

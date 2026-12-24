@@ -25,6 +25,9 @@ export interface LogoEvents {
 export type Made = JobResult;
 /** The makers: each does its work and answers ok or says why not. */
 export interface LogoMakers {
+  /** Writes the logo brief and has the account manager pass it. */
+  brief(c: string, o: string): Promise<Made & { brief?: string;
+    reviewer?: string }>;
   routes(c: string, o: string, set: number): Promise<Made>;
   /** `said`: the client's own words for this run, oldest first. */
   adjust(c: string, o: string, said?: string[]): Promise<Made>;
@@ -76,15 +79,19 @@ function said(list: LogoEvent[], of: "feedback" | "taste" | "fact") {
   return asked.slice(list.filter((e) => e.kind === done).length);
 }
 
+type Extra = { languages?: string[]; brief?: string; reviewer?: string };
+
 // an answered fact opens a new round of the routes: a run that stopped
 // to ask is not a run that failed
 const madeBefore = (step: string, list: LogoEvent[]) =>
   list.filter((e) => e.kind === LEAVES[step]
-    || (step === "routes" && e.kind === "facts-given")).length;
+    || ((step === "routes" || step === "brief")
+      && e.kind === "facts-given")).length;
 
 function work(m: LogoMakers, step: string, c: string, o: string,
-  list: LogoEvent[]): Promise<Made & { languages?: string[] }> {
+  list: LogoEvent[]): Promise<Made & Extra> {
   switch (step) {
+    case "brief": return m.brief(c, o);
     case "routes":
     case "routes-more": return m.routes(c, o, setsMade(list) + 1);
     case "adjust": return m.adjust(c, o, said(list, "feedback"));
@@ -100,8 +107,10 @@ function work(m: LogoMakers, step: string, c: string, o: string,
 }
 
 function eventsAfter(step: string, list: LogoEvent[], at: string,
-  r: { languages?: string[] }): LogoEvent[] {
+  r: Extra): LogoEvent[] {
   switch (step) {
+    case "brief": return [{ kind: "brief-written", text: r.brief!,
+      by: r.reviewer!, at }];
     case "routes":
     case "routes-more": return [{ kind: "routes", set: setsMade(list) + 1,
       routes: 5, at }];

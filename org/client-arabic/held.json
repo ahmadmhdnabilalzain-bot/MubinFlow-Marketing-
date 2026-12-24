@@ -16,6 +16,15 @@
    ]
   },
   "app-logo": {
+   "brief-title": [
+    "Your logo brief: please check it"
+   ],
+   "brief-yes": [
+    "Type yes to confirm it. We design only after that."
+   ],
+   "brief-confirm": [
+    "Confirm the brief"
+   ],
    "title": [
     "Your logo"
    ],
@@ -941,6 +950,9 @@
    "need-facts": [
     "To finish your logo files we still need: ",
     "{items}. Please reply to this message with it."
+   ],
+   "confirm-brief": [
+    "Please read your logo brief on your order page and confirm it."
    ],
    "fact-noted": [
     "Thank you. We noted {fact}: ",

@@ -6,7 +6,7 @@ import { MarketingId } from "./marketing-id";
 import { MarketingRef, marketingProse } from "./marketing-fields";
 import {
   MarketingClientId, MarketingContentKind, MarketingFileRef,
-  MarketingPlatformId,
+  MarketingPlatformId, MarketingHolds,
 } from "./marketing-product-ids";
 import { boundedData } from "./marketing-product-ids";
 import { MarketingLanguageChoice } from "./marketing-order-languages";
@@ -54,6 +54,8 @@ export const MarketingPost = z.strictObject({
   /** The frame-rate class of its film (rule 5ai); a film without one
    * is refused at delivery. */
   rateClass: z.enum(["animation", "cinematic", "film"]).optional(),
+  /** Each film's named stills, by its file, for the posting check. */
+  holds: z.record(MarketingFileRef, MarketingHolds).optional(),
 }).superRefine((p, ctx) => {
   if (p.state === "public" && !p.platformPostId) {
     ctx.addIssue({ code: "custom", path: ["platformPostId"],
