@@ -123,7 +123,7 @@ effects that the cue must not bury; detect on the full mix, then decide.
   voice-over voice. Levels per the dialogue premix.
 - Duck the programme under the cue and bring it back after, for every cue
   [S7441]. Rule [judgment]: while a line plays, the programme sits at
-  least 10 LU below it, measured inside each line, not on the whole mix.
+  least 12 LU below it, measured inside each line, not on the whole mix.
   Run here, the gap between line and programme residue:
   `threshold=0.02 ratio=8` left the programme at -21.5 LUFS, 0.8 LU under
   the line: fail; `threshold=0.01 ratio=20`, -24.7, 2.5 LU: fail;
@@ -183,6 +183,6 @@ Level AA bar the client asked for.
 Hand in: gap table, description script with capacity and word count, the
 duck settings, the measured gap per line, the voice and its consent, the
 WebVTT, the listening check's notes.
-Gate: every line fits its gap; programme 10 LU or more under the line; no
+Gate: every line fits its gap; programme 12 LU or more under the line; no
 line narrates what is heard; listening check passed; no claim of compliance.
 Sources: [S6905][S6908][S6909][S7440][S7441].
