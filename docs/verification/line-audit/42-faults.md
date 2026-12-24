@@ -179,3 +179,14 @@ row shows 0 faults although it has these (mended).
   Said: - Build the scene from the subject's own material.
   Now: - Build the scene from the subject's own material, taken from a model
   or a render, never drawn by code (5bc).
+
+- skills/taste/library/websites/igloo-inc.md
+  line 295; why: particles forming shapes draws by code.
+  Said: a particle cloud that takes mesh shapes;
+  Now: particles that drift over a picture and never form one (5bc);
+
+- skills/taste/library/websites/simetra-bio.md
+  line 64; why: told agents to form figures from particles.
+  Said: - Point clouds are a light way to show changing forms.
+  Now: - Show changing forms with rendered pictures or film; particles only
+  move over them and never form the picture (5bc).

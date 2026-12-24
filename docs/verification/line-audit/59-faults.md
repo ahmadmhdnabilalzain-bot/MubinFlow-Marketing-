@@ -187,3 +187,23 @@
   Said: - Recipe: stylised low scenes per chapter,
   Now: - Recipe: stylised low scenes per chapter from supplied or Blender
   models (5bc),
+
+- skills/taste/library/websites/pendereckis-garden.md
+  line 280; why: a point cloud forms the picture from particles.
+  Said: - Recipe: phone photogrammetry to a point cloud, a point-size shader,
+  Now: - Recipe: phone photogrammetry to a textured model rendered in Blender,
+  never drawn as points by code (5bc),
+
+- skills/taste/library/websites/pendereckis-garden.md
+  line 274; why: particles forming the picture.
+  Said: - A scanned place drawn as points is light on the machine and
+  atmospheric.
+  Now: - A scanned place drawn as points looks atmospheric: theirs. Ours
+  renders the scan as a picture or film (5bc).
+
+- skills/taste/library/websites/star-atlas.md
+  line 338; why: particles forming the picture.
+  Said: - Recipe: point clouds sampled from simple models with a two-colour
+  ramp; size    and blur by depth;
+  Now: - Recipe: supplied or Blender-rendered pictures of the things, a
+  two-colour grade, blur by depth; particles only move over them (5bc);
