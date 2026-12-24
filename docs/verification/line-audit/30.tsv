@@ -22,29 +22,29 @@ skills/managing-director/examples/positioning-and-catalogue-case.md	68	195e758d7
 skills/managing-director/examples/proposal-tharwa-advisory.md	131	880ad5c6794e	918a20a2c6fc	3	Show a finished fixed-fee proposal with terms and open items.
 skills/managing-director/examples/scorecard-example.md	106	690daeeb99d4	889d879cf365	2	Show a filled monthly scorecard with red lines and actions.
 skills/managing-director/examples/tender-response-bahar.md	57	f2266f6acc71	0f1db94bb860	3	Show pricing, float and concentration tests deciding a tender bid.
-skills/managing-director/frameworks/agency-economics.md	195	1f62e3eef0e3	-	0	Read margin, concentration, late payers and savings without moving price.
-skills/managing-director/frameworks/ai-agency-pricing.md	223	316d05fe9f3c	42e2aa2e50f7	3	Treat agent-run packages at held prices and check cost to serve.
+skills/managing-director/frameworks/agency-economics.md	195	1f62e3eef0e3	ecb1a1fbeb31	0	Read margin, concentration, late payers and savings without moving price.
+skills/managing-director/frameworks/ai-agency-pricing.md	223	316d05fe9f3c	ec687d38ebe5	3	Treat agent-run packages at held prices and check cost to serve.
 skills/managing-director/frameworks/ai-operated-agency.md	109	bee9904bcbea	0f11cc82199a	2	Set release levels, disclosure and error accountability for agent work.
 skills/managing-director/frameworks/anti-bribery-and-intermediaries.md	94	64f36c134c75	-	0	Refuse third-party payments around contracts and record the request.
 skills/managing-director/frameworks/arabic-and-uae-leadership.md	114	6c452bbbd1ab	bf0407215738	6	Lead bilingual UAE client work and formal Arabic letters.
 skills/managing-director/frameworks/client-ai-policy-template.md	93	eab3be9303f1	-	0	Send a client a one-page annex on AI use.
 skills/managing-director/frameworks/client-honesty.md	134	01baa1509f3e	8effdbbdeb12	3	Report results and claims truthfully, request first, then advice.
-skills/managing-director/frameworks/collections-and-disputes.md	139	def0bc92ee64	de5c651bcdce	1	Chase late invoices on a dated ladder and settle disputes.
+skills/managing-director/frameworks/collections-and-disputes.md	139	def0bc92ee64	47326478d1fc	1	Chase late invoices on a dated ladder and settle disputes.
 skills/managing-director/frameworks/consult-answer.md	54	1e47abb7e7eb	-	0	Cut a colleague consult answer under six hundred characters.
-skills/managing-director/frameworks/contract-terms.md	186	86fafbb5bfb9	e2d3bf0b5805	11	Draft MSA and SOW terms, new orders, exit and handover.
+skills/managing-director/frameworks/contract-terms.md	186	18bb1b63c8ec	29d537813286	12	Draft MSA and SOW terms, new orders, exit and handover.
 skills/managing-director/frameworks/data-and-confidentiality.md	133	c85e6e322a49	86cededa285b	1	Write data schedules, NDAs and restraint clauses.
-skills/managing-director/frameworks/decision-rights.md	146	8ce9bf033ce1	efc8f27c9c72	7	Decide, delegate or only hear, with limits and records.
+skills/managing-director/frameworks/decision-rights.md	146	8ce9bf033ce1	34f4552f25c3	7	Decide, delegate or only hear, with limits and records.
 skills/managing-director/frameworks/holding-statement.md	90	7f774b593179	-	0	Draft the client release line in a public incident.
 skills/managing-director/frameworks/ip-and-ai-output-rights.md	134	e3f449584f04	d9adf26a7afc	2	Write ownership and AI output clauses in client contracts.
 skills/managing-director/frameworks/liability-and-insurance.md	134	18f5256cbd5e	7170380cc2dc	3	Set liability caps, indemnities and insurance answers.
 skills/managing-director/frameworks/margin-and-risk-budgets.md	112	762d6dd9fdd7	7e6df76a8369	1	Compute margin from clashing records and rank risk spending.
 skills/managing-director/frameworks/media-money-and-transparency.md	142	8dcaf33e266a	f097ed9ced46	3	Keep media money in client accounts and disclose rebates.
 skills/managing-director/frameworks/negotiation.md	139	6deed382e0c7	ade48cb2a667	9	Negotiate terms in writing without ever lowering a price.
-skills/managing-director/frameworks/pipeline-and-cash-flow.md	163	bf1627b20be8	fbd644d8a1cc	14	Forecast pipeline and cash and size late payment risk.
+skills/managing-director/frameworks/pipeline-and-cash-flow.md	159	ebf19e30164c	f13fde72bbcd	16	Forecast pipeline and cash and size late payment risk.
 skills/managing-director/frameworks/pitch-qualification.md	174	af0085db259b	1a7bcdd6ef71	3	Score eight gates before spending strategy time on a pitch.
 skills/managing-director/frameworks/presenting-and-pitching.md	115	61ca7d4e218b	-	0	Advise on presenting a proposal in a room we never enter.
 skills/managing-director/frameworks/pricing-models.md	104	52d02bb19121	1820ac1d19eb	5	Choose how a scope is shaped under a fixed price.
-skills/managing-director/frameworks/pricing-under-pressure.md	158	36e8487e173a	d1373cbb32f7	1	Hold the price under rival, churn and tier pressure.
+skills/managing-director/frameworks/pricing-under-pressure.md	158	36e8487e173a	2c8fb3084873	1	Hold the price under rival, churn and tier pressure.
 skills/managing-director/frameworks/procurement-and-spec-work.md	134	d3992d5848e1	0a1c81f51825	4	Answer supplier packs, buyer terms and free-work requests.
 skills/managing-director/frameworks/proposal-and-sow-anatomy.md	209	0b781e5fb7f8	0775c144febe	4	Write proposals and SOWs with counted scope and fall-backs.
 skills/managing-director/frameworks/quality-governance.md	132	e0214153f2c1	-	0	Apply sign-off gates and decide approve, change or return.
@@ -68,7 +68,7 @@ skills/managing-director/library/l5/agency-brand.md	90	813309b8a935	12da63907965
 skills/managing-director/library/l5/annual-plan.md	82	a44be346e008	0829e563eb7e	2	Turn the year's strategy into numbers, gates and rhythm.
 skills/managing-director/library/l5/culture.md	101	759def7fe10b	1efd029aa16d	3	Set behaviours, review habits and internal communication rules.
 skills/managing-director/library/l5/index.md	16	2e370572fbd9	-	0	List the strategy, people and culture library files.
-skills/managing-director/library/l5/l5-example-scenarios.md	46	7f889c78295c	6b3af585460d	3	Show a cash stress test and its agreed actions.
+skills/managing-director/library/l5/l5-example-scenarios.md	46	7f889c78295c	9027511e69a8	3	Show a cash stress test and its agreed actions.
 skills/managing-director/library/l5/pay-and-incentives.md	91	af62d3e6e0ce	f7953954d15e	1	Design salary bands, bonus pools and reviews.
 skills/managing-director/library/l5/rival-watch.md	92	43da66778e3b	-	0	Read rivals' public material each quarter and decide once.
 skills/managing-director/library/l5/scenarios.md	87	1949d656400f	07f869800edc	2	Stress test cash against downside cases with triggers.
@@ -78,9 +78,9 @@ skills/managing-director/library/m4/crm-open-source.md	77	c27a7f1fd4c3	-	0	Weigh
 skills/managing-director/library/m4/e-signature-open-source.md	72	9cd758573565	-	0	Weigh two open-source signature tools.
 skills/managing-director/library/m4/index.md	17	e73b4003a427	-	0	List the open-source tool depth files.
 skills/managing-director/library/m4/licence-and-hosting.md	103	fabbbe382882	-	0	Read a tool licence and hosting duties before use.
-skills/managing-director/library/m4/m4-example-licence.md	44	948d7ba50263	-	0	Show six licences read for a client service.
-skills/managing-director/library/m4/stack-choice.md	66	49e75d8e674f	-	0	Choose a free tool stack per need with owner approval.
-skills/managing-director/playbooks/ai-package-pricing.md	125	91169209f434	59b639375e08	4	Price a counted package and check cost to serve.
+skills/managing-director/library/m4/m4-example-licence.md	44	948d7ba50263	bf754ff13058	0	Show six licences read for a client service.
+skills/managing-director/library/m4/stack-choice.md	66	49e75d8e674f	23dd57b90f10	0	Choose a free tool stack per need with owner approval.
+skills/managing-director/playbooks/ai-package-pricing.md	125	91169209f434	7dcd4ff3ef7e	4	Price a counted package and check cost to serve.
 skills/managing-director/playbooks/client-report-review.md	87	f43aac3320b0	7ba0028863b8	1	Test figures and claims in monthly client reports.
 skills/managing-director/playbooks/coaching-and-storytelling.md	86	45d081f2930a	8bed184f0d8f	1	Coach senior agents and tell one-fact stories.
 skills/managing-director/playbooks/contract-negotiation.md	126	37360c9efd79	db6d1b039451	1	Turn a client's paper into a signed agreement.
@@ -106,7 +106,7 @@ skills/managing-director/templates/proposal-draft.md	56	2217ba1779ed	07714607d17
 skills/managing-director/templates/proposal.md	118	b39034389adb	2eb128d97c41	3	Write the costed proposal the client signs.
 skills/managing-director/tools.md	69	8f33e493e0f2	ad0543cad382	1	Set up finance, time, pipeline and dashboard tools.
 skills/managing-director/uae.md	125	1287180c6b69	0ceaa71f72b6	1	Check UAE licence, tax, payment and registration facts.
-skills/marketing-analyst/SKILL.md	249	89ce2dfd3265	-	0	Own measurement, dashboards and monthly client reports.
+skills/marketing-analyst/SKILL.md	249	89ce2dfd3265	dcd373beefb5	0	Own measurement, dashboards and monthly client reports.
 skills/marketing-analyst/checklists/pre-handoff.md	38	be49ed66b48e	a3738aad5449	1	Pass data, analysis and safety checks before handoff.
 skills/marketing-analyst/checklists/report-review.md	44	78199dcacd93	b40e4d20d4ce	1	Review a report before sign-off.
 skills/marketing-analyst/checklists/review-and-coaching.md	78	2d76caaf93e7	be0a080bf9a2	1	Review another agent's analysis and coach it.
@@ -124,7 +124,7 @@ skills/marketing-analyst/examples/learning-log-rimal.md	85	19f75de5318d	b4f8d145
 skills/marketing-analyst/examples/measurement-plan-sahaab.md	152	eeb6467536d4	-	0	Show a complete clinic measurement plan.
 skills/marketing-analyst/examples/mix-model-brief-hadiya.md	62	edad0ce17b69	-	0	Refuse a confounded regression and size a city test.
 skills/marketing-analyst/examples/performance-report-rimal.md	93	5ff94f332f3c	-	0	Show a weekly analysis with bridge and caveats.
-skills/marketing-analyst/examples/quality-tile-rihla.md	59	8c475c7b8155	-	0	Show a data-quality tile with one test per rule.
+skills/marketing-analyst/examples/quality-tile-rihla.md	59	8c475c7b8155	47a90b2461eb	0	Show a data-quality tile with one test per rule.
 skills/marketing-analyst/examples/report-bridge-dibba.md	39	c9c23e6315ee	29d4f3519ba9	1	Bridge a corrected figure from the one quoted.
 skills/marketing-analyst/examples/setting-change-bayan.md	61	d15c46b96799	-	0	Separate a window change from page effect.
 skills/marketing-analyst/examples/staged-test-noor.md	59	181128331c61	-	0	Stage a small budget test before a big spend.

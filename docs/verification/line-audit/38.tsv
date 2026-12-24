@@ -16,14 +16,14 @@ skills/quality-reviewer/frameworks/severity-and-the-budget.md	142	05610e22f422	-
 skills/quality-reviewer/frameworks/the-bar-at-the-reviewers-desk.md	101	bc73f47c09fe	-	0	test each unit against leaders without rubber-stamping
 skills/quality-reviewer/frameworks/the-critique.md	169	c5d80269671a	-	0	give the eye verdict before running any measure
 skills/quality-reviewer/frameworks/voice-and-likeness-stop.md	103	a502ee51c83f	-	0	stop any imitated voice or face without consent
-skills/quality-reviewer/frameworks/website-standard.md	191	44749f805fa3	3841e11f3c4e	1	gate and score a website on ten lines
+skills/quality-reviewer/frameworks/website-standard.md	191	44749f805fa3	dc2d4b674f70	1	gate and score a website on ten lines
 skills/quality-reviewer/frameworks/words-on-screen-and-captions.md	244	6eca06ace3ad	cb5e25628fa3	3	check drawn words, captions and end-card hold times
 skills/quality-reviewer/library/film-review/side-by-side-films.md	105	9dfd20f41fba	-	0	judge a scroll film beside reference films, or hold
 skills/quality-reviewer/library/measured-qc/artefact-guide.md	179	f87fa8adfc37	-	0	name a picture fault and send it to its fixer
 skills/quality-reviewer/library/measured-qc/design-print-qa.md	193	eb9f6e4853dc	47948febd8b4	4	run type, layout, squint and print preflight rows
 skills/quality-reviewer/library/measured-qc/index.md	53	60f4a64188c3	-	0	route a measured check to the right file
-skills/quality-reviewer/library/measured-qc/measured-qc-run.md	100	923c84970485	76875a7fc59e	1	run a film's measured checks from brief to hand-in
-skills/quality-reviewer/library/measured-qc/measured-qc.md	240	7c24e6929264	8325ddc50b8b	1	measure a film file's faults with exact commands
+skills/quality-reviewer/library/measured-qc/measured-qc-run.md	100	923c84970485	f1a5a2409c6b	1	run a film's measured checks from brief to hand-in
+skills/quality-reviewer/library/measured-qc/measured-qc.md	240	7c24e6929264	18c37c96104f	1	measure a film file's faults with exact commands
 skills/quality-reviewer/library/measured-qc/qc-tools-register.md	119	32ecbe401bf8	68cdaedb39a9	4	name a tool, its licence and whether it ran
 skills/quality-reviewer/library/measured-qc/timed-text-conformance.md	149	05c1138abc9d	68b6f6171511	2	check a subtitle file's limits and fix list
 skills/quality-reviewer/library/measured-qc/video-metrics.md	144	956756c60f62	a2405def408e	1	compare two encodes and pick the right metric

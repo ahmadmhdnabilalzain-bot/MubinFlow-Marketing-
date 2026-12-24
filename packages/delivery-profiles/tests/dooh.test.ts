@@ -58,7 +58,7 @@ describe("the spec checker on files", { timeout: 60_000 }, () => {
   const silent = [...video("1920x1080", 30, 10), ...H264];
   it("passes a silent 1080p 30 fps 10 s file", async () => {
     const f = make("mp4", [...silent, "-b:v", "3000k"]);
-    const r = await checkDoohFile(f, prof("dooh.video.1920x1080"));
+    const r = await checkDoohFile(f, prof("dooh.video.1920x1080"), "animation");
     expect(r.differences).toEqual([]);
     expect(r.ok).toBe(true);
     expect(r.confirm.join(" ")).toMatch(/safe area/);
@@ -66,13 +66,13 @@ describe("the spec checker on files", { timeout: 60_000 }, () => {
   });
   it("refuses another size on a fixed-pixel screen", async () => {
     const f = make("mp4", [...video("1280x720", 30, 10), ...H264]);
-    const r = await checkDoohFile(f, prof("dooh.video.1920x1080"));
+    const r = await checkDoohFile(f, prof("dooh.video.1920x1080"), "animation");
     expect(r.ok).toBe(false);
     expect(r.differences.join()).toMatch(/exactly 1920 x 1080/);
   });
   it("refuses a length that is not 8, 10, 15 or 30", async () => {
     const f = make("mp4", [...video("1920x1080", 30, 12), ...H264]);
-    const r = await checkDoohFile(f, prof("dooh.video.1920x1080"));
+    const r = await checkDoohFile(f, prof("dooh.video.1920x1080"), "animation");
     expect(r.differences.join()).toMatch(/length is 12/);
   });
   it("refuses 60 fps and accepts 29.97", async () => {
@@ -80,24 +80,24 @@ describe("the spec checker on files", { timeout: 60_000 }, () => {
     const lo = make("mp4", [...video("1920x1080", 30000 / 1001, 1),
       ...H264]);
     const p = prof("dooh.video.1920x1080");
-    expect((await checkDoohFile(hi, p)).differences.join())
+    expect((await checkDoohFile(hi, p, "animation")).differences.join())
       .toMatch(/frame rate is 60/);
-    expect((await checkDoohFile(lo, p)).differences.join())
+    expect((await checkDoohFile(lo, p, "animation")).differences.join())
       .not.toMatch(/frame rate/);
   });
   it("advises on sound but does not refuse for it", async () => {
     const f = make("mp4", [...video("1920x1080", 30, 10),
       ...tone(10), ...H264, "-c:a", "aac"]);
-    const r = await checkDoohFile(f, prof("dooh.video.1920x1080"));
+    const r = await checkDoohFile(f, prof("dooh.video.1920x1080"), "animation");
     expect(r.ok).toBe(true);
     expect(r.advice.join()).toMatch(/silent by default/);
   });
   it("refuses a still where a film is wanted", async () => {
     const f = make("png", ["-f", "lavfi", "-i", "testsrc=size=1400x400",
       "-frames:v", "1"]);
-    const r = await checkDoohFile(f, prof("dooh.video.1400x400"));
+    const r = await checkDoohFile(f, prof("dooh.video.1400x400"), "animation");
     expect(r.ok).toBe(false);
-    const ok = await checkDoohFile(f, prof("dooh.still.1400x400"));
+    const ok = await checkDoohFile(f, prof("dooh.still.1400x400"), "animation");
     expect(ok.differences).toEqual([]);
   });
   it("refuses an odd size and a wrong type from measured facts", () => {

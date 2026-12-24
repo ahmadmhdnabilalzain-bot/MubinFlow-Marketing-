@@ -36,10 +36,10 @@ for every family; it never names a field or a setting of one model.
    one second where the editor will cut. Why: a state is the only
    stop the model has.
 7. **Rule 4.7: say what holds, once per shot that shows it.** Repeat
-   the same words for the same part (,
-   repeats dress, tattoos and nails in every shot). Why: repetition
+   the same words for the same part (dress, tattoos and nails,
+   in every shot). Why: repetition
    pins identity better than a longer first description.
-   [to test, rule unchanged] LearnPrompt () says to
+   [to test, rule unchanged] LearnPrompt says to
    state identity words once per clip plus one whole-clip line. We keep
    "repeat per shot" until a paired run shows which holds a face
    better; do not switch on the repository's word.
@@ -67,7 +67,7 @@ for every family; it never names a field or a setting of one model.
   exclusions close the prompt, short.
 - Two moves, two arcs or two lights in one shot.
 - An adjective where a measure or a part exists.
-- A ratio only in words (the field sets it; ).
+- A ratio only in words (the field sets it).
 - Claims: "award-winning", "certified", "compliant".
 - Filler with no checkable effect, each with its reason: "beautiful",
   "stunning" (no part to draw); "dynamic", "epic" (a camera nobody
@@ -85,7 +85,7 @@ for every family; it never names a field or a setting of one model.
   frames or seconds; type is placed in code.
 - Sound: the order is voice (who, age, register, pace, accent),
   space (room, distance), bed, effects with cause, end silence;
-  the line in quotes, with its language and dialect.
+  the line in quotes, with its language and register.
 
 ## Layer 5: dialect
 
@@ -93,7 +93,7 @@ Dialect holds only what differs by family. Everything else is the
 grammar. If a dialect entry restates a grammar rule, delete it.
 
 - Muse Video 2.0: `mode`, duration 4 to 30 s, references by role; sound
-  is native and has no field; no start or end frame
+  is native and has no field; no end frame
   ([model facts](model-facts.md)).
 - Happy Wan: `duration` to 45 s, 50 images, ratio in the field not in
   words ([recipe](recipe-happy-wan.md)).
@@ -141,8 +141,8 @@ Run in this order, all free before any spend.
    - Stray sound, bad lip sync (22, 23): layer 3 sound; layer 5 audio
      fields; voice first.
 
-   Change one layer; never the same prompt twice; never a third try
-   without the operator (`SKILL.md`).
+   Change one layer; never the same prompt twice; never a third try:
+   change the shot (`SKILL.md`).
 
 5. **Sequence check, for a piece of two or more clips.** Answer yes
    or no with evidence from the clips: does the viewer's state change

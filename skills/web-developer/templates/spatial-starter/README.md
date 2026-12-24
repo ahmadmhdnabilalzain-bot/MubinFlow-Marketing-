@@ -2,8 +2,9 @@
 
 A Vite + React + TypeScript project for spatial WebGL pages. Start every
 web build that has a visual hero from here, never from a blank HTML
-page. The demo is an extruded crystal-glass letter, with native scroll
-driving the camera along Z. No object is built from shapes.
+page. The demo floats one supplied 3D model (ours is a stand-in that the
+build refuses until you replace it), with native scroll driving the
+camera along Z. No object is built from shapes.
 
 Stack, exact pins: three 0.187.0, @react-three/fiber 9.8.2,
 @react-three/drei 10.7.9, @react-three/postprocessing 3.2.2,
@@ -35,7 +36,7 @@ URL switches for testing: `?quality=low|medium|high`, `?lang=ar`,
 | 5 | Interaction | `src/interaction/` |
 | 6 | Type overlay | `src/type/`, copy in `src/copy.ts` |
 | 7 | Post | `src/post/Post.tsx` |
-| 8 | Glyph extrude | `src/glyph/` |
+| 8 | Subject model | `src/scene/ModelSubject.tsx` |
 | 9 | Reduced motion | `src/motion/reduced.ts` |
 | - | Demo scene | `src/scene/` (edit this to change the subject) |
 
@@ -50,7 +51,8 @@ hidden and `demand` under reduced motion. drei `PerformanceMonitor`
 calls `stepQuality(-1)` on decline and `+1` on incline, and nudges the
 pixel ratio. When WebGL is missing (or the canvas throws) the shell
 shows `Fallback`: a composed still with real alt text from `copy.ts`.
-Regenerate the stills with `npm run shots` and copy `shots/1440-0.jpg`
+The stills are not shipped: the order supplies them. With the real
+model in place, run `npm run shots` and copy `shots/1440-0.jpg`
 and `shots/375-0.jpg` to `public/stills/hero-desktop.jpg` and
 `hero-phone.jpg`.
 
@@ -109,19 +111,12 @@ One switch: `qualityStore` level. `low` has no composer, `medium` has
 grain and vignette, `high` adds bloom. Do not add effects without
 dropping another.
 
-## 8. Glyph extrude
+## 8. Subject model
 
-```tsx
-const geo = useGlyph(GLYPH_FONT, '&',
-  { size: 5, depth: 0.85, bevel: 0.11 });
-```
-
-Fonts are three.js typeface JSON files (`public/fonts`, name them
-`*.typeface.json`); the starter ships one OFL display face. Another face
-must be supplied in the same JSON form. Holes
-and counters come from `Font.generateShapes`. `crease` sets the facet
-angle for normals.
-Keep each font's licence file beside it in `public/fonts`.
+`src/scene/ModelSubject.tsx` loads `public/models/stand-in.glb`. Put the
+supplied model (with its record) in `public/models`, point `MODEL` at
+it and delete the stand-in: the build refuses a page that holds it.
+Lettering is real type in the overlay, never an extruded glyph.
 
 ## 9. Reduced motion
 
@@ -134,16 +129,8 @@ over the fixed still.
 
 - Black canvas: open the console; check `public/hdr` loads (404s).
 - Slow: add `?quality=low`; if that is fast, the cost is glass or post.
-- Glyph missing: the typeface file must load (Network tab)
-  and contain the character.
+- Model missing: the file must load (Network tab).
 - Type misaligned in Arabic: lines are declared, not measured; edit
   `copy.ts` so each line is short.
 - Software GL gives 1 to 10 fps: judge fps on a GPU, else mark it
   UNVERIFIED (no real handsets are held).
-
-## Known shot artefacts
-
-Speckled or dashed noise on the glass glyph in shots comes from the
-software renderer (SwiftShader): the glass material blends several
-noisy samples per frame and software GL runs too few frames for them to
-settle. It is the likely cause, not proven here; check on a real GPU.

@@ -304,8 +304,10 @@ test('4ma: the system prompt is byte-stable and holds the shared '
 // cost record (org/measured-costs.json) and a new fingerprint.
 // 2026-12-20: scheduling (AED 800) and paid-ads (AED 3,000) left the table
 // by 4ul, 4un and 4uo (scheduling is inside the content packages, the ads
-// service is quoted); no remaining price changed. New print below.
-const PRICE_PRINT = '2bf2aba5048dd3ff';
+// service is quoted); no remaining price changed.
+// 2026-12-24: hosting left the table (we never sell or host, org/settled);
+// no remaining price changed. New print below.
+const PRICE_PRINT = '77237bd03f74b88c';
 
 /** The fingerprint of the prices (id, price, period) and the talent
  * multiplier. */

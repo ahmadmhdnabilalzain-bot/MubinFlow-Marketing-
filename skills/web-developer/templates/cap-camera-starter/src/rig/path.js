@@ -18,7 +18,7 @@ export async function mountPath({ framed: force = false } = {}) {
   const [rig, world] = await Promise.all([
     createRig({ url: '/state/camera.json', shape: PATH_SHAPE }),
     buildWorld()]);
-  const { camera, renderer, scene, lights, post, shadows, floor } = world;
+  const { camera, renderer, scene, lights, post, shadows } = world;
   const probe = new PerspectiveCamera(30, 1, 0.1, 100);
   const state = { framed: force, poses: [], report: [], masks: [] };
   const layout = () => {
@@ -38,7 +38,7 @@ export async function mountPath({ framed: force = false } = {}) {
     const p = pin === null ? sc.progress(now) : 0;
     const v = rig.at(pin === null ? p * LENGTH : stillAt(pin));
     place(camera, v, state);
-    applyLight(v, lights, scene, floor);
+    applyLight(v, lights, scene);
     weigh(els, v.t);
     setProgress(p);
     if (state.framed) {

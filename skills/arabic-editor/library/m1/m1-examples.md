@@ -27,7 +27,7 @@ second is the nominative after `إنّ` and needs the accusative; the
 third is the wrong governed preposition; the fourth contradicts the
 sheet and blocks release; the fifth is stiff, not wrong.
 
-Score: `node scripts/mqm-score.mjs 150 3 4 4 4 5` returned total 8 and
+Score: `scripts/mqm-score.mjs 150 3 4 4 4 5` returned total 8 and
 53.3 per 1000 words, pass true because no limit was agreed. With a
 client limit of 40 the same piece fails until the figure is fixed:
 after the price is corrected, `150 4 4 4 5` is total 3 and 20 per 1000.
@@ -57,7 +57,7 @@ Findings:
   Mirrored. Level 4.
 
 Search: the merchant feed held `أبوظبي مول`, `ابوظبي مول` and `أبو ظبي
-مول`. `node scripts/search-key.mjs --compact` put all three under one
+مول`. `scripts/search-key.mjs --compact` put all three under one
 key, `ابوظبيمول`, so one index entry serves the three queries; the
 display text of each stays as the merchant wrote it. Without
 `--compact` the spaced form stayed apart: the run showed it. The

@@ -1,4 +1,5 @@
 // A 3D shot as data. Units: centimetres, seconds, degrees. Y is up.
+import { MAKER_FPS } from '../../../../tools/lib/frame-rate.mjs';
 import { z } from "zod";
 
 const vec3 = z.tuple([z.number(), z.number(), z.number()]);
@@ -249,7 +250,7 @@ export const shotSchema = z.object({
   seed: z.number().int().min(0),
   canvas: z.object({ width: z.number().int().min(16).max(4096),
     height: z.number().int().min(16).max(4096),
-    fps: z.number().int().min(1).max(120),
+    fps: z.number().int().min(MAKER_FPS.min).max(MAKER_FPS.max),
     seconds: pos.max(60) }).strict(),
   objects: z.array(objectSchema).min(1),
   surface: z.object({ material: materialSchema,

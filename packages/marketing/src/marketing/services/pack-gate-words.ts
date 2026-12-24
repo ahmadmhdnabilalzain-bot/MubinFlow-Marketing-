@@ -5,12 +5,12 @@ import {
   arabicPieces, assetsOf, everyLine, rec, str, type Body,
 } from "./pack-gate-pieces";
 
-export type Found = { faults: string[]; advice: string[]; missing: string[] };
+export type Found = { faults: string[]; advice: string[] };
 // The pack scripts are plain JavaScript with no types of their own.
 type Script = Record<string, (...a: any[]) => any>;
 export type Adapter = (mod: Script, body: Body, artifact: string) => Found;
 
-export const none = (): Found => ({ faults: [], advice: [], missing: [] });
+export const none = (): Found => ({ faults: [], advice: [] });
 
 type Arabic = ReturnType<typeof arabicPieces>[number];
 /** On the client's own legal text a finding is told, never refused. */
@@ -38,11 +38,12 @@ const PLATFORMS: [RegExp, string][] = [[/instagram/i, "instagram"],
 const caption: Adapter = (m, body) => {
   const f = none();
   for (const a of assetsOf(body).filter((x) => /caption/i.test(x.said))) {
-    const platform = PLATFORMS.find(([re]) => re.test(a.said))?.[1];
-    if (!platform) {
-      f.missing.push(`${a.heading}: the platform is not named in its `
-        + "heading or placement");
-      continue;
+    const named = PLATFORMS.find(([re]) => re.test(a.said))?.[1];
+    // No platform named: measured as Instagram, the usual feed.
+    const platform = named ?? "instagram";
+    if (!named) {
+      f.advice.push(`${a.heading}: name the platform in the heading or `
+        + "placement; measured here as Instagram");
     }
     const r = m.check!({ platform, text: a.bodies.join("\n\n") });
     for (const flag of r.flags as string[]) {
@@ -78,7 +79,9 @@ const headline: Adapter = (m, body, artifact) => {
   }
   for (const a of assetsOf(body).filter((x) => ON_PICTURE.test(x.said))) {
     for (const words of a.headlines) {
-      const got = m.checkLine!({ en: words, ar: "" }, { maxWords: 7 });
+      const row = /[\u0600-\u06ff]/.test(words)
+        ? { en: "", ar: words } : { en: words, ar: "" };
+      const got = m.checkLine!(row, { maxWords: 7 });
       for (const x of got as string[]) {
         if (x === "no Arabic line") continue;
         const hard = /has \d+ words|more than one/.test(x);

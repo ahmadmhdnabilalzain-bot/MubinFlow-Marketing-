@@ -1095,7 +1095,7 @@
   ]},
   {"file":
    "najma-print-spec.md",
-   "hash":"6f0ec0c844",
+   "hash":"0596c58120",
    "tags":[
    "foil","sheet","stock","boards","fold","grain","leaflets","short"
   ],"sections":[
@@ -1158,7 +1158,7 @@
   ]},
   {"file":
    "specify-the-print-job.md",
-   "hash":"22da6acb97",
+   "hash":"13d4e5a4a8",
    "tags":[
    "finish","stock","card","done","line","proofs","spec","item"
   ],"sections":[

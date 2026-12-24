@@ -19,7 +19,7 @@ is signed by its signatory, never by an agent. The Account Manager
 confirms client restrictions on outsourcing.
 Your craft is the brief, the comparison and the reconciliation. The full
 vendor method (shortlists, terms, access, offboarding) lives in
-`skills/operations-manager`, playbook vendors-freelancers, named in
+`skills/operations-manager`, playbook vendors, named in
 plain text; this playbook is the project side of it.
 
 A supplier is any organisation or person that supplies resources to the

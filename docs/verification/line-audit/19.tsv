@@ -31,7 +31,7 @@ skills/compositor/examples/wahat-trailer-effects.md	49	28da4059bf33	-	0	hit fram
 skills/compositor/examples/wasl-launch-clock.md	61	43692dfad5aa	-	0	backward clock and hour sum recomputed
 skills/compositor/frameworks/aces-gamut-compression-in-comp.md	73	d02df591ffc6	64eea999d713	1	worked case spoke of a shoot
 skills/compositor/frameworks/alpha-colour-and-bit-depth.md	100	17101d5b856d	-	0	alpha, range and banding rules read
-skills/compositor/frameworks/cinema-delivery-exr-acescg.md	104	1e2d32c4810a	-	0	advice-only cinema sizes and chain read
+skills/compositor/frameworks/cinema-delivery-exr-acescg.md	104	1e2d32c4810a	95f27a0243fb	1	advice-only cinema sizes and chain read
 skills/compositor/frameworks/content-credentials-handback.md	105	68dfc49b680d	-	0	four manifest states and replies read
 skills/compositor/frameworks/crop-arithmetic-phone-footage.md	102	f850a5e2525c	6224ed089a04	2	offered a paid enlargement, twice
 skills/compositor/frameworks/enlargement-and-added-frames.md	88	aa826f4b0268	-	0	no-upscaler rule and checks read
@@ -46,7 +46,7 @@ skills/compositor/frameworks/owner-reply-in-arabic.md	93	e61502bbd586	-	0	both A
 skills/compositor/frameworks/perspective-scale-and-lens.md	130	d1c2a5880aa6	-	0	blur-disc worked case recomputed
 skills/compositor/frameworks/phone-and-encode-test.md	75	91bb311a6465	07ee9483421b	1	phone step waited on a client's person
 skills/compositor/frameworks/product-truth-and-honest-edits.md	134	3d1d47803b21	2c6f10c71237	1	offered a later shoot
-skills/compositor/frameworks/safe-areas-and-bands.md	67	6b99816e9c99	-	0	safe-area pixel figures recomputed
+skills/compositor/frameworks/safe-areas-and-bands.md	67	6b99816e9c99	1239625c5d1d	1	safe-area pixel figures recomputed
 skills/compositor/frameworks/vendor-package-form.md	112	66746712c7f2	26271ba4b8dc	0	advice-only package form read
 skills/compositor/frameworks/who-does-the-work.md	111	233206b6d4d6	619d8b9e255d	1	allowed repeated frames without limit
 skills/compositor/library/h5/ai-matting.md	104	d24282c273a6	-	0	model licences and choosing read
@@ -59,7 +59,7 @@ skills/compositor/library/h5/index.md	63	210888d82396	-	0	unit H5 links read
 skills/compositor/library/h5/integration-match-job.md	59	c713401f86ed	-	0	lens and light job steps read
 skills/compositor/library/h5/marsa-sky-and-extension.md	92	dc4cce9b9295	ffe7f9ade635	1	left a second shoot open to the owner
 skills/compositor/library/h5/matte-craft-2.md	124	6dc687958d08	-	0	despill and core-edge figures read
-skills/compositor/library/h5/matte-job.md	62	627af26a7f6d	-	0	matte job steps and gate read
+skills/compositor/library/h5/matte-job.md	62	627af26a7f6d	2f975b087497	0	matte job steps and gate read
 skills/compositor/library/h5/nakhil-screen-and-solve.md	94	2acc346043c1	-	0	screen and solve example read
 skills/compositor/library/h5/qamar-matte-and-clean.md	89	c98c8d9b3c5a	226fce14b219	1	spoke of a shoot's clean plate
 skills/compositor/library/h5/relight-with-depth.md	89	5ae47fa03b16	-	0	depth, normals and wrap read
@@ -83,7 +83,7 @@ skills/compositor/library/m9/tools-scripts-and-expressions.md	88	0f8960cf8007	-	
 skills/compositor/playbooks/accept-returned-work.md	94	8648a92c715a	d346250d2c41	1	return note priced an enlargement service
 skills/compositor/playbooks/action-effects-and-the-hit-frame.md	178	c6932d018e58	171553989733	1	allowed an enlargement asset
 skills/compositor/playbooks/brief-enlarge-and-repair.md	73	dafa389eacc6	-	0	re-make and repair brief read
-skills/compositor/playbooks/brief-the-desk.md	204	5fe1e41dad8c	-	0	advice-only desk brief and estimates read
+skills/compositor/playbooks/brief-the-desk.md	204	5fe1e41dad8c	cc101f1a0e68	0	advice-only desk brief and estimates read
 skills/compositor/playbooks/clean-up-and-remove.md	101	51734953d463	-	0	removal ladder and gate read
 skills/compositor/playbooks/client-in-the-room.md	91	346b426c9cd6	-	0	advice-only room notes read
 skills/compositor/playbooks/cut-out-a-subject.md	92	d02975fd3dde	e924fc6ee050	1	implied a person could fix a matte
@@ -112,7 +112,7 @@ skills/copywriter/SKILL.md	250	7b2e32ffdd23	-	0	router, principles and authority
 skills/copywriter/ambition-index.md	23	db2283f9fe28	-	0	ambition file list and choosing read
 skills/copywriter/checklists/arabic-calques-and-surfaces.md	55	55d01d898e3b	-	0	calques, hooks and address rules read
 skills/copywriter/checklists/arabic-review.md	57	143cfc0ff5eb	-	0	gate, address and direction checks read
-skills/copywriter/checklists/arabic-text-hygiene.md	96	d8c15cb0f774	-	0	NFC facts and zero-hit order read
+skills/copywriter/checklists/arabic-text-hygiene.md	96	d8c15cb0f774	2540aeb6ad25	0	NFC facts and zero-hit order read
 skills/copywriter/checklists/claims-and-policy.md	112	43f548d32f61	-	0	claim, price and sector checks read
 skills/copywriter/checklists/close-and-escalate.md	50	2f16ff7a84ad	-	0	escalation routes and task note read
 skills/copywriter/checklists/pre-handoff.md	92	7288556914ec	-	0	case, claims and form checks read
@@ -123,6 +123,6 @@ skills/copywriter/examples/car-hire-price-condition.md	48	3926386c3102	03369a32e
 skills/copywriter/examples/car-wash-radio.md	44	e7b449afc569	-	0	radio-check rerun, counts match
 skills/copywriter/examples/daleel-search-ads.md	185	ea77055f3631	d7a48b34d67c	3	Arabic changed the offer; typical for mean
 skills/copywriter/examples/daleel-video-script.md	202	73fccbe2220e	91a81a56712c	3	Arabic changed the offer; beats not identical
-skills/copywriter/examples/fragrance-test-rule.md	56	1bec37b9914c	ff348ad29261	1	cost compared with the wrong figure
-skills/copywriter/examples/furniture-offer-vat.md	33	483fbddd8a45	-	0	price-base rerun, figures match
+skills/copywriter/examples/fragrance-test-rule.md	56	1bec37b9914c	1651cba43533	1	cost compared with the wrong figure
+skills/copywriter/examples/furniture-offer-vat.md	33	483fbddd8a45	0dd154e57214	0	price-base rerun, figures match
 skills/copywriter/examples/gym-promise-check.md	38	8b56b940bc20	-	0	promise check and new first screen read

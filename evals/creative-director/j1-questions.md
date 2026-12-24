@@ -70,9 +70,9 @@ versions, so files open the same everywhere.
 Stage 2, look development: one signed hero frame. A change after
 animation re-renders everything. `library/j1/cgi-vfx-direction.md`.
 
-### J16 (expert) A 10 s, 25 fps turntable takes 6 min a frame. Hours?
-250 frames x 6 min = 1,500 min = 25 machine-hours; on 5 machines,
-5 hours. `library/j1/cgi-vfx-direction.md` [judgment].
+### J16 (expert) A 10 s, 30 fps turntable takes 6 min a frame. Hours?
+300 frames x 6 min = 1,800 min = 30 machine-hours; on 5 machines,
+6 hours. `library/j1/cgi-vfx-direction.md` [judgment].
 
 ### J17 (expert) What are the five components of positioning?
 Competitive alternatives, unique attributes, value, target customer,

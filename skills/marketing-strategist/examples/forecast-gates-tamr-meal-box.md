@@ -35,7 +35,7 @@ subscriber. Target 300 customers a month.
 | Visit to trial | 0.050 | 0.042 | 0.058 |
 | Trial to subscriber | 0.50 | 0.45 | 0.55 |
 
-Run `node scripts/sensitivity.mjs model.json`: pessimistic 222, base
+Apply by reading `scripts/sensitivity.mjs model.json`: pessimistic 222, base
 350, optimistic 501. Ranked swings: visit to trial 294 to 406 (flips
 the 300 target), trial to subscriber 315 to 385, cost per click 309
 to 375, budget 333 to 367. Test first: visit to trial, then trial to

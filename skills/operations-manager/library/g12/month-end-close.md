@@ -19,7 +19,7 @@ month; correct in the next, with a note.
 2. Revenue: all delivered work invoiced; work done but not invoiced
    accrued; deferred revenue for prepaid packages.
 3. Costs: supplier bills in; accrue received but not billed; check
-   freelancers and media against purchase orders
+   suppliers and media against purchase orders
    ([procure to pay](procure-to-pay.md)).
 4. Payroll: posted, with leave and gratuity accruals.
 5. Bank: reconcile every account; list differences with age.

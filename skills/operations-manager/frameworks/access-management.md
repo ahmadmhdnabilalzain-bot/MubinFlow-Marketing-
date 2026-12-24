@@ -140,15 +140,15 @@ week, including a weekend or a public holiday):
 | Scheduler | Their tokens; automations paused | New token |
 | Password vault | Entries rotated | None |
 
-Worked case (invented). A freelancer who is sole admin of a client's
-page stops answering on a Friday at 18:00. The weekend follows. Plan:
-18:30 close our side (sessions, tokens, rotate the shared secrets, list
-the automated jobs on their token); 19:00 write the asset list; the
-Account Manager asks the client's owner to press Connect in the
-app; the scheduler is reconnected on a new token only when a
-second admin exists, so queued items get a manual weekend check by a
-named person. The handover message to the freelancer goes after 19:00.
-Monday is not the start of this plan; it is the review of it.
+Worked case (invented). The client's web contractor who is sole admin of a
+client's page stops answering on a Friday at 18:00. The weekend follows. Plan:
+18:30 close our side (sessions, tokens, rotate the shared secrets, list the
+automated jobs on their token); 19:00 write the asset list; the Account Manager
+asks the client's owner to press Connect in the app; the scheduler is
+reconnected on a new token only when a second admin exists, so queued items get
+a manual weekend check by a named person. The handover message to that
+contractor goes after 19:00. Monday is not the start of this plan; it is the
+review of it.
 
 What the platform asks of an owner with no admin left (documents,
 waiting time) is not set out in a page this pack has read:

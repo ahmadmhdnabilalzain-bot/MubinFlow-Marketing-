@@ -2,8 +2,10 @@
 
 Copy, edit the text and surfaces, build. `main.js` gives magnetic
 buttons, a mouse-only cursor and cards that fall into their grid slots.
-`pile-example.js` is the Rapier pile (drag, throw, sleep); it needs a
-glTF model at the path it loads and an HDRI, which you supply.
+`pile-example.js` is the Rapier pile (drag, throw, sleep); it loads
+`public/models/stand-in.glb` and an HDRI, which you supply. Put the
+supplied model in its place: the build refuses a page holding the
+stand-in. No pile wanted: delete the stand-in and `pile-example.js`.
 Dependencies: three, @dimforge/rapier3d-compat, vite. No GSAP.
 Recipe: `library/craft/cap-physics.md`.
 

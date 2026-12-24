@@ -32,9 +32,9 @@ where one exists, consent on file for any real face or voice, the
    front-facing and well lit: profiles go uncanny under lip sync [judgment].
    Done when the shape is written.
 3. Fix the words first. The script is final before any film: a changed word
-   is a new asset. Cut each line to what one breath carries; plan
-   Arabic at about 2 words a second, so 15 words fill about 7 to 8
-   seconds, then time the real take [judgment]. Done when each line
+   is a new asset. Cut each line to what one breath carries; plan 2.5
+   words a second, so 15 words fill about 6 seconds, then time the real
+   take [judgment]. Done when each line
    fits its clip with a half second of silence at each end.
 4. Choose the route.
    - Route A, voice first: make the speech as its own `voice` asset
@@ -47,9 +47,9 @@ where one exists, consent on file for any real face or voice, the
    - Route A2, pacing from the sound: a reference clip with the speaker's
      still as an image reference and the voice as an audio reference, when
      the picture must follow the sound's pace rather than match each word.
-     A first frame and an audio reference may not share one request on
-     Muse Video 2.0, which has no start frame field [S31]. Accept by transcript
-     and by lip check; do not promise word-exact lips.
+     A start picture (image to video) and an audio reference (reference to
+     video) are different calls [S31]. Accept by transcript and by lip
+     check; do not promise word-exact lips.
    - Route B, in the same pass: write the dialogue inside the film prompt in
      braces, with the language and the manner reinforced before it [judgment].
      Use only for a short, simple English line with no figures, when the
@@ -82,8 +82,9 @@ where one exists, consent on file for any real face or voice, the
 
 - Voice over the next shot, hands out of frame: the safe shape; no lip
   sync needed.
-- Route A (voice first, then lip sync): every Arabic line and every
-  price, name or figure; accept by transcript diff.
+- Route A (voice first, mouth off screen or closed): every Arabic line
+  and every price, name or figure; accept by transcript diff. No tool
+  moves a mouth on a finished clip.
 - Route A2 (pacing from the sound): when the picture follows the
   sound's pace; never promise word-exact lips.
 - Route B (dialogue in the film prompt): English or a short casual line
@@ -109,9 +110,9 @@ fitting; the route chosen with its reason; transcript check in `accept`.
 
 ## Output
 
-One `voice` asset, one `picture`, one silent `film-from-still` and one
-`film-from-still` asset whose model is Lipsync Studio (Route A); or one
-`film-from-words` asset with the dialogue syntax (Route B).
+One `voice` asset, one `picture` and one silent `film-from-still`
+(Route A); or one `film-from-words` asset with the dialogue syntax
+(Route B). Film model and takes: the film method, two takes at most.
 
 ## Failure modes
 
@@ -121,11 +122,8 @@ One `voice` asset, one `picture`, one silent `film-from-still` and one
 - The face changes between the first and last second: too long, or no
   anchor still.
 - A real colleague's face used "for speed": never.
-- Lip sync run at its default mode: the clip bounces; set cut-off or
-  silence [judgment].
-- Arabic mouth shapes under Lipsync Studio: no page read says how well it
-  handles Arabic (Arabic is only listed as a re-voice target [judgment]); not
-  confirmed, so the reviewer's lip check decides.
+- A lip-sync tool used to move the mouth on a finished clip: none is
+  used.
 - Speech laid on top of a clip with ambient voices, or a prompt that
   names room sound beside the speech: the voices fight. Name no
   ambience with the speech; a quiet room is shown, not described.

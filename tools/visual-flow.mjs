@@ -41,6 +41,7 @@ import { arabicHeadlineProblems } from './lib/arabic-headlines.mjs';
 import { conceptOf } from './lib/concept-of.mjs';
 import { ensureReferences } from './lib/ensure-references.mjs';
 import { seoGeoRefusals, vitalsRefusals } from './lib/build-seo-gate.mjs';
+import { ownSiteProductFaults } from './lib/site-launch-step.mjs';
 import {
   brandKept, brandStartProblems, designBrandProblems,
 } from './lib/brand-source.mjs';
@@ -207,6 +208,9 @@ async function build(file, recFile) {
   const bad = [...startProblems('website-build', standsOn(order), needs),
     ...payProblems(row, order), ...seoGeoRefusals(rec, file),
     ...cardDesignFaults(order, rec),
+    // 5bi: our own site's pages, menu and form list, at the build too
+    ...ownSiteProductFaults({ ...order, records: [...order.records,
+      { ...rec, artifact: 'website-build' }] }, file),
     // 5bb: the build's plan is the one the design and the records give
     ...(rec.buildDir ? buildPlanProblems(order,
       path.resolve(path.dirname(file), rec.buildDir)) : [])];

@@ -2,8 +2,8 @@
 
 Dated 2026-12-11. Part of [fault causes](fault-causes.md); the layers and
 the five-question trace are there. Counts are mentions across the 61
-picture samples. Case rows: [picture cases](
-fault-causes-cases-pictures.md). Evidence is "stated" when a sample's own
+picture samples. Case rows are not held in
+this pack. Evidence is "stated" when a sample's own
 notes name it, else "inferred"; no cause was tested by generation.
 
 ## S1 Smoothing of skin and surfaces (19)

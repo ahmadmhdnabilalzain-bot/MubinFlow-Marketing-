@@ -1,6 +1,6 @@
 """Writes SRT and ASS captions with pysubs2 (MIT). Usage:
   captions_write.py JOB.json
-JOB: { "cues": [{start, end, lines}], "lang": "en"|"ar",
+JOB: { "cues": [{start, end, lines}], "lang": a language code,
   "width": px, "height": px, "fontFamily": s, "fontPx": n,
   "encoding": 1|178, "safe": {top, bottom, left, right} (shares),
   "srt": path, "ass": path }

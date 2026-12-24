@@ -12,7 +12,8 @@ import { listFaults } from './lib/social-piece-faults.mjs';
 import { safe } from './lib/social-safe.mjs';
 import { claimFaults } from './lib/social-positioning.mjs';
 
-const brief = { business: 'Rafi Motors', sector: 'car repair in Ajman',
+const brief = { languages: ['en'],
+    business: 'Rafi Motors', sector: 'car repair in Ajman',
   offer: 'Car repair' };
 const drafted = () => positionedBrief({ records: memoryRecords(),
   client: 'rafi', order: 'o1', brief,

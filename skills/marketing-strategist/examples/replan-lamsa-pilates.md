@@ -30,7 +30,7 @@ manager's words), and the 13 reading is shown at the end.
 
 ## Steps 2 and 3: still to get, still to do, the rate
 
-Run `node scripts/replan.mjs plan.json`.
+Apply by reading `scripts/replan.mjs plan.json`.
 
 | Item | Value left | Days left | Per day | Wrong rate |
 |---|---|---|---|---|

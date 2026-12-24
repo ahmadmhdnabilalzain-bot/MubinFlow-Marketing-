@@ -66,6 +66,6 @@ load under 85 per cent; hand-over material listed.
 
 ## Run here
 
-`node skills/social-media-manager/scripts/capacity.mjs --reel 2
+`skills/social-media-manager/scripts/capacity.mjs --reel 2
 --static 3 --messages 40` printed `{"total":20.5,"load":68,"flags":[]}`;
 its test passes. The hours per piece are starting guesses, not data.

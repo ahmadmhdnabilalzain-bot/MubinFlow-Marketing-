@@ -144,9 +144,9 @@ quote. The hours below are your internal measure and never the price.
 5. **Review rounds.** Free rounds: a social piece has a single one
    (5ba), a website or a logo two (4qr); no further round. A new direction or
    rework is a new piece from the package's remainder or a new order,
-   never a price set by hand (see the account manager's [standalone
-   orders](
-   ../../account-manager/playbooks/standalone-service-orders.md)). Hours
+   never a price set by hand (see the account manager's standalone
+   orders (
+   `../../account-manager/playbooks/standalone-service-orders.md`)). Hours
    are your internal measure, never the price (4ch).
 
 Worked case (invented): six shots. A 5 s still patch (1 to 2 h); a

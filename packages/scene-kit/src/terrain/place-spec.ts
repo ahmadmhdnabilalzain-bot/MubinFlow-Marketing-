@@ -1,4 +1,7 @@
 // The place spec: what the owner or an agent writes to ask for a place.
+import {
+  CLASSES, MAKER_FPS, rateFault,
+} from '../../../../tools/lib/frame-rate.mjs';
 import { filmSizeProblem } from "../../../../org/film-sizes.mjs";
 import { type BBox, validateBBox } from "./geo";
 
@@ -35,12 +38,15 @@ function int(n: number, lo: number, hi: number, what: string): number {
 export function validatePlace(i: PlaceInput): PlaceSpec {
   const bbox = validateBBox(i.bbox);
   const f = { kind: "reveal" as FlightKind, altitude: 220, seconds: 8,
-    fps: 24, clearance: 40, lookAhead: 0.15, ...i.flight };
+    fps: CLASSES.animation.deliver,
+    clearance: 40, lookAhead: 0.15, ...i.flight };
   if (!KINDS.includes(f.kind)) throw new Error("place: unknown flight kind");
   if (!(f.altitude > 20 && f.altitude < 5000))
     throw new Error("place: altitude must be 20-5000 m");
   if (!(f.seconds >= 2 && f.seconds <= 60))
     throw new Error("place: flight seconds must be 2-60");
+  if (!(f.fps >= MAKER_FPS.min && f.fps <= MAKER_FPS.max))
+    throw new Error("place: " + rateFault("animation", f.fps));
   const im = i.imagery ?? { kind: "drawn" as const };
   if (im.kind === "user" && !(im.path && im.licence))
     throw new Error("place: user imagery needs a path and a licence text");

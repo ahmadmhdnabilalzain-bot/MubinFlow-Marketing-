@@ -2,14 +2,6 @@
 
 Part 8 of 9.
 
-#### `performance-report`
-Service: always. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: paid-report (channel-runs-paid), social-report
-(channel-runs-organic-social), ranking-report (channel-runs-organic-search),
-lifecycle-report (channel-runs-lifecycle).
-
 #### `client-report`
 Service: always. Cadence: monthly.
 Client approval: none. Release: yes, by show.
@@ -284,3 +276,9 @@ Client approval: none. Release: no.
 Screen: none.
 Needs: website-concept-pictures, logo-routes (brand-is-none), brand-guidelines
 (brand-guidelines-ordered).
+
+#### `website-design`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: website-visuals, website-copy.
