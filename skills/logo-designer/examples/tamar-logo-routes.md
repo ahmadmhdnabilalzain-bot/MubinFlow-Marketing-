@@ -23,6 +23,10 @@ avoid them.
 
 ## Routes
 
+Each symbol was drawn by a picture model from the written idea, with no
+letters, then turned into a clean vector master; the lettering is made
+by code.
+
 - Date and loaf: a date stone cut like a loaf. Circle grid, one
   curve, 8 unit stroke. The Arabic name sits right of the Latin on
   one baseline. Colours #5B3A1E and #F4EBDD, contrast 9.2 to 1.

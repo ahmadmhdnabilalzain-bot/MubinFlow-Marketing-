@@ -9,7 +9,7 @@ English is flat at 1.0 and 1.1, so demand is in questions.
 
 ## Format
 
-"One leaf": a weekly 20-second reel, one unbroken pour, the leaf named
+"One leaf": a weekly 30-second reel, one unbroken pour, the leaf named
 aloud in Arabic and English, the frame fixed, the leaf changes.
 
 ## Budget
@@ -33,7 +33,7 @@ Success: at least 3 accounts remake the format within 14 days of
 episode 3, none the client, none in the seed log (creator A, 10 leaf
 tins sent to shops, staff), at most 1 such post earlier. Strength: Bahar
 has 2 reels of its own in 90 days: no median of its own; the leaders'
-median of views over followers for 20-second pours (8 posts read) is the
+median of views over followers for 30-second pours (8 posts read) is the
 yardstick, or "not enough to say" until episode 5. Stop: three episodes
 and no adopter by the rule, retire. Strategist's answer by Thu
 2027-04-15 15:00 Gulf. The analyst contacts no one: the client

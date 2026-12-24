@@ -84,8 +84,8 @@ File: frameworks/method-and-formula.md.
 
 ### Q18
 At which size is a film priced, and when is 4K allowed? The platform's
-delivery size; a film is never 4K (5ay); a 4K still only when the
-client's brief asks in writing.
+delivery size; a film is never 4K (5ay); a larger still only when
+print needs it.
 File: frameworks/method-and-formula.md.
 
 ### Q19

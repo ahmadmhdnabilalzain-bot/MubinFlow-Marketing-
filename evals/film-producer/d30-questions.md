@@ -33,8 +33,9 @@ plans the replacement and does not use the song.
 `film-producer/playbooks/clear-a-track.md`
 
 ### D6 (selection) A dialogue in Arabic and English: one clip or two?
-Two tracks and two lip-sync passes; the longer language sets the shot
-length.
+Two voice tracks and a take for each, the speech made in the shot, or
+the voice off screen; no lip-sync tool. The longer language sets the
+shot length.
 `film-producer/playbooks/dialogue-and-action-coverage.md`
 
 ### D7 (selection) The brief asks for a handshake. How do you plan it?

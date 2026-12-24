@@ -44,7 +44,7 @@ visit before summer" 0.7. Set beside the brief's case; I rule on none.
   at 00:00.6; about-after-two-seconds clear.
 - Pace: longest static stretch 2.1 s (hold on the thermostat, with
   ambient movement); no flash frames; no black frames.
-- Sound: speech clear; Arabic voice, Gulf register as the brand sheet
+- Sound: speech clear; Arabic voice, formal MSA as the brand sheet
   says; bed ducks under speech; sound-off version carries the point
   in captions.
 - Words: captions equal the timed transcript. The price caption

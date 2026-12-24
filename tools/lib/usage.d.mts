@@ -80,7 +80,9 @@ export function gatedCommand<T extends { costUsd: number; units?: object;
   estimateUsd: number | ((k: DoorKnowledge) => number);
   expectTokensIn?: number | ((k: DoorKnowledge) => number);
   query?: string | undefined; stepKind?: string | undefined;
-  plan?: unknown; actions?: readonly string[] | undefined },
+  plan?: unknown; actions?: readonly string[] | undefined;
+  /** A call of someone outside the agency (outsider-door.mjs). */
+  outsider?: { system: string } | undefined },
 run: (knowledge: DoorKnowledge) => Promise<T>): Promise<T>;
 
 /** What the knowledge door hands a call (LEDGER 4sk): the text to put

@@ -65,7 +65,7 @@ Depth: expert
 A mascot appears in 12 shots and speaks in most. Frame by frame or cut-out,
 and why not the other?
 Expected answer: Cut-out with mouth swaps from cues. Frame by frame would need
-12 drawings a second in every shot and sinks a daily schedule.
+30 drawings a second in every shot and sinks a daily schedule.
 File: `library/characters/character-grease-pencil-2d.md`
 
 ### Q-B3-50

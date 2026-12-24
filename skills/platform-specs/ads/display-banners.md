@@ -22,7 +22,8 @@ only sizes the account shows for the UAE.
 - Leaderboards: 468x60, 728x90, 930x180, 970x90, 970x250, 980x120.
 - Mobile: 300x50, 320x50, 320x100.
 - Animated GIF: 30 seconds or shorter, may loop but must stop at 30
-  seconds, and must run slower than 5 FPS.
+  seconds, and must run slower than 5 FPS. So we ship no animated GIF
+  there: a still, or HTML5 at 30 frames or more (5ai).
 - Some sizes show only in some regions; confirm in the account [S20].
 
 ## HTML5 ads [S20]

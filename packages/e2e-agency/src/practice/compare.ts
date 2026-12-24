@@ -9,11 +9,11 @@ import { fileURLToPath } from "node:url";
 import { z } from "zod";
 import { marketingIntakeSet } from "@payroll/marketing/marketing";
 import type { MarketingIntakeService } from "@payroll/contract";
-import { sdkSession } from "@payroll/marketing-runner";
 import {
   filedText, PRIVATE_DIR, readFiled, ROUND_DIR, unfiled,
 } from "../../../../tools/lib/practice-gate.mjs";
 import { modelAsk, newSpend } from "./ask";
+import { outsiders } from "./sessions";
 import { PRICE_RULE } from "./judge";
 import type { PracticeClient } from "./client";
 import { converse, type Record } from "./converse";
@@ -22,7 +22,7 @@ import { plainInterview } from "./plain";
 const ROOT = fileURLToPath(new URL("../../../..", import.meta.url));
 const label = process.argv[2] ?? "today";
 const DIR = path.join(ROOT, PRIVATE_DIR, label);
-const session = sdkSession();
+const session = outsiders();
 const ask = modelAsk(session);
 
 const Which = z.enum(["A", "B", "tie"]);

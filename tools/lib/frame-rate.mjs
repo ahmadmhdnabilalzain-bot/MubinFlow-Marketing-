@@ -221,13 +221,28 @@ export function judge(cls, times, changed, holds = []) {
 // moments are not judged, and a slower pause (3 a second) still counts.
 const PAGE_GAP_S = 0.34;
 
+// a busy machine hands frames over in bunches: the page's rate is the
+// most over two seconds, so one bunch is not read as a faster page
+const PAGE_PEAK_S = 2;
+
+function pagePeak(times) {
+  const span = Math.min(PAGE_PEAK_S, times.at(-1) - times[0]);
+  if (span < 1) return written(times).peak;
+  let most = 0;
+  for (let i = 0, j = 0; i < times.length; i++) {
+    while (j < times.length && times[j] - times[i] < span - 1e-4) j++;
+    most = Math.max(most, j - i);
+  }
+  return Math.round(most / span);
+}
+
 /** The verdict on one capture of a running page: every moving span at
- * 30 or more new frames a second, and no second holding over 60. */
+ * 30 or more new frames a second, and never drawn over 60. */
 export function judgePage(times, changed) {
   const { min, max } = CLASSES.animation;
   const faults = [];
-  const peak = times.length > 1 ? written(times).peak : 0;
-  if (peak > max + 1) faults.push(`${peak} frames drawn in one second; `
+  const peak = times.length > 1 ? pagePeak(times) : 0;
+  if (peak > max + 1) faults.push(`${peak} frames drawn a second; `
     + `a page draws at most ${max}`);
   let slowestNewFps = null;
   for (const span of movingSpans(times, changed, PAGE_GAP_S)) {

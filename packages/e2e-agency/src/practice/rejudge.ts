@@ -4,11 +4,11 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { sdkSession } from "@payroll/marketing-runner";
 import {
   conversationPass, filedText, PRIVATE_DIR, readFiled, ROUND_DIR, unfiled,
 } from "../../../../tools/lib/practice-gate.mjs";
 import { modelAsk, newSpend } from "./ask";
+import { outsiders } from "./sessions";
 import type { PracticeClient } from "./client";
 import type { Record } from "./converse";
 import { judge } from "./judge";
@@ -20,7 +20,7 @@ if (!label) throw new Error("a round's label is needed");
 const DIR = path.join(ROOT, PRIVATE_DIR, label);
 const read = <T>(f: string) =>
   unfiled(JSON.parse(readFileSync(f, "utf8"))) as T;
-const ask = modelAsk(sdkSession());
+const ask = modelAsk(outsiders());
 const clients = new Map((readFiled(ROOT).clients as unknown as
   { client: PracticeClient }[]).map((c) => [c.client.id, c.client]));
 type Round = { results: { clientId: string; service: string;

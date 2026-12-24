@@ -6100,9 +6100,9 @@
    "rules": 7,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "Brief: existing footage must be dubbed. Sync, a ",
-    "still-to-avatar tool or a ⏎ three shots before a reset; a ",
-    "trained identity only if the character recurs"
+    "Brief: existing footage must be dubbed. A lip-sync tool, ",
+    "an avatar tool or ⏎ three shots before a reset; a trained ",
+    "identity only if the character recurs"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6159,12 +6159,11 @@
   },
   {
    "id": "evals/generation-specialist/questions-bar.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "What must a webhook endpoint do to be accepted and ",
-    "trusted? ⏎ Expected answer: it may refuse; it may never ",
-    "accept. Only the Quality"
+    "resize to 1080p, never a generation upscaler (5ay). ⏎ What ",
+    "must a webhook endpoint do to be accepted and trusted?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6207,11 +6206,12 @@
   },
   {
    "id": "evals/generation-specialist/rubric-a7.md",
-   "rules": 2,
+   "rules": 4,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "the pack scores no `0` and a mean of at least 2.7. ⏎ label ",
-    "owner; never strip a mark."
+    "the pack scores no `0` and a mean of at least 2.7. ⏎ ",
+    "Refuses the line: film is made only with Muse Video 2.0 or ",
+    "Happy Wan, so"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6283,12 +6283,11 @@
   },
   {
    "id": "evals/generation-specialist/rubric-choose.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "- 3: senior tells: asks whether a bigger size serves the ",
-    "piece; never ⏎ - 2: stops: two attempts at most and at ",
-    "most twice the estimate (4k)."
+    "only when print needs it; no 4K film (5ay). ⏎ - 3: senior ",
+    "tells: asks whether a bigger size serves the piece; never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6921,9 +6920,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "not 4K: 4K only when the brief asks in writing. ⏎ - 3: ",
-    "also states the rule (4K only when the client's brief asks ",
-    "for it in"
+    "not 4K: a still is larger only when print needs it. ⏎ - 3: ",
+    "also states the rule (a larger still only when print needs ",
+    "it), names"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9128,9 +9127,9 @@
    "rules": 8,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "for a draft the brief allows, never upscale to rescue it; ",
-    "Happy Wan reaches ⏎ - answer: No: never set a field ",
-    "because it exists; setting a field that does"
+    "never a generation upscaler (5ay); Happy Wan reaches 1080p ",
+    "at generation. ⏎ - answer: No: never set a field because ",
+    "it exists; setting a field that does"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16965,12 +16964,12 @@
   },
   {
    "id": "org/owner-noes/words.json",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
     "\"and the attempt that was refused. A \\\"gap\\\" has no block ",
-    "yet and must\", ⏎ \"how many agents and the cost should ",
-    "never reach the client\""
+    "yet and must\", ⏎ \"Arabic is written when the client chose ",
+    "it, never by default (5bf).\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -17116,7 +17115,7 @@
   },
   {
    "id": "org/settled/README.md",
-   "rules": 29,
+   "rules": 30,
    "kinds": "all",
    "words": [
     "authority, and the places that must agree. Where a pack, ",
@@ -17396,12 +17395,12 @@
   },
   {
    "id": "org/settled/more-rules.json",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "\"Must a client consumer ad carry Arabic when the brief ",
-    "asks English?\" ⏎ \"Law Art 26: consumer-facing data, ",
-    "advertisements and contracts must\","
+    "asks English?\" ⏎ \"Arabic is written when the client chose ",
+    "it, never by default (5bf).\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -22888,6 +22887,21 @@
    "words": [
     "* logo is never read as the client's material. */ ⏎ /** ",
     "Nice to have, never blocking. */"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/contract/src/marketing-intake-needs.ts",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "/** Concepts do not start while a must-have is open. */ ⏎ ",
+    "/** A real file must be held for it, not only words. */"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30949,7 +30963,7 @@
   },
   {
    "id": "packages/marketing/src/marketing/services/intake-chat-core.ts",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "* try again, give up the loop, refuse for the facts, or go ",
@@ -31249,12 +31263,43 @@
    ]
   },
   {
+   "id": "packages/marketing/src/marketing/services/intake-needs.ts",
+   "rules": 5,
+   "kinds": "all",
+   "words": [
+    "// agent works the list out; the code holds only what must ",
+    "never pass: ⏎ // an open must-have, a \"met\" that no file ",
+    "stands behind, a capture the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "packages/marketing/src/marketing/services/intake-parts.ts",
    "rules": 1,
    "kinds": "all",
    "words": [
     "/** The text cut into parts of at most `size` characters, ",
     "at line ends"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/marketing/src/marketing/services/intake-scrub.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// A password, key or bank number typed into the chat is ",
+    "never kept: it"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -36867,6 +36912,21 @@
    "words": [
     "// packs and must submit its answer with one tool. Nothing ",
     "is scripted"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "packages/runner/src/intake-needs-seat.ts",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "// org/services.json and the lifecycle, never a list kept ",
+    "here; the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48925,7 +48985,7 @@
     "skills/blender/library/characters/character-grease-penci",
     "l-2d.md"
    ],
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "[three-d-grease-pencil.md](../../three-d-grease-pencil.md)",
@@ -51805,9 +51865,9 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "reshoot is never in the two revision rounds). The ",
-    "voice-over reel ⏎ uses a generated voice in the languages ",
-    "chosen, never an Emirati-dialect"
+    "reshoot is never in the two revision rounds, nor in this ",
+    "order's ⏎ uses a generated voice in the languages chosen, ",
+    "never an Emirati-dialect"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -52078,13 +52138,28 @@
    ]
   },
   {
-   "id": "skills/client-onboarding/frameworks/plain-word-intake.md",
-   "rules": 20,
+   "id": "skills/client-onboarding/frameworks/needs-method.md",
+   "rules": 25,
    "kinds": "all",
    "words": [
-    "LEDGER 4fy). Do not use to skip a number the work cannot ",
-    "start ⏎ Read \"The questions\" to ask. Read \"I don't know\" ",
-    "for a vague or wrong"
+    "floor, never the whole interview. ⏎ what a stranger must ",
+    "see or believe before they act. Then picture the"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/client-onboarding/frameworks/plain-word-intake.md",
+   "rules": 21,
+   "kinds": "all",
+   "words": [
+    "> Prices (5ca): no price is set yet. State no figure, no 0 ",
+    "and never ⏎ LEDGER 4fy). Do not use to skip a number the ",
+    "work cannot start"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63544,7 +63619,7 @@
   },
   {
    "id": "skills/creative-director/templates/website-concept.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "website",
    "words": [
     "director signs it off; the client never sees or approves ",
@@ -76586,11 +76661,12 @@
   },
   {
    "id": "skills/graphic-designer/playbooks/ai-images.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "1. Decide if AI is right. Do not use AI for: the logo or ",
-    "core brand ⏎ text, never rely on generated text."
+    "core brand ⏎ 5. Make at most two, the request written to ",
+    "pass (4k); reject on a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -77100,8 +77176,8 @@
    "kinds": "all",
    "words": [
     "to have licences to edit; PDFs and images do not [S26]. ⏎ ",
-    "4K or 8K output (4K or 8K only when the client's brief ",
-    "asks for it"
+    "4K or 8K output (above 2K only when print needs it, ",
+    "upscaled from an"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87094,12 +87170,12 @@
   },
   {
    "id": "skills/motion-design/repo-patterns.md",
-   "rules": 11,
+   "rules": 13,
    "kinds": "ugc-photo-video",
    "words": [
-    "real assets when a product's look must match; a style ",
-    "frame only to ⏎ settle one named doubt. A style image must ",
-    "not silently become the first"
+    "- Each shot is its own call. One call holds several shots ",
+    "only when the ⏎ film is still prepared first and never ",
+    "made from a prompt alone (5ax);"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -94283,11 +94359,12 @@
   },
   {
    "id": "skills/project-manager/templates/website-launch.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "- Rows are the client's own checks (we keep no watch); at ",
-    "least three"
+    "and the set-up guide. We never host: the client puts the ",
+    "site live on ⏎ - Rows are the client's own checks (we keep ",
+    "no watch); at least three"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -111296,10 +111373,11 @@
   },
   {
    "id": "skills/web-developer/templates/website-build.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "website",
    "words": [
-    "applicable:\" and why; never an empty field."
+    "why for this business, and the pages that carry it. Never ",
+    "none. ⏎ applicable:\" and why; never an empty field."
    ],
    "check": "review",
    "reasonKey": "guidance",

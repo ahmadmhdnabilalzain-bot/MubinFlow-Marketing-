@@ -20,7 +20,9 @@ Fils | null {
 }
 
 /** org/prices.json as `{ service: "1234.00" }`: the rows a live order
- * may pay. The content packages are priced as `organic-social-n`. */
+ * may pay. The content packages are priced as `organic-social-n`.
+ * `held` is a second lock on purpose, not a leftover: it is lifted with
+ * the price when the owner names one. */
 function rowsOf(items: unknown[]): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const x of items) {

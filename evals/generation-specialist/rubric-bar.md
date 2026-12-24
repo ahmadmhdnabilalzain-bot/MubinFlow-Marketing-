@@ -10,7 +10,7 @@ competent, `3` senior.
 - 1: lists tools only, no owners or checks.
 - 2: each step has an owner and an automated check; film editor, sound
   designer, Arabic editor named.
-- 3: senior tells: upscale last and lip sync before it; auto-captions a
+- 3: senior tells: no lip-sync tool and no upscaler on film; auto-captions a
   first pass, Arabic fixed and verified by `arabic-check` and the panel;
   AI rough cut proposed, the editor decides; the attested-usage voice
   test for the voice; disclosure line and C2PA check as a step; the

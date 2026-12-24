@@ -100,7 +100,8 @@ policy only.
   regulator approval where the compliance pack says so, then the client releases
   (LEDGER 4a); escalate to the creative director and the account manager (see
   [compliance](../compliance/SKILL.md)).
-- Avatar presenters: label them as AI; never present an AI avatar as
+- Avatar tools are not used: film is made only on Muse Video 2 or Happy
+  Wan. A generated presenter is labelled as AI; never present an AI avatar as
   a doctor, adviser or customer. Healthcare and tax clients: no
   AI person gives advice or a testimonial. [judgment]
 - Arabic voices: test number reading with the Scribe transcript (the

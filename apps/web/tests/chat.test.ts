@@ -20,7 +20,12 @@ const FLOOR = ["contact", "site", "offer", "action", "whyUs",
   value: field === "site" ? "none" : `answer for ${field}` }))
   .concat(ASKED);
 const LIST = ["1 landing page", "WhatsApp link"];
-const GUARD = { positioning: POSITIONING, sector: { words: "A home bakery",
+// what the real agent works out and sends (LEDGER 5bw)
+const NEEDS = [{ id: "offer", what: "What is sold", step: "concept",
+  why: "the page says it", without: "it is guessed", must: true,
+  way: "known", status: "met" }];
+const GUARD = { positioning: POSITIONING,
+  needs: NEEDS, sector: { words: "A home bakery",
   id: "food-drink" },
   benchmarks: [{ url: "https://example.com/", like: "calm" }],
   assets: { copy: true, photos: false, logo: false }, deliverables: LIST };
