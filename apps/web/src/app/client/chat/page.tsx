@@ -32,7 +32,11 @@ import {
 import { LiveTalk } from "../../../components/client/live-talk";
 import { TalkFiles } from "../../../components/client/talk-files";
 import { KeptForm } from "../../../components/client/kept-form";
-import { confirmTalk, threadTalk } from "../talk/actions";
+import { SureForm } from "../../../components/client/sure-form";
+import {
+  approvePieceTalk, approveTalk, commentPieceTalk, confirmTalk,
+  handOverTalk, threadTalk,
+} from "../talk/actions";
 import { TALK_WORDS } from "../../../lib/talk-words";
 import { desk, placed } from "../../../server/chat-desk-host";
 import { WordGuard }
@@ -118,7 +122,8 @@ export default async function Messages({ searchParams }: {
         words={uiWords(lang, dayOf(lang, shown.value.day)) as ReviewWords}
         picture={withBase(`/client/messages/piece/${encodeURIComponent(
           order!)}/${encodeURIComponent(pid!)}`)} approve={approvePiece}
-        comment={commentPiece} /> : null}
+        comment={commentPiece} approveSend={approvePieceTalk}
+        commentSend={commentPieceTalk} talk={TALK_WORDS[lang]} /> : null}
       {th && th.entries.length > 0
         ? <Thread entries={th.entries} lang={lang} t={labels} />
         : !website ? <EmptyState icon={<MessagesSquare size={20} />}
@@ -170,15 +175,17 @@ export default async function Messages({ searchParams }: {
           page={lang} lastWords={said} compose
           button={th.reply.chat !== "adjust" ? t("sendIntake")
             : t("sendAdjust", { job: th.reply.job })} />
-          : <form action={sendThread} className="grid gap-2">{svcField}
+          : <KeptForm id={`reply:${th.reply.chat}:${th.reply.job ?? ""}`}
+            words={TALK_WORDS[lang]} button={t("sendIntake")}
+            send={threadTalk} action={sendThread}
+            className="grid gap-2">{svcField}
             <input type="hidden" name="chat" value={th.reply.chat} />
             <input type="hidden" name="job" value={th.reply.job ?? ""} />
             <WordGuard kind="chat">
               <Textarea name="text" dir="auto" required
                 aria-label={t("say")} placeholder={t("say")} />
             </WordGuard>
-            <Button type="submit">{t("sendIntake")}</Button>
-          </form>}
+          </KeptForm>}
         {th.reply.chat === "readback" ? <form action={sendThread}>
           {svcField}
           <input type="hidden" name="chat" value="readback" />
@@ -200,8 +207,9 @@ export default async function Messages({ searchParams }: {
         card={{ ...scene.value, turns: sceneTurns }} lang={lang}
         live={sceneLive} /> : null}
       {intake?.status === "open" && intake.ready ? <>
-        <form action={approveChat}>{svcField}<Button type="submit"
-          data-testid="approve">{c("approve")}</Button></form>
+        <SureForm send={approveTalk} action={approveChat}
+          again={TALK_WORDS[lang].pressAgain} button={c("approve")}
+          testId="approve">{svcField}</SureForm>
         <KeptForm id={`confirm:${sid}`} words={TALK_WORDS[lang]}
           button={c("confirm")} send={confirmTalk} action={confirmChat}
           testId="confirm" className="grid gap-2">{svcField}
@@ -211,9 +219,10 @@ export default async function Messages({ searchParams }: {
             autoComplete="off" aria-label={c("confirmWord")}
             placeholder={c("confirmWord")} />
         </KeptForm></> : null}
-      {intake?.status === "confirmed" ? <form action={handOverChat}>{svcField}
-        <Button type="submit" data-testid="hand-over">{c("handOver")}
-        </Button></form> : null}
+      {intake?.status === "confirmed" ? <SureForm send={handOverTalk}
+        action={handOverChat} again={TALK_WORDS[lang].pressAgain}
+        button={c("handOver")} testId="hand-over">{svcField}
+      </SureForm> : null}
       {intake?.status === "handed-over" ? <p role="status"
         data-testid="chat-done" dir="auto">{appLine("app-client-chat",
           "answers-in", lang)}</p> : null}

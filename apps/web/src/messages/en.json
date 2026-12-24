@@ -1252,6 +1252,7 @@
       "offline": "No connection. Your words are kept here; we will try again.",
       "signedOut": "Your sign-in has run out. Your words are kept here.",
       "signIn": "Sign in again",
+      "pressAgain": "That was not sent. Press again to send it.",
       "notSent": "That was not sent. Your words are still here.",
       "start": "Start the chat",
       "step": {

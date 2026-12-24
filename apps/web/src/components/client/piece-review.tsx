@@ -2,8 +2,11 @@
 // languages, and the two things they may do: approve it, or ask a
 // revision round (two). Phone first; every word comes from the page, in the
 // reader's language (the `social` group of org/client-arabic/).
-import { Badge, Button, Card, Textarea } from "../app";
+import { Badge, Card, Textarea } from "../app";
 import type { PieceState } from "@payroll/marketing-worker-service";
+import type { TalkWords } from "../../lib/talk-words";
+import { KeptForm } from "./kept-form";
+import { SureForm } from "./sure-form";
 import { WordGuard }
   from "./word-guard";
 
@@ -15,9 +18,13 @@ const TONE = { waiting: "mark", approved: "ok", revising: "info",
   held: "neutral" } as const;
 
 export function PieceReview({ piece, order, words, picture, approve,
-  comment }: { piece: PieceState; order: string; words: ReviewWords;
+  comment, approveSend, commentSend, talk }: { piece: PieceState; order:
+    string; words: ReviewWords;
   picture: string; approve: (f: FormData) => Promise<void>;
-  comment: (f: FormData) => Promise<void> }) {
+  comment: (f: FormData) => Promise<void>;
+  approveSend: (f: FormData) => Promise<{ ok: boolean }>;
+  commentSend: (f: FormData) => Promise<{ ok: boolean }>;
+  talk: TalkWords }) {
   const waiting = piece.status === "waiting";
   const hidden = <>
     <input type="hidden" name="order" value={order} />
@@ -41,18 +48,21 @@ export function PieceReview({ piece, order, words, picture, approve,
           {piece.caption.ar}</p></div> : null}
     </div>
     {waiting ? <div className="grid gap-4 border-t border-app-line pt-4">
-      <form action={approve}>{hidden}
-        <Button type="submit" block data-testid="approve-piece">
-          {words.approve}</Button></form>
-      <form action={comment} className="grid gap-2">{hidden}
+      <SureForm send={approveSend} action={approve}
+        again={talk.pressAgain} button={words.approve} testId="approve-piece"
+          block>
+        {hidden}</SureForm>
+      <KeptForm id={`piece:${order}/${piece.id}`} words={talk}
+        button={words.send} send={commentSend} action={comment}
+        variant="secondary" block testId="change-piece"
+        className="grid gap-2">{hidden}
         <label htmlFor="change" className="app-t-label">{words.change}
         </label>
         <WordGuard kind="other">
           <Textarea id="change" name="text" dir="auto"
             required placeholder={words.hint} />
         </WordGuard>
-        <Button type="submit" variant="secondary" block
-          data-testid="change-piece">{words.send}</Button></form>
+      </KeptForm>
     </div> : null}
   </Card>;
 }

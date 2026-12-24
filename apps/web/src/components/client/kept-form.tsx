@@ -8,6 +8,7 @@ import {
 } from "react";
 import { deviceBox } from "../../lib/device-box";
 import { drain, type Kept } from "../../lib/kept-send";
+import { answer, fileChosen } from "../../lib/press";
 import type { TalkWords } from "../../lib/talk-words";
 import { Button } from "../app";
 
@@ -17,7 +18,7 @@ type Props = { id: string; words: TalkWords; button: string;
   send: (f: FormData) => Promise<Sent>;
   action?: (f: FormData) => Promise<void>;
   /** Stays on the page; otherwise it is read again with the answer. */
-  stay?: boolean; variant?: "secondary"; testId?: string;
+  stay?: boolean; variant?: "secondary"; block?: boolean; testId?: string;
   className?: string; children: ReactNode };
 
 const TYPED = "textarea[name], input[name]:not([type=hidden])"
@@ -57,12 +58,15 @@ function toForm(x: Kept) {
   return f;
 }
 
-/** The page read again with what the server said, as a posted form. */
-function answer(code?: string) {
-  const u = new URL(window.location.href);
-  u.searchParams.delete(code ? "r" : "e");
-  u.searchParams.set(code ? "e" : "r", code ?? "ok");
-  window.location.assign(u);
+/** A chosen file is not on the device yet: leaving asks first. */
+function useFileWarning(form: { current: HTMLFormElement | null }) {
+  useEffect(() => {
+    const warn = (e: BeforeUnloadEvent) => {
+      if (fileChosen(form.current)) e.preventDefault();
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [form]);
 }
 
 export function KeptForm(p: Props) {
@@ -71,6 +75,8 @@ export function KeptForm(p: Props) {
   const [waiting, setWaiting] = useState<Kept[]>([]);
   const [refused, setRefused] = useState(false);
   const busy = useRef(false);
+  const [going, setGoing] = useState(false);
+  useFileWarning(form);
   const pump = useCallback(async () => {
     if (busy.current) return;
     busy.current = true;
@@ -100,10 +106,13 @@ export function KeptForm(p: Props) {
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = [...new FormData(e.currentTarget)];
+    // a second press while the first is on its way adds nothing
+    setGoing(true);
     setRefused(false);
     await deviceBox(id).put({ id: crypto.randomUUID(), fields: data });
     if (stay) { form.current?.reset(); forget(); }
     await pump();
+    setGoing(false);
   }
   return <form ref={form} onSubmit={submit} onInput={hold}
     action={p.action} className={p.className}>
@@ -117,7 +126,8 @@ export function KeptForm(p: Props) {
         {x.fields.flatMap(([n, v]) => typeof v !== "string" ? [v.name]
           : n === "text" ? [v] : []).filter(Boolean).join(" · ")}</p>)}
     </div> : null}
-    <Button type="submit" variant={p.variant} data-testid={p.testId}>
+    <Button type="submit" variant={p.variant} block={p.block}
+      data-testid={p.testId} disabled={going}>
       {p.button}</Button>
   </form>;
 }

@@ -6,8 +6,10 @@ import { redirect } from "next/navigation";
 import { withoutBase } from "../../../lib/base-path";
 import { runChat } from "../../../server/chat";
 import { postStart } from "../../../server/chat-desk-post";
-import { confirmTalk, threadTalk } from "../talk/actions";
-import { actOn } from "../../../server/social-view";
+import {
+  approvePieceTalk, approveTalk, commentPieceTalk, confirmTalk,
+  handOverTalk, threadTalk,
+} from "../talk/actions";
 import { requireClientPerson } from "../../../server/seat";
 
 const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
@@ -49,15 +51,11 @@ export async function confirmChat(f: FormData) {
 
 /** One click: the client approves the list above. */
 export async function approveChat(f: FormData) {
-  const seat = await requireClientPerson();
-  back(await runChat({ kind: "approve", client: seat.client,
-    ...svc(f) }), f);
+  back(await approveTalk(f), f);
 }
 
 export async function handOverChat(f: FormData) {
-  const seat = await requireClientPerson();
-  back(await runChat({ kind: "hand-over", client: seat.client,
-    ...svc(f) }), f);
+  back(await handOverTalk(f), f);
 }
 
 /** A reply from the thread, posted by a page with no script. */
@@ -65,20 +63,22 @@ export async function sendThread(f: FormData) {
   back(await threadTalk(f), f);
 }
 
-/** The client approves a post of a content order, or asks its change. */
-async function onPiece(f: FormData, a: Parameters<typeof actOn>[4]) {
-  const seat = await requireClientPerson();
-  const order = text(f, "order"), piece = text(f, "piece");
-  const r = await actOn(seat, seat.client, order, piece, a);
+/** A post's buttons, posted by a page with no script. */
+function onPiece(f: FormData,
+  r: { ok: boolean; code?: string | undefined }): never {
   const u = new URL("/client/chat", "http://x");
   if (r.ok) u.searchParams.set("r", "ok"); else {
-    u.searchParams.set("e", r.code);
+    u.searchParams.set("e", r.code ?? "other");
   }
-  u.searchParams.set("piece", `${order}/${piece}`);
+  u.searchParams.set("piece",
+    `${text(f, "order")}/${text(f, "piece")}`);
   redirect(withoutBase(u.pathname) + u.search);
 }
 
-export const approvePiece = async (f: FormData) =>
-  onPiece(f, { kind: "approve" });
-export const commentPiece = async (f: FormData) =>
-  onPiece(f, { kind: "comment", text: text(f, "text") });
+export async function approvePiece(f: FormData) {
+  onPiece(f, await approvePieceTalk(f));
+}
+
+export async function commentPiece(f: FormData) {
+  onPiece(f, await commentPieceTalk(f));
+}
