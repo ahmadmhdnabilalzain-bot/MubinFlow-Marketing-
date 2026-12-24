@@ -65,3 +65,9 @@ test('dv: zero reference refused, run() routes commands', () => {
   assert.equal(run(['dv', '500']).percent, 25);
   assert.throws(() => run(['nope']));
 });
+
+test('cpl: over 75 characters a print line is too long', () => {
+  const r = cpl(120, 8);
+  assert.equal(r.chars, 85);
+  assert.equal(r.inRange, false);
+});

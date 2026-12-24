@@ -36,8 +36,9 @@ Total area coverage is the sum of C, M, Y and K at one point. Printers
 set a limit; ask for it. ISO Coated v2 allows 330 per cent, newspaper
 profiles go down to 220 [S5205], and ECI offers a coated profile limited
 to 300 per cent for its flexibility across sheet-fed and web presses
-[S5203]. The limit for an uncoated profile was not read here: it is
-lower, ask the printer [unverified]. Rich black for big black
+[S5203]. The printer's figure wins. Without one: 300 per cent coated,
+280 uncoated (PSO Uncoated v3), 240 when the paper is unknown
+[judgment]. Rich black for big black
 areas (a background, a large panel) mixes the colours under K: for
 example 60 / 40 / 40 / 100 gives 240 per cent [judgment]. Trap: type
 and thin Arabic strokes in four-colour black misregister and look

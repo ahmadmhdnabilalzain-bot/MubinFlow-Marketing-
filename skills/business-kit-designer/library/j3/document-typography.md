@@ -61,8 +61,9 @@ directions before layout is final.
 - Short-lived leaflets: larger body (11 to 12 pt) for reading on the
   move.
 - Legal or tender texts: the buyer's font and size win.
-- Small print: floor of 6.5 to 7 pt for a label; a card line is
-  at least 6.5 pt [judgment] [S7909].
+- Small print: floor of 6.5 to 7 pt for a label; card lines follow
+  the card sizes: English details 6.5 to 8.5 pt, Arabic 7.5 to 9.5
+  [judgment] [S7909].
 
 ## Trap
 
