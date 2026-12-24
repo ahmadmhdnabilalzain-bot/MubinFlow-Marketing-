@@ -34,8 +34,8 @@ File: `tool-ffmpeg-assembly.md`
 
 ### Q27 (selection)
 A branded 9:16 advert from approved copy and a 40-variant batch.
-Expected answer: HyperFrames with anime.js and batch rows; Remotion only
-after the company licence is settled.
+Expected answer: HyperFrames with anime.js and batch rows; Remotion is
+not used.
 File: `toolbox.md`
 
 ### Q28 (expert)

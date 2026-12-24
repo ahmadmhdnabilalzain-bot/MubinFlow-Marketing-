@@ -18,7 +18,9 @@ one the audience speaks and how you know.
 ## Common markers [judgment]
 
 Markers help you spot a voice, never to write one. Spellings vary and
-the editor decides.
+the editor decides. Our Arabic is formal standard Arabic; a dialect is
+used only when the client asks for it. The other columns are faults to
+reject.
 
 | Meaning | Egyptian | Levantine | Gulf and Emirati |
 |---|---|---|---|
@@ -72,7 +74,7 @@ Tick each; a "no" goes to the editor with the line.
 ## The reader panel for a doubtful phrase
 
 A doubtful phrase is tested by automated readers only: model readers
-set to Gulf, Levantine and Egyptian, a word-list script and a dated
+set to Gulf, a word-list script and a dated
 read of public first-use text, as defined in the
 [sensitivity screen](sensitivity-screen.md#the-reader-panel). It can
 miss nuance, so a phrase it splits on is avoided or geo-limited. No
@@ -84,7 +86,8 @@ Invented client Dar Nakheel Furnishings, audience Emirati families.
 A reel format arrives with the caption "عايز أرتب البيت دلوقتي، حلو
 أوي" (Egyptian: I want to tidy the house now, very nice). Markers
 seen: عايز, دلوقتي, أوي. Swaps: أبي, الحين, وايد. Draft line for the
-editor: "أبي أرتب البيت الحين، وايد حلو". The editor decides whether
+editor: "أبي أرتب البيت الحين، وايد حلو" (the client asked for a Gulf
+voice; the default is formal standard Arabic). The editor decides whether
 "وايد حلو" or "مرة حلو" fits this audience and whether the verb
 should be أرتّب or a Gulf word for the job. Search: the term list is
 joined with + and set to the UAE; the Egyptian spellings are read as a

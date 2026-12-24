@@ -51,7 +51,7 @@ letter-spacing:.08em;text-transform:uppercase;opacity:.55}</style>
 <nav><span>Studio</span><span>Work</span><span>Contact</span></nav>
 <main class="hero full">
 <div class="stage">
-<div id="mf-fx-marquee-1opwwqm" class="mf-fx" data-fx="still"
+<div id="mf-fx-marquee-180j6y5" class="mf-fx" data-fx="still"
 style="position:relative;overflow:hidden;width:100%;height:100%;
 background:center / cover no-repeat url('stills/marquee.jpg'),
 radial-gradient(circle at 20% 25%,
@@ -67,7 +67,7 @@ radial-gradient(circle at 80% 75%,
 #796956 0%,
 transparent 60%),
 #0b0e1a"></div>
-<script>(function(){var C={id:"mf-fx-marquee-1opwwqm",
+<script>(function(){var C={id:"mf-fx-marquee-180j6y5",
 vs:[
 "attribute vec2 p;\nvoid main(){gl_Position=vec4(p,0.,1.);",
 "}"
@@ -173,27 +173,28 @@ fs:[
 "id):k<1.5?skyline(q,id):k<2.5?orbs(q,id)\n:k<3.5?rosette(",
 "q,id):k<4.5?ribbons(q,id):panel(q,id);\ncol*=.9+.2*uv.y;\n",
 "col*=1.-.35*smoothstep(.3,.75,length(uv-.5));\ncol+=(h(uv",
-"*97.+id)-.5)*.03;\nreturn col;}\nvec3 face(vec2 uv,float i",
-"d){\nif(u_hasTex>.5){float k=mod(floor(id),12.);\nvec2 c=v",
-"ec2(mod(k,4.),floor(k/4.));\nvec2 w=clamp(uv,.006,.994);\n",
-"return texture2D(u_tex,vec2((c.x+w.x)/4.,(c.y+1.-w.y)/3.",
-")).rgb;}\nreturn art(uv,id);}\nvoid main(){\nvec2 p=(gl_Fra",
-"gCoord.xy*2.-u_res)/min(u_res.x,u_res.y);\nfloat a=-.72;m",
-"at2 R=mat2(cos(a),-sin(a),sin(a),cos(a));\nvec2 q=R*(p+ve",
-"c2(.0,.25))*1.05;q.y*=1.85;\nfloat cw=.66,ch=.98;\nfloat c",
-"i=floor(q.x/cw),fx=fract(q.x/cw);\nfloat dir=mod(ci,2.)<.",
-"5?1.:-1.;\nfloat y=q.y+dir*(u_time*.32+u_scroll*.5)+h1(ci",
-")*4.;\nfloat ri=floor(y/ch),fy=fract(y/ch);\nvec2 lp=(vec2",
-"(fx,fy)-.5)*vec2(cw,ch);\nfloat mk=(1.-smoothstep(-.01,.0",
-"1,rb(lp,vec2(cw,ch)*.43,.06)));\nvec2 uv=(vec2(fx,fy)-.5)",
-"/.86+.5;\nvec3 f=face(uv,ri*3.+ci);\nf*=.78+.3*fy;\nfloat s",
-"h=(1.-smoothstep(-.04,.08,rb(lp-vec2(.03,-.05),vec2(cw,c",
-"h)*.43,.06)));\nvec3 g=u_c[0]*mix(.5,1.,smoothstep(-1.6,.",
-"8,p.y));\nvec3 col=g*(1.-.5*sh)+f*0.;\ncol=mix(col,f,mk);\n",
-"float fog=smoothstep(-1.5,-.1,p.y)*.6+.4;\ncol=mix(g,col,",
-"clamp(fog,0.,1.));\ncol*=1.-.4*smoothstep(.8,1.9,length(p",
-"));\ncol+=(h(gl_FragCoord.xy)-.5)*.015;\ngl_FragColor=vec4",
-"(col,1.);}"
+"*97.+id)-.5)*.03;\nreturn col;}\nvec3 flat_(float id){\nret",
+"urn mix(u_c[0],pal(1.+mod(floor(id),max(u_n-1.,1.))),.6)",
+";}\nvec3 face(vec2 uv,float id){\nif(u_hasTex>.5){float k=",
+"mod(floor(id),12.);\nvec2 c=vec2(mod(k,4.),floor(k/4.));\n",
+"vec2 w=clamp(uv,.006,.994);\nreturn texture2D(u_tex,vec2(",
+"(c.x+w.x)/4.,(c.y+1.-w.y)/3.)).rgb;}\nreturn flat_(id);}\n",
+"void main(){\nvec2 p=(gl_FragCoord.xy*2.-u_res)/min(u_res",
+".x,u_res.y);\nfloat a=-.72;mat2 R=mat2(cos(a),-sin(a),sin",
+"(a),cos(a));\nvec2 q=R*(p+vec2(.0,.25))*1.05;q.y*=1.85;\nf",
+"loat cw=.66,ch=.98;\nfloat ci=floor(q.x/cw),fx=fract(q.x/",
+"cw);\nfloat dir=mod(ci,2.)<.5?1.:-1.;\nfloat y=q.y+dir*(u_",
+"time*.32+u_scroll*.5)+h1(ci)*4.;\nfloat ri=floor(y/ch),fy",
+"=fract(y/ch);\nvec2 lp=(vec2(fx,fy)-.5)*vec2(cw,ch);\nfloa",
+"t mk=(1.-smoothstep(-.01,.01,rb(lp,vec2(cw,ch)*.43,.06))",
+");\nvec2 uv=(vec2(fx,fy)-.5)/.86+.5;\nvec3 f=face(uv,ri*3.",
+"+ci);\nf*=.78+.3*fy;\nfloat sh=(1.-smoothstep(-.04,.08,rb(",
+"lp-vec2(.03,-.05),vec2(cw,ch)*.43,.06)));\nvec3 g=u_c[0]*",
+"mix(.5,1.,smoothstep(-1.6,.8,p.y));\nvec3 col=g*(1.-.5*sh",
+")+f*0.;\ncol=mix(col,f,mk);\nfloat fog=smoothstep(-1.5,-.1",
+",p.y)*.6+.4;\ncol=mix(g,col,clamp(fog,0.,1.));\ncol*=1.-.4",
+"*smoothstep(.8,1.9,length(p));\ncol+=(h(gl_FragCoord.xy)-",
+".5)*.015;\ngl_FragColor=vec4(col,1.);}"
 ].join(""),
 cols:[
 0.0431,0.0549,0.102,0.1686,0.2471,1,0.4784,0.2353,

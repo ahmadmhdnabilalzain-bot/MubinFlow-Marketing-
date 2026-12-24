@@ -23,7 +23,7 @@ Rules read on Amazon Seller Central, 14 December 2026 [S17521]: at most
 75 characters with spaces; no promotional phrase; none of ! $ ? _ { } ^;
 no all capitals. The page's applies-to line said United States, so the
 checker's 75 is Amazon's global rule, not a UAE-specific read. noon's
-title rules need a seller account and were not read [unverified].
+title rules need a seller account; take them from the client's account.
 
 ## Bullets
 

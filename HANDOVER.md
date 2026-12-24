@@ -10,38 +10,34 @@
 > STUDY: ALL 53 ACCEPTED (23 Dec 23:46Z; Umami Land last, from films).
 > Final version of each: `docs/briefs/attachments/study-sources.txt`,
 > and `claude/w-study-close-r17` for landonorris and umami-land.
-> RUNNING (24 Dec 00:15Z, branch = `claude/` + name; ids by
+> RUNNING (24 Dec 01:25Z, branch = `claude/` + name; ids by
 > list_sessions with children). About 25 sessions can run at once: a
 > start beyond that is refused, the session stays PENDING and needs one
 > message when a place is free. Archive finished ones first.
 > POOL AUDIT (5az). Settled answers: `org/settled/` (README = rulings,
-> stands above all; RULINGS.md = 306 answers short; topic files = the
-> places). The topic lists are all in but `found` (last push awaited).
-> Pack lanes read every file whole and mend (brief w-pack-lane, lanes in
-> `docs/briefs/attachments/pack-lanes.txt`): copywriter, web-1, web-2,
-> web-3, social, creative, ppc run; graphic, seo, rules, arabic, taste
-> are created and wait for a place; the lanes after them are not started.
-> Code: w-settled-code (dress, rounds, payment, music and more).
-> w-missed: what he gave and we did not use
-> (`docs/history/what-the-owner-shared.md`, told to him).
-> RULE CARDS: 4wj to 5az were filed `lead`, so no agent was handed them;
-> w-conflicts-owner-1 (6bf7e36ffe) gives them cards; review, join FIRST.
+> stands above all; RULINGS.md = 306 answers short). Nothing is open.
+> JOINED here: rule cards (every ledger entry reaches its agents or has a
+> written reason; `node tools/rule-reach.mjs` proves it), 21 pack lanes
+> (all of pack-lanes.txt but those below), ads mends, no-drawn review,
+> film sizes, video sources, missed items.
+> PACK LANES RUNNING: logo, edit, community, director, sound, account,
+> ops, colour, project, kit (with external); generation comes last.
+> w-join-mends: a batch road that records changed pack files (one by one
+> takes a day: do NOT run `npm run gen:text` before it lands; use
+> tools/lead/regen.sh), then tests that assert old answers.
+> w-language-asked (5bf): the client is always asked the language, his
+> answer rules the order, ads too.
+> CODE RUNNING: w-settled-code, w-site-rules (5bb), w-every-no (5bc, 5bd),
+> w-pack-scripts, w-logo-symbol (5be; no spend before the lead has seen
+> its test plan), w-launch-mends, w-film-method, w-bar-join.
+> FINISHED, NOT JOINED: w-frame-rate, w-title-kit, w-maker-guides (read
+> Happy Wan against the maker's page first).
 > NEVER file a new entry `lead` when it binds client work.
-> ALSO: w-bar-join with guides-1, -2 (guides-3 is final, c2c348884f;
-> any-site.md must be run over all 53 studies before use);
-> w-maker-guides (read Happy Wan against the maker's page first);
-> w-film-method, w-film-sizes, w-title-kit, w-ads-ci, frame rate;
-> reviews of the video sources and of no drawn objects.
 > Told him: Emirati dress is for citizens only in adverts (Dubai manual),
 > so no generated person wears it; generated music needs ElevenLabs Scale
 > (299 dollars a month) before any client piece carries it, not now.
-> NEXT: join in this order: rule cards, launch, ads, frame rate, no drawn
-> objects, study, video sources, film sizes, method, title kit, packs;
-> pull request 69 to green, merge; then mubinflow.ae through the flow.
-> ANSWERED (5bb): pure black is not a rule; a brand site carries live 3D,
-> film or 3D made in advance; speed 90 is an aim, but no page is slow. Unit
-> w-site-rules changes the checks. Every no of his is a block in code, not
-> text (5bc): unit w-every-no lists them all, with a refused attempt each.
+> NEXT: those joins, pull request 69 to green, merge; then mubinflow.ae
+> through the flow.
 > WAITS FOR HIM: one shot-by-shot audit of ATELIER (2 dollars at most);
 > nothing paid before a yes. Sizes are settled: 1080p and 720p, no 4K
 > (5ay; the block in code is unit w-film-sizes).
@@ -63,7 +59,7 @@
 
 ## START HERE
 
-Updated: 2026-12-24T00:15Z (lead)
+Updated: 2026-12-24T01:25Z (lead)
 
 The owner must never repeat himself (4zr). Everything he said and decided
 is in this repository. Read, in this order, before the first word to him:

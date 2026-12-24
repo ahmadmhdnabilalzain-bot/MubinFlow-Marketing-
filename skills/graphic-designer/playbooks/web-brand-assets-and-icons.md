@@ -29,17 +29,17 @@ card).
    files, each set in its own script, never one mirrored. The symbol
    alone is what goes below about 24 px; cut detail that vanishes at 16
    px from the small version, do not shrink it.
-3. The favicon set is small; six files serve most needs [S33603]:
-   - `favicon.ico`, one 32 x 32 image, at the site root, linked with
-     `sizes="32x32"` (some tools ask the root and look nowhere else);
-   - `icon.svg`, square, with a dark-theme rule inside it (a
+3. The favicon set is the code's seven files [S33603]:
+   - `favicon.ico` (the head says `sizes="48x48"`), at the site root;
+   - `favicon.svg`, square, with a dark-theme rule inside it (a
      `prefers-color-scheme: dark` media query in the SVG's own style);
-   - `apple-touch-icon.png`, 180 x 180, the mark scaled inside with
-     padding and a solid background;
+   - `apple-touch-icon-180.png`, the mark scaled inside with padding
+     and a solid background;
    - `icon-192.png` and `icon-512.png` for the web app manifest;
-   - `icon-mask.png`, 512 x 512, marked `purpose: "maskable"`, the mark
+   - `icon-maskable-512.png`, marked `purpose: "maskable"`, the mark
      inside a central circle of 409 px, because a launcher crops the
-     rest [S33603] [S33604].
+     rest [S33603] [S33604];
+   - `site.webmanifest`.
    A supplied logo that is a baked tile (rounded corners, transparent
    edges) is not reused for the touch icon or the maskable file: rebuild
    it as the mark on a full-bleed solid square, opaque, because the

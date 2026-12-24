@@ -104,19 +104,15 @@ cup on a 1:1 canvas.
 
 **Junior.** Request a generated clip of a steaming cup.
 
-**Senior.** Draw the steam in code: 24 soft sprites on seeded paths,
-rising 180 px over 90 frames, screen blend at 30 per cent opacity over
-the client's cup photograph, loop closed by matching the first and last
-frames. Seeded randomness keeps every render the same [S8].
+**Senior.** Code does not draw steam. Generate it on the client's cup
+photograph, with the cup held to that photograph and the still as the
+fallback; if the steam is not needed, use a slow push-in on the still.
 
-**Why the junior is worse.** The product would be a model's cup, not
-the client's; the label and the cup shape would drift; and a paid call
-is spent on a shot code can draw
-([code-or-generation.md](code-or-generation.md)).
-The cost of the second attempt and of any fault stays with the client.
+**Why the junior is worse.** A clip of some other cup would not be the
+client's product, and the label and cup shape would drift.
 
-**Evidence.** Loop closure score; two renders identical; cup pixels
-equal the supplied photo outside the steam.
+**Evidence.** The cup matches the supplied photo; the loop closes; the
+second attempt's cost and the fallback are on the sheet.
 
 ## 6. A bilingual title with Arabic leading
 

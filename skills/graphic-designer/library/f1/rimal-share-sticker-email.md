@@ -3,6 +3,8 @@
 Verified: 2026-12-14 (sticker limits [S18703]; email clipping
 [S18705]; link preview [S18706]; Open Graph [S5120]).
 
+Email part is advice only: we do not send campaigns.
+
 Client: Rimal Roastery (fictional fixture client). Job: a launch of a
 cardamom-and-date seasonal blend, three assets from one look. Playbook:
 [layout craft](layout-craft.md). Date of spec: 2026-12-13.
@@ -33,7 +35,7 @@ Sticker pack ([stickers](stickers.md)):
 - Not 30 stickers: a pack of eight is finished in two days and
   tested; more can follow after use is seen.
 - Religious phrases omitted from the first pack; a greeting such as
-  "good morning" is in Gulf Arabic, written by the Copywriter and
+  "good morning" is in formal Arabic, written by the Copywriter and
   passed by the Arabic gate (4me).
 - Tray icon 96 x 96 px, the mascot's face.
 

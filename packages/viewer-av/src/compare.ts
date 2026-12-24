@@ -2,6 +2,7 @@
 // route of a judge (LEDGER 4na, 4nb). The stills of each piece and the
 // notes of its films go to the model's structured route. Off unless
 // the caller passes the seam.
+import { EYE_QUESTION } from "../../../tools/lib/eye-question.mjs";
 import { VIEWER_MODEL, type Part, type PriceRecord } from "./claude";
 import { isFilmFile, isStillFile, partsOf } from "./frames";
 import { filmNoteParts } from "./notes";
@@ -19,7 +20,8 @@ export const COMPARE_SCHEMA: Schema = { type: "object",
   properties: { winner: { type: "string", enum: ["A", "B", "tie"] },
     reason: { type: "string", maxLength: 400 } } };
 
-export const COMPARE_SYSTEM = "You judge two pieces of social media "
+export const COMPARE_SYSTEM = `${EYE_QUESTION} `
+  + "You judge two pieces of social media "
   + "content, A and B, on one quality only. You see stills, and for "
   + "each film written notes of it with figures measured by code. You "
   + "do not know whose either is. Judge what you see and read, not "

@@ -7,7 +7,8 @@ Verified: 2026-12-14
 A brief asks for a brochure, a sales or investor deck, a proposal, or
 the words on a pack or shelf. Layout belongs to the design packs
 (named in plain text); regulated label content belongs to the
-compliance pack. This file is the words and their order.
+compliance pack. This file is the words and their order. Packaging is not
+a service we sell; use that part for advice.
 
 ## Brochure and deck: steps
 

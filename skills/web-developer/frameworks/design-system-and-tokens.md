@@ -61,15 +61,15 @@ and "Styling approach and libraries" are the rules of the system;
 All are starting points; change with reason. [judgment]
 
 - Type: base 16 px; scale ratio 1.2 to 1.25; at most 6 sizes on a
-  marketing site; body line height 1.5 to 1.6 Latin, 1.7 to 1.9
+  marketing site; body line height 1.5 to 1.6 Latin, 1.6 to 1.8
   Arabic, because Arabic letters carry marks above and below.
 - Spacing: a 4 px base with steps of 4, 8, 12, 16, 24, 32, 48, 64.
 - Radius, shadow, border: three values each at most.
 - Breakpoints: a mobile base, then 768 and 1200 px, added only where
   the layout breaks. See [responsive layout](responsive-layout.md).
-- Target size 44 by 44 CSS px at least everywhere, with an 8 px gap
-  between neighbours [judgment]; the WCAG 2.2 AA floor of 24 by 24
-  (2.5.8) is never the design size. [S10]
+- Target size 44 by 44 CSS px for main actions and primary controls,
+  with an 8 px gap between neighbours [judgment]; nothing under 24 by
+  24, the WCAG 2.2 AA floor (2.5.8). [S10]
 
 ## Layers and mapping
 
@@ -142,7 +142,7 @@ Checked: valid JSON; structure follows the draft's `$type` and
 ## How this agent gets the result
 
 - Figma and Figma Dev Mode: the agent has no Figma tool. The client's
-  designer or the agency designer works the file; the agent writes the
+  designer or the `graphic-designer` works the file; the agent writes the
   token table and component specs they build from, and reads what a
   developer sees in Dev Mode (measurements, generated code, ready
   statuses) from the files they send. [S198]

@@ -23,34 +23,37 @@ brief and judge. Know what each service gives so the brief asks for
 the right thing ([media](../../media-generation/SKILL.md) holds the
 request craft; a tool the app gives the agent is listed in `tools.md`).
 
-- **Nano Banana 3 through fal:** the only picture maker (4ud). Video
-  makers are held (4pa, 4so). Ask for a rough or a mood frame; judge it
-  against the brief. Brief it like a photographer's job: subject,
-  setting, lens, light, HEX colours and a clean zone for words
+- **Pictures:** Nano Banana 3, Flux 3.1 or Muse Image 2, by kind
+  (Nano Banana 3 where parts are lifted out). **Films:** Muse Video 2
+  or Happy Wan, chosen per shot. No other generator. Ask for a rough
+  or a mood frame; judge it against the brief. Brief it like a photographer's
+  job: subject, setting, lens, light, HEX colours and a clean zone for words
   [S17630] (official); approve one master, branch in one or two hops,
   upscale last; words and Arabic are laid by the renderer (4qg).
   Mockups: an evenly lit blank product shot plus the flat artwork,
   wrapped with named surface physics [S17630] (official); the mark
   stays the supplied file. Sets: see references-consistency.md.
   The review checks are in `media-generation/judging.md`.
-- **Google (Gemini family):** picture and video generation and
-  editing, and models that watch and listen to a finished film. Use
-  the watching model to check a cut for picture and sound faults when
-  the film is long; never for Arabic text (Claude checks it, 4mn).
+- **Google (Gemini family):** not a generator here; models that watch
+  and listen to a finished film. Use the watching model to check a cut for
+  picture and sound faults when the film is long; never for Arabic text (Claude
+  checks it, 4mn).
 - **ElevenLabs:** voice, music and sound effects, with Arabic and Gulf
   delivery and pronunciation controls. Brief the voice by dialect and
   give a pronunciation list; the voice is transcribed by Scribe and
   compared with the script; Arabic goes through the Arabic gate (4me).
+  No generated Emirati-dialect voice in an ad, and no ElevenLabs music
+  in a client piece before the Scale plan.
 - The one-line rule: label, licence and record each (tool, version,
   date, prompt, edits, signer) before the client sees it.
 
 ## Decide before generating
 
 1. **Is smart right for this asset?** Use it for backgrounds, mood
-   boards, variations, rough animatics and extensions. Avoid it for
-   hero product shots (the product must be exact), real people's
-   likeness, medical or financial proof, and any asset that must be
-   owned exclusively.
+   boards, variations, rough animatics and extensions. A real product
+   is held from the client's photo and only the scene is generated.
+   Avoid it for real people's likeness, medical or financial proof, and any
+   asset that must be owned exclusively.
 2. **Which tool, under which terms?** Pick a tool whose terms allow
    commercial use. A vendor may offer an IP indemnity only under an
    enterprise entitlement with exclusions, such as the customer's own
@@ -195,15 +198,16 @@ real plate, cheaper and lower risk), and do not drop any shot unsaid.
 
 - Storyboard first; generate shot by shot, 3 to 8 seconds each.
 - Fix character, wardrobe and palette in a style reference.
-- Plan human voice-over and real product footage; smart fills gaps.
+- Plan voice-over and the client's real product footage; smart fills
+  gaps.
 - Expect drift between shots; cut around it.
 
 ## When the standard move is wrong
 
 - A cheaper smart asset is not cheaper if it needs four rounds and a
   takedown risk. Cost the rework ([budgets](production-budgets.md)).
-- Do not use smart to avoid casting local talent where authenticity is
-  the brief: a Gulf audience reads synthetic crowds quickly.
+- Where authenticity is the brief, use the client's own photographs and
+  people: a Gulf audience reads synthetic crowds quickly.
 
 ## Failure modes
 
@@ -218,14 +222,14 @@ real plate, cheaper and lower risk), and do not drop any shot unsaid.
 ## Choosing
 
 - Generate: fits ideas, moodboards, backgrounds, rough animatics and
-  assets with no real person or result. Near alternative, shoot: why not
-  is a budget or time answer; shoot when a real person, place or result
-  is shown or the product must be exact.
+  assets with no real person or result. Near alternative, the client's
+  own photographs or footage: use them when a real person, place or
+  result is shown or the product must be exact (we shoot nothing).
 - Composite and paint over: fits any generation the client must own
   more of; human authorship you can document [judgment]. Raw
   generation: fits an internal board only.
-- Nano Banana 3 for pictures, a Gemini Flash note and measured figures
-  for a film, ElevenLabs for voice: the generation specialist runs them.
+- The picture and film models above, a Gemini Flash note and measured
+  figures for a film, ElevenLabs for voice: the generation specialist runs them.
   No Claude call receives frames (4ox).
 - Label and keep Content Credentials: fits every realistic person,
   place or event [S47][S23][S24][S48]; unrealistic and minor edits may

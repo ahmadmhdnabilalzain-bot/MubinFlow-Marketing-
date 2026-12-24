@@ -19,8 +19,9 @@ asset. [judgment]
 ## Modelling for the web
 
 Decision rule: model what the camera will see, at the size it will see
-it. Budget first (hero object 20,000 to 60,000 triangles, 100,000 on
-screen), then model. [judgment]
+it. Write the scene's budget first (starting point for a mid phone: hero
+object 20,000 to 60,000 triangles, 100,000 on screen; no fixed
+ceiling), then model and measure. [judgment]
 
 1. Real-world scale, one unit a metre, origin at the base centre, +Y up
    (glTF is right-handed with +Y up and the front facing +Z). [S509]

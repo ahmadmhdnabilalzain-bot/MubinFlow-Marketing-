@@ -1,8 +1,9 @@
 # Meeting craft: when a founder or board pushes back
 
-Route bullet: the Account Manager or the managing director holds the room (an
-agent role). The agent prepares what they need and never attends, contacts the
-founder or lobbies. Verified: 2026-12-10.
+Route bullet: the room is the client's own (founder, board). We hold no
+meeting or call with the client: the agent writes the pack they use, and our
+updates go in the app and by email. It never attends or lobbies.
+Verified: 2026-12-10.
 
 ## When to use
 
@@ -23,14 +24,14 @@ has a favourite idea; a board meets; a number is disputed.
 3. **Rank the likely objections** (cost, timing, taste, "we tried it",
    rival does it) with a reply that gives the evidence and offers a test.
 4. **Suggest who speaks to whom first**: an ally sees the diagnosis
-   before the meeting; no surprises on the day. The person decides
+   before the meeting; no surprises on the day. The client decides
    whom to approach; the agent drafts the one-line pre-read.
 5. **Prepare options**: a first choice, a smaller option and a test,
    each with its cost, so the room can say yes to something.
 6. **Write the opening in three lines**: the goal, the obstacle, the
    decision wanted today.
 
-## In the room (the person's work, from the agent's script)
+## In the room (the client's lead, from the agent's script)
 
 - Open with the client's goal in the client's words.
 - Ask before telling: "what would make this a yes for you".
@@ -43,10 +44,10 @@ has a favourite idea; a board meets; a number is disputed.
 
 ## After: private follow-up
 
-- Same day, a short note to the founder alone: what was agreed, what
-  was left open, what we will bring next.
+- Same day, a short written update in the app and by email: what was agreed,
+  what was left open, what we will bring next.
 - Record decisions and owners in the Open items; correct the artifact.
-- If someone objected, offer a one-to-one before the next meeting.
+- If someone objected, answer the point in writing before the next round.
 
 ## UAE points
 

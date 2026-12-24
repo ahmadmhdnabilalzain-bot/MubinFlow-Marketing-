@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"182dbe95f8",
+   "hash":"5a7ae6a4d8",
    "tags":[
    "frameworks","playbooks","read","checklists","test","lead","review",
    "spend"
@@ -237,10 +237,10 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"7444bcae58",
+   "hash":"6dbc81e100",
    "tags":[
-   "reporting","platform","conversions","spend","change","budget",
-   "client","read"
+   "reporting","platform","conversions","spend","change","budget","read",
+   "client"
   ],"sections":[
    [1,1,"Tools the Performance Lead operates"],
    [8,2,"Ad platform reporting"],
@@ -255,7 +255,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"26e19f5bb6",
+   "hash":"613b42dff0",
    "tags":[
    "report","platform","whatsapp","lead","order","weekly","call","count"
   ],"sections":[
@@ -267,44 +267,44 @@
    [71,2,"Cash on delivery distorts reported return"],
    [87,2,"Currency, VAT and time zone in every platform"],
    [110,2,"Creators, consent and price claims"],
-   [129,2,"Choosing"],
-   [141,2,"Reading the breakdowns for the UAE"],
-   [151,2,"Buying behaviour that changes decisions"]
+   [131,2,"Choosing"],
+   [143,2,"Reading the breakdowns for the UAE"],
+   [153,2,"Buying behaviour that changes decisions"]
   ]}
  ]},
  {"dir":"checklists","files":[
   {"file":
    "agency-vendor-contract.md",
-   "hash":"7d6dbd8c85",
+   "hash":"ef20c6a48d",
    "tags":[
-   "client's","data","client","platform","agency","accounts","media",
+   "client's","data","platform","client","media","accounts","agency",
    "contracts"
   ],"sections":[
    [1,1,"Checklist: agency and vendor contracts"],
    [15,2,"Parties and scope"],
    [27,2,"Fees and money"],
-   [59,2,"Performance and reporting"],
-   [69,2,"Data, access and AI"],
-   [85,2,"Risk, term and exit"],
-   [99,2,"Vendors (ad-tech, tracking, data)"],
-   [107,2,"Worked example: Rimal Roastery and a performance fee"],
-   [120,2,"Failure modes"]
+   [60,2,"Performance and reporting"],
+   [70,2,"Data, access and AI"],
+   [86,2,"Risk, term and exit"],
+   [100,2,"Vendors (ad-tech, tracking, data)"],
+   [108,2,"Worked example: Rimal Roastery and a performance fee"],
+   [121,2,"Failure modes"]
   ]},
   {"file":
    "challenge-platform-structure.md",
-   "hash":"f1dfd3e79b",
+   "hash":"617b4a4134",
    "tags":[
-   "target","step","conversion","platform","cost","goal","audience",
+   "target","step","conversion","cost","platform","goal","audience",
    "against"
   ],"sections":[
    [1,1,"Checklist: challenge a platform structure, bid and audi…"],
    [15,2,"Step 1: is there enough data for the bid?"],
    [29,2,"Step 2: bid strategy against goal"],
-   [62,2,"Step 3: structure"],
-   [78,2,"Step 4: audience"],
-   [94,2,"Step 5: verdict"],
-   [99,2,"Worked example: Tharwa Advisory"],
-   [111,2,"Failure modes"]
+   [63,2,"Step 3: structure"],
+   [79,2,"Step 4: audience"],
+   [95,2,"Step 5: verdict"],
+   [100,2,"Worked example: Tharwa Advisory"],
+   [112,2,"Failure modes"]
   ]},
   {"file":
    "launch-readiness.md",
@@ -336,17 +336,17 @@
   ]},
   {"file":
    "review-lifecycle.md",
-   "hash":"ebed6fd697",
+   "hash":"089d59f7e6",
    "tags":[
    "email","rule","list","contacts","monthly","reporting","same",
    "consent"
   ],"sections":[
    [1,1,"Checklist: review lifecycle and email work"],
-   [13,2,"Lifecycle map (lifecycle-map)"],
-   [29,2,"Consent and data (must pass)"],
-   [37,2,"Campaign (email-campaign)"],
-   [51,2,"Reporting"],
-   [60,2,"Lifecycle report (lifecycle-report)"]
+   [16,2,"Lifecycle map (lifecycle-map)"],
+   [32,2,"Consent and data (must pass)"],
+   [40,2,"Campaign (email-campaign)"],
+   [54,2,"Reporting"],
+   [63,2,"Lifecycle report (lifecycle-report)"]
   ]},
   {"file":
    "review-organic.md",
@@ -365,7 +365,7 @@
   ]},
   {"file":
    "review-paid.md",
-   "hash":"34855c84cd",
+   "hash":"0df9ef2ef8",
    "tags":[
    "plan","report","campaign","matches","result","target","automated",
    "budget"
@@ -374,11 +374,11 @@
    [13,2,"Fit with the allocation"],
    [22,2,"Structure and targeting"],
    [34,2,"Bidding and budget"],
-   [46,2,"Measurement"],
-   [54,2,"Contextual buys"],
-   [63,2,"Creative"],
-   [70,2,"Report quality (for paid-report)"],
-   [86,2,"Added from the judges' findings"]
+   [47,2,"Measurement"],
+   [55,2,"Contextual buys"],
+   [64,2,"Creative"],
+   [71,2,"Report quality (for paid-report)"],
+   [87,2,"Added from the judges' findings"]
   ]},
   {"file":
    "review-recommendation.md",
@@ -425,7 +425,7 @@
  {"dir":"examples","files":[
   {"file":
    "daleel-optimisation-plan.md",
-   "hash":"a0a70bde49",
+   "hash":"957a2fc187",
    "tags":[
    "booked","jobs","cent","dhabi","diary","week","report","search"
   ],"sections":[
@@ -475,7 +475,7 @@
   ]},
   {"file":
    "rimal-budget-allocation.md",
-   "hash":"915627fc68",
+   "hash":"cb817a43bc",
    "tags":[
    "cent","order","roas","budget","tests","above","base","daily"
   ],"sections":[
@@ -505,7 +505,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "allocation-and-pacing.md",
-   "hash":"8e860f7528",
+   "hash":"ef0d44967c",
    "tags":[
    "budget","cent","month","spend","daily","plan","pacing","target"
   ],"sections":[
@@ -520,52 +520,52 @@
   ]},
   {"file":
    "automation-governance.md",
-   "hash":"5b52d8b6d2",
+   "hash":"2032ef723d",
    "tags":[
    "budget","target","campaigns","automation","conversion","strategy",
    "learning","platform"
   ],"sections":[
    [1,1,"Governing platform automation"],
    [11,2,"When to accept automation"],
-   [43,2,"How to constrain it"],
-   [63,2,"What to check each week"],
-   [74,2,"Platform recommendations"],
-   [81,2,"Blend the machine with your own filters"],
-   [93,2,"Automated rules: allowed shapes"],
-   [104,2,"Learning-phase discipline"],
-   [113,2,"What sends a campaign back into learning"],
-   [130,2,"When the standard move is wrong"],
-   [138,2,"Fully automated campaign types, on any platform"],
-   [146,3,"What Meta has said"],
-   [163,3,"The five controls, set before spend"],
-   [186,3,"Rollback rule"],
-   [203,3,"When the standard move is wrong"],
-   [210,2,"Bid strategy statuses, read 2026-12-14 [S15717][S15718]"],
-   [234,2,"Choosing"],
-   [248,2,"More traps"],
-   [256,2,"Failure modes"]
+   [44,2,"How to constrain it"],
+   [64,2,"What to check each week"],
+   [75,2,"Platform recommendations"],
+   [82,2,"Blend the machine with your own filters"],
+   [94,2,"Automated rules: allowed shapes"],
+   [105,2,"Learning-phase discipline"],
+   [114,2,"What sends a campaign back into learning"],
+   [131,2,"When the standard move is wrong"],
+   [139,2,"Fully automated campaign types, on any platform"],
+   [147,3,"What Meta has said"],
+   [164,3,"The five controls, set before spend"],
+   [187,3,"Rollback rule"],
+   [204,3,"When the standard move is wrong"],
+   [211,2,"Bid strategy statuses, read 2026-12-14 [S15717][S15718]"],
+   [235,2,"Choosing"],
+   [249,2,"More traps"],
+   [257,2,"Failure modes"]
   ]},
   {"file":
    "blended-vs-platform.md",
-   "hash":"288f04cec9",
+   "hash":"459653d65c",
    "tags":[
-   "platform","count","orders","claimed","clicked","window","report",
-   "ratio"
+   "platform","orders","count","claimed","window","clicked","read",
+   "report"
   ],"sections":[
    [1,1,"Blended efficiency against platform-reported return"],
    [11,2,"Why platforms over-claim"],
-   [39,2,"The reconciliation you run each week"],
-   [66,2,"One source, one count"],
-   [80,2,"What to trust for which decision"],
-   [91,2,"When the standard move is wrong"],
-   [100,2,"Attribution settings you can read today"],
-   [114,2,"Choosing"],
-   [127,2,"More traps"],
-   [135,2,"Failure modes"]
+   [40,2,"The reconciliation you run each week"],
+   [67,2,"One source, one count"],
+   [81,2,"What to trust for which decision"],
+   [92,2,"When the standard move is wrong"],
+   [101,2,"Attribution settings you can read today"],
+   [115,2,"Choosing"],
+   [128,2,"More traps"],
+   [136,2,"Failure modes"]
   ]},
   {"file":
    "channel-roles.md",
-   "hash":"43ac234f04",
+   "hash":"9a2ab8e4fa",
    "tags":[
    "creation","capture","return","channel","closing","skill","blended",
    "demand"
@@ -573,17 +573,17 @@
    [1,1,"Channel roles across every channel"],
    [8,2,"The three jobs"],
    [23,2,"Roles by channel"],
-   [72,2,"Choosing"],
-   [86,2,"More traps"],
-   [95,2,"How to use the roles"],
-   [110,2,"When the standard move is wrong"],
-   [120,2,"Failure modes"]
+   [73,2,"Choosing"],
+   [87,2,"More traps"],
+   [96,2,"How to use the roles"],
+   [111,2,"When the standard move is wrong"],
+   [121,2,"Failure modes"]
   ]},
   {"file":
    "creative-lever.md",
-   "hash":"e660b2bff5",
+   "hash":"699c887748",
    "tags":[
-   "angle","creative","read","angles","assets","test","three","format"
+   "angle","creative","read","angles","test","assets","three","format"
   ],"sections":[
    [1,1,"Creative as the main lever under automated bidding"],
    [13,2,"Why creative carries the account"],
@@ -667,7 +667,7 @@
   ]},
   {"file":
    "incrementality-and-holdouts.md",
-   "hash":"2ce1e00865",
+   "hash":"034e19287e",
    "tags":[
    "read","test","lift","conversion","spends","window","cost","design"
   ],"sections":[
@@ -707,9 +707,9 @@
   ]},
   {"file":
    "marginal-returns.md",
-   "hash":"bf2793536a",
+   "hash":"62c3ea7600",
    "tags":[
-   "channel","week","marginal","share","spend","budget","steps","read"
+   "channel","weeks","marginal","share","spend","budget","steps","read"
   ],"sections":[
    [1,1,"Marginal against average returns"],
    [11,2,"The idea"],
@@ -719,10 +719,10 @@
    [68,2,"Signs of diminishing returns"],
    [81,2,"When the standard method is wrong"],
    [91,2,"Response curves by channel"],
-   [133,2,"Reading the platform's own signals, read today"],
-   [151,2,"Choosing"],
-   [164,2,"More traps"],
-   [172,2,"Is a mix model ready?"]
+   [134,2,"Reading the platform's own signals, read today"],
+   [152,2,"Choosing"],
+   [165,2,"More traps"],
+   [173,2,"Is a mix model ready?"]
   ]},
   {"file":
    "new-brand-split-and-tests.md",
@@ -747,7 +747,7 @@
   ]},
   {"file":
    "platform-rep-advice.md",
-   "hash":"abff9f984c",
+   "hash":"ec9fa34e2f",
    "tags":[
    "test","credits","campaign","spend","account","offered",
    "recommendation","accepting"
@@ -779,20 +779,20 @@
   ]},
   {"file":
    "risk-controls.md",
-   "hash":"6894f0e7a4",
+   "hash":"e0a1f4bfb9",
    "tags":[
-   "budget","spend","daily","account","alerts","cent","stops","times"
+   "budget","spend","daily","cent","times","account","alerts","stops"
   ],"sections":[
    [1,1,"Risk controls: caps, alerts and the change log"],
    [11,2,"The five controls"],
-   [52,2,"Responding to a spend anomaly"],
-   [76,2,"Hand-off table: a fault found while the channel owner i…"],
-   [118,2,"Worked example: Daleel Home Care"],
-   [129,2,"Platform limits that shape the caps, read 2026-12-14"],
-   [143,2,"Choosing"],
-   [154,2,"More traps"],
-   [159,2,"When the standard move is wrong"],
-   [166,2,"Failure modes"]
+   [56,2,"Responding to a spend anomaly"],
+   [80,2,"Hand-off table: a fault found while the channel owner i…"],
+   [122,2,"Worked example: Daleel Home Care"],
+   [133,2,"Platform limits that shape the caps, read 2026-12-14"],
+   [147,2,"Choosing"],
+   [158,2,"More traps"],
+   [163,2,"When the standard move is wrong"],
+   [170,2,"Failure modes"]
   ]},
   {"file":
    "seasonality-auction.md",
@@ -816,7 +816,7 @@
   ]},
   {"file":
    "testing-roadmap.md",
-   "hash":"3beebdf1ad",
+   "hash":"3cda0ad94c",
    "tags":[
    "testing","read","weeks","conversions","lead","month","page","rules"
   ],"sections":[
@@ -827,11 +827,11 @@
    [49,2,"Order of operations"],
    [59,2,"Decision rules before launch"],
    [67,2,"Default test plan for a new account"],
-   [100,2,"What to do with results"],
-   [110,2,"Worked example: Tharwa Advisory"],
-   [121,2,"Choosing"],
-   [132,2,"More traps"],
-   [138,2,"Failure modes"]
+   [101,2,"What to do with results"],
+   [111,2,"Worked example: Tharwa Advisory"],
+   [122,2,"Choosing"],
+   [133,2,"More traps"],
+   [139,2,"Failure modes"]
   ]},
   {"file":
    "unit-economics.md",
@@ -887,7 +887,7 @@
   ]},
   {"file":
    "attribution-windows-consent.md",
-   "hash":"9c644f4ec9",
+   "hash":"1c3f335223",
    "tags":[
    "windows","sale","days","platform","banner","consent","conversion",
    "defaults"
@@ -898,8 +898,8 @@
    [47,2,"3. Lag arithmetic (do it once per client)"],
    [60,2,"4. Comparing platforms"],
    [72,2,"5. Consent mode (Google tags)"],
-   [95,2,"6. What modelling does to reports"],
-   [107,2,"7. Choosing"]
+   [96,2,"6. What modelling does to reports"],
+   [108,2,"7. Choosing"]
   ]},
   {"file":
    "bigquery-ad-data.md",
@@ -937,9 +937,9 @@
   ]},
   {"file":
    "example-marsa-conversion-plan.md",
-   "hash":"70101815ea",
+   "hash":"475abd705c",
    "tags":[
-   "bookings","lead","events","clinic's","patient","uploads","weekly",
+   "bookings","lead","clinic's","events","patient","uploads","weekly",
    "conversion"
   ],"sections":[
    [1,1,"Worked example: conversion plan for a clinic's lead rou…"],
@@ -947,8 +947,8 @@
    [16,2,"Per platform"],
    [30,2,"Windows"],
    [37,2,"Consent"],
-   [42,2,"Choosing, written down"],
-   [52,2,"Hand-in"]
+   [44,2,"Choosing, written down"],
+   [54,2,"Hand-in"]
   ]},
   {"file":
    "example-rawda-alerts.md",
@@ -1017,7 +1017,7 @@
   ]},
   {"file":
    "billing.md",
-   "hash":"1d39e91b4c",
+   "hash":"18abe45854",
    "tags":[
    "account","billing","card","client","monthly","payments","manager",
    "platform"
@@ -1094,7 +1094,7 @@
   ]},
   {"file":
    "linkedin-tiktok-in-depth.md",
-   "hash":"03b98aaffa",
+   "hash":"dc89a574f3",
    "tags":[
    "event","budgets","list","form","linkedin","tiktok","campaign",
    "fields"
@@ -1149,16 +1149,17 @@
   ]},
   {"file":
    "short-video-and-b2b-platforms.md",
-   "hash":"5a213dbce0",
+   "hash":"2f12b4b94f",
    "tags":[
-   "cost","budget","results","linkedin","lead","tiktok","google","near"
+   "cost","budget","results","linkedin","lead","tiktok","google",
+   "learning"
   ],"sections":[
    [1,1,"TikTok, Snapchat, LinkedIn, Microsoft and Apple: levers…"],
    [13,2,"TikTok [S9011]"],
-   [33,2,"Snapchat"],
-   [43,2,"LinkedIn [S9012][S9013]"],
-   [61,2,"Microsoft Advertising and Apple Ads"],
-   [76,2,"Choosing"]
+   [35,2,"Snapchat"],
+   [45,2,"LinkedIn [S9012][S9013]"],
+   [63,2,"Microsoft Advertising and Apple Ads"],
+   [78,2,"Choosing"]
   ]},
   {"file":
    "verification.md",
@@ -1189,7 +1190,7 @@
   ]},
   {"file":
    "choosing-automation.md",
-   "hash":"52c58d2caf",
+   "hash":"50fc3f9400",
    "tags":[
    "fits","automation","conversions","misfit","bidding","manual",
    "control","learn"
@@ -1203,7 +1204,7 @@
   ]},
   {"file":
    "creative-testing-at-volume.md",
-   "hash":"abd2400fc9",
+   "hash":"978fb1a4c9",
    "tags":[
    "concept","testing","creative","cost","rule","first","hooks",
    "learning"
@@ -1211,9 +1212,9 @@
    [1,1,"Creative testing at volume: pipeline, cadence, fatigue"],
    [10,2,"The pipeline (rule)"],
    [28,2,"Cadence and budget"],
-   [42,2,"Fatigue rules"],
-   [55,2,"Producing volume without lowering the bar"],
-   [63,2,"Choosing"]
+   [43,2,"Fatigue rules"],
+   [56,2,"Producing volume without lowering the bar"],
+   [64,2,"Choosing"]
   ]},
   {"file":
    "dashboards.md",
@@ -1337,16 +1338,16 @@
   ]},
   {"file":
    "team-and-commercial.md",
-   "hash":"e1489f6664",
+   "hash":"361a48e8ec",
    "tags":[
    "client","media","bonus","count","fits","read","results","spend"
   ],"sections":[
    [1,1,"The performance team and the commercial model"],
    [10,2,"Hiring and developing specialists"],
    [35,2,"Fee types"],
-   [51,2,"Performance-fee terms (starting point)"],
-   [58,2,"Conflicts"],
-   [67,2,"Choosing"]
+   [55,2,"Performance-fee terms (starting point)"],
+   [62,2,"Conflicts"],
+   [71,2,"Choosing"]
   ]},
   {"file":
    "video-ctv-audio.md",
@@ -1365,7 +1366,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "accept-or-constrain-automation.md",
-   "hash":"425dd46106",
+   "hash":"4bfd2e670c",
    "tags":[
    "automation","change","accept","counts","budget","conversion",
    "attribution","decision"
@@ -1381,9 +1382,9 @@
   ]},
   {"file":
    "board-and-cmo-reporting.md",
-   "hash":"6a5775383d",
+   "hash":"7576a40172",
    "tags":[
-   "decision","order","pages","answer","numbers","owner","pack",
+   "answers","decision","order","pages","numbers","owner","pack",
    "platform"
   ],"sections":[
    [1,1,"Playbook: the board and CMO pack, with question rehears…"],
@@ -1397,7 +1398,7 @@
   ]},
   {"file":
    "budget-allocation.md",
-   "hash":"ed1279b07c",
+   "hash":"a0bedac77c",
    "tags":[
    "channel","budget","cent","month","cost","frameworks","marginal",
    "spend"
@@ -1432,7 +1433,7 @@
   ]},
   {"file":
    "launch-funnel-cost-per-sale.md",
-   "hash":"19508723bb",
+   "hash":"e0aa7b3dc4",
    "tags":[
    "sale","lead","cost","visit","weekly","lines","date","reserve"
   ],"sections":[
@@ -1542,7 +1543,7 @@
   ]},
   {"file":
    "peak-season-plan.md",
-   "hash":"faf09d8618",
+   "hash":"7dc98b94e2",
    "tags":[
    "budget","weeks","dates","window","stock","plan","ramadan","targets"
   ],"sections":[
@@ -1602,19 +1603,19 @@
   ]},
   {"file":
    "platform-negotiation-brief.md",
-   "hash":"eaa055ba08",
+   "hash":"6ef5459516",
    "tags":[
    "credits","spend","test","terms","written","lift","meets","person"
   ],"sections":[
    [1,1,"Playbook: brief the person who meets platforms and vend…"],
-   [20,2,"Steps (in order)"],
-   [72,2,"Choosing"],
-   [84,2,"Thresholds and rules"],
-   [96,2,"Worked example: Rimal Roastery and a TikTok rep"],
-   [113,2,"Worked case: a client offers a bonus for a target"],
-   [130,2,"Vendor and ad-tech meetings"],
-   [140,2,"Failure modes"],
-   [148,2,"Effort"]
+   [21,2,"Steps (in order)"],
+   [73,2,"Choosing"],
+   [85,2,"Thresholds and rules"],
+   [97,2,"Worked example: Rimal Roastery and a TikTok rep"],
+   [114,2,"Worked case: a client offers a bonus for a target"],
+   [131,2,"Vendor and ad-tech meetings"],
+   [141,2,"Failure modes"],
+   [149,2,"Effort"]
   ]},
   {"file":
    "qualified-lead-ranking.md",
@@ -1632,23 +1633,23 @@
   ]},
   {"file":
    "scale-decision.md",
-   "hash":"feb6418464",
+   "hash":"daa2ef3bfb",
    "tags":[
    "budget","cent","scale","step","return","above","frameworks","spend"
   ],"sections":[
    [1,1,"Playbook: decide to scale spend up or down"],
    [14,2,"Scale up: all conditions must hold"],
    [32,2,"Procedure"],
-   [47,2,"Live-price guardrails"],
-   [63,2,"Scale sideways before you scale up"],
-   [84,2,"Signs you are at diminishing returns"],
-   [92,2,"Scale down: any one condition"],
-   [107,2,"Capacity steps (one rule, three levels)"],
-   [117,2,"Worked example: Daleel Home Care, August"],
-   [126,2,"Choosing"],
-   [137,2,"More traps"],
-   [143,2,"Failure modes"],
-   [154,2,"Effort"]
+   [48,2,"Live-price guardrails"],
+   [64,2,"Scale sideways before you scale up"],
+   [85,2,"Signs you are at diminishing returns"],
+   [93,2,"Scale down: any one condition"],
+   [108,2,"Capacity steps (one rule, three levels)"],
+   [118,2,"Worked example: Daleel Home Care, August"],
+   [127,2,"Choosing"],
+   [138,2,"More traps"],
+   [144,2,"Failure modes"],
+   [155,2,"Effort"]
   ]},
   {"file":
    "seo-paid-programme.md",
@@ -1729,7 +1730,7 @@
   ]},
   {"file":
    "weekly-review.md",
-   "hash":"8e86cc1dfb",
+   "hash":"5a70e4089c",
    "tags":[
    "days","read","weekly","cent","conversion","judgment","lead","count"
   ],"sections":[
@@ -1747,19 +1748,19 @@
  {"dir":"templates","files":[
   {"file":
    "budget-allocation.md",
-   "hash":"c12bc54d44",
+   "hash":"384fbcbedf",
    "tags":[
-   "yyyy-mm-dd","test","allocation","budget","client","channel","date",
-   "plan"
+   "yyyy-mm-dd","test","allocation","budget","client","role","applicable",
+   "count"
   ],"sections":[
    [1,1,"Budget allocation template"]
   ]},
   {"file":
    "optimisation-plan.md",
-   "hash":"5a539fe2e1",
+   "hash":"5103b9d206",
    "tags":[
-   "dates","yyyy-mm-dd","weekly","channel","acted","client","applicable",
-   "block"
+   "dates","yyyy-mm-dd","weekly","channel","acted","block","client",
+   "applicable"
   ],"sections":[
    [1,1,"Optimisation plan template"]
   ]}
@@ -1797,7 +1798,7 @@
   ]},
   {"file":
    "tharwa-strategy-review.md",
-   "hash":"e2621cb74c",
+   "hash":"22b8f20919",
    "tags":[
    "leads","month","qualified","client","review","paid","strategy",
    "costs"

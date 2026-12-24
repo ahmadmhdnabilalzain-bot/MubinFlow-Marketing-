@@ -55,8 +55,7 @@ films: 452 / 512 / 411.
 
 ## 7. Notes for the Managing Director
 - The cost varies by period; the client sees counts of pieces only.
-- 4K video has no published rate, so it is not costed: a network that
-  compresses it gains nothing from it.
+- A 4K film is not made (1080p or 720p only), so none is costed.
 - Periods 2 and 3 fall 30 days or more after the card: re-read the
   card before issuing each; the sheet is re-issued if the client
   count moves again.

@@ -1,0 +1,223 @@
+Pack lane rules, 2026-12-24. File, whole or not, what was mended.
+"mended" = brought to the settled answers; see git log for the lines.
+
+skills/compliance/SKILL.md
+  whole; mended
+skills/compliance/ads-in-ai-answers.md
+  whole; no change
+skills/compliance/advertiser-and-creator-permits.md
+  whole; mended
+skills/compliance/ai-generated-content.md
+  whole; mended
+skills/compliance/c2pa-labels-and-clauses.md
+  whole; no change
+skills/compliance/central-bank-exact-clauses.md
+  whole; no change
+skills/compliance/central-bank-outsourcing-and-op-risk.md
+  whole; no change
+skills/compliance/change-watch.md
+  whole; mended
+skills/compliance/child-product-claims.md
+  whole; mended
+skills/compliance/children-data.md
+  whole; mended
+skills/compliance/comparative-and-endorsements.md
+  whole; mended
+skills/compliance/consumer-protection.md
+  whole; mended
+skills/compliance/content-provenance-c2pa-iptc.md
+  whole; no change
+skills/compliance/content-types-and-disclosure.md
+  whole; no change
+skills/compliance/cookies-and-tracking.md
+  whole; no change
+skills/compliance/copyright-performers-and-recordings.md
+  whole; no change
+skills/compliance/data-breach-communications.md
+  whole; no change
+skills/compliance/data-protection-choosing.md
+  whole; mended
+skills/compliance/data-protection.md
+  whole; mended
+skills/compliance/digital-accessibility.md
+  whole; no change
+skills/compliance/e-invoicing-agency-invoices.md
+  whole; mended
+skills/compliance/education-advertising.md
+  whole; no change
+skills/compliance/electronic-marketing-choosing.md
+  whole; mended
+skills/compliance/electronic-marketing.md
+  whole; mended
+skills/compliance/financial-promotion-regimes.md
+  whole; no change
+skills/compliance/financial-promotion.md
+  whole; mended
+skills/compliance/food-supplements-cosmetics.md
+  whole; no change
+skills/compliance/free-delivery-and-dated-claims.md
+  whole; no change
+skills/compliance/healthcare-advertising.md
+  whole; no change
+skills/compliance/ip-and-likeness-more.md
+  whole; mended
+skills/compliance/ip-and-likeness.md
+  whole; mended
+skills/compliance/labour-and-admin-dates.md
+  whole; no change
+skills/compliance/licence-record.md
+  whole; no change
+skills/compliance/map-of-regulators.md
+  whole; mended
+skills/compliance/media-access-and-retention.md
+  whole; mended
+skills/compliance/media-content-standards.md
+  whole; mended
+skills/compliance/minors-capacity-and-age-rules.md
+  whole; mended
+skills/compliance/music-and-broadcast-rights.md
+  whole; mended
+skills/compliance/national-symbols-and-sacred-text.md
+  whole; mended
+skills/compliance/online-content-cybercrime.md
+  whole; mended
+skills/compliance/outdoor-and-site-permits.md
+  whole; no change
+skills/compliance/people-consent-in-media.md
+  whole; no change
+skills/compliance/permit-chain-check.md
+  whole; mended
+skills/compliance/platform-ad-policies-meta-formats.md
+  whole; mended
+skills/compliance/platform-ad-policies-meta-google-more.md
+  whole; no change
+skills/compliance/platform-ad-policies-meta-google.md
+  whole; no change
+skills/compliance/platform-ad-policies-other.md
+  whole; mended
+skills/compliance/preflight-check.md
+  whole; mended
+skills/compliance/private-data-in-media.md
+  whole; mended
+skills/compliance/promises-and-own-terms.md
+  whole; no change
+skills/compliance/promotions-and-competitions.md
+  whole; no change
+skills/compliance/property-advertising-permits.md
+  whole; no change
+skills/compliance/restricted-categories-more.md
+  whole; mended
+skills/compliance/restricted-categories.md
+  whole; mended
+skills/compliance/sms-sender-ids-and-opt-out.md
+  whole; mended
+skills/compliance/sources.md
+  whole; no change
+skills/compliance/stop-rules.md
+  whole; no change
+skills/compliance/third-party-services-and-ai-tools.md
+  whole; no change
+skills/compliance/trade-marks-uae.md
+  whole; mended
+skills/compliance/vat-core-rules.md
+  whole; mended
+skills/compliance/vat-filing-and-reverse-charge.md
+  whole; mended
+skills/platform-specs/SKILL.md
+  whole; no change
+skills/platform-specs/ads/ai-search-ads.md
+  whole; no change
+skills/platform-specs/ads/amazon-ads.md
+  whole; mended
+skills/platform-specs/ads/audio-ads.md
+  whole; mended
+skills/platform-specs/ads/broadcast-cinema-and-anghami.md
+  whole; mended
+skills/platform-specs/ads/ceilings-ads.md
+  whole; mended
+skills/platform-specs/ads/display-banners.md
+  whole; no change
+skills/platform-specs/ads/dooh.md
+  whole; no change
+skills/platform-specs/ads/google-ads.md
+  whole; no change
+skills/platform-specs/ads/google-bidding-edges.md
+  whole; no change
+skills/platform-specs/ads/linkedin-ads.md
+  whole; no change
+skills/platform-specs/ads/linkedin-tiktok-forms-audiences.md
+  whole; mended
+skills/platform-specs/ads/meta-ads.md
+  whole; mended
+skills/platform-specs/ads/meta-advantage-creative.md
+  whole; no change
+skills/platform-specs/ads/meta-delivery-limits.md
+  whole; no change
+skills/platform-specs/ads/meta-insights-breakdowns.md
+  whole; no change
+skills/platform-specs/ads/meta-placement-sizes.md
+  whole; mended
+skills/platform-specs/ads/microsoft-apple-ads.md
+  whole; no change
+skills/platform-specs/ads/noon-talabat-careem.md
+  whole; no change
+skills/platform-specs/ads/tiktok-snap-ads.md
+  whole; no change
+skills/platform-specs/ads/youtube-ctv.md
+  whole; no change
+skills/platform-specs/api-limits.md
+  whole; mended
+skills/platform-specs/delivery-ceilings.md
+  whole; mended
+skills/platform-specs/email.md
+  whole; mended
+skills/platform-specs/encoding-settings.md
+  whole; mended
+skills/platform-specs/organic/ai-content-labels.md
+  whole; no change
+skills/platform-specs/organic/ceilings-organic.md
+  whole; mended
+skills/platform-specs/organic/creator-partnerships.md
+  whole; no change
+skills/platform-specs/organic/facebook.md
+  whole; mended
+skills/platform-specs/organic/google-business-profile.md
+  whole; mended
+skills/platform-specs/organic/hashtags-and-handles.md
+  whole; no change
+skills/platform-specs/organic/instagram.md
+  whole; mended
+skills/platform-specs/organic/linkedin.md
+  whole; mended
+skills/platform-specs/organic/pinterest-threads.md
+  whole; mended
+skills/platform-specs/organic/snapchat.md
+  whole; mended
+skills/platform-specs/organic/tiktok.md
+  whole; mended
+skills/platform-specs/organic/whatsapp.md
+  whole; mended
+skills/platform-specs/organic/x-listening-api.md
+  whole; no change
+skills/platform-specs/organic/x.md
+  whole; mended
+skills/platform-specs/organic/youtube.md
+  whole; mended
+skills/platform-specs/quick-reference.md
+  whole; mended
+skills/platform-specs/refresh-procedure.md
+  whole; no change
+skills/platform-specs/sms-segments.md
+  whole; mended
+skills/platform-specs/sources.md
+  whole; no change
+
+Exams mended (other exam files searched, not read whole):
+  evals/compliance/questions.md
+  evals/platform-specs/d25-questions-2.md
+  evals/platform-specs/d25-questions-3.md
+  evals/platform-specs/d25-questions.md
+  evals/platform-specs/d47-questions.md
+  evals/platform-specs/questions-delivery.md
+  evals/platform-specs/questions.md
+  evals/platform-specs/rubric-4k.md

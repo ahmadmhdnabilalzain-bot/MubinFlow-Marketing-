@@ -1,5 +1,7 @@
 # Playbook: deliverability
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-06
 
 Trigger: a new sending domain, a new platform, a list import, a drop in

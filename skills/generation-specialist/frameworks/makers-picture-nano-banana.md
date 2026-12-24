@@ -106,6 +106,26 @@ Official means fal's page [S17631] unless another source is named.
   re-run up to 10 attempts; `X-Fal-Request-Timeout` sets a deadline;
   output links expire: copy approved files out.
 
+## Google's developer guide (read 24 Dec 2026)
+
+Only what the sections above do not already say [S17640].
+
+- Transparent request: never write "checkerboard" or "white
+  background" in the prompt, and never pair it with JPEG. When cutting
+  a sprite sheet apart, treat alpha below 16 as empty.
+- Layers in one request: ask for layer 0 as an opaque backdrop and
+  layers 1 onward as transparent, each at its exact canvas place and
+  scale ("do not re-centre, enlarge or crop any layer"). Leave
+  `background` unset so layer 0 stays opaque.
+- Hard mask: the base picture is between 512 by 512 and 2K, no
+  narrower than 8 to 1, and the mask has at least one white pixel;
+  otherwise the call is refused.
+- Marking what to take out: send the clean original as image 1 and a
+  copy with a red box as image 2, so the red ink never reaches the
+  result.
+- Upscale turn: no words and no aspect ratio; an 8K target starts from
+  2K or larger.
+
 ## Choosing
 
 - Fits: a pack shot edit that must leave the rest alone, a cut-out with

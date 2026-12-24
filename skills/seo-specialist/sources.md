@@ -966,9 +966,11 @@
 - publisher: Google
 - url: https://status.search.google.com/summary
 - published: 2026-12-09
-- retrieved: 2026-12-14
+- retrieved: 2026-12-24
 - tier: P
-- supports: December 2026 core and spam update entries
+- supports: December 2026 core update (preannounced 24 November, released
+  2 December, complete 18 December); December 2026 spam update; January 2027
+  core update preannounced 16 December (history and incident pages)
 ## S124
 - title: Manual actions report
 - publisher: Search Console Help

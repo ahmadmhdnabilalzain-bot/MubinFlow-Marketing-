@@ -194,9 +194,9 @@ request budget in [rate limits and caps](rate-limits-and-caps.md)
   `messaging`; posting only.
 - Client wants awareness, no replies: scope `comments_read` where
   the platform can split it, and the event as a log line.
-- Client approved replies on set topics: the event feeds a queue the
-  client's own team clears; the agency replies only from the
-  confirmed details, with a key on each call.
+- Client approved replies on set topics: the agency answers those
+  from the confirmed details, with a key on each call; the rest goes
+  to the client's own team.
 - Spam on an Instagram or Facebook post: hide, not delete; hide can
   be undone and the author still sees it.
 - Question needing a price or booking: the reply points to the

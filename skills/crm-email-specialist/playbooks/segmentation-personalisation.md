@@ -1,5 +1,7 @@
 # Playbook: segmentation and personalisation
 
+**Advice only: not a service we sell.**
+
 Trigger: before a flow or campaign needs a different message for
 different people; or when one blast gives flat results.
 
@@ -73,9 +75,9 @@ consent data, `measurement-plan` events.
 
 - Segment under 1,000 for email tests: treat results as directional;
   see [testing](../frameworks/testing-small-lists.md).
-- Language: use stated preference, then browser or form language, then
-  name and phone-prefix guesses as last resort, never as the only
-  signal. Send bilingual only when the language is unknown.
+- Language: a stored choice; never from a name, a country code or a
+  guess. Unknown: the sign-up page's language, then the last reply,
+  then a one-tap link ([lifecycle map](lifecycle-map.md)).
 - Sensitive attributes (health, religion, finances): do not segment on
   inferred sensitive data; use only what the contact stated for this
   purpose. See [privacy duties](../frameworks/privacy-duties.md).

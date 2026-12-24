@@ -43,13 +43,11 @@ pointer.
 Props (JSON):
 
 - `cursor` (string, default `silky`): The cursor. values: aero-arrow,
-  custom-pointer, y2k-arrow, y2k-heart-arrow, bit-arrow, bit-pencil,
-  bit-heart, y2k-star, y2k-bunny, y2k-cherry, kitty, peepers, ghost, silky,
-  swirl, stardust, pixel-trail, dot-trail, text-flag, click-burst,
-  shockwave, flashlight, particle-web, rope, spring-chain, squish, cloth,
-  fluid-smoke, ink-fluid, ascii-field, magnet-lines, dot-grid-warp,
-  crosshair, dot-ring, figma, magnetic, liquid-glass, liquid-glass-trail,
-  variable-type, butterfly, eyes
+  custom-pointer, bit-arrow, ghost, silky, swirl, stardust, pixel-trail,
+  dot-trail, text-flag, click-burst, shockwave, flashlight, particle-web,
+  rope, squish, cloth, fluid-smoke, ink-fluid, ascii-field, magnet-lines,
+  dot-grid-warp, crosshair, dot-ring, figma, magnetic, liquid-glass,
+  liquid-glass-trail, variable-type
 - `tune` (object, default `{}`): colour0 to colour2, size, speed and the
   cursor's own sliders
 
@@ -78,22 +76,10 @@ Props (JSON):
 
 ## lanyard
 
-A name badge hanging on a rope; the visitor can grab it, throw it and
-watch it swing to rest.
-
-**Package:** `@payroll/marketing-site-runtime`, `mountLanyard` (mount)
-**Needs:** none
-**Budget:** 9000 bytes gzip, 16 ms a frame
-**Reduced motion:** One posed badge on its rope; nothing moves.
-**Right to left:** yes; The badge hangs centred; its words follow the
-page direction.
-**No-script fallback:** The three lines as plain text.
-
-Props (JSON):
-
-- `links` (integer, default `6`): Joints in the rope. values: 3 to 10
-- `length` (number, default `1.2`): Rope length in metres. values: 0.6 to
-  2
+**Not on client pages:** it draws a badge on a rope in code; objects
+are never drawn in code: ask the picture seat for a generated picture
+or film, or use the client's own picture or a supplied 3D model.
+Withdrawn.
 
 ## live-cursors
 

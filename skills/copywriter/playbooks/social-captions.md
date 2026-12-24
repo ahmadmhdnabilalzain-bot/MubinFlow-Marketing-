@@ -46,8 +46,9 @@ visual or a description of it, the `platform-specs` limits.
    meanings. Number per platform per the current platform guidance;
    do not restate it. Done when each tag is a tag a real person would
    follow.
-8. **Bilingual layout.** Follow the client's direction:
-   separate posts per language when audiences differ; one post with
+8. **Language.** A social piece is English alone unless the client's
+   brief asks for Arabic (4yz). When it does, follow the client's
+   direction: separate posts per language when audiences differ; one post with
    Arabic first or second when one account serves both. Put the
    language the audience reads first in the first line; never
    interleave sentence by sentence. See [UAE](../uae.md).
@@ -76,13 +77,14 @@ visual or a description of it, the `platform-specs` limits.
 
 ## Quality gate
 
-- The first line stands alone; one action; hashtags chosen; Arabic
-  reviewed; alt text; counts checked in a preview.
+- The first line stands alone; one action; hashtags chosen (Instagram:
+  three to five); any Arabic reviewed; alt text; counts checked in a preview.
 
 ## Output
 
 `copy-deliverable` listing each post: date, platform, caption in each
-language, tags, alt text, claims log rows, handoff note to the Social
+language the brief asks for, tags, alt text, claims log rows, handoff note to
+the Social
 Media Manager and Graphic Designer.
 
 ## Failure modes

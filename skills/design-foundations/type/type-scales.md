@@ -93,9 +93,10 @@ never size text in `vw` alone. [judgment]
   iOS zoom the page on focus [S65].
 - Body for reading on the web: 15 to 25 px [S37]. Default 16 on phones,
   18 on desktop for content-heavy pages. [judgment]
-- Smallest text anywhere: 12 px, used for legal lines and captions only.
-- Arabic body: 17 px minimum on phones where the face has a small body
-  (x under 0.45 em, see the catalogue) [judgment].
+- Smallest text on a web page or app: 12 px, used for legal lines and
+  captions only.
+- Arabic body: 16 px minimum on phones; 17 or 18 px where the face has a
+  small body (x under 0.45 em, see the catalogue) [judgment].
 - Text must survive 320 px wide reflow without two-direction scrolling
   [S7] and the text-spacing overrides of 1.5 line height and 0.12 em
   letter spacing [S6].
@@ -128,7 +129,7 @@ never size text in `vw` alone. [judgment]
 - Arabic and Latin on one page: set the scale for the Latin, then
   check each Arabic step against its x-height and line height
   ([pairing](arabic-latin-pairing.md)); Arabic usually takes one
-  step more at body size and 0.2 more leading.
+  step more at body size, with leading of 1.6 to 1.8.
 
 Run here: a 1.25 scale at 16 px base gave 16, 20, 25, 31.25, 39.06
 and 48.83 px; the nearest pack-scale steps are 16, 20, 24, 30, 36 and

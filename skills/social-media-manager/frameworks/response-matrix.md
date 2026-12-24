@@ -8,6 +8,11 @@ for every inbound item: who may answer, how fast, and what the answer
 may contain. Do not use a matrix row to answer a complaint with a
 fixed reply; complaints always get a written, specific answer.
 
+The agency answers only under ads management (4uo): within 15
+minutes, any hour, from the client's reply sheet, on Meta channels,
+never WhatsApp. The windows below are for what the client's own
+people answer [judgment].
+
 ## Handler levels
 
 - L0 machine alone: the reply is sent after the automated checks only.

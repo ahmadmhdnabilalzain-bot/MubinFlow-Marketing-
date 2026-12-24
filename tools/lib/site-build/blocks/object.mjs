@@ -1,5 +1,5 @@
-// The product as a solid thing in space: a slab with real thickness and
-// the frames behind it, turning to face the visitor as it arrives.
+// The product's own picture in space, turning to face the visitor as it
+// arrives; or its filed model in the viewer.
 // Without scroll timelines, or with less motion asked for, it stands
 // still.
 import { esc, mount } from '../html.mjs';
@@ -36,8 +36,6 @@ const turning = (d, p) => '<figure class="bk-model">\n' + mount('ar-viewer',
   { src: p.model, poster: p.screen.src, alt: d.title, lang: p.lang ?? 'en' },
   img(p.screen, d.title), 'bk-view') + '\n</figure>';
 
+// the client's picture, tilted; no drawn slab, edge or frame behind it
 const tilted = (d, p) => '<figure class="bk-space">\n<div class="bk-solid">'
-  + '\n<i class="bk-ghost" aria-hidden="true"></i>\n<i class="bk-ghost '
-  + 'bk-far" aria-hidden="true"></i>\n<i class="bk-edge" '
-  + 'aria-hidden="true"></i>\n<i class="bk-base" aria-hidden="true">'
-  + `</i>\n${img(p.screen, d.title)}\n</div>\n</figure>`;
+  + `\n${img(p.screen, d.title)}\n</div>\n</figure>`;

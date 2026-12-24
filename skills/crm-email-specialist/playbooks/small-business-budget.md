@@ -1,5 +1,7 @@
 # Playbook: the micro-budget owner-run business
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-11
 
 Trigger: one owner, a monthly budget under about AED 5,000 for all

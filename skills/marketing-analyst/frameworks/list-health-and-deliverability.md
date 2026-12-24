@@ -1,5 +1,8 @@
 # Framework: email and CRM list health, read as an analyst
 
+Advice only: not a service we sell. We send no campaign or bulk email
+and no WhatsApp marketing; this reads a list the client sends itself.
+
 ## When to use
 Weekly for any client that sends email or keeps a CRM list, and
 before any email result enters a report. The CRM and email specialist

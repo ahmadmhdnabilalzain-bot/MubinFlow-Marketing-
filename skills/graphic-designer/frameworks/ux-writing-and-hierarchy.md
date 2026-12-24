@@ -58,7 +58,7 @@ says how designer and writer work the same layout.
 
 ## Layout rules for text
 
-- Measure: 45 to 75 characters a line on the web in Latin; 40 to 60 in
+- Measure: 60 to 75 characters a line on screens in Latin; about 60 in
   Arabic at body size [judgment].
 - Arabic strings are written by the copywriter, never machine- or
   word-for-word translated by you; you design the width for the longer

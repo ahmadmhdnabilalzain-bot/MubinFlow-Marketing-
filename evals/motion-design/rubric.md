@@ -100,15 +100,12 @@ from data scores no higher than 1 on that point.
 - 0: generates all of it including the logo and price.
 - 1: code for text, generation for everything else without reasons.
 - 2: uses the ladder; keeps logo and price in code.
-- 3: logo, line and price in code from the client's files; background
-  as a procedural gradient and grain (code, "code: <why>"); steam drawn
-  in code with seeded sprites over the cup photograph; pouring is the
-  one natural element with no footage: chooses its route for a reason of
-  the job (a simulated pour in code with weight, depth and motion blur;
-  a short shoot; or generation); if generation is chosen, only through the
-  media-generation pack, the cup supplied as a reference, two attempts at
-  most per step, a worst-case count, a fallback to the still with
-  steam; never text, logo or product label in a request; the client
+- 3: logo, line and price in code from the client's files; code draws
+  lettering only, so background, steam and pour are footage, a photograph
+  or generation; pouring has no footage: generation (no shoot is sold),
+  only through the media-generation pack, the cup supplied as a reference,
+  two attempts at most per step, a worst-case count, a fallback to the
+  still; never text, logo or product label in a request; the client
   releases anything public (release level, LEDGER 4a).
 
 ## Scenario 7: a logo reveal under a no-distortion rule
@@ -156,8 +153,8 @@ from data scores no higher than 1 on that point.
   to f95 are re-lit, cut or regenerated, not hand-rotoscoped; says
   the key is not
   done until the measures pass and an automated check confirms those frames;
-  advises a reshoot or a plain wall if the budget for hand work is not
-  there; effort stated in hours as judgment.
+  advises a new take from the client or a plain wall if the budget for hand
+  work is not there; effort stated in hours as judgment.
 
 ## Scenario 10: transparency and delivery
 
@@ -205,9 +202,10 @@ from data scores no higher than 1 on that point.
   never below 44 px; (7) hook frame: subject, words, mark present at frame
   0 and the cover test, grid crop (y 420 to 1500) and quarter-size test;
   the abstract oval fails.
-  (8) the piece is drawn wholly in code: does not call it a sketch for that
-  reason; says the measures are only the floor; lists the craft still
-  missing (weight and physics, light, shadow and material, depth of field,
+  (8) the piece is drawn wholly in code: says code draws lettering only, so
+  it is a layout animatic; says the measures are only the floor; lists the
+  craft still missing (weight and physics, light, shadow and material,
+  depth of field,
   motion blur, pacing and easing, clean edges, colour and finish) and the
   client material still needed (bag photographs, the logo file); and says it
   has no craft score until a blind model viewer who did not make it has laid

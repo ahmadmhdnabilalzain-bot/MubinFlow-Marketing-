@@ -11,10 +11,12 @@ this on each launch set, then return the usual
 - [ ] Calques found by reading the Arabic with the English covered:
       من الحبّة إلى الكوب، محاصيل for origins، احصل على، مزوّداً بالشحن.
 - [ ] Address: a woman is written to as a woman; no line is
-      masculine by default.
+      masculine by default, unless the sheet records that the client
+      chose it.
 - [ ] Counted nouns carry their noun; numbers 0, 1, 2 are correct.
 - [ ] Hospitality words are used where they belong (تفضّل، هلا، حياك
-      الله); white dialect lines fit an Emirati ear, and a
+      الله); any dialect line the client asked for fits an Emirati ear,
+      and a
       word that is wrong for one reader group is flagged.
 - [ ] Every reply set, greeting and holding line is present in
       Arabic. A missing surface is a finding, not a note.

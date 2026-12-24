@@ -25,6 +25,9 @@ import { fillFaults } from './web-fill.mjs';
 import { NOTES } from './web-notes.mjs';
 import { scanText } from '../check-ui-bans.mjs';
 import { withoutUnfiled } from './web-claims.mjs';
+import { codeFaults } from './code-look.mjs';
+import { DRAWN_BLOCKS, drawnFaults } from './drawn-objects.mjs';
+import { iconMarks } from './site-build/social.mjs';
 
 export const RUNTIME = 'mf-runtime.js';
 /** Gzip bytes: the blocks' own declared budgets summed, and the whole
@@ -81,9 +84,23 @@ async function check(m, cat, { files = [], dir, onFile }) {
   try { given = m.propsText ? JSON.parse(m.propsText) : {}; } catch {
     return { faults: [`${m.id}: data-mf-props is not valid JSON`] };
   }
+  if (!given || typeof given !== 'object' || Array.isArray(given)) {
+    return { faults: [`${m.id}: data-mf-props must be an object`] };
+  }
   const faults = withEnumRef(d, t.validateValue(d.props, given,
     `${m.id}.props`));
   const full = { ...t.defaultsOf(d.props), ...given };
+  try {
+    return await rest(m, d, { given, full, faults }, { files, dir, onFile });
+  } catch (e) {
+    // props the schema already refused must not crash a later check
+    if (faults.length) return { d, faults, props: full };
+    throw e;
+  }
+}
+
+/** The checks past the schema: files, stage, fill and media. */
+async function rest(m, d, { given, full, faults }, { files, dir, onFile }) {
   const placed = d.id === 'hls-film' ? { props: full, faults: [] }
     : placeFiles(d, full, files);
   faults.push(...placed.faults);
@@ -108,6 +125,16 @@ const declared = (rows) => rows.reduce((n, r) => n + r.d.budget.gzipBytes, 0);
 
 const head = (html, add) => html.replace(/<\/head>/i, `${add}\n</head>`);
 
+/** The page's own markup and script, under the one code check. The
+ * order's SVG files are its logo files; they may be inline. */
+function pageFaults(html, { files = [], dir }) {
+  const logos = files.filter((f) => /\.svg$/i.test(f)).map((f) =>
+    path.resolve(dir ?? '.', f)).filter((f) => fs.existsSync(f))
+    .map((f) => fs.readFileSync(f, 'utf8'));
+  return codeFaults([{ path: 'page.html', text: html }],
+    { icons: [...iconMarks(), ...logos] });
+}
+
 /** Assembles the page. `ctx`: { dir, files, catalogueFile, limits,
  * shape, onFile } (files: paths of the order's files in the build folder;
  * onFile: the client's filed testimonials and prices, web-facts.mjs). */
@@ -118,6 +145,10 @@ export async function assemble(html, ctx) {
   if (parseMounts(html).some((m) => m.id === BAKED_VIDEO)) return {
     ok: false, faults: [`${BAKED_VIDEO}: the build makes this mount from `
       + 'a video-fx-clip or mockup-screen-clip; do not write it'] };
+  // refused before any bake step spends work on it
+  const drawn = [...drawnFaults(parseMounts(html), ctx),
+    ...pageFaults(html, ctx)];
+  if (drawn.length) return { ok: false, faults: drawn };
   const made = await bakeAll(html, ctx, cat);
   if (made.faults.length) return { ok: false, faults: made.faults };
   html = made.html;
@@ -258,7 +289,7 @@ export function placeable(cat = catalogue()) {
   const allowed = (d) => !scanText('index.html', `<div data-mf-block="${
     d.id}" data-x='${JSON.stringify(d.props)}'>`).length;
   return [...cat.values()].filter((d) => (ADAPTERS[d.id] || BAKES[d.id])
-    && !UNPLACEABLE[d.id] && allowed(d));
+    && !UNPLACEABLE[d.id] && !DRAWN_BLOCKS[d.id] && allowed(d));
 }
 
 /** One block's line of the list: id, what it does, props, its hint

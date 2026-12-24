@@ -30,7 +30,7 @@ measure.
 | 5 | Words: English and Arabic, length, call to act | | |
 | 6 | Platform fit: crop, safe zones, length, ratio | | |
 | 7 | Legibility: contrast, size on phone, captions | | |
-| 8 | Arabic (N/A only if none asked) | | reader's name |
+| 8 | Arabic (N/A only if none asked) | | check and panel result |
 | 9 | Truth and rules: claims, labels, permits | | |
 | 10 | Action: one step, link or QR works | | |
 

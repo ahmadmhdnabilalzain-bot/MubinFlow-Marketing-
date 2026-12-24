@@ -43,8 +43,8 @@
 ## Checks
 
 - `pub_dal_202704_031`: 30-minute check pass; deviations: none.
-- `pub_dal_202704_034`: 30-minute check fail: the Urdu line was
-  missing, added at 13:25; deviations: the Urdu line was approved by
+- `pub_dal_202704_034`: 30-minute check fail: the Arabic line was
+  missing, added at 13:25; deviations: the Arabic line was approved by
   phone and confirmed by Mariam, dispatcher, at 13:40.
 
 ## Reading
@@ -58,7 +58,7 @@
 
 | Item | Owner | Due |
 |---|---|---|
-| Record the Urdu line approval | `social-media-manager` | 2027-04-19 |
+| Record the Arabic line approval | `social-media-manager` | 2027-04-19 |
 
 ## Hand-off
 

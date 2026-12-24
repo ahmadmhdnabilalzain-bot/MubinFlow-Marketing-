@@ -1,5 +1,7 @@
 # Checklist: flow go-live
 
+**Advice only: not a service we sell.**
+
 Run before switching on an automation, and again after any change to
 its trigger, filter or content.
 

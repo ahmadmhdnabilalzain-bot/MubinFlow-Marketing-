@@ -23,8 +23,8 @@ comes from drawn panels in `src/Scene.jsx`.
 - `src/noon.json`: the letter outline, one command per line. For
   another letter take its outline from the brand's own font and keep
   the same file shape. Letters with two or three parts work best.
-- `src/hero.css`: the colours at the top. Keep the ground warm and near
-  black, never pure black.
+- `src/hero.css`: the colours at the top. Keep text contrast and keep
+  the ground and the surfaces on it clearly apart.
 - `src/Scene.jsx`: light colours and strength. Keep one warm key and one
   cool rim.
 

@@ -91,7 +91,7 @@ AED 35,000 base: a lift of AED 3,250, funded by the AED 1,750 reserve and AED
 from the test budget); schedule
 ads for 9 pm to 1 am; enforce the roast-to-door five-day promise by
 setting delivery cut-off banners on Tuesday for Friday dispatch;
-brief the email specialist on a gifting send. Exit: halve the lift
+tell the client a gifting send of its own may help. Exit: halve the lift
 the Monday after Eid and return to base in a week.
 
 ## Failure modes

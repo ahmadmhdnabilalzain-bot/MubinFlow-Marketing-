@@ -119,7 +119,7 @@ managing director settles (4gi).
 The checker `scripts/check-zernio-plan.mjs` reads a plan as JSON:
 accounts with scopes, posts with entries, media, keys and a cost
 block. It flags scopes, times, captions, keys, media, caps, platform
-fields and the ladder price.
+fields and a cost above half the smaller package price.
 
 Shared packs: [platform-specs](../platform-specs/SKILL.md) for
 formats and ratios; [compliance](../compliance/SKILL.md) for law,

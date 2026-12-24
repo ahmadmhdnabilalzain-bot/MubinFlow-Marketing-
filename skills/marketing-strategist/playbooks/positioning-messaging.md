@@ -67,8 +67,8 @@ For a new name, use the [naming playbook](naming.md).
 - Two audiences with different needs: one position per audience only if
   they never meet in the same channel; otherwise one promise.
 - Regulated claims: the signer approves the promise before any creative.
-- Arabic and English: write the promise twice by native writers; do not
-  translate.
+- Arabic and English: write each promise on its own, not translated;
+  the automated Arabic read checks it.
 
 ## More traps
 

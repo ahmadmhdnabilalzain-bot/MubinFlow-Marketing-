@@ -71,7 +71,8 @@ evidence.
 ## Brand guidelines
 
 - [ ] Every colour pair has a computed contrast ratio.
-- [ ] Arabic, English and bilingual logo versions exist.
+- [ ] Every logo version the client's name needs exists (Arabic and
+      bilingual only for an Arabic name the client already uses).
 - [ ] Each rule has a misuse example.
 - [ ] A freelancer test produced two on-brand assets out of three.
 

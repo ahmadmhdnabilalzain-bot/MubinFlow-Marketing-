@@ -20,10 +20,10 @@ Skip for text with no "you" and no "I". General Arabic craft is in
    24 to 45, per brief)`. The `arabic-check` package then reads the
    choice against the brief instead of guessing.
    No stated address, no pass.
-3. **Mixed or unknown audience**: do not guess a gender. Use the
-   order in [Arabic craft](arabic-craft.md) (nouns and impersonal
-   forms first, then the plural, then the masculine as the
-   conventional default [unverified]). Say which you used.
+3. **Mixed or unknown audience**: do not guess a gender. Use nouns or
+   the brand's "we", the plural where a verb is needed, and the
+   masculine singular only when the client chooses it, recorded. Say
+   which you used.
 4. **Two audiences, two assets.** Sahaab's laser page speaks to women
    and to a growing male segment: write a feminine asset and a
    masculine or neutral one, each with its own placement, not one
@@ -132,17 +132,13 @@ is present in every line to a woman; the Arabic gate (4me) has run on it
 - **Register.** The same guide asks for Modern Standard Arabic only
   and no dialect words in subtitles, which is a subtitle rule, not an
   ad rule; in ads the voice guide sets the register [S14112].
-- **Correction to the rule list.** Rule 3 above names the masculine as
-  "the conventional default [unverified]", while the section "One
-  page, two audiences" says the pack holds no such default. The
-  second governs: ask, or use a noun line. Treat rule 3's masculine as
-  a last resort for a form where no question can be asked.
 
 ## Decision rules
 1. Brief names women: feminine singular, stated in the first line.
 2. Brief names men: masculine singular, stated.
 3. Mixed or household: noun line or brand "we"; if a verb is needed,
-   plural; ask the account manager before the masculine.
+   plural; masculine singular only when the client chooses it,
+   recorded.
 4. One slot only (title tag, single ad): noun line.
 5. A woman speaker or founder: the speaker's own gender decides first
    person forms; the audience decides second person.

@@ -34,8 +34,9 @@ passed and aligned, and what the provider did. Read it in this order.
 3. Unknown sources passing nothing are likely spoofing. Do not chase
    an address; the fix is the policy.
 4. Only when every known source passes for two weeks of reports,
-   move the policy: none, then quarantine at 10, 50, 100 per cent,
-   then reject [judgment].
+   move the policy: none, quarantine with `t=y`, quarantine, reject
+   with `t=y`, then reject (RFC 9989 has no `pct`;
+   [authentication](email-authentication.md)) [judgment].
 
 ## Subdomain policy: the `sp=` tag
 
@@ -64,8 +65,8 @@ plan. Other controls, none of them a guarantee [judgment]:
 Forwarding breaks SPF, because the forwarder is not in the sender's
 record. Mailing lists often alter the subject or body and break DKIM
 [S37]. A legitimate flow can therefore fail DMARC, and a `reject`
-policy can drop it. This is why the policy is staged: quarantine at
-10, 50, 100 per cent before reject, reading the reports between steps
+policy can drop it. This is why the policy is staged: quarantine (first
+with `t=y`) before reject, reading the reports between steps
 [judgment]. Tell the client that a few forwarded or list messages
 will fail even when everything is set up right.
 

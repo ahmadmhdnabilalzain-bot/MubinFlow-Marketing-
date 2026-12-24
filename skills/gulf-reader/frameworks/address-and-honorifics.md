@@ -80,8 +80,9 @@ its own origin; the voice must fit the persona, not the market.
    Emirati slang with `يا شيخ`, `مب` or `وايد` to a stranger. That
    is a costume: level 2 if it mocks, level 4 if it is only odd.
    `unsure` for the person; the agent cannot hear.
-3. Choose the clear voice: short white-dialect or Modern Standard
-   sentences, no accent spelling, no caricature of a worker's speech.
+3. Choose the clear voice: short Modern Standard sentences (white
+   dialect only if the client asked), no accent spelling, no
+   caricature of a worker's speech.
    Accented Arabic is not a joke and is not a mark of the brand.
 4. A persona that is automated does not claim to be a person; if asked,
    it says it is an assistant. Disclosure rules sit with
@@ -97,7 +98,7 @@ its own origin; the voice must fit the persona, not the market.
   careless on the sign and level 2.
 - A family or a mixed group takes the plural: `تفضّلوا`, "please, all
   of you".
-- A single stranger on a WhatsApp flow takes the plural of respect
+- A single stranger in a direct message takes the plural of respect
   until the data says otherwise; never guess gender from a first name.
 
 ## When the standard move is wrong
@@ -132,9 +133,10 @@ attested-usage check, not a native reader.
 
 The government's own Arabic and English style guides (2022) have a
 section on rulers' names, titles and positions. Their files did not
-download through the research route today, so no form of address here
-is taken from them [S15601]. Until a reader opens them, the rule stays
-as above: copy the title from the person's own materials, add nothing.
+download through the research route, and the Arabic file returned "not
+found" on 2026-12-24, so no form of address here is taken from them
+[S15601]. The rule above is our judgement: copy the title from the
+person's own materials, add nothing.
 
 ## Traps
 
@@ -160,8 +162,8 @@ as above: copy the title from the person's own materials, add nothing.
   where the materials are silent, the bare name and a note.
 - Endearments from a brand: none to a stranger; allow only inside a
   reply from a named person in a friendly thread.
-- Persona with no Emirati origin: clear white-dialect or Modern
-  Standard sentences, never Emirati slang.
+- Persona with no Emirati origin: clear Modern Standard sentences
+  (white dialect only if asked), never Emirati slang.
 
 Guidance for marketers. A client may add its own reader; that is the
 client's option, and the automated panel stands without it.

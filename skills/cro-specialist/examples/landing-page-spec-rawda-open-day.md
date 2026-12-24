@@ -85,8 +85,8 @@ notice, languages, address.
   the currency amount stay left to right inside the line.
 - Visible at 360 by 640 CSS px: headline, support line, register
   button, WhatsApp button, the approval line in small print.
-- Review: the arabic-editor with the machine Arabic check and the
-  reader panel before release; "checked by automated readers" is the
+- Review: the arabic-editor and the Arabic gate with its Opus second
+  check before release; "checked by automated readers" is the
   most the page claims.
 
 ## Proof and trust
@@ -117,7 +117,8 @@ First form, name and mobile on screen one:
 - After submit: thank-you with the open-day details and "An admissions adviser
   will
   WhatsApp you within one working day"; an instant WhatsApp
-  confirmation goes to those who ticked WhatsApp.
+  confirmation goes to those who ticked WhatsApp, sent by the client's
+  own system (we send no messages).
 - Tiers (set from budget and timeline in the CRM): A within 4 hours,
   up to 70 a week; B within 24 hours, up to 80; C message and
   brochure only. 70 + 80 = 150, the weekly capacity. The promise

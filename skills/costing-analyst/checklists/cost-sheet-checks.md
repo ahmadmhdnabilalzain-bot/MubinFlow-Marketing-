@@ -17,8 +17,7 @@ Each item passes or fails on evidence in the sheet.
       line on the sheet is a fail.
 - [ ] One generation a piece; each paid resize is its own line; a
       plain crop is shown as none paid.
-- [ ] Film is at the delivery tier (1080p); 4K only on a written
-      client line for YouTube, quoted with its date, tagged.
+- [ ] Film is at the delivery tier (1080p or 720p); no 4K film line.
 - [ ] Every film shows delivered and generated seconds, its shot
       classes and ratios; first-pass and coverage lines apart.
 - [ ] Rivals' films read once are one monthly line.

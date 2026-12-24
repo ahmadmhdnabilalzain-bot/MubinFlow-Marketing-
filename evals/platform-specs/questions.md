@@ -157,8 +157,8 @@ overlap?
 - file: skills/platform-specs/organic/pinterest-threads.md
 
 ### Q35. What is the Pinterest title limit and how much shows for Arabic titles?
-- answer: 100 characters; the first 40 may show, and 30 for Arabic and other
-  double-byte scripts.
+- answer: 100 characters; plan that only the first 20 to 25 show, 30 for
+  Arabic and other double-byte scripts.
 - file: skills/platform-specs/organic/pinterest-threads.md
 
 ### Q36. What are the WhatsApp template body, header and footer limits?

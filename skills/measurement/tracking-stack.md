@@ -135,9 +135,9 @@ data than the plan needs [judgment].
   observed conversions as a floor, not the total.
 - The default state and the update call must fire before other tags;
   late updates are a known cause of `(not set)` [S88].
-- For UAE-only audiences consent mode is a design choice, taken
-  with the compliance pack's guidance (see
-  [consent and privacy](consent-and-privacy.md)).
+- For UAE-only audiences: basic consent mode until the client's lawyer
+  accepts cookieless pings in writing, then advanced is allowed
+  [judgment] (see [consent and privacy](consent-and-privacy.md)).
 
 ## Server-side tagging
 

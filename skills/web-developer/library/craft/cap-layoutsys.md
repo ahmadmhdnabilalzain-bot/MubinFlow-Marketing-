@@ -18,12 +18,12 @@ and a cursor follower sit on top. The Arabic version mirrors all of it.
 Fonts, both OFL and self-hosted: Bricolage Grotesque (weight, width,
 optical size) [S39527] and Noto Kufi Arabic (weight) [S39526].
 
-## The letter from a real outline
+## The letter from a real outline (the client's own mark or font)
 
 Take the letter's outline from the brand's own font (a font parser
-gives lines and curves), store it as a list of commands, and build
-`ShapePath`, `toShapes()`, then `ExtrudeGeometry` scaled to one unit
-tall. The noon (ن) has two parts, a body and a dot, and no holes.
+gives lines and curves) as a typeface file, and build it with
+`TextGeometry`, scaled to one unit tall. The noon (ن) has two parts, a
+body and a dot, and no holes.
 
 ```js
 { depth: 70, bevelEnabled: true, bevelThickness: 34, bevelSize: 26,
@@ -39,14 +39,11 @@ or box as the subject.
 `MeshTransmissionMaterial`: samples 6, resolution 640, thickness 1.0,
 roughness .03, ior 1.5, chromatic aberration .22, anisotropy .3,
 distortion .18, flat shading, white colour, faint warm attenuation.
-Light it with drawn panels, not an image file: an environment of five
-light panels (a wide warm-white strip above, a cool strip left, a warm
-strip right, a ring below, a thin strip in front), baked once. This
-loads on any host, because no `.hdr` or image is fetched, and the panels
-leave crisp reflections on the bevels. Add a warm spot that follows the
-cursor in 3D (intensity 520 after the intro), a cool rim point, and two
-narrow white spots for bevel highlights. Keep the ground dark where the
-letter sits: on a mid-brown haze the glass looks dull.
+Light it with three's `RoomEnvironment` or a supplied `.hdr` with
+its licence. Add a warm spot that follows the cursor in 3D (intensity
+520 after the intro), a cool rim point, and two narrow white spots for
+bevel highlights. Keep the ground dark where the letter sits: on a
+mid-brown haze the glass looks dull.
 
 A vertex ripple rides on top. The material already patches its own
 shader, so chain the patch, never replace it: keep the old
@@ -136,7 +133,8 @@ A black veil fades over 1.3 s; backdrop light, environment and the
 cursor spot ease in over 1.2 s; the letter rises over .15 to 1.55 s;
 lines reveal from .45 s, the bar at 1.15 s, the sub line at 1.3 s. One
 clock drives the canvas and the page animations, so any frame can be
-frozen for a check.
+frozen for a check. The opening is skippable and never delays the
+headline or the main action; drop the veil if it would.
 
 ## Phone and reduced motion
 

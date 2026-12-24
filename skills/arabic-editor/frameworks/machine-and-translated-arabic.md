@@ -160,10 +160,10 @@ on every promotional line that reads fluent but translated.
 3. **Check the two tells the list lacks:** tell 14 (copied
    intensifier) and tell 15 (copied purpose clause). Done when each is
    found or ruled out line by line.
-4. **Run the script, fix, run again.**
-   `node skills/arabic-editor/scripts/translated-tells.mjs <file>`
-   counts the listed tells per 100 words and prints each with its
-   line. Done when the second run shows the count you expect.
+4. **Read the count, fix, ask again.** The check runs on your text
+   (`scripts/translated-tells.mjs`): listed tells per 100 words, each
+   with its line. Done when the count after the fix is what you
+   expect, or you have counted the listed tells yourself and said so.
 
 Worked example (Marsa Bakehouse, fictional; a launch caption of five
 lines, every one grammatical). The script finds six tells in 30 words
@@ -261,5 +261,6 @@ client depends on any line.
 - Tone off but meaning right: adaptive examples or a style prompt
   with three sheet-approved lines. Why not a formality flag alone:
   Arabic support for it is unconfirmed.
-- Marketing headline: transcreate by a person. Why not any MT: a
-  headline is a rewrite, not a translation.
+- Marketing headline: write it fresh (the Fresh-write test) and run the
+  Arabic gate (4me). Why not any MT: a headline is a rewrite, not a
+  translation.

@@ -43,9 +43,8 @@ Worked cases (all invented):
    survey of shoppers abroad. Use the UAE rows. Say "outside scope,
    passed on" about the rest; do not average it into a finding.
 3. **Quote with uplifts.** A film quote lists uplift lines for three
-   other territories. Keep the UAE rights line, priced. Write "not
-   priced, passed to the account manager" against the others and
-   leave them out of every total.
+   other territories. Keep the UAE rights line. Write "not priced, passed to the
+   account manager" against the others and leave them out of every total.
 4. **A pun in a foreign dialect.** A tagline pun reads differently in
    another country's Arabic. Test it as read in the UAE only; do not
    test, soften or rewrite it for the other dialect.

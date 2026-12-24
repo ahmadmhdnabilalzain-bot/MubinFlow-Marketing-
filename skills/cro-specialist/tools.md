@@ -31,7 +31,8 @@ Re-read today: 2026-12-14 [S15700]-[S15717].
   states no traffic limits or sampling, recordings kept 30 days
   (favourites and a random sample up to 9 months), and without
   cookie consent in consent-required regions sessions fragment and
-  full replays are unavailable [S33].
+  full replays are unavailable [S33]. We treat the UAE as such a region:
+  visitors opt in before any recording tag loads.
   Smart events are code-free (button clicks, API events, page visits)
   with a cap of 20 custom smart events [S34]; Clarity also detects nine
   event types on its own (purchase, add to cart, begin checkout,
@@ -55,8 +56,8 @@ Re-read today: 2026-12-14 [S15700]-[S15717].
 ## Surveys
 
 - On-site and post-purchase surveys: Clarity and PostHog cover
-  basic surveys [S31]; an email or WhatsApp question works at no
-  tooling cost.
+  basic surveys [S31]; a question the client sends from its own email
+  or WhatsApp costs no tool (we send no messages or campaigns).
 - Limits: response caps on free plans.
 - See [survey design](frameworks/survey-design.md).
 
@@ -133,7 +134,7 @@ Re-read today: 2026-12-14 [S15700]-[S15717].
   screen-reader passes find the rest ([accessibility](
   frameworks/accessibility-for-conversion.md)).
 - Survey: an on-site tool with exit or scroll trigger on a key page, or
-  the first WhatsApp message after an enquiry.
+  the client's own first reply to an enquiry, sent by the client.
 
 ## More traps
 
@@ -175,23 +176,23 @@ Re-read today: 2026-12-14 [S15700]-[S15717].
   the agent writes the plan and note
   ([usability tests](playbooks/usability-tests-and-interviews.md)).
 - Search testing: Search Console exports and a causal-impact run by
-  the marketing-analyst or a person; the agent writes the plan
+  the marketing-analyst; the agent writes the plan
   ([SEO split tests](frameworks/seo-split-tests.md)).
 
 ## site-audit (the agency's own tool)
 
 - Use: read a client's live public site as a visitor and get ranked
   findings, each with evidence and the pack that owns the fix.
-- Command: `pnpm --filter ./packages/site-audit audit <url> --out
-  audit`. It writes `audit.md` and `audit.json`.
+- The host runs it (`packages/site-audit`); you are given its
+  `audit.md` and `audit.json`.
 - Reads: public pages only, by GET and HEAD. It asks `robots.txt`
   first and obeys it, makes 1 request a second to a host and reads 30
   pages at most. It measures the home page and up to four key pages in
   a browser, on desktop and a throttled phone.
 - Does not: type, log in, send a form, buy, or read a page behind a
   sign-in. A site that bars it in `robots.txt` is not read.
-- Arabic is never scored. It reports machine signs only; the machine
-  Arabic check and the reader panel read those pages.
+- Arabic is never scored. It reports machine signs only; the Arabic
+  gate reads those pages.
 - Your share: findings with owner `cro-specialist` (a way to get in touch);
   the rest you read for context.
 - Pitfall: a finding is a lead, not a verdict. A measure is one lab

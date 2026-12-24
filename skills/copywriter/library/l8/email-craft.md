@@ -1,8 +1,11 @@
 # Email craft: subject lines, preview text and sequences
 
+Advice only: not a service we sell.
+
 Verified: 2026-12-14
 
-Read when the work is the words of a marketing or lifecycle email.
+Read when the work is the words of a marketing or lifecycle email. We
+send no campaigns; the client sends, and this is advice copy.
 Send timing, list health, consent and inbox placement belong to the
 CRM and compliance packs (named in plain text, not linked here). The
 channel basics are in

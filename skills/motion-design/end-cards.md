@@ -2,7 +2,7 @@
 
 Read when designing the last card of any piece, and when mandatory
 lines (an offer condition, a promise, terms) must be on it. The hold
-length for a plain call to action (1 to 1.5 s), reading time per word
+for a plain call to action (reading time plus 1 s, never under 2 s),
 and the bilingual shared hold are at home in video-editing
 (`motion-and-titles.md`, `rhythm-by-format.md`, `arabic-titles.md`);
 the contents of legal lines are the compliance pack's. This file adds

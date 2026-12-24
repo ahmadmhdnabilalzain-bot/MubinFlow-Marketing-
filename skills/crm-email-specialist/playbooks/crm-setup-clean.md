@@ -1,5 +1,7 @@
 # Playbook: set up and clean a CRM
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-13
 
 Trigger: no CRM, a spreadsheet, a CRM nobody trusts, or a migration.

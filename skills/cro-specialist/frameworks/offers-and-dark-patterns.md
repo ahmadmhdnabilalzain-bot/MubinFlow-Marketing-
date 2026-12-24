@@ -126,8 +126,8 @@ offer-timing-and-live-pricing framework (marketing-strategist pack).
 For a free-to-paid page or prompt: show the price in AED incl. VAT,
 the renewal rule and the cancel route on the same screen; trigger the
 prompt from real use, not from the page load; allow "not now" without
-a guilt line. Email and WhatsApp side of the flow: the lifecycle
-specialist's upgrade-flow playbook. [judgment]
+a guilt line. Any email or WhatsApp
+flow is the client's own: not a service we sell. [judgment]
 
 ## When asked to do one
 

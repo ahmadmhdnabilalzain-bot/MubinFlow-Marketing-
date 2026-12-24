@@ -28,8 +28,9 @@ Do not scale down. Re-compose from the task:
 
 - Header: logo, language switch, menu button (44 px); the menu opens a
   full-height sheet with large rows (56 px); the action stays visible.
-- Hero: image 4:5 or 1:1 above, or behind with a scrim; a heading of at
-  most 8 words; one button. Not three buttons.
+- Hero: image 4:5 or 1:1 above, or behind with a scrim; a short heading
+  (aim 2 to 4 words; a signed or approved headline stands); one button.
+  Not three buttons.
 - 3 or 4 column features: one column of 2 or 3 short items, or a
   horizontal scroll row with the next card peeking by 24 px.
 - Pricing tables: one plan per card, the recommended first; compare on

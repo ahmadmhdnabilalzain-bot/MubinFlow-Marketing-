@@ -1,5 +1,7 @@
 # Playbook: the monthly lifecycle report
 
+**Advice only: not a service we sell.**
+
 Trigger: the first five working days of each month, or a client request
 for an owned-channel review.
 

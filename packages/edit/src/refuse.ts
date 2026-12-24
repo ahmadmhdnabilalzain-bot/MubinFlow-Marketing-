@@ -57,8 +57,8 @@ const TABLE: Record<Needs, Omit<NotConnected, "ok" | "code" | "kind">> = {
     adapterReturns: "a clip of the same length with the object gone",
     today: "Reframe or crop it out, or cut to another take." },
   enlarge: {
-    refusal: "Enlarging to cinema size (for example 1080p to 4K with "
-      + "new detail) is not done: a plain resize only makes it bigger.",
+    refusal: "Films are 1080p or 720p only, so a film is never enlarged "
+      + "past 1080p; a plain resize below that only makes it bigger.",
     whatDoesIt: "A video super-resolution model, run as a hosted "
       + "service or a host GPU program.",
     adapterTakes: "a clip reference, a target size, and a span",

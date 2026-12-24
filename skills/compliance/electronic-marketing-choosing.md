@@ -2,6 +2,8 @@ Verified: 2026-12-14
 
 # Electronic marketing: choosing the channel and the send
 
+Advice only: not a service we sell.
+
 Read with [electronic-marketing.md](electronic-marketing.md), which holds
 the rules, sources and worked example. This file picks, by the brief,
 what to send, where and when. Each pick rests on a rule there; the

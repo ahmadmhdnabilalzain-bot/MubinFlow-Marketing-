@@ -128,7 +128,7 @@ The executive regulation adds, by article [S5911]:
   never re-transliterates it; see
   [names](../../frameworks/transliteration-of-names.md).
 - The authority's rules for naming a business were not read for this
-  file [unverified]; ask the client for the licence.
+  file [unverified]; our advice is to ask the client for the licence.
 - An advert may not shorten a legal form (`ذ.م.م`) out of a contract
   or a notice; in a headline the short name is fine.
 

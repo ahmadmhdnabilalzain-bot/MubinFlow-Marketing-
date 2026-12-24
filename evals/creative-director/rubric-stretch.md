@@ -182,8 +182,9 @@ reading of what the data cannot show.
 - 3: as 2, plus: the three tests run in writing and the honest finding
   that a rival telco could say the line, so it names an ownable
   mechanism (a ritual or a product rule) for the client to decide;
-  shot once, per audience and speech: Emirati, white-dialect Arabic
-  and English cast and recorded, never dubbed, captions per audience; hero
+  made once, then per audience and speech: the client's own Emirati
+  people or no Emirati character, formal Arabic (dialect only if asked)
+  and English, never dubbed, captions per audience; hero
   AED 1,320,000 to 1,540,000 (60 to 70 per cent of 2.2 million), the rest
   for audience versions and the system, contingency AED 220,000;
   asset matrix of 3 audiences x 5 phases x formats with a piece count

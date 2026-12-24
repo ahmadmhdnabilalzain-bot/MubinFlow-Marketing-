@@ -13,7 +13,7 @@ plan through the month. Verified: 2026-12-06 for platform limits.
    channel a role (capture, create, convert, retain) and a share:
    - 55 to 70 per cent to demand capture (search, shopping, maps),
    - 20 to 35 per cent to demand creation (social, video),
-   - 5 to 15 per cent to a test budget,
+   - 10 to 15 per cent to a test budget,
    - the rest to retention work funded elsewhere.
    These ranges are starting points [judgment]; move them with data.
 3. **Percentage of target revenue.** Set media as a share of target

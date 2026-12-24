@@ -57,8 +57,8 @@ services, B2B firm. Event names: [taxonomy](../event-taxonomy.md).
 9. **Server side only if the decision rule says so** ([server
    side](../gtm-server-side.md)). Done when the quality gate there
    passes, or the plan states "not needed" with the reason.
-10. **Run the checker.** Write the plan as JSON and run
-    `node scripts/check-tracking-plan.mjs plan.json`. Done when no
+10. **Check the plan.** Write the plan as JSON; the check runs on your
+    text (`scripts/check-tracking-plan.mjs`). Done when no
     error remains and each warning has a written reason.
 11. **QA on the QA environment**, then the release test sheet
     ([debugging](../gtm-debugging.md)). Done when each event fires once

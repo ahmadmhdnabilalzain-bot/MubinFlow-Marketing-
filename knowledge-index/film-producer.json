@@ -367,7 +367,7 @@
   ]},
   {"file":
    "studio-standards.md",
-   "hash":"04007167cb",
+   "hash":"7cff79e5b3",
    "tags":[
    "plan","cinema","gates","film","judgment","evidence","made","master"
   ],"sections":[
@@ -933,7 +933,7 @@
   ]},
   {"file":
    "plan-a-cinema-trailer.md",
-   "hash":"3c1bb4b257",
+   "hash":"68762a330b",
    "tags":[
    "shots","plan","done","versions","film","footage","trailer","card"
   ],"sections":[
@@ -953,9 +953,9 @@
   ]},
   {"file":
    "plan-a-hero-film.md",
-   "hash":"7c9cfc30dd",
+   "hash":"70996f713f",
    "tags":[
-   "plan","shot","film","done","master","fits","versions","attempts"
+   "film","plan","shot","done","master","versions","attempts","estimate"
   ],"sections":[
    [1,1,"Playbook: plan a hero film"],
    [5,2,"Trigger"],

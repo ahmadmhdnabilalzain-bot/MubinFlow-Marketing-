@@ -4,6 +4,10 @@
 
 Verified: 2026-12-10
 
+Settled: our agents answer comments and DMs within 15 minutes, any
+hour, from the client's reply sheet; we do not answer WhatsApp. Night
+cover below is about the client's own people who decide.
+
 ## When to use
 
 When duty hours end, on holidays, in Ramadan hours and whenever nobody

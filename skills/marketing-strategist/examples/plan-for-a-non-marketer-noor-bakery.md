@@ -17,10 +17,10 @@ pictures and carousels, because clients find you by referral and
 check you online; this leaves out films of you."
 
 ## Mina Grill (4 pieces, opening in six weeks)
-Piece 1, opening announcement: a shoot (2 hours, photo and video),
-booked first. Piece 2, menu carousel: AI-made from the menu. Piece 3,
-the dish picture: from the shoot. Piece 4, a 30-second Khaleeji reel:
-needs a voice-over artist, a real-world line for the costing desk.
+Piece 1, opening announcement: the client's own photos and video,
+asked for first. Piece 2, menu carousel: AI-made from the menu. Piece 3,
+the dish picture: from their photo, scene generated. Piece 4, a
+30-second reel in English (brief asks no Arabic), generated voice.
 
 ## Zahra Jewels (6 pieces)
 Set: 20 items, 5 with a 360-degree video. Which items get the 360:

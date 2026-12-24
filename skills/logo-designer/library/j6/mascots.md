@@ -81,7 +81,7 @@ px, so the avatar is a crop of the body.
 
 Brief: Laban Land, a dairy snack brand for children in Dubai and the
 Northern Emirates. Role: "greets on the pack". Shape: a drop with
-two curved ears. Silhouette named by 5 of 5 test readers [invented].
+two curved ears. Silhouette named by 5 of 5 automated reads [invented].
 Eight drawings in the expression and pose set; head-only form for
 the avatar; one-colour form for the cap stamp. Dress: none, so no
 cultural reading. Mascot is the supporting asset; the wordmark in

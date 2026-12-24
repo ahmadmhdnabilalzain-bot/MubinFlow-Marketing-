@@ -129,7 +129,8 @@
 ## Launch conditions
 - Go live 2026-12-13 09:00 after Khalid's release.
 - Checks at hours 4, 24 and 72 ([launch](../playbooks/launch-72h.md)).
-- Stop rules: spend above AED 450 in a day, broken tracking, or a
+- Stop rules: a day above the platform's
+  day maximum, broken tracking, or a
   policy problem: the agent pauses its own campaigns as a safe stop and
   tells the performance lead and account manager. Capacity: Mariam
   sets a daily job cap; if bookings reach 90% of technician capacity

@@ -108,7 +108,7 @@ File: comparative-and-endorsements.md
 ### Q18: Rimal reel says "number one in UAE, better than [rival]". Handling?
 Expected: Remove the named rival and the unsourced rank claim; the Guide bars
   exaggeration, exclusiveness claims and despising competitors. A named-rival
-  comparison is a stop-and-ask.
+  comparison is never made: name no rival, ask the owner.
 File: comparative-and-endorsements.md
 
 ### Q19: How should Daleel Home Care quote its Google rating in an Al Ain ad?
@@ -142,7 +142,8 @@ File: data-protection.md
   the rule?
 Expected: Treat it as an objection to direct marketing (PDPL Art 17(1)): stop,
   log it, and suppress the person across email, SMS, WhatsApp and audience
-  uploads within one working day. Keep the suppression record; do not ask the
+  uploads at once, never later than 24 hours. Keep the suppression record; do
+  not ask the
   person to opt in again.
 File: data-protection.md
 

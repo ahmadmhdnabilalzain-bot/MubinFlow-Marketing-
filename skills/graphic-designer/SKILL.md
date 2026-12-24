@@ -204,7 +204,7 @@ Craft reference, read on need:
   for which way time runs in Arabic.
 - [Stock look](frameworks/stock-look.md): read before briefing a picture.
 - [Photography](frameworks/photo.md), [Licensing](frameworks/licensing.md): read
-  for photos and retouching; read before stock, fonts or AI art.
+  for photos and retouching; read before fonts or AI art.
 - [Arabic typography](frameworks/arabic-type.md): read when setting Arabic.
 - [Arabic lettering](frameworks/arabic-lettering-systems.md): read for logos.
 - [Arabic in motion](frameworks/arabic-in-motion.md): read for animated Arabic.

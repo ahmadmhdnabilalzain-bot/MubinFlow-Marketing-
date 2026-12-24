@@ -50,8 +50,8 @@ Eight identical white cups from the side, with ratio pie charts.
 
 ## Lessons for our agent
 
-- For a range of similar products, photograph what differs, at
-  macro scale.
+- For a range of similar products, show what differs at macro scale,
+  generated or from the client's photos.
 - Give each item a short personality line before the facts.
 - Alternate picture side across a carousel.
 

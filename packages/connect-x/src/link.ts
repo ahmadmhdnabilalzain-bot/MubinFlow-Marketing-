@@ -82,8 +82,10 @@ async function renew(ctx: XCtx, client: string):
     ...(g.expiresAt ? { expiresAt: g.expiresAt } : {}) };
   const sealed = await sealSession(ctx, client, s);
   if (!sealed.ok) return sealed;
-  const rec = { ...c.record, secretRef: sealed.ref, state: "linked",
-    ...(g.expiresAt ? { lapsesOn: day(g.expiresAt) } : {}),
+  // a grant that renews itself has no end X tells: the two hours are
+  // the token's alone, and are kept with it
+  const { lapsesOn: _end, ...was } = c.record;
+  const rec = { ...was, secretRef: sealed.ref, state: "linked" as const,
     updatedAt: await nowIso(ctx) };
   const out = await keep(ctx, client, rec, c.version);
   const gone = await forgetSecret(ctx, client, out.ok

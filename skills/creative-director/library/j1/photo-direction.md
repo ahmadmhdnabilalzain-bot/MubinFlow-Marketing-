@@ -1,5 +1,8 @@
 # Framework: art direction of photography
 
+Shoot and set parts: advice only: not a service we sell. Our stills are
+generated or are the client's own photographs.
+
 Verified: 2026-12-14
 
 ## When to use
@@ -26,10 +29,10 @@ test frames and the client's usage always override a figure here.
    long (100 mm and up) compresses and isolates. Depth of field
    falls with a wider aperture, a longer lens and a closer subject
    [judgment]. Ask for the aperture band, not "blurry background".
-4. **Casting.** Real staff and customers for trust, models for a
-   fantasy; say age range, build range and the share of nationalities
-   the audience actually has. Consent and release forms are signed
-   before the shoot ([rights](../../checklists/pre-handoff.md)).
+4. **Casting.** A named or real person is shown only in the client's
+   own photograph with consent. For generated people write age, look,
+   clothes and manner from the brand and the role. Consent and release forms are
+   signed before the shoot ([rights](../../checklists/pre-handoff.md)).
 5. **Styling and props.** Wardrobe, colour palette (list the three
    colours to keep out), surfaces, props, hands. Modest wardrobe
    rules for the client are written down on the brief, not guessed
@@ -84,10 +87,11 @@ what is there, and your only calls are coverage and consent.
 - **Hybrid** (studio product, location plate, composited). Fits a hero
   that needs both a perfect product and a real skyline; costs
   composite hours ([CGI and VFX](cgi-vfx-direction.md)).
-- **Stock or licensed.** Fits a generic need under a tight date; does
-  not fit a distinctive asset, because a competitor can buy it.
-- **Generated.** Fits impossible scenes and quick variants; never for
-  a real product claim ([smart assets](../../frameworks/ai-asset-direction.md)).
+- **Stock or free library.** Never (4sg): generate the picture or use
+  the client's own photograph.
+- **Generated.** Fits scenes and variants. A client's real product is
+  held from their photograph, never drawn from words ([smart
+  assets](../../frameworks/ai-asset-direction.md)).
 
-Selection test: a clinic wanting trust in a week gets real staff in
-soft window light with a 50 to 85 mm lens, not a generated model.
+Selection test: a clinic wanting trust in a week sends its own
+photographs of real staff, never a generated face for them.

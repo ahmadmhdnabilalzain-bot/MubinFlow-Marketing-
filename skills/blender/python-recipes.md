@@ -91,7 +91,7 @@ out = sys.argv[-1]
 sc = bpy.context.scene
 sc.render.engine = 'CYCLES'
 sc.cycles.samples, sc.cycles.use_denoising = 8, False
-bpy.ops.mesh.primitive_cube_add()
+bpy.ops.import_scene.gltf(filepath=sys.argv[-2])   # a supplied model
 cam = bpy.data.objects.new('cam', bpy.data.cameras.new('cam'))
 sc.collection.objects.link(cam)
 cam.location, cam.rotation_euler = (0, -6, 0), (1.5708, 0, 0)

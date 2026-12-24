@@ -52,8 +52,9 @@ generation, so read them as prompts to check, not proof [S49].
    Always check that every cited source exists and says that.
 10. **Uniform rhythm**: every sentence 18 to 22 words; no fragments,
     no short punch.
-11. **Em-dash and emoji habits**: more than one dash per paragraph; an
-    emoji opening every bullet.
+11. **Em-dash and emoji habits**: any dash in a piece under 150 words,
+    or more than one in 150 words of a longer one; an emoji opening
+    every bullet.
 12. **Hollow openers**: "In today's fast-paced world", "Are you
     looking for...?"
 13. **Both-sides hedging** on a fact the client states with proof.
@@ -73,8 +74,9 @@ marks by themselves [S49].
    invents plausible ones.
 5. Read aloud; fix what no person would say.
 6. Arabic: look for stiff literal phrasing, calques from English ("في نهاية
-   اليوم" for "at the end of the day"), heavy passive and a uniform formal
-   register where the voice is warm. Done when the Arabic gate (4me) finds
+   اليوم" for "at the end of the day"), heavy passive and stiffness where
+   the voice is warm (the register stays formal MSA unless the client
+   asked for a dialect). Done when the Arabic gate (4me) finds
    every phrase in real Gulf use, so none reads as translated.
 7. Done when the draft contains at least one thing only this client
    could say.

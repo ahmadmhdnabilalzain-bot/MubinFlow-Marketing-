@@ -4,6 +4,9 @@ Verified: 2026-12-13
 
 ## When to use, and when not
 
+**Advice only: not a service we sell.** Running or moderating a Group is the
+client's; our content service does not reply.
+
 Use for a client whose customers talk to each other (a residents'
 club, a hobby brand, a school parents' circle, a franchise network)
 or who runs dated gatherings (a tasting, a workshop, an open day).

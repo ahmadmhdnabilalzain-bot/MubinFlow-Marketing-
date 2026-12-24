@@ -16,8 +16,9 @@ from "A flagship build calendar"; changes from "Change requests".
 no VAT and never cost times a number. The estimate lists, in both
 languages: every page written well, terms and privacy pages (the client's
 adviser reads them; no claim of compliance), two client revision rounds,
-configuration (DNS, redirects, caching and proxy on
-Cloudflare), security (headers, forms, bot protection), protected logins if
+configuration guidance (DNS, redirects, caching; the client
+applies any DNS change), security (headers, forms, bot protection), protected
+logins if
 any, phone testing, launch checks and hand-over. **We never host (4qt)**: a
 client with no host gets the finished site as a zip with plain EN/AR
 instructions, and the order is delivered and closed; once the client has a host,
@@ -30,7 +31,7 @@ Verified: 2026-12-13
 **Trigger**: a client asks for a site, a redesign, a new section or a
 store; a change request arrives; a deadline is set before scope.
 **Inputs**: the brief, the `assessment-website`, platform and plan,
-the client's goals and budget, the agency's rate and capacity (ask the
+the client's goals and budget, and the agency's capacity (ask the
 operations-manager; the agent invents no figures).
 **Output**: scope in three bands (MVP, next, later), an estimate with
 a range and assumptions, risks, and the acceptance list.
@@ -52,13 +53,14 @@ Contracts and deadlines are the operations-manager's and the owner's.
    conversion. Later: nice to have. Use must-have, should-have,
    could-have and a "not now" list. [judgment]
 4. **Size each item** by the scale below, in hours, as a range.
-5. **Add the overheads:** meetings and reviews 15 to 20%, QA and
+5. **Add the overheads:** reviews 15 to 20%, QA and
    fixes 20 to 25%, project management 10 to 15%, contingency 15 to
    25% (the higher end when access, content or approvals are
    uncertain). [judgment] Each percentage is of the sized build
    hours; see "Contingency base and price against cost" below.
 6. **State assumptions** (access ready, copy final, two rounds on clear
-   feedback, no new integrations) and what a change costs.
+   feedback, no new integrations) and that work outside them is a new
+   order.
 7. **Find the bottlenecks** (below) and the date by which each must be
    cleared.
 8. **Present three options** if the budget is tight (A: landing page;
@@ -163,30 +165,32 @@ Score each item 1 to 5 for impact on the goal, confidence and effort
 (impact times confidence, divided by effort); keep must-haves above
 the scores. [judgment]
 
-## Change requests
+## Extra work a client asks for
 
-Write each as: request, effect on time and cost, effect on the launch
-date, decision needed. Never absorb a change silently; the
-operations-manager signs any new date.
+We sell no change orders and set no price by hand. New pages and
+languages are accepted in the order; other extra work is a new order the
+client places and pays first; fact corrections are free. Write the
+request, its effect on the launch date and the decision. Never absorb a
+change silently; the operations-manager signs any new date.
 
 ## How this agent gets the result
 
 - It can read the live site (`site_look`, `site_survey`) to count
   pages and templates, and use the assessment findings.
-- It cannot check capacity or rates; ask the operations-manager.
+- It cannot check capacity; ask the operations-manager.
 
 ## Choosing
 
-- **Range estimate with assumptions**: every first quote; hours as a
+- **Range estimate with assumptions**: every first estimate; hours as a
   range with the base and each overhead shown. Never a single number.
 - **Flagship calendar with a gate day**: a fixed launch date or a
   3D or motion-heavy build, where one failed phone test moves the
   whole plan. Not worth the overhead on a five-section page.
 - **MVP, next, later bands**: any scope above a landing page; cut to
   the smallest page that does the one job first.
-- **Change request as a new order** versus **absorbed**: absorb only
-  what sits inside the signed acceptance list and costs under the
-  contingency line; the rest is a new order (4qr, 4qy).
+- **New order, or absorbed**: absorb only what sits inside the signed
+  acceptance list, plus new pages and languages; the rest is a new
+  order (4qr, 4qy).
 - Decide by how fixed the date and the acceptance list are: both fixed
   means gate day and contingency; both loose means ranges and bands.
   [judgment]

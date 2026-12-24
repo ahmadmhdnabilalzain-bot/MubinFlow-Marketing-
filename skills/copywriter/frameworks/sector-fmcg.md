@@ -148,9 +148,10 @@ and the approver decide what applies to a pack.
   goods it is a sign of the municipality's reading, not the pack rule.
   The pack rule is the labelling standard and the registration route
   the client's compliance contact holds.
-- **Arabic.** A search of the Abu Dhabi agency's import guide reports
-  that food labels must be in Arabic and may carry other languages; the
-  document was not opened in full today `[unverified]`.
+- **Arabic.** Our judgement: treat Arabic as required on food labels,
+  with other languages added, until the client's label approver says
+  otherwise (a search result on the Abu Dhabi import guide says so; we
+  have not read the guide).
 
 ## Methods
 1. **Pack panel claim table.** Front of pack: one claim with its

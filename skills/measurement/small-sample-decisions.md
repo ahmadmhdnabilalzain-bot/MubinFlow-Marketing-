@@ -133,8 +133,9 @@ Design an automatic rule like a test:
    deviation of 6.5, or 15 percent.
 2. Set the threshold from break-even, not from the average, and add the
    noise band: a pause line of 1.5 times target on a 7-day window.
-3. Use a stop-loss for the no-result case: pause when spend reaches two
-   to three times target cost with zero conversions [judgment].
+3. Use a stop-loss for the no-result case: at two times target cost with
+   no result, alert and check tracking and the funnel; at three times,
+   pause, once tracking is confirmed working [judgment].
 4. Require two consecutive windows before pausing, and let a person
    confirm a pause that would remove a major share of spend.
 5. Log every automatic action; review the false-pause rate monthly.

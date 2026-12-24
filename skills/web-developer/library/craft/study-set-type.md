@@ -75,7 +75,7 @@ Technique only; never copy a site's code, design or assets.
   [Microinteractions](cap-micro.md),
   [Motion choreography](layout-motion.md). No recipe yet for
   authored vector state machines.
-- To match it, our agent needs: a photo set shot or generated
+- To match it, our agent needs: a photo set supplied or generated
   and graded as one series; a marquee and kinetic-type recipe;
   our transition recipe; simple CSS or SVG hover replies in
   place of the authored animation files (flag as weaker).

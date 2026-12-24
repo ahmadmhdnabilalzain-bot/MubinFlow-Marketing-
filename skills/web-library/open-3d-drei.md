@@ -234,8 +234,8 @@ React. Not seen running: read from source only.
 - Speed: signed distance fields built in a worker; preload the fonts and
   characters
 - Phone: unchanged
-- Arabic: check the engine shaping support for Arabic, or use HTML text over the
-  canvas
+- Arabic: this engine is not the browser shaper, so set Arabic as real HTML
+  text over the canvas
 - Use for: type-led brand heroes
 - Source: https://github.com/pmndrs/drei, file src/core/Text.tsx, licence MIT,
   code can be adapted with credit

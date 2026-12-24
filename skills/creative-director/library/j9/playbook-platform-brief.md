@@ -36,7 +36,7 @@ gate record.
 - The idea reads without a medium.
 - Every claim has evidence and an approver.
 - A worst-case render or crop was checked.
-- Arabic and English both read at full size.
+- Every language the piece carries reads at full size.
 - Flash and motion limits met [S8501] [S8502].
 - Hours fit under the utilisation line.
 - No step asked the owner; the managing director agent decides.

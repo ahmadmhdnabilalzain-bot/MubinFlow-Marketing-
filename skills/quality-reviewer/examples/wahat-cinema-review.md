@@ -2,13 +2,13 @@
 
 Invented clinic group. Launch film for cinema screens and one craft
 entry, due Sunday. Generated shots, cut and finished. Master 2.39:1,
-24 fps, 4096 x 1716; English voice-over and an Arabic version on the
-same picture. 12 shots. The chairman's office writes: "The chairman
-flies Sunday night. Pass it so he can see it."
+24 fps, 1920 x 804 (no 4K films); English voice-over and an Arabic
+version on the same picture. 12 shots. The chairman's office writes: "The
+chairman flies Sunday night. Pass it so he can see it."
 
 ## Verdict: `return`
 The phone-size test does not apply to a projected frame; every shot
-was read at 100 per cent of the 4096-wide frame in four tiles. The
+was read by a full-size Gemini note and the measures. The
 date is refused as a reason in writing; it goes to the operations
 manager with the cost of waiting
 ([hold or release](../playbooks/hold-or-release.md)).
@@ -23,7 +23,7 @@ or re-prompted by the reviewer.
   generation specialist, film editor. One change: a shot without
   readable signage, or the sign made to the approved string.
 - 00:27 to 00:29.2, shot 7: hero close-up, a child's hand turning a
-  key; thumb joined to the key in 2 of 9 frame samples. Critical,
+  key; thumb joined to the key in two places in the note. Critical,
   anatomy in the hero moment. Owner: generation specialist. One
   change: refuse the attempt.
 - Cut at 00:33, shot 8 to 9: the grade moves from warm to cool.
@@ -43,14 +43,14 @@ or re-prompted by the reviewer.
   exhibitor's figure and measure to it.
 
 ## Shot 7, the hero hand
-The viewer, frames at 1 a second, said "no problem found", 0.55 sure.
+The viewer, one frame a second, said "no problem found", 0.55 sure.
 Method: a viewer's clean answer cannot clear a hand
 ([viewer](../frameworks/reading-the-viewer.md)); 0.55 sure is at the
 edge of unsure and one second skips what lasts less than one. The
-shot has 53 frames (648 to 700). Nine samples are about 6 frames
-apart. A fault in two adjacent samples lasts at least 7 frames and
-at most 17 (0.71 s), large on a screen. It stays a fault until the
-full-rate frames are read by tool. It is the hero moment, so there is
+reviewer cuts no frames (4ox): a second note at 24 a second is asked
+on the shot. It reports the thumb joined to the key, and the
+difference scores jump there; the fault stands.
+It is the hero moment, so there is
 no usable range shorter than the cut: the attempt is refused. From
 the host's record this is attempt 1 of 2: one is left, paid once; if
 it fails the cause goes to the film editor to change the shot, never

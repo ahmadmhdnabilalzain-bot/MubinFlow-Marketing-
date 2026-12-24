@@ -159,7 +159,8 @@ A 30 mm mark passes; the spec is queried with the desk.
   the screen's.
 - Heavier small master: fits any mark with a detail under the floor;
   thickening beats removing.
-- When two documents differ: use the stricter, and record both.
+- When two documents differ: the brand guideline governs; a supplier's
+  process minimum is a floor under it. Record both.
 
 ## More traps
 

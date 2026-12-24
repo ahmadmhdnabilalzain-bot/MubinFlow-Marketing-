@@ -62,7 +62,8 @@ guarded mark.
   final state. Sound design lands on it (a sting sound is placed
   within 1 frame; the audio mix itself is video-editing's).
 - Hold: at least 30 frames after the hit for recognition on an end
-  card; 15 on a corner bug. [judgment]
+  card, and the end card lasts at least 2 s; 15 on a corner bug.
+  [judgment]
 - Total sting length: within video-editing's ceilings (1 s in adverts, 2 s
   in long pieces), so a 12-frame reveal plus an 18-frame hold fits.
 

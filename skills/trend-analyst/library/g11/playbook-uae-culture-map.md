@@ -46,8 +46,8 @@ a [judgment] tag and the quality gate passes.
 All must hold: one question; at most three groups; every code
 scored; every date has a source; no generation or nationality claim
 without a base; Arabic read by the gulf-reader; no claim of
-compliance. Check the claims with
-`node skills/trend-analyst/scripts/check-culture-claims.mjs map.json`.
+compliance. The check runs on your text
+(`scripts/check-culture-claims.mjs`).
 
 Own run on 2026-12-13: the script flagged a sweeping claim ("All
 Emiratis ...") in a two-claim test file and passed the sourced one.

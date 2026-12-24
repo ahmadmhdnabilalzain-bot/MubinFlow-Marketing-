@@ -49,3 +49,5 @@ export {
   probeRive as marketingStudioProbeRive,
   renderRive as marketingStudioRenderRive,
 } from './rive';
+export { drawnRefusal as marketingStudioDrawnRefusal,
+  drawnRefusals as marketingStudioDrawnRefusals } from './drawn';

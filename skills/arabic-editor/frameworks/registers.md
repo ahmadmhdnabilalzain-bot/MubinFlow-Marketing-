@@ -61,17 +61,23 @@ MSA line is allowed only when the client asked and the sheet lists it.
    what each channel allows. Every dialect line passes the Arabic
    gate, and the rule in the next section has been checked. [judgment]
 
-## The rule on Emirati dialect
+## The rule on Emirati dialect and dress
 
-In April 2025 the press reported plans for a policy that would let
-only Emirati citizens use the Emirati dialect and national dress in
-social posts by content creators and advertisers. [S17] The report
-says it would not stop general use of the dialect. A 2026 report says
-the dress part is now in force and repeats the dialect policy [S29]; no
-regulator page read gives the dialect rule's wording. [unverified] So:
-never write an Emirati-dialect line for a non-Emirati persona, and tell
-the account manager when a client's plan has one, so the current rule is
-read before release.
+In advertising, Emirati national dress is for Emirati citizens only:
+kandura, ghutra and agal for men, abaya and shayla for women, so an
+abaya counts. The written rule is Dubai Municipality content manual
+1.08, section 2.2.6.1, for outdoor and public advertising [S41001].
+Nationally it is a statement by the National Media Authority
+Secretary-General, reported by the press on 18 May 2026 [S29]; no
+federal decision number or legal text naming it was found. In April
+2025 the press reported a plan to let only citizens use the Emirati
+dialect in creator and advertiser posts, without stopping general use
+of the dialect [S17]. We apply all of it in every emirate and channel:
+never write an Emirati-dialect line for a non-Emirati persona, and no
+generated person is shown in national dress or presented as Emirati, and
+no generated voice speaks Emirati dialect in an advertisement (our rule:
+no official text found covers generated people or voices). A client may
+supply its own Emirati people.
 
 ## When the standard move is wrong
 

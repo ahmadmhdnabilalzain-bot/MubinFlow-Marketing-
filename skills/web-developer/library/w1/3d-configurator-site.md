@@ -38,7 +38,8 @@ code; an option without a code is not offered. [judgment]
   a material by name; shape changes toggle node visibility; never load
   a second file for a colour (3D asset rule 6).
 - Repeated parts (spokes, bolts, cells) are instances. [3D pipeline]
-- Bike: 40,000 to 80,000 triangles on desktop, half that on phones with
+- Starting points, not ceilings (write the scene's budget and measure):
+  bike 40,000 to 80,000 triangles on desktop, half that on phones with
   a lower LOD pair; car body: 120,000 desktop and 50,000 phone, wheels
   and interior as separate loads. [judgment]
 - Paint: a glossy paint needs a real environment map and the clearcoat
@@ -91,7 +92,8 @@ must still sell.
   build and price appear.
 - Frame rate 30 or more on the low-tier phone while orbiting; first
   render of the default build within 3 seconds after first paint.
-- Models pass `check-glb-budget.mjs`; draw calls under 30 on the phone.
+- Models meet the scene's written budget, measured; draw calls under
+  30 on the phone.
 - Arabic: panel side, price format, mirrored layout checked.
 - Keyboard and screen reader: every option reachable as a labelled
   button group; the price announced politely when it changes.

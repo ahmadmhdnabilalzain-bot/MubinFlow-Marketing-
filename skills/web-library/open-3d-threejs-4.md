@@ -57,7 +57,8 @@ shows and how it ships. Not seen running: read from source only.
 - Built with: Three.js canvas texture from lottie-web
 - Speed: redraws a canvas each frame; keep it small
 - Phone: a still image
-- Arabic: Arabic text in lottie must be outlined
+- Arabic: outline Arabic text in lottie from a browser-shaped source and set
+  the same words as real text on the page
 - Use for: app promos
 - Source: https://github.com/mrdoob/three.js, file
   examples/webgl_loader_texture_lottie.html, licence MIT, code can be adapted

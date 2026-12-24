@@ -90,5 +90,5 @@ linked method file reads.
 - A sting for editors: PNG sequence or ProRes 4444 with alpha;
   not an H.264 on black.
 - A short title card with no depth: motion design (design in
-  Remotion or HyperFrames); not Blender, whose gain is lighting and
+  HyperFrames); not Blender, whose gain is lighting and
   depth.

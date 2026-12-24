@@ -3,15 +3,17 @@
 // refused before a render, and the render itself counts the stones
 // the lens can see by ray and refuses a frame that shows another
 // number.
-import { checkSize, runTemplate, type Common, type Refused,
+import { checkSize, DRAWN, runTemplate, type Common, type Refused,
   type TplRun } from "./blender-tpl-common";
+import { turntableJob } from "./blender-tpl-turntable";
 
 export const BAND_R_M = 0.0095;
 
 export type GemsIn = Common & { stones: number; seconds: number;
   stoneRadiusM?: number; arcDeg?: number; lens?: number;
   distM?: number; elevDeg?: number; fstop?: number; abbe?: number;
-  keyW?: number };
+  keyW?: number; /** The client's own ring or stone model file (GLB,
+   * OBJ or FBX), shown as it is. */ model?: string };
 
 /** Room between neighbours, in stone radii, along the arc. */
 export function gapInRadii(stones: number, arcDeg: number,
@@ -32,7 +34,15 @@ export function framingDistance(lens: number, stones: number,
   return Math.round((lens * span / (36 * fill)) * 1e4) / 1e4;
 }
 
+/** A supplied jewel is turned in macro; its stones are its own, so no
+ * count is built or checked. */
+function suppliedJob(p: GemsIn & { model: string }) {
+  return turntableJob({ ...p, lens: p.lens ?? 135,
+    keyW: p.keyW ?? 5 });
+}
+
 export function gemsJob(p: GemsIn): { ok: true; job: object } | Refused {
+  if (p.model) return suppliedJob({ ...p, model: p.model });
   const bad = checkSize(p);
   const r = p.stoneRadiusM ?? 0.0011;
   const arc = p.arcDeg ?? 150;
@@ -49,6 +59,8 @@ export function gemsJob(p: GemsIn): { ok: true; job: object } | Refused {
       + `${r * 1000} mm do not fit ${arc} degrees without touching: `
       + "widen the arc or make them smaller" });
   }
+  // the band and its stones are built from shapes: no job is made
+  bad.push({ where: "template", message: DRAWN });
   if (bad.length) return { ok: false, refusals: bad };
   return { ok: true, job: { width: p.width, height: p.height,
     fps: p.fps, frames: Math.round(p.seconds * p.fps), out: p.out,
@@ -63,5 +75,6 @@ export async function renderGems(p: GemsIn, work: string,
   python?: string): Promise<TplRun | Refused> {
   const j = gemsJob(p);
   if (!j.ok) return j;
-  return runTemplate("tpl_gems.py", j.job, work, python);
+  return runTemplate(p.model ? "tpl_turntable.py" : "tpl_gems.py", j.job,
+    work, python);
 }

@@ -5,7 +5,8 @@ Verified: 2026-12-10
 ## Trigger
 
 A page, a landing flow, an in-app banner, a booking or lead form, a
-microsite or an email series is to be designed, and no layout exists.
+microsite or an email series (advice only, not a service we sell)
+is to be designed, and no layout exists.
 For a single social post or ad use the social and paid playbooks. The
 site map of a whole website, the CMS and the build belong to the
 web-developer pack; here you design what the designer designs: the

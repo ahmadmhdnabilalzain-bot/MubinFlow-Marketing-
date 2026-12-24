@@ -9,7 +9,7 @@ notes, 163.
 ## When to use it, and when not
 
 Use it when a client or a client's senior gives feedback on creative:
-in a meeting, an email, a markup, a voice note. It decides what to do
+in the app, an email, a markup, a voice note. It decides what to do
 with each note. For the structure of a presentation and routine
 subjective feedback see [presentation](../playbooks/client-presentation.md);
 for how to defend a whole idea see
@@ -128,7 +128,7 @@ amended.
   account manager for one consolidated note; contradictions are the
   client's to resolve.
 - **The late senior:** the managing director sees it last and changes
-  direction. Move: ask the account manager before the meeting who else
+  direction. Move: ask the account manager before the preview who else
   will see it; if too late, put the cost of change in writing
   (time, money, effect) and let them choose.
 - **The "can we try" note:** low-cost to ask, high-cost to do. Move:
@@ -137,8 +137,8 @@ amended.
   with [reference analysis](reference-analysis.md); offer it at
   principle level; refuse to copy.
 - **The spouse, friend or driver:** a personal view from outside the
-  audience. Move: test with five of the target audience (quick,
-  informal) before changing; label it a hunch, not a result.
+  audience. Move: the client may test with five of the target
+  audience (we run no user test); label it a hunch, not a result.
   [judgment]
 - **The note that kills the idea softly:** "make it more positive". Move:
   ask for the viewer's feeling in one word before and after; if the
@@ -146,7 +146,7 @@ amended.
 - **The vague superlative:** "more premium / more Emirati / more fun".
   Move: ask for two examples liked and one disliked; list the
   attributes; propose one change.
-- **Silence:** no note after a long meeting. Move: ask the decision
+- **Silence:** no note after a preview. Move: ask the decision
   question again in writing with a date. 48 hours of silence approves
   a social piece (4ry; not for a regulated client); a website or a
   logo is never approved by silence (4rm), and reminders go every 24
@@ -165,7 +165,7 @@ defends nothing. [judgment]
 
 - State at the start: a website and a logo have two rounds on clear, workable
   notes (4qr; a logo shows five routes and a swap is a round); a social piece
-  has two rounds (4qr); a further round is refused plainly; the picked
+  has one round (5ba); a further round is refused plainly; the picked
   concept is locked 5 minutes after the pick, so no new direction follows it
   (4rn). New pages and extra languages are inside the order; another service
   gets the link to its own chat (4rk); a fact correction never uses a round
@@ -179,9 +179,9 @@ defends nothing. [judgment]
 ### After the counted rounds
 
 1. **Check the revision log first.** Done when the log shows whether
-   the two rounds are spent.
-2. **If it is spent, refuse or route:** a third round is refused
-   plainly (4qr); a new direction after the pick is refused (4rk); a
+   the counted rounds are spent.
+2. **If it is spent, refuse or route:** a further round is refused
+   plainly; a new direction after the pick is refused (4rk); a
    fact correction is done and uses no round (4rl); another service
    gets the link to its own chat. No price and no change orders (4qq, 4qy).
    Done when the reply says which of the four it is.
@@ -216,7 +216,7 @@ Only after these, treat the client as difficult.
 
 - Defending by authority. Detect: "in my experience".
 - Doing every note. Detect: the work gets worse each round.
-- Notes taken in meetings only. Detect: no written record.
+- Notes given aloud only. Detect: no written record.
 - Silent edits. Detect: a version changes with no log line.
 
 ## Choosing
@@ -231,7 +231,7 @@ Only after these, treat the client as difficult.
 - Protect the idea in three places: brief, direction and first
   preview; fits any idea at risk of dilution.
 - Weak notes ("make it pop"): ask what to change with two readings.
-- Two included rounds, then a plain refusal (4qr): say it as a rule.
+- Included rounds, then a plain refusal: say it as a rule.
 
 ## What the sources add, read 14 Dec 2026
 
