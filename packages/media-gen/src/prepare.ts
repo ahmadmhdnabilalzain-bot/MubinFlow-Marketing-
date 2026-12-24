@@ -68,19 +68,20 @@ async function route(r: MarketingMediaRequest,
 /** Why these words may not be sent, or nothing: the plan's before the
  * sheet is priced, and the written ones before they are paid. */
 export async function refusedWords(o: GeneratingMediaOptions,
-  client: string, kind: string, sheet: import("./sheet").Sheet) {
+  client: string, kind: string,
+  s: { sheet: import("./sheet").Sheet }) {
   if (kind === "image" || kind === "video") {
-    const bad = refuseCopied([sheet.prompt], await o.noteCheck(client));
+    const bad = refuseCopied([s.sheet.prompt], await o.noteCheck(client));
     if (bad) return refuse(bad.message);
-    const young = refuseYoung([sheet.prompt],
-      (sheet.references?.length ?? 0) > 0);
+    const young = refuseYoung([s.sheet.prompt],
+      (s.sheet.references?.length ?? 0) > 0);
     if (young) return refuse(young.message);
-    const emirati = refuseEmirati([sheet.prompt]);
+    const emirati = refuseEmirati([s.sheet.prompt]);
     if (emirati) return refuse(emirati.message);
   }
   // a voice sheet's prompt is the words to be spoken
   if (kind === "voice") {
-    const why = emiratiVoiceFault(sheet.prompt);
+    const why = emiratiVoiceFault(s.sheet.prompt);
     if (why) return refuse(`refused: ${why}`);
   }
   return undefined;
@@ -96,7 +97,7 @@ export async function prepare(o: GeneratingMediaOptions, client: string,
     + "is not set as in place; use licensed library music");
   const s = await readSheet(o.files, client, r0.requestSheet);
   if (!s.ok) return s;
-  const bad = await refusedWords(o, client, r0.kind, s.sheet);
+  const bad = await refusedWords(o, client, r0.kind, s);
   if (bad) return bad;
   const purpose: Purpose = s.sheet.purpose ?? "finished";
   const set = o.models?.[r0.kind as Kind]?.[purpose];
