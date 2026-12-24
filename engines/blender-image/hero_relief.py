@@ -32,7 +32,7 @@ class Sheet:
 
     def line(self, a, b, width=0.3, depth=CUT):
         """A V-shaped groove from a to b."""
-        width *= 0.42
+        width *= 0.62
         at = self.window(*a, *b, width * 2)
         x, y = self.x[at] - a[0], self.y[at] - a[1]
         dx, dy = b[0] - a[0], b[1] - a[1]
@@ -172,23 +172,6 @@ def survey(s):
         s.line((13 + i * 1.5, 41), (13 + i * 1.5, 42), width=FINE)
 
 
-def detail_lines(s):
-    """Hairlines the eye reads as a drawn sheet: setting-out, stairs,
-    paving and a second set of dimensions."""
-    for y in (13.2, 15.0, 45.2, 47.0, 66.8):
-        s.line((12, y), (84, y), width=0.12)
-    for x in (11.5, 40.5, 56.5, 72.5, 83.0):
-        s.line((x, 9), (x, 68), width=0.12)
-    for i in range(24):
-        s.line((36 + i * 0.8, 55), (36 + i * 0.8, 59), width=0.12)
-        s.line((60 + i * 0.8, 12), (62 + i * 0.8, 17), width=0.1)
-    chain(s, (16, 39), (54, 39), (0, 0.18, 0.37, 0.55, 0.78, 1))
-    chain(s, (58, 62.5), (80, 62.5), (0, 0.3, 0.55, 0.8, 1))
-    chain(s, (37, 17), (37, 36), (0, 0.5, 1))
-    rooms(s, 16, 48, 32, 58, 4, 2)
-    title(s, 4, 63, 15, 72)
-
-
 def buildings(s):
     s.block([(14, 17), (25, 17), (25, 13), (41, 13), (41, 29), (34, 29),
              (34, 35), (14, 35)])
@@ -254,7 +237,6 @@ def plate(name, w, h, mat):
     buildings(s)
     details(s)
     survey(s)
-    detail_lines(s)
     margins(s)
     xs = (s.x / 100 - 0.5) * w
     zs = (0.5 - s.y / 76) * h

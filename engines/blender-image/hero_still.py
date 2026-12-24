@@ -15,7 +15,7 @@ sys.path.append(HERE)
 from hero_parts import (THICK, RIM, fit, hinge, place, screen,  # noqa: E402
                         slab)
 from hero_light import light, material, shine  # noqa: E402
-from hero_light import etched  # noqa: E402
+from hero_light import graze  # noqa: E402
 from hero_relief import plate  # noqa: E402
 
 def detail(i, spec, plan, w, h, mats):
@@ -96,7 +96,7 @@ def build(shots, samples, width):
     mats = {"metal": material("metal", (0.13, 0.134, 0.14), 0.42),
             "edge": material("edge", (0.66, 0.66, 0.66), 0.2),
             "hinge": material("hinge", (0.24, 0.25, 0.27), 0.36),
-            "plate": etched("plate", (0.18, 0.19, 0.193)),
+            "plate": material("plate", (0.085, 0.08, 0.076), 0.34),
             "dark": material("dark", (0.012, 0.014, 0.018), 0.7)}
     made = []
     for i, spec in enumerate(plan["leaves"]):
@@ -112,6 +112,9 @@ def build(shots, samples, width):
                                   mats["dark"])
     low = min(unit(c)[1] for s in plan["leaves"] for c in s["corners"])
     light(low - 0.04)
+    plates = [o for m in made for o in m["parts"]
+              if o.name.startswith("plate")]
+    graze(plates)
     scene = bpy.context.scene
     scene.render.engine = "CYCLES"
     scene.cycles.samples = samples
