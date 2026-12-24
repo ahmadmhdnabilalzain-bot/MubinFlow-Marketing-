@@ -33,7 +33,7 @@ export const INTAKE_WATCH_RULES = [
 ].join("\n");
 
 const Reading = z.object({ ok: z.boolean(), lost: z.boolean(),
-  reason: z.string() });
+  reason: z.string().max(2000) });
 
 export function runnerIntakeWatch(cfg: IntakeAgentsConfig,
   stats: IntakeAgentStats): MarketingWatch["read"] {

@@ -47,6 +47,10 @@ export function todaysInterview(cfg: IntakeAgentsConfig,
         : await chat.reply(ref, words));
     },
     approve: async () => said(await chat.approve(ref)),
+    safeRoad: async () => {
+      const r = await chat.state(ref);
+      return r.ok && r.record.safeRoad !== undefined;
+    },
     filed: async () => {
       const r = await chat.state(ref);
       if (!r.ok) throw new Error(`state: ${r.message}`);

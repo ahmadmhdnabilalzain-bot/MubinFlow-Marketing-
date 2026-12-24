@@ -6,7 +6,8 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 import {
-  conversationPass, interviewFingerprint, roundProblems, SERVICES,
+  conversationPass, filedText, interviewFingerprint, roundProblems,
+  SERVICES, unfiled,
 } from './lib/practice-gate.mjs';
 
 const good = { ending: 'approved', score: 93, guesses: [] };
@@ -75,4 +76,12 @@ test('a change of prompt, guide, tool or model makes the pass old', () => {
     r.put(file, text);
     assert.notEqual(interviewFingerprint(r.root, 'm1'), was, file);
   }
+});
+
+test('filed JSON keeps the line limit and reads back whole', () => {
+  const value = { a: 'word '.repeat(60), b: [{ c: 'ع'.repeat(200) }],
+    d: 'short', n: 3, e: 'two\nlines' };
+  const text = filedText(value);
+  for (const line of text.split('\n')) assert.ok(line.length <= 80, line);
+  assert.deepEqual(unfiled(JSON.parse(text)), value);
 });

@@ -9,6 +9,8 @@ import { fileURLToPath } from 'node:url';
 export const PASS_MARK = 90;
 export const ROUND_SIZE = 20;
 export const ROUND_DIR = 'docs/verification/practice-clients';
+/** Transcripts and judgements: never pushed (the repository is public). */
+export const PRIVATE_DIR = 'jobs/practice-clients/private';
 /** The model the interview and its watcher run on. */
 export const INTERVIEW_MODEL = 'claude-sonnet-5-6';
 
@@ -94,7 +96,31 @@ export function roundProblems(round, fingerprint, keptIds) {
   return out;
 }
 
-const json = (f) => JSON.parse(readFileSync(f, 'utf8'));
+/** A string's chunks, each short enough for one line of JSON. */
+function chunks(text, max = 48) {
+  const out = [''];
+  for (const ch of text) {
+    if (JSON.stringify(out.at(-1) + ch).length - 2 > max) out.push('');
+    out[out.length - 1] += ch;
+  }
+  return out;
+}
+
+/** JSON within the 80-character rule: a long string is filed in parts. */
+export function filedText(value) {
+  return `${JSON.stringify(value, (_k, v) => typeof v === 'string'
+    && JSON.stringify(v).length > 50 ? { '~': chunks(v) } : v, 2)}\n`;
+}
+
+export function unfiled(value) {
+  if (Array.isArray(value)) return value.map(unfiled);
+  if (value === null || typeof value !== 'object') return value;
+  if (Array.isArray(value['~'])) return value['~'].join('');
+  return Object.fromEntries(Object.entries(value)
+    .map(([k, v]) => [k, unfiled(v)]));
+}
+
+const json = (f) => unfiled(JSON.parse(readFileSync(f, 'utf8')));
 
 /** The filed clients, and the last full round, if any. */
 export function readFiled(root, folder = ROUND_DIR) {

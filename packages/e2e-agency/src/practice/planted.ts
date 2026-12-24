@@ -9,7 +9,7 @@ import { marketingSoldServices } from "@payroll/marketing/marketing";
 import { newStats, runnerIntakeWatch, sdkSession }
   from "@payroll/marketing-runner";
 import {
-  conversationPass, INTERVIEW_MODEL, ROUND_DIR,
+  conversationPass, filedText, INTERVIEW_MODEL, PRIVATE_DIR, ROUND_DIR,
 } from "../../../../tools/lib/practice-gate.mjs";
 import { modelAsk, newSpend } from "./ask";
 import { CONTROLS, FAULT_CLIENT, FAULTS, type Fault } from "./faults";
@@ -59,9 +59,17 @@ const controls = await Promise.all(CONTROLS.map(async (f) => {
     watchReason: watch.reason, watchMs };
 }));
 const dir = path.join(ROOT, ROUND_DIR);
+const own = path.join(ROOT, PRIVATE_DIR);
 mkdirSync(dir, { recursive: true });
-writeFileSync(path.join(dir, "planted.json"),
-  `${JSON.stringify({ results, controls }, null, 2)}\n`);
+mkdirSync(own, { recursive: true });
+writeFileSync(path.join(own, "planted.json"),
+  filedText({ results, controls }));
+writeFileSync(path.join(dir, "planted.json"), filedText({
+  faults: results.map((r) => ({ fault: r.fault,
+    watchRefused: r.watchRefused, watchMs: r.watchMs,
+    examFails: r.examFails, score: r.score })),
+  controls: controls.map((k) => ({ control: k.control,
+    watchRefused: k.watchRefused, watchMs: k.watchMs })) }));
 for (const k of controls) {
   console.log(`${k.control}: watch ${k.watchRefused
     ? `REFUSED IT: ${k.watchReason}` : "passed"} (${k.watchMs} ms)`);

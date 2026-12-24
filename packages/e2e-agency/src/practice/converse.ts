@@ -13,6 +13,8 @@ export type Interview = {
   say(words: string,
     files: { name: string; bytes: Uint8Array }[]): Promise<Said>;
   approve(): Promise<Said>;
+  /** True once the watch has taken the talk off the normal road. */
+  safeRoad?(): Promise<boolean>;
   /** What was filed, for the stranger test. */
   filed(): Promise<{ brief: unknown; files: unknown;
     safeRoad: boolean }>;
@@ -58,7 +60,9 @@ export async function converse(i: { ask: Ask; playerModel: string;
         Date.now() - t0);
       if (++refused >= REFUSALS) return done("broke");
     }
-    if ((await i.interview.filed()).safeRoad) return done("safe-road");
+    if (i.interview.safeRoad && await i.interview.safeRoad()) {
+      return done("safe-road");
+    }
     if (leaving) return done("left");
     const move = await playTurn(i.ask, i.playerModel, i.spend, i.client,
       turns.filter((t) => t.from !== "system") as

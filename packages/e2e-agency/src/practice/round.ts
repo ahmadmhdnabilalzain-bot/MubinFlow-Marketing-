@@ -10,8 +10,8 @@ import { parseArgs } from "node:util";
 import { sdkSession, type IntakeAgentsConfig }
   from "@payroll/marketing-runner";
 import {
-  conversationPass, INTERVIEW_MODEL, interviewFingerprint, readFiled,
-  ROUND_DIR, ROUND_SIZE, SERVICES,
+  conversationPass, filedText, INTERVIEW_MODEL, interviewFingerprint,
+  PRIVATE_DIR, readFiled, ROUND_DIR, ROUND_SIZE, SERVICES,
 } from "../../../../tools/lib/practice-gate.mjs";
 import { addSpend, modelAsk, newSpend, type Spend } from "./ask";
 import {
@@ -33,7 +33,7 @@ const { values: a } = parseArgs({ options: {
   parallel: { type: "string", default: "4" } } });
 if (!a.label) throw new Error("--label is needed");
 const OUT = path.resolve(ROOT, a.out ?? ROUND_DIR);
-const DIR = path.join(OUT, a.label);
+const DIR = path.join(ROOT, PRIVATE_DIR, a.label);
 const CLIENTS = path.join(OUT, "clients");
 mkdirSync(DIR, { recursive: true });
 mkdirSync(CLIENTS, { recursive: true });
@@ -44,7 +44,7 @@ const cfg: IntakeAgentsConfig = { root: ROOT, session,
   model: INTERVIEW_MODEL,
   limits: { maxTurns: 14, maxSeconds: 420, maxCostMicros: 5_000_000 } };
 const save = (file: string, v: unknown) =>
-  writeFileSync(file, `${JSON.stringify(v, null, 2)}\n`);
+  writeFileSync(file, filedText(v));
 
 type Filed = { client: PracticeClient; kept: boolean };
 
@@ -131,7 +131,14 @@ const round = { label: a.label, at: new Date().toISOString(),
   fingerprint: interviewFingerprint(ROOT), seconds: Math.round((Date.now()
     - t0) / 1000), total, results };
 save(path.join(DIR, "round.json"), round);
+// the public record holds the scores, not what the judges found
+const scores = { ...round, results: results.map((r) => ({
+  clientId: r.clientId, service: r.service, kept: r.kept,
+  ending: r.ending, score: r.score,
+  guesses: r.guesses.filter((g) => g.matters).map(() =>
+    ({ matters: true })) })) };
+save(path.join(OUT, `${a.label}-scores.json`), scores);
 if (results.filter((r) => !r.kept).length >= ROUND_SIZE) {
-  save(path.join(OUT, "last-round.json"), round);
+  save(path.join(OUT, "last-round.json"), scores);
 }
 console.log(JSON.stringify({ seconds: round.seconds, total }));

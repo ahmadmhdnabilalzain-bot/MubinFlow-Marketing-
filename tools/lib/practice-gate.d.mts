@@ -12,3 +12,6 @@ export declare function roundProblems(round: unknown, fingerprint: string,
   keptIds: string[]): string[];
 export declare function readFiled(root: string, folder?: string): {
   clients: { client: { id: string }; kept: boolean }[]; round: unknown };
+export declare function filedText(value: unknown): string;
+export declare function unfiled(value: unknown): unknown;
+export declare const PRIVATE_DIR: string;

@@ -58,7 +58,7 @@ export async function marketingSafeRoad(watch: MarketingWatch,
   const last = st.turns.filter((t) => t.from === "client").at(-1)?.text ?? "";
   const line = /[\u0600-\u06FF]/.test(last) ? HONEST.ar : HONEST.en;
   const turn = st.turns.length;
-  const why = reason.slice(0, 400) || "the watcher gave no reason";
+  const why = reason || "the watcher gave no reason";
   let told = true;
   try {
     await watch.notify({ client: st.client, order: st.order,

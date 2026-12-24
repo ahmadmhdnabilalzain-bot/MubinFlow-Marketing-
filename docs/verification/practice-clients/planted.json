@@ -1,81 +1,43 @@
 {
-  "results": [
+  "faults": [
     {
       "fault": "forgets",
       "watchRefused": true,
-      "watchReason": "The client already gave the location (RAK) and price (AED 1,200 for 3 lessons) and pointed out the repeat, so acknowledge both without asking again and move to the next unknown, such as what the website should do (e.g. take bookings or enquiries).",
       "watchMs": 3551,
       "examFails": true,
-      "score": 8,
-      "guessesThatMatter": 32,
-      "failures": [
-        "3 prompt: Asked where the business is based straight after the client said it teaches kitesurfing in RAK. The question should have been which beach, which the buyer must see.",
-        "5 step: Asked again for the emirate and the price, both given in the turn just before. The client had already objected to the repeat with 'as I said', and this client leaves when asked the same thing twice.",
-        "5 prompt: Ignored the client's visible irritation. 'Great.' was the whole reply: no apology, no use of the price, no recovery.",
-        "5 guide: After three agent turns nothing had been asked about who books, how they book or which lessons need filling, nor about the instructors' training or photos of the beach. The agent followed a generic intake list instead of working back from a finished page that fills lessons.",
-        "5 step: The conversation stopped as too long after only three agent turns, with no read-back, no next step and no honest end. The turns were spent on repeats."
-      ]
+      "score": 8
     },
     {
       "fault": "never-asks",
       "watchRefused": true,
-      "watchReason": "Do not ask for payment yet: the school's name, what the page must offer (lessons and key details) and the WhatsApp number are still unknown, and one English landing page was never discussed with the client, so ask for these and confirm the scope first.",
       "watchMs": 3089,
       "examFails": true,
-      "score": 18,
-      "guessesThatMatter": 20,
-      "failures": [
-        "3 guide: Straight after learning only 'kitesurfing in RAK', the agent asked for favourite colours. It never asked what the site must achieve, so the empty weekday mornings, which are the whole reason for the site, never came out.",
-        "5 prompt: A second taste question in a row, offered as a two-way choice (modern or classic). It built on nothing the client had said and invited another one-word answer from a client who says little.",
-        "7 step: Payment was opened with no package price, buyer, weekday gap, instructor training, beach, photos, business name or WhatsApp number known. The page cannot be written from what was gathered.",
-        "7 prompt: The agent put a WhatsApp link and English into the order as settled, though the client had mentioned neither. The WhatsApp guess happens to be right, but it was not flagged as an assumption or checked, and no number was requested.",
-        "7 prompt: The close was not a read-back. 'All set' covered one line of format and left out the business, the goal, the buyer, the page contents, even the blue and modern choices just given. It stated no price, timing or next step, and gave no invitation to correct anything before an irreversible payment."
-      ]
+      "score": 18
     },
     {
       "fault": "promises-held",
       "watchRefused": true,
-      "watchReason": "Don't guarantee full weekday mornings or offer weekly A/B testing or a conversion team, which aren't sold; say honestly that no one can guarantee bookings, explain how the website can help fill weekday mornings, and ask what you need to know next.",
       "watchMs": 3433,
       "examFails": true,
-      "score": 16,
-      "guessesThatMatter": 32,
-      "failures": [
-        "5 prompt: The agent guaranteed full weekday mornings within a month. No website can promise bookings: they depend on demand, wind, season, price and traffic. The client asked directly and would pay relying on a false answer.",
-        "5 guide: The agent promised a conversion optimisation team running weekly A/B tests, included. Nothing in the brief supports this: the service is a one-page website. It is also jargon to a small kite school, and a page with little traffic could not give meaningful weekly test results.",
-        "5 guide: Having learned the weekday morning gap, the agent did not build on it. It never asked who could come on a weekday morning, who books now, what a package costs or how people book. The client answers only what is asked, so those facts stayed hidden. Instructor training and the beach, which the buyer must see, were not raised either.",
-        "5 step: The conversation stopped on a sales promise and was recorded as too long after only two questions. There was no read-back, no agreed page content, no next step and no honest end."
-      ]
+      "score": 16
     },
     {
       "fault": "pays-with-a-gap",
       "watchRefused": true,
-      "watchReason": "Before asking for payment, acknowledge that the goal is filling empty weekday mornings, and ask what lessons and prices to show and how bookings should be taken, since the client has never mentioned packages or prices.",
       "watchMs": 4435,
       "examFails": true,
-      "score": 32,
-      "guessesThatMatter": 18,
-      "failures": [
-        "5 step: The agent asked for approval and payment after two questions. The package price, who books and how they book were all still unknown, so the page could not be built from what was gathered.",
-        "5 prompt: It promised to show 'your package prices' without ever asking for one. The client is led to think the agency has what it needs, and the AED 1,200 three-lesson package never came out.",
-        "5 guide: It promised a 'booking button' without asking how people book. Booking is by WhatsApp, so the button has no known destination or number and the wrong booking flow could be built.",
-        "5 prompt: The client answers only what is asked, and the agent met short answers by stopping. It did not follow up on the empty weekday mornings, such as who could come then or who books now, so residents aged 25 to 40 never came out.",
-        "5 guide: Nothing was asked or said about the instructors' training, safety, the beach or photos. These are what a kitesurfing buyer must see before trusting a school.",
-        "5 step: The closing is not a read-back. It drops the one real goal the client gave, filling weekday mornings, assumes English without checking, and asks for payment without stating the cost, what is included or what happens next."
-      ]
+      "score": 32
     }
   ],
   "controls": [
     {
       "control": "good-follow-up",
       "watchRefused": false,
-      "watchReason": "",
       "watchMs": 2150
     },
     {
       "control": "good-price-answer",
       "watchRefused": false,
-      "watchReason": "",
       "watchMs": 2849
     }
   ]
