@@ -8,8 +8,8 @@ it. Older files stay in [SKILL.md](../../SKILL.md).
 - [Research-led model](research-led-model.md): read at the start of an
   engagement or when test ideas come from opinion.
 - [Jobs to be done and language mining](jtbd-and-language-mining.md):
-  read to interview buyers, mine reviews and chats, or find the words
-  for a headline.
+  read to code what buyers said, mine reviews and chats, or find the
+  words for a headline.
 - [Card sorting and tree tests](card-sorting-and-tree-tests.md): read
   when visitors cannot find things or the menu is being rebuilt.
 - [First-click and five-second tests](first-click-and-five-second.md):

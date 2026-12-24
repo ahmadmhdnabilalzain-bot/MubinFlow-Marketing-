@@ -824,7 +824,7 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15668800
+   "bytes": 15668926
   },
   "logo-and-identity/studies": {
    "files": 2247,
@@ -840,7 +840,7 @@
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11234314
+   "bytes": 11234435
   },
   "logo-and-identity/craft": {
    "files": 900,
@@ -852,7 +852,7 @@
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6569859
+   "bytes": 6569918
   },
   "social-campaigns/craft": {
    "files": 1693,
@@ -22644,7 +22644,7 @@
      "prompts-and-overlays.md": [
       "Prompts and overlays",
       "Verified: 2026-12-11.",
-      "d2a619b35181bf9f",
+      "f37c630cad524c7d",
       "craft",
       8963
      ],
@@ -22672,30 +22672,30 @@
      "survey-design.md": [
       "Survey design for conversion work",
       "Verified: 2026-12-14. Sample-size lines re-read...",
-      "6284c286572a684d",
+      "c4c95b33b3f510ad",
       "craft",
-      6389
+      6433
      ],
      "test-statistics.md": [
       "Test statistics: the working rules of a CRO",
       "Verified: 2026-12-06 (tool and threshold facts).",
-      "38829ad23c9e8724",
+      "dc70886b114b493b",
       "craft",
-      13651
+      13688
      ],
      "trust-and-social-proof.md": [
       "Trust signals and social proof",
       "Verified: 2026-12-14 (Baymard seal study and Go...",
-      "e7b5c86b8497d961",
+      "e8b973967a358fc7",
       "craft",
-      6802
+      6800
      ],
      "wallet-and-bnpl-tests.md": [
       "Test library: wallets and buy-now-pay-later",
       "Verified: 2026-12-10.",
-      "a8200079c0c8824b",
+      "847060c88878decf",
       "craft",
-      5975
+      6057
      ]
     },
     "library": {
@@ -22717,9 +22717,9 @@
       "cro-tooling-shop.md": [
        "CRO tooling plan: Dalal Dates Shop (fictional)",
        "Verified: 2026-12-13",
-       "46f89e8cf3de25bf",
+       "afefebc3bf7dd249",
        "studies",
-       1637
+       1677
       ],
       "index.md": [
        "Tooling worked cases",
@@ -22747,16 +22747,16 @@
       "experiment-qa.md": [
        "Experiment QA: the test script before launch",
        "Use before every test goes live, after any chan...",
-       "f0ff228cc0b9236c",
+       "9a698c8682ddcf32",
        "studies",
-       3658
+       3700
       ],
       "feature-flags.md": [
        "Feature flags as the test engine",
        "Verified: 2026-12-14. Read from GrowthBook's fl...",
-       "3de70bd1a0258631",
+       "f3dd87919e61a35a",
        "studies",
-       5043
+       5058
       ],
       "first-click-and-five-second.md": [
        "First-click and five-second tests",
@@ -22768,14 +22768,14 @@
       "growthbook-decisions-bandits-holdouts.md": [
        "GrowthBook: decision framework, bandits and hol...",
        "Verified: 2026-12-14 against GrowthBook's Exper...",
-       "662c0d349e15ac4c",
+       "a2ce154ef86e7e29",
        "studies",
-       6943
+       6933
       ],
       "growthbook-rollouts-and-ramps.md": [
        "GrowthBook safe rollouts and ramp schedules",
        "Verified: 2026-12-14 against GrowthBook's Safe...",
-       "82e09ff835dac84e",
+       "208260d61c77095b",
        "studies",
        4747
       ],
@@ -22796,9 +22796,9 @@
       "index.md": [
        "Research, test engineering and page craft: inde...",
        "Read this file to find the right method. Each e...",
-       "99dff3b1ec7bb8a8",
+       "fa7632c3c52ec8fc",
        "studies",
-       3210
+       3215
       ],
       "jtbd-and-language-mining.md": [
        "Jobs to be done and customer-language mining",
@@ -22859,9 +22859,9 @@
       "research-sprint.md": [
        "Research sprint: from questions to an evidence-...",
        "Trigger: a CRO engagement starts, a quarterly r...",
-       "f7b6177868d58abe",
+       "52bb0dd068ff41e9",
        "studies",
-       3359
+       3358
       ],
       "segmentation.md": [
        "Segmentation and cohort reading",
@@ -22894,9 +22894,9 @@
       "test-build-and-launch.md": [
        "Building and launching a test: route, QA, soft...",
        "Trigger: a hypothesis from the backlog is ready...",
-       "1786466d6e1bc0db",
+       "e6fd24f743071401",
        "studies",
-       3364
+       3378
       ],
       "test-build-marsa-furniture.md": [
        "Test build: Marsa Furniture (invented online st...",
@@ -22959,9 +22959,9 @@
       "listing-tests.md": [
        "App store listing tests",
        "Advice only: not a service we sell.",
-       "1ac15c5b3852665c",
+       "c3f93667f890aeb9",
        "studies",
-       3190
+       3211
       ],
       "prioritisation-models.md": [
        "Prioritisation models: PIE, ICE, PXL and RICE c...",
@@ -23244,9 +23244,9 @@
      "wireframe-and-component-rules.md": [
       "Playbook: wireframes and component rules",
       "Trigger: a `landing-page-spec` needs a structur...",
-      "553ea5f47be8efee",
+      "1daf9611d15c3732",
       "craft",
-      7826
+      7756
      ]
     },
     "sources.md": [
@@ -39018,9 +39018,9 @@
      "competitive-gap-analysis.md": [
       "Playbook: competitive gap and market analysis",
       "Trigger: a new client; a quarterly strategy rev...",
-      "fc1aff2778d0b9a1",
+      "9e0f473acd6f399a",
       "craft",
-      9704
+      9697
      ],
      "content-gap-brief.md": [
       "Playbook: content gap analysis and the SEO cont...",
@@ -39039,9 +39039,9 @@
      "crawl-audit-settings.md": [
       "Playbook: crawl audit settings (Screaming Frog...",
       "Verified: 2026-12-13",
-      "32618858abb871c9",
+      "0c8a263dbf065287",
       "craft",
-      7843
+      7859
      ],
      "cross-functional-alignment.md": [
       "Playbook: working with designers, developers an...",
@@ -39060,9 +39060,9 @@
      "first-90-days.md": [
       "Playbook: first 90 days on a new client",
       "Trigger: signed client, access granted. Inputs:...",
-      "f387418ad1895fdb",
+      "3725316178db75c3",
       "craft",
-      9072
+      9081
      ],
      "governance-and-training.md": [
       "Playbook: SEO governance, living playbooks and...",
@@ -39074,9 +39074,9 @@
      "hreflang-pairs.md": [
       "Playbook: English and Arabic pairs with hreflang",
       "Trigger: a site serves English and Arabic, or t...",
-      "8452f7f5723b3ec9",
+      "b2fbb51adf0c553f",
       "craft",
-      7827
+      7783
      ],
      "javascript-rendering-diagnostics.md": [
       "Playbook: JavaScript and rendering diagnostics",
@@ -39109,9 +39109,9 @@
      "local-seo-multi-location.md": [
       "Playbook: local SEO at scale (multi-location)",
       "Trigger: a client with three or more real locat...",
-      "5de9d5d14f8933e4",
+      "92e64cb2dcf85ee8",
       "craft",
-      9325
+      9324
      ],
      "local-seo.md": [
       "Playbook: local SEO",
@@ -39137,9 +39137,9 @@
      "migration-protection.md": [
       "Playbook: protecting SEO through a migration or...",
       "Trigger: any replatform, redesign, domain chang...",
-      "880a1f356b97d07f",
+      "833ffd9848b48a7e",
       "craft",
-      13309
+      13333
      ],
      "monitoring-report.md": [
       "Playbook: monitoring and the ranking report",
@@ -39151,9 +39151,9 @@
      "multilingual-seo.md": [
       "Playbook: multilingual SEO (Arabic and English)",
       "Trigger: a site serves, or will serve, Arabic a...",
-      "542caf5fe7f2ec54",
+      "844cfba1630a64a5",
       "craft",
-      7036
+      7068
      ],
      "on-page-change-set.md": [
       "Playbook: on-page optimisation and the change set",
@@ -39207,9 +39207,9 @@
      "site-move-redirects.md": [
       "Playbook: a site move and the redirect map",
       "Verified: 2026-12-14.",
-      "745dadbb4c7182bf",
+      "fe3000824f20deee",
       "craft",
-      10477
+      10507
      ],
      "site-order-seo-brief.md": [
       "Playbook: the SEO brief for a new website order",
