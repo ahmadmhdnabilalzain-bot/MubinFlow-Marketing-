@@ -91,8 +91,9 @@ not re-timed. Easing curves were not measured.
 - Pointer: system cursor; "Drag to explore" on the 360 view.
 - Sound: none, and no sound switch.
 - Phone (sheet 3): film full screen, the price bar pinned once the page
-  is scrolled; features become swipe cards; the stage keeps 360 view, Camp, Road and paint dots,
-  and drops the tabs and dots on the picture. A tap greys the controls.
+  is scrolled; features become swipe cards; the stage keeps 360 view,
+  Camp, Road and paint dots, and drops the tabs and dots on the picture.
+  A tap greys the controls.
 - Load (study, container): first paint 0.6 s, load 1.1 s, 16.9 MB desktop
   and 9.4 MB phone.
 ## 9. Take this, go further, not ours
