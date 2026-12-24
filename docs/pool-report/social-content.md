@@ -20,7 +20,7 @@ measured.
 - Review of the three video sources unit: wire the guides, fix faults
 - Rule cards: the rulings of the settled answers, carded whole
 
-Ingest journal: 638 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 641 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
@@ -30,7 +30,7 @@ Ingest journal: 638 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 33 | 257 KB |
-| craft | 1614 | 10370 KB |
+| craft | 1614 | 10371 KB |
 | taste | 77 | 230 KB |
 | studies | 2528 | 12675 KB |
 | review-bar | 237 | 1202 KB |

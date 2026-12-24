@@ -625,7 +625,7 @@
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12979011
+   "bytes": 12979150
   },
   "social-campaigns/studies": {
    "files": 2697,
@@ -633,7 +633,7 @@
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11377980
+   "bytes": 11378000
   },
   "logo-and-identity/craft": {
    "files": 919,
@@ -641,7 +641,7 @@
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10619322
+   "bytes": 10619781
   },
   "seo-geo/craft": {
    "files": 964,
@@ -649,7 +649,7 @@
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11216148
+   "bytes": 11216304
   },
   "ugc-photo-video/craft": {
    "files": 1512,
@@ -47370,16 +47370,16 @@
     "open-motion-libraries.md": [
      "Open source: how the open tools themselves work",
      "Read from the published source of the libraries...",
-     "a02ba76e495260ef",
+     "6ff225516487d1a3",
      "craft",
      4614
     ],
     "open-motion-more.md": [
      "Open source: slideshows, home-made smooth scrol...",
      "Read from published source code (public reposit...",
-     "92970ea156784477",
+     "4986e13f23eb5039",
      "craft",
-     12219
+     12249
     ],
     "open-motion-pages.md": [
      "Open source: page engines, text hovers and morphs",
@@ -47391,9 +47391,9 @@
     "open-motion-platform.md": [
      "Open source: browser-native motion and bilingua...",
      "Read from published source code (public reposit...",
-     "b3c3260eaa20593d",
+     "5085dfff71e26b50",
      "craft",
-     12559
+     12567
     ],
     "open-motion-reveal.md": [
      "Open source: cursors, pixels, layers and tilt",
@@ -47412,9 +47412,9 @@
     "open-motion-type.md": [
      "Open source: type in motion",
      "Read from published source code (public reposit...",
-     "3702174e84f5e819",
+     "a8dc6f76b537a757",
      "craft",
-     12453
+     12423
     ],
     "peachweb-agency.md": [
      "PeachWeb: agency and studio sites",
@@ -47475,9 +47475,9 @@
     "webflow-studio.md": [
      "Webflow: studios and portfolios",
      "Read from live sites with a browser: headings,...",
-     "9bf5ea04dbfe9279",
+     "b79ebd039f319be7",
      "craft",
-     9816
+     9821
     ]
    },
    "website-guide": {
@@ -47512,9 +47512,9 @@
     "master-guide-2.md": [
      "The master guide (part 2: layout, motion, loadi...",
      "Verified: 2026-12-14",
-     "8a2c1434125084b8",
+     "2b5be052ffff78bd",
      "craft",
-     10669
+     10665
     ],
     "master-guide-3.md": [
      "The master guide (part 3: copy, light, wayfindi...",
@@ -47526,9 +47526,9 @@
     "master-guide.md": [
      "The master guide (part 1: colour, spacing, type)",
      "Verified: 2026-12-14",
-     "5b68fe5a7351086f",
+     "ae804c791f6f56a1",
      "craft",
-     9963
+     9974
     ],
     "minimum-bar.md": [
      "Minimum bar: beat the showcases",
@@ -47584,16 +47584,16 @@
     "advanced-methods.md": [
      "Advanced methods: how the best operators run a...",
      "Verified: 2026-12-13",
-     "22a0630853d43407",
+     "aea0b127b60aea40",
      "craft",
-     3391
+     3459
     ],
     "analytics.md": [
      "Analytics through Zernio",
      "Verified: 2026-12-14",
-     "5cbc24499a70817d",
+     "16bff04990b8ecac",
      "craft",
-     5623
+     5621
     ],
     "captions-and-first-comment.md": [
      "Captions, links and the first comment",
@@ -47605,9 +47605,9 @@
     "comments-api.md": [
      "Comments: reading, replying, and the comment-re...",
      "Verified: 2026-12-14",
-     "e25fe328484997d2",
+     "2beb31f55ca1cc59",
      "craft",
-     10032
+     10188
     ],
     "connect-flow.md": [
      "Connect: the one-click flow, step by step",
@@ -47633,16 +47633,16 @@
     "examples-b2b-gym.md": [
      "Worked examples: a B2B firm and a gym (invented...",
      "Verified: 2026-12-14",
-     "32c65fa6c08a79f1",
+     "a052f1fcdcd8dd36",
      "craft",
-     5598
+     5634
     ],
     "examples-cafe-clinic.md": [
      "Worked examples: a café and a clinic (invented...",
      "Verified: 2026-12-14",
-     "c7a42e7be69f77fc",
+     "3da41f638b47bd97",
      "craft",
-     6585
+     6639
     ],
     "facebook-posting.md": [
      "Facebook Pages through Zernio",
@@ -47682,9 +47682,9 @@
     "playbook-schedule-a-month.md": [
      "Playbook: from brief to hand-in, scheduling a c...",
      "Verified: 2026-12-14",
-     "4a5f84bd1a5e1587",
+     "d3ef744d237c83f6",
      "studies",
-     6086
+     6225
     ],
     "posting-request.md": [
      "The post request, field by field",
@@ -47717,9 +47717,9 @@
     "scopes-and-access.md": [
      "Scopes and access levels",
      "Verified: 2026-12-13",
-     "94e2038b93c282d4",
+     "fd58661d409545d1",
      "craft",
-     4652
+     4725
     ],
     "sources.md": [
      "Sources",
@@ -47738,16 +47738,16 @@
     "time-zones-gulf.md": [
      "Time zones and the UAE week",
      "Verified: 2026-12-14",
-     "b73a8bb1d2f13794",
+     "f3f0b965dd0a8590",
      "craft",
-     5046
+     5126
     ],
     "webhooks.md": [
      "Webhooks: knowing a post went out",
      "Verified: 2026-12-14",
-     "1e51b45f360126a7",
+     "4810bf16b9cad2b9",
      "craft",
-     7005
+     6999
     ]
    }
   }

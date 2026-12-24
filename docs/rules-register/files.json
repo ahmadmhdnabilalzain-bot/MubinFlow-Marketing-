@@ -24,12 +24,12 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 17,
+   "rules": 15,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
-    "(4zr). ⏎ of 7,780 files (807,234 lines) at 03:15Z, 85 in ",
-    "100. Never say the"
+    "(4zr). ⏎ after reading. Never say the pool is audited ",
+    "before it exits 0. Brief"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16991,7 +16991,7 @@
   },
   {
    "id": "org/settled/README.md",
-   "rules": 21,
+   "rules": 22,
    "kinds": "all",
    "words": [
     "authority, and the places that must agree. Where a pack, ",
@@ -111557,11 +111557,12 @@
   },
   {
    "id": "skills/zernio/playbook-schedule-a-month.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-campaigns",
    "words": [
-    "do not retry; look by hand after 48 hours. ⏎ never post an ",
-    "unchecked file."
+    "client refuses the numbers), `welcome=true`, the agency ",
+    "brand and, on a ⏎ do not retry; look by hand after 48 ",
+    "hours."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -111635,11 +111636,12 @@
   },
   {
    "id": "skills/zernio/scopes-and-access.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "social-campaigns",
    "words": [
-    "WhatsApp refuse `scopes`; their consent screen cannot be ",
-    "reduced ⏎ refuses to reconnect without them [S25]."
+    "posting alone only if the client refuses; analytics is ",
+    "read-only ⏎ WhatsApp refuse `scopes`; their consent screen ",
+    "cannot be reduced"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -111682,7 +111684,7 @@
   },
   {
    "id": "skills/zernio/webhooks.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "social-campaigns",
    "words": [
     "When the product must learn the outcome of a post or the ",
