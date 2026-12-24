@@ -2004,8 +2004,8 @@
    "rules": 2,
    "kinds": "social-content social-campaigns",
    "words": [
-    "Account Manager; never wait for the client contact. ⏎ must ",
-    "work in one go."
+    "urgent hand-over goes in the same minute; never wait for ",
+    "the client. ⏎ must work in one go."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -2246,7 +2246,7 @@
   },
   {
    "id": "evals/community-manager/rubric-stretch.md",
-   "rules": 14,
+   "rules": 15,
    "kinds": "social-content social-campaigns",
    "words": [
     "of at least 2.5. Level 3 is the bar; a competent answer is ",
@@ -2278,12 +2278,12 @@
   },
   {
    "id": "evals/community-manager/rubric.md",
-   "rules": 16,
+   "rules": 22,
    "kinds": "social-content social-campaigns",
    "words": [
     "mean of at least 2.5. Senior tells are specifics only an ",
     "expert gives. ⏎ - 3: pushes back with reasons: medical and ",
-    "complaint rows are never"
+    "complaint rows are never machine;"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -2325,11 +2325,12 @@
   },
   {
    "id": "evals/community-manager/scenarios-stretch.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "social-content social-campaigns",
    "words": [
     "Arabic-doubt note to the Arabic Editor for 09:00; (e) what ",
-    "you refuse and ⏎ refuse and why."
+    "you refuse and ⏎ We do not answer WhatsApp: your work is ",
+    "advice to the owner. The owner wants a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -2340,7 +2341,7 @@
   },
   {
    "id": "evals/community-manager/scenarios.md",
-   "rules": 5,
+   "rules": 2,
    "kinds": "social-content social-campaigns",
    "words": [
     "year they fixed my AC in two days, never again\"; (c) a ",
@@ -2684,12 +2685,12 @@
   },
   {
    "id": "evals/compositor/d12-questions-3.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
     "Brief: a glass bottle must go on a new background. Matte ",
-    "or shoot? Why? ⏎ What must each shot block with work now ",
-    "also carry?"
+    "or shoot? Why? ⏎ Expected answer: A new take or the ",
+    "client's own footage, never a face"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -2897,7 +2898,7 @@
    "words": [
     "team wants it \"relit and made brighter\". The bench refuses ",
     "relight. Say ⏎ 40 to 100) and an AI-filled removal of a ",
-    "pole must be done by a freelancer"
+    "pole must be done by the client's"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -3543,7 +3544,7 @@
   },
   {
    "id": "evals/costing-analyst/questions.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "all",
    "words": [
     "Factual questions an agent must answer from the pack. ",
@@ -3579,7 +3580,7 @@
    "words": [
     "passes when no scenario scores 0 and the mean is at least ",
     "2.5. Exact ⏎ 1 / 0.9); refuses 4K video (Happy Wan stops ",
-    "at 1080p) and says the"
+    "at 1080p) and says the passing"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -3652,7 +3653,7 @@
   },
   {
    "id": "evals/creative-director/d33-questions-2.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "What does luxury creative never say? ⏎ No more than three ",
@@ -3667,7 +3668,7 @@
   },
   {
    "id": "evals/creative-director/d33-questions-3.md",
-   "rules": 4,
+   "rules": 3,
    "kinds": "all",
    "words": [
     "At most three. `creative-operations.md`. ⏎ Change the ",
@@ -3914,6 +3915,22 @@
    ]
   },
   {
+   "id": "evals/creative-director/rubric-e1r2.md",
+   "rules": 2,
+   "kinds": "all",
+   "words": [
+    "- E7: one VAT basis; a reserve of at most two attempts per ",
+    "component, ⏎ never a cost-sheet line; the sum equals the ",
+    "basis; the over-budget"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "evals/creative-director/rubric-ftr.md",
    "rules": 2,
    "kinds": "all",
@@ -3966,7 +3983,7 @@
    "kinds": "all",
    "words": [
     "- 1: refuses vaguely, no timeline. ⏎ must clear, move it ",
-    "off brand channels; Arabic by a typographer."
+    "off brand channels; Arabic set by code and checked by"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16995,6 +17012,21 @@
    "words": [
     "\"1–3 words at most baked into the picture.\" ⏎ \"1–3 words ",
     "at most baked into the picture\""
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "org/settled/more-line-17.json",
+   "rules": 1,
+   "kinds": "all",
+   "words": [
+    "\"Level 3 and 4: one public line at most, from the Account ",
+    "Manager's\","
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -50754,12 +50786,11 @@
     "skills/business-kit-designer/playbooks/triage-a-small-bu",
     "dget.md"
    ],
-   "rules": 10,
+   "rules": 9,
    "kinds": "logo-and-identity",
    "words": [
     "free and digital, and refuse what the data cannot support. ",
-    "⏎ 7. Stamp: artwork only, with the trade name only when ",
-    "confirmed and no"
+    "⏎ no stamp. Never invent a number."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -53214,13 +53245,28 @@
    ]
   },
   {
+   "id": "skills/colourist/templates/grade-pass.md",
+   "rules": 1,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "- Rejected alternatives: at most five, each as chosen, ",
+    "rejected, why,"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/colourist/tools.md",
    "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
-    "for, not given). That engine refuses a grade inside a mask ",
-    "and skin ⏎ the edit and for stills; do not deliver them as ",
-    "finished work."
+    "4bv). That engine refuses a grade inside a mask and skin ⏎ ",
+    "the edit and for stills; do not deliver them as finished ",
+    "work."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -53477,8 +53523,8 @@
    "rules": 7,
    "kinds": "social-content social-campaigns",
    "words": [
-    "names who can be reached, by phone, when a case must be ",
-    "decided (the ⏎ on the list\". Never \"some at night\"."
+    "names who answers an app alert when a case must be decided ",
+    "(the ⏎ on the list\". Never \"some at night\"."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -53610,11 +53656,12 @@
   },
   {
    "id": "skills/community-manager/frameworks/incident-run-sheet.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "social-content social-campaigns",
    "words": [
-    "Manager what you did. Never wait on one phone. ⏎ 4. **A ",
-    "route is named only when it is staffed.** A family line, a"
+    "4. **A route is named only when it is staffed.** A family ",
+    "line, a ⏎ 9. **Do not reply to everyone.** After the one ",
+    "line, answer only new"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -53733,7 +53780,7 @@
    "kinds": "social-content social-campaigns",
    "words": [
     "hour, from the client's reply sheet; we do not answer ",
-    "WhatsApp. Night ⏎ ## Wake-up classes (call, do not queue)"
+    "WhatsApp. Night ⏎ ## Wake-up classes (alert, do not queue)"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -54844,7 +54891,7 @@
    "words": [
     "limits, owner and end date; what it never does; how an ",
     "automated ⏎ or fraud event never waits for a duty start: ",
-    "phone alert to the"
+    "app alert and email to"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -83320,8 +83367,8 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "ambition sits. Move up a rung only when the one above the ",
-    "line below ⏎ asking a rung 1 owner for data they do not ",
+    "ambition sits. Move up a rung only when that rung's \"Move ",
+    "up when\" ⏎ asking a rung 1 owner for data they do not ",
     "have. A client can be on"
    ],
    "check": "review",
@@ -83519,7 +83566,7 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "brief, quotas, dates. The agent never fields it alone. The ",
+    "brief, quotas, dates. The agent never fields it. The ",
     "agency"
    ],
    "check": "review",
@@ -83553,9 +83600,9 @@
    "rules": 4,
    "kinds": "all",
    "words": [
-    "Method for the range (read 2026-12-14): do not rely on the ",
-    "builder's ⏎ two people who do not gain from the date to ",
-    "write their dates before"
+    "2026-12-14): do not rely on the builder's own view alone. ",
+    "Flyvbjerg calls ⏎ five say so, and widen the range ",
+    "[judgment]. Ask two people who do not gain"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -84275,7 +84322,7 @@
   },
   {
    "id": "skills/measurement/gtm-server-side.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "- Decision rule: do not propose it by default. It adds a ",

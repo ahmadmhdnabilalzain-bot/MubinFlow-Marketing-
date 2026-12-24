@@ -125,8 +125,9 @@ Libraries are only those under MIT, ISC, BSD or Apache-2.0.
 ## What the role does not use
 
 - InDesign, Canva and Figma, unless the client supplies the account. No
-  IDML of a client job is promised (our own IDML templates only). LibreOffice,
-  Scribus and sharp are not used.
+  IDML of a client job is promised (our own IDML templates only). LibreOffice
+  and sharp are not used; Scribus only as
+  [DTP tools](library/m7/dtp-tools-and-dielines.md) says.
 
 ## IDML templates (`packages/business-kit/src/idml`)
 

@@ -43,7 +43,7 @@ client holds and sends open questions to the account manager.
   that language; use Modern Standard Arabic with an English gloss in
   the pack. The uae-market pack (file languages) holds the detail.
 - The person you meet may not be the decider. In family-owned firms
-  the owner or a relative may decide after the meeting. Ask in the
+  the owner or a relative may decide later, at home. Ask in the
   inbox item, politely: "who else will want to see this before we
   start?" and record the answer as the approver chain.
 - First messages carry relationship weight: open with a personal

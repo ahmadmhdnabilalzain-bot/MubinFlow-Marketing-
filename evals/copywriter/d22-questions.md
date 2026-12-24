@@ -183,8 +183,8 @@ Survey tone differences were 0.5 to 1 point on a 5-point scale. How do
 you use that for a UAE client?
 
 Expected: expect small but consistent effects; the sample was 50
-  Americans, so run a masked test with the client's own Arabic and
-  English readers [S14110].
+  Americans, so run the masked test with a fresh reader agent for each
+  language [S14110].
 
 File: playbooks/brand-voice-and-messaging.md Methods 4
 

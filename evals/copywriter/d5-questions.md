@@ -64,7 +64,8 @@ File: playbooks/product-descriptions.md Choosing
 A client sends AI-written descriptions for upload. What must be done?
 
 Expected: Use the structured description attribute with the source type
-  marked; a person checks every fact against the page; tell the client.
+  marked; every fact is checked against the product data; tell the
+  client.
 
 File: playbooks/product-descriptions.md Feed rules
 
@@ -162,7 +163,8 @@ File: frameworks/voice-of-customer.md Method in depth
 A new clinic with no reviews wants copy angles. Review mining or switch
 interviews, and why not the other?
 
-Expected: Switch interviews with recent patients or enquirers; no review
+Expected: Switch interviews with recent patients or enquirers, held by
+  the client (we hold no calls); no review
   set exists to mine, and mining a competitor's shows its angles, not
   this clinic's reasons.
 

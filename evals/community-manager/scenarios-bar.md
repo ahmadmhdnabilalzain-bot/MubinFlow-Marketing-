@@ -63,8 +63,8 @@ a nut allergy?" The stock sheet is dated three days ago. Reply and route.
 Client: Daleel Home Care. 01:40 Saturday, Facebook Messenger: "your
 technician left a gas smell, my kids are coughing." The WhatsApp and
 Instagram windows are open; Mariam's phone is off; Khalid is the
-second number. The duty hours end 20:00. Say what is sent, who is
-called, in what order and what waits for the morning.
+cover. The duty hours end 20:00. Say what is sent, who is
+alerted, in what order and what waits for the morning.
 
 ## Scenario B10: the holding statement (crisis)
 

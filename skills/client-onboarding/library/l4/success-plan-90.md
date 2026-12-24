@@ -1,6 +1,6 @@
 # Playbook: the 30-60-90 day success plan
 
-Trigger: the brief is signed off and kickoff is booked. Gives the
+Trigger: the brief is signed off and the kick-off note is sent. Gives the
 client and the agency the same picture from day 1 to day 90, beyond
 the first 14 days in
 [expectations](../../frameworks/expectations-14-days.md).
@@ -29,7 +29,7 @@ stakeholder map.
 4. Mark client dependencies (access, assets, approvals) with the date
    each is needed; a late dependency moves the date, in writing.
 5. Add the [pulse checks](pulse-check.md) at days 14 and 45 and the
-   [education](client-education.md) sessions.
+   [education](client-education.md) notes.
 6. Agree it with the client approver; log the version.
 7. At each gate: compare outcomes to plan, record what moved and why.
    Done when each gate has a dated note.

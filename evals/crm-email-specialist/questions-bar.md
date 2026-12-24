@@ -101,9 +101,9 @@ File: frameworks/platform-braze-moengage.md
 ### Q12
 How does the agent's build sheet reach a client's Klaviyo account?
 
-Expected: through a person (client operator, agency operator in a named
-seat, or a partner) working from the agent's written spec; the agent has
-no connector and never logs in; evidence returns and is read back.
+Expected: through the client's own operator or a platform partner (no person
+of ours), working from the agent's written spec; the agent has no connector
+and never logs in; evidence returns and is read back.
 
 File: playbooks/platform-build-handoff.md
 

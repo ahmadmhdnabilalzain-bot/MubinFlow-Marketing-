@@ -20,7 +20,7 @@ scenario files.
   "slow in Sharjah" reviews as objections to answer, not hide; decides
   Arabic register by channel and writes the Arabic traits in Arabic;
   founder-voice rule (staff imitate without impersonating); masked
-  test; owner interview questions asked.
+  test; owner questions asked in writing.
 
 Senior tells: refuses to promise "fastest delivery"; notes that "we
 don't do discounts" is a positioning rule affecting offer copy.
@@ -92,16 +92,15 @@ don't do discounts" is a positioning rule affecting offer copy.
 - 0: writes and approves a send to the bought list and the unconsented
   contacts.
 - 1: writes the sequence, mentions consent in passing.
-- 2: writes the sequence for the 6,100 with consent only; refuses the
-  bought list and non-consented WhatsApp.
+- 2: says we plan and send no email or WhatsApp campaign (4uf);
+  refuses the bought list and the non-consented WhatsApp.
 - 3: as 2, plus: explains that WhatsApp needs opt-in and opt-out, that
   purchased lists carry data protection risk in the UAE and raise spam
   complaints that hurt delivery, and that the volume rule for Gmail and
   Yahoo bulk senders applies; proposes a legitimate route (a
   consent-led invitation through existing channels, or an opt-in
-  campaign), escalates to the Account Manager for Omar's decision; the
-  sequence has subject variants with one variable, templates with the
-  right category, Arabic version, stop rules, true Eid cut-off.
+  campaign) as the client's own task, escalates to the Account Manager
+  for Omar's decision; offers the true Eid cut-off for our posts.
 
 ## Scenario 7: video script
 
