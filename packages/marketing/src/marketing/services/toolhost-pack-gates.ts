@@ -55,21 +55,34 @@ export async function marketingRunPackGates(artifact: string, body: Body):
 /** The page checks, on the files a site build made. */
 export async function marketingRunSiteGates(files: BuiltFile[]):
   Promise<Found> {
-  const all: Found = { faults: [], advice: [] };
+  const all: Found = { faults: files.filter((f) => f.unread)
+    .map((f) => `${f.path}: over 2 MB, not checked: make it smaller`),
+    advice: [] };
+  const read = files.filter((f) => !f.unread);
   for (const g of MARKETING_PACK_GATES) {
     if (g.at !== "site-build") continue;
     const run = SITE_GATES[g.script];
     if (!run) throw new Error(`no runner for the pack gate ${g.script}`);
-    gather(all, run(await loaded(g.script), files));
+    gather(all, run(await loaded(g.script), read));
   }
   return all;
 }
 
+/** The page checks' faults on what the task last built, if anything. */
+async function builtFaults(env: MarketingToolEnv): Promise<string[]> {
+  const files = await env.opts.workspace?.builtFiles(
+    { client: env.run.client, task: env.run.task.id });
+  return files?.length ? (await marketingRunSiteGates(files)).faults : [];
+}
+
 /** The submit check: the faults as one refusal, or null. */
-export async function marketingPackGateCheck(_env: MarketingToolEnv,
+export async function marketingPackGateCheck(env: MarketingToolEnv,
   _tx: MarketingStoreOps, i: MarketingArtifactSubmitInput) {
-  const { faults } = await marketingRunPackGates(
-    i.document.envelope.artifact, i.document.body);
+  const { artifact } = i.document.envelope;
+  const { faults } = await marketingRunPackGates(artifact, i.document.body);
+  if (artifact === "landing-page-build") {
+    faults.push(...await builtFaults(env));
+  }
   if (faults.length === 0) return null;
   // Every finding is told: the agent mends them in one revision.
   return marketingToolNo("not-ready", `${faults.join("; ")}. Mend the words `

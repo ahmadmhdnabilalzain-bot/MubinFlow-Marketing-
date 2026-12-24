@@ -1,4 +1,4 @@
-skills/account-manager/SKILL.md	246	7662a974bfcf	d346c96a6a6d	6	Routes the account manager to the right file and sets what it may do.
+skills/account-manager/SKILL.md	246	7662a974bfcf	53c0c60d31ce	6	Routes the account manager to the right file and sets what it may do.
 skills/account-manager/checklists/asset-verdicts.md	68	0977f6ec45c1	-	0	Gives each launch asset a live, held or returned verdict with evidence.
 skills/account-manager/checklists/brief-coverage.md	25	3689bc4fcb90	-	0	Refuses a deliverable set that misses anything the client briefed.
 skills/account-manager/checklists/brief-standard.md	46	3edb6c0e90f0	-	0	Holds an internal brief until purpose, ask and constraints are complete.

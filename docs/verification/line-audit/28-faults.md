@@ -167,3 +167,7 @@
 - skills/graphic-designer/playbooks/paid-ads.md
 - skills/gulf-reader/frameworks/locale-data-and-nlp-releases.md
 - skills/gulf-reader/sources.md
+
+## gates-reach review: a link path broken by a line end
+
+- skills/graphic-designer/library/j10/seasonal-visual-codes.md
