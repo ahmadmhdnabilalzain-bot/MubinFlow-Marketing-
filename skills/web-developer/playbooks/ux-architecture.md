@@ -2,8 +2,8 @@
 
 Verified: 2026-12-10
 
-Map: steps, 21; page anatomy, 76; decision points, 90; tools, 100;
-quality gate, 110; failure modes, 117; worked example, 126.
+Map: steps, 21; page anatomy, 76; decision points, 91; tools, 101;
+quality gate, 109; failure modes, 116; worked example, 125.
 
 **Trigger**: a new site, a redesign, a new section, or a conversion
 problem that a layout fix will not solve.
@@ -100,12 +100,10 @@ an unproven structure, because colour hides structural faults. [judgment]
 
 ## Tools
 
-- Figma, FigJam: the graphic-designer draws them; the agent
-  writes the sitemap as an indented list, flows as numbered steps with
-  decision points, and wireframes as a block-by-block outline (block,
-  heading, content, action, state) that the graphic-designer draws.
-- Figma also publishes prototypes and sites; the agent does not run
-  them. It reviews screenshots or the live link with `site_look`.
+- Sitemap: an indented list. Flows: numbered steps with decision
+  points. Wireframes: a block-by-block outline (block, heading, content,
+  action, state) that the graphic-designer draws from. We do not connect
+  to Figma (4ti). Review screenshots or the live link with `site_look`.
 - Not available to the agent: drawing, clicking through a prototype.
 
 ## Quality gate

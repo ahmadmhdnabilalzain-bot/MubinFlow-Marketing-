@@ -6214,7 +6214,7 @@
   ]},
   {"file":
    "ux-architecture.md",
-   "hash":"b27da3cd4a",
+   "hash":"5c4b46cf3b",
    "tags":[
    "page","flows","action","labels","test","tasks","tree","visitor"
   ],"sections":[
@@ -6223,10 +6223,10 @@
    [76,2,"Page anatomy rules a senior applies"],
    [91,2,"Decision points"],
    [101,2,"Tools"],
-   [111,2,"Quality gate"],
-   [118,2,"Failure modes"],
-   [127,2,"Worked example: Daleel Home Care"],
-   [138,2,"Effort"]
+   [109,2,"Quality gate"],
+   [116,2,"Failure modes"],
+   [125,2,"Worked example: Daleel Home Care"],
+   [136,2,"Effort"]
   ]},
   {"file":
    "vendor-control-slow-interaction.md",

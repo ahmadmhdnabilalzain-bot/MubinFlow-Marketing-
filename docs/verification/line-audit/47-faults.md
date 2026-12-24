@@ -339,3 +339,5 @@ Line numbers are those of the text as read.
 - `skills/web-developer/library/w3/idea-patterns-from-the-best.md` line 84:
   said "we generate or render them."; now "we generate or render the scene,
   never a real product (4cq, 5ad)."; 4cq, 5ad.
+- `skills/web-developer/playbooks/ux-architecture.md`: said the graphic-designer
+  draws in Figma; now text outlines; map fixed (4ti).

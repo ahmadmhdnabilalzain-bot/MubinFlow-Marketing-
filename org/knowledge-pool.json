@@ -824,23 +824,23 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15674098
+   "bytes": 15674066
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11198751
+   "bytes": 11198719
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12883928
+   "bytes": 12883896
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13847381
+   "bytes": 13847349
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11247219
+   "bytes": 11247099
   },
   "logo-and-identity/craft": {
    "files": 900,
@@ -856,7 +856,7 @@
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11167602
+   "bytes": 11167626
   },
   "ugc-photo-video/craft": {
    "files": 1495,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5431926
+   "bytes": 5431894
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4492020
+   "bytes": 4491988
   },
   "social-content/rules": {
    "files": 34,
@@ -20136,7 +20136,7 @@
      "service-costs.md": [
       "Service costs, full scope, dearest model",
       "Use when a service other than the two social pa...",
-      "b0377e62c8902384",
+      "f24ecbd053122413",
       "craft",
       13767
      ],
@@ -20293,9 +20293,9 @@
       "production-budget-structure.md": [
        "Production budget structure: above and below th...",
        "Verified: 2026-12-13",
-       "e74a2640c16ed81e",
+       "46bdf331e6dbd341",
        "studies",
-       3952
+       3920
       ],
       "stock-and-font-licence-costing.md": [
        "Stock and font licence costing",
@@ -47590,9 +47590,9 @@
      "ux-architecture.md": [
       "Playbook: UX and UI architecture",
       "Verified: 2026-12-10",
-      "da599e737f152abc",
+      "1228d7fe0793e910",
       "craft",
-      6995
+      6875
      ],
      "vendor-control-slow-interaction.md": [
       "Playbook: a slow tap caused by a vendor's control",

@@ -3639,3 +3639,15 @@ skills/costing-analyst/library/g5/production-budget-structure.md.
 #### skills/managing-director/frameworks/pricing-models.md
 
 - stale phrase goes to the owner (test wording).
+
+#### skills/costing-analyst/frameworks/service-costs.md
+
+- said ads with replies USD 246.13; now 234.39, the sum (arithmetic).
+
+#### skills/web-developer/playbooks/ux-architecture.md
+
+- said the graphic-designer draws in Figma; now text outlines; map fixed (4ti).
+
+#### skills/costing-analyst/library/g5/production-budget-structure.md
+
+- offered cost-plus with an open book; now not used (4bn).

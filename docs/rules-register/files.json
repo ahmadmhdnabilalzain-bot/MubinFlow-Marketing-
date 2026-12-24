@@ -61100,7 +61100,7 @@
     "skills/costing-analyst/library/g5/production-budget-stru",
     "cture.md"
    ],
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "Do not use for generated film: that is the cost sheet. Do ",
@@ -111019,7 +111019,7 @@
   },
   {
    "id": "skills/web-developer/playbooks/ux-architecture.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "website",
    "words": [
     "prototype, then visual design. A senior refuses to design ",

@@ -78,8 +78,8 @@ Run here: the form is checked with
 - **Single all-in quote**: fits one photographer for half a day,
   because there are no sections to compare. It does not fit a
   hybrid film: plates and generated seconds must be separable.
-- **Cost-plus with an open book**: fits a client who wants to see
-  invoices; it does not fit a fixed-price package.
+- **Cost-plus with an open book**: not used; the client never sees our
+  cost (4bn).
 
 ## Quality gate
 

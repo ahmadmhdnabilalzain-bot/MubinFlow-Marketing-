@@ -43,7 +43,7 @@ skills/web-developer/playbooks/site-migration-cutover.md	148	561816e1682d	ec5c16
 skills/web-developer/playbooks/technical-seo-changes.md	138	658897b5ee25	94cc48fe2f8b	2	Applies an SEO change set in typed staged batches
 skills/web-developer/playbooks/tracking-implementation.md	162	594e833b100f	4b73eb2871b1	1	Implements consented events and proves each fires once
 skills/web-developer/playbooks/user-research-and-usability.md	120	b302c52f35d2	-	0	Runs blind model visitor tasks and reports findings
-skills/web-developer/playbooks/ux-architecture.md	140	8fbb552b1260	da599e737f15	5	Builds sitemap, flows and wireframes before visuals
+skills/web-developer/playbooks/ux-architecture.md	140	8fbb552b1260	1228d7fe0793	6	Builds sitemap, flows and wireframes before visuals
 skills/web-developer/playbooks/vendor-control-slow-interaction.md	88	26e02d2332ba	-	0	Proves a vendor script slows taps and fixes lightly
 skills/web-developer/playbooks/vet-app-or-plugin.md	83	32e07d032259	-	0	Vets apps and plugins before anything is installed
 skills/web-developer/playbooks/whatsapp-lead-handoff.md	105	63615e52a58c	be5132a11a8f	1	Separates WhatsApp clicks, opt-ins and CRM lead fields

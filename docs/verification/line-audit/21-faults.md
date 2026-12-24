@@ -829,3 +829,7 @@ Line numbers are those of the text as read.
 - `skills/costing-analyst/sources.md` line 258: said "needs an advertiser
   permit.; the regulator's own page returned no text"; now "needs an advertiser
   permit"; broken text.
+- `skills/costing-analyst/frameworks/service-costs.md`: said ads with replies
+  USD 246.13; now 234.39, the sum (arithmetic).
+- `skills/costing-analyst/library/g5/production-budget-structure.md`: offered
+  cost-plus with an open book; now not used (4bn).

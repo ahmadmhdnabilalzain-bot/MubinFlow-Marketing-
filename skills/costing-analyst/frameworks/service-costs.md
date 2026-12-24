@@ -241,12 +241,12 @@ margin or flag is worked here (pricing is parked, 4qq, 4qy).
 - Logo package (4ho, 4ht, 4hu): covers the logo, three business card
   drafts with one finished card (both faces) and the company stamp in
   blue and black; cost only, as in the totals above.
-- Ads with replies (4hq) is sections 4 + 5 as one service: USD 246.13 a
-  month at worst case, the Zernio inbox meter included: 10,000 outbound
-  messages a month free per team, then USD 1 per 10,000 [S14624]. At a
-  worst case of 1,000 replies a month it is USD 0.10 a client; the
-  free 10,000 is the team's, not each client's. Comment and DM replies
-  are included, never sold alone. Email and WhatsApp are not offered.
+- Ads with replies (4hq) is sections 4 + 5 as one service: USD 234.39 a
+  month at worst case (170.24 + 64.05 + 0.10), the Zernio inbox meter included:
+  10,000 outbound messages a month free per team, then USD 1 per 10,000
+  [S14624]. At a worst case of 1,000 replies a month it is USD 0.10 a client;
+  the free 10,000 is the team's, not each client's. Comment and DM replies are
+  included, never sold alone. Email and WhatsApp are not offered.
 - Set-up costs once, and is the agency's: search USD 53.62, scheduling
   8.63, ads with replies 17.26 (Fable worst case).
 - Hosting (4hs) is withdrawn: we never host a client's site (4qt).
