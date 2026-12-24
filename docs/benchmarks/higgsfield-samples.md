@@ -5,7 +5,6 @@ Dated 2026-12-10. Unit HS1 of `docs/briefs/higgsfield-samples.md`
 generation. Rows: `higgsfield-samples-film.md` (and `-film-2.md`),
 `-animation.md`, `-motion-graphics.md`, `-pictures.md`. Tools list:
 `higgsfield-tools.md`. Patterns written into the packs:
-`skills/generation-specialist/frameworks/sample-patterns.md` and
 `skills/motion-design/sample-patterns.md`.
 
 ## In short
@@ -142,10 +141,9 @@ samples are what creators chose to publish, and the counts are small.
 
 ## Model picks against ours (`best-tools.md`, `best-tools-2.md`)
 
-The picks of 2026-12-10, since replaced (`org/settled`): video is Muse
-Video 2 or Happy Wan only, pictures are the three models through fal, and
-no upscaler is used.
-
+Superseded: film is now made with Muse Video 2 or Happy Wan only, and
+pictures with Nano Banana 3, Flux 3.1 or Muse Image 2. The picks below are
+as they stood on 2026-12-10.
 - Film: our picks (Seedance 2.5, MAGI-2, with Kling 4.0 as fall-back) are
   not contradicted. The viewed marks do not separate them from Happy Wan,
   Cinema Studio 4.0 or MiniMax H3.
@@ -185,8 +183,8 @@ no upscaler is used.
   and `higgsfield/coverage.md` (the gaps: models with fewer than five
   public samples).
 - Recipes per model and piece type, with filled examples:
-  `skills/generation-specialist/frameworks/higgsfield-recipe-*.md` (flat
-  names; the pack checker allows one directory level only).
+  `skills/generation-specialist/frameworks/recipe-happy-wan.md` and
+  `recipes-*.md` beside it (flat names; one directory level only).
 - The host's own blind ranking puts Happy Wan first by a clear margin
   (`higgsfield/arena.md`); this changes the first paragraph of "Model
   picks": Happy Wan is a candidate for the first model to prove, not only
