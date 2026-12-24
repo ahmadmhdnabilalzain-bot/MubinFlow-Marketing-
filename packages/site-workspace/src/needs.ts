@@ -14,10 +14,51 @@ const names = (root: string, file: string) => {
     .map((m) => m[1]!);
 };
 
+const text = (root: string, file: string) => {
+  const at = path.join(root, file);
+  return existsSync(at) ? readFileSync(at, "utf8") : "";
+};
+
+/** The local pictures the page's own `src` attributes ask for, under
+ * the folder the build serves them from. */
+const pictured = (dir: string) => (root: string) =>
+  [...text(root, "index.html")
+    .matchAll(/\ssrc="\/?(assets\/generated\/[^"]+)"/g)]
+    .map((m) => `${dir}${m[1]!}`);
+
+/** The file of every picture slot, which a page hides when it is gone. */
+function slotFiles(root: string): string[] {
+  const json = text(root, "src/slots.json");
+  if (!json) return [];
+  const { slots } = JSON.parse(json) as
+    { slots: Record<string, { file: string }> };
+  return Object.values(slots).map((s) => `assets/generated/${s.file}`);
+}
+
+/** Every frame of each set in both formats the page may ask for (AVIF,
+ * or WebP where AVIF is not supported), and the stills. */
+function sequenceFiles(root: string): string[] {
+  const sets = text(root, "src/seq.js")
+    .matchAll(/['"]?([\w-]+)['"]?:\s*\{\s*n:\s*(\d+)/g);
+  const frames = [...sets].flatMap(([, set, n]) =>
+    Array.from({ length: Number(n) }, (_, i) =>
+      `public/seq/${set}/f${String(i).padStart(3, "0")}`)
+      .flatMap((f) => [`${f}.avif`, `${f}.webp`]));
+  const stills = [...text(root, "src/stills.js")
+    .matchAll(/\[(\d+),\s*\d+\]/g)].flatMap(([, id]) =>
+    [`public/seq/still/desk-${id}.webp`,
+      `public/seq/still/phone-${id}.webp`]);
+  return [...frames, ...stills];
+}
+
 export const NEEDS: Record<string, (root: string) => string[]> = {
   "blender-products-starter": (root) => names(root, "src/main.js")
     .flatMap((n) => [`public/models/${n}.glb`,
       `public/models/${n}.light.webp`, `public/posters/${n}.jpg`]),
+  "cap-scrollseq-starter": sequenceFiles,
+  "domgl-starter": pictured(""),
+  "kinetic-starter": pictured("public/"),
+  "imagery-starter": slotFiles,
   "cap-depth-starter": (root) => ["full", "normal",
     ...names(root, "src/config.js")].map((n) => `public/art/${n}.webp`),
   "spatial-starter": () => ["public/stills/hero-phone.jpg",

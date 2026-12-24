@@ -1,0 +1,26 @@
+Review of claude/w-web-starters 6646d3bb98, 2026-12-24
+
+Found and fixed (tests in packages/site-workspace/tests/
+review-web-starters.test.ts, failing before the fix):
+1. cap-scrollseq built without its frames. The build now waits for all
+   150 + 150 + 60 frames as AVIF and WebP, and six stills.
+2. domgl and kinetic built with their pictures missing. The build now
+   waits for every assets/generated picture their page names.
+3. imagery built with all four photo slots empty and hidden. It now
+   waits for the files slots.json names.
+4. A stand-in model re-exported without its mark passed. A glTF model
+   of 36 vertices or fewer is now refused (ours has 24).
+
+Checked and right: floor planes gone (camera models and contact shadows
+seen at ?tier=high); no-drawn-objects test 16/16 (run with tsx);
+starter look test passes; hero-glass has no offer left.
+
+Proof: every starter seeded as the service does it, placeholders for
+what it lacks, built and opened in Chromium (software GL) at 390x844
+and 1440x900: 15 of 15 built, no console error. Screenshots looked at.
+Before fix 2, domgl and kinetic asked for 8 and 2 absent pictures.
+
+site-workspace: 165 pass, 1 skipped; tsc --noEmit clean.
+validate-pack web-developer: PASS.
+Tool tests naming starters: 149 pass, 7 fail, the same 7 without
+these changes (social post guides).
