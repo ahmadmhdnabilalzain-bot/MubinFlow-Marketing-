@@ -122,8 +122,8 @@ await backIn();
 await p.getByTestId("kept-unsent").first()
   .waitFor({ state: "detached", timeout: 180_000 });
 await p.waitForLoadState("networkidle");
-note(`sent by itself; question still shown: ${
-  await p.getByTestId("question").count()}`);
+note(`sent by itself; the next question: ${
+  (await p.getByTestId("question").innerText()).split("\n")[1]}`);
 
 // the server killed in the middle of a turn
 await box.fill("We also make honey cake, see https://example.com/");
@@ -145,6 +145,23 @@ await again();
 note(`turn taken up after the kill; the words are on the record: ${
   await p.getByText("We also make honey cake").count()}`);
 await shot("17-after-mid-turn-kill");
+
+// the confirm box, with the server gone
+const word = p.locator('input[name="text"][maxlength="40"]');
+stop();
+note("server KILLED once more");
+await word.fill("yes");
+await p.getByTestId("confirm").click();
+await p.getByTestId("kept-unsent").waitFor({ timeout: 30_000 });
+note("the screen keeps the confirming word");
+await shot("18-offline-confirm");
+await start();
+note("server up");
+await again();
+await backIn();
+await p.getByTestId("hand-over").waitFor({ timeout: 180_000 });
+note("confirmed by itself, with no second press");
+await shot("19-confirmed");
 await browser.close();
 stop();
 process.exit(0);
