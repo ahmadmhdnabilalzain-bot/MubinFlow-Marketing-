@@ -12,7 +12,8 @@ for campaign lock-ups that borrow an existing logo.
 ## Logo principles
 
 1. **Simple.** It must survive at 16 px, in one colour, on a
-   noisy photo, and in a one-inch print. Test all four.2. **Distinct.** Pass the swap test: cover the name; does the form
+   noisy photo, and in a one-inch print. Test all four.
+2. **Distinct.** Pass the swap test: cover the name; does the form
    still say something about this brand? See
    [distinctive assets](distinctive-assets.md).
 3. **Appropriate.** It fits the category and audience, not your taste.
