@@ -21,8 +21,8 @@ air, the list of things that must be exact.
    smaller misfit and write the other as the fallback.
 3. Write the format and platform: which formats from the libraries, at
    what lengths, with or without sound.
-4. Write the production route and who makes it (studio, creator,
-   generation specialist, in-house).
+4. Write the production route and who makes it (generation
+   specialist, motion, or the client's own photographs and footage).
 5. Check the misfit column: the route must not be the one the table
    marks as a misfit for this brief shape.
 6. Run `scripts/budget-gap.mjs` on the first plan against the limit.
@@ -40,13 +40,13 @@ air, the list of things that must be exact.
 
 Hamra Dates, a seller in Fujairah (invented), wants a Ramadan launch in
 10 days with a small budget and 14 packs. Exact? yes, the pack
-photographs must be real. Seen where? vertical, sound off. Versions?
-14 packs on one layout: a template and data job. Days: 10, so one
-half-day shoot of the packs and the template. Budget: small,
+photographs must be the client's own. Seen where? vertical, sound off. Versions?
+14 packs on one layout: a template and data job. Days: 10, so ask
+the client for the 14 pack photographs on day one. Budget: small,
 so [small budgets](../../frameworks/small-budget-ideas.md) applies.
-Route: half-day product shoot plus template. Fallback: customer photos
-from the shop, retouched, if the shoot slips. Misfit avoided: a
-generated pack image.
+Route: client pack photographs held in a template, scenes generated.
+Fallback: phone photos in daylight from the client, retouched, if the
+studio files are late. Misfit avoided: a pack drawn from words.
 
 ## Choosing
 

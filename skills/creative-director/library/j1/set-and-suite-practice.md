@@ -1,5 +1,8 @@
 # Framework: directing a shoot and an edit suite
 
+Shoot and on-set parts: advice only: not a service we sell. The edit
+suite steps apply to the films we make.
+
 Verified: 2026-12-14
 
 ## When to use

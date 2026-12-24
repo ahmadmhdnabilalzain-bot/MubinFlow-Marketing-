@@ -1,5 +1,7 @@
 # Framework: retail, store and environmental direction
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-14
 
 ## When to use
@@ -16,9 +18,9 @@ the day.
 
 1. **Approach (outside).** Read the front from the walkway at speed
    and distance. A sign must be read in 3 seconds at the distance a
-   passer-by first sees it [judgment]. Rule of thumb for letter
-   height: about 25 mm per metre of reading distance for a sign that
-   must be read, to be checked on a mock-up [judgment].
+   passer-by first sees it [judgment]. Letter height for shop,
+   site and vehicle signs: 25 mm per 3 m of reading distance (about
+   8 mm per metre), checked on a mock-up; a maker's table wins.
 2. **Threshold.** One clear entry, the hero offer, no clutter. The
    first 3 metres are a decompression zone where people slow down
    [judgment]; do not place the checkout or a promotion there.
