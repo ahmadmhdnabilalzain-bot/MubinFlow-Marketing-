@@ -207,3 +207,14 @@ not edited. Faults to mend at source:
   settled, and part 2 CD16.
 - Same file CD08: "a second person" makes the seventh piece. Now a second
   automated maker. Why: 4er.
+- docs/standards/skill-matrix-crm-email-specialist.md: linked
+  `docs/assessment/audit-49/growth.md`, not there. Removed.
+- Same file: rows E05, E06, E08, E10 measure email and WhatsApp campaign
+  work with no word that we sell none. Added a "not sold" note; rows held.
+  Why: 4uf, settled "Client sends in an exam". Lead to decide whether the
+  rows, the role and `packages/connect-email` and `connect-whatsapp` stay.
+- Same file E14: SMS window 07:00 to 21:00 as the rule, "Gulf time", built.
+  Now 09:00 to 18:00 default, outer limit 07:00 to 21:00, UAE time, partly
+  built; counts moved. Why: settled send window. Code:
+  `packages/engine/src/marketing/preflight-consent.ts` holds only the outer
+  limit.

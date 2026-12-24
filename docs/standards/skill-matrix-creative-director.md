@@ -191,10 +191,10 @@ All 18 rows: Built: 2. Partly built: 15. Not built: 1.
 - Proof task: set one headline and one body in both scripts and measure
   weight, size and line height.
 - Measured by: studio layout check and the brand-kit pairing code.
-- Pass line: no cut or colliding words; text at or above 24 px on a
-  1080 px canvas (40 px for running text in a Story); stroke weight within 10 percent between scripts.
-  Reference: the Latin and Arabic pairing practice of Type Network
-  and Khatt Foundry, technique only.
+- Pass line: no cut or colliding words; text at or above 24 px on a 1080 px
+  canvas (40 px for running text in a Story); stroke weight within 10 percent
+  between scripts. Reference: the Latin and Arabic pairing practice of Type
+  Network and Khatt Foundry, technique only.
 - State: partly built
 - Backed by: skills/creative-director/frameworks/typography-arabic-latin.md,
   packages/studio/src/layout-check.ts, packages/brand-kit/src/lockups.ts,
