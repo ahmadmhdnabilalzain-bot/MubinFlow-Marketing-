@@ -52,7 +52,7 @@ Largest share 27%; above the 25% cap: Daleel Home Care.
 |---|---|---|---|
 | Daleel Home Care | R | 27% share; hours over plan | new sheet, cut scope |
 | Rimal Roastery | A | rework past the two rounds | new orders, paid first |
-| Sahaab Skin Clinic | A | late invoice; claims review | call the signer |
+| Sahaab Skin Clinic | A | late invoice; claims review | write to the signer |
 | Tharwa Advisory | G | on plan | none |
 | Fifth client | G | on plan | none |
 Renewals due in 90 days: none. Notices received: none.
@@ -91,7 +91,7 @@ declined at the gate. Pitch hours: 22, 6% of delivery hours.
 | Item | Owner | Due |
 |---|---|---|
 | Margin red: Daleel scope cut (new sheet) | `managing-director` | 2026-11-15 |
-| Overdue red: call Sahaab signer | `account-manager` | 2026-11-10 |
+| Overdue red: write to Sahaab signer | `account-manager` | 2026-11-10 |
 | Utilisation red: hold paid media sales | `operations-manager` | 2026-11-12 |
 | Concentration: Daleel under 25% | `managing-director` | 2027-02-06 |
 | Arabic: attested-usage check step | `creative-director` | 2026-11-20 |
@@ -100,7 +100,7 @@ declined at the gate. Pitch hours: 22, 6% of delivery hours.
 ## Hand-off
 | To | What they do next | By |
 |---|---|---|
-| `operations-manager` | act on utilisation and freelancer rows | 2026-11-12 |
+| `operations-manager` | act on the utilisation rows | 2026-11-12 |
 | `account-manager` | chase Sahaab; take Daleel price change up | 2026-11-10 |
 | `creative-director` | add the attested-usage step | 2026-11-20 |
 | `performance-lead` | read only: channel rows need no action | 2026-11-12 |

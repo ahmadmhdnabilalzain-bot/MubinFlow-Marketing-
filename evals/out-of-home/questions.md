@@ -152,7 +152,7 @@ sign?
 - answer: About 6.25 MB; a 15-second spot about 9.4 MB.
 - file: skills/out-of-home/reading-a-spec-sheet.md
 
-### Q33. What did the Swedish list show about network variation?
+### Q33. What did the non-UAE list show about network variation?
 - answer: Owners differ: 5 to 20 second spots, 2 Mbit/s caps, 15 MB cap,
   no audio. Never carry one owner's ceiling to another.
 - file: skills/out-of-home/formats-and-networks.md

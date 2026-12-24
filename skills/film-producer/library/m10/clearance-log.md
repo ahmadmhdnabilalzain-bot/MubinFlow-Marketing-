@@ -16,7 +16,7 @@ Anything a viewer can see or hear that someone else made or owns:
 - a **trademark or logo** on a product, a sign, a screen or clothing;
 - **artwork** on a wall, a poster, a book cover, a tattoo, a mural;
 - a **person** and their release; a **voice** and its terms;
-- **music**, a **sound effect**, **stock footage**, a **font**;
+- **music**, a **sound effect**, **supplied footage**, a **font**;
 - a **generated asset** with the tool, the date and the terms in force
   on that date (see [chain of title](chain-of-title.md)).
 
@@ -47,7 +47,7 @@ the method, so the cut note and the log agree.
 
 ## Check the log with the script
 
-`node scripts/clearance-log-check.mjs log.json 2027-03-31` reads a JSON
+`scripts/clearance-log-check.mjs log.json 2027-03-31` reads a JSON
 list of rows and a campaign end date. It flags a row with no document,
 a scope that omits UAE, a term that ends before the campaign, an open
 status, and a row with no timecode. A pass means the log is complete,

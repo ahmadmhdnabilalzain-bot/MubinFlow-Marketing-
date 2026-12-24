@@ -37,11 +37,47 @@ the topic files.
   language, none added, none dropped. In an ads order the question says
   plainly that Federal Law 15 of 2020, article 26, asks for Arabic in adverts
   to consumers, with other languages beside it.
+- **Replies at an urgent matter**: our own replies in the thread wait. One
+  holding line may stand, in the client's released wording; a person in
+  danger also gets the emergency-number line at once.
+- **Our agents work at any hour**, the Arabic Editor too: nothing waits for
+  a duty start, only for the client's release. Reply windows longer than 15
+  minutes and cover budgets are for the client's own people alone, and the
+  text says so.
+- **No consent, no mail**: a client's list is never mailed to ask for consent
+  it does not have; such a mail is itself marketing. The client asks at the
+  form, the till or on the page (advice only, we send nothing, 4uf).
+- **A client's website is never put on its host by us** (4qt, 4rx, 4rz): we
+  deliver the zip and the guide and answer questions in the chat. Only our
+  own site goes live through our tools, on the owner's yes.
+- **Words in time with speech**: a word or title enters 0.1 to 0.2 s before
+  its spoken word or on it, never after (at 30 fps, 3 to 6 frames early at
+  most; `skills/video-editing/motion-and-titles.md` is the home).
+- **Liquid, smoke, scenes and objects are never drawn by code** (5bc, 5bd):
+  not by shader, canvas or shapes. The studio's liquid and 3D templates take
+  a supplied model, a Blender render or a generated plate, or are refused.
+- **No 4K anywhere** (his word: 1080p and 720p): where a guide names a
+  screen owner's 4K file, it is their fact, marked "we do not supply it".
+- **Pass mark**: 90 of 100 everywhere (4uc), exams included: a rubric scored
+  0 to 3 passes at a mean of 2.7, not 2.5, with no hard fail.
+- **After a website is delivered** we hold no access and keep no watch: no
+  monitoring, maintenance mandate, live rollback or incident duty on a
+  client's site (4qt, 4rz). Help is given in the chat; a change is an order.
+- **A trend is "rising"** at a ratio of 2.0 or more with a second kind of
+  source agreeing. A ratio from 1.25 with z of 3 or more is an "early
+  sign": it is watched, never sold to a client as rising.
+- **A model without its complete guide record** makes no paid picture or
+  film (5aw, newer than 4zo): the make is refused in code with the reason
+  and the record is written first; the order goes on with a model whose
+  record is complete.
 - **Arabic**, where chosen: formal Modern Standard; a dialect only when the
   client asks, then any dialect asked (4rh, 4um).
 - **Free changes**: one round on each social piece (5ba); two on a website
   or a logo (4qr).
 - **Prices**: only the two content packages are told (4ro, 4vf).
+  Every other service's price is held until its real cost is measured and
+  the owner sets it: the figure may sit in the table marked held, a dry run
+  may use it, and no live order can be shown it or pay it.
 - **A named or real person** is shown by their own photograph; a client's
   real product is held from their photograph and the scene is generated
   (4cq, 4zb, 5ad).
@@ -130,9 +166,40 @@ the topic files.
 - **Words in a generated film**: none, as in a picture; code lays them.
 - **Moving dates** (Ramadan, Eid): the official UAE announcement decides;
   the code's own figure is an estimate and is marked so.
+- **An urgent matter in the comments (levels 3 and 4)**: nobody phones.
+  The agent hands it over at once, marked urgent; the client's named person
+  gets an alert in the app and an email in the same minute, repeated every
+  15 minutes until answered; our replies in that thread and the next planned
+  posts wait. A person in danger is asked, in the public reply, to call the
+  emergency number. The times of each level stay as they are.
+- **A production plan is a judged piece** (4uc): it is signed off at an
+  average of 9 of 10 with no line under 8; below that it is mended and
+  scored again. The old 7.5 with no line under 6 is ended.
+- **Lip movement**: no lip-sync tool moves a mouth on a finished clip.
+  Speech is made in the shot by Muse Video 2 or Happy Wan with the recorded
+  voice, or the voice is off screen.
 - **A new paid tool, plan or service** needs the owner, whoever asks. The
   managing-director settles only spend inside an order's own budget (4gi).
 - **A no of the owner** (5bc) is not softened, given an exception or moved
   to another tool.
+- **One film call or one a shot**: each shot is its own call. One call
+  holds several shots only when the shot list plans it so (quick cuts of
+  about 1.5 seconds) and a kept result shows the model keeps the order.
+- **Takes of a scene**: a cheap test of the movement first, then at most
+  two paid makes of the shot (4k); the best seconds of the kept takes are
+  used. "Three takes" is a film maker's habit, not our rule.
+- **Which pages carry the 3D or the film** (5af, 5bb): every website we
+  sell carries one of the three depths (live 3D, film, 3D made in
+  advance), and the client picks it. The site as a whole must have it, on
+  its opening page and wherever the design names it. Policy, terms,
+  booking, form and buying pages need none and are never failed for that.
+- **Arabic on a concept picture** (4qg, 5bf): a picture model never
+  writes Arabic. A client of both languages sees the English side with the
+  Arabic lines beside it. A client who chose Arabic only sees the concept
+  in Arabic, its words set by our own typesetting after the Arabic gate.
+- **When pictures are made** (4rp, 4ld): the concepts and their pictures
+  straight after payment; the pictures of the finished pieces once the
+  plan is approved.
+- **4K** (5ay): the no is for films. A still for print may need the size.
 
 Nothing is open any more.

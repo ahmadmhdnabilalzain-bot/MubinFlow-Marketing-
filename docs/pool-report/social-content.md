@@ -6,35 +6,35 @@ measured.
 
 ## What was upgraded (from git)
 
-16 commits touched the pool's map, scope, cards or door in the last day:
-- Ledger 5ax: the owner's film and motion-graphics guide; brief
-- Fix generated records and router lines for the video sources
-- Ledger 5aw: each model's whole maker guide in the pool; brief
-- Ledger 5av: a face close-up goes to Happy Wan
-- Ledger 5au: a film is audited shot by shot or not watched [skip ci]
-- Ledger 5at and brief: a film is prepared before any request
-- Ledger 5as: people must pass for real with an ordinary viewer [skip ci]
-- Ledger 5ar: his 21 films are the bar for our films
-- Ledger 5aq: the chat record keeps the competitor he named
-- Take what we lacked from three video sources (LEDGER 5ap)
-- Three video sources are taken into the pool (LEDGER 5ap) [skip ci]
-- Logo pictures keep their space; the pack standard is craft, not a rule
+88 commits touched the pool's map, scope, cards or door in the last day:
+- Regenerate after the merge
+- Keep the tested social rule; refresh generated files
+- Refresh generated files
+- Join the Muse Video 2 guide and the title kit
+- Refresh generated files; one card per rule
+- Refresh generated files; handover
+- Two rule cards keep every clause in short lines
+- Mend two links of the packs; a worker refreshes the row of what it edits
+- Record the edited files as ingested; refresh generated files
+- Handover rewritten whole; join the night's reviews
+- Ledger cards: end the clauses that contradicted later entries
+- Mend the red list: cards, product screens, limits, types, stand-ins
 
-Ingest journal: 377 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 774 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-4542 sources, 25176 KB.
+4549 sources, 25167 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
-| rules | 33 | 258 KB |
-| craft | 1614 | 10362 KB |
+| rules | 33 | 257 KB |
+| craft | 1614 | 10388 KB |
 | taste | 77 | 230 KB |
-| studies | 2531 | 12679 KB |
-| review-bar | 237 | 1281 KB |
-| order-steps | 50 | 366 KB |
+| studies | 2538 | 12720 KB |
+| review-bar | 237 | 1203 KB |
+| order-steps | 50 | 370 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -45,32 +45,32 @@ Ingest journal: 377 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1795 sources (10715 KB) are common to every service and copied into this one;
-2429 (12796 KB) are shared with some services; 318 (1676 KB) are this
+1793 sources (10638 KB) are common to every service and copied into this one;
+2436 (12842 KB) are shared with some services; 320 (1697 KB) are this
 service's own.
-- docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)
+- docs/standards/judge-standards.md (121 KB)
 - skills/compliance/sources.md (101 KB)
-- skills/copywriter/sources.md (73 KB)
+- skills/copywriter/sources.md (74 KB)
 - skills/quality-reviewer/sources.md (67 KB)
 
 ## How an agent uses it
 
-The door: every call of the service carries 48 rule and order-step files
+The door: every call of the service carries 49 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 279 cards of 177 owner rules (28259 characters) bind this service;
+Rule cards: 291 cards of 177 owner rules (29528 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 429 KB | 109828 |
-| review | 266 KB | 67986 |
-| plan | 230 KB | 58946 |
-| study | 554 KB | 141767 |
-| all | 224 KB | 57332 |
+| make | 434 KB | 111185 |
+| review | 271 KB | 69375 |
+| plan | 236 KB | 60335 |
+| study | 560 KB | 143366 |
+| all | 229 KB | 58721 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,10 +101,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 440763 | 110191 |
+| stable door prefix (cached) | 447967 | 111992 |
 | pack list after it | 462 | 116 |
 
-By size, 94.1 per cent of a call is the stable prefix, which a warm call reads
+By size, 94.2 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

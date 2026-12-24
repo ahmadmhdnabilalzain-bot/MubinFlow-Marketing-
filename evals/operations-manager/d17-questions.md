@@ -41,12 +41,12 @@ playbooks/scope-and-new-orders.md.
 
 ### QD17-op8 [expert]
 Q: Repeating over-count each month. Handling?
-Key: Re-package the retainer by a new sheet. File: playbooks/scope-and-
-request-routings.md.
+Key: A volume cap in the next order. File: playbooks/scope-and-new-
+orders.md.
 
 ### QD17-op9 [expert]
 Q: When is work done before payment?
-Key: An urgent safety or legal correction; invoice after. File:
+Key: An urgent safety or legal correction; log the hours after. File:
 playbooks/scope-and-new-orders.md.
 
 ### QD17-op10 [selection]
@@ -106,17 +106,17 @@ Q: After a change?
 Key: Re-find the constraint. File: frameworks/theory-of-constraints.md.
 
 ### QD17-op22 [selection]
-Q: A task needs one skill for a fixed output. Route?
-Key: A named freelancer; over 90 days goes to a person's decision. File:
-playbooks/vendors-freelancers.md.
+Q: Work piles up past what one stage can take. What happens?
+Key: Queue it, add agent runs inside the run budget, give the honest date
+to the client; nobody is hired. File: frameworks/resource-models.md.
 
 ### QD17-op23 [expert]
 Q: A recurring print job?
-Key: A vendor with a contract. File: playbooks/vendors-freelancers.md.
+Key: A vendor with a contract. File: playbooks/vendors.md.
 
 ### QD17-op24 [expert]
 Q: What comes before starting?
-Key: Brief, rights and payment. File: playbooks/vendors-freelancers.md.
+Key: Brief, rights and payment. File: playbooks/vendors.md.
 
 ### QD17-op25 [selection]
 Q: A tool holds client records. Control?

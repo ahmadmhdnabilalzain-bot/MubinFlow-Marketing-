@@ -6,6 +6,7 @@
 // ranker that scores by letter. Facts are slots, so they fit any order.
 import { withInkAndGround } from './brand-pair.mjs';
 import { brandKept } from './brand-source.mjs';
+import { slotTable } from './concept-slots.mjs';
 import { contrastRatio } from './make-concept-design.mjs';
 
 const C = (idea, firstScreen, headline, lead, look, motion, pattern) => ({
@@ -156,12 +157,19 @@ const SETS = { 'product-led': (o) => fit(product(o)),
   'sector-led': (o) => fit(sector(o)), 'brand-led': (o) => fit(brand(o)) };
 
 /** The stand-in `ask`: answers by the kind of call it is given. */
+/** A concept carries the whole brief (4xs): an order with a third
+ * live product names it in every card. */
+const withThird = (order, cards) => (slotTable(order).products.length < 3
+  ? cards : cards.map((c) => ({ ...c,
+    firstScreen: `${c.firstScreen} {product:3} beside them, {status:3}.`,
+    lead: `${c.lead} Also {product:3}.` })));
+
 export const standInAsk = (order) => async (q) => {
   const model = q.model;
   const lens = /## Your lens: (\S+)/.exec(q.task)?.[1];
   if (lens && SETS[lens]) {
-    return { text: JSON.stringify({ cards: SETS[lens](order) }),
-      costUsd: 0, model };
+    return { text: JSON.stringify({ cards: withThird(order,
+      SETS[lens](order)) }), costUsd: 0, model };
   }
   if (/never heard of the/.test(q.system ?? '')) {
     const ids = [...q.task.matchAll(/^\[([^\]]+)\]$/gm)].map((m) => m[1]);

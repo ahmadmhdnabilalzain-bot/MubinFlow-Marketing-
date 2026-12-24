@@ -5,8 +5,9 @@ re-read: S17661, S17656, S17650)
 
 Read before any edit goes to sign-off. Output: a check report
 (artifacts-sound-and-delivery.md). Every item is `pass`, `fail`,
-`not checked: <missing input>`, `viewer-or-check` or `not applicable:
-<reason>`, with evidence. An item is `not applicable` only when its reason
+`not checked: <missing input>`, `viewer confirmed`, `held for machine
+check`, `automated check` or `not applicable: <reason>` (inputs.md),
+with evidence. An item is `not applicable` only when its reason
 is stated and checked from an input (for example "no audio stream",
 input 6 channel layout); an applicable item with no input is `not
 checked`. See "Which items apply" below.
@@ -187,7 +188,7 @@ where the reason holds and an input shows it.
   (skin) are `not applicable: no camera footage` (or no people); item 1
   (jump cuts) is `not applicable: hard cuts by design`, replaced by cue
   frames. Item 3 follows the hold rule. Items 2, 4, 6, 7, 17 to 24 and 26
-  to 33 apply. Replacements that mean something here:
+  to 34 apply. Replacements that mean something here:
   - **Palette values at a pixel**: sample the exported frame (input 7 or
     a pixel read on a lossless frame) at the listed positions and compare
     with the brand hex values; difference per channel within 3 codes on

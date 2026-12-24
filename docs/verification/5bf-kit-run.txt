@@ -1,0 +1,38 @@
+LEDGER 5bf: kit languages, live dry run (no paid call, 24 December 2026).
+Real packages, made-up businesses. Arabic words were removed from the
+sheet for an English answer, and English words for an Arabic one.
+The English and Arabic card faces were also looked at as pictures.
+
+# Business kit package
+answer en: 13 files, checks 31/31 pass
+  print/card -1-en.pdf
+  signature/ email-signature-1.html install.txt
+  vcard/ 1.vcf
+  stamp/ 
+  logo/svg/ 
+answer ar: 13 files, checks 31/31 pass
+  print/card -1-ar.pdf
+  signature/ email-signature-1.html install.txt
+  vcard/ 1.vcf
+  stamp/ 
+  logo/svg/ 
+answer none: Error: business kit refused: data sheet languages: the client 
+has not said which languages the kit is in
+# Logo order kit
+answer en: 213 files, checks 32/32 pass
+  print/card -1-en.pdf
+  signature/ email-signature-1.html install.txt
+  vcard/ 1.vcf
+  stamp/ stamp-round-blue.svg stamp-round-black.svg stamp-rect-blue.svg 
+stamp-rect-black.svg
+  logo/svg/ zaytoon-cafe-mark-colour.svg zaytoon-cafe-mark-one-colour.svg 
+zaytoon-cafe-mark-reversed.svg zaytoon-cafe-mark-black.svg 
+zaytoon-cafe-horizontal-colour.svg zaytoon-cafe-horizontal-one-colour.svg 
+zaytoon-cafe-horizontal-reversed.svg zaytoon-cafe-horizontal-black.svg 
+zaytoon-cafe-stacked-colour.svg zaytoon-cafe-stacked-one-colour.svg 
+zaytoon-cafe-stacked-reversed.svg zaytoon-cafe-stacked-black.svg
+  files with Arabic letters: none
+answer ar: Error: business kit refused: an Arabic-only logo kit waits for the 
+Arabic lockup and guide: nothing is made
+answer none: Error: business kit refused: the brief has no language answer: 
+ask the client which languages before any work (LEDGER 5bf)

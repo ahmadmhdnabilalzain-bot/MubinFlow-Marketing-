@@ -59,7 +59,7 @@
 ## The story
 
 - 0 to 3 s: the patient's question as text over a close-up of a
-  clinic window; voice of the patient, no face.
+  clinic window, read by a voice-over; no face.
 - 3 to 22 s: Dr Reem answers to camera in Arabic with English
   subtitles; plain words, one reason, one caution.
 - 22 to 30 s: "اسألي طبيبتك" (Ask your doctor) and the booking line.
@@ -75,12 +75,11 @@
 
 ## Arabic and English
 
-Arabic leads for the Arabic-speaking audience, written by the clinic's
-Arabic copy lead and checked by Dr Reem; English versions are separate
-writes. Lockups: the Arabic-first clinic mark on Arabic assets and the
-Latin-first mark on English ones. Digits are Western numerals in
-both. No letter-spacing on
-Arabic; subtitles at a 1.7 line height.
+Arabic leads for the Arabic-speaking audience, written by the `copywriter`,
+checked by the Arabic gate, and its claims by Dr Reem; English versions are
+separate writes. Lockups: the Arabic-first clinic mark on Arabic assets and
+the Latin-first mark on English ones. Digits are Western numerals in both.
+No letter-spacing on Arabic; subtitles at a 1.7 line height.
 
 ## Look and sound
 
@@ -114,8 +113,7 @@ Arabic; subtitles at a 1.7 line height.
   it runs [S29]; the account manager confirms the route with Faisal,
   operations manager, before production.
 - Cultural checks:
-  - Arabic read by the clinic's Arabic copy lead, 2026-12-16, no
-    concerns.
+  - Arabic passed the Arabic gate (4me), 2026-12-16, no concerns.
   - Dress and setting checked by `creative-director`, 2026-12-16:
     modest uniform, indoor clinic, no concerns.
   - Ramadan overlap checked by `account-manager`, 2026-12-17 (dates

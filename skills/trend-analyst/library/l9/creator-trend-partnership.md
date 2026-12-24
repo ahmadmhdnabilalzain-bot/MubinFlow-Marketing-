@@ -57,7 +57,7 @@ the permit rule in uae.md and rights-in-trends.
 
 ## Starting point and departure
 
-Starting point: one origin or host creator, one post, two revision rounds.
+Starting point: one origin or host creator, one post, one round of changes.
 Depart: a carrier campaign of several creators; use the series-join
 rules and a shared window. Trap: paying for the past (the creator's
 viral post) rather than the next one.

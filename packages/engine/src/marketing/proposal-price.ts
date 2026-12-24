@@ -21,10 +21,16 @@ import {
 export const MARKETING_FIXED_PRICES = {
   "social-package-1": 5000, "social-package-2": 8000,
   "seo-geo": 1500,
-  "logo-identity": 1500, "website": 2000, "hosting": 500,
+  "logo-identity": 1500, "website": 2000,
   "extra-card-name": 10,
 } as const;
 export type MarketingFixedItem = keyof typeof MARKETING_FIXED_PRICES;
+
+/** Whether the item's price is held until its cost is measured (4ro):
+ * a live order is never shown it and never pays it. Only the two
+ * content packages are told. Mirrors `held` in org/prices.json. */
+export const marketingPriceHeld = (item: string): boolean =>
+  item in MARKETING_FIXED_PRICES && !item.startsWith("social-package-");
 
 /** Services the agency does not sell (4ho, 4hq). */
 export const MARKETING_NOT_OFFERED = [

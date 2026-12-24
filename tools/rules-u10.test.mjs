@@ -1,4 +1,4 @@
-process.env.MF_USAGE_SERVICE ??= 'website';
+process.env.MF_USAGE_SERVICE ??= 'seo-geo';
 // Rules of ledger build-out unit U10 (LEDGER 4mx): 4hv, 4ic, 4ja, 4jn,
 // 4kg, 4kl, 4ku, 4kv, 4kx, 4kz, 4la. Each test fails when its rule breaks.
 import test from 'node:test';
@@ -28,9 +28,11 @@ test('4hv: the card asks face, QR, language, size; stamp in two', () => {
   const card = read('skills/business-kit-designer/playbooks/'
     + 'make-the-business-card.md');
   for (const q of [/Faces: two by default/, /QR code or not/,
-    /Language: English and Arabic by default/,
+    /Language: the order's answer, asked of every client before work/,
+    /starts \(5bf\); none is added or dropped/,
     /Size: state the UAE standard.*\[S40609\]/s,
-    /approve it or give their own/, /test the\s+code on two phones/]) {
+    /approve it or give their own/,
+    /decode\s+the written code in code before hand-over/]) {
     assert.match(card, q);
   }
   const src = read('skills/business-kit-designer/sources.md');

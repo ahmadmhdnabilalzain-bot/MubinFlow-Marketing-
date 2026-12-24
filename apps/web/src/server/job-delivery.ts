@@ -18,7 +18,7 @@ import {
   type LiveNotice,
 } from "@payroll/marketing-site-deploy";
 import {
-  marketingCfDeleteAdvice, marketingConnectCloudflare,
+  marketingCfDeleteAdvice,
   marketingConnectNext, marketingKeptGuides, marketingNeedGuide,
   marketingHostingPaths, marketingPlainProblems, marketingSiteCheck,
   type HostingDeps, type HostingNext, type Lang, dohLookup,
@@ -77,14 +77,16 @@ async function nextOf(k: HostKit, h: { host: HostingAnswer["host"];
   domain?: string | undefined; registrar: string;
   dnsHolder: HostingAnswer["dnsHolder"] } | null, job: string,
 deps: HostingDeps | null | undefined, lang: Lang):
-Promise<HostingNext | null> {
+Promise<(HostingNext & { records?: HostingDeps["records"];
+  domain?: string }) | null> {
   if (!h || h.host === "none-yet" || !h.domain) return null;
   const provider = h.registrar || h.host;
   const base = deps === undefined ? hostingDeps(job, lang)
     : deps && { ...deps, lang };
   const d = base && { ...base, kept: await marketingKeptGuides(envOf(k),
     operatorClient()) };
-  return d ? marketingConnectNext(h.domain, provider, d)
+  return d ? { ...await marketingConnectNext(h.domain, provider, d),
+    records: d.records, domain: h.domain }
     : { kind: "connect", provider, route: null, guide: { ready: false,
       text: "the site host's records are not set",
       servedBy: marketingStepAgent("guide") },
@@ -189,7 +191,9 @@ export async function jobView(k: HostKit, client: string, job: string,
   delivery: await zipOf(s, client, job),
   next, tickets: tickets.map((t) => ({ kind: t.kind, state: t.state,
     offers: t.offers })),
-  paths: marketingHostingPaths(next, { asked: false, tickets }) };
+  // LEDGER 4rz: the path that used the client's login is not offered
+  paths: marketingHostingPaths(next, { asked: false, tickets })
+    .filter((p) => p.id !== "assisted") };
 }
 
 /** The zip handed over for this job, if any (LEDGER 4qt). */
@@ -346,31 +350,17 @@ export async function checkConnected(k: HostKit, client: string,
       marketingPlainProblems(r, e, lang).join(" ").slice(0, 400) };
 }
 
-const CF_API: Http = withTimeout(fetchHttp, 15_000);
-const hoursOf = (f: FormData) => text(f, "hours") === "open" ? undefined
-  : Math.min(24 * 30, Math.max(1, Number(text(f, "hours")) || 24));
-
-/** The client gives the Cloudflare token back, in the secret field of
- * the job page (never the chat). It is sealed at once, used by the
- * web developer agent through the grant gate, and destroyed when the
- * site is connected (LEDGER 4mb). The answer never carries the token. */
-export async function connectCloudflare(k: HostKit, seat: Seat,
-  client: string, job: string, f: FormData, deps?: HostingDeps | null,
-  api: Http = CF_API) {
+/** We never write a client's DNS and hold no access to it (4rz): a
+ * token is refused unread and the client adds the listed records. */
+export async function connectCloudflare(k: HostKit, _seat: Seat,
+  client: string, job: string, _f: FormData, deps?: HostingDeps | null) {
   const h = await k.ports.store.get(client, "job-hosting", job);
   const d = deps === undefined ? hostingDeps(job, "en") : deps;
   if (!h.ok || !h.record.domain) return { ok: false as const,
     code: "no-hosting", message: "name the domain first" };
   if (!d) return { ok: false as const, code: "no-records",
     message: "the site host's records are not set" };
-  const r = await marketingConnectCloudflare({ env: envOf(k),
-    secrets: k.ports.secrets, adapter: k.capabilities.adapter, api,
-    http: d.http, lookup: d.lookup, records: d.records, now: d.now,
-    lang: d.lang }, { client, job, domain: h.record.domain,
-    token: text(f, "token") || undefined, validForHours: hoursOf(f) });
-  if (!r.ok) return { ok: false as const, code: r.code,
-    message: r.message.slice(0, 300) };
-  return r.done ? { ok: true as const } : { ok: false as const,
-    code: "not-ready", message: [...r.problems, ...r.clientAdvice]
-      .join(" ").slice(0, 400) };
+  return { ok: false as const, code: "client-dns", message: "We do not "
+    + "change your domain: add an A record for " + h.record.domain
+    + ` with ${d.records.ip} and a CNAME for www with ${d.records.cname}.` };
 }

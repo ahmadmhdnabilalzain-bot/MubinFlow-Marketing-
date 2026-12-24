@@ -1,0 +1,237 @@
+# Unit 36 faults
+
+Line numbers are those of the text as read.
+
+- skills/platform-specs/organic/whatsapp.md:4 said session replies serve
+  ad enquiries; now says we answer no client WhatsApp chats and the client
+  replies. Why: settled, the agency answers no chats.
+- skills/platform-specs/organic/whatsapp.md:127 named US (+1) numbers;
+  removed. Why: UAE only.
+- skills/platform-specs/organic/whatsapp.md:206-208 told us to reply in the
+  24-hour window; now says the client replies and we do not. Why: as above.
+- skills/platform-specs/organic/whatsapp.md:222-223 waited for a person to
+  open the page; now "until the page is read". Why: no person of ours.
+- skills/platform-specs/organic/x.md:46 called X's 1920 x 1200 ceiling
+  ours; now "X's ceiling", our films 1080p at most. Why: false.
+- skills/platform-specs/organic/x.md:175-176 waited for a person; now
+  "until the page is read".
+- skills/platform-specs/organic/youtube.md:79 and :81 made 1080p only; now
+  "unless the client asks in writing (4dc)". Why: settled.
+- skills/platform-specs/organic/youtube.md:108-109 called the upload limit
+  in the API file unverified; removed. Why: that file now agrees.
+- skills/platform-specs/organic/youtube.md:125 and :158 cited S14409
+  (pages on other platforms); now S14487, the YouTube encoding page.
+- skills/platform-specs/quick-reference.md:65 offered email as a format;
+  now marked advice only, not sold.
+- skills/platform-specs/quick-reference.md:86-87 waited for a person; now
+  "until the page is read".
+- skills/platform-specs/refresh-procedure.md:114 as above.
+- skills/platform-specs/sms-segments.md:80-81 had the agent release SMS
+  wording; now says we send nothing and the client picks. Why: 4uf.
+- skills/platform-specs/sms-segments.md:94-95 waited for a person; now
+  "until the page is read".
+- skills/ppc-specialist/SKILL.md:103 listed change rounds as keeping
+  evidence; removed. Why: rounds are for website, logo, social, not ads.
+- skills/ppc-specialist/SKILL.md:121-124 had the owner-terms link inside a
+  sentence; moved above the paragraph.
+- skills/ppc-specialist/SKILL.md:226 said read before a call; now written
+  questions only, no calls. Why: settled.
+- skills/ppc-specialist/checklists/pre-launch.md:48 said load under 3 s;
+  now main content in 2.5 s or less. Why: settled and message-match.md.
+- skills/ppc-specialist/checklists/rep-meeting-brief.md:1-end planned an
+  agency person on a rep call; now written questions and a log only. Why:
+  nobody of ours meets or calls a platform or vendor rep.
+- skills/ppc-specialist/examples/rimal-report.md:16-17 headline moved
+  AED 3,000 to Search; now the AED 6,500 freed to Google. Why: sums.
+- skills/ppc-specialist/examples/rimal-report.md:58-60 said repeat does
+  not rescue Meta below first-order cost; the sum did not hold. Now states
+  prospecting against AED 92 (138 / 1.5).
+- skills/ppc-specialist/examples/rimal-report.md:104-106 April split did
+  not sum to 35,000; now Meta 17,500, Google 17,500, TikTok 0.
+- skills/ppc-specialist/examples/sahaab-plan.md (campaign table) dailies
+  did not match the platform split; dailies and Meta share now agree.
+- skills/ppc-specialist/examples/sahaab-plan.md (test reserve) 5% sat
+  under the settled 10 to 15%; now 10%, AED 2,500.
+- skills/ppc-specialist/examples/tharwa-linkedin.md (test reserve) 8% sat
+  under 10%; now 10%, AED 1,200, with LinkedIn and daily figures to match.
+- skills/ppc-specialist/frameworks/ad-ops-glossary.md:14-15 gave a 10%
+  bonus cap as "the standard terms"; now names them as IAB and 4A's model
+  terms, not UAE law.
+- skills/ppc-specialist/frameworks/arabic-ad-copy.md:11 said English unless
+  asked (4yz); now the client's chosen language, no default (5bf).
+- skills/ppc-specialist/frameworks/arabic-ad-copy.md:44 gave 26 characters;
+  the line has 24.
+- skills/ppc-specialist/frameworks/arabic-ad-copy.md:258 gave 25; it is 24.
+- skills/ppc-specialist/frameworks/automation-controls.md:17-18 said AI
+  Max's beta label stays unverified; the page read 2026-12-14 has none.
+- skills/ppc-specialist/frameworks/bidding.md:8-26 claimed to hold every
+  platform's volume but had no Snapchat; added 25 a week (settled).
+- skills/ppc-specialist/frameworks/billing.md:89 called a US model "the
+  industry standard"; now IAB and 4A's model terms, not UAE law.
+- skills/ppc-specialist/frameworks/brand-bidding.md:19-22 said account
+  level and "override inclusions" [S27], which that page does not say;
+  now a brand list on each Performance Max campaign [S803].
+
+- skills/ppc-specialist/frameworks/delivery-pacing.md:49 called the US
+  bonus cap "standard terms"; now names IAB and 4A's, not UAE law.
+- skills/ppc-specialist/frameworks/make-goods.md:20-72 said "standard
+  terms" for the same US model with no warning; added one.
+- skills/ppc-specialist/frameworks/fraud-response-ladder.md:39 linked the
+  measurement index for a figure held in its data-quality checklist.
+
+- skills/ppc-specialist/frameworks/meta-automated-rules.md:51 had "a
+  person decides" on the last ad; now the rule notifies and the agent
+  adds the replacement first. Why: no person of ours.
+- skills/ppc-specialist/frameworks/meta-lead-routes.md:17-18 said "agent
+  messages" stay charged; now "Meta Business Agent messages".
+- skills/ppc-specialist/frameworks/meta-retargeting-ladder.md:17-20 gave
+  30 days and 7 to 14 days; now visitors 60 to 90, carts 7, viewers 14 or
+  30. Why: settled windows.
+- skills/ppc-specialist/frameworks/meta-settings-that-conflict.md:27 gave
+  a cap formula of people over people; now impressions wanted over reach.
+- skills/ppc-specialist/frameworks/meta-settings-that-conflict.md:41 gave
+  an unsourced rule without a mark; marked [judgment].
+- skills/ppc-specialist/frameworks/test-sample-arithmetic.md:59-62 offered
+  a two-cell test of AED 4,320 as fitting a reserve of at most 2,700; now
+  says it needs two months' reserve.
+
+- skills/ppc-specialist/library/examples/google-build-home-services.md:14
+  rested on the replaced rule 4yz; now the client chose both languages for
+  this order (5bf).
+- skills/ppc-specialist/library/examples/meta-build-cafe.md:15 rested on the
+  replaced rule 4yz; now the client chose both languages for this order (5bf).
+- skills/ppc-specialist/library/examples/meta-build-clinic.md:14 rested on the
+  replaced rule 4yz; now the client chose both languages for this order (5bf).
+- skills/ppc-specialist/library/examples/meta-build-gym.md:15 rested on the
+  replaced rule 4yz; now the client chose both languages for this order (5bf).
+- skills/ppc-specialist/library/examples/rakan-small-budget.md:8 rested on the
+  replaced rule 4yz; now the client chose both languages for this order (5bf).
+- skills/ppc-specialist/library/examples/tiktok-build-cafe.md:14 rested on the
+  replaced rule 4yz; now the client chose both languages for this order (5bf).
+- skills/ppc-specialist/library/examples/tiktok-build-salon.md:14 rested on
+  the replaced rule 4yz; now the client chose both languages for this order
+  (5bf).
+- skills/ppc-specialist/library/examples/google-build-clinic.md:6-20 set
+  two AED 150-a-day campaigns on AED 4,500 a month; now 9,200.
+- skills/ppc-specialist/library/examples/google-build-clinic.md:35 matched
+  that: the JSON monthly is now one campaign's 4,600.
+- skills/ppc-specialist/library/examples/google-build-home-services.md:5-57
+  AED 200 a day over 30.4 days passed the 6,000 cap; cap now 6,100.
+- skills/ppc-specialist/library/examples/google-build-shop.md:22-33 claimed
+  300 >= 10 x 60 and that the checker passes it; it warned. No target at
+  launch now, and the JSON carries none.
+- skills/ppc-specialist/library/examples/google-build-shop.md:6 cap 9,000
+  was under 300 x 30.4; now 9,200.
+- skills/ppc-specialist/library/examples/meta-build-clinic.md:58-59 gave
+  clinical chats to the account manager while saying we do not answer;
+  they are the clinic's.
+- skills/ppc-specialist/library/examples/meta-build-home-services.md:29-30
+  and :52-53 paused on answer rate alone; now asks the client and prepares
+  a pause. Why: guardrails, only safe-stop causes pause at once.
+- skills/ppc-specialist/library/examples/meta-build-shop.md:16-52 sized
+  learning on AED 400 while prospecting had 300; figures now on 300.
+- skills/ppc-specialist/library/examples/tiktok-build-salon.md:28 and :61
+  allowed an hour to reach a 5-minute replier; now at once.
+- skills/ppc-specialist/library/examples/tamkeen-bilingual-institute.md:48
+  said cost per click; the figures are cost per lead.
+- skills/ppc-specialist/library/examples/mirsal-sidra-heights.md:27-29 did
+  not say what spend each enrolment cost counted; now says.
+- skills/ppc-specialist/playbooks/high-ticket-launch.md:58 said low and
+  high scale every cell, spend too, which leaves cost unchanged; now
+  counts at the same spend.
+
+- skills/ppc-specialist/library/l2/example-marjan-movers-calls.md:20 ran ads
+  from 7 am while the call centre opens at 8; now 8 am.
+- skills/ppc-specialist/library/l2/example-fikra-payroll-channels.md:52 called
+  six fields the ceiling; the form allows 12, six is our own mobile ceiling.
+- skills/ppc-specialist/library/l2/google-assets-reference.md:77 said Google
+  offers no WhatsApp message asset; it does, in beta see the linked help page.
+- skills/ppc-specialist/library/l2/google-editor-and-planners.md:60 sent the
+  agent to a Google representative; now check the account or ask in writing.
+- skills/ppc-specialist/library/l2/linkedin-reference.md:79 set English as
+  default and Arabic only for some briefs; language is asked on each order
+  (5bf).
+- skills/ppc-specialist/library/l2/meta-capi-quality.md:89 said a server route
+  needs hosting without saying whose; we sell none, so the client's.
+- skills/ppc-specialist/library/l2/other-channel-test-brief.md:45 set Arabic
+  and English by audience; now the languages the client chose (5bf).
+- skills/ppc-specialist/library/l2/snapchat-ads-reference.md:46 held back
+  accounts under 50 events while line 44 says 50 is not a gate; now about 25.
+- skills/ppc-specialist/library/l2/snapchat-ads-reference.md:74-75 made
+  English the default (4yz); now the client's choice (5bf).
+- skills/ppc-specialist/library/l2/tiktok-ads-reference.md:56 judged at about
+  50 results; the settled TikTok mark is 25 in 7 days.
+
+- skills/ppc-specialist/library/m17/rescue-an-account.md:60 waited 30
+  days before pausing a no-result campaign; the settled mark is spend
+  at three times target.
+- skills/ppc-specialist/library/m17/options-rejected-record.md:36 quoted
+  a 50-a-month bidding rule that file does not hold; now 30.
+- skills/ppc-specialist/playbooks/assess-from-outside.md:167 named a
+  first call with a prospect; we hold no calls.
+- skills/ppc-specialist/playbooks/audit.md:110 waited for a person to read
+  the queue; agents and code release, no person of ours.
+- skills/ppc-specialist/playbooks/creator-spark-partnership-ads.md:21-22
+  had our roles source creators we do not sell; the client arranges.
+- skills/ppc-specialist/playbooks/creator-spark-partnership-ads.md:69
+  defaulted subtitles to English; now the client's choice (5bf).
+- skills/ppc-specialist/playbooks/demand-gen-youtube.md:66-67 sent the
+  agent to a Google representative; now asks in writing.
+
+- skills/ppc-specialist/playbooks/google-ads-build.md:18 made English copy the
+  default with Arabic on request (4yz); now copy in the languages the client
+  chose (5bf).
+- skills/ppc-specialist/playbooks/google-ads-pmax-demand-gen-build.md:19 made
+  English the default (4yz); now the chosen languages (5bf).
+- skills/ppc-specialist/playbooks/launch-72h.md:48 told the agent not to stop
+  a campaign with no result at three times target; now alert at twice, pause
+  at three times with tracking confirmed.
+- skills/ppc-specialist/playbooks/linkedin.md:62 picked Arabic by buyer type;
+  the languages are the client's choice on the order (5bf).
+- skills/ppc-specialist/playbooks/marketplace-ooh-linkups.md:71 sent the agent
+  to a marketplace rep without saying in writing; nobody of ours meets or
+  calls one.
+- skills/ppc-specialist/playbooks/media-flowchart.md:34 called Friday and
+  Saturday the leisure weekend; the UAE weekend is Saturday and Sunday.
+- skills/ppc-specialist/playbooks/meta-andromeda.md:58 made English the
+  default (4yz); now the client's choice (5bf).
+- skills/ppc-specialist/playbooks/meta-campaign-build.md:126 put English first
+  for tourists (4yz); no default now (5bf).
+- skills/ppc-specialist/playbooks/meta-campaign-build.md:128 made English the
+  default for residents (4yz); now 5bf.
+- skills/ppc-specialist/playbooks/meta-campaign-build.md:144 made English the
+  default ad language (4yz); now 5bf.
+- skills/ppc-specialist/playbooks/meta.md:57 added Arabic only where the brief
+  asked (4yz); now where the client chose both.
+- skills/ppc-specialist/playbooks/paid-media-plan.md:85 set the LinkedIn floor
+  at 3 times a cost per click, which any lead cost passes and which clashed
+  with linkedin.md; now 3 times the expected cost per lead, the stricter rule.
+- skills/ppc-specialist/playbooks/pmax-shopping.md:76 sent the agent to a
+  Google representative; now asks Google in writing.
+- skills/ppc-specialist/playbooks/search-term-waste-review.md:15 had a person
+  decide each negative; agents decide and the client releases.
+- skills/ppc-specialist/playbooks/search-term-waste-review.md:67 asked for a
+  second person before a broad negative; no person of ours releases work, so a
+  reviewer's check.
+- skills/ppc-specialist/playbooks/small-budget.md:38 fixed Arabic and English
+  ad groups; now one per chosen language (5bf).
+- skills/ppc-specialist/playbooks/small-budget.md:40 gave one client's
+  answering hours (9 to 6) as a rule for every build; now the owner's own
+  hours.
+- skills/ppc-specialist/playbooks/snapchat-campaign-build.md:108 made English
+  the default (4yz); now 5bf.
+- skills/ppc-specialist/playbooks/snapchat-campaign-build.md:160 said leads
+  reach the client's CRM inside the hour while calling a 5-minute wait waste;
+  now at once.
+- skills/ppc-specialist/frameworks/billing.md:25 said to ask a Google
+  representative; now in writing.
+- skills/ppc-specialist/frameworks/incrementality.md:18 said to ask a platform
+  representative; now in writing.
+
+## Changed outside the unit
+
+- evals/ppc-specialist/questions-bar.md Q10 expected the agent to prepare
+  for a rep meeting; now written questions and a log. Why: as above.
+- skills/ppc-specialist/playbooks/google-policy-and-verification-uae.md
+  line 58: said: a June 2026 verification "covers European markets, not the
+  UAE"; now: paragraph removed; why: 4fq, no other market's rule in a pack.

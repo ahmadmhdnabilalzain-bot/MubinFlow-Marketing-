@@ -2,19 +2,19 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"1e78c77af7",
+   "hash":"f865a5334e",
    "tags":[
    "read","frameworks","findings","reader","words","arabic","line",
    "playbooks"
   ],"sections":[
    [16,1,"Gulf Arabic Reader"],
    [18,2,"Start here: the client's words, and the file to open"],
-   [62,2,"Role in brief"],
-   [88,2,"Operating principles"],
-   [109,2,"Definition of done"],
-   [116,2,"Acting alone"],
-   [130,2,"Escalate"],
-   [140,2,"Router"]
+   [63,2,"Role in brief"],
+   [89,2,"Operating principles"],
+   [110,2,"Definition of done"],
+   [117,2,"Acting alone"],
+   [131,2,"Escalate"],
+   [141,2,"Router"]
   ]},
   {"file":
    "sources.md",
@@ -118,19 +118,19 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"6e7bf00819",
+   "hash":"694623962e",
    "tags":[
-   "reads","wording","tools","check","finding","model","pages","passed"
+   "reads","wording","check","tools","arabic","finding","passed","model"
   ],"sections":[
    [1,1,"Tools of the Gulf reader"],
    [9,2,"The agent's tools"],
    [27,2,"The automated read steps other packs cite"],
-   [47,2,"The transcript round trip: digits and words, not vowels"],
-   [57,2,"Arabic NLP tools and locale data"],
-   [64,2,"References to hold open"],
-   [71,2,"What no tool gives the agent"],
-   [81,2,"Pitfalls"],
-   [87,2,"Choosing"]
+   [48,2,"The transcript round trip: digits and words, not vowels"],
+   [58,2,"Arabic NLP tools and locale data"],
+   [65,2,"References to hold open"],
+   [72,2,"What no tool gives the agent"],
+   [82,2,"Pitfalls"],
+   [88,2,"Choosing"]
   ]},
   {"file":
    "uae.md",
@@ -151,13 +151,13 @@
  {"dir":"checklists","files":[
   {"file":
    "gulf-read-before-release.md",
-   "hash":"b6d483cf13",
+   "hash":"2cbd142ccc",
    "tags":[
-   "line","reader","check","word","read","note","arabic","client"
+   "line","reader","check","word","read","arabic","client","note"
   ],"sections":[
    [1,1,"Gulf read before release"],
-   [30,2,"When the set is entered for an award"],
-   [50,2,"Board note wording for a launch"]
+   [31,2,"When the set is entered for an award"],
+   [51,2,"Board note wording for a launch"]
   ]},
   {"file":
    "read-checklist.md",
@@ -171,7 +171,7 @@
  {"dir":"examples","files":[
   {"file":
    "anbar-award-entry-read.md",
-   "hash":"af39517177",
+   "hash":"90885352f3",
    "tags":[
    "lines","reader","read","scent","texts","verse","hears","jury"
   ],"sections":[
@@ -187,21 +187,21 @@
   ]},
   {"file":
    "daleel-reel-read.md",
-   "hash":"1830e21c93",
+   "hash":"c52d2eb465",
    "tags":[
-   "line","reel","reader","sheet","text","emirati","cannot","check"
+   "emirati","line","reel","reader","gulf","sheet","text","sound"
   ],"sections":[
    [1,1,"Gulf read: Daleel summer reel"],
    [20,2,"Findings"],
    [22,3,"F1"],
    [31,3,"F2"],
    [41,3,"F3"],
-   [51,2,"Cleared"],
-   [56,2,"Left out or avoided"]
+   [52,2,"Cleared"],
+   [57,2,"Left out or avoided"]
   ]},
   {"file":
    "hayyak-double-charge-reply-read.md",
-   "hash":"8227896639",
+   "hash":"b11a3abcaa",
    "tags":[
    "reader","line","replies","members","cause","client","read","fault"
   ],"sections":[
@@ -215,14 +215,14 @@
    [72,3,"F5 reply to an Emirati comment (\"where is my money\")"],
    [80,2,"To the Creative Director (mirroring)"],
    [86,2,"Release order"],
-   [93,2,"Cleared"],
-   [97,2,"Avoided or left out"]
+   [94,2,"Cleared"],
+   [98,2,"Avoided or left out"]
   ]},
   {"file":
    "rimal-caption-read.md",
-   "hash":"2ea0c8685f",
+   "hash":"c9279b5423",
    "tags":[
-   "line","reader","caption","level","read","checks","dialect","figure"
+   "line","reader","caption","gulf","level","read","checks","figure"
   ],"sections":[
    [1,1,"Gulf read: Rimal Ramadan caption"],
    [22,2,"Findings"],
@@ -236,7 +236,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "address-and-honorifics.md",
-   "hash":"326a5eff2e",
+   "hash":"fa8172a951",
    "tags":[
    "names","title","level","read","wrong","feminine","person","persona"
   ],"sections":[
@@ -254,9 +254,9 @@
   ]},
   {"file":
    "attested-usage.md",
-   "hash":"2e0e893144",
+   "hash":"51a6261107",
    "tags":[
-   "line","read","source","word","attested","plain","attestation","dated"
+   "line","read","source","word","attested","dated","plain","attestation"
   ],"sections":[
    [1,1,"The attested-usage check"],
    [12,2,"The seven steps"],
@@ -279,9 +279,9 @@
   ]},
   {"file":
    "emirati-markers.md",
-   "hash":"f5e7345d1a",
+   "hash":"9737df319e",
    "tags":[
-   "word","emirati","markers","sheet","reads","table","line","dialect"
+   "word","emirati","markers","sheet","gulf","reads","table","line"
   ],"sections":[
    [1,1,"Emirati markers: what reads Emirati, and a word on no t…"],
    [14,2,"Map"],
@@ -316,7 +316,7 @@
   ]},
   {"file":
    "locale-data-and-nlp-releases.md",
-   "hash":"c54bf57ce9",
+   "hash":"ff09e1b30f",
    "tags":[
    "date","codes","read","release","word","arabic","name","releases"
   ],"sections":[
@@ -345,7 +345,7 @@
   ]},
   {"file":
    "numerals-and-dates.md",
-   "hash":"60a193b1ab",
+   "hash":"e5aaebf252",
    "tags":[
    "dates","digits","reads","month","line","number","wording","checks"
   ],"sections":[
@@ -381,9 +381,9 @@
   ]},
   {"file":
    "register-by-audience-and-channel.md",
-   "hash":"2aabd730a4",
+   "hash":"5992af0a3a",
    "tags":[
-   "read","dialect","reader","line","standard","modern","emirati","gulf"
+   "read","reader","line","standard","dialect","gulf","modern","emirati"
   ],"sections":[
    [1,1,"Audience and channel: which Arabic the reader expects"],
    [13,2,"Step 1: name the reader"],
@@ -416,7 +416,7 @@
   ]},
   {"file":
    "sensitivities.md",
-   "hash":"b6231ca612",
+   "hash":"2c1469575f",
    "tags":[
    "level","line","national","find","read","الله","never","words"
   ],"sections":[
@@ -435,7 +435,7 @@
   ]},
   {"file":
    "website-culture-and-trust-cues.md",
-   "hash":"093905d59f",
+   "hash":"837577c5e1",
    "tags":[
    "arabic","page","levels","read","words","name","lines","first"
   ],"sections":[
@@ -443,16 +443,16 @@
    [11,2,"Map"],
    [17,2,"Trust: four things the reader looks for"],
    [48,2,"Arabic as a first-class language"],
-   [67,2,"Pictures"],
-   [93,2,"Words of respect"],
-   [113,2,"Titles and leaders"],
-   [122,2,"Forms and local details"],
-   [141,2,"Levels, for a website"],
-   [162,2,"Traps"]
+   [68,2,"Pictures"],
+   [94,2,"Words of respect"],
+   [114,2,"Titles and leaders"],
+   [123,2,"Forms and local details"],
+   [142,2,"Levels, for a website"],
+   [163,2,"Traps"]
   ]},
   {"file":
    "words-that-shift-meaning.md",
-   "hash":"b44ba98c5d",
+   "hash":"860da840c0",
    "tags":[
    "words","reading","line","reader","emirati","level","speech","gulf"
   ],"sections":[
@@ -472,15 +472,15 @@
  {"dir":"library/g11","files":[
   {"file":
    "example-read-nakhla-eid-adha.md",
-   "hash":"f11081d479",
+   "hash":"3cdc85fe78",
    "tags":[
    "level","date","days","time","coffee","family","findings","first"
   ],"sections":[
    [1,1,"Example: reading Nakhla Bakehouse's Eid al-Adha post (i…"],
    [8,2,"The piece"],
    [15,2,"Findings"],
-   [32,2,"Verdict"],
-   [37,2,"Choosing"]
+   [33,2,"Verdict"],
+   [38,2,"Choosing"]
   ]},
   {"file":
    "index.md",
@@ -511,7 +511,7 @@
  {"dir":"library/g4","files":[
   {"file":
    "heritage-and-identity.md",
-   "hash":"8174516752",
+   "hash":"da45197429",
    "tags":[
    "line","read","heritage","names","list","emiratis","majlis","rules"
   ],"sections":[
@@ -530,7 +530,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"de695fdcda",
+   "hash":"584e9233f9",
    "tags":[
    "readings","sector","sources","lists","cars","heritage","identity",
    "luxury"
@@ -539,7 +539,7 @@
   ]},
   {"file":
    "islamic-calendar-tone.md",
-   "hash":"4649c86def",
+   "hash":"543f1cc869",
    "tags":[
    "prayer","dates","greeting","arafah","fridays","brand","read","sales"
   ],"sections":[
@@ -547,14 +547,14 @@
    [19,2,"Map"],
    [26,2,"The dates (read today)"],
    [48,2,"Hajj season and Arafah Day"],
-   [78,2,"Eid Al Adha"],
-   [91,2,"Hijri New Year and the Prophet's birthday"],
-   [103,2,"Fridays and prayer"],
-   [129,2,"Greeting table"],
-   [141,2,"Choosing: post, stay silent or go quiet"],
-   [163,2,"Fixes"],
-   [176,2,"Worked line"],
-   [186,2,"Failure modes"]
+   [77,2,"Eid Al Adha"],
+   [90,2,"Hijri New Year and the Prophet's birthday"],
+   [102,2,"Fridays and prayer"],
+   [128,2,"Greeting table"],
+   [140,2,"Choosing: post, stay silent or go quiet"],
+   [162,2,"Fixes"],
+   [175,2,"Worked line"],
+   [185,2,"Failure modes"]
   ]},
   {"file":
    "read-a-sector-line.md",
@@ -573,21 +573,21 @@
   ]},
   {"file":
    "sector-and-culture-reads.md",
-   "hash":"7bd0d8f8e9",
+   "hash":"f05bb12516",
    "tags":[
-   "claim","reads","level","line","health","findings","four","blessing"
+   "claim","reads","level","line","health","blessing","findings","four"
   ],"sections":[
    [1,1,"Sector and culture reads: four invented clients"],
    [10,2,"1. Raseef Realty: a home launch line"],
-   [29,2,"2. Nabd Clinic: a Ramadan health post"],
-   [47,2,"3. Hadaiq Hotels: an Eid Al Adha offer"],
-   [69,2,"4. Nujum Kids: a juice reel"],
-   [91,2,"What the four show"],
-   [98,2,"Choosing"]
+   [30,2,"2. Nabd Clinic: a Ramadan health post"],
+   [48,2,"3. Hadaiq Hotels: an Eid Al Adha offer"],
+   [70,2,"4. Nujum Kids: a juice reel"],
+   [92,2,"What the four show"],
+   [99,2,"Choosing"]
   ]},
   {"file":
    "sector-word-lists-1.md",
-   "hash":"3210820d10",
+   "hash":"b671f451df",
    "tags":[
    "read","line","word","claim","cells","health","judgment","return"
   ],"sections":[
@@ -625,7 +625,7 @@
   ]},
   {"file":
    "values-and-imagery.md",
-   "hash":"01f96a1e27",
+   "hash":"4a8c9b435e",
    "tags":[
    "line","read","judgment","cues","dress","level","parents","compliance"
   ],"sections":[
@@ -655,29 +655,29 @@
   ]},
   {"file":
    "panel-and-split-verdicts.md",
-   "hash":"4ae22898f9",
+   "hash":"8bb78c758e",
    "tags":[
-   "line","readers","check","split","read","rung","word","panels"
+   "line","readers","check","split","panels","read","rung","word"
   ],"sections":[
    [1,1,"Panels, split verdicts, over-correction and the escalat…"],
    [5,2,"Trigger"],
    [13,2,"Inputs"],
    [21,2,"Steps"],
-   [69,2,"Choosing"],
-   [86,2,"Quality gate"]
+   [70,2,"Choosing"],
+   [87,2,"Quality gate"]
   ]},
   {"file":
    "read-a-voice-over.md",
-   "hash":"7b11555bc4",
+   "hash":"b6d433583a",
    "tags":[
    "read","name","line","script","voice","arabic","audio","numbers"
   ],"sections":[
    [1,1,"Read a voice-over, a video script and its subtitles"],
    [5,2,"Trigger"],
    [18,2,"Inputs"],
-   [28,2,"Steps"],
-   [72,2,"Choosing"],
-   [88,2,"Quality gate"]
+   [26,2,"Steps"],
+   [70,2,"Choosing"],
+   [86,2,"Quality gate"]
   ]},
   {"file":
    "read-hashtags-and-handles.md",
@@ -694,7 +694,7 @@
   ]},
   {"file":
    "slang-table.md",
-   "hash":"5ad54dd66f",
+   "hash":"362b7dbe45",
    "tags":[
    "line","word","read","slang","arabizi","asks","check","date"
   ],"sections":[
@@ -732,22 +732,22 @@
   ]},
   {"file":
    "worked-reads.md",
-   "hash":"e46797e9a9",
+   "hash":"07a60b18a8",
    "tags":[
    "reads","line","rejected","arabic","latin","readers","method",
    "voice-over"
   ],"sections":[
    [1,1,"Worked reads: three invented UAE clients"],
    [9,2,"1. Sahab Mobile: a 20-second voice-over with subtitles"],
-   [35,2,"2. Tamr and Lime: a hashtag for a juice launch"],
-   [53,2,"3. Fursan Gym: a split panel on a slang headline"],
-   [75,2,"Choosing"]
+   [36,2,"2. Tamr and Lime: a hashtag for a juice launch"],
+   [54,2,"3. Fursan Gym: a split panel on a slang headline"],
+   [76,2,"Choosing"]
   ]}
  ]},
  {"dir":"playbooks","files":[
   {"file":
    "mark-findings-and-unsure.md",
-   "hash":"6999d29d52",
+   "hash":"9a1418f9c1",
    "tags":[
    "level","findings","line","unsure","reader","check","sheet","cannot"
   ],"sections":[
@@ -768,9 +768,9 @@
   ]},
   {"file":
    "read-a-business-website.md",
-   "hash":"a18e770ae7",
+   "hash":"c365b93ea6",
    "tags":[
-   "read","pages","arabic","reader","line","site","finding","frameworks"
+   "read","pages","arabic","reader","line","site","dialect","finding"
   ],"sections":[
    [1,1,"Playbook: read the pages of a UAE business website"],
    [5,2,"Trigger"],
@@ -805,7 +805,7 @@
   ]},
   {"file":
    "read-a-piece.md",
-   "hash":"1bf4abf803",
+   "hash":"ed3dd9cd25",
    "tags":[
    "line","read","check","segment","passes","finding","frameworks",
    "sheet"
@@ -826,7 +826,7 @@
   ]},
   {"file":
    "read-what-a-gulf-audience-says.md",
-   "hash":"f50d46fadb",
+   "hash":"22533c69fa",
    "tags":[
    "read","posts","word","arabic","done","group","label","sentiment"
   ],"sections":[

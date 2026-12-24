@@ -1,0 +1,130 @@
+{
+ "note": [
+   "The owner's noes that stand (LEDGER 5bc), one entry each: the block",
+   "and the attempt that was refused. A \"gap\" has no block yet and must",
+   "get one by its \"due\" date. A no he takes back leaves this list and",
+   "its block together (5bb)."
+ ],
+ "noes": [
+  {
+   "id": "4vz",
+   "no": "4vz",
+   "words": [
+    "We dont do 4k at the moment, 1080p and 720p (5ay)"
+   ],
+   "instead": [
+    "1080p or 720p"
+   ],
+   "block": {
+    "file": "packages/media-gen/src/route-guard.ts",
+    "fn": "clientWorkGuard"
+   },
+   "attempt": {
+    "file": "packages/media-gen/tests/film-sizes.test.ts",
+    "test": "no 4vz: refuses a 4K film"
+   }
+  },
+  {
+   "id": "5ai",
+   "no": "5ai",
+   "words": [
+    "animation at least 30 fps, at most 60; films 24"
+   ],
+   "instead": [
+    "the right rate"
+   ],
+   "block": {
+    "file": "tools/lib/frame-rate.mjs",
+    "fn": "judge"
+   },
+   "attempt": {
+    "file": "tools/frame-rate.test.mjs",
+    "test": "planted: animation at 24"
+   }
+  },
+  {
+   "id": "5at",
+   "no": "5at",
+   "words": [
+    "no paid shot while the preparation is missing"
+   ],
+   "instead": [
+    "prepare first"
+   ],
+   "block": {
+    "file": "tools/lib/social-genfilm-prepared.mjs",
+    "fn": "preparedGate"
+   },
+   "attempt": {
+    "file": "tools/social-genfilm-prepared.test.mjs",
+    "test": "refuses the film before any paid call"
+   }
+  },
+  {
+   "id": "5au",
+   "no": "5au",
+   "words": [
+    "no film watched for a summary"
+   ],
+   "instead": [
+    "every shot and aspect"
+   ],
+   "gap": [
+    "briefed to the film method unit"
+   ],
+   "due": "2026-12-28",
+   "blockToBe": "claude/w-film-method"
+  },
+  {
+   "id": "5aw",
+   "no": "5aw",
+   "words": [
+    "no paid film with a model whose guide record is incomplete"
+   ],
+   "instead": [
+    "full record"
+   ],
+   "gap": [
+    "briefed to the film method unit"
+   ],
+   "due": "2026-12-28",
+   "blockToBe": "claude/w-film-method"
+  },
+  {
+   "id": "4wf",
+   "no": "4wf",
+   "words": [
+    "clients cant select 4k"
+   ],
+   "instead": [
+    "1080p or 720p"
+   ],
+   "block": {
+    "file": "packages/media-gen/src/route-guard.ts",
+    "fn": "clientWorkGuard"
+   },
+   "attempt": {
+    "file": "packages/media-gen/tests/film-sizes.test.ts",
+    "test": "no 4wf: refuses a 4K still"
+   }
+  },
+  {
+   "id": "films-site-unapproved",
+   "no": "4xa",
+   "words": [
+    "no film paid for before its script is approved"
+   ],
+   "instead": [
+    "the script is shown and approved first"
+   ],
+   "block": {
+    "file": "tools/lib/website-motion-film.mjs",
+    "fn": "siteFilm"
+   },
+   "attempt": {
+    "file": "tools/website-motion-maker.test.mjs",
+    "test": "the film port asks the writer and uses the film road"
+   }
+  }
+ ]
+}

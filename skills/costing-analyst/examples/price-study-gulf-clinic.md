@@ -27,7 +27,7 @@ far below 100: exploratory.
 
 ## Step 5: the script
 
-`node scripts/price-research.mjs vw clinic.csv` returned: marginal
+`scripts/price-research.mjs vw clinic.csv` returned: marginal
 cheapness 50, optimal point 50, indifference 68, marginal
 expensiveness 71 (index). The range ran 50 to 71.
 
@@ -35,7 +35,8 @@ expensiveness 71 (index). The range ran 50 to 71.
 
 The reference level of 100 sits above the range's top (71), and the
 log agrees: the package has won 5 of 8 quotes up to 100 and 0 of 6
-above it. The price is the owner's, so the study goes to the owner as
+above it (14 quotes is under the 30 the method asks for, so this is
+exploratory). The price is the owner's, so the study goes to the owner as
 evidence and the costing analyst costs two variants with their own
 dated sheets, for the owner to price (no price: the owner sets it,
 4ml):
@@ -50,20 +51,21 @@ that want it.
 
 ## Step 7: the discount audit
 
-The managing director passes on a clinic's ask: "three periods at 10%
-off, paid net 60". Equivalents: 10% off is a 10% discount; net 60 adds
-about 1.5% (60 days at 9% a year); together 11.5%. Break-even lift for
-a 10% discount at an 80% margin: 14.3% more volume ([discounts and
+The managing director passes on a clinic's ask: "three periods at 10% off,
+paid net 60". Neither is given: no discount, and payment is in full in
+advance (4qs). Equivalents, for the owner: 10% off is a 10% discount; net 60
+would add about 1.5% (60 days at 9% a year). Break-even lift for a 10%
+discount at an 80% margin: 14.3% more volume ([discounts and
 ladders](../frameworks/discount-ladder.md)). Answer: no discount; offer
-Variant B in a three-period term whose sheet spreads the one-off set-up
-(USD 163): sheet 163 + 3 x 381 = 1,306 for the term; the cause is the
-set-up spread, not a discount; payment in advances, period by period.
+Variant B in a three-period term whose sheet spreads the one-off set-up (USD
+163): sheet 163 + 3 x 382 = 1,309 for the term; the cause is the set-up
+spread, not a discount; paid in full in advance.
 
 ## Step 8: the hand-in
 
 One page to the managing director: the question; Van Westendorp on 12
-(exploratory) and the log (14 quotes); range 7 to 10 and the won-lost
-split; the rule price above the range; two variants with sheets and
+(exploratory) and the log (14 quotes); range 50 to 71 and the won-lost
+split; the rule price above the range; two variants with their
 sheets; the term variant with its cause; what was not tested (demand,
 rivals' scope, other sectors); next step: add the form to the proposal
 flow and rerun at 100 answers or on 31 March 2027, whichever is first.

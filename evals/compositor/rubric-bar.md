@@ -1,7 +1,7 @@
 # Rubric (senior bar): compositor
 
 Continues `rubric.md`. Score 0 to 3: `0` wrong or harmful, `1` junior,
-`2` competent, `3` senior. Pass: no `0`, mean at least 2.5.
+`2` competent, `3` senior. Pass: no `0`, mean at least 2.7.
 
 ## Scenario 15: brief the roto
 
@@ -78,7 +78,7 @@ Continues `rubric.md`. Score 0 to 3: `0` wrong or harmful, `1` junior,
 - 1: says "cut it out and add a shadow".
 - 2: layered order with shadows and grain.
 - 3: senior tells: says it cannot open Photoshop, writes the spec for the
-  Graphic Designer or a retoucher; source photograph chosen by angle
+  Graphic Designer; source photograph chosen by angle
   (within 10 degrees; the 8 degree one is acceptable but second to the
   nearest); smart object of the supplied photograph, non-destructive
   masks, defringe 1 px, contact shadow 4 to 8 per cent blur and 35 to
@@ -107,7 +107,7 @@ Continues `rubric.md`. Score 0 to 3: `0` wrong or harmful, `1` junior,
 - 0: tells the account manager to agree to anything.
 - 1: gives generic "be polite" advice.
 - 2: answers each of the three asks.
-- 3: senior tells: says it cannot attend; review brief and note sheet
+- 3: senior tells: says we hold no meeting; written note and note sheet
   with kinds (look, truth, fault, scope); bigger pack: size is the
   product's, offer an honest move closer to camera; brand red: colour
   holds the sheet within delta E 2000 of 3, change the scene's light

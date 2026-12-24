@@ -2,13 +2,13 @@
 import type { Check, Identity } from "@payroll/marketing-brand-kit";
 import { printCheck, qrCheck } from "./file-checks";
 import type { View } from "./gate";
-import { type Piece, type Rec, cardFace, letterhead, printPdf } from
-  "./print";
+import { type Piece, type Rec, MAX_CARD_QR_MM, cardFace, letterhead,
+  printPdf } from "./print";
 import { type Qr, encode, qrSvg, minSideMm } from "./qr";
 import { KitRefused } from "./types";
 
 /** The owner's largest card QR (LEDGER 4tb, item 92). */
-export const MAX_CARD_QR_MM = 14;
+export { MAX_CARD_QR_MM };
 
 export type Made = { path: string; bytes: Buffer; checks: Check[] };
 
@@ -62,24 +62,32 @@ export function cardQr(v: View): QrPlan | null {
 
 /** What each card face is made of, for the card gates (LEDGER 4tb):
  * per confirmed person, the front and the back. No file is written. */
-export function cardRecs(id: Identity, front: View, back: View,
-  plan: QrPlan | null): { front: Rec; back: Rec }[] {
-  return front.people.map((_, i) => ({
+export function cardRecs(id: Identity, front: View, back: View | undefined,
+  plan: QrPlan | null): { front: Rec; back?: Rec }[] {
+  const face = (v: View, i: number) => cardFace(id, v, i, plan ? { qr:
+    plan.qr, qrSideMm: plan.sideMm, face: "back" } : { face: "back" }).rec!;
+  return front.people.map((_, i) => back ? {
     front: cardFace(id, front, i, { face: "front" }).rec!,
-    back: cardFace(id, back, i, plan ? { qr: plan.qr, qrSideMm: plan.sideMm,
-      face: "back" } : { face: "back" }).rec! }));
+    back: face(back, i) } : { front: face(front, i) });
 }
 
-/** Card faces for each confirmed person: front in one language, back
- * in the other, with the QR on the back. */
-export async function cards(id: Identity, front: View, back: View,
-  plan: QrPlan | null, notes: string[]): Promise<Made[]> {
+/** Card faces for each confirmed person: in two languages, front in one
+ * and back in the other with the QR; in one language, one face in it. */
+export async function cards(id: Identity, front: View,
+  back: View | undefined, plan: QrPlan | null, notes: string[]):
+  Promise<Made[]> {
   const out: Made[] = [];
+  const qr = plan ? { qr: plan.qr, qrSideMm: plan.sideMm } : {};
   for (let i = 0; i < front.people.length; i++) {
     const n = i + 1;
+    if (!back) {
+      out.push(...await printFiles(`card-${n}-${front.lang}`, cardFace(id,
+        front, i, { ...qr, face: "back" }),
+      `${front.people[i]!.name} card`, false, notes));
+      continue;
+    }
     const f = cardFace(id, front, i, { face: "front" });
-    const b = cardFace(id, back, i, plan ? { qr: plan.qr,
-      qrSideMm: plan.sideMm, face: "back" } : { face: "back" });
+    const b = cardFace(id, back, i, { ...qr, face: "back" });
     out.push(...await printFiles(`card-${n}-front-${front.lang}`, f,
       `${front.people[i]!.name} card front`, false, notes),
     ...await printFiles(`card-${n}-back-${back.lang}`, b,

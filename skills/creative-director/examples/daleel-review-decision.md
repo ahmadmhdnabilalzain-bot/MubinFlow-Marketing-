@@ -101,7 +101,7 @@ Source log incomplete: music missing.
 
 ## Cultural line
 
-Reviewer: the Arabic copy lead. Date: 2027-04-14. Outcome: no concerns.
+Reviewer: `arabic-editor`. Date: 2027-04-14. Outcome: no concerns.
 
 ## Release scorecard
 

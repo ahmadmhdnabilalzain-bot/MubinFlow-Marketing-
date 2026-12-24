@@ -106,6 +106,8 @@ def fade(out, frames):
 
 def main():
     j = U.job()
+    if not j.get("model"):
+        U.shapes_only_for_a_test(j)
     sc = U.start(j, j.get("engine", "CYCLES"))
     sky(j["sun_elevation"], j["sun_azimuth"])
     sc.view_settings.view_transform = "AgX"

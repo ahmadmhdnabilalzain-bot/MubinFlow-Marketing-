@@ -16,11 +16,10 @@ agree a face, a mouth, a voice and a body, or hold physics at speed
 The scene's beats from [design coverage](design-coverage.md), the
 script per language from `copy-deliverable`, the `arabic-brand-sheet`
 for Arabic lines, consent for any real face or voice, and the
-`generation-specialist` files on speech: [speech to
-camera](../../generation-specialist/playbooks/speech-to-camera.md),
-the playbook `talking-head-lip-sync`,
-[AI characters across
-shots](../../generation-specialist/playbooks/ai-characters-across-shots.md).
+`generation-specialist` files on speech: speech to
+camera (`../../generation-specialist/playbooks/speech-to-camera.md`),
+AI characters across
+shots (`../../generation-specialist/playbooks/ai-characters-across-shots.md`).
 
 ## Dialogue: steps
 
@@ -44,16 +43,16 @@ shots](../../generation-specialist/playbooks/ai-characters-across-shots.md).
    - **Master (two-shot, wide or medium wide)**: both people and the
      place; the geography reference. 1 row.
    - **Over-the-shoulder pair**: A over B, B over A, same lens, same
-     height, same side of the line [S-p2-1]. 2 rows.
+     height, same side of the line [S-p1-10]. 2 rows.
    - **Singles**: a medium close on each speaker, 85 mm equivalent or
-     longer for flattering depth ([camera and lens
-     language](../frameworks/camera-and-lens-language.md)). 2 rows.
+     longer for flattering depth (camera and lens
+     language (`../frameworks/camera-and-lens-language.md`)). 2 rows.
    - **Insert**: the object or hand the talk is about. 1 row.
    - **Reaction**: the listener's face, 1 to 2 seconds, on a pause.
    Done when every line is on screen in one row and the listener is seen
    at least once in each exchange.
 4. Cover the line of action. The two people define an axis; the camera
-   stays on one side [S-p2-1]. Eyelines match: A looks screen-right at B,
+   stays on one side [S-p1-10]. Eyelines match: A looks screen-right at B,
    so B looks screen-left at A, and each single has look-space (more room
    in front of the face than behind) [judgment]. Done when each row
    states the side of the line and the look direction.
@@ -68,7 +67,7 @@ shots](../../generation-specialist/playbooks/ai-characters-across-shots.md).
    Done when each line names its voice, language and track.
 7. Run the risk screen from [design coverage](design-coverage.md) on each
    row. A close face with speech scores at least 3: change the shape
-   (step 2), film it, or accept a longer attempt budget per
+   (step 2), film it, or plan both attempts with a named fallback per
    [takes and attempt budget](../frameworks/takes-and-attempt-budget.md).
 
 ## Action: steps
@@ -79,15 +78,16 @@ shots](../../generation-specialist/playbooks/ai-characters-across-shots.md).
    [judgment].
 2. Fix screen direction before the first shot. A mover leaving frame
    right enters the next shot from frame left, and the line is set by the
-   mover's path [S-p2-1]. Done when every shot row has an exit side and
+   mover's path [S-p1-10]. Done when every shot row has an exit side and
    an entry side.
 3. Choose the route:
    - Slow, continuous, one mover, medium or long: generate.
    - Fast limbs, jumps, splashes, a whip pan: smear in every model family
      tested in practice [judgment]. Plan the speed in the edit: a cut on
      action, a speed ramp, a match cut, and generate the calm beats on
-     either side ([camera and motion
-     words](../../generation-specialist/frameworks/camera-and-motion-words.md)).
+     either side (camera and motion
+     words:
+     `../../generation-specialist/frameworks/camera-and-motion-words.md`).
    - A stunt, a crowd contact or a vehicle at speed: film or composite;
      never a model.
 4. Put the camera where it helps the cut: a low angle adds power to a
@@ -100,9 +100,10 @@ shots](../../generation-specialist/playbooks/ai-characters-across-shots.md).
 ## Decision points
 
 - **Dialogue in Arabic and English:** plan each language as its own
-  track and its own lip-sync pass; one clip does not serve both
-  (`generation-specialist`, `talking-head-lip-sync`).
-  The lengths differ, so give the longer language the shot length.
+  track and its own speaking shot: Muse Video 2 or Happy Wan make the
+  mouth with the recorded voice, or the voice is off screen; no lip-sync
+  tool moves a mouth on a finished clip. The lengths differ, so give the
+  longer language the shot length.
 - **A real person speaks:** their own recording beats any generated mouth;
   generation is for an invented speaker or a short extension the person
   agreed to. Consent is a rights row in the plan.
@@ -129,7 +130,7 @@ route and the action rows.
 ## Failure modes
 
 - A reversed eyeline: both people look screen-right. Cure: flip one single
-  and re-check the side of the line [S-p2-1].
+  and re-check the side of the line [S-p1-10].
 - A different voice per shot. Cure: one track per line, laid after the cut.
 - Cutting on every line: the scene feels like a metronome. Cure: hold the
   speaker through short interjections and use the listener's reaction on
@@ -140,8 +141,8 @@ route and the action rows.
 ## Worked mini-example: Sahaab Skin Clinic, a consultation
 
 A 20-second scene: the doctor and a patient, two lines each. Shape:
-two-person exchange, but no clinical claim is spoken (the regulator
-approves outcomes elsewhere). Rows: master (3 s, wide, both seated, the
+two-person exchange, and no clinical claim is spoken (health claims
+need the health authority's approval). Rows: master (3 s, wide, both seated, the
 doctor screen-left); over-the-shoulder pair (2 rows); a close insert of
 the tablet (hand-free, 2 s). Singles are dropped: two lines each need
 no more. The doctor's voice is a consented recording laid over the

@@ -3,11 +3,11 @@
 Client: Qasr Al Bahr Seafood, a new restaurant in Ras Al Khaimah. The
 brief: kick-off Monday 26 April 2027, campaign window opens Thursday
 13 May 2027. The hero film needs 12 working days before its first
-preview. The creative lead is on leave Monday 3 and Tuesday 4 May.
+preview. The client's approver is away Monday 3 and Tuesday 4 May.
 
 ## Step 1: back-plan and compare
 
-`node scripts/back-plan.mjs --due 2027-05-13 --days 12 --holidays
+`scripts/back-plan.mjs --due 2027-05-13 --days 12 --holidays
 2027-05-03,2027-05-04 --brief-start 2027-04-26` gives: preview send
 date Thursday 6 May; latest start Friday 16 April. The brief starts
 Monday 26 April: ten days after the latest start (six working days).

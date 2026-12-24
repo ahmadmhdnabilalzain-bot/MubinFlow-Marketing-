@@ -72,7 +72,7 @@ none is committed.
 ## Worked mini-example
 
 Rimal Roastery (fictional): the Latin name is set in a licensed
-geometric sans, adjusted by merging the two Ls into one stroke. The
+geometric sans, adjusted so that the dot of the i is one grain. The
 Arabic is shaped by `outlineText` and kept as a joined word; its
 stroke width is matched to the Latin stem in the Arabic and Latin
 matching step.

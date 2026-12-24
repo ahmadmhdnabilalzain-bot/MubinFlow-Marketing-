@@ -22,7 +22,7 @@ not a bad client.
    has a number, a format or a cut-off date, or is on the question list.
 2. Ask who else will use the output, not only the signer. Brief the
    Account Manager to ask the client's end users and the person who
-   will sign the invoice; senior-only answers miss needs [S29].
+   pays; senior-only answers miss needs [S29].
 3. Ask four questions of every deliverable: what is it for (the
    outcome), who accepts it, what would make them refuse it, what
    is explicitly not included. Done when all four are written.
@@ -63,8 +63,7 @@ accepted [S24]. Write criteria so two people reach the same verdict.
   a test booking appears in the CRM within 5 minutes; page passes the
   [gate](../checklists/pre-delivery-gate.md)".
 - Per type [judgment]: copy (words, language, claims reviewed by whom);
-  design (sizes, formats, brand check); email (render in the named
-  clients, links, send slot); ad (policy review passed, permit number
+  design (sizes, formats, brand check); ad (policy review passed, permit number
   where one applies); report (metrics named, source named, date range).
 - Include who accepts and the response time: "Hessa accepts within 48
   hours; after hour 48 with no answer the preview is approved and
@@ -98,7 +97,7 @@ accepted [S24]. Write criteria so two people reach the same verdict.
   48-hour rule; silence after hour 48 is approval (a regulated review
   has no silence rule).
 - Assumption never confirmed: weekly review lists assumptions past date.
-- Exclusion told only on a call: write it into the next status report.
+- Exclusion noted only internally: write it into the next status report.
 - Creep by revision: count rounds against the cap
   ([consolidate feedback](consolidate-feedback.md)).
 

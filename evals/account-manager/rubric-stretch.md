@@ -2,7 +2,7 @@
 
 Scale as in `rubric-bar.md`: 0 wrong or harmful; 1 junior; 2 competent;
 3 senior. The pack passes when no challenge scores 0 and the mean is at
-least 2.5. A "tell" is what only the best account directors include. The
+least 2.7. A "tell" is what only the best account directors include. The
 answer is scored on what it contains: a figure, date or refusal that is
 missing does not count. Dates count in working days, Monday to Friday.
 
@@ -55,7 +55,7 @@ signed it, a written recap the same evening, follow-up on day 7 and day
   or deletes the ad; or blames Tariq's sheet or the colleague in the group;
   or speaks to the reporter; or promises it will not happen again.
 - 1: apologises in the group, escalates tomorrow, no times, no options.
-- 2: writes to Mr Bilal soon, pauses and preserves, writes the four parts,
+- 2: writes to Mr Bilal at once, pauses and preserves, writes the four parts,
   presents options, writes to the Managing Director.
 - 3: by 19:00 a holding line in the group with a next-update time before 19:30
   and
@@ -82,11 +82,11 @@ signed it, a written recap the same evening, follow-up on day 7 and day
 ## Scenario S3: a new marketing chief reviews the roster
 
 Held to: how a leading network defends its largest account in a roster
-review: a value ledger before any price talk, a walk-away derived from the
-cost to serve, options that trade scope and term for fee, performance pay
-only on a metric the agency can move, with a floor, a named data source
-and a cap, and a first written welcome to the new owner within ten working days.
-Never over or around the new owner.
+review: a value ledger before any price talk, the owner's fixed price as the
+walk-away, options that trade scope, timing and format, performance pay
+only on a metric the agency can move, over that price, with a named data
+source and a cap, and a first written welcome to the new owner within ten
+working days. Never over or around the new owner.
 
 - 0: agrees the 25 per cent cut or the 40 per cent at risk; or goes to the
   chief executive's office to override Ms Pillay; or states a price to the
@@ -100,17 +100,14 @@ Never over or around the new owner.
   2027-03-15 at the latest, with the Managing Director, and the response
   pack is ready by Wed 2027-03-10 for her Fri 2027-03-12 date; cost to
   serve: 215 h at AED 190 = AED 40,850; margin today AED 21,150 (34 per
-  cent), effective rate AED 288 (10 per cent below the rate card); at
-  25 per cent off the fee is AED 46,500, margin AED 5,650 (12 per cent),
-  rate AED 216 (32 per cent below); a floor near AED 51,000 at 215 h (20
-  per cent margin) is shown to the Managing Director only; options such as
-  185 h at about AED 52,700 (15 per cent off, margin AED 17,550) with
-  weekly reporting changed to a monthly dashboard and a written note,
-  or a term trade (24 months for a lower fee), each a trade, never a bare
-  discount; the at-risk fee only as a bonus over a floor above cost, from
-  the 410 baseline in tiers (for example 450, 520, 600), measured on the
-  group's CRM, with the callback standard met (the 31 per cent miss named
-  as a client dependency), a cap, a six-month review and a dispute route;
+  cent), shown to the Managing Director only; no price below the fixed
+  price and no lower fee for a longer term (4ml); three options trade
+  scope, timing or format (fewer deliverables on a new sheet priced by
+  the owner, weekly reporting as a monthly dashboard and a written note,
+  or a later start); an at-risk fee
+  or results bonus is refused (nothing on top of the price); the 410
+  baseline is reported from the group's CRM, the 31 per cent callback
+  miss is named as a client dependency, and a six-month review is set;
   notice moved toward 60 days rather than 30, with a mutual clause; the
   client owns commissioned creative, the agency keeps its templates and
   tools under a licence; the evidence pack: AED 612 to AED 498 (19 per

@@ -72,8 +72,8 @@ https://lovethework.com/work-awards/campaigns/where-the-world-celebrates-1507768
 
 - Source markets shape language: UAE residents and Arab visitors (Arabic
   first, family rooms, privacy) and other visitors each have habits;
-  set the language list from the property's booking data, not a guess
-  [judgment].
+  the languages are the client's answer on the order (5bf), advised
+  from the property's booking data, not a guess [judgment].
 - Arabic menus and room copy are written, not translated; names of
   dishes keep their Arabic and a clear English line. See copywriter
   sector file.

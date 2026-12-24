@@ -31,8 +31,10 @@ answer carries `act`, `call` (the number of this call) and
 | `preview` | none | copy `dist/` under a new preview id |
 
 A starter: `from` is like `web-developer/templates/micro-starter`.
-Starters that build objects from shapes are refused by name: an object
-is a generated picture or film, or a supplied model.
+Every starter passes the build's look check as seeded, except our
+stand-in model (`cap-physics-starter`, `spatial-starter`): put a
+supplied model in its place or remove it. An object is a generated
+picture or film, or a supplied model, never built from shapes.
 All of it fits or none is copied (a file up to 8 MB, 20 MB in all).
 
 ## What a workspace holds

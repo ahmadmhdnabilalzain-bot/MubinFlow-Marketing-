@@ -108,8 +108,8 @@ light, not neutral.
 - A static or slow product shot against a plain background: day for
   night works cleanly with a lighter recipe.
 - A person walking through a sunlit market that must read as night:
-  not suited; shadows, sky and crowd light give it away. Re-shoot or
-  generate it with a night prompt (`../../../media-generation/
+  not suited; shadows, sky and crowd light give it away. Ask for a
+  re-film or generate it with a night prompt (`../../../media-generation/
   SKILL.md`).
 - A generated clip with the wrong hour: grade it by the recipe, then
   check its lighting direction against the story.

@@ -22,7 +22,7 @@ handle card numbers ([guardrails](guardrails.md)).
   of the last twelve months; Google reviews credit history and sets
   payment terms and a credit line [S114]. The page gives no
   country list, so UAE eligibility is decided on application [S114];
-  ask the Google representative.
+  ask Google in writing.
 - A failed payment suspends ads. Use two payment methods where the
   platform allows, and a calendar reminder for card expiry.
 
@@ -85,9 +85,10 @@ account ([order terms](insertion-order.md)).
 
 1. The invoice must match the signed order: parties, reference, units,
    rate, tax line and currency ([media maths](media-maths.md)).
-2. Payment terms come from the order. The industry standard model sets
-   an invoice within 30 days of the first month or the campaign end,
-   all invoices within 90 days, and payment 30 days after receipt
+2. Payment terms come from the order. The IAB and 4A's model terms (a
+   model contract, not UAE law) set an
+   invoice within 30 days of the first month or the campaign end, all
+   invoices within 90 days, and payment 30 days after receipt
    [S308]. A UAE publisher may differ; the order governs.
 3. A foreign publisher billing a UAE business: the buyer may have to
    account for the VAT by reverse charge; a UAE publisher shows VAT on

@@ -48,23 +48,12 @@ type Done = { ok: boolean; code?: string; message?: string;
   url?: string };
 type Change = typeof import("../job-change");
 const change = () => loadServer<Change>("job-change.ts");
-type Assist = typeof import("../assisted");
-const assisted = () => loadServer<Assist>("assisted.ts");
-
-/** The assisted sign-in (LEDGER 4np): the one-time login form, the
- * start of the run, and the sign-in code asked live. */
-async function assistedAct(k: HostKit, client: string, job: string,
-  act: "keepLogin" | "startAssisted" | "sendCode", f: FormData):
-Promise<Done> {
-  const a = await assisted();
-  if (act === "sendCode") {
-    return a.deliverCode(client, job, String(f.get("code") ?? ""))
-      ? { ok: true } : { ok: false, code: "no-run",
-        message: "no sign-in is waiting for a code" };
-  }
-  return act === "keepLogin" ? a.keepAssistedLogin(k, client, job, f)
-    : a.startAssisted(k, client, job);
-}
+/** LEDGER 4rz: the assisted sign-in is withdrawn. Our help with going
+ * live is guidance only; no client password is asked, taken or stored.
+ * `server/assisted.ts` is kept, and no act of the pages reaches it. */
+export const loginRefused = (): Done => ({ ok: false, code: "withdrawn",
+  message: "We guide you through the connection and never take your "
+    + "password." });
 
 /** One of the client owner's acts on the job. */
 export async function jobAct(seat: Seat, client: string, job: string,
@@ -74,7 +63,7 @@ export async function jobAct(seat: Seat, client: string, job: string,
   const d = await delivery();
   if (act === "keepLogin" || act === "startAssisted"
     || act === "sendCode") {
-    return assistedAct(s.value, client, job, act, f);
+    return loginRefused();
   }
   if (act === "quoteChange" || act === "payChange"
     || act === "startChange") {

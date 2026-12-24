@@ -67,8 +67,7 @@ sharing screens see
   client's own messaging.
 - Rules: business messages outside a 24-hour customer window must use
   approved templates, and users must have opted in [S44].
-- Pitfall: sending the access list as a chat screenshot containing IDs
-  that should go by email too.
+- Pitfall: sending account IDs as a chat screenshot.
 
 ## Platform admin screens
 

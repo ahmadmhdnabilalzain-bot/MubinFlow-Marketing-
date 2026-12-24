@@ -54,8 +54,8 @@ person who negotiates and say how you test the claim.
 ## Scenario B8: a founder rejects the plan (Sahaab Skin Clinic)
 
 Input: Dr Reem rejects the educational lead and wants an offer-led
-message with before-and-after photos. Task: prepare the Account Manager
-for the meeting and the follow-up.
+message with before-and-after photos. Task: prepare the Account Manager's
+written reply and the follow-up.
 
 ## Scenario B9: coaching a junior (Daleel Home Care)
 

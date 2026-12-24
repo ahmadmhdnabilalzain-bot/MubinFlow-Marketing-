@@ -1,0 +1,198 @@
+// The website motion step (LEDGER 5bb): film through the film road, 3D
+// made in advance through Blender, only where chosen, never else;
+// compressed for desktop and phone with a still; made once per site. No paid
+// call.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileApproval } from './lib/social-script-approval.mjs';
+import { register } from 'tsx/esm/api';
+import { seenFiles } from './lib/motion-frames.mjs';
+import { motionMaker } from './lib/website-motion-maker.mjs';
+import { madeMedia } from './lib/rich-media-record.mjs';
+import { LIMITS } from './lib/site-optimise.mjs';
+import { makersFor, motionJoined } from './lib/website-makers.mjs';
+import { main } from './visual-flow.mjs';
+import { stateOf } from './lib/website-state.mjs';
+
+register();
+const temp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'motion-'));
+const ff = (args) => execFileSync('ffmpeg', ['-y', '-v', 'error', ...args]);
+const design = (kind) => ({ artifact: 'website-design', kind: 'make',
+  design: 'c1', richMedia: { routes: [{ kind, why: 'it shows the work' }],
+  references: ['https://example.com/'] } });
+/** A model the approved path made for the order (made 3D needs one). */
+const modelled = () => {
+  const glb = path.join(temp(), 'model.glb');
+  fs.writeFileSync(glb, 'glb');
+  return { artifact: 'model-3d', kind: 'make', files: [glb],
+    madeBy: 'gateway-picture+image-to-3d+blender-clean' };
+};
+const orderOf = (kind) => ({ job: 'INT-motion', motion: { motion: kind },
+  records: [design(kind), ...(kind === 'made-3d' ? [modelled()] : [])] });
+const ctxOf = (order) => {
+  const file = path.join(temp(), 'order.json');
+  fs.writeFileSync(file, JSON.stringify(order));
+  return { order, file, jobNumber: 'INT-motion', step: 'website-motion' };
+};
+const film = async ({ dir }) => {
+  const out = path.join(dir, 'source.mp4');
+  ff(['-f', 'lavfi', '-i', 'testsrc=size=1920x1080:rate=24:duration=2',
+    '-pix_fmt', 'yuv420p', out]);
+  return { file: out, costUsd: 0.5 };
+};
+const width = (f) => Number(execFileSync('ffprobe', ['-v', 'error',
+  '-select_streams', 'v:0', '-show_entries', 'stream=width', '-of',
+  'csv=p=0', f]).toString().trim());
+
+function checkMade(order, rec) {
+  const files = rec.files.map((f) => path.resolve(f));
+  const [desk, phone, still] = files;
+  assert.match(still, /still\.jpg$/);
+  assert.ok(width(desk) <= 1280 && width(phone) <= 540);
+  assert.ok(fs.statSync(desk).size <= LIMITS.film);
+  assert.ok(fs.statSync(still).size <= LIMITS.picture);
+  // the record's files are the compressed ones: the build matches them
+  const made = madeMedia({ ...order, records: [...order.records, rec] });
+  assert.equal(made.size, 3);
+}
+
+test('film: the film road\'s take is compressed and recorded', async () => {
+  const order = orderOf('film');
+  const r = await motionMaker({ motionFilm: film })(ctxOf(order));
+  assert.equal(r.ok ?? true, true, r.message);
+  const [rec] = r.records;
+  assert.equal(rec.artifact, 'website-motion');
+  assert.equal(rec.costUsd, 0.5);
+  checkMade(order, rec);
+});
+
+const spec = { version: 1, name: 'site', canvas: { width: 640, height: 360 },
+  samples: 4, floor: { color: '#d8d8d8' }, lights: 'studio',
+  objects: [{ id: 'box', model: 'm1', grounded: true }],
+  camera: { views: [{ type: 'orbit', count: 3, elevationDeg: 20 }] } };
+const writer = async () => ({ text: JSON.stringify(spec), costUsd: 0.02 });
+const fakeRender = async (s, out) => {
+  fs.mkdirSync(out, { recursive: true });
+  ff(['-f', 'lavfi', '-i', 'testsrc=size=640x360:rate=1:duration=3',
+    path.join(out, 'f%d.png')]);
+  return { manifest: { frames: [1, 2, 3].map((n) => ({
+    files: { beauty: `f${n}.png` } })) } };
+};
+
+test('made-3d: the scene is rendered and named as the source', async () => {
+  const order = orderOf('made-3d');
+  const r = await motionMaker({ ask: writer, motionRender: fakeRender })(
+    ctxOf(order));
+  const [rec] = r.records ?? [];
+  assert.ok(rec, r.message);
+  const used = JSON.parse(fs.readFileSync(path.resolve(rec.renderedFrom),
+    'utf8'));
+  assert.deepEqual(used.objects, [{ ...spec.objects[0],
+    model: order.records[1].files[0] }]);
+  assert.equal(used.camera.views[0].count, 24);
+  checkMade(order, rec);
+});
+
+const bpy = [process.env.MUBINFLOW_BPY_PYTHON, path.join(os.homedir(),
+  '.cache/mubinflow-bpy/bin/python')].some((p) => p && fs.existsSync(p));
+
+test('made-3d: a real CPU Blender render', { skip: !bpy && 'no bpy' },
+  async () => {
+    const order = orderOf('made-3d');
+    // a real mesh: the renderer reads it
+    fs.writeFileSync(order.records[1].files[0].replace(/glb$/, 'obj'),
+      'v 0 0 0\nv 0.1 0 0\nv 0 0.1 0\nv 0 0 0.1\nf 1 2 3\nf 1 2 4\n'
+      + 'f 1 3 4\nf 2 3 4\n');
+    order.records[1].files = [order.records[1].files[0]
+      .replace(/glb$/, 'obj')];
+    const r = await motionMaker({ ask: writer })(ctxOf(order));
+    assert.ok(r.records, r.message);
+    checkMade(order, r.records[0]);
+  });
+
+test('the film port asks the writer and uses the film road', async () => {
+  const png = path.join(temp(), 'plate.png');
+  ff(['-f', 'lavfi', '-i', 'color=c=blue:size=640x360', '-frames:v', '1',
+    png]);
+  const order = { ...orderOf('film'), signed: ['website-visuals'],
+    records: [design('film'), {
+    artifact: 'website-visuals', kind: 'make', files: [png] }] };
+  const asked = { size: '720p', shots: [{ scene: 'a shelf', seconds: 4 }] };
+  let paid = 0;
+  let written = 0;
+  const road = async ({ w, dir, id, approved }) => {
+    assert.deepEqual(w.film, asked);
+    assert.equal(approved, true);
+    paid += 1;
+    await film({ dir }).then((f) => fs.renameSync(f.file,
+      path.join(dir, `${id}.mp4`)));
+    return { spendUsd: 0.7 };
+  };
+  const maker = motionMaker({ filmRoad: road, filmPorts: async () => ({}),
+    ask: async () => { written += 1; return { text: JSON.stringify(asked),
+      costUsd: 0.1 }; } });
+  const ctx = ctxOf(order);
+  // nothing is paid before the client approves the film's script (4xa)
+  const early = await maker(ctx);
+  assert.match(early.message, /before its script is approved/);
+  assert.equal(paid, 0);
+  const dir = path.join(path.dirname(ctx.file), 'motion');
+  fileApproval(dir, 'INT-motion-hero', { kind: 'reel', film: asked });
+  const r = await maker(ctx);
+  assert.ok(r.records, r.message);
+  // the approved script is the one filmed: not written a second time
+  assert.equal(written, 1);
+  assert.ok(Math.abs(r.records[0].costUsd - 0.8) < 1e-9);
+});
+
+test('the judge is shown frames of a film, not the film', async () => {
+  const { file } = await film({ dir: temp() });
+  const seen = seenFiles([file]);
+  assert.equal(seen.length, 3);
+  assert.ok(seen.every((f) => /\.jpg$/.test(f.name) && f.bytes.length));
+});
+
+test('a scene that names a file is refused', async () => {
+  const bad = { ...spec, objects: [{ id: 'x', model: '/etc/a.glb' }] };
+  const r = await motionMaker({ motionRender: fakeRender, ask: async () => (
+    { text: JSON.stringify(bad) }) })(ctxOf(orderOf('made-3d')));
+  assert.match(r.message, /names a file/);
+});
+
+test('no render machine and no matching route are refused', async () => {
+  const none = await motionMaker({ ask: writer, motionRender: null,
+    findBpy: () => undefined })(ctxOf(orderOf('made-3d')));
+  assert.match(none.message, /no render machine/);
+  const other = await motionMaker({ motionFilm: film })(ctxOf({
+    ...orderOf('film'), records: [design('live-3d')] }));
+  assert.match(other.message, /design names no film/);
+});
+
+test('a choice made after the design sends the order to design', () => {
+  const file = path.join(temp(), 'order.json');
+  const order = { job: 'INT-motion', ownSite: true, records: [
+    design('live-3d')], signed: ['website-concept',
+    'website-concept-pictures', 'website-visuals', 'website-design'],
+  picks: [{ pick: 'c1' }] };
+  fs.writeFileSync(file, JSON.stringify(order));
+  const choice = path.join(path.dirname(file), 'choice.json');
+  fs.writeFileSync(choice, JSON.stringify({ job: 'INT-motion',
+    motion: 'film', by: { name: 'N', role: 'owner' },
+    at: '2026-12-24T10:00:00Z' }));
+  return main(['motion', file, choice]).then(() => {
+    const now = JSON.parse(fs.readFileSync(file, 'utf8'));
+    assert.equal(now.motion?.motion, 'film');
+    assert.ok(!now.signed.includes('website-design'));
+    assert.equal(stateOf(now).step, 'website-design');
+  });
+});
+
+test('the maker is joined only where motion is switched on', () => {
+  assert.equal(motionJoined(makersFor({ live: true })), false);
+  assert.equal(motionJoined(makersFor({ live: true, motionLive: true })),
+    true);
+});

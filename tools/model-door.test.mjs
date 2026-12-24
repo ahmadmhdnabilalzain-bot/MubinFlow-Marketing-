@@ -18,7 +18,7 @@ import { fileProblems, scan } from "./lib/door-scan.mjs";
 import { gatedCommand, readUsageRaw, withUsage, writeCap } from
   "./lib/usage.mjs";
 
-process.env.MF_USAGE_SERVICE ??= "website";
+process.env.MF_USAGE_SERVICE ??= 'seo-geo';
 const roster = fs.readdirSync(path.join(REPO, "agents"));
 
 /** A copy of the door's inputs, so a fault can be planted in it. */
@@ -203,7 +203,9 @@ test("a clean output passes the judge for its rules", async () => {
 
 test("an HTTP model call carries the door's text in its system part",
   async () => {
-    const j = job("creative-director");
+    // a website call: its order is named as a command line names it
+    await import("./lib/order-testkit.mjs");
+    const j = job("creative-director", "website");
     const real = globalThis.fetch;
     let sent;
     globalThis.fetch = async (u, init) => {

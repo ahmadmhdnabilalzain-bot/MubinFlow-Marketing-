@@ -99,8 +99,8 @@ File: playbooks/client-in-the-room.md
 ### Q12
 Can the agent attend a client review?
 
-Expected: no; the Creative Director or account manager attends; the agent
-writes the review brief, note sheet and answer script and acts on notes.
+Expected: no; we hold no meeting or live review. Notes come written in the
+app; the agent answers in writing and acts on them.
 
 File: playbooks/client-in-the-room.md
 

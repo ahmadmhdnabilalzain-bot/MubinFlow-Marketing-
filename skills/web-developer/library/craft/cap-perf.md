@@ -37,12 +37,12 @@ load nothing heavy before the first paint), not their code.
 
 ## Measured (lab, not field)
 
-Chromium with CPU 4x and Slow 4G (1.6 Mbps, 150 ms), phone viewport
-390x844 at DPR 2.625, SwiftShader GL (software, not a real GPU), build
-served with brotli [S39443].
-Check your own page the same way with `site_check` (eight widths) and
-`web_capture`. Blocking time is the load phase only: first paint to
-the first live frame.
+Chromium with CPU 4x and Slow 4G (1.6 Mbps, 150 ms), phone viewport 390x844 at
+DPR 2.625, SwiftShader GL (software, not a real GPU), build served with brotli
+[S39443]. Check your own page the same way with `site_check` (every width of the
+list: 320, 390, 768, 1024, 1440, 1920 px and a phone held sideways) and
+`web_capture`. Blocking time is the load phase only: first paint to the first
+live frame.
 
 | Page | Blocking time before | After, three runs |
 |---|---|---|
@@ -151,8 +151,10 @@ time: a lost context cannot be reused.
   change. [judgment]
 - Do not scale a bitmap on every frame: scale with CSS transforms
   where you can, and draw layers to separate canvases. [S45513]
-- Move heavy 2D drawing to an `OffscreenCanvas` in a worker when the
-  main thread is busy; a context can be handed over once. [S812][S813]
+- On a client site outside our builder (which refuses 2D canvas code,
+  5ad), move heavy 2D drawing to an `OffscreenCanvas` in a worker when
+  the main thread is busy; a context can be handed over once.
+  [S812][S813]
 - Pause the loop when the canvas is off screen (`IntersectionObserver`)
   or the tab is hidden; start it again on return. Cleanup: stop the
   loop, disconnect observers, remove listeners, dispose resources.

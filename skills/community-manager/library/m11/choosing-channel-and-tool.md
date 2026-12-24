@@ -5,7 +5,8 @@ Use when a client asks "should we have a group", or a need arrives
 lives. Not for choosing whether a community is the right answer (see
 [purpose and models](../j4/community-purpose-and-models.md)) or the
 platform of an owned community in depth (see
-[platform choice](../j4/platform-choice.md)).
+[platform choice](../j4/platform-choice.md)). Advice only for groups,
+forums and chatbots: we do not sell or run them.
 
 Decision rule: pick the lightest channel that serves the need and that
 the client can staff in its hours. The need decides; the platform the
@@ -29,8 +30,9 @@ script from "Run it".
   one questions that start on a post; does not fit an order or a health
   matter that needs a record (use ticketing, see
   [ticketing and routing](../j5/ticketing-routing.md)).
-- WhatsApp Business: fits one to one service in Arabic and English
-  where customers already write; does not fit broadcast without opt-in
+- WhatsApp Business (the client answers it, not us): fits one to one
+  service in Arabic and English where customers already write; does not fit
+  broadcast without opt-in
   (see [set-up](../j5/whatsapp-business-setup.md) and
   [WhatsApp policy](../../frameworks/whatsapp-economics-and-policy.md)).
 - Telegram channel or group: fits news and a large active chat; does
@@ -52,13 +54,13 @@ script from "Run it".
 
 ## Run it
 
-`node skills/community-manager/scripts/channel-chooser.mjs` takes the
+`skills/community-manager/scripts/channel-chooser.mjs` takes the
 five answers as flags and prints a ranked list with the reason for each
 rejected channel. It is a start for the conversation, not a verdict
 [judgment].
 
 ```
-node scripts/channel-chooser.mjs --who many --search yes \
+scripts/channel-chooser.mjs --who many --search yes \
   --private no --fast hours --own yes
 ```
 

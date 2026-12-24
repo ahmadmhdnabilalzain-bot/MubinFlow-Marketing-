@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"0de1d3ca27",
+   "hash":"42ecfe7bfd",
    "tags":[
    "read","arabic","date","planning","scope","name","culture","work"
   ],"sections":[
@@ -42,17 +42,17 @@
   ]},
   {"file":
    "business-landscape.md",
-   "hash":"b2670cb2e5",
+   "hash":"62ec68d020",
    "tags":[
-   "business","buyers","mainland","client","compliance","licence","offer",
-   "above"
+   "business","buyers","mainland","client","compliance","licence","above",
+   "companies"
   ],"sections":[
    [1,1,"Business landscape"],
    [9,2,"Structure"],
    [31,2,"How B2B buying works"],
    [54,2,"Tax facts agents meet"],
    [60,2,"Corporate tax: small business relief (read 2026-12-14)"],
-   [74,2,"Selling to this market [judgment]"],
+   [74,2,"The client's own selling in this market [judgment]"],
    [80,2,"Choosing"]
   ]},
   {"file":
@@ -71,7 +71,7 @@
   ]},
   {"file":
    "calendar-fixed.md",
-   "hash":"e696138d19",
+   "hash":"dfbc07e8bd",
    "tags":[
    "year","break","dates","dubai","list","planning","school","days"
   ],"sections":[
@@ -176,7 +176,7 @@
   ]},
   {"file":
    "geography.md",
-   "hash":"481c2ac097",
+   "hash":"8ed3005aba",
    "tags":[
    "dubai","city","number","dhabi","judgment","names","codes","fujairah"
   ],"sections":[
@@ -189,17 +189,17 @@
   ]},
   {"file":
    "languages.md",
-   "hash":"e7899f9f53",
+   "hash":"c039e7af36",
    "tags":[
-   "arabic","english","language","first","rule","both","signs","asks"
+   "arabic","language","english","rule","first","asked","client","signs"
   ],"sections":[
    [1,1,"Languages"],
    [7,2,"Facts"],
    [19,2,"A draft Arabic language law (read 2026-12-14)"],
    [36,2,"When Arabic is made (owner rules)"],
-   [45,2,"Rules [judgment]"],
-   [66,2,"Bilingual layout and order [judgment]"],
-   [87,2,"Choosing"]
+   [47,2,"Rules [judgment]"],
+   [68,2,"Bilingual layout and order [judgment]"],
+   [89,2,"Choosing"]
   ]},
   {"file":
    "media-platforms.md",
@@ -290,7 +290,7 @@
   ]},
   {"file":
    "scope.md",
-   "hash":"d1479aa15b",
+   "hash":"1d59c59d15",
    "tags":[
    "foreign","country","scope","strike","line","request","element",
    "price"
@@ -301,13 +301,13 @@
    [24,2,"Rules of thumb [judgment]"],
    [30,2,"Decline test"],
    [48,2,"Worked cases (fictional)"],
-   [72,2,"Choosing"]
+   [73,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
-   "hash":"df9da50b30",
+   "hash":"7617ed0b19",
    "tags":[
-   "published","retrieved","title","https","publisher","supports","tier",
+   "published","title","https","publisher","retrieved","supports","tier",
    "news"
   ],"sections":[
    [1,1,"Sources"],
@@ -431,7 +431,7 @@
   ]},
   {"file":
    "tone-imagery.md",
-   "hash":"1f52258c3f",
+   "hash":"0b206c7f17",
    "tags":[
    "arabic","compliance","right","wrong","flag","national","portrait",
    "ramadan"

@@ -3,6 +3,10 @@
 Read on 2026-12-11. Detail in `picture-gpt-image-2-6.md`,
 `picture-nano-banana-3.md`, `picture-seedream-5-5.md`, `picture-soul.md`.
 
+Record only. We make pictures with Nano Banana 3, Flux 3.1 or Muse Image 2,
+lay lettering by code and use no generation upscaler.
+GPT Image, Seedream and Soul are compared as records only.
+
 | Point | GPT Image 2.6 | Nano Banana 3 | Seedream 5.5 | Soul 2.0 |
 | --- | --- | --- | --- | --- |
 | Maker route | OpenAI Image API | Gemini API | BytePlus ModelArk | Higgsfield |
@@ -21,22 +25,20 @@ Credits are the number on the Generate button at defaults, read
 beside Nano Banana 3 is the page's reduced price. Dollars use 0.049 a
 credit, the Plus monthly list price; the host estimate at plan time
 decides. Higgsfield per-image prices run above the makers' for GPT
-Image 2.6 and Seedream 5.5; the maker route is cheaper where we hold it.
-Which route: the cheaper column, unless the maker route is not held.
+Image 2.6 and Seedream 5.5.
 
 ## What this means for UAE pieces
 
 - Arabic wording inside a picture is unproven for all four. Google
   names ar-EG for best results and BytePlus accepts Arabic prompts; no
   maker states that drawn Arabic letters join and run right to left
-  correctly. Rule: render Arabic type in layout, not in the model, until
-  our own tests pass, and proof every glyph by eye.
+  correctly. Rule: no words are generated inside a picture; code lays all
+  lettering, Arabic and English, and every glyph is proofed.
 - Edit precision: use Nano Banana 3's hard mask or OpenAI's markup when
   an area must change and the rest must not; both makers still advise
   checking the rest.
-- Cheapest clean pack shot: Seedream at 2K (USD 0.035, no watermark if
-  set) against Nano Banana 3 at 2K (USD 0.0504). OpenAI's price depends
-  on tokens and was not fixed from the pages.
+- A clean pack shot: Nano Banana 3 at 2K (USD 0.0504), from the client's
+  own product photograph.
 
 ## Not found, to close later
 

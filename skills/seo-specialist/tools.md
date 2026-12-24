@@ -105,7 +105,8 @@ bulk, extract markup in the crawler [unverified].
 ## Automation pattern
 
 A scheduled job can: pull Search Console data monthly into storage; crawl weekly
-and diff against last week; run the rank tracker; alert on the thresholds in the
+and diff against last week; run a rank tracker the owner has approved; alert on
+the thresholds in the
 [monitoring playbook](playbooks/monitoring-report.md). Every change to a live
 site is prepared for the client's release (release level, LEDGER 4a), or applied
 under a standing release: the agent specifies, the web-developer implements, the
@@ -191,13 +192,13 @@ is their home, with the sources:
 ## How this agent gets each senior tool's result
 
 A senior SEO uses desktop and cloud tools the agent cannot open. For
-each, the route is one of: a tool the app gives the agent; a person
-(the client or the agency side) working from the agent's written spec;
+each, the route is one of: a tool the app gives the agent; the client's
+team working from the agent's written spec;
 or "not available". Say which in the work, never imply the agent ran a
 tool it cannot run.
 
-- Crawler (Screaming Frog, Sitebulb): not available to the agent. A
-  person runs it, in the raw and JavaScript-rendered modes, from the
+- Crawler (Screaming Frog, Sitebulb): not available to the agent. The
+  client's team may run it, in the raw and JavaScript-rendered modes, from the
   agent's spec (user agent, rendering, depth, sitemap and analytics
   connections, custom extraction) and sends the exports; the agent
   reads them. Screaming Frog's own guide could not be read from this
@@ -207,37 +208,41 @@ tool it cannot run.
   `site_look` (one page, with measured facts), `web_fetch` (raw
   response), `site_speed` (lab and field figures for one page).
 - Server logs and log analysers: not available. The host or CDN holds
-  them; a person exports; the agent reads with the
+  them; the client's developer exports; the agent reads with the
   [log playbook](playbooks/log-file-analysis.md).
 - Search Console: read through `platform_read` where the client linked
-  it; otherwise a person exports. Reconsideration requests, sitemap
-  submissions and settings are changes a person makes.
+  it; otherwise the client exports. Reconsideration requests, sitemap
+  submissions and settings are changes the client makes.
 - GA4 and tag manager: `platform_read` where linked; the agent writes
-  event specs; a person configures. [S135]
+  event specs; the web-developer configures. [S135]
 - Looker Studio: not available; the agent writes the dashboard spec and
   can give the same tables in a sheet. Its Search Console connector
   offers Site Impression and URL Impression tables. [S134]
 - Keyword, rank and backlink suites (Semrush, Ahrefs, Sistrix, a rank
-  tracker): the client's or the agency's licence; a person exports; not
-  available to the agent. The agent labels every volume as an estimate.
-- CRM and call tracking: a person exports; the agent writes the source
+  tracker): the client's licence, or one the owner has approved; the
+  client exports; not available to the agent. The agent labels every
+  volume as an estimate.
+- CRM and call tracking: the client exports; the agent writes the source
   fields spec ([revenue
   attribution](playbooks/revenue-attribution-forecast.md)).
 - Figma, Miro, Jira, Notion: not available. Designers and developers
   share exports or text; the agent writes annotated specs and tickets
   to paste ([cross-functional](playbooks/cross-functional-alignment.md)).
-- Schema and rich result testers: a person runs them on the live or
-  staging page; the agent reads the output.
-- Prompt-tracking tools for AI answers: the client's licence; or a
-  person runs the prompt set by hand
+- Schema and rich result testers: the web-developer runs them on the
+  live or staging page; the agent reads the output.
+- Prompt-tracking tools for AI answers: the client's licence; or the
+  client's team runs the prompt set by hand
   ([GEO and AEO](frameworks/geo-aeo-strategy.md)).
 
 ## site-audit (the agency's own tool)
 
 - Use: read a client's live public site as a visitor and get ranked
   findings, each with evidence and the pack that owns the fix.
-- Command: `pnpm --filter ./packages/site-audit audit <url> --out
-  audit`. It writes `audit.md` and `audit.json`.
+- Run for you, not by you: the two files, `audit.md` and `audit.json`,
+  come in the task (command: `pnpm --filter ./packages/site-audit audit
+  <url> --out audit`). You have no shell: use a supplied `audit.json` or
+  write `not run`. `site_survey` and `site_look` are separate reads,
+  never reported as the audit.
 - Reads: public pages only, by GET and HEAD. It asks `robots.txt`
   first and obeys it, makes 1 request a second to a host and reads 30
   pages at most. It measures the home page and up to four key pages in

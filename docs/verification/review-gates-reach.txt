@@ -1,0 +1,39 @@
+Review of W-GATES-REACH, 2026-12-24. Mends and their tests
+(review-gates-reach tests in packages/marketing and tools):
+
+1. A landing page build whose page checks fail is refused at submit.
+2. A built file over 2 MB is refused by name.
+3. Other search networks are not held to Google's rules.
+4. A link path broken by a line end is reported; the broken ones mended.
+5. The knowledge index is regenerated for the changed guides.
+
+Live run: the real submit check, a real dist folder, the real gate
+scripts, no model call.
+
+== submit: a bare page
+ {
+ "ok": false,
+ "code": "refused",
+ "message": "not-ready: index.html: no-lang: html has no lang attribute;
+index.html: no-title: page has no title; index.html: no-viewport: no viewport
+meta; index.html: no-h1: no h1 in the first response; no Content-Security-Policy
+ is sent: set one in public/_headers. Mend the words named and keep the rest"
+}
+== submit: a page too big
+ {
+ "ok": false,
+ "code": "refused",
+ "message": "not-ready: index.html: over 2 MB, not checked: make it smaller; no
+Content-Security-Policy is sent: set one in public/_headers. Mend the words
+named and keep the rest"
+}
+== campaign Google Search ["match types: Broad match needs Smart Bidding. Use a
+conversion bid or drop broad match.","conversions: No primary conversion action.
+ Mark the deepest outcome primary."]
+== campaign Apple Search Ads []
+
+6. In the built web app the gate script import was a stub that always
+threw. The import is now marked for both bundlers.
+Proof: next build of apps/web passes; the built loader, run as compiled,
+loads 16 of 16 gate scripts from the repository root and 0 of 16 from a
+missing root.

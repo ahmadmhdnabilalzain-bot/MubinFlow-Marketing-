@@ -77,8 +77,8 @@ For the Account Manager, Rimal Roastery, four of five shots accepted.
   drifts in shot 3."
 - Cause: the model re-draws a face on each clip. Fix 1 (no extra
   cost beyond one attempt, ready 2026-12-12 [fixture date]): re-anchor
-  from the last accepted frame and use the consented photograph as a
-  reference. Fix 2 (a second attempt, ready
+  from the accepted still of the scene and use the consented photograph
+  as a reference. Fix 2 (a second attempt, ready
   2026-12-14): repeat the consented pictures as references in every
   request; they are a likeness, so the signed consent must cover them,
   and it counts as an attempt.
@@ -89,7 +89,8 @@ For the Account Manager, Rimal Roastery, four of five shots accepted.
 ## Phrases the person can use [judgment]
 
 - "This one reads right to the eye; the problem is the hands, and hands
-  are where these models fail. We will frame it so they are out of shot."
+  are where these models fail. We will mend them, and if the retake
+  still fails we will frame them out of shot."
 - "We can have it faster by using your own photographs; we can have it
   looking more polished by waiting for the second set."
 - "Yes, we can change that. It adds [x] and moves delivery to [date]."
@@ -142,8 +143,8 @@ Manager says it.
 4. A later takedown or re-export is a new order, paid first
    (`LEDGER.md` 4ch, 4qr). The price is the owner's and is not written
    here.
-5. Payment is final: no refund, no cancellation. Two rounds are
-   on the agency; a new direction after the
+5. Payment is final: no refund, no cancellation. A social piece has one
+   free round, a website or logo two (5ba, 4qr); a new direction after the
    pick is refused: the pick is locked (4rk) at the formula, paid first (4gg).
 6. Hand over the files with the provenance log (tool and version, what
    the model did, label applied and where, the client's approval).
@@ -153,7 +154,7 @@ asks for the "made with a generator" line to go. Note for the Account Manager:
 "The label stays; the file also carries its credential, which we do not
 remove. We can word it lightly: 'Pictures created with a generator'. If you want
 the label moved or a new export after launch, that is a new order, paid first.
-Your payment is final; your two rounds stay open for clear feedback. The talent
+Your payment is final; your one round stays open for clear feedback. The talent
 layer: no real
 person appears, so no consent is needed here. You receive the files and
 the provenance log." Never promise the platform will not label.

@@ -19,7 +19,8 @@ support. Average order AED 320. Ads run on Meta and Google.
   `value`, `currency` AED, `items`; cash-on-delivery orders get a `payment_type`
   parameter.
 - `begin_checkout`: pushed on the checkout page; a funnel step, kept as a key
-  event because the client optimises ads to it while purchases are few.
+  event because the client optimises ads to it while purchases are
+  few (a stated departure: the event taxonomy makes it secondary).
 - `add_to_cart`, `view_item`: events, not key events.
 
 ## Choices and why

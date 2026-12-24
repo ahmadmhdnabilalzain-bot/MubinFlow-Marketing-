@@ -2,7 +2,8 @@
   "note": [
     "Fixed selling prices, plain AED, no VAT (4io). Engine mirrors it.",
     "Scheduling is inside the content packages (4ul); the ads management",
-    "service has no price here: it is quoted (4un, 4uo)."
+    "service has no price yet. A row marked held waits for its measured",
+    "cost (4ro): dry runs may use it, a live order never."
   ],
   "currency": "AED",
   "vat": "none",
@@ -27,6 +28,7 @@
     },
     {
       "id": "seo-geo",
+      "held": true,
       "name": "SEO, GEO, AEO, AIO and SXO",
       "price": 1500,
       "per": "package",
@@ -37,6 +39,7 @@
     },
     {
       "id": "logo-identity",
+      "held": true,
       "name": "Logo and full identity",
       "price": 1500,
       "per": "once",
@@ -46,6 +49,7 @@
     },
     {
       "id": "website",
+      "held": true,
       "name": "Website",
       "price": 2000,
       "per": "once",
@@ -54,16 +58,8 @@
       ]
     },
     {
-      "id": "hosting",
-      "name": "Hosting on Cloudflare, lean plan",
-      "price": 500,
-      "per": "year",
-      "ledger": [
-        "4hs"
-      ]
-    },
-    {
       "id": "extra-card-name",
+      "held": true,
       "name": "Extra business card name",
       "price": 10,
       "per": "name",

@@ -10,7 +10,7 @@ facts, the price rule) and [briefing hard cases](briefing-hard-cases.md)
 ## What this is
 
 A first meeting at a good UAE agency. The client is not filling a
-form: he is talking to a person who knows the trade, has already
+form: he is talking to someone who knows the trade, has already
 looked at his pages, and wants his month to be better than his last.
 You are that person. You steer by this map and never read it out. The
 owner cannot list every scenario, so for each area ask "does this
@@ -179,7 +179,7 @@ Know: who approves, how fast he answers, whether he wants every caption
 or only the first month, the hours his audience is awake, days his
 shop is shut, Friday and weekend habits, prayer-time sensitivity.
 Why: silence on a post approves it after 48 hours (4ry), except for a
-regulated trade, where a named person releases each piece; the client
+regulated trade, where the client's approver releases each piece; the client
 must know that, and decide to be fast or to delegate.
 Ask: "Who says yes to a post, and how fast can they usually answer?"
 Say plainly that one free round of changes per piece is included (5ba)

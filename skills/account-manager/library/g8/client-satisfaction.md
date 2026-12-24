@@ -59,15 +59,16 @@ Three limits to state in the report [S12170]:
 - Say who did not answer. A sponsor who stays silent for two rounds is
   a risk signal ([renewal](renewal.md)), worth more than a 9 from a
   junior.
-- Arabic wording is written by an Arabic editor and tested on one
-  reader before it goes out; scale labels (0 not at all likely, 10
+- Arabic wording is written by an Arabic editor and passes the
+  automated Arabic checks before it goes out; scale labels (0 not at all likely,
+  10
   extremely likely) are always shown [judgment].
 - Keep the survey a conversation record: score, date, who, theme,
   action, owner, due date in the CRM ([CRM log](crm-log.md)).
 
 ## Response rules
 
-- Rate below 7: a call within two working days by the account manager;
+- Rate below 7: a written message within two working days;
   below 5: managing director agent informed.
 - Never argue with a score; ask what happened.
 - Log every score and comment in the CRM ([CRM log](crm-log.md)).
@@ -87,8 +88,8 @@ Three limits to state in the report [S12170]:
 | --- | --- | --- |
 | Trend over a year | NPS twice a year | Monthly annoys |
 | After a milestone | Pulse of 3 questions | NPS alone misses cause |
-| Large account | Interview | A form shields the truth |
-| Below 5 clients | Calls, no score | One answer swings it |
+| Large account | Written questions | A score alone hides cause |
+| Below 5 clients | Comments, no score | One answer swings it |
 | Board asks | Score with its margin | A bare number overclaims |
 | 30 clients | Pooled score, 30+ answers | One client's n is small |
 
@@ -99,7 +100,7 @@ The trap: asking for a score and then not acting. Silence after a
 survey lowers trust.
 
 The score script: `scripts/nps-score.mjs` computes the figure and its
-margin; run `node skills/account-manager/scripts/nps-score.mjs 10 9 8 6 3`: 2
+margin; read `skills/account-manager/scripts/nps-score.mjs 10 9 8 6 3`: 2
 promoters, 1 passive, 2 detractors from five answers gives a score of 0
 and a margin of plus or minus 78.
 

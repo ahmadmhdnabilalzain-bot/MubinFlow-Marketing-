@@ -52,7 +52,9 @@ the budget. Do it on the exact export.
 1. **Papers.** The generator's terms for commercial and advertising
    use, with date and plan, are on file; the prompt named no artist,
    song or lyric, and no reference audio was supplied [judgment]. Missing
-   papers stop the spend; no test replaces them.
+   papers stop the spend; no test replaces them. An ElevenLabs bed goes
+   in no client piece until the Scale plan is held (a new plan needs
+   the owner).
 2. **Match test on the platform that will carry it.**
    - YouTube: upload the export unlisted or private with Checks on;
      the Copyright check searches for copyrighted content and shows

@@ -8,8 +8,9 @@ families are on its list; it has no money for a panel.
 
 - Price meter needs about 100; the list is 60, so the result is a
   direction. Conjoint is out (too few, paid software).
-- Chosen: 12 interviews on value, a 40-reply price meter sent to the
-  list, and a four-week pilot at two prices.
+- Chosen: 12 interviews on value, a 40-reply price meter and a
+  four-week pilot at two prices; the centre runs all three and sends
+  the meter to its own list.
 Why not conjoint: five attributes and 60 families cannot give stable
 values.
 
@@ -17,7 +18,7 @@ values.
 
 1. Interviews: 9 of 12 compared the pack to a private tutor at AED 150
    an hour; they named the Arabic reading result as the reason to buy.
-2. Price meter on 40 replies, run with `node scripts/price-meter.mjs`:
+2. Price meter on 40 replies, apply by reading `scripts/price-meter.mjs`:
    the range ran from AED 1,150 to 1,620 for the pack, indifference
    point AED 1,380 (invented figures for the case).
 3. Margin check from the cost sheet: cost AED 790 a pack, so the

@@ -10,6 +10,7 @@ import path from 'node:path';
 import { cardPickOf, repickFaults } from './concept-set.mjs';
 import { ownerJudges } from './judge-by.mjs';
 import { keepShown } from './option-keep.mjs';
+import { madeProblems } from './picture-record.mjs';
 import { logEvent, openMakeHost, refuse, rel } from './make-util.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -56,6 +57,8 @@ export function cardPickProblems(order, orderFile, pick, by,
     out.push(`owner-pick: card ${ids[0]} was not shown to the owner`);
   } else if (ids.length === 1 && !fs.existsSync(files.picture)) {
     out.push(`owner-pick: card ${ids[0]} has no picture on file`);
+  } else if (ids.length === 1) {
+    out.push(...madeProblems(files.picture).map((p) => `owner-pick: ${p}`));
   }
   return out;
 }
@@ -65,9 +68,11 @@ export function cardPictureProblems(order) {
   const c = cardPickOf(order);
   if (!c) return [];
   const file = path.resolve(c.pictureFile);
-  return fs.existsSync(file) && pictureFingerprint(file) === c.picture
-    ? [] : [`sign-off: the picture of ${c.id} the owner picked is gone or `
+  if (!fs.existsSync(file) || pictureFingerprint(file) !== c.picture) {
+    return [`sign-off: the picture of ${c.id} the owner picked is gone or `
       + 'changed (4qe)'];
+  }
+  return madeProblems(file).map((p) => `sign-off: ${p}`);
 }
 
 /** The pick as the order holds it. */

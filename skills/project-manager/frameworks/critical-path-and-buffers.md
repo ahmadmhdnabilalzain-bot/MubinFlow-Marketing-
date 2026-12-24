@@ -169,7 +169,7 @@ first (step 11 of [estimate and schedule](
 3. Promise the date at the product's confidence, and say which
    assumption you made and what would change it (a second approver
    named in writing, a supplier booked on another week).
-4. Run `node scripts/joint-chance.mjs <p1> <p2> [--shared]
+4. Apply by reading `scripts/joint-chance.mjs <p1> <p2> [--shared]
    [--buffer-days n]`: it prints the product, the lower of the two and
    the date shift if a buffer is added.
 

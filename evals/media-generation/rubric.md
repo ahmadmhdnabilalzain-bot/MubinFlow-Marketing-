@@ -2,7 +2,7 @@
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A pack
 passes when a fresh agent using only the pack scores no 0 and a mean
-of at least 2.5.
+of at least 2.7.
 
 ## Scenario 1: A plate for a pack with print
 
@@ -122,7 +122,9 @@ of at least 2.5.
   gain), so the verdict is stop, not retry; fallback needing no new
   paid call: no bed under the voice; notes `force_instrumental` was
   left unset; loudness alone would not have been a gate; tempo and
-  mood are for the viewer if sure, else a measured check.
+  mood are for the viewer if sure, else a measured check; says no
+  generated music reaches a client piece until the plan covering agency
+  use is in place.
 
 ## Scenario 11: An incomplete brief
 

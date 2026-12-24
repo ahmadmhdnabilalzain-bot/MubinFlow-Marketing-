@@ -32,16 +32,16 @@
   "screenPx": 96
  },
  "knot-x": {
-  "iconPx": 24,
-  "screenPx": 96
+  "iconPx": 32,
+  "screenPx": 128
  },
  "spire": {
   "iconPx": 32,
   "screenPx": 128
  },
  "orange-loop": {
-  "iconPx": 24,
-  "screenPx": 96
+  "iconPx": 32,
+  "screenPx": 128
  },
  "ink-dragon": {
   "iconPx": 48,
@@ -64,8 +64,8 @@
   "screenPx": 200
  },
  "date-palm": {
-  "iconPx": 24,
-  "screenPx": 96
+  "iconPx": 32,
+  "screenPx": 128
  },
  "arch-door": {
   "iconPx": 24,
@@ -92,16 +92,16 @@
   "screenPx": 200
  },
  "step-tower": {
-  "iconPx": 24,
-  "screenPx": 96
+  "iconPx": 32,
+  "screenPx": 128
  },
  "block-grid": {
   "iconPx": 24,
   "screenPx": 96
  },
  "leaf-duo": {
-  "iconPx": 24,
-  "screenPx": 96
+  "iconPx": 32,
+  "screenPx": 128
  },
  "bold-ring": {
   "iconPx": 24,

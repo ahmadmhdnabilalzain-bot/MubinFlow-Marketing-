@@ -49,10 +49,10 @@ Continuity is therefore planned before the first call, not fixed after.
 - Reference pictures: both film models take references by role; the
   person or product reference is attached to every shot that shows
   them ([reference roles](reference-roles.md)) [S31].
-- Muse Video 2.0 has no start frame field (a still can be named as
-  the opening keyframe); carry continuity by reference and by
-  identical wording, and plan the cut on a different size
-  [S31].
+- Muse Video 2.0's image to video takes a start picture and no end
+  frame; in reference to video a still can be named as the opening
+  keyframe. Carry continuity by reference and identical wording, and
+  plan the cut on a different size [S31].
 - Nano Banana 3: make all key stills from one subject description in
   one session, with the same references, then use them as first
   frames [S31].

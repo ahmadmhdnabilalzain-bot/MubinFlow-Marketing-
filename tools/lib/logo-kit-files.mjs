@@ -57,9 +57,9 @@ function squared(mark, share) {
 }
 
 /** Both names on one line box, the Arabic ink as tall as the English. */
-function wordmarks(en, ar) {
+function wordmarks(words) {
   const ink = SIDE / 2, box = ink * 1.2;
-  return Object.fromEntries([['en', en], ['ar', ar]].map(([l, items]) => {
+  return Object.fromEntries(Object.entries(words).map(([l, items]) => {
     const s = size(items), k = ink / s.h;
     return [l, svg(up(s.w * k), box, fit(items, k, 0, (box - ink) / 2))];
   }));
@@ -104,20 +104,20 @@ function stackedFiles(id, mark, words) {
 
 /** The files to add, given the identity and the brand kit's own logo
  * files (`made`, paths under logo/). */
-export function deliveryFiles(identity, made) {
+export function deliveryFiles(identity, made, langs) {
   const id = BKK.parseIdentity(identity);
   const mark = partOf(id, 'mark', 'mark');
-  const words = { en: partOf(id, 'horizontal', 'latin'),
-    ar: partOf(id, 'arabic', 'arabic') };
+  const parts = { en: ['horizontal', 'latin'], ar: ['arabic', 'arabic'] };
+  const words = Object.fromEntries(langs.map((l) =>
+    [l, partOf(id, ...parts[l])]));
   const hexOf = (c) => id.palette.find((p) => p.id === c).hex;
   const paper = hexOf(id.paper);
-  const wm = wordmarks(words.en, words.ar);
+  const wm = wordmarks(words);
   const files = [
     { path: 'logo/mark-only.svg', bytes: tightMark(mark) },
     { path: 'logo/favicon.svg', bytes: squared(mark, 0.92) },
     { path: 'logo/app-icon.svg', bytes: squared(mark, 0.65) },
-    { path: 'logo/wordmark-en.svg', bytes: wm.en },
-    { path: 'logo/wordmark-ar.svg', bytes: wm.ar },
+    ...langs.map((l) => ({ path: `logo/wordmark-${l}.svg`, bytes: wm[l] })),
     ...stackedFiles(id, mark, words),
     { path: 'logo/og-image.png', bytes: shareImage(id, paper,
       hexOf(id.ink)) }];

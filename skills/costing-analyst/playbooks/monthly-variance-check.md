@@ -2,8 +2,8 @@
 
 ## Trigger
 Month end, for every client on a package. The Operations Manager
-owns the check ([financials](
-../../operations-manager/frameworks/agency-financials.md)).
+owns the check (financials (
+`../../operations-manager/frameworks/agency-financials.md`)).
 
 ## Steps
 1. Read the client's sheet and its rate-card date. Done when the
@@ -24,8 +24,8 @@ owns the check ([financials](
 6. Update the counts if a playbook changed size, and read any rate
    that moved ([refresh](refresh-rate-card.md)); a rate over 10% goes
    to the Operations Manager first.
-7. If the cause is lasting, issue a new sheet. A price changes only by
-   a new sheet and the Managing Director's quote.
+7. If the cause is lasting, issue a new sheet of cost. Only the owner
+   changes a price; no quote is sent.
 
 ## If the month is not complete
 Asked part-way through a month, or for a month the brief leaves open,
@@ -52,8 +52,8 @@ case: [a part month](../examples/variance-part-month.md).
   may carry a measured rate on that account, named; the owner's 90%
   (LEDGER 4de) stays on every other sheet.
 - A request to add a flat sum to an invoice, or to set one pass rate
-  for all sheets: decline; a price moves by a new sheet only, and a
-  rate is measured by account.
+  for all sheets: decline; only the owner moves a price, and a rate
+  is measured by account.
 - Under by more than 20% for three months: re-count the runs; the
   next sheet for that client may be smaller.
 
@@ -63,7 +63,7 @@ no one-off sits in the trend; USD is compared with USD.
 
 ## Output
 A variance note to the Operations Manager and Managing Director, with
-the new sheet's prices on the options considered. A worked case:
+the new sheet's costs on the options considered. A worked case:
 [the old-sheet note](../examples/variance-split-no-coverage.md).
 
 ## Failure modes

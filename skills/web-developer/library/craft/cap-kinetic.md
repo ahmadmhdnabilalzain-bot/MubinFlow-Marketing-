@@ -2,12 +2,12 @@
 
 Verified: 2026-12-14
 
-Read this when a site needs moving type or a page-to-page morph. The
-working code is the starter `skills/web-developer/templates/kinetic-starter/`
-(its README says how to adapt it). Work in a workspace made with
-`site_workspace`, check with `site_check` at all eight widths, and make
-every image with `media_make`. No GSAP: Motion and the browser
-do all of it.
+Read this when a site needs moving type or a page-to-page morph. The working
+code is the starter `skills/web-developer/templates/kinetic-starter/` (its
+README says how to adapt it). Work in a workspace made with `site_workspace`,
+check with `site_check` at every width of the list (320, 390, 768, 1024, 1440,
+1920 px and a phone held sideways), and make every image with `media_make`. No
+GSAP: Motion and the browser do all of it.
 
 ## Technique
 
@@ -119,6 +119,9 @@ row.style.transform = `scale(${innerWidth / row.offsetWidth})`;
 
 ## 5. Spiral text
 
+Not buildable today: the build refuses inline SVG that is not one of our
+icons or the logo file (5ad). The notes below are the record of the lab.
+
 Generate the path in JavaScript (a clockwise polyline, 3 degree steps,
 radius 470 to 120 over 3.1 turns) and lay the text on it:
 
@@ -192,7 +195,8 @@ holds the job shape `{id, prompt, width, height, seed}`; rewrite the
 prompts for the client (art-directed, no text or logos, one subject) and
 run them through `media_make`. Files land in `public/assets/generated/`
 (git-ignored); the pages read `/assets/generated/<id>.jpg` with `width`,
-`height` and a real `alt`. An empty slot stays a plain dark box.
+`height` and a real `alt`. A slot with no picture is removed, never
+left as a box.
 
 ## Pitfalls
 

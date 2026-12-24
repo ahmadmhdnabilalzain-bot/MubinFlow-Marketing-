@@ -21,6 +21,8 @@ import { AsyncLocalStorage } from "node:async_hooks";
 import fs from "node:fs";
 import path from "node:path";
 import { geminiRefusal } from "./gemini-role.mjs";
+import { noteWorked } from "./worked-from.mjs";
+import { keepAnswer } from "./answer-keep.mjs";
 import { actionContext, shaped, stripAnswer, takeFollowed }
   from "./actions.mjs";
 import { fillGaps, gapDir, isFilling, keep as keepGap, keepResults }
@@ -28,6 +30,8 @@ import { fillGaps, gapDir, isFilling, keep as keepGap, keepResults }
 import { actionsFor } from "./action-steps.mjs";
 import { kindOf } from "./usage-kind.mjs";
 import { assertPremake } from "./pre-make.mjs";
+import { goReason } from "./picture-go.mjs";
+import { barDoor, barHttp } from "./sector-bar-door.mjs";
 import { isRender, planProblem } from "./render-plan.mjs";
 import { isUncapped } from "./claude-uncapped.mjs";
 import { withFlag } from "./cost-flag.mjs";
@@ -312,6 +316,10 @@ function capReason(c, dir, provider, next) {
 }
 
 function checkCap(c, dir, e, provider) {
+  // 5bj: a picture go on the order holds, whatever the money rule says
+  const out = goReason(c.spend?.pictures, { job: c.job, provider,
+    model: e.model, order: c.order ?? readOrderId(dir) });
+  if (out) fail(out);
   const why = capReason(c, dir, provider, usd(capMicros(e, provider)));
   if (why) fail(why);
 }
@@ -421,6 +429,10 @@ async function seatAsk(q) {
 export const reviewFaults = (c, faults) => c.stepKind !== 'review'
   ? faults : faults.filter((f) => !f.startsWith('copyAmbitionFaults:'));
 
+/** The words a call carried: the rules, guides and passages. */
+const sentText = (k) => k
+  && [k.text, k.guides, k.passageBlock].join("\n");
+
 /** Judges an answer's text against the rules the call carried; a
  * breach is filed and thrown, so it is sent back before anyone sees
  * it. */
@@ -428,6 +440,7 @@ async function judged(dir, c, r, e, k, a, callId, order) {
   const text = typeof a?.text === "string" ? a.text
     : typeof a?.answer?.text === "string" ? a.answer.text : null;
   if (text === null) return;
+  keepAnswer(dir, callId, text);
   const faults = reviewFaults(c, await answerFaults(c, text,
     (t) => checkOutput(k, t)));
   if (faults.length === 0) return;
@@ -579,6 +592,7 @@ export async function gatedFetch(url, init = {}) {
   // only a call that SENDS text can carry the pool: reading a batch's
   // results sends none, and its line files no pool (W-DOOR)
   const sends = r.method === "POST";
+  if (sends) barHttp(c, r.provider);
   const words = sends ? wordsOf(r.json) : "";
   const k = DOOR_PROVIDERS.has(r.provider) && sends
     ? await withGapsFilled(doorOf({ ...c,
@@ -634,6 +648,8 @@ export async function gatedFetch(url, init = {}) {
     buf = cut.buf;
     if (cut.followed && door?.pool) door.pool = { ...door.pool,
       guides: { ...door.pool.guides, followed: shaped(cut.followed) } };
+    noteWorked(door, cut.followed, textOfAnswer(r.provider, buf),
+      sentText(k));
     const costUsd = a.micros == null ? null : a.micros / 1e6;
     await judged(dir, c, r, e, k, { ...a, costUsd,
       text: textOfAnswer(r.provider, buf) }, callId, order);
@@ -704,11 +720,15 @@ export async function gatedCommand(spec, run) {
   // `query` is the task's words: the door retrieves passages for them
   const c = { ...usageContext(), ...defined({ query: spec.query,
     stepKind: spec.stepKind, askStep: spec.askStep, answers: spec.answers,
+    barJudge: spec.barJudge,
     actions: spec.actions && [...(usageContext().actions ?? []),
       ...spec.actions], actionText: spec.actionText }) };
   if (spec.plan) assertPremake(spec.plan, { config: c.premake });
   const dir = folder(c);
-  const k = await withGapsFilled(doorOf(c, dir), c);
+  // the sector bar (5af): refused before any spend when it is not there
+  const bar = barDoor(c);
+  const filled = await withGapsFilled(doorOf(c, dir), c);
+  const k = bar ? bar.into(filled) : filled;
   // the estimate may depend on what the door packed into the call
   const est = typeof spec.estimateUsd === "function"
     ? spec.estimateUsd(k) : spec.estimateUsd;
@@ -726,16 +746,26 @@ export async function gatedCommand(spec, run) {
   append(dir, toLine(c, r, e, { micros: null, outcome: "pending", order,
     callId, basis: "pending", door }));
   let a;
-  try { a = await asked(run, k); } catch (err) {
+  let met;
+  try {
+    a = await asked(run, k);
+    if (bar) ({ answer: a, met } = await bar.take(a,
+      () => asked(run, k), path.join(dir, "order-file")));
+  } catch (err) {
     append(dir, toLine(c, r, e, { ...failed(err, e, r), order, callId,
       door }));
     throw err;
   }
   // the guides the seat says it followed, off the answer and onto the
   // call's record (4zn)
-  const followed = shaped(stripAnswer(a) ?? a?.followed);
+  const said = stripAnswer(a) ?? a?.followed;
+  const followed = shaped(said);
   if (followed) door.pool = { ...door.pool,
     guides: { ...door.pool.guides, followed } };
+  noteWorked(door, said, [a?.text ?? a?.answer?.text, a?.wrote]
+    .filter(Boolean).join("\n"),
+    sentText(k));
+  if (met) door.bar = met;
   if (followed && k.gaps?.length && !isFilling()) {
     keepResults(gapDir(process.env, c.root), k.gaps, followed);
   }

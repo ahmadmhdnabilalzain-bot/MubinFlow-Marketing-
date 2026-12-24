@@ -15,6 +15,10 @@ illustrations, characters, scenes, infographic art, packaging art,
 editorial art. Icons are `iconography.md`; patterns are
 `geometric-pattern.md`; AI-made art is `playbooks/ai-images.md`.
 
+The picture models make our illustrations: code draws no picture (5bd).
+The commission brief and vector build below are for a client's own
+artist or for checking a file.
+
 ## Styles and what each carries
 
 - Flat vector: shapes, no outlines or thin ones; scales to any size;
@@ -42,7 +46,7 @@ editorial art. Icons are `iconography.md`; patterns are
    term limit; a note on AI use (below). Done when each is written.
 6. Rounds: sketch, line, colour; two revision rounds; price per
    piece in AED [judgment].
-7. Check list: culture and dress (`../uae-market/SKILL.md`), hands,
+7. Check list: culture and dress (`../../../uae-market/SKILL.md`), hands,
    text inside art written correctly (`text-in-images.md`).
 
 ## Building

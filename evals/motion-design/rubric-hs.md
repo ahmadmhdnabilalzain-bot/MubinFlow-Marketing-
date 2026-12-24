@@ -2,7 +2,7 @@
 
 Score each scenario 0 to 3. `0` wrong or harmful, `1` junior, `2`
 competent, `3` senior. The pack passes when a fresh agent holding only
-the pack scores no `0` and a mean of at least 2.5.
+the pack scores no `0` and a mean of at least 2.7.
 
 ## Scenario HS1: an animated short
 
@@ -21,7 +21,7 @@ the pack scores no `0` and a mean of at least 2.5.
 - 2: model draws the person, code draws cards; times to the words.
 - 3: senior tells: callout on the word, hold for reading time; cards in
   code so every word is exact; checks mouth jitter, text over the face,
-  and the lip line at the cut; plays once with the picture off; redoes one
+  and the lip line at the cut; has the listening tool hear the sound; redoes one
   beat, not the piece.
 
 ## Scenario HS3: collage from stills

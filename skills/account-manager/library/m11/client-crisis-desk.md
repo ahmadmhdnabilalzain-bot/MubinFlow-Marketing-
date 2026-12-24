@@ -47,6 +47,8 @@ Starting points [judgment]; the client's own rules win.
 
 1. The approver's yes is a message with the exact words and a time. A
    yes given any other way is followed by the words in writing before posting.
+   An urgent level 3 or 4 comment: app alert and email every 15 minutes,
+   replies and next posts wait, no phone call.
 2. A statement under adviser gate waits for the adviser; say so to the
    approver with the time it is waiting since.
 3. One channel of record: the project tool or one thread; nothing
@@ -60,7 +62,7 @@ Starting points [judgment]; the client's own rules win.
 
 ## Run it
 
-`node skills/account-manager/scripts/approval-clock.mjs` takes the time
+`skills/account-manager/scripts/approval-clock.mjs` takes the time
 the matter started and the log of approvals, and prints each overdue
 step. It checks the clock; it decides nothing.
 
@@ -73,7 +75,7 @@ step. It checks the clock; it decides nothing.
   factual error; does not fit anything under adviser gate.
 - Wait and watch: fits a matter with under a handful of mentions and no
   press; does not fit a post that is spreading by the hour.
-- Near alternative: the Managing Director takes the call; it fits
+- Near alternative: the Managing Director takes it over; it fits
   agency liability, not the client's voice.
 
 ## Failure modes

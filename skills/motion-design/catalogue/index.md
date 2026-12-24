@@ -1,7 +1,7 @@
 # Motion catalogue
 
-87 named motion techniques, each with numbers, code that
-was run here, a reduced-motion fallback and a phone cost. Link into
+87 named motion techniques, each with numbers, code run
+here, a reduced-motion fallback and a phone cost (GSAP entries: none). Link into
 [motion design](../SKILL.md); read the judgement files first.
 
 Verified: 2026-12-13. Vendor reads: [vendor-reads.md](vendor-reads.md).
@@ -241,7 +241,7 @@ Web Animations API [S908].
 Write each move as a row and run the script:
 
 ```
-node skills/motion-design/scripts/check-motion-spec.mjs spec.json
+skills/motion-design/scripts/check-motion-spec.mjs spec.json
 ```
 
 A row is `{"technique":"hover-lift","durationMs":180,"easing":

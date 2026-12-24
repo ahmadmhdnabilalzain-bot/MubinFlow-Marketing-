@@ -169,17 +169,6 @@
       "costs": "التكاليف",
       "firstShot": "المحاولة الأولى",
       "changes": "التغييرات"
-    },
-    "requestRoutings": {
-      "title": "أوامر التغيير",
-      "lead": "ينتظر كل أمر تغيير سعرك، ثم دفع العميل.",
-      "none": "لا يوجد أمر تغيير في الانتظار.",
-      "state": {
-        "awaiting-quote": "بانتظار سعرك",
-        "quoted": "تم التسعير: بانتظار دفع العميل"
-      },
-      "price": "السعر بالدرهم",
-      "set": "حدد السعر"
     }
   },
   "docKeys": {
@@ -583,7 +572,14 @@
         "fell": "Down {change} ({pct}%)",
         "level": "About level",
         "not-compared": "Not compared",
-        "tooFew": "Not compared: {now} and {before} days read; {min} needed."
+        "tooFew": "Not compared: {now} and {before} days read; {min} needed.",
+        "season": {
+          "ramadan": "عدد الأيام الواقعة في رمضان: {days}.",
+          "eid": "عدد الأيام الواقعة في إجازة العيد: {days}.",
+          "summer": "عدد الأيام الواقعة في أشهر الصيف: {days}.",
+          "national-day": "عدد الأيام الواقعة حول اليوم الوطني: {days}."
+        },
+        "estimate": "هذا تقدير إلى حين الإعلان الرسمي في الإمارات."
       },
       "pacing": {
         "title": "Behind the previous period: what we added"
@@ -933,16 +929,6 @@
         "send": "إرسال",
         "you": "أنت",
         "agent": "مدير الحساب"
-      },
-      "change": {
-        "title": "أمر التغيير {n}",
-        "awaiting-quote": "ننتظر تحديد سعر هذا التغيير وسنعرضه هنا.",
-        "quoted": "السعر {price} درهم. ادفعه ثم يبدأ التغيير.",
-        "paid": "تم الدفع. ابدأ تغييرك أدناه.",
-        "used": "تغييرك قيد التنفيذ.",
-        "askPrice": "تحقق من السعر",
-        "pay": "ادفع مقابل هذا التغيير",
-        "start": "لقد دفعت: ابدأ التغيير"
       }
     },
     "jobProgress": {
@@ -1356,7 +1342,6 @@
         "website": "أريد موقعًا إلكترونيًا: بعد الباقة نفتح معك محادثة عنه",
         "coming": {
           "search-optimisation": "الظهور في البحث: قريبًا",
-          "email-and-messaging": "البريد والرسائل: قريبًا",
           "conversion": "التحويل: قريبًا",
           "logo-identity": "الشعار والهوية: قريبًا"
         },
@@ -1705,6 +1690,7 @@
     "action": "ادفع المبلغ كاملًا",
     "waits": "لا يبدأ أي عمل بعد الدفع إلا بعد إتمامه.",
     "brief-not-confirmed": "أكّد ملخص طلبك أولًا، ثم نطلب منك الدفع.",
+    "dialect-held": "Your dialect order waits: we check formal Arabic only.",
     "payments-off": "باب الدفع لم يُفتح بعد. يبقى طلبك هنا.",
     "no-price": "لم يُحدَّد السعر بعد. يبقى طلبك هنا."
   },
@@ -1805,12 +1791,12 @@
       "round": "الجولة {n} من {total}",
       "roundsLeft": "الجولات المتبقية: {left} من {total}",
       "motionTitle": "الحركة في موقعك",
-      "motionLead": "اختر كيف يتحرك موقعك. الثابت يكون جاهزًا أولًا.",
-      "motionStatic": "ثابت",
-      "motion3d": "ثلاثي الأبعاد",
-      "motionAnimated": "متحرك",
+      "motionLead": "اختر ما يحمله موقعك. الحي ثلاثي الأبعاد يجهز أولًا.",
+      "motionLive3d": "ثلاثي الأبعاد حي",
+      "motionFilm": "فيلم",
+      "motionMade3d": "ثلاثي الأبعاد مُعدّ مسبقًا",
       "motionSave": "احفظ اختياري",
-      "motionNotOffered": "الحركة المتحركة غير متاحة بعد. سيُصنع موقعك ثابتًا.",
+      "motionNotOffered": "لا يتاح الآن إلا المشهد ثلاثي الأبعاد الحي.",
       "motionOwnerOnly": "يختار مالك الحساب وحده الحركة، فاطلب منه ذلك.",
       "motionChosen": "اخترت: {motion}.",
       "roundsUsedUp": "استخدمت الجولتين كلتيهما.",

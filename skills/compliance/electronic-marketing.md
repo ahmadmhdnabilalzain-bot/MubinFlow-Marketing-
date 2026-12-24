@@ -244,8 +244,8 @@ Meta's developer pricing and template pages were opened [S147][S149].
   terms page refused the fetch. [unverified] The cost model, section 6,
   reports the same bar on AI providers offering a general-purpose
   assistant, and allows a client's own support bot. Do not put a
-  general chat assistant behind a client's WhatsApp number; ask a
-  person.
+  general chat assistant behind a client's WhatsApp number; ask the
+  client in writing.
 - None of this replaces the UAE opt-in rules above.
 
 App push

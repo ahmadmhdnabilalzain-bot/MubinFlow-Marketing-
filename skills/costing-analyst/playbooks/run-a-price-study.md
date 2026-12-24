@@ -1,5 +1,8 @@
 # Playbook: run a price study and hand it in
 
+> Parked (4qq): no price study is run until the owner reopens pricing;
+> only the two social packages have told prices (4ro).
+
 Verified: 2026-12-13. Trigger: the managing director asks "what will the
 market pay for this package", a standard package or tier set is being
 designed, or a rival's price is brought as proof that ours is high. Not
@@ -27,7 +30,7 @@ ladder rules in [discounts and ladders](../frameworks/discount-ladder.md).
 4. **Check the data** before analysis: units, VAT, currency, duplicates,
    illogical rows. Done when the file loads and the script reports the
    count dropped.
-5. **Run the script**: `node scripts/price-research.mjs vw file.csv` or
+5. **Apply the script by reading**: `scripts/price-research.mjs vw file.csv` or
    `gg file.csv --cost N`. Done when the output is saved with the file
    name and the date.
 6. **Read the result against the rule price** and the sheet. If the rule

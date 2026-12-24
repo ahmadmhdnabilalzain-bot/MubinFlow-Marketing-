@@ -8,7 +8,7 @@
 - Reviews: `marketing-strategist`: change, 2027-01-10
 - Sign-off: `account-manager`, 2027-01-11
 
-A week before Ramadan, for a regulated clinic: most of the work is
+Four weeks before Ramadan, for a regulated clinic: most of the work is
 saying no. All figures are invented. Follows the
 [template](../templates/trend-watch.md).
 
@@ -32,24 +32,7 @@ saying no. All figures are invented. Follows the
   source make a thing rising.
 
 ## Rising
-1. What: "skin before Ramadan" searches (English and the Arabic for
-   skin care in Ramadan).
-   - Kind: search.
-   - Where seen: Google, region UAE, English and Arabic.
-   - Figures it rests on: English 7-day mean 31 against 14 over 28
-     days, ratio 2.2, five days above; Arabic 7-day mean 18 against 7,
-     ratio 2.6. Last year's same weeks, the 28 days before Ramadan
-     2026, showed ratios of 2.0 and 2.4: this is season, not new.
-   - First seen: 2026-12-28.
-   - Stage: rise (a season).
-   - Fit: yes. Audience pass, pillar (education) pass, voice pass,
-     product pass, make pass.
-   - Risk: small. Claims: the doctor reviews every line.
-   - Rights: cleared (no sound).
-   - Call: calendar. Moves to the Ramadan plan: posts in weeks 2027-W03
-     to W05, ahead of the moon window. By Mon 2027-01-04 12:00 Gulf
-     time for the slot idea to be approved.
-2. What: a "doctor explains" reel format with a sketch of the skin on
+1. What: a "doctor explains" reel format with a sketch of the skin on
    a whiteboard and no result shown.
    - Kind: format.
    - Where seen: Instagram Reels; 3 of the 6 accounts; English and
@@ -59,6 +42,7 @@ saying no. All figures are invented. Follows the
      other reels (7 and 48 posts); likes hidden on 1 account, views
      used. Second kind: the TikTok beauty hashtag
      search on 2027-01-09 shows its hashtag new.
+   - Rules met: posts, list.
    - First seen: 2026-12-30.
    - Stage: rise.
    - Fit: yes. Voice passes: the doctor speaks plainly.
@@ -66,6 +50,14 @@ saying no. All figures are invented. Follows the
    - Rights: cleared (no sound; room voice).
    - Call: ride. By Thu 2027-01-14 12:00 Gulf time, after Dr Reem
      reads the script.
+
+Seasonal, not rising (goes to the calendar): "skin before Ramadan"
+searches, English and Arabic, Google, region UAE. English 7-day mean 31
+against 14 over 28 days, ratio 2.2, five days above; Arabic 18 against
+7, ratio 2.6. The 28 days before Ramadan 2026 showed ratios of 2.0 and
+2.4: this is season, not new, and it is one kind of source. Posts go in
+weeks 2027-W03 to W05, ahead of the moon window; the doctor reviews
+every line. The slot idea is approved by Mon 2027-01-11 12:00 Gulf time.
 
 ## Passed
 - What: the "glass skin" before-and-after format. Why: the clinic's
@@ -83,12 +75,13 @@ saying no. All figures are invented. Follows the
 ## Slots
 1. Slot: Thu 2027-01-14, Instagram Reels. Idea:
    "ما تحتاجه بشرتك قبل رمضان" (what your skin needs before
-   Ramadan), the doctor on the whiteboard. Thing used: Rising 2.
+   Ramadan), the doctor on the whiteboard. Thing used: Rising 1.
    Fits education. Leaders post results and offers; this posts a rule, in
    Arabic. Make time: 3 hours after the script is read. Language: Arabic.
 2. Slot: Tue 2027-01-19, carousel. Idea: "Skin in Ramadan: five
-   questions your doctor hears". Thing used: Rising 1, moved to the
-   Ramadan plan. Fits education. Leaders post routines; this answers
+   questions your doctor hears". Thing used: the Ramadan
+   searches, in the calendar.
+   Fits education. Leaders post routines; this answers
    questions. Make time: 4 hours. Language: English.
 3. Slot: Sun 2027-01-17, stories. Idea: no fitting thing.
 
@@ -105,7 +98,7 @@ saying no. All figures are invented. Follows the
   this audience. Open slot: none. Care: none.
 - About 2027-02-08, Ramadan begins (moon; an estimate, crescent sought
   on 2027-02-07). Source: market pack moving calendar. Meaning: the
-  season of Rising 1. Open slot: 2027-01-19. Care: tone communal;
+  season of the Ramadan searches. Open slot: 2027-01-19. Care: tone communal;
   never state the day before it is announced.
 - 2027-02-14 Valentine's Day (fixed). Meaning: retail and
   expatriate. Open slot: none. Care: the clinic enters no offer;
@@ -121,6 +114,6 @@ saying no. All figures are invented. Follows the
 ## Hand-off
 | To | What they do next | By |
 | --- | --- | --- |
-| `social-media-manager` | Place slots; move Rising 1 | 2027-01-13 |
+| `social-media-manager` | Place slots; plan the Ramadan posts | 2027-01-13 |
 | `creative-director` | Judge the whiteboard reel and the ideas | 2027-01-12 |
 | `copywriter` | Write the Arabic script for the doctor's read | 2027-01-12 |

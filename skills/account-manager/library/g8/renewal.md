@@ -31,7 +31,7 @@ Most renewal slips are a missed notice window, not a lost client. Read
 the term, the auto-renewal clause and the notice period in the signed
 contract ([clause reading](clause-reading.md)); then count back from
 the end date. The script `scripts/renewal-calendar.mjs` does it:
-`node skills/account-manager/scripts/renewal-calendar.mjs 2027-06-30
+`skills/account-manager/scripts/renewal-calendar.mjs 2027-06-30
 --notice 60` (run 2026-12-14) prints a notice deadline of 2027-05-01 and
 moves a step that lands on a Saturday or Sunday back to Friday
 2027-04-30; `--blackout from:to` keeps steps out of a holiday window
@@ -55,7 +55,7 @@ A renewal review shows five things, one page each at most [judgment]:
 Gainsight's guide quotes research that B2B customers with strong
 executive engagement are 2.5 times more likely to renew [S12172]. It
 is software-vendor research, not agency packages and not this market:
-read it as a direction, and get the sponsor in the room.
+read it as a direction, and keep the sponsor on the thread.
 
 ### Forecasting a renewal
 
@@ -72,22 +72,22 @@ read it as a direction, and get the sponsor in the room.
 Risk signals: slow replies, a new marketing head, approvals going to
 procurement, requests for a "proposal comparison", payment slowing,
 silence in meetings. Responses:
-1. Meet the sponsor in person within a week.
+1. Write to the sponsor within a week.
 2. Ask: "what would have to be true for you to renew?".
 3. Fix the named gap with a dated plan; do not discount first.
-4. If price is the issue, trade scope or term for price; see
+4. If price is the issue, offer the smaller package; price stays; see
    [negotiation moves](negotiation-moves.md).
 5. If the decision is already made, ask for a clean handover and an
-   exit meeting ([offboarding](../../playbooks/offboarding.md)); a
+   written exit note ([offboarding](../../playbooks/offboarding.md)); a
    graceful exit can return later.
 
 ## Save plays
 
 - Quick win: a visible result inside 30 days.
-- Executive reset: meet the new sponsor with a one-page plan.
+- Executive reset: write to the new sponsor with a one-page plan.
 - Scope reshape: smaller scope at the same margin to keep the seat.
-- Timing or format trade: a later start, a different payment
-  schedule or a different report format; never a lower rate.
+- Timing or format trade: a later start or a different report format;
+  never payment terms or a lower rate.
 
 Price discipline: none of the save plays sells below the cost sheet
 price in [account financials](../../frameworks/account-financials.md).
@@ -100,7 +100,7 @@ price). Scope, timing or format moves; the price floor stays.
 | Situation | Play | Why not the others |
 | --- | --- | --- |
 | Happy, auto-renew | Early review and rate note | Silence hides drift |
-| New sponsor | Reset meeting | A renewal letter is cold |
+| New sponsor | Reset note | A renewal letter is cold |
 | Price-led rival bid | Trade term or scope | Matching price erodes margin |
 | Large buyer | Treat as a bid | A letter will not do |
 

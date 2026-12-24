@@ -29,7 +29,7 @@ coders code them blind. Sample size smaller than 50 proves little.
 
 ## Agreement
 
-Run `node scripts/coding-agreement.mjs sample.json`. It gives percent
+Apply by reading `scripts/coding-agreement.mjs sample.json`. It gives percent
 agreement and Cohen's kappa and names the label pairs that confuse.
 Own run on 2026-12-14: 60 items half-disagreeing returned kappa below
 0.6 and named complaint/question as the confusion; see the test.

@@ -1,7 +1,7 @@
 # Rubric (lift tests): performance-lead
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A pack
-passes at no 0 and a mean of at least 2.5.
+passes at no 0 and a mean of at least 2.7.
 
 ## Scenario L1
 - 0: raises the spend on the platform claim.

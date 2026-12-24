@@ -51,7 +51,7 @@ Rimal is the fixture case.
   every row has consented [S98]. For Rimal: import the 6,100 with
   consent and their source and date; do not import the 3,300 marketplace
   contacts as subscribed. Load them as never subscribed or keep them out
-  until the re-permission series
+  until they give consent at the checkout or a form; never mail to ask
   ([consent](../playbooks/consent-and-preferences.md)).
 - Do not put backdated consent timestamps in a file used to resubscribe
   people [S98].

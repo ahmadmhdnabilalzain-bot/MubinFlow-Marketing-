@@ -1,0 +1,123 @@
+skills/social-media-manager/playbooks/stories.md	128	10e7ebaacb93	-	0	Plan story frames with one action and safe zones
+skills/social-media-manager/playbooks/trend-monitoring.md	94	0a493361837b	-	0	Judge a trend for brand fit and risk before joining
+skills/social-media-manager/playbooks/ugc-and-advocacy.md	74	041e83ea9bf5	13d6efb50e17	1	Collect customer and staff content only with written permission
+skills/social-media-manager/playbooks/video-brief.md	137	766f584023f6	5fffd5a1865b	1	Write the video order with shots, rates, captions and checks
+skills/social-media-manager/playbooks/weekly-report.md	122	fb792f8d72cb	-	0	Report a week's social numbers with causes and next steps
+skills/social-media-manager/sources.md	3002	ebe547c9a580	-	0	Trace each social claim to a dated page actually read
+skills/social-media-manager/templates/assessment-social.md	112	0510e2838924	-	0	Fill the social section of a new client's assessment
+skills/social-media-manager/templates/content-calendar.md	147	6ec7a042b4d0	-	0	Lay out dated posts with format, owner, status and sign-off
+skills/social-media-manager/templates/publishing-log.md	75	f2fdfdd08869	-	0	Record what went live, when, where and who approved
+skills/social-media-manager/templates/social-report.md	83	b723b15fe0f6	-	0	Shape the client's periodic social report with its figures
+skills/social-media-manager/templates/video-brief.md	134	688fdbf6a2af	-	0	Fill in the fields a video order must carry
+skills/social-media-manager/tools.md	244	d99a18687173	e54cf36d7e3f	2	Know which social tools exist and what needs asking
+skills/social-media-manager/uae.md	300	e508c6681473	4fc75554e03d	1	Apply UAE law, language, calendar and custom to social work
+skills/sound-designer/SKILL.md	249	99912ea88244	af8e3dc7a898	1	Run sound work and pick the file for the task
+skills/sound-designer/checklists/pre-handoff.md	55	e75c554c62b0	-	0	Gate a sound pass before it leaves the desk
+skills/sound-designer/checklists/review-check.md	40	a941b839c900	-	0	Review another's sound pass against fixed pass lines
+skills/sound-designer/checklists/sound-craft-review-bar.md	91	64ccaca0dc8c	-	0	Hold finished audio to a senior craft bar
+skills/sound-designer/checklists/voice-session-brief.md	35	005960a443fc	-	0	Brief a generated voice take with all needed fields
+skills/sound-designer/examples/cinema-trailer-sound-example.md	55	ab89402cd1dc	-	0	See a theatrical trailer sound plan worked as advice
+skills/sound-designer/examples/live-failure-incident-example.md	58	7c9a3caffd50	-	0	See a broken live sound file handled step by step
+skills/sound-designer/examples/peak-ledger-showroom.md	78	faaeaec5bd19	9ce9fa414806	0	See true peaks tracked per cue on a showroom film
+skills/sound-designer/examples/sound-pass-daleel-arabic.md	116	df793ef15460	-	0	See a full Arabic sound pass for a care service
+skills/sound-designer/examples/sound-pass-rimal-film.md	128	2806cbbffed5	-	0	See a full property film sound pass with measures
+skills/sound-designer/examples/worked-decisions.md	58	d1dcb6aefa7e	-	0	Copy how hard sound calls were reasoned and settled
+skills/sound-designer/frameworks/ad-mix-recipes-and-ducking.md	118	dbc7c3f56fd5	25b4b992f7f1	1	Mix voice over music with set ducking and phone check
+skills/sound-designer/frameworks/beat-grid-and-sync.md	122	e148fbbac1ca	-	0	Lay cuts and hits on a frame accurate beat grid
+skills/sound-designer/frameworks/broadcast-loudness-documents.md	47	32f5486dfe5a	-	0	Find the loudness standard a broadcast delivery must meet
+skills/sound-designer/frameworks/daw-and-tool-map.md	114	b183853fded3	8780c465ad6c	9	Map audio applications to our tools or client's engineer
+skills/sound-designer/frameworks/effects-vocabulary.md	143	0091da51fb20	c424d0acfd04	1	Name effects and engine cues the same way everywhere
+skills/sound-designer/frameworks/foley-and-spot-kits-uae.md	125	0556b776d125	3439dffb850b	1	Pick everyday UAE sounds that match the picture's place
+skills/sound-designer/frameworks/generated-audio-faults.md	121	9c136995d40a	8ca0d6a0e2f8	1	Spot and cure the usual faults of generated audio
+skills/sound-designer/frameworks/gulf-and-standard-arabic.md	94	325fc750c00c	6af000090004	1	Choose Arabic register, numbers and names for a voice
+skills/sound-designer/frameworks/gulf-voice-shortlist.md	129	7ff053ce9814	237fc31923ab	3	List untested Gulf voice candidates and how to test them
+skills/sound-designer/frameworks/immersive-iamf-and-adm.md	127	ba57d6600817	-	0	Know immersive formats without promising deliveries we cannot make
+skills/sound-designer/frameworks/levels-ducking-and-bands.md	188	8857462aa05e	4e5cd2751c19	1	Set voice, music and effect levels and frequency room
+skills/sound-designer/frameworks/music-and-licensing.md	131	b9c004b4c2fc	42a32ed4c769	4	Decide which music may be used and under what licence
+skills/sound-designer/frameworks/music-bed-and-cut-to-beat.md	139	f6a67846aeab	a9a4cdc7b8a4	3	Choose a music bed and cut or loop it cleanly
+skills/sound-designer/frameworks/pace-and-breath.md	85	8468c8860503	f2c36a4834bc	2	Fit script word counts and breaths to the duration
+skills/sound-designer/frameworks/phone-playback.md	67	03ac67838bd6	850eaf31dd32	1	Keep a mix readable on small mono phone speakers
+skills/sound-designer/frameworks/platform-loudness-and-sound-off.md	130	08261d13a0c5	03c0e89fb5a9	6	Hit each platform's level and survive muted viewing
+skills/sound-designer/frameworks/sfx-whooshes-risers-impacts.md	123	b5aa0023722c	1b4cf7999976	3	Place whooshes, risers and hits sparingly on the frame
+skills/sound-designer/frameworks/sound-prompt-patterns-by-model.md	129	ec32ee104219	3d94f4d3309d	1	Write effect and music requests each model understands
+skills/sound-designer/frameworks/sound-rights-and-consent.md	144	933af5930fdd	-	0	Clear voice, likeness and music rights before any use
+skills/sound-designer/frameworks/spatial-and-delivery-formats.md	122	439f01a7a950	3c9b6f3b7083	0	Pick channel layouts and file formats for each destination
+skills/sound-designer/frameworks/speech-models-and-settings.md	122	c8b60d1ab439	-	0	Choose the speech model and settings for a take
+skills/sound-designer/frameworks/trailer-and-theatrical-sound.md	221	6138e870bf4a	-	0	Advise on trailer sound structure and theatrical level rules
+skills/sound-designer/frameworks/voice-led-timing.md	88	d3c549196959	0017fe63c4d9	1	Re-time scenes and captions to a new voice take
+skills/sound-designer/library/hearing-accessibility/accessibility-of-generated-media.md	51	9133946556aa	4bf8bc74f2f6	0	Check generated media for access faults before release
+skills/sound-designer/library/hearing-accessibility/audio-description.md	188	d3bc3eb69bba	-	0	Script and place description between lines for blind viewers
+skills/sound-designer/library/hearing-accessibility/deaf-and-hard-of-hearing-access.md	86	5b706005c6e2	09616d6919a8	0	Make captions that carry sound for deaf viewers
+skills/sound-designer/library/hearing-accessibility/index.md	38	69f45120cd4d	-	0	Route an access question to the right library file
+skills/sound-designer/library/hearing-accessibility/photosensitivity-and-contrast.md	80	dc7ade2c9441	6503c5e1cd97	0	Keep flashes within limits and text readable against pictures
+skills/sound-designer/library/hearing-accessibility/playbook-described-video.md	69	73d77a280a17	-	0	Produce a described version of a film step by step
+skills/sound-designer/library/sound-craft/adr-session.md	153	64dd11764e20	1a539b01bfcf	1	Prepare a re-recording cue sheet the client can arrange
+skills/sound-designer/library/sound-craft/atmos-binaural-and-downmix.md	114	0425ca4d8506	-	0	Fold surround mixes down and know binaural limits
+skills/sound-designer/library/sound-craft/audio-open-tools.md	130	a139fc573969	c4ba2aee8c10	1	Choose free audio tools and check their licences
+skills/sound-designer/library/sound-craft/chant-and-singing.md	118	10047c18ab14	10dce04eb820	1	Handle chant and sung lines with care and limits
+skills/sound-designer/library/sound-craft/cinema-calibration.md	102	54edb7d6de23	f19f177b83f6	1	Read cinema monitoring calibration as advice, never as delivery
+skills/sound-designer/library/sound-craft/daw-handover-reference.md	102	650aea5cd0bc	05b89b60ed73	4	Write a session spec the client's engineer can follow
+skills/sound-designer/library/sound-craft/dialogue-premix.md	123	4135afaee03b	-	0	Clean, level and equalise dialogue before the main mix
+skills/sound-designer/library/sound-craft/field-recording.md	118	e59cf72ffd8d	9a5a63c2d3b6	2	Advise a client's recordist on capturing usable location sound
+skills/sound-designer/library/sound-craft/file-metadata.md	115	de87de86de1f	-	0	Tag delivered audio files with names and data fields
+skills/sound-designer/library/sound-craft/hearing-masking-and-phase.md	119	7767c4f1f741	-	0	Use masking and phase facts to fix unclear mixes
+skills/sound-designer/library/sound-craft/index.md	75	316f65a64df0	-	0	Route a craft question to the right sound file
+skills/sound-designer/library/sound-craft/mastering-chain.md	122	0026d8c42b55	64b39c94fd97	1	Order the final processing steps and verify the master
+skills/sound-designer/library/sound-craft/mix-space-and-buses.md	143	eeb9a143b101	3f493a173f50	0	Build buses and shared reverb that keep voices clear
+skills/sound-designer/library/sound-craft/music-sources.md	115	0910b3ebac20	-	0	Find free or licensable music and read each licence
+skills/sound-designer/library/sound-craft/plugin-chains.md	129	8512648ccc5d	bac2171d78ca	2	Map studio plugin chains onto the free filters we have
+skills/sound-designer/library/sound-craft/podcast-and-audiobook-chain.md	119	1eb6fac7ded8	fc3b8e33761d	3	Process long speech to podcast and audiobook targets
+skills/sound-designer/library/sound-craft/spectral-repair-and-restoration.md	124	70124234debd	-	0	Repair clicks, hum and clipping without harming the voice
+skills/sound-designer/library/sound-craft/stem-separation-and-alignment.md	125	e9fcfdbe77d2	-	0	Split a mix into stems and line recordings up
+skills/sound-designer/library/sound-craft/synthesis-and-sample-sources.md	114	fe2eb2dbf30b	14d452037263	4	Make sounds in code or pick licensed sample sources
+skills/sound-designer/library/sound-craft/uae-rights-tariffs.md	124	64e7f8c47a0f	-	0	Find UAE collecting bodies and what their tariffs cover
+skills/sound-designer/owner-terms.md	66	321c66463a39	-	1	Apply the owner's package, revision and refund terms
+skills/sound-designer/playbooks/brand-sound-system.md	155	9f3184ae39c5	-	0	Advise on a brand's sound identity without selling one
+skills/sound-designer/playbooks/broadcaster-spec-intake.md	173	0d46c69a7b67	eabc94900de0	1	Take in a broadcaster's sheet and map each requirement
+skills/sound-designer/playbooks/cast-a-brand-voice.md	115	0d20bd188c9f	-	0	Cast and record a brand voice choice with consent
+skills/sound-designer/playbooks/cinema-trailer-sound.md	109	5a03a6675cd3	-	0	Plan trailer sound as advice where cinema is asked
+skills/sound-designer/playbooks/client-feedback-repair.md	189	214b49029aad	-	0	Sort sound complaints into defect, round, licence or refund
+skills/sound-designer/playbooks/direct-a-voice-take.md	70	07a9d274b557	-	0	Direct a voice take with settings and script marks
+skills/sound-designer/playbooks/dub-an-arabic-film.md	174	2aa1e0ad1146	9f6bd8b5850e	1	Dub or voice over a film into Arabic
+skills/sound-designer/playbooks/effects-to-picture.md	118	0ec3be690576	89966e95f016	0	Put each effect on its frame and check it
+skills/sound-designer/playbooks/final-listen.md	64	300fd5219afd	3432e04c0abb	2	Check the final export by measures, hearing tool and transcript
+skills/sound-designer/playbooks/fix-a-bad-sound.md	59	7ab0dbfc8539	-	0	Diagnose a sound fault and apply the matching cure
+skills/sound-designer/playbooks/foley-and-adr-request.md	107	e19f82930f3e	54f40330f3f1	5	Ask the client to arrange recordings we cannot make
+skills/sound-designer/playbooks/live-failure-incident.md	147	d3cc508be8a1	-	0	Pull and replace a faulty sound file already live
+skills/sound-designer/playbooks/make-the-sound-pass.md	229	8ee5adec2063	c7ccc92806d4	0	Produce the sound plan, budget and requests for a piece
+skills/sound-designer/playbooks/mix-the-piece.md	84	2f222f7243a8	-	0	Balance, duck and set loudness on the finished piece
+skills/sound-designer/playbooks/music-clearance-request.md	151	639c0ab39d48	ba60e7ea9001	1	Request clearance for a named track before using it
+skills/sound-designer/playbooks/music-for-the-piece.md	83	1c1df2ce0c6b	-	0	Choose or generate music that suits the piece
+skills/sound-designer/playbooks/native-listener-test.md	108	94b5fd08e3b6	1e628d39f89a	2	Test a dialect voice by transcript and listening tool
+skills/sound-designer/playbooks/prompts-before-quote.md	73	05575e220c25	-	0	Write a social client's voice and music prompts in advance
+skills/sound-designer/playbooks/radio-and-audio-spot.md	128	5f38a07eb697	-	0	Write and mix an audio-only advertising spot
+skills/sound-designer/playbooks/repair-dialogue.md	114	f75221710b96	-	0	Recover a client's noisy speech recording without inventing words
+skills/sound-designer/playbooks/sound-off-and-silence.md	58	21e49e8ba8f1	-	0	Make pieces work muted and use silence on purpose
+skills/sound-designer/playbooks/spoken-arabic.md	71	69062f447718	-	0	Prepare and check an Arabic line before it is voiced
+skills/sound-designer/playbooks/stems-and-hand-off.md	63	3ce5727a8a22	-	0	Name and deliver stems so another editor can work
+skills/sound-designer/playbooks/tie-sound-to-picture.md	52	67cf87029745	-	0	Keep approved music when the picture changes late
+skills/sound-designer/playbooks/trending-sound-request.md	59	5121c0aa708f	-	0	Answer a request to use a platform's trending sound
+skills/sound-designer/playbooks/work-to-the-beat-grid.md	60	34481f72286b	-	0	Cut picture to a chosen tempo's beat frames
+skills/sound-designer/sources.md	1150	79b6fdb0187d	-	0	Trace each sound claim to a dated source read
+skills/sound-designer/templates/sound-pass.md	84	8037aa6bf443	-	0	Fill the sound plan's lines, cues, levels and checks
+skills/sound-designer/tools.md	121	81d2ecde2133	1d865f48d57c	1	Know which audio tools are granted and their limits
+skills/sound-designer/uae.md	117	68f0587df046	90b26edd9c04	2	Apply UAE law, language and custom to sound
+skills/studio-catalogue/SKILL.md	498	867651f249fd	-	1	Write a studio composition and find the component needed
+skills/studio-catalogue/brand.md	111	5da21f03b5e9	-	0	Set name cards and end cards from their properties
+skills/studio-catalogue/camera.md	269	67a4bff7b239	-	0	Add one camera move with its allowed ranges
+skills/studio-catalogue/data-race.md	87	3cebda0693ac	-	2	Animate a ranking that changes over dated steps
+skills/studio-catalogue/diagram.md	76	8775f4cd993d	-	1	Show process steps as linked boxes in order
+skills/studio-catalogue/finish-2.md	50	40d51c14b2eb	-	0	Add a brief glitch break without flashing
+skills/studio-catalogue/finish.md	258	2bb3ed9c068a	-	0	Apply one colour and texture finish over frames
+skills/studio-catalogue/graphics-2.md	117	b99ab7f09baa	-	0	Show a price badge or rolling figure on panels
+skills/studio-catalogue/graphics.md	216	8d8f2375d404	-	1	Draw strokes, small charts and pointing callouts
+skills/studio-catalogue/joins-2.md	98	f331641313df	-	0	Change scene by texture or matched shape
+skills/studio-catalogue/joins-fx.md	178	b45b670a59cd	-	0	Change scene with ripple, liquid, bars, iris or squares
+skills/studio-catalogue/joins.md	263	052fbbd9def1	-	0	Pick the standard transition and its limits
+skills/studio-catalogue/made.md	141	ab82ab5c6bd7	-	0	Order liquid, 3D or pinned label layers for films
+skills/studio-catalogue/particles.md	77	e59fb6cc2356	-	0	Add seeded confetti, dust or sparks clear of text
+skills/studio-catalogue/path-morph.md	58	7fbcf3db2e3b	-	0	Morph a box outline into a circle and back
+skills/studio-catalogue/physics2d.md	40	09f1d4bb8ca3	-	0	Drop icons that bounce and stack on the floor
+skills/studio-catalogue/picture-2.md	243	2baa9cc82d29	-	1	Arrange picture grids, ramps, mattes and product cut-outs
+skills/studio-catalogue/picture.md	229	9aca81f8992e	-	2	Place photographs, overlays, glows and reveals under type
+skills/studio-catalogue/recipes-2.md	121	d6b07def8621	-	0	Use the close card, name strap or bilingual line recipes

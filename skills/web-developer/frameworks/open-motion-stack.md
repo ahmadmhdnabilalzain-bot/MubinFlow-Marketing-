@@ -5,7 +5,7 @@ Use when a site needs scroll stories, page transitions, timelines,
 or Apache-2.0), pinned, with the licence read from the package's own
 file. GSAP is not in it: see [GSAP to open map](gsap-to-open-map.md).
 
-Verified: 2026-12-11; Lenis and Baseline lines re-read 2026-12-14
+Verified: 2026-12-11; Baseline lines re-read 2026-12-14
 
 ## Pinned versions (read from the npm registry on 2026-12-11)
 

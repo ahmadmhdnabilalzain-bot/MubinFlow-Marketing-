@@ -110,10 +110,12 @@ These are not built here. A plan avoids shots that need them, or names
 them as held for a human or a later tool.
 
 1. **Full 3D scene render of a product** (turntable, studio light, real
-   reflections): the survey of 3D routes sits in the 3D unit; until it
-   is available, product CGI uses the client's photographs (M1 to M3).
-2. **Fluid and smoke simulation** for video: no solver. Liquids and
-   smoke come from film models or plates (S-section).
+   reflections): needs a supplied, scanned or generated model (M4; the
+   blender pack). Without one, the client's photographs (M1 to M3).
+2. **Fluid and smoke simulation** for video: none in the finishing
+   engine. Liquids and smoke come from film models or plates
+   (S-section); bakes are described in the `blender` pack,
+   `b4-liquids-and-sims.md`.
 3. **Video object removal and inpainting** (a clean plate for moving
    footage): only still-based clean plates (C14 to C19).
 4. **3D camera solve** (match moving in free space): only a point or

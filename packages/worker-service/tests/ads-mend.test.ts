@@ -99,11 +99,12 @@ describe("the client's own change to the words", () => {
   });
   it("passes the same checks as ours", () => {
     const w = { en: "The best bread", ar: "خبز طازج" };
-    expect(adWordsWhy(w)).toContain("claim");
-    expect(adWordsWhy({ ...w, en: "Fresh bread" }, ["bread"]))
+    expect(adWordsWhy(w, [], ["en", "ar"])).toContain("claim");
+    expect(adWordsWhy({ ...w, en: "Fresh bread" }, ["bread"],
+      ["en", "ar"]))
       .toContain("never");
     expect(adWordsWhy({ en: "Fresh", ar: "خبز", search: { keywords: ["a"],
-      headlines: ["one"], descriptions: ["x", "y"] } }))
+      headlines: ["one"], descriptions: ["x", "y"] } }, [], ["en", "ar"]))
       .toContain("headlines");
   });
 });
@@ -160,5 +161,36 @@ describe("a pause that does not go through", () => {
     expect((await r.msgs()).map((m) => m.en).join(" "))
       .toContain("could not pause");
     expect((await r.records.list("senior-queue")).length).toBeGreaterThan(0);
+  });
+});
+
+describe("best and first need a proof on the claims record", () => {
+  const ar = "خبز طازج";
+  const BOTH = ["en", "ar"] as const;
+  const proof = [{ words: "the first bakery in Ajman",
+    source: "trade licence dated 2019" }];
+  it("refuses them with no proof", () => {
+    for (const en of ["The best bread", "The first bakery in Ajman",
+      "A leading bakery"]) {
+      expect(adWordsWhy({ en, ar }, [], BOTH)).toContain("claim");
+    }
+  });
+  it("passes the proven claim and nothing beside it", () => {
+    const en = "Visit the first bakery in Ajman";
+    expect(adWordsWhy({ en, ar }, [], BOTH, proof)).toBeNull();
+    expect(adWordsWhy({ en: `${en}, the best`, ar }, [], BOTH, proof))
+      .toContain("claim");
+    expect(adWordsWhy({ en, ar }, [], BOTH, [{ ...proof[0]!, source: " " }]))
+      .toContain("claim");
+  });
+  it("reads first as a rank only", () => {
+    for (const en of ["10% off your first order", "First, pick a loaf",
+      "Be the first to taste it"]) {
+      expect(adWordsWhy({ en, ar }, [], BOTH)).toBeNull();
+    }
+  });
+  it("never passes a guarantee", () => {
+    expect(adWordsWhy({ en: "Guaranteed fresh", ar }, [], BOTH,
+      [{ words: "Guaranteed fresh", source: "us" }])).toContain("claim");
   });
 });

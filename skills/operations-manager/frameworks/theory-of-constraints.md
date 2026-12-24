@@ -20,8 +20,8 @@ marketing, not operations.
 3. **Subordinate** everything else to it [S3]. Upstream stages release
    work at the constraint's pace; downstream stages clear its output
    first. Done when WIP in front of the constraint is capped.
-4. **Elevate** it: bigger changes or spend [S3]. Add a person, an agent,
-   a freelancer or a tool. Only after steps 2 and 3. Done when the
+4. **Elevate** it: bigger changes or spend [S3]. Add agent runs or
+   a tool. Only after steps 2 and 3. Done when the
    spend is approved and throughput is re-measured.
 5. **Repeat** when the constraint moves, and watch for habits that
    have become the new limit [S3]. Done when the review names the

@@ -11,7 +11,8 @@ register();
 const c = await import('../packages/contract/src/index.ts');
 
 const LONG = 'See complete business systems built for the work you do.';
-const fails = (headline, signed) => c.marketingCdMath('page', false,
+const fails = (headline, signed, kind = 'ad') => c.marketingCdMath(kind,
+  false,
   { hook: 10, arc: 10, brand: 10, copy: 10, restraint: 10 },
   c.marketingCdCount({ template: false, headline, ctas: [], copy: [],
     brief: [], focal: null, hasResult: false }), false,
@@ -24,7 +25,15 @@ test('1 the signed headline alone may be eight words or more', () => {
   assert.match(fails(LONG, ['Another line.']).join(), /headline of 10/);
   const bar = fs.readFileSync(
     'skills/creative-director/checklists/review-bar.md', 'utf8');
-  assert.match(bar.replace(/\s+/g, ' '), /signed concept's headline word/);
+  assert.match(bar.replace(/\s+/g, ' '),
+    /never fails by its word count alone/);
+});
+
+test('5bb: on a website no word count alone refuses a headline', () => {
+  for (const kind of ['page', 'card-page']) {
+    assert.deepEqual(fails(`${LONG} Now.`, [], kind), [], kind);
+  }
+  assert.match(fails(LONG, [], 'post').join(), /headline of 10/);
 });
 
 const ORDER = { client: 'demo' };

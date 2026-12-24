@@ -42,7 +42,7 @@ export const SOURCE = {
         "action": "Book a demo",
       },
       "projects": {
-        "name": "Projects Management",
+        "name": "Projects",
       },
       "legal": {
         "name": "Legal",
@@ -111,7 +111,7 @@ export const SOURCE = {
         "action": "طلب عرض توضيحي",
       },
       "projects": {
-        "name": "إدارة المشاريع",
+        "name": "المشاريع",
       },
       "legal": {
         "name": "القانون",

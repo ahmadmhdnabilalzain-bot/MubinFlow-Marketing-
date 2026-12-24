@@ -48,13 +48,13 @@ rules as the limit:
    any broadcast list (see [UAE](../uae.md), section 6).
 5. Hand-off: a qualified lead goes to a named person by WhatsApp or
    the booking route with the post id and keyword recorded.
-6. Review: an automated run tests the flow on a spare account weekly; a broken
-   flow loses leads silently.
+6. Review: the client tests the flow on a spare account weekly; a
+   broken flow loses leads silently.
 
 How the agent gets this result: it writes the flow spec (keywords,
-messages, branches, hand-off, stop words); a person builds it in the
-tool or the app; the agent uses the app's inbox tools to classify
-and route what arrives. The agent never messages strangers.
+messages, branches, hand-off, stop words); the client builds it in
+the tool or the app. Inbox replies belong to the ads management
+service (4uo). The agent never messages strangers.
 
 ## Measure
 

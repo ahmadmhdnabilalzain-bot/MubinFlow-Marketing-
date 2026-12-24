@@ -7,7 +7,7 @@ import { chain, END_709 } from './rec709.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { LOUD } from './social-genfilm-finish.mjs';
+import { LOUD, musicDoor } from './social-genfilm-finish.mjs';
 import { assemblePorts } from './social-genfilm-assemble-ports.mjs';
 
 const here = new URL('../../', import.meta.url);
@@ -20,7 +20,8 @@ const ffmpeg = (args) => {
 };
 
 /** `o`: { ctx (the call context of a paid door), metered (step, fn) }
- * for the music; both optional (no music door without them). */
+ * for the music; both optional (no music door without them).
+ * `musicPlanInPlace` opens that door (see musicDoor). */
 export async function finishPorts(o = {}) {
   const g = await mod('packages/edit/src/grade.ts');
   const s = await mod('packages/edit/src/stats.ts');
@@ -42,7 +43,7 @@ export async function finishPorts(o = {}) {
     normalise: (file) => ln.normaliseLoudness(file, LOUD,
       { codec: 'AAC', kbps: 192 }),
     ...assemblePorts(o.assemble),
-    ...(o.music ? { music: o.music } : {}),
+    ...(o.music ? { music: musicDoor(o) } : {}),
     /** The bed under the film's own sound at a fifth of its level,
      * faded out over the last second; the picture is copied. */
     async mix(film, bed, secs) {

@@ -1,5 +1,8 @@
 # Price research: Van Westendorp, Gabor-Granger, conjoint
 
+> Parked (4qq): no price study is run until the owner reopens pricing;
+> only the two social packages have told prices (4ro).
+
 Verified: 2026-12-13. Read when a package is to be sold to many buyers
 and someone asks "what will the market pay", when tiers or variants are
 being built, or when a client's own survey or a rival's price page has to
@@ -81,7 +84,7 @@ where the fewest people reject the price from either side [S5828].
    are noise.
 3. Drop illogical rows (too cheap above cheap, or expensive below cheap):
    the script does it and reports how many.
-4. Run: `node scripts/price-research.mjs vw survey.csv`; read the range
+4. Apply by reading: `scripts/price-research.mjs vw survey.csv`; read the range
    and note any inversion (marginal cheapness above marginal
    expensiveness means the questions were misread; rerun the wording).
 
@@ -91,7 +94,7 @@ tells acceptability, not demand: it does not say how many would buy
 [S5828].
 
 **Trap.** Respondents read "too cheap" as "cheapest" and answer low;
-test the wording on five people first. A second trap: treating the
+have a fresh reader agent read the wording first. A second trap: treating the
 optimal point as the price to charge. Here it is a check on the rule
 price, nothing more.
 
@@ -117,7 +120,7 @@ to be confident in [S5826].
    plus 30%, at even steps `[judgment]`.
 2. Ask the follow-on question (higher after yes, lower after no) so each
    respondent's ceiling is found; file `max_price` per respondent.
-3. Run `node scripts/price-research.mjs gg survey.csv --cost N`, with N
+3. Apply by reading `scripts/price-research.mjs gg survey.csv --cost N`, with N
    the sheet cost in the same unit. The script gives demand, revenue and
    profit at each price, and flags a peak at the edge of the tested range
    (extend the range and run again).

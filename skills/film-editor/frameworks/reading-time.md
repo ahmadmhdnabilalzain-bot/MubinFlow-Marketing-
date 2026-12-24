@@ -32,8 +32,8 @@ pack; this file is the timing.
   film's hero title holds 3.5 s and its studio mark 3 s.
 - An end card with a price or terms takes the longer sum instead: counted
   characters / 17, plus 2 s to recognise it, plus 2 s for the price or
-  terms ([words on screen](
-  ../../quality-reviewer/frameworks/words-on-screen-and-captions.md)).
+  terms (words on screen (
+  `../../quality-reviewer/frameworks/words-on-screen-and-captions.md`)).
 
 ## Subtitle limits for longer lines
 
@@ -62,8 +62,9 @@ vertical film is read on a phone, so keep to:
 ## Timing against the voice
 
 Speech comes as a generated voice asset before the picture is cut. The
-suite cannot time words (a recogniser is not connected [S19]); you have
-loudness and silence. So:
+edit suite cannot time words [S19]; the voice adapter's Scribe call gives
+word times (`packages/media-gen`, `stt-scribe.ts`). Use them where you have
+them, else loudness and silence:
 
 1. Find each phrase's start and end from silence gaps of 0.2 s or more
    in the voice file; the gap is the phrase boundary.

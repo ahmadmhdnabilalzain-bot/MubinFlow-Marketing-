@@ -23,7 +23,7 @@
 - Awareness stage: product; they know the resort, not that it has changed.
 - Single action: book on the QR page.
 - Language and address: both; Arabic written first-hand, warm formal MSA,
-  plural address chosen once; reasons in the line below.
+  plural address chosen once.
 - UTM: utm_source=ooh, utm_medium=qr, utm_campaign=raha_reopen_2027.
 - Names: campaign `raha_reopen_2027`; board files `raha_b1_en_v1`.
 Method: write the reader, stage and one action first; every asset

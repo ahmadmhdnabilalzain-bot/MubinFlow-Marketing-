@@ -3,7 +3,7 @@
 Verified: 2026-12-13
 
 Read when a line carries a marker and you must say whether an Emirati
-reader hears it as their own or as the sheet's white dialect, or when
+reader hears it as their own or as the sheet's Gulf words, or when
 a word is on no table. The agency serves the UAE only, so this file
 reads the Emirati voice and the Gulf register as read in the UAE. A
 marker is a hint, not a proof: spelling is unfixed, speakers move
@@ -60,10 +60,10 @@ the attested-usage check before you say it to the author as fact.
 ## Counting markers: is the voice steady
 
 1. List each marker and where it sits: the table (Emirati), the
-   sheet's white dialect, or no table (untabled).
-2. A line whose markers are all tabled Emirati or all white dialect
+   sheet's Gulf words, or no table (untabled).
+2. A line whose markers are all tabled Emirati or all Gulf words
    is steady.
-3. An Emirati marker in a sheet that says white dialect is a finding:
+3. An Emirati marker in a sheet that says Gulf is a finding:
    level 4, "voice not steady". An untabled marker is not counted
    against the voice; it is `unsure` with a named check (below).
 4. Report the count, e.g. "Emirati 2, white 1, untabled 1", with the
@@ -74,7 +74,7 @@ the attested-usage check before you say it to the author as fact.
 1. Find every marker in the line and write where it sits: table,
    sheet or untabled.
 2. Compare with the reader and the sheet in the brief. A marker the
-   sheet does not list is a finding, level 4, with a white-dialect fix.
+   sheet does not list is a finding, level 4, with a Gulf-word fix.
 3. A marker in a persona who is not Emirati (a Filipino technician
    voiced with Emirati words): finding, level 2 if it mocks, level 4
    if merely odd; return `unsure` for the person.
@@ -123,9 +123,9 @@ Worked case (invented; the three words are made up and mean nothing).
 A fictional bank caption holds `بلزوج`, `خنتل` and `سرفيه`; none is on
 the table or in the sheet.
 - Each gets `unsure`; the check named for each is the attested-usage
-  sheet with two dated Gulf sources, filled before release.
+  sheet with two dated UAE sources, filled before release.
 - No replacement line is written. The fix offered for `خنتل` is the
-  one word swapped for the sheet's white-dialect word, glossed, and
+  one word swapped for the sheet's Gulf word, glossed, and
   only if the sheet's check fails.
 - A fourth word, `بلزووووج`, is the first stretched: level 4 for
   register in a bank line, and the secondary harm is named: "reads
@@ -167,11 +167,11 @@ named: attested-usage sheet, two dated sources; no replacement line."
 
 - Local brand, sheet lists Emirati words: keep them and count them;
   why: stripping them makes the voice flat. Not for a brand whose
-  sheet says white dialect.
-- Sheet says white dialect, line has one Emirati marker: level 4,
+  sheet says Gulf.
+- Sheet says Gulf, line has one Emirati marker: level 4,
   swap one word; near alternative, move the sheet if the client wants
   the voice, a decision for the editor.
-- Persona who is not Emirati: Modern Standard, white dialect only if
+- Persona who is not Emirati: Modern Standard, a dialect only if
   asked; never Emirati markers.
 - Word on no table: `unsure` and the attested-usage sheet with two
   dated sources; never a rewritten line.

@@ -24,8 +24,8 @@ phases, owners, gates. Under Open items sits the not-doing list:
 Last year's plan phased spend with the fasting month at 6 per cent
 in February and 12 per cent in March (2026 window: 18 February to
 19 March). This year's window is about 8 February to 9 March (an
-estimate until announced). Run
-`node scripts/window-overlap.mjs 2027-02-08 2027-03-09 2026-02-18
+estimate until announced). Apply by reading
+`scripts/window-overlap.mjs 2027-02-08 2027-03-09 2026-02-18
 2026-03-19`:
 
 | Month | Days this year | Days last year | Change |

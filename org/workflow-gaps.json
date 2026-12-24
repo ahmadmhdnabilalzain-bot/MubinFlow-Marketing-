@@ -800,12 +800,12 @@
   {
    "id": "SOC-12",
    "journey": "social-content",
-   "step": "two revision rounds",
+   "step": "one free revision round",
    "code": "packages/host-prod/src/social-ports.ts:socialBookPorts",
    "test": [
     "packages/host-prod/tests/social-ports.test.ts:",
-    "approve and comment come from the app's act source; two revision ",
-    "rounds run on real comments, a third is refused"
+    "approve and comment come from the app's act source; one free ",
+    "round runs on real comments, a second is refused (5ba)"
    ],
    "live": "docs/verification/w-socprod-run.txt",
    "unit": "W-SOCPROD",

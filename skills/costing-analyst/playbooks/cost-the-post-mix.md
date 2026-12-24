@@ -2,11 +2,11 @@
 
 ## Trigger
 A client's plan holds more than one post type, or the owner asks why
-two packages of the same count price differently.
+two packages of the same count cost differently.
 
 ## Why
 One piece of content is one post whatever it is (owner, LEDGER 4cl),
-yet a film costs about five times a picture
+yet a film costs several times a picture
 ([examples](../examples/package-daily.md)). A fixed price per post
 would make picture-heavy clients subsidise film-heavy ones.
 
@@ -17,7 +17,7 @@ would make picture-heavy clients subsidise film-heavy ones.
    a per-post cost with its lines.
 3. Multiply by counts, add the monthly lines. Done when the total
    equals the sum of lines.
-4. Show the moves: the price if every post is a picture, and if every
+4. Show the moves: the cost if every post is a picture, and if every
    post is a film. Done when both are on the sheet.
 5. If the plan changes (a film swapped for a carousel), re-run steps
    2 to 4 and issue a new sheet.
@@ -33,8 +33,8 @@ would make picture-heavy clients subsidise film-heavy ones.
 - A post that is a story: cost it as the picture it is, or the film.
 
 ## Quality gate
-The all-pictures price is under the mixed price, which is under the
-all-films price; if not, an input is wrong.
+The all-pictures cost is under the mixed cost, which is under the
+all-films cost; if not, an input is wrong.
 
 ## Output
 The sheet's mix block and sensitivity lines.
@@ -48,7 +48,7 @@ Ten minutes once the per-post costs exist.
 
 ## Choosing
 - Fits: any plan with two or more post types, or a question on why
-  two same-count packages price differently.
+  two same-count packages cost differently.
 - Does not fit: a single-type plan (the map and budgets suffice) or a
   shoot (a field-work line, apart).
 - Near alternative, one average post cost: correct only when the mix

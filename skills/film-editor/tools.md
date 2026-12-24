@@ -91,7 +91,9 @@ professional software, check it against the lock list.
 
 Speech as timed words (a Whisper-class model), relighting, cutting a
 subject out, removing an object, enlargement to cinema size and added
-frames [S19]. Each needs a model or service; none is faked. Write the
+frames [S19]. That is the suite only: timed words come from
+`packages/captions` or the voice service ([auto
+captions](playbooks/auto-captions.md)). None is faked. Write the
 need and the frames in Open items and name who it goes to (the
 `compositor` for the cut-outs and clean-up).
 
@@ -101,17 +103,17 @@ Probe every export (size, rate, duration, bytes, loudness, true peak) with
 the host's probe; measure loudness on the exported file, not the mix.
 The platform's or station's delivery spec decides the figure
 ([platform-specs](../platform-specs/SKILL.md)). The rule is in the sound
-designer's [loudness documents](
-../sound-designer/frameworks/broadcast-loudness-documents.md) and its
-[loudness by destination](
-../sound-designer/frameworks/levels-ducking-and-bands.md). Check true
+designer's loudness documents (
+`../sound-designer/frameworks/broadcast-loudness-documents.md`) and its
+loudness by destination (
+`../sound-designer/frameworks/levels-ducking-and-bands.md`). Check true
 peak on the master before the encode: encoding adds up to 1 dB of
 overshoot, so a -1 dBTP ceiling after the encode means about -2 dBTP
 before it [judgment]. Then measure again on the encoded file. The
-FFmpeg way to measure and correct is [audio loudness](
-../ffmpeg/audio-loudness.md); sync limits between sound and picture are
-in [beat grid and sync](
-../sound-designer/frameworks/beat-grid-and-sync.md).
+FFmpeg way to measure and correct is audio loudness (
+`../ffmpeg/audio-loudness.md`); sync limits between sound and picture are
+in beat grid and sync (
+`../sound-designer/frameworks/beat-grid-and-sync.md`).
 
 ## Captions and titles
 

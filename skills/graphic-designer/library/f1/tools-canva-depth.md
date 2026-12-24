@@ -43,20 +43,16 @@ governance is `playbooks/template-system.md`; brand rules are in
   version; mirror layouts, not just text.
 - Resize: Canva can resize one design to other formats; check every
   resize by eye, because text wraps and elements shift
-  (`../platform-specs/SKILL.md` for sizes).
+  (`../../../platform-specs/SKILL.md` for sizes).
 - Templates in a shared folder and one owner per template
   (`design-system-governance.md`).
 
 ## Connector
 
-The session lists a Canva connector with these abilities: create a
-design, edit a design, import from a URL, resize, export, list brand
-kits, search designs, remove a background, separate
-image layers, comment and create a brand template. Pictures are
-not generated there. Use it for
-drafts and resizes; it acts in the owner's account, so create nothing
-live or public without a release (`../compliance/SKILL.md`). Not run
-for this file, to avoid creating items in a real account.
+Our app gives the agent no Canva connector: the agent writes the
+template specification and the client's own staff build it in Canva.
+Nothing goes live or public without a release
+(`../../../compliance/SKILL.md`).
 
 ## Limits
 

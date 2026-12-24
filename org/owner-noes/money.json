@@ -1,0 +1,206 @@
+{
+ "note": [
+   "The owner's noes that stand (LEDGER 5bc), one entry each: the block",
+   "and the attempt that was refused. A \"gap\" has no block yet and must",
+   "get one by its \"due\" date. A no he takes back leaves this list and",
+   "its block together (5bb)."
+ ],
+ "noes": [
+  {
+   "id": "4no",
+   "no": "4no",
+   "words": [
+    "no credits or refunds"
+   ],
+   "instead": [
+    "two revision rounds"
+   ],
+   "block": {
+    "file": "packages/marketing/tests/marketing/no-refund.test.ts",
+    "fn": "sources"
+   },
+   "attempt": {
+    "file": "packages/marketing/tests/marketing/no-refund.test.ts",
+    "test": "no agent tool gives money back"
+   }
+  },
+  {
+   "id": "4qx",
+   "no": "4qx",
+   "words": [
+    "There is no mark paid. it should be automatic by stripe"
+   ],
+   "instead": [
+    "Stripe event"
+   ],
+   "block": {
+    "file": "apps/web/tests/no-mark-paid.test.ts",
+    "fn": "walk"
+   },
+   "attempt": {
+    "file": "apps/web/tests/no-mark-paid.test.ts",
+    "test": "no file outside the allowed list"
+   }
+  },
+  {
+   "id": "4qy",
+   "no": "4qy",
+   "words": [
+    "Change orders is not applicable, no manual adjustments"
+   ],
+   "instead": [
+    "the price list"
+   ],
+   "block": {
+    "file": "apps/web/tests/job-change.test.ts",
+    "fn": "view"
+   },
+   "attempt": {
+    "file": "apps/web/tests/job-change.test.ts",
+    "test": "4qy: no screen, action or command"
+   }
+  },
+  {
+   "id": "4qr",
+   "no": "4qr",
+   "words": [
+    "2 rounds of revisions. That is the maximum"
+   ],
+   "instead": [
+    "a new order"
+   ],
+   "block": {
+    "file": "apps/web/tests/job-change.test.ts",
+    "fn": "say"
+   },
+   "attempt": {
+    "file": "apps/web/tests/job-change.test.ts",
+    "test": "two rounds are included"
+   }
+  },
+  {
+   "id": "4ru",
+   "no": "4ru",
+   "words": [
+    "we are not vat registered so ignore vat totally"
+   ],
+   "instead": [
+    "prices without VAT"
+   ],
+   "block": {
+    "file": "apps/web/tests/no-vat.test.ts",
+    "fn": "vatPaths"
+   },
+   "attempt": {
+    "file": "apps/web/tests/no-vat.test.ts",
+    "test": "planted: a message that names VAT"
+   }
+  },
+  {
+   "id": "4re",
+   "no": "4re",
+   "words": [
+    "a payment should happen prior even doing the concepts"
+   ],
+   "instead": [
+    "pay first"
+   ],
+   "block": {
+    "file": "tools/lib/pay-first.mjs",
+    "fn": "payHolds"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-product.test.mjs",
+    "test": "no 4re:"
+   }
+  },
+  {
+   "id": "5ba",
+   "no": "5ba",
+   "words": [
+    "one free round of changes on each social piece"
+   ],
+   "instead": [
+    "1 round"
+   ],
+   "gap": [
+    "built on claude/w-settled-code (revisions.ts, social-order-",
+    "rules.ts); not merged here"
+   ],
+   "due": "2026-12-28",
+   "blockToBe": "claude/w-settled-code"
+  },
+  {
+   "id": "4qs",
+   "no": "4qs",
+   "words": [
+    "there isnt a deposit, they pay the full amount in advance"
+   ],
+   "instead": [
+    "full payment"
+   ],
+   "block": {
+    "file": "packages/engine/src/marketing/billing-rules.ts",
+    "fn": "marketingEventEffect"
+   },
+   "attempt": {
+    "file": "tools/owner-noes-product.test.mjs",
+    "test": "no 4qs:"
+   }
+  },
+  {
+   "id": "4nr",
+   "no": "4nr",
+   "words": [
+    "we dont have monthly plans, its per job and our packages"
+   ],
+   "instead": [
+    "packages"
+   ],
+   "block": {
+    "file": "tools/period-model-scan.mjs",
+    "fn": "hits"
+   },
+   "attempt": {
+    "file": "tools/period-model-packs.test.mjs",
+    "test": "4nr: the pack scan catches a planted"
+   }
+  },
+  {
+   "id": "4md",
+   "no": "4ys",
+   "words": [
+    "dont put limits on cost, no spending caps"
+   ],
+   "instead": [
+    "log and report the spend"
+   ],
+   "block": {
+    "file": "tools/lib/council-gate.mjs",
+    "fn": "capProblem"
+   },
+   "attempt": {
+    "file": "tools/claude-uncapped.test.mjs",
+    "test": "a council of Claude seats alone is not refused"
+   }
+  },
+  {
+   "id": "4ml",
+   "no": "4ml",
+   "words": [
+    "we cancelled the x5 api rule since ages"
+   ],
+   "instead": [
+    "fixed package prices"
+   ],
+   "block": {
+    "file": "packages/engine/src/marketing/proposal-price.ts",
+    "fn": "marketingFixedPriceFils"
+   },
+   "attempt": {
+    "file": "packages/engine/tests/marketing/proposal.test.ts",
+    "test": "refuses an item not in the table: no price"
+   }
+  }
+ ]
+}

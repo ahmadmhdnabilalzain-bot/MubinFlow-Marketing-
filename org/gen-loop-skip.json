@@ -76,7 +76,9 @@
   {
    "why": "scripted answers for tests",
    "files": [
-    "tools/lib/concept-testkit.mjs"
+    "tools/lib/concept-testkit.mjs",
+    "tools/lib/sector-bar-live-make-testkit.mjs",
+    "tools/lib/sector-bar-seats-testkit.mjs"
    ]
   },
   {

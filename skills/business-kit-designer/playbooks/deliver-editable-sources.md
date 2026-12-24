@@ -30,7 +30,8 @@ client's tools (Word, PowerPoint, Google, none).
    punctuation. Word's automatic shaping is right but fallback fonts break
    joins; PPTX direction is per paragraph and the Arabic master's
    placeholders are right-aligned [judgment]. Done when each file is
-   opened in the app and the Arabic reads.
+   opened in the app and the Arabic reads, or is noted "not checked in
+   <app>".
 4. Read back the exported PDF for dots, joins and order. Done when the
    read-back is signed on the item proof.
 5. Google copies: Docs and Slides are made by uploading the DOCX or PPTX

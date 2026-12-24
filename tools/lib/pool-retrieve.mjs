@@ -5,7 +5,8 @@
 // has an id (path, lines, sha) that goes on the call's pool record.
 import fs from "node:fs";
 import path from "node:path";
-import { open, loadPool, REPO, sha16, PoolRefusal } from "./knowledge-pool.mjs";
+import { open, loadPool, noteFor, REPO, sha16, PoolRefusal }
+  from "./knowledge-pool.mjs";
 import { loadMap } from "./pool-map.mjs";
 
 const STOP = new Set(("about above after again also been being could "
@@ -104,7 +105,8 @@ export function passagesOf(text, size = 1400) {
 
 const hits = (hay, w) => hay.split(w).length - 1;
 
-const packOf = (p) => /^skills\/([\w-]+)\//.exec(p)?.[1];
+export const packOf = (p) =>
+  /^skills\/((?:external\/)?[\w-]+)\//.exec(p)?.[1];
 
 const HEADS = new Map();
 /** What a file says about itself: its path, title and summary and the
@@ -170,7 +172,8 @@ function ownedPacks(root, role) {
 }
 
 // packs every craft may read from, beside those of the opened guides
-const SHARED = ["compliance", "uae-market", "industry-playbooks", "taste"];
+export const SHARED = ["compliance", "uae-market", "industry-playbooks",
+  "taste"];
 // pages of one craft inside a pack of many: the actions that need them
 const CRAFTS = [
   [/(^|[-/])(voice|sound|music|sonic)/,
@@ -275,6 +278,7 @@ function pick(scored, limit, maxChars, lead = [], per = 2, spare = 3) {
 export function passageBlock(passages) {
   if (passages.length === 0) return "";
   return ["## Passages of your service's pool for this task", "",
-    ...passages.flatMap((p) => [`### ${p.id} (${p.sha})`, p.text, ""]),
+    ...passages.flatMap((p) => [`### ${p.id} (${p.sha})`,
+      noteFor(p.path) + p.text, ""]),
   ].join("\n");
 }

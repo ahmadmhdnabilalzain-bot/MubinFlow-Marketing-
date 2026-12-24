@@ -10,11 +10,12 @@ import {
 } from "./social-order-ctx";
 import { makingLine, socialLine } from "./social-order-lines";
 import { calendarize } from "./social-month";
+import { captionFaults } from "./social-caption-gate";
 import {
   announceScripts, planned, scripted, scriptWindow,
 } from "./social-script";
 import type { PicturePipe } from "./social-look";
-import type { PieceState, SocialFacts, SocialPiece }
+import type { PieceState, SeniorAnswer, SocialFacts, SocialPiece }
   from "./social-order-types";
 import type { JobResult } from "./types";
 
@@ -35,16 +36,28 @@ export const plain = (p: SocialPiece): SocialPiece => ({ id: p.id, kind: p.kind,
 
 type Verdict = { piece: SocialPiece } | { reasons: string[] };
 
+/** The gates of words first, then the senior seat; a piece the seat
+ * mends is read by the gates again. */
+async function judge(c: Ctx, p: SocialPiece): Promise<SeniorAnswer> {
+  const rules = await c.p.captionRules?.(c.client, c.order);
+  const before = await captionFaults(p, rules);
+  if (before.length) return { ok: false, reasons: before };
+  const a = await c.p.senior(c.client, c.order, p);
+  if (!a.ok || !a.piece) return a;
+  const after = await captionFaults(a.piece, rules);
+  return after.length ? { ok: false, reasons: after } : a;
+}
+
 /** The senior seat judges a piece before the client sees it; a piece
  * it returns is made again once with its reasons, then held. */
 export async function vetted(c: Ctx, piece: SocialPiece): Promise<Verdict> {
   let cur = piece;
   for (let tries = 0; tries < 2; tries++) {
-    const a = await c.p.senior(c.client, c.order, cur);
+    const a = await judge(c, cur);
     if (a.ok) return { piece: a.piece ?? cur };
     cur = await c.p.repair(c.client, c.order, cur, a.reasons);
   }
-  const last = await c.p.senior(c.client, c.order, cur);
+  const last = await judge(c, cur);
   return last.ok ? { piece: last.piece ?? cur }
     : { reasons: last.reasons };
 }
@@ -89,7 +102,9 @@ export async function carry(c: Ctx, p: PieceState) {
     // shown by itself
     if (c.rec.making?.shownAt) await show(c, p);
     await save(c);
-  } else if (p.check === "returned") await tellHold(c, p);
+  } else if (p.check === "returned" || p.check === "unprepared") {
+    await tellHold(c, p);
+  }
 }
 
 export async function makeFirstSet(c: Ctx, f: SocialFacts):
@@ -145,10 +160,11 @@ export async function makeFirstSet(c: Ctx, f: SocialFacts):
 export async function releaseHeld(c: Ctx) {
   for (const p of c.rec.pieces) {
     const held = p.status === "held" && p.check !== "todo"
-      && p.check !== "passed" && p.check !== "script";
+      && p.check !== "passed" && p.check !== "script"
+      && p.check !== "unprepared";
     if (!held || (p.checkedAt !== undefined
       && hoursSince(p.checkedAt, c.at) < RECHECK_HOURS)) continue;
-    const a = await c.p.senior(c.client, c.order, plain(p));
+    const a = await judge(c, plain(p));
     p.checkedAt = c.at;
     if (!a.ok) p.reasons = a.reasons;
     else {

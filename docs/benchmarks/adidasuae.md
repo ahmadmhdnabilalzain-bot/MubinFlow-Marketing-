@@ -69,11 +69,13 @@ the second page.
 
 Capability: agent and tool: verdict.
 
-- Event recap reel 6-16 s, beat cuts: film-editor, compositor: Close
+- Event recap reel, beat cuts, 30-45 s (theirs run 6-16 s):
+  film-editor, compositor: Close
 - 3D screen mall stunt look: compositor, generation-specialist: Gap
 - Whip-pan and speed-ramp edit: film-editor: Close
 - Crowd scenes as AI characters: generation-specialist: Gap
-- Staged athlete portrait carousel: graphic-designer, Nano Banana: Close
+- Staged athlete portrait carousel: graphic-designer, Nano Banana 3:
+  Close
 - Text-gag skit with piano: film-editor, copywriter: Close
 - Arabic type on screen: compositor, arabic-editor: Close
 - English caption copy: copywriter: Can today
@@ -89,8 +91,8 @@ What closes each Gap or Close:
 
 ## Needs real filming, people or products
 
-- A real car stunt in a real mall and real fans: filmed; an AI crowd would
-  read as fake and is not proven.
+- A real car stunt in a real mall and real fans: the client's own footage
+  (we order no shoot); an AI crowd would read as fake and is not proven.
 - The exact boots and kit: from the client.
 - The star driver: a real person under contract; an AI stand-in must not
   imitate him.

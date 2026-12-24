@@ -87,8 +87,8 @@ rule; this file holds the habit of asking for the proof.
    - qualified: **qualify**, with the qualifier written in the log;
    - uncertain: **ask for approval**, or remove if no answer comes by the
      due date; never run it meanwhile;
-   - unsupported: **remove**, or **ask for approval** only when the client's
-     authorised signatory accepts the risk in writing.
+   - unsupported: **remove**; the client's acceptance of the risk does not
+     put it back.
 6. If proof is missing, soften to what you can prove, remove, or mark
    "needs client document" and keep the draft out of the hand-off until
    it is supplied.
@@ -136,7 +136,7 @@ A typical figure can be true and still mislead. Before it prints:
 6. **The base is every order placed, not only those delivered.** Late
    and failed orders are part of the speed a customer meets. Compute the
    typical figure and the tail on both bases and on the whole period,
-   with the share above the figure beside it: run
+   with the share above the figure beside it: apply by reading
    `scripts/typical-figure.mjs`. Done when both bases are written down.
 7. **Split by daypart, area and busy period**, Ramadan evenings
    included where the client sells then. Done when the worst split is

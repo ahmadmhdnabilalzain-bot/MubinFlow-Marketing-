@@ -105,8 +105,8 @@ Sticky amber bar with the label "Book a call" covers the focused field at
 red text only; add an icon and the words "Phone number needs 9 digits"
 in Arabic and English. The range slider for budget gets two buttons. The
 Arabic block has `lang="ar"` and `dir="rtl"`; the order in the file
-runs right to left by content. Contrast pairs recorded; the audit by a
-person is listed as open.
+runs right to left by content. Contrast pairs recorded; the client's
+own full audit is listed as open.
 
 ## Failure modes
 

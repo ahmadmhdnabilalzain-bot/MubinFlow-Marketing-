@@ -48,7 +48,7 @@ Advice only: we sell no creator work until talent signs up (4so).
 ## Script and questions
 
 `scripts/creator-roi.mjs` has three commands: `roi`, `split` and
-`rate`; run `node skills/social-media-manager/scripts/creator-roi.mjs
+`rate`; apply by reading `skills/social-media-manager/scripts/creator-roi.mjs
 roi --fee 5500 --ad 3000 --views 52000 --engaged 14000 --results 9`. Its test
 sits beside it. Questions with keys are in
 `evals/social-media-manager/j2-questions.md` and `j2-questions-2.md`.

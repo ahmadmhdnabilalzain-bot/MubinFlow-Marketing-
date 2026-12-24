@@ -193,8 +193,8 @@ economics) [judgment].
 - Business-licence authority and advertising rules for the firm's own
   emirate and zone: see [compliance](../compliance/SKILL.md), file
   `map-of-regulators.md`. Tax advice is not a prior-approval sector
-  there; whether another authority covers it was not found. Ask a
-  person.
+  there; whether another authority covers it was not found. Ask the
+  client.
 - Cold email, calls and WhatsApp to the CRM: file
   `electronic-marketing.md` in the same pack; the 1,900-contact list
   needs opt-in evidence first.

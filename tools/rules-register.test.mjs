@@ -20,7 +20,9 @@ const text = (f) => fs.readFileSync(p(f), 'utf8');
 const rows = load(ROOT);
 
 function expected() {
-  const ids = SOURCES.flatMap((s) => s.read(ROOT).map((i) => i.id));
+  // an item the owner withdrew (5bb) has no row
+  const ids = SOURCES.flatMap((s) => s.read(ROOT)
+    .filter((i) => !/^Withdrawn/.test(i.text)).map((i) => i.id));
   const recs = new Set();
   for (const f of fs.readdirSync(p('org/ledger-map'))) {
     const j = JSON.parse(text(`org/ledger-map/${f}`));

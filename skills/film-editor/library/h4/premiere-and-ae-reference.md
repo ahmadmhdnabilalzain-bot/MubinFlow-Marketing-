@@ -12,8 +12,8 @@ who works in Premiere and After Effects, to read a project file they
 return, and to pick the route in
 [nle-seats-and-routes](../../frameworks/nle-seats-and-routes.md) and
 [After Effects and CapCut](../../frameworks/after-effects-and-capcut-routes.md).
-A purchase goes to the Creative Director, then the managing-director
-agent, under the standing rules. References are ideas (4gx).
+A purchase is a new paid tool and needs the owner: raise it with the
+Creative Director. References are ideas (4gx).
 
 ## Sequence settings (read 2026-12-14) [S16703]
 

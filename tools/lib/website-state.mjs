@@ -1,11 +1,13 @@
 // Where a website order stands, from its file alone: the flow's next
 // step, with the client's moves (pick, motion choice, payment, approval)
 // named as steps, and the steps still to come in the flow's order.
+import { designRich } from './rich-media-record.mjs';
 import fs from 'node:fs';
 import { nextStep } from './brand-source.mjs';
-import { orderIsPaid } from './order-wiring.mjs';
+import { motionOf, orderIsPaid } from './order-wiring.mjs';
 import { buildRecordOf } from './build-folder.mjs';
 import { matchDue } from './build-match.mjs';
+import { barDue } from './sector-bar-compare.mjs';
 import { launchDue, launchRound, LIVE } from './site-launch-due.mjs';
 import { cardSequence, onCardPath } from './card-path.mjs';
 import { askProblems, CONCEPT_STEPS, paymentOwed } from './pay-first.mjs';
@@ -18,7 +20,7 @@ export const SEQUENCE = ['floor-guidelines', 'brief-confirm', 'payment',
   'council-record', 'website-concept', 'concept-preview',
   'website-concept-pictures', 'pick', 'website-visuals', 'website-design',
   'website-motion-choice', 'website-motion', 'website-build',
-  'build-match', 'approve', 'hosting', 'launch'];
+  'build-match', 'bar-compare', 'approve', 'hosting', 'launch'];
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
@@ -32,7 +34,10 @@ export function stateOf(order, floorReady = true) {
   const due = launchDue(order);
   if (due) return { step: due, round: launchRound(order),
     ahead: due === LIVE ? [] : ['approve', 'hosting', LIVE] };
-  if (order.live === true) return { step: 'done', done: true };
+  // a client's finished files are handed over: nothing waits after that
+  if (order.live === true || (order.delivered && !order.ownSite)) {
+    return { step: 'done', done: true };
+  }
   const flow = nextStep(order, floorReady, doc).step;
   const signed = list(order.signed);
   let step = flow;
@@ -46,16 +51,24 @@ export function stateOf(order, floorReady = true) {
   const picked = list(order.picks).length > 0;
   const pictured = list(order.records).some((r) =>
     r.artifact === 'website-concept-pictures');
+  const rich = designRich(order);
+  const chosen = motionOf(order);
+  if (chosen && rich && !rich.routes?.some((r) => r.kind === chosen)) {
+    return { step: 'website-design', ahead: aheadOf(order,
+      'website-design') };
+  }
   if (pictured && !picked && PICK_FOR.includes(flow)) step = 'pick';
-  else if (flow === 'website-motion' && !order.motion) {
+  else if (flow === 'website-motion' && !motionOf(order)) {
     step = 'website-motion-choice';
   } else if (flow === 'website-build' && !signed.includes(
     'website-build')) step = orderIsPaid(order) || order.ownSite
     ? 'website-build' : 'payment';
   else if (signed.includes('website-build')) {
     // the built site is compared with the approved picture first (4qh)
-    step = order.approved ? (order.hosting ? 'launch' : 'hosting')
-      : matchDue(order) ? 'build-match' : 'approve';
+    // only our own site has a launch; a client's ends at the hand-over
+    step = order.approved ? (order.hosting && order.ownSite ? 'launch'
+      : 'hosting') : matchDue(order) ? 'build-match'
+      : barDue(order) ? 'bar-compare' : 'approve';
   }
   // a maker's work is filed but not judged: the judging is held (4sm)
   const round = list(order.records).filter((r) => r.artifact === step
@@ -65,18 +78,20 @@ export function stateOf(order, floorReady = true) {
       ahead: aheadOf(order, step) };
   }
   // each build record is compared afresh: its number names the run
-  const build = step === 'build-match' ? buildRecordOf(order) : null;
+  const build = ['build-match', 'bar-compare'].includes(step)
+    ? buildRecordOf(order) : null;
   return { step, ahead: aheadOf(order, step),
     ...(build ? { round: build.n } : {}) };
 }
 
-/** The steps after `step`; a static site holds no film, so its time
- * never counts the motion step (LEDGER 4lo, 4xm). */
+/** The steps after `step`; live 3D is made in the build, so its time
+ * never counts the motion step (LEDGER 5bb, 4xm). */
 function aheadOf(order, step) {
   const seq = sequenceOf(order);
   const at = seq.indexOf(step);
-  const out = at < 0 ? [] : seq.slice(at + 1);
-  return order.motion?.motion === 'static'
+  const out = (at < 0 ? [] : seq.slice(at + 1))
+    .filter((s) => s !== 'launch' || order.ownSite);
+  return order.motion?.motion === 'live-3d'
     ? out.filter((s) => s !== 'website-motion') : out;
 }
 const sequenceOf = (order) => (onCardPath(order) ? cardSequence(order)

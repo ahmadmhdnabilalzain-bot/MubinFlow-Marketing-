@@ -8,10 +8,12 @@ give it `motion` = { family, component, props } naming ONE component below
 (its family is the heading). The plate picture you describe is the source id
 "plate"; a component that takes a source takes that id. The family `made` is
 made for the order before the film: liquid-flow, scene-3d and pinned-label
-are drawn, shot or tracked by the order from the props you give; never name
-their source or track. No object is drawn in code: scene-3d takes only
-subject text or file. Text props are { text, lang } with lang "en" or "ar".
-Props outside what the component takes are refused.
+are cut, shot or tracked by the order from the props you give; never name
+their source or track. No object or liquid is drawn in code: scene-3d takes
+only subject text or file, and liquid-flow takes only a clip of the order
+(supplied, a Blender render or a generated plate). Text props are { text,
+lang } with lang "en" or "ar". Props outside what the component takes are
+refused.
 
 ### type-in-motion
 - headline: The hook or hero line of a beat, built by line, by word or
@@ -160,8 +162,9 @@ Props outside what the component takes are refused.
   track.
 
 ### made
-- liquid-flow: Moving liquid behind or over the picture: a pool of liquid
-  metal, a film of oil, a lava lamp or ink drifting in water. Needs: look.
+- liquid-flow: Moving liquid behind or over the picture, played from a clip
+  the order holds: a supplied film, a Blender render or a generated plate.
+  Needs: file.
 - scene-3d: A lit 3D subject over the picture, filmed by a moving camera:
   the client's own model or a line of extruded type, with the camera orbiting,
   pushing in or flying a curved path through keys. Needs: subject.

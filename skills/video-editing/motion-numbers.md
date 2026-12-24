@@ -25,7 +25,8 @@ from the control points):
 
 Write it on the title sheet as `motion: x from +60 to 0 px, 8 frames,
 cubic-bezier(0, 0, 0.2, 1)`. Frame lengths: in 6 to 12 frames, out 4 to
-8 at 24 to 30 fps.
+8, counted at 24 to 30 fps; double them at 60. A cinematic film runs
+at 24, all other movement at 30 to 60.
 
 ## Legibility numbers
 

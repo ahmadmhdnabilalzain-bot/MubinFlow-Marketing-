@@ -38,8 +38,9 @@ shoot it, and how to keep a model's reading honest. The flow is in
    ones only stills of the page reach Claude Opus. One more with the
    browser asking for reduced motion: the page must keep its meaning
    and stop non-essential motion [S40907].
-2. Shoot at a size the judge can read. The capture's scroll film is a
-   slow scroll top to bottom (`tools/capture.mjs --video`). A recording
+2. Shoot at a size the judge can read. `site_check` with `film` makes a
+   slow scroll film top to bottom; other films are supplied by the
+   builder. A recording
    made by Playwright defaults to the viewport scaled to fit 800 by 800
    and is saved only when the context is closed [S40903]; set the
    size to the viewport so a phone's small type and Arabic dots survive.
@@ -83,7 +84,7 @@ shoot it, and how to keep a model's reading honest. The flow is in
 
 - Script: add a dwell of two seconds on the idle hero, then even scroll
   steps with a one-second pause through the scene, then one step back.
-  Reach the Arabic edition with `capture.mjs --lang ar`. Add a
+  Give `site_check` the Arabic edition's own address. Add a
   reduced-motion film in Arabic on a phone when the budget allows.
 - Page-specific questions go beside the standing ones: counts (how many
   panels, any hidden), what moves and what must stay still, where a trail
@@ -100,8 +101,8 @@ shoot it, and how to keep a model's reading honest. The flow is in
   ([scroll films](../library/film-review/side-by-side-films.md) holds the gate).
 - Whether the Arabic page mirrors the order of its subjects is the
   designer's stated rule; with none stated, the row is `not checked`.
-- Sideways scroll and clipped text by width come from the eight-width
-  render, not from a film.
+- Sideways scroll and clipped text by width come from the all-width render,
+  not from a film.
 - With one judge family (`LEDGER.md` 4kc), scores stay `provisional`
   after a one-film calibration; say so in the record.
 

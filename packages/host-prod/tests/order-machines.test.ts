@@ -148,7 +148,7 @@ describe("a signed paid event reaches each order machine", () => {
         job: "client", jobNumber: "J-1", orderId: w.order, pictures: 5,
         shortlist: ["idea-1", "idea-2", "idea-3", "idea-4", "idea-5"],
         brand: { kind: "existing" }, orderVersion: 1, motion:
-        { motion: "static" }, picks: [{ pick: "idea-1" }], signed: [
+        { motion: "live-3d" }, picks: [{ pick: "idea-1" }], signed: [
           "website-concept", "website-concept-pictures", "website-visuals",
           "website-design", "website-motion"], records: [
           { artifact: "council-record" }, ok.records,
@@ -251,7 +251,7 @@ describe("a signed paid event reaches each order machine", () => {
       // what the chat's hand-over files: the order, brief, read-back
       const rec = pgRecords(h.db, h.time.iso);
       await startSearchOrder(rec, CLIENT, OID, "https://demo.example/",
-        false);
+        false, undefined, ["en", "ar"]);
       await recordSearchStep(rec, CLIENT, OID, "brief");
       await recordSearchStep(rec, CLIENT, OID, "readback", "chat");
     });
@@ -269,7 +269,7 @@ describe("a signed paid event reaches each order machine", () => {
       async (h) => {
         const rec = pgRecords(h.db, h.time.iso);
         await startSearchOrder(rec, CLIENT, OID, "https://demo.example/",
-          false);
+          false, undefined, ["en", "ar"]);
         await recordSearchStep(rec, CLIENT, OID, "brief");
       });
     await w.round();

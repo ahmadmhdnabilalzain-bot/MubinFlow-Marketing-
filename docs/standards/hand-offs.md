@@ -192,10 +192,6 @@ Rulings where packs differed:
   the person saw when releasing it (level 1 and up). Posts whose
   content is made afterwards and signed off inside the agency are
   covered only at level 2.
-- Moving work to a freelancer spends money: it is covered at level 2
-  by a standing release that names the freelancers, the rate, the
-  monthly hour limit and the end date; otherwise a measured check releases it.
-  The product does not use it (`inProduct: false`).
 - Building something inside a client's account in a paused or
   unpublished state (a paused campaign, a draft post, a staging page)
   is preparation, not a release: nothing is public, spent or sent.
@@ -203,8 +199,8 @@ Rulings where packs differed:
   it on is the release.
 - The agency sends no campaign or bulk email, and no WhatsApp
   marketing, for anyone at any level (`LEDGER.md` 4uf); the only mail
-  it sends is the order's own service mail. A one-off SMS to a list is
-  released by a person at every level.
+  it sends is the order's own service mail. No SMS goes to a list
+  either; what the packs know of list sends is advice.
 
 A pack's `## Acting alone` section places every action in one of four
 columns: alone; inside a standing release; prepared for a person's

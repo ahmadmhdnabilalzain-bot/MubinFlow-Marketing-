@@ -108,7 +108,7 @@ Use for any Arabic display line, a kinetic headline or a verse.
    kasra, shadda, sukun, tanween) sit above and below the letters; a
    font without the mark-positioning tables stacks them wrongly or
    draws boxes. Test the exact string in the exact font file, at the
-   display size and at 16 px, in Safari and Chrome. Look at: marks
+   display size and at 16 px, in the WebKit and Chromium engines. Look at: marks
    attached to their letters, a shadda with a kasra placed as the
    font designer meant, no marks colliding with the line above.
    [S241] Fonts differ: some set marks at one height, others vary
@@ -159,23 +159,20 @@ Use for any Arabic display line, a kinetic headline or a verse.
    Western digits for prices and phones, or Arabic-Indic for editorial
    text if the client's materials use them. [S241] Never mix in one
    block.
-8. **Browsers**: for iPad Safari the route is, in order: a real iPad
-   the client lends; a cloud real-device service; the WebKit
-   engine in the team's own browser tests with the iPad profile, which
-   is the engine, not the device. Write which route was used and never
-   write "tested on iPad" for the third. Check in Safari on iPad and
-   Chrome on Windows at
-   eight widths, read the verse back letter for letter, and run the
-   automated Arabic check (text hygiene and dialect markers; the
-   Arabic editor runs it) (read-back and shaping), logged beside the
-   string. No native-reader approval is claimed.
+8. **Browsers**: there is no real iPad, Safari or cloud device here. Run the
+   WebKit engine with the iPad profile and Chromium at every width of the list
+   (320, 390, 768, 1024, 1440, 1920 px and a phone held sideways), and write
+   that it is the engine, not the device: never write "tested on iPad". Read the
+   verse back letter for letter and run the automated Arabic check (text hygiene
+   and dialect markers; the Arabic editor runs it), logged beside the string. No
+   native-reader approval is claimed.
 
 ## Decision points
 
 - **Machine-translated text offered to speed up**: decline; ask the
   copywriter. Mistakes in Arabic harm trust faster than missing Arabic.
-- **Dialect**: pages use Modern Standard Arabic unless the creative
-  brief calls for Khaleeji; you do not choose.
+- **Dialect**: pages use Modern Standard Arabic unless the client asks
+  for a dialect (4rh, 4um); you do not choose.
 - **Partial Arabic** (some pages only): link the language switch to
   the equivalent page if it exists; if not, link to the Arabic home
   and tell the account-manager the gap.

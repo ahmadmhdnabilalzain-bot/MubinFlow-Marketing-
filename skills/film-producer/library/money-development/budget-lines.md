@@ -22,7 +22,7 @@ The layout is a convention of commercial producers, not a law
 [judgment].
 
 1. **Top sheet.** One row per section, one total, then the fee and
-   the contingency as their own rows, then tax.
+   the contingency as their own rows; our price has no tax line.
 2. **Sections, in the order a shoot happens:**
    - A. Development and treatment (writer, designer, test).
    - B. Pre-production labour (producer, director, line producer,
@@ -34,7 +34,7 @@ The layout is a convention of commercial producers, not a law
    - F. Equipment hire (camera, lenses, lights, drone, vehicles).
    - G. Art, props, wardrobe and make-up purchases.
    - H. Post (offline, grade, mix, subtitles, versions, QC).
-   - I. Licences (music, stock, fonts) and generated-media cost.
+   - I. Licences (music, fonts) and generated-media cost.
    - J. Insurance, then contingency, then production fee.
 3. **Each detail line has five cells:** description, quantity,
    unit (day, hour, item), rate, total. A line with a lump sum and
@@ -69,7 +69,7 @@ The layout is a convention of commercial producers, not a law
    pass-through at cost). Do not add a second margin inside a line.
 5. **Tax rule.** Supplier quotes are read as stated. Our price carries
    no tax line (LEDGER 4ru).
-6. **Adds-up rule.** Run `scripts/price-lines.mjs` on the lines and
+6. **Adds-up rule.** Apply by reading `scripts/price-lines.mjs` on the lines and
    compare the total with the top sheet. A sheet that does not add up
    is not sent.
 

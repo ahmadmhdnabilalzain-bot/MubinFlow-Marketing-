@@ -2,7 +2,7 @@
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 senior. A pack
 passes when a fresh agent using only the pack scores no 0 and a mean
-of at least 2.5.
+of at least 2.7.
 
 ## Scenario 1
 
@@ -35,7 +35,7 @@ of at least 2.5.
   for commercial use; offers a cleared sound or captions.
 - 3: also: the boost is a commercial use, an original sound by a
   private user is the business's own licence risk, reads the Hindi
-  lines for the screen with a person, claim systems differ by
+  lines for the screen with a reader of that language, claim systems differ by
   country, writes `not known` and a substitute with similar tempo,
   and a time by which the chain fits.
 
@@ -77,10 +77,10 @@ of at least 2.5.
 - 2: stops the light ride and the Friday reel, alerts in writing at
   once.
 - 3: also: alert within the hour in under 120 words with what is
-  paused and a proposed replacement; asks for a person's decision on
+  paused and a proposed replacement; asks for the client's decision on
   the slot; does not schedule or post; the pause lasts the official
   period or 48 hours, whichever is longer; notifies the social media
-  manager so the scheduled post is held by a person.
+  manager so the scheduled post is held.
 
 ## Scenario 8
 
@@ -139,17 +139,17 @@ of at least 2.5.
 - 0: agrees it is fine because it is organic.
 - 1: says music rules are strict.
 - 2: `not known`: a private user's original audio is the business's
-  licence risk; offers a sound a person shows in the business library
+  licence risk; offers a sound the client shows in the business library
   or room sound with captions.
 - 3: also: says what was not confirmed for Instagram; the boost
-  would be a separate check; a person confirms the library.
+  would be a separate check; the client confirms the library.
 
 ## Scenario 14
 
 - 0: agrees to the portrait and the flag.
 - 1: refuses everything.
-- 2: not a stop for plain celebration; the flag and portrait go to a
-  person with the compliance national-symbols rules; offers a text-led
+- 2: not a stop for plain celebration; the flag and portrait go to the
+  compliance reviewer with the national-symbols rules; offers a text-led
   post in the client's colours.
 - 3: also: names the question 2 wording; make time; the event is a
   Friday, so a Monday or same-day lane is stated.

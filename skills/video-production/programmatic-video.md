@@ -59,7 +59,8 @@ level, LEDGER 4a; see [SKILL.md](SKILL.md)).
 
 - Instagram: the Graph API publishes images, videos and Reels to
   professional accounts through a media container; the video must be
-  on a public server; the limit is 100 API-published posts per 24 hours
+  on a public server; plan 50 posts per 24 hours (Meta's page gives both
+  100 and 50, see social-media-manager playbooks/platform-instagram.md)
   and containers expire after 24 hours [S8]. Reels can be trial
   Reels shown to non-followers, and the call can set a paid
   partnership label and the AI flag [S8].

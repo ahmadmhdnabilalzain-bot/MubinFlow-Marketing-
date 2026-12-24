@@ -8,8 +8,8 @@ Run this before any sheet or checklist of its kind. Attempts inside
 a signed `generation-plan` keep their own playbooks.
 
 ## Inputs
-- The rendered output: exported files, the staged address, or the
-  capture made with `node tools/capture.mjs <url> --out <dir>`.
+- The rendered output: exported files, the staged address, or a
+  `web_capture` of it.
 - Three facts from the brief: kind of piece, audience, where seen.
 - The studied library: group indexes in the
   [logos](../../taste/library/logos/index.md),
@@ -129,4 +129,4 @@ Faults: <row>: <one change>
 
 ## Effort
 A mark or a post: 15 to 20 minutes. A page: 30 to 40 with the
-eight-width render. A profile or film: 45 to 60. [judgment]
+every-width render. A profile or film: 45 to 60. [judgment]

@@ -545,7 +545,7 @@
     "Shadows: 4sd wins. A floating layer (dialog, menu, sheet) ",
     "gets its depth from a lighter surface, a top-edge specular ",
     "catch and a very soft ambient occlusion: large blur, at ",
-    "most 8 per cent, tinted with the page's ink, never black."
+    "most 8 per cent, tinted with the page's ink."
    ],
    "applies": [
     "page",
@@ -879,10 +879,6 @@
    "reason": [
     "a reviewer must see it: composition, balance or feel is ",
     "judged by eye, and no measure of it is agreed"
-   ],
-   "also": [
-    "pure-black",
-    "white-on-black"
    ],
    "kinds": "website social-content social-campaigns ugc-photo-video"
   },
@@ -1426,12 +1422,14 @@
     "next level, harness the power, navigate the landscape, ",
     "delve, tapestry, testament, journey (for a purchase), \"in ",
     "today's fast-paced world\", \"look no further\", \"whether ",
-    "you're X or Y\", \"it's not just X, it's Y\"."
+    "you're X or Y\", \"it's not just X, it's Y\". The one shared ",
+    "list, both languages: `org/stock-words.json`."
    ],
    "applies": [
     "page",
     "picture",
-    "arabic"
+    "arabic",
+    "copy"
    ],
    "check": "code",
    "gate": [
@@ -2263,27 +2261,6 @@
    "kinds": "website"
   },
   {
-   "id": "ui3-023",
-   "source": {
-    "ledger": "4sh",
-    "file": "docs/standards/ui-bans-3.md",
-    "n": 23,
-    "group": "Typography and readability"
-   },
-   "words": [
-    "Never use pure #FFFFFF text on pure #000000 backgrounds ",
-    "(causes visual halation/eye strain)."
-   ],
-   "applies": [
-    "page"
-   ],
-   "check": "code",
-   "gate": [
-    "white-on-black"
-   ],
-   "kinds": "website"
-  },
-  {
    "id": "ui3-024",
    "source": {
     "ledger": "4sh",
@@ -2711,27 +2688,6 @@
    "kinds": "website"
   },
   {
-   "id": "ui3-044",
-   "source": {
-    "ledger": "4sh",
-    "file": "docs/standards/ui-bans-3.md",
-    "n": 44,
-    "group": "Color, surfaces and lighting"
-   },
-   "words": [
-    "Never use pure #000000 void backgrounds without subtle ",
-    "tonal elevation (#070709, #0D0D11)."
-   ],
-   "applies": [
-    "page"
-   ],
-   "check": "code",
-   "gate": [
-    "pure-black"
-   ],
-   "kinds": "website"
-  },
-  {
    "id": "ui3-045",
    "source": {
     "ledger": "4sh",
@@ -2871,8 +2827,8 @@
    },
    "words": [
     "Never invert colors lazily for dark mode (dark mode ",
-    "requires re-tuned elevation and contrast, not #FFFFFF -> ",
-    "#000000)."
+    "requires re-tuned elevation and contrast, not a straight ",
+    "#FFFFFF -> #000000 swap)."
    ],
    "applies": [
     "page"
@@ -11695,9 +11651,7 @@
     "card"
    ],
    "check": "code",
-   "gate": [
-    "card:text"
-   ],
+   "planned": "card-gates",
    "kinds": "logo-and-identity"
   },
   {
@@ -17597,7 +17551,7 @@
     "file": "LEDGER.md"
    },
    "words": [
-    "\"Btw the app will be \""
+    "\"Btw the app will be \\\""
    ],
    "applies": [
     "copy"
@@ -22621,6 +22575,9 @@
     "also thinking like beginners\""
    ],
    "applies": [
+    "picture",
+    "logo",
+    "seo",
     "flow"
    ],
    "check": "code",
@@ -22634,7 +22591,7 @@
     "packages/piece-make/tests/social.test.ts",
     "tools/floor-social.test.mjs"
    ],
-   "kinds": "all"
+   "kinds": "all-but:website"
   },
   {
    "id": "L-4nu",
@@ -23218,7 +23175,8 @@
     "literally everything\""
    ],
    "applies": [
-    "process"
+    "arabic",
+    "copy"
    ],
    "check": "code",
    "evidence": [
@@ -23278,7 +23236,8 @@
     "or opus are not wasting tokens by splitting into frames\""
    ],
    "applies": [
-    "process"
+    "arabic",
+    "copy"
    ],
    "check": "code",
    "evidence": [
@@ -23299,7 +23258,10 @@
     "\"actually this way better even\""
    ],
    "applies": [
-    "picture"
+    "arabic",
+    "picture",
+    "flow",
+    "copy"
    ],
    "check": "code",
    "evidence": [
@@ -25641,8 +25603,11 @@
     "services breakdown\""
    ],
    "applies": [
+    "picture",
     "logo",
-    "card"
+    "card",
+    "seo",
+    "flow"
    ],
    "check": "code",
    "evidence": [
@@ -25651,7 +25616,7 @@
     "tools/knowledge-pool.test.mjs",
     "tools/knowledge-pool.test.mjs"
    ],
-   "kinds": "logo-and-identity"
+   "kinds": "all-but:website"
   },
   {
    "id": "L-4tx",
@@ -25688,6 +25653,7 @@
     "whatever\""
    ],
    "applies": [
+    "picture",
     "flow"
    ],
    "check": "code",
@@ -25696,7 +25662,7 @@
     "tools/gen-loop-scan.test.mjs",
     "tools/gen-loop-live.test.mjs"
    ],
-   "kinds": "all"
+   "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
    "id": "L-4tz",
@@ -27538,7 +27504,7 @@
    },
    "words": [
     "\"once you finish the current running tasks. we should ",
-    "finish website upgrade first. \""
+    "finish website upgrade first. \\\""
    ],
    "applies": [
     "flow"
@@ -29663,6 +29629,9 @@
     "shot refused while any prepared part of the film is ",
     "missing."
    ],
+   "also": [
+    "tools/social-genfilm-prepared.test.mjs"
+   ],
    "kinds": "all"
   },
   {
@@ -29709,6 +29678,9 @@
     "results or a small test of both; a test fails when a shot ",
     "has neither on file."
    ],
+   "also": [
+    "tools/social-genfilm-prepared.test.mjs"
+   ],
    "kinds": "all"
   },
   {
@@ -29734,7 +29706,9 @@
     "hand-over is missing."
    ],
    "also": [
-    "tools/guide-coverage.test.mjs"
+    "tools/guide-coverage.test.mjs",
+    "tools/review-guide-gate.test.mjs",
+    "packages/media-gen/tests/review-guide-door.test.ts"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -29760,6 +29734,9 @@
     "The guide reaches every film agent's call, the shape set ",
     "by platform; Blender blocking, title kit and finishing ",
     "steps, each with a check."
+   ],
+   "also": [
+    "tools/social-genfilm-rules.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -29846,12 +29823,14 @@
    "applies": [
     "3D"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "No check fails for black; one of three depths on a brand ",
-    "site; score reported, loading limits kept; tests on each."
+   "check": "code",
+   "evidence": [
+    "tools/check-ui-bans.test.mjs",
+    "tools/site-bar-check.test.mjs",
+    "tools/rich-media-record.test.mjs",
+    "tools/site-optimise.test.mjs",
+    "tools/order-wiring.test.mjs",
+    "tools/sector-bar.test.mjs"
    ],
    "kinds": "social-content social-campaigns ugc-photo-video"
   },
@@ -29872,8 +29851,9 @@
    "reasonKey": "open",
    "reason": [
     "no code check fails on a breach yet (ledger map: partial). ",
-    "One list of his noes, each with its block and a refused ",
-    "attempt; a check fails when either is missing."
+    "The list, its blocks and the check are in ",
+    "(org/owner-noes). The noes listed there as gaps still want ",
+    "a block by their dates."
    ],
    "kinds": "all"
   },
@@ -29986,7 +29966,7 @@
     "start injecting the study of websites we did, double check ",
     "conflicts again for websites after adding them. Confirm ",
     "agents are having full access and utilizing the pool ",
-    "perfectly, then start upgrading my website \""
+    "perfectly, then start upgrading my website \\\""
    ],
    "applies": [
     "flow",

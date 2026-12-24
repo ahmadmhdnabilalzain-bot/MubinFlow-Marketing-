@@ -9,7 +9,7 @@ explored, where layouts live and where a client may look. It extends
 the one-paragraph entries in [tools](../../tools.md) with what each
 tool's own pages state today. Prices are as listed in US dollars on the
 vendor's page on 14 December 2026; no dirham price was shown, and a
-paid plan is settled by the managing-director agent, never assumed.
+new paid plan needs the owner, never assumed.
 
 ## What the pages say
 
@@ -25,7 +25,7 @@ paid plan is settled by the managing-director agent, never assumed.
   $20 per member per month, billed yearly [S11426].
 - Penpot is open source (MPL 2.0), can be self-hosted and works with
   SVG, CSS, HTML and JSON [S11428]. Self-hosting has a server cost that
-  the managing-director agent settles.
+  needs the owner.
 - Excalidraw is MIT licensed, exports PNG and SVG, and saves an open
   `.excalidraw` JSON file; its look is hand-drawn [S11429].
 - Canva and Adobe Express: the pricing and terms pages were refused from
@@ -82,10 +82,10 @@ used. Every fact is from the vendor's own page, read on the date above.
   self-host.
 - Penpot: fits ownership and open formats; does not fit a team that
   will not run a server or pay for hosting.
-- FigJam or Miro: fits a client workshop; Miro Free does not fit a
+- FigJam or Miro: fits a shared idea board; Miro Free does not fit a
   studio with many live boards.
 - Excalidraw: fits a quick sketch and an open file; does not fit a
   formal review.
 Why not the nearest alternative (4gx): one tool for everything is
 simpler, but a whiteboard cannot hold a layout system and a layout tool
-is slow for a workshop.
+is slow for exploring.

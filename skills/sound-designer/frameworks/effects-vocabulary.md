@@ -85,8 +85,8 @@ exact, fast, digital voice is crisp; a family, food or heritage voice
 is warm; an energetic, loud voice is bold. One pack per brand, kept
 across every film and ad so the sound becomes a signature. [judgment]
 Two brands in one film (a partner ad) use the host brand's pack.
-Listen to `tap`, `success` and `logo` in the chosen pack before the
-brief is signed; the packs are measured by code and heard by the
+Have the listening tool hear `tap`, `success` and `logo` of the chosen
+pack before the brief is signed; the packs are measured by code and heard by the
 listening tool before one reaches a client. If a pack makes `impact` or `logo`
 too heavy under the voice, raise `underVoiceDb` by 2 to 4 dB in the
 event's `gainDb`, never remove the label.

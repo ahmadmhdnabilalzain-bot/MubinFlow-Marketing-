@@ -35,8 +35,8 @@ export const MARKETING_SITE_LIMITS = {
 export const MarketingSiteView = z.enum(["desktop", "mobile"]);
 export type MarketingSiteView = z.infer<typeof MarketingSiteView>;
 
-/** `site_look`: an address and a view, and, if asked, the widths of
- * the eight (never-list item L8) to see the top of the page at. */
+/** `site_look`: an address and a view, and, if asked, the settled
+ * widths to see the top of the page at. */
 export const MarketingSiteLookInput = z.strictObject({
   // bound: url: the longest address the tool opens
   address: z.string().min(8).max(MARKETING_SITE_LIMITS.maxAddressChars),

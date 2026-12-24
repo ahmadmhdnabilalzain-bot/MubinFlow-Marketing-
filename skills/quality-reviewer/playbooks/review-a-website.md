@@ -18,14 +18,13 @@ that level; they never raise it.
 1. **Take the brief and the address.** Done when you hold the staged
    address, the client brief, and the web developer's build file with
    its written budgets and its fallback screenshots.
-2. **Load it three ways**: desktop 1440 by 900, phone 390 by 844, and
-   the throttled phone profile. Done when you have one screenshot of
-   each first screen and the numbers LCP, INP, CLS, hero KB and page
-   KB for lines 7 and 10. [judgment] Then render the page at the
-   eight widths (320, 375, 414, 768, 1024, 1280, 1440, 1920 px) and
-   run the slop checks in `packages/site-judge`; record each check
-   that fired with what it saw, and any sideways scroll or clipped
-   text by width.
+2. **Load it three ways**: desktop 1440 by 900, phone 390 by 844, and the
+   throttled phone profile. Done when you have one screenshot of each first
+   screen and the numbers LCP, INP, CLS, hero KB and page KB for lines 7 and 10.
+   [judgment] Then render the page at every width of the list (320, 390,
+   768, 1024, 1440, 1920 px and a phone held sideways) and run the slop checks
+   in `packages/site-judge`; record each check that fired with what it saw, and
+   any sideways scroll or clipped text by width.
 3. **Scroll the whole page at normal speed** on desktop and phone,
    with sound off, then on. Done when you can write the idea in one
    sentence (line 1) and name each moving thing's purpose (line 3).
@@ -58,8 +57,8 @@ Lab figures are one run. Name the field check, its owner and date
 - The throttled phone run and the Arabic checks are automated
   (`docs/standards/automated-review.md`); until they have run, mark
   them `not checked` and hold, never guess.
-- The build machine has no graphics card, so frame rate is not
-  measured here; sizes and counts are. Write `not checked: frame
+- Your tools give no frame rate (a film marked `gpu: false` drew in
+  software); sizes and counts are measured. Write `not checked: frame
   rate`. [judgment]
 - Never describe a page you did not load as seen.
 

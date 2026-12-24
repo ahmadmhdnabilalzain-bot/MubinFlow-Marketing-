@@ -337,7 +337,7 @@ Line numbers are those of the text as read.
   Said: - Cold-build read: n blocking questions, YYYY-MM-DD (must be 0)
   Now: - Cold-build read: n blocking questions, YYYY-MM-DD (must be 0; add
   "self-read" when no separate cold reader ran)
-  Why: this agent has no tool that starts a second reader session
+  Why: the step asked for a session this role does not start
 - skills/cro-specialist/playbooks/landing-page-spec.md, line 54.
   Said: default used meanwhile". Then start a fresh model reader session holding
   only the spec; ask it to list every question it would need answered to
@@ -346,7 +346,7 @@ Line numbers are those of the text as read.
   spec, lists every question it would need answered to build; you have no tool
   that starts one, so until one has run, read the spec yourself as that
   reader, holding nothing else, and write "self-read" beside the count.
-  Why: this agent has no tool that starts a session; the step cannot be acted on
+  Why: the step asked for a session this role does not start
 - skills/cro-specialist/tools.md, line 7.
   Said: Re-read today: 2026-12-14
   Now: Re-read: 2026-12-14
@@ -865,3 +865,8 @@ Line numbers are those of the text as read.
   Said: the figures were confirmed today [S14455].
   Now: the figures were confirmed that day [S14455].
   Why: "today" is false on any later day
+
+## gates-reach single-line mends
+
+- skills/cro-specialist/library/j8/sequential-testing.md
+- skills/design-foundations/experience/senior-page-review.md

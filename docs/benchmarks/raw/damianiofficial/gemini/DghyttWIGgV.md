@@ -31,6 +31,7 @@ Model gemini-4-hydrogen, thinking low, run 2026-12-10.
   women) in formal wear. Must hold consistent facial likeness, natural hand
   anatomy for jewelry and posing, smooth head turns, and wardrobe continuity
   across cuts. No lip-sync needed.
+  (their answer; we never recreate a real person)
 
 **product_shots**: Cross necklaces, diamond collar on bust, daisy pendants,
   floral rings, band rings, bracelets, and cross pendants worn by talent.

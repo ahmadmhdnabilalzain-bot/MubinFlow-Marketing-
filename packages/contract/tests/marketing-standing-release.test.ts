@@ -52,7 +52,8 @@ describe("standing release record", () => {
     }
   });
   const word = Object.keys(states)[0] as string;
-  const other = kind.owner === "web-developer" ? "copywriter"
+  const owner: string = kind.owner;
+  const other = owner === "web-developer" ? "copywriter"
     : "web-developer";
   it.each([
     ["an owner that is not the kind's owner", "owner", other, "owner"],

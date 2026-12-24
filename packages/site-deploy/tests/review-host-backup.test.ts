@@ -7,7 +7,7 @@ import {
   PRE_LAUNCH,
 } from "../src";
 import type { GoLiveInput, PreLaunch } from "../src/golive";
-import { file, hostRef, opts, scripted } from "./kit";
+import { file, hostRef, opts, scripted, OWN } from "./kit";
 
 const NOW = Date.parse("2026-12-12T21:00:00Z");
 const files = [file("index.html", "<h1>Demo</h1>"),
@@ -21,6 +21,7 @@ const input = (over: Partial<GoLiveInput> = {}): GoLiveInput => ({
     limits: [], rehearsal: { state: "platform-rollback" } },
   release: { classId: "publish-page-or-site-change", by: "client-owner",
     at: "t", planHash: fingerprintOf(files, null) },
+  own: OWN,
   preLaunch: Object.fromEntries(PRE_LAUNCH.map((c) =>
     [c, { pass: true, evidence: "e" }])) as PreLaunch,
   smoke: { base: "https://demo.example", pages: ["/"], marker: "Demo" },

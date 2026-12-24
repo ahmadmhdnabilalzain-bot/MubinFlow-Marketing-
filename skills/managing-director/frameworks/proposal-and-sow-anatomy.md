@@ -19,14 +19,14 @@ first two follow.
 
 1. **Situation**: the client's goal and baseline in their numbers, taken
    from the brief. Two sentences. If you cannot state the baseline,
-   price a diagnostic, not a programme.
+   ask for it in writing; no diagnostic is sold.
 2. **Approach**: the three to five moves, each tied to the goal.
 3. **Scope**: deliverables as nouns with counts and frequency ("8
    short videos a month", not "social content").
 4. **Assumptions**: facts the price depends on (access provided within
    five working days, feedback in three days).
 5. **Exclusions**: named things that look included but are not (media
-   spend, stock licences, translation beyond English and Arabic,
+   spend, stock licences, translation beyond the languages chosen,
    photography, platform fees).
 6. **Timeline**: start, first deliverable, first report; dates, not
    weeks, once access is granted.
@@ -35,7 +35,7 @@ first two follow.
 8. **Change control**: how extra work is raised, priced and approved;
    extra work is a new order, the owner's price, paid first; who can approve
    on the client side.
-9. **Governance**: named contacts, meeting rhythm, reporting date,
+9. **Governance**: named contacts, reply rhythm, reporting date,
    escalation route, and the AI-use statement from
    [AI-operated agency](ai-operated-agency.md).
 10. **Terms**: fixed term, no auto-renewal, payment in advance final
@@ -176,7 +176,7 @@ client type.
 ## Worked mini-example
 
 A package of AED 9,000 per period includes "twelve LinkedIn posts, one
-monthly report, one 45-minute call". Assumption: briefs by the 25th.
+monthly report". Assumption: briefs by the 25th.
 Exclusion: paid media, design of a new brand identity. A request for
 two extra carousels is a new order from a new sheet, the owner's price,
 paid first and approved by the named client contact before work starts.

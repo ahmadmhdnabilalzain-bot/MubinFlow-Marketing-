@@ -142,9 +142,9 @@ keeps its licence. Run it as a tool; copy no code.
 File: `library/characters/repos-b3.md`
 
 ### Q-B3-23
-How do you halve the render cost of on-twos animation?
-Expected answer: Render every second frame, then `ffmpeg -framerate 12 -i
-%05d.png -r 24` repeats each frame once. Keep camera moves on ones.
+May on-twos be used to halve the render cost of a drawn character?
+Expected answer: No. Characters show 30 to 60 new frames a second (5ai);
+render every frame and cut cost another way.
 File: `library/characters/character-looks-toon-npr.md`
 
 ### Q-B3-24
@@ -212,8 +212,8 @@ File: `library/characters/playbook-char-crowd-mocap.md`
 Depth: expert
 Decide the lip sync route for a 25-second Arabic hero line.
 Expected answer: Rhubarb phonetic is generic; derive cues from alignment
-character timings with a letter-to-shape table, then edit by eye, and check
-muted and unmuted by the machine checks; no human reader.
+character timings with a letter-to-shape table, then check closed-lip and
+vowel frames against the cue times; no native reader is used.
 File: `library/characters/character-lipsync.md`
 
 ### Q-B3-33

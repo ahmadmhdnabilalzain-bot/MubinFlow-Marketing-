@@ -2026,9 +2026,9 @@
       "requirements": [
         {
           "id": "motion-choice",
-          "ledger": "4lm 6, 4lo",
+          "ledger": "4lm 6, 4lo, 5bb",
           "text": [
-            "the client chooses static, 3D or animated after",
+            "the client picks live 3D, film or made 3D after",
             "the pick"
           ],
           "proven": true,
@@ -2337,8 +2337,8 @@
           "id": "motion-build",
           "ledger": "4lm 6",
           "text": [
-            "motion is built only when the client chose 3D or",
-            "animated"
+            "motion is built only when the client chose a",
+            "film or made 3D"
           ],
           "proven": true,
           "probes": [
@@ -2624,8 +2624,8 @@
       "order": 14,
       "id": "hosting",
       "title": "Where the site is hosted is asked and connected",
-      "inCode": true,
-      "status": "proven",
+      "inCode": false,
+      "status": "partial",
       "actors": [
         "client"
       ],
@@ -2730,7 +2730,7 @@
             "the agent changes DNS and hosting only through",
             "an active grant, every change logged"
           ],
-          "proven": true,
+          "proven": false,
           "probes": [
             {
               "file": "packages/domain-connect/src/grant.ts",
@@ -2750,8 +2750,21 @@
                 "packages/domain-connect/src/grant.ts",
                 "marketingRecordChange"
               ],
-              "problems": []
+              "problems": [
+                [
+                  "packages/domain-connect/src/grant.ts",
+                  "marketingRecordChange: no code of the flow calls",
+                  "it, only tests"
+                ]
+              ]
             }
+          ],
+          "gap": [
+            "the agent changes DNS and hosting only through",
+            "an active grant, every change logged:",
+            "packages/domain-connect/src/grant.ts",
+            "marketingRecordChange: no code of the flow calls",
+            "it, only tests"
           ]
         },
         {
@@ -2892,7 +2905,7 @@
             "the grant is revoked or left to expire when the",
             "job is delivered"
           ],
-          "proven": true,
+          "proven": false,
           "probes": [
             {
               "file": "packages/domain-connect/src/grant.ts",
@@ -2912,8 +2925,21 @@
                 "packages/domain-connect/src/check.ts",
                 "marketingCloseGrant"
               ],
-              "problems": []
+              "problems": [
+                [
+                  "packages/domain-connect/src/check.ts",
+                  "marketingCloseGrant: no code of the flow calls",
+                  "it, only tests"
+                ]
+              ]
             }
+          ],
+          "gap": [
+            "the grant is revoked or left to expire when the",
+            "job is delivered:",
+            "packages/domain-connect/src/check.ts",
+            "marketingCloseGrant: no code of the flow calls",
+            "it, only tests"
           ]
         }
       ],
@@ -4736,7 +4762,7 @@
       {
         "id": "motion-choice",
         "kind": "step",
-        "label": "Static, 3D or animated",
+        "label": "Live 3D, film or made 3D",
         "step": "motion-choice",
         "actors": [
           "client"
@@ -4762,9 +4788,9 @@
         "proof": [
           {
             "id": "motion-choice",
-            "ledger": "4lm 6, 4lo",
+            "ledger": "4lm 6, 4lo, 5bb",
             "text": [
-              "the client chooses static, 3D or animated after",
+              "the client picks live 3D, film or made 3D after",
               "the pick"
             ],
             "proven": true,
@@ -4919,8 +4945,8 @@
             "id": "motion-build",
             "ledger": "4lm 6",
             "text": [
-              "motion is built only when the client chose 3D or",
-              "animated"
+              "motion is built only when the client chose a",
+              "film or made 3D"
             ],
             "proven": true,
             "probes": [
@@ -5252,13 +5278,8 @@
         "label": "Agent sets the DNS and hosting",
         "actors": [],
         "artifacts": [],
-        "agents": [
-          {
-            "role": "web-developer",
-            "model": "claude-sonnet-5-6"
-          }
-        ],
-        "state": "proven",
+        "agents": [],
+        "state": "missing",
         "proof": [
           {
             "id": "host-set",
@@ -5267,7 +5288,7 @@
               "the agent changes DNS and hosting only through",
               "an active grant, every change logged"
             ],
-            "proven": true,
+            "proven": false,
             "probes": [
               {
                 "label": [
@@ -5283,9 +5304,30 @@
                   "marketingRecordChange"
                 ],
                 "test": "packages/domain-connect/tests/grant.test.ts",
-                "problems": []
+                "problems": [
+                  [
+                    "packages/domain-connect/src/grant.ts",
+                    "marketingRecordChange: no code of the flow calls",
+                    "it, only tests"
+                  ]
+                ]
               }
+            ],
+            "gap": [
+              "the agent changes DNS and hosting only through",
+              "an active grant, every change logged:",
+              "packages/domain-connect/src/grant.ts",
+              "marketingRecordChange: no code of the flow calls",
+              "it, only tests"
             ]
+          },
+          {
+            "id": "agents",
+            "ledger": "4lx",
+            "proven": false,
+            "text": "every agent of the node is read from code",
+            "probes": [],
+            "gap": "no code calls marketingStepAgent(\"dns-change\")"
           }
         ]
       },
@@ -5344,7 +5386,7 @@
             "model": "claude-sonnet-5-6"
           }
         ],
-        "state": "proven",
+        "state": "missing",
         "proof": [
           {
             "id": "host-revoke",
@@ -5353,7 +5395,7 @@
               "the grant is revoked or left to expire when the",
               "job is delivered"
             ],
-            "proven": true,
+            "proven": false,
             "probes": [
               {
                 "label": [
@@ -5369,8 +5411,21 @@
                   "marketingCloseGrant"
                 ],
                 "test": "packages/domain-connect/tests/check.test.ts",
-                "problems": []
+                "problems": [
+                  [
+                    "packages/domain-connect/src/check.ts",
+                    "marketingCloseGrant: no code of the flow calls",
+                    "it, only tests"
+                  ]
+                ]
               }
+            ],
+            "gap": [
+              "the grant is revoked or left to expire when the",
+              "job is delivered:",
+              "packages/domain-connect/src/check.ts",
+              "marketingCloseGrant: no code of the flow calls",
+              "it, only tests"
             ]
           }
         ]
@@ -7328,6 +7383,7 @@
         "motion-design",
         "out-of-home",
         "platform-specs",
+        "social-design",
         "sound-designer",
         "studio-catalogue",
         "studio-catalogue",
@@ -7336,6 +7392,7 @@
         "uae-media-buying",
         "video-editing",
         "video-production",
+        "web-blocks",
         "web-developer",
         "web-library",
         "website-guide",
@@ -7448,6 +7505,7 @@
         "motion-design",
         "out-of-home",
         "platform-specs",
+        "social-design",
         "studio-catalogue",
         "studio-catalogue",
         "taste",
@@ -7637,6 +7695,7 @@
         "studio-catalogue",
         "taste",
         "uae-market",
+        "web-blocks",
         "web-library",
         "website-guide",
         "external/_blender-bridge",
@@ -8512,7 +8571,7 @@
       "rules": {
         "checklists": 9,
         "frameworks": 16,
-        "playbooks": 25,
+        "playbooks": 24,
         "named": {
           "count": 1,
           "files": [
@@ -8592,6 +8651,21 @@
         "checklists": 3,
         "frameworks": 34,
         "playbooks": 34,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
+    "social-design": {
+      "id": "social-design",
+      "path": "skills/social-design",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
         "named": {
           "count": 0,
           "files": []
@@ -8724,6 +8798,21 @@
         }
       }
     },
+    "web-blocks": {
+      "id": "web-blocks",
+      "path": "skills/web-blocks",
+      "exists": true,
+      "validation": "not-in-packs-json",
+      "rules": {
+        "checklists": 0,
+        "frameworks": 0,
+        "playbooks": 0,
+        "named": {
+          "count": 0,
+          "files": []
+        }
+      }
+    },
     "web-developer": {
       "id": "web-developer",
       "path": "skills/web-developer",
@@ -8833,6 +8922,30 @@
       ]
     },
     {
+      "step": "hosting",
+      "requirement": "host-set",
+      "ledger": "4mb",
+      "gap": [
+        "the agent changes DNS and hosting only through",
+        "an active grant, every change logged:",
+        "packages/domain-connect/src/grant.ts",
+        "marketingRecordChange: no code of the flow calls",
+        "it, only tests"
+      ]
+    },
+    {
+      "step": "hosting",
+      "requirement": "host-revoke",
+      "ledger": "4mb",
+      "gap": [
+        "the grant is revoked or left to expire when the",
+        "job is delivered:",
+        "packages/domain-connect/src/check.ts",
+        "marketingCloseGrant: no code of the flow calls",
+        "it, only tests"
+      ]
+    },
+    {
       "step": "live-deploy",
       "gap": [
         "tools/visual-flow.mjs does not run this step",
@@ -8857,6 +8970,20 @@
       "pack": "studio-catalogue",
       "gap": [
         "a role loads skills/studio-catalogue, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "social-design",
+      "gap": [
+        "a role loads skills/social-design, which",
+        "org/packs.json does not list: not validated"
+      ]
+    },
+    {
+      "pack": "web-blocks",
+      "gap": [
+        "a role loads skills/web-blocks, which",
         "org/packs.json does not list: not validated"
       ]
     },

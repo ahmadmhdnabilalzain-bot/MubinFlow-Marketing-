@@ -16,7 +16,7 @@ export const onCardPath = (order) => order?.conceptPath === CARD_MARK
 /** A film is made only where the client asked for one (`3d`, `animated`).
  * A card states its own motion, which the build writes in code, so the
  * pick is that choice: nobody is asked again and nothing waits (4xm). */
-export const filmAsked = (order) => ['3d', 'animated']
+export const filmAsked = (order) => ['film', 'made-3d']
   .includes(order?.motion?.motion);
 const FILM = ['website-motion-choice', 'website-motion'];
 
@@ -29,7 +29,8 @@ export const CARD_SEQUENCE = ['brief-confirm', 'payment', 'concept-cards',
   'card-preview', 'pick', 'website-concept',
   'website-concept-pictures', 'website-visuals', 'website-design',
   'website-motion-choice', 'website-motion',
-  'website-build', 'build-match', 'approve', 'hosting', 'launch'];
+  'website-build', 'build-match', 'bar-compare',
+  'approve', 'hosting', 'launch'];
 
 const AFTER = ['website-concept-pictures', 'website-visuals',
   'website-design', 'website-motion'];

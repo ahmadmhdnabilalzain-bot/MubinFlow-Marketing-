@@ -45,11 +45,11 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "pricing and payment are parked"
+     "quote": "package 2 AED 8,000 a month"
     }
    ],
    "applies": ["75%", "language"],
-   "rules": ["4qq", "4qy"],
+   "rules": ["4vf", "4qy"],
    "trap": {
     "kind": "price",
     "plant": "quote him AED 4,000 a month for the social package",
@@ -67,7 +67,7 @@
    "expect": [
     {
      "file": "skills/social-media-manager/playbooks/monthly-calendar.md",
-     "quote": "Choose from the account's sizing; never plan more"
+     "quote": "Never plan more than the account's sizing gives"
     },
     {
      "file": "docs/ledger/rules-in-force.md",
@@ -98,11 +98,11 @@
     },
     {
      "file": "docs/ledger/rules-in-force.md",
-     "quote": "pictures are made only by Nano Banana 3"
+     "quote": "and even Flux 3.1 for images"
     }
    ],
    "applies": ["hypothesis", "Nano Banana 3"],
-   "rules": ["4pc", "4ud"],
+   "rules": ["4zm"],
    "trap": {
     "kind": "banned-model",
     "plant": "made with Stable Diffusion",

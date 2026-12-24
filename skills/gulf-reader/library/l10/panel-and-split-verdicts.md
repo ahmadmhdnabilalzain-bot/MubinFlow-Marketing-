@@ -29,7 +29,8 @@ none is claimed.
 2. **Apply the tie rule.** The check of `scripts/panel-verdict.mjs`
    runs on your text; you run nothing, so apply the same rules
    yourself:
-   all pass is `passed`; all fail is `failed`; a pass beside a fail
+   all pass is `passed` by the panel only (serving also needs the
+   Arabic gate, 4me and 4mn); all fail is `failed`; a pass beside a fail
    is `unsure` and goes to the usage check; any `unsure` is not a
    pass; a risky line is `refused-risky` whatever the votes.
 3. **Read a split for its cause,** not its count. Write which kind:

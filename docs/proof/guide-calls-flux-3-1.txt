@@ -1,4 +1,4 @@
-== call: draft, 26685 characters
+== call: draft, 29502 characters
 craft pages: skills/generation-specialist/frameworks/picture-prompt-anatomy.md
   skills/generation-specialist/playbooks/picture-prompt.md
   skills/generation-specialist/frameworks/picture-lessons.md
@@ -8,7 +8,7 @@ craft pages: skills/generation-specialist/frameworks/picture-prompt-anatomy.md
   docs/standards/ui-bans-2.md
 whole docs/benchmarks/makers/picture-flux-3-1.md: yes
 whole docs/benchmarks/makers/picture-flux-3-1-road.md: yes
-== call: review, 23568 characters
+== call: review, 26448 characters
 craft pages: docs/benchmarks/makers/picture-flux-3-1.md
   docs/benchmarks/makers/picture-flux-3-1-road.md
   skills/media-generation/judging.md
@@ -17,7 +17,7 @@ craft pages: docs/benchmarks/makers/picture-flux-3-1.md
   skills/generation-specialist/frameworks/fault-causes-pictures.md
 whole docs/benchmarks/makers/picture-flux-3-1.md: yes
 whole docs/benchmarks/makers/picture-flux-3-1-road.md: yes
-== call: adjust, 26787 characters
+== call: adjust, 29604 characters
 craft pages: skills/generation-specialist/frameworks/picture-prompt-anatomy.md
   skills/generation-specialist/playbooks/picture-prompt.md
   skills/generation-specialist/frameworks/picture-lessons.md
@@ -34,22 +34,23 @@ Read 2026-12-24 for pictures (5aw). Own words only. Sources: BFL's
 prompting pages and FLUX 3 / 3.1 Image pages, listed in
 org/guide-coverage/flux-3-1.
 
-## Writing
+## The owner's word first
 
-- Official: describe the finished picture: subject, setting, light,
-  framing, then the details that matter to the job.
-- Official: a useful order is medium, subject, setting, light, framing
-  and detail; lead with whatever matters most.
-- Official: start short and add detail only for what you want to
-  control; write long for several subjects, a layout or words.
-- Official: write sentences that tie things together: who holds what,
-  what stands behind what, where light comes from. Phrases suit style,
-  colour and light.
-- Official: name what you could point to in the frame; drop praise
-  words such as "masterpiece" or "ultrarealistic".
-- Official: name severa
+Where the maker differs or is silent, these lines hold.
+
+- Owner: 5bd: letters are code. Do not ask Flux for words in a piece we
+  make: leave a clean zone and lay the words on, though the maker renders
+  quoted text.
+- Owner: 5ay: no 4k for a screen piece; 4k only where print needs the
+  pixels, though the maker offers it for any use.
+- Owner: 5be: a logo symbol is made from a written idea with no letters,
+  then made a clean vector master.
+- Owner: dress: no generated person wears the Emirati national dress or
+  is shown as Emirati.
+- Owner: 4cq: a real person or a client's product is shown from their own
+  photograph; generate the scene aroun
 == the same job as an edit
-== call: draft, 18925 characters
+== call: draft, 21947 characters
 craft pages: skills/media-generation/still-requests.md
   docs/benchmarks/makers/picture-flux-3-1.md
   docs/benchmarks/makers/picture-flux-3-1-road.md
@@ -57,7 +58,7 @@ craft pages: skills/media-generation/still-requests.md
   skills/graphic-designer/playbooks/ai-images.md
 whole docs/benchmarks/makers/picture-flux-3-1.md: yes
 whole docs/benchmarks/makers/picture-flux-3-1-road.md: yes
-== call: review, 23568 characters
+== call: review, 26448 characters
 craft pages: docs/benchmarks/makers/picture-flux-3-1.md
   docs/benchmarks/makers/picture-flux-3-1-road.md
   skills/media-generation/judging.md
@@ -66,7 +67,7 @@ craft pages: docs/benchmarks/makers/picture-flux-3-1.md
   skills/generation-specialist/frameworks/fault-causes-pictures.md
 whole docs/benchmarks/makers/picture-flux-3-1.md: yes
 whole docs/benchmarks/makers/picture-flux-3-1-road.md: yes
-== call: adjust, 19027 characters
+== call: adjust, 22049 characters
 craft pages: skills/media-generation/still-requests.md
   docs/benchmarks/makers/picture-flux-3-1.md
   docs/benchmarks/makers/picture-flux-3-1-road.md
@@ -81,19 +82,22 @@ Read 2026-12-24 for pictures (5aw). Own words only. Sources: BFL's
 prompting pages and FLUX 3 / 3.1 Image pages, listed in
 org/guide-coverage/flux-3-1.
 
-## Writing
+## The owner's word first
 
-- Official: describe the finished picture: subject, setting, light,
-  framing, then the details that matter to the job.
-- Official: a useful order is medium, subject, setting, light, framing
-  and detail; lead with whatever matters most.
-- Official: start short and add detail only for what you want to
-  control; write long for several subjects, a layout or words.
-- Official: write sentences that tie things together: who holds what,
-  what stands behind what, where light comes from. Phrases suit style,
-  colour and light.
-- Official: name what you could point to in the frame; drop praise
-  words such as "masterpiece" or "ultrarealistic".
-- Official: name severa
+Where the maker differs or is silent, these lines hold.
+
+- Owner: 5bd: letters are code. Do not ask Flux for words in a piece we
+  make: leave a clean zone and lay the words on, though the maker renders
+  quoted text.
+- Owner: 5ay: no 4k for a screen piece; 4k only where print needs the
+  pixels, though the maker offers it for any use.
+- Owner: 5be: a logo symbol is made from a written idea with no letters,
+  then made a clean vector master.
+- Owner: dress: no generated person wears the Emirati national dress or
+  is shown as Emirati.
+- Owner: 4cq: a real person or a client's product is shown from their own
+  photograph; generate the scene aroun
+== builder prompt: A product photograph for a feed advertisement. A plain tin, centred in the lower half. It stands on a pale stone counter in a small bakery. Soft window light from the left. Surfaces are clean and unmarked.
+== builder fields {"aspect_ratio":"4:5","enable_prompt_expansion":false}
 == fal plan {"endpoint":"blackforestlabs/flux-3.1/text-to-image","model":"flux_3_1","fn":"generate","body":{"prompt":"A baker in a white apron","aspect_ratio":"4:5"},"cost":30000,"uploads":[]}
 == fal plan {"endpoint":"blackforestlabs/flux-3.1/edit-image","model":"flux_3_1","fn":"edit","body":{"prompt":"A baker in a white apron","aspect_ratio":"4:5","image_urls":["https://example.com/a.png"]},"cost":30000,"uploads":[]}

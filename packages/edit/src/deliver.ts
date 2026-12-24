@@ -2,6 +2,7 @@
 // profile, and the finished file is run through the profile's checker.
 // A file that fails it is not a deliverable and is refused with the
 // checker's words.
+import type { RateClass } from "../../../tools/lib/frame-rate.mjs";
 import fs from "node:fs";
 import { filmSizeProblem } from "../../../org/film-sizes.mjs";
 import { checkFile, type CheckResult, type DeliveryProfile }
@@ -47,7 +48,7 @@ export type Delivered = Extract<Rendered, { ok: true }> & {
 /** Renders with the profile's settings, then checks the file. */
 export async function deliver(make: (e: ExportSettings) =>
 FinishingEngine, t: Timeline, ro: RenderOptions, p: DeliveryProfile,
-now?: string): Promise<Delivered | Refused> {
+rateClass: RateClass | undefined, now?: string): Promise<Delivered | Refused> {
   const exp = exportFromProfile(p, t);
   if ("ok" in exp) return exp;
   const r = await make(exp).render(t, { ...ro, mode: "final" });
@@ -60,7 +61,8 @@ now?: string): Promise<Delivered | Refused> {
     r.measures = { ...r.measures, loudnessLufs: norm.afterLufs,
       bytes: fs.statSync(r.file).size, sha256: sha256File(r.file) };
   }
-  const delivery = await checkFile(r.file, p, now ? { now } : {});
+  const delivery = await checkFile(r.file, p,
+    { rateClass, ...(now ? { now } : {}) });
   if (!delivery.ok) return { ok: false, refusals: delivery.differences
     .map((d) => ({ where: `delivery:${p.id}`, message: `${d} (not a `
       + "deliverable)" })) };

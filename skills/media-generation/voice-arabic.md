@@ -14,7 +14,8 @@ must pass) and the viewer's report. [judgment]
 - Modern Standard Arabic (MSA) is the safe register for adverts,
   explainers, finance, health and anything a regulator may read.
   [judgment]
-- Khaleeji suits lifestyle, retail and social pieces, but only with a library
+- A dialect only when the client asks (4rh, 4um); no generated voice
+  speaks Emirati dialect in an ad. Khaleeji, when asked, needs a library
   voice described as Gulf and passing the gulf-reader's attested-usage check
   (`../gulf-reader/frameworks/attested-usage.md`) (Scribe transcript) before
   release. No model rates the accent (Gemini
@@ -105,8 +106,8 @@ spoken right (judging.md).
 - Phone numbers: digits in groups with commas between, each digit
   as a word [S1].
 - Percentages and units as words. Hijri dates and holidays: write the
-  name and confirm the date from the client; never let a generated
-  voice state an unconfirmed date.
+  name; a moving date follows the official UAE announcement; never let
+  a generated voice state an unconfirmed date.
 - URLs and handles: cut them; the renderer shows them on screen.
 
 ## Numbers, dates, prices and times: English
@@ -126,8 +127,9 @@ spoken right (judging.md).
 
 ## Pace and length
 
-- Arabic narration runs about 110 to 130 words a minute and English
-  about 150, as a planning guide. [judgment]
+- Plan 2.5 words a second (the settled speed). An Arabic read can run
+  slower, about 110 to 130 words a minute: measure the first read
+  against the slot. [judgment]
 - Pace is fixed by the script on v4: cut words or lengthen sentences;
   see voice.md. Fit the script to the slot before the first call.
 - Accept a read within about 5 per cent of the slot.

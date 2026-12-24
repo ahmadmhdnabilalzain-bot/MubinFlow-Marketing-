@@ -29,8 +29,8 @@ from "Choosing".
   4. Sign family: identification, directional, information, regulatory,
      each with one layout and one size set.
   5. Sizes from distance, then materials, lighting, fixing.
-  6. Prototype at full scale (printed on paper, taped up) and walk it
-     with someone who has never been there.
+  6. Ask the client to tape up full-scale paper prototypes and walk
+     them with someone who has never been there.
 - Depart when: the building is one room; a good map and two signs are
   enough.
 - Trap: naming a place the way the owner does ("Block C") when visitors
@@ -42,7 +42,7 @@ from "Choosing".
 
 - The pack's floor is about 25 mm of letter height per 3 m of reading
   distance [judgment], and 1.5 times more for a moving viewer such as a
-  driver or a walker in a crowd [judgment]. Run
+  driver or a walker in a crowd [judgment]. Apply by reading
   `scripts/sign-size-check.mjs` over the sign schedule.
 - A UAE authority or building owner may set its own sizes and colours:
   get the code and the approval route on the day from the landlord or
@@ -102,4 +102,5 @@ from "Choosing".
 - Standard symbols used; safety signs marked as supplied.
 - Names are the visitor's words, the same everywhere, both languages.
 - Authority and landlord approvals named or marked "to get".
-- Full-scale paper walk done with a first-time visitor.
+- Full-scale paper walk asked of the client; its result recorded or
+  marked "not yet done".

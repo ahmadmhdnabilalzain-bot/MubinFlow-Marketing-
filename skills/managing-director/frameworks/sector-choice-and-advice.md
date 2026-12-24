@@ -13,8 +13,8 @@ layer: whether to enter, on what terms, and what to tell the client.
 ## What a senior does and refuses
 
 - Chooses sectors from the win list, margin and the team's proof, not
-  from market size ([positioning](../playbooks/positioning-and-
-  catalogue.md)).
+  from market size ([positioning](
+  ../playbooks/positioning-and-catalogue.md)).
 - Enters a regulated sector only with the `compliance` pack's automated checks
   and a written
   stop rule; the client confirms licence facts.
@@ -41,11 +41,11 @@ layer: whether to enter, on what terms, and what to tell the client.
 
 ## Health and finance
 
-- Healthcare: the facility's regulator approval and a doctor's review
-  before a claim runs; no outcome promises (compliance pack, healthcare-
-  advertising.md). Price the review time
-  into the fee and set the approval step in the scope, so a client
-  delay is not the agency's delay.
+- Healthcare: the facility's regulator approval and a doctor's review before
+  a claim runs; no outcome promises (compliance pack, healthcare-
+  advertising.md). Note the review time on the sheet (the price stays) and
+  set the approval step in the scope, so a client delay is not the agency's
+  delay.
 - Finance: the promotion regime depends on the activity and who
   licenses it (compliance pack, financial-promotion.md); the agency does not
   advise on products. Refuse a brief that asks for returns language.
@@ -73,9 +73,9 @@ What the Managing Director leads on, with the playbook for the craft:
    gulf-reader's attested-usage check
    (`../../gulf-reader/frameworks/attested-usage.md`) ([Arabic and UAE
    leadership](arabic-and-uae-leadership.md)).
-6. **Fee shape.** Package with a production budget; avoid volume-based
-   fees; margin 55% or more is realistic because senior time is
-   heavy; price it that way. [judgment]
+6. **Fee shape.** The owner's package price; avoid volume-based fees.
+   Read margin as a check only (senior time is heavy); it never moves
+   the price. [judgment]
 
 ## Telling a client what to do
 
@@ -105,4 +105,4 @@ hold.
 
 `industry-playbooks` luxury covers the journey and channels; it does
 not hold a leader's guide to boutique clienteling economics or to
-brand-guideline negotiation. Listed for the lead; not edited here.
+brand-guideline negotiation.

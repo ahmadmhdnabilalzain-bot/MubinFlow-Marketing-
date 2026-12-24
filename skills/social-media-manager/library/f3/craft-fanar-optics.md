@@ -26,7 +26,7 @@ eye test before school restarts." Languages: Arabic and English.
 
 ## Step 2: pacing
 
-Model **B** (problem, method, result), 28 seconds, 7 beats.
+Model **B** (problem, method, result), 28 seconds, 6 beats.
 
 - 0 to 3 s: the question on screen, optometrist in frame, no logo.
 - 3 to 21 s: three steps, one beat each, the step number on screen
@@ -47,8 +47,8 @@ Instagram caption (English block):
 > Book a child's eye test before school restarts: link in bio.
 
 Arabic block follows after a blank line, written by the copywriter,
-not translated. Run:
-`node skills/social-media-manager/scripts/caption-check.mjs
+not translated. The gate runs:
+`skills/social-media-manager/scripts/caption-check.mjs
 --platform instagram --file caption-en.txt`
 Run for this example: length 170 of 2,200, the cut at 125 falls after
 "Book a child's", between words, hashtags 0, no flags; the question

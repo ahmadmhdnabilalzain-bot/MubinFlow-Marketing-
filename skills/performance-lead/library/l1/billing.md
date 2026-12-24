@@ -1,8 +1,8 @@
 # Billing, roles and account safety: set up so nothing stops
 
 Verified: 2026-12-14. Read before a client's first spend, when a card
-or invoice changes, when a manager account is added, or when a
-specialist leaves. A suspended or unpaid account stops every campaign,
+or invoice changes, when a manager account is added, or when someone
+with access leaves. A suspended or unpaid account stops every campaign,
 so this is the cheapest risk control in the pack. Platform-specific
 click paths for Meta and TikTok were not readable as text today (not
 read); the rules are stated so they hold on any platform, and the

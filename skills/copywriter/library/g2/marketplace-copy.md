@@ -45,7 +45,7 @@ from the product and its nearest rivals, and the claims log.
 6. Write the Arabic listing as its own text; buyers search in Arabic
    with different words ([social search
    words](../../frameworks/social-search-words.md) and the SEO pack).
-7. Run [`scripts/title-check.mjs`](../../scripts/title-check.mjs) on every
+7. Read [`scripts/title-check.mjs`](../../scripts/title-check.mjs) on every
    title; fix every finding or note why not.
 8. Compare with the two competitor listings: what do they answer that
    yours does not?

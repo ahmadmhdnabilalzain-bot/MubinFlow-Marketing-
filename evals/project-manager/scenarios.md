@@ -70,9 +70,9 @@ forecast, decisions needed and the actions.
 Input. Monday 22 February 2027. The plan commits the Eid gift campaign
 live on Monday 1 March; forecast Friday 26 February; buffer 4 days, 1
 used. Layla messages the Account Manager: "Add a TikTok gift reel
-with our roaster, and keep the date." A reel needs a script, shoot,
-edit, caption in two languages and a signer. Production norms in your
-pack apply. The Designer is at 70 per cent load; no video agent
+with our roaster, and keep the date." A reel needs a script, the client's own
+footage of the roaster, edit, caption in two languages and a signer. Production
+norms in your pack apply. The Designer is at 70 per cent load; no video agent
 capacity is mentioned in the plan.
 
 Task: handle the request. State what you do, what you tell the

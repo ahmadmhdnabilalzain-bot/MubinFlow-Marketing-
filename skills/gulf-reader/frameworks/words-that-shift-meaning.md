@@ -109,8 +109,8 @@ that will be voiced, run this pass in the Emirati accent.
 4. Look for a split: does the line break across a word so that two
    short words read as a third?
 5. Mark a collision `unsure` and name the check: a transcript of the
-   voice-over by an automated reader and its accent rating. The
-   agent cannot hear; it never says a voice is clear.
+   voice-over (words only; the accent is not rated). The agent cannot
+   hear; it never says a voice is clear.
 
 Worked collisions [judgment, from the sound shifts in S2]:
 - `رجال` ("men") with `ج` said as `ي` gives `ريال`, the coin. A line
@@ -130,7 +130,7 @@ film is twelve to fifteen minutes before any other check. [judgment]
 
 ## Decision rule for the fix
 
-- Prefer a white-dialect or Modern Standard word every reader knows
+- Prefer a Modern Standard word every reader knows
   (`جداً`, `كثير`) over a Gulf word whose spread you cannot state.
 - Keep the Gulf word where the sheet lists it and the reader group is
   the one that owns the word.
@@ -168,7 +168,7 @@ Guidance for marketers, not a linguistic authority.
 
 ## Choosing
 
-- Word on the watch-list, sheet silent: swap for a white-dialect or
+- Word on the watch-list, sheet silent: swap for a
   Modern Standard word every reader knows; why: its spread cannot be
   stated. Not for a word the sheet lists and the owning group reads.
 - Word on no list and sound is the risk: `unsure` with the

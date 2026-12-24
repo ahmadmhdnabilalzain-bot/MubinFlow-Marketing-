@@ -111,11 +111,11 @@ hand rotoscoper follows (the system does not use it):
 4. Combine parts into one matte; check overlaps do not leave holes.
 5. A quick pass at half resolution first.
 
-The agent's part is the plan: list the shots, frame counts and parts, and
-the effort in hours: about 2 to 4 hours for a 5-second one-person
-shot, more for hands and hair. [judgment] Check the finished matte
-with the measures above. The system does not hand-rotoscope: cut the
-shot, re-light it or generate a clean plate.
+The agent's part is to size the job: list the shots, frame counts and
+parts. By hand a 5-second one-person shot is about 2 to 4 hours, more
+for hands and hair [judgment], and no one in the agency does it: cut
+the shot, re-light it or generate a clean plate. Check any matte with
+the measures above.
 
 ## When to push back
 
@@ -124,8 +124,7 @@ shot, re-light it or generate a clean plate.
 - A transparent or reflective subject (a glass of water, a kettle):
   a clean key is not realistic; shoot on black with a screen
   blend, or on the final background.
-- A budget that does not cover the roto hours: say so, offer a
-  simpler idea.
+- A shot that needs a hand matte: say so, offer a simpler idea.
 
 ## Checks
 
@@ -165,10 +164,10 @@ clears; every step up eats edge detail and hair. [judgment]
   green product or a night scene. Pick by the subject's colours.
 - Automatic subject separation: fits a quick plate with a clear
   subject and soft needs (a social cut). Does not fit hair against
-  a busy ground, fine hands or a client's hero shot; roto it.
-- Roto: fits a shot with no screen and a long hold on the subject.
-  Costs the most; cut the shot short, or choose a still cut-out
-  with a parallax move, which is cheaper.
+  a busy ground, fine hands or a client's hero shot; cut it, ask for
+  a new take or generate a clean plate.
+- Hand roto: not done here. For a shot with no screen and a long
+  hold, cut it short, or choose a still cut-out with a parallax move.
 - Pushing back: if a plate cannot key cleanly, say so in the report
   and offer a reshoot, a still cut-out or a different framing.
 

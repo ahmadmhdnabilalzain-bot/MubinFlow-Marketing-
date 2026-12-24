@@ -62,8 +62,8 @@ ceilings; the titles; the cover candidates.
     name beside delivered name in the hand-over note. Done when the
     script exits zero on the delivered names.
 11. A loop for a screen at another frame rate: choose by cost, in this
-    order, and write the choice. (a) Retime at the source's own rate
-    with true in-between frames (optical flow, never blended or
+    order, and write the choice. (a) Retime to the screen's rate by
+    speed, or with true in-between frames (optical flow, never blended or
     repeated ones, 5ai), with a judder check on the pan.
     (b) Cut a shorter seamless loop that needs no conversion.
     (c) A priced regeneration at the screen's rate and resolution.
@@ -80,7 +80,7 @@ ceilings; the titles; the cover candidates.
 ## Worked example: safe name rule
 
 Invented: Asir Juice Bar, Dubai, a 12-second loop for a mall screen
-that plays at 25 fps, 1080 x 1920. The source loop is 24 fps. The
+that plays at 30 fps, 1080 x 1920. The source loop is 24 fps. The
 client's file list:
 
 ```

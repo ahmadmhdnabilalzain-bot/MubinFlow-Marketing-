@@ -39,4 +39,9 @@ describe("publishing-log", () => {
     const want = moved[p] ?? p;
     expect(path(p, value)).toBe(want);
   });
+  it("accepts a French order", () => {
+    expect(MarketingPublishingLog.safeParse(withPath(good,
+      "body.contentAsPublished.0.captionLanguages", "fr")).success)
+      .toBe(true);
+  });
 });

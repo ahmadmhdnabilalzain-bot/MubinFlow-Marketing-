@@ -660,3 +660,24 @@ outfits; then film. Modest dress stays.
   waiting for, not only that it runs.
 - An audit reader may cut a line a `landed` test asserts. After a join:
   `node --test tools/landed-*.test.mjs` (under two minutes).
+
+- Pack checker: a link broken over two lines passes unseen (found in
+  cro-specialist video-on-page.md). Mend with the pack-scripts review.
+
+## 24 December, 02:41Z
+
+- The pull request's own logs are the quickest full test run: list the red
+  tests with `gh api repos/<repo>/actions/jobs/<id>/logs`, and wait for all
+  eight shards before giving a number.
+- Two lanes may merge the same studies: name one branch to join, once.
+- `tools/lead/regen.sh` must be read, never sent to /dev/null: a stale line
+  in org/knowledge-map.json stopped the pool build unseen for some joins and
+  turned five more of the pull request's checks red.
+
+## 24 December, 03:30Z
+
+- Never name one unit to two sessions: messages cross. Ask the first for
+  one line before the second starts. (Unit 48 was read twice by mistake;
+  the second reading still found faults the first had missed.)
+- A clash in the audit's own rows: keep both fault lists; for a row take
+  the one whose hash fits the file on disk.

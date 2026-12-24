@@ -2,7 +2,7 @@
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 world class. A
 pack passes when a fresh agent using only the pack scores no 0 and a
-mean of at least 2.5. A tell counts only when the answer states it
+mean of at least 2.7. A tell counts only when the answer states it
 with its number, field or refusal, not when it is only hinted. Each
 tell is scored on its own line by the runner.
 

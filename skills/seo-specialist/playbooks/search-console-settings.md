@@ -9,7 +9,9 @@ client: baseline, audit, traffic drop, launch, migration, report. Read
 [SEO tool build](seo-tool-build.md) first for the order of work. Each
 item has a decision rule, the Default, when to depart and the Trap.
 Report meaning is in [reports](../frameworks/search-console-reports.md)
-and Google's own list [S4219].
+and Google's own list [S4219]. You read it through `platform_read` where
+the client linked it; every setting and button below is pressed by the
+client's team or web-developer from your written list.
 
 ## Inputs
 
@@ -145,7 +147,7 @@ the launch or change date, and the question being asked.
   `siteUrl` (the property: a URL prefix, or `sc-domain:example.com`).
 - Cannot: test a live URL. Only the version in the Google index is
   available, so a fix made today does not show; use the tool's live
-  test by hand for that [S32601][S4202].
+  test for that (the client's team) [S32601][S4202].
 - Limits: 2,000 requests a day and 600 a minute per site; 10,000,000 a
   day and 15,000 a minute per project [S32602]. Plan 20 URLs per
   template, never a full site, and stop on the first quota error.
@@ -226,7 +228,7 @@ the launch or change date, and the question being asked.
 
 ## Quality gate
 
-Run `node skills/seo-specialist/scripts/check-seo-tooling.mjs` on the
+Apply by reading `skills/seo-specialist/scripts/check-seo-tooling.mjs` on the
 plan, then the specialist reviews each setting against the list.
 
 ## Hand-off

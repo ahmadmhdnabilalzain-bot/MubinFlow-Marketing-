@@ -25,14 +25,14 @@ rhythm; "Choosing" for which move fits.
    estimate it from the brief's budget and urgency [S5820].
 2. **The zone of agreement.** It exists only if the client's ceiling is
    at or above the agency's floor. If the brief's budget is below the
-   the owner's fixed price of the smallest sensible package, there is no zone;
-   do not haggle. Reshape instead: a smaller package priced by its own sheet,
+   owner's fixed price of the smallest sensible package, there is no zone;
+   do not haggle. Reshape instead: a smaller package at its own told price,
    or decline ([pitch qualification](pitch-qualification.md)).
 3. **Interests behind the position.** "Cut the fee 20%" usually hides
    one of: board approval limit, comparison with a rival, fear of
    results, cash timing. Ask "what would make this an easy yes for
    you?" once, and write the answer down.
-4. **The concession list**, built before the meeting (below).
+4. **The concession list**, built before replying (below).
 5. **Who signs.** Find the person who can say yes and the person who
    can say no; a negotiation with a contact who cannot sign is a
    rehearsal.
@@ -45,7 +45,7 @@ rhythm; "Choosing" for which move fits.
   exactly (the sheet), the client rarely does. So the agency opens
   first with the full package at its price, never with a range.
 - Open with the scope, then the price, then the options: the full
-  package, then two reduced variants each with its own sheet and price.
+  package, then the smaller package at its own told price.
   A decoy is a tier priced so another looks cheap; the agency does not
   build one (the costing analyst's price ladder file names the shapes
   to avoid).
@@ -63,8 +63,8 @@ Rule: nothing is conceded alone. Every move is "if you ..., then we
 - **Concessions the agency can give** (cost the sheet, not the margin):
   a longer or shorter fixed term by a new sheet; deliverables spread
   across more months; one language instead of two; a lighter report; a
-  later start; a slower turnaround; a case-study right; reference
-  calls; named-contact access.
+  later start; a slower turnaround; a case-study right; a written
+  reference; named-contact access.
 - **Never given**: a lower price, a free extra round, a refund,
   cancellation, an uncapped liability, exclusivity for free, work
   before the advance, accounts held in the agency's name.
@@ -90,17 +90,17 @@ Rule: nothing is conceded alone. Every move is "if you ..., then we
 
 ## Gulf buyers
 
-- Expect several rounds, a decision made above the person you meet,
+- Expect several rounds, a decision made above your contact,
   and a "yes" that means "continue" rather than "agreed". Confirm
-  commitments in writing after every meeting, in the client's language
+  commitments in writing after every exchange, in the client's language
   ([buying behaviour](../../uae-market/buying-behaviour.md),
   [Arabic and UAE leadership](arabic-and-uae-leadership.md)).
-- Do not compress a relationship meeting into a price call. Trust is
+- Do not turn the first written exchange into a price demand. Trust is
   built before terms; a rushed close can read as disrespect and cost
   the deal. [judgment]
 - Procurement departments run to a calendar (budget year, committee
   dates). Learn it early and fit the offer's validity to it.
-- Holidays and Ramadan hours change meeting times; avoid asking for a
+- Holidays and Ramadan hours change reply times; avoid asking for a
   decision in the last days before Eid ([calendar](
   ../../uae-market/calendar-moving.md)).
 
@@ -127,13 +127,13 @@ why the near ones do not.
   undecided buyer; each option is costed by its own sheet. Misfit: a
   buyer under time pressure; two clear options beat five.
 
-Worked case: Majlis Al Sama Furniture (fictional) answers a proposal
-of AED 18,500 per period with "we need 25% off or we go to another
-agency". The managing director asks what would make it an easy yes; the
-answer is the board's approval limit of AED 14,000 a month. The
-costing analyst issues a sheet for the same strategy and posts without
-the monthly film: AED 2,760, price AED 13,800. The reply offers that
-package at AED 13,800, with the film back as a new order at its own
-the owner's fixed price when the board raises the limit, and asks for a
-six-month term in return. No discount was given: the package changed, and each
-price is its own fixed price.
+Worked case: Majlis Al Sama Furniture (fictional) answers a proposal of AED
+18,500 per period with "we need 25% off or we go to another agency". The
+managing director asks what would make it an easy yes; the answer is the
+board's approval limit of AED 14,000 a month. The costing analyst issues a
+sheet for the same strategy and posts without the monthly film: AED 2,760;
+the owner's price is AED 13,800 (invented). The reply offers that package at
+AED 13,800, with the film back as a new order at the owner's fixed price
+when the board raises the limit, and asks for a six-month term in return. No
+discount was given: the package changed, and each price is its own fixed
+price.

@@ -94,3 +94,6 @@ export const hostRef = (type: HostType): HostRef => ({ client: CLIENT,
   ref: "secret:site-host:abcd1234", type, facts: FACTS[type] });
 export const file = (path: string, s: string) =>
   ({ path, bytes: enc(s) });
+
+/** Our own site's order with the owner's yes: the one that goes live. */
+export const OWN = { order: "mubinflow-ae-site", ownerYes: "t" };

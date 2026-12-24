@@ -2,7 +2,8 @@
 
 Read when the client, an expert or a team member speaks to camera.
 The agent writes the talking points, the script if wanted and the
-direction notes; the person speaks and a person films.
+direction notes; the person speaks and the client films (we sell no
+shoot).
 
 ## Choose the format
 

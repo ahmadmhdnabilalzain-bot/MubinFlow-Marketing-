@@ -9,8 +9,8 @@ Use when: you must brief a UAE print or sign vendor, plan artwork for
 a permit, or judge whether a quoted lead time is realistic. Not for:
 the full vendor map and quote method (the business-kit-designer pack
 holds it in its UAE print vendors file); permit paths by site (the
-out-of-home pack holds them); proofs and Delta E (see [print vendor
-and proofs](print-vendor-and-proofs.md)).
+out-of-home pack holds them); proofs and Delta E (see print vendor
+and proofs (`../j10/print-vendor-and-proofs.md`)).
 
 Map: vendor types from "Who does what"; artwork needs from "What a
 permit wants"; lead times from "Time"; the method from "Method".
@@ -49,8 +49,8 @@ permit wants"; lead times from "Time"; the method from "Method".
   Arabic and English wording as the client confirmed it. Build the
   pack once; reuse it for the permit and the vendor.
 - Arabic wording on signs is the client's, confirmed by the Arabic
-  Editor; legal and licence lines are the client's (see [uae](
-  ../../uae.md)).
+  Editor; legal and licence lines are the client's (see uae (
+  `../../uae.md`)).
 
 ## Time
 
@@ -68,7 +68,7 @@ permit wants"; lead times from "Time"; the method from "Method".
 
 1. Write one spec sheet (size, material, quantity, finish, delivery
    place, date).
-2. Ask three vendors the same questions: process, stock, proof,
+2. Have the client ask three vendors the same questions: process, stock, proof,
    in house or outsourced, lead time from signed proof, permit help.
 3. Compare on one sheet; the cheapest quote with no proof is not the
    cheapest.
@@ -88,6 +88,6 @@ permit wants"; lead times from "Time"; the method from "Method".
 
 ## Quality gate
 
-Spec sheet issued; three comparable quotes; lead times stated from
-signed proof; permit path named; scaled drawing and mock-up built;
+Spec sheet issued; three comparable quotes the client collected; lead times
+stated from signed proof; permit path named; scaled drawing and mock-up built;
 wording confirmed by the client.

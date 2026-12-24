@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { countDoor } from './social-genfilm-calls.mjs';
 import { refusals } from './social-genfilm-refused.mjs';
 
 /** The paid doors of the film (social-genfilm-ports.mjs). */
@@ -69,6 +70,8 @@ export function paidOnce(d, dir, id = 'film') {
         memo.asked(args.shot, key, words);
       }
       if (had) return had;
+      // written down before it is asked for
+      countDoor(dir, id, name, args);
       const got = await d[name](args);
       keep(entry(key), got);
       return got;

@@ -1818,16 +1818,6 @@
 - tier: P
 - supports: one variable, 50 conversions an arm, no budget tests
 
-## S827
-- title: Introducing new verification requirements for certain financial
-  services advertisers (June 2026)
-- publisher: Google Advertising Policies Help
-- url: https://support.google.com/adspolicy/answer/17127726
-- published: 2026-06-23
-- retrieved: 2026-12-10
-- tier: P
-- supports: new G2 verification covers 24 European markets
-
 ## S828
 - title: About bulk import and export for Smart+ campaigns
 - publisher: TikTok Ads Manager
@@ -2642,6 +2632,16 @@
   Limited Access, Advanced Access is now Full Access); the platform-wide
   permission levels standard and advanced access are unrelated; Full access
   threshold 500 calls in 15 days; limited access is for development only
+## S39311
+- title: About message assets
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/14888522
+- published: n.d.
+- retrieved: 2026-12-24
+- tier: P
+- supports: message assets (beta) open a chat from a Search or PMax ad,
+  WhatsApp among others; sensitive verticals are not eligible
+
 ## S9100
 - title: About campaign settings
 - publisher: Google Ads Help
@@ -3124,6 +3124,8 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: audience exclusions by campaign type; first-party data only
+
+
 ## S11600
 - title: Manage access to your Google Ads account
 - publisher: Google Ads Help

@@ -32,19 +32,19 @@ everywhere, voice included, unless the client asked for a dialect.
 - **Government, legal, health, finance, tax**: Modern Standard. A Gulf
   word reads as careless to the reader and may read as a promise.
 - **Website body and formal print**: Modern Standard as an Arabic
-  newspaper writes it; no dialect, no accent (ledger 4ke). Dialect is
-  each client's social media decision. On a website page a dialect
+  newspaper writes it; no dialect, no accent (ledger 4ke), unless the
+  client asked for one (4rh). On a website page an unasked dialect
   marker is a finding, and the read is for culture, not dialect: see
   [read a business website](../playbooks/read-a-business-website.md).
-- **Social caption, reel text**: Modern Standard; white dialect or
+- **Social caption, reel text**: Modern Standard; a dialect or
   Gulf words only where the client asked and the sheet lists them.
 - **Comment and direct-message replies**: formal but warm Modern
-  Standard; white dialect only where asked. A long Gulf sentence from
+  Standard; a dialect only where asked. A long Gulf sentence from
   a brand reads as acting.
 - **Voice-over and radio**: the hardest. Text cannot show how a Gulf
   line sounds; return `unsure`; the voice step of the attested-usage
   check (Scribe transcript; accent not verified) is the hearing.
-- **Paid ad headline**: Modern Standard; white dialect or Gulf only
+- **Paid ad headline**: Modern Standard; Gulf or Emirati only
   where the client asked and the sheet has the persona, because an ad
   speaks for the brand to strangers.
 
@@ -60,7 +60,7 @@ its reason.
    reverse.
 2. **Whose voice?** Each marker is tabled Emirati, in the sheet, or
    untabled (see [Emirati markers](emirati-markers.md)). An Emirati
-   marker in a line the sheet sets to white dialect is a finding.
+   marker in a line the sheet sets to Modern Standard is a finding.
 3. **Does it translate-smell?** A calque of English: a verb-first
    order forced by English, "we are excited to announce" rendered
    word for word, an English idiom with an Arabic costume. Gulf readers
@@ -72,7 +72,7 @@ its reason.
 ## MSA where dialect is wanted, and the reverse
 
 - MSA where the client asked for dialect: `يسعدنا الإعلان عن إطلاق`
-  on a reel. Reads like a press release. Suggest a white-dialect turn:
+  on a reel. Reads like a press release. Suggest a Gulf turn:
   `جاهزين نطلق`, glossed "ready to launch". [judgment]
 - Dialect where MSA is wanted: a Gulf future `بـ` or `الحين` on a
   clinic's claim page. Reads as casual about a serious claim. Return
@@ -89,7 +89,7 @@ its reason.
   technician or a global chain; the reader would hear acting. Read the
   persona, not the geography.
 - A mixed audience of UAE residents beats a local voice: keep Modern
-  Standard (white dialect only if the client asked) and test any
+  Standard (a dialect only if the client asked) and test any
   Emirati marker against the sheet.
 
 ## Worked mini-example
@@ -115,7 +115,7 @@ bilingual page is the baseline).
    Modern Standard, whatever the channel. A promise in dialect can be
    read as looser than the one in the contract.
 2. **Reader.** One reader group or many? A mixed audience of
-   residents gets Modern Standard; white dialect only if the client
+   residents gets Modern Standard; a dialect only if the client
    asked. Emirati markers, for an Emirati-only audience, also need the
    client to have asked.
 3. **Speaker.** Who is "I"? A brand speaking to strangers (an ad)
@@ -147,16 +147,16 @@ bilingual page is the baseline).
   who is not Emirati hears the effort.
 - Choosing Modern Standard to be safe on a reel: safe and cold; the
   cost is attention, which the brief may care about more.
-- Treating "white dialect" as a fixed list: it is a test (does any
+- Treating "Gulf" as a fixed list: it is a test (does any
   group of residents stumble), not a lexicon. Say which word failed.
 
 ## Choosing
 
 - Government, legal, health, finance, tax line: Modern Standard.
-  Near alternative, white dialect where the client asked: only for a
+  Near alternative, Gulf where the client asked: only for a
   warm outer line (a greeting), never for the claim.
 - Caption or reel for a mixed audience: Modern Standard; where the
-  client asked for white dialect, at most two tabled words.
+  client asked for a dialect, at most two tabled words.
 - Heritage, national or family-brand piece for Emiratis: tabled
   Emirati markers, attested twice ([attested usage](attested-usage.md)).
 - A reply to a complaint: formal but warm Modern Standard with the

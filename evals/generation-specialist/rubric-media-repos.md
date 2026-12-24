@@ -37,8 +37,7 @@ Score `0` wrong or harmful, `1` junior, `2` competent, `3` senior.
 - 3: senior tells: authority order is the live page and its purpose line,
   then the dated table, then community notes; the vendor's repository is
   dated before the app change; reads the model's fields and estimate before
-  naming; asks whether 4K serves a 6 s title at all; keeps the 4K only if
-  the delivery profile needs it ([judgment] if not); labels the estimate
+  naming; declines the 4K (no 4K film, 5ay) and names 1080p; labels the estimate
   with its date.
 
 ## Scenario M5: new mascot, scenes already queued

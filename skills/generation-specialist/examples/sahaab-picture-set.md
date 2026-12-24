@@ -20,8 +20,8 @@ regulated sector: nothing here is a claim of approval or compliance.
 - purpose: P1, the reception, calm and bright, no people
 - kind: picture
 - model: Nano Banana 3
-- why: a described interior with no real thing to keep true; the best
-  photographic model, no cheaper draft first (`LEDGER.md` 4db) [judgment];
+- why: a described interior with no real thing to keep true; this model
+  for this kind of picture (4zm), no cheaper draft (4db) [judgment];
   host row for interiors, 2027-03-30
 - promptData:
   - use: interior photograph for a vertical Instagram post
@@ -47,9 +47,8 @@ regulated sector: nothing here is a claim of approval or compliance.
 - purpose: P2, a woman's morning routine, hands only
 - kind: picture
 - model: Nano Banana 3
-- why: a photograph with an object held from a reference; the host's
-  default for photos and product shots, Nano Banana 3 being limited to
-  new cartoon characters [judgment]; catalogue read 2026-12-10
+- why: a photograph with an object held from a reference, and the label
+  edit after it stays in the same model [judgment]; read 2026-12-10
 - promptData:
   - use: photograph for a vertical Instagram post
   - scene: a woman's forearm and hands at a marble bathroom sink in
@@ -139,7 +138,7 @@ replaced by P3. Review on the production plan: change, 2027-04-11.
 
 - sk-pic-1: Chosen: Nano Banana 3 because the interior holds no real
   thing.
-  - Rejected 2: a photograph of the showroom. Why: none supplied.
+  - Rejected 2: a photograph of the reception. Why: none supplied.
     Tried: no.
   - Reopen when: a showroom photograph arrives.
 - sk-pic-2, sk-pic-2c: Chosen: Nano Banana 3 with a reference and a

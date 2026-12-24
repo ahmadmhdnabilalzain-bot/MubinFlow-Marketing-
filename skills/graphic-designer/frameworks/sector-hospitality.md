@@ -110,7 +110,8 @@ date read before acting.
 - Creative Director: outlet identities and photography brief.
 - Copywriter: menu and room copy; see copywriter
   `frameworks/sector-hospitality.md`.
-- Photographer (video-production): shot list, styling, lighting.
+- `video-production`: shot list, styling and lighting notes for the
+  client's own photographer (we cannot yet order a shoot).
 - `compliance`: alcohol, claims, consent.
 - Social Media and Web Developer: crops, alt text, booking buttons.
 

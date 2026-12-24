@@ -15,8 +15,8 @@ spend (4gr).
 ## Inputs
 
 Intake answers, break-even cost per lead or sale, monthly cap, the
-`keyword-map`, English copy (Arabic when the brief asks), live pages,
-tracking status,
+`keyword-map`, copy in the languages the client chose (5bf), live
+pages, tracking status,
 verified legal name ([verification](google-policy-and-verification-uae.md)).
 Sectors: cafes, salons, clinics, retail, fitness, education, home
 services, B2B, property. A specific-property campaign is held until its
@@ -184,7 +184,7 @@ permit number, and the QR code where issued, are on file
 
 - Name = `utm_campaign` ([naming](../../measurement/naming-conventions.md)).
 - Write the build as JSON ([template](../templates/campaign-build.md))
-  and run `node skills/ppc-specialist/scripts/check-platform-build.mjs
+  and the gate runs `skills/ppc-specialist/scripts/check-platform-build.mjs
   build.json`. Fix every ERROR; justify each WARN. The performance lead
   reviews, then [pre-launch](../checklists/pre-launch.md).
 - First 72 hours ([launch](launch-72h.md)): hours 4, 24 and 72; approval,

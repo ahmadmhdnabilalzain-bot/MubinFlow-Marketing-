@@ -48,7 +48,7 @@ business (for example 5 by 5 at 500 metres). It shows how rank decays
 with distance, which the factors in Google's local guidance imply
 [S9500]. Starting point: 5 by 5 grid, 3 core terms, monthly; depart to
 9 by 9 for a district-wide service. The paid tools that run grids need
-the owner; a manual check from 5 points is a free start.
+the owner; a check from 5 points by the client's team is a free start.
 
 ## Reading
 

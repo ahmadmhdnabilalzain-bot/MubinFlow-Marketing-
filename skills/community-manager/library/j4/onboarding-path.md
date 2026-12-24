@@ -39,7 +39,7 @@ one thing; give them one thing to do.
 
 ## Run here
 
-`node scripts/community-health.mjs health 240 60 30 4 100 25` gave an
+`scripts/community-health.mjs health 240 60 30 4 100 25` gave an
 activation rate of 13.3 per cent (4 of 30 joiners acted in seven days)
 and the flags "fix the welcome" and "staff talk alone". The 20 per cent
 line is the pack's [judgment]; change it only with a reason in the log.
@@ -51,7 +51,7 @@ is answered as in [mixed languages](../../frameworks/arabic-english-mixed.md).
 Do not ask for a phone number, Emirates ID or employer in the welcome
 (see compliance for personal data). Do not post a welcome that tags a
 woman's name or photo without her yes; use her display name only.
-Avoid prayer times and Friday midday for the human reply sweep.
+Keep Friday 12:30 to 14:00 clear of the human reply sweep.
 
 ## Choosing
 

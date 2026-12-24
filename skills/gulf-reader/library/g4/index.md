@@ -29,6 +29,6 @@ part for the depth of a read.
 - Questions: `evals/gulf-reader/g4-questions.md`.
 
 The editor's sourced term files are in the arabic-editor pack's
-`g4-index.md`. Sources S5900 to S5930 are in
+`library/g4/index.md`. Sources S5900 to S5930 are in
 [sources](../../sources.md). The six-cell grid is in [sector
 readings](../../frameworks/sector-readings.md).

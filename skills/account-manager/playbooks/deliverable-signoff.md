@@ -72,7 +72,7 @@ Director's sign-off on copy and design).
   tell the client now, with a new time that same day.
 - The client's boss asked for it and it is below standard: decline and say so to
   the Managing Director the same hour; do not absorb it.
-- A deliverable you would not defend in front of the client in person is not
+- A deliverable you would not defend to the client in writing is not
   signed off.
 
 ## Quality gate

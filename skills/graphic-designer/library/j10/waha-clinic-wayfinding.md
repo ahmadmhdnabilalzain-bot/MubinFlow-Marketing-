@@ -21,8 +21,8 @@ also wants a Ramadan look on the signs and the app card.
 4. Sizes: `sign-size-check.mjs` on the schedule. The corridor sign at
    10 m with 60 mm text failed (needs 83 mm at the pack's 25 mm per 3 m floor,
   which is [judgment]); raised to 90 mm.
-5. Paper walk: a first-time visitor found radiology without help after
-   one sign was moved up a corridor.
+5. Paper walk, run by the clinic's staff from our sheets: a first-time
+   visitor found radiology after one sign was moved up a corridor.
 6. Ramadan: the same signs kept; a removable accent layer (lantern line
    and a gold rule) on the app card only; dates read from the
    government page on the day with a window; no verse used.

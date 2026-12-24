@@ -6,10 +6,10 @@ An example for the fixture client Daleel Home Care. Fictional.
 - Author: `arabic-editor`
 - Reviewer: `gulf-reader` (reviewer of record: the editor wrote it)
 - Sheet: `arabic-brand-sheet` v1, signed off (register on reels:
-  white-dialect, asked for by the client; Gulf word allowed: `الحين`)
+  Gulf, asked for by the client; Gulf word allowed: `الحين`)
 - Reader: Abu Dhabi householder, 40, phone, midday
 - Market: the UAE
-- Verdict: unsure (a pun and a sound the text cannot settle)
+- Verdict: unsure (a sound the text cannot settle)
 - Limits: a model's read of text; it cannot hear the reel
 - Release: none beyond the gate
 
@@ -25,14 +25,14 @@ Arabic as sent: `تكييفك مب بارد؟ نجيك الحين وبنصلحه
 - Reason: `مب` is the Emirati negator (attested-usage check) but the sheet lists
   only `الحين` as a Gulf word, so the line leaves the sheet. [S2]
 - Level: 4
-- Fix: `تكييفك ما يبرّد؟`, "your AC is not cooling?", white dialect.
+- Fix: `تكييفك ما يبرّد؟`, "your AC is not cooling?", Gulf.
 - Settled by: the automated checks
 
 ### F2
 - Line: `بنصلحه` (line 2)
 - Reader: an Emirati reader holding the sheet
 - Reason: the future prefix `بـ` is a dialect form; fine in the UAE,
-  and the sheet's white-dialect rule makes it a style point only.
+  and the sheet's Gulf rule makes it a style point only.
   [unverified]
 - Level: 5
 - Fix: none required.
@@ -44,7 +44,8 @@ Arabic as sent: `تكييفك مب بارد؟ نجيك الحين وبنصلحه
 - Reason: if the reel is voiced, the line's Emirati `ك` as `تش`
   matters; text cannot show it.
 - Level: 4
-- Fix: none; hear it.
+- Fix: no generated voice speaks Emirati in an ad: voice the line
+  without the Emirati sound, or a client's own Emirati reads it.
 - Client's choice (client's own reader, optional):
   "Does the voiced line sound natural for an Abu Dhabi householder?"
 
@@ -54,5 +55,5 @@ reel), religion, royalty, nation, season (summer, no Eid), names,
 numerals.
 
 ## Left out or avoided
-F3: the pun is rewritten out, or the line is left out and the
-client told, before the reel runs.
+F3: the Emirati sound is not voiced by us, and the client is told
+before the reel runs.

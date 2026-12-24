@@ -21,9 +21,9 @@ comes only by staff choice [S8000].
 
 Starting point (a client space under 500 members):
 
-- **Owner**: one account, held by the agency's lead, with 2FA
+- **Owner**: one account, held by the client, with 2FA
   ([account safety](account-safety.md)).
-- **Admins**: two named people, one of them the client; no admin who
+- **Admins**: two named people on the client's side; no admin who
   is a volunteer.
 - **Moderators**: volunteers or staff with delete, mute and pin only;
   no add-admin, no invite-from-outside, no @everyone.

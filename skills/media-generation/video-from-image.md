@@ -10,6 +10,9 @@ same piece (attempt-budget.md): worst case four paid calls.
 
 ## Steps
 
+Any paid film request waits for the prepared list of
+[film-method.md](film-method.md).
+
 1. Accept the still: it passes judging.md and shows everything the
    clip will move. Anything the clip needs that the still lacks is
    a fault in the still: fix the still, not the clip request.
@@ -114,7 +117,8 @@ clip. Steps: (1) plate still, (2) animation. Worst case: 4 paid
 calls. Route: plate and composite (still-requests.md).
 
 - Step 1: the 9:16 plate still from still-requests.md, accepted.
-- Step 2: Happy Wan image to video; the plate is the start frame;
+- Step 2: image to video; here the kept results chose Happy Wan (a
+  720p shot resized would also serve); the plate is the start frame;
   duration 5; resolution 1080p; audio off.
   Why 1080p: the tier named for the vertical master
   (model-parameters.md, sizes); not 4k.
@@ -165,5 +169,5 @@ the reviewer reads
   of that shot.
 - A plate that will take a renderer overlay: fixed camera; a move only
   when the overlay moves with it.
-- Never ask for an object the still lacks, and never write timings
-  inside the prompt: precise timing is unstable.
+- Never ask for an object the still lacks. Timings in a prompt are
+  guidance, not exact cuts.

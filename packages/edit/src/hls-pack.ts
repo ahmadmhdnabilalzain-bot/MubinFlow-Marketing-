@@ -4,13 +4,14 @@
 // writes a poster (the floor when nothing can play) and a small
 // manifest the site runtime reads. Bandwidths are measured from the
 // segment files, never guessed. Only FFmpeg is used, as a program.
+import { CLASSES } from '../../../tools/lib/frame-rate.mjs';
 import { chain, END_709 } from "../../../tools/lib/rec709.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { ff, ffmpeg, ratio } from "./ff";
 
 export const SEGMENT_SECONDS = 2;
-export const MAX_FPS = 30;
+export const MAX_FPS = CLASSES.film.deliver;
 export const MIN_SHORT_SIDE = 240;
 export const TOP_SHORT_SIDE = 720;
 const BITS_PER_PIXEL = 0.07;
@@ -104,7 +105,10 @@ export function rungArgs(input: string, r: Rung, fps: number,
   const f = packFps(fps), g = String(gopFrames(f));
   const level = levelName(levelFor(r.width, r.height, f,
     r.videoKbps * PEAK));
-  const vf = `scale=${r.width}:${r.height}:flags=lanczos,fps=${f},` +
+  // the source's own frames are kept (24 stays 24); only a source above
+  // the ceiling is thinned, which never repeats one
+  const thin = fps > MAX_FPS ? `fps=${f},` : "";
+  const vf = `scale=${r.width}:${r.height}:flags=lanczos,${thin}` +
     "format=yuv420p";
   const rate = `${r.videoKbps}k`;
   return ["-i", input, "-vf", chain(vf, END_709), "-c:v", "libx264",

@@ -118,7 +118,7 @@ of repeats is the refresh cadence.
 1. Ask the venue (through the account manager) the wall's refresh
    rate, the frame rates its controller accepts and whether it
    resamples (questions 13 and 14). Done when all three are written.
-2. Run `node scripts/refresh-cadence.mjs <refresh> <fps>`. When the
+2. Apply by reading `scripts/refresh-cadence.mjs <refresh> <fps>`. When the
    ratio is not whole, the repeat pattern is uneven (for example 2, 2,
    3, 2, 3) and pans and tracking shots judder. Done when each shot
    with a pan, a track or a scroll is listed as at risk.
@@ -134,7 +134,7 @@ of repeats is the refresh cadence.
 5. If the picture speed changes, the audio changes with it: state the
    ratio, the pitch in cents and the new tempo (the script's third
    argument, the old rate, prints them). Done when the three are
-   written, or the speed is held and the frames repeated instead.
+   written, or the speed is held and the judder accepted.
 
 Worked example (invented): a Dubai mall wall refreshes at 60 Hz and
 its controller accepts 24, 25, 30 and 60 fps. The online cut of the

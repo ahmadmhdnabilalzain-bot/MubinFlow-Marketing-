@@ -105,8 +105,8 @@ former agency's analyst and the add succeeds.
 - Lead-gen service business with a CRM: Tag Manager, enhanced
   conversions on, offline upload route planned at set-up so the first
   lead already carries the click ID; the WhatsApp number is tracked.
-- Clinic or school with enquiry volume: platform WhatsApp through a
-  vendor, server events considered, and sensitive pages kept out of
+- Clinic or school with enquiry volume: WhatsApp clicks tracked,
+  server events considered, and sensitive pages kept out of
   LinkedIn and unconsented tags.
 - App client: stores first, the mobile measurement partner second,
   ads after.

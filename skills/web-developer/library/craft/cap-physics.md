@@ -12,7 +12,9 @@ poses, push bodies with impulses inside the step, and stop stepping and
 drawing when everything sleeps. Uses, with working code in the starter
 `templates/cap-physics-starter/` (copy it with `site_workspace` act
 `seed`, then `install`, `build`, `preview`; the items in a pile are
-supplied models you load yourself):
+supplied models you load yourself; the build refuses our stand-in
+model until one takes its place, or the pile example is removed).
+The parts are:
 a pile you can throw (01), a pointer-repelled cluster (02), magnetic
 buttons with a custom cursor (03), cards that fall into their layout
 slots (04), plus a no-engine inertia page (inertia). Everything has a
@@ -22,7 +24,8 @@ phone path and a still or no-motion path.
 
 Subject matter is a real asset, never primitives: the pile and the
 cluster use Poly Haven Camera_01 (CC0, glTF) with a convex-hull
-collider; accessories are brass, steel and gloss-orange lathe parts.
+collider; the lab's accessories were lathe parts built in code, which
+the build refuses, so accessories are supplied models too.
 Lusion's home page shows a pile of glossy jack shapes in a rounded
 panel; its bundle holds a custom sphere solver (mouse radius 0.025,
 push 0.12, restitution 0.8, pull to the centre), not a physics engine
@@ -98,8 +101,9 @@ sized from the same bounds as the mesh.
   coin, pill and ring accessories. The model is loaded with
   `GLTFLoader` behind the physics import; on the low tier its lens
   `transmission` is set to 0.
-- Lit like the studio look: HDRI, key and rim light, one key shadow
-  map onto a `ShadowMaterial` back plane [see 3d-studio-look.md].
+- Lit like the studio look: HDRI, key and rim light and one key shadow
+  map [see 3d-studio-look.md]. No `ShadowMaterial` catcher plane: the
+  build refuses a flat panel with no picture (5ad).
   `shadowMap.autoUpdate = false`, set `needsUpdate` per drawn frame.
 - Sleep: see Settings. Idle cost is zero frames.
 - Keyboard and AT: a real "Shake the pile" button applies an upward
@@ -230,8 +234,8 @@ by dispatching the event); reduced motion starts no loop at all.
   after a 150 ms hold, or the stage steals scroll.
 - Poster tier (no WebGL, software GL): `<picture>` with desktop and
   phone jpgs baked from the settled scene (`site_look` or `web_capture` of
-  the page with copy hidden, then `media_render` to jpg), 106
-  and 61 KB. Reduced motion on a GL device: the same pile is
+  the page with copy hidden, brought in with `site_workspace` import),
+  106 and 61 KB. Reduced motion on a GL device: the same pile is
   pre-settled with `advance(7)` and drawn once, no loop, no drag.
 - Cluster: 28 instances, same field. Reduced motion or poster: cluster at
   rest, still.
@@ -265,10 +269,11 @@ transform, opacity and clip-path animate.
 
 ## Verify
 
-Check the page at eight widths with `site_check`, look at the settled
-and mid-motion frames with `site_look`, and confirm after a throw that
-the loop goes idle (no frames while everything sleeps). Test with the
-tab hidden, reduced motion on, and a touch device.
+Check the page at every width of the list (320, 390, 768, 1024, 1440, 1920 px
+and a phone held sideways) with `site_check`, look at the settled and mid-motion
+frames with `site_look`, and confirm after a throw that the loop goes idle (no
+frames while everything sleeps). Test with the tab hidden, reduced motion on,
+and a touch device.
 
 ## Sources
 

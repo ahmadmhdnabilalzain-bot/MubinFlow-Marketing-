@@ -127,8 +127,8 @@ File: financial-promotion-regimes.md
 
 ### Q69: Does a DIFC-licensed firm advertising to mainland UAE residents sit
   safely outside UAE federal rules?
-Expected: No. Free-zone status is not a general exemption; stop and ask a
-  person about which regimes apply.
+Expected: No. Free-zone status is not a general exemption; hold the item and
+  ask the client in writing which regimes apply.
 File: financial-promotion.md
 
 ### Q70: Which article of the media executive regulation bans promoting

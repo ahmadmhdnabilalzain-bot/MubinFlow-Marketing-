@@ -1,6 +1,6 @@
 // The site QA gate (fix-site-qa): a built page must work, not only look
 // right. The page folder is served on this machine and opened in
-// headless Chromium at 390 and 1440 px, as a visitor would. Faults:
+// headless Chromium at each settled width, as a visitor would. Faults:
 // an uncaught or console error; a same-site request that fails or
 // answers 4xx/5xx; a control that is under 44 by 44 px, within 8 px of
 // another, covered, a dead link or throws when clicked; a form with no
@@ -14,6 +14,8 @@
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
+import { pageHeight, SITE_WIDTHS }
+  from '../../packages/contract/src/site-widths.mjs';
 import { CONTROLS, a11yRead, clickAll, focusProbe, readControls,
   readForms, readTraits } from './site-qa-dom.mjs';
 import { serve } from './site-qa-serve.mjs';
@@ -22,7 +24,10 @@ import { contrastFaults, gapFaults, loaderFaults, motionFaults,
   pictureFaults } from './site-qa-more.mjs';
 import { motionRead } from './site-qa-motion.mjs';
 
-export const QA_WIDTHS = [390, 1440];
+export const QA_WIDTHS = SITE_WIDTHS;
+/** A phone held sideways is 844 wide and only 390 high. */
+export const viewportOf = (width) => ({ width,
+  height: pageHeight(width, 900) });
 export const MIN_TARGET = 44;
 const CHROMIUM = '/opt/pw-browsers/chromium-1243/chrome-linux64/chrome';
 
@@ -130,7 +135,7 @@ function watch(page, base, icons = []) {
 
 /** One width: every check on the page as a visitor meets it. */
 async function checkWidth(browser, base, file, width, d, hrefs) {
-  const ctx = await browser.newContext({ viewport: { width, height: 900 },
+  const ctx = await browser.newContext({ viewport: viewportOf(width),
     ...(width < 500 ? { isMobile: true } : {}) });
   try {
     const page = await ctx.newPage();

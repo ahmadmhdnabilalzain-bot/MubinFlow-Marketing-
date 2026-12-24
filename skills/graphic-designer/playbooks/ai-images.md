@@ -7,9 +7,9 @@ Verified: 2026-12-14 (platform label pages re-read today; see the
 
 A brief needs imagery that cannot be shot or bought: backgrounds,
 textures, concept visuals, extensions, object removal or variations.
-For a new social-media client you write the final prompts before the
-quote ([before the quote](image-prompts-before-the-quote.md)); nothing
-is generated until the client accepts.
+For a new social-media client you write the final prompts after payment
+and intake ([image prompts](image-prompts-after-intake.md));
+pictures are made once the plan is approved. We send no quote.
 
 ## Inputs
 
@@ -19,7 +19,8 @@ licence rules from the client, platform labelling rules.
 ## Steps
 
 1. Decide if AI is right. Do not use AI for: the logo or core brand
-   asset (copyrightability is uncertain [S37]); photoreal people
+   asset (ownership of a raw generated mark is uncertain; `compliance`
+   says for the UAE); photoreal people
    shown as real customers, doctors or staff; evidence images
    (results, before and after); news-like scenes. Done when the use is
    recorded as background, texture, concept or edit.
@@ -33,7 +34,7 @@ licence rules from the client, platform labelling rules.
    (leave a quiet area for text), lens and light, palette in colour
    words and hex hints, style anchors; negative terms if supported.
 4. Keep consistency: reuse the same prompt skeleton, reference images
-   and, where supported, seeds [S51]. The model accepts up to 14
+   and, where supported, seeds. The model accepts up to 14
    reference images [S59]. Save every prompt, settings and output ID.
 5. Generate 8 to 16 candidates; reject on a checklist: hands, text in
    the image, brand marks, distorted objects, culturally wrong details
@@ -72,8 +73,8 @@ that works, and log it.
 2. Repair a small area: inpaint only the hand or the letters, with the
    rest masked, at the picture's native size. Check the fixed area at
    100 per cent for seams, matching grain and light.
-3. Rebuild the part: paint or composite a clean hand from a licensed
-   source or a fresh generation, match colour and edge, blend.
+3. Rebuild the part: composite a clean hand from a fresh generation
+   (code draws none, 5bd), match colour and edge, blend.
 4. Regenerate the whole picture from the saved prompt and seed with
    the fault named in the negative terms; keep the pose and light you
    chose.
@@ -136,8 +137,8 @@ date read before acting.
 - A flawed picture: the repair route (crop, inpaint, rebuild,
   regenerate, replace). Not a filter.
 - A client in a regulated sector: no synthetic people without the
-  Director and `compliance`. Near alternative: a real photograph;
-  it costs a shoot.
+  Director and `compliance`. Near alternative: the client's own real
+  photograph; we cannot yet order a shoot.
 
 ## Traps
 

@@ -76,8 +76,8 @@ appear as the file states.
 Sahaab Skin Clinic sends an Arabic reminder of 120 characters to 40,000
 numbers. UCS2, joined: ceil(120 / 67) = 2 parts. The send is 80,000
 parts, not 40,000. The same offer cut to 70 characters is 1 part:
-40,000 parts, half the volume [S825][S826]. The agent costs both and
-asks the client which wording to release.
+40,000 parts, half the volume [S825][S826]. We send nothing: the
+agent costs both and the client picks for their own send.
 
 ## Traps
 - Emoji or a curly quote turning an English message into UCS2.
@@ -90,6 +90,6 @@ Pages cited here were fetched again on 2026-12-14 and the figures checked
 against the page text by script, with every mismatch read by hand: [S825].
 Not readable today (bot check, script-only page or empty): [S826]. Lines
 resting only on them keep the earlier dated reading and are [unverified] until
-a person opens the page.
+the page is read.
 Items tagged [judgment] are the pack's own methods; the vendor settings they
 rest on are the ones cited in the section above them.

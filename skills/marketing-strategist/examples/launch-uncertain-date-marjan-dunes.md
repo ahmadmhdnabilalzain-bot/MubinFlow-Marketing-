@@ -55,8 +55,9 @@ Ramadan about Mon 8 February to 9 March; Eid al-Fitr break about 9 to
 | Earliest | Sun 7 Feb | Fri 19 Feb |
 | Plan | Sun 21 Feb | Fri 5 Mar |
 | Latest | Sun 7 Mar | Thu 25 Mar (the break adds 4 days) |
-All three completion dates fall inside Ramadan, so no public push can
-be dated before the break whatever the builder does.
+7 February is the day before Ramadan starts and the other two dates
+fall inside it. No licence date precedes Ramadan, so no public push
+can be dated before the break whatever the builder does.
 - Gate A: licence and completion certificate; owner: client's project
   director; date Fri 5 Mar (plan), Thu 25 Mar at the latest.
 - Gate B: app live, rates loaded, payment tested; owner: operator;
@@ -93,8 +94,9 @@ Reach and reputation is 40 per cent of the first 90 days' spend
 [judgment]; the studies behind such floors are from other markets.
 
 ## 6. Sign-ups
-900 names held. After the Compliance owner confirms the basis, one
-line asks "may we write to you about the club?"; nothing else goes.
+900 names held. After the Compliance owner confirms the basis, the
+client may send one line, "may we write to you about the club?", and
+nothing else. We send nothing.
 
 ## 7. Answers
 Method: yes, no or yes with changes, with the reason in a line.

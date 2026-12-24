@@ -58,7 +58,8 @@ Verified: 2026-12-06. Broader market, culture and calendar facts are in
 - Report dimensions by language (ad language, page language, WhatsApp
   language) because Arabic and English audiences often differ in
   conversion and value.
-- Arabic metric names in the dictionary (see the Tharwa dashboard).
+- Arabic metric names in the dictionary (see the
+  [Tharwa dashboard](examples/dashboard-tharwa.md)).
 
 ## Two shops or two lines in one report
 - **Currency and tax.** AED at 3.6725 to the dollar [S201]. Compare
@@ -79,8 +80,8 @@ Verified: 2026-12-06. Broader market, culture and calendar facts are in
   and CRM or sheet logging by the person who answers. Report the
   undercount as a ratio from a matched sample.
 - Dispatcher and reception logs are the source of truth for service
-  clients (Daleel, Sahaab). Treat them as data: train the log owner on
-  source columns.
+  clients (Daleel, Sahaab). Treat them as data: give the log owner the
+  source columns in writing.
 - Cash on delivery (Rimal, 28% of orders) confirms late and returns
   are high; use confirmed, delivered revenue for efficiency numbers.
 

@@ -5,6 +5,11 @@ line in SVG, receives an SVG from someone else, or an SVG is slow,
 blurry, unreadable to a screen reader or suspected of carrying script.
 Open tools only; no GSAP plugin (LEDGER 4dx).
 
+What the build takes (5ad, 5bd): an SVG file with a record (the
+client's, or one ordered and imported) and our listed icons and the logo
+file. SVG written into page code or a new file is refused, so the
+drawing and morphing notes below apply to supplied files.
+
 Decision rule: SVG for flat shapes and lines that must stay sharp at
 every size; a photograph is never SVG (see
 [media and fonts](../../frameworks/media-and-fonts.md)). Pick the

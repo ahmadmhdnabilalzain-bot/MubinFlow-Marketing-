@@ -13,6 +13,10 @@ Related: [video metrics](video-metrics.md), [artefacts](artefact-guide.md),
 Tags: [S#] is a source in [sources](../../sources.md); [judgment] is the
 pack's own rule; [run here] means the command was executed in this unit.
 
+You have no command line: these commands are run by the
+host or by someone with the tools. Ask for their output; with none,
+the row is `held for machine check`, never a pass.
+
 ## 1. Read the file before you read the picture (ffprobe, MediaInfo)
 
 Rule: write the container facts first, from a probe, never from the
@@ -20,7 +24,7 @@ maker's note. Command [S6801] [run here]:
 
     ffprobe -v error -print_format json -show_format -show_streams f.mp4
 
-Pipe it to `node scripts/probe-report.mjs [spec.json]`. The script checks
+No gate runs it. `scripts/probe-report.mjs [spec.json]` checks
 frame rate (constant, and equal to the spec), field order, the four colour
 tags, size, audio rate and the gap between stream durations.
 

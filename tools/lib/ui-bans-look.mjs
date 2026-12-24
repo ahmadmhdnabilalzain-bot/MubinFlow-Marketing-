@@ -1,6 +1,6 @@
 // Colour, surface and artwork detectors (4sd, 4sf, 4sh 41-44).
 import {
-  inVoidBand, isDark, isPureBlack, parseColors, toHsl,
+  parseColors, toHsl,
 } from './ui-bans-color.mjs';
 import { balanced, declarations, lineIndex } from './ui-bans-css.mjs';
 
@@ -9,6 +9,20 @@ const SHADOW = new Set(['box-shadow', 'text-shadow', 'filter']);
 const SVG_TAG = /<svg\b[^>]*>/gi;
 const attr = (tag, name) =>
   new RegExp(`\\b${name}\\s*=\\s*(?:\\{?["']?)([\\d.]+)`, 'i').exec(tag)?.[1];
+
+const SHAPE = /<(circle|rect|ellipse|line|polygon|polyline|image|use|text)\b/i;
+
+// 5bd: lettering may be drawn by code (a wordmark, a monogram, a
+// headline). It says the words it spells and is paths alone: a shape is
+// an object, and a name merely typed in a font is not lettering. Whether
+// the paths are good lettering is the art judge's to say.
+const lettering = (text, m) => {
+  if (!/\bdata-lettering\s*=\s*\{?(["'])\s*[^\s"'][^"']*\1/i.test(m[0])) {
+    return false;
+  }
+  const end = text.indexOf('</svg>', m.index);
+  return end > 0 && !SHAPE.test(text.slice(m.index + m[0].length, end));
+};
 
 // 4sf: any <svg> larger than 28 px is hand-drawn art, not a UI icon.
 export function svgArt({ text, ext }) {
@@ -23,37 +37,8 @@ export function svgArt({ text, ext }) {
     const box = vb ? +vb[1] : 0;
     const sizedBox = sized ? Math.max(w, h) : (/class|style/i.test(m[0])
       ? 0 : box);
-    if (sizedBox > 28) {
+    if (sizedBox > 28 && !lettering(text, m)) {
       out.push({ line: at(m.index), why: `<svg> of ${sizedBox} px (4sf)` });
-    }
-  }
-  return out;
-}
-
-function firstColour(value) {
-  return parseColors(value)[0];
-}
-
-// 4sh 44, 4sf: pure #000000 and off-band voids as a background.
-export function pureBlack({ text }) {
-  const out = [];
-  for (const d of declarations(text, BG)) {
-    const c = firstColour(d.value);
-    const word = /^\s*black\b/i.test(d.value);
-    if ((c && isPureBlack(c) && c.a > 0.9) || word) {
-      out.push({ line: d.line, why: 'pure black background (#000)' });
-    }
-  }
-  return out;
-}
-
-export function offBandVoid({ text }) {
-  const out = [];
-  for (const d of declarations(text, BG)) {
-    const c = firstColour(d.value);
-    if (c && c.a > 0.9 && !isPureBlack(c) && isDark(c) && !inVoidBand(c)) {
-      out.push({ line: d.line,
-        why: 'dark void outside #070709-#0D0D11; use #08080A' });
     }
   }
   return out;

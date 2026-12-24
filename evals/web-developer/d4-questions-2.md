@@ -58,8 +58,8 @@ File: frameworks/media-and-fonts.md
 Only the Arabic copy of one page changed. How many widths do you look at,
 and what do you write in the report?
 
-Expected: Three (375, 768, 1280) in Arabic, and say only three were looked
-  at. Layout or type changes need all eight in both languages.
+Expected: Three (390, 768, 1440) in Arabic, and say only three were looked
+  at. Layout or type changes need every width in both languages.
 File: playbooks/eight-widths.md
 
 ### Q38 [Expert]
@@ -80,8 +80,8 @@ File: library/w3/playbook-3d-launch-or-story-site.md
 ### Q40 [Expert]
 When is a smooth-scroll library right on a launch site, and when off?
 
-Expected: On when the camera is scroll-driven; off when it is not: it adds
-  weight and can disturb anchor links and keyboard scrolling.
+Expected: Never on: no smooth-scroll library. Native scroll is read,
+  never taken over, and a scroll-driven camera damps its own number.
 File: library/w3/playbook-3d-launch-or-story-site.md
 
 ### Q41 [Selection]

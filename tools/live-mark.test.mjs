@@ -74,12 +74,12 @@ test('4qa: an amended status change moves the mark requirement', () => {
 
 test('4sv, 4sx: the family file has the product names and states', () => {
   const p = family().products;
-  assert.deepEqual(p.slice(0, 2).map((x) => [x.name, x.state]),
+  assert.deepEqual(p.slice(0, 3).map((x) => [x.name, x.state]),
     [['MubinFlow - Insurance Brokers', 'live'],
-      ['MubinFlow - Marketing', 'live']]);
-  assert.deepEqual(p.slice(2).map((x) => x.state),
-    Array(6).fill('coming'));
-  assert.equal(p[2].name, 'MubinFlow - Projects Management');
+      ['MubinFlow - Marketing', 'live'],
+      ['MubinFlow - Projects', 'live']]);
+  assert.deepEqual(p.slice(3).map((x) => x.state),
+    Array(5).fill('coming'));
 });
 
 test('4py: the order context carries the amendments', () => {

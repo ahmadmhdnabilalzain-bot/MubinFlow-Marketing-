@@ -13,6 +13,12 @@ fal's two endpoint pages and Meta's API pages, read 2026-12-24.
 - Official: `num_images` 1 to 10; `output_format` webp (default), png or
   jpeg; `sync_mode` returns data and keeps no history.
 - Official: USD 0.01 a picture.
+- Official: set `image_size` on an edit to keep the input's size, else it
+  may come back larger.
+- Official: fal takes no negative prompt, seed, quality, search or
+  reasoning field.
+- Official: the maker's own API takes "WxH" and refuses a ratio there, and
+  takes input files of at most 50 MB.
 
 ## Safety and keeping
 

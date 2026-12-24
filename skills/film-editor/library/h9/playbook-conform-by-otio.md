@@ -14,7 +14,7 @@ and effects that cannot travel and how they will be sent instead.
 ## Steps
 
 1. Build or export the cut as `.otio` (see [scripting](otio-scripting.md)).
-2. Run `node skills/film-editor/scripts/otio-check.mjs cut.otio`; fix
+2. Apply by reading `skills/film-editor/scripts/otio-check.mjs cut.otio`; fix
    every `error` line (gaps, overlaps, mixed rates, missing ranges).
 3. Export the format the seat reads; read it back with a second tool.
 4. Compare clip count, total duration and first and last source in-points
@@ -46,10 +46,10 @@ Hand-in: `.otio`, the exported file, the reference render, the note.
 
 Najma Dates, a Dubai maker of date gifts, has a 30 s Ramadan film cut
 in an open editor and sent to a freelance colourist on Resolve. The cut
-has 14 clips at 25 fps; two clips came from a phone at 30 fps. The
+has 14 clips at 24 fps; two clips came from a phone at 30 fps. The
 checker printed a warning for the mixed rate. The editor exported an
 EDL (picture only, so no audio loss mattered), read it back (14 events,
-30 s), and noted that the two 30 fps clips were conformed to 25 fps by
+30 s), and noted that the two 30 fps clips were conformed to 24 fps by
 the grade seat's own setting. The reference render showed timecode from
 01:00:00:00; the frame at the last cut matched the EDL's last event.
 Result: colour returned a clean conform on the first pass.

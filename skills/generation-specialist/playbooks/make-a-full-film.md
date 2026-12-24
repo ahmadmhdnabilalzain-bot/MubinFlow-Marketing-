@@ -11,6 +11,10 @@ numbers are the makers' own and move monthly.
 
 ## Inputs
 
+First, the whole prepared list ([film method](
+../../media-generation/film-method.md)) and the model's complete guide
+record; until both are on file no paid film request goes (5ax, 5aw).
+
 Signed `production-plan`, `creative-brief`, `video-brief`, the client's
 own product pictures (their website or files: that is the real product,
 `LEDGER.md` 4da), place references, the casting line,
@@ -98,9 +102,11 @@ Source: `docs/research/ai-film-2.md` (BKFILM master guide, pp. 10 to 12).
   hours, attempts and usable seconds, then estimate the rest from them
   and keep a reserve for pickups.
 - Review time is a cost: sorting takes can cost more than making them.
-- Every shot uses the best model for its kind: see
-  [choose the model](choose-the-model.md). There is no cheap or draft
-  model pass and no ladder of cheaper models.
+- Each shot's model is chosen for that shot from kept results, never by
+  its kind: see [choose the model](choose-the-model.md). One cheap test
+  take of a hard movement, in the same model, is counted in the estimate
+  (5ax); no cheaper model and no ladder. One call a shot, two paid takes
+  at most.
 - Size: the film is made at the platform's delivery size, 1080p or
   720p only; no 4K and no upscale past 1080p.
 
@@ -160,10 +166,10 @@ the video. A one-line prompt gives generic output; add the elements.
   run the video again from it; do not repaint the moving frames.
 - Pose and path: to move a person along a known action, or the camera
   along a known path, use motion transfer from a reference clip or a
-  camera-path control, with the character's still as the identity
-  (our connector offers `motion_control`). Hands and hidden body parts
-  are weak; keep them out of the move. A real person's clip as the
-  motion source needs consent.
+  camera-path control: a rough Blender version of the move, or a
+  reference film sent to Happy Wan (Muse takes none), with the
+  character's still as the identity. Hands the shot needs are shown and
+  checked. A real person's clip as the motion source needs consent.
 
 ### Faults and fixes
 
@@ -189,7 +195,7 @@ questioned later. Keep it with the master and the take log.
 
 Establishing shots 3 to 5 seconds; dialogue and action 2 to 3 seconds;
 close-ups on a feeling 3 to 4 seconds; a scene change may hold longer.
-A film of 1 to 2 minutes is about 10 to 20 shots (makers' numbers).
+A film of 1 to 2 minutes is about 10 to 25 shots (makers' numbers).
 
 ### A payoff that looks cheap
 
@@ -243,14 +249,14 @@ a spotting list.
   one change made from the take before. A take without a row is
   not counted in the attempts.
 - Model-switch rule: switch the model for that shot only, never
-  for the film. Switch when two takes, each with one different
-  change, show the same fault and the fault table
-  ([fault causes](../frameworks/fault-causes-film.md)) puts the
-  cause in the model's behaviour, not the prompt. Choose by
-  [choose the model](choose-the-model.md); never a cheaper or draft
-  tier. Log the switch and check the new take against the design
-  block, since the look may move. Attempt 2 is the last; the
-  Creative Director signs a third.
+  for the film. When the first take shows a fault that the fault table
+  ([fault causes](../frameworks/fault-causes-film.md)) puts in the
+  model's behaviour, not the prompt, the second take may go to the
+  other model, chosen by [choose the model](choose-the-model.md); never
+  a cheaper or draft tier. Log the switch and check the new take
+  against the design block, since the look may move. Take 2 is the
+  last: no third exists and nobody signs one (`LEDGER.md` 4k); the shot
+  is changed or held.
 
 ## Decision points
 

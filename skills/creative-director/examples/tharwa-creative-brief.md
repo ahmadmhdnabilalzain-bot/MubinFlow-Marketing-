@@ -107,7 +107,7 @@ and the full case of the chosen route; every other document points to it.
 |---|---|
 | Every date is checked | Rule page read the day of drafting |
 | A partner stands behind it | Hessa signs; written consent held |
-| Plain, not alarmist | Reader test, Arjun, due 2026-12-11 |
+| Plain, not alarmist | Fresh reader agent, due 2026-12-11 |
 
 ## Tone and voice
 
@@ -135,7 +135,7 @@ and the full case of the chosen route; every other document points to it.
 | c0412 | en | 1 | `copywriter` | 2026-12-22 |
 | c0413 | en | 1 | `copywriter` | 2026-12-29 |
 | c0414 | en | 1 | `copywriter` | 2027-01-05 |
-| c0415 | en+ar | 2 | `graphic-designer` | 2026-12-16 |
+| c0415 | en | 1 | `graphic-designer` | 2026-12-16 |
 | c0416 | en | 1 | `graphic-designer` | 2026-12-14 |
 | c0417 | en | 1 | `graphic-designer` | 2026-12-18 |
 

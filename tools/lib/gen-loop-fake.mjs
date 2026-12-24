@@ -2,6 +2,7 @@
 // 4kg): stands in for `claude` through `useSpawn`, in this process. It
 // answers by the loop's step, as the real command would, and keeps a
 // log of every call (model, step). No model is called, no money spent.
+import { standInBar } from "./sector-bar-standin.mjs";
 import { readFileSync } from "node:fs";
 import { EventEmitter } from "node:events";
 import { PassThrough } from "node:stream";
@@ -46,7 +47,7 @@ export function fakeClaude(log) {
         : args[at + 1] ?? "";
       const step = stepOf(sys);
       log.push({ model, step });
-      const result = ANSWER[step](task);
+      const result = ANSWER[step](task) + standInBar(task);
       const body = { result, total_cost_usd: 0.01, session_id: "fake",
         modelUsage: { [model]: {} }, usage: { input_tokens: 10,
           output_tokens: 10 } };

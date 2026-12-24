@@ -38,8 +38,9 @@ least a fifth of the name's cap height, and not below the smallest size
 that passed the size sheet [judgment]. At small sizes the tagline
 goes first: the small master has none.
 Lockups to draw: name alone; name with tagline stacked; name with
-tagline in one line; each in both scripts; and a bilingual pair, name
-in one script above the other tagline script, centred, as one lockup.
+tagline in one line; each in the languages the client chose (5bf),
+and for two scripts a bilingual pair, name in one script above the
+tagline in the other, centred, as one lockup.
 When to depart: a long tagline moves out of the lockup and into the
 page; a descriptor ("Dental Clinic") is useful when the name does not say
 what the business is.

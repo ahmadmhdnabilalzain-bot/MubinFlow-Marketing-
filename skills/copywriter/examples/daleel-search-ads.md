@@ -55,7 +55,7 @@
   5. Warm Air From Your Vents? (25)
   6. Price Agreed Before Work (24)
   7. 4.6 Stars, 540 Reviews (22)
-  8. Typical Job: AED 290 (20)
+  8. Average Job: AED 290 (20)
   9. 60 Technicians, Two Cities (26)
   10. Annual Care Contracts (21)
   11. Shoe Covers on Every Visit (26)
@@ -86,14 +86,14 @@
 - Headline: 6 headlines, counts in brackets, with an English gloss:
   1. صيانة تكييف في أبوظبي (21), "AC maintenance in Abu Dhabi"
   2. فني يتصل بك قبل الوصول (22), "The technician calls before arriving"
-  3. موعد وصول خلال ساعتين (21), "Arrival slot within two hours"
+  3. نافذة وصول مدتها ساعتان (23), "Arrival window of two hours"
   4. احجز خلال دقيقة عبر واتساب (26), "Book within a minute on WhatsApp"
   5. السعر يُتفق عليه قبل العمل (26), "Price agreed before the work"
   6. تقييم 4.6 من 540 مراجعة (23), "Rating 4.6 from 540 reviews"
 - Body: 2 descriptions, counts in brackets, with an English gloss:
-  1. يتصل بك الفني قبل الزيارة ويصل خلال ساعتين. احجز عبر واتساب في دقيقة
-     واحدة. (75) "The technician calls you before the visit and arrives
-     within two hours. Book on WhatsApp in one minute."
+  1. يتصل بك الفني قبل الزيارة ونافذة وصوله ساعتان. احجز عبر واتساب في
+     دقيقة واحدة. (78) "The technician calls you before the visit, in a
+     two-hour arrival window. Book on WhatsApp in one minute."
   2. نتفق على السعر قبل بدء العمل. نخدم الفلل والشقق في أبوظبي والعين.
      (65) "We agree the price before work begins. We serve villas and
      flats in Abu Dhabi and Al Ain."
@@ -123,11 +123,13 @@ Every Arabic hook below goes through the Arabic gate (4me).
 | Same-day slots question | offer | none | supported | Mariam, dispatcher |
 | Call first | fact | Not known: Open items | needs document | Khalid, owner |
 | Window | fact | Not known: Open items | needs document | Mariam, dispatcher |
-| Typical job AED 290 | number | invoices | supported | Khalid, owner |
+| Average job AED 290 | number | invoices | supported | Khalid, owner |
 | 4.6 stars, 540 reviews | number | profile | supported | Khalid, owner |
 | Price agreed first | fact | quote form | supported | Khalid, owner |
 | 60 technicians | number | HR headcount | supported | Khalid, owner |
 | Shoe covers | fact | Not known: Open items | needs document | Khalid, owner |
+| One minute | fact | Not known: Open items | needs document | Khalid, owner |
+| Servicing | fact | Not known: Open items | needs document | Khalid, owner |
 
 ### Claim checks
 - Same-day slots question: a question, not a promise; no slot asserted;
@@ -136,7 +138,7 @@ Every Arabic hook below goes through the Arabic gate (4me).
   for approval.
 - Window: none held; dispatcher not yet asked; 2026-12-06; uncertain; ask for
   approval.
-- Typical job AED 290: invoice export, mean of the last quarter; 2026-12-06;
+- Average job AED 290: invoice export, mean of the last quarter; 2026-12-06;
   confirmed; use.
 - 4.6 stars, 540 reviews: profile page read today, Abu Dhabi; 2026-12-06;
   confirmed; use; qualifier: as of 2026-12-06.
@@ -145,6 +147,8 @@ Every Arabic hook below goes through the Arabic gate (4me).
 - 60 technicians: HR headcount sheet, current month; 2026-12-06; confirmed;
   use.
 - Shoe covers: none held; owner has not confirmed practice; 2026-12-06;
+  uncertain; ask for approval.
+- Book in a minute and contract servicing: none held; 2026-12-06;
   uncertain; ask for approval.
 
 ## Policy and compliance
@@ -167,14 +171,14 @@ Every Arabic hook below goes through the Arabic gate (4me).
   The `ppc-specialist` reads asset ratings as hints only.
 
 ## Self-check
-- Pre-handoff checklist: passed except the Arabic gate (4me) and the three
+- Pre-handoff checklist: passed except the Arabic gate (4me) and the five
   claims marked needs document. Do not load until they arrive.
 
 ## Open items
 | Item | Owner | Due |
 |---|---|---|
 | Arabic gate of the six headlines | `account-manager` | - |
-| Confirm call-first, window, shoe covers | Khalid, owner | 2026-12-13 |
+| Confirm the claims marked needs document | Khalid, owner | 2026-12-13 |
 | Supply the 8-week same-day slot log | Mariam, dispatcher | 2026-12-13 |
 | Choose the challenger test | `creative-director` | - |
 

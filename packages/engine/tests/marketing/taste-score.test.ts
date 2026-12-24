@@ -3,13 +3,17 @@ import { describe, expect, it } from "vitest";
 import { TASTE_LINES } from "@payroll/contract";
 import { marketingTasteScore } from "../../src/marketing/taste-score";
 
-const sheet = (over: object = {}, score = 2) => ({
+// Nine 3s with evidence and three 2s: a mean of 2.75, above the mark.
+const scored = (line: string, i: number) => i < 3
+  ? { line, result: "scored", score: 2 }
+  : { line, result: "scored", score: 3, evidence: "Seen in the piece." };
+const sheet = (over: object = {}) => ({
   pieceId: "post-001", medium: "copy-en", purpose: "handoff",
   date: "2026-12-10", scorer: "quality-reviewer",
   makers: ["copywriter"], editors: [], blindFirst: true,
   benchmarkParagraph: "The category ships a stock skyline and a promise.",
   carriesArabic: false, openTells: [],
-  lines: TASTE_LINES.map((line) => ({ line, result: "scored", score })),
+  lines: TASTE_LINES.map(scored),
   ...over });
 const score = (s: object, written?: object) => {
   const r = marketingTasteScore({ sheet: s, written });
@@ -23,24 +27,28 @@ const withLine = (line: string, l: object) => sheet({
 describe("computed figures", () => {
   it("passes a clean sheet and computes total and mean", () => {
     const r = score(sheet());
-    expect(r).toMatchObject({ verdict: "pass", total: 24, scored: 12,
-      mean: 2, passMark: 2 });
+    expect(r).toMatchObject({ verdict: "pass", total: 33, scored: 12,
+      mean: 2.75, passMark: 2.7 });
   });
   it("leaves n/a lines out of the mean", () => {
     const r = score(withLine("sound-voice",
       { result: "n/a", reason: "No sound." }));
-    expect(r).toMatchObject({ scored: 11, total: 22, mean: 2 });
+    expect(r).toMatchObject({ scored: 11, total: 30, mean: 2.73 });
   });
   it("names each written figure that differs", () => {
-    const r = score(sheet(), { total: 30, mean: 2, verdict: "pass" });
+    const r = score(sheet(), { total: 30, mean: 2.75, verdict: "pass" });
     expect(r.differences).toEqual([
-      { figure: "total", written: 30, computed: 24 }]);
+      { figure: "total", written: 30, computed: 33 }]);
   });
-  it("holds a pitch to 2.5", () => {
-    const r = score(sheet({ purpose: "pitch" }));
-    expect(r.verdict).toBe("fix");
-    expect(r.passMark).toBe(2.5);
-    expect(what(sheet({ purpose: "pitch" }))).toContain("below-pass-mark");
+  it("holds every piece to the one mark, 90 of 100", () => {
+    for (const purpose of ["handoff", "pitch"]) {
+      const lines = TASTE_LINES.map((line) =>
+        ({ line, result: "scored", score: 2 }));
+      const r = score(sheet({ purpose, lines }));
+      expect(r.verdict).toBe("fix");
+      expect(r.passMark).toBe(2.7);
+      expect(what(sheet({ purpose, lines }))).toContain("below-pass-mark");
+    }
   });
 });
 
@@ -94,7 +102,9 @@ describe("core lines and needs", () => {
     expect(what(s)).toContain("line-missing");
   });
   it("advises when every score is the same", () => {
-    expect(score(sheet()).advice).toHaveLength(1);
+    const same = TASTE_LINES.map((line) =>
+      ({ line, result: "scored", score: 2 }));
+    expect(score(sheet({ lines: same })).advice).toHaveLength(1);
   });
 });
 

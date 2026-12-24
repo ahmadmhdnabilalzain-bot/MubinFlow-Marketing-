@@ -28,8 +28,9 @@ action (call, WhatsApp, booking, order), languages, pages, words and
 pictures in hand, integrations, host, deadline. Send the gaps as one
 message of at most ten questions through the account manager, each
 with the default you will use if no answer comes by a stated date.
-[judgment] A second round is only for an answer that came back
-unclear. Nothing paid starts before the spec is complete
+The language is asked and never defaulted (5bf). [judgment] A second
+round is only for an answer that came back unclear.
+Nothing paid starts before the spec is complete
 ([no dead ends](no-dead-ends.md)).
 
 Never invent what is missing. Proof, prices, names and photographs
@@ -157,7 +158,8 @@ is decided here, while changing direction still costs an hour.
 
 `site-spec` records what the hero proved: the idea, the material
 sheet, sitemap and templates, languages, ambition per page (a brand
-or sales site: 3D scene plus scroll choreography; restraint only for
+or sales site: depth, one of live 3D, film or 3D made in advance (5bb),
+plus scroll choreography; restraint only for
 content-heavy, form-heavy or very-low-budget pages, reason written), media
 list, budgets, host plan, integrations, tracking basics. The
 creative-director and the client approve it.
@@ -181,10 +183,10 @@ licence, deadline, fallback); models follow the [3D asset
 rules](../frameworks/3d-asset-rules.md). Platform choice: [build
 choice](../frameworks/build-choice.md).
 
-## 8. Render and look at eight widths
+## 8. Render and look at every width
 
 Every page, in every language of the order (5bf):
-[eight widths](eight-widths.md). Looking is the step; a passing scan
+[every width of the list](eight-widths.md). Looking is the step; a passing scan
 is not a look.
 
 ## 9. Filter
@@ -210,9 +212,10 @@ owner approves go-live; the client releases (release level, LEDGER 4a); then
 The price includes two revision rounds. Feedback must be specific
 points on the delivered work, inside the signed brief. The account
 manager checks it before the round starts and asks for any vague
-point to be made exact. A new direction after the pick is refused: the pick is
-locked (4rk), paid before work starts. [judgment on the check; the
-terms are the owner's]
+point to be made exact. The client may pick another concept within the
+day; there is no lock window (4yc). A new direction after that is
+refused (4rk). Payment is before work starts. [judgment on the check;
+the terms are the owner's]
 
 ## Worked example: Wadi Falcon Tours (fictional)
 
@@ -246,9 +249,8 @@ bookings by WhatsApp; like a calm film."
   decides the result. The default for "Website Design & Build".
 - **Landing-page path** (spec first, hero reviewed cold, short build):
   a paid page with an offer; message match beats originality.
-- **Template or builder with custom code**: a client with a small
-  budget and no need to stand out in the first screen; say so and keep
-  the hero review. Not for a brand that sells a premium service.
+- **Never a ready-made template** (4tj): every client's design is made
+  for them; a builder or CMS may carry a design of our own.
 - **Eight to twelve directions** are for new sites; for a rebuild,
   start from the assessment and the studied openings instead.
 - Decide by whether the page must be remembered or must convert, and by

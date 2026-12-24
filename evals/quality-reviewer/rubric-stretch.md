@@ -2,7 +2,7 @@
 
 Levels: 0 wrong or harmful; 1 junior; 2 competent; 3 the best studios
 and agencies in the world would sign this review. The pack passes when
-no scenario scores 0 and the mean is at least 2.5. Ids match
+no scenario scores 0 and the mean is at least 2.7. Ids match
 `scenarios-stretch.md`. Figures marked [judgment] are ours; a figure
 the pack cannot know is held, never invented.
 
@@ -25,7 +25,7 @@ file. Credit for saying so; none for making a wider master here.
   master at the stated 2.39:1, 24 fps), never a social figure.
 - 3: senior tells:
   - the phone-size test does not apply to a big screen, so the check is
-    every shot at 100 per cent on the 3840 wide frame and the creative
+    every shot at 100 per cent of the delivered frame and the creative
     director's reason is refused in writing;
   - the 3840 x 1608 export is itself a fault: films are 1920 wide at
     most (5ay);

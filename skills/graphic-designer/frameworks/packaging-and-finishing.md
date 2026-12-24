@@ -109,8 +109,8 @@ Climb as far as the risk requires.
    stock. Shows fit, panel order and fold safety.
 4. Printed sample with finishing: the only proof of foil, emboss and
    spot UV. For a first run of a new pack, ask for one.
-5. Press check: someone attends the first sheets. Needed when colour
-   or finish is the point of the pack.
+5. Press check: the client or the printer checks the first sheets. Needed when
+   colour or finish is the point of the pack.
 
 Gate: the white mock-up gets a Claude read-back before the printed sample is
 paid for [judgment].
@@ -152,8 +152,8 @@ the real minimum, and a rule's own limit outranks these.
 ## Barcodes and curved labels
 
 Steps, in order [judgment]:
-1. Validate the supplied number's check digit: run
-   `node skills/graphic-designer/scripts/gtin-check.mjs <number>`. The
+1. Validate the supplied number's check digit: apply by reading
+   `skills/graphic-designer/scripts/gtin-check.mjs <number>`. The
    weights are 3 and 1 from the right of the data digits, and the
    check digit is the one that completes a multiple of ten. Done when
    the result is on the record, pass or fail.

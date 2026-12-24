@@ -113,17 +113,17 @@ are shown only as context.
    agreed, say so as a finding, show every credible set, name the
    lower as provisional, and put "agree the rule" as the first next
    action through the Account Manager.
-2. A preview the client has not answered within 48 hours counts as
-   approved from hour 48, the final preview too (ledger 4ry).
+2. A social or content preview the client has not answered within 48
+   hours counts as approved from hour 48 (ledger 4ry).
    Credit it in earned value and say the hour it was sent and the hour
-   it counted. A regulated review by a named reviewer is not a
-   preview: no silence rule applies
+   it counted. A website, logo, brief, payment or regulated piece
+   never counts by silence
    ([client input chasing](../playbooks/client-input-chasing.md)).
 3. Every status carries planned value, earned value, actual cost,
    schedule and cost variance, both indices, forecast at completion,
    estimate to complete and variance at completion. Colours follow
    the forecast.
-4. Run `node scripts/earned-value.mjs items.json`: items with weight,
+4. Apply by reading `scripts/earned-value.mjs items.json`: items with weight,
    acceptance state and hours since the preview; it prints the full
    set.
 

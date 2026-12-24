@@ -136,7 +136,7 @@ File: frameworks/frontend-feasibility.md
 Why is virtual scroll refused by default?
 
 Expected: It breaks find, anchors, the keyboard and zoom; native scroll with a
-  sticky stage, Lenis only on a camera-led page and off under reduce.
+  sticky stage; a camera-led page reads it and takes nothing over.
 File: frameworks/scene-craft-techniques.md
 
 ### Q88 [Selection]

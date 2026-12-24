@@ -2,12 +2,12 @@
 
 Verified: 2026-12-14
 
-Recipe for a first screen where one canvas is the page. The runnable
-files are the hero starter (`templates/hero-glass-starter`):
-seed a workspace from it with `site_workspace` (seed, install, build,
-preview), check it with `site_check` at eight widths, make extra
-pictures with `media_make`. Technique only; the two references below
-are never copied. [S39524][S39525]
+Recipe for a first screen where one canvas is the page. It has no
+starter: seed `spatial-starter` with `site_workspace`, bring the letter
+as a supplied or generated model, check with `site_check` at every
+width of the list, make extra pictures with `media_make`. Technique
+only; the two references below are never copied. [S39524][S39525] No
+solid is built from shapes or hulls in code (5ad).
 
 ## What it is
 
@@ -103,12 +103,15 @@ crosses bright glass. That crossing is the signature moment.
 
 ## Scroll flight
 
+Fragments are supplied glb pieces or left out: the build refuses
+code-built hulls.
+
 Body 400vh (about 300vh of travel). Native scroll reports progress;
 a second damped value (`1 - exp(-dt*4)`) feeds the camera: z from 10 to
 -26 with an ease, drifting left 2.2 and up .6, looking ahead; the
 letter also turns by progress * 2.6 rad so it sweeps past. The headline
-fades and rises 9vh over the first .28. Fragments: 44 convex hulls of
-nine random points, flat shaded, scaled .8 to 2.3, set at depth -5 to
+fades and rises 9vh over the first .28. Fragments: the supplied pieces,
+flat shaded, scaled .8 to 2.3, set at depth -5 to
 -45. Material: transmission 1, thickness .4, ior 1.52, dispersion .8,
 roughness .04, clearcoat 1, strong reflection, plus an additive
 edge-line pass (colour #d4e8ff, opacity .6) for crisp rims. Add six
@@ -129,12 +132,12 @@ over links and words; none on touch or reduced motion.
 
 ## Intro (1.8 s, one clock)
 
-A black veil fades over 1.3 s; backdrop light, environment and the
-cursor spot ease in over 1.2 s; the letter rises over .15 to 1.55 s;
+No veil (a preloader curtain is barred). Backdrop light, environment
+and the cursor spot ease in over 1.2 s; the letter rises over .15 to 1.55 s;
 lines reveal from .45 s, the bar at 1.15 s, the sub line at 1.3 s. One
 clock drives the canvas and the page animations, so any frame can be
 frozen for a check. The opening is skippable and never delays the
-headline or the main action; drop the veil if it would.
+headline or the main action.
 
 ## Phone and reduced motion
 
@@ -144,13 +147,13 @@ headline or the main action; drop the veil if it would.
   wordmark and the action. With no pointer on touch, the light wanders
   on its own.
 - Reduced motion: the clock jumps to the end, frames render on demand,
-  no veil, no spring, no cursor, no smooth scroll; the composed frame
+  no spring, no cursor, no smooth scroll; the composed frame
   is the poster. A hidden tab stops rendering.
 - Pixel ratio 1 to 2; antialias off in the renderer (the composer does
   it); canvas paused when hidden.
 - Check the headline fits at 375, 390, 768, 1024, 1280, 1440, 1920 and
   2560 in both languages: bar above, sub line below, nothing past the
-  sides (all pass in the starter).
+  sides.
 
 ## Pitfalls hit
 
@@ -162,4 +165,4 @@ headline or the main action; drop the veil if it would.
 - Fragments lit by strong lights read as paper; by weak ones as dark.
   Transmission with edge lines, lit by the panels, reads as glass.
 - Software rendering cannot show frame rate: stills are reliable, the
-  60 fps gate needs a real GPU.
+  frame-rate gate (30 to 60) needs a real GPU.

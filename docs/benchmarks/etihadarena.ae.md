@@ -71,18 +71,19 @@ and almost no editing.
 - Giveaway post with rules - social-media-manager, compliance: Close
 - Recap carousels from supplied photos - graphic-designer: Can today
 - Cut a promo from supplied show footage - film-editor: Can today
-- Abstract teaser (glowing ring, smoke) - generation-specialist, Seedance 2.5:
-  Close
+- Abstract teaser (glowing ring, smoke) - generation-specialist, Muse Video
+  2 or Happy Wan: Close
 - Crowd and stage wide shots - generation-specialist: Close
 - Venue exterior at night with the real sign - generation-specialist, blender:
   Close
-- Gulf Arabic voice-over - sound-designer, ElevenLabs: Gap
+- Arabic voice-over (no Emirati dialect) - sound-designer, ElevenLabs: Close
 - Artist message to camera, lip-sync - generation-specialist: Gap
 - Wrestling or sport action - generation-specialist: Gap
 
 What closes the gaps:
-- Gulf Arabic voice: the pack names no tested Gulf voice; needs a
-  native-listener test before any client use.
+- Gulf Arabic voice: Arabic is Modern Standard unless the client asks for a
+  dialect; no generated Emirati-dialect voice goes in an ad, and the agents
+  check the sound.
 - Artist speaking: a real star's likeness and voice must never be
   invented; use the promoter's supplied clips. A generic AI host
   or MC character is the lawful substitute.
@@ -95,10 +96,10 @@ The top pieces show real named stars, wrestlers and comedians;
 those cannot be replaced by an AI character without becoming a
 fake endorsement. Where a brief needs "a fan", "a host" or "an
 interviewer", an AI character must hold: a face across shots,
-hands with a microphone, speech with lip-sync (English, and Gulf
-Arabic), a crowd behind. One-character pieces: Close. Crowds and
-duos in one frame: Gap.
-
+interviewer", an AI character must hold: a face across shots,
+hands with a microphone, speech made in the shot (no lip-sync tool;
+English, or Arabic but never an Emirati dialect), a crowd behind.
+One-character pieces: Close. Crowds and duos in one frame: Gap.
 ## Still needs the client's real product or venue
 
 - The headliners and their own voices, the sold-out crowd, the

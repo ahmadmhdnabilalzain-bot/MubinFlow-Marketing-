@@ -17,7 +17,7 @@ and the viewer's and machine checks available to run.
    figures are written and the draw is named.
 2. **Rank the groups by cost of a miss.** Score each group on three
    things: a fault that cannot be cured by an edit (words, anatomy,
-   a product shown wrong); how many markets it reaches; how close
+   a product shown wrong); how widely it runs; how close
    its faults are to the law (claims, people, Arabic). Highest first.
    Typical order: drawn words on packs; Arabic cards; hero assets;
    clips (motion faults are costly to find late); lifestyle; flat

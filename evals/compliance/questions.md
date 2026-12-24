@@ -207,9 +207,9 @@ File: electronic-marketing.md
 
 ### Q32: Rimal Roastery wants a Friday 8 pm promotional SMS to a list with a
   pre-ticked checkout box. What does the agent do?
-Expected: Do not send. Pre-ticked consent is weak proof; run a double opt-in,
-  send only to confirmed contacts, inside the cautious window, with an AD-
-  sender and free unsubscribe, and log consent.
+Expected: Do not send: the agency sends no campaign. Pre-ticked consent is
+  weak proof; a send by the client itself needs a double opt-in, the
+  cautious window, an AD- sender, a free unsubscribe and a consent log.
 File: electronic-marketing.md
 
 ### Q33: Which sender prefix do promotional SMS carry, and how can a consumer
@@ -227,8 +227,9 @@ File: electronic-marketing.md
 ### Q35: STOP AND ASK: the client is a bank asking for a calling campaign to a
   purchased list. What happens?
 Expected: Hold the item and ask the client in writing. The Central Bank is the
-  competent authority for banks, and a bought list has no proof of consent. No
-  drafting or sending until the client answers in writing.
+  competent authority for banks, and a bought list has no proof of consent.
+  The agency
+  runs no calling campaign: no drafting or sending.
 File: electronic-marketing.md
 
 ### Q36: Does the sources' fine table for telemarketing penalties get quoted

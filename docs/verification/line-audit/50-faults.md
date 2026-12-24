@@ -1,0 +1,58 @@
+# Line audit unit 50: skills/media-generation faults
+
+- skills/media-generation/still-requests.md, line 109
+  - said: no Emirati dress rule or film method
+  - now: film-method first; no Emirati national dress
+  - why: joined film method; settled dress
+- skills/media-generation/still-requests.md, line 117
+  - said: "for a automated check"
+  - now: judged by the reader panel Gulf reader
+  - why: unclear, and judging.md names the reader
+- skills/media-generation/video-from-image.md, line 11
+  - said: no prepared-list gate
+  - now: paid film waits for film-method list
+  - why: joined film method
+- skills/media-generation/video-from-image.md, line 116
+  - said: Happy Wan fixed for this clip
+  - now: kept results chose; 720p resize serves
+  - why: settled film models, 5ay
+- skills/media-generation/video-from-image.md, line 167
+  - said: never write timings in the prompt
+  - now: timings are guidance
+  - why: clashed with line 35 and film-method
+- skills/media-generation/video-from-text.md, line 9
+  - said: no prepared-list gate
+  - now: paid film waits for film-method list
+  - why: joined film method
+- skills/media-generation/video-from-text.md, line 49
+  - said: speech is not used for client words
+  - now: recorded voice, in shot or off screen
+  - why: settled lip movement
+- skills/media-generation/video-from-text.md, line 76
+  - said: Happy Wan because Muse stops at 720p
+  - now: chosen from kept results
+  - why: 5ay
+- skills/media-generation/video-from-text.md, line 112
+  - said: Happy Wan for 1080p or start frame
+  - now: only end frame or over 30 s
+  - why: 5ay; Muse takes a start picture
+- skills/media-generation/voice-arabic.md, line 17
+  - said: Khaleeji suits lifestyle and social
+  - now: dialect only when asked; no Emirati ad voice
+  - why: 4rh, 4um; settled dialect
+- skills/media-generation/voice-arabic.md, line 108
+  - said: confirm the date from the client
+  - now: official UAE announcement decides
+  - why: settled moving dates
+- skills/media-generation/voice-arabic.md, line 129
+  - said: pace 110-130 and 150 wpm, planned
+  - now: plan 2.5 words a second
+  - why: settled speech speed
+- skills/media-generation/voice.md, line 147
+  - said: agent compares parts blind
+  - now: wait for a viewer report
+  - why: agent cannot hear
+- skills/media-generation/worked-decisions.md, line 91
+  - said: speech-to-text read-back decides
+  - now: viewer and reader panel on unprimed transcript
+  - why: a transcript cannot prove sound

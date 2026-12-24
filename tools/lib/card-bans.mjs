@@ -12,7 +12,7 @@ export const GATES = {
   layout: [1, 2, 3, 6, 7, 9, 11, 12, 13, 15, 16, 17, 20, 22, 26, 27, 53, 74,
     91, 92, 96, 97],
   text: [29, 33, 34, 35, 36, 37, 41, 42, 43, 44, 49, 50, 51, 52, 55, 58, 63,
-    71, 72, 76, 79, 80, 88, 93, 98],
+    71, 72, 76, 79, 80, 88, 98],
   pair: [8, 56, 60, 62, 68, 69, 87],
 };
 
@@ -22,12 +22,12 @@ export const GATES = {
 export const SURFACE_GATES = {
   digital: {
     page: [2, 33, 34, 35, 36, 37, 41, 42, 43, 44, 49, 50, 51, 52, 53, 55,
-      58, 62, 63, 71, 72, 79, 80, 88, 91, 93],
+      58, 62, 63, 71, 72, 79, 80, 88, 91],
     pair: [60, 68, 69, 87],
   },
   signature: {
     page: [3, 12, 13, 16, 17, 22, 29, 33, 34, 35, 36, 37, 41, 42, 43, 44,
-      49, 50, 51, 52, 55, 58, 62, 63, 71, 72, 76, 79, 80, 88, 93, 96, 97],
+      49, 50, 51, 52, 55, 58, 62, 63, 71, 72, 76, 79, 80, 88, 96, 97],
     pair: [60, 68, 87],
   },
 };
@@ -54,26 +54,28 @@ export function surfaceBansGate(recs, store = false) {
     for (const r of pair) {
       byGate[key].push(...fn(r, store).map((f) => `${at(r)}: ${f}`));
     }
-    byGate[key].push(...surfacePairFaults(pair[0], pair[1]).map((f) => `${key}`
-      + ` ${i + 1}: ${f}`));
+    if (pair[1]) byGate[key].push(...surfacePairFaults(pair[0], pair[1])
+      .map((f) => `${key} ${i + 1}: ${f}`));
   });
   run('digital', recs.digital ?? [], digitalFaults);
   run('signature', recs.signature ?? [], signatureFaults);
   return { faults: Object.values(byGate).flat(), byGate };
 }
 
-/** `cards`: [{ front: Rec, back: Rec }]; `store`: a shop or clinic may
+/** `cards`: [{ front: Rec, back?: Rec }]; `store`: a shop or clinic may
  * print its street address (item 43). Returns { faults, byGate }. */
 export function cardBansGate(cards, store = false) {
   const byGate = { layout: [], text: [], pair: [] };
   cards.forEach((c, i) => {
     const at = (f) => `card ${i + 1} ${f}`;
     for (const [name, r] of [['front', c.front], ['back', c.back]]) {
+      if (!r) continue;
       byGate.layout.push(...layoutFaults(r).map((f) => `${at(name)}: ${f}`));
       byGate.text.push(...textFaults(r, store).map((f) => `${at(name)}: ${f}`));
     }
-    byGate.pair.push(...pairFaults(c.front, c.back).map((f) => `${at('')}: `
-      + `${f}`));
+    // a one-language card is a single face: there is no pair to judge
+    if (c.back) byGate.pair.push(...pairFaults(c.front, c.back)
+      .map((f) => `${at('')}: ${f}`));
   });
   return { faults: Object.values(byGate).flat(), byGate };
 }
