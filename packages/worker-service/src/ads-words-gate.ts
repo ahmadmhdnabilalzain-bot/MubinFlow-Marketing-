@@ -1,6 +1,7 @@
 // The checks every ad's words pass before a client sees them, whether
 // our copywriter wrote them or the client changed them: the languages
-// the client chose and no other (LEDGER 5bf), the lengths the platforms take, no claim we would not make and
+// the client chose and no other (LEDGER 5bf), the lengths the
+// platforms take, no claim we would not make and
 // nothing the client said never to say. A reader of claims looks at the
 // same words after this (`ads-preflight`).
 import { marketingLanguageFault, type MarketingLang }
