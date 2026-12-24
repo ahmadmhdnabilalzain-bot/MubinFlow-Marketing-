@@ -1,0 +1,132 @@
+# Film rules owed on 25 December: proposed rows
+
+For the lead to enter. Nothing in `LEDGER.md` or `org/ledger-*` was edited.
+Probed and mended on 24 December 2026. No paid call, no film watched.
+
+## Summary
+
+| Rule | Result | Proposed grade | Proposed date |
+|---|---|---|---|
+| 5ar | open: needs watching and real films | partial | on the yes |
+| 5as | gate held; owner's bar open | partial | first real film |
+| 5at | held already | enforced | 2026-12-24 |
+| 5au | mended in part | partial | on the yes |
+| 5av | mended | enforced | 2026-12-24 |
+| 5aw | held already | enforced | 2026-12-24 |
+| 5ax | gates held; title kit not wired | partial | 2026-12-27 |
+| 5az | mended for seven answers | partial | 2026-12-27 |
+
+The dates on the partial rows are suggestions, not promises.
+
+## 5ar: the 21 films are the bar
+
+Nothing new refuses a break, and nothing is claimed.
+- Evidence: `docs/briefs/lead-notes.md` (the bar is noted).
+- Left: the films are studied by watching (held until the owner says yes),
+  the guides from them reach the film makers, and each finished film is
+  compared with the bar. The comparison needs a real film and the watch.
+
+## 5as: an ordinary viewer takes the people for real
+
+- Held: a shot that shows a person and names no cast sheet is refused before
+  the shot is paid for (`tools/lib/social-genfilm-shotrefs.mjs`), and a
+  shot judged to look made stops the film
+  (`tools/social-genfilm-people.test.mjs`).
+- Open, a break that goes through: a failed face match between shots is
+  recorded on the piece and does not stop the film.
+  `tools/social-genfilm-takes.test.mjs` expects that, so it was left. It
+  also runs on spoken shots only, and only after the shots are paid.
+  Lead to decide whether a failed match should hold delivery.
+- Needs money and the owner's look: directed acting on a real film, and a
+  film they take for real beside their examples.
+
+## 5at: a film is prepared before any request
+
+- Held: each missing part refuses the film with no paid call
+  (`tools/social-genfilm-prepared.test.mjs`); the app's `media_make` refuses
+  films (`packages/marketing/tests/marketing/services/mk-make.test.ts`).
+- Note: a restyle of the client's own clip asks for no list, by design.
+- Left: no real run of the part makers (stopped by the 4ts review hold,
+  `docs/verification/w-film-parts.txt`).
+
+## 5au: a film watch is an audit of every shot
+
+- Mended: a new watch is refused, and asked again, when a shot between two
+  measured cuts has no entry or an entry runs over a cut
+  (`tools/lib/film-audit.mjs`).
+- Mended: the three study roads (`tools/motion-notes.mjs`, sector notes,
+  `tools/social-study-read.mjs`) refuse to send while the watch hold stands.
+- Tests: `tools/film-watch-hold.test.mjs`.
+- Open: the order flow's own viewers of our films
+  (`tools/lib/motion-people.mjs`, `describeFilm` in
+  `tools/lib/social-order-seams.mjs`) do not ask the hold. Holding them would
+  stop every generated film until the yes. Lead to decide.
+- Open: "one audit shown before any other is paid for" is not in code once
+  the yes is on record. Notes already stored are not re-audited.
+
+## 5av: the maker of each shot comes from kept results
+
+- The break went through: a shot with no person on Muse Video 2 needed
+  nothing on file.
+- Mended: every shot needs a kept result or a judged test of both
+  (`tools/lib/social-genfilm-models.mjs`). Only a hard limit (an end frame,
+  under 4 s) skips it, since one maker is then possible.
+- Tests: `tools/social-genfilm-prepared.test.mjs` (two new, named 5av). The
+  sample films in other tests now hold a kept result for their framing.
+- Effect: with one kept result on file (close-up), most first films will
+  take a test of both makers per framing, which is paid.
+
+## 5aw: the maker's whole guide before a paid make
+
+- Held on the real records: all five film and picture models and the sound
+  maker pass `node tools/check-guide-coverage.mjs`; a pending, missing or
+  stale record is refused at both paid doors.
+- Tests: `tools/guide-coverage.test.mjs`, `tools/review-guide-gate.test.mjs`,
+  `packages/media-gen/tests/review-guide-door.test.ts`.
+- Note: a record older than 30 days is refused, so these need re-reading.
+
+## 5ax: the owner's film guide
+
+- Held: the method reaches writer and judge; shape, lens, sound, beat sheet
+  and Blender points are refused before payment
+  (`tools/social-genfilm-rules.test.mjs`).
+- Open: the Blender hero title (`packages/studio/src/titles/hero.ts`) is not
+  called by the film flow, so no film is refused for lacking it.
+- Open: the shape is fixed at 9:16. A website hero film or a wide cinema film
+  cannot follow its platform.
+
+## 5az: one settled answer per question
+
+- The break went through: nothing failed when a pack line said otherwise.
+- Mended: `tools/settled-lines.test.mjs` fails on a pack line that says
+  otherwise on seven answers: maker by kind of shot, 4K film, lip-sync,
+  other film makers, Remotion, stock video, a ban on pure black.
+- Limit: it reads wording, not meaning, and only `skills/`. Other answers in
+  `org/settled/` are not held. The meaning check (5br) is another unit's.
+
+## Request for 4K (5ay)
+
+Refused already: film size (`tools/social-genfilm-size.test.mjs`), and the
+paid doors for pictures (`packages/media-gen/tests/fal-pictures.test.ts`).
+
+## Live runs, 24 December 2026, nothing sent
+
+The real film gate with the real model record, a whole list, two medium Muse
+shots:
+
+```
+the film is not prepared, so nothing paid was sent: the list has no
+testTake; shot s1: nothing backs its model, so the test take runs both
+models; shot s2: nothing backs its model, so the test take runs both
+models; the script is not approved, so no test take is asked
+```
+
+`node tools/motion-notes.mjs <clip> --cap 1` on a generated test clip:
+
+```
+no film is watched by Google Flash before the owner says yes, and no such
+yes is on record
+```
+
+Not run live: the shot audit (it needs a paid watch) and the settled check
+against an agent writing a new line.
