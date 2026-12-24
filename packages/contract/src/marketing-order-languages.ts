@@ -2,6 +2,8 @@
 // (LEDGER 5bf) and refuses a piece that does not follow it. Nothing
 // here assumes, adds or drops a language: no answer is an error.
 
+import { z } from "zod";
+
 export type MarketingLang = "en" | "ar";
 
 const NAME = { en: "English", ar: "Arabic" } as const;
@@ -33,4 +35,22 @@ export function marketingLanguageFault(
   if (ARABIC.test(text.en)) return "the English holds Arabic";
   if (text.ar && !ARABIC.test(text.ar)) return "the Arabic holds no Arabic";
   return null;
+}
+
+/** A language the client chose: its two-letter code (4rk, 5bf). */
+export const MarketingLangCode = z.string().regex(/^[a-z]{2}$/);
+
+/** A piece's stored language: a code, codes joined by "+", or "both"
+ * (English and Arabic, the form older orders stored). */
+export const MarketingLanguageChoice = z.string()
+  .regex(/^(both|[a-z]{2}(\+[a-z]{2})*)$/);
+
+export const marketingLanguageCodes = (choice: string): string[] =>
+  choice === "both" ? ["en", "ar"] : choice.split("+");
+
+/** The stored form of several codes, keeping "both" for en with ar. */
+export function marketingLanguageChoiceOf(codes: Iterable<string>):
+string {
+  const all = [...new Set(codes)].sort();
+  return all.join("+") === "ar+en" ? "both" : all.join("+");
 }
