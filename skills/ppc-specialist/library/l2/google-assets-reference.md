@@ -76,9 +76,7 @@ account set [judgment]. Check the Assets report by level.
    left live.
 7. Message assets (beta) let people start a chat from a Search or
    PMax ad, on WhatsApp among others; sensitive verticals are not
-   eligible ([Google's help
-   page](https://support.google.com/google-ads/answer/14888522), read
-   2026-12-24). Check the account offers it. See
+   eligible [S39311]. Check the account offers it. See
    [WhatsApp lead forms](../../playbooks/whatsapp-lead-forms.md).
 
 ## Disapprovals and reading

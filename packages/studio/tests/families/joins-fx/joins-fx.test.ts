@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { skillIntro } from '../../../src/catalogue-intro';
 import { family } from '../../../src/families/joins-fx';
 import { FX_CASES } from '../../../src/families/joins-fx/cases';
 import { barRects, area } from '../../../src/families/joins-fx/slices';
@@ -25,7 +26,7 @@ const transform = (s: unknown): number =>
 describe('joins-fx: the family', () => {
   it('lists five joins that name it as their family', () => {
     expect(family.joins.map((j) => j.meta.id)).toEqual(['ripple',
-      'liquid', 'slices', 'iris', 'checker']);
+      'slices', 'iris', 'checker']);
     for (const j of family.joins) expect(j.meta.family).toBe('joins-fx');
   });
 
@@ -101,9 +102,9 @@ describe('joins-fx: no black frame', () => {
       });
   }
 
-  it('ripple and liquid bend nothing at the ends and most mid-window',
+  it('ripple bends nothing at the ends and most mid-window',
     () => {
-      for (const kind of ['ripple', 'liquid']) {
+      for (const kind of ['ripple']) {
         const at = (t: number) => run(kind, {}, 20, t).out.filters ?? [];
         expect(at(0)).toHaveLength(0);
         expect(at(1)).toHaveLength(0);
@@ -127,8 +128,8 @@ describe('joins-fx: the same input gives the same frames', () => {
     });
   }
 
-  it('a different seed is a different ripple and liquid', () => {
-    for (const kind of ['ripple', 'liquid']) {
+  it('a different seed is a different ripple', () => {
+    for (const kind of ['ripple']) {
       const a = JSON.stringify(run(kind, { seed: 1 }, 20, 0.5));
       const b = JSON.stringify(run(kind, { seed: 2 }, 20, 0.5));
       expect(a).not.toBe(b);
@@ -236,4 +237,16 @@ describe('joins-fx: the clips grow in and never shrink', () => {
       expect(String(irisClip(pr, 0.5, canvas).clipPath))
         .toContain('evenodd');
     });
+});
+
+// Liquid is never drawn by code (5bc, 5bd): the shader-edge join is out.
+it('no join draws a liquid edge', () => {
+  expect(family.joins.map((j) => j.meta.id)).not.toContain('liquid');
+});
+
+it('the catalogue intro says the liquid rule once', () => {
+  const text = skillIntro('').replace(/\s+/g, ' ');
+  expect(text.match(/Liquid and smoke are never drawn by code/g))
+    .toHaveLength(1);
+  expect(text).toMatch(/supplied model, a Blender render or a generated/);
 });

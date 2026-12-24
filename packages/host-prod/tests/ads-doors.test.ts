@@ -259,3 +259,14 @@ describe("the page's door over any records (the screens' walk)", () => {
       .toBeNull();
   });
 });
+
+describe("5bf: the client is told about Arabic in adverts", () => {
+  it("keeps the choice and that they were told with the order",
+    async () => {
+      const h = await host(await freshDb());
+      const forms = adsFormStore(h.db, h.time.iso);
+      const r = await forms.save(CLIENT, "o-told", FIELDS);
+      expect(r.ok && r.record.toldArabicLawAt).toBeTruthy();
+      await h.close();
+    });
+});

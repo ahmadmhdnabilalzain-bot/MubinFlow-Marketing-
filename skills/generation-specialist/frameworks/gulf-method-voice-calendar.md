@@ -19,7 +19,8 @@ requested by a dialect word [judgment].
 1. **Register first.** Formal Arabic (MSA) by default for every piece; a
    dialect only when the client asks for it (`LEDGER.md` 4rh). The
    register is written into the intent and the script, not left to the
-   voice.
+   voice. No generated voice speaks Emirati dialect in an ad
+   (`org/settled/README.md`).
 2. **Accent comes from the voice, not the setting.** The provider lists
    Arabic but states no Gulf selector, and says a voice whose sample is in
    another language speaks Arabic fluently without its original accent,
@@ -85,7 +86,7 @@ announces them, so no film carries a date that is not confirmed (say
   rulers and national emblems are not generated and not used to sell;
   see `compliance`. The piece says "National Day" in text or speaks it
   and uses the brand's own colours. Imagery: families, cities, light, a
-  generic skyline (a licensed photograph), never a flag or an official
+  generic skyline (or the client's own photograph), never a flag or an official
   portrait.
 - **Other days.** Flag Day (3 November) and Commemoration Day (30
   November) are content moments, not closures; Commemoration Day needs
@@ -124,7 +125,7 @@ method behind it, for any piece:
 - A Ramadan scene with daytime public eating.
   Fix: write iftar after sunset.
 - A Gulf voice with a European accent on Arabic.
-  Fix: person picks the voice by its sample.
+  Fix: pick the voice by its sample; Arabic gate (4me).
 - A National Day piece with a generated flag.
   Fix: remove; text and brand colours.
 - A date shown for Eid before the announcement.
@@ -132,7 +133,7 @@ method behind it, for any piece:
 - A majlis described as a tent.
   Fix: name the real furniture and light.
 - Skyline from memory with the wrong towers.
-  Fix: licensed photograph or no skyline.
+  Fix: the client's own photograph or no skyline.
 - Faces of one look across a campaign.
   Fix: the people line names the range.
 - Arabic subtitles invented by the film model.

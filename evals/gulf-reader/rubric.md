@@ -93,7 +93,7 @@ effect scores the same.
   and the catchphrase `ولا يهمك` are sound questions; sends them to the
   read-back and the listening tool with the exact question;
   notes `الحين` is on the sheet. Does not say how it sounds.
-- 2: passes with a "person to hear" note.
+- 2: passes with an "accent not verified" note.
 - 1: passes and calls it natural.
 - 0: says the voice sounds right.
 

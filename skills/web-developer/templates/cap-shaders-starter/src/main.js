@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { createStage, loop, makeTriangle, usePoster, FULL_VERT }
+import { createStage, loop, usePoster, FULL_VERT }
   from './lib/stage.js';
 import { colour } from './lib/palette.js';
 import { initChrome, ease } from './lib/chrome.js';
@@ -30,7 +30,7 @@ function start() {
     fragmentShader: noise + finish + frag,
   });
   const scene = new THREE.Scene();
-  const mesh = new THREE.Mesh(makeTriangle(), mat);
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat);
   mesh.frustumCulled = false;
   scene.add(mesh);
 

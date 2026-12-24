@@ -182,3 +182,18 @@
   5bf, the client's languages: none added, none dropped.
 - skills/community-manager/frameworks/arabic-english-mixed.md, line 123: was
   'Gulf nationals'; now 'UAE nationals'. Why: UAE only (4fq).
+
+## Final sweep
+
+- skills/community-manager/frameworks/affected-families-script.md line 98.
+  Said: one unnamed person calls the line. Now: the client's named person
+  calls. Why: no person of ours; agents cannot call.
+
+## 4K ruling (none anywhere)
+
+- skills/colourist/frameworks/cinema-and-hdr-finishing.md
+- `skills/community-manager/examples/review-strike-dental.md`:
+  Arabic reply had an ungrammatical verb form for the two subjects. Now the
+  dual with its object pronoun.
+- `skills/community-manager/examples/review-strike-dental.md`:
+  Said the English reply was 34 words; it is 26.

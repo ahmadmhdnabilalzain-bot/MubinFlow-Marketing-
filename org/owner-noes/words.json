@@ -214,7 +214,7 @@
     "say it outright"
    ],
    "block": {
-    "file": "tools/lib/website-build-maker.mjs",
+    "file": "tools/lib/removed-words.mjs",
     "fn": "removedWords"
    },
    "attempt": {
@@ -306,6 +306,21 @@
     "file": "tools/rules-u08.test.mjs",
     "test": "4fq: no pack or agent gains a mention"
    }
+  },
+  {
+   "id": "5bf",
+   "no": "5bf",
+   "words": [
+    "language is always a question asked to the client"
+   ],
+   "instead": [
+    "ask the client"
+   ],
+   "gap": [
+    "an order form or chat that starts work with no language answer"
+   ],
+   "due": "2026-12-31",
+   "blockToBe": "claude/w-language-asked"
   }
  ]
 }

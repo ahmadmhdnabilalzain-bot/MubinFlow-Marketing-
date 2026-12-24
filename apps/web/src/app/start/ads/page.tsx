@@ -24,6 +24,9 @@ const en = {
   goal: "What do you want most?",
   emirates: "Which emirates should the ads reach?",
   language: "Ad language",
+  lawNote: "UAE consumer law (Federal Law 15 of 2020, article 26) asks "
+    + "for Arabic in adverts to consumers, with other languages beside it. "
+    + "This is not legal advice. The choice is yours.",
   budget: "Monthly ad budget in AED (paid by you to the platforms)",
   budgetNote: "This is your own money, spent on the ad platforms. "
     + "We never take it.",
@@ -106,6 +109,7 @@ export default async function AdsForm({ searchParams }:
             defaultChecked={had("emirate", e)} />
           {w.emirate[e]}</label>)}</fieldset>
       <fieldset className="grid gap-2"><legend>{w.language}</legend>
+        <p className="app-t-small m-0" data-testid="law-note">{w.lawNote}</p>
         {ADS_LANGUAGES.map((l) => <label key={l} className={box}>
           <input type="checkbox" name="language" value={l}
             defaultChecked={had("language", l)} />

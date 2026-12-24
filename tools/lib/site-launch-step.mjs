@@ -14,6 +14,10 @@ import { BACK, LIVE, STAGING, ownLaunch, pagesUp, unsettled }
   from './site-launch-due.mjs';
 import { keep, note, readJson, saveState, wait }
   from './site-launch-file.mjs';
+import { productSetFaults, projectFaults, walkthroughFaults }
+  from './site-owner-facts.mjs';
+import { slug } from './site-build/pages/slug.mjs';
+import { suiteRecordOf } from './visual-flow-council.mjs';
 
 export { note };
 
@@ -90,12 +94,31 @@ const elsewhere = (order) => {
     facts: order.hostAccess.facts ?? {} } : null;
 };
 
+/** The built pages of our own site against its live products. */
+export function ownSiteProductFaults(order, file) {
+  if (order.ownSite !== true) return [];
+  const rec = (order.records ?? []).findLast((r) =>
+    r.artifact === 'website-build' && r.buildDir);
+  const live = suiteRecordOf(order)?.live ?? [];
+  if (!rec || live.length === 0) return [];
+  const dir = path.resolve(path.dirname(path.resolve(file)), rec.buildDir);
+  const pages = fs.readdirSync(dir, { recursive: true })
+    .filter((f) => f.endsWith('.html')).map((f) => ({ file: f,
+      html: fs.readFileSync(path.join(dir, f), 'utf8') }));
+  return [...productSetFaults(pages, live),
+    ...(live.some((n) => slug(n) === 'projects')
+      ? [...projectFaults(pages), ...walkthroughFaults(pages)] : [])];
+}
+
 /** Why the live step cannot start: access, domain, the approved page. */
 function blocked(ctx) {
   const { order, file, deps } = ctx;
   const changed = releaseProblems(order, path.resolve(file),
     { copy: deliveredCopy(ctx.jobNumber) });
   if (changed.length) return changed.join('; ');
+  // 5bi: our own site never goes live without one of its products
+  const left = ownSiteProductFaults(order, file);
+  if (left.length) return left.join('; ');
   if (!order.hosting?.domain) return 'the client has named no domain';
   if (!order.hostAccess?.ref || !deps.options) {
     return 'the client has not given access to their host '

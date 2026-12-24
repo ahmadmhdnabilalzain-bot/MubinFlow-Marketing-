@@ -39,9 +39,9 @@ Applies to Sahaab-type clinics and Tharwa-type firms most.
   name until it does [S15005]. A staff post about the employer on a
   personal account is not exempt from that: the label or the permit
   position is checked by the editor before posting.
-- Do not take a doctor's or technician's voice or face and synthesise
-  it. Labels exist for realistic generated [S15006][S15007], but a regulated
-  person never appears as AI.
+- Do not take a doctor's or technician's voice or face and synthesise it.
+  Labels exist for realistic generated media [S15006][S15007], but a
+  regulated person never appears as AI.
 
 ## Advanced method: the voice-note pipeline
 

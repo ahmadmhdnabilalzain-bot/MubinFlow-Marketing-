@@ -2,13 +2,6 @@
 
 Part 3 of 9.
 
-#### `optimise-bids-and-budgets`
-Auto-optimise bids and budgets in limits
-Agent: ppc-specialist. Kind: paid. In product: yes.
-Cells: level 0 person, level 1 standing, level 2 standing.
-Standing release: budget-and-bid-limits.
-Person: client.
-
 #### `run-ab-tests-in-test-reserve`
 Run A/B tests inside the test reserve
 Agent: ppc-specialist. Kind: paid. In product: yes.
@@ -285,4 +278,11 @@ Send a reply of a listed class
 Agent: community-manager. Kind: public. In product: yes.
 Cells: level 0 person, level 1 standing, level 2 standing.
 Standing release: reply-rules.
+Person: client.
+
+#### `send-reply-outside-listed-classes`
+Send a reply outside the classes
+Agent: community-manager. Kind: public. In product: yes.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none.
 Person: client.

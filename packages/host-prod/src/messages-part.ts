@@ -78,9 +78,15 @@ async function whatsapp(d: Deps, client: string, r: MarketingSendRequest) {
       : "send-refused", String(a.message));
 }
 
-/** The senders, by channel. */
+/** We run no email or WhatsApp campaign for anyone (4uf, 4hq). */
+export const campaignRefused = () => marketingRefuse("send-refused",
+  "we run no email or WhatsApp campaign for anyone (4uf)");
+
+/** The senders, by channel. A campaign never leaves this door: a
+ * connected sender is not called, one that is off answers so. */
 export function messagesPart(d: Deps): MarketingMessagePart {
   return { send: async (client, r) => {
+    if (d.vendors[r.channel]) return campaignRefused();
     const got = await (r.channel === "email"
       ? email(d, client, r) : whatsapp(d, client, r));
     // no answer is not a no: the outcome is unknown, and the key holds

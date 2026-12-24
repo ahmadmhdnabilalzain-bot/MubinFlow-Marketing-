@@ -74,8 +74,8 @@ Any fail on "Invited" overrides the score.
   Misfit: the brand's own long-held code.
 - Panel read by the gulf-reader: any Arabic line; this file does not
   replace it.
-- Why not "just ask the agency's Emirati colleague": one person is
-  not a panel and carries the burden of the whole.
+- Why not "just ask one Emirati": one person is not a panel and
+  carries the burden of the whole.
 
 ## Quality check
 

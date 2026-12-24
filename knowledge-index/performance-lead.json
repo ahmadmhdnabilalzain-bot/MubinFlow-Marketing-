@@ -668,7 +668,7 @@
   ]},
   {"file":
    "incrementality-and-holdouts.md",
-   "hash":"baa654cd58",
+   "hash":"55bfa3b7c6",
    "tags":[
    "read","test","lift","conversion","spends","window","cost","design"
   ],"sections":[
@@ -888,10 +888,10 @@
   ]},
   {"file":
    "attribution-windows-consent.md",
-   "hash":"1c3f335223",
+   "hash":"678fe24fbe",
    "tags":[
    "windows","sale","days","platform","banner","consent","conversion",
-   "defaults"
+   "read"
   ],"sections":[
    [1,1,"Attribution windows and consent modelling"],
    [15,2,"1. What a window is"],

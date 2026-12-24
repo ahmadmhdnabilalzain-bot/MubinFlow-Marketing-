@@ -72,6 +72,7 @@ it("4rx: live scenario: the delivery zip of a no-host order holds the "
   const d = await marketingDeliverZip(w.env, agent, { client: C,
     job: w.job, version: 1, name: "Rimal Cafe", files: SITE,
     reports: reportsFor(), rights: RIGHTS,
+    pageRate: async () => [],
     keep: (n, b) => { writeFileSync(path.join(out, n), b);
       return path.join("delivered", n); } });
   expect(d.ok ? "" : d.message).toBe("");

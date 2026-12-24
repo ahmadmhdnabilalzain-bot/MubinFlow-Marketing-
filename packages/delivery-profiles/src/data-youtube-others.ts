@@ -36,9 +36,9 @@ export const YOUTUBE: DeliveryProfile[] = [
     lengthSeconds: { max: 43200 }, fileBytes: { max: 256_000_000_000 },
     notes: ["Default accounts upload up to 15 minutes; verified "
       + "accounts up to 12 hours or 256 GB, whichever is less.",
-    "Keep the recorded frame rate; 8 Mbps at 1080p30, 12 at 1080p60, "
-    + "35 to 45 at 2160p30 (yt-encode). Any shape is shown without "
-    + "cropping; do not add black bars (yt-upload)."],
+    "Keep the recorded frame rate; 8 Mbps at 1080p30, 12 at 1080p60 "
+    + "(yt-encode). Any shape is shown without cropping; do not add "
+    + "black bars (yt-upload)."],
     facts: { ...YT_FACTS, ...F("yt-res", "pixels.max"),
       "pixels.deliver": own("1920 x 1080 is the 1080p row of yt-res; "
         + "films are made at 1080p or 720p only, never larger"),

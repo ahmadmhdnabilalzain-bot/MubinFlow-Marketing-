@@ -46,7 +46,11 @@ function rowsOf(work, model, people, map, missing) {
       return [];
     }
   };
-  const own = rows.flatMap((r) => r[0] === 'MAKER' ? maker() : [r]);
+  // a page written for one maker never reaches another's writers
+  const fits = ([file]) => !map.notFor?.[file]
+    || !new RegExp(map.notFor[file], 'i').test(model);
+  const own = rows.flatMap((r) => r[0] === 'MAKER' ? maker() : [r])
+    .filter(fits);
   if (!people) return own;
   return [...own, ...map.people[work.endsWith('judge') ? 'judge'
     : 'write']];

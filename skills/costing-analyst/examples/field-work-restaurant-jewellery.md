@@ -8,14 +8,13 @@ costing. Pricing is parked (4qq, 4qy): each line is a supplier's
 figure at cost. A shoot and outside talent also show the client
 price, the figure plus 20% (4hp).
 
-## Mina Grill (venue shoot and a voice-over)
+## Mina Grill (venue shoot)
 Plan: four pieces. Two use a 2-hour Dubai Marina shoot (photo and
-video); one reel needs a voice-over artist in Khaleeji Arabic.
+video); any voice is generated or the client's own file.
 
 | Line | Sources (date) | Higher end | Cost | Client (+20%) |
 |---|---|---|---|---|
 | Venue shoot, 2 h | A 410; B 490; C 440 | 490 | 490 | 588 |
-| Voice-over, 30 s | A 190; B 245; C 220 | 245 | 245 | 294 |
 
 - The shoot is booked before the first piece that uses it.
 - A reshoot is a new order.
@@ -31,5 +30,5 @@ an extra 360 video.
   is far from the shooter's 820: ask what it includes, do not force it.
 
 ## What the client sees
-Counts only: the shoot, the voice-over, the studio set and extras.
+Counts only: the shoot, the studio set and extras.
 No shooter figure and no source.

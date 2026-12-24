@@ -22,7 +22,7 @@ pack, the UAE calendar files, the audit of current assets.
 2. Set the [yearly arc](yearly-arc.md) from the sales months. Done when
    bursts, base and rest weeks are on one page.
 3. Split the budget by [budget split](budget-split.md) for each burst and the
-   base. Done when shares sum to 100 and the hold-back is dated. Run
+   base. Done when shares sum to 100 and the hold-back is dated. Read
    `scripts/creator-roi.mjs split`.
 4. Set the [voice chart](voice-chart.md) per platform and language. Done when
    each platform has its sample lines.

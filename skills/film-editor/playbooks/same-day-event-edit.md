@@ -51,7 +51,8 @@ and a person goes live and moderates.
   finish, not at the end; keep the card until the film is signed.
 - Consent: a release or a notice at the entrance per the client; a sign
   that filming is happening. Anyone who declines is out of frame.
-- Who to call and when: a named person on your side answers in five minutes.
+- Questions on the day go to you in the app, answered within five
+  minutes; nobody phones.
 
 ## The clock (a plan; set times with the person)
 

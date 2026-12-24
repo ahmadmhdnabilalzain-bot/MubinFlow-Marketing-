@@ -241,6 +241,10 @@
   {
    "path": "org/rival-gaps/",
    "reason": "findings about rival tools; makes no picture or film"
+  },
+  {
+   "path": "org/guide-coverage/",
+   "reason": "lists every page of a maker's index, not allowed ones too"
   }
  ],
  "recorded": [

@@ -86,7 +86,7 @@ sizes and limits shared across channels are `../../../platform-specs/email.md`.
 
 - Trap: an image-only email, or a design that works only with images
   on; test with images blocked and in dark mode.
-- Run `scripts/asset-spec-check.mjs` for the size and weight limits.
+- Read `scripts/asset-spec-check.mjs` for the size and weight limits.
 - Size of HTML under the limit, alt text on every image, a plain-text
   part, working unsubscribe, links tagged (`../../../measurement/SKILL.md`),
   test sends done, the preheader read in an inbox list view.

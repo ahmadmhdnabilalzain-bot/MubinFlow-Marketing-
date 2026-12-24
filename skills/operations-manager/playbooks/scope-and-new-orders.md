@@ -65,7 +65,7 @@ Weekly, per client, from the log and the effort record (read with
 - **Unplanned channel**: a task for a channel or market not in the order
   is out of scope on sight (new pages and languages are inside it).
 - **Date pressure**: an earlier date than the plan is a change if it
-  needs overtime, a freelancer or a skipped gate. Overtime is a cost
+  needs overtime or a skipped gate. Overtime is a cost
   (see [uae](../uae.md)); a skipped gate is refused.
 
 On a fixed fee the extra hours come straight out of margin and nothing
@@ -81,7 +81,7 @@ would have stopped it [S82].
    estimate.
 2. Capacity: does the added load keep every person, agent and
    releaser at or under 80 per cent in each affected week? If not,
-   state the fix (later start, freelancer, agent) and its approver.
+   state the fix (later start, more agent runs) and its approver.
 3. Calendar: new dates with Ramadan, Eid and client approval windows
    (see [uae-market](../../uae-market/SKILL.md)); never promise a date
    operations has not placed in the plan.
@@ -163,7 +163,7 @@ complete.
    ways (by line and by client) and the margin two ways. A mismatch
    stops the memo. Done when the row shows zero difference.
 8. **Dependency risk.** Name any line resting on one supplier, one
-   creator network or one freelancer, the day it fails, and the
+   creator network or one tool, the day it fails, and the
    fall-back with its cost.
 9. **One trigger.** A stated, measurable condition (for example burn at amber, a
    third pass on one piece) that holds the work and opens a scope record without

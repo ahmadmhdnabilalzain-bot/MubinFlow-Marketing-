@@ -37,8 +37,8 @@ read first and bind every item below; this file holds no never items.
       (`skills/web-developer/frameworks/scroll-and-frame-budgets.md`)).
 
 ## The type system
-- [ ] One display face and one text face, Arabic chosen in the same
-      pass; scale and weights written as tokens.
+- [ ] Display and text roles from two families at most, Arabic counted
+      (G21) and chosen in the same pass; scale and weights as tokens.
 - [ ] Type carries the first screen; words are real HTML text.
 - [ ] Fonts subset, preloaded, no flash; both scripts match in size.
 

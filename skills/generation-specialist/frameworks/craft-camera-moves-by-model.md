@@ -61,7 +61,8 @@ the frame the editor cuts on.
 
 ## Prompt patterns per model
 
-Muse Video 2.0 (one shot per clip, no start frame) [S31]:
+Muse Video 2.0 (one shot per clip; image to video takes a start
+picture, no end frame) [S31]:
 
 - "Slow push-in from a medium shot to a close-up on the cup lid, the
   camera ends centred on the lid, steam rising; shallow focus."

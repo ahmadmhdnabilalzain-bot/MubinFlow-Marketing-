@@ -12,3 +12,12 @@ ok 9 - no drawn-record: a card picture no maker made
 ok 10 - no drawn-preview-record: a preview picture no maker made
 # pass 10
 # fail 0
+
+Second pass, 2026-12-24: the real functions, no network, no paid call.
+4tn a cafe picture with no guideline checklist: the plan lists no answer for the guideline files: docs/standards/ui-bans.md, docs/standards/ui-bans-2.md, docs/standards/ui-bans-3.md
+requests sent: 0
+4fn a session asked in fast mode: the speed mode is not turned on (4fn)
+4vl a caption carrying the invoice contact: 2026-12-24-instagram-01/caption.txt carries our private invoice contact, which is not handed out
+4ml a poster with no fixed price: poster-print: no price: the owner sets it.
+4uf an offer of the week to the cafe's list: we run no email or WhatsApp campaign for anyone (4uf)
+requests sent in all: 0

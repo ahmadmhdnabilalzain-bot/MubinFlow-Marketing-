@@ -413,16 +413,6 @@
             "notApplicable": "-"
           },
           "holder": "agent"
-        },
-        {
-          "asset": "folder",
-          "who": {
-            "person": "Hana Qureshi, editor"
-          },
-          "role": "view",
-          "granted": "2026-12-21",
-          "expiry": "2027-02-28",
-          "holder": "freelancer"
         }
       ]
     },

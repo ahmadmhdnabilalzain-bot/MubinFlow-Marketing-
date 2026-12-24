@@ -16,7 +16,7 @@ render is `not checked`.
 - Muted, the captions carry the message (item 23, [sound
   off](../frameworks/sound-off.md)).
 - The digit pass, before anything else is read: read the brand sheet's
-  digit family for each language; run
+  digit family for each language; apply by reading
   `scripts/caption-digits.mjs <file>` (it lists every digit, every
   separator and every cue, and exits non-zero on mixed digits or mixed
   Latin and Arabic signs); convert the file, not the note, and log it

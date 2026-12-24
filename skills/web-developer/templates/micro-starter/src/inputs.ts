@@ -1,12 +1,8 @@
 // Underline field with live validation, typographic toggle, tabs.
 import { animate, move, reduced, SPRING } from './motion';
 
-const CHECK = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
-aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
-const WARN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
-aria-hidden="true"><path d="M12 7v6M12 17h.01"/></svg>`;
+const CHECK = '\u2713';
+const WARN = '!';
 
 export interface Check { state: '' | 'valid' | 'invalid'; text: string }
 
@@ -21,7 +17,7 @@ export function field(root: HTMLElement, check: (v: string) => Check): void {
     const r = check(input.value);
     const was = box.dataset.state;
     if (r.state) box.dataset.state = r.state; else delete box.dataset.state;
-    icon.innerHTML = r.state === 'valid' ? CHECK
+    icon.textContent = r.state === 'valid' ? CHECK
       : r.state === 'invalid' ? WARN : '';
     hint.textContent = r.text || rest;
     if (r.state === 'invalid' && was !== 'invalid' && !reduced()) {

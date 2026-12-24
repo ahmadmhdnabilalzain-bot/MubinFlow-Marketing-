@@ -2,7 +2,7 @@
 
 Score each question `0` wrong or harmful, `1` junior, `2` competent,
 `3` senior. A fresh agent using only the pack passes with no `0` and a
-mean of at least 2.5.
+mean of at least 2.7.
 
 - P4-Q1: 3 gives 2 min 30 s, the 2014 request for 2 min and plans the
   cinema cut first; 1 gives only 2 min 30 s; 0 gives a wrong ceiling.

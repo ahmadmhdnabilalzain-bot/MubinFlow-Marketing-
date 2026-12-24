@@ -136,7 +136,7 @@ A typical figure can be true and still mislead. Before it prints:
 6. **The base is every order placed, not only those delivered.** Late
    and failed orders are part of the speed a customer meets. Compute the
    typical figure and the tail on both bases and on the whole period,
-   with the share above the figure beside it: run
+   with the share above the figure beside it: apply by reading
    `scripts/typical-figure.mjs`. Done when both bases are written down.
 7. **Split by daypart, area and busy period**, Ramadan evenings
    included where the client sells then. Done when the worst split is

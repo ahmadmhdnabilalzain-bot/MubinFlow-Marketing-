@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"f3944cf8ee",
+   "hash":"4c23212ff6",
    "tags":[
    "read","frameworks","playbooks","reports","examples","data","limits",
    "dashboards"
@@ -540,7 +540,7 @@
   ]},
   {"file":
    "quality-tile-rihla.md",
-   "hash":"f689f7b73c",
+   "hash":"e32c621896",
    "tags":[
    "script","green","bookings","expected","trigger","amber","bands",
    "pulled"
@@ -901,23 +901,23 @@
   ]},
   {"file":
    "list-health-and-deliverability.md",
-   "hash":"36c21d571c",
+   "hash":"2e8ee4dd15",
    "tags":[
-   "send","rates","read","clicks","cent","list","report","email"
+   "send","rates","read","clicks","mail","cent","list","report"
   ],"sections":[
    [1,1,"Framework: email and CRM list health, read as an analyst"],
    [6,2,"When to use"],
-   [13,2,"What a senior does, in order"],
-   [33,2,"The lines a senior holds"],
-   [56,2,"Trend reading"],
-   [62,2,"UAE and Gulf specifics"],
-   [77,2,"Tools"],
-   [86,2,"Common failures and how to catch them"],
-   [95,2,"Worked example: Rimal Roastery newsletter, week 48"],
-   [108,2,"Re-read 2026-12-14: what the Gmail guideline page says …"],
-   [131,2,"Decision rules"],
-   [144,2,"Traps"],
-   [154,2,"Choosing"]
+   [14,2,"What a senior does, in order"],
+   [34,2,"The lines a senior holds"],
+   [58,2,"Trend reading"],
+   [64,2,"UAE and Gulf specifics"],
+   [79,2,"Tools"],
+   [88,2,"Common failures and how to catch them"],
+   [97,2,"Worked example: Rimal Roastery newsletter, week 48"],
+   [109,2,"Re-read 2026-12-14: what the Gmail guideline page says …"],
+   [132,2,"Decision rules"],
+   [146,2,"Traps"],
+   [156,2,"Choosing"]
   ]},
   {"file":
    "llm-assisted-analysis.md",
@@ -1030,7 +1030,7 @@
   ]},
   {"file":
    "report-completeness.md",
-   "hash":"39144a829b",
+   "hash":"8c08810b27",
    "tags":[
    "report","plan","against","test","figure","table","brief's","line"
   ],"sections":[
@@ -1722,7 +1722,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "anomaly-alerts.md",
-   "hash":"ff21b46cd1",
+   "hash":"83a0f7e321",
    "tags":[
    "alerts","rule","fault","false","platform","hours","daily","limits"
   ],"sections":[
@@ -1897,7 +1897,7 @@
   ]},
   {"file":
    "measurement-method.md",
-   "hash":"787448b35c",
+   "hash":"c913bcc0a8",
    "tags":[
    "lift","test","model","budget","done","attribution","conversions",
    "decision"

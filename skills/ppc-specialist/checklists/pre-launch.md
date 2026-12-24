@@ -29,7 +29,7 @@ attach the evidence to the `campaign-build`. One fail means no launch.
 - [ ] Account spending limit set to the agreed cap itself, no margin
       added; reset date diarised.
 - [ ] Bid strategy and budget type chosen and reasoned in the build.
-- [ ] Meta builds: `node skills/ppc-specialist/scripts/check-meta-build.mjs
+- [ ] Meta builds: `skills/ppc-specialist/scripts/check-meta-build.mjs
       build.json` was run; no ERROR remains and each WARN is justified in
       the build (output attached).
 - [ ] TikTok, Snapchat and Google builds: `node skills/ppc-specialist/scripts/

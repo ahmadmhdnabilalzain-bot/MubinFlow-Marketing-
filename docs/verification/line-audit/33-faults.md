@@ -370,3 +370,154 @@ One line a fault: file, line after mending, said, now, why.
   start minus 2: 10, 18, 26, 34, 42."; now: "Words in at transcript start
   minus 2 ("check your" as one): 10, 18, 26, 34, 42."; why: six words with
   five in-frames.
+- skills/motion-design/craft-lines.md line 50: said: "A word lands on the
+  voice word or the beat, 0 to 2 frames after it, never before; type that
+  arrives early reads as a mistake."; now: "A word enters 0.1 to 0.2 s before
+  its voice word or on it, never after (at 30 fps, 3 to 6 frames early at
+  most); on music it lands on the beat."; why: README: words enter 0.1 to 0.2
+  s before the spoken word, never after.
+- skills/motion-design/craft-faults-and-fixes.md line 36: said: "**Word
+  arrives before it is spoken**: seen as: type early, feels wrong; line:
+  MG-K5; fix: move in 0 to 2 frames after the voice word."; now: "**Word out
+  of step with the voice**: seen as: type late, or far early; line: MG-K5;
+  fix: enter 3 to 6 frames before the voice word at 30 fps."; why: README:
+  words enter 0.1 to 0.2 s before the spoken word, never after.
+- skills/motion-design/kinetic-type.md line 115: said: "Words in at transcript
+  start minus 2 ("check your" as one): 10, 18, 26, 34, 42."; now: "Words in at
+  transcript start minus 3 ("check your" as one): 9, 17, 25, 33, 41."; why:
+  README: words enter 0.1 to 0.2 s before the spoken word, never after.
+- skills/motion-design/kinetic-type.md line 118: said: "Rest frame of the last
+  word is 51;"; now: "Rest frame of the last word is 50;"; why: README: words
+  enter 0.1 to 0.2 s before the spoken word, never after.
+- skills/motion-design/kinetic-type.md line 119: said: "Exit at frame 99,";
+  now: "Exit at frame 98,"; why: README: words enter 0.1 to 0.2 s before the
+  spoken word, never after.
+- skills/motion-design/method-type.md line 79: said: "word in-frame is the
+  word's start minus 2 frames ([kinetic-type.md](kinetic-type.md)). The
+  2-frame lead exists because the eye needs about a frame ..."; now: "word
+  in-frame is the word's start minus 3 frames at 30 fps
+  ([kinetic-type.md](kinetic-type.md)); 0.1 to 0.2 s early or on the spoken
+  frame is the ..."; why: README: words enter 0.1 to 0.2 s before the spoken
+  word, never after.
+- skills/motion-design/callouts-and-highlights.md line 20: said: "word's start
+  frame minus 2, as for any title."; now: "word's start frame minus 3, as for
+  any title."; why: README: words enter 0.1 to 0.2 s before the spoken word,
+  never after.
+- skills/motion-design/motion-specification.md line 78: said: "E02 4-16
+  hook.1"; now: "E02 3-15 hook.1"; why: README: words enter 0.1 to 0.2 s
+  before the spoken word, never after.
+- skills/motion-design/motion-specification.md line 79: said: "E03 7-19
+  hook.2"; now: "E03 6-18 hook.2"; why: README: words enter 0.1 to 0.2 s
+  before the spoken word, never after.
+- skills/motion-design/motion-specification.md line 84: said: "E08 148-154
+  claim"; now: "E08 147-153 claim"; why: README: words enter 0.1 to 0.2 s
+  before the spoken word, never after.
+- skills/motion-design/motion-specification.md line 85: said: "E09 148-160
+  claim"; now: "E09 147-159 claim"; why: README: words enter 0.1 to 0.2 s
+  before the spoken word, never after.
+- skills/motion-design/motion-specification.md line 86: said: "E10 197-206
+  chip.1"; now: "E10 192-201 chip.1"; why: README: words enter 0.1 to 0.2 s
+  before the spoken word, never after.
+- skills/motion-design/motion-specification.md line 87: said: "E11 200-209
+  chip.2"; now: "E11 195-204 chip.2"; why: README: words enter 0.1 to 0.2 s
+  before the spoken word, never after.
+- skills/motion-design/motion-specification.md line 88: said: "E12 197-203
+  chip.1"; now: "E12 192-198 chip.1"; why: README: words enter 0.1 to 0.2 s
+  before the spoken word, never after.
+- skills/motion-design/motion-specification.md line 89: said: "E13 200-206
+  chip.2"; now: "E13 195-201 chip.2"; why: README: words enter 0.1 to 0.2 s
+  before the spoken word, never after.
+- skills/motion-design/motion-specification.md line 91: said: "E15 268-274
+  cta"; now: "E15 267-273 cta"; why: README: words enter 0.1 to 0.2 s before
+  the spoken word, never after.
+- skills/motion-design/motion-specification.md line 92: said: "E16 268-282
+  cta"; now: "E16 267-281 cta"; why: README: words enter 0.1 to 0.2 s before
+  the spoken word, never after.
+- skills/motion-design/motion-specification.md line 97: said: "B2 90-148 lead
+  logo (hit frame 110, hold to 148); B3 148-270"; now: "B2 90-147 lead logo
+  (hit frame 110, hold to 147); B3 147-270"; why: README: words enter 0.1 to
+  0.2 s before the spoken word, never after.
+- skills/motion-design/motion-specification.md line 103: said: "In frame is
+  word start 6 minus 2 (the title sheet rule)"; now: "In frame is word start 6
+  minus 3 (the title sheet rule)"; why: README: words enter 0.1 to 0.2 s
+  before the spoken word, never after.
+- skills/motion-design/motion-specification.md line 108: said: "hook rests at
+  frame 19."; now: "hook rests at frame 18."; why: README: words enter 0.1 to
+  0.2 s before the spoken word, never after.
+- skills/motion-design/motion-specification.md line 109: said: "so exit at 81
+  or later"; now: "so exit at 80 or later"; why: README: words enter 0.1 to
+  0.2 s before the spoken word, never after.
+- skills/motion-design/motion-specification.md line 109: said: "holds it 65
+  frames."; now: "holds it 66 frames."; why: README: words enter 0.1 to 0.2 s
+  before the spoken word, never after.
+- skills/motion-design/motion-specification.md line 114: said: "claim starts 2
+  frames before its first word (150 - 2 = 148)."; now: "claim starts 3 frames
+  before its first word (150 - 3 = 147)."; why: README: words enter 0.1 to 0.2
+  s before the spoken word, never after.
+- skills/motion-design/motion-specification.md line 115: said: "rest at 160,
+  holds to 264."; now: "rest at 159, holds to 264."; why: README: words enter
+  0.1 to 0.2 s before the spoken word, never after.
+- skills/motion-design/motion-specification.md line 117: said: "support until
+  frame 209"; now: "support until frame 204"; why: README: words enter 0.1 to
+  0.2 s before the spoken word, never after.
+- skills/motion-design/worked-decisions.md line 22: said: "minus 2 (f4 and
+  f7). Rest at f16 and f19."; now: "minus 3 (f3 and f6). Rest at f15 and
+  f18."; why: README: words enter 0.1 to 0.2 s before the spoken word, never
+  after.
+- skills/motion-design/worked-decisions.md line 26: said: "(in at frame 4 + 18
+  = 22) is still moving at frame 49,"; now: "(in at frame 3 + 18 = 21) is
+  still moving at frame 48,"; why: README: words enter 0.1 to 0.2 s before the
+  spoken word, never after.
+- skills/motion-design/worked-decisions.md line 27: said: "not at frame 19
+  [S2]."; now: "not at frame 18 [S2]."; why: README: words enter 0.1 to 0.2 s
+  before the spoken word, never after.
+- skills/motion-design/feedback-notes.md line 55: said: "rest frame is f19.
+  Visible hold 41 frames;"; now: "rest frame is f18. Visible hold 42 frames;";
+  why: README: words enter 0.1 to 0.2 s before the spoken word, never after.
+- skills/motion-design/feedback-notes.md line 58: said: "hold becomes 65
+  frames."; now: "hold becomes 66 frames."; why: README: words enter 0.1 to
+  0.2 s before the spoken word, never after.
+- skills/motion-design/library/styles/depth-and-material.md line 51: said:
+  "`liquid-flow` or the `liquid` join; in code, blurred circles with an alpha
+  threshold merge as they near. [S50001]"; now: "a generated plate, a Blender
+  render or a supplied model; liquid is never drawn by code (no `liquid-flow`,
+  `liquid` join or blurred circles). ..."; why: README: liquid, smoke, scenes
+  and objects are never drawn by code.
+- skills/motion-design/library/styles/drawn-and-paper.md line 15: said: "drawn
+  smoke, sparks and speed lines, paper grain, slight off-register fills.";
+  now: "smoke, sparks and speed lines drawn in the supplied or generated art
+  (never by code), paper grain, slight off-register fills."; why: README:
+  liquid, smoke, scenes and objects are never drawn by code.
+- skills/motion-design/holds-and-ambient-motion.md line 47: said: "not drawn
+  by code (lettering only); only those in a supplied or generated plate.";
+  now: "in a supplied or generated plate, or code particles moving over a real
+  picture and never forming one."; why: README: code particles move over a
+  real picture, never form one.
+- skills/motion-design/code-or-generation.md line 19: said: "screen, steam,
+  particle or other picture is drawn by code."; now: "screen, steam or other
+  picture is drawn by code. Particles may move over a real picture and never
+  form one."; why: README: code particles move over a real picture, never form
+  one.
+- skills/motion-design/code-or-generation.md line 78: said: "products,
+  liquids, steam, particles, backgrounds made as pictures,"; now: "products,
+  liquids, smoke, steam, scenes, backgrounds made as pictures,"; why: README:
+  liquid, smoke, scenes and objects are never drawn by code.
+- skills/motion-design/code-or-generation.md line 81: said: "sheet. ## What
+  generation must never"; now: "sheet. Particles are code only when they move
+  over a real picture. ## What generation must never"; why: README: code
+  particles move over a real picture, never form one.
+- skills/motion-design/catalogue/choosing.md line 77: said: "No particles
+  drawn by code;"; now: "Particles only over a real picture, never forming
+  one;"; why: README: code particles move over a real picture, never form one.
+- skills/motion-design/method-routes-and-faults.md line 31: said: "Shapes,
+  patterns, particles, light: **generation** or a supplied file; code does not
+  draw pictures."; now: "Shapes, patterns, light: **generation** or a supplied
+  file; code draws no picture; its particles only move over a real one."; why:
+  README: code particles move over a real picture, never form one.
+- evals/motion-design/rubric.md line 17: said: "in-frames at word start minus
+  2 (f4, f73, f124, f193, f283);"; now: "in-frames 3 to 6 before the word
+  start or on it, never after (minus 3: f3, f72, f123, f192, f282);"; why:
+  README: words enter 0.1 to 0.2 s before the spoken word, never after.
+- `skills/motion-design/principles-as-numbers.md`:
+  Worked line scaled to a 3840-wide frame, past what a film is made at. Now
+  1920 wide.

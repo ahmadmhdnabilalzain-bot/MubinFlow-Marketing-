@@ -28,6 +28,7 @@ describe("the style systems", () => {
     }
   });
   it("keep the bans: no pure white; black is free (5bb)", () => {
+    expect(S.length).toBeGreaterThan(0);
     for (const { theme: t, dark, id } of S) {
       for (const c of [t.ink, t.paper, t.accent, t.onAccent])
         expect(c.toLowerCase(), id).not.toBe("#ffffff");

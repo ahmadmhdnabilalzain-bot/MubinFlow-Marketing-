@@ -92,5 +92,5 @@ change log.
   statements; the inventory is the source of truth (see
   tool-governance).
 - Build one monthly view: cost per client = tool cost allocated +
-  model cost + freelancer cost; compare with package (see
+  model cost; compare with package (see
   cost-control).

@@ -3,7 +3,7 @@
 // provider, and a scan that no adapter is called around the gate.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import type { ShotSpec } from "../../marketing/src/marketing";
 import {
   createFirstShot, elevenTools, emptyContinuity, planFilm,
@@ -13,6 +13,10 @@ import { gateIsOpen } from "../src/route-guard";
 import {
   CLIENT, falQueue, request, rig, scripted, sheet,
 } from "./kit";
+import { injectGate, openGate } from "../../../tools/lib/pre-make.mjs";
+
+// these fakes make with the gate open; its rules: make-gate.test.ts
+beforeAll(() => injectGate(openGate()));
 
 const ALL = ["brief", "colours", "words", "sizes", "rights"] as const;
 const spec = (o: Partial<ShotSpec> = {}): ShotSpec => ({ piece: "p1",

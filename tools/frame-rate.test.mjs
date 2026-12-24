@@ -1,0 +1,84 @@
+// Rule 5ai, with planted faults (each must fail) on test patterns.
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { after, test } from 'node:test';
+import { measureRate } from './lib/frame-measure.mjs';
+import { judge, limitsAge, rateFault } from './lib/frame-rate.mjs';
+
+const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rate-'));
+after(() => fs.rmSync(dir, { recursive: true, force: true }));
+const X264 = ['-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20',
+  '-pix_fmt', 'yuv420p'];
+const make = (name, input, ...extra) => {
+  const out = path.join(dir, name);
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-f', 'lavfi', '-i',
+    input, ...extra, ...X264, out]);
+  return out;
+};
+const src = (rate, secs = 3) =>
+  `testsrc2=size=640x360:rate=${rate}:duration=${secs}`;
+
+test('each class passes at its own rate', async () => {
+  for (const [cls, rate] of [['animation', 30], ['animation', 60],
+    ['cinematic', 24], ['film', 30], ['film', 24]]) {
+    const v = await measureRate(cls, make(`${cls}${rate}.mp4`, src(rate)));
+    assert.deepEqual(v.faults, [], `${cls} ${rate}`);
+    assert.ok(v.movingSpans > 0, 'motion was judged');
+  }
+});
+
+test('planted: animation at 24', async () => {
+  const v = await measureRate('animation', make('a24.mp4', src(24)));
+  assert.equal(v.ok, false);
+});
+
+test('planted: 24 padded to 30 by repeats', async () => {
+  const file = make('pad.mp4', src(24), '-r', '30');
+  for (const cls of ['animation', 'film']) {
+    const v = await measureRate(cls, file);
+    assert.equal(v.ok, false, cls);
+    assert.match(v.faults.join(), /new frames a second from [\d.]+ s/);
+  }
+});
+
+test('planted: 120 frames a second', async () => {
+  const v = await measureRate('animation', make('f120.mp4', src(120)));
+  assert.match(v.faults.join(), /at most 60/);
+});
+
+test('planted: a cinematic film at 30 or 23.976', async () => {
+  for (const rate of ['30', '24000/1001']) {
+    const v = await measureRate('cinematic',
+      make(`c${rate.length}.mp4`, src(rate)));
+    assert.equal(v.ok, false, rate);
+  }
+});
+
+test('planted: a scene that drops to 20, variable rate', async () => {
+  // 30 fps for 2 s, then 20 fps for 2 s, one file
+  const out = make('drop.mp4', src(60, 4), '-vf',
+    "select='if(lt(t\\,2)\\,not(mod(n\\,2))\\,not(mod(n\\,3)))'",
+    '-fps_mode', 'vfr');
+  const v = await measureRate('animation', out);
+  assert.equal(v.ok, false);
+  assert.match(v.faults.join(), /from [2-3](\.\d+)? s/);
+});
+
+test('a still shot is not a fault', async () => {
+  const file = make('still.mp4',
+    'color=c=gray:size=320x180:rate=30:duration=3');
+  const v = await measureRate('animation', file);
+  assert.deepEqual(v.faults, []);
+  assert.equal(v.movingSpans, 0);
+});
+
+test('figures and dates', () => {
+  assert.equal(rateFault('animation', 24).length > 0, true);
+  assert.equal(rateFault('cinematic', 24), '');
+  assert.equal(limitsAge('2027-01-22'), '');
+  assert.match(limitsAge('2027-01-23'), /31 days/);
+  assert.equal(judge('film', [], []).ok, false, 'nothing read is a fault');
+});

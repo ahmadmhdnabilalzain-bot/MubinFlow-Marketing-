@@ -1327,11 +1327,10 @@
    "use today and what differs; never ask figures they hold."
   ],
   "4br": [
-   "Offer the five set questions as tick boxes, not chat questions."
+   "Offer set questions as tick boxes, not chat questions."
   ],
   "4cl": [
-   "Set no minimum package price; one piece of content is one post,",
-   "whatever it is."
+   "One piece of content is one post, whatever it is."
   ],
   "4cm": [
    "Treat serving big clients as a question of work quality: make",
@@ -1573,8 +1572,8 @@
    "picture."
   ],
   "4lm": [
-   "Follow the website job flow: sign-up, intake chat opening the",
-   "client's current site, concepts, build, adjust, deploy."
+   "Follow the website job flow: sign-up, intake opening the client's",
+   "site, payment, concepts, build, adjust, deliver."
   ],
   "4lp": [
    "Give every website seat, concept writers included, the full",
@@ -2264,7 +2263,7 @@
   ],
   "4lo": [
    "The client asks for minor adjustments in the chat and we fix them",
-   "before the site goes live."
+   "before delivery."
   ],
   "4mi": [
    "Take from references their layout, colour combinations, menus and",
@@ -2697,7 +2696,7 @@
      "ugc-photo-video"
     ],
     "text": [
-     "The order carries the sector (one of the 22) as a required field."
+     "The order carries the sector as a required field."
     ]
    }
   ],
@@ -3654,6 +3653,57 @@
    [
     "Never say an email or WhatsApp campaign service is coming soon; a",
     "strategy may name it as the client's own task, in one line."
+   ]
+  ],
+  "4nt": [
+   [
+    "The floor is the whole reference list, not three sites: every rival",
+    "and reference site the owner has named, grouped by the kind of work."
+   ],
+   [
+    "Every visual piece we make is judged beside the references of its",
+    "kind and must be at or above every one of them."
+   ],
+   [
+    "Every point at least the best reference; aesthetics, usability and",
+    "originality above it by the margin (4mg)."
+   ],
+   [
+    "Nothing visual is shown to the owner or a client, or delivered,",
+    "without a passing verdict; this holds for the lead too."
+   ],
+   [
+    "Who makes or reviews visual work thinks as the senior practitioner",
+    "the references show: name the references before you start."
+   ],
+   [
+    "Compare your draft to the references before hand-off; reject your",
+    "own beginner work: plain lists, default type, stock layouts."
+   ],
+   [
+    "Beginner work is also: no imagery, weak hierarchy."
+   ]
+  ],
+  "4ty": [
+   [
+    "One loop in code: (1) the seat opens its service's pool segments",
+    "(4tt-4tx) and the call carries them."
+   ],
+   [
+    "(2) Sonnet writes the draft, or for media the full plan and prompt",
+    "the media model renders from, then the render."
+   ],
+   [
+    "(3) Opus reviews the draft or render against the same segments and",
+    "returns a list of adjustments; (4) Sonnet applies every one."
+   ],
+   [
+    "(5) The final version is made from the adjusted draft or plan. No",
+    "step can be skipped."
+   ],
+   [
+    "A generation that did not pass all five is refused and not",
+    "delivered; the pre-make gate (4tp) runs before any spend."
    ]
   ]
  },

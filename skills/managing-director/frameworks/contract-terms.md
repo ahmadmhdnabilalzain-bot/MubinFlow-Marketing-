@@ -70,7 +70,7 @@ does. Starting point, in this order:
 4. Fees, payment in advance, no tax line (4ru), currency AED.
 5. Client duties: access, approvals within stated days, one named
    approver; free rounds (1 social, 2 website or logo) on clear,
-   workable feedback (4qr).
+   workable feedback (4qr, 5ba).
    Late client input moves dates one for one and does not stop fees.
 6. Intellectual property and AI output ([IP and AI output](
    ip-and-ai-output-rights.md)).
@@ -112,16 +112,17 @@ alternatives do not fit.
   procurement team that wants a rate schedule and orders as needed. The
   law now folds the framework's basic terms into each order [S5801], so
   price the rate schedule from the owner's fixed price and never below it.
-- **Performance-linked fee**: not offered; no results-linked fee sits on
-  the price (see [pricing models](pricing-models.md)).
+- **Performance-linked fee**: only with a baseline, a data source both
+  trust and a cap; see [pricing models](pricing-models.md). Misfit: a
+  regulated sector where outcome promises are restricted.
 
 Why not the others, in one line each, goes into the deal memo.
 
 ## New orders
 
 Rule: any work outside the counted scope, or a change to the signed
-brief, is a new order. It is taken at the owner's price, never a figure
-made by hand, and paid before work starts (4qy, 4qr).
+brief, is a new order. It takes the owner's set price, never rounded or
+adjusted by hand, and is paid before work starts (4qy, 4qr).
 
 Starting point, six steps:
 
@@ -139,10 +140,10 @@ Starting point, six steps:
    agreed.
 6. Log it; the monthly review counts new orders per client.
 
-When to depart: never for money. Only a fact correction is free; do
-not absorb other small changes. Trap: the
-"quick favour" that becomes the baseline. A favour done twice is scope
-in the client's mind; the third request gets a new order.
+When to depart: a fact correction is free and logged; all other extra
+work, however small, is a new order the client places and pays first.
+Trap: the "quick favour": unpaid work becomes scope in the client's
+mind, so send the new order instead.
 
 Choosing: a **new order** fits any new output; an **amended SOW**
 fits a change of term, price basis or parties; a **new SOW** fits a new
@@ -169,7 +170,7 @@ and no refund of work in progress (4qr). That shapes every clause:
   Where a law gives the client a right, the law prevails `[judgment]`.
 - **Survival**: confidentiality, IP, payment, liability limit, dispute
   clause survive the end.
-- **Handover on expiry**: within 10 working days, the client receives
+- **Handover on expiry**: within 5 working days, the client receives
   final files in the agreed formats, account ownership transfers (ad,
   analytics, social, domain: the client owns them from day one), a
   credentials list moved to the client's own password manager, a

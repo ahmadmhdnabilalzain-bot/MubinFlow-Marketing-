@@ -3,7 +3,7 @@
 Verified: 2026-12-06
 
 Use when forecasting revenue, setting invoicing terms, chasing payment
-or deciding whether the agency can afford a hire. Do not use it for
+or deciding whether the agency can afford a new cost. Do not use it for
 client media budgets; see [media money](media-money-and-transparency.md).
 
 ## Pipeline forecast
@@ -63,11 +63,11 @@ steps add weeks (see [UAE angle](../uae.md)).
 
 - Forecast cash weekly for 6 weeks, and review receivables against
   payables weekly; chase anything past 60 days and treat 45 as the
-  trigger for a written escalation [S5]. [judgment]
+  trigger for a first written chase [S5]. [judgment]
 - Clients pay the full price before work (4qs), so there is no 50% start
   and no balance. The ageing steps below serve failed payments only.
 - Reserve: three months of fixed costs in cash. Below two, stop
-  discretionary hiring. [judgment]
+  discretionary spending. [judgment]
 - UAE context: in a 2026 credit-insurer survey, about three in five
   businesses offered terms up to one month and about one in three
   offered one to two months; around two in five invoices were settled
@@ -85,13 +85,16 @@ and day 45 legal-route choice apply.
 
 ## Read the invoice dates before the cash plan
 
+Our own orders are paid before work (4qs): terms in days, as below, apply
+only to a payment that failed or a debt from before that rule.
+
 Before any cash plan or bank-limit view, read the invoices. A plan built
 on "the client is slow" without dates mixes money due now with money
 not due.
 
 1. List every invoice for the client: number, date, terms in days,
    amount. Done when each row has a due date (date + terms).
-2. Run `node scripts/agency-sums.mjs ageing --today YYYY-MM-DD
+2. Apply by reading `scripts/agency-sums.mjs ageing --today YYYY-MM-DD
    id:date:days:aed ...`. An invoice due today is not overdue. Done
    when each row says overdue (with days) or not yet due.
 3. Split overdue before not yet due. Overdue is collected now, by the
@@ -101,26 +104,27 @@ not due.
    time, a month late, two months late. Put cash after each month-end
    against any bank limit or facility. Done when the lowest cash and
    the share of the limit used are written for each case.
-5. Offer no longer terms in return for paying what is already due.
-   No longer term is offered (4qs; see net 90 below).
+5. Offer no terms in return for paying what is already due: the next
+   order is paid in full in advance (4qs; see net 90 below).
 6. Media is paid direct to the platform by the client; it is not in the
    agency's cash and never drawn on the facility.
 
-Worked (invented): an inherited Ajman account, AED 42,000 a period, net 30.
+Worked (invented): an Ajman trading client, AED 42,000 for the period, net 30.
 On 13 December 2026: A101 (30 September) 44 days overdue, A102
 (31 October) 13 days overdue, A103 (13 November) due today. Overdue
 AED 84,000; not yet overdue AED 42,000. Chase now: day 30 notice for
-A101, day 7 call for A102. The agency's other inflows are AED 110,000
+A101, day 7 note for A102. The agency's other inflows are AED 110,000
 a month, outgoings AED 150,000, cash AED 60,000, facility limit
-AED 80,000.
+AED 80,000. We give no credit terms: read these dated invoices as
+failed payments; the 30 days only drive the arithmetic.
 - On time: 31 December cash 60 + 110 + 126 - 150 = AED 146,000;
   31 January AED 148,000. Limit unused.
 - A month late: 31 December AED 20,000; 31 January AED 106,000.
 - Two months late: 31 December AED 20,000; 31 January AED -20,000, so
   AED 20,000 (25%) of the limit is used.
-Reply to the client: pay A101 and A102 this week; new work is paid in
-full before it starts (4qs). The facility holds in every case, so no
-hire is delayed on this client alone.
+Reply to the client: pay A101 and A102 this week; the next order is
+paid in full in advance (4qs). The facility holds in every case, so no
+planned spend is delayed on this client alone.
 
 ## Fee receivable at net 90
 
@@ -150,8 +154,8 @@ pipeline has a AED 20,000 proposal at 35% and a AED 30,000 verbal yes at
 ## Failure modes
 
 - Counting verbal yeses as signed: fix the weight by stage.
-- One late payer sinking cash: cap exposure per client at one month of
-  fees unpaid.
+- One late payer sinking cash: take every fee in advance (4qs), so no fee
+  is left unpaid; a failed payment stops the next work.
 - Forecasting revenue without invoice dates: cash arrives when invoices
   are paid, not when work is done.
 

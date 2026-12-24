@@ -117,7 +117,6 @@ evals/film-producer/scenarios-r2.md
 evals/film-producer/scenarios-u10.md
 evals/film-producer/scenarios.md
 evals/gemini/d27-questions-2.md
-evals/gemini/d27-questions.md
 evals/gemini/d55-questions.md
 evals/gemini/questions-2.md
 evals/gemini/questions-3.md

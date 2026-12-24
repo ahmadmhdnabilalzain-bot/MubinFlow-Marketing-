@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { detectTier, renderSize } from './tier.js';
 
-// Shared bootstrap: renderer, fullscreen triangle, loop, resize, pause.
+// Shared bootstrap: renderer, fullscreen quad vertex, loop, resize, pause.
 // ?still=1 stops after `frames` frames; ?t=SECONDS pins the clock so
 // captures are deterministic. window.__ready flips true when painted.
 const Q = new URLSearchParams(location.search);
@@ -12,15 +12,6 @@ export const FULL_VERT = /* glsl */ `
     vUv = uv;
     gl_Position = vec4(position.xy, 0.0, 1.0);
   }`;
-
-export function makeTriangle() {
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', new THREE.BufferAttribute(
-    new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
-  g.setAttribute('uv', new THREE.BufferAttribute(
-    new Float32Array([0, 0, 2, 0, 0, 2]), 2));
-  return g;
-}
 
 // opts.lowScale: extra resolution cut on the low tier (heavy shaders).
 export function createStage(canvas, opts = {}) {

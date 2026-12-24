@@ -1,5 +1,8 @@
 // Page runtime: mounts a preset into an element, or the static
 // fallback, and pauses on hidden tabs or an over-budget frame loop.
+import {
+  nextFrame, stopFrame,
+} from "../../../tools/lib/governor.mjs";
 import { choose, cssGradient, readHints, type Choice, type Hints }
   from "./fallback";
 import { FrameBudget, type BudgetOptions } from "./budget";
@@ -63,19 +66,19 @@ function loop(el: HTMLElement, canvas: HTMLCanvasElement,
     size(el, canvas);
     drawer.draw(ms / 1000);
     if (budget.frame(ms) === "tripped") { give(); return; }
-    if (budget.state === "running") raf = requestAnimationFrame(tick);
+    if (budget.state === "running") raf = nextFrame(tick);
   };
   const vis = (): void => {
     const hidden = document.hidden || !seen || paused;
     budget.setHidden(hidden);
-    cancelAnimationFrame(raf);
-    if (!hidden && !dead) raf = requestAnimationFrame(tick);
+    stopFrame(raf);
+    if (!hidden && !dead) raf = nextFrame(tick);
   };
   const unwatch = watch(el, canvas, {
     seen: (on) => { seen = on; vis(); }, give: () => give() });
   const unpress = pauseButton(el, (on) => { paused = on; vis(); });
   const end = (): void => {
-    dead = true; cancelAnimationFrame(raf); unwatch(); canvas.remove();
+    dead = true; stopFrame(raf); unwatch(); canvas.remove();
     unpress();
     lose(); document.removeEventListener("visibilitychange", vis);
   };

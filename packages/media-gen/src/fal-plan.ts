@@ -3,17 +3,17 @@
 // against the endpoint's schema. The functions a sheet cannot carry
 // (a source film, layers, segment, upsample, ...) are typed operations
 // in `fal-run.ts`. A model not on org/gen-models.json is refused.
+import { promptFaults } from "../../../tools/lib/pre-make.mjs";
 import { filmSizeProblem } from "../../../org/film-sizes.mjs";
 import { createHash } from "node:crypto";
 import type { MarketingMediaRequest } from "@payroll/marketing/marketing";
 import { refuse } from "./answer";
-import { refuseArabic } from "./arabic-guard";
 import { falCost } from "./fal-cost";
 import {
   FAL_ENDPOINTS, falEndpoint, validateFal,
 } from "./fal-ops";
 import { genModelOf, whyNotAllowed } from "./gen-models";
-import { pickNb3Size } from "./fal-sizes";
+import { pictureBody } from "./fal-picture";
 import { sniff, type UploadRecord } from "./fal-upload";
 import type { Sheet } from "./sheet";
 import type { CallContext, Failure } from "./types";
@@ -84,29 +84,6 @@ Record<string, unknown> | Failure {
   return body;
 }
 
-function pictureBody(fn: string, r: MarketingMediaRequest, sheet: Sheet,
-  refs: Ref[]): Record<string, unknown> | Failure {
-  const ar = refuseArabic("a picture from Nano Banana 3", sheet.prompt);
-  if (ar) return ar;
-  const { width: w, height: h } = r.asked;
-  if (!w || !h) return refuse("a picture is asked for with width and "
-    + "height");
-  const size = pickNb3Size(w, h);
-  if (!size) return refuse(`no ratio of Nano Banana 3 holds ${w}x${h}`);
-  const body: Record<string, unknown> = { prompt: sheet.prompt,
-    aspect_ratio: size.ratio, resolution: size.tier,
-    num_images: sheet.images ?? 1,
-    output_format: r.asked.format === "jpg" ? "jpeg" : "png",
-    thinking_level: "minimal" };
-  if (sheet.seed !== undefined) body.seed = sheet.seed;
-  if (fn === "edit") {
-    const mask = refs.find((x) => x.role === "mask");
-    body.image_urls = refs.filter((x) => x !== mask).map(uri);
-    if (mask) body.mask_url = uri(mask);
-  }
-  return body;
-}
-
 /** The job record's line for each reference, by label (no name). */
 const recordOf = (fn: string, model: string, kind: string) =>
   (x: Ref, i: number): UploadRecord => {
@@ -122,6 +99,9 @@ const recordOf = (fn: string, model: string, kind: string) =>
         .digest("hex") };
   };
 
+// the owner's banned looks, held on this road as on the others (4sd)
+const LOOKS = ["neon", "stock", "emoji"];
+
 /** The plan of a request, or why it cannot be made. */
 export function planFal(r: MarketingMediaRequest, sheet: Sheet,
   refs: Ref[], roles: (string | undefined)[]): FalPlan | Failure {
@@ -130,6 +110,9 @@ export function planFal(r: MarketingMediaRequest, sheet: Sheet,
     "fal makes pictures and film only");
   const off = whyNotAllowed(kind, r.model);
   if (off) return refuse(off);
+  const banned = promptFaults({ kind, prompt: sheet.prompt })
+    .filter((x) => LOOKS.includes(x.rule));
+  if (banned.length) return refuse(banned.map((x) => x.why).join("; "));
   const model = genModelOf(kind, r.model)!;
   const named = FAL_ENDPOINTS[r.model]?.fn;
   const used = refs.filter((x) => x.role !== "mask");
@@ -139,7 +122,7 @@ export function planFal(r: MarketingMediaRequest, sheet: Sheet,
     ? "reference-to-video" : "text-to-video");
   if (kind === "picture" && refs.some((x) => kindOf(x) !== "image")) {
     return refuse("a picture is edited from pictures: a sound or a film "
-      + "is not a reference of Nano Banana 3");
+      + "is not a reference of a picture model");
   }
   const endpoint = falEndpoint(model, fn);
   if (!endpoint) return refuse(`${model} has no function ${fn}`);
@@ -147,7 +130,7 @@ export function planFal(r: MarketingMediaRequest, sheet: Sheet,
     || x === "last-frame") && roles.some((x) => x !== "first-frame"
     && x !== "last-frame")) return refuse("a first or last frame cannot "
     + "be mixed with reference pictures");
-  const body = kind === "picture" ? pictureBody(fn, r, sheet, refs)
+  const body = kind === "picture" ? pictureBody(model, fn, r, sheet, refs)
     : videoBody(model, fn, r, sheet, refs, roles);
   if (failed(body)) return body;
   const v = validateFal(endpoint, body);

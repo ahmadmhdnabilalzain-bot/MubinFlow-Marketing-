@@ -1,0 +1,14 @@
+Second review of the film parts builder (4vd), 24 December 2026.
+Mended faults only; nothing paid was sent.
+
+1. The test take's verdict returned nothing: a wrapped line split the
+   return from its value (made by the first review). Test on the real door.
+2. A Happy Wan shot at 1080p was counted at the 720p price.
+
+Dry run (fake paid doors), one film from the written list to the cut:
+finished cut p1.mp4; test take and both shots carry the same face file as
+their first reference; 11 pictures and 3 film calls counted, USD 3.02.
+
+node --test review-film-parts and social-genfilm*: 225 pass, 4 fail
+(the same four fail on the integration branch).
+vitest, worker-service film-rehearsal: 11 pass.

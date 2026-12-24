@@ -30,11 +30,12 @@ describe("site_check input", () => {
     expect(ok("/\\evil.example")).toBe(false);
   });
 
-  it("takes only the eight widths", () => {
+  it("takes only the settled widths", () => {
     const ok = (w: number[]) => MarketingSiteCheckInput.safeParse(
       { preview: "pv_abc1", widths: w }).success;
     expect(ok([...MARKETING_SITE_WIDTHS])).toBe(true);
-    expect(ok([375, 1440])).toBe(true);
+    expect(ok([390, 1440])).toBe(true);
+    expect(ok([375])).toBe(false);
     expect(ok([500])).toBe(false);
     expect(ok([])).toBe(false);
   });
@@ -99,7 +100,7 @@ describe("site_check film", () => {
     expect(MarketingSiteCheckFilm.safeParse({ ...film,
       ref: "/etc/passwd" }).success).toBe(false);
     const out = MarketingSiteCheckOutput.safeParse({ target: "preview",
-      address: "pv_abc1/", lang: "en", widths: [375],
+      address: "pv_abc1/", lang: "en", widths: [390],
       checks: [{ id: "film-gpu", status: "PASS", evidence: "ok",
         never: [] }], pictures: [], frames: [], films: [film], notes: [] });
     expect(out.success).toBe(true);

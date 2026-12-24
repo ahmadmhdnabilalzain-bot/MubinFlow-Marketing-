@@ -188,8 +188,8 @@ compliance owner before any render is paid for.
   macros and tower reveals.
 - [Playbook: generated](playbook-generated.md): read for generated pictures.
 - Render the look with a picture model from a Blender scene:
-  [Blender scene, then
-  render](../generation-specialist/playbooks/blender-scene-then-render.md).
+  Blender scene, then
+  render (`../generation-specialist/playbooks/blender-scene-then-render.md`).
 - [Website product packshot](website-product-hero-scene.md): read to build
   a scene for a real object whose exact shape a site must keep; not for
   heroes: [website order](../industry-playbooks/website-order.md).

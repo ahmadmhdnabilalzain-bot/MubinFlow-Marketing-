@@ -63,6 +63,13 @@ the topic files.
 - **After a website is delivered** we hold no access and keep no watch: no
   monitoring, maintenance mandate, live rollback or incident duty on a
   client's site (4qt, 4rz). Help is given in the chat; a change is an order.
+- **A trend is "rising"** at a ratio of 2.0 or more with a second kind of
+  source agreeing. A ratio from 1.25 with z of 3 or more is an "early
+  sign": it is watched, never sold to a client as rising.
+- **A model without its complete guide record** makes no paid picture or
+  film (5aw, newer than 4zo): the make is refused in code with the reason
+  and the record is written first; the order goes on with a model whose
+  record is complete.
 - **Arabic**, where chosen: formal Modern Standard; a dialect only when the
   client asks, then any dialect asked (4rh, 4um).
 - **Free changes**: one round on each social piece (5ba); two on a website
@@ -175,5 +182,24 @@ the topic files.
   managing-director settles only spend inside an order's own budget (4gi).
 - **A no of the owner** (5bc) is not softened, given an exception or moved
   to another tool.
+- **One film call or one a shot**: each shot is its own call. One call
+  holds several shots only when the shot list plans it so (quick cuts of
+  about 1.5 seconds) and a kept result shows the model keeps the order.
+- **Takes of a scene**: a cheap test of the movement first, then at most
+  two paid makes of the shot (4k); the best seconds of the kept takes are
+  used. "Three takes" is a film maker's habit, not our rule.
+- **Which pages carry the 3D or the film** (5af, 5bb): every website we
+  sell carries one of the three depths (live 3D, film, 3D made in
+  advance), and the client picks it. The site as a whole must have it, on
+  its opening page and wherever the design names it. Policy, terms,
+  booking, form and buying pages need none and are never failed for that.
+- **Arabic on a concept picture** (4qg, 5bf): a picture model never
+  writes Arabic. A client of both languages sees the English side with the
+  Arabic lines beside it. A client who chose Arabic only sees the concept
+  in Arabic, its words set by our own typesetting after the Arabic gate.
+- **When pictures are made** (4rp, 4ld): the concepts and their pictures
+  straight after payment; the pictures of the finished pieces once the
+  plan is approved.
+- **4K** (5ay): the no is for films. A still for print may need the size.
 
 Nothing is open any more.

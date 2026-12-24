@@ -344,3 +344,31 @@ Line numbers are those of the text as read.
   said to mail, or to plan a mail to, people for consent they had not given; now
   no consent, no mail, and consent is asked at the form, till or page
   (org/settled/README.md).
+
+## Final sweep
+
+- skills/creative-director/frameworks/small-budget-ideas.md line 99. Said: sum
+  adds 30 and 40. Now: sum adds the 20 and 50 listed. Why: arithmetic did not
+  match the list.
+- skills/creative-director/playbooks/pitch-and-defend-an-idea.md line 176.
+  Said: five routes as a failure. Now: five idea routes. Why: a logo order
+  shows five routes (4qr).
+- skills/creative-director/playbooks/pitch-and-defend-an-idea.md line 221.
+  Said: showing five routes as a trap. Now: only for one big idea. Why: 4qr:
+  logo shows five.
+- skills/creative-director/playbooks/pitch-and-defend-an-idea.md line 168.
+  Said: output includes a meeting record. Now: a written record. Why: we hold
+  no meeting (4wd).
+- skills/creative-director/playbooks/pitch-and-defend-an-idea.md line 185.
+  Said: effort counts an hour-long meeting. Now: no meeting. Why: 4wd.
+- skills/creative-director/templates/website-concept.md line 8. Said: client
+  approves idea, page map and tone before copy. Now: client never sees the
+  concept; picks a picture. Why: 4ld; the template itself says the client never
+  sees it.
+- skills/creative-director/templates/website-concept.md line 26. Said: header
+  asks for a client approval. Now: not applicable. Why: 4ld.
+
+## Final sweep, part two
+
+- skills/creative-director/library/j1/sonic-direction.md line 96. Said: voice
+  actor offered. Now: client's file or generated. Why: no voice actor is hired.

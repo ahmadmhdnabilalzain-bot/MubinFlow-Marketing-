@@ -74,8 +74,8 @@ percentile [S31]. [judgment on the navigation target]
 4. Explain each fix to the client by the heuristic and the task it
    protects, not by taste.
 5. Heuristics find problems; they do not prove the fix works. After the
-   fix, run the blind task visitors check in [automated review](
-   ../../../docs/standards/automated-review.md).
+   fix, run the blind task visitors check in automated review (
+   `../../../docs/standards/automated-review.md`).
 
 ## Read again (2026-12-14)
 

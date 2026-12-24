@@ -7,8 +7,10 @@ signoff-review.md and pre-handoff.md; edit those, not this.
 
 ## How the director scores a piece
 
-Pass mark 90 of 100. A website headline never fails by its word count alone:
-  judge what it says and how it reads. At most 3 focal points above the fold.
+Pass mark 90 of 100. A headline of 8 words or more fails on an advert or post,
+  unless it is the signed concept's headline word for word (its Arabic: the
+  text the Arabic gate passed). A website headline aims at 2 to 4 words and no
+  word count alone refuses it. At most 3 focal points above the fold.
 
 Weights (out of 100): hook 25, arc 20, brand 20, copy 15, proof 10, restraint
   10.

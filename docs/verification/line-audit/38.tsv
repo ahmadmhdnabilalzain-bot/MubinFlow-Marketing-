@@ -16,19 +16,19 @@ skills/quality-reviewer/frameworks/severity-and-the-budget.md	142	05610e22f422	-
 skills/quality-reviewer/frameworks/the-bar-at-the-reviewers-desk.md	101	bc73f47c09fe	-	0	test each unit against leaders without rubber-stamping
 skills/quality-reviewer/frameworks/the-critique.md	169	c5d80269671a	-	0	give the eye verdict before running any measure
 skills/quality-reviewer/frameworks/voice-and-likeness-stop.md	103	a502ee51c83f	-	0	stop any imitated voice or face without consent
-skills/quality-reviewer/frameworks/website-standard.md	191	44749f805fa3	3841e11f3c4e	1	gate and score a website on ten lines
+skills/quality-reviewer/frameworks/website-standard.md	191	44749f805fa3	dc2d4b674f70	1	gate and score a website on ten lines
 skills/quality-reviewer/frameworks/words-on-screen-and-captions.md	244	6eca06ace3ad	cb5e25628fa3	3	check drawn words, captions and end-card hold times
 skills/quality-reviewer/library/film-review/side-by-side-films.md	105	9dfd20f41fba	-	0	judge a scroll film beside reference films, or hold
 skills/quality-reviewer/library/measured-qc/artefact-guide.md	179	f87fa8adfc37	-	0	name a picture fault and send it to its fixer
 skills/quality-reviewer/library/measured-qc/design-print-qa.md	193	eb9f6e4853dc	47948febd8b4	4	run type, layout, squint and print preflight rows
 skills/quality-reviewer/library/measured-qc/index.md	53	60f4a64188c3	-	0	route a measured check to the right file
-skills/quality-reviewer/library/measured-qc/measured-qc-run.md	100	923c84970485	76875a7fc59e	1	run a film's measured checks from brief to hand-in
-skills/quality-reviewer/library/measured-qc/measured-qc.md	240	7c24e6929264	8325ddc50b8b	1	measure a film file's faults with exact commands
+skills/quality-reviewer/library/measured-qc/measured-qc-run.md	100	923c84970485	f1a5a2409c6b	1	run a film's measured checks from brief to hand-in
+skills/quality-reviewer/library/measured-qc/measured-qc.md	240	7c24e6929264	18c37c96104f	1	measure a film file's faults with exact commands
 skills/quality-reviewer/library/measured-qc/qc-tools-register.md	119	32ecbe401bf8	68cdaedb39a9	4	name a tool, its licence and whether it ran
 skills/quality-reviewer/library/measured-qc/timed-text-conformance.md	149	05c1138abc9d	68b6f6171511	2	check a subtitle file's limits and fix list
 skills/quality-reviewer/library/measured-qc/video-metrics.md	144	956756c60f62	a2405def408e	1	compare two encodes and pick the right metric
-skills/quality-reviewer/library/measured-qc/web-qa-run.md	72	b753ded9a79c	426b2e1551cb	2	run a page's measured rows from brief to hand-in
-skills/quality-reviewer/library/measured-qc/web-qa.md	207	be1dea2c8cfe	b427774e19e6	1	score speed, matrix, diff, access, links and data
+skills/quality-reviewer/library/measured-qc/web-qa-run.md	72	b753ded9a79c	c5f7ec940a59	3	run a page's measured rows from brief to hand-in
+skills/quality-reviewer/library/measured-qc/web-qa.md	207	be1dea2c8cfe	8e9165bc48ea	3	score speed, matrix, diff, access, links and data
 skills/quality-reviewer/library/review-method/acceptance-sampling.md	141	2f6983327431	54399ba97a83	1	choose a sample plan from two risk points
 skills/quality-reviewer/library/review-method/approach-fit.md	108	42bb8de127e5	2c7b1337d7f6	1	test a plan's approach and its rejected alternatives
 skills/quality-reviewer/library/review-method/arabic-proof-rows.md	145	63e302b0bfd7	09240c74e84f	2	proofread Arabic in four passes before release
@@ -74,7 +74,7 @@ skills/quality-reviewer/templates/review-design-deliverable.md	73	964858d81c91	-
 skills/quality-reviewer/templates/review-finished-film.md	80	0b2ae18f0727	-	0	write a film audit by destination and timecode
 skills/quality-reviewer/templates/review-generation-plan.md	61	3b1a654b15f2	-	0	write the plan review with shares and fixes
 skills/quality-reviewer/tools.md	147	bdb570fb9c7c	a28b612662f8	2	know which tools and measures the reviewer may use
-skills/quality-reviewer/uae.md	169	aa8579ac0fb4	c6e4a2422a93	1	run the four cultural questions on each asset
+skills/quality-reviewer/uae.md	169	aa8579ac0fb4	671392d5871b	1	run the four cultural questions on each asset
 skills/scrapecreators/SKILL.md	122	43a99882e34d	063275595c5e	4	held pack: rules before any paid public-data call
 skills/scrapecreators/ad-libraries.md	98	b51bb058cf3c	09c37674db4e	3	read a rival's running ads and their limits
 skills/scrapecreators/adapter.md	137	5db8016c093f	-	0	the product's public-figures port, bounds and gaps
@@ -98,7 +98,7 @@ skills/scrapecreators/tiktok.md	132	e12dd7937ef5	80dfc54f727b	1	video, comment, 
 skills/scrapecreators/uae-use.md	106	00544601a9ee	-	0	Arabic handles, regions, calendar and sector cautions
 skills/scrapecreators/x-twitter.md	92	eb0d65c8fb5a	-	0	X, Threads and Bluesky reads and their windows
 skills/scrapecreators/youtube.md	90	4ff2c94b4d02	-	0	channel, video, comment and search endpoints
-skills/seo-specialist/SKILL.md	249	019d1cce4884	e3c05d0169d2	1	how the SEO agent judges, its tools, limits and router
+skills/seo-specialist/SKILL.md	248	afa1fb4d8d66	-	2	how the SEO agent judges, its tools, limits and router
 skills/seo-specialist/checklists/change-set-review.md	49	eae083c554cc	-	0	verify a change set on staging, launch and week one
 skills/seo-specialist/checklists/pre-handoff.md	48	3e6cc25db64f	-	0	evidence and honesty gate before any hand-off
 skills/seo-specialist/checklists/seo-geo-rubric.md	118	6486e2da1972	-	0	the owner's never items a judge must score

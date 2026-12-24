@@ -2,16 +2,6 @@
 
 Part 6 of 9.
 
-#### `piece-carries-arabic`
-Row: email-campaign needs arabic-brand-sheet (signed-off).
-When: the piece carries Arabic.
-Holds when in scope: the released plan says so.
-
-#### `came-by-proposal`
-Row: client-brief needs proposal-draft (draft).
-When: the client came by a proposal.
-Holds when in scope: the client's profile says so.
-
 #### `win-plan-needed`
 Row: agency-recommendation needs win-plan (signed-off).
 When: the client bought more than social media.
@@ -284,3 +274,13 @@ Holds when in scope: the released plan says so.
 Row: client-report needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
 Holds when in scope: the released plan says so.
+
+#### `channel-runs-paid`
+Row: client-report needs paid-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: paid-social, paid-search.
+
+#### `channel-runs-lifecycle`
+Row: client-report needs lifecycle-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: email-and-messaging.

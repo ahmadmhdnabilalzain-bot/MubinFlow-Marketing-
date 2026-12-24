@@ -15,7 +15,7 @@ const text = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const MIN = 60_000;
 
 const ASKED: Record<string, string[] | undefined> = {
-  ar: ["ar"], both: ["en", "ar"] };
+  en: ["en"], ar: ["ar"], both: ["en", "ar"] };
 
 /** What the page's form sent, as the host's checks take it. */
 function readForm(f: FormData) {
@@ -28,7 +28,7 @@ function readForm(f: FormData) {
   const split = pkg === 2 && (motion !== "" || film !== "")
     ? { videoSplit: { motion: Number(motion === "" ? 8 : motion),
       cinematic: Number(film === "" ? 8 : film) } } : {};
-  // English is the default: only a choice of Arabic is filed (4yz)
+  // 5bf: whatever the client chose is filed; nothing is assumed
   const asked = ASKED[text(f, "languages")];
   return { platforms, goal: text(f, "goal"), package: pkg,
     ...(asked ? { languages: asked } : {}),

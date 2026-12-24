@@ -51,7 +51,7 @@ specification, and the font and asset list (`font-governance.md`).
    proof is pending.
 6. Export and test: fonts embedded, links intact, bleed present,
    PDF opens in two viewers, files named per `naming.md`.
-7. Run `scripts/asset-spec-check.mjs` on any asset with a published
+7. Apply by reading `scripts/asset-spec-check.mjs` on any asset with a published
    limit. Done when it exits 0.
 8. Hand in the files, the tool versions, and what the free route
    cannot do (for the Creative Director and the owner).

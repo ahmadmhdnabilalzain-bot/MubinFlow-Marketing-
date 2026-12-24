@@ -28,8 +28,8 @@ for each one. The test is "exact or natural".
 - Chart, counter: **code** from real figures; it must not mislead.
 - App screen: the **client's own capture** or recording.
 - Lettering and bars of real figures: **code**; repeatable at every size.
-- Shapes, patterns, particles, light: **generation** or a supplied file;
-  code does not draw pictures.
+- Shapes, patterns, light: **generation** or a supplied file; code
+  draws no picture; its particles only move over a real one.
 - Product as sold: the **client's photo or file**, shown as it is.
 - Hands, faces, cloth, crowds: **footage**, or generation; never code.
 - Paper, ink or stop-motion look: **generation**, then check; the

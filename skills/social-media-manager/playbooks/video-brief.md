@@ -38,8 +38,9 @@ location, client approver for claims.
    in [vertical cutdowns](../frameworks/vertical-cutdowns.md) (lengths
    and the safe box per placement, with a worked case).
    Write one line under the list, "Craft lines used:", naming the ids
-   from the [craft index](
-   ../../generation-specialist/frameworks/craft-camera-colour-index.md) that the
+   from the craft index in
+   `../../generation-specialist/frameworks/craft-camera-colour-index.md`
+   that the
    sizes, moves, light, cuts and sound joins follow. Example: Craft
    lines used: CAM-SZ-1, CAM-SZ-2, CAM-MV-1, CAM-LT-1, CAM-CT-1,
    CAM-CR-1, CAM-CR-4, CAM-CR-7, CAM-CR-10 (sound joins and held

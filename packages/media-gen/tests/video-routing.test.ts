@@ -1,9 +1,13 @@
 // Which of the two video models makes a clip (LEDGER 4pa, rule 5 of
 // unit w-gen-models): Happy Wan for a start or end frame, 1080p or
 // more than 30 s; Muse Video 2.0 for the rest.
-import { describe, expect, it } from "vitest";
+import { beforeAll, describe, expect, it } from "vitest";
 import { chooseVideo, VIDEO_RULE } from "../src";
 import { CLIENT, falQueue, request, rig, sheet } from "./kit";
+import { injectGate, openGate } from "../../../tools/lib/pre-make.mjs";
+
+// these fakes make with the gate open; its rules: make-gate.test.ts
+beforeAll(() => injectGate(openGate()));
 
 describe("the rule, as data", () => {
   it("has a reason and a dated source on each row", () => {
@@ -14,12 +18,18 @@ describe("the rule, as data", () => {
       expect(r.source.readOn).toBe("2026-12-18");
     }
   });
+  it("never chooses by price (LEDGER 5at: from kept results)", () => {
+    for (const r of VIDEO_RULE) expect(r.when).not.toMatch(/cheap/i);
+    const c: any = chooseVideo({ seconds: 5, roles: [] });
+    expect(c.why).not.toMatch(/cheap/i);
+    expect(c.why).toMatch(/kept result/);
+  });
 });
 
 describe("choosing", () => {
   const pick = (n: Parameters<typeof chooseVideo>[0]) =>
     (chooseVideo(n) as { model: string }).model;
-  it("takes Muse for a plain 5 s 9:16 clip: the cheaper per second", () => {
+  it("takes the default, Muse, for a plain 5 s 9:16 clip", () => {
     expect(pick({ seconds: 5, width: 720, height: 1280, roles: [] }))
       .toBe("muse_video_2_0");
     expect(pick({ seconds: 30, width: 720, height: 1280,

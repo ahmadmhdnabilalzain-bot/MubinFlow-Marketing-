@@ -173,3 +173,72 @@ Line numbers are those of the text as read.
 - skills/web-developer/library/craft/css-anchor-positioning.md 63-64: dated
   anchor positioning Baseline from January 2026; the data now says 8
   December 2026 (web-features, read 2026-12-24).
+- skills/web-developer/frameworks/staging-and-rollback.md
+  line 49. Said: the maintenance mandate covers fixes on the client site.
+  Now: the client releases and rolls back.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/frameworks/delivery-pipeline-policy.md
+  line 58. Said: set up and test an alert to the client contact.
+  Now: cover is the client's; no watch by us.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/frameworks/delivery-pipeline-policy.md
+  line 62. Said: agent rolls back a client release.
+  Now: own site only.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/frameworks/security-basics.md
+  line 144. Said: alert through our monitoring playbook.
+  Now: alerts go to the client.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/library/f4/api-and-webhooks.md
+  line 99. Said: alert through our monitoring playbook.
+  Now: alerts go to the client.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/frameworks/never-ship-may-bend.md
+  line 193. Said: we watch the live page and roll back.
+  Now: the client watches and acts.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/frameworks/never-ship-may-bend.md
+  line 198. Said: fixes and rollback for two weeks.
+  Now: no support window after delivery.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/frameworks/staging-and-rollback.md
+  line 16. Said: a maintenance mandate lets us release.
+  Now: client releases.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/frameworks/staging-and-rollback.md
+  line 22. Said: we watch the live client site.
+  Now: client's people watch.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/frameworks/staging-and-rollback.md
+  line 39. Said: roll a client site back ourselves.
+  Now: own site.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/frameworks/never-ship-may-bend.md
+  line 174. Said: promise support until a date.
+  Now: none after delivery.
+  Why: LEDGER rule in org/settled: after delivery we hold no access and keep
+  no watch on a client website.
+- skills/web-developer/frameworks/never-ship-may-bend.md
+  line 192. Said: line broke mid-sentence.
+  Now: rejoined.
+  Why: layout only.
+- skills/web-developer/frameworks/staging-and-rollback.md
+  line 16. Said: line over 80 characters after the last mend.
+  Now: rewrapped.
+  Why: layout.
+- `skills/web-developer/library/craft/cap-layoutsys.md`:
+  Built 44 convex hulls of random points in code, which the same file and
+  the build refuse. Now the supplied pieces.
+- `skills/web-developer/library/craft/cap-shaders.md`:
+  The never list ran the things done into the things banned. Now the two are
+  apart.

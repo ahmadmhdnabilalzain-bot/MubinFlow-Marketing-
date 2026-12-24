@@ -96,7 +96,7 @@ export const MARKETING_OTHER_WORDS: readonly string[] = ["limits", "owner",
   "end date", "trigger", "hours", "frequency cap", "stop rules", "wording",
   "send times", "named recipients", "budget limits", "bid limits",
   "test reserve", "step size", "envelope", "documents", "recipients",
-  "frequency", "named freelancers", "rate", "monthly hour limit",
+  "frequency",
   "traffic share", "guardrails", "named pulls", "sources", "WIP caps",
   "queue rules", "extra checks", "signed wording",
   "recipient", "schedule", "templates", "sizes", "languages"];

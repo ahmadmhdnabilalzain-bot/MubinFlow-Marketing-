@@ -305,19 +305,19 @@
   ]},
   {"file":
    "review-bar.md",
-   "hash":"6a97aadbe0",
+   "hash":"ffae8f347a",
    "tags":[
-   "brand","hook","copy","arabic","proof","restraint","every","piece"
+   "brand","hook","arabic","copy","proof","restraint","every","piece"
   ],"sections":[
    [1,1,"The creative director's review bar"],
    [8,2,"How the director scores a piece"],
-   [50,2,"Sign-off: must pass (a single failure is a decline)"],
-   [104,2,"Sign-off: should pass"],
-   [116,2,"Before hand-off: all artifacts"]
+   [52,2,"Sign-off: must pass (a single failure is a decline)"],
+   [106,2,"Sign-off: should pass"],
+   [118,2,"Before hand-off: all artifacts"]
   ]},
   {"file":
    "script-review.md",
-   "hash":"c216cc9dd2",
+   "hash":"7d8400e591",
    "tags":[
    "lines","every","script","seconds","words","lead","shape","body"
   ],"sections":[
@@ -622,7 +622,7 @@
   ]},
   {"file":
    "ai-asset-direction.md",
-   "hash":"e0be60bdac",
+   "hash":"311725ace1",
    "tags":[
    "shot","real","attempts","content","generated","smart","tool","arabic"
   ],"sections":[
@@ -700,7 +700,7 @@
   ]},
   {"file":
    "coaching-makers.md",
-   "hash":"916ba29a5b",
+   "hash":"0bb7126eeb",
    "tags":[
    "fault","makers","note","work","coaching","brief","fits","round"
   ],"sections":[
@@ -723,7 +723,7 @@
   ]},
   {"file":
    "colour-accessibility.md",
-   "hash":"94722e7a0b",
+   "hash":"7a868f9d17",
    "tags":[
    "text","palette","colour","pairs","teal","contrast","fails","ratio"
   ],"sections":[
@@ -1114,7 +1114,7 @@
   ]},
   {"file":
    "production-budgets.md",
-   "hash":"cc458d26f5",
+   "hash":"a19c1ac2bf",
    "tags":[
    "client","plan","scope","budgets","location","real","refused","effort"
   ],"sections":[
@@ -1137,7 +1137,7 @@
   ]},
   {"file":
    "production-quotes.md",
-   "hash":"c81bea8c63",
+   "hash":"9f31ce00cc",
    "tags":[
    "reserve","parts","scope","cropped","open","cut-down","film","plan"
   ],"sections":[
@@ -1240,7 +1240,7 @@
   ]},
   {"file":
    "render-plan-review.md",
-   "hash":"101147153e",
+   "hash":"3b150d93b4",
    "tags":[
    "defaults","codec","file","frames","render","audio","check","remotion"
   ],"sections":[
@@ -1376,7 +1376,7 @@
   ]},
   {"file":
    "signoff-dates-and-fixed-slots.md",
-   "hash":"882a621006",
+   "hash":"feccc3d4dd",
    "tags":[
    "dates","working","slot","calendar","hours","counting","days","seller"
   ],"sections":[
@@ -1411,7 +1411,7 @@
   ]},
   {"file":
    "small-budget-ideas.md",
-   "hash":"8ef112057d",
+   "hash":"34c7f02121",
    "tags":[
    "trays","spend","target","cent","budget","client","break-even","first"
   ],"sections":[
@@ -1751,7 +1751,7 @@
   ]},
   {"file":
    "sonic-direction.md",
-   "hash":"310c7f85a4",
+   "hash":"5d6f65d695",
    "tags":[
    "sound","music","loudness","voice","carry","fits","generated","lufs"
   ],"sections":[
@@ -2105,7 +2105,7 @@
   ]},
   {"file":
    "design-and-whiteboard-tools.md",
-   "hash":"dcc0035579",
+   "hash":"0db07648f4",
    "tags":[
    "tools","boards","file","free","client","layouts","export","fits"
   ],"sections":[
@@ -2135,7 +2135,7 @@
   ]},
   {"file":
    "playbook-line-review.md",
-   "hash":"12d70e7c61",
+   "hash":"97d3bfe892",
    "tags":[
    "lines","arabic","read","check","note","review","english","script"
   ],"sections":[
@@ -2150,7 +2150,7 @@
   ]},
   {"file":
    "playbook-route-for-brief.md",
-   "hash":"b124667b32",
+   "hash":"b60e1d233a",
    "tags":[
    "route","client","packs","budget","misfit","note","brief","chosen"
   ],"sections":[
@@ -2382,7 +2382,7 @@
   ]},
   {"file":
    "creative-testing.md",
-   "hash":"62da4a8cc9",
+   "hash":"c4ca010279",
    "tags":[
    "testing","format","brand","read","metric","hook","plan","angle"
   ],"sections":[
@@ -2452,9 +2452,9 @@
   ]},
   {"file":
    "pitch-and-defend-an-idea.md",
-   "hash":"6e1a479d43",
+   "hash":"5a4288f64a",
    "tags":[
-   "client","idea","note","work","show","done","meeting","pitch"
+   "idea","client","note","work","show","done","pitch","problem"
   ],"sections":[
    [1,1,"Playbook: pitch and defend an idea"],
    [5,2,"Trigger"],
@@ -2477,7 +2477,7 @@
   ]},
   {"file":
    "production-direction.md",
-   "hash":"dc9a7f1031",
+   "hash":"c81f76d15f",
    "tags":[
    "shot","frameworks","films","production","shoots","direct","fitted",
    "hero"
@@ -2659,10 +2659,10 @@
   ]},
   {"file":
    "website-concept.md",
-   "hash":"242cb16bc3",
+   "hash":"c844fd5020",
    "tags":[
    "concept","five","client","page","approves","shown","yyyy-mm-dd",
-   "idea"
+   "chosen"
   ],"sections":[
    [1,1,"Template: website-concept"]
   ]}

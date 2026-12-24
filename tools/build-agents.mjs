@@ -75,6 +75,14 @@ export const WEBSITE_ROLES = ['creative-director', 'graphic-designer',
   'marketing-strategist', 'account-manager', 'client-onboarding',
   'arabic-editor', 'cro-specialist', 'gulf-reader', 'operations-manager',
   'project-manager', 'quality-reviewer', 'seo-specialist'];
+// Generated design references and the seats that read them: the block
+// list for who builds and judges a page, the post design options for who
+// designs and judges a post.
+export const SEAT_REFERENCES = {
+  'web-blocks': ['web-developer', 'creative-director'],
+  'social-design': ['graphic-designer', 'social-media-manager',
+    'creative-director'],
+};
 const BUILT_IN = ['read', 'glob', 'grep', 'web_search', 'web_fetch'];
 const NOT_LISTED = ['$schema'];
 
@@ -181,7 +189,9 @@ function sharedPacks(id, data, root) {
     ...(MAKERS.includes(id) || id === 'creative-director'
       ? MAKER_PACKS : []),
     ...(REVIEWERS.includes(id)
-      ? REVIEW_PACKS.filter((p) => p !== id) : [])])];
+      ? REVIEW_PACKS.filter((p) => p !== id) : []),
+    ...Object.keys(SEAT_REFERENCES)
+      .filter((p) => SEAT_REFERENCES[p].includes(id))])];
   // An agent that holds the motion-design pack also gets the studio.
   if (id === 'motion-design' || shared.includes('motion-design')) {
     shared.push(CATALOGUE);

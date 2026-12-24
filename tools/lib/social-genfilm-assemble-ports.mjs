@@ -4,6 +4,7 @@
 // faster-whisper words -> pysubs2 ASS -> burned in by ffmpeg, the film's
 // own sound copied). `o.words` replaces the transcription by a saved
 // word list (tests and offline proofs only). Run under tsx.
+import { FPS } from './social-genfilm-rules.mjs';
 import { chain, END_709 } from './rec709.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -50,15 +51,23 @@ function burnOn({ film, ass, out }) {
     out]);
 }
 
+const lengthOf = (file) => Number(spawnSync('ffprobe', ['-v', 'error',
+  '-select_streams', 'v:0', '-show_entries', 'stream=duration', '-of',
+  'csv=p=0', file], { encoding: 'utf8' }).stdout.trim());
+
 /** `o`: { words?, model? }. */
 export function assemblePorts(o = {}) {
   return {
     beats: (file) => readBeats(file),
-    /** The shot made exactly `secs` long: its last frame is held when it
-     * is short, its end dropped when it is long; sound padded or cut. */
+    /** The shot made exactly `secs` long: its end is dropped when it is
+     * long, sound padded or cut. A short shot is refused: a frame is
+     * never held to fill the time. */
     async fitShot(file, out, secs) {
-      ffmpeg(['-i', file, '-vf',
-        chain('tpad=stop_mode=clone:stop_duration=2', END_709),
+      const has = lengthOf(file);
+      if (!(has >= secs - 1 / FPS)) throw new Error(`the shot is ${has} s, `
+        + `shorter than the ${secs} s asked: its last frame is never held; `
+        + 'make it again at that length');
+      ffmpeg(['-i', file, '-vf', chain(END_709),
         '-af', 'apad=pad_dur=2', '-t', String(secs), '-c:v', 'libx264',
         '-pix_fmt', 'yuv420p', '-c:a', 'aac', out]);
     },
@@ -66,7 +75,7 @@ export function assemblePorts(o = {}) {
     async cutTimes(file) {
       const ed = await import(new URL('packages/edit/src/beat-check.ts',
         root).href);
-      return (await ed.cutFrames(file, 30)).map((f) => f / 30);
+      return (await ed.cutFrames(file, FPS)).map((f) => f / FPS);
     },
     async captions({ source, start, lang, film, out, dir, id }) {
       const got = await wordsOf({ source, lang, o, dir });

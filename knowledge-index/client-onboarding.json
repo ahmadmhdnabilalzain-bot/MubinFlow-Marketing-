@@ -738,7 +738,7 @@
   ]},
   {"file":
    "setup-domain-email.md",
-   "hash":"cbe68e8ade",
+   "hash":"c7cf5fb6aa",
    "tags":[
    "domain","records","dmarc","sending","dkim","report","mail","sender"
   ],"sections":[

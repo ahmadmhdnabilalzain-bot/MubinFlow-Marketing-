@@ -26,14 +26,14 @@ test('it goes back to its writer with the reason', async () => {
   const a = inTerms({ write: async () => [post(BOTH)],
     repair: async (_b, w, r) => { why.push(...r);
       return post('MubinFlow - Marketing is complete.'); } });
-  const [w] = await a.write({}, ['d'], 'instagram', '');
+  const [w] = await a.write({ languages: ['en'] }, ['d'], 'instagram', '');
   assert.equal(productsIn(w).length, 1);
   assert.match(why.join(), /each product has its own set/);
 });
 
 test('our own order tells its seats of its one product only', async () => {
   const records = memoryRecords();
-  await openOwnOrder(records);
+  await openOwnOrder(records, ['en']);
   const { brief } = await records.get('social-facts',
     `${OWN.client}/${OWN.order}`);
   assert.deepEqual(productsIn(brief), [OWN.business]);

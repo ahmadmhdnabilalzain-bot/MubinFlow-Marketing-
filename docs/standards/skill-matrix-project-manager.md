@@ -122,7 +122,7 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 - Proof task: run a change that adds a platform after kickoff and log
   it with its date and cost effect.
 - Measured by: change-control checklist; engine proposal tests.
-- Pass line: each change has a date effect; new pages and languages are
+- Pass line: every change has a date effect; new pages and languages are
   accepted in the order; other extra work starts only on a new paid
   order; register has owners.
 - Taught in: playbooks/change-control.md, frameworks/risk-register.md,
@@ -176,7 +176,7 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
 - Gap: no reader trial. The product's meeting is agents in two blind
   rounds and a close that writes notes and makes tasks (marketing
   mt1-meeting tests pass); the tasks carry an owner, not shown to
-  carry a date. The pack still describes a call with people.
+  carry a date.
 
 ### PM08. Pre-delivery gate and launch
 
@@ -266,6 +266,7 @@ Built: 3 rows. Partly built: 8. Not built: 0. Rows: 11.
   packages/queue/src/budget.ts,
   packages/marketing/src/marketing/services/queue-batch.ts,
   skills/project-manager/frameworks/critical-path-and-buffers.md
-- Gap: queue (34 pass, 2 skipped) passes on fakes; no run at the aim
-  of 50 new clients a day; no estimate of the day's load before it
-  starts; the schedule code does not read the queue.
+- Gap: queue (34 pass, 2 skipped) passes on fakes; no run against live
+  providers at launch size, one to two new clients a day (4wo); no
+  estimate of the day's load before it starts; the schedule code does
+  not read the queue.

@@ -3,8 +3,8 @@
 Verified: 2026-12-21
 
 Read when a shot needs something that flows, billows, falls or
-sparkles. Rules carry ids (S1, S2 ...). We have no simulation engine
-for video: these looks come from film models (image to video), from
+sparkles. Rules carry ids (S1, S2 ...). The finishing engine runs no
+simulation: these looks come from film models (image to video), from
 plates joined in the edit, or from the studio's own code layers for
 web and motion graphics. The gaps are listed in cgi-vfx-review-bar.md.
 

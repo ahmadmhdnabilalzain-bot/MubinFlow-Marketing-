@@ -4,6 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { laidScore, musicDoor } from './lib/social-genfilm-finish.mjs';
 import { finishPorts } from './lib/social-genfilm-finish-ports.mjs';
+import { genFilmPorts } from './lib/social-genfilm-ports.mjs';
 
 const film = { score: { prompt: 'Calm oud' } };
 const run = async (o) => {
@@ -43,3 +44,21 @@ test('the live finish ports keep the door shut until the plan is on',
       assert.equal(calls, want);
     }
   });
+
+test('the live ports hand the setting to the finish', async () => {
+  // no key, so an open door stops at the key check and buys nothing
+  const held = process.env.ELEVENLABS_API_KEY;
+  delete process.env.ELEVENLABS_API_KEY;
+  try {
+    for (const [musicPlanInPlace, why] of [[true, /no ElevenLabs key/],
+      [false, /generated music is refused/]]) {
+      const d = await genFilmPorts({ job: 'music-guard', brief: {},
+        musicPlanInPlace });
+      const got = await laidScore({ film, out: 'f.mp4', seconds: 5,
+        d: { music: d.music, mix: async () => {} } });
+      assert.match(got.reason, why);
+    }
+  } finally {
+    if (held !== undefined) process.env.ELEVENLABS_API_KEY = held;
+  }
+});

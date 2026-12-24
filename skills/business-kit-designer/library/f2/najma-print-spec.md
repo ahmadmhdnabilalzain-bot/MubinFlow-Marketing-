@@ -4,7 +4,7 @@ Verified: 2026-12-14
 
 Fictional business, invented figures; no client is named. It shows
 [specify the print job](specify-the-print-job.md) end to
-end, with the checks run on 13 Dec 2026 using `scripts/print-checks.mjs`.
+end, with the checks read on 13 Dec 2026 using `scripts/print-checks.mjs`.
 
 ## Brief
 

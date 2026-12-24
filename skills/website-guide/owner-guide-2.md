@@ -41,9 +41,10 @@ brackets are ledger entries [S1]; "settled" points to
 
 ## 7. Depth, motion, speed
 
-- A brand site carries one of three, chosen for the idea and recorded:
-  live 3D, film, or 3D made in advance (5bb, 5ad, 4in). None or a flat
-  page is refused. Booking pages may have none.
+- Every website we sell carries one of three, chosen for the idea and
+  recorded: live 3D, film, or 3D made in advance (5af, 5bb). None or a
+  flat page is refused. Policy, terms, booking, form and buying pages need
+  none.
 - A modelled, lit, low-poly world made as one style is fine; plain
   shapes as the subject are refused; a product is a real model (5ad,
   4iy).
@@ -78,8 +79,8 @@ brackets are ledger entries [S1]; "settled" points to
   would, with frequent screenshots; capture everything (5ag, 5aj, 5al,
   4nv). The study beats the pool where they clash (5ah).
 - Sector minimum sites: `org/sector-bar.json` (5af).
-- Run the [200-point checklist](
-  ../../docs/briefs/attachments/web-200.md) (4xn); he leaves fine
+- Run the 200-point checklist (
+  `../../docs/briefs/attachments/web-200.md`) (4xn); he leaves fine
   technical choices to the lead (4xq).
 - Judge by the floor; the judge reads the same knowledge as the designer
   (4mw, 4vc).

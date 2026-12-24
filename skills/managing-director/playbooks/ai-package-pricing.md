@@ -39,8 +39,8 @@ sections 2b (a brief with other costs) and 3b (cost to serve).
    media on separate lines. Done when [proposal checks](
    ../checklists/proposal-checks.md) pass.
 9. **Check cost to serve: run it for every package** in the brief,
-   not only the one called a problem. For each, run
-   `node scripts/agency-sums.mjs cost-to-serve --sheet S --checks K
+   not only the one called a problem. For each, apply by reading
+   `scripts/agency-sums.mjs cost-to-serve --sheet S --checks K
    --reruns R --pieces N` (S the sheet cost; K and R the automated
    checks and re-runs the package triggers). Output: price (the owner's
    fixed price), cost to serve, gap per month and per piece. No human

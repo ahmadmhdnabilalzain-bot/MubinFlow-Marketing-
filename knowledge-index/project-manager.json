@@ -256,7 +256,7 @@
   ]},
   {"file":
    "maktab-website-launch.md",
-   "hash":"a1a628bc8e",
+   "hash":"6cd1d2b926",
    "tags":[
    "client","pages","site","approval","events","live","owner","qa-report"
   ],"sections":[
@@ -383,7 +383,7 @@
   ]},
   {"file":
    "critical-path-and-buffers.md",
-   "hash":"abcebcd453",
+   "hash":"8859665192",
    "tags":[
    "buffers","days","tasks","start","client","date","path","working"
   ],"sections":[
@@ -541,7 +541,7 @@
   ]},
   {"file":
    "progress-and-earned-value.md",
-   "hash":"3d576c90e9",
+   "hash":"b2a2728898",
    "tags":[
    "acceptance","budget","cost","earned","work","planned","items","page"
   ],"sections":[
@@ -708,7 +708,7 @@
   ]},
   {"file":
    "g10-schedule-sim-rimal.md",
-   "hash":"a1ef3cc4a7",
+   "hash":"5811e9f97d",
    "tags":[
    "runs","critical","page","brief","cent","copy","confidence","finish"
   ],"sections":[
@@ -732,7 +732,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"2b80e317c7",
+   "hash":"d001b6d778",
    "tags":[
    "planning","delivery","advice","event","project","times","closure",
    "files"
@@ -746,7 +746,7 @@
   ]},
   {"file":
    "lead-times-uae.md",
-   "hash":"ea4a42f827",
+   "hash":"3cdafe86c7",
    "tags":[
    "plans","permit","times","working","date","days","event","dubai"
   ],"sections":[
@@ -857,7 +857,7 @@
   ]},
   {"file":
    "schedule-risk-simulation.md",
-   "hash":"b89f5f3939",
+   "hash":"663abb34b8",
    "tags":[
    "tasks","reserve","risk","cent","chance","cost","path","date"
   ],"sections":[
@@ -870,9 +870,9 @@
   ]},
   {"file":
    "website-delivery.md",
-   "hash":"0070d14b1b",
+   "hash":"d7dff117df",
    "tags":[
-   "tested","page","live","staging","forms","signed","site","tracking"
+   "tested","page","staging","client","forms","live","signed","site"
   ],"sections":[
    [1,1,"Website and app delivery"],
    [5,2,"Trigger"],
@@ -932,7 +932,7 @@
  {"dir":"library/worked-examples","files":[
   {"file":
    "alain-launch-independence.md",
-   "hash":"2fc0ae41f2",
+   "hash":"fc629c9b27",
    "tags":[
    "march","approver","shared","paths","chance","shop","thursday",
    "tuesday"
@@ -975,7 +975,7 @@
   ]},
   {"file":
    "rak-launch-date-cannot-hold.md",
-   "hash":"b4a488e51d",
+   "hash":"1eac434393",
    "tags":[
    "days","april","preview","cost","date","film","client","hold"
   ],"sections":[
@@ -997,15 +997,15 @@
   ]},
   {"file":
    "sharjah-furniture-earned-value.md",
-   "hash":"ae147a5646",
+   "hash":"20fa568112",
    "tags":[
-   "statics","accepted","counts","agreed","hour","preview","rule","sent"
+   "statics","counts","accepted","hour","preview","agreed","rule","sent"
   ],"sections":[
    [1,1,"Example: Sharjah furniture, earned value (invented)"],
    [8,2,"Step 1: the rule"],
    [17,2,"Step 2: each item"],
-   [27,2,"Step 3: run it"],
-   [33,2,"Finished status line"]
+   [30,2,"Step 3: run it"],
+   [36,2,"Finished status line"]
   ]}
  ]},
  {"dir":"playbooks","files":[
@@ -1032,7 +1032,7 @@
   ]},
   {"file":
    "change-control.md",
-   "hash":"c25a657a48",
+   "hash":"10e79943d5",
    "tags":[
    "change","date","costed","client","request","work","buffer","signed"
   ],"sections":[
@@ -1106,7 +1106,7 @@
   ]},
   {"file":
    "estimate-and-schedule.md",
-   "hash":"7f4a069e20",
+   "hash":"808f7b6a14",
    "tags":[
    "date","task","days","work","done","buffers","path","plan"
   ],"sections":[
@@ -1385,7 +1385,7 @@
   ]},
   {"file":
    "supplier-booking.md",
-   "hash":"cb60209757",
+   "hash":"0c434a9407",
    "tags":[
    "supplier","date","manager","brief","number","booking","quote",
    "operations"
@@ -1436,7 +1436,7 @@
   ]},
   {"file":
    "service-plan.md",
-   "hash":"a76e188d28",
+   "hash":"97fc3b8b99",
    "tags":[
    "yyyy-mm-dd","client","date","next","items","paid","price","counts"
   ],"sections":[
@@ -1470,9 +1470,10 @@
   ]},
   {"file":
    "website-launch.md",
-   "hash":"aa64abd236",
+   "hash":"d1640c8175",
    "tags":[
-   "yyyy-mm-dd","client","approval","live","site","first","hour","times"
+   "yyyy-mm-dd","client","check","approval","live","site","times",
+   "client's"
   ],"sections":[
    [1,1,"Template: website-launch"]
   ]}

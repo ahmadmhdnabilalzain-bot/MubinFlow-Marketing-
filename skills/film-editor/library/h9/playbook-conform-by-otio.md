@@ -14,7 +14,7 @@ and effects that cannot travel and how they will be sent instead.
 ## Steps
 
 1. Build or export the cut as `.otio` (see [scripting](otio-scripting.md)).
-2. Run `node skills/film-editor/scripts/otio-check.mjs cut.otio`; fix
+2. Apply by reading `skills/film-editor/scripts/otio-check.mjs cut.otio`; fix
    every `error` line (gaps, overlaps, mixed rates, missing ranges).
 3. Export the format the seat reads; read it back with a second tool.
 4. Compare clip count, total duration and first and last source in-points

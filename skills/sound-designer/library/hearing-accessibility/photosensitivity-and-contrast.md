@@ -44,8 +44,8 @@ designer meets at the mix, where a beat-synced flash is added. Verified:
   Move the flash off alternate beats before the cut is locked.
 - Typical sources: a lightning plate, a camera-flash montage, a strobing
   club scene, an LED screen shot at the wrong shutter, a generated clip
-  with unstable light ([metrics](
-../../../generation-specialist/library/open-generation/generation-metrics.md)).
+  with unstable light (metrics:
+`../../../generation-specialist/library/open-generation/generation-metrics.md`).
 
 Trap: the platform's re-encode can change flashes (frame-rate conversion
 doubles or halves transitions). Test the delivered file.

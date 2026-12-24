@@ -4,7 +4,7 @@ We book no shoots, UGC or influencers until talent signs up; the parts of
 this file about them are advice only.
 
 **Trigger:** a plan task needs a person or firm outside the agency:
-photographer, videographer, production house, voice artist, printer,
+photographer, videographer, production house, printer,
 fabricator, freelancer, creator, translator. **Output:** a booking
 sheet (brief, quotes, decision, order, delivery date, invoice match) and
 a request to the Operations Manager, who owns the vendor list, approval
@@ -19,7 +19,7 @@ is signed by its signatory, never by an agent. The Account Manager
 confirms client restrictions on outsourcing.
 Your craft is the brief, the comparison and the reconciliation. The full
 vendor method (shortlists, terms, access, offboarding) lives in
-`skills/operations-manager`, playbook vendors-freelancers, named in
+`skills/operations-manager`, playbook vendors, named in
 plain text; this playbook is the project side of it.
 
 A supplier is any organisation or person that supplies resources to the
@@ -63,7 +63,7 @@ provider [S24].
    granted; or not applicable). Permits are recorded there only.
 6. **Recommend, do not order.** One note: recommended supplier, why,
    price, date, risk, alternative. The Operations Manager approves inside
-   the limit and the owner above it; the purchase order and the
+   the limit and the managing director above it; the order and the
    contract are signed by their signatory. Done when
    an order number exists and the supplier has repeated back scope,
    price and date in writing.

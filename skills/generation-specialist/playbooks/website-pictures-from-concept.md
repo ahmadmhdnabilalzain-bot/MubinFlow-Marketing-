@@ -25,14 +25,14 @@ byte budget.
 
 1. **Five concept pictures.** The Creative Director writes at least
    eight concepts in `website-concept` and approves five (the loop, the
-   fit gate and the product floor are in [the concept
-   loop](../../creative-director/playbooks/website-concept-pictures.md));
+   fit gate and the product floor are in the concept
+   loop (`../../creative-director/playbooks/website-concept-pictures.md`));
    you make no picture before five are approved, on our own site the
    owner has given a recorded go on them (`LEDGER.md` 4ld), and the
    signed chain is in the job folder. On a client job the client never
    sees the concepts. You are the maker of `website-concept-pictures`:
-   turn each approved concept into one prompt ([prompt
-   method](../frameworks/prompt-method.md)), review it, and record a
+   turn each approved concept into one prompt (prompt
+   method (`../frameworks/prompt-method.md`)), review it, and record a
    verdict; the last is `agree` before a paid call. One picture per
    concept at the plan's size, five in all; no draft or low-tier pass on
    client work (`LEDGER.md` 4db). For a software business the screen is

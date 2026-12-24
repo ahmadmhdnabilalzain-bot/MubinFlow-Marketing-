@@ -1,5 +1,10 @@
 # Code-rendered video: Remotion
 
+**Study only. Remotion is not used in the product** (settled 5az): no
+Remotion code or licence enters a job. Code-rendered video is
+HyperFrames (the film-editor pack, code-rendered video). Read this for
+the ideas; "Remotion" under Choosing means HyperFrames.
+
 Verified: 2026-12-14. Read from Remotion's licence, FAQ, pricing,
 render, transparent-video and troubleshooting pages [S15413]
 [S15414] [S15415] [S15416] [S15417]. Not installed or rendered here:
