@@ -122,11 +122,12 @@ function warmth(k, system, model) {
  * after stable-mark.mjs's mark is cached the same way, and is not read
  * for the call's actions. */
 export async function claudeAsk({ model, system = "", task, files = [],
-  step, actions, notesRoot, guides = [] }) {
+  step, actions, actionText, notesRoot, guides = [] }) {
   const alias = aliasOf(model);
   const systemOf = (k) => withKnowledge(system, k, guidesText(guides, k));
   return gatedCommand({ provider: "anthropic", model, query: task,
-    actions, actionText: `${unstable(system)}\n${task}`,
+    actions, actionText: actionText ?? `${unstable(system)}
+${task}`,
     stepKind: ["review", "rank"].includes(step) ? "review" : "make",
     askStep: step,
     estimateUsd: (k) => { const full = systemOf(k);

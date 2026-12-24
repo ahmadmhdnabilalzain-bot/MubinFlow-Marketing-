@@ -106,6 +106,17 @@ export function markNameOf(card) {
 const ownMarks = (order) => [order?.brand?.logo?.file].flat()
   .some((f) => String(f ?? '').includes('mubinflow-wordmark'));
 
+// Our own site is a family: each product shows a real screen of its own,
+// the card's where it names one, else this one.
+const FAMILY = [['broker-home', /^(broker|client|company)-/],
+  ['marketing-approvals', /^marketing-/],
+  ['projects-project-home', /^projects-/]];
+
+/** The card's ids and, for a product with none, its screen if on file. */
+const withFamily = (ids, order, opts) => [...ids, ...FAMILY.filter(([id,
+  of]) => !ids.some((x) => of.test(x)) && screenFile(id, order, opts))
+  .map(([id]) => id)];
+
 /** The references and why the card has none of them. */
 export function cardRefs(card, order, opts = {}) {
   const reasons = [];
@@ -116,16 +127,24 @@ export function cardRefs(card, order, opts = {}) {
   // an order with no screens on file is never asked for one
   const onFile = knownScreenIds(order).some((id) => screenFile(id, order,
     opts));
-  const ids = onFile || ownMarks(order) ? screenIdsOf(card, order) : [];
+  const named = onFile || ownMarks(order) ? screenIdsOf(card, order) : [];
+  // the screens chosen on record come first (screen-choice)
+  // one view a product in a still picture: the first chosen
+  const chosen = opts.choice?.products.map((r) => r.files[0]);
+  const ids = chosen ? chosen.map((f) => f.id)
+    : ownMarks(order) && named.length > 0
+      ? withFamily(named, order, opts) : named;
   if (ids.length === 0 && (onFile || ownMarks(order))) {
     reasons.push('the card names no real screen');
   }
   const screens = ids.map((id) => ({ id,
-    file: screenFile(id, order, opts) }));
+    file: chosen?.find((f) => f.id === id)?.file
+      ?? screenFile(id, order, opts) }));
   const lost = screens.filter((s) => !s.file).map((s) => s.id);
   if (lost.length > 0) reasons.push(`no file for the screen ${
     lost.join(', ')} (--screens-dir)`);
-  reasons.push(...unmetScreens(card, order).map((w) => `the card promises `
+  reasons.push(...(chosen ? [] : unmetScreens(card, order))
+    .map((w) => `the card promises `
     + `the real ${w}, and no screen file answers it (4yh)`));
   return { reasons, wmFile, screens };
 }
