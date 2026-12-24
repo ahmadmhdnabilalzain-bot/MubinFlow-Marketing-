@@ -147,7 +147,8 @@ async function keepShot(env: MarketingToolEnv, i: MarketingOrderPicturesInput,
     coverOk: i.clientYes !== undefined,
     ...(i.names ? { names: i.names } : {}) });
   if (!r.ok) return refused(r.why);
-  return marketingFilePicture(env, { file: r.kept.file, name: r.kept.name,
+  return marketingFilePicture(env, { product: i.product,
+    file: r.kept.file, name: r.kept.name,
     shows: r.kept.shows, source: r.kept.url, from: "walk", permission,
     width: r.kept.width, height: r.kept.height, covered: r.kept.covered });
 }

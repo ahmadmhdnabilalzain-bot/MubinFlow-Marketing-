@@ -42,6 +42,7 @@ async function withDir<T>(f: (dir: string) => Promise<T>): Promise<T> {
 
 type Road = { file: string; name: string; shows: string; source: string;
   from: "video" | "upload"; clientYes: string | undefined;
+  product: string | undefined;
   names: MarketingOrderPicturesInput["names"] };
 
 /** Checks, covers with a yes, and files. */
@@ -67,7 +68,8 @@ async function fileIt(env: MarketingToolEnv, r: Road, dir: string):
         w: Math.ceil(b.w * k), h: Math.ceil(b.h * k) })));
     m = v.measurePicture(file);
   }
-  return marketingFilePicture(env, { file, name: r.name, shows: r.shows,
+  return marketingFilePicture(env, { product: r.product, file,
+    name: r.name, shows: r.shows,
     source: r.source, from: r.from, permission, width: m.width,
     height: m.height, covered: r.names?.length ? ["names or figures"]
       : [] });
@@ -89,6 +91,7 @@ export async function marketingUpload(env: MarketingToolEnv,
     const file = await onDisk(env, ref, dir);
     return file ? fileIt(env, { file, name: i.name!, shows: i.shows!,
       source: ref, from: "upload", clientYes: i.clientYes,
+      product: i.product,
       names: i.names }, dir) : refused("that picture cannot be read");
   });
 }
@@ -111,7 +114,8 @@ export async function marketingStills(env: MarketingToolEnv,
       if (!i.name || !i.shows) return await stillShown(env, still);
       return await fileIt(env, { file: still, name: i.name, shows: i.shows,
         source: `${ref}#t=${c.seconds}`, from: "video",
-        clientYes: i.clientYes, names: i.names }, dir);
+        clientYes: i.clientYes, names: i.names, product: i.product },
+      dir);
     } catch (e) {
       if (e instanceof v.StillsError) return refused(e.message);
       throw e;

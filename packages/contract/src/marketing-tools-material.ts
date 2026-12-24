@@ -48,6 +48,8 @@ export const MarketingOrderPicturesInput = z.strictObject({
   size: z.enum(["desktop", "phone"]).optional(),
   lang: z.enum(["en", "ar"]).optional(),
   name: slug.optional(), shows: shows.optional(),
+  /** Which of the order's products it shows, as the order names it. */
+  product: text(1, 120).optional(),
   clientYes: clientYes.optional(), names,
 });
 export type MarketingOrderPicturesInput =
@@ -67,6 +69,7 @@ export const MarketingWebMaterial = z.strictObject({
   /** `client: <the client's own words>`. */
   permission: text(8, 700),
   shows,
+  product: text(0, 120).nullable(),
   width: z.number().int().min(1), height: z.number().int().min(1),
   // bound: guard: one entry for each kind of thing covered
   covered: z.array(text(0, 60)).max(12),

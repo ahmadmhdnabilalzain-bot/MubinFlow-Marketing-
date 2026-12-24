@@ -50,7 +50,7 @@ export async function marketingStorePictures(env: MarketingToolEnv,
       const file = join(dir, `store-${n += 1}.png`);
       writeFileSync(file, bytes);
       const m = measurePicture(file);
-      const r = await marketingFilePicture(env, { file,
+      const r = await marketingFilePicture(env, { file, product: i.product,
         name: `${i.name}-${n}`, shows: i.shows, source: i.address,
         from: "store", permission: `client: ${i.clientYes}`,
         width: m.width, height: m.height, covered: [] });

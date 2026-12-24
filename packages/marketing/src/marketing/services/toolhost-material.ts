@@ -35,6 +35,7 @@ export type MarketingPictureIn = {
   file: string; name: string; shows: string; source: string;
   from: "walk" | "store" | "video" | "upload"; permission: string;
   width: number; height: number; covered: string[];
+  product: string | undefined;
 };
 
 /** Keeps the picture as the client's file and records it by name. */
@@ -52,7 +53,7 @@ export async function marketingFilePicture(env: MarketingToolEnv,
   const record = { client: env.run.client, name: p.name, ref: put.ref,
     from: p.from, source: p.source, date: now.instant,
     permission: p.permission, shows: p.shows, width: p.width,
-    height: p.height, covered: p.covered };
+    height: p.height, covered: p.covered, product: p.product ?? null };
   // the same name again is a re-take: it replaces the earlier picture
   const old = await env.ports.store.get(env.run.client, "web-material",
     p.name);

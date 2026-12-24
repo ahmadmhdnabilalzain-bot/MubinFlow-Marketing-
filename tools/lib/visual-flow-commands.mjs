@@ -47,6 +47,10 @@ const motion = from('./visual-flow-moves.mjs', 'motion');
 const pick = from('./visual-flow-moves.mjs', 'pick');
 const screensCommand = from('./visual-flow-screens.mjs', 'screensCommand');
 const send = from('./visual-flow-send.mjs', 'send');
+const syncFiledScreens = from('./filed-screens.mjs', 'syncFiledScreens');
+/** The commands that read the order's screens. */
+const READS_SCREENS = new Set(['cards', 'cards-preview', 'cards-expand',
+  'build', 'next']);
 
 const io = ({ read, write }) => ({ read, write });
 
@@ -133,5 +137,6 @@ export async function runCommand(cmd, file, rec, opts, flow) {
   if (!Object.hasOwn(COMMANDS, cmd)) {
     throw new Error('usage: visual-flow.mjs init|step <order.json> ...');
   }
+  if (READS_SCREENS.has(cmd)) await syncFiledScreens(file, io(flow));
   await COMMANDS[cmd]({ cmd, file, rec, opts, flow });
 }
