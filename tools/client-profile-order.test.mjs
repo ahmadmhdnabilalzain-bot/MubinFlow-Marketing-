@@ -63,11 +63,11 @@ test('a profile that cannot be written stops the step', () => {
   assert.equal(fs.existsSync(w.file), false);
 });
 
-test('an order naming no profile is given one of its own', () => {
+test('an order opened with no profile is given one of its own', () => {
   const w = world();
   const { profile, ...bare } = w.order;
-  writeOrderFile(w.file, amended(bare));
-  const named = read(w.file).profile;
+  const named = keepOrderFile(w.file, amended(bare), { open: true })
+    .profile;
   assert.equal(named.client, 'acme');
   assert.equal(read(named.file).products.length, 1);
 });
@@ -131,4 +131,25 @@ test('every MubinFlow order names the one profile', () => {
       file: 'jobs/mubinflow-ae-site/client-profile.json',
       client: 'mubinflow' }, f);
   }
+});
+
+test('a copy of one of our orders never writes the filed profile', () => {
+  const repo = path.resolve(import.meta.dirname, '..');
+  const order = read(path.join(repo, 'jobs/mubinflow-ae-site/order.json'));
+  const filed = path.join(repo, order.profile.file);
+  const before = fs.readFileSync(filed, 'utf8');
+  const copy = path.join(tmp(), 'order.json');
+  writeOrderFile(copy, amended(order));
+  assert.equal(fs.readFileSync(filed, 'utf8'), before);
+  const own = read(copy).profile.file;
+  assert.equal(path.dirname(own), path.dirname(copy));
+  assert.ok(read(own).approved.length > 0);
+});
+
+test('a pick with no date never replaces a dated one', () => {
+  const w = world();
+  writeOrderFile(w.file, amended(w.order));
+  writeOrderFile(w.file, { ...w.order, picks: [{ pick: 'card-old' }] });
+  const [held] = read(w.profile).approved;
+  assert.match(held.say, /card-b-1/);
 });

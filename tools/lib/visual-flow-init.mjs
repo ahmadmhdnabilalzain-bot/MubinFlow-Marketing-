@@ -173,7 +173,8 @@ export function init(file, opts) {
     }
     kept = keepSuperseded(file);
   }
-  write(file, keepOrderFile(file, withClientRecord(r.order, file)));
+  write(file, keepOrderFile(file, withClientRecord(r.order, file),
+    { open: true }));
   if (kept) console.log(`old order kept as superseded: ${kept}`);
   console.log(`order opened: ${file}`);
 }

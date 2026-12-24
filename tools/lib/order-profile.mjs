@@ -18,7 +18,6 @@ import { changeDossier } from './client-dossier.mjs';
 import { writeAtomic } from './atomic-write.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
-const OWN_FILE = 'client-profile.json';
 const AM = 'account-manager';
 const ONBOARDING = 'client-onboarding';
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -180,8 +179,8 @@ export function applyOrder(dossier, order, now = new Date().toISOString()) {
   const have = new Map(d.approved.map((x) => [x.id, x]));
   for (const x of pieces(order)) {
     const was = have.get(x.id);
-    // an older record never replaces what the profile holds since
-    if (was && (was.say === x.say || was.at > x.at)) continue;
+    // an older or undated record never replaces what is held since
+    if (was && (was.say === x.say || !x.at || was.at > x.at)) continue;
     d = marketingDossierApproved(d, { ...x, at: x.at ?? now });
     added.push(x.say);
     changed = true;
@@ -192,6 +191,8 @@ export function applyOrder(dossier, order, now = new Date().toISOString()) {
 const clientOf = (order) => order.profile?.client ?? order.client;
 const fileOf = (order) => order.profile?.file
   && path.resolve(ROOT, order.profile.file);
+
+const inside = (dir, f) => !path.relative(dir, f).startsWith('..');
 
 function held(at, client) {
   if (!fs.existsSync(at)) {
@@ -205,20 +206,30 @@ function held(at, client) {
 }
 
 /** Files the order's statements in the profile file it names, before
- * the order is written: a failure stops the step. An order naming none
- * is given one beside it. Returns the order to write. */
-export function keepOrderFile(file, order) {
-  if (!order.client) return order;
-  const at = fileOf(order) ?? path.join(path.dirname(path.resolve(file)),
-    OWN_FILE);
+ * the order is written: a failure stops the step. An order opened with
+ * none is given one beside it. Returns the order to write. */
+export function keepOrderFile(file, order, { open = false } = {}) {
+  // an order that names no profile is given one only as it is opened;
+  // the app's host files the others in its own store (`keepOrder`)
+  if (!order.client || (!order.profile && !open)) return order;
+  // by client: two clients' orders may share a folder
+  const beside = path.join(path.dirname(path.resolve(file)),
+    `client-profile-${clientOf(order)}.json`);
+  const named = fileOf(order);
+  // a copy of one of our orders, outside the repository, never writes
+  // the filed profile: it takes its own copy of it
+  const copy = named && inside(path.join(ROOT, 'jobs'), named)
+    && !inside(ROOT, path.resolve(file));
+  const at = named && !copy ? named : beside;
   const client = clientOf(order);
-  const d = order.profile || fs.existsSync(at) ? held(at, client)
+  const from = named ?? beside;
+  const d = order.profile || fs.existsSync(from) ? held(from, client)
     : marketingEmptyDossier(client);
   const r = applyOrder(d, order);
   if (!r.changed) return order;
   writeAtomic(at, `${JSON.stringify(r.dossier, null, 1)}\n`);
-  return order.profile ? order
-    // the app's store is the profile there: this copy is beside the order
+  // the app's store is the profile there: this copy is beside the order
+  return at === named ? order
     : { ...order, profile: { file: at, client, snapshot: true } };
 }
 
