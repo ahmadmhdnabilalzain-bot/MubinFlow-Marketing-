@@ -2699,7 +2699,7 @@
             "(Domain Connect, OAuth, scoped token, invite or",
             "manual steps), with a scope and an expiry"
           ],
-          "proven": true,
+          "proven": false,
           "probes": [
             {
               "file": "packages/domain-connect/src/link.ts",
@@ -2719,8 +2719,22 @@
                 "packages/domain-connect/src/grant.ts",
                 "marketingOpenGrant"
               ],
-              "problems": []
+              "problems": [
+                [
+                  "packages/domain-connect/src/grant.ts",
+                  "marketingOpenGrant: no code of the flow calls",
+                  "it, only tests"
+                ]
+              ]
             }
+          ],
+          "gap": [
+            "the client presses one link and grants access",
+            "(Domain Connect, OAuth, scoped token, invite or",
+            "manual steps), with a scope and an expiry:",
+            "packages/domain-connect/src/grant.ts",
+            "marketingOpenGrant: no code of the flow calls",
+            "it, only tests"
           ]
         },
         {
@@ -5240,7 +5254,7 @@
             "model": "claude-sonnet-5-6"
           }
         ],
-        "state": "proven",
+        "state": "missing",
         "proof": [
           {
             "id": "host-grant",
@@ -5250,7 +5264,7 @@
               "(Domain Connect, OAuth, scoped token, invite or",
               "manual steps), with a scope and an expiry"
             ],
-            "proven": true,
+            "proven": false,
             "probes": [
               {
                 "label": [
@@ -5266,8 +5280,22 @@
                   "marketingOpenGrant"
                 ],
                 "test": "packages/domain-connect/tests/grant.test.ts",
-                "problems": []
+                "problems": [
+                  [
+                    "packages/domain-connect/src/grant.ts",
+                    "marketingOpenGrant: no code of the flow calls",
+                    "it, only tests"
+                  ]
+                ]
               }
+            ],
+            "gap": [
+              "the client presses one link and grants access",
+              "(Domain Connect, OAuth, scoped token, invite or",
+              "manual steps), with a scope and an expiry:",
+              "packages/domain-connect/src/grant.ts",
+              "marketingOpenGrant: no code of the flow calls",
+              "it, only tests"
             ]
           }
         ]
@@ -6045,7 +6073,7 @@
         "actors": [],
         "artifacts": [],
         "agents": [],
-        "state": "proven",
+        "state": "missing",
         "proof": [
           {
             "id": "ok-grant-client",
@@ -6054,7 +6082,7 @@
               "the client's grant is recorded with its scope",
               "and expiry"
             ],
-            "proven": true,
+            "proven": false,
             "probes": [
               {
                 "label": [
@@ -6062,8 +6090,20 @@
                   "marketingOpenGrant"
                 ],
                 "test": "packages/domain-connect/tests/grant.test.ts",
-                "problems": []
+                "problems": [
+                  [
+                    "packages/domain-connect/src/grant.ts",
+                    "marketingOpenGrant: no code of the flow calls",
+                    "it, only tests"
+                  ]
+                ]
               }
+            ],
+            "gap": [
+              "the client's grant is recorded with its scope",
+              "and expiry: packages/domain-connect/src/grant.ts",
+              "marketingOpenGrant: no code of the flow calls",
+              "it, only tests"
             ]
           }
         ]
@@ -8919,6 +8959,19 @@
       "gap": [
         "tools/visual-flow.mjs does not run this step",
         "through the step loop; only static checks apply"
+      ]
+    },
+    {
+      "step": "hosting",
+      "requirement": "host-grant",
+      "ledger": "4mb",
+      "gap": [
+        "the client presses one link and grants access",
+        "(Domain Connect, OAuth, scoped token, invite or",
+        "manual steps), with a scope and an expiry:",
+        "packages/domain-connect/src/grant.ts",
+        "marketingOpenGrant: no code of the flow calls",
+        "it, only tests"
       ]
     },
     {

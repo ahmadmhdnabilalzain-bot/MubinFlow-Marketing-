@@ -286,12 +286,12 @@
     "the picture guide, or access given at the provider"
    ],
    "block": {
-    "file": "apps/web/src/server/data/mine-job.ts",
-    "fn": "loginRefused"
+    "file": "tools/no-client-password.test.mjs",
+    "fn": "faultsIn"
    },
    "attempt": {
-    "file": "apps/web/tests/help-assisted.test.ts",
-    "test": "no 4rz:"
+    "file": "tools/no-client-password.test.mjs",
+    "test": "the check names each way a password could come back"
    }
   }
  ]

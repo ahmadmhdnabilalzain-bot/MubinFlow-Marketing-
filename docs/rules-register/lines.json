@@ -41630,6 +41630,20 @@
    ]
   },
   {
+   "id": "org/prices.json:6",
+   "file": "org/prices.json",
+   "line": 6,
+   "words": [
+    "\"cost (4ro): dry runs may use it, a live order never.\""
+   ],
+   "kinds": "all",
+   "check": "code",
+   "evidence": [
+    "packages/engine/tests/marketing/proposal.test.ts",
+    "tools/landed-scheduling-bundles.test.mjs"
+   ]
+  },
+  {
    "id": "org/product.json:170",
    "file": "org/product.json",
    "line": 170,
@@ -44139,8 +44153,8 @@
    "file": "skills/creative-director/checklists/review-bar.md",
    "line": 13,
    "words": [
-    "word count alone refuses it. At most 3 focal points above ",
-    "the fold."
+    "never fails by its word count alone. At most 3 focal ",
+    "points above the fold."
    ],
    "kinds": "all",
    "check": "review",

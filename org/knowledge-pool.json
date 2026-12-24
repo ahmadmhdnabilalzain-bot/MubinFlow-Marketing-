@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1243818
+   "bytes": 1243823
   },
   "logo-and-identity/review-bar": {
    "files": 208,
-   "bytes": 1128058
+   "bytes": 1128063
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1231344
+   "bytes": 1231349
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1174558
+   "bytes": 1174563
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1278360
+   "bytes": 1278365
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1204183
+   "bytes": 1204188
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -20542,9 +20542,9 @@
      "review-bar.md": [
       "The creative director's review bar",
       "Every maker and the director work to this bar....",
-      "c6889b0af40477d4",
+      "7aeed75d0cea99c3",
       "review-bar",
-      7174
+      7179
      ],
      "script-review.md": [
       "Checklist: script review",

@@ -21759,11 +21759,9 @@
     "never its cost ⏎ // Each service apart from content, as a ",
     "line of its own: never"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/contract/tests/held-service-line.test.ts"
    ]
   },
   {
@@ -24025,96 +24023,6 @@
    ]
   },
   {
-   "id": "packages/domain-connect/src/assisted-connect.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// client's short report, never prose with the login in ",
-    "it, and it ⏎ // never carries the login."
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/domain-connect/src/assisted-login.ts",
-   "rules": 3,
-   "kinds": "all",
-   "words": [
-    "// one-time secure form hands it here, never the chat. It ",
-    "is sealed in ⏎ /** Hours the login is kept at most. */"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/domain-connect/tests/audit-connect.test.ts",
-    "packages/domain-connect/tests/review-connect.test.ts"
-   ]
-  },
-  {
-   "id": "packages/domain-connect/src/assisted-path.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// picture guide, and the assisted path only when the ",
-    "client asks for"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/domain-connect/src/assisted-playwright.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// a typed login is never in a picture. The labels and ",
-    "cell order were ⏎ * settles, then the read is repeated (at ",
-    "most three times). */"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/domain-connect/src/assisted-redact.ts",
-   "rules": 1,
-   "kinds": "all",
-   "words": [
-    "// The client's login must never reach a model prompt, a ",
-    "log line, an"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
-   "id": "packages/domain-connect/src/assisted-run.ts",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "// hands over to the live check. It never leaves the ",
-    "provider's allowed ⏎ /** Does the steps for adding ",
-    "`records` to `domain`. Never throws: a"
-   ],
-   "check": "code",
-   "evidence": [
-    "packages/domain-connect/tests/audit-connect.test.ts",
-    "packages/domain-connect/tests/review-connect.test.ts"
-   ]
-  },
-  {
    "id": "packages/domain-connect/src/check.ts",
    "rules": 1,
    "kinds": "all",
@@ -26206,7 +26114,7 @@
   },
   {
    "id": "packages/engine/src/marketing/proposal-price.ts",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "// never to set a price. One piece is made once and ",
@@ -27931,10 +27839,11 @@
   },
   {
    "id": "packages/host-prod/src/deliver-due.ts",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "// the folder must still be the one approved (4qh)"
+    "* done: we never host or launch a client's site. */ ⏎ // ",
+    "the folder must still be the one approved (4qh)"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -30715,8 +30624,8 @@
    "rules": 1,
    "kinds": "all",
    "words": [
-    "// held for a person, never answered by an agent (LEDGER ",
-    "4gj)."
+    "// complaint is held for a person, never answered by an ",
+    "agent"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -32807,11 +32716,13 @@
     "the cost of ⏎ // tier that cannot be priced is refused, ",
     "never shown with prices to"
    ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
+   "check": "code",
+   "evidence": [
+    "packages/marketing/tests/marketing/services/held-price.test.ts",
+    [
+     "packages/marketing/tests/marketing/services/review-held.",
+     "test.ts"
+    ]
    ]
   },
   {
@@ -38060,12 +37971,12 @@
   },
   {
    "id": "packages/site-deploy/src/golive.ts",
-   "rules": 5,
+   "rules": 6,
    "kinds": "website",
    "words": [
     "/** The site must work fully at first launch (4dy): all ",
-    "ten checks ⏎ /** The publish the confirmations must be ",
-    "for. */"
+    "ten checks ⏎ /** Given only for our own site; a client's ",
+    "never goes live. */"
    ],
    "check": "code",
    "evidence": [
@@ -38278,7 +38189,7 @@
   },
   {
    "id": "packages/site-deploy/src/scheduler.ts",
-   "rules": 3,
+   "rules": 2,
    "kinds": "website",
    "words": [
     "// once, a check not yet due is skipped, a passed check is ",
@@ -41022,6 +40933,7 @@
    ],
    "check": "code",
    "evidence": [
+    "packages/studio/tests/catalogue-lists.test.ts",
     "packages/studio/tests/review-badge-shapes.test.ts"
    ]
   },
@@ -76785,8 +76697,8 @@
    "kinds": "all",
    "words": [
     "wrong place, it is MSA where dialect is wanted (never on a ",
-    "website). ⏎ Standard (white dialect only if the client ",
-    "asked) and test any"
+    "website). ⏎ Standard (a dialect only if the client asked) ",
+    "and test any"
    ],
    "check": "review",
    "reasonKey": "guidance",
