@@ -255,3 +255,15 @@ not edited. Faults to mend at source:
   and its vector master. Added a head note; L01 "draw" now "make". Why: 5be,
   5bd. To add in code or by the lead: a row and proof for symbol generation
   and vectorising; `tools/skill-matrix.test.mjs` fixes this file at 16 rows.
+- docs/standards/skill-matrix-managing-director.md MD01: "a credit for added
+  work". Now a new order, paid first. Why: settled change and payment rules.
+- Same file MD03, MD07: overdue invoices, day 15 escalation, chase dates.
+  Removed. Why: paid in advance, no chase (`org/settled/service.json`). Code:
+  `packages/contract/src/marketing-policy.ts` 897-909 holds the chase ladder;
+  pack `monthly-agency-review.md` and `agency-scorecard.md` to check.
+- Same file MD04: "offers a paid diagnostic", not a listed service. Now names
+  a service we sell. Packs: `win-new-business.md`,
+  `pitch-qualification.md`, `decline-note-sahaab.md`; evals rubric.
+- Same file MD09: "who is in the room", presenting in person. Now written
+  updates, no meeting or call; Arabic formal. Packs:
+  `rooms-and-representation.md`, `coaching-and-storytelling.md`.
