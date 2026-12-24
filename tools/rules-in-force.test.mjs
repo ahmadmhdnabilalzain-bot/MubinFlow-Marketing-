@@ -139,3 +139,17 @@ The owner's words are in \`docs/x.md\`.
     card: { "6aa": "The expert decides." } }),
   /^- 6aa: The first run.*\| The expert decides\.$/m);
 });
+
+test("an entry ruled to be no rule is left out; a stray id is a fault", () => {
+  const r = root({ scope: { "5cc": "lead" } });
+  const f = path.join(r, "org/ledger-supersedes.json");
+  const map = JSON.parse(fs.readFileSync(f, "utf8"));
+  fs.writeFileSync(f, JSON.stringify({ ...map,
+    noRule: { "5cc": "a quoted aside" } }));
+  assert.doesNotMatch(listed(r), /^- 5cc:/m);
+  fs.writeFileSync(f, JSON.stringify({ ...map,
+    noRule: { "9zz": "x", "5cc": "" } }));
+  const faults = mapFaults(r);
+  assert.ok(faults.some((x) => /noRule 9zz: not in LEDGER/.test(x)));
+  assert.ok(faults.some((x) => /noRule 5cc: no reason/.test(x)));
+});

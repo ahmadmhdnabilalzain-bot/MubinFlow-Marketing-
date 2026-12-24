@@ -4,7 +4,6 @@
       "dir": "skills/marketing-strategist/frameworks",
       "file": "crisis-and-complaint-response.md",
       "text": [
-        "client contact on the phone, all scheduled p",
         "1. Pause every scheduled post and every live",
         "type, stop scheduled posts, hold paid ads on"
       ],
@@ -58,7 +57,7 @@
       "text": [
         "- Google Business Profile posts can be sched"
       ],
-      "services": ["social-campaigns","ugc-photo-video"],
+      "services": ["social-campaigns", "ugc-photo-video"],
       "reason": "platform feature fact, not a how-to"
     },
     {
@@ -68,7 +67,7 @@
         "- Posts can be scheduled and repeated weekly",
         "- Weekly offer: Offer post with title, dates"
       ],
-      "services": ["social-campaigns","ugc-photo-video"],
+      "services": ["social-campaigns", "ugc-photo-video"],
       "reason": "platform feature fact, not a how-to"
     },
     {
@@ -79,7 +78,7 @@
         "- A scheduler that sends PNG fails the feed",
         "bytes go there, not to the media endpoint. A"
       ],
-      "services": ["social-campaigns","ugc-photo-video"],
+      "services": ["social-campaigns", "ugc-photo-video"],
       "reason": "platform feature fact, not a how-to"
     },
     {
@@ -88,7 +87,7 @@
       "text": [
         "and posts can be scheduled from the composer"
       ],
-      "services": ["social-campaigns","ugc-photo-video"],
+      "services": ["social-campaigns", "ugc-photo-video"],
       "reason": "platform feature fact, not a how-to"
     },
     {
@@ -97,7 +96,7 @@
       "text": [
         "- Daily scheduling: Threads cap is 250 posts"
       ],
-      "services": ["social-campaigns","ugc-photo-video"],
+      "services": ["social-campaigns", "ugc-photo-video"],
       "reason": "platform feature fact, not a how-to"
     },
     {
@@ -107,7 +106,7 @@
         "- The scheduler says \"posted\" while the post",
         "hand. Not worth promising scheduled public p"
       ],
-      "services": ["social-campaigns","ugc-photo-video"],
+      "services": ["social-campaigns", "ugc-photo-video"],
       "reason": "platform feature fact, not a how-to"
     },
     {
@@ -116,7 +115,7 @@
       "text": [
         "publish, schedule or upload by API, or for f"
       ],
-      "services": ["social-campaigns","ugc-photo-video"],
+      "services": ["social-campaigns", "ugc-photo-video"],
       "reason": "platform feature fact, not a how-to"
     },
     {
@@ -125,7 +124,7 @@
       "text": [
         "2. Pausing a campaign but not its scheduled"
       ],
-      "services": ["seo-geo","social-campaigns"],
+      "services": ["seo-geo", "social-campaigns"],
       "reason": "stop rule: hold scheduled posts in a crisis"
     },
     {

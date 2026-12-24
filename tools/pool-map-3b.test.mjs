@@ -250,13 +250,16 @@ test("7: the digest carries each rule's text; the ledger is only read",
 });
 
 // Ids with nothing in force are not listed: those a later entry replaced
-// whole, and headings that state no rule. No other id may be missing.
+// whole, those ruled to state no rule, and headings that state none. No
+// other id may be missing.
 test("7: the digest names every id still in force, and is current", () => {
   const text = read("LEDGER.md");
   const d = read("docs/ledger/rules-in-force.md");
   assert.equal(d, digestOf(text, ruleInputs(REPO)));
   const rows = ledgerRows(text), gone = loadSupersedes(REPO);
-  const missing = rows.filter((r) => !d.includes(`\n- ${r.id}: `));
+  const { noRule } = ruleInputs(REPO);
+  const missing = rows.filter((r) => !d.includes(`\n- ${r.id}: `)
+    && !noRule[r.id]);
   for (const r of missing) {
     assert.ok(gone[r.id]?.gone === "all" || !r.body || r.body.endsWith(":")
       || /^The owner's words are in `[^`]*`( and `[^`]*`)?\.$/.test(r.body),
