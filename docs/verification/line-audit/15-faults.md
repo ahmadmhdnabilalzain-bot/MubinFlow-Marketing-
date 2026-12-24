@@ -580,3 +580,9 @@ Line numbers are those of the text as read.
   designed, not mirrored.
 - skills/business-kit-designer/library/f2/colour-and-proofs.md no person of
   ours approves a physical sample.
+
+- skills/blender/library/vehicles-action/playbook-car-film.md (page reading,
+  reading-4 part 4): said "from our lamps and sky; built sky for Dubai-style
+  sunset hero shots."; now "from our lamps and sky; built sky for Dubai-style
+  sunset hero shots. A Blender sky is a render: it may ...". Rule: the missed
+  kinds and the lead rulings.

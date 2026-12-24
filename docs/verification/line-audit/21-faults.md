@@ -672,3 +672,248 @@ Line numbers are those of the text as read.
 
 - skills/creative-director/frameworks/ai-asset-direction.md upscaling was a
   last step.
+
+- skills/costing-analyst/SKILL.md (page reading, reading-4 part 4): said "added,
+  discounted or floored. Only the two social packages have a told price ([price
+  ..."; now "added, discounted or floored. Every price is held until the owner
+  sets it (5ca, [price ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/checklists/cost-sheet-checks.md (page reading,
+  reading-4 part 4): said "- [ ] AED = USD x the stated rate, with the rate's
+  date."; now "- [ ] Every figure is in USD; no dirham figure is worked out.".
+  Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/examples/fit-to-budget-bakehouse.md (page reading,
+  reading-4 part 4): said "Per post (USD): picture 4.55; carousel 4.92; film of
+  30 s 26.12 (Happy Wan: 5 x (4 + 3 x 2 + 2 x 3) = 80 ..."; now "Per post (USD):
+  picture 4.56; carousel 4.97; film of 30 s 21.99 (Happy Wan: 30 x 2 = 60
+  generated s / 0.9 ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/examples/hybrid-shoot-surf.md (page reading, reading-4
+  part 4): said "- Generated: 5 x (2 x 2 + 1 x 3) = 35 s; billed 35 / 0.9 = 38.9
+  s on Happy Wan at 0.20 a second: 7.78. - ..."; now "- Generated: 15 x 2 = 30
+  s; billed 30 / 0.9 = 33.33 s on Happy Wan at 0.20 a second: 6.67. Movement
+  test ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/examples/package-daily.md (page reading, reading-4 part
+  4): said "- Stills priced at fal's 4K rate, Nano Banana 3. Films: 6 start
+  stills each,"; now "- Stills priced at fal's 2K rate, Nano Banana 3. Films: 6
+  start stills each,". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/examples/package-four-times-a-week.md (page reading,
+  reading-4 part 4): said "- Stills priced at fal's 4K rate, Nano Banana 3.
+  Films: 6 start stills each,"; now "- Stills priced at fal's 2K rate, Nano
+  Banana 3. Films: 6 start stills each,". Rule: the missed kinds and the lead
+  rulings.
+- skills/costing-analyst/examples/package-twice-a-week.md (page reading,
+  reading-4 part 4): said "- Stills priced at fal's 4K rate, Nano Banana 3.
+  Films: 6 start stills each,"; now "- Stills priced at fal's 2K rate, Nano
+  Banana 3. Films: 6 start stills each,". Rule: the missed kinds and the lead
+  rulings.
+- skills/costing-analyst/examples/price-study-gulf-clinic.md (page reading,
+  reading-4 part 4): said "ladders](../frameworks/discount-ladder.md)). Answer:
+  no discount; offer Variant B in a three-period term ..."; now "> Parked (4qq):
+  no price study is run until the owner reopens pricing. ...". Rule: the missed
+  kinds and the lead rulings.
+- skills/costing-analyst/examples/three-months-gym.md (page reading, reading-4
+  part 4): said "two people, one hero, three plates. Account Manager asks the
+  operator in writing; costed at 1080p. Picture ..."; now "two people, one hero,
+  three plates. Every shot is planned at two paid makes, so the classes do not
+  change ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/examples/variance-split-no-coverage.md (page reading,
+  reading-4 part 4): said "shots (2.5 takes). Flag level: 180.37 x 1.2 = 216.44.
+  - Class plan, 7 films: 7 x 50 = 350 generated, 388.9 ..."; now "shots (2
+  takes). Flag level: 180.37 x 1.2 = 216.44. - Class plan, 7 films: 7 x 40 = 280
+  generated, 311.1 ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/frameworks/arabic-client-line.md (page reading,
+  reading-4 part 4): said "و٥ أفلام قصيرة مدة كل فيلم ٢٠ ثانية، بالعربية
+  والإنجليزية، ولا تُحتسب أي ضريبة قيمة مضافة. الصوت مولَّد ..."; now "و٥ أفلام
+  قصيرة مدة كل فيلم ٣٠ ثانية، بالعربية والإنجليزية، ولا تُحتسب أي ضريبة قيمة
+  مضافة. films of 30 ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/frameworks/cost-to-serve.md (page reading, reading-4
+  part 4): said "3. If the package shape is wrong, offer a variant at the next
+  renewal"; now "3. If the package shape is wrong, offer a variant at the next
+  order". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/frameworks/coverage-and-film-seconds.md (page reading,
+  reading-4 part 4): said "a film needs are made several times and the best take
+  is cut in (owner, LEDGER 4de, 4fa). A 30-second film ..."; now "a film needs
+  may be made twice and the better take is cut in (owner, LEDGER 4de, 4fa; at
+  most two paid ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/frameworks/discount-ladder.md (page reading, reading-4
+  part 4): said "Map: 'Ladders from the cost curve' for term, volume and bundle
+  ladders; templates) spread over more ..."; now "Map: 'Ladders from the cost
+  curve' for volume ladders; templates), not repeated on a later order that
+  ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/frameworks/hybrid-shoot-and-quotes.md (page reading,
+  reading-4 part 4): said "skyline behind the boat). Price these at their class
+  ratio and 0.9 ..."; now "skyline behind the boat). Price these at 2 takes and
+  0.9, with the movement test ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/frameworks/method-and-formula.md (page reading,
+  reading-4 part 4): said "- Film line (USD) = delivered seconds x class ratio
+  (hero 3, people 4, plates 2) x rate / 0.9, shown as a ..."; now "- Film line
+  (USD) = delivered seconds x 2 takes x rate / 0.9, shown as a first-pass line
+  and a coverage ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/frameworks/price-ladder-and-cuts.md (page reading,
+  reading-4 part 4): said "stands, and two or three reduced variants, each with
+  its own sheet. 2. Name what each variant removes ..."; now "stands and, for a
+  30-piece content package, the 16-piece one with its own sheet. No custom
+  package is ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/frameworks/price-research.md (page reading, reading-4
+  part 4): said "> only the two social packages have told prices (4ro)."; now ">
+  every price is held until the owner sets it (5ca).". Rule: the missed kinds
+  and the lead rulings.
+- skills/costing-analyst/frameworks/price-rises.md (page reading, reading-4 part
+  4): said "package is re-estimated at renewal, a client asks why a price went
+  up, Map: 'What a rate change does'; ..."; now "package is re-estimated for a
+  new order, a client asks why a price went up, Map: 'What a rate change ...".
+  Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/frameworks/resolution-and-resizes.md (page reading,
+  reading-4 part 4): said "for in writing; the profile row says 'confirm with
+  the operator'. 0.133 an image on fal); the coverage ..."; now "of the client
+  in writing; the profile row says 'confirm with the operator', which is the
+  client's to do. ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/frameworks/reverse-costing-and-vat.md (page reading,
+  reading-4 part 4): said "1. If the brief looks too large, change the package
+  in this order, each step stated: a. Shorter films (a ..."; now "1. If the
+  brief looks too large, change only what we sell, each step stated: a. A
+  30-piece content package ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/frameworks/service-costs-2.md (page reading, reading-4
+  part 4): said "- Variant pictures: 40 variants x 4 tries = 160, Nano Banana 3
+  2K at 0.059 (see service costs, Method): ..."; now "- Variant pictures: 40
+  variants x 2 tries = 80, Nano Banana 3 2K at 0.059 (see service costs,
+  Method): USD ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/frameworks/service-costs.md (page reading, reading-4
+  part 4): said "- 8 hero pictures x 4 tries, Nano Banana 3 2K: USD 1.89 -
+  Monthly Claude with rework: Fable 115.97; mix ..."; now "- 8 hero pictures x 2
+  tries, Nano Banana 3 2K: USD 0.94 - Monthly Claude with rework: Fable 115.97;
+  mix ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/frameworks/service-run-counts.md (page reading,
+  reading-4 part 4): said "the concepts 0.540; build three, show two 0.946; test
+  sheet 0.411; - Claude total 6.277. Stills: 3 route ..."; now "the concepts
+  0.540; build the routes 0.946; test sheet 0.411; - The build run was counted
+  when it built ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/frameworks/terms-and-over-budget-offers.md (page
+  reading, reading-4 part 4): said "sets the amount; change the package (fewer
+  uses, fewer options, one language) and re-cost if it must fit."; now "sets the
+  amount; change only what we sell ([reverse costing](
+  reverse-costing-and-vat.md)) and re-cost if ...". Rule: the missed kinds and
+  the lead rulings.
+- skills/costing-analyst/frameworks/two-part-costing.md (page reading, reading-4
+  part 4): said "| Animation or motion graphics | 4 hero, 5 plates | 110 s,
+  2.4:1 | | Cinematic, generated characters | 5 ..."; now "| Animation or motion
+  graphics | 4 hero, 5 plates | 90 s, 2:1 | | Cinematic, generated characters |
+  5 ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/frameworks/variance-split.md (page reading, reading-4
+  part 4): said "- Both sides in USD (providers bill in dollars), then the AED
+  figure beside it at the sheet's rate. Never ..."; now "- Both sides in USD
+  (providers bill in dollars), with no dirham figure ...". Rule: the missed
+  kinds and the lead rulings.
+- skills/costing-analyst/frameworks/vendor-benchmarking.md (page reading,
+  reading-4 part 4): said "A benchmark proposes; the managing director decides a
+  switch, because a cheaper vendor may be a weaker ..."; now "A benchmark
+  proposes; a new paid tool, plan or vendor goes to the owner, and the managing
+  director settles ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/g3-index.md (page reading, reading-4 part 4): said "a
+  range, two variants and a term ladder."; now "a range and two variants.".
+  Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/library/g5/influencer-and-creator-fees.md (page
+  reading, reading-4 part 4): said "None here. The agent gets quotes from UAE
+  creators or their agents and records them. The structure to ask ..."; now
+  "None here. The client obtains quotes from UAE creators or their agents; the
+  agent records them. The ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/library/g5/music-licence-costing.md (page reading,
+  reading-4 part 4): said "None here for music. The agent gets UAE publisher,
+  label or 1. **Two-quote rule.** Ask sync and master ..."; now "None here for
+  music. The client obtains UAE publisher, label or 1. **Two-quote rule.** The
+  client gets ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/library/g5/ooh-press-net-from-card.md (page reading,
+  reading-4 part 4): said "- **Buy through the agency at card minus
+  commission**: fits a client without a media account; why not ..."; now "-
+  **Buy through the client's own media agency**: fits a client without a media
+  account; we buy none (4vi).". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/library/g5/print-runs-and-wastage.md (page reading,
+  reading-4 part 4): said "1. **Break rule.** Ask for three quantities (the
+  need, double, 3. **Overs rule.** Ask the tolerance in ..."; now "1. **Break
+  rule.** The client gets three quantities (need, double, 3. **Overs rule.** The
+  client gets the ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/library/g5/production-budget-structure.md (page
+  reading, reading-4 part 4): said "pack's own starting order [judgment]. The
+  agent gets UAE quotes from production houses and fills each line ..."; now
+  "pack's own starting order [judgment]. The client obtains UAE quotes from
+  production houses; the agent ...". Rule: the missed kinds and the lead
+  rulings.
+- skills/costing-analyst/library/g5/stock-and-font-licence-costing.md (page
+  reading, reading-4 part 4): said "count the measure: users, views, titles,
+  impressions. Ask for a quote scoped to that use [S6002]. Trap: a ..."; now
+  "count the measure: users, views, titles, impressions. The client asks for a
+  quote scoped to that use ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/library/g5/talent-usage-and-buyouts.md (page reading,
+  reading-4 part 4): said "proportion [judgment]. This pack gives no figure: the
+  agent gets UAE talent-agency quotes and records ..."; now "proportion
+  [judgment]. This pack gives no figure: the client obtains UAE talent-agency
+  quotes; the agent ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/library/g5/uae-crew-and-permit-rates.md (page reading,
+  reading-4 part 4): said "`[unverified]`. Rule: ask two production houses for
+  the same crew list and take the higher, as the ..."; now "`[unverified]`.
+  Rule: take the higher of three production-house quotes the client obtains for
+  the same ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/library/m5/example-clinic-range.md (page reading,
+  reading-4 part 4): said "Two 8-second films. Text runs 2 x 7.46 = USD 14.92
+  (token budgets). Generation: 8 s x 0.20 / 0.9 = USD ..."; now "Two 30-second
+  films. Text runs 2 x 7.46 = USD 14.92 (token budgets). Generation: 30 s x 2
+  takes x 0.20 / ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/library/m5/margin-bridge-and-dashboards.md (page
+  reading, reading-4 part 4): said "variance parts. All AED, with the USD in a
+  column beside. | Step | AED | 1. One basis first: USD and AED, ..."; now
+  "variance parts. All in USD. | Step | USD | 1. One basis first: USD, same
+  month, same client, shared - A ...". Rule: the missed kinds and the lead
+  rulings.
+- skills/costing-analyst/library/m5/model-craft-and-documents.md (page reading,
+  reading-4 part 4): said "4. Check cells at the foot: total equals the sum of
+  lines; AED equals USD x peg; each shows OK or a named ..."; now "4. Check
+  cells at the foot: total equals the sum of lines; each shows OK or a named
+  failure. in USD, ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/library/m5/month-forecast-and-margin-report.md (page
+  reading, reading-4 part 4): said "1. Put actuals on one basis: USD then AED,
+  same month and client,"; now "1. Put actuals on one basis: USD, same month and
+  client,". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/library/m5/quote-validity-and-new-orders.md (page
+  reading, reading-4 part 4): said "language, a re-shot film, a further revision
+  round."; now "language, a re-shot film.". Rule: the missed kinds and the lead
+  rulings.
+- skills/costing-analyst/playbooks/cost-a-multi-month-package.md (page reading,
+  reading-4 part 4): said "A client asks for a package over two or more periods
+  with a mix that changes from period to period: a ..."; now "A client plans two
+  or more periods with a mix that changes from period to period: a launch, a
+  campaign, a ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/playbooks/cost-the-post-mix.md (page reading, reading-4
+  part 4): said "- Picture about 4.55; carousel about 4.93; 20-second film about
+  12.52 (1080p Happy Wan is 4.44 of it). ..."; now "- Picture about 4.56;
+  carousel about 4.97; 30-second film about 21.99 (two takes and the movement
+  test; ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/playbooks/estimate-a-package.md (page reading,
+  reading-4 part 4): said "7. Total and convert
+  ([formula](../frameworks/method-and-formula.md)), then, for one of the two
+  social ..."; now "7. Total ([formula](../frameworks/method-and-formula.md));
+  state no price figure and work no margin ...". Rule: the missed kinds and the
+  lead rulings.
+- skills/costing-analyst/playbooks/estimate-from-an-inquiry.md (page reading,
+  reading-4 part 4): said "5. Price: none yet. Only the two social packages have
+  a told price ([price ..."; now "5. Price: held; the app shows it before
+  payment (5ca, [price rule](../frameworks/price-rule.md)). Done ...". Rule: the
+  missed kinds and the lead rulings.
+- skills/costing-analyst/playbooks/fit-a-package-to-a-budget.md (page reading,
+  reading-4 part 4): said "out) and set the ceiling. Done when it is on the page
+  in AED and USD. 4. If no: apply changes in the ..."; now "out) and set the
+  ceiling. Done when it is on the page as the client wrote it. 4. If no: apply
+  the changes ...". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/playbooks/monthly-variance-check.md (page reading,
+  reading-4 part 4): said "run log and provider bills, in USD, shared lines at
+  their share, AED beside it at the sheet's rate. Done ..."; now "run log and
+  provider bills, in USD, shared lines at their share. Done when each sheet line
+  has an actual.". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/playbooks/run-a-price-study.md (page reading, reading-4
+  part 4): said "> only the two social packages have told prices (4ro).
+  attached; every price named is a told package price;"; now "> every price is
+  held until the owner sets it (5ca). attached; no price figure is named
+  (5ca);". Rule: the missed kinds and the lead rulings.
+- skills/costing-analyst/uae.md (page reading, reading-4 part 4): said
+  "[unverified]. A single-language package costs less; the told price of a
+  social package does not move."; now "[unverified]. A single-language package
+  costs less to make; no price moves with it (the owner's to set).". Rule: the
+  missed kinds and the lead rulings.

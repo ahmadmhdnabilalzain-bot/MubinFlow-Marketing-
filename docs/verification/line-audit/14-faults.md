@@ -390,3 +390,9 @@ One line a fault: file, line after mending, said, now, why.
   label texture; now 2048 px. Rule no 4K.
 - skills/blender/city-sky-light-atmosphere.md (page reading, left-407 A): said
   stars drawn by noise; now generated night plate. Rule 5bc.
+
+- skills/blender/city-sky-light-atmosphere.md (page reading, reading-4 part 4):
+  said "[S40]. Stars are not part of the sky node; where the shot needs them use
+  a generated night plate, never ..."; now "A Blender sky is a render, a road we
+  use: it may show in frame, judged beside a studied example. Only web ...".
+  Rule: the missed kinds and the lead rulings.

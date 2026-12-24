@@ -102,7 +102,7 @@ skills/blender/city-flythrough-camera.md	167	4dbca0de965e	41914ab62acd	3	Plan a 
 skills/blender/city-materials-at-scale.md	181	6baad5188539	-	0	shares a few materials across towers, streets, glass and wet roads
 skills/blender/city-render-cost.md	183	a57c0ce8cc91	b4b94f84158e	6	Set Cycles for a city and price the flythrough run
 skills/blender/city-scatter-and-instancing.md	149	d2c984c06f0e	-	0	Instance repeats and watch memory before rendering a city
-skills/blender/city-sky-light-atmosphere.md	173	ad4cac197c4f	51d15bb9a0ab	1	lights city scenes with code-built sky, haze, fog and lit windows
+skills/blender/city-sky-light-atmosphere.md	173	51d15bb9a0ab	f598026e6456	2	lights city scenes with code-built sky, haze, fog and lit windows
 skills/blender/city-streets-blocks-terrain.md	169	2ce9dff9da0b	-	0	Lay out invented or mapped streets, terrain and water
 skills/blender/city-traffic-and-crowds.md	146	9c3af7991a3c	5c1dbe951cfa	1	Move cars and crowds cheaply along curves without simulation
 skills/blender/colour-ocio-aces.md	136	3ace3c436c62	-	0	Keep one colour pipeline and pick the view by content

@@ -427,3 +427,9 @@
 
 - evals/copywriter/rubric-ambition-first.md the sample claim followed a known
   company line; now our own words.
+
+- evals/costing-analyst/d7-questions.md (page reading, reading-4 part 4): said
+  "Expected: 5 x (2x3 + 2x2) = 50 s; /0.9 = 55.56; x 0.20 = USD 11.11. No
+  storyboard exists. Flat three takes ..."; now "Expected: 20 x 2 = 40 s; /0.9 =
+  44.44; x 0.20 = USD 8.89. No storyboard exists. How many takes a shot, and
+  ...". Rule: the missed kinds and the lead rulings.

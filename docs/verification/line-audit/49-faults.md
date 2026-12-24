@@ -483,3 +483,19 @@ One entry a fault. Line numbers are those before the mend.
 
 - `skills/generation-specialist/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+- skills/media-generation/SKILL.md (page reading, reading-4 part 4): said
+  "produces or changes media counts. A third attempt is your manager's decision,
+  then the managing ..."; now "produces or changes media counts. No seat may
+  allow a third attempt (4k); the engine request the engine ...". Rule: the
+  missed kinds and the lead rulings.
+- skills/media-generation/attempt-budget.md (page reading, reading-4 part 4):
+  said "engine refuses a third attempt. Only the managing director may allow
+  one, with the reason written down. ..."; now "engine refuses a third attempt,
+  and no seat may allow one (4k): at most two makes of a take. The agent ...".
+  Rule: the missed kinds and the lead rulings.
+- skills/media-generation/fallbacks.md (page reading, reading-4 part 4): said
+  "4. A third attempt is the managing director's decision only. The request goes
+  to your manager, who passes ..."; now "4. There is no third attempt: no seat
+  may allow one (4k). Report the sheet and the reason to your manager. ...".
+  Rule: the missed kinds and the lead rulings.

@@ -301,3 +301,111 @@ Line numbers are those of the text as read.
   client chose them (5bf).
 - skills/graphic-designer/tools.md the page gave GIF steps while saying we
   export none. code draws no symbol; it comes from a picture model (5be).
+
+- skills/graphic-designer/library/f1/tools-krita-gimp.md (page reading,
+  reading-4 part 4): said "- A cut-out from a hard-to-select subject (hair,
+  glass): paid tools or a generative cut-out lead; GIMP is ..."; now "- A
+  cut-out from a hard-to-select subject (hair, glass): a generative cut-out
+  leads (a paid tool needs the ...". Rule: the missed kinds and the lead
+  rulings.
+- skills/graphic-designer/library/j10/print-and-site-to-handoff.md (page
+  reading, reading-4 part 4): said "nothing there"; now "Signs and stands are
+  advice only: not a service we sell (4vi).". Rule: the missed kinds and the
+  lead rulings.
+- skills/graphic-designer/library/j10/print-vendor-and-proofs.md (page reading,
+  reading-4 part 4): said "proof type, who signs it. Ask the vendor to confirm
+  in writing. - Ask each vendor: which standard they ..."; now "proof type, who
+  signs it. The client sends it and collects the vendor's written confirmation.
+  - Through ...". Rule: the missed kinds and the lead rulings.
+- skills/graphic-designer/library/j10/seasonal-visual-codes.md (page reading,
+  reading-4 part 4): said "sweets, family gathering; greetings in Arabic and
+  English."; now "sweets, family gathering; greetings in the order's chosen
+  languages.". Rule: the missed kinds and the lead rulings.
+- skills/graphic-designer/library/j10/stand-design.md (page reading, reading-4
+  part 4): said "nothing there"; now "Advice only: not a service we sell
+  (4vi).". Rule: the missed kinds and the lead rulings.
+- skills/graphic-designer/library/j10/wayfinding.md (page reading, reading-4
+  part 4): said "get the code and the approval route on the day from the
+  landlord or authority and record the document. Not ..."; now "Advice only: not
+  a service we sell (4vi). ask the client to get the code and the approval route
+  on the day ...". Rule: the missed kinds and the lead rulings.
+- skills/graphic-designer/library/m7/uae-print-and-sign-market.md (page reading,
+  reading-4 part 4): said "ask the site owner which applies [unverified]."; now
+  "the client asks the site owner which applies [unverified].". Rule: the missed
+  kinds and the lead rulings.
+- skills/graphic-designer/playbooks/banners.md (page reading, reading-4 part 4):
+  said "8. Export: MP4 or HTML5, never GIF, JPG or PNG"; now "8. Export:
+  animated as MP4 or HTML5, never GIF; static as JPG or PNG,". Rule: the missed
+  kinds and the lead rulings.
+- skills/graphic-designer/playbooks/bilingual.md (page reading, reading-4 part
+  4): said "- Dialect: the Copywriter decides; if the copy is in a local Arabic
+  dialect, letterforms stay standard; no ..."; now "- Dialect: formal Arabic; a
+  dialect only when the client asks (4rh). Letterforms stay standard; no ...".
+  Rule: the missed kinds and the lead rulings.
+- skills/graphic-designer/playbooks/incident-response.md (page reading,
+  reading-4 part 4): said "(Social Media, PPC, Web Developer, the screen
+  operator) puts them out."; now "(Social Media, PPC, the screen operator) puts
+  them out. On a client's website the client swaps the file; ...". Rule: the
+  missed kinds and the lead rulings.
+- skills/graphic-designer/playbooks/prepare-print-files.md (page reading,
+  reading-4 part 4): said "layer; ask the foil house for line, gap and type
+  minimums (Arabic included) and thicken or deboss anything ..."; now "layer;
+  ask the foil house, through the client, for line, gap and type minimums
+  (Arabic included) and ...". Rule: the missed kinds and the lead rulings.
+- skills/graphic-designer/playbooks/present-and-defend-design.md (page reading,
+  reading-4 part 4): said "- 'I can test both. It costs two days and the answer
+  is in the data.' Phrase: 'Both versions can run side ..."; now "- 'I can test
+  both. It takes at least 14 days and the answer is in the data.' Phrase: 'Both
+  versions can ...". Rule: the missed kinds and the lead rulings.
+- skills/graphic-designer/playbooks/press-and-screen-on-site.md (page reading,
+  reading-4 part 4): said "nothing there"; now "Outdoor and venue-screen adverts
+  are advice only: not a service we sell (4vi). An outdoor size is drawn ...".
+  Rule: the missed kinds and the lead rulings.
+- skills/graphic-designer/playbooks/release-unsigned-work.md (page reading,
+  reading-4 part 4): said "writing before the absence counts; none named means
+  the Account Manager asks the Managing Director for a ..."; now "writing before
+  the absence counts; none named means the work waits and the Account Manager
+  tells the ...". Rule: the missed kinds and the lead rulings.
+- skills/graphic-designer/playbooks/template-system.md (page reading, reading-4
+  part 4): said "9. Train: hand over with a worked example. Review the first
+  three assets made by others. 10. Measure and ..."; now "9. Hand over with a
+  worked example. Advice to the client, in the guide (we do not train or watch
+  after ...". Rule: the missed kinds and the lead rulings.
+- skills/graphic-designer/playbooks/usability-check.md (page reading, reading-4
+  part 4): said "4. Report in the deliverable: method, number and kind of
+  visitors (models, say so), findings, changes, ..."; now "4. Keep method,
+  number and kind of visitors (models, say so) in the internal record. The
+  deliverable gives ...". Rule: the missed kinds and the lead rulings.
+- skills/graphic-designer/uae.md (page reading, reading-4 part 4): said "7.
+  Dialect: local Arabic in copy is the Copywriter's call; design respects the
+  letters as written and ..."; now "7. Dialect: formal Arabic; a dialect only
+  when the client asks (4rh). Design respects the letters as ...". Rule: the
+  missed kinds and the lead rulings.
+- skills/industry-playbooks/beauty-spa-fitness.md (page reading, reading-4 part
+  4): said "- Angles: the transformation process in 15 seconds; the stylist or
+  cent; add a call the evening before."; now "- Angles: the transformation
+  process; the stylist or cent; the client's desk calls the evening before.".
+  Rule: the missed kinds and the lead rulings.
+- skills/industry-playbooks/education-training.md (page reading, reading-4 part
+  4): said "2. Weeks 3 to 8: run search plus two tour offers; call every lead
+  within a day."; now "2. Weeks 3 to 8: run search plus two tour offers; the
+  client's admissions desk calls every lead within a day.". Rule: the missed
+  kinds and the lead rulings.
+- skills/industry-playbooks/events-entertainment.md (page reading, reading-4
+  part 4): said "ask DET in writing for the current Ramadan categories before
+  any announcement. Abu Dhabi: not found; ask ..."; now "the organiser asks DET
+  in writing for the current Ramadan categories before any announcement. Abu
+  Dhabi: ...". Rule: the missed kinds and the lead rulings.
+- skills/industry-playbooks/financial-services.md (page reading, reading-4 part
+  4): said "3. Weeks 9 to 12: build lifecycle messages to raise activation;
+  report cost per funded account."; now "3. Weeks 9 to 12: the client's own
+  lifecycle messages raise activation; report cost per funded account.". Rule:
+  the missed kinds and the lead rulings.
+- skills/industry-playbooks/food-and-delivery.md (page reading, reading-4 part
+  4): said "- Angles: one signature dish filmed in under 15 seconds; the
+  kitchen"; now "- Angles: one signature dish in a 30 to 60 second reel; the
+  kitchen - Starting points only: each piece ...". Rule: the missed kinds and
+  the lead rulings.
+- skills/industry-playbooks/government.md (page reading, reading-4 part 4): said
+  "lean on SMS and the site."; now "lean on the site; SMS is the entity's own
+  send (advice only).". Rule: the missed kinds and the lead rulings.

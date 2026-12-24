@@ -174,3 +174,81 @@
 - skills/marketing-strategist/playbooks/review-refresh.md
 - skills/marketing-strategist/playbooks/roadmap-90d.md
 - skills/marketing-strategist/playbooks/situation-analysis.md
+
+- skills/marketing-strategist/frameworks/test-and-learn.md (page reading,
+  reading-4 part 4): said "inconclusive and retest with email traffic."; now
+  "inconclusive and retest with more paid traffic.". Rule: the missed kinds and
+  the lead rulings.
+- skills/marketing-strategist/library/g9/distinctive-assets.md (page reading,
+  reading-4 part 4): said "2. Ask a sample of category buyers (not customers
+  only) a cued question: 'Which brand does this belong ..."; now "2. The client
+  asks a sample of category buyers (not customers only) a cued question we
+  write: 'Which brand ...". Rule: the missed kinds and the lead rulings.
+- skills/marketing-strategist/library/g9/mmm-scoping.md (page reading, reading-4
+  part 4): said "A scoping note: question, data audit with gaps, method, cost in
+  days, decision it would change, and the go ..."; now "A scoping note:
+  question, data audit with gaps, method, cost of data and tools, decision it
+  would change, ...". Rule: the missed kinds and the lead rulings.
+- skills/marketing-strategist/library/l3/pr-and-comms.md (page reading,
+  reading-4 part 4): said "the agency contacts no journalist without the
+  client's release."; now "the agency contacts no journalist.". Rule: the missed
+  kinds and the lead rulings.
+- skills/marketing-strategist/library/l3/regulated-sector-routine.md (page
+  reading, reading-4 part 4): said "in 15 working days [S9200]; ask each
+  regulator for its own clock and put the days into the roadmap before ..."; now
+  "in 15 working days [S9200]; the client asks each regulator for its own clock,
+  we read its public pages, ...". Rule: the missed kinds and the lead rulings.
+- skills/marketing-strategist/library/m14/ai-use-in-strategy-outputs.md (page
+  reading, reading-4 part 4): said "1. **Provenance**: each output states what
+  was drafted by a model, what came from a source, and what was ..."; now "1.
+  **Provenance**: an internal record notes what a model drafted, what came from
+  a source and what was ...". Rule: the missed kinds and the lead rulings.
+- skills/marketing-strategist/playbooks/coaching-note.md (page reading,
+  reading-4 part 4): said "# Playbook: a coaching note for the Account Manager
+  The agent coaches no one: it has no team, and the ..."; now "# Playbook: a
+  coaching note for a client's team lead Advice only: not a service we sell. The
+  agent coaches ...". Rule: the missed kinds and the lead rulings.
+- skills/marketing-strategist/playbooks/competitor-analysis.md (page reading,
+  reading-4 part 4): said "**For a client whose work is social media** the set
+  is the top five UAE rivals in the same line of ..."; now "**For a client whose
+  work is social media or ads** the set is the top five rivals in the client's
+  city, ...". Rule: the missed kinds and the lead rulings.
+- skills/marketing-strategist/playbooks/competitor-watch.md (page reading,
+  reading-4 part 4): said "- Library check weekly: fits a rival that advertises
+  on Meta; a ready"; now "- Library check monthly: fits a rival that advertises
+  on Meta; a ready". Rule: the missed kinds and the lead rulings.
+- skills/marketing-strategist/playbooks/launch-with-uncertain-date.md (page
+  reading, reading-4 part 4): said "five say so, and widen the range [judgment].
+  Ask two people who do not gain from the date to write their ..."; now "five
+  say so, and widen the range [judgment]. The client asks two of its people who
+  gain nothing from the ...". Rule: the missed kinds and the lead rulings.
+- skills/marketing-strategist/playbooks/naming.md (page reading, reading-4 part
+  4): said "3. **Generate** 40 or more candidates across types, a model may
+  help; keep Arabic-first, English-first and ..."; now "3. **Advise on the long
+  list.** The client or its namer writes 40 or more candidates across types, in
+  ...". Rule: the missed kinds and the lead rulings.
+- skills/marketing-strategist/playbooks/positioning-messaging.md (page reading,
+  reading-4 part 4): said "small paid test, a poll or five-second tests. Pick on
+  the lead metric customers trade off; test the ..."; now "small paid test; the
+  client runs any poll or five-second test. Pick on the lead metric customers
+  trade ...". Rule: the missed kinds and the lead rulings.
+- skills/marketing-strategist/playbooks/product-concept.md (page reading,
+  reading-4 part 4): said "5. **Live test** the best two or three: pre-order
+  page, waiting list, a priced message test. Done when ..."; now "5. **Live
+  test** the best two or three: pre-order page or waiting list; any priced
+  message is the client's ...". Rule: the missed kinds and the lead rulings.
+- skills/marketing-strategist/playbooks/roadmap-90d.md (page reading, reading-4
+  part 4): said "history. [judgment] Lodge every regulator or client approval
+  request in the first week, in parallel with ..."; now "history. [judgment]
+  Prepare each regulator or client approval request, with the claims register,
+  for the ...". Rule: the missed kinds and the lead rulings.
+- skills/marketing-strategist/playbooks/situation-analysis.md (page reading,
+  reading-4 part 4): said "1. Run a small costed reach test: a stated spend over
+  a stated number of days, and the unique people it ..."; now "1. Use a reach
+  test the client has already run: its spend, days and unique people reached
+  (the platform's ...". Rule: the missed kinds and the lead rulings.
+- skills/marketing-strategist/tools.md (page reading, reading-4 part 4): said "-
+  **Survey tools** (form and panel tools): use for n of 200 or more and for
+  closed questions; note panel ..."; now "- **Survey tools** (form and panel
+  tools), advice only: the client runs any survey; we field none. Fit for ...".
+  Rule: the missed kinds and the lead rulings.

@@ -294,3 +294,33 @@ Line numbers are those of the text as read.
   no strategy.
 - skills/logo-designer/playbooks/release-before-signature.md languages only as
   the client chose them (5bf).
+
+- skills/industry-playbooks/healthcare-aesthetics.md (page reading, reading-4
+  part 4): said "reviews, recall of past patients and content approvals
+  [judgment]. English tracks, CRM with recall flows. ..."; now "- Starting
+  points only: each piece names whom it is for, what it must change and its
+  scenario from this ...". Rule: the missed kinds and the lead rulings.
+- skills/industry-playbooks/home-services.md (page reading, reading-4 part 4):
+  said "contract renewals by SMS or WhatsApp. review drive, contract campaign to
+  past customers, dayparting. At ..."; now "contract renewals by the client's
+  own SMS or WhatsApp. - Starting points only: each piece names whom it is ...".
+  Rule: the missed kinds and the lead rulings.
+- skills/industry-playbooks/hospitality-tourism.md (page reading, reading-4 part
+  4): said "nothing there"; now "- Starting points only: each piece names whom
+  it is for, what it must change and its scenario from this ...". Rule: the
+  missed kinds and the lead rulings.
+- skills/industry-playbooks/luxury.md (page reading, reading-4 part 4): said
+  "`frameworks/sector-luxury.md`; social-media-manager for creators;
+  crm-email-specialist for lists and ..."; now "`frameworks/sector-luxury.md`;
+  creators, lists and WhatsApp are the client's own work, with no hand-off;
+  ...". Rule: the missed kinds and the lead rulings.
+- skills/industry-playbooks/retail-and-online-stores.md (page reading, reading-4
+  part 4): said "email for the reorder window [judgment]. 1. Weeks 1 to 2:
+  tracking and feed audit; confirm ..."; now "- Starting points only: each piece
+  names whom it is for, what it must change and its scenario from this ...".
+  Rule: the missed kinds and the lead rulings.
+- skills/industry-playbooks/sector-benchmarks.md (page reading, reading-4 part
+  4): said "quote them; convert with the current rate rather than a remembered
+  one. exact. Quote them as 'one agency's ..."; now "use them; convert with the
+  current rate rather than a remembered one. exact. Label them 'one agency's UAE
+  ...". Rule: the missed kinds and the lead rulings.

@@ -4,8 +4,8 @@ skills/web-library/open-3d-threejs-2.md	260	ead355897388	-	0	studies colour grad
 skills/web-library/open-3d-threejs-3.md	262	b97bb7a5f333	-	0	offers material, lighting, loading and multi-view examples for models
 skills/web-library/open-3d-threejs-4.md	159	c444c82edc31	-	0	offers batching, picking, cutaway and GPU simulation examples as study
 skills/web-library/open-3d-threejs.md	267	08de835383b2	-	0	offers glass, variants, compression, instancing and post-effect examples
-skills/web-library/open-3d-transitions-2.md	69	3a6e5ac8cecc	-	0	Pick further open image and scene transition effects with licences
-skills/web-library/open-3d-transitions.md	281	887ab5bbc8ed	-	0	offers page transition ideas rebuilt with Motion, not GSAP
+skills/web-library/open-3d-transitions-2.md	69	3a6e5ac8cecc	0acd00991bae	2	Pick further open image and scene transition effects with licences
+skills/web-library/open-3d-transitions.md	281	887ab5bbc8ed	da5d638a0488	2	offers page transition ideas rebuilt with Motion, not GSAP
 skills/web-library/open-motion-grid.md	198	2bbf1fc99d8d	-	0	Build animated grid and gallery layouts from open demos
 skills/web-library/open-motion-hover.md	170	6b21a13e96a8	-	0	Design hover effects for links, images and cards openly
 skills/web-library/open-motion-libraries.md	93	a02ba76e4952	6ff225516487	1	Explains how Motion scroll, stagger and Open Props really work
@@ -20,7 +20,7 @@ skills/web-library/peachweb-product.md	82	1d199cab3807	-	0	Study product and ret
 skills/web-library/peachweb-story.md	50	88eeb92fd57a	b5d76764b7f1	1	Study storytelling 3D sites for museum, mission and history journeys
 skills/web-library/peachweb-tech.md	28	d0f892563a4f	b290b6d7b6db	2	Study AI and fintech 3D landing pages for stage technique
 skills/web-library/sources.md	121	ed2393ad8300	-	0	Check where the web library entries came from and their licences
-skills/web-library/webflow-effects.md	252	674100a3fbc5	4a52982d8293	4	Pick single interaction effects with phone and Arabic forms
+skills/web-library/webflow-effects.md	258	628bbdfe77c8	372127c7132d	1	Pick single interaction effects with phone and Arabic forms
 skills/web-library/webflow-product.md	164	b91d2976551e	-	0	Study product and fintech landing pages for scroll and video craft
 skills/web-library/webflow-story.md	92	2050897d2f34	-	0	Study editorial and timeline story pages for long-form layouts
 skills/web-library/webflow-studio.md	202	b79ebd039f31	-	2	Study studio and portfolio sites for work lists and menus

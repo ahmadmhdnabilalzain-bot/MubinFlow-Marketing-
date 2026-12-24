@@ -17,9 +17,9 @@ skills/client-onboarding/templates/onboarding-pack.md	85	87ce50dc1e2c	-	0	Shapes
 skills/client-onboarding/tools.md	92	0a9df5f9e772	9c968386513d	1	Says how onboarding uses forms, drives, dashboards, messaging
 skills/client-onboarding/uae.md	194	7b79268ab3a4	95194bed3fac	1	Gives UAE intake rules: licence, language, permits, money
 skills/colourist/checklists/pre-handoff.md	57	3bc5746e94b5	-	0	Makes the colourist check file, tags and records before hand-off.
-skills/colourist/checklists/review-check.md	33	b0e32fb71bde	-	0	Makes a reviewer pass or fail a grade on listed evidence.
-skills/colourist/examples/grade-pass-rimal.md	94	b2ce8c023964	2a79ddc986b1	1	Shows a full grade pass for a fictional coffee film.
-skills/colourist/examples/grade-pass-sahaab.md	81	e0cd22f1d2da	-	0	Shows a clinic grade pass with no treatment claims.
+skills/colourist/checklists/review-check.md	33	b0e32fb71bde	a5a2537d937a	2	Makes a reviewer pass or fail a grade on listed evidence.
+skills/colourist/examples/grade-pass-rimal.md	94	2a79ddc986b1	1446893ff53e	1	Shows a full grade pass for a fictional coffee film.
+skills/colourist/examples/grade-pass-sahaab.md	81	e0cd22f1d2da	14c5be3950d7	1	Shows a clinic grade pass with no treatment claims.
 skills/colourist/frameworks/arabic-and-bilingual.md	159	80fffea5a9a6	3de7d7a18243	1	Keeps Arabic titles and lamps readable through grade and encode.
 skills/colourist/frameworks/cdl-and-lut-discipline.md	110	ee9b1210f05f	-	0	Decides when a CDL or a LUT carries a grade.
 skills/colourist/frameworks/cinema-and-hdr-finishing.md	106	11e492d85974	a66055174cb8	1	Sets what cinema and HDR finishing need and who owns it.
@@ -28,7 +28,7 @@ skills/colourist/frameworks/generated-footage-faults.md	102	23668d901e25	-	0	Lis
 skills/colourist/frameworks/hdr-and-wide-gamut.md	179	d6fb9098fe35	dcf8755754f4	1	Decides whether HDR is promised and how it is proved.
 skills/colourist/frameworks/hdr-reference-levels.md	163	c2eb203a7adc	-	0	Gives HDR code and nit levels for reference white.
 skills/colourist/frameworks/looks-by-sector.md	136	3697583b4c8b	-	0	Gives a starting look per business sector, proved on footage.
-skills/colourist/frameworks/masters-and-spec.md	115	4001d4fab680	cd8b68215836	1	Sets master and delivery specs with sizes, rates and tags.
+skills/colourist/frameworks/masters-and-spec.md	115	cd8b68215836	e3d1dbc1c146	2	Sets master and delivery specs with sizes, rates and tags.
 skills/colourist/frameworks/measures-and-tolerances.md	152	fa1e05acb7c0	-	0	Gives the tolerances a shot must pass before hand-off.
 skills/colourist/frameworks/photosensitivity-flash-tests.md	127	69a18806806d	47a5604c61f9	1	Runs the flash test a film must pass before release.
 skills/colourist/frameworks/platform-re-encoding.md	145	cd20b02380f3	-	0	Tells what platforms do to a file after upload.
@@ -56,7 +56,7 @@ skills/colourist/library/h3/pipeline-for-a-source.md	105	89ad6749d6e4	-	0	Choose
 skills/colourist/library/h3/relight-and-primaries.md	124	9691c0cb6c40	-	0	Predicts lift, gamma, gain, contrast and relight moves.
 skills/colourist/library/h3/resolve-colour-management.md	131	ec889228d00e	-	0	Explains Resolve colour management modes and presets.
 skills/colourist/library/h3/rimal-phone-launch-pipeline.md	84	f2311c1b87a5	-	0	Shows mixed phone, camera and render sources graded together.
-skills/colourist/library/h3/sahaab-hdr-or-sdr-decision.md	100	c08914d56742	-	0	Shows choosing SDR and a tone map for a clinic film.
+skills/colourist/library/h3/sahaab-hdr-or-sdr-decision.md	100	c08914d56742	e0573328e321	1	Shows choosing SDR and a tone map for a clinic film.
 skills/colourist/library/h3/tonemap-operators.md	122	f9a3589eb740	-	0	Compares HDR to SDR tone map operators on numbers.
 skills/colourist/library/h3/video-metadata-messages.md	120	8a3d40c7d0ff	-	0	Records AI usage and signing messages a video can carry.
 skills/colourist/library/m8/alternatives-rejected.md	88	a9d5ab6d5888	-	0	Records rejected looks and routes with evidence.
@@ -71,7 +71,7 @@ skills/colourist/library/m8/open-colour-tools-stills.md	84	436cc301db8b	-	0	Uses
 skills/colourist/library/m8/playbook-grade-handoff-and-qc.md	95	8709a8982046	-	0	Runs a measured grade hand-off with a quality gate.
 skills/colourist/library/m8/probes-and-profiling.md	109	124b90c1dd02	-	0	States what is unknown when no screen probe exists.
 skills/colourist/library/m8/resolve-node-tree.md	130	b1aa9e6127d2	-	0	Specifies Resolve node trees, mixers and grade levels.
-skills/colourist/library/m8/resolve-studio-colour-tools.md	112	65e5373965ed	-	0	Marks Studio-only tools as needing the owner, with alternatives.
+skills/colourist/library/m8/resolve-studio-colour-tools.md	112	65e5373965ed	3de015898f31	2	Marks Studio-only tools as needing the owner, with alternatives.
 skills/colourist/SKILL.md	250	beae8f87e31a	-	0	Sets how the colourist grades and routes each task.
 skills/colourist/playbooks/brand-across-media.md	107	4e778a9cc4bb	-	0	Carries one brand look to stills and web by number.
 skills/colourist/playbooks/brief-the-shooter.md	110	56109758aca4	5c63d1b66fbe	1	Briefs a client's own filming so the grade starts clean.
@@ -89,8 +89,8 @@ skills/colourist/playbooks/match-shots.md	164	776ece2d2076	-	0	Matches shots to 
 skills/colourist/playbooks/prove-consistency.md	133	0df5d0281770	-	0	Proves shots belong together with sheets and tables.
 skills/colourist/playbooks/resolve-node-finishing.md	158	c96afba2bdec	-	0	Specifies the Resolve node tree when a host passes it.
 skills/colourist/playbooks/rework-after-refusal.md	77	b0f1b06b1487	-	0	Answers each refusal point with a measure or reason.
-skills/colourist/playbooks/secondary-grading.md	173	e00d31903566	-	0	Isolates one area with windows, keys and tracking.
-skills/colourist/playbooks/skin-and-dress.md	190	86da681e626a	-	0	Keeps skin and dress true within bands.
+skills/colourist/playbooks/secondary-grading.md	173	e00d31903566	215640e7122e	2	Isolates one area with windows, keys and tracking.
+skills/colourist/playbooks/skin-and-dress.md	190	86da681e626a	6b0089734aa6	2	Keeps skin and dress true within bands.
 skills/colourist/playbooks/variants-and-same-day.md	210	4b6fe33bd1be	fb449337876f	1	Carries one grade across ratios and fast jobs.
 skills/colourist/playbooks/version-and-hand-off.md	87	a8b7f0208e8a	-	0	Versions grade files and hands them on.
 skills/colourist/sources.md	993	147226bf7021	f91a7da9a4c3	1	Lists the sources behind the colourist figures.

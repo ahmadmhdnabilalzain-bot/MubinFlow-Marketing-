@@ -271,3 +271,43 @@
 
 - skills/colourist/playbooks/grade-generated-footage.md (page reading, left-407
   A): said refused shots go to a person; now back to generation. Rule 4er.
+
+- skills/colourist/checklists/review-check.md (page reading, reading-4 part 4):
+  said "- [ ] Faces on a phone at half and full brightness: on the skin line,
+  not grey, not orange. - [ ] A window ..."; now "- [ ] Faces on the phone-class
+  emulation at half and full brightness: on the skin line, not grey, not ...".
+  Rule: the missed kinds and the lead rulings.
+- skills/colourist/examples/grade-pass-rimal.md (page reading, reading-4 part
+  4): said "radius; no sharpening. Phone check at half and full brightness
+  passed; ashy highlight at full brightness ..."; now "radius; no sharpening.
+  Phone-class emulation at half and full brightness passed (no real screen
+  measured); ...". Rule: the missed kinds and the lead rulings.
+- skills/colourist/examples/grade-pass-sahaab.md (page reading, reading-4 part
+  4): said "three tags; phone check at half and full brightness passed on all
+  faces."; now "three tags; phone-class emulation at half and full brightness
+  passed on all faces (no real screen measured).". Rule: the missed kinds and
+  the lead rulings.
+- skills/colourist/frameworks/masters-and-spec.md (page reading, reading-4 part
+  4): said "- Cinema: a DCP is a Studio output in Resolve [S23]; its own render
+  48 cd/m2; probed to the spec supplied; ..."; now "- Cinema (advice only, not a
+  service we sell): a DCP is a Studio output in Resolve [S23]; its own render
+  ...". Rule: the missed kinds and the lead rulings.
+- skills/colourist/library/h3/sahaab-hdr-or-sdr-decision.md (page reading,
+  reading-4 part 4): said "A 20-second film of the clinic's reception and a
+  doctor speaking, shot"; now "A 30-second film of the clinic's reception and a
+  doctor speaking, shot". Rule: the missed kinds and the lead rulings.
+- skills/colourist/library/m8/resolve-studio-colour-tools.md (page reading,
+  reading-4 part 4): said "on a moving person; say so and offer the cost.
+  reduction unless the client pays for the licence."; now "on a moving person;
+  say so: a licence needs the owner. reduction unless the owner has bought the
+  licence.". Rule: the missed kinds and the lead rulings.
+- skills/colourist/playbooks/secondary-grading.md (page reading, reading-4 part
+  4): said "4. If Resolve is not passed: send the area as a separate pass to the
+  person who holds it, with the shot, ..."; now "4. If Resolve is not passed:
+  retake or regenerate the shot, or refuse the local grade, naming the shot,
+  ...". Rule: the missed kinds and the lead rulings.
+- skills/colourist/playbooks/skin-and-dress.md (page reading, reading-4 part 4):
+  said "7. Check on a phone at two brightnesses. Done when faces read in both.
+  correction; cloth detail kept; ..."; now "7. Check on the phone-class
+  emulation at two brightnesses. Done when faces read in both. correction; cloth
+  ...". Rule: the missed kinds and the lead rulings.

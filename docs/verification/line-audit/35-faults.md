@@ -453,3 +453,71 @@
 - skills/platform-specs/ads/meta-advantage-creative.md
   (page reading, reading-4, second read): said some generated variants allowed;
   now all off.
+
+- skills/performance-lead/examples/rimal-budget-allocation.md (page reading,
+  reading-4 part 4): said "- Seasonal lift: 25 per cent for the days of this
+  month that fall in 3,250 (AED 1,750 of reserve and AED ..."; now "- Seasonal
+  lift: under 20 per cent, for the days of this month that fall in 2,600 (AED
+  1,750 of reserve ...". Rule: the missed kinds and the lead rulings.
+- skills/performance-lead/frameworks/allocation-and-pacing.md (page reading,
+  reading-4 part 4): said "client the unspent AED 700 to 2,300 is returned to
+  the reserve."; now "account manager the unspent AED 700 to 2,300 is returned
+  to the reserve.". Rule: the missed kinds and the lead rulings.
+- skills/performance-lead/frameworks/rejected-practices.md (page reading,
+  reading-4 part 4): said "so treat it as required now. Ask each creator for the
+  permit number before a paid post, and for the label; ..."; now "so treat it as
+  required now. Advice only: the client asks its creator for the permit number
+  before a paid ...". Rule: the missed kinds and the lead rulings.
+- skills/performance-lead/frameworks/seasonality-auction.md (page reading,
+  reading-4 part 4): said "lift budget by 25 per cent for the ten days before
+  Eid, then step back"; now "lift budget by 20 per cent for the ten days before
+  Eid, then step back". Rule: the missed kinds and the lead rulings.
+- skills/performance-lead/library/g1/attribution-windows-consent.md (page
+  reading, reading-4 part 4): said "- A client with no banner and heavy iOS
+  traffic: server events first, banner second, since measurement ..."; now "- A
+  client with no banner and heavy iOS traffic: banner and opt-in first, then
+  server events for those who ...". Rule: the missed kinds and the lead rulings.
+- skills/performance-lead/library/l1/linkedin-tiktok-in-depth.md (page reading,
+  reading-4 part 4): said "upload floor, and below the 300-member match floor.
+  Pad with the full CRM list, not with look-alike names. ..."; now "upload
+  floor, and below the 300-member match floor. Pad with the full list of
+  contacts with consent on ...". Rule: the missed kinds and the lead rulings.
+- skills/performance-lead/library/m14/experiments-at-scale.md (page reading,
+  reading-4 part 4): said "- 12 creative variants, one audience, a week. Fits: a
+  screen with"; now "- 12 creative variants, one audience, 14 days or more.
+  Fits: a screen with". Rule: the missed kinds and the lead rulings.
+- skills/performance-lead/library/m14/playbook-mmm-engagement.md (page reading,
+  reading-4 part 4): said "3. Fit two ways: a Robyn run and a Meridian run (or
+  one tool and a simple regression with the same ..."; now "3. Ask the client's
+  analyst for two fits: a Robyn run and a Meridian run (or one tool and a simple
+  ...". Rule: the missed kinds and the lead rulings.
+- skills/performance-lead/library/m14/team-and-commercial.md (page reading,
+  reading-4 part 4): said "arrives, tell the client in writing and pass it on to
+  the client. A client's fee that rewards spend while ..."; now "arrives, tell
+  the client in writing and hand the money question to the owner. A client's fee
+  that rewards ...". Rule: the missed kinds and the lead rulings.
+- skills/performance-lead/playbooks/launch-funnel-cost-per-sale.md (page
+  reading, reading-4 part 4): said "'guaranteed leads' is refused as leads:
+  accept qualified visits booked, at a stated price, or decline. ..."; now
+  "'guaranteed leads' is refused: we take no pay-per-result deal and state no
+  price; a vendor's pay-per-visit ...". Rule: the missed kinds and the lead
+  rulings.
+- skills/performance-lead/playbooks/launch-readiness-gate.md (page reading,
+  reading-4 part 4): said "Test a real call, a WhatsApp click and a form
+  submission and see each in the platform within the expected ..."; now "The
+  client's own person places a test call, WhatsApp click and form submission and
+  sends the evidence; see ...". Rule: the missed kinds and the lead rulings.
+- skills/performance-lead/playbooks/peak-season-plan.md (page reading, reading-4
+  part 4): said "and shopping budgets 25 per cent (those two lines are AED
+  13,000 of the AED 35,000 base: a lift of AED ..."; now "and shopping budgets
+  by AED 2,600 in all (under the 20 per cent step; funded by the AED 1,750
+  reserve and ...". Rule: the missed kinds and the lead rulings.
+- skills/performance-lead/playbooks/scale-decision.md (page reading, reading-4
+  part 4): said "follow-up and WhatsApp desk can serve it."; now "follow-up and
+  WhatsApp desk can serve it, and only a language the order chose.". Rule: the
+  missed kinds and the lead rulings.
+- skills/performance-lead/playbooks/underperformance-diagnosis.md (page reading,
+  reading-4 part 4): said "with the offer the audience sees; ask sales what
+  objections arise in calls and WhatsApp. If objections are ..."; now "with the
+  offer the audience sees; read the objections in the lead log, and send any gap
+  to the Account ...". Rule: the missed kinds and the lead rulings.

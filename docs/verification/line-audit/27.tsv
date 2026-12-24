@@ -11,9 +11,9 @@ skills/film-producer/sources.md	583	dcf0694b256f	c6d9c548a471	0	Holds the dated 
 skills/film-producer/templates/production-plan.md	140	0b11b3cccc16	dbff45da5c91	1	Gives the production plan its fixed fields and tables.
 skills/film-producer/tools.md	172	28dae05ced50	7fe696cd4ba8	2	Say what each tool can do for a shot row.
 skills/film-producer/uae.md	139	463cff9cd418	-	0	Apply UAE scope, permits, calendar, language and light to plans.
-skills/gemini/SKILL.md	95	af311e3362ad	-	0	Sets what Gemini is for: describing finished films only.
+skills/gemini/SKILL.md	95	af311e3362ad	68d5934f78eb	2	Sets what Gemini is for: describing finished films only.
 skills/gemini/boundaries.md	25	3211261e316d	-	0	Lists what never goes to Gemini and where it goes.
-skills/gemini/errors-and-recovery.md	111	f8b8dc218735	f49d0730a23e	1	Say which errors to retry, change or stop on.
+skills/gemini/errors-and-recovery.md	111	f49d0730a23e	3c4eca7e7613	4	Say which errors to retry, change or stop on.
 skills/gemini/figures-in-code.md	31	2d958c595e32	-	0	Split figures measured by code from the note's descriptions.
 skills/gemini/files-api.md	63	740c8619c0cc	-	0	Upload, poll, reference and delete films in Google's store.
 skills/gemini/interactions-api.md	109	5706dd5b4156	f31ae468b7d9	1	Shape requests, read answers, handle background runs and storage.
@@ -22,10 +22,10 @@ skills/gemini/note-recipe.md	45	a09bd4a5c876	1114ba194274	2	Say what a film note
 skills/gemini/platform-map.md	83	cddd25db3d4a	e0b64f0705f2	1	Pick and pin a model string that still exists.
 skills/gemini/reference-notes.md	27	4c876637f3cf	-	0	Decide when a note is made, stored and reused.
 skills/gemini/sources.md	384	6efa5881b069	-	0	Holds the dated Google pages behind the pack.
-skills/gemini/synthid.md	114	895a4c595784	9846c426e844	1	Explain what the watermark proves and cannot prove.
-skills/gemini/terms-and-rights.md	115	4cd52393fd64	0800e0053c4a	2	Gate client material by tier, consent and terms.
-skills/gemini/thinking-and-output.md	107	d15d106549ea	-	0	Set thinking level and output caps and read usage.
-skills/gemini/viewer-method.md	73	2f6250e6b970	5afa3296264d	1	Question films in JSON and score the viewer's recall.
+skills/gemini/synthid.md	114	9846c426e844	a4fe050c41d4	2	Explain what the watermark proves and cannot prove.
+skills/gemini/terms-and-rights.md	116	0800e0053c4a	d5a2d01ee1ce	1	Gate client material by tier, consent and terms.
+skills/gemini/thinking-and-output.md	107	d15d106549ea	1064c9787045	3	Set thinking level and output caps and read usage.
+skills/gemini/viewer-method.md	72	5afa3296264d	d003a8dcda6c	7	Question films in JSON and score the viewer's recall.
 skills/gemini/watch-and-hear.md	97	b40305be2f10	-	0	Choose sampling, resolution and layers for reading a film.
 skills/google-data/SKILL.md	135	c9bd9b38ed88	9ea68e29476f	2	route a Google data question to the right file
 skills/google-data/adapter-today.md	142	ec704011bb36	b32dc359163b	2	know what the product can call before promising data
@@ -33,7 +33,7 @@ skills/google-data/business-profile-performance-api.md	82	0753ca55e35b	015afed63
 skills/google-data/pagespeed-api.md	142	2108fffb32e0	-	0	request a speed test and read the JSON answer
 skills/google-data/pagespeed-metrics.md	164	13914b7b4060	ea7e23827e7b	1	judge Core Web Vitals from field before lab
 skills/google-data/pagespeed-recipes.md	104	593b8d07b9ef	2c2039578816	1	audit a client site and compare competitor speed
-skills/google-data/places-cost-and-quota.md	123	9ab7a6e32376	8378f18216c7	2	price a Places run and set quota limits first
+skills/google-data/places-cost-and-quota.md	124	8378f18216c7	1fdfad172ed8	1	price a Places run and set quota limits first
 skills/google-data/places-details-photos.md	122	70395be904ec	-	0	fetch one known place, photo or typed lookup
 skills/google-data/places-errors.md	103	0edff430fdf2	-	0	recover from a failed or thin Places call
 skills/google-data/places-fields-and-skus.md	133	09875df9312d	41fd7496e42a	1	choose a field mask knowing its billing tier
@@ -55,8 +55,8 @@ skills/graphic-designer/checklists/pre-handoff.md	83	5739ec29b128	-	0	pass or fa
 skills/graphic-designer/checklists/review-check.md	91	09eede33c900	-	0	review a design, separating stops from mere notes
 skills/graphic-designer/examples/arabic-price-poster.md	25	31118ded37a1	-	0	isolate a price and phone in an Arabic line
 skills/graphic-designer/examples/assessment-design-tharwa.md	167	87d54d2a18ba	e897153778d9	1	write a graded design assessment of a client site
-skills/graphic-designer/examples/brochure-24-page.md	25	e7e475520c90	-	0	set up a bilingual stapled or glued brochure
-skills/graphic-designer/examples/daleel-banners.md	145	be6e600ef12d	ee60e45da87d	1	deliver animated bilingual display banners with rights table
+skills/graphic-designer/examples/brochure-24-page.md	25	e7e475520c90	4878f3c70d5f	1	set up a bilingual stapled or glued brochure
+skills/graphic-designer/examples/daleel-banners.md	144	ee60e45da87d	acdf9b6895ce	1	deliver animated bilingual display banners with rights table
 skills/graphic-designer/examples/fujairah-dive-leads.md	25	14a6eb5c03ce	06b6f9f02788	1	reconcile platform leads against the first-party log
 skills/graphic-designer/examples/incident-qahwa.md	76	3147e29a9cba	580af9e5de9b	2	scope and order fixes for faults on live files
 skills/graphic-designer/examples/mazaya-sale-conflicts.md	51	bc2e116dd129	1ac7c8af4cee	1	register brief and copy conflicts without choosing sides
@@ -78,14 +78,14 @@ skills/graphic-designer/frameworks/covers-thumbnails.md	136	77b82cc7ce0c	-	0	des
 skills/graphic-designer/frameworks/cro-aware-layout.md	139	2bb826eff2e8	-	0	lay out one-action pages and read evidence first
 skills/graphic-designer/frameworks/cutouts-and-masters.md	164	52c5967ca606	9fbadad1b101	3	cut subjects out and derive sizes from masters
 skills/graphic-designer/frameworks/data-charts.md	103	14fe93672299	-	0	pick a chart form and run Arabic time rightward
-skills/graphic-designer/frameworks/design-system-governance.md	130	7d50096f78f8	998d90b4a826	1	version a visual system and control its changes
+skills/graphic-designer/frameworks/design-system-governance.md	130	998d90b4a826	9fc96cd49160	1	version a visual system and control its changes
 skills/graphic-designer/frameworks/dev-handoff.md	97	3e350175e2bb	4ee0f261805f	1	write a buildable specification for a developer
 skills/graphic-designer/frameworks/font-governance.md	137	1c4e74f69fe9	-	0	record approved fonts and sanctioned substitutes
 skills/graphic-designer/frameworks/formats.md	108	8bbab411dbda	-	0	choose file type, profile and compression targets
 skills/graphic-designer/frameworks/front-end-literacy.md	147	49516eeda584	-	0	design only what HTML and CSS can ship
 skills/graphic-designer/frameworks/hierarchy.md	123	fbf0e1bf089b	94d4b36e20cf	1	order three reading levels on a fixed grid
 skills/graphic-designer/frameworks/large-format-and-objects.md	144	bf52fd7d6b80	6846aafabf66	2	size lettering by sight distance on signs and objects
-skills/graphic-designer/frameworks/licensing.md	109	f111c71817b7	45d1d8df557f	2	record a licence line before any asset enters
+skills/graphic-designer/frameworks/licensing.md	111	0b6c8b315273	9225b3173715	2	record a licence line before any asset enters
 skills/graphic-designer/frameworks/make-then-filter.md	181	330f0e7f300a	-	0	explore routes in words then filter built candidates
 skills/graphic-designer/frameworks/micro-interaction.md	143	ff476010a258	dfc18df26ac5	2	specify purposeful interface motion with timings
 skills/graphic-designer/frameworks/naming.md	104	fb0c79faa7bc	-	0	name exports so they join to ad reports
@@ -97,21 +97,21 @@ skills/graphic-designer/frameworks/print.md	300	5b16c79b1cf0	a760ffed5007	2	set 
 skills/graphic-designer/frameworks/product-interface.md	130	bbc42c8e3511	babb36164b12	0	show only real, approved product screens in designs
 skills/graphic-designer/frameworks/register.md	94	811e6b5f55c6	-	0	pick polished or creator style per buyer
 skills/graphic-designer/frameworks/responsive-layout.md	150	38f1e8f7731b	e675750cfd55	2	hand over fluid or adaptive bands with behaviour tables
-skills/graphic-designer/frameworks/screens-at-distance.md	156	11065de21851	264832cec853	3	size slides and signage by distance and dwell
+skills/graphic-designer/frameworks/screens-at-distance.md	156	264832cec853	95357572c43a	1	size slides and signage by distance and dwell
 skills/graphic-designer/frameworks/sector-fmcg.md	134	54fb98a6a9e9	eb9c99558239	1	design packs and retail banners that shoppers recognise
 skills/graphic-designer/frameworks/sector-government.md	145	10f35a2284e1	e767f39f34a2	1	apply an entity identity manual without altering it
 skills/graphic-designer/frameworks/sector-hospitality.md	135	c15dd1e1fe49	656f6f83619e	1	sell a stay with honest scenes and menus
 skills/graphic-designer/frameworks/sector-luxury.md	131	f165819151a2	eb0d5a47a8d7	1	keep luxury layouts restrained and gifting-ready
 skills/graphic-designer/frameworks/small-screen.md	100	42f485c9a7ff	-	0	compose for a phone and test at 360 px
 skills/graphic-designer/frameworks/stock-look.md	70	4932436562b2	-	0	reject images any rival could run unchanged
-skills/graphic-designer/frameworks/studied-cards.md	175	001f859795e6	751a6bb6dad8	1	judge small printed pieces against studied cards
+skills/graphic-designer/frameworks/studied-cards.md	175	751a6bb6dad8	7128867a0af2	1	judge small printed pieces against studied cards
 skills/graphic-designer/frameworks/studied-profiles.md	195	e3984fab10f1	-	0	judge multi-page pieces by their one system
 skills/graphic-designer/frameworks/studied-social.md	191	205160f289d9	-	0	choose between social candidates using studied campaigns
 skills/graphic-designer/frameworks/text-in-images.md	105	ddc63718c5a0	fd25faa59995	1	set burned-in words with stable contrast backing
 skills/graphic-designer/frameworks/tokens.md	98	3555955ebb7b	a285b00496d7	1	define three-tier tokens and a component library
 skills/graphic-designer/frameworks/type.md	100	eaf1adac738e	-	0	build a Latin type scale with real weights
 skills/graphic-designer/frameworks/ux-writing-and-hierarchy.md	130	ee6aff1343ec	a36a328c6b32	1	fit ranked copy into layouts with the copywriter
-skills/graphic-designer/frameworks/variations.md	97	27a0cf13d2d3	-	0	build single-variable test sets with creative ids
+skills/graphic-designer/frameworks/variations.md	97	27a0cf13d2d3	86dacc4bbfe7	2	build single-variable test sets with creative ids
 skills/graphic-designer/frameworks/visual-language.md	166	66a96708cbd5	80baf46c0c19	1	fix shape, icon, illustration and finish choices
 skills/graphic-designer/frameworks/wcag-22-design.md	143	5505ff20b841	12e6d79cb42f	1	run the design-side WCAG 2.2 tests honestly
 skills/graphic-designer/library/d13/index.md	21	a16912b4b8ac	-	0	point colour-critical print jobs to the depth files
@@ -121,7 +121,7 @@ skills/graphic-designer/library/d39/after-effects-depth.md	147	a4a76d93890b	-	0	
 skills/graphic-designer/library/d39/index.md	18	7667a7a21fd4	-	0	choose the Express or After Effects depth file
 skills/graphic-designer/library/d78/index.md	10	69a3686f0f3f	-	0	find vendor figures the playbooks cite
 skills/graphic-designer/library/d78/vendor-reads.md	71	7c9cda9ef06a	-	0	quote dated vendor and standard figures for checks
-skills/graphic-designer/library/f1/daleel-free-tool-brochure.md	84	4d0826cbed9b	17bb97e6b9dd	1	copy a free-tool brochure route with its gates
+skills/graphic-designer/library/f1/daleel-free-tool-brochure.md	84	17bb97e6b9dd	96ac363e74ab	1	copy a free-tool brochure route with its gates
 skills/graphic-designer/library/f1/density-and-rhythm.md	91	0066d0a974ce	-	0	budget content and whitespace on a page
 skills/graphic-designer/library/f1/email-design.md	92	43763422fc31	ea36e133a167	2	design an email look as advice only
 skills/graphic-designer/library/f1/free-tool-route.md	118	2d2816a1baf5	6523c2e817ad	1	deliver a job without any paid design suite
@@ -139,7 +139,7 @@ skills/graphic-designer/library/f1/photo-direction.md	109	d8b5d2eab1ea	36e7c4b52
 skills/graphic-designer/library/f1/retouching.md	112	2ddf3b91ac9e	4c5ec92dc42b	2	retouch, composite and grade in the right order
 skills/graphic-designer/library/f1/rimal-share-sticker-email.md	91	c3169bc266a3	3d739ad1679d	1	follow one launch across share image and stickers
 skills/graphic-designer/library/f1/sahaab-retouch-and-icons.md	85	0ede6baa3e03	04ebe44a4f8e	2	follow honest portrait retouch and app icon case
-skills/graphic-designer/library/f1/share-image-matrix.md	90	58d7ba6a90e2	8396db0ee1df	1	size and test link preview images
+skills/graphic-designer/library/f1/share-image-matrix.md	90	8396db0ee1df	c8325ba19853	2	size and test link preview images
 skills/graphic-designer/library/f1/slide-design.md	93	25de2e1eec46	573adef1355f	1	structure decks with one idea per slide
 skills/graphic-designer/library/f1/stickers.md	86	ba8366f0eb8b	6d61cd4179c7	1	make sticker packs within messenger limits
 skills/graphic-designer/library/f1/tools-canva-depth.md	86	ca1d08d83975	a50572dc26ea	2	specify Canva templates for a client's staff

@@ -86,3 +86,9 @@
 - skills/media-generation/transformations.md line 164: said: "upscale" offered
   for a frame below the ceiling; now: only under the rule in "Upscaling"; why:
   Same rule.
+
+- skills/media-generation/worked-decisions.md (page reading, reading-4 part 4):
+  said "pictures, with the client told in plain words. Pass the sheet to the
+  managing director if an exception is ..."; now "pictures, with the client told
+  in plain words. No exception exists: no seat may allow a third (4k).". Rule:
+  the missed kinds and the lead rulings.

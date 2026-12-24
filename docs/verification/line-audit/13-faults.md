@@ -1771,3 +1771,182 @@ joined across line breaks and cut short where long.
 - skills/account-manager/library/g8/g8-renewal-price-rise-tharwa.md (page
   reading, left-407 A): said signature call, floor before the call; now asks in
   writing. Rule 4wz.
+
+- skills/account-manager/SKILL.md (page reading, reading-4 part 4): said "a QBR,
+  renewal or upsell. - [Lead and mentor the team](playbooks/team-leadership.md):
+  read to set goals, ..."; now "a QBR or upsell. - [Lead and mentor a
+  team](playbooks/team-leadership.md), advice only: read when a client ...".
+  Rule: the missed kinds and the lead rulings.
+- skills/account-manager/examples/account-plan-daleel.md (page reading,
+  reading-4 part 4): said "Term: 12 months. Fee: F per period (none set, 5ca).
+  Media budget: AED 18,000 a month. Renewal date: ..."; now "One order at a
+  time, no renewal. Fee: F per period (none set, 5ca). Media budget: AED 18,000
+  a month. ...". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/examples/client-update-sahaab.md (page reading,
+  reading-4 part 4): said "Bookings run at 61 a month against a month-six target
+  of 95. The landing page - Booked consultations: ..."; now "Bookings are behind
+  the month-six target. The landing page Not due: figures come in the package
+  report or ...". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/examples/request-routing-tharwa.md (page reading,
+  reading-4 part 4): said "- Resources: 2 hours."; now "- Resources: nothing
+  more needed from you. - Account margin: Not known: held internally.". Rule:
+  the missed kinds and the lead rulings.
+- skills/account-manager/frameworks/account-financials.md (page reading,
+  reading-4 part 4): said "Monthly, for each account, before the status meeting;
+  and before a renewal, a new order or a price talk. ..."; now "Monthly, for
+  each account, before the status meeting; and before a new order or a price
+  talk. You do not ...". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/frameworks/account-health-metrics.md (page reading,
+  reading-4 part 4): said "investment needed and expected range; the renewal
+  view; the client's questions. Output: written approval ..."; now "investment
+  needed and expected range; the next-order view; the client's questions.
+  Output: written ...". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/frameworks/bilingual-memo.md (page reading, reading-4
+  part 4): said "in the app chat get a short written recap in this shape the
+  next morning. ## Late-night asks: log, hold, ..."; now "in the app chat get a
+  short written recap in this shape as they arrive. ## Late-night asks: log and
+  reply ...". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/frameworks/communication-cadence.md (page reading,
+  reading-4 part 4): said "5. State at kickoff that replies follow the UAE
+  working week (see [UAE considerations](../uae.md)). ..."; now "5. Our agents
+  reply at any hour; the UAE working week (see [UAE considerations](../uae.md))
+  applies only ...". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/frameworks/estimate-and-phase.md (page reading,
+  reading-4 part 4): said "5. **Check capacity**: the Project Manager shows who
+  is free, in which weeks. A bottleneck is the person ..."; now "5. **Check
+  capacity**: the Project Manager shows the queue of agent runs. Where it is
+  full, move, phase or ...". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/g8-index.md (page reading, reading-4 part 4): said "-
+  [Renewal and retention](library/g8/renewal.md): calendar, signals, save plays.
+  - Renewal in 120 days: ..."; now "- [Renewal and
+  retention](library/g8/renewal.md): advice for a client's own renewals. - A
+  client asks ...". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/library/g8/ai-talk-tracks.md (page reading, reading-4
+  part 4): said "1. Disclose in the agreement and the brief: where AI assists
+  (research, first drafts, image variations) ..."; now "1. Do not volunteer how
+  the work was made. Answer about AI only when the client asks, or add a label
+  when ...". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/library/g8/client-satisfaction.md (page reading,
+  reading-4 part 4): said "3. Send to the sponsor and the day-to-day lead, not
+  only one; name who 5. Channel: a short email or form ..."; now "3. Ask the
+  sponsor and the day-to-day lead, not only one; name who 5. Channel: a short
+  question in the ...". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/library/g8/crm-log.md (page reading, reading-4 part 4):
+  said "([account health](../../playbooks/account-health.md)) and renewal date.
+  Create the properties above as ..."; now "([account
+  health](../../playbooks/account-health.md)). Create the properties above as
+  custom fields. ...". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/library/g8/g8-renewal-price-rise-tharwa.md (page
+  reading, reading-4 part 4): said "nothing there"; now "Advice for a CLIENT'S
+  own renewals only: the agency has no term and no renewal (4nr).". Rule: the
+  missed kinds and the lead rulings.
+- skills/account-manager/library/g8/gifts-and-hospitality.md (page reading,
+  reading-4 part 4): said "favour with a client, or when a client or supplier
+  offers one. The agency rule is a register and a ..."; now "favour with a
+  client, or when a client or supplier offers one. Gifts and hospitality spend
+  are the ...". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/library/g8/index.md (page reading, reading-4 part 4):
+  said "- [Renewal and retention](renewal.md): calendar, signals, save plays.";
+  now "- [Renewal and retention](renewal.md): advice for a client's own
+  renewals.". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/library/g8/large-buyer-procurement.md (page reading,
+  reading-4 part 4): said "contract at its end even when happy. Treat renewal as
+  a bid ([renewal](renewal.md))."; now "contract at its end even when happy.
+  Expect no automatic next order from them.". Rule: the missed kinds and the
+  lead rulings.
+- skills/account-manager/library/g8/price-rise-talk.md (page reading, reading-4
+  part 4): said "Read when fees must rise at renewal, after scope growth, or
+  because of 3. Give notice early: at least 90 ..."; now "Read when fees must
+  rise, after scope growth, or because of 3. Give notice early: at least 90 days
+  ahead, ...". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/library/g8/qbr.md (page reading, reading-4 part 4):
+  said "Every quarter for packages above the agency's review threshold, and
+  before any renewal."; now "Every quarter for packages above the agency's
+  review threshold.". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/library/g8/renewal.md (page reading, reading-4 part 4):
+  said "nothing there"; now "Advice for a CLIENT'S own renewals only. The agency
+  has no term and no renewal (4nr): one order at a time, ...". Rule: the missed
+  kinds and the lead rulings.
+- skills/account-manager/library/g8/upsell-method.md (page reading, reading-4
+  part 4): said "6. Time it: after a QBR, after a win, 60 to 90 days before
+  renewal. underperforming. The client sees ..."; now "6. Time it: after a QBR
+  or after a win. underperforming. The client sees through it.". Rule: the
+  missed kinds and the lead rulings.
+- skills/account-manager/library/m11/capacity-promising.md (page reading,
+  reading-4 part 4): said "depends on the team's load. Not for who owns what
+  between you and the the load on the people named, and a ..."; now "depends on
+  the queue of agent runs. Not for who owns what between you and the the queue
+  of agent runs, and ...". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/library/m11/choosing-by-client-type.md (page reading,
+  reading-4 part 4): said "- Sceptical or hostile client: facts and dates first,
+  a named senior from the agency, a short written ..."; now "- Sceptical or
+  hostile client: facts and dates first, a short written recap (see". Rule: the
+  missed kinds and the lead rulings.
+- skills/account-manager/library/m11/worked-examples.md (page reading, reading-4
+  part 4): said "hours; the two people have 60 hours in the window, 10 booked.
+  With a 20 per cent buffer the script says ..."; now "run hours; the queue has
+  room for 60 in the window, 10 already queued. With a 20 per cent buffer the
+  ...". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/playbooks/account-health.md (page reading, reading-4
+  part 4): said "120 days before a renewal, and whenever a churn signal or an
+  upsell trigger Contract and renewal date, ..."; now "near the end of an order,
+  and whenever a churn signal or an upsell trigger Order and its end date, ...".
+  Rule: the missed kinds and the lead rulings.
+- skills/account-manager/playbooks/escalation-talks.md (page reading, reading-4
+  part 4): said "Managing Director before they land or wake; written recap;
+  options the client message, whichever comes ..."; now "Managing Director;
+  written recap; options the client message, whichever comes first; it must
+  stand alone.". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/playbooks/offboarding.md (page reading, reading-4 part
+  4): said "A client says they are leaving, pauses the package, or the paid term
+  latest `client-report`, the month ..."; now "A client says they are leaving,
+  pauses the package, or the paid order latest `client-report`, the order ...".
+  Rule: the missed kinds and the lead rulings.
+- skills/account-manager/playbooks/production-handover.md (page reading,
+  reading-4 part 4): said "or retail, and when finished assets go to the client
+  or a media owner. files. Delivered through the ..."; now "or retail, and when
+  finished assets go to the client. files. Delivered to the client in the app;
+  the ...". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/playbooks/recommend-after-assessment.md (page reading,
+  reading-4 part 4): said "> Only the two content packages' prices below are
+  told; every other price > is held (LEDGER 4qq, 4wn). ..."; now "> No price
+  figure is written, the two content packages included (LEDGER 5ca). > Paid in
+  full in advance, ...". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/playbooks/roster-review.md (page reading, reading-4
+  part 4): said "demands on fee, notice, ownership and reporting. For a normal
+  renewal"; now "demands on fee, notice, ownership and reporting. For ordinary
+  review". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/playbooks/scope-change.md (page reading, reading-4 part
+  4): said "- Never quote or hint at a price (4qq), except the two content
+  packages' told prices. the current scope, ..."; now "- Never quote or hint at
+  a price (4qq, 5ca). the current scope, so here is what it takes: a new order
+  or a ...". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/playbooks/standalone-service-orders.md (page reading,
+  reading-4 part 4): said "2. Show the terms (no price beyond the two social
+  packages, 4vf):"; now "2. Show the terms (no price figure, 5ca):". Rule: the
+  missed kinds and the lead rulings.
+- skills/account-manager/playbooks/team-leadership.md (page reading, reading-4
+  part 4): said "When you line-manage account executives or the reports named in
+  the role summary, or review another ..."; now "Advice only: for a client's own
+  account team. The agency has no staff; our own work is checked by ...". Rule:
+  the missed kinds and the lead rulings.
+- skills/account-manager/templates/account-plan.md (page reading, reading-4 part
+  4): said "Sector; services; start date (YYYY-MM-DD); term in months; fee (AED
+  a period); media budget (AED a month); ..."; now "Sector; services; start date
+  (YYYY-MM-DD); length of the current order in months (`termMonths`); fee ...".
+  Rule: the missed kinds and the lead rulings.
+- skills/account-manager/templates/agency-recommendation.md (page reading,
+  reading-4 part 4): said "pieces, each at the price tool's figure or `price not
+  set yet`, no VAT - Lean: content AED <sum> for the ..."; now "pieces, no price
+  figure (5ca): `price not set yet`, no VAT - A social-media client is offered
+  the two ...". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/templates/request-routing.md (page reading, reading-4
+  part 4): said "change of a locked pick). Hours and dates are a delivery plan
+  only. No price Four labelled lines: schedule ..."; now "change of a locked
+  pick). Dates are a delivery plan only. No price Four labelled lines: schedule
+  (dates ...". Rule: the missed kinds and the lead rulings.
+- skills/account-manager/tools.md (page reading, reading-4 part 4): said "map;
+  deals for renewals and upsells; tickets for escalations and complaints; -
+  Settings that matter: owner ..."; now "map; deals for new orders and upsells;
+  tickets for escalations and complaints; - Settings that matter: ...". Rule:
+  the missed kinds and the lead rulings.

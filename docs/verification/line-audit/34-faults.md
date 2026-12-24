@@ -537,3 +537,9 @@ Line numbers are those of the text as read.
   first lifecycle stage to build is named, and why it comes first for this
   client."; now "The first lifecycle stage for the client's own team to build
   is named, and why it comes first for this client."; 4uf we send no campaign.
+
+- skills/performance-lead/SKILL.md (page reading, reading-4 part 4): said "10.
+  More spend, a new public offer or contact with real people is a client
+  decision: escalate to the ..."; now "10. More spend or a new public offer is a
+  client decision: tell the Managing Director first; never go to ...". Rule: the
+  missed kinds and the lead rulings.

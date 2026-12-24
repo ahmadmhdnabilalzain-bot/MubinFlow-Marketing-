@@ -383,3 +383,83 @@ Line numbers are those of the text as read.
   was reported as a passing run. ordinary open items do not go to the owner.
 - skills/graphic-designer/library/f1/layout-craft.md languages only as the
   client chose them (5bf).
+
+- skills/gemini/SKILL.md (page reading, reading-4 part 4): said "3. A viewer's
+  answer is evidence, not a verdict: ask for times and confidence, and let the
+  stricter of two ..."; now "3. A viewer's answer is a description, not a
+  verdict: ask for times and confidence; a Claude seat finds ...". Rule: the
+  missed kinds and the lead rulings.
+- skills/gemini/errors-and-recovery.md (page reading, reading-4 part 4): said "-
+  `payment_required` 402: prepay balance empty. Do not retry; add credit
+  [S14][S10]. device in AI Studio ..."; now "- `payment_required` 402: prepay
+  balance empty. Do not retry; stop and report: the owner pays (4gi) ...". Rule:
+  the missed kinds and the lead rulings.
+- skills/gemini/synthid.md (page reading, reading-4 part 4): said "3. A client
+  asking 'prove it is generated' gets the request record plus a note that the
+  portal check is ..."; now "3. A client asking whether a piece is generated is
+  told only that it is or is not; the request record, ...". Rule: the missed
+  kinds and the lead rulings.
+- skills/gemini/terms-and-rights.md (page reading, reading-4 part 4): said "-
+  Anywhere: a real person's face or voice in a generated film needs their
+  written consent and the client's ..."; now "- A real or named person is shown
+  only by their own photograph or footage, never as a generated likeness ...".
+  Rule: the missed kinds and the lead rulings.
+- skills/gemini/thinking-and-output.md (page reading, reading-4 part 4): said
+  "1. `thinking_level`: `medium` as the default for a whole-film review on
+  Hydrogen. Use `low` for a ..."; now "1. `thinking_level`: `medium` as the
+  default for a whole-film note on Hydrogen. Use `low` for a ...". Rule: the
+  missed kinds and the lead rulings.
+- skills/gemini/viewer-method.md (page reading, reading-4 part 4): said
+  "`not-answered`), whether a problem was found, a plain-words answer,
+  confidence 0 to 1, and the `from` and ..."; now "`not-answered`), a
+  plain-words description of what is seen or heard, confidence 0 to 1, and the
+  `from` and ...". Rule: the missed kinds and the lead rulings.
+- skills/google-data/places-cost-and-quota.md (page reading, reading-4 part 4):
+  said "- Over 100,000 events a month: ask Google about a subscription before
+  quoting list price [S14308]."; now "- Over 100,000 events a month: a
+  subscription may beat list price [S14308]; it is a new paid plan, so the ...".
+  Rule: the missed kinds and the lead rulings.
+- skills/graphic-designer/examples/brochure-24-page.md (page reading, reading-4
+  part 4): said "section reads from the other end. A blank dummy was folded and
+  the folios read aloud before building."; now "section reads from the other
+  end. Folios were checked on the imposition file before building; the ...".
+  Rule: the missed kinds and the lead rulings.
+- skills/graphic-designer/examples/daleel-banners.md (page reading, reading-4
+  part 4): said "label. Arabic Cairo 700, sized for the pair by the method of
+  the Arabic typography framework."; now "label. Arabic Cairo 700 (the client's
+  brand face), sized for the pair by the method of the Arabic ...". Rule: the
+  missed kinds and the lead rulings.
+- skills/graphic-designer/frameworks/design-system-governance.md (page reading,
+  reading-4 part 4): said "- Quarterly review: unused components out,
+  near-duplicates merged,"; now "- Review at the next order: unused components
+  out, near-duplicates merged,". Rule: the missed kinds and the lead rulings.
+- skills/graphic-designer/frameworks/licensing.md (page reading, reading-4 part
+  4): said "separate; the seat count and page-view count matter. Buy the licence
+  for the final use and the client's ..."; now "separate; the seat count and
+  page-view count matter. A paid font needs the owner: name it and ask (4gi).
+  ...". Rule: the missed kinds and the lead rulings.
+- skills/graphic-designer/frameworks/screens-at-distance.md (page reading,
+  reading-4 part 4): said "retail or lobby signage, lift and roadside displays.
+  A phone feed is"; now "retail or lobby signage, lift and roadside displays
+  (outdoor adverts are advice only, drawn inside an ...". Rule: the missed kinds
+  and the lead rulings.
+- skills/graphic-designer/frameworks/studied-cards.md (page reading, reading-4
+  part 4): said "name or the trade, and said once. A candidate with a fine logo,
+  tidy type and no answer to 'what is it' is ..."; now "name or the trade, and
+  said once. Our own cards carry no slogan or headline: a card headline is
+  studied ...". Rule: the missed kinds and the lead rulings.
+- skills/graphic-designer/frameworks/variations.md (page reading, reading-4 part
+  4): said "result before the minimum impressions agreed with `measurement`.
+  with `measurement`, not when one variant ..."; now "result before the minimum
+  impressions agreed with `measurement`, and never before 14 days. with ...".
+  Rule: the missed kinds and the lead rulings.
+- skills/graphic-designer/library/f1/daleel-free-tool-brochure.md (page reading,
+  reading-4 part 4): said "corner, drawn in Inkscape; the ten-hard-first rule
+  starts with settings, water drop, bolt, snowflake and ..."; now "corner, made
+  by the picture models and cleaned as vectors; the ten-hard-first rule starts
+  with settings, ...". Rule: the missed kinds and the lead rulings.
+- skills/graphic-designer/library/f1/share-image-matrix.md (page reading,
+  reading-4 part 4): said "7. Test with the platform's debugger tools, then in a
+  real chat on a phone. Done when the preview shows in ..."; now "7. Test with
+  the platform's debugger tools. Done when they show the preview; with no chat
+  check, write ...". Rule: the missed kinds and the lead rulings.

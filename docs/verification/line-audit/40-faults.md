@@ -583,3 +583,229 @@ One line a fault: file, line after mending, said, now, why.
   5ca.
 - skills/social-listening/worked-example.md (page reading, reading-4): said cost
   to close, client decides; now no cost shown. Rule 4bn, 5ca.
+
+- skills/social-listening/sentiment-pass-line.md (page reading, reading-4 part
+  4): said "goes into a client report without 'read by automated readers' beside
+  it and the failing stratum named."; now "goes into a client report; name any
+  failing stratum as not measured, in plain words.". Rule: the missed kinds and
+  the lead rulings.
+- skills/social-listening/tool-limits.md (page reading, reading-4 part 4): said
+  "verdict), what is agent-read, what is not measured, and what would close";
+  now "verdict), how many posts were read, what is not measured, what would
+  close". Rule: the missed kinds and the lead rulings.
+- skills/social-listening/worked-example.md (page reading, reading-4 part 4):
+  said "sentiment share. To close: more agent reading, or a tool that passes";
+  now "sentiment share. To close: reading more posts, or a tool that passes".
+  Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/examples/content-calendar-rimal.md (page reading,
+  reading-4 part 4): said "week, plus daily Instagram stories; reels 19:30 and
+  carousels 12:30, moving to 21:30 and 20:30 from 8 Feb ..."; now "week,
+  Instagram stories only as counted pieces; reels 19:30 and carousels 12:30,
+  moving to 21:30 and 20:30 ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/examples/crisis-tharwa.md (page reading, reading-4
+  part 4): said "- 11:00 Replied once to the critic: thanks, the post was
+  corrected and the rule is stated with its ..."; now "- 11:00 Replied once to
+  the critic, wording released by Hessa: thanks, the post was corrected and the
+  rule ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/examples/launch-sequence-ward-ember.md (page
+  reading, reading-4 part 4): said "- Creator's manager: the post waits for the
+  release minute and carries the label first."; now "- Creator's manager (the
+  client tells them): the post waits for the release minute and carries the
+  label ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/examples/publishing-log-daleel.md (page reading,
+  reading-4 part 4): said "2027-04-16 12:30; published 2027-04-16 13:10; by
+  hand, after the scheduler timed out once. | ..."; now "2027-04-16 12:30;
+  published 2027-04-16 13:10; retried by the scheduler after it timed out once.
+  | ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/examples/social-study-mahd.md (page reading,
+  reading-4 part 4): said "safety-question gap; four reels are in Arabic
+  first."; now "safety-question gap; all 30 pieces are in Arabic.". Rule: the
+  missed kinds and the lead rulings.
+- skills/social-media-manager/examples/video-brief-sahaab.md (page reading,
+  reading-4 part 4): said "- Length: 36 seconds; cut-down for TikTok, 15
+  seconds; story set, 3 - Cut-down derivation: TikTok 15 ..."; now "- Length: 36
+  seconds; cut-down for TikTok, 30 seconds; story set, 3 - Cut-down derivation:
+  TikTok 30 ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/frameworks/ai-prompt-cards-social.md (page
+  reading, reading-4 part 4): said "- A client who forbids AI: do the work by
+  hand and do not use cards on their data."; now "- A client who forbids AI: say
+  so to the Account Manager; the order cannot be done without it. Do not use
+  ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/frameworks/award-craft.md (page reading, reading-4
+  part 4): said "made by whom, what was real, what was generated (150 words).";
+  now "real, staged or labelled as generated (150 words).". Rule: the missed
+  kinds and the lead rulings.
+- skills/social-media-manager/frameworks/content-matrix.md (page reading,
+  reading-4 part 4): said "link, story with link sticker (added by hand)."; now
+  "link, story with link sticker (the client adds it in its own app).". Rule:
+  the missed kinds and the lead rulings.
+- skills/social-media-manager/frameworks/crisis-severity.md (page reading,
+  reading-4 part 4): said "schedule, alert the Account Manager and client
+  contact within 30 minutes, draft a statement for sign-off ..."; now "schedule
+  and hand it over at once, marked urgent: the client's named person gets an app
+  alert and an email ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/frameworks/funnel-content.md (page reading,
+  reading-4 part 4): said "with the same next step: 'send SKIN on WhatsApp for
+  the checklist'."; now "with the same next step: 'the checklist is in the
+  pinned post'.". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/frameworks/localisation.md (page reading,
+  reading-4 part 4): said "shown fit the audience of each variant; test the
+  Arabic cover with a reader on a phone. [S20]"; now "shown fit the audience of
+  each variant; check the Arabic cover with the Arabic gate at phone width.
+  [S20]". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/frameworks/proof-and-holdout.md (page reading,
+  reading-4 part 4): said "inside their rules. Where the budget is too small, a
+  short poll to a matched panel is a sketch, so say so."; now "inside their
+  rules. Use only the platform's own tool or a poll the client runs itself; we
+  survey no one. A ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/frameworks/response-matrix.md (page reading,
+  reading-4 part 4): said "first report (T0): safe-stop your posts and paid at
+  T0+5; alert the client contact and the Account Manager ..."; now "first report
+  (T0): safe-stop your posts and paid at T0+5; at level 2 alert the client
+  contact and the ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/frameworks/retention-engineering.md (page reading,
+  reading-4 part 4): said "Daleel Home Care, 'Why your AC drips', 28 seconds.
+  Frame one: water"; now "Daleel Home Care, 'Why your AC drips', 30 seconds.
+  Frame one: water". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/frameworks/series.md (page reading, reading-4 part
+  4): said "'First look': a 20-second reel each Sunday. Fixed: Dr Reem's hands";
+  now "'First look': a 30-second reel each Sunday. Fixed: Dr Reem's hands".
+  Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/frameworks/social-metrics.md (page reading,
+  reading-4 part 4): said "booking. Use UTM from the measurement pack; for DMs
+  and WhatsApp ask 'how did you hear of us' and log it; ..."; now "booking. Use
+  UTM from the measurement pack; for DMs and WhatsApp the client's people ask
+  'how did you hear ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/frameworks/vertical-cutdowns.md (page reading,
+  reading-4 part 4): said "Story 3 to 60 s, TikTok up to 3 min); 15 s for the
+  Reel"; now "Story 3 to 60 s, TikTok up to 3 min); 30 s for the Reel". Rule:
+  the missed kinds and the lead rulings.
+- skills/social-media-manager/library/f3/audio-clips.md (page reading, reading-4
+  part 4): said "- **Quote clip (15 to 30 s)** fits a strong sentence from a
+  named"; now "- **Quote clip (30 to 45 s)** fits a strong sentence from a
+  named". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/library/f3/build-platform-presence.md (page
+  reading, reading-4 part 4): said "nothing there"; now "**Advice only: not a
+  service we sell.** A Group, Community, Lens, Shop or LIVE is run by the
+  client; this ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/library/f3/craft-fanar-optics.md (page reading,
+  reading-4 part 4): said "Model **B** (problem, method, result), 28 seconds, 6
+  beats. - 21 to 27 s: the action: 'book before school ..."; now "Model **B**
+  (problem, method, result), 30 seconds, 6 beats. - 21 to 28 s: the action:
+  'book before school ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/library/f3/pacing-models.md (page reading,
+  reading-4 part 4): said "**A. Hook-proof-close (10 to 15 seconds)** - Rule:
+  hook 0 to 2 s; one proof 2 to 10 s; close 10 to 15 s ..."; now "**A.
+  Hook-proof-close (30 to 35 seconds)** - Rule: hook 0 to 2 s; one proof, shown
+  in stages, from 2 s to ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/library/f3/platform-linkedin-depth.md (page
+  reading, reading-4 part 4): said "nothing there"; now "**Advice only: not a
+  service we sell.** The client writes and sends it.". Rule: the missed kinds
+  and the lead rulings.
+- skills/social-media-manager/library/f3/platform-x-depth.md (page reading,
+  reading-4 part 4): said "nothing there"; now "**Advice only: not a service we
+  sell.** The client runs it. **Advice only: not a service we sell.** The ...".
+  Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/library/j2/voice-chart.md (page reading, reading-4
+  part 4): said "Hide the platform labels from ten sample lines and ask two
+  readers to"; now "Hide the platform labels from ten sample lines and have two
+  agent readers, reading cold,". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/library/m6/audience-model.md (page reading,
+  reading-4 part 4): said "- **Survey-first** fits a big launch; it is slow and
+  costs money, so it waits for the strategist."; now "- **Survey-first** fits a
+  big launch; it is slow and costs money. It is a survey the client runs; we run
+  none.". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/library/m6/capacity-model.md (page reading,
+  reading-4 part 4): said "at 30 of a 40-hour week and fix them from timesheets.
+  Starting hours per piece [judgment], to replace with ..."; now "The hours
+  model is for the client's own team. Ours is agent runs, the queue and an
+  honest new date; we ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/library/m6/live-launch-bayt-fitness.md (page
+  reading, reading-4 part 4): said "3 hours, report 2: 26 hours, one person at
+  87 per cent, flagged; a second person added for the week. ..."; now "3 hours,
+  report 2: 26 hours, one person at 87 per cent, flagged; the client adds a
+  person of its own for ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/playbooks/assess-new-client.md (page reading,
+  reading-4 part 4): said "other rules [S15003]; ask the client's admin for it
+  in the first call. A flat account may be a limited one."; now "other rules
+  [S15003]; ask the client's admin for it in the chat. A flat account may be a
+  limited one.". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/playbooks/brand-collaborations.md (page reading,
+  reading-4 part 4): said "[creators](creator-collaboration.md)."; now
+  "[creators](creator-collaboration.md). A co-hosted live is advice only: not a
+  service we sell; the client ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/playbooks/briefing-conduct.md (page reading,
+  reading-4 part 4): said "- Voices and music are generated; pictures and video
+  are generated or edited from his material."; now "- Voices are generated;
+  music is from a licensed library, never generated; pictures and video are
+  ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/playbooks/briefing-hard-cases.md (page reading,
+  reading-4 part 4): said "agent of the service, and that the production team's
+  smart agents and checks make the pieces; never claim ..."; now "agent of the
+  service; never claim to be human.". Rule: the missed kinds and the lead
+  rulings.
+- skills/social-media-manager/playbooks/community-management.md (page reading,
+  reading-4 part 4): said "people and phone numbers; test one call. Done when
+  the client has answered a test message."; now "people; send a test message in
+  the app. Done when the client has answered it.". Rule: the missed kinds and
+  the lead rulings.
+- skills/social-media-manager/playbooks/content-package-handoff.md (page
+  reading, reading-4 part 4): said "cannot go through a connection: a platform
+  that refuses one (a WhatsApp Channel, a platform with no ..."; now "cannot go
+  through a connection: a platform that refuses one (one with no connect screen)
+  or an account the ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/playbooks/content-system-and-batching.md (page
+  reading, reading-4 part 4): said "the sum. Where one constraint is the
+  smallest, buy that constraint (a second shoot day, a reviewer) or cut ...";
+  now "the sum. Where one constraint is the smallest, cut slots or give a new
+  date; the client may add its own ...". Rule: the missed kinds and the lead
+  rulings.
+- skills/social-media-manager/playbooks/generated-film-for-reels.md (page
+  reading, reading-4 part 4): said "'scene': 'The tray of loaves slides onto the
+  counter', 'seconds': 3 } ] } }"; now "Syntax only, never a piece: this
+  fragment has no `prepared`, runs far short of 30 seconds and its words ...".
+  Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/playbooks/inbox-and-dms.md (page reading,
+  reading-4 part 4): said "6. Follow up once if a quote went unanswered after 24
+  hours; never twice in a week."; now "6. The client's own team may follow up
+  once if a quote went unanswered after 24 hours, never twice in a ...". Rule:
+  the missed kinds and the lead rulings.
+- skills/social-media-manager/playbooks/paid-social-creative.md (page reading,
+  reading-4 part 4): said "(first 3 seconds), one cut at 15 seconds and one
+  text-over version, PPC Specialist sets budget; after 7 ..."; now "(first 3
+  seconds), one cut at 30 seconds and one text-over version, PPC Specialist sets
+  budget; after 14 ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/playbooks/platform-gbp.md (page reading, reading-4
+  part 4): said "4. Reply to every review within 48 hours [judgment],
+  personalised and short, no promotion, no personal ..."; now "4. The client
+  replies to reviews unless the order has ads management (then we draft and the
+  client ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/playbooks/platform-strategy.md (page reading,
+  reading-4 part 4): said "- Threads, Snapchat, Pinterest, WhatsApp Channels: 1
+  to 3 a week."; now "- Threads, Snapchat, Pinterest: 1 to 3 a week.". Rule: the
+  missed kinds and the lead rulings.
+- skills/social-media-manager/playbooks/platform-tiktok.md (page reading,
+  reading-4 part 4): said "visual-first opening and a text-first opening; post
+  across a week and compare hook rate (see ..."; now "visual-first opening and a
+  text-first opening; post across at least 14 days and compare hook rate (see
+  ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/playbooks/platform-whatsapp.md (page reading,
+  reading-4 part 4): said "The Business Platform part is advice only: not a
+  service we sell. We send no campaign or bulk message and ..."; now "Both parts
+  are advice only: not a service we sell. The client runs its Channel; we send
+  no campaign or ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/playbooks/platform-x.md (page reading, reading-4
+  part 4): said "Two hours a week for broadcast; service accounts need staffed
+  hours."; now "Two hours a week for broadcast; service accounts need staffed
+  hours from the client's own people.". Rule: the missed kinds and the lead
+  rulings.
+- skills/social-media-manager/playbooks/platform-youtube.md (page reading,
+  reading-4 part 4): said "- Thumbnail and title test. Change one element at a
+  time and wait for a full week of impressions before ..."; now "- Thumbnail and
+  title test. Change one element at a time and wait at least 14 days before
+  reading ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/playbooks/production-vendors-and-budget.md (page
+  reading, reading-4 part 4): said "4. Vendors: get two quotes for each of crew,
+  edit, studio hire and props; ask for a day rate, what is ..."; now "4.
+  Vendors: the client gets two quotes for each of crew, edit, studio hire and
+  props; list what each must ...". Rule: the missed kinds and the lead rulings.

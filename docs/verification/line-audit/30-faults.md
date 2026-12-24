@@ -676,3 +676,22 @@ Line numbers are those of the text as read.
 ## Fresh read of the mended pages
 
 - skills/logo-designer/uae.md languages only as the client chose them (5bf).
+
+- skills/marketing-analyst/examples/client-report-daleel.md (page reading,
+  reading-4 part 4): said "- Now what: `ppc-specialist` tightens keywords and
+  adds negatives by - Now what: `marketing-analyst` keeps ..."; now "- Now what:
+  we tighten keywords and add negatives by - Now what: we keep event-aligned
+  comparisons in 1. ...". Rule: the missed kinds and the lead rulings.
+- skills/marketing-analyst/examples/effectiveness-case-daleel.md (page reading,
+  reading-4 part 4): said "weather log; each recomputed 2027-10-03 by
+  `quality-reviewer`."; now "weather log; each recomputed 2027-10-03 and checked
+  by us.". Rule: the missed kinds and the lead rulings.
+- skills/marketing-analyst/examples/learning-log-rimal.md (page reading,
+  reading-4 part 4): said "emails itself. Dates: 2027-02-08 to 2027-02-15.
+  Result: winner. Sample:"; now "emails itself. Dates: 2027-02-08 to 2027-02-22.
+  Result: winner. Sample:". Rule: the missed kinds and the lead rulings.
+- skills/marketing-analyst/examples/wrong-sign-zaytoun.md (page reading,
+  reading-4 part 4): said "matched emirates outside Ramadan, Eid and sale weeks,
+  run by us, start date set in writing by 2027-01-15.'"; now "matched emirates
+  outside Ramadan, Eid and sale weeks, booked by you and read by us, start date
+  set in ...". Rule: the missed kinds and the lead rulings.

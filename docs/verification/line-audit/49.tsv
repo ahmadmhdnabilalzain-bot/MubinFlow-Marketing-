@@ -59,8 +59,8 @@ skills/generation-specialist/frameworks/sound-method-arabic-voice.md	199	b8e4cbb
 skills/generation-specialist/frameworks/sound-method-beats-and-timing.md	189	8f29bd23af4c	3be02e07e519	3	Places sound beats and voice slots in frames.
 skills/generation-specialist/frameworks/sound-method-loudness.md	151	b386e5767126	-	0	Measures loudness of generated sound before and after mixing.
 skills/generation-specialist/frameworks/sound-method.md	188	adce55f021b8	-	0	Chooses native or separate sound for each layer.
-skills/media-generation/SKILL.md	175	8426a8df7679	-	0	Obey the attempt cap and route every media request
-skills/media-generation/attempt-budget.md	143	2fdc37d6548f	-	0	Count attempts and stop at two per paid step
+skills/media-generation/SKILL.md	176	74f946d5b03e	79fa2be5cbf9	2	Obey the attempt cap and route every media request
+skills/media-generation/attempt-budget.md	143	2fdc37d6548f	e5b0afd630cb	1	Count attempts and stop at two per paid step
 skills/media-generation/cgi-compositing-and-plates.md	207	debb11cee123	-	0	Join layers, make clean plates and extend stills
 skills/media-generation/cgi-product-shots.md	172	d910ae762042	-	0	Light, frame and check a product hero shot
 skills/media-generation/cgi-simulation-looks.md	194	8b7a5385a315	f86adc516fa9	1	Ask for believable liquid, smoke, cloth and particles
@@ -68,7 +68,7 @@ skills/media-generation/cgi-vfx-method.md	147	06d931e323c4	c652658eba51	3	Pick t
 skills/media-generation/cgi-vfx-review-bar.md	139	db67baeef00a	-	2	Pass or fail an effect shot on ten checks
 skills/media-generation/cgi-vfx-uae-briefs.md	173	2a1a0e023247	83f84368822d	3	Copy worked effect decisions for UAE client briefs
 skills/media-generation/choosing-models.md	142	c98d34c6493e	4c7e4a0cecfe	2	pick route, picture or film model and mode per shot
-skills/media-generation/fallbacks.md	95	fd936abec7db	-	0	Fall back without a paid retry and tell client
+skills/media-generation/fallbacks.md	95	fd936abec7db	74874c28fadb	1	Fall back without a paid retry and tell client
 skills/media-generation/judging.md	258	0093082570db	4664967938cc	2	Accept, retry or stop from measured evidence
 skills/media-generation/model-parameters.md	131	d5d7d43f3563	69468956f2e3	4	Fill every request field from a dated list
 skills/media-generation/muse-prompting.md	126	7ff9b9e1bee3	-	0	learn what Muse Video's maker says before writing or judging

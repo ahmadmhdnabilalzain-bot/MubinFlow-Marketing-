@@ -23,7 +23,7 @@ skills/blender/library/characters/repos-b3.md	300	f9b76b2c9461	86aa51e60917	5	re
 skills/blender/library/vehicles-action/destruction.md	181	37d64d1fa2a6	-	0	Break objects into pieces and bake a controlled collapse
 skills/blender/library/vehicles-action/fire-smoke-explosions.md	194	b59c2311bc77	f8e19fc9aaa7	2	Simulate fire and smoke within a known disk and time cost
 skills/blender/library/vehicles-action/index.md	52	b050fe17b2bf	-	0	Route a vehicle or action request to its study
-skills/blender/library/vehicles-action/playbook-car-film.md	134	9c8df4f3b40a	763373b45305	2	takes a car reel from shot list to encoded file
+skills/blender/library/vehicles-action/playbook-car-film.md	135	763373b45305	29da0f08133d	1	takes a car reel from shot list to encoded file
 skills/blender/library/vehicles-action/playbook-destruction-explosion.md	137	587b15272b7e	2740b1ded424	2	Run a blast or collapse shot with safety and cost limits
 skills/blender/library/vehicles-action/playbook-shooter-style.md	130	b64aa24b202a	-	0	builds non-graphic game-style action reels with invented props and safe flashes
 skills/blender/library/vehicles-action/repos-vehicles-action.md	184	8aa784d23d65	1a3e17d64b9f	1	Choose vehicle and effect add-ons by licence and state

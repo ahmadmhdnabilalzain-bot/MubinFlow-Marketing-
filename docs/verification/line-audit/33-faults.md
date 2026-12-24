@@ -544,3 +544,8 @@ One line a fault: file, line after mending, said, now, why.
   figures. Rule 5bd.
 - skills/motion-design/repo-patterns.md (page reading, left-407 A): said ten to
   fifteen tries; now two paid makes. Rule 4k.
+
+- skills/motion-design/library/styles/drawn-and-paper.md (page reading,
+  reading-4 part 4): said "nothing there"; now "A diagram is typesetting: type,
+  rules and plain boxes, with no drawn object, figure or icon in it.". Rule: the
+  missed kinds and the lead rulings.

@@ -434,3 +434,29 @@ file `photosensitivity-and-contrast.md` line 38: said: "cent or more per
   in a client piece.
 - skills/sound-designer/templates/sound-pass.md no generated music in a client
   piece.
+
+- skills/social-media-manager/playbooks/stories.md (page reading, reading-4 part
+  4): said "scenes, one action (link sticker, added by hand) as a floor the next
+  week, and read at seven days. A story ..."; now "scenes, one action (link
+  sticker, added by the client in the app) as a floor the next week, and read at
+  14 ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/playbooks/trend-monitoring.md (page reading,
+  reading-4 part 4): said "Arabic coverage before buying: Brandwatch's product
+  page lists no - Paying for a listening tool before ..."; now "Arabic coverage
+  before proposing one (buying is the owner's decision): Brandwatch's product
+  page lists no ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/playbooks/weekly-report.md (page reading,
+  reading-4 part 4): said "9. Pick boost candidates: posts above 1.5 times their
+  job median with a conversion path; hand to the PPC ..."; now "9. Only when the
+  order has the ads service, pick boost candidates: posts above 1.5 times their
+  job median ...". Rule: the missed kinds and the lead rulings.
+- skills/social-media-manager/templates/social-report.md (page reading,
+  reading-4 part 4): said "their decision date, and a boost candidate as a row
+  with the boost brief's date."; now "their decision date, and, on ads service
+  orders only, a boost candidate as a row with the boost brief's date.". Rule:
+  the missed kinds and the lead rulings.
+- skills/social-media-manager/tools.md (page reading, reading-4 part 4): said
+  "Selecting a scheduler [judgment]: choose the one whose approval flow fits the
+  sign-off chain, whose Arabic ..."; now "Our publishing runs on our own route;
+  a new paid tool needs the owner. Advising on a client's own ...". Rule: the
+  missed kinds and the lead rulings.

@@ -113,14 +113,14 @@ skills/marketing-analyst/checklists/review-and-coaching.md	78	2d76caaf93e7	be0a0
 skills/marketing-analyst/checklists/review-recommendation.md	43	85e7c5a66f86	-	0	Consult on what the recommendation can measure.
 skills/marketing-analyst/examples/arabic-summary-wajeeh.md	69	f56425b47247	748f6f094c6d	1	Show an Arabic summary built from stated basis.
 skills/marketing-analyst/examples/caveat-khazna.md	39	5943aba2fc68	-	0	Show a caveat on a figure quoted to a lender.
-skills/marketing-analyst/examples/client-report-daleel.md	144	0b382a62e12a	a8e266b664b8	2	Show a finished monthly report with numbers.
+skills/marketing-analyst/examples/client-report-daleel.md	145	a8e266b664b8	a06e03401a38	7	Show a finished monthly report with numbers.
 skills/marketing-analyst/examples/dashboard-tharwa.md	111	389822bff600	-	0	Show a full dashboard specification.
 skills/marketing-analyst/examples/dup-correction-libas.md	48	0cb6577894c8	-	0	Correct double-counted purchases and watch the ratio.
-skills/marketing-analyst/examples/effectiveness-case-daleel.md	72	404a20ea1f57	3f0ec06c55aa	1	Show a before-and-after effectiveness case with limits.
+skills/marketing-analyst/examples/effectiveness-case-daleel.md	72	3f0ec06c55aa	a7d3e4666ae9	1	Show a before-and-after effectiveness case with limits.
 skills/marketing-analyst/examples/geo-limits-qasr.md	43	a5acfaa067a5	39d5f7dd2f60	1	Name each geo test limit and its direction.
 skills/marketing-analyst/examples/incident-layali.md	48	e660add6124b	-	0	Trace an hourly sales drop to a checkout fault.
 skills/marketing-analyst/examples/launch-funnel-marsa.md	59	a782b4778d08	-	0	Work a school admissions funnel back from the target.
-skills/marketing-analyst/examples/learning-log-rimal.md	85	19f75de5318d	b4f8d145cc06	1	Record tests, findings and withdrawn learnings.
+skills/marketing-analyst/examples/learning-log-rimal.md	86	b4f8d145cc06	432259b63f0b	1	Record tests, findings and withdrawn learnings.
 skills/marketing-analyst/examples/measurement-plan-sahaab.md	152	eeb6467536d4	88a00d1cad6c	4	Show a complete clinic measurement plan.
 skills/marketing-analyst/examples/mix-model-brief-hadiya.md	62	edad0ce17b69	-	0	Refuse a confounded regression and size a city test.
 skills/marketing-analyst/examples/performance-report-rimal.md	93	5ff94f332f3c	-	0	Show a weekly analysis with bridge and caveats.
@@ -128,7 +128,7 @@ skills/marketing-analyst/examples/quality-tile-rihla.md	59	8c475c7b8155	47a90b24
 skills/marketing-analyst/examples/report-bridge-dibba.md	39	c9c23e6315ee	29d4f3519ba9	1	Bridge a corrected figure from the one quoted.
 skills/marketing-analyst/examples/setting-change-bayan.md	61	d15c46b96799	-	0	Separate a window change from page effect.
 skills/marketing-analyst/examples/staged-test-noor.md	59	181128331c61	-	0	Stage a small budget test before a big spend.
-skills/marketing-analyst/examples/wrong-sign-zaytoun.md	48	01a27fa5a62a	0ba3edbfcec2	1	Test a negative channel coefficient before claiming loss.
+skills/marketing-analyst/examples/wrong-sign-zaytoun.md	48	0ba3edbfcec2	091b34aff1b5	1	Test a negative channel coefficient before claiming loss.
 skills/marketing-analyst/frameworks/analysis-traps.md	182	4f04d019c41a	-	0	Check odd results for mix, lag and bias traps.
 skills/marketing-analyst/frameworks/analytics-data-model.md	170	b4be267d085a	-	0	Plan GA4 events within property limits.
 skills/marketing-analyst/frameworks/baselines-seasonality.md	92	30a1430359e3	-	0	Choose a baseline and align moving holidays.

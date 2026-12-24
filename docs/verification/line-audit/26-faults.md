@@ -398,3 +398,9 @@
   5ba.
 - skills/film-producer/playbooks/plan-a-cinema-trailer.md (page reading,
   left-407 A): said price four takes; now one attempt, ceiling two. Rule 4k.
+
+- skills/film-producer/frameworks/takes-and-attempt-budget.md (page reading,
+  reading-4 part 4): said "multi-shot call is one step and one attempt; only the
+  managing director may allow a third, with the reason ..."; now "multi-shot
+  call is one step and one attempt; no seat may allow a third (4k); a step not
+  in the". Rule: the missed kinds and the lead rulings.

@@ -143,3 +143,17 @@ Line numbers are those of the text as read.
 
 - skills/web-library/open-3d-sites.md (page reading, left-407 A): said code
   blobs as hero background; now study only. Rule 5bc.
+
+- skills/web-library/open-3d-transitions-2.md (page reading, reading-4 part 4):
+  said "- Use for: the default for tappable sites - Use for: safe default"; now
+  "- Use for: tappable sites whose idea gives a reason to open from the tap -
+  Use for: a site whose idea ...". Rule: the missed kinds and the lead rulings.
+- skills/web-library/open-3d-transitions.md (page reading, reading-4 part 4):
+  said "- Use for: theatres, hotels, premium launches - Use for: the safe
+  default for any brand"; now "- Use for: study only; a curtain is an object, so
+  it comes from a generated or client picture or film, ...". Rule: the missed
+  kinds and the lead rulings.
+- skills/web-library/webflow-effects.md (page reading, reading-4 part 4): said
+  "- Use for: launch pages and short pitches"; now "- Use for: launch pages and
+  short pitches; sections settle softly, never a stepped page". Rule: the missed
+  kinds and the lead rulings.
