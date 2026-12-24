@@ -151,7 +151,8 @@
   questions in writing.
 - `evals/copywriter/rubric.md` lines 95-104: scored writing and planning a
   send sequence; now scored on saying we send none and on the refusals.
-- `evals/copywriter/rubric-bar.md` line 119 and `scenarios-bar.md` line 68:
+- `evals/copywriter/rubric-bar.md` line 119 and
+  `evals/copywriter/scenarios-bar.md` line 68:
   "briefs a creator"; now the client's own creator (creator work held).
 - `evals/copywriter/scenarios-a18.md` line 14: an SMS going out as our job;
   now the client's own send (we send none).
