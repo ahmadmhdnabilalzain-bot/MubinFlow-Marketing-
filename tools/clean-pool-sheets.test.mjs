@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -80,6 +81,18 @@ test('second read: nothing is fetched again', async () => {
   const two = await loadSheets('alpha', { root, env, open });
   assert.equal(opened, 1);
   assert.ok(two[0].bytes.equals(one[0].bytes));
+});
+
+test('plain node, as the door calls it, needs no loader flag', async () => {
+  const root = repo();
+  const env = await filled(root, folder());
+  const module = new URL('./lib/clean-pool-sheets.mjs', import.meta.url);
+  const code = `const m = await import(${JSON.stringify(module.href)});`
+    + `const s = await m.loadSheets('alpha',`
+    + `{ root: ${JSON.stringify(root)} });console.log(s.length);`;
+  const out = execFileSync(process.execPath, ['--input-type=module', '-e',
+    code], { env: { PATH: process.env.PATH, ...env }, encoding: 'utf8' });
+  assert.equal(out.trim(), '2');
 });
 
 test('unsigned: no credentials, no sheets', async () => {
