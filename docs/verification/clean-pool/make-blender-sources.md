@@ -10,7 +10,7 @@ called; no machine was rented.
 | Point | From |
 |---|---|
 | Install and sum | download.blender.org/release/Blender5.3/ |
-| EEVEE and compositor die, exit 134 | skills/blender/headless-troubleshooting.md |
+| 85-135 mm, soft key | skills/blender/three-d-lighting-camera-choosing.md|
 | Failed script may exit 0 | same; `b`, `c`, `s` logs were searched |
 | Denoise first, samples after | skills/blender/cycles-settings-measured.md |
 | 85-135 mm, soft key | skills/blender/three-d-lighting-camera-choosing.md |
