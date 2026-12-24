@@ -44,8 +44,9 @@ tap, done." A named moment, a short ending, a fact (speed) implied.
 
 Signs:
 - It was written in Arabic; it does not read as translated. [S8]
-- The register is the one the brief names (dialect or formal); it
-  does not slide between them mid-line.
+- The register is the one the brief names; formal Modern Standard
+  when it names none. A dialect only when the client asks. It does
+  not slide between them mid-line.
 - "You" (singular, plural, male or female) is chosen and held.
 - Idioms are Arabic ones, not English ones in Arabic dress.
 - The attested-usage check finds nothing to wince at, and the sheet says so.
@@ -54,7 +55,7 @@ Signs:
 Weak, Saffron Row: «نقدم لكم تجربة طعام استثنائية تلبي جميع
 أذواقكم» (We present an exceptional dining experience satisfying
 all your tastes). Formal, vague, a calque of a brochure line.
-Strong, Gulf register: «الطاولة جاهزة، والرز على النار.» (The
+Strong, Gulf register (for a client who asked for it): «الطاولة جاهزة، والرز على النار.» (The
 table is ready, the rice is on the fire.) A picture, a home sound,
 no claim to prove. Mark it for the gulf-reader's attested-usage check
 (`../gulf-reader/frameworks/attested-usage.md`).

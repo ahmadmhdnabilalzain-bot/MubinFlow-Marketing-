@@ -211,6 +211,8 @@ Speed, Phone and Arabic lines are advice for our build.
 - Use for: premium restaurant, retail and portfolio sites
 
 ### Smooth scroll that stands down (github.com/REALAVAT/ember-saffron)
+- Studied only: our builds keep native scroll and use no Lenis (4sh
+  item 103).
 - Source: https://github.com/REALAVAT/ember-saffron, no licence file,
   technique only
 - Sector: restaurant

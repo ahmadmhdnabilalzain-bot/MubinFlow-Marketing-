@@ -3,7 +3,8 @@
 Read from published source code (public repositories), never from a
 title. Every licence file was read. MIT entries may be adapted with
 credit; code that needs GSAP is rebuilt with open tools (Motion, CSS
-scroll timelines, Lenis), so only the idea is taken. Technique only.
+scroll timelines), so only the idea is taken. Technique only. Where a
+source uses Lenis it is studied only: our builds keep native scroll.
 Speed, Phone and Arabic lines are advice for our build, not claims
 about the demo.
 
@@ -18,7 +19,7 @@ about the demo.
   grid-template-columns, then give each column a lag that grows by
   index (or toward the centre) inside a per-frame update; the update
   is skipped when reduced motion is set
-- Built with: Lenis, Motion, CSS custom properties
+- Built with: Motion, CSS custom properties
 - Speed: transform only on columns, not on every card
 - Phone: one or two columns, so the lag effect shrinks
 - Arabic: column order mirrors, so the lag order flips to follow
@@ -34,7 +35,7 @@ about the demo.
 - Key code idea: set a perspective variable on the grid wrapper and
   scrub random z offsets (between far behind and just in front) per
   item with linear easing
-- Built with: CSS perspective, Motion, Lenis
+- Built with: CSS perspective, Motion
 - Speed: images pre-decoded; promote only items near the viewport
 - Phone: perspective reduced, z range smaller
 - Arabic: grid fills from the right; z motion needs no change
@@ -50,7 +51,7 @@ about the demo.
 - Key code idea: every effect is a scrubbed tween per column with
   clamped start and end so the first and last screens stay still;
   the whole set only registers inside a no-preference media query
-- Built with: Motion scroll(), CSS animation-timeline, Lenis
+- Built with: Motion scroll(), CSS animation-timeline
 - Speed: motion registered only when reduced motion is not set
 - Phone: columns collapse to two; rows effects only
 - Arabic: reverse x offsets; rows read right to left
@@ -83,7 +84,7 @@ about the demo.
 - Key code idea: position sections sticky, then scrub the leaving
   section from brightness 100% and contrast 100% to dim and harsh,
   leaving the last section untouched
-- Built with: CSS position sticky, animation-timeline view(), Lenis
+- Built with: CSS position sticky, animation-timeline view()
 - Speed: sticky is native; dim with a dark overlay, not a filter
 - Phone: works as is; avoid sections taller than the screen
 - Arabic: only horizontal variants need mirroring
@@ -98,7 +99,7 @@ about the demo.
 - Techniques: scroll-pinned, scroll-scrub, smooth-scroll, editorial
 - Key code idea: a scrubbed timeline per panel mixes a strong ease
   on position with a filter change on the image inside
-- Built with: CSS sticky, Motion, Lenis
+- Built with: CSS sticky, Motion
 - Speed: grey to colour as an overlay fade, not a filter
 - Phone: native scroll; panels stack
 - Arabic: slide direction follows reading direction
@@ -129,7 +130,7 @@ about the demo.
 - Techniques: scroll-scrub, bento, smooth-scroll
 - Key code idea: offsets are written as functions so ScrollTrigger
   measures them again after every resize and refresh
-- Built with: Motion, Lenis, CSS grid
+- Built with: Motion, CSS grid
 - Speed: measure once per resize, not per frame
 - Phone: two columns, shorter distances
 - Arabic: mirror the origin edges
@@ -169,6 +170,8 @@ about the demo.
 - Use for: project indexes
 
 ### Endless scroll loop (github.com/codrops/LoopScrolling)
+- It rewrites the scroll position: use it inside a small contained list
+  only, never on the page.
 - Source: https://github.com/codrops/LoopScrolling, licence MIT
   (adapt with credit; needs GSAP, so rebuild)
 - Sector: studio
@@ -178,7 +181,7 @@ about the demo.
 - Key code idea: the first item scales to zero in Y from its bottom
   edge while the last item scales from zero from its top, and the
   scroll position is wrapped when it reaches either end
-- Built with: Lenis, Motion
+- Built with: Motion
 - Speed: very few elements; list kept short for cheap wrap
 - Phone: works with touch scroll as is
 - Arabic: no change for vertical lists
@@ -217,6 +220,8 @@ about the demo.
 - Use for: card-based products, case studies
 
 ### Fullscreen scroll slideshow (github.com/codrops/FullscreenScroll)
+- Studied only: it captures the wheel to step between slides, which we
+  refuse. Use native scroll with CSS scroll-snap.
 - Source: https://github.com/codrops/FullscreenScroll, licence MIT
   (adapt with credit; needs GSAP Observer, so rebuild)
 - Sector: studio

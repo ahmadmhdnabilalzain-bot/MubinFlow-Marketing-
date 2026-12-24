@@ -5,6 +5,7 @@ list read for structure. Licence is stated per entry; "technique only"
 means no code may be taken. Not seen running.
 
 ### DOM-synced WebGL scroll rig (https://github.com/14islands/r3f-scroll-rig)
+- Its inertia scroll (Lenis) is studied only; keep native scroll.
 - Sector: agency, portfolio
 - Idea: real page images and text are replaced by WebGL planes that scroll in
   lockstep
@@ -186,7 +187,8 @@ means no code may be taken. Not seen running.
 - Built with: troika-three-text
 - Speed: glyph atlas built in a worker; preload characters
 - Phone: unchanged
-- Arabic: check Arabic shaping or overlay HTML text
+- Arabic: not shaped by the browser; set Arabic as real HTML text over the
+  canvas
 - Use for: text in 3D
 - Source: https://github.com/protectwise/troika, licence MIT, code can be
   adapted with credit
