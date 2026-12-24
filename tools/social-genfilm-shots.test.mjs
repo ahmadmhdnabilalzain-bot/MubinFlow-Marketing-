@@ -129,11 +129,13 @@ test('no cap refusal; every paid call is counted first', async () => {
   assert.ok(calls.some((c) => c.what.includes('cast')));
   assert.ok(calls.some((c) => c.what.includes('test take')));
   assert.ok(calls.some((c) => c.what === 'shot s2'));
+  assert.ok(calls.length >= 3, 'cast, test take and shot are counted');
   assert.ok(calls.every((c) => c.usd > 0));
 });
 
+const lineCount = (file) => fs.readFileSync(new URL(file,
+  import.meta.url), 'utf8').split('\n').length;
+
 test('the film file is under 300 lines', () => {
-  const text = fs.readFileSync(new URL('./lib/social-genfilm.mjs',
-    import.meta.url), 'utf8');
-  assert.ok(text.split('\n').length <= 300);
+  assert.ok(lineCount('./lib/social-genfilm.mjs') <= 300);
 });

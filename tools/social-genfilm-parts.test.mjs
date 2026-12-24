@@ -91,7 +91,9 @@ test('a picture that fails three times holds, naming it', async () => {
 
 test('no picture asks for national dress or a flag', async () => {
   const { log } = await make();
-  for (const l of log.filter((x) => x.name === 'picture')) {
+  const pictures = log.filter((x) => x.name === 'picture');
+  assert.ok(pictures.length > 0, 'no picture was asked for');
+  for (const l of pictures) {
     assert.match(l.arg.prompt, /no national dress and no flag/);
   }
 });
