@@ -63,6 +63,7 @@ export const ALLOW = [
     ['seo-geo-g-content.mjs', 'f.text'], ['seo-geo-g-intl.mjs', 'f.text'],
     ['ui-bans.mjs', 't.slice(0, 87)'],
     ['card-text-rules.mjs', 'l.slice(0, 80)'],
+    ['word-notes.mjs', 'l.trim().slice(0, 80)'],
     // the comment is kept whole; a lesson's field holds 160
     ['app-lessons.mjs', 'scrub(comment, terms)'],
     // the profile's `why` field holds 400; a longer one is refused there
