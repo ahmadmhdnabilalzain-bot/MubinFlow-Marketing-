@@ -15,6 +15,8 @@ export const MIN_MADE_SECONDS = 3;
 export const WORDS_A_SECOND = 2.5;
 export const BEAT_KINDS = ['social', 'trailer', 'launch'];
 
+import { emiratiFault } from './national-dress.mjs';
+
 const str = (x) => typeof x === 'string' && x.trim() !== '';
 const FAST = new RegExp('\\b(fight(s|ing)?|danc(e|es|ing)|run(s|ning)?|'
   + 'sprint\\w*|chas(e|es|ing)|jump(s|ing)?|skat(e|es|ing))\\b', 'i');
@@ -140,20 +142,20 @@ function onceFaults(film, list) {
 // Ruled 24 December: no client piece carries generated music until the
 // licence is in place, and no generated person wears Emirati national
 // dress, is presented as Emirati or speaks its dialect.
-const EMIRATI = new RegExp('\\b(kandoo?ra|kandura|ghutra|agal|shayla|'
-  + 'emirati)\\b|كندورة|غترة', 'i');
+/** Every string in a value, each on its own line. */
+const wordsIn = (v) => (typeof v === 'string' ? v : v && typeof v
+  === 'object' ? Object.values(v).map(wordsIn).join('\n') : '');
 
 function settledFaults(film, list, shots) {
   const music = film.beat === true || film.score !== undefined
     || shots.some((e) => str(e?.sound?.music) && e.sound.music !== 'none');
-  const words = JSON.stringify([film.shots, film.speaker, film.guest, shots,
+  const words = wordsIn([film.shots, film.speaker, film.guest, shots,
     list.cast, list.clothes, list.story, list.storyboard]);
+  const ruled = emiratiFault(words);
   return [...(music ? ['no generated music in a client piece until the '
     + 'licence is in place: every shot states music "none", and the film '
     + 'has no `beat` or `score`'] : []),
-  ...(EMIRATI.test(words) ? ['no generated person wears Emirati national '
-    + 'dress, is presented as Emirati or speaks Emirati dialect; the '
-    + 'client may supply their own people'] : [])];
+  ...(ruled ? [`${ruled}; the client may supply their own people`] : [])];
 }
 
 export function ruleFaults({ film, list, plan, dir }) {

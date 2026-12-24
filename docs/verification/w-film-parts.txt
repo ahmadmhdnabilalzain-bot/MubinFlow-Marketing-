@@ -173,3 +173,196 @@ old picture numbering left in: image 2 is the baker's face. A shot with made
 files now drops those sentences, puts the speaker's face at image 1, and
 names a prop's second picture "another angle". Covered by
 tools/social-genfilm-shots.test.mjs, "no old picture number is left".
+
+== After the merge: free run, --free --requests (no paid call)
+Brief in English only: the Arabic checker is not installed here.
+The first paid shot door throws, so the reel is held.
+
+soc-film live proof: one reel, writer scripted
+business Dune Bakery; start 2026-12-21T08:00:00.000Z
+payment: a signed Stripe test-mode event, verified; order paid
+first set: 
+final: p1:reel:held done=undefined
+
+--- the pieces
+p1 reel 2027-01-18 standIn=false files=
+  EN: Fresh from the oven at seven. Dune Bakery, Al Quoz.
+--- the senior seat's answers (the film it was given)
+repairs sent to the writer: 5 (the shut shot door, each time)
+paid doors reached: shot, shot, shot, shot, shot
+--- asked
+shot test1: reference-to-video on muse_video_2_0, 4 s
+  reference 1: p1-cast-1.png (11183 bytes)
+  reference 2: p1-cast-1-threeQuarter.png (11183 bytes)
+  reference 3: p1-cast-1-full.png (11183 bytes)
+  reference 4: p1-place-1.png (11183 bytes)
+  reference 5: p1-prop-2-1.png (11183 bytes)
+  reference 6: p1-prop-2-3.png (11183 bytes)
+  prompt: @Image1 is baker, face: Face, headscarf and build only, from the 
+character sheet; pose and light come from this scene. Keep the face and build 
+exactly. Wears: Plain charcoal long-sleeved cotton top with sleeves pushed up a 
+little, plain dark headscarf wrapped close and tucked at the neck, worn oatmeal 
+linen apron with creases and flour at the hip. No lettering or logo. @Image2 is 
+baker, three quarters: Face, headscarf and build only, from the character 
+sheet; pose and light come from this scene. Keep the face and build exactly. 
+Wears: Plain charcoal long-sleeved cotton top with sleeves pushed up a little, 
+plain dark headscarf wrapped close and tucked at the neck, worn oatmeal linen 
+apron with creases and flour at the hip. No lettering or logo. @Image3 is 
+baker, full body: Face, headscarf and build only, from the character sheet; 
+pose and light come from this scene. Keep the face and build exactly. Wears: 
+Plain charcoal long-sleeved cotton top with sleeves pushed up a little, plain 
+dark headscarf wrapped close and tucked at the neck, worn oatmeal linen apron 
+with creases and flour at the hip. No lettering or logo. @Image4 is the place, 
+bakery counter: Set, counter position, wall, oven and window light direction. 
+Ignore any people in it. @Image5 is the oven cloth: Shape and fabric of the 
+cloth under her hands. Keep its shape. @Image6 is the oven cloth, another 
+angle: Shape and fabric of the cloth under her hands. Keep its shape. Look: Low 
+morning daylight from the shop window at screen left is the main source. A weak 
+warm glow comes from the deck oven behind at screen right. The side of her face 
+nearest the camera sits in soft shade; Crust gold and honey wood against a 
+muted grey-green tiled wall and her charcoal top; Cinema camera: 50 mm at T2 
+for the baker, 85 mm close for the loaves, shallow but readable depth, no zoom; 
+Fine light grain, visible skin pores, flour dust, scratched and oiled wood, 
+small heat marks on the steel tray. Ends: The baker stands behind the counter 
+with the cloth under her hands. The tray of loaves is just out of frame at 
+screen left, behind the counter. Screen direction: She faces the camera and 
+stays in place. Eyeline: Straight into the lens. She stands behind the counter 
+in warm morning light and greets the camera No music. Vertical film, no text on 
+screen.
+--- asked
+shot test1: reference-to-video on happy_wan, 4 s
+  reference 1: p1-cast-1.png (11183 bytes)
+  reference 2: p1-cast-1-threeQuarter.png (11183 bytes)
+  reference 3: p1-cast-1-full.png (11183 bytes)
+  reference 4: p1-place-1.png (11183 bytes)
+  reference 5: p1-prop-2-1.png (11183 bytes)
+  reference 6: p1-prop-2-3.png (11183 bytes)
+  prompt: Image 1 is baker, face: Face, headscarf and build only, from the 
+character sheet; pose and light come from this scene. Keep the face and build 
+exactly. Wears: Plain charcoal long-sleeved cotton top with sleeves pushed up a 
+little, plain dark headscarf wrapped close and tucked at the neck, worn oatmeal 
+linen apron with creases and flour at the hip. No lettering or logo. Image 2 is 
+baker, three quarters: Face, headscarf and build only, from the character 
+sheet; pose and light come from this scene. Keep the face and build exactly. 
+Wears: Plain charcoal long-sleeved cotton top with sleeves pushed up a little, 
+plain dark headscarf wrapped close and tucked at the neck, worn oatmeal linen 
+apron with creases and flour at the hip. No lettering or logo. Image 3 is 
+baker, full body: Face, headscarf and build only, from the character sheet; 
+pose and light come from this scene. Keep the face and build exactly. Wears: 
+Plain charcoal long-sleeved cotton top with sleeves pushed up a little, plain 
+dark headscarf wrapped close and tucked at the neck, worn oatmeal linen apron 
+with creases and flour at the hip. No lettering or logo. Image 4 is the place, 
+bakery counter: Set, counter position, wall, oven and window light direction. 
+Ignore any people in it. Image 5 is the oven cloth: Shape and fabric of the 
+cloth under her hands. Keep its shape. Image 6 is the oven cloth, another 
+angle: Shape and fabric of the cloth under her hands. Keep its shape. Look: Low 
+morning daylight from the shop window at screen left is the main source. A weak 
+warm glow comes from the deck oven behind at screen right. The side of her face 
+nearest the camera sits in soft shade; Crust gold and honey wood against a 
+muted grey-green tiled wall and her charcoal top; Cinema camera: 50 mm at T2 
+for the baker, 85 mm close for the loaves, shallow but readable depth, no zoom; 
+Fine light grain, visible skin pores, flour dust, scratched and oiled wood, 
+small heat marks on the steel tray. Ends: The baker stands behind the counter 
+with the cloth under her hands. The tray of loaves is just out of frame at 
+screen left, behind the counter. Screen direction: She faces the camera and 
+stays in place. Eyeline: Straight into the lens. She stands behind the counter 
+in warm morning light and greets the camera No music. Vertical film, no text on 
+screen.
+--- asked
+shot s1: reference-to-video on muse_video_2_0, 5 s
+  reference 1: p1-cast-1.png (11183 bytes)
+  reference 2: p1-cast-1-threeQuarter.png (11183 bytes)
+  reference 3: p1-cast-1-full.png (11183 bytes)
+  reference 4: p1-place-1.png (11183 bytes)
+  reference 5: p1-prop-2-1.png (11183 bytes)
+  reference 6: p1-prop-2-3.png (11183 bytes)
+  voice: 48736 bytes
+  prompt: @Image1 is baker, face: Face, headscarf and build only, from the 
+character sheet; pose and light come from this scene. Keep the face and build 
+exactly. Wears: Plain charcoal long-sleeved cotton top with sleeves pushed up a 
+little, plain dark headscarf wrapped close and tucked at the neck, worn oatmeal 
+linen apron with creases and flour at the hip. No lettering or logo. @Image2 is 
+baker, three quarters: Face, headscarf and build only, from the character 
+sheet; pose and light come from this scene. Keep the face and build exactly. 
+Wears: Plain charcoal long-sleeved cotton top with sleeves pushed up a little, 
+plain dark headscarf wrapped close and tucked at the neck, worn oatmeal linen 
+apron with creases and flour at the hip. No lettering or logo. @Image3 is 
+baker, full body: Face, headscarf and build only, from the character sheet; 
+pose and light come from this scene. Keep the face and build exactly. Wears: 
+Plain charcoal long-sleeved cotton top with sleeves pushed up a little, plain 
+dark headscarf wrapped close and tucked at the neck, worn oatmeal linen apron 
+with creases and flour at the hip. No lettering or logo. @Image4 is the place, 
+bakery counter: Set, counter position, wall, oven and window light direction. 
+Ignore any people in it. @Image5 is the oven cloth: Shape and fabric of the 
+cloth under her hands. Keep its shape. @Image6 is the oven cloth, another 
+angle: Shape and fabric of the cloth under her hands. Keep its shape. Look: Low 
+morning daylight from the shop window at screen left is the main source. A weak 
+warm glow comes from the deck oven behind at screen right. The side of her face 
+nearest the camera sits in soft shade; Crust gold and honey wood against a 
+muted grey-green tiled wall and her charcoal top; Cinema camera: 50 mm at T2 
+for the baker, 85 mm close for the loaves, shallow but readable depth, no zoom; 
+Fine light grain, visible skin pores, flour dust, scratched and oiled wood, 
+small heat marks on the steel tray. Ends: The baker stands behind the counter 
+with the cloth under her hands. The tray of loaves is just out of frame at 
+screen left, behind the counter. Screen direction: She faces the camera and 
+stays in place. Eyeline: Straight into the lens. She stands behind the counter 
+in warm morning light and greets the camera. Camera: locked-off, the frame does 
+not move. Lens: 50 mm lens, natural depth. @Image1 is the speaker: A woman in 
+her thirties in a plain dark long-sleeved top and headscarf, behind a bakery 
+counter. Keep the face and clothes exactly. The speaker looks at the camera and 
+speaks, and the mouth follows the words of the voice. Lens: 50 mm, T2. Camera: 
+Held by an operator standing still, with a very slight natural drift. No zoom.. 
+No music. Speech: In English, clear neutral international accent, warm and 
+unhurried: "Fresh from the oven at seven. Come by." She starts at once; her 
+eyes crease on "Come by". Quiet oven hum and shop room tone. No subtitles.. 
+Vertical film, no text on screen.
+--- asked
+shot s1: reference-to-video on muse_video_2_0, 5 s
+  reference 1: p1-cast-1.png (11183 bytes)
+  reference 2: p1-cast-1-threeQuarter.png (11183 bytes)
+  reference 3: p1-cast-1-full.png (11183 bytes)
+  reference 4: p1-place-1.png (11183 bytes)
+  reference 5: p1-prop-2-1.png (11183 bytes)
+  reference 6: p1-prop-2-3.png (11183 bytes)
+  voice: 48736 bytes
+  prompt: @Image1 is baker, face: Face, headscarf and build only, from the 
+character sheet; pose and light come from this scene. Keep the face and build 
+exactly. Wears: Plain charcoal long-sleeved cotton top with sleeves pushed up a 
+little, plain dark headscarf wrapped close and tucked at the neck, worn oatmeal 
+linen apron with creases and flour at the hip. No lettering or logo. @Image2 is 
+baker, three quarters: Face, headscarf and build only, from the character 
+sheet; pose and light come from this scene. Keep the face and build exactly. 
+Wears: Plain charcoal long-sleeved cotton top with sleeves pushed up a little, 
+plain dark headscarf wrapped close and tucked at the neck, worn oatmeal linen 
+apron with creases and flour at the hip. No lettering or logo. @Image3 is 
+baker, full body: Face, headscarf and build only, from the character sheet; 
+pose and light come from this scene. Keep the face and build exactly. Wears: 
+Plain charcoal long-sleeved cotton top with sleeves pushed up a little, plain 
+dark headscarf wrapped close and tucked at the neck, worn oatmeal linen apron 
+with creases and flour at the hip. No lettering or logo. @Image4 is the place, 
+bakery counter: Set, counter position, wall, oven and window light direction. 
+Ignore any people in it. @Image5 is the oven cloth: Shape and fabric of the 
+cloth under her hands. Keep its shape. @Image6 is the oven cloth, another 
+angle: Shape and fabric of the cloth under her hands. Keep its shape. Look: Low 
+morning daylight from the shop window at screen left is the main source. A weak 
+warm glow comes from the deck oven behind at screen right. The side of her face 
+nearest the camera sits in soft shade; Crust gold and honey wood against a 
+muted grey-green tiled wall and her charcoal top; Cinema camera: 50 mm at T2 
+for the baker, 85 mm close for the loaves, shallow but readable depth, no zoom; 
+Fine light grain, visible skin pores, flour dust, scratched and oiled wood, 
+small heat marks on the steel tray. Ends: The baker stands behind the counter 
+with the cloth under her hands. The tray of loaves is just out of frame at 
+screen left, behind the counter. Screen direction: She faces the camera and 
+stays in place. Eyeline: Straight into the lens. She stands behind the counter 
+in warm morning light and greets the camera. Camera: locked-off, the frame does 
+not move. Lens: 50 mm lens, natural depth. @Image1 is the speaker: A woman in 
+her thirties in a plain dark long-sleeved top and headscarf, behind a bakery 
+counter. Keep the face and clothes exactly. The speaker looks at the camera and 
+speaks, and the mouth follows the words of the voice. Lens: 50 mm, T2. Camera: 
+Held by an operator standing still, with a very slight natural drift. No zoom.. 
+No music. Speech: In English, clear neutral international accent, warm and 
+unhurried: "Fresh from the oven at seven. Come by." She starts at once; her 
+eyes crease on "Come by". Quiet oven hum and shop room tone. No subtitles.. 
+Vertical film, no text on screen.
+--- asked
+shot s1: reference-to-video on muse_video_2_0, 5 s

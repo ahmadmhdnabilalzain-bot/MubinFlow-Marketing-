@@ -45,7 +45,7 @@ test('every shot carries the made person, place and prop', async () => {
       const bytes = fs.readFileSync(path.join(dir, f));
       assert.ok(s.refs.some((x) => x.equals(bytes)));
     }
-    assert.match(s.prompt, /Wears: dark abaya and apron|Wears:/);
+    assert.match(s.prompt, /Wears: dark shirt and apron/);
     assert.match(s.prompt, /Look: the window/);
     assert.match(s.prompt, /Ends:/);
     assert.equal(s.start, undefined);

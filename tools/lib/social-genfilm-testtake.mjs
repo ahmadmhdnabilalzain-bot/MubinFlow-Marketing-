@@ -12,12 +12,12 @@ import { bindShot } from './social-genfilm-shotrefs.mjs';
 
 /** At most 5 s; Muse makes 4 s at least. */
 export const TEST_SECONDS = 4;
-export async function makeTestTake({ film, id, dir, d, list, takes, shot, pair,
-  name }) {
+export async function makeTestTake({ film, id, dir, d, list, takes, tie, shot,
+  pair, name }) {
   const plan = planShots(film).shots;
   const s = plan.find((p) => p.id === shot.shot);
   const models = pair ? MODELS : [shot.model ?? DEFAULT_MODEL];
-  const n = takes.length + 1;
+  const n = (readMade(madeFile(dir, id)).testTake?.length ?? 0) + 1;
   // only this framing's own refusal goes back with the request
   const last = takes.filter((t) => t.shot?.framing === shot.framing).at(-1);
   const files = [];
@@ -38,7 +38,8 @@ export async function makeTestTake({ film, id, dir, d, list, takes, shot, pair,
     costUsd += got.costUsd ?? 0;
   }
   const made = readMade(madeFile(dir, id));
-  made.testTake = [...takes, { files, seconds: TEST_SECONDS, shot: {
+  made.testTake = [...(made.testTake ?? []), { files, tied: tie,
+    seconds: TEST_SECONDS, shot: {
     framing: shot.framing, light: list.look.light, motion: shot.camera,
     person: shot.person ? list.cast[0]?.role ?? 'a person' : null,
     place: list.places[0].name } }];
