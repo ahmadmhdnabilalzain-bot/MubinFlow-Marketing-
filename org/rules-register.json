@@ -29870,6 +29870,33 @@
    "kinds": "all"
   },
   {
+   "id": "L-5bd",
+   "source": {
+    "ledger": "5bd",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"when its a text like a logo for example i dont mind doing ",
+    "it by code but it has to be extremely done well with ",
+    "advanced code language. but objects or anything else is a ",
+    "no\""
+   ],
+   "applies": [
+    "3D",
+    "picture",
+    "logo",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Code-drawn pictures and logo symbols refused on every ",
+    "road; lettering passes only through the craft gate."
+   ],
+   "kinds": "logo-and-identity social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
