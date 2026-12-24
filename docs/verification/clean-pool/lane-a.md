@@ -6,19 +6,20 @@ show, and the recording where a time was in doubt (vibrant-wellness,
 m2-clinic, navigate). "Held" counts the sentences, list items and table rows
 of parts 2 to 9 with no fault found. Pointer, sound, code and load lines rest
 on the study only.
+Mends re-read at 9ba7816da: all 16 as asked.
 
 | Case | Held | Faults | Mended |
 |------|------|--------|--------|
-| anima-wellness | 79 | 5 | - |
-| vibrant-wellness | 76 | 2 | - |
-| m2-clinic | 71 | 1 | - |
-| google-cloud-healthcare | 63 | 3 | - |
-| good-meat | 68 | 1 | - |
-| seed | 73 | 1 | - |
-| navigate | 61 | 3 | - |
-| artis-milky-way | 69 | 0 | - |
-| esa-eclipse-trio | 66 | 0 | - |
-| All nine | 626 | 16 | - |
+| anima-wellness | 79 | 5 | 5 |
+| vibrant-wellness | 76 | 2 | 2 |
+| m2-clinic | 71 | 1 | 1 |
+| google-cloud-healthcare | 63 | 3 | 3 |
+| good-meat | 68 | 1 | 1 |
+| seed | 73 | 1 | 1 |
+| navigate | 61 | 3 | 3 |
+| artis-milky-way | 69 | 0 | 0 |
+| esa-eclipse-trio | 66 | 0 | 0 |
+| All nine | 626 | 16 | 16 |
 
 ## anima-wellness
 
