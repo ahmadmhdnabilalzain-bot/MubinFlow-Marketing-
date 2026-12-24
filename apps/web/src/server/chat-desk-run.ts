@@ -69,7 +69,8 @@ async function perform(d: DeskDeps, client: string, service: string,
 const settle = (t: Talk, ids: Set<string>): Talk => ({ ...t, fails: 0,
   nextTry: 0, lease: null, run: null, cleared: t.lines.length,
   said: t.said.map((m) =>
-    ids.has(m.id) ? { ...m, state: "done" as const, text: "" } : m) });
+    m.state === "aside" ? { ...m, settled: true }
+      : ids.has(m.id) ? { ...m, state: "done" as const, text: "" } : m) });
 
 /** Writes how the turn went, unless another worker now holds it. */
 async function finish(d: DeskDeps, client: string, service: string,
