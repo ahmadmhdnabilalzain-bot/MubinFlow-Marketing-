@@ -85,7 +85,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"a22dd3a8c7",
+   "hash":"c3c0ac6d9a",
    "tags":[
    "price","plans","line","shoot","cost","shot","length","model"
   ],"sections":[
@@ -95,10 +95,10 @@
    [53,2,"FFmpeg and probes"],
    [64,2,"The edit suite and the cost sheet"],
    [90,2,"A shoot"],
-   [132,2,"The finishing and mixing tools"],
-   [143,2,"What no tool does for the plan"],
-   [152,2,"Choosing a route for a shot"],
-   [168,2,"Traps"]
+   [133,2,"The finishing and mixing tools"],
+   [144,2,"What no tool does for the plan"],
+   [153,2,"Choosing a route for a shot"],
+   [169,2,"Traps"]
   ]},
   {"file":
    "uae.md",
@@ -952,15 +952,15 @@
   ]},
   {"file":
    "plan-a-hero-film.md",
-   "hash":"085a00752c",
+   "hash":"5d06380d6d",
    "tags":[
-   "film","plan","shot","done","master","versions","attempts","estimate"
+   "film","plan","shot","done","master","versions","estimate","first"
   ],"sections":[
    [1,1,"Playbook: plan a hero film"],
    [5,2,"Trigger"],
    [11,2,"Inputs"],
    [18,2,"Steps"],
-   [82,2,"Chapter structure for a 90 s film [judgment]"],
+   [82,2,"Chapter structure for a 60 s film [judgment]"],
    [90,2,"Decision points"],
    [101,2,"Quality gate"],
    [107,2,"Output"],
@@ -1032,7 +1032,7 @@
   ]},
   {"file":
    "qc-time-and-technical-rejection.md",
-   "hash":"12387b68f4",
+   "hash":"f824c2959b",
    "tags":[
    "files","check","hours","approvals","fixed","loudness","time",
    "version"
@@ -1052,39 +1052,39 @@
   ]},
   {"file":
    "review-gates.md",
-   "hash":"2bf6f9d50d",
+   "hash":"a9fcf8478d",
    "tags":[
-   "gates","attempt","rounds","shot","date","client","days","seconds"
+   "gates","rounds","attempt","date","shot","client","days","seconds"
   ],"sections":[
    [1,1,"Playbook: review gates for a generated film"],
    [5,2,"Trigger"],
    [10,2,"Inputs"],
    [18,2,"Steps"],
-   [55,2,"Review of the attempts"],
-   [73,2,"Choosing between versions"],
-   [81,2,"Decision points"],
-   [93,2,"Output"],
-   [98,2,"Quality gate"],
-   [103,2,"Failure modes"],
-   [109,2,"Effort"]
+   [54,2,"Review of the attempts"],
+   [72,2,"Choosing between versions"],
+   [80,2,"Decision points"],
+   [92,2,"Output"],
+   [97,2,"Quality gate"],
+   [102,2,"Failure modes"],
+   [108,2,"Effort"]
   ]},
   {"file":
    "scope-a-brief-to-the-estimate.md",
-   "hash":"72dfbcddd8",
+   "hash":"089b82065b",
    "tags":[
-   "line","step","estimate","shot","editing","voice","units","count"
+   "line","step","estimate","shot","editing","voice","rates","units"
   ],"sections":[
    [1,1,"Playbook: scope a many-piece brief against the estimate"],
    [5,2,"Trigger"],
    [12,2,"Inputs"],
    [20,2,"Steps"],
-   [75,2,"Decision points"],
-   [88,2,"Output"],
-   [96,2,"Quality gate"],
-   [101,2,"Failure modes"],
-   [108,2,"Effort"],
-   [112,2,"Traps"],
-   [120,2,"Choosing"]
+   [74,2,"Decision points"],
+   [87,2,"Output"],
+   [95,2,"Quality gate"],
+   [100,2,"Failure modes"],
+   [107,2,"Effort"],
+   [111,2,"Traps"],
+   [119,2,"Choosing"]
   ]},
   {"file":
    "storage-and-disclosure.md",
@@ -1101,7 +1101,7 @@
   ]},
   {"file":
    "write-the-production-plan.md",
-   "hash":"7c726fbb10",
+   "hash":"f917ec500d",
    "tags":[
    "plan","line","steps","every","shot","estimate","attempt","piece"
   ],"sections":[
