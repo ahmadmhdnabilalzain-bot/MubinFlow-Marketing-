@@ -38,8 +38,17 @@ async function team(client: string, talk: string, cause: string) {
   if (!r.ok) console.error(`chat notice not sent: ${r.message}`);
 }
 
+/** Where the talks are kept: the host's database, else the service's
+ * folder (the run folder when none is named), as every service does;
+ * memory only when no folder exists at all. */
+export async function deskRecords() {
+  const m = await loadServer<typeof import("./social-view-node")>(
+    "social-view-node.ts");
+  return m.serviceRecords() ?? records();
+}
+
 async function make(): Promise<ChatDesk> {
-  return chatDesk({ records: await records(), engine: deskEngine(),
+  return chatDesk({ records: await deskRecords(), engine: deskEngine(),
     id: `chat-${process.pid}-${randomUUID().slice(0, 8)}`,
     now: () => Date.now(), judge: (t) => judge(t, ""), team,
     log: (line) => console.error(line) });

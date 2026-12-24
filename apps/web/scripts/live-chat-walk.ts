@@ -117,6 +117,16 @@ await L.waitForFunction(() => !document.querySelector(
 await sleep(3);
 await shot(L, "10-laptop-answered");
 log(`talk:\n${(await talk(L)).join("\n")}`);
+// a second order of the same client, in its own talk
+await L.goto(`${url}/client/chat?service=logo-identity`,
+  { timeout: 180_000, waitUntil: "networkidle" });
+const start2 = L.locator('[data-testid="chat-none"] button');
+if (await start2.count()) {
+  await start2.click();
+  await L.waitForSelector('[data-testid="reply"]', { timeout: 90_000 });
+} else log("the second service offers no start: no second order here");
+await shot(L, "10b-laptop-second-order");
+log(`second order:\n${(await talk(L)).join("\n")}`);
 await L.close();
 await P.close();
 
