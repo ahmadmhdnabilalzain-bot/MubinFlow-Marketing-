@@ -123,10 +123,14 @@
    "instead": [
     "email code"
    ],
-   "gap": [
-    "enforced by vitest tests; no attempt wired here"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "packages/client-api/src/routes.ts",
+    "fn": "ROUTES"
+   },
+   "attempt": {
+    "file": "apps/web/tests/client-api.test.ts",
+    "test": "takes no phone number as a way in"
+   }
   },
   {
    "id": "4ft",
@@ -255,10 +259,14 @@
    "instead": [
     "host settings"
    ],
-   "gap": [
-    "name check covers names, not documents"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "tools/debt-w1.test.mjs",
+    "fn": "contactLeaks"
+   },
+   "attempt": {
+    "file": "tools/debt-w1.test.mjs",
+    "test": "planted 4vl: a leaked contact"
+   }
   }
  ]
 }

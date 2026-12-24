@@ -155,10 +155,14 @@
    "instead": [
     "packages"
    ],
-   "gap": [
-    "packs are scanned only; no order-code refusal"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "tools/lib/period-model-scan.mjs",
+    "fn": "hits"
+   },
+   "attempt": {
+    "file": "tools/period-model-packs.test.mjs",
+    "test": "4nr: the pack scan catches a planted"
+   }
   },
   {
    "id": "4md",
@@ -169,11 +173,14 @@
    "instead": [
     "log and report the spend"
    ],
-   "gap": [
-    "claude calls are uncapped (tools/claude-uncapped.test.mjs); other",
-    "caps not scanned"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "tools/lib/council-gate.mjs",
+    "fn": "capProblem"
+   },
+   "attempt": {
+    "file": "tools/claude-uncapped.test.mjs",
+    "test": "a council of Claude seats alone is not refused"
+   }
   },
   {
    "id": "4ml",

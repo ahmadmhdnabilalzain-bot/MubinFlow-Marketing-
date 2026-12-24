@@ -69,10 +69,14 @@
    "instead": [
     "a plain result"
    ],
-   "gap": [
-    "no check on client views found"
-   ],
-   "due": "2026-12-28"
+   "block": {
+    "file": "packages/contract/src/marketing-hidden-names.ts",
+    "fn": "marketingHiddenNameIn"
+   },
+   "attempt": {
+    "file": "apps/web/tests/client.test.ts",
+    "test": "drops a sentence that names a model"
+   }
   },
   {
    "id": "4pi",
