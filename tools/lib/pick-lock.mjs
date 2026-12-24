@@ -1,6 +1,6 @@
-// The client's own pick reaches the order file only once it is locked
-// (LEDGER 4rn): for five minutes after the first pick the client may
-// change it in the app, and no work on the concept starts before then.
+// The client's own pick reaches the order file once its lock time has
+// come. A new record locks at the moment of the pick (LEDGER 4yc: no
+// change window), so work starts at once.
 // The app files the pick as a `concept-pick` record (packages/contract
 // marketing-concept-pick); the flow reads `order.picks`. This is the
 // one bridge: at `lockedAt` the record is put on the order through the

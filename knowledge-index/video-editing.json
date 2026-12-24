@@ -70,17 +70,17 @@
   ]},
   {"file":
    "broll-and-archive.md",
-   "hash":"76e373386a",
+   "hash":"80e0fc102f",
    "tags":[
-   "shot","cutaway","stock","footage","archive","shows","words","place"
+   "shot","cutaway","footage","stock","archive","shows","words","client"
   ],"sections":[
    [1,1,"B-roll and archive footage"],
    [11,2,"Choosing B-roll that illustrates the words accurately"],
    [31,2,"Unrelated or repeated stock"],
-   [44,2,"Matching action, light, colour and movement for cutaways"],
-   [63,2,"A searchable library"],
-   [78,2,"Archive footage in its right context"],
-   [92,2,"Failure modes"]
+   [47,2,"Matching action, light, colour and movement for cutaways"],
+   [66,2,"A searchable library"],
+   [81,2,"Archive footage in its right context"],
+   [95,2,"Failure modes"]
   ]},
   {"file":
    "choosing-takes.md",
@@ -621,26 +621,26 @@
   ]},
   {"file":
    "problem-solving.md",
-   "hash":"779f04d525",
+   "hash":"d29b05c541",
    "tags":[
    "shot","line","beat","cost","cut-away","frame","inputs","sound"
   ],"sections":[
    [1,1,"Problem-solving"],
    [10,2,"Method"],
    [21,2,"Too little footage"],
-   [34,2,"Flawed audio"],
-   [43,2,"Pacing drags"],
-   [58,2,"A missing shot"],
-   [68,2,"A weak ending"],
-   [78,2,"A mismatched camera or look"],
-   [90,2,"Unfixable colour or exposure"],
-   [101,2,"Re-recording a line and wild tracks"],
-   [116,2,"Retiming, freeze and reverse as covers"],
-   [131,2,"Shake and soft focus"],
-   [144,2,"Restructuring sound to fix pace"],
-   [158,2,"When to say it must be re-shot"],
-   [174,2,"Retime covers, measured here (2026-12-14)"],
-   [183,2,"Choosing"]
+   [35,2,"Flawed audio"],
+   [44,2,"Pacing drags"],
+   [59,2,"A missing shot"],
+   [69,2,"A weak ending"],
+   [79,2,"A mismatched camera or look"],
+   [91,2,"Unfixable colour or exposure"],
+   [102,2,"Re-recording a line and wild tracks"],
+   [117,2,"Retiming, freeze and reverse as covers"],
+   [132,2,"Shake and soft focus"],
+   [145,2,"Restructuring sound to fix pace"],
+   [159,2,"When to say it must be re-shot"],
+   [175,2,"Retime covers, measured here (2026-12-14)"],
+   [184,2,"Choosing"]
   ]},
   {"file":
    "reframe-and-beat-cuts.md",

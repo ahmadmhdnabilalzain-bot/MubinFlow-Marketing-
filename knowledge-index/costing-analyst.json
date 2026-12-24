@@ -963,17 +963,17 @@
   ]},
   {"file":
    "stock-and-font-licence-costing.md",
-   "hash":"29e120d9fa",
+   "hash":"bb19f8429e",
    "tags":[
-   "licence","font","rules","stock","extended","fits","needs","client"
+   "licence","font","rules","stock","client","extended","fits","needs"
   ],"sections":[
    [1,1,"Stock and font licence costing"],
    [5,2,"When to use, and when not"],
-   [12,2,"Stock: what the tiers say"],
-   [22,2,"Fonts: counted by use"],
-   [29,2,"Rules: rule, start, depart, trap"],
-   [52,2,"Choosing"],
-   [62,2,"Quality gate"]
+   [13,2,"Stock: what the tiers say"],
+   [23,2,"Fonts: counted by use"],
+   [30,2,"Rules: rule, start, depart, trap"],
+   [53,2,"Choosing"],
+   [63,2,"Quality gate"]
   ]},
   {"file":
    "talent-usage-and-buyouts.md",

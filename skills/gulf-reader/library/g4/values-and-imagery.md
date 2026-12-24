@@ -18,8 +18,8 @@ fixed in the line.
 
 - What the media law says, line 24; Family and hospitality, 34; Children,
   parents and schools, 48; Dress, modesty and imagery with text, 75; Alcohol,
-  pork and chance cues, 101; Sport and car lines, 130; Money and debt, 141;
-  Choosing the reading approach, 152.
+  pork and chance cues, 101; Sport and car lines, 131; Money and debt, 142;
+  Choosing the reading approach, 153.
 
 ## What the media law says
 

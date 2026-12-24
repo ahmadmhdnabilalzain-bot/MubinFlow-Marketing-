@@ -256,7 +256,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"028e378fa2",
+   "hash":"5b305b0047",
    "tags":[
    "read","brand","colours","tools","export","text","limits","file"
   ],"sections":[
@@ -282,7 +282,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"8444a07d7f",
+   "hash":"8747430952",
    "tags":[
    "arabic","compliance","judgment","design","national","right",
    "advertising","creative"
@@ -290,11 +290,11 @@
    [1,1,"The UAE angle for design"],
    [10,2,"Right-to-left is a design, not a flip"],
    [34,2,"Imagery norms [judgment unless tagged]"],
-   [67,2,"Seasonal visual conventions [judgment]"],
-   [90,2,"Typography notes for the UAE"],
-   [102,2,"Buying behaviour that touches design"],
-   [116,2,"Choosing"],
-   [129,2,"Traps"]
+   [68,2,"Seasonal visual conventions [judgment]"],
+   [91,2,"Typography notes for the UAE"],
+   [103,2,"Buying behaviour that touches design"],
+   [117,2,"Choosing"],
+   [130,2,"Traps"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -1545,18 +1545,18 @@
   ]},
   {"file":
    "geometric-pattern.md",
-   "hash":"885f1e42ca",
+   "hash":"8929111eec",
    "tags":[
-   "star","pattern","repeat","line","texture","unit","constructing",
+   "pattern","repeat","star","line","constructing","texture","unit",
    "edges"
   ],"sections":[
    [1,1,"Pattern, texture and Islamic geometry"],
    [11,2,"When to use"],
-   [18,2,"The families"],
-   [32,2,"Construction"],
-   [55,2,"Tiling and repeat"],
-   [67,2,"Choosing"],
-   [81,2,"Texture and grain"]
+   [23,2,"The families"],
+   [37,2,"Construction"],
+   [60,2,"Tiling and repeat"],
+   [72,2,"Choosing"],
+   [86,2,"Texture and grain"]
   ]},
   {"file":
    "grids.md",
@@ -1576,17 +1576,17 @@
   ]},
   {"file":
    "iconography.md",
-   "hash":"0346521441",
+   "hash":"3c4ffa1b35",
    "tags":[
-   "icon","sizes","checks","drawing","favicons","meaning","small",
+   "icon","sizes","checks","drawing","small","favicons","meaning",
    "layered"
   ],"sections":[
    [1,1,"Iconography: icon systems, app icons and favicons"],
    [11,2,"When to use"],
-   [18,2,"Building a set"],
-   [46,2,"App icons and favicons"],
-   [62,2,"Choosing"],
-   [73,2,"Checks"]
+   [22,2,"Building a set"],
+   [50,2,"App icons and favicons"],
+   [66,2,"Choosing"],
+   [77,2,"Checks"]
   ]},
   {"file":
    "illustration.md",
@@ -1811,7 +1811,7 @@
   ]},
   {"file":
    "tools-canva-depth.md",
-   "hash":"346d6c0eac",
+   "hash":"a3deb49bf4",
    "tags":[
    "brand","canva","fonts","template","colours","plans","templates",
    "tools"
@@ -1821,8 +1821,8 @@
    [19,2,"Brand kit"],
    [36,2,"Templates"],
    [50,2,"Connector"],
-   [60,2,"Limits"],
-   [74,2,"Choosing"]
+   [61,2,"Limits"],
+   [75,2,"Choosing"]
   ]},
   {"file":
    "tools-figma-depth.md",
@@ -2418,23 +2418,23 @@
   ]},
   {"file":
    "logo-identity.md",
-   "hash":"aad40db780",
+   "hash":"890b2b4612",
    "tags":[
-   "arabic","logo","marks","colour","file","identity","latin","text"
+   "arabic","logo","marks","colour","file","identity","latin","letter"
   ],"sections":[
    [1,1,"Playbook: logo and identity execution"],
    [5,2,"Trigger"],
    [16,2,"Inputs"],
    [21,2,"Steps"],
    [58,2,"Writing the identity decision as data"],
-   [87,2,"What the package refuses"],
-   [105,2,"Decision points"],
-   [114,2,"Quality gate"],
-   [119,2,"Output"],
-   [123,2,"Failure modes"],
-   [129,2,"Effort"],
-   [134,2,"Choosing"],
-   [151,2,"More traps"]
+   [88,2,"What the package refuses"],
+   [106,2,"Decision points"],
+   [115,2,"Quality gate"],
+   [120,2,"Output"],
+   [124,2,"Failure modes"],
+   [130,2,"Effort"],
+   [135,2,"Choosing"],
+   [152,2,"More traps"]
   ]},
   {"file":
    "paid-ads.md",

@@ -16,14 +16,14 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"e9693c9012",
+   "hash":"2cd7f9c434",
    "tags":[
    "round","client","never","work","hours","terms","owner","refund"
   ],"sections":[
    [1,1,"Owner terms for a reviewer facing a client push"],
    [14,2,"The terms"],
-   [40,2,"For a reviewer"],
-   [48,2,"Worked case (fictional)"]
+   [41,2,"For a reviewer"],
+   [49,2,"Worked case (fictional)"]
   ]},
   {"file":
    "sources.md",
@@ -222,21 +222,21 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"172edd4795",
+   "hash":"b3f1d63493",
    "tags":[
-   "judgment","read","dress","pages","brand","sheet","compliance",
-   "person"
+   "judgment","read","dress","pages","brand","sheet","person",
+   "compliance"
   ],"sections":[
    [1,1,"The UAE angle for the Quality Reviewer"],
    [16,2,"The cultural check, in four questions"],
-   [60,2,"Symbols and text"],
-   [73,2,"People generated and people real"],
-   [95,2,"Sector sensitivities"],
-   [110,2,"Calendar and timing"],
-   [123,2,"Language and voice"],
-   [134,2,"Choosing"],
-   [147,2,"Traps"],
-   [158,2,"Worked mini-example"]
+   [63,2,"Symbols and text"],
+   [76,2,"People generated and people real"],
+   [98,2,"Sector sensitivities"],
+   [113,2,"Calendar and timing"],
+   [126,2,"Language and voice"],
+   [137,2,"Choosing"],
+   [150,2,"Traps"],
+   [161,2,"Worked mini-example"]
   ]}
  ]},
  {"dir":"checklists","files":[
