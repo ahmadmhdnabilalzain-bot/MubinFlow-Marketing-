@@ -30052,6 +30052,25 @@
    "kinds": "all"
   },
   {
+   "id": "L-5bl",
+   "source": {
+    "ledger": "5bl",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Do you allow our agents' reviews to run at every step of ",
+    "the mubinflow.ae order?\""
+   ],
+   "applies": [
+    "flow"
+   ],
+   "check": "code",
+   "evidence": [
+    "tools/generation-lift.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",
