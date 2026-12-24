@@ -1,6 +1,5 @@
-// particle-form takes an SVG path of the client's own mark as well as a
-// word (T31b): the points are shaped at build time and sent to the page.
-// Each test fails when the block does not offer or honour `path`.
+// particle-form forms words only (5bd). The shaper still reads a path
+// (T31b), and the page door refuses one: a symbol drawn in particles.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -25,10 +24,12 @@ const order = (d) => {
   return { dir, files: ['mark.svg'] };
 };
 
-test('a path that is not the order\'s mark is refused', async () => {
-  const r = await assemble(page({ path: MARK }), { dir: tmp(), files: [] });
-  assert.equal(r.ok, false);
-  assert.match(String(r.faults), /not a path of an SVG file of this order/);
+test('a path is refused: particles form words only (5bc)', async () => {
+  for (const ctx of [{ dir: tmp(), files: [] }, order(MARK)]) {
+    const r = await assemble(page({ path: MARK }), ctx);
+    assert.equal(r.ok, false);
+    assert.match(String(r.faults), /"path" refused.*symbol/);
+  }
 });
 
 test('a path is shaped into points inside the box, with its hole',
@@ -59,18 +60,4 @@ test('a set path wins over the word, and no font is needed', async () => {
 
 test('a path with no outline is refused in words', async () => {
   await assert.rejects(shapeOf({ path: 'hello' }), /no outline/);
-});
-
-test('the order places a particle-form with a path', async () => {
-  const r = await assemble(page({ path: MARK, label: 'Our mark' }),
-    order(MARK));
-  assert.equal(r.ok, true, String(r.faults));
-  assert.match(r.html, /data-mf-block="particle-form"/);
-});
-
-test('the order refuses a path it cannot form, in words', async () => {
-  const r = await assemble(page({ path: 'not a path' }),
-    order('not a path'));
-  assert.equal(r.ok, false);
-  assert.match(String(r.faults), /particle-form: .*cannot be shaped/);
 });

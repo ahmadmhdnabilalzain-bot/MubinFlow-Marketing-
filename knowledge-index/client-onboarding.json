@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"2120375668",
+   "hash":"c338781dfa",
    "tags":[
    "frameworks","read","playbooks","client","access","brief","client's",
    "examples"
@@ -608,9 +608,9 @@
   ]},
   {"file":
    "needs-method.md",
-   "hash":"a3f04b87ff",
+   "hash":"ddd200e886",
    "tags":[
-   "needs","work","never","file","show","real","answers","business"
+   "needs","work","never","file","show","openly","real","answers"
   ],"sections":[
    [1,1,"What this order needs: the method"],
    [8,2,"1. Work backwards to the needs"],
@@ -618,13 +618,13 @@
    [41,2,"3. Ask the fewest, most telling questions"],
    [52,2,"4. React"],
    [77,2,"5. Real material"],
-   [97,2,"6. When you may stop"]
+   [98,2,"6. When you may stop"]
   ]},
   {"file":
    "plain-word-intake.md",
-   "hash":"221090f99c",
+   "hash":"2f0054c5b5",
    "tags":[
-   "clients","know","line","never","questions","don't","answer","plain"
+   "clients","know","never","line","price","questions","don't","answer"
   ],"sections":[
    [1,1,"Plain-word intake: clients who are not marketers"],
    [12,2,"Map"],
@@ -633,11 +633,11 @@
    [42,2,"\"I don't know\" and wrong answers"],
    [53,2,"A clear request wins"],
    [60,2,"The package offer (LEDGER 4hi, 4hj)"],
-   [78,2,"The plan is what is costed"],
-   [83,2,"Worked"],
-   [90,2,"Failure modes"],
-   [96,2,"Choosing"],
-   [105,2,"Traps"]
+   [80,2,"The plan is what is costed"],
+   [85,2,"Worked"],
+   [92,2,"Failure modes"],
+   [98,2,"Choosing"],
+   [107,2,"Traps"]
   ]},
   {"file":
    "platform-access-models.md",
@@ -731,10 +731,10 @@
   ]},
   {"file":
    "scope-and-rounds.md",
-   "hash":"1536ce7aa9",
+   "hash":"dbd6c547d3",
    "tags":[
-   "rounds","client","accounts","counts","brief","manager","order",
-   "proposal"
+   "rounds","client","accounts","counts","brief","manager","proposal",
+   "order"
   ],"sections":[
    [1,1,"Framework: scope, deliverables and revision rounds"],
    [12,2,"What a senior does, and refuses"],

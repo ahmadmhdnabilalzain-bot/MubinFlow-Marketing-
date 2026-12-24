@@ -5,10 +5,12 @@
 // call goes through the usage gateway (job INT-motion-notes, role
 // motion-notes); a note below the floor of 4os is asked for again, up
 // to three more times, then reported, never used.
+import { claimAudit } from './film-watch-hold.mjs';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { auditProblems } from './film-audit.mjs';
 import { geminiRefusal } from './gemini-role.mjs';
 import { GEMINI_V1BETA, geminiFetch } from './gemini-door.mjs';
 import { assertSeen, UnseenPiece } from './seen-piece.mjs';
@@ -78,7 +80,9 @@ export function promptFor(m, problems = [], part = null) {
     + `Write at least ${floor} words in all (aim for `
     + `${Math.ceil(floor * 1.3)}, so a short count still clears it). `
     + 'Cover every moment: no stretch of more than 2 seconds may be '
-    + 'left out of the timeline. Name each thing that moves, where it '
+    + 'left out of the timeline. Each stretch between two cuts is a shot: '
+    + 'give every shot at least one entry of its own, and let no entry '
+    + 'run over a cut. Name each thing that moves, where it '
     + 'starts and ends, its direction, speed, easing (soft or abrupt '
     + 'start and stop) and whether it moves smoothly.\n'
     + 'Answer with JSON only: {"timeline":[{"start":seconds,"end":'
@@ -255,8 +259,10 @@ async function describePart({ sent, mime, facts, usage, asked, part }) {
     assertSeen({ tokensIn: r.tokensIn, mediaTokens: r.mediaTokens,
       promptChars: prompt.length,
       piece: { kind: 'video', durationS: facts.durationS } });
-    problems = noteProblems(assemble({ answer: r.answer, measured: facts,
-      sha256: '', model: r.model, date: '' }));
+    const part1 = assemble({ answer: r.answer, measured: facts,
+      sha256: '', model: r.model, date: '' });
+    const bad = noteProblems(part1);
+    problems = bad.length ? bad : auditProblems(part1);
     if (problems.length === 0) return { r, asks: n, refused };
     refused.push(problems);
   }
@@ -273,6 +279,9 @@ export async function describeVideo(file, { usage, date, root, askFn,
   const mime = MIME_OF(file);
   if (!mime) throw new Error(`${file}: not mp4, webm or mov`);
   const sha256 = hashOf(new Uint8Array(fs.readFileSync(file)));
+  // a paid study watch: one film's audit first (5au). A test's ask sends
+  // nothing and claims nothing
+  if (!askFn || askFn.paidStudy) claimAudit(sha256);
   const segs = planSegments(measured.durationS);
   const done = [];
   let asks = 0;
@@ -290,7 +299,7 @@ export async function describeVideo(file, { usage, date, root, askFn,
   }
   const note = assemble({ answer: mergeAnswers(done), measured, sha256,
     model: done[0].model, date });
-  const problems = noteProblems(note);
+  const problems = [...noteProblems(note), ...auditProblems(note)];
   if (problems.length > 0) return { note: null, asks, problems, refused };
   // kept before the speech step: a failure there must not cost the
   // description again

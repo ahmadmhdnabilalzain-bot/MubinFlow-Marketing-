@@ -16,7 +16,9 @@ import type {
 import type { MarketingPositioningResearcher }
   from "./intake-chat-positioning";
 import type { MarketingIntakeReader } from "./intake-types";
+import type { MarketingIntakeRelease } from "./intake-release";
 import type { SurveyOptions } from "./survey";
+import type { MarketingWatch } from "./intake-chat-watch";
 
 /** An agent's eyes on one picture. */
 export type MarketingIntakeLooker = (i: { bytes: Uint8Array;
@@ -98,6 +100,11 @@ export type MarketingIntakeChatDeps = { ports: ChatPorts;
   profile?: MarketingDossierPort | undefined;
   /** Told what the turn is truly doing now, as it starts (5bz). */
   step?: ((s: MarketingTurnStep) => void) | undefined;
+  /** Reads every reply before the client does (see the watch file). */
+  /** Refuses a paying client while no practice round stands. A host
+   * that serves clients must give it. */
+  release?: MarketingIntakeRelease | undefined;
+  watch?: MarketingWatch | undefined;
   /** Tries the agent gets for one reply before it is refused. */
   tries?: number };
 

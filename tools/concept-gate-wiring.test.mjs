@@ -1,6 +1,7 @@
 // The concept gates of LEDGER 4xr, 4xs, 4xt and 4ya, run through the gate
 // registry itself: a rule whose function is right but whose entry is
 // unhooked stops nothing, so each entry must refuse a faulty concept.
+import { wordNotes } from './lib/word-notes.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -48,21 +49,13 @@ test('4xr: the registry refuses a one-product concept', () => {
   assert.match(f, /4xr|whole offer|one product/);
 });
 
-test('4ya: the registry refuses a coming-soon line on a live-only order',
-  () => {
-    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gate-live-'));
-    const brief = path.join(dir, 'client-brief.json');
-    fs.writeFileSync(brief, JSON.stringify({ body: {
-      offerAndSalesProcess: { heroStock: [
-        { product: 'Flow - Insurance', inStock: true }] },
-      serviceLines: [] } }));
-    const order = { records: [{ artifact: 'client-brief',
-      files: [brief] }] };
-    const soon = { ...concept, shows: 'Legal coming soon.' };
-    const f = gate('4ya').flatMap((g) => g.run({ order,
-      body: { landingConcepts: [soon] } })).join(' | ');
-    assert.match(f, /4ya/);
-  });
+test('4ya, 5br: a coming-soon line is a note to the reader, not a drop', () => {
+  const soon = { ...concept, shows: 'Legal coming soon.' };
+  assert.equal(CONCEPT_GATES.find((g) => g.ledger === '4ya').run,
+    undefined);
+  const notes = wordNotes(JSON.stringify(soon), ['website']);
+  assert.ok(notes.some((n) => /coming soon/i.test(n.word)));
+});
 
 test('4xt: the card reader drops a card it cannot read as the business',
   async () => {

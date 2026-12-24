@@ -10,7 +10,7 @@ import { suiteRecordOf } from './visual-flow-council.mjs';
 
 const list = (v) => (Array.isArray(v) ? v : []);
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-const shortOf = (p) => String(p).replace(/^.*? - /, '').trim();
+export const shortOf = (p) => String(p).replace(/^.*? - /, '').trim();
 const STATUS = { live: 'Live', next: 'Next', coming: 'Coming soon' };
 
 /** The labels of the brief's actions, from the order's own record
@@ -92,7 +92,10 @@ export function slotFaults(card, t) {
   const out = [];
   const typed = [...t.products.flatMap((p) => [p.name, shortOf(p.name)]
     .filter((n) => n.includes(' ') || n === p.name)), t.brand,
-    ...Object.values(t.actions), ...Object.values(STATUS), ...t.facts]
+    ...Object.values(t.actions),
+    // with no mark on the order, "live" is an ordinary word (5bk)
+    ...(t.products.some((p) => p.mark) ? Object.values(STATUS) : []),
+    ...t.facts]
     .filter(Boolean);
   for (const f of FIELDS) {
     const v = String(card[f] ?? '');

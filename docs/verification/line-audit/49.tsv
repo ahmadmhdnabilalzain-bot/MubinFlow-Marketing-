@@ -71,7 +71,7 @@ skills/media-generation/choosing-models.md	142	c98d34c6493e	4c7e4a0cecfe	2	pick 
 skills/media-generation/fallbacks.md	95	fd936abec7db	-	0	Fall back without a paid retry and tell client
 skills/media-generation/judging.md	258	0093082570db	4664967938cc	2	Accept, retry or stop from measured evidence
 skills/media-generation/model-parameters.md	131	d5d7d43f3563	69468956f2e3	4	Fill every request field from a dated list
-skills/media-generation/muse-prompting.md	125	a7e552e2b7e7	-	0	learn what Muse Video's maker says before writing or judging
+skills/media-generation/muse-prompting.md	126	7ff9b9e1bee3	-	0	learn what Muse Video's maker says before writing or judging
 skills/media-generation/never-in-a-request.md	97	be6ec22315e3	f48cff6df727	1	Keep words, people, marks and claims out
 skills/media-generation/photographed-people.md	86	3bc803003e6e	-	0	write photographer briefs so people read as photographed
 skills/media-generation/preflight.md	116	6badf7e2c6a8	55553d2a80c8	3	Check 25 items before any paid attempt
@@ -91,7 +91,7 @@ skills/generation-specialist/library/d35/code-rendered-video-remotion.md	116	ef9
 skills/generation-specialist/library/d35/index.md	16	dd5bf1a2fa5d	-	0	Route to the Remotion study and the Lottie animation note
 skills/generation-specialist/library/d35/vector-animation-lottie.md	132	8e8c2166247e	-	0	Deliver small web animation as Lottie or dotLottie, checking licences
 skills/generation-specialist/library/open-generation/generation-metrics.md	98	9d76c744b3b9	-	0	Read model benchmark metrics with care before trusting a score
-skills/generation-specialist/owner-terms.md	37	1cc82ceec72c	-	0	Apply the generated owner terms that bind this seat
+skills/generation-specialist/owner-terms.md	38	70357ee11de3	-	1	Apply the generated owner terms that bind this seat
 skills/generation-specialist/playbooks/aerial-drone-and-time-lapse.md	92	c13800157aef	f86f3efe7a2d	2	Make aerial and time-lapse shots from client plates, never invented landmarks
 skills/generation-specialist/playbooks/after-a-refusal.md	134	efd29c8621d3	-	0	Recover from a refused asset within two attempts and stop numbers
 skills/generation-specialist/playbooks/ai-characters-across-shots.md	143	cdfa8a3a4024	-	0	Keep one generated character identical across shots with a sheet

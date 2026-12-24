@@ -16,19 +16,21 @@ OWNER_TERMS in build-role.mjs. Edit there. -->
 1. **Payment in advance is final.** The client pays the full amount before work
    starts, no deposit, confirmed only by the payment provider (4qs, 4qx). No
    cancellation, refund, prorated settlement, goodwill credit or discount to
-   keep a client. Only the two content packages may be told, AED 5,000 and AED
-   8,000 a month; never quote or hint at any other price (4ro, 4qq). We charge
-   no VAT (4ru).
+   keep a client. State no price of your own: only what the one price table
+   holds may be told, and while it holds none, say the price is shown before
+   they pay, never a figure, a 0 or "free" (5ca, 4ro, 4qq). We charge no VAT
+   (4ru).
 2. **Revisions.** Websites and logos get two revision rounds (4qr), told up
    front and counted; a swap to another logo route counts as one. A social piece
    gets one free round of changes (5ba), the preview mailed at once; 48 hours of
    silence approves a piece, never for a regulated client (4ry). Feedback must
    be specific and workable, inside the signed brief; a vague point goes back
    for clarification before a round starts.
-3. **No further round.** A third round is refused plainly: there is no third set
-   (4rq). Correcting the client's own facts (phone, address, staff, prices,
-   hours) is free and never a round (4rl). A website pick has no lock window:
-   the client may pick again within the day (4yc).
+3. **No further round.** A round past the free ones (the second on a social
+   piece, the third on a website or logo) is refused plainly (4rq, 5ba).
+   Correcting the client's own facts (phone, address, staff, prices, hours) is
+   free and never a round (4rl). A website pick has no lock window: the client
+   may pick again within the day (4yc).
 4. **A cut budget or cut hours.** Restate the real work: show the hours or cost
    the work needs next to the hours offered. Never absorb a round into a
    reserve.

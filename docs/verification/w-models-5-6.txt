@@ -1,0 +1,33 @@
+Models 5.6 only: live runs, 24 December 2026.
+
+1. What the Claude command line serves for each name (claude 2.1.358,
+`-p --output-format json --tools ""`, one "Say ok"):
+  --model sonnet             -> claude-sonnet-5-6
+  --model opus               -> claude-opus-5-6
+  --model haiku              -> claude-haiku-5-5
+  full names                 -> served as asked, one model per call
+So the aliases are not used any more: every door passes the full name.
+
+2. The bench's ask door (tools/lib/claude-ask.mjs claudeAsk), real calls:
+ASKED claude-sonnet-5-6 -> SERVED claude-sonnet-5-6: Fresh from the oven, and
+    our doors open at 7: come and make our bakery your first stop of the day.
+ASKED claude-opus-5-6 -> SERVED claude-opus-5-6: Dubai, your 7 am bread run is
+    on: doors open at seven, come and get breakfast.
+ASKED claude-haiku-5-5 -> the model "claude-haiku-5-5" is not called: every
+    Claude call is claude-sonnet-5-6 or claude-opus-5-6, by its full name
+ASKED claude-sonnet-5-5 -> the model "claude-sonnet-5-5" is not called: every
+    Claude call is claude-sonnet-5-6 or claude-opus-5-6, by its full name
+ASKED claude-fable-5-2 -> the model "claude-fable-5-2" is not called: every
+    Claude call is claude-sonnet-5-6 or claude-opus-5-6, by its full name
+ASKED sonnet -> the model "sonnet" is not called: every Claude call is claude-
+    sonnet-5-6 or claude-opus-5-6, by its full name
+
+The four refused names wrote no usage line: nothing was paid.
+
+3. The runner's door (the web app and host settings reach it):
+MARKETING_CHAT_MODEL=claude-sonnet-5-5 -> the model "claude-sonnet-5-5" is not
+    called: every Claude call is claude-sonnet-5-6 or claude-opus-5-6, by its
+    full name
+MARKETING_CHAT_MODEL=sonnet -> the model "sonnet" is not called: every Claude
+    call is claude-sonnet-5-6 or claude-opus-5-6, by its full name
+MARKETING_CHAT_MODEL=claude-sonnet-5-6 -> finished: ok

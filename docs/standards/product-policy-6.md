@@ -2,6 +2,11 @@
 
 Part 6 of 8.
 
+#### `brand-guidelines-ordered`
+Row: website-concept-pictures needs brand-guidelines (signed-off).
+When: the order includes a brand-guidelines document.
+Holds when in scope: the client's profile says so.
+
 #### `piece-carries-arabic`
 Row: website-copy needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
@@ -159,10 +164,10 @@ Row: video-brief needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
 Holds when in scope: the released plan says so.
 
-#### `agency-handles-replies`
+#### `ads-service-replies`
 Row: social-report needs engagement-log (draft).
-When: the agency handles the replies.
-Holds when in scope: the released plan says so.
+When: the order has the ads service, which replies.
+Holds when in scope: paid-social, paid-search.
 
 #### `piece-carries-arabic`
 Row: client-report needs arabic-brand-sheet (signed-off).

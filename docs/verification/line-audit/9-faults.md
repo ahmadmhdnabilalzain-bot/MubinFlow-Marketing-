@@ -309,3 +309,11 @@ with 5bi, 5bl and 5bo. No fault.
 
 Read: the 5bq row, the only lines added since the last reading,
 with 4ty, 4yh and 5bp. No fault.
+
+## Sweep 15
+
+Read whole.
+
+- docs/ledger/rules-in-force.md rows 4lz, 4ph and 5by: the same clash of a
+  fixed first question with no fixed order; generated, so it follows
+  LEDGER.md.

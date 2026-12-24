@@ -5,7 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import './lib/logo-tsx.mjs';
 import {
-  buildSymbolRequest, ideaFaults, modelFaults, symbolFaults,
+  buildSymbolRequest, clicheHits, ideaFaults, modelFaults, symbolFaults,
 } from './lib/logo-symbol.mjs';
 import { makeSymbol } from './lib/logo-symbol-road.mjs';
 import { makeRoutes } from './lib/logo-routes.mjs';
@@ -21,8 +21,11 @@ test('an idea says what, why and what rivals use, and names no cliché',
   () => {
     assert.deepEqual(ideaFaults(idea), []);
     assert.equal(ideaFaults({}).length, 4);
-    assert.match(ideaFaults({ ...idea, subject: 'a rocket over a cup' })
-      .join(), /rocket/);
+    // a cliche word is a note to the reader, not a fault (5br)
+    const rocket = { ...idea, subject: 'a rocket over a cup' };
+    assert.deepEqual(ideaFaults(rocket), []);
+    assert.match(clicheHits(rocket.subject).map((c) => c.tag).join(),
+      /rocket/);
     assert.match(ideaFaults({ ...idea, subject:
       'shape M10 10L20 20 30 30Z of a door' }).join(), /paths/);
   });

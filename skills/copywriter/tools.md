@@ -158,7 +158,8 @@ client's own tool.
 ## What a senior opens, and how this agent gets the same result
 
 The agent's own tools are `site_look`, `web_search`, `web_fetch`,
-`platform_read` and the artifact tools; it runs no commands and opens
+`platform_read` and the artifact tools; it runs no commands (where a page
+says to run a check, the step loop runs it on your text) and opens
 no logged-in app. For each tool a human senior uses, the route:
 
 - **Figma or another design file**: not available. Work from the

@@ -110,8 +110,8 @@ const said = (list, entry, opens) => {
  * throws naming what is missing. `s`: the planned shot. */
 export function bindShot({ list, entry, dir, s, model, opens }) {
   const muse = model !== 'happy_wan';
-  const files = partsIn(list, entry, s)
-    .flatMap((p) => filesOf(p, entry, list));
+  const parts = partsIn(list, entry, s);
+  const files = parts.flatMap((p) => filesOf(p, entry, list));
   if (files.length > MOST[muse ? 'muse_video_2_0' : 'happy_wan']) {
     throw new Error(`shot ${entry.shot}: ${files.length} pictures are more `
       + 'than the model takes');
@@ -130,7 +130,11 @@ export function bindShot({ list, entry, dir, s, model, opens }) {
   // Muse takes a video only by video-to-video; Happy Wan beside the refs
   const fn = s.extends ? 'extend-video' : video && muse ? 'video-to-video'
     : 'reference-to-video';
-  return { refs, names: [...files.map(([f]) => f), ...(clip ? [clip] : [])],
+  // the cast sheets of the people in the shot, for the face compare
+  const sheets = parts.filter((p) => p.kind === 'cast')
+    .map((p) => p.part.sheet);
+  return { refs, sheets,
+    names: [...files.map(([f]) => f), ...(clip ? [clip] : [])],
     ...(video ? { video } : {}), words, fn };
 }
 

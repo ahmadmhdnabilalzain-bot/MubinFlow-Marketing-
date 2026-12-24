@@ -15,6 +15,7 @@ import { ownOrder } from './lib/cards-test-kit.mjs';
 import { parseRead, readFaults } from './lib/card-preview-read.mjs';
 import { previewCard } from './lib/card-preview-run.mjs';
 import { planOf } from './lib/card-preview-plan.mjs';
+import { guidesText } from './lib/stable-guides.mjs';
 import { draftCards, FIELDS, PER_WRITER } from './lib/concept-cards.mjs';
 import { PNG, ROOT } from './lib/preview-testkit.mjs';
 
@@ -45,8 +46,11 @@ const record = (prompt, more) => ({ model: writerModel(), writerCallId: 'w',
 test('the writer gets the guides whole, the card and the facts', () => {
   assert.deepEqual(screenIdsOf(card), ids);
   const t = writeTask(card, brief, ['the lead']);
+  // the guides travel in the cached system text, whole, once
+  const sent = guidesText(GUIDES, {});
   for (const g of GUIDES) {
-    assert.ok(t.includes(fs.readFileSync(path.join(ROOT, g), 'utf8')), g);
+    const whole = fs.readFileSync(path.join(ROOT, g), 'utf8').trim();
+    assert.ok(sent.includes(whole), g);
   }
   for (const s of [card.headline, card.lead, card.firstScreen,
     'Book a demo', 'Reference 3', 'faults of the last attempt: the lead']) {
@@ -61,9 +65,9 @@ test('code holds a written prompt to the facts and the guides', () => {
   const bad = (more, why) => assert.match(promptFaults({ ...answer(),
     ...more }, brief).join(), why);
   bad({ followed: ['a line no guide holds at all'] }, /quote at least/);
-  bad({ crops: [] }, /no close crop/);
-  bad({ crops: ids.map((screen) => ({ screen, box: [0, 0, 1, 1] })) },
-    /no close crop/);
+  bad({ crops: [] }, /no nearly whole view/);
+  bad({ crops: ids.map((screen) => ({ screen, box: [0, 0, 0.5, 0.5] })) },
+    /no nearly whole view/);
   bad({ prompt: answer().prompt.replace(card.headline, 'Monay') },
     /not quoted exactly/);
 });

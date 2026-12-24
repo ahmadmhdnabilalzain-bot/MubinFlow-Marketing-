@@ -18,12 +18,11 @@ export async function takeOf(o, { task, uploads, people = true,
   role = ROLES, sizes = SIZES }) {
   const { generateWith } = await import('./gen-loop-ports.mjs');
   const { job, dir, ratio, d, model } = o;
+  const head = tagged(role, model);
   let sent;
   let refused;
   const render = async ({ plan, stage, planId }) => {
-    const words = unbanned(plan);
-    const head = tagged(role, model);
-    const prompt = head && uploads.length ? `${head}${words}` : words;
+    const prompt = plan;
     // a final takes the size its largest use asks (people-size.mjs)
     const size = stage === 'final' ? o.finalSize ?? sizes.final
       : sizes[stage];
@@ -39,6 +38,11 @@ export async function takeOf(o, { task, uploads, people = true,
   const r = await generateWith({ id: `${job}:people`, kind: 'picture',
     service: 'social', madeBy: 'gateway', premakeConfig: d.premake, task,
     people, model, edit: uploads.length > 0, planCheck: d.planCheck,
+    // the role words of the references stand in the reviewed prompt, and
+    // a banned word goes back to the writer: code edits nothing after
+    fixed: head && uploads.length ? [head] : [],
+    faults: (text) => (unbanned(text) === text ? []
+      : ['it holds a banned word of the people brief']),
     // candidates share their words, so only a refused one is filed
     shelf: { dir } },
   seatOf(job, d), { config: d.config, render })

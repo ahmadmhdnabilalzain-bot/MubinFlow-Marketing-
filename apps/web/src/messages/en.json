@@ -1456,7 +1456,8 @@
       "start": "The day your plan starts",
       "days": "How many days it runs",
       "tierChange": "New order",
-      "servicePick": "Which service is this order for?"
+      "servicePick": "Which service is this order for?",
+      "priceLater": "The price is shown before you pay."
     }
   },
   "standing": {

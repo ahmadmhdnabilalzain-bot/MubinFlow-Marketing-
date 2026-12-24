@@ -20,13 +20,14 @@ const HEX = "^#[0-9a-fA-F]{6}$";
 import { MARKETING_SHADERS } from "./shaders";
 import { MARKETING_SHADER_LOOKS } from "./named-looks";
 import { POINTER_MODES } from "./pointer";
+import { DRAWN_SHADERS } from "../../../tools/lib/own-pieces.mjs";
 
 const PKG = "@payroll/marketing-shader-library";
 const FAMILIES = [...new Set(MARKETING_SHADERS.map((s) => s.family))];
 
 const family = (f: string): WebBlockDescriptor => {
   const ids = MARKETING_SHADERS.filter((s) => s.family === f)
-    .map((s) => s.id);
+    .map((s) => s.id).filter((id) => !DRAWN_SHADERS.includes(id));
   const looks = MARKETING_SHADER_LOOKS.filter((l) => ids.includes(l.shader))
     .map((l) => l.id);
   return {

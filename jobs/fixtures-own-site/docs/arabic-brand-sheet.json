@@ -1,0 +1,245 @@
+{
+  "envelope": {
+    "artifact": "arabic-brand-sheet",
+    "client": "mubinflow-ae-site",
+    "version": 2,
+    "date": "2026-12-22",
+    "author": "arabic-editor",
+    "status": "signed-off",
+    "builtFrom": [
+      {
+        "artifact": "client-brief",
+        "version": 9
+      }
+    ],
+    "reviews": [],
+    "signOff": {
+      "by": "creative-director",
+      "date": "2026-12-22"
+    },
+    "openItems": [
+      {
+        "item": "Confirm that the brand and product names stay in Latin letters inside Arabic lines.",
+        "owner": "client"
+      },
+      {
+        "item": "Social and e-mail are not in this order: their register is set when ordered.",
+        "owner": "arabic-editor"
+      },
+      {
+        "item": "Confirm that the names stay in Latin letters.",
+        "owner": "client"
+      }
+    ],
+    "handOff": [],
+    "answers": [
+      {
+        "point": "s1-1",
+        "done": "The date format now reads 21 ديسمبر 2026 (day, Arabic month name, year), and its row says the numeric day-first form, 21/12/2026, is for data fields only."
+      },
+      {
+        "point": "s1-2",
+        "done": "Words not used now lists AI and الذكاء الاصطناعي, with ذكي (smart) instead: smart leads, and AI only where accurate and in context, never in a headline idea, as the emphasis or for our agency's own work."
+      },
+      {
+        "point": "s1-3",
+        "done": "The CRM and ERP rows now give النظام المتكامل لقطاعكم (the all-in-one system for your sector) instead, and إدارة علاقات العملاء and تخطيط موارد المؤسسات are listed as not used too."
+      },
+      {
+        "point": "s1-4",
+        "done": "The time is now written 2:30 م on a 12-hour clock with ص or م in UAE time (2:30pm in English copy), and the unit is written in full as 5 كيلومترات (5 kilometres in English)."
+      }
+    ],
+    "ledger": [
+      {
+        "id": "s1-1",
+        "by": "creative-director",
+        "version": 1,
+        "text": "numbersAndFormats, date: 21/12/2026 breaks the rule for site copy (ui-bans-3 item 154 and ruling 160: month named, Arabic month names in Arabic). Write it as 21 ديسمبر 2026. Keep the numeric form, day first, for data fields only, and say so in the row.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 2
+      },
+      {
+        "id": "s1-2",
+        "by": "creative-director",
+        "version": 1,
+        "text": "wordsNotUsed omits the brief's rule on AI (Amendment 12; 4kl, 4to). Add AI and its Arabic: smart leads; AI only where accurate and in context, never in a headline idea or as the emphasis, never for our agency's own work. Give the Arabic word for smart to use.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 2
+      },
+      {
+        "id": "s1-3",
+        "by": "creative-director",
+        "version": 1,
+        "text": "wordsNotUsed, CRM and ERP: useInstead is in English only, so the copywriter has no Arabic wording to use. Give the approved MSA phrase for the all-in-one system for the sector, with its English gloss, and list the Arabic equivalents of CRM and ERP as not used too.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 2
+      },
+      {
+        "id": "s1-4",
+        "by": "creative-director",
+        "version": 1,
+        "text": "numbersAndFormats: time 14:30 departs from the pack's 12-hour clock for copy (uae-market/dates-phones-print.md), and unit 5 km is Latin inside Arabic text. Give the Arabic written form of each, or state the reason for keeping it.",
+        "rule": "the signer's return",
+        "kind": "blocking",
+        "state": "fixed",
+        "closedBy": "creative-director",
+        "closedIn": 2
+      }
+    ],
+    "returns": 1,
+    "changed": [
+      "clientConfirmation",
+      "latinNamesInArabicLines",
+      "namesAndTerms",
+      "numbersAndFormats",
+      "register",
+      "wordsNotUsed"
+    ]
+  },
+  "body": {
+    "register": {
+      "channels": [
+        {
+          "channel": "Website",
+          "register": "msa",
+          "whereAndWhy": "All pages: one register read by every Arabic reader in the UAE. Sample line in English: \"Send your request through the form.\"",
+          "sampleLine": "أرسلوا طلبكم عبر النموذج."
+        }
+      ],
+      "address": "plural",
+      "addressRule": "Speak to readers in the plural, which covers a mixed audience; never to one man or one woman.",
+      "greetingsAndOccasions": "No greeting or occasion line on the site."
+    },
+    "namesAndTerms": [
+      {
+        "kind": "brand",
+        "latinForm": "MubinFlow",
+        "arabicForm": "MubinFlow",
+        "saidAs": "MubinFlow",
+        "inAnArabicLine": "Kept in Latin letters as written, never translated or transliterated.",
+        "confirmation": {
+          "notKnown": "Not known: you confirm it on your page."
+        }
+      },
+      {
+        "kind": "product",
+        "latinForm": "MubinFlow - Insurance Brokers",
+        "arabicForm": "MubinFlow - Insurance Brokers",
+        "saidAs": "MubinFlow - Insurance Brokers",
+        "inAnArabicLine": "Kept in Latin letters as written, never translated or transliterated.",
+        "confirmation": {
+          "notKnown": "Not known: you confirm it on your page."
+        }
+      },
+      {
+        "kind": "product",
+        "latinForm": "MubinFlow - Marketing",
+        "arabicForm": "MubinFlow - Marketing",
+        "saidAs": "MubinFlow - Marketing",
+        "inAnArabicLine": "Kept in Latin letters as written, never translated or transliterated.",
+        "confirmation": {
+          "notKnown": "Not known: you confirm it on your page."
+        }
+      }
+    ],
+    "numbersAndFormats": {
+      "digits": "western",
+      "digitsRule": "Western digits everywhere, on screen and in links.",
+      "formats": [
+        {
+          "kind": "date",
+          "written": "21 ديسمبر 2026",
+          "readAloud": "Day, month name, year. Numeric, day first (21/12/2026), in data fields only."
+        },
+        {
+          "kind": "time",
+          "written": "2:30 م",
+          "readAloud": "12-hour clock with ص or م, UAE time; English copy writes 2:30pm."
+        },
+        {
+          "kind": "price",
+          "written": "No price is shown",
+          "readAloud": "Prices are not published"
+        },
+        {
+          "kind": "phone",
+          "written": "+971 then the number",
+          "readAloud": "Country code first"
+        },
+        {
+          "kind": "percentage",
+          "written": "50%",
+          "readAloud": "Figure then sign"
+        },
+        {
+          "kind": "unit",
+          "written": "5 كيلومترات",
+          "readAloud": "The unit written in full; English 5 kilometres."
+        }
+      ],
+      "calendars": "Gregorian calendar, Gulf month names in Arabic."
+    },
+    "wordsNotUsed": [
+      {
+        "word": "CRM",
+        "gloss": "customer records software",
+        "reason": "Each product is an all-in-one system for its sector; it is never called by this name.",
+        "useInstead": "النظام المتكامل لقطاعكم (the all-in-one system for your sector)"
+      },
+      {
+        "word": "ERP",
+        "gloss": "resource planning software",
+        "reason": "Each product is an all-in-one system for its sector; it is never called by this name.",
+        "useInstead": "النظام المتكامل لقطاعكم (the all-in-one system for your sector)"
+      },
+      {
+        "word": "إدارة علاقات العملاء",
+        "gloss": "customer relationship management (CRM)",
+        "reason": "Each product is an all-in-one system for its sector; it is never called by this name.",
+        "useInstead": "النظام المتكامل لقطاعكم (the all-in-one system for your sector)"
+      },
+      {
+        "word": "تخطيط موارد المؤسسات",
+        "gloss": "enterprise resource planning (ERP)",
+        "reason": "Each product is an all-in-one system for its sector; it is never called by this name.",
+        "useInstead": "النظام المتكامل لقطاعكم (the all-in-one system for your sector)"
+      },
+      {
+        "word": "AI",
+        "gloss": "artificial intelligence",
+        "reason": "The signed brief: smart leads. AI only where accurate and in context, never in a headline idea or as the emphasis, never for our agency's own work.",
+        "useInstead": "ذكي (smart)"
+      },
+      {
+        "word": "الذكاء الاصطناعي",
+        "gloss": "artificial intelligence",
+        "reason": "The signed brief: smart leads. AI only where accurate and in context, never in a headline idea or as the emphasis, never for our agency's own work.",
+        "useInstead": "ذكي (smart)"
+      }
+    ],
+    "latinNamesInArabicLines": {
+      "placement": "Inside the Arabic line, where the name falls in the sentence.",
+      "punctuation": "Arabic punctuation around it, never inside the name.",
+      "handlesHashtagsAndAddresses": "Addresses and handles left to right."
+    },
+    "clientConfirmation": {
+      "reader": {
+        "notKnown": "Not known: who reads Arabic on your side."
+      },
+      "method": "You confirm the names on your page.",
+      "onlyTheirReaderCanSettle": [
+        "Whether any name should also have an Arabic form"
+      ]
+    }
+  }
+}

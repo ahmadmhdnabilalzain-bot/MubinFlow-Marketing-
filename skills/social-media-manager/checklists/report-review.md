@@ -17,7 +17,8 @@ Manager (the client gets one report a period, not a weekly one).
 - [ ] Every metric in the report links to a decision; others removed.
 - [ ] Changes for next week have owner, date and a judging signal.
 - [ ] Definition changes by platforms noted if any.
-- [ ] Community section shows share inside window and escalations.
+- [ ] With the ads service: the community section shows share inside
+      window and escalations.
 - [ ] Boost candidates passed the screen and the hand-off status is
       stated.
 - [ ] No benchmark used as a target.

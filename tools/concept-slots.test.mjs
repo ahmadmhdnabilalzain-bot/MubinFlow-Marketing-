@@ -40,7 +40,12 @@ test('a typed product name, status, action, licence or year is refused',
       /types "MubinFlow - Marketing"/);
     assert.match(say({ lead: 'Insurance Brokers at work' }),
       /types "Insurance Brokers"/);
-    assert.match(say({ lead: 'It is Live today' }), /types "Live"/);
+    // 5bk: our order shows no mark, so "live" is an ordinary word there
+    assert.doesNotMatch(say({ lead: 'It is Live today' }), /types "Live"/);
+    const marked = { ...t, products: t.products.map((p) => ({ ...p,
+      mark: 'Live' })) };
+    assert.match(slotFaults(card({ lead: 'It is Live today' }), marked)
+      .join(), /types "Live"/);
     assert.match(say({ lead: 'Book a demo' }), /types "Book a demo"/);
     assert.match(say({ lead: 'DET Dubai Trader Licence No. 1633275' }),
       /licence/);

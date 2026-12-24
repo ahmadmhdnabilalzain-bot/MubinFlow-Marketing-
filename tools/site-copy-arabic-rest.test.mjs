@@ -18,7 +18,7 @@ import { MarketingWebsiteCopyBody } from
   '../packages/contract/src/marketing-art-website-copy.ts';
 
 const order = (codes) => ({ ...JSON.parse(fs.readFileSync(
-  'jobs/mubinflow-ae-site/order.json', 'utf8')),
+  'jobs/fixtures-own-site/order.json', 'utf8')),
 ...(codes ? { languages: codes } : {}) });
 const seats = (o) => {
   const log = [];

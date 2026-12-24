@@ -32,7 +32,7 @@ process.stdin.on("end", () => {
     JSON.stringify({ sys, inp }));
   console.log(JSON.stringify({ type: "result", result: "ok",
     total_cost_usd: 0.01, session_id: "s", modelUsage:
-    { "claude-sonnet-5-5": {} }, usage: { input_tokens: 5,
+    { "claude-sonnet-5-6": {} }, usage: { input_tokens: 5,
       output_tokens: 5, cache_read_input_tokens: n ? 150000 : 0,
       cache_creation_input_tokens: n ? 0 : 150000 } }));
 });
@@ -46,7 +46,7 @@ writeCap(job, 100);
 const ctx = (role, step) => ({ job: "INT-cache", step, role,
   service: "logo-and-identity" });
 const ask = (role, step, task) => withUsage(ctx(role, step), () =>
-  claudeAsk({ model: "claude-sonnet-5-5", system: "You answer.", task }));
+  claudeAsk({ model: "claude-sonnet-5-6", system: "You answer.", task }));
 const read = (n) => JSON.parse(fs.readFileSync(path.join(seen,
   `${n}.json`), "utf8"));
 

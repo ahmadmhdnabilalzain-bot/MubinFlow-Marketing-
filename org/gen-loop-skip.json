@@ -208,6 +208,12 @@
  ],
  "notGeneration": [
   {
+   "why": "a stand-in proof of the gateway's refusal; no model, no vendor",
+   "files": [
+    "tools/prompt-door-scenario.mjs"
+   ]
+  },
+  {
    "why": "free voice list reads: names, traits and expiry",
    "files": [
     "tools/lib/voice-cast.mjs"
