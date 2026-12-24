@@ -80,3 +80,6 @@
   reserve (4bv).
 - skills/film-editor/library/m10/upscale-and-interpolate.md line 76: offered a
   reshoot; we sell no shoot (4so).
+- skills/film-editor/playbooks/ai-assisted-post.md line 7: "An smart tool" was
+  broken English left by the smart-for-AI change.
+- skills/film-editor/playbooks/ai-assisted-post.md line 89: same fault.

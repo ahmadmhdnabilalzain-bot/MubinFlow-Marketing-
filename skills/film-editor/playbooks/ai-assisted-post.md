@@ -4,7 +4,7 @@ Verified: 2026-12-14
 
 ## Trigger
 
-An smart tool made or proposed part of the post: a rough cut assembled from a
+A smart tool made or proposed part of the post: a rough cut assembled from a
 transcript, captions, a voice, B-roll or a generated shot, a long source
 cut into short clips, or a clean-up. The agent's own work is mostly of
 this kind; this is the discipline that stops raw output reaching a
@@ -86,7 +86,7 @@ release first (people consent in media).
 
 ## Fixture example
 
-Daleel Home Care: an smart tool assembled a 20 s rough cut from a founder
+Daleel Home Care: a smart tool assembled a 20 s rough cut from a founder
 interview. You find: a join at frame 96 that drops the word "not" (a
 meaning flip: fail, back to the source), captions with one name wrong, two
 generated B-roll clips whose hands fuse in the last 6 frames (cut at the

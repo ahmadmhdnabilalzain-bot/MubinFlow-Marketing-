@@ -64,3 +64,23 @@ skills/film-editor/library/m10/seasonal-cutdowns.md	61	8d58ae7425d4	-	0	Plans se
 skills/film-editor/library/m10/tool-route-choice.md	54	dcafa8337991	5170e2b4a7ff	1	Chooses the seat or script for each kind of brief
 skills/film-editor/library/m10/upscale-and-interpolate.md	77	ebf79c63e92e	60a9d00dcd02	1	Allows only plain resizes and measured interpolation
 skills/film-editor/owner-terms.md	37	1cc82ceec72c	-	0	Holds the client terms on payment, rounds and threats
+skills/film-editor/playbooks/ai-assisted-post.md	118	f3f4bd5e1a57	f0bdf835ea77	2	Checks and logs every AI-made piece before it ships
+skills/film-editor/playbooks/auto-captions.md	209	268997dd06b0	-	0	Gets timed words by the best route and checks them
+skills/film-editor/playbooks/batch-from-a-template.md	84	a20b984cc82f	-	0	Plans, holds and checks batch versions from a sheet
+skills/film-editor/playbooks/build-the-rough-cut.md	95	c9aa01d0e60a	-	0	Builds the story, hook and joins into a rough cut
+skills/film-editor/playbooks/captions-by-shape.md	161	64054d78cae9	-	0	Lays captions per shape and language inside a lock
+skills/film-editor/playbooks/change-after-lock.md	130	26ef7ab502ba	-	0	Classes and costs changes to a signed cut
+skills/film-editor/playbooks/choose-takes.md	85	b58818e42ea2	-	0	Picks one take per beat by meaning, product and faults
+skills/film-editor/playbooks/clean-frames-and-shot-request.md	73	3ce5fd46ede6	-	0	Counts clean frames before asking for new shots
+skills/film-editor/playbooks/close-out-and-archive.md	134	62e451db34a5	-	0	Archives a film so it can be rebuilt a year on
+skills/film-editor/playbooks/cut-a-recitation.md	105	01c1cf5168a0	-	0	Cuts a film to an unchanged recited text
+skills/film-editor/playbooks/cut-a-trailer.md	111	5812e71f659e	-	0	Fits a trailer to whole bars and clean frames
+skills/film-editor/playbooks/cut-an-action-sequence.md	99	7019b288d234	-	0	Cuts fights and crashes with carried elements and hits
+skills/film-editor/playbooks/cut-creator-style.md	252	32622f876248	-	0	Turns a creator look into frames and keeps disclosures
+skills/film-editor/playbooks/cut-for-continuity.md	131	a950a0f8d558	-	0	Checks each entity across cuts for drift
+skills/film-editor/playbooks/cut-to-voice-and-music.md	103	944c5ab8c2fa	-	0	Places cuts on voice phrases and music beats
+skills/film-editor/playbooks/deliver-the-film.md	99	a55caf48ca12	-	0	Exports, audits and submits each destination file
+skills/film-editor/playbooks/drive-the-edit-suite.md	74	23c6c4eadbba	-	0	Looks, tries and renders inside suite budgets
+skills/film-editor/playbooks/fine-cut-and-lock.md	85	ce3eadfbdc6a	-	0	Rolls and trims the cut, then locks it
+skills/film-editor/playbooks/fix-a-live-film.md	86	53573724bfb2	-	0	Lists, classes and re-renders a fault in a live film
+skills/film-editor/playbooks/hand-over-to-a-person.md	125	8ba61761e864	-	0	Packages a cut for a person's editor and checks returns
