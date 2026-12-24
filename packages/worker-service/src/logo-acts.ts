@@ -72,7 +72,7 @@ export async function logoAct(e: JobEnv, ev: LogoEvents, client: string,
   }
   const matter = a.fact ? "fact" : "taste";
   const m = mayAsk(list, at, matter === "fact" ? "revision-fact"
-    : "revision-taste", undefined, a.piece);
+    : "revision-taste", a.piece);
   if (!m.ok) return refuse(m.code, m.message);
   if (matter === "taste") {
     const ck = `${client}/${order}`;

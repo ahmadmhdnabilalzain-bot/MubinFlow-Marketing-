@@ -19,7 +19,6 @@ import { buildSystem } from './media-review.mjs';
 import { cafeBrief, cafeSheet } from './lib/logo-fixture.mjs';
 import { makers, orderStore, writeSignedBrief } from
   './lib/logo-run.mjs';
-import { markPool } from './lib/logo-routes.mjs';
 import { standInRoutes } from './lib/logo-standin-routes.mjs';
 import { standInGuide, standInSymbols } from
   './lib/logo-symbol-sample.mjs';
@@ -96,7 +95,9 @@ export async function main() {
     return r.content;
   };
   const ask = DRY ? async (task) => JSON.stringify(/Make set/.test(task)
-    ? dryRoutes(task) : { route: { ...dryRoutes().routes[2] } })
+    ? dryRoutes(task)
+    // the stand-in adjustment changes type and colour, not the symbol
+    : { route: { ...dryRoutes().routes[2], symbol: undefined } })
     : loopAsk;
   // Judging is held (LEDGER 4oj, 4ok, 4sm): the name read-back and the
   // approval seats are NOT called in any mode. They answer as stand-ins
@@ -178,21 +179,17 @@ export async function main() {
   s = await tick('after payment: five routes');
   if (s.step !== 'pick') fail(`expected pick, got ${s.step}`);
   const sets = st.get('sets.json');
-  say(`routes: ${sets[0].routes.map((r) => `${r.name} (${r.mark})`)
-    .join('; ')}`);
+  say(`routes: ${sets[0].routes.map((r) => r.name).join('; ')}`);
   // 3. "None of these": one more set of five, once (4rf, not a round).
-  const taken = () => st.get('sets.json').flatMap((x) => x.routes
-    .map((r) => r.mark));
-  const more = mayAsk(await events(), iso(), 'more', markPool(taken()));
+  const more = mayAsk(await events(), iso(), 'more');
   say(`client asks for five more -> ${JSON.stringify(more)}`);
   if (!more.ok) fail('one more set should be allowed');
   await add({ kind: 'more-asked', at: iso() });
   s = await tick('the second set of five');
   const sets2 = st.get('sets.json');
-  say(`set 2: ${sets2[1].routes.map((r) => `${r.name} (${r.mark})`)
-    .join('; ')}`);
+  say(`set 2: ${sets2[1].routes.map((r) => r.name).join('; ')}`);
   // 3b. A third set is refused; the client gives feedback instead (4rq).
-  const third = mayAsk(await events(), iso(), 'more', markPool(taken()));
+  const third = mayAsk(await events(), iso(), 'more');
   say(`client asks for a third set -> ${JSON.stringify(third)}`);
   if (third.ok) fail('a third set must be refused');
   // 4. One route is adjusted from the feedback.
