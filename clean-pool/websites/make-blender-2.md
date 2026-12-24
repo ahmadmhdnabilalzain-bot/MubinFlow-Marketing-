@@ -12,6 +12,7 @@ $S $PWD/jar.glb $PWD/mv 360 450 32 move 24
 $S $PWD/jar.glb $PWD/lp 270 338 32 loop 12 alpha
 ```
 
+Save as `studio.py`:
 ```python
 # blender -b --factory-startup -P studio.py -- model.glb out [w h samples
 #   mode frames]     mode: still | move | loop ; add "alpha" after frames
@@ -50,7 +51,7 @@ def aim(o, target):
     o.rotation_euler = (target - o.location).to_track_quat("-Z","Y").to_euler()
 def light(name, pos, size_x, size_y, watts, color):
     d = bpy.data.lights.new(name, "AREA")
-    d.shape, d.size, d.size_y = "RECTANGLE", size_x*tall, size_y*tall
+    d.shape, d.size, d.size_y = "ELLIPSE", size_x*tall, size_y*tall
     d.energy, d.color = watts * (tall/0.19)**2, color
     o = bpy.data.objects.new(name, d); sc.collection.objects.link(o)
     o.location = mid + mathutils.Vector(pos) * tall; aim(o, mid)
@@ -168,6 +169,7 @@ opaque MP4 on the page's own colour. Not tested in Safari.
 - Name objects plainly; keep one material per surface.
 
 Soft floor shadow, baked once (no live shadow to pay for):
+Save as `bake.py`:
 ```python
 # blender -b --factory-startup -P bake.py -- model.glb shadow.png
 # bakes the soft contact shadow under a product for the live 3D page
@@ -207,11 +209,6 @@ It prints `PLANE_SIZE` (metres): the page lays a square of that side under
 the model and multiplies it over the ground. The part of the page that
 matters (three 0.187.0, drawn only on a change):
 ```js
-import * as THREE from 'three';
-import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
-import {RoomEnvironment}
-  from 'three/addons/environments/RoomEnvironment.js';
-// r: a WebGLRenderer already on the page
 r.toneMapping = THREE.AgXToneMapping; r.toneMappingExposure = 1.15;
 scene.background = new THREE.Color('#cbb89d');   // the client's ground
 scene.environment = new THREE.PMREMGenerator(r)
@@ -231,7 +228,11 @@ const floor = new THREE.Mesh(new THREE.PlaneGeometry(SIZE, SIZE),
 floor.rotation.x = -Math.PI / 2; floor.position.y = -.0002;
 scene.add(floor);
 ```
-Seen in a headless browser at 640 x 800: reads as a product photograph.
+The camera above suits a 190 mm thing: for height h metres use position
+(0, h, 4.1h) and look at (0, h/2, 0).
+Seen in a headless browser at 640 x 800: the dark bottle read as a
+product photograph. See-through honey did NOT: three showed it flat and
+pinkish. A glassy liquid goes on the page as a still or film.
 One hairline remained at the label's edge at 3x. Frame rate on a phone was
 not measured. Keep a still of the same view for no-WebGL.
 

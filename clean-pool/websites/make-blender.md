@@ -10,9 +10,9 @@ December, and its pictures were looked at.
 
 | Need | Use | Cases to hold it against |
 |---|---|---|
+| Perfect light or gloss | stills or film made before | kombu 13-18 |
 | The visitor turns or opens a thing | clean model, live | m2-clinic 11-16 |
 | One object carries the story | film or stills on scroll | oryzo 19-24 |
-| One object carries the story | film or stills, tied to scroll | oryzo 19-24 |
 | A live model needs a soft floor shadow | bake it once (part 2) | m2-clinic |
 
 Not for: people, hands, food on a table, a real place or job (film or the
@@ -23,6 +23,9 @@ Never model a thing out of cubes and balls and call it their product
 checked against their photos, or a turned shape traced from their photo
 and measured (section 4). Code here sets light, lens and movement round a
 real thing; it does not invent one (B14).
+
+Save each code block under the file name given just above it, all in one
+folder. Case names point to `cases/`; hold your picture beside them.
 
 ## 2. Running it with no screen
 
@@ -42,6 +45,7 @@ $BL -b --factory-startup -P script.py -- your arguments
   with exit 134 where there is no graphics library.
 - A failed script may still exit 0: search the log for `Error` and
   `Traceback`, and check that the output file exists. Open the picture.
+- `use_nodes` deprecation warnings are harmless on 5.3.1.
 - Give full paths for outputs: a relative path may land somewhere else.
 - On a rented machine: our set-up is `engines/gpu-studio/setup.sh`. Not
   run for this guide. Renting spends money: ask the lead first, with the
@@ -70,6 +74,7 @@ LOST the label picture. Prefer GLB; after cleaning, render and compare
 with the photo. Faceted curves: `obj.data.shade_smooth()` and
 `obj.data.set_sharp_from_angle(angle=0.7)`.
 
+Save as `clean.py`:
 ```python
 # blender -b --factory-startup -P clean.py -- in.(glb|obj|fbx|stl) out.glb
 #   height_mm [max_triangles]
@@ -122,22 +127,39 @@ print("CLEAN size_mm", [round((b-a)*1000, 1) for a, b in zip(*box())],
 ## 4. A turned product from a photo (bottle, jar, tin)
 
 Read the outline off the straight-on photo as (radius, height) pairs in
-mm, scaled by the measured height. Put 3 to 6 points on every curve: with
-only two on the shoulder the highlight showed hard facets. The label is
-their own artwork on a band 0.4 mm proud of the body (at 0.25 mm the body
-showed through). Invented example: a farm's date syrup. `label.png` here
-stood in for the client's print file.
+mm, scaled by the measured height. Radius is half the width LESS 0.4 mm:
+the label is their artwork on a band 0.4 mm proud (at 0.25 mm the body
+showed through). Put 3 to 6 points on every curve: with two on a shoulder
+the highlight showed hard facets. No photo yet: ask; do not guess a shape.
 
+Label picture: the script prints `LABEL_PIXELS` (width x height). Make or
+export the client's label in that shape, or the letters stretch. Change
+ONLY the lines between the dashes. Colours are linear RGB.
+
+Liquid: dark syrup is an opaque smooth body with a clear coat
+(`SEE_THROUGH = 0`). Honey, oil or juice need light through them
+(`SEE_THROUGH = 1`): at 0 a jar of honey read as glazed ceramic; at 1,
+with `LIQUID = (0.80, 0.30, 0.02)`, it read as a photographed jar. Clear
+empty glass was not tried.
+
+Invented example: a farm's date syrup; `label.png` stood in for the
+client's print file. Save as `product.py`:
 ```python
 # blender -b --factory-startup -P product.py -- label.png jar.glb
 import bpy, math, sys
 label, out = sys.argv[sys.argv.index("--") + 1:]
 bpy.ops.wm.read_factory_settings(use_empty=True)
-# outline traced from a straight-on photo, mm: (radius, height)
-BODY = [(0,0),(30,0),(35,1.5),(37,5),(37,120),(36.6,126),(35,131.5),(31.8,137),
-        (27,142),(22,146),(18.3,149.5),(16,153),(15,157),
+# ---- the only lines to change for another product (all in mm) ----
+# outline traced from a straight-on photo: (radius, height). Radius is
+# half the measured width LESS 0.4, the label's thickness.
+BODY = [(0,0),(30,0),(35,1.5),(37,5),(37,120),(36.6,126),(35,131.5),
+        (31.8,137),(27,142),(22,146),(18.3,149.5),(16,153),(15,157),
         (15,170),(16.5,171),(16.5,174),(0,174)]
 CAP = [(0,171),(17.6,171),(18,172),(18,188),(17,190),(0,190)]
+LABEL = (30, 103, 200)      # from height, to height, degrees round
+LIQUID = (0.035, 0.008, 0.002)          # linear RGB, not the hex value
+SEE_THROUGH = 0.0           # 0 dark syrup; 1 light passes (honey, oil)
+CAP_COLOUR, CAP_METAL = (0.45, 0.27, 0.09), 1.0
 MM = 0.001
 def mat(name, color, rough, **more):
     m = bpy.data.materials.new(name); m.use_nodes = True
@@ -170,13 +192,19 @@ def lathe(name, pts, material, seg=96, uv=False):
     o = bpy.data.objects.new(name, me)
     bpy.context.collection.objects.link(o)
     return o
-lathe("syrup", BODY, mat("syrup", (0.035, 0.008, 0.002), 0.06,
-      Coat_Weight=1.0, Coat_Roughness=0.03))
-lathe("cap", CAP, mat("cap", (0.45, 0.27, 0.09), 0.32, Metallic=1.0))
-# the label: the client's artwork, wrapped on 200 degrees of the body
-w = lathe("label", [(37.4, 30), (37.4, 103)], mat("label", (1,1,1), 0.55),
-          uv=True)
-keep = math.radians(200) / 2
+lathe("liquid", BODY, mat("liquid", LIQUID, 0.06, IOR=1.48,
+      Transmission_Weight=SEE_THROUGH, Coat_Weight=1.0 - SEE_THROUGH,
+      Coat_Roughness=0.03))
+lathe("cap", CAP, mat("cap", CAP_COLOUR, 0.32, Metallic=CAP_METAL))
+# the label: the client's artwork. Its picture must have the shape
+# (arc length) x (height), or the letters stretch: the script prints it
+z0, z1, round_deg = LABEL
+radius = max(r for r, z in BODY) + 0.4
+arc = radius * math.radians(round_deg)
+print("LABEL_PIXELS", round(2048), "x", round(2048 * (z1 - z0) / arc))
+w = lathe("label", [(radius, z0), (radius, z1)],
+          mat("label", (1, 1, 1), 0.55), uv=True)
+keep = math.radians(round_deg) / 2
 import bmesh
 bm = bmesh.new(); bm.from_mesh(w.data)
 drop = [f for f in bm.faces if abs(math.atan2(f.calc_center_median().x,
@@ -189,7 +217,7 @@ for f in bm.faces:
         l[uvl].uv = ((a + keep) / (2 * keep), l[uvl].uv.y)
 bm.to_mesh(w.data); bm.free()
 m = w.data.materials[0]; t = m.node_tree.nodes.new("ShaderNodeTexImage")
-t.image = bpy.data.images.load(bpy.path.abspath("//" + label) if 0 else label)
+t.image = bpy.data.images.load(label)
 t.extension = "EXTEND"
 m.node_tree.links.new(t.outputs["Color"],
     m.node_tree.nodes["Principled BSDF"].inputs["Base Color"])
@@ -209,9 +237,10 @@ Clear empty glass was not tried.
 - One large warm key high on one side, a thin tall strip on the other for
   the long glint on glass and metal, a weak cool fill in front.
 - A dim warm world, so shadows are not black.
-- A 100 mm lens, level, far back (no wide-angle lean); f/5.6 focus on the
-  front face. Flat things (wider than tall) are seen from 28 degrees: at
-  9 degrees two tins read as a row of pucks.
+- Round light shapes (ELLIPSE): square ones left four-sided highlights.
+- A 100 mm lens, far back, 9 degrees down (no wide-angle lean); f/5.6,
+  focus on the front face. Flat things (wider than tall) are seen from 28
+  degrees: at 9 degrees two tins read as a row of pucks.
 - View transform AgX, medium high contrast; Cycles with denoising.
 - Materials differ in roughness: paper 0.55, brushed metal 0.32, gloss
   0.06. One roughness for all reads as plastic.
