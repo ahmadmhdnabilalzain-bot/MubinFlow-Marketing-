@@ -13,6 +13,10 @@
 // cost it already had. Every part that reaches a
 // model or the network is passed in (`d`), so a test runs the whole
 // loop with fakes.
+import { eyePicture, PAID_LIMIT, planFaults, THINK_ANEW }
+  from './cheap-look/gate.mjs';
+import { listText } from './cheap-look/list.mjs';
+import { smallOf } from './card-preview-read.mjs';
 import { recordMade } from './picture-record.mjs';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -72,8 +76,10 @@ export function scoreOf(v) {
 /** The prompt held to the order: a length fault is cut by code, so it
  * never costs a round; its other faults stand. */
 function held(prompt, c, i) {
-  const check = (p) => promptFaults({ prompt: p, concept: c,
-    order: i.order, suite: i.suite, m: i.m, limit: i.limit });
+  // 5co: a plan or prompt that asks for a cheap thing is never paid for
+  const check = (p) => [...promptFaults({ prompt: p, concept: c,
+    order: i.order, suite: i.suite, m: i.m, limit: i.limit }),
+  ...planFaults(`${p}\n${conceptText(c)}`)];
   const faults = check(prompt);
   if (!faults.some(isLength)) return { prompt, faults };
   const cut = trimPrompt(prompt, c, targetOf(i.limit));
@@ -105,7 +111,7 @@ async function writePrompt(c, i, d, k) {
     const task = writerTask({ concept: c, shared: i.shared, pf: i.pf,
       context: i.context, refs: k.labels, limit: i.limit, fix });
     const r = await d.ask({ model: i.model, system: i.system,
-      task: `${guidesText(ENDPOINT)}\n\n${task}` });
+      task: `${guidesText(ENDPOINT)}\n\n${listText()}\n\n${task}` });
     k.planId = r.callId;
     spend(i, k, r.costUsd ?? 0);
     k.calls.writer += 1;
@@ -234,6 +240,19 @@ async function make(c, i, d, k) {
   return { png };
 }
 
+/** The whole list is looked for on the picture before anyone sees it
+ * (5co); one broken line sends it back, whoever judges. */
+async function lookAt(c, i, d, k, png) {
+  const eye = d.eye ?? ((file) => eyePicture(file,
+    smallOf(fs.readFileSync(file)).bytes, { ask: d.ask, model: i.model }));
+  const got = await eye(png);
+  spend(i, k, got.costUsd ?? 0);
+  if (got.ok) return null;
+  k.broke = (k.broke ?? 0) + 1;
+  return { kind: 'floor', plain: got.faults, fix: got.faults.map((f) =>
+    `The last image went back: ${f}.`) };
+}
+
 /** Under judgeBy owner the round ends at the picture: no judge seat, no
  * floor judge is called (LEDGER 4xe). */
 const HARD = ['prompt gate: no Arabic letters, no "AI" word, no claim, '
@@ -245,6 +264,8 @@ const HARD = ['prompt gate: no Arabic letters, no "AI" word, no claim, '
 async function oneRound(c, i, d, k) {
   const m = await make(c, i, d, k);
   if (!m.png) return m;
+  const stop = await lookAt(c, i, d, k, m.png);
+  if (stop) return stop;
   if (ownerJudges(i.order)) return { kind: JUDGED_BY_OWNER };
   const j = await judge(c, i, d, k, m.png);
   spend(i, k, j.cost);
@@ -275,6 +296,10 @@ async function rounds(c, i, d, k) {
     if (r.kind === 'owner') return rowOf(c, i, k, { owner: true });
     k.reasons = r.plain;
     if (r.kind !== 'floor') break;
+    if (k.broke >= PAID_LIMIT) {
+      k.reasons = [...r.plain, THINK_ANEW];
+      break;
+    }
     k.fix = r.fix;
   }
   return rowOf(c, i, k, { reasons: k.reasons });
