@@ -1,0 +1,60 @@
+// What the chat desk keeps of one talk (LEDGER 5bz), and the small
+// pure rules over it. The talk record is never deleted.
+import type { ServiceRecords } from "@payroll/marketing-worker-service";
+
+export const DESK = "chat-talk";
+/** A wait this long gets a word from the agent; never past 3 minutes. */
+export const WORD_AFTER_MS = 150_000;
+/** A turn longer than this names what is being done. */
+export const STEP_AFTER_MS = 10_000;
+export const LEASE_MS = 60_000;
+/** Waits between tries of a failed turn; the last one repeats. */
+const RETRY_MS = [5_000, 30_000, 120_000, 300_000];
+export const TOLD_AFTER_FAILS = 3;
+
+export type Step = "studying" | "reading-site" | "reading-files"
+  | "researching" | "checking-brief";
+export type LineCode = "still-here" | "still-working" | "failed"
+  | "refused" | "secret";
+
+export type Msg = { id: string; at: number; text: string;
+  kind: "reply" | "start" | "upload";
+  state: "waiting" | "taken" | "done" | "aside";
+  /** Turns the record held when this message was first taken. */
+  base?: number; order?: string; secret?: boolean;
+  files?: { name: string; ref: string }[] };
+export type Line = { id: string; at: number; code: LineCode;
+  step?: Step };
+export type Talk = { client: string; service: string; said: Msg[];
+  lines: Line[]; version: number; fails: number; nextTry: number;
+  lease: { owner: string; until: number } | null;
+  run: { since: number; step: Step } | null };
+
+export const talkKey = (client: string, service: string) =>
+  `${client}/${service}`;
+export const fresh = (client: string, service: string): Talk => ({
+  client, service, said: [], lines: [], version: 0, fails: 0,
+  nextTry: 0, lease: null, run: null });
+export const pending = (t: Talk) =>
+  t.said.filter((m) => m.state === "waiting" || m.state === "taken");
+export const retryIn = (fails: number) =>
+  RETRY_MS[Math.min(fails, RETRY_MS.length) - 1]!;
+
+export function addLine(t: Talk, at: number, code: LineCode,
+  step?: Step): Talk {
+  const line = { id: `l${t.lines.length + 1}`, at, code,
+    ...(step ? { step } : {}) };
+  return { ...t, lines: [...t.lines, line] };
+}
+
+/** Changes a talk as one step; `fn` returning undefined leaves it. */
+export async function edit(records: ServiceRecords, client: string,
+  service: string, fn: (t: Talk) => Talk | undefined): Promise<Talk> {
+  if (!records.change) throw new Error("the records cannot change a talk");
+  const out = await records.change<Talk>(DESK, talkKey(client, service),
+    (held) => {
+      const next = fn(held ?? fresh(client, service));
+      return next && { ...next, version: next.version + 1 };
+    });
+  return out ?? fresh(client, service);
+}
