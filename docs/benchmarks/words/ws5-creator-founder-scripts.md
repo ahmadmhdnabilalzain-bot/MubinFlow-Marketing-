@@ -175,13 +175,14 @@ Our craft view, tested against the sources above where they speak.
 - **Variants a brief should ask for:** greeting-first cut, result-first
   cut, comment-reply cut. `[judgment]`
 
-Worked contrast (fictional, Rimal Roastery; Gulf Arabic, used only
-when the client asks for it; for the 4cx check). Weak, brand-voiced hook: "نقدّم لكم رمال، قهوة محمّصة بعناية".
-(We present Rimal, carefully roasted coffee.) Better, creator-owned:
-"شوفوا التاريخ على الكيس — هذا اللي غيّر رأيي." (Look at the date on
-the bag; this changed my mind.) Why: the face and the object are in
-shot at once, "you" is addressed, the brand is on the bag not in a
-card, and nothing is claimed that the date does not show.
+Worked contrast (fictional, Rimal Roastery; Gulf Arabic, used only when
+the client asks for it; for the 4cx check). Weak, brand-voiced hook:
+"نقدّم لكم رمال، قهوة محمّصة بعناية". (We present Rimal, carefully
+roasted coffee.) Better, creator-owned: "شوفوا التاريخ على الكيس — هذا
+اللي غيّر رأيي." (Look at the date on the bag; this changed my mind.)
+Why: the face and the object are in shot at once, "you" is addressed,
+the brand is on the bag not in a card, and nothing is claimed that the
+date does not show.
 
 ### 3.2 Founder-led video (stage 2 to 4)
 

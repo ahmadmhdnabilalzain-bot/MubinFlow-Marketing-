@@ -133,3 +133,12 @@ says the new words.
 - ws5 178, 213-215: Gulf script and "do not write MSA" as default. Now only
   when the client asks.
 - ws5 200, 296: review "by a person". Now the claims check.
+
+## zouhair_benghano
+
+- md 76: montage "10 to 60 s"; our reels are 30 to 45 s, 60 s at most.
+- md 79: Seedance 2.5 text-to-video. Now Muse Video 2 or Happy Wan.
+- md 88: ElevenLabs music "Close" without the Scale-plan limit. Added.
+- md 98-100: generated camel riders and locals in national dress; added:
+  never presented as Emirati.
+- pieces 1-5: viewer's records, left as seen.
