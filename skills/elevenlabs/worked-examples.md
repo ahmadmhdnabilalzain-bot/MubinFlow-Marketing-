@@ -35,11 +35,11 @@ the brand name last [S8].
 Cost: 258 characters = USD 0.021 at USD 0.08 per 1,000 [S11]; about
 AED 0.08 at the fixed rate [unverified].
 
-Music bed (only once a Scale plan is in place [S12]; `kind: music`): `music_v2_5`, instrumental, 15 s
-(the adapter takes the length in seconds), prompt: "Warm lo-fi hip-hop, 88 BPM,
-dusty drums, soft electric piano, no vocals, light and unhurried,
-start with just drums for one bar, then piano" [S20][S5]. Cost: USD
-0.15 for one whole minute if rounded up [S11].
+Music bed (only once a Scale plan is in place [S12]; `kind: music`):
+`music_v2_5`, instrumental, 15 s (the adapter takes the length in seconds),
+prompt: "Warm lo-fi hip-hop, 88 BPM, dusty drums, soft electric piano, no
+vocals, light and unhurried, start with just drums for one bar, then piano"
+[S20][S5]. Cost: USD 0.15 for one whole minute if rounded up [S11].
 
 Sound: `eleven_text_to_sound_v3`, 1.0 s: "Soft airy whoosh into a
 warm ceramic cup set down on a wooden table" [S6]. USD 0.12.

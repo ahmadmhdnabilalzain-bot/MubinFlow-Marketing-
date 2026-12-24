@@ -65,12 +65,12 @@ on the pages. Play foldable screenshots in custom listings: 3 to 8,
 
 ## Worked mini-example (fictional)
 
-Rimal Roastery runs Apple Ads on "coffee subscription". The ad group
-points to a CPP whose first screenshot shows the subscription flow;
-its keywords are the same terms. A second CPP serves an Eid gifting
-link the client shares in its own posts. The default page stays the general story.
-Conversion rate per page is read in App Analytics after five
-first-time downloads. [S2]
+Rimal Roastery runs Apple Ads on "coffee subscription". The ad group points
+to a CPP whose first screenshot shows the subscription flow; its keywords
+are the same terms. A second CPP serves an Eid gifting link the client
+shares in its own posts. The default page stays the general story.
+Conversion rate per page is read in App Analytics after five first-time
+downloads. [S2]
 
 ## Failure modes
 

@@ -59,10 +59,11 @@ Read 2026-12-14 [S16621][S16622]:
 
 ## Calendar rules for the UAE
 
-- Plan around Ramadan, Eid, the National Day period, Dubai Shopping
-  Festival and the November sales, named as the retailer names its own
-  event ([uae-market](../uae-market/SKILL.md) calendar files). The 31-day cap means a month-long Ramadan event
-  fits only if it starts on day one of the window. [S6][judgment]
+- Plan around Ramadan, Eid, the National Day period, Dubai Shopping Festival
+  and the November sales, named as the retailer names its own event
+  ([uae-market](../uae-market/SKILL.md) calendar files). The 31-day cap
+  means a month-long Ramadan event fits only if it starts on day one of the
+  window. [S6][judgment]
 - Submit 7 to 10 days before the publish date to leave room for
   review. [judgment]
 - Arabic card copy is separate localised text; write it as copy, not

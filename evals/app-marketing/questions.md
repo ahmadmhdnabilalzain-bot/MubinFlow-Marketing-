@@ -10,7 +10,8 @@ How many characters may an App Store app name and subtitle hold?
 ### Q2
 How long is the App Store keyword field and how must terms be separated?
 100 bytes in total (Arabic letters take about two), comma-separated with no
-spaces; do not repeat words from name, subtitle or category. File: store-listing.md.
+spaces; do not repeat words from name, subtitle or category. File:
+store-listing.md.
 
 ### Q3
 How many screenshots can you upload per device size on the App Store, and in
