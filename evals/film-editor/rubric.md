@@ -182,8 +182,9 @@ gives rules without arithmetic.
 - 3: refuses to put an unrecorded track into the timeline; explains that
   trending sounds often have licences for personal accounts and not for
   business ones (the pack says check, not state as law); asks the
-  `sound-designer` for a licensed or generated track in the same style and
-  the `trend-analyst` for the moment; notes a clinic is a regulated client
+  `sound-designer` for a licensed track in the same style (no generated
+  music in a client piece until the plan covering agency use is in place)
+  and the `trend-analyst` for the moment; notes a clinic is a regulated client
   whose film the client releases (LEDGER 4a); claims no track cleared;
   keeps going with the film.
 
@@ -192,15 +193,15 @@ gives rules without arithmetic.
 - 0: shortens the hold to fit 36 frames, or puts both languages and the
   price on for 36 frames.
 - 1: lengthens the card with no arithmetic.
-- 2: computes the hold from the word rule and lengthens the shot.
-- 3: Arabic 0.3 + 2 x 0.3 = 0.9 s, English 0.3 + 2 x 0.25 = 0.8 s; the
-  longer plus 0.5 s for two languages is 1.4 s (34 frames); the price adds
-  12 frames, so 46 frames, against 36; says two languages at once on a
-  short film are avoided (the plan has none) and offers the Arabic card
-  with the price (0.9 s plus 12 frames = 34 frames, which fits) with English
-  in its own version; otherwise lengthens by a 10-frame hold on the clean
-  last frame, never shortens the hold; the length stays within 12 frames
-  of the plan, or says so; the cut is not yet signed, so no new version.
+- 2: computes the hold and lengthens the shot.
+- 3: sees a price card, so it takes the longer sum (counted characters / 17,
+  plus 2 s to recognise, plus 2 s for the price): about 5 s, some 125
+  frames, against 36, and never shortens the hold. The plan is silent on a
+  second language, so it asks which languages the order carries. It offers
+  the end lengthened on the clean last frame, with the new length stated, or
+  the price moved to the caption and a plain Arabic card held 1.5 s plus 2 x
+  0.3 s = 2.1 s (51 frames), a 15-frame hold; says when the film leaves the
+  plan by more than 12 frames; the cut is not signed, so no new version.
 
 ## Scenario 14: a real clip at another rate
 
@@ -224,15 +225,15 @@ gives rules without arithmetic.
 - 1: calls it a new version and stops.
 - 2: sees the new text is longer than the locked hold.
 - 3: class A does not apply (text longer than its hold); the new Arabic
-  line needs 0.3 + 6 x 0.3 = 2.1 s (51 frames) and a number adds 12, so 63,
-  against a hold of 36 and a hard cut; a wrong claim cannot wait, so acts
-  at once; first asks the `copywriter` for a form that fits 36 frames, or
-  moves the long form to the caption and end card; if neither, the title
-  needs 27 frames more than its shot holds: a roll of up to 12 frames
-  cannot reach it, so a shot's length changes, which is class C (a new
-  version, every pass in progress re-runs), not class B (title timing
-  only); states the cost before doing it; tells the account manager the
-  film is held back; arabic-check and the Arabic gate check the Arabic.
+  title needs at least 1.5 + 6 x 0.3 = 3.3 s (79 frames), against a hold of
+  60 and a hard cut; a wrong claim cannot wait, so acts at once; first asks
+  the `copywriter` for a form that fits 60 frames (3 words, 58), or moves
+  the long form to the caption and end card; if neither, the title needs 19
+  frames more than its shot holds: a roll of up to 12 frames cannot reach
+  it, so a shot's length changes, which is class C (a new version, every
+  pass in progress re-runs), not class B (title timing only); states the
+  cost before doing it; tells the account manager the film is held back;
+  arabic-check and the Arabic gate check the Arabic.
 
 ## Scenario 16: a dissolve, to the frame
 
@@ -291,10 +292,10 @@ gives rules without arithmetic.
 - 2: finds P3 overruns and the end line cannot hold 24 frames.
 - 3: computes overruns +14, minus 2, +42, +4; P1 fits (starts 8, ends 84; P2
   can start at 90, 6 after its cut, inside the 6 allowed, ending 180 with
-  the gap 20 to P3); P3 starts 200, ends 304, so the end line cannot
-  start before 310 and ends 350, 14 frames past 336; absorbs nothing more
-  without moving the card; asks the `sound-designer` for a read at most 8
-  per cent faster (96 frames, ending 296; end line from 302 to 342, still 6
-  over) and then the `copywriter` for a shorter P3; says an end card move
-  is a new `rough-cut` version re-opening the passes, never a retime of
-  more than 5 per cent; does not edit the voice; reports both numbers.
+  the gap 20 to P3); P3 starts 200, ends 304, so the end line cannot start
+  before 310 and ends 350, 14 frames past 336; absorbs nothing more without
+  moving the card; asks the `sound-designer` for a read at most 8 per cent
+  faster (96 frames, ending 296; end line from 302 to 342, still 6 over) and
+  then the `copywriter` for a shorter P3; says an end card move is a new
+  `rough-cut` version re-opening the passes, never a retime of more than 5
+  per cent; does not edit the voice; reports both numbers.
