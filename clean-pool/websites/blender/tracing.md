@@ -1,33 +1,4 @@
-# Blender for websites (3): the photo test, tracing, not in the pool
-
-Read parts 1 and 2 first.
-
-## 13. The photo test
-
-A model built from the client's photo is modelling, not a picture drawn by
-code. It is allowed ONLY when a judge finds it the same object as the
-photo. Otherwise the photo itself is used.
-
-1. Render the model LEVEL, as the photo was taken: in a copy of
-   `studio.py`, `level.py`, set `flat = False` and `base = 0`; render a
-   still at the photo's shape.
-2. Lay them side by side, photo left:
-```sh
-ffmpeg -i photo.png -i render.png -filter_complex \
-  "[0]scale=600:-2[a];[1]scale=600:-2[b];[a][b]hstack" pair.png
-```
-3. Give `pair.png` alone to a judge who did not make it (a fresh
-   sub-agent or a colleague) with these five questions, yes or no:
-   same outline (every bulge, waist, shoulder)? same proportions? same
-   colours and materials? label in the same place, size and words? same
-   cap? "A difference in where a glint falls is light, not the object."
-4. SAME OBJECT needs five yes. One no: fix and ask a new judge, or use
-   the photo.
-
-Seen: a bottle with its waist 6 mm too wide was refused; so was a first
-trace with a slightly moved waist and ridges; the corrected trace passed.
-
-## 14. Tracing the outline
+# Blender: tracing the outline from a photo
 
 For a turned product, photographed level and straight on, on a plain
 ground. Run it, then split the printed list where the cap starts: points
@@ -35,7 +6,7 @@ below go in `BODY` (end them `(neck, z), (0, z)`), points from there up go
 in `CAP` (start them `(0, z)`). Set `LABEL` from the photo, and run the
 test above.
 
-It was tried on one RENDERED stand-in photo (1200 x 1500; widest 67.6 mm
+It was tried on one RENDERED stand-in photo (1200 x 1500; widest 67.2 mm
 against a true 68). Never yet on a camera photograph: expect the test to
 refuse some, and use the photo then.
 
@@ -106,18 +77,3 @@ print("WIDEST_MM", round(float(max(r for r, z in out)) * 2 + 0.8, 1))
 print("BODY = [(0,0),", ", ".join(f"({r},{z})" for r, z in out),
       f", (0,{out[-1][1]})]")
 ```
-
-## NOT IN THE POOL YET
-
-Nothing here has been tried. It is not advice; do not promise or sell it.
-
-- Tracing a real camera photograph.
-- Boxes, cartons and signs built from their print files.
-- Scanning a thing from photos or a phone.
-- Generated 3D models.
-- FBX, STL and CAD files.
-- Clear empty glass; a fill line and air gap in a bottle.
-- See-through liquid in live 3D (tried: flat and pinkish).
-- Safari, including what it does with a clear-ground film.
-- Frame rate on a real phone.
-- Rendering on a rented machine (it also spends money: the lead first).

@@ -1,4 +1,4 @@
-# Sources and figures: `make-blender.md` and `make-blender-2.md`
+# Sources and figures: `blender/` and `make-blender-2.md`
 
 24 December. Branch `claude/w-make-blender`. All runs: Blender 5.3.1
 (official tarball, sha256 matched `blender-5.3.1.sha256`), this
@@ -74,7 +74,7 @@ colour, ground colour, stand-in shapes) are mended.
 
 Judges were Sonnet sub-agents given only the pair and five questions. The
 "photograph" was our own render: no camera photograph was traced.
-Untried items are listed in `make-blender-3.md`, NOT IN THE POOL YET.
+Untried items are listed in `blender/photo-test.md` and `not-yet.md`, NOT IN THE POOL YET.
 
 ## The older pack
 
@@ -82,3 +82,17 @@ Untried items are listed in `make-blender-3.md`, NOT IN THE POOL YET.
 website use of Blender." The clean pool wins (lead's ruling): stills and
 film made in advance and a baked shadow are allowed. The old pack is left
 unedited.
+
+## The lead's four mends, 24 December
+
+| Mend | Run and seen |
+|---|---|
+| Facets on shoulder and waist | `round_off` curve; judge: SAME OBJECT; |
+| | second look at the edge: EDGE CLEAN (two small glint marks) |
+| Pale base on clear ground | floor given the page colour: seen gone |
+| Default serif labels | stills 1, 4, 5, 6 set in Fraunces (repo font) |
+| One still in its place | `place.py`, still 6 |
+
+Stills 2 and 3 are earlier runs, with default-serif stand-in labels and
+polygon outlines: they show liquid, not finish. Pages are split into
+`clean-pool/websites/blender/`.

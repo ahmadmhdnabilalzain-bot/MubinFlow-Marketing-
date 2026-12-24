@@ -13,7 +13,7 @@ A row names a folder and its pages: `blacklist/` colour is
 | layout, type, scroll, film, Arabic, phone | `build/` arabic base clip-mask enquire film index phone reduced-motion scroll-scene states type walk-in |
 | what a movement feels like | `motion/` arrival by-hand camera index pointer words |
 | live 3D: light, materials, models, shaders | `3d/` model |
-| films, stills, models made in advance | `blender/` |
+| films, stills, models made in advance | `blender/` index when run from-photo turned look studio place camera clear-ground export render photo-test tracing faults not-yet |
 | Nano Banana 3: prompts, edits, people | `pictures/` |
 | copywriting, English and Arabic | `words/` |
 | tools, libraries, ready materials | `kit/` |
