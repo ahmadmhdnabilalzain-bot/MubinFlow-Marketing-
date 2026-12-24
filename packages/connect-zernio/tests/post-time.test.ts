@@ -42,7 +42,7 @@ describe("the post door and the time of a post", () => {
   it("says why, and passes a post with no scheduled time", () => {
     expect(postTimeFault({ ...post, scheduledFor: "2027-01-01T09:00:00Z" },
       NOW)).toMatch(/gone by/);
-    expect(postTimeFault({ ...post, scheduledFor: undefined,
-      publishNow: true }, NOW)).toBeNull();
+    const { scheduledFor: _s, ...now } = post;
+    expect(postTimeFault({ ...now, publishNow: true }, NOW)).toBeNull();
   });
 });
