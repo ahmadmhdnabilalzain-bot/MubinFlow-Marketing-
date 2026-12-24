@@ -28,7 +28,7 @@ not. The owner's rule: a rule that is only text is not done (5bc).
    and tool host we have. A script that needs input the step does not have
    says so; it never passes silently.
 3. Scripts that repeat a check we run already are listed for removal, not
-   removed. Scripts whose limits differ from `org/settled/ANSWERS.md` and its
+   removed. Scripts whose limits differ from `org/settled/RULINGS.md` and its
    README follow the settled answer.
 4. A test that fails when a pack gains a check script that no gate runs and
    no reason excuses.
