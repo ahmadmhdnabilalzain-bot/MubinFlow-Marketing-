@@ -191,8 +191,9 @@ The page around the canvas must pass the same list. Built in
 `src/rig/chrome.js` and `src/chrome.css`, transform and clip-path only:
 
 - Grain: a 128px noise tile, `soft-light`, jittered in steps.
-- Entrance: mega letters that rise one by one (no curtain), nav links that unmask in order. HTML first: nothing waits for
-  WebGL (T5). Stills for review add `?still=N`, which switches transitions off.
+- Entrance: mega letters that rise one by one (no curtain), nav links
+  that unmask in order. HTML first: nothing waits for WebGL (T5). Stills
+  for review add `?still=N`, which switches transitions off.
 - Mega type: 21vw "OBJECTS" with `mix-blend-mode: difference` over the
   canvas, drifting with scroll progress through a CSS variable.
 - Nav: square 46px links, a `scaleY` fill on hover and focus (never a

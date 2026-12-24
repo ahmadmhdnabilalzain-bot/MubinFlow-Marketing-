@@ -79,10 +79,10 @@ skills/web-developer/library/craft/cap-a11y.md	247	7d3ccf261f5c	1a81bfc2f2fb	2	K
 skills/web-developer/library/craft/cap-aiux.md	270	df64747aee7e	b780e2df766e	1	Builds an honest streaming assistant page with voice states
 skills/web-developer/library/craft/cap-blender-export.md	41	ee912601b6d3	-	0	Loads supplied product models with posters on the web
 skills/web-developer/library/craft/cap-blender-model.md	33	808ca0e56c94	-	0	Checks supplied models and renders their poster stills
-skills/web-developer/library/craft/cap-camera.md	257	3393ab7cdb4c	e658b0e16474	2	Choreographs a scroll camera and frames it for phones
+skills/web-developer/library/craft/cap-camera.md	257	3393ab7cdb4c	9015921418bb	2	Choreographs a scroll camera and frames it for phones
 skills/web-developer/library/craft/cap-depth.md	136	c3a8287371e1	fee61374bc97	1	Layers generated plates for parallax depth and moving lamp
 skills/web-developer/library/craft/cap-domgl.md	167	e1da492d33d4	7555e87ffeec	1	Draws real DOM images on one canvas with fallbacks
 skills/web-developer/library/craft/cap-gpgpu-assemble.md	128	a916da12d559	-	0	Assembles a real picture from particles as the page scrolls
-skills/web-developer/library/craft/cap-gpgpu-field.md	140	05df1d53af3a	b9742926ea40	1	Springs thousands of lit supplied objects around the pointer
+skills/web-developer/library/craft/cap-gpgpu-field.md	140	05df1d53af3a	acce626c4220	1	Springs thousands of lit supplied objects around the pointer
 skills/web-developer/library/craft/cap-gpgpu.md	180	1d396608330a	4feda01c19d1	2	Morphs tens of thousands of particles between target shapes
-skills/web-developer/library/craft/cap-imagery.md	174	e78b3bf28253	30d70322512a	1	Grades generated photographs in shaders under one art sheet
+skills/web-developer/library/craft/cap-imagery.md	174	e78b3bf28253	65fc46cc3454	1	Grades generated photographs in shaders under one art sheet
