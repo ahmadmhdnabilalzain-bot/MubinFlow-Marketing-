@@ -583,3 +583,8 @@ Line numbers are those of the text as read.
   agents hold no Figma connection.
 - skills/creative-director/playbooks/pitch-and-defend-an-idea.md claimed a
   human layer that is not there.
+
+## Page reading, part D
+
+- skills/creative-director/library/j1/cgi-vfx-direction.md a change order with
+  a hand-made price.

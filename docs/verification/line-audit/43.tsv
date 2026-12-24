@@ -1,5 +1,5 @@
 skills/trend-analyst/examples/brand-pile-on-lamsa.md	50	d4854ecb6d4f	-	0	Shows a HOLD alert, reads and refusals when a claim is mocked.
-skills/trend-analyst/examples/budget-trend-bahar.md	41	37cfaefe95d5	69fb6c25311c	1	Shows budgeting a new reel format with a written test and stop.
+skills/trend-analyst/examples/budget-trend-bahar.md	41	e05d73f0ea11	-	0	Shows budgeting a new reel format with a written test and stop.
 skills/trend-analyst/examples/ramadan-quarter-sidra.md	59	8159b80e555e	ffdde7775a0d	2	Shows a Ramadan quarter read on same-D baselines and moon windows.
 skills/trend-analyst/examples/trend-watch-rimal.md	143	4e863e9e867a	6459f4a88ba5	0	write a weekly trend note with rules and calls
 skills/trend-analyst/examples/trend-watch-sahaab.md	127	4357768bb477	2f6952ef8f21	0	refuse risky trends for a clinic before Ramadan
@@ -29,7 +29,7 @@ skills/trend-analyst/library/g11/example-culture-map-nakhla-bakehouse.md	60	c63d
 skills/trend-analyst/library/g11/generations.md	72	fb35dff65460	2782e156a230	1	Splits audiences by life stage and source-measured age groups.
 skills/trend-analyst/library/g11/index.md	30	e30c8493438a	-	0	Points to the culture-map methods, playbook and example.
 skills/trend-analyst/library/g11/playbook-uae-culture-map.md	66	1594acc38e09	-	0	Builds a two-page UAE culture map with a quality gate.
-skills/trend-analyst/library/g11/uae-subcultures.md	94	297370b57e94	0319c96fa924	0	Names up to three subcultures and layers emirate geography.
+skills/trend-analyst/library/g11/uae-subcultures.md	93	066592c1a27f	-	0	Names up to three subcultures and layers emirate geography.
 skills/trend-analyst/library/l9/audience-research-methods.md	79	3f5f0199890a	873c20271667	2	Chooses survey, interview or watching when posts cannot answer why.
 skills/trend-analyst/library/l9/creator-trend-partnership.md	93	4769a2c068f0	-	0	advise on partnering a permitted creator on a trend
 skills/trend-analyst/library/l9/data-storytelling-and-sheets.md	70	e9c9aa6725e1	-	0	Gives chart and spreadsheet rules for reporting a trend series.
@@ -37,14 +37,14 @@ skills/trend-analyst/library/l9/example-deep-read-hayat-padel.md	69	ac83a8bd6229
 skills/trend-analyst/library/l9/horizon-scanning.md	78	eb6d06c76f5f	-	0	Uses scanning, PESTLE and scenarios for multi-year planning.
 skills/trend-analyst/library/l9/index.md	49	e67f1004d100	-	0	find the trend detection, activation and analysis method
 skills/trend-analyst/library/l9/meme-anatomy.md	69	7a1dd6ab09e1	-	0	Breaks a meme into template, slot and turn before riding.
-skills/trend-analyst/library/l9/platform-trend-lists.md	117	8367844f5027	5453b57d10d9	0	Treats platform lists as leads and sets Google Trends parameters.
+skills/trend-analyst/library/l9/platform-trend-lists.md	117	dde4f302ee2d	-	0	Treats platform lists as leads and sets Google Trends parameters.
 skills/trend-analyst/library/l9/playbook-deep-read-a-trend.md	76	27bec05ad46d	-	0	Steps a candidate trend to a ride, adapt, watch or skip.
 skills/trend-analyst/library/l9/read-news-and-forums.md	92	7a761a55a04d	-	0	Finds a trend's origin, news stage and public community view.
 skills/trend-analyst/library/l9/semiotics.md	72	0d71958168a3	-	0	Reads a trend's signs before the brand borrows them.
 skills/trend-analyst/library/l9/trend-effect-and-category-map.md	77	0759f0d4c5a3	-	0	claim trend effects only against a comparison
 skills/trend-analyst/library/l9/trend-forecasting.md	119	f688b3dabceb	-	0	Forecasts windows from decay, diffusion and smoothing, never dates.
 skills/trend-analyst/library/l9/trend-formats-and-paid.md	103	c7308741779d	1486d256265a	0	Picks native formats, paid boost rules and search capture.
-skills/trend-analyst/library/l9/trend-statistics.md	117	ed92157460b7	-	0	call a trend rising only by ratio, z and source
+skills/trend-analyst/library/l9/trend-statistics.md	116	f2952ab9eac6	-	0	call a trend rising only by ratio, z and source
 skills/trend-analyst/library/l9/trend-to-insight.md	83	72ef49ec6905	-	0	Turns a passed trend into one falsifiable insight sentence.
 skills/trend-analyst/playbooks/brand-pile-on.md	110	b0f9ab682c40	-	0	hold the client's posts when a format mocks the brand
 skills/trend-analyst/playbooks/brief-sites-72-hours.md	121	ba91d5bc6b30	-	0	Briefs several client sites with one pack inside 72 hours.
@@ -71,7 +71,7 @@ skills/trend-analyst/playbooks/when-not-to-follow.md	69	b0343435cd91	edca81e794f
 skills/trend-analyst/templates/trend-watch.md	79	acf37e1b95e9	-	0	fill the weekly trend note with calls and re-reads
 skills/trend-analyst/tools.md	154	91afb37de64c	3be59b3236e9	1	Gives each tool's use, limits and what stays unread.
 skills/trend-analyst/uae.md	114	eb64f9b83483	-	0	States UAE audience, calendar and permit points; declines other countries.
-skills/trend-analyst/sources.md	819	706aac600f2e	70d87550fb05	1	Lists the source behind each tag in the trend pack.
+skills/trend-analyst/sources.md	841	8fb35f85e617	-	0	Lists the source behind each tag in the trend pack.
 skills/uae-market/SKILL.md	119	562c0d06fb22	1cda3552a76f	1	Routes each UAE market question to the file holding it.
 skills/uae-market/arabic-address-forms.md	98	cb6fbb27cd5e	-	0	Picks Arabic you-forms, titles and greetings for the named audience.
 skills/uae-market/arabic-web-typography.md	121	798256a64650	-	0	Chooses licensed Arabic web fonts and sets them up legibly.

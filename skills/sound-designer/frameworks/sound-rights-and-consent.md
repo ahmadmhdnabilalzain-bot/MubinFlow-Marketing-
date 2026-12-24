@@ -29,9 +29,8 @@ before acting.
 
 ## Music
 
-- Generated music: the plan's media rights, eligibility row and
-  attribution rule apply; broadcast needs the top plan. [S10]
-  See [music and licensing](music-and-licensing.md).
+- Generated music: none goes into a client piece; the plan terms are read for
+  advice only. [S10] See [music and licensing](music-and-licensing.md).
 - A library or client track: the licence line names the channels,
   territory, term and paid use. No line, no use.
 - A song in a shot (a shop radio): it is a use; mute or replace it.
@@ -121,9 +120,8 @@ where), disclosure. A blank row blocks the hand-off.
 - A voice route: a recorded person with a signed release when the
   voice is a known face; a library voice for a campaign; never a clone
   of a real person.
-- A music route: the client's licence, then a library, then a
-  generated track within its plan; a trending sound does not fit a
-  brand's paid work.
+- A music route: the client's licence, then a library, never a generated track
+  in a client piece; a trending sound does not fit a brand's paid work.
 - A late person's voice or a sound-alike: decline and offer a cast
   voice or an original; imitation is not cleared by changing a few
   notes.

@@ -624,7 +624,7 @@
   ]},
   {"file":
    "ai-asset-direction.md",
-   "hash":"02e43b56c5",
+   "hash":"b6e33d4495",
    "tags":[
    "shot","real","attempts","content","generated","smart","tool","read"
   ],"sections":[
@@ -1587,19 +1587,19 @@
   ]},
   {"file":
    "cgi-vfx-direction.md",
-   "hash":"d6c9df2e14",
+   "hash":"e3726a96dc",
    "tags":[
    "render","frame","product","fits","light","look","change","costs"
   ],"sections":[
    [1,1,"Framework: 3D, CGI and VFX direction"],
    [5,2,"When to use"],
    [14,2,"Method: five stages, one sign-off each"],
-   [32,2,"What to specify"],
-   [53,2,"Starting points"],
-   [64,2,"Run here"],
-   [70,2,"Trap"],
-   [77,2,"When to depart"],
-   [83,2,"Choosing"]
+   [33,2,"What to specify"],
+   [54,2,"Starting points"],
+   [65,2,"Run here"],
+   [71,2,"Trap"],
+   [78,2,"When to depart"],
+   [84,2,"Choosing"]
   ]},
   {"file":
    "effectiveness-case.md",

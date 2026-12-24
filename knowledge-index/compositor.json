@@ -149,9 +149,9 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"49c1ba9be0",
+   "hash":"bf7e28dd34",
    "tags":[
-   "tools","track","draft","work","agent","engine","file","finished"
+   "tools","track","work","draft","agent","engine","finished","host"
   ],"sections":[
    [1,1,"Tools of the compositor"],
    [10,2,"The edit bench (this repository)"],
@@ -902,16 +902,16 @@
   ]},
   {"file":
    "tools-open-code.md",
-   "hash":"dc92aceb24",
+   "hash":"8c534876f0",
    "tags":[
-   "model","opencv","alpha","ffmpeg","frames","here","python","default"
+   "opencv","alpha","ffmpeg","frames","model","python","default","green"
   ],"sections":[
    [1,1,"Open code: FFmpeg matte filters, OpenCV, Python, ComfyUI"],
    [11,2,"When to use"],
    [17,2,"FFmpeg"],
    [43,2,"OpenCV and Python"],
    [62,2,"ComfyUI and open models"],
-   [74,2,"Choosing"]
+   [73,2,"Choosing"]
   ]}
  ]},
  {"dir":"library/m9","files":[
@@ -945,16 +945,16 @@
   ]},
   {"file":
    "comfyui-repair.md",
-   "hash":"9306192ff1",
+   "hash":"6621701e06",
    "tags":[
-   "models","still","frame","image","mask","comfyui","hole","node"
+   "models","frame","image","mask","comfyui","hole","still","node"
   ],"sections":[
    [1,1,"ComfyUI for repair: inpaint, upscale and fill on a fram…"],
    [15,2,"What it is"],
    [25,2,"Inpaint"],
    [44,2,"Upscale"],
    [59,2,"Licences"],
-   [70,2,"Choosing"]
+   [69,2,"Choosing"]
   ]},
   {"file":
    "compositing-colour-viewing.md",

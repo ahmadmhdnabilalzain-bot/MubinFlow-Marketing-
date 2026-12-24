@@ -555,3 +555,12 @@ Line numbers are those of the text as read.
 
 - `skills/quality-reviewer/owner-terms.md` line 19: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+## Page reading, part D
+
+- skills/quality-reviewer/frameworks/voice-and-likeness-stop.md a consent row
+  cleared a clone that the rest of the pages stop.
+- skills/quality-reviewer/library/measured-qc/design-print-qa.md an agent
+  approved spending money.
+- skills/quality-reviewer/library/measured-qc/web-qa.md a pass waited on the
+  owner.

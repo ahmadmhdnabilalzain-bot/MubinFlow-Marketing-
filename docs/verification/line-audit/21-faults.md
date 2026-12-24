@@ -667,3 +667,8 @@ Line numbers are those of the text as read.
 
 - skills/creative-director/frameworks/handling-client-notes.md new pages
   and languages read as free after payment; now a new order (4qy).
+
+## Page reading, part D
+
+- skills/creative-director/frameworks/ai-asset-direction.md upscaling was a
+  last step.

@@ -3,19 +3,18 @@
 Invented clients. Intake agent's work on four non-marketers.
 
 ## Noor Bakery: "you decide"
-Questions sent (ticks where a range; the languages wanted is asked
-too): what you sell and to whom; what
-would make it worth it in three months (walk-ins, cake orders, being
-known); where customers find you; your best seller; an offer or
-season coming; monthly spend (under 5,000 / 5,000 to 15,000 / over
-15,000 / not sure); do you have good photos of your cakes.
-Answers: cakes and arabic sweets; neighbours and offices; orders
-by message; "not sure" on budget; photos on a phone, bright and sharp.
-Chosen: Instagram; pictures of cakes and two short reels; client's own
-photos (passed quality; made by the owner). Line sent: "I chose cake
-pictures and two short reels for Instagram, because customers order
-by message from what they see; tell me if you would rather show your
-team." Budget recorded `assumed`: the lowest tick, confirm by date.
+Asked in chat, one thing at a time, only what could not be found, the languages
+wanted among them: what you sell and to whom; what would make it worth it in
+three months (walk-ins, cake orders, being known); where customers find you;
+your best seller; an offer or season coming; monthly spend (under 5,000 / 5,000
+to 15,000 / over 15,000 / not sure); do you have good photos of your cakes.
+Answers: cakes and arabic sweets; neighbours and offices; orders by message;
+"not sure" on budget; photos on a phone, bright and sharp. Chosen: Instagram;
+pictures of cakes and two short reels; client's own photos (passed quality;
+made by the owner). Line sent: "I chose cake pictures and two short reels for
+Instagram, because customers order by message from what they see; tell me if
+you would rather show your team." Budget recorded `assumed`: the lowest range,
+confirm by date.
 
 ## Jabal Accounting: wrong request, then a clear one
 Asked for motion graphics on TikTok. Customers are small-company

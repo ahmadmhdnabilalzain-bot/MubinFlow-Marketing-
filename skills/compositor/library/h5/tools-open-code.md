@@ -62,10 +62,9 @@ scikit-image 0.26.0, scipy.
 ## ComfyUI and open models
 
 - Not our tool: we use no upscaler and no other picture maker (4pa).
-ComfyUI runs inpainting, upscaling and depth models in a node graph.
-  Not installed here and no weights are downloaded; this is the
-  hand-over route: the brief names the model, its licence read today,
-  and the host.
+ComfyUI runs inpainting, upscaling and depth models in a node graph. This is
+study only: it is not installed, and no work is handed to it.
+
 - Licence table: `ai-matting.md` ("Licences"), `clean-plates-and-
   beauty.md` ("Inpainting"), `relight-with-depth.md` ("Depth").
 - Rule: save the workflow file and the model hashes with the result.

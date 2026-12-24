@@ -57618,12 +57618,10 @@
   },
   {
    "id": "skills/compositor/library/m9/comfyui-repair.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "ugc-photo-video",
    "words": [
-    "for you [S10813]; pad no more than needed. ⏎ the model's ",
-    "largest size, last, inventing no detail; never a face or a ",
-    "film."
+    "for you [S10813]; pad no more than needed."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -95101,11 +95099,12 @@
   },
   {
    "id": "skills/quality-reviewer/frameworks/voice-and-likeness-stop.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "a flag only: a low score is never consent and never ",
-    "clears. ⏎ on file / not on file / held\", never \"approved\"."
+    "score is never consent and never clears. Any one is a ",
+    "stop. A consent row ⏎ never clears a clone or a made ",
+    "likeness; it clears only the person's own"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -101127,7 +101126,7 @@
   },
   {
    "id": "skills/sound-designer/frameworks/sound-rights-and-consent.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "ugc-photo-video",
    "words": [
     "designed or library voice; never a clone. ⏎ - A famous ",
@@ -101852,8 +101851,8 @@
    "kinds": "ugc-photo-video",
    "words": [
     "3. Read the licence line. It must name the channels, the ",
-    "territory ⏎ Do not state that an EMRA or Music Nation ",
-    "licence covers a"
+    "territory ⏎ date [S6911]. [S28][unverified for online ",
+    "brand video] Do not state that an"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -102004,7 +102003,7 @@
   },
   {
    "id": "skills/sound-designer/playbooks/trending-sound-request.md",
-   "rules": 3,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
     "the same tempo and mood; never a generated track (see ⏎ ",

@@ -25,11 +25,11 @@ three lines herself on a phone, and her own file is used.
 
 ## 3. One mix for broadcast and social (Tharwa Advisory)
 
-The advisory's 30-second film goes to a business channel and to social.
-The channel's written delivery spec asks for a stated programme loudness
-and a true peak; the social file is about -14 LUFS. The gap is far over
-a few LU, so a limiter pass would squash the voice. Decision: two mixes
-from the same stems; the voice stem is kept unlimited; the broadcast
+The advisory's 30-second film goes to a business channel and to social. The
+channel's written delivery spec asks for a stated programme loudness and a true
+peak; the social file is about -14 LUFS. The gap is far over a few LU, so a
+limiter pass would squash the voice. Decision: one mix, fitted twice from the
+same stems; the voice stem is kept unlimited; the broadcast
 mix is left to the channel's file specification and the automated final
 read-back. Social: -14.1 LUFS, -1.2 dBTP.
 

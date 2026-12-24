@@ -824,47 +824,47 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15676409
+   "bytes": 15676176
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11199773
+   "bytes": 11199911
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12885837
+   "bytes": 12885622
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13848137
+   "bytes": 13847922
   },
   "website/craft": {
    "files": 1722,
-   "bytes": 11249168
+   "bytes": 11248829
   },
   "logo-and-identity/craft": {
    "files": 900,
-   "bytes": 6130372
+   "bytes": 6130361
   },
   "social-content/craft": {
    "files": 1597,
-   "bytes": 10523816
+   "bytes": 10523523
   },
   "seo-geo/craft": {
    "files": 945,
-   "bytes": 6571369
+   "bytes": 6571358
   },
   "social-campaigns/craft": {
    "files": 1693,
-   "bytes": 11167624
+   "bytes": 11167331
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10173978
+   "bytes": 10173685
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431038
+   "bytes": 431056
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5433835
+   "bytes": 5433620
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4491756
+   "bytes": 4491832
   },
   "social-content/rules": {
    "files": 34,
@@ -912,27 +912,27 @@
   },
   "website/review-bar": {
    "files": 284,
-   "bytes": 1527457
+   "bytes": 1527586
   },
   "logo-and-identity/review-bar": {
    "files": 250,
-   "bytes": 1410291
+   "bytes": 1410391
   },
   "social-content/review-bar": {
    "files": 279,
-   "bytes": 1514693
+   "bytes": 1514822
   },
   "seo-geo/review-bar": {
    "files": 257,
-   "bytes": 1457073
+   "bytes": 1457202
   },
   "social-campaigns/review-bar": {
    "files": 293,
-   "bytes": 1561795
+   "bytes": 1561924
   },
   "ugc-photo-video/review-bar": {
    "files": 268,
-   "bytes": 1487494
+   "bytes": 1487623
   },
   "logo-and-identity/rules": {
    "files": 30,
@@ -15207,9 +15207,9 @@
       "sector-government.md": [
        "Framework: government and semi-government docum...",
        "Verified: 2026-12-14",
-       "f97830cafc9a398e",
+       "ce97c311de0fdc50",
        "studies",
-       2879
+       2941
       ],
       "sector-real-estate.md": [
        "Framework: sector page, real estate and developers",
@@ -15654,9 +15654,9 @@
      "noor-bakery-plain-intake.md": [
       "Example: a plain-word intake (Noor, Jabal, Mina...",
       "Invented clients. Intake agent's work on four n...",
-      "f04db57169d41875",
+      "7ff61ccc0e0db887",
       "studies",
-      2111
+      2138
      ],
      "property-permit-ask-worked.md": [
       "Example: the permit ask and the hold for Wadi H...",
@@ -15682,9 +15682,9 @@
      "sahaab-client-brief.md": [
       "Client brief (`client-brief`)",
       "answers; `proposal-draft` v1, as the clinic cam...",
-      "ed2f5bea5aefdfdb",
+      "45fa46b5f410ef77",
       "order-steps",
-      10163
+      10181
      ],
      "takeover-worked.md": [
       "Example: takeover baseline for Rumman Pet Suppl...",
@@ -18510,9 +18510,9 @@
       "tools-open-code.md": [
        "Open code: FFmpeg matte filters, OpenCV, Python...",
        "Verified: 2026-12-14",
-       "26e9da22b89068f6",
+       "0aae7c1d62c978fa",
        "studies",
-       3797
+       3718
       ]
      },
      "m9": {
@@ -18533,9 +18533,9 @@
       "comfyui-repair.md": [
        "ComfyUI for repair: inpaint, upscale and fill o...",
        "Verified: 2026-12-14",
-       "6e6dc57e9812fe24",
+       "dd7e0eb5609037c0",
        "studies",
-       4053
+       3852
       ],
       "compositing-colour-viewing.md": [
        "Colour in the compositor: view, working space a...",
@@ -18777,9 +18777,9 @@
     "tools.md": [
      "Tools of the compositor",
      "Verified: 2026-12-06",
-     "361e748265bdcfd6",
+     "ee0356d17f1f5bee",
      "craft",
-     8209
+     8214
     ],
     "uae.md": [
      "The UAE angle for the compositor",
@@ -20784,9 +20784,9 @@
      "ai-asset-direction.md": [
       "Directing and signing off smart-made assets",
       "Verified: 2026-12-06",
-      "9cb223f9d1ad800f",
+      "a5c08663255bfd64",
       "craft",
-      11793
+      11802
      ],
      "brand-architecture-naming.md": [
       "Brand architecture and naming",
@@ -21153,9 +21153,9 @@
       "cgi-vfx-direction.md": [
        "Framework: 3D, CGI and VFX direction",
        "Verified: 2026-12-14",
-       "11273c7475b43501",
+       "a56b6f2ef01c52c4",
        "studies",
-       4261
+       4292
       ],
       "effectiveness-case.md": [
        "Playbook: building an effectiveness case",
@@ -22637,9 +22637,9 @@
      "page-speed-and-mobile.md": [
       "Page speed and mobile ergonomics",
       "Verified: 2026-12-06.",
-      "25e7619c77d566dd",
+      "7ce3176a689f8b87",
       "craft",
-      6783
+      6811
      ],
      "prompts-and-overlays.md": [
       "Prompts and overlays",
@@ -37794,9 +37794,9 @@
      "voice-and-likeness-stop.md": [
       "A voice or face that stands for a real person:...",
       "Read when a synthetic voice, a face or a look i...",
-      "fbda834ef7f41a27",
+      "c9f9db688e4f8abb",
       "review-bar",
-      4713
+      4823
      ],
      "website-standard.md": [
       "The website standard: the minimum, and how to s...",
@@ -37834,9 +37834,9 @@
       "design-print-qa.md": [
        "Design and print QA: type, layout, preflight an...",
        "Read with the [design review checklist](../../c...",
-       "9c6600b16ca22b80",
+       "de89570c8fbcaf25",
        "review-bar",
-       10308
+       10298
       ],
       "index.md": [
        "Measured QC: index",
@@ -37890,9 +37890,9 @@
       "web-qa.md": [
        "Web QA: measured rows for a page or a site",
        "Read with [review a website](../../playbooks/re...",
-       "1b79406d4a9aac0d",
+       "d0442078899e98a2",
        "review-bar",
-       10286
+       10315
       ]
      },
      "review-method": {
@@ -40608,9 +40608,9 @@
     "SKILL.md": [
      "Sound Designer and Mixer",
      "You make the sound of every film the agency shi...",
-     "6747fabf83914bdd",
+     "0a93457a46aae553",
      "craft",
-     13677
+     13657
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -40681,9 +40681,9 @@
      "worked-decisions.md": [
       "Worked decisions",
       "Read for judgement calls with their numbers. Ev...",
-      "8f5f3d7c526b745e",
+      "5e56815bc814bef6",
       "studies",
-      2866
+      2878
      ]
     },
     "frameworks": {
@@ -40739,9 +40739,9 @@
      "gulf-and-standard-arabic.md": [
       "Gulf and standard Arabic in a voice",
       "Verified: 2026-12-07",
-      "afe02c1aeca38521",
+      "fac0eb7e5fe927f3",
       "craft",
-      4414
+      4410
      ],
      "gulf-voice-shortlist.md": [
       "Gulf voice shortlist (dated)",
@@ -40816,16 +40816,16 @@
      "sound-rights-and-consent.md": [
       "Sound rights and consent",
       "Verified: 2026-12-07",
-      "c55d355cf135375c",
+      "9f4ef76951f02be9",
       "craft",
-      6284
+      6256
      ],
      "spatial-and-delivery-formats.md": [
       "Spatial and delivery formats",
       "Verified: 2026-12-10",
-      "d9d5dc03f76f04fc",
+      "9555569a93bf97e5",
       "craft",
-      5652
+      5641
      ],
      "speech-models-and-settings.md": [
       "Speech models and settings",
@@ -40947,9 +40947,9 @@
       "field-recording.md": [
        "Field recording: ambiences, spot effects and a...",
        "Verified: 2026-12-14",
-       "44b8605aab370ec7",
+       "3283c9db503ad2e1",
        "studies",
-       5658
+       5649
       ],
       "file-metadata.md": [
        "File metadata: BWF bext, time reference, loudne...",
@@ -41031,9 +41031,9 @@
       "uae-rights-tariffs.md": [
        "UAE music rights: who is paid for what, and the...",
        "Verified: 2026-12-13",
-       "60f27f3b885ae2bc",
+       "63e0aee05561a994",
        "studies",
-       5580
+       5566
       ]
      }
     },
@@ -41146,16 +41146,16 @@
      "music-clearance-request.md": [
       "Music clearance request",
       "Verified: 2026-12-10",
-      "d5bf342e53a5c69b",
+      "e91e2d911d573c44",
       "craft",
-      7105
+      7016
      ],
      "music-for-the-piece.md": [
       "Music for the piece",
       "Read when choosing, making or licensing the mus...",
-      "6daef1e2d680593d",
+      "b373632b292303bf",
       "craft",
-      3761
+      3664
      ],
      "native-listener-test.md": [
       "Automated listening check",
@@ -41167,9 +41167,9 @@
      "prompts-before-quote.md": [
       "Voice and music prompts, written after payment",
       "Read first for a new social-media client's reel...",
-      "67570f6a6a4f293b",
+      "bb8698d5f46a53e6",
       "craft",
-      3434
+      3483
      ],
      "radio-and-audio-spot.md": [
       "Radio and audio spot",
@@ -41216,9 +41216,9 @@
      "trending-sound-request.md": [
       "A trending sound",
       "Read when a client, the calendar or the `trend-...",
-      "ebad1dedc631a962",
+      "6d83a9b77f53f6e8",
       "craft",
-      2510
+      2403
      ],
      "work-to-the-beat-grid.md": [
       "Work to the beat grid",
@@ -41239,9 +41239,9 @@
      "sound-pass.md": [
       "Template: sound-pass",
       "One per locked film: the voice, effects, music...",
-      "cc89be5de478267b",
+      "828b51c0bc3a49bd",
       "craft",
-      3865
+      3791
      ]
     },
     "tools.md": [

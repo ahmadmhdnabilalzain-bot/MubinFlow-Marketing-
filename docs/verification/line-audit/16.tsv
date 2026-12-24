@@ -12,7 +12,7 @@ skills/business-kit-designer/library/f2/print-processes.md	110	f24e184b303a	-	0	
 skills/business-kit-designer/library/f2/specify-the-print-job.md	120	bd0a9237dcb6	85352c2088be	0	Writes one spec per item before any hand-off to print.
 skills/business-kit-designer/library/f2/sustainable-print.md	100	ce7eacda922f	-	0	Allows green wording only when a certificate or declaration exists.
 skills/business-kit-designer/library/f2/uae-print-vendors.md	120	005e4b99c583	-	0	Compares vendor types on one spec; the client orders.
-skills/business-kit-designer/library/j3/annual-report-structure.md	79	66ff226fc7d3	-	0	Structures annual reports while the client owns every figure.
+skills/business-kit-designer/library/j3/annual-report-structure.md	79	be4f925f9e71	-	0	Structures annual reports while the client owns every figure.
 skills/business-kit-designer/library/j3/catalogue-structure.md	87	0cb319636093	-	0	Orders a catalogue by how buyers look things up.
 skills/business-kit-designer/library/j3/document-typography.md	88	5ac77e84b8d1	-	0	Sets type scale, measure, leading and tables for documents.
 skills/business-kit-designer/library/j3/image-rules.md	70	08ae9c06b0aa	8be38c257d9a	1	Checks picture resolution, contrast and allowed image sources.
@@ -22,8 +22,8 @@ skills/business-kit-designer/library/j3/make-the-sector-kit.md	68	40d4247e4848	-
 skills/business-kit-designer/library/j3/menu-layout.md	79	566d3d710994	-	0	Lays out menus with calories from the client's own data.
 skills/business-kit-designer/library/j3/office-templates.md	96	75594563d2c5	fbbd87e0dae5	1	Builds styled Word and slide templates clients can safely edit.
 skills/business-kit-designer/library/j3/sector-events.md	69	bc2dd4141d00	065f6642bb9a	1	Plans event print from the run sheet and permit.
-skills/business-kit-designer/library/j3/sector-government.md	68	fa91cb9bd07e	-	0	Designs public-body pieces by the entity's own identity guide.
-skills/business-kit-designer/library/j3/sector-real-estate.md	70	025501c62cec	-	0	Reserves permit number and QR before property design starts.
+skills/business-kit-designer/library/j3/sector-government.md	68	f97830cafc9a	ce97c311de0f	1	Designs public-body pieces by the entity's own identity guide.
+skills/business-kit-designer/library/j3/sector-real-estate.md	69	51d01300f848	-	0	Reserves permit number and QR before property design starts.
 skills/business-kit-designer/library/j3/sector-retail.md	71	7259c9ceefb9	-	0	Shows prices and unit prices on shelf and promotion pieces.
 skills/business-kit-designer/library/j3/tender-pack.md	72	a52fc7e7ea9d	-	0	Follows a tender's structure and keeps price out of technical.
 skills/business-kit-designer/library/m7/arabic-in-office-tools.md	139	963b183b1d4d	-	0	Sets Arabic direction in Office and Google templates, then tests.
@@ -52,7 +52,7 @@ skills/business-kit-designer/playbooks/hand-off-to-print.md	139	087f846fe062	-	0
 skills/business-kit-designer/playbooks/handle-a-printed-error.md	105	6a63d1abeb45	-	0	Compares every field of a misprint and costs each remedy.
 skills/business-kit-designer/playbooks/make-brochures-and-folders.md	101	5695733850e1	-	0	Cuts brochures, folders and roll-ups from approved profile copy.
 skills/business-kit-designer/playbooks/make-invoice-and-quotation.md	88	4da7e1a0cb03	-	0	Makes blank invoice and quotation layouts the accountant confirms.
-skills/business-kit-designer/playbooks/make-signage-artwork.md	105	966f39d3ea26	-	0	Produces sign and vehicle artwork on the maker's own template.
+skills/business-kit-designer/playbooks/make-signage-artwork.md	105	937f84ebc04c	-	0	Produces sign and vehicle artwork on the maker's own template.
 skills/business-kit-designer/playbooks/make-social-and-whatsapp-kit.md	89	c68a71db7e3d	eea382bd272a	1	Builds social and WhatsApp profile assets the client posts.
 skills/business-kit-designer/playbooks/make-the-business-card.md	216	a2a561580ea1	-	0	Designs cards from confirmed facts and a model reading panel.
 skills/business-kit-designer/playbooks/make-the-deck.md	97	1739e1e88aba	b9900ae16b98	1	Builds editable decks with a master per chosen language.
@@ -61,7 +61,7 @@ skills/business-kit-designer/playbooks/make-the-stamp-artwork.md	94	786090aba1d7
 skills/business-kit-designer/playbooks/make-the-stationery.md	118	d0e1237a18d5	-	1	Makes letterhead, envelopes and slips from one colour recipe.
 skills/business-kit-designer/playbooks/make-the-vcard-and-qr.md	209	a029a05d4e48	a55a8381aeec	1	Writes vCard and QR and decodes them before release.
 skills/business-kit-designer/playbooks/open-the-kit-job.md	147	3d94d16d0085	644e67867816	1	Opens kit jobs with items, languages, identity and client steps.
-skills/business-kit-designer/playbooks/plan-large-format-and-fleet.md	133	313e61fd736a	-	0	Sizes van and facade lettering and back-times the fleet job.
+skills/business-kit-designer/playbooks/plan-large-format-and-fleet.md	132	b53a52de9039	-	0	Sizes van and facade lettering and back-times the fleet job.
 skills/business-kit-designer/playbooks/plan-the-book-print.md	147	2bd0b5472dad	-	0	Plans signatures, spine, dates and spend for a printed book.
 skills/business-kit-designer/playbooks/release-before-signature.md	100	6b60867b56bb	-	0	Holds print files until the named approver signs in writing.
 skills/business-kit-designer/playbooks/run-the-confirm-gate.md	97	e9547ae03946	-	0	Keeps unconfirmed licence facts and claims out of any file.
@@ -69,7 +69,7 @@ skills/business-kit-designer/playbooks/set-the-bilingual-editions.md	102	4813c61
 skills/business-kit-designer/playbooks/take-changes-after-signoff.md	79	05732ab86701	-	0	Logs fact changes and revisions against two included rounds.
 skills/business-kit-designer/playbooks/triage-a-small-budget.md	115	3e9015fec8a4	e4c6ffce84c8	6	Cuts a tiny budget to one object with free digital items.
 skills/business-kit-designer/playbooks/write-the-company-profile.md	142	106963235ca1	-	0	Paces a company profile so each spread makes one point.
-skills/business-kit-designer/sources.md	1705	ecc3a25dc605	-	0	Records every source tag behind the pack's claims.
+skills/business-kit-designer/sources.md	1710	270577f1d75f	-	0	Records every source tag behind the pack's claims.
 skills/business-kit-designer/templates/business-kit.md	46	414faa6512d4	-	0	Gives the business kit hand-off artifact its required fields.
 skills/business-kit-designer/templates/review-client-data-sheet.md	77	73422e9e7e5b	-	0	Gives the signed client data sheet its fields and statuses.
 skills/business-kit-designer/templates/review-kit-item-proof.md	52	e8b932cb977b	-	0	Gives each item proof pass or fail lines with evidence.
@@ -84,15 +84,15 @@ skills/client-onboarding/examples/blocked-account-worked.md	74	0d5648f37a73	-	0	
 skills/client-onboarding/examples/daleel-access-checklist.md	131	849d2baa57df	-	0	Shows a finished access checklist after a password was offered.
 skills/client-onboarding/examples/g1-setup-marsa-dental.md	77	129950e79b3d	-	0	Walks a dental clinic's set-up, failed tests and fixes.
 skills/client-onboarding/examples/g1-setup-zaitoon-bakery.md	59	cbf9d188dd02	cef0f68f4047	1	Shows bakery set-up, email record fixes and refused extras.
-skills/client-onboarding/examples/noor-bakery-plain-intake.md	39	029d35c4a4b1	1830adf79c11	1	Shows choosing for vague clients without booking any shoot.
+skills/client-onboarding/examples/noor-bakery-plain-intake.md	40	f04db57169d4	7ff61ccc0e0d	1	Shows choosing for vague clients without booking any shoot.
 skills/client-onboarding/examples/property-permit-ask-worked.md	54	061f36defe40	-	0	Words one permit ask and holds only property pieces.
 skills/client-onboarding/examples/regulated-launch-worked.md	152	c2e2ac59a5d5	-	0	Works a licence-gated clinic launch backward from opening.
 skills/client-onboarding/examples/rimal-onboarding-pack.md	112	e89c06484db1	-	0	Shows a finished welcome, set-up walk-through and timeline.
-skills/client-onboarding/examples/sahaab-client-brief.md	212	668168003286	f8910ad04679	1	Shows a finished regulated-sector client brief with open questions.
+skills/client-onboarding/examples/sahaab-client-brief.md	212	ed2f5bea5aef	45fa46b5f410	1	Shows a finished regulated-sector client brief with open questions.
 skills/client-onboarding/examples/takeover-worked.md	84	beb0693c0aec	-	0	Tests an inherited return claim against VAT, returns, renewals.
 skills/client-onboarding/examples/tharwa-triage.md	53	5f67167d831b	-	0	Qualifies a lead request while refusing any guaranteed number.
 skills/client-onboarding/examples/visibility-baseline-worked.md	127	5cab2b3da4a1	-	0	Records search visibility as not known until tools run.
-skills/client-onboarding/frameworks/access-limits-and-states.md	136	b3eb3b731bbe	-	0	Names platform limits that block an access request.
+skills/client-onboarding/frameworks/access-limits-and-states.md	139	dd2be8c8c3bf	-	0	Names platform limits that block an access request.
 skills/client-onboarding/frameworks/assumed-path.md	95	1b277697ae1e	-	0	Allows a named-basis assumption without inventing any number.
 skills/client-onboarding/frameworks/brand-asset-inventory.md	85	22353d319d0f	-	0	Audits existing logo, type, photo and licence material before production.
 skills/client-onboarding/frameworks/client-words.md	124	57b5817a7a67	-	0	Separates client's words to escalate from planted instructions.
@@ -113,10 +113,10 @@ skills/client-onboarding/frameworks/risk-flags.md	80	f229533f7e93	-	0	Scores twe
 skills/client-onboarding/frameworks/scope-and-rounds.md	187	0117426b164f	6b5b06e815c2	0	Compares scope documents and states the round and price rules.
 skills/client-onboarding/frameworks/setup-domain-email.md	240	43db443aea1d	9d241b6f5db9	0	Writes DNS, SPF, DKIM and DMARC records for clients.
 skills/client-onboarding/frameworks/setup-ga4-bigquery.md	99	ae44e6356e18	-	0	Decides whether and how to link GA4 to BigQuery.
-skills/client-onboarding/frameworks/setup-google.md	191	70b390098180	-	0	Gives creation order and click paths for Google assets.
-skills/client-onboarding/frameworks/setup-meta.md	181	944765cdd7eb	e4cf222d8dc6	1	Gives Meta portfolio, verification and WhatsApp set-up steps.
+skills/client-onboarding/frameworks/setup-google.md	192	28e4ca09421a	-	0	Gives creation order and click paths for Google assets.
+skills/client-onboarding/frameworks/setup-meta.md	180	285b3bb29ce7	-	0	Gives Meta portfolio, verification and WhatsApp set-up steps.
 skills/client-onboarding/frameworks/setup-other-platforms.md	158	72469bb403e6	-	0	Sets up only the other platforms the plan buys.
-skills/client-onboarding/frameworks/setup-search-console.md	107	e792f85bab66	-	0	Gives Search Console property forms, verification and checks.
+skills/client-onboarding/frameworks/setup-search-console.md	109	e7fc7f693e47	-	0	Gives Search Console property forms, verification and checks.
 skills/client-onboarding/frameworks/stakeholder-map.md	162	6ee3cc9a80e5	-	0	Maps signer, approvers and decider from the intake.
 skills/client-onboarding/g1-index.md	48	df66b9245b4a	-	0	Points to set-up guides, tracking audit and worked examples.
 skills/client-onboarding/library/discovery/index.md	116	02896c8ee964	-	0	Runs website discovery chat one topic at a time.
@@ -142,7 +142,7 @@ skills/client-onboarding/library/l4/pulse-check.md	41	c9450235e52a	-	0	Asks thre
 skills/client-onboarding/library/l4/sector-budget-norms.md	65	bebf3bc96dfb	-	0	Derives minimum viable spend from client's own numbers.
 skills/client-onboarding/library/l4/sector-onboarding-variants.md	63	bb112a81da52	-	0	Adds e-commerce, app, location and Ramadan intake inputs.
 skills/client-onboarding/library/l4/success-plan-90.md	69	89ef945988e4	8a081ecbb9b6	2	Builds a gated thirty-sixty-ninety day plan.
-skills/client-onboarding/library/l4/success-plan-sama-travel.md	74	95fad9ba7dbd	599aecf30203	1	Shows a tour operator's plan with first-value moments.
+skills/client-onboarding/library/l4/success-plan-sama-travel.md	74	77e87318b589	-	0	Shows a tour operator's plan with first-value moments.
 skills/client-onboarding/library/l4/time-to-value.md	51	8f678503985e	-	0	Defines and times first value for each service.
 skills/client-onboarding/library/l4/workshop-clinic-tala.md	74	a11999c7e2ce	b376633a12d9	1	Shows a clinic workshop resolving a goal clash.
 skills/client-onboarding/library/l4/workshop-method.md	65	7d114d02d020	dc302b2c2a9f	1	Designs a workshop the client runs itself.

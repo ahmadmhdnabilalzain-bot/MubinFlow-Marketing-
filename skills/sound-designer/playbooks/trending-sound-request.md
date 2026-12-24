@@ -38,11 +38,9 @@ fashionable sound in a film.
 ## Choosing
 
 - In the platform's commercial library: use, with the date checked.
-- Only in the consumer library, a creator's original, or a known
-  work: not for brand paid or business posts; offer a cleared track
-  at the same tempo and mood. A generated "in the style of" fits
-  only if it is not a copy, the plan covers client work, and it is not
-  for film, TV or radio (plan terms).
+- Only in the consumer library, a creator's original, or a known work: not for
+  brand paid or business posts; offer a cleared track at the same tempo and
+  mood. No generated track stands in for it.
 - A trend that is only a rhythm: a cleared track with that rhythm;
   the rhythm is not protected, the recording is.
 - A voice meme: decline; a real voice is a likeness.

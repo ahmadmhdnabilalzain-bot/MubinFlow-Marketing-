@@ -164,3 +164,11 @@ Files mended:
   only a finished still, for print past the model's largest size, last,
   inventing no detail; never a face or a film."; why: Upscaling: one wording
   everywhere (lead, sweep 7 ruling 1).
+
+## Page reading, part D
+
+- skills/compositor/library/h5/tools-open-code.md the page briefed work to an
+  open model after saying we use none.
+- skills/compositor/library/m9/comfyui-repair.md an open model and an upscaler
+  were offered for paid work (4pa).
+- skills/compositor/tools.md work waited on an outside operator.

@@ -68,7 +68,7 @@ trusts.
 ## 5. Budget
 - Media budget per month: AED 25,000.
 - VAT basis: Not known: Faisal confirms by 2026-12-09.
-- Our price: held; not told until cost is measured.
+- Our price: shown to the client before paying; none is written here.
 - Who pays the platforms: client card, on the client's accounts.
 - Results the media buys at the ceiling: 25,000 / 260 = 96 booked
   consultations a month.

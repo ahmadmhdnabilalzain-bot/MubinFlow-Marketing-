@@ -1366,9 +1366,9 @@
   ]},
   {"file":
    "sector-government.md",
-   "hash":"650e0e6554",
+   "hash":"09ef7e15d5",
    "tags":[
-   "guide","entities","arabic","s7904","federal","first","logo","names"
+   "guide","entities","arabic","logo","s7904","federal","first","names"
   ],"sections":[
    [1,1,"Framework: government and semi-government documents"],
    [5,2,"When to use"],
@@ -1376,8 +1376,8 @@
    [33,2,"Starting points [judgment]"],
    [43,2,"When to depart"],
    [49,2,"Trap"],
-   [54,2,"Choosing"],
-   [62,2,"Worked example (invented)"]
+   [55,2,"Choosing"],
+   [63,2,"Worked example (invented)"]
   ]},
   {"file":
    "sector-real-estate.md",

@@ -194,12 +194,12 @@ a script that injects those values and screenshots.
 - Language and direction: `lang` and `dir` on the root; hreflang
   pairs return to each other
   ([Arabic edition rows](../../frameworks/arabic-edition-rows.md)).
-- Structured data (JSON-LD): parse every `application/ld+json` block.
-  A block with a missing closing brace failed JSON parsing with
-  "Expecting ',' delimiter" [run here]; a block that does not parse is
-  silent to search engines. Google's structured-data policies require
-  markup to match visible content [S6826]; the Rich Results Test is the
-  owner's route for a final pass, not a script here.
+- Structured data (JSON-LD): parse every `application/ld+json` block. A block
+  with a missing closing brace failed JSON parsing with "Expecting ','
+  delimiter" [run here]; a block that does not parse is silent to search
+  engines. Google's structured-data policies require markup to match visible
+  content [S6826]; the Rich Results Test is a web page, not a script here, so
+  the check is the parse and the field rules above.
 
 ## 7. The web QA hand-in
 

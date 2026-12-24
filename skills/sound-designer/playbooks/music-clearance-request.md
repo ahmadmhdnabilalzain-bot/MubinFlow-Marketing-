@@ -17,27 +17,24 @@ territory, term and proof, or a held row.
 
 1. Name the use: organic feed, paid social, broadcast TV or radio,
    in-venue, event, streaming ad. Done when the use is one line.
-2. Name the source: client licence, commercial library, a
-   platform's commercial music library, a generated track under a
-   plan, an artist's direct licence. A platform's consumer library
-   (a trending sound) is not cleared for a brand's paid work. [S28]
+2. Name the source: client licence, commercial library, a platform's commercial
+   music library, an artist's direct licence. A platform's consumer library (a
+   trending sound) is not cleared for a brand's paid work. [S28]
 3. Read the licence line. It must name the channels, the territory
    (the UAE) and the term. A line
    that says "commercial use" alone is not enough.
-4. Generated music: read the plan row of the terms (updated
-   2026-10-09): broadcast, TV and radio need the last column ("Enterprise
-   Music"); every plan below it excludes film, TV and radio.
+4. Generated music: none goes into a client piece. The terms (updated
+   2026-10-09) keep broadcast, TV and radio to "Enterprise Music".
    [S10][S12804]
-5. UAE collecting bodies: the Ministry of Economy and Tourism lists
-   two collective management organisations, the Emirates Music
-   Rights Association and Music Nation, and a Ministry guide sets
-   fees for restaurants, malls, hotels, radio, TV and concerts; the
-   page does not say whether a brand's online video is covered.
-   [S28][unverified for online brand video]
-   Do not state that an EMRA or Music Nation licence covers a
-   Reel.
-6. Write to the body, through the client or the account manager,
-   with the question below; hold the use until a written reply.
+5. UAE collecting bodies: the Ministry of Economy and Tourism lists two
+   collective management organisations, the Emirates Music Rights Association
+   and Music Nation, and a Ministry guide sets fees for restaurants, malls,
+   hotels, radio, TV and concerts; the page does not say whether a brand's
+   online video is covered. The fees to businesses were put off with no new
+   date [S6911]. [S28][unverified for online brand video] Do not state that an
+   EMRA or Music Nation licence covers a Reel.
+6. Write to the body, through the client, who sends it, with the question
+   below; hold the use until a written reply.
 7. Keep the reply and the licence next to the file; record the date.
 
 ## Cue sheet and licence tier for a spot that airs
@@ -106,9 +103,8 @@ removed is a risk: re-check the day before posting. [judgment]
 - A library track for paid social: read the tier. "Online" fits;
   it does not fit a TV or radio spot, and "commercial use" alone
   names no tier.
-- A broadcast spot with no all-media tier: ask for an upgrade, or
-  take a voice-and-effects master to air now. A generated track on
-  a plan below Enterprise Music does not fit broadcast.
+- A broadcast spot with no all-media tier: ask for an upgrade, or take a
+  voice-and-effects master to air now. No generated track stands in.
 - A venue or shop loop: a venue licence from the collecting body
   fits the loop only. It does not cover the film online, and an
   online licence does not cover the loop.
@@ -148,4 +144,4 @@ Ask before sending:
   alternative in the same reply (ledger 4gi)?
 - Is the licence line used only to clear the music, and the trade
   licence never a reason to turn work away (4gh)?
-- Did every question go through the account manager, not to the owner?
+- Did every question go to the client to send, with nothing sent by us?

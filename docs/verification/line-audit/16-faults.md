@@ -204,3 +204,12 @@ Line numbers are those of the text as read.
   code draws lettering only, no patterns.
 - skills/business-kit-designer/library/f2/paper-stocks.md no person of ours
   handles paper.
+
+## Page reading, part D
+
+- skills/business-kit-designer/library/j3/sector-government.md a missing guide
+  stopped the job with no way on.
+- skills/client-onboarding/examples/noor-bakery-plain-intake.md the interview
+  was a fixed batch of questions with ticks.
+- skills/client-onboarding/examples/sahaab-client-brief.md the price was held
+  back and worked from cost.
