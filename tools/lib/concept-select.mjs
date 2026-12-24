@@ -48,9 +48,9 @@ export function shuffled(items, seed) {
   return out;
 }
 
-export const rankSystem = 'You are the creative director choosing among '
-  + 'concept cards. You do not know who wrote which. Score only what is '
-  + 'written. Answer JSON only.';
+export const rankSystem = 'You are a senior designer choosing among '
+  + 'concept cards you did not write. You do not know who wrote which. '
+  + 'Score only what is written. Answer JSON only.';
 
 /** The ranking task: the cards under letters, no writer, no lens. */
 export function rankTask(cards, t, sheetText) {
@@ -163,7 +163,8 @@ function sift(ranked, blind, same, prior) {
   return { kept: kept.sort((a, b) => b.total - a.total), below };
 }
 
-/** The blind ranking by the creative director's seat; of those at the
+/** The blind ranking by a seat that wrote no card (graphic
+ * designer); of those at the
  * pass mark, no two the same, the top `KEEP`. `prior`: id to the score a
  * card already passed with. { kept: [{ card, total, scores }], below:
  * [{ id, faults }], costUsd }. */
@@ -171,7 +172,7 @@ export async function rankCards(order, cards, sheetText, d,
   prior = new Map()) {
   const t = slotTable(order);
   const blind = shuffled(cards, order.orderId ?? order.client ?? 'cards');
-  const r = await call(d, 'creative-director', STEP_SELECT, { model: d.models
+  const r = await call(d, 'graphic-designer', STEP_SELECT, { model: d.models
     .cd, system: rankSystem, task: rankTask(blind, t, sheetText) });
   const ranked = rankedOf(blind, parseScores(r.text)).map((x) => ({ ...x,
     ...prior.get(x.card.id) }));

@@ -1,7 +1,9 @@
 // The rule check of the ideas is by meaning (LEDGER 5br).
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { cardFindings, fillTyped, meaningRead } from './lib/card-meaning.mjs';
+import { cardFindings, fillTyped, MEND, meaningRead,
+} from './lib/card-meaning.mjs';
+import { runCards } from './lib/cards-run.mjs';
 import { draftCards } from './lib/concept-cards.mjs';
 import { standInAsk } from './lib/cards-standin.mjs';
 import { slotTable } from './lib/concept-slots.mjs';
@@ -92,3 +94,20 @@ test('a card the reader never read is held, not passed', async () => {
   assert.deepEqual(got.kept, []);
   assert.match(got.dropped[0].faults[0], /not read/);
 });
+
+test('the ranking\'s faults go back to the writer before the picture',
+  async () => {
+    const o = ownOrder();
+    const real = standInAsk(o);
+    const asked = [];
+    const ask = async (q) => {
+      asked.push(q);
+      return real(q);
+    };
+    const r = await runCards(o, { models: MODELS, job: 'J1', ask });
+    const fixes = asked.filter((q) => MEND.test(q.task));
+    assert.equal(fixes.length, r.adjusted.length);
+    assert.ok(r.kept.every((k) => r.adjusted.some((a) => a.id === k.id)));
+    assert.match(fixes[0].task, /reviewer's notes: stand-in score/);
+    assert.ok(r.adjusted[0].before && r.adjusted[0].after);
+  });

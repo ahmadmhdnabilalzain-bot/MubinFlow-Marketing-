@@ -71,7 +71,7 @@ const paid = async (d, role, q, spend) => {
 
 /** One card through the loop: { card, record, faults }. `faults` is
  * empty only when the card may be ranked. */
-async function mendCard(order, card, d, seat, spend) {
+async function mendCard(order, card, d, seat, spend, first = []) {
   const t = slotTable(order);
   let now = fillTyped(card, t);
   const write = async (faults) => {
@@ -81,6 +81,7 @@ async function mendCard(order, card, d, seat, spend) {
     if (!next) throw new Error('the writer gave no corrected card');
     now = fillTyped({ ...now, ...next, id: card.id, lens: card.lens }, t);
   };
+  if (first.length) await write(first);
   for (let n = 0; n < ROUNDS && cardFindings(order, now).exact.length;
     n += 1) await write(cardFindings(order, now).exact);
   if (cardFindings(order, now).exact.length) return { card: now,
@@ -103,12 +104,13 @@ async function mendCard(order, card, d, seat, spend) {
 /** Every card read and mended: { kept, dropped: [{ id, faults }],
  * records: { id: record }, costUsd }. A card whose read fails is held
  * with the reason, never passed. */
-export async function meaningRead(order, cards, d, seatOf) {
+export async function meaningRead(order, cards, d, seatOf, firstOf) {
   const spend = { usd: 0 };
   const rows = [];
   for (const c of cards) {
     try {
-      rows.push(await mendCard(order, c, d, seatOf(c), spend));
+      rows.push(await mendCard(order, c, d, seatOf(c), spend,
+        firstOf?.(c)));
     } catch (e) {
       rows.push({ card: c, faults: [`not read: ${e.message}`] });
     }
@@ -119,4 +121,25 @@ export async function meaningRead(order, cards, d, seatOf) {
     records: Object.fromEntries(rows.filter((r) => r.record)
       .map((r) => [r.card.id, r.record])),
     costUsd: spend.usd };
+}
+
+/** The ranking's notes on each ranked card go back to its own writer,
+ * who adjusts it once; the gates and the rule reader run again (4ty).
+ * { ranked, dropped, records, adjusted: [{ id, notes, before, after }],
+ * costUsd }. */
+export async function adjustRanked(order, ranked, d, seatOf) {
+  const notes = new Map(ranked.filter((x) => x.scores?.why)
+    .map((x) => [x.card.id, x.scores.why]));
+  const cards = ranked.filter((x) => notes.has(x.card.id))
+    .map((x) => x.card);
+  const got = await meaningRead(order, cards, d, seatOf, (c) => [
+    `the reviewer's notes: ${notes.get(c.id)}. Fix each fault they name; `
+      + 'change nothing else']);
+  const after = new Map(got.kept.map((c) => [c.id, c]));
+  const out = new Set(got.dropped.map((x) => x.id));
+  return { ...got, ranked: ranked.filter((x) => !out.has(x.card.id))
+    .map((x) => ({ ...x, card: after.get(x.card.id) ?? x.card })),
+  adjusted: cards.filter((c) => after.has(c.id)).map((c) => ({ id: c.id,
+    notes: notes.get(c.id), before: cardText(c),
+    after: cardText(after.get(c.id)) })) };
 }

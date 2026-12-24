@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { test } from 'node:test';
+import { MEND } from './lib/card-meaning.mjs';
 import { runCardStep } from './lib/card-steps.mjs';
 import { FRESH_SYSTEM } from './lib/fresh-eyes.mjs';
 import { rankSystem } from './lib/concept-select.mjs';
@@ -13,7 +14,7 @@ const step = (file, deps) => runCardStep('concept-cards', { file, deps,
   jobNumber: 'job-1' });
 const partOf = (q) => (q.system === FRESH_SYSTEM ? 'reader'
   : q.system === rankSystem ? 'ranker'
-    : q.system.startsWith('Rule read.') ? 'rules'
+    : q.system.startsWith('Rule read.') || MEND.test(q.task) ? 'rules'
     : /Your lens: ([\w-]+)\./.exec(q.system)[1]);
 
 /** A run whose answers `spoil` may change; `asked` lists the parts. */

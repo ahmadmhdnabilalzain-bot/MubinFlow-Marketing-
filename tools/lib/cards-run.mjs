@@ -5,7 +5,7 @@
 // The model, the network and the spend context come in as `d`:
 // { ask, models, job, jobsRoot }. Nothing here reads a network.
 import { cardsForOrder } from './concept-card-lines.mjs';
-import { meaningRead } from './card-meaning.mjs';
+import { adjustRanked, meaningRead } from './card-meaning.mjs';
 import { draftCards, seatsOf, writerSystem, writerTask,
 } from './concept-cards.mjs';
 import { distinctCardFaults } from './gate-rules-card.mjs';
@@ -141,6 +141,14 @@ export async function runCards(order, d) {
     rec.costUsd += ch.costUsd;
     turned = turnedOf(rec, r);
   }
+  // draft, review, adjust: only an adjusted card goes to its picture
+  const adj = await adjustRanked(order, ch.ranked.slice(0, KEEP), d,
+    seatOf(d.models));
+  rec.adjusted = adj.adjusted;
+  rec.gateDropped.push(...whole(adj.dropped, cards));
+  Object.assign(rec.ruleReads, adj.records);
+  rec.costUsd += adj.costUsd;
+  ch = { ...ch, ranked: adj.ranked };
   rec.costUsd += rec.seats.reduce((n, s) => n + s.costUsd, 0);
   return finish(order, rec, ch, cards);
 }

@@ -6,6 +6,7 @@
 // ranker that scores by letter. Facts are slots, so they fit any order.
 import { withInkAndGround } from './brand-pair.mjs';
 import { brandKept } from './brand-source.mjs';
+import { MEND } from './card-meaning.mjs';
 import { hasArabic } from './card-text-rules.mjs';
 import { slotTable } from './concept-slots.mjs';
 import { contrastRatio } from './make-concept-design.mjs';
@@ -198,6 +199,10 @@ function standInRead(task) {
 export const standInAsk = (order) => async (q) => {
   const model = q.model;
   const lens = /## Your lens: (\S+)/.exec(q.task)?.[1];
+  // a correction: the stand-in writer hands the card back as it was
+  if (MEND.test(q.task)) return { costUsd: 0, model, text: JSON.stringify({
+    card: JSON.parse(q.task.slice(q.task.indexOf('{'), q.task.indexOf(
+      '\n\n## What to correct'))) }) };
   if (/^Rule read\./.test(q.system ?? '')) return { costUsd: 0, model,
     text: standInRead(q.task) };
   if (lens && SETS[lens]) {

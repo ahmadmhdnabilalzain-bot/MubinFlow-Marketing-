@@ -42,6 +42,22 @@
       "gateDropped": {"$ref": "#/$defs/__schema17"},
       "readerDropped": {"$ref": "#/$defs/__schema17"},
       "judgeDropped": {"$ref": "#/$defs/__schema17"},
+      "adjusted": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40,
+              "bound": "id"
+            }
+          },
+          "required": ["id"],
+          "additionalProperties": {}
+        }
+      },
       "ruleReads": {
         "type": "object",
         "propertyNames": {"type": "string"},
