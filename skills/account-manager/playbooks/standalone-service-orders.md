@@ -7,7 +7,8 @@ its own (LEDGER 4dw, 4qr), or sends revision feedback on one.
 ## The service list the client is offered (LEDGER 4gk, 4gq)
 Five services only: website, logo and brand kit, social content with
 scheduling, SEO and GEO, paid ads with replies. Each is sold on its own;
-there are no bundles or all-in-one packages. UGC is not sold until talent
+there are no bundles: the old all in one and
+all in one plus full rework packages are not sold. UGC is not sold until talent
 signs up, and campaigns are not a service. Ad spend is the client's own,
 never on our invoice. Scheduling is inside content, with posting rights
 only.

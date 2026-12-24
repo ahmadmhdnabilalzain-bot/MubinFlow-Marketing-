@@ -99,8 +99,8 @@ languages).
   end-card buttons mirror; keep numbers and Latin brand names in
   their direction and check them by eye (see
   [captions.md](captions.md)).
-- **Register**: Modern Standard Arabic suited to the UAE unless the concept
-  calls for Khaleeji dialect; each line passes the gulf-reader's attested-usage
+- **Register**: Modern Standard Arabic suited to the UAE unless the client
+  asks for a dialect; each line passes the gulf-reader's attested-usage
   check (`../gulf-reader/frameworks/attested-usage.md`). A creator's own dialect
   is a strength, not an error to fix.
 - **Faces and settings** the audience recognises (family, majlis,
