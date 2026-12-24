@@ -60,8 +60,8 @@ in brackets prepares it).
 - Any grant, widening or removal of access (access owner and
   operations manager prepares).
 - A contract or rate (operations manager prepares).
-- Tool purchases, upgrades and cancellations; starting a stopped
-  automation again (operations manager prepares).
+- Tool purchases, upgrades and cancellations (a new paid one needs the
+  owner); starting a stopped automation again (operations manager prepares).
 - Budgets, bids or ad settings (performance lead).
 - Raising an agent's release level or token budget.
 - Anything touching personal data, or moving data to a new system.

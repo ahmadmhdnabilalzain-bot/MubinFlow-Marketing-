@@ -197,3 +197,4 @@
   dual with its object pronoun.
 - `skills/community-manager/examples/review-strike-dental.md`:
   Said the English reply was 34 words; it is 26.
+  line 34: said the reply is 34 words; it is 26; count mended

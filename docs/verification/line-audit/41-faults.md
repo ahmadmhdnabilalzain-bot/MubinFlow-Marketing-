@@ -371,3 +371,5 @@ file `photosensitivity-and-contrast.md` line 38: said: "cent or more per
 - `skills/sound-designer/frameworks/music-bed-and-cut-to-beat.md`:
   Header said numbers assume 30 fps while its beat arithmetic is at the 24
   fps of film. Now says films are 24 fps.
+  lines 10 and 18: said frame numbers assume 30 fps while the beat figures
+  are at 24; each rate is now named

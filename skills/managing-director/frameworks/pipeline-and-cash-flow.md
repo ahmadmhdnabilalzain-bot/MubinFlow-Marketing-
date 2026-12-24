@@ -118,7 +118,8 @@ a month, outgoings AED 150,000, cash AED 60,000, facility limit
 AED 80,000. We give no credit terms: read these dated invoices as
 failed payments; the 30 days only drive the arithmetic.
 - On time: 31 December cash 60 + 110 + 126 - 150 = AED 146,000;
-  31 January AED 148,000. Limit unused.
+  31 January, with December's AED 42,000 invoice, AED 148,000. Limit
+  unused.
 - A month late: 31 December AED 20,000; 31 January AED 106,000.
 - Two months late: 31 December AED 20,000; 31 January AED -20,000, so
   AED 20,000 (25%) of the limit is used.

@@ -462,3 +462,26 @@ Line numbers are those of the text as read.
   step 4 named 'hire' as a decision; the agency hires nobody. Now add runs.
 - `skills/operations-manager/templates/resource-confirmation.md`:
   open items listed 'hire' as a decision; now more agent runs.
+- `skills/operations-manager/SKILL.md`:
+  line 77 listed hires among actions prepared for release; removed
+- `skills/operations-manager/SKILL.md`:
+  line 73 did not say a new paid tool needs the owner; said now
+- `skills/operations-manager/frameworks/agency-financials.md`:
+  line 74 read 'and excluding media', garbled; 'and' removed
+- `skills/operations-manager/frameworks/auto-adjust-ladder.md`:
+  line 63 let a person release tool purchases without saying a new paid one
+  needs the owner; said now
+- `skills/operations-manager/frameworks/utilisation-queues.md`:
+  line 86 named hire as a decision; now add runs
+- `skills/operations-manager/library/g12/procure-to-pay.md`:
+  lines 15-23 let agents approve any purchase by size; now a new paid tool,
+  plan or service needs the owner (4gi)
+- `skills/operations-manager/playbooks/hiring-onboarding.md`:
+  lines 12-19 said the Managing Director settles a hire for sustained load;
+  now the agency hires nobody for order work and any hire is the owner's
+- `skills/operations-manager/playbooks/hiring-onboarding.md`:
+  line 30 said the Managing Director decides every hire; now the owner does
+- `skills/operations-manager/playbooks/hiring-onboarding.md`:
+  line 152 said the same in the worked example; now the owner
+- `skills/operations-manager/templates/resource-confirmation.md`:
+  line 57 listed hire as a decision; now more agent runs
