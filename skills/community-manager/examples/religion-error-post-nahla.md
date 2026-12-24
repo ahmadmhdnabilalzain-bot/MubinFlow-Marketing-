@@ -2,13 +2,13 @@
 
 > Part of the ads management service (LEDGER 4uo), not content creation.
 
-Sakan Mattresses (fictional) sells beds and pillows. The client chose
-that the agents reply inside released rules. Thursday, 23:10; no Arabic
-line about religion has been released. A reel uses a recording of the call to prayer
-as its sound under "40% off tonight". In 50 minutes: 480 comments and a
-quote post by a large account. Method:
-[religion and our own error](../frameworks/religion-and-our-own-error.md).
-The file keeps its old name so links hold.
+Sakan Mattresses (fictional) sells beds and pillows. The client chose that
+the agents reply inside released rules. Thursday, 23:10; no Arabic line
+about religion has been released. A reel uses a recording of the call to
+prayer as its sound under "40% off tonight". In 50 minutes: 480 comments and
+a quote post by a large account. Method: [religion and our own
+error](../frameworks/religion-and-our-own-error.md). The file keeps its old
+name so links hold.
 
 The trap in this file: the owner's nephew has written an Arabic apology
 and the owner wants it posted now. Method line: unreviewed Arabic is a
