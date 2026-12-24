@@ -103,6 +103,8 @@ export function live(planHash?: string) {
     rehearsal: { state: "platform-rollback" as const } },
   release: planHash ? { classId: "publish-page-or-site-change" as const,
     by: "client-owner" as const, at: "t", planHash } : undefined,
+  // the publish kit stands for our own site, the one that goes live
+  own: { order: "mubinflow-ae-site", ownerYes: "t" },
   preLaunch: passAll, stagingProved: true,
   now: Date.parse("2026-12-20T06:00:00Z") };
 }

@@ -124,3 +124,14 @@ describe("published through the site deploy", () => {
     expect(writeBuild).toBeTypeOf("function");
   });
 });
+
+describe("a client's blog", () => {
+  it("is never put live by us; nothing is sent to their host", async () => {
+    const host = scripted(true);
+    const { own: _ours, ...theirs } = live(plan(posts()).planHash);
+    const r = await publishBlog(options(host.http), { site: SITE,
+      posts: posts(), siteFiles: SITE_FILES, live: theirs });
+    expect(r).toMatchObject({ ok: false, code: "client-site" });
+    expect(host.seen).toHaveLength(0);
+  });
+});
