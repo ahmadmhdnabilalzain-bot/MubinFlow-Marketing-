@@ -27,6 +27,9 @@ export const formEnglish = (f) => ({ name: 'Your name',
   question: 'What do you need?', demo: 'Demo', enquiry: 'Enquiry',
   privacy: 'Privacy request', message: 'Your message',
   product: 'Product',
+  // 5bi: offered where a product is booked as a walkthrough
+  ...(list(f?.products).some((p) => p.label === 'Book a walkthrough')
+    ? { walkthrough: 'Book a walkthrough' } : {}),
   consent: consentOf(f), send: 'Send request',
   success: 'Thank you. Your request has been sent.',
   invalid: 'Please fill in every field and tick the box.',
