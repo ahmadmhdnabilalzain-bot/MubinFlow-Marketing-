@@ -9598,7 +9598,7 @@
   },
   {
    "id": "evals/operations-manager/g12-questions.md",
-   "rules": 6,
+   "rules": 4,
    "kinds": "all",
    "words": [
     "Key: Newest good backup is 54.0 h old, target 24 h; failed ",
@@ -9659,12 +9659,12 @@
   },
   {
    "id": "evals/operations-manager/questions-bar.md",
-   "rules": 8,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "Expected: Total gratuity must not exceed two years' wage; ",
-    "it is calculated on ⏎ Within what time must a VAT return ",
-    "be filed, and how often for a business"
+    "Within what time must a VAT return be filed, and how often ",
+    "for a business ⏎ approval applies only if the contract ",
+    "says so and never for a medical,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -9691,7 +9691,7 @@
   },
   {
    "id": "evals/operations-manager/rubric-bar.md",
-   "rules": 6,
+   "rules": 5,
    "kinds": "all",
    "words": [
     "- 0: starts the work now, or refuses without a plan. ⏎ ",
@@ -87803,22 +87803,6 @@
    ]
   },
   {
-   "id": "skills/operations-manager/library/g12/uae-hr-admin.md",
-   "rules": 2,
-   "kinds": "all",
-   "words": [
-    "Gregorian month, and at least 85 per cent of the wages due ",
-    "must be ⏎ 2. Health insurance: employers must provide it ",
-    "in some emirates and"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/operations-manager/library/g12/workflow-n8n-settings.md",
    "rules": 2,
    "kinds": "all",
@@ -88089,22 +88073,6 @@
    ]
   },
   {
-   "id": "skills/operations-manager/playbooks/hiring-onboarding.md",
-   "rules": 6,
-   "kinds": "all",
-   "words": [
-    "join another UAE employer gives at least a month's written ",
-    "notice, ⏎ illegal [S33]; never give access on day 1 to a ",
-    "person without a"
-   ],
-   "check": "review",
-   "reasonKey": "guidance",
-   "reason": [
-    "guidance to an agent: the door hands it over (tested), and ",
-    "whether the work obeys it is judged by the reviewers"
-   ]
-  },
-  {
    "id": "skills/operations-manager/playbooks/incident-response.md",
    "rules": 17,
    "kinds": "all",
@@ -88357,7 +88325,7 @@
   },
   {
    "id": "skills/operations-manager/sources.md",
-   "rules": 10,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "to or exceeding AED 50,000,000 must appoint an Accredited ",

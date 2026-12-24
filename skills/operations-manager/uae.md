@@ -1,6 +1,6 @@
 # The UAE and the operations role
 
-Verified: 2026-12-06; dates in S32, S36, S37, S61, S62 re-read 2026-12-14
+Verified: 2026-12-06; dates in S32, S36, S37, S61 re-read 2026-12-14
 
 What changes in operations work for a UAE agency. For calendar,
 culture and buying behaviour see [uae-market](../uae-market/SKILL.md);
@@ -38,10 +38,6 @@ are forecasts until announced. What changes for operations:
   delay interest unless agreed otherwise, with no need to prove loss
   [S35]. Do not threaten interest in a client email; send it to the
   account manager and the Managing Director.
-- Wages are separate: registered employers pay through the Wage
-  Protection System, with wages due on the first of the month
-  [S62]. Vendor invoices are
-  not salaries; keep them out of payroll.
 - Cheque and bank transfer remain common; require an IBAN in the
   vendor's legal name, and verify any change of bank details on a
   channel already on file, never the one that asked (a standard fraud
@@ -87,12 +83,11 @@ are forecasts until announced. What changes for operations:
 - Data incident: escalate to the Managing Director at once; do not
   decide on notification yourself (see incident-response).
 
-## Dates, labour terms and filings
+## Dates and filings
 
 The agency's own filing and renewal dates are in the
-[admin calendar](frameworks/corporate-admin-calendar.md); probation,
-notice, gratuity, wages and visas are in
-[hiring](playbooks/hiring-onboarding.md); disciplinary limits in
+[admin calendar](frameworks/corporate-admin-calendar.md);
+disciplinary limits in
 [team leadership](playbooks/team-leadership.md).
 
 Guidance for marketers, not legal advice; check the primary source and note the

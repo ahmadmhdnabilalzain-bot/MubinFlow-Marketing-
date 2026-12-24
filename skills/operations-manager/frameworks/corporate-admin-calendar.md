@@ -2,7 +2,7 @@
 
 Verified: 2026-12-10
 
-Use to keep the agency's own legal, tax, banking and people filings on
+Use to keep the agency's own legal, tax, and banking filings on
 one calendar, so no date is found by a penalty. Guidance for marketers,
 not legal or tax advice: the accountant and the corporate service
 provider confirm each date for this agency before it is relied on. The
@@ -33,9 +33,6 @@ December year-end and a quarterly VAT period ending 31 March.
 
 ### Monthly
 
-- Payroll through the Wage Protection System on the due date; a delay
-  is flagged from the second day and fined later [S62]. Input: signed
-  payroll from the people side. The Managing Director settles the payment.
 - Close the month: fees invoiced, hours, model and tool spend (see
   [agency financials](agency-financials.md)).
 - Tax invoices: issued within 14 days of the supply, with the required
@@ -83,12 +80,6 @@ December year-end and a quarterly VAT period ending 31 March.
   licence stops banking and tenders; treat the date as hard.
 - **Lease and office**: renewal dates; registered address must match
   the licence.
-- **Staff documents**: work permit, residence visa and Emirates ID
-  expiries per person; medical insurance renewal; ILOE policy period of
-  one or two years [S77]. Calendar 60 days before each; the people side
-  files.
-- **Gratuity accrual true-up** at year end (see
-  [hiring](../playbooks/hiring-onboarding.md)).
 - **Accounts and audit**: statements prepared by the accountant; some
   free zones require audited accounts [unverified]; ask the provider.
 - **Insurance**: professional indemnity and cyber cover, if held;
@@ -117,7 +108,7 @@ clients may require it from the agency earlier, so ask each buyer.
 - **Accountant** (bookkeeping, VAT, corporate tax, statements): scope
   letter with the filing calendar; monthly books close by the 10th
   working day; access to the ledger for two people [judgment].
-- **Corporate service provider / PRO** (licence renewals, visas,
+- **Corporate service provider / PRO** (licence renewals,
   permits): scope letter, fee list, the document set kept on file.
 - **Accounting software** (Zoho Books, Xero, QuickBooks [judgment]): the
   agent has no connector; a person exports the profit and loss and the
@@ -133,7 +124,7 @@ clients may require it from the agency earlier, so ask each buyer.
 On 2 January 2027 the agent lists: the VAT return for the quarter
 ended 31 December, due 28 January (only once registered); the licence renewal
 falling on 15 March (reminders at 60, 30 and 10 days: 14 January, 13 February, 5
-March); one designer's Emirates ID expiring on 20 March; the project
+March); the project
 tool's renewal on 1 April with notice by 1 March; corporate tax for
 FY2026 due 30 September. It sends the accountant the VAT input list on
 14 January, ten working days before the due date [judgment], marks the
