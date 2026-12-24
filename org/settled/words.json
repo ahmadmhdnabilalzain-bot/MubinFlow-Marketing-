@@ -974,6 +974,42 @@
           "line": 87,
           "says": "a price line moved to plain Gulf",
           "becomes": "moved to MSA"
+        },
+        {
+          "file": [
+            "skills/gulf-reader/frameworks/",
+            "register-by-audience-and-channel.md"
+          ],
+          "line": 38,
+          "says": "captions default to white dialect",
+          "becomes": "formal MSA unless the client asked (4rh)"
+        },
+        {
+          "file": [
+            "skills/gulf-reader/frameworks/",
+            "register-by-audience-and-channel.md"
+          ],
+          "line": 45,
+          "says": "paid ad headline: white dialect",
+          "becomes": "formal MSA unless asked"
+        },
+        {
+          "file": "skills/gulf-reader/playbooks/read-a-crisis-reply-set.md",
+          "line": 53,
+          "says": "one white-dialect voice for replies",
+          "becomes": "formal MSA unless asked"
+        },
+        {
+          "file": [
+            "skills/gulf-reader/frameworks/",
+            "register-by-audience-and-channel.md"
+          ],
+          "line": 158,
+          "says": [
+            "complaint reply in warm white dialect; MSA reads",
+            "legal"
+          ],
+          "becomes": "formal but warm MSA unless asked"
         }
       ]
     },
@@ -1192,6 +1228,30 @@
           "line": 41,
           "says": "crisis instruction in masculine plural",
           "becomes": "stands: the sheet rules"
+        },
+        {
+          "file": [
+            "skills/gulf-reader/checklists/",
+            "gulf-read-before-release.md"
+          ],
+          "line": 14,
+          "says": "no line is masculine by default",
+          "becomes": "except where the sheet rules"
+        },
+        {
+          "file": "skills/gulf-reader/frameworks/address-and-honorifics.md",
+          "line": 16,
+          "says": "masculine singular on a button is normal",
+          "becomes": "stands"
+        },
+        {
+          "file": [
+            "skills/gulf-reader/frameworks/",
+            "website-culture-and-trust-cues.md"
+          ],
+          "line": 105,
+          "says": "masculine is the settled way in government Arabic",
+          "becomes": "stands"
         }
       ]
     },
@@ -1419,6 +1479,36 @@
           "line": 114,
           "says": "gate lists what only a person settles",
           "becomes": "client or render"
+        },
+        {
+          "file": "skills/gulf-reader/library/g4/islamic-calendar-tone.md",
+          "line": 70,
+          "says": "author confirms wording with a native reader",
+          "becomes": "attested-usage check; no person (4er)"
+        },
+        {
+          "file": "skills/gulf-reader/frameworks/sector-readings.md",
+          "line": 97,
+          "says": "a native reader confirms the word",
+          "becomes": "attested-usage check"
+        },
+        {
+          "file": "skills/gulf-reader/frameworks/humour-and-wordplay.md",
+          "line": 40,
+          "says": "a named person hears the joke",
+          "becomes": "audio read-back or plain line"
+        },
+        {
+          "file": "skills/gulf-reader/frameworks/ramadan-and-eid-tone.md",
+          "line": 52,
+          "says": "a verse or prayer in an ad goes to a person",
+          "becomes": "refused-risky: avoid or leave out"
+        },
+        {
+          "file": "skills/gulf-reader/playbooks/read-a-crisis-reply-set.md",
+          "line": 49,
+          "says": "blessing to a grieving person held for a person",
+          "becomes": "client's authorised user releases it"
         }
       ]
     },
@@ -1566,6 +1656,27 @@
           "line": 15,
           "says": "postal page read only as a summary",
           "becomes": "read now"
+        },
+        {
+          "file": "skills/gulf-reader/frameworks/address-and-honorifics.md",
+          "line": 134,
+          "says": "government style guides not read",
+          "becomes": "read now"
+        },
+        {
+          "file": [
+            "skills/gulf-reader/frameworks/",
+            "words-that-shift-meaning.md"
+          ],
+          "line": 62,
+          "says": "second meaning not checked in a dictionary",
+          "becomes": "read now"
+        },
+        {
+          "file": "skills/gulf-reader/library/g4/values-and-imagery.md",
+          "line": 125,
+          "says": "chance-game regulator not read",
+          "becomes": "read now"
         }
       ]
     },
@@ -1614,6 +1725,105 @@
           "line": 56,
           "says": "a piece failing twice is refused",
           "becomes": "stands"
+        }
+      ]
+    },
+    {
+      "id": "white-friday-name",
+      "question": [
+        "May a sale be named after Friday (White or Black",
+        "Friday)?"
+      ],
+      "answer": [
+        "Use the retailer's own event name; a Friday name",
+        "needs the usage check."
+      ],
+      "condition": [
+        "A client who asks for the name keeps it, never tied",
+        "to prayer."
+      ],
+      "authority": "LEDGER.md 4me (agents own Arabic quality); judgment",
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": true,
+      "places": [
+        {
+          "file": "skills/gulf-reader/library/g4/islamic-calendar-tone.md",
+          "line": 124,
+          "says": "fine as a sale name per the market files",
+          "becomes": "allowed if the client asks"
+        },
+        {
+          "file": "skills/gulf-reader/library/g4/sector-word-lists-2.md",
+          "line": 32,
+          "says": "some hear the prayer day; use own event name",
+          "becomes": "stands"
+        }
+      ]
+    },
+    {
+      "id": "media-standards-count",
+      "question": [
+        "How many media content standards may copy or a note",
+        "state?"
+      ],
+      "answer": "State no number; name the standard by its subject.",
+      "condition": [
+        "If a client needs a figure: 15 in the law, 20 in the",
+        "list, both read."
+      ],
+      "authority": "read the law and the authority's list on the day",
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "skills/gulf-reader/frameworks/sensitivities.md",
+          "line": 85,
+          "says": "the agent uses 20 when a figure is needed",
+          "becomes": "give both or none"
+        },
+        {
+          "file": "skills/gulf-reader/frameworks/sector-readings.md",
+          "line": 121,
+          "says": "this pack states no count",
+          "becomes": "stands"
+        },
+        {
+          "file": "skills/gulf-reader/frameworks/ramadan-and-eid-tone.md",
+          "line": 91,
+          "says": "say 15 in the law, 20 in the list",
+          "becomes": "stands"
+        }
+      ]
+    },
+    {
+      "id": "arabic-paid-second-read",
+      "question": [
+        "Is the paid second model read of Arabic run before",
+        "launch?"
+      ],
+      "answer": [
+        "No new paid gate run before launch; unpassed groups",
+        "show English."
+      ],
+      "condition": "Weekly upgrades after launch may run the gate again.",
+      "authority": "LEDGER.md 4wa (owner, 21 Dec)",
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": true,
+      "places": [
+        {
+          "file": "skills/gulf-reader/frameworks/attested-usage.md",
+          "line": 15,
+          "says": "two paid Opus reads for every text",
+          "becomes": "weekly upgrade runs only"
+        },
+        {
+          "file": "skills/gulf-reader/frameworks/attested-usage.md",
+          "line": 92,
+          "says": "full seven steps for a slogan or name",
+          "becomes": "after launch"
         }
       ]
     }
