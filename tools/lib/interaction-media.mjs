@@ -2,6 +2,7 @@
 // rehearsal's holes): the model is made by the one Blender road and filed
 // with its licence line; the opening is one part with one hook; a medium
 // is offered only when a step can make it today.
+import { openingPanelFaults, PANEL_NOTE } from './opening-panels.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { dirOf } from './make-util.mjs';
@@ -24,14 +25,16 @@ export const HOOK = 'data-mf-opening';
 export const hookNote = (plan) => (plan.needsModule?.length
   ? `\n\nThe opening is ONE part. Place exactly one <div ${HOOK}> where it `
     + 'goes, holding only the words as plain HTML, and build no opening, '
-    + 'canvas or second scene of your own: the module mounts into it.'
+    + `canvas or second scene of your own: the module mounts into it.${
+      PANEL_NOTE}`
   : '');
 
 export function hookFaults(file, plan) {
   if (!plan.needsModule?.length) return [];
   const n = fs.readFileSync(file, 'utf8').split(`<div ${HOOK}`).length - 1;
-  return n === 1 ? [] : [`interaction: the page holds ${n} opening hooks `
-    + `<div ${HOOK}>, the plan needs exactly one`];
+  return n === 1 ? openingPanelFaults(file)
+    : [`interaction: the page holds ${n} opening hooks <div ${HOOK}>, `
+      + 'the plan needs exactly one'];
 }
 
 /** The model the plan asks of Blender, filed and licensed: { files,
