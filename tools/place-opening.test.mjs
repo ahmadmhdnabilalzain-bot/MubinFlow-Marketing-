@@ -23,7 +23,7 @@ function site() {
     + '</section></main></body></html>');
   for (const p of ['insurance-brokers', 'marketing', 'projects']) {
     fs.writeFileSync(path.join(en, `${p}.html`), '<html><body><main>'
-      + `<h1>${p}</h1><section>One</section><section>Two</section>`
+      + `<h1>${p}</h1><h2>One</h2><h2>Two</h2>`
       + '<a href="index.html">Home</a></main></body></html>');
   }
   return dir;
