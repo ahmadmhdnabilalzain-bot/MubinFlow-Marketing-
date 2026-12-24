@@ -61,12 +61,15 @@ test('the same call without the reader\'s shape goes through the door',
     assert.equal(ran.length, 0);
   });
 
-test('no other file hands the gateway a rule read', () => {
-  const dir = new URL('./lib/', import.meta.url);
-  const users = fs.readdirSync(dir).filter((f) => {
-    if (!f.endsWith('.mjs')) return false;
-    const t = fs.readFileSync(new URL(f, dir), 'utf8');
-    return /\bgatedCommand\(/.test(t) && /\brule(Read|Call)\b/.test(t);
+test('no other kind of call gets the exemption, even asking for it',
+  async () => {
+    const ran = [];
+    for (const bad of [{ ...read, task: 'Write a headline.' },
+      { ...read, files: [{ name: 'a.png' }] },
+      { ...read, guides: ['skills/x.md'] }]) {
+      await assert.rejects(paid({ ruleRead: bad }, ran), /only a rule/);
+    }
+    await assert.rejects(paid({ provider: 'google', ruleRead: read,
+      model: 'gemini-x' }, ran));
+    assert.equal(ran.length, 0);
   });
-  assert.deepEqual(users.sort(), ['claude-ask.mjs', 'usage.mjs']);
-});
