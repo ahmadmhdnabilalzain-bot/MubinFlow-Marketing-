@@ -457,6 +457,12 @@
 "line": 62,
 "says": "Arabic body 1.7 to 1.9.",
 "becomes": "1.6 to 1.8 on screen."
+},
+{
+"file": "skills/graphic-designer/frameworks/responsive-layout.md",
+"line": 76,
+"says": "1.6 to 1.8 on screen.",
+"becomes": "No change."
 }
 ]
 },
@@ -1413,6 +1419,12 @@
 "line": 17,
 "says": "Icons 1.5 px regular, 2 px bold.",
 "becomes": "1 to 1.25 px on websites (ui bans)."
+},
+{
+"file": "skills/graphic-designer/frameworks/visual-language.md",
+"line": 50,
+"says": "Redraw rather than go under 2 px.",
+"becomes": "No change."
 }
 ]
 },
@@ -1877,6 +1889,12 @@
 "line": 53,
 "says": "Spec example: 2 px ring, offset 2.",
 "becomes": "3 px, as the foundations file."
+},
+{
+"file": "skills/graphic-designer/frameworks/wcag-22-design.md",
+"line": 52,
+"says": "Outline 2 px minimum, 3:1.",
+"becomes": "No change."
 }
 ]
 },
@@ -2072,6 +2090,33 @@
 "line": 26,
 "says": "Uncoated solid 60/50/50/100 (260).",
 "becomes": "No change; say uncoated."
+}
+]
+},
+{
+"question": "How long may an Arabic text line be on screen?",
+"answer": [
+"Aim for 40 to 70 characters, never above 75. Narrow phone",
+"layouts sit at 40 to 60."
+],
+"condition": "Latin screen text stays at 60 to 75.",
+"authority": [
+"The two pack files read together; both are judgement, so one",
+"range holds"
+],
+"date": "2026-12-14",
+"places": [
+{
+"file": "skills/graphic-designer/frameworks/ux-writing-and-hierarchy.md",
+"line": 61,
+"says": "40 to 60 in Arabic.",
+"becomes": "40 to 70, never above 75."
+},
+{
+"file": "skills/graphic-designer/frameworks/responsive-layout.md",
+"line": 29,
+"says": "Arabic 60 to 70 characters.",
+"becomes": "40 to 70, never above 75."
 }
 ]
 }
