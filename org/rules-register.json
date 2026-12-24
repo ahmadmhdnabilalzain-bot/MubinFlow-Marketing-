@@ -29897,6 +29897,28 @@
    "kinds": "logo-and-identity social-content social-campaigns ugc-photo-video"
   },
   {
+   "id": "L-5be",
+   "source": {
+    "ledger": "5be",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"generate the symbol\""
+   ],
+   "applies": [
+    "picture",
+    "logo"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The logo order generates its symbol, makes the clean ",
+    "master and checks it; guides and refusals follow."
+   ],
+   "kinds": "logo-and-identity social-content social-campaigns ugc-photo-video"
+  },
+  {
    "id": "am-1",
    "source": {
     "ledger": "4pt",

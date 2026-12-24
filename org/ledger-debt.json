@@ -1154,5 +1154,19 @@
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"
+ },
+ {
+  "id": "5be",
+  "grade": "partial",
+  "unit": "w-logo-symbol",
+  "plan": [
+   "The logo order generates its symbol, makes the clean master and",
+   "checks it; guides and refusals follow."
+  ],
+  "files": [
+   "packages/vectorise"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
  }
 ]

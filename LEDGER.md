@@ -5016,3 +5016,11 @@ The owner's words are in
   Objects and every other picture are never drawn by code, a logo's symbol
   included. His own 4sf keeps the small one-colour icons of a menu; bars and
   lines of real figures are data, not pictures. Sharpens 5ad and 5bc.
+- **5be** (2026-12-24) Owner, asked how a logo symbol is made if not by code
+  (generate it and turn it into a clean file, or letter logos only):
+  "generate the symbol". Rule: a logo symbol is designed by one of our
+  picture models, from a written idea for this brand, one colour first and
+  without letters; it is then turned into a clean vector master, checked
+  against the picture, and set with the lettering code makes (5bd). This
+  replaces "no image model touches a logo" and "no trace is ever a master"
+  in our guides and tools.

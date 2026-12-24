@@ -51,6 +51,11 @@ and line is in the topic files.
     of widths; `asset-3d/budgets.mjs:5` is a starting point, not a ceiling;
     `gen-review-bar.mjs` fails no website headline by word count alone;
     `ad-script-check.mjs` takes no stock picture as "licensed".
+14. **From the rules lane**: `preflight-consent.ts:98` holds outside 09:00 to
+    18:00; hashtags 5 at most in `runner/social-agents.ts` and the piece-post
+    `words.ts`; delivery-profiles data as in `skills/platform-specs` on
+    `claude/w-pack-rules` (X limits, Reels text, Pin title, no size above
+    1080p film); the Story caption in `connect-meta` `ig-publish.ts`.
 
 Not yours: website limits (they wait for the owner), film sizes
 (`claude/w-film-sizes`), frame rate, `org/ledger*` (`claude/
