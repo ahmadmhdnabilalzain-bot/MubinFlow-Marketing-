@@ -52,13 +52,24 @@ const DRAWN = ['y2k-bunny', 'y2k-cherry', 'kitty', 'peepers', 'butterfly',
   'eyes', 'bit-pencil', 'spring-chain', 'y2k-arrow', 'bit-heart',
   'y2k-heart-arrow', 'y2k-star',
   // drawn liquid and cloth are refused with the other drawn pictures
-  'fluid', 'fluid-smoke', 'ink-fluid', 'cloth'];
+  'fluid', 'fluid-smoke', 'ink-fluid', 'cloth',
+  // fields, trails and bursts drawn in code are pictures too
+  'stardust', 'particle-web', 'ascii-field', 'swirl', 'pixel-trail',
+  'click-burst', 'dot-grid-warp'];
+
+const LENS = ['liquid-glass', 'liquid-glass-trail'];
 
 test('every cursor that draws no object is placed', async () => {
   const lib = await import('../packages/cursor-library/src/cursors/index.ts');
   assert.equal(lib.MARKETING_CURSORS.length, 41);
   for (const c of lib.MARKETING_CURSORS) {
     const r = await said({ cursor: c.id });
+    // a lens only bends a real picture: with none under it, refused
+    if (LENS.includes(c.id)) {
+      assert.equal(r.ok, false, c.id);
+      assert.match(r.text, /without a real picture under it/);
+      continue;
+    }
     assert.equal(r.ok, !DRAWN.includes(c.id), `${c.id}: ${r.text}`);
     if (DRAWN.includes(c.id)) assert.match(r.text, /never drawn in code/);
   }

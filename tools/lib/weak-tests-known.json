@@ -344,7 +344,6 @@
   "every:da8f0dec65"
  ],
  "packages/library-mcp/tests/score.test.ts": [
-  "every:ef40742867",
   "every:ed8ca1f690"
  ],
  "packages/listening/tests/listening.test.ts": [

@@ -66,7 +66,7 @@ async function open(body, o) {
 
 test('a moving block put away for reduced motion stops drawing',
   { skip }, async () => {
-    for (const id of ['particle-form', 'cursor-piece']) {
+    for (const id of ['text-gl', 'cursor-piece']) {
       const pg = await open(`<div data-mf-block="${id}" style="min-height:`
         + '240px"><p>Marsa</p></div>');
       await pg.waitForTimeout(500);

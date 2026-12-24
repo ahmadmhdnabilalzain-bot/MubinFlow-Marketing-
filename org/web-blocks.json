@@ -6232,8 +6232,7 @@
             "default": "warp",
             "enum": [
               "warp",
-              "ascii",
-              "assemble"
+              "ascii"
             ]
           },
           "cell": {

@@ -372,9 +372,9 @@ text, once. props: duration:integer=900, order:start|random="start" the mount's
 own words settle from scrambled letters. Budget: 2.8 KB gzip. RTL: yes.
 - text-gl: The mount's own words drawn through a shader: a warp under the
 pointer, an ASCII rendering or points that gather. props:
-mode:warp|ascii|assemble="warp", cell:integer=8, maxPoints:integer=3000 the
-mount's own words are drawn through a shader; keep them short. Budget: 5.0 KB
-gzip. RTL: yes.
+mode:warp|ascii="warp", cell:integer=8, maxPoints:integer=3000 the mount's own
+words are drawn through a shader; keep them short. Budget: 5.0 KB gzip. RTL:
+yes.
 - text-glyph: The mount's own words jitter as faint ghost copies and settle, or
 wipe on as a hairline outline and fill. No colour split, no gradient. props:
 mode:split|outline="split", seconds:number=1, shift:integer=3 split: the words'

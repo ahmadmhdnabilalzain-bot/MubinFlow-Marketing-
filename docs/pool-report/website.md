@@ -19,7 +19,7 @@ token is counted as four characters unless a line says it was measured.
 - Line audit sweep 15: 15 changed files read whole, three packs mended
 - Joins: profile, call cost, pool reach, concept gates
 
-Ingest journal: 4670 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
+Ingest journal: 4672 ingests on 2026-12-20, 2026-12-21, 2026-12-22,
 2026-12-23, 2026-12-24.
 
 ## What it includes
@@ -65,11 +65,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 472 KB | 120851 |
-| review | 299 KB | 76457 |
-| plan | 259 KB | 66205 |
-| study | 619 KB | 158451 |
-| all | 251 KB | 64289 |
+| make | 472 KB | 120848 |
+| review | 299 KB | 76455 |
+| plan | 259 KB | 66203 |
+| study | 619 KB | 158448 |
+| all | 251 KB | 64286 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -100,7 +100,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 413111 | 103278 |
+| stable door prefix (cached) | 413102 | 103276 |
 | pack list after it | 462 | 116 |
 
 By size, 93.8 per cent of a call is the stable prefix, which a warm call reads

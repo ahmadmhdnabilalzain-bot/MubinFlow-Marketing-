@@ -94,7 +94,7 @@ test('a file that is not on the order\'s list is refused', async () => {
   assert.equal(await said(stack.replace('not-mine.png', PICTURE)),
     undefined);
   assert.match(await said(mount('stylise-picture', {}, '<img src="x.png" '
-    + 'alt="y">')), /must be a file of this order/);
+    + 'alt="y">')), /without a real picture under it/);
   assert.match(await said(mount('video-fx-clip', { input: 'x.mp4' },
     '<p>Caption</p>')), /must be a file of this order/);
   assert.match(await said(mount('mockup-screen-clip', { recording: 'x.mp4' },

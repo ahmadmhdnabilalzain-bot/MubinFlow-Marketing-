@@ -25,7 +25,7 @@ const { DRAWN_BLOCKS } = await import('./lib/drawn-objects.mjs');
 const FOLDERS = fs.readdirSync('packages/site-runtime/src/fx')
   .filter((f) => fs.existsSync(`packages/site-runtime/src/fx/${f}/index.ts`));
 const SERVED = new Set(['bg-liquid', 'bg-retro', 'cursor-image', 'gallery-fx',
-  'electric', 'globe', 'glow-surfaces', 'lanyard', 'micro-tactile',
+  'electric', 'globe', 'lanyard', 'micro-tactile',
   'nav-fx', 'paper-fx', 'path-scrub', 'site-utils', 'text-cycle', 'text-gl',
   'text-glyph', 'text-marks', 'text-swap',
   'webcam-grid'].filter((id) => !DRAWN_BLOCKS[id]));
@@ -216,10 +216,10 @@ test('a block offers Arabic only once the gate has attested its words',
 test('a mount may be any element', async () => {
   const html = pageOf([], '<nav data-mf-block="nav-fx" data-mf-props='
     + '\'{"mode":"dock"}\'><a href="#a">The roast</a></nav>'
-    + mountOf('glow-surfaces'));
+    + mountOf('micro-tactile'));
   const a = await run(html);
   assert.equal(a.ok, true, JSON.stringify(a.faults));
-  assert.deepEqual([...a.blocks].sort(), ['glow-surfaces', 'nav-fx']);
+  assert.deepEqual([...a.blocks].sort(), ['micro-tactile', 'nav-fx']);
   for (const id of a.blocks) {
     assert.match(a.html, new RegExp(`<[a-z0-9]+[^>]*data-mf-block="${id}"`
       + '[^>]*\\sdata-mf-at'), `${id} was not placed`);
@@ -229,9 +229,8 @@ test('a mount may be any element', async () => {
 
 test('a mount inside another mount fallback is refused in words',
   async () => {
-    const html = pageOf([], mountOf('glow-surfaces').replace(
-      '<h3>Saturday cupping</h3>',
-      '<h3 data-mf-block="text-cycle">Saturday cupping</h3>'));
+    const html = pageOf([], mountOf('micro-tactile').replace(
+      /<\/div>$/, '<h3 data-mf-block="text-cycle">Saturday</h3></div>'));
     const a = await run(html);
     assert.equal(a.ok, false, 'a nested mount must be refused');
     assert.match(JSON.stringify(a.faults),

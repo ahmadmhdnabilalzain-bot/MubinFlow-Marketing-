@@ -65,13 +65,9 @@ test("the placing rule is in the segment", () => {
     + "the div, files only from the order's list"));
 });
 
-test("particle-form carries its rule beside it: forms the brand's "
-  + "mark, never a field", () => {
-  const own = listOf(read(WEB_FILE)).split(/^- /m)
-    .find((e) => e.startsWith("particle-form:")).replace(/\s+/g, " ");
-  assert.match(own, /only when the concept asks/);
-  assert.match(own, /brand's own word or mark/);
-  assert.match(own, /never fill a section as a field/);
+test("particle-form is not in the list: particles draw a picture in "
+  + "code (5bc)", () => {
+  assert.doesNotMatch(listOf(read(WEB_FILE)), /^- particle-form:/m);
 });
 
 test("no block an owner ban refuses reaches a pool segment (4se)", () => {

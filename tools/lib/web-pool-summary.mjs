@@ -18,10 +18,6 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)),
 /** Rules written beside a block: the owner's bans, in the block's own
  * entry (docs/standards/ui-bans-2.md, particle fields). */
 export const BLOCK_RULES = {
-  'particle-form': 'Place it only when the concept asks for it, and '
-    + 'only to form the brand\'s own word or mark (the `word` prop) or '
-    + 'the content; particles never fill a section as a field (owner '
-    + 'ban 4se).',
 };
 
 const PLACING = [

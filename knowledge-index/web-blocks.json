@@ -166,7 +166,7 @@
   ]},
   {"file":
    "placeable.md",
-   "hash":"2450534cfb",
+   "hash":"70a633d978",
    "tags":[
    "props","item","gzip","budgets","page","order","enums","skills"
   ],"sections":[
@@ -268,16 +268,16 @@
   ]},
   {"file":
    "text.md",
-   "hash":"be3b1d6450",
+   "hash":"0f7c6fc22c",
    "tags":[
    "default","values","words","integer","marks","mount's","text","focus"
   ],"sections":[
    [1,1,"Web blocks: text"],
    [5,2,"text-cycle"],
    [24,2,"text-gl"],
-   [45,2,"text-glyph"],
-   [65,2,"text-marks"],
-   [91,2,"text-swap"]
+   [44,2,"text-glyph"],
+   [64,2,"text-marks"],
+   [90,2,"text-swap"]
   ]},
   {"file":
    "type.md",
