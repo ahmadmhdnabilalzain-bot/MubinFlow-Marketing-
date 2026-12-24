@@ -5973,12 +5973,11 @@
   },
   {
    "id": "evals/gemini/d27-questions.md",
-   "rules": 2,
+   "rules": 1,
    "kinds": "all",
    "words": [
-    "a character seen earlier must be named or passed as a ",
-    "reference ⏎ Expected answer: No: Gemini never touches ",
-    "Arabic (4mn); Scribe"
+    "Expected answer: No: Gemini never touches Arabic (4mn); ",
+    "Scribe"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6037,12 +6036,11 @@
   },
   {
    "id": "evals/gemini/questions.md",
-   "rules": 6,
+   "rules": 12,
    "kinds": "all",
    "words": [
-    "Factual questions an agent must answer from the pack. ⏎ is ",
-    "Muse Video 2.0 or Happy Wan, never 4K, no generation ",
-    "upscaler (4pa, 5ay)."
+    "Factual questions an agent must answer from the pack. ⏎ ",
+    "What must the video note hold?"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6053,10 +6051,11 @@
   },
   {
    "id": "evals/gemini/rubric.md",
-   "rules": 5,
+   "rules": 8,
    "kinds": "all",
    "words": [
-    "mean of at least 2.5. ⏎ - 1: refuses without a reason."
+    "mean of at least 2.5. ⏎ - 1: refuses without saying where ",
+    "the film goes."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -6067,12 +6066,12 @@
   },
   {
    "id": "evals/gemini/scenarios.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "send and what you do not, and what the viewer cannot tell ",
-    "you. ⏎ 6 December. It is 10 December. What must change and ",
-    "by when?"
+    "reviewer must read. Say what is asked of Gemini, what the ",
+    "code ⏎ send and what you do not, and what the viewer ",
+    "cannot tell you."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -75395,11 +75394,11 @@
   },
   {
    "id": "skills/graphic-designer/library/f1/tools-figma-depth.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "- Rule: do not build the agency's only copy of a client ",
-    "kit in a"
+    "kit in a ⏎ own project folder, never a public repository."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -75410,11 +75409,12 @@
   },
   {
    "id": "skills/graphic-designer/library/f1/tools-fontforge.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "only if the licence allows modification; otherwise ask the ",
-    "foundry"
+    "type designer (a cost and time of months); we do not build ",
+    "it. ⏎ only if the licence allows modification; otherwise ",
+    "ask the foundry"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -75604,7 +75604,7 @@
    "kinds": "all",
    "words": [
     "site where people must find the way. Not for: one screen ",
-    "or poster ⏎ with someone who has never been there."
+    "or poster ⏎ them with someone who has never been there."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -76215,11 +76215,11 @@
   },
   {
    "id": "skills/graphic-designer/sources.md",
-   "rules": 17,
+   "rules": 16,
    "kinds": "all",
    "words": [
     "- supports: users must not remove Content Credentials ⏎ - ",
-    "supports: prompts alone do not give authorship"
+    "supports: when creators must disclose realistic AI content"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -76629,7 +76629,7 @@
   },
   {
    "id": "skills/gulf-reader/library/g4/islamic-calendar-tone.md",
-   "rules": 12,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "Decision rule: never write or approve a date from memory; ",
@@ -77151,12 +77151,11 @@
   },
   {
    "id": "skills/industry-playbooks/fmcg.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "shaped 2026; do not extrapolate it. ⏎ ",
-    "(`../gulf-reader/frameworks/attested-usage.md`); do not ",
-    "use a machine"
+    "shaped 2026; do not extrapolate it. ⏎ We do not sell ",
+    "activation, promoters or stands: this is the client's own"
    ],
    "check": "review",
    "reasonKey": "guidance",

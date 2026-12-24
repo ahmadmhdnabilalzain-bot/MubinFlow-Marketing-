@@ -617,43 +617,43 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14724810
+   "bytes": 14728847
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11299222
+   "bytes": 11303259
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12960935
+   "bytes": 12965062
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13900646
+   "bytes": 13904683
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11371231
+   "bytes": 11371828
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6254130
+   "bytes": 6254582
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10612997
+   "bytes": 10613411
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6692063
+   "bytes": 6692444
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11208558
+   "bytes": 11208929
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10248971
+   "bytes": 10249352
   },
   "website/order-steps": {
    "files": 61,
@@ -685,11 +685,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5553493
+   "bytes": 5553721
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4619330
+   "bytes": 4619558
   },
   "social-content/rules": {
    "files": 33,
@@ -705,27 +705,27 @@
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1323960
+   "bytes": 1324041
   },
   "logo-and-identity/review-bar": {
    "files": 208,
-   "bytes": 1208762
+   "bytes": 1208843
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1311579
+   "bytes": 1311660
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1255097
+   "bytes": 1255178
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1358534
+   "bytes": 1358615
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1284414
+   "bytes": 1284495
   },
   "logo-and-identity/rules": {
    "files": 29,
@@ -1062,9 +1062,9 @@
     "binghatti-pieces-2.md": [
      "binghatti: piece records, part 2 of 8",
      "Each record is one pulled piece, by Gemini 4 Hy...",
-     "e916963015c2dde8",
+     "f51ed4b7fc1812fe",
      "studies",
-     14832
+     14823
     ],
     "binghatti-pieces-3.md": [
      "binghatti: piece records, part 3 of 8",
@@ -1160,9 +1160,9 @@
     "bmwmiddleeast-pieces-2.md": [
      "bmwmiddleeast: piece records, part 2 of 9",
      "Each piece was watched or looked at one by one...",
-     "b41e62370ca9a03e",
+     "309a8f275ab27044",
      "studies",
-     15558
+     15556
     ],
     "bmwmiddleeast-pieces-3.md": [
      "bmwmiddleeast: piece records, part 3 of 9",
@@ -1174,9 +1174,9 @@
     "bmwmiddleeast-pieces-4.md": [
      "bmwmiddleeast: piece records, part 4 of 9",
      "Each piece was watched or looked at one by one...",
-     "5240f9080ffd4266",
+     "f9e913a1d1bbd2ec",
      "studies",
-     12798
+     12788
     ],
     "bmwmiddleeast-pieces-5.md": [
      "bmwmiddleeast: piece records, part 5 of 9",
@@ -1188,30 +1188,30 @@
     "bmwmiddleeast-pieces-6.md": [
      "bmwmiddleeast: piece records, part 6 of 9",
      "Each piece was watched or looked at one by one...",
-     "e0ac5fedbb90bb1a",
+     "dd5cac8e5b5f69c7",
      "studies",
-     13488
+     13534
     ],
     "bmwmiddleeast-pieces-7.md": [
      "bmwmiddleeast: piece records, part 7 of 9",
      "Each piece was watched or looked at one by one...",
-     "72b7322f86d8cb91",
+     "2ce181b0d63b3d1d",
      "studies",
-     15015
+     15039
     ],
     "bmwmiddleeast-pieces-8.md": [
      "bmwmiddleeast: piece records, part 8 of 9",
      "Each piece was watched or looked at one by one...",
-     "39484b004f385d4b",
+     "dbbe4137f6270c0e",
      "studies",
-     13256
+     13346
     ],
     "bmwmiddleeast-pieces-9.md": [
      "bmwmiddleeast: piece records, part 9 of 9",
      "Each piece was watched or looked at one by one...",
-     "a446ba629f911abc",
+     "2d2e695a5bacf90c",
      "studies",
-     7618
+     7609
     ],
     "bmwmiddleeast.md": [
      "Benchmark: bmwmiddleeast",
@@ -1281,16 +1281,16 @@
     "costacoffeeuae-pieces-2.md": [
      "Pieces: costacoffeeuae (part 2 of 8)",
      "One record per pulled piece, from a Gemini view...",
-     "11be324dc01de651",
+     "bc5a9dfa8005902e",
      "studies",
-     15884
+     15927
     ],
     "costacoffeeuae-pieces-3.md": [
      "Pieces: costacoffeeuae (part 3 of 8)",
      "One record per pulled piece, from a Gemini view...",
-     "3043281a1817e5e0",
+     "ce69cf494df948b2",
      "studies",
-     14883
+     14896
     ],
     "costacoffeeuae-pieces-4.md": [
      "Pieces: costacoffeeuae (part 4 of 8)",
@@ -1302,9 +1302,9 @@
     "costacoffeeuae-pieces-5.md": [
      "Pieces: costacoffeeuae (part 5 of 8)",
      "One record per pulled piece, from a Gemini view...",
-     "8a2692e9cd4d524d",
+     "eac786591554da08",
      "studies",
-     13155
+     13268
     ],
     "costacoffeeuae-pieces-6.md": [
      "Pieces: costacoffeeuae (part 6 of 8)",
@@ -1449,9 +1449,9 @@
     "digitaldunes.ae-pieces-2.md": [
      "Pieces: digitaldunes.ae (part 2 of 8)",
      "One record per pulled piece, from a Gemini view...",
-     "dabe53920992727e",
+     "86df91c2aa3e946a",
      "studies",
-     15461
+     15442
     ],
     "digitaldunes.ae-pieces-3.md": [
      "Pieces: digitaldunes.ae (part 3 of 8)",
@@ -1491,9 +1491,9 @@
     "digitaldunes.ae-pieces-8.md": [
      "Pieces: digitaldunes.ae (part 8 of 8)",
      "One record per pulled piece, from a Gemini view...",
-     "e62c1fc42af7a175",
+     "a8c06e69dea568e9",
      "studies",
-     7803
+     7784
     ],
     "digitaldunes.ae-pieces.md": [
      "Pieces: digitaldunes.ae (part 1 of 8)",
@@ -2275,9 +2275,9 @@
      "finish-sync.md": [
       "Finishing tools from the maker: Sync (lip-sync)...",
       "Read on 2026-12-11 from the maker's own docs, `...",
-      "35cdaba9fd813551",
+      "ee57999e551b2639",
       "studies",
-      8935
+      8927
      ],
      "finish-upscale.md": [
       "Finishing tools: upscale and frame rate on fal....",
@@ -4294,16 +4294,16 @@
        "DeKeX6fo77j.md": [
         "Gemini answer: DeKeX6fo77j",
         "Piece: https://www.instagram.com/reel/DeKeX6fo77j/",
-        "24f6d409cb22e9ae",
+        "4fca8a5b552175f6",
         "studies",
-        4749
+        4849
        ],
        "DeRyQOZotdE.md": [
         "Gemini answer: DeRyQOZotdE",
         "Piece: https://www.instagram.com/reel/DeRyQOZotdE/",
-        "ca185a669425b555",
+        "33a5bbbee8c0c848",
         "studies",
-        3831
+        3931
        ],
        "Dej1pR1I9je.md": [
         "Gemini answer: Dej1pR1I9je",
@@ -4315,9 +4315,9 @@
        "Derid2iIq0-.md": [
         "Gemini answer: Derid2iIq0-",
         "Piece: https://www.instagram.com/reel/Derid2iIq0-/",
-        "fe44cf71646b5cec",
+        "3f0d39e3c0dc04a4",
         "studies",
-        5774
+        5874
        ],
        "DewrguRT0HG.md": [
         "Gemini answer: DewrguRT0HG",
@@ -4343,16 +4343,16 @@
        "DfAJDP_IQhQ.md": [
         "Gemini answer: DfAJDP_IQhQ",
         "Piece: https://www.instagram.com/reel/DfAJDP_IQhQ/",
-        "5c4ab19a4b5a9577",
+        "594d59e78f403ff8",
         "studies",
-        3626
+        3726
        ],
        "DfFShafo-M3.md": [
         "Gemini answer: DfFShafo-M3",
         "Piece: https://www.instagram.com/reel/DfFShafo-M3/",
-        "a435b9bb53c8735f",
+        "f426b1390fb75144",
         "studies",
-        3666
+        3716
        ],
        "DfKbekeCNLK.md": [
         "Gemini answer: DfKbekeCNLK",
@@ -4427,9 +4427,9 @@
        "DgNYIkEIXRy.md": [
         "Gemini answer: DgNYIkEIXRy",
         "Piece: https://www.instagram.com/reel/DgNYIkEIXRy/",
-        "02c26ea50b517161",
+        "8791783bf7e2cbfa",
         "studies",
-        3272
+        3263
        ],
        "DgVGqd_IPDO.md": [
         "Gemini answer: DgVGqd_IPDO",
@@ -4441,9 +4441,9 @@
        "DgaQdK3SN_T.md": [
         "Gemini answer: DgaQdK3SN_T",
         "Piece: https://www.instagram.com/reel/DgaQdK3SN_T/",
-        "38c85c1b19afacc0",
+        "d117e32f94dae331",
         "studies",
-        4833
+        4883
        ],
        "Dgc0SzBIlt0.md": [
         "Gemini answer: Dgc0SzBIlt0",
@@ -4455,9 +4455,9 @@
        "DgfbEaYs0Su.md": [
         "Gemini answer: DgfbEaYs0Su",
         "Piece: https://www.instagram.com/reel/DgfbEaYs0Su/",
-        "685d74c066059616",
+        "93bd4e445d197a30",
         "studies",
-        4260
+        4310
        ],
        "Dgh_8jPsfZD.md": [
         "Gemini answer: Dgh_8jPsfZD",
@@ -4476,9 +4476,9 @@
        "DgxbEXEiBiX.md": [
         "Gemini answer: DgxbEXEiBiX",
         "Piece: https://www.instagram.com/p/DgxbEXEiBiX/",
-        "90a716b78d0f347d",
+        "c9d71c0a0625b2ec",
         "studies",
-        2369
+        2419
        ]
       },
       "pending.md": [
@@ -4515,30 +4515,30 @@
        "Dd_mF2ogJFd.md": [
         "bmwmiddleeast Dd_mF2ogJFd: Gemini answer, unedited",
         "Model gemini-4-hydrogen, low media resolution,...",
-        "abfffd25fbeb9432",
+        "3ebadc440840d52b",
         "studies",
-        4133
+        4217
        ],
        "Ddi5UJWE5ki.md": [
         "bmwmiddleeast Ddi5UJWE5ki: Gemini answer, unedited",
         "Model gemini-4-hydrogen, low media resolution,...",
-        "964f917c59800ede",
+        "cc137e90347e716f",
         "studies",
-        4016
+        4009
        ],
        "DdoXlrjFGNI.md": [
         "bmwmiddleeast DdoXlrjFGNI: Gemini answer, unedited",
         "Model gemini-4-hydrogen, low media resolution,...",
-        "8e75d8cb4eb083d7",
+        "3306b81f718aa3dc",
         "studies",
-        2990
+        2988
        ],
        "Ddyxi-Hjqyy.md": [
         "bmwmiddleeast Ddyxi-Hjqyy: Gemini answer, unedited",
         "Model gemini-4-hydrogen, low media resolution,...",
-        "2d55c62529134c68",
+        "8b313fe147b24f16",
         "studies",
-        2535
+        2533
        ],
        "De1nWUxGvsF.md": [
         "bmwmiddleeast De1nWUxGvsF: Gemini answer, unedited",
@@ -4549,10 +4549,10 @@
        ],
        "De9VvGvCHUG.md": [
         "bmwmiddleeast De9VvGvCHUG: Gemini answer, unedited",
-        "Model gemini-4-hydrogen, low media resolution,...",
-        "c0765b5cdf7e1480",
+        "part of the video may not have been seen.",
+        "3fc7b2c081b0e5c5",
         "studies",
-        3865
+        3988
        ],
        "DeG_-7SDGmd.md": [
         "bmwmiddleeast DeG_-7SDGmd: Gemini answer, unedited",
@@ -4585,14 +4585,14 @@
        "DejqXlQiohK.md": [
         "bmwmiddleeast DejqXlQiohK: Gemini answer, unedited",
         "Model gemini-4-hydrogen, low media resolution,...",
-        "b21245b661b09529",
+        "18f882c09fce684c",
         "studies",
-        3304
+        3320
        ],
        "DerXmaVD-Pf.md": [
         "bmwmiddleeast DerXmaVD-Pf: Gemini answer, unedited",
         "Model gemini-4-hydrogen, low media resolution,...",
-        "e21e26484d1c672e",
+        "364a6c76c32f169b",
         "studies",
         2838
        ],
@@ -4620,9 +4620,9 @@
        "DfABekLj-_W.md": [
         "bmwmiddleeast DfABekLj-_W: Gemini answer, unedited",
         "Model gemini-4-hydrogen, low media resolution,...",
-        "89de06fdbae58723",
+        "589a9284e0920d96",
         "studies",
-        3744
+        3783
        ],
        "DfIZCT9pif1.md": [
         "bmwmiddleeast DfIZCT9pif1: Gemini answer, unedited",
@@ -4676,9 +4676,9 @@
        "DfpEZxshqzM.md": [
         "bmwmiddleeast DfpEZxshqzM: Gemini answer, unedited",
         "Model gemini-4-hydrogen, low media resolution,...",
-        "3cfac03a1fbe6695",
+        "789b23cc2b4510d5",
         "studies",
-        2802
+        2798
        ],
        "DfrhwZLk_Pd.md": [
         "bmwmiddleeast DfrhwZLk_Pd: Gemini answer, unedited",
@@ -4689,10 +4689,10 @@
        ],
        "DfryrahDTcb.md": [
         "bmwmiddleeast DfryrahDTcb: Gemini answer, unedited",
-        "Model gemini-4-hydrogen, low media resolution,...",
-        "3a59035dca81f0ba",
+        "9-second video, and which was sent is not recor...",
+        "7b9abd816b9a07ce",
         "studies",
-        3124
+        3252
        ],
        "DfuUSFgEn4I.md": [
         "bmwmiddleeast DfuUSFgEn4I: Gemini answer, unedited",
@@ -4718,14 +4718,14 @@
        "DgH9WvqFu1R.md": [
         "bmwmiddleeast DgH9WvqFu1R: Gemini answer, unedited",
         "Model gemini-4-hydrogen, low media resolution,...",
-        "76669dc5de1b83e3",
+        "4d413bd64fef17c3",
         "studies",
-        2597
+        2595
        ],
        "DgKpBYDBd2_.md": [
         "bmwmiddleeast DgKpBYDBd2_: Gemini answer, unedited",
         "Model gemini-4-hydrogen, low media resolution,...",
-        "f1199b29ac453926",
+        "578531bb0749e8db",
         "studies",
         4629
        ],
@@ -4787,11 +4787,11 @@
        ]
       },
       "pending.md": [
-       "bmwmiddleeast: pieces not yet viewed",
-       "Retry when Gemini calls succeed again; large fi...",
-       "fef5ac3e1a0495fa",
+       "bmwmiddleeast: pending",
+       "None. Every pulled piece was viewed.",
+       "c68e4fc5fd1a15c1",
        "studies",
-       107
+       63
       ]
      },
      "costacoffeeuae": {
@@ -4848,16 +4848,16 @@
        "Df7dhFPIJPf.md": [
         "Df7dhFPIJPf (v2)",
         "Model gemini-4-hydrogen via the Interactions AP...",
-        "87ea8f7b57ea6c67",
+        "11ca04350c5a0292",
         "studies",
-        3827
+        3880
        ],
        "DfFEBFWD5Hp.md": [
         "DfFEBFWD5Hp (v2)",
         "Model gemini-4-hydrogen via the Interactions AP...",
-        "e9b5de645c5e4829",
+        "963bfbf434aeef21",
         "studies",
-        2378
+        2428
        ],
        "DfKAD0wlzf4.md": [
         "DfKAD0wlzf4 (v2)",
@@ -4932,16 +4932,16 @@
        "Dfgoz49Ep8e.md": [
         "Dfgoz49Ep8e (v2)",
         "Model gemini-4-hydrogen via the Interactions AP...",
-        "846ad23e58bbdd7f",
+        "ae01276d6562f31a",
         "studies",
-        2022
+        2072
        ],
        "Dfmwkimowby.md": [
         "Dfmwkimowby (v2)",
         "Model gemini-4-hydrogen via the Interactions AP...",
-        "78f04a7736326176",
+        "acaa17c9e7545c77",
         "studies",
-        3577
+        3730
        ],
        "DfpAY6Hl7I5-v1.md": [
         "DfpAY6Hl7I5 (v1)",
@@ -4995,9 +4995,9 @@
        "DfuKEEGjvqv.md": [
         "DfuKEEGjvqv (v2)",
         "Model gemini-4-hydrogen via the Interactions AP...",
-        "7ded185d042f7b95",
+        "f71ca920d4a09f6c",
         "studies",
-        2585
+        2635
        ],
        "DfwMb1jGPS8.md": [
         "DfwMb1jGPS8 (v2)",
@@ -5030,9 +5030,9 @@
        "DgKlp8jF4el-v1.md": [
         "DgKlp8jF4el (v1)",
         "Model gemini-4-hydrogen via the Interactions AP...",
-        "5633c0c1f5c306f1",
+        "9a78da5137780d13",
         "studies",
-        1102
+        1156
        ],
        "DgKlp8jF4el.md": [
         "DgKlp8jF4el (v2)",
@@ -5044,16 +5044,16 @@
        "DgNUrAdTmFT.md": [
         "DgNUrAdTmFT (v2)",
         "Model gemini-4-hydrogen via the Interactions AP...",
-        "38e594c21a14689d",
+        "51bd4be3e2d40df3",
         "studies",
-        3092
+        3148
        ],
        "DgP_mj6IMcG.md": [
         "DgP_mj6IMcG (v2)",
         "Model gemini-4-hydrogen via the Interactions AP...",
-        "a9ee9ab84f51af90",
+        "40224b538c52d366",
         "studies",
-        4687
+        4780
        ],
        "DgSkMStoqx4.md": [
         "DgSkMStoqx4 (v2)",
@@ -5086,16 +5086,16 @@
        "DgZzq8pkbf9-v1.md": [
         "DgZzq8pkbf9 (v1)",
         "Model gemini-4-hydrogen via the Interactions AP...",
-        "51feb7ca12d6948b",
+        "ec822f479f993232",
         "studies",
-        1126
+        1180
        ],
        "DgZzq8pkbf9.md": [
         "DgZzq8pkbf9 (v2)",
         "Model gemini-4-hydrogen via the Interactions AP...",
-        "0c60532369786722",
+        "03bc6b276698851b",
         "studies",
-        2123
+        2173
        ],
        "DgfIheApwn--v1.md": [
         "DgfIheApwn- (v1)",
@@ -5229,10 +5229,10 @@
        ],
        "Df9u--bDSgm.md": [
         "Df9u--bDSgm (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "d2db8efe1dcc5724",
+        "so the rest were likely never seen.",
+        "e165a86f70077d55",
         "studies",
-        2478
+        2594
        ],
        "DfRx7QvDNSq.md": [
         "DfRx7QvDNSq (second pass, full record)",
@@ -5265,9 +5265,9 @@
        "DfhPtHXksia.md": [
         "DfhPtHXksia (second pass, full record)",
         "Gemini answer, unedited, field by field.",
-        "f559264f34f4f27a",
+        "c8e3274f1df843cc",
         "studies",
-        2387
+        2441
        ],
        "Dfmequql_6G-v1.md": [
         "Dfmequql_6G (first pass, image)",
@@ -5419,9 +5419,9 @@
        "DgfcI6JKqTm.md": [
         "DgfcI6JKqTm (second pass, full record)",
         "Gemini answer, unedited, field by field.",
-        "e2d05f8a7f543745",
+        "6e5f09fb1634fddb",
         "studies",
-        2623
+        2673
        ],
        "DghrN99IE4k.md": [
         "DghrN99IE4k (second pass, full record)",
@@ -5433,9 +5433,9 @@
        "DgkB9S8R84I.md": [
         "DgkB9S8R84I (second pass, full record)",
         "Gemini answer, unedited, field by field.",
-        "f83a9b12be92ca29",
+        "870bb231ed487379",
         "studies",
-        1756
+        1810
        ],
        "DgnS-3GhKqg.md": [
         "DgnS-3GhKqg (second pass, full record)",
@@ -5496,9 +5496,9 @@
        "DgsKp0tqmTt.md": [
         "DgsKp0tqmTt (second pass, full record)",
         "Gemini answer, unedited, field by field.",
-        "7562ae7bfafb2c21",
+        "7458b4a4c0ce8bc1",
         "studies",
-        2793
+        2843
        ],
        "DgxU2eLBW0F-v1.md": [
         "DgxU2eLBW0F (first pass, video)",
@@ -5535,23 +5535,23 @@
        "Dc_KNu2IXaX.md": [
         "Dc_KNu2IXaX (second pass, full record)",
         "Gemini answer, unedited, field by field.",
-        "9471fe24eb0993ce",
+        "f0427af2ea41eb8d",
         "studies",
-        4370
+        4474
        ],
        "Dcv8T9HojkV.md": [
         "Dcv8T9HojkV (second pass, full record)",
         "Gemini answer, unedited, field by field.",
-        "c8f839dcdc29e9f1",
+        "6a9de3879b7edb2d",
         "studies",
-        2542
+        2592
        ],
        "Dcx3ShGo-ze.md": [
         "Dcx3ShGo-ze (second pass, full record)",
         "Gemini answer, unedited, field by field.",
-        "26aa077fb37634d7",
+        "507e993432a39e0b",
         "studies",
-        2888
+        2938
        ],
        "DdQxkizohrO.md": [
         "DdQxkizohrO (second pass, full record)",
@@ -5675,9 +5675,9 @@
        "Df_92krgsHk.md": [
         "Df_92krgsHk (second pass, full record)",
         "Gemini answer, unedited, field by field.",
-        "d1b3aad5c0510735",
+        "62c21a109a505449",
         "studies",
-        2381
+        2435
        ],
        "DfmlXhPFOvI.md": [
         "DfmlXhPFOvI (second pass, full record)",
@@ -5710,9 +5710,9 @@
        "DfzF5hoAp2g.md": [
         "DfzF5hoAp2g (second pass, full record)",
         "Gemini answer, unedited, field by field.",
-        "549727d6cf01ea6d",
+        "60deb7447cf7db07",
         "studies",
-        2186
+        2240
        ],
        "DgFK6HrgdXZ-v1.md": [
         "DgFK6HrgdXZ (first pass, video)",
@@ -5724,9 +5724,9 @@
        "DgFK6HrgdXZ.md": [
         "DgFK6HrgdXZ (second pass, full record)",
         "Gemini answer, unedited, field by field.",
-        "d1112bb9e227d207",
+        "1d921bf5efe4598b",
         "studies",
-        2203
+        2257
        ],
        "DgHwx55lwJ-.md": [
         "DgHwx55lwJ- (second pass, full record)",
@@ -5738,9 +5738,9 @@
        "DgKUd9NF4Xz.md": [
         "DgKUd9NF4Xz (second pass, full record)",
         "Gemini answer, unedited, field by field.",
-        "6bd42796efb1c9d6",
+        "ff33916abd79082e",
         "studies",
-        1810
+        1864
        ],
        "DgNEpWvCFbT.md": [
         "DgNEpWvCFbT (second pass, full record)",
@@ -5780,9 +5780,9 @@
        "Dge-hDyiGxK.md": [
         "Dge-hDyiGxK (second pass, full record)",
         "Gemini answer, unedited, field by field.",
-        "11eb27f46e00974a",
+        "b15a2ab0514135c5",
         "studies",
-        2228
+        2278
        ],
        "DghfeqJCNvO-v1.md": [
         "DghfeqJCNvO (first pass, image)",
@@ -5793,10 +5793,10 @@
        ],
        "DghfeqJCNvO.md": [
         "DghfeqJCNvO (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "f1b7e96e5b7a1892",
+        "so the rest were likely never seen.",
+        "4d9918faeb60fbc5",
         "studies",
-        2685
+        2851
        ],
        "DghyttWIGgV-v1.md": [
         "DghyttWIGgV (first pass, video)",
@@ -5808,9 +5808,9 @@
        "DghyttWIGgV.md": [
         "DghyttWIGgV (second pass, full record)",
         "Gemini answer, unedited, field by field.",
-        "286b77884e36456c",
+        "5bf2629cc9f6556f",
         "studies",
-        3032
+        3082
        ],
        "Dgkw2jbCOqr-v1.md": [
         "Dgkw2jbCOqr (first pass, image)",
@@ -5821,10 +5821,10 @@
        ],
        "Dgkw2jbCOqr.md": [
         "Dgkw2jbCOqr (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "81bc4989d6336e2c",
+        "so the rest were likely never seen.",
+        "558d1c97d5d06a66",
         "studies",
-        2517
+        2683
        ],
        "DgmpodYiOOg-v1.md": [
         "DgmpodYiOOg (first pass, image)",
@@ -5835,10 +5835,10 @@
        ],
        "DgmpodYiOOg.md": [
         "DgmpodYiOOg (second pass, full record)",
-        "Gemini answer, unedited, field by field.",
-        "80e3166b9dbfec24",
+        "so the rest were likely never seen.",
+        "6e35cbc044f6932b",
         "studies",
-        2062
+        2178
        ],
        "DgpPW5xoQra-v1.md": [
         "DgpPW5xoQra (first pass, image)",
@@ -5952,16 +5952,16 @@
        "DPhBmfWD4Xx-v1.md": [
         "DPhBmfWD4Xx (v1)",
         "Model gemini-4-hydrogen via the Interactions AP...",
-        "e37f729d6b63f2cf",
+        "fa8a744402620258",
         "studies",
-        1753
+        1734
        ],
        "DPhBmfWD4Xx.md": [
         "DPhBmfWD4Xx (v2)",
         "Model gemini-4-hydrogen via the Interactions AP...",
-        "5b069d0259794a08",
+        "1e86e2731b2becb9",
         "studies",
-        3328
+        3309
        ],
        "DQJ3Yk9jzqO.md": [
         "DQJ3Yk9jzqO (v2)",
@@ -6001,9 +6001,9 @@
        "DVOh1zKD_A9.md": [
         "DVOh1zKD_A9 (v2)",
         "Model gemini-4-hydrogen via the Interactions AP...",
-        "cdc7f1e1f060aaa0",
+        "5731a4bf1e95d929",
         "studies",
-        3294
+        3344
        ],
        "DVdQ8-yD1rV.md": [
         "DVdQ8-yD1rV (v2)",
@@ -6014,10 +6014,10 @@
        ],
        "DVtYGBvD0_l-v1.md": [
         "DVtYGBvD0_l (v1)",
-        "Model gemini-4-hydrogen via the Interactions AP...",
-        "dab8dc8d75d57eb0",
+        "so the rest were likely never seen.",
+        "179bf0f133ea8b38",
         "studies",
-        1217
+        1332
        ],
        "DVtYGBvD0_l.md": [
         "DVtYGBvD0_l (v2)",
@@ -6056,10 +6056,10 @@
        ],
        "DZcGECzDwMD-v1.md": [
         "DZcGECzDwMD (v1)",
-        "Model gemini-4-hydrogen via the Interactions AP...",
-        "4f3a684c3ef6cced",
+        "so the rest were likely never seen.",
+        "7b60acab4211ddaf",
         "studies",
-        1354
+        1469
        ],
        "DZcGECzDwMD.md": [
         "DZcGECzDwMD (v2)",
@@ -6070,10 +6070,10 @@
        ],
        "DZxE2hYj0hL-v1.md": [
         "DZxE2hYj0hL (v1)",
-        "Model gemini-4-hydrogen via the Interactions AP...",
-        "18a531f49cba64bf",
+        "so the rest were likely never seen.",
+        "58299f36d4fcd2c7",
         "studies",
-        1123
+        1272
        ],
        "DZxE2hYj0hL.md": [
         "DZxE2hYj0hL (v2)",
@@ -6148,9 +6148,9 @@
        "DbtG6Vtj0Zt.md": [
         "DbtG6Vtj0Zt (v2)",
         "Model gemini-4-hydrogen via the Interactions AP...",
-        "076aaa6bf722c208",
+        "21c754b9b18481ba",
         "studies",
-        2845
+        2895
        ],
        "Dbz8_EgMOTq.md": [
         "Dbz8_EgMOTq (v2)",
@@ -6162,9 +6162,9 @@
        "DcMBfczPt_D.md": [
         "DcMBfczPt_D (v2)",
         "Model gemini-4-hydrogen via the Interactions AP...",
-        "a5f81084e0a1336b",
+        "e2fbb83b2176c4e2",
         "studies",
-        3266
+        3247
        ],
        "Dd9OQnjSzBE-v1.md": [
         "Dd9OQnjSzBE (v1)",
@@ -6238,10 +6238,10 @@
        ],
        "Dere0e0D6Y4-v1.md": [
         "Dere0e0D6Y4 (v1)",
-        "Model gemini-4-hydrogen via the Interactions AP...",
-        "b9d499ddf8fbde49",
+        "so the rest were likely never seen.",
+        "fa1027c582022a34",
         "studies",
-        1419
+        1534
        ],
        "Dere0e0D6Y4.md": [
         "Dere0e0D6Y4 (v2)",
@@ -6299,9 +6299,9 @@
        "Dctrk0Uohrs.md": [
         "dopaminetravels Dctrk0Uohrs: Gemini answer, une...",
         "Model gemini-4-hydrogen, low media resolution,...",
-        "8b165c1ae53135b5",
+        "dafd5d8c7b1f8621",
         "studies",
-        3498
+        3546
        ],
        "Dd3WY6zIt0G.md": [
         "dopaminetravels Dd3WY6zIt0G: Gemini answer, une...",
@@ -6418,9 +6418,9 @@
        "DfsFW0fovxX.md": [
         "dopaminetravels DfsFW0fovxX: Gemini answer, une...",
         "Model gemini-4-hydrogen, low media resolution,...",
-        "8c77447ee4704335",
+        "1b0aa403162fa14c",
         "studies",
-        3714
+        3762
        ],
        "DfyzIisyMLn.md": [
         "dopaminetravels DfyzIisyMLn: Gemini answer, une...",
@@ -6453,9 +6453,9 @@
        "DgNZBIAiDNG.md": [
         "dopaminetravels DgNZBIAiDNG: Gemini answer, une...",
         "Model gemini-4-hydrogen, low media resolution,...",
-        "9cd9284f9415e668",
+        "467c5dc21687aee2",
         "studies",
-        2375
+        2423
        ],
        "DgQOtGxI3xX.md": [
         "dopaminetravels DgQOtGxI3xX: Gemini answer, une...",
@@ -26949,9 +26949,9 @@
     "SKILL.md": [
      "Graphic Designer ## Role in brief You design ev...",
      "ships and report to the Creative Director (`cre...",
-     "dacb7f6e5edfdb0f",
+     "8436414dcbb5dc88",
      "craft",
-     15637
+     15640
     ],
     "checklists": {
      "pre-handoff.md": [
@@ -27614,30 +27614,30 @@
       "tools-figma-depth.md": [
        "Figma depth: variables, auto layout, components...",
        "Verified: 2026-12-13",
-       "b3bd192dcf5527dc",
+       "5d123fd8ec89bec8",
        "studies",
-       4285
+       4331
       ],
       "tools-fontforge.md": [
        "FontForge: custom lettering, font repair and br...",
        "Verified: 2026-12-13",
-       "781d887477f185d8",
+       "d171ad229b21ce00",
        "studies",
-       4165
+       4180
       ],
       "tools-inkscape.md": [
        "Inkscape: vector work without Adobe Illustrator",
        "Verified: 2026-12-13",
-       "4f2ff557013e12c6",
+       "2b4369da9b2661dd",
        "studies",
-       4298
+       4423
       ],
       "tools-krita-gimp.md": [
        "Krita and GIMP: image editing and painting with...",
        "Verified: 2026-12-13",
-       "cf3c2d171df46e7b",
+       "74cf1539badf162c",
        "studies",
-       4103
+       4170
       ],
       "tools-scribus.md": [
        "Scribus: page layout and press PDFs without InD...",
@@ -27651,9 +27651,9 @@
       "design-ethics.md": [
        "Design ethics: dark patterns, honesty and repre...",
        "Verified: 2026-12-14 (u.ae consumer protection...",
-       "b7fa4044687d4428",
+       "7732fbfbff3157c8",
        "studies",
-       4074
+       4071
       ],
       "index.md": [
        "Environmental, print and colour depth index (un...",
@@ -27665,16 +27665,16 @@
       "lettering-method.md": [
        "Custom lettering method",
        "Verified: 2026-12-14 (Wikipedia on Arabic calli...",
-       "06271fa41b16fb25",
+       "c8118683ca5bb4d8",
        "studies",
-       4256
+       4257
       ],
       "marsa-pack-proof-and-lettering.md": [
        "Example: Marsa Honey, pack proof and lettering...",
        "Verified: 2026-12-14 (P3 rules in [wide gamut](...",
-       "8dd1b29de2a0d655",
+       "ae5bf3e289afe3d0",
        "studies",
-       2564
+       2595
       ],
       "print-and-site-to-handoff.md": [
        "Environmental and print work, brief to hand-in",
@@ -27686,9 +27686,9 @@
       "print-vendor-and-proofs.md": [
        "Print vendor briefs and proofing",
        "Verified: 2026-12-14 (ECI, Fogra, Ghent Workgro...",
-       "4fac421fe16118da",
+       "3a46435f674753f4",
        "studies",
-       4369
+       4406
       ],
       "seasonal-visual-codes.md": [
        "Seasonal and occasion visual codes",
@@ -27700,23 +27700,23 @@
       "stand-design.md": [
        "Exhibition stand design",
        "Verified: 2026-12-14 (visitor-flow and symbol p...",
-       "abc322db020ebff7",
+       "90ab3a1acba2712f",
        "studies",
-       4211
+       4240
       ],
       "waha-clinic-wayfinding.md": [
        "Example: Al Waha Clinic, wayfinding and Ramadan...",
        "Verified: 2026-12-14 (government holiday pages...",
-       "29f1f98d104290ba",
+       "3d0435bf06b1fb87",
        "studies",
-       2364
+       2394
       ],
       "wayfinding.md": [
        "Wayfinding systems",
        "Verified: 2026-12-14 (Wikipedia pages on wayfin...",
-       "0b1fd7d117253fbd",
+       "6554fb60458a8b69",
        "studies",
-       4964
+       5004
       ],
       "wide-gamut.md": [
        "Wide gamut, HDR and contrast",
@@ -27737,16 +27737,16 @@
       "brand-guidelines-authoring.md": [
        "Brand guidelines: writing the pages the designe...",
        "Verified: 2026-12-14 (the pack's logo, colour,...",
-       "675f5831422b7a2c",
+       "9428ab2e38e24ef0",
        "studies",
-       3589
+       3617
       ],
       "brief-to-handin.md": [
        "Playbook: from an open brief to a hand-in with...",
        "Verified: 2026-12-14 (composes this unit's files).",
-       "4444c1d3efae6bc6",
+       "7e7cb4ea5dfd0102",
        "studies",
-       3344
+       3419
       ],
       "choosing-format-medium-finish.md": [
        "Choosing the format, medium and finish for a piece",
@@ -27758,9 +27758,9 @@
       "choosing-image-source.md": [
        "Choosing the image source: photo, illustration,...",
        "Verified: 2026-12-14 (the pack's own files and...",
-       "43937fab1f4d01db",
+       "4200380038f745af",
        "studies",
-       3545
+       3627
       ],
       "composition-and-proportion.md": [
        "Composition: grouping, balance and proportion",
@@ -27786,16 +27786,16 @@
       "uae-print-and-sign-market.md": [
        "The UAE print and sign market, from the designe...",
        "Verified: 2026-12-14 (Dubai Municipality news p...",
-       "22626e3c24e1111b",
+       "e195aca0ca0b8618",
        "studies",
-       4359
+       4396
       ],
       "variable-fonts.md": [
        "Variable fonts: using and designing them",
        "Verified: 2026-12-14 (MDN and Google Fonts page...",
-       "071bec0ca2e17dfa",
+       "60136db842111a4d",
        "studies",
-       3563
+       3594
       ]
      }
     },
@@ -27803,9 +27803,9 @@
      "ai-images.md": [
       "Playbook: AI image generation and retouching",
       "Verified: 2026-12-14 (platform label pages re-r...",
-      "7ecdc3615b6f5fc3",
+      "5749ca993f117a9d",
       "craft",
-      6754
+      6833
      ],
      "art-direction-and-junior-review.md": [
       "Playbook: art direction and review of junior work",
@@ -27824,7 +27824,7 @@
      "banners.md": [
       "Playbook: display banner set, static and animated",
       "Verified: 2026-12-14 (IAB caps read from the PD...",
-      "eedc32e66b0e5ad2",
+      "03521a8efba284ed",
       "craft",
       4502
      ],
@@ -27859,16 +27859,16 @@
      "flows-and-wireframes.md": [
       "Playbook: from requirement to flow, wireframe a...",
       "Verified: 2026-12-10",
-      "f7ff83238895953d",
+      "4fb20eef779b1ae0",
       "craft",
-      6451
+      6467
      ],
      "image-prompts-before-the-quote.md": [
-      "Playbook: the final image prompts, before the q...",
+      "Playbook: the final image prompts, after paymen...",
       "Verified: 2026-12-14",
-      "c6402a1db548d769",
+      "2fc15e33f8368a7b",
       "craft",
-      3223
+      3076
      ],
      "incident-response.md": [
       "Playbook: a fault on live or queued assets",
@@ -27880,9 +27880,9 @@
      "logo-identity.md": [
       "Playbook: logo and identity execution",
       "Verified: 2026-12-14",
-      "d7affa9f5cc5eb52",
+      "324c487c6b4ddeb1",
       "craft",
-      6867
+      6938
      ],
      "paid-ads.md": [
       "Playbook: paid ad creative and a variation set",
@@ -27901,44 +27901,44 @@
      "plan-a-media-piece.md": [
       "Playbook: review a media plan for a still piece",
       "Verified: 2026-12-11",
-      "737d2846f1fcf329",
+      "f6799b6b2c557a77",
       "craft",
-      1661
+      1703
      ],
      "prepare-print-files.md": [
       "Playbook: prepare print files",
       "Verified: 2026-12-14 (printer's spec wins; prof...",
-      "c55418f02da79982",
+      "570e969109f57961",
       "craft",
-      7674
+      7732
      ],
      "present-and-defend-design.md": [
       "Playbook: present a design and defend it by bri...",
       "Verified: 2026-12-10",
-      "04a408945364b39d",
+      "f554d7ac5b25293a",
       "craft",
-      7239
+      7172
      ],
      "press-and-screen-on-site.md": [
       "Playbook: directing a press check and an on-sit...",
       "Verified: 2026-12-10",
-      "9e07b46f5b8e8bd6",
+      "ec414a1421602992",
       "craft",
-      8313
+      8349
      ],
      "release-unsigned-work.md": [
       "Playbook: release unsigned work",
       "Verified: 2026-12-14",
-      "f6ad2a0a0d92a2c1",
+      "eb4da06cad6c75f4",
       "craft",
-      7307
+      7310
      ],
      "scope-and-estimate-design.md": [
       "Playbook: scope, estimate and phase design work",
       "Verified: 2026-12-10",
-      "a7dfbd94073a5b0a",
+      "f91f773b63572ab4",
       "craft",
-      10751
+      10780
      ],
      "self-check.md": [
       "Playbook: self-check before submission",
@@ -27957,23 +27957,23 @@
      "small-printed-piece.md": [
       "Playbook: a small printed piece",
       "Verified: 2026-12-14",
-      "6359de900ef98d56",
+      "a6c1026d327b2011",
       "craft",
-      5875
+      5890
      ],
      "social-carousel.md": [
       "Playbook: social post and carousel",
       "Verified: 2026-12-14 (Instagram photo size [S18...",
-      "87907e7c2d182b4d",
+      "83c5a73df769511c",
       "craft",
-      7764
+      7797
      ],
      "template-system.md": [
       "Playbook: brand template system",
       "Verified: 2026-12-14",
-      "4bd81b10e63b5997",
+      "c4ce81e36076c1aa",
       "craft",
-      4160
+      4197
      ],
      "usability-check.md": [
       "Playbook: usability check of your own design",
@@ -27992,17 +27992,17 @@
      "web-visuals.md": [
       "Playbook: landing page and web visuals",
       "Verified: 2026-12-14 (LCP 2.5 s read on web.dev...",
-      "fd45f8082cca5ce5",
+      "18ecd7ba47624a72",
       "craft",
-      3598
+      3614
      ]
     },
     "sources.md": [
      "Sources",
      "Every source used in this pack. Tags in the pac...",
-     "b59c356aadf835be",
+     "c96ab6f1f0c191a9",
      "studies",
-     66761
+     66240
     ],
     "templates": {
      "assessment-design.md": [
@@ -28030,9 +28030,9 @@
     "tools.md": [
      "Tools",
      "Verified: 2026-12-06",
-     "e645f8221d889e14",
+     "825667cac2e5c74e",
      "craft",
-     14520
+     14569
     ],
     "uae.md": [
      "The UAE angle for design",
@@ -28046,17 +28046,17 @@
     "SKILL.md": [
      "Gulf Arabic Reader",
      "Emirati\", \"add a spelling change\": [Emirati...",
-     "d628fa9aad84f1c0",
+     "eea137a9679f01a5",
      "craft",
-     12056
+     12088
     ],
     "checklists": {
      "gulf-read-before-release.md": [
       "Gulf read before release",
       "The Gulf reader runs before release, and is not...",
-      "f35d01d86d03d9fb",
+      "67ea247023f5f6a8",
       "review-bar",
-      3716
+      3797
      ],
      "read-checklist.md": [
       "Checklist: before returning a read",
@@ -28077,16 +28077,16 @@
      "daleel-reel-read.md": [
       "Gulf read: Daleel summer reel",
       "An example for the fixture client Daleel Home C...",
-      "0393359c6b38c2b6",
+      "579cd180682a2772",
       "studies",
-      1997
+      2087
      ],
      "hayyak-double-charge-reply-read.md": [
       "Gulf read: Hayyak double-charge replies",
       "An example for the fixture client Hayyak Fitnes...",
-      "2e2482aabc40a947",
+      "c914e9f118c450ed",
       "studies",
-      4353
+      4388
      ],
      "rimal-caption-read.md": [
       "Gulf read: Rimal Ramadan caption",
@@ -28107,9 +28107,9 @@
      "attested-usage.md": [
       "The attested-usage check",
       "Verified: 2026-12-10",
-      "5d7a152aac005ed5",
+      "410ebd491ac23a16",
       "craft",
-      6274
+      6266
      ],
      "dialect-markers-by-country.md": [
       "Dialect markers (moved)",
@@ -28121,9 +28121,9 @@
      "emirati-markers.md": [
       "Emirati markers: what reads Emirati, and a word...",
       "Verified: 2026-12-13",
-      "7f458902dd1f043a",
+      "a60559ebe3315b4b",
       "craft",
-      9402
+      9401
      ],
      "humour-and-wordplay.md": [
       "Humour and wordplay: will it land?",
@@ -28149,9 +28149,9 @@
      "numerals-and-dates.md": [
       "Numerals and dates: how a figure reads to a Gul...",
       "Verified: 2026-12-10",
-      "57e4f92e7ed4d4cf",
+      "1ba10bae06ec61d9",
       "craft",
-      7821
+      7832
      ],
      "ramadan-and-eid-tone.md": [
       "Ramadan, Eid and national days: tone",
@@ -28163,7 +28163,7 @@
      "register-by-audience-and-channel.md": [
       "Audience and channel: which Arabic the reader e...",
       "Read first on every read. It fixes who the read...",
-      "8d8d94d713d32e01",
+      "6b3510e6401edcce",
       "craft",
       8142
      ],
@@ -28177,23 +28177,23 @@
      "sensitivities.md": [
       "Sensitivities: religion, royalty, the nation, c...",
       "Verified: 2026-12-14",
-      "3aeb33d18dfbc791",
+      "a96a79c295e80339",
       "craft",
-      11259
+      11255
      ],
      "website-culture-and-trust-cues.md": [
       "Culture and trust cues on a UAE business website",
       "Verified: 2026-12-16",
-      "b0cd632da7e6246b",
+      "f847c9e69de6b3ec",
       "craft",
-      8853
+      8960
      ],
      "words-that-shift-meaning.md": [
       "Words with a second reading for an Emirati reader",
       "Verified: 2026-12-11",
-      "2122787cae653fa8",
+      "24d86bd4e974e8ae",
       "craft",
-      8733
+      8726
      ]
     },
     "library": {
@@ -28201,9 +28201,9 @@
       "example-read-nakhla-eid-adha.md": [
        "Example: reading Nakhla Bakehouse's Eid al-Adha...",
        "Verified: 2026-12-13",
-       "940ede8cf734121a",
+       "f3b052337781d40c",
        "studies",
-       1796
+       1815
       ],
       "index.md": [
        "Culture and values: index (unit G11, gulf-reader)",
@@ -28224,23 +28224,23 @@
       "heritage-and-identity.md": [
        "Heritage, history, identity, sport, cars and th...",
        "Verified: 2026-12-13",
-       "68f03e5defb0e4a6",
+       "e938953ee1a60b74",
        "studies",
-       10049
+       10044
       ],
       "index.md": [
        "Sector readings and culture index (unit G4)",
        "Verified: 2026-12-13",
-       "e7edf50881571ed0",
+       "3a7f0da53197d778",
        "studies",
-       1621
+       1629
       ],
       "islamic-calendar-tone.md": [
        "Islamic calendar tone: Hajj, Arafah, Hijri New...",
        "Verified: 2026-12-13",
-       "c35a1627cfde45be",
+       "a45af65636cc9849",
        "studies",
-       9021
+       8994
       ],
       "read-a-sector-line.md": [
        "Read a sector line",
@@ -28252,16 +28252,16 @@
       "sector-and-culture-reads.md": [
        "Sector and culture reads: four invented clients",
        "Verified: 2026-12-13",
-       "79110a0976d4efde",
+       "e47c588e917fa22b",
        "studies",
-       4790
+       4832
       ],
       "sector-word-lists-1.md": [
        "Sector word lists 1: property, finance, health,...",
        "Verified: 2026-12-13",
-       "c203cc6f08c0d812",
+       "85adce23c51ade8f",
        "studies",
-       8624
+       8627
       ],
       "sector-word-lists-2.md": [
        "Sector word lists 2: retail, tourism, cars and...",
@@ -28273,9 +28273,9 @@
       "values-and-imagery.md": [
        "Values and imagery: family, children, dress, dr...",
        "Verified: 2026-12-13",
-       "0f2805f11977aa0b",
+       "c70fa6d69215ae66",
        "studies",
-       9648
+       9660
       ]
      },
      "l10": {
@@ -28289,16 +28289,16 @@
       "panel-and-split-verdicts.md": [
        "Panels, split verdicts, over-correction and the...",
        "Verified: 2026-12-14",
-       "e31f086abace7579",
+       "a2d988b3dc23f957",
        "studies",
-       4356
+       4427
       ],
       "read-a-voice-over.md": [
        "Read a voice-over, a video script and its subti...",
        "Verified: 2026-12-14",
-       "481516a6a1a563a4",
+       "d2b59df30355d129",
        "studies",
-       4880
+       4795
       ],
       "read-hashtags-and-handles.md": [
        "Read hashtags and handles",
@@ -28310,9 +28310,9 @@
       "slang-table.md": [
        "Slang, Arabizi, generations and the expiry rule",
        "Verified: 2026-12-14",
-       "57074751c7688c2e",
+       "fff519c446c8946b",
        "studies",
-       4133
+       4132
       ],
       "translated-and-light-fixes.md": [
        "Translated-sounding Arabic, and fixes that keep...",
@@ -28331,9 +28331,9 @@
       "worked-reads.md": [
        "Worked reads: three invented UAE clients",
        "Verified: 2026-12-14",
-       "d7e7f8bedb4151fd",
+       "8118e7cd35b38e96",
        "studies",
-       4320
+       4326
       ]
      }
     },
@@ -28341,16 +28341,16 @@
      "mark-findings-and-unsure.md": [
       "Mark findings and say unsure",
       "You are writing a finding, deciding a level, or...",
-      "99ae2cdcad2c12bf",
+      "9af5c998a9a64b1e",
       "craft",
-      5875
+      5848
      ],
      "read-a-business-website.md": [
       "Playbook: read the pages of a UAE business website",
       "Verified: 2026-12-16",
-      "580f07822f8e3cf1",
+      "6ab4086f5c34ec88",
       "craft",
-      8870
+      8890
      ],
      "read-a-crisis-reply-set.md": [
       "Read a crisis reply set",
@@ -28362,16 +28362,16 @@
      "read-a-piece.md": [
       "Read a piece",
       "Finished Arabic arrives for a read: a caption,...",
-      "cdbd237f0a0eb713",
+      "aefee20793b6f555",
       "craft",
-      7840
+      7844
      ],
      "read-what-a-gulf-audience-says.md": [
       "Read what a Gulf audience says",
       "Comments, replies, quote posts or direct messag...",
-      "ea3185cdfeb8d420",
+      "72a53770fc628310",
       "craft",
-      4840
+      4830
      ],
      "work-with-the-editor.md": [
       "Work with the editor",
@@ -28407,9 +28407,9 @@
     "tools.md": [
      "Tools of the Gulf reader",
      "Verified: 2026-12-10",
-     "1e1d7b71a8701bc7",
+     "8d6777a325bc74f7",
      "craft",
-     4603
+     4706
     ],
     "uae.md": [
      "The UAE and the Gulf reader's craft",
@@ -28437,9 +28437,9 @@
     "b2b-professional-services.md": [
      "B2B professional services",
      "Verified: 2026-12-06. Worked case: Tharwa Advis...",
-     "6028e1a45a17d2b6",
+     "c02497e850adb423",
      "craft",
-     13012
+     13014
     ],
     "beauty-spa-fitness.md": [
      "Beauty salons, spas and fitness",
@@ -28451,9 +28451,9 @@
     "choosing-a-playbook.md": [
      "Choosing and adapting a playbook",
      "Use this when a client straddles sectors, sits...",
-     "28b26958eeea3e6b",
+     "474c0a1e24c4ebc2",
      "craft",
-     8220
+     8215
     ],
     "education-training.md": [
      "Education and training",
@@ -28479,23 +28479,23 @@
     "fmcg.md": [
      "FMCG: packaged food, drink, household and perso...",
      "Verified: 2026-12-10. No fixture client sits he...",
-     "9cadfcd9f6d6a023",
+     "31b018d0a7aef64d",
      "craft",
-     8065
+     8163
     ],
     "food-and-delivery.md": [
      "Restaurants, cafes, cloud kitchens and food del...",
      "Verified: 2026-12-06. No fixture client sits he...",
-     "c134b28ac6f99424",
+     "5b0ae74a83b5cd31",
      "craft",
      11788
     ],
     "government.md": [
      "Government and semi-government: federal, emirat...",
      "Verified: 2026-12-10. No fixture client sits he...",
-     "ef13d68fb052afb6",
+     "61027c47f3dd4935",
      "craft",
-     9393
+     9496
     ],
     "healthcare-aesthetics.md": [
      "Healthcare and aesthetics clinics",
