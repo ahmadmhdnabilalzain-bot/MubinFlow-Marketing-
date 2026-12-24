@@ -47,7 +47,7 @@ S14500 in skills/out-of-home/sources.md, read 2026-12-14.
 
 ### Q7. What does the manual say a digital sign must do when it malfunctions?
 - answer: Freeze the display on one still position (the existing message).
-- file: skills/out-of-home/daypart-and-weather.md
+- file: skills/out-of-home/loops-and-motion.md
 - level: basic
 
 ### Q8. A 4 m2 face, medium ambient: day and night luminance limits?

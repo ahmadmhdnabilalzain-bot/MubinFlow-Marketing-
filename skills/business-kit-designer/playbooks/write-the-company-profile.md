@@ -14,13 +14,14 @@ them in adjectives has answered none.
 ## Inputs
 
 The direction sheet, signed data sheet, `copy-deliverable` (text in
-both languages), `arabic-brand-sheet`, `brand-guidelines` and the
+the order's languages), `arabic-brand-sheet`, `brand-guidelines` and the
 identity files, photographs with licence lines, the sector framework,
 the chosen length band.
 
 ## Steps
 
-1. Pick the length band: short 6 to 8 pages for a small firm;
+1. Pick the length band: short 8 to 12 pages for a small firm when
+   saddle stitched (6 only for a folded leaflet or a PDF);
    standard 12 to 20; tender or contracting 24 to 40 with appendices
    [judgment]. Shorter is stronger when proof is thin. Done when the
    page count is fixed and the client has agreed it.
@@ -39,18 +40,18 @@ the chosen length band.
    tile, in the manner of `punch-fanr.md`; every other figure goes
    in a table. Done when each chosen figure has a year and a sheet
    status, and none is `to confirm`.
-5. Send the pace plan to the Copywriter for text in both languages,
+5. Send the pace plan to the Copywriter for text in the order's languages,
    and ask for a cover line with a point of view. Text arrives only
    on facts that are `confirmed by client`. Done when no figure lacks
    a year and a source the client can show.
 6. Build the grid once from the device, in both directions: columns,
    baseline, margins and blocks that flex, because Arabic runs
    shorter or longer than English block by block. Done when a trial
-   spread in each language holds the longest and the shortest block.
+   spread in each chosen language holds the longest and the shortest block.
 7. Decide the picture treatment and apply it to every photograph
    before placing any: one crop ratio, one colour treatment, one
    background, as `punch-dar-al-takaful.md` does. Only the client's
-   own or licensed pictures, or generated ones with a disclosure
+   own pictures, or generated ones with a disclosure
    record where the client has none. Done when the pictures look
    like a set on one contact sheet and the credits list is complete.
 8. Draw the charts and tables in the device and the accent, never
@@ -58,10 +59,10 @@ the chosen length band.
    and rules as the English. Done when a chart cut from its page
    could still be recognised as this book's.
 9. Lay out the cover and the loud spread first, then the rest. The
-   cover carries the name in Arabic and English, the mark, the cover
+   cover carries the name in the chosen languages, the mark, the cover
    line and the year. Done when the cover holds at thumbnail size
    beside the two studies named on the direction sheet.
-10. Set the Arabic edition from the same grid as its own
+10. Where Arabic was chosen, set its edition from the same grid as its own
     composition, with titles at the scale of the English. Justify
     body columns only under the rules in
     [Arabic setting and kashida](../frameworks/arabic-setting-and-kashida.md).
@@ -93,7 +94,7 @@ the chosen length band.
   lives in type, charts and pace.
 - The client's photographs are too weak to treat as a set: use
   fewer, larger, and let numerals and type carry the other spreads,
-  before reaching for stock.
+  never a stock or free-library photograph.
 
 ## Quality gate
 
@@ -121,7 +122,7 @@ the direction sheet.
 ## Effort
 
 Short profile: three to four days; standard: one to two weeks;
-tender: longer, priced by page.
+tender: longer.
 
 ## Choosing
 

@@ -93,7 +93,8 @@
   lower bound above zero and all guardrails fine, shipped to all pages;
   lose or flat keeps the control and logs the learning; inconclusive
   with a positive trend is not shipped on trend, and runs three more
-  weeks only if guardrails are healthy.
+  weeks only if guardrails are healthy and the calendar allows: Ramadan
+  (about 2027-02-08) ends this window.
 - Segments: Arabic against English and mobile against desktop are read
   as leads, not results.
 - Calendar: Ramadan starts about 2027-02-08 [judgment, an estimate];

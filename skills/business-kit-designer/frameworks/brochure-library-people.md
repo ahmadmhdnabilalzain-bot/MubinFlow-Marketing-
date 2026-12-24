@@ -38,7 +38,7 @@ says an authority approves the client.
 - Print: P3, creep 0.3 mm at 16 pp [S61]. Says: real people. Not when:
   the clinic staff change often; use DP. Seen: no page; [judgment].
 
-### HEA-3 Specialist centre profile (PB, 40 pp)
+### HEA-3 Specialist centre profile (stitched or PB as printed, 40 pp)
 - Grid: A4 portrait, a facility spread with a floor plan every fifth
   page, department pages in one repeating layout.
 - Cover: a single abstract texture in the brand colour, name and line.

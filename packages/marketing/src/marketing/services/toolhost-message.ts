@@ -1,9 +1,10 @@
-// `message_send`: the CRM and email specialist sends an email or
-// WhatsApp campaign of a signed plan. The release rules for sends are
-// asked first (a person releases a one-off send); consent is read
-// for every customer named and only those who gave it are written
-// to; a key makes the send act once. A send a person must release, or
-// one the flagger holds, waits in the release queue.
+// `message_send` is refused to the specialist: we sell no campaigns
+// (LEDGER 4uf), and the order flow sends the order service mail. The
+// path below carries a send a person had already released: the release
+// rules for sends are asked first, consent is read for every customer
+// named and only those who gave it are written to, and a key makes the
+// send act once. A send a person must release, or one the flagger
+// holds, waits in the release queue.
 import { marketingPolicyDoor, marketingWordsOf } from "./policy-door";
 import { marketingUnread } from "./common";
 import {
@@ -71,15 +72,18 @@ async function decide(env: MarketingToolEnv, i: Input): Promise<
       `${d.code}: ${d.message}`) };
 }
 
-/** `message_send`. */
+/** `message_send`: the only mail we send is the order service mail to
+ * the person who ordered, so every send asked here is refused. */
 export async function marketingToolMessage(env: MarketingToolEnv,
   i: Input): Promise<MarketingToolAnswer> {
   return partsDoor(env, "message_send", i.client)
-    ?? marketingCarrySend(env, i);
+    ?? marketingToolNo("action-refused", "we sell no email or WhatsApp "
+      + "campaign (4uf): only the order service mail goes out, to the "
+      + "person who ordered, and the order flow sends it");
 }
 
-/** Every rule of a send, from the signed plan to the sender: the one
- * path of the tool and of the pass that carries a released send. */
+/** Every rule of a send, from the signed plan to the sender: the path
+ * of the pass that carries a released send. */
 export async function marketingCarrySend(env: MarketingToolEnv,
   i: Input): Promise<MarketingToolAnswer> {
   const g = await signedDoc(env, i.campaign);

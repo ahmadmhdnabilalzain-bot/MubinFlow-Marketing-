@@ -60,3 +60,45 @@ owner moved: demo-cafe · DEMO-4 · 2027-01-05 · the month cannot be made in 24
   hours
 owner lessons: demo-cafe · Do keep captions short. · no gain in two months
 owner retired it at the desk: saved
+
+Run 3: the three hosts and the way back
+  packages/site-deploy/tests/launch-safety.test.ts and
+  tools/site-launch-hosts.test.mjs, against stand-ins that refuse any
+  call the hosts' published specifications do not have. A publish stopped
+  part way is restored from the kept copy; a good one is rolled back when
+  asked; a site that does not serve the domain is not written to; the
+  client's own .htaccess is kept; a confirmation counts only for the
+  files as they stand; enquiries go to the approved inbox.
+
+Run 4: restores, the way back and the kept copies
+  packages/site-deploy/tests/launch-review.test.ts (stand-ins that refuse
+  by cPanel version) and the live launch run again with the sealed store:
+  the copy of the old site is kept sealed, is not readable without the
+  key, and the way back asked on the order restored the old front page.
+
+Run 5: the rule of the way back (23 Dec 2026)
+  Command: node --import tsx apps/web/scripts/wave1-launch-live.ts <out>
+  (exit 0; the real screens in Chromium and the real launch step, against
+  a stand-in cPanel; a made-up bakery). Its output after the publish:
+    5. the client edits a page by hand, then the way back is asked
+       the old site was NOT restored ... changed since we put our copy
+       there, so nothing was written over: index.html
+       their edit after it: <html>MENDED BY HAND
+    6. the page is as we sent it again; the next tick goes on
+       still as we published it, not as it was before: logo.png
+       front page: <html>OLD SITE; record kept: true
+    7. the team closes it; nothing more is written
+       writes: 0; record kept: false
+  Screens left-behind, English and Arabic, phone and computer: the card
+  names logo.png, no sideways scroll.
+  Tests: packages/site-deploy/tests/launch-rule.test.ts and
+  launch-kill.test.ts (cPanel, Netlify and Vercel stopped after every
+  call of a publish, a restore and a way back, with and without a change
+  by the client in between); packages/host-prod/tests/runner-watch.test.ts
+  and sealed-backups.test.ts; apps/web/tests/team-launch.test.ts.
+
+Run 6: the team's close in the app (23 Dec 2026)
+  Command: node --import tsx apps/web/scripts/wave1-launch-team-live.ts
+  <out> (exit 0). The matter's page in Chromium, English and Arabic:
+    told now: 4; told again: 0
+    team closed a restore: asked on the order: true; button left: 0

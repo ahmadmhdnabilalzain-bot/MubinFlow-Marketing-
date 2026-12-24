@@ -122,8 +122,8 @@ Worked example for 7a (Jisr Courier, fictional app string). Draft:
 "يصلك طلبك خلال 30 دقيقة" (your order reaches you within 30 minutes),
 shown beside a live map estimate. "Within" promises 30 minutes, and
 the estimate moves with traffic. Fix one: "يصلك طلبك خلال حوالي 30
-دقيقة" ("about"). Fix two, keeping the bound: "نوصل خلال 30 دقيقة،
-وإن تأخرنا فالتوصيل مجاني" with the client naming who honours it.
+دقيقة" ("about"). Fix two keeps the bound only if the client confirms
+in writing who honours it and what happens when late.
 Neither is picked here: the client chooses through the account
 manager. The string spec says whether the handle in the string
 "تتبّع الطلب على @jisr_courier" stores isolates or has them applied
@@ -162,8 +162,9 @@ Run these in order after the meaning read; each is one scan.
 6. Result by the severity rule; MQM dimension only if the client asks.
 Starting point: one pass per scan on a 300-word section, 15 minutes per
 100 words as the effort line says. Depart when the piece is over 1,000
-words: take a stratified sample per the samples framework first, and
-return the lot if the sample breaks its acceptance number.
+words: a stratified sample per the samples framework estimates the
+faults first and may return the lot, but passes no unread line
+([volume](review-at-volume.md)).
 Trap: reading for the grammar rule first and meeting a wrong price on
 the last scan; level 3 is scanned first for this reason.
 
@@ -171,9 +172,10 @@ the last scan; level 3 is scanned first for this reason.
 
 - Short caption set with a signed sheet: full read, all scans. Why not
   a sample: one wrong figure sinks the set.
-- A long article or a site: sample by section and by template, then
-  read the highest-traffic pages in full. Why not read all: the review
-  would miss its slot.
+- A long article or a site: sample by section and by template to find
+  causes, read the highest-traffic pages in full, and mark the rest "not
+  reviewed" ([volume](review-at-volume.md)). Why not pass on the sample:
+  it passes nothing.
 - No signed sheet: review against the frameworks and mark every name as
   "check against the sheet". Why not rule on names: the sheet is the
   fact.

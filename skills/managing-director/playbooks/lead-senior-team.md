@@ -41,14 +41,15 @@ Defaults, in AED and hours; they replace the percentages in
 [decision rights](../frameworks/decision-rights.md) when you set
 numbers. [judgment]
 
-- Account Manager: a concession up to AED 1,500 or 4 hours per client a
-  quarter; beyond it, you.
+- Account Manager: concedes no money and no free extra work; our own
+  fault is redone at no charge and said in writing.
 - Operations Manager: freelancer spend up to AED 8,000 a month and
   engagements up to 90 days; beyond it, you.
 - Performance Lead: move up to 20% of a channel's monthly budget inside
   the approved plan; new channels or a higher total, you.
-- Creative Director: sign off assets; two rounds per asset, on the
-  agency; claims in regulated sectors pass the `compliance` checks.
+- Creative Director: sign off assets; one free round per social piece, two
+  on a website or logo; claims in regulated sectors pass the `compliance`
+  checks.
 
 ## Worked cases: underperformance
 

@@ -43,7 +43,8 @@ firm may publish, the publication's rules, and the approval route.
 8. Check the publication's rules (length, exclusivity, disclosure of
    the firm's interest) and the client's rules (what may be said about
    competitors, regulators, clients, faith or government).
-9. Plan the second life: an Arabic version checked by the Arabic editor,
+9. Plan the second life: where the client chose Arabic, an Arabic
+   version checked by the Arabic editor,
    with the executive's approval, an excerpt for social, a speaking
    note.
 10. Keep a voice file: phrases, stances, taboo subjects, so the next

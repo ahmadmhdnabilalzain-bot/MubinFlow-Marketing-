@@ -16,6 +16,8 @@ files, the language decision, where the deck will be shown.
 
 1. Choose the length: 10 to 20 slides from one master [judgment]. Done
    when the slide list is agreed and each slide has one message.
+   Type: projected to a room, body at least 28 pt; read on screen or
+   sent as a PDF, body 24 pt and nothing under 18 pt.
 2. Build the master with named layouts: section, text, two columns,
    image, quote, figures, team, contact. Real placeholders, not text
    boxes. Done when a new slide from each layout needs no manual fix.

@@ -3,25 +3,25 @@ for each rule card. Three letters a piece: maker, writer, judge.
 y found, N not found, - the rule does not bind that service.
 
 film (social-content): 279 cards
-  media-generation: 166540 bytes handed, 0 cards not found
-  social-media-manager: 129929 bytes handed, 0 cards not found
-  judge: 440609 bytes handed, 0 cards not found
+  media-generation: 166740 bytes handed, 0 cards not found
+  social-media-manager: 129487 bytes handed, 0 cards not found
+  judge: 441852 bytes handed, 0 cards not found
 carousel (social-content): 279 cards
-  graphic-designer: 440609 bytes handed, 0 cards not found
-  copywriter: 440609 bytes handed, 0 cards not found
-  judge: 440609 bytes handed, 0 cards not found
+  graphic-designer: 441852 bytes handed, 0 cards not found
+  copywriter: 441852 bytes handed, 0 cards not found
+  judge: 441852 bytes handed, 0 cards not found
 website (website): 272 cards
-  web-developer: 409056 bytes handed, 0 cards not found
-  copywriter: 409056 bytes handed, 0 cards not found
-  judge: 409056 bytes handed, 0 cards not found
+  web-developer: 409268 bytes handed, 0 cards not found
+  copywriter: 409268 bytes handed, 0 cards not found
+  judge: 409268 bytes handed, 0 cards not found
 logo (logo-and-identity): 200 cards
-  logo-designer: 374327 bytes handed, 0 cards not found
-  copywriter: 374327 bytes handed, 0 cards not found
-  judge: 374327 bytes handed, 0 cards not found
+  logo-designer: 376370 bytes handed, 0 cards not found
+  copywriter: 376370 bytes handed, 0 cards not found
+  judge: 376370 bytes handed, 0 cards not found
 ad (social-campaigns): 277 cards
-  media-generation: 131415 bytes handed, 0 cards not found
-  copywriter: 295471 bytes handed, 0 cards not found
-  judge: 295471 bytes handed, 0 cards not found
+  media-generation: 132102 bytes handed, 0 cards not found
+  copywriter: 296415 bytes handed, 0 cards not found
+  judge: 296415 bytes handed, 0 cards not found
 
 rule  film     carousel website  logo     ad       
 4t    yyy      yyy      yyy      yyy      yyy

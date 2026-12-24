@@ -3,6 +3,7 @@
 Factual questions an agent must answer from the pack.
 
 ### Q1
-What does the sound-designer write before the quote? The final voice and music
-prompts of each reel, one run per kind of piece; nothing is generated or heard
-until acceptance. File: `playbooks/prompts-before-quote.md`.
+When does the sound-designer write the final voice and music prompts? After
+the order is paid and its intake complete (we send no quote), one run per kind
+of piece; nothing is generated until the plan is approved.
+File: `playbooks/prompts-before-quote.md`.

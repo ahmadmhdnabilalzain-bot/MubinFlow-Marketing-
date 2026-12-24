@@ -49,7 +49,7 @@ The brief period by period; the written spec lines (sizes, 4K); the
 - Client count changes: the shared share changes; re-issue.
 
 ## Quality gate
-Each period's price equals the owner's fixed price; the sum of
+Each period's price is a told social package price or "held"; the sum of
 periods equals the package figure; every spec is written or costed at
 the default; the apart lines are listed or "none named", and asked.
 

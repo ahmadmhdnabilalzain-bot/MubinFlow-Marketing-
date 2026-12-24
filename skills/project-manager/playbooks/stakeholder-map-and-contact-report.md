@@ -7,6 +7,10 @@ who stands in, and the record of every meeting. You write it; the
 Account Manager confirms it with the client and holds every client
 contact. You never contact the client.
 
+We hold no calls or meetings with a client. Use the agenda, minutes and
+call-note forms below for internal meetings and for written records only;
+send the client a written update.
+
 A stakeholder analysis identifies groups, their interest and their
 ability to influence the project [S24]. Map people, not titles.
 

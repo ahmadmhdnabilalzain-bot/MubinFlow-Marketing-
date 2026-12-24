@@ -40,8 +40,8 @@ For each: the rule, a starting point, when to depart, the trap.
 
 - Rule: divide a large, regular price by a unit the buyer already
   thinks in, and state the arithmetic.
-- Start: AED 1,450 a year is AED 3.97 a day [judgment]; round the
-  division only downwards in the buyer's disfavour, never upwards.
+- Start: AED 1,450 a year is AED 3.97 a day [judgment]; state it
+  exactly or round it up ("under AED 4"), never down.
 - Depart when: the unit is not how the buyer uses it (a gym is not a
   per-visit product for a person who goes once a month).
 - Trap: a small daily figure beside a large commitment. Say the

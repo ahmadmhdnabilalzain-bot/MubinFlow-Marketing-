@@ -1072,20 +1072,6 @@
   "added": "2026-12-23"
  },
  {
-  "id": "5ay",
-  "grade": "partial",
-  "unit": "w-film-sizes",
-  "plan": [
-   "One list of allowed film sizes, read by request, enlargement and export;",
-   "a 4K film is refused before anything is spent, with tests."
-  ],
-  "files": [
-   "org/gen-models.json"
-  ],
-  "due": "2026-12-25",
-  "added": "2026-12-23"
- },
- {
   "id": "5az",
   "grade": "partial",
   "unit": "w-pool-conflicts",
@@ -1179,6 +1165,62 @@
   ],
   "files": [
    "org/intake"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bg",
+  "grade": "partial",
+  "unit": "w-line-audit",
+  "plan": [
+   "Every pool file and exam read whole by a second reader, a row each;",
+   "tools/line-audit.mjs fails while a file has no row."
+  ],
+  "files": [
+   "org/knowledge-pool.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bh",
+  "grade": "partial",
+  "unit": "w-line-audit",
+  "plan": [
+   "Audit, conflicts, website studies, conflicts again, proof that the",
+   "agents use the pool, then mubinflow.ae."
+  ],
+  "files": [
+   "org/settled/README.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bi",
+  "grade": "partial",
+  "unit": "w-own-site-projects",
+  "plan": [
+   "The order's own amendment adds the third product to the signed brief;",
+   "a test fails when a page set of the site leaves it out."
+  ],
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bj",
+  "grade": "partial",
+  "unit": "w-own-site-projects",
+  "plan": [
+   "Record the go on the order through its own path, for pictures by",
+   "Nano Banana 3 only; a film or another model stays refused."
+  ],
+  "files": [
+   "jobs/mubinflow-ae-site/order.json"
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"

@@ -106,7 +106,7 @@ Contrast ratios computed from that formula, on brand-like colours:
   pass`. It averages the whole frame, so it misses a flash that
   covers only part of the picture and does not judge red flashes: a
   film it flags, or any film with fast strobing, flashing or
-  saturated red, goes to a person with a proper tool before release.
+  saturated red, fails: remake it without the flashing and run it again.
 
 Trap: passing a film because the screen printed pass. The screen
 cannot see a small flashing area; the three-flash rule is about a

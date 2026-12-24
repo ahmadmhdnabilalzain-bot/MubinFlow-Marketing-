@@ -11,8 +11,9 @@ or replace it.
 ## What may be assumed
 
 Only these fields of the brief take a value graded `assumed`: the
-baseline value, the target value, the target date, the cost ceiling,
-the media budget and the agency fee. The payer, the approver, the
+baseline value, the target value, the target date, the cost ceiling and
+the media budget. Our own price is never assumed: it is the package the
+client chose, or it is held. The payer, the approver, the
 licence, the zone and every other fact only the client holds stay
 "Not known:", each with its route (a set-up screen field or a tick
 box); they are never assumed.

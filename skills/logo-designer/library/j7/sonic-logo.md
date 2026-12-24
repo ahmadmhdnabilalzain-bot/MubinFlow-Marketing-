@@ -1,5 +1,7 @@
 # Framework: the sonic logo
 
+Advice only: not a service we sell. No agent offers it.
+
 Verified: 2026-12-14
 
 ## When to use

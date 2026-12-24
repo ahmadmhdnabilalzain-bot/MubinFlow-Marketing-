@@ -55,11 +55,13 @@ release=400:makeup=1[ducked];\
 ffprobe -v error -show_entries stream=codec_name -of csv=p=0 duck.mp4
 ```
 
-The sound-designer pack's example uses a duck of about 8 dB with an
-attack of 80 ms and a release of 400 ms. Convert: threshold is a
-linear level (0.03 is about -30 dBFS); ratio 8 gives a deep duck; a
-ratio near 3 gives a duck of 6 to 8 dB for moderate speech
-[judgment]. `attack` and `release` are in milliseconds [S2].
+The example starts from an attack of 80 ms and a release of 400 ms.
+Convert:
+threshold is a linear level (0.03 is about -30 dBFS);
+ratio 8 gives a deep duck; a
+ratio near 3 gives a duck of only 6 to 8 dB for moderate speech, too
+little on its own: set the bed so the gap is 12 to 18 dB [judgment].
+`attack` and `release` are in milliseconds [S2].
 `sidechaincompress` defaults [S30402]: `threshold` 0.125 (about -18
 dBFS), `ratio` 2, `attack` 20 ms, `release` 250 ms, `makeup` 1,
 `knee` 2.82843, `link` average, `detection` rms, `level_sc` 1, `mix`
@@ -127,13 +129,15 @@ explicit length.
 ## Decision rules
 
 - Rule: levels in dB per track, `normalize=0`, duck by measured gap.
-- Default: music bed 8 to 12 dB under voice (the sound designer's
-  numbers rule), sidechain compress for variable lines, envelope for
-  scripted ones.
+- Default: music 12 to 18 dB below the voice, never under 12
+  [judgment]; sidechain compress for variable lines, envelope for
+  scripted ones. No generated music goes into a client piece until a
+  plan covering agency use is in place.
 - Depart when: dialogue-heavy film: ask the sound designer for a
   stem mix; FFmpeg sums, it does not mix.
 - Trap: judging the mix by the numbers alone: loudness shows level,
-  not intelligibility; a listener checks that the voice is clear.
+  not intelligibility; the listening tool checks that the voice is
+  clear.
 
 ## Advanced: mixing traps that tests exposed (2026-12-14)
 

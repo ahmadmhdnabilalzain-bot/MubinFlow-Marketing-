@@ -37,8 +37,9 @@ site, reviews, case results), each naming: item; who brings it (agent id or
 named person with role); date (YYYY-MM-DD).
 
 ## Languages
-English and Modern Standard Arabic; no dialect. Which pages carry both, and
-which language is the default.
+The languages the client chose for this order (5bf): none is added or dropped
+and none is a default. Arabic is formal Modern Standard Arabic unless the
+client asks for a dialect. Say which pages carry each.
 
 ## Limits
 Budget (AED), delivery weeks, tech limits (platform, hosting, existing

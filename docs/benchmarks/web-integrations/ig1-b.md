@@ -69,7 +69,7 @@ We already have `connect-crm` for HubSpot and Zoho writes [S1].
   are made; nothing on companies or tickets unless asked. [judgment]
 - **Agent can**: field map, hidden UTM fields, server handler, test
   lead. **Client only**: creating the private app (or inviting us as a
-  super admin), owner assignment rules, GDPR-style consent wording.
+  super admin), owner assignment rules, consent wording.
 - **Fees**: the pricing page could not be read from outside
   (no figures extracted). [unverified] A free CRM tier exists on the
   provider's site. [judgment]
@@ -121,9 +121,10 @@ We already have `connect-email` (Mailgun) and a Klaviyo read in
   and subscribers write; for Klaviyo, a private key with profiles
   write and lists read; the public company ID only for the client-side
   snippet.
-- **Agent can**: signup form with double opt-in, field map, welcome
-  event, test signup. **Client only**: the account, sender domain DNS
-  records (SPF, DKIM), and the content of flows.
+- **Agent can**: signup form with double opt-in, field map, test
+  signup. We plan, write and send no email or WhatsApp campaign or
+  flow (owner). **Client only**: the account, sender domain DNS
+  records (SPF, DKIM) and everything sent to the list.
 - **Rule**: only add people who ticked an unticked box. No bought
   lists. Matches `connect-email` rules. [judgment]
 - **Test**: test list; Klaviyo has no sandbox account on the page read
@@ -206,7 +207,7 @@ We already have `connect-email` (Mailgun) and a Klaviyo read in
   extracted [S52] [unverified]
 - **Intercom**: chat, help desk, AI agent; pricing page read; figures not
   extracted [S53] [unverified]
-| WhatsApp button | chat link (section 5) | free |
+- **WhatsApp button**: a chat link (section 5); free
 
 - **Setup**: one script tag with a site ID (public). Arabic and
   right-to-left support must be tested in each widget; not confirmed
@@ -228,7 +229,7 @@ Why: so the client edits text and pictures without us. [judgment]
 - **Sanity**: hosted content studio and API; free plan; Growth $15 a seat a
   month [S55]; client library licence not read [unverified]
 - **Contentful**: hosted CMS; pricing page rate-limited (HTTP 429), not read
-  [unverified]; not read
+  [unverified]
 - **Strapi**: self-hosted or Strapi Cloud CMS; Cloud plans on its page [S56];
   extras billed by API requests and bandwidth; open-source core; licence not
   read [unverified]
@@ -277,7 +278,8 @@ Why: so the client edits text and pictures without us. [judgment]
   12-month contract [S59]
 - **Yotpo**: reviews and UGC; reviews free up to 50 orders a month, paid from
   $15 a month [S60]
-| Judge.me | reviews for Shopify | page blocked (HTTP 403) [unverified] |
+- **Judge.me**: reviews for Shopify; page blocked (HTTP 403)
+  [unverified]
 - **Google reviews**: embed from the client's profile; via Places API (see
   `connect-google`)
 
@@ -329,15 +331,16 @@ Size guide (for the costing analyst to price from its rate card):
 - **L**: a headless storefront or a content system with preview and
   all pages built on it.
 
-Do not quote fixed AED amounts here: the rate card changes. Quote from
-the analyst's dated card.
+Quote no integration price to a client: only the two social package
+prices are told; every other price waits until its cost is measured
+(owner).
 
 ---
 
 ## 17. Order of work for the team [judgment]
 
-1. Shopify headless connector (storefront reads, cart, checkout
-   redirect, Markets) and its test script.
+1. Shopify headless: `connect-shopify` exists (storefront reads,
+   cart, checkout, market context).
 2. Telr connector (hosted page, signed call-back), because it has
    published fees, a document list and Tabby built in.
 3. Tabby and Tamara (API plus widgets), then Apple Pay and Google Pay

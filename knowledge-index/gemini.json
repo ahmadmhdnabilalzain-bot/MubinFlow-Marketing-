@@ -25,7 +25,7 @@
   ]},
   {"file":
    "errors-and-recovery.md",
-   "hash":"1c8543b65f",
+   "hash":"c92e4a7b0d",
    "tags":[
    "retry","limit","project","blocked","model","errors","image","billing"
   ],"sections":[
@@ -68,20 +68,20 @@
   ]},
   {"file":
    "interactions-api.md",
-   "hash":"717b998973",
+   "hash":"ef144e9798",
    "tags":[
    "interactions","models","call","output","store","type","read","true"
   ],"sections":[
    [1,1,"Interactions API"],
    [8,2,"The call"],
    [21,2,"Request fields that matter"],
-   [37,2,"The answer"],
-   [46,2,"State and retention"],
-   [56,2,"Background execution [S27]"],
-   [71,2,"Streaming and long calls"],
-   [77,2,"Structured output limits"],
-   [86,2,"Pitfalls"],
-   [98,2,"Choosing"]
+   [38,2,"The answer"],
+   [47,2,"State and retention"],
+   [57,2,"Background execution [S27]"],
+   [72,2,"Streaming and long calls"],
+   [78,2,"Structured output limits"],
+   [87,2,"Pitfalls"],
+   [99,2,"Choosing"]
   ]},
   {"file":
    "long-media.md",
@@ -100,32 +100,32 @@
   ]},
   {"file":
    "note-recipe.md",
-   "hash":"68ae599e07",
+   "hash":"0eed75085d",
    "tags":[
-   "note","film","figures","judgment","sections","claude","every","never"
+   "note","film","figures","judgment","sections","time","call","claude"
   ],"sections":[
    [1,1,"The video note: what to ask Gemini Flash for"],
    [10,2,"What the note holds"],
-   [21,2,"How to ask"],
-   [33,2,"Choosing"],
-   [40,2,"What goes wrong"]
+   [24,2,"How to ask"],
+   [38,2,"Choosing"],
+   [45,2,"What goes wrong"]
   ]},
   {"file":
    "platform-map.md",
-   "hash":"ce048ad4e9",
+   "hash":"c1fce56a95",
    "tags":[
-   "model","carbon","default","gemini","hydrogen","neon","output",
-   "thinking"
+   "model","carbon","default","gemini","gemini-3","hydrogen","neon",
+   "output"
   ],"sections":[
    [1,1,"Platform map"],
    [5,2,"How to pick a model"],
-   [12,2,"Gemini 4 family (all on the Interactions API [S6])"],
-   [21,2,"Thinking levels and choosing among the three [S26][S29]"],
-   [39,2,"Earlier Gemini 3 text models still listed"],
-   [48,2,"Generative media models"],
-   [54,2,"Version names and aliases"],
-   [64,2,"Checks"],
-   [74,2,"Traps"]
+   [14,2,"Gemini 4 family (all on the Interactions API [S6])"],
+   [23,2,"Thinking levels and choosing among the three [S26][S29]"],
+   [41,2,"Earlier Gemini 3 text models still listed"],
+   [51,2,"Generative media models"],
+   [57,2,"Version names and aliases"],
+   [67,2,"Checks"],
+   [77,2,"Traps"]
   ]},
   {"file":
    "reference-notes.md",
@@ -191,7 +191,7 @@
   ]},
   {"file":
    "synthid.md",
-   "hash":"5dd76ea7f7",
+   "hash":"b41568a07b",
    "tags":[
    "marks","generated","file","check","client","made","records","cannot"
   ],"sections":[
@@ -208,7 +208,7 @@
   ]},
   {"file":
    "terms-and-rights.md",
-   "hash":"8bb74b9196",
+   "hash":"e3b291f6ba",
    "tags":[
    "client","generated","google","content","data","client's","read",
    "record"
@@ -219,10 +219,10 @@
    [34,2,"Watermarking and labelling"],
    [45,2,"Prohibited uses"],
    [62,2,"People, minors and likeness"],
-   [69,2,"Client material leaving for Google"],
-   [82,2,"Grounding terms"],
-   [89,2,"Traps"],
-   [102,2,"Choosing"]
+   [70,2,"Client material leaving for Google"],
+   [83,2,"Grounding terms"],
+   [90,2,"Traps"],
+   [103,2,"Choosing"]
   ]},
   {"file":
    "thinking-and-output.md",
@@ -242,18 +242,18 @@
   ]},
   {"file":
    "viewer-method.md",
-   "hash":"260b21f246",
+   "hash":"deb58601dd",
    "tags":[
-   "answer","film","viewer","judgment","model","question","confidence",
+   "answer","film","judgment","model","viewer","question","confidence",
    "times"
   ],"sections":[
    [1,1,"Viewer method"],
    [6,2,"Asking"],
    [25,2,"Reading the answer"],
    [36,2,"Two viewers"],
-   [45,2,"Scoring the viewer itself [judgment]"],
-   [54,2,"Choosing the model [judgment]"],
-   [61,2,"What goes wrong"]
+   [44,2,"Scoring the viewer itself [judgment]"],
+   [53,2,"Choosing the model [judgment]"],
+   [60,2,"What goes wrong"]
   ]},
   {"file":
    "watch-and-hear.md",

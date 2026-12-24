@@ -3,6 +3,7 @@
 // against the endpoint's schema. The functions a sheet cannot carry
 // (a source film, layers, segment, upsample, ...) are typed operations
 // in `fal-run.ts`. A model not on org/gen-models.json is refused.
+import { filmSizeProblem } from "../../../org/film-sizes.mjs";
 import { createHash } from "node:crypto";
 import type { MarketingMediaRequest } from "@payroll/marketing/marketing";
 import { refuse } from "./answer";
@@ -44,15 +45,15 @@ Record<string, unknown> | Failure {
     + "21:9, 16:9, 4:3, 1:1, 3:4 and 9:16");
   const body: Record<string, unknown> = { prompt: sheet.prompt,
     aspect_ratio: ratio[0], duration: Math.ceil(len - 1e-9) };
+  const tooBig = filmSizeProblem(w, h);
+  if (tooBig) return refuse(tooBig);
   const short = Math.min(w, h);
   if (model === "muse_video_2_0") {
     if (short > 720) return refuse("muse_video_2_0 makes 720p at most: "
       + "ask for happy_wan for a larger film");
     body.resolution = "720p";
   } else {
-    if (short > 1080) return refuse("happy_wan makes 1080p at most");
-    body.resolution = short <= 480 ? "480p" : short <= 720 ? "720p"
-      : "1080p";
+    body.resolution = short <= 720 ? "720p" : "1080p";
     body.audio = sheet.sound === true;
   }
   const pics = refs.filter(isPic).map(uri);

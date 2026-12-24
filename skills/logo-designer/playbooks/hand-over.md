@@ -63,7 +63,7 @@ making the physical stamp are not included.
 
 The files, each present once, are listed in the
 [file matrix](../frameworks/file-matrix.md); do not restate the list
-here. The one-page guide carries the colour codes (HEX, RGB, CMYK),
+here. The short guide carries the colour codes (HEX, RGB, CMYK),
 the nearest Pantone reference for each colour, labelled "confirm on
 the swatch book", and the fonts, from the short guidelines.
 
@@ -101,8 +101,8 @@ Half a day.
   folder: why not, a printer then opens a PNG for a sign.
 - Plain-language read-me first: fits a client with no designer. A
   technical manifest only: fits an agency that will rebuild the files.
-- A call to walk the folder: fits a client whose approver is not the
-  person who will use the files. Not needed where a designer receives.
+- A written walk through the folder: fits a client whose approver is
+  not the person who will use the files. We hold no calls.
 - Source files: SVG and PDF masters are the source; the decision data is
   internal. Say it before the client asks.
 

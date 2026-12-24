@@ -90,13 +90,13 @@ E13 200-206 chip.2   opacity   0>1           linear
 E14 264-270 claim.*  opacity   1>0           linear
 E15 268-274 cta      opacity   0>1           linear
 E16 268-282 cta      scale     0>100 %       spring k200 c20 d14
-E17 318-330 url      opacity   0>1           linear
-E18 318-330 url      y         24>0 px       ease.enter
+E17 300-312 url      opacity   0>1           linear
+E18 300-312 url      y         24>0 px       ease.enter
 ```
 
 Beat lines: B1 0-90 lead hook; B2 90-148 lead logo (hit frame 110,
-hold to 148); B3 148-270 lead claim then chips; B4 268-318 lead cta;
-B5 318-360 end card, 42 frames held (1.4 s).
+hold to 148); B3 148-270 lead claim then chips; B4 268-300 lead cta;
+B5 300-360 end card, 60 frames (2 s).
 
 Reasons (selected):
 

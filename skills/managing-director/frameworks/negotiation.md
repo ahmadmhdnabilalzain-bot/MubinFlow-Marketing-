@@ -1,6 +1,7 @@
 # Negotiation craft for an agency with a fixed price rule
 
-Verified: 2026-12-13. Read before any call, meeting or email thread in
+Verified: 2026-12-13. Read before any written thread (we hold no calls
+or meetings) in
 which a client or buyer pushes terms: scope, term, payment, liability,
 exclusivity, rights or a rival's price. The price itself is not
 negotiable: it is the owner's fixed price, with no
@@ -26,7 +27,7 @@ rhythm; "Choosing" for which move fits.
    at or above the agency's floor. If the brief's budget is below the
    the owner's fixed price of the smallest sensible package, there is no zone;
    do not haggle. Reshape instead: a smaller package priced by its own sheet,
-   or a paid diagnostic ([pitch qualification](pitch-qualification.md)).
+   or decline ([pitch qualification](pitch-qualification.md)).
 3. **Interests behind the position.** "Cut the fee 20%" usually hides
    one of: board approval limit, comparison with a rival, fear of
    results, cash timing. Ask "what would make this an easy yes for

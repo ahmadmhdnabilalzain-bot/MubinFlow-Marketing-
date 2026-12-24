@@ -3,9 +3,14 @@
 Read when choosing, making or licensing the music of a film.
 
 **Trigger:** a locked cut with a music slot, or a client track offered.
-For a new social client the prompt is written earlier, before the
-quote (prompts-before-quote.md); the audition and
-the fit here run after the client accepts.
+For a new social client the prompt is written earlier, after payment and
+intake (prompts-before-quote.md); the audition and
+the fit here run once the plan is approved.
+
+**Generated music:** none goes into a client piece yet. ElevenLabs' terms
+keep Free to Pro for individual use, and an organisation under 10 staff
+needs Scale (read 2026-12-24); film, TV and radio need its enterprise
+terms. Until then use the client's licensed track or a licensed library.
 **Inputs:** `rough-cut` (`rhythm`, `structure`, `lengthSeconds`),
 `generation-plan` (music asset), `creative-brief`, `brand-guidelines`.
 **Output:** the `music` row of the `sound-pass` with source, tempo,
@@ -20,7 +25,8 @@ length, right and the fit decisions.
    short build, a drop, an end), length plus a 1 to 1.5 s tail,
    instrumental. Done when it fits in a prompt of under 4,100 characters
    or a composition plan. ([music](../frameworks/music-and-licensing.md))
-3. Choose the route: client track, library, generated. Done when the
+3. Choose the route: client track, library, or generated (only under the
+   plan rule above). Done when the
    route's right is recorded (plan row and use: online, broadcast).
 4. Audition three: place each under the voice on the hardest 6 seconds
    of the film. Reject any whose mids bury the voice at a 12 dB gap.

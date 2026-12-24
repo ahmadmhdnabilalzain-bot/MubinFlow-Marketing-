@@ -54,12 +54,12 @@ giving 5.1 to 1: it passes. Had the line been body-size Arabic, the
 bar would be 7 to 1 and 5.1 would fail. Skin and the cream do not
 move. Re-measure at three moments and keep the worst.
 
-## Arabic-first replies
+## Replies in the client's languages
 
-When the brief arrives in Arabic, the reply comes in the mixed form
-the client uses: Arabic first, English after, the same content and the
-same numbers in both. Never answer in English only, and never let the
-two halves differ.
+Reply in the languages the client chose for the order (5bf): none
+added, none dropped, no default. Where both Arabic and English are
+chosen, give the same content and numbers in both, and never let the
+two halves differ. Arabic is formal MSA unless a dialect was asked.
 
 - One heading per part, the Arabic block first. Keep each figure and
   unit identical in both (luma 38, hue 116, 7 to 1, 94 per cent).

@@ -51,8 +51,8 @@ When to depart: a series with a weekly cycle (retail weekends); use
 the same weekday means as the baseline. Trap: smoothing a two-day
 event into a "trend" because the smoothed line stayed high.
 
-Run it: `node skills/trend-analyst/scripts/check-trend-signal.mjs
-series.json` prints the verdict, z, ratio, EWMA, limit and CUSUM. Own
+The check runs on your text (`scripts/check-trend-signal.mjs`): it
+gives the verdict, z, ratio, EWMA, limit and CUSUM. Own
 run on 2026-12-14, an invented series (28 days near 40, then 48 to
 66): rising, z 31, ratio 1.44. A last week of 44 to 47: watch, ratio
 1.12, which the ratio rule stopped from reading "rising". A series

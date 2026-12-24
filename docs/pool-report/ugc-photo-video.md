@@ -6,36 +6,35 @@ measured.
 
 ## What was upgraded (from git)
 
-62 commits touched the pool's map, scope, cards or door in the last day:
-- The pool must hold all a top UAE agency knows (LEDGER 5ak) [skip ci]
-- Every study answers the full list, is kept and checked twice (LEDGER 5aj)
-  [skip ci]
-- Regenerate the pool reports and rule register; wrap long lines
-- All motion runs at 30 to 60 frames a second (LEDGER 5ai) [skip ci]
-- The study wins over the pool (LEDGER 5ah) [skip ci]
-- The study of the owner's references comes first (LEDGER 5ag)
-- The owner's minimum bar per sector (LEDGER 5af), study and 3D scene briefs
-- No date presses the work (LEDGER 5ae); second wave and whole-order briefs
-- Regenerate the pool, register and gap index after the joins
-- Close the side door into the design library; mend the open check failures
-- Rebuild after the commerce join
-- Announcements come from the record, only the listed name is redacted
+16 commits touched the pool's map, scope, cards or door in the last day:
+- Ledger 5ax: the owner's film and motion-graphics guide; brief
+- Fix generated records and router lines for the video sources
+- Ledger 5aw: each model's whole maker guide in the pool; brief
+- Ledger 5av: a face close-up goes to Happy Wan
+- Ledger 5au: a film is audited shot by shot or not watched [skip ci]
+- Ledger 5at and brief: a film is prepared before any request
+- Ledger 5as: people must pass for real with an ordinary viewer [skip ci]
+- Ledger 5ar: his 21 films are the bar for our films
+- Ledger 5aq: the chat record keeps the competitor he named
+- Take what we lacked from three video sources (LEDGER 5ap)
+- Three video sources are taken into the pool (LEDGER 5ap) [skip ci]
+- Logo pictures keep their space; the pack standard is craft, not a rule
 
 Ingest journal: 131 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-2822 sources, 17215 KB.
+2830 sources, 17270 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 27 | 200 KB |
-| craft | 1504 | 9967 KB |
+| craft | 1512 | 10009 KB |
 | taste | 41 | 131 KB |
-| studies | 988 | 5415 KB |
-| review-bar | 226 | 1251 KB |
-| order-steps | 36 | 251 KB |
+| studies | 988 | 5423 KB |
+| review-bar | 226 | 1254 KB |
+| order-steps | 36 | 252 KB |
 
 - rules: Ban lists, standards and owner rules binding every output
 - craft: How the work is made: playbooks, frameworks, matrices
@@ -46,10 +45,10 @@ Ingest journal: 131 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1786 sources (10660 KB) are common to every service and copied into this one;
-836 (5255 KB) are shared with some services; 200 (1316 KB) are this service's
+1794 sources (10710 KB) are common to every service and copied into this one;
+835 (5254 KB) are shared with some services; 201 (1322 KB) are this service's
 own.
-- docs/standards/judge-standards.md (160 KB)
+- docs/standards/judge-standards.md (161 KB)
 - skills/measurement/sources.md (124 KB)
 - skills/compliance/sources.md (101 KB)
 - skills/copywriter/sources.md (73 KB)
@@ -67,11 +66,11 @@ cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 352 KB | 90227 |
-| review | 202 KB | 51737 |
-| plan | 171 KB | 43696 |
-| study | 296 KB | 75736 |
-| all | 166 KB | 42572 |
+| make | 354 KB | 90663 |
+| review | 203 KB | 51867 |
+| plan | 171 KB | 43825 |
+| study | 297 KB | 75969 |
+| all | 167 KB | 42701 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -102,10 +101,10 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 346153 | 86538 |
+| stable door prefix (cached) | 347856 | 86964 |
 | pack list after it | 462 | 116 |
 
-By size, 92.6 per cent of a call is the stable prefix, which a warm call reads
+By size, 92.7 per cent of a call is the stable prefix, which a warm call reads
 from the cache; the rest is a 2,000 character message and about 25000
 characters of passages found for the task.
 

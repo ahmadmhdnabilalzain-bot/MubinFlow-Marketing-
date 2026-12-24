@@ -25,6 +25,9 @@ accountant's portal (a person logs in with their own UAE Pass).
 
 ## The calendar
 
+We charge no VAT now: the VAT invoice and return lines apply only once the
+agency is registered.
+
 Dates are set by the rule that makes them; the examples assume a 31
 December year-end and a quarterly VAT period ending 31 March.
 

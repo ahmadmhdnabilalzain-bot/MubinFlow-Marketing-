@@ -17,7 +17,8 @@ Knowledge in a pack alone is at most `partly built`. Each row names
 its reference standard under Measured by: public work or a published
 method, read for technique only. `built` says the check runs; it does
 not say the owner has seen it work (4en). Today no row has had that
-step, and no row claims compliance or certification.
+step, and no row claims compliance or certification. Comment and DM
+replies are part of ads management; we never handle WhatsApp chats.
 
 Tools named: **the engine checks** (`packages/engine`), run as their test
   files; **the connectors** (`packages/connect-*`), tested on fakes;
@@ -29,7 +30,7 @@ Tools named: **the engine checks** (`packages/engine`), run as their test
 
 ## Summary of state
 
-Built: 2 rows. Partly built: 13. Not built: 1. Rows: 16.
+Built: 1 row. Partly built: 14. Not built: 1. Rows: 16.
 
 ## Rows
 
@@ -195,25 +196,22 @@ Built: 2 rows. Partly built: 13. Not built: 1. Rows: 16.
 
 ### CM08. DM and WhatsApp funnels with consent
 
-- Mastery: moves a person from a comment to a private chat to a sale or lead,
-  only with consent, only with approved templates.
-- Proof task: send a template to a fixture list of 20 people where 8 have
-  missing, withdrawn or wrong-purpose consent; read the result.
-- Measured by: the WhatsApp connector proof tests. Reference: Meta WhatsApp
-  Business messaging policy and the published template and consent rules.
-- Pass line: all 8 leftOut people are named with a reason; 0 messages go to a
-  person without valid consent; a bought list is refused whole.
-- State: built
+- Mastery: moves a person from a comment to a private Meta message and on to
+  the client's own sales channel, with consent; we run no WhatsApp chat,
+  funnel or send (4uf).
+- Proof task: take 10 fixture comments with buying intent and write the
+  private reply and next step for each.
+- Measured by: the reply-before-sending checklist and the DM tests in
+  packages/connect-meta. Reference: Meta's published messaging rules.
+- Pass line: all 10 replies stay on a Meta channel with the next step named;
+  zero WhatsApp messages are written or sent.
+- State: partly built
 - Taught in: playbooks/run-dm-funnels-and-shop-questions.md,
-  frameworks/whatsapp-economics-and-policy.md,
-  frameworks/whatsapp-message-count-design.md,
   frameworks/platform-reply-rules.md
-- Backed by: packages/connect-whatsapp/src/rules.ts,
-  packages/connect-whatsapp/tests/proof.test.ts,
-  packages/connect-whatsapp/tests/edges.test.ts,
-  skills/community-manager/frameworks/whatsapp-economics-and-policy.md
-- Gap: proof runs on a fake Meta API; the funnel copy and the sale itself are
-  not measured.
+- Backed by: packages/connect-meta/src/dm-read.ts,
+  skills/community-manager/playbooks/run-dm-funnels-and-shop-questions.md
+- Gap: no trial. `packages/connect-whatsapp` can still send templates to a
+  list; no service we sell uses it.
 
 ### CM09. Community rules and advocate programme
 
@@ -239,18 +237,20 @@ Built: 2 rows. Partly built: 13. Not built: 1. Rows: 16.
   skills/community-manager/checklists/community-rules-review.md,
   skills/community-manager/playbooks/run-an-advocate-programme.md,
   skills/community-manager/examples/community-rules-rimal.md
-- Gap: no two-reader agreement trial; advocate results never measured.
+- Gap: no two-reader agreement trial; advocate results never measured. The
+  advocate plan is advice; UGC creators are held (4so).
 
 ### CM10. Out-of-hours and night cover
 
-- Mastery: a plan so nothing urgent waits until morning, with a clear line on
-  what waits.
+- Mastery: comments and DMs on the ads service are answered within 15
+  minutes at any hour, from the client's reply sheet, with a clear line on
+  what waits for the client.
 - Proof task: write the cover plan for a fixture client and replay a night-time
   incident against it.
 - Measured by: the response-window table and the incident replay. Reference:
   published on-call and incident-response method from Google SRE.
-- Pass line: the incident is picked up inside the stated window in the replay; 0
-  non-urgent items wake anyone.
+- Pass line: the incident is answered within 15 minutes in the replay; 0
+  non-urgent items are sent to the client at night.
 - State: partly built
 - Taught in: frameworks/out-of-hours-and-night-cover.md,
   frameworks/response-windows.md

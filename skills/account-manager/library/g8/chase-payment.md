@@ -1,5 +1,8 @@
 # Chasing payment and overdue conversations
 
+Advice only: clients pay in full before work, and no agent offers or negotiates
+a price.
+
 Verified: 2026-12-13
 
 Read when an invoice passes its due date. Money talk is a service issue

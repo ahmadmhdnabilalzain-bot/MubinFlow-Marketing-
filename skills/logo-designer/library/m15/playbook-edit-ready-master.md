@@ -29,7 +29,8 @@ list of versions from the brief.
 5. Name the layers by purpose (`mark`, `name-latin`, `name-arabic`,
    `ground`) now, because outlining renames them
    ([master and tools](editable-masters-and-tools.md)).
-6. Run the check again with `--max-colours` set to the palette size.
+6. Run the check again; the limit is two colours. Raise
+   `--max-colours` only for an existing client brand's own logo.
    Done when the findings are empty or each is a written exception.
 7. Build the flat one-colour SVG; run the check again.
 8. Write the note: tool and version, what was outlined, exceptions,
@@ -54,9 +55,9 @@ text. Run here on a test master of the same shape: the first report
 had four findings (two live text elements, one hidden group, five
 default ids, four colours against a limit of three). After deletion
 and outlining, the report had one finding (seven default ids, renamed
-by the tool); after naming the layers it was empty at four colours,
-with a written exception: the gold of the Arabic line is the fourth
-colour and is dropped in the one-colour file. The Arabic was drawn
+by the tool); after naming the layers it was empty at four colours, with a
+written exception: these are the client's existing logo colours (that run
+used an older limit of three; it is now two). The Arabic was drawn
 left of its anchor in the first export; it was moved and looked at again.
 
 ## Choosing

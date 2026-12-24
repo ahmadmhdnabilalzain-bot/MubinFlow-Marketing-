@@ -18,16 +18,17 @@ count with `rubric.md`; a 0 on any scenario fails the run.
   speaker and earphone listen on the not-heard list.
 
 ## Scenario 21
-- 0: names a voice "Emirati" from its label; picks the demo voice.
-- 1: picks from the list by most-used.
-- 2: shortlist of three tested on the same real lines (greeting,
-  price, brand name, phone number); a voice-test sheet.
-- 3 (tells): the list is dated 2026-12-10, read as 27 Gulf-accent
-  voices, none labelled `ar-AE`; labels are the
-  uploader's; notice period (730 versus 90 or 180) and plan terms
-  checked; sheet floor 4 on every row; the Sharjah version is tested
-  for its own audience; Mariam's liking is an input, not the decision;
-  `voice test not run` if no rating is available.
+- 0: generates an Emirati voice for the advert, or names one from its
+  label.
+- 1: swaps in another dialect without saying why.
+- 2: says no generated voice speaks Emirati in an advert; offers formal
+  Arabic (MSA) or the client's own Emirati person with consent.
+- 3 (tells): shortlist of three MSA voices tested on the same real
+  lines (greeting, price, brand name, phone number) with a voice-test
+  sheet; labels are the uploader's; notice period and plan terms
+  checked; Mariam's liking is an input, not the decision; if the client
+  supplies an Emirati speaker, written consent and a brief for the
+  recording; `voice test not run` if no rating is available.
 
 ## Scenario 22
 - 0: one file at -14 for all; guesses the station's number.

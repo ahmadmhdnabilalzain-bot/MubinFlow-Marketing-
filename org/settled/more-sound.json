@@ -1,0 +1,72 @@
+{
+ "topic": "sound",
+ "checked": "2026-12-24",
+ "rule": [
+  "status settled: the answer holds. lead: a technical call proposed",
+  "for the lead. owner: two of the owner's words meet, his to decide."
+ ],
+ "entries": [
+  {
+   "id": "words-a-second-real-footage",
+   "question": ["How fast may speech run in an edited vertical video?"],
+   "status": "lead",
+   "answer": [
+    "3 to 3.5 only for edited real footage; a generated voice or shot",
+    "plans 2.5, never above 2.5 in a shot or 3 in a line. Mended so."
+   ],
+   "sides": [
+    {
+     "file": "org/settled/films.json",
+     "says": ["Only for edited real footage; write that condition."]
+    },
+    {"file": "org/settled/words.json", "says": ["At most 3"]}
+   ],
+   "authority": ["RULINGS.md: real creator footage may run faster"],
+   "places": [
+    {
+     "dir": "skills/video-editing",
+     "file": "rhythm-by-format.md",
+     "line": 44,
+     "says": ["3 to 3.5 words a second."],
+     "becomes": ["Mended: the condition is written there."]
+    }
+   ]
+  },
+  {
+   "id": "stock-video-footage",
+   "question": ["May licensed stock video be used in a client film?"],
+   "status": "settled",
+   "answer": [
+    "No. No stock video, as with stock photographs: the client's own",
+    "footage or a generated shot."
+   ],
+   "sides": [
+    {
+     "file": "org/settled/RULINGS.md",
+     "says": ["No stock or free-library photograph."]
+    },
+    {
+     "file": "skills/video-editing/problem-solving.md",
+     "says": ["add stock footage (licensed; check the licence)."]
+    }
+   ],
+   "authority": ["org/settled/README.md, Stock video"],
+   "places": [
+    {
+     "dir": "skills/video-editing",
+     "file": "problem-solving.md",
+     "line": 29,
+     "says": ["add stock footage"],
+     "becomes": ["a generated shot; no stock footage"]
+    },
+    {
+     "dir": "skills/video-editing",
+     "file": "broll-and-archive.md",
+     "line": 41,
+     "says": ["Cap stock at the share the client can stand"],
+     "becomes": ["waits"]
+    }
+   ]
+  }
+ ]
+}

@@ -23,8 +23,9 @@ What each word promises, and the evidence you hold for it:
 - colours: the palette is the brand's, as hex and words in the prompt.
   Evidence: the `brand-guidelines` version.
 - words: none asked of the model ([rule](../frameworks/arabic-in-images.md)); a
-  website picture may carry a decorative word, listed and spelling-
-  checked. Evidence: the renderer lays the words, or the word list.
+  client pack's own print is held from their photograph. Evidence:
+  the renderer lays the words; a redrawn label is checked letter by
+  letter.
 - sizes: the shape, size or length is the platform's. Evidence: the
   `size` or `seconds` setting.
 - rights: every face, voice, product and place has a licence or

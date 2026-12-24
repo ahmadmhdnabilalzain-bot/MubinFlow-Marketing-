@@ -105,14 +105,16 @@ Numbers assume 30 fps. [judgment]
   offset, the length against the film, no vocals (`checkVoiceFree`
   passes, voice stem at least 25 dB below), end level (the last 0.5 s
   is quieter than the last bar or is a clean stop), true peak.
-- MUS26. Heard (by a viewer): the hook lands before the first
+- MUS26. Heard (by the listening tool): the hook lands before the first
   second of speech; the payoff is on the right frame; the bed does
-  not shout under the voice. If no viewer, write "not heard".
+  not shout under the voice. Where the tool has not run, write "not
+  heard".
 
 ## Choosing
 
-- A bed for a built reel: the generated instrumental bed with the
-  tempo asked and then measured. A client track: ask for the written
+- A bed for a built reel: a licensed instrumental bed (a generated one
+  only once the music plan covers client work), tempo measured. A client track:
+  ask for the written
   licence; keep their tempo and fit the cut to it.
 - Cut-to-beat: when the track is chosen first, plan cuts on bars.
   When the film is cut first, ask for a tempo whose beat is a whole

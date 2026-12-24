@@ -32,12 +32,12 @@ How you check, with your own tools only:
 - Check: pictures: name the three; accent seen elsewhere fails. CSS:
   the accent token is read only by action, link, active and focus rules.
 
-### G2. No pure black or white
-- Do: never `#000`, `#fff`, `black`, `white`, `rgb(0 0 0)` or lightness
-  0 or 1 in CSS, SVG, inline styles, canvas code or a WebGL clear or
-  background colour. Dark ground like `#0A0B0E` or `#111318` (L about
-  0.15 to 0.2); light ground like `#F8F9FA` or `#F4F2ED` (L about 0.95
-  to 0.98); text on dark L about 0.93 to 0.96 (colour tokens
+### G2. No pure white
+- Do: never an opaque `#fff`, `white` or lightness 1 in CSS, SVG, inline
+  styles, canvas code or a WebGL clear or background colour. Pure black
+  is allowed as ground, fill or text colour (LEDGER 5bb); no band of
+  near-blacks is set. Light ground like `#F8F9FA` or `#F4F2ED` (L about
+  0.95 to 0.98); text on dark L about 0.93 to 0.96 (colour tokens
   (`skills/web-developer/frameworks/colour-tokens-oklch.md`) failure modes).
 - Only opaque fills are banned: a translucent highlight (white at 10 to
   15 percent alpha, better a tinted near-white token at that alpha) is
@@ -199,8 +199,9 @@ How you check, with your own tools only:
 
 ### G21. At most two typefaces
 - Do: a high-character display or variable grotesque, with a clean
-  neo-grotesque or a monospace for UI and data; no third family per
-  language (the Arabic pair is chosen once, fonts
+  neo-grotesque or a monospace for UI and data; two families in the whole
+  product, the Arabic family counted (the Arabic pair is chosen once,
+  fonts
   (`skills/web-developer/frameworks/media-and-fonts.md`)).
 - Check: count families in `font-family` and `@font-face`: at most two
-  per language.
+  in all, Arabic included.

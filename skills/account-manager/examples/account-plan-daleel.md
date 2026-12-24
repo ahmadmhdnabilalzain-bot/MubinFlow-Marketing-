@@ -11,7 +11,8 @@
 ## Account summary
 
 Home maintenance in Abu Dhabi and Al Ain. Services: Google Ads, Business Profile
-management, landing pages, WhatsApp lead handling. Start date: 2025-09-01. Term:
+management, landing pages, booking-link lead handling. Start date: 2025-09-01.
+Term:
 12 months. Fee: AED 14,500 per period. Media budget: AED 18,000 a month. Renewal
 date: 2026-08-31. Team: `account-manager`, `performance-lead`, `web-developer`.
 The client says: "We want the phone to ring and the dispatcher not to drown."
@@ -50,7 +51,7 @@ new orders: none.
 
 ## Growth
 
-- Annual contract push (offer page and WhatsApp follow-up for first-time
+- Annual contract push (offer page and booking link for first-time
   customers). Trigger: 31 percent repeat rate against a 120 contract goal. Goal
   metric case: 40 extra contracts. Contribution: AED 31,900 a year. Working: 40
   contracts x AED 1,450 = AED 58,000 revenue; x 55 per cent contract margin =

@@ -15,9 +15,7 @@ physics experimental, Principled Hair Cycles only. The cloth bake timing and
 the crowd test were not repeated. S756 to S759 are Blender Studio blog pages,
 so their habits are study only. Steps marked [S755] were run with the bpy
 5.3.1 module on 2026-12-13; steps marked [unverified] were not run. Numbers
-marked [judgment] are examples to measure on the render machine. Numbers marked
-[judgment] are examples to measure on the render
-machine.
+marked [judgment] are examples to measure on the render machine.
 
 Read for: grooming hair and fur, dressing a character in simulated
 cloth (including long garments), and filling a scene with many

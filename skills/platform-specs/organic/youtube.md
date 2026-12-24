@@ -76,9 +76,9 @@ unverified projects, from "Upload API".
 
 ## Thumbnails [S2]
 - Videos: 3840 x 2160 recommended by YouTube, 640 px minimum width;
-  16:9. Make 1920 x 1080 unless the client's brief asks for 4K.
+  16:9. Make 1920 x 1080; no 4K film is made (5ay).
 - Shorts: 2160 x 3840 recommended by YouTube, 640 px minimum height;
-  9:16. Make 1080 x 1920 unless the client's brief asks for 4K.
+  9:16. Make 1080 x 1920; no 4K film is made (5ay).
 - Podcast playlists: 1:1.
 - JPG or PNG; up to 50 MB on desktop, 10 MB for podcast on mobile.
 - A vertical video with a 16:9 custom thumbnail is replaced by an

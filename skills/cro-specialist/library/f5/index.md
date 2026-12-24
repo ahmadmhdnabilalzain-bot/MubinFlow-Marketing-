@@ -1,8 +1,7 @@
 # Research, test engineering and page craft: index (unit F5)
 
 Read this file to find the right method. Each entry says when to read
-it. Older files stay in [SKILL.md](../../SKILL.md). The brief names this
-file `f5-index`; the pack check requires the name `index.md` here.
+it. Older files stay in [SKILL.md](../../SKILL.md).
 
 ## Research methods
 

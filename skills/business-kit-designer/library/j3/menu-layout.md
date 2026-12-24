@@ -15,7 +15,8 @@ digital list of items and prices. Claims and wording follow the
 
 1. Order by how guests order: starters, mains, sides, desserts,
    drinks; or by time of day. Done when a guest finds a category in
-   under five seconds in a sample of three people.
+   under five seconds in a trial by two different model readers
+   [judgment].
 2. Item = name, one line of description, price. Price in a right-hand
    column or after the name; Arabic menus put price on the left of
    the line in right-to-left setting [judgment]. Keep currency

@@ -1,8 +1,8 @@
 # albanna_advocates: [Lawyer B] Advocates
 
 Study date 2026-12-10. Public data only (ScrapeCreators profile and
-two pages of posts; the reels call returned no reels; Gemini viewer
-on 8 pictures). Reference account, not a client.
+two pages of posts; the reels call returned no reels; the piece
+records hold all 24 pictures). Reference account, not a client.
 
 ## Account facts
 
@@ -13,8 +13,9 @@ on 8 pictures). Reference account, not a client.
   sample). Gaps of one to three days, nearly daily at the end.
 - Format mix: 24 single pictures, no reel, no carousel in the
   sample. This is a static-card account.
-- Language: captions English with a few Arabic (4 of 24) and one in
-  Russian; the card text follows the caption language.
+- Language: captions English with a few Arabic (4 of 24), two in
+  Russian and one in Chinese; the card text follows the caption
+  language.
 - Engagement: median 453 likes and no public comments on any post
   (comments look limited, not absent interest; do not read it as
   zero). Median likes plus comments is 2.9 per cent of followers;
@@ -82,8 +83,8 @@ on 8 pictures). Reference account, not a client.
 - Long, structured captions with consistent hashtags.
   copywriter. Can today; legal wording needs lawyer sign-off.
 - Cards in Arabic and Russian beside English, with correct type.
-  arabic-editor; a Russian check is not in the roster. Close:
-  Arabic is covered, Cyrillic needs a named editor or review.
+  arabic-editor; no agent checks Russian: say so, and the client
+  approves that wording. Close: Cyrillic review is unproven.
 - Skyline and courtroom composites. generation-specialist (image)
   and compositor. Close.
 - Portraits of the partners. Gap if generated: they must be real
@@ -96,14 +97,15 @@ on 8 pictures). Reference account, not a client.
 
 ## Real products and venues generation cannot replace
 
-People are judged as AI characters in the section after this one;
-older lines here that call for real people are superseded by it.
+The section after this one reads people as AI characters; a named or
+real person is still shown by their own photograph or footage.
 
 - The lawyers' portraits and any video of them.
 - The firm's logo, licence details and contact lines, which must
   come from the firm.
 - Everything else here (backgrounds, icons, layouts, captions) is
-  generable or designable.
+  generable or designable. Where a piece record says stock imagery
+  would do, we generate the scene: no stock photographs or video.
 
 Legal advertising rules apply; counsel must clear every claim. No
 compliance claim is made here.
@@ -111,10 +113,9 @@ compliance claim is made here.
 ## People, judged as AI characters (owner, 4cq)
 
 Every portrait is a still, half-length, eyes to camera or looking
-aside, in a blazer or traditional dress. As AI characters they must
-hold: one face per named lawyer across weeks of cards, correct hands
-when clasped, fabric and logo-free clothing. No motion or lip-sync is
-needed on this account. Verdict: Close for stills, no proof run on
-face continuity across 30 cards. Still needing real material: the
-firm logo and contact details, and consent where a character
-resembles a real partner.
+aside, in a blazer or traditional dress. A named lawyer is real: shown
+by their own photograph with consent, never a generated face. No
+generated person wears Emirati national dress in an advertisement. An
+invented figure in other dress, never presented as a real lawyer, may
+be used. Still needing real material: partner photographs, the firm
+logo and contact details.

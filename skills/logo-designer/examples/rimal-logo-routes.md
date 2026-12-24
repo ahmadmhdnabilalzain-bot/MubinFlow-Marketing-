@@ -113,9 +113,9 @@ Moves log: left "bean in a badge" by mining the Arabic name.
   dot; small form: three dots and the م. Mock-ups: bag, cup sleeve.
   Weakest point: dots can read as a loading bar.
 - Route D, the roast ramp: the letters step from pale to dark like a
-  roast curve, one tint a letter. Found in the process. Construction:
-  five tints on the module. Arabic and Latin: both ramp left to
-  right in their own direction. Colours: five steps of one brown;
+  roast curve, in two tints. Found in the process. Construction:
+  two tints on the module. Arabic and Latin: both ramp left to
+  right in their own direction. Colours: two steps of one brown;
   the flat twin is solid ink. Test sheet: in one colour the ramp is
   lost, so the flat twin carries it. Weakest point: the idea needs
   colour to be seen.

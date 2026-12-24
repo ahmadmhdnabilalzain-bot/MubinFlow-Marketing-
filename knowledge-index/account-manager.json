@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"60f9edd4ff",
+   "hash":"0e888dad6f",
    "tags":[
    "read","client","playbooks","frameworks","checklist","work","review",
    "briefs"
@@ -13,8 +13,8 @@
    [61,2,"Operating principles"],
    [76,2,"Definition of done"],
    [85,2,"Acting alone"],
-   [107,2,"Escalate to"],
-   [113,2,"Router"]
+   [102,2,"Escalate to"],
+   [108,2,"Router"]
   ]},
   {"file":
    "g8-index.md",
@@ -133,39 +133,38 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"5eb8babe4a",
+   "hash":"d2d7a914fe",
    "tags":[
-   "client","record","notes","tickets","tools","approvals","decision",
-   "send"
+   "client","record","tickets","approvals","decision","tools","client's",
+   "contacts"
   ],"sections":[
    [1,1,"Tools the Account Manager operates"],
    [6,2,"CRM (HubSpot used as the reference)"],
    [24,2,"Project tool"],
    [36,2,"Meeting notes and recording"],
-   [48,2,"Dashboards and reports"],
-   [58,2,"Business messaging"],
-   [67,2,"Calendar and email"],
-   [75,2,"What a program can do"],
-   [82,2,"sitelook (the agency's own tool)"]
+   [42,2,"Dashboards and reports"],
+   [52,2,"Business messaging"],
+   [61,2,"Calendar and email"],
+   [69,2,"What a program can do"],
+   [76,2,"sitelook (the agency's own tool)"]
   ]},
   {"file":
    "uae.md",
-   "hash":"703a8245a4",
+   "hash":"042aabe9d0",
    "tags":[
-   "client","plan","hours","skill","approvals","compliance","dates",
-   "decision"
+   "client","approvals","plan","skill","compliance","dates","time","work"
   ],"sections":[
    [1,1,"The UAE and the Account Manager's craft"],
    [9,2,"Relationship first, hierarchy visible"],
-   [30,2,"Messaging apps are the default channel"],
-   [37,2,"Language and bilingual presentation"],
-   [52,2,"Working week, holidays and Ramadan"],
-   [80,2,"Decision cycles"],
-   [91,2,"Payment customs"],
-   [103,2,"Multinational client teams"],
-   [112,2,"Client data"],
-   [124,2,"Regulated clients"],
-   [134,2,"Another country"]
+   [27,2,"Where the client writes"],
+   [33,2,"Language and bilingual presentation"],
+   [48,2,"Working week, holidays and Ramadan"],
+   [75,2,"Decision cycles"],
+   [86,2,"Payment customs"],
+   [98,2,"Multinational client teams"],
+   [107,2,"Client data"],
+   [119,2,"Regulated clients"],
+   [129,2,"Another country"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -185,10 +184,10 @@
   ]},
   {"file":
    "brief-coverage.md",
-   "hash":"f4f391ae19",
+   "hash":"357132236c",
    "tags":[
-   "brief","line","client","deliverable","missing","plan","counts",
-   "creators"
+   "line","brief","client","deliverable","missing","plan","service",
+   "sign"
   ],"sections":[
    [1,1,"Checklist: brief to deliverable"]
   ]},
@@ -274,9 +273,9 @@
   ]},
   {"file":
    "recommendation-checks.md",
-   "hash":"a11761290b",
+   "hash":"dbd478fdb8",
    "tags":[
-   "client","prices","tier","action","lines","names","claim","month"
+   "client","action","names","pieces","claim","first","month","package"
   ],"sections":[
    [1,1,"Checklist: agency-recommendation before it goes to the …"]
   ]},
@@ -307,47 +306,47 @@
  {"dir":"examples","files":[
   {"file":
    "account-plan-daleel.md",
-   "hash":"478c3f9e3c",
+   "hash":"7465ff082b",
    "tags":[
-   "months","target","booked","track","contracts","offer","pages",
+   "booked","months","target","track","contracts","offer","pages",
    "contact"
   ],"sections":[
    [1,1,"Account health and growth plan (account-plan)"],
    [11,2,"Account summary"],
-   [19,2,"Goals and results"],
-   [29,2,"Health"],
-   [38,2,"Stakeholders"],
-   [44,2,"Commercial position"],
-   [51,2,"Growth"],
-   [73,2,"Quarterly review"],
-   [88,2,"Next quarter"],
-   [97,2,"Open items"],
-   [107,2,"Hand-off"]
+   [20,2,"Goals and results"],
+   [30,2,"Health"],
+   [39,2,"Stakeholders"],
+   [45,2,"Commercial position"],
+   [52,2,"Growth"],
+   [74,2,"Quarterly review"],
+   [89,2,"Next quarter"],
+   [98,2,"Open items"],
+   [108,2,"Hand-off"]
   ]},
   {"file":
    "agency-recommendation-rimal.md",
-   "hash":"4179502c65",
+   "hash":"fb857d1ef5",
    "tags":[
-   "pages","period","client","posts","product","arabic","order","store"
+   "pages","arabic","client","order","product","store","version","owner"
   ],"sections":[
    [1,1,"What the agency recommends (agency-recommendation)"],
    [20,2,"Summary"],
    [28,2,"The three things that matter most"],
-   [38,2,"What we saw"],
-   [64,2,"Diagnosis"],
-   [70,2,"Programme, first 90 days"],
-   [109,2,"Tiers"],
-   [161,2,"What is measured"],
-   [168,2,"What we advise against"],
-   [177,2,"What we assumed"],
-   [180,2,"Questions for you"],
-   [192,2,"The choice"],
-   [196,2,"Open items"],
-   [200,2,"Hand-off"]
+   [39,2,"What we saw"],
+   [65,2,"Diagnosis"],
+   [71,2,"Programme, first 90 days"],
+   [107,2,"Tiers"],
+   [127,2,"What is measured"],
+   [134,2,"What we advise against"],
+   [143,2,"What we assumed"],
+   [146,2,"Questions for you"],
+   [153,2,"The choice"],
+   [157,2,"Open items"],
+   [161,2,"Hand-off"]
   ]},
   {"file":
    "client-update-sahaab.md",
-   "hash":"a35acc77f1",
+   "hash":"625d951f40",
    "tags":[
    "track","landing","page","weekly","acne","approval","bookings",
    "campaign"
@@ -355,11 +354,11 @@
    [1,1,"Weekly client update and meeting notes (client-update)"],
    [10,2,"Headline"],
    [21,2,"Meeting"],
-   [26,2,"Decisions made"],
-   [36,2,"Progress against the plan"],
-   [45,2,"Results this week"],
-   [55,2,"Open items"],
-   [65,2,"Hand-off"]
+   [25,2,"Decisions made"],
+   [35,2,"Progress against the plan"],
+   [44,2,"Results this week"],
+   [54,2,"Open items"],
+   [64,2,"Hand-off"]
   ]},
   {"file":
    "escalation-rimal.md",
@@ -380,13 +379,13 @@
   ]},
   {"file":
    "field-work-and-reshoot-mina-grill.md",
-   "hash":"111e93d25e",
+   "hash":"a2e5af87bf",
    "tags":[
-   "photos","price","reshoot","order","session","shoot","words","again"
+   "photos","price","reshoot","shoots","order","session","words","again"
   ],"sections":[
    [1,1,"Example: presenting field work and a reshoot (Mina Gril…"],
-   [5,2,"The message to Mina Grill (plain words)"],
-   [19,2,"Zahra Jewels asks for a redo"]
+   [7,2,"The message to Mina Grill (plain words)"],
+   [21,2,"Zahra Jewels asks for a redo"]
   ]},
   {"file":
    "motion-choice.md",
@@ -418,7 +417,7 @@
   ]},
   {"file":
    "regulated-launch-rawda.md",
-   "hash":"15f3966f38",
+   "hash":"447c95e4cc",
    "tags":[
    "claim","week","booking","approved","asset","clinical","launch","lead"
   ],"sections":[
@@ -433,24 +432,25 @@
   ]},
   {"file":
    "request-routing-tharwa.md",
-   "hash":"c67c72be88",
+   "hash":"b5dd2d75b9",
    "tags":[
-   "hessa","order","video","chat","scope","inside","november","posts"
+   "order","hessa","scope","video","inside","linkedin","november","posts"
   ],"sections":[
    [1,1,"Where a request goes: scope and dates (request-routing)"],
    [12,2,"Request"],
    [21,2,"Change"],
-   [30,2,"Effect"],
-   [36,2,"Options"],
-   [43,2,"Recommendation"],
-   [51,2,"Open items"],
-   [58,2,"Hand-off"]
+   [29,2,"Effect"],
+   [35,2,"Options"],
+   [42,2,"Recommendation"],
+   [50,2,"Open items"],
+   [57,2,"Hand-off"]
   ]},
   {"file":
    "roster-review-basma.md",
-   "hash":"7e56727975",
+   "hash":"9cbdfa4ff0",
    "tags":[
-   "meeting","price","fixed","method","owner's","weeks","hours","cent"
+   "price","fixed","meeting","method","owner's","cent","client",
+   "director"
   ],"sections":[
    [1,1,"Example: Basma Home, a new chief reviews the roster"],
    [13,2,"The reply today"],
@@ -462,7 +462,7 @@
   ]},
   {"file":
    "work-request-rimal.md",
-   "hash":"5b855c818e",
+   "hash":"ae6684df36",
    "tags":[
    "date","layla","launch","orders","roasted","founder","influencers",
    "omar"
@@ -481,9 +481,9 @@
  {"dir":"frameworks","files":[
   {"file":
    "account-financials.md",
-   "hash":"cf224818ef",
+   "hash":"8b683e6563",
    "tags":[
-   "hours","order","client","price","sheet","cost","invoice","media"
+   "hours","order","client","price","sheet","media","cost","invoice"
   ],"sections":[
    [1,1,"Framework: account financials"],
    [10,2,"When to use, and when not"],
@@ -494,51 +494,51 @@
    [82,2,"An over-serviced account"],
    [90,2,"Cost to serve arithmetic"],
    [111,2,"Contract before booking, float and deposits"],
-   [143,2,"Worked example: Daleel Home Care, April"],
-   [153,2,"Failure modes"]
+   [146,2,"Worked example: Daleel Home Care, April"],
+   [156,2,"Failure modes"]
   ]},
   {"file":
    "account-health-metrics.md",
-   "hash":"d204a5053d",
+   "hash":"f70048e597",
    "tags":[
-   "score","approval","account","client","goal","monthly","work",
+   "score","approval","account","clients","goal","monthly","work",
    "contacts"
   ],"sections":[
    [1,1,"Framework: account health, churn signals and growth"],
-   [3,2,"When to use, and when not"],
-   [8,2,"Why retention deserves the effort"],
-   [16,2,"The monthly health score (0 to 100) [judgment]"],
-   [47,2,"Churn signals"],
-   [62,2,"A signal that looks good"],
-   [82,2,"Save plays"],
-   [99,2,"Upsell triggers"],
-   [113,2,"The quarterly business review (QBR)"],
-   [120,2,"Worked mini-example"],
-   [128,2,"Failure modes"],
-   [135,2,"Choosing"],
-   [147,2,"Traps"]
+   [6,2,"When to use, and when not"],
+   [11,2,"Why retention deserves the effort"],
+   [19,2,"The monthly health score (0 to 100) [judgment]"],
+   [50,2,"Churn signals"],
+   [65,2,"A signal that looks good"],
+   [85,2,"Save plays"],
+   [102,2,"Upsell triggers"],
+   [116,2,"The quarterly business review (QBR)"],
+   [123,2,"Worked mini-example"],
+   [131,2,"Failure modes"],
+   [138,2,"Choosing"],
+   [150,2,"Traps"]
   ]},
   {"file":
    "approvals-trail.md",
-   "hash":"7461f48234",
+   "hash":"0f297beb40",
    "tags":[
-   "approvals","client","decision","working","approved","approver",
-   "names","claims"
+   "approvals","client","decision","approved","approver","names","hours",
+   "record"
   ],"sections":[
    [1,1,"Framework: approvals and the written decision trail"],
    [3,2,"When to use, and when not"],
    [9,2,"Approval service levels"],
-   [27,2,"Decision roles"],
-   [36,2,"The decision record"],
-   [47,2,"Rules"],
-   [62,2,"Worked mini-example"],
-   [69,2,"Failure modes"],
-   [75,2,"Choosing"],
-   [88,2,"Traps"]
+   [24,2,"Decision roles"],
+   [33,2,"The decision record"],
+   [44,2,"Rules"],
+   [59,2,"Worked mini-example"],
+   [67,2,"Failure modes"],
+   [73,2,"Choosing"],
+   [86,2,"Traps"]
   ]},
   {"file":
    "bad-news-recovery.md",
-   "hash":"5b409e9708",
+   "hash":"32775be185",
    "tags":[
    "cost","client","error","order","price","unit","list","below"
   ],"sections":[
@@ -550,63 +550,63 @@
    [53,2,"Service recovery"],
    [69,2,"Wrong price in a live advert: options with arithmetic"],
    [102,2,"Worked mini-example"],
-   [113,2,"Failure modes"],
-   [120,2,"Choosing"],
-   [134,2,"Traps"]
+   [114,2,"Failure modes"],
+   [121,2,"Choosing"],
+   [135,2,"Traps"]
   ]},
   {"file":
    "bilingual-memo.md",
-   "hash":"489115e4cd",
+   "hash":"387c13e93a",
    "tags":[
-   "line","date","arabic","check","decision","memo","read","client"
+   "line","date","arabic","check","decision","memo","read","clients"
   ],"sections":[
    [1,1,"Framework: bilingual decision memo (Arabic and English)"],
-   [20,2,"Rules"],
-   [41,2,"Shape"],
-   [55,2,"Worked example: Rimal Roastery, Ramadan gift box"],
-   [84,2,"First line for a phone"],
-   [115,2,"Late-night asks: log, hold, reply at the hour"],
-   [126,2,"An unclear transcribed figure"],
-   [138,2,"Date-ambiguity check"],
-   [168,2,"Cover shape for many asks"],
-   [183,2,"Numerals and honorifics"],
-   [192,2,"Hand-off note to the editor and the reader"],
-   [204,2,"A line the client disputes"],
-   [235,2,"Terms and recap lines (reuse)"],
-   [242,2,"Failure modes"],
-   [250,2,"Choosing"],
-   [262,2,"Traps"]
+   [23,2,"Rules"],
+   [44,2,"Shape"],
+   [58,2,"Worked example: Rimal Roastery, Ramadan gift box"],
+   [87,2,"First line for a phone"],
+   [118,2,"Late-night asks: log, hold, reply at the hour"],
+   [129,2,"An unclear transcribed figure"],
+   [141,2,"Date-ambiguity check"],
+   [171,2,"Cover shape for many asks"],
+   [186,2,"Numerals and honorifics"],
+   [195,2,"Hand-off note to the editor and the reader"],
+   [207,2,"A line the client disputes"],
+   [238,2,"Terms and recap lines (reuse)"],
+   [245,2,"Failure modes"],
+   [253,2,"Choosing"],
+   [265,2,"Traps"]
   ]},
   {"file":
    "client-context.md",
-   "hash":"e6199d3cbf",
+   "hash":"2e490bc9b1",
    "tags":[
-   "client","file","claims","dates","every","agent","fill","account"
+   "client","file","claims","every","dates","agent","fill","account"
   ],"sections":[
    [1,1,"One client context: the file every agent reads first"],
-   [5,2,"When to use"],
-   [12,2,"Why one file"],
-   [20,2,"What it holds"],
-   [42,2,"Keeping it true"],
-   [57,2,"Who reads and writes"],
-   [66,2,"Failure modes"],
-   [75,2,"Worked mini-example"],
-   [82,2,"Layout of the file"],
-   [87,2,"Header"],
-   [91,3,"Product"],
-   [95,3,"Audience"],
-   [99,3,"Voice"],
-   [103,3,"Proof"],
-   [108,3,"Rivals"],
-   [111,3,"Off limits"],
-   [115,3,"Open questions"],
-   [118,3,"Changes"],
-   [121,2,"Choosing"],
-   [130,2,"Traps"]
+   [8,2,"When to use"],
+   [15,2,"Why one file"],
+   [23,2,"What it holds"],
+   [45,2,"Keeping it true"],
+   [60,2,"Who reads and writes"],
+   [69,2,"Failure modes"],
+   [78,2,"Worked mini-example"],
+   [85,2,"Layout of the file"],
+   [90,2,"Header"],
+   [94,3,"Product"],
+   [98,3,"Audience"],
+   [102,3,"Voice"],
+   [106,3,"Proof"],
+   [111,3,"Rivals"],
+   [114,3,"Off limits"],
+   [118,3,"Open questions"],
+   [121,3,"Changes"],
+   [124,2,"Choosing"],
+   [133,2,"Traps"]
   ]},
   {"file":
    "commercial-basics.md",
-   "hash":"6fcb63ed67",
+   "hash":"58ca7b58c6",
    "tags":[
    "payments","client","date","invoice","report","agency","terms","work"
   ],"sections":[
@@ -614,33 +614,32 @@
    [5,2,"When to use, and when not"],
    [12,2,"Fee models"],
    [29,2,"Payment terms"],
-   [48,2,"Notice, intellectual property and reporting positions"],
-   [75,2,"Cheques and late payment"],
-   [92,2,"Chasing late payment without losing the client"],
+   [49,2,"Notice, intellectual property and reporting positions"],
+   [76,2,"Cheques and late payment"],
+   [93,2,"Chasing late payment without losing the client"],
    [111,2,"Common causes of late payment"],
    [122,2,"Worked mini-example"],
    [130,2,"Failure modes"]
   ]},
   {"file":
    "communication-cadence.md",
-   "hash":"a7072d4008",
+   "hash":"9d5cfd9d8c",
    "tags":[
-   "client","chat","hours","channel","decisions","meeting","work",
-   "account"
+   "client","hours","chat","channel","decisions","written","email","work"
   ],"sections":[
    [1,1,"Framework: communication cadence and channel rules"],
    [5,2,"When to use, and when not"],
    [11,2,"The cadence"],
    [21,2,"Channel rules"],
-   [53,2,"Response-time commitments"],
-   [66,2,"Meeting preparation"],
-   [72,2,"Detecting channel failure"],
-   [81,2,"Worked mini-example"],
-   [89,2,"Failure modes"]
+   [49,2,"Response-time commitments"],
+   [62,2,"Meeting preparation"],
+   [68,2,"Detecting channel failure"],
+   [77,2,"Worked mini-example"],
+   [85,2,"Failure modes"]
   ]},
   {"file":
    "estimate-and-phase.md",
-   "hash":"62621ec0d7",
+   "hash":"675f8b67a6",
    "tags":[
    "phase","hours","estimate","price","costing","never","specialists",
    "time"
@@ -651,17 +650,17 @@
    [20,2,"Principles"],
    [27,2,"Method"],
    [53,2,"Estimate library (first pass only) [judgment]"],
-   [66,2,"Triage when the team is full"],
-   [72,2,"Worked example: Daleel annual-contract page, phased"],
-   [82,2,"Failure modes"],
-   [88,2,"Choosing"],
-   [100,2,"Traps"]
+   [65,2,"Triage when the team is full"],
+   [71,2,"Worked example: Daleel annual-contract page, phased"],
+   [81,2,"Failure modes"],
+   [87,2,"Choosing"],
+   [99,2,"Traps"]
   ]},
   {"file":
    "expectation-management.md",
-   "hash":"f374d7ceba",
+   "hash":"9c9db5e98a",
    "tags":[
-   "date","learning","month","client","page","result","week","days"
+   "date","learning","month","client","page","result","days","judgment"
   ],"sections":[
    [1,1,"Framework: expectation management"],
    [5,2,"When to use, and when not"],
@@ -690,22 +689,22 @@
   ]},
   {"file":
    "inside-an-order.md",
-   "hash":"3fa6f77ff4",
+   "hash":"5ca15fca2b",
    "tags":[
-   "concepts","chat","client","never","pick","text","third","change"
+   "client","chat","concepts","never","logo","order","pick","text"
   ],"sections":[
    [1,1,"Framework: what is inside an order, and how the chat st…"],
    [9,2,"Inside every order"],
-   [23,2,"Outside this chat"],
-   [31,2,"The pick"],
-   [39,2,"After the second set: reason like a senior salesperson …"],
-   [56,2,"Traps"]
+   [24,2,"Outside this chat"],
+   [32,2,"The pick"],
+   [42,2,"After the second set: reason like a senior salesperson …"],
+   [59,2,"Traps"]
   ]},
   {"file":
    "negotiation-scope.md",
-   "hash":"67302e036e",
+   "hash":"85ad18b862",
    "tags":[
-   "price","scope","client","never","terms","hours","client's","cost"
+   "price","scope","client","never","work","hours","terms","client's"
   ],"sections":[
    [1,1,"Framework: negotiation and scope economics"],
    [3,2,"When to use, and when not"],
@@ -719,14 +718,13 @@
    [127,2,"Worked mini-example"],
    [136,2,"Failure modes"],
    [143,2,"Choosing"],
-   [157,2,"Traps"]
+   [156,2,"Traps"]
   ]},
   {"file":
    "platform-change-history.md",
-   "hash":"919b238d38",
+   "hash":"b3f1b265e4",
    "tags":[
-   "conversion","window","click","days","dates","google","months",
-   "report"
+   "conversion","window","click","days","dates","google","report","last"
   ],"sections":[
    [1,1,"Platform measurement changes, dated"],
    [10,2,"Dated changes"],
@@ -736,19 +734,19 @@
   ]},
   {"file":
    "senior-method.md",
-   "hash":"de803a5832",
+   "hash":"f1449ebc4b",
    "tags":[
-   "step","rules","contract","date","client","reply","round","worked"
+   "rules","step","date","client","contract","instructions","give","name"
   ],"sections":[
    [1,1,"Senior method: the closing moves"],
    [11,2,"1. End on the next step"],
    [16,2,"2. When the agency itself failed"],
    [35,2,"3. Carrying contract rules into the words you send"],
-   [61,2,"4. When two senior instructions pull apart"],
-   [74,2,"5. Working back from a target"],
-   [83,2,"6. When a rule bars a step"],
-   [96,2,"Choosing"],
-   [108,2,"Traps"]
+   [56,2,"4. When two senior instructions pull apart"],
+   [69,2,"5. Working back from a target"],
+   [78,2,"6. When a rule bars a step"],
+   [91,2,"Choosing"],
+   [103,2,"Traps"]
   ]},
   {"file":
    "shown-document.md",
@@ -763,77 +761,77 @@
   ]},
   {"file":
    "stakeholder-mapping.md",
-   "hash":"896c9059b1",
+   "hash":"5a8a11c7b0",
    "tags":[
-   "owner","contact","day-to-day","role","buyer","family","approver",
-   "champion"
+   "owner","contact","day-to-day","role","buyer","family","meetings",
+   "approver"
   ],"sections":[
    [1,1,"Framework: stakeholder mapping"],
-   [3,2,"When to use, and when not"],
-   [9,2,"The four roles at the client"],
-   [23,2,"How to map"],
-   [34,2,"Two hard cases"],
-   [76,2,"What each needs to hear"],
-   [88,2,"Rules"],
-   [97,2,"Worked mini-example"],
-   [105,2,"Failure modes"],
-   [112,2,"Choosing"],
-   [124,2,"Traps"]
+   [6,2,"When to use, and when not"],
+   [12,2,"The four roles at the client"],
+   [26,2,"How to map"],
+   [37,2,"Two hard cases"],
+   [79,2,"What each needs to hear"],
+   [91,2,"Rules"],
+   [100,2,"Worked mini-example"],
+   [108,2,"Failure modes"],
+   [115,2,"Choosing"],
+   [127,2,"Traps"]
   ]},
   {"file":
    "working-with-pm.md",
-   "hash":"ce8273b94e",
+   "hash":"593dcc090a",
    "tags":[
-   "client","manager","date","project","plan","working","slip","days"
+   "clients","manager","date","project","plan","working","slip","days"
   ],"sections":[
    [1,1,"Framework: working with the Project Manager"],
-   [6,2,"When to use, and when not"],
-   [11,2,"Who owns what"],
-   [23,2,"Operating rules"],
-   [41,2,"The responsibility matrix (RACI) for one client job"],
-   [63,2,"Promising a date: the arithmetic"],
-   [86,2,"Reading a status: green, amber, red"],
-   [98,2,"The slip protocol"],
-   [110,2,"Hand-offs"],
-   [117,2,"Worked mini-example"],
-   [125,2,"Choosing"],
-   [143,2,"Quality gate"],
-   [150,2,"Failure modes"]
+   [9,2,"When to use, and when not"],
+   [14,2,"Who owns what"],
+   [26,2,"Operating rules"],
+   [44,2,"The responsibility matrix (RACI) for one client job"],
+   [66,2,"Promising a date: the arithmetic"],
+   [89,2,"Reading a status: green, amber, red"],
+   [101,2,"The slip protocol"],
+   [113,2,"Hand-offs"],
+   [120,2,"Worked mini-example"],
+   [128,2,"Choosing"],
+   [146,2,"Quality gate"],
+   [153,2,"Failure modes"]
   ]}
  ]},
  {"dir":"library/g8","files":[
   {"file":
    "ai-talk-tracks.md",
-   "hash":"540894abb4",
+   "hash":"9ed9d3c373",
    "tags":[
-   "clients","tools","data","human","work","ai-assisted","ai-made",
-   "checked"
+   "clients","tools","data","checked","review","ai-made","objections",
+   "rules"
   ],"sections":[
    [1,1,"AI use with clients: disclosure, review and objections"],
    [10,2,"Facts to know"],
    [21,2,"Talk-track"],
-   [34,2,"Objections"],
-   [46,2,"Choosing"]
+   [33,2,"Objections"],
+   [45,2,"Choosing"]
   ]},
   {"file":
    "chase-payment.md",
-   "hash":"ed550f44cf",
+   "hash":"22f99aab51",
    "tags":[
-   "date","payment","legal","confirm","director","frameworks","invoice",
-   "letter"
+   "date","payment","legal","work","agent","confirm","director",
+   "frameworks"
   ],"sections":[
    [1,1,"Chasing payment and overdue conversations"],
-   [11,2,"Trigger"],
-   [16,2,"Steps and scripts"],
-   [35,2,"Legal routes (practice, to confirm with counsel)"],
-   [46,2,"Quality gate"],
-   [53,2,"Choosing"]
+   [14,2,"Trigger"],
+   [19,2,"Steps and scripts"],
+   [38,2,"Legal routes (practice, to confirm with counsel)"],
+   [49,2,"Quality gate"],
+   [56,2,"Choosing"]
   ]},
   {"file":
    "clause-reading.md",
-   "hash":"d0bf5c423a",
+   "hash":"3e95b0d93a",
    "tags":[
-   "clients","work","reading","terms","clause","fees","wants","counsel"
+   "work","clients","reading","terms","clause","fees","payment","wants"
   ],"sections":[
    [1,1,"Reading the clauses clients push back on"],
    [10,2,"The usual clauses, as a client sees them"],
@@ -842,30 +840,30 @@
   ]},
   {"file":
    "client-satisfaction.md",
-   "hash":"5b69471aac",
+   "hash":"ec2a33d908",
    "tags":[
    "score","answer","client","margin","minus","detractors","promoter",
    "question"
   ],"sections":[
    [1,1,"Client satisfaction: NPS, pulse and closing the loop"],
    [12,2,"Survey design"],
-   [25,2,"How far to trust a score (computed, run 2026-12-14)"],
-   [53,2,"Method rules"],
-   [69,2,"Response rules"],
-   [76,2,"Closing the loop"],
-   [85,2,"Choosing"]
+   [24,2,"How far to trust a score (computed, run 2026-12-14)"],
+   [52,2,"Method rules"],
+   [68,2,"Response rules"],
+   [75,2,"Closing the loop"],
+   [84,2,"Choosing"]
   ]},
   {"file":
    "creative-brief-craft.md",
-   "hash":"f31bacec58",
+   "hash":"a6690e3406",
    "tags":[
-   "insight","brief","test","proposition","idea","three","brand","first"
+   "insight","brief","proposition","test","idea","brand","first","three"
   ],"sections":[
    [1,1,"Creative brief craft: insight and proposition"],
    [11,2,"The parts"],
    [27,2,"Tests"],
    [40,2,"Method"],
-   [47,2,"Choosing"]
+   [46,2,"Choosing"]
   ]},
   {"file":
    "crm-log.md",
@@ -882,20 +880,20 @@
   ]},
   {"file":
    "cross-cultural-teams.md",
-   "hash":"2f19cfc344",
+   "hash":"d64c019249",
    "tags":[
    "teams","asian","person","frameworks","gulf","south","agenda","both"
   ],"sections":[
    [1,1,"Cross-cultural client teams"],
-   [14,2,"Method"],
-   [34,2,"Style notes (hypotheses, not facts)"],
-   [48,2,"Choosing"]
+   [16,2,"Method"],
+   [36,2,"Style notes (hypotheses, not facts)"],
+   [50,2,"Choosing"]
   ]},
   {"file":
    "difficult-client.md",
-   "hash":"f3505e9de1",
+   "hash":"fc310a0786",
    "tags":[
-   "scope","payment","work","client","methods","abuse","call","escalate"
+   "scope","payment","work","methods","abuse","client","escalate","first"
   ],"sections":[
    [1,1,"The difficult client"],
    [10,2,"Trigger"],
@@ -905,7 +903,7 @@
   ]},
   {"file":
    "executive-notes.md",
-   "hash":"a461de80bf",
+   "hash":"ca9edea498",
    "tags":[
    "need","decision","memos","three","date","film","line","page"
   ],"sections":[
@@ -917,62 +915,62 @@
   ]},
   {"file":
    "g8-meeting-basma-family-group.md",
-   "hash":"fd7b0f23a8",
+   "hash":"c917f5e75b",
    "tags":[
-   "card","group","basma","dates","gifts","host","recap","account"
+   "card","group","basma","dates","gifts","host","meeting","recap"
   ],"sections":[
    [1,1,"Example: a first meeting with a family group (Basma Hom…"],
-   [9,2,"Before"],
-   [19,2,"In the room"],
-   [28,2,"Gift case"],
-   [35,2,"After"],
-   [42,2,"What the example shows"],
-   [49,2,"Choosing"],
-   [60,2,"Traps"]
+   [12,2,"Before"],
+   [22,2,"In the room"],
+   [31,2,"Gift case"],
+   [38,2,"After"],
+   [45,2,"What the example shows"],
+   [52,2,"Choosing"],
+   [63,2,"Traps"]
   ]},
   {"file":
    "g8-overdue-chase-rimal.md",
-   "hash":"680ba2dac2",
+   "hash":"79400a954a",
    "tags":[
-   "letter","client","account","cause","days","formal","invoice","step"
+   "letter","clients","account","cause","days","formal","invoice","step"
   ],"sections":[
    [1,1,"Example: an overdue invoice (Rimal Roastery)"],
-   [8,2,"The input"],
-   [15,2,"The output (what was run)"],
-   [22,2,"What the account manager does"],
-   [36,2,"What the example shows"],
-   [42,2,"Choosing"],
-   [54,2,"Traps"]
+   [11,2,"The input"],
+   [18,2,"The output (what was run)"],
+   [25,2,"What the account manager does"],
+   [39,2,"What the example shows"],
+   [45,2,"Choosing"],
+   [57,2,"Traps"]
   ]},
   {"file":
    "g8-qbr-daleel.md",
-   "hash":"c003305d39",
+   "hash":"690efa0686",
    "tags":[
-   "bookings","months","score","answered","client","comments","cost",
+   "bookings","months","score","clients","answered","comments","cost",
    "first"
   ],"sections":[
    [1,1,"Example: a QBR and a satisfaction check (Daleel Home Ca…"],
-   [8,2,"Decision list (slide one)"],
-   [13,2,"Results"],
-   [21,2,"Satisfaction"],
-   [30,2,"Upsell"],
-   [36,2,"What the example shows"],
-   [43,2,"Choosing"],
-   [54,2,"Traps"],
-   [61,2,"Method check"]
+   [11,2,"Decision list (slide one)"],
+   [16,2,"Results"],
+   [24,2,"Satisfaction"],
+   [33,2,"Upsell"],
+   [39,2,"What the example shows"],
+   [46,2,"Choosing"],
+   [57,2,"Traps"],
+   [64,2,"Method check"]
   ]},
   {"file":
    "g8-renewal-price-rise-tharwa.md",
-   "hash":"12705cbd27",
+   "hash":"8d3b7c308c",
    "tags":[
-   "price","march","rate","scope","term","call","moves","offered"
+   "price","march","offers","rate","scope","term","call","full"
   ],"sections":[
    [1,1,"Example: a renewal with a price rise (Tharwa Advisory)"],
-   [7,2,"Calendar"],
-   [14,2,"The numbers"],
-   [22,2,"Options offered"],
-   [29,2,"Reply and walk-away"],
-   [37,2,"What the example shows"]
+   [10,2,"Calendar"],
+   [17,2,"The numbers"],
+   [25,2,"Options offered"],
+   [32,2,"Reply and walk-away"],
+   [40,2,"What the example shows"]
   ]},
   {"file":
    "gifts-and-hospitality.md",
@@ -1002,15 +1000,15 @@
   ]},
   {"file":
    "gulf-meeting-protocol.md",
-   "hash":"063c93481a",
+   "hash":"b138ea809f",
    "tags":[
-   "client","meeting","call","first","minutes","offer","culture","host"
+   "clients","meeting","calls","first","minutes","offer","culture","host"
   ],"sections":[
    [1,1,"Gulf meeting protocol"],
-   [13,2,"The run sheet"],
-   [42,2,"Departures"],
-   [52,2,"Choosing"],
-   [68,2,"Quality gate"]
+   [16,2,"The run sheet"],
+   [45,2,"Departures"],
+   [55,2,"Choosing"],
+   [71,2,"Quality gate"]
   ]},
   {"file":
    "index.md",
@@ -1050,7 +1048,7 @@
   ]},
   {"file":
    "large-buyer-procurement.md",
-   "hash":"9891ce0698",
+   "hash":"8407618080",
    "tags":[
    "payment","buyers","contract","register","supplier","document",
    "registration","renewals"
@@ -1058,20 +1056,20 @@
    [1,1,"Large buyers and government procurement"],
    [10,2,"How the system works"],
    [25,2,"Checklist for a first large-buyer account"],
-   [45,2,"Choosing"]
+   [46,2,"Choosing"]
   ]},
   {"file":
    "learning-loop.md",
-   "hash":"d4381ad917",
+   "hash":"c53272a9f2",
    "tags":[
-   "client","case","actions","meeting","project","account","causes",
+   "clients","meetings","case","actions","project","account","causes",
    "learning"
   ],"sections":[
    [1,1,"Year-end learning loop and case write-up"],
-   [10,2,"Trigger"],
-   [14,2,"Steps"],
-   [34,2,"Quality gate"],
-   [39,2,"Choosing"]
+   [13,2,"Trigger"],
+   [17,2,"Steps"],
+   [37,2,"Quality gate"],
+   [42,2,"Choosing"]
   ]},
   {"file":
    "names-and-titles.md",
@@ -1087,16 +1085,16 @@
   ]},
   {"file":
    "negotiation-moves.md",
-   "hash":"1746608358",
+   "hash":"43adf9ca97",
    "tags":[
-   "first","moves","negotiation","price","batna","never","trade",
-   "concessions"
+   "first","moves","negotiation","price","batna","never","calls",
+   "clients"
   ],"sections":[
    [1,1,"Negotiation moves"],
-   [12,2,"Prepare (before the call)"],
-   [21,2,"Moves"],
-   [39,2,"UAE practice notes"],
-   [46,2,"Choosing"]
+   [15,2,"Prepare (before the call)"],
+   [24,2,"Moves"],
+   [42,2,"UAE practice notes"],
+   [49,2,"Choosing"]
   ]},
   {"file":
    "numbers-storytelling.md",
@@ -1111,71 +1109,71 @@
   ]},
   {"file":
    "present-creative.md",
-   "hash":"1159ba82a1",
+   "hash":"b8bc68eb67",
    "tags":[
-   "work","criteria","decision","creative","route","show","brief",
+   "work","decision","criteria","route","creative","show","brief",
    "feedback"
   ],"sections":[
    [1,1,"Presenting creative work and getting a decision"],
    [11,2,"Trigger"],
    [17,2,"Steps"],
-   [51,2,"Quality gate"],
-   [56,2,"Choosing"]
+   [50,2,"Quality gate"],
+   [55,2,"Choosing"]
   ]},
   {"file":
    "price-rise-talk.md",
-   "hash":"90c0b95f4c",
+   "hash":"f8aa1cc545",
    "tags":[
    "rates","rise","contract","scope","costs","term","date","hold"
   ],"sections":[
    [1,1,"The price-rise conversation"],
-   [10,2,"Method"],
-   [33,2,"Script (fictional Tharwa Advisory, package AED 18,000)"],
-   [40,2,"Choosing"]
+   [13,2,"Method"],
+   [36,2,"Script (fictional Tharwa Advisory, package AED 18,000)"],
+   [43,2,"Choosing"]
   ]},
   {"file":
    "qbr-template.md",
-   "hash":"d80fd000cd",
+   "hash":"081bfb6ba0",
    "tags":[
-   "client","quarterly","decision","list","goals","numbered","yyyy-mm-dd",
-   "base"
+   "clients","quarterly","decision","list","goals","numbered",
+   "yyyy-mm-dd","base"
   ],"sections":[
    [1,1,"QBR template"],
-   [43,2,"Choosing"],
-   [57,2,"Traps"]
+   [46,2,"Choosing"],
+   [60,2,"Traps"]
   ]},
   {"file":
    "qbr.md",
-   "hash":"06995a5e04",
+   "hash":"a06c2637a2",
    "tags":[
    "decision","deck","goals","plan","results","next","numbers",
    "quarterly"
   ],"sections":[
    [1,1,"Quarterly business review"],
-   [9,2,"Trigger"],
-   [14,2,"Steps"],
-   [30,2,"Agenda (60 minutes)"],
-   [39,2,"Deck outline"],
-   [45,2,"Quality gate"],
-   [51,2,"Choosing"]
+   [12,2,"Trigger"],
+   [17,2,"Steps"],
+   [33,2,"Agenda (60 minutes)"],
+   [42,2,"Deck outline"],
+   [48,2,"Quality gate"],
+   [54,2,"Choosing"]
   ]},
   {"file":
    "remote-meetings.md",
-   "hash":"a9061c4e63",
+   "hash":"8a8b31b9af",
    "tags":[
-   "record","meetings","call","whatsapp","client","approvals","consent",
+   "meetings","record","calls","client","whatsapp","approvals","consent",
    "decision"
   ],"sections":[
    [1,1,"Online and hybrid client meetings"],
-   [9,2,"Method"],
-   [32,2,"WhatsApp calls"],
-   [38,2,"Choosing"]
+   [12,2,"Method"],
+   [35,2,"WhatsApp calls"],
+   [41,2,"Choosing"]
   ]},
   {"file":
    "renewal.md",
-   "hash":"59e5d7433e",
+   "hash":"1b78821382",
    "tags":[
-   "renewal","notice","price","term","client","meeting","scope","date"
+   "renewal","notice","price","term","client","scope","date","meetings"
   ],"sections":[
    [1,1,"Renewal and retention motion"],
    [10,2,"Renewal calendar (packages)"],
@@ -1188,16 +1186,16 @@
   ]},
   {"file":
    "upsell-method.md",
-   "hash":"f1e7b5bc4c",
+   "hash":"88880193b2",
    "tags":[
-   "client","service","results","account","first","same","expansion",
+   "clients","service","results","account","first","same","expansion",
    "next"
   ],"sections":[
    [1,1,"Upsell, cross-sell and expansion"],
-   [9,2,"Method"],
-   [30,2,"Types"],
-   [38,2,"Rules"],
-   [45,2,"Choosing"]
+   [12,2,"Method"],
+   [33,2,"Types"],
+   [41,2,"Rules"],
+   [48,2,"Choosing"]
   ]},
   {"file":
    "vague-ask-hypothesis.md",
@@ -1229,10 +1227,10 @@
   ]},
   {"file":
    "choosing-by-client-type.md",
-   "hash":"ef1dc59af3",
+   "hash":"26567ab5ee",
    "tags":[
-   "client","escalation","first","present","senior","table","client's",
-   "group"
+   "client","escalation","first","senior","table","client's","group",
+   "present"
   ],"sections":[
    [1,1,"Choosing how to present or escalate by client type"],
    [15,2,"Three questions"],
@@ -1257,9 +1255,9 @@
   ]},
   {"file":
    "choosing-scope-option.md",
-   "hash":"ed1549de3b",
+   "hash":"938d35ddaf",
    "tags":[
-   "work","options","client","date","fits","record","scope","offer"
+   "work","client","options","date","fits","record","offer","option"
   ],"sections":[
    [1,1,"Choosing the scope option in a change request"],
    [14,2,"Options"],
@@ -1269,7 +1267,7 @@
   ]},
   {"file":
    "client-crisis-desk.md",
-   "hash":"057df6781d",
+   "hash":"699029418b",
    "tags":[
    "post","desk","adviser","clock","minutes","times","approver","client"
   ],"sections":[
@@ -1340,20 +1338,20 @@
  {"dir":"playbooks","files":[
   {"file":
    "account-health.md",
-   "hash":"5dab8ef336",
+   "hash":"215c06c53f",
    "tags":[
    "renewal","results","account","days","done","review","goal","health"
   ],"sections":[
    [1,1,"Playbook: manage account health, retention and growth"],
-   [3,2,"Trigger"],
-   [10,2,"Inputs"],
-   [20,2,"Steps"],
-   [61,2,"Decision points"],
-   [78,2,"Quality gate"],
-   [84,2,"Output"],
-   [89,2,"Failure modes"],
-   [103,2,"Effort"],
-   [107,2,"Choosing"]
+   [6,2,"Trigger"],
+   [13,2,"Inputs"],
+   [23,2,"Steps"],
+   [64,2,"Decision points"],
+   [81,2,"Quality gate"],
+   [87,2,"Output"],
+   [92,2,"Failure modes"],
+   [106,2,"Effort"],
+   [110,2,"Choosing"]
   ]},
   {"file":
    "deliverable-signoff.md",
@@ -1375,51 +1373,51 @@
   ]},
   {"file":
    "escalation-talks.md",
-   "hash":"a02bb26b77",
+   "hash":"778f5cdc8e",
    "tags":[
-   "client","call","note","first","date","facts","offered","hold"
+   "clients","calls","note","first","date","facts","hold","offered"
   ],"sections":[
    [1,1,"Playbook: escalate and hold difficult conversations"],
-   [3,2,"Trigger"],
-   [10,2,"Inputs"],
-   [19,2,"Steps"],
-   [54,2,"Decision points"],
-   [72,2,"First hour of a public error"],
-   [95,2,"A wrong offer posted by our own agent"],
-   [107,2,"A cultural error in a sensitive season"],
-   [118,2,"Clock targets"],
-   [132,2,"Follow-ups on working days"],
-   [141,2,"Prevention list for a money error in a live advert"],
-   [154,2,"Holding lines"],
-   [167,2,"The press rule"],
-   [176,2,"Evidence preservation"],
-   [185,2,"Liability cap and remedies"],
-   [198,2,"Cover when the Managing Director cannot be reached"],
-   [210,2,"Quality gate"],
-   [215,2,"Output"],
-   [219,2,"Failure modes"],
-   [230,2,"Effort"],
-   [234,2,"Choosing"]
+   [6,2,"Trigger"],
+   [13,2,"Inputs"],
+   [22,2,"Steps"],
+   [57,2,"Decision points"],
+   [75,2,"First hour of a public error"],
+   [98,2,"A wrong offer posted by our own agent"],
+   [110,2,"A cultural error in a sensitive season"],
+   [121,2,"Clock targets"],
+   [135,2,"Follow-ups on working days"],
+   [144,2,"Prevention list for a money error in a live advert"],
+   [157,2,"Holding lines"],
+   [170,2,"The press rule"],
+   [179,2,"Evidence preservation"],
+   [188,2,"Liability cap and remedies"],
+   [201,2,"Cover when the Managing Director cannot be reached"],
+   [213,2,"Quality gate"],
+   [218,2,"Output"],
+   [222,2,"Failure modes"],
+   [233,2,"Effort"],
+   [237,2,"Choosing"]
   ]},
   {"file":
    "feedback-rounds.md",
-   "hash":"2f3f1d6a7d",
+   "hash":"04fee73b5d",
    "tags":[
-   "rounds","brief","feedback","client","counted","approval","items",
-   "client's"
+   "rounds","brief","feedback","client","changes","client's","counted",
+   "items"
   ],"sections":[
    [1,1,"Playbook: handle feedback and revision rounds"],
    [3,2,"Trigger"],
    [8,2,"Inputs"],
    [17,2,"Steps"],
    [46,2,"Decision points"],
-   [65,2,"A counted round, and what comes after"],
-   [83,2,"Two ideas, one day"],
-   [117,2,"Quality gate"],
-   [122,2,"Output"],
-   [130,2,"Failure modes"],
-   [143,2,"Effort"],
-   [147,2,"Choosing"]
+   [66,2,"A counted round, and what comes after"],
+   [85,2,"Two ideas, one day"],
+   [119,2,"Quality gate"],
+   [124,2,"Output"],
+   [132,2,"Failure modes"],
+   [145,2,"Effort"],
+   [149,2,"Choosing"]
   ]},
   {"file":
    "inherited-account-and-billing.md",
@@ -1436,30 +1434,30 @@
   ]},
   {"file":
    "integrated-campaign.md",
-   "hash":"dee889b936",
+   "hash":"626059d18f",
    "tags":[
    "creators","approval","workstream","claims","owner","permits","dates",
    "media"
   ],"sections":[
    [1,1,"Playbook: oversee an integrated campaign"],
-   [5,2,"When to use, and when not"],
-   [14,2,"Who owns each workstream"],
-   [32,2,"Steps"],
-   [66,2,"Worked example: Sahaab, laser season launch"],
-   [77,2,"Worked workstream table: Sahaab (filled)"],
-   [98,2,"Failure modes"],
-   [104,2,"Choosing"]
+   [8,2,"When to use, and when not"],
+   [17,2,"Who owns each workstream"],
+   [35,2,"Steps"],
+   [69,2,"Worked example: Sahaab, laser season launch"],
+   [80,2,"Worked workstream table: Sahaab (filled)"],
+   [101,2,"Failure modes"],
+   [107,2,"Choosing"]
   ]},
   {"file":
    "monthly-report.md",
-   "hash":"d7e9bbf09d",
+   "hash":"17eb1acee5",
    "tags":[
-   "report","client","results","monthly","done","goal","headline","lead"
+   "report","results","client","done","goal","headline","lead","monthly"
   ],"sections":[
    [1,1,"Playbook: review and deliver the monthly report"],
    [3,2,"Trigger"],
-   [9,2,"Inputs"],
-   [20,2,"Steps"],
+   [10,2,"Inputs"],
+   [21,2,"Steps"],
    [58,2,"Decision points"],
    [74,2,"Quality gate"],
    [80,2,"Output"],
@@ -1469,134 +1467,133 @@
   ]},
   {"file":
    "offboarding.md",
-   "hash":"d858803f09",
+   "hash":"988647e240",
    "tags":[
    "client","date","data","list","close","access","done","account"
   ],"sections":[
    [1,1,"Playbook: pause, cancel and offboard a client"],
-   [3,2,"Trigger"],
-   [12,2,"Why it works this way"],
-   [24,2,"Inputs"],
-   [33,2,"Who decides"],
-   [42,2,"Steps"],
-   [93,2,"Close pack"],
-   [105,2,"Decision points"],
-   [116,2,"Failure modes"],
-   [128,2,"Output"],
-   [134,2,"Choosing"]
+   [6,2,"Trigger"],
+   [15,2,"Why it works this way"],
+   [27,2,"Inputs"],
+   [36,2,"Who decides"],
+   [45,2,"Steps"],
+   [96,2,"Close pack"],
+   [108,2,"Decision points"],
+   [119,2,"Failure modes"],
+   [131,2,"Output"],
+   [137,2,"Choosing"]
   ]},
   {"file":
    "partnerships-and-sponsorship.md",
-   "hash":"b3564eba5c",
+   "hash":"3707644ffa",
    "tags":[
-   "activation","right","sponsorship","term","approvals","counsel",
-   "client's","data"
+   "activation","sponsorship","right","term","approvals","counsel",
+   "events","client's"
   ],"sections":[
    [1,1,"Playbook: sponsorship and government programmes"],
-   [6,2,"When to use, and when not"],
-   [17,2,"A. Sponsorship and rights-holder partnership"],
-   [46,3,"Sponsorship value arithmetic and term table"],
-   [79,2,"What goes to the Managing Director and to counsel"],
-   [93,2,"B. Ministry and government-entity programmes"],
-   [115,2,"Failure modes"],
-   [123,2,"Choosing"]
+   [9,2,"When to use, and when not"],
+   [20,2,"A. Sponsorship and rights-holder partnership"],
+   [49,3,"Sponsorship value arithmetic and term table"],
+   [82,2,"What goes to the Managing Director and to counsel"],
+   [96,2,"B. Ministry and government-entity programmes"],
+   [118,2,"Failure modes"],
+   [126,2,"Choosing"]
   ]},
   {"file":
    "pitch-support.md",
-   "hash":"6a82eb533b",
+   "hash":"5c7d2d2396",
    "tags":[
-   "tender","hours","client","proposal","date","managing","buyer",
+   "tender","hours","proposal","client","date","managing","buyer",
    "director"
   ],"sections":[
    [1,1,"Playbook: proposal, RFP and tender support"],
-   [6,2,"When to use, and when not"],
-   [17,2,"Who does what"],
-   [35,2,"Steps"],
-   [74,2,"UAE tender notes"],
-   [95,2,"Brief-and-judge review of the proposal"],
-   [111,2,"Worked example: Tharwa Advisory invites a bid"],
-   [123,2,"Failure modes"],
-   [131,2,"Choosing"]
+   [9,2,"When to use, and when not"],
+   [20,2,"Who does what"],
+   [38,2,"Steps"],
+   [77,2,"UAE tender notes"],
+   [98,2,"Brief-and-judge review of the proposal"],
+   [114,2,"Worked example: Tharwa Advisory invites a bid"],
+   [126,2,"Failure modes"],
+   [134,2,"Choosing"]
   ]},
   {"file":
    "present-strategy.md",
-   "hash":"bd7531d2d4",
+   "hash":"19c2157bdb",
    "tags":[
    "client","decision","approval","done","work","cost","deck","goal"
   ],"sections":[
    [1,1,"Playbook: present a strategy or body of work and win cl…"],
-   [3,2,"Trigger"],
-   [9,2,"Inputs"],
-   [19,2,"Steps"],
-   [61,2,"Decision points"],
-   [76,2,"Quality gate"],
-   [81,2,"Output"],
-   [90,2,"Failure modes"],
-   [101,2,"Effort"],
-   [105,2,"Choosing"]
+   [6,2,"Trigger"],
+   [12,2,"Inputs"],
+   [22,2,"Steps"],
+   [64,2,"Decision points"],
+   [79,2,"Quality gate"],
+   [84,2,"Output"],
+   [93,2,"Failure modes"],
+   [104,2,"Effort"],
+   [108,2,"Choosing"]
   ]},
   {"file":
    "present-the-plan-and-field-work.md",
-   "hash":"666705ba63",
+   "hash":"34b5f239d9",
    "tags":[
-   "lines","client","done","date","work","reshoot","shoot","words"
+   "lines","client","done","date","shoots","work","piece","reshoot"
   ],"sections":[
    [1,1,"Playbook: present the plan and the field work to a clie…"],
-   [3,2,"Trigger"],
-   [8,2,"Inputs"],
-   [13,2,"Steps"],
-   [37,2,"Decision points"],
-   [48,2,"Quality gate"],
-   [53,2,"Output"],
-   [56,2,"Failure modes"],
-   [60,2,"Effort"],
-   [63,2,"Choosing"]
+   [5,2,"Trigger"],
+   [10,2,"Inputs"],
+   [15,2,"Steps"],
+   [40,2,"Decision points"],
+   [51,2,"Quality gate"],
+   [56,2,"Output"],
+   [59,2,"Failure modes"],
+   [63,2,"Effort"],
+   [66,2,"Choosing"]
   ]},
   {"file":
    "preview-clock.md",
-   "hash":"a93e112f78",
+   "hash":"39f2b19e9a",
    "tags":[
-   "piece","client","window","final","first","hour","preview","approval"
+   "piece","client","window","approval","preview","final","first","hour"
   ],"sections":[
    [1,1,"Playbook: the preview clock"],
    [3,2,"Trigger"],
    [9,2,"The clock (read first)"],
-   [25,2,"Numbered checks (run in order)"],
-   [72,2,"Worked case"],
-   [90,2,"Refunds and credits"],
-   [108,2,"Linked facts"]
+   [26,2,"Numbered checks (run in order)"],
+   [73,2,"Worked case"],
+   [91,2,"Refunds and credits"],
+   [109,2,"Linked facts"]
   ]},
   {"file":
    "production-handover.md",
-   "hash":"03038aad03",
+   "hash":"61c290b048",
    "tags":[
-   "date","master","version","delivery","right","arabic","asset",
-   "booking"
+   "date","master","book","version","delivery","media","right","arabic"
   ],"sections":[
    [1,1,"Playbook: production hand-over and asset delivery"],
-   [5,2,"When to use, and when not"],
-   [16,2,"Steps"],
-   [54,2,"Outdoor booking: cancel window and creative swap"],
-   [84,2,"Retail and print notes [judgment]"],
-   [90,2,"Worked example: Rimal Roastery capsule launch"],
-   [98,2,"Failure modes"],
-   [105,2,"Choosing"]
+   [7,2,"When to use, and when not"],
+   [18,2,"Steps"],
+   [56,2,"Outdoor booking: cancel window and creative swap"],
+   [86,2,"Retail and print notes [judgment]"],
+   [92,2,"Worked example: Rimal Roastery capsule launch"],
+   [100,2,"Failure modes"],
+   [107,2,"Choosing"]
   ]},
   {"file":
    "recommend-after-assessment.md",
-   "hash":"3287df1317",
+   "hash":"010a51dab1",
    "tags":[
-   "client","tiers","assessments","never","price","line","month","done"
+   "client","tiers","assessments","price","never","done","holds","line"
   ],"sections":[
    [1,1,"Playbook: the agency recommends, after assessing a clie…"],
    [34,2,"Social-media quote: two packages from one plan"],
    [55,2,"Steps"],
-   [193,2,"Two tracks from day one"],
-   [217,2,"Decision points"],
-   [240,2,"Quality gate"],
-   [254,2,"Failure modes"],
-   [273,2,"Effort"],
-   [278,2,"Choosing"]
+   [185,2,"Two tracks from day one"],
+   [209,2,"Decision points"],
+   [232,2,"Quality gate"],
+   [246,2,"Failure modes"],
+   [265,2,"Effort"],
+   [270,2,"Choosing"]
   ]},
   {"file":
    "regulated-launch.md",
@@ -1617,107 +1614,106 @@
   ]},
   {"file":
    "request-to-brief.md",
-   "hash":"9347f60903",
+   "hash":"cd3969a651",
    "tags":[
-   "brief","scope","client","request","done","date","change","start"
+   "brief","client","scope","request","done","date","calls","change"
   ],"sections":[
    [1,1,"Playbook: turn a client request into an internal brief"],
-   [3,2,"Trigger"],
-   [10,2,"Inputs"],
-   [25,2,"Steps"],
-   [60,2,"Decision points"],
-   [76,2,"Quality gate"],
-   [81,2,"Output"],
-   [87,2,"Failure modes"],
-   [99,2,"Effort"],
-   [104,2,"Choosing"]
+   [6,2,"Trigger"],
+   [13,2,"Inputs"],
+   [28,2,"Steps"],
+   [63,2,"Decision points"],
+   [79,2,"Quality gate"],
+   [84,2,"Output"],
+   [90,2,"Failure modes"],
+   [102,2,"Effort"],
+   [107,2,"Choosing"]
   ]},
   {"file":
    "roster-review.md",
-   "hash":"9a60a47fc1",
+   "hash":"b805c863a4",
    "tags":[
-   "price","working","first","meeting","director","frameworks","lead",
-   "managing"
+   "price","meetings","working","first","clients","director","frameworks",
+   "lead"
   ],"sections":[
    [1,1,"Playbook: roster review and a new sponsor's first ten d…"],
-   [6,2,"When to use, and when not"],
-   [13,2,"The first ten working days"],
-   [38,2,"Value ledger before price"],
-   [55,2,"The position paper (for the Managing Director)"],
-   [67,2,"Working with the former sponsor"],
-   [72,2,"Failure modes"],
-   [79,2,"Choosing"]
+   [9,2,"When to use, and when not"],
+   [16,2,"The first ten working days"],
+   [41,2,"Value ledger before price"],
+   [58,2,"The position paper (for the Managing Director)"],
+   [70,2,"Working with the former sponsor"],
+   [75,2,"Failure modes"],
+   [82,2,"Choosing"]
   ]},
   {"file":
    "scope-change.md",
-   "hash":"6cf38d6908",
+   "hash":"cc0da1466d",
    "tags":[
-   "scope","client","orders","request","signed","swap","date","price"
+   "scope","clients","orders","request","signed","swap","date","price"
   ],"sections":[
    [1,1,"Playbook: control scope and change"],
-   [3,2,"Trigger"],
-   [9,2,"The rules that bind this playbook"],
-   [23,2,"Inputs"],
-   [33,2,"Steps"],
-   [72,2,"Decision points"],
-   [93,2,"Quality gate"],
-   [99,2,"Output"],
-   [104,2,"Failure modes"],
-   [117,2,"Effort"],
-   [121,2,"Choosing"]
+   [6,2,"Trigger"],
+   [12,2,"The rules that bind this playbook"],
+   [26,2,"Inputs"],
+   [36,2,"Steps"],
+   [75,2,"Decision points"],
+   [96,2,"Quality gate"],
+   [102,2,"Output"],
+   [107,2,"Failure modes"],
+   [120,2,"Effort"],
+   [124,2,"Choosing"]
   ]},
   {"file":
    "standalone-service-orders.md",
-   "hash":"1afa544273",
+   "hash":"1f5a007b41",
    "tags":[
-   "client","rounds","orders","revision","asks","content","service",
-   "done"
+   "client","rounds","orders","service","asks","done","inquiry","point"
   ],"sections":[
    [1,1,"Playbook: standalone service orders"],
    [3,2,"Trigger"],
    [7,2,"The service list the client is offered (LEDGER 4gk, 4gq)"],
-   [18,2,"Inputs"],
-   [22,2,"Steps"],
-   [43,2,"Decision points"],
-   [52,2,"Quality gate"],
-   [56,2,"Output"],
-   [59,2,"Failure modes"],
-   [64,2,"Effort"],
-   [67,2,"Choosing"]
+   [16,2,"Inputs"],
+   [20,2,"Steps"],
+   [42,2,"Decision points"],
+   [51,2,"Quality gate"],
+   [55,2,"Output"],
+   [58,2,"Failure modes"],
+   [63,2,"Effort"],
+   [66,2,"Choosing"]
   ]},
   {"file":
    "team-leadership.md",
-   "hash":"24329a3378",
+   "hash":"f36bec8d47",
    "tags":[
-   "client","first","weekly","account","date","days","decision","person"
+   "clients","first","weekly","account","date","days","decision","person"
   ],"sections":[
    [1,1,"Playbook: lead and mentor the account team"],
-   [5,2,"When to use, and when not"],
-   [14,2,"Principles"],
-   [22,2,"Steps"],
-   [59,2,"Standards for client writing"],
-   [67,2,"Worked example: a new executive on Daleel"],
-   [77,2,"Worked example: a stretch task, not a rescue"],
-   [87,2,"Failure modes"],
-   [94,2,"Choosing"]
+   [8,2,"When to use, and when not"],
+   [17,2,"Principles"],
+   [25,2,"Steps"],
+   [62,2,"Standards for client writing"],
+   [70,2,"Worked example: a new executive on Daleel"],
+   [80,2,"Worked example: a stretch task, not a rescue"],
+   [90,2,"Failure modes"],
+   [97,2,"Choosing"]
   ]},
   {"file":
    "weekly-meeting.md",
-   "hash":"a1550f8625",
+   "hash":"37a01061e5",
    "tags":[
-   "decisions","client","update","done","meeting","client-update",
-   "weekly","actions"
+   "update","decisions","client","done","client-update","weekly",
+   "working","actions"
   ],"sections":[
    [1,1,"Playbook: write the weekly update"],
    [3,2,"Trigger"],
    [10,2,"Inputs"],
    [20,2,"Steps"],
-   [43,2,"Decision points"],
-   [58,2,"Quality gate"],
-   [63,2,"Output"],
-   [67,2,"Failure modes"],
-   [79,2,"Effort"],
-   [83,2,"Choosing"]
+   [42,2,"Decision points"],
+   [55,2,"Quality gate"],
+   [60,2,"Output"],
+   [64,2,"Failure modes"],
+   [76,2,"Effort"],
+   [80,2,"Choosing"]
   ]}
  ]},
  {"dir":"templates","files":[
@@ -1732,26 +1728,26 @@
   ]},
   {"file":
    "agency-recommendation.md",
-   "hash":"569aeb73d5",
+   "hash":"72a5e3d7df",
    "tags":[
-   "client","line","tier","period","choice","name","reads","saying"
+   "client","line","tiers","name","choice","reads","saying","signed"
   ],"sections":[
    [1,1,"Template: agency-recommendation"]
   ]},
   {"file":
    "client-update.md",
-   "hash":"2e17cdca9a",
+   "hash":"3104dcc56d",
    "tags":[
-   "date","weekly","yyyy-mm-dd","client","decisions","name","line",
+   "date","weekly","client","decisions","name","yyyy-mm-dd","line",
    "correction"
   ],"sections":[
    [1,1,"Template: client-update"],
-   [67,2,"Variant: integrated weekly status, several workstreams"],
-   [86,2,"Variant: correction notice"]
+   [66,2,"Variant: integrated weekly status, several workstreams"],
+   [85,2,"Variant: correction notice"]
   ]},
   {"file":
    "escalation.md",
-   "hash":"2b860f6fe0",
+   "hash":"75d77caacc",
    "tags":[
    "client","note","yyyy-mm-dd","decision","unknown","cost","date",
    "escalation"
@@ -1770,18 +1766,18 @@
   ]},
   {"file":
    "website-brief.md",
-   "hash":"fc7b571e00",
+   "hash":"a03cfd45d7",
    "tags":[
-   "pages","client","date","yyyy-mm-dd","goals","naming","name","proof"
+   "client","pages","date","yyyy-mm-dd","goals","naming","name","proof"
   ],"sections":[
    [1,1,"Template: website-brief"]
   ]},
   {"file":
    "website-motion-choice.md",
-   "hash":"688653f12a",
+   "hash":"f227b65939",
    "tags":[
-   "client","yyyy-mm-dd","choice","animated","motion","name","owner",
-   "static"
+   "client","yyyy-mm-dd","choice","animated","motion","name",
+   "account-manager","asked"
   ],"sections":[
    [1,1,"Template: website-motion-choice"]
   ]},

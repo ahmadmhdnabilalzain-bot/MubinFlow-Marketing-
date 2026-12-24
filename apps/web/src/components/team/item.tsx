@@ -32,6 +32,7 @@ function Moves({ i, me, lang, from }: { i: QueueItem; me: TeamPerson;
   const field = `note-${i.id.replace(/\W+/g, "-")}`;
   return <form action={move} className="mt-4 grid gap-3">
     <input type="hidden" name="id" value={i.id} />
+    <input type="hidden" name="at" value={i.at} />
     <input type="hidden" name="from" value={from} />
     {free ? <Field id={field} label={say(WORDS.note, lang)}>
       <Textarea name="note" dir="auto" maxLength={500} /></Field> : null}

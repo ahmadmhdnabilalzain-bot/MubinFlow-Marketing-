@@ -1,5 +1,9 @@
 # Home services: maintenance, cleaning and moving
 
+> Not sold by us: email or WhatsApp campaigns, creators, influencers,
+> UGC and shoots. Where named below it is the client's own work; do
+> not offer it.
+
 Verified: 2026-12-06. Worked case: Daleel Home Care (fictional), 60
 technicians in Abu Dhabi and Al Ain.
 

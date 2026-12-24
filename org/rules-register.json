@@ -238,7 +238,8 @@
     "for English and `IBM Plex Sans Arabic` for Arabic, both ",
     "self-hosted as WOFF2. `SF Pro` and `SF Arabic` are reached ",
     "only through the system stack (`-apple-system`, ",
-    "`system-ui`), never shipped as files."
+    "`system-ui`), never shipped as files. A client brand's own ",
+    "font is kept (4lu)."
    ],
    "applies": [
     "page",
@@ -519,7 +520,8 @@
    "words": [
     "Dividers: 4sd wins. Hairlines are 0.5 px at about 6 per ",
     "cent. Focus rings are not dividers: they stay clearly ",
-    "visible (2 px, accessible contrast) on every control."
+    "visible (a 3 px outline offset 2 px, 3:1 against control ",
+    "and page) on every control."
    ],
    "applies": [
     "page",
@@ -619,8 +621,9 @@
     "above; Inter (text cut, or the variable font's optical ",
     "size) for body and labels, because Display is drawn for ",
     "large sizes and reads worse small. Arabic: IBM Plex Sans ",
-    "Arabic. Roboto only when a government client must follow ",
-    "the UAE government design system."
+    "Arabic. A client brand's own font is kept (4lu). Roboto ",
+    "only when a government client must follow the UAE ",
+    "government design system."
    ],
    "applies": [
     "page",
@@ -740,13 +743,16 @@
     "group": "Type and hierarchy"
    },
    "words": [
-    "Display headings tracked tight (about -1 to -2 per cent); ",
-    "never letter-spaced lowercase. Body lines 60 to 75 ",
-    "characters. No centred body text longer than three lines."
+    "Display headings tracked tight (-0.02 to -0.04 em from 40 ",
+    "px, -0.01 to -0.02 em from 20 to 40 px); never ",
+    "letter-spaced lowercase, never tracked Arabic. Body lines ",
+    "60 to 75 characters. No centred body text longer than ",
+    "three lines."
    ],
    "applies": [
     "page",
-    "picture"
+    "picture",
+    "arabic"
    ],
    "check": "code",
    "gate": [
@@ -861,7 +867,8 @@
    },
    "words": [
     "Neutrals are tinted with the brand hue; never flat grey ",
-    "such as #888, never pure black #000 or pure white."
+    "such as #888, never pure white. Pure black is free to use ",
+    "(5bb)."
    ],
    "applies": [
     "page",
@@ -1541,9 +1548,9 @@
    },
    "words": [
     "Hand-coded inline SVG drawing scenes, objects, products, ",
-    "arches, bottles, people or abstract shapes. Inline SVG is ",
-    "only for 16 to 24 px one-colour UI icons at a 1.25 px ",
-    "stroke."
+    "arches, bottles, people or abstract shapes. Code draws ",
+    "only lettering (5bd), small one-colour UI icons (16 to 24 ",
+    "px, 1.25 px stroke) and bars or lines of real figures."
    ],
    "applies": [
     "page",
@@ -1637,8 +1644,9 @@
     "\"Content approval\"): studio-lit editorial photographs or ",
     "photoreal 3D renders (real glass with caustic refraction, ",
     "architectural shadow, tactile paper and stone), always ",
-    "made with Nano Banana 3 (4sg). No stock or free-library ",
-    "photographs. Never CSS or SVG drawings."
+    "made with our picture models (Nano Banana 3, Flux 3.1 or ",
+    "Muse Image 2, by kind of picture). No stock or ",
+    "free-library photographs. Never CSS or SVG drawings."
    ],
    "applies": [
     "page",
@@ -1713,7 +1721,8 @@
     "group": "Self-audit"
    },
    "words": [
-    "Any <svg> larger than 28 px fails: replace it with a ",
+    "Any <svg> larger than 28 px that is not lettering (5bd) or ",
+    "bars and lines of real figures fails: replace it with a ",
     "photoreal image or a 3D canvas."
    ],
    "applies": [
@@ -1761,11 +1770,11 @@
    },
    "words": [
     "Any flat light-mode card layout in our app or an in-app ",
-    "preview fails: it becomes dark obsidian glass (#08080A ",
-    "void, heavy backdrop blur, 0.5 px hairlines). A client's ",
-    "own site keeps the palette of the concept the client ",
-    "chose, but never flat template cards. #08080A is the ",
-    "deepest void; the brand inks sit above it."
+    "preview fails: it becomes dark obsidian glass (heavy ",
+    "backdrop blur, 0.5 px hairlines). A client's own site ",
+    "keeps the palette of the concept the client chose, but ",
+    "never flat template cards. Pure black is free to use ",
+    "(5bb)."
    ],
    "applies": [
     "page",
@@ -22612,6 +22621,9 @@
     "also thinking like beginners\""
    ],
    "applies": [
+    "picture",
+    "logo",
+    "seo",
     "flow"
    ],
    "check": "code",
@@ -22625,7 +22637,7 @@
     "packages/piece-make/tests/social.test.ts",
     "tools/floor-social.test.mjs"
    ],
-   "kinds": "all"
+   "kinds": "all-but:website"
   },
   {
    "id": "L-4nu",
@@ -23209,7 +23221,8 @@
     "literally everything\""
    ],
    "applies": [
-    "process"
+    "arabic",
+    "copy"
    ],
    "check": "code",
    "evidence": [
@@ -23269,7 +23282,8 @@
     "or opus are not wasting tokens by splitting into frames\""
    ],
    "applies": [
-    "process"
+    "arabic",
+    "copy"
    ],
    "check": "code",
    "evidence": [
@@ -23290,7 +23304,10 @@
     "\"actually this way better even\""
    ],
    "applies": [
-    "picture"
+    "arabic",
+    "picture",
+    "flow",
+    "copy"
    ],
    "check": "code",
    "evidence": [
@@ -25632,8 +25649,11 @@
     "services breakdown\""
    ],
    "applies": [
+    "picture",
     "logo",
-    "card"
+    "card",
+    "seo",
+    "flow"
    ],
    "check": "code",
    "evidence": [
@@ -25642,7 +25662,7 @@
     "tools/knowledge-pool.test.mjs",
     "tools/knowledge-pool.test.mjs"
    ],
-   "kinds": "logo-and-identity"
+   "kinds": "all-but:website"
   },
   {
    "id": "L-4tx",
@@ -25679,6 +25699,7 @@
     "whatever\""
    ],
    "applies": [
+    "picture",
     "flow"
    ],
    "check": "code",
@@ -25687,7 +25708,7 @@
     "tools/gen-loop-scan.test.mjs",
     "tools/gen-loop-live.test.mjs"
    ],
-   "kinds": "all"
+   "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
    "id": "L-4tz",
@@ -29558,13 +29579,11 @@
     "\"fine install what is needed only and skip the rest\""
    ],
    "applies": [
-    "process"
+    "flow"
    ],
-   "check": "n/a",
-   "reasonKey": "fact",
-   "reason": [
-    "fact (ledger map): a one-time order, given out as one ",
-    "brief; its test follows"
+   "check": "code",
+   "evidence": [
+    "tools/three-video-sources.test.mjs"
    ],
    "kinds": "all"
   },
@@ -29765,13 +29784,11 @@
    "applies": [
     "process"
    ],
-   "check": "review",
-   "reasonKey": "open",
-   "reason": [
-    "no code check fails on a breach yet (ledger map: partial). ",
-    "One list of allowed film sizes, read by request, ",
-    "enlargement and export; a 4K film is refused before ",
-    "anything is spent, with tests."
+   "check": "code",
+   "evidence": [
+    "tools/film-sizes.test.mjs",
+    "packages/media-gen/tests/film-sizes.test.ts",
+    "packages/edit/tests/film-sizes.test.ts"
    ],
    "kinds": "all"
   },
@@ -29940,6 +29957,107 @@
     "every gate reads that answer instead of a default."
    ],
    "kinds": "all"
+  },
+  {
+   "id": "L-5bg",
+   "source": {
+    "ledger": "5bg",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"so you didnt audit the pool basically\""
+   ],
+   "applies": [
+    "process"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Every pool file and exam read whole by a second reader, a ",
+    "row each; tools/line-audit.mjs fails while a file has no ",
+    "row."
+   ],
+   "also": [
+    "tools/line-audit.test.mjs"
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bh",
+   "source": {
+    "ledger": "5bh",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"Finish the full audit of the pool, remove conflicts by ",
+    "picking the higher standards specially in visuals. Then ",
+    "start injecting the study of websites we did, double check ",
+    "conflicts again for websites after adding them. Confirm ",
+    "agents are having full access and utilizing the pool ",
+    "perfectly, then start upgrading my website \\\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Audit, conflicts, website studies, conflicts again, proof ",
+    "that the agents use the pool, then mubinflow.ae."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bi",
+   "source": {
+    "ledger": "5bi",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"i am adding one more product to it. I have attached a ",
+    "reference so the agents know everything about the ",
+    "product.\""
+   ],
+   "applies": [
+    "flow",
+    "copy"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "The order's own amendment adds the third product to the ",
+    "signed brief; a test fails when a page set of the site ",
+    "leaves it out."
+   ],
+   "kinds": "all"
+  },
+  {
+   "id": "L-5bj",
+   "source": {
+    "ledger": "5bj",
+    "file": "LEDGER.md"
+   },
+   "words": [
+    "\"I am granting you approval to generate pictures with nano ",
+    "banana 3 for my website\""
+   ],
+   "applies": [
+    "picture",
+    "flow"
+   ],
+   "check": "review",
+   "reasonKey": "open",
+   "reason": [
+    "no code check fails on a breach yet (ledger map: partial). ",
+    "Record the go on the order through its own path, for ",
+    "pictures by Nano Banana 3 only; a film or another model ",
+    "stays refused."
+   ],
+   "kinds": "social-content social-campaigns ugc-photo-video"
   },
   {
    "id": "am-1",

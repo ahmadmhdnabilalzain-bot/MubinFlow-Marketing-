@@ -27,9 +27,9 @@ To the Creative Director, on shot 4 of the rough cut.
 3. What the Compositor will do: finishing only, on shot 3 and shot 4:
    matte, light match, grain match and banding repair; no change to
    the skin's texture or tone.
-4. What is offered instead, with the time: (a) a shot of the clinic
-   room and the laser device in use with a consenting staff member,
-   one half day with `video-production`; (b) an illustration or a
+4. What is offered instead: (a) the clinic's own photographs or
+   footage of the room and the device, with a consenting staff member
+   (we book no shoot, 4so); (b) an illustration or a
    typographic card on the programme, one to two days; (c) the
    process shown without a result: the consultation and the
    preparation, no skin comparison.

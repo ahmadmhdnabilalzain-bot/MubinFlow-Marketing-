@@ -26,8 +26,7 @@ Only enough depth to say what the product would and would not use.
 - Agents and Realtime: no. They serve live callers, a different product,
   and need their own consent, disclosure and recording rules; any
   automated calling or messaging must follow the policy and law [S14]
-  [judgment]. A client who wants a phone assistant is a separate
-  engagement, scoped with the client.
+  [judgment]. A phone assistant is not a service we sell.
 - Webhooks: yes, if a long job (dubbing, transcription) is added; the
   platform recommends them over polling [S38].
 - History and usage endpoints: useful for reconciling spend against the
@@ -76,10 +75,10 @@ Only enough depth to say what the product would and would not use.
 - A 10-minute explainer with five sections the client will want to
   revise one section at a time: a Studio project with chapters, so a
   change re-renders a chapter and not the whole file.
-- A podcast or audiobook with a person editing in the app: Studio,
+- A podcast or audiobook edited by chapter in the app: Studio,
   with a callback URL and `auto_convert` off until the script is
   approved.
-- A phone assistant: not this pack; it is a separate engagement.
+- A phone assistant: not a service we sell.
 
 ## Traps
 

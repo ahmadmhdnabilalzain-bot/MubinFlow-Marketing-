@@ -39,7 +39,7 @@ Rule: the tail must have fallen out of the way before the next word.
 3. Filter the return: high-pass at 200 to 300 Hz so the tail adds no
    mud, low-pass at 6 to 8 kHz so it adds no hiss. [judgment]
 4. Set the send so the return sits 18 to 24 dB under the dry voice;
-   raise until you first hear it, then drop 2 to 3 dB. [judgment]
+   start at 20 dB under and let the listening tool judge. [judgment]
 5. Check the fit with the script (below): the tail at the start of
    the next line should be at least 25 dB under the voice. [judgment]
 

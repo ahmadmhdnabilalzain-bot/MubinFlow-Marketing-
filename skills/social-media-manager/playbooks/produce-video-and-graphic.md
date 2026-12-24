@@ -73,7 +73,7 @@ goes in the `publishing-log` row. The asset then follows the
    plays on a real phone with sound off. Make a cinematic film at 24
    fps, other motion at 30 to 60 (5ai), and keep that rate; Instagram
    and TikTok accept 23 to 60. [S38004]
-   Re-mux or repeat frames: see the conform steps in
+   Re-mux or change the rate: see the conform steps in
    [vertical cutdowns](../frameworks/vertical-cutdowns.md).
 6. Add alt text and a cover frame that reads at thumbnail size.
 

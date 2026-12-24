@@ -18,18 +18,18 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"356df0ba4f",
+   "hash":"3f2ef24d2c",
    "tags":[
    "orders","rounds","terms","work","client","hours","never","refund"
   ],"sections":[
    [1,1,"Owner terms: money, repeat orders and cancellation"],
    [12,2,"The terms"],
-   [38,2,"What to do instead of conceding"],
-   [48,2,"Worked case (fictional)"],
-   [63,2,"How to use the terms in a live exchange"],
-   [74,2,"Advanced method: the written restatement"],
-   [81,2,"Traps"],
-   [89,2,"Choosing"]
+   [39,2,"What to do instead of conceding"],
+   [49,2,"Worked case (fictional)"],
+   [64,2,"How to use the terms in a live exchange"],
+   [75,2,"Advanced method: the written restatement"],
+   [82,2,"Traps"],
+   [90,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
@@ -338,7 +338,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"e822372921",
+   "hash":"499d24aa1b",
    "tags":[
    "posts","read","tools","page","reports","limits","account","instagram"
   ],"sections":[
@@ -934,9 +934,9 @@
   ]},
   {"file":
    "hooks.md",
-   "hash":"3644f048a0",
+   "hash":"7b9258b005",
    "tags":[
-   "hooks","first","case","creative","list","post","promise","short"
+   "hooks","first","post","case","open","creative","judgment","list"
   ],"sections":[
    [1,1,"Hooks: the first second and the first line"],
    [3,2,"When to use"],
@@ -947,7 +947,8 @@
    [95,2,"Test it"],
    [104,2,"Carousel order"],
    [113,2,"Worked mini-example"],
-   [127,2,"Choosing"]
+   [127,2,"Choosing"],
+   [144,2,"Learn hooks from posts that beat their own account"]
   ]},
   {"file":
    "launch-sequence.md",
@@ -1272,9 +1273,9 @@
   ]},
   {"file":
    "vertical-cutdowns.md",
-   "hash":"9fbe9c07de",
+   "hash":"b75b90f6ae",
    "tags":[
-   "reels","story","caption","cover","frame","rate","instagram","safe"
+   "reels","story","caption","cover","rate","frame","instagram","safe"
   ],"sections":[
    [1,1,"Vertical cut: lengths, safe areas, Story caption, confo…"],
    [7,2,"Placement table (9:16 master 1080 x 1920)"],
@@ -2330,7 +2331,7 @@
   ]},
   {"file":
    "generated-film-for-reels.md",
-   "hash":"1832f461db",
+   "hash":"73af817def",
    "tags":[
    "shots","film","seconds","line","scene","words","speaker","person"
   ],"sections":[
@@ -2748,7 +2749,7 @@
   ]},
   {"file":
    "produce-video-and-graphic.md",
-   "hash":"75ba68dacd",
+   "hash":"aaeac7cb1a",
    "tags":[
    "video","file","graphic","template","asset","real","text","notes"
   ],"sections":[
@@ -2898,7 +2899,7 @@
   ]},
   {"file":
    "social-study.md",
-   "hash":"d76519e95c",
+   "hash":"65b1b5807c",
    "tags":[
    "post","rivals","account","best","reads","client","client's","study"
   ],"sections":[
@@ -2906,21 +2907,21 @@
    [3,2,"Trigger"],
    [14,2,"Inputs"],
    [20,2,"Take the five rivals from the stored list"],
-   [34,2,"Download the last 30 posts of each account"],
-   [44,2,"A report per piece"],
-   [54,2,"Read everything, watch everything"],
-   [73,2,"Mark the faults"],
-   [93,2,"Gaps, repetition, dullness"],
-   [107,2,"The visual report"],
-   [114,2,"The bar: beat both, in every content type"],
-   [129,2,"The plan from the study"],
-   [137,2,"Quality gate"],
-   [146,2,"Failure modes"],
-   [153,2,"Worked example"],
-   [157,2,"Platform limits on the study (read 2026-12-14)"],
-   [167,2,"Advanced method: the bar"],
-   [174,2,"Traps"],
-   [182,2,"Choosing (additional)"]
+   [37,2,"Download the last 30 posts of each account"],
+   [47,2,"A report per piece"],
+   [57,2,"Read everything, watch everything"],
+   [76,2,"Mark the faults"],
+   [96,2,"Gaps, repetition, dullness"],
+   [110,2,"The visual report"],
+   [117,2,"The bar: beat both, in every content type"],
+   [132,2,"The plan from the study"],
+   [140,2,"Quality gate"],
+   [149,2,"Failure modes"],
+   [156,2,"Worked example"],
+   [160,2,"Platform limits on the study (read 2026-12-14)"],
+   [170,2,"Advanced method: the bar"],
+   [177,2,"Traps"],
+   [185,2,"Choosing (additional)"]
   ]},
   {"file":
    "stories.md",

@@ -2,6 +2,8 @@
 
 Verified: 2026-12-14
 
+Advice only: not a service we sell. Do not offer it to a client.
+
 Read when a client wants a podcast, an audio series, a spoken
 newsletter, a brand talk show or an audiobook chapter produced or
 checked. Voice casting and direction are in

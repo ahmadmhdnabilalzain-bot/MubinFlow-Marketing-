@@ -2,8 +2,12 @@
 
 Read only when a film goes to a cinema screen, an HDR wall or both.
 Every number here belongs to the cinema job. Social and web pieces are
-graded and delivered at the network's best upload size and in BT.709
+graded and delivered at the network's upload size, 1080p and 1920
+wide at most (5ay), and in BT.709
 SDR (masters-and-spec); never at cinema levels.
+
+**Advice only: not a service we sell.** Our films are 1920 wide at most
+(5ay); a 2K or 4K cinema container is a mastering house's work.
 
 ## What a cinema master is
 
@@ -55,13 +59,14 @@ SDR (masters-and-spec); never at cinema levels.
 
 - A pre-show spec sheet that gives "DCP, P3, 2.6" and no tolerance
   table is a format, not a limit. Ask the chain for its tolerance
-  table, its container (2K or 4K flat or scope) and its test slot.
+  table, its container and its test slot. We deliver 1920 wide at
+  most (5ay): say so when the sheet asks for 2K or 4K.
   Until they come, the numbers in this file are the working target
   [judgment].
 - The system cannot see a cinema screen. The chain's test slot, and
   the release, stay with the client's authorised user (LEDGER 4a).
 - The cinema master is the only place cinema numbers appear. The same
-  film's social cut is made at the network's best upload size.
+  film's social cut is made at 1080p at most.
 
 ## Worked arithmetic
 

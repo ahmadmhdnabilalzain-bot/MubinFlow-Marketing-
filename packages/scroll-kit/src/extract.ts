@@ -4,6 +4,7 @@
 // zero), read 2026-12-10; encoder options (`-quality` 0 to 100 for
 // libwebp, `-q:v` for mjpeg) from `ffmpeg -h encoder=...` of the
 // installed ffmpeg 6.1, same day.
+import { filmSizeProblem } from "../../../org/film-sizes.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { probe } from "./probe";
@@ -35,8 +36,10 @@ export function extractArgs(o: Required<Omit<ExtractOptions, "run" |
 
 function check(o: ExtractOptions): string | null {
   if (o.fps !== undefined && !(o.fps >= 1 && o.fps <= 60)) return "fps 1-60";
-  if (o.width !== undefined && !(o.width >= 160 && o.width <= 3840))
-    return "width 160-3840";
+  if (o.width !== undefined && !(o.width >= 160)) return "width 160-1920";
+  const big = o.width === undefined ? null
+    : filmSizeProblem(o.width, Math.min(o.width, 1080));
+  if (big) return big;
   if (o.quality !== undefined && !(o.quality >= 1 && o.quality <= 100))
     return "quality 1-100";
   return fs.existsSync(o.source) ? null : `no file ${o.source}`;

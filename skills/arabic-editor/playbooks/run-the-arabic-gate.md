@@ -3,7 +3,8 @@
 Verified: 2026-12-14
 
 ## Trigger
- Any piece that carries Arabic is about to be passed or handed over: a caption,
+
+Any piece that carries Arabic is about to be passed or handed over: a caption,
 advert, page text, voice script, title, subtitle file, card or sheet. No person
 reads the Arabic. The gate is the check, with the Claude Opus second check
 (4mn); it never says a person read the piece.
@@ -56,7 +57,8 @@ block always.
 | وايد | Gulf, "very, many" (support) | [S39009] |
 | الحين | Gulf, "now" (support) | [S39010] |
 | مب | Emirati negator (support) | [S15602] |
- Not in the table, because no source was read for it: any other word. The editor
+
+Not in the table, because no source was read for it: any other word. The editor
 adds a row only with a source in `sources.md`. شو is not a marker here: it is
 also heard in the UAE (gulf-reader pack, `emirati-markers`). A word on no table
 stays `unsure` with the Arabic gate (4me).
@@ -89,7 +91,8 @@ the panel's findings, or the sheet's verdicts. Ask in one call,
 numbered, JSON with a schema, "not-answered" allowed. Questions:
 
 1. Spelling and grammar: list each error with the quoted span.
-2. "Natural Gulf, or translated?": per line, yes, no, unsure, and
+2. "Natural in the sheet's register, or translated?": per line, yes,
+   no, unsure, and
    the phrase that reads translated.
 3. Back-translation: the English meaning of each line, written
    without sight of the brief. A separate call compares it with the
@@ -149,8 +152,8 @@ re-run from step 1 on any changed line.
 - A wrong claim, price or legal line that is well written.
 - A word that is Gulf and wrong for this family, or a new slang
   word: absence from the table is not proof of Gulf.
-- Meaning both model families share a blind spot on; they are two
-  families, not a person.
+- Meaning both readers share a blind spot on: both are Claude models,
+  so they are not independent, and neither is a person.
 - Whether Emirati sounds right to an Emirati.
 - A mark the script allows because the sheet says so.
 

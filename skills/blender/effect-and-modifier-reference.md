@@ -295,5 +295,5 @@ Re-read 2026-12-14: every listed name checked against `bpy` 5.3.1
   not one modifier on each strip.
 - A pass from a node group: Compositor effect strip (5.x); not a
   separate render.
-- Near alternative: the finishing engine's eight join kinds
+- Near alternative: the finishing engine's nine join kinds
   (engine-support.md) when the film goes through it.

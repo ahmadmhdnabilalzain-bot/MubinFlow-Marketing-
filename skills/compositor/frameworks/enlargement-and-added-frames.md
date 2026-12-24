@@ -22,17 +22,17 @@ rescue a weak shot, and never routine: see the playbook
   opera" look [S12]. FFmpeg's motion-compensated interpolation filter
   exists [S7]; this repository's edit bench does not offer it for
   client work because it tears on real footage.
-- **Repeat or blend of frames**: honest, limited: fine for a ramp of
-  6 to 15 frames.
+- **Repeat or blend of frames**: adds no real frame. Not used in a
+  delivered film (5ai); only in a draft preview for review.
 
 ## What is connected today
 
 The edit bench refuses enlargement and added frames with a
-`not-connected` answer that names what would do the work, what it
-takes (a clip reference, a target size or rate, a span) and what it
-returns (a clip with the same frames and sound). Until an adapter is
-connected these are a person's or a service's task, paid only as an
-`effects` asset of a signed generation plan (who does the work).
+`not-connected` answer. We use no generation upscaler: a 720p shot
+goes into a 1080p film by a plain resize, nothing goes past 1080p
+(5ay), and only Muse Video 2 and Happy Wan make video (4pa). A clip
+reaches the timeline rate by true in-between frames, never repeated
+frames, or the take is refused (5ai). Who does the work has the routes.
 
 ## Reading what a service costs
 
@@ -45,13 +45,13 @@ promise, and count each test span as a paid request.
 
 1. Re-render before enlarging: where the source was generated, a
    second run at the right size beats an enlargement of the first.
-2. Scale factor: to 1.5 times usually survives; 2 times invents
-   detail; above 2 times use another shot. [judgment]
+2. Scale factor by plain resize: 720p to 1080p is 1.5 times; no
+   film is enlarged past 1080p. [judgment]
 3. Always test two seconds first: a face, an edge, a fine texture.
 4. Faces: if the face after enlargement is not the face before, reject.
 5. Text and labels: any change is a rejection.
 6. Frames: ask what speed is needed; a ramp to 25 per cent needs a
-   source at four times the final rate; otherwise hold frames.
+   source at four times the final rate; otherwise do not slow it.
 7. Enlarge before inserts. Retime the plate before inserts too, and
    put inserts, graphics and grain on at the output rate; a retimed
    composite smears the insert's edge and holds its grain. [judgment]
@@ -77,8 +77,8 @@ promise, and count each test span as a paid request.
 
 - A vertical short at 1080 x 1920 destined for a phone does not need
   4K. Enlarging it costs money and risks the faces.
-- A hero film for a cinema or a large screen is another job; say that
-  the product is not made for it and ask the Creative Director.
+- A film for a cinema or large screen is not made above 1080p; tell
+  the Creative Director.
 
 ## Failure modes
 

@@ -43,15 +43,17 @@ night, both).
    m wide and 0.9 m high is about 6.7 to 1: only a horizontal lockup
    fits; a stacked lockup would be 0.9 m tall and 1.3 m wide in a 6 m
    wall. Choose the lockup from the ratio, then the size.
-2. Letter height. Starting point: 4 mm of cap height per metre of
-   viewing distance [judgment]. Run here: `mark-checks.mjs letter 25`
-   gave 100 mm for a 25 m read. Depart upward for a script with fine
-   strokes, for night reading, or for a busy street; downward only if the
+2. Letter height. Starting point by surface: billboards about 3 mm of letter
+   per metre of reading distance; shop, site and vehicle signs 25 mm per 3
+   m; Arabic 20 per cent more [judgment]. Pass the factor: `mark-checks.mjs
+   letter 25 --mm-per-m 8.33` (a sign: 208 mm). Depart upward for a script
+   with fine strokes, for night reading, or for a busy street; downward only
+   if the
    maker's own chart says so. The factor differs by maker and by source;
    the sign maker's figure governs.
 3. Glance distance. A driver at 60 km/h covers 50 m in the 3 s a sign
    gets (`mark-checks.mjs glance 60`). A roadside mark is then judged at
-   50 m: 200 mm letters by the same factor [judgment].
+   50 m: a sign then needs about 417 mm letters [judgment].
 4. Weights. The thinnest stroke is a manufacturing limit, not a taste:
    cut vinyl has to weed, routed letters have a bit width, channel
    letters have a return depth. Ask the maker for the minimum stroke and

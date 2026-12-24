@@ -30,7 +30,7 @@ what was not.
 - Project: title, version, date, the person who owns the session.
 - Rate and depth: 48 kHz, 24-bit, WAV (or BWF). [judgment] Never 44.1
   for a film.
-- Frame rate and start time: for example 25 fps, start 01:00:00:00;
+- Frame rate and start time: for example 24 fps, start 01:00:00:00;
   2-pop one frame, two seconds before the first picture frame.
 - Reference picture: file name, codec, burnt-in timecode yes or no.
 - Tracks by name: dialogue (one per speaker), voice-over, music,
@@ -81,7 +81,7 @@ what was not.
 ## Worked example, invented
 
 Hatta Honey House's film goes to a freelance mixer with Pro Tools.
-The sheet: 48 kHz, 24-bit, 25 fps, start 01:00:00:00, 2-pop at
+The sheet: 48 kHz, 24-bit, 24 fps, start 01:00:00:00, 2-pop at
 00:59:58:00, tracks dialogue (founder, beekeeper), voice-over, music,
 effects, ambience; loudness -23 LUFS (0.2 LU meter error), true peak
 -1 dBTP for a broadcaster [S6900]; stems and M and E due as 24-bit

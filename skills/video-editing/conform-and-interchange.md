@@ -28,11 +28,9 @@ variable or constant rate, timecode. Numbers are starting points.
   conversion in a code-driven renderer). [S24] Cost: one re-encode, so
   convert from the original, keep the original, and check for dropped
   frames by comparing durations. Only then, if the project is another
-  rate, choose a deliberate named conversion (for example 30 to 24 by
-  frame dropping, or by optical-flow retiming) and accept its cost.
-  Converting straight to 24 drops frames unevenly and judders, the fault
-  diagnosis-picture.md names. Frame blending softens motion and is
-  avoided unless the speed change is small.
+  rate, convert by true in-between frames (optical-flow retiming), never
+  by repeated frames. Dropping frames to reach 24 judders, the fault
+  diagnosis-picture.md names.
 - One rule for a clip at a different frame rate: convert it once, at
   conform, to the project rate with its own timing kept, and place only
   the converted clip on the timeline. Check the converted file's frame
@@ -104,12 +102,12 @@ agree.
 
 ## Choosing
 
-- Social delivery: one constant rate for the timeline (the platform's
-  usual 25 or 30); convert odd source rates once, at the start.
+- Delivery: one constant rate, 24 for cinematic film and 30 to 60 for
+  all other movement; convert odd source rates once, at the start.
 - A broadcast spot: the broadcaster's rate, named in the spec; never
   decide it for them.
 - Mixed sources (24, 25, 30, 60): choose the rate of the majority or of the
-  delivery, and convert the others with frame blending or optical flow only
-  where motion is slow; otherwise accept judder rather than ghosting.
+  delivery, and convert the others by true in-between frames; check the
+  result for ghosting and reject the clip if it shows.
 - Interchange to another editor: XML or EDL with the same rate and
   timecode base; verify by relinking one clip before sending all.

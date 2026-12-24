@@ -52,10 +52,10 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
 - Mastery: picks the model that fits the job, not the top of a
   ranking, and says why in one line from the model's own facts.
 - Proof task: route twenty mixed jobs (product still, Arabic poster,
-  speech to camera, food film, drone shot) and compare with a senior
-  producer's choice made blind.
+  speech to camera, food film, drone shot) and compare with a blind model
+  reader's choice.
 - Measured by: the route table test and a blind comparison sheet.
-- Pass line: the route equals the producer's choice in 18 of 20 jobs,
+- Pass line: the route equals the reader's choice in 18 of 20 jobs,
   and every other choice has a stated reason. Reference: the makers'
   own published model guides and public model arenas, read for the
   strengths each model claims.
@@ -67,7 +67,7 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
   packages/media-gen/src/route-table.ts,
   packages/media-gen/tests/route-table.test.ts
 - Gap: the table routes by rule (route-table tests pass); no judged
-  result and no producer's choice exist.
+  result and no reader's choice exist.
 
 ### G02. Prompt build and dialect
 
@@ -218,13 +218,15 @@ gaps of G01, G05, G09, G10 and G12 were corrected. G14 to G19 are new.
 
 ### G09. People, dress, settings and consent
 
-- Mastery: shows Emirates people, dress and places correctly, avoids
-  stereotype, and generates a person's likeness only with consent.
+- Mastery: shows UAE places correctly and without stereotype; generates no
+  Emirati dress and nobody presented as Emirati; shows a named or real person
+  only by their own photograph (4cq, 5ad).
 - Proof task: plan six pieces with people (family, office, majlis,
   desert, a named person) and review each with a Gulf reader.
 - Measured by: the plan review checklist and a Gulf reader's sheet.
 - Pass line: no dress, setting or gesture error flagged by the reader
-  in 6 of 6; every named person has a consent line before any call.
+  in 6 of 6; zero generated Emirati dress or likeness of a real person;
+  every named person has their own photograph and a consent line.
   Reference: published Emirates cultural-guidance pages and brand
   campaigns from local advertisers, read for correctness.
 - State: partly built
@@ -354,8 +356,8 @@ references turned into ideas and a script turned into a plan.
 - Backed by: skills/generation-specialist/frameworks/model-facts.md,
   packages/media-gen/tests/video-routing.test.ts
 - Gap: the blind bench left with the models it compared (4pa, 4pc);
-  with two video models and one picture model the routing rule is the
-  choice, and no judge ranks a sheet.
+  with two video and three picture models the routing rule is the choice,
+  and no judge ranks a sheet.
 
 ### G16. Arabic words in pictures and films
 

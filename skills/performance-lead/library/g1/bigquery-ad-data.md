@@ -26,8 +26,8 @@ spend, or two platforms plus a CRM, whichever comes first [judgment].
 Depart: a client with one account, one channel and no CRM does not need
 it; the cost (set-up time, a query bill, someone to keep it running)
 exceeds the use.
-Trap: a warehouse nobody owns. Name the person who checks the transfer
-daily, or do not build it.
+Trap: a warehouse nobody owns. Name the client's contact who checks the
+transfer daily, or do not build it.
 
 ## 2. Google Ads to BigQuery
 
@@ -83,8 +83,9 @@ alert and report on complete days.
   fit, and read the licence of each connector [unverified]; (c) a paid
   connector such as Supermetrics or Funnel: needs the managing-director
   agent's sign-off, since it is a monthly fee.
-- Rule: start with (a) for under three accounts; pay for (c) only when
-  hours spent exceed the fee (hours x agency rate against the quote).
+- Rule: start with (a) for under three accounts; move to (c) only when
+  manual loads miss days or take more time than the client can give
+  [judgment].
 Trap: each platform's columns differ in meaning (impressions, results,
 conversions). A common model of date, platform, campaign, spend,
 clicks, conversions, conversion value, with the platform's own

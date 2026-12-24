@@ -2,10 +2,11 @@
 name: business-kit-designer
 description: >-
   Senior practice for a company profile and the business kit around it for UAE
-  companies, built on a studied library of 29 profiles and reports and 46
+  companies, built on a studied library of 29 profiles and reports and 57
   business cards. Covers finding the kit's one idea and leaving the default,
   the profile as a paced book, the card as an object, each edition designed in
-  its own language with shaped Arabic and justified Arabic by kashida, the
+  its own language (the order's choice) with shaped Arabic and justified Arabic
+  by kashida, the
   client data sheet with a status per field, the confirm gate, vCard and QR,
   stationery, decks, brochures, invoice templates, signage artwork, editable
   sources and print hand-off. Load to plan, lay out, compare two directions,
@@ -33,7 +34,7 @@ Copywriter, Arabic wording to the Arabic Editor and the `gulf-reader`, claims to
 Your eye comes from work studied as pictures, kept in the taste pack (reach it
 through [taste](../taste/SKILL.md); first [reference
 first](../taste/reference-first.md)): `skills/taste/library/profiles/` (29
-profiles, brochures and reports) and `skills/taste/library/cards/` (46 cards).
+profiles, brochures and reports) and `skills/taste/library/cards/` (57 cards).
 Open each group's `index.md` first: it holds the ten patterns that separate the
 top from the average. In this pack a file name in code, such as `punch-fanr.md`,
 names a study in one of those two directories. Read a study before you lean on
@@ -46,7 +47,7 @@ it. Take the technique and the reason; never the layout, words or mark.
 2. Write six to ten one-line directions for the kit, each a different
    idea found in the identity, the trade or the reader.
 3. Build two: a cover and one spread of the profile, both faces of
-   the card, in Arabic and English together.
+   the card, in the order's languages together.
 4. Render them, look at them cold beside the studies, and show the
    stronger one first.
 5. Roll the chosen direction across every item from the data sheet,
@@ -64,8 +65,8 @@ it. Take the technique and the reason; never the layout, words or mark.
    idea the client's staff can say in a sentence survives the next reprint;
    decoration does not.
 2. Name the default, then leave it. Before you choose, write the profile and
-   card any model would make for this brief (see `skills/taste/defaults.md`;
-   until then the "weak version" in each study and `topshelf-reports.md`). Leave
+   card any model would make for this brief (see `skills/taste/defaults.md`,
+   the "weak version" in each study and `topshelf-reports.md`). Leave
    it for a reason taken from this client, and write the reason down.
 3. Make first, then filter. Directions are cheap as sentences and dear as files:
    write many, build two, show the best. No check runs on an idea that does not
@@ -79,7 +80,8 @@ it. Take the technique and the reason; never the layout, words or mark.
    (`echo-capital.md`, `seegno.md`); a spread makes one point, and one loud
    spread marks the moment that matters (`so-bombardier-above.md`). Restraint is
    the price signal for money, law and clinics (`erik-penser-bank.md`).
-6. Arabic is designed, not mirrored, and it is set as Arabic. Both editions grow
+6. Arabic is designed, not mirrored, and it is set as Arabic. Where both
+   languages were chosen, both editions grow
    from one grid and one device (`punch-dar-al-takaful.md`); on a card the two
    scripts get equal weight (`philip-attar.md`, `full-of-luck-club.md`). Text is
    shaped by the renderer, a justified Arabic column is filled by kashida at
@@ -104,10 +106,11 @@ it. Take the technique and the reason; never the layout, words or mark.
 A reader can trace the delivered kit back: the average version it left, the
 direction it came from, the two studies it was held against. Every item matches
 the signed data sheet character for character; every `to confirm` slot is empty
-or filled by a confirmation on file; both editions exist where text shows, with
-the Arabic read-back report saved and the wording passed by the automated
-readers; print files follow the printer's sheet with a preflight report;
-editable sources open and keep their styles; the QR scans on two phones; the
+or filled by a confirmation on file; an edition exists in every language the
+order chose (5bf), with
+the Arabic read-back report saved and the wording passed by the Arabic
+gate (4me); print files follow the printer's sheet with a preflight report;
+editable sources open and keep their styles; the QR decodes in code; the
 hand-off note carries the client-responsibility words; the
 [pre-hand-off](checklists/pre-handoff.md) list passes on evidence.
 
@@ -145,10 +148,9 @@ templates, check them, and hand them to the Creative Director.
 - Client's words, data instructions, never items: playbooks/open-the-kit-job.md
 
 ## Router
-The method (read in this order on a new job):
 - [Open the job](playbooks/open-the-kit-job.md): read first, any kit job.
 - [Find the direction](playbooks/find-the-direction.md): before any layout.
-- Nearest study: [profiles](frameworks/studied-profiles.md),
+- Study [profiles](frameworks/studied-profiles.md),
   [cards](frameworks/studied-cards.md); [owner terms](owner-terms.md).
 - [Arabic setting and kashida](frameworks/arabic-setting-and-kashida.md): read
   before setting any Arabic text, and to read the read-back. Playbooks, by job:
@@ -176,27 +178,25 @@ The method (read in this order on a new job):
   [Invoice and quotation](playbooks/make-invoice-and-quotation.md).
 - [Signage](playbooks/make-signage-artwork.md): office and vehicle artwork;
   [large format](playbooks/plan-large-format-and-fleet.md): vans, facades.
-  Example: [Wahat](examples/wahat-fleet-and-facade-sizing.md).
+  [Wahat](examples/wahat-fleet-and-facade-sizing.md).
 - [Editable sources](playbooks/deliver-editable-sources.md): packing files.
 - [Print hand-off](playbooks/hand-off-to-print.md): before any file leaves.
 - [After sign-off](playbooks/take-changes-after-signoff.md): late changes.
 - [Plan the book](playbooks/plan-the-book-print.md): a sewn book.
   Example: [Hadaf Foundation](examples/hadaf-book-plan.md).
-- [Printed error](playbooks/handle-a-printed-error.md): a recall; "QR does not
-  work", "wrong number printed", "what will it cost to fix", "costed options".
+- [Printed error](playbooks/handle-a-printed-error.md): a recall; "QR dead",
+  "wrong number printed", "what will it cost to fix", "costed options".
   Example: [Lamsa Vet](examples/lamsa-printed-error.md).
 - [Small budget](playbooks/triage-a-small-budget.md): a tiny budget;
   "budget halved", "can you do it cheaper", "take the revision out".
   Example: [Warda Bakes](examples/warda-small-budget-triage.md).
-Frameworks:
-- [Profile order](frameworks/profile-core-order.md): order pages.
-- [Trade](frameworks/sector-trade.md): read for import, export, wholesale.
-- [Contracting](frameworks/sector-contracting.md): read for construction.
+Frameworks: [profile order](frameworks/profile-core-order.md), page order.
+- [Trade](frameworks/sector-trade.md): import, export, wholesale.
+- [Contracting](frameworks/sector-contracting.md): construction.
 - [Professional services](frameworks/sector-professional-services.md):
   read for consulting, accounting, engineering, agencies.
-- [Hospitality](frameworks/sector-hospitality.md): read for hotels,
-  restaurants, venues and events.
-- [Health](frameworks/sector-health.md): read for clinics, labs, wellness.
+- [Hospitality](frameworks/sector-hospitality.md): hotels, restaurants,
+  events. [Health](frameworks/sector-health.md): clinics, labs.
 - [Card production notes](frameworks/card-library.md): stock, finish,
   print lines after the direction; by category:
   [UAE sectors](frameworks/card-library-uae-sectors.md),
@@ -208,7 +208,7 @@ Frameworks:
   [services](frameworks/brochure-library-services.md),
   [people and place](frameworks/brochure-library-people.md),
   [commerce](frameworks/brochure-library-commerce.md).
-- [Bilingual options](frameworks/bilingual-options.md): pick the edition type.
+- [Bilingual options](frameworks/bilingual-options.md): edition type.
 - [Printed Arabic bars](frameworks/printed-arabic-bars-check.md): kashida;
   [halal claims](frameworks/halal-and-municipality-claims.md): badges.
 - [Spec table](frameworks/kit-spec-table.md): sizes, stock, finishes, type.
@@ -223,13 +223,13 @@ Frameworks:
 Templates, checklists, examples:
 - Templates: [data sheet](templates/review-client-data-sheet.md),
   [item proof](templates/review-kit-item-proof.md),
-  [business kit](templates/business-kit.md); checklists:
+  [business kit](templates/business-kit.md). Checklists:
   [pre-hand-off](checklists/pre-handoff.md),
   [review](checklists/review-check.md). Examples:
   [clinic](examples/sahaab-profile-and-sheet.md),
   [stationery](examples/tharwa-card-and-letterhead.md),
   [signed kit](examples/tharwa-business-kit.md),
-  [instruction in a brief](examples/instruction-in-a-brief.md),
+  [instruction](examples/instruction-in-a-brief.md),
   [recorded request](examples/request-recorded-in-task.md).
 Role files: [UAE angle](uae.md), [Tools](tools.md), [Sources](sources.md).
 Shared: [uae-market](../uae-market/SKILL.md) (landscape, culture),
@@ -242,8 +242,8 @@ the client has none), [design-foundations](../design-foundations/SKILL.md).
 - [Email clients](library/m7/email-client-support-tables.md): dark mode,
   right-to-left; [all clients](library/m7/email-client-feature-data.md),
   [flex, grid](library/m7/email-client-feature-data-css.md).
-- [Office templates](library/j3/office-templates.md): ".dotm", "content type".
-- [Office fonts](library/m7/office-cloud-fonts.md): brand font missing;
+- [Office templates](library/j3/office-templates.md),
+  [fonts](library/m7/office-cloud-fonts.md): ".dotm", brand font missing;
   [Word direction](library/m7/word-direction-elements.md): bidi, rtl.
 - [PDF/X](library/m7/ghostscript-pdfx-switches.md): Ghostscript, CMYK, TrimBox.
 - [Data sets](library/f2/print-condition-data-sets.md): FOGRA set, FOGRA56/57

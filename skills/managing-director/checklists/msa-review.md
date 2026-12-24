@@ -22,8 +22,8 @@ workable alternative in the same reply (4gi). The method is in
       AED.
 - [ ] Payment in advance is final; no cancellation; no refund of work in
       progress; fixed term; no auto-renewal (4qr).
-- [ ] Two revision rounds with clear, workable feedback; anything else is
-      a new order, paid before work starts.
+- [ ] One free round per social piece, two on a website or logo, on
+      clear feedback; anything else is a new order, paid first.
 - [ ] Media spend sits outside the fee and is never held by the agency.
 - [ ] No discount, finance charge or minimum fee written in anywhere.
 
@@ -50,8 +50,7 @@ workable alternative in the same reply (4gi). The method is in
 
 - [ ] Liability capped; the cap named as 12 months' fees or the project
       fee; indirect loss waived; carve-out for fraud and gross fault.
-- [ ] No penalty or service credit; any liquidated sum is a written
-      genuine estimate, capped at 5% of the SOW fee.
+- [ ] No penalty, service credit or liquidated sum.
 - [ ] Insurance statements are true: "none held" where none is held.
 - [ ] Hardship and force majeure events, notice and consequence defined.
 

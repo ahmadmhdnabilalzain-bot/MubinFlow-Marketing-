@@ -1,10 +1,16 @@
 # DCP delivery for cinema
 
+Advice only: not a service we sell. No DCP is made (5ay).
+
 Verified: 2026-12-14. Topic T60. The ad-slot specs are in
 `platform-specs/ads/broadcast-cinema-and-anghami.md`. This file covers
 making and checking a DCP (digital cinema package) with open software,
 and what to ask a cinema or an advertising seller before delivery. A
 cinema's own technical sheet overrides this file.
+
+**Advice only: not a service we sell.** Our films are 1920 wide at most
+(5ay): we make no 2K (1998 or 2048 wide) or 4K container; a mastering
+house does that on its own package.
 
 ## What a DCP is, and the tool
 

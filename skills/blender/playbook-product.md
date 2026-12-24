@@ -14,8 +14,9 @@ Not for: a newer product film brief; b4-playbook-product.md holds the method.
 ## Trigger
 
 Pack artwork and dimensions, the brand colour sheet, a hero
-message, and either filmed product footage or the approval to build the
-product in 3D.
+message, and either filmed product footage or a 3D model of the
+product. A client piece's model is supplied, scanned or generated from
+the client's own photographs, never built by script (`LEDGER.md` 5bd).
 
 ## Engine today
 
@@ -44,7 +45,7 @@ product in 3D.
    each), 1 benefit or use shot, 1 end frame with pack and logo (2 to
    3 s). [judgment]
 5. **Retime**: ramp a pour or a splash from 100% to 40% and back
-   over 12 to 20 frames; film at 50 fps or more for a clean 50%
+   over 12 to 20 frames; film at 60 fps or more for a clean 50%
    ([vse-cutting.md](vse-cutting.md)); silent clips only.
 6. **Joins**: `light-leak` for warmth across a change of scene, `luma`
    for a reveal along a light edge, cuts on action elsewhere.

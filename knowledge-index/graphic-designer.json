@@ -2,18 +2,17 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"de16eace46",
+   "hash":"0623e81c44",
    "tags":[
    "frameworks","read","playbooks","arabic","skills","examples","printed",
    "design"
   ],"sections":[
-   [15,1,"Graphic Designer"],
-   [16,2,"Role in brief"],
-   [36,2,"Operating principles"],
-   [80,2,"Definition of done"],
-   [89,2,"Acting alone"],
-   [100,2,"Escalate"],
-   [114,2,"Router"]
+   [15,1,"Graphic Designer ## Role in brief You design every visu…"],
+   [34,2,"Operating principles"],
+   [78,2,"Definition of done"],
+   [87,2,"Acting alone"],
+   [98,2,"Escalate"],
+   [112,2,"Router"]
   ]},
   {"file":
    "f1-index.md",
@@ -256,7 +255,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"028e378fa2",
+   "hash":"5b305b0047",
    "tags":[
    "read","brand","colours","tools","export","text","limits","file"
   ],"sections":[
@@ -282,7 +281,7 @@
   ]},
   {"file":
    "uae.md",
-   "hash":"8444a07d7f",
+   "hash":"8747430952",
    "tags":[
    "arabic","compliance","judgment","design","national","right",
    "advertising","creative"
@@ -290,11 +289,11 @@
    [1,1,"The UAE angle for design"],
    [10,2,"Right-to-left is a design, not a flip"],
    [34,2,"Imagery norms [judgment unless tagged]"],
-   [67,2,"Seasonal visual conventions [judgment]"],
-   [90,2,"Typography notes for the UAE"],
-   [102,2,"Buying behaviour that touches design"],
-   [116,2,"Choosing"],
-   [129,2,"Traps"]
+   [68,2,"Seasonal visual conventions [judgment]"],
+   [91,2,"Typography notes for the UAE"],
+   [103,2,"Buying behaviour that touches design"],
+   [117,2,"Choosing"],
+   [130,2,"Traps"]
   ]}
  ]},
  {"dir":"checklists","files":[
@@ -343,7 +342,7 @@
   ]},
   {"file":
    "assessment-design-tharwa.md",
-   "hash":"289a0d30e9",
+   "hash":"c2eaac66f2",
    "tags":[
    "pages","read","gold","text","weight","evidence","grade","logo"
   ],"sections":[
@@ -352,11 +351,11 @@
    [41,2,"Coverage"],
    [49,2,"Findings"],
    [95,2,"Opportunities"],
-   [129,2,"Not assessed"],
-   [141,2,"Do not"],
-   [148,2,"Top three"],
-   [154,2,"Open items"],
-   [161,2,"Hand-off"]
+   [130,2,"Not assessed"],
+   [142,2,"Do not"],
+   [149,2,"Top three"],
+   [155,2,"Open items"],
+   [162,2,"Hand-off"]
   ]},
   {"file":
    "brochure-24-page.md",
@@ -412,7 +411,7 @@
   ]},
   {"file":
    "mazaya-sale-conflicts.md",
-   "hash":"d29c88f02d",
+   "hash":"99c2314cff",
    "tags":[
    "slide","arabic","step","claim","conflicts","sale","asks","client's"
   ],"sections":[
@@ -439,7 +438,7 @@
   ]},
   {"file":
    "rimal-carousel.md",
-   "hash":"aac0722081",
+   "hash":"208c692cc5",
    "tags":[
    "slide","c0201","carousel","cream","arabic","inter","coffee","dates"
   ],"sections":[
@@ -544,7 +543,7 @@
   ]},
   {"file":
    "arabic-lettering-systems.md",
-   "hash":"53315213d4",
+   "hash":"fbec6f682c",
    "tags":[
    "arabic","latin","lettering","mark","weights","judgment","check",
    "dots"
@@ -554,14 +553,14 @@
    [14,2,"Choose the route first"],
    [32,2,"The styles and where each earns its place"],
    [53,2,"Build steps for a custom or customised wordmark"],
-   [78,2,"Joining, shaping and kashida in a mark"],
-   [95,2,"Multi-weight and variable families"],
-   [115,2,"Pairing Latin and Arabic beyond x-height"],
-   [139,2,"Worked mini-example"],
-   [154,2,"Failure modes"],
-   [165,2,"If results are bad, check first"],
-   [173,2,"Choosing"],
-   [187,2,"Traps"]
+   [77,2,"Joining, shaping and kashida in a mark"],
+   [94,2,"Multi-weight and variable families"],
+   [114,2,"Pairing Latin and Arabic beyond x-height"],
+   [138,2,"Worked mini-example"],
+   [153,2,"Failure modes"],
+   [164,2,"If results are bad, check first"],
+   [172,2,"Choosing"],
+   [186,2,"Traps"]
   ]},
   {"file":
    "arabic-type.md",
@@ -642,7 +641,7 @@
   ]},
   {"file":
    "consent-and-disclosure-design.md",
-   "hash":"dd2f359b7b",
+   "hash":"ae8b6c4645",
    "tags":[
    "label","accept","compliance","draw","link","reject","first","consent"
   ],"sections":[
@@ -699,10 +698,10 @@
   ]},
   {"file":
    "cutouts-and-masters.md",
-   "hash":"2859c45daf",
+   "hash":"09763392e4",
    "tags":[
    "background","sizes","masters","framework","sharpening","edges",
-   "subject","cut-outs"
+   "subject","real"
   ],"sections":[
    [1,1,"Cut-outs, resizing, sharpening, TIFF, masters and safe …"],
    [5,2,"When to use"],
@@ -734,7 +733,7 @@
   ]},
   {"file":
    "design-system-governance.md",
-   "hash":"749fabb418",
+   "hash":"d07f3be933",
    "tags":[
    "components","tokens","assets","versions","arabic","colour","date",
    "systems"
@@ -754,9 +753,9 @@
   ]},
   {"file":
    "dev-handoff.md",
-   "hash":"cf6831f3f6",
+   "hash":"df8fb54ad3",
    "tags":[
-   "design","tokens","text","colour","focus","sizes","spec","states"
+   "design","tokens","text","colour","focus","sizes","spec","developer"
   ],"sections":[
    [1,1,"Handing specifications to a developer"],
    [5,2,"When to use"],
@@ -866,9 +865,10 @@
   ]},
   {"file":
    "licensing.md",
-   "hash":"8fe0555355",
+   "hash":"caf969e048",
    "tags":[
-   "fonts","licence","arabic","file","asset","image","needed","terms"
+   "fonts","licence","arabic","terms","asset","file","image",
+   "commercially"
   ],"sections":[
    [1,1,"Licensing: stock, fonts, icons, AI output"],
    [5,2,"When to use"],
@@ -879,9 +879,9 @@
    [56,2,"AI output"],
    [69,2,"Worked mini-example"],
    [76,2,"Failure modes"],
-   [84,2,"If results are bad, check first"],
-   [92,2,"Choosing"],
-   [106,2,"Traps"]
+   [83,2,"If results are bad, check first"],
+   [91,2,"Choosing"],
+   [104,2,"Traps"]
   ]},
   {"file":
    "make-then-filter.md",
@@ -905,7 +905,7 @@
   ]},
   {"file":
    "micro-interaction.md",
-   "hash":"468a9c3a96",
+   "hash":"142056a02b",
    "tags":[
    "motion","lottie","arabic","judgment","loop","move","file","page"
   ],"sections":[
@@ -944,7 +944,7 @@
   ]},
   {"file":
    "packaging-and-finishing.md",
-   "hash":"633dfda7b4",
+   "hash":"f5abe73725",
    "tags":[
    "finishing","label","panel","printed","judgment","foil","colour",
    "pack"
@@ -983,18 +983,18 @@
   ]},
   {"file":
    "photo.md",
-   "hash":"94d07c7c41",
+   "hash":"1cc821820f",
    "tags":[
    "editing","crop","skin","work","client","file","photos","results"
   ],"sections":[
    [1,1,"Photography: choosing and retouching honestly"],
    [3,2,"When to use"],
    [9,2,"Choosing"],
-   [25,2,"Retouching: what is acceptable"],
-   [43,2,"Workflow"],
-   [55,2,"Worked mini-example"],
-   [64,2,"Failure modes"],
-   [73,2,"If results are bad, check first"]
+   [24,2,"Retouching: what is acceptable"],
+   [42,2,"Workflow"],
+   [54,2,"Worked mini-example"],
+   [63,2,"Failure modes"],
+   [72,2,"If results are bad, check first"]
   ]},
   {"file":
    "print-review.md",
@@ -1113,7 +1113,7 @@
   ]},
   {"file":
    "sector-fmcg.md",
-   "hash":"7a8232eeb0",
+   "hash":"38f2357c68",
    "tags":[
    "pack","brand","shelf","frameworks","arabic","colour","claims",
    "product"
@@ -1125,13 +1125,13 @@
    [74,2,"Arabic and audience"],
    [85,2,"What goes wrong"],
    [95,2,"Rules to check"],
-   [106,2,"Hand-offs"],
-   [115,2,"Choosing"],
-   [128,2,"Traps"]
+   [105,2,"Hand-offs"],
+   [114,2,"Choosing"],
+   [127,2,"Traps"]
   ]},
   {"file":
    "sector-government.md",
-   "hash":"6a4796036c",
+   "hash":"d7b7271a92",
    "tags":[
    "arabic","identity","form","frameworks","entity's","file","flag",
    "follows"
@@ -1149,7 +1149,7 @@
   ]},
   {"file":
    "sector-hospitality.md",
-   "hash":"d312a9e9e5",
+   "hash":"e4c14c4041",
    "tags":[
    "menu","room","guest","outlets","arabic","family","bookings","dates"
   ],"sections":[
@@ -1161,12 +1161,12 @@
    [88,2,"What goes wrong"],
    [97,2,"Rules to check"],
    [108,2,"Hand-offs"],
-   [117,2,"Choosing"],
-   [130,2,"Traps"]
+   [118,2,"Choosing"],
+   [131,2,"Traps"]
   ]},
   {"file":
    "sector-luxury.md",
-   "hash":"d67cc705c0",
+   "hash":"6b8603c8ed",
    "tags":[
    "frameworks","gift","gold","luxury","ramadan","arabic","brand",
    "capsule"
@@ -1178,7 +1178,7 @@
    [72,2,"Arabic and audience"],
    [83,2,"What goes wrong"],
    [93,2,"Rules to check"],
-   [104,2,"Hand-offs"],
+   [103,2,"Hand-offs"],
    [112,2,"Choosing"],
    [125,2,"Traps"]
   ]},
@@ -1317,7 +1317,7 @@
   ]},
   {"file":
    "ux-writing-and-hierarchy.md",
-   "hash":"fd699d5121",
+   "hash":"36abd2779d",
    "tags":[
    "arabic","words","buttons","labels","text","copy","copywriter",
    "layout"
@@ -1329,11 +1329,11 @@
    [59,2,"Layout rules for text"],
    [75,2,"Working with the copywriter"],
    [85,2,"Tools and how the agent gets the same result"],
-   [92,2,"Worked example (Rimal Roastery subscription card)"],
-   [102,2,"Failure modes"],
-   [110,2,"If results are bad, check first"],
-   [115,2,"Choosing"],
-   [126,2,"Traps"]
+   [93,2,"Worked example (Rimal Roastery subscription card)"],
+   [103,2,"Failure modes"],
+   [111,2,"If results are bad, check first"],
+   [116,2,"Choosing"],
+   [127,2,"Traps"]
   ]},
   {"file":
    "variations.md",
@@ -1373,7 +1373,7 @@
   ]},
   {"file":
    "wcag-22-design.md",
-   "hash":"cfc1128b90",
+   "hash":"1ac71dbd89",
    "tags":[
    "text","order","contrast","focus","pages","part","state",
    "accessibility"
@@ -1485,9 +1485,9 @@
  {"dir":"library/f1","files":[
   {"file":
    "daleel-free-tool-brochure.md",
-   "hash":"43e3ef9743",
+   "hash":"b986b832c9",
    "tags":[
-   "grid","scribus","tool","arabic","page","baseline","bleed","checks"
+   "grid","scribus","tool","arabic","client","page","baseline","bleed"
   ],"sections":[
    [1,1,"Worked example: a 16-page brochure on the free route fo…"],
    [14,2,"Choices and why not the others"],
@@ -1513,9 +1513,9 @@
   ]},
   {"file":
    "email-design.md",
-   "hash":"17ee2ebc0f",
+   "hash":"aece08bc79",
    "tags":[
-   "images","text","limits","client","email","layout","link","html"
+   "images","text","client","limits","email","layout","link","html"
   ],"sections":[
    [1,1,"Email and HTML newsletter design"],
    [13,2,"When to use"],
@@ -1545,18 +1545,18 @@
   ]},
   {"file":
    "geometric-pattern.md",
-   "hash":"885f1e42ca",
+   "hash":"26c6bf7e2f",
    "tags":[
-   "star","pattern","repeat","line","texture","unit","constructing",
+   "pattern","repeat","star","line","constructing","texture","unit",
    "edges"
   ],"sections":[
    [1,1,"Pattern, texture and Islamic geometry"],
    [11,2,"When to use"],
-   [18,2,"The families"],
-   [32,2,"Construction"],
-   [55,2,"Tiling and repeat"],
-   [67,2,"Choosing"],
-   [81,2,"Texture and grain"]
+   [24,2,"The families"],
+   [38,2,"Construction"],
+   [61,2,"Tiling and repeat"],
+   [73,2,"Choosing"],
+   [87,2,"Texture and grain"]
   ]},
   {"file":
    "grids.md",
@@ -1576,36 +1576,36 @@
   ]},
   {"file":
    "iconography.md",
-   "hash":"0346521441",
+   "hash":"3c4ffa1b35",
    "tags":[
-   "icon","sizes","checks","drawing","favicons","meaning","small",
+   "icon","sizes","checks","drawing","small","favicons","meaning",
    "layered"
   ],"sections":[
    [1,1,"Iconography: icon systems, app icons and favicons"],
    [11,2,"When to use"],
-   [18,2,"Building a set"],
-   [46,2,"App icons and favicons"],
-   [62,2,"Choosing"],
-   [73,2,"Checks"]
+   [22,2,"Building a set"],
+   [50,2,"App icons and favicons"],
+   [66,2,"Choosing"],
+   [77,2,"Checks"]
   ]},
   {"file":
    "illustration.md",
-   "hash":"3e20a6de3b",
+   "hash":"73de84b4c5",
    "tags":[
-   "line","colour","palette","rights","style","vector","building",
-   "characters"
+   "line","vector","building","checks","colour","palette","rights",
+   "style"
   ],"sections":[
    [1,1,"Illustration: styles, commissioning and building it"],
    [11,2,"When to use"],
-   [18,2,"Styles and what each carries"],
-   [33,2,"Commission brief"],
-   [48,2,"Building"],
-   [67,2,"Choosing"],
-   [78,2,"Rights and checks"]
+   [22,2,"Styles and what each carries"],
+   [37,2,"Commission brief"],
+   [52,2,"Building"],
+   [71,2,"Choosing"],
+   [82,2,"Rights and checks"]
   ]},
   {"file":
    "image-craft.md",
-   "hash":"c998465318",
+   "hash":"d46dcbc6b9",
    "tags":[
    "mockup","icon","done","photograph","retouch","files","sizes",
    "illustration"
@@ -1668,10 +1668,10 @@
   ]},
   {"file":
    "marjan-pattern-and-mockup.md",
-   "hash":"11254515d2",
+   "hash":"a4dd66458b",
    "tags":[
    "mockup","pattern","foil","line","repeat","gift","illustration",
-   "owner"
+   "print"
   ],"sections":[
    [1,1,"Worked example: pattern, mockup and illustration for a …"],
    [12,2,"Brief in one line"],
@@ -1702,23 +1702,23 @@
   ]},
   {"file":
    "photo-direction.md",
-   "hash":"901dc5d569",
+   "hash":"75e640d696",
    "tags":[
-   "lighting","lens","crop","briefing","subject","faces","read","wide"
+   "lighting","lens","crop","briefing","subject","faces","read","shoots"
   ],"sections":[
    [1,1,"Photography direction: briefing, lighting, lens and sel…"],
    [12,2,"When to use"],
-   [19,2,"Shot brief"],
-   [33,2,"Light"],
-   [51,2,"Lens and distance"],
-   [64,2,"Composition for layout"],
-   [74,2,"Selecting"],
-   [84,2,"Choosing"],
-   [99,2,"Sourced figures and traps"]
+   [21,2,"Shot brief"],
+   [35,2,"Light"],
+   [53,2,"Lens and distance"],
+   [66,2,"Composition for layout"],
+   [76,2,"Selecting"],
+   [86,2,"Choosing"],
+   [101,2,"Sourced figures and traps"]
   ]},
   {"file":
    "retouching.md",
-   "hash":"8f4fb8286f",
+   "hash":"551edc171b",
    "tags":[
    "colour","layers","blurred","edges","product","retouching","detail",
    "grade"
@@ -1738,7 +1738,7 @@
   ]},
   {"file":
    "rimal-share-sticker-email.md",
-   "hash":"4d9701d641",
+   "hash":"bbe78af120",
    "tags":[
    "sticker","email","image","share","chat","pack","passed","bytes"
   ],"sections":[
@@ -1752,7 +1752,7 @@
   ]},
   {"file":
    "sahaab-retouch-and-icons.md",
-   "hash":"abee52ba9a",
+   "hash":"45dbc7cfe7",
    "tags":[
    "icons","page","portrait","booking","claim","doctors","line","retouch"
   ],"sections":[
@@ -1760,14 +1760,14 @@
    [11,2,"Brief in one line"],
    [17,2,"Retouch decisions"],
    [38,2,"Icon decisions"],
-   [54,2,"Spec check (ran 2026-12-13)"],
-   [62,2,"Open items"],
-   [69,2,"Choosing"],
-   [79,2,"Traps"]
+   [55,2,"Spec check (ran 2026-12-13)"],
+   [63,2,"Open items"],
+   [70,2,"Choosing"],
+   [80,2,"Traps"]
   ]},
   {"file":
    "share-image-matrix.md",
-   "hash":"4b439fc047",
+   "hash":"db8c64d611",
    "tags":[
    "image","page","tags","crop","previews","read","text","graph"
   ],"sections":[
@@ -1781,7 +1781,7 @@
   ]},
   {"file":
    "slide-design.md",
-   "hash":"73910c54f8",
+   "hash":"474cac4bbd",
    "tags":[
    "decks","slide","right","slides","read","chart","left","title"
   ],"sections":[
@@ -1796,10 +1796,10 @@
   ]},
   {"file":
    "stickers.md",
-   "hash":"18371b8ebd",
+   "hash":"8199926cd0",
    "tags":[
    "stickers","brand","animated","community","pack","size","chat",
-   "judgment"
+   "coloured"
   ],"sections":[
    [1,1,"Stickers, emoji and messaging assets"],
    [11,2,"When to use"],
@@ -1811,7 +1811,7 @@
   ]},
   {"file":
    "tools-canva-depth.md",
-   "hash":"346d6c0eac",
+   "hash":"64a31cb336",
    "tags":[
    "brand","canva","fonts","template","colours","plans","templates",
    "tools"
@@ -1821,8 +1821,8 @@
    [19,2,"Brand kit"],
    [36,2,"Templates"],
    [50,2,"Connector"],
-   [60,2,"Limits"],
-   [74,2,"Choosing"]
+   [57,2,"Limits"],
+   [71,2,"Choosing"]
   ]},
   {"file":
    "tools-figma-depth.md",
@@ -2418,27 +2418,27 @@
   ]},
   {"file":
    "logo-identity.md",
-   "hash":"aad40db780",
+   "hash":"890b2b4612",
    "tags":[
-   "arabic","logo","marks","colour","file","identity","latin","text"
+   "arabic","logo","marks","colour","file","identity","latin","letter"
   ],"sections":[
    [1,1,"Playbook: logo and identity execution"],
    [5,2,"Trigger"],
    [16,2,"Inputs"],
    [21,2,"Steps"],
    [58,2,"Writing the identity decision as data"],
-   [87,2,"What the package refuses"],
-   [105,2,"Decision points"],
-   [114,2,"Quality gate"],
-   [119,2,"Output"],
-   [123,2,"Failure modes"],
-   [129,2,"Effort"],
-   [134,2,"Choosing"],
-   [151,2,"More traps"]
+   [88,2,"What the package refuses"],
+   [106,2,"Decision points"],
+   [115,2,"Quality gate"],
+   [120,2,"Output"],
+   [124,2,"Failure modes"],
+   [130,2,"Effort"],
+   [135,2,"Choosing"],
+   [152,2,"More traps"]
   ]},
   {"file":
    "paid-ads.md",
-   "hash":"43862fbd11",
+   "hash":"01550a7305",
    "tags":[
    "placement","count","offer","test","variant","creative","changed",
    "platform"
@@ -2658,7 +2658,7 @@
   ]},
   {"file":
    "social-carousel.md",
-   "hash":"d00977a2cc",
+   "hash":"024e62df32",
    "tags":[
    "slide","carousel","done","post","steps","idea","checks","frames"
   ],"sections":[

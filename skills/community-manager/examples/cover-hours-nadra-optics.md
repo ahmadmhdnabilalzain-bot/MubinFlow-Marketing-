@@ -48,9 +48,8 @@ scripts/rates.mjs cover --hours 4,4,4,4,4,2,0 --events 5-6 --handling 9
 ## The headline figure
 
 Written once: "2 agents' funded hours, with the check steps inside
-them." The cost of moving the checks to the agents is a separate lever,
-priced by the costing analyst at the owner's fixed price and offered after. Not
-"2, or 2 plus one".
+them." No separate lever or price is offered. Not "2, or 2 plus
+one".
 
 ## Finished output
 

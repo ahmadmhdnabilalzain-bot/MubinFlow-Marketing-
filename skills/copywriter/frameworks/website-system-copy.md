@@ -11,9 +11,10 @@ use [SEO article](../playbooks/seo-article.md) and
 
 ## Map
 
-- Form errors, line 19; empty states, 40; not-found page, 53.
-- Confirmation and cookie notice, 62; search elements, 78.
-- Arabic pages, 106; choosing, 125; traps, 134; quality gate, 142.
+- Form errors, line 19; empty states, 40; not-found page, 51.
+- Confirmation and cookie notice, 59; search elements, 73.
+- Arabic pages, 100; choosing, 118; traps, 126; quality gate, 134;
+  legal pages, 143.
 
 ## Form errors
 

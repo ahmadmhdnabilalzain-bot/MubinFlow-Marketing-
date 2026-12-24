@@ -77,8 +77,8 @@ tested, otherwise "to check".
    Exists: brand-kit Arabic joins; bilingual RTL playbook; canvas and WebGL
    notes; `dir` input in scroll-kit
    To build: M: logical properties throughout, mirrored motion values, Arabic
-   in WebGL as a 2D-canvas texture, and a person to confirm shaping (an agent
-   cannot judge it from a frame)
+   in WebGL as a 2D-canvas texture, and the Arabic gate and editor to
+   confirm shaping (no human reader)
 17. **Performance budgets and fallbacks without WebGL: partly.**
    Exists: budget numbers, Core Web Vitals playbook, site-look weight and
    requests
@@ -106,8 +106,8 @@ tested, otherwise "to check".
    `motion-design.md` in web-developer say "refuse" and "lightest";
    the owner's direction (`LEDGER.md` 4dw) needs a "when to go
    further" rule with budgets, so the agent can say yes safely.
-6. **Proof of Arabic** on every live technique, signed off by a
-   person, since the packs say an agent cannot judge shaping.
+6. **Proof of Arabic** on every live technique, signed off by the
+   Arabic gate and editor; no person or native reader checks it.
 
 ## What I did not do
 

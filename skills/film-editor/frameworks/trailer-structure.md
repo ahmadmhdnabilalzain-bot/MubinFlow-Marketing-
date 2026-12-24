@@ -9,20 +9,20 @@ promise in one rising line and stops on a date; it is not a showreel.
 
 ## The shape
 
-A theatrical trailer runs under the usual cap of two minutes thirty
-seconds [S28]; a social trailer is far shorter, and the shape is the same.
+A theatrical trailer runs under a usual cap of two minutes thirty seconds
+[S28] [unverified]; a social trailer is far shorter, the shape the same.
 
 | Part | Job | Share |
 |---|---|---|
-| Studio mark | who presents; a held tone | 1 beat to 1 bar |
+| Studio mark | who presents; a held tone | 3 s (72 frames) |
 | Cold open | one image, one line | 1 to 3 shots |
 | Act 1, set-up | place, people, the want | about 30% |
 | Act 2, escalation | stakes rise, cuts speed up | about 35% |
 | Silence | nothing, before the title | 6 to 12 frames |
-| Title card | the name, on the drop | 48 frames+ |
+| Title card | the name, on the drop | 3.5 s (84 frames) |
 | Act 3, montage | best frames, shortest | about 25% |
 | Button | one last hit or image | 1 beat |
-| Date, end card | date, place, billing | 60 and 72 |
+| Date, end card | date, place, billing | reading time plus 1 s, 48+ |
 
 The order of acts is fixed; the shares are a start. [judgment] Put the
 best frame where it pays: at the drop or in the montage, not first.

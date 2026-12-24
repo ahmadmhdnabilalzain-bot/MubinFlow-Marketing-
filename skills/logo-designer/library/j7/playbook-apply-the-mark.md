@@ -5,7 +5,7 @@ Verified: 2026-12-14
 ## Trigger
 
 A mark is chosen or in routes and the client needs to see or order it
-in use: a sign, a van, a set of scenes, a sound, a name-and-tagline
+in use: a sign, a van, a set of scenes, a name-and-tagline
 lockup. The output is the "mark in use" sheet, handed to the sign
 maker, the wrap printer, the sound designer agent and the Graphic
 Designer.
@@ -32,9 +32,8 @@ there is one.
    sheet.
 5. Scenes ([mock-ups](mockups.md)): three to five, the same for
    every route, each with a source and licence line.
-6. Sound: where it plays, the brief of three descriptors, the
-   loudness convention asked ([sonic logo](sonic-logo.md)). Done when
-   the sound designer's brief is complete.
+6. Sound: not a service we sell. Write "silent"; the
+   [sonic logo](sonic-logo.md) page is advice only.
 7. The authority and landlord line for each sign: who approves, the
    rule read, its date. Done when no sign is "to be confirmed".
 8. Assemble the sheet and run the gate.
@@ -45,7 +44,6 @@ there is one.
   from the maker, and the lit state.
 - Every colour pair has its ratio; no pair of meaning rests on hue.
 - Scenes use the same set for every route and no real brand or person.
-- The sound brief names playback place, loudness convention and rights.
 - Each rule read from an authority names the emirate and the date.
 - No claim that a sign is permitted; only "the rule read says".
 
@@ -55,8 +53,8 @@ Safwa Laundry, a six-branch laundry in Abu Dhabi (invented). Zone: 5.5
 m wide by 0.9 m high, so 6.1 to 1: horizontal lockup only; the stacked
 form goes to the projecting sign (85 x 65 cm, 0.55 m2, an example
 under the 0.56 m2 cap in the Abu Dhabi regulation [S8307]). The nearest road
-approach is 40 km/h: `glance 40` gives 33.3 m, so 133 mm letters at 4
-mm per metre [judgment]; the fascia gives 0.9 m, so the lockup's cap
+approach is 40 km/h: `glance 40` gives 33.3 m, so 278 mm letters at 25
+mm per 3 m [judgment]; the fascia gives 0.9 m, so the lockup's cap
 height fits. Colours: navy on white 11.44:1; the gold accent on
 white measures 1.96:1 so gold carries no text and appears only as a
 shape beside the navy. Sound: none for the first year; a silent

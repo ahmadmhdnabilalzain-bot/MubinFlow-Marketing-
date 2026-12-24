@@ -2848,7 +2848,7 @@
             "type": "number",
             "default": 1280,
             "minimum": 320,
-            "maximum": 3840
+            "maximum": 1920
           }
         },
         "additionalProperties": false

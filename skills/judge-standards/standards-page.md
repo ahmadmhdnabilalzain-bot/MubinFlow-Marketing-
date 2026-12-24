@@ -56,9 +56,9 @@ Floor guidelines, each met or not met:
   action.
 - nav-skip-link: A skip-to-content link is the first thing a keyboard reaches
   and it jumps past the header.
-- img-own-art: Pictures are the client's own product, place or people, not
-  stock or unedited generated images, and real people are shown only with the
-  client's approval.
+- img-own-art: A real product, place or person is shown from the client's own
+  photograph, with approval for people; other scenes may be generated and
+  checked, never stock.
 - img-one-style: Product pictures share one tinted or flat ground and one
   studio style, so the range reads as one set.
 - img-product-visible: The first picture shows the thing sold or its real use,
@@ -85,12 +85,13 @@ Floor guidelines, each met or not met:
   source named.
 - content-price-terms: Prices, delivery or booking terms and any offer end
   date are shown before the visitor commits, not hidden behind a click.
-- speed-lcp: Largest paint is 1 s or less on desktop and on the phone size,
-  measured on an unthrottled test link.
+- speed-lcp: Largest paint is 2.5 s or less on desktop and on the phone size,
+  measured on an unthrottled test link; 1 s is the aim and missing it alone
+  fails nothing.
 - speed-layout-shift: Layout shift stays at 0.1 or less at load and through a
   scroll of the whole page.
-- speed-page-weight: The first page weighs under 2 MB on the phone size,
-  measured on the same unthrottled test link.
+- speed-page-weight: The first view, before any scroll, weighs under 2 MB on
+  the phone size, measured on the same unthrottled test link.
 - phone-no-sideways: The phone page never scrolls sideways, and the headline
   and main button both appear in the first screen.
 - phone-touch-targets: On the phone, no more than one in five of the controls

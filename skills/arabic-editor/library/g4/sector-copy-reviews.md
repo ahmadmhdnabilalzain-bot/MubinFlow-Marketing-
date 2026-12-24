@@ -28,8 +28,8 @@ Findings:
 3. `سندات`: level 2; the line has no sukuk, and the word is wrong in
    this trade; the sentence has no meaning for the product. Remove.
 
-Fix: `تمويل سيارة بالمرابحة بهامش ربح تنافسي. اطلب عرضك اليوم.`
-Gloss: "Car financing by murabaha at a competitive profit margin. Ask
+Fix: `تمويل سيارة بالمرابحة بهامش ربح متفق عليه. اطلب عرضك اليوم.`
+Gloss: "Car financing by murabaha at an agreed profit margin. Ask
 for your offer today." Choice record: used the document's contract
 word; the gloss form rejected, the caption holds one line; the plain
 form rejected, it drops the contract. Claim question to the client's

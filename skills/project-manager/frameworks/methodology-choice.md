@@ -27,7 +27,7 @@ a hybrid [S26].
    sign-off and platform review are gates, whatever the method. Many
    gates: stage-gate.
 4. **Is the work repeatable and small?** Weekly content, ad changes,
-   email sends, support tasks: flow (Kanban), with a service level
+   support tasks: flow (Kanban), with a service level
    expectation such as 85 per cent in eight days or less [S4].
 
 ## What the agency usually runs [judgment]
@@ -36,7 +36,7 @@ a hybrid [S26].
   plan (dates and permits drive it).
 - Regulated launch: stage-gate with permit gates (the reviewers are
   client inputs, recorded as such in the plan).
-- Content calendar, social, email sends: Kanban with WIP limits
+- Content calendar and social: Kanban with WIP limits
   (repeatable work).
 - Website build or revamp: hybrid; iterate on discovery, then a
   linear build once the scope firms.
@@ -108,6 +108,6 @@ Account Manager is recorded in the decision log.
 Eid gifting, launch fixed on a Friday in early March 2027 (estimate):
 date set by the calendar and ad review, so a stage-gate frame back from
 launch. Inside it, the creative concept runs two capped rounds (iterative).
-Email sends and Instagram posts run as a Kanban lane with a WIP limit of
+Instagram posts run as a Kanban lane with a WIP limit of
 three in review. Post-launch ad optimisation runs in one-week sprints.
 One status report covers all three.

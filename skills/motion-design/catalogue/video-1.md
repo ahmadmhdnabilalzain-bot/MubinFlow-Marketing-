@@ -6,13 +6,16 @@ Lottie and FFmpeg pieces.
 Verified: 2026-12-13
 Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
+Remotion is not used: its snippets here show timing only; build them in
+HyperFrames.
+
 When you need one of these, read from its line:
-- logo wipe reveal: line 17
-- lower third slide: line 49
-- before and after wipe: line 83
-- end card button pulse: line 116
-- kinetic headline on beats: line 147
-- caption with word highlight: line 181
+- logo wipe reveal: line 20
+- lower third slide: line 52
+- before and after wipe: line 86
+- end card button pulse: line 119
+- kinetic headline on beats: line 150
+- caption with word highlight: line 184
 
 ## 76. Logo wipe reveal
 

@@ -1,5 +1,8 @@
 # WhatsApp economics and policy: what a reply costs and what is allowed
 
+> Advice only: not a service we sell. We do not answer WhatsApp
+> chats; we direct people to the client's WhatsApp or booking link.
+
 > Part of the ads management service (LEDGER 4uo), not content creation.
 
 Verified: 2026-12-14. Read on Meta's own pages (sources S18 to S23,
@@ -182,9 +185,9 @@ new line at night.
 - Fact question: alone, from the dated FAQ. Hands up: none. Clock:
   within the window; after hours, the same FAQ line.
 - Price question: alone, from the public price list only; a quote is
-  not a price. Hands up: sales contact. Clock: 2 hours in duty hours.
+  not a price. Hands up: sales contact. Clock: 15 minutes.
 - Buying intent: collects name, area, date in one message; hands up
-  to sales. Clock: 60 minutes in duty hours; after hours, the holding
+  to sales. Clock: 15 minutes; after hours, the holding
   line with the hour sales answers.
 - Complaint: acknowledges with a named person and a time; never
   decides a remedy. Hands up: client contact. Clock: acknowledge in

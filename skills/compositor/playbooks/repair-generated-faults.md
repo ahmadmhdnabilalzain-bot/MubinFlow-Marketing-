@@ -40,7 +40,7 @@ settings, seed).
    - **plastic skin**: not a compositor's fix; leave to the Colourist's
      skin work or a new shot.
 3. Choose the route with who-does-the-work. Faces of real people and
-   hero faces in a leading piece are a person's task, always.
+   hero faces in a leading piece are never repaired: a new take.
 4. Repair, then compare before and after at 100 per cent and at phone
    size. Done when the fault no longer shows at normal speed and
    nothing new was made.
@@ -58,7 +58,7 @@ settings, seed).
   wall; check after the encode.
 - Warped hand or limb, plastic skin: not a filter job; cut, mask a good
   frame, or change the shot.
-- Hero or real face: a person only.
+- Hero or real face: a new take, never a repair.
 Near alternative: a new attempt; cheaper than a repair that takes
 longer than the attempt, which the Generation Specialist judges.
 
@@ -91,4 +91,4 @@ method, before and after.
 ## Effort
 
 Flicker or banding: 20 minutes. A tracked still patch: 1 to 2 hours.
-Hero face repair: by a person; ask for time. [judgment]
+Hero face: a new take; ask for time. [judgment]

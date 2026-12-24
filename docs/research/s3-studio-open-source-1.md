@@ -55,7 +55,7 @@ Notes.
   renders identical (part 4, proof 2). The HyperFrames adapter text
   names v4; v5.0.0 worked with `window.__hfAnime` registration.
 - gsap: free to use, but not under an open-source licence. See trap 1
-  in part 4. Verdict `S` until the owner decides. HyperFrames' own
+  in part 4. Verdict `S`: the owner ruled no GSAP. HyperFrames' own
   template and skills default to it.
 - @theatre/studio is AGPL while `@theatre/core` is Apache: the split
   is the trap, and neither is needed.

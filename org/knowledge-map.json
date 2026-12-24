@@ -2495,6 +2495,14 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4ty:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4ua:",
    "services": [
     "lead"
@@ -2923,7 +2931,7 @@
    "services": [
     "lead"
    ],
-   "why": "a fact entry, not a rule: for the lead (4ut)"
+   "why": "the lead's conduct or the repository (4ut)"
   },
   {
    "file": "docs/ledger/rules-in-force.md",
@@ -13130,6 +13138,66 @@
   },
   {
    "match": "docs/standards/knowledge-pack.md",
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": [
+    "skills/motion-design/library/styles/depth-and-mate",
+    "rial.md"
+   ],
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": [
+    "skills/motion-design/library/styles/drawn-and-pape",
+    "r.md"
+   ],
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": [
+    "skills/motion-design/library/styles/flat-and-line.",
+    "md"
+   ],
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "skills/motion-design/library/styles/index.md",
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "skills/motion-design/library/styles/information.md",
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": [
+    "skills/motion-design/library/styles/type-and-scree",
+    "n.md"
+   ],
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": [
+    "skills/sound-designer/playbooks/tie-sound-to-pictu",
+    "re.md"
+   ],
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "skills/film-editor/playbooks/read-a-films-style.md",
+   "services": "all",
+   "segment": "craft"
+  },
+  {
+   "match": "skills/sound-designer/SKILL.md",
    "services": "all",
    "segment": "craft"
   },
