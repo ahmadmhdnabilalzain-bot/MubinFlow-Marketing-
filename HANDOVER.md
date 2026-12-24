@@ -64,14 +64,12 @@ of concept 1 waits; nothing is built from it, no paid call on it.
 pool section, never a word search that drops a draft; and every mend is
 for every client, for good (5br).
 
-WAITING ON HIM, asked at 11:10Z: "Shall I start both jobs?" The lead was
-starting two sessions when he stopped the calls to ask something else;
-neither exists (checked 11:12Z). Do not start them before his yes:
-1. `claude/w-meaning-check`: 5br in all six services: one shared rule
+11:16Z: "Start both jobs". Both run, 90 minutes each:
+1. 2gQmW6yyiYjLi8YcB7 `claude/w-meaning-check`: 5br in all six services: one shared rule
    reader (whole rules and review-bar sections; code's word hits are
    notes; a fault goes back to the writer; code refuses only exact facts:
    names, prices, approvals, payments, makers).
-2. `claude/w-prompt-door`: one refusal at the point every paid maker call
+2. 2grhxeC5FEeqwbHE8U `claude/w-prompt-door`: one refusal at the point every paid maker call
    passes: no record of an agent's prompt, guide and review, no payment.
    Known roads where code writes the prompt: tools/lib/logo-symbol.mjs,
    tools/lib/asset-3d/photo-model.mjs; the others are not checked.
@@ -116,9 +114,9 @@ ideas after the review and no agent wrote the prompt.
 
 ## Code units
 
-- Pull request 69: run 51571110071 on d715b2abb8 under way. Red at 11:12Z:
-  journeys 1, 3, 4 and tools-tests 5 (logo launch walk; payment and post
-  records after the money mends). 2fESNBNYMWT69qiY9d mends the causes.
+- Pull request 69: run 51571110071 on d715b2abb8 under way. Red at 11:15Z:
+  eleven parts (journeys 1 to 4, types, package-tests, tools-tests 1, 2,
+  4, 5, 6); the list was sent to the worker, one comment on the request. 2fESNBNYMWT69qiY9d mends the causes.
   Merge to `main` when green (4bb); `main` is still of 23 Dec 22:56Z.
   [skip ci] while a run is under way.
 - Joined since 10:50Z: settled-code, red-tools-1, projects-screens,
@@ -126,7 +124,7 @@ ideas after the review and no agent wrote the prompt.
 - Running, each on its branch:
   - 2cdbKbznsfPMquDmZo `claude/w-own-site-go`: step 5, the one that counts.
   - 2fgbyCxnHJjDYV1T3n `claude/w-concept-gates`: next the gate "adjust
-    after the review"; 5br not yet told to it (that call was stopped).
+    after the review"; 5br told to it 11:16Z.
   - 2eDzoCX8bQK2RSym5C `claude/w-profile-kept`: the client's one profile
     kept up at every step; his own had stopped on 23 December.
   - 2fvXskcZi83fPzAoo3 `claude/w-website-conflicts-3`: step 3.
