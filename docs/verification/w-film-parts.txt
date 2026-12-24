@@ -1,0 +1,67 @@
+W-FILM-PARTS: live free run, 24 December 2026
+Command: node --import tsx tools/social-film-live.mjs --free
+Real writer and producer, paid doors shut. No paid call, no fal line.
+
+Result: the run ended by itself, p1:reel:held.
+Model calls: social-write 1, social-repair 1, film-prepare 3 (the list and
+two repairs against the gate's faults), 5 in all.
+The third list was accepted on its words; the run then reached the first
+picture door (cast sheet), which is shut. Held reason:
+  "the film is not prepared: paid door: parts picture"
+Not reached: places, props, test take, verdict, Blender (all proven with
+fakes only: tools/social-genfilm-parts.test.mjs and
+packages/worker-service/tests/film-rehearsal.test.ts).
+The list marks the loaves as the client's own product, so a real order
+would next ask the client for a photograph. Shots s2 to s5 ask for Blender;
+this machine has none, so they would be held.
+
+Cost of one 30 s film's parts at the price table in code: USD 1.64
+(12 pictures at 0.077: a lead's three sheets, one more sheet, two places,
+two props at three angles; plus one paired 4 s test take, 0.72). Not in
+it: pictures made again after a refusal, and the model calls.
+
+CAST (quoted)
+  Baker, lead=True: An invented man in his forties, solid build, medium
+    height. Short dark hair greying at the sides, uneven greying stubble,
+    forehead creases, slight bags under the eyes, slightly uneven features.
+    Visible pores, uneven skin colour, a little oven damp, flour on the
+    knuckles.
+  wears: Plain long-sleeved charcoal shirt with creases at the elbows, and a
+    used canvas apron dusted with flour. The same garments and flour marks
+    in every shot.
+PLACES
+  Work area: An empty three-quarter wide view of a small working bakery. A
+    scarred, floured wooden work table in front, a steel deck oven with a
+    drop-down door behind it, a side window at camera left and a wooden rack
+    at the window end. A few used cloths and a flour scoop. Walls and
+    equipment carry no lettering. Follow the client's own photographs of the
+    room where supplied.
+PROPS
+  Dune loaves, client=True
+  Wooden peel, client=False
+  Wooden rack, client=False
+  Flour, client=False
+SHOTS (camera; model; blender)
+  s1: Locked-off; happy_wan; {"none": "The man stays in place and the camera
+    is locked; the place picture holds the geography."}
+  s2: Locked-off; muse_video_2_0; {"clip": "A grey figure turns from the
+    table to the oven and takes the peel, with table, oven, window and peel
+    in fixed positions."}
+  s3: Slow push-in; muse_video_2_0; {"clip": "Grey forearms pull a drop-down
+    oven door open while the camera moves slowly in."}
+  s4: Locked-off; muse_video_2_0; {"clip": "Three grey loaf shapes on a peel
+    slide out of the oven mouth on one straight path."}
+  s5: Slow push-in; muse_video_2_0; {"clip": "Three grey loaves slide from a
+    tilting peel onto a slatted rack while the camera moves slowly in."}
+  s6: Locked-off; muse_video_2_0; {"none": "The camera is locked and the
+    move is small; the key picture and loaf reference hold the shape."}
+  s7: Locked-off; happy_wan; {"none": "The camera is locked and the man only
+    sets the loaf down and nods; s1 and the place picture hold the
+    geography."}
+  shot s1 action: 0 to 8 s: behind the floured table, the man brushes flour
+    from his hands below his chest and speaks to the lens from the first
+    moment. He knows the viewer is in a hurry, so he talks easily and keeps
+    brushing. On the bakery's name a small smile slips out. Head turned
+    slightly towards the window. He speaks English in a plain, neutral
+    accent, warm and unhurried. Room sound: low oven hum and hands brushing.
+    No music, no subtitles.
