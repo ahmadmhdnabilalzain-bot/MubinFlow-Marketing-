@@ -28,10 +28,9 @@ client has already been told.
    ad or take the post down (you never pause another role's channel), and hold
    any send. Done when no further damage can occur and the action is logged.
 3. **Apply the escalation rule.** Escalate to the Managing Director the same
-   working day when: a client mentions leaving, cancelling or a lawyer; impact
-   exceeds AED 5,000 or 10 percent of a package price [judgment]; a
-   legal, medical
-   or regulatory claim is involved; a mistake reached the public; or two roles
+   working day when: a client mentions leaving, cancelling or a lawyer; money
+   is involved (a charge, payment or claim for money, whatever its size); a
+   legal, medical or regulatory claim is involved; a mistake reached the public; or two roles
    disagree after one exchange. Done
    when the note is sent and acknowledged.
 4. **Write the `escalation` note** on one page: issue, impact, what is known and
