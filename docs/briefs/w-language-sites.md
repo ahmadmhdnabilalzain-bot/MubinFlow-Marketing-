@@ -2,6 +2,8 @@
 
 ROLE: WORKER
 
+Read `docs/briefs/attachments/lean-rules.md` first and follow it.
+
 Branch: `claude/w-language-asked` (yours already); push there only.
 
 ## Goal
