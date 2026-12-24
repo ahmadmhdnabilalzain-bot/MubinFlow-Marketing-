@@ -1,4 +1,4 @@
-// The cheap-look block (clean-pool/websites/cheap-look.md, LEDGER 5co):
+// The cheap-look block (clean-pool/websites/blacklist/, LEDGER 5co):
 // every [code] line is caught on a page that breaks it and not on one
 // that does not.
 import assert from 'node:assert/strict';

@@ -13,7 +13,7 @@ effects, what happened". The 54 cases stand; two pages make them usable.
 
 ## What to write
 
-1. `clean-pool/websites/finder.md`, at most 150 lines. An agent reads it
+1. `clean-pool/websites/cases/finder.md`, at most 150 lines. An agent reads it
    whole, then opens three to five cases. Three tables:
    - by business: what the client sells (homes, clinic, hotel, restaurant,
      shop, jewellery, cars, industry, software, finance, school, event,
@@ -29,7 +29,8 @@ effects, what happened". The 54 cases stand; two pages make them usable.
    Every one of the 54 cases stands in the finder at least twice, and once
    as the first choice of something, or say plainly why not.
    For a business with no close case, say so and name the nearest by need.
-2. `clean-pool/websites/standard.md`, at most 100 lines: what the cases
+2. `clean-pool/websites/standard/cases-share.md`, at most 100 lines: what the
+   cases
    share, in numbers. From the tables of the cases, never from memory:
    times (loader, page change, scene change, hover, text in, menu), as
    lowest, middle and highest, with the number of cases behind each and the

@@ -45,7 +45,7 @@ open one case and, in two minutes, SEE the standard and know its speeds.
    business, each with the reason it works on people. Then **Go further**:
    one thing we would do better. Then **Not ours**: what this site does
    that our owner refuses, one line each, with the blacklist number when
-   `clean-pool/websites/blacklist.md` is there.
+   `clean-pool/websites/blacklist/` is there.
 
 Nothing else: no page lists, no file sizes of single textures, no method
 notes, no history of how it was studied.
@@ -102,7 +102,7 @@ notes, no history of how it was studied.
 
 Read the model case, open its sheets (`node tools/clean-pool-pictures.mjs
 fetch igloo-inc --lane <yours>`), then make your sites, one after the
-other, one commit and push per site. `clean-pool/websites/rules.md` and
+other, one commit and push per site. `clean-pool/websites/standard/rules.md` and
 `blacklist.md` stand beside it: part 9 names their numbers.
 
 - a: anima-wellness vibrant-wellness m2-clinic google-cloud-healthcare

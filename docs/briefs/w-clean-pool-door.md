@@ -17,7 +17,8 @@ its pictures and worked by it.
 
 ## What stands already
 
-- `clean-pool/websites/rules.md` (R1 to R31), `blacklist.md` (B1 to B55).
+- `clean-pool/websites/standard/rules.md` (R1 to R31), `blacklist.md` (B1 to
+  B55).
 - `cases/<site>.md`, 54 when the lanes are joined, nine parts each;
   `sheets/<site>.json`; `pictures.json`; the pictures themselves in our
   private store, fetched by `tools/clean-pool-pictures.mjs fetch <site>`.
