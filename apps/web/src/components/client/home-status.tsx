@@ -1,6 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import Link from "next/link";
-import { ArrowRight, Bell, CheckCircle2, CircleHelp } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Button } from "../app";
 import { bannerOf, type OwedOrder } from "../../lib/home-waits";
 import { appLine } from "../../lib/app-lines";
@@ -75,38 +75,29 @@ export async function HomeStatus({ waiting, openQuestions, docs = null,
   }[kind]();
   const state = month ? "needs" : kind === "ask" || kind === "clear" ? kind
     : kind === "waiting-us" ? "clear" : "needs";
-  const Icon = { needs: Bell, ask: CircleHelp,
-    clear: CheckCircle2 }[state];
   const needs = state === "needs" || state === "ask";
-  return <div className={"mt-5 flex flex-col gap-3 rounded-app-sheet p-4 "
-    + "sm:flex-row sm:items-center sm:justify-between md:px-7 md:py-4 "
-    + (needs ? "bg-app-mark text-[oklch(0.2_0_0)] [&_*]:!text-inherit "
-      + "[&_a.home-go]:!text-app-on-ink" : "bg-app-sunken")}
-  data-testid="home-status" data-state={state}>
-    <div className="flex min-w-0 items-start gap-4">
-      <span aria-hidden className={"hidden size-12 shrink-0 sm:grid "
-        + "place-items-center rounded-full " + (needs ? "bg-black/10"
-          : "bg-app-ok-wash text-app-ok")}>
-        <Icon size={26} strokeWidth={1.75} /></span>
-      <div className="min-w-0">
-        <h2 className={"m-0 text-[1.25rem] font-semibold leading-tight "
-          + "first-letter:uppercase md:text-[2rem]"}>{view.title}</h2>
-        {view.lead ? <p className={"m-0 mt-1 text-[1rem] "
-          + "md:text-[1.25rem]"}>{view.lead}</p> : null}
-        {closed && kind !== "closed" ? <p className="app-t-small mt-1">
-          {closed.title}{" "}<Link className={"inline-flex min-h-11 "
-            + "items-center underline"} href={closed.go.href}>
-            {closed.go.label}</Link></p> : null}
-        {kind === "several" && docs ? <p className="app-t-small mt-1">
-          {docs.title}{" "}<Link className={"inline-flex min-h-11 "
-            + "items-center underline"} href="/client/documents">
-            {docs.action}</Link></p> : null}
-      </div>
+  return <div className={"flex flex-col gap-3 border-t border-app-line "
+    + "pt-4"} data-testid="home-status" data-state={state}>
+    <div className="min-w-0">
+      <h2 className={"m-0 flex items-center gap-2.5 text-[1.25rem] "
+        + "font-semibold leading-tight"}>
+        <span aria-hidden className={"size-2.5 shrink-0 rounded-full "
+          + (needs ? "bg-app-mark" : "bg-app-ok")} />
+        <span className="first-letter:uppercase">{view.title}</span></h2>
+      {view.lead ? <p className={"m-0 mt-1 text-[0.9375rem] "
+        + "text-app-text-2"}>{view.lead}</p> : null}
+      {closed && kind !== "closed" ? <p className="app-t-small mt-1">
+        {closed.title}{" "}<Link className={"inline-flex min-h-11 "
+          + "items-center underline"} href={closed.go.href}>
+          {closed.go.label}</Link></p> : null}
+      {kind === "several" && docs ? <p className="app-t-small mt-1">
+        {docs.title}{" "}<Link className={"inline-flex min-h-11 "
+          + "items-center underline"} href="/client/documents">
+          {docs.action}</Link></p> : null}
     </div>
-    {view.go ? <Button asChild className={"home-go w-full shrink-0 "
-      + "sm:w-auto md:!h-14 md:!px-8 md:!text-[1.25rem]"}>
+    {view.go ? <Button asChild className="w-full self-start sm:w-auto">
       <Link href={view.go.href}>{view.go.label}
-        <ArrowRight size={18} aria-hidden className="app-dir" /></Link>
+        <ArrowRight size={16} aria-hidden className="app-dir" /></Link>
     </Button> : null}
   </div>;
 }

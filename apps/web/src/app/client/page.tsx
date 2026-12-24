@@ -1,12 +1,14 @@
+import "../../styles/home-look.css";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Refusal } from "../../components/refusal";
 import { Badge } from "../../components/app";
 import { home as homeOf, orderNow, type Home }
   from "@payroll/marketing-client-api";
 import { HomeFigures } from "../../components/client/home-figures";
-import { HomeMonth } from "../../components/client/home-month";
+import { HomeLead, HomeMonth, leadOf }
+  from "../../components/client/home-month";
 import { HomePlaces } from "../../components/client/home-places";
-import { businessOf, homeMonth, monthOfWorks }
+import { businessOf, homeMonth, homeTrend, monthOfWorks }
   from "../../server/data/home-month";
 import { appLine } from "../../lib/app-lines";
 import { isPayStep } from "../../lib/step-action";
@@ -14,6 +16,7 @@ import { StepWords } from "../../components/client/step-words";
 import { moreWaiting } from "../../components/client/owed-cards";
 import { OrdersUnread } from "../../components/client/orders-unread";
 import { oneThing } from "../../components/client/one-thing";
+import { HomeTrend } from "../../components/client/home-trend";
 import { HomeHero } from "../../components/client/home-hero";
 import { HomeStatus } from "../../components/client/home-status";
 import { OrderTimeline } from "../../components/client/order-timeline";
@@ -97,26 +100,46 @@ export default async function ClientHome() {
   const badge = (tone: "warn" | "neutral" | "ok", text: string,
     more: Record<string, string> = {}) => <Badge tone={tone}
     className="figure" {...more}>{text}</Badge>;
-  // the home is wider than the other pages' column: a wall of pictures
-  return <div className={"app-rise "
-    + "lg:mx-[calc(50%-min(50vw-2.5rem,40rem))]"}>
-    {unread ? <><h1 className="app-t-h1">{t("title")}</h1>
-      <OrdersUnread again="/client" /></>
-      : <HomeHero order={order} business={business} w={{
-        hello: t("hello", { name: first }),
-        title: t("title"), lead: a("heroLead"),
-        orderTitle: a("orderTitle"), stages, open: ao("openJob"),
-        emptyTitle: a("noOrderTitle"), emptyLead: a("noOrderLead"),
-        emptyAction: tOrders("seePlan") }} />}
-    {unread && waiting === 0 && !docs ? null
-      : <HomeStatus waiting={waiting} openQuestions={open} docs={docs}
-        owed={owed} one={one} client={seat.client} step={step}
-        steps={steps.length} closed={closed} waitingUs={waitingUs}
-        posts={posts} />}
-    {month.ok ? <HomeMonth works={month.value} locale={locale} words={{
-      title: monthName, website: setup("website"),
-      waiting: appLine("social", "month.status.waiting", lang),
-      film: appLine("social", "month.film", lang) }} />
+  const trend = await homeTrend(seat, seat.client);
+  const works = month.ok ? month.value : [];
+  const lead = leadOf(works);
+  const words = { title: monthName, website: setup("website"),
+    waiting: appLine("social", "month.status.waiting", lang),
+    film: appLine("social", "month.film", lang) };
+  // the home is wider than the other pages' column
+  return <div className={"home-look "
+    + "lg:mx-[calc(50%-min(50vw-2.5rem,44rem))]"}>
+    <div className={"flex flex-col gap-6 " + (lead ? "lg:grid "
+      + "lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-10" : "")}>
+      <div className="flex min-w-0 flex-col gap-5 lg:col-start-2
+        lg:row-start-1">
+        {unread ? <><h1 className="app-t-h1">{t("title")}</h1>
+          <OrdersUnread again="/client" /></>
+          : <HomeHero order={order} heading={lead && business
+            ? <>{monthName}<span className={"block text-[0.7em] "
+              + "text-app-text-2"}><bdi>{business}</bdi></span></> : null} w={{
+            hello: t("hello", { name: first }),
+            title: t("title"), lead: a("heroLead"),
+            orderTitle: a("orderTitle"), stages, open: ao("openJob"),
+            emptyTitle: a("noOrderTitle"), emptyLead: a("noOrderLead"),
+            emptyAction: tOrders("seePlan") }} />}
+        {unread && waiting === 0 && !docs ? null
+          : <HomeStatus waiting={waiting} openQuestions={open} docs={docs}
+            owed={owed} one={one} client={seat.client} step={step}
+            steps={steps.length} closed={closed} waitingUs={waitingUs}
+            posts={posts} />}
+        {!trend.ok ? <Refusal code={trend.code} message={trend.message} />
+          : trend.value ? <HomeTrend trend={trend.value} locale={lang}
+            name={f.has(`measure.${trend.value.measure}`)
+              ? f(`measure.${trend.value.measure}`)
+              : trend.value.measure} /> : null}
+      </div>
+      {lead ? <div className="order-first min-w-0 lg:order-none
+        lg:col-start-1 lg:row-start-1">
+        <HomeLead w={lead} words={words} locale={locale} /></div> : null}
+    </div>
+    {month.ok ? <HomeMonth works={works.filter((w) => w !== lead)}
+      words={words} locale={locale} />
       : <Refusal code={month.code} message={month.message} />}
     <HomeFigures targets={targets} locale={lang} words={{
       title: t("figures"),
@@ -137,11 +160,16 @@ export default async function ClientHome() {
       { href: "/client/plan", title: t(pay ? "plan" : "planFree") },
       { href: "/client/orders", title: t(pay ? "orders" : "ordersFree") },
     ]} />
+    <details className="home-scroll mt-10">
+      <summary className={"app-focus flex min-h-11 cursor-pointer "
+        + "items-center text-[1.0625rem] font-semibold"}>
+        {a("orderTitle")}</summary>
     {timeline.ok ? [timeline.value, ...timeline.value.also ? [
       timeline.value.also] : []].map(({ also: _, order: id, job: _j,
       ended: _e, ...one }) => <OrderTimeline key={one.half ?? "one"}
         {...one} locale={locale} offer={truth.get(id ?? "")?.step
           ?? undefined} payWord={tOrders("pay")} />)
       : <Refusal code={timeline.code} message={timeline.message} />}
+    </details>
   </div>;
 }

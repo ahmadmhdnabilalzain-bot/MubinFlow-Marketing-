@@ -1,6 +1,6 @@
 // One command for the home screens: seeds each example client, starts
 // the app on it and captures its home at 2x, desktop and phone, in
-// English and Arabic.
+// English and Arabic, dark and light.
 //   npx tsx scripts/showcase/capture.ts <out-folder> [world ...]
 import { spawnSync } from "node:child_process";
 import { mkdirSync } from "node:fs";
@@ -53,8 +53,15 @@ for (const w of WORLDS.filter((x) => !only.length || only.includes(x.id))) {
         });
         const file = (part: string) => path.join(out,
           `${w.id}-home-${name}-${lang}${part}.png`);
-        await p.screenshot({ path: file("") });
-        await p.screenshot({ path: file("-full"), fullPage: true });
+        // dark is the home's own; light is asked for by the page
+        for (const theme of ["dark", "light"]) {
+          await p.evaluate((t: string) => document.documentElement
+            .setAttribute("data-theme", t), theme);
+          const tail = theme === "light" ? "-light" : "";
+          await p.screenshot({ path: file(tail) });
+          await p.screenshot({ path: file(`${tail}-full`),
+            fullPage: true });
+        }
       }
       await ctx.close();
     }

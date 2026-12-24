@@ -137,6 +137,13 @@ vi.mock("../src/server/data/mine-setup", () => ({
     choices: { considerArabic: false },
     replies: "client", silence: null }),
 }));
+// no work pictures here: tests/home-month.test.ts reads them
+vi.mock("../src/server/data/home-month", async (real) => ({
+  ...await real<typeof import("../src/server/data/home-month")>(),
+  homeMonth: async () => ({ ok: true, value: [] }),
+  businessOf: async () => null,
+  homeTrend: async () => ({ ok: true, value: null }),
+}));
 vi.mock("../src/server/host", () => ({ kit: async () => ({}) }));
 vi.mock("../src/server/ads-figures", () => ({
   adsShownFor: async () => true }));

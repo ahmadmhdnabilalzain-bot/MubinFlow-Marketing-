@@ -50,6 +50,7 @@ vi.mock("../src/server/data/home-month", async (real) => ({
   ...await real<typeof import("../src/server/data/home-month")>(),
   homeMonth: async () => ({ ok: true, value: [] }),
   businessOf: async () => null,
+  homeTrend: async () => ({ ok: true, value: null }),
 }));
 vi.mock("../src/server/ads-figures", () => ({
   adsShownFor: async () => hoisted.ads.value }));

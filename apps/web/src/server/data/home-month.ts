@@ -1,9 +1,11 @@
 // The client's home shows the month's work as pictures: the posts and
-// films of their social orders, and the page of a website order. Read
-// for the seat's own client only; a source that refuses is passed on.
+// films of their social orders, the page of a website order, and one
+// figure's movement. Read for the seat's own client only; a source
+// that refuses is passed on.
 import type { Seat } from "../seat";
 import { monthWorkOf } from "../social-view";
 import { conceptsOf } from "./mine-concepts";
+import { figuresOf } from "./mine-figures";
 import { seatFor, yes, type Result } from "./common";
 
 export type Shape = "post" | "square" | "film" | "page";
@@ -84,4 +86,16 @@ export function monthOfWorks(lang: "en" | "ar", works: Work[]): string {
   return new Intl.DateTimeFormat(lang === "ar" ? "ar-AE-u-nu-latn"
     : "en-GB", { month: "long", timeZone: "UTC" })
     .format(day ? new Date(`${day}T00:00:00Z`) : new Date());
+}
+
+export type Trend = { measure: string;
+  series: { actual: number | null }[] };
+
+/** The first figure of the last 30 days that has two days to join. */
+export async function homeTrend(seat: Seat, client: string):
+Promise<Result<Trend | null>> {
+  const r = await figuresOf(seat, client, 30);
+  if (!r.ok) return r;
+  return yes(r.value.targets.find((t) =>
+    t.series.filter((d) => d.actual !== null).length > 1) ?? null);
 }

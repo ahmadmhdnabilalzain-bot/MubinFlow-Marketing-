@@ -16,15 +16,17 @@ import { chosenRows, dayRecords, today } from "../figures-data";
 import { WORLDS, type World } from "./worlds";
 
 const ART = path.join(import.meta.dirname, "art");
-const STAND_IN = path.resolve(import.meta.dirname,
-  "../../../../lab/w-app-visual-2/art");
+const PLATES = path.join(import.meta.dirname, "plates");
 const DAY = 86_400_000;
 
-function artOf(name: string, n: number): string {
+/** The made picture, or a plain plate in the crop it will have. */
+function artOf(name: string, kind: string): string {
   const own = path.join(ART, `${name}.jpg`);
   if (existsSync(own)) return own;
-  console.error(`stand-in picture for ${name}`);
-  return path.join(STAND_IN, `0${(n % 4) + 1}.jpg`);
+  console.error(`plate for ${name}`);
+  const crop = kind === "page" ? "page"
+    : kind === "reel" || kind === "story" ? "film" : "post";
+  return path.join(PLATES, `${crop}.jpg`);
 }
 
 type Ground = Awaited<ReturnType<typeof jobWorld>>;
@@ -32,7 +34,7 @@ type Ground = Awaited<ReturnType<typeof jobWorld>>;
 async function page(g: Ground, w: World) {
   await payByEvent(g.w, CLIENT, g.orderId);
   const put = await g.kit.ports.files.put(CLIENT, { purpose: "preview",
-    bytes: readFileSync(artOf(w.page, 0)), extension: "jpg" });
+    bytes: readFileSync(artOf(w.page, "page")), extension: "jpg" });
   if (!put.ok) throw new Error(put.message);
   const base = loadFixture("concept-preview")["envelope"] as object;
   const r = await g.kit.ports.store.create(CLIENT, "document", {
@@ -51,7 +53,7 @@ async function social(folder: string, w: World, start: number) {
   const at = new Date().toISOString();
   const rows = w.month.map((x, i) => {
     const file = `${x.art}.jpg`;
-    copyFileSync(artOf(x.art, i), path.join(pieces, file));
+    copyFileSync(artOf(x.art, x.kind), path.join(pieces, file));
     const day = new Date(start + x.day * DAY).toISOString().slice(0, 10);
     return { id: `p${i + 1}`, kind: x.kind, platform: x.platform, day,
       time: x.time, caption: { en: x.caption }, files: [file],
