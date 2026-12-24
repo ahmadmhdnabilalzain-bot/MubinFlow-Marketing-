@@ -3,8 +3,8 @@
 ## Trigger
 
 A script for Arabic speech (voice-over, spoken ad, reel narration, a
-video's spoken lines) is ready to be sent for generation or to a
-presenter. The review comes before any sound exists.
+video's spoken lines) is ready to be sent for generation (or to the
+client's own presenter). The review comes before any sound exists.
 
 ## Inputs
 
@@ -29,9 +29,9 @@ presenter. The review comes before any sound exists.
 5. **List for the pronunciation dictionary** each name, place and
    brand word, with its "Said as". Done when the list exists and each
    line names who confirmed it.
-6. **Mark what the automated check still must confirm**: how a name is said, the
+6. **Mark what is still unconfirmed**: how a name is said, the
    register of the voice, and the first generated take. Done when
-   each is listed as "automated check".
+   each is listed with who or what settles it.
 7. **Write the verdict** in the result words of the
    [severity ranking](../frameworks/severity-ranking.md): pass (go to
    generation), pass with fixes, return or escalate, with the corrected
@@ -49,7 +49,7 @@ presenter. The review comes before any sound exists.
 ## Quality gate
 
 The voice-script checklist passes and the verdict names every
-"automated check" item.
+unconfirmed item.
 
 ## Output
 
@@ -75,8 +75,9 @@ Verified: 2026-12-14.
   "Said as".
 - **Numbers as words in the right case**, per the numerals framework
   and the ear framework.
-- **Mark what only a listener can settle**: the first generated take
-  goes to the Arabic gate (4me), not to the client.
+- **Mark what only listening can settle**: the first generated take
+  goes to the listening tool and the transcript check before the
+  client.
 - **Keep a take log**: take, voice, settings, verdict, so a
   regenerated line is compared with the last one.
 

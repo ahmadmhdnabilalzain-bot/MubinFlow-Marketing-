@@ -34,7 +34,7 @@ one design.
 
 ## Formats (codes used in every pattern)
 
-- BF: bi-fold, A4 flat opening to A3, closed A5.
+- BF: bi-fold, one fold: A3 flat closing to A4, or A4 to A5.
 - TF: tri-fold roll, A4 landscape, three panels. Panels are unequal so
   the inside flap closes: 97, 100, 100 mm on 297 mm, the flap 2 mm
   shorter [S63]. On the
@@ -77,7 +77,7 @@ The four options in [bilingual options](bilingual-options.md), made
 concrete for a brochure. Every Arabic line goes through
 the Arabic gate (4me); this library prints no
 Arabic wording and every pattern passes the Arabic checks (OCR
-read-back, shaping, a panel of model readers: no person reads).
+read-back and shaping; no person reads).
 
 - A1, two editions: the Arabic edition is built from the same grid; the
   page order, the fold order and the binding edge reverse. The spine and
@@ -92,7 +92,8 @@ read-back, shaping, a panel of model readers: no person reads).
 
 For a roll or Z-fold in Arabic, mirror the whole panel plan, cover on the
 right outside, flap order reversed, and prove it with a hand-folded dummy
-from the printed template. Numbers, charts and logos do not mirror.
+from the printed template. Numbers and logos do not mirror; a chart's
+time axis does (data-charts.md).
 
 ## Rules
 

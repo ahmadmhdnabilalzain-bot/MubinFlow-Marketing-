@@ -47,7 +47,8 @@ the real audience, truthfully, in roles with agency, without pastiche.
 
 ## Method 5: process
 
-- Casting brief names the roles, not looks. Panels or reviewers should
+- Casting brief names the role first, then the written look (age,
+  clothes, manner). Panels or reviewers should
   include different backgrounds; pay for review work.
 - Depart when: the story is specific (a given community's story): cast
   from that community.

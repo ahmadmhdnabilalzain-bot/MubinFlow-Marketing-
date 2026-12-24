@@ -25,12 +25,11 @@ the result is in the client's own system.
 - Repeatable, hard to measure (content calendars, community replies):
   counted package plus a quality gate, never a results fee.
 - Not repeatable, measurable (a new channel launch, a CRO test
-  programme): project or package with a milestone, then a bonus.
+  programme): project or package with a milestone; no bonus.
 - Not repeatable, hard to measure (brand strategy, crisis advice):
   senior time, priced on value of the decision, not on hours.
 
-Rule: only the measurable column can carry any results-linked fee. A
-service scoring 1 on measurability never does. [judgment]
+Rule: no column carries a results-linked fee.
 
 ## 2. The price rule and the output packages
 
@@ -183,32 +182,13 @@ checks is added; no hours are costed at a person's rate. [judgment]
 5. Record the agreed change as a scope and price change in the
    contract, from the new sheet.
 
-## 5. Hybrid fee with a base
+## 5. Results-linked fees: not offered
 
-Structure: base fee from the owner's fixed price, then
-a variable part on a result.
-
-- Base: the owner's fixed price for planned scope. The variable part is
-  upside, never needed to clear cost.
-- Variable: a tiered bonus on a metric the client's own system holds
-  (booked jobs, attended consultations), with a cap of 30% of the
-  base and a measurement window of at least 90 days. [judgment]
-- Lock before work starts: metric definition, data source, window,
-  baseline, who owns the exclusions (client price cuts, seasonality).
-- Review the bonus rate after six periods of data.
-
-Hard limits:
-
-- Media money: the bonus is calculated on results, never on media
-  spend, and never paid out of or deducted from client media money.
-  See [media money](media-money-and-transparency.md).
-- Honesty: results are reported as in [client honesty](
-  client-honesty.md); the agency does not claim credit for client
-  actions. A fee tied to a result the agency does not control is
-  refused.
-- Regulated sectors (Sahaab Skin Clinic): no results-linked fee where
-  outcome claims are restricted; price the output package only. Rules
-  sit in [compliance](../../compliance/SKILL.md).
+No results bonus and no results-linked fee on top of a price: the price
+is the catalogue's and paid in advance. Report the result against the
+client's own data; more work is a new order.
+Honesty: results are reported as in [client honesty](
+client-honesty.md); the agency claims no credit for client actions.
 
 ## 6. Context: the holding companies and outcome pricing
 
@@ -226,8 +206,8 @@ was not read: its investor pages returned 404 (www.omc.com
 /investor-relations/) and a bot wall, status 403 (investor.omc.com).
 Read them live before quoting it to a client. [unverified]
 
-Use: a client citing "the big groups are moving to outcomes" gets the
-hybrid fee in section 5, not a pure outcome fee.
+Use: a client citing "the big groups are moving to outcomes" is told we
+charge the catalogue price only (section 5).
 
 ## Failure modes
 
@@ -236,7 +216,7 @@ hybrid fee in section 5, not a pure outcome fee.
 - Hiding the AI saving: the client finds out and demands all of it.
   Disclose AI use as in [AI agency](ai-operated-agency.md) and show
   the cost trend.
-- Bonus on a metric the agency can game (clicks): use booked jobs.
+- Offering a results bonus: none is offered.
 - A price cut to win a deal: change the scope and re-cost it.
 
 Guidance for marketers, not legal advice; check the primary source and note the

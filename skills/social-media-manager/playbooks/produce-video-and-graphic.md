@@ -60,7 +60,7 @@ goes in the `publishing-log` row. The asset then follows the
    - Programmatic: scripts that assemble clips, captions and voice from
      data (for example, rendering many store or branch variants from
      one template). Review every output; do not publish unseen renders.
-3. Voice and captions: record or approve the voice; write subtitles in
+3. Voice and captions: generate or approve the voice; write subtitles in
    each language; check Arabic right to left on a phone. [S20]
 4. Music: business accounts use cleared libraries (TikTok's Commercial
    Music Library for business accounts [S88]); keep the source in the
@@ -70,10 +70,10 @@ goes in the `publishing-log` row. The asset then follows the
    accept 1080 x 1920 at 24 to 60 fps [S72]; TikTok accepts 23 to 60
    fps and up to 4 GB [S84]; LinkedIn Page video runs 3 seconds to 10
    minutes with ratios from 1:2.4 to 2.4:1 [S24]. Done when each file
-   plays on a real phone with sound off. Make a cinematic film at 24
+   probes clean and reads with the sound off. Make a cinematic film at 24
    fps, other motion at 30 to 60 (5ai), and keep that rate; Instagram
    and TikTok accept 23 to 60. [S38004]
-   Re-mux or repeat frames: see the conform steps in
+   Re-mux or change the rate: see the conform steps in
    [vertical cutdowns](../frameworks/vertical-cutdowns.md).
 6. Add alt text and a cover frame that reads at thumbnail size.
 
@@ -89,7 +89,7 @@ goes in the `publishing-log` row. The asset then follows the
    reader. [S19]
 4. Export PNG or JPEG at the required size; keep the editable source.
 
-## smart generation rules
+## Smart generation rules
 
 - Label realistic generated content on each platform: Meta's AI info
   [S77][S78], TikTok's creator label and `is_aigc` flag [S82][S89],
@@ -106,7 +106,7 @@ goes in the `publishing-log` row. The asset then follows the
 ## Quality gate
 
 [Video brief review](../checklists/video-brief-review.md) items for
-claims, rights and disclosure pass; every file checked on a phone; the
+claims, rights and disclosure pass; every file probed; the
 production note is complete.
 
 ## Failure modes

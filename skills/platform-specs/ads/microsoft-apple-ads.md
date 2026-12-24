@@ -67,8 +67,8 @@ grown beyond search [S818]. Older notes and tools still say Search Ads.
 
 - Four placements: Today tab, Search tab, search results, and product
   pages while browsing (not in mainland China). 91 countries and
-  regions for the first three [S105]. UAE listing: check the
-  countries page [unverified].
+  regions for the first three [S105]. The countries page names the
+  UAE [S16614]; confirm the account's storefront.
 - Ad variations exist only in search results ad groups. Up to 70
   custom product pages per app; the page you pick sets both creative
   and landing [S106].

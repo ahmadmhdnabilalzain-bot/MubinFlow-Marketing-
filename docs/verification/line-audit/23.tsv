@@ -1,0 +1,141 @@
+skills/crm-email-specialist/library/e3/arabic-merge-fields.md	149	530c5fd543fa	c2e347332853	1	Write Arabic merge fields, plurals and fallbacks without broken sentences
+skills/crm-email-specialist/library/e3/chatbot-voice-callback.md	137	3d4a5ca324b5	-	0	Judge chatbot, voice and callback routes before handing a lead on
+skills/crm-email-specialist/library/e3/choosing-channel-and-flows.md	112	8d17bf203c1d	-	0	Pick the channel and which flows a small business should run
+skills/crm-email-specialist/library/e3/crm-calendar-uae.md	131	0d1de72d1c3b	a6c50b91058e	1	Time UAE sends around holidays, Ramadan, Eid and quiet hours
+skills/crm-email-specialist/library/e3/index.md	30	cead51d841bd	-	0	Find the right UAE lifecycle note before doing the work
+skills/crm-email-specialist/library/e3/language-preference.md	92	082d1b928d7e	-	0	Capture and store each contact's chosen language before writing
+skills/crm-email-specialist/library/e3/uae-benchmarks.md	111	1cd69ab3204e	00f3973961af	1	Treat outside UAE figures as sanity checks and never targets
+skills/crm-email-specialist/library/e3/uae-content-rules-playbook.md	98	e34dcc231f6b	-	0	Screen message content for UAE rules before it is drafted
+skills/crm-email-specialist/library/g6/accessible-email.md	71	145da7f468da	-	0	Build emails readable by screen readers, large text and low vision
+skills/crm-email-specialist/library/g6/build-and-test-an-email.md	72	ff6c00e07421	-	0	Build one email and test it across clients before release
+skills/crm-email-specialist/library/g6/build-najd-dates-eid-email.md	68	80b1b5055d9b	-	0	Follow a worked bilingual Eid email build for a dates seller
+skills/crm-email-specialist/library/g6/bulk-sender-thresholds.md	101	f9e4383f83ea	-	0	Meet Gmail, Yahoo and Outlook rules once volume passes thresholds
+skills/crm-email-specialist/library/g6/email-attribution.md	60	05b8727f1a3a	-	0	Decide what credit an email honestly earns for a sale
+skills/crm-email-specialist/library/g6/email-client-rendering.md	100	3c744a2ab9fa	bc30b76d9f51	1	Know which CSS each mail client supports before coding layouts
+skills/crm-email-specialist/library/g6/esp-and-ip-choice.md	68	39e56b38bf06	-	0	Choose a sending service and shared or dedicated IP
+skills/crm-email-specialist/library/g6/esp-reference.md	76	247286c270ae	-	0	Look up each email platform's limits before designing flows
+skills/crm-email-specialist/library/g6/flow-holdouts.md	66	bdfb520571dd	-	0	Hold back a control group to measure a flow's lift
+skills/crm-email-specialist/library/g6/hubspot-reference.md	79	e6be00280956	-	0	Design HubSpot objects, limits and workflows within published caps
+skills/crm-email-specialist/library/g6/identity-and-cdp.md	69	579899ebe641	-	0	Match one person across tools before adding a data platform
+skills/crm-email-specialist/library/g6/inbox-placement-tests.md	60	5d7430de3a32	ef57b30a2ac2	1	Check whether mail reaches the inbox before blaming content
+skills/crm-email-specialist/library/g6/index.md	68	11962e111371	-	0	Choose which engineering note to open for a task
+skills/crm-email-specialist/library/g6/integrations.md	85	dbedca1ae2b9	-	0	Pick a connector or webhook route and handle its failures
+skills/crm-email-specialist/library/g6/mjml-build.md	65	4aff556572b8	-	0	Turn an MJML source into tested HTML for sending
+skills/crm-email-specialist/library/g6/pipeline-reporting.md	71	441c7bdf8f3e	-	0	Report pipeline stages and win rates from CRM records
+skills/crm-email-specialist/library/g6/push-and-rcs.md	63	b20801e71d38	-	0	Judge whether web push or RCS is worth offering
+skills/crm-email-specialist/library/g6/rtl-email-build.md	74	b636e6ad0581	d433018a9f2b	1	Code right-to-left Arabic email that renders correctly everywhere
+skills/crm-email-specialist/library/g6/salesforce-reference.md	105	29b278d22c51	-	0	Plan Salesforce leads, assignment and duplicates within its limits
+skills/crm-email-specialist/library/g6/send-time-method.md	69	e0b967d0ceaa	-	0	Test send times properly instead of copying vendor advice
+skills/crm-email-specialist/library/g6/spam-filter-model.md	83	17de2e14c762	f4dd20759753	1	Diagnose delivery failures layer by layer from authentication down
+skills/crm-email-specialist/library/g6/transactional-and-newsletter.md	66	910ea11e239a	-	0	Keep order mail apart from marketing mail and newsletters
+skills/crm-email-specialist/library/g6/whatsapp-template-api.md	142	338f2c4c6f57	8d6a493853c3	1	Specify WhatsApp templates, categories and limits for a provider
+skills/crm-email-specialist/library/g6/wire-a-crm-flow.md	71	b81a3fc50cf8	-	0	Wire a CRM trigger to a message with checks
+skills/crm-email-specialist/library/g6/wire-baraka-studio-leads.md	64	149b4ff575dc	-	0	Follow a worked lead-capture wiring for a small studio
+skills/crm-email-specialist/library/g6/zoho-reference.md	98	0429552dca46	-	0	Plan Zoho setup and API credits without promising data residency
+skills/crm-email-specialist/playbooks/assess-from-outside.md	131	495603728d66	-	0	Assess a new client's sign-up and contact routes without access
+skills/crm-email-specialist/playbooks/consent-and-preferences.md	89	a0779f758e9b	-	0	Record consent with proof and offer a working preference route
+skills/crm-email-specialist/playbooks/core-flows.md	90	7cc428fdac30	1d372bad7489	3	Design welcome, cart, post-purchase and win-back flows with stops
+skills/crm-email-specialist/playbooks/crm-setup-clean.md	81	ec187c406c7d	ef4ffeb71015	1	Set up and clean CRM fields, stages and duplicates
+skills/crm-email-specialist/playbooks/deliverability.md	126	ad3cdd137ad9	bdb5422c49c5	3	Set up authentication and watch complaints to stay in inboxes
+skills/crm-email-specialist/playbooks/dm-funnels.md	172	682d03d7eef1	-	0	Specify comment and keyword DM funnels within platform windows
+skills/crm-email-specialist/playbooks/email-campaign.md	97	6bd0a3170ade	16980cf212b9	1	Plan, build and release one campaign with tests and gates
+skills/crm-email-specialist/playbooks/incident-misend-deliverability.md	289	5e856a075af5	-	0	Stop, assess and correct a wrong send or delivery drop
+skills/crm-email-specialist/playbooks/launch-send.md	109	b45ad50066a7	-	0	Stage a product launch announcement to an engaged list
+skills/crm-email-specialist/playbooks/lead-nurture-renewal.md	108	4367eb257d11	cd33e6c856a2	1	Nurture leads and remind customers before a renewal date
+skills/crm-email-specialist/playbooks/lead-scoring-routing.md	129	1700cfa694ec	ca0d629421a0	1	Score leads by fit and engagement and route to owners
+skills/crm-email-specialist/playbooks/lifecycle-map.md	161	c8a0995f83dc	-	0	Draw the client's lifecycle stages, flows and owners
+skills/crm-email-specialist/playbooks/lifecycle-report.md	124	0311d61e1aab	622904a442fd	1	Write the monthly owned-channel report from reconciled figures
+skills/crm-email-specialist/playbooks/mentoring-governance.md	144	71019a52ef1e	ec616c62330d	2	Review junior work and hold release gates for sends
+skills/crm-email-specialist/playbooks/platform-build-handoff.md	106	86fec25dbff8	66aafbd8f332	2	Hand the client operator a build sheet they can execute
+skills/crm-email-specialist/playbooks/platform-migration.md	92	8f18c3cc6dee	05a1c95ec91a	1	Move a client between email platforms without losing consent
+skills/crm-email-specialist/playbooks/reporting-optimisation.md	92	524b9e47bb61	-	0	Reconcile figures, flag anomalies and choose the next test
+skills/crm-email-specialist/playbooks/retention-loyalty.md	110	a6bd6ab2016f	146f629b14f9	1	Lift repeat purchase with replenishment, loyalty and win-back
+skills/crm-email-specialist/playbooks/segmentation-personalisation.md	125	b2229dfbf425	3b28825ecef3	1	Segment by behaviour and personalise without breaking Arabic grammar
+skills/crm-email-specialist/playbooks/send-log-reconciliation.md	82	c556b82d2200	46c4e608bcde	1	Reconcile sent, bounced and missing counts from a send log
+skills/crm-email-specialist/playbooks/small-business-budget.md	101	961c72b331f5	-	0	Fit the lifecycle plan to a small business's budget
+skills/crm-email-specialist/playbooks/sms-marketing.md	93	3794219caf83	acc884b58a6f	1	Run SMS within UAE hours, sender names and opt-out rules
+skills/crm-email-specialist/playbooks/upgrade-flow.md	98	1df56c2a2a88	e462ac69f999	3	Move existing customers to a higher plan at the right moment
+skills/crm-email-specialist/playbooks/whatsapp-marketing.md	177	3e0b41d4ea19	-	0	Plan WhatsApp templates, opt-in and costs as advice only
+skills/crm-email-specialist/sources.md	2595	5548605cabeb	-	0	Trace every cited figure and rule to its recorded page
+skills/crm-email-specialist/templates/assessment-lifecycle.md	92	316c098ffaea	-	0	Fill the outside lifecycle assessment with graded findings
+skills/crm-email-specialist/templates/email-campaign.md	91	1563d5acc5fa	-	0	Fill one campaign build sheet with audience, gates and checks
+skills/crm-email-specialist/templates/lifecycle-map.md	121	187d8a172c61	692c159f8575	1	Fill the client lifecycle map with stages, flows and consent
+skills/crm-email-specialist/templates/lifecycle-report.md	76	78cdc9f61f19	-	0	Fill the monthly lifecycle report with reconciled tables
+skills/crm-email-specialist/tools.md	146	b841ebcc6e39	3654d4e0875d	1	Choose and use CRM, email and WhatsApp tools within limits
+skills/crm-email-specialist/uae.md	131	b33acf698764	332479b45578	1	Adjust channels, language, calendar and hosting for UAE clients
+skills/cro-specialist/SKILL.md	249	7120f83f5d8c	-	0	Routes conversion work: audit, test, form or page-spec decisions.
+skills/cro-specialist/checklists/pre-handoff.md	54	c4a0c3b13636	-	0	Gate a conversion deliverable before it leaves the agent.
+skills/cro-specialist/checklists/test-readout-review.md	153	959470e096d3	-	0	Check a test result for validity before calling a winner.
+skills/cro-specialist/examples/cro-audit-daleel-home-care.md	207	456d4766902f	-	0	Shows a ranked home-service page audit with evidence grades.
+skills/cro-specialist/examples/experiment-plan-rimal-roastery.md	130	63e8f0a64c37	4d91bb35ee56	1	Shows how to plan a checkout A/B test with dates.
+skills/cro-specialist/examples/landing-page-spec-rawda-open-day.md	207	4792f3d0f4f2	8cb06b54475f	3	Specifies a bilingual school open-day registration page for builders.
+skills/cro-specialist/examples/landing-page-spec-sahaab-skin-clinic.md	228	b32a15e7cbd0	7c6e60a12ac4	5	Specifies a clinic consultation landing page with release conditions.
+skills/cro-specialist/examples/low-traffic-plan-falak-pottery.md	141	3824a9f2bb9b	a9d4c4408564	1	Plans improvements for a tiny studio that cannot test.
+skills/cro-specialist/examples/low-traffic-plan-tharwa-advisory.md	93	1067ef9fb8e2	1c15b778931b	2	Plans before-and-after changes for a low-traffic advisory firm.
+skills/cro-specialist/examples/sahaab-assessment-conversion.md	93	a42cba04324b	-	0	Decides what a clinic assessment page should ask and show.
+skills/cro-specialist/examples/switchback-plan-bayt-fix.md	75	c6a7c0b60500	0b6b6c835e9f	1	Designs a zone-window switchback test for a services marketplace.
+skills/cro-specialist/frameworks/accessibility-for-conversion.md	191	322a1c1c39c8	7632a9455439	1	Find accessibility defects that lose enquiries and fix them first.
+skills/cro-specialist/frameworks/analytics-for-cro.md	114	6ccb6f67bba4	-	0	Read funnel data to decide where a page leaks.
+skills/cro-specialist/frameworks/arabic-rtl-evidence.md	116	2f257e650e0f	-	0	Judge Arabic and right-to-left changes by evidence grade.
+skills/cro-specialist/frameworks/behaviour-models-and-evidence.md	105	d9f631442679	6d4b19e01789	1	Grade persuasion claims before using them in a hypothesis.
+skills/cro-specialist/frameworks/benchmarks-and-lead-quality.md	142	58a78a2513b0	-	0	Sanity-check rates and judge success by lead quality.
+skills/cro-specialist/frameworks/bilingual-experiment-design.md	98	db20f594be21	-	0	Assign and size tests across Arabic and English visitors.
+skills/cro-specialist/frameworks/business-models-compared.md	57	e2a9e3a01776	-	0	Pick conversion measures by the client's business model.
+skills/cro-specialist/frameworks/calls-to-action.md	116	8ba1b9bba828	-	0	Choose button wording, placement and route for one page.
+skills/cro-specialist/frameworks/chat-attribution-and-answered-rate.md	123	9727663a823b	-	0	Attribute WhatsApp chats to channels and measure answered calls.
+skills/cro-specialist/frameworks/claims-cross-check.md	96	6813e2541695	-	0	List every page claim and report mismatches with records.
+skills/cro-specialist/frameworks/conversion-counting.md	177	c707aee3d6f4	-	0	Count chats, calls and offline sales, not just form fills.
+skills/cro-specialist/frameworks/form-design-evidence.md	135	2c0b17fe4f56	40745b0479f7	3	Set field count, steps, validation and error handling.
+skills/cro-specialist/frameworks/friction-and-anxiety.md	110	dbae6f8fd245	-	0	Classify drop-off as effort or fear and fix each.
+skills/cro-specialist/frameworks/gated-content-decisions.md	116	d3ce2f7f3cd8	-	0	Decide which assets sit behind a form, and which.
+skills/cro-specialist/frameworks/marketplace-and-interference-tests.md	185	4394694249e0	-	0	Choose test units when arms share scarce supply.
+skills/cro-specialist/frameworks/message-match-and-first-screen.md	107	fcfa0615fdd9	3931b4c89111	1	Match ads to landing pages and check the first screen.
+skills/cro-specialist/frameworks/microcopy-and-ux-writing.md	173	b552bfee2878	a898ed2b5c30	1	Specify buttons, labels, errors and confirmations on money paths.
+skills/cro-specialist/frameworks/motion-and-3d-hero-testing.md	98	daa75b11a074	9df6519fca5d	1	Judge a 3D or scrolling hero by enquiry evidence.
+skills/cro-specialist/frameworks/offers-and-dark-patterns.md	174	bb204657a6ce	200db4889e9b	2	Refuse manipulative tactics and offer honest replacements.
+skills/cro-specialist/frameworks/page-speed-and-mobile.md	146	888737b49b83	eb3419b5284b	2	Price a slow page and hand speed fixes to developers.
+skills/cro-specialist/frameworks/prompts-and-overlays.md	181	5e22179f4cea	9cb3a3e7fda1	2	Decide whether a pop-up is justified and how to show it.
+skills/cro-specialist/frameworks/ratio-metrics-delta-method.md	80	b18af58107b0	d82480d15462	1	Test order-value metrics with the right standard error.
+skills/cro-specialist/frameworks/seo-split-tests.md	161	fbada767a233	6648a2c395ba	1	Test titles and schema by page groups, never visitors.
+skills/cro-specialist/frameworks/session-replay-and-privacy.md	130	b44ebf6d08e4	-	0	Set up consented, masked recordings and read them sparingly.
+skills/cro-specialist/frameworks/survey-design.md	139	e6cdcaf4d9cf	6284c286572a	1	Write short on-site and post-purchase questions and code answers.
+skills/cro-specialist/frameworks/test-statistics.md	291	38829ad23c9e	-	0	Size, stop and read A/B tests without false winners.
+skills/cro-specialist/frameworks/trust-and-social-proof.md	138	e7b5c86b8497	-	0	Choose verifiable proof and place it where doubt arises.
+skills/cro-specialist/frameworks/wallet-and-bnpl-tests.md	128	a8200079c0c8	-	0	Test wallets and pay-later options on contribution, not revenue.
+skills/cro-specialist/library/examples/cro-tooling-clinic.md	38	85154b9f49b6	-	0	Sets recording tool settings for a clinic booking form.
+skills/cro-specialist/library/examples/cro-tooling-gym.md	38	19b02ffa61f2	e281239387e1	2	Sets recording tool settings for a low-traffic gym page.
+skills/cro-specialist/library/examples/cro-tooling-shop.md	53	581033100772	46f89e8cf3de	2	Sets a sequential delivery-promise test with guardrails for a shop.
+skills/cro-specialist/library/examples/index.md	7	9369801513b3	-	0	Points to the three worked tooling plans.
+skills/cro-specialist/library/f5/card-sorting-and-tree-tests.md	102	e67bd0b25da2	d8c40d6a81e1	3	Run card sorts and tree tests to fix a menu.
+skills/cro-specialist/library/f5/channel-scent.md	104	21c1a52e5bb4	d1a6024a45a2	1	Match each ad channel to the first screen it lands on.
+skills/cro-specialist/library/f5/experiment-qa.md	77	f0ff228cc0b9	-	0	Inspect devices, consent and tracking before a test goes live.
+skills/cro-specialist/library/f5/feature-flags.md	98	bc0f990deea2	-	0	Use flags to split, expose, ramp and retire changes.
+skills/cro-specialist/library/f5/first-click-and-five-second.md	79	cdae43b087df	-	0	Test first-screen clarity with simulated visitor runs before traffic.
+skills/cro-specialist/library/f5/growthbook-decisions-bandits-holdouts.md	137	662c0d349e15	-	0	Set stop rules, bandits and holdouts in GrowthBook.
+skills/cro-specialist/library/f5/growthbook-rollouts-and-ramps.md	98	244b7febfb7a	82e09ff835da	1	Ramp a fix with guardrails and handle stalled steps.
+skills/cro-specialist/library/f5/growthbook-setup.md	76	fd3ae53894f3	-	0	Define attributes, assignment and exposure for a first experiment.
+skills/cro-specialist/library/f5/headline-and-value-prop.md	93	07a9617f2da6	3a97da4da493	2	Write and test a headline naming the buyer outcome.
+skills/cro-specialist/library/f5/index.md	70	7652c781c2de	99dff3b1ec7b	1	Route to the right research, engineering or page-craft method.
+skills/cro-specialist/library/f5/jtbd-and-language-mining.md	116	51a8c82e6d09	b0bbf40455c6	2	Mine client records for buying forces and the buyers' words.
+skills/cro-specialist/library/f5/merchandising-tests.md	85	d759c13429e3	-	0	Fix category filters and sorting before testing product order.
+skills/cro-specialist/library/f5/multivariate-and-bandits.md	85	2ad03b2be68f	-	0	Decide whether to cross elements or shift traffic.
+skills/cro-specialist/library/f5/page-craft-brief.md	63	ea1e9ef4c4d8	-	0	Run headline, price, delivery and scent decisions for one page.
+skills/cro-specialist/library/f5/page-craft-lamsa-fitness.md	66	962d5d75c153	19138e142698	1	Works a gym landing page through promises, price and first test.
+skills/cro-specialist/library/f5/pricing-page-tests.md	98	a1c4e2ee35a2	-	0	Choose price presentation and test tiers on revenue.
+skills/cro-specialist/library/f5/research-led-model.md	73	2468badad8d9	-	0	Build a test backlog needing two kinds of evidence.
+skills/cro-specialist/library/f5/research-sprint-noor-dental.md	73	d418e2e3a1a5	-	0	Works a dental research sprint into ranked evidence rows.
+skills/cro-specialist/library/f5/research-sprint.md	77	f7b6177868d5	-	0	Turn a business question into an evidence-backed backlog in steps.
+skills/cro-specialist/library/f5/segmentation.md	86	a820d948aaed	-	0	Split results by pre-chosen segments and read cohorts.
+skills/cro-specialist/library/f5/shipping-and-delivery-messaging.md	92	5b045887e6ad	-	0	Show delivery cost early and set a free-delivery threshold.
+skills/cro-specialist/library/f5/site-search-analysis.md	93	e4c3f76311f4	e2c4f86a25c1	2	Read search logs to find missing pages and words.
+skills/cro-specialist/library/f5/subscription-flows.md	101	7af2ab290648	9928f5a0faae	1	Design an easy-to-leave subscribe and cancel flow.
+skills/cro-specialist/library/f5/test-build-and-launch.md	69	ba9a0ea80b18	7bf00ca0c580	1	Take a planned test from build record to stop.
+skills/cro-specialist/library/f5/test-build-marsa-furniture.md	62	028ad13962c7	966f65553a18	1	Works a delivery-cost test build, sizing and failure.
+skills/cro-specialist/library/f5/test-engineering.md	97	0199abd25c74	-	0	Choose client, server or platform delivery and limit flicker.
+skills/cro-specialist/library/f5/video-on-page.md	84	bc758dcfc582	e1ea8de17ac7	1	Decide whether video belongs on a page and test it.
+skills/cro-specialist/library/j8/b2b-pages.md	69	c7dfc7559f96	-	0	Judge B2B pages by accepted enquiries and committee proof.
+skills/cro-specialist/library/j8/bayesian-reading.md	96	28b5deed3dcf	-	0	Read chance to win with a pre-written loss threshold.
+skills/cro-specialist/library/j8/cart-recovery-on-site.md	61	3c072227bb93	-	0	Fix abandonment causes before adding cart overlays.
+skills/cro-specialist/library/j8/cuped-worked.md	81	e79322d7ff45	-	0	Cut test variance using pre-assignment history, with checks.
+skills/cro-specialist/library/j8/index.md	45	2cfba7f42947	-	0	Route to statistics, other business models and programme files.
+skills/cro-specialist/library/j8/listing-tests.md	67	1556ec0550cc	-	0	Test app store listing assets, as advice only.

@@ -61,9 +61,8 @@ brand's positioning before showing options.
 3. Draw the joins first, then the dots. Keep the dot count and position the
    language requires: a moved or missing dot turns one letter into another (for
    example beh, teh and theh differ only by dots). Done when a Claude Opus
-   read-back
-   of the export (the transcript must match the approved text letter by letter)
-   without context.
+   read-back of the export, given no context, matches the approved text
+   letter by letter.
 4. Digitise with as few nodes as the curve allows. Done when a heavy
    zoom shows no kinks at joins.
 5. Test: 24 px letter height on screen, 8 mm on print, reversed out of

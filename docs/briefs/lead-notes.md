@@ -652,3 +652,14 @@ outfits; then film. Modest dress stays.
 - CI's "quick" stops at its first fault: run every later step here
   before pushing the mend.
 - A bot check is a refusal: no second network, no other machine.
+
+## 24 December, 02:20Z
+
+- Readers waited 20 minutes on full test runs they did not need: the
+  brief now says the lead runs the suites. Look at what a session is
+  waiting for, not only that it runs.
+- An audit reader may cut a line a `landed` test asserts. After a join:
+  `node --test tools/landed-*.test.mjs` (under two minutes).
+
+- Pack checker: a link broken over two lines passes unseen (found in
+  cro-specialist video-on-page.md). Mend with the pack-scripts review.

@@ -33,7 +33,7 @@ reviewer, the client, a pass's maker, a claim change. Read
    equal length; (b) change a title or caption only; (c) trim and give the
    frames back from a gap in the same shot; (d) unlock, change, re-lock
    as v+1.
-5. Say the cost to the Director before doing it (Pricing a change).
+5. Say the cost to the Director before doing it (Costing a change).
    Never change a locked cut on a verbal request. A wider scope (more
    shots, versions or platforms than the signed brief) is the client's
    decision, through the `account-manager`: prepare nothing for it first.

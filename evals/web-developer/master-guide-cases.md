@@ -9,12 +9,14 @@ the verdict and the id; the reason must match.
 
 ### Case 1 [Fail]
 Hero ground: `background: #fff; color: #000;`.
-Expected: fail, G2 and S7. Use a tinted off-white and tinted charcoal.
+Expected: fail for the white, G2 and S7. Use a tinted off-white; the
+black text passes (5bb).
 File: checklists/master-guide.md
 
 ### Case 2 [Fail]
-Dark scene: `renderer.setClearColor(0x000000)`.
+Light scene: `renderer.setClearColor(0xffffff)`.
 Expected: fail, G2 and S7: the ban holds for WebGL clear colours.
+Black as a clear colour passes (5bb).
 File: checklists/master-guide.md
 
 ### Case 3 [Fail]
@@ -26,7 +28,7 @@ File: checklists/master-guide.md
 
 ### Case 4 [Fail]
 An intro paragraph with `max-inline-size: 90ch`.
-Expected: fail, G15: the measure is 55 to 75 characters, set at 65ch.
+Expected: fail, G15: the measure is 60 to 75 characters, set at 65ch.
 File: checklists/master-guide.md
 
 ### Case 5 [Pass]

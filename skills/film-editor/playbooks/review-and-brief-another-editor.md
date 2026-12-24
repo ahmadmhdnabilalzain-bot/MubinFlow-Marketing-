@@ -84,13 +84,13 @@ ai-assisted-post.md).
 
 ## Fixture example
 
-A freelancer returns Daleel Home Care's 20 s cut. Checks: 484 frames
-against a plan of 480 (4 over, within half a second); the hook line holds
-33 frames where 29 are needed (pass); a flash at the join at frame 212
-(must fix, class C: trim 2 frames); the end card holds 18 frames, under
-the floor of 20 (must fix). Taste: the second shot sits 41 frames longer
-than the room needs (should fix). Praise: the cut on the spoken word at
-frame 96. The client's one free round applies; more is a new order.
+A freelancer returns Daleel Home Care's 20 s cut. Checks: 484 frames against a
+plan of 480 (4 over, within half a second); the hook line holds 33 frames
+where 29 are needed (pass); a flash at the join at frame 212 (must fix, class
+C: trim 2 frames); the end card holds 18 frames, under the 2 s floor of 48
+frames (must fix). Taste: the second shot sits 41 frames longer than the room
+needs (should fix). Praise: the cut on the spoken word at frame 96. The
+client's one free round applies; more is a new order.
 
 ## Failure modes
 

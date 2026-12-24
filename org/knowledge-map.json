@@ -2495,6 +2495,14 @@
   },
   {
    "file": "docs/ledger/rules-in-force.md",
+   "item": "- 4ty:",
+   "services": [
+    "lead"
+   ],
+   "why": "the lead's conduct or the repository (4ut)"
+  },
+  {
+   "file": "docs/ledger/rules-in-force.md",
    "item": "- 4ua:",
    "services": [
     "lead"
@@ -3870,6 +3878,10 @@
   {
    "match": "org/gen-loop-skip.json",
    "why": "a gate's own data; the rule is in docs/standards"
+  },
+  {
+   "match": "org/rejected-pieces.json",
+   "why": "a gate's own data; the rule is in the ledger"
   },
   {
    "match": "org/option-sites.json",

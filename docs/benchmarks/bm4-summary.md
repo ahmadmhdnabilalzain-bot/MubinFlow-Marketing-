@@ -59,21 +59,22 @@ the pack gives a working path and no quality doubt.
    same home held across rooms; a named tower, its facade, plans and
    views must come from the client's photographs, model or renders. The
    pack says a generated unit is a claim about the thing sold. Closes
-   with: tour-from-photographs on Seedance 2.5 tested on eight real
-   photographs; a Blender intake for a developer's model; the
-   compositor path to keep the real product true; labelling rule from
-   compliance.
+   with: tour-from-photographs on Muse Video 2 or Happy Wan, tested on eight
+   real photographs; a Blender intake for a developer's model; the compositor
+   path to keep the real product true; labelling rule from compliance.
 3. Physical interaction and events: signings and handshakes between
    characters, skits with stunts, fights, a chair hit, crowds, stage
    shows, fireworks, lasers, drift cars. Generated contact and physics
-   fail. Closes with: shoot or buy real clips; Seedance 2.5 video-edit
-   for small additions; test one two-character handshake.
+   fail. Closes with: the client's own real clips (we shoot and
+   buy none); Muse Video 2 or Happy Wan for small additions [judgment]; test
+   one two-character handshake.
 4. Music and voice at the standard: trailer-grade orchestral-electronic
    score cut on the beat, trap and pop with vocals, a named hit, and
-   Arabic or Darija speech and rap. ElevenLabs music and voice cover
-   style and English; Arabic speech is flagged unreliable; no cut has been
-   beat-synced yet. Closes with: one 30 s score generated, grid-synced
-   to a cut and measured; Arabic voice-over reviewed by arabic-editor.
+   Arabic speech and rap. ElevenLabs voice covers English
+   (its music waits for the plan that covers agency use); Arabic speech is
+   flagged unreliable; no cut has been beat-synced yet. Closes with: one 30 s
+   test score generated (never in client work before that plan), grid-synced to
+   a cut and measured; Arabic voice-over reviewed by arabic-editor.
 5. Real persons and third-party footage: a celebrity ambassador
    (Benzema), a recorded leader's speech, broadcast football clips,
    named artists, brand partners (Mercedes-Benz, Bugatti, Jacob & Co).
@@ -90,7 +91,7 @@ All have packs; none has been run on a clip.
 
 Editing and grading supplied footage; burned-in captions, title cards,
 end cards, logo reveals, date stamps; Arabic and Latin type overlay with
-Arabic review; English voice-over and music beds; bilingual caption
+Arabic review; English voice-over and licensed music beds; bilingual caption
 copy; carousel layouts from supplied photographs.
 
 ## Spend

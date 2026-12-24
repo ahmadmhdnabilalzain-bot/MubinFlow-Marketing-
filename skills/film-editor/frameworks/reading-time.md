@@ -17,7 +17,7 @@ pack; this file is the timing.
   words 1.5 s (36 frames).
 - A text with a number, a price or a date adds 12 frames.
 - Floor: no line is on screen for less than 20 frames at 24 fps (5/6 of
-  a second, the shortest subtitle Netflix allows [S4]); a one-word title
+  a second, the shortest subtitle Netflix allows [S4]); a one-word line
   still holds 20.
 - Check the characters too: hold at least the line's characters (spaces
   included) divided by 14 a second. Take the longest of the word hold,
@@ -30,6 +30,10 @@ pack; this file is the timing.
 - A title or end card holds at least 1.5 s plus 0.3 s a word. An end card
   holds the reading time of everything on it plus 1 s, never under 2 s. A
   film's hero title holds 3.5 s and its studio mark 3 s.
+- An end card with a price or terms takes the longer sum instead: counted
+  characters / 17, plus 2 s to recognise it, plus 2 s for the price or
+  terms ([words on screen](
+  ../../quality-reviewer/frameworks/words-on-screen-and-captions.md)).
 
 ## Subtitle limits for longer lines
 

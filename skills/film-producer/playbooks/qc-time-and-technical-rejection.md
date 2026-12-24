@@ -54,7 +54,7 @@ Fix: gain -0.3 dB, then re-read all three. Done when all three pass.
    file. Replace them with the studio's own record as soon as it
    exists. Done when every file has a figure.
    Group the files first. (a) Sort them into single versions and
-   packages (a cinema package, a broadcast bundle). (b) A package's
+   packages (a broadcast bundle; we build no DCP, 5ay). (b) A package's
    fixed check replaces the per-version fixed check for the files
    inside it: count singles x the single rate plus packages x the
    package rate, never both on the same file. (c) Fix one reading, say
@@ -109,7 +109,8 @@ Fix: gain -0.3 dB, then re-read all three. Done when all three pass.
      stand. The file is new: new version, new checksum, a changelog
      line. The approval log shows the approver; re-approval is
      requested by message: the client has 48 hours, and silence is
-     approval (4ft). Done when the request and its time are logged.
+     approval (4ry; never for a regulated client). Done when the request and
+     its time are logged.
    - A mix change that alters balance audibly (a voice lost under
      music), new music or a changed read: request re-approval of the
      sound from the approver in the log by message (never "listen
@@ -129,8 +130,8 @@ Fix: gain -0.3 dB, then re-read all three. Done when all three pass.
    measure and upload overlap across versions at about 8 min each:
    20 + 11 x 8 = 108 min, float 12 min (10 per cent): fragile, so name
    the first versions to drop. What cannot be re-checked in the window
-   (a cinema package) is recalled, not shipped. No step waits for a
-   person: the check is automated and the log is the record.
+   (a file already with the broadcaster) is recalled, not shipped. No step
+   waits for a person: the check is automated and the log is the record.
 11. Measure the fix before resubmitting: re-measure the export, then the
    delivered file after upload, because an export step can move
    loudness.
@@ -138,12 +139,11 @@ Fix: gain -0.3 dB, then re-read all three. Done when all three pass.
    only the changed segment, one time, and insert it; do not re-render
    the film. (b) Run every check in parallel on the affected files
    (picture, loudness, captions, format). (c) Fix a stop time: if a
-   check has not passed by then, stop and hold. (d) List the package
-   pieces that must be replaced: the supplement, the new composition,
-   the new keys, and the withdrawal of the old. (e) The agency pays;
-   the client sees no revision line. (f) Hold what cannot be
-   re-checked in the window, never ship it. Done when the stop time,
-   the replaced pieces and the held files are written.
+   check has not passed by then, stop and hold. (d) List the
+   files that must be replaced and the withdrawal of the old ones. (e) The
+   agency pays; the client sees no revision line. (f) Hold what cannot be
+   re-checked in the window, never ship it. Done when the stop time, the
+   replaced pieces and the held files are written.
 
 ## Decision points
 

@@ -154,8 +154,8 @@ their own rules: ask at intake.
   rule above); offer the audit and a fix list instead.
 - Form with sign-in or SMS code: authentication check first; a blocked
   paste is a conversion bug and an access bug.
-- Arabic site: add the right-to-left checks of the next file; do not
-  audit only the English page.
+- Arabic site: add the right-to-left checks in [Arabic and
+  RTL](arabic-rtl-evidence.md); do not audit only the English page.
 
 ## More traps
 

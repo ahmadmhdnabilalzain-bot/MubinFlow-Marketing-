@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"2a46c313ca",
+   "hash":"1838924db8",
    "tags":[
    "frameworks","read","playbooks","client","access","brief","client's",
    "examples"
@@ -10,12 +10,12 @@
    [13,1,"Client Intake and Onboarding"],
    [15,2,"Role"],
    [35,2,"Two checks before you write"],
-   [48,2,"Task words, then file"],
-   [76,2,"Operating principles"],
-   [99,2,"Definition of done"],
-   [106,2,"Acting alone"],
-   [127,2,"Escalate"],
-   [136,2,"Router"]
+   [47,2,"Task words, then file"],
+   [75,2,"Operating principles"],
+   [98,2,"Definition of done"],
+   [105,2,"Acting alone"],
+   [126,2,"Escalate"],
+   [135,2,"Router"]
   ]},
   {"file":
    "g1-index.md",
@@ -297,7 +297,7 @@
   ]},
   {"file":
    "noor-bakery-plain-intake.md",
-   "hash":"627bf4a1fc",
+   "hash":"92c85fc87f",
    "tags":[
    "photos","cake","pictures","asked","customers","instagram","line",
    "orders"
@@ -306,7 +306,7 @@
    [5,2,"Noor Bakery: \"you decide\""],
    [20,2,"Jabal Accounting: wrong request, then a clear one"],
    [27,2,"Mina Grill: no footage"],
-   [35,2,"Zahra Jewels: a product set"]
+   [36,2,"Zahra Jewels: a product set"]
   ]},
   {"file":
    "property-permit-ask-worked.md",
@@ -669,19 +669,19 @@
   ]},
   {"file":
    "question-banks.md",
-   "hash":"67854b9858",
+   "hash":"853b73902c",
    "tags":[
-   "question","clients","first","margin","sector","content","permit",
-   "asked"
+   "question","clients","first","content","margin","sector","banks",
+   "permit"
   ],"sections":[
    [1,1,"Question banks"],
    [7,2,"Core (all clients)"],
    [19,2,"By service line"],
-   [52,2,"By sector"],
-   [87,2,"Sensitive questions: phrasing"],
-   [95,2,"Failure modes"],
-   [101,2,"Choosing"],
-   [107,2,"Traps"]
+   [54,2,"By sector"],
+   [89,2,"Sensitive questions: phrasing"],
+   [97,2,"Failure modes"],
+   [103,2,"Choosing"],
+   [109,2,"Traps"]
   ]},
   {"file":
    "question-design.md",
@@ -717,7 +717,7 @@
   ]},
   {"file":
    "scope-and-rounds.md",
-   "hash":"e2b19a0164",
+   "hash":"980c717908",
    "tags":[
    "rounds","client","accounts","counts","brief","manager","order",
    "proposal"
@@ -922,15 +922,15 @@
  {"dir":"library/l4","files":[
   {"file":
    "brand-audit.md",
-   "hash":"f90d83d7c0",
+   "hash":"cdb025e17a",
    "tags":[
-   "licence","fonts","score","client","keep","logo","needs","rebuild"
+   "licence","fonts","needs","score","client","keep","logo","rebuild"
   ],"sections":[
    [1,1,"Brand audit: logo, voice, claims, gaps and licences"],
    [14,2,"The score"],
    [29,2,"Licence checks"],
-   [49,2,"Verdict"],
-   [55,2,"Choosing"]
+   [50,2,"Verdict"],
+   [56,2,"Choosing"]
   ]},
   {"file":
    "client-due-diligence.md",
@@ -959,9 +959,9 @@
   ]},
   {"file":
    "competitor-baseline.md",
-   "hash":"e0bb290710",
+   "hash":"296aa4ef2d",
    "tags":[
-   "search","brand","libraries","share","tool","date","client","record"
+   "search","brand","libraries","tool","share","date","client","record"
   ],"sections":[
    [1,1,"Competitor and market baseline: share of search and ad …"],
    [14,2,"Share of search"],
@@ -1095,10 +1095,10 @@
   ]},
   {"file":
    "package-and-kickoff-choice.md",
-   "hash":"8b41418296",
+   "hash":"6a4908aa64",
    "tags":[
-   "kickoff","package","choosing","format","budget","call","capacity",
-   "client"
+   "kickoff","package","choosing","client's","format","goal","budget",
+   "call"
   ],"sections":[
    [1,1,"Choosing the package and the kickoff format"],
    [14,2,"Package fit"],
@@ -1313,7 +1313,7 @@
   ]},
   {"file":
    "kickoff-meeting.md",
-   "hash":"7779f55e48",
+   "hash":"e5ba441d8f",
    "tags":[
    "dates","note","client","first","pack","confirm","answers","approver"
   ],"sections":[
@@ -1429,7 +1429,7 @@
   ]},
   {"file":
    "triage-qualify-enquiry.md",
-   "hash":"848c987b0f",
+   "hash":"f57ba2a150",
    "tags":[
    "client","done","account","property","qualify","manager","notes",
    "reply"
@@ -1483,7 +1483,7 @@
   ]},
   {"file":
    "client-brief.md",
-   "hash":"1a3cdb2224",
+   "hash":"cd49b8fd29",
    "tags":[
    "client","name","source","customers","yyyy-mm-dd","date","known",
    "client's"

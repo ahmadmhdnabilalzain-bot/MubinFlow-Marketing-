@@ -39,10 +39,10 @@ That arithmetic does not close: 25 x 900 = AED 22,500, which is
 
 ## Three changes
 
-1. **Re-cut the goal into sources.** 25 = 8 referrals (baseline) + 3
-   from emailing the CRM list of 1,900 contacts + 2 from organic and
-   content (ramping, months 3 onwards) + 12 from paid. The email and
-   organic figures are assumptions to test [judgment].
+1. **Re-cut the goal into sources.** 25 = 8 referrals (baseline) + 3 from the
+   client's own emails to its CRM list of 1,900 contacts + 2 from organic and
+   content (ramping, months 3 onwards) + 12 from paid. The email and organic
+   figures are assumptions to test [judgment].
 2. **Fund paid at what it can buy.** 12 paid leads x AED 900 = AED
    10,800, plus a test budget of AED 1,200 (10 per cent) = AED 12,000.
    Present low 7, base 12, high 15 paid leads
@@ -63,7 +63,8 @@ That arithmetic does not close: 25 x 900 = AED 22,500, which is
   ([lead quality loop](../playbooks/lead-quality-loop.md)).
 - **Google search (AED 4,000):** keep as capture on VAT and corporate
   tax intent terms; cap non-intent terms.
-- **Content and SEO (AED 2,000):** accept as a slow-return line; no
+- **Content and SEO (AED 2,000 in the draft):** not media, so not
+  counted in the AED 12,000; accept as a slow-return line, with no
   qualified leads counted before month 3.
 - **CRM email (AED 1,000):** not a service we sell. Take it out of our
   plan; it is the client's own send, with consent confirmed first

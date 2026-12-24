@@ -146,17 +146,18 @@ screen recording, a screen capture, a game clip).
 
 1. Read the rate: `ffprobe -show_streams` gives `r_frame_rate` and
    `avg_frame_rate`; they differ in a variable file.
-2. Conform to a constant rate once, at the final export. FFmpeg's `fps`
-   filter will "Convert the video to specified constant frame rate by
-   duplicating or dropping" frames [S39418]. With `-fps_mode cfr`
-   "Frames will be duplicated and dropped to achieve exactly the
-   requested constant frame rate" [S39419]. Example for a 15 fps
-   source that must be 30: `ffmpeg -i in.mp4 -vf fps=30 -c:v libx264
-   -c:a copy out.mp4`.
+2. Conform to a constant rate once, at the final export. Never repeat
+   frames to reach a rate (settled): a source under the target gets true
+   in-between frames, or the take is refused. FFmpeg's `fps` filter will
+   "Convert the video to specified constant frame rate by duplicating or
+   dropping" frames [S39418], and `-fps_mode cfr` says "Frames will be
+   duplicated and dropped to achieve exactly the requested constant frame
+   rate" [S39419], so use them only to drop. Example for a 15 fps source
+   that must be 30: `ffmpeg -i in.mp4 -vf minterpolate=fps=30 -c:v
+   libx264 -c:a copy out.mp4`, then check the joins by eye tool.
 3. Choose the target: the nearest accepted rate that divides cleanly
-   (15 to 30 repeats each frame; 120 to 60 drops every second frame).
-   Do not interpolate unless the editor asks; repeating frames keeps
-   the motion honest, dropping frames loses it.
+   (120 to 60 drops every second frame). A draft preview for review only
+   is outside this rule.
 4. A file already inside the range and constant needs no conforming;
    a re-mux (`-c copy`) changes the container only, never the rate.
    Remove edit lists in the same pass (see the Reel container rules in
@@ -197,15 +198,15 @@ Choose by reason:
 3. 25 fps: UAE television was PAL, 625 lines and 50 fields a second,
    which is 25 frames [S85]. Digital terrestrial TV in the UAE moved
    to DVB-T and DVB-T2 [S85]. That current UAE broadcast keeps 25 fps
-   is [judgment]; no page read states it. Render 25 for a piece that
-   goes to UAE TV or a venue screen run from broadcast playout, and
-   confirm with the playout house.
+   is [judgment]; no page read states it. We make no broadcast master;
+   render 25 only where a station's own sheet asks for it, for that
+   file only. A venue screen takes 30 or more (24 if cinematic).
 4. 60 fps only for fast motion in code: long scrolls, camera-like
    pans, smooth UI. It doubles rendered frames and, on YouTube, the
    bit rate: 12 against 8 Mbps at 1080p [S44]. LinkedIn ads ask for
    under 30 and Facebook for 30 or lower [S26][S79]. Use 60 for
    YouTube, TikTok or Instagram only [judgment].
-5. LinkedIn ad: render 30 and conform to 29.97 for the ad file, which
+5. LinkedIn ad: render the ad file natively at 29.97, which
    is under 30 [S26][judgment]; rendering 25 breaks the Instagram
    minimum.
 6. One render rate per file, never converted afterwards. Converting
@@ -219,8 +220,8 @@ Done when each destination file has a stated rate and the reason.
   each destination from it.
 - YouTube-first film: encode at the YouTube table for the pixel count
   and frame rate, GOP at half the frame rate; derive social cuts.
-- UAE TV or venue screen: 25 fps native, not converted; the playout
-  house's sheet decides bit rate.
+- A television station: its own sheet's rate and bit rate, for its
+  file only.
 - LinkedIn ad: under 30 fps; encode a separate file.
 
 ## Traps
@@ -235,6 +236,6 @@ against the page text by script, with every mismatch read by hand: [S14487]
 [S38] [S81] [S82] [S35] [S12] [S41] [S44] [S77] [S7] [S26] [S39] [S85].
 Not readable today (bot check, script-only page or empty): [S29] [S79]. Lines
 resting only on them keep the earlier dated reading and are [unverified] until
-a person opens the page.
+the page is read.
 Items tagged [judgment] are the pack's own methods; the vendor settings they
 rest on are the ones cited in the section above them.

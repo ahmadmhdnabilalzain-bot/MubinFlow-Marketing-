@@ -65,5 +65,6 @@ brief?
 fal: pictures (Nano Banana 3, Flux 3.1, Muse Image 2) and films (Muse
 Video 2 or Happy Wan), roughs and animatics; no other generator. Google:
 the watching model that checks a finished cut; ElevenLabs:
-voice, music and effects with Arabic and Gulf delivery. File:
+voice, music and effects with Arabic and Gulf delivery; no ElevenLabs
+music in a client piece before the Scale plan. File:
 frameworks/ai-asset-direction.md.

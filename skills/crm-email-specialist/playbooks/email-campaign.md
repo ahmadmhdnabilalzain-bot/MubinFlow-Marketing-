@@ -57,8 +57,8 @@ calendar, `budget-allocation` (owned-channel spend and pacing).
 - Send time: test on the client's own history; defaults are weak
   evidence. Avoid Friday prayer window mid-day for consumer sends.
   [judgment]
-- Segment first-send under 2,000: send 20 per cent to a split test, the
-  rest at the winner time, only if the lift matters.
+- Segment under 2,000: no split test; the arms are noise (see Choosing
+  below).
 - Over-mailing: if the contact received 2 sends this week, exclude.
 
 ## Quality gate

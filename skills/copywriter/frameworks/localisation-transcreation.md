@@ -27,7 +27,7 @@ other way) and who does the work. The craft rules for Arabic live in
 ## Choosing
 
 1. Is the text exact-meaning (legal, medical, tax, spec)? Translate,
-   then have the subject approver read the Arabic.
+   run the Arabic gate (4me), and send it for the client's approval.
 2. Is it functional (product details, FAQs, forms)? Localise:
    translate, then fix formats, currency (AED), phone and date
    formats, units, names and examples.
@@ -57,7 +57,7 @@ short strings expand most [S74]; leave room.
 
 English hook for Rimal Roastery: "Roasted Monday. At your door
 Thursday." Literal Arabic works because the claim is factual:
-"نحمّص يوم الاثنين وتصلك يوم الخميس" (We roast on Monday, it reaches you
+"نحمّص يوم الاثنين وتصلكم يوم الخميس" (We roast on Monday, it reaches you
 on Thursday). The English line "Wake up and smell the coffee" would
 not: it is an idiom. The Arabic writer builds on the ritual instead:
 "فنجانك الأول يستحق حبوباً طازجة" (Your first cup deserves fresh

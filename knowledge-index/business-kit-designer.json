@@ -2,9 +2,9 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"02f1677782",
+   "hash":"ad43eddb08",
    "tags":[
-   "playbook","frameworks","library","files","arabic","print","cards",
+   "playbook","frameworks","library","arabic","files","print","cards",
    "read"
   ],"sections":[
    [18,1,"Business Kit Designer"],
@@ -19,7 +19,7 @@
   ]},
   {"file":
    "owner-terms.md",
-   "hash":"a9d3d98064",
+   "hash":"2aee8340d5",
    "tags":[
    "round","client","hours","never","terms","owner","leave","payment"
   ],"sections":[
@@ -305,7 +305,7 @@
   ]},
   {"file":
    "sahaab-profile-and-sheet.md",
-   "hash":"9e5912f46f",
+   "hash":"49953c4702",
    "tags":[
    "confirms","arabic","doctors","pages","client","licence","clinic",
    "patients"
@@ -315,9 +315,9 @@
    [23,2,"The data sheet (extract)"],
    [45,2,"The direction"],
    [72,2,"The profile page plan"],
-   [95,2,"What went to compliance"],
-   [100,2,"Hand-off note (extract)"],
-   [108,2,"Checks run"]
+   [96,2,"What went to compliance"],
+   [101,2,"Hand-off note (extract)"],
+   [109,2,"Checks run"]
   ]},
   {"file":
    "tharwa-business-kit.md",
@@ -353,9 +353,9 @@
   ]},
   {"file":
    "wahat-fleet-and-facade-sizing.md",
-   "hash":"ed5c65066c",
+   "hash":"38042ed524",
    "tags":[
-   "side","days","facade","rear","method","read","august","plus"
+   "side","days","facade","rear","method","read","august","monday"
   ],"sections":[
    [1,1,"Example: sizing a fleet and a facade, Wahat Ice Cream"],
    [11,2,"Money"],
@@ -379,7 +379,7 @@
  {"dir":"frameworks","files":[
   {"file":
    "arabic-setting-and-kashida.md",
-   "hash":"1972228b18",
+   "hash":"79f8facf02",
    "tags":[
    "line","wording","arabic","joined","kashida","text","column","letters"
   ],"sections":[
@@ -397,7 +397,7 @@
   ]},
   {"file":
    "bilingual-options.md",
-   "hash":"b9b5f6b457",
+   "hash":"1ecc901335",
    "tags":[
    "pages","arabic","edition","option","english","object","profile",
    "blocks"
@@ -407,20 +407,20 @@
    [12,2,"The four options [judgment]"],
    [29,2,"How to choose"],
    [40,2,"Rules for every option"],
-   [56,2,"Worked mini-example"],
-   [65,2,"When the standard move is wrong"],
-   [71,2,"Choosing"]
+   [57,2,"Worked mini-example"],
+   [66,2,"When the standard move is wrong"],
+   [72,2,"Choosing"]
   ]},
   {"file":
    "brochure-library-built-environment.md",
-   "hash":"8890358bc9",
+   "hash":"9ad5fe3510",
    "tags":[
-   "cover","pages","colour","arabic","finish","client","grid","type"
+   "cover","pages","colour","arabic","finish","client","grid","printed"
   ],"sections":[
    [1,1,"Framework: brochure library, built environment"],
    [5,2,"When to use it"],
    [14,2,"Contracting and construction (CON)"],
-   [16,3,"CON-1 Capability ledger (PB, 32 to 40 pp)"],
+   [16,3,"CON-1 Capability ledger (stitched or PB as printed, 32 …"],
    [30,3,"CON-2 Equipment and capacity fold (TF)"],
    [42,3,"CON-3 Project gallery bi-fold (BF)"],
    [55,3,"CON-4 Safety and standards booklet (BK, 16 pp)"],
@@ -459,16 +459,16 @@
   ]},
   {"file":
    "brochure-library-people.md",
-   "hash":"58b2aad61d",
+   "hash":"ef461f7eb2",
    "tags":[
-   "page","colour","cover","arabic","grid","says","type","finish"
+   "page","colour","cover","arabic","grid","print","says","type"
   ],"sections":[
    [1,1,"Framework: brochure library, people and place"],
    [5,2,"When to use it"],
    [15,2,"Health and wellness (HEA)"],
    [17,3,"HEA-1 Clinic welcome fold (TF)"],
    [31,3,"HEA-2 Who treats you booklet (BK, 16 pp)"],
-   [41,3,"HEA-3 Specialist centre profile (PB, 40 pp)"],
+   [41,3,"HEA-3 Specialist centre profile (stitched or PB as prin…"],
    [53,3,"HEA-4 Wellness menu-style sheet (OS)"],
    [64,3,"HEA-5 Patient information leaflet (ZF)"],
    [74,2,"Education and training (EDU)"],
@@ -488,7 +488,7 @@
   ]},
   {"file":
    "brochure-library-services.md",
-   "hash":"2916f1c9e6",
+   "hash":"9df8e3493f",
    "tags":[
    "colour","cover","pages","print","arabic","type","finish","grid"
   ],"sections":[
@@ -504,20 +504,20 @@
    [73,3,"FIN-1 Product guide booklet (BK, 12 pp)"],
    [84,3,"FIN-2 Wealth and private client folder (BF)"],
    [94,3,"FIN-3 Corporate profile for a bank (LP, 20 pp)"],
-   [105,3,"FIN-4 Insurance cover summary (TF)"],
-   [116,3,"FIN-5 Digital investor profile (DP, 16 pp)"],
-   [127,2,"Technology and agencies (TEC)"],
-   [129,3,"TEC-1 Numbered services fold (TF)"],
-   [139,3,"TEC-2 Product one-pager pair (OS)"],
-   [150,3,"TEC-3 Agency credentials deck as print (LP, 16 pp)"],
-   [160,3,"TEC-4 Enterprise solution booklet (PB, 40 pp)"],
-   [172,3,"TEC-5 Start-up pitch leave-behind (BF)"],
-   [185,2,"Choosing"],
-   [195,2,"Traps"]
+   [106,3,"FIN-4 Insurance cover summary (TF)"],
+   [117,3,"FIN-5 Digital investor profile (DP, 16 pp)"],
+   [128,2,"Technology and agencies (TEC)"],
+   [130,3,"TEC-1 Numbered services fold (TF)"],
+   [140,3,"TEC-2 Product one-pager pair (OS)"],
+   [151,3,"TEC-3 Agency credentials deck as print (LP, 16 pp)"],
+   [161,3,"TEC-4 Enterprise solution booklet (PB, 40 pp)"],
+   [173,3,"TEC-5 Start-up pitch leave-behind (BF)"],
+   [186,2,"Choosing"],
+   [196,2,"Traps"]
   ]},
   {"file":
    "brochure-library.md",
-   "hash":"44312fce88",
+   "hash":"429c4084cd",
    "tags":[
    "page","patterns","arabic","fold","print","line","category",
    "printer's"
@@ -528,11 +528,11 @@
    [35,2,"Formats (codes used in every pattern)"],
    [52,2,"Print classes (the print line of each pattern names one)"],
    [74,2,"Arabic modes (the Arabic line of each pattern names one)"],
-   [97,2,"Rules"],
-   [113,2,"Using a pattern"],
-   [123,2,"When the standard move is wrong"],
-   [129,2,"Choosing"],
-   [141,2,"Traps"]
+   [98,2,"Rules"],
+   [114,2,"Using a pattern"],
+   [124,2,"When the standard move is wrong"],
+   [130,2,"Choosing"],
+   [142,2,"Traps"]
   ]},
   {"file":
    "card-library-commerce.md",
@@ -568,7 +568,7 @@
   ]},
   {"file":
    "card-library-studios-and-services.md",
-   "hash":"880250add1",
+   "hash":"6caba6a2e2",
    "tags":[
    "arabic","stock","colour","card","print","finish","type","layout"
   ],"sections":[
@@ -585,25 +585,25 @@
    [76,3,"A5 Digital companion"],
    [85,2,"Home and field services"],
    [87,3,"M1 Emergency line first"],
-   [96,3,"M2 Magnet card"],
-   [105,3,"M4 Kraft and trade colour"],
-   [114,3,"M5 Appointment slip"],
-   [123,2,"Technology and start-ups"],
-   [125,3,"K1 Transparent edge"],
-   [134,3,"K2 NFC plus print"],
-   [143,3,"K3 Mono and one colour"],
-   [152,3,"K4 Founder card, short"],
-   [161,2,"Eco and sustainable brands"],
-   [163,3,"E1 Recycled stock, one ink"],
-   [172,3,"E2 Seed or plant card"],
-   [181,3,"E3 Kraft with deep colour"],
-   [190,3,"E5 Blind emboss on natural paper"],
-   [199,2,"Choosing"],
-   [208,2,"Traps"]
+   [98,3,"M2 Magnet card"],
+   [107,3,"M4 Kraft and trade colour"],
+   [116,3,"M5 Appointment slip"],
+   [125,2,"Technology and start-ups"],
+   [127,3,"K1 Transparent edge"],
+   [136,3,"K2 NFC plus print"],
+   [145,3,"K3 Mono and one colour"],
+   [154,3,"K4 Founder card, short"],
+   [163,2,"Eco and sustainable brands"],
+   [165,3,"E1 Recycled stock, one ink"],
+   [174,3,"E2 Seed or plant card"],
+   [183,3,"E3 Kraft with deep colour"],
+   [192,3,"E5 Blind emboss on natural paper"],
+   [201,2,"Choosing"],
+   [210,2,"Traps"]
   ]},
   {"file":
    "card-library-uae-sectors.md",
-   "hash":"9e0e48fa74",
+   "hash":"9232ef17e4",
    "tags":[
    "arabic","stock","colour","card","finish","types","layout","print"
   ],"sections":[
@@ -633,9 +633,9 @@
    [184,3,"T1 Range line and price-list route"],
    [194,3,"T2 Catalogue QR on the back"],
    [203,3,"T3 Product silhouette mark"],
-   [212,3,"T5 Mini card for a sample set"],
-   [222,2,"Choosing"],
-   [231,2,"Traps"]
+   [213,3,"T5 Mini card for a sample set"],
+   [223,2,"Choosing"],
+   [232,2,"Traps"]
   ]},
   {"file":
    "card-library.md",
@@ -654,7 +654,7 @@
   ]},
   {"file":
    "data-charts.md",
-   "hash":"872bd317ed",
+   "hash":"bce637477c",
    "tags":[
    "charts","labels","right","arabic","bars","number","print","sheet"
   ],"sections":[
@@ -667,7 +667,7 @@
   ]},
   {"file":
    "formats-and-libraries.md",
-   "hash":"539b96f82e",
+   "hash":"bdd2828a62",
    "tags":[
    "client","docx","file","indesign","written","formats","idml","marks"
   ],"sections":[
@@ -697,7 +697,7 @@
   ]},
   {"file":
    "kit-spec-table.md",
-   "hash":"47a0ff3972",
+   "hash":"5e4ed74bc1",
    "tags":[
    "card","item","sheet","printer","printer's","minimums","proof","text"
   ],"sections":[
@@ -836,9 +836,9 @@
   ]},
   {"file":
    "sector-trade.md",
-   "hash":"e3cd796dca",
+   "hash":"1f857c798a",
    "tags":[
-   "customer","page","brands","client","line","product","show","types"
+   "customer","page","brands","client","line","product","types","confirm"
   ],"sections":[
    [1,1,"Framework: sector page, trade"],
    [5,2,"When to use it"],
@@ -867,18 +867,18 @@
   ]},
   {"file":
    "studied-cards.md",
-   "hash":"75f665701d",
+   "hash":"95bd5bd0b4",
    "tags":[
-   "cards","arabic","faces","board","colour","name","corner","dyed"
+   "cards","arabic","faces","board","colour","name","reading","corner"
   ],"sections":[
    [1,1,"Framework: reading the studied cards"],
    [5,2,"When to use it"],
-   [21,2,"The questions a card must answer, and who answers them …"],
-   [79,2,"Arabic and Latin on one card"],
-   [102,2,"By UAE sector: where to start reading"],
-   [122,2,"Worked mini-example"],
-   [137,2,"When the standard move is wrong"],
-   [153,2,"Choosing"]
+   [23,2,"The questions a card must answer, and who answers them …"],
+   [81,2,"Arabic and Latin on one card"],
+   [104,2,"By UAE sector: where to start reading"],
+   [124,2,"Worked mini-example"],
+   [139,2,"When the standard move is wrong"],
+   [155,2,"Choosing"]
   ]},
   {"file":
    "studied-profiles.md",
@@ -949,7 +949,7 @@
   ]},
   {"file":
    "imposition.md",
-   "hash":"b130950b91",
+   "hash":"7f4eb7a288",
    "tags":[
    "sheet","pages","bleed","printer","card","prints","gang","imposition"
   ],"sections":[
@@ -1244,7 +1244,7 @@
   ]},
   {"file":
    "document-typography.md",
-   "hash":"bc9cf8c8c2",
+   "hash":"1bc0cba2c6",
    "tags":[
    "sizes","arabic","text","columns","judgment","line","spacing","body"
   ],"sections":[

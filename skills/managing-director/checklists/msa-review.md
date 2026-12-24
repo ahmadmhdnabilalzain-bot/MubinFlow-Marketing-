@@ -50,8 +50,7 @@ workable alternative in the same reply (4gi). The method is in
 
 - [ ] Liability capped; the cap named as 12 months' fees or the project
       fee; indirect loss waived; carve-out for fraud and gross fault.
-- [ ] No penalty or service credit; any liquidated sum is a written
-      genuine estimate, capped at 5% of the SOW fee.
+- [ ] No penalty, service credit or liquidated sum.
 - [ ] Insurance statements are true: "none held" where none is held.
 - [ ] Hardship and force majeure events, notice and consequence defined.
 

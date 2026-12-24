@@ -37,7 +37,8 @@ score is the Quality Reviewer's, never the maker's.
    and each reference at the same moments: first frame, product
    moment, end card.
 3. **Ask the five questions** of a viewer agent that did not make
-   it: product reality; light and texture; movement; sound; finish.
+   it: product reality; light and texture; movement; sound (answered
+   by the listening tool and code, not by eye); finish.
    Answers: at the level of the references, below, or not judged. Any
    "below" refuses the piece; any "not judged" holds it.
 4. **Collect the measures** (list above) and the render report.
@@ -54,7 +55,7 @@ For each area, the Blender-specific evidence:
   100%; depth of field and motion blur justified; grain present and
   matched; no cheap tell (below).
 - **Editing and pacing**: every cut on the cut list; joins on the
-  engine's eight kinds and each justified; shot lengths against the
+  engine's nine kinds and each justified; shot lengths against the
   format's rhythm; no jump without a reason.
 - **Audio**: loudness and true peak on the destination's target;
   sync at three points; ducking not pumping; no clipping.
@@ -120,8 +121,8 @@ alone.
 
 ## Quality gate
 
-No pass without a viewer's or person's answers to the five
-questions; every area has evidence or `not checked: <input>`.
+No pass without the viewer agent's and the listening tool's answers
+to the five questions; every area has evidence or `not checked: <input>`.
 
 ## Choosing
 

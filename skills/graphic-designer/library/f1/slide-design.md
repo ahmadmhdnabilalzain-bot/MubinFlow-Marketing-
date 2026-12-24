@@ -78,8 +78,8 @@ data graphics are in `data-charts.md`.
   slide and prices; fonts embedded.
 - Training: step-by-step, screenshots with callouts (`callouts-
   comparisons.md`).
-- Venue unknown: export a PDF and bring the original; embed fonts or
-  outline; test on the venue's computer or a clean machine.
+- Venue unknown: send a PDF and the original; embed fonts or outline;
+  ask the client to test on the venue's computer.
 
 ## Checks
 

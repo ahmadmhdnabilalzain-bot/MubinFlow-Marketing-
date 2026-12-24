@@ -34,10 +34,10 @@ programme, a Snap Lens.
 - **Not a Lens**: a build costs more than one week of box sales and
   nothing in the product is tried on.
 
-## Step 3: decisions for the managing-director agent
+## Step 3: spend decisions
 
-None spent. A boost for the Group's launch post goes to the managing-director
-agent (spend); recommended AED 0 for the first month and review.
+None spent. A boost for the Group's launch post is ad spend and goes to
+the client; recommended AED 0 for the first month and review.
 
 ## Step 4: dated facts (checked 2027-03-01)
 
@@ -87,7 +87,7 @@ reels plan.
 ## Gate read
 
 Platform file named, nearest alternative answered, all facts dated
-or sourced, access owned by the client, managing-director decision listed, rules
+or sourced, access owned by the client, spend decision listed, rules
 in two languages, stop rule present. Passed.
 
 ## Notes on the example

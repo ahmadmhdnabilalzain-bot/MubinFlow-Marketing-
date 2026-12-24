@@ -152,7 +152,7 @@ Link: https://www.instagram.com/p/Dgb3KtlCJ8f/
 Counts: likes 682, comments 0, plays None
 Audio: {"audio_type": null}
 Caption: 1008 chars, Arabic and English, 0 emoji, 5 hashtags
-Caption line: "🇦🇪 Happy 55th Eid Al Etihad!  On this special occasion, Ibra"
+Caption line: "🇦🇪 Happy 55th Eid Al Etihad!  On this special occasion, [name]"
 - Format, length: Single static square image (1:1).
 - Hook, first 2 s: not visible
 - Shots: Slide 1: Static graphic, centered composition, no camera movement.

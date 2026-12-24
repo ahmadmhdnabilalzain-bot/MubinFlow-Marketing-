@@ -194,3 +194,49 @@ entry. Right side: what replaced it, or what must be done.
   use the model (4pa).
 - ai-film-2.md l.25 and l.103: "4K if the client asks in writing"
   (4dc), replaced by 4vz, 5ay.
+
+## Faulted files by full path
+
+Their faults are in the sections above, under the short names.
+
+- docs/benchmarks/site-teardown/ts2-c.md
+- docs/benchmarks/site-teardown/ts2-d.md
+- docs/benchmarks/site-teardown/ts3-b.md
+- docs/benchmarks/sony.md
+- docs/benchmarks/standard.md
+- docs/benchmarks/starbucksuae.md
+- docs/benchmarks/tech-cars-venues-travel-summary.md
+- docs/benchmarks/ufcmena.md
+- docs/benchmarks/web-award-sites/index.md
+- docs/benchmarks/web-award-sites/libraries-seen.md
+- docs/benchmarks/web-award-sites/tech.md
+- docs/benchmarks/web-creative/00-coverage.md
+- docs/benchmarks/web-creative/01-stack-and-licences.md
+- docs/benchmarks/web-creative/02-engineering.md
+- docs/benchmarks/web-creative/03-awards-and-handoffs.md
+- docs/benchmarks/web-hosting/README.md
+- docs/benchmarks/web-hosting/uae-domains.md
+- docs/benchmarks/web-integrations/ig1-b.md
+- docs/benchmarks/web-integrations/ig1.md
+- docs/benchmarks/words/ws1-hooks-first-seconds.md
+- docs/benchmarks/words/ws2-story-for-ads.md
+- docs/benchmarks/words/ws3-direct-response.md
+- docs/benchmarks/words/ws4-arabic-gulf-copy.md
+- docs/benchmarks/words/ws5-creator-founder-scripts.md
+- docs/benchmarks/zouhair_benghano.md
+- docs/ledger/rules-in-force.md
+- docs/references/ad-captions/captions-craft.md
+- docs/references/common/rv-k-roi-wording.md
+- docs/references/owner-concepts/gemini-five.md
+- docs/references/owner-heroes/README.md
+- docs/references/seo-geo/rv-k-seo-fix.md
+- docs/references/social-content/genfilm-finish.md
+- docs/references/social-content/genfilm-retakes.md
+- docs/references/social-content/rv-k-roi.md
+- docs/references/website/cm-b-know.md
+- docs/references/website/rv-k-site-commerce.md
+- docs/references/website/rv-k-site-story.md
+- docs/references/website/rv-s2-film-chain-pages.md
+- docs/references/website/rv-s2-first-screen-craft.md
+- docs/research/ai-film-1.md
+- docs/research/ai-film-2.md

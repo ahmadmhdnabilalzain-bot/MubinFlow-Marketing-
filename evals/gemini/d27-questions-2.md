@@ -27,8 +27,8 @@ File: `prices-and-quotas.md`
 ### Q4 (select)
 Resolution for a client Omni deliverable and when to quote 4K?
 
-Expected answer: 720p by default; 1080p or 4K only if the brief names
-it in writing, since both are upscaled and cost 1.5 and 3 times.
+Expected answer: Gemini makes no client film (4pa: Muse Video 2.0 or
+Happy Wan). A film is 1080p or 720p and never 4K, even in writing (5ay).
 File: `prices-and-quotas.md`
 
 ### Q5 (expert)

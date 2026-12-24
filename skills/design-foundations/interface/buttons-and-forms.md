@@ -7,7 +7,7 @@ Map: buttons from "Buttons"; inputs from "Inputs"; choice controls from
 "Choice"; states from "States"; upload, copy, filter, tabs, compare
 slider and tooltip from "Components and feedback"; code from "Build".
 
-Verified: 2026-12-14. Read today: NN/g response limits 0.1, 1 and
+Verified: 2026-12-14. Read that day: NN/g response limits 0.1, 1 and
 10 s [S44]; WCAG non-text contrast 3:1 [S8];
 file accept [S45304]; status and alert roles [S45305][S45306]; ARIA tabs
 [S45307] and slider [S45308] patterns; Clipboard writeText [S45310].
@@ -104,7 +104,8 @@ Active press: scale 0.98 or a 4 per cent darker fill, 100 to 150 ms
 
 ## Build
 
-Built and run (Chromium, light and dark, reduced motion, keyboard):
+Built and run (Chromium, light and dark, reduced motion, keyboard);
+replace `system-ui` with the job's faces before shipping:
 
 ```css
 .btn { min-block-size: 44px; padding-inline: 20px; border-radius: 12px;

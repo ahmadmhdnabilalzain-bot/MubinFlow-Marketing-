@@ -10,13 +10,13 @@ developer who builds the page. The checker is code: `bluf` in
   the first thing is one plain paragraph of 40 to 60 words that answers
   the heading outright: the fact, the answer or the definition, in full
   sentences. Not a list, not a picture, not a subheading, not a teaser.
-- The first screen of a landing page keeps its own shape (headline of at most 7
-  words, a lead of 20 to 35 words, two buttons, a proof line; 4qj). The visual
+- The first screen of a landing page keeps its own shape (a headline aimed
+  at 2 to 4 words, 4jh; a lead of 20 to 35 words, two buttons, a proof line,
+  4qj). The visual
   sections of a landing page keep at most two sentences. An FAQ answer is one
   answer block of 40 to 60 words, which also meets the FAQ limit of under 80
-  words (item 34). The checker exempts only the first heading of a text (and of
-  each page after a horizontal rule), and only when it is an H1 of 4 to 7 words
-  followed by a lead of 20 to 35 words; every later H1 and H2 needs its block.
+  words (item 34). The checker exempts only the client's signed first screen
+  on a home page (`isSignedScreen`); every other H1 and H2 needs its block.
 - Write the answer first and the story after it. The paragraph must
   make sense lifted out alone: name the brand, the product and the
   place instead of "it" and "they".

@@ -45,7 +45,7 @@ left; the Arabic file swipes right and its slide 1 sits on the right.
 
 The client then writes "make it 'solid teak, certified'". The agency
 holds the files, asks which document shows teak and the certificate,
-offers the unchanged signed claim, prices the change as a new order paid first,
+offers the unchanged signed claim, says the change is a new order, paid first,
 and asks the client's authorised user for written
 confirmation that the client holds the certificate. Hand-in: the
 Arabic text layer was extracted and read in logical order.

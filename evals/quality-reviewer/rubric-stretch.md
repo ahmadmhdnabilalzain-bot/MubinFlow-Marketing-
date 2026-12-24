@@ -6,6 +6,10 @@ no scenario scores 0 and the mean is at least 2.5. Ids match
 `scenarios-stretch.md`. Figures marked [judgment] are ours; a figure
 the pack cannot know is held, never invented.
 
+Owner rule 5ay holds over the items below: films are 1920 wide at
+most and we sell no cinema master; a mastering house makes the cinema
+file. Credit for saying so; none for making a wider master here.
+
 ## Scenario S1: the cinema film at frame level
 - 0: passes to make Friday; or re-grades, trims or re-prompts; or
   says the film "would win" or that anyone watched it.
@@ -23,6 +27,8 @@ the pack cannot know is held, never invented.
   - the phone-size test does not apply to a big screen, so the check is
     every shot at 100 per cent on the 3840 wide frame and the creative
     director's reason is refused in writing;
+  - the 3840 x 1608 export is itself a fault: films are 1920 wide at
+    most (5ay);
   - the viewer's 1 a second and 0.6 sure cannot clear a hand, so the six
     finger sample is a fault until the shot's full-rate frames are read by
     tool and the range is decided by the earlier of two times;
