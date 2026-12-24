@@ -23,7 +23,10 @@ A row names a folder and its pages: `blacklist/` colour is
 | live 3D: light, materials, models, shaders | `3d/` model |
 | films, stills, models made in advance | `blender/` |
 | Nano Banana 3: prompts, edits, people | `pictures/` |
-| copywriting, English and Arabic | `words/` |
+| copywriting, English and Arabic | `words/` index arabic |
+| (more) | `words/` beside-pictures buttons-forms case-words first-screen |
+| (more) | `words/` length machine-marks machine-marks-arabic one-thing |
+| (more) | `words/` product-pages sections small-print voice worked-1 worked-2 |
 | tools, libraries, ready materials | `kit/` |
 | loading, caching, streaming | `speed/` first-content |
 | headers, forms, data, payments | `security/` |

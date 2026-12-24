@@ -1,6 +1,6 @@
 # Words: writing Arabic for a UAE site
 
-Build and typesetting: `../how-to-build.md` H12.
+Build and typesetting: `../build/arabic.md` (H12).
 
 ## Which Arabic
 
@@ -23,7 +23,8 @@ the English; does the Arabic still sound like someone speaking?
 
 ## Address
 
-Choose once and keep it: the masculine imperative only if the client
+Choose once and keep it. Until the client chooses, use the neutral forms
+(noun line, "we"). The choices: the masculine imperative only if the client
 chooses it; otherwise «يرجى» with the noun, or a noun line, or "we"
 («نصلكم»). A page a family reads takes the noun or «نحن». No «أدخل/ي».
 Our worked pieces use the plural imperative («اطلبوا»): the client
@@ -33,6 +34,8 @@ chooses it on the brand sheet, or the line is turned into a noun.
 
 Keep one level across the menu: «خدماتنا» with «تواصل معنا», or
 «الخدمات» with «اتصل بنا»; never a mix.
+
+The table's verbs are the plural choice; neutral is «حجز موعد».
 
 | English | Arabic |
 |---|---|

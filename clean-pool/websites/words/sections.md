@@ -1,6 +1,6 @@
 # Words: the rest of the page, and proof
 
-The order is not fixed: `../how-to-think.md` T4 gives the visitor's
+The order is not fixed: `../concept/story.md` (T4) gives the visitor's
 questions and the forms a page can take. This file is how each answer is
 worded.
 

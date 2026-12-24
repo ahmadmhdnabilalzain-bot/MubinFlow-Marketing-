@@ -11,6 +11,7 @@ Every press into a product lands on its own page (R18).
 | before you book | what the buyer must do or know | nothing | "Clear the space under the unit" |
 | action | one, named | "Enquire" | "Book this clean" |
 
+- A live page carries no [CLIENT]: drop that line until the fact comes.
 - Write measures, materials, origin, sizes and care only as the client
   gives them. A blank is asked for, not filled.
 - Food, health, money and children: the client's own wording for any

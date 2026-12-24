@@ -1,6 +1,7 @@
 # Words: buttons, forms, errors and states
 
-Build of the states: `../how-to-build.md` H9 and H10.
+Build of the states: `../build/states.md` (H9), `../build/enquire.md`
+(H10).
 
 ## Buttons
 

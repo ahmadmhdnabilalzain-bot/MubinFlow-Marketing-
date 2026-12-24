@@ -6,7 +6,7 @@ The picture shows; the words say what it cannot: the name, the price,
 the area, the next step. Weak: a photo of a van beside "Our van". Mended:
 "At your gate in the morning slot you choose" [CLIENT].
 
-- Plan the words' place when the picture is made (`../how-to-think.md`
+- Plan the words' place when the picture is made (`../concept/pictures.md`,
   T5): a calm area, never a dimmed photo (C1).
 - Arabic words are typeset by code, never drawn by a picture model (B23).
 - A caption names what, where, when: "Teak door, Jumeirah villa, fitted

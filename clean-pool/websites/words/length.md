@@ -14,6 +14,8 @@ Starting figures. A design's real box wins: set the words in it and look.
 | description | 150 to 155 characters |
 | error | one sentence with the fix |
 
+With few facts a shorter description beats padding.
+
 Title and description figures are our house limits
 (`docs/standards/seo-geo-bans.md` item 87); search engines cut by screen
 width and may rewrite.

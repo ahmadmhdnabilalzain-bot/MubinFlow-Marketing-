@@ -4,11 +4,11 @@ Written 2026-12-24. No model made a picture, film or sound; no paid call.
 
 | Page | Sources opened |
 |---|---|
-| one-thing, sections | copywriter `website-copy-kit`, `how-to-think` |
+| one-thing, sections | copywriter `website-copy-kit`, `concept/` |
 | first-screen, length | `headlines-hooks-ctas`, `website-copy-kit`, R19 |
 | product-pages | `website-copy-kit` (cards), blacklist |
-| buttons-forms, small-print | `website-system-copy`, `how-to-build` H9-H10 |
-| beside-pictures | `website-system-copy` (alt text), how-to-think T5 |
+| buttons-forms, small-print | `website-system-copy`, `build/` states, enquire |
+| beside-pictures | `website-system-copy` (alt text), concept/pictures (T5) |
 | voice | `website-copy-kit` (tone by page) |
 | arabic | `arabic-craft`, `web-ui-and-insurance-terms`, |
 | | `machine-and-translated-arabic` |
@@ -49,3 +49,125 @@ Arabic button against the address rule; no "sent" wording for a WhatsApp
 hand-off; [CLIENT] "never shown" against the worked pieces; no Arabic
 title limits. All five mended; the reader was not run again. Its Arabic
 was not run through the checker.
+
+## Second fresh reader, on the pages in `words/`
+
+A new Sonnet 5.6 sub-agent read all sixteen pages of
+`clean-pool/websites/words/` (index, one-thing, voice, first-screen,
+sections, product-pages, buttons-forms, small-print, beside-pictures,
+length, arabic, machine-marks, machine-marks-arabic, case-words, worked-1,
+worked-2), with one invented business: a bicycle repair workshop in Al
+Ain. It wrote all the copy without asking. It reported: no default Arabic
+address form; the order of work missed four pages; blanks on a live page
+not covered; descriptions hard to fill from few facts. All mended after
+it read; not run again. Its copy, as written:
+
+    # English
+
+    ## 1. First screen
+
+    Bike repair, home pickup
+
+    Two mechanics fix punctures, brakes and gears, and we collect your bike
+    from home anywhere in Al Ain.
+
+    [Ask for pickup]
+
+    Al Ain, 4 pm to 10 pm. Closed on [CLIENT].
+
+    ## 2. Service page
+
+    Title: Bicycle puncture repair in Al Ain, with home pickup
+    Description: Flat tyre on your bicycle? We fix punctures and collect the
+    bike from your home in Al Ain. Order by phone or WhatsApp, 4 pm to 10 pm.
+
+    ### Puncture repair
+
+    For a bicycle with a flat tyre.
+
+    **What we do**
+    [CLIENT: the steps of the repair, and whether a new tube is included]
+
+    **What it costs**
+    AED [CLIENT]. Pickup from home: [CLIENT: free, or the fee].
+
+    **How long it takes**
+    [CLIENT]
+
+    **How it works**
+    Call or message us between 4 pm and 10 pm. We collect the bike from your
+    home in Al Ain. How it gets back to you: [CLIENT].
+
+    [Ask for pickup]
+
+    Phone [CLIENT]. Closed on [CLIENT].
+
+    ## 3. Pickup form
+
+    Your name
+    Mobile (050 123 4567)
+    Your area in Al Ain, so we know where to collect
+    Home address
+    What needs fixing? Puncture / Brakes / Gears / Not sure
+    Anything else we should know? (optional)
+
+    [Send on WhatsApp]
+
+    Error: Enter a UAE mobile, such as 050 123 4567.
+
+    Sent: Your message is ready in WhatsApp. Press send there.
+
+    # العربية
+
+    ## ١
+
+    نصلح دراجتك الهوائية
+
+    ميكانيكيان لإصلاح الثقوب والمكابح وناقل السرعات، ونستلم الدراجة من
+    المنزل في أي مكان داخل مدينة العين.
+
+    [طلب استلام الدراجة]
+
+    العين، من 4 عصرًا إلى 10 مساءً. يوم الإغلاق: [CLIENT].
+
+    ## ٢
+
+    العنوان: إصلاح ثقوب الدراجات الهوائية في العين مع الاستلام
+    الوصف: إطار دراجتك مثقوب؟ نصلح الثقب ونستلم الدراجة من منزلك داخل
+    العين. الطلب بالهاتف أو عبر WhatsApp من 4 عصرًا إلى 10 مساءً.
+
+    ### إصلاح ثقب الإطار
+
+    للدراجة الهوائية ذات الإطار المثقوب.
+
+    **ما نقوم به**
+    [CLIENT]
+
+    **السعر**
+    [CLIENT] درهم. رسوم الاستلام من المنزل: [CLIENT].
+
+    **مدة الإصلاح**
+    [CLIENT]
+
+    **خطوات الطلب**
+    الاتصال أو المراسلة بين 4 عصرًا و10 مساءً، ثم نستلم الدراجة من المنزل
+    داخل العين. طريقة إعادتها: [CLIENT].
+
+    [طلب استلام الدراجة]
+
+    الهاتف: [CLIENT]. يوم الإغلاق: [CLIENT].
+
+    ## ٣
+
+    الاسم
+    رقم الهاتف المتحرك (050 123 4567)
+    المنطقة في العين، لمعرفة مكان الاستلام
+    عنوان المنزل
+    ما العطل؟ ثقب في الإطار / المكابح / ناقل السرعات / غير معروف
+    ملاحظات أخرى (اختياري)
+
+    [الإرسال عبر WhatsApp]
+
+    الخطأ: يرجى إدخال رقم هاتف متحرك إماراتي، مثل 050 123 4567.
+
+    بعد الإرسال: رسالتكم جاهزة في WhatsApp. يرجى الضغط على زر الإرسال هناك.

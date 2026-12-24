@@ -1,8 +1,8 @@
 # Words: copywriting for websites, English and Arabic
 
-For the seat that writes a client's site. Read `../rules.md`,
-`../blacklist.md` (B33-B41) and `../how-to-think.md` first: a no there
-stands. We write every word (R19); the client gives facts and taste.
+For the seat that writes a client's site. Read `../standard/rules.md`,
+`../blacklist/words.md`, `../blacklist/arabic.md` and
+`../concept/idea.md` first: a no there stands. We write every word (R19); the client gives facts and taste.
 
 | I need ... | File |
 |---|---|
@@ -21,8 +21,9 @@ stands. We write every word (R19); the client gives facts and taste.
 | what strong sites say | `case-words.md` |
 | worked pieces, before and after | `worked-1.md`, `worked-2.md` |
 
-Order of work: one-thing, voice, first-screen, sections, buttons-forms,
-small-print, then the two machine-marks files as the last read.
+Order of work: one-thing, voice, first-screen, sections, product-pages,
+buttons-forms, beside-pictures, small-print (length and arabic
+throughout), then the two machine-marks files as the last read.
 
 ## Judged by meaning (5br)
 

@@ -1,6 +1,6 @@
 # Words: finding the one thing to say
 
-Do this before any headline. The idea itself is `../how-to-think.md` T1;
+Do this before any headline. The idea itself is `../concept/idea.md` (T1);
 this file turns it into words.
 
 1. Write the client's facts, each with where it came from: their site,
