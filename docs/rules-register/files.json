@@ -32496,18 +32496,22 @@
     "packages/marketing/src/marketing/services/toolhost-pack-",
     "gates.ts"
    ],
-   "rules": 3,
+   "rules": 2,
    "kinds": "all",
    "words": [
     "// one runner. A fault refuses the document with the ",
-    "finding in plain ⏎ // words; a check without its input ",
-    "says so and never passes silently."
+    "finding in plain ⏎ * or throws is the caller's error: it ",
+    "is never read as a pass. */"
    ],
    "check": "code",
    "evidence": [
     [
-     "packages/marketing/tests/marketing/services/review-pack-",
-     "gates.test.ts"
+     "packages/marketing/tests/marketing/services/gates-reach-",
+     "build.test.ts"
+    ],
+    [
+     "packages/marketing/tests/marketing/services/gates-reach.",
+     "test.ts"
     ]
    ]
   },

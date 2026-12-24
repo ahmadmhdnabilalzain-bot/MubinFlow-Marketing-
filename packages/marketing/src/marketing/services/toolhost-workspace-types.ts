@@ -20,6 +20,9 @@ export type MarketingWorkspaceHost = {
    * size, the workspace confines the path. */
   putBytes(ctx: { client: string; task: string }, path: string,
     bytes: Uint8Array): Promise<MarketingWorkspaceReply>;
+  /** The text files of the task's last build, for the page checks. */
+  builtFiles(ctx: { client: string; task: string }):
+    Maybe<{ path: string; content: string }[]>;
   /** Where the tools open the preview `id` of this client and task;
    * null if it is not theirs (or is none). */
   resolvePreview(client: string, task: string, id: string):
