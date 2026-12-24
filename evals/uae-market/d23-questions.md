@@ -113,11 +113,11 @@ File: languages.md
 
 ### Q13 (selection)
 A tech launch targets English-reading professionals and a bank targets Emirati
-families. Which language order each, when the brief asks for Arabic?
+families. Which language order each, when the client chose both?
 
 Expected: Tech: English first with Arabic below. Bank: Arabic first with
-  English alongside. A website carries both; a social piece is English
-  unless the brief asks for Arabic.
+  English alongside. The languages are the ones the client chose
+  (5bf).
 
 File: languages.md
 

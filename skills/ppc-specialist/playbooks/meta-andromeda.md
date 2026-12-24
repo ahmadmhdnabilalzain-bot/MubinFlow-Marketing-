@@ -55,7 +55,7 @@ event quality ([signals](../frameworks/conversion-signals.md)).
    concepts; AED 150 to 500, 4 to 6; above, 6 to 10, each with two
    variants. More ads on a small budget starve each of data. Done when
    the plan lists concepts with their variants and the budget per window.
-5. Language: English unless the brief asks for Arabic; then Arabic and
+5. Language: the ones the client chose (5bf). Where both, Arabic and
    English are separate concepts written natively, not translated
    overlays; check right-to-left in every placement
    ([Meta controls](../frameworks/meta-automation-controls.md)).

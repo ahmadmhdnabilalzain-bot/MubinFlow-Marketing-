@@ -64,10 +64,10 @@ goes to the support form (4rt).
   Ask once whether captions and graphics should stay quiet too.
 - Music without words, very calm: offer it as the default for clinics
   and spas; check whether Ramadan days change it.
-- A voice in a dialect: formal Arabic or English unless he asks, then
-  any dialect he names (4um), but never Emirati in a paid ad. Ask a
-  man's or a woman's voice, and whether captions follow the voice or
-  stay formal (4rh). Never push the dialect of his nationality: ask.
+- A voice in a dialect: the chosen language (5bf), Arabic formal unless he
+  asks, then any dialect he names (4um), but never Emirati in a paid ad. Ask
+  a man's or a woman's voice, and whether captions follow the voice or stay
+  formal (4rh). Never push the dialect of his nationality: ask.
 - A voice that sounds like a famous person, or his own voice: we do not
   imitate named people. Offer a generated voice of that age and mood; if
   it is his own voice, he can send a clean recording and we use it.

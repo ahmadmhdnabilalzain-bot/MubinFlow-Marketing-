@@ -125,7 +125,7 @@ permit number, and the QR code where issued, are on file;
 - Tourist-facing (a beachfront cafe, a hotel spa, an event): the
   emirate, English first, recent visitors welcome. Residents'
   business (a clinic, a gym, home services): districts or radius;
-  English, and Arabic where the brief asks (4yz).
+  the languages the client chose for the order (5bf).
 - Minimum audience: run `check-meta-build.mjs`; it flags a pool too
   small for the budget (reach at 3 views a week must use under half).
 - Default: radius = catchment + 20%; a delivery shop uses the delivery
@@ -141,8 +141,8 @@ permit number, and the QR code where issued, are on file;
 - Why narrowing costs more: a smaller pool lifts the cost per
   thousand and starves learning; the system finds buyers outside the
   band anyway [judgment].
-- Language: ads are in English unless the brief asks for Arabic (4yz);
-  then they are separate ads. Leave the language field open, so no
+- Language: the ones the client chose for the order (5bf); two languages
+  are separate ads. Leave the language field open, so no
   reader is cut off [judgment]
   ([Arabic copy](../frameworks/arabic-ad-copy.md)).
 - Default: 18+, all genders, language open.

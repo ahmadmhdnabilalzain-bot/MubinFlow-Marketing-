@@ -105,8 +105,8 @@ offer uses the regulated-content flag
 - Decision rule: locations are categories or point radius circles
   [S4236]; a multi-country spec needs a languages entry [S4236]. UAE
   only: one country entry, then emirates or districts.
-- Default: UAE or the emirate, 18+, all genders; English ads, and
-  Arabic as separate ads where the brief asks (4yz) ([Arabic
+- Default: UAE or the emirate, 18+, all genders; one ad per language
+  the client chose for the order (5bf) ([Arabic
   copy](../frameworks/arabic-ad-copy.md)).
 - Depart when: a women-only class or a sector age limit; write why.
 - Trap: a 1 km radius around a villa area; no pool.

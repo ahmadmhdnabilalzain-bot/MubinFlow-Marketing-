@@ -71,8 +71,8 @@ summary].
 ## UAE points
 
 UAE Snapchat reach is in the [UAE angle](../../uae.md); the audience is
-young and mobile. Ads are in English unless the brief
-asks for Arabic (4yz); then check right-to-left text on device, and vertical
+young and mobile. Ads use the languages the client
+chose (5bf); for Arabic check right-to-left text on device, and vertical
 9:16 creative with sound
 and text safe from the interface. Snapchat is strong for QSR, retail,
 events and beauty; regulated sectors follow [regulated ads

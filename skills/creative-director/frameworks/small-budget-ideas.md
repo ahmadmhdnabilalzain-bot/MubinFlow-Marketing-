@@ -22,7 +22,7 @@ advice only: we sell neither.
    [never copy a big brand's film smaller](reference-analysis.md):
    take the principle (warmth from real people), leave the staging.
 3. **Make once, cut many.** The client films one half-day; six to ten
-   pieces. Arabic first where the brief asks for Arabic.
+   pieces. Arabic first where the client chose Arabic.
 4. **Cap production at about a fifth of the budget** and keep a 10
    per cent reserve. Spend the rest where a buyer is, with a code that
    counts orders.
@@ -63,8 +63,8 @@ Idea: "This Eid every tray leaves with a tag: the minute it came out
 of Sara's oven." Real oven, real minute; a rival cannot copy it
 without Sara's kitchen.
 
-1. Reel, 30 s, Arabic first (brief asks for Arabic): the tray leaving the oven,
-   the clock on the wall. "Out of the oven at 14:20."
+1. Reel, 30 s, Arabic first (the client chose Arabic): the tray leaving the
+   oven, the clock on the wall. "Out of the oven at 14:20."
 2. Reel, 30 s: the tag written and tied on. "The minute, in her hand."
 3. Carousel, 5 slides: a tray cooled, cut, packed. "Packed by Sara."
 4. Story set, 6 frames: the order deadline, true date only. "Orders
