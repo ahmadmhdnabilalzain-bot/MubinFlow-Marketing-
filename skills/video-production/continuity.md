@@ -122,7 +122,8 @@ and the first request must count.
 7. **If a break is found**: the step is attempted once more at most,
    with the second-attempt rule; if it still breaks, cut or change the
    shot, or use the client's own footage
-   ([worked-decisions.md](worked-decisions.md), decision 7). Do not plan a fix by repeated attempts.
+   ([worked-decisions.md](worked-decisions.md), decision 7). Do not plan a fix
+   by repeated attempts.
 8. Real people and likenesses: a generated likeness of a real person
    needs written consent ([ai-video.md](ai-video.md)).
 

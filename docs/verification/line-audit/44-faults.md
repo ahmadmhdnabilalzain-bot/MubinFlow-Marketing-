@@ -54,3 +54,15 @@ Line numbers are those of the text as read.
   the client's own footage. Why: we sell no shoot.
 - skills/video-production/decision-frameworks.md 245-248: a person checked
   the muted cut; now the viewer's report. Why: no step waits for a person.
+- skills/video-production/editing.md 9-10, 61: a "person" edited hands-on
+  cuts; now the client's editor, else the agent. Why: we have no editor.
+- skills/video-production/format-methods-campaigns.md 30-105 and 113-150:
+  editing, build, retouching, grading, voice, style approval and shaping
+  checks tagged "Person", and shoots tagged as ours; now agents, or the
+  client where it is a shoot. Why: we sell no shoot and have no staff.
+- skills/video-production/format-methods-stories.md 28-35, 126-151: the
+  same editing and shoot tags; mended the same way.
+- skills/video-production/format-methods-stories.md 81-82, 109-113: an
+  account manager asked the customer, and a learner trial was a required
+  check; now the client asks, and the agent walks the steps (learner trial
+  optional). Why: we contact no one and no step waits for a person.

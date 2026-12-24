@@ -138,7 +138,8 @@ when the model is known. [judgment]
   its own clip at 30 fps, apart from the lamps of the room. [judgment]
 - Slow motion is conformed: shoot at 120 or 240 fps and play the clip at
   the project rate (30 fps; 24 in a cinematic film), so each real
-  second becomes 4 to 10 played seconds. Apple's Slo-mo defaults to 1080 HD at 240 fps on the
+  second becomes 4 to 10 played seconds. Apple's Slo-mo defaults to 1080 HD at
+  240 fps on the
   back camera and 120 fps on the front [S27]. It needs strong light
   (the exposure is short). At 120 fps a frame lasts 1/120 second,
   shorter than the 1/100 second the flicker rule needs, so slow motion
@@ -255,7 +256,8 @@ of 1/100 s. The 180 degree shutter is 1/48 at 24 fps, 1/50 at 25 fps
 (clean), 1/60 at 30 fps (bands), 1/100 at 50 fps (clean), 1/120 at 60
 fps (bands) and 1/240 at 120 fps (bands). So under mains lamps: 25
 or 50 fps at the 180 degree shutter, or a fixed 1/100 s at up to
-60 fps, or a fixed 1/50 s at up to 50 fps. Daylight and flicker-free lamps have no limit.
+60 fps, or a fixed 1/50 s at up to 50 fps. Daylight and flicker-free lamps
+have no limit.
 
 ## Choosing
 
