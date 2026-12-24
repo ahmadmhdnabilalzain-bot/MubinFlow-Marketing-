@@ -14,9 +14,9 @@ const SHOWN = [`${WIDE} 100vw, 60vw`, `${WIDE} 60vw, 28vw`,
 // a lead longer than this would push a phone's picture out of sight
 const LONG = 220;
 
-/** Not a paragraph: a product name and its mark mix scripts in Arabic. */
-export const name = (p, lang) => `<div class="pp-name">${esc(p.name)} <span `
-  + `class="pp-live"><i></i>${esc(p.live[lang])}</span></div>`;
+/** Not a paragraph: a product name may mix scripts in Arabic. No mark
+ * stands beside it (LEDGER 5bk). */
+export const name = (p) => `<div class="pp-name">${esc(p.name)}</div>`;
 
 /** The label every demo screen carries. */
 export const label = (p, lang) => `<p class="pp-demo">${

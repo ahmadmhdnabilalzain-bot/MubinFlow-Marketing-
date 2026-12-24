@@ -54,13 +54,13 @@ test('the words are stated only for what the order holds', () => {
   const bare = 'x'.repeat(400);
   const both = withCardWords(bare, { live: true, demo: true });
   assert.ok(both.length <= 400);
-  assert.match(both, /Live mark/);
+  assert.doesNotMatch(both, /Live mark/); // no product carries one (5bk)
   assert.match(both, /label Example: demo with fictional data beside/);
   const noDemo = withCardWords('Plates.', { live: true, demo: false });
   assert.doesNotMatch(noDemo, /demo/);
   const got = englishOfScreen({ ...concept(of(['Home'])),
     heroTreatment: noDemo });
-  assert.equal(got.liveMark, 'Live');
+  assert.equal(got.liveMark, undefined);
   assert.equal(got.demoLabel, null);
   assert.equal(withCardWords('Plates.', { live: false, demo: false }),
     'Plates.');

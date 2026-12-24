@@ -62,53 +62,6 @@ function comingProblems(c, rec) {
   return out;
 }
 
-const NOT_SAID = /\b(no|not|never|without|nothing)\b/i;
-const LIVE_MARK = new RegExp('\\blive\\b[^.;,]{0,20}\\bmarks?\\b|'
-  + '\\bmark(?:s|ed)?\\b[^.;,]{0,15}\\blive\\b', 'i');
-
-/** The sentences of `how` that say a Live mark is shown: not negated. */
-const liveSaid = (how) => String(how ?? '').split(/(?<=[.;])\s+/)
-  .filter((s) => LIVE_MARK.test(s) && !NOT_SAID.test(s));
-
-/** Live mark against the order's record (LEDGER 4qa): every product the
- * record has as live shows a Live mark and no other does. The concept
- * states the mark in `suite.how`; a sentence that names products
- * must name every live one and no other, one that names none holds
- * for all the live ones. Status comes from the record, never memory. */
-function liveMarkProblems(c, rec) {
-  const at = `concept ${c.id}`;
-  const said = liveSaid(c.suite?.how);
-  const live = list(rec.live);
-  const later = [...list(rec.next), ...list(rec.coming)];
-  const has = (s, n) => norm(s.replace(/mubinflow/gi, '')).replace(/ /g, '')
-    .includes(key(n.replace(/^mubinflow\s*(-|for)\s*/i, '')));
-  if (live.length > 0 && said.length === 0) {
-    return [`${at}: the live products ${live.join(', ')} carry no Live `
-      + 'mark; say in `suite.how` that each live product shows a Live mark'];
-  }
-  const out = [];
-  for (const s of said) {
-    for (const n of later.filter((x) => has(s, x))) {
-      out.push(`${at}: ${n} is not live in the signed brief and is `
-        + 'given a Live mark');
-    }
-    if (s.split(',').some((p) => LIVE_MARK.test(p)
-      && /\b(coming|next)\b/i.test(p))) {
-      out.push(`${at}: a Live mark is given to products that are not live `
-        + `("${s.slice(0, 60)}")`);
-    }
-  }
-  const generic = said.some((s) => ![...live, ...later].some((n) =>
-    has(s, n)));
-  if (!generic) {
-    for (const n of live.filter((x) => !said.some((s) => has(s, x)))) {
-      out.push(`${at}: ${n} is live in the signed brief and has no `
-        + 'Live mark');
-    }
-  }
-  return out;
-}
-
 /** The same against the suite as the order's signed client brief records
  * it (LEDGER 4lk, am-11): the live and the not-yet-live products by name
  * and a count of the coming ones, never their names. */
@@ -131,7 +84,7 @@ function recordedSuiteProblems(c, rec) {
         + 'brief and the concept leaves it out');
     }
   }
-  out.push(...comingProblems(c, rec), ...liveMarkProblems(c, rec));
+  out.push(...comingProblems(c, rec)); // no live mark is asked (5bk)
   if (rec.comingCount !== undefined
     && (c.suite?.comingCount ?? list(c.suite?.coming).length)
       !== rec.comingCount) {

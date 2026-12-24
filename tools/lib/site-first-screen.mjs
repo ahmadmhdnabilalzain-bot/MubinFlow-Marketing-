@@ -44,7 +44,6 @@ export function englishOfScreen(concept) {
     headline: found(headline, 'headline'),
     lead: found(concept.message, 'lead'),
     actions: found(actions, 'action for each product'),
-    liveMark: found(/(\w+) mark\b/.exec(hero)?.[1], 'Live mark'),
     // only a screen with demo data carries the label
     demoLabel: /label (.+?) beside/.exec(hero)?.[1] ?? null,
     menu: found(lineOf(concept, 'Menu leads:').split(/;\s*/)
@@ -56,7 +55,6 @@ const linesOf = (en) => [
     en: en.headline }]),
   { id: 'lead', en: en.lead },
   ...en.actions.map((a, i) => ({ id: `action-${i + 1}`, en: a })),
-  { id: 'live', en: en.liveMark },
   ...(en.demoLabel ? [{ id: 'demo', en: en.demoLabel }] : []),
   ...en.menu.map((m, i) => ({ id: `menu-${i + 1}`, en: m }))];
 
@@ -95,7 +93,7 @@ const fieldOf = (f, en, pageH1, gated) => {
   lead: both(en.lead, 'lead'),
   actions: en.actions.map((a, i) => ({ product: en.products[i],
     label: both(a, `action-${i + 1}`) })),
-  products: en.products, liveMark: both(en.liveMark, 'live'),
+  products: en.products,
   ...(en.demoLabel ? { demoLabel: both(en.demoLabel, 'demo') } : {}),
   menu: en.menu.map((m, i) => both(m, `menu-${i + 1}`)) };
 };
@@ -110,8 +108,7 @@ const whatOf = (f, en) => linesOf(en).map(({ id, en: signed }) => {
     en.products[n]}, of the kind "${product?.label ?? 'contact us'}"`
     : id.startsWith('menu-') ? `the menu word for the ${en.menu[n]} page`
       : { headline: 'the headline of the first screen', lead: 'the lead '
-        + 'under the headline: the offer in plain words', live: 'the one '
-        + 'word that marks a product as live', demo: 'the label beside a '
+        + 'under the headline: the offer in plain words', demo: 'the label beside a '
         + 'screen that shows fictional demo data' }[id];
   return { id, what, ...(names.length ? { names } : {}) };
 });

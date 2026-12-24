@@ -34,8 +34,6 @@ hole('an action renamed', (s) => { s.actions[0].label.en = 'Buy'; },
 hole('a menu word dropped', (s) => { s.menu.pop(); }, /menu/);
 hole('the demo label changed', (s) => { s.demoLabel.en = 'Real data'; },
   /demoLabel: en/);
-hole('the Live mark changed', (s) => { s.liveMark.en = 'Soon'; },
-  /liveMark: en/);
 hole('a product dropped', (s) => { s.products.pop(); }, /products/);
 hole('an Arabic line emptied', (s) => { s.lead.ar = 'none'; }, /lead: ar/);
 hole('an Arabic action loses the name', (s) => {

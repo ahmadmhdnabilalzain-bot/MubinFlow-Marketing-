@@ -13,7 +13,7 @@ const ARABIC = /[\u0600-\u06FF]/;
 
 /** Each part as [id, { en, ar }], in the field's own objects. */
 export const LINES_OF = {
-  firstScreen: (s) => [['lead', s.lead], ['live', s.liveMark],
+  firstScreen: (s) => [['lead', s.lead], 
     ...(s.demoLabel ? [['demo', s.demoLabel]] : []), ...s.actions.map((a, i) =>
       [`action-${i + 1}`, a.label]),
     ...s.menu.map((m, i) => [`menu-${i + 1}`, m])],
