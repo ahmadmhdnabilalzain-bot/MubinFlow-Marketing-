@@ -4,7 +4,8 @@ Trigger: a manual action or security issue appears in Search Console;
 traffic falls off a cliff on one date; spammy pages or links appear;
 a client fears "negative SEO". Inputs: Search Console (Manual actions,
 Security issues, Page indexing, Links), change log, server access
-logs, hosting access via the web-developer. Output: a recovery note and
+logs the client's own people export (we hold no hosting access, 4qt,
+4rz). Output: a recovery note and
 a `seo-change-set` of fixes; a reconsideration request text prepared
 for the client to submit.
 
@@ -204,9 +205,9 @@ Search Console shows no manual action, but Security issues shows
 "Hacked: content injection" with 1,900 sample URLs under
 `/wp-content/uploads/` offering unrelated goods in Japanese. Clicks
 fell 40 per cent in a week. Steps: URL Inspection shows the content to
-Googlebot only; Mariam gives hosting access to the web-developer, who
-restores the backup from before the infection date, patches the plugin,
-removes an unknown admin and rotates keys; the 1,900 URLs return 410;
+Googlebot only; Mariam's own people restore, from the web-developer's
+written steps, the backup from before the infection date, patch the
+plugin, remove an unknown admin and rotate keys; the 1,900 URLs return 410;
 sitemap rebuilt; review requested with the dates and counts. Expect
 a return over weeks; the note gives no date.
 

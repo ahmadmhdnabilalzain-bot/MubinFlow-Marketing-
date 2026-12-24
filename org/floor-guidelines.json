@@ -1,8 +1,8 @@
 {
  "version": 1,
  "studyHash": [
-  "c15b0647d38e6f72470f40d60118cdfa",
-  "9852a6a0b55985b0ef3a84a4c525809d"
+  "fe174168860865a0eaee81e9d687e259",
+  "7ca810fea1922d8d5bb002686b9f7a6f"
  ],
  "date": "2026-12-17",
  "writer": {
@@ -2122,7 +2122,7 @@
      "sentence": [
       "Set headlines in one display face at 60 px or more and",
       "labels, buttons and data in a mono face, so the brand is",
-      "recognisable with the logo covered."
+      "recognisable with the logo covered; two families in all."
      ],
      "sites": [
       "nothing.tech",
@@ -3263,9 +3263,8 @@
      "id": "software-face-jobs",
      "point": "type",
      "sentence": [
-      "At most three faces appear, each with one job: display for",
-      "headlines, a plain face for text, and a mono face only for",
-      "labels, commands or quotes."
+      "At most two font families appear; a mono face for labels,",
+      "commands or quotes is one of the two, never a third."
      ],
      "sites": [
       "dust.tt",
@@ -3612,6 +3611,112 @@
      ],
      "new": [
       "An area or price-check"
+     ]
+    }
+   ]
+  },
+  {
+   "date": "2026-12-24",
+   "settled": [
+    "two fonts, no captured scroll"
+   ],
+   "changes": [
+    {
+     "at": "skills/web-developer/library/floor/software.md:34",
+     "old": [
+      "Type: at most three faces, each with one job (display, text,",
+      "mono labels or"
+     ],
+     "new": [
+      "Type: at most two families; mono labels or quotes are one of",
+      "the two"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/software.md:35",
+     "old": [
+      "quotes); headline"
+     ],
+     "new": [
+      "(4sh); headline"
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/food-drink.md:143",
+     "old": [
+      "page under 10 MB."
+     ],
+     "new": [
+      "no page ceiling (5bb)."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/beauty-salons.md:32",
+     "old": [
+      "page under 10 MB (judgement; the usual \"good\" web vitals",
+      "limits)."
+     ],
+     "new": [
+      "view optimised; no page weight ceiling (5bb)."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/home-services.md:29",
+     "old": [
+      "first page under 10 MB."
+     ],
+     "new": [
+      "no page ceiling (5bb)."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/hotels-hospitality.md:29",
+     "old": [
+      "Media budget: first load under 30 MB (44 MB is a fault)."
+     ],
+     "new": [
+      "Media: films load after first view; no page ceiling (5bb)."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/fitness-wellness.md:26",
+     "old": [
+      "under 5 MB."
+     ],
+     "new": [
+      "light; no page ceiling (5bb)."
+     ]
+    },
+    {
+     "at": "skills/web-developer/library/floor/fitness-wellness.md:130",
+     "old": [
+      "Page weight under 2 MB with at most 20 pictures."
+     ],
+     "new": [
+      "Light page (theirs under 2 MB); no ceiling of ours (5bb)."
+     ]
+    },
+    {
+     "at": "software-face-jobs",
+     "old": [
+      "At most three faces appear, each with one job: display for",
+      "headlines, a plain face for text, and a mono face only for",
+      "labels, commands or quotes."
+     ],
+     "new": [
+      "At most two font families appear; a mono face for labels,",
+      "commands or quotes is one of the two, never a third."
+     ]
+    },
+    {
+     "at": "hw-type-signature-voice",
+     "old": [
+      "labels, buttons and data in a mono face, so the brand is",
+      "recognisable with the logo covered."
+     ],
+     "new": [
+      "labels, buttons and data in a mono face, so the brand is",
+      "recognisable with the logo covered; two families in all."
      ]
     }
    ]

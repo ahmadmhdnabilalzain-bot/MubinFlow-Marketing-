@@ -5,7 +5,7 @@ Verified: 2026-12-17
 Made by the floor-guidelines step from the floor study files, never by hand.
 Written by claude-sonnet-5-5, checked by claude-opus-5-5 after 4 round(s) back.
 A changed study file makes this stale: rerun the step. Study hash:
-c15b0647d38e6f72470f40d60118cdfa9852a6a0b55985b0ef3a84a4c525809d
+fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
 
 ## Sector: health
 
@@ -43,8 +43,9 @@ c15b0647d38e6f72470f40d60118cdfa9852a6a0b55985b0ef3a84a4c525809d
   visible on the page.
   Gate: page-capture. Sites: asktia.com, parsleyhealth.com.
 
-- **health-popup-delayed-closable** (interaction): Any strip, pop-up or panel on
-  the page has a visible close or decline mark.
+- **health-popup-delayed-closable** (interaction): No pop-up, chat window or
+  banner over the first screen; any strip or panel further down has a visible
+  close or decline mark.
   Gate: page-capture. Sites: mavenclinic.com, nm.org.
 
 - **health-calm-ground** (colour): A health page uses a soft cream or white

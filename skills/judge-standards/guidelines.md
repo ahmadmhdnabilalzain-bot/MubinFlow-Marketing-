@@ -340,7 +340,7 @@ sector.
 
 - hw-type-signature-voice: Set headlines in one display face at 60 px or more
   and labels, buttons and data in a mono face, so the brand is recognisable
-  with the logo covered.
+  with the logo covered; two families in all.
 - hw-colour-signal-base: Use a near-monochrome base with one signal colour,
   and set any text on a picture over a dark or softened area so it stays
   readable.
@@ -566,9 +566,8 @@ sector.
   more named customer logos, or a customer count beside a named quote.
 - software-named-quotes: Each customer quote carries the person's name, role
   and company.
-- software-face-jobs: At most three faces appear, each with one job: display
-  for headlines, a plain face for text, and a mono face only for labels,
-  commands or quotes.
+- software-face-jobs: At most two font families appear; a mono face for
+  labels, commands or quotes is one of the two, never a third.
 - software-accent-not-text: A bright accent that fails 4.5:1 on its ground
   fills shapes and art but never sets small text; text on any accent fill and
   grey text on white also reach 4.5:1.

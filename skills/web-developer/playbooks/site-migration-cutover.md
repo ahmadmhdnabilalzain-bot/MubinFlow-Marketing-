@@ -112,13 +112,14 @@ every link must work as a plain link with the rules off. [judgment]
 
 ## Monitoring for 14 days
 
-Daily for 14 days: Search Console coverage and sitemap counts, logs
-for 404 and 5xx, ranking sample of 20 terms, leads against the
-baseline for the same weekdays. Trigger: organic down over 20 % for 3
-days: investigate redirects, canonicals, speed and indexing first,
-tell the performance-lead, and decide on rollback with the
-operations-manager. Done when day 14 is written and the old redirects
-are kept for at least 12 months. [S209]
+On a client's site their own people run this; we hold no access and
+answer in the chat (4qt, 4rz). Daily for 14 days: Search Console
+coverage and sitemap counts, logs for 404 and 5xx, ranking sample of 20
+terms, leads against the baseline for the same weekdays. Trigger:
+organic down over 20 % for 3 days: investigate redirects, canonicals,
+speed and indexing first, tell the performance-lead, and decide on
+rollback with the operations-manager. Done when day 14 is written and
+the old redirects are kept for at least 12 months. [S209]
 
 ## Failure modes
 

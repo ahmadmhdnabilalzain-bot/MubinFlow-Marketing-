@@ -1926,9 +1926,9 @@
   ]},
   {"file":
    "first-90-days.md",
-   "hash":"a7c56db516",
+   "hash":"7ff4d8d4d5",
    "tags":[
-   "pages","first","days","done","links","change","client","hours"
+   "pages","first","client","days","done","links","change","hours"
   ],"sections":[
    [1,1,"Playbook: first 90 days on a new client"],
    [14,2,"Days 1 to 14: access, baseline, safety"],
@@ -1936,13 +1936,13 @@
    [50,2,"Days 46 to 90: content, links, proof"],
    [62,2,"What to tell the client about timing"],
    [71,2,"Settings that set the pace, read 2026-12-14"],
-   [89,2,"Advanced methods"],
-   [106,2,"Choosing"],
-   [120,2,"Decision points"],
-   [130,2,"Failure modes"],
-   [139,2,"Effort"],
-   [144,2,"Hour-budget plans by size of order"],
-   [172,2,"Triage: from 140 issues to 5"]
+   [90,2,"Advanced methods"],
+   [107,2,"Choosing"],
+   [121,2,"Decision points"],
+   [131,2,"Failure modes"],
+   [140,2,"Effort"],
+   [145,2,"Hour-budget plans by size of order"],
+   [173,2,"Triage: from 140 issues to 5"]
   ]},
   {"file":
    "governance-and-training.md",
@@ -2204,7 +2204,7 @@
   ]},
   {"file":
    "on-page-change-set.md",
-   "hash":"d3d6f6ce5f",
+   "hash":"a655ff809b",
    "tags":[
    "page","change","links","title","brief","text","template","titles"
   ],"sections":[
@@ -2222,24 +2222,24 @@
   ]},
   {"file":
    "penalty-security-recovery.md",
-   "hash":"2054e7e319",
+   "hash":"7c3754a7d5",
    "tags":[
    "links","request","pages","report","site","manual","review","action"
   ],"sections":[
    [1,1,"Playbook: manual actions, hacks, spam attacks and recov…"],
-   [13,2,"What a senior does first"],
-   [29,2,"Manual action: steps"],
-   [67,2,"Hacked site: steps"],
-   [93,2,"Negative SEO and spam attacks"],
-   [111,2,"Decision points"],
-   [122,2,"UAE notes"],
-   [132,2,"Quality gate"],
-   [139,2,"Settings read from Google, 2026-12-14"],
-   [161,2,"Advanced methods"],
-   [178,2,"Choosing"],
-   [192,2,"Failure modes"],
-   [201,2,"Worked example: Daleel Home Care (fictional)"],
-   [213,2,"Effort"]
+   [14,2,"What a senior does first"],
+   [30,2,"Manual action: steps"],
+   [68,2,"Hacked site: steps"],
+   [94,2,"Negative SEO and spam attacks"],
+   [112,2,"Decision points"],
+   [123,2,"UAE notes"],
+   [133,2,"Quality gate"],
+   [140,2,"Settings read from Google, 2026-12-14"],
+   [162,2,"Advanced methods"],
+   [179,2,"Choosing"],
+   [193,2,"Failure modes"],
+   [202,2,"Worked example: Daleel Home Care (fictional)"],
+   [214,2,"Effort"]
   ]},
   {"file":
    "read-site-audit.md",

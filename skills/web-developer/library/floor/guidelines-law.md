@@ -5,7 +5,7 @@ Verified: 2026-12-17
 Made by the floor-guidelines step from the floor study files, never by hand.
 Written by claude-sonnet-5-5, checked by claude-opus-5-5 after 4 round(s) back.
 A changed study file makes this stale: rerun the step. Study hash:
-c15b0647d38e6f72470f40d60118cdfa9852a6a0b55985b0ef3a84a4c525809d
+fe174168860865a0eaee81e9d687e2597ca810fea1922d8d5bb002686b9f7a6f
 
 ## Sector: law
 
@@ -41,9 +41,9 @@ c15b0647d38e6f72470f40d60118cdfa9852a6a0b55985b0ef3a84a4c525809d
   desktop header, so the firm can be called without scrolling.
   Gate: page-capture. Sites: podhurst.com, alhlaw.com.
 
-- **law-decline-popup** (interaction): Any intake pop-up or video widget has a
-  visible close and a plain no-thanks link, and it never covers the headline on
-  the phone.
+- **law-decline-popup** (interaction): No pop-up, chat window or banner over the
+  first screen; a consent box may, if small, even-handed and clear of the
+  headline and the main action.
   Gate: page-capture. Sites: alhlaw.com.
 
 - **law-slider-pause-reduced** (motion): Every slider or founder video has a

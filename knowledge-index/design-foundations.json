@@ -510,17 +510,17 @@
   ]},
   {"file":
    "grids-and-widths.md",
-   "hash":"01227cc11b",
+   "hash":"0598eb5690",
    "tags":[
-   "columns","grids","card","widths","page","judgment","text","media"
+   "columns","card","grids","widths","page","judgment","text","media"
   ],"sections":[
    [1,1,"Grids, columns and content widths"],
    [12,2,"Columns"],
    [34,2,"Widths"],
    [48,2,"Card grids"],
-   [67,2,"Ratios"],
-   [74,2,"Right to left"],
-   [81,2,"Choosing"]
+   [70,2,"Ratios"],
+   [77,2,"Right to left"],
+   [84,2,"Choosing"]
   ]},
   {"file":
    "rtl-mirroring.md",
