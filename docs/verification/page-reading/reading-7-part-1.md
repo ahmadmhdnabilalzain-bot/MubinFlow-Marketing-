@@ -37,3 +37,8 @@ Left open:
   is code drawing an object needs a ruling.
 - The film scope playbook still prices rows at a client's own rates,
   as its test requires.
+- The proposal template keeps agent ids as our own record, because the
+  pack validator requires them; the worked proposal carries none.
+
+The lead's note: a pending owner decision on the size of the pool may
+make the open items moot.

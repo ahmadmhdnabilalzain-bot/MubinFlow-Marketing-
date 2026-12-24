@@ -824,19 +824,19 @@
  "segments": {
   "website/studies": {
    "files": 2826,
-   "bytes": 15677055
+   "bytes": 15676996
   },
   "logo-and-identity/studies": {
    "files": 2247,
-   "bytes": 11200172
+   "bytes": 11200113
   },
   "social-content/studies": {
    "files": 2516,
-   "bytes": 12886325
+   "bytes": 12886266
   },
   "social-campaigns/studies": {
    "files": 2685,
-   "bytes": 13848776
+   "bytes": 13848717
   },
   "website/craft": {
    "files": 1722,
@@ -864,7 +864,7 @@
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 431490
+   "bytes": 431635
   },
   "logo-and-identity/order-steps": {
    "files": 34,
@@ -892,11 +892,11 @@
   },
   "ugc-photo-video/studies": {
    "files": 966,
-   "bytes": 5434281
+   "bytes": 5434222
   },
   "seo-geo/studies": {
    "files": 814,
-   "bytes": 4492330
+   "bytes": 4492271
   },
   "social-content/rules": {
    "files": 34,
@@ -29777,9 +29777,9 @@
      "proposal-tharwa-advisory.md": [
       "Proposal (`proposal`)",
       "the client folder",
-      "611a879e44364f9b",
+      "474e7bff6e89051f",
       "studies",
-      5788
+      5729
      ],
      "scorecard-example.md": [
       "Agency scorecard (`agency-scorecard`)",
@@ -30379,9 +30379,9 @@
      "proposal.md": [
       "Template: proposal",
       "Artifact `proposal`, the costed one that goes t...",
-      "f2805df155cd5057",
+      "9d052298f5c4e597",
       "order-steps",
-      5216
+      5361
      ]
     },
     "tools.md": [

@@ -691,3 +691,10 @@ Line numbers are those of the text as read.
   copy named how work was made (ruling).
 - skills/managing-director/templates/proposal.md the client's copy named how
   work was made (ruling).
+
+## Page reading, part 1 sweep
+
+- skills/managing-director/examples/proposal-tharwa-advisory.md the client's
+  proposal carried agent ids (4bn).
+- skills/managing-director/templates/proposal.md nothing kept agent ids out of
+  the client's copy.

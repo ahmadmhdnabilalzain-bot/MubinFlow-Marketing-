@@ -13,6 +13,9 @@ The Costing Analyst's cost sheet is attached for the file and kept
 internal, never in this document; the client sees kinds and counts of
 pieces only ([pricing playbook](../playbooks/pricing-and-packaging.md)).
 
+The agent ids in this shape are our own record. The client's copy carries
+no agent id, file path or tool name anywhere (4bn): write job titles.
+
 ```
 # Proposal (`proposal`)
 

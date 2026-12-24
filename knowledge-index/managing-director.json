@@ -421,23 +421,24 @@
   ]},
   {"file":
    "proposal-tharwa-advisory.md",
-   "hash":"3d0c101791",
+   "hash":"37f66579cd",
    "tags":[
-   "month","client","leads","linkedin","work","emailed","managing","cost"
+   "month","lead","client","linkedin","work","managing","account",
+   "emailed"
   ],"sections":[
    [1,1,"Proposal (proposal)"],
    [16,2,"Situation"],
    [36,2,"Approach"],
    [48,2,"Scope of work"],
-   [65,2,"Assumptions"],
-   [72,2,"Exclusions"],
-   [77,2,"Timeline"],
-   [85,2,"Fees and billing"],
-   [93,2,"Change control"],
-   [98,2,"Governance and smart-tool use"],
-   [108,2,"Terms"],
-   [118,2,"Open items"],
-   [124,2,"Hand-off"]
+   [64,2,"Assumptions"],
+   [71,2,"Exclusions"],
+   [76,2,"Timeline"],
+   [84,2,"Fees and billing"],
+   [92,2,"Change control"],
+   [97,2,"Governance and smart-tool use"],
+   [107,2,"Terms"],
+   [117,2,"Open items"],
+   [123,2,"Hand-off"]
   ]},
   {"file":
    "scorecard-example.md",
@@ -1661,10 +1662,10 @@
   ]},
   {"file":
    "proposal.md",
-   "hash":"26b409c549",
+   "hash":"a221d11227",
    "tags":[
-   "client","date","yyyy-mm-dd","never","proposal","work","client's",
-   "costed"
+   "client","date","yyyy-mm-dd","never","client's","proposal","work",
+   "agent"
   ],"sections":[
    [1,1,"Template: proposal"]
   ]}

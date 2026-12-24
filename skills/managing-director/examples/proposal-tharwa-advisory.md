@@ -5,13 +5,13 @@
 
 - Client: Tharwa Advisory (fictional fixture client), Dubai free zone
 - Version: v1, 2026-11-18
-- Author: `managing-director`
+- Author: our managing director
 - Status: released
 - Built from: intake notes from Hessa and Arjun
 - Client approval: Hessa, managing partner, 2026-11-27, signed copy in
   the client folder
-- Sign-off: `account-manager`, 2026-11-18
-- Release: `managing-director`, 2026-11-18, level 1
+- Sign-off: our account lead, 2026-11-18
+- Release: our managing director, 2026-11-18, level 1
 
 ## Situation
 Goal: 25 qualified leads a month (a company with turnover of at least
@@ -58,9 +58,8 @@ Set-up in weeks 1 to 3, inside the service fee: tracking plan, lead
 definition, landing page.
 Service levels: reply in 1 business day; report on the fifth working
 day of each month.
-Languages: asked on the order; English chosen. Arabic is checked by the
-gulf-reader's attested-usage check
-(`../../gulf-reader/frameworks/attested-usage.md`).
+Languages: asked on the order; English chosen. Arabic is checked
+for natural Gulf usage before you see it.
 
 ## Assumptions
 Access and assets: LinkedIn, CRM and website access within five working
@@ -118,11 +117,11 @@ Governing law: the law of the UAE.
 ## Open items
 | Item | Owner | Due |
 |---|---|---|
-| Case notes need written client consent | `account-manager` | 2027-01-30 |
-| Search test: decide on month-3 lead cost | `performance-lead` | 2027-03-18 |
+| Case notes need written client consent | our account lead | 2027-01-30 |
+| Search test: decide on month-3 lead cost | our performance lead | 2027-03-18 |
 
 ## Hand-off
 | To | What they do next | By |
 |---|---|---|
-| `account-manager` and `client-onboarding` | start onboarding | 2026-11-28 |
-| `operations-manager` | confirm resources from scope and fee | 2026-11-30 |
+| our account lead and onboarding | start onboarding | 2026-11-28 |
+| our operations lead | confirm resources from scope and fee | 2026-11-30 |
