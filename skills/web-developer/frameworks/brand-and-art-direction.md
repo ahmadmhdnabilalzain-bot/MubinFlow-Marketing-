@@ -34,8 +34,9 @@ modes, 141.
    dark mode if the client wants it. [S10] A failing colour gets an
    accessible variant from the `graphic-designer`, never a quiet
    change by the web-developer.
-3. **Choose type for both scripts.** One family that has Latin and
-   Arabic, or a matched pair; at most two families and up to three
+3. **Choose type for both scripts.** With no brand or concept font,
+   use Inter (Inter Display from 20 px) and IBM Plex Sans Arabic; a
+   client brand font is kept (4lu). At most two families and up to three
    weights, to hold font weight under the 150 KB WOFF2 cap (the
    performance budget). [judgment] See
    [media and fonts](media-and-fonts.md).
@@ -126,13 +127,13 @@ category. An agent runs it, with no one asked:
    in the material sheet. Fail when the three lines could be swapped.
 
 A pass by the agent shows distinctness on the page only. Whether real
-buyers recognise the brand is UNVERIFIED; the creative-director's
-pre-testing framework is the route if the client pays for it. [judgment]
+buyers recognise the brand is UNVERIFIED: we recruit no one; a customer
+sample is the client's own step. [judgment]
 
 ## How this agent gets the result
 
-- Figma, Illustrator: the agency or client designer; the agent briefs
-  and reviews from exported screens.
+- Figma, Illustrator: the client's designer or the `graphic-designer`;
+  the agent briefs and reviews from exported screens.
 - It looks at a live page with `site_look` and reads the fonts and
   colours actually used.
 - It never produces logos or brand files itself: only the
@@ -152,7 +153,7 @@ Guidelines give navy and gold. Gold on white is 2.1:1, so gold is kept
 for rules and large display type on navy and a darker bronze is
 requested for small text. Type: one Latin and Arabic family, two
 weights per script, about 110 KB. The icon brief lists nine services,
-24 px grid, 1.5 px stroke, mirrored arrows only. The page story:
+24 px grid, 1.25 px stroke, mirrored arrows only. The page story:
 promise, three proofs, one offer, one action.
 
 ## Choosing

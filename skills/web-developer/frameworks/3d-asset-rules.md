@@ -37,11 +37,13 @@ Verified: 2026-12-14
    every state (turn, colour, section). Instance repeated parts;
    swap materials, never load a second file for a colour. Clone with
    shared geometry.
-7. **Budgets for a hero scene on a mid phone** [judgment, measured in
-   the build]: model 1.5 MB or less after compression; textures 4 MB
-   or less on the wire; 100,000 triangles or fewer on screen; 30 draw
-   calls or fewer; one environment of 256 KB to 1 MB or a procedural
-   light; GPU memory about 150 MB or less.
+7. **Starting points for one mid-phone hero object** [judgment,
+   measured in the build]: model 1.5 MB after compression; textures
+   4 MB on the wire; 100,000 triangles on screen; 30 draw calls; one
+   environment of 256 KB to 1 MB or a procedural light; GPU memory about
+   150 MB. There is no fixed ceiling on a scene: the concept writes a
+   budget per scene, it is measured, and the model loads after the first
+   words, with a poster.
 8. **Dispose on leave.** Geometry, materials and textures are
    disposed when the scene unmounts; a scene that grows on each visit
    is killed by the browser.

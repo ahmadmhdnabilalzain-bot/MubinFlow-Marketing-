@@ -56,11 +56,10 @@ up 96% of detected errors. [S11] Fix them first.
 6. **Keyboard**: tab through the whole page. Focus visible, logical
    order, no trap, and focused items not hidden under a sticky header
    or cookie banner (2.4.11). [S10]
-7. **Target size**: every pointer target is 44 by 44 CSS px at least,
-   with 8 px between neighbours [judgment]. The WCAG 2.2 AA floor
-   (2.5.8) is 24 by 24 CSS px, or spaced so a 24 px circle on each
-   does not meet another [S10]; our sites build to the higher house
-   size everywhere, phone and desktop.
+7. **Target size**: main actions and primary controls are 44 by 44
+   CSS px at least, with 8 px between neighbours [judgment]; no target
+   is under 24 by 24, the WCAG 2.2 AA floor (2.5.8), or spaced so a
+   24 px circle on each does not meet another [S10].
 8. **Forms**: errors named in text next to the field and linked with
    `aria-describedby`; do not make people retype data already given
    (3.3.7). [S10]
@@ -133,8 +132,9 @@ the set targets WCAG 2.2 AA and proves nothing by itself.
   mouse. Catches traps, bad order, lost or hidden focus, and custom
   controls that ignore keys. [S10]
 - **Screen reader**: names, roles, states announced, reading order,
-  mixed Arabic and Latin. The agent cannot run one: write the script
-  and mark it UNVERIFIED until a person runs it.
+  mixed Arabic and Latin. The agent cannot run one and no person is
+  asked to: write the script and mark it UNVERIFIED with the residual
+  risk.
 - **Zoom and text resize**: 200% text size and 320 px reflow (the same
   as 1280 px at 400% zoom), then the text-spacing values. Catches
   clipped text, fixed-height boxes, controls pushed off screen. [S45610][S45611]
@@ -175,10 +175,9 @@ Checked: valid HTML5 (`type="tel"`, `autocomplete` token `tel`).
   problems.
 - **Checker plus keyboard walk**: every build and every launch. The
   default for a client page; cheap and finds focus and order errors.
-- **Add a screen-reader pass** by a person or a service when the
-  page has a form that takes payment or a booking, a 3D control or a
-  custom widget. Not needed for a static text page. State plainly
-  when none was run.
+- **Screen-reader risk**: a page with payment, booking, a 3D control or
+  a custom widget lists it as residual risk in the `qa-report`, with the
+  script. No screen-reader pass is run or claimed.
 - **Overlay widget**: not an option for conformance; fix the markup.
 - Decide by risk: the more a visitor must do on the page, the more
   manual passes it needs. [judgment]

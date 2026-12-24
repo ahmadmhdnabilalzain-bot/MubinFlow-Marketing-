@@ -33,11 +33,10 @@ Verified: 2026-12-14
 
 ## Motion tools
 
-Scroll choreography is GSAP ScrollTrigger or an open equal. The
-default is the open stack (Motion, Theatre.js, CSS
+Scroll choreography uses the open stack only (Motion, Theatre.js, CSS
 scroll-driven animation; [open motion stack](open-motion-stack.md),
-[GSAP map](gsap-to-open-map.md)). GSAP only where the client holds
-the licence. Either way one animation library per page.
+[GSAP map](gsap-to-open-map.md)). No GSAP on any site we build. One
+animation library per page.
 
 ## Performance is a gate, not an excuse
 

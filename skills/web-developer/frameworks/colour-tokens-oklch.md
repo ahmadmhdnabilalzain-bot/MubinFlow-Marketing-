@@ -46,8 +46,9 @@ the token file for old tools. [judgment]
    colour, materials, lights): read the CSS custom properties at
    mount and update them when the theme changes. A scene that ignores
    the theme looks pasted on. [judgment]
-8. **Show the set to the client** as one picture: ramps, both themes,
-   a sample page. Ask for one approval before the build starts.
+8. **Show the set on the concept sheet** as one picture: ramps, both
+   themes, a sample page. The client's pick approves it; no second
+   approval holds the build (4yc).
 
 ## Derive steps in CSS, not by hand
 
