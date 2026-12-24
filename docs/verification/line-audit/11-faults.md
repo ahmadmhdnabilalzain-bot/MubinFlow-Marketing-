@@ -267,3 +267,9 @@ not edited. Faults to mend at source:
 - Same file MD09: "who is in the room", presenting in person. Now written
   updates, no meeting or call; Arabic formal. Packs:
   `rooms-and-representation.md`, `coaching-and-storytelling.md`.
+- docs/standards/skill-matrix-marketing-analyst.md: linked
+  `docs/assessment/audit-49/growth.md`, not there. Removed.
+- Same file: no report cadence, and M20 list and deliverability work with no
+  word that no campaign is sold. Added a head note. Why: 4wz, 4uf.
+- Same file M13: "shows the client every day". Now the live ads dashboard.
+- Same file M16: "the country's own" weekend. Now the UAE's. Why: 4fq.
