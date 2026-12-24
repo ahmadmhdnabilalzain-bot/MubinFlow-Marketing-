@@ -41,6 +41,12 @@ async function groundOf(file) {
   return { ground: `rgb(${r},${g},${b})`, ink: light ? '#000' : '#fff' };
 }
 
+/** A still's size, which every image of a page states. */
+async function sizeOf(file) {
+  const { width, height } = await sharp(file).metadata();
+  return { w: width, h: height };
+}
+
 /** Copies the media into out/assets; { pages, items, files }. */
 export async function prepareMedia(out, media) {
   if (!media) return null;
@@ -56,7 +62,7 @@ export async function prepareMedia(out, media) {
   const { films, frames, scene } = media;
   if (films) items.push({ kind: 'film', desk: take(films.desk),
     phone: take(films.phone), still: take(films.still),
-    ...await groundOf(films.still) });
+    ...await sizeOf(films.still), ...await groundOf(films.still) });
   if (frames) {
     const folder = take(frames);
     for (const f of fs.readdirSync(frames, { recursive: true })) {
@@ -66,6 +72,7 @@ export async function prepareMedia(out, media) {
     }
     items.push({ kind: 'frames', folder,
       still: take(path.join(frames, 'still/desk-0.webp'), STILL_NAME),
+      ...await sizeOf(path.join(frames, 'still/desk-0.webp')),
       ...await groundOf(path.join(frames, 'still/desk-0.webp')) });
   }
   if (scene) items.push({ kind: 'scene', url: take(scene) });
@@ -79,15 +86,17 @@ const film = (m, alt) => mount('site-film', { desk: m.desk, phone: m.phone,
   + `<source data-src="/${m.desk}" type="video/mp4">\n${esc(alt)}</video>`,
 'mf-media-host');
 
+const picture = (s, alt) => `<img loading="lazy" src="/${s.src}" `
+  + `width="${s.w}" height="${s.h}" alt="${esc(alt)}">`;
+
 const HOSTS = {
   film,
   frames: (m, alt) => mount('scroll-film', { folder: m.folder, alt },
-    `<img loading="lazy" src="/${m.still}" alt="${esc(alt)}">`,
-    'mf-media-host'),
+    picture({ ...m, src: m.still }, alt), 'mf-media-host'),
   // the still stands until the model has loaded, and for less motion
   scene: (m, alt, poster) => mount('ktx2-model', { url: m.url },
-    `<img loading="lazy" src="/${poster}" alt="${esc(alt)}">`,
-    'mf-media-host').replace('"ktx2-model"', '"ktx2-model" data-mf-near'),
+    picture(poster, alt), 'mf-media-host')
+    .replace('"ktx2-model"', '"ktx2-model" data-mf-near'),
 };
 
 /** The body's outer sections, each as [start, end]. */
@@ -117,8 +126,9 @@ export function withMedia(body, page, ctx) {
   const rank = (a, b) => weight(body.slice(...a)) - weight(body.slice(...b));
   const open = [...all.slice(1).filter(free).sort(rank),
     ...all.slice(0, 1).filter(free)];
-  const poster = media.items.find((m) => m.still)?.still
-    ?? Object.values(ctx.screens)[0]?.src;
+  const own = media.items.find((m) => m.still);
+  const poster = own ? { ...own, src: own.still }
+    : Object.values(ctx.screens)[0];
   const placed = media.items.slice(0, open.length).map((m, i) => ({
     at: open[i], m })).sort((a, b) => b.at[0] - a.at[0]);
   return placed.reduce((text, { at: [a, b], m }) => `${text.slice(0, a)}<div `

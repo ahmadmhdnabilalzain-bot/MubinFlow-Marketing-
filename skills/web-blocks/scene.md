@@ -46,30 +46,10 @@ Props (JSON):
 
 ## env-scene
 
-A real-time three.js world behind text, lit by a chosen rig and
-finish.
-
-**Package:** `@payroll/marketing-env-scenes`, `envRenderer` (mount)
-**Needs:** none
-**Budget:** 9000 bytes gzip, 16 ms a frame
-**Reduced motion:** The first view, no camera travel.
-**Right to left:** yes; The camera's sideways travel mirrors.
-**No-script fallback:** An SVG still of the same world
-(stillFallbackSvg).
-
-Props (JSON):
-
-- `family` (string, default `sky`): Which world. values: sky, coast,
-  dunes, terrain
-- `time` (string, default `noon`): Time of day. values: dawn, noon, dusk,
-  night
-- `accent` (string, default `#2b3fff`): Brand colour the scene picks up
-- `rig` (string, default `daylight`): How the world is lit; a rig other
-  than daylight replaces the time's light. values: daylight, golden,
-  overcast, softbox, moonlit, lamplit
-- `finish` (string, default `satin`): Surface of the pieces in the world.
-  values: matte, satin, gloss, chrome, frosted, brushed
-- `seed` (number, default `1`): Same seed, same world. values: 0 to 99999
+**Not on client pages:** it draws a whole world in code; objects are
+never drawn in code: ask the picture seat for a generated picture or
+film, or use the client's own picture or a supplied 3D model.
+Withdrawn.
 
 ## explode-product
 
@@ -100,24 +80,10 @@ Props (JSON):
 
 ## fluid-ink
 
-A stable-fluids field the pointer stirs, shown as ink.
-
-**Package:** `@payroll/marketing-site-runtime`, `mountFluid` (mount)
-**Needs:** none
-**Budget:** 8000 bytes gzip, 16 ms a frame
-**Reduced motion:** One still frame of the ink.
-**Right to left:** yes; No text; the pointer works either way.
-**No-script fallback:** A CSS gradient in the section; shader gradient
-if no half float target.
-
-Props (JSON):
-
-- `sim` (integer, default `192`): Simulation grid side. values: 16 to 192
-- `dye` (integer, default `768`): Dye grid side. values: 16 to 768
-- `ink` (string, default `#7a5cff`): Ink colour
-- `base` (string, default `#0b1020`): Section background
-- `force` (number, default `1`): How hard the pointer pushes. values: 0 to
-  4
+**Not on client pages:** it draws flowing liquid in a shader; objects
+are never drawn in code: ask the picture seat for a generated picture
+or film, or use the client's own picture or a supplied 3D model.
+Withdrawn.
 
 ## fx-piece
 

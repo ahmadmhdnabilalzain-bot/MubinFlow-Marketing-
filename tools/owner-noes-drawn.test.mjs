@@ -11,6 +11,7 @@ import { codeFaults } from './lib/code-look.mjs';
 import { shaderFaults } from './lib/shader-look.mjs';
 import { premake } from './lib/pre-make.mjs';
 import { drawnFaults } from './lib/drawn-objects.mjs';
+import { builtDepthProblems } from './lib/sector-bar-depth.mjs';
 
 const CUP = '<svg viewBox="0 0 9 9"><circle cx="4" cy="4" r="4"/></svg>';
 const tmp = () => fs.mkdtempSync(path.join(os.tmpdir(), 'nodraw-'));
@@ -104,6 +105,49 @@ test('no drawn-blog: SVG written into a post stays words', async () => {
     author: 'a', at: '2026-12-24T00:00:00Z', paragraphs: [CUP] });
   assert.doesNotMatch(html, /<svg|<circle/);
   answered('blog post', 'the markup is shown as words, nothing drawn');
+});
+
+// the owner's "objects or anything else is a no": liquids, scenes, symbols
+const tries = async (road, list) => {
+  for (const [id, props] of list) {
+    const r = await assemble(page(`<div data-mf-block="${id}" `
+      + `data-mf-props='${JSON.stringify(props)}'><p>x</p></div>`),
+    { dir: tmp(), files: [] });
+    assert.equal(r.ok, false, `${id} let through`);
+    refused(road, r.faults);
+  }
+};
+
+test('no drawn-liquid: liquid and smoke from shaders and cursors',
+  () => tries('liquid', [['bg-liquid', {}], ['fluid-ink', {}],
+    ['shader-water', {}], ['shader-extra', { shader: 'melt-metaballs' }],
+    ['shader-light', { shader: 'ember-plume' }],
+    ['cursor-piece', { cursor: 'fluid-smoke' }]]));
+
+test('no drawn-scene: a world, a sky or a solid drawn in code',
+  () => tries('scene', [['env-scene', { family: 'dunes' }],
+    ['shader-sky', {}], ['shader-solid', {}],
+    ['shader-waves', { shader: 'dune-bands' }]]));
+
+test('no drawn-symbol: particles forming a shape', () => tries('symbol',
+  [['particle-form', { path: 'M0 0L9 9' }]]));
+
+test('no drawn-effect-alone: ripples over no real picture',
+  () => tries('effect', [['shader-ripples', { shader: 'pond-rings' }]]));
+
+test('no drawn-field-as-depth: a colour field is not live 3D', () => {
+  const dir = tmp();
+  fs.mkdirSync(path.join(dir, 'build'));
+  fs.writeFileSync(path.join(dir, 'build', 'a.js'),
+    "c.getContext('webgl2');");
+  fs.writeFileSync(path.join(dir, 'concept.json'), JSON.stringify({ body: {
+    landingConcepts: [{ id: 'c1', status: 'approved', depth: 'live-3d' }] } }));
+  const file = path.join(dir, 'order.json');
+  const order = { records: [{ artifact: 'website-concept',
+    files: [path.join(dir, 'concept.json')] },
+  { artifact: 'website-build', buildDir: 'build', finished: 'a' }] };
+  fs.writeFileSync(file, JSON.stringify(order));
+  refused('depth', builtDepthProblems(order, file));
 });
 
 // layout, type, real charts, icons and a logo's own file are no pictures
