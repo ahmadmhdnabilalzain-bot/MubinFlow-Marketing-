@@ -4,17 +4,17 @@ skills/client-onboarding/playbooks/kickoff-meeting.md	141	cbea1e1f0f40	974bf36e7
 skills/client-onboarding/playbooks/lead-a-non-marketer.md	57	e81cffe425f5	-	0	Recommend answers for clients who do not know marketing
 skills/client-onboarding/playbooks/platform-setup-and-audit.md	135	20099c00459f	fccf4dd51167	1	Set up platform assets and audit tracking before spend
 skills/client-onboarding/playbooks/project-setup.md	125	b77a6e824cfa	-	0	Create workspace, approval rules, dated timeline for the order
-skills/client-onboarding/playbooks/regulated-launch-path.md	161	1c3d64bb1291	a34d428e5820	1	Plan a permit-gated launch backward from the public date
+skills/client-onboarding/playbooks/regulated-launch-path.md	160	1c3d64bb1291	a34d428e5820	1	Plan a permit-gated launch backward from the public date
 skills/client-onboarding/playbooks/remove-a-former-agency.md	88	757887978070	-	0	Remove a dismissed agency's access after exports and admin proof
 skills/client-onboarding/playbooks/takeover-baseline.md	127	5658b6b631e3	-	0	Test a former agency's ROAS claim against shop ceilings
 skills/client-onboarding/playbooks/triage-qualify-enquiry.md	109	76446137abca	-	0	Qualify, redirect or decline an intake with evidence
 skills/client-onboarding/playbooks/welcome-and-setup.md	139	717a2cb405f3	-	0	Welcome the client and guide the set-up screens
-skills/client-onboarding/playbooks/write-client-brief.md	146	54fb9f7abc3c	cc839eabd00c	1	Write a labelled client brief from intake and site
+skills/client-onboarding/playbooks/write-client-brief.md	145	54fb9f7abc3c	cc839eabd00c	1	Write a labelled client brief from intake and site
 skills/client-onboarding/sources.md	974	c95adde35326	-	0	Lists sources with dates and what each one supports
 skills/client-onboarding/templates/access-checklist.md	80	57cc85df68f0	-	0	Records each access grant, owner and status, no passwords
 skills/client-onboarding/templates/client-brief.md	191	98d27e339c79	d972d9cb3ddd	2	Shapes the signed client brief every agent reads
 skills/client-onboarding/templates/onboarding-pack.md	85	87ce50dc1e2c	-	0	Shapes welcome, walk-through, setup, timeline for the client
-skills/client-onboarding/tools.md	91	0a9df5f9e772	9c968386513d	1	Says how onboarding uses forms, drives, dashboards, messaging
+skills/client-onboarding/tools.md	92	0a9df5f9e772	9c968386513d	1	Says how onboarding uses forms, drives, dashboards, messaging
 skills/client-onboarding/uae.md	194	7b79268ab3a4	95194bed3fac	1	Gives UAE intake rules: licence, language, permits, money
 skills/colourist/checklists/pre-handoff.md	57	3bc5746e94b5	-	0	Makes the colourist check file, tags and records before hand-off.
 skills/colourist/checklists/review-check.md	33	b0e32fb71bde	-	0	Makes a reviewer pass or fail a grade on listed evidence.
@@ -79,7 +79,7 @@ skills/colourist/playbooks/build-a-look.md	125	12c037af7b49	-	0	Builds a look as
 skills/colourist/playbooks/calibration-and-viewing.md	147	369cec87443f	ce863d64e331	1	Replaces viewing with measured screen checks.
 skills/colourist/playbooks/client-review-session.md	148	6d1bf6620ae9	6500d339966e	2	Runs the client's look review and records approval in app.
 skills/colourist/playbooks/deliver-for-platforms.md	96	0fa9c0b49112	-	0	Checks levels and tags before platform exports.
-skills/colourist/playbooks/deliver-hdr-or-not.md	147	22fae9726a3d	5fda58d131bd	2	Decides SDR only or HDR master with evidence.
+skills/colourist/playbooks/deliver-hdr-or-not.md	146	22fae9726a3d	5fda58d131bd	2	Decides SDR only or HDR master with evidence.
 skills/colourist/playbooks/grade-a-film.md	103	5d21881390aa	-	0	Orders the full grade of a signed rough cut.
 skills/colourist/playbooks/grade-generated-footage.md	107	6f08cd0dabcc	-	0	Grades or refuses model-made footage.
 skills/colourist/playbooks/grade-to-the-real-place.md	95	6dccf186a998	-	0	Grades to the real place, hour and person.
@@ -94,14 +94,14 @@ skills/colourist/playbooks/skin-and-dress.md	190	86da681e626a	-	0	Keeps skin and
 skills/colourist/playbooks/variants-and-same-day.md	210	4b6fe33bd1be	fb449337876f	1	Carries one grade across ratios and fast jobs.
 skills/colourist/playbooks/version-and-hand-off.md	87	a8b7f0208e8a	-	0	Versions grade files and hands them on.
 skills/colourist/sources.md	993	147226bf7021	f91a7da9a4c3	1	Lists the sources behind the colourist figures.
-skills/colourist/templates/grade-pass.md	86	59dbefa4cea0	a80037e76556	1	Gives the grade-pass form every film fills.
+skills/colourist/templates/grade-pass.md	84	59dbefa4cea0	a80037e76556	1	Gives the grade-pass form every film fills.
 skills/colourist/tools.md	110	e953fa740a51	a7267519b2a0	2	Says which grading engines and probes exist here.
 skills/colourist/uae.md	79	4735fb1e6d93	f4f0bc790c49	1	Adds UAE light, dress, season and screen points.
 skills/community-manager/SKILL.md	250	f3355b3988fb	17115e4469c3	1	Routes every community task and sets reply limits.
 skills/community-manager/checklists/community-rules-review.md	33	09d153405e2d	98f3e688b1df	1	Gates the reply rules before sign-off.
 skills/community-manager/checklists/engagement-log-review.md	26	336815523119	-	0	Checks the weekly log before it goes.
 skills/community-manager/checklists/moderation-action.md	44	19d119fcc188	-	0	Stops a wrong hide, delete, block or report.
-skills/community-manager/checklists/reply-before-sending.md	43	73906b8ed48e	31e17e09ca7d	1	Gates every reply before it is sent.
+skills/community-manager/checklists/reply-before-sending.md	42	73906b8ed48e	31e17e09ca7d	1	Gates every reply before it is sent.
 skills/community-manager/examples/arabizi-refund-complaint.md	36	94fc10049817	-	0	Shows a refund complaint in Arabizi.
 skills/community-manager/examples/clinic-replies-sahra.md	38	a396d9f95a66	-	0	Shows private, class-first clinic replies.
 skills/community-manager/examples/community-rules-daleel.md	107	b42388d95e40	7e9e5709dc95	1	Shows released reply rules for home care.
@@ -112,8 +112,8 @@ skills/community-manager/examples/cover-budget-hibr.md	46	499d8d7d7097	d208b0976
 skills/community-manager/examples/cover-hours-nadra-optics.md	60	01f683fe2a99	229a4b5b3c47	1	Shows counting contact hours and the gap.
 skills/community-manager/examples/engagement-log-rimal.md	94	1491376667a1	f926b7c15800	2	Shows a shop's weekly engagement log.
 skills/community-manager/examples/engagement-log-sahaab.md	99	ba49a29b5a97	58d17242d8ac	2	Shows a clinic's weekly engagement log.
-skills/community-manager/examples/incident-run-sheet-rihla.md	78	b5ef31580911	7590ae3a8e6a	1	Shows a minute-by-minute coach incident.
-skills/community-manager/examples/religion-error-post-nahla.md	70	13ca4012fc2e	271dfa40e82b	1	Shows handling our own religious error.
+skills/community-manager/examples/incident-run-sheet-rihla.md	77	b5ef31580911	7590ae3a8e6a	1	Shows a minute-by-minute coach incident.
+skills/community-manager/examples/religion-error-post-nahla.md	69	13ca4012fc2e	271dfa40e82b	1	Shows handling our own religious error.
 skills/community-manager/examples/replies-worked-tharwa.md	104	a5ea3702f8c3	69b72f9e7ff0	1	Shows replies for an advisory firm.
 skills/community-manager/examples/review-strike-dental.md	39	a612e2fbf6bd	-	0	Shows striking the reviewer's account from a reply.
 skills/community-manager/examples/sample-hidden-comments-farha.md	33	9f5962e7461a	-	0	Shows reading a sample of hidden comments.
@@ -124,18 +124,18 @@ skills/community-manager/frameworks/clinic-review-replies.md	144	2de82623cb3e	6e
 skills/community-manager/frameworks/collab-and-live-comments.md	93	38d916465204	-	0	Says who can moderate collab and Live comments.
 skills/community-manager/frameworks/contact-hours-matrix-and-cover-gap.md	148	748c0d3980e2	4ca894426f3e	2	Counts client contact hours and the gap.
 skills/community-manager/frameworks/cover-budget-and-honest-figure.md	160	7c6261cae343	a74844782d75	1	Computes the honest share and splits cover.
-skills/community-manager/frameworks/escalation-speed.md	135	565442f8acd1	d908a01acbd0	1	Rates incidents and routes them by level.
+skills/community-manager/frameworks/escalation-speed.md	126	565442f8acd1	d908a01acbd0	1	Rates incidents and routes them by level.
 skills/community-manager/frameworks/holding-lines.md	165	60c9647c6628	-	0	Gives approved holding lines per platform.
 skills/community-manager/frameworks/holding-statement.md	96	d20e7f53100e	-	0	Drafts a four-sentence crisis statement.
 skills/community-manager/frameworks/idempotency-and-retries.md	66	6dfe53d8eee1	-	0	Prevents a reply being sent twice.
-skills/community-manager/frameworks/impersonators-and-fraud-accounts.md	82	92025ff5d7b1	c799b207ac05	1	Handles fake brand accounts asking for money.
+skills/community-manager/frameworks/impersonators-and-fraud-accounts.md	81	92025ff5d7b1	c799b207ac05	1	Handles fake brand accounts asking for money.
 skills/community-manager/frameworks/incident-conflicting-orders.md	113	37b68bff9182	-	0	Settles conflicting orders during an incident.
-skills/community-manager/frameworks/incident-run-sheet.md	180	ad27e7a5e8be	2feec5edcb40	2	Runs the first 90 minutes of an incident.
+skills/community-manager/frameworks/incident-run-sheet.md	179	ad27e7a5e8be	2feec5edcb40	2	Runs the first 90 minutes of an incident.
 skills/community-manager/frameworks/instagram-controls-and-spam-folder.md	82	0fd9b273bb80	-	0	States Instagram filter and spam controls.
-skills/community-manager/frameworks/intent-classes.md	235	09e875879fc8	9a0f99f83a31	1	Classes each inbound item before answering.
+skills/community-manager/frameworks/intent-classes.md	234	09e875879fc8	9a0f99f83a31	1	Classes each inbound item before answering.
 skills/community-manager/frameworks/matters-of-law.md	114	8b798112af87	85bbc08a7d9d	1	Refers legal matters, never judges them.
 skills/community-manager/frameworks/measuring-answers.md	105	f25ce8e718a2	-	0	Defines measures of answering and their reading.
 skills/community-manager/frameworks/messaging-outside-the-window.md	71	96263bf10dfa	8b2beac5e8cc	1	Lists what exists past the 24-hour window.
 skills/community-manager/frameworks/moderation-ladder.md	122	e3e052b42b2f	-	0	Orders hide, delete, block and report.
-skills/community-manager/frameworks/out-of-hours-and-night-cover.md	146	b3bad0e463a7	8fbe72be301b	1	Routes night matters to the client's people.
+skills/community-manager/frameworks/out-of-hours-and-night-cover.md	147	b3bad0e463a7	8fbe72be301b	1	Routes night matters to the client's people.
 skills/community-manager/frameworks/patient-enquiries-and-privacy.md	110	29c3ab7c409a	5717291273b7	1	Refuses to confirm anyone is a patient.
