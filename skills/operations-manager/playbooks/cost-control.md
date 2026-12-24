@@ -3,15 +3,15 @@
 **Trigger:** monthly close; a spend alert; a price change by a vendor
 or model provider; per-client margin below target; a new client.
 
-**Inputs:** run logs with token cost, tool inventory, freelancer
+**Inputs:** run logs with token cost, tool inventory, supplier
 invoices, time entries, packages per client.
 
 **Output:** a cost section in the `ops-review` and any decision note.
 
 ## Cost per client
 
-`cost = allocated tools + model spend + freelancers + staff hours x
-rate`. Allocate shared tools by active seats or by task count, and
+`cost = allocated tools + model spend + staff hours x rate`. Allocate shared
+tools by active seats or by task count, and
 say which. Margin = package minus cost. Done when each client has a
 line and the method is stated. Do not publish client figures outside
 the agency.
@@ -39,9 +39,7 @@ the agency.
 5. Subscriptions: seats unused in 60 days, duplicate tools, annual vs
    monthly, renewals (see
    [tool governance](tool-governance.md)).
-6. Freelancers: compare cost per accepted item with an agent or staff
-   (see [resource models](../frameworks/resource-models.md)).
-7. Report: total, per client, per category, trend, three actions
+6. Report: total, per client, per category, trend, three actions
    with expected saving and risk.
 
 Agency-level margin, realisation and the forecast:

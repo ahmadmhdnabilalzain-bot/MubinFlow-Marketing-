@@ -2,16 +2,6 @@
 
 Part 7 of 9.
 
-#### `channel-runs-paid`
-Row: client-report needs paid-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: paid-social, paid-search.
-
-#### `channel-runs-lifecycle`
-Row: client-report needs lifecycle-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: email-and-messaging.
-
 #### `agency-handles-replies`
 Row: account-plan needs engagement-log (draft).
 When: the agency handles the replies.
@@ -287,3 +277,11 @@ Service: always. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.
 Needs: measurement-plan.
+
+#### `performance-report`
+Service: always. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: paid-report (channel-runs-paid), social-report
+(channel-runs-organic-social), ranking-report (channel-runs-organic-search),
+lifecycle-report (channel-runs-lifecycle).

@@ -9706,7 +9706,7 @@
   },
   {
    "id": "evals/operations-manager/rubric-stretch.md",
-   "rules": 12,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "is at least 2.5. Level 3 lists what the best would ",
@@ -87189,9 +87189,9 @@
    "rules": 4,
    "kinds": "all",
    "words": [
-    "freelancer or an AI agent. Do not use it to decide a ",
-    "client's staffing. ⏎ - Do not give the constraint stage to ",
-    "an agent if its approver is the"
+    "Use to decide how a piece of work gets done. Do not use it ",
+    "to decide a ⏎ - Do not add runs to the constraint stage if ",
+    "the releaser is the real"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87534,7 +87534,7 @@
   },
   {
    "id": "skills/operations-manager/playbooks/capacity-planning.md",
-   "rules": 11,
+   "rules": 10,
    "kinds": "all",
    "words": [
     "measure only; they never set or discount a price. ⏎ ",
@@ -87836,13 +87836,12 @@
    ]
   },
   {
-   "id": "skills/operations-manager/playbooks/vendors-freelancers.md",
-   "rules": 3,
+   "id": "skills/operations-manager/playbooks/vendors.md",
+   "rules": 2,
    "kinds": "all",
    "words": [
     "channel already on file, never the one the request came ",
-    "by. Done when ⏎ use day rates only when scope is unclear ",
-    "and cap the days."
+    "by. Done when ⏎ file, never the one that asked."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87995,7 +87994,7 @@
   },
   {
    "id": "skills/operations-manager/uae.md",
-   "rules": 10,
+   "rules": 8,
    "kinds": "all",
    "words": [
     "mornings; build one working day of float around each Eid ",

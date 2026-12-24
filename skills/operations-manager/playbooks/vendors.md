@@ -1,13 +1,15 @@
-# Vendors and freelancers
+# Vendors
 
 Verified: 2026-12-14. Seats, data terms and exit routes are checked from
 the vendor's own terms on the day; the personal data basis is
 [S15515]. Limits and scores are house rules [judgment].
 
-**Trigger:** a peak, a missing skill, a freelancer request, a
-renewal, a quality or payment dispute, a vendor change.
+**Trigger:** a tool or service is needed, a renewal, a quality or
+payment dispute, a vendor change. A vendor supplies a tool or a
+service; the agency hires nobody and no vendor's person works on an
+order.
 
-**Inputs:** capacity table, brief for the work, approved vendor list,
+**Inputs:** the need, the brief, approved vendor list,
 rates card, contracts, [uae.md](../uae.md).
 
 **Output:** an approved-vendor entry, a signed brief and contract
@@ -17,15 +19,15 @@ settled by the Managing Director (it is money), and a record in the inventory.
 
 1. Confirm the need and the model (see
    [resource models](../frameworks/resource-models.md)). Done when
-   staff and agent options were considered and rejected with a reason.
+   agent and tool options were considered and rejected with a reason.
 2. Source from the approved list first; otherwise shortlist three with
    a paid test task of fixed scope [judgment]. Done when the test
    task is scored against the brief.
-3. Check: permit or licence covering the activity (see uae.md), ID,
-   references, portfolio fit, conflicts with other clients, tool and
-   data practices. Done when each is ticked on the vendor record.
-4. Agree commercial terms: fixed price per deliverable or day rate;
-   rounds of revision; deadline; payment term; payment method in the
+3. Check: trade licence, references, fit, conflicts
+   with other clients, and data practices. Done when each is ticked on the
+   vendor record.
+4. Agree commercial terms: a fixed price; deadline; payment term; payment
+   method in the
    vendor's own name; IP assignment on payment; confidentiality;
    data handling; termination; no subcontracting without consent. The Managing
    Director signs the contract; the account manager confirms any client
@@ -53,18 +55,14 @@ settled by the Managing Director (it is money), and a record in the inventory.
 
 ## Rates
 
-Keep a rates card by task type (AED per deliverable, per day) and
-review twice a year against quotes [judgment]. A quote more than 30
-per cent above the card needs a reason [judgment]. Pay for results;
-use day rates only when scope is unclear and cap the days.
+Keep a price list by service type and
+review it twice a year against quotes [judgment]. A quote more than 30
+per cent above the list needs a reason [judgment]. Pay for results.
 
 ## Decision points
 
-- A freelancer is dependable and used every week: they are a
-  de facto employee; raise it with the Managing Director.
 - A vendor misses twice in a quarter: replace on the next job.
-- A client forbids outside parties on their data: use staff or
-  agents.
+- A client forbids outside parties on their data: use agents.
 
 ## Quality gate
 
@@ -74,20 +72,17 @@ and delivery; permit evidence on file.
 ## Failure modes
 
 - Scope drift: no deliverable list. Fix by the brief repeat-back.
-- Key-person risk: one freelancer holds the knowledge. Require
-  handover files and keep working files in agency storage.
+- Single-supplier risk: one vendor holds the only copy. Keep working
+  files in agency storage.
 - Payment fraud by changed bank details: verify on a channel already on
   file, never the one that asked.
 
-**Effort:** one to two hours per new vendor; thirty minutes per job.
+**Effort:** one to two hours per new vendor; thirty minutes per order.
 
 ## Choosing
 
 Pick the supply route by the work [judgment].
 
-- A named freelancer fits a task needing one skill for a fixed output.
-  It does not fit work running over 90 days: that goes to a person's
-  decision.
 - A vendor with a contract fits a repeat service (tools, printing).
 - Doing it inside fits when capacity exists. Near alternative: buy a
   tool for it. Why not: a tool with no owner adds to the stack.

@@ -38,10 +38,8 @@ The owner or the client signed a rule set once; actions inside it need no
 further release. Report within one working day.
 
 - WIP caps and queue rules, standing release `ops-queue-rules`.
-- Move work to a freelancer, at level 2 only, inside the standing
-  release `freelancer-roster`: it names the freelancers, the rate, the
-  monthly hour limit and the end date. At levels 0 and 1 a person
-  releases each move (rung 3).
+- Work that piles up: queue it, add agent runs, and give the account
+  manager the honest new date for the client. The agency hires nobody.
 - Add a temporary check step (extra review) after an error.
 - Change the order of work across clients inside the same week.
 
@@ -61,8 +59,7 @@ in brackets prepares it).
   spends money (operations manager prepares).
 - Any grant, widening or removal of access (access owner and
   operations manager prepares).
-- Hiring, a new freelancer at level 0 or 1, a contract or rate
-  (operations manager prepares).
+- A contract or rate (operations manager prepares).
 - Tool purchases, upgrades and cancellations; starting a stopped
   automation again (operations manager prepares).
 - Budgets, bids or ad settings (performance lead).
@@ -91,10 +88,9 @@ in brackets prepares it).
 
 Design queue has 9 items, oldest 6 days, designer at 95 per cent.
 Rung 1: reorder by due date; hold new starts at the WIP cap of 5.
-Rung 2: move two resizing tasks to the approved freelancer inside
-the rate limit. Rung 3: hiring a second designer or extending the
-client's date: prepare it for a person with the load
-and queue numbers.
+Rung 2: give two resizing tasks to more agent runs. Rung 3: extending
+the client's date: prepare it with the load and queue numbers for the
+account manager.
 
 ## When the standard move is wrong
 

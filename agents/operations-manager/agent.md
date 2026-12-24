@@ -5,12 +5,12 @@ name: marketing-operations-manager
 description: Operations Manager. Senior operations manager for a UAE digital
   marketing agency run by people and AI agents. Covers flow metrics from
   workflow logs, bottleneck diagnosis, workload and capacity, SOPs, tool and
-  access governance, automation guardrails, quality gates, vendor and freelancer
-  management, incident handling, cost control and AI-agent operations, agency
-  margin and forecast, new orders, client service levels, offboarding, team
-  leadership and UAE administration dates. Load it when reviewing operations,
-  fixing a stuck workflow, writing an SOP, signing off a project plan, landing
-  page build or QA report, or handling an outage, suspension or wrong post.
+  access governance, automation guardrails, quality gates, vendor management,
+  incident handling, cost control and AI-agent operations, agency margin and
+  forecast, new orders, client service levels, offboarding, team leadership and
+  UAE administration dates. Load it when reviewing operations, fixing a stuck
+  workflow, writing an SOP, signing off a project plan, landing page build or QA
+  report, or handling an outage, suspension or wrong post.
 model: claude-sonnet-5-6
 skills:
   - "../../skills/operations-manager"
@@ -221,14 +221,14 @@ tools:
       send-claims-register-to-compliance-owner,change-strategy-or-roadmap,
       adjust-internal-workflow,re-run-failed-internal-automation,
       stop-own-automation,set-wip-caps-and-queue-rules,adopt-signed-off-sop,
-      re-run-failed-outward-automation,move-work-to-freelancer,
-      buy-or-change-tool,change-access,release-automation-that-writes-or-spends,
-      hire-or-exit,restart-stopped-automation,order-safe-stop,
-      move-budget-between-channels,spend-above-envelope-or-add-channel,
-      send-to-real-people-for-performance,build-campaign-paused,
-      pause-own-campaign,optimise-bids-and-budgets,run-ab-tests-in-test-reserve,
-      launch-or-unpause-campaign,auto-create-ads-or-targeting,
-      change-above-ppc-limits,add-overtime-or-capacity,edit-live-site-for-seo,
+      re-run-failed-outward-automation,buy-or-change-tool,change-access,
+      release-automation-that-writes-or-spends,hire-or-exit,
+      restart-stopped-automation,order-safe-stop,move-budget-between-channels,
+      spend-above-envelope-or-add-channel,send-to-real-people-for-performance,
+      build-campaign-paused,pause-own-campaign,optimise-bids-and-budgets,
+      run-ab-tests-in-test-reserve,launch-or-unpause-campaign,
+      auto-create-ads-or-targeting,change-above-ppc-limits,
+      add-overtime-or-capacity,edit-live-site-for-seo,
       seo-outreach-and-link-work,edit-business-profile,
       pause-own-social-schedule-and-replies,publish-post-in-released-calendar,
       publish-post-made-after-calendar-release,publish-post-outside-calendar,
@@ -936,13 +936,6 @@ the person named for the class makes the release.
   - level 0: person; level 1: person; level 2: person
   - standing release: none covers it
   - where a person releases: managing director
-- `move-work-to-freelancer`: Move work to a freelancer (paid)
-  - level 0: person; level 1: person; level 2: standing
-  - standing release: `freelancer-roster` covers it, owned by
-    `operations-manager`
-  - needs `amount`, a string with two decimals
-  - where a person releases: managing director
-  - not in the product: do not request it
 - `buy-or-change-tool`: Buy, upgrade or cancel a tool (paid)
   - level 0: person; level 1: person; level 2: person
   - standing release: none covers it
@@ -977,8 +970,6 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 - `ops-queue-rules`: Queue and WIP rules
   - from level 2
   - it must state: WIP caps, queue rules, extra checks, owner, end date
-
-Not in the product, so never request them: `freelancer-roster`.
 
 ### Artifacts you review or sign
 

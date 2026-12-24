@@ -72,7 +72,7 @@ Typical calls and the evidence that carries them:
   planned, new work times the overrun ratio, load as a share of
   availability, against 80 per cent (see
   [capacity planning](capacity-planning.md)). Options: later start,
-  freelancer, agent, smaller first phase. Cost of each.
+  more agent runs, smaller first phase. Cost of each.
 - **"Keep the medical review."** Error log: items caught at the gate,
   their severity, and the cost of one escape (a regulator's notice, a
   take-down). A gate removed for speed is refused; the way to go
@@ -132,16 +132,15 @@ open with what happened to the last decisions.
 The Managing Director wants to sign a package starting in 10 days. The
 owner will take it at Thursday's review. The agent's pack:
 
-- Decision: sign now, sign with a 4-week later start, or sign now with a
-  freelancer. Recommendation: later start with the onboarding peak
+- Decision: sign now, sign with a 4-week later start, or sign now with
+  more agent runs. Recommendation: later start with the onboarding peak
   planned.
 - Evidence: designer 60 hours available, 51 planned; new work 14 hours a
   month (assumed for the example) times a measured overrun ratio of 1.25
   = 17.5; load = (51 + 17.5) / 60 = 114 per cent against 80; reviewer
   has 10 spare hours against 12 needed.
-- Options: a freelancer for 18 hours a month (rate and cost from the
-  `freelancer-roster`); agent drafts with review; a later start by four
-  weeks.
+- Options: agent drafts with review for 18 hours a month; a later
+  start by four weeks.
 - Hard questions: "can we ask the designer to work late?" (overtime is a
   cost and quality falls; see [uae](../uae.md)); "will the client wait?"
   (the account manager asks, not operations).

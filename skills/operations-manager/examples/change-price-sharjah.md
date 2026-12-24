@@ -23,8 +23,8 @@ Each of the 96 hours has one label and one scope line. About a third
 
 ## Step 2. Cost sheet and the owner's price
 
-Out-of-scope cost = 30 x AED 140 + AED 450 of freelance Arabic
-proofing = AED 4,650. The price of a new order is the owner's (4qr,
+Out-of-scope cost = 30 x AED 140 + AED 450 of Arabic proofing runs
+= AED 4,650. The price of a new order is the owner's (4qr,
 4ml): the owner sets AED 14,000 for the out-of-scope hours. The cost is
 shown with the margin and is never the base of the price.
 

@@ -617,123 +617,123 @@
  "segments": {
   "website/studies": {
    "files": 2766,
-   "bytes": 14750386
+   "bytes": 14749597
   },
   "logo-and-identity/studies": {
    "files": 2261,
-   "bytes": 11315558
+   "bytes": 11314769
   },
   "social-content/studies": {
    "files": 2528,
-   "bytes": 12979011
+   "bytes": 12978222
   },
   "social-campaigns/studies": {
    "files": 2697,
-   "bytes": 13924129
+   "bytes": 13923340
   },
   "website/craft": {
    "files": 1745,
-   "bytes": 11378001
+   "bytes": 11374325
   },
   "logo-and-identity/craft": {
    "files": 919,
-   "bytes": 6257467
+   "bytes": 6253802
   },
   "social-content/craft": {
    "files": 1614,
-   "bytes": 10619240
+   "bytes": 10615575
   },
   "seo-geo/craft": {
    "files": 964,
-   "bytes": 6697620
+   "bytes": 6693955
   },
   "social-campaigns/craft": {
    "files": 1700,
-   "bytes": 11216169
+   "bytes": 11212501
   },
   "ugc-photo-video/craft": {
    "files": 1512,
-   "bytes": 10258206
+   "bytes": 10254541
   },
   "website/order-steps": {
    "files": 61,
-   "bytes": 427822
+   "bytes": 427534
   },
   "logo-and-identity/order-steps": {
    "files": 34,
-   "bytes": 231824
+   "bytes": 231536
   },
   "social-content/order-steps": {
    "files": 50,
-   "bytes": 375875
+   "bytes": 375587
   },
   "seo-geo/order-steps": {
    "files": 21,
-   "bytes": 146198
+   "bytes": 145910
   },
   "social-campaigns/order-steps": {
    "files": 45,
-   "bytes": 307808
+   "bytes": 307520
   },
   "ugc-photo-video/order-steps": {
    "files": 36,
-   "bytes": 258506
+   "bytes": 258218
   },
   "website/rules": {
    "files": 32,
-   "bytes": 288958
+   "bytes": 288508
   },
   "ugc-photo-video/studies": {
    "files": 988,
-   "bytes": 5558233
+   "bytes": 5557444
   },
   "seo-geo/studies": {
    "files": 836,
-   "bytes": 4624465
+   "bytes": 4623676
   },
   "social-content/rules": {
    "files": 33,
-   "bytes": 263054
+   "bytes": 262604
   },
   "seo-geo/rules": {
    "files": 26,
-   "bytes": 205054
+   "bytes": 204604
   },
   "social-campaigns/rules": {
    "files": 29,
-   "bytes": 227878
+   "bytes": 227428
   },
   "website/review-bar": {
    "files": 242,
-   "bytes": 1243482
+   "bytes": 1243458
   },
   "logo-and-identity/review-bar": {
    "files": 208,
-   "bytes": 1128027
+   "bytes": 1128003
   },
   "social-content/review-bar": {
    "files": 237,
-   "bytes": 1231012
+   "bytes": 1230988
   },
   "seo-geo/review-bar": {
    "files": 215,
-   "bytes": 1174467
+   "bytes": 1174443
   },
   "social-campaigns/review-bar": {
    "files": 251,
-   "bytes": 1278029
+   "bytes": 1278005
   },
   "ugc-photo-video/review-bar": {
    "files": 226,
-   "bytes": 1203847
+   "bytes": 1203823
   },
   "logo-and-identity/rules": {
    "files": 29,
-   "bytes": 240870
+   "bytes": 240420
   },
   "ugc-photo-video/rules": {
    "files": 27,
-   "bytes": 204747
+   "bytes": 204297
   },
   "website/taste": {
    "files": 95,
@@ -11525,9 +11525,9 @@
     "hand-offs.md": [
      "Standard: hand-offs, sign-off and release",
      "Version 8, 2026-12-06. It adds to `docs/standar...",
-     "601d0aff27c0a274",
+     "cc2700dd88dcbb5b",
      "order-steps",
-     20383
+     20117
     ],
     "judge-standards.md": [
      "Judge standards",
@@ -11553,58 +11553,58 @@
     "product-policy-2.md": [
      "The product policy map, part 2",
      "Overtime or extra capacity",
-     "4076433d8f5de257",
+     "b81bfdc6f758964a",
      "rules",
-     6129
+     5872
     ],
     "product-policy-3.md": [
      "The product policy map, part 3",
-     "Auto-optimise bids and budgets in limits",
-     "f3f64d4beb5bca56",
+     "Run A/B tests inside the test reserve",
+     "bf901fdd4bcceabf",
      "rules",
      4519
     ],
     "product-policy-4.md": [
      "The product policy map, part 4",
-     "Send a reply outside the classes",
-     "fe01557af5c3449b",
+     "Hide or delete a comment of a class the rules list",
+     "d8ad3fbe947b316c",
      "rules",
-     6591
+     6713
     ],
     "product-policy-5.md": [
      "The product policy map, part 5",
-     "Change a domain's owner, contacts, transfer, co...",
-     "1ff0e2ee588bff99",
+     "Options: on, off. Default: on.",
+     "2e515adfb7c24502",
      "rules",
-     9061
+     9075
     ],
     "product-policy-6.md": [
      "The product policy map, part 6",
-     "Row: email-campaign needs arabic-brand-sheet (s...",
-     "1d05eca7fea12f60",
+     "Row: agency-recommendation needs win-plan (sign...",
+     "637c058a02cfdf2f",
      "rules",
-     9912
+     9908
     ],
     "product-policy-7.md": [
      "The product policy map, part 7",
-     "Row: client-report needs paid-report (signed-off).",
-     "8aaf878dfbcb3c48",
+     "Row: account-plan needs engagement-log (draft).",
+     "2f815c81b16018e8",
      "rules",
-     8700
+     8660
     ],
     "product-policy-8.md": [
      "The product policy map, part 8",
-     "Service: always. Cadence: weekly.",
-     "4dded1211005f6a1",
+     "Service: always. Cadence: monthly.",
+     "46ee3fb5893c3c90",
      "rules",
-     8504
+     8363
     ],
     "product-policy-9.md": [
      "The product policy map, part 9",
      "Service: website. Cadence: once.",
-     "4e89d423b24c13ea",
+     "1e4a425246d091e1",
      "rules",
-     3235
+     3091
     ],
     "product-policy.md": [
      "The product policy map",
@@ -11791,9 +11791,9 @@
     "skill-matrix-operations-manager.md": [
      "Skill matrix: the operations manager",
      "Version 2, 2026-12-11 (round 58: a \"Taught in...",
-     "27a6647de7d6d8e0",
+     "17d0a34c8892692b",
      "craft",
-     14732
+     14692
     ],
     "skill-matrix-performance-lead.md": [
      "Skill matrix: the performance lead",
@@ -33439,17 +33439,17 @@
     "SKILL.md": [
      "Operations Manager",
      "You are the Operations Agent. You report to the...",
-     "55843e936d4849a2",
+     "fa47df63883ab511",
      "craft",
-     14596
+     14390
     ],
     "checklists": {
      "access-review.md": [
       "Checklist: monthly access and ownership review",
       "Run from the inventory and each platform's user...",
-      "ea3461fbbb59ab38",
+      "0e334f520fc70376",
       "review-bar",
-      1308
+      1284
      ],
      "client-assurance-review.md": [
       "Checklist: client assurance answers before sign...",
@@ -33526,16 +33526,16 @@
      "capacity-bias-abu-dhabi.md": [
       "Worked example: the estimating-bias check (Najm...",
       "Invented agency, invented figures. Use it with",
-      "badb736718ef1cfe",
+      "c2d55f9943a54412",
       "studies",
-      2317
+      2308
      ],
      "change-price-sharjah.md": [
       "Worked example: the price of the out-of-scope h...",
       "Parked under 4qq and 4qy (pricing is parked; no...",
-      "17aa82be306a5aa6",
+      "733f776bf075cdfd",
       "studies",
-      2320
+      2315
      ],
      "incident-wrong-post-sahaab.md": [
       "Example: a wrong broadcast at 17:40 on a Thursday",
@@ -33561,9 +33561,9 @@
      "ops-review-rimal.md": [
       "Operations review (`ops-review`)",
       "start; flow efficiency 30 per cent.",
-      "7a33a8b73b2e7bee",
+      "6ffb7719c4a403cb",
       "studies",
-      7102
+      7100
      ],
      "questionnaire-tharwa.md": [
       "Security questionnaire answers",
@@ -33582,9 +33582,9 @@
      "resource-confirmation-sahaab.md": [
       "Resources confirmed for a client (`resource-con...",
       "Average of weeks 1 to 4. A dash in an agent's a...",
-      "46e69fef5788407b",
+      "a4326923410411f2",
       "studies",
-      4159
+      4079
      ],
      "service-levels-manar.md": [
       "Example: service-level sheet for Manar Utilitie...",
@@ -33596,9 +33596,9 @@
      "signoff-draw-video.md": [
       "Worked example: the sign-off draw (a video line...",
       "Invented agency, invented figures. Use it with...",
-      "186b2bd3133f7114",
+      "02d3269fbce92e68",
       "studies",
-      1583
+      1549
      ],
      "sop-daleel.md": [
       "Standard operating procedure (`sop`)",
@@ -33619,9 +33619,9 @@
      "access-management.md": [
       "Access management",
       "Verified: 2026-12-06",
-      "85af5af71393e45f",
+      "fb80c3d1fa03c0b0",
       "craft",
-      7736
+      7752
      ],
      "ad-account-risk.md": [
       "Ad account and page risk",
@@ -33633,9 +33633,9 @@
      "agency-financials.md": [
       "Agency financials: P&L, margin, realisation, fo...",
       "Verified: 2026-12-10",
-      "20a65caf39bf676d",
+      "a24a75aa7cdd537f",
       "craft",
-      14875
+      14820
      ],
      "ai-agent-operations.md": [
       "Operating AI agents",
@@ -33654,9 +33654,9 @@
      "auto-adjust-ladder.md": [
       "Auto-adjust ladder",
       "Use before changing any workflow, assignment, s...",
-      "8c0743c854e069a5",
+      "f63dcb606a4ed5b9",
       "craft",
-      5548
+      5363
      ],
      "business-continuity.md": [
       "Business continuity",
@@ -33702,17 +33702,17 @@
      ],
      "resource-models.md": [
       "Resource models",
-      "Use to decide where a piece of work should be d...",
-      "cced60b65acc0b6b",
+      "Use to decide how a piece of work gets done. Do...",
+      "88126881e789a9e0",
       "craft",
-      3486
+      2626
      ],
      "theory-of-constraints.md": [
       "Theory of constraints",
       "Verified: 2026-12-06",
-      "26033fc45e53d9f7",
+      "ff34a3e205b02561",
       "craft",
-      4236
+      4214
      ],
      "tool-selection.md": [
       "Tool selection and renewal calendar",
@@ -33724,7 +33724,7 @@
      "utilisation-queues.md": [
       "Utilisation and queues",
       "Verified: 2026-12-06",
-      "c7bb50582b5d2b98",
+      "a5100103215e9556",
       "craft",
       5579
      ]
@@ -33762,16 +33762,16 @@
       "month-end-close.md": [
        "Month-end close and reporting",
        "Verified: 2026-12-14",
-       "99d96b122d9802d2",
+       "a0024493d63ef997",
        "studies",
-       2467
+       2465
       ],
       "procure-to-pay.md": [
        "Procure to pay: purchase approval, payables and...",
        "Verified: 2026-12-14",
-       "eed6f795661ec717",
+       "4ce7b7849ebf70cb",
        "studies",
-       2445
+       2428
       ],
       "prompt-and-eval-ops.md": [
        "Prompt, model and evaluation operations",
@@ -33797,16 +33797,16 @@
       "security-controls.md": [
        "Security control list",
        "Verified: 2026-12-14",
-       "7095b1a01d23fe90",
+       "8bcf5a8fb4afb76a",
        "studies",
-       5818
+       5777
       ],
       "uae-hr-admin.md": [
        "UAE HR and company administration",
        "Verified: 2026-12-14",
-       "facfff89b6efc51f",
+       "59cd225be73534a6",
        "studies",
-       3552
+       2963
       ],
       "vendor-risk-register.md": [
        "Vendor and sub-processor risk register",
@@ -33923,23 +33923,23 @@
      "bottleneck.md": [
       "Find and fix a bottleneck",
       "cycle time; someone says \"we are waiting for X...",
-      "1ff4afc8dce59f4c",
+      "6957252deda96ca0",
       "craft",
-      3168
+      3178
      ],
      "capacity-planning.md": [
       "Workload and capacity planning",
       "campaign peak (Ramadan, Eid, December gifting,...",
-      "8fa0a581966a6f42",
+      "13d3b6b02a875950",
       "craft",
-      12277
+      12022
      ],
      "client-offboarding.md": [
       "Client offboarding and handback",
       "Verified: 2026-12-10",
-      "8027b2589e9dc4ad",
+      "e785559a41738340",
       "craft",
-      8632
+      8586
      ],
      "client-service-levels.md": [
       "Client service levels, triage and escalation",
@@ -33951,30 +33951,30 @@
      "confirm-resources.md": [
       "Confirm resources for a new client",
       "resources\", or a client's scope changes (`requ...",
-      "b7503dfda0fb5971",
+      "c93888c4f9e19528",
       "craft",
-      7598
+      7530
      ],
      "cost-control.md": [
       "Cost control",
       "or model provider; per-client margin below targ...",
-      "a5219e3e4d37bab1",
+      "2ffb1c16654d948a",
       "craft",
-      3410
+      3262
      ],
      "cost-per-piece-and-messages.md": [
       "Cost per approved piece, and WhatsApp message cost",
       "what output costs or what its own WhatsApp send...",
-      "cb5f0ac0567e8d52",
+      "9ab61f994d66eaf5",
       "craft",
-      3428
+      3382
      ],
      "hiring-onboarding.md": [
       "Hiring and onboarding support",
       "above 80 per cent for six weeks [judgment]); a...",
-      "5b62173e86f4741f",
+      "9e7bf2be41243e37",
       "craft",
-      8050
+      8009
      ],
      "incident-response.md": [
       "Incident response",
@@ -33993,9 +33993,9 @@
      "ops-review.md": [
       "Operations review",
       "renewal; when the Managing Director asks.",
-      "17a6cbac92029d42",
+      "85d7233e67b714d7",
       "craft",
-      4789
+      4787
      ],
      "quality-system.md": [
       "Quality system",
@@ -34007,23 +34007,23 @@
      "retention-schedule.md": [
       "Retention schedule for client data and files",
       "Verified: 2026-12-11",
-      "693025ab800f8d1e",
+      "c8c157a1382ca652",
       "craft",
-      5503
+      5500
      ],
      "reviews-in-the-room.md": [
       "Leadership and client reviews in the room",
       "Verified: 2026-12-10",
-      "a88a9409bb7f147a",
+      "f68fba2f76e7b1aa",
       "craft",
-      7838
+      7778
      ],
      "scope-and-new-orders.md": [
       "Scope control and scope changes (the operations...",
       "Verified: 2026-12-10; rules updated 2026-12-20...",
-      "e48c30df47f37b3e",
+      "c34049fab00ccbba",
       "order-steps",
-      11277
+      11255
      ],
      "service-levels-arabic.md": [
       "Service levels in Arabic and the editor hand-off",
@@ -34067,12 +34067,12 @@
       "craft",
       3554
      ],
-     "vendors-freelancers.md": [
-      "Vendors and freelancers",
+     "vendors.md": [
+      "Vendors",
       "Verified: 2026-12-14. Seats, data terms and exi...",
-      "5d7aaa126b0809f3",
+      "bd5e7d56ba579b0e",
       "craft",
-      4345
+      3906
      ],
      "watch-rules.md": [
       "Watch rules: what is watched, when it alerts, w...",
@@ -34092,9 +34092,9 @@
     "sources.md": [
      "Sources",
      "Re-read 2026-12-14, verbatim: \"all work perfor...",
-     "576de40b53d8e5d2",
+     "5a61c5396413671f",
      "studies",
-     48378
+     48368
     ],
     "templates": {
      "ops-review.md": [
@@ -34107,9 +34107,9 @@
      "resource-confirmation.md": [
       "Template: resource-confirmation",
       "Producer: `operations-manager`. No sign-off and...",
-      "daf07b4ed55a5c8c",
+      "0e1a9ea2a50f120c",
       "craft",
-      2793
+      2782
      ],
      "security-questionnaire-answers.md": [
       "Template: security-questionnaire-answers",
@@ -34136,16 +34136,16 @@
     "tools.md": [
      "Tools the Operations Manager runs",
      "Verified: 2026-12-06",
-     "32e11a3c971cc5e1",
+     "f38db5b5e9b8e62b",
      "craft",
-     4325
+     4307
     ],
     "uae.md": [
      "The UAE and the operations role",
      "Verified: 2026-12-06; dates in S32, S36, S37, S...",
-     "3b39cc5950ba1c30",
+     "dacf4bca0ffd85dd",
      "craft",
-     6309
+     5121
     ]
    },
    "out-of-home": {
@@ -37052,9 +37052,9 @@
      "supplier-booking.md": [
       "Supplier and vendor booking",
       "We book no shoots, UGC or influencers until tal...",
-      "1aa42b572313a443",
+      "8c630a70899ba00b",
       "craft",
-      6581
+      6569
      ],
      "tender-costing.md": [
       "Tender, RFP and bid costing",

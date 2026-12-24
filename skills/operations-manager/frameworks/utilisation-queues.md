@@ -90,7 +90,7 @@ full load, not at the edge of 80 to 90. Next step: capacity planning,
 A designer has 30 working hours a week for client work and 27 hours
 planned: 90 per cent. Average task 3 hours. The ratio `rho/(1-rho)` is
 9, against 4 at 80 per cent: expect queue waits roughly twice as long
-as at 24 planned hours. Moving two 3-hour tasks to a freelancer takes
+as at 24 planned hours. Moving two 3-hour tasks to an agent run takes
 the load to 21 hours, 70 per cent, and the queue shrinks accordingly.
 
 ## When the standard move is wrong

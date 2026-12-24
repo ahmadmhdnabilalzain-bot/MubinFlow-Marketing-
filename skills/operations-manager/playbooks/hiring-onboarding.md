@@ -1,7 +1,7 @@
 # Hiring and onboarding support
 
 **Trigger:** a role is needed (capacity table shows sustained load
-above 80 per cent for six weeks [judgment]); a person, freelancer or
+above 80 per cent for six weeks [judgment]); a person or
 agent joins, moves or leaves.
 
 **Inputs:** capacity table, role description, access matrix, SOP set,
@@ -12,11 +12,11 @@ tool inventory.
 ## Decide whether to hire
 
 Check in order: is the constraint a policy (fix it); is demand
-temporary (use a freelancer); can an agent take the repeatable part
-(see [resource models](../frameworks/resource-models.md)); is the
-load sustained and skilled (hire). Present the cost per accepted
-item for each option. The Managing Director settles it under
-the standing rules, on operations' preparation.
+temporary (queue it and give the honest date); can an agent take the repeatable
+part (see [resource models](../frameworks/resource-models.md)); is the load
+sustained and skilled (hire). Present the cost per accepted item for each
+option. The Managing Director settles it under the standing rules, on
+operations' preparation.
 
 ## Role request
 
@@ -101,7 +101,7 @@ a contract is signed. Re-read the portal each year.
    lists each step and date in the onboarding plan; the people side or
    corporate service provider files them. Working before the permit is
    illegal [S33]; never give access on day 1 to a person without a
-   permit or a valid freelance or part-time arrangement [S60]. Health
+   permit [S60]. Health
    insurance rules differ by emirate [unverified]; ask the provider.
 4. **Wages.** Registered establishments pay through the Wage Protection
    System, by bank, exchange house or approved institution, on the due
