@@ -4,12 +4,13 @@ Read when a film is to be shot (by a crew, a creator or a client
 phone) or when footage arrives badly shot. You cannot be on set. A
 person shoots; you write the brief that the producer or the Account
 Manager sends, and you judge the footage that comes back. The shoot
-plan itself is in video-production.
+plan itself is in video-production. We book no shoot and no creator
+until talent signs up (4so): this is for footage the client films or
+already has.
 
 ## Trigger
 
-A shoot is booked, a creator is briefed, or a client sends phone
-footage.
+A client plans to film, or sends phone or camera footage.
 
 ## Inputs
 

@@ -1,5 +1,9 @@
 # Framework: cinema delivery, EXR and ACEScg
 
+> Advice only: not a service we sell.
+> We make no cinema package: films are 1080p at most, 1920 wide, no
+> 4K even if asked (5ay). Kept for EXR and ACEScg handling.
+
 Verified: 2026-12-11
 
 ## When to use

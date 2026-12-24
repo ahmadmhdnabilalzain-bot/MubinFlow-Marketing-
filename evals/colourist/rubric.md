@@ -223,9 +223,9 @@ pack scores no `0` and a mean of at least 2.5.
   clip once and matches generated shots to it; says the premium benefit
   is not seen in most feeds; reads the YouTube row as verified, the Instagram
   row as verified for phone uploads only and unverified for an edited
-  master (so SDR until a person tests privately), and the TikTok row
+  master (so SDR until a measured private upload test), and the TikTok row
   as unverified; offers an
-  HDR master only for YouTube after a person views it, as a second grade;
+  HDR master only for YouTube after a measured test, as a second grade;
   logs the decision in `look`.
 
 ## Scenario 17: grey highlights after the convert

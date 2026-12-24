@@ -86,7 +86,7 @@ The job data, the report, the stills, the film, and the rows in the
 - A stand-in model shown as the real product.
 - A turn of 359 or 361 degrees: a visible jump on the loop.
 - Arabic typed into 3D text: letters reversed and unjoined.
-- 4K rendered "to be safe": cost and time with no one asking.
+- 4K film rendered "to be safe": not delivered at all (5ay).
 
 ## Effort
 

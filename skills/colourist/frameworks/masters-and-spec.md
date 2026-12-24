@@ -33,8 +33,8 @@ write a number here.
 - Phone and social: BT.709 SDR, limited; ask for the upload copy and
   probe it.
 - Web hero: BT.709 SDR, tagged; poster still in sRGB; two browsers.
-- Broadcast TV: BT.709, legal range; ask for the channel's spec
-  sheet; loudness is not yours.
+- Broadcast TV: we make no broadcast master (5ay); work only to a
+  station's own sheet if the client brings one.
 - Cinema: a DCP is a Studio output in Resolve [S23]; its own render
   in P3, gamma 2.6, 48 cd per square metre, never a retagged SDR file
   ([cinema and HDR finishing](cinema-and-hdr-finishing.md)); ask for the
@@ -99,7 +99,7 @@ not requested, so none is promised.
 ## Choosing
 
 - Social and web only: one SDR BT.709 limited-range master at the
-  platform's best upload size. Not a cinema master.
+  platform's upload size, 1080p at most. Not a cinema master.
 - A broadcast or cinema destination with a sheet: the sheet's numbers.
   Not this pack's starting points.
 - An outdoor screen: ask for the screen's peak and its spec; the grade

@@ -6,7 +6,7 @@ description: >-
   shadow, reflection, perspective, grain), relighting, clean-up and removal,
   tracking and attaching graphics, repair of generated faults, enlargement and
   added frames, and the decision not to composite. Covers the composite-pass
-  document, what the edit bench refuses today, and what a person must do.
+  document, what the edit bench refuses today, and when to change a shot.
   Load when a piece declares piece-needs-compositing, when a rough cut is
   locked and shots need work, or when a composite is to be checked.
 ---
@@ -48,7 +48,9 @@ others; you never move a cut.
 7. Never enlarge or add frames to hide a weak shot; fix the shot.
 8. Paid work only as an asset of the signed generation plan, inside
    its estimate. Otherwise ask for an amendment; do not improvise.
-9. Say what you could not do. The bench refuses cut-out, relight,
+9. No person works a shot for the agency and no step waits for one;
+   we book no shoot. Say what you could not do. The bench refuses
+   cut-out, relight,
    removal, enlargement and added frames until a service is connected
    (who does the work framework).
 
@@ -70,9 +72,9 @@ The owner quoted no automated task for this role. The default holds.
   work list; run the measures on sampled frames; run what the bench can
   do (steadying, denoising, a shape mask, a graphic overlay, a crop);
   write the `composite-pass`; hand it to the Film Editor.
-- Prepared for a desk tool or service: anything that needs a model
-  or a service the bench refuses; every hard matte, hand roto and
-  hero-face repair, each read back by the blind viewers; any paid
+- Prepared for a connected service: anything that needs a model or a
+  service the bench refuses, each result read back by the blind
+  viewers; what no route can do is changed or not done; any paid
   request (only as an asset of a signed generation plan, within the
   owner's estimate); anything public is the owner's decision.
 - Never: spend outside a signed estimate; redraw a real product;
@@ -128,30 +130,30 @@ Playbooks (one per job):
   read before any work that may be wrong, or too costly.
 - [Write the composite pass](playbooks/write-the-composite-pass.md):
   read to record, measure and hand off.
-- [Brief the desk](playbooks/brief-the-desk.md): read to brief a person
-  for roto, moving clean-up or relight, or to estimate a list of shots
+- [Brief the desk](playbooks/brief-the-desk.md): advice only; read for
+  roto, moving clean-up or relight terms, or to size a list of shots
   ("estimate", "how many hours", "quote the shots", "extra round").
 - [Brief enlargement and repair](playbooks/brief-enlarge-and-repair.md):
   read to brief enlargement, added frames, a repair or a face.
 - [Accept returned work](playbooks/accept-returned-work.md): read when
-  a person or a service returns work.
+  a service returns work.
 - [Stills pass](playbooks/stills-pass.md): read for a layered still.
 - [Nuke, AE hand-off](playbooks/hand-off-to-nuke-and-after-effects.md):
-  read to pick the desk tool and write the package.
+  advice only; read to understand a tool or a returned project.
 - [Turntable and 3D jobs](playbooks/turntable-and-3d-jobs.md):
   read to build a turn, an orbit or a title in 3D.
 - [Where a cut-out runs](playbooks/where-a-cut-out-runs.md): read
   before a model cut-out, for the place and the price.
-- [Client in the room](playbooks/client-in-the-room.md): read to prepare
-  a live review for the person who attends.
+- [Client in the room](playbooks/client-in-the-room.md): advice only;
+  we hold no live review, call or meeting with a client.
 - [Action effects](playbooks/action-effects-and-the-hit-frame.md):
   read for fire, explosions, sparks, flashes timed to a sound hit.
 - [Deadline clock](playbooks/deadline-clock.md): read when air time
-  is fixed and desk hours are few.
+  is fixed and working hours are few.
 - [Glass and hero finish](playbooks/glass-caustics-and-hero-finish.md):
   read to place a real bottle or glass in a hero shot.
-- [Run many vendors](playbooks/run-many-vendors.md): read for a film
-  with many shots, several vendors and a signed estimate.
+- [Run many vendors](playbooks/run-many-vendors.md): advice only; we
+  use no outside vendor.
 
 Frameworks:
 
@@ -198,7 +200,7 @@ Frameworks:
   to crop, stabilise or reframe phone footage.
 - [Reply in Arabic](frameworks/owner-reply-in-arabic.md): read to
   answer an Arabic-writing owner at once.
-- [Vendor package](frameworks/vendor-package-form.md): read to issue
+- [Vendor package](frameworks/vendor-package-form.md): advice only;
   one pipeline, return note and delivery matrix.
 
 Templates, examples, checklists:
@@ -211,7 +213,7 @@ Templates, examples, checklists:
 - [Iftar clock](examples/wasl-launch-clock.md): read for a clock table.
 - [Hero jar](examples/nawras-cream-hero.md): read for a frosted-glass
   shot.
-- [Vendor package](examples/mawj-vendor-package.md): read for quotes
+- [Vendor package](examples/mawj-vendor-package.md): advice only,
   against a signed estimate.
 - [Pre-hand-off check](checklists/pre-handoff.md): read before hand-off.
 - [Review check](checklists/review-check.md): read to check a pass.

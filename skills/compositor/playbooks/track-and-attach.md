@@ -23,7 +23,8 @@ move (from the shot's description or by looking).
      a screen, a poster, a table top, a door; a planar tracker follows
      the surface as a whole, not one spot [judgment][S34];
    - a camera solve (3D, match moving) when a solid thing must sit in
-     the space [S5]; a person's task here.
+     the space [S5]; Blender's tracker through the engine, else a locked
+     shot.
 2. Pick the feature: strong contrast, a stable shape, in view for the
    whole span; avoid reflections, steam and soft edges. Search area at
    least 1.5 times the largest per-frame move. [judgment]
@@ -60,8 +61,8 @@ move (from the shot's description or by looking).
   and turn.
 - Planar track (four points): a screen, poster or table top in
   perspective; the default for flat things.
-- 3D solve: a solid thing in the space or a travelling camera; a
-  person's task.
+- 3D solve: a solid thing in the space or a travelling camera;
+  Blender through the engine, else change the shot.
 - On a generated plate: test two features first; if they part by more
   than 2 px the surface morphs and no track holds an insert; change the
   shot.
@@ -134,7 +135,7 @@ Call: accept frames 1 to 112, hand-key frame 31 and frames 113 to
 ## Decision points
 
 - Feature lost at occlusion or blur: split the shot, track each half,
-  bridge by hand keys; the bridge is a person's task.
+  bridge by keys; if it cannot be bridged, change the shot.
 - Handheld shake of the plate: steady it first, and only then attach;
   steady-then-attach, never the reverse. Crop cost of steadying grows
   with the shake; over 12 per cent of scale, the picture softens.
@@ -162,4 +163,4 @@ Track data reference and measures, for the shot's row.
 ## Effort
 
 A planar track on a clear surface: 20 to 30 minutes. A hard track
-with occlusion: 2 hours or more by a person. [judgment]
+with occlusion: 2 hours or more. [judgment]

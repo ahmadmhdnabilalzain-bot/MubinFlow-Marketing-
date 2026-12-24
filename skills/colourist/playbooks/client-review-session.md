@@ -55,8 +55,10 @@ frames, the measures, the brief, the brand palette.
 
 Rules the colourist states and the account manager prices:
 
-- Two rounds, only on clear, workable feedback: specific points
-  on delivered work, within the signed brief.
+- Free rounds, only on clear, workable feedback (specific points on
+  delivered work, within the signed brief): one on a social piece
+  (5ba), two on a website or logo (4qr). No further round; a new
+  piece comes from the rest of the package or a new order.
 - Vague feedback ("make it pop") is returned for clarification before
   the round starts; the round does not begin until the points are
   specific.
@@ -127,9 +129,10 @@ Account Manager records the choice; the version is `look-v1`.
 
 ## Choosing
 
-- A client who reviews on a phone or a laptop in the meeting: show the
-  before-and-after sheet and the stored frames, then play. Not the
-  film alone: they judge the screen, not the grade.
+- A client who reviews on a phone or a laptop: send, in the app, the
+  before-and-after sheet and the stored frames before the film. Not
+  the film alone: they judge the screen, not the grade. There is no
+  meeting or call.
 - One approver named in the stakeholder map: take their note, record
   it in the app. Not the loudest voice in the room.
 - Two stakeholders who give opposite notes: the approver decides; the

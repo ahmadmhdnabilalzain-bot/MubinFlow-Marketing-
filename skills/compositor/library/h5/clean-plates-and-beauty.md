@@ -51,6 +51,10 @@ truthful mark, no defect of the product, no safety item.
 
 ## Inpainting (a patch, a still, one frame)
 
+Our rule: a generated fill of a still comes only from Nano Banana 3,
+Flux 3.1 or Muse Image 2, and no video fill model is used (4pa). The
+models below are knowledge of the craft, not our tools.
+
 - Classical: OpenCV `inpaint` with the Telea or Navier-Stokes method
   [S7217]. It fills by spreading the colours at the hole's edge.
 - Ran here: on a smooth gradient, an 80 by 30 px hole gave a mean
