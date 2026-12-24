@@ -43,15 +43,22 @@ const quoteFault = (l: string) => plain(l, "QUOTE");
 const aiFault = (l: string) => test("AI", l) && !test("AI_OK", l);
 const hostFault = (l: string) => test("HOST", l) && test("HOST_OFFER", l)
   && !test("NO_HOST", l);
+const unset = (l: string) =>
+  test("UNSET", l.replace(rx("HARAKAT"), ""));
 function priceFault(l: string): boolean {
-  if (plain(l, "DISCOUNT")) return true;
-  if (test("HINT", l) || (test("MONEY", l) && test("HEDGE", l))) {
+  const honest = unset(l);
+  // beside "not set yet" no "not" before it excuses anything
+  if (test("FREE", l) || test("PROMISE", l)) return true;
+  if (honest ? test("DISCOUNT", l) : plain(l, "DISCOUNT")) return true;
+  if (test("HINT", l)
+    || (!honest && test("MONEY", l) && test("HEDGE", l))) {
     return true;
   }
   if (!test("TOPIC", l)) return false;
   const rest = test("PACKAGE_WORD", l)
     ? l.replace(PACKAGE_PRICE, "") : l;
-  return test("COME_BACK", l) || plain(rest, "FIGURE");
+  return test("COME_BACK", l) || (honest ? test("FIGURE", rest)
+    : plain(rest, "FIGURE"));
 }
 
 function brandFaults(l: string): string[] {
@@ -79,7 +86,13 @@ MarketingOwnerTermFault[] {
   const out: MarketingOwnerTermFault[] = [];
   const hit = (id: string, line: string) => out.push({ id,
     term: TEXT[id] ?? id, line: line.trim() });
-  for (const line of marketingOwnerTermLines(text)) {
+  const lines = marketingOwnerTermLines(text);
+  // no promise to come back with a price said in the next sentence
+  const waiting = lines.some(unset);
+  for (const line of lines) {
+    if (waiting && test("COME_BACK", line) && !priceFault(line)) {
+      hit("4qq/4qy", line);
+    }
     for (const [id, f] of TERMS) if (f(line)) hit(id, line);
     for (const id of new Set(brandFaults(line))) hit(id, line);
   }
