@@ -616,8 +616,8 @@
  },
  "segments": {
   "website/studies": {
-   "files": 2828,
-   "bytes": 15637564
+   "files": 2830,
+   "bytes": 15655017
   },
   "logo-and-identity/studies": {
    "files": 2260,
@@ -736,8 +736,8 @@
    "bytes": 204824
   },
   "website/taste": {
-   "files": 97,
-   "bytes": 336045
+   "files": 95,
+   "bytes": 320404
   },
   "logo-and-identity/taste": {
    "files": 154,
@@ -42169,7 +42169,7 @@
        "Sector bars: what a website must reach",
        "Use when making or judging a website: the floor...",
        "2e1df238e41c5fb8",
-       "taste",
+       "studies",
        875
       ],
       "luxury-fashion-watchmaking.md": [
@@ -42788,9 +42788,9 @@
       "index.md": [
        "Websites: studied library",
        "Forty-one live sites studied by eye on 2026-12-...",
-       "ac329e5fe540759f",
-       "taste",
-       14766
+       "ce3fec0acb7efbf8",
+       "studies",
+       16556
       ],
       "ironflow.md": [
        "Ironflow",
@@ -43026,9 +43026,9 @@
       "seed.md": [
        "Seed",
        "who read the science before they buy",
-       "3bd1c9665864e597",
+       "ece51d5c1b4f38f8",
        "studies",
-       17188
+       17210
       ],
       "shaky.md": [
        "Shaky Lab",

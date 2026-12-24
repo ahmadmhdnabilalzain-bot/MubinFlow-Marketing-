@@ -2,7 +2,7 @@
  {"dir":"","files":[
   {"file":
    "SKILL.md",
-   "hash":"fe97f29eb2",
+   "hash":"e4a785ceec",
    "tags":[
    "read","work","judges","making","arabic","slop","idea","design"
   ],"sections":[
@@ -12,7 +12,7 @@
    [57,2,"Definition of done"],
    [66,2,"Router"],
    [97,2,"Studied library"],
-   [115,2,"Routing from agents"]
+   [117,2,"Routing from agents"]
   ]},
   {"file":
    "ai-tells.md",
@@ -2398,6 +2398,15 @@
    [122,2,"Also"]
   ]},
   {"file":
+   "index.md",
+   "hash":"6124fac79e",
+   "tags":[
+   "website","floor","sector","any-site","automotive",
+   "automotive-mobility","bars","beverage"
+  ],"sections":[
+   [1,1,"Sector bars: what a website must reach"]
+  ]},
+  {"file":
    "luxury-fashion-watchmaking.md",
    "hash":"9be8d7d6ae",
    "tags":[
@@ -4109,9 +4118,9 @@
   ]},
   {"file":
    "index.md",
-   "hash":"491787704b",
+   "hash":"3bfe0748b7",
    "tags":[
-   "seen","pages","sites","arabic","round","tool","contrast","english"
+   "seen","pages","sites","arabic","round","studied","tool","contrast"
   ],"sections":[
    [1,1,"Websites: studied library"],
    [18,2,"Pieces"],
@@ -4119,7 +4128,8 @@
    [128,2,"Gulf and Arabic pieces"],
    [183,2,"Gulf government services"],
    [216,2,"Not studied"],
-   [265,2,"Choosing"]
+   [265,2,"Choosing"],
+   [280,2,"Sector bar references"]
   ]},
   {"file":
    "ironflow.md",
@@ -4944,7 +4954,7 @@
   ]},
   {"file":
    "seed.md",
-   "hash":"f548369a57",
+   "hash":"94eca3416d",
    "tags":[
    "page","product","card","capsule","film","desktop","line","cart"
   ],"sections":[
@@ -4956,22 +4966,22 @@
    [101,2,"5. Materials, light, effects"],
    [111,2,"6. Colour and theme"],
    [118,2,"7. Type"],
-   [126,2,"8. Layout"],
-   [134,2,"9. Menu and moving about"],
-   [151,2,"10. Page changes"],
-   [172,2,"11. Buttons, links, cursor"],
-   [193,2,"12. Play"],
-   [211,2,"13. Pictures and film"],
-   [221,2,"14. Sound"],
-   [228,2,"15. Words"],
-   [236,2,"16. How it sells"],
-   [247,2,"17. Phone"],
-   [262,2,"18. Speed"],
-   [271,2,"19. The owner's words"],
-   [280,2,"20. Why it feels expensive"],
-   [290,2,"21. For our agents"],
-   [306,2,"Second look"],
-   [334,2,"Where this stands"]
+   [127,2,"8. Layout"],
+   [135,2,"9. Menu and moving about"],
+   [152,2,"10. Page changes"],
+   [173,2,"11. Buttons, links, cursor"],
+   [194,2,"12. Play"],
+   [212,2,"13. Pictures and film"],
+   [222,2,"14. Sound"],
+   [229,2,"15. Words"],
+   [237,2,"16. How it sells"],
+   [248,2,"17. Phone"],
+   [263,2,"18. Speed"],
+   [272,2,"19. The owner's words"],
+   [281,2,"20. Why it feels expensive"],
+   [291,2,"21. For our agents"],
+   [307,2,"Second look"],
+   [335,2,"Where this stands"]
   ]},
   {"file":
    "shaky.md",
