@@ -27,3 +27,12 @@ Line numbers are those of the text as read.
 - skills/business-kit-designer/playbooks/make-the-vcard-and-qr.md
   lines 185-186. Said: a vCard QR fits "a card". Now: a sign or page,
   not a printed card. Why: step 4 of the same file says never on a card.
+- skills/business-kit-designer/playbooks/triage-a-small-budget.md
+  line 39. Said: stamp with the confirmed trade name and no company
+  number. Now: from the trade licence copy, else no stamp. Why: 4hw.
+- skills/business-kit-designer/playbooks/triage-a-small-budget.md
+  line 57. Said: payment in advance cited 4qr. Now: 4qs. Why: 4qr is the
+  revision rule.
+- skills/business-kit-designer/tools.md
+  lines 128-129. Said: Scribus is not used. Now: used only as the DTP
+  tools file says. Why: the m7 file of 14 December ran it and offers it.
