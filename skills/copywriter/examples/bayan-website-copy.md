@@ -20,8 +20,8 @@
   drawer and reads the site on a phone between customers.
 - Single action: book the free call.
 - Arabic: register msa, no dialect; western digits; the masculine
-  singular address, chosen once, with no gendered wording about the
-  reader.
+  singular address, which the client chose and recorded, with no gendered
+  wording about the reader.
 
 ## Pages
 ### Home
@@ -39,8 +39,9 @@
 - Calls to action: "Book a free 20-minute call" / "احجز مكالمة مجانية
   مدتها 20 دقيقة", to `/contact`.
 - SEO title and description: en "Bookkeeping for Small Businesses in
-  Dubai | Bayan"; "Fixed monthly bookkeeping for Dubai small businesses.
-  One named bookkeeper and a clear monthly summary. Book a free call."
+  Dubai, Fixed Fee | Bayan"; "Fixed monthly bookkeeping for small businesses
+  in Dubai: one named bookkeeper and a clear summary each month. Book a free
+  20-minute call to start today."
   ar "مسك الدفاتر للمنشآت الصغيرة في دبي | بيان"; "مسك دفاتر برسم شهري
   ثابت للمنشآت الصغيرة في دبي. محاسب مخصص وملخص شهري واضح. احجز
   مكالمة مجانية."
@@ -59,12 +60,13 @@
   summary every month. Fees start from AED 750 a month.)
 - Calls to action: "See what fits your business" / "اعرف ما يناسب
   نشاطك", to `/contact`.
-- SEO title and description: en "Bookkeeping Services and Prices |
-  Bayan"; "What monthly bookkeeping covers and what it costs in Dubai,
-  from AED 750 a month. Ask for a free 20-minute call." ar "خدمات مسك
+- SEO title and description: en "Bookkeeping Services and Prices in
+  Dubai | From AED 750"; "What monthly bookkeeping covers and what it costs
+  in Dubai: invoices recorded, bank matched and a summary each month, from
+  AED 750. Ask for a free call." ar "خدمات مسك
   الدفاتر وأسعارها | بيان"; "ما تشمله خدمة مسك الدفاتر الشهرية وكلفتها
   في دبي، ابتداءً من 750 درهماً في الشهر. اطلب مكالمة مجانية."
-- Evidence: c1, c3, c4.
+- Evidence: c1, c3, c4. Prices are the fictional client's. [judgment]
 
 ### Contact
 - Path: `/contact`
@@ -76,9 +78,11 @@
   day.)
 - Calls to action: "Send your request" / "أرسل طلبك", to the contact
   form.
-- SEO title and description: en "Contact Bayan | Free Call"; "Tell us
-  about your business and book a free 20-minute call. We reply within
-  one working day." ar "تواصل مع بيان | مكالمة مجانية"; "حدّثنا عن
+- SEO title and description: en "Contact Bayan Bookkeeping in Dubai for
+  a Free 20-Minute Call"; "Tell us about your business and book a free
+  20-minute call about your books. A named bookkeeper follows your account.
+  We reply within one working day." ar "تواصل مع بيان | مكالمة مجانية"; "حدّثنا
+  عن
   نشاطك التجاري واحجز مكالمة مجانية مدتها 20 دقيقة. نرد خلال يوم عمل
   واحد."
 - Evidence: c4, c5.

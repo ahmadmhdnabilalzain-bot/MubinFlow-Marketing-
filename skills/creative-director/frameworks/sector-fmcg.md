@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10
 
+**Packaging and in-store sampling are advice only: not a service we
+sell.**
+
 Load for packaged food, drink, household and personal-care brands sold
 through shelves, marketplaces and quick commerce. Rules live in
 compliance and industry-playbooks.
@@ -80,8 +83,8 @@ https://lovethework.com/work-awards/campaigns/lunar-treats-1593584
   ([Arabic and Latin type](typography-arabic-latin.md)).
 - Halal status, ingredients and origin are decision information;
   state them only when held and verified.
-- Dialect: Gulf Arabic for warmth in social and radio; Modern
-  Standard Arabic on pack and for formal media.
+- Arabic is formal Modern Standard by default; a dialect only when the
+  client asks for it (4rh).
 
 ## What goes wrong
 

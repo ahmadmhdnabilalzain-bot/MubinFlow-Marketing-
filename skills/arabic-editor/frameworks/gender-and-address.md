@@ -19,12 +19,11 @@ form or avoid the verb. [judgment]
    audiences.
 2. **The plural**: "احجزوا" for community posts. Less personal; read as
    addressing a group.
-3. **The masculine singular**: the conventional default for a mixed
-   audience on a button, a headline or a Gulf caption when no noun
-   form fits (اطلب، احجز، جرّب). It is normal there and a correct
-   imperative is never a finding. Not used: formal or government
-   register, a letter, a notice, and a woman-only audience (see 4).
-   [judgment]
+3. **The masculine singular**: only when the client has chosen it for a
+   mixed audience and the sheet records the choice (اطلب، احجز، جرّب).
+   A correct masculine imperative on a button is normal and never a
+   finding. Not used: formal or government register, a letter, a notice,
+   and a woman-only audience (see 4). [judgment]
 4. **The feminine**: only when the brief names a female audience and
    the targeting matches (a skin programme for women). Say so in the
    sheet. A feminine ad shown to men, or the reverse, is a finding.
@@ -113,8 +112,10 @@ customer.
 
 ## Choosing: which form of address
 
-- Mixed audience, button or headline: noun form or masculine
-  imperative. Why not the slash form: it reads as a form field.
+- Mixed audience, button or headline: noun form, or the plural where a
+  verb is needed; masculine singular only when the sheet records that
+  the client chose it. Why not the slash form: it reads as a form
+  field.
 - Formal or government-style notice: noun form or plural. Why not the
   masculine imperative: it reads as an order in that register.
 - Women-only programme with matching targeting: feminine throughout.

@@ -1,0 +1,338 @@
+[
+ [
+  "4bk",
+  "2026-12-07",
+  "You keep going and dont stop for any reason ..",
+  "-",
+  0,
+  "",
+  "text"
+ ],
+ [
+  "4bl",
+  "2026-12-07",
+  "(no quote) Phase 1 is not accepted as it stands",
+  "-",
+  14,
+  "skills/marketing-strategist/templates/research-dossier.md",
+  "test"
+ ],
+ [
+  "4bm",
+  "2026-12-07",
+  "(no quote) Arabic content only on one of two grounds",
+  "all",
+  3,
+  "packages/contract/src/marketing-product-client.ts",
+  "test"
+ ],
+ [
+  "4bn",
+  "2026-12-07",
+  "The part where it says how many agents worke..",
+  "all",
+  3,
+  "apps/web/src/client/figures.ts",
+  "test"
+ ],
+ [
+  "4bo",
+  "2026-12-07",
+  "prices to follow",
+  "all",
+  2,
+  "packages/contract/src/marketing-art-agency-recommendation.ts",
+  "test"
+ ],
+ [
+  "4bp",
+  "2026-12-07",
+  "for the questions asked to the client, all o..",
+  "all",
+  3,
+  "packages/engine/src/marketing/brief-review.ts",
+  "test"
+ ],
+ [
+  "4bq",
+  "2026-12-07",
+  "(no quote) The five questions a client is asked",
+  "all",
+  1,
+  "packages/contract/src/marketing-product-client.ts",
+  "test"
+ ],
+ [
+  "4br",
+  "2026-12-07",
+  "And those all could be check boxes options i..",
+  "all",
+  6,
+  "apps/web/src/app/client/actions.ts",
+  "test"
+ ],
+ [
+  "4bs",
+  "2026-12-07",
+  "(no quote) Monthly terms, sign-up, the app's place and ..",
+  "-",
+  1,
+  "packages/contract/src/marketing-product-signup.ts",
+  "test"
+ ],
+ [
+  "4bt",
+  "2026-12-10",
+  "(no quote) Keys for the media providers, and no test sp..",
+  "-",
+  3,
+  "packages/host-prod/src/first-shot.ts",
+  "test"
+ ],
+ [
+  "4bu",
+  "2026-12-10",
+  "(no quote) Apify is dropped; rivals are read through Fi..",
+  "-",
+  3,
+  "skills/scrapecreators/adapter.md",
+  "test"
+ ],
+ [
+  "4bv",
+  "2026-12-10",
+  "(no quote) Editing: Blender on rented machines, by the ..",
+  "-",
+  20,
+  "skills/blender/SKILL.md",
+  "part"
+ ],
+ [
+  "4bw",
+  "2026-12-10",
+  "(no quote) The lead builds nothing; workers in sub-sess..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4bx",
+  "2026-12-10",
+  "(no quote) Each agent masters the platforms of its step",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4by",
+  "2026-12-10",
+  "(no quote) Every agent masters its job at the top of th..",
+  "-",
+  0,
+  "",
+  "part"
+ ],
+ [
+  "4ca",
+  "2026-12-10",
+  "(no quote) Each agent compared with a 20-year senior",
+  "-",
+  0,
+  "",
+  "n/a"
+ ],
+ [
+  "4cb",
+  "2026-12-10",
+  "(no quote) The assessment may sit in the public reposit..",
+  "-",
+  0,
+  "",
+  "n/a"
+ ],
+ [
+  "4cc",
+  "2026-12-10",
+  "examples for the minimum standard required. ..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ ["4cd","2026-12-10","yea reply to higgsfield yourself","-",0,"","n/a"],
+ [
+  "4ce",
+  "2026-12-10",
+  "for the native gulf arabic reader you have t..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4cf",
+  "2026-12-10",
+  "for the scrapecreaters give me a prompt for ..",
+  "-",
+  0,
+  "",
+  "n/a"
+ ],
+ [
+  "4cg",
+  "2026-12-10",
+  "we will test on my own website later when th..",
+  "-",
+  1,
+  "packages/host-prod/src/owner-site.ts",
+  "test"
+ ],
+ [
+  "4ch",
+  "2026-12-10",
+  "so anthropic api / gemini / higgsfield / ele..",
+  "-",
+  30,
+  "skills/account-manager/frameworks/negotiation-scope.md",
+  "test"
+ ],
+ [
+  "4cj",
+  "2026-12-10",
+  "we dont do plans. its api usage so how come ..",
+  "-",
+  2,
+  "packages/media-gen/src/first-shot.ts",
+  "test"
+ ],
+ [
+  "4ck",
+  "2026-12-10",
+  "i need a confirmation that this app will be ..",
+  "-",
+  0,
+  "",
+  "n/a"
+ ],
+ [
+  "4cl",
+  "2026-12-10",
+  "no minimum package price. content is any pos..",
+  "all",
+  9,
+  "skills/costing-analyst/frameworks/deliverable-to-service-map.md",
+  "test"
+ ],
+ ["4cm","2026-12-10","Big clients","all",1,"skills/taste/SKILL.md","test"],
+ [
+  "4cn",
+  "2026-12-10",
+  "no we wont generate content for sports wear...",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4co",
+  "2026-12-10",
+  "merge whatever is green and ready without as..",
+  "-",
+  0,
+  "",
+  "text"
+ ],
+ [
+  "4cp",
+  "2026-12-10",
+  "these are references for the work which shou..",
+  "S",
+  1,
+  "skills/taste/benchmark.md",
+  "test"
+ ],
+ [
+  "4cq",
+  "2026-12-10",
+  "basically we wont launch until you can confi..",
+  "-",
+  1,
+  "skills/generation-specialist/playbooks/ai-characters-across-shots.md",
+  "test"
+ ],
+ [
+  "4cr",
+  "2026-12-10",
+  "they have to check every aspect of every con..",
+  "SU",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4cs",
+  "2026-12-10",
+  "i dont care what these people pay for other ..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4ct",
+  "2026-12-10",
+  "the report that comes back from these agents..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ ["4cu","2026-12-10","added 20 usd","-",0,"","n/a"],
+ [
+  "4cv",
+  "2026-12-10",
+  "i havent included all types of business for ..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4cw",
+  "2026-12-10",
+  "no thats a lot. give me a prompt for the loc..",
+  "-",
+  0,
+  "",
+  "n/a"
+ ],
+ [
+  "4cx",
+  "2026-12-10",
+  "there wont be a native speaker. fine a solut..",
+  "all",
+  27,
+  "skills/account-manager/frameworks/bilingual-memo.md",
+  "test"
+ ],
+ [
+  "4cy",
+  "2026-12-10",
+  "360 USD for testing??? why, we will create o..",
+  "-",
+  1,
+  "skills/generation-specialist/frameworks/fault-causes.md",
+  "test"
+ ],
+ [
+  "4cz",
+  "2026-12-10",
+  "i need the confirmation first that the app i..",
+  "-",
+  0,
+  "",
+  "test"
+ ]
+]

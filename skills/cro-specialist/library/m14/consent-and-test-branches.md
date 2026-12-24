@@ -72,7 +72,7 @@ makes declining harder than accepting [judgment]; see
 ## Depart when
 
 The consent rate is under about 40 per cent [judgment]: the test
-population is too small and too selective. Use interviews, replays
+population is too small and too selective. Use the client's notes, replays
 of consented sessions and server-side before-after reads, and say
 why.
 

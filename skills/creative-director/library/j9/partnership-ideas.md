@@ -1,5 +1,7 @@
 # Brand partnerships and sponsorship ideas
 
+**Advice only: not a service we sell.**
+
 Verified: 2026-12-14
 
 Read when a brief names a sponsorship, a co-brand, an event tie-in or a

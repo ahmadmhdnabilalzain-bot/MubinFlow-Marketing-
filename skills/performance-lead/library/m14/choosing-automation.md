@@ -67,7 +67,7 @@ client's category rules need review per ad.
 - Law firm, 15 leads a month. Fits: Maximize Conversions after
   tracking is verified; manual before. Does not fit: Target CPA
   (too little data). Near alternative: manual CPC, slower to learn.
-- Clinic with strict claims. Fits: manual placements, human ad
+- Clinic with strict claims. Fits: manual placements, client ad
   approval. Does not fit: full Advantage+ creative generation.
   Near alternative: Advantage+ audience with fixed creative.
 

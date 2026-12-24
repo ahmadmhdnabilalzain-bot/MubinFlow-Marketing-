@@ -62,6 +62,9 @@ could repeat, then check the cost tier before showing it to the client.
 
 ## Cost tiers
 
+Starting budgets, not ceilings: there is no fixed whole-page limit; write
+the page's budget by stage and measure it.
+
 - **Tier 1**: no 3D engine; page 3 MB or less on desktop; stage 0 only.
 - **Tier 2**: one small scene or loop; page 6 MB or less; scene stage 3
   MB or less on a phone.
@@ -74,9 +77,9 @@ could repeat, then check the cost tier before showing it to the client.
 
 1. Ask what the client sells: an object, a place, a service, software,
    food, or a vehicle.
-2. Ask what proof exists: product shots, a site, real work, a shoot slot.
+2. Ask what proof exists: product shots, a site, real work, footage.
 3. Match a pattern; read the cost tier against the budget. A client with
-   no shoot and no model cannot have tier 3 on time.
+   no photographs of its own and no model cannot have tier 3 on time.
 4. Show the client the one-sentence idea and a still, before any build.
 5. **Default**: if two patterns fit, take the lower tier.
 6. **Depart when**: the client's competitors already use the same pattern;

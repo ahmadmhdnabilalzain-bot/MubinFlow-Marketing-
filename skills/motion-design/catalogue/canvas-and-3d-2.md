@@ -94,8 +94,8 @@ r.setPixelRatio(Math.min(devicePixelRatio,2));
 const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,320/220,.1,50);
 cam.position.set(0,1.2,4);cam.lookAt(0,0,0);
 s.add(new THREE.HemisphereLight(0xffffff,0x334455,2.2));
-const m=new THREE.Mesh(new THREE.TorusKnotGeometry(.8,.28,120,16),
-new THREE.MeshStandardMaterial({color:0xe8b04a,metalness:.6,roughness:.3}));
+const g=await new GLTFLoader().loadAsync('/item.glb'); // supplied
+const m=g.scene;
 s.add(m);let vel=0,drag=false,x0=0;
 c3.onpointerdown=e=>{drag=true;x0=e.clientX;c3.setPointerCapture(e.pointerId)};
 c3.onpointermove=e=>{if(drag){vel=(e.clientX-x0)*.01;x0=e.clientX}};

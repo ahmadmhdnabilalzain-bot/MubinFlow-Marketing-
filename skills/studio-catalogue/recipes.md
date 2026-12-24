@@ -103,7 +103,7 @@ Worked example (frames 0 to 89):
 
 ## recipe-offer-badge
 
-Use for: Recipe O1: an offer in a burst that pops in 9 frames and then stays
+Use for: Recipe O1: an offer in a circle that pops in 9 frames and then stays
 still, three per cent overshoot.
 Never for: A badge without a real, dated offer behind it; two badges in one
 frame.

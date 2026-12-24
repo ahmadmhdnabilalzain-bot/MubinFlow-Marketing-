@@ -63,7 +63,8 @@ Dates are estimates until announced; take them from
 ## Decision points
 
 - **Sales content in the month.** Offers are normal: Ramadan is a
-  shopping season [S51]. Keep the offer inside the story: "iftar for
+  shopping season [S51]. Release offers after iftar on social (we sell
+  no SMS or WhatsApp campaigns). Keep the offer inside the story: "iftar for
   four, AED 280" beats "mega sale". If the client wants an
   all-price execution, run it as a separate, plain asset class
   and keep the brand work free of price.

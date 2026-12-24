@@ -104,8 +104,8 @@ names the open tool we use instead ([GSAP map](gsap-to-open-map.md)).
 - Idea: an early-1980s west-coast look (type, colour, grain) with a
   looping three.js hero that carries the product idea. [S233]
 - Stack read: Three.js, GSAP, Lottie, Lenis, Webflow. [S233]
-- Open build: R3F with `frameloop="demand"`, Lenis only for the scroll
-  that drives the camera, off under reduced motion. [S212]
+- Open build: R3F with `frameloop="demand"`; the camera reads native
+  scroll (no smooth-scroll library, 4sh item 103). [S212]
 - Type: a display face with character and a quiet text face; two only.
 - Arabic: the period look does not travel; the Arabic page keeps the
   structure and takes its own display Arabic face, attested wording

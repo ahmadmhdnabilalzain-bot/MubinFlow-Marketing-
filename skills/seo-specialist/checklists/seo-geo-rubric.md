@@ -30,7 +30,9 @@ client's own; ours is "MubinFlow - Marketing" (4sv).
   (ruling 6). The gate checks the markup; the judge checks the prose.
 - 27 Comparison pages. "X vs Y" and "best X in UAE" pages exist where
   buyers search them, objective, in a real HTML table (the gate checks
-  the table is HTML; the judge checks the content is fair).
+  the table is HTML; the judge checks the content is fair). Client copy
+  compares categories and never names a rival; a named comparison is an
+  owner question.
 - 29 No keyword stuffing. Read the page aloud: a phrase that repeats
   like a chant is broken.
 - 30 No doorway pages. No 200-word stub per area or per variant. The

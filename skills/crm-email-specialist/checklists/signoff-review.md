@@ -1,5 +1,7 @@
 # Checklist: sign-off review (performance lead)
 
+**Advice only: not a service we sell.**
+
 Use when reviewing a `lifecycle-map` or `email-campaign` before the
 sign-off. Fail any item and the work returns with the item named.
 

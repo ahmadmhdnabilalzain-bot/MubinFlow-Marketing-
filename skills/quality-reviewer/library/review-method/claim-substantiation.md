@@ -51,7 +51,7 @@ Sort every claim before grading. Each kind needs different proof.
 Grades:
 - E1: independent, named, dated, traceable (an audit, a published survey,
   a regulator record, a certificate). Fits any claim.
-- E2: own data with a stated method, sample, period and a second person's
+- E2: own data with a stated method, sample, period and a second
   check. Fits numeric and price claims, and ranks worded as "our".
 - E3: anecdote, a few testimonials, a founder's word. Feeling words only,
   never a fact claim.

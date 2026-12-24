@@ -1,5 +1,7 @@
 # Lifecycle report (`lifecycle-report`)
 
+**Advice only: not a service we sell.**
+
 - Client: Rimal Roastery (fictional)
 - Version: v1, 2027-02-04
 - Author: `crm-email-specialist`

@@ -14,9 +14,9 @@ A row is checkable when it has four things:
    frame, the voice's price).
 2. **A condition you can read as pass or fail**: "the cup holds the
    same print in the first, middle and last sample" not "looks right".
-3. **An input that shows it**: picture, sampled frames, difference
-   scores, timed transcript, measured level, viewer question, or a
-   person (named by role).
+3. **An input that shows it**: picture, the Gemini note on a film,
+   difference scores, timed transcript, measured level, viewer
+   question, or an automated check.
 4. **A threshold, where a number exists**: length within 5 per cent [judgment]
    of the slot; true peak under the limit; contrast of text at least
    4.5 to 1 [S1].
@@ -99,8 +99,7 @@ platform page. They can disagree. The method [judgment]:
 3. A file inside every window passes. A file outside one is
    re-mastered to the centre of the overlap of the windows: a small
    job; the agency works to avoid a re-master. Rounds follow the order:
-   two for a website, a logo or a social piece
-   (4qr) ([owner terms](../owner-terms.md)).
+   two for a website or a logo (4qr), one free on a social piece (5ba).
 4. A contract figure is the client's own target. Record it; never
    defend it as a platform rule.
 5. Any exception is written with the spec owner, by role.

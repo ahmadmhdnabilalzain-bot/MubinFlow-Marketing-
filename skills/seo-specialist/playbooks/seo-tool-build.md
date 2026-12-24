@@ -26,8 +26,9 @@ English), UAE location, the question to answer, and the budget.
    ([data routes](keyword-competitor-data.md)).
 5. Speed, markup and Bing
    ([tools](speed-schema-bing-tools.md)).
-6. Run `node skills/seo-specialist/scripts/check-seo-tooling.mjs
-   plan.json`; fix every error; explain every warning.
+6. The tooling check (`scripts/check-seo-tooling.mjs`) runs on your
+   `plan.json` (without commands, it runs on your text); fix every error
+   and explain every warning.
 7. Read results against the question, not against the report.
 8. Hand in with the evidence and the limits.
 

@@ -12,7 +12,7 @@ Evidence is from experiments, mostly outside the UAE. Treat each effect
 as a hypothesis to test on the client's audience
 ([testing copy](../../frameworks/testing-copy.md)); effects shrink or vanish in
 some
-settings, and reports of failed replications exist [unverified].
+settings, and failed replications happen [judgment].
 
 ## Kahneman and Tversky levers
 
@@ -57,7 +57,7 @@ Seven principles from the researcher's own page [S5703].
 - Consistency: ask a small first step. Line: "Tell us your villa size"
   before the quote. Trap: a trick commitment.
 - Liking: similarity, an honest compliment, a shared goal. Line: copy
-  in the reader's own dialect. Trap: flattery.
+  in the reader's own words. Trap: flattery.
 - Social proof: similar others, counts, dated. Line: "540 Abu Dhabi
   households rated us 4.6". Trap: fake or old counts.
 - Unity: shared identity, "we". Line: "For Al Ain families". Trap: forced

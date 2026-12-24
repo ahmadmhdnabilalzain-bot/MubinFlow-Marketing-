@@ -1,0 +1,322 @@
+[
+ [
+  "4vd",
+  "2026-12-20",
+  "You want to open more subsessions? I'm givin..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4ve",
+  "2026-12-20",
+  "I don't mind if you send one Fable subsessio..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4vf",
+  "2026-12-20",
+  "for the prices 5,000 and 8,000 are fine.",
+  "S",
+  6,
+  "apps/web/src/app/start/social/page.tsx",
+  "test"
+ ],
+ [
+  "4vg",
+  "2026-12-20",
+  "do we really need that? We can just let the ..",
+  "-",
+  0,
+  "",
+  "none"
+ ],
+ [
+  "4vh",
+  "2026-12-20",
+  "Do for these websites if you wanna do some u..",
+  "-",
+  4,
+  "tools/lib/door-ab-report.mjs",
+  "test"
+ ],
+ [
+  "4vi",
+  "2026-12-20",
+  "we won't launch only one service. We will la..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ ["4vj","2026-12-20","And for render you are connected","-",0,"","test"],
+ [
+  "4vk",
+  "2026-12-20",
+  "i already mentioned we dont have vat before",
+  "all",
+  3,
+  "packages/signup/src/invoice.ts",
+  "test"
+ ],
+ [
+  "4vl",
+  "2026-12-20",
+  "(no quote) Owner sent the trade licence and the invoice..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ ["4vm","2026-12-20","Portal covers it dont worry","-",0,"","test"],
+ [
+  "4vn",
+  "2026-12-20",
+  "Fine so supabase",
+  "-",
+  3,
+  "tools/lib/door-ab-report.mjs",
+  "test"
+ ],
+ [
+  "4vo",
+  "2026-12-20",
+  "Eventually i need a breakdown for every sect..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4vp",
+  "2026-12-20",
+  "I didn't say pictures are on hold. I said yo..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4vq",
+  "2026-12-20",
+  "find a solution with a tool from GitHub ... ..",
+  "-",
+  5,
+  "packages/arabic-gate/src/record.ts",
+  "test"
+ ],
+ [
+  "4vr",
+  "2026-12-20",
+  "Yea fine",
+  "-",
+  1,
+  "tools/lib/arabic-tools-gate.mjs",
+  "test"
+ ],
+ [
+  "4vs",
+  "2026-12-20",
+  "Let one of the agents from the logo and bran..",
+  "-",
+  0,
+  "",
+  "part"
+ ],
+ [
+  "4vt",
+  "2026-12-20",
+  "But wait, is the pool done?",
+  "-",
+  1,
+  "tools/lib/invoice-hold.mjs",
+  "test"
+ ],
+ [
+  "4vu",
+  "2026-12-20",
+  "Instead of having the brief directly being d..",
+  "-",
+  1,
+  "tools/lib/concept-wire-ctx.mjs",
+  "part"
+ ],
+ [
+  "4vv",
+  "2026-12-20",
+  "you can hold the work on our website ... We ..",
+  "-",
+  0,
+  "",
+  "n/a"
+ ],
+ [
+  "4vw",
+  "2026-12-20",
+  "launch 20-30 sessions ... Finish all the gap..",
+  "-",
+  0,
+  "",
+  "part"
+ ],
+ ["4vx","2026-12-20","No cap","-",1,"tools/lib/rivals.mjs","part"],
+ [
+  "4vy",
+  "2026-12-20",
+  "there is no single design of a website, for ..",
+  "-",
+  46,
+  "apps/web/src/components/client/search-fix.tsx",
+  "test"
+ ],
+ [
+  "4vz",
+  "2026-12-21",
+  "We dont do 4k at the moment. That might be d..",
+  "WSCU",
+  0,
+  "",
+  "part"
+ ],
+ [
+  "4wa",
+  "2026-12-21",
+  "Dont spend more time on arabic. We will laun..",
+  "-",
+  19,
+  "apps/web/arabic-attest.md",
+  "test"
+ ],
+ [
+  "4wb",
+  "2026-12-21",
+  "The same applies for 4k. So its not a launch..",
+  "L",
+  1,
+  "tools/lib/rival-gaps.mjs",
+  "test"
+ ],
+ [
+  "4wc",
+  "2026-12-21",
+  "For ugc and photo video sign up, we will hav..",
+  "U",
+  10,
+  "apps/web/scripts/shoot-talent-signup.ts",
+  "test"
+ ],
+ [
+  "4wd",
+  "2026-12-21",
+  "There isnt edit any time in app feature. Not..",
+  "L",
+  1,
+  "tools/lib/rival-gaps.mjs",
+  "test"
+ ],
+ ["4we","2026-12-21","Yes move the dates of 4k after launch","-",0,"","test"],
+ [
+  "4wf",
+  "2026-12-21",
+  "Yea clients cant select 4k",
+  "WSCU",
+  1,
+  "tools/lib/web-exports.mjs",
+  "test"
+ ],
+ ["4wg","2026-12-21","Dont test real orders now.","-",0,"","test"],
+ [
+  "4wh",
+  "2026-12-21",
+  "Leave them for later. Don't exclude them tot..",
+  "-",
+  1,
+  "tools/lib/rival-gaps.mjs",
+  "test"
+ ],
+ [
+  "4wi",
+  "2026-12-21",
+  "We have to be able to create up to 1 minute ..",
+  "SCU",
+  2,
+  "tools/lib/social-genfilm-long.mjs",
+  "test"
+ ],
+ [
+  "4wj",
+  "2026-12-21",
+  "who set the repo size rule? 16.8 mb video fi..",
+  "-",
+  7,
+  "apps/arabic-attest.md",
+  "test"
+ ],
+ [
+  "4wk",
+  "2026-12-21",
+  "imagine i am a client and i have used the so..",
+  "-",
+  3,
+  "apps/web/src/client/figures.ts",
+  "test"
+ ],
+ [
+  "4wl",
+  "2026-12-21",
+  "Also for out app learning loop. When they se..",
+  "-",
+  10,
+  "packages/host-prod/src/runner-steps.ts",
+  "test"
+ ],
+ [
+  "4wm",
+  "2026-12-21",
+  "We always generate everything in advance. So..",
+  "-",
+  26,
+  "apps/web/src/app/client/month/[order]/actions.ts",
+  "test"
+ ],
+ [
+  "4wn",
+  "2026-12-21",
+  "16 for 5000 and 30 for 8000",
+  "-",
+  11,
+  "skills/costing-analyst/frameworks/average-agent-work.md",
+  "test"
+ ],
+ [
+  "4wo",
+  "2026-12-21",
+  "We wont get for now more than one client a d..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4wp",
+  "2026-12-21",
+  "We wont go back in time for previous judgeme..",
+  "-",
+  0,
+  "",
+  "test"
+ ],
+ [
+  "4wq",
+  "2026-12-21",
+  "And for me our website is enough to judge th..",
+  "-",
+  4,
+  "tools/lib/build-match-step.mjs",
+  "test"
+ ]
+]

@@ -120,7 +120,7 @@ unverified projects, from "Upload API".
 ## Failure modes
 - A logo placed outside the 1235 x 338 safe area is cut on phones
   and desktop [S42].
-- A 4K file at 8 Mbps looks soft; use the 4K bitrate [S44].
+- We export no 4K film: 1080p at 8 Mbps (12 at 60 fps) [S44].
 
 ## Reading note for 2026-12-14 [S14409]
 Google's help pages now fold the size tables behind headings that a
@@ -134,8 +134,8 @@ hours) and the Shorts text were re-read and match.
   for new channels, which looks like a bug [S2].
 - A custom Shorts thumbnail is recommended at 9:16; what happens to a
   16:9 file is not stated, so supply 9:16 [S2].
-- Uploading 4K at 1080p bitrate is the commonest quality loss; set
-  the bitrate from the table above [S44].
+- Uploading 1080p below 8 Mbps loses quality; set the bitrate from
+  the table above [S44].
 - Reusing a 16:9 ad as a Short loses the sides; re-frame, do not
   scale [judgment].
 
@@ -146,7 +146,7 @@ hours) and the Shorts text were re-read and match.
   1080p at 8 Mbps, custom 16:9 thumbnail with a face and under six
   words [judgment]. Add subtitles as a track, not burned in, so
   captions can be edited.
-- A product film for a showroom screen: 4K at 35 to 45 Mbps, but
+- A product film for a showroom screen: 1080p at 8 Mbps, but
   deliver the file through the client, not YouTube, if it will play
   offline [judgment].
 - Music or sports clip with licensed content: expect a claim at

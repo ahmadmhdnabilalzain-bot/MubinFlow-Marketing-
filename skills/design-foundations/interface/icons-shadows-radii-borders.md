@@ -14,8 +14,9 @@ shadow sizes are the pack's own [judgment].
 
 - Sizes: 16 (inline with 14 to 16 px text), 20 (buttons and fields), 24
   (default), 32 (feature lists), 48 (empty states). [judgment]
-- One family, one stroke: 1.5 px at 24 px for a regular look, 2 px for a
-  bold look; filled for selected, outline for default.
+- One family, one stroke: 1 to 1.25 px on screen interface icons, 1.25
+  px at 16 px and below; filled for selected, outline for default.
+  Print, signage and pictogram sets keep their own heavier line.
 - Do not mix icon styles: filled, outline, hand-drawn and 3D never share
   a screen. The one allowed pair is outline default with a filled
   twin for "selected", and the rule is written in the design notes.
@@ -57,8 +58,8 @@ shadow sizes are the pack's own [judgment].
 --sh-3: 0 16px 40px rgb(16 24 40 / .18);
 ```
 
-- Shadow colour is the page's dark tone at 8 to 18 per cent, never pure
-  black; offset y larger than blur-free x; x = 0.
+- Shadow colour is the page's dark tone at 8 to 18 per cent; offset y
+  larger than blur-free x; x = 0.
 - Dark mode: shadows vanish; use a lighter surface and a 1 px border
   instead (built: `--sh-1: 0 0 0 1px #2c333d`) [S18].
 - Do not stack a shadow and a heavy border on the same card.
@@ -91,7 +92,7 @@ shadow sizes are the pack's own [judgment].
 - Outline against filled icons: outline fits navigation and quiet
   UIs; filled fits an active state or a small size. Use one style in
   a set, and a filled twin only for "selected".
-- Icon set: draw from one family at one stroke (1.5 or 2 px at 24 px).
+- Icon set: draw from one family at one stroke (1 to 1.25 px).
   Open-licence sets fit most work; read the licence file before
   shipping, and never mix sets.
 - Radii: one radius step per component class (8 for controls, 12 to 16

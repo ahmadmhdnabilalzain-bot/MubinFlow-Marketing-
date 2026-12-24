@@ -30,7 +30,8 @@ and should be re-read before a client brief.
 
 1. Ask for a review 5 to 7 days after delivery for consumables, longer
    for items that need use time. [judgment]
-2. Send by email and WhatsApp (with consent); make the star rating
+2. The client sends it on its own email or WhatsApp, with consent (we
+   sell no messaging campaigns); make the star rating
    one tap and the text optional.
 3. Ask for a photo; photo reviews persuade more than text. [judgment]
 4. Never gate: send the request to every buyer, not only the happy.
@@ -60,13 +61,14 @@ and should be re-read before a client brief.
 - Ask permission in writing before reposting a customer photo; credit
   by first name or handle.
 - Keep a record of consent for each use; remove on request.
-- Prefer short videos from real buyers for ads; label paid creators as
-  advertising per the rules in the compliance pack.
+- Buyer videos and paid creators are not sold until talent signs up:
+  advice only. A client that runs its own labels them as advertising
+  per the rules in the compliance pack.
 
 ## Failure modes
 
-- Review drought on a new product: seed through samples with honest
-  disclosure of the gift, never through compensation on Amazon. [S31]
+- Review drought on a new product: the client may seed samples, with
+  honest disclosure of the gift, never through compensation on Amazon. [S31]
 - A single bad batch dragging the rating: fix, reply, and request
   fresh reviews from recent buyers.
 - Reviews copied across product variants incorrectly.
@@ -104,8 +106,8 @@ date read before acting.
 Pages cited here were fetched again on 2026-12-14 and the figures checked
 against the page text by script, with every mismatch read by hand: [S32]
 [S14460] [S30].
-Not readable today (bot check, script-only page or empty): [S31]. Lines resting
-only on them keep the earlier dated reading and are [unverified] until a person
-opens the page.
+[S31] was read on 2026-12-24: a review may not be created, edited or
+removed for payment, refund, discount, product or gift card, and a seller
+may ask only for an honest, unrewarded review.
 Items tagged [judgment] are the pack's own methods; the vendor settings they
 rest on are the ones cited in the section above them.

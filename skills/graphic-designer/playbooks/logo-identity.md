@@ -39,9 +39,10 @@ if any, `creative-brief`, usage list (where the logo appears).
    print profile and, for every colour, the nearest Pantone reference
    labelled "confirm on the swatch book"; measure contrast of each
    pair (colour framework).
-7. Arabic lockup: design the Arabic wordmark in the same pass, not a
-   Latin mark with Arabic text added (Arabic typography and bilingual
-   playbooks). Arabic marks read right to left; decide lockup
+7. Arabic lockup: only when the client has an Arabic name (a Latin
+   brand name stays in Latin letters): design the Arabic wordmark in
+   the same pass, not a Latin mark with Arabic text added (Arabic typography
+   and bilingual playbooks). Arabic marks read right to left; decide lockup
    stacking and alignment.
 8. Misuse list: stretching, recolouring, effects, busy backgrounds,
    cropping; show each as a spec, not a picture.
@@ -133,7 +134,8 @@ Creative Director in rounds.
 ## Choosing
 
 - New brand, no mark: build from the idea sentence in vector on a grid,
-  Arabic wordmark in the same pass. Not a Latin mark with Arabic
+  Arabic wordmark in the same pass, only for the client's own Arabic
+  name. Not a Latin mark with Arabic
   typed beside it.
 - Existing poor file: rebuild the mark in vector from the client's
   best artwork. Near alternative: auto-trace, only for a rough mark; it

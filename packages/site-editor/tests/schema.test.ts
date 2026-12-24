@@ -13,8 +13,8 @@ const key = (k: string) => /^colour\d+$/.test(k) ? "colour"
   : k === "title" ? "titleText" : k;
 
 describe("schema derivation, every preset", () => {
-  it("covers the three backgrounds and the sixteen effects", () => {
-    expect(MARKETING_EDITOR_PRESETS).toHaveLength(19);
+  it("covers the three backgrounds and the ten offered effects", () => {
+    expect(MARKETING_EDITOR_PRESETS).toHaveLength(13);
   });
   for (const n of MARKETING_EDITOR_PRESETS) {
     it(`${n}: colours, ranges and defaults agree with the shader`, () => {
@@ -37,7 +37,7 @@ describe("schema derivation, every preset", () => {
     });
   }
   it("marks the preview-only controls as not exported", () => {
-    const s = marketingEditorSchema("orb");
+    const s = marketingEditorSchema("beams");
     const pv = s.controls.filter((c) => !c.exported).map((c) => c.key);
     expect(pv.sort()).toEqual(["paused", "pointerX", "pointerY", "time"]);
   });
@@ -49,7 +49,8 @@ describe("schema derivation, every preset", () => {
 
 describe("sections", () => {
   it("exist for every demo and add words, layout and mode", () => {
-    for (const d of MARKETING_DEMOS) {
+    for (const d of MARKETING_DEMOS.filter((x) =>
+      MARKETING_EDITOR_PRESETS.includes(x.name))) {
       const s = marketingEditorSchema(d.name, true);
       expect(s.kind).toBe("section");
       const k = s.controls.map((c) => c.key);
@@ -63,7 +64,7 @@ describe("sections", () => {
 });
 
 describe("settings at the edge", () => {
-  const s = marketingEditorSchema("orb");
+  const s = marketingEditorSchema("beams");
   it("rejects an unknown key, a wrong type and a bad colour", () => {
     expect(() => marketingEditorNormalise(s, { nope: 1 }))
       .toThrow(/unknown setting/);
@@ -90,14 +91,12 @@ describe("export goes through marketingExportEffect", () => {
     expect(marketingEditorExport(s, set).html).toBe(want.html);
     expect(want.html).toContain("1.25");
   });
-  it("carries the atlas file only while the toggle is on", () => {
+  it("always carries a card effect's atlas file", () => {
     const s = marketingEditorSchema("gallery");
     expect(marketingEditorExport(s, {}).html).toContain("atlas-cobalt.jpg");
-    expect(marketingEditorExport(s, { atlas: false }).html)
-      .not.toContain("atlas-cobalt.jpg");
   });
   it("makes a section page with the edited words, escaped", () => {
-    const s = marketingEditorSchema("orb", true);
+    const s = marketingEditorSchema("beams", true);
     const out = marketingEditorExport(s, { title: "A <b>&</b> B",
       layout: "full" });
     expect(out.kind).toBe("page");

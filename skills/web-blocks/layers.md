@@ -71,7 +71,7 @@ Props (JSON):
 
 ## layer-stack
 
-Layers of picture, video, 3D scene, text or colour laid over one
+Layers of picture, video, landscape, text or colour laid over one
 canvas with blend modes, masks and effect passes.
 
 **Package:** `@payroll/marketing-layer-stack`, `mountStack` (mount)

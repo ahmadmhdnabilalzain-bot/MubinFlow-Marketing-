@@ -257,7 +257,7 @@
 - publisher: Amazon Customer Service
 - url: https://www.amazon.ae/gp/help/customer/display.html?nodeId=GLHXEX85MENUE4XF
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-24
 - tier: P
 - supports: compensated and incentivised review rules
 

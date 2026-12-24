@@ -54,9 +54,9 @@ nothing in AED a month.
   state that something is compliant.
 - Owners often want a short, confident message on a phone, in Arabic
   or English; send the one-line safe wording and keep the detail
-  in the appendix. A senior figure may ask for the claim in person;
-  the agent cannot attend: it prepares the two-minute brief for the
-  Account Manager.
+  in the appendix. A senior figure may ask for a call: we hold no
+  calls or meetings; the Account Manager answers in writing from your
+  two-minute brief.
 
 ## Tools
 - **Table or sheet** with the before and after, the change log and the
@@ -95,8 +95,8 @@ caveat. The Account Manager sends it, in writing, by a named date.
 3. **Refuse an unrecorded side agreement:** a different basis is
    used only if the client's own written instruction is on file, and
    it travels with the caveat.
-4. **File a note of any call** the same day: who, when, what was
-   said, what was agreed.
+4. **File a note of any written instruction** the same day: who, when,
+   what was said, what was agreed. (We hold no calls or meetings.)
 5. **Hand off:** the draft is a line in the hand-off table, with the
    Account Manager as owner and a date.
 Done when the draft is in the hand-off table with a date. Worked:

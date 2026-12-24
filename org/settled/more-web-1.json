@@ -1,0 +1,47 @@
+{
+ "topic": "web-1 clashes",
+ "about": [
+  "Clashes met while reading the web-developer pack, with no settled file of",
+  "their own."
+ ],
+ "items": [
+  {
+   "question": [
+    "May a smooth-scroll library such as Lenis be used?"
+   ],
+   "answer": [
+    "Held in the pack as: no. Native scroll is read, never taken over,",
+    "and no smooth-scroll library is added. The lead confirms."
+   ],
+   "condition": [
+    "Applies to what we build. Studying a site that uses one is fine."
+   ],
+   "authority": [
+    "Owner: ui-bans-3 item 103 (4sh), newer than LEDGER 4dx and 4ep."
+   ],
+   "date": "2026-12-24",
+   "places": [
+    {
+     "at": "docs/ledger/readings/part-06.md:521",
+     "says": "Motion and Lenis (MIT) are the default",
+     "becomes": "Lead: mark the Lenis half replaced by 4sh item 103"
+    },
+    {
+     "at": "skills/website-guide/anti-patterns-2.md:46",
+     "says": "native scroll everywhere; read, never taken over",
+     "becomes": "Stays"
+    },
+    {
+     "at": "skills/web-developer/frameworks/open-motion-stack.md",
+     "says": "Lenis in the stack",
+     "becomes": "Removed (mended)"
+    },
+    {
+     "at": "skills/web-developer/library/w2/smooth-scroll.md",
+     "says": "another lane's file",
+     "becomes": "Its lane checks it"
+    }
+   ]
+  }
+ ]
+}

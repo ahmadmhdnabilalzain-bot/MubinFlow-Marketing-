@@ -31,9 +31,10 @@ analytics; the workspace's account count (for cost).
    ([connect flow](connect-flow.md),
    [scopes](scopes-and-access.md)).
 3. **Cost check.** Run the plan through the checker with the
-   workspace count. Done when the marginal price is inside AED 300 to
-   400 or the costing analyst has the note and the managing director
-   has settled it ([pricing](pricing-and-cost.md)).
+   workspace count. Done when the cost is under half the smaller
+   package price (AED 2,500), or the costing analyst has the note and
+   the managing director has settled it
+   ([pricing](pricing-and-cost.md)).
 4. **Build the plan JSON.** One row per platform entry: time,
    `customContent`, media with size and length, key. Done when
    `node skills/zernio/scripts/check-zernio-plan.mjs plan.json`
@@ -45,9 +46,10 @@ analytics; the workspace's account count (for cost).
    platform and read it back. Done when the preview matches the
    approved artwork and the client has seen the first draft.
 7. **Client sees the month.** Send the grid: day, time (Gulf), platform,
-   piece. Done when the client released it, changed it, or 48 hours
-   passed with no reply, which counts as approval (4ry), except for a
-   regulated client: a person releases it.
+   piece. A reminder goes at 24 hours; one free round of changes per
+   piece (5ba). Done when the client released it, changed it, or 48
+   hours passed with no reply, which counts as approval (4ry), except
+   for a regulated client, who gives their own yes.
 8. **Queue.** Create each post with `scheduledFor`, `timezone:
    "Asia/Dubai"`, an `Idempotency-Key` and per-entry captions
    ([posting](posting-request.md),
@@ -93,7 +95,7 @@ analytics; the workspace's account count (for cost).
 - Webhook or poll for the log: webhooks per target, with the daily
   reconciliation ([webhooks](webhooks.md)).
 - Add analytics scope now or later: only on the client's yes, and by
-  a new connect; best hours need 20 posts anyway
+  a new connect; best hours need 40 posts anyway
   ([analytics](analytics.md)).
 - Not suited: a client who wants replies, boosts or stickers handled;
   those are other services or the app.

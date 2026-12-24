@@ -5,7 +5,6 @@ background:radial-gradient(70% 55% at 50% 100%,
 color-mix(in srgb,var(--accent) 55%,#0d0f11),#0d0f11 70%)}
 .blk-object .bk-solid{max-width:64rem}
 .blk-object .bk-solid img{border:0;box-shadow:var(--bk-lift)}
-.blk-object .bk-ghost,.blk-object .bk-base{display:none}
 .blk-object .bk-facts{gap:0 3rem;margin-block-start:2rem}
 .blk-object .bk-facts li{border-block-start-width:4px;
 font-size:clamp(1.6rem,2.6vw,2.4rem);font-weight:600;color:var(--ink);

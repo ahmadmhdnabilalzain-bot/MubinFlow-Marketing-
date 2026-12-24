@@ -122,8 +122,9 @@ read in compliance, not here.
   `بيكون`); a halal claim is a certificate claim [S5924].
 - Chance: `اربح` (win) with a paid entry, `سحب` (draw), `رهان`,
   `يانصيب`; `ربح` also means profit, so a line that wins and pays can
-  read as chance [judgment]. The regulator for chance games was not
-  read; any prize draw goes to the client's adviser.
+  read as chance [judgment]. Lottery and commercial gaming are licensed
+  by the General Commercial Gaming Regulatory Authority [S41103]; any
+  prize draw goes to the client's adviser.
 - Result: any cue is `unsure` with the cue named; a clear promotion
   is a level 2 finding.
 

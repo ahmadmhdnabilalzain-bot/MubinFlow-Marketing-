@@ -55,8 +55,9 @@ and dates.
 - Cited in English, absent in Arabic: the Arabic page is thin,
   missing, or lacks the Arabic brand name; fix the page, not the
   prompt [judgment].
-- Present for MSA, absent for colloquial and Arabizi: add the
-  colloquial phrasing to FAQs and reviews; do not stuff keywords.
+- Present for MSA, absent for colloquial and Arabizi: report it; add
+  colloquial phrasing to FAQs only where the client asks for dialect.
+  Never write reviews; do not stuff keywords.
 - Answer gives the English-page fact on an Arabic prompt: facts
   differ between languages; run the
   [wrong facts playbook](playbooks/wrong-facts.md).

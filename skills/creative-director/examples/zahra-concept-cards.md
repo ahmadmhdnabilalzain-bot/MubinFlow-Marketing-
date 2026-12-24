@@ -8,13 +8,16 @@
 
 ## Cards
 Twelve cards were drafted; the gates dropped those with a stock image or a
-missing product, and two were kept to show. Nothing about cost or who
+missing product, and five were kept to show. Nothing about cost or who
 wrote which card reaches the client.
 
 | Card | Headline | Idea | Shown |
 |---|---|---|---|
 | card-p-1 | Rooms that feel settled | rooms as lived in | yes |
 | card-s-1 | Furniture, priced in full | prices on the piece | yes |
+| card-t-1 | Made for your majlis | the room measured | yes |
+| card-p-2 | Sit down, stay long | a long family evening | yes |
+| card-s-2 | See it in your light | one chair, three hours | yes |
 
 ## Open items
 | Item | Owner | Due |

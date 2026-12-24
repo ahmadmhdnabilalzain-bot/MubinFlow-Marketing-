@@ -17,22 +17,21 @@ the claims and licence logs, and the creative director's note.
 ## Steps
 1. **Hold the delivery line first.** Container, frame rate, loudness
    basis, true peak and sound format come from the line, not from the
-   social figures. Cinema is mastered by a house to a DCP. A scope
-   (2.39:1) frame sits at 2048 x 858 in 2K or 4096 x 1716 in 4K, and
-   a 3840 x 1608 file is a master for conforming; the exhibitor
-   decides [judgment]. The index of the standard is [S51]; sizes
+   social figures. Cinema is mastered by a house to a DCP. Our films
+   top out at 1920 wide (no 4K); whether a 2048-wide cinema package is
+   allowed is open, so hold a cinema line that asks more. The index of
+   the standard is [S51]; sizes
    and the room-level loudness are in
    [the cinema file](../../platform-specs/ads/broadcast-cinema-and-anghami.md).
    Cinema loudness is read in the room's own measure (an Leq(m)
    figure), not in -23 LUFS and -1 dBTP, which are broadcast
    figures [S4]. Done when each figure is `given` or `held: line
    not received`.
-2. **Read every shot at 100 per cent.** Split each frame of a 3840
-   wide master into tiles the size of the review screen (four tiles
-   of 1920 x 1080 cover it) and read the first, middle and last
-   frame of every shot plus every cut, so the frame is judged at the
-   size it is projected. Done when each shot has a row.
-3. **Run the full-rate read on any shot that carries a hand, a face,
+2. **Read every shot through the note and the measures.** No Claude
+   call receives frames cut from a film (`LEDGER.md` 4ox): ask the
+   Gemini note for each shot and cut at full size, and set it beside
+   the difference scores. Done when each shot has a row.
+3. **Ask a second, closer note on any shot that carries a hand, a face,
    a pour, a word or a number** ([hands](#hands-and-small-anatomy)).
 4. **Read the words**: every sign, label and title against the
    approved strings, and Arabic by the machine check and the reader
@@ -59,17 +58,14 @@ the claims and licence logs, and the creative director's note.
 The viewer samples at one frame a second by default and can miss
 what lasts less than a second [S11]; a clean answer at 0.6 sure does
 not clear a hand. Rules:
-- Ask the host for every frame of the shot (24 a second), or for the
-  difference scores and the frames around each jump
-  ([tools](../tools.md)). Read the finger count and joint in each.
-- One count that differs in a sample is a fault until the full-rate
-  frames are read. Spacing tells the run length: seven samples of a
-  2.1 s shot are about 7 frames apart at 24 fps, so a bad sample
-  stands for 1 to 13 frames (up to two gaps of 7, less 1), up to
-  0.54 s, visible on a large screen.
+- Ask the viewer for a higher rate on that shot only (up to 24 a
+  second [S18604]) and read its difference scores at full rate
+  ([tools](../tools.md)). You read no frames yourself (4ox).
+- A finger count or joint the note doubts, or a jump in the scores
+  there, is a fault until a full-rate note clears it.
 - The usable range ends at the earlier of two times: the viewer's
-  time less its one-second slack, and the first bad frame read by
-  tool. It starts at the later of the matching starts
+  time less its one-second slack, and the first jump in the
+  difference scores. It starts at the later of the matching starts
   ([range](../frameworks/severity-and-the-budget.md)).
 - If the shot is the hero moment, a range shorter than the cut is no
   range: refuse the attempt. Count attempts from the host's record;
@@ -78,7 +74,7 @@ not clear a hand. Rules:
 
 ## Choosing
 
-- **Frame-by-frame at 100 per cent**: a cinema line or a craft entry;
+- **Shot-by-shot full read**: a cinema line or a craft entry;
   does not fit a phone-only social film, where the audit is enough.
 - **Spot frames at cuts, titles and effects**: a screening check after a
   full read; does not replace it.
@@ -100,8 +96,8 @@ not clear a hand. Rules:
 - Never write that the film would win, or that anyone watched it.
 
 ## Quality gate
-Every shot has a row at 100 per cent; every carried hand or face has
-a full-rate read or a hold; every figure is given or held.
+Every shot has a row; every carried hand or face has a full-rate
+note or a hold; every figure is given or held.
 
 ## Output
 A film review with a fix list by timecode and owner. Worked:
@@ -115,4 +111,4 @@ A film review with a fix list by timecode and owner. Worked:
 
 ## Effort
 A 60-second film: about 90 minutes plus the viewer's and the tools'
-runs; 1440 frames at 24 fps, read by shot and cut, not all by eye.
+runs.

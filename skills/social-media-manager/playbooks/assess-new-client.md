@@ -83,9 +83,9 @@ reads the client's own account in full, post by post, against the
 five stored rivals of its category (`org/category-rivals.json`),
 watches every video, and reports faults, gaps, repetition and
 dullness with stills. The plan must beat both the client's best and
-every rival's best on each content type. The study runs before the
-quote, in parallel with the assessments, so the plan behind the quote
-is already made.
+every rival's best on each content type. The price is the
+package price, fixed before the study; the study feeds the plan, not
+the price.
 
 ## Two tracks
 

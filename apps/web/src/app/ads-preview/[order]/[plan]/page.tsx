@@ -97,6 +97,7 @@ export default async function AdsPreview({ params, searchParams }: {
           <label className={SM}>{t("note")}
             <WordGuard kind="other">
               <textarea name="note" required dir="auto"
+                data-testid={`note-${c.id}`}
                 className="mt-1 w-full rounded-xl border p-2" />
             </WordGuard></label>
           <Button type="submit" variant="outline">{t("change")}</Button>

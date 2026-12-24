@@ -94,7 +94,7 @@ export const badge = defineComponent<Props>({
   meta: {
     id: 'gfx-badge',
     family: 'graphics',
-    purpose: 'A circle, burst, ribbon or tag with a price or percentage '
+    purpose: 'A circle with a price or percentage '
       + 'that pops into place beside the product and then holds still.',
     notFor: 'A figure that is not true or not allowed in the market '
       + '(prices and discounts need sign-off); a price that changes '
@@ -102,13 +102,13 @@ export const badge = defineComponent<Props>({
     languages: ['en', 'ar'],
     example: {
       from: 0, to: 89,
-      props: { shape: 'burst', figure: { text: '30%', lang: 'en' },
+      props: { shape: 'circle', figure: { text: '30%', lang: 'en' },
         caption: { text: 'OFF', lang: 'en' }, x: 0.75, y: 0.3,
         size: 360, rotation: -8 },
     },
   },
   props: [
-    p.oneOf('shape', 'circle, burst, ribbon or tag.',
+    p.oneOf('shape', 'The plate behind the lettering: a circle.',
       ['circle', 'burst', 'ribbon', 'tag'], 'circle'),
     p.text('figure', 'The price or percentage; static once in.'),
     p.text('caption', 'A small word under it: off, new.',
@@ -117,7 +117,7 @@ export const badge = defineComponent<Props>({
       { def: 0.5, min: 0, max: 1 }),
     p.num('y', 'Centre down the safe zone, 0 to 1.',
       { def: 0.5, min: 0, max: 1 }),
-    p.num('size', 'Width of a circle or burst, px at 1080 wide.',
+    p.num('size', 'Width of the circle, px at 1080 wide.',
       { def: 340, min: 160, max: 560 }),
     p.int('points', 'Points of a burst, 12 to 24.',
       { def: 16, min: 12, max: 24 }),

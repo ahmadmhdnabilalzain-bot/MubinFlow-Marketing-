@@ -10,6 +10,10 @@ wheels, steering and body motion, and which add-ons are safe to use.
 Driving the rig is in vehicle-motion-paths.md; paint and glass in
 vehicle-materials-lighting.md.
 
+Client pieces: the object comes from a generated, scanned or supplied
+model (SKILL.md principle 12, `LEDGER.md` 5bd). Shapes built by script
+here are for tests and camera plans only.
+
 ## Choosing
 
 Kind of brief: what fits, what does not, and why. Say in the job note

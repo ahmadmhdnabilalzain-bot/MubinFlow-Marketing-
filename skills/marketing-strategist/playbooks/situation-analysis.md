@@ -77,12 +77,11 @@ CRM or booking records.
 7. **Profile competitors.** Run the
    [competitor playbook](competitor-analysis.md). Done when five to
    eight rivals are mapped with offers, live ads and share of search.
-8. **Check the company.** Interview the owner or operator for 45
-   minutes on capacity, margin per product, best customers, what they
-   refuse to do and the sales process. Done when you know the unit
-   economics that bound the plan: contribution per sale, capacity and
-   payback (method in the [measurement](../../measurement/SKILL.md)
-   pack, unit economics file).
+8. **Check the company.** Send the owner or operator written questions in the
+   app on capacity, margin per product, best customers, what they refuse to do
+   and the sales process. Done when you know the unit economics that bound the
+   plan: contribution per sale, capacity and payback (method in the
+   [measurement](../../measurement/SKILL.md) pack, unit economics file).
 9. **Write the diagnosis.** Name the one to three obstacles that
    explain the gap (see [strategy kernel](../frameworks/strategy-kernel.md)).
    Done when each obstacle cites evidence from steps 1 to 8.

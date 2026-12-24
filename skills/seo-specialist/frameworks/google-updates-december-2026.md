@@ -1,42 +1,43 @@
 # Framework: Google updates, December 2026 note
 
-Verified: 2026-12-14. This is a dated note. Re-open the Search Status
+Verified: 2026-12-24. This is a dated note. Re-open the Search Status
 Dashboard before using it; its facts change within days. [S123]
 
-Use when: a client's organic numbers move in late 2025 to December 2026,
-or someone wants to launch, test or migrate during December.
+Use when: a client's organic numbers move in late 2025 to early 2027,
+or someone wants to launch, test or migrate around an update.
 
-## What the dashboard shows on 2026-12-10 (re-read 2026-12-14: same)
+## What the dashboard shows on 2026-12-24
 
-- **December 2026 core update: announced, not yet released.** Google
-  posted it on 24 November 2026 as scheduled for release in December,
-  and described it as improvements to how its systems understand and
-  rank relevant content, including for longer and more complex
+- **December 2026 core update: complete.** Preannounced 24 November,
+  released 2 December, complete 18 December; all locations and
+  languages. Google described improvements to how its systems understand
+  and rank relevant content, including for longer and more complex
   questions, and to personalised results for people who have
-  personalisation on. It applies to all locations and languages. [S123]
-  At the verified date the entry has no rollout start and no end; the
-  dashboard history on 2026-12-14 still lists it as "Information" with
-  no duration.
-- **December 2026 spam update: complete.** Released 8 December 2026,
-  rollout complete 9 December; global, all languages. [S123]
-- **November 2026 core update: complete.** 10 to 24 November 2026. [S123]
+  personalisation on. [S123]
+- **January 2027 core update: preannounced 16 December, not yet
+  released.** Scheduled for January 2027; it focuses on how systems
+  evaluate content, including freshness, especially for longer, more
+  complex questions. [S123]
+- **December 2026 spam update: complete**, 8 to 9 December; global.
+  [S123]
+- **November 2026 core update: complete**, 10 to 24 November. [S123]
 - Earlier 2026 entries: core updates in March and May; spam updates in
   March, June, August and September; a Discover update in February.
   [S33] [S123]
 
 ## What to do, in order
 
-1. **Freeze, do not fix.** Do not launch a redesign, migration, large
-   template change or test between the release of the core update and one
-   week after its completion on the dashboard; attribution is lost.
+1. **Read the December window now.** Google says to wait at least a
+   full week after completion, so from 25 December compare a week after
+   18 December with the week before 2 December. [S32]
+2. **Take a baseline for January.** Export Search Console performance
+   for the last 28 days and the same days a year earlier, by page,
+   query, country and device, split Arabic and English. Save it with
+   the date. [S32]
+3. **Freeze for the January release, do not fix.** Do not launch a
+   redesign, migration, large template change or test between its
+   release and one week after completion; attribution is lost.
    [S32][judgment]
-2. **Take a baseline now.** Export Search Console performance for the
-   last 28 days and the same days a year earlier, by page, query,
-   country and device, split Arabic and English. Save it with the
-   date. This is the "before" window. [S32]
-3. **Read the right window later.** Google says to wait at least a full
-   week after completion, then compare that week with the week before
-   the rollout began. [S32]
 4. **Size the move before acting.** Small drop (position 2 to 4): leave
    the pages alone. Large, sustained drop (4 to 29): assess the whole
    site against Google's helpful-content questions. [S32]
@@ -72,18 +73,14 @@ system run, not on request. [S111][judgment]
 
 ## Reporting wording for the client
 
-"A broad Google update was announced on 24 November and is scheduled
-for December. We have saved the numbers from before it. We make no
-changes to your site's templates until a week after it ends, then we
-compare like with like and tell you what moved and why."
+"A broad Google update ran from 2 to 18 December and another is
+scheduled for January 2027. We have saved the numbers from before each.
+We compare like with like a week after an update ends and make no
+template changes while one is rolling out."
 
 
-## Reading on 2026-12-14 (the 2026-12-10 reading is kept above)
+## Planning range and pace
 
-- The ranking-updates page still lists the December 2026 core update
-  (24 November) as information only: no rollout start or end is
-  shown. The December 2026 spam update (8 December) shows a duration
-  of 1 day 4 hours, so it is complete [S14014].
 - Past durations on the same page give a planning range: core
   rollouts of about 11 to 18 days (March 2026 12 days, May 2026 11
   days, November 2026 13 days, December 2025 18 days); spam

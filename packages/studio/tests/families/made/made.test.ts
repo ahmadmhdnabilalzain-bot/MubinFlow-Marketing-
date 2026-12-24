@@ -72,21 +72,21 @@ describe('scene-3d', () => {
       .join(' ')).toMatch(/at most 24 letters/);
     expect(refusals('scene-3d', { ...p, text: 'Dubai' }, layer)).toEqual([]);
   });
-  it('takes text only for type, and names its flights', () => {
-    expect(refusals('scene-3d', { subject: 'bottle', text: 'hi',
-      source: 'layer' }, layer).join(' ')).toMatch(/only subject "text"/);
-    expect(refusals('scene-3d', { subject: 'bottle', flight: 'zoom',
-      source: 'layer' }, layer).join(' ')).toMatch(
+  it('refuses a subject made from shapes, and names its flights', () => {
+    for (const subject of ['bottle', 'sculpture', 'block']) {
+      expect(refusals('scene-3d', { subject, source: 'layer' }, layer)
+        .join(' ')).toMatch(/built from shapes/);
+    }
+    expect(refusals('scene-3d', { subject: 'text', text: 'Dubai',
+      flight: 'zoom', source: 'layer' }, layer).join(' ')).toMatch(
       /flight must be one of: orbit, push, spline, still/);
-    expect(refusals('scene-3d', { subject: 'bottle', flight: 'spline',
-      source: 'layer' }, layer)).toEqual([]);
   });
   it('takes the client\'s own model as subject file, by its id', () => {
     expect(refusals('scene-3d', { subject: 'file', file: 'my-bottle',
       source: 'layer' }, layer)).toEqual([]);
     expect(refusals('scene-3d', { subject: 'file', source: 'layer' },
       layer).join(' ')).toMatch(/subject "file" needs the id/);
-    expect(refusals('scene-3d', { subject: 'bottle', file: 'x',
+    expect(refusals('scene-3d', { subject: 'text', text: 'Dubai', file: 'x',
       source: 'layer' }, layer).join(' ')).toMatch(/only subject "file"/);
   });
   it('plays its sequence', () => {
@@ -153,8 +153,8 @@ describe('puppet-figure', () => {
     expect(at('wave', 30)).not.toBe(at('still', 30));
     expect(at('wave', 30)).not.toBe(at('wave', 0));
   });
-  it('refuses a motion it does not know, in words', () => {
-    expect(refusals('puppet-figure', { motion: 'dance' }).join(' ')).toMatch(
-      /motion must be one of: wave, nod, wave-nod, still/);
+  it('is off every film road, by name', () => {
+    expect(refusals('puppet-figure', { motion: 'wave' }).join(' '))
+      .toMatch(/puppet-figure: refused, it draws a person in code/);
   });
 });

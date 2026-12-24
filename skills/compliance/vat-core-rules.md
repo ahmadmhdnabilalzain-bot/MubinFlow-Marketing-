@@ -12,6 +12,9 @@ the agent lists facts. Return dates and the reverse charge are in
 [the filing file](vat-filing-and-reverse-charge.md); invoice format
 from 2027 is in [the e-invoicing file](e-invoicing-agency-invoices.md).
 
+The agency is not VAT registered: it charges no VAT and recovers no
+input tax. Agency lines below apply only if it ever registers.
+
 ## Registration (Decree-Law Art 13, 17, 19; Exec Reg Art 7, 8)
 
 - Mandatory: a person with a place of residence in the State must

@@ -1,0 +1,2046 @@
+{
+  "topic": "words",
+  "note": [
+    "A string given as a list is one text",
+    "(join with a space; a file path joins with nothing)."
+  ],
+  "questions": [
+    {
+      "id": "headline-first-screen",
+      "question": "How many words is a website first-screen headline?",
+      "answer": [
+        "2 to 4 words is the aim; approved words stand as they are, and no",
+        "word count alone refuses a headline (4zc)."
+      ],
+      "condition": [
+        "A signed or client-approved headline stands word for",
+        "word."
+      ],
+      "authority": "LEDGER 4jh (2026-12-14); LEDGER 4zc (2026-12-22)",
+      "date": "2026-12-23",
+      "needsOwner": true,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "LEDGER.md",
+          "line": 1983,
+          "says": "Owner: 2-4 word headlines",
+          "becomes": "Per the owner's answer"
+        },
+        {
+          "file": "LEDGER.md",
+          "line": 4560,
+          "says": "Owner approved a 9-word headline",
+          "becomes": "Stays as written"
+        },
+        {
+          "file": [
+            "skills/web-developer/frameworks/",
+            "ux-writing-and-content.md"
+          ],
+          "line": 43,
+          "says": "2 to 4 words",
+          "becomes": "One figure everywhere"
+        },
+        {
+          "file": "skills/web-developer/frameworks/cro-page-design.md",
+          "line": 82,
+          "says": "2 to 4 words",
+          "becomes": "One figure everywhere"
+        },
+        {
+          "file": [
+            "skills/web-developer/playbooks/",
+            "first-screen-category-leader.md"
+          ],
+          "line": 32,
+          "says": "4 to 7 words",
+          "becomes": "One figure everywhere"
+        },
+        {
+          "file": "skills/copywriter/playbooks/first-screen-company-site.md",
+          "line": 64,
+          "says": "4 to 7 words",
+          "becomes": "One figure everywhere"
+        },
+        {
+          "file": "docs/standards/seo-geo-answer-blocks.md",
+          "line": 18,
+          "says": "H1 of 4 to 7 words",
+          "becomes": "One figure everywhere"
+        },
+        {
+          "file": "tools/lib/gate-rules-card.mjs",
+          "line": 154,
+          "says": "3 to 12 words on our site",
+          "becomes": "Outer limit only, or the one figure"
+        },
+        {
+          "file": "org/cd-rubric.json",
+          "line": 15,
+          "says": "Fails at 8 words or more",
+          "becomes": "Unchanged unless the owner picks 2 to 4"
+        }
+      ],
+      "recommendation": [
+        "4 to 7 words as the writers' aim; the 3 to 12 gate",
+        "as outer limit; a signed or client-approved headline",
+        "is exempt."
+      ]
+    },
+    {
+      "id": "headline-fail-line",
+      "question": "At how many words does a headline fail review?",
+      "answer": [
+        "8 words or more, except the signed concept's",
+        "headline word for word."
+      ],
+      "condition": "Creative director's scoring of concepts and pieces.",
+      "authority": [
+        "org/cd-rubric.json and",
+        "packages/contract/src/marketing-cd.ts"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "org/cd-rubric.json",
+          "line": 15,
+          "says": "8",
+          "becomes": "Stays"
+        },
+        {
+          "file": "skills/creative-director/checklists/review-bar.md",
+          "line": 10,
+          "says": "8 or more fails",
+          "becomes": "Stays"
+        },
+        {
+          "file": "skills/judge-standards/standards-post.md",
+          "line": 136,
+          "says": "more than 8 fails",
+          "becomes": [
+            "8 words or more, signed headline exempt (and the",
+            "other four judge-standards files)"
+          ]
+        },
+        {
+          "file": "skills/creative-director/checklists/review-bar.md",
+          "line": 10,
+          "says": "8 words or more fails, bar the signed concept's",
+          "becomes": "stands"
+        }
+      ]
+    },
+    {
+      "id": "ad-image-headline",
+      "question": [
+        "How many words is the headline on an ad or post",
+        "image?"
+      ],
+      "answer": [
+        "At most 7 words. A platform's own character field",
+        "has its own limit."
+      ],
+      "condition": [
+        "Words printed on a picture, not platform text",
+        "fields."
+      ],
+      "authority": "Sourced playbooks; CD m15 figure is marked judgment",
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "skills/copywriter/frameworks/static-ad-copy-formats.md",
+          "line": 23,
+          "says": "at most 7",
+          "becomes": "Stays"
+        },
+        {
+          "file": "skills/graphic-designer/frameworks/small-screen.md",
+          "line": 21,
+          "says": "at most 7",
+          "becomes": "Stays"
+        },
+        {
+          "file": "skills/creative-director/library/m15/copy-direction.md",
+          "line": 68,
+          "says": "12 or fewer",
+          "becomes": "7 or fewer"
+        },
+        {
+          "file": [
+            "skills/creative-director/frameworks/",
+            "ad-format-library-2.md"
+          ],
+          "line": 16,
+          "says": "under 10",
+          "becomes": "under 8"
+        }
+      ]
+    },
+    {
+      "id": "printed-words-by-piece",
+      "question": "How many words may stand on screen at once?",
+      "answer": [
+        "Cover: at most 7. Film shot: at most 8 (last shot",
+        "10). Reel card: about 6, one line. Hook on screen: 4",
+        "to 6."
+      ],
+      "condition": [
+        "By kind of piece; captions of speech are a separate",
+        "rule."
+      ],
+      "authority": [
+        "Code checks (package-plan, social film script,",
+        "ad-script)"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "packages/package-plan/src/check.ts",
+          "line": 5,
+          "says": "cover 7",
+          "becomes": "Condition: cover"
+        },
+        {
+          "file": "tools/lib/social-film-script.mjs",
+          "line": 35,
+          "says": "8 a shot, 10 last",
+          "becomes": "Condition: film shot"
+        },
+        {
+          "file": "skills/copywriter/playbooks/video-and-reel-scripts.md",
+          "line": 52,
+          "says": "about 6",
+          "becomes": "Condition: card"
+        },
+        {
+          "file": "packages/engine/src/marketing/ad-script.ts",
+          "line": 188,
+          "says": "hook 4 to 6",
+          "becomes": "Condition: hook"
+        },
+        {
+          "file": "skills/creative-director/checklists/script-review.md",
+          "line": 29,
+          "says": "every on-screen line is 4 to 6 words",
+          "becomes": "for script hooks only"
+        }
+      ]
+    },
+    {
+      "id": "hook-window",
+      "question": "How soon must the hook land?",
+      "answer": [
+        "Line and subject in frame one, landed by 2 s;",
+        "measured at 3 s. Other surfaces read their own row",
+        "of the table."
+      ],
+      "condition": [
+        "Short video. YouTube long form 30 s, Snapchat 5 to 6",
+        "s."
+      ],
+      "authority": [
+        "skills/creative-director/frameworks/platform-native-creative.md,",
+        "which owns the number (pages read 2026-12-11)"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": [
+            "skills/creative-director/frameworks/",
+            "platform-native-creative.md"
+          ],
+          "line": 49,
+          "says": "the one table",
+          "becomes": "Stays"
+        },
+        {
+          "file": "packages/package-plan/src/check.ts",
+          "line": 4,
+          "says": "first beat 2 s at most",
+          "becomes": "Stays"
+        },
+        {
+          "file": "skills/copywriter/frameworks/ad-script-craft.md",
+          "line": 78,
+          "says": "about 1.5 s",
+          "becomes": "Cite the table"
+        },
+        {
+          "file": "skills/copywriter/frameworks/verbal-hooks-retention.md",
+          "line": 254,
+          "says": "about 1.5 s",
+          "becomes": "Cite the table"
+        },
+        {
+          "file": "skills/creative-director/checklists/signoff-review.md",
+          "line": 89,
+          "says": "3 s",
+          "becomes": "Cite the table"
+        }
+      ]
+    },
+    {
+      "id": "speech-pace-english",
+      "question": "How many spoken words a second in English?",
+      "answer": [
+        "Plan at 2.5; never more than 3 in one line. 15 s",
+        "holds at most 37."
+      ],
+      "condition": [
+        "Advert and explainer voice; a paused brand read may",
+        "run slower."
+      ],
+      "authority": [
+        "Code: ad-script-shapes and package-plan; sourced",
+        "copy packs"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "packages/engine/src/marketing/ad-script-shapes.ts",
+          "line": 16,
+          "says": "2.5 overall",
+          "becomes": "Stays"
+        },
+        {
+          "file": "packages/engine/src/marketing/ad-script-shapes.ts",
+          "line": 17,
+          "says": "3 a line",
+          "becomes": "Stays"
+        },
+        {
+          "file": "skills/copywriter/frameworks/ad-script-craft.md",
+          "line": 199,
+          "says": "2.5",
+          "becomes": "Stays"
+        },
+        {
+          "file": "skills/video-editing/rhythm-by-format.md",
+          "line": 40,
+          "says": "3 to 3.5 on vertical",
+          "becomes": "At most 3"
+        },
+        {
+          "file": [
+            "skills/film-producer/frameworks/",
+            "durations-and-versions.md"
+          ],
+          "line": 98,
+          "says": "2",
+          "becomes": "Condition: slow read; the cap is 2.5"
+        },
+        {
+          "file": [
+            "skills/social-media-manager/playbooks/",
+            "direct-the-video.md"
+          ],
+          "line": 32,
+          "says": "2 to 2.5",
+          "becomes": "Stays (inside cap)"
+        },
+        {
+          "file": [
+            "skills/generation-specialist/playbooks/",
+            "speech-to-camera.md"
+          ],
+          "line": 36,
+          "says": "2.5 to 3",
+          "becomes": "Plan at 2.5"
+        },
+        {
+          "file": "skills/creative-director/checklists/script-review.md",
+          "line": 36,
+          "says": "explainer: at most 2.5 words a second, 3 in one line",
+          "becomes": "stands as the explainer condition"
+        }
+      ]
+    },
+    {
+      "id": "speech-pace-arabic",
+      "question": "How many spoken words a second in Arabic?",
+      "answer": [
+        "No one figure holds. Recommended: plan at about 2",
+        "(110 to 130 a minute), then time the real take."
+      ],
+      "condition": "Arabic voice only.",
+      "authority": [
+        "Planning guides marked judgment; no source measured",
+        "today"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": true,
+      "places": [
+        {
+          "file": "skills/media-generation/voice-arabic.md",
+          "line": 129,
+          "says": "110 to 130 a minute",
+          "becomes": "Keep as the planning figure"
+        },
+        {
+          "file": "skills/video-production/preproduction.md",
+          "line": 11,
+          "says": "110 to 150",
+          "becomes": "Same figure"
+        },
+        {
+          "file": [
+            "skills/film-producer/frameworks/",
+            "durations-and-versions.md"
+          ],
+          "line": 101,
+          "says": "same as English",
+          "becomes": "Same figure"
+        },
+        {
+          "file": [
+            "skills/generation-specialist/playbooks/",
+            "batch-variants-and-localisation.md"
+          ],
+          "line": 58,
+          "says": "2.5 to 3 a second",
+          "becomes": "Same figure"
+        }
+      ]
+    },
+    {
+      "id": "subtitle-line-length",
+      "question": "How many characters to a subtitle line?",
+      "answer": [
+        "42 wide, 32 upright, two lines, English and Arabic",
+        "alike."
+      ],
+      "condition": [
+        "Upright figure is the product's own narrower choice.",
+        "Films lane may hold this too."
+      ],
+      "authority": [
+        "packages/delivery-profiles/src/captions-limits.ts,",
+        "which cites Netflix style guides read 2026-12-10"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": true,
+      "places": [
+        {
+          "file": "packages/delivery-profiles/src/captions-limits.ts",
+          "line": 35,
+          "says": "32 upright",
+          "becomes": "Stays"
+        },
+        {
+          "file": "packages/delivery-profiles/src/captions-limits.ts",
+          "line": 22,
+          "says": "42 wide",
+          "becomes": "Stays"
+        },
+        {
+          "file": "packages/captions/src/cues.ts",
+          "line": 42,
+          "says": "Arabic 34, else 42",
+          "becomes": "Read the profile limits"
+        },
+        {
+          "file": "packages/media-gen/src/captions.ts",
+          "line": 21,
+          "says": "42",
+          "becomes": "Read the profile limits"
+        }
+      ]
+    },
+    {
+      "id": "subtitle-on-screen-time",
+      "question": "How long may one subtitle stay up?",
+      "answer": [
+        "7 s wide, 5 s upright at most; at least 5/6 s; 20",
+        "characters a second at most."
+      ],
+      "condition": "Same source and overlap as the line length.",
+      "authority": "captions-limits.ts (Netflix guides, read 2026-12-10)",
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "packages/delivery-profiles/src/captions-limits.ts",
+          "line": 23,
+          "says": "7 s wide",
+          "becomes": "Stays"
+        },
+        {
+          "file": "packages/captions/src/cues.ts",
+          "line": 43,
+          "says": "4.5 s",
+          "becomes": "Read the profile limits"
+        },
+        {
+          "file": "packages/media-gen/src/captions.ts",
+          "line": 22,
+          "says": "6 s",
+          "becomes": "Read the profile limits"
+        }
+      ]
+    },
+    {
+      "id": "cta-vague-labels",
+      "question": "Which button words are refused?",
+      "answer": [
+        "Never Learn more, Click here, Read more, Submit or",
+        "their Arabic forms in words we write. Where a",
+        "platform offers only preset buttons, pick the most",
+        "specific preset."
+      ],
+      "condition": [
+        "Preset platform buttons are the platform's own",
+        "words."
+      ],
+      "authority": [
+        "LEDGER 4jh (owner, 2026-12-14);",
+        "marketing-cd-count.ts"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "packages/contract/src/marketing-cd-count.ts",
+          "line": 37,
+          "says": "the wider list the judge counts",
+          "becomes": "Stays"
+        },
+        {
+          "file": "packages/site-check/src/never.ts",
+          "line": 90,
+          "says": "learn more, click here, read more",
+          "becomes": "Use the judge's list"
+        },
+        {
+          "file": "tools/lib/ui-bans-words.mjs",
+          "line": 23,
+          "says": "Submit, Click here, OK, Learn more",
+          "becomes": "Use the judge's list"
+        },
+        {
+          "file": "packages/connect-meta/src/ads-goal.ts",
+          "line": 102,
+          "says": "button defaults to LEARN_MORE",
+          "becomes": "Default to a specific preset for the goal"
+        },
+        {
+          "file": "packages/host-prod/src/ads-zernio-port.ts",
+          "line": 113,
+          "says": "always LEARN_MORE",
+          "becomes": "Preset by goal; no fixed LEARN_MORE"
+        },
+        {
+          "file": "tools/lib/ui-bans-words.mjs",
+          "line": 23,
+          "says": "site ban: Submit, Click here, OK, Learn more",
+          "becomes": "a platform's own ad button label is allowed"
+        }
+      ]
+    },
+    {
+      "id": "banned-stock-words",
+      "question": "Which stock words are refused in client copy?",
+      "answer": [
+        "All words on any of the lists. Lists differ only in",
+        "coverage."
+      ],
+      "condition": [
+        "A word stays where a reason is on file or it names a",
+        "real thing."
+      ],
+      "authority": [
+        "LEDGER 4sh (owner patterns, verified);",
+        "skills/taste/slop-english.md"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "packages/engine/src/marketing/taste-entries-en.ts",
+          "line": 29,
+          "says": "writing lint list",
+          "becomes": "One shared list"
+        },
+        {
+          "file": "packages/contract/src/marketing-cd-count.ts",
+          "line": 25,
+          "says": "judge's list",
+          "becomes": "One shared list"
+        },
+        {
+          "file": "docs/standards/ui-bans-2.md",
+          "line": 115,
+          "says": "interface list",
+          "becomes": "One shared list"
+        },
+        {
+          "file": "packages/copy-lint/src/data/tells-a.ts",
+          "line": 7,
+          "says": "copy lint list",
+          "becomes": "One shared list"
+        },
+        {
+          "file": "tools/lib/ui-bans-words.mjs",
+          "line": 5,
+          "says": "site text bans its own list of stock words",
+          "becomes": "one shared list with copy-lint"
+        },
+        {
+          "file": "packages/copy-lint/src/data/tells-a.ts",
+          "line": 8,
+          "says": "copy-lint list; no unlock, elevate or empower",
+          "becomes": "one shared list with ui-bans"
+        }
+      ]
+    },
+    {
+      "id": "superlatives",
+      "question": "May copy say best, first, leading or number one?",
+      "answer": [
+        "Only with proof in the claims log, written with its",
+        "source; otherwise state the fact instead."
+      ],
+      "condition": [
+        "The ad words gate is stricter: it refuses these even",
+        "with proof."
+      ],
+      "authority": [
+        "Copy packs with sources; skills/compliance",
+        "comparative file"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "skills/compliance/comparative-and-endorsements.md",
+          "line": 41,
+          "says": "proof needed",
+          "becomes": "Stays"
+        },
+        {
+          "file": "skills/copywriter/playbooks/paid-ad-copy.md",
+          "line": 129,
+          "says": "fact unless logged",
+          "becomes": "Stays"
+        },
+        {
+          "file": "packages/copy-lint/src/data/claims-trust.ts",
+          "line": 34,
+          "says": "refused unless proven",
+          "becomes": "Stays"
+        },
+        {
+          "file": "packages/worker-service/src/ads-words-gate.ts",
+          "line": 19,
+          "says": "refused always, 'first' in any sense",
+          "becomes": "Read the claims log; match 'first' only as a rank"
+        },
+        {
+          "file": "packages/copy-lint/src/data/claims-trust.ts",
+          "line": 37,
+          "says": "error unless the claims log proves it",
+          "becomes": "stands"
+        },
+        {
+          "file": "packages/worker-service/src/ads-words-gate.ts",
+          "line": 19,
+          "says": "ads refuse best, first, guaranteed even with proof",
+          "becomes": "read the claims log, as copy-lint does"
+        },
+        {
+          "file": "packages/engine/src/marketing/preflight-words.ts",
+          "line": 25,
+          "says": "a claim needing a substantiation record",
+          "becomes": "stands"
+        },
+        {
+          "file": "skills/compliance/comparative-and-endorsements.md",
+          "line": 54,
+          "says": "only and first need whole-market proof; avoid",
+          "becomes": "stands"
+        },
+        {
+          "file": "skills/compliance/stop-rules.md",
+          "line": 59,
+          "says": "stop when no evidence file",
+          "becomes": "stands"
+        }
+      ]
+    },
+    {
+      "id": "compliance-claims",
+      "question": [
+        "May copy claim compliance, certification or",
+        "regulator approval?"
+      ],
+      "answer": "Never, proven or not.",
+      "condition": [
+        "A licence number stated as a plain fact is not such",
+        "a claim."
+      ],
+      "authority": "CLAUDE.md, Everyone (owner rule)",
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "CLAUDE.md",
+          "line": 124,
+          "says": "never",
+          "becomes": "Stays"
+        },
+        {
+          "file": "packages/copy-lint/src/lint.ts",
+          "line": 85,
+          "says": [
+            "a proven phrase clears any claim rule, compliance",
+            "included"
+          ],
+          "becomes": "Compliance rule is not clearable"
+        }
+      ]
+    },
+    {
+      "id": "ai-word",
+      "question": "May client-facing words say AI?",
+      "answer": [
+        "Say smart. AI only where a product page states an AI",
+        "integration (4to) or a line names a search engine's",
+        "AI answers (4ip); never as the headline or the",
+        "selling point."
+      ],
+      "condition": "Our own words; a client's own product names stay.",
+      "authority": [
+        "LEDGER 4kl and 4to; owner message 2026-12-21",
+        "(mentioned in the right way is fine, no emphasis on",
+        "AI)"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": [
+            "skills/copywriter/library/ambition/",
+            "before-after-first-screens.md"
+          ],
+          "line": 22,
+          "says": "rule with both exceptions",
+          "becomes": "Stays"
+        },
+        {
+          "file": "tools/lib/owner-terms-gate.mjs",
+          "line": 93,
+          "says": "integration only",
+          "becomes": "Add the search-answers case"
+        },
+        {
+          "file": [
+            "skills/creative-director/library/ambition/",
+            "direction-self-check.md"
+          ],
+          "line": 38,
+          "says": "absolute",
+          "becomes": "Add the exceptions"
+        },
+        {
+          "file": "docs/standards/app-design.md",
+          "line": 21,
+          "says": "absolute",
+          "becomes": "Condition: app screens"
+        },
+        {
+          "file": [
+            "packages/marketing/src/marketing/services/",
+            "council-prompts.ts"
+          ],
+          "line": 42,
+          "says": "headlines and messages",
+          "becomes": "Stays"
+        }
+      ]
+    },
+    {
+      "id": "dashes",
+      "question": "How many dashes may a piece of copy carry?",
+      "answer": [
+        "Under 150 words: none. Longer: at most one in 150",
+        "words."
+      ],
+      "condition": [
+        "English; a Latin dash inside an Arabic line is",
+        "always a fault."
+      ],
+      "authority": [
+        "packages/copy-lint doc checks (the delivery check);",
+        "no owner word"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "packages/copy-lint/src/rules/doc-checks.ts",
+          "line": 12,
+          "says": "none under 150 words",
+          "becomes": "Stays"
+        },
+        {
+          "file": "packages/engine/src/marketing/taste-lint-structure.ts",
+          "line": 48,
+          "says": "one per 1800 characters",
+          "becomes": "Same threshold"
+        },
+        {
+          "file": "skills/copywriter/frameworks/british-house-style.md",
+          "line": 48,
+          "says": "one a paragraph",
+          "becomes": "Same threshold"
+        },
+        {
+          "file": "skills/copywriter/frameworks/machine-text-marks.md",
+          "line": 55,
+          "says": "one a paragraph",
+          "becomes": "Same threshold"
+        },
+        {
+          "file": "packages/copy-lint/src/rules/doc-checks.ts",
+          "line": 16,
+          "says": "copy of 150 words or more may keep a few dashes",
+          "becomes": "say so in the writing rule"
+        }
+      ]
+    },
+    {
+      "id": "exclamation-marks",
+      "question": "How many exclamation marks in a piece?",
+      "answer": [
+        "At most one; none on medical, complaint or safety",
+        "lines."
+      ],
+      "condition": "Google ads allow none in headlines (platform rule).",
+      "authority": [
+        "British house style and Arabic punctuation packs",
+        "(sourced)"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "skills/copywriter/frameworks/british-house-style.md",
+          "line": 49,
+          "says": "one",
+          "becomes": "Stays"
+        },
+        {
+          "file": "skills/arabic-editor/frameworks/punctuation-and-marks.md",
+          "line": 28,
+          "says": "one",
+          "becomes": "Stays"
+        },
+        {
+          "file": "packages/engine/src/marketing/taste-lint-structure.ts",
+          "line": 69,
+          "says": "flags from four",
+          "becomes": "Flag from two"
+        }
+      ]
+    },
+    {
+      "id": "arabic-register",
+      "question": [
+        "Which Arabic do we write when the client asked for",
+        "no dialect?"
+      ],
+      "answer": [
+        "Formal Modern Standard Arabic, every channel, voice",
+        "included."
+      ],
+      "condition": "A client who asks for a dialect gets it.",
+      "authority": "LEDGER 4rh (owner, 2026-12-20)",
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": true,
+      "places": [
+        {
+          "file": "skills/arabic-editor/frameworks/registers.md",
+          "line": 12,
+          "says": "MSA unless asked",
+          "becomes": "Stays"
+        },
+        {
+          "file": [
+            "skills/gulf-reader/frameworks/",
+            "register-by-audience-and-channel.md"
+          ],
+          "line": 38,
+          "says": "white dialect by default",
+          "becomes": "MSA unless the client asked"
+        },
+        {
+          "file": [
+            "skills/gulf-reader/frameworks/",
+            "register-by-audience-and-channel.md"
+          ],
+          "line": 40,
+          "says": "warm white dialect",
+          "becomes": "MSA unless asked"
+        },
+        {
+          "file": [
+            "skills/gulf-reader/frameworks/",
+            "register-by-audience-and-channel.md"
+          ],
+          "line": 45,
+          "says": "white dialect",
+          "becomes": "MSA unless asked"
+        },
+        {
+          "file": "skills/ppc-specialist/frameworks/arabic-ad-copy.md",
+          "line": 30,
+          "says": "white dialect default",
+          "becomes": "MSA unless the client asked"
+        },
+        {
+          "file": "skills/copywriter/frameworks/arabic-craft.md",
+          "line": 26,
+          "says": "light MSA with Gulf words for most brands",
+          "becomes": "Only when asked"
+        },
+        {
+          "file": "skills/account-manager/uae.md",
+          "line": 48,
+          "says": "when the strategy calls for it",
+          "becomes": "When the client asked"
+        },
+        {
+          "file": [
+            "skills/social-media-manager/frameworks/",
+            "bilingual-posting.md"
+          ],
+          "line": 35,
+          "says": "when brand voice calls",
+          "becomes": "When the client asked"
+        },
+        {
+          "file": "skills/copywriter/library/g2/behavioural-levers.md",
+          "line": 60,
+          "says": "write in the reader's own dialect",
+          "becomes": "formal MSA unless client asks"
+        },
+        {
+          "file": "skills/copywriter/frameworks/arabic-craft.md",
+          "line": 26,
+          "says": "Gulf vocabulary and rhythm as middle path",
+          "becomes": "formal MSA"
+        },
+        {
+          "file": "skills/copywriter/frameworks/verbal-hooks-retention.md",
+          "line": 204,
+          "says": "question hook in spoken white register",
+          "becomes": "MSA unless client asks"
+        },
+        {
+          "file": "skills/copywriter/frameworks/sector-hospitality.md",
+          "line": 73,
+          "says": "Gulf warmth for social",
+          "becomes": "MSA unless client asks"
+        },
+        {
+          "file": "skills/copywriter/frameworks/sector-government.md",
+          "line": 80,
+          "says": "Gulf warmth for social",
+          "becomes": "MSA unless client asks"
+        },
+        {
+          "file": "skills/copywriter/frameworks/sector-real-estate.md",
+          "line": 103,
+          "says": "Gulf warmth in social and WhatsApp",
+          "becomes": "MSA unless client asks"
+        },
+        {
+          "file": "skills/copywriter/examples/noura-micro-business.md",
+          "line": 49,
+          "says": "example uses Gulf warm unasked",
+          "becomes": "state the client asked, or MSA"
+        },
+        {
+          "file": "skills/copywriter/examples/noura-micro-business.md",
+          "line": 78,
+          "says": "example flyer in Gulf",
+          "becomes": "state the client asked, or MSA"
+        },
+        {
+          "file": "skills/copywriter/examples/raha-reopening-platform.md",
+          "line": 23,
+          "says": "example writes Gulf warm unasked",
+          "becomes": "state client asked, or MSA"
+        },
+        {
+          "file": "skills/copywriter/examples/raha-reopening-platform.md",
+          "line": 84,
+          "says": "film voice in Gulf",
+          "becomes": "state client asked, or MSA"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/frameworks/",
+            "arabic-keywords-hashtags-handles.md"
+          ],
+          "line": 51,
+          "says": "Gulf speech is the social keyword register",
+          "becomes": "MSA unless client asks"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/examples/",
+            "rimal-arabic-brand-sheet.md"
+          ],
+          "line": 22,
+          "says": "example: MSA captions with light Gulf words",
+          "becomes": "plain MSA"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/examples/",
+            "rimal-arabic-brand-sheet.md"
+          ],
+          "line": 161,
+          "says": "example brand has a plain Gulf voice",
+          "becomes": "plain MSA voice"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/examples/",
+            "sahaab-arabic-brand-sheet.md"
+          ],
+          "line": 29,
+          "says": "example: light Gulf words in clinic posts",
+          "becomes": "plain MSA"
+        },
+        {
+          "file": "skills/arabic-editor/library/m1/greetings-table.md",
+          "line": 52,
+          "says": "unlisted greeting answered Gulf-neutral",
+          "becomes": "answered in MSA"
+        },
+        {
+          "file": "skills/arabic-editor/library/m1/m1-examples.md",
+          "line": 87,
+          "says": "a price line moved to plain Gulf",
+          "becomes": "moved to MSA"
+        },
+        {
+          "file": [
+            "skills/gulf-reader/frameworks/",
+            "register-by-audience-and-channel.md"
+          ],
+          "line": 38,
+          "says": "captions default to white dialect",
+          "becomes": "formal MSA unless the client asked (4rh)"
+        },
+        {
+          "file": [
+            "skills/gulf-reader/frameworks/",
+            "register-by-audience-and-channel.md"
+          ],
+          "line": 45,
+          "says": "paid ad headline: white dialect",
+          "becomes": "formal MSA unless asked"
+        },
+        {
+          "file": "skills/gulf-reader/playbooks/read-a-crisis-reply-set.md",
+          "line": 53,
+          "says": "one white-dialect voice for replies",
+          "becomes": "formal MSA unless asked"
+        },
+        {
+          "file": [
+            "skills/gulf-reader/frameworks/",
+            "register-by-audience-and-channel.md"
+          ],
+          "line": 158,
+          "says": [
+            "complaint reply in warm white dialect; MSA reads",
+            "legal"
+          ],
+          "becomes": "formal but warm MSA unless asked"
+        },
+        {
+          "file": [
+            "skills/social-media-manager/frameworks/",
+            "arabic-register.md"
+          ],
+          "line": 8,
+          "says": "MSA default; dialect only when the client asks (4rh)",
+          "becomes": "stands"
+        },
+        {
+          "file": [
+            "skills/social-media-manager/frameworks/",
+            "bilingual-posting.md"
+          ],
+          "line": 34,
+          "says": "MSA warm, or Khaleeji when brand voice calls for it",
+          "becomes": "a dialect only when the client asks (4rh)"
+        }
+      ]
+    },
+    {
+      "id": "arabic-other-dialects",
+      "question": [
+        "May a client ask for a non-Gulf dialect, such as",
+        "Egyptian?"
+      ],
+      "answer": [
+        "For voiceover, yes: any dialect the client asks for",
+        "(4um)."
+      ],
+      "condition": [
+        "Written copy stays MSA unless asked. UAE only still",
+        "governs law, market and calendar."
+      ],
+      "authority": [
+        "LEDGER 4um (owner, 2026-12-20) meets 4fq",
+        "(2026-12-13)"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": true,
+      "arabicChangeNone": true,
+      "places": [
+        {
+          "file": "LEDGER.md",
+          "line": 3483,
+          "says": "any dialect for voiceover",
+          "becomes": "Stays"
+        },
+        {
+          "file": "skills/gulf-reader/frameworks/emirati-markers.md",
+          "line": 139,
+          "says": "refused, passed on",
+          "becomes": "Condition: the reader only reads; voice may be made"
+        },
+        {
+          "file": "skills/copywriter/frameworks/arabic-craft.md",
+          "line": 61,
+          "says": "none named",
+          "becomes": "Condition: not for a client's requested voiceover"
+        }
+      ],
+      "recommendation": [
+        "Confirm that 4um is the exception to UAE-only for",
+        "dialect: yes, for what the client asks."
+      ]
+    },
+    {
+      "id": "arabic-when-social",
+      "question": "When is a social piece also made in Arabic?",
+      "answer": "When the client chose Arabic for the order (5bf).",
+      "condition": "Websites follow the same answer.",
+      "authority": [
+        "LEDGER 4yz (owner, 2026-12-22), newer than 4bm",
+        "(2026-12-07)"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": true,
+      "arabicChangeNone": true,
+      "places": [
+        {
+          "file": "packages/engine/src/marketing/brief-routes.ts",
+          "line": 105,
+          "says": "existing Arabic posts are also a ground",
+          "becomes": "Ask the client instead"
+        },
+        {
+          "file": "packages/package-plan/src/plan.ts",
+          "line": 30,
+          "says": "ground from 4bm",
+          "becomes": "Brief asks"
+        },
+        {
+          "file": "tools/lib/social-languages.mjs",
+          "line": 2,
+          "says": "4yz",
+          "becomes": "Stays"
+        },
+        {
+          "file": [
+            "skills/social-media-manager/frameworks/",
+            "bilingual-posting.md"
+          ],
+          "line": 22,
+          "says": "audience split picks the language",
+          "becomes": "Arabic only if the brief asks"
+        }
+      ],
+      "recommendation": [
+        "4yz governs: the tick box counts as asking; existing",
+        "Arabic posts prompt the question, they do not",
+        "decide."
+      ]
+    },
+    {
+      "id": "arabic-in-ads",
+      "question": "Must an ad carry both English and Arabic?",
+      "answer": [
+        "It carries the languages the client chose (5bf). The",
+        "question tells him the law asks for Arabic in adverts to",
+        "consumers."
+      ],
+      "condition": "Paid ads.",
+      "authority": "LEDGER 4yz (owner, 2026-12-22)",
+      "date": "2026-12-23",
+      "needsOwner": true,
+      "arabicChangeNone": true,
+      "places": [
+        {
+          "file": "packages/worker-service/src/ads-words-gate.ts",
+          "line": 28,
+          "says": "both required",
+          "becomes": "Per owner"
+        },
+        {
+          "file": "packages/host-prod/src/ads-maker.ts",
+          "line": 49,
+          "says": "writes both",
+          "becomes": "Per owner"
+        }
+      ],
+      "recommendation": "Ads follow 4yz: English alone unless the brief asks."
+    },
+    {
+      "id": "naming-rivals",
+      "question": "May a client's copy name a rival?",
+      "answer": [
+        "No. Name the category of alternative, never the",
+        "rival."
+      ],
+      "condition": [
+        "A client who asks for a named comparison is an owner",
+        "question, not a writer's choice."
+      ],
+      "authority": "LEDGER 4ze (owner, 2026-12-22)",
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "LEDGER.md",
+          "line": 4597,
+          "says": "no rival is named",
+          "becomes": "Stays"
+        },
+        {
+          "file": "skills/copywriter/frameworks/static-ad-copy-formats.md",
+          "line": 32,
+          "says": "a brand if the comparison file is cleared",
+          "becomes": "Never a rival brand"
+        },
+        {
+          "file": "skills/compliance/comparative-and-endorsements.md",
+          "line": 196,
+          "says": "hold and ask",
+          "becomes": "Refused; say the category"
+        },
+        {
+          "file": "skills/compliance/comparative-and-endorsements.md",
+          "line": 71,
+          "says": "naming a rival is stop-and-ask",
+          "becomes": "stands"
+        }
+      ]
+    },
+    {
+      "id": "arabic-gender-default",
+      "question": "Which address form for a mixed audience in Arabic?",
+      "answer": [
+        "Nouns or the brand's 'we'; plural where a verb is",
+        "needed."
+      ],
+      "condition": [
+        "Masculine singular only when the client chooses it,",
+        "recorded."
+      ],
+      "authority": [
+        "arabic-address-gender.md 'Correction to the rule",
+        "list': pack holds no default"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": true,
+      "places": [
+        {
+          "file": "skills/copywriter/frameworks/arabic-address-gender.md",
+          "line": 26,
+          "says": "masculine is the conventional default",
+          "becomes": "follow the correction"
+        },
+        {
+          "file": "skills/copywriter/frameworks/arabic-craft.md",
+          "line": 129,
+          "says": "masculine plural or singular is the default",
+          "becomes": "point to the correction"
+        },
+        {
+          "file": "skills/copywriter/playbooks/brand-voice-and-messaging.md",
+          "line": 45,
+          "says": "masculine singular as mixed-audience default",
+          "becomes": "point to the correction"
+        },
+        {
+          "file": "skills/arabic-editor/frameworks/gender-and-address.md",
+          "line": 22,
+          "says": "masculine singular third choice for mixed audience",
+          "becomes": "one order"
+        },
+        {
+          "file": "skills/arabic-editor/frameworks/gender-and-address.md",
+          "line": 17,
+          "says": "noun forms are first choice for mixed audience",
+          "becomes": "stands"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/playbooks/",
+            "review-crisis-statement.md"
+          ],
+          "line": 41,
+          "says": "crisis instruction in masculine plural",
+          "becomes": "stands: the sheet rules"
+        },
+        {
+          "file": [
+            "skills/gulf-reader/checklists/",
+            "gulf-read-before-release.md"
+          ],
+          "line": 14,
+          "says": "no line is masculine by default",
+          "becomes": "except where the sheet rules"
+        },
+        {
+          "file": "skills/gulf-reader/frameworks/address-and-honorifics.md",
+          "line": 16,
+          "says": "masculine singular on a button is normal",
+          "becomes": "stands"
+        },
+        {
+          "file": [
+            "skills/gulf-reader/frameworks/",
+            "website-culture-and-trust-cues.md"
+          ],
+          "line": 105,
+          "says": "masculine is the settled way in government Arabic",
+          "becomes": "stands"
+        }
+      ]
+    },
+    {
+      "id": "third-language",
+      "question": [
+        "May we write a language other than Arabic or",
+        "English?"
+      ],
+      "answer": [
+        "Yes, when the client chooses it (4rk, 5bf)."
+      ],
+      "condition": [
+        "Quality cannot be Arabic-gated; say it is not",
+        "Arabic-checked."
+      ],
+      "authority": [
+        "LEDGER.md 4rk, 2026-12-20: extra languages accepted",
+        "within the order"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": true,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "skills/copywriter/frameworks/copy-rejections.md",
+          "line": 85,
+          "says": "other languages not offered",
+          "becomes": "add the website-order exception"
+        },
+        {
+          "file": "skills/copywriter/playbooks/micro-budget-business.md",
+          "line": 50,
+          "says": "write nothing publishable in them",
+          "becomes": "add the website-order exception"
+        },
+        {
+          "file": "skills/copywriter/uae.md",
+          "line": 26,
+          "says": "write no other language for publication",
+          "becomes": "add the website-order exception"
+        }
+      ],
+      "recommendation": "Allow it for websites only and name who checks it."
+    },
+    {
+      "id": "page-title-length",
+      "question": "How long are a page title and meta description?",
+      "answer": [
+        "Title 55-60, description 150-155 characters (owner",
+        "list item 87)."
+      ],
+      "condition": [
+        "Google sets no limit; 55-60 is our own rule, not",
+        "Google's."
+      ],
+      "authority": [
+        "LEDGER.md 4tc, docs/standards/seo-geo-bans.md item",
+        "87"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "skills/copywriter/frameworks/headlines-hooks-ctas.md",
+          "line": 146,
+          "says": "55-60 and 150-155",
+          "becomes": "keep"
+        },
+        {
+          "file": "skills/copywriter/frameworks/website-system-copy.md",
+          "line": 77,
+          "says": "no length limit",
+          "becomes": "say the house limit is 55-60"
+        },
+        {
+          "file": "skills/copywriter/frameworks/website-system-copy.md",
+          "line": 80,
+          "says": "description has no length limit",
+          "becomes": "say the house limit is 150-155"
+        },
+        {
+          "file": "skills/copywriter/playbooks/seo-article.md",
+          "line": 41,
+          "says": "no fixed length",
+          "becomes": "add the house limit"
+        },
+        {
+          "file": "skills/copywriter/library/l8/site-copy.md",
+          "line": 56,
+          "says": "no length limit",
+          "becomes": "say the house limit is 55-60"
+        },
+        {
+          "file": "skills/copywriter/templates/website-copy.md",
+          "line": 47,
+          "says": "title to 60, description to 160",
+          "becomes": "55-60 and 150-155"
+        },
+        {
+          "file": "skills/copywriter/tools.md",
+          "line": 37,
+          "says": "no limit on a title",
+          "becomes": "house limit 55-60"
+        }
+      ]
+    },
+    {
+      "id": "static-headline-words",
+      "question": "How many words in a headline on a static ad?",
+      "answer": [
+        "2 to 4 words (4jh); 4zc approved one longer line for",
+        "our own brand."
+      ],
+      "condition": "Body and caption lines are not headlines.",
+      "authority": "LEDGER.md 4jh",
+      "date": "2026-12-23",
+      "needsOwner": true,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "skills/copywriter/frameworks/static-ad-copy-formats.md",
+          "line": 23,
+          "says": "at most seven words",
+          "becomes": "2 to 4 words"
+        },
+        {
+          "file": "skills/copywriter/frameworks/static-ad-copy-formats.md",
+          "line": 136,
+          "says": "at most seven words",
+          "becomes": "2 to 4 words"
+        },
+        {
+          "file": "skills/copywriter/playbooks/names-and-taglines.md",
+          "line": 54,
+          "says": "taglines at most seven words",
+          "becomes": "keep: a tagline is not a headline"
+        }
+      ],
+      "recommendation": "Apply 2-4 words to every printed ad headline."
+    },
+    {
+      "id": "arabic-needs-a-person",
+      "question": [
+        "May a pack ask for a person to write or confirm",
+        "Arabic?"
+      ],
+      "answer": [
+        "No agency step waits for a person: Arabic goes",
+        "through the gate."
+      ],
+      "condition": [
+        "A client may still confirm its own names and approve",
+        "its copy."
+      ],
+      "authority": "LEDGER.md 4me (owner: no human Arabic reviewer)",
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "skills/arabic-editor/SKILL.md",
+          "line": 90,
+          "says": "risk is never handed to a person",
+          "becomes": "stands"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/frameworks/",
+            "machine-and-translated-arabic.md"
+          ],
+          "line": 264,
+          "says": "a headline is transcreated by a person",
+          "becomes": "fresh-write plus the gate"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/frameworks/",
+            "transliteration-of-names.md"
+          ],
+          "line": 124,
+          "says": "voice reading confirmed by a person",
+          "becomes": "client or gate confirms"
+        },
+        {
+          "file": "skills/arabic-editor/frameworks/diacritics.md",
+          "line": 73,
+          "says": "a mark is settled by read-back and a listener",
+          "becomes": "gate read-back"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/playbooks/",
+            "review-generated-speech.md"
+          ],
+          "line": 69,
+          "says": "effort counts a person's listen",
+          "becomes": "gate read-back"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/playbooks/",
+            "review-generated-speech.md"
+          ],
+          "line": 98,
+          "says": "a listener judges a recording",
+          "becomes": "say: client's own ear, optional"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/playbooks/",
+            "review-lettering-and-subtitles-in-motion.md"
+          ],
+          "line": 186,
+          "says": "example asks a person to confirm a sign",
+          "becomes": "machine render check"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/playbooks/",
+            "review-crisis-statement.md"
+          ],
+          "line": 114,
+          "says": "gate lists what only a person settles",
+          "becomes": "client or render"
+        },
+        {
+          "file": "skills/gulf-reader/library/g4/islamic-calendar-tone.md",
+          "line": 70,
+          "says": "author confirms wording with a native reader",
+          "becomes": "attested-usage check; no person (4er)"
+        },
+        {
+          "file": "skills/gulf-reader/frameworks/sector-readings.md",
+          "line": 97,
+          "says": "a native reader confirms the word",
+          "becomes": "attested-usage check"
+        },
+        {
+          "file": "skills/gulf-reader/frameworks/humour-and-wordplay.md",
+          "line": 40,
+          "says": "a named person hears the joke",
+          "becomes": "audio read-back or plain line"
+        },
+        {
+          "file": "skills/gulf-reader/frameworks/ramadan-and-eid-tone.md",
+          "line": 52,
+          "says": "a verse or prayer in an ad goes to a person",
+          "becomes": "refused-risky: avoid or leave out"
+        },
+        {
+          "file": "skills/gulf-reader/playbooks/read-a-crisis-reply-set.md",
+          "line": 49,
+          "says": "blessing to a grieving person held for a person",
+          "becomes": "client's authorised user releases it"
+        }
+      ]
+    },
+    {
+      "id": "arabic-width-growth",
+      "question": "How much longer does Arabic run than English?",
+      "answer": [
+        "No fixed figure: set the real string and check it on",
+        "a phone."
+      ],
+      "condition": [
+        "Short interface strings can grow far more than long",
+        "ones."
+      ],
+      "authority": [
+        "skills/arabic-editor/frameworks/arabic-web-typography.md",
+        "(judgment)"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "skills/arabic-editor/frameworks/arabic-web-typography.md",
+          "line": 88,
+          "says": "no formula gives the margin",
+          "becomes": "stands"
+        },
+        {
+          "file": "skills/copywriter/library/l8/brochure-deck-packaging.md",
+          "line": 29,
+          "says": "about 20 to 30 per cent wider",
+          "becomes": "say: set real text and measure"
+        },
+        {
+          "file": [
+            "skills/copywriter/playbooks/",
+            "arabic-copy-and-transcreation.md"
+          ],
+          "line": 39,
+          "says": "short strings 200-300 per cent, long about 130",
+          "becomes": "keep, as a source figure for interface strings"
+        }
+      ]
+    },
+    {
+      "id": "dialect-marker-shu",
+      "question": "Is the word shu a dialect marker?",
+      "answer": [
+        "Yes in MSA copy: it is a dialect word and a finding",
+        "there."
+      ],
+      "condition": [
+        "In copy where the client asked for a dialect it may",
+        "stand."
+      ],
+      "authority": [
+        "LEDGER.md 4ke and 4rh (formal Arabic unless the",
+        "client asks)"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "skills/arabic-editor/playbooks/review-website-arabic.md",
+          "line": 39,
+          "says": "listed as a dialect marker",
+          "becomes": "stands"
+        },
+        {
+          "file": "skills/arabic-editor/playbooks/run-the-arabic-gate.md",
+          "line": 57,
+          "says": "not a marker: also heard in the UAE",
+          "becomes": "not flagged by script; still not MSA"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/library/m1/",
+            "slang-and-youth-arabic.md"
+          ],
+          "line": 24,
+          "says": "slang table: UAE word",
+          "becomes": "stands for asked-for dialect"
+        }
+      ]
+    },
+    {
+      "id": "unread-source-lines",
+      "question": [
+        "May a line resting on a page that was not read be",
+        "used as a rule?"
+      ],
+      "answer": [
+        "No: read the page now; until then it is advice,",
+        "marked unverified."
+      ],
+      "condition": [
+        "Where the page refuses reading, say so and ask the",
+        "client."
+      ],
+      "authority": "docs/briefs/w-pool-conflicts.md (who wins, rule 3)",
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "skills/arabic-editor/library/g4/terms-health.md",
+          "line": 28,
+          "says": "licensing authority per emirate not read",
+          "becomes": "read now"
+        },
+        {
+          "file": "skills/arabic-editor/library/g4/terms-property-retail.md",
+          "line": 130,
+          "says": "trade-name rules not read",
+          "becomes": "read now"
+        },
+        {
+          "file": "skills/arabic-editor/library/g4/legal-notice-arabic.md",
+          "line": 84,
+          "says": "legal Arabic label words not read",
+          "becomes": "read now"
+        },
+        {
+          "file": "skills/arabic-editor/library/m1/terms-to-avoid.md",
+          "line": 29,
+          "says": "government wording page not reached",
+          "becomes": "read now"
+        },
+        {
+          "file": "skills/arabic-editor/library/m1/mqm-and-iso-17100.md",
+          "line": 104,
+          "says": "TAUS pages unread",
+          "becomes": "stays unread"
+        },
+        {
+          "file": "skills/arabic-editor/library/m1/nlp-tools-and-corpora.md",
+          "line": 35,
+          "says": "tool licences not read",
+          "becomes": "check before use"
+        },
+        {
+          "file": "skills/arabic-editor/frameworks/uae-address-format.md",
+          "line": 15,
+          "says": "postal page read only as a summary",
+          "becomes": "read now"
+        },
+        {
+          "file": "skills/gulf-reader/frameworks/address-and-honorifics.md",
+          "line": 134,
+          "says": "government style guides not read",
+          "becomes": "read now"
+        },
+        {
+          "file": [
+            "skills/gulf-reader/frameworks/",
+            "words-that-shift-meaning.md"
+          ],
+          "line": 62,
+          "says": "second meaning not checked in a dictionary",
+          "becomes": "read now"
+        },
+        {
+          "file": "skills/gulf-reader/library/g4/values-and-imagery.md",
+          "line": 125,
+          "says": "chance-game regulator not read",
+          "becomes": "read now"
+        },
+        {
+          "file": "skills/compliance/comparative-and-endorsements.md",
+          "line": 26,
+          "says": "says the executive regulation was not opened",
+          "becomes": "cite Art 33, read since (local-reads s8)"
+        }
+      ]
+    },
+    {
+      "id": "arabic-gate-fail",
+      "question": [
+        "What happens to an Arabic line the gate does not",
+        "pass?"
+      ],
+      "answer": [
+        "Rewrite to the plain line; if it still fails it is",
+        "not shown."
+      ],
+      "condition": [
+        "LEDGER 4wa: before launch an ungated group shows",
+        "English."
+      ],
+      "authority": "LEDGER.md 4me and 4wa (owner, 21 Dec)",
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": true,
+      "places": [
+        {
+          "file": "skills/arabic-editor/playbooks/run-the-arabic-gate.md",
+          "line": 133,
+          "says": "plain line or leave it out until the client answers",
+          "becomes": "stands"
+        },
+        {
+          "file": [
+            "skills/arabic-editor/playbooks/",
+            "build-arabic-brand-sheet.md"
+          ],
+          "line": 67,
+          "says": "sheet: two rewrites, then refused",
+          "becomes": "stands for the sheet"
+        },
+        {
+          "file": "skills/copywriter/frameworks/arabic-craft.md",
+          "line": 14,
+          "says": "ships with a risk line; nothing waits",
+          "becomes": "add: only a line the gate passed"
+        },
+        {
+          "file": "skills/copywriter/checklists/arabic-review.md",
+          "line": 56,
+          "says": "a piece failing twice is refused",
+          "becomes": "stands"
+        }
+      ]
+    },
+    {
+      "id": "white-friday-name",
+      "question": [
+        "May a sale be named after Friday (White or Black",
+        "Friday)?"
+      ],
+      "answer": [
+        "Use the retailer's own event name; a Friday name",
+        "needs the usage check."
+      ],
+      "condition": [
+        "A client who asks for the name keeps it, never tied",
+        "to prayer."
+      ],
+      "authority": "LEDGER.md 4me (agents own Arabic quality); judgment",
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": true,
+      "places": [
+        {
+          "file": "skills/gulf-reader/library/g4/islamic-calendar-tone.md",
+          "line": 124,
+          "says": "fine as a sale name per the market files",
+          "becomes": "allowed if the client asks"
+        },
+        {
+          "file": "skills/gulf-reader/library/g4/sector-word-lists-2.md",
+          "line": 32,
+          "says": "some hear the prayer day; use own event name",
+          "becomes": "stands"
+        }
+      ]
+    },
+    {
+      "id": "media-standards-count",
+      "question": [
+        "How many media content standards may copy or a note",
+        "state?"
+      ],
+      "answer": "State no number; name the standard by its subject.",
+      "condition": [
+        "If a client needs a figure: 15 in the law, 20 in the",
+        "list, both read."
+      ],
+      "authority": "read the law and the authority's list on the day",
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "skills/gulf-reader/frameworks/sensitivities.md",
+          "line": 85,
+          "says": "the agent uses 20 when a figure is needed",
+          "becomes": "give both or none"
+        },
+        {
+          "file": "skills/gulf-reader/frameworks/sector-readings.md",
+          "line": 121,
+          "says": "this pack states no count",
+          "becomes": "stands"
+        },
+        {
+          "file": "skills/gulf-reader/frameworks/ramadan-and-eid-tone.md",
+          "line": 91,
+          "says": "say 15 in the law, 20 in the list",
+          "becomes": "stands"
+        }
+      ]
+    },
+    {
+      "id": "arabic-paid-second-read",
+      "question": [
+        "Is the paid second model read of Arabic run before",
+        "launch?"
+      ],
+      "answer": [
+        "No new paid gate run before launch; unpassed groups",
+        "show English."
+      ],
+      "condition": "Weekly upgrades after launch may run the gate again.",
+      "authority": "LEDGER.md 4wa (owner, 21 Dec)",
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": true,
+      "places": [
+        {
+          "file": "skills/gulf-reader/frameworks/attested-usage.md",
+          "line": 15,
+          "says": "two paid Opus reads for every text",
+          "becomes": "weekly upgrade runs only"
+        },
+        {
+          "file": "skills/gulf-reader/frameworks/attested-usage.md",
+          "line": 92,
+          "says": "full seven steps for a slogan or name",
+          "becomes": "after launch"
+        }
+      ]
+    },
+    {
+      "id": "instagram-hashtag-limit",
+      "question": "How many hashtags may an Instagram caption carry?",
+      "answer": "At most 5; use 3 to 5.",
+      "condition": [
+        "A platform ad guide page lists 30 for feed video ads",
+        "only."
+      ],
+      "authority": [
+        "Instagram Help Center as cited S156/S126 in the",
+        "packs"
+      ],
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": [
+            "skills/social-media-manager/frameworks/",
+            "hashtags-and-keywords.md"
+          ],
+          "line": 16,
+          "says": "one number: five",
+          "becomes": "stands"
+        },
+        {
+          "file": "skills/platform-specs/organic/instagram.md",
+          "line": 195,
+          "says": "over 5 blocks the post",
+          "becomes": "stands"
+        },
+        {
+          "file": [
+            "skills/social-media-manager/frameworks/",
+            "vertical-cutdowns.md"
+          ],
+          "line": 77,
+          "says": "reference gives 30",
+          "becomes": "say 5 for an organic post"
+        },
+        {
+          "file": "skills/platform-specs/quick-reference.md",
+          "line": 10,
+          "says": "an ads guide page lists 30",
+          "becomes": "keep, marked as ads only"
+        }
+      ]
+    },
+    {
+      "id": "arabic-check-name",
+      "question": "Which check must Arabic pass before it is served?",
+      "answer": [
+        "The Arabic gate with the Opus second check (4me,",
+        "4mn)."
+      ],
+      "condition": [
+        "The three-reader panel is an extra read; alone it",
+        "passes nothing."
+      ],
+      "authority": "LEDGER.md 4me and 4mn (owner, 16 and 17 Dec)",
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "skills/arabic-editor/playbooks/run-the-arabic-gate.md",
+          "line": 8,
+          "says": "the gate is the check",
+          "becomes": "stands"
+        },
+        {
+          "file": "skills/compliance/preflight-check.md",
+          "line": 113,
+          "says": "names the older 4er checks",
+          "becomes": "name the Arabic gate"
+        },
+        {
+          "file": "skills/compliance/child-product-claims.md",
+          "line": 59,
+          "says": "names the older 4er checks",
+          "becomes": "name the Arabic gate"
+        },
+        {
+          "file": "skills/blender/arabic-and-uae.md",
+          "line": 40,
+          "says": "frames pass read-back, shaping and the panel",
+          "becomes": "add the Arabic gate record"
+        }
+      ]
+    },
+    {
+      "id": "copy-playbook-count",
+      "question": [
+        "How many copywriter playbooks may a deliverable",
+        "name?"
+      ],
+      "answer": [
+        "Any playbook in the folder; the template's count is",
+        "out of date."
+      ],
+      "condition": null,
+      "authority": "the folder skills/copywriter/playbooks, read 24 Dec",
+      "date": "2026-12-23",
+      "needsOwner": false,
+      "arabicChangeNone": false,
+      "places": [
+        {
+          "file": "skills/copywriter/templates/copy-deliverable.md",
+          "line": 32,
+          "says": "says ten playbooks; the folder holds more",
+          "becomes": "drop the number"
+        }
+      ]
+    }
+  ]
+}

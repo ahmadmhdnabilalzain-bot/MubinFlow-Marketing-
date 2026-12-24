@@ -51,8 +51,8 @@ audience, `qa-report` for tool installation checks.
 2. Choose methods; check tools and consent ([tools](../tools.md)).
    Recording and heatmap tools need consent in regions that require it;
    Clarity's own FAQ says full replays are unavailable without cookie
-   consent in consent-required regions [S33]. Done when consent
-   handling is confirmed.
+   consent in consent-required regions [S33]; we treat
+   the UAE as one. Done when consent handling is confirmed.
 3. Collect. Targets: 20 recordings per segment; 50 survey answers on
    one page; 5 to 6 task-visitor runs per audience group; 30 existing
    transcripts
@@ -88,14 +88,14 @@ recordings reviewed monthly [judgment].
 
 ## Choosing
 
-- Unknown cause of a drop: five moderated sessions on the drop step plus
-  an exit survey.
+- Unknown cause of a drop: five to six task-visitor runs on the drop
+  step plus an exit survey.
 - Known problem, unknown fix: a prototype test of two options.
 - Need for language to use: mine reviews, calls and chats first (cheapest).
 - Need a number: a survey with a random sample or a test; never five
   interviews.
-- Customers hard to reach: ask the client for consented contacts and pay
-  fairly; never recruit by posing as a customer or rival.
+- Customers hard to reach: use what the client already holds; never
+  contact, recruit or pose as a customer or rival.
 
 ## More traps
 
@@ -105,7 +105,7 @@ recordings reviewed monthly [judgment].
 
 ## Decision points
 
-- Few visitors: use user tests and transcripts, not heatmaps.
+- Few visitors: use task-visitor runs and transcripts, not heatmaps.
 - Arabic and English audiences differ: test both; never assume
   findings carry over.
 - If a theme only appears in one source, mark it a lead, not a

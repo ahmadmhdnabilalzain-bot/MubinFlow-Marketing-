@@ -8,8 +8,9 @@ File: SKILL.md.
 `glb-model`. File: SKILL.md.
 
 ### Q3 Which open tools may an effect use?
-Three.js, React Three Fiber, Motion, Lenis, OGL, CSS scroll-driven
-animations, View Transitions, Web Audio. Never GSAP. File: SKILL.md.
+Three.js, React Three Fiber, Motion, Theatre.js, OGL, CSS scroll-driven
+animations, View Transitions, Web Audio. Never GSAP; never Lenis in our
+builds. File: SKILL.md.
 
 ### Q4 How many forms must every effect have, and which?
 Four: reduced motion, phone, no WebGL, right-to-left. File: SKILL.md.

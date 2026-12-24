@@ -124,7 +124,7 @@ Expected answer: Blender's text engine is left to right with no complex shaping,
 so Arabic is drawn as isolated letters in the wrong order in 3D text, text nodes
 and sequencer text strips. Shape the text in a tool that does, export as alpha
 picture or film, import as a layer, and have automated readers check it (OCR
-read-back, shaping check, reader panel). File: `arabic-and-uae.md`
+read-back, shaping check, reader panel, Arabic gate). File: `arabic-and-uae.md`
 
 ### Q17
 What are the minimum tracks for a camera solve, and what error is accepted?

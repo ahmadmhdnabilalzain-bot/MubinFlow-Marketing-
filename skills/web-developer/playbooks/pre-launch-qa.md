@@ -2,8 +2,8 @@
 
 Verified: 2026-12-06. Vitals targets re-read 2026-12-14 [S20655].
 
-**Trigger**: a page, site or store change is ready for sign-off and a
-person's release.
+**Trigger**: a page, site or store change is ready for sign-off and the
+client's release.
 **Inputs**: staging URL, `landing-page-spec`, `measurement-plan`, the
 build file (`landing-page-build`); `seo-change-set` when changes
 come from it.
@@ -36,7 +36,8 @@ the 40 minutes; run in step order, the day grows by 22 minutes.
    Run an emulated phone profile (Chromium device mode, touch and
    throttling on) for iPhone-class Safari and mid-range Android
    Chrome, a desktop Chrome, and a WebKit or Firefox engine run
-   where available, at 320, 375, 768, 1280 px. The set follows the
+   where available, at 320, 390, 768, 1024, 1440 and 1920 px and a
+   phone held sideways. The set follows the
    client's analytics; if none, use that set. [judgment] A line not
    run on the named engine is UNVERIFIED, with its residual risk
    (for example "iOS Safari toolbar and keyboard behaviour not
@@ -85,7 +86,9 @@ the 40 minutes; run in step order, the day grows by 22 minutes.
    less, CLS at 0.1 or less. A lab run is one load, so it cannot
    claim the 75th percentile; report it as lab. [S20655]
 7. **Accessibility.** Automated scan plus keyboard, 200% zoom and a
-   screen reader pass: [accessibility](../frameworks/accessibility-aa.md).
+   screen reader check by script (no person runs one; unrun is
+   UNVERIFIED with its risk):
+   [accessibility](../frameworks/accessibility-aa.md).
    Done when no failure in the six common categories remains. [S11]
    Pause rule, WCAG 2.2.2 (Level A): anything that moves, blinks or
    scrolls by itself, lasts over five seconds and sits beside other

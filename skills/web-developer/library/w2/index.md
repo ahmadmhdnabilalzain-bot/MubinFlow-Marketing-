@@ -6,7 +6,7 @@ of the unit is linked below, in reading order for a new site.
 
 Verified: 2026-12-13. The code in every file was built and run.
 
-- [GSAP core](gsap-core.md): read for a pin, a Flip, a GSAP licence.
+- [GSAP core](gsap-core.md): read to study a reference that runs it.
 - [GSAP plugins](gsap-plugins.md): read for draw, morph, drag, intent.
 - [Scroll recipes](scroll-recipes.md): read for sideways scroll, snap.
 - [Scroll sequence](scroll-sequence.md): read for a canvas that turns.

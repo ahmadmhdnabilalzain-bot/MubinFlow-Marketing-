@@ -118,7 +118,7 @@ entrance is a fault the reviewer marks.
   change the viewer needs (a booking confirmed, a balance updated); the
   rest of the screen is still.
 - **MG-U2 Real screens only.** Screen content comes from a captured or
-  supplied screen, laid in a device frame; a model never draws the
+  supplied screen, plain or set into a pictured device; a model never draws the
   words on a screen. Made by `picture` and `overlay` over a capture.
 - **MG-U3 Touch is small and quick.** A tap highlight is 6 frames, a
   panel 9, a sheet 12; no overshoot on an interface (0 per cent).

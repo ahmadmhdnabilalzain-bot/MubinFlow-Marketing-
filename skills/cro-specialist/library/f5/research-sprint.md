@@ -9,8 +9,9 @@ Map: steps from "Steps"; the gate from "Quality gate"; the hand-in from
 
 ## Inputs
 
-Access to analytics and the search log, five to eight recent buyers (through
-the client, with consent), the list of pages and menu labels, the business
+Access to analytics and the search log, the client's existing call notes,
+chats and reviews from recent buyers (names removed), the list of pages and menu
+labels, the business
 question in one line ("why do paid visitors not book?"). Frameworks used:
 [research-led model](research-led-model.md),
 [JTBD](jtbd-and-language-mining.md), [site search](site-search-analysis.md),
@@ -25,15 +26,16 @@ five-second](first-click-and-five-second.md).
 2. Pull the quantitative base: funnel by device and source, 90-day
    search terms, top exit pages. Done when four segments are named
    before looking at results.
-3. Ask the client for five to eight buyers; if none, use prospects
-   and label them. Done when dates are fixed.
-4. Run the interviews and code the forces; mine reviews and chats.
+3. Collect the client's notes and chats; we contact no one. Done when
+   each record has a date.
+4. Code the forces from them; mine reviews and chats.
    Done when the force table has people counts.
 5. If findability is in doubt, run a tree test on the current menu with
-   8 to 10 tasks and 30 people; score with the script
+   8 to 10 tasks and 30 task-visitor runs; score with the script
    `scripts/score-tree-test.mjs`. Done when the failing tasks are named.
 6. Run a five-second or first-click test on the first screen of the
-   top landing page, 50 people. Done when recall and first-click rates
+   top landing page, with task-visitor runs. Done when recall and first-click
+   rates
    are in the sheet.
 7. Collate: one row per issue with evidence kinds (quantitative,
    observed, stated, expert) and a proposed test or fix.
@@ -42,9 +44,9 @@ five-second](first-click-and-five-second.md).
 
 ## Decision points
 
-- No buyers to interview: prospects, labelled; skip the force ranking.
+- No buyer records: skip the force ranking and say so.
 - Under 3,000 visits a month: skip tree test and maps; do steps 1, 2,
-  4 and 6 with 5 users.
+  4 and 6 with 5 task-visitor runs.
 - Tree test mean success under 60 percent: the menu is the first
   fix; hold page tests until it is fixed.
 - Results contradict the owner: show the quotes and the numbers; the
@@ -69,7 +71,7 @@ the [experiment plan](../../templates/experiment-plan.md) for each.
 
 ## Failure modes
 
-Interviewing the loudest customers; testing a menu with five people;
+Coding only the loudest customers; testing a menu with five people;
 reading a map from 34 users; handing over a deck with no counts.
-Effort: eight working days with interviews; three days compressed.
+Effort: a few days; the compressed route is shorter [judgment].
 Worked example: [Noor Dental](research-sprint-noor-dental.md).

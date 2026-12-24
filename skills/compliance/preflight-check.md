@@ -109,8 +109,9 @@ not become a note for later.
   approval is attached with who, when and where the proof is.
 - The item makes no statement that the client is approved, certified
   or compliant, except wording the regulator or client supplies.
-- Arabic and English versions say the same thing. Done when the 4er Arabic
-  checks (OCR read-back, shaping check, three-reader panel) pass.
+- Arabic and English versions say the same thing. Done when the
+  Arabic gate with its Opus second check passes (4me, 4mn); a reader
+  panel alone passes nothing.
 
 ## Record
 

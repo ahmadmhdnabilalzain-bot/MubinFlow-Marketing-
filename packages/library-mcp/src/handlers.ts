@@ -10,7 +10,8 @@ import { marketingScoreItems } from "./score";
 import { MARKETING_KINDS, marketingFault, type MarketingBrief,
   type MarketingItem, type MarketingKind, type MarketingResult }
   from "./types";
-import type { PresetName } from "@payroll/marketing-site-shaders";
+import { marketingDrawnReason, marketingEffectRefusal, type PresetName }
+  from "@payroll/marketing-site-shaders";
 
 /** An item without its full text: what lists and searches return. */
 export const marketingPublic = (i: MarketingItem): Omit<MarketingItem,
@@ -26,7 +27,7 @@ function marketingVocabulary(c: MarketingCatalogue) {
   return { moods: sorted(c.items.flatMap((i) => i.moods)),
     stacks: sorted(c.items.flatMap((i) => i.stacks)),
     weights: ["light", "standard", "rich"],
-    idForm: "<kind>/<name>, for example effect/orb" };
+    idForm: "<kind>/<name>, for example effect/beams" };
 }
 
 /** The offset of the next page, or null when this one is the last. */
@@ -95,6 +96,13 @@ function unknown(c: MarketingCatalogue, id: string) {
       + "marketing_search or marketing_browse to find an id");
 }
 
+/** A drawn effect named by id: the plain reason, not "unknown". */
+function drawnFault(id: string) {
+  const why = id.startsWith("effect/")
+    ? marketingDrawnReason(id.slice("effect/".length)) : null;
+  return why ? marketingFault("drawn_object", why) : null;
+}
+
 /** The settings an effect export takes, with their allowed ranges. */
 function marketingControls(it: MarketingItem) {
   return [{ name: "colours", required: true, min: 2, max: 6,
@@ -104,8 +112,8 @@ function marketingControls(it: MarketingItem) {
     detail: "html by default" },
   { name: "elementId", required: false, detail: "id of the element "
     + "the effect fills" },
-  ...(it.needsPictures ? [{ name: "atlas", required: false, detail:
-    "picture atlas for the card faces; drawn plates when absent" }] : []),
+  ...(it.needsPictures ? [{ name: "atlas", required: true, detail:
+    "url of the picture atlas of the order, for the card faces" }] : []),
   { name: "poster", required: false, detail: "still shown while the "
     + "effect loads or when motion is reduced" },
   ...Object.entries(MARKETING_TUNING).map(([name, t]) => ({ name,
@@ -117,7 +125,7 @@ export function marketingInspect(c: MarketingCatalogue, id: string):
     exportFormats?: MarketingFormat[]; controls?: unknown[];
     next: string }> {
   const it = c.byId.get(id);
-  if (!it) return unknown(c, id);
+  if (!it) return drawnFault(id) ?? unknown(c, id);
   const base = { ok: true as const, item: marketingPublic(it) };
   return it.kind === "effect" ? { ...base,
     exportFormats: marketingOfferedFormats(),
@@ -135,13 +143,17 @@ export function marketingExport(c: MarketingCatalogue,
   MarketingResult<{ id: string; format: MarketingFormat; text: string;
     bytes: number; formatsOffered: MarketingFormat[] }> {
   const it = c.byId.get(a.id);
-  if (!it) return unknown(c, a.id);
+  if (!it) return drawnFault(a.id) ?? unknown(c, a.id);
   if (it.kind !== "effect") return marketingFault("not_exportable",
     `${a.id} is a ${it.kind}, not an effect`,
     "use marketing_read_entry for its text");
   const bad = a.colours.find((h: string) => !HEX.test(h));
   if (bad !== undefined) return marketingFault("bad_colour",
     `"${bad}" is not a #rrggbb hex colour`);
+  const needs = marketingEffectRefusal(
+    a.id.slice("effect/".length) as PresetName, a.atlas);
+  if (needs) return marketingFault("atlas_needed", needs,
+    "pass atlas, the url of the order's picture atlas");
   const format = a.format ?? "html";
   const opts = { ...(a.elementId ? { id: a.elementId } : {}),
     ...(a.atlas ? { atlas: a.atlas } : {}),
@@ -162,7 +174,7 @@ export function marketingReadEntry(c: MarketingCatalogue, id: string):
   MarketingResult<{ id: string; title: string; text: string;
     truncated: boolean }> {
   const it = c.byId.get(id);
-  if (!it) return unknown(c, id);
+  if (!it) return drawnFault(id) ?? unknown(c, id);
   if (it.kind === "effect") return marketingFault("not_text",
     `${id} is an effect`, "use marketing_export_effect");
   const full = it.text ?? readFileSync(path.join(c.root, it.source),

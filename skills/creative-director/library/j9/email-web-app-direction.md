@@ -1,5 +1,8 @@
 # Email, web and app creative direction
 
+Email and app screens: advice only: not a service we sell. The web
+method applies to the websites we build.
+
 Verified: 2026-12-14
 
 Read when the work lives in an inbox, a site or an app screen. The
@@ -32,7 +35,8 @@ in a glance.
 - Rule: above the fold must say what, for whom, and what to do next
   within 5 seconds [judgment]. One primary action per screen.
 - Starting point: design phone first (most UAE browsing is on phones
-  [judgment]); check at 360 px, 768 px and 1280 px wide.
+  [judgment]); check at 320, 390, 768, 1024, 1440 and 1920 px, and on a phone
+  held sideways.
 - Moving elements: provide pause and stop if over 5 seconds [S8501]
   and nothing flashing over three per second [S8502].
 - Hand-off: the director signs the design system (type scale, colours,
@@ -43,8 +47,8 @@ in a glance.
 - Rule: every screen has a title, a primary action, an empty state and
   an error state. A director checks the empty state first: it is the
   first screen new users see.
-- Starting point: touch targets at least 44 px (iOS) and 48 px
-  (Android) [judgment]; check the current platform guideline on the day.
+- Starting point: tap targets 44 px for main actions, never under
+  24 by 24 px.
 - Trap: marketing gloss on a utility screen; the person is mid-task.
 
 ## Method 4: Arabic and Latin together

@@ -180,7 +180,7 @@ picture is burnt through to colour where the pointer passes. props: <7 props in
 skills/web-blocks/enums.md#cursor-image> the mount's own <img> files are the
 pictures (trail: up to 12; burn: the first one only). Budget: 4.5 KB gzip. RTL:
 yes.
-- cursor-piece: A cursor. props: cursor:<one of the 41 slugs in
+- cursor-piece: A cursor. props: cursor:<one of the 29 slugs in
 skills/web-blocks/enums.md#cursor-piece>="silky", tune:object={}. Budget: 42.0
 KB gzip. RTL: yes.
 - depth-relight: Gives a flat photo depth: pointer depth shift, point, window or
@@ -224,19 +224,15 @@ of the order; two to eight. Budget: 0.9 KB gzip. RTL: yes.
 - fluid-ink: A stable-fluids field the pointer stirs, shown as ink. props:
 sim:integer=192, dye:integer=768, ink:string="#7a5cff", base:string="#0b1020",
 force:number=1. Budget: 8.0 KB gzip. RTL: yes.
-- fx-piece: A 3D piece. props: name:<one of the 9 slugs in
-skills/web-blocks/enums.md#fx-piece>="blob", colours:array=[]. Budget: 20.0 KB
-gzip. RTL: yes.
+- fx-piece: The order's pictures on moving cards, or falling light beams. props:
+name:tunnel|helix|tilt|beams="beams", colours:array=[]. Budget: 20.0 KB gzip.
+RTL: yes.
 - gallery-fx: A gallery from the mount's own children: a masonry that reflows,
 pictures that open large, or accordion panels. props: <6 props in
 skills/web-blocks/enums.md#gallery-fx> masonry: children each hold <img width
 height alt>; expand: children each hold <img alt> and a <figcaption>; panels:
 children are <div class=fx-panel> with a <button> and a <div class=fx-body>.
 Budget: 3.5 KB gzip. RTL: yes.
-- globe: A slow globe of the UAE with the seven emirates pinned and arcs drawn
-out of Dubai, behind a caption. props: <6 props in
-skills/web-blocks/enums.md#globe> behind a caption; give the mount a min-height.
-Budget: 21.0 KB gzip. RTL: yes.
 - glow-surfaces: A soft spotlight or a glare band that follows the pointer over
 a card; its strength is capped so the text stays legible. props: <5 props in
 skills/web-blocks/enums.md#glow-surfaces>. Budget: 2.5 KB gzip. RTL: yes.
@@ -266,20 +262,15 @@ props.anchors: {name: 0..1} shared by all tracks. Budget: 4.0 KB gzip. RTL: yes.
 KTX2 textures fall back to the plain copy. props:
 url:string="/models/product.glb",
 fallbackUrl:string="/models/product-plain.glb". Budget: 1.0 KB gzip. RTL: yes.
-- lanyard: A name badge hanging on a rope; the visitor can grab it, throw it and
-watch it swing to rest. props: links:integer=6, length:number=1.2 the first
-three children are name, role and company; min-height 420px or more. Budget: 9.0
-KB gzip. RTL: yes.
-- layer-stack: Layers of picture, video, 3D scene, text or colour laid over one
+- layer-stack: Layers of picture, video, landscape, text or colour laid over one
 canvas with blend modes, masks and effect passes. props: <3 props in
 skills/web-blocks/enums.md#layer-stack> FALLBACK: one <img src="an order file"
 alt="..."> per image layer, one <video src="an order clip"> per video layer, one
 <p> per text layer (the client's words), in layer order; a scene layer (scene
-sdf-solid or env-scene, with family, or shape and material) needs no markup but
-adds the 3D weight when env-scene; a layer may name an effect id (gaussian-blur,
-bloom...); a layer has only id, kind, colour, blend, opacity, scene, family,
-shape, material and effect: no src, its picture is the next <img> of the mount.
-Budget: 9.0 KB gzip. RTL: yes.
+env-scene, with family) needs no markup but adds the 3D weight; a layer may name
+an effect id (gaussian-blur, bloom...); a layer has only id, kind, colour,
+blend, opacity, scene, family and effect: no src, its picture is the next <img>
+of the mount. Budget: 9.0 KB gzip. RTL: yes.
 - live-cursors: Visitors on the same page see each other's pointers as small
 rings that glide; no storage, off until the order turns it on. props:
 on:boolean=false, relay:string="/mf-presence", max:integer=8, lang:en="en" wrap
@@ -298,17 +289,6 @@ switch over the mount's checkbox or a scrub control over its range; the mount's
 text is the label. props: mode:hold|slide|squish|scrub="hold", ms:integer=1500,
 lang:en="en", href:string="" the mount's text is the button's label; href is a
 page of this order that a confirmed press opens. Budget: 4.0 KB gzip. RTL: yes.
-- mockup-screen-clip: A screen recording played on the screen of a posed, lit
-device and written as an MP4. props: device:string="phone-duo",
-recording:string="recording.mp4", longEdge:number=1280 FALLBACK: a <p> caption
-in the client's words; "recording" must be an order video file; the page gets a
-clip. Budget: 1.0 KB gzip. RTL: yes.
-- mockup-still: The client's own picture printed on a posed, lit mockup (a box,
-a bag, a phone, a shirt and 42 more) and written as a PNG. props: <5 props in
-skills/web-blocks/enums.md#mockup-still> FALLBACK: a <p> in the client's own
-words, used as the alt text; "design" must be an order picture (png, jpg or
-webp), "recipe" one of the 46 and "pose" one that recipe offers; the page gets a
-PNG of the mockup. Budget: 1.0 KB gzip. RTL: yes.
 - msdf-text: Sharp text and numbers drawn inside a 3D scene from a
 signed-distance atlas. props: <7 props in skills/web-blocks/enums.md#msdf-text>
 the mount's words as real HTML are drawn from a font atlas made from the brand
@@ -377,10 +357,6 @@ skills/web-blocks/enums.md#screen-device>. Budget: 4.5 KB gzip. RTL: yes.
 - scroll-hscroll: Sideways track. props: . Budget: 1.5 KB gzip. RTL: yes.
 - scroll-pin: Pinned section. props: steps:boolean=false. Budget: 1.5 KB gzip.
 RTL: yes.
-- sdf-solid: A raymarched 3D solid drawn in one WebGL2 shader over the page
-picture. props: <19 props in skills/web-blocks/enums.md#sdf-solid> the mount
-holds <img src=(a file of the order) alt=...>: that is its picture. Budget: 6.0
-KB gzip. RTL: yes.
 - shader-author-loop: A shader written from the client's brief, compile-checked
 and drawn as a 12 second seamless loop baked into an H.264 MP4 the page plays;
 its GLSL source is kept in the build. props: brief:string="Warm light moving
@@ -431,9 +407,6 @@ search). Budget: 2.5 KB gzip. RTL: yes.
 - stat-count: Numbers count up once when seen and end exactly as written, in
 Latin or Arabic digits. props: put data-count on the element that holds each
 number; only numbers the client gave. Budget: 1.0 KB gzip. RTL: yes.
-- strands-hair: Hair or fur strands on a dome or plane that sway with wind and
-bend away from the pointer. props: <7 props in
-skills/web-blocks/enums.md#strands-hair>. Budget: 9.0 KB gzip. RTL: yes.
 - style-system: A whole style for the site: type, colour, spacing, motion and
 icon stroke, 11 to pick from. props: style:<one of the 11 slugs in
 skills/web-blocks/enums.md#style-system>="gulf-editorial" the mount wraps the

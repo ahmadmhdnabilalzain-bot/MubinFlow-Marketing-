@@ -32,11 +32,11 @@ when one is used, and an at-risk flag before the date.
 
 ## Second routes by failure
 
-- **Client has not given host access**: build and deliver on our
-  staging with a full hand-over pack and a call to add the records
-  together; the job stays open until go-live.
-- **Registrar offers no scoped access**: the client adds our record
-  list while we watch, then we test.
+- **Client has no host yet or has not added the records**: deliver the
+  zip and guide; the client makes each change in their own account and
+  we answer in the chat. We never sign in.
+- **Client is unsure at the registrar**: they follow our record list
+  in the guide, then we test.
 - **Payment gateway application delayed**: ship the site with
   WhatsApp or bank-transfer ordering and a second gateway
   (Stripe checkout) ready; add the first gateway on approval.

@@ -18,7 +18,10 @@ Uniforms: u_a is the loop angle, 0 to 2 pi over the loop. Use it only
 inside sin, cos or lp with whole-number multiples, so the last frame
 meets the first. u_res is the size in pixels, u_i is intensity.
 Rules: every for loop has literal bounds and at most 64 steps; no
-while or do; keep the whole thing light enough for a phone.`;
+while or do; keep the whole thing light enough for a phone.
+Draw light, colour, grain, fluid, fabric, particles, cloud, fog, water
+or terrain. Never an object, a building, a plant or a person: no box,
+sphere or other solid primitives.`;
 
 const MULTI = `A pass may be split in up to ${MAX_PASSES} passes. Give each
 pass in its own \`\`\`glsl block, first line \`// pass: name\`, each with

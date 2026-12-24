@@ -1,7 +1,8 @@
 # Webflow: products and brands
 
 Read from live sites with a browser: headings, libraries, media counts
-and weight. Effects inferred, not source. Technique only.
+and weight. Effects inferred, not source. Technique only. Where a source
+uses Lenis it is studied only: our builds keep native scroll.
 
 ### Cyboro Protection (https://cyboro.webflow.io/)
 - Sector: product

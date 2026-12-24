@@ -8,6 +8,7 @@ import { mixAudio } from '../audio';
 import { measureLoudness, probe, run } from '../media';
 import { captureFrames } from './capture';
 import { checkInk, checkPure } from './checks';
+import { lookAtScene } from './look';
 import { ChunkEncoder, contactSheet } from './encode';
 import { SceneFault } from './fault';
 import { scanJumps } from './jumps';
@@ -160,7 +161,8 @@ export async function renderScene(o: SceneOptions): Promise<SceneResult> {
   fs.mkdirSync(out, { recursive: true });
   let s: Session | null = null;
   try {
-    res.refusals.push(...checkFolder(folder, limits));
+    res.refusals.push(...checkFolder(folder, limits),
+      ...lookAtScene(folder));
     if (res.refusals.length) return res;
     s = await openSession({ folder, scale: scaleFor(o.mode),
       workers: o.workers ?? 3, limits });

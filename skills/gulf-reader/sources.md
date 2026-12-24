@@ -929,3 +929,43 @@ Every volatile fact in this pack cites one of these.
   Ajman, Fujairah, Ras Al Khaimah and Umm Al Quwain and may be an
   optional field; a map pin must not be the first choice because of
   accessibility
+
+## S41100
+- title: معنى مرة (dictionary entry)
+- publisher: Almaany
+- url: https://www.almaany.com/ar/dict/ar-ar/%D9%85%D8%B1%D8%A9/
+- published: n.d.
+- retrieved: 2026-12-24
+- tier: S
+- supports: the dictionary sense of مَرّة is one time; no entry for "very"
+  or "a woman"
+
+## S41101
+- title: Dubai OOH content technical manual, version 1.08
+- publisher: Dubai Municipality
+- url: https://dmpmedia.dm.gov.ae/uploads/2026/10/DUBAI-OOH-Content-Technical-Manual.pdf
+- published: 2026
+- retrieved: 2026-12-23
+- tier: P
+- supports: section 2.2.6, national dress in outdoor and public
+  advertising
+
+## S41102
+- title: UAE kanduras, Emiratis only in social media content
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/uae/uae-kanduras-emiratis-only-social-media-content-reasoning-explained
+- published: 2026-05-18
+- retrieved: 2026-12-23
+- tier: S
+- supports: the Secretary-General's statement on who wears the dress; a
+  press report, not an official page
+
+## S41103
+- title: General Commercial Gaming Regulatory Authority (home page)
+- publisher: GCGRA
+- url: https://www.gcgra.gov.ae/en
+- published: n.d.
+- retrieved: 2026-12-24
+- tier: P
+- supports: federal authority with jurisdiction over lottery, internet
+  gaming, sports wagering and land-based gaming

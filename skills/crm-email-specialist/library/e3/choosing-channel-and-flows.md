@@ -38,7 +38,8 @@ Rules:
    [SMS](../../playbooks/sms-marketing.md), email
    ([deliverability](../../playbooks/deliverability.md)).
 5. Reply channel follows the first reply: if a person writes on
-   WhatsApp, answer there.
+   WhatsApp, the client answers there; the agency answers no WhatsApp
+   chat.
 
 ## 2. Choosing the flow set by business type
 

@@ -1,5 +1,8 @@
 # Playbook: gear, vendors and production budget
 
+Advice only: not a service we sell. We hire no crew and run no shoot
+(4so); our pieces are generated or edited from the client's material.
+
 ## Trigger
 
 A production needs a crew, equipment, props, a studio or location, or

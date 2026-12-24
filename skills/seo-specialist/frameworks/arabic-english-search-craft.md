@@ -47,8 +47,9 @@ least two sources and a note of which is a guess.
 3. Page: right-to-left layout, title and description in Arabic, alt
    text, markup values, slugs (percent-encoded or transliterated, set
    by rule), hreflang pair.
-4. Release: a person releases; their name, the date and the filed sheet go in
-   the change log. Medical and tax claims also need the client's expert.
+4. Release: the Arabic gate (4me) and the client's approval release the
+   page, no person of ours; the date and the filed sheet go in the change
+   log. Medical and tax claims also need the client's expert.
 
 
 ## Facts re-read 2026-12-14
@@ -87,8 +88,8 @@ least two sources and a note of which is a guess.
 
 ## Choosing
 
-- Brief: Arabic-first local service. Arabic pages written natively,
-  Gulf phrasing, a separate keyword sheet.
+- Brief: Arabic-first local service. Arabic pages written natively in
+  formal Modern Standard Arabic (4rh), a separate keyword sheet.
 - Brief: English-first with an Arabic mirror. Parity table, one URL per
   language, mixed queries tested.
 - Brief: regulated services. Claims list and review before copy; see

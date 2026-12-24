@@ -1,5 +1,7 @@
 # Playbook: map the lifecycle
 
+**Advice only: not a service we sell.**
+
 Trigger: a new client, a new offer or channel, a quarterly review, or a
 request to "set up email". Do this before building any flow.
 
@@ -76,7 +78,7 @@ messages at any hour of the open window. [judgment, test per client]
 | Day | Email | WhatsApp marketing | SMS marketing |
 |---|---|---|---|
 | Mon to Thu | 20:30 | 15:30 | 15:30 |
-| Fri | 20:30 (nothing 12:00 to 14:00) | 15:30 | 15:30 |
+| Fri | 20:30 (nothing 12:30 to 14:00) | 15:30 | 15:30 |
 | Sat | 20:45 | 15:30 | none |
 | Sun | none promotional | none | none |
 
@@ -104,8 +106,7 @@ country code or a guess.
 The agent writes the map and the briefs; Arabic subject lines and
 messages come from `copy-deliverable`. Any Arabic the agent drafts
 is never scheduled until the automated Arabic checks
-(run `skills/arabic-editor/scripts/text-hygiene.mjs`
-and `dialect-markers.mjs`; steps in
+(the check runs on your text; its steps are in
 `skills/arabic-editor/playbooks/run-the-arabic-gate.md`)
 pass and are
 logged (see the matrix in [email design](../frameworks/email-design.md));

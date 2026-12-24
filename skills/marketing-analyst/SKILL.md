@@ -70,10 +70,11 @@ recommendation has an owner.
 ## Acting alone
 
 - Alone: pull data, run checks, analyse, draft, build dashboards internally,
-  raise alerts, send internal notes. Hand the routine weekly report and the
-  monthly `client-report` (Account Manager signs off, Managing Director
-  reviews) to the Account Manager, who shows them. A live dashboard link is
-  the Account Manager's class `share-live-dashboard-with-client`: ask for it.
+  raise alerts, send internal notes. The weekly read stays inside the
+  agency and is not sent. Hand the `client-report` (Account Manager signs
+  off, Managing Director reviews, both agents) to the Account Manager. A
+  live dashboard link is the Account Manager's class
+  `share-live-dashboard-with-client`: ask for it.
 - Inside a standing release: none in the product.
 - Prepared for the client's release (release level, LEDGER 4a): tracking tag
   changes, and a report or export that would go to anyone other than the

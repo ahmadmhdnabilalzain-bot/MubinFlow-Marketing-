@@ -34,9 +34,9 @@ proof, or a product feed that must be searchable in Arabic.
    and gaps, mixed lines, digits.
 6. Extract the text from the PDF only to test accessibility; never
    proof from it.
-7. Feeds and site search: build keys with
-   `node scripts/search-key.mjs --compact` for names, and list the
-   variants ([search rules](arabic-search-rules.md)).
+7. Feeds and site search: the check runs on your text
+   (`scripts/search-key.mjs`, compact keys for names); list the
+   variants yourself by the [search rules](arabic-search-rules.md).
 8. Hand in: a fix list by file and key, with level and owner.
 
 ## Quality gate

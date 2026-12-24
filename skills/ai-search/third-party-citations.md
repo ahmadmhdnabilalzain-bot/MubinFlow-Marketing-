@@ -32,7 +32,8 @@ site. Digital PR aims at the sources they already use.
    the Arabic prompts separately; their cited domains often differ
    from the English ones [judgment]. Done when each target has a
    named route (editor, listing form, membership).
-4. **Pitch with a fact worth citing**: a price study, survey or case
+4. **Pitch with a fact worth citing** (we draft; the client approves
+   and sends, and we contact no one): a price study, survey or case
    count, with method notes. A pitch without new information earns no
    durable link [judgment].
 5. **Track** placements and re-run the prompt set after 30 and 60

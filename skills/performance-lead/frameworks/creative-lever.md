@@ -89,10 +89,10 @@ edited reviews, staged screenshots, fake urgency
 
 Signs, read together over at least 5 to 7 days:
 
-- Click-through rate down by a quarter from its first-week level.
-- Frequency above roughly 3 on a seven-day window for a prospecting
-  audience [judgment].
-- Cost per result up with no change in audience or bid.
+- Fatigue is cost per result worse AND frequency rising over 7 days.
+- Warnings only, never the test: click-through rate down by a quarter
+  from week one, or frequency above 2 (new people) or 3 (prospecting)
+  [judgment].
 - Comment tone turning negative, or hide and report rates rising.
 
 Act: rotate in new angles before pausing the old one if the old one

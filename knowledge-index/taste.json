@@ -59,7 +59,7 @@
   ]},
   {"file":
    "benchmark.md",
-   "hash":"b5797498c2",
+   "hash":"0803a38bad",
    "tags":[
    "category","benchmark","common","gulf","work","cent","done","lines"
   ],"sections":[
@@ -67,16 +67,16 @@
    [7,2,"Steps"],
    [27,2,"Worked mini-example (Wadi Charge, fictional)"],
    [34,2,"Rules"],
-   [42,2,"Failure modes"],
-   [49,2,"The minimum standard from 25 reference accounts"],
-   [68,2,"Why this step is ours"],
-   [74,2,"Choosing"]
+   [45,2,"Failure modes"],
+   [52,2,"The minimum standard from 25 reference accounts"],
+   [72,2,"Why this step is ours"],
+   [78,2,"Choosing"]
   ]},
   {"file":
    "defaults.md",
-   "hash":"5e3ca31cb5",
+   "hash":"2fea36ec5f",
    "tags":[
-   "library","defaults","reason","logo","clients","lines","name","social"
+   "library","defaults","reason","clients","logo","name","lines","social"
   ],"sections":[
    [1,1,"Defaults: name the obvious choice, then leave it for a …"],
    [12,2,"The habit"],
@@ -84,15 +84,15 @@
    [42,2,"What counts as a reason"],
    [60,2,"The defaults, by kind of work"],
    [67,3,"Logo"],
-   [97,3,"Website"],
-   [127,3,"Social post"],
-   [157,3,"Brochure, profile and report"],
-   [184,3,"Film"],
-   [204,3,"Copy"],
-   [223,2,"The moves log"],
-   [250,2,"Escapes that have already become defaults"],
-   [264,2,"When the default is right"],
-   [273,2,"Failure modes"]
+   [98,3,"Website"],
+   [130,3,"Social post"],
+   [160,3,"Brochure, profile and report"],
+   [187,3,"Film"],
+   [207,3,"Copy"],
+   [226,2,"The moves log"],
+   [253,2,"Escapes that have already become defaults"],
+   [267,2,"When the default is right"],
+   [276,2,"Failure modes"]
   ]},
   {"file":
    "great-hook-script-story.md",
@@ -109,9 +109,9 @@
   ]},
   {"file":
    "great-visual.md",
-   "hash":"4a0ea51274",
+   "hash":"da01938ec5",
    "tags":[
-   "every","idea","shot","signs","sound","brands","colour","first"
+   "every","idea","shot","signs","sound","brands","colour","film"
   ],"sections":[
    [1,1,"Great work: design, picture, film, colour, sound"],
    [6,2,"1. Design"],
@@ -119,12 +119,12 @@
    [39,2,"3. Film and edit"],
    [53,2,"4. Colour"],
    [63,2,"5. Sound and voice"],
-   [75,2,"Quick test"],
-   [80,2,"Choosing"]
+   [76,2,"Quick test"],
+   [81,2,"Choosing"]
   ]},
   {"file":
    "great-words.md",
-   "hash":"c6af73f6d8",
+   "hash":"b7a0bdc578",
    "tags":[
    "idea","test","line","sign","arabic","first","post","brands"
   ],"sections":[
@@ -132,26 +132,26 @@
    [8,2,"1. The idea"],
    [28,2,"2. English copy"],
    [43,2,"3. Arabic copy"],
-   [62,2,"4. The social post"],
-   [83,2,"Quick test"],
-   [88,2,"Choosing"]
+   [64,2,"4. The social post"],
+   [85,2,"Quick test"],
+   [90,2,"Choosing"]
   ]},
   {"file":
    "gulf-cliches.md",
-   "hash":"c23ea819fe",
+   "hash":"6ce41947f7",
    "tags":[
-   "clichés","idea","real","gulf","product","skyline","work","audience"
+   "clichés","asked","idea","real","emirati","gulf","product","skyline"
   ],"sections":[
    [1,1,"Gulf clichés and what leading work does instead"],
    [8,2,"The list"],
-   [33,2,"When a cliché is right"],
-   [39,2,"Respect checks"],
-   [46,2,"Failure modes"],
-   [52,2,"Choosing"]
+   [34,2,"When a cliché is right"],
+   [40,2,"Respect checks"],
+   [51,2,"Failure modes"],
+   [57,2,"Choosing"]
   ]},
   {"file":
    "reference-first.md",
-   "hash":"6eda6dda43",
+   "hash":"12545ffbf6",
    "tags":[
    "reference","every","draft","kind","references","never","read",
    "layout"
@@ -218,47 +218,47 @@
   ]},
   {"file":
    "slop-design-sound.md",
-   "hash":"b781364964",
+   "hash":"7b8d5a3d0c",
    "tags":[
-   "tell","voice","every","music","arabic","cards","check","design"
+   "tell","voice","music","every","arabic","cards","check","design"
   ],"sections":[
    [1,1,"Design and sound slop"],
    [6,2,"Design"],
    [38,2,"Sound, music and voice"],
-   [57,2,"Failure modes"],
-   [64,2,"Choosing"]
+   [58,2,"Failure modes"],
+   [66,2,"Choosing"]
   ]},
   {"file":
    "slop-english.md",
-   "hash":"8f4cf822ae",
+   "hash":"c90b97f765",
    "tags":[
-   "tell","list","every","name","line","reader","editing","fact"
+   "tell","list","every","name","copy","line","reader","words"
   ],"sections":[
    [1,1,"English writing slop"],
    [12,2,"Staging instead of stating"],
    [26,2,"Rhythm by rule"],
-   [39,2,"Inflation and borrowed authority"],
-   [57,2,"Formatting by rule"],
-   [65,2,"Leftovers"],
-   [75,2,"Wrong reader"],
-   [80,2,"Brand voice check"],
-   [86,2,"When not to edit"],
-   [91,2,"Failure modes"],
-   [98,2,"Choosing"]
+   [40,2,"Inflation and borrowed authority"],
+   [58,2,"Formatting by rule"],
+   [66,2,"Leftovers"],
+   [76,2,"Wrong reader"],
+   [81,2,"Brand voice check"],
+   [87,2,"When not to edit"],
+   [92,2,"Failure modes"],
+   [99,2,"Choosing"]
   ]},
   {"file":
    "slop-picture-film.md",
-   "hash":"645423c48d",
+   "hash":"f1fcf2e7da",
    "tags":[
    "tells","frame","method","every","hands","models","first","grade"
   ],"sections":[
    [1,1,"Picture and film slop"],
    [10,2,"Stills"],
-   [33,2,"Clips"],
-   [47,2,"Edit and grade"],
-   [56,2,"Review method"],
-   [66,2,"Failure modes"],
-   [74,2,"Choosing"]
+   [35,2,"Clips"],
+   [49,2,"Edit and grade"],
+   [58,2,"Review method"],
+   [68,2,"Failure modes"],
+   [76,2,"Choosing"]
   ]},
   {"file":
    "sources.md",
@@ -732,20 +732,20 @@
   ]},
   {"file":
    "index.md",
-   "hash":"e48631097d",
+   "hash":"34c352330a",
    "tags":[
    "cards","page","scripts","arabic","names","seen","average",
    "restaurant"
   ],"sections":[
    [1,1,"Business cards by business category: studied library"],
-   [11,2,"Where the pieces came from"],
-   [23,2,"The pieces"],
-   [78,2,"Ten patterns that separate the top from the average"],
-   [130,2,"By business category"],
-   [152,2,"What the UAE and Arabic pieces do well"],
-   [177,2,"Dubai-made cards"],
-   [235,2,"Not captured, or captured and not studied"],
-   [259,2,"Choosing"]
+   [14,2,"Where the pieces came from"],
+   [26,2,"The pieces"],
+   [81,2,"Ten patterns that separate the top from the average"],
+   [133,2,"By business category"],
+   [155,2,"What the UAE and Arabic pieces do well"],
+   [180,2,"Dubai-made cards"],
+   [238,2,"Not captured, or captured and not studied"],
+   [262,2,"Choosing"]
   ]},
   {"file":
    "kisume.md",
@@ -826,7 +826,7 @@
   ]},
   {"file":
    "mere.md",
-   "hash":"d87da3123f",
+   "hash":"79d969b238",
    "tags":[
    "gold","pattern","cards","room","suits","white","foil","materials"
   ],"sections":[
@@ -904,9 +904,9 @@
   ]},
   {"file":
    "on-rye.md",
-   "hash":"f3152439ad",
+   "hash":"4826924c04",
    "tags":[
-   "card","food","logo","photography","sandwich","shop","suits",
+   "card","food","logo","photographs","sandwich","shop","suits",
    "appetite"
   ],"sections":[
    [1,1,"On Rye: a card you could eat"],
@@ -935,7 +935,7 @@
   ]},
   {"file":
    "partick-dental.md",
-   "hash":"a6141f8e02",
+   "hash":"19b7d0d246",
    "tags":[
    "colour","mark","stocks","dental","white","blue","cards","dyed"
   ],"sections":[
@@ -980,7 +980,7 @@
   ]},
   {"file":
    "rock-bushari.md",
-   "hash":"667c3f3fc6",
+   "hash":"a737a5b8ec",
    "tags":[
    "black","foil","name","face","business","card","real","silver"
   ],"sections":[
@@ -1348,17 +1348,17 @@
   ]},
   {"file":
    "index.md",
-   "hash":"f5d3992f3f",
+   "hash":"1b4304ef45",
    "tags":[
    "pentagram","same","arabic","mark","page","media","morcos",
    "mastercard"
   ],"sections":[
    [1,1,"Logos and identities: studied library"],
-   [11,2,"The pieces"],
-   [56,2,"Ten patterns that separate the top from the average"],
-   [94,2,"What the UAE and Arabic pieces do well"],
-   [118,2,"Captures that failed, and why"],
-   [139,2,"Choosing"]
+   [14,2,"The pieces"],
+   [59,2,"Ten patterns that separate the top from the average"],
+   [97,2,"What the UAE and Arabic pieces do well"],
+   [121,2,"Captures that failed, and why"],
+   [142,2,"Choosing"]
   ]},
   {"file":
    "isdar.md",
@@ -1905,18 +1905,18 @@
   ]},
   {"file":
    "index.md",
-   "hash":"429dcc792f",
+   "hash":"2f692ff5fe",
    "tags":[
    "reports","page","study","punch-culture-economy",
    "punch-dar-al-takaful","punch-fanr","studied","work"
   ],"sections":[
    [1,1,"Studied library: company profiles, brochures and reports"],
-   [9,2,"Pieces studied (29)"],
-   [43,2,"Not studied, and why"],
-   [61,2,"Ten patterns that separate the top from the average"],
-   [101,2,"What the Gulf and Arabic pieces do well"],
-   [121,2,"How our agent uses this"],
-   [128,2,"Choosing"]
+   [14,2,"Pieces studied (29)"],
+   [48,2,"Not studied, and why"],
+   [66,2,"Ten patterns that separate the top from the average"],
+   [106,2,"What the Gulf and Arabic pieces do well"],
+   [126,2,"How our agent uses this"],
+   [133,2,"Choosing"]
   ]},
   {"file":
    "lomax-edtrust-folder.md",
@@ -1982,7 +1982,7 @@
   ]},
   {"file":
    "luminous-pphe.md",
-   "hash":"a28a5475a6",
+   "hash":"3a368bf224",
    "tags":[
    "suit","hands","crops","hotel","materials","editorial","guests",
    "investors"
@@ -2615,7 +2615,7 @@
   ]},
   {"file":
    "costa-ae-home.md",
-   "hash":"fdc935d865",
+   "hash":"77842ca49e",
    "tags":[
    "drinks","cards","shape","curve","seasonal","brand","every","suits"
   ],"sections":[
@@ -2626,11 +2626,11 @@
    [45,2,"Why it sells"],
    [52,2,"What a weak version does"],
    [57,2,"Lessons for our agent"],
-   [66,2,"Suits and does not suit"]
+   [67,2,"Suits and does not suit"]
   ]},
   {"file":
    "costa-ae-our-coffees.md",
-   "hash":"f9acc22244",
+   "hash":"e28b9137c5",
    "tags":[
    "drinks","line","macro","coffee","range","suits","burgundy",
    "character"
@@ -2661,7 +2661,7 @@
   ]},
   {"file":
    "damas-home.md",
-   "hash":"3f1b568aae",
+   "hash":"f37b439356",
    "tags":[
    "gold","link","page","product","ribbon","small","suits","campaign"
   ],"sections":[
@@ -2752,7 +2752,7 @@
   ]},
   {"file":
    "etihad-arena-premium-hospitality.md",
-   "hash":"44f7f83f3d",
+   "hash":"a27fda6b99",
    "tags":[
    "four","suites","gold","pictures","benefit","button","mosaic","cards"
   ],"sections":[
@@ -2767,7 +2767,7 @@
   ]},
   {"file":
    "index.md",
-   "hash":"12e6bd3e82",
+   "hash":"b0fb362296",
    "tags":[
    "home","pages","seen","events","brand","etihad","binghatti","costa"
   ],"sections":[
@@ -2797,9 +2797,9 @@
   ]},
   {"file":
    "nike-ae-al-ain-fc.md",
-   "hash":"46f7ae28b4",
+   "hash":"fb8a7a9a3d",
    "tags":[
-   "club","wall","banner","cropped","listing","name","order","suits"
+   "club","wall","banner","cropped","listing","name","order","picture"
   ],"sections":[
    [1,1,"Nike UAE: Al Ain FC kit collection page"],
    [10,2,"What you see"],
@@ -2812,7 +2812,7 @@
   ]},
   {"file":
    "nike-ae-home.md",
-   "hash":"7ffdc69cde",
+   "hash":"bfd987e36c",
    "tags":[
    "sale","tiles","grid","first","local","phone","suits","coupons"
   ],"sections":[
@@ -2904,7 +2904,7 @@
   ]},
   {"file":
    "sony-mea-1000x-the-collexion.md",
-   "hash":"8184abc6d5",
+   "hash":"b12fe5eeea",
    "tags":[
    "black","products","colour","button","headphones","profile","film",
    "suits"

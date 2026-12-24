@@ -9,14 +9,14 @@ Verified: 2026-12-14
 
 ## The rule
 
-- **A brand or agency site that must sell a premium service starts at
-  the top of the scene ladder.** That is three parts, all built:
-  1. a real WebGL scene (three.js, or React Three Fiber on a React
-     app), one object or world with a job;
-  2. scroll-driven choreography: camera, type and sections moved by
-     scroll, native scroll with a scene that reads it;
-  3. a designed static fallback: a poster made for the hero, not a
-     grey box.
+- **A brand or agency site that must sell a premium service has depth.**
+  Pick one of three for the idea and record the pick (5bb): live 3D
+  (three.js, or React Three Fiber), film, or 3D made in advance (stills
+  or a sequence from real models). None of the three is a fail; so is a
+  flat page. With the pick:
+  1. one object or world with a job;
+  2. scroll-driven choreography on native scroll, which is read;
+  3. for a live scene, a designed static poster, not a grey box.
 - **Never downgrade on taste.** A client who asks for 3D, "premium"
   or "advanced" gets it. The agent does not reply with "restrained
   is better", does not ask the owner which level, and does not
@@ -33,17 +33,16 @@ Verified: 2026-12-14
 
 ## Motion tools
 
-Scroll choreography is GSAP ScrollTrigger or an open equal. The
-default is the open stack (Motion, Theatre.js, CSS
+Scroll choreography uses the open stack only (Motion, Theatre.js, CSS
 scroll-driven animation; [open motion stack](open-motion-stack.md),
-[GSAP map](gsap-to-open-map.md)). GSAP only where the client holds
-the licence. Either way one animation library per page.
+[GSAP map](gsap-to-open-map.md)). No GSAP on any site we build. One
+animation library per page.
 
 ## Performance is a gate, not an excuse
 
 Performance decides how the premium level is built, never whether.
 Raise it as a failed gate with a measured fix, not as a reason to
-drop the scene.
+drop the depth.
 
 - Text-first LCP: the headline or poster paints first and is the
   LCP element; phone LCP 2.5 s, CLS 0.1 on the throttled profile.
@@ -104,8 +103,8 @@ sells, and proof closes. For Arabic and UAE decisions open the
 - **Top of the ladder**: brand or sales brief, any budget that pays
   for a lazy scene. Several candidate heroes are built and judged
   cold ([hero first](../playbooks/hero-first.md)); the best wins.
-- **Lower rung**: only for content-heavy, form-heavy or very-low-
-  budget work, with the reason written in the spec.
+- **No depth**: only for content-heavy, form-heavy or very-low-budget
+  work, with the reason written in the spec.
 - **Checklist**: [premium brand site](../checklists/premium-brand-site.md).
 - **Trap**: a still, templated page with a scene "added later". The
   scene is built with the hero, behind the fallback.

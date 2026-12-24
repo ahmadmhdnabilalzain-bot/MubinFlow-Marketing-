@@ -2,6 +2,10 @@
 
 Verified: 2026-12-15
 
+Where a site's look needs a thing (a hero object, a landscape, props),
+ours is a supplied, scanned or generated model, or a generated picture
+or film.
+
 Eight sites: one procedural shader, four built on authored 3D
 and sound, three on custom engines. Part of the [study set](study-set.md);
 read the grade rule there first. Technique only; never copy a
@@ -74,8 +78,7 @@ site's code, design or assets.
   [glTF assets](3d-gltf-assets.md), [shaders](cap-shaders.md),
   [web audio](../m13/web-audio.md).
 - To match it, our agent needs: a modelled hero object and landscape
-  as real glb made in the Blender starter (cap-blender-model.md,
-  templates/blender-products-starter) or supplied; baked noise and
+  as supplied, scanned or generated glb files; baked noise and
   volume textures; the scroll recipe; bloom and fog from the post
   recipe; cues by Web Audio synthesis or from the sound designer; a
   poster fallback ([poster](3d-poster-fallback.md)) and a tier check
@@ -100,10 +103,10 @@ site's code, design or assets.
   [scroll scene](3d-scroll-scene.md), [glTF](3d-gltf-assets.md),
   [materials](3d-materials.md), [studio look](3d-studio-look.md),
   [fallbacks](../../frameworks/scene-fallbacks-and-rtl.md).
-- To match it, our agent needs: one hero model (glb) from the Blender
-  starter or supplied, a studio lighting set with an HDR map, the
-  scene-swap logic with keyboard and reduced-motion paths, a poster
-  fallback, and the rtl and language checks in the fallbacks file.
+- To match it, our agent needs: one hero model (glb), supplied or
+  generated, a studio lighting set with an HDR map, the scene-swap logic
+  with keyboard and reduced-motion paths, a poster fallback, and the rtl
+  and language checks in the fallbacks file.
 - Grade: agency-scale. The knight is a sculpted, rigged-quality model
   that we cannot generate; a plain logo scene would be weekend.
 - Source: [S41116]
@@ -170,10 +173,10 @@ site's code, design or assets.
   [physics on the web](../m13/physics-on-the-web.md),
   [glTF](3d-gltf-assets.md), [compression](../w1/3d-compression-2026.md),
   [web audio](../m13/web-audio.md), [tier](3d-performance-tier.md).
-- To match it, our agent needs: a set of low-poly glb props made in the
-  Blender starter, physics proxies, a vehicle controller (no recipe
-  yet), key, touch and pad input, audio cues, a quality switch and a
-  non-drivable fallback page.
+- To match it, our agent needs: a set of supplied low-poly glb props,
+  physics proxies, a vehicle controller (no recipe yet), key, touch and
+  pad input, audio cues, a quality switch and a non-drivable fallback
+  page.
 - Grade: agency-scale. The vehicle feel and a whole modelled world are
   months of tuning by one expert; the agent cannot ship that.
 - Source: [S41119]
@@ -195,10 +198,10 @@ site's code, design or assets.
   [scroll scene](3d-scroll-scene.md), [shaders](cap-shaders.md),
   [transitions](cap-transitions.md), [kinetic type](cap-kinetic.md),
   [web audio](../m13/web-audio.md).
-- To match it, our agent needs: a hero glb from the Blender starter
-  or supplied, short clips as video loops, bespoke card art, cues
-  from synthesis or the sound designer, a mute-first default and the
-  scroll recipe with a reduced-motion path.
+- To match it, our agent needs: a supplied or generated hero glb, short
+  clips as video loops, bespoke card art, cues from synthesis or the
+  sound designer, a mute-first default and the scroll recipe with a
+  reduced-motion path.
 - Grade: agency-scale. Bespoke 3D, art-directed film and cards, and
   tuned shaders across many sections are studio work.
 - Source: [S41120]

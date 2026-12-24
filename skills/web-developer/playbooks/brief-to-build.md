@@ -121,8 +121,8 @@ creative-director when the site is sold with a brand. Keep the other
 two: one is the second route if the first fails in the hero.
 
 Also pick the level yourself, from the brief's signals: a brand or
-sales brief starts at the top of the scene ladder (WebGL scene,
-scroll choreography, designed fallback);
+sales brief has depth (live 3D, film or 3D made in advance, picked for
+the idea and recorded);
 [premium brand sites](../frameworks/premium-brand-sites.md). Never
 ask the owner to choose it (`LEDGER.md` 4ik, 4in).
 

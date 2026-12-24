@@ -134,7 +134,7 @@ Playbooks ([site text we write](frameworks/site-text-we-write.md)):
 - [Company hero](playbooks/first-screen-company-site.md): company-site hero.
 - [SEO article](playbooks/seo-article.md): read when writing from an SEO
   brief. [Email, WhatsApp](playbooks/email-and-whatsapp.md): sequences,
-  promises checked against operations.
+  promises checked against operations (advice: we send no campaigns).
 - [Video scripts](playbooks/video-and-reel-scripts.md): read for video
   scripts. [Creator scripts](playbooks/creator-scripts.md): creator-led.
   [Founder scripts](playbooks/founder-led-scripts.md): founder to camera.

@@ -21,6 +21,10 @@ export type Common = Size & { out: string; report: string;
 export const refuse = (where: string, message: string): Refused =>
   ({ ok: false, refusals: [{ where, message }] });
 
+/** Why a template that builds a thing from shapes is refused. */
+export const DRAWN = "refused: objects are never drawn in code; ask the "
+  + "picture seat for a generated film, or give a supplied 3D model";
+
 /** Delivery size: even sides, whole fps, long edge at most 1920
  * unless 4K was asked for. */
 export function checkSize(s: Size): Refusal[] {

@@ -48,7 +48,8 @@ When a real photograph is needed instead:
 - the placement is a claim (a delivered product, a real place, a
   real person's result): use the real photograph (photography
   framework; `compliance`).
-In these cases ask for a shoot, or a new frame on a clean background.
+In these cases ask the client for a new photograph on a clean
+background.
 
 ## Resizing and sharpening
 

@@ -31,14 +31,14 @@ Two methods that agree beat one that is large.
   Needs events you trust; fails on thin traffic and says nothing of
   why.
 - Why do they leave? Session replay and heatmaps for what they did
-  ([replay and privacy][rep]), interviews and chats for why
+  ([replay and privacy][rep]), the client's notes and chats for why
   ([jobs to be done and language][jtbd]). Fails when the replay
-  sample is tiny or the interview asks about the future.
+  sample is tiny or a note records wishes, not what happened.
 - Can they find or do it? Task tests: first click and five-second
   ([first click][fc]), tree tests for menus ([card sorting and tree
-  tests][tree]), moderated usability tests
-  ([usability tests][ut]). Fails when the participants are not the
-  buyers.
+  tests][tree]), blind `task-visitor`
+  runs ([usability tests][ut]). Fails when a model lead is taken as a
+  person's behaviour.
 - Which words or layout do they prefer? Preference tests and
   surveys ([survey design][sd]); trust the choice less than the
   reason given. Fails as proof of conversion.
@@ -50,7 +50,7 @@ Two methods that agree beat one that is large.
 
 ## Starting points by traffic [judgment]
 
-Under about 2,000 visitors a month on the page: interviews, chats,
+Under about 2,000 visitors a month on the page: chats, client notes,
 replays and first-click tests; no A/B test. 2,000 to 20,000: add
 funnel and segment analysis and sequential or before-after reads.
 Above that: the full programme with tests. The numbers are a start;
@@ -61,20 +61,20 @@ change the decision ([test statistics][stat]).
 
 Starting with a survey because it is easy; asking "would you buy"
 (report what they did last time); recruiting from the client's
-mailing list only (they are fans); running replay on a page that
+mailing list only (we recruit no one); running replay on a page that
 shows card fields without masking; treating five tests as a sample.
 
 ## Depart when
 
 Time is days: run the heuristic review ([heuristic evaluation][heu])
 and one first-click test, and label the output as expert opinion.
-The client has no data and no traffic: interviews with 8 to 12
-recent buyers, in Arabic or English by preference.
+The client has no data and no traffic: the client's own notes and
+messages plus blind `task-visitor` runs; we interview no one.
 
 ## Choosing
 
-- Clinic, 900 visits a month, bookings by WhatsApp. Fits: 8
-  interviews, chat log mining, a first-click test. Does not fit: an
+- Clinic, 900 visits a month, bookings by WhatsApp. Fits: the
+  client's notes, chat log mining, a first-click test. Does not fit: an
   A/B test. Near alternative: a survey: no sample to trust.
 - Furniture shop, 40,000 visits, checkout drop-off. Fits: funnel by
   device, replays of the drop step, then a test. Does not fit: card

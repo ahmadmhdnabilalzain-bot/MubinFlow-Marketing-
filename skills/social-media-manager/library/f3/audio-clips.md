@@ -47,7 +47,8 @@ because a clip strips the caveat that sat around the sentence.
 - **Length per slot** follows the [pacing models](pacing-models.md):
   model C for a story, model A for a quote.
 - **Platform cut**: the same clip goes to Reels, Shorts and TikTok
-  with a different first line each; see
+  with the same first line (one piece for every
+  platform); see
   [repurposing](../../frameworks/repurposing.md).
 
 ## Tools (free first)

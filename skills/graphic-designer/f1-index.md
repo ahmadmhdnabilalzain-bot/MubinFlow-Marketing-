@@ -42,5 +42,5 @@ Worked examples (fictional clients):
 [Daleel free-tool brochure](library/f1/daleel-free-tool-brochure.md),
 [Marjan pattern and mockup](library/f1/marjan-pattern-and-mockup.md).
 
-Paid tools (Adobe suite, Affinity, Glyphs, Figma Dev Mode) are named in
+Paid tools (Adobe suite, Glyphs, Figma Dev Mode) are named in
 the files and marked as needing the owner; nothing is bought.

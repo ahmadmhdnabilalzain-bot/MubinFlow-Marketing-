@@ -43,7 +43,7 @@ are they". Re-read at least quarterly.
    mobile, visits, channel mix, top pages, branded share. Panel tools
    estimate from sampled data and are least reliable for small sites;
    treat figures under about 50,000 visits a month as an order of
-   magnitude only [judgment, tool methodology page unread]. Cross-check
+   magnitude only [judgment]. Cross-check
    by a second route: Search Console data if the rival is the client's
    own previous site; or a ratio check (reviews x purchase-to-review
    ratio, an assumption you label [judgment]).

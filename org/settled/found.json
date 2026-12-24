@@ -1,0 +1,539 @@
+{
+ "topic": "found",
+ "checked": "2026-12-23",
+ "entries": [
+  {
+   "id": "whatsapp-rate",
+   "kind": "conflict",
+   "question": [
+    "What does a delivered WhatsApp message cost on a UAE",
+    "number?"
+   ],
+   "answer": [
+    "AED 0.2115 marketing; AED 0.0576 utility, authentication",
+    "and service (service after 1,000 free a month a number)."
+   ],
+   "condition": [
+    "0.0576 and 0.0157 are the US dollar list rates of the same",
+    "two classes."
+   ],
+   "authority": [
+    "Meta pricing page and AED workbook, sources S16900 and",
+    "S16901 of skills/ppc-specialist (read 2026-12-14, not",
+    "re-read in this round)."
+   ],
+   "date": "2026-12-14",
+   "places": [
+    {
+     "file": "skills/costing-analyst/frameworks/rate-card.md",
+     "line": 86,
+     "says": [
+      "marketing 0.0576, utility 0.0157, service 0.0157, no",
+      "currency"
+     ],
+     "becomes": "Say USD, or give AED 0.2115 and 0.0576."
+    },
+    {
+     "file": "skills/costing-analyst/frameworks/service-costs.md",
+     "line": 51,
+     "says": "marketing 0.0576, no currency",
+     "becomes": "USD 0.0576, AED 0.2115."
+    },
+    {
+     "file": "skills/costing-analyst/frameworks/rate-card.md",
+     "line": 149,
+     "says": "AED 0.2115 and 0.0576",
+     "becomes": "Holds."
+    }
+   ]
+  },
+  {
+   "id": "consent-mode",
+   "kind": "conflict",
+   "question": "Basic or advanced consent mode for a UAE client?",
+   "answer": [
+    "Basic (no tag loads before a yes) until the client lawyer",
+    "accepts the cookieless pings in writing; then advanced is",
+    "allowed."
+   ],
+   "condition": [
+    "Advanced needs written approval; it suits a high-traffic",
+    "site."
+   ],
+   "authority": [
+    "Compliance pack reading of PDPL (Federal Decree-Law 45 of",
+    "2021), skills/compliance/cookies-and-tracking.md; marked",
+    "judgment."
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "file":
+      "skills/performance-lead/library/g1/attribution-windows-consent.md",
+     "line": 87,
+     "says": "Start with advanced mode",
+     "becomes": "Start with basic; advanced once approved."
+    },
+    {
+     "file": "skills/compliance/cookies-and-tracking.md",
+     "line": 183,
+     "says": "Basic is the safe default until the lawyer says otherwise",
+     "becomes": "Holds."
+    },
+    {
+     "file": "skills/measurement/gtm-consent-mode.md",
+     "line": 57,
+     "says": "Depends on the adviser; default is to ask the client",
+     "becomes": "Add: basic until the answer is in writing."
+    }
+   ]
+  },
+  {
+   "id": "cookie-consent-uae",
+   "kind": "conflict",
+   "question": [
+    "Does a UAE visitor have to agree before analytics or",
+    "recording tags?"
+   ],
+   "answer": [
+    "Yes: opt-in before analytics, advertising and recording",
+    "tags."
+   ],
+   "condition": [
+    "Strictly necessary storage needs no consent. Agency",
+    "reading, not legal advice."
+   ],
+   "authority": [
+    "skills/compliance/cookies-and-tracking.md, rule 2; marked",
+    "judgment."
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "file": "skills/cro-specialist/playbooks/user-research.md",
+     "line": 52,
+     "says": "Consent needed in regions that require it",
+     "becomes": "Say: the UAE site too."
+    },
+    {
+     "file": "skills/cro-specialist/tools.md",
+     "line": 33,
+     "says": "Vendor behaviour \"in consent-required regions\"",
+     "becomes": "Add: we treat the UAE as one."
+    },
+    {
+     "file": "skills/compliance/cookies-and-tracking.md",
+     "line": 85,
+     "says": "Opt-in onshore and in free zones",
+     "becomes": "Holds."
+    }
+   ]
+  },
+  {
+   "id": "email-service",
+   "kind": "conflict",
+   "question": [
+    "Does the agency sell, or plan to sell, email or messaging",
+    "marketing?"
+   ],
+   "answer": [
+    "No. There is no email marketing service and no campaign or",
+    "bulk email for anyone. The only mail sent is order service",
+    "mail."
+   ],
+   "condition": "Order service mail to the person who ordered.",
+   "authority": "LEDGER 4uf (owner), newer than 4ho and 4hq.",
+   "date": "2026-12-20",
+   "places": [
+    {
+     "file": "org/services.json",
+     "line": 141,
+     "says": "A service listed with available false",
+     "becomes": "Removed from what a client can see (owner to confirm)."
+    },
+    {
+     "file": "apps/web/src/messages/en.json",
+     "line": 1359,
+     "says": "Email and messaging: coming soon",
+     "becomes": "Line removed (public wording)."
+    },
+    {
+     "file": "apps/web/src/messages/ar.json",
+     "line": 1359,
+     "says": "The same \"coming soon\" line in Arabic",
+     "becomes": "Line removed."
+    },
+    {
+     "file": "skills/account-manager/templates/agency-recommendation.md",
+     "line": 94,
+     "says": "Not offered now",
+     "becomes": "Not offered."
+    },
+    {
+     "file": "skills/account-manager/playbooks/recommend-after-assessment.md",
+     "line": 157,
+     "says": "Not offered now",
+     "becomes": "Not offered."
+    },
+    {
+     "file": "skills/crm-email-specialist/playbooks/email-campaign.md",
+     "line": 3,
+     "says": "Not offered for now; kept until the owner says otherwise",
+     "becomes": "Cite 4uf: no such service."
+    }
+   ]
+  },
+  {
+   "id": "email-work",
+   "kind": "conflict",
+   "question": [
+    "May an agent plan, write or send an email or WhatsApp",
+    "campaign or flow?"
+   ],
+   "answer": [
+    "No campaign or bulk send for anyone. A client who already",
+    "runs email is not served by the agency."
+   ],
+   "condition": [
+    "Whether a strategy may name email as the client own task",
+    "is an owner question (see ownerDecides)."
+   ],
+   "authority": "LEDGER 4uf and 4ho (owner).",
+   "date": "2026-12-20",
+   "places": [
+    {
+     "file": "skills/crm-email-specialist/SKILL.md",
+     "line": 5,
+     "says": [
+      "Pack loads to build and send flows; no note that it is not",
+      "sold"
+     ],
+     "becomes": "First lines say: not sold (4uf, 4ho); reference only."
+    },
+    {
+     "file": "skills/crm-email-specialist/playbooks/sms-marketing.md",
+     "line": 32,
+     "says": "How to run promotional SMS, no note",
+     "becomes": "Add the not-sold note."
+    },
+    {
+     "file": "skills/marketing-strategist/examples/strategy-rimal-roastery.md",
+     "line": 37,
+     "says": "Plan gives Klaviyo flows to the CRM specialist",
+     "becomes": "Drop the row, or mark it the client own task."
+    },
+    {
+     "file": "skills/project-manager/examples/rimal-status-report.md",
+     "line": 25,
+     "says": "Agency copywriter writes an Arabic email flow",
+     "becomes": "Use a task the agency sells."
+    }
+   ]
+  },
+  {
+   "id": "whatsapp-replies",
+   "kind": "conflict",
+   "question": "Does the agency answer a client WhatsApp chats?",
+   "answer": [
+    "No. It directs people to the client WhatsApp or booking",
+    "link. Comment and DM replies belong to the ads management",
+    "service."
+   ],
+   "condition": "WhatsApp auto-replies may come later as a feature.",
+   "authority": "LEDGER 4gj, 4ho, 4uo (owner).",
+   "date": "2026-12-20",
+   "places": [
+    {
+     "file": "skills/community-manager/examples/community-rules-daleel.md",
+     "line": 84,
+     "says": "Agency sends automated FAQ lines on WhatsApp",
+     "becomes": "Instagram, Facebook only."
+    },
+    {
+     "file": "skills/community-manager/examples/community-rules-daleel.md",
+     "line": 86,
+     "says": "Agency sends a night holding line on WhatsApp",
+     "becomes": "Client staff own it; not an agency line."
+    },
+    {
+     "file": "skills/community-manager/SKILL.md",
+     "line": 86,
+     "says": "Not WhatsApp",
+     "becomes": "Holds."
+    }
+   ]
+  },
+  {
+   "id": "dns-edits",
+   "kind": "conflict",
+   "question": "Who adds DNS records (verification, SPF, DKIM, DMARC)?",
+   "answer": [
+    "The client or their administrator. The agency supplies",
+    "type, host and value and checks the result; it does not",
+    "edit DNS."
+   ],
+   "condition": [
+    "LEDGER 4rz speaks of hosting and go-live; applying it to",
+    "email and verification records follows the lead ruling in",
+    "seo-geo-bans."
+   ],
+   "authority": [
+    "LEDGER 4rz; docs/standards/seo-geo-bans.md, further",
+    "rulings."
+   ],
+   "date": "2026-12-20",
+   "places": [
+    {
+     "file": "skills/client-onboarding/frameworks/setup-domain-email.md",
+     "line": 27,
+     "says": "Agency asks for delegated DNS access",
+     "becomes": "Send the record table instead."
+    },
+    {
+     "file": "skills/client-onboarding/examples/daleel-access-checklist.md",
+     "line": 83,
+     "says": "Agency holds DNS record access",
+     "becomes": "No DNS access; client adds records."
+    },
+    {
+     "file": "skills/web-developer/SKILL.md",
+     "line": 109,
+     "says": "Never edit DNS",
+     "becomes": "Holds."
+    }
+   ]
+  },
+  {
+   "id": "promo-send-hours",
+   "kind": "conflict",
+   "question": "When may a promotional SMS or WhatsApp message go out?",
+   "answer": [
+    "09:00 to 18:00 UAE time until the client confirms the",
+    "wider window in writing."
+   ],
+   "condition": [
+    "The TDRA text window 07:00 to 21:00 is the outer limit.",
+    "Calls: 09:00 to 18:00 by law."
+   ],
+   "authority": [
+    "skills/compliance/electronic-marketing.md (TDRA policy;",
+    "Cabinet Resolution 56 of 2024); working rule marked",
+    "judgment."
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "file": "skills/copywriter/checklists/sms-send-test.md",
+     "line": 7,
+     "says": "Checks against 07:00 to 21:00 only",
+     "becomes": "Add the 09:00 to 18:00 rule."
+    },
+    {
+     "file": "skills/compliance/sms-sender-ids-and-opt-out.md",
+     "line": 65,
+     "says": "07:00 to 21:00",
+     "becomes": "Add: agency rule 09:00 to 18:00."
+    },
+    {
+     "file": "skills/crm-email-specialist/playbooks/sms-marketing.md",
+     "line": 32,
+     "says": "09:00 to 18:00",
+     "becomes": "Holds."
+    }
+   ]
+  },
+  {
+   "id": "email-quiet-hours-ramadan",
+   "kind": "conflict",
+   "question": "How late may an email go out in Ramadan?",
+   "answer": [
+    "20:30 to 22:30, nothing after 22:30; outside Ramadan none",
+    "from 21:00 to 08:00."
+   ],
+   "condition": "Reference only: email is not sold.",
+   "authority": [
+    "skills/crm-email-specialist/frameworks/flow-timing.md",
+    "(judgment)."
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "file": "skills/crm-email-specialist/examples/rimal-roastery-flows.md",
+     "line": 81,
+     "says": "Ramadan sends 21:00 to 23:00",
+     "becomes": "20:30 to 22:30."
+    },
+    {
+     "file": "skills/crm-email-specialist/frameworks/flow-timing.md",
+     "line": 27,
+     "says": "20:30 to 22:30",
+     "becomes": "Holds."
+    }
+   ]
+  },
+  {
+   "id": "hreflang-codes",
+   "kind": "condition",
+   "question": "Which hreflang codes does a bilingual UAE site use?",
+   "answer": "en, ar and x-default.",
+   "condition": [
+    "A region (en-AE, ar-AE) only where the page copy is",
+    "written for the UAE alone."
+   ],
+   "authority": "Owner list item 62 (4tc); seo-specialist hreflang-pairs.",
+   "date": "2026-12-20",
+   "places": [
+    {
+     "file":
+      "skills/web-developer/library/w3/bilingual-and-crawlable-rich-sites.md",
+     "line": 34,
+     "says": "Example uses ar-AE and en-AE",
+     "becomes": "Use ar and en, or state the condition."
+    },
+    {
+     "file": "docs/standards/seo-geo-bans.md",
+     "line": 183,
+     "says": "en, ar, x-default",
+     "becomes": "Holds."
+    }
+   ]
+  },
+  {
+   "id": "gbp-post-length",
+   "kind": "condition",
+   "question": "How long may a Google Business Profile post be?",
+   "answer": "1,500 characters through the publishing tool.",
+   "condition": [
+    "Google help page read by platform-specs states no limit;",
+    "test the preview."
+   ],
+   "authority": [
+    "Zernio API documentation, as filed in skills/zernio (not",
+    "re-read)."
+   ],
+   "date": "2026-12-23",
+   "places": [
+    {
+     "file": "skills/zernio/other-platforms-posting.md",
+     "line": 84,
+     "says": "1,500 characters",
+     "becomes": "Holds for the tool."
+    },
+    {
+     "file": "skills/platform-specs/organic/google-business-profile.md",
+     "line": 37,
+     "says": "Not on the page read",
+     "becomes": "Add: the publishing tool accepts 1,500."
+    }
+   ]
+  },
+  {
+   "id": "order-mail-sender",
+   "kind": "out-of-date",
+   "question": "Which service sends the agency order mail?",
+   "answer": [
+    "The owner existing Microsoft mailbox, through Microsoft",
+    "Graph."
+   ],
+   "condition": [
+    "Resend prices are a reference only; nothing is sent",
+    "through it."
+   ],
+   "authority": [
+    "LEDGER 4ug (owner);",
+    "packages/host-prod/src/mail-transport.ts."
+   ],
+   "date": "2026-12-20",
+   "places": [
+    {
+     "file": "skills/costing-analyst/frameworks/service-costs.md",
+     "line": 50,
+     "says": "Resend listed among rates",
+     "becomes": "Mark unused."
+    },
+    {
+     "file": "skills/costing-analyst/frameworks/rate-card.md",
+     "line": 84,
+     "says": "Resend listed",
+     "becomes": "Mark unused."
+    }
+   ]
+  }
+ ],
+ "openChecks": [
+  {
+   "question": "Must a consumer price shown in the UAE include VAT?",
+   "held": [
+    "Show the final price with VAT included (agency rule).",
+    "Packs agree; the VAT regulation text itself has not been",
+    "opened."
+   ],
+   "file": "skills/compliance/consumer-protection.md",
+   "line": 125
+  }
+ ],
+ "ownerDecides": [
+  {
+   "question": [
+    "May a client strategy name email as a task the client does",
+    "themselves, with the agency writing and building none of",
+    "it?"
+   ],
+   "ledger": [
+    "4uf"
+   ],
+   "recommend": "Yes, named as the client own task only."
+  },
+  {
+   "question": [
+    "The app shows \"Email and messaging: coming soon\". Remove",
+    "it?"
+   ],
+   "ledger": [
+    "4uf",
+    "4hq"
+   ],
+   "recommend": "Remove it from what clients see."
+  }
+ ],
+ "agreeAsSearched": [
+  "title and meta length",
+  "one H1 a page",
+  "Core Web Vitals thresholds",
+  "llms.txt on every site",
+  "AI search and training crawlers",
+  "Indexing API and IndexNow",
+  "FAQ and HowTo rich results",
+  "sitemap limits",
+  "time for SEO results",
+  "ranking guarantees",
+  "review incentives and gating",
+  "disavow use",
+  "Search Console history",
+  "Search Console AI report",
+  "GA4 data retention",
+  "GA4 lookback windows",
+  "session timeout",
+  "attribution models offered",
+  "UTM case and mediums",
+  "email spam-rate limit",
+  "WhatsApp 24-hour and free-entry windows",
+  "WhatsApp free service messages",
+  "telemarketing call hours",
+  "PDPL executive regulations status",
+  "data request response time",
+  "product feed image size",
+  "session-recording consent mode",
+  "hosting and domain sales"
+ ],
+ "coverage": {
+  "readWhole": [],
+  "how": [
+   "No pack was read whole. Each question was searched across",
+   "skills, org, tools and docs/standards, and the lines",
+   "around the hits were read. Library folders were sampled",
+   "from hits only. An agreement listed here means no second",
+   "answer was found by search."
+  ]
+ }
+}

@@ -1,5 +1,8 @@
 # Playbook: directing people on camera (founders, staff, creators)
 
+Advice only: not a service we sell. We do no shoots and send no creators
+(4so); use this for clips a client films itself.
+
 ## Trigger
 
 A video needs a human face: the founder, a doctor, a technician, a

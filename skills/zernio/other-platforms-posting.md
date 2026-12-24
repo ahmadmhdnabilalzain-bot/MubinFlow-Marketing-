@@ -16,9 +16,13 @@ Business. Last: "Which platforms the service offers by default".
 
 ## LinkedIn
 
-- Caption 3,000 characters; up to 20 images, or one video (10 minutes
-  personal, 30 minutes organisation page), or one document (PDF, PPT,
-  PPTX, DOC, DOCX); never mixed. Also polls and reposts [S27].
+- Caption 3,000 characters; up to 20 images, or one video, or one
+  document (PDF, PPT, PPTX, DOC, DOCX); never mixed. Also polls and
+  reposts [S27].
+- Video: a member post takes 15 minutes, a Page video 10 (LinkedIn's
+  older page), 5 GB (linkedin.com/help/linkedin/answer/a7174587 and
+  a1311816, read 2026-12-23). Zernio states 10 and 30 [S27]; keep
+  ours under 10.
 - LinkedIn rejects duplicate content with `422`, even when the
   earlier post is weeks old. Never re-post the same text; change it
   [S27].
@@ -46,8 +50,9 @@ Business. Last: "Which platforms the service offers by default".
 - 500 characters. A caption copied from LinkedIn, Facebook or
   Instagram fails with "Param text must be at most 500 characters
   long"; send a shorter `customContent` [S29].
-- Up to 20 images in a carousel (10 if a video is included); one
-  video MP4 up to 1 GB and 5 minutes; text, image, video, carousel
+- Up to 20 images in a carousel (Zernio's 10 with a video is
+  [unverified]); one video MP4 up to 1 GB and 5 minutes; text,
+  image, video, carousel
   and thread sequences [S29].
 - 250 API posts per 24 hours; a restricted Instagram account cannot
   publish to Threads [S29].
@@ -81,7 +86,9 @@ Business. Last: "Which platforms the service offers by default".
 
 ## Google Business Profile
 
-- Verified location required. Caption 1,500 characters; one image
+- Verified location required. Caption 1,500 characters through this
+  tool (Google's help page states no limit; test the preview); one
+  image
   JPEG or PNG up to 5 MB, at least 400 x 300 px; no video. Post types
   text, text plus image, text plus call-to-action, event and offer
   [S31].

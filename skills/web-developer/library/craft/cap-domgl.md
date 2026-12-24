@@ -57,7 +57,7 @@ mesh.position.set(x, y, z);  mesh.scale.set(r.width, r.height, 1);
 
 One clock (`src/lib/scroll.js`): native scroll read
 by our own `requestAnimationFrame` before the rect read. Scroll is then
-set by JS in the same frame as the draw, so DOM captions and canvas move
+read by JS in the same frame as the draw, so DOM captions and canvas move
 together.
 
 Adapter contract (`src/engine.js` in the starter):
@@ -136,8 +136,8 @@ if it is ever added: it declares no `position`, `uv` or matrices.
   because the GPU decodes to linear and a raw `ShaderMaterial` never
   re-encodes. Leave the default.
 - Letting the browser scroll natively while GL reads rects makes the
-  canvas lag the DOM by a frame on compositor scroll. Drive scroll
-  from our loop and read rects after it.
+  canvas lag the DOM by a frame on compositor scroll. Read the
+  native scroll and the rects in our own loop; never set the scroll.
 - Hiding images with `display:none` removes layout. Use opacity 0, and
   only after the first draw.
 - Rotating a full-screen plane shows its edges; overscan 10%.

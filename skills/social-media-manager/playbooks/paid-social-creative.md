@@ -36,8 +36,8 @@ single boost are in [boost hand-off](boost-handoff.md).
    median on hook rate and value (saves, shares), at least 7 days old
    and signed off with claims proof. Done when each has the numbers.
 2. Build the creative set per winner: the original, two new hooks
-   (first 3 seconds), one cut at 15 seconds, one text-over version,
-   and an Arabic and an English version.
+   (first 3 seconds), one cut at 15 seconds and one text-over version,
+   in English; an Arabic version only when the brief asks (4yz).
 3. Native look: shot on a phone, captions on, no studio gloss unless
    the brand is luxury; people talk to camera; no logo opening.
 4. Rights: creator licence for paid use with term and platforms; music
@@ -50,8 +50,9 @@ single boost are in [boost hand-off](boost-handoff.md).
    tested (hook, length, language), the call to action, the tracking
    link, the approval record. The client releases the spend.
 7. Read results together weekly: hook rate and cost per result by
-   version; retire creative after fatigue (frequency high, results
-   falling) and brief the next batch from the winning hook.
+   version; retire creative that is fatigued (cost per result worse and
+   frequency rising over 7 days) and brief the next batch from the
+   winning hook.
 
 ## Failure modes
 
@@ -70,11 +71,11 @@ per tap is the base of the next batch.
 ## Advanced method: the creative family
 
 Build each winner as a family: the original, two new hooks, a 15
-second cut, a text-over cut, and the second language. Test one
+second cut, a text-over cut, and Arabic where the brief asks. Test one
 variable across the family (hook, length or language), never two.
-Retire a member when frequency is high and results fall; brief the
-next family from the winning hook. A family keeps the same claim
-proof, so a swapped hook cannot change what is promised.
+Retire a member when cost per result worsens and frequency rises over
+7 days; brief the next family from the winning hook. A family keeps the same
+claim proof, so a swapped hook cannot change what is promised.
 
 ## Traps
 

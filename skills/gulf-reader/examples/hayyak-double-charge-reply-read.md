@@ -5,7 +5,8 @@ An example for the fixture client Hayyak Fitness. Fictional.
 - Piece: five replies on a thread about a billing fault, version 1
 - Author: `community-manager`
 - Reviewer: `gulf-reader`
-- Sheet: `arabic-brand-sheet` v1, signed off (social: white-dialect)
+- Sheet: `arabic-brand-sheet` v1, signed off (social: white-dialect,
+  asked for by the client)
 - Reader: gym members in the UAE, phones, late evening
 - Market: the UAE
 - Thread: 1,150 comments in 6 themes; the client wants replies in 90

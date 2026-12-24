@@ -130,7 +130,7 @@ for the hero, M3 for one flourish, and M5 for the opening mood.
 | Empty plot to skyline | Still extended, then M1 | M2 slow push-in |
 | Room made larger | Still extended (Nano Banana 3) | none: show real room |
 | Object removed | Clean plate, then M1 | regenerate the still |
-| Interface on a phone | Code scene or device frame | none: never generated |
+| Interface on a phone | Code screen | none: never generated |
 
 ## Evidence the agent cites
 

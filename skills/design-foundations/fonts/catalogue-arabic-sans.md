@@ -89,7 +89,8 @@ it [S2]. Licence, axes and Reserved Font Name notices were re-read on
   Reserved Font Name: yes.
   x 0.49, cap 0.66, alef 0.62, line box 1.30 em; 986 glyphs.
   Fits: government-style, forms, dense tables; Source Sans lineage. Fails:
-  plain; small Arabic body at 0.49 x needs 17 px or more. Pair: Source Sans 3.
+  plain; small Arabic body at 0.49 x needs 18 px, the next scale step.
+  Pair: Source Sans 3.
 
 - **Zain** · Boutros Fonts · OFL 1.1 [S3]
   8 static styles. Arabic with tashkeel and ٠–٩ digits, Latin included.

@@ -67,7 +67,7 @@ test in a useful time; here is what we do instead." Offer, in order:
 1. One bundled change from audit evidence, not a colour or a word.
 2. A near metric with a checked link to revenue (chat start, call tap).
 3. A four to six week block, rule written first, traffic mix noted.
-4. Five or six tests with people and 20 recordings for the why.
+4. Five or six task-visitor runs and 20 recordings for the why.
 5. A review on a fixed date; the state of the evidence in one line.
 
 Decline in writing, with the number of weeks the check gave. A test
@@ -85,7 +85,7 @@ chat notes.
 1. Run the sample-size check and record it. Done when the plan
    states the weeks needed and that it is out of range.
 2. Choose the best available evidence instead:
-   - qualitative: five to six user tests per audience group, recordings
+   - qualitative: five to six task-visitor runs per audience group, recordings
      of 20 sessions, transcripts, a survey ([user research](user-research.md));
    - heuristic check against the [audit lenses](cro-audit.md);
    - competitor and review mining.
@@ -121,7 +121,7 @@ chat notes.
 ## Decision points
 
 - Change is cheap and well supported: just ship it.
-- Change is risky (price, claim): get feedback from target users
+- Change is risky (price, claim): run task-visitor checks
   and the client's named signer; ship to a share of traffic through a
   second URL used by one campaign if possible.
 - Before and after shows a gain smaller than the normal week-to-week
@@ -141,7 +141,7 @@ guarantee-clause reply.
 - 100 or more conversions a month on the page: a test is possible for a
   large change; read with an interval. Does not fit: small tweaks.
 - Under about 100: before and after on a bold change with the confounds
-  named, or research with five users; decline a test.
+  named, or five task-visitor runs; decline a test.
 - A page with traffic but no conversions: fix counting and the offer first.
 - Several similar low-traffic pages: pool them as a template test across
   the set.

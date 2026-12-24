@@ -1,5 +1,7 @@
 # Playbook: creator-led hooks and scripts
 
+Advice only: not a service we sell.
+
 ## Trigger
 
 A creator brief from the creative director (the programme, tier and fee
@@ -8,6 +10,9 @@ script). Inputs: `creative-brief`, `creative-direction`, the creator
 brief, the voice guide, the claims the client approved, the platform's
 format ([platform specs](../../platform-specs/SKILL.md)), and 10 recent
 posts of the creator, as transcripts or links.
+
+No creator, UGC or shoot order can be taken until enough talent is
+registered; until then this is advice for a client's own creator.
 
 Use it for any content a named creator will say to camera in their own
 account. A founder speaking for the company is
@@ -68,11 +73,12 @@ that feels natural to TikTok, using its styles and features. [S87]
 7. **Add one honest limit** where the category allows: who it is not
    for, or what it needs. It reads as proof [judgment]. In health,
    finance and any Level C job, skip it unless the signer writes it.
-8. **Write each language from the beats**, not from each other. A
+8. **Write each language the brief asks for from the beats**, not from
+   each other. A
    creator who mixes languages mixes them in the script: English product
    words inside Arabic sentences are normal for a Gulf audience and need
-   no gloss in the script. Spoken Arabic follows the creator's dialect;
-   on-screen Arabic is lightly standardised and the creator approves it
+   no gloss in the script. Spoken and on-screen Arabic is formal MSA
+   unless the client asked for a dialect (4rh); the creator approves it
    ([Arabic craft](../frameworks/arabic-craft.md)).
 9. **Place the disclosure** in the creator's words in the opening, with
    the platform label on as the compliance pack says; never only at the
@@ -81,14 +87,15 @@ that feels natural to TikTok, using its styles and features. [S87]
     uses unless it is a must-say. Done when each remaining line either
     appears in their sample or they have changed it.
 11. **State approvals and rounds in the creator brief.** Name the
-    approver and the lead time. Two rounds of changes are included, on clear
-    workable feedback (`LEDGER.md` 4qr); a third is refused plainly. The round
+    approver and the lead time. A social piece carries one free round of
+    changes, on clear workable feedback (owner, 24 December 2026);
+    correcting the client's own facts is free and not a round. The round
     covers the client's facts and claims and the
     creator's voice. The client may change facts and claims only, not the
     creator's tone. The creator may decline a line that is not
     true for them or that they would not say; a declined must-say
     goes to the Account Manager, not around the creator. A late
-    change after the second round needs a new date.
+    change after that round needs a new date.
 12. **Name the tone kept.** Write the register as a thing to keep
     (for example dry and self-mocking), not only "in her voice".
 13. **Log the advertiser permit number** where the creator needs
@@ -183,14 +190,14 @@ product words in Latin letters. Must-says: the label and "ad" (compliance
 rules), and the roast-to-door promise, which Omar confirms as five days. Level
 A.
 
-- Hook (confession): "ما كنت أصدّق إن القهوة تفرق... لين شفت التاريخ على
-  الكيس." (I did not believe coffee made a difference, until I saw the
+- Hook (confession): "لم أكن أصدّق أن القهوة تختلف... حتى رأيت التاريخ
+  على الكيس." (I did not believe coffee made a difference, until I saw the
   date on the bag.) Picture: the bag, the roast date in focus.
-- Proof: she reads the date and the delivery day. "هذي انحمّصت يوم
-  الاثنين ووصلتني الخميس." (This was roasted on Monday and reached me
+- Proof: she reads the date and the delivery day. "حُمّصت هذه يوم
+  الاثنين ووصلتني يوم الخميس." (This was roasted on Monday and reached me
   on Thursday.) Claim: roast-to-door within five days; evidence: the
   order record of this parcel, filed with the claims log.
-- Honest limit: "الحبوب تحتاج مطحنة. إذا ما عندك، جرّب أكياس التقطير."
+- Honest limit: "الحبوب تحتاج إلى مطحنة. إن لم تكن لديك، فجرّب أكياس التقطير."
   (Whole beans need a grinder. If you have none, try the drip bags.)
 - Disclosure, said in the first five seconds: "إعلان، بالتعاون مع
   رمال." (Ad, in partnership with Rimal.)

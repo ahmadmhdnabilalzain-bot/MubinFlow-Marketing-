@@ -978,16 +978,7 @@
             "enum": [
               "aero-arrow",
               "custom-pointer",
-              "y2k-arrow",
-              "y2k-heart-arrow",
               "bit-arrow",
-              "bit-pencil",
-              "bit-heart",
-              "y2k-star",
-              "y2k-bunny",
-              "y2k-cherry",
-              "kitty",
-              "peepers",
               "ghost",
               "silky",
               "swirl",
@@ -1000,7 +991,6 @@
               "flashlight",
               "particle-web",
               "rope",
-              "spring-chain",
               "squish",
               "cloth",
               "fluid-smoke",
@@ -1014,9 +1004,7 @@
               "magnetic",
               "liquid-glass",
               "liquid-glass-trail",
-              "variable-type",
-              "butterfly",
-              "eyes"
+              "variable-type"
             ]
           },
           "tune": {
@@ -1447,17 +1435,8 @@
             "enum": [
               "sky",
               "coast",
-              "terrain",
-              "interior",
-              "abstract",
               "dunes",
-              "skyline",
-              "studio",
-              "arcade",
-              "oasis",
-              "creek",
-              "fort",
-              "gallery"
+              "terrain"
             ]
           },
           "time": {
@@ -1755,7 +1734,8 @@
       "kind": "mount",
       "mount": "mount",
       "what": [
-        "A 3D piece."
+        "The order's pictures on moving cards, or falling light",
+        "beams."
       ],
       "props": {
         "type": "object",
@@ -1763,17 +1743,12 @@
         "properties": {
           "name": {
             "type": "string",
-            "default": "blob",
+            "default": "beams",
             "enum": [
               "tunnel",
               "helix",
               "tilt",
-              "blob",
-              "glass",
-              "sculpt",
-              "star",
-              "beams",
-              "orb"
+              "beams"
             ]
           },
           "colours": {
@@ -2443,7 +2418,7 @@
       "kind": "mount",
       "mount": "mountStack",
       "what": [
-        "Layers of picture, video, 3D scene, text or colour laid",
+        "Layers of picture, video, landscape, text or colour laid",
         "over one canvas with blend modes, masks and effect",
         "passes."
       ],
@@ -2500,23 +2475,20 @@
                 },
                 "scene": {
                   "type": "string",
-                  "default": "sdf-solid",
+                  "default": "env-scene",
                   "enum": [
-                    "sdf-solid",
                     "env-scene"
                   ]
                 },
                 "family": {
                   "type": "string",
-                  "default": "sky"
-                },
-                "shape": {
-                  "type": "string",
-                  "default": "gem"
-                },
-                "material": {
-                  "type": "string",
-                  "default": "glass"
+                  "default": "sky",
+                  "enum": [
+                    "sky",
+                    "coast",
+                    "dunes",
+                    "terrain"
+                  ]
                 },
                 "effect": {
                   "type": "string",

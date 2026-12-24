@@ -1,5 +1,7 @@
 # Lifecycle map (`lifecycle-map`)
 
+**Advice only: not a service we sell.**
+
 - Client: Tharwa Advisory (fictional)
 - Version: v1, 2026-12-14
 - Author: `crm-email-specialist`
@@ -67,7 +69,7 @@
 - Frequency cap: 2 emails a week per contact; clients 1 a month.
 - Calendar: tax deadlines set the hooks and every dated rule item carries
   its date, checked monthly by Hessa; Ramadan is forecast about 8 Feb
-  2027 (an estimate): shorten copy and send mornings.
+  2027 (an estimate): shorten copy; email after iftar, 20:30 to 22:30.
 
 ## Segments
 - Company size band by turnover (under AED 3 million, 3 to 20, over 20);

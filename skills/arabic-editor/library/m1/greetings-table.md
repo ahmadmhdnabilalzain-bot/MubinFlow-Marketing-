@@ -47,9 +47,11 @@ before the brand uses it.
 | `مبروك` | `الله يبارك فيك` | any |
 
 Starting point: the pair above, unless the sheet lists the brand's
-own. Depart when the sender used a form not in the table: reply in
-kind only if the form passes the attested sample, else answer in the
-plain Gulf-neutral register of the sheet. Trap: `شكرا` is answered
+own. The Gulf pairs are used only where the client asked for Gulf;
+otherwise answer in the MSA pair. Depart when the sender used a form
+not in the table: reply in kind only if the client asked for that
+dialect and the form passes the attested sample, else answer in Modern
+Standard Arabic. Trap: `شكرا` is answered
 with `عفوا` as a reflex, even when the customer thanked the brand for
 a service the brand has not yet delivered; answer the content.
 
