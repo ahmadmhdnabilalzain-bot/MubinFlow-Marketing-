@@ -34,12 +34,21 @@ export const withSectorBar = (read, fn) => store.run(read, fn);
 
 /** The same, over an order file; a website call in it is refused when
  * the file cannot be read. */
-export const withOrderFile = (file, fn) => withSectorBar(() => {
+export const withOrderFile = (file, fn) => withSectorBar(
+  () => readOrderAt(file), fn);
+
+function readOrderAt(file) {
   try { return JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) {
     throw new BarRefusal(`the order file ${file} cannot be read (${
       e.code ?? e.name})`);
   }
-}, fn);
+}
+
+/** The order of this call: the one in hand, else a command-line
+ * caller's MF_ORDER_FILE. */
+const orderInHand = () => store.getStore()?.()
+  ?? (process.env.MF_ORDER_FILE
+    ? readOrderAt(process.env.MF_ORDER_FILE) : null);
 
 const isWebsite = (c) => c.service === 'website'
   || list(c.services).includes('website');
@@ -51,11 +60,11 @@ export const barApplies = (c) => isWebsite(c) && !c.preBrief
   && !NOT_ORDERS.includes(currentScope());
 
 function barOfCall(c) {
-  const order = store.getStore()?.();
+  const order = orderInHand();
   if (!order) throw new BarRefusal(`this website call (step ${c.step
     ?? 'unnamed'}, role ${c.role ?? 'unnamed'}) carries no order file, `
     + 'so it opens no sector guide: run it through withOrderFile(<the '
-    + 'order.json>)');
+    + 'order.json>) or set MF_ORDER_FILE');
   const bar = barFor(order);
   if (!bar.ok) throw new BarRefusal(bar.why);
   return { order, bar };

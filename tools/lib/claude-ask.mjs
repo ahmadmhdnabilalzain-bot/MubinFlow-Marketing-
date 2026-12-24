@@ -115,9 +115,9 @@ export async function claudeAsk({ model, system = "", task, files = [],
     stepKind: ["review", "rank"].includes(step) ? "review" : "make",
     askStep: step,
     estimateUsd: (k) => estimateSeatUsd(alias, withKnowledge(system, k),
-      task, files.length, warmth(k, model)),
+      withPassages(task, k), files.length, warmth(k, model)),
     expectTokensIn: (k) => estimateSeatTokens(withKnowledge(system, k),
-      task, files.length) }, async (k) => {
+      withPassages(task, k), files.length) }, async (k) => {
     const full = withKnowledge(system, k);
     // no cap holds a call (LEDGER 4ui): its cost is logged against the
     // estimate and a call over it is flagged

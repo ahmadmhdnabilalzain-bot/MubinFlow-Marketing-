@@ -12,6 +12,9 @@ import path from 'node:path';
 import { barHttp, withOrderFile, withSectorBar }
   from './lib/sector-bar-door.mjs';
 import { gatedCommand, withUsage } from './lib/usage.mjs';
+import { EventEmitter } from 'node:events';
+import { claudeAsk } from './lib/claude-ask.mjs';
+import { useSpawn } from './lib/claude-spawn.mjs';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bar-gaps-'));
 process.env.MF_SPEND_ROOT = path.join(root, 'spend');
@@ -90,4 +93,50 @@ test('the runner hands a sign-off to the gateway as a review', () => {
   const src = fs.readFileSync(new URL('./lib/make-host.mjs',
     import.meta.url), 'utf8');
   assert.match(src, /stepKind: \['sign-off', 'review'\]\.includes/);
+});
+
+test('the expected tokens and the estimate count the block', async () => {
+  const chars = [];
+  useSpawn(() => {
+    const p = new EventEmitter();
+    p.stdout = new EventEmitter();
+    p.stderr = new EventEmitter();
+    p.stdin = { end: (line) => {
+      const sent = JSON.parse(line).message.content.at(-1).text;
+      chars.push(sent.length);
+      const lines = [...sent.matchAll(/^- ([a-z0-9-]+-\d+):/gm)]
+        .map((m) => `${m[1]}: scripted answer`).join('\n');
+      setImmediate(() => {
+        p.stdout.emit('data', `${JSON.stringify({ type: 'result',
+          result: `x\n<bar>\n${lines}\n</bar>`, total_cost_usd: 0,
+          modelUsage: { 'claude-sonnet-5-6': {} } })}\n`);
+        p.emit('close', 0);
+      });
+    } };
+    return p;
+  });
+  // the same call without the bar (the brief's own) and with it
+  const expected = async (job, extra) => {
+    await withSectorBar(() => ORDER, () => withUsage({ job, root, ...extra,
+      step: 'website-concept', role: 'copywriter', service: 'website' },
+    () => claudeAsk({ model: 'claude-sonnet-5-6', task: 'Write.' })));
+    const file = path.join(root, `internal/${job}/usage.jsonl`);
+    return JSON.parse(fs.readFileSync(file, 'utf8').trim().split('\n')
+      .at(-1)).expectedTokensIn;
+  };
+  const plain = await expected('INT-plain', { preBrief: true });
+  const barred = await expected('INT-cost', {});
+  const added = (chars[1] - chars[0]) / 4;
+  assert.ok(added > 0 && barred - plain >= added,
+    `${plain} then ${barred}, message grew by ${added} tokens`);
+});
+
+test('a command-line caller names its order with MF_ORDER_FILE', async () => {
+  const file = path.join(root, 'cli-order.json');
+  fs.writeFileSync(file, JSON.stringify(ORDER));
+  process.env.MF_ORDER_FILE = file;
+  try {
+    const { seen } = await call('copywriter', {}, { wrap: false });
+    assert.match(seen[0].passageBlock, STUDIES);
+  } finally { delete process.env.MF_ORDER_FILE; }
 });
