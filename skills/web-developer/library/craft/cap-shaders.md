@@ -7,15 +7,14 @@ Verified: 2026-12-14
 A shader may light, bend or grade a real picture, film or model. It never
 draws the liquid, smoke, object or scene itself (5bc).
 
-One fullscreen quad, one `ShaderMaterial`, no textures unless the
-effect needs a real image. Starter code for the first pattern is in
-`templates/cap-shaders-starter/`: copy it with `site_workspace` act
-`seed`, then `install`, `build`, `preview`. It uses Vite, three r187
-and native scroll, nothing else.
-Four patterns below: hero backdrop, hover reveal and transition, cursor
-fluid (a record only), glass over a real screen. Each has a phone tier and a poster for
-reduced motion. Finish every shader with the same two lines: film grain,
-then triangular dither (`src/glsl/finish.glsl`).
+One fullscreen quad, one `ShaderMaterial`, no textures unless the effect
+needs a real image. Starter code for the first pattern is in
+`templates/cap-shaders-starter/`: copy it with `site_workspace` act `seed`,
+then `install`, `build`, `preview`. It uses Vite, three r187 and native
+scroll, nothing else. Four patterns below: hero backdrop, hover reveal and
+transition, cursor fluid (a record only), glass over a real screen. Each has
+a phone tier and a poster for reduced motion. Finish every shader with the
+same two lines: film grain, then triangular dither (`src/glsl/finish.glsl`).
 
 ## Who uses it
 
