@@ -324,5 +324,39 @@
     "stored": "20261224-204223-c-santioni-spirits-3-phone.webp"
    }
   ]
+ },
+ "kombu": {
+  "sheets": [
+   {
+    "file": "kombu-1-visit.webp",
+    "stills": [
+     1,
+     12
+    ],
+    "sha256": "e6bfd38316514dee12a3c2f281d5e8b0aafd96d166d61b4e262d6e7f70239205",
+    "bytes": 206248,
+    "stored": "20261224-204653-c-kombu-1-visit.webp"
+   },
+   {
+    "file": "kombu-2-motion.webp",
+    "stills": [
+     13,
+     24
+    ],
+    "sha256": "889fff6ac126e09106d8c1ffb3291aedac1c4b26194a1ede8544f9f3298cb5b8",
+    "bytes": 184152,
+    "stored": "20261224-204659-c-kombu-2-motion.webp"
+   },
+   {
+    "file": "kombu-3-phone.webp",
+    "stills": [
+     25,
+     30
+    ],
+    "sha256": "4888160e100dfb9d792b08de83a43a1471695c66502e05b4b1530efd102af7aa",
+    "bytes": 66732,
+    "stored": "20261224-204701-c-kombu-3-phone.webp"
+   }
+  ]
  }
 }
