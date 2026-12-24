@@ -2,6 +2,7 @@
 // concept, an image prompt the code gates accept (and faulty variants),
 // and the fake seams of a run (writer, image, floor judge). Nothing is
 // paid and no model or network is reached.
+import { lookPath, recordFor } from './cheap-look/gate.mjs';
 import { standInReading } from './prompt-write.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -33,6 +34,14 @@ export const verdict = (outcome, round = 1, matches = []) => ({
   falls: outcome === 'pass' ? [] : [{ criterion: 'type', ours: 3,
     floor: 5 }], reskin: [], costUsd: 0.2 });
 
+/** A stand-in for the cheap-look reviewer that finds no broken line and
+ * files its record, as the real one does. */
+export async function clearEye(file) {
+  fs.writeFileSync(lookPath(path.dirname(file)), JSON.stringify(recordFor(
+    file, { ok: true, broken: [], faults: [] })));
+  return { ok: true, broken: [], faults: [], costUsd: 0 };
+}
+
 /** The seams of a run: `prompts` the writer answers in turn (the last
  * repeats), `verdicts` the floor judge's in turn. `calls` counts them. */
 export function seams({ prompts = [prompt()], verdicts = [verdict('pass')],
@@ -52,6 +61,7 @@ export function seams({ prompts = [prompt()], verdicts = [verdict('pass')],
       calls.refs.push(a.refs.map((r) => r.label));
       return { png, costUsd: 0.07 };
     },
+    eye: clearEye,
     floor: async (a) => {
       calls.judged.push(a);
       return { ...verdicts[Math.min(calls.floor++, verdicts.length - 1)],

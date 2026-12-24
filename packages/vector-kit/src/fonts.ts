@@ -46,10 +46,22 @@ export function fontPath(id: string): string {
   return join(CACHE_DIR, "fonts", `${id}.ttf`);
 }
 
-async function download(url: string): Promise<Buffer> {
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`fetch ${url}: ${res.status}`);
-  return Buffer.from(await res.arrayBuffer());
+/** A busy server (429, 5xx) or a lost line is asked again, three times in
+ * all; anything else fails at once. */
+export async function download(url: string, waitMs = 1000): Promise<Buffer> {
+  for (let left = 2; ; left -= 1) {
+    let why: string;
+    try {
+      const res = await fetch(url, { signal: AbortSignal.timeout(30_000) });
+      if (res.ok) return Buffer.from(await res.arrayBuffer());
+      why = String(res.status);
+      if (res.status !== 429 && res.status < 500) left = 0;
+    } catch (e) {
+      why = e instanceof Error ? e.message : String(e);
+    }
+    if (left <= 0) throw new Error(`fetch ${url}: ${why}`);
+    await new Promise((done) => setTimeout(done, waitMs * (3 - left)));
+  }
 }
 
 function recordLicence(s: FontSource, text: string): void {

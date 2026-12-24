@@ -31,6 +31,11 @@ import {
 
 const APP = new URL("../../apps/web/src/app", import.meta.url).pathname;
 
+/** One half's limit. GitHub's machine builds and checks a site at about a
+ * third of our speed (6 minutes for one build, 24 December), so 8 was
+ * less than the work itself. */
+const HALF_MS = 15 * 60_000;
+
 const walk = (lang: Lang) => async () => {
   const t = new Trail("website-launch", lang, "WEB-AR");
   const story: string[] = [];
@@ -337,11 +342,11 @@ export function websiteLaunch(lang: Lang): void {
     let handOver: (() => Promise<void>) | undefined;
     it("sign-up to the client's approval", async () => {
       handOver = await walk(lang)();
-    }, 480_000);
+    }, HALF_MS);
     it("domain, delivery and the 30-day window", async () => {
       if (!handOver) throw new Error("the first half did not finish: "
         + "there is no approved order to hand over");
       await handOver();
-    }, 480_000);
+    }, HALF_MS);
   });
 }

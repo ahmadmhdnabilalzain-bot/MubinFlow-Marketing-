@@ -3,6 +3,7 @@
 // maker's guides opened whole. A second reading against the same guides
 // adjusts it. Code supplies the exact facts, cuts the screen crops from
 // the real files and refuses a picture whose prompt has no such record.
+import { listText } from './cheap-look/list.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
@@ -122,7 +123,8 @@ export function promptFaults(written, b) {
 
 /** One recorded call of the writer; its answer is kept as it came. */
 async function call(card, b, d, prompting, task, files) {
-  const r = await d.ask({ model: writerModel(), system: SYSTEM, task, files,
+  const r = await d.ask({ model: writerModel(),
+    system: `${SYSTEM}\n\n${listText()}`, task, files,
     guides: GUIDES,
     step: prompting === 'review' ? 'review' : 'preview-prompt', prompting,
     card: card.id, brief: b });

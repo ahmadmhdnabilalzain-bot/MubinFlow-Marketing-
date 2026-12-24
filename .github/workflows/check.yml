@@ -78,6 +78,10 @@ jobs:
         include:
           - part: pool
             command: npm run pool:ing
+          # nothing is in the clean pool untried (5cs); the lead drops
+          # --draft, here and in package.json, with the confirmation
+          - part: entry
+            command: npm run clean:entry
           - part: packs
             command: npm run test:packs
           - part: engines
