@@ -109,7 +109,9 @@ async function view(d: DeskDeps, client: string,
   service: string): Promise<DeskView> {
   const t = await d.records.get<Talk>(DESK, talkKey(client, service))
     ?? fresh(client, service);
-  const turns = await d.engine.turns(client, service);
+  // the record is read only to tell whether a taken message is in it
+  const turns = t.said.some((m) => m.state === "taken")
+    ? await d.engine.turns(client, service) : [];
   const shown = t.said.filter((m) => m.state === "aside"
     || m.state === "waiting" || (m.state === "taken"
     && !turns.slice(m.base).some((x) => x.from === "client")));

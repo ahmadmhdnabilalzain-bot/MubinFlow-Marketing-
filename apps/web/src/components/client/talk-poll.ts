@@ -1,7 +1,6 @@
 "use client";
-// Asks, lightly, what stands in a talk, and tells the page to read
-// itself again when something changed (no reload, nothing typed lost).
-import { useRouter } from "next/navigation";
+// Asks, lightly, what stands in a talk, and counts its changes so the
+// page can read itself again (no reload, nothing typed lost).
 import { useCallback, useEffect, useRef, useState } from "react";
 import { withBase } from "../../lib/base-path";
 import type { DeskView } from "../../server/chat-desk";
@@ -11,9 +10,9 @@ const IDLE_MS = 10_000;
 export type Link = "ok" | "offline" | "signed-out";
 
 export function useTalk(talk: string, first: DeskView) {
-  const router = useRouter();
   const [view, setView] = useState(first);
   const [link, setLink] = useState<Link>("ok");
+  const [changed, setChanged] = useState(0);
   const seen = useRef(first.version);
   const read = useCallback(async () => {
     try {
@@ -30,13 +29,13 @@ export function useTalk(talk: string, first: DeskView) {
       setView(next);
       if (next.version !== seen.current) {
         seen.current = next.version;
-        router.refresh();
+        setChanged((n) => n + 1);
       }
     } catch (e) {
       console.warn("the talk could not be read", e);
       setLink("offline");
     }
-  }, [talk, router]);
+  }, [talk]);
   const busy = view.busy;
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>, gone = false;
@@ -58,5 +57,5 @@ export function useTalk(talk: string, first: DeskView) {
       document.removeEventListener("visibilitychange", now);
     };
   }, [busy, read]);
-  return { view, link, read, setLink };
+  return { view, link, read, changed };
 }

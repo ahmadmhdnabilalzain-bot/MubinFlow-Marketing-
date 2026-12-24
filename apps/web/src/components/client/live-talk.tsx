@@ -10,6 +10,7 @@ import { cookiePath, withBase } from "../../lib/base-path";
 import type { DeskView, Extra } from "../../server/chat-desk";
 import { TalkComposer, type Sent } from "./talk-composer";
 import { useTalk } from "./talk-poll";
+import { TalkRefresh } from "./talk-refresh";
 
 const BACK = "mf_back";
 
@@ -61,7 +62,7 @@ export function LiveTalk({ talk, first, page, lastWords, compose, button, initia
     button?: string | undefined; initial?: string | undefined;
     field?: { label: string; inputId: string;
       sendTestId?: string } | undefined }) {
-  const { view, link, read } = useTalk(talk, first);
+  const { view, link, read, changed } = useTalk(talk, first);
   const [going, setGoing] = useState<Sent | null>(null);
   useEffect(() => {
     document.cookie = `${BACK}=; path=${cookiePath()}; max-age=0`;
@@ -77,6 +78,7 @@ export function LiveTalk({ talk, first, page, lastWords, compose, button, initia
   const waiting = view.busy || going
     ? view.step ? w.step[view.step] : w.seen : null;
   return <div className="grid gap-3" data-testid="live-talk">
+    {changed > 0 ? <TalkRefresh key={changed} /> : null}
     {view.extras.length > 0 || unseen
       ? <ol className="m-0 grid list-none gap-3 p-0">
         {view.extras.map((e) => <Bubble key={e.id} from={e.from}

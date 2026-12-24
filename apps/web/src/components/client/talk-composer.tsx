@@ -2,7 +2,6 @@
 // The box a client writes in. Words are kept on the device until the
 // server has them, under the same id, so a dropped line or a second
 // press never loses or doubles a message.
-import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 import { sendTalk } from "../../app/client/talk/actions";
 import type { TalkWords } from "../../lib/talk-words";
@@ -44,7 +43,6 @@ export function TalkComposer({ talk, words, button, initial = "",
   const [draft, setDraft] = useState<Draft>({ id: "", text: initial });
   const [bad, setBad] = useState(false);
   const [going, setGoing] = useState(false);
-  const router = useRouter();
   useEffect(() => setDraft(held(talk)
     ?? { ...empty(), text: initial }), [talk, initial]);
   const type = (text: string) => {
@@ -64,7 +62,7 @@ export function TalkComposer({ talk, words, button, initial = "",
     try {
       const r = await sendTalk(talk, now.id, now.text);
       // nobody is connected to answer: the page says so in its words
-      if (r.code === "unavailable") router.replace(
+      if (r.code === "unavailable") window.location.assign(
         `${window.location.pathname}?e=unavailable`);
       if (!r.ok) throw new Error(r.code);
       hold(talk, null);
