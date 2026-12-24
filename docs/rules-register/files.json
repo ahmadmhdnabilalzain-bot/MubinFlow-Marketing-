@@ -28,8 +28,8 @@
    "kinds": "all",
    "words": [
     "> NEVER file a new entry `lead` when it binds client work. ",
-    "⏎ > dialect only when asked (4rh, 4um), Arabic posts and ",
-    "ads only when the"
+    "⏎ > any-site.md must be run over all 53 studies before ",
+    "use);"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -16906,7 +16906,7 @@
   },
   {
    "id": "org/settled/ANSWERS.md",
-   "rules": 106,
+   "rules": 110,
    "kinds": "all",
    "words": [
     "- **How fast may a TikTok budget rise?** At most 20 per ",
@@ -16922,7 +16922,7 @@
   },
   {
    "id": "org/settled/README.md",
-   "rules": 7,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "authority, and the places that must agree. Where a pack, ",
@@ -16953,7 +16953,7 @@
   },
   {
    "id": "org/settled/design.json",
-   "rules": 56,
+   "rules": 63,
    "kinds": "all",
    "words": [
     "\"At most 14 x 14 mm, one colour, in a corner, carrying a ",
@@ -17073,7 +17073,7 @@
   },
   {
    "id": "org/settled/uae.json",
-   "rules": 8,
+   "rules": 11,
    "kinds": "all",
    "words": [
     "\"A wider window, never beyond 07:00 to 21:00, only when ",

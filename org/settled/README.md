@@ -30,11 +30,13 @@ the topic files.
   real product is held from their photograph and the scene is generated
   (4cq, 4zb, 5ad).
 - **Emirati national dress and dialect**: in advertising the dress is for
-  Emirati citizens only (minister, quoted in Khaleej Times, 2025). No
-  generated person wears the kandura, ghutra and agal, or is presented as
+  Emirati citizens only (Secretary-General of the National Media Authority,
+  quoted in Khaleej Times, 18 May 2026; Dubai Municipality's outdoor
+  advertising manual 1.08, 2.2.6.1). No generated person wears the kandura,
+  ghutra and agal, or the Emirati abaya and shayla, or is presented as
   Emirati, in any piece; no generated voice speaks Emirati dialect in an ad.
-  A client may supply their own Emirati people. The official text is still
-  to be read: until then this strict reading holds.
+  A client may supply their own Emirati people. No text was found that
+  covers generated people: this strict reading is ours until one is.
 - **Generated music**: ElevenLabs' music terms (read 24 December) keep Free
   to Pro for individual use; an organisation under 10 staff needs Scale.
   No client piece carries it before that plan is in place; film, TV and
@@ -46,8 +48,45 @@ the topic files.
   three or four links in a header, no rows of equal cards.
 - **Ads**: where the answer is our own judgement and no platform page says
   it, the line says so.
+- **Pure black** is not a rule (5bb): allowed as ground, fill or text
+  colour in any piece. Lines that ban it, or that set a band of near-blacks,
+  go. Contrast, and surfaces that can be told apart, stay as craft.
+- **Depth of a brand website** (5bb): one of three, picked for the idea and
+  recorded: live 3D, film, or 3D made in advance (stills or a sequence from
+  real models). None of the three is a fail; so is a flat page.
+- **Speed** (5bb): the score of 90 is an aim, reported, never a fail by
+  itself. No page is slow: main content within 2.5 s, layout shift 0.1 at
+  most, blocking 200 ms at most, smooth scroll on an ordinary laptop and
+  phone; whatever is heavy is optimised as far as it goes. Search and
+  accessibility scores stay at 90.
+- **After the free round** of a social piece no further round is taken, as
+  with the second on a website or logo (4qr, 5ba). A new piece is made only
+  from what is left in the package or a new order.
+- **Headline length on a website**: 2 to 4 words is the aim; past that the
+  reviewer asks for a shorter one and no word count alone refuses it
+  (4qm, 4za, 4zc). Printed and advert headlines keep their own limits.
+- **Scripts in a pack** are run by the step loop or a tool the agent has; an
+  agent without commands is told "the check runs on your text", never "run".
+- **Arabic drawn into a canvas or 3D texture** is allowed when a browser
+  shapes it (joined letters, right to left) and the same words stand as real
+  text on the page; body text is never drawn.
+- **Email**: no email or WhatsApp campaign service (4uf), so nothing in our
+  app or site says "coming soon" for it. A strategy may name it as the
+  client's own task, in one line.
+- **Image prompts** are written after payment and intake, checked, and the
+  pictures made once the plan is approved. "Before the quote" goes: we send
+  no quote.
+- **What code may draw** (5bd): lettering only, at top craft: a wordmark, a
+  monogram, a headline, moving or 3D type. A name merely typed in a font
+  fails. No object, no logo symbol, no other picture. Small one-colour menu
+  icons (4sf) and bars or lines of real figures stay.
+- **Checking sound** is done by our agents: measured by code and heard by the
+  listening tool. No step waits for a person's ear.
+- **Two judges** are two different models; one maker of models may supply
+  both. No seat asks for a model we have not set up.
+- **A page opening** may be there when it can be skipped and holds nothing
+  back; a loading screen that makes the visitor wait may not.
+- **A no of the owner** (5bc) is not softened, given an exception or moved
+  to another tool.
 
-## Open: leave the line as it is, and do not mend
-
-Pure black; a brand page without live 3D; the lab score of a rich page. The
-owner decides these three.
+Nothing is open any more.

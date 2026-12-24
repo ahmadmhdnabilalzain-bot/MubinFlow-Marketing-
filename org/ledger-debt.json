@@ -1112,5 +1112,47 @@
   ],
   "due": "2026-12-26",
   "added": "2026-12-24"
+ },
+ {
+  "id": "5bb",
+  "grade": "partial",
+  "unit": "w-site-rules",
+  "plan": [
+   "No check fails for black; one of three depths on a brand site;",
+   "score reported, loading limits kept; tests on each."
+  ],
+  "files": [
+   "tools/lib/site-vitals.mjs"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bc",
+  "grade": "partial",
+  "unit": "w-every-no",
+  "plan": [
+   "One list of his noes, each with its block and a refused attempt;",
+   "a check fails when either is missing."
+  ],
+  "files": [
+   "org/ledger-map"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5bd",
+  "grade": "partial",
+  "unit": "w-every-no",
+  "plan": [
+   "Code-drawn pictures and logo symbols refused on every road;",
+   "lettering passes only through the craft gate."
+  ],
+  "files": [
+   "tools/lib"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
  }
 ]

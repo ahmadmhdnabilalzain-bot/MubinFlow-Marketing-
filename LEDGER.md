@@ -4991,3 +4991,28 @@ The owner's words are in
   client gets on each social post, one or two: "1". Rule: each social
   piece carries one free round of changes; a website or a logo keeps two
   (4qr). Silence still approves a social piece after 48 hours (4ry).
+- **5bb** (2026-12-24) Owner, on three website rules his 53 sites would
+  fail: "black is not a rule. relax for 3d but eventually he need to pick
+  one of the 3 options. live 3d, film or 3d made in advance. doesnt have to
+  be exact but cant be slow so we optimize as much as possible". Rule: pure
+  black is free to use, in any piece, and no check fails for it (replaces
+  the black part of 4jg and 4sh-44); a brand website carries one of three:
+  live 3D, film, or 3D made in advance (replaces the live-only part of
+  4in); the speed score of 90 is an aim, not a pass mark, but no page is
+  slow: each is optimised as far as it goes and stays inside the loading
+  limits (changes 4nj).
+- **5bc** (2026-12-24) Owner: "when i say no to something then it should be
+  enforced so no agent can use it". Rule: every no of his is a block in
+  code, not only a line of text: the request, the tool or the piece is
+  refused before anything is made, sent or shown. All his noes stand in one
+  list, each with its block and a real attempt that was refused; a no
+  without both fails the checks. A no he takes back leaves the list and its
+  block together (5bb).
+- **5bd** (2026-12-24) Owner: "when its a text like a logo for example i dont
+  mind doing it by code but it has to be extremely done well with advanced
+  code language. but objects or anything else is a no". Rule: code may make
+  lettering only (a logo made of letters, a monogram, a headline, moving or
+  3D type), and only at top craft: a name merely typed in a font fails.
+  Objects and every other picture are never drawn by code, a logo's symbol
+  included. His own 4sf keeps the small one-colour icons of a menu; bars and
+  lines of real figures are data, not pictures. Sharpens 5ad and 5bc.

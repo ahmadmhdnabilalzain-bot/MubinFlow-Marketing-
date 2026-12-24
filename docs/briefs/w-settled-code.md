@@ -37,6 +37,20 @@ and line is in the topic files.
     tests are not client pieces.
 11. **Judges and ad figures**: best or first with proof, "Learn more" never
     the default button, tired only when cost rises too.
+12. **From the first pack lanes**: site checks also at 390 px and a sideways
+    phone; `toolhost-make.ts` lets the three picture models by kind, layered
+    site pictures stay with Nano Banana 3; the shot tool's width, rate and
+    size limits as in 5ay; no loader holds a page's content; "Email and
+    messaging: coming soon" goes from the app and `org/services.json`.
+13. **More from the lanes**: `tools/lib/social-people.mjs:18` casts people in
+    a kandura and `social-guides.mjs:25` allows it: both go;
+    `gulf-calendar-ramadan.ts:134` puts a Friday block on every day;
+    `taste-lint-structure.ts:69` counts exclamation marks from four, the
+    rule is one at most; `build-role.mjs` OWNER_TERMS follow 4yc and 5ba;
+    `site-build/gates.mjs:11` lacks 1920 and `site-qa.mjs:25` the full set
+    of widths; `asset-3d/budgets.mjs:5` is a starting point, not a ceiling;
+    `gen-review-bar.mjs` fails no website headline by word count alone;
+    `ad-script-check.mjs` takes no stock picture as "licensed".
 
 Not yours: website limits (they wait for the owner), film sizes
 (`claude/w-film-sizes`), frame rate, `org/ledger*` (`claude/
