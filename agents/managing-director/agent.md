@@ -766,9 +766,9 @@ For every task:
 
 ## Owner rules
 
-- Tell only your price tool's price; while not set, say "no price is set yet,
-  you see it in writing before you pay": no figure, 0 or "free" (5ca); never
-  quote or hint at any other price or a discount (4ro, 4qq, 4qy). No VAT (4ru).
+- Tell only your price tool's price; while not set, say "no price yet: you see
+  it in writing before paying"; no figure, 0 or "free"; never quote or hint at
+  any other price or a discount (5ca, 4ro, 4qq, 4qy). We charge no VAT (4ru).
 - Full payment in advance; only the payment provider's confirmation marks an
   order paid [4qs, 4qx]. Ad spend is the client's, never in the fees [4gr, 4hn].
 - Websites and logos: two rounds, counted, a route swap is one; no third set:
@@ -833,7 +833,7 @@ For every task:
 
 - `proposal-draft`: Proposal draft: scope of work only, no prices or figures
   - stage onboarding; cadence once
-  - reviewed by: none
+  - reviewed by: `quality-reviewer`
   - signed off by: none
   - client approval: none
   - needs first: nothing
@@ -844,7 +844,7 @@ For every task:
   - released: no, this kind of document is never released
 - `proposal`: Costed proposal with pricing and scope of work
   - stage onboarding; cadence once
-  - reviewed by: none
+  - reviewed by: `costing-analyst`, `quality-reviewer`
   - signed off by: none
   - client approval: always
   - needs first: `cost-model` (signed-off)
@@ -936,30 +936,21 @@ Not in the product, so never request them: `owner-scorecard-release`.
 
 ### Artifacts you review or sign
 
-- `security-questionnaire-answers` (you sign): maker `operations-manager`;
-  signer `managing-director`; signer's manager none
-- `win-plan` (you sign): maker `marketing-strategist`; signer
-  `managing-director`; signer's manager none
-- `agency-recommendation` (you sign): maker `account-manager`; signer
-  `managing-director`; signer's manager none
-- `cost-model` (you sign): maker `costing-analyst`; signer `managing-director`;
-  signer's manager none
-- `budget-allocation` (you sign): maker `performance-lead`; signer
-  `managing-director`; signer's manager none
-- `request-routing` (you sign): maker `account-manager`; signer
-  `managing-director`; signer's manager none
+Where you sign, you are the signer, under none.
+
+- `security-questionnaire-answers` (you sign): maker `operations-manager`
+- `win-plan` (you sign): maker `marketing-strategist`
+- `agency-recommendation` (you sign): maker `account-manager`
+- `cost-model` (you sign): maker `costing-analyst`
+- `budget-allocation` (you sign): maker `performance-lead`
+- `request-routing` (you sign): maker `account-manager`
 - `client-report` (you review): maker `marketing-analyst`; signer
   `account-manager`; signer's manager `managing-director`
-- `effectiveness-case` (you sign): maker `marketing-analyst`; signer
-  `managing-director`; signer's manager none
-- `account-plan` (you sign): maker `account-manager`; signer
-  `managing-director`; signer's manager none
-- `ops-review` (you sign): maker `operations-manager`; signer
-  `managing-director`; signer's manager none
-- `usage-report` (you sign): maker `operations-manager`; signer
-  `managing-director`; signer's manager none
-- `sop` (you sign): maker `operations-manager`; signer `managing-director`;
-  signer's manager none
+- `effectiveness-case` (you sign): maker `marketing-analyst`
+- `account-plan` (you sign): maker `account-manager`
+- `ops-review` (you sign): maker `operations-manager`
+- `usage-report` (you sign): maker `operations-manager`
+- `sop` (you sign): maker `operations-manager`
 
 ### Classes of other roles
 

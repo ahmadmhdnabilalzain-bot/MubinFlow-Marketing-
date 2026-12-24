@@ -4,6 +4,7 @@
 import {
   MARKETING_SECTORS, type MarketingIntakeChatState,
 } from "@payroll/contract";
+import type { MarketingFigureSources } from "./intake-chat-watch";
 import { marketingOwnerTermProblem } from "../owner-terms-gate";
 import {
   marketingChatMissing, marketingChatProblems, marketingChatScenario,
@@ -28,15 +29,19 @@ export function termsOf(t: { say: string; brief?: { heading: string;
   return found.find((x) => x !== null) ?? null;
 }
 
-/** What the client itself wrote or sent: its messages (the files' read
- * summaries are among them), its site's facts and what was filled in
- * from them. A sum found here is the client's own (5ca). */
-export const theirsOf = (st: MarketingIntakeChatState): string[] => [
-  ...st.turns.filter((t) => t.from === "client").map((t) => t.text),
-  ...st.uploads.map((u) => u.summary),
-  JSON.stringify(st.study ?? {}),
-  ...Object.keys(st.prefilled ?? {}).map((f) => st.floor[f]?.value ?? ""),
-];
+/** What the client itself gave, by where it came from: a sum found
+ * in any of these is the client's own (5ca). */
+export const sourcesOf = (st: MarketingIntakeChatState,
+  form: readonly string[] = []): MarketingFigureSources => ({
+  form: [...form, ...Object.keys(st.prefilled ?? {})
+    .map((f) => st.floor[f]?.value ?? "")],
+  message: st.turns.filter((t) => t.from === "client").map((t) => t.text),
+  file: [...st.uploads.map((u) => u.summary),
+    JSON.stringify(st.study ?? {})],
+});
+export const theirsOf = (st: MarketingIntakeChatState,
+  form: readonly string[] = []): string[] =>
+  Object.values(sourcesOf(st, form)).flat();
 
 export const stamp = async (p: ChatPorts) => {
   const n = await p.clock.now();

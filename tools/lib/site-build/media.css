@@ -1,6 +1,9 @@
 /* The order's made media under the page's own words: one grid cell, the
    medium in its own room (beside the words on a wide screen, below them
    on a phone) on the still's ground, so no edge shows. */
+/* an opening the medium follows fills the first screen: the medium's
+   still is below it at every size, so it loads lazily everywhere */
+.hero:has(+.mf-media){min-height:100svh;display:grid;align-content:center}
 .mf-media{display:grid;position:relative;overflow:clip}
 .mf-media>*{grid-area:1/1;min-width:0}
 .mf-media-host{position:relative;min-height:100svh}
@@ -27,6 +30,9 @@
     display:flex;
     flex-direction:column;justify-content:center}
   .mf-words>*{width:40%}
+  /* the column starts where the page's grid starts, never at the edge */
+  .mf-words>* .wrap{width:auto;
+    margin-inline:max(var(--edge),(100vw - 76rem)/2) 0}
   .mf-words>* *{max-width:100%}
   .mf-words>* :is(.wrap,div){grid-template-columns:1fr!important}
 }

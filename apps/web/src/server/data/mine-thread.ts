@@ -19,8 +19,7 @@ import {
   socialDelivery, waitingReadBack, permitReply,
 }
   from "../social-view";
-import { mayGoClean } from "../../../../../tools/lib/release.mjs";
-import { jobFacts, packageFacts } from "../release-facts";
+import { releaseFacts, releaseTool } from "../release-load";
 import { orderOfJob } from "./mine-concepts";
 import { readZip } from "../zip-store";
 import { releaseGate } from "../build-gate";
@@ -255,11 +254,12 @@ export async function zipOf(seat: Seat, client: string, job: string,
   }
   // a zip cannot be marked: it leaves only once approved and paid (4kv)
   const store = s.value.ports.store;
+  const { jobFacts, packageFacts } = await releaseFacts();
   const facts = d.ok
     ? await jobFacts(store, client, job,
       await orderOfJob(seat, client, job), version)
     : await packageFacts(store, client, job);
-  if (!mayGoClean(facts)) {
+  if (!(await releaseTool()).mayGoClean(facts)) {
     return no("not-released", "the download opens once you have approved "
       + "the work and it is paid for");
   }

@@ -138,8 +138,8 @@ export const ALLOW = [
     ['prompt-record.mjs', 'flat(l).length > 15'],
     ['maker-write.mjs', 'l.length > 40'],
   ]),
-  ...stays('a floor, not a cut: a reason long enough to say something', [
-    ['interaction-index.mjs', 'trim().length > 10'],
+  ...stays('picks short runs of a study to quote; the study is read whole', [
+    ['study-lines.mjs', 's.length <= 120'],
   ]),
   ...stays('a stand-in writer at no cost: which guide lines it quotes', [
     ['card-prompt-write.mjs', 'l.length > 40'],

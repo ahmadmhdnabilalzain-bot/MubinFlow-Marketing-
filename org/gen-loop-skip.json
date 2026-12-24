@@ -211,6 +211,17 @@
   }
  ],
  "notGeneration": [
+  {
+   "why": "reads a client's chat message or earlier talk; makes nothing",
+   "files": [
+    "apps/web/src/server/chat-presence.ts",
+    "apps/web/src/server/earlier-lines.ts"
+   ]
+  },
+  {
+   "why": "the invented client of the live chat proof; no order",
+   "files": ["apps/web/scripts/live-chat-player.ts"]
+  },
     {
       "why": "a judge: the director reviews named pages of an order",
       "files": ["tools/lib/copy-review-command.mjs"]

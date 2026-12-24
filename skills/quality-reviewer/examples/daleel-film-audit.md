@@ -11,10 +11,9 @@
 Return. The film is strong in the opening and the shots are inside
 their clean ranges. Three findings: the Arabic price caption lacks
 its period, the true peak is over the limit on the export, and the
-last frame holds the offer for under a second. Length 24 s: a paid
-ad, so it keeps an ad's length, not a reel's 30 to 45 s; the piece's
-first-attempt share is 7 of 9 (0.78; interval about 0.45 to 0.94, so
-watch, not act).
+last frame holds the offer for under a second. Length 36 s, inside
+the reel standard; the piece's first-attempt share is 7 of 9 (0.78;
+interval about 0.45 to 0.94, so watch, not act).
 
 ## The file
 Checksum equals the delivery sheet's; the file decodes whole; version
@@ -23,7 +22,7 @@ v2 is the approved one.
 ## Delivery by destination
 | Destination | Shape | Length | Loudness | True peak | Captions |
 |---|---|---|---|---|---|
-| Reels, Arabic | 9:16 pass | 24 s | -14.2 LUFS pass | -0.4 dBTP fail | pass |
+| Reels, Arabic | 9:16 pass | 36 s | -14.2 LUFS pass | -0.4 dBTP fail | pass |
 | Stories | 9:16 pass | 15 s cut | -14.6 LUFS pass | -1.3 dBTP pass | pass |
 
 The sheet's figures for the destination are -14 LUFS integrated and
@@ -34,7 +33,7 @@ measured on the export by the BS.1770 method.
 Watch-and-hear viewer, hash of daleel-ac-ar-916-v2.mp4. `motion`
 no problem 0.8; `artefacts` no 0.8; `names-and-prices-said` no
 problem 0.7 (the price is said "two hundred and ninety"); `voice-tone`
-fits 0.8; `words-on-screen-readable` problem 0.7 at 00:21 to 00:24.
+fits 0.8; `words-on-screen-readable` problem 0.7 at 00:33 to 00:36.
 Attention: `about-after-two-seconds`: "a technician arriving to service
 an air conditioner" 0.8; `first-frame-stops-a-scroll`: yes, the open
 door and the cold air 0.6; `one-thing-remembered`: "the maintenance
@@ -69,7 +68,7 @@ at the level. End card: below: the offer sits low, small, with 0.8 s
 on screen.
 
 ## Findings
-1. 00:21 to 00:24, price caption lacks "a visit". Set the approved
+1. 00:33 to 00:36, price caption lacks "a visit". Set the approved
    string. Owner `film-editor` with `graphic-designer`.
 2. Export true peak -0.4 dBTP, limit -1. Lower the final limiter
    ceiling and re-export. Owner `sound-designer`.

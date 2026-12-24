@@ -9,7 +9,22 @@ import {
 } from "@payroll/contract";
 import { marketingIntakeSet } from "./intake-chat-sets";
 import { marketingWordTurns } from "./chat-words";
-import { statedSums } from "../owner-terms-figures";
+import { statedSums, theirNumbers } from "../owner-terms-figures";
+
+export type MarketingFigureSources = Record<"form" | "message" | "file",
+  string[]>;
+export type MarketingFigure = { sum: string;
+  from: keyof MarketingFigureSources | "nowhere" };
+
+const figuresOf = (reply: string, given: MarketingFigureSources):
+MarketingFigure[] => statedSums(reply).map((sum) => {
+  const n = [...theirNumbers([sum])];
+  const from = (["form", "message", "file"] as const).find((k) => {
+    const held = theirNumbers(given[k]);
+    return n.every((v) => held.has(v));
+  });
+  return { sum, from: from ?? "nowhere" };
+});
 
 export type MarketingWatchInput = { service: MarketingIntakeService;
   /** The talk so far, the client's last words last. */
@@ -17,9 +32,10 @@ export type MarketingWatchInput = { service: MarketingIntakeService;
   /** The reply about to be sent. */
   reply: string;
   brief: Record<string, string>; deliverables: string[];
-  /** The sums of money code found in the reply; whether one is given
-   * as our price is the watch's to judge (5ca). */
-  figures: string[];
+  /** The sums of money code found in the reply, each with where the
+   * client gave it; whether one is given as our price is the watch's to
+   * judge (5ca). */
+  figures: MarketingFigure[];
   /** True when the reply asks the client to approve and pay. */
   ready: boolean;
   /** True when this reply was rewritten after a refusal. */
@@ -50,8 +66,9 @@ export const marketingSoldServices = (): string[] =>
     .map((s) => marketingIntakeSet(s as MarketingIntakeService).name.en);
 
 export function marketingWatchInput(st: MarketingIntakeChatState,
-  reply: string, again: boolean): MarketingWatchInput {
-  return { service: st.service, reply, again, figures: statedSums(reply),
+  reply: string, again: boolean, given: MarketingFigureSources = {
+    form: [], message: [], file: [] }): MarketingWatchInput {
+  return { service: st.service, reply, again, figures: figuresOf(reply, given),
     turns: st.turns.map((t) => ({ from: t.from, text: t.text })),
     brief: st.brief, deliverables: st.deliverables?.list ?? [],
     ready: st.ready, sold: marketingSoldServices() };

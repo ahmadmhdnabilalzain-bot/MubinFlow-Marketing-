@@ -1722,6 +1722,34 @@
   "why": "told to the makers of the screens; the check is being built"
  },
  {
+  "id": "5cl",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "HANDOVER.md"
+  ],
+  "why": "the audit is still open; the app look follows it"
+ },
+ {
+  "id": "5cn",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-clean-pool-cases.md",
+   "docs/briefs/w-clean-pool-rules.md"
+  ],
+  "why": "the website part is being written; no agent reads it yet"
+ },
+ {
+  "id": "5cm",
+  "class": "rule",
+  "grade": "partial",
+  "evidence": [
+   "docs/briefs/w-picture-direction.md"
+  ],
+  "why": "no code holds generation yet and no reason is asked for"
+ },
+ {
   "id": "5ck",
   "class": "rule",
   "grade": "partial",

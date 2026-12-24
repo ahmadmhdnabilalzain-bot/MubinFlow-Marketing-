@@ -24,7 +24,7 @@
   },
   {
    "id": "HANDOVER.md",
-   "rules": 20,
+   "rules": 19,
    "kinds": "all",
    "words": [
     "(draft, watched). The owner must never repeat himself ",
@@ -48574,12 +48574,12 @@
   },
   {
    "id": "skills/blender/b4-daily-production-line.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
-    "fits and why the near alternatives do not (4gx). ⏎ They do ",
-    "not build a scene a day. They keep a small set of formats, ",
-    "each"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ fits and why the near alternatives do ",
+    "not (4gx)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48762,11 +48762,11 @@
   },
   {
    "id": "skills/blender/city-render-cost.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
-    "never for the whole film. [judgment] ⏎ film; use the ",
-    "compositor node only when the shot also needs a"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ never for the whole film. [judgment]"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -48979,12 +48979,12 @@
   },
   {
    "id": "skills/blender/judging-a-finish.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
-    "release; the recorded score is the Quality Reviewer ",
-    "agent's, never the maker's. ⏎ score is the Quality ",
-    "Reviewer's, never the maker's."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ release; the recorded score is the ",
+    "Quality Reviewer agent's, never the maker's."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49049,12 +49049,12 @@
   },
   {
    "id": "skills/blender/library/characters/character-lipsync.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
-    "the near alternatives do not (LEDGER 4gx). Where none ",
-    "fits, say so. ⏎ - Never judge Arabic sync by ear alone: ",
-    "check closed-lip and vowel"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ the near alternatives do not (LEDGER ",
+    "4gx). Where none fits, say so."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49097,11 +49097,12 @@
   },
   {
    "id": "skills/blender/library/characters/character-mocap-retarget.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "person, because the extras are never studied. ⏎ the near ",
-    "alternatives do not (LEDGER 4gx). Where none fits, say so."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ person, because the extras are never ",
+    "studied."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49442,12 +49443,12 @@
   },
   {
    "id": "skills/blender/playbook-3d-routes.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "ugc-photo-video",
    "words": [
-    "stone count must be exact, or a tower reveal with sky, sun ",
-    "and an Arabic ⏎ enlarged or exported (5ay): the job ",
-    "refuses anything over 1080p."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ stone count must be exact, or a tower ",
+    "reveal with sky, sun and an Arabic"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -49537,12 +49538,12 @@
   },
   {
    "id": "skills/blender/playbook-product.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "the client's own photographs, never built by script ",
-    "(`LEDGER.md` 5bd). ⏎ claim only if the claims log allows ",
-    "(compliance)."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ the client's own photographs, never ",
+    "built by script (`LEDGER.md` 5bd)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -54160,12 +54161,12 @@
   },
   {
    "id": "skills/colourist/playbooks/version-and-hand-off.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
-    "and a new `video-deliverable` step; never an edit in ",
-    "place. ⏎ - The editor wants a regrade for a platform: ",
-    "refuse; the export differs,"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ and a new `video-deliverable` step; ",
+    "never an edit in place."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -56922,12 +56923,42 @@
   },
   {
    "id": "skills/compositor/SKILL.md",
-   "rules": 14,
+   "rules": 15,
    "kinds": "ugc-photo-video",
    "words": [
     "document, what the edit bench refuses today, and when to ",
-    "change a shot. ⏎ filmed there. You consume ",
-    "`production-plan` (it must declare"
+    "change a shot. ⏎ figures instead. Gemini never reads ",
+    "Arabic (a cropped caption excepted)."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/compositor/examples/daleel-composite-pass.md",
+   "rules": 1,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted)."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/compositor/examples/rimal-composite-pass.md",
+   "rules": 1,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57063,12 +57094,12 @@
   },
   {
    "id": "skills/compositor/frameworks/enlargement-and-added-frames.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
-    "When a shot must be bigger or smoother than it was made. ",
-    "Not a way to ⏎ rescue a weak shot, and never routine: see ",
-    "the playbook"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ When a shot must be bigger or ",
+    "smoother than it was made. Not a way to"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57097,11 +57128,12 @@
   },
   {
    "id": "skills/compositor/frameworks/landmarks-and-the-dead.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "Two requests the bench never grants on its own: damage, ",
-    "fire or ⏎ after Compliance, never the desk's."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ Two requests the bench never grants ",
+    "on its own: damage, fire or"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57225,12 +57257,12 @@
   },
   {
    "id": "skills/compositor/frameworks/phone-and-encode-test.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "master. Never encode an encode (generation loss [S33]). ⏎ ",
-    "4. Contrast of graphics on the busiest frame: at least 4.5 ",
-    "to 1."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ master. Never encode an encode ",
+    "(generation loss [S33])."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57256,12 +57288,12 @@
   },
   {
    "id": "skills/compositor/frameworks/safe-areas-and-bands.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "Any graphic, product, sign or face that must be seen on a ",
-    "television ⏎ - The centre of the picture keeps its place; ",
-    "do not shift the frame"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ Any graphic, product, sign or face ",
+    "that must be seen on a television"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57288,11 +57320,11 @@
   },
   {
    "id": "skills/compositor/frameworks/who-does-the-work.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
-    "## What it refuses today ⏎ preview only, never in a ",
-    "delivered film (5ai)."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ ## What it refuses today"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57477,11 +57509,12 @@
   },
   {
    "id": "skills/compositor/library/h5/qamar-matte-and-clean.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "customer must come out of the cafe plate. ⏎ - No screen: ",
-    "the matte must come from a model or hand roto."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ customer must come out of the cafe ",
+    "plate."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57508,12 +57541,12 @@
   },
   {
    "id": "skills/compositor/library/h5/set-and-elements-job.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "never a stock or free-library asset. Log each. ⏎ - Near ",
-    "alternative: a generated background; not where a sign must ",
-    "read"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ never a stock or free-library asset. ",
+    "Log each."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57742,12 +57775,12 @@
   },
   {
    "id": "skills/compositor/playbooks/accept-returned-work.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "luminance series) and the watching note, never frames of a ",
-    "video (4ox); you do ⏎ 5. Mark what the blind viewers ",
-    "(`viewer-frames`) must read: faces,"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ luminance series) and the watching ",
+    "note, never frames of a video (4ox); you do"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57777,12 +57810,12 @@
   },
   {
    "id": "skills/compositor/playbooks/brief-enlarge-and-repair.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
-    "3. Write what the result must be; check two seconds first. ",
-    "⏎ past the model's largest size, last, inventing no ",
-    "detail; never a face or a"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ 3. Write what the result must be; ",
+    "check two seconds first."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57809,12 +57842,12 @@
   },
   {
    "id": "skills/compositor/playbooks/clean-up-and-remove.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
-    "Something in a shot must go: a stray object, a wrong brand ",
-    "mark on a ⏎ the truth rule first (product truth ",
-    "framework): never remove a mark"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ Something in a shot must go: a stray ",
+    "object, a wrong brand mark on a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57839,12 +57872,12 @@
   },
   {
    "id": "skills/compositor/playbooks/cut-out-a-subject.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
     "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ A product, person or object must be ",
-    "lifted out of its plate to stand"
+    "the client for ⏎ figures instead. Gemini never reads ",
+    "Arabic (a cropped caption excepted)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57855,12 +57888,12 @@
   },
   {
    "id": "skills/compositor/playbooks/deadline-clock.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
-    "| 32 to 36 | spare: 4 hours, never planned into | ⏎ ",
-    "engine, shaped, joined, right to left, never a model's ",
-    "letters."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ | 32 to 36 | spare: 4 hours, never ",
+    "planned into |"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57887,12 +57920,12 @@
   },
   {
    "id": "skills/compositor/playbooks/glass-caustics-and-hero-finish.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "ugc-photo-video",
    "words": [
-    "3D stand-in is never shown as the bottle, and the liquid ",
-    "is not ⏎ bottle must come from the lobby it stands in. Ask ",
-    "for the bottle"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ 3D stand-in is never shown as the ",
+    "bottle, and the liquid is not"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57903,12 +57936,12 @@
   },
   {
    "id": "skills/compositor/playbooks/graphics-over-film.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
-    "own graphics that must be married to the shot: a mark on a ",
-    "surface, a ⏎ text against the picture at least 4.5 to 1 ",
-    "measured on the busiest"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ own graphics that must be married to ",
+    "the shot: a mark on a surface, a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57938,12 +57971,12 @@
   },
   {
    "id": "skills/compositor/playbooks/open-the-job.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "3. Enlarge the plate, if it must be (before inserts, never ",
-    "after). ⏎ 4. Retime the plate, only if the speed needs it ",
-    "(before inserts: a"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ 3. Enlarge the plate, if it must be ",
+    "(before inserts, never after)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -57954,12 +57987,12 @@
   },
   {
    "id": "skills/compositor/playbooks/put-a-product-in-a-scene.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ The product must be shown exactly as it ",
-    "is (pack, bottle, device,"
+    "the client for ⏎ figures instead. Gemini never reads ",
+    "Arabic (a cropped caption excepted)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -58033,12 +58066,12 @@
   },
   {
    "id": "skills/compositor/playbooks/track-and-attach.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "ugc-photo-video",
    "words": [
-    "Something must stay fixed to a moving feature of a shot: a ",
-    "label on a ⏎ - a camera solve (3D, match moving) when a ",
-    "solid thing must sit in"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ Something must stay fixed to a moving ",
+    "feature of a shot: a label on a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -58142,11 +58175,12 @@
   },
   {
    "id": "skills/compositor/templates/composite-pass.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "(`viewer-frames`) must read, or \"None\". ⏎ Social Media ",
-    "Manager must check."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ (`viewer-frames`) must read, or ",
+    "\"None\"."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -60369,7 +60403,7 @@
    "rules": 2,
    "kinds": "all",
    "words": [
-    "mix; a cheaper shape lowers the cost and never the amount. ",
+    "and a cheaper shape lowers the cost and never the amount. ",
     "⏎ client. Method: say so plainly; never cost a person we ",
     "do not hire."
    ],
@@ -61714,11 +61748,12 @@
   },
   {
    "id": "skills/creative-director/examples/rimal-review-decision.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "Evidence: brand guidelines \"Must pass\" read; titles inside ",
-    "the safe"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ Evidence: brand guidelines \"Must ",
+    "pass\" read; titles inside the safe"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -62087,12 +62122,12 @@
   },
   {
    "id": "skills/creative-director/frameworks/hero-film-craft.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "all",
    "words": [
-    "more for a product that must look exact: a watch, a jewel, ",
-    "a car, a ⏎ - Shot count: at least 10 and at most 20 in 60 ",
-    "s, so the average"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ more for a product that must look ",
+    "exact: a watch, a jewel, a car, a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -62344,12 +62379,12 @@
   },
   {
    "id": "skills/creative-director/frameworks/reference-analysis.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
-    "- **Signature (must stay with the original)**: what makes ",
-    "this work ⏎ - **Change-three test**: change at least three ",
-    "of subject, composition,"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ - **Signature (must stay with the ",
+    "original)**: what makes this work"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -62812,11 +62847,11 @@
   },
   {
    "id": "skills/creative-director/library/j1/set-and-suite-practice.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "all",
    "words": [
-    "(\"must-gets\"); the rest flex. ⏎ 2. **On set.** Speak to ",
-    "the director, never past them to the cast."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ (\"must-gets\"); the rest flex."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -63447,12 +63482,12 @@
   },
   {
    "id": "skills/creative-director/playbooks/review-decision.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "all",
    "words": [
-    "decline is \"changes requested\". The decision word never ",
-    "changes. ⏎ how it will be checked. At most five issues, ",
-    "ranked. Done when"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ decline is \"changes requested\". The ",
+    "decision word never changes."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -69502,11 +69537,12 @@
   },
   {
    "id": "skills/ffmpeg/analysis-filters-detectors.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "Make a check that must find something: ⏎ value in `select` ",
-    "runs 0 to 1. Never copy a threshold from one to"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ Make a check that must find ",
+    "something:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -69517,12 +69553,12 @@
   },
   {
    "id": "skills/ffmpeg/analysis-quality-metrics.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
-    "checks that catch a gross loss; they do not replace a ",
-    "viewer, because ⏎ Both inputs must have the same size, ",
-    "pixel format and frame count; the"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ checks that catch a gross loss; they ",
+    "do not replace a viewer, because"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -69643,12 +69679,12 @@
   },
   {
    "id": "skills/ffmpeg/cutting-and-stream-copy.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
-    "or caption touches the picture. Re-encode when the cut ",
-    "must be ⏎ frame-exact, when anything is burnt in, when two ",
-    "sources must be"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ or caption touches the picture. ",
+    "Re-encode when the cut must be"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -69816,12 +69852,12 @@
   },
   {
    "id": "skills/ffmpeg/judging-an-ffmpeg-output.md",
-   "rules": 2,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "- The agent never writes \"I watched\" or \"I listened\"; it ",
-    "writes the ⏎ reviewing agent has passed it; never pass on ",
-    "a feeling."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ note and the listening tool; Gemini ",
+    "never reads Arabic, which the Arabic"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -69832,12 +69868,12 @@
   },
   {
    "id": "skills/ffmpeg/overlays-and-logos.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "logo-and-identity",
    "words": [
-    "HTML frame), never with `drawtext` for brand type or ",
-    "Arabic ⏎ \"not for release\" at low opacity; the original ",
-    "never carries it."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ HTML frame), never with `drawtext` ",
+    "for brand type or Arabic"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -69863,11 +69899,12 @@
   },
   {
    "id": "skills/ffmpeg/platform-handoff.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "Default numbers come from platform-specs; do not copy them ",
-    "from here."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ Default numbers come from ",
+    "platform-specs; do not copy them from here."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -69878,12 +69915,12 @@
   },
   {
    "id": "skills/ffmpeg/playbook-ad-versions.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "card, never speed up (cutting-and-stream-copy.md, joining- ",
-    "⏎ - Rule: separate encode per platform from the master; ",
-    "never convert"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ card, never speed up ",
+    "(cutting-and-stream-copy.md, joining-"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -69970,12 +70007,12 @@
   },
   {
    "id": "skills/ffmpeg/prores-data-rates.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "all",
    "words": [
-    "`profile` field, never by its bitrate; neighbouring ",
-    "flavours differ by ⏎ 4. Never accept or reject a flavour ",
-    "on this ratio alone; step 1 wins."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ `profile` field, never by its ",
+    "bitrate; neighbouring flavours differ by"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70002,12 +70039,12 @@
   },
   {
    "id": "skills/ffmpeg/reframing-social-ratios.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
-    "crop of the master, a blurred-fill, or a fit; never a ",
-    "stretch. ⏎ 2. Subject wide, text across the frame, or a ",
-    "product shot that must"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ crop of the master, a blurred-fill, ",
+    "or a fit; never a stretch."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70018,12 +70055,12 @@
   },
   {
    "id": "skills/ffmpeg/scaling-and-aspect.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
-    "only when the aspect is meant to change (it will distort ",
-    "the ⏎ gives an odd height; libx264 refuses `yuv420p` with ",
-    "an odd dimension."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ only when the aspect is meant to ",
+    "change (it will distort the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70081,11 +70118,12 @@
   },
   {
    "id": "skills/ffmpeg/stills-and-contact-sheets.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "all",
    "words": [
-    "Rule: grab at the exact time of the beat, never at 0 ",
-    "(often black or a"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ Rule: grab at the exact time of the ",
+    "beat, never at 0 (often black or a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70112,12 +70150,12 @@
   },
   {
    "id": "skills/ffmpeg/subtitles-soft-and-burned.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "all",
    "words": [
-    "zero but the subtitle times do not move: cut the caption ",
-    "file too, ⏎ the last, never overlap the next [judgment]. ",
-    "FFmpeg can measure the"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ zero but the subtitle times do not ",
+    "move: cut the caption file too,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70220,11 +70258,12 @@
   },
   {
    "id": "skills/film-editor/examples/rahaal-live-fix.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "- **Give the time of your own work**, never a clock time ",
-    "for the"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ - **Give the time of your own work**, ",
+    "never a clock time for the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70327,12 +70366,12 @@
   },
   {
    "id": "skills/film-editor/frameworks/action-cut-rules.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "big moves and the cut must carry it: a trailer's action ",
-    "stretch, a ⏎ - Depart when the thing must stay readable (a ",
-    "product, a face): do not"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ big moves and the cut must carry it: ",
+    "a trailer's action stretch, a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70362,11 +70401,11 @@
   },
   {
    "id": "skills/film-editor/frameworks/attention-in-the-emirates.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
-    "hands early; do not hold a wide. ⏎ reading. Do not state ",
-    "these as rules to a client."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ hands early; do not hold a wide."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70409,11 +70448,12 @@
   },
   {
    "id": "skills/film-editor/frameworks/cover-frame.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "the only thing: a grid shows covers by the dozen. It must ",
-    "say what the ⏎ Done when you hold at least six candidates."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ the only thing: a grid shows covers ",
+    "by the dozen. It must say what the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70440,12 +70480,12 @@
   },
   {
    "id": "skills/film-editor/frameworks/cuts-and-joins.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "ugc-photo-video",
    "words": [
-    "One step is a change of at least 1.25 times in the ",
-    "subject's size. ⏎ carries the eye. For generated footage ",
-    "the movement must be one the"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ One step is a change of at least 1.25 ",
+    "times in the subject's size."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70456,12 +70496,12 @@
   },
   {
    "id": "skills/film-editor/frameworks/cycles-render-checks.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "- Orthographic cameras: camera motion blur does not work. ",
-    "Blur must ⏎ - Particles and physics must be baked, or blur ",
-    "is wrong or differs"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ - Orthographic cameras: camera motion ",
+    "blur does not work. Blur must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70502,12 +70542,12 @@
   },
   {
    "id": "skills/film-editor/frameworks/generated-faults.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "ugc-photo-video",
    "words": [
-    "the edit can hide it, must expose it as a choice, or must ",
-    "ask for the shot ⏎ shot at full size, frame by frame, at ",
-    "the joins, never from a thumbnail."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ the edit can hide it, must expose it ",
+    "as a choice, or must ask for the shot"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70646,12 +70686,12 @@
   },
   {
    "id": "skills/film-editor/frameworks/sound-off.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "overlays to give an ad context [S2]. Treat both as true: a ",
-    "film must work ⏎ The legal line, the price, the name and ",
-    "the call to action must each be"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ overlays to give an ad context [S2]. ",
+    "Treat both as true: a film must work"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -70976,11 +71016,12 @@
   },
   {
    "id": "skills/film-editor/library/h9/playbook-auto-assembly.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "supplied library, a generated batch) must become a shot ",
-    "list and a first"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ supplied library, a generated batch) ",
+    "must become a shot list and a first"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71007,11 +71048,12 @@
   },
   {
    "id": "skills/film-editor/library/h9/playbook-scripted-cutdown.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "- FFmpeg only: fits the biggest batches; why not when a ",
-    "person must"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ - FFmpeg only: fits the biggest ",
+    "batches; why not when a person must"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71022,11 +71064,12 @@
   },
   {
    "id": "skills/film-editor/library/h9/scene-and-shot-detection.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "ugc-photo-video",
    "words": [
-    "and the threshold by testing on a clip with known cuts, ",
-    "never by"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ and the threshold by testing on a ",
+    "clip with known cuts, never by"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71130,12 +71173,12 @@
   },
   {
    "id": "skills/film-editor/library/m10/photosensitivity-check.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "WCAG 2.2 passes content with no more than three general ",
-    "flashes and no ⏎ of no more than 0.006 steradians within ",
-    "any 10 degree field, about 25"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ WCAG 2.2 passes content with no more ",
+    "than three general flashes and no"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71242,12 +71285,12 @@
   },
   {
    "id": "skills/film-editor/playbooks/ai-assisted-post.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "public [S26]. Rules: never remove a manifest an asset ",
-    "carries; read the ⏎ for fit and logged; raw shipping is ",
-    "never chosen."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ public [S26]. Rules: never remove a ",
+    "manifest an asset carries; read the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71290,11 +71333,12 @@
   },
   {
    "id": "skills/film-editor/playbooks/build-the-rough-cut.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "that do not (a title's wording) stay in `openIssues`. ⏎ ",
-    "never yours; their change is then a new version."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ that do not (a title's wording) stay ",
+    "in `openIssues`."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71305,12 +71349,12 @@
   },
   {
    "id": "skills/film-editor/playbooks/captions-by-shape.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "ugc-photo-video",
    "words": [
-    "of lines and where lines break are set per shape. Never ",
-    "scale one ⏎ captions.md table, never below the floor in ",
-    "reading time; compare it"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ of lines and where lines break are ",
+    "set per shape. Never scale one"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71337,12 +71381,12 @@
   },
   {
    "id": "skills/film-editor/playbooks/choose-takes.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "- Neither holds: do not mix halves of the two within one ",
-    "shot; cut to ⏎ - **Cut to another shot between** fits two ",
-    "halves that must not be mixed"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ - Neither holds: do not mix halves of ",
+    "the two within one shot; cut to"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71368,12 +71412,12 @@
   },
   {
    "id": "skills/film-editor/playbooks/close-out-and-archive.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
-    "check is written `pass` or `fail` with the frames. A ",
-    "restore never run ⏎ access and retention; data ",
-    "protection). Do not invent a period: ask and"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ check is written `pass` or `fail` ",
+    "with the frames. A restore never run"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71416,12 +71460,12 @@
   },
   {
    "id": "skills/film-editor/playbooks/cut-an-action-sequence.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "3.5 s), the others 5 to 6 s. Do not speed up the film ",
-    "toward the end ⏎ window; do not add dust in post; ask the ",
-    "`compositor` only if the"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ 3.5 s), the others 5 to 6 s. Do not ",
+    "speed up the film toward the end"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71432,11 +71476,12 @@
   },
   {
    "id": "skills/film-editor/playbooks/cut-creator-style.md",
-   "rules": 18,
+   "rules": 19,
    "kinds": "ugc-photo-video",
    "words": [
-    "each into frames and says what must still be checked, ",
-    "because the native ⏎ that do not relax."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ each into frames and says what must ",
+    "still be checked, because the native"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71447,12 +71492,12 @@
   },
   {
    "id": "skills/film-editor/playbooks/cut-for-continuity.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
-    "a shorter shot. Never a blur or clone on a face or a ",
-    "product. ⏎ frame, so a duplicated or blurred join frame ",
-    "never shows."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ a shorter shot. Never a blur or clone ",
+    "on a face or a product."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71495,12 +71540,12 @@
   },
   {
    "id": "skills/film-editor/playbooks/drive-the-edit-suite.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
-    "each source has measures and a sheet. Do not cut blind. ⏎ ",
-    "delivery. A draft is marked `draft: true` and is never ",
-    "delivered"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ each source has measures and a sheet. ",
+    "Do not cut blind."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71511,11 +71556,12 @@
   },
   {
    "id": "skills/film-editor/playbooks/fine-cut-and-lock.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
-    "9. Submit. After the signature do not touch the picture. ⏎ ",
-    "the reviewer's name; do not bury it."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ 9. Submit. After the signature do not ",
+    "touch the picture."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71526,12 +71572,12 @@
   },
   {
    "id": "skills/film-editor/playbooks/fix-a-live-film.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
-    "1. Say the report in one line with who sent it and when. ",
-    "Do not agree it ⏎ from the shot. Files that do not contain ",
-    "the shot are listed as clear."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ 1. Say the report in one line with ",
+    "who sent it and when. Do not agree it"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71558,12 +71604,12 @@
   },
   {
    "id": "skills/film-editor/playbooks/hide-generated-faults.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
-    "accept it only when the Director agrees and the note says ",
-    "what shows. ⏎ - Hiding with a title is allowed only when ",
-    "the title belongs there; a"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ accept it only when the Director ",
+    "agrees and the note says what shows."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71589,11 +71635,11 @@
   },
   {
    "id": "skills/film-editor/playbooks/one-source-many-angles.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
-    "angles and must join as one place. ⏎ wide, a medium at ",
-    "about 115 to 125 per cent, a close at no more than the"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ angles and must join as one place."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71638,12 +71684,12 @@
   },
   {
    "id": "skills/film-editor/playbooks/review-claims-and-samples.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "2. A film is \"fully generated\" only if every picture, ",
-    "every sound and ⏎ Worked case: reviewer says \"generated ",
-    "clips never hold past 4 seconds"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ 2. A film is \"fully generated\" only ",
+    "if every picture, every sound and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71654,12 +71700,12 @@
   },
   {
    "id": "skills/film-editor/playbooks/sacred-script-in-frame.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
-    "Replace, never blur. A blur or a crop still shows a holy ",
-    "shape, still ⏎ b. a re-framing that takes the script out ",
-    "of the picture, only if"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ Replace, never blur. A blur or a crop ",
+    "still shows a holy shape, still"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71702,12 +71748,12 @@
   },
   {
    "id": "skills/film-editor/playbooks/take-in-from-generation.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
-    "never discarded because a later step failed; ask for it. ⏎ ",
-    "never swap in a still with a slow zoom to cover a weak ",
-    "clip. Tell"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ never discarded because a later step ",
+    "failed; ask for it."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71718,12 +71764,12 @@
   },
   {
    "id": "skills/film-editor/playbooks/take-in-the-assets.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "ugc-photo-video",
    "words": [
-    "never raised by repeated or blended frames: it is refused ",
-    "or made again ⏎ - An asset that is not in the plan (a ",
-    "client file; never a stock"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ never raised by repeated or blended ",
+    "frames: it is refused or made again"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -71734,12 +71780,12 @@
   },
   {
    "id": "skills/film-editor/playbooks/take-in-the-passes.md",
-   "rules": 2,
+   "rules": 3,
    "kinds": "ugc-photo-video",
    "words": [
-    "again; the grade must not make a match cut miss. Done when ",
-    "each join ⏎ - A pass is late and the film must go: deliver ",
-    "without it only if the"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ again; the grade must not make a ",
+    "match cut miss. Done when each join"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72118,6 +72164,21 @@
    "words": [
     "- **Provenance credentials alone** do not fit: they show ",
     "how a file was"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/film-producer/library/m10/clearance-log.md",
+   "rules": 1,
+   "kinds": "ugc-photo-video",
+   "words": [
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -72585,12 +72646,12 @@
   },
   {
    "id": "skills/film-producer/playbooks/dialogue-and-action-coverage.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
-    "in which something moves fast enough that the cut must ",
-    "carry it: a ⏎ These are the two scene types that fail ",
-    "first, because a model must"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ in which something moves fast enough ",
+    "that the cut must carry it: a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -73198,6 +73259,21 @@
    ]
   },
   {
+   "id": "skills/generation-specialist/examples/sidra-court-programme.md",
+   "rules": 1,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted)."
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
    "id": "skills/generation-specialist/examples/tharwa-vat-post.md",
    "rules": 1,
    "kinds": "social-content ugc-photo-video",
@@ -73230,12 +73306,12 @@
   },
   {
    "id": "skills/generation-specialist/frameworks/accept-rows.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "before the attempt and the `quality-reviewer` tests after ",
-    "it. At least three ⏎ per asset; the reviewer can refuse ",
-    "only against a row or a brief line, so a"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ before the attempt and the ",
+    "`quality-reviewer` tests after it. At least three"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -73353,12 +73429,12 @@
     "skills/generation-specialist/frameworks/craft-colour-and",
     "-looks.md"
    ],
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "Read when a plan must ask models for footage that grades ",
-    "well, and ⏎ jewel stay inside tolerance of the swatch; the ",
-    "look never moves"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ Read when a plan must ask models for ",
+    "footage that grades well, and"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -73796,12 +73872,12 @@
   },
   {
    "id": "skills/generation-specialist/frameworks/recipe-happy-wan.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "Each shot is its own call. One call holds several shots ",
-    "only when the ⏎ use when one pass must carry 20 to 45 s ",
-    "and many shots with one cast"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ Each shot is its own call. One call ",
+    "holds several shots only when the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -73815,12 +73891,12 @@
     "skills/generation-specialist/frameworks/recipes-cars-fas",
     "hion.md"
    ],
-   "rules": 7,
+   "rules": 8,
    "kinds": "social-content ugc-photo-video",
    "words": [
     "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ field; an invented side or view is never ",
-    "in the spec."
+    "the client for ⏎ figures instead. Gemini never reads ",
+    "Arabic (a cropped caption excepted)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -73995,12 +74071,12 @@
     "skills/generation-specialist/library/open-generation/gen",
     "eration-metrics.md"
    ],
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "Read when a generated clip or set must be accepted on a ",
-    "number as well as ⏎ on the eye, or when a redo must ",
-    "reproduce an earlier result. The eye pass"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ Read when a generated clip or set ",
+    "must be accepted on a number as well as"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -74046,12 +74122,12 @@
   },
   {
    "id": "skills/generation-specialist/playbooks/after-a-refusal.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "The `quality-reviewer` refuses an attempt against its ",
-    "`accept` rows, or a ⏎ request fails or is moderated. You ",
-    "hold, at most, one more attempt."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ The `quality-reviewer` refuses an ",
+    "attempt against its `accept` rows, or a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -74065,12 +74141,12 @@
     "skills/generation-specialist/playbooks/ai-characters-acr",
     "oss-shots.md"
    ],
-   "rules": 16,
+   "rules": 17,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "film or set; the sheet's descriptor goes in whole, never ",
-    "reworded. ⏎ - Change the shot: a view that fails the six ",
-    "markers; do not repair the"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ film or set; the sheet's descriptor ",
+    "goes in whole, never reworded."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -74250,12 +74326,12 @@
   },
   {
    "id": "skills/generation-specialist/playbooks/film-from-a-still.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "2. Choose the one movement: the camera's or the subject's, ",
-    "never two ⏎ 5. Set the fields: duration for the beats (2 ",
-    "to 3 seconds each, at least 4),"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ 2. Choose the one movement: the ",
+    "camera's or the subject's, never two"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -74298,12 +74374,12 @@
   },
   {
    "id": "skills/generation-specialist/playbooks/make-a-full-film.md",
-   "rules": 16,
+   "rules": 17,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "character made by a model is never a real person's ",
-    "likeness without the ⏎ is placed over the frames, tracked, ",
-    "so label and logo are never"
+    "the code figures. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ character made by a model is never a ",
+    "real person's likeness without the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -74514,12 +74590,12 @@
     "skills/generation-specialist/playbooks/references-and-co",
     "nsistency.md"
    ],
-   "rules": 8,
+   "rules": 9,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "A real product must stay true, a character must be the ",
-    "same in several ⏎ from different sides on a plain ground, ",
-    "even light, at least 1,500 px on"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ A real product must stay true, a ",
+    "character must be the same in several"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -75281,12 +75357,12 @@
   },
   {
    "id": "skills/graphic-designer/frameworks/arabic-in-motion.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "all",
    "words": [
-    "- Unsafe: tracking and letter-spacing animation. Arabic ",
-    "joins do not ⏎ 1. The text engine or paragraph composer ",
-    "must support right-to-left"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ - Unsafe: tracking and letter-spacing ",
+    "animation. Arabic joins do not"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -75396,11 +75472,11 @@
   },
   {
    "id": "skills/graphic-designer/frameworks/covers-thumbnails.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "all",
    "words": [
-    "## What the cover must do ⏎ open, mid-expression, subject ",
-    "at least a third of the frame"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ ## What the cover must do"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -76854,11 +76930,12 @@
   },
   {
    "id": "skills/graphic-designer/playbooks/deliver-and-check-a-video.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "all",
    "words": [
-    "`not checked`, never `pass`. Done when no item is blank. ⏎ ",
-    "score is the maker's, never the recorded one."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ `not checked`, never `pass`. Done ",
+    "when no item is blank."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85830,12 +85907,12 @@
   },
   {
    "id": "skills/media-generation/cgi-product-shots.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "a dark ground with two soft strips gives depth. Do not ask ",
-    "for ⏎ window shape on a bottle must also fall on the ",
-    "ground beside it."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ a dark ground with two soft strips ",
+    "gives depth. Do not ask for"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85846,12 +85923,12 @@
   },
   {
    "id": "skills/media-generation/cgi-simulation-looks.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "(compositing-basics.md). Do not ask a model to add steam ",
-    "to a ⏎ 20. **S20. Do not ask** a film model to make a ",
-    "person's body move the"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ (compositing-basics.md). Do not ask a ",
+    "model to add steam to a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -85989,12 +86066,12 @@
   },
   {
    "id": "skills/media-generation/muse-prompting.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "6. Never let the film model invent a speaking voice. A ",
-    "line said on ⏎ - Do not judge a prompt from one take; vary ",
-    "and look again. official"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ 6. Never let the film model invent a ",
+    "speaking voice. A line said on"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86052,12 +86129,12 @@
   },
   {
    "id": "skills/media-generation/product-fidelity.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "2. Image to video from the client's own photograph, never ",
-    "text to ⏎ video, when the product itself must move ",
-    "(video-from-image.md)."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ 2. Image to video from the client's ",
+    "own photograph, never text to"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86100,12 +86177,12 @@
   },
   {
    "id": "skills/media-generation/request-sheet.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "(never text only) (with the reason; if template the sheet ",
-    "ends ⏎ - `step`, `attempt` (1 or 2; never 3), ",
-    "`idempotency_key` (new for"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ (never text only) (with the reason; ",
+    "if template the sheet ends"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86132,12 +86209,12 @@
   },
   {
    "id": "skills/media-generation/scoring-sheet.md",
-   "rules": 3,
+   "rules": 4,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "\"not scored\", never a guess. Scores support the verdict in ",
-    "judging.md; ⏎ they do not replace its hard gates, and a ",
-    "gate fail is not accepted"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ \"not scored\", never a guess. Scores ",
+    "support the verdict in judging.md;"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86164,12 +86241,27 @@
   },
   {
    "id": "skills/media-generation/shot-library-places.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "A listed property is never generated: a buyer compares the ",
-    "film with ⏎ the film; regulated sectors never generate ",
-    "professionals, results or"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ A listed property is never generated: ",
+    "a buyer compares the film with"
+   ],
+   "check": "review",
+   "reasonKey": "guidance",
+   "reason": [
+    "guidance to an agent: the door hands it over (tested), and ",
+    "whether the work obeys it is judged by the reviewers"
+   ]
+  },
+  {
+   "id": "skills/media-generation/shot-library-products.md",
+   "rules": 1,
+   "kinds": "social-content ugc-photo-video",
+   "words": [
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86307,11 +86399,12 @@
   },
   {
    "id": "skills/media-generation/worked-decisions.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "must show beside steam. Assets: a sharp cut-out photo of ",
-    "the bag. ⏎ ## 2. A price card: do not generate"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ must show beside steam. Assets: a ",
+    "sharp cut-out photo of the bag."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86715,11 +86808,12 @@
   },
   {
    "id": "skills/motion-design/craft-plates-by-model.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
-    "- **Words, numbers, marks**: Muse Video 2.0: never; Happy ",
-    "Wan: never; nano ⏎ banana 3: never."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ - **Words, numbers, marks**: Muse ",
+    "Video 2.0: never; Happy Wan: never; nano"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86794,11 +86888,12 @@
   },
   {
    "id": "skills/motion-design/faults-and-diagnosis.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
-    "what a viewer must still judge is `viewer-or-check`. A fix ",
-    "is ⏎ grow, cut words; never speed the exit to buy time."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ what a viewer must still judge is ",
+    "`viewer-or-check`. A fix is"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86824,12 +86919,12 @@
   },
   {
    "id": "skills/motion-design/film-titles.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
-    "- Small words, cards, lower thirds and credits are made by ",
-    "code, never ⏎ - A title is never still: 1.00 to 1.05 over ",
-    "the piece."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ - Small words, cards, lower thirds ",
+    "and credits are made by code, never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86888,12 +86983,12 @@
   },
   {
    "id": "skills/motion-design/interface-animation.md",
-   "rules": 13,
+   "rules": 14,
    "kinds": "ugc-photo-video",
    "words": [
-    "recapture with demo data (in a film, never rebuild). A ",
-    "blur or box laid ⏎ 5. **Speed.** Do not cut out waiting if ",
-    "the piece is about speed. A"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ recapture with demo data (in a film, ",
+    "never rebuild). A blur or box laid"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86904,12 +86999,12 @@
   },
   {
    "id": "skills/motion-design/keying-and-roto.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "ugc-photo-video",
    "words": [
     "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ Read when a subject must be separated ",
-    "from its background: a green or"
+    "the client for ⏎ figures instead. Gemini never reads ",
+    "Arabic (a cropped caption excepted)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -86967,11 +87062,12 @@
   },
   {
    "id": "skills/motion-design/library/styles/flat-and-line.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "ugc-photo-video",
    "words": [
-    "start from, never a copy of a studied piece. ⏎ the buyer ",
-    "must see the real thing. [judgment]"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ start from, never a copy of a studied ",
+    "piece."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87075,12 +87171,12 @@
   },
   {
    "id": "skills/motion-design/method-routes-and-faults.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "ugc-photo-video",
    "words": [
-    "shows a fault and you must find the layer that caused it. ",
-    "Spine: ⏎ marked so. A generation request is never made ",
-    "here: no paid call."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ shows a fault and you must find the ",
+    "layer that caused it. Spine:"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87091,12 +87187,12 @@
   },
   {
    "id": "skills/motion-design/method-type.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "ugc-photo-video",
    "words": [
-    "1. **What must be read?** Cut the words until each ",
-    "remaining word ⏎ move without breaking the word: a block, ",
-    "a line, a word, never a"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ 1. **What must be read?** Cut the ",
+    "words until each remaining word"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87122,12 +87218,12 @@
   },
   {
    "id": "skills/motion-design/motion-html-templates.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "ugc-photo-video",
    "words": [
-    "(pattern 4)? Templates move type and marks; they do not ",
-    "pour, ⏎ never redraws, stretches or re-colours it, and the ",
-    "brand sheet's"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ (pattern 4)? Templates move type and ",
+    "marks; they do not pour,"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87138,12 +87234,12 @@
   },
   {
    "id": "skills/motion-design/motion-judgement.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
-    "- Ambient: slow background life at a tenth to a fifth, ",
-    "which never ⏎ One lead per moment, and no more than two or ",
-    "three things in"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ - Ambient: slow background life at a ",
+    "tenth to a fifth, which never"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87313,12 +87409,12 @@
   },
   {
    "id": "skills/motion-design/sample-patterns.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "(set in code or in post, never asked of a model); each ",
-    "motion has a cause ⏎ film must begin with image 1; use the ",
-    "rest as visual anchors, not as"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ (set in code or in post, never asked ",
+    "of a model); each motion has a cause"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87329,11 +87425,12 @@
   },
   {
    "id": "skills/motion-design/scoring-sheet.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
-    "it never says the piece is good, and the maker's scores ",
-    "are not the ⏎ is `not scored`; never guess."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ it never says the piece is good, and ",
+    "the maker's scores are not the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87407,12 +87504,12 @@
   },
   {
    "id": "skills/motion-design/tool-canvas-frameworks.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "- `outFile` must match the exporter format. Without an ",
-    "exporter set, a ⏎ // node render.cjs (vite dev server must ",
-    "be running on port 9100)"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ - `outFile` must match the exporter ",
+    "format. Without an exporter set, a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87534,12 +87631,12 @@
   },
   {
    "id": "skills/motion-design/tracking-and-repair.md",
-   "rules": 12,
+   "rules": 13,
    "kinds": "ugc-photo-video",
    "words": [
-    "Read when something must stay attached to a moving ",
-    "feature, a shaky ⏎ shot must be steadied, a thing must be ",
-    "removed from a shot, or a"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ Read when something must stay ",
+    "attached to a moving feature, a shaky"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87550,11 +87647,12 @@
   },
   {
    "id": "skills/motion-design/transition-timings.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
-    "Read when a join between two pictures must connect them, ",
-    "not hide the ⏎ the viewer must follow it."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ Read when a join between two pictures ",
+    "must connect them, not hide the"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -87596,12 +87694,12 @@
   },
   {
    "id": "skills/motion-design/two-candidates.md",
-   "rules": 4,
+   "rules": 5,
    "kinds": "ugc-photo-video",
    "words": [
-    "frames. Say which of these the verdict rests on; never ",
-    "claim to ⏎ Only when the six are level does finish decide: ",
-    "step sizes,"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ frames. Say which of these the ",
+    "verdict rests on; never claim to"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -96477,10 +96575,10 @@
   },
   {
    "id": "skills/seo-specialist/examples/rimal-change-set.md",
-   "rules": 1,
+   "rules": 2,
    "kinds": "seo-geo",
    "words": [
-    "## Do not touch"
+    "themselves; we never hold a password. ⏎ ## Do not touch"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -98240,10 +98338,12 @@
   },
   {
    "id": "skills/seo-specialist/templates/seo-change-set.md",
-   "rules": 1,
+   "rules": 3,
    "kinds": "seo-geo",
    "words": [
-    "## Do not touch"
+    "applied through a connection the client made themselves; ",
+    "we never hold a ⏎ connection the client made; we never ",
+    "hold a password."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -104492,11 +104592,11 @@
   },
   {
    "id": "skills/video-editing/SKILL.md",
-   "rules": 7,
+   "rules": 8,
    "kinds": "ugc-photo-video",
    "words": [
-    "measured check must hear or see. ⏎ given and never reports ",
-    "a check it had no means to make."
+    "measured check must hear or see. ⏎ figures instead. Gemini ",
+    "never reads Arabic (a cropped caption excepted)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -104507,12 +104607,12 @@
   },
   {
    "id": "skills/video-editing/arabic-titles.md",
-   "rules": 14,
+   "rules": 15,
    "kinds": "ugc-photo-video",
    "words": [
-    "left. Mirror a left-to-right layout; do not just translate ",
-    "text ⏎ 4. Do not clip descenders: the box height uses the ",
-    "Arabic line height from"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ left. Mirror a left-to-right layout; ",
+    "do not just translate text"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -104571,12 +104671,12 @@
   },
   {
    "id": "skills/video-editing/broll-and-archive.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
-    "Done when no cutaway shows something the words do not say. ",
-    "⏎ - Do not use the same clip twice in a piece unless it is ",
-    "a deliberate"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ Done when no cutaway shows something ",
+    "the words do not say."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -104587,12 +104687,12 @@
   },
   {
    "id": "skills/video-editing/choosing-takes.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
-    "a white balance drift. Fix these later; they do not ",
-    "outrank ⏎ energetic take wins: viewers forgive noise and ",
-    "do not forgive reading."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ a white balance drift. Fix these ",
+    "later; they do not outrank"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -104634,12 +104734,12 @@
   },
   {
    "id": "skills/video-editing/colour-scopes-and-transforms.md",
-   "rules": 9,
+   "rules": 10,
    "kinds": "ugc-photo-video",
    "words": [
-    "- Do not stack a camera's built-in picture profile and a ",
-    "second ⏎ HDR with the right tags; otherwise convert once. ",
-    "Never mix an"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ - Do not stack a camera's built-in ",
+    "picture profile and a second"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -104698,12 +104798,12 @@
   },
   {
    "id": "skills/video-editing/cutting-craft.md",
-   "rules": 8,
+   "rules": 9,
    "kinds": "ugc-photo-video",
    "words": [
-    "angle of at least 30 degrees or a size change of at least ",
-    "one step ⏎ of mood, never inside a spoken exchange. **Dip ",
-    "to black or white**"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ angle of at least 30 degrees or a ",
+    "size change of at least one step"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -104808,12 +104908,12 @@
   },
   {
    "id": "skills/video-editing/export-review.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
-    "to look and never fail the file. Thresholds are constants ",
-    "in ⏎ re-encoding with the tags set on the encoder, never ",
-    "by retagging the"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ to look and never fail the file. ",
+    "Thresholds are constants in"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -104840,12 +104940,12 @@
   },
   {
    "id": "skills/video-editing/final-check.md",
-   "rules": 10,
+   "rules": 11,
    "kinds": "ugc-photo-video",
    "words": [
-    "with evidence. An item is `not applicable` only when its ",
-    "reason ⏎ An item with no input is never `pass`. Inputs 1 ",
-    "to 14 are in"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ with evidence. An item is `not ",
+    "applicable` only when its reason"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -104856,12 +104956,12 @@
   },
   {
    "id": "skills/video-editing/inputs.md",
-   "rules": 11,
+   "rules": 12,
    "kinds": "ugc-photo-video",
    "words": [
-    "step itself, with the timecode, never in a footnote. Two ",
-    "things are checked by ⏎ - The agent never says it watched ",
-    "or heard anything. It cites the"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ step itself, with the timecode, never ",
+    "in a footnote. Two things are checked by"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -105061,12 +105161,12 @@
   },
   {
    "id": "skills/video-editing/pace-review.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
-    "Not for: judging whether a shot is good (never a score), a ",
-    "loop made to ⏎ - **Quiet run**: at least 9 quiet samples ",
-    "in a row, 0.9 s"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ Not for: judging whether a shot is ",
+    "good (never a score), a loop made to"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -105109,12 +105209,12 @@
   },
   {
    "id": "skills/video-editing/performance-failures.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
-    "`viewer-or-check`. Never write a sign as clear without a ",
-    "frame or a ⏎ - Doll stare: locked on the lens, never ",
-    "blinks. Check: frames at 1 s steps. Fix:"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ `viewer-or-check`. Never write a sign ",
+    "as clear without a frame or a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -105156,12 +105256,12 @@
   },
   {
    "id": "skills/video-editing/reframe-and-beat-cuts.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
     "We never shoot or reshoot: where this page says to, ask ",
-    "the client for ⏎ Read when one master edit must leave as ",
-    "9:16, 4:5 and 1:1, when cuts"
+    "the client for ⏎ figures instead. Gemini never reads ",
+    "Arabic (a cropped caption excepted)."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -105236,11 +105336,12 @@
   },
   {
    "id": "skills/video-editing/storytelling.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "ugc-photo-video",
    "words": [
-    "4. Qualifiers that do not change the meaning. ⏎ 5. Entire ",
-    "beats that do not move the story."
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ 4. Qualifiers that do not change the ",
+    "meaning."
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -105251,12 +105352,12 @@
   },
   {
    "id": "skills/video-editing/structure.md",
-   "rules": 5,
+   "rules": 6,
    "kinds": "ugc-photo-video",
    "words": [
-    "6. Read the words aloud, in order. Done when a blind model ",
-    "reader who never saw ⏎ - Do not open on a logo, a title ",
-    "card or a greeting. Put the logo"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ 6. Read the words aloud, in order. ",
+    "Done when a blind model reader who never saw"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -105298,12 +105399,12 @@
   },
   {
    "id": "skills/video-editing/variants-and-sound-off.md",
-   "rules": 16,
+   "rules": 17,
    "kinds": "ugc-photo-video",
    "words": [
-    "Read when editing a piece that must work with the sound ",
-    "off, or making ⏎ A viewer may have the sound off, so the ",
-    "piece must carry its message"
+    "figures instead. Gemini never reads Arabic (a cropped ",
+    "caption excepted). ⏎ Read when editing a piece that must ",
+    "work with the sound off, or making"
    ],
    "check": "review",
    "reasonKey": "guidance",

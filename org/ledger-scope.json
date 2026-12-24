@@ -1287,6 +1287,14 @@
   "5ch": "lead",
   "5ci": "lead",
   "5cj": "lead",
+  "5cl": "lead",
+  "5cn": "lead",
+  "5cm": [
+   "website",
+   "social-content",
+   "social-campaigns",
+   "ugc-photo-video"
+  ],
   "5ck": [
    "website",
    "social-content",
@@ -1298,6 +1306,10 @@
   ]
  },
  "card": {
+  "5cm": [
+   "Make no piece without its filed reason: whom it is for, what it must",
+   "change, its scenario and script, why this picture and not another."
+  ],
   "5ck": [
    "Before a picture's prompt: name the idea, the studied work it is",
    "measured by and what would be ordinary. Clean but ordinary is refused."
@@ -4179,6 +4191,8 @@
   "5cc": "one order: the lead carries it; build-match holds every client",
   "5ch": "our own app: read by its makers in docs/standards/app-look-2.md",
   "5cg": "our own app: read by its makers in docs/standards/app-look.md",
+  "5cn": "order of work; the new pool's own files carry its content",
+  "5cl": "the order of our own work: the lead carries it",
   "5cf": "our own app: a later job of its own, carried by the lead",
   "5ce": "our own example screens: the lead carries it to their maker",
   "5ci": "our own app screenshots: the lead carries it to their makers",

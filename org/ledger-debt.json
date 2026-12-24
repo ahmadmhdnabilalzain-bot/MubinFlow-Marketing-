@@ -1509,6 +1509,48 @@
   "added": "2026-12-24"
  },
  {
+  "id": "5cn",
+  "grade": "partial",
+  "unit": "w-clean-pool-cases",
+  "plan": [
+   "A report with pictures for each website case, the top rules and the",
+   "blacklist; then the website seats read only these."
+  ],
+  "files": [
+   "docs/briefs/w-clean-pool-cases.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cm",
+  "grade": "partial",
+  "unit": "w-picture-direction",
+  "plan": [
+   "The gateway refuses every paid picture and film while the audit is",
+   "open, and after it any piece without its filed reason; planted cases."
+  ],
+  "files": [
+   "docs/briefs/w-picture-direction.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
+  "id": "5cl",
+  "grade": "partial",
+  "unit": "app-new-look",
+  "plan": [
+   "The audit's proof sample passes, its fixes are on main, then the",
+   "app's look, then the website with the new screens."
+  ],
+  "files": [
+   "docs/briefs/w-picture-direction.md"
+  ],
+  "due": "2026-12-26",
+  "added": "2026-12-24"
+ },
+ {
   "id": "5ck",
   "grade": "partial",
   "unit": "w-picture-direction",

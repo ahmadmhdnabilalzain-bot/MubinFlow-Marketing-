@@ -2761,10 +2761,11 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
 - 5ce: a product is shown by its strongest real screen, one that would look well
   made to a stranger; and our own examples come from several trades, never food
   alone.
-- 5cf: the look of the MubinFlow - Marketing app is to be remade as a whole,
-  later, as its own job; until then its present look is no example for any work,
-  no other page is restyled, and the one new home page made for the website is
-  the first proposal of the new look. Website screens are retaken after it.
+- 5cf: The look of the MubinFlow - Marketing app is remade as its own job, after
+  the knowledge work and before our website; until then its present look is no
+  example for any work, no other page is restyled, and the one new home page
+  made for the website is the first proposal of the new look. Website screens
+  are retaken after it. (Replaced in part by 5cl.)
 - 5cg: the new look of the app is built and judged by that list, point by point,
   as `docs/standards/app-look.md` sets it out; a point that is left out is named
   with its reason. The new client home is the first page held to it.
@@ -2781,3 +2782,16 @@ Where rules differ, the higher wins. 1 the owner's latest word (LEDGER.md, newer
   measured by and what would make it ordinary, the prompt's writer is handed
   that and those studies, and the takes are judged beside them. Technically
   clean but ordinary is a refusal.
+- 5cl: one order of work: the audit, its fixes, the look of the apps, the
+  website with the new screens; work outside it is paused (this replaces the
+  "later" of 5cf and the order of 5bh).
+- 5cm: nothing is generated until the audit is finished (5bj waits with it).
+  After that no piece is made without its reason on file: whom it is for, what
+  it must change in them, the strategy line, scenario and script it comes from,
+  why this picture and not the others weighed. A piece whose reason would fit
+  any business of the trade is refused.
+- 5cn: a new clean pool stands beside the old one, `clean-pool/`, written fresh
+  from what was seen and from his words, one subject at a time, websites first:
+  a report for each case with its pictures, motion speeds and effects, the few
+  top rules, and the blacklist. The next subject starts when he has heard that
+  websites are done. No new reading of the old pool starts.

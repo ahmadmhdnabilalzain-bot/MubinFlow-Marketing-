@@ -7,7 +7,7 @@ another file, or generate the shot.
 
 Frames of a video: no Claude agent reads them (4ox). Where this page says
 to look at a film's frame, read the Gemini watching note and the code
-figures instead; only a cropped on-screen Arabic caption is an exception.
+figures instead. Gemini never reads Arabic (a cropped caption excepted).
 
 Use when the subject is a car or a garment or accessory. These
 two subjects punish a model's weakest habits: exact shape and fine

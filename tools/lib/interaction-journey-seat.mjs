@@ -26,7 +26,8 @@ const ANSWERS = [
   ['State what you take', () => ({ taken: IDS.map(move) })],
   ['Name the four moments', () => ({ moments: Object.fromEntries(MOMENTS
     .map((m) => [m, moment()])) })],
-  ['You did not write', () => ({ score: 95, adjustments: [] })],
+  ['You did not write this module', () => ({ score: 95, adjustments: [] })],
+  ['You did not write this plan', () => ({ score: 95, adjustments: [] })],
 ];
 
 /** The answer to a planning task, or null for any other. */

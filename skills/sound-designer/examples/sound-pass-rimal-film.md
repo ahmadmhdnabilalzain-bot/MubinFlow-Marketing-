@@ -10,8 +10,7 @@
 
 ## Voice
 
-Piece c0142, the 22-second roast ad (an ad keeps its own
-length); destination D1 speaks Arabic.
+Piece c0142, the 33-second roast reel; destination D1 speaks Arabic.
 Register from the brand sheet: formal Arabic (MSA), no Gulf line.
 
 - V1. Line L1: "من حبة خضراء إلى فنجانك" (min habba khadra' ila fenjanik;
@@ -25,13 +24,13 @@ Register from the brand sheet: formal Arabic (MSA), no Gulf line.
 - V2. Line L2: "نحمّصها صباح اليوم، وتصلك خلال خمسة أيام" (nuhammisuha
   sabah al-yawm, wa tasiluk khilal khamsat ayyam; we roast it this
   morning, and it reaches you within five days). Formal Arabic (MSA); same
-  voice, model and settings; seed 4410. Asset A-v2. Start frame 240
-  (8.00 s), end 366 (12.20 s). Transcript check: equal (the number is
+  voice, model and settings; seed 4410. Asset A-v2. Start frame 360
+  (12.00 s), end 486 (16.20 s). Transcript check: equal (the number is
   written in words in the script). Right: as V1. `arabic-editor`:
   agree, 2027-02-18.
 - V3. Line L3: "جرّب أول كيس" (jarrib awwal kis; try your first bag).
   Same voice and settings; seed 4410; previous text L2 sent. Asset
-  A-v3. Start frame 558 (18.60 s), end 612 (20.40 s). Transcript
+  A-v3. Start frame 837 (27.90 s), end 891 (29.70 s). Transcript
   check: equal. Right: as V1. `arabic-editor`: agree, 2027-02-18.
 
 The English hero cut (D2) plays muted by design with captions: Not
@@ -39,21 +38,21 @@ applicable: no English voice is made for D2.
 
 ## Effects
 
-Count of accents: 4. Smallest gap between two accents: 3.2 s.
+Count of accents: 4. Smallest gap between two accents: 3.9 s.
 
-- E1. Event: first crack in the roaster drum (shot 3). Frame 150.
+- E1. Event: first crack in the roaster drum (shot 3). Frame 300.
   Source generated, `eleven_text_to_sound_v3`, prompt "coffee beans
   cracking in a roasting drum, close, dry", 2.0 s. Layer body. Level
   -12 dB against the voice. Asset A-e1. Right: generated, paid plan.
-- E2. Event: beans poured into the cooling tray (shot 5). Frame 330.
+- E2. Event: beans poured into the cooling tray (shot 5). Frame 600.
   Source generated, v3, "green-roasted coffee beans poured into a metal
   tray, close, dry", 1.4 s. Layer transient and tail. Level -12 dB.
   Asset A-e2. Right: as E1.
-- E3. Event: cup set on its saucer (shot 9, the reveal). Frame 473.
+- E3. Event: cup set on its saucer (shot 9, the reveal). Frame 717.
   Source generated, v3, "ceramic cup set on a saucer, one contact,
-  dry", 0.8 s; the hit starts 1 frame early (frame 472). Level -10 dB.
+  dry", 0.8 s; the hit starts 1 frame early (frame 716). Level -10 dB.
   Asset A-e3. Right: as E1.
-- E4. Event: the price line appears (title T3). Frame 570. Source
+- E4. Event: the price line appears (title T3). Frame 855. Source
   engine cue `tick`, seed 7, 5 frames, `gainDb` -20. Layer transient.
   Right: made in code, no outside right.
 - B1. Bed: roastery room tone under all shots, generated "large
@@ -65,12 +64,12 @@ Count of accents: 4. Smallest gap between two accents: 3.2 s.
 
 Asset A-m1. Source licensed library, instrumental: warm acoustic guitar
 and soft hand percussion, unhurried, 96 bpm, short build then a clean
-ending, 23.5 s (no generated music). Tempo
+ending, 34.5 s (no generated music). Tempo
 measured 96.4 bpm by the edit suite's beat grid, confidence
 7.1 (a clear grid); first beat frame 4; beat frames from the exact time.
-Cuts on a beat within 2 frames: five of six (frames 98, 192, 286, 379,
-567). Cut off the beat: the reveal cut at frame 471, 2 frames before
-the beat at 473; kept because the pour ends on 470 (the editor's
+Cuts on a beat within 2 frames: five of six (frames 154, 285, 435, 567,
+848). Cut off the beat: the reveal cut at frame 715, 2 frames before
+the beat at 717; kept because the pour ends on 714 (the editor's
 reason). Start frame 0. Tail 1.2 s, fade 30 frames. Level -17 dB
 against the voice in speech, -7 dB between lines. Right: library licence
 for online commercial use (Reels, landing page), UAE, 12 months, sync and
@@ -78,7 +77,7 @@ master; not film, TV or radio. Proof: LIC-music-a-2027.
 
 ## Mix
 
-- Frame rate 30; length 22.0 s (660 frames).
+- Frame rate 30; length 33.0 s (990 frames).
 - Platform and placement: Instagram Reels vertical short (D1).
 - Target: about -14 LUFS integrated, -1 dBTP; source: no written
   specification; assumption recorded.
@@ -102,15 +101,15 @@ master; not film, TV or radio. Proof: LIC-music-a-2027.
 Reference is the store place under c0142/snd/. Names follow the creative
 file pattern.
 
-- voice: `rim_c0142_snd_voice_ar_v1.wav`; 22.0 s; peak -7.4 dBFS;
+- voice: `rim_c0142_snd_voice_ar_v1.wav`; 33.0 s; peak -7.4 dBFS;
   -15.1 LUFS; common to language versions: no.
-- music: `rim_c0142_snd_music_v1.wav`; 22.0 s; peak -8.0 dBFS; -21.6
+- music: `rim_c0142_snd_music_v1.wav`; 33.0 s; peak -8.0 dBFS; -21.6
   LUFS; common: yes.
-- effects: `rim_c0142_snd_fx_v1.wav`; 22.0 s; peak -9.1 dBFS; -30.4
+- effects: `rim_c0142_snd_fx_v1.wav`; 33.0 s; peak -9.1 dBFS; -30.4
   LUFS; common: yes.
-- bed: `rim_c0142_snd_bed_v1.wav`; 22.0 s; peak -14.2 dBFS; -38.0 LUFS;
+- bed: `rim_c0142_snd_bed_v1.wav`; 33.0 s; peak -14.2 dBFS; -38.0 LUFS;
   common: yes.
-- mixdown: `rim_c0142_snd_mix_ar_v1.wav`; 22.0 s; peak -1.3 dBFS; -14.2
+- mixdown: `rim_c0142_snd_mix_ar_v1.wav`; 33.0 s; peak -1.3 dBFS; -14.2
   LUFS; common: no.
 
 ## Open items
@@ -125,5 +124,5 @@ file pattern.
 
 | To | What they do next | By |
 |---|---|---|
-| `film-editor` | Place mixdown, keep E3 at 472 | 2027-02-17 |
+| `film-editor` | Place mixdown, keep E3 at 716 | 2027-02-17 |
 | `quality-reviewer` | Read back against notHeard | 2027-02-17 |
