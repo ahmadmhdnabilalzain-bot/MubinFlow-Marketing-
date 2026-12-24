@@ -54,3 +54,47 @@ Line numbers are those of the text as read.
 - skills/client-onboarding/frameworks/qualification-and-budget-ratios.md
   lines 65-66. Said: add CRM re-engagement to cover the lead gap. Now: the
   client works their own referrals. Why: email campaigns are not sold.
+- skills/client-onboarding/frameworks/plain-word-intake.md
+  line 100. Said: offer two plain options.
+  Now: choose, and say it in one plain line.
+  Why: the same file forbids option lists for this answer.
+- skills/client-onboarding/frameworks/setup-meta.md
+  line 177. Said: WhatsApp-only client: set up Embedded Signup.
+  Now: advise only.
+  Why: section 6 sets it up only where ads open WhatsApp.
+- skills/client-onboarding/playbooks/collect-access-assets.md
+  line 148. Said: invite in week one.
+  Now: Connect in week one.
+  Why: the client is never asked to invite anyone.
+- skills/client-onboarding/library/l4/success-plan-90.md
+  line 3. Said: kickoff is booked.
+  Now: the kick-off note is sent.
+  Why: we hold no meetings.
+- skills/client-onboarding/library/l4/success-plan-90.md
+  line 32. Said: education sessions.
+  Now: education notes.
+  Why: we hold no meetings.
+- skills/client-onboarding/library/l4/success-plan-sama-travel.md
+  line 4. Said: package: single-channel growth plus listings.
+  Now: two of the five services.
+  Why: no such package is sold.
+- skills/client-onboarding/library/l4/workshop-method.md
+  line 6. Said: run by the agent as a facilitated session.
+  Now: run by the client; the agent advises.
+  Why: we hold no meetings.
+- skills/client-onboarding/library/l4/workshop-clinic-tala.md
+  line 48. Said: patients supplied for the agent to call.
+  Now: the manager calls and sends notes.
+  Why: the agent contacts no customer.
+- skills/client-onboarding/library/l4/intake-risk-najma-jewellery.md
+  line 41. Said: propose a pilot.
+  Now: propose one service.
+  Why: no pilot package is sold.
+- skills/client-onboarding/playbooks/baseline-snapshot.md
+  line 25. Said: set 14 months before any approval.
+  Now: first change in the plan.
+  Why: contract-scope: nothing is changed before the plan is approved.
+- skills/client-onboarding/playbooks/baseline-snapshot.md
+  line 17. Said: set 14 months now.
+  Now: once the plan is approved.
+  Why: same rule.

@@ -103,7 +103,7 @@ skills/client-onboarding/frameworks/expectations-14-days.md	82	06c5001e68e6	-	0	
 skills/client-onboarding/frameworks/goal-and-ceiling.md	90	5aa01e9ccbd0	-	0	Restates a goal as number, ceiling and lead definition.
 skills/client-onboarding/frameworks/handoff-quality.md	68	acc395f95859	-	0	Tests the brief on ten points before hand-off.
 skills/client-onboarding/frameworks/media-source-per-piece.md	50	26753c18a157	-	0	Picks client's own or generated media for each piece.
-skills/client-onboarding/frameworks/plain-word-intake.md	107	9a93fe70dcfb	-	0	Asks non-marketers nine plain questions and chooses for them.
+skills/client-onboarding/frameworks/plain-word-intake.md	107	9a93fe70dcfb	fba9705c2dd7	1	Asks non-marketers nine plain questions and chooses for them.
 skills/client-onboarding/frameworks/platform-access-models.md	175	179342366055	-	0	Routes each platform access through Connect with least rights.
 skills/client-onboarding/frameworks/property-in-notes.md	59	626d6f76336d	-	0	Puts property adverts in the plan, held for permits.
 skills/client-onboarding/frameworks/qualification-and-budget-ratios.md	141	9c6a9b18b009	046c3f1a4fa3	1	Computes budget coverage and decides fit, decline or redirect.
@@ -114,7 +114,39 @@ skills/client-onboarding/frameworks/scope-and-rounds.md	187	0117426b164f	-	0	Com
 skills/client-onboarding/frameworks/setup-domain-email.md	240	43db443aea1d	-	0	Writes DNS, SPF, DKIM and DMARC records for clients.
 skills/client-onboarding/frameworks/setup-ga4-bigquery.md	99	ae44e6356e18	-	0	Decides whether and how to link GA4 to BigQuery.
 skills/client-onboarding/frameworks/setup-google.md	191	70b390098180	-	0	Gives creation order and click paths for Google assets.
-skills/client-onboarding/frameworks/setup-meta.md	181	944765cdd7eb	-	0	Gives Meta portfolio, verification and WhatsApp set-up steps.
+skills/client-onboarding/frameworks/setup-meta.md	181	944765cdd7eb	e4cf222d8dc6	1	Gives Meta portfolio, verification and WhatsApp set-up steps.
 skills/client-onboarding/frameworks/setup-other-platforms.md	158	72469bb403e6	-	0	Sets up only the other platforms the plan buys.
 skills/client-onboarding/frameworks/setup-search-console.md	107	e792f85bab66	-	0	Gives Search Console property forms, verification and checks.
 skills/client-onboarding/frameworks/stakeholder-map.md	162	6ee3cc9a80e5	-	0	Maps signer, approvers and decider from the intake.
+skills/client-onboarding/g1-index.md	48	df66b9245b4a	-	0	Points to set-up guides, tracking audit and worked examples.
+skills/client-onboarding/library/discovery/index.md	116	02896c8ee964	-	0	Runs website discovery chat one topic at a time.
+skills/client-onboarding/library/discovery/new-site.md	32	2988f93a5b24	-	0	Draws out business facts when no website exists.
+skills/client-onboarding/library/discovery/site-types.md	45	abcc242a07c8	-	0	Covers what each site type needs from discovery.
+skills/client-onboarding/library/discovery/staged-questions.md	57	a7cc97c016af	-	0	Asks the owner's staged questions and locks scope.
+skills/client-onboarding/library/discovery/upgrade.md	46	cc45b3fa4c1b	-	0	Surveys existing site and keeps the client's brand.
+skills/client-onboarding/library/l4/brand-audit.md	63	5687dcad0244	-	0	Scores brand material and checks licences before reuse.
+skills/client-onboarding/library/l4/client-due-diligence.md	80	6faa84758f1c	-	0	Checks identity, ownership, sanctions lists and reputation.
+skills/client-onboarding/library/l4/client-education.md	57	55cb38f53834	-	0	Teaches the client the path and good feedback.
+skills/client-onboarding/library/l4/competitor-baseline.md	59	07518bb15b74	-	0	Fixes dated share of search and ad baseline.
+skills/client-onboarding/library/l4/conflicts-log.md	60	9a6f7b558b86	-	0	Logs categories and resolves conflicts between rival clients.
+skills/client-onboarding/library/l4/customer-discovery-inputs.md	66	902b525ec603	-	0	Uses client-run interviews and reviews for buyer language.
+skills/client-onboarding/library/l4/data-migration.md	78	a65bb4186aa0	-	0	Cleans and loads lists only with recorded consent.
+skills/client-onboarding/library/l4/discovery-workshop.md	77	5db86374281c	-	0	Advises a client running its own discovery workshop.
+skills/client-onboarding/library/l4/government-vendor-registration.md	53	3d3f6a767160	-	0	Handles public-sector supplier registration before any work.
+skills/client-onboarding/library/l4/index.md	60	1c3012b63470	-	0	Indexes intake risk, discovery and success planning files.
+skills/client-onboarding/library/l4/intake-risk-najma-jewellery.md	73	70ca6ba5a696	c5a3d80efcb0	1	Shows a family jeweller's risk screen with conditions.
+skills/client-onboarding/library/l4/intake-risk-screen.md	71	b03f30261a00	-	0	Runs checks and decides go, hold or decline.
+skills/client-onboarding/library/l4/nda-dpa-clause-set.md	66	8deed082cf6f	-	0	Lists clauses to sign before client data moves.
+skills/client-onboarding/library/l4/package-and-kickoff-choice.md	33	699971112524	-	0	Picks services from goal and capacity, writes kick-off.
+skills/client-onboarding/library/l4/pulse-check.md	41	c9450235e52a	-	0	Asks three satisfaction questions at day 14 and 45.
+skills/client-onboarding/library/l4/sector-budget-norms.md	65	bebf3bc96dfb	-	0	Derives minimum viable spend from client's own numbers.
+skills/client-onboarding/library/l4/sector-onboarding-variants.md	63	bb112a81da52	-	0	Adds e-commerce, app, location and Ramadan intake inputs.
+skills/client-onboarding/library/l4/success-plan-90.md	69	89ef945988e4	8a081ecbb9b6	2	Builds a gated thirty-sixty-ninety day plan.
+skills/client-onboarding/library/l4/success-plan-sama-travel.md	74	95fad9ba7dbd	599aecf30203	1	Shows a tour operator's plan with first-value moments.
+skills/client-onboarding/library/l4/time-to-value.md	51	8f678503985e	-	0	Defines and times first value for each service.
+skills/client-onboarding/library/l4/workshop-clinic-tala.md	74	a11999c7e2ce	b376633a12d9	1	Shows a clinic workshop resolving a goal clash.
+skills/client-onboarding/library/l4/workshop-method.md	65	7d114d02d020	dc302b2c2a9f	1	Designs a workshop the client runs itself.
+skills/client-onboarding/playbooks/baseline-snapshot.md	154	2b588433c72a	f49188ebb927	2	Records starting numbers before anything changes.
+skills/client-onboarding/playbooks/blocked-account-recovery.md	134	5d05ebaabe1d	-	0	Recovers disabled ad accounts without taking over ownership.
+skills/client-onboarding/playbooks/collect-access-assets.md	150	6d02a3a1640a	caa692152763	1	Collects access through Connect and takes reply-sheet answers.
+skills/client-onboarding/playbooks/contract-scope-handoff.md	116	af5d32e3b6b3	-	0	Checks terms, scope and approval before work starts.
