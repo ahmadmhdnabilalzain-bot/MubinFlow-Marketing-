@@ -6,33 +6,33 @@ measured.
 
 ## What was upgraded (from git)
 
-62 commits touched the pool's map, scope, cards or door in the last day:
-- Settle three community answers; mend a stale line of the pool's map
-- Refresh generated files [skip ci]
-- Record 5bj; briefs for the website studies and the third product [skip ci]
-- Record 5bh and 5bi: order of work, Projects as third product
-- Ledger 5bg: the pool is audited line by line; units and brief
-- Brief: batch record; four rulings
-- Review of the three video sources unit: wire the guides, fix faults
-- Rule cards: the rulings of the settled answers, carded whole
-- Map the pack gate registry; refresh the rule lines sweep
-- Cards: said once
-- Card 4ry whole again
-- Refuse the badge shapes that draw a thing
+120 commits touched the pool's map, scope, cards or door in the last day:
+- Refresh generated files
+- Join the Muse Video 2 guide and the title kit
+- Refresh generated files; one card per rule
+- Refresh generated files; handover
+- Two rule cards keep every clause in short lines
+- Mend two links of the packs; a worker refreshes the row of what it edits
+- Record the edited files as ingested; refresh generated files
+- Handover rewritten whole; join the night's reviews
+- Mend the red list: cards, product screens, limits, types, stand-ins
+- Ledger entries: rows for the rules a later entry replaced
+- Briefs for the rest of the language work; refresh generated files
+- Remove freelancer capacity: we hire nobody
 
-Ingest journal: 411 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
+Ingest journal: 441 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 2026-12-24.
 
 ## What it includes
 
-3597 sources, 19144 KB.
+3599 sources, 19150 KB.
 
 | segment | sources | size |
 | --- | --- | --- |
 | rules | 29 | 235 KB |
-| craft | 919 | 6113 KB |
+| craft | 918 | 6112 KB |
 | taste | 141 | 393 KB |
-| studies | 2266 | 11075 KB |
+| studies | 2269 | 11081 KB |
 | review-bar | 208 | 1102 KB |
 | order-steps | 34 | 227 KB |
 
@@ -45,8 +45,8 @@ Ingest journal: 411 ingests on 2026-12-20, 2026-12-21, 2026-12-22, 2026-12-23,
 
 ## Common knowledge copied into it
 
-1796 sources (10650 KB) are common to every service and copied into this one;
-1471 (6934 KB) are shared with some services; 330 (1585 KB) are this service's
+1794 sources (10644 KB) are common to every service and copied into this one;
+1475 (6945 KB) are shared with some services; 330 (1585 KB) are this service's
 own.
 - skills/measurement/sources.md (124 KB)
 - docs/standards/judge-standards.md (121 KB)
@@ -59,18 +59,18 @@ own.
 The door: every call of the service carries 44 rule and order-step files
 whole, then the map of the six segments, as one stable prefix before the cache
 boundary. Maker, reviewer, judge and chat seats carry the same prefix.
-Rule cards: 212 cards of 133 owner rules (20270 characters) bind this service;
+Rule cards: 212 cards of 133 owner rules (20253 characters) bind this service;
 the doors carry the cards.
 Retrieval: the passages that match the task ride in the message, after the
 cached prefix; a seat with a shell may open a segment or read a source.
 
 | step | size | tokens (about) |
 | --- | --- | --- |
-| make | 340 KB | 86957 |
-| review | 253 KB | 64735 |
-| plan | 212 KB | 54329 |
-| study | 504 KB | 129016 |
-| all | 208 KB | 53203 |
+| make | 339 KB | 86861 |
+| review | 253 KB | 64676 |
+| plan | 212 KB | 54270 |
+| study | 504 KB | 129073 |
+| all | 208 KB | 53144 |
 
 - make opens: rules, craft, taste
 - review opens: rules, review-bar, taste
@@ -101,7 +101,7 @@ Left out of the pool on purpose:
 
 | part | characters | tokens (about) |
 | --- | --- | --- |
-| stable door prefix (cached) | 382662 | 95666 |
+| stable door prefix (cached) | 382409 | 95602 |
 | pack list after it | 462 | 116 |
 
 By size, 93.3 per cent of a call is the stable prefix, which a warm call reads

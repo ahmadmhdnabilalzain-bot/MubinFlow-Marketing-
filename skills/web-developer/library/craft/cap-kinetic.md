@@ -2,12 +2,12 @@
 
 Verified: 2026-12-14
 
-Read this when a site needs moving type or a page-to-page morph. The
-working code is the starter `skills/web-developer/templates/kinetic-starter/`
-(its README says how to adapt it). Work in a workspace made with
-`site_workspace`, check with `site_check` at all eight widths, and make
-every image with `media_make`. No GSAP: Motion and the browser
-do all of it.
+Read this when a site needs moving type or a page-to-page morph. The working
+code is the starter `skills/web-developer/templates/kinetic-starter/` (its
+README says how to adapt it). Work in a workspace made with `site_workspace`,
+check with `site_check` at every width of the list (320, 390, 768, 1024, 1440,
+1920 px and a phone held sideways), and make every image with `media_make`. No
+GSAP: Motion and the browser do all of it.
 
 ## Technique
 

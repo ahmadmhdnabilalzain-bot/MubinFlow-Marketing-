@@ -59,11 +59,13 @@ Promise<Ctx | Refused> {
 }
 
 /** Whether a moving clip has too few frames of its own for the film's
- * rate (29.97 passes for 30). A planned freeze or a still is no case. */
+ * rate. Only the broadcast pairs pass (29.97 for 30, 23.976 for 24):
+ * anything wider repeats a frame often enough to be seen. A planned
+ * freeze or a still is no case. */
 function repeats(t: Timeline, c: Clip, v: { fps: number; frames: number }) {
   const speed = Math.min(c.speed, c.ramp?.to ?? c.speed) / 100;
   return c.hold === undefined && v.frames > 1
-    && v.fps * speed < t.canvas.fps * 0.95;
+    && v.fps * speed < t.canvas.fps * 0.995;
 }
 
 /** Ranges against what the files hold; the checks a schema cannot. */

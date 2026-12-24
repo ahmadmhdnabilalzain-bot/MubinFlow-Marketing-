@@ -55,10 +55,13 @@ export function planCuts({ shots, beats, within = BEAT.within }) {
     const asked = r3(start + s.seconds);
     if (i === shots.length - 1) return { id: s.id, seconds: s.seconds,
       from: asked, to: asked, moved: 0, on: 'end', action: 'none' };
+    // the next shot was started from the frame at the planned cut: a
+    // later cut would play that motion twice
+    const chained = shots[i + 1]?.start === 'last-frame';
     // earlier by trimming (never a spoken word), later into the handle
     const ok = (b) => b - start >= BEAT.minShot && (b <= asked
       ? asked - b <= within && !(s.spoken && b < asked)
-      : b - asked <= (s.handle ?? 0));
+      : b - asked <= (chained ? 0 : s.handle ?? 0));
     const beat = nearest(beats, asked, ok);
     const to = beat === undefined ? asked : frame(beat);
     const moved = r3(to - asked);

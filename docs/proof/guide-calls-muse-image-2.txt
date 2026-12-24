@@ -1,0 +1,109 @@
+== call: draft, 27681 characters
+craft pages: skills/generation-specialist/frameworks/picture-prompt-anatomy.md
+  skills/generation-specialist/playbooks/picture-prompt.md
+  skills/generation-specialist/frameworks/picture-lessons.md
+  docs/benchmarks/makers/picture-muse-image-2.md
+  docs/benchmarks/makers/picture-muse-image-2-road.md
+  skills/media-generation/still-requests.md
+  docs/standards/ui-bans-2.md
+whole docs/benchmarks/makers/picture-muse-image-2.md: yes
+whole docs/benchmarks/makers/picture-muse-image-2-road.md: yes
+== call: review, 24564 characters
+craft pages: docs/benchmarks/makers/picture-muse-image-2.md
+  docs/benchmarks/makers/picture-muse-image-2-road.md
+  skills/media-generation/judging.md
+  docs/standards/ui-bans-2.md
+  skills/taste/slop-picture-film.md
+  skills/generation-specialist/frameworks/fault-causes-pictures.md
+whole docs/benchmarks/makers/picture-muse-image-2.md: yes
+whole docs/benchmarks/makers/picture-muse-image-2-road.md: yes
+== call: adjust, 27783 characters
+craft pages: skills/generation-specialist/frameworks/picture-prompt-anatomy.md
+  skills/generation-specialist/playbooks/picture-prompt.md
+  skills/generation-specialist/frameworks/picture-lessons.md
+  docs/benchmarks/makers/picture-muse-image-2.md
+  docs/benchmarks/makers/picture-muse-image-2-road.md
+  skills/media-generation/still-requests.md
+  docs/standards/ui-bans-2.md
+whole docs/benchmarks/makers/picture-muse-image-2.md: yes
+whole docs/benchmarks/makers/picture-muse-image-2-road.md: yes
+== start of the guide as the writer receives it
+# Muse Image 2 (Meta): how to write
+
+Meta's image skill, guide and recipes, read 2026-12-24, in our words.
+Fields: [picture-muse-image-2-road.md](picture-muse-image-2-road.md).
+
+## The owner's word first
+
+Where the maker differs or is silent, these lines hold.
+
+- Owner: 5bd: letters are code. Do not ask Muse for words in a piece we
+  make: leave a clean zone and lay the words on, though the maker renders
+  lettering.
+- Owner: 5ay: no 4k for a screen piece; 4k only where print needs it.
+- Owner: 5be: a logo symbol is made from a written idea with no letters,
+  then made a clean vector master.
+- Owner: dress: no generated person wears the Emirati national dress or
+  is shown as Emirati.
+- Owner: 4cq: a real person or a client's product is shown from their own
+  photograph; generate the scene around it.
+
+## Writing
+
+- Official: describe subject, setting, style and framing; put every word
+  
+== the same job as an edit
+== call: draft, 19947 characters
+craft pages: skills/media-generation/still-requests.md
+  docs/benchmarks/makers/picture-muse-image-2.md
+  docs/benchmarks/makers/picture-muse-image-2-road.md
+  skills/media-generation/photographed-people.md
+  skills/graphic-designer/playbooks/ai-images.md
+whole docs/benchmarks/makers/picture-muse-image-2.md: yes
+whole docs/benchmarks/makers/picture-muse-image-2-road.md: yes
+== call: review, 24564 characters
+craft pages: docs/benchmarks/makers/picture-muse-image-2.md
+  docs/benchmarks/makers/picture-muse-image-2-road.md
+  skills/media-generation/judging.md
+  docs/standards/ui-bans-2.md
+  skills/taste/slop-picture-film.md
+  skills/generation-specialist/frameworks/fault-causes-pictures.md
+whole docs/benchmarks/makers/picture-muse-image-2.md: yes
+whole docs/benchmarks/makers/picture-muse-image-2-road.md: yes
+== call: adjust, 20049 characters
+craft pages: skills/media-generation/still-requests.md
+  docs/benchmarks/makers/picture-muse-image-2.md
+  docs/benchmarks/makers/picture-muse-image-2-road.md
+  skills/media-generation/photographed-people.md
+  skills/graphic-designer/playbooks/ai-images.md
+whole docs/benchmarks/makers/picture-muse-image-2.md: yes
+whole docs/benchmarks/makers/picture-muse-image-2-road.md: yes
+== start of the guide as the writer receives it
+# Muse Image 2 (Meta): how to write
+
+Meta's image skill, guide and recipes, read 2026-12-24, in our words.
+Fields: [picture-muse-image-2-road.md](picture-muse-image-2-road.md).
+
+## The owner's word first
+
+Where the maker differs or is silent, these lines hold.
+
+- Owner: 5bd: letters are code. Do not ask Muse for words in a piece we
+  make: leave a clean zone and lay the words on, though the maker renders
+  lettering.
+- Owner: 5ay: no 4k for a screen piece; 4k only where print needs it.
+- Owner: 5be: a logo symbol is made from a written idea with no letters,
+  then made a clean vector master.
+- Owner: dress: no generated person wears the Emirati national dress or
+  is shown as Emirati.
+- Owner: 4cq: a real person or a client's product is shown from their own
+  photograph; generate the scene around it.
+
+## Writing
+
+- Official: describe subject, setting, style and framing; put every word
+  
+== builder prompt: A product photograph for a feed advertisement. Soft window light from the left. A plain tin, centred in the lower half. It stands on a pale stone counter in a small bakery.
+== builder fields {"aspect_ratio":"4:5"}
+== fal plan {"endpoint":"meta/muse-image-2","model":"muse_image_2","fn":"generate","body":{"prompt":"A baker in a white apron","aspect_ratio":"4:5"},"cost":10000,"uploads":[]}
+== fal plan {"endpoint":"meta/muse-image-2/edit","model":"muse_image_2","fn":"edit","body":{"prompt":"A baker in a white apron","aspect_ratio":"4:5","image_urls":["https://example.com/a.png"]},"cost":10000,"uploads":[]}

@@ -169,13 +169,6 @@ Q: What licence does Langfuse use?
 Key: MIT except its ee folders; self-host by Docker Compose or Helm. File:
 library/g12/ai-run-observability.md.
 
-### QG29 [core]
-Q: By what day must Wage Protection System salaries be due and what share on
-time?
-Key: Previous month's salaries are due on the first day of each Gregorian
-month and at least 85 per cent of wages due must be paid on time. File:
-library/g12/uae-hr-admin.md.
-
 ### QG30 [selection]
 Q: A vendor offers to put one of its people on a client order. Accept?
 Key: No. A vendor supplies a tool or a service; no person works on an order

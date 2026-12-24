@@ -85,6 +85,11 @@ export function withApproval(order, step, at) {
     { ...trailOf(step, SIGNER, at, mark), via: 'review' }] };
 }
 
+/** How a film is read from its frames. */
+const MOVING = 'The frames named by their times are one film, in order. '
+  + 'Refuse a thing that jumps, changes shape, appears or vanishes between '
+  + 'them, or moves in a way no real thing would.';
+
 const taskOf = (order, step, version) => [
   `Judge the ${step} files sent, made for this client's website, against`,
   'the signed concept below and the creative bar.',
@@ -108,12 +113,14 @@ export async function reviewOf(order, step, made, file, ctx) {
     return { out, text: had, version };
   }
   const files = seenFiles(made.files);
+  const moving = files.some((f) => /-at-[\d.]+s\.jpg$/.test(f.name))
+    ? `\n\n${MOVING}` : '';
   const r = await withUsage({ actions: ACTIONS,
     job: ctx.jobNumber, step: `${step}-review`,
     role: SIGNER, service: 'website', root: ctx.deps.jobsRoot,
     spend: order.spend }, () => ctx.deps.ask({ model: MODEL,
     system: systemText(SIGNER, []),
-    task: taskOf(order, step, version), files, step: 'review' }));
+    task: taskOf(order, step, version) + moving, files, step: 'review' }));
   // the version is what was sent, written by us: a paid review is never
   // asked again because the answer left the line out
   const text = `${reviewFile({ text: r.text, inputTokens: r.units?.tokensIn,

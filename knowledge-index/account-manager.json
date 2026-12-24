@@ -1582,7 +1582,7 @@
   ]},
   {"file":
    "recommend-after-assessment.md",
-   "hash":"8dbc91119e",
+   "hash":"5cc35b85cd",
    "tags":[
    "client","tiers","assessments","price","done","holds","line","never"
   ],"sections":[
@@ -1729,9 +1729,9 @@
   ]},
   {"file":
    "agency-recommendation.md",
-   "hash":"0c223e5877",
+   "hash":"82b9dad283",
    "tags":[
-   "client","line","tiers","choice","name","reads","saying","signed"
+   "client","line","tiers","choice","name","price","reads","saying"
   ],"sections":[
    [1,1,"Template: agency-recommendation"]
   ]},

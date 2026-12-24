@@ -2,6 +2,7 @@
 // record the job keeps of an order, and the doors it needs of the rest
 // of the product. The real doors are made over the flow's own
 // functions (the maker, the senior approvals, the zip); tests stand in.
+import type { CaptionRules } from "./social-caption-gate";
 import type { Words } from "./social-order-lines";
 import type { Best, Mix } from "./social-calendar";
 import type { Making } from "./social-window";
@@ -235,6 +236,9 @@ export interface SocialOrderPorts {
   checkScript?(client: string, order: string, p: SocialPiece,
     text: string): Promise<{ ok: true; script: Words }
     | { ok: false; reasons: string[] }>;
+  /** What a caption is checked against before the seat reads it. */
+  captionRules?(client: string, order: string):
+  Promise<CaptionRules | undefined>;
   /** The senior seat's decision on a piece before the client sees it. */
   senior(client: string, order: string, p: SocialPiece):
   Promise<SeniorAnswer>;

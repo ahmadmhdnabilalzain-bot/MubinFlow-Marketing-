@@ -2,11 +2,6 @@
 
 Part 4 of 9.
 
-## Standing releases
-
-A standing release with no base document is created only by the named person's
-own grant, never by the plan screen.
-
 #### `released-content-calendar`
 Released content calendar.
 Agent: social-media-manager. In product: yes.
@@ -284,3 +279,9 @@ Performed by: the client.
 Gesture: confirm.
 Confirm the brief the agents drafted.
 Documents: client-brief.
+
+#### `recommendation`
+Performed by: the client.
+Gesture: choose.
+Choose a package; it approves the plan behind it.
+Documents: agency-recommendation.

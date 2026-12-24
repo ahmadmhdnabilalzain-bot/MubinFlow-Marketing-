@@ -33,9 +33,10 @@ failure modes.
 6. **Plan the thumb zone.** Primary action in the lower half of a
    phone screen, as a fixed bar only if it never covers the form or
    the consent banner. [judgment]
-7. **Look at eight widths.** Render and look at 320 to 1920 px in
-   both languages ([eight widths](../playbooks/eight-widths.md));
-   add 200% text and landscape on a phone.
+7. **Look at every width of the list (320, 390, 768, 1024, 1440, 1920 px and a
+   phone held sideways).** Render and look at 320 to 1920 px in both languages
+   ([every width of the list](../playbooks/eight-widths.md)); add 200% text and
+   landscape on a phone.
 8. **Keep one navigation.** Same items, same order, same labels at
    every breakpoint; only the form changes (bar to menu button).
    A site that reorders or renames items between widths loses

@@ -202,33 +202,33 @@
   ]},
   {"file":
    "trend-watch-rimal.md",
-   "hash":"5755e5b58a",
+   "hash":"b0ab294e03",
    "tags":[
    "accounts","posts","read","gift","seen","arabic","days","slots"
   ],"sections":[
    [1,1,"Weekly trend watch (trend-watch)"],
    [15,2,"Window"],
    [37,2,"Rising"],
-   [91,2,"Passed"],
-   [103,2,"Slots"],
-   [117,2,"Moments"],
-   [130,2,"Open items"],
-   [137,2,"Hand-off"]
+   [92,2,"Passed"],
+   [104,2,"Slots"],
+   [118,2,"Moments"],
+   [131,2,"Open items"],
+   [138,2,"Hand-off"]
   ]},
   {"file":
    "trend-watch-sahaab.md",
-   "hash":"a2c7d2ce42",
+   "hash":"28b370160f",
    "tags":[
-   "read","slot","ramadan","none","posts","rising","arabic","days"
+   "read","slot","posts","ramadan","none","rising","arabic","days"
   ],"sections":[
    [1,1,"Weekly trend watch (trend-watch)"],
    [15,2,"Window"],
    [34,2,"Rising"],
-   [70,2,"Passed"],
-   [83,2,"Slots"],
-   [95,2,"Moments"],
-   [114,2,"Open items"],
-   [121,2,"Hand-off"]
+   [71,2,"Passed"],
+   [84,2,"Slots"],
+   [96,2,"Moments"],
+   [115,2,"Open items"],
+   [122,2,"Hand-off"]
   ]}
  ]},
  {"dir":"frameworks","files":[
@@ -1255,9 +1255,9 @@
  {"dir":"templates","files":[
   {"file":
    "trend-watch.md",
-   "hash":"583d8b5315",
+   "hash":"fcd429086f",
    "tags":[
-   "yyyy-mm-dd","read","call","hour","ride","slots","thing","client"
+   "yyyy-mm-dd","read","call","hour","ride","rising","slots","thing"
   ],"sections":[
    [1,1,"Template: trend-watch"]
   ]}

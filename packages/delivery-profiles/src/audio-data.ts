@@ -9,7 +9,7 @@ const KB200 = 200 * 1024;
 const ENCODE = {
   tool: "ffmpeg" as const,
   audio: ["-c:a", "libmp3lame", "-b:a", "256k", "-ar", "44100",
-    "-ac", "2", "-af", "loudnorm=I=-16:TP=-1:LRA=7"],
+    "-ac", "2", "-af", "loudnorm=I=-16:TP=-2:LRA=7"],
   container: ["mp3"],
   notes: ["WAV and OGG are also taken; MP3 at 256 kbps sits inside "
     + "the 192 to 320 kbps range."],

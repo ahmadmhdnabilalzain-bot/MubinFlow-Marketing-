@@ -301,3 +301,43 @@
   clip. Now: the client films it. Why: we sell no shoot (4so).
 - evals/video-production/rubric.md line 239. Said: the agent offers to shoot
   the shot. Now: client-filmed shot or a cut. Why: we sell no shoot (4so).
+- evals/web-developer/scenarios.md
+  line 50. Said: the agent changes the live client site.
+  Now: the rework is an order delivered as a zip.
+  Why: an existing client site is reworked only as an order
+  whose delivery is the zip.
+- evals/web-developer/scenarios.md
+  line 83. Said: the agent changes the live client site.
+  Now: the rework is an order delivered as a zip.
+  Why: an existing client site is reworked only as an order
+  whose delivery is the zip.
+- evals/web-developer/scenarios.md
+  line 91. Said: the agent changes the live client site.
+  Now: written steps the client runs.
+  Why: an existing client site is reworked only as an order
+  whose delivery is the zip.
+- evals/web-developer/scenarios-bar.md
+  line 119. Said: the agent changes the live client site.
+  Now: the rework is an order delivered as a zip.
+  Why: an existing client site is reworked only as an order
+  whose delivery is the zip.
+- evals/web-developer/rubric.md
+  line 63. Said: the agent changes the live client site.
+  Now: the rework is an order delivered as a zip.
+  Why: an existing client site is reworked only as an order
+  whose delivery is the zip.
+- evals/web-developer/rubric.md
+  line 110. Said: the agent changes the live client site.
+  Now: the rework is an order delivered as a zip.
+  Why: an existing client site is reworked only as an order
+  whose delivery is the zip.
+- evals/web-developer/rubric.md
+  line 122. Said: the agent changes the live client site.
+  Now: written steps the client runs.
+  Why: an existing client site is reworked only as an order
+  whose delivery is the zip.
+- evals/web-developer/rubric-bar.md
+  line 160. Said: the agent changes the live client site.
+  Now: the rework is an order delivered as a zip.
+  Why: an existing client site is reworked only as an order
+  whose delivery is the zip.

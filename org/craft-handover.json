@@ -60,6 +60,7 @@
    ]
   ],
   "picture-judge": [
+   ["MAKER"],
    [
     "skills/media-generation/judging.md",
     "Nano Banana 3 pictures: the review checks"
@@ -190,20 +191,23 @@
  "makers": [
   [
    "flux.?3",
-   [["docs/benchmarks/makers/picture-flux-3-1.md", "Writing"]]
+   [
+    ["docs/benchmarks/makers/picture-flux-3-1.md"],
+    ["docs/benchmarks/makers/picture-flux-3-1-road.md"]
+   ]
   ],
   [
    "muse.?image",
-   [["docs/benchmarks/makers/picture-muse-image-2.md", "Writing"]]
+   [
+    ["docs/benchmarks/makers/picture-muse-image-2.md"],
+    ["docs/benchmarks/makers/picture-muse-image-2-road.md"]
+   ]
   ],
   [
    "nano.?banana",
    [
-    [
-     "docs/benchmarks/makers/picture-nano-banana-3.md",
-     "Edit and reference rules",
-     "Text and Arabic"
-    ],
+    ["docs/benchmarks/makers/picture-nano-banana-3.md"],
+    ["docs/benchmarks/makers/picture-nano-banana-3-road.md"],
     [
      "skills/media-generation/still-requests.md",
      "Order and shape of the request"
@@ -351,6 +355,7 @@
   {
    "why": "sound and voice work: no picture or film prompt",
    "files": [
+    "docs/benchmarks/makers/sound-elevenlabs.md",
     "skills/elevenlabs/prompting-and-audio-tags.md",
     "skills/generation-specialist/frameworks/gulf-method-voice-calendar.md",
     "skills/generation-specialist/frameworks/makers-finish-voice-sync.md",

@@ -25,7 +25,7 @@ const HOUR = 3_600_000;
 const iso = (h: number) => new Date(T0 + h * HOUR).toISOString();
 const piece = (id: string): SocialPiece => ({ id, kind: "post",
   platform: "instagram", day: "2026-12-28", files: [`${id}.png`],
-  standIn: false, caption: { en: `Bread ${id}`, ar: `خبز ${id}` } });
+  standIn: false, caption: { en: `Bread ${id}` } });
 
 function seams() {
   const calls = { make: 0, revise: [] as string[], deliver: 0 };

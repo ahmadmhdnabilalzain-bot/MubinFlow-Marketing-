@@ -84,7 +84,7 @@ skills/web-blocks/ui.md	214	8b13d7346f91	-	1	Offers small accessible form contro
 skills/web-blocks/utility.md	27	b2763e551db2	-	0	Adds progress bar, share, shortcuts or one exit prompt.
 skills/web-blocks/enums.md	451	04166e066583	-	1	Gives each block's prop types, defaults and allowed slugs.
 skills/web-blocks/placeable.md	501	b59f68441a72	-	1	Tells the builder how to place blocks and pass gates.
-skills/web-developer/SKILL.md	241	34e64021c2d7	49a9e141092e	3	Routes every site job and bars work failing never list.
+skills/web-developer/SKILL.md	241	34e64021c2d7	3f86d3c2de08	3	Routes every site job and bars work failing never list.
 skills/web-developer/checklists/anti-patterns-2.md	4	5cfd7f042057	-	0	Points to the moved second half of never list.
 skills/web-developer/checklists/anti-patterns.md	4	1a221dc46c58	-	0	Points to the moved first half of never list.
 skills/web-developer/checklists/assessment-checks.md	35	c0d4ee140ed9	-	0	Gates an outside-in site assessment before signing.

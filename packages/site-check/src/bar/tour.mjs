@@ -1,4 +1,6 @@
 // The scroll tour: screenshots, overflow, covered controls, text.
+import { sideways }
+  from '../../../contract/src/site-overflow.mjs';
 import {
   flatGrid, maxEmptyRect, emptyFraction, nextStop, mergeText, maskRects,
   FLAT_TOL,
@@ -50,10 +52,8 @@ function keepShot(png, width, y, onShot) {
 }
 
 async function observe(page, helper, idx, y, shot, covered, vp, onShot) {
-  const o = await page.evaluate(() => ({
-    sw: document.documentElement.scrollWidth, iw: innerWidth,
-    y: Math.round(scrollY),
-  }));
+  const across = await page.evaluate(sideways, vp.width);
+  const at = await page.evaluate(() => Math.round(scrollY));
   const found = await inPage(page, coverCheck, CTRL_HELPERS, CTRL_SEL);
   for (const c of found) {
     const prev = covered.get(c.k) || { seen: 0, hidden: 0, ...c };
@@ -61,7 +61,8 @@ async function observe(page, helper, idx, y, shot, covered, vp, onShot) {
     if (!c.ok) prev.hidden += 1;
     covered.set(c.k, { ...prev, by: c.by });
   }
-  const step = { n: idx, y: o.y, overflow: o.sw > o.iw, sw: o.sw, iw: o.iw };
+  const step = { n: idx, y: at, overflow: across.over, sw: across.width,
+    iw: vp.width };
   if (shot) {
     const png = await page.screenshot();
     keepShot(png, vp.width, step.y, onShot);
