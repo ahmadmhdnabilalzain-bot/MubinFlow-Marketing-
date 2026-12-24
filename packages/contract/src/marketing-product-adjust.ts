@@ -117,6 +117,13 @@ export const MarketingJobRequestRouting = z.strictObject({
   reason: z.enum(["second-adjustment", "not-a-revision"]),
   state: z.enum(MARKETING_REQUEST_ROUTING_STATES),
   askedAt: Timestamp,
+  /** What a record from the quoting days held, kept as it was. */
+  was: z.strictObject({
+    state: z.enum(["awaiting-quote", "quoted", "paid", "used"]),
+    priceFils: z.number().int().min(1).optional(),
+    order: text(1, 100).optional(), paidAt: Timestamp.optional(),
+    round: z.number().int().min(1).optional(),
+  }).optional(),
 });
 export type MarketingJobRequestRouting =
   z.infer<typeof MarketingJobRequestRouting>;
