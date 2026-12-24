@@ -320,6 +320,10 @@ export const RULES = [
     + 'the package\'s test keeps them equal to the gated store'),
   S('tools/live/web-sections/kit.mjs',
     'made-up pages of the section tests and the live proof'),
+  M(['packages/host-prod/src/logo-sheet.ts',
+    'packages/worker-service/src/social-caption-gate.ts',
+    'tools/lib/lettering-change.mjs', 'tools/lib/scope-languages.mjs'],
+  'words, signs and letters read from the client or a face; never shown'),
 ];
 
 

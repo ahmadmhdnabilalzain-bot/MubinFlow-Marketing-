@@ -92,6 +92,7 @@ test('blind: letters only, the same sheets of every walk, then every '
   // one blind call for each reference, never more than 20 pictures
   const ranks = asked.slice(0, -1);
   const check = asked.at(-1);
+  assert.ok(asked.length > 1);
   assert.equal(ranks.length, STUDIES.length);
   assert.ok(asked.every((q) => q.files.length <= 20));
   const [rank] = ranks;

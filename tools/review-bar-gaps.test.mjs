@@ -14,6 +14,7 @@ import { barHttp, withOrderFile, withSectorBar }
 import { gatedCommand, withUsage } from './lib/usage.mjs';
 import { EventEmitter } from 'node:events';
 import { claudeAsk } from './lib/claude-ask.mjs';
+import { barJudged } from './lib/make-host.mjs';
 import { useSpawn } from './lib/claude-spawn.mjs';
 
 const root = fs.mkdtempSync(path.join(os.tmpdir(), 'bar-gaps-'));
@@ -90,9 +91,10 @@ test('an agent sign-off is judging and its no is recorded', async () => {
 });
 
 test('the runner hands a sign-off to the gateway as a review', () => {
-  const src = fs.readFileSync(new URL('./lib/make-host.mjs',
-    import.meta.url), 'utf8');
-  assert.match(src, /barJudge: \['sign-off', 'review'\]\.includes/);
+  for (const kind of ['sign-off', 'review']) {
+    assert.equal(barJudged({ kind }), true, kind);
+  }
+  assert.equal(barJudged({ kind: 'make' }), false);
 });
 
 test('the expected tokens and the estimate count the block', async () => {
