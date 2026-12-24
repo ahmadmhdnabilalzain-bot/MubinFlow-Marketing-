@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { runScriptTests } from './lib/script-test.mjs';
 
+import { seatSpends } from "./lib/money-seats.mjs";
 const PACK = "skills/crm-email-specialist";
 const LIB = `${PACK}/library/g6`;
 const read = (p) => readFileSync(p, "utf8");
@@ -51,7 +52,9 @@ test("2 what was run is said; paid tools are not bought", () => {
   assert.match(read(`${LIB}/whatsapp-template-api.md`), /Not run/);
   for (const f of ["hubspot-reference", "zoho-reference",
     "integrations"]) {
-    assert.match(read(`${LIB}/${f}.md`), /need(s)?\s+the\s+managing-director/);
+    const page = read(`${LIB}/${f}.md`);
+    assert.match(page, /need(s)?\s+the\s+owner/);
+    assert.deepEqual(seatSpends(page), []);
   }
 });
 

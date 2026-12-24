@@ -121,16 +121,15 @@ clients may require it from the agency earlier, so ask each buyer.
 
 ## Worked example (the agency's January)
 
-On 2 January 2027 the agent lists: the VAT return for the quarter
-ended 31 December, due 28 January (only once registered); the licence renewal
-falling on 15 March (reminders at 60, 30 and 10 days: 14 January, 13 February, 5
-March); the project
-tool's renewal on 1 April with notice by 1 March; corporate tax for
-FY2026 due 30 September. It sends the accountant the VAT input list on
-14 January, ten working days before the due date [judgment], marks the
-return "inputs received" on the 18th, and stores the filing receipt
-when the accountant files on 22 January. The payment is the Managing
-Director's to settle. Nothing is filed by the agent.
+On 2 January 2027 the agent lists: the VAT return for the quarter ended 31
+December, due 28 January (only once registered); the licence renewal falling
+on 15 March (reminders at 60, 30 and 10 days: 14 January, 13 February, 5
+March); the project tool's renewal on 1 April with notice by 1 March;
+corporate tax for FY2026 due 30 September. It sends the accountant the VAT
+input list on 14 January, ten working days before the due date [judgment],
+marks the return "inputs received" on the 18th, and stores the filing receipt
+when the accountant files on 22 January. The payment is the owner's to
+release. Nothing is filed by the agent.
 
 ## Failure modes
 

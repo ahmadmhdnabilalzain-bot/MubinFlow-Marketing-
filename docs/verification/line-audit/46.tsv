@@ -99,7 +99,7 @@ skills/web-developer/library/w3/food-and-hospitality-3d.md	172	e0899648e510	-	0	
 skills/web-developer/library/w1/3d-camera-and-picking.md	172	01ac8c73e559	8050cab5aa40	1	Picks camera owner, scroll rail and fast part picking
 skills/web-developer/library/w1/3d-compression-2026.md	188	86957d9457af	-	0	Chooses meshopt, Draco and texture modes for viewers
 skills/web-developer/library/w1/3d-configurator-site.md	154	c21913556d17	f7b5a74daa67	2	Takes a vehicle configurator from option data to launch
-skills/web-developer/library/w1/3d-engine-choice.md	194	406aa1b7d0e2	-	0	Picks the 3D engine by who maintains the scene
+skills/web-developer/library/w1/3d-engine-choice.md	194	406aa1b7d0e2	acaab26b0cab	0	Picks the 3D engine by who maintains the scene
 skills/web-developer/library/w1/3d-gltf-pipeline.md	229	e5c9323b6389	-	0	Turns Blender models into compressed measured web files
 skills/web-developer/library/w1/3d-menu-site.md	146	80fd80b8d151	5f09dc67ad9f	1	Builds a turning dish menu over an HTML list
 skills/web-developer/library/w1/3d-post-and-budgets.md	211	a565aebdf848	31d8fcb824c9	1	Adds effects one at a time under measured budgets
@@ -119,7 +119,7 @@ skills/web-developer/library/w2/open-twins.md	169	c915787dbf76	378db9874991	1	Bu
 skills/web-developer/library/w2/page-transitions.md	187	84ee5538fee4	c8f0927db18f	1	Climbs the page transition ladder, keeping scenes alive
 skills/web-developer/library/w2/playbook-case-study.md	133	98e2096868aa	c9d5787b0575	1	Builds a portfolio whose card grows into the next page
 skills/web-developer/library/w2/playbook-story-scroll.md	157	c7db07bbc436	-	0	build a story scroll landing page layer by layer
-skills/web-developer/library/w2/repos-w2.md	134	2b9f77a69af6	d3b046762b9a	2	Judges motion libraries by licence and upkeep
+skills/web-developer/library/w2/repos-w2.md	134	2b9f77a69af6	997d9e265929	2	Judges motion libraries by licence and upkeep
 skills/web-developer/library/w2/rive-lottie.md	191	8bee2c77314f	6ba05f99de8c	2	Chooses and mounts Lottie or Rive by weight and state
 skills/web-developer/library/w2/scroll-recipes.md	164	3915336b505d	d412cbc273f5	1	Turns stacked panels into sideways rows and reveal waves
 skills/web-developer/library/w2/scroll-sequence.md	132	849da2cead6f	81dabedadf0f	1	Draws a scroll-scrubbed frame sequence with a poster fallback

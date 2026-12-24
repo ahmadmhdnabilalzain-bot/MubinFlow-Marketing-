@@ -43,10 +43,9 @@ announced (`packages/queue/src/budget.ts`).
 
 ## Who is told
 
-- **Critical** goes to the Operations Manager at once and, when it
-  holds client work, to the account manager for that client. Money
-  over a budget also goes to the Managing Director, who decides on
-  any extra spend.
+- **Critical** goes to the Operations Manager at once and, when it holds
+  client work, to the account manager for that client. Money over a budget
+  also goes to the Managing Director, who takes any extra spend to the owner.
 - **Warn** goes to the Operations Manager's daily digest. It is read
   on the day and acted on inside one working day.
 - A client is never told by operations: the account manager decides

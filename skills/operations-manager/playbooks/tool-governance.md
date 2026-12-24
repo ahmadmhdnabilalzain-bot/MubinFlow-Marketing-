@@ -20,9 +20,9 @@ decline, cancel), and findings in the `ops-review`.
    [tool selection](../frameworks/tool-selection.md)). Done when every
    charge on the card statement matches an inventory row, and every row
    has an owner and backup.
-2. New request: run the selection criteria. Done when a decision note
-   exists and the Managing Director settled the spend (buying, upgrading or
-   cancelling a tool is a release).
+2. New request: run the selection criteria. Done when a decision note exists
+   and the owner approved any new paid tool, plan or upgrade (spend inside an
+   order's own budget is the Managing Director's).
 3. Access: monthly, use the [access review](../checklists/access-review.md).
    Done when every account maps to a current person or agent.
 4. Renewal: 60 days before, pull usage and cost per active user.

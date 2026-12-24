@@ -5,7 +5,7 @@ Verified: 2026-12-13
 For a client on HubSpot, this is what a builder needs before touching
 the account. The pack's [CRM platforms](../../frameworks/crm-platforms-uae.md)
 file covers choosing between systems; this one covers working inside
-HubSpot. The free CRM is free; paid tiers "need the managing-director agent".
+HubSpot. The free CRM is free; a new paid tier needs the owner.
 
 ## When to use, and when not
 

@@ -112,8 +112,7 @@ copy no code instead.
 - Licence: add-on code GPL-3.0; engine MIT; paid build adds royalty-free
   content. Last push 2026-12-09; about 2,000 stars.
 - Gives: a liquid solver for pours and splashes (another unit).
-- Verdict: use the free demo to test; the managing-director agent settles any
-  purchase.
+- Verdict: use the free demo to test; any purchase needs the owner.
 
 ### Poly Haven and ambientCG
 - Links: https://polyhaven.com , https://ambientcg.com [S615][S616]

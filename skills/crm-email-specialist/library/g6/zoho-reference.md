@@ -3,10 +3,9 @@
 Verified: 2026-12-13; assignment, duplicate settings, credits and data
 centres re-read 2026-12-14 [S17923][S17924][S17925]
 
-Zoho CRM is common with UAE firms that already use Zoho One. This file
-holds what a builder checks inside it. Paid editions need the managing-director
-agent, who settles under the standing rules; the free edition has
-5,000 API credits a day.
+Zoho CRM is common with UAE firms that already use Zoho One. This file holds
+what a builder checks inside it. Paid editions need the owner; the free
+edition has 5,000 API credits a day.
 
 ## When to use, and when not
 

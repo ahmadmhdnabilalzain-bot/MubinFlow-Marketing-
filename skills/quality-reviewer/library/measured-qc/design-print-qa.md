@@ -151,11 +151,11 @@ Rows and thresholds [judgment]; read the supplier's own sheet first:
   business card keep text, icons and logo 6 to 8 mm inside the trim
   (card-bans 2).
 
-Choosing: a digital print shop's business cards: boxes, fonts, CMYK and
-300 ppi, and send the shop's own preflight result with the file. A
-large-format banner or a wall: size, bleed, ppi at viewing distance, and
-the supplier's template. A brochure for an offset press: the full list and
-a printed proof (the managing-director agent approves the proof cost). A file
+Choosing: a digital print shop's business cards: boxes, fonts, CMYK and 300
+ppi, and send the shop's own preflight result with the file. A large-format
+banner or a wall: size, bleed, ppi at viewing distance, and the supplier's
+template. A brochure for an offset press: the full list and a printed proof
+(its cost comes out of the order's budget; past it, the owner decides). A file
 only for screens: none of this, check the pixel size and colour space.
 
 ## Choosing

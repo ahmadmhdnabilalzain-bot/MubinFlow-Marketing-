@@ -15,11 +15,11 @@ skills/crm-email-specialist/library/g6/email-client-rendering.md	100	3c744a2ab9f
 skills/crm-email-specialist/library/g6/esp-and-ip-choice.md	68	39e56b38bf06	980a7b45cbaa	0	Choose a sending service and shared or dedicated IP
 skills/crm-email-specialist/library/g6/esp-reference.md	76	247286c270ae	05b798ac8c94	0	Look up each email platform's limits before designing flows
 skills/crm-email-specialist/library/g6/flow-holdouts.md	66	bdfb520571dd	-	0	Hold back a control group to measure a flow's lift
-skills/crm-email-specialist/library/g6/hubspot-reference.md	79	e6be00280956	-	0	Design HubSpot objects, limits and workflows within published caps
+skills/crm-email-specialist/library/g6/hubspot-reference.md	79	e6be00280956	70c7eea3e5c5	0	Design HubSpot objects, limits and workflows within published caps
 skills/crm-email-specialist/library/g6/identity-and-cdp.md	69	579899ebe641	05c8f855b9bd	0	Match one person across tools before adding a data platform
 skills/crm-email-specialist/library/g6/inbox-placement-tests.md	60	5d7430de3a32	9771a271ff35	1	Check whether mail reaches the inbox before blaming content
 skills/crm-email-specialist/library/g6/index.md	68	11962e111371	-	0	Choose which engineering note to open for a task
-skills/crm-email-specialist/library/g6/integrations.md	85	dbedca1ae2b9	2b7d73b1f168	0	Pick a connector or webhook route and handle its failures
+skills/crm-email-specialist/library/g6/integrations.md	85	dbedca1ae2b9	8991f8fe297f	0	Pick a connector or webhook route and handle its failures
 skills/crm-email-specialist/library/g6/mjml-build.md	65	4aff556572b8	-	0	Turn an MJML source into tested HTML for sending
 skills/crm-email-specialist/library/g6/pipeline-reporting.md	71	441c7bdf8f3e	-	0	Report pipeline stages and win rates from CRM records
 skills/crm-email-specialist/library/g6/push-and-rcs.md	63	b20801e71d38	d5caf0b05b28	0	Judge whether web push or RCS is worth offering
@@ -31,7 +31,7 @@ skills/crm-email-specialist/library/g6/transactional-and-newsletter.md	66	910ea1
 skills/crm-email-specialist/library/g6/whatsapp-template-api.md	141	1d9fee9159cb	14e97eb6b87a	1	Specify WhatsApp templates, categories and limits for a provider
 skills/crm-email-specialist/library/g6/wire-a-crm-flow.md	71	b81a3fc50cf8	-	0	Wire a CRM trigger to a message with checks
 skills/crm-email-specialist/library/g6/wire-baraka-studio-leads.md	64	149b4ff575dc	a15502f69f34	0	Follow a worked lead-capture wiring for a small studio
-skills/crm-email-specialist/library/g6/zoho-reference.md	98	0429552dca46	-	0	Plan Zoho setup and API credits without promising data residency
+skills/crm-email-specialist/library/g6/zoho-reference.md	98	0429552dca46	758d6c01c4af	0	Plan Zoho setup and API credits without promising data residency
 skills/crm-email-specialist/playbooks/assess-from-outside.md	130	4552a3a5cc4a	-	0	Assess a new client's sign-up and contact routes without access
 skills/crm-email-specialist/playbooks/consent-and-preferences.md	90	3ea17ef37d63	50c46e89b34d	2	Record consent with proof and offer a working preference route
 skills/crm-email-specialist/playbooks/core-flows.md	90	7cc428fdac30	9cb0a1aa5155	3	Design welcome, cart, post-purchase and win-back flows with stops

@@ -49,9 +49,9 @@ per cent.
 
 ## Cover, priced as the pack prices it
 
-The gap on the mean ratio is 29.6 hours. About 30 hours of drafting go
-to more agent runs, at model cost only [judgment]; the lead reviews
-15 per cent of it, 4.5 hours. The new client's own work is
-priced at the owner's fixed price (4ml), with no discount. The Managing
-Director settles the spend. Without cover, say the new date and do not
-sign the proposal.
+The gap on the mean ratio is 29.6 hours. About 30 hours of drafting go to more
+agent runs, at model cost only [judgment]; the lead reviews 15 per cent of it,
+4.5 hours. The new client's own work is priced at the owner's fixed price
+(4ml), with no discount. Spend inside an order's own budget is the Managing
+Director's; any other is the owner's. Without cover, say the new date and do
+not sign the proposal.

@@ -3,13 +3,13 @@
 We book no shoots, UGC or influencers until talent signs up; the parts of
 this file about them are advice only.
 
-**Trigger:** a plan task needs a supplier outside the agency:
-photographer, videographer, production house, printer,
-fabricator, creator, translator. We hire nobody for order work: a
-freelancer is not an option. **Output:** a booking
-sheet (brief, quotes, decision, order, delivery date, invoice match) and
-a request to the Operations Manager, who owns the vendor list, approval
-and payment.
+**Trigger:** a plan task needs a supplier outside the agency: photographer,
+videographer, production house, printer, fabricator, creator, translator. We
+hire nobody for order work: a freelancer is not an option. **Output:** a
+booking sheet (brief, quotes, decision, order, delivery date, invoice match)
+and a request to the Operations Manager, who owns the vendor list; spend
+inside the order's own budget is the Managing Director's to settle, any other
+the owner's.
 
 You cannot book, sign, pay or contract: no tool exists for it. The
 Operations Manager approves a booking inside the agreed limit; above
@@ -35,9 +35,9 @@ provider [S24].
    miss. Lead times [judgment]: studio or
    shoot 10 to 15; print 5 to 10; fabrication 15 to 25; exhibition
    build 30 or more. Replace with the supplier's quote.
-2. **Approved list first.** Ask the Operations Manager for the approved
-   vendor entry; if none, ask for approval to shortlist three with a
-   paid test task [judgment].
+2. **Approved list first.** Ask the Operations Manager for the approved vendor
+   entry; if none, ask for approval to shortlist three; a paid test task needs
+   the owner unless the order's own budget covers it [judgment].
 3. **Brief once, same brief to all.** Brief standard in
    [assign and brief](assign-and-brief.md): goal, audience,
    deliverables with formats, language, sizes, brand material, claims

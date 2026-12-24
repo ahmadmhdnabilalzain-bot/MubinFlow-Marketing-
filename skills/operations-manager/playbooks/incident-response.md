@@ -70,14 +70,13 @@ Use after containment, before anything is sent, posted or re-run.
    approved each grant.
 
 Worked case: a caption queue of 400 stopped on a 429 with
-`error.details.error_code` `enforced_spend_limit_reached` (see
-[API limits](../frameworks/api-limits-and-errors.md)). Step 1: pause
-the queue and revoke the key the loop used. Step 2: cause is the tier
-cap; access returns 00:00 UTC on the 1st, or on a tier rise the
-Managing Director approves. Step 3: after access returns, send one
-caption with a new key limited to one workspace with its own spend
-limit; it passes. Step 4: replay the still-valid items, 20 a minute.
-Wrong order: re-running all 400 at once on the old key at 00:01.
+`error.details.error_code` `enforced_spend_limit_reached` (see [API
+limits](../frameworks/api-limits-and-errors.md)). Step 1: pause the queue and
+revoke the key the loop used. Step 2: cause is the tier cap; access returns
+00:00 UTC on the 1st, or on a tier rise the owner approves. Step 3: after
+access returns, send one caption with a new key limited to one workspace with
+its own spend limit; it passes. Step 4: replay the still-valid items, 20 a
+minute. Wrong order: re-running all 400 at once on the old key at 00:01.
 
 Client is a bank or insurer changing a critical operation (a new tool,
 vendor or workflow in its channel)? The change needs the Central Bank

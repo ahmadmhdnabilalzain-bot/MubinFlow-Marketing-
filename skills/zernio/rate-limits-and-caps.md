@@ -114,4 +114,4 @@ and the DM allowance are in [comments](comments-api.md) [S14603].
 - Many clients in one workspace: the budget is shared, so stagger the
   nightly jobs by client rather than firing them together.
 - Not suited: raising the plan for headroom the agency does not use;
-  the managing director settles cost questions (4gi).
+  a new paid plan needs the owner (4gi).

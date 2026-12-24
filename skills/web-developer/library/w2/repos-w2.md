@@ -118,11 +118,12 @@ Method files: [index](../../w2-index.md).
 
 ## What to do before adding any package
 
-Open its LICENSE file and write the licence in the build file; pin
-the exact version; check the last release date; run the motion audit
-script; measure the gzipped size. A package with no licence, a custom
-licence, AGPL or GPL is refused until the managing-director agent settles.
-See also the [open motion stack](../../frameworks/open-motion-stack.md).
+Open its LICENSE file and write the licence in the build file; pin the exact
+version; check the last release date; run the motion audit script; measure the
+gzipped size. A package with no licence, a custom licence, AGPL or GPL is
+refused until the managing-director agent settles; a paid licence needs the
+owner. See also the [open motion
+stack](../../frameworks/open-motion-stack.md).
 
 ## Choosing
 

@@ -19,11 +19,9 @@ copied from a recorded source only.
 
 - **Zapier**: hosted, paid beyond a free plan; "Catch Hook" gives a unique URL
   that takes a POST and parses the body; "Catch Raw Hook" keeps the headers
-  and the unparsed body up to 2 MB [S6116]. Paid plans need the
-  managing-director agent.
+  and the unparsed body up to 2 MB [S6116]. Paid plans need the owner.
 - **Make**: hosted, paid beyond a free plan; the webhook page could not
-  be read here; read it at set-up. Paid plans need the managing-director
-  agent.
+  be read here; read it at set-up. Paid plans need the owner.
 - **n8n**: self-hosted or cloud. Its code is "fair-code", not open
   source in the strict sense: free for your own internal business
   use, not to resell as a service, with a commercial agreement for

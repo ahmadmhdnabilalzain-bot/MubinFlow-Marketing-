@@ -104,11 +104,11 @@ progress for that obligation.
 
 ## 7. Generation spend: ledger and re-runs
 
-Generated media is a pass-through line with its own cap (the client's
-or the agency's, written in the plan). Work that spends starts only
-after the client has paid; previews are shown only after payment; the
-Operations Manager or the managing director settles spend, never
-you.
+Generated media is a pass-through line with its own cap (the client's or the
+agency's, written in the plan). Work that spends starts only after the client
+has paid; previews are shown only after payment; spend inside the order's own
+budget is settled by the Operations Manager or the managing director, never
+you; past it, by the owner.
 
 1. **Ledger.** One row per generated item: id, tool, unit cost in AED,
    attempt number, outcome (passed, failed, with cause), running total,

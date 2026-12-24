@@ -53,7 +53,7 @@ skills/zernio/other-platforms-posting.md	116	77ff729959e9	-	0	Post to LinkedIn, 
 skills/zernio/playbook-schedule-a-month.md	139	5366a0e12330	7a825f4be3e0	4	runs a client's scheduling month from connect to monthly note
 skills/zernio/posting-request.md	102	294ee431dee2	-	0	build a post request and read its status
 skills/zernio/pricing-and-cost.md	93	e33fe15daeec	-	0	Cost a client's Zernio accounts against half the package price
-skills/zernio/rate-limits-and-caps.md	116	893fc80b0e5c	89884de598bb	1	Stay inside request budgets and per-account posting caps
+skills/zernio/rate-limits-and-caps.md	116	893fc80b0e5c	eb76219a6ab5	1	Stay inside request budgets and per-account posting caps
 skills/zernio/scheduling-and-queues.md	105	486f80d70034	-	0	Enter the month grid as fixed times or queues
 skills/zernio/scopes-and-access.md	107	94e2038b93c2	fd58661d4095	1	asks only for the access areas the client's service needs
 skills/zernio/sources.md	436	3dc1b3e66bcd	9f18dfa77f68	1	Trace each Zernio figure to the page it came from

@@ -21,12 +21,12 @@ skills/blender/library/characters/playbook-char-mascot-3d.md	108	9d67ad1e67df	-	
 skills/blender/library/characters/playbook-char-toon-anime.md	79	2f51b7e59d5e	116eca1629fb	1	Deliver a cel-shaded character shot and check its lines
 skills/blender/library/characters/repos-b3.md	300	1c7955da7c37	b2fda9b4a722	2	Choose character add-ons and sources by licence and state
 skills/blender/library/vehicles-action/destruction.md	181	37d64d1fa2a6	-	0	Break objects into pieces and bake a controlled collapse
-skills/blender/library/vehicles-action/fire-smoke-explosions.md	194	b59c2311bc77	f8e19fc9aaa7	2	Simulate fire and smoke within a known disk and time cost
+skills/blender/library/vehicles-action/fire-smoke-explosions.md	194	b59c2311bc77	3ac41a3d6e8f	2	Simulate fire and smoke within a known disk and time cost
 skills/blender/library/vehicles-action/index.md	52	b050fe17b2bf	-	0	Route a vehicle or action request to its study
 skills/blender/library/vehicles-action/playbook-car-film.md	134	7d3936bf4075	-	0	Run a car film from supplied model to checked frames
 skills/blender/library/vehicles-action/playbook-destruction-explosion.md	137	587b15272b7e	2740b1ded424	2	Run a blast or collapse shot with safety and cost limits
 skills/blender/library/vehicles-action/playbook-shooter-style.md	128	e7dff6e95493	7770e2c2a36e	1	Make an original first-person action shot without copying games
-skills/blender/library/vehicles-action/repos-vehicles-action.md	184	8aa784d23d65	1a3e17d64b9f	1	Choose vehicle and effect add-ons by licence and state
+skills/blender/library/vehicles-action/repos-vehicles-action.md	184	8aa784d23d65	85f45268b309	1	Choose vehicle and effect add-ons by licence and state
 skills/blender/library/vehicles-action/shooter-style-action.md	132	2dee7499edfa	90338fcffe1f	2	Stage gun-view camera moves, flashes and tracers in code
 skills/blender/library/vehicles-action/sim-caches-and-cost.md	134	02bca9310d4f	9a5e7373daa1	3	Price simulation bakes and caches before quoting a shot
 skills/blender/library/vehicles-action/speed-cues-and-camera.md	152	8e4f85a0dea5	045b430a2178	8	Make a vehicle look fast by camera, blur and ramps

@@ -59,7 +59,7 @@ Recovery path (the tier cap and our own limit differ):
    higher tier. Stop the loop (the SDK retries 429 twice, and a cap
    never clears), pause every queue, tell the Managing Director.
    A tier rise is requested on the Console Rate limits page, "Request
-   tier increase" [S38600]. The Managing Director decides any extra spend.
+   tier increase" [S38600]. A new tier or any extra spend needs the owner.
 2. Our own limit, 400: no retry. Raise or remove the limit under
    Spend limits in the Console (never above the tier cap) [S38600].
 3. After access returns, replay the queue as in the

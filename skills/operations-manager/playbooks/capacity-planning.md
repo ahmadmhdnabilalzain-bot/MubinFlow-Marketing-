@@ -112,10 +112,10 @@ grows and the wait has no upper limit.
 3. Say the new date to the account manager the same day. The account
    manager tells the client; operations never does. Do not wait for
    the next review.
-4. Then choose one option and cost it in days and AED: cut scope,
-   move work, or add capacity. Added work for a client is priced at the
-   owner's fixed price (4ml); no discount. The Managing Director
-   decides spend.
+4. Then choose one option and cost it in days and AED: cut scope, move work,
+   or add capacity. Added work for a client is priced at the owner's fixed
+   price (4ml); no discount. Spend inside an order's own budget is the
+   Managing Director's; any other is the owner's.
 5. Re-run the table after the change. Done when corrected load is at or
    under 80 per cent, or the residual red has a named decider.
 

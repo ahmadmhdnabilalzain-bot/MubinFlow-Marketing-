@@ -11,7 +11,7 @@ skills/quality-reviewer/frameworks/marks-through-the-chain.md	139	d0fa51815266	c
 skills/quality-reviewer/frameworks/named-moves.md	163	ac4177a4364e	-	0	give one aimed change a maker can act on
 skills/quality-reviewer/frameworks/reading-the-viewer.md	118	6fefc2673fd4	-	0	cite the viewer's answers and know their limits
 skills/quality-reviewer/frameworks/reference-sets.md	133	da53973dc3c3	571cd704976f	1	build and refresh comparison sets without storing copies
-skills/quality-reviewer/frameworks/sampling-power.md	160	ddf2553e8990	-	0	state what a sample size can and cannot show
+skills/quality-reviewer/frameworks/sampling-power.md	160	ddf2553e8990	00589ca6ad03	0	state what a sample size can and cannot show
 skills/quality-reviewer/frameworks/severity-and-the-budget.md	142	05610e22f422	-	0	decide accept, range or refuse by fault tier
 skills/quality-reviewer/frameworks/the-bar-at-the-reviewers-desk.md	101	bc73f47c09fe	-	0	test each unit against leaders without rubber-stamping
 skills/quality-reviewer/frameworks/the-critique.md	169	febf620162ac	-	0	judge by eye first, then run the mechanical checks
@@ -20,7 +20,7 @@ skills/quality-reviewer/frameworks/website-standard.md	191	44749f805fa3	dc2d4b67
 skills/quality-reviewer/frameworks/words-on-screen-and-captions.md	244	6eca06ace3ad	cb5e25628fa3	3	check drawn words, captions and end-card hold times
 skills/quality-reviewer/library/film-review/side-by-side-films.md	105	9dfd20f41fba	-	0	judge a scroll film beside reference films, or hold
 skills/quality-reviewer/library/measured-qc/artefact-guide.md	179	f87fa8adfc37	-	0	name a picture fault and send it to its fixer
-skills/quality-reviewer/library/measured-qc/design-print-qa.md	193	eb9f6e4853dc	47948febd8b4	4	run type, layout, squint and print preflight rows
+skills/quality-reviewer/library/measured-qc/design-print-qa.md	193	eb9f6e4853dc	df7b63facfbe	4	run type, layout, squint and print preflight rows
 skills/quality-reviewer/library/measured-qc/index.md	53	60f4a64188c3	-	0	route a measured check to the right file
 skills/quality-reviewer/library/measured-qc/measured-qc-run.md	100	923c84970485	f1a5a2409c6b	1	run a film's measured checks from brief to hand-in
 skills/quality-reviewer/library/measured-qc/measured-qc.md	240	7c24e6929264	18c37c96104f	1	measure a film file's faults with exact commands

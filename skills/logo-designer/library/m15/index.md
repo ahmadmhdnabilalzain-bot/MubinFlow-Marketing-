@@ -34,11 +34,10 @@ mark is clear, available or registrable.
 
 ## What was run here, 14 Dec 2026
 
-Inkscape 1.2.2 (text to paths, plain SVG, PDF, PNG at 300 dpi), Potrace
-1.16 (four settings on one bitmap), and the master check with its
-tests. Not run: VTracer (the build was not started), Illustrator and
-Glyphs (paid; the Managing Director settles, via the Creative
-Director), Figma (no account used).
+Inkscape 1.2.2 (text to paths, plain SVG, PDF, PNG at 300 dpi), Potrace 1.16
+(four settings on one bitmap), and the master check with its tests. Not run:
+VTracer (the build was not started), Illustrator and Glyphs (paid; the owner
+settles, asked via the Creative Director), Figma (no account used).
 
 ## What could not be read
 
