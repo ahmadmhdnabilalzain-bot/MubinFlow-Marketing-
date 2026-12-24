@@ -74297,9 +74297,9 @@
    "rules": 17,
    "kinds": "social-content ugc-photo-video",
    "words": [
-    "caption, which Claude reads: Gemini never reads Arabic. ⏎ ",
-    "character made by a model is never a real person's ",
-    "likeness without the"
+    "the code figures, and Claude reads caption stills: Gemini ",
+    "never reads Arabic. ⏎ character made by a model is never a ",
+    "real person's likeness without the"
    ],
    "check": "review",
    "reasonKey": "guidance",

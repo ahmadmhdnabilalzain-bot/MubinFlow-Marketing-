@@ -860,7 +860,7 @@
   },
   "ugc-photo-video/craft": {
    "files": 1495,
-   "bytes": 10160209
+   "bytes": 10160160
   },
   "website/order-steps": {
    "files": 61,
@@ -26841,9 +26841,9 @@
      "make-a-full-film.md": [
       "Playbook: make a full film",
       "Verified: 2026-12-10",
-      "6ca4efb424725c36",
+      "923e77ba55406fe2",
       "craft",
-      15230
+      15181
      ],
      "mascot-held-across-clips.md": [
       "Playbook: a mascot held across clips",
