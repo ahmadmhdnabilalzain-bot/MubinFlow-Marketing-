@@ -295,18 +295,22 @@ const OWNER_RULES = [
   'Arabic is formal MSA unless asked for a dialect (4rh); only Claude Opus'
     + ' makes its second check, no human (4mn); a Latin-letter brand stays'
     + ' Latin (4pu).',
-  'Languages: asked of every client on every order, before work; none is'
-    + ' assumed, added or dropped. A page that says "both languages" or'
-    + ' "English and Arabic" means the ones this client chose (5bf).',
-  'We run no email or WhatsApp campaign and send no client list anything:'
-    + ' our words are advice the client sends itself. Never say such a'
-    + ' service is coming (4uf, 4ho).',
   'Pass mark 90 of 100; "fine or good" is returned (4uc, 4tq).',
   'Each picture shows the business its copy names (4og).',
   'Idea and craft come first; compliance checks after (4qo).',
   'Before any action, open the pool segments of the service(s) the job names'
     + ' (4tz). Every generation runs pool, Sonnet draft, Opus review, adjust,'
     + ' final (4ty); the review step is held until the owner lifts 4ua.',
+];
+
+// Standing rules printed after the role section, which has to start high.
+const WORD_RULES = [
+  'Languages: asked of every client on every order, before work; none is'
+    + ' assumed, added or dropped. A page that says "both languages" or'
+    + ' "English and Arabic" means the ones this client chose (5bf).',
+  'We run no email or WhatsApp campaign and keep or send to no client list:'
+    + ' our words are advice the client sends itself. Never say such a'
+    + ' service is coming (4uf, 4ho).',
 ];
 
 // The owner terms of a client push (money, rounds, threats; 4tx): one
@@ -360,6 +364,11 @@ export function ownerTermsBlock() {
 export function ownerLines() {
   return ['## Owner rules', '',
     ...OWNER_RULES.flatMap((t) => wrap(t, '- '))];
+}
+
+export function wordRuleLines() {
+  return ['## Owner rules on language and sending', '',
+    ...WORD_RULES.flatMap((t) => wrap(t, '- '))];
 }
 
 // All of the section, as lines; `data` holds the parsed org files.
