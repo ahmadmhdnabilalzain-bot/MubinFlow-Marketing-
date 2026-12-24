@@ -151,8 +151,8 @@ date readable.
 Options: generate the orbit from the photograph; generate a slow push
 only; shoot a locked clip of the bag with the roast date.
 
-Senior choice: shoot it (a 10 minute set-up, locked phone, window
-light). If a generated clip is wanted, a slow push inside the
+Senior choice: ask the client to film it (a 10 minute set-up, locked
+phone, window light). If a generated clip is wanted, a slow push inside the
 photograph is the only move it supports.
 
 Why: an orbit from one photograph is invention: the model must supply

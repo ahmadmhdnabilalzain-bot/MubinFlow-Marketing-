@@ -11,7 +11,8 @@ examples: [decision-frameworks.md](decision-frameworks.md).
 
 ## The hook window
 
-The first frame and the first second carry the subject. The hook is
+The first frame and the first second carry the subject, and the hook
+has landed by 2 seconds. It is
 judged at 3 seconds: [measurement](../measurement/SKILL.md) defines
 hook rate as 3-second views over impressions (file
 `kpi-reach-engagement.md`). Every "first seconds" rule in this pack
