@@ -39,19 +39,16 @@ Promise<Result<Work[]>> {
 /** The website page of an order: the one picked, else the first idea,
  * which then waits for the client. Orders with none give nothing. */
 async function pageOf(seat: Seat, client: string, order: string,
-  day: string): Promise<Work | null> {
+  day: string): Promise<Result<Work | null>> {
   const r = await conceptsOf(seat, client, order);
-  if (!r.ok) {
-    if (r.code === "not-found") return null;
-    throw new Error(`concepts of ${order}: ${r.code} ${r.message}`);
-  }
+  if (!r.ok) return r.code === "not-found" ? yes(null) : r;
   const { concepts, pick, job } = r.value;
   const c = concepts.find((x) => x.id === pick?.concept) ?? concepts[0];
-  if (!c || !job) return null;
-  return { key: `${order}/page`, shape: "page", src: c.image,
+  if (!c || !job) return yes(null);
+  return yes({ key: `${order}/page`, shape: "page", src: c.image,
     href: `/client/job/${job}/concepts`, place: "website",
     day: pick?.at.slice(0, 10) ?? day, waits: !pick,
-    alt: c.headline.en };
+    alt: c.headline.en });
 }
 
 export type OrderDay = { id: string; period: { start: string } };
@@ -60,9 +57,13 @@ export async function homeMonth(seat: Seat, client: string,
   orders: OrderDay[]): Promise<Result<Work[]>> {
   const made = await pieces(seat, client);
   if (!made.ok) return made;
-  const pages = await Promise.all(orders.map((o) =>
-    pageOf(seat, client, o.id, o.period.start)));
-  return yes([...made.value, ...pages.flatMap((p) => p ? [p] : [])]
+  const all = [...made.value];
+  for (const o of orders) {
+    const page = await pageOf(seat, client, o.id, o.period.start);
+    if (!page.ok) return page;
+    if (page.value) all.push(page.value);
+  }
+  return yes(all
     .sort((a, b) => `${a.day} ${a.time ?? ""}`
       .localeCompare(`${b.day} ${b.time ?? ""}`)));
 }

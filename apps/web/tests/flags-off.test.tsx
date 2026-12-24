@@ -140,6 +140,12 @@ vi.mock("../src/server/data/mine-timeline", () => ({
   timelineOfClient: async () => ok({ website: true, pay: false,
     entries: [{ step: "order-placed",
       at: "2026-12-01T09:00:00.000Z", href: null }] }) }));
+// no work pictures here: tests/home-month.test.ts reads them
+vi.mock("../src/server/data/home-month", async (real) => ({
+  ...await real<typeof import("../src/server/data/home-month")>(),
+  homeMonth: async () => ({ ok: true, value: [] }),
+  businessOf: async () => null,
+}));
 vi.mock("../src/server/ads-figures", () => ({
   adsShownFor: async () => false }));
 

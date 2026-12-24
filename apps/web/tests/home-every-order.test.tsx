@@ -19,6 +19,12 @@ vi.mock("../src/server/data/order-truth", async () => {
 vi.mock("../src/server/data/mine-timeline", () => ({
   timelineOfClient: async () => ({ ok: true,
     value: { entries: [], website: false, pay: false } }) }));
+// no work pictures here: tests/home-month.test.ts reads them
+vi.mock("../src/server/data/home-month", async (real) => ({
+  ...await real<typeof import("../src/server/data/home-month")>(),
+  homeMonth: async () => ({ ok: true, value: [] }),
+  businessOf: async () => null,
+}));
 vi.mock("../src/server/ads-figures", () => ({
   adsShownFor: async () => false }));
 vi.mock("../src/server/client-docs", async () => {

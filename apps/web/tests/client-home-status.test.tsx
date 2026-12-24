@@ -46,6 +46,12 @@ vi.mock("../src/server/data/order-truth", () => ({
 vi.mock("../src/server/data/mine-timeline", () => ({
   timelineOfClient: async () => ({ ok: true,
     value: { entries: [], website: false, pay: false } }) }));
+// no work pictures here: tests/home-month.test.ts reads them
+vi.mock("../src/server/data/home-month", async (real) => ({
+  ...await real<typeof import("../src/server/data/home-month")>(),
+  homeMonth: async () => ({ ok: true, value: [] }),
+  businessOf: async () => null,
+}));
 vi.mock("../src/server/ads-figures", () => ({
   adsShownFor: async () => false }));
 vi.mock("../src/server/api-call", async () => {
@@ -66,7 +72,7 @@ const banner = async (waiting: number, open: number) => {
   const { prelude } = await prerender((await ClientHome()) as never);
   const html = await new Response(prelude as never).text();
   const from = html.indexOf('data-testid="home-status"');
-  return html.slice(from, html.indexOf("<h2 class=\"app-t-h2", from));
+  return html.slice(from, html.indexOf('aria-labelledby="figures-h"', from));
 };
 
 describe("the home banner and the tiles", () => {
