@@ -25,6 +25,10 @@ export const KINDS: Record<string, L> = {
   "schedule-config-fault": l("The settings of a scheduling order cannot "
     + "be read, so nothing is planned for it",
     "تتعذر قراءة إعدادات طلب جدولة، فلا يُخطط له شيء"),
+  "maker-paused": l("A paid order waits because the maker it needs is "
+    + "paused. Join the maker, then the order runs on",
+    "طلب مدفوع ينتظر لأن أداة الصنع اللازمة له متوقفة. أعيدوا ربطها "
+    + "فيستمر الطلب"),
   "read-back-waiting": l("A paid website order waits for the page "
     + "that reads its brief back to the client. Make that page",
     "طلب موقع مدفوع ينتظر صفحة تعيد قراءة موجزه على العميل. أعدوا "

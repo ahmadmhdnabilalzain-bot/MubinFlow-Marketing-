@@ -5,7 +5,8 @@ import { createHash } from "node:crypto";
 import { marketingChatKey, type MarketingClientMessage }
   from "@payroll/contract";
 import {
-  marketingAdjustmentRefusal, marketingKeyedId,
+  marketingAdjustmentRefusal, marketingIntakeSet, marketingIsConfirmWord,
+  marketingKeyedId,
 } from "@payroll/marketing/marketing";
 import { runChat } from "../chat";
 import { answerQuestion } from "../open-question";
@@ -14,7 +15,8 @@ import type { Seat } from "../seat";
 import { buildThread, unreadOf, type ThreadEntry, type ThreadInput }
   from "../../lib/thread";
 import {
-  logoDelivery, socialDeliveries, serviceMessages, socialDelivery,
+  logoDelivery, replyReadBack, socialDeliveries, serviceMessages,
+  socialDelivery, waitingReadBack,
 }
   from "../social-view";
 import { readZip } from "../zip-store";
@@ -27,7 +29,9 @@ type To = { kind: "user"; userId: string;
   role: "client-owner" | "client-member" };
 type Mark = { to: To; id: string };
 export type ReplyTarget = { chat: "intake"; job: null }
-  | { chat: "adjust"; job: string };
+  | { chat: "adjust"; job: string }
+  /** The page that reads a paid order back waits for the client. */
+  | { chat: "readback"; job: string };
 export type Thread = { entries: ThreadEntry[]; unread: number;
   reply: ReplyTarget | null; intake: { status: string; ready: boolean;
     notice: string | null } | null };
@@ -144,9 +148,11 @@ export async function threadOf(seat: Seat, client: string,
   const g = await gather(s.value, seat, client, service);
   const entries = buildThread(g.input);
   const job = [...g.input.adjust].reverse().find((a) => a.open)?.job;
+  const page = await waitingReadBack(client, s.value.records);
   const reply: ReplyTarget | null = g.chat?.status === "open"
     ? { chat: "intake", job: null }
-    : job ? { chat: "adjust", job } : null;
+    : page ? { chat: "readback", job: page }
+      : job ? { chat: "adjust", job } : null;
   return yes({ entries, unread: unreadOf(entries), reply,
     intake: g.chat ? { status: g.chat.status, ready: g.chat.ready,
       notice: g.chat.notice ?? null } : null });
@@ -165,6 +171,19 @@ Promise<Result<{ marked: number }>> {
 
 const NOT_HERE = "that chat is not open to a reply now";
 
+/** The client's own reply to the read-back page: a confirming word
+ * starts the order, anything else is kept as a correction. */
+async function confirmPage(seat: Seat, client: string, order: string,
+  text: string): Promise<Result<true>> {
+  const s = await seatFor(seat, client, OWN);
+  if (!s.ok) return s;
+  const set = marketingIntakeSet("website");
+  const said = await replyReadBack(client, order, { text,
+    by: seat.signer.userId, at: new Date().toISOString(),
+    isWord: (t) => marketingIsConfirmWord(set, t) }, s.value.records);
+  return said ? yes(true) : no("not-open", NOT_HERE);
+}
+
 /** The client answers in a chat where an answer is allowed. */
 export async function threadSay(seat: Seat, client: string,
   to: { chat: ReplyTarget["chat"] | "facts";
@@ -178,8 +197,9 @@ export async function threadSay(seat: Seat, client: string,
   const t = await threadOf(seat, client, service);
   if (!t.ok) return t;
   const r = t.value.reply;
-  if (!r || r.chat !== to.chat || (r.chat === "adjust"
+  if (!r || r.chat !== to.chat || (r.chat !== "intake"
     && r.job !== to.job)) return no("not-open", NOT_HERE);
+  if (r.chat === "readback") return confirmPage(seat, client, r.job, text);
   if (r.chat === "intake") {
     const d = await runChat({ kind: "reply", client, text, service });
     return d.ok ? yes(true) : no(d.code ?? "refused",

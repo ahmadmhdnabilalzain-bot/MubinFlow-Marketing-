@@ -32,20 +32,29 @@ const frameDir = () => {
 // as the build copies it: assets/<the folder's name>
 const copied = (out, dir = frameDir()) => fs.cpSync(dir,
   path.join(out, 'assets/seq'), { recursive: true });
+// the motion step's named copy of the still (a page's picture needs a
+// name a reader understands)
+const stillBeside = (dir) => {
+  const still = path.join(dir, '../product-turning-still.webp');
+  fs.copyFileSync(path.join(dir, 'still/desk-0.webp'), still);
+  return { still };
+};
 const orderOf = (dir) => ({ client: 'c', records: [
   { artifact: 'website-design', kind: 'make', richMedia: {
     routes: [{ kind: 'made-3d', why: 'the product turns' }],
     references: ['https://example.com'] } },
   { artifact: 'website-motion', kind: 'make', costUsd: 0.1,
     renderedFrom: 'scene.json', files: [],
-    frameSet: { dir, digest: folderDigest(dir) } }] });
+    frameSet: { dir, digest: folderDigest(dir), ...stillBeside(dir) } }] });
 
 test('the build is given the frame folder and told the block', () => {
   const dir = frameDir(), order = orderOf(dir);
-  assert.deepEqual(motionFiles(order), [dir]);
+  const still = path.join(dir, '../product-turning-still.webp');
+  assert.deepEqual(motionFiles(order), [dir, still]);
   const got = buildInputs(order, {}, { ask: () => {} });
   assert.ok(got.files.includes(dir), got.refusal);
   assert.match(got.note, /scroll-film/);
+  assert.match(got.note, /src="assets\/product-turning-still\.webp"/);
   assert.match(got.note, /assets\/seq/);
 });
 

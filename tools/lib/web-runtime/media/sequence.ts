@@ -3,24 +3,12 @@
 // desktop's at the size its pixels need. The still is the floor.
 import { mountSequence } from "@rt/scroll";
 import type { Adapter } from "../core";
-import { href, section, tuck } from "./util";
+import { href, near, section, tuck } from "./util";
 
 function pick(width: number, height: number, dpr: number) {
   if (width < 700 || height > width) return "phone";
   return width * Math.min(dpr, 2) > 900 ? "desk-l" : "desk-s";
 }
-
-/** Waits until the element is within a screen of the view. */
-const near = (el: Element) => {
-  let watch: IntersectionObserver | undefined;
-  const seen = new Promise<void>((done) => {
-    watch = new IntersectionObserver((all) => {
-      if (all.some((e) => e.isIntersecting)) { watch!.disconnect(); done(); }
-    }, { rootMargin: "100% 0px" });
-    watch.observe(el);
-  });
-  return { seen, stop: () => watch!.disconnect() };
-};
 
 /** The counts, the format and the sequence; nothing is asked before. */
 async function play(canvas: HTMLCanvasElement, track: HTMLElement,

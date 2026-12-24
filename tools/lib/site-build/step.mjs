@@ -17,7 +17,7 @@ import { urlOf } from './inputs.mjs';
 import { shoot } from './look.mjs';
 import { inBuild } from './swap.mjs';
 import { leaveOut } from './prune.mjs';
-import { motionFiles } from '../rich-media-record.mjs';
+import { mediaFaults, siteMedia } from './media.mjs';
 
 // what these calls make or judge, for the guides (4zn)
 const ACTIONS = [
@@ -52,7 +52,7 @@ export function siteFiles(order, concept, deps) {
     === path.basename(f));
   return [...(mark ? [mark] : []), ...screens,
     ...filed.filter((f) => !same(f)),
-    ...pictures(order, 'website-visuals'), ...motionFiles(order),
+    ...pictures(order, 'website-visuals'),
     ...modelOf(order)];
 }
 
@@ -139,6 +139,7 @@ export async function siteStep(ctx, concept, deps, gates) {
     const built = await buildInto(dir, ctx, concept, deps, gates, brand);
     if (!built.ok) return built;
     const { leftOut, faults } = leaveOut(dir);
+    faults.push(...mediaFaults(dir, siteMedia(ctx.order), ctx.order));
     if (faults.length) {
       return { ok: false, code: 'failed', faults, cost: built.cost };
     }
@@ -157,6 +158,7 @@ export async function siteStep(ctx, concept, deps, gates) {
 
 async function buildInto(out, ctx, concept, deps, gates, brand) {
   return buildSite({ order: ctx.order, concept, read: deps.read,
+    media: siteMedia(ctx.order),
     differences: gates.differences,
     out, files: await copyAssets(out, siteFiles(ctx.order, concept, deps),
       brand),
