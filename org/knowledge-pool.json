@@ -840,27 +840,27 @@
   },
   "website/craft": {
    "files": 1723,
-   "bytes": 11248234
+   "bytes": 11248291
   },
   "logo-and-identity/craft": {
    "files": 899,
-   "bytes": 6122057
+   "bytes": 6122055
   },
   "social-content/craft": {
    "files": 1595,
-   "bytes": 10502174
+   "bytes": 10502182
   },
   "seo-geo/craft": {
    "files": 944,
-   "bytes": 6562382
+   "bytes": 6562380
   },
   "social-campaigns/craft": {
    "files": 1692,
-   "bytes": 11148045
+   "bytes": 11148135
   },
   "ugc-photo-video/craft": {
    "files": 1494,
-   "bytes": 10145892
+   "bytes": 10145949
   },
   "website/order-steps": {
    "files": 61,
@@ -28024,9 +28024,9 @@
      "ai-images.md": [
       "Playbook: AI image generation and retouching",
       "Verified: 2026-12-14 (platform label pages re-r...",
-      "8dd440894f37853d",
+      "4e8e79e13e3e30aa",
       "craft",
-      6829
+      6854
      ],
      "art-direction-and-junior-review.md": [
       "Playbook: art direction and review of junior work",
@@ -28108,9 +28108,9 @@
      "paid-ads.md": [
       "Playbook: paid ad creative and a variation set",
       "Verified: 2026-12-14 (Instagram photo size read...",
-      "59f728ab73b5585f",
+      "61b356cbb331099b",
       "craft",
-      7688
+      7639
      ],
      "piece-with-pages.md": [
       "Playbook: a piece with pages",
@@ -28185,9 +28185,9 @@
      "social-carousel.md": [
       "Playbook: social post and carousel",
       "Verified: 2026-12-14 (Instagram photo size [S18...",
-      "0ac651d467ab87b3",
+      "d59a532e288ef61f",
       "craft",
-      7793
+      7744
      ],
      "template-system.md": [
       "Playbook: brand template system",
@@ -28251,9 +28251,9 @@
     "tools.md": [
      "Tools",
      "Verified: 2026-12-06",
-     "b9b84e924f73f573",
+     "c032f78193b56336",
      "craft",
-     14596
+     14569
     ],
     "uae.md": [
      "The UAE angle for design",
@@ -32894,9 +32894,9 @@
     "muse-prompting.md": [
      "Muse Video 2.0: what the maker says and what is...",
      "Verified: 2026-12-24",
-     "7ff9b9e1bee39c34",
+     "9edbcac1d6416628",
      "craft",
-     6268
+     6313
     ],
     "never-in-a-request.md": [
      "What never goes in a request",
@@ -33497,9 +33497,9 @@
     "repo-patterns.md": [
      "Repository patterns: generated film looks, scro...",
      "Verified: 2026-12-10, from repository files, in...",
-     "f2bdfff6bc6f3f61",
+     "92e594b08920d2fb",
      "craft",
-     13335
+     13349
     ],
     "restraint.md": [
      "Restraint: what not to animate, and motion levels",
@@ -35308,9 +35308,9 @@
      "display-banners.md": [
       "Display banners and HTML5",
       "Verified: 2026-12-14",
-      "5a438d2bce4dc2ac",
+      "251bf45d41ed3fbf",
       "craft",
-      4398
+      4480
      ],
      "dooh.md": [
       "DOOH: sizes, loops and files",

@@ -76333,11 +76333,12 @@
   },
   {
    "id": "skills/graphic-designer/playbooks/ai-images.md",
-   "rules": 6,
+   "rules": 7,
    "kinds": "all",
    "words": [
     "1. Decide if AI is right. Do not use AI for: the logo or ",
-    "core brand ⏎ text, never rely on generated text."
+    "core brand ⏎ 5. Make at most two, the request written to ",
+    "pass (4k); reject on a"
    ],
    "check": "review",
    "reasonKey": "guidance",
@@ -76847,8 +76848,8 @@
    "kinds": "all",
    "words": [
     "to have licences to edit; PDFs and images do not [S26]. ⏎ ",
-    "4K or 8K output (4K or 8K only when the client's brief ",
-    "asks for it"
+    "4K or 8K output (above 2K only when print needs it, ",
+    "upscaled from an"
    ],
    "check": "review",
    "reasonKey": "guidance",

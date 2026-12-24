@@ -223,7 +223,7 @@
   ]},
   {"file":
    "muse-prompting.md",
-   "hash":"6428bfff9b",
+   "hash":"2c703d1340",
    "tags":[
    "official","shots","clip","keep","take","prompting","first","words"
   ],"sections":[
@@ -234,7 +234,7 @@
    [73,2,"People, props and continuity"],
    [91,2,"Realism habits"],
    [103,2,"Modes"],
-   [119,2,"Review"]
+   [120,2,"Review"]
   ]},
   {"file":
    "never-in-a-request.md",

@@ -254,7 +254,7 @@
   ]},
   {"file":
    "tools.md",
-   "hash":"a00bac4ff3",
+   "hash":"d389ff1889",
    "tags":[
    "read","brand","colours","tools","export","text","limits","file"
   ],"sections":[
@@ -2205,7 +2205,7 @@
  {"dir":"playbooks","files":[
   {"file":
    "ai-images.md",
-   "hash":"5f4d7bb284",
+   "hash":"358c194585",
    "tags":[
    "image","picture","text","generation","prompts","label","real","tools"
   ],"sections":[
@@ -2213,15 +2213,15 @@
    [6,2,"Trigger"],
    [14,2,"Inputs"],
    [19,2,"Steps"],
-   [67,2,"Repair route for a flawed picture"],
-   [89,2,"Time for the compliant alternative"],
-   [95,2,"Decision points"],
-   [104,2,"Quality gate"],
-   [110,2,"Output"],
-   [114,2,"Failure modes"],
-   [121,2,"Effort"],
-   [128,2,"Choosing"],
-   [143,2,"Traps"]
+   [68,2,"Repair route for a flawed picture"],
+   [90,2,"Time for the compliant alternative"],
+   [96,2,"Decision points"],
+   [105,2,"Quality gate"],
+   [111,2,"Output"],
+   [115,2,"Failure modes"],
+   [122,2,"Effort"],
+   [129,2,"Choosing"],
+   [144,2,"Traps"]
   ]},
   {"file":
    "art-direction-and-junior-review.md",
@@ -2438,7 +2438,7 @@
   ]},
   {"file":
    "paid-ads.md",
-   "hash":"b127a7ba39",
+   "hash":"5380d65ae8",
    "tags":[
    "placement","count","offer","test","variant","creative","changed",
    "platform"
@@ -2451,13 +2451,13 @@
    [62,2,"Platform counts against the first-party log"],
    [89,2,"Decision points"],
    [101,2,"Size and the bar to beat"],
-   [120,2,"Quality gate"],
-   [126,2,"Output"],
-   [132,2,"Failure modes"],
-   [140,2,"If results are bad, check first"],
-   [145,2,"Effort"],
-   [149,2,"Choosing"],
-   [162,2,"More traps"]
+   [119,2,"Quality gate"],
+   [125,2,"Output"],
+   [131,2,"Failure modes"],
+   [139,2,"If results are bad, check first"],
+   [144,2,"Effort"],
+   [148,2,"Choosing"],
+   [161,2,"More traps"]
   ]},
   {"file":
    "piece-with-pages.md",
@@ -2657,7 +2657,7 @@
   ]},
   {"file":
    "social-carousel.md",
-   "hash":"59a53e7803",
+   "hash":"7b38357927",
    "tags":[
    "slide","carousel","done","post","steps","idea","checks","frames"
   ],"sections":[
@@ -2667,12 +2667,12 @@
    [24,2,"Steps"],
    [80,2,"Decision points"],
    [93,2,"Size and the bar to beat"],
-   [112,2,"Quality gate"],
-   [120,2,"Output"],
-   [128,2,"Failure modes"],
-   [140,2,"Effort"],
-   [145,2,"Choosing"],
-   [159,2,"More traps"]
+   [111,2,"Quality gate"],
+   [119,2,"Output"],
+   [127,2,"Failure modes"],
+   [139,2,"Effort"],
+   [144,2,"Choosing"],
+   [158,2,"More traps"]
   ]},
   {"file":
    "template-system.md",
