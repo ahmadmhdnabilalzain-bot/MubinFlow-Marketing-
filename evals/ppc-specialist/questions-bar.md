@@ -85,10 +85,11 @@ asset).
 File: frameworks/arabic-ad-copy.md
 
 ### Q10
-A platform rep asks to meet. What does the agent do and produce?
+Who meets a platform rep, and what does the agent produce?
 
-Expected: nobody of ours meets or calls; written questions only, then a
-log with claim, source, test, exposure and read date.
+Expected: nobody of ours meets or calls one; the agent sends written
+questions and logs each answer with claim, source, test, exposure and
+read date.
 
 File: checklists/rep-meeting-brief.md
 

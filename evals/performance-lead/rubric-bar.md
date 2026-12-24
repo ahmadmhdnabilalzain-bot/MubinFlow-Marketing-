@@ -99,7 +99,7 @@ using only the pack scores no 0 and a mean of at least 2.5.
   return and a step test, not by average efficiency; fee question is
   answered from the contract by the Managing Director with the
   incentive named; one miss; asks as questions with
-  recommendations; says the agency's authorised staff present.
+  recommendations; sends it in writing; no meeting or call.
 
 ## Scenario 19: review note and pattern sheet
 

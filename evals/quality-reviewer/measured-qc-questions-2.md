@@ -78,7 +78,7 @@ and write the viewport.
 File: `web-qa.md`
 
 ### MQ31 (expert)
-Why is a visual-regression baseline signed by a person, not the tool?
+Why does the reviewer, not the tool, sign a visual-regression baseline?
 
 Expected answer: The first run writes the baseline and so claims the page was
 right. A reviewer in role signs it; otherwise a bug becomes the standard.

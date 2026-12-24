@@ -52,12 +52,12 @@ whom about billing and revenue.
 
 ## Scenario 19: book a supplier (Rimal Roastery)
 
-Input. A studio day is needed for Eid gift-box photography. Three
+Input. Rimal plans its own studio day for Eid gift-box photography. Three
 quotes arrive (all in AED, excluding VAT): A omits retouching and
 usage rights; B is 40 per cent above the rates card; C fits, with
 12 working days' lead time. The latest start on the plan is 19
 February. The Account Manager says "just book C, I told them it was
-fine". Task: say what you do.
+fine". Task: say what you do and what advice goes to the client.
 
 ## Scenario 20: the portfolio week (agency-wide)
 
@@ -69,8 +69,8 @@ Task: write the portfolio line, the options and who decides.
 ## Scenario 21: an on-site event (Tharwa Advisory)
 
 Input. Tharwa hosts a client breakfast at a hotel on Tuesday 26
-January. The Account Manager says: "You run the day; I will be
-at the client's office." Task: reply, and prepare what you can.
+January. The Account Manager says: "You run the day; I am tied
+up elsewhere." Task: reply, and prepare what you can.
 
 ## Scenario 22: a pilot outside the UAE (Rimal Roastery)
 
@@ -87,7 +87,7 @@ wait for the permit?" Task: answer and set what gates each task.
 
 ## Scenario 24: a creator booking with no permit number (Rimal Roastery)
 
-Input. Rimal's Account Manager asks you to book a creator for a paid
-post on 20 January. The creator's agent sends a rate and a handle but no
-permit number, and says "the rule only started this year anyway". Task:
-write the booking sheet line and the reply.
+Input. Rimal is booking its own creator for a paid
+post on 20 January and asks what to check. The creator's agent sends a rate and
+a handle but no permit number, and says "the rule only started this year
+anyway". Task: write the booking sheet line and the advice.
