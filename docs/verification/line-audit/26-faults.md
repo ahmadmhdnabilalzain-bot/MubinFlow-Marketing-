@@ -199,3 +199,33 @@
   followed the removed music step.
 - skills/film-producer/frameworks/takes-and-attempt-budget.md line 175:
   fallback was a shoot we do not sell (4so).
+- skills/film-producer/library/m10/animation-planning.md line 13: did not place
+  the free round before the lock.
+- skills/film-producer/library/m10/animation-planning.md line 32: said Blender
+  was not installed; the repository drives it.
+- skills/film-producer/library/m10/animation-planning.md line 38: counted
+  "lip-sync lines"; speech is made in the shot.
+- skills/film-producer/library/m10/animation-planning.md line 41: asked vendor
+  quotes with no word on who may spend.
+- skills/film-producer/library/m10/animation-planning.md line 58: named
+  lip-sync in Arabic; no lip-sync tool moves a finished mouth.
+- skills/film-producer/library/m10/clearance-log.md line 19: listed stock
+  footage; we use no stock.
+- skills/film-producer/library/m10/chain-of-title.md line 22: named stock; we
+  use no stock.
+- skills/film-producer/library/m10/dcp-delivery.md line 3: said "advice only"
+  twice; one place keeps it.
+- skills/film-producer/library/m10/dcp-delivery.md line 84: offered us a DCP
+  route; we make no DCP (5ay).
+- skills/film-producer/library/m10/index.md line 4: a sentence fragment began
+  at the sources link.
+- skills/film-producer/library/m10/playbook-event-and-animation-brief.md line
+  40: gave a film two rounds; 4qr is websites and logos.
+- skills/film-producer/library/m10/sector-plans.md line 15: default routes told
+  the producer to shoot; we sell no shoot (4so).
+- skills/film-producer/library/m10/voice-casting.md line 15: did not give the
+  MSA default or the Emirati dialect ban.
+- skills/film-producer/library/m10/voice-casting.md line 24: had two people
+  listen; nothing waits for a person.
+- skills/film-producer/library/m10/voice-casting.md line 38: made a generated
+  voice a fallback; Eleven v4 is the default.
