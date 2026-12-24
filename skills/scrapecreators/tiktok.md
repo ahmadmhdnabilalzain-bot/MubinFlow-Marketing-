@@ -106,8 +106,9 @@ language and region-tagged search, and say it is an inference.
 - Using `region` as a country filter: it sets the proxy only
   ([S14614]); a UAE creator's posts are not filtered by it.
 - Adding `download_media=true` to every video call: 10 credits each
-  when media is found; fetch media only for the few the client will
-  use, and never keep a creator's video beyond the task's need.
+  when media is found; fetch media only for the few you will study, put
+  none of it in a client piece (4pk, 4mt) and keep it no longer than the
+  task needs.
 - Counting `user_count` on a sound as unique creators.
 - Treating an empty comments page as an error: it costs 0 and ends
   the chain.

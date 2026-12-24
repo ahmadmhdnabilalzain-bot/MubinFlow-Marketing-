@@ -15,10 +15,11 @@ photograph with a caption.
 
 ## The shape of `design`
 
-- copy: { en, ar }, each { headline, kicker, body, cta, stat }. Headline at
+- copy: one entry for each language the client chose (en, ar; 5bf), each
+  { headline, kicker, body, cta, stat }. Headline at
   most 70 characters, kicker 28, body 140, cta 24, stat 12. The words are the
-  client's own and say only what the brief holds. Arabic is formal Modern
-  Standard Arabic written for its reader, not a translation of the English.
+  client's own and say only what the brief holds. Arabic, where chosen, is
+  formal Modern Standard Arabic written for its reader, not a translation.
 - family: one of hearth, crumb, menu, atelier, poster, collage, ledger,
   statement, panel, blueprint, billboard, monolith, mirror, arch, leaf,
   keepsake, listing. A family is
@@ -79,14 +80,15 @@ photograph with a caption.
   covers the headline.
 - trend: { format: caption | grid, reply, labels, allowNames }. A caption
   over the picture (caption format: the headline is the caption, at most 70,
-  and an optional reply line of 60 given as { en, ar }) or a two by two
-  reaction grid (exactly four labels of 24 in each language, given as
-  { en: [..], ar: [..] }). It is its own layout: give it no family,
-  variants, loop or overlay. It never names a real person: a capitalised
+  and an optional reply line of 60 given per chosen language) or a two by two
+  reaction grid (exactly four labels of 24 in each chosen language, given as
+  { en: [..], ar: [..] } for those chosen). It is its own layout: give it no
+  family, variants, loop or overlay. It never names a real person: a capitalised
   place or product in a line (Al Karama) is listed in allowNames.
 - sizes: the post again in other network sizes from the same copy: 1:1, 4:5,
   1.91:1 (LinkedIn), 2:3 (Pinterest), 16:9 (X), 4:3 (Google Business Profile).
-- variants: { hooks, ctas, families }, hooks and ctas being English lines.
+- variants: { hooks, ctas, families }, hooks and ctas being lines in the
+  post's main language.
   One idea into a matrix of hook by call
   to action by family, at most 12, each labelled so a later report reads
   which trait won. Use it when the client wants to test, not for every post.

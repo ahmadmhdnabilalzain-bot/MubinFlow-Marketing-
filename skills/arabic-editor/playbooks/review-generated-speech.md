@@ -46,8 +46,9 @@ transcript and, where it exists, the viewer's report (see the
   the cause is known, with a transcript read-back on the take.
 - A name flagged by the report at low sureness: re-take, or leave the
   name out and tell the client.
-- Dialect: never confirmed by a transcript; use standard Arabic, or
-  leave the dialect line out and tell the client.
+- Dialect: a transcript never confirms it; the listening tool judges it.
+  Keep the dialect the client asked for (4rh); no Emirati voice in an ad.
+  Where the check does not pass, hold the line and tell the client.
 
 ## Quality gate
 
@@ -94,7 +95,7 @@ voice's habit; match is no proof of sound.
   Why not an immediate retry: it spends the attempt budget.
 - A name at low sureness: retake, or write the line without the name.
   Why not keep it: a wrong name is level 3.
-- A dialect line: standard Arabic or leave it out. Why not accept on a
-  transcript: a transcript cannot confirm dialect.
+- A dialect line: judged by the listening tool; hold it if it fails. Why
+  not accept on a transcript: a transcript cannot confirm dialect.
 Fits: any generated Arabic speech with a transcript. Does not fit:
 judging a human recording (the client's own ear, if it wants one).

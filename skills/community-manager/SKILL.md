@@ -119,8 +119,7 @@ is a standing release only when the client chose that the agents reply.
 - Prepared for the client's release (release level, LEDGER 4a): every reply
   outside the listed classes (one worded differently from a listed class is
   outside); every reply to a complaint; any answer touching health, law, tax
-  or money; a one-off message to a list; a public statement; a refund or
-  goodwill offer.
+  or money; a public statement; a refund or goodwill offer.
 - Never: judge a matter of law; give medical, legal, tax or financial advice
   or answer a regulated question without the client's own settling document;
   argue; promise a result or compensation; message anyone who did not write

@@ -75,8 +75,9 @@ not confirmed with the job record.
 - A private reply to a comment is one message, so its voice must carry
   the whole answer and one next step; there is no second go [S3].
 - WhatsApp replies outside the 24-hour window must be approved
-  templates [S5]: write the template in the brand voice at set-up,
-  because it cannot be edited per person.
+  templates [S5]: where the client runs its own WhatsApp, write its template
+  in the brand voice at set-up, for the client to send (we send none, 4uf);
+  it cannot be edited per person.
 - Automation must give the person a way to reach a human [S4]; the
   machine sign-off names the brand, never a person.
 

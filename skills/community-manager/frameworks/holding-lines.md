@@ -45,8 +45,8 @@ line; the client approves; the client releases it as a machine class
 - LinkedIn comment
   - EN: Thank you for raising this. <Role> will contact you by <time>.
   - AR: شكراً لطرح الموضوع. سيتواصل معكم <role> قبل الساعة <time>.
-- Google review: none; reply in the morning, per the reviews
-  playbook.
+- Google review: no automatic line; draft the reply at once, per the
+  reviews playbook.
 
 Instagram and Facebook lines are automatic inside the window;
 TikTok, X and LinkedIn lines are public replies sent by a person or by a

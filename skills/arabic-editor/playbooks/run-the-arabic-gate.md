@@ -110,7 +110,8 @@ Who: the system, using `packages/arabic-check` (render in the real
 font, shaping, Tesseract `ara` read-back) and a Claude Opus vision
 read.
 
-1. Render the real file (page, picture, frame or PDF page).
+1. Render the real file (page, picture or PDF page; for film, a cropped
+   still of each Arabic caption only, 4ox).
 2. Claude Opus reads the image back as text, told nothing of the
    source.
    It is the main read: classic OCR is weak on Arabic, and vision

@@ -3,7 +3,8 @@
 > Part of the ads management service (LEDGER 4uo), not content creation.
 
 Invented client. An optician with two shops in Sharjah asks for "someone
-on the comments" and funds a part-time seat. It shows the method in
+on the comments" and funds a part-time seat for its own people (our agents
+still answer within 15 minutes, at any hour). It shows the method in
 [contact hours](../frameworks/contact-hours-matrix-and-cover-gap.md) and
 [cover budget](../frameworks/cover-budget-and-honest-figure.md).
 
@@ -41,13 +42,13 @@ alerts for the urgent classes. The gap: Thursday 12:00 to Saturday
 reads for about 54 hours"; the holding line covers those hours inside
 the window.
 
-Handling need: 9 hours a week of reading and replies. Run: `node
-scripts/rates.mjs cover --hours 4,4,4,4,4,2,0 --events 5-6 --handling 9
+Handling need: 9 hours a week of reading and replies. Apply by reading:
+`scripts/rates.mjs cover --hours 4,4,4,4,4,2,0 --events 5-6 --handling 9
 --seat 6` gives seats 2: the funded seat of 6 hours is short by 3.
 
 ## The headline figure
 
-Written once: "2 agents' funded hours, with the check steps inside
+Written once: "2 of your people's funded hours, with the check steps inside
 them." No separate lever or price is offered. Not "2, or 2 plus
 one".
 
@@ -57,4 +58,4 @@ one".
 - 4 to 5 health questions a week arrive off the list.
 - Urgent route: app alert and email to the manager inside 15 minutes.
 - Gap: about 54 hours, holding line only.
-- Headline: 2 agents, checks inside.
+- Headline: 2 of the client's people, checks inside.

@@ -10,9 +10,10 @@ e-mail at once.
 Check: the municipality's last inspection card (held by the client)
 and batch records for that week. No complaint on file.
 Hour 3: 24 mentions; one comment said "my cousin was sick".
-Do not argue; ask the person to message so the shop can look.
+Do not argue; our replies wait, and one holding line in the client's
+released wording may ask the person to message so the shop can look.
 
-The correction (Arabic first, same length in English): "We heard a
+The correction (both chosen; Arabic first, same length): "We heard a
 claim about our dates cake. Our kitchen is inspected and our
 batch records for the week are clear; the inspection card is on every
 shop wall. If anyone was unwell after eating with us, message us so

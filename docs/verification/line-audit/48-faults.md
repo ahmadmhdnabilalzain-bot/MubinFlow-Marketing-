@@ -137,3 +137,6 @@ Line numbers are those of the text as read.
 - `skills/zernio/playbook-schedule-a-month.md`:
   Safe-stop resumed on the managing director go; a restart is the client
   release. Now says so.
+
+- skills/zernio/media-and-uploads.md (page reading, reading-4): said 30 fps; now
+  film keeps its own rate. Rule 5ai.

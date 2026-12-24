@@ -96,8 +96,8 @@ Fictional client, made-up pages: Rimal Roastery, `rimalroastery.example`.
   - because: F2
   - effect: an Arabic-speaking customer can buy without meeting English
   - effort: large
-  - needs: a connection to the store so the pages can be changed
-  - can start: after-connection
+  - needs: the client's team to put the Arabic on the store pages
+  - can start: needs-client
 - O2: Ask the owner to choose one Arabic form of the name and say how
   it is pronounced; then write it first in the `arabic-brand-sheet`.
   - because: F1
@@ -111,8 +111,8 @@ Fictional client, made-up pages: Rimal Roastery, `rimalroastery.example`.
   - effect: the Arabic already live reads without a fault a reader
     notices
   - effort: small
-  - needs: a connection to the store to apply the fixes
-  - can start: after-connection
+  - needs: the client's team to apply the fixes on the store
+  - can start: needs-client
 
 ## Not assessed
 
@@ -146,7 +146,7 @@ Fictional client, made-up pages: Rimal Roastery, `rimalroastery.example`.
 | Item | Owner | Due |
 |---|---|---|
 | Choose the Arabic form of the name | Layla | 2027-03-02 |
-| Grant access to the store pages | Omar | 2027-03-02 |
+| Put the Arabic fixes on the store pages | Omar | 2027-03-02 |
 
 ## Hand-off
 

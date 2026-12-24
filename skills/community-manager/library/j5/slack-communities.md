@@ -19,7 +19,7 @@ members [S8107]. Starting set: #welcome-and-rules, #announcements
 (posting restricted), #introductions, one topic channel per core need
 (up to 6 [judgment]), #help, #feedback, a private #moderators.
 Archive a channel with no post in 60 days [judgment]. Name channels by
-purpose, English first, with an Arabic topic line.
+purpose, in the client's chosen language or languages.
 
 ## Plan and bots
 

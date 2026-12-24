@@ -72,12 +72,12 @@ date read before acting.
    build a test file with a grid and send it to be shown before the
    campaign date.
 2. **Legibility rule.** Set the smallest text at 4 percent of screen
-   height for roadside viewing and 2 percent for mall screens, then
-   confirm by viewing from the real distance [judgment].
+   height for roadside viewing and 2 percent for mall screens, then check
+   on a copy scaled to the viewing distance [judgment].
 3. **Daypart versions.** Produce a morning and an evening version where
    the owner allows daypart booking.
-4. **Arabic and English lock-up.** Provide both orientations of the
-   lock-up so the owner can show either by location.
+4. **Language lock-ups.** Make a lock-up in each language the client chose,
+   so the owner can show each by location.
 
 ## Choosing
 - Roadside digital billboards: static or low-motion frames, large type,

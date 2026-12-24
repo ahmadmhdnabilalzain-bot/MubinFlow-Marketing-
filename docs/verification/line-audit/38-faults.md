@@ -555,3 +555,10 @@ Line numbers are those of the text as read.
 
 - `skills/quality-reviewer/owner-terms.md` line 19: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+- skills/scrapecreators/recipes-trends.md (page reading, reading-4): said
+  "rising" on two counts; now ratio 2.0 and second source. Rule settled: rising.
+- skills/scrapecreators/terms-and-privacy.md (page reading, reading-4): said
+  outreach on release; now we send none. Rule 4uf.
+- skills/scrapecreators/tiktok.md (page reading, reading-4): said fetch media
+  the client will use; now study only. Rule 4pk, 4mt.

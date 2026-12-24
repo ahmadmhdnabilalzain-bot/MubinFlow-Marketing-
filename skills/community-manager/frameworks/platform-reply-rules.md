@@ -107,8 +107,9 @@ not, the window closes and you reply publicly instead. [S3]
   reply only if the answer needs their details. Not a DM list.
 - A customer wrote in the last 24 hours: free-form reply, a route to a
   person. Not a template.
-- The window has closed and the client wants to follow up: an approved
-  template, and only if the person opted in. Not a free-form message.
+- The window has closed and the client wants to follow up: the client's own
+  team sends its approved template, only if the person opted in; we do not
+  answer WhatsApp (4gj, 4ho). Not a free-form message.
 - Someone commented but never messaged: one Instagram private reply
   inside 7 days. Not WhatsApp, which needs opt-in.
 - A tool offers to automate replies: check it uses the platform's API

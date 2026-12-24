@@ -12,7 +12,7 @@ safety.
    checkable fact and its proof are in hand.
 3. If it touches health, money, safety or law: level 3, pass it up
    ([matter up](../../playbooks/pass-a-matter-up.md)).
-4. Draft the correction in Arabic and English, same length, no
+4. Draft the correction in each chosen language, same length, no
    repeat of the claim in the first line. The client releases it.
 5. Post once where it spread; pin; answer genuine questions beneath
    in thread.
@@ -23,7 +23,7 @@ safety.
 
 - The proof is checkable by a stranger.
 - The claim is not repeated as a headline.
-- Both languages say the same.
+- Every language version says the same.
 - The client's release is in the log.
 - One post only.
 

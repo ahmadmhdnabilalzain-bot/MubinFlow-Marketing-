@@ -68,12 +68,12 @@ figure without the form.
 
 - Placements named on Careem's ads page: splash screen (100 percent
   share for 3 seconds), masthead, homepage banner, post-transaction
-  ads, map icon and crown banner, lead ads, push notifications,
-  emailers; Quik units (mini-app and pre-search banners, branded
-  product carousel, search and category banner, product listing
-  ads); Food units (brand of the day, subpage banners, sponsored
-  listings); out-of-app units (bags, flyers, delivery boxes, bike
-  wraps, MUPI, Hala in-car screens) [S100].
+  ads, map icon and crown banner, lead ads, push notifications and
+  emailers (both not ours, 4uf); Quik units (mini-app and pre-search banners,
+  branded product carousel, search and category banner, product listing ads);
+  Food units (brand of the day, subpage banners, sponsored listings); out-of-app
+  units (bags, flyers, delivery boxes, bike wraps, MUPI, Hala in-car screens)
+  [S100].
 - The page links "Download creative specs" for every placement, but
   the file sits behind a form: no pixel, weight or length figure was
   read [unverified]. Request it from Careem Ads sales before design.

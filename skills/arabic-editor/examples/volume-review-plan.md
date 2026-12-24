@@ -29,8 +29,8 @@ client's label order. A is 2.75 hours; B and D carry the label
 "should" and D is copied widely, so B and D follow (4.5 hours); that
 is 7.25 hours, leaving 1.25 hours, which reads 500 words of C. Words
 read: 1,100 + 1,200 + 600 + 500 = 3,400 in 8.5 hours. The other 1,600
-words of C go back "not reviewed", and the account manager tells the
-client so before the deadline.
+words of C are queued with an honest new date and stay "not reviewed"
+until read; the account manager tells the client before the deadline.
 
 ## First four lines of tranche A
 

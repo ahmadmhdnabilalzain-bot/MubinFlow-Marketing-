@@ -342,3 +342,9 @@ Line numbers are those of the text as read.
 
 - `skills/seo-specialist/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+- skills/social-design/SKILL.md (page reading, reading-4): said copy and hooks
+  fixed to both or English; now chosen and main language. Rule 5bf.
+- skills/social-listening/arabic-sentiment-research.md (page reading,
+  reading-4): said test other models; now our seat or the vendor's label. Rule
+  4nb; settled: models.

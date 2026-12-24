@@ -130,7 +130,8 @@ Proposed forms for the term base. Each is [unverified] until the product or
 sheet confirms it; the editor offers them, never applies them [unverified]:
 
 - AI agents `وكلاء الذكاء الاصطناعي` (not `الوكلاء الذكية`: smart is not AI,
-  and the human plural takes the human-plural adjective).
+  and the human plural takes the human-plural adjective). On our own site
+  the English says "smart", not "AI" (4kl, 4to).
 - SEO: `تحسين الظهور في محركات البحث (SEO)`, spelled out on first use.
 - GEO: no settled Arabic; describe it in plain words and keep (GEO).
 - Demo: `عرض توضيحي` (a demonstration) against `عرض تجريبي` (a trial); ask

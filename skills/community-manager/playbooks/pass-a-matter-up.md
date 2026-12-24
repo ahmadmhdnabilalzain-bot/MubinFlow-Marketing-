@@ -110,8 +110,8 @@ hand-up at random and says whether they could act from it alone.
 
 - Law or regulator: leave the post out, tell the client plainly what
   is needed. Not a holding reply.
-- A person at risk: one private line with the emergency number, then
-  the urgent alert. Not the client contact first.
+- A person at risk: the public reply asks them to call the emergency
+  number, then the urgent alert. Not the client contact first.
 - Press: nobody outside the chain, Account Manager decides. Not a
   public "no comment".
 - A level 2 at night: hand up now; the client's person answers at their

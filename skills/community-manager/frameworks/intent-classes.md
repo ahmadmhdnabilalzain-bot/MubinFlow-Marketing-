@@ -35,7 +35,7 @@ Windows are set in [response windows](response-windows.md).
   emergency number. 15 minutes, any hour. A reaction already over
   ("I had a rash last week") is a safety report: level 2, or level 3
   on a second report; see [escalation](escalation-speed.md).
-- **suggestion**: "why not offer X". draft. 48 hours; goes to the
+- **suggestion**: "why not offer X". draft. 15 minutes; goes to the
   weekly ideas list.
 - **mention or tag**: the brand named in a story or post. machine for a
   like, draft for a reply. 15 minutes; ask before reposting.

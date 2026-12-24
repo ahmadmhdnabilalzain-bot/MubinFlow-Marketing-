@@ -216,6 +216,9 @@ of the output (platform-specs ads/meta-advantage-creative.md).
 
 ## Machine translation settings that change Arabic output
 
+We write and translate Arabic with our own Claude seats (4nb, 4mn). These
+settings serve only to judge a client's own machine text.
+
 Verified: 2026-12-24 on the vendors' own pages for Arabic in DeepL's list and
 for Google's glossary rules [S13714][S13715]. The rest was not on those pages
 and is [unverified]: check the live endpoint.
@@ -256,8 +259,8 @@ and is [unverified]: check the live endpoint.
 - Surface tells under the threshold above: edit. Why not rewrite:
   the minimal-edit rule keeps the author's voice.
 - Terms drifting across a large set: build a glossary from the term
-  base and retranslate. Why not hand fixes: they do not hold on the
-  next run.
+  base and retranslate with our seats. Why not hand fixes: they do not hold on
+  the next run.
 - Tone off but meaning right: adaptive examples or a style prompt
   with three sheet-approved lines. Why not a formality flag alone:
   Arabic support for it is unconfirmed.

@@ -32,7 +32,7 @@ Open the admin screen and confirm before promising a pin to a client.
 ## Method
 
 Rule: one post, one ask. Starting point: 40 to 90 words; the ask in
-the first line; Arabic and English as two posts or two clearly cut
+the first line; two chosen languages as two posts or two clearly cut
 halves, never a blend in one sentence [judgment]. When to depart:
 a rules post may run longer if it is structured as a list a member can
 scan; a notice about money, safety or a deadline carries the date and

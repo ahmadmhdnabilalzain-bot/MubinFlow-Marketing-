@@ -58,7 +58,8 @@ at least 400 x 300 px [S31].
 
 - Instagram feed images take 1.91:1 to 3:4 at 1080 px wide; make
   1080 x 1350 px. Reels and Stories are
-  1080 x 1920 px, H.264, 30 fps [S22]. All carousel items follow the
+  1080 x 1920 px, H.264 [S22]; a film keeps its own frame rate, 24
+  cinematic, 30 to 60 other motion (5ai). All carousel items follow the
   first item's ratio [S20].
 - Snapchat expects 9:16 [S30].
 

@@ -207,9 +207,9 @@ limits; these operational limits are new in this file.
   our films run 30 to 45 seconds, 60 at most [judgment]. Not for support
   content people search for; a carousel
   with alt text lasts longer in saves.
-- Time-bound offer: Story, 24 hours, with link sticker added by hand
-  because the API cannot add stickers. If the plan is a scheduler,
-  say so in the brief and put the link in the bio instead.
+- Time-bound offer: Story, 24 hours, with link sticker added by hand by
+  the client's own person, because the API cannot add stickers. If the plan is a
+  scheduler, say so in the brief and put the link in the bio instead.
 - Arabic and English in one asset: two carousels or two Reels, one
   per language, rather than one caption mixing both; the caption cap
   is characters, but readers see two or three lines [judgment].
@@ -220,6 +220,6 @@ against the page text by script, with every mismatch read by hand: [S38] [S7]
 [S14400] [S127] [S129] [S130] [S131] [S12] [S15] [S126].
 Not readable today (bot check, script-only page or empty): [S128]. Lines
 resting only on them keep the earlier dated reading and are [unverified] until
-a person opens the page.
+an agent opens the page.
 Items tagged [judgment] are the pack's own methods; the vendor settings they
 rest on are the ones cited in the section above them.

@@ -53,9 +53,9 @@ grown beyond search [S818]. Older notes and tools still say Search Ads.
 - Images for search results and Today tab ads: 3:2, 1920 x 1280 to
   3840 x 2560 px; JPEG, JPG or PNG. Make 1920 x 1280; the top of the
   range only for a still that needs it, never a film.
-- Video (search results only): 3:2, same pixel range; 5 to 30
-  seconds; 30 or 60 fps; MP4, M4V or MOV. Audio may be included but
-  does not play.
+- Video (search results only): 3:2, same pixel range; 5 to 30 seconds;
+  30 or 60 fps; MP4, M4V or MOV. Audio may be included but does not play.
+  The size is above our 1080p ceiling (4vz, 5ay): we make none and use a still.
 - Embedded text is allowed and can be localised by country.
 - Assets are uploaded in App Store Connect and approved there, then
   approved again in Apple Ads. The page says use "at a later date";

@@ -24,8 +24,9 @@ accounts, not one big post (reading-the-data.md).
    not a trend.
 4. Repeat 7 days later with the same query; compare posts per day and
    distinct creators.
-5. Output: "rising" needs both counts up in two reads; "flat" or
-   "falling" otherwise.
+5. Output: "rising" needs both counts up in two reads, a ratio of 2.0 or
+   more and a second kind of source agreeing; a ratio from 1.25 with z of
+   3 or more is an "early sign"; "flat" or "falling" otherwise.
 
 Caution: TikTok may return duplicate results from search, and `region`
 sets only the proxy, it does not filter posts to a country [S3]

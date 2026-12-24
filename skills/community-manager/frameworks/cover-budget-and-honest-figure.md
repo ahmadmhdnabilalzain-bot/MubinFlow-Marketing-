@@ -107,11 +107,11 @@ A few funded hours are a design, not a thinner copy of full cover.
 
 ## 7. The headline figure
 
-One figure, not two. The staffing headline is the number of agents the
-funded hours need, with the check steps (reading, the second look,
-the log) counted inside those funded hours.
+One figure, not two. The staffing headline is the number of the client's
+own people the funded hours need, with the check steps (reading, the second
+look, the log) counted inside those funded hours.
 
-1. Write "<n> agent(s)" once, from the rounded-up seats in section 6.
+1. Write "<n> of your people" once, from the rounded-up seats in section 6.
 2. The check steps are inside the funded hours; do not add one for them.
 3. Offer no separate lever and quote no price: extra work is a new
    order, placed and paid first. Comments and DMs are answered by our

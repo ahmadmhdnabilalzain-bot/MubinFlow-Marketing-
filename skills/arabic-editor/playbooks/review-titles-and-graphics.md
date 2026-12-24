@@ -11,7 +11,7 @@ graphic's text layer.
 
 - The title sheet: one row per piece of on-screen text, with text,
   language, direction, numerals and timing.
-- Still frames or exports; where the design has a text layer, the
+- Still exports (film: cropped caption stills, 4ox); with a text layer, the
   layer's text.
 - The Arabic brand sheet (`arabic-brand-sheet`).
 
@@ -25,11 +25,11 @@ graphic's text layer.
 3. **Check the row's data**: language, direction (rtl for Arabic),
    alignment, and the numerals field against the sheet's digit
    family. Done when every Arabic row says rtl and one digit family.
-4. **Read the frames.** Read the text you can see in each still and
+4. **Read the stills.** Read the text you can see in each still and
    compare it with its row. Done when each visible Arabic line is
    matched to a row; a word that differs, or a row not shown, is a
    finding. A read from a picture can be wrong, so say "read from the
-   frame" in the finding.
+   still" in the finding.
 5. **Send what shaping decides to the machine check**: that letters
    connect, that marks sit right, that brackets and punctuation fall
    on the correct side, that nothing is clipped. The agent cannot

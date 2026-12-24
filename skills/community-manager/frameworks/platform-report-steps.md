@@ -20,8 +20,8 @@ Each platform lists: reply, private message, hide, delete, report, and
 the limit that bites. "Connector" means what `reply_send` and
 `comment_moderate` can do; block is always by hand. Where a help page
 did not load as text it says `[unverified]`: the developer or policy
-page gave the rule, and a person confirms the menu path in the app on
-the day.
+page gave the rule; confirm the menu path on the day, or record it as
+unverified (4er).
 
 ## Facebook (Pages)
 
@@ -184,8 +184,8 @@ Advice only: we do not answer WhatsApp chats.
 
 1. Keep evidence first: screenshot with the time, handle, URL.
 2. Act by the written rule (a rule number in the log).
-3. A person files the platform report; you give the person the item,
-   the policy line broken and the evidence.
+3. The client's own person files the platform report; you give them the
+   item, the policy line broken and the evidence.
 4. Log the time, the reference and the platform's answer when it comes.
 5. Do not retry with other words after a refusal. A report is not an
    outcome: re-check at 48 hours and tell the Account Manager.

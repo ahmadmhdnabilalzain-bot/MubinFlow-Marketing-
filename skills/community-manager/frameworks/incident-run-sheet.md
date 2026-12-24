@@ -47,8 +47,8 @@ in `community-rules`.
 - +45 (Action: Statement approved and posted by the client, or the approved
   night line used; fresh Arabic marked unreviewed is not posted; Owner: client;
   Done when: post time logged)
-- every 30 (Action: Re-rate; new facts only get a reply; Owner: you; Done
-  when: log entry)
+- every 30 (Action: Re-rate; log new facts and pass them up; Owner: you;
+  Done when: log entry)
 
 Nobody phones. The alert and email repeat every 15 minutes until
 answered. If nobody answers in the clock (15 minutes at level 4), alert
@@ -81,13 +81,13 @@ the public reply, to call the emergency number.
    Check the ones that run without you: DM auto-replies, keyword
    triggers, Messenger greetings, "thanks" bots. These are the ones that
    send a cheerful line under a disaster.
-9. **Do not reply to everyone.** After the one line, answer only new
-   facts and requests for a private route.
+9. **Do not reply to everyone.** After the one released holding line our
+   replies in the thread wait; pass new facts up.
 10. **Arabic at any hour.** An Arabic statement posts when the automated
-    Arabic check passes; otherwise the approved Arabic line posts. The
-    residual risk is written in the ledger. The English statement may
-    post on the owner's written approval, with the Arabic beside it;
-    where no approved Arabic line covers the incident, the post says a
+    Arabic check passes and the client has released it; otherwise the approved
+    Arabic line posts. The residual risk is written in the ledger. The English
+    statement may post on the owner's written approval, with the Arabic beside
+    it; where no approved Arabic line covers the incident, the post says a
     person will update at a clock time, and that time is kept.
 11. **Conflicting orders.** See
     [conflicting instructions](incident-conflicting-orders.md).

@@ -200,3 +200,14 @@
   only a finished still, for print past the model's largest size, last,
   inventing no detail; never a face or a film."; why: Upscaling: one wording
   everywhere (lead, sweep 7 ruling 1).
+
+- skills/google-data/SKILL.md (page reading, reading-4): said client releases
+  spend with a figure; now managing director; no cost shown. Rule 4bn, 5ca.
+- skills/google-data/pagespeed-metrics.md (page reading, reading-4): said weekly
+  field points; now only within a search order. Rule 4qt, 4rz.
+- skills/google-data/pagespeed-recipes.md (page reading, reading-4): said
+  recheck weekly; now only within a search order. Rule 4qt, 4rz.
+- skills/google-data/youtube-quota.md (page reading, reading-4): said figure
+  shown to the client; now to the managing director. Rule 4bn.
+- skills/google-data/youtube-terms-errors.md (page reading, reading-4): said ask
+  counsel; now do not do the thing; show no rate. Rule 4er.

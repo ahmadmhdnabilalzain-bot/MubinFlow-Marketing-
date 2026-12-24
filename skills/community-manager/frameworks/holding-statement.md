@@ -44,8 +44,8 @@ it will not happen again, an emoji.
 
 ## After posting
 
-- Pin it where the people are; reply to new facts only; never reply
-  with the statement twice in one thread.
+- Pin it where the people are; our replies in the thread then wait, and
+  new facts go up, not into the thread.
 - Update at the promised time even if the update is "still checking".
 - Log the post time; re-rate the level every 30 minutes.
 ```

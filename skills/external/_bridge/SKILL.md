@@ -111,6 +111,11 @@ Where a brought-in skill differs from these, follow this list.
 - **No questions.** Never send a draft to the user for changes, or ask
   where a video is published. The signed brief decides, and it gives the
   language; none is assumed.
+- **App screens.** In a film they are the client's own recording or capture,
+  never rebuilt in code, whatever a motion skill or its prompts say (5bd).
+- **Nothing drawn by code.** No object, scene, liquid, symbol, globe or
+  mascot is drawn by code: use a real picture, film or model. Code makes
+  lettering, layout and plain colour only (5bc, 5bd).
 
 ## What stays as it is
 

@@ -25,9 +25,8 @@ number with its basis; none here is a promise of a result.
   median hides the night; always show the 90th. The public expectation
   is a first reply inside the hour. [S16]
 - **Weekly active followers**: followers who touched the account in a
-  week (accounts engaged) over followers; about a third is typical in
-  one 2026 survey outside the Gulf. Use as a prior, set the client's
-  own baseline. [S41]
+  week (accounts engaged) over followers [S41]. Set the client's own
+  baseline; no figure from another market is a prior (4fq).
 - **Resolution**: complaints with a date or fix given inside 24 hours,
   and closed inside 5 working days [judgment]. Count a complaint
   closed only when the person or the client contact says so.

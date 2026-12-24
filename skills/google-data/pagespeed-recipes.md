@@ -79,8 +79,8 @@ These are patterns to check for, not facts about any site.
 
 - After a fix, field data moves only as new visitors accumulate;
   do not promise it in days. The collection window is not stated
-  in the pages read: record the date and recheck weekly
-  [judgment].
+  in the pages read: record the date and, within a search order only
+  (no watch on a delivered website, 4qt, 4rz), recheck weekly [judgment].
 - Retest in the lab the same day to confirm the mechanism.
 
 ## 6. Hand-offs

@@ -49,7 +49,7 @@ draft; it does not post, whoever wrote it.
 - "My pillow arrived torn" (Class: complaint; Action: named person, private;
   Public line: none that names the buyer)
 - Urdu: a short objection (Class: outside the rules; Action: flag; Public
-  line: "Thank you for telling us. You can call <number>.")
+  line: none; our replies wait at this level)
 
 ## Statement (drafted, not posted until read and released)
 

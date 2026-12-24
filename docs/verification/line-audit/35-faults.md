@@ -284,3 +284,21 @@
 
 - `skills/performance-lead/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+- skills/platform-specs/ads/dooh.md (page reading, reading-4): said view from
+  real distance; Arabic and English; now scaled copy; chosen languages. Rule
+  4er, 5bf.
+- skills/platform-specs/ads/meta-advantage-creative.md (page reading,
+  reading-4): said translation and generated features on trial; now off. Rule
+  5bf, 4pa, 4zm.
+- skills/platform-specs/ads/microsoft-apple-ads.md (page reading, reading-4):
+  said Apple video above 1080p; now not made; use a still. Rule 4vz, 5ay.
+- skills/platform-specs/ads/noon-talabat-careem.md (page reading, reading-4):
+  said push and email placements listed; now marked not ours. Rule 4uf.
+- skills/platform-specs/api-limits.md (page reading, reading-4): said
+  high-volume WhatsApp advice; now client's own sends. Rule 4uf.
+- skills/platform-specs/delivery-ceilings.md (page reading, reading-4): said 30
+  fps master; size to TV use; now own frame rate; 1080p or 720p. Rule 5ai, 5ay.
+- skills/platform-specs/organic/instagram.md (page reading, reading-4): said
+  unnamed person adds sticker, opens page; now client's person; an agent. Rule
+  4er.

@@ -40,9 +40,9 @@ number as read, and what it does not tell you.
    beats one that is not [S15][S12][S13].
 2. As a reason to test. None of these results is the accuracy of a
    vendor tool on the client's posts.
-3. As a way to pick what to test: an Arabic-tuned model, a general
-   chat model with a frozen prompt, and the vendor's own label.
-   Pick two or three, not ten.
+3. As a way to pick what to test: our own Claude seat with a frozen
+   prompt, and the vendor's own label. Ask for no model we have not set
+   up (4nb).
 4. Check the data. Look at the platform, years and countries in a
    dataset before comparing it to Gulf posts; the study sources above
    do not say they hold a Gulf-specific test set [judgment].

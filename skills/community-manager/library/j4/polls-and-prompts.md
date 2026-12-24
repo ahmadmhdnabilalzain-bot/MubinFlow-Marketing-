@@ -28,9 +28,9 @@ Starting point (all [judgment]):
   only after their written yes; credit them by name as they choose.
 - **Cadence**: one prompt a week, one poll a month, one spotlight a
   month. A fixed day and time; keep Friday 12:30 to 14:00 clear.
-- **Arabic and English**: post the prompt in both when the group is
-  mixed; keep each version idiomatic, not literal. The Arabic passes the
-  Arabic gate (4me) before a first post.
+- **Languages**: post the prompt in each language the client chose (5bf);
+  keep each version idiomatic, not literal. The Arabic passes the Arabic
+  gate (4me) before a first post.
 
 When to depart: a space with brisk talk needs fewer prompts; a quiet
 one may need two a week for a month. A news channel runs a poll but

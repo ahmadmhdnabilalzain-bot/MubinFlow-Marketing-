@@ -36,7 +36,7 @@ use complies.
   (`packages/connect-youtube`).
 
 The pages read do not address training a model on API data; do
-not train on it, and ask counsel. API data is YouTube's; the product
+not train on it. API data is YouTube's; the product
 shows it with its date and source and does not claim ownership.
 
 What this means for the product:
@@ -46,8 +46,8 @@ What this means for the product:
    from stored old reads past 30 days is outside the policy as
    read. Say so to the lead before promising a trend dashboard.
 3. Competitor benchmarks: the "do not aggregate" line makes
-   multi-channel aggregates a legal question; ask counsel before a
-   public "league table". [judgment]
+   multi-channel aggregates a legal question; build no public "league
+   table". [judgment]
 4. Never save thumbnails or films; link to them.
 
 ## Displaying data
@@ -118,7 +118,8 @@ this file had not said:
   returned figures, dated; where your own figures sit beside them,
   label them as not from YouTube [S14337]. A strategist may compute
   a rate by hand in a working note for a decision; whether a
-  client-facing rate is allowed is a question for counsel [judgment].
+  client-facing rate is allowed is not settled, so show none (4er)
+  [judgment].
 - Display the most current data available; older figures may be shown
   if presented accurately in the context of time [S14337].
 - Stored non-authorised statistics: 30 days at most, then delete or

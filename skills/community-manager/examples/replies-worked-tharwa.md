@@ -30,7 +30,7 @@ AED 300k."
   one of our advisers will message you privately today."
 - Hand-up: to the managing partner, level 2, with the exact words. The
   figure stays in the private thread. Logged: first response 11
-  minutes, window 60.
+  minutes, window 15.
 - Why: any "yes" or "no" is advice; a figure in public invites a
   second set of facts into a thread everyone reads.
 
@@ -40,7 +40,7 @@ Comment: "You gave me wrong VAT advice and I lost AED 12,000. I will
 report you."
 
 - Class: law and money; a threat to report. Level 4, 15 minutes.
-- Public line, from the Account Manager's wording: "We are sorry to hear
+- Public line, in the client's released wording: "We are sorry to hear
   this and take it seriously. A partner will contact you privately
   today."
 - Not done: no apology for the advice, no denial, no figure, no hiding.

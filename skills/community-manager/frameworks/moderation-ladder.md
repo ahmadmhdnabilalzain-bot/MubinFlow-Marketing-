@@ -33,10 +33,10 @@ The page is the client's. Do not refuse in the thread and do not comply
 silently. Hide nothing yet; tell the Account Manager the same day with
 the comment, the rule it would need and the risk (a screenshot of a
 removed complaint). Offer the alternatives: a factual reply, a private
-fix, and, for a false claim, the rumour route with evidence. If the
-Account Manager still decides to remove it, the decision is theirs in
-writing, the rule is added to `community-rules` first, and the log
-names who decided. [judgment]
+fix, and, for a false claim, the rumour route with evidence. Honest
+criticism is never removed; an item that breaks a written rule in
+`community-rules` is handled under that rule, and the log names it.
+[judgment]
 
 ## What to keep before you remove
 

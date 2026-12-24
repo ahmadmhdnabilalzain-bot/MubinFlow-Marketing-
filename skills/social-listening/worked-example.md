@@ -67,8 +67,8 @@ WhatsApp, TikTok comments not covered).
    +15 points with 30 posts, and any regulator or media account
    ([crisis thresholds](crisis-thresholds.md)).
 7. Not measured: closed groups, WhatsApp, TikTok comments, Arabic
-   sentiment share. Cost to close: reading hours or a tool with a
-   passed Arabic test; the client decides.
+   sentiment share. To close: more agent reading, or a tool that passes
+   an Arabic test; no cost is shown (4bn).
 8. Next test: 3 months, or sooner on a tool update.
 
 ## 5. What a senior notices

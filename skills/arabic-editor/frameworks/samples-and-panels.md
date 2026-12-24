@@ -83,10 +83,10 @@ checked". Had the 10 been drawn at random, up to 6 faulty rows (20
 per cent) could not be ruled out. The editor asks for the 20 or for
 the oldest 5.
 
-## Generated speech: what to return before anyone listens
+## Generated speech: what to return before the listening tool runs
 
-When only some lines can be listened to, send the listeners a frame,
-not a pile. Return these four, in order:
+When only some lines can go to the listening tool, send it a frame, not a
+pile. Return these four, in order:
 
 1. **A text check of every line.** Transcript against script,
    differences listed, numbers and names checked in text, a status
@@ -95,7 +95,7 @@ not a pile. Return these four, in order:
 2. **The frame:** every line with its stratum: price or number,
    name, legal or claim, long line (the longest tenth), and the rest;
    each voice and batch is its own stratum. Counts per stratum.
-3. **The selection rule,** fixed before anyone listens: all lines in
+3. **The selection rule,** fixed before any line is heard: all lines in
    the risky strata first (price, name, legal), the longest lines
    next, then a random draw from the rest with its method written
    down (a seed or a list). Done when a second person could redraw
@@ -107,12 +107,12 @@ not a pile. Return these four, in order:
    120 (44 per cent): it finds only a fault that touches many lines.
 
 A fault in the random draw widens it: draw as many again, and ask the
-generator for the cause (one voice, one batch, a name list) before
-you listen to more. The agent never says a voice sounds right; the
+generator for the cause (one voice, one batch, a name list) before more
+lines go to the tool. The agent never says a voice sounds right; the
 result words are those of the [severity ranking](severity-ranking.md).
 
 Worked case (Hamra Pay, fictional): 400 lines. Strata: 30 price or
-number lines, 22 names, 14 legal, 334 other. Listening capacity 40: 40
+number lines, 22 names, 14 legal, 334 other. The tool's run takes 40: 40
 of the 66 risky lines go first, chosen by price and legal before
 names; the other 26 risky lines are text-checked, "sound
 unconfirmed", and said to be unconfirmed in the report; no random
@@ -122,7 +122,8 @@ listen; the client may check names by ear if it wants to.
 
 ## A small panel: a signal, not a verdict
 
-Case: some colleagues were asked whether a line sounds natural.
+Case: the client asked its own people whether a line sounds natural. We
+run no panel of people (4er).
 
 1. **Write the pass line before asking.** For a panel under 30, the
    pass line is on the lower end of the range, not the headline
@@ -133,19 +134,19 @@ Case: some colleagues were asked whether a line sounds natural.
    from a small panel"). For a panel of 10: 7 yes is 40 to 89 per
    cent; 8 yes, 49 to 94; 9 yes, 60 to 98; 10 yes, 72 to 100. For a
    panel of 12: 9 yes is 47 to 91; 10, 55 to 95; 11, 65 to 98.
-3. **Say who they are.** Colleagues who volunteered are not a draw
+3. **Say who they are.** Volunteers from the client are not a draw
    from the audience, so the interval is a floor on the doubt; a
    range of unknown width is the honest figure
    ([intervals](../../measurement/intervals.md), partial samples).
 4. **Read the no answers:** each one with the reason and the
    reader's sureness. One clear reason ("that word is not Emirati") can
    outweigh nine yeses.
-5. **Keep the limit:** a panel of colleagues does not settle dialect,
+5. **Keep the limit:** such a panel does not settle dialect,
    register or religion; those stay "automated check" and go through
    the Arabic gate (4me) ([dialect by placement](
    gulf-dialect-by-placement.md)).
 
-Worked case (Daleel Home Care, fictional): 8 of 10 colleagues call a
+Worked case (Daleel Home Care, fictional): 8 of 10 client staff call a
 caption natural. 80 per cent, range 49 to 94. Against a pass line of
 60 on the lower end, no pass. Report: "signal, not verdict: 8 of 10
 (range 49 to 94 per cent); the 2 no answers say the verb is stiff;

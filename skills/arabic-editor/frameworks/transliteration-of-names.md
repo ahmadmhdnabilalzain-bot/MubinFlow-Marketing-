@@ -75,8 +75,8 @@ write on a card.
 4. Greet with the given-name field the client holds; if none exists,
    greet with the full display form or a neutral line, never a split at
    the first space (the kunya problem above).
-5. Count the SMS length on the display form with its real characters;
-   the units per message are in
+5. For an SMS the client sends itself (we send none, 4uf), count the length
+   on the display form with its real characters; the units are in
    [SMS segments](../../platform-specs/sms-segments.md).
 
 **Match key** (finding duplicates across lists): a hidden, lossy copy.
@@ -112,7 +112,7 @@ shared phone number settles it.
 - Search and handles: the Arabic spelling used in copy matches what
   the audience types; if the sheet allows a variant (with or without
   hamza), say so and tell the SEO specialist.
-- Email merge fields: the greeting uses a given-name field the client
+- Email merge (the client's send): greet with a given-name field the client
   holds, never a split of the full name; if none exists, greet with
   the full name or a neutral greeting.
 - Joining characters: a name on the sheet holds no tatweel U+0640 and

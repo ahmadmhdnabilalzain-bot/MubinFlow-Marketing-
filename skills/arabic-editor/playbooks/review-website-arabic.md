@@ -4,9 +4,9 @@ Verified: 2026-12-16
 
 ## Trigger
 
-A website order reaches the Arabic review: the copy deck (every string, both
-languages) from the copywriter, or a built staging site. The brand sheet
-governs; this playbook is the order of work for a whole site, where
+A website order reaches the Arabic review: the copy deck (every string in
+each chosen language) from the copywriter, or a built staging site. The brand
+sheet governs; this playbook is the order of work for a whole site, where
 [written copy](review-written-copy.md) covers one piece. The process sits in
 [website order](../../industry-playbooks/website-order.md).
 
@@ -114,7 +114,7 @@ uses its sheet's word for its customer [judgment].
 - **Link text**: the Arabic names the destination; the same destination has the
   same Arabic text everywhere.
 - **Language switcher**: each language named in its own language and script
-  (`العربية`, `English`). Check it exists on every page.
+  (`العربية`, `English`). Where two are chosen, check it on every page.
 - **Keywords**: Arabic terms from how Arabic searchers write, with spelling
   variants (alef forms, taa marbuta, vowel marks) considered
   ([keywords](../frameworks/arabic-keywords-hashtags-handles.md)).

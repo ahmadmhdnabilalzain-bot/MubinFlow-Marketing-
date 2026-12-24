@@ -65,8 +65,8 @@ and what the agent does about it. Owner-level decisions are marked.
   politics from a profile image or posts, including with the
   vendor's age and gender detector. [S2] A decision to target or
   exclude someone on that basis is a harm and may be unlawful.
-- Collect or use contact emails for outreach without the client's
-  release and a lawful basis; the email finder gives creator,
+- Collect contact emails for outreach: we send none (4uf). The email
+  finder gives creator,
   manager or booking addresses and no consent. [S13] Business
   contact for a paid creator booking is the client's call, made through
   the platform's own channel where possible.

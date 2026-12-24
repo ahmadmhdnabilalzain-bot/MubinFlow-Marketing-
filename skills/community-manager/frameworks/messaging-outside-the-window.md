@@ -38,7 +38,8 @@ else exists past them.
 - Support, past 24 hours, a person writes: Human Agent tag.
 - A person asked "tell me when it is back": one-time notification,
   Messenger only. Instagram has no equivalent: ask them to message us
-  again, or use a template on WhatsApp if they opted in there.
+  again. The client's own team may send its WhatsApp template if they
+  opted in there; we send none.
 - A promotion to past commenters: none of these. The standard window
   lists a comment as an opener [S32404], but a private reply is one
   message, more only after the person answers [S32403][S32406]: follow

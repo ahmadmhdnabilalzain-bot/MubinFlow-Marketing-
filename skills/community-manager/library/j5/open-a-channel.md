@@ -16,8 +16,8 @@ for the client's release and never started alone.
    and one on why not the others. Done when the client has both.
 2. Safety layer from the file; screenshot every setting. Done when the
    client has the list and nothing is open.
-3. Rules ([template](../../templates/community-rules.md)) in Arabic and
-   English; welcome post; pinned.
+3. Rules ([template](../../templates/community-rules.md)) in each language
+   the client chose; welcome post; pinned.
 4. Moderation settings by platform
    ([table](moderation-settings-by-platform.md)); test on 100 past
    comments.
@@ -29,7 +29,7 @@ for the client's release and never started alone.
 
 ## Quality gate
 
-- Both languages everywhere; rules pinned.
+- Every chosen language everywhere; rules pinned.
 - No moderator with owner rights.
 - Settings screenshot dated.
 - A named person for each hour of the first 72.

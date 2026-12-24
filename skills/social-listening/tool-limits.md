@@ -21,8 +21,9 @@ wrong, or a client question the tool cannot answer.
    negatives and read them. Otherwise read everything above a volume
    rule: all posts from accounts above 50,000 followers, plus 100
    random posts a day [judgment].
-4. Try one alternative, then test it the same way: another tool, or a
-   language model with a frozen prompt. A model trained or tuned for
+4. Try one alternative, then test it the same way: our own seat with a
+   frozen prompt, or a tool already set up (a new paid tool needs the
+   owner). A model trained or tuned for
    Arabic may beat a general one, and a general chat model may trail
    tuned models on dialect [S15]; both need the test.
 5. Agent-read sample for a share. To state a sentiment share within a
@@ -68,9 +69,9 @@ wrong, or a client question the tool cannot answer.
 ## 6. What to tell the client
 
 One paragraph: what the tool can see, what the test showed (counts,
-verdict), what is agent-read, what is not measured, and the cost of
-closing the gap (a different tool, more reading hours). The client
-decides on spend; you do not.
+verdict), what is agent-read, what is not measured, and what would close
+the gap. Show the client no cost or hours (4bn, 5ca); a new paid tool
+needs the owner.
 
 ## Failure modes
 

@@ -32,12 +32,12 @@ plural). Arabic goes through the Arabic gate (4me).
 
 ## The Arabic holding line
 
-For a crisis, write the holding line first in Arabic and then in
-English, and run the gulf-reader's attested-usage check
-(`../gulf-reader/frameworks/attested-usage.md`) on the Arabic.
-Name the weekday and time it posts, not "T+60" alone.
+For a crisis, write the holding line in each language the client chose;
+where Arabic is one, write it first, and run the gulf-reader's attested-usage
+check (`../gulf-reader/frameworks/attested-usage.md`) on the Arabic. Name the
+weekday and time it posts, not "T+60" alone.
 
-Gate: the launch is not released until the Arabic line and its
+Gate, where Arabic is chosen: no launch release until the Arabic line and
 attested-usage sheet are on the record. If not, say so and hold the
 release.
 
@@ -74,6 +74,6 @@ did not write them can answer a sample inside the voice.
 - A launch with a promise of replies: all six sets written. Not an
   outline.
 - A small account: six sets, short. Not a full bank.
-- A crisis line: Arabic first. Not translate the English.
+- A crisis line with Arabic chosen: Arabic written first, not translated.
 - A set the client will not approve: do not ship it; tell the
   Account Manager. Not a silent default.

@@ -42,8 +42,9 @@ platform files; this file links to them and does not repeat them.
 
 ## Choosing
 - One Reel for Instagram, Facebook, TikTok and YouTube Shorts: master at
-  1080 x 1920, 30 fps, 12 Mbps maximum, GOP 2 seconds; cut from it.
-- Piece includes X and LinkedIn: keep the 30 fps rule and ratio limits;
+  1080 x 1920, its own frame rate (24 cinematic, else 30; 5ai), 12 Mbps maximum,
+  GOP 2 seconds; cut from it.
+- Piece includes X and LinkedIn: keep the frame-rate and ratio limits;
   the 1:2.4 ratio floor on LinkedIn is not a problem for 9:16.
 - Print or cinema as well: separate masters; the digital rule does not
   apply.
@@ -145,8 +146,8 @@ tags come from the ceilings files; sources are cited there.
   2 s. Snapchat file: the master, closed GOP 2 s [judgment].
 
 ## When the rule is wrong
-- The client buys a TV or cinema use of the piece: the ceiling is
-  the screen, not the feed; size to that use.
+- The client buys a TV or cinema use of the piece: we still export at 1080p
+  or 720p only (5ay); a larger screen file is not ours to supply.
 - A destination re-uses the asset in an ad: paid ceilings apply; read
   the paid file before you cut down.
 - A source shot in 4K: keep it as the source; deliver at 1080p.

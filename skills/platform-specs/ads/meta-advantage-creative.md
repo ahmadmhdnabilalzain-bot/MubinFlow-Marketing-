@@ -65,12 +65,10 @@ OPT_IN or OPT_OUT. The feature list is unchanged.
 
 ## Rules for UAE work [judgment]
 
-- Turn off every translation feature until an Arabic editor has read
-  a sample of the output. Translated text inside images and
-  generated voice-over are the highest risk.
-- Turn off generated background and uncrop for regulated or
-  halal-sensitive goods and for any product shown with a person;
-  generated fill can invent detail the client has not approved.
+- Keep every translation feature off: the languages are the client's choice
+  (5bf) and our own writing, never the platform's translation.
+- Keep generated background, uncrop and image animation off: pictures and
+  film come only from our models (4pa, 4zm).
 - Supply native 9:16, 4:5 and 1:1 files so crops are not needed; keep
   text and logos inside the safe zone in [Meta ads](meta-ads.md).
 - Record the opt-in list per ad in the hand-off note; compare the
@@ -88,9 +86,9 @@ OPT_IN or OPT_OUT. The feature list is unchanged.
 ## Advanced methods
 1. **Opt-in register.** Keep a table per ad: feature, status, reason,
    reviewer and date; compare it with a GET of the live ad each week.
-2. **Staged enablement.** Turn on one feature per ad set for a week,
-   read cost per result and a reviewer's check of the output, then
-   decide to keep it.
+2. **Staged enablement.** Turn on one catalogue or text feature per ad set
+   for a week, read cost per result and check the output, then decide to
+   keep it.
 3. **Crop audit.** Preview every placement in Ads Manager for each
    creative and note text clipped by auto-crop.
 4. **Approved-file rule.** The approved file is the client's release; a
@@ -101,8 +99,7 @@ OPT_IN or OPT_OUT. The feature list is unchanged.
   automation, product extensions) and text swaps.
 - Luxury or halal-sensitive goods: nearly all generated features off;
   native files per placement.
-- Arabic audience: translation features off until an editor reads
-  samples.
+- Any audience: translation features stay off (5bf).
 
 ## Traps
 - Assuming opt-in dropped silently means it was applied.

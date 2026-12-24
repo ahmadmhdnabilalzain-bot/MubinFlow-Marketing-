@@ -47,9 +47,8 @@ longer" says there was a wait; "your visit" says there was a visit.
    [pass-a-matter-up](../playbooks/pass-a-matter-up.md) route, and the
    public reply is the serious-accusation line below. Done when the
    hand-up is logged.
-4. Run the script on the English and the Arabic reply:
-   `node scripts/reply-lint.mjs "<reply>"`. Done when it prints
-   `clean` for both.
+4. Apply `scripts/reply-lint.mjs` by reading to the English and the Arabic
+   reply. Done when both are clean; never say you ran it.
 
 Before and after (a review: "Waited 50 minutes, reception was rude"):
 

@@ -577,3 +577,9 @@ One line a fault: file, line after mending, said, now, why.
 
 - `skills/social-media-manager/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+- skills/social-listening/tool-limits.md (page reading, reading-4): said another
+  model; cost told to client; now our seat or a set-up tool; no cost. Rule 4bn,
+  5ca.
+- skills/social-listening/worked-example.md (page reading, reading-4): said cost
+  to close, client decides; now no cost shown. Rule 4bn, 5ca.

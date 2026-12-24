@@ -7,7 +7,7 @@ Verified: 2026-12-14
 A `copy-deliverable`, `email-campaign`, `landing-page-spec`,
 `content-calendar` or `brand-guidelines` carries Arabic in captions,
 adverts, emails or long text. The host makes this review required
-when the piece carries Arabic.
+when the piece carries Arabic. Emails are the client's own send (4uf).
 
 ## Inputs
 

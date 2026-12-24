@@ -18,7 +18,8 @@ format).
 
 - The `arabic-brand-sheet`: digit family, register, names, words not used.
 - The approved Arabic text: the script, or the title sheet.
-- The export, or frame grabs with their timecodes; for a file, its text.
+- For film, only a cropped still of each Arabic caption with its timecode
+  (4ox); for a subtitle file, its text.
 - The client's channel: broadcaster, platform or ad (it sets the rules).
 - The Arabic editor sees stills and text only. It cannot judge motion or
   how letters join in playback; those go to the machine check (step 8).
@@ -52,7 +53,7 @@ shown for 2 seconds is 21 per second: over the adult limit by one.
 
 1. **Collect each text event** with in-time, out-time, and its text
    copied exactly. For burned-in type, take the text from the title sheet
-   and match it to frames. Done when every event has a row.
+   and match it to the caption stills. Done when every event has a row.
 2. **Check the words** against the script and the sheet: names, figures,
    dates, religious phrases
    ([phrases](../frameworks/religious-and-cultural-phrases.md)),

@@ -1757,3 +1757,6 @@ joined across line breaks and cut short where long.
   host.
 - skills/account-manager/templates/agency-recommendation.md line 84: said: "the
   same connect wording"; now: "zip and guide, questions in chat"; why: 4qt 4rz.
+
+- skills/arabic-editor/SKILL.md (page reading, reading-4): said reviews email
+  campaigns; now advice only; client sends. Rule 4uf.

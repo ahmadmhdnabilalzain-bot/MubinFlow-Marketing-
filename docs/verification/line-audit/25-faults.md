@@ -104,3 +104,7 @@
   Now says so, with its source. (maker pages re-read 2026-12-24).
 - skills/elevenlabs/voice-design.md: v4 design model and prompt rules missing.
   Now says so, with its source. (maker pages re-read 2026-12-24).
+
+- skills/external/_bridge/SKILL.md (page reading, reading-4): said no line on
+  app screens or drawn pictures; now own capture; nothing drawn by code. Rule
+  5bc, 5bd.

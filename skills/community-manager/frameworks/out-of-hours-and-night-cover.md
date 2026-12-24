@@ -44,7 +44,7 @@ Anything else gets the holding line and the morning queue.
 |---|---|---|---|
 | Instagram | holding line in DM | 24 h from their message | app alert |
 | Facebook | holding line in Messenger | 24 h; 7 d human tag | app alert |
-| WhatsApp | holding line | 24 h; templates after | app alert |
+| WhatsApp | none: client's own | n/a | client's own |
 | TikTok | none; reply by hand | n/a | app alert |
 | X | none; reply by hand | n/a | app alert |
 | LinkedIn | none; reply by hand | n/a | app alert |

@@ -27,7 +27,7 @@ Map: triage from "Is it false"; reply from "Correct"; stop from
 ## Correct
 
 Order: what is true in one sentence; the proof (document, time,
-photo with permission); where to ask; thanks. Arabic and English the
+photo with permission); where to ask; thanks. Each chosen language the
 same length. No sarcasm, no names. A claim touching law or health is
 referred: [matters of law](../../frameworks/matters-of-law.md).
 Pin it in the group where it spread, if the group allows.

@@ -342,3 +342,41 @@ One line a fault: file, line after mending, said, now, why.
 ## gates-reach single-line mends
 
 - skills/blender/SKILL.md
+
+- skills/arabic-editor/examples/assessment-arabic-rimal.md (page reading,
+  reading-4): said needs access to the store; now client's team applies the
+  text. Rule 4qt, 4rz.
+- skills/arabic-editor/examples/volume-review-plan.md (page reading, reading-4):
+  said unread words go back; now queued with a new date. Rule settled: capacity.
+- skills/arabic-editor/frameworks/machine-and-translated-arabic.md (page
+  reading, reading-4): said vendor translation settings as our method; now our
+  seats write; settings for client text. Rule 4nb.
+- skills/arabic-editor/frameworks/samples-and-panels.md (page reading,
+  reading-4): said listeners and colleague panels; now listening tool; client's
+  own people. Rule 4er; settled: sound.
+- skills/arabic-editor/frameworks/transliteration-of-names.md (page reading,
+  reading-4): said SMS and email merge steps; now client's own sends. Rule 4uf.
+- skills/arabic-editor/frameworks/web-ui-and-insurance-terms.md (page reading,
+  reading-4): said "AI agents" term only; now our site says "smart". Rule 4kl,
+  4to.
+- skills/arabic-editor/library/m1/greetings-table.md (page reading, reading-4):
+  said Gulf greeting gets Gulf reply; time zones; now only if asked; hour
+  unknown. Rule 4rh, 4fq.
+- skills/arabic-editor/playbooks/review-generated-speech.md (page reading,
+  reading-4): said dialect line dropped; now listening tool judges; asked
+  dialect kept. Rule 4rh; settled: sound, dialect.
+- skills/arabic-editor/playbooks/review-lettering-and-subtitles-in-motion.md
+  (page reading, reading-4): said film frame grabs; now cropped caption stills.
+  Rule 4ox.
+- skills/arabic-editor/playbooks/review-replies-and-community.md (page reading,
+  reading-4): said offer the other language; now only chosen languages. Rule
+  5bf.
+- skills/arabic-editor/playbooks/review-titles-and-graphics.md (page reading,
+  reading-4): said read film frames; now cropped caption stills. Rule 4ox.
+- skills/arabic-editor/playbooks/review-website-arabic.md (page reading,
+  reading-4): said both languages; switcher everywhere; now chosen languages.
+  Rule 5bf.
+- skills/arabic-editor/playbooks/review-written-copy.md (page reading,
+  reading-4): said emails in scope; now client's own send. Rule 4uf.
+- skills/arabic-editor/playbooks/run-the-arabic-gate.md (page reading,
+  reading-4): said render a film frame; now cropped caption still. Rule 4ox.

@@ -64,8 +64,9 @@ facts, the voice lines, a log of replied reviews.
 - Reply sweep by value. Rank unanswered reviews by: fresh and negative,
   fresh and a question, old and negative, praise. Reply in that order;
   praise gets a short specific line, not a template [S12008].
-- Request link, not a gate. Send every customer the same review link or
-  QR code; never screen by satisfaction first, which the policy bars.
+- Request link, not a gate. The client gives every customer the same review
+  link or QR code (we send nothing to a list, 4uf); never screen by
+  satisfaction first, which the policy bars.
   [S12007][S12010]
 - Follow-up once. After the client resolves it, one polite note that
   they may update their review; never ask for removal, never offer

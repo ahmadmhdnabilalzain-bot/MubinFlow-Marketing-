@@ -218,3 +218,45 @@
   wait, with no holding line, and a second paragraph repeating the
   hand-over with one. Now one section: one holding line may stand. Why:
   org/settled/README.md, replies at an urgent matter.
+
+- skills/community-manager/SKILL.md (page reading, reading-4): said release list
+  held a one-off list message; now removed. Rule 4uf.
+- skills/community-manager/examples/cover-hours-nadra-optics.md (page reading,
+  reading-4): said cover seat and "agents' hours" unclear; "Run:" a script; now
+  the client's own people; apply by reading. Rule settled: cover budgets.
+- skills/community-manager/examples/religion-error-post-nahla.md (page reading,
+  reading-4): said a second public line at level 3; now none; replies wait. Rule
+  settled: urgent matter.
+- skills/community-manager/examples/replies-worked-tharwa.md (page reading,
+  reading-4): said window 60; line in the Account Manager's wording; now window
+  15; client's released wording. Rule settled: 15 min, urgent matter.
+- skills/community-manager/frameworks/clinic-review-replies.md (page reading,
+  reading-4): said run the reply script; now apply it by reading. Rule agent
+  runs no commands.
+- skills/community-manager/frameworks/cover-budget-and-honest-figure.md (page
+  reading, reading-4): said headline counts "agents"; now counts the client's
+  own people. Rule settled: cover budgets.
+- skills/community-manager/frameworks/holding-lines.md (page reading,
+  reading-4): said reply to a review in the morning; now draft at once. Rule
+  settled: any hour.
+- skills/community-manager/frameworks/holding-statement.md (page reading,
+  reading-4): said keep replying to new facts; now replies wait; facts passed
+  up. Rule settled: urgent matter.
+- skills/community-manager/frameworks/incident-run-sheet.md (page reading,
+  reading-4): said answer new facts; post Arabic on the check alone; now replies
+  wait; post after client release. Rule settled: urgent matter; 4me.
+- skills/community-manager/frameworks/intent-classes.md (page reading,
+  reading-4): said suggestion answered in 48 hours; now 15 minutes. Rule
+  settled: 15 min.
+- skills/community-manager/frameworks/measuring-answers.md (page reading,
+  reading-4): said a survey from outside the Gulf as prior; now client's own
+  baseline. Rule 4fq.
+- skills/community-manager/frameworks/messaging-outside-the-window.md (page
+  reading, reading-4): said use a WhatsApp template; now client's team sends; we
+  send none. Rule 4uf, 4gj.
+- skills/community-manager/frameworks/moderation-ladder.md (page reading,
+  reading-4): said criticism removable on a decision; now honest criticism
+  stays. Rule pack never-list.
+- skills/community-manager/frameworks/out-of-hours-and-night-cover.md (page
+  reading, reading-4): said WhatsApp holding line; now client's own channel.
+  Rule 4gj.

@@ -144,8 +144,9 @@ extensions and antivirus [S28]. In practice:
   three runs.
 - Is the site passing, for a report: CrUX API field data for the
   origin and for the page; PageSpeed only for the lab diagnosis.
-- Did the fix work, over weeks: CrUX History API, weekly points,
-  not daily PageSpeed runs.
+- Did the fix work, over weeks (within a search order only; a delivered
+  website is not watched, 4qt, 4rz): CrUX History API, weekly points, not
+  daily PageSpeed runs.
 - No field data (small site): say so; use lab as directional and
   do not sell a vitals pass or fail.
 - Competitor comparison: origin field data on both, same form

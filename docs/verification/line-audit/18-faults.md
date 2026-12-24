@@ -846,3 +846,50 @@ joined across line breaks and cut short where long.
 
 - `skills/community-manager/owner-terms.md` line 17: states two prices,
   while 5ca sets every price to 0 and forbids stating a figure.
+
+- skills/community-manager/frameworks/platform-reply-rules.md (page reading,
+  reading-4): said WhatsApp follow-up template; now client's team; we do not
+  answer. Rule 4gj, 4ho.
+- skills/community-manager/frameworks/platform-report-steps.md (page reading,
+  reading-4): said a person confirms and files; now agent confirms; client's
+  person files. Rule 4er.
+- skills/community-manager/frameworks/voice-by-brand.md (page reading,
+  reading-4): said write WhatsApp templates at set-up; now only for the client
+  to send. Rule 4uf.
+- skills/community-manager/library/j4/platform-choice.md (page reading,
+  reading-4): said hosting cost as an owner decision; now client's own
+  arrangement. Rule 4qt.
+- skills/community-manager/library/j4/polls-and-prompts.md (page reading,
+  reading-4): said post in both languages; now each chosen language. Rule 5bf.
+- skills/community-manager/library/j5/answer-bank.md (page reading, reading-4):
+  said entry in both languages; now each chosen language. Rule 5bf.
+- skills/community-manager/library/j5/open-a-channel.md (page reading,
+  reading-4): said both languages everywhere; now every chosen language. Rule
+  5bf.
+- skills/community-manager/library/j5/ramadan-rumour-tamar-bakery.md (page
+  reading, reading-4): said reply asks to message at level 3; now one released
+  holding line. Rule settled: urgent matter; 5bf.
+- skills/community-manager/library/j5/rumour-correction.md (page reading,
+  reading-4): said Arabic and English; now each chosen language. Rule 5bf.
+- skills/community-manager/library/j5/rumour-response.md (page reading,
+  reading-4): said Arabic and English; now each chosen language. Rule 5bf.
+- skills/community-manager/library/j5/slack-communities.md (page reading,
+  reading-4): said English first, Arabic topic line; now chosen languages. Rule
+  5bf.
+- skills/community-manager/library/j5/telegram-groups-and-bots.md (page reading,
+  reading-4): said paid broadcast on the client's yes; now we send none. Rule
+  4uf.
+- skills/community-manager/library/m11/posts-pins-and-starters.md (page reading,
+  reading-4): said Arabic and English; now two chosen languages. Rule 5bf.
+- skills/community-manager/playbooks/pass-a-matter-up.md (page reading,
+  reading-4): said private line with emergency number; now public reply asks to
+  call. Rule settled: urgent matter.
+- skills/community-manager/playbooks/reply-to-reviews.md (page reading,
+  reading-4): said send every customer a link; now client gives it; we send
+  nothing. Rule 4uf.
+- skills/community-manager/playbooks/run-dm-funnels-and-shop-questions.md (page
+  reading, reading-4): said a flow tool runs the flow; now the tool is the
+  client's own. Rule settled: paid tools.
+- skills/community-manager/playbooks/write-reply-sets-and-holding-line.md (page
+  reading, reading-4): said Arabic holding line always; now chosen languages;
+  Arabic first if chosen. Rule 5bf.

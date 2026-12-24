@@ -21,8 +21,8 @@ before the brand uses it.
    fuller `السلام عليكم ورحمة الله وبركاته` is answered with the full form
    and never with a bare `أهلا`.
 2. The reply matches the sender's register unless the sheet fixes the
-   brand's voice. A Gulf greeting to a brand on a community channel
-   gets a Gulf reply; a formal letter gets a formal one.
+   brand's voice. A Gulf greeting gets a Gulf reply only where the client
+   asked for Gulf (4rh); a formal letter gets a formal one.
 3. Time of day decides `صباح` or `مساء`; a mismatch is a slip.
 4. A blessing is answered with a blessing, not with a price or a link.
 5. A template reply never carries a person's name guessed from the
@@ -59,7 +59,7 @@ a service the brand has not yet delivered; answer the content.
 ## Hour and season
 
 - `صباح الخير` to about noon; `مساء الخير` from afternoon [judgment];
-  where a line goes out in a scheduled batch to several time zones,
+  where the hour of reading is unknown,
   use a greeting with no hour: `أهلا بك`, `حياك الله`.
 - A seasonal greeting ahead of its date, or after it ends, is a
   finding. Read the date on the day from the client's calendar or the

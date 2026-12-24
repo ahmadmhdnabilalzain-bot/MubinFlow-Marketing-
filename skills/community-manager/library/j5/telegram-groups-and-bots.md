@@ -64,8 +64,8 @@ From Telegram's FAQ [S19806][S19807]:
 
 A bot may send about 20 messages a minute in one group and about 30 a
 second in bulk; past that it meets error 429, unless paid broadcasts
-are enabled at the bot's owner's cost [S8101]. Paid broadcast: needs
-the client's yes. Pace a broadcast to a list at 20 a second or less.
+are enabled at the bot's owner's cost [S8101]. A broadcast to a list is
+the client's own to send; we send none (4uf).
 
 ## Choosing
 

@@ -5,8 +5,8 @@ answer, or answers differ between agents. Not a script to paste; a
 reply is still adjusted to the person.
 
 Decision rule: an answer enters the bank only when it is true today,
-approved by the client for that wording, dated, owned and in both
-languages; an unowned answer is removed at its review date
+approved by the client for that wording, dated, owned and in each
+language the client chose; an unowned answer is removed at its review date
 [judgment].
 
 Map: entry from "An entry"; governance from "Keeping it true";
