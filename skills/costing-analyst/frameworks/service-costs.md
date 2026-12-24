@@ -14,8 +14,11 @@ a service without a full-scope cost section fails `tools/prices.test.mjs`.
 ## Method
 - **Worst case**: every run at Fable 5.2, USD 8 in and 40 out per
   million [S1]. **Mix**: the 4hg models (`org/runtime.json`): Sonnet 5.6
-  (a quarter of Fable) for every agent, Opus 5.6 (half) for the
-  Managing Director and the three prompt writers (marked O in a row).
+  (a quarter of Fable), Opus 5.6 (half) for the rows marked O. The
+  figures mark only the Managing Director and the three prompt
+  writers; `org/runtime.json` now also puts the Account Manager, Client
+  Onboarding and the Creative Director on Opus (4lf, 4na), so the mix
+  is understated on their rows until re-priced.
 - **Rework** (lead, 4hm "never simplify"): every quality-gated task
   (marked *, anything a reviewer or checker can return) takes x1.5
   runs [estimate], shown as its own line in each section so the base

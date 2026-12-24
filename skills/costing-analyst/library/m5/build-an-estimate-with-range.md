@@ -12,13 +12,13 @@ that is [estimate a package](../../playbooks/estimate-a-package.md).
 ## Brief to hand-in
 
 Brief: the ask (posts, films, languages, months), what is known.
-Hand-in: one page: class, counted sheet, range, margin at risk,
-open assumptions, validity.
+Hand-in: one page: class, counted sheet, cost range, open
+assumptions, validity.
 
 ## Steps
 
 1. Class the ask ([classes](estimate-classes.md)). Class 5 or 4 stops
-   at step 3 and the reply is a range, not a price.
+   at step 3 and the reply is a cost range, never a price.
 2. Pull 3 or more rows from the store
    ([analogy](analogy-and-parametric.md)); median unit rate x the
    driver; low and high from the extreme rows.
@@ -32,28 +32,29 @@ open assumptions, validity.
    P80.
 6. Rebuild the cost with `rebuildSheet` and compare it with the
    spreadsheet ([model craft](model-craft-and-documents.md)).
-7. Margin at risk = (price - P80 cost in AED) / price. If it falls
-   under 70% [judgment], re-count before sending: a line is wrong.
+7. Set the P80 beside the counted total; if it is more than 15%
+   above [judgment], find the wide line and re-count it. No price or
+   margin is worked (4qq, 4qy).
 8. Apply the [calibration](estimate-calibration.md) factor for any
    service with 3 months of actuals.
 9. Write validity and lapse
    ([validity](quote-validity-and-new-orders.md)); list every
    `[unverified]` rate and any foreign-vendor VAT treatment
    ([VAT](fx-and-foreign-vendor-vat.md)).
-10. Price: the owner's fixed price; no contingency line; no
-    discount ([price rule](../../frameworks/price-rule.md)).
+10. No price on the sheet, no contingency line, no discount
+    ([price rule](../../frameworks/price-rule.md)).
 
 ## Quality gate
 
 - Class and range stated; the high side wider than the low.
 - Every rate dated; no row older than 30 days.
 - The script and the spreadsheet agree to the fils.
-- Margin at risk shown, assumptions listed, validity dated.
-- A reader sees what is a range and what is a price.
+- Assumptions listed, validity dated.
+- A reader sees what is a range and what is a count.
 
 ## Choosing
 
 - Range with class: fits an inquiry and a new service. A counted
   sheet alone: fits a repeat package with 3 months of actuals.
-- Near alternative: three tiers at three prices. Not chosen unless
-  the client asks for options ([ladder](pricing-strategy-methods.md)).
+- Near alternative: three tiers at three prices. Not chosen: pricing
+  is parked ([ladder](pricing-strategy-methods.md)).

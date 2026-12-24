@@ -14,12 +14,12 @@ size; films 1080p or 720p only, never 4K (5ay).
 
 ## Claude (Anthropic API)
 - Claude Sonnet 5.6, per million tokens: input USD 2, output USD 10,
-  2026-12-21 [S1]. The model `org/runtime.json` gives every agent
-  except the Managing Director and the three that write generation
-  prompts (LEDGER 4hg).
+  2026-12-21 [S1]. The model `org/runtime.json` gives every agent it
+  does not put on Opus (LEDGER 4hg).
 - Claude Opus 5.6: input USD 4, output USD 20, 2026-12-21 [S1]. The
-  model of Managing Director, Generation Specialist, Sound
-  Designer, Graphic Designer.
+  model of Managing Director, Account Manager, Client Onboarding,
+  Creative Director, Generation Specialist, Sound Designer and
+  Graphic Designer (4hg, 4lf, 4na).
 - Claude Fable 5.2, input USD 8, output USD 40, 2026-12-14 [S1];
   superseded: no agent runs it after LEDGER 4hg; kept only as the
   worst-case ceiling shown in [service costs](service-costs.md).

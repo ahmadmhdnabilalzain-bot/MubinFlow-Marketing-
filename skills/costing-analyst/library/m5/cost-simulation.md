@@ -51,10 +51,9 @@ likely figure is the most common outcome, not the middle.
 | P90 | one in ten | the worst case shown to the owner |
 
 The agency's own cost sheet carries no contingency line and the
-price stays the owner's fixed price (owner, LEDGER 4ml). The range does other
-work there: it shows the margin at risk (price less the P80 cost,
-over price), tells which line to check first, and sets the retry
-allowance per line. A shoot budget apart does carry a contingency
+price stays the owner's fixed price (owner, LEDGER 4ml). The range does
+other work there: it tells which line to check first, and checks the
+retry allowance per line. No margin is worked (4qq, 4qy). A shoot budget apart does carry a contingency
 line ([budget structure](../g5/production-budget-structure.md));
 the percentile sizes it ([contingency](contingency-sizing.md)).
 
@@ -69,8 +68,7 @@ the percentile sizes it ([contingency](contingency-sizing.md)).
 
 ## Choosing
 
-- Fits: three or more uncertain lines, a firm price, a client who
-  reads a range. Does not fit: one uncertain line (read the high
+- Fits: three or more uncertain lines. Does not fit: one uncertain line (read the high
   case directly) or a fully quoted sheet.
 - Near alternative: a flat percentage contingency
   ([contingency](contingency-sizing.md)). Cheaper; right when the
