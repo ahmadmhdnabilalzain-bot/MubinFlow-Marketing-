@@ -29,8 +29,8 @@ A concept is still owed (B46).
 
 ## Trades with no case: what to borrow, and why
 
-Rows of `cases/finder.md` marked "none close", and four more. Take the working, never
-the look (B2); each line is from the case's own "Take this".
+Rows of `cases/finder.md` marked "none close", and four more. Take the
+working, never the look (B2); each line is from the case's own "Take this".
 
 - Salon or barber: casa-momo, the host in person with the scores beside
   them; m2-clinic, "from" prices beside each service and booking close.
