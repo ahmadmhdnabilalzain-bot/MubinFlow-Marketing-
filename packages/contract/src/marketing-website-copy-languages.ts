@@ -23,8 +23,13 @@ function pageByLanguage(page: Record_) {
       seoDescription: s.descriptionAr! } } };
 }
 
-export function marketingCopyByLanguage(body: Record_) {
-  if (!Array.isArray(body.pages)) return body;
+type ByLanguage = Record_ & {
+  pages?: ReturnType<typeof pageByLanguage>[];
+  legalChanges?: (Record_ & { language: string })[] };
+
+export function marketingCopyByLanguage(body: Record_): ByLanguage {
+  // a body with no page list is left as it is, for the schema to refuse
+  if (!Array.isArray(body.pages)) return body as ByLanguage;
   const changes = body.legalChanges as Record_[] | undefined;
   return { ...body,
     pages: (body.pages as Record_[]).map(pageByLanguage),
