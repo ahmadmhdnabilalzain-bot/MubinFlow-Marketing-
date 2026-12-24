@@ -5,9 +5,8 @@
 import path from "node:path";
 import { createIntakeReader, sdkSee } from "@payroll/marketing-intake-reader";
 import {
-  newStats, runnerAdjustAgent, runnerConceptAgent, runnerIntakeAgent,
-  runnerSceneAgent,
-  runnerIntakeReviewer, runnerIntakeLooker,
+  runnerAdjustAgent, runnerConceptAgent, runnerIntakeSeats,
+  runnerSceneAgent, runnerIntakeLooker,
   chatSession, doorSession, sdkSession,
 } from "@payroll/marketing-runner";
 import { claudeAsk } from "../../../../tools/lib/claude-ask.mjs";
@@ -31,14 +30,16 @@ export const CHAT_LIMITS = { maxTurns: 12, maxSeconds: 240,
 /** The agents on `model`, with the limits of one turn each. */
 export function runnerChatPeople(model: string,
   root = path.resolve(process.cwd(), "..", "..")) {
-  const stats = newStats();
   const cfg = { root, session: chatSession(doorSession(sdkSession(),
     { model, estimateUsd: 0.12,
       actions: ACTIONS })), model,
     limits: CHAT_LIMITS };
-  return { stats, agent: runnerIntakeAgent(cfg, stats),
-    reviewer: runnerIntakeReviewer(cfg, stats),
-    looker: runnerIntakeLooker(cfg, stats),
+  const seats = runnerIntakeSeats(cfg);
+  // a host replaces the log with its own notice to the team
+  const watch = { read: seats.watch, notify: async (n: object) => {
+    console.error(JSON.stringify({ event: "intake-safe-road", ...n }));
+  } };
+  return { ...seats, watch, looker: runnerIntakeLooker(cfg, seats.stats),
     reader: createIntakeReader({ see: sdkSee(model) }).reader };
 }
 

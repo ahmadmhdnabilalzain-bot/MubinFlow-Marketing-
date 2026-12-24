@@ -54,7 +54,7 @@
   ]},
   {"file":
    "cgi-product-shots.md",
-   "hash":"d46a5f0938",
+   "hash":"d6a3a98ec9",
    "tags":[
    "product","soft","light","ground","label","surface","colour","look"
   ],"sections":[
@@ -71,9 +71,9 @@
   ]},
   {"file":
    "cgi-simulation-looks.md",
-   "hash":"44e795487c",
+   "hash":"cfc84271c1",
    "tags":[
-   "slow","cloth","thin","liquids","lights","particles","look","smoke"
+   "slow","cloth","thin","liquids","lights","particles","look","read"
   ],"sections":[
    [1,1,"Liquids, fabric, smoke and particles: how they read as …"],
    [15,2,"The shared truth of simulations"],
@@ -222,9 +222,9 @@
   ]},
   {"file":
    "muse-prompting.md",
-   "hash":"e66fa09efd",
+   "hash":"2dd5174484",
    "tags":[
-   "official","shots","clip","keep","take","prompting","look","reads"
+   "official","shots","clip","keep","take","prompting","reads","look"
   ],"sections":[
    [1,1,"Muse Video 2.0: what the maker says and what is only re…"],
    [20,2,"Writing the prompt"],
@@ -284,7 +284,7 @@
   ]},
   {"file":
    "product-fidelity.md",
-   "hash":"b9e7c374c9",
+   "hash":"2f5a7d7667",
    "tags":[
    "label","photograph","product","video","frame","pack","reference",
    "colour"
@@ -333,7 +333,7 @@
   ]},
   {"file":
    "request-sheet.md",
-   "hash":"5d50c4fd53",
+   "hash":"7d37e88e2b",
    "tags":[
    "attempt","sheet","step","call","never","fields","piece","plate"
   ],"sections":[
@@ -364,7 +364,7 @@
   ]},
   {"file":
    "scoring-sheet.md",
-   "hash":"929b3d7a8e",
+   "hash":"7b1164148e",
    "tags":[
    "scoring","input","line","frames","sampled","viewer","clipping",
    "length"
@@ -402,7 +402,7 @@
   ]},
   {"file":
    "shot-library-places.md",
-   "hash":"2e57e328c5",
+   "hash":"4ab0911092",
    "tags":[
    "photographs","real","light","shots","generated","goes","hands",
    "wrong"
@@ -417,7 +417,7 @@
   ]},
   {"file":
    "shot-library-products.md",
-   "hash":"4e6ddade88",
+   "hash":"61bf6d3ed9",
    "tags":[
    "goes","light","shots","wrong","judge","hands","macro","slow"
   ],"sections":[
@@ -634,7 +634,7 @@
   ]},
   {"file":
    "worked-decisions.md",
-   "hash":"b0d39bd2e0",
+   "hash":"0171be6dae",
    "tags":[
    "senior","junior","options","situation","words","attempt","generate",
    "calls"

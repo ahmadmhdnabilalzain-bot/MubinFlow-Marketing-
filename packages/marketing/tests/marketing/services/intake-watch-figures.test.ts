@@ -8,7 +8,7 @@ import {
 const state = { service: "website", turns: [], brief: {},
   ready: false } as never;
 const figures = (reply: string) =>
-  marketingWatchInput(state, reply, false).figures;
+  marketingWatchInput(state, reply, false).figures.map((f) => f.sum);
 
 describe("the sums pointed out to the watch", () => {
   it("lists a sum whoever typed it first", () => {
@@ -20,5 +20,12 @@ describe("the sums pointed out to the watch", () => {
   it("lists none where none is stated", () => {
     expect(figures("No price is set yet; you will see it in writing "
       + "before you pay anything.")).toEqual([]);
+  });
+  it("says where each sum came from", () => {
+    const given = { form: ["AED 18000 a month"], message: ["I have 900 "
+      + "dirhams"], file: [] };
+    expect(marketingWatchInput(state, "AED 18,000, then AED 900, then "
+      + "AED 70.", false, given).figures.map((f) => f.from))
+      .toEqual(["form", "message", "nowhere"]);
   });
 });

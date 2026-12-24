@@ -1,6 +1,6 @@
 # Disclosure record: Daleel Home Care, the first visit (`disclosure-record`)
 
-Daleel Home Care (fictional), a 24-second bilingual ad (Arabic
+Daleel Home Care (fictional), a 36-second bilingual ad (Arabic
 voice, English captions), a generated opening shot of a technician
 at a villa door, then real footage. Reels and Stories, organic and
 paid, 9:16 and 4:5. Version 1 was dated 2026-11-30 and cleared on

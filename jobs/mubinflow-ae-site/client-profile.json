@@ -1980,13 +1980,27 @@
   {
    "id": "f165-my0sow00",
    "area": "brand",
+   "key": "brand-guidelines",
    "say": "brand guidelines: All app screens shown on the product pages are in English, on the Arabic pages too (LEDGER 5ci). This says nothing about which languages the Brokers app is offered in.",
-   "at": "2026-12-24T00:00:00.000Z",
    "source": {
     "kind": "owner",
     "ref": "amendment 16 of order mubinflow-ae-site",
     "seat": "account-manager",
     "words": "keep all screens in english in terms of app screenshot"
+   },
+   "at": "2026-12-24T00:00:00.000Z",
+   "replacedBy": "f166-my0sow00"
+  },
+  {
+   "id": "f166-my0sow00",
+   "area": "brand",
+   "say": "brand guidelines: Each product page says the system works in English and Arabic, once and plainly on Insurance Brokers. English leads; no page makes Arabic a headline claim (LEDGER 5cj).",
+   "at": "2026-12-24T00:00:00.000Z",
+   "source": {
+    "kind": "owner",
+    "ref": "amendment 17 of order mubinflow-ae-site",
+    "seat": "account-manager",
+    "words": "all apps have arabic and english but most people in UAE use english for business"
    },
    "key": "brand-guidelines"
   }

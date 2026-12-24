@@ -368,19 +368,19 @@
   ]},
   {"file":
    "draft-tharwa.md",
-   "hash":"730844b1c9",
+   "hash":"93c4594a99",
    "tags":[
    "month","client","leads","linkedin","cost","measure","page","call"
   ],"sections":[
    [1,1,"Proposal draft (proposal-draft)"],
-   [12,2,"Situation"],
-   [24,2,"Approach"],
-   [35,2,"Scope of work"],
-   [49,2,"Assumptions"],
-   [56,2,"Exclusions"],
-   [61,2,"Timeline"],
-   [69,2,"Open items"],
-   [75,2,"Hand-off"]
+   [13,2,"Situation"],
+   [25,2,"Approach"],
+   [36,2,"Scope of work"],
+   [50,2,"Assumptions"],
+   [57,2,"Exclusions"],
+   [62,2,"Timeline"],
+   [70,2,"Open items"],
+   [76,2,"Hand-off"]
   ]},
   {"file":
    "field-work-signoff-case.md",
@@ -421,23 +421,24 @@
   ]},
   {"file":
    "proposal-tharwa-advisory.md",
-   "hash":"b832f34c9c",
+   "hash":"6871cbeee4",
    "tags":[
-   "month","client","leads","linkedin","work","emailed","report","cost"
+   "month","client","leads","linkedin","work","emailed","report",
+   "account-manager"
   ],"sections":[
    [1,1,"Proposal (proposal)"],
-   [15,2,"Situation"],
-   [35,2,"Approach"],
-   [47,2,"Scope of work"],
-   [64,2,"Assumptions"],
-   [71,2,"Exclusions"],
-   [76,2,"Timeline"],
-   [84,2,"Fees and billing"],
-   [94,2,"Change control"],
-   [99,2,"Governance and smart-tool use"],
-   [111,2,"Terms"],
-   [124,2,"Open items"],
-   [131,2,"Hand-off"]
+   [16,2,"Situation"],
+   [36,2,"Approach"],
+   [48,2,"Scope of work"],
+   [65,2,"Assumptions"],
+   [72,2,"Exclusions"],
+   [77,2,"Timeline"],
+   [85,2,"Fees and billing"],
+   [95,2,"Change control"],
+   [100,2,"Governance and smart-tool use"],
+   [112,2,"Terms"],
+   [125,2,"Open items"],
+   [132,2,"Hand-off"]
   ]},
   {"file":
    "scorecard-example.md",
@@ -1521,7 +1522,7 @@
   ]},
   {"file":
    "pricing-and-packaging.md",
-   "hash":"e7e8feddc9",
+   "hash":"41cdea4ebc",
    "tags":[
    "price","sheet","costing","client","owner's","package","pricing",
    "never"
@@ -1652,16 +1653,16 @@
   ]},
   {"file":
    "proposal-draft.md",
-   "hash":"52892c47ab",
+   "hash":"6b05262fd4",
    "tags":[
-   "client","scope","date","proposal","deliverable","draft","items",
-   "work"
+   "client","scope","date","proposal","yyyy-mm-dd","deliverable","draft",
+   "items"
   ],"sections":[
    [1,1,"Template: proposal draft"]
   ]},
   {"file":
    "proposal.md",
-   "hash":"a8ba8f5867",
+   "hash":"dfe278c873",
    "tags":[
    "client","date","yyyy-mm-dd","never","work","proposal","client's",
    "costed"

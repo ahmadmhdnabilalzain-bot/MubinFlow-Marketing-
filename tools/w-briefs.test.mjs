@@ -17,11 +17,16 @@ const filed = (s) => fs.readFileSync(path.join(root, 'docs',
 const briefOf = (t) => t.split('THE BRIEF (state.brief of the signed '
   + 'chat):\n')[1].split('\n\nGATE ')[0];
 
+const theirsOf = (t) => [...t.matchAll(/^CLIENT \d+: (.*)$/gm)]
+  .map((m) => m[1]);
+
 for (const s of SERVICES) {
   test(`the filed ${s} brief passes the owner-terms gate`, () => {
     const brief = briefOf(filed(s));
     assert.ok(brief.length > 200, 'a brief is filed');
-    assert.equal(gateClientText(brief, 'brief'), brief);
+    // the client's own sums are theirs to state (5ca, 5120fb44e)
+    assert.equal(gateClientText(brief, 'brief', theirsOf(filed(s))),
+      brief);
     assert.doesNotMatch(brief, /\bAI\b|password:/i);
   });
   test(`the filed ${s} run is complete, held and handed over`, () => {

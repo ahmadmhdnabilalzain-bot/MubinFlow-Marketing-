@@ -1,7 +1,7 @@
 // A heavy page runtime (a live 3D scene) is not loaded with the page: a
 // small entry fetches it after the page has shown, under the same policy
 // that names every script by its hash. A light runtime stays one file.
-import test from 'node:test';
+import test, { launch } from './lib/web-browser-testkit.mjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';
@@ -67,7 +67,7 @@ test('the late file runs in a browser under the page policy', async () => {
     return r.end(fs.readFileSync(file));
   });
   await new Promise((done) => server.listen(0, done));
-  const browser = await chromium.launch();
+  const browser = await launch(chromium);
   try {
     const page = await browser.newPage();
     await page.goto(`http://localhost:${server.address().port}/`);
