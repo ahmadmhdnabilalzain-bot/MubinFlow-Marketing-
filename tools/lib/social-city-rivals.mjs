@@ -7,8 +7,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pickRivals } from './rivals.mjs';
+import { studySystem } from './study-door.mjs';
 
 const WANTED = 5;
+const PAGE = 2000;
 const CITIES = [['Abu Dhabi', 'أبوظبي', 'أبو ظبي'], ['Dubai', 'دبي'],
   ['Sharjah', 'الشارقة'], ['Ajman', 'عجمان'],
   ['Umm Al Quwain', 'أم القيوين'],
@@ -36,46 +38,44 @@ const listOf = (text) => {
   return JSON.parse(found);
 };
 
-const FIND = 'Name up to ten businesses that compete with a business of '
-  + 'this sector in this UAE city, each with its own web address. Name '
-  + 'only businesses you know to exist there. Answer with a JSON list '
-  + 'only: [{"name":"","url":""}]';
-const STUDY = 'From the opened pages alone, say for each rival what it '
-  + 'offers, how it speaks and what the client can do better. Invent '
-  + 'nothing the page does not show. Answer with a JSON list only: '
-  + '[{"url":"","study":""}]';
-
-/** Opens candidates until five pages were read that name the city. */
-async function opened(candidates, read, city) {
+/** Opens the search's places until five pages were read that name the
+ * city. What the search gave of a place is not kept beyond its id (the
+ * terms of the service): the name is the opened page's own title. */
+async function opened(places, read, city) {
   const out = [], not = [];
-  for (const c of candidates) {
+  for (const c of places) {
     if (out.length >= WANTED) break;
-    if (!/^https?:\/\//.test(c?.url ?? '') || !c.name) continue;
+    if (!c.website) continue;
     try {
-      const page = await read(c.url);
+      const page = await read(c.website);
       if (!citiesIn(page.title, page.markdown).includes(city)) {
-        not.push({ url: c.url, why: `the page does not name ${city}` });
+        not.push({ placeId: c.id, why: `the page does not name ${city}` });
         continue;
       }
-      out.push({ name: c.name, url: c.url, title: page.title ?? '',
-        page: String(page.markdown).slice(0, 3000) });
+      out.push({ placeId: c.id, url: c.website, title: page.title ?? '',
+        page: String(page.markdown).slice(0, PAGE) });
     } catch (e) {
-      not.push({ url: c.url, why: String(e.message) });
+      not.push({ placeId: c.id, why: String(e.message)
+        .replace(c.website, 'the page') });
     }
   }
   return { out, not };
 }
 
+/** Rivals from the local search; `unsearched` says why there is none. */
 async function found(o) {
-  const task = JSON.stringify({ sector: o.sector, city: o.city });
-  const { out, not } = await opened(listOf(await o.ask(
-    { role: 'marketing-strategist', system: FIND, task })), o.read, o.city);
+  if (!o.find) return { unsearched: 'the local search is not connected' };
+  const { places, note } = await o.find(
+    o.sector.replace(/-/g, ' '), o.city);
+  if (!places.length) return { unsearched: `the local search gave no `
+    + `business: ${note}` };
+  const { out, not } = await opened(places, o.read, o.city);
   const studies = out.length ? listOf(await o.ask({
-    role: 'marketing-strategist', system: STUDY,
-    task: JSON.stringify({ sector: o.sector, city: o.city,
-      rivals: out }) })) : [];
-  return { source: 'opened pages', notOpened: not,
-    rivals: out.map(({ page: _, ...r }) => ({ ...r,
+    role: 'marketing-strategist', system: studySystem(),
+    task: JSON.stringify({ sector: o.sector, city: o.city, rivals: out
+      .map(({ url, title, page }) => ({ url, title, page })) }) })) : [];
+  return { source: 'local search, opened pages', notOpened: not,
+    rivals: out.map((r) => ({ placeId: r.placeId, name: r.title,
       study: studies.find((s) => s.url === r.url)?.study ?? '' })) };
 }
 
@@ -86,13 +86,19 @@ function stored(entry) {
 }
 
 /** The study, filed once as `rivals.json` in the order's folder. `o`:
- * { dir, list, sector, city, ask({role,system,task}), read(url) }. */
+ * { dir, list, sector, city, find(words, city), read(url),
+ *   ask({role,system,task}) }. */
 export async function studyRivals(o) {
   const file = path.join(o.dir, 'rivals.json');
   if (fs.existsSync(file)) return JSON.parse(fs.readFileSync(file, 'utf8'));
   const category = String(o.sector).toLowerCase().replace(/[^a-z]+/g, '-');
   const { entry } = pickRivals(o.list, category, o.city);
   const got = entry ? stored(entry) : await found(o);
+  // nothing searched: nothing is filed, so a later run searches again
+  if (got.unsearched) {
+    return { sector: o.sector, city: o.city, rivals: [],
+      note: got.unsearched };
+  }
   const n = got.rivals.length;
   const study = { sector: o.sector, city: o.city, ...got,
     note: n >= WANTED ? '' : `only ${n} of ${WANTED} rivals were opened` };

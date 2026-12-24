@@ -17,7 +17,7 @@ export function rivalDoors({ jobsRoot, job, order, brief, model, root }) {
         new Date().toISOString().slice(0, 10));
       return (await withUsage({ job, step: 'social-rivals', role, order,
         service: 'social-content', root: jobsRoot },
-      () => claudeAsk({ model, system, task }))).text;
+      () => claudeAsk({ model, system, task, study: true }))).text;
     },
     read: async (url) => {
       const web = await import(path.join(root,

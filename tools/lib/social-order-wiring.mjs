@@ -128,6 +128,7 @@ export async function socialOrderWiring({ records, profile = records, model,
   const placed = place && ((c, o, brief) => briefWithRivals(brief, {
     dir: path.join(base, c, o),
     texts: () => place.texts(c, o), askCity: () => place.askCity(c, o),
+    find: place.find,
     ...(rivalStudy ?? rivalDoors({ jobsRoot, job: jobName(o), order: o,
       brief, model, root })) }));
   const briefOf = async (c, o) => {

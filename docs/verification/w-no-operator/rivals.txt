@@ -1,78 +1,85 @@
-# Rival study, a client in Ras Al Khaimah, 2026-12-24
-# node lab/w-no-operator/rivals-standin.mjs
-# Stand-in strategist and pages: the names are not real businesses.
+# Rival study for Ras Al Khaimah and Fujairah, 2026-12-24
+# node --import tsx lab/w-no-operator/rivals-standin.mjs
+# The real Places source on stand-in answers; stand-in pages and study.
+Ras Al Khaimah | local lookups: 1 | model call: 18873 characters, about 11559 tokens
 {
   "sector": "restaurants-and-cafes",
   "city": "Ras Al Khaimah",
-  "source": "opened pages",
+  "source": "local search, opened pages",
   "notOpened": [
     {
-      "url": "https://two.example",
+      "placeId": "stand-2",
       "why": "robots.txt disallows"
     }
   ],
   "rivals": [
     {
-      "name": "Stand-in one",
-      "url": "https://one.example",
-      "title": "https://one.example",
+      "placeId": "stand-1",
+      "name": "Stand-in cafe 1",
       "study": "stand-in study line"
     },
     {
-      "name": "Stand-in three",
-      "url": "https://three.example",
-      "title": "https://three.example",
+      "placeId": "stand-3",
+      "name": "Stand-in cafe 3",
       "study": "stand-in study line"
     },
     {
-      "name": "Stand-in four",
-      "url": "https://four.example",
-      "title": "https://four.example",
+      "placeId": "stand-4",
+      "name": "Stand-in cafe 4",
       "study": "stand-in study line"
     },
     {
-      "name": "Stand-in five",
-      "url": "https://five.example",
-      "title": "https://five.example",
+      "placeId": "stand-5",
+      "name": "Stand-in cafe 5",
       "study": "stand-in study line"
     },
     {
-      "name": "Stand-in six",
-      "url": "https://six.example",
-      "title": "https://six.example",
+      "placeId": "stand-6",
+      "name": "Stand-in cafe 6",
       "study": "stand-in study line"
     }
   ],
   "note": ""
 }
 
+Fujairah | local lookups: 1 | model call: 18867 characters, about 11557 tokens
 {
- "business": "Demo Cafe",
- "sector": "restaurants-and-cafes",
- "city": "Ras Al Khaimah",
- "rivals": {
-  "note": "",
-  "list": [
-   {
-    "name": "Stand-in one",
-    "study": "stand-in study line"
-   },
-   {
-    "name": "Stand-in three",
-    "study": "stand-in study line"
-   },
-   {
-    "name": "Stand-in four",
-    "study": "stand-in study line"
-   },
-   {
-    "name": "Stand-in five",
-    "study": "stand-in study line"
-   },
-   {
-    "name": "Stand-in six",
-    "study": "stand-in study line"
-   }
-  ]
- }
+  "sector": "restaurants-and-cafes",
+  "city": "Fujairah",
+  "source": "local search, opened pages",
+  "notOpened": [
+    {
+      "placeId": "stand-2",
+      "why": "robots.txt disallows"
+    }
+  ],
+  "rivals": [
+    {
+      "placeId": "stand-1",
+      "name": "Stand-in cafe 1",
+      "study": "stand-in study line"
+    },
+    {
+      "placeId": "stand-3",
+      "name": "Stand-in cafe 3",
+      "study": "stand-in study line"
+    },
+    {
+      "placeId": "stand-4",
+      "name": "Stand-in cafe 4",
+      "study": "stand-in study line"
+    },
+    {
+      "placeId": "stand-5",
+      "name": "Stand-in cafe 5",
+      "study": "stand-in study line"
+    },
+    {
+      "placeId": "stand-6",
+      "name": "Stand-in cafe 6",
+      "study": "stand-in study line"
+    }
+  ],
+  "note": ""
 }
+
