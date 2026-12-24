@@ -351,3 +351,10 @@ Line numbers are those of the text as read.
   Said: a product shown wrong); how many markets it reaches; how close
   Now: a product shown wrong); how widely it runs; how close
   Why: UAE only (4fq)
+- skills/quality-reviewer/uae.md, line 44.
+  Said: a left hand offering or taking food or a gift is avoided where the shot
+  allows [unverified: no page read]; no pointing the sole of a foot
+  [unverified: no page read].
+  Now: a left hand offering or taking food or a gift is avoided where the shot
+  allows [unverified: no page read].
+  Why: the same sole-of-foot rule was written twice in one row
