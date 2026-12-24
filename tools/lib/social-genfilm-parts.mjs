@@ -9,8 +9,10 @@ import path from 'node:path';
 import { madeFile, preparedRefusal, readMade }
   from './social-genfilm-prepared.mjs';
 import { PRICE, PAIR_TAKE_USD } from './social-genfilm-price.mjs';
-import { AGAIN, drawCast, drawPlaces, drawProps, Held, LEAD_TAKES }
+import { AGAIN, drawCast, drawPlaces, drawProps, Held, LEAD_TAKES, VIEWS }
   from './social-genfilm-draw.mjs';
+import { countCall } from './social-genfilm-calls.mjs';
+import { directorFaults } from './social-genfilm-director.mjs';
 
 /** One repair after the first ask, and one more. */
 const REPAIRS = 2;
@@ -40,9 +42,18 @@ function textOnly(got) {
 function textFaults(list, { film, plan, dir }) {
   const asked = rows(list.shotList).filter((s) => s.blender?.clip)
     .map((s) => `shot ${s.shot}: `);
-  return preparedRefusal(film, { dir, plan, list }).filter((f) =>
+  return [...directorFaults(list.shotList),
+    ...preparedRefusal(film, { dir, plan, list }).filter((f) =>
     !/testTake|is not on file$|has no (sheet|picture|pictures)$/.test(f)
-    && !(asked.some((a) => f.startsWith(a)) && /Blender|blender/.test(f)));
+    && !(asked.some((a) => f.startsWith(a)) && /Blender|blender/.test(f)))];
+}
+
+/** The client's photographs, by the id a part may give as `photo`. */
+function photos(files) {
+  const mine = Object.entries(files ?? {}).filter(([, f]) => f.kind
+    === 'photo').map(([id, f]) => `"${id}"${f.of ? ` (${f.of})` : ''}`);
+  return mine.length ? `Client photographs on file: ${mine.join(', ')}.\n`
+    : 'No client photograph is on file.\n';
 }
 
 const task = ({ film, plan, files }) => 'Write the prepared list of this film, '
@@ -51,9 +62,17 @@ const task = ({ film, plan, files }) => 'Write the prepared list of this film, '
   + 'keys: aspect ("9:16"), beatSheet {kind, pace}, story [{line, place}], '
   + 'look {light, colour, lens, texture}, storyboard [{beat, who, size, '
   + 'camera}], cast [{role, look, lead, expressions}], clothes [{who, '
-  + 'wear}], places [{name, look}], props [{name, use, look}], shotList '
-  + '[{shot, action, camera, framing, person, placement, model, reason, '
-  + 'lens, sound: {music, speech}, blender, refs: [{name, job}]}]. '
+  + 'wear}], places [{name, look}], props [{name, use, look, room}], '
+  + 'shotList [{shot, action, camera, framing, person, placement, place, '
+  + 'side, end, direction, eyeline, hardest, model, reason, lens, sound: '
+  + '{music, speech}, blender, refs: [{name, job}]}]. One action a shot: '
+  + 'split the shot rather than chain actions. `side` names the side of '
+  + 'the room the shot looks at; `end` says where each person and thing '
+  + 'is when the next shot opens; `direction` is screen direction and '
+  + '`eyeline` where eyes go. `hardest` is true on the one shot hardest '
+  + 'to make (hands on things), and false elsewhere. A prop that belongs '
+  + 'to the room has "room": true. `refs` names every part the shot shows '
+  + 'by its exact cast role, place name or prop name. '
   + '`blender` is {"clip": what the grey blocking shows} where the camera '
   + 'path, the geography or the product\'s shape must hold, else {"none": '
   + 'why}. A part with nobody or no product is {"none": why}. The client\'s '
@@ -61,9 +80,7 @@ const task = ({ film, plan, files }) => 'Write the prepared list of this film, '
   + '"real": true, each with "photo": the id of its photograph '
   + 'below. Music is "none". No national dress and no flag.\n\n'
   + `Shots: ${plan.map((p) => `${p.id} (${p.seconds} s)`).join(', ')}.\n`
-  + `The client\'s photographs: ${JSON.stringify(Object.values(files ?? {})
-    .filter((f) => f.kind === 'photo').map((f) => ({ id: f.id,
-      of: f.of })))}\n`
+  + photos(files)
   + `The approved film:\n${JSON.stringify(film)}`;
 
 function parsed(text) {
@@ -87,19 +104,6 @@ async function writeList({ film, plan, dir, d, files }) {
   }
   throw new Held(`the prepared list was refused ${REPAIRS + 1} times: ${why
     .join('; ')}`);
-}
-
-/** Refuses a paid part that would pass the order's cap, before it. */
-export function capped(d) {
-  let spent = 0;
-  return async (price, what) => {
-    const b = await d.budget?.();
-    if (b?.capUsd !== undefined
-      && (b.spentUsd ?? 0) + spent + price > b.capUsd) throw new Held(
-      `${what} would pass the order's cap of ${b.capUsd} USD, so it was `
-      + 'not made');
-    spent += price;
-  };
 }
 
 async function block({ made, id, dir, d, keep }) {
@@ -126,7 +130,8 @@ export async function makeParts({ film, plan, id, dir, d, files }) {
       keep();
     }
     if (!made.shotList) return {};
-    const k = { film, made, id, dir, d, files, keep, pay: capped(d) };
+    const k = { film, made, id, dir, d, files, keep,
+      pay: (usd, what) => countCall(dir, id, what, usd) };
     await drawCast(k);
     await drawPlaces(k);
     await drawProps(k);
@@ -138,11 +143,13 @@ export async function makeParts({ film, plan, id, dir, d, files }) {
   }
 }
 
-/** The price of one film's parts at the table in code. `usd`: every
- * picture passes first time and one paired test take. `worstUsd`: every
- * picture needs all its tries and the take is made twice. */
-export function partsCost({ cast = 2, places = 2, props = 2 } = {}) {
-  const pictures = LEAD_TAKES + (cast - 1) + places + 3 * props;
+/** The price of one film's parts at the table in code, a draft and a
+ * final counted. `usd`: every picture passes first time and one paired
+ * test take. `worstUsd`: every picture needs all its tries and the take
+ * is made twice. */
+export function partsCost({ cast = 2, sides = 2, props = 2 } = {}) {
+  const views = Object.keys(VIEWS).length;
+  const pictures = LEAD_TAKES + (cast - 1) + cast * views + sides + 3 * props;
   const usd = (n, takes) => Math.round((n * PRICE.picture
     + takes * PAIR_TAKE_USD) * 100) / 100;
   return { pictures, usd: usd(pictures, 1),

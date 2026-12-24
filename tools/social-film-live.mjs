@@ -11,6 +11,8 @@
 //     [--dub ar] [--out dir] [--free]
 // `--free` (5at): no paid picture or film. The plate is a stand-in, every
 // paid door throws, and the run ends where the prepared-film gate stops it.
+// `--free --requests`: stand-ins carry it to the first real shot, whose
+// request is printed with its files.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -28,6 +30,7 @@ import { testPayment } from './lib/social-order-pay.mjs';
 import { guidesFor } from './lib/social-guides.mjs';
 import { catalogueSummary } from './lib/social-motion.mjs';
 import { genFilmPorts } from './lib/social-genfilm-ports.mjs';
+import { standIns } from './lib/genfilm-standins.mjs';
 import { standInPng } from './lib/social-pictures.mjs';
 
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`);
@@ -36,6 +39,7 @@ const repo = path.resolve(import.meta.dirname, '..');
 const out = path.resolve(arg('out', `${repo}/lab/reach/soc-film`));
 const writer = arg('writer', 'real'), dub = arg('dub');
 const free = process.argv.includes('--free');
+const requests = process.argv.includes('--requests'), asked = [];
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'socfilm-'));
 process.env.MARKETING_ZIPS_DIR = path.join(work, 'zips');
 process.env.MF_JOBS_ROOT = path.join(work, 'jobs');
@@ -120,6 +124,7 @@ const wiring = await socialOrderWiring({ records, model, agents,
   capUsd: 12,
   genPorts: async (_c, o, dir) => {
     const ports = await portsFor(jobOf(o), dir);
+    if (free && requests) return standIns(ports, { work, asked, reached });
     return free ? shut(ports) : ports;
   },
   pictures: free ? async () => ({ bytes: standInPng(), standIn: true,
@@ -194,7 +199,7 @@ fs.mkdirSync(dest, { recursive: true });
 const pieces = path.join(work, 'base', 'pieces', C, O);
 // an order held before any piece was written has no folder
 for (const f of fs.existsSync(pieces) ? fs.readdirSync(pieces) : []) {
-  fs.copyFileSync(path.join(pieces, f), path.join(dest, f));
+  fs.cpSync(path.join(pieces, f), path.join(dest, f), { recursive: true });
 }
 fs.writeFileSync(path.join(dest, 'order-record.json'),
   JSON.stringify(rec, null, 1));
@@ -224,6 +229,7 @@ for (const v of log.verdicts) say(`${v.kind} ${v.day} by ${v.seat}: ${
 say(`repairs sent to the writer: ${log.repairs.length} ${JSON.stringify(
   log.repairs.map((r) => r.why))}`);
 if (free) say(`paid doors reached: ${reached.join(', ') || 'none'}`);
+for (const a of asked) say(`--- asked\n${a}`);
 say(`fal calls: ${fal.length}; fal spend USD ${usd(fal).toFixed(4)}; `
   + `all usage lines ${usage.length}, USD ${usd(usage).toFixed(4)}`);
 for (const u of fal) say(`  ${u.step} ${u.model ?? ''} ${u.costUsd}`);

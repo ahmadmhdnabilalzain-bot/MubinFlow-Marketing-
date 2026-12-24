@@ -4,6 +4,7 @@
 // judge seat, and Blender through packages/scene-kit. Every model call is
 // metered under the order's job, whose cap the usage gate holds.
 import { forCall } from './actions.mjs';
+import { withUsage } from './usage.mjs';
 import { PRICE } from './social-genfilm-price.mjs';
 import { filmJudges } from './social-genfilm-people.mjs';
 import { judgeOf } from './people-verdict.mjs';
@@ -13,9 +14,8 @@ import { QUESTION } from './people-judge.mjs';
 import { renderBlocking } from './social-genfilm-block.mjs';
 
 const SIZE = { width: 1080, height: 1920 };
-const SHEET_QUESTION = 'This is a cast sheet: one person shown as a large '
-  + 'face, full front, full back and expressions on plain grey. The '
-  + 'repeats are asked for and are no tell. ';
+const SHEET_QUESTION = 'This is one casting picture of one person on '
+  + 'plain grey, the reference for later shots. ';
 const NONE = 'No national dress and no flag may be seen: answer no if one '
   + 'is. ';
 
@@ -42,13 +42,24 @@ async function scene(seat, a) {
   return { file: got.file };
 }
 
-/** The `parts` port of one order's film. `o`: { job, dir, ask? }. */
+/** Every door files its calls under the order's job and jobs root, as
+ * the film's other doors do: the usage record is where they are counted. */
+export function inOrderJob(o, ports) {
+  const at = { job: o.job, root: o.jobsRoot, step: 'social-film-parts',
+    role: 'media-generation', service: 'social-content' };
+  return Object.fromEntries(Object.entries(ports).map(([name, door]) =>
+    [name, typeof door === 'function'
+      ? (a) => withUsage(at, () => door(a)) : door]));
+}
+
+/** The `parts` port of one order's film. `o`:
+ * { job, jobsRoot, dir, ask? }. */
 export function partsPorts(o) {
   const own = { job: o.job, dir: o.dir, ratio: '9:16', d: { ask: o.ask },
     model: pictureModel('cast', SIZE) };
   const seat = seatOf(o.job, own.d);
   const judges = filmJudges(o);
-  return {
+  return inOrderJob(o, {
     price: PRICE.picture,
     async write(task) {
       const block = forCall({ declared: ['film-prepare'] }).block;
@@ -57,9 +68,11 @@ export function partsPorts(o) {
         + task });
       return r.text;
     },
-    async picture({ kind, prompt }) {
-      const got = await takeOf(own, { task: prompt, uploads: [],
-        people: kind === 'cast' });
+    async picture({ kind, prompt, refs = [] }) {
+      const got = await takeOf(own, { task: prompt, people: kind === 'cast',
+        role: 'The reference picture shows the same person or room. ',
+        uploads: refs.map((bytes, i) => ({ label: `reference-${i + 1}`,
+          bytes })) });
       return { bytes: got.bytes, costUsd: got.costUsd };
     },
     async judge({ kind, bytes }) {
@@ -84,11 +97,7 @@ export function partsPorts(o) {
           + 'test take against the cast sheet and place in the pictures: '
           + 'face, light and acting. A viewer wrote what each model\'s take '
           + `shows: ${JSON.stringify(seen)}. The shot: ${JSON.stringify(shot)}.`
-          + ' Answer {"pass": true|false, "judged": why, "moreReal": model} '
-          + 'only.', files: refs.map((bytes, i) => ({ name: `ref-${i}.png`,
-          bytes })) });
-      return json(r.text);
-    },
-    scene: (a) => scene(seat, a),
-  };
-}
+          + ' Answer {"pass": true|false, "judged": why, "moreReal": one of '
+          + `${JSON.stringify(takes.map((t) => t.model))}} only.`, files:
+          refs.map((bytes, i) => ({ name: `ref-${i}.png`, bytes })) }); return
+          json(r.text); }, scene: (a) => scene(seat, a), }); }

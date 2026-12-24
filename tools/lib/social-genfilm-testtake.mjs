@@ -7,38 +7,40 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { DEFAULT_MODEL, MODELS } from './social-genfilm-models.mjs';
 import { madeFile, readMade } from './social-genfilm-prepared.mjs';
+import { planShots } from './social-genfilm-plan.mjs';
+import { bindShot } from './social-genfilm-shotrefs.mjs';
+import { countCall } from './social-genfilm-calls.mjs';
+import { shotUsd } from './social-genfilm-price.mjs';
 
 /** At most 5 s; Muse makes 4 s at least. */
 export const TEST_SECONDS = 4;
-/** USD a second by model at the take's resolution (fal table). */
-const RATE = { muse_video_2_0: 0.08, happy_wan: 0.10 };
-
-const tested = (list, plan) => list.shotList.find((e) => e.person)
+/** The shot the writer marked hardest is the one to prove. */
+const tested = (list, plan) => list.shotList.find((e) => e.hardest)
+  ?? list.shotList.find((e) => e.person)
   ?? list.shotList.find((e) => e.shot === plan[0].id);
 
 export async function makeTestTake({ film, id, dir, d, list, takes, pair,
   name }) {
-  const shot = tested(list, film.shots.map((_s, i) => ({ id: `s${i + 1}` })));
+  const plan = planShots(film).shots;
+  const shot = tested(list, plan);
+  const s = plan.find((p) => p.id === shot.shot);
   const models = pair ? MODELS : [shot.model ?? DEFAULT_MODEL];
-  const budget = await d.budget?.();
-  const price = models.reduce((a, m) => a + RATE[m] * TEST_SECONDS, 0);
-  if (budget?.capUsd !== undefined
-    && (budget.spentUsd ?? 0) + price > budget.capUsd) {
-    return { unprepared: true, prepared: name, error: 'the test take would '
-      + `pass the order's cap of ${budget.capUsd} USD, so nothing was sent` };
-  }
-  const refs = [...(Array.isArray(list.cast) ? list.cast.map((c) => c.sheet)
-    : []), list.places[0].picture].map((f) => fs.readFileSync(
-    path.join(dir, f)));
-  const scene = film.shots[Number(shot.shot.slice(1)) - 1].scene;
-  const prompt = `${scene} The pictures are the people and the place; keep `
-    + 'them exactly. No music. Vertical film, no text on screen.';
   const n = takes.length + 1;
+  const last = takes.at(-1);
   const files = [];
   let costUsd = 0;
   for (const model of models) {
-    const got = await d.shot({ fn: 'reference-to-video', shot: `test${n}`,
-      seconds: TEST_SECONDS, model, prompt, refs });
+    // the same files as the real shot, so what is judged is what is made
+    const b = bindShot({ list, entry: shot, dir, s: { ...s, extends: false },
+      model });
+    const prompt = `${b.words} ${s.scene} No music. Vertical film, no text `
+      + `on screen.${last?.judged ? ` The last take was refused: ${
+        last.judged}. Mend that.` : ''}`;
+    countCall(dir, id, `test take ${n} ${model}`, shotUsd(model,
+      TEST_SECONDS, b.video));
+    const got = await d.shot({ fn: b.fn, shot: `test${n}`,
+      seconds: TEST_SECONDS, model, prompt, refs: b.refs, names: b.names,
+      ...(b.video ? { video: b.video } : {}) });
     const file = `${id}-test${n}-${model}.mp4`;
     fs.writeFileSync(path.join(dir, file), got.bytes);
     files.push({ model, file });
@@ -72,6 +74,11 @@ export async function judgeTake({ id, dir, d }) {
     shot: take.shot });
   if (typeof v?.pass !== 'boolean' || !v.judged) throw new Error(
     'the test take\'s verdict says no pass or no reason');
+  // a pair's winner is kept in the record: any other word would leave the
+  // shot unbacked with no take left to ask
+  if (take.files.length > 1 && !take.files.some((f) =>
+    f.model === v.moreReal)) throw new Error(
+    'the pair\'s verdict names no model of the two');
   Object.assign(take, { pass: v.pass, judged: v.judged,
     ...(take.files.length > 1 ? { moreReal: v.moreReal } : {}) });
   fs.writeFileSync(madeFile(dir, id), `${JSON.stringify(made, null, 1)}\n`);

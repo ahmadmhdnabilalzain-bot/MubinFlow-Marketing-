@@ -11,6 +11,7 @@ import { fakePorts, SPOKEN } from './lib/genfilm-fakes.mjs';
 import { partsDoors, textList } from './lib/genfilm-parts-kit.mjs';
 import { makeGenFilm } from './lib/social-genfilm.mjs';
 import { RECORD } from './lib/social-genfilm-models.mjs';
+import { paidCalls } from './lib/social-genfilm-calls.mjs';
 import { PREPARED, readMade, madeFile }
   from './lib/social-genfilm-prepared.mjs';
 import { partsCost } from './lib/social-genfilm-parts.mjs';
@@ -40,8 +41,9 @@ test('an approved script goes by itself to a filmed film', async () => {
   const { r, made, count } = await make();
   assert.equal(r.error, undefined);
   assert.equal(count('write'), 1);
-  // one lead: three candidates and one choice; a place; a prop's angles
-  assert.equal(count('picture'), 3 + 1 + 3);
+  // one lead: three faces and one choice, four more views of that face;
+  // a place; a prop's angles
+  assert.equal(count('picture'), 3 + 4 + 1 + 3);
   assert.equal(count('choose'), 1);
   assert.equal(made.testTake.at(-1).pass, true);
   for (const part of PREPARED) assert.ok(part in made, part);
@@ -134,12 +136,13 @@ test('no render machine holds the shot and says so', async () => {
   assert.equal(count('shot'), 0);
 });
 
-test('no part is made past the order\'s cap', async () => {
-  const { r, count } = await make({ budget: { capUsd: 0.25,
+test('a cap holds no part back before launch; each is counted', async () => {
+  const { r, count, dir } = await make({ budget: { capUsd: 0.25,
     spentUsd: 0.1 } });
-  assert.equal(r.unprepared, true);
-  assert.match(r.error, /cap of 0.25 USD/);
-  assert.equal(count('picture'), 1);
+  assert.equal(r.error, undefined);
+  const pictures = paidCalls(dir, 'p1').filter((c) => / picture$/.test(c
+    .what));
+  assert.equal(pictures.length, count('picture'));
 });
 
 test('what was made is not made again', async () => {
@@ -152,7 +155,7 @@ test('what was made is not made again', async () => {
 
 test('the parts of a 30 s film have a price', () => {
   const c = partsCost();
-  assert.deepEqual(c, { pictures: 12, usd: 3.05, worstUsd: 7.7 });
+  assert.deepEqual(c, { pictures: 20, usd: 4.12, worstUsd: 10.92 });
 });
 
 test('film-prepare opens the film method', () => {

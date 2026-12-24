@@ -94,7 +94,7 @@ const seconds = (file) => spawnSync('ffprobe', ['-v', 'error',
  * the media-gen module, `check` the reference-note check). */
 export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
   end, refs, audio, source, sourceSeconds, size = '720p',
-  model = 'happy_wan' }) {
+  model = 'happy_wan', video }) {
   const muse = model === 'muse_video_2_0';
   const ups = [];
   const add = (field, label, bytes) => {
@@ -108,6 +108,9 @@ export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
     'reference_image_urls', `reference-${i + 1}`, r);
   if (audio) add('reference_audio_urls', 'voice', audio);
   if (source) add('video_url', 'source', source);
+  // the blocking clip: Muse's video-to-video, Happy Wan's video reference
+  if (video) add(muse ? 'video_urls' : 'reference_video_urls', 'blocking',
+    video);
   // an extension takes the source film and the new seconds; fal bills
   // the source's seconds too and takes no ratio (it keeps the source's)
   const ext = fn === 'extend-video';
@@ -117,7 +120,8 @@ export function planShotOp(m, check, { fn, prompt, seconds: secs, start,
     duration: secs, resolution: muse ? '720p' : size,
     ...(ext ? {} : { aspect_ratio: '9:16' }),
     ...(muse ? {} : { audio: true }) }, { check, uploads: ups,
-    ...(ext ? { facts: { inputSeconds: sourceSeconds ?? 0 } } : {}) });
+    ...(ext ? { facts: { inputSeconds: sourceSeconds ?? 0 } } : video
+      ? { facts: { inputSeconds: secs } } : {}) });
 }
 
 /** The real ports. `o`: { job, jobsRoot, dir, brief ({ business,

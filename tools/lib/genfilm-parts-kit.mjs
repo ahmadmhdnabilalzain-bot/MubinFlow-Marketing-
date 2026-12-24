@@ -11,6 +11,14 @@ export function textList(tmpDir, over = {}) {
   for (const c of list.cast) delete c.sheet;
   for (const p of list.places) delete p.picture;
   for (const p of list.props) delete p.pictures;
+  for (const [i, e] of list.shotList.entries()) {
+    Object.assign(e, { end: 'the baker stands at the counter', direction:
+      'left to right', eyeline: 'to the lens', place: 'counter',
+    hardest: i === 1, placement: 'centre',
+    refs: [{ name: 'baker', job: 'the face and clothes' },
+      { name: 'counter', job: 'the room' },
+      { name: 'loaf tray', job: 'the tray' }] });
+  }
   return { ...list, ...over };
 }
 
