@@ -109,5 +109,5 @@ Eight sizes static: half a day; with animation: one to two days.
 
 - Weight limits and format rules vary by network and change; check the
   current spec page before building.
-- Text under 24 px on the small sizes.
+- Text under 14 px on the small sizes.
 - A final frame that appears only after the first loop.

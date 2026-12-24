@@ -25,3 +25,20 @@
 - skills/graphic-designer/library/j10/waha-clinic-wayfinding.md, step 5, and
   skills/graphic-designer/library/j10/wayfinding.md, step 6 and quality gate:
   the agent walked a site. Now the client or its staff walk it.
+- skills/graphic-designer/library/m7/brand-guidelines-authoring.md, "Test the
+  guide", example and gate: tested on a person. Now a blind model reader.
+- skills/graphic-designer/library/m7/brief-to-handin.md, steps 6, 8, decisions
+  and example: the agent gathered vendor quotes, asked a site owner, found a
+  stranger and had a product shot. Now the client does the outward steps, a
+  blind reader tests, and the photo is the client's.
+- skills/graphic-designer/library/m7/choosing-image-source.md: "illustration:
+  days per piece" and "shoot". Now picture models and the client's photo.
+- skills/graphic-designer/library/m7/uae-print-and-sign-market.md, "Method":
+  the agent asked vendors. Now the client does.
+- skills/graphic-designer/library/m7/variable-fonts.md, "Choosing": "commission
+  a variable family" as ours. Now the client hires.
+- skills/graphic-designer/playbooks/ai-images.md, "Trigger": prompts before
+  the quote. Now after payment and intake; we send no quote. Also painting a
+  hand (5bd) and a shoot as the near option.
+- skills/graphic-designer/playbooks/banners.md, "Traps": text floor 24 px on
+  small sizes, against the same file's 14 px. Now 14 px.

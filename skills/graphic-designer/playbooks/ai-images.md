@@ -7,9 +7,9 @@ Verified: 2026-12-14 (platform label pages re-read today; see the
 
 A brief needs imagery that cannot be shot or bought: backgrounds,
 textures, concept visuals, extensions, object removal or variations.
-For a new social-media client you write the final prompts before the
-quote ([before the quote](image-prompts-before-the-quote.md)); nothing
-is generated until the client accepts.
+For a new social-media client you write the final prompts after payment
+and intake ([image prompts](image-prompts-before-the-quote.md));
+pictures are made once the plan is approved. We send no quote.
 
 ## Inputs
 
@@ -72,8 +72,8 @@ that works, and log it.
 2. Repair a small area: inpaint only the hand or the letters, with the
    rest masked, at the picture's native size. Check the fixed area at
    100 per cent for seams, matching grain and light.
-3. Rebuild the part: paint or composite a clean hand from a licensed
-   source or a fresh generation, match colour and edge, blend.
+3. Rebuild the part: composite a clean hand from a fresh generation
+   (code draws none, 5bd), match colour and edge, blend.
 4. Regenerate the whole picture from the saved prompt and seed with
    the fault named in the negative terms; keep the pose and light you
    chose.
@@ -136,8 +136,8 @@ date read before acting.
 - A flawed picture: the repair route (crop, inpaint, rebuild,
   regenerate, replace). Not a filter.
 - A client in a regulated sector: no synthetic people without the
-  Director and `compliance`. Near alternative: a real photograph;
-  it costs a shoot.
+  Director and `compliance`. Near alternative: the client's own real
+  photograph; we cannot yet order a shoot.
 
 ## Traps
 
