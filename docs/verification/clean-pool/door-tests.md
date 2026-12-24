@@ -1,0 +1,48 @@
+# Tests rewritten for the clean door (LEDGER 5cn)
+
+Nothing was skipped or deleted. Where a test demanded the old sector bar,
+old studies or old pages on a step that is now clean, it demands the new
+source with the same or a stated strictness.
+
+## Bar mechanics moved to a word step (`website-words`)
+
+The sector bar still holds word steps, so these keep every assertion.
+
+- `tools/sector-bar-door.test.mjs`: four gateway tests and the agent-run
+  test. Old: a `website-concept` call carries the bar. New: a
+  `website-words` call does.
+- `tools/review-bar-gaps.test.mjs`: every seat, no order file, agent
+  sign-off, token count, command-line order. Same move.
+- `tools/call-cost.test.mjs`, cached text of two calls: same move.
+
+## Added on clean steps in their place
+
+- `sector-bar-door`: the seat gets the cases whole and six sheets, not
+  the bar; the reviewer must say whether the work beats the cases, a
+  "no" turns an approval back, silence is refused.
+- `review-bar-gaps`: a sign-off (`barJudge`) is judging; the cases must
+  be beaten.
+- `clean-door`: how-to pages come first, in order, for concept and build.
+
+## Demands restated
+
+- `make-concept-wire` 4vc. Old: every call of the order reads the
+  concept step's prefix, taken with no step. New: the same, taken at
+  `website-concept`.
+- `call-cost`, estimate floor, and `cards-run`, preflight size. Old: a
+  writer call is over 127,000 tokens (half a filed old-pool call). New:
+  it is over the pool pages, the five longest cases and ten sheets.
+- `call-cost`, cache. Old: every warm call costs under 0.50 of a cold
+  one. New: under 0.50 for rule reads, under 0.60 for the rest. LOOSER:
+  ten sheets are written again each call, after the cached text. Lead to
+  decide whether to cache the sheets.
+- `blind-read`, the reader's line with another job. Old: refused by the
+  order or bar door. New: refused by the clean door, no `<taken>` block.
+
+## Stubbed models
+
+A true `<taken>` block, and for a judge the blacklist block with the
+beats line, is added by `sector-bar-testkit` (`barAnswer`),
+`make-testkit` (`session`), `cards-expand-standin` (`standInSession`) and
+the runner's council test. Files that run clean steps call
+`useTestPool()`: a planted pool, sheets and case choice; nothing is paid.
